@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,4,3,2,40,40,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.41,Cap,,0,0,0,,Static on the radio\Nmeans a jammer sits
+Dialogue: 0,0:00:02.41,0:00:03.39,Cap,,0,0,0,,on your channel
+Dialogue: 0,0:00:03.94,0:00:07.06,Cap,,0,0,0,,Every transmission helps the\Nenemy find your squad
+Dialogue: 0,0:00:07.61,0:00:09.73,Cap,,0,0,0,,A squad never goes into\Na fight with
+Dialogue: 0,0:00:10.28,0:00:11.35,Cap,,0,0,0,,one way to talk.
+Dialogue: 0,0:00:11.35,0:00:13.40,Cap,,0,0,0,,It goes in with four\Nsignals
+Dialogue: 0,0:00:13.95,0:00:16.16,Cap,,0,0,0,,One green flare says the\Nmachine gun has
+Dialogue: 0,0:00:17.20,0:00:19.50,Cap,,0,0,0,,A runner carries the\Nword on foot when
+Dialogue: 0,0:00:19.50,0:00:20.81,Cap,,0,0,0,,the signal is longer
+Dialogue: 0,0:00:21.36,0:00:22.75,Cap,,0,0,0,,If nothing gets through,
+Dialogue: 0,0:00:22.75,0:00:24.95,Cap,,0,0,0,,every soldier already\Nknows the goal
+Dialogue: 0,0:00:25.50,0:00:27.29,Cap,,0,0,0,,The jammer killed the\Nradios,
+Dialogue: 0,0:00:27.29,0:00:29.18,Cap,,0,0,0,,yet the attack arrived\Nanyway

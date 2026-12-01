@@ -1,0 +1,54 @@
+1
+00:00:00,100 --> 00:00:03,435
+This Claude Code GOD
+MODE diagram puts Opus
+
+2
+00:00:03,985 --> 00:00:07,691
+5.5 in charge and
+orchestrates Haiku agents through
+
+3
+00:00:07,691 --> 00:00:08,642
+a clear setup
+
+4
+00:00:09,192 --> 00:00:11,268
+You get better results
+and save more on
+
+5
+00:00:11,818 --> 00:00:14,450
+API costs at the same
+time with these
+
+6
+00:00:14,450 --> 00:00:15,451
+model prices
+
+7
+00:00:16,001 --> 00:00:18,141
+So I tweaked the setup
+and I call
+
+8
+00:00:18,691 --> 00:00:21,962
+it the Omega Agent
+Orchestration for Claude Code
+
+9
+00:00:22,512 --> 00:00:23,942
+If you comment prompt,
+
+10
+00:00:23,942 --> 00:00:24,908
+I will send the
+
+11
+00:00:25,458 --> 00:00:27,382
+whole guide on how to
+set all this
+
+12
+00:00:27,382 --> 00:00:27,982
+up for you

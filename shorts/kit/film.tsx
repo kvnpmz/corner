@@ -2,6 +2,7 @@
 // a stage, a camera per shot, props at true size, ground marks, word-synced text.
 // The agent writes the spec, not this file.
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "raea";
+import { Actors, Actor } from "./actor";
 import { Arrow, Bar, Disc, Ring } from "./marks";
 import { Prop, PropMeta } from "./prop";
 import { Low, Macro, Orbit, Push, Top } from "./rig";
@@ -36,6 +37,7 @@ export type Spec = {
   rig?: "studio" | "overcast" | "night" | "table";
   kicker?: string;
   watermark?: string;
+  actors?: Actor[];
   scenes: Scene[];
 };
 
@@ -129,11 +131,14 @@ export function Film({ spec }: { spec: Spec }) {
     text: scene.text,
   };
   const u = (t - scene.t0) / Math.max(0.001, scene.t1 - scene.t0);
+  const activeActors = (spec.actors || []).filter(
+    (a) => (a.t0 ?? -1e9) <= t && t < (a.t1 ?? 1e9));
 
   return (
     <AbsoluteFill style={{ background: C.backdrop }}>
       <Stage rig={spec.rig || "studio"}>
         {(scene.props || []).map((p, i) => <Prop key={i} meta={p} />)}
+        <Actors items={activeActors} now={t} />
         <Marks scene={scene} />
       </Stage>
       <Camera scene={scene} t={u} />

@@ -1,0 +1,60 @@
+{
+ "clauses": [
+  {
+   "id": "c01",
+   "scene": "c01",
+   "text": "Static on the radio means a jammer sits on your channel",
+   "shot": "two",
+   "visual_prompt": "One boombox radio on dry ground with a green static screen, beside a bolt_action_rifle_7_62 propped upright."
+  },
+  {
+   "id": "c02",
+   "scene": "c02",
+   "text": "Every transmission helps the enemy find your squad",
+   "shot": "two",
+   "visual_prompt": "One boombox radio on dry ground with a green static screen, beside a bolt_action_rifle_7_62 propped upright."
+  },
+  {
+   "id": "c03",
+   "scene": "c03",
+   "text": "A squad never goes into a fight with",
+   "shot": "track",
+   "visual_prompt": "Four small ammo_box props set in a low line on brown dirt, with a wooden_crate_01 marking the lead position."
+  },
+  {
+   "id": "c04",
+   "scene": "c04",
+   "text": "one way to talk. It goes in with four signals",
+   "shot": "track",
+   "visual_prompt": "Four small ammo_box props set in a low line on brown dirt, with a wooden_crate_01 marking the lead position."
+  },
+  {
+   "id": "c05",
+   "scene": "c05",
+   "text": "One green flare says the machine gun has stopped",
+   "shot": "wide",
+   "visual_prompt": "One green flare mark rising above a low mud wall built from wooden_crate_01 props, with a bolt_action_rifle_7_62 on the dirt."
+  },
+  {
+   "id": "c06",
+   "scene": "c06",
+   "text": "A runner carries the word on foot when the signal is longer",
+   "shot": "wide",
+   "visual_prompt": "One green flare mark rising above a low mud wall built from wooden_crate_01 props, with a bolt_action_rifle_7_62 on the dirt."
+  },
+  {
+   "id": "c07",
+   "scene": "c07",
+   "text": "If nothing gets through, every soldier already knows the goal",
+   "shot": "chase",
+   "visual_prompt": "An open metal_toolbox radio case with a dark boombox screen, set against a long mud wall of stacked wooden_crate_01 props."
+  },
+  {
+   "id": "c08",
+   "scene": "c08",
+   "text": "The jammer killed the radios, yet the attack arrived anyway",
+   "shot": "chase",
+   "visual_prompt": "An open metal_toolbox radio case with a dark boombox screen, set against a long mud wall of stacked wooden_crate_01 props."
+  }
+ ]
+}

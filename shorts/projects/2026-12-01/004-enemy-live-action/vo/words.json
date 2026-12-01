@@ -1,0 +1,956 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "clauses": [
+  {
+   "id": "c01",
+   "scene": "c01",
+   "text": "Static on the radio means a jammer sits on your channel",
+   "file": "vo/c01.wav",
+   "start": 0.0,
+   "dur": 3.842,
+   "end": 3.842,
+   "words": [
+    {
+     "word": "Static",
+     "start": 0.0,
+     "end": 0.452
+    },
+    {
+     "word": "on",
+     "start": 0.452,
+     "end": 0.603
+    },
+    {
+     "word": "the",
+     "start": 0.603,
+     "end": 0.829
+    },
+    {
+     "word": "radio",
+     "start": 0.829,
+     "end": 1.206
+    },
+    {
+     "word": "means",
+     "start": 1.206,
+     "end": 1.583
+    },
+    {
+     "word": "a",
+     "start": 1.583,
+     "end": 1.658
+    },
+    {
+     "word": "jammer",
+     "start": 1.658,
+     "end": 2.111
+    },
+    {
+     "word": "sits",
+     "start": 2.111,
+     "end": 2.412
+    },
+    {
+     "word": "on",
+     "start": 2.412,
+     "end": 2.563
+    },
+    {
+     "word": "your",
+     "start": 2.563,
+     "end": 2.864
+    },
+    {
+     "word": "channel",
+     "start": 2.864,
+     "end": 3.392
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "scene": "c02",
+   "text": "Every transmission helps the enemy find your squad",
+   "file": "vo/c02.wav",
+   "start": 3.842,
+   "dur": 3.671,
+   "end": 7.513,
+   "words": [
+    {
+     "word": "Every",
+     "start": 3.842,
+     "end": 4.217
+    },
+    {
+     "word": "transmission",
+     "start": 4.217,
+     "end": 5.116
+    },
+    {
+     "word": "helps",
+     "start": 5.116,
+     "end": 5.49
+    },
+    {
+     "word": "the",
+     "start": 5.49,
+     "end": 5.715
+    },
+    {
+     "word": "enemy",
+     "start": 5.715,
+     "end": 6.089
+    },
+    {
+     "word": "find",
+     "start": 6.089,
+     "end": 6.389
+    },
+    {
+     "word": "your",
+     "start": 6.389,
+     "end": 6.689
+    },
+    {
+     "word": "squad",
+     "start": 6.689,
+     "end": 7.063
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "scene": "c03",
+   "text": "A squad never goes into a fight with",
+   "file": "vo/c03.wav",
+   "start": 7.513,
+   "dur": 2.669,
+   "end": 10.182,
+   "words": [
+    {
+     "word": "A",
+     "start": 7.513,
+     "end": 7.59
+    },
+    {
+     "word": "squad",
+     "start": 7.59,
+     "end": 7.972
+    },
+    {
+     "word": "never",
+     "start": 7.972,
+     "end": 8.355
+    },
+    {
+     "word": "goes",
+     "start": 8.355,
+     "end": 8.661
+    },
+    {
+     "word": "into",
+     "start": 8.661,
+     "end": 8.967
+    },
+    {
+     "word": "a",
+     "start": 8.967,
+     "end": 9.043
+    },
+    {
+     "word": "fight",
+     "start": 9.043,
+     "end": 9.426
+    },
+    {
+     "word": "with",
+     "start": 9.426,
+     "end": 9.732
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "scene": "c04",
+   "text": "one way to talk. It goes in with four signals",
+   "file": "vo/c04.wav",
+   "start": 10.182,
+   "dur": 3.671,
+   "end": 13.853,
+   "words": [
+    {
+     "word": "one",
+     "start": 10.182,
+     "end": 10.45
+    },
+    {
+     "word": "way",
+     "start": 10.45,
+     "end": 10.719
+    },
+    {
+     "word": "to",
+     "start": 10.719,
+     "end": 10.898
+    },
+    {
+     "word": "talk.",
+     "start": 10.898,
+     "end": 11.345
+    },
+    {
+     "word": "It",
+     "start": 11.345,
+     "end": 11.524
+    },
+    {
+     "word": "goes",
+     "start": 11.524,
+     "end": 11.882
+    },
+    {
+     "word": "in",
+     "start": 11.882,
+     "end": 12.061
+    },
+    {
+     "word": "with",
+     "start": 12.061,
+     "end": 12.419
+    },
+    {
+     "word": "four",
+     "start": 12.419,
+     "end": 12.777
+    },
+    {
+     "word": "signals",
+     "start": 12.777,
+     "end": 13.403
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "scene": "c05",
+   "text": "One green flare says the machine gun has stopped",
+   "file": "vo/c05.wav",
+   "start": 13.853,
+   "dur": 3.245,
+   "end": 17.098,
+   "words": [
+    {
+     "word": "One",
+     "start": 13.853,
+     "end": 14.063
+    },
+    {
+     "word": "green",
+     "start": 14.063,
+     "end": 14.412
+    },
+    {
+     "word": "flare",
+     "start": 14.412,
+     "end": 14.761
+    },
+    {
+     "word": "says",
+     "start": 14.761,
+     "end": 15.041
+    },
+    {
+     "word": "the",
+     "start": 15.041,
+     "end": 15.25
+    },
+    {
+     "word": "machine",
+     "start": 15.25,
+     "end": 15.739
+    },
+    {
+     "word": "gun",
+     "start": 15.739,
+     "end": 15.949
+    },
+    {
+     "word": "has",
+     "start": 15.949,
+     "end": 16.159
+    },
+    {
+     "word": "stopped",
+     "start": 16.159,
+     "end": 16.648
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "scene": "c06",
+   "text": "A runner carries the word on foot when the signal is longer",
+   "file": "vo/c06.wav",
+   "start": 17.098,
+   "dur": 4.162,
+   "end": 21.26,
+   "words": [
+    {
+     "word": "A",
+     "start": 17.098,
+     "end": 17.175
+    },
+    {
+     "word": "runner",
+     "start": 17.175,
+     "end": 17.639
+    },
+    {
+     "word": "carries",
+     "start": 17.639,
+     "end": 18.181
+    },
+    {
+     "word": "the",
+     "start": 18.181,
+     "end": 18.413
+    },
+    {
+     "word": "word",
+     "start": 18.413,
+     "end": 18.722
+    },
+    {
+     "word": "on",
+     "start": 18.722,
+     "end": 18.877
+    },
+    {
+     "word": "foot",
+     "start": 18.877,
+     "end": 19.186
+    },
+    {
+     "word": "when",
+     "start": 19.186,
+     "end": 19.495
+    },
+    {
+     "word": "the",
+     "start": 19.495,
+     "end": 19.727
+    },
+    {
+     "word": "signal",
+     "start": 19.727,
+     "end": 20.191
+    },
+    {
+     "word": "is",
+     "start": 20.191,
+     "end": 20.346
+    },
+    {
+     "word": "longer",
+     "start": 20.346,
+     "end": 20.81
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "scene": "c07",
+   "text": "If nothing gets through, every soldier already knows the goal",
+   "file": "vo/c07.wav",
+   "start": 21.26,
+   "dur": 4.141,
+   "end": 25.401,
+   "words": [
+    {
+     "word": "If",
+     "start": 21.26,
+     "end": 21.402
+    },
+    {
+     "word": "nothing",
+     "start": 21.402,
+     "end": 21.899
+    },
+    {
+     "word": "gets",
+     "start": 21.899,
+     "end": 22.183
+    },
+    {
+     "word": "through,",
+     "start": 22.183,
+     "end": 22.75
+    },
+    {
+     "word": "every",
+     "start": 22.75,
+     "end": 23.105
+    },
+    {
+     "word": "soldier",
+     "start": 23.105,
+     "end": 23.602
+    },
+    {
+     "word": "already",
+     "start": 23.602,
+     "end": 24.099
+    },
+    {
+     "word": "knows",
+     "start": 24.099,
+     "end": 24.454
+    },
+    {
+     "word": "the",
+     "start": 24.454,
+     "end": 24.667
+    },
+    {
+     "word": "goal",
+     "start": 24.667,
+     "end": 24.951
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "scene": "c08",
+   "text": "The jammer killed the radios, yet the attack arrived anyway",
+   "file": "vo/c08.wav",
+   "start": 25.401,
+   "dur": 4.226,
+   "end": 29.627,
+   "words": [
+    {
+     "word": "The",
+     "start": 25.401,
+     "end": 25.628
+    },
+    {
+     "word": "jammer",
+     "start": 25.628,
+     "end": 26.081
+    },
+    {
+     "word": "killed",
+     "start": 26.081,
+     "end": 26.534
+    },
+    {
+     "word": "the",
+     "start": 26.534,
+     "end": 26.76
+    },
+    {
+     "word": "radios,",
+     "start": 26.76,
+     "end": 27.289
+    },
+    {
+     "word": "yet",
+     "start": 27.289,
+     "end": 27.516
+    },
+    {
+     "word": "the",
+     "start": 27.516,
+     "end": 27.742
+    },
+    {
+     "word": "attack",
+     "start": 27.742,
+     "end": 28.195
+    },
+    {
+     "word": "arrived",
+     "start": 28.195,
+     "end": 28.724
+    },
+    {
+     "word": "anyway",
+     "start": 28.724,
+     "end": 29.177
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Static",
+   "start": 0.0,
+   "end": 0.452,
+   "clause": "c01"
+  },
+  {
+   "word": "on",
+   "start": 0.452,
+   "end": 0.603,
+   "clause": "c01"
+  },
+  {
+   "word": "the",
+   "start": 0.603,
+   "end": 0.829,
+   "clause": "c01"
+  },
+  {
+   "word": "radio",
+   "start": 0.829,
+   "end": 1.206,
+   "clause": "c01"
+  },
+  {
+   "word": "means",
+   "start": 1.206,
+   "end": 1.583,
+   "clause": "c01"
+  },
+  {
+   "word": "a",
+   "start": 1.583,
+   "end": 1.658,
+   "clause": "c01"
+  },
+  {
+   "word": "jammer",
+   "start": 1.658,
+   "end": 2.111,
+   "clause": "c01"
+  },
+  {
+   "word": "sits",
+   "start": 2.111,
+   "end": 2.412,
+   "clause": "c01"
+  },
+  {
+   "word": "on",
+   "start": 2.412,
+   "end": 2.563,
+   "clause": "c01"
+  },
+  {
+   "word": "your",
+   "start": 2.563,
+   "end": 2.864,
+   "clause": "c01"
+  },
+  {
+   "word": "channel",
+   "start": 2.864,
+   "end": 3.392,
+   "clause": "c01"
+  },
+  {
+   "word": "Every",
+   "start": 3.842,
+   "end": 4.217,
+   "clause": "c02"
+  },
+  {
+   "word": "transmission",
+   "start": 4.217,
+   "end": 5.116,
+   "clause": "c02"
+  },
+  {
+   "word": "helps",
+   "start": 5.116,
+   "end": 5.49,
+   "clause": "c02"
+  },
+  {
+   "word": "the",
+   "start": 5.49,
+   "end": 5.715,
+   "clause": "c02"
+  },
+  {
+   "word": "enemy",
+   "start": 5.715,
+   "end": 6.089,
+   "clause": "c02"
+  },
+  {
+   "word": "find",
+   "start": 6.089,
+   "end": 6.389,
+   "clause": "c02"
+  },
+  {
+   "word": "your",
+   "start": 6.389,
+   "end": 6.689,
+   "clause": "c02"
+  },
+  {
+   "word": "squad",
+   "start": 6.689,
+   "end": 7.063,
+   "clause": "c02"
+  },
+  {
+   "word": "A",
+   "start": 7.513,
+   "end": 7.59,
+   "clause": "c03"
+  },
+  {
+   "word": "squad",
+   "start": 7.59,
+   "end": 7.972,
+   "clause": "c03"
+  },
+  {
+   "word": "never",
+   "start": 7.972,
+   "end": 8.355,
+   "clause": "c03"
+  },
+  {
+   "word": "goes",
+   "start": 8.355,
+   "end": 8.661,
+   "clause": "c03"
+  },
+  {
+   "word": "into",
+   "start": 8.661,
+   "end": 8.967,
+   "clause": "c03"
+  },
+  {
+   "word": "a",
+   "start": 8.967,
+   "end": 9.043,
+   "clause": "c03"
+  },
+  {
+   "word": "fight",
+   "start": 9.043,
+   "end": 9.426,
+   "clause": "c03"
+  },
+  {
+   "word": "with",
+   "start": 9.426,
+   "end": 9.732,
+   "clause": "c03"
+  },
+  {
+   "word": "one",
+   "start": 10.182,
+   "end": 10.45,
+   "clause": "c04"
+  },
+  {
+   "word": "way",
+   "start": 10.45,
+   "end": 10.719,
+   "clause": "c04"
+  },
+  {
+   "word": "to",
+   "start": 10.719,
+   "end": 10.898,
+   "clause": "c04"
+  },
+  {
+   "word": "talk.",
+   "start": 10.898,
+   "end": 11.345,
+   "clause": "c04"
+  },
+  {
+   "word": "It",
+   "start": 11.345,
+   "end": 11.524,
+   "clause": "c04"
+  },
+  {
+   "word": "goes",
+   "start": 11.524,
+   "end": 11.882,
+   "clause": "c04"
+  },
+  {
+   "word": "in",
+   "start": 11.882,
+   "end": 12.061,
+   "clause": "c04"
+  },
+  {
+   "word": "with",
+   "start": 12.061,
+   "end": 12.419,
+   "clause": "c04"
+  },
+  {
+   "word": "four",
+   "start": 12.419,
+   "end": 12.777,
+   "clause": "c04"
+  },
+  {
+   "word": "signals",
+   "start": 12.777,
+   "end": 13.403,
+   "clause": "c04"
+  },
+  {
+   "word": "One",
+   "start": 13.853,
+   "end": 14.063,
+   "clause": "c05"
+  },
+  {
+   "word": "green",
+   "start": 14.063,
+   "end": 14.412,
+   "clause": "c05"
+  },
+  {
+   "word": "flare",
+   "start": 14.412,
+   "end": 14.761,
+   "clause": "c05"
+  },
+  {
+   "word": "says",
+   "start": 14.761,
+   "end": 15.041,
+   "clause": "c05"
+  },
+  {
+   "word": "the",
+   "start": 15.041,
+   "end": 15.25,
+   "clause": "c05"
+  },
+  {
+   "word": "machine",
+   "start": 15.25,
+   "end": 15.739,
+   "clause": "c05"
+  },
+  {
+   "word": "gun",
+   "start": 15.739,
+   "end": 15.949,
+   "clause": "c05"
+  },
+  {
+   "word": "has",
+   "start": 15.949,
+   "end": 16.159,
+   "clause": "c05"
+  },
+  {
+   "word": "stopped",
+   "start": 16.159,
+   "end": 16.648,
+   "clause": "c05"
+  },
+  {
+   "word": "A",
+   "start": 17.098,
+   "end": 17.175,
+   "clause": "c06"
+  },
+  {
+   "word": "runner",
+   "start": 17.175,
+   "end": 17.639,
+   "clause": "c06"
+  },
+  {
+   "word": "carries",
+   "start": 17.639,
+   "end": 18.181,
+   "clause": "c06"
+  },
+  {
+   "word": "the",
+   "start": 18.181,
+   "end": 18.413,
+   "clause": "c06"
+  },
+  {
+   "word": "word",
+   "start": 18.413,
+   "end": 18.722,
+   "clause": "c06"
+  },
+  {
+   "word": "on",
+   "start": 18.722,
+   "end": 18.877,
+   "clause": "c06"
+  },
+  {
+   "word": "foot",
+   "start": 18.877,
+   "end": 19.186,
+   "clause": "c06"
+  },
+  {
+   "word": "when",
+   "start": 19.186,
+   "end": 19.495,
+   "clause": "c06"
+  },
+  {
+   "word": "the",
+   "start": 19.495,
+   "end": 19.727,
+   "clause": "c06"
+  },
+  {
+   "word": "signal",
+   "start": 19.727,
+   "end": 20.191,
+   "clause": "c06"
+  },
+  {
+   "word": "is",
+   "start": 20.191,
+   "end": 20.346,
+   "clause": "c06"
+  },
+  {
+   "word": "longer",
+   "start": 20.346,
+   "end": 20.81,
+   "clause": "c06"
+  },
+  {
+   "word": "If",
+   "start": 21.26,
+   "end": 21.402,
+   "clause": "c07"
+  },
+  {
+   "word": "nothing",
+   "start": 21.402,
+   "end": 21.899,
+   "clause": "c07"
+  },
+  {
+   "word": "gets",
+   "start": 21.899,
+   "end": 22.183,
+   "clause": "c07"
+  },
+  {
+   "word": "through,",
+   "start": 22.183,
+   "end": 22.75,
+   "clause": "c07"
+  },
+  {
+   "word": "every",
+   "start": 22.75,
+   "end": 23.105,
+   "clause": "c07"
+  },
+  {
+   "word": "soldier",
+   "start": 23.105,
+   "end": 23.602,
+   "clause": "c07"
+  },
+  {
+   "word": "already",
+   "start": 23.602,
+   "end": 24.099,
+   "clause": "c07"
+  },
+  {
+   "word": "knows",
+   "start": 24.099,
+   "end": 24.454,
+   "clause": "c07"
+  },
+  {
+   "word": "the",
+   "start": 24.454,
+   "end": 24.667,
+   "clause": "c07"
+  },
+  {
+   "word": "goal",
+   "start": 24.667,
+   "end": 24.951,
+   "clause": "c07"
+  },
+  {
+   "word": "The",
+   "start": 25.401,
+   "end": 25.628,
+   "clause": "c08"
+  },
+  {
+   "word": "jammer",
+   "start": 25.628,
+   "end": 26.081,
+   "clause": "c08"
+  },
+  {
+   "word": "killed",
+   "start": 26.081,
+   "end": 26.534,
+   "clause": "c08"
+  },
+  {
+   "word": "the",
+   "start": 26.534,
+   "end": 26.76,
+   "clause": "c08"
+  },
+  {
+   "word": "radios,",
+   "start": 26.76,
+   "end": 27.289,
+   "clause": "c08"
+  },
+  {
+   "word": "yet",
+   "start": 27.289,
+   "end": 27.516,
+   "clause": "c08"
+  },
+  {
+   "word": "the",
+   "start": 27.516,
+   "end": 27.742,
+   "clause": "c08"
+  },
+  {
+   "word": "attack",
+   "start": 27.742,
+   "end": 28.195,
+   "clause": "c08"
+  },
+  {
+   "word": "arrived",
+   "start": 28.195,
+   "end": 28.724,
+   "clause": "c08"
+  },
+  {
+   "word": "anyway",
+   "start": 28.724,
+   "end": 29.177,
+   "clause": "c08"
+  }
+ ],
+ "total": 29.627
+}

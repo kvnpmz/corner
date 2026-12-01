@@ -1,0 +1,1634 @@
+{
+ "id": "004-enemy-live-action",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 60
+ },
+ "runtime": {
+  "name": "fast",
+  "min": 28,
+  "max": 32,
+  "words": 80
+ },
+ "draft": false,
+ "quality": {
+  "shadows": true,
+  "antialias": true,
+  "crf": 20.0,
+  "preset": "medium"
+ },
+ "res": "hd",
+ "models": {
+  "hero": "",
+  "support": ""
+ },
+ "floor": {
+  "colour": "#1a2133",
+  "roughness": 0.88
+ },
+ "light": {
+  "hemi": 1.25,
+  "key": 3.5,
+  "fill": 1.35,
+  "rim": 2.4
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 3.842,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "One boombox radio on dry ground with a green static screen, beside a bolt_action_rifle_7_62 propped upright.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "Static on the radio means a jammer sits on your channel",
+   "words": [
+    {
+     "word": "Static",
+     "start": 0.0,
+     "end": 0.452
+    },
+    {
+     "word": "on",
+     "start": 0.452,
+     "end": 0.603
+    },
+    {
+     "word": "the",
+     "start": 0.603,
+     "end": 0.829
+    },
+    {
+     "word": "radio",
+     "start": 0.829,
+     "end": 1.206
+    },
+    {
+     "word": "means",
+     "start": 1.206,
+     "end": 1.583
+    },
+    {
+     "word": "a",
+     "start": 1.583,
+     "end": 1.658
+    },
+    {
+     "word": "jammer",
+     "start": 1.658,
+     "end": 2.111
+    },
+    {
+     "word": "sits",
+     "start": 2.111,
+     "end": 2.412
+    },
+    {
+     "word": "on",
+     "start": 2.412,
+     "end": 2.563
+    },
+    {
+     "word": "your",
+     "start": 2.563,
+     "end": 2.864
+    },
+    {
+     "word": "channel",
+     "start": 2.864,
+     "end": 3.392
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "boombox",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "bolt_action_rifle_7_62",
+     "at": [
+      1.1,
+      0.2
+     ]
+    },
+    {
+     "id": "potted_plant_01",
+     "at": [
+      3.0,
+      2.0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "Static on the radio means a jammer sits on your channel"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.3,
+    "az1": 0.9,
+    "rad": 6.0,
+    "rad1": 5.2,
+    "dy": 1.6,
+    "fov": 36,
+    "dy1": 1.15,
+    "fov1": 35.0
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "scene",
+     "text": "STATIC",
+     "dx": 40,
+     "dy": -50
+    },
+    {
+     "kind": "ring",
+     "at": "scene",
+     "r0": 0.4,
+     "r1": 1.2,
+     "colour": "#FFC24B"
+    }
+   ]
+  },
+  {
+   "t0": 3.842,
+   "t1": 7.513,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "One boombox radio on dry ground with a green static screen, beside a bolt_action_rifle_7_62 propped upright.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 3.842,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "Every transmission helps the enemy find your squad",
+   "words": [
+    {
+     "word": "Every",
+     "start": 3.842,
+     "end": 4.217
+    },
+    {
+     "word": "transmission",
+     "start": 4.217,
+     "end": 5.116
+    },
+    {
+     "word": "helps",
+     "start": 5.116,
+     "end": 5.49
+    },
+    {
+     "word": "the",
+     "start": 5.49,
+     "end": 5.715
+    },
+    {
+     "word": "enemy",
+     "start": 5.715,
+     "end": 6.089
+    },
+    {
+     "word": "find",
+     "start": 6.089,
+     "end": 6.389
+    },
+    {
+     "word": "your",
+     "start": 6.389,
+     "end": 6.689
+    },
+    {
+     "word": "squad",
+     "start": 6.689,
+     "end": 7.063
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "boombox",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "bolt_action_rifle_7_62",
+     "at": [
+      1.1,
+      0.2
+     ]
+    },
+    {
+     "id": "potted_plant_01",
+     "at": [
+      3.0,
+      2.0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "Every transmission helps the enemy find your squad"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.3,
+    "az1": 0.9,
+    "rad": 6.0,
+    "rad1": 5.2,
+    "dy": 1.6,
+    "fov": 36,
+    "dy1": 1.15,
+    "fov1": 35.0
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "scene",
+     "text": "STATIC",
+     "dx": 40,
+     "dy": -50
+    },
+    {
+     "kind": "ring",
+     "at": "scene",
+     "r0": 0.4,
+     "r1": 1.2,
+     "colour": "#FFC24B"
+    }
+   ]
+  },
+  {
+   "t0": 7.513,
+   "t1": 10.182,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Four small ammo_box props set in a low line on brown dirt, with a wooden_crate_01 marking the lead position.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 7.513,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "A squad never goes into a fight with",
+   "words": [
+    {
+     "word": "A",
+     "start": 7.513,
+     "end": 7.59
+    },
+    {
+     "word": "squad",
+     "start": 7.59,
+     "end": 7.972
+    },
+    {
+     "word": "never",
+     "start": 7.972,
+     "end": 8.355
+    },
+    {
+     "word": "goes",
+     "start": 8.355,
+     "end": 8.661
+    },
+    {
+     "word": "into",
+     "start": 8.661,
+     "end": 8.967
+    },
+    {
+     "word": "a",
+     "start": 8.967,
+     "end": 9.043
+    },
+    {
+     "word": "fight",
+     "start": 9.043,
+     "end": 9.426
+    },
+    {
+     "word": "with",
+     "start": 9.426,
+     "end": 9.732
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "ammo_box",
+     "at": [
+      -1.2,
+      0
+     ]
+    },
+    {
+     "id": "ammo_box",
+     "at": [
+      -0.4,
+      0
+     ]
+    },
+    {
+     "id": "ammo_box",
+     "at": [
+      0.4,
+      0
+     ]
+    },
+    {
+     "id": "ammo_box",
+     "at": [
+      1.2,
+      0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      -1.9,
+      -0.75
+     ]
+    },
+    {
+     "id": "potted_plant_01",
+     "at": [
+      3.0,
+      2.0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 2.35,
+    "az1": 2.7,
+    "rad0": 6.2,
+    "rad1": 5.6,
+    "dy0": 0.6,
+    "dy1": 0.5,
+    "fov0": 42.0,
+    "fov1": 39.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "track"
+    ],
+    "velocity_arrows": false,
+    "caption": "A squad never goes into a fight with"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 2.35,
+   "az1": 2.7,
+   "rad0": 6.2,
+   "rad1": 5.6,
+   "dy0": 0.6,
+   "dy1": 0.5,
+   "fov0": 42.0,
+   "fov1": 39.0,
+   "cam": {
+    "type": "follow",
+    "target": "scene",
+    "az": 2.35,
+    "az1": 2.7,
+    "rad": 6.2,
+    "rad1": 5.6,
+    "dy": 0.6,
+    "fov": 42,
+    "dy1": 0.5,
+    "fov1": 39.0
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "scene",
+     "text": "FOUR SIGNALS",
+     "dx": 50,
+     "dy": -60
+    },
+    {
+     "kind": "path",
+     "points": [
+      [
+       -0.8,
+       0.05,
+       0
+      ],
+      [
+       0.8,
+       0.05,
+       0
+      ]
+     ],
+     "colour": "#4CD7F0"
+    }
+   ]
+  },
+  {
+   "t0": 10.182,
+   "t1": 13.853,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Four small ammo_box props set in a low line on brown dirt, with a wooden_crate_01 marking the lead position.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 10.182,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "one way to talk. It goes in with four signals",
+   "words": [
+    {
+     "word": "one",
+     "start": 10.182,
+     "end": 10.45
+    },
+    {
+     "word": "way",
+     "start": 10.45,
+     "end": 10.719
+    },
+    {
+     "word": "to",
+     "start": 10.719,
+     "end": 10.898
+    },
+    {
+     "word": "talk.",
+     "start": 10.898,
+     "end": 11.345
+    },
+    {
+     "word": "It",
+     "start": 11.345,
+     "end": 11.524
+    },
+    {
+     "word": "goes",
+     "start": 11.524,
+     "end": 11.882
+    },
+    {
+     "word": "in",
+     "start": 11.882,
+     "end": 12.061
+    },
+    {
+     "word": "with",
+     "start": 12.061,
+     "end": 12.419
+    },
+    {
+     "word": "four",
+     "start": 12.419,
+     "end": 12.777
+    },
+    {
+     "word": "signals",
+     "start": 12.777,
+     "end": 13.403
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "ammo_box",
+     "at": [
+      -1.2,
+      0
+     ]
+    },
+    {
+     "id": "ammo_box",
+     "at": [
+      -0.4,
+      0
+     ]
+    },
+    {
+     "id": "ammo_box",
+     "at": [
+      0.4,
+      0
+     ]
+    },
+    {
+     "id": "ammo_box",
+     "at": [
+      1.2,
+      0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      -1.9,
+      -0.75
+     ]
+    },
+    {
+     "id": "potted_plant_01",
+     "at": [
+      3.0,
+      2.0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 2.35,
+    "az1": 2.7,
+    "rad0": 6.2,
+    "rad1": 5.6,
+    "dy0": 0.6,
+    "dy1": 0.5,
+    "fov0": 42.0,
+    "fov1": 39.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "track"
+    ],
+    "velocity_arrows": false,
+    "caption": "one way to talk. It goes in with four signals"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 2.35,
+   "az1": 2.7,
+   "rad0": 6.2,
+   "rad1": 5.6,
+   "dy0": 0.6,
+   "dy1": 0.5,
+   "fov0": 42.0,
+   "fov1": 39.0,
+   "cam": {
+    "type": "follow",
+    "target": "scene",
+    "az": 2.35,
+    "az1": 2.7,
+    "rad": 6.2,
+    "rad1": 5.6,
+    "dy": 0.6,
+    "fov": 42,
+    "dy1": 0.5,
+    "fov1": 39.0
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "scene",
+     "text": "FOUR SIGNALS",
+     "dx": 50,
+     "dy": -60
+    },
+    {
+     "kind": "path",
+     "points": [
+      [
+       -0.8,
+       0.05,
+       0
+      ],
+      [
+       0.8,
+       0.05,
+       0
+      ]
+     ],
+     "colour": "#4CD7F0"
+    }
+   ]
+  },
+  {
+   "t0": 13.853,
+   "t1": 17.098,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "One green flare mark rising above a low mud wall built from wooden_crate_01 props, with a bolt_action_rifle_7_62 on the dirt.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 13.853,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "One green flare says the machine gun has stopped",
+   "words": [
+    {
+     "word": "One",
+     "start": 13.853,
+     "end": 14.063
+    },
+    {
+     "word": "green",
+     "start": 14.063,
+     "end": 14.412
+    },
+    {
+     "word": "flare",
+     "start": 14.412,
+     "end": 14.761
+    },
+    {
+     "word": "says",
+     "start": 14.761,
+     "end": 15.041
+    },
+    {
+     "word": "the",
+     "start": 15.041,
+     "end": 15.25
+    },
+    {
+     "word": "machine",
+     "start": 15.25,
+     "end": 15.739
+    },
+    {
+     "word": "gun",
+     "start": 15.739,
+     "end": 15.949
+    },
+    {
+     "word": "has",
+     "start": 15.949,
+     "end": 16.159
+    },
+    {
+     "word": "stopped",
+     "start": 16.159,
+     "end": 16.648
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      -1.0,
+      -0.5
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.5
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "id": "bolt_action_rifle_7_62",
+     "at": [
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "id": "potted_plant_01",
+     "at": [
+      3.0,
+      2.0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "One green flare says the machine gun has stopped"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0,
+   "cam": {
+    "type": "tactical",
+    "target": "scene",
+    "az": 1.35,
+    "az1": 1.0,
+    "rad": 7.6,
+    "rad1": 8.2,
+    "dy": 1.45,
+    "fov": 36,
+    "dy1": 1.75,
+    "fov1": 34.0
+   },
+   "annot": [
+    {
+     "kind": "badge",
+     "at": "scene",
+     "text": "ONE GREEN",
+     "dx": -30,
+     "dy": -70
+    },
+    {
+     "kind": "arrow",
+     "from": [
+      0.4,
+      0.05,
+      0
+     ],
+     "to": [
+      0.4,
+      1.2,
+      0
+     ],
+     "label": "FLARE"
+    }
+   ]
+  },
+  {
+   "t0": 17.098,
+   "t1": 21.26,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "One green flare mark rising above a low mud wall built from wooden_crate_01 props, with a bolt_action_rifle_7_62 on the dirt.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 17.098,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "A runner carries the word on foot when the signal is longer",
+   "words": [
+    {
+     "word": "A",
+     "start": 17.098,
+     "end": 17.175
+    },
+    {
+     "word": "runner",
+     "start": 17.175,
+     "end": 17.639
+    },
+    {
+     "word": "carries",
+     "start": 17.639,
+     "end": 18.181
+    },
+    {
+     "word": "the",
+     "start": 18.181,
+     "end": 18.413
+    },
+    {
+     "word": "word",
+     "start": 18.413,
+     "end": 18.722
+    },
+    {
+     "word": "on",
+     "start": 18.722,
+     "end": 18.877
+    },
+    {
+     "word": "foot",
+     "start": 18.877,
+     "end": 19.186
+    },
+    {
+     "word": "when",
+     "start": 19.186,
+     "end": 19.495
+    },
+    {
+     "word": "the",
+     "start": 19.495,
+     "end": 19.727
+    },
+    {
+     "word": "signal",
+     "start": 19.727,
+     "end": 20.191
+    },
+    {
+     "word": "is",
+     "start": 20.191,
+     "end": 20.346
+    },
+    {
+     "word": "longer",
+     "start": 20.346,
+     "end": 20.81
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      -1.0,
+      -0.5
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.5
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      1.0,
+      -0.5
+     ]
+    },
+    {
+     "id": "bolt_action_rifle_7_62",
+     "at": [
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "id": "potted_plant_01",
+     "at": [
+      3.0,
+      2.0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "A runner carries the word on foot when the signal is longer"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0,
+   "cam": {
+    "type": "tactical",
+    "target": "scene",
+    "az": 1.35,
+    "az1": 1.0,
+    "rad": 7.6,
+    "rad1": 8.2,
+    "dy": 1.45,
+    "fov": 36,
+    "dy1": 1.75,
+    "fov1": 34.0
+   },
+   "annot": [
+    {
+     "kind": "badge",
+     "at": "scene",
+     "text": "ONE GREEN",
+     "dx": -30,
+     "dy": -70
+    },
+    {
+     "kind": "arrow",
+     "from": [
+      0.4,
+      0.05,
+      0
+     ],
+     "to": [
+      0.4,
+      1.2,
+      0
+     ],
+     "label": "FLARE"
+    }
+   ]
+  },
+  {
+   "t0": 21.26,
+   "t1": 25.401,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "An open metal_toolbox radio case with a dark boombox screen, set against a long mud wall of stacked wooden_crate_01 props.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 21.26,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "If nothing gets through, every soldier already knows the goal",
+   "words": [
+    {
+     "word": "If",
+     "start": 21.26,
+     "end": 21.402
+    },
+    {
+     "word": "nothing",
+     "start": 21.402,
+     "end": 21.899
+    },
+    {
+     "word": "gets",
+     "start": 21.899,
+     "end": 22.183
+    },
+    {
+     "word": "through,",
+     "start": 22.183,
+     "end": 22.75
+    },
+    {
+     "word": "every",
+     "start": 22.75,
+     "end": 23.105
+    },
+    {
+     "word": "soldier",
+     "start": 23.105,
+     "end": 23.602
+    },
+    {
+     "word": "already",
+     "start": 23.602,
+     "end": 24.099
+    },
+    {
+     "word": "knows",
+     "start": 24.099,
+     "end": 24.454
+    },
+    {
+     "word": "the",
+     "start": 24.454,
+     "end": 24.667
+    },
+    {
+     "word": "goal",
+     "start": 24.667,
+     "end": 24.951
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "metal_toolbox",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "boombox",
+     "at": [
+      0.2,
+      0.5
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      -1.5,
+      -0.8
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      1.5,
+      -0.8
+     ]
+    },
+    {
+     "id": "potted_plant_01",
+     "at": [
+      3.0,
+      2.0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.55,
+    "az1": 1.3,
+    "rad0": 5.8,
+    "rad1": 5.1,
+    "dy0": 0.55,
+    "dy1": 0.45,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "chase"
+    ],
+    "velocity_arrows": false,
+    "caption": "If nothing gets through, every soldier already knows the goal"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.55,
+   "az1": 1.3,
+   "rad0": 5.8,
+   "rad1": 5.1,
+   "dy0": 0.55,
+   "dy1": 0.45,
+   "fov0": 44.0,
+   "fov1": 41.0,
+   "cam": {
+    "type": "cut_in",
+    "target": "scene",
+    "az": 1.55,
+    "az1": 1.3,
+    "rad": 5.8,
+    "rad1": 5.1,
+    "dy": 0.55,
+    "fov": 44,
+    "dy1": 0.45,
+    "fov1": 41.0
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "scene",
+     "text": "GOAL",
+     "dx": 45,
+     "dy": -55
+    },
+    {
+     "kind": "badge",
+     "at": "scene",
+     "text": "ATTACK",
+     "dx": -40,
+     "dy": 60
+    }
+   ]
+  },
+  {
+   "t0": 25.401,
+   "t1": 29.627,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "An open metal_toolbox radio case with a dark boombox screen, set against a long mud wall of stacked wooden_crate_01 props.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 25.401,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "The jammer killed the radios, yet the attack arrived anyway",
+   "words": [
+    {
+     "word": "The",
+     "start": 25.401,
+     "end": 25.628
+    },
+    {
+     "word": "jammer",
+     "start": 25.628,
+     "end": 26.081
+    },
+    {
+     "word": "killed",
+     "start": 26.081,
+     "end": 26.534
+    },
+    {
+     "word": "the",
+     "start": 26.534,
+     "end": 26.76
+    },
+    {
+     "word": "radios,",
+     "start": 26.76,
+     "end": 27.289
+    },
+    {
+     "word": "yet",
+     "start": 27.289,
+     "end": 27.516
+    },
+    {
+     "word": "the",
+     "start": 27.516,
+     "end": 27.742
+    },
+    {
+     "word": "attack",
+     "start": 27.742,
+     "end": 28.195
+    },
+    {
+     "word": "arrived",
+     "start": 28.195,
+     "end": 28.724
+    },
+    {
+     "word": "anyway",
+     "start": 28.724,
+     "end": 29.177
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "metal_toolbox",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "boombox",
+     "at": [
+      0.2,
+      0.5
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      -1.5,
+      -0.8
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      1.5,
+      -0.8
+     ]
+    },
+    {
+     "id": "potted_plant_01",
+     "at": [
+      3.0,
+      2.0
+     ]
+    },
+    {
+     "id": "wooden_crate_01",
+     "at": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.55,
+    "az1": 1.3,
+    "rad0": 5.8,
+    "rad1": 5.1,
+    "dy0": 0.55,
+    "dy1": 0.45,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "chase"
+    ],
+    "velocity_arrows": false,
+    "caption": "The jammer killed the radios, yet the attack arrived anyway"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.55,
+   "az1": 1.3,
+   "rad0": 5.8,
+   "rad1": 5.1,
+   "dy0": 0.55,
+   "dy1": 0.45,
+   "fov0": 44.0,
+   "fov1": 41.0,
+   "cam": {
+    "type": "cut_in",
+    "target": "scene",
+    "az": 1.55,
+    "az1": 1.3,
+    "rad": 5.8,
+    "rad1": 5.1,
+    "dy": 0.55,
+    "fov": 44,
+    "dy1": 0.45,
+    "fov1": 41.0
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "scene",
+     "text": "GOAL",
+     "dx": 45,
+     "dy": -55
+    },
+    {
+     "kind": "badge",
+     "at": "scene",
+     "text": "ATTACK",
+     "dx": -40,
+     "dy": 60
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "flare",
+   "kind": "arrow",
+   "colour": "#57D98A",
+   "path": [
+    [
+     0,
+     0.3,
+     -0.4
+    ],
+    [
+     0,
+     2.2,
+     -0.4
+    ]
+   ],
+   "t0": 13.85,
+   "t1": 21.26
+  },
+  {
+   "id": "runner",
+   "kind": "human",
+   "colour": "#4CD7F0",
+   "path": [
+    [
+     1.6,
+     0,
+     0.2
+    ],
+    [
+     -1.6,
+     0,
+     0.2
+    ]
+   ],
+   "t0": 17.1,
+   "t1": 25.4
+  }
+ ],
+ "props": [
+  {
+   "id": "potted_plant_01",
+   "at": [
+    3.0,
+    2.0
+   ]
+  },
+  {
+   "id": "wooden_crate_01",
+   "at": [
+    0,
+    -0.75
+   ]
+  }
+ ],
+ "road": null,
+ "v2": true,
+ "set": {
+  "mat": {
+   "size": [
+    16,
+    24
+   ],
+   "colour": "#1b2e49",
+   "grid": "#3a608c",
+   "cell": 1.0
+  },
+  "table": {
+   "enabled": true,
+   "colour": "#4a3626"
+  }
+ },
+ "caption": {
+  "size": 0.04,
+  "y": 0.795,
+  "emphasis": [
+   "STATIC",
+   "GREEN",
+   "GOAL"
+  ]
+ },
+ "lookHash": "f1705b0b962044ec"
+}

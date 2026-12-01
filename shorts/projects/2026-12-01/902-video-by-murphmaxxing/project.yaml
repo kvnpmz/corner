@@ -1,0 +1,119 @@
+# revised by role b for a tabletop diorama
+id: "902-video-by-murphmaxxing"
+voice: am_michael
+model: ""
+support: ""
+kicker: "SHORT 902"
+floor: studio_dark
+light: soft_key
+runtime: fast
+renderer: raea
+rig: studio
+res: hd
+style: diorama
+emphasis: [GOD, OPUS, OMEGA, PROMPT]
+props:
+  - {id: potted_plant_01, at: [0, 0]}
+  - {id: wooden_crate_01, at: [0, -0.75]}
+  - {id: Camera_01, at: [1.3, 2.4]}
+set:
+  mat: {size: [16, 24], colour: "#1b2e49", grid: "#3a608c", cell: 1.0}
+  table: {enabled: true, colour: "#4a3626"}
+  props:
+    - {kind: marker, at: [0, 3.0], colour: "#FFC24B"}
+    - {kind: barrier, at: [-1.2, 0.5], size: [0.2, 0.5, 1.5]}
+    - {kind: target, at: [1.2, -3.2], size: [0.1, 1.0, 0.1]}
+actors:
+  - id: card
+    kind: block
+    colour: "#FFC24B"
+    path: [[0, 0.1, 3.2], [0, 0.1, 1.0], [0, 0.1, -1.0], [0, 0.1, -3.2]]
+    t0: 0.0
+    t1: 32.0
+    ease: smooth
+    loop: true
+scenes:
+  - shot: diagram
+    device: cut_reveal
+    text: "This Claude Code GOD MODE diagram puts Opus 5.5 in charge and orchestrates Haiku agents through a clear setup."
+    visual_prompt: "A dark studio diagram board titled CLAUDE CODE GOD MODE with an OPUS 5.5 box linked to three Haiku agent cards"
+    marks:
+      - {kind: ring, at: [0, 3.0], r: 0.6, colour: "#FFC24B"}
+      - {kind: bar, from: [-0.9, 1.4], to: [0.9, 1.4], colour: "#4CD7F0"}
+    cam:
+      type: three_quarter
+      target: card
+      az: 1.3
+      az1: 1.2
+      rad: 6.0
+      rad1: 5.8
+      dy: 1.6
+      fov: 36
+      at: [0, 0.5, 2.0]
+      distance: 11
+    annot:
+      - {kind: label, at: card, text: "OPUS 5.5", dx: 40, dy: -50}
+      - {kind: ring, at: card, r0: 0.3, r1: 1.0, colour: "#FFC24B"}
+  - shot: product
+    device: count_up
+    text: "You get better results and save more on API costs at the same time with these model prices."
+    visual_prompt: "A light pricing panel listing Claude Opus, Sonnet, and Haiku rows with dollar per million token prices"
+    marks:
+      - {kind: ring, at: [0.2, 1.0], r: 0.5, colour: "#4CD7F0"}
+      - {kind: bar, from: [-1.0, 0.0], to: [1.0, 0.0], colour: "#FFC24B"}
+    cam:
+      type: three_quarter
+      target: card
+      az: 1.4
+      az1: 1.3
+      rad: 5.6
+      rad1: 5.4
+      dy: 1.4
+      fov: 38
+      at: [0.2, 0.5, 1.0]
+      distance: 10
+    annot:
+      - {kind: label, at: card, text: "PER MTOK", dx: 45, dy: -45}
+      - {kind: arrow, from: card, to: [1.0, 0.4, -1.0], label: COST}
+  - shot: detail
+    device: cut_reveal
+    text: "So I tweaked the setup and I call it the Omega Agent Orchestration for Claude Code."
+    visual_prompt: "A studio close view of a creator panel with a title card reading OMEGA on a dark floor"
+    marks:
+      - {kind: disc, at: [0, -1.0], r: 0.4, colour: "#FFC24B"}
+      - {kind: arrow, from: [0.4, 0.05, -0.5], to: [0.4, 0.05, -2.0], colour: "#4CD7F0"}
+    cam:
+      type: cut_in
+      target: card
+      az: 1.2
+      az1: 1.15
+      rad: 4.8
+      rad1: 4.6
+      dy: 1.2
+      fov: 40
+      at: [0, 0.6, -1.0]
+      distance: 8
+    annot:
+      - {kind: label, at: card, text: "OMEGA", dx: 35, dy: -55}
+      - {kind: ring, at: card, r0: 0.3, r1: 1.0, colour: "#FFC24B"}
+  - shot: reveal
+    device: none
+    text: "If you comment prompt, I will send the whole guide on how to set all this up for you."
+    visual_prompt: "A studio guide card titled CLAUDE CODE GOD MODE shown with a small camera prop on a dark floor"
+    marks:
+      - {kind: ring, at: [1.3, 2.4], r: 0.45, colour: "#FFC24B"}
+      - {kind: bar, from: [-1.0, -2.4], to: [1.0, -2.4], colour: "#4CD7F0"}
+    cam:
+      type: tactical
+      target: card
+      az: 1.5
+      az1: 1.45
+      rad: 6.4
+      rad1: 6.2
+      dy: 1.7
+      fov: 36
+      at: [0.5, 0.5, 1.0]
+      distance: 12
+    annot:
+      - {kind: label, at: card, text: "GUIDE", dx: 40, dy: -50}
+      - {kind: ring, at: card, r0: 0.3, r1: 1.2, colour: "#4CD7F0"}

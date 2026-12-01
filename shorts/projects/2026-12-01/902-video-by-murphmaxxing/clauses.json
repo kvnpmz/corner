@@ -1,0 +1,60 @@
+{
+ "clauses": [
+  {
+   "id": "c01",
+   "scene": "c01",
+   "text": "This Claude Code GOD MODE diagram puts Opus",
+   "shot": "diagram",
+   "visual_prompt": "A dark studio diagram board titled CLAUDE CODE GOD MODE with an OPUS 5.5 box linked to three Haiku agent cards"
+  },
+  {
+   "id": "c02",
+   "scene": "c02",
+   "text": "5.5 in charge and orchestrates Haiku agents through a clear setup",
+   "shot": "diagram",
+   "visual_prompt": "A dark studio diagram board titled CLAUDE CODE GOD MODE with an OPUS 5.5 box linked to three Haiku agent cards"
+  },
+  {
+   "id": "c03",
+   "scene": "c03",
+   "text": "You get better results and save more on",
+   "shot": "product",
+   "visual_prompt": "A light pricing panel listing Claude Opus, Sonnet, and Haiku rows with dollar per million token prices"
+  },
+  {
+   "id": "c04",
+   "scene": "c04",
+   "text": "API costs at the same time with these model prices",
+   "shot": "product",
+   "visual_prompt": "A light pricing panel listing Claude Opus, Sonnet, and Haiku rows with dollar per million token prices"
+  },
+  {
+   "id": "c05",
+   "scene": "c05",
+   "text": "So I tweaked the setup and I call",
+   "shot": "detail",
+   "visual_prompt": "A studio close view of a creator panel with a title card reading OMEGA on a dark floor"
+  },
+  {
+   "id": "c06",
+   "scene": "c06",
+   "text": "it the Omega Agent Orchestration for Claude Code",
+   "shot": "detail",
+   "visual_prompt": "A studio close view of a creator panel with a title card reading OMEGA on a dark floor"
+  },
+  {
+   "id": "c07",
+   "scene": "c07",
+   "text": "If you comment prompt, I will send the",
+   "shot": "reveal",
+   "visual_prompt": "A studio guide card titled CLAUDE CODE GOD MODE shown with a small camera prop on a dark floor"
+  },
+  {
+   "id": "c08",
+   "scene": "c08",
+   "text": "whole guide on how to set all this up for you",
+   "shot": "reveal",
+   "visual_prompt": "A studio guide card titled CLAUDE CODE GOD MODE shown with a small camera prop on a dark floor"
+  }
+ ]
+}
