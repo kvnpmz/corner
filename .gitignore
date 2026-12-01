@@ -1,0 +1,66 @@
+# rebuildable or large: do not track
+node_modules/
+venv/
+voices/
+apps/
+
+# generated media
+shorts/projects/*/*/frames/
+shorts/projects/*/*/edit/
+shorts/projects/*/*/out/
+scene3d/frames/
+scene3d/smoke/
+scene3d/test_full/
+**/*.wav
+
+# logs and scratch
+**/*.log
+pilot/
+Applications
+__pycache__/
+*.pyc
+tank3d/frames/
+tank3d/stills/
+tank3d/det/
+tank3d/review/
+vidkit/projects/*/frames/
+vidkit/projects/*/det/
+vidkit/projects/*/stills/
+
+# oversized generated media: keep local, do not commit
+*.mp4
+*.webm
+*.mkv
+*.mov
+/enemy.webm
+
+# large vendored binaries and distributions
+/tools/raea-dist/
+/assets/shelf/
+/demo2d/frames/
+
+# locally installed tools/skills: never commit
+/tools/rea-video/
+/tools/watch-skill-venv/
+
+# generated outputs, local references, and imported media
+# keep source files under tmp/ and shorts/lab/, ignore everything else there
+/tmp/**
+!/tmp/**/
+!/tmp/**/*.py
+!/tmp/**/*.tsx
+!/tmp/**/*.md
+!/tmp/**/*.json
+/tmp/ecc/
+/shorts/publish/
+/shorts/lab/**
+!/shorts/lab/**/
+!/shorts/lab/**/*.py
+!/shorts/lab/**/*.tsx
+!/shorts/lab/**/*.md
+!/shorts/lab/**/*.json
+/shorts/ref/
+/shorts/projects/*/*/media/
+
+# local nested checkout; register as a submodule explicitly if needed
+/rea-video/
