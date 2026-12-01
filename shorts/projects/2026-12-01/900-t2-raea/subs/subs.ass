@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,4,3,2,40,40,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.63,Cap,,0,0,0,,A curveball seems to\Nfall off a table.
+Dialogue: 0,0:00:02.63,0:00:03.99,Cap,,0,0,0,,It looks like magic
+Dialogue: 0,0:00:04.54,0:00:06.69,Cap,,0,0,0,,The ball drops because\Nit spins as it
+Dialogue: 0,0:00:07.61,0:00:10.02,Cap,,0,0,0,,The pitcher snaps his\Nwrist at release.
+Dialogue: 0,0:00:10.02,0:00:11.01,Cap,,0,0,0,,The ball leaves
+Dialogue: 0,0:00:11.56,0:00:13.39,Cap,,0,0,0,,his grip with strong\Nbackspin.
+Dialogue: 0,0:00:13.39,0:00:15.62,Cap,,0,0,0,,It spins two thousand\Ntimes a minute
+Dialogue: 0,0:00:16.17,0:00:18.53,Cap,,0,0,0,,Air pushes on the\Nspinning seams.
+Dialogue: 0,0:00:18.53,0:00:19.14,Cap,,0,0,0,,One side
+Dialogue: 0,0:00:19.69,0:00:21.51,Cap,,0,0,0,,meets more air than the\Nother.
+Dialogue: 0,0:00:21.51,0:00:22.51,Cap,,0,0,0,,The path bends,
+Dialogue: 0,0:00:22.51,0:00:23.20,Cap,,0,0,0,,then drops
+Dialogue: 0,0:00:23.75,0:00:26.09,Cap,,0,0,0,,The batter swings where\Nthe ball was.
+Dialogue: 0,0:00:26.80,0:00:28.91,Cap,,0,0,0,,crosses the plate low\Nand late.
+Dialogue: 0,0:00:29.33,0:00:30.10,Cap,,0,0,0,,not speed,
+Dialogue: 0,0:00:30.10,0:00:31.03,Cap,,0,0,0,,made the drop

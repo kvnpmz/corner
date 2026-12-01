@@ -1,0 +1,7 @@
+STEP ok doctor 15 checks, port ok, crafts: designcraft effectcraft soundcraft
+STEP ok guard 15 files match the seal
+STEP ok frames 851 png frames=851 ms_per_frame=93
+STEP ok verify 8 scenes, 851 frames, seen: human
+STEP ok edit mix 28.37 s, 8 clips
+STEP ok export 009-survive-drone-threat.mp4 2.5 MB
+STEP ok check 28.4 s 2.5 MB 720x1280 audio=aac

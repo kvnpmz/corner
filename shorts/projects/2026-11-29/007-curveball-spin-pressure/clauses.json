@@ -1,0 +1,130 @@
+{
+ "clauses": [
+  {
+   "id": "c01",
+   "scene": "c01",
+   "text": "Watch two baseballs fly side by side. One",
+   "shot": "wide",
+   "visual_prompt": "Watch two baseballs fly side by side. One"
+  },
+  {
+   "id": "c02",
+   "scene": "c02",
+   "text": "spins and curves to the side. The other",
+   "shot": "wide",
+   "visual_prompt": "spins and curves to the side. The other"
+  },
+  {
+   "id": "c03",
+   "scene": "c03",
+   "text": "flies straight, with no spin at all, together",
+   "shot": "wide",
+   "visual_prompt": "flies straight, with no spin at all, together"
+  },
+  {
+   "id": "c04",
+   "scene": "c04",
+   "text": "Look at the red seams on the spinning",
+   "shot": "track",
+   "visual_prompt": "Look at the red seams on the spinning"
+  },
+  {
+   "id": "c05",
+   "scene": "c05",
+   "text": "ball. They spin around and around again, so",
+   "shot": "track",
+   "visual_prompt": "ball. They spin around and around again, so"
+  },
+  {
+   "id": "c06",
+   "scene": "c06",
+   "text": "you can now clearly see the bright spin",
+   "shot": "track",
+   "visual_prompt": "you can now clearly see the bright spin"
+  },
+  {
+   "id": "c07",
+   "scene": "c07",
+   "text": "That spin drags air around the ball. On",
+   "shot": "chase",
+   "visual_prompt": "That spin drags air around the ball. On"
+  },
+  {
+   "id": "c08",
+   "scene": "c08",
+   "text": "one side the air flows faster, and on",
+   "shot": "chase",
+   "visual_prompt": "one side the air flows faster, and on"
+  },
+  {
+   "id": "c09",
+   "scene": "c09",
+   "text": "the other side it flows slower. Two streams flow at different speeds",
+   "shot": "chase",
+   "visual_prompt": "the other side it flows slower. Two streams flow at different speeds"
+  },
+  {
+   "id": "c10",
+   "scene": "c10",
+   "text": "Fast flowing air means low pressure. The slower",
+   "shot": "aerial",
+   "visual_prompt": "Fast flowing air means low pressure. The slower"
+  },
+  {
+   "id": "c11",
+   "scene": "c11",
+   "text": "air on the other side holds higher pressure",
+   "shot": "aerial",
+   "visual_prompt": "air on the other side holds higher pressure"
+  },
+  {
+   "id": "c12",
+   "scene": "c12",
+   "text": "so the two sides are not equal at all",
+   "shot": "aerial",
+   "visual_prompt": "so the two sides are not equal at all"
+  },
+  {
+   "id": "c13",
+   "scene": "c13",
+   "text": "The pressure difference pushes the ball to the low pressure side",
+   "shot": "two",
+   "visual_prompt": "The pressure difference pushes the ball to the low pressure side"
+  },
+  {
+   "id": "c14",
+   "scene": "c14",
+   "text": "That steady push is what makes the ball",
+   "shot": "two",
+   "visual_prompt": "That steady push is what makes the ball"
+  },
+  {
+   "id": "c15",
+   "scene": "c15",
+   "text": "curve. The ball bends to the low side",
+   "shot": "two",
+   "visual_prompt": "curve. The ball bends to the low side"
+  },
+  {
+   "id": "c16",
+   "scene": "c16",
+   "text": "So the spin makes a pressure difference across the ball",
+   "shot": "wide",
+   "visual_prompt": "So the spin makes a pressure difference across the ball"
+  },
+  {
+   "id": "c17",
+   "scene": "c17",
+   "text": "and that pressure difference is exactly why a",
+   "shot": "wide",
+   "visual_prompt": "and that pressure difference is exactly why a"
+  },
+  {
+   "id": "c18",
+   "scene": "c18",
+   "text": "curveball curves. You can see the bend clearly",
+   "shot": "wide",
+   "visual_prompt": "curveball curves. You can see the bend clearly"
+  }
+ ]
+}

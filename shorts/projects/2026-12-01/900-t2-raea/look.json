@@ -1,0 +1,1332 @@
+{
+ "v2": true,
+ "id": "003-curveball-spin-drop",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 31.483
+ },
+ "draft": false,
+ "quality": {
+  "shadows": true,
+  "antialias": true
+ },
+ "light": {
+  "hemi": 1.05,
+  "key": 3.1,
+  "fill": 1.0,
+  "rim": 2.1
+ },
+ "res": "hd",
+ "runtime": {
+  "name": "fast",
+  "min": 28,
+  "max": 32,
+  "words": 80
+ },
+ "caption": {
+  "size": 0.038,
+  "y": 0.855,
+  "emphasis": [
+   "MAGIC",
+   "BACKSPIN",
+   "SNAP",
+   "2000",
+   "BEND",
+   "DROP",
+   "LATE",
+   "LOW"
+  ]
+ },
+ "set": {
+  "scale": 1.0,
+  "mat": {
+   "size": [
+    16,
+    24
+   ],
+   "colour": "#1b2e49",
+   "grid": "#3a608c",
+   "cell": 1.0
+  },
+  "table": {
+   "enabled": true,
+   "colour": "#4a3626"
+  },
+  "walls": [],
+  "props": [
+   {
+    "kind": "mound",
+    "at": [
+     0,
+     8.2
+    ],
+    "r": 1.5,
+    "h": 0.2,
+    "colour": "#cfd6e2"
+   },
+   {
+    "kind": "plate",
+    "at": [
+     0,
+     -2.0
+    ],
+    "colour": "#eef2f8"
+   }
+  ]
+ },
+ "actors": [
+  {
+   "id": "ball",
+   "kind": "sphere",
+   "radius": 0.16,
+   "seams": true,
+   "colour": "#f4f6fa",
+   "seamColour": "#d8455a",
+   "path": [
+    [
+     0.1,
+     1.3,
+     7.4
+    ],
+    [
+     0.2,
+     0.95,
+     4.4
+    ],
+    [
+     0.62,
+     0.62,
+     0.6
+    ],
+    [
+     0.34,
+     0.32,
+     -1.95
+    ]
+   ],
+   "t0": 6.4,
+   "t1": 31.2,
+   "ease": "smooth",
+   "loop": false,
+   "spin": [
+    5.0,
+    11.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pitcher",
+   "kind": "human",
+   "colour": "#2f6f9f",
+   "at": [
+    0,
+    0,
+    8.4
+   ],
+   "yaw": 3.14159,
+   "pose": "windup",
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "windup"
+    },
+    {
+     "t": 7.3,
+     "pose": "shoot"
+    },
+    {
+     "t": 8.8,
+     "pose": "stand"
+    }
+   ]
+  },
+  {
+   "id": "batter",
+   "kind": "human",
+   "colour": "#b4453a",
+   "at": [
+    1.15,
+    0,
+    -2.3
+   ],
+   "yaw": -0.55,
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand"
+    },
+    {
+     "t": 23.8,
+     "pose": "swing"
+    },
+    {
+     "t": 25.6,
+     "pose": "stand"
+    }
+   ]
+  },
+  {
+   "id": "catcher",
+   "kind": "human",
+   "colour": "#3f7f5f",
+   "at": [
+    0.0,
+    0,
+    -3.7
+   ],
+   "yaw": 0.0,
+   "pose": "crouch"
+  }
+ ],
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 4.439,
+   "text": "A curveball seems to fall off a table. It looks like magic",
+   "words": [
+    {
+     "word": "A",
+     "start": 0.0,
+     "end": 0.085
+    },
+    {
+     "word": "curveball",
+     "start": 0.085,
+     "end": 0.849
+    },
+    {
+     "word": "seems",
+     "start": 0.849,
+     "end": 1.273
+    },
+    {
+     "word": "to",
+     "start": 1.273,
+     "end": 1.443
+    },
+    {
+     "word": "fall",
+     "start": 1.443,
+     "end": 1.782
+    },
+    {
+     "word": "off",
+     "start": 1.782,
+     "end": 2.037
+    },
+    {
+     "word": "a",
+     "start": 2.037,
+     "end": 2.122
+    },
+    {
+     "word": "table.",
+     "start": 2.122,
+     "end": 2.631
+    },
+    {
+     "word": "It",
+     "start": 2.631,
+     "end": 2.801
+    },
+    {
+     "word": "looks",
+     "start": 2.801,
+     "end": 3.225
+    },
+    {
+     "word": "like",
+     "start": 3.225,
+     "end": 3.565
+    },
+    {
+     "word": "magic",
+     "start": 3.565,
+     "end": 3.989
+    }
+   ],
+   "device": "none",
+   "cam": {
+    "type": "three_quarter",
+    "target": [
+     0.0,
+     1.05,
+     8.0
+    ],
+    "az": -1.95,
+    "az1": -1.8,
+    "rad": 5.2,
+    "rad1": 4.7,
+    "fov": 38,
+    "dy": 2.5,
+    "dy1": 2.2
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "ball",
+     "text": "Curveball",
+     "sub": "looks like magic",
+     "dx": -34,
+     "dy": -122,
+     "colour": "#F2F6FF",
+     "size": 0.02
+    }
+   ],
+   "visual_prompt": "diorama mound, pitcher holding a white baseball, top light, slow push in",
+   "subject": {
+    "actor": "ball",
+    "ease": "smooth",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "camera": {
+    "az0": -1.95,
+    "az1": -1.8,
+    "rad0": 5.2,
+    "rad1": 4.7,
+    "dy0": 2.5,
+    "dy1": 2.2,
+    "fov0": 38.0,
+    "fov1": 38.0,
+    "shake": 0.0
+   },
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand"
+    }
+   ],
+   "overlay": {}
+  },
+  {
+   "t0": 4.439,
+   "t1": 7.513,
+   "text": "The ball drops because it spins as it flies",
+   "words": [
+    {
+     "word": "The",
+     "start": 4.439,
+     "end": 4.664
+    },
+    {
+     "word": "ball",
+     "start": 4.664,
+     "end": 4.964
+    },
+    {
+     "word": "drops",
+     "start": 4.964,
+     "end": 5.339
+    },
+    {
+     "word": "because",
+     "start": 5.339,
+     "end": 5.863
+    },
+    {
+     "word": "it",
+     "start": 5.863,
+     "end": 6.013
+    },
+    {
+     "word": "spins",
+     "start": 6.013,
+     "end": 6.388
+    },
+    {
+     "word": "as",
+     "start": 6.388,
+     "end": 6.538
+    },
+    {
+     "word": "it",
+     "start": 6.538,
+     "end": 6.688
+    },
+    {
+     "word": "flies",
+     "start": 6.688,
+     "end": 7.063
+    }
+   ],
+   "device": "none",
+   "cam": {
+    "type": "cut_in",
+    "target": "ball",
+    "az": -1.25,
+    "az1": -1.05,
+    "rad": 2.1,
+    "rad1": 1.85,
+    "fov": 46
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "ball",
+     "text": "Backspin",
+     "dx": 56,
+     "dy": -58,
+     "colour": "#FFC24B",
+     "size": 0.021
+    },
+    {
+     "kind": "arrow",
+     "from": [
+      0.34,
+      1.52,
+      7.34
+     ],
+     "to": [
+      0.28,
+      0.96,
+      7.34
+     ],
+     "colour": "#4CD7F0",
+     "px": 4
+    },
+    {
+     "kind": "arrow",
+     "from": [
+      -0.34,
+      0.96,
+      7.34
+     ],
+     "to": [
+      -0.28,
+      1.52,
+      7.34
+     ],
+     "colour": "#4CD7F0",
+     "px": 4
+    }
+   ],
+   "visual_prompt": "macro of the baseball with red seams, backspin arrows, dark mat",
+   "subject": {
+    "actor": "ball",
+    "ease": "smooth",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "camera": {
+    "az0": -1.25,
+    "az1": -1.05,
+    "rad0": 2.1,
+    "rad1": 1.85,
+    "dy0": 0.546,
+    "dy1": 0.48100000000000004,
+    "fov0": 46.0,
+    "fov1": 46.0,
+    "shake": 0.0
+   },
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 4.439,
+     "pose": "stand"
+    }
+   ],
+   "overlay": {}
+  },
+  {
+   "t0": 7.513,
+   "t1": 11.462,
+   "text": "The pitcher snaps his wrist at release. The ball leaves",
+   "words": [
+    {
+     "word": "The",
+     "start": 7.513,
+     "end": 7.741
+    },
+    {
+     "word": "pitcher",
+     "start": 7.741,
+     "end": 8.274
+    },
+    {
+     "word": "snaps",
+     "start": 8.274,
+     "end": 8.654
+    },
+    {
+     "word": "his",
+     "start": 8.654,
+     "end": 8.882
+    },
+    {
+     "word": "wrist",
+     "start": 8.882,
+     "end": 9.262
+    },
+    {
+     "word": "at",
+     "start": 9.262,
+     "end": 9.414
+    },
+    {
+     "word": "release.",
+     "start": 9.414,
+     "end": 10.023
+    },
+    {
+     "word": "The",
+     "start": 10.023,
+     "end": 10.251
+    },
+    {
+     "word": "ball",
+     "start": 10.251,
+     "end": 10.555
+    },
+    {
+     "word": "leaves",
+     "start": 10.555,
+     "end": 11.012
+    }
+   ],
+   "device": "none",
+   "cam": {
+    "type": "three_quarter",
+    "target": [
+     0.1,
+     1.25,
+     7.15
+    ],
+    "az": -1.15,
+    "az1": -1.0,
+    "rad": 3.8,
+    "rad1": 3.4,
+    "fov": 38,
+    "dy": 1.5,
+    "dy1": 1.35
+   },
+   "annot": [
+    {
+     "kind": "arrow",
+     "from": [
+      0.12,
+      1.45,
+      7.1
+     ],
+     "to": [
+      0.18,
+      1.2,
+      5.7
+     ],
+     "colour": "#FFC24B",
+     "label": "SNAP",
+     "px": 6,
+     "dx": 26,
+     "dy": -4
+    }
+   ],
+   "visual_prompt": "pitcher releases, wrist snap arrow, ball leaves the hand",
+   "subject": {
+    "actor": "ball",
+    "ease": "smooth",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "camera": {
+    "az0": -1.15,
+    "az1": -1.0,
+    "rad0": 3.8,
+    "rad1": 3.4,
+    "dy0": 1.5,
+    "dy1": 1.35,
+    "fov0": 38.0,
+    "fov1": 38.0,
+    "shake": 0.0
+   },
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 7.513,
+     "pose": "stand"
+    }
+   ],
+   "overlay": {}
+  },
+  {
+   "t0": 11.462,
+   "t1": 16.072,
+   "text": "his grip with strong backspin. It spins two thousand times a minute",
+   "words": [
+    {
+     "word": "his",
+     "start": 11.462,
+     "end": 11.685
+    },
+    {
+     "word": "grip",
+     "start": 11.685,
+     "end": 11.982
+    },
+    {
+     "word": "with",
+     "start": 11.982,
+     "end": 12.279
+    },
+    {
+     "word": "strong",
+     "start": 12.279,
+     "end": 12.725
+    },
+    {
+     "word": "backspin.",
+     "start": 12.725,
+     "end": 13.393
+    },
+    {
+     "word": "It",
+     "start": 13.393,
+     "end": 13.542
+    },
+    {
+     "word": "spins",
+     "start": 13.542,
+     "end": 13.913
+    },
+    {
+     "word": "two",
+     "start": 13.913,
+     "end": 14.136
+    },
+    {
+     "word": "thousand",
+     "start": 14.136,
+     "end": 14.731
+    },
+    {
+     "word": "times",
+     "start": 14.731,
+     "end": 15.102
+    },
+    {
+     "word": "a",
+     "start": 15.102,
+     "end": 15.176
+    },
+    {
+     "word": "minute",
+     "start": 15.176,
+     "end": 15.622
+    }
+   ],
+   "device": "none",
+   "cam": {
+    "type": "arc",
+    "target": "ball",
+    "az": 0.55,
+    "az1": 1.45,
+    "rad": 2.9,
+    "rad1": 2.5,
+    "fov": 44
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "ball",
+     "text": "2,000 RPM",
+     "dx": 52,
+     "dy": -44,
+     "colour": "#FFC24B",
+     "size": 0.022
+    },
+    {
+     "kind": "path",
+     "points": [
+      [
+       0.1,
+       1.3,
+       7.4
+      ],
+      [
+       0.2,
+       0.95,
+       4.4
+      ],
+      [
+       0.62,
+       0.62,
+       0.6
+      ],
+      [
+       0.34,
+       0.32,
+       -1.95
+      ]
+     ],
+     "colour": "#4CD7F0",
+     "alpha": 0.45,
+     "dash": [
+      8,
+      12
+     ],
+     "px": 3,
+     "prog": [
+      0,
+      0.08
+     ]
+    }
+   ],
+   "visual_prompt": "ball in flight, arc camera, spin counter, dashed trail",
+   "subject": {
+    "actor": "ball",
+    "ease": "smooth",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "camera": {
+    "az0": 0.55,
+    "az1": 1.45,
+    "rad0": 2.9,
+    "rad1": 2.5,
+    "dy0": 0.638,
+    "dy1": 0.55,
+    "fov0": 44.0,
+    "fov1": 44.0,
+    "shake": 0.0
+   },
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 11.462,
+     "pose": "stand"
+    }
+   ],
+   "overlay": {}
+  },
+  {
+   "t0": 16.072,
+   "t1": 19.594,
+   "text": "Air pushes on the spinning seams. One side",
+   "words": [
+    {
+     "word": "Air",
+     "start": 16.072,
+     "end": 16.335
+    },
+    {
+     "word": "pushes",
+     "start": 16.335,
+     "end": 16.862
+    },
+    {
+     "word": "on",
+     "start": 16.862,
+     "end": 17.037
+    },
+    {
+     "word": "the",
+     "start": 17.037,
+     "end": 17.301
+    },
+    {
+     "word": "spinning",
+     "start": 17.301,
+     "end": 18.003
+    },
+    {
+     "word": "seams.",
+     "start": 18.003,
+     "end": 18.53
+    },
+    {
+     "word": "One",
+     "start": 18.53,
+     "end": 18.793
+    },
+    {
+     "word": "side",
+     "start": 18.793,
+     "end": 19.144
+    }
+   ],
+   "device": "none",
+   "cam": {
+    "type": "three_quarter",
+    "target": [
+     0.35,
+     0.75,
+     3.4
+    ],
+    "az": 0.05,
+    "az1": 0.15,
+    "rad": 4.8,
+    "rad1": 4.2,
+    "fov": 40,
+    "dy": 1.6,
+    "dy1": 1.45
+   },
+   "annot": [
+    {
+     "kind": "arrow",
+     "from": [
+      1.55,
+      0.95,
+      3.6
+     ],
+     "to": [
+      0.62,
+      0.78,
+      3.5
+     ],
+     "colour": "#4CD7F0",
+     "label": "AIR",
+     "px": 5,
+     "dx": 6,
+     "dy": -18
+    },
+    {
+     "kind": "label",
+     "at": "ball",
+     "text": "Seams catch air",
+     "dx": -36,
+     "dy": -104,
+     "colour": "#F2F6FF",
+     "size": 0.017
+    }
+   ],
+   "visual_prompt": "side view, air arrows into the spinning seams",
+   "subject": {
+    "actor": "ball",
+    "ease": "smooth",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "camera": {
+    "az0": 0.05,
+    "az1": 0.15,
+    "rad0": 4.8,
+    "rad1": 4.2,
+    "dy0": 1.6,
+    "dy1": 1.45,
+    "fov0": 40.0,
+    "fov1": 40.0,
+    "shake": 0.0
+   },
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 16.072,
+     "pose": "stand"
+    }
+   ],
+   "overlay": {}
+  },
+  {
+   "t0": 19.594,
+   "t1": 23.649,
+   "text": "meets more air than the other. The path bends, then drops",
+   "words": [
+    {
+     "word": "meets",
+     "start": 19.594,
+     "end": 19.978
+    },
+    {
+     "word": "more",
+     "start": 19.978,
+     "end": 20.284
+    },
+    {
+     "word": "air",
+     "start": 20.284,
+     "end": 20.515
+    },
+    {
+     "word": "than",
+     "start": 20.515,
+     "end": 20.821
+    },
+    {
+     "word": "the",
+     "start": 20.821,
+     "end": 21.051
+    },
+    {
+     "word": "other.",
+     "start": 21.051,
+     "end": 21.512
+    },
+    {
+     "word": "The",
+     "start": 21.512,
+     "end": 21.742
+    },
+    {
+     "word": "path",
+     "start": 21.742,
+     "end": 22.049
+    },
+    {
+     "word": "bends,",
+     "start": 22.049,
+     "end": 22.509
+    },
+    {
+     "word": "then",
+     "start": 22.509,
+     "end": 22.816
+    },
+    {
+     "word": "drops",
+     "start": 22.816,
+     "end": 23.199
+    }
+   ],
+   "device": "none",
+   "cam": {
+    "type": "tactical",
+    "target": [
+     0.25,
+     0.55,
+     1.2
+    ],
+    "az": 0.55,
+    "az1": 0.45,
+    "rad": 7.2,
+    "rad1": 6.8,
+    "fov": 42,
+    "dy": 5.4,
+    "dy1": 5.0
+   },
+   "annot": [
+    {
+     "kind": "path",
+     "points": [
+      [
+       0.1,
+       1.3,
+       7.4
+      ],
+      [
+       0.05,
+       0.78,
+       0.8
+      ],
+      [
+       0.05,
+       0.5,
+       -1.95
+      ]
+     ],
+     "colour": "#8B99B4",
+     "alpha": 0.6,
+     "dash": [
+      10,
+      14
+     ],
+     "px": 3
+    },
+    {
+     "kind": "path",
+     "points": [
+      [
+       0.1,
+       1.3,
+       7.4
+      ],
+      [
+       0.2,
+       0.95,
+       4.4
+      ],
+      [
+       0.62,
+       0.62,
+       0.6
+      ],
+      [
+       0.34,
+       0.32,
+       -1.95
+      ]
+     ],
+     "colour": "#4CD7F0",
+     "px": 5,
+     "prog": [
+      0.28,
+      0.7
+     ]
+    },
+    {
+     "kind": "arrow",
+     "from": [
+      2.1,
+      0.55,
+      1.0
+     ],
+     "to": [
+      2.1,
+      1.75,
+      1.0
+     ],
+     "colour": "#FFC24B",
+     "label": "LIFT",
+     "px": 5,
+     "dx": 14,
+     "dy": 4
+    },
+    {
+     "kind": "label",
+     "at": [
+      0.62,
+      0.55,
+      1.6
+     ],
+     "text": "More air",
+     "dx": 40,
+     "dy": -40,
+     "colour": "#FF4B4B",
+     "size": 0.017
+    },
+    {
+     "kind": "label",
+     "at": [
+      0.05,
+      0.5,
+      1.4
+     ],
+     "text": "Less air",
+     "dx": -6,
+     "dy": -52,
+     "colour": "#57D98A",
+     "size": 0.017,
+     "align": "right"
+    }
+   ],
+   "visual_prompt": "top down, straight ghost path against the bent real path, lift arrow",
+   "subject": {
+    "actor": "ball",
+    "ease": "smooth",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "camera": {
+    "az0": 0.55,
+    "az1": 0.45,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 5.4,
+    "dy1": 5.0,
+    "fov0": 42.0,
+    "fov1": 42.0,
+    "shake": 0.0
+   },
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 19.594,
+     "pose": "stand"
+    }
+   ],
+   "overlay": {}
+  },
+  {
+   "t0": 23.649,
+   "t1": 26.702,
+   "text": "The batter swings where the ball was. It",
+   "words": [
+    {
+     "word": "The",
+     "start": 23.649,
+     "end": 23.886
+    },
+    {
+     "word": "batter",
+     "start": 23.886,
+     "end": 24.359
+    },
+    {
+     "word": "swings",
+     "start": 24.359,
+     "end": 24.832
+    },
+    {
+     "word": "where",
+     "start": 24.832,
+     "end": 25.226
+    },
+    {
+     "word": "the",
+     "start": 25.226,
+     "end": 25.463
+    },
+    {
+     "word": "ball",
+     "start": 25.463,
+     "end": 25.778
+    },
+    {
+     "word": "was.",
+     "start": 25.778,
+     "end": 26.094
+    },
+    {
+     "word": "It",
+     "start": 26.094,
+     "end": 26.252
+    }
+   ],
+   "device": "none",
+   "cam": {
+    "type": "three_quarter",
+    "target": [
+     0.4,
+     0.85,
+     -2.1
+    ],
+    "az": -1.62,
+    "az1": -1.5,
+    "rad": 6.0,
+    "rad1": 5.5,
+    "fov": 36,
+    "dy": 2.3,
+    "dy1": 2.1
+   },
+   "annot": [
+    {
+     "kind": "ring",
+     "at": [
+      0.05,
+      0.02,
+      -1.95
+     ],
+     "r0": 0.18,
+     "r1": 1.0,
+     "colour": "#FFC24B",
+     "px": 4
+    },
+    {
+     "kind": "label",
+     "at": [
+      0.05,
+      0.06,
+      -1.95
+     ],
+     "text": "Where he swings",
+     "dx": -96,
+     "dy": -70,
+     "colour": "#F2F6FF",
+     "size": 0.017,
+     "align": "right"
+    }
+   ],
+   "visual_prompt": "plate area, batter swings at empty space, ring on the plate",
+   "subject": {
+    "actor": "ball",
+    "ease": "smooth",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "camera": {
+    "az0": -1.62,
+    "az1": -1.5,
+    "rad0": 6.0,
+    "rad1": 5.5,
+    "dy0": 2.3,
+    "dy1": 2.1,
+    "fov0": 36.0,
+    "fov1": 36.0,
+    "shake": 0.0
+   },
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 23.649,
+     "pose": "stand"
+    }
+   ],
+   "overlay": {}
+  },
+  {
+   "t0": 26.702,
+   "t1": 31.483,
+   "text": "crosses the plate low and late. Spin, not speed, made the drop",
+   "words": [
+    {
+     "word": "crosses",
+     "start": 26.702,
+     "end": 27.296
+    },
+    {
+     "word": "the",
+     "start": 27.296,
+     "end": 27.551
+    },
+    {
+     "word": "plate",
+     "start": 27.551,
+     "end": 27.976
+    },
+    {
+     "word": "low",
+     "start": 27.976,
+     "end": 28.23
+    },
+    {
+     "word": "and",
+     "start": 28.23,
+     "end": 28.485
+    },
+    {
+     "word": "late.",
+     "start": 28.485,
+     "end": 28.91
+    },
+    {
+     "word": "Spin,",
+     "start": 28.91,
+     "end": 29.334
+    },
+    {
+     "word": "not",
+     "start": 29.334,
+     "end": 29.589
+    },
+    {
+     "word": "speed,",
+     "start": 29.589,
+     "end": 30.099
+    },
+    {
+     "word": "made",
+     "start": 30.099,
+     "end": 30.438
+    },
+    {
+     "word": "the",
+     "start": 30.438,
+     "end": 30.693
+    },
+    {
+     "word": "drop",
+     "start": 30.693,
+     "end": 31.033
+    }
+   ],
+   "device": "none",
+   "cam": {
+    "type": "cut_in",
+    "target": [
+     0.3,
+     0.42,
+     -1.9
+    ],
+    "az": -1.3,
+    "az1": -1.15,
+    "rad": 2.5,
+    "rad1": 2.2,
+    "fov": 46,
+    "dy": 0.62,
+    "dy1": 0.55
+   },
+   "annot": [
+    {
+     "kind": "ring",
+     "at": [
+      0.34,
+      0.02,
+      -1.95
+     ],
+     "r0": 0.16,
+     "r1": 0.9,
+     "colour": "#FFC24B",
+     "px": 4
+    },
+    {
+     "kind": "arrow",
+     "from": [
+      0.95,
+      0.55,
+      -1.85
+     ],
+     "to": [
+      0.42,
+      0.33,
+      -1.95
+     ],
+     "colour": "#FF4B4B",
+     "label": "DROP",
+     "px": 5,
+     "dx": 4,
+     "dy": -16
+    },
+    {
+     "kind": "label",
+     "at": "ball",
+     "text": "Late",
+     "dx": 58,
+     "dy": -64,
+     "colour": "#FFC24B",
+     "size": 0.022
+    }
+   ],
+   "visual_prompt": "low ball crosses the plate late, drop arrow, plate ring",
+   "subject": {
+    "actor": "ball",
+    "ease": "smooth",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "camera": {
+    "az0": -1.3,
+    "az1": -1.15,
+    "rad0": 2.5,
+    "rad1": 2.2,
+    "dy0": 0.62,
+    "dy1": 0.55,
+    "fov0": 46.0,
+    "fov1": 46.0,
+    "shake": 0.0
+   },
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 26.702,
+     "pose": "stand"
+    }
+   ],
+   "overlay": {}
+  }
+ ],
+ "lookHash": "96570dd31269ed5d"
+}

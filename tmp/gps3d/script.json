@@ -1,0 +1,22 @@
+{
+  "title": "GPS · how it finds you",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lang": "en-us",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "tail": 0.35,
+  "shots": [
+    { "id": "s01", "set": "street",  "cam": "street_top",   "label": "",            "text": "Your phone knows where you are." },
+    { "id": "s02", "set": "globe",   "cam": "globe_wide",   "label": "31 SATELLITES", "text": "Thirty one satellites circle the Earth, each with an atomic clock." },
+    { "id": "s03", "set": "globe",   "cam": "globe_dive",   "label": "20,200 KM",   "text": "One calls out its time and its position." },
+    { "id": "s04", "set": "orbital", "cam": "pulse_side",   "label": "",            "text": "The signal leaves at the speed of light." },
+    { "id": "s05", "set": "orbital", "cam": "pulse_down",   "label": "0.067 S",     "text": "It takes nought point nought six seven seconds to reach you." },
+    { "id": "s06", "set": "street",  "cam": "street_low",   "label": "20,100 KM",   "text": "That delay is a distance. Twenty thousand kilometres." },
+    { "id": "s07", "set": "orbital", "cam": "sphere_1",     "label": "1 SPHERE",    "text": "One sphere." },
+    { "id": "s08", "set": "orbital", "cam": "sphere_2",     "label": "2 → CIRCLE",  "text": "A second sphere cuts it to a circle." },
+    { "id": "s09", "set": "orbital", "cam": "sphere_3",     "label": "4 → 1 POINT", "text": "A third leaves two points. A fourth fixes one." },
+    { "id": "s10", "set": "street",  "cam": "street_push",  "label": "3 M",         "text": "Under a second. Three metres." }
+  ]
+}

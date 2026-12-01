@@ -1,0 +1,26 @@
+# made by plan.py from one idea
+id: "003-curveball-spin-drop"
+voice: am_michael
+model: "baseball_01"
+support: ""
+floor: studio_dark
+light: soft_key
+runtime: fast
+res: fhd
+scenes:
+  - shot: reveal
+    device: cut_reveal
+    text: "A curveball seems to fall off a table. It looks like magic. The ball drops because it spins as it flies."
+    visual_prompt: "close view of a white baseball with red seams on a dark studio floor, soft key light, slow push in"
+  - shot: detail
+    device: count_up
+    text: "The pitcher snaps his wrist at release. The ball leaves his grip with strong backspin. It spins two thousand times a minute."
+    visual_prompt: "macro view of a white baseball with red seams spinning, dark background, soft rim light"
+  - shot: arc
+    device: draw_path
+    text: "Air pushes on the spinning seams. One side meets more air than the other. The path bends, then drops."
+    visual_prompt: "side view of a baseball above a dark floor, a curved light trail showing the path, soft key light"
+  - shot: two
+    device: none
+    text: "The batter swings where the ball was. It crosses the plate low and late. Spin, not speed, made the drop."
+    visual_prompt: "wide view of a dark plate area, a baseball low near the plate, soft key light"

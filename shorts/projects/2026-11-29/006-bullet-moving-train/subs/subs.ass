@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,4,3,2,40,40,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.75,Cap,,0,0,0,,A bullet leaves the gun\Nin slow motion
+Dialogue: 0,0:00:02.88,0:00:04.62,Cap,,0,0,0,,as the car races hard,
+Dialogue: 0,0:00:04.62,0:00:05.70,Cap,,0,0,0,,and the whole
+Dialogue: 0,0:00:05.82,0:00:09.05,Cap,,0,0,0,,car shakes under the\Nsudden loud shot impact
+Dialogue: 0,0:00:09.17,0:00:11.93,Cap,,0,0,0,,The bullet already carries\Nthe full speed of
+Dialogue: 0,0:00:12.05,0:00:13.18,Cap,,0,0,0,,the moving car,
+Dialogue: 0,0:00:13.18,0:00:15.20,Cap,,0,0,0,,because the car was\Nmoving
+Dialogue: 0,0:00:15.32,0:00:18.32,Cap,,0,0,0,,long before the trigger\Nwas ever gently pulled
+Dialogue: 0,0:00:18.44,0:00:19.42,Cap,,0,0,0,,Inside the car,
+Dialogue: 0,0:00:19.42,0:00:21.20,Cap,,0,0,0,,the air moves with the
+Dialogue: 0,0:00:21.69,0:00:24.54,Cap,,0,0,0,,so the bullet flies\Nperfectly straight,
+Dialogue: 0,0:00:25.12,0:00:27.05,Cap,,0,0,0,,like it would in a\Nstill,
+Dialogue: 0,0:00:27.05,0:00:27.71,Cap,,0,0,0,,quiet room
+Dialogue: 0,0:00:27.83,0:00:28.83,Cap,,0,0,0,,From the ground,
+Dialogue: 0,0:00:28.83,0:00:30.29,Cap,,0,0,0,,the speeds add up,
+Dialogue: 0,0:00:30.75,0:00:34.01,Cap,,0,0,0,,a shot fired forward\Nflies much faster than
+Dialogue: 0,0:00:34.13,0:00:37.00,Cap,,0,0,0,,the very same shot fired\Nthe other way
+Dialogue: 0,0:00:37.12,0:00:39.92,Cap,,0,0,0,,Gravity bends the bullet\Ndown at the same
+Dialogue: 0,0:00:40.04,0:00:41.44,Cap,,0,0,0,,steady rate either way,
+Dialogue: 0,0:00:41.44,0:00:42.91,Cap,,0,0,0,,so the drop does
+Dialogue: 0,0:00:43.03,0:00:45.54,Cap,,0,0,0,,not change with the\Nspeed of the car
+Dialogue: 0,0:00:45.66,0:00:48.55,Cap,,0,0,0,,So inside the train the\Nshot looks very
+Dialogue: 0,0:00:48.97,0:00:49.77,Cap,,0,0,0,,but outside,
+Dialogue: 0,0:00:49.77,0:00:51.75,Cap,,0,0,0,,the train speed and the
+Dialogue: 0,0:00:51.87,0:00:55.18,Cap,,0,0,0,,bullet speed join into\None single fast path

@@ -1,0 +1,27 @@
+id: "002-how-pencil-made"
+voice: am_michael
+model: pencil_01
+support: ""
+floor: studio_dark
+light: soft_key
+runtime: fast
+
+scenes:
+  - shot: reveal
+    visual_prompt: "A yellow hexagonal pencil stands upright on a small dark round base"
+    text: "A yellow pencil stands on a dark base. Its body is long and smooth to hold."
+  - shot: detail
+    visual_prompt: "The painted body and the sharpened wood cone of the pencil fill the frame"
+    text: "The yellow paint covers all six flat sides. The top narrows down to a sharp point."
+  - shot: diagram
+    visual_prompt: "A flat view shows the pencil, its core and its six flat sides"
+    text: "A dark core of soft graphite fills the middle. Clay makes the grey core very hard and strong."
+  - shot: detail
+    visual_prompt: "The lower part of the pencil shows the black band, ferrule and paint"
+    text: "A dark band marks the lower edge of the paint."
+  - shot: track
+    visual_prompt: "The camera tracks the sides of the pencil and the sharpened tip"
+    text: "The six flat sides meet at clean, sharp edges."
+  - shot: wide
+    visual_prompt: "A metal ferrule and a pink eraser complete the yellow pencil"
+    text: "A metal ferrule holds a pink eraser at the base."

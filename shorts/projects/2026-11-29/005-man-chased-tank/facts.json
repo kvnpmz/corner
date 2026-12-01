@@ -1,0 +1,173 @@
+{
+ "id": "005-man-chased-tank",
+ "dur": 60.0,
+ "actor_scene": true,
+ "move_end": 66.667,
+ "actors": [
+  {
+   "kind": "tank",
+   "speed": 0.0155,
+   "loop": false,
+   "stop_t": 64.516
+  },
+  {
+   "kind": "human",
+   "speed": 0.015,
+   "loop": false,
+   "stop_t": 66.667
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "shot": "wide",
+   "t0": 0.0,
+   "t1": 10.0,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "tank",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "s2",
+   "shot": "chase",
+   "t0": 10.0,
+   "t1": 20.0,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "tank",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "s3",
+   "shot": "track",
+   "t0": 20.0,
+   "t1": 30.0,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "tank",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "s4",
+   "shot": "two",
+   "t0": 30.0,
+   "t1": 40.0,
+   "pivot": "mid",
+   "dist": [
+    7.2,
+    6.8
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "tank",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "s5",
+   "shot": "aerial",
+   "t0": 40.0,
+   "t1": 50.0,
+   "pivot": "mid",
+   "dist": [
+    7.4,
+    8.0
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "tank",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "s6",
+   "shot": "chase",
+   "t0": 50.0,
+   "t1": 60.0,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "tank",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+# one dark street, one man and one red car. chase and wide shots.
+id: "010-man-dark-street"
+voice: am_michael
+model: ""
+support: ""
+floor: wet_stone
+light: cool_mood
+
+road:
+  width: 7.0
+  colour: "#2b2f36"
+
+actors:
+  - kind: car
+    path: [[-5.2, 0, 0.8], [-1.8, 0, 0.9], [1.8, 0, 0.8], [5.2, 0, 0.9]]
+    speed: 0.016
+    loop: true
+  - kind: human
+    path: [[-4.8, 0, -1.1], [-1.6, 0, -1.0], [1.7, 0, -1.1], [4.9, 0, -1.0]]
+    speed: 0.0158
+    loop: true
+    bob: 0.04
+
+scenes:
+  - shot: wide
+    visual_prompt: "A wide dark street with a red car and a man in the far distance."
+    text: "A dark street lies quiet under a cold night sky. One red car sits at the far end of the road. The street lamps throw a weak light on the stone."
+  - shot: chase
+    visual_prompt: "A chase view holds the red car close to the walking man."
+    motion: {actor: car, speed: 0.016, ease: linear}
+    text: "The red car rolls near on the wet dark stone. The camera keeps close to the car on the street. The grey road stays empty under the tall lamps."
+  - shot: track
+    visual_prompt: "A side track shows the man and the red car at a steady pace."
+    motion: {actor: human, speed: 0.0158, ease: linear}
+    text: "The man keeps a steady step on the wet stone. The red car holds the same slow pace. The dark road goes on under the cold sky."
+  - shot: chase
+    visual_prompt: "A hard low chase as the red car closes on the walking man."
+    motion: {actor: car, speed: 0.016, ease: snap}
+    ease: snap
+    shake: 0.6
+    text: "The street shakes hard with the loud engine roar. The red car pulls near with a loud engine roar. The red car swings close with a heavy roar."
+  - shot: wide
+    visual_prompt: "A wide street view keeps the man small beside the red car."
+    text: "From the wide view the man crosses the empty street. The red car keeps the same pace on the road. The lamps light the wet stone on each side."
+  - shot: wide
+    visual_prompt: "A last wide view of the dark street with both figures far off."
+    text: "The street goes dark again at the far end. The red car rolls away into the cold night. The man stays small on the wide empty street."

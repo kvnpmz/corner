@@ -1,0 +1,1046 @@
+{
+ "id": "007-curveball-spin-pressure",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 60
+ },
+ "models": {
+  "hero": "",
+  "support": ""
+ },
+ "floor": {
+  "colour": "#1a2133",
+  "roughness": 0.88
+ },
+ "light": {
+  "hemi": 0.8,
+  "key": 2.6,
+  "fill": 1.8,
+  "rim": 2.0
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 3.757,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Watch two baseballs fly side by side. One",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "Watch two baseballs fly side by side. One"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  },
+  {
+   "t0": 3.757,
+   "t1": 6.895,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "spins and curves to the side. The other",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "spins and curves to the side. The other"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  },
+  {
+   "t0": 6.895,
+   "t1": 10.332,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "flies straight, with no spin at all, together",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "flies straight, with no spin at all, together"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  },
+  {
+   "t0": 10.332,
+   "t1": 12.809,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Look at the red seams on the spinning",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 2.35,
+    "az1": 2.7,
+    "rad0": 6.2,
+    "rad1": 5.6,
+    "dy0": 0.6,
+    "dy1": 0.5,
+    "fov0": 42.0,
+    "fov1": 39.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "track"
+    ],
+    "velocity_arrows": false,
+    "caption": "Look at the red seams on the spinning"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 2.35,
+   "az1": 2.7,
+   "rad0": 6.2,
+   "rad1": 5.6,
+   "dy0": 0.6,
+   "dy1": 0.5,
+   "fov0": 42.0,
+   "fov1": 39.0
+  },
+  {
+   "t0": 12.809,
+   "t1": 15.819,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "ball. They spin around and around again, so",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 2.35,
+    "az1": 2.7,
+    "rad0": 6.2,
+    "rad1": 5.6,
+    "dy0": 0.6,
+    "dy1": 0.5,
+    "fov0": 42.0,
+    "fov1": 39.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "track"
+    ],
+    "velocity_arrows": false,
+    "caption": "ball. They spin around and around again, so"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 2.35,
+   "az1": 2.7,
+   "rad0": 6.2,
+   "rad1": 5.6,
+   "dy0": 0.6,
+   "dy1": 0.5,
+   "fov0": 42.0,
+   "fov1": 39.0
+  },
+  {
+   "t0": 15.819,
+   "t1": 18.68,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "you can now clearly see the bright spin",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 2.35,
+    "az1": 2.7,
+    "rad0": 6.2,
+    "rad1": 5.6,
+    "dy0": 0.6,
+    "dy1": 0.5,
+    "fov0": 42.0,
+    "fov1": 39.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "track"
+    ],
+    "velocity_arrows": false,
+    "caption": "you can now clearly see the bright spin"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 2.35,
+   "az1": 2.7,
+   "rad0": 6.2,
+   "rad1": 5.6,
+   "dy0": 0.6,
+   "dy1": 0.5,
+   "fov0": 42.0,
+   "fov1": 39.0
+  },
+  {
+   "t0": 18.68,
+   "t1": 22.138,
+   "pivot": "mid",
+   "ease": "snap",
+   "shake": 0.6,
+   "visual_prompt": "That spin drags air around the ball. On",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "snap"
+   },
+   "camera": {
+    "az0": 1.55,
+    "az1": 1.3,
+    "rad0": 5.8,
+    "rad1": 5.1,
+    "dy0": 0.55,
+    "dy1": 0.45,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.6
+   },
+   "overlay": {
+    "labels": [
+     "chase"
+    ],
+    "velocity_arrows": false,
+    "caption": "That spin drags air around the ball. On"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.55,
+   "az1": 1.3,
+   "rad0": 5.8,
+   "rad1": 5.1,
+   "dy0": 0.55,
+   "dy1": 0.45,
+   "fov0": 44.0,
+   "fov1": 41.0
+  },
+  {
+   "t0": 22.138,
+   "t1": 25.319,
+   "pivot": "mid",
+   "ease": "snap",
+   "shake": 0.6,
+   "visual_prompt": "one side the air flows faster, and on",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "snap"
+   },
+   "camera": {
+    "az0": 1.55,
+    "az1": 1.3,
+    "rad0": 5.8,
+    "rad1": 5.1,
+    "dy0": 0.55,
+    "dy1": 0.45,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.6
+   },
+   "overlay": {
+    "labels": [
+     "chase"
+    ],
+    "velocity_arrows": false,
+    "caption": "one side the air flows faster, and on"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.55,
+   "az1": 1.3,
+   "rad0": 5.8,
+   "rad1": 5.1,
+   "dy0": 0.55,
+   "dy1": 0.45,
+   "fov0": 44.0,
+   "fov1": 41.0
+  },
+  {
+   "t0": 25.319,
+   "t1": 30.1,
+   "pivot": "mid",
+   "ease": "snap",
+   "shake": 0.6,
+   "visual_prompt": "the other side it flows slower. Two streams flow at different speeds",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "snap"
+   },
+   "camera": {
+    "az0": 1.55,
+    "az1": 1.3,
+    "rad0": 5.8,
+    "rad1": 5.1,
+    "dy0": 0.55,
+    "dy1": 0.45,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.6
+   },
+   "overlay": {
+    "labels": [
+     "chase"
+    ],
+    "velocity_arrows": false,
+    "caption": "the other side it flows slower. Two streams flow at different speeds"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.55,
+   "az1": 1.3,
+   "rad0": 5.8,
+   "rad1": 5.1,
+   "dy0": 0.55,
+   "dy1": 0.45,
+   "fov0": 44.0,
+   "fov1": 41.0
+  },
+  {
+   "t0": 30.1,
+   "t1": 33.771,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Fast flowing air means low pressure. The slower",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.2,
+    "az1": 1.6,
+    "rad0": 7.4,
+    "rad1": 8.0,
+    "dy0": 3.4,
+    "dy1": 3.0,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "aerial"
+    ],
+    "velocity_arrows": false,
+    "caption": "Fast flowing air means low pressure. The slower"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.2,
+   "az1": 1.6,
+   "rad0": 7.4,
+   "rad1": 8.0,
+   "dy0": 3.4,
+   "dy1": 3.0,
+   "fov0": 44.0,
+   "fov1": 41.0
+  },
+  {
+   "t0": 33.771,
+   "t1": 36.802,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "air on the other side holds higher pressure",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.2,
+    "az1": 1.6,
+    "rad0": 7.4,
+    "rad1": 8.0,
+    "dy0": 3.4,
+    "dy1": 3.0,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "aerial"
+    ],
+    "velocity_arrows": false,
+    "caption": "air on the other side holds higher pressure"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.2,
+   "az1": 1.6,
+   "rad0": 7.4,
+   "rad1": 8.0,
+   "dy0": 3.4,
+   "dy1": 3.0,
+   "fov0": 44.0,
+   "fov1": 41.0
+  },
+  {
+   "t0": 36.802,
+   "t1": 39.791,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "so the two sides are not equal at all",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.2,
+    "az1": 1.6,
+    "rad0": 7.4,
+    "rad1": 8.0,
+    "dy0": 3.4,
+    "dy1": 3.0,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "aerial"
+    ],
+    "velocity_arrows": false,
+    "caption": "so the two sides are not equal at all"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.2,
+   "az1": 1.6,
+   "rad0": 7.4,
+   "rad1": 8.0,
+   "dy0": 3.4,
+   "dy1": 3.0,
+   "fov0": 44.0,
+   "fov1": 41.0
+  },
+  {
+   "t0": 39.791,
+   "t1": 43.526,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "The pressure difference pushes the ball to the low pressure side",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "The pressure difference pushes the ball to the low pressure side"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0
+  },
+  {
+   "t0": 43.526,
+   "t1": 45.853,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "That steady push is what makes the ball",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "That steady push is what makes the ball"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0
+  },
+  {
+   "t0": 45.853,
+   "t1": 48.799,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "curve. The ball bends to the low side",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "curve. The ball bends to the low side"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0
+  },
+  {
+   "t0": 48.799,
+   "t1": 52.193,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "So the spin makes a pressure difference across the ball",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "So the spin makes a pressure difference across the ball"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  },
+  {
+   "t0": 52.193,
+   "t1": 55.48,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "and that pressure difference is exactly why a",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "and that pressure difference is exactly why a"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  },
+  {
+   "t0": 55.48,
+   "t1": 59.045,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "curveball curves. You can see the bend clearly",
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "curveball curves. You can see the bend clearly"
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  }
+ ],
+ "actors": [
+  {
+   "kind": "glb",
+   "id": "baseball_01",
+   "height": 1.4,
+   "path": [
+    [
+     -4,
+     0,
+     0.0
+    ],
+    [
+     -1.5,
+     0,
+     0.1
+    ],
+    [
+     0,
+     0,
+     0.5
+    ],
+    [
+     1.5,
+     0,
+     1.3
+    ],
+    [
+     4,
+     0,
+     2.4
+    ]
+   ],
+   "speed": 0.016,
+   "loop": false
+  },
+  {
+   "kind": "glb",
+   "id": "baseball_01",
+   "height": 1.4,
+   "path": [
+    [
+     -4,
+     0,
+     -1.6
+    ],
+    [
+     -1.3,
+     0,
+     -1.6
+    ],
+    [
+     1.3,
+     0,
+     -1.6
+    ],
+    [
+     4,
+     0,
+     -1.6
+    ]
+   ],
+   "speed": 0.016,
+   "loop": false
+  }
+ ],
+ "road": null,
+ "lookHash": "691d2bac12155bc4"
+}

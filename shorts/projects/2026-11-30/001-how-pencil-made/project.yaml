@@ -1,0 +1,26 @@
+id: "001-how-pencil-made"
+voice: am_michael
+model: ArmChair_01
+support: ""
+floor: studio_dark
+light: soft_key
+runtime: fast
+scenes:
+  - shot: reveal
+    visual_prompt: "A cedar log and a finished yellow pencil on a clean dark studio floor"
+    text: "A pencil begins with cedar wood, graphite, clay, and a plan for a useful writing tool."
+  - shot: detail
+    visual_prompt: "Cedar boards are cut into thin flat slats and dried in a timber workshop"
+    text: "Workers cut cedar logs into boards, then dry each board until its moisture level is right."
+  - shot: aerial
+    visual_prompt: "Grooves are carved into a cedar slat and dark graphite clay cores are laid in place"
+    text: "Machines carve long grooves in each slat, and graphite and clay cores fit neatly inside."
+  - shot: detail
+    visual_prompt: "A second grooved slat closes over the cores and forms a pencil sandwich"
+    text: "Glue joins a second slat on top, so the cores sit safely between two layers of cedar."
+  - shot: track
+    visual_prompt: "The bonded sandwich is shaped into separate hexagonal pencils and sharpened"
+    text: "Cutters shape the joined wood into pencils, then each pencil is sanded and sharpened."
+  - shot: wide
+    visual_prompt: "Yellow paint, printed branding, and metal ferrules finish rows of pencils for packing"
+    text: "Paint adds color, a metal band holds the eraser, and inspection checks each pencil before packing."

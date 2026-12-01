@@ -1,0 +1,7 @@
+STEP ok doctor 15 checks, port ok, crafts: designcraft effectcraft soundcraft
+STEP ok guard 13 files match the seal
+STEP ok frames 1800 png frames=1800 ms_per_frame=83
+STEP ok verify 6 scenes, 1800 frames, seen: -
+STEP ok edit mix 60.00 s, 6 clips
+STEP ok export 007-curveball-spin-pressure.mp4 3.7 MB
+STEP ok check 60.0 s 3.7 MB 720x1280 audio=aac

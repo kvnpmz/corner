@@ -1,0 +1,26 @@
+{
+ "s1": {
+  "file": "vo/s1.wav",
+  "dur": 4.821
+ },
+ "s2": {
+  "file": "vo/s2.wav",
+  "dur": 4.139
+ },
+ "s3": {
+  "file": "vo/s3.wav",
+  "dur": 4.117
+ },
+ "s4": {
+  "file": "vo/s4.wav",
+  "dur": 4.267
+ },
+ "s5": {
+  "file": "vo/s5.wav",
+  "dur": 4.949
+ },
+ "s6": {
+  "file": "vo/s6.wav",
+  "dur": 4.288
+ }
+}

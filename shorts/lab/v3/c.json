@@ -1,0 +1,189 @@
+{
+ "v2": true,
+ "id": "v3-c",
+ "format": {
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "dur": 2.0
+ },
+ "draft": false,
+ "quality": {
+  "shadows": true,
+  "antialias": true
+ },
+ "exposure": 0.7,
+ "env": {
+  "hdri": "/assets/env/kloofendal_48d_partly_cloudy_1k.hdr",
+  "strength": 0.85,
+  "background": true,
+  "backgroundIntensity": 0.55,
+  "blur": 0.5
+ },
+ "post": {
+  "bloom": true,
+  "bloomStrength": 0.25,
+  "grain": 0.05,
+  "vignette": 0.45,
+  "contrast": 1.06,
+  "saturation": 0.95,
+  "tint": "#ffe6cc",
+  "tintMix": 0.12
+ },
+ "light": {
+  "hemi": 0.18,
+  "key": 1.9,
+  "fill": 0.25,
+  "rim": 0.9
+ },
+ "caption": {
+  "size": 0.038,
+  "y": 0.8,
+  "emphasis": [
+   "SPIN"
+  ]
+ },
+ "set": {
+  "walls": [
+   {
+    "at": [
+     -3.4,
+     0.5
+    ],
+    "len": 7,
+    "height": 1.3,
+    "thick": 0.35,
+    "rot": 0,
+    "tex": "concrete_wall_008",
+    "repeat": [
+     2.5,
+     1.2
+    ]
+   }
+  ],
+  "props": [
+   {
+    "kind": "mound",
+    "at": [
+     0,
+     4.0
+    ],
+    "r": 1.2,
+    "h": 0.16,
+    "colour": "#a9a290"
+   },
+   {
+    "kind": "plate",
+    "at": [
+     0,
+     -1.2
+    ],
+    "colour": "#e8e6e0"
+   }
+  ],
+  "ground": {
+   "tex": "grass_medium_01",
+   "repeat": [
+    140,
+    140
+   ],
+   "colour": "#8fa066",
+   "normal": 0.35,
+   "roughness": 1.0
+  },
+  "fog": {
+   "colour": "#aebfca",
+   "near": 26,
+   "far": 95
+  }
+ },
+ "actors": [
+  {
+   "id": "ball",
+   "kind": "sphere",
+   "radius": 0.075,
+   "colour": "#f6f4ef",
+   "roughness": 0.38,
+   "path": [
+    [
+     0,
+     0.5,
+     4
+    ],
+    [
+     0.2,
+     0.55,
+     2
+    ],
+    [
+     0.45,
+     0.4,
+     0.2
+    ]
+   ],
+   "t0": 0.6,
+   "t1": 3.6,
+   "spin": [
+    4,
+    9,
+    0
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 2.0,
+   "text": "A curveball seems to fall",
+   "words": [
+    {
+     "word": "A",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "word": "curveball",
+     "start": 0.2,
+     "end": 0.9
+    },
+    {
+     "word": "seems",
+     "start": 0.9,
+     "end": 1.3
+    },
+    {
+     "word": "to",
+     "start": 1.3,
+     "end": 1.5
+    },
+    {
+     "word": "fall",
+     "start": 1.5,
+     "end": 2.0
+    }
+   ],
+   "cam": {
+    "type": "three_quarter",
+    "target": [
+     0.2,
+     0.6,
+     2.2
+    ],
+    "az": -1.6,
+    "rad": 7.0,
+    "rad1": 6.4,
+    "dy": 2.0,
+    "fov": 36
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "ball",
+     "text": "Curveball",
+     "dx": -30,
+     "dy": -90
+    }
+   ]
+  }
+ ]
+}

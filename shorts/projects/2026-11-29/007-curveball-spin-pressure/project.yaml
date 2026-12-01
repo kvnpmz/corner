@@ -1,0 +1,39 @@
+# why a curveball curves: spin -> pressure difference. actor-only scene.
+id: ""
+voice: am_michael
+model: ""
+support: ""
+floor: studio_dark
+light: cool_mood
+
+# two baseballs: one spins and bends, one flies straight for comparison.
+# speed 0.016 keeps them moving for the full 60 s (stop ~62.5 s).
+actors:
+  - kind: glb
+    id: baseball_01
+    height: 1.4
+    path: [[-4, 0, 0.0], [-1.5, 0, 0.1], [0, 0, 0.5], [1.5, 0, 1.3], [4, 0, 2.4]]
+    speed: 0.016
+    loop: false
+  - kind: glb
+    id: baseball_01
+    height: 1.4
+    path: [[-4, 0, -1.6], [-1.3, 0, -1.6], [1.3, 0, -1.6], [4, 0, -1.6]]
+    speed: 0.016
+    loop: false
+
+scenes:
+  - shot: wide
+    text: "Watch two baseballs fly side by side. One spins and curves to the side. The other flies straight, with no spin at all, together."
+  - shot: track
+    text: "Look at the red seams on the spinning ball. They spin around and around again, so you can now clearly see the bright spin."
+  - shot: chase
+    ease: snap
+    shake: 0.6
+    text: "That spin drags air around the ball. On one side the air flows faster, and on the other side it flows slower. Two streams flow at different speeds."
+  - shot: aerial
+    text: "Fast flowing air means low pressure. The slower air on the other side holds higher pressure, so the two sides are not equal at all."
+  - shot: two
+    text: "The pressure difference pushes the ball to the low pressure side. That steady push is what makes the ball curve. The ball bends to the low side."
+  - shot: wide
+    text: "So the spin makes a pressure difference across the ball, and that pressure difference is exactly why a curveball curves. You can see the bend clearly."

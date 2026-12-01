@@ -1,0 +1,377 @@
+{
+ "id": "901-t3-words",
+ "format": {
+  "width": 360,
+  "height": 640,
+  "fps": 15,
+  "dur": 60
+ },
+ "runtime": {
+  "name": "smoke",
+  "min": 6,
+  "max": 9,
+  "words": 24
+ },
+ "draft": true,
+ "quality": {
+  "shadows": false,
+  "antialias": false,
+  "crf": 28,
+  "preset": "ultrafast"
+ },
+ "res": "draft",
+ "models": {
+  "hero": "",
+  "support": ""
+ },
+ "floor": {
+  "colour": "#1a2133",
+  "roughness": 0.88
+ },
+ "light": {
+  "hemi": 1.25,
+  "key": 3.5,
+  "fill": 1.35,
+  "rim": 2.4
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 2.605,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Water climbs the stem from the roots.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "Water climbs the stem from the roots.",
+   "words": [
+    {
+     "word": "Water",
+     "start": 0.0,
+     "end": 0.348
+    },
+    {
+     "word": "climbs",
+     "start": 0.348,
+     "end": 0.765
+    },
+    {
+     "word": "the",
+     "start": 0.765,
+     "end": 0.973
+    },
+    {
+     "word": "stem",
+     "start": 0.973,
+     "end": 1.251
+    },
+    {
+     "word": "from",
+     "start": 1.251,
+     "end": 1.529
+    },
+    {
+     "word": "the",
+     "start": 1.529,
+     "end": 1.738
+    },
+    {
+     "word": "roots.",
+     "start": 1.738,
+     "end": 2.155
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.48,
+    "az1": 1.05,
+    "rad0": 5.4,
+    "rad1": 4.4,
+    "dy0": 0.55,
+    "dy1": 0.3,
+    "fov0": 34.0,
+    "fov1": 38.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "product"
+    ],
+    "velocity_arrows": false,
+    "caption": "Water climbs the stem from the roots."
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.48,
+   "az1": 1.05,
+   "rad0": 5.4,
+   "rad1": 4.4,
+   "dy0": 0.55,
+   "dy1": 0.3,
+   "fov0": 34.0,
+   "fov1": 38.0
+  },
+  {
+   "t0": 2.605,
+   "t1": 5.359,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Leaves open wide to catch the light.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 2.605,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "Leaves open wide to catch the light.",
+   "words": [
+    {
+     "word": "Leaves",
+     "start": 2.605,
+     "end": 3.066
+    },
+    {
+     "word": "open",
+     "start": 3.066,
+     "end": 3.373
+    },
+    {
+     "word": "wide",
+     "start": 3.373,
+     "end": 3.68
+    },
+    {
+     "word": "to",
+     "start": 3.68,
+     "end": 3.834
+    },
+    {
+     "word": "catch",
+     "start": 3.834,
+     "end": 4.218
+    },
+    {
+     "word": "the",
+     "start": 4.218,
+     "end": 4.448
+    },
+    {
+     "word": "light.",
+     "start": 4.448,
+     "end": 4.909
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.48,
+    "az1": 1.05,
+    "rad0": 5.4,
+    "rad1": 4.4,
+    "dy0": 0.55,
+    "dy1": 0.3,
+    "fov0": 34.0,
+    "fov1": 38.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "macro"
+    ],
+    "velocity_arrows": false,
+    "caption": "Leaves open wide to catch the light."
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.48,
+   "az1": 1.05,
+   "rad0": 5.4,
+   "rad1": 4.4,
+   "dy0": 0.55,
+   "dy1": 0.3,
+   "fov0": 34.0,
+   "fov1": 38.0
+  },
+  {
+   "t0": 5.359,
+   "t1": 8.582,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "That reach for light is phototropism.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 5.359,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "text": "That reach for light is phototropism.",
+   "words": [
+    {
+     "word": "That",
+     "start": 5.359,
+     "end": 5.706
+    },
+    {
+     "word": "reach",
+     "start": 5.706,
+     "end": 6.139
+    },
+    {
+     "word": "for",
+     "start": 6.139,
+     "end": 6.399
+    },
+    {
+     "word": "light",
+     "start": 6.399,
+     "end": 6.832
+    },
+    {
+     "word": "is",
+     "start": 6.832,
+     "end": 7.006
+    },
+    {
+     "word": "phototropism.",
+     "start": 7.006,
+     "end": 8.132
+    }
+   ],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.48,
+    "az1": 1.05,
+    "rad0": 5.4,
+    "rad1": 4.4,
+    "dy0": 0.55,
+    "dy1": 0.3,
+    "fov0": 34.0,
+    "fov1": 38.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "top"
+    ],
+    "velocity_arrows": false,
+    "caption": "That reach for light is phototropism."
+   },
+   "motion": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ]
+   },
+   "az0": 1.48,
+   "az1": 1.05,
+   "rad0": 5.4,
+   "rad1": 4.4,
+   "dy0": 0.55,
+   "dy1": 0.3,
+   "fov0": 34.0,
+   "fov1": 38.0
+  }
+ ],
+ "actors": [],
+ "props": [
+  {
+   "id": "potted_plant_01",
+   "at": [
+    0,
+    0
+   ]
+  }
+ ],
+ "road": null,
+ "v2": true,
+ "lookHash": "9656ae966c107dbb"
+}

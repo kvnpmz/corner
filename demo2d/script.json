@@ -1,0 +1,81 @@
+{
+  "title": "How GPS finds you",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lang": "en-us",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "tail": 0.55,
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "title",
+      "kicker": "POSITIONING  ·  EXPLAINED",
+      "title": ["FOUR", "SIGNALS"],
+      "sub": "one very cheap clock",
+      "text": "Your phone can find you to within a few metres, using four radio signals and one very cheap clock."
+    },
+    {
+      "id": "s2",
+      "layout": "orbit",
+      "kicker": "STEP 01  ·  THE BEACONS",
+      "title": "31 satellites",
+      "chips": [["20,200", "km altitude"], ["2", "orbits a day"], ["33", "grams of clock"]],
+      "text": "Thirty one satellites circle the Earth twice a day, twenty thousand kilometres up. Each one carries an atomic clock, and calls out the time and its own position."
+    },
+    {
+      "id": "s3",
+      "layout": "signal",
+      "kicker": "STEP 02  ·  THE DELAY",
+      "title": "The message is late",
+      "label": "flight time",
+      "counter": [0, 67, " ms"],
+      "text": "Your phone listens for that call. It stamps the exact moment the signal lands, and sees the message left a few hundredths of a second earlier."
+    },
+    {
+      "id": "s4",
+      "layout": "formula",
+      "kicker": "STEP 03  ·  THE DISTANCE",
+      "title": "Delay becomes distance",
+      "lines": ["0.067 s", "×  300,000 km/s"],
+      "result": ["=", "20,100", "km"],
+      "text": "Radio travels at the speed of light. Multiply that delay by three hundred thousand kilometres per second, and you have the distance to the satellite."
+    },
+    {
+      "id": "s5",
+      "layout": "geometry",
+      "kicker": "STEP 04  ·  THE INTERSECTION",
+      "title": "Each sphere cuts the answer",
+      "rows": [["1 sphere", "a surface"], ["2 spheres", "a circle"], ["3 spheres", "two points"]],
+      "text": "One distance puts you on a sphere around that satellite. A second sphere cuts it to a circle. A third leaves just two points."
+    },
+    {
+      "id": "s6",
+      "layout": "unknowns",
+      "kicker": "STEP 05  ·  THE CLOCK",
+      "title": "Four unknowns",
+      "items": [["x", "longitude"], ["y", "latitude"], ["z", "altitude"], ["t", "time"]],
+      "text": "A fourth satellite settles which point, and fixes your phone's clock at the same time. Four unknowns: three coordinates, and the time."
+    },
+    {
+      "id": "s7",
+      "layout": "drift",
+      "kicker": "THE CATCH  ·  RELATIVITY",
+      "title": "+38 µs a day",
+      "left": ["SATELLITE CLOCK", "gravity is weaker", "+38 µs"],
+      "right": ["YOUR CLOCK", "sat on the ground", "0"],
+      "result": ["uncorrected:", "10 km", "of error each day"],
+      "text": "The clocks drift, too. Gravity is weaker up there, so a satellite clock gains thirty eight microseconds a day. Left alone, that is more than ten kilometres of error, every day."
+    },
+    {
+      "id": "s8",
+      "layout": "outro",
+      "kicker": "THE ANSWER",
+      "title": ["FOUR", "UNKNOWNS"],
+      "sub": "solved in under a second",
+      "footer": "≈ 3 m accuracy",
+      "text": "So when the blue dot appears, four satellites just solved your position, and corrected for relativity, in under a second."
+    }
+  ]
+}

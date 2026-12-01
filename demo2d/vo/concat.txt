@@ -1,0 +1,8 @@
+file '/workspace/demo2d/vo/s1.wav'
+file '/workspace/demo2d/vo/s2.wav'
+file '/workspace/demo2d/vo/s3.wav'
+file '/workspace/demo2d/vo/s4.wav'
+file '/workspace/demo2d/vo/s5.wav'
+file '/workspace/demo2d/vo/s6.wav'
+file '/workspace/demo2d/vo/s7.wav'
+file '/workspace/demo2d/vo/s8.wav'

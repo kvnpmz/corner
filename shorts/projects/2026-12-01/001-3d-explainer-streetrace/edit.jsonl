@@ -1,0 +1,11 @@
+{"type": "video", "source": "frames/f_%05d.png", "fps": 30, "frames": 946}
+{"type": "audio", "source": "edit/mix.wav", "offset": 0.0, "dur": 31.55}
+{"type": "captions", "source": "subs/subs.ass", "burned": true}
+{"type": "clip", "scene": "c01", "start": 0.0, "dur": 3.842, "vo": "vo/c01.wav", "vo_dur": 3.842, "look": "98e7093c02f3f17a"}
+{"type": "clip", "scene": "c02", "start": 3.842, "dur": 3.245, "vo": "vo/c02.wav", "vo_dur": 3.245, "look": "98e7093c02f3f17a"}
+{"type": "clip", "scene": "c03", "start": 7.087, "dur": 3.842, "vo": "vo/c03.wav", "vo_dur": 3.842, "look": "98e7093c02f3f17a"}
+{"type": "clip", "scene": "c04", "start": 10.929, "dur": 4.354, "vo": "vo/c04.wav", "vo_dur": 4.354, "look": "98e7093c02f3f17a"}
+{"type": "clip", "scene": "c05", "start": 15.283, "dur": 4.525, "vo": "vo/c05.wav", "vo_dur": 4.525, "look": "98e7093c02f3f17a"}
+{"type": "clip", "scene": "c06", "start": 19.808, "dur": 3.991, "vo": "vo/c06.wav", "vo_dur": 3.991, "look": "98e7093c02f3f17a"}
+{"type": "clip", "scene": "c07", "start": 23.799, "dur": 3.373, "vo": "vo/c07.wav", "vo_dur": 3.373, "look": "98e7093c02f3f17a"}
+{"type": "clip", "scene": "c08", "start": 27.172, "dur": 4.375, "vo": "vo/c08.wav", "vo_dur": 4.375, "look": "98e7093c02f3f17a"}

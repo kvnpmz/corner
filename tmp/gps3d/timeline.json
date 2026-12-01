@@ -1,0 +1,263 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "total": 29.91,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "dur": 2.163,
+   "set": "street",
+   "cam": "street_top",
+   "label": "",
+   "text": "Your phone knows where you are.",
+   "chunks": [
+    {
+     "w": "Your phone knows",
+     "t0": 0.12,
+     "t1": 1.06
+    },
+    {
+     "w": "where you are.",
+     "t0": 1.06,
+     "t1": 1.883
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 2.163,
+   "dur": 4.659,
+   "set": "globe",
+   "cam": "globe_wide",
+   "label": "31 SATELLITES",
+   "text": "Thirty one satellites circle the Earth, each with an atomic clock.",
+   "chunks": [
+    {
+     "w": "Thirty one satellites",
+     "t0": 2.283,
+     "t1": 3.703
+    },
+    {
+     "w": "circle the Earth,",
+     "t0": 3.703,
+     "t1": 4.852
+    },
+    {
+     "w": "each with an",
+     "t0": 4.852,
+     "t1": 5.663
+    },
+    {
+     "w": "atomic clock.",
+     "t0": 5.663,
+     "t1": 6.542
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 6.822,
+   "dur": 2.931,
+   "set": "globe",
+   "cam": "globe_dive",
+   "label": "20,200 KM",
+   "text": "One calls out its time and its position.",
+   "chunks": [
+    {
+     "w": "One calls out",
+     "t0": 6.942,
+     "t1": 7.808
+    },
+    {
+     "w": "its time and",
+     "t0": 7.808,
+     "t1": 8.607
+    },
+    {
+     "w": "its position.",
+     "t0": 8.607,
+     "t1": 9.473
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 9.753,
+   "dur": 2.569,
+   "set": "orbital",
+   "cam": "pulse_side",
+   "label": "",
+   "text": "The signal leaves at the speed of light.",
+   "chunks": [
+    {
+     "w": "The signal leaves",
+     "t0": 9.873,
+     "t1": 10.843
+    },
+    {
+     "w": "at the speed",
+     "t0": 10.843,
+     "t1": 11.528
+    },
+    {
+     "w": "of light.",
+     "t0": 11.528,
+     "t1": 12.042
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 12.322,
+   "dur": 3.785,
+   "set": "orbital",
+   "cam": "pulse_down",
+   "label": "0.067 S",
+   "text": "It takes nought point nought six seven seconds to reach you.",
+   "chunks": [
+    {
+     "w": "It takes nought",
+     "t0": 12.442,
+     "t1": 13.333
+    },
+    {
+     "w": "point nought six",
+     "t0": 13.333,
+     "t1": 14.283
+    },
+    {
+     "w": "seven seconds to",
+     "t0": 14.283,
+     "t1": 15.233
+    },
+    {
+     "w": "reach you.",
+     "t0": 15.233,
+     "t1": 15.827
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 16.107,
+   "dur": 3.763,
+   "set": "street",
+   "cam": "street_low",
+   "label": "20,100 KM",
+   "text": "That delay is a distance. Twenty thousand kilometres.",
+   "chunks": [
+    {
+     "w": "That delay is",
+     "t0": 16.227,
+     "t1": 17.084
+    },
+    {
+     "w": "a distance.",
+     "t0": 17.084,
+     "t1": 17.81
+    },
+    {
+     "w": "Twenty thousand kilometres.",
+     "t0": 17.81,
+     "t1": 19.59
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 19.87,
+   "dur": 1.395,
+   "set": "orbital",
+   "cam": "sphere_1",
+   "label": "1 SPHERE",
+   "text": "One sphere.",
+   "chunks": [
+    {
+     "w": "One sphere.",
+     "t0": 19.99,
+     "t1": 20.985
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "start": 21.265,
+   "dur": 2.611,
+   "set": "orbital",
+   "cam": "sphere_2",
+   "label": "2 \u2192 CIRCLE",
+   "text": "A second sphere cuts it to a circle.",
+   "chunks": [
+    {
+     "w": "A second sphere",
+     "t0": 21.385,
+     "t1": 22.36
+    },
+    {
+     "w": "cuts it to",
+     "t0": 22.36,
+     "t1": 23.011
+    },
+    {
+     "w": "a circle.",
+     "t0": 23.011,
+     "t1": 23.596
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": 23.876,
+   "dur": 3.785,
+   "set": "orbital",
+   "cam": "sphere_3",
+   "label": "4 \u2192 1 POINT",
+   "text": "A third leaves two points. A fourth fixes one.",
+   "chunks": [
+    {
+     "w": "A third leaves",
+     "t0": 23.996,
+     "t1": 25.098
+    },
+    {
+     "w": "two points.",
+     "t0": 25.098,
+     "t1": 25.964
+    },
+    {
+     "w": "A fourth fixes",
+     "t0": 25.964,
+     "t1": 27.066
+    },
+    {
+     "w": "one.",
+     "t0": 27.066,
+     "t1": 27.381
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 27.661,
+   "dur": 2.249,
+   "set": "street",
+   "cam": "street_push",
+   "label": "3 M",
+   "text": "Under a second. Three metres.",
+   "chunks": [
+    {
+     "w": "Under a second.",
+     "t0": 27.781,
+     "t1": 28.772
+    },
+    {
+     "w": "Three metres.",
+     "t0": 28.772,
+     "t1": 29.63
+    }
+   ]
+  }
+ ]
+}

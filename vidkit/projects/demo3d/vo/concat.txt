@@ -1,0 +1,3 @@
+file '/workspace/vidkit/projects/demo3d/vo/s01.wav'
+file '/workspace/vidkit/projects/demo3d/vo/s02.wav'
+file '/workspace/vidkit/projects/demo3d/vo/s03.wav'

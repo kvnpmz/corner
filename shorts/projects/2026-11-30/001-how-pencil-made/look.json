@@ -1,0 +1,619 @@
+{
+ "id": "001-how-pencil-made",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 60
+ },
+ "runtime": {
+  "name": "fast",
+  "min": 28,
+  "max": 32,
+  "words": 80
+ },
+ "draft": false,
+ "quality": {
+  "shadows": true,
+  "antialias": true,
+  "crf": 20.0,
+  "preset": "medium"
+ },
+ "res": "hd",
+ "models": {
+  "hero": "ArmChair_01",
+  "support": ""
+ },
+ "floor": {
+  "colour": "#1a2133",
+  "roughness": 0.88
+ },
+ "light": {
+  "hemi": 1.25,
+  "key": 3.5,
+  "fill": 1.35,
+  "rim": 2.4
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 3.0,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "A cedar log and a finished yellow pencil on a clean dark studio floor",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.48,
+    "az1": 1.05,
+    "rad0": 5.4,
+    "rad1": 4.4,
+    "dy0": 0.55,
+    "dy1": 0.3,
+    "fov0": 34.0,
+    "fov1": 38.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "reveal"
+    ],
+    "velocity_arrows": false,
+    "caption": "A pencil begins with cedar wood, graphite, clay"
+   },
+   "az0": 1.48,
+   "az1": 1.05,
+   "rad0": 5.4,
+   "rad1": 4.4,
+   "dy0": 0.55,
+   "dy1": 0.3,
+   "fov0": 34.0,
+   "fov1": 38.0
+  },
+  {
+   "t0": 3.0,
+   "t1": 6.0,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "A cedar log and a finished yellow pencil on a clean dark studio floor",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.48,
+    "az1": 1.05,
+    "rad0": 5.4,
+    "rad1": 4.4,
+    "dy0": 0.55,
+    "dy1": 0.3,
+    "fov0": 34.0,
+    "fov1": 38.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "reveal"
+    ],
+    "velocity_arrows": false,
+    "caption": "and a plan for a useful writing tool"
+   },
+   "az0": 1.48,
+   "az1": 1.05,
+   "rad0": 5.4,
+   "rad1": 4.4,
+   "dy0": 0.55,
+   "dy1": 0.3,
+   "fov0": 34.0,
+   "fov1": 38.0
+  },
+  {
+   "t0": 6.0,
+   "t1": 9.0,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Cedar boards are cut into thin flat slats and dried in a timber workshop",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 0.8,
+    "az1": 0.45,
+    "rad0": 3.7,
+    "rad1": 3.3,
+    "dy0": -0.35,
+    "dy1": -0.15,
+    "fov0": 44.0,
+    "fov1": 40.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "detail"
+    ],
+    "velocity_arrows": false,
+    "caption": "Workers cut cedar logs into boards, then dry"
+   },
+   "az0": 0.8,
+   "az1": 0.45,
+   "rad0": 3.7,
+   "rad1": 3.3,
+   "dy0": -0.35,
+   "dy1": -0.15,
+   "fov0": 44.0,
+   "fov1": 40.0
+  },
+  {
+   "t0": 9.0,
+   "t1": 12.0,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Cedar boards are cut into thin flat slats and dried in a timber workshop",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 0.8,
+    "az1": 0.45,
+    "rad0": 3.7,
+    "rad1": 3.3,
+    "dy0": -0.35,
+    "dy1": -0.15,
+    "fov0": 44.0,
+    "fov1": 40.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "detail"
+    ],
+    "velocity_arrows": false,
+    "caption": "each board until its moisture level is right"
+   },
+   "az0": 0.8,
+   "az1": 0.45,
+   "rad0": 3.7,
+   "rad1": 3.3,
+   "dy0": -0.35,
+   "dy1": -0.15,
+   "fov0": 44.0,
+   "fov1": 40.0
+  },
+  {
+   "t0": 12.0,
+   "t1": 15.0,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Grooves are carved into a cedar slat and dark graphite clay cores are laid in place",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.2,
+    "az1": 1.6,
+    "rad0": 7.4,
+    "rad1": 8.0,
+    "dy0": 3.4,
+    "dy1": 3.0,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "aerial"
+    ],
+    "velocity_arrows": false,
+    "caption": "Machines carve long grooves in each slat, and"
+   },
+   "az0": 1.2,
+   "az1": 1.6,
+   "rad0": 7.4,
+   "rad1": 8.0,
+   "dy0": 3.4,
+   "dy1": 3.0,
+   "fov0": 44.0,
+   "fov1": 41.0
+  },
+  {
+   "t0": 15.0,
+   "t1": 17.822,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Grooves are carved into a cedar slat and dark graphite clay cores are laid in place",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.2,
+    "az1": 1.6,
+    "rad0": 7.4,
+    "rad1": 8.0,
+    "dy0": 3.4,
+    "dy1": 3.0,
+    "fov0": 44.0,
+    "fov1": 41.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "aerial"
+    ],
+    "velocity_arrows": false,
+    "caption": "graphite and clay cores fit neatly inside."
+   },
+   "az0": 1.2,
+   "az1": 1.6,
+   "rad0": 7.4,
+   "rad1": 8.0,
+   "dy0": 3.4,
+   "dy1": 3.0,
+   "fov0": 44.0,
+   "fov1": 41.0
+  },
+  {
+   "t0": 17.822,
+   "t1": 20.822,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "A second grooved slat closes over the cores and forms a pencil sandwich",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 0.8,
+    "az1": 0.45,
+    "rad0": 3.7,
+    "rad1": 3.3,
+    "dy0": -0.35,
+    "dy1": -0.15,
+    "fov0": 44.0,
+    "fov1": 40.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "detail"
+    ],
+    "velocity_arrows": false,
+    "caption": "Glue joins a second slat on top, so"
+   },
+   "az0": 0.8,
+   "az1": 0.45,
+   "rad0": 3.7,
+   "rad1": 3.3,
+   "dy0": -0.35,
+   "dy1": -0.15,
+   "fov0": 44.0,
+   "fov1": 40.0
+  },
+  {
+   "t0": 20.822,
+   "t1": 23.822,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "A second grooved slat closes over the cores and forms a pencil sandwich",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 0.8,
+    "az1": 0.45,
+    "rad0": 3.7,
+    "rad1": 3.3,
+    "dy0": -0.35,
+    "dy1": -0.15,
+    "fov0": 44.0,
+    "fov1": 40.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "detail"
+    ],
+    "velocity_arrows": false,
+    "caption": "the cores sit safely between two layers of cedar"
+   },
+   "az0": 0.8,
+   "az1": 0.45,
+   "rad0": 3.7,
+   "rad1": 3.3,
+   "dy0": -0.35,
+   "dy1": -0.15,
+   "fov0": 44.0,
+   "fov1": 40.0
+  },
+  {
+   "t0": 23.822,
+   "t1": 26.822,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "The bonded sandwich is shaped into separate hexagonal pencils and sharpened",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 2.35,
+    "az1": 2.7,
+    "rad0": 6.2,
+    "rad1": 5.6,
+    "dy0": 0.6,
+    "dy1": 0.5,
+    "fov0": 42.0,
+    "fov1": 39.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "track"
+    ],
+    "velocity_arrows": false,
+    "caption": "Cutters shape the joined wood into pencils, then"
+   },
+   "az0": 2.35,
+   "az1": 2.7,
+   "rad0": 6.2,
+   "rad1": 5.6,
+   "dy0": 0.6,
+   "dy1": 0.5,
+   "fov0": 42.0,
+   "fov1": 39.0
+  },
+  {
+   "t0": 26.822,
+   "t1": 29.266,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "The bonded sandwich is shaped into separate hexagonal pencils and sharpened",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 2.35,
+    "az1": 2.7,
+    "rad0": 6.2,
+    "rad1": 5.6,
+    "dy0": 0.6,
+    "dy1": 0.5,
+    "fov0": 42.0,
+    "fov1": 39.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "track"
+    ],
+    "velocity_arrows": false,
+    "caption": "each pencil is sanded and sharpened."
+   },
+   "az0": 2.35,
+   "az1": 2.7,
+   "rad0": 6.2,
+   "rad1": 5.6,
+   "dy0": 0.6,
+   "dy1": 0.5,
+   "fov0": 42.0,
+   "fov1": 39.0
+  },
+  {
+   "t0": 29.266,
+   "t1": 32.0,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Yellow paint, printed branding, and metal ferrules finish rows of pencils for packing",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "Paint adds color, a metal band holds the"
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  },
+  {
+   "t0": 32.0,
+   "t1": 32.5,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "visual_prompt": "Yellow paint, printed branding, and metal ferrules finish rows of pencils for packing",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "eraser, and inspection checks each pencil before packing"
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  }
+ ],
+ "actors": [],
+ "props": [],
+ "road": null,
+ "lookHash": "6ddfbd83c146c489"
+}

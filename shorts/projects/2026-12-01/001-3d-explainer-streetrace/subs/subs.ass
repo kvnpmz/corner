@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,4,3,2,40,40,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.32,Cap,,0,0,0,,A toy car waits at the\Nstart line
+Dialogue: 0,0:00:02.32,0:00:03.39,Cap,,0,0,0,,on a dark table
+Dialogue: 0,0:00:03.94,0:00:06.09,Cap,,0,0,0,,A clay plant and a\Nwooden crate mark
+Dialogue: 0,0:00:06.09,0:00:06.64,Cap,,0,0,0,,the kerb
+Dialogue: 0,0:00:07.19,0:00:08.98,Cap,,0,0,0,,The car moves down the\Ntrack,
+Dialogue: 0,0:00:08.98,0:00:10.48,Cap,,0,0,0,,and a bright ring shows
+Dialogue: 0,0:00:11.03,0:00:11.61,Cap,,0,0,0,,the bend.
+Dialogue: 0,0:00:11.61,0:00:13.81,Cap,,0,0,0,,A thin bar spans the\Nroad in this
+Dialogue: 0,0:00:13.81,0:00:14.83,Cap,,0,0,0,,small diorama
+Dialogue: 0,0:00:15.38,0:00:18.05,Cap,,0,0,0,,The camera follows the\Ncar along the route,
+Dialogue: 0,0:00:18.05,0:00:19.36,Cap,,0,0,0,,high above the table
+Dialogue: 0,0:00:19.91,0:00:22.44,Cap,,0,0,0,,A cyan line extends by\Nthe crate and
+Dialogue: 0,0:00:22.44,0:00:23.35,Cap,,0,0,0,,plant below
+Dialogue: 0,0:00:23.90,0:00:26.27,Cap,,0,0,0,,The camera pulls back as\Nthe car reaches
+Dialogue: 0,0:00:27.27,0:00:27.97,Cap,,0,0,0,,of the road.
+Dialogue: 0,0:00:27.97,0:00:30.78,Cap,,0,0,0,,One last frame holds the\Nwhole street race

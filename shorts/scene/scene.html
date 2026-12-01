@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0b1220;overflow:hidden}canvas{display:block;position:absolute;top:0;left:0}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body><canvas id="c"></canvas><canvas id="ui"></canvas>
+<script type="module">
+  const p = new URLSearchParams(location.search);
+  const url = p.get('look');
+  window.__ready = (async () => {
+    let v2 = false;
+    try { const j = await (await fetch(url)).json(); v2 = j.v2 === true; } catch (e) {}
+    await import(v2 ? './render2.mjs' : './render.mjs');
+    return await window.__ready;
+  })();
+</script>
+</body></html>

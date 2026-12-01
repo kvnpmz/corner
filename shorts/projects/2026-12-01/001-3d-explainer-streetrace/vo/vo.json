@@ -1,0 +1,495 @@
+{
+ "c01": {
+  "file": "vo/c01.wav",
+  "dur": 3.842,
+  "words": [
+   {
+    "word": "A",
+    "start": 0.0,
+    "end": 0.089
+   },
+   {
+    "word": "toy",
+    "start": 0.089,
+    "end": 0.357
+   },
+   {
+    "word": "car",
+    "start": 0.357,
+    "end": 0.625
+   },
+   {
+    "word": "waits",
+    "start": 0.625,
+    "end": 1.071
+   },
+   {
+    "word": "at",
+    "start": 1.071,
+    "end": 1.25
+   },
+   {
+    "word": "the",
+    "start": 1.25,
+    "end": 1.517
+   },
+   {
+    "word": "start",
+    "start": 1.517,
+    "end": 1.964
+   },
+   {
+    "word": "line",
+    "start": 1.964,
+    "end": 2.321
+   },
+   {
+    "word": "on",
+    "start": 2.321,
+    "end": 2.499
+   },
+   {
+    "word": "a",
+    "start": 2.499,
+    "end": 2.589
+   },
+   {
+    "word": "dark",
+    "start": 2.589,
+    "end": 2.946
+   },
+   {
+    "word": "table",
+    "start": 2.946,
+    "end": 3.392
+   }
+  ]
+ },
+ "c02": {
+  "file": "vo/c02.wav",
+  "dur": 3.245,
+  "words": [
+   {
+    "word": "A",
+    "start": 3.842,
+    "end": 3.92
+   },
+   {
+    "word": "clay",
+    "start": 3.92,
+    "end": 4.23
+   },
+   {
+    "word": "plant",
+    "start": 4.23,
+    "end": 4.618
+   },
+   {
+    "word": "and",
+    "start": 4.618,
+    "end": 4.851
+   },
+   {
+    "word": "a",
+    "start": 4.851,
+    "end": 4.929
+   },
+   {
+    "word": "wooden",
+    "start": 4.929,
+    "end": 5.395
+   },
+   {
+    "word": "crate",
+    "start": 5.395,
+    "end": 5.783
+   },
+   {
+    "word": "mark",
+    "start": 5.783,
+    "end": 6.093
+   },
+   {
+    "word": "the",
+    "start": 6.093,
+    "end": 6.326
+   },
+   {
+    "word": "kerb",
+    "start": 6.326,
+    "end": 6.637
+   }
+  ]
+ },
+ "c03": {
+  "file": "vo/c03.wav",
+  "dur": 3.842,
+  "words": [
+   {
+    "word": "The",
+    "start": 7.087,
+    "end": 7.324
+   },
+   {
+    "word": "car",
+    "start": 7.324,
+    "end": 7.56
+   },
+   {
+    "word": "moves",
+    "start": 7.56,
+    "end": 7.955
+   },
+   {
+    "word": "down",
+    "start": 7.955,
+    "end": 8.27
+   },
+   {
+    "word": "the",
+    "start": 8.27,
+    "end": 8.507
+   },
+   {
+    "word": "track,",
+    "start": 8.507,
+    "end": 8.98
+   },
+   {
+    "word": "and",
+    "start": 8.98,
+    "end": 9.217
+   },
+   {
+    "word": "a",
+    "start": 9.217,
+    "end": 9.296
+   },
+   {
+    "word": "bright",
+    "start": 9.296,
+    "end": 9.769
+   },
+   {
+    "word": "ring",
+    "start": 9.769,
+    "end": 10.085
+   },
+   {
+    "word": "shows",
+    "start": 10.085,
+    "end": 10.479
+   }
+  ]
+ },
+ "c04": {
+  "file": "vo/c04.wav",
+  "dur": 4.354,
+  "words": [
+   {
+    "word": "the",
+    "start": 10.929,
+    "end": 11.184
+   },
+   {
+    "word": "bend.",
+    "start": 11.184,
+    "end": 11.608
+   },
+   {
+    "word": "A",
+    "start": 11.608,
+    "end": 11.693
+   },
+   {
+    "word": "thin",
+    "start": 11.693,
+    "end": 12.032
+   },
+   {
+    "word": "bar",
+    "start": 12.032,
+    "end": 12.287
+   },
+   {
+    "word": "spans",
+    "start": 12.287,
+    "end": 12.711
+   },
+   {
+    "word": "the",
+    "start": 12.711,
+    "end": 12.966
+   },
+   {
+    "word": "road",
+    "start": 12.966,
+    "end": 13.305
+   },
+   {
+    "word": "in",
+    "start": 13.305,
+    "end": 13.475
+   },
+   {
+    "word": "this",
+    "start": 13.475,
+    "end": 13.815
+   },
+   {
+    "word": "small",
+    "start": 13.815,
+    "end": 14.239
+   },
+   {
+    "word": "diorama",
+    "start": 14.239,
+    "end": 14.833
+   }
+  ]
+ },
+ "c05": {
+  "file": "vo/c05.wav",
+  "dur": 4.525,
+  "words": [
+   {
+    "word": "The",
+    "start": 15.283,
+    "end": 15.514
+   },
+   {
+    "word": "camera",
+    "start": 15.514,
+    "end": 15.975
+   },
+   {
+    "word": "follows",
+    "start": 15.975,
+    "end": 16.513
+   },
+   {
+    "word": "the",
+    "start": 16.513,
+    "end": 16.744
+   },
+   {
+    "word": "car",
+    "start": 16.744,
+    "end": 16.974
+   },
+   {
+    "word": "along",
+    "start": 16.974,
+    "end": 17.359
+   },
+   {
+    "word": "the",
+    "start": 17.359,
+    "end": 17.589
+   },
+   {
+    "word": "route,",
+    "start": 17.589,
+    "end": 18.051
+   },
+   {
+    "word": "high",
+    "start": 18.051,
+    "end": 18.358
+   },
+   {
+    "word": "above",
+    "start": 18.358,
+    "end": 18.743
+   },
+   {
+    "word": "the",
+    "start": 18.743,
+    "end": 18.973
+   },
+   {
+    "word": "table",
+    "start": 18.973,
+    "end": 19.358
+   }
+  ]
+ },
+ "c06": {
+  "file": "vo/c06.wav",
+  "dur": 3.991,
+  "words": [
+   {
+    "word": "A",
+    "start": 19.808,
+    "end": 19.899
+   },
+   {
+    "word": "cyan",
+    "start": 19.899,
+    "end": 20.262
+   },
+   {
+    "word": "line",
+    "start": 20.262,
+    "end": 20.625
+   },
+   {
+    "word": "extends",
+    "start": 20.625,
+    "end": 21.261
+   },
+   {
+    "word": "by",
+    "start": 21.261,
+    "end": 21.442
+   },
+   {
+    "word": "the",
+    "start": 21.442,
+    "end": 21.715
+   },
+   {
+    "word": "crate",
+    "start": 21.715,
+    "end": 22.169
+   },
+   {
+    "word": "and",
+    "start": 22.169,
+    "end": 22.441
+   },
+   {
+    "word": "plant",
+    "start": 22.441,
+    "end": 22.895
+   },
+   {
+    "word": "below",
+    "start": 22.895,
+    "end": 23.349
+   }
+  ]
+ },
+ "c07": {
+  "file": "vo/c07.wav",
+  "dur": 3.373,
+  "words": [
+   {
+    "word": "The",
+    "start": 23.799,
+    "end": 24.024
+   },
+   {
+    "word": "camera",
+    "start": 24.024,
+    "end": 24.473
+   },
+   {
+    "word": "pulls",
+    "start": 24.473,
+    "end": 24.848
+   },
+   {
+    "word": "back",
+    "start": 24.848,
+    "end": 25.148
+   },
+   {
+    "word": "as",
+    "start": 25.148,
+    "end": 25.298
+   },
+   {
+    "word": "the",
+    "start": 25.298,
+    "end": 25.523
+   },
+   {
+    "word": "car",
+    "start": 25.523,
+    "end": 25.747
+   },
+   {
+    "word": "reaches",
+    "start": 25.747,
+    "end": 26.272
+   },
+   {
+    "word": "the",
+    "start": 26.272,
+    "end": 26.497
+   },
+   {
+    "word": "end",
+    "start": 26.497,
+    "end": 26.722
+   }
+  ]
+ },
+ "c08": {
+  "file": "vo/c08.wav",
+  "dur": 4.375,
+  "words": [
+   {
+    "word": "of",
+    "start": 27.172,
+    "end": 27.332
+   },
+   {
+    "word": "the",
+    "start": 27.332,
+    "end": 27.573
+   },
+   {
+    "word": "road.",
+    "start": 27.573,
+    "end": 27.973
+   },
+   {
+    "word": "One",
+    "start": 27.973,
+    "end": 28.213
+   },
+   {
+    "word": "last",
+    "start": 28.213,
+    "end": 28.534
+   },
+   {
+    "word": "frame",
+    "start": 28.534,
+    "end": 28.934
+   },
+   {
+    "word": "holds",
+    "start": 28.934,
+    "end": 29.335
+   },
+   {
+    "word": "the",
+    "start": 29.335,
+    "end": 29.575
+   },
+   {
+    "word": "whole",
+    "start": 29.575,
+    "end": 29.976
+   },
+   {
+    "word": "street",
+    "start": 29.976,
+    "end": 30.456
+   },
+   {
+    "word": "race",
+    "start": 30.456,
+    "end": 30.777
+   },
+   {
+    "word": "here",
+    "start": 30.777,
+    "end": 31.097
+   }
+  ]
+ }
+}

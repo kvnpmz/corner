@@ -1,0 +1,119 @@
+# made by plan.py from one idea; revised by role b for a tabletop diorama
+id: "001-3d-explainer-streetrace"
+voice: am_michael
+model: ""
+support: ""
+kicker: "STREET LAB"
+floor: wet_stone
+light: hard_rim
+runtime: fast
+renderer: raea
+rig: studio
+res: hd
+style: diorama
+emphasis: [CAR, LINE, RACE]
+props:
+  - {id: potted_plant_01, at: [0, 0]}
+  - {id: wooden_crate_01, at: [0, -0.75]}
+  - {id: covered_car, at: [1.2, 2.5], yaw: 0}
+set:
+  mat: {size: [16, 24], colour: "#1b2e49", grid: "#3a608c", cell: 1.0}
+  table: {enabled: true, colour: "#4a3626"}
+  props:
+    - {kind: marker, at: [0, 3.0], colour: "#FFC24B"}
+    - {kind: barrier, at: [-1.2, 0.5], size: [0.2, 0.5, 1.5]}
+    - {kind: target, at: [1.2, -3.2], size: [0.1, 1.0, 0.1]}
+actors:
+  - id: racer
+    kind: car
+    colour: "#FFC24B"
+    path: [[1.2, 0.1, 4.2], [1.2, 0.1, 2.5], [1.2, 0.1, -0.5], [1.2, 0.1, -4.0]]
+    t0: 0.0
+    t1: 30.0
+    ease: smooth
+    loop: true
+scenes:
+  - shot: product
+    device: cut_reveal
+    text: "A toy car waits at the start line on a dark table. A clay plant and a wooden crate mark the kerb."
+    visual_prompt: "Tabletop street diorama. A covered toy car sits behind a cyan start bar beside a clay plant and a small wooden crate. Warm key light."
+    marks:
+      - {kind: ring, at: [1.2, 2.5], r: 0.6, colour: "#FFC24B"}
+      - {kind: bar, from: [-0.8, 0.9], to: [0.8, 0.9], colour: "#4CD7F0"}
+    cam:
+      type: three_quarter
+      target: racer
+      az: 1.3
+      az1: 0.9
+      rad: 6.0
+      rad1: 5.2
+      dy: 1.6
+      fov: 36
+      at: [0.6, 0.6, 1.4]
+      distance: 11
+    annot:
+      - {kind: ring, at: racer, r0: 0.4, r1: 1.0, colour: "#FFC24B"}
+      - {kind: label, at: racer, text: START, dx: 40, dy: -50}
+  - shot: macro
+    device: draw_path
+    text: "The car moves down the track, and a bright ring shows the bend. A thin bar spans the road in this small diorama."
+    visual_prompt: "Close view of the toy car on the mat. An amber arrow and a cyan ring mark the bend beside the crate."
+    marks:
+      - {kind: ring, at: [0, -0.75], r: 0.55, colour: "#4CD7F0"}
+      - {kind: arrow, from: [0.4, 0.05, 2.0], to: [0.4, 0.05, -1.0], colour: "#FFC24B"}
+    cam:
+      type: cut_in
+      target: racer
+      az: 1.0
+      az1: 0.7
+      rad: 4.5
+      rad1: 3.9
+      dy: 1.1
+      fov: 40
+      at: [0.4, 0.5, 0.8]
+      distance: 9
+    annot:
+      - {kind: ring, at: racer, r0: 0.3, r1: 1.2, colour: "#FFC24B"}
+      - {kind: arrow, from: racer, to: [0.4, 0.4, -2.0], label: LINE}
+  - shot: top
+    device: sweep_cone
+    text: "The camera follows the car along the route, high above the table. A cyan line extends by the crate and plant below."
+    visual_prompt: "Top view of the whole table. A cyan bar and an amber arrow trace the route past the plant and crate."
+    marks:
+      - {kind: bar, from: [-1.0, -0.75], to: [1.0, -0.75], colour: "#4CD7F0"}
+      - {kind: arrow, from: [-0.5, 0.05, 1.8], to: [0.8, 0.05, -0.8], colour: "#FFC24B"}
+    cam:
+      type: tactical
+      target: racer
+      az: 1.4
+      az1: 1.1
+      rad: 7.0
+      rad1: 7.6
+      dy: 5.0
+      fov: 38
+      at: [0, 0.4, 0.6]
+      height: 12
+    annot:
+      - {kind: path, points: [[0, 0.02, 3], [0, 0.02, -2]], colour: "#4CD7F0"}
+      - {kind: badge, text: "TOP VIEW", corner: tl}
+  - shot: orbit
+    device: none
+    text: "The camera pulls back as the car reaches the end of the road. One last frame holds the whole street race here."
+    visual_prompt: "Slow orbit above the table. An amber ring circles the car and a cyan bar closes the road behind it."
+    marks:
+      - {kind: ring, at: [1.2, 2.5], r: 0.7, colour: "#FFC24B"}
+      - {kind: bar, from: [-1.2, 3.0], to: [1.2, 3.0], colour: "#4CD7F0"}
+    cam:
+      type: arc
+      target: scene
+      az: 1.2
+      az1: 0.6
+      rad: 8.0
+      rad1: 9.0
+      dy: 2.2
+      dy1: 2.6
+      fov: 38
+      at: [0, 0.6, 0.6]
+      distance: 12
+    annot:
+      - {kind: ring, at: [0, 0.5, 0.6], r0: 0.5, r1: 2.0, colour: "#FFC24B"}

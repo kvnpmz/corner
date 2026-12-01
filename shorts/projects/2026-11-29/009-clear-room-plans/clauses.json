@@ -1,0 +1,74 @@
+{
+ "clauses": [
+  {
+   "id": "c01",
+   "scene": "c01",
+   "text": "Two plans to clear a room are on test here today",
+   "shot": "wide",
+   "visual_prompt": "Wide dark tactical grid, one operator alone in cool light."
+  },
+  {
+   "id": "c02",
+   "scene": "c02",
+   "text": "Plan A is slow and plan B is fast",
+   "shot": "wide",
+   "visual_prompt": "Wide dark tactical grid, one operator alone in cool light."
+  },
+  {
+   "id": "c03",
+   "scene": "c03",
+   "text": "The man waits at the edge and the slow peek begins",
+   "shot": "chase",
+   "visual_prompt": "Chase view on the operator at the door edge, low and steady."
+  },
+  {
+   "id": "c04",
+   "scene": "c04",
+   "text": "The man moves up to the door edge",
+   "shot": "chase",
+   "visual_prompt": "Chase view on the operator at the door edge, low and steady."
+  },
+  {
+   "id": "c05",
+   "scene": "c05",
+   "text": "The slow peek takes a long quiet beat here",
+   "shot": "track",
+   "visual_prompt": "Tracking shot along the wall, operator waits at the corner."
+  },
+  {
+   "id": "c06",
+   "scene": "c06",
+   "text": "Plan B is the fast entry and the man moves in",
+   "shot": "two",
+   "visual_prompt": "Two shot, operator breaks in fast, camera snaps and shakes."
+  },
+  {
+   "id": "c07",
+   "scene": "c07",
+   "text": "The floor rumbles hard and the room is clear",
+   "shot": "two",
+   "visual_prompt": "Two shot, operator breaks in fast, camera snaps and shakes."
+  },
+  {
+   "id": "c08",
+   "scene": "c08",
+   "text": "From high above the room is clear and",
+   "shot": "aerial",
+   "visual_prompt": "High aerial view of the wide room, floor grid clear."
+  },
+  {
+   "id": "c09",
+   "scene": "c09",
+   "text": "open. The man stands in the centre of the floor",
+   "shot": "aerial",
+   "visual_prompt": "High aerial view of the wide room, floor grid clear."
+  },
+  {
+   "id": "c10",
+   "scene": "c10",
+   "text": "Which plan do you pick, A or B, and why",
+   "shot": "wide",
+   "visual_prompt": "Wide end card, bold centre question over the dark floor grid."
+  }
+ ]
+}

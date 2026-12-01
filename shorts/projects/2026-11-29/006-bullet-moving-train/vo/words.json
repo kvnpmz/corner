@@ -1,0 +1,170 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "clauses": [
+  {
+   "id": "c01",
+   "scene": "c01",
+   "text": "A bullet leaves the gun in slow motion",
+   "file": "vo/c01.wav",
+   "start": 0.0,
+   "dur": 2.775,
+   "end": 2.775
+  },
+  {
+   "id": "c02",
+   "scene": "c02",
+   "text": "as the car races hard, and the whole",
+   "file": "vo/c02.wav",
+   "start": 2.775,
+   "dur": 2.946,
+   "end": 5.721
+  },
+  {
+   "id": "c03",
+   "scene": "c03",
+   "text": "car shakes under the sudden loud shot impact",
+   "file": "vo/c03.wav",
+   "start": 5.721,
+   "dur": 3.351,
+   "end": 9.072
+  },
+  {
+   "id": "c04",
+   "scene": "c04",
+   "text": "The bullet already carries the full speed of",
+   "file": "vo/c04.wav",
+   "start": 9.072,
+   "dur": 2.882,
+   "end": 11.954
+  },
+  {
+   "id": "c05",
+   "scene": "c05",
+   "text": "the moving car, because the car was moving",
+   "file": "vo/c05.wav",
+   "start": 11.954,
+   "dur": 3.266,
+   "end": 15.22
+  },
+  {
+   "id": "c06",
+   "scene": "c06",
+   "text": "long before the trigger was ever gently pulled",
+   "file": "vo/c06.wav",
+   "start": 15.22,
+   "dur": 3.117,
+   "end": 18.337
+  },
+  {
+   "id": "c07",
+   "scene": "c07",
+   "text": "Inside the car, the air moves with the",
+   "file": "vo/c07.wav",
+   "start": 18.337,
+   "dur": 2.882,
+   "end": 21.219
+  },
+  {
+   "id": "c08",
+   "scene": "c08",
+   "text": "train, so the bullet flies perfectly straight, just",
+   "file": "vo/c08.wav",
+   "start": 21.219,
+   "dur": 3.799,
+   "end": 25.018
+  },
+  {
+   "id": "c09",
+   "scene": "c09",
+   "text": "like it would in a still, quiet room",
+   "file": "vo/c09.wav",
+   "start": 25.018,
+   "dur": 2.711,
+   "end": 27.729
+  },
+  {
+   "id": "c10",
+   "scene": "c10",
+   "text": "From the ground, the speeds add up, so",
+   "file": "vo/c10.wav",
+   "start": 27.729,
+   "dur": 2.925,
+   "end": 30.654
+  },
+  {
+   "id": "c11",
+   "scene": "c11",
+   "text": "a shot fired forward flies much faster than",
+   "file": "vo/c11.wav",
+   "start": 30.654,
+   "dur": 3.373,
+   "end": 34.027
+  },
+  {
+   "id": "c12",
+   "scene": "c12",
+   "text": "the very same shot fired the other way",
+   "file": "vo/c12.wav",
+   "start": 34.027,
+   "dur": 2.989,
+   "end": 37.016
+  },
+  {
+   "id": "c13",
+   "scene": "c13",
+   "text": "Gravity bends the bullet down at the same",
+   "file": "vo/c13.wav",
+   "start": 37.016,
+   "dur": 2.925,
+   "end": 39.941
+  },
+  {
+   "id": "c14",
+   "scene": "c14",
+   "text": "steady rate either way, so the drop does",
+   "file": "vo/c14.wav",
+   "start": 39.941,
+   "dur": 2.989,
+   "end": 42.93
+  },
+  {
+   "id": "c15",
+   "scene": "c15",
+   "text": "not change with the speed of the car",
+   "file": "vo/c15.wav",
+   "start": 42.93,
+   "dur": 2.626,
+   "end": 45.556
+  },
+  {
+   "id": "c16",
+   "scene": "c16",
+   "text": "So inside the train the shot looks very",
+   "file": "vo/c16.wav",
+   "start": 45.556,
+   "dur": 3.01,
+   "end": 48.566
+  },
+  {
+   "id": "c17",
+   "scene": "c17",
+   "text": "normal, but outside, the train speed and the",
+   "file": "vo/c17.wav",
+   "start": 48.566,
+   "dur": 3.202,
+   "end": 51.768
+  },
+  {
+   "id": "c18",
+   "scene": "c18",
+   "text": "bullet speed join into one single fast path",
+   "file": "vo/c18.wav",
+   "start": 51.768,
+   "dur": 3.437,
+   "end": 55.205
+  }
+ ],
+ "total": 55.205
+}

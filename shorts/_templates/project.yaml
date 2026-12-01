@@ -1,0 +1,22 @@
+id: ""
+voice: am_michael
+model: ArmChair_01
+support: potted_plant_04
+floor: studio_dark
+light: soft_key
+
+
+
+scenes:
+  - shot: reveal
+    text: "Every product starts with a simple idea."
+  - shot: detail
+    text: "This armchair began as a small 3D model."
+  - shot: arc
+    text: "The camera moves around the object in a slow arc."
+  - shot: plant
+    text: "A second model adds life and scale."
+  - shot: two
+    text: "Thirty frames each second, one full minute of motion."
+  - shot: wide
+    text: "The film is cut and exported as a single file."

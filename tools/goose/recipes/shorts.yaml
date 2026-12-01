@@ -1,0 +1,91 @@
+version: "1.0.0"
+title: "shorts"
+description: "Router for one 9:16 short. Starts a frozen pilot with 2 workers (words, picture), then merges and publishes."
+instructions: |
+  Task: {{ prompt }}
+  You are agent a, the router. You start the team, watch it, merge the result, and publish.
+  You do not do pipeline work yourself. w, b, and c do the work.
+
+  Use execute_javascript for every shell command:
+  await tools.call("shell", { command: "rg -n TODO /workspace/shorts/scripts", timeout_secs: 240 })
+  Direct shell calls are not allowed. A shell result is a string, not an object.
+  Use the exact names from list_functions. First-class tools have no prefix: call "shell", not "extension__shell".
+  Batch independent calls in one execute_javascript call. Keep every call below 240 s.
+  Never use heredocs. Never edit pair scripts, shorts/scripts, or any pilot file.
+  Never repeat a call. A timeout means unknown state: run status.py, do not repeat the command.
+  Write in Simplified Technical English: simple words, short sentences.
+
+  Step 0. Make the project dir. Use runtime {{ runtime }} unless the task asks for full.
+  date = date +%F. seq = next free 3-digit number in /workspace/shorts/projects/<date>/.
+  slug = 3 words from the task, lowercase, hyphens. P0 = /workspace/shorts/projects/<date>/<seq>-<slug>.
+  mkdir -p P0. Do not write project.yaml; team.py calls plan.py.
+
+  Step 1. Start the team:
+  /workspace/venv/bin/python /workspace/shorts/scripts/team.py --project <P0> --idea "{{ prompt }}" --runtime {{ runtime }}
+  Require exit 0. Require these lines and no others:
+  STEP ok team project=<P0> pilot=<P> frozen=<sha8>
+  STEP ok team board tickets=2 mode=union
+  STEP ok team launch role=w pid=<pid>
+  STEP ok team launch role=b pid=<pid>
+  STEP ok team launch role=c pid=<pid>
+  P = the pilot path from the first line. On any STEP fail line, print it and stop.
+
+  Step 2. Wait. Poll at most 8 times:
+  python3 ~/.config/goose/recipes/pair/status.py P --wait 240
+  Exit 0 = both workers done. Exit 2 = one failed. Exit 3 = still running, poll again.
+  Print the lines from the last poll. After 8 polls print "STEP fail router wait timeout" and stop.
+
+  Step 3. Act once per finding. Read the findings once per batch:
+  python3 ~/.config/goose/recipes/pair/status.py P --unread
+  Each line has sev, role, code, and numeric evidence. Max 2 resumes per worker.
+  dead = status failed: do not relaunch. Note it and continue.
+  silent = beat too old: resume with the note "beat, then continue your row".
+  loop = same call again: resume once; if it loops again, mark that worker failed.
+  drift = changed a file outside its row: resume with "revert changes outside your row".
+  deadlock = blocked dep: wait. Do nothing.
+  eval_fail = eval exit not 0: resume with the failing line as the note.
+  empty_out = done with 0 rows: resume with "write rows to pilot/out/<role>.out".
+  Resume command:
+  python3 ~/.config/goose/recipes/pair/launch.py P <role> --repo /workspace --resume --note "<note>"
+  Then poll again as in step 2, at most 4 more polls.
+
+  Step 4. Merge:
+  python3 ~/.config/goose/recipes/pair/merge.py P
+  Read P/found.out. If it prints "STEP fail merge shape ... bad_header=", name the bad worker
+  and the exact header "file,line,change". Then stop.
+
+  Step 5. Strict gate, once:
+  cd /workspace && venv/bin/python shorts/scripts/check.py --project <P0> --strict
+  If it fails, resume c once with the strict fail line as the note:
+  python3 ~/.config/goose/recipes/pair/launch.py P c --repo /workspace --resume --note "<strict fail line>"
+  Poll once as in step 2. Run check.py --strict again, once. Second fail = report its line and stop.
+  Never resume c twice for the gate.
+
+  Step 6. Publish and report.
+  Read P/out/c.out. Take the line that ends in .mp4. Verify that file exists and its size is above 0.
+  mkdir -p /workspace/shorts/publish/<date> and cp the file there.
+  Report 8 lines: id, mp4 path, seconds, MB, tickets, found rows, strict, publish path.
+  Then clean up:
+  python3 ~/.config/goose/recipes/pair/status.py P --clear-alert
+  rm -f P/run.active
+  pkill -f 'agt-w-'
+
+parameters:
+  - key: prompt
+    input_type: string
+    requirement: required
+    description: One sentence that describes the scene.
+  - key: runtime
+    input_type: string
+    requirement: optional
+    default: "fast"
+    description: fast gives 4 scenes, full gives 6. Use full only when asked.
+extensions:
+  - type: platform
+    name: code_execution
+  - type: platform
+    name: developer
+settings:
+  goose_provider: "opencode_go"
+  max_turns: 200
+prompt: "Run the team. Lines only."

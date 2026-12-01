@@ -1,0 +1,71 @@
+1
+00:00:00,100 --> 00:00:02,321
+A toy car waits at the
+start line
+
+2
+00:00:02,321 --> 00:00:03,392
+on a dark table
+
+3
+00:00:03,942 --> 00:00:06,093
+A clay plant and a
+wooden crate mark
+
+4
+00:00:06,093 --> 00:00:06,637
+the kerb
+
+5
+00:00:07,187 --> 00:00:08,980
+The car moves down the
+track,
+
+6
+00:00:08,980 --> 00:00:10,479
+and a bright ring shows
+
+7
+00:00:11,029 --> 00:00:11,608
+the bend.
+
+8
+00:00:11,608 --> 00:00:13,815
+A thin bar spans the
+road in this
+
+9
+00:00:13,815 --> 00:00:14,833
+small diorama
+
+10
+00:00:15,383 --> 00:00:18,051
+The camera follows the
+car along the route,
+
+11
+00:00:18,051 --> 00:00:19,358
+high above the table
+
+12
+00:00:19,908 --> 00:00:22,441
+A cyan line extends by
+the crate and
+
+13
+00:00:22,441 --> 00:00:23,349
+plant below
+
+14
+00:00:23,899 --> 00:00:26,272
+The camera pulls back as
+the car reaches
+
+15
+00:00:27,272 --> 00:00:27,973
+of the road.
+
+16
+00:00:27,973 --> 00:00:30,777
+One last frame holds the
+whole street race

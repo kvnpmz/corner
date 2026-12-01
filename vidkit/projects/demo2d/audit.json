@@ -1,0 +1,197 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "total": 9.924,
+ "fps": 30,
+ "mode": "2d",
+ "facts": {
+  "bars": 3
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "dur": 3.514,
+   "set": "field",
+   "cam": "wide",
+   "label": "",
+   "camDist": null,
+   "words": 9,
+   "need": [
+    "bars"
+   ],
+   "chunks": [
+    {
+     "w": "This is",
+     "nwords": 2,
+     "size": 112,
+     "width": 341.2,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 369.4,
+     "x1": 710.6,
+     "dur": 0.476
+    },
+    {
+     "w": "a placeholder",
+     "nwords": 2,
+     "size": 112,
+     "width": 714.5,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 182.8,
+     "x1": 897.2,
+     "dur": 0.883
+    },
+    {
+     "w": "chart built",
+     "nwords": 2,
+     "size": 112,
+     "width": 546.1,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 266.9,
+     "x1": 813.1,
+     "dur": 0.748
+    },
+    {
+     "w": "from three bars.",
+     "nwords": 3,
+     "size": 112,
+     "width": 849.4,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 115.3,
+     "x1": 964.7,
+     "dur": 1.087
+    }
+   ],
+   "objects": {
+    "bars": true,
+    "sweep": true
+   }
+  },
+  {
+   "id": "s02",
+   "dur": 3.109,
+   "set": "field",
+   "cam": "orbit",
+   "label": "62 %",
+   "camDist": null,
+   "words": 8,
+   "need": [
+    "bars"
+   ],
+   "chunks": [
+    {
+     "w": "Each bar grows",
+     "nwords": 3,
+     "size": 112,
+     "width": 818,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 131,
+     "x1": 949,
+     "dur": 1.028
+    },
+    {
+     "w": "as its own",
+     "nwords": 3,
+     "size": 112,
+     "width": 529.3,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 275.4,
+     "x1": 804.6,
+     "dur": 0.733
+    },
+    {
+     "w": "value arrives.",
+     "nwords": 2,
+     "size": 112,
+     "width": 706.5,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 186.7,
+     "x1": 893.3,
+     "dur": 1.028
+    }
+   ],
+   "objects": {
+    "bars": true,
+    "sweep": true
+   }
+  },
+  {
+   "id": "s03",
+   "dur": 3.301,
+   "set": "field",
+   "cam": "high",
+   "label": "",
+   "camDist": null,
+   "words": 6,
+   "need": [
+    "bars"
+   ],
+   "chunks": [
+    {
+     "w": "Now replace",
+     "nwords": 2,
+     "size": 112,
+     "width": 661,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 209.5,
+     "x1": 870.5,
+     "dur": 0.886
+    },
+    {
+     "w": "scene.js with",
+     "nwords": 2,
+     "size": 112,
+     "width": 695.9,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 192.1,
+     "x1": 887.9,
+     "dur": 1.048
+    },
+    {
+     "w": "your drawing.",
+     "nwords": 2,
+     "size": 112,
+     "width": 726.1,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 176.9,
+     "x1": 903.1,
+     "dur": 1.047
+    }
+   ],
+   "objects": {
+    "bars": true,
+    "sweep": true
+   }
+  }
+ ],
+ "contrast": [
+  {
+   "id": "s01",
+   "card": "chart built",
+   "bgLum": 0.0065,
+   "contrast": 17.18
+  },
+  {
+   "id": "s02",
+   "card": "as its own",
+   "bgLum": 0.0065,
+   "contrast": 17.18
+  },
+  {
+   "id": "s03",
+   "card": "scene.js with",
+   "bgLum": 0.0056,
+   "contrast": 17.46
+  }
+ ],
+ "words": 23
+}

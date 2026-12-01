@@ -1,0 +1,155 @@
+{
+ "v2": true,
+ "id": "v3-h",
+ "format": {
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "dur": 2.0
+ },
+ "draft": false,
+ "quality": {
+  "shadows": true,
+  "antialias": true
+ },
+ "exposure": 1.15,
+ "bgTop": "#55606b",
+ "bgMid": "#414a54",
+ "bgBot": "#2a313a",
+ "light": {
+  "hemi": 0.8,
+  "key": 3.0,
+  "fill": 1.0,
+  "rim": 1.0
+ },
+ "caption": {
+  "size": 0.038,
+  "y": 0.8,
+  "emphasis": [
+   "SPIN"
+  ]
+ },
+ "set": {
+  "ground": {
+   "tex": "concrete_wall_008",
+   "size": [
+    60,
+    60
+   ],
+   "repeat": [
+    60,
+    60
+   ],
+   "colour": "#ffffff",
+   "normal": 0.3,
+   "roughness": 1.0
+  },
+  "props": [
+   {
+    "kind": "mound",
+    "at": [
+     0,
+     2.0
+    ],
+    "r": 0.95,
+    "h": 0.12,
+    "colour": "#bfb6a3"
+   },
+   {
+    "kind": "plate",
+    "at": [
+     0,
+     -1.2
+    ],
+    "colour": "#eceae4"
+   }
+  ]
+ },
+ "actors": [
+  {
+   "id": "ball",
+   "kind": "sphere",
+   "radius": 0.075,
+   "colour": "#f6f4ef",
+   "roughness": 0.34,
+   "path": [
+    [
+     0,
+     0.5,
+     4
+    ],
+    [
+     0.2,
+     0.55,
+     2
+    ],
+    [
+     0.45,
+     0.4,
+     0.2
+    ]
+   ],
+   "t0": 0.6,
+   "t1": 3.6,
+   "spin": [
+    4,
+    9,
+    0
+   ],
+   "seams": true,
+   "seamColour": "#b8303f"
+  }
+ ],
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 2.0,
+   "text": "A curveball seems to fall",
+   "words": [
+    {
+     "word": "A",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "word": "curveball",
+     "start": 0.2,
+     "end": 0.9
+    },
+    {
+     "word": "seems",
+     "start": 0.9,
+     "end": 1.3
+    },
+    {
+     "word": "to",
+     "start": 1.3,
+     "end": 1.5
+    },
+    {
+     "word": "fall",
+     "start": 1.5,
+     "end": 2.0
+    }
+   ],
+   "cam": {
+    "type": "three_quarter",
+    "target": "ball",
+    "az": -1.55,
+    "rad": 2.6,
+    "rad1": 2.2,
+    "dy": 0.5,
+    "fov": 34
+   },
+   "annot": [
+    {
+     "kind": "label",
+     "at": "ball",
+     "text": "Curveball",
+     "dx": 76,
+     "dy": -70
+    }
+   ]
+  }
+ ]
+}

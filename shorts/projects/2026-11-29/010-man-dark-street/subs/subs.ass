@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,4,3,2,40,40,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.46,Cap,,0,0,0,,A dark street lies quiet\Nunder a cold
+Dialogue: 0,0:00:02.46,0:00:03.12,Cap,,0,0,0,,night sky
+Dialogue: 0,0:00:03.67,0:00:05.58,Cap,,0,0,0,,One red car sits at the\Nfar end
+Dialogue: 0,0:00:05.58,0:00:06.34,Cap,,0,0,0,,of the road
+Dialogue: 0,0:00:06.89,0:00:09.11,Cap,,0,0,0,,The street lamps throw a\Nweak light on
+Dialogue: 0,0:00:09.11,0:00:09.71,Cap,,0,0,0,,the stone
+Dialogue: 0,0:00:10.26,0:00:12.21,Cap,,0,0,0,,The red car rolls near\Non the wet
+Dialogue: 0,0:00:12.21,0:00:12.91,Cap,,0,0,0,,dark stone
+Dialogue: 0,0:00:13.46,0:00:15.38,Cap,,0,0,0,,The camera keeps close\Nto the car on
+Dialogue: 0,0:00:15.38,0:00:16.01,Cap,,0,0,0,,the street
+Dialogue: 0,0:00:16.56,0:00:18.85,Cap,,0,0,0,,The grey road stays\Nempty under the tall
+Dialogue: 0,0:00:19.76,0:00:21.78,Cap,,0,0,0,,The man keeps a steady\Nstep on the
+Dialogue: 0,0:00:21.78,0:00:22.41,Cap,,0,0,0,,wet stone
+Dialogue: 0,0:00:22.96,0:00:25.23,Cap,,0,0,0,,The red car holds the\Nsame slow pace
+Dialogue: 0,0:00:25.78,0:00:28.00,Cap,,0,0,0,,The dark road goes on\Nunder the cold
+Dialogue: 0,0:00:28.79,0:00:31.42,Cap,,0,0,0,,The street shakes hard\Nwith the loud engine
+Dialogue: 0,0:00:32.27,0:00:34.15,Cap,,0,0,0,,The red car pulls near\Nwith a loud
+Dialogue: 0,0:00:34.15,0:00:34.88,Cap,,0,0,0,,engine roar
+Dialogue: 0,0:00:35.43,0:00:37.51,Cap,,0,0,0,,The red car swings close\Nwith a heavy
+Dialogue: 0,0:00:38.35,0:00:40.63,Cap,,0,0,0,,From the wide view the\Nman crosses the
+Dialogue: 0,0:00:40.63,0:00:41.47,Cap,,0,0,0,,empty street
+Dialogue: 0,0:00:42.02,0:00:44.08,Cap,,0,0,0,,The red car keeps the\Nsame pace on
+Dialogue: 0,0:00:44.08,0:00:44.63,Cap,,0,0,0,,the road
+Dialogue: 0,0:00:45.18,0:00:47.38,Cap,,0,0,0,,The lamps light the wet\Nstone on each
+Dialogue: 0,0:00:48.24,0:00:50.48,Cap,,0,0,0,,The street goes dark\Nagain at the far
+Dialogue: 0,0:00:51.27,0:00:53.41,Cap,,0,0,0,,The red car rolls away\Ninto the cold
+Dialogue: 0,0:00:54.34,0:00:56.53,Cap,,0,0,0,,The man stays small on\Nthe wide empty

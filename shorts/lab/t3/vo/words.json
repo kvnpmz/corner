@@ -1,0 +1,263 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "clauses": [
+  {
+   "id": "c01",
+   "scene": "c01",
+   "text": "Water climbs the stem from the roots.",
+   "file": "vo/c01.wav",
+   "start": 0.0,
+   "dur": 2.605,
+   "end": 2.605,
+   "words": [
+    {
+     "word": "Water",
+     "start": 0.0,
+     "end": 0.348
+    },
+    {
+     "word": "climbs",
+     "start": 0.348,
+     "end": 0.765
+    },
+    {
+     "word": "the",
+     "start": 0.765,
+     "end": 0.973
+    },
+    {
+     "word": "stem",
+     "start": 0.973,
+     "end": 1.251
+    },
+    {
+     "word": "from",
+     "start": 1.251,
+     "end": 1.529
+    },
+    {
+     "word": "the",
+     "start": 1.529,
+     "end": 1.738
+    },
+    {
+     "word": "roots.",
+     "start": 1.738,
+     "end": 2.155
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "scene": "c02",
+   "text": "Leaves open wide to catch the light.",
+   "file": "vo/c02.wav",
+   "start": 2.605,
+   "dur": 2.754,
+   "end": 5.359,
+   "words": [
+    {
+     "word": "Leaves",
+     "start": 2.605,
+     "end": 3.066
+    },
+    {
+     "word": "open",
+     "start": 3.066,
+     "end": 3.373
+    },
+    {
+     "word": "wide",
+     "start": 3.373,
+     "end": 3.68
+    },
+    {
+     "word": "to",
+     "start": 3.68,
+     "end": 3.834
+    },
+    {
+     "word": "catch",
+     "start": 3.834,
+     "end": 4.218
+    },
+    {
+     "word": "the",
+     "start": 4.218,
+     "end": 4.448
+    },
+    {
+     "word": "light.",
+     "start": 4.448,
+     "end": 4.909
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "scene": "c03",
+   "text": "That reach for light is phototropism.",
+   "file": "vo/c03.wav",
+   "start": 5.359,
+   "dur": 3.223,
+   "end": 8.582,
+   "words": [
+    {
+     "word": "That",
+     "start": 5.359,
+     "end": 5.706
+    },
+    {
+     "word": "reach",
+     "start": 5.706,
+     "end": 6.139
+    },
+    {
+     "word": "for",
+     "start": 6.139,
+     "end": 6.399
+    },
+    {
+     "word": "light",
+     "start": 6.399,
+     "end": 6.832
+    },
+    {
+     "word": "is",
+     "start": 6.832,
+     "end": 7.006
+    },
+    {
+     "word": "phototropism.",
+     "start": 7.006,
+     "end": 8.132
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "Water",
+   "start": 0.0,
+   "end": 0.348,
+   "clause": "c01"
+  },
+  {
+   "word": "climbs",
+   "start": 0.348,
+   "end": 0.765,
+   "clause": "c01"
+  },
+  {
+   "word": "the",
+   "start": 0.765,
+   "end": 0.973,
+   "clause": "c01"
+  },
+  {
+   "word": "stem",
+   "start": 0.973,
+   "end": 1.251,
+   "clause": "c01"
+  },
+  {
+   "word": "from",
+   "start": 1.251,
+   "end": 1.529,
+   "clause": "c01"
+  },
+  {
+   "word": "the",
+   "start": 1.529,
+   "end": 1.738,
+   "clause": "c01"
+  },
+  {
+   "word": "roots.",
+   "start": 1.738,
+   "end": 2.155,
+   "clause": "c01"
+  },
+  {
+   "word": "Leaves",
+   "start": 2.605,
+   "end": 3.066,
+   "clause": "c02"
+  },
+  {
+   "word": "open",
+   "start": 3.066,
+   "end": 3.373,
+   "clause": "c02"
+  },
+  {
+   "word": "wide",
+   "start": 3.373,
+   "end": 3.68,
+   "clause": "c02"
+  },
+  {
+   "word": "to",
+   "start": 3.68,
+   "end": 3.834,
+   "clause": "c02"
+  },
+  {
+   "word": "catch",
+   "start": 3.834,
+   "end": 4.218,
+   "clause": "c02"
+  },
+  {
+   "word": "the",
+   "start": 4.218,
+   "end": 4.448,
+   "clause": "c02"
+  },
+  {
+   "word": "light.",
+   "start": 4.448,
+   "end": 4.909,
+   "clause": "c02"
+  },
+  {
+   "word": "That",
+   "start": 5.359,
+   "end": 5.706,
+   "clause": "c03"
+  },
+  {
+   "word": "reach",
+   "start": 5.706,
+   "end": 6.139,
+   "clause": "c03"
+  },
+  {
+   "word": "for",
+   "start": 6.139,
+   "end": 6.399,
+   "clause": "c03"
+  },
+  {
+   "word": "light",
+   "start": 6.399,
+   "end": 6.832,
+   "clause": "c03"
+  },
+  {
+   "word": "is",
+   "start": 6.832,
+   "end": 7.006,
+   "clause": "c03"
+  },
+  {
+   "word": "phototropism.",
+   "start": 7.006,
+   "end": 8.132,
+   "clause": "c03"
+  }
+ ],
+ "total": 8.582
+}

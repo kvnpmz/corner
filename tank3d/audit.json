@@ -1,0 +1,599 @@
+{
+ "w": 1080,
+ "h": 1920,
+ "total": 29.964,
+ "fps": 30,
+ "speed": 0.87,
+ "geom": {
+  "trun": 2.28,
+  "depDeg": 10,
+  "slopeDeg": 7.82,
+  "deadR": 12.93,
+  "crestR": 59.9
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "dur": 3.329,
+   "set": "field",
+   "label": "",
+   "cam": "intro_low",
+   "words": 8,
+   "chunks": [
+    {
+     "w": "A tank cannot",
+     "nwords": 3,
+     "size": 112,
+     "width": 739.8,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 170.1,
+     "x1": 909.9,
+     "dur": 0.978
+    },
+    {
+     "w": "shoot what",
+     "nwords": 2,
+     "size": 112,
+     "width": 596.3,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 241.8,
+     "x1": 838.2,
+     "dur": 0.752
+    },
+    {
+     "w": "stands beside it.",
+     "nwords": 3,
+     "size": 112,
+     "width": 867.4,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 106.3,
+     "x1": 973.7,
+     "dur": 1.279
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": false,
+    "cone": false,
+    "marker": false,
+    "slope": false
+   }
+  },
+  {
+   "id": "s02",
+   "dur": 3.009,
+   "set": "field",
+   "label": "10° DOWN",
+   "cam": "gun_side",
+   "words": 7,
+   "chunks": [
+    {
+     "w": "Its gun",
+     "nwords": 2,
+     "size": 112,
+     "width": 359.7,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 360.2,
+     "x1": 719.8,
+     "dur": 0.649
+    },
+    {
+     "w": "only tilts",
+     "nwords": 2,
+     "size": 112,
+     "width": 457,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 311.5,
+     "x1": 768.5,
+     "dur": 0.927
+    },
+    {
+     "w": "so far down.",
+     "nwords": 3,
+     "size": 112,
+     "width": 645.3,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 217.3,
+     "x1": 862.7,
+     "dur": 1.113
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": false,
+    "cone": false,
+    "marker": false,
+    "slope": false
+   }
+  },
+  {
+   "id": "s03",
+   "dur": 2.689,
+   "set": "field",
+   "label": "BLIND CONE",
+   "cam": "cone_side",
+   "words": 6,
+   "chunks": [
+    {
+     "w": "That limit",
+     "nwords": 2,
+     "size": 112,
+     "width": 502.9,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 288.5,
+     "x1": 791.5,
+     "dur": 0.846
+    },
+    {
+     "w": "draws a",
+     "nwords": 2,
+     "size": 112,
+     "width": 416.6,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 331.7,
+     "x1": 748.3,
+     "dur": 0.592
+    },
+    {
+     "w": "blind cone.",
+     "nwords": 2,
+     "size": 112,
+     "width": 575.1,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 252.5,
+     "x1": 827.5,
+     "dur": 0.931
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": true,
+    "cone": true,
+    "marker": false,
+    "slope": false
+   }
+  },
+  {
+   "id": "s04",
+   "dur": 2.839,
+   "set": "field",
+   "label": "13 M",
+   "cam": "impact_orbit",
+   "words": 6,
+   "chunks": [
+    {
+     "w": "The rounds",
+     "nwords": 2,
+     "size": 112,
+     "width": 599.6,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 240.2,
+     "x1": 839.8,
+     "dur": 0.741
+    },
+    {
+     "w": "land thirteen",
+     "nwords": 2,
+     "size": 112,
+     "width": 676.6,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 201.7,
+     "x1": 878.3,
+     "dur": 0.963
+    },
+    {
+     "w": "metres out.",
+     "nwords": 2,
+     "size": 112,
+     "width": 605.7,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 237.2,
+     "x1": 842.8,
+     "dur": 0.815
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": true,
+    "cone": true,
+    "marker": true,
+    "slope": false
+   }
+  },
+  {
+   "id": "s05",
+   "dur": 3.393,
+   "set": "ring",
+   "label": "DEAD ZONE",
+   "cam": "ring_high",
+   "words": 7,
+   "chunks": [
+    {
+     "w": "Closer than",
+     "nwords": 2,
+     "size": 112,
+     "width": 610.1,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 234.9,
+     "x1": 845.1,
+     "dur": 0.914
+    },
+    {
+     "w": "that, nothing.",
+     "nwords": 2,
+     "size": 112,
+     "width": 708.1,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 186,
+     "x1": 894,
+     "dur": 1.162
+    },
+    {
+     "w": "A dead zone.",
+     "nwords": 3,
+     "size": 112,
+     "width": 676.8,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 201.6,
+     "x1": 878.4,
+     "dur": 0.997
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": true,
+    "cone": true,
+    "marker": false,
+    "slope": false
+   }
+  },
+  {
+   "id": "s06",
+   "dur": 2.881,
+   "set": "ring",
+   "label": "360°",
+   "cam": "ring_orbit",
+   "words": 8,
+   "chunks": [
+    {
+     "w": "It wraps",
+     "nwords": 2,
+     "size": 112,
+     "width": 427.7,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 326.2,
+     "x1": 753.8,
+     "dur": 0.585
+    },
+    {
+     "w": "all the way",
+     "nwords": 3,
+     "size": 112,
+     "width": 560.8,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 259.6,
+     "x1": 820.4,
+     "dur": 0.805
+    },
+    {
+     "w": "around the tank.",
+     "nwords": 3,
+     "size": 112,
+     "width": 864.6,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 107.7,
+     "x1": 972.3,
+     "dur": 1.171
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": true,
+    "cone": true,
+    "marker": false,
+    "slope": false
+   }
+  },
+  {
+   "id": "s07",
+   "dur": 2.519,
+   "set": "field",
+   "label": "TRAVERSE",
+   "cam": "turret_turn",
+   "words": 5,
+   "chunks": [
+    {
+     "w": "Traverse cannot",
+     "nwords": 2,
+     "size": 112,
+     "width": 859.9,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 110,
+     "x1": 970,
+     "dur": 1.137
+    },
+    {
+     "w": "close the gap.",
+     "nwords": 3,
+     "size": 112,
+     "width": 732.6,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 173.7,
+     "x1": 906.3,
+     "dur": 1.062
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": true,
+    "cone": true,
+    "marker": false,
+    "slope": false
+   }
+  },
+  {
+   "id": "s08",
+   "dur": 3.863,
+   "set": "crest",
+   "label": "SLOPE 7.8°",
+   "cam": "crest_side",
+   "words": 10,
+   "chunks": [
+    {
+     "w": "On a crest,",
+     "nwords": 3,
+     "size": 112,
+     "width": 564.5,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 257.7,
+     "x1": 822.3,
+     "dur": 0.847
+    },
+    {
+     "w": "the gun cannot",
+     "nwords": 3,
+     "size": 112,
+     "width": 796.3,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 141.9,
+     "x1": 938.1,
+     "dur": 1.079
+    },
+    {
+     "w": "follow the",
+     "nwords": 2,
+     "size": 112,
+     "width": 525.9,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 277,
+     "x1": 803,
+     "dur": 0.77
+    },
+    {
+     "w": "slope down.",
+     "nwords": 2,
+     "size": 112,
+     "width": 635,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 222.5,
+     "x1": 857.5,
+     "dur": 0.847
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": true,
+    "cone": true,
+    "marker": false,
+    "slope": true
+   }
+  },
+  {
+   "id": "s09",
+   "dur": 2.945,
+   "set": "crest",
+   "label": "60 M",
+   "cam": "crest_orbit",
+   "words": 6,
+   "chunks": [
+    {
+     "w": "The blind",
+     "nwords": 2,
+     "size": 112,
+     "width": 488.7,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 295.6,
+     "x1": 784.4,
+     "dur": 0.695
+    },
+    {
+     "w": "ring reaches",
+     "nwords": 2,
+     "size": 112,
+     "width": 660,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 210,
+     "x1": 870,
+     "dur": 0.926
+    },
+    {
+     "w": "sixty metres.",
+     "nwords": 2,
+     "size": 112,
+     "width": 691.1,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 194.4,
+     "x1": 885.6,
+     "dur": 1.004
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": true,
+    "cone": true,
+    "marker": false,
+    "slope": true
+   }
+  },
+  {
+   "id": "s10",
+   "dur": 2.497,
+   "set": "field",
+   "label": "DEAD ZONE",
+   "cam": "payoff_push",
+   "words": 6,
+   "chunks": [
+    {
+     "w": "Close in,",
+     "nwords": 2,
+     "size": 112,
+     "width": 449.1,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 315.5,
+     "x1": 764.5,
+     "dur": 0.816
+    },
+    {
+     "w": "a tank",
+     "nwords": 2,
+     "size": 112,
+     "width": 325.1,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 377.4,
+     "x1": 702.6,
+     "dur": 0.545
+    },
+    {
+     "w": "is blind.",
+     "nwords": 2,
+     "size": 112,
+     "width": 403.3,
+     "capH": 82,
+     "capPct": 4.27,
+     "x0": 338.4,
+     "x1": 741.6,
+     "dur": 0.816
+    }
+   ],
+   "objects": {
+    "tank": true,
+    "turret": true,
+    "gun": true,
+    "ring": true,
+    "cone": true,
+    "marker": false,
+    "slope": false
+   }
+  }
+ ],
+ "contrast": [
+  {
+   "id": "s01",
+   "card": "stands beside it.",
+   "bgLum": 0.0169,
+   "contrast": 14.49
+  },
+  {
+   "id": "s02",
+   "card": "only tilts",
+   "bgLum": 0.0141,
+   "contrast": 15.13
+  },
+  {
+   "id": "s03",
+   "card": "draws a",
+   "bgLum": 0.0191,
+   "contrast": 14.05
+  },
+  {
+   "id": "s04",
+   "card": "land thirteen",
+   "bgLum": 0.0157,
+   "contrast": 14.77
+  },
+  {
+   "id": "s05",
+   "card": "that, nothing.",
+   "bgLum": 0.0151,
+   "contrast": 14.9
+  },
+  {
+   "id": "s06",
+   "card": "around the tank.",
+   "bgLum": 0.0173,
+   "contrast": 14.42
+  },
+  {
+   "id": "s07",
+   "card": "close the gap.",
+   "bgLum": 0.0177,
+   "contrast": 14.32
+  },
+  {
+   "id": "s08",
+   "card": "follow the",
+   "bgLum": 0.0358,
+   "contrast": 11.3
+  },
+  {
+   "id": "s09",
+   "card": "ring reaches",
+   "bgLum": 0.042,
+   "contrast": 10.54
+  },
+  {
+   "id": "s10",
+   "card": "a tank",
+   "bgLum": 0.0147,
+   "contrast": 15
+  }
+ ],
+ "words": 69
+}

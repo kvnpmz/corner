@@ -1,0 +1,232 @@
+{
+ "id": "901-t3-words",
+ "format": {
+  "width": 360,
+  "height": 640,
+  "fps": 15,
+  "dur": 7.643
+ },
+ "look": {
+  "runtime": "smoke",
+  "res": "draft"
+ },
+ "rig": "studio",
+ "kicker": "SHORT 901",
+ "watermark": "",
+ "scenes": [
+  {
+   "id": "c01",
+   "t0": 0.0,
+   "t1": 2.822,
+   "shot": "product",
+   "text": "Water climbs the stem from the roots.",
+   "visual_prompt": "Water climbs the stem from the roots.",
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "glb": "potted_plant_01/potted_plant_01.glb",
+     "size_m": [
+      0.587,
+      1.336,
+      0.634
+     ],
+     "tags": [
+      "decorative",
+      "nature",
+      "plant",
+      "plants",
+      "potted",
+      "potted plants"
+     ],
+     "licence": "CC0-1.0",
+     "at": [
+      0,
+      0
+     ],
+     "height": null,
+     "yaw": null
+    }
+   ],
+   "marks": [],
+   "camera": {},
+   "words": [
+    {
+     "word": "Water",
+     "start": 0.0,
+     "end": 0.403
+    },
+    {
+     "word": "climbs",
+     "start": 0.403,
+     "end": 0.806
+    },
+    {
+     "word": "the",
+     "start": 0.806,
+     "end": 1.209
+    },
+    {
+     "word": "stem",
+     "start": 1.209,
+     "end": 1.612
+    },
+    {
+     "word": "from",
+     "start": 1.612,
+     "end": 2.015
+    },
+    {
+     "word": "the",
+     "start": 2.015,
+     "end": 2.418
+    },
+    {
+     "word": "roots.",
+     "start": 2.418,
+     "end": 2.822
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "t0": 2.822,
+   "t1": 5.644,
+   "shot": "macro",
+   "text": "Leaves open wide to catch the light.",
+   "visual_prompt": "Leaves open wide to catch the light.",
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "glb": "potted_plant_01/potted_plant_01.glb",
+     "size_m": [
+      0.587,
+      1.336,
+      0.634
+     ],
+     "tags": [
+      "decorative",
+      "nature",
+      "plant",
+      "plants",
+      "potted",
+      "potted plants"
+     ],
+     "licence": "CC0-1.0",
+     "at": [
+      0,
+      0
+     ],
+     "height": null,
+     "yaw": null
+    }
+   ],
+   "marks": [],
+   "camera": {},
+   "words": [
+    {
+     "word": "Leaves",
+     "start": 2.822,
+     "end": 3.225
+    },
+    {
+     "word": "open",
+     "start": 3.225,
+     "end": 3.628
+    },
+    {
+     "word": "wide",
+     "start": 3.628,
+     "end": 4.031
+    },
+    {
+     "word": "to",
+     "start": 4.031,
+     "end": 4.434
+    },
+    {
+     "word": "catch",
+     "start": 4.434,
+     "end": 4.837
+    },
+    {
+     "word": "the",
+     "start": 4.837,
+     "end": 5.24
+    },
+    {
+     "word": "light.",
+     "start": 5.24,
+     "end": 5.643
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "t0": 5.643,
+   "t1": 7.643,
+   "shot": "top",
+   "text": "That reach for light is phototropism.",
+   "visual_prompt": "That reach for light is phototropism.",
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "glb": "potted_plant_01/potted_plant_01.glb",
+     "size_m": [
+      0.587,
+      1.336,
+      0.634
+     ],
+     "tags": [
+      "decorative",
+      "nature",
+      "plant",
+      "plants",
+      "potted",
+      "potted plants"
+     ],
+     "licence": "CC0-1.0",
+     "at": [
+      0,
+      0
+     ],
+     "height": null,
+     "yaw": null
+    }
+   ],
+   "marks": [],
+   "camera": {},
+   "words": [
+    {
+     "word": "That",
+     "start": 5.643,
+     "end": 5.976
+    },
+    {
+     "word": "reach",
+     "start": 5.976,
+     "end": 6.31
+    },
+    {
+     "word": "for",
+     "start": 6.31,
+     "end": 6.643
+    },
+    {
+     "word": "light",
+     "start": 6.643,
+     "end": 6.976
+    },
+    {
+     "word": "is",
+     "start": 6.976,
+     "end": 7.31
+    },
+    {
+     "word": "phototropism.",
+     "start": 7.31,
+     "end": 7.643
+    }
+   ]
+  }
+ ]
+}

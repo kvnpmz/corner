@@ -1,0 +1,511 @@
+{
+ "id": "010-man-dark-street",
+ "dur": 57.443,
+ "actor_scene": true,
+ "move_end": 0.0,
+ "actors": [
+  {
+   "kind": "car",
+   "speed": 0.016,
+   "loop": true,
+   "stop_t": 0.0
+  },
+  {
+   "kind": "human",
+   "speed": 0.0158,
+   "loop": true,
+   "stop_t": 0.0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "c01",
+   "text": "A dark street lies quiet under a cold night sky",
+   "visual_prompt": "A wide dark street with a red car and a man in the far distance.",
+   "shot": "wide",
+   "t0": 0.0,
+   "t1": 3.565,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c02",
+   "text": "One red car sits at the far end of the road",
+   "visual_prompt": "A wide dark street with a red car and a man in the far distance.",
+   "shot": "wide",
+   "t0": 3.565,
+   "t1": 6.788,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c03",
+   "text": "The street lamps throw a weak light on the stone",
+   "visual_prompt": "A wide dark street with a red car and a man in the far distance.",
+   "shot": "wide",
+   "t0": 6.788,
+   "t1": 10.161,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c04",
+   "text": "The red car rolls near on the wet dark stone",
+   "visual_prompt": "A chase view holds the red car close to the walking man.",
+   "shot": "chase",
+   "t0": 10.161,
+   "t1": 13.363,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c05",
+   "text": "The camera keeps close to the car on the street",
+   "visual_prompt": "A chase view holds the red car close to the walking man.",
+   "shot": "chase",
+   "t0": 13.363,
+   "t1": 16.458,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c06",
+   "text": "The grey road stays empty under the tall lamps",
+   "visual_prompt": "A chase view holds the red car close to the walking man.",
+   "shot": "chase",
+   "t0": 16.458,
+   "t1": 19.66,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c07",
+   "text": "The man keeps a steady step on the wet stone",
+   "visual_prompt": "A side track shows the man and the red car at a steady pace.",
+   "shot": "track",
+   "t0": 19.66,
+   "t1": 22.862,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c08",
+   "text": "The red car holds the same slow pace",
+   "visual_prompt": "A side track shows the man and the red car at a steady pace.",
+   "shot": "track",
+   "t0": 22.862,
+   "t1": 25.68,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c09",
+   "text": "The dark road goes on under the cold sky",
+   "visual_prompt": "A side track shows the man and the red car at a steady pace.",
+   "shot": "track",
+   "t0": 25.68,
+   "t1": 28.69,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The street shakes hard with the loud engine roar",
+   "visual_prompt": "A hard low chase as the red car closes on the walking man.",
+   "shot": "chase",
+   "t0": 28.69,
+   "t1": 32.169,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "The red car pulls near with a loud engine roar",
+   "visual_prompt": "A hard low chase as the red car closes on the walking man.",
+   "shot": "chase",
+   "t0": 32.169,
+   "t1": 35.328,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "The red car swings close with a heavy roar",
+   "visual_prompt": "A hard low chase as the red car closes on the walking man.",
+   "shot": "chase",
+   "t0": 35.328,
+   "t1": 38.253,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "From the wide view the man crosses the empty street",
+   "visual_prompt": "A wide street view keeps the man small beside the red car.",
+   "shot": "wide",
+   "t0": 38.253,
+   "t1": 41.924,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "The red car keeps the same pace on the road",
+   "visual_prompt": "A wide street view keeps the man small beside the red car.",
+   "shot": "wide",
+   "t0": 41.924,
+   "t1": 45.083,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "The lamps light the wet stone on each side",
+   "visual_prompt": "A wide street view keeps the man small beside the red car.",
+   "shot": "wide",
+   "t0": 45.083,
+   "t1": 48.136,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "The street goes dark again at the far end",
+   "visual_prompt": "A last wide view of the dark street with both figures far off.",
+   "shot": "wide",
+   "t0": 48.136,
+   "t1": 51.167,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c17",
+   "text": "The red car rolls away into the cold night",
+   "visual_prompt": "A last wide view of the dark street with both figures far off.",
+   "shot": "wide",
+   "t0": 51.167,
+   "t1": 54.241,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "The man stays small on the wide empty street",
+   "visual_prompt": "A last wide view of the dark street with both figures far off.",
+   "shot": "wide",
+   "t0": 54.241,
+   "t1": 57.443,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "total": 77.403,
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 7.569,
+   "layout": "title",
+   "text": "Your phone can find you to within a few metres, using four radio signals and one very cheap clock."
+  },
+  {
+   "id": "s2",
+   "start": 7.569,
+   "dur": 11.238,
+   "layout": "orbit",
+   "text": "Thirty one satellites circle the Earth twice a day, twenty thousand kilometres up. Each one carries an atomic clock, and calls out the time and its own position."
+  },
+  {
+   "id": "s3",
+   "start": 18.807,
+   "dur": 9.681,
+   "layout": "signal",
+   "text": "Your phone listens for that call. It stamps the exact moment the signal lands, and sees the message left a few hundredths of a second earlier."
+  },
+  {
+   "id": "s4",
+   "start": 28.488,
+   "dur": 9.958,
+   "layout": "formula",
+   "text": "Radio travels at the speed of light. Multiply that delay by three hundred thousand kilometres per second, and you have the distance to the satellite."
+  },
+  {
+   "id": "s5",
+   "start": 38.446,
+   "dur": 8.657,
+   "layout": "geometry",
+   "text": "One distance puts you on a sphere around that satellite. A second sphere cuts it to a circle. A third leaves just two points."
+  },
+  {
+   "id": "s6",
+   "start": 47.103,
+   "dur": 9.403,
+   "layout": "unknowns",
+   "text": "A fourth satellite settles which point, and fixes your phone's clock at the same time. Four unknowns: three coordinates, and the time."
+  },
+  {
+   "id": "s7",
+   "start": 56.506,
+   "dur": 12.411,
+   "layout": "drift",
+   "text": "The clocks drift, too. Gravity is weaker up there, so a satellite clock gains thirty eight microseconds a day. Left alone, that is more than ten kilometres of error, every day."
+  },
+  {
+   "id": "s8",
+   "start": 68.917,
+   "dur": 8.486,
+   "layout": "outro",
+   "text": "So when the blue dot appears, four satellites just solved your position, and corrected for relativity, in under a second."
+  }
+ ]
+}

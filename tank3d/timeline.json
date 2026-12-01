@@ -1,0 +1,369 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "total": 29.964,
+ "speed": 0.87,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "dur": 3.329,
+   "set": "field",
+   "cam": "intro_low",
+   "label": "",
+   "text": "A tank cannot shoot what stands beside it.",
+   "ro": [
+    [
+     "SUBJECT",
+     "MBT"
+    ],
+    [
+     "GUN",
+     "125 MM"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "A tank cannot",
+     "t0": 0.1,
+     "t1": 1.078
+    },
+    {
+     "w": "shoot what",
+     "t0": 1.078,
+     "t1": 1.83
+    },
+    {
+     "w": "stands beside it.",
+     "t0": 1.83,
+     "t1": 3.109
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 3.329,
+   "dur": 3.009,
+   "set": "field",
+   "cam": "gun_side",
+   "label": "10\u00b0 DOWN",
+   "text": "Its gun only tilts so far down.",
+   "ro": [
+    [
+     "MAX DEPRESSION",
+     "10.0\u00b0"
+    ],
+    [
+     "TURRET",
+     "TRAVERSING"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "Its gun",
+     "t0": 3.429,
+     "t1": 4.078
+    },
+    {
+     "w": "only tilts",
+     "t0": 4.078,
+     "t1": 5.005
+    },
+    {
+     "w": "so far down.",
+     "t0": 5.005,
+     "t1": 6.118
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 6.338,
+   "dur": 2.689,
+   "set": "field",
+   "cam": "cone_side",
+   "label": "BLIND CONE",
+   "text": "That limit draws a blind cone.",
+   "ro": [
+    [
+     "TRUNNION",
+     "2.28 M"
+    ],
+    [
+     "CONE HALF ANGLE",
+     "80\u00b0"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "That limit",
+     "t0": 6.438,
+     "t1": 7.284
+    },
+    {
+     "w": "draws a",
+     "t0": 7.284,
+     "t1": 7.876
+    },
+    {
+     "w": "blind cone.",
+     "t0": 7.876,
+     "t1": 8.807
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 9.027,
+   "dur": 2.839,
+   "set": "field",
+   "cam": "impact_orbit",
+   "label": "13 M",
+   "text": "The rounds land thirteen metres out.",
+   "ro": [
+    [
+     "FIRST IMPACT",
+     "12.9 M"
+    ],
+    [
+     "GROUND",
+     "FLAT"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "The rounds",
+     "t0": 9.127,
+     "t1": 9.868
+    },
+    {
+     "w": "land thirteen",
+     "t0": 9.868,
+     "t1": 10.831
+    },
+    {
+     "w": "metres out.",
+     "t0": 10.831,
+     "t1": 11.646
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 11.866,
+   "dur": 3.393,
+   "set": "ring",
+   "cam": "ring_high",
+   "label": "DEAD ZONE",
+   "text": "Closer than that, nothing. A dead zone.",
+   "ro": [
+    [
+     "DEAD ZONE",
+     "0 \u2013 12.7 M"
+    ],
+    [
+     "FULL CIRCLE",
+     "YES"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "Closer than",
+     "t0": 11.966,
+     "t1": 12.88
+    },
+    {
+     "w": "that, nothing.",
+     "t0": 12.88,
+     "t1": 14.042
+    },
+    {
+     "w": "A dead zone.",
+     "t0": 14.042,
+     "t1": 15.039
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 15.259,
+   "dur": 2.881,
+   "set": "ring",
+   "cam": "ring_orbit",
+   "label": "360\u00b0",
+   "text": "It wraps all the way around the tank.",
+   "ro": [
+    [
+     "AZIMUTH",
+     "0\u00b0 \u2013 360\u00b0"
+    ],
+    [
+     "COVERED",
+     "NONE"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "It wraps",
+     "t0": 15.359,
+     "t1": 15.944
+    },
+    {
+     "w": "all the way",
+     "t0": 15.944,
+     "t1": 16.749
+    },
+    {
+     "w": "around the tank.",
+     "t0": 16.749,
+     "t1": 17.92
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 18.14,
+   "dur": 2.519,
+   "set": "field",
+   "cam": "turret_turn",
+   "label": "TRAVERSE",
+   "text": "Traverse cannot close the gap.",
+   "ro": [
+    [
+     "TURRET",
+     "180\u00b0 SWING"
+    ],
+    [
+     "DEAD RING",
+     "UNCHANGED"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "Traverse cannot",
+     "t0": 18.24,
+     "t1": 19.377
+    },
+    {
+     "w": "close the gap.",
+     "t0": 19.377,
+     "t1": 20.439
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "start": 20.659,
+   "dur": 3.863,
+   "set": "crest",
+   "cam": "crest_side",
+   "label": "SLOPE 7.8\u00b0",
+   "text": "On a crest, the gun cannot follow the slope down.",
+   "ro": [
+    [
+     "SLOPE",
+     "7.8\u00b0 DOWN"
+    ],
+    [
+     "USABLE DEPRESSION",
+     "2.2\u00b0"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "On a crest,",
+     "t0": 20.759,
+     "t1": 21.606
+    },
+    {
+     "w": "the gun cannot",
+     "t0": 21.606,
+     "t1": 22.685
+    },
+    {
+     "w": "follow the",
+     "t0": 22.685,
+     "t1": 23.455
+    },
+    {
+     "w": "slope down.",
+     "t0": 23.455,
+     "t1": 24.302
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": 24.522,
+   "dur": 2.945,
+   "set": "crest",
+   "cam": "crest_orbit",
+   "label": "60 M",
+   "text": "The blind ring reaches sixty metres.",
+   "ro": [
+    [
+     "FIRST IMPACT",
+     "59.9 M"
+    ],
+    [
+     "GROUND",
+     "FALLING"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "The blind",
+     "t0": 24.622,
+     "t1": 25.317
+    },
+    {
+     "w": "ring reaches",
+     "t0": 25.317,
+     "t1": 26.243
+    },
+    {
+     "w": "sixty metres.",
+     "t0": 26.243,
+     "t1": 27.247
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 27.467,
+   "dur": 2.497,
+   "set": "field",
+   "cam": "payoff_push",
+   "label": "DEAD ZONE",
+   "text": "Close in, a tank is blind.",
+   "ro": [
+    [
+     "CLOSE RANGE",
+     "0 \u2013 13 M"
+    ],
+    [
+     "MAIN GUN",
+     "USELESS"
+    ]
+   ],
+   "chunks": [
+    {
+     "w": "Close in,",
+     "t0": 27.567,
+     "t1": 28.383
+    },
+    {
+     "w": "a tank",
+     "t0": 28.383,
+     "t1": 28.928
+    },
+    {
+     "w": "is blind.",
+     "t0": 28.928,
+     "t1": 29.744
+    }
+   ]
+  }
+ ]
+}

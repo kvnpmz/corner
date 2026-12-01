@@ -1,0 +1,120 @@
+{
+ "pass": true,
+ "rows": [
+  {
+   "gate": "duration 30 \u00b1 0.3 s",
+   "pass": true,
+   "detail": "29.964 s"
+  },
+  {
+   "gate": "1080x1920",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "gate": "fps 30 exact (+r = avgfps)",
+   "pass": true,
+   "detail": "30/1 / 30/1"
+  },
+  {
+   "gate": "h264 + AAC",
+   "pass": true,
+   "detail": "h264 + aac"
+  },
+  {
+   "gate": "A/V within 1 frame",
+   "pass": true,
+   "detail": "video 29.964 s, audio 29.964 s"
+  },
+  {
+   "gate": "loudness \u221216 \u00b1 1 LUFS",
+   "pass": true,
+   "detail": "-16.7 LUFS"
+  },
+  {
+   "gate": "true peak \u2264 \u22121.5 dBFS",
+   "pass": true,
+   "detail": "-2.1 dBFS"
+  },
+  {
+   "gate": "caption cap height 4\u20136 % of frame",
+   "pass": true,
+   "detail": "4.27\u20134.27 %"
+  },
+  {
+   "gate": "caption side margin \u2265 6 %",
+   "pass": true,
+   "detail": "min 9.8 %"
+  },
+  {
+   "gate": "caption width \u2264 94 %",
+   "pass": true,
+   "detail": "max 80.3 %"
+  },
+  {
+   "gate": "caption card 2\u20134 words",
+   "pass": true,
+   "detail": "2\u20133 words"
+  },
+  {
+   "gate": "caption contrast \u2265 4.5:1",
+   "pass": true,
+   "detail": "min 10.54:1"
+  },
+  {
+   "gate": "reading speed 2.0\u20132.8 words/s",
+   "pass": true,
+   "detail": "2.30 w/s (69 words / 29.96 s)"
+  },
+  {
+   "gate": "pacing 2\u20134 s per shot",
+   "pass": true,
+   "detail": "2.50\u20133.86 s"
+  },
+  {
+   "gate": "cuts 15\u201330 per minute",
+   "pass": true,
+   "detail": "20.0 cuts/min"
+  },
+  {
+   "gate": "no duplicate-frame run > 2",
+   "pass": true,
+   "detail": "longest identical run 1"
+  },
+  {
+   "gate": "no black / NaN frames",
+   "pass": true,
+   "detail": "darkest frame mean luma 28.9"
+  },
+  {
+   "gate": "stillness \u2264 3.0 s without \u2265 2 % change",
+   "pass": true,
+   "detail": "quietest 3 s span moved 9.2 % of pixels (mean 43.7 %)"
+  },
+  {
+   "gate": "same spec + seed => identical frames",
+   "pass": true,
+   "detail": "f0 same, f377 same, f898 same"
+  },
+  {
+   "gate": "VO : bed 8\u201314 dB",
+   "pass": true,
+   "detail": "10.0 dB"
+  },
+  {
+   "gate": "one VO clip per shot, real durations",
+   "pass": true,
+   "detail": "10 clips, each within 50 ms of its timeline slot"
+  },
+  {
+   "gate": "claim\u2013picture: named objects on screen",
+   "pass": true,
+   "detail": "all named objects present"
+  },
+  {
+   "gate": "numbers on screen match the geometry",
+   "pass": true,
+   "detail": "deadR 12.93 m, crestR 59.90 m, depression 10.0\u00b0, slope 7.82\u00b0"
+  }
+ ]
+}

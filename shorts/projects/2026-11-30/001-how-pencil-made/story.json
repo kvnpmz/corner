@@ -1,0 +1,681 @@
+{
+ "id": "001-how-pencil-made",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "fps": 30,
+ "size": [
+  720,
+  1280
+ ],
+ "dur": 32.5,
+ "min_dur": 28.0,
+ "max_dur": 32.0,
+ "runtime": "fast",
+ "draft": false,
+ "res": "hd",
+ "scenes": [
+  {
+   "id": "c01",
+   "start": 0.0,
+   "dur": 3.0,
+   "shot": "reveal",
+   "text": "A pencil begins with cedar wood, graphite, clay",
+   "clause_start": 0.0,
+   "clause_end": 3.0,
+   "visual_prompt": "A cedar log and a finished yellow pencil on a clean dark studio floor",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "A",
+     "start": 0.0,
+     "end": 0.375
+    },
+    {
+     "word": "pencil",
+     "start": 0.375,
+     "end": 0.75
+    },
+    {
+     "word": "begins",
+     "start": 0.75,
+     "end": 1.125
+    },
+    {
+     "word": "with",
+     "start": 1.125,
+     "end": 1.5
+    },
+    {
+     "word": "cedar",
+     "start": 1.5,
+     "end": 1.875
+    },
+    {
+     "word": "wood,",
+     "start": 1.875,
+     "end": 2.25
+    },
+    {
+     "word": "graphite,",
+     "start": 2.25,
+     "end": 2.625
+    },
+    {
+     "word": "clay",
+     "start": 2.625,
+     "end": 3.0
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "start": 3.0,
+   "dur": 3.0,
+   "shot": "reveal",
+   "text": "and a plan for a useful writing tool",
+   "clause_start": 3.0,
+   "clause_end": 6.0,
+   "visual_prompt": "A cedar log and a finished yellow pencil on a clean dark studio floor",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "and",
+     "start": 3.0,
+     "end": 3.375
+    },
+    {
+     "word": "a",
+     "start": 3.375,
+     "end": 3.75
+    },
+    {
+     "word": "plan",
+     "start": 3.75,
+     "end": 4.125
+    },
+    {
+     "word": "for",
+     "start": 4.125,
+     "end": 4.5
+    },
+    {
+     "word": "a",
+     "start": 4.5,
+     "end": 4.875
+    },
+    {
+     "word": "useful",
+     "start": 4.875,
+     "end": 5.25
+    },
+    {
+     "word": "writing",
+     "start": 5.25,
+     "end": 5.625
+    },
+    {
+     "word": "tool",
+     "start": 5.625,
+     "end": 6.0
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "start": 6.0,
+   "dur": 3.0,
+   "shot": "detail",
+   "text": "Workers cut cedar logs into boards, then dry",
+   "clause_start": 6.0,
+   "clause_end": 9.0,
+   "visual_prompt": "Cedar boards are cut into thin flat slats and dried in a timber workshop",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "Workers",
+     "start": 6.0,
+     "end": 6.375
+    },
+    {
+     "word": "cut",
+     "start": 6.375,
+     "end": 6.75
+    },
+    {
+     "word": "cedar",
+     "start": 6.75,
+     "end": 7.125
+    },
+    {
+     "word": "logs",
+     "start": 7.125,
+     "end": 7.5
+    },
+    {
+     "word": "into",
+     "start": 7.5,
+     "end": 7.875
+    },
+    {
+     "word": "boards,",
+     "start": 7.875,
+     "end": 8.25
+    },
+    {
+     "word": "then",
+     "start": 8.25,
+     "end": 8.625
+    },
+    {
+     "word": "dry",
+     "start": 8.625,
+     "end": 9.0
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "start": 9.0,
+   "dur": 3.0,
+   "shot": "detail",
+   "text": "each board until its moisture level is right",
+   "clause_start": 9.0,
+   "clause_end": 12.0,
+   "visual_prompt": "Cedar boards are cut into thin flat slats and dried in a timber workshop",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "each",
+     "start": 9.0,
+     "end": 9.375
+    },
+    {
+     "word": "board",
+     "start": 9.375,
+     "end": 9.75
+    },
+    {
+     "word": "until",
+     "start": 9.75,
+     "end": 10.125
+    },
+    {
+     "word": "its",
+     "start": 10.125,
+     "end": 10.5
+    },
+    {
+     "word": "moisture",
+     "start": 10.5,
+     "end": 10.875
+    },
+    {
+     "word": "level",
+     "start": 10.875,
+     "end": 11.25
+    },
+    {
+     "word": "is",
+     "start": 11.25,
+     "end": 11.625
+    },
+    {
+     "word": "right",
+     "start": 11.625,
+     "end": 12.0
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "start": 12.0,
+   "dur": 3.0,
+   "shot": "aerial",
+   "text": "Machines carve long grooves in each slat, and",
+   "clause_start": 12.0,
+   "clause_end": 15.0,
+   "visual_prompt": "Grooves are carved into a cedar slat and dark graphite clay cores are laid in place",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "Machines",
+     "start": 12.0,
+     "end": 12.375
+    },
+    {
+     "word": "carve",
+     "start": 12.375,
+     "end": 12.75
+    },
+    {
+     "word": "long",
+     "start": 12.75,
+     "end": 13.125
+    },
+    {
+     "word": "grooves",
+     "start": 13.125,
+     "end": 13.5
+    },
+    {
+     "word": "in",
+     "start": 13.5,
+     "end": 13.875
+    },
+    {
+     "word": "each",
+     "start": 13.875,
+     "end": 14.25
+    },
+    {
+     "word": "slat,",
+     "start": 14.25,
+     "end": 14.625
+    },
+    {
+     "word": "and",
+     "start": 14.625,
+     "end": 15.0
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "start": 15.0,
+   "dur": 2.822,
+   "shot": "aerial",
+   "text": "graphite and clay cores fit neatly inside.",
+   "clause_start": 15.0,
+   "clause_end": 17.822,
+   "visual_prompt": "Grooves are carved into a cedar slat and dark graphite clay cores are laid in place",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "graphite",
+     "start": 15.0,
+     "end": 15.403
+    },
+    {
+     "word": "and",
+     "start": 15.403,
+     "end": 15.806
+    },
+    {
+     "word": "clay",
+     "start": 15.806,
+     "end": 16.209
+    },
+    {
+     "word": "cores",
+     "start": 16.209,
+     "end": 16.612
+    },
+    {
+     "word": "fit",
+     "start": 16.612,
+     "end": 17.015
+    },
+    {
+     "word": "neatly",
+     "start": 17.015,
+     "end": 17.418
+    },
+    {
+     "word": "inside.",
+     "start": 17.418,
+     "end": 17.822
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "start": 17.822,
+   "dur": 3.0,
+   "shot": "detail",
+   "text": "Glue joins a second slat on top, so",
+   "clause_start": 17.822,
+   "clause_end": 20.822,
+   "visual_prompt": "A second grooved slat closes over the cores and forms a pencil sandwich",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "Glue",
+     "start": 17.822,
+     "end": 18.197
+    },
+    {
+     "word": "joins",
+     "start": 18.197,
+     "end": 18.572
+    },
+    {
+     "word": "a",
+     "start": 18.572,
+     "end": 18.947
+    },
+    {
+     "word": "second",
+     "start": 18.947,
+     "end": 19.322
+    },
+    {
+     "word": "slat",
+     "start": 19.322,
+     "end": 19.697
+    },
+    {
+     "word": "on",
+     "start": 19.697,
+     "end": 20.072
+    },
+    {
+     "word": "top,",
+     "start": 20.072,
+     "end": 20.447
+    },
+    {
+     "word": "so",
+     "start": 20.447,
+     "end": 20.822
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "start": 20.822,
+   "dur": 3.0,
+   "shot": "detail",
+   "text": "the cores sit safely between two layers of cedar",
+   "clause_start": 20.822,
+   "clause_end": 23.822,
+   "visual_prompt": "A second grooved slat closes over the cores and forms a pencil sandwich",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "the",
+     "start": 20.822,
+     "end": 21.155
+    },
+    {
+     "word": "cores",
+     "start": 21.155,
+     "end": 21.488
+    },
+    {
+     "word": "sit",
+     "start": 21.488,
+     "end": 21.822
+    },
+    {
+     "word": "safely",
+     "start": 21.822,
+     "end": 22.155
+    },
+    {
+     "word": "between",
+     "start": 22.155,
+     "end": 22.488
+    },
+    {
+     "word": "two",
+     "start": 22.488,
+     "end": 22.822
+    },
+    {
+     "word": "layers",
+     "start": 22.822,
+     "end": 23.155
+    },
+    {
+     "word": "of",
+     "start": 23.155,
+     "end": 23.488
+    },
+    {
+     "word": "cedar",
+     "start": 23.488,
+     "end": 23.822
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "start": 23.822,
+   "dur": 3.0,
+   "shot": "track",
+   "text": "Cutters shape the joined wood into pencils, then",
+   "clause_start": 23.822,
+   "clause_end": 26.822,
+   "visual_prompt": "The bonded sandwich is shaped into separate hexagonal pencils and sharpened",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "Cutters",
+     "start": 23.822,
+     "end": 24.197
+    },
+    {
+     "word": "shape",
+     "start": 24.197,
+     "end": 24.572
+    },
+    {
+     "word": "the",
+     "start": 24.572,
+     "end": 24.947
+    },
+    {
+     "word": "joined",
+     "start": 24.947,
+     "end": 25.322
+    },
+    {
+     "word": "wood",
+     "start": 25.322,
+     "end": 25.697
+    },
+    {
+     "word": "into",
+     "start": 25.697,
+     "end": 26.072
+    },
+    {
+     "word": "pencils,",
+     "start": 26.072,
+     "end": 26.447
+    },
+    {
+     "word": "then",
+     "start": 26.447,
+     "end": 26.822
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "start": 26.822,
+   "dur": 2.444,
+   "shot": "track",
+   "text": "each pencil is sanded and sharpened.",
+   "clause_start": 26.822,
+   "clause_end": 29.266,
+   "visual_prompt": "The bonded sandwich is shaped into separate hexagonal pencils and sharpened",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "each",
+     "start": 26.822,
+     "end": 27.229
+    },
+    {
+     "word": "pencil",
+     "start": 27.229,
+     "end": 27.636
+    },
+    {
+     "word": "is",
+     "start": 27.636,
+     "end": 28.044
+    },
+    {
+     "word": "sanded",
+     "start": 28.044,
+     "end": 28.451
+    },
+    {
+     "word": "and",
+     "start": 28.451,
+     "end": 28.858
+    },
+    {
+     "word": "sharpened.",
+     "start": 28.858,
+     "end": 29.266
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "start": 29.266,
+   "dur": 2.734,
+   "shot": "wide",
+   "text": "Paint adds color, a metal band holds the",
+   "clause_start": 29.266,
+   "clause_end": 32.0,
+   "visual_prompt": "Yellow paint, printed branding, and metal ferrules finish rows of pencils for packing",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "Paint",
+     "start": 29.266,
+     "end": 29.607
+    },
+    {
+     "word": "adds",
+     "start": 29.607,
+     "end": 29.949
+    },
+    {
+     "word": "color,",
+     "start": 29.949,
+     "end": 30.291
+    },
+    {
+     "word": "a",
+     "start": 30.291,
+     "end": 30.633
+    },
+    {
+     "word": "metal",
+     "start": 30.633,
+     "end": 30.975
+    },
+    {
+     "word": "band",
+     "start": 30.975,
+     "end": 31.316
+    },
+    {
+     "word": "holds",
+     "start": 31.316,
+     "end": 31.658
+    },
+    {
+     "word": "the",
+     "start": 31.658,
+     "end": 32.0
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "start": 32.0,
+   "dur": 0.5,
+   "shot": "wide",
+   "text": "eraser, and inspection checks each pencil before packing",
+   "clause_start": 32.0,
+   "clause_end": 32.5,
+   "visual_prompt": "Yellow paint, printed branding, and metal ferrules finish rows of pencils for packing",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "words": [
+    {
+     "word": "eraser,",
+     "start": 32.0,
+     "end": 32.062
+    },
+    {
+     "word": "and",
+     "start": 32.062,
+     "end": 32.125
+    },
+    {
+     "word": "inspection",
+     "start": 32.125,
+     "end": 32.188
+    },
+    {
+     "word": "checks",
+     "start": 32.188,
+     "end": 32.25
+    },
+    {
+     "word": "each",
+     "start": 32.25,
+     "end": 32.312
+    },
+    {
+     "word": "pencil",
+     "start": 32.312,
+     "end": 32.375
+    },
+    {
+     "word": "before",
+     "start": 32.375,
+     "end": 32.438
+    },
+    {
+     "word": "packing",
+     "start": 32.438,
+     "end": 32.5
+    }
+   ]
+  }
+ ]
+}

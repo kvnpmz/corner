@@ -1,0 +1,278 @@
+{
+ "id": "009-clear-room-plans",
+ "dur": 31.828,
+ "actor_scene": true,
+ "move_end": 62.5,
+ "actors": [
+  {
+   "kind": "human",
+   "speed": 0.016,
+   "loop": false,
+   "stop_t": 62.5
+  }
+ ],
+ "scenes": [
+  {
+   "id": "c01",
+   "text": "Two plans to clear a room are on test here today",
+   "visual_prompt": "Wide dark tactical grid, one operator alone in cool light.",
+   "shot": "wide",
+   "t0": 0.0,
+   "t1": 3.607,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c02",
+   "text": "Plan A is slow and plan B is fast",
+   "visual_prompt": "Wide dark tactical grid, one operator alone in cool light.",
+   "shot": "wide",
+   "t0": 3.607,
+   "t1": 6.553,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c03",
+   "text": "The man waits at the edge and the slow peek begins",
+   "visual_prompt": "Chase view on the operator at the door edge, low and steady.",
+   "shot": "chase",
+   "t0": 6.553,
+   "t1": 10.182,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c04",
+   "text": "The man moves up to the door edge",
+   "visual_prompt": "Chase view on the operator at the door edge, low and steady.",
+   "shot": "chase",
+   "t0": 10.182,
+   "t1": 12.893,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c05",
+   "text": "The slow peek takes a long quiet beat here",
+   "visual_prompt": "Tracking shot along the wall, operator waits at the corner.",
+   "shot": "track",
+   "t0": 12.893,
+   "t1": 15.903,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c06",
+   "text": "Plan B is the fast entry and the man moves in",
+   "visual_prompt": "Two shot, operator breaks in fast, camera snaps and shakes.",
+   "shot": "two",
+   "t0": 15.903,
+   "t1": 19.681,
+   "pivot": "mid",
+   "dist": [
+    7.2,
+    6.8
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "c07",
+   "text": "The floor rumbles hard and the room is clear",
+   "visual_prompt": "Two shot, operator breaks in fast, camera snaps and shakes.",
+   "shot": "two",
+   "t0": 19.681,
+   "t1": 22.67,
+   "pivot": "mid",
+   "dist": [
+    7.2,
+    6.8
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "c08",
+   "text": "From high above the room is clear and",
+   "visual_prompt": "High aerial view of the wide room, floor grid clear.",
+   "shot": "aerial",
+   "t0": 22.67,
+   "t1": 25.552,
+   "pivot": "mid",
+   "dist": [
+    7.4,
+    8.0
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c09",
+   "text": "open. The man stands in the centre of the floor",
+   "visual_prompt": "High aerial view of the wide room, floor grid clear.",
+   "shot": "aerial",
+   "t0": 25.552,
+   "t1": 28.669,
+   "pivot": "mid",
+   "dist": [
+    7.4,
+    8.0
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Which plan do you pick, A or B, and why",
+   "visual_prompt": "Wide end card, bold centre question over the dark floor grid.",
+   "shot": "wide",
+   "t0": 28.669,
+   "t1": 31.828,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  }
+ ]
+}

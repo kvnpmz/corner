@@ -1,0 +1,75 @@
+{
+ "id": "901-t3-words",
+ "dur": 8.582,
+ "actor_scene": true,
+ "move_end": 0.0,
+ "actors": [],
+ "scenes": [
+  {
+   "id": "c01",
+   "text": "Water climbs the stem from the roots.",
+   "visual_prompt": "Water climbs the stem from the roots.",
+   "shot": "product",
+   "t0": 0.0,
+   "t1": 2.605,
+   "pivot": "hero",
+   "dist": [
+    5.4,
+    4.4
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c02",
+   "text": "Leaves open wide to catch the light.",
+   "visual_prompt": "Leaves open wide to catch the light.",
+   "shot": "macro",
+   "t0": 2.605,
+   "t1": 5.359,
+   "pivot": "hero",
+   "dist": [
+    5.4,
+    4.4
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c03",
+   "text": "That reach for light is phototropism.",
+   "visual_prompt": "That reach for light is phototropism.",
+   "shot": "top",
+   "t0": 5.359,
+   "t1": 8.582,
+   "pivot": "hero",
+   "dist": [
+    5.4,
+    4.4
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  }
+ ]
+}

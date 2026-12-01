@@ -1,0 +1,132 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "total": 9.881,
+ "speed": 0.892,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "dur": 3.109,
+   "set": "field",
+   "cam": "wide",
+   "label": "",
+   "text": "This is a placeholder scene with three shots.",
+   "ro": [
+    [
+     "SAMPLE",
+     "PROJECT"
+    ],
+    [
+     "SHOTS",
+     "3"
+    ]
+   ],
+   "need": [
+    "ring"
+   ],
+   "chunks": [
+    {
+     "w": "This is",
+     "t0": 0.1,
+     "t1": 0.565
+    },
+    {
+     "w": "a placeholder",
+     "t0": 0.565,
+     "t1": 1.428
+    },
+    {
+     "w": "scene with",
+     "t0": 1.428,
+     "t1": 2.092
+    },
+    {
+     "w": "three shots.",
+     "t0": 2.092,
+     "t1": 2.889
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 3.109,
+   "dur": 3.13,
+   "set": "field",
+   "cam": "close",
+   "label": "9 M",
+   "text": "The amber ring is drawn by the engine.",
+   "ro": [
+    [
+     "RING RADIUS",
+     "9.0 M"
+    ],
+    [
+     "SOURCE",
+     "APEX + 10\u00b0"
+    ]
+   ],
+   "need": [
+    "ring",
+    "cone"
+   ],
+   "chunks": [
+    {
+     "w": "The amber",
+     "t0": 3.209,
+     "t1": 3.912
+    },
+    {
+     "w": "ring is drawn",
+     "t0": 3.912,
+     "t1": 4.926
+    },
+    {
+     "w": "by the engine.",
+     "t0": 4.926,
+     "t1": 6.019
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 6.239,
+   "dur": 3.642,
+   "set": "field",
+   "cam": "top",
+   "label": "TOP",
+   "text": "Now replace scene.js with your subject.",
+   "ro": [
+    [
+     "NEXT",
+     "WRITE scene.js"
+    ],
+    [
+     "GATES",
+     "check.py"
+    ]
+   ],
+   "need": [
+    "ring"
+   ],
+   "chunks": [
+    {
+     "w": "Now replace",
+     "t0": 6.339,
+     "t1": 7.327
+    },
+    {
+     "w": "scene.js with",
+     "t0": 7.327,
+     "t1": 8.494
+    },
+    {
+     "w": "your subject.",
+     "t0": 8.494,
+     "t1": 9.661
+    }
+   ]
+  }
+ ]
+}

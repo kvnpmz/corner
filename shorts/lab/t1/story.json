@@ -1,0 +1,275 @@
+{
+ "id": "900-kitchen",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "fps": 15,
+ "size": [
+  360,
+  640
+ ],
+ "dur": 8.955,
+ "min_dur": 6.0,
+ "max_dur": 9.0,
+ "runtime": "smoke",
+ "draft": true,
+ "res": "draft",
+ "scenes": [
+  {
+   "id": "c01",
+   "start": 0.0,
+   "dur": 2.822,
+   "shot": "product",
+   "text": "A plant, a vase, and one table",
+   "clause_start": 0.0,
+   "clause_end": 2.822,
+   "visual_prompt": "A plant, a vase, and one table",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ceramic_vase_01",
+     "at": [
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "id": "WoodenTable_01",
+     "at": [
+      0,
+      -0.6
+     ],
+     "yaw": 0.4
+    }
+   ],
+   "words": [
+    {
+     "word": "A",
+     "start": 0.0,
+     "end": 0.403
+    },
+    {
+     "word": "plant,",
+     "start": 0.403,
+     "end": 0.806
+    },
+    {
+     "word": "a",
+     "start": 0.806,
+     "end": 1.209
+    },
+    {
+     "word": "vase,",
+     "start": 1.209,
+     "end": 1.612
+    },
+    {
+     "word": "and",
+     "start": 1.612,
+     "end": 2.015
+    },
+    {
+     "word": "one",
+     "start": 2.015,
+     "end": 2.418
+    },
+    {
+     "word": "table",
+     "start": 2.418,
+     "end": 2.822
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "start": 2.822,
+   "dur": 2.067,
+   "shot": "macro",
+   "text": "The glaze is not smooth",
+   "clause_start": 2.822,
+   "clause_end": 4.888,
+   "visual_prompt": "The glaze is not smooth",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ceramic_vase_01",
+     "at": [
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "id": "WoodenTable_01",
+     "at": [
+      0,
+      -0.6
+     ],
+     "yaw": 0.4
+    }
+   ],
+   "words": [
+    {
+     "word": "The",
+     "start": 2.822,
+     "end": 3.235
+    },
+    {
+     "word": "glaze",
+     "start": 3.235,
+     "end": 3.648
+    },
+    {
+     "word": "is",
+     "start": 3.648,
+     "end": 4.062
+    },
+    {
+     "word": "not",
+     "start": 4.062,
+     "end": 4.475
+    },
+    {
+     "word": "smooth",
+     "start": 4.475,
+     "end": 4.888
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "start": 4.888,
+   "dur": 2.067,
+   "shot": "top",
+   "text": "Three things, one metre apart",
+   "clause_start": 4.888,
+   "clause_end": 6.955,
+   "visual_prompt": "Three things, one metre apart",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ceramic_vase_01",
+     "at": [
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "id": "WoodenTable_01",
+     "at": [
+      0,
+      -0.6
+     ],
+     "yaw": 0.4
+    }
+   ],
+   "words": [
+    {
+     "word": "Three",
+     "start": 4.888,
+     "end": 5.302
+    },
+    {
+     "word": "things,",
+     "start": 5.302,
+     "end": 5.715
+    },
+    {
+     "word": "one",
+     "start": 5.715,
+     "end": 6.128
+    },
+    {
+     "word": "metre",
+     "start": 6.128,
+     "end": 6.542
+    },
+    {
+     "word": "apart",
+     "start": 6.542,
+     "end": 6.955
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "start": 6.955,
+   "dur": 2.0,
+   "shot": "orbit",
+   "text": "Walk around it",
+   "clause_start": 6.955,
+   "clause_end": 8.955,
+   "visual_prompt": "Walk around it",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [
+    {
+     "id": "potted_plant_01",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ceramic_vase_01",
+     "at": [
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "id": "WoodenTable_01",
+     "at": [
+      0,
+      -0.6
+     ],
+     "yaw": 0.4
+    }
+   ],
+   "words": [
+    {
+     "word": "Walk",
+     "start": 6.955,
+     "end": 7.622
+    },
+    {
+     "word": "around",
+     "start": 7.622,
+     "end": 8.288
+    },
+    {
+     "word": "it",
+     "start": 8.288,
+     "end": 8.955
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "files": {
+  "project.yaml": "5281b7b47f60ac2cf023756548ef08f127a7d983c8ad3f49107b1a1e1edf231e",
+  "story.json": "9af6b2b690dfafe918d11a7e45b991ab856947d6b661d821a3979c81fd293c7e",
+  "look.json": "637fa1469e98e67e6770db3ecab43fa6e29fdd85fb2354e9d9ff7066f53e94ce",
+  "facts.json": "13e72c06b030f5f490103755b44b3576dfa1afb7ca39159f24c15a517013fc75",
+  "subs/subs.ass": "5c707d2dd2368251cff546ede7c852ddb96ae1ee5df9cbf527aa9895b1cc449f",
+  "subs/subs.srt": "839e949ef9bd3c3df56e6ca7f78d815adb879c9ff2e8a14c6f443ae43924042c",
+  "vo/vo.json": "dbd4b26552c1e244b8c5eff1eb12ad409d770d0421ad284275d198d7a7d6a7fb",
+  "vo/c01.wav": "72e0064890c070f986ca10103b8b298042f8a4f064258bd48d4bb362bf9b06d3",
+  "vo/c02.wav": "c856371fbe94221f2abb5d2c1d9a2ea16b9e4ff9efbecda9cdcdedc13bdb0471",
+  "vo/c03.wav": "f6eeb56934dd23cd1bf2d77d653f20d2c3365b89946d39524ca866d5f1e5cdb6"
+ },
+ "count": 10
+}

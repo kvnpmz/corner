@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,4,3,2,40,40,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.64,Cap,,0,0,0,,A long dirt road crosses\Na wide green
+Dialogue: 0,0:00:02.64,0:00:04.92,Cap,,0,0,0,,plain under bright open\Ndaylight.
+Dialogue: 0,0:00:10.10,0:00:11.93,Cap,,0,0,0,,Trees stand quiet at the\Nedge
+Dialogue: 0,0:00:11.93,0:00:14.24,Cap,,0,0,0,,of the field while the\Ntank moves in.
+Dialogue: 0,0:00:20.10,0:00:22.05,Cap,,0,0,0,,The heavy tank moves\Nnear the man,
+Dialogue: 0,0:00:22.05,0:00:24.22,Cap,,0,0,0,,and the ground shakes\Nwith its weight.
+Dialogue: 0,0:00:30.10,0:00:31.81,Cap,,0,0,0,,The man keeps a steady\Nstep
+Dialogue: 0,0:00:31.81,0:00:34.37,Cap,,0,0,0,,on the road while the\Ntank follows close.
+Dialogue: 0,0:00:40.10,0:00:41.73,Cap,,0,0,0,,From high above, the\Nroad,
+Dialogue: 0,0:00:41.73,0:00:44.02,Cap,,0,0,0,,the plain and the trees\Nspread across
+Dialogue: 0,0:00:44.02,0:00:45.12,Cap,,0,0,0,,the bright land.
+Dialogue: 0,0:00:50.10,0:00:52.15,Cap,,0,0,0,,The tank and the man\Nmove on down
+Dialogue: 0,0:00:52.15,0:00:54.39,Cap,,0,0,0,,the long road in the\Nclear daylight.

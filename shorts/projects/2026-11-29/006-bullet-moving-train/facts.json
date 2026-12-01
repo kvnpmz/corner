@@ -1,0 +1,511 @@
+{
+ "id": "006-bullet-moving-train",
+ "dur": 55.205,
+ "actor_scene": true,
+ "move_end": 0.0,
+ "actors": [
+  {
+   "kind": "car",
+   "speed": 0.016,
+   "loop": true,
+   "stop_t": 0.0
+  },
+  {
+   "kind": "human",
+   "speed": 0.016,
+   "loop": true,
+   "stop_t": 0.0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "c01",
+   "text": "A bullet leaves the gun in slow motion",
+   "visual_prompt": "A red car races beside a blue figure on a dark road.",
+   "shot": "chase",
+   "t0": 0.0,
+   "t1": 2.775,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "c02",
+   "text": "as the car races hard, and the whole",
+   "visual_prompt": "A red car races beside a blue figure on a dark road.",
+   "shot": "chase",
+   "t0": 2.775,
+   "t1": 5.721,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "c03",
+   "text": "car shakes under the sudden loud shot impact",
+   "visual_prompt": "A red car races beside a blue figure on a dark road.",
+   "shot": "chase",
+   "t0": 5.721,
+   "t1": 9.072,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "snap",
+   "shake": 0.6,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away",
+    "shake"
+   ]
+  },
+  {
+   "id": "c04",
+   "text": "The bullet already carries the full speed of",
+   "visual_prompt": "A side view follows the red car beside the blue figure.",
+   "shot": "track",
+   "t0": 9.072,
+   "t1": 11.954,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c05",
+   "text": "the moving car, because the car was moving",
+   "visual_prompt": "A side view follows the red car beside the blue figure.",
+   "shot": "track",
+   "t0": 11.954,
+   "t1": 15.22,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c06",
+   "text": "long before the trigger was ever gently pulled",
+   "visual_prompt": "A side view follows the red car beside the blue figure.",
+   "shot": "track",
+   "t0": 15.22,
+   "t1": 18.337,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c07",
+   "text": "Inside the car, the air moves with the",
+   "visual_prompt": "A wide two shot keeps both moving actors in frame.",
+   "shot": "two",
+   "t0": 18.337,
+   "t1": 21.219,
+   "pivot": "mid",
+   "dist": [
+    7.2,
+    6.8
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c08",
+   "text": "train, so the bullet flies perfectly straight, just",
+   "visual_prompt": "A wide two shot keeps both moving actors in frame.",
+   "shot": "two",
+   "t0": 21.219,
+   "t1": 25.018,
+   "pivot": "mid",
+   "dist": [
+    7.2,
+    6.8
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c09",
+   "text": "like it would in a still, quiet room",
+   "visual_prompt": "A wide two shot keeps both moving actors in frame.",
+   "shot": "two",
+   "t0": 25.018,
+   "t1": 27.729,
+   "pivot": "mid",
+   "dist": [
+    7.2,
+    6.8
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "From the ground, the speeds add up, so",
+   "visual_prompt": "A high view shows the car path across the road.",
+   "shot": "aerial",
+   "t0": 27.729,
+   "t1": 30.654,
+   "pivot": "mid",
+   "dist": [
+    7.4,
+    8.0
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "a shot fired forward flies much faster than",
+   "visual_prompt": "A high view shows the car path across the road.",
+   "shot": "aerial",
+   "t0": 30.654,
+   "t1": 34.027,
+   "pivot": "mid",
+   "dist": [
+    7.4,
+    8.0
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "the very same shot fired the other way",
+   "visual_prompt": "A high view shows the car path across the road.",
+   "shot": "aerial",
+   "t0": 34.027,
+   "t1": 37.016,
+   "pivot": "mid",
+   "dist": [
+    7.4,
+    8.0
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "Gravity bends the bullet down at the same",
+   "visual_prompt": "A wide road view holds the red car and blue figure.",
+   "shot": "wide",
+   "t0": 37.016,
+   "t1": 39.941,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "steady rate either way, so the drop does",
+   "visual_prompt": "A wide road view holds the red car and blue figure.",
+   "shot": "wide",
+   "t0": 39.941,
+   "t1": 42.93,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "not change with the speed of the car",
+   "visual_prompt": "A wide road view holds the red car and blue figure.",
+   "shot": "wide",
+   "t0": 42.93,
+   "t1": 45.556,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "So inside the train the shot looks very",
+   "visual_prompt": "A low chase view closes on the moving red car.",
+   "shot": "chase",
+   "t0": 45.556,
+   "t1": 48.566,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c17",
+   "text": "normal, but outside, the train speed and the",
+   "visual_prompt": "A low chase view closes on the moving red car.",
+   "shot": "chase",
+   "t0": 48.566,
+   "t1": 51.768,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "bullet speed join into one single fast path",
+   "visual_prompt": "A low chase view closes on the moving red car.",
+   "shot": "chase",
+   "t0": 51.768,
+   "t1": 55.205,
+   "pivot": "mid",
+   "dist": [
+    5.8,
+    5.1
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [
+    "car",
+    "human"
+   ],
+   "moving": true,
+   "can": [
+    "move",
+    "follow",
+    "pass",
+    "near",
+    "pull away"
+   ]
+  }
+ ]
+}

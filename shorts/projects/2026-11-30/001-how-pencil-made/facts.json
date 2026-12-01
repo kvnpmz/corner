@@ -1,0 +1,273 @@
+{
+ "id": "001-how-pencil-made",
+ "dur": 32.5,
+ "actor_scene": false,
+ "move_end": 0.0,
+ "actors": [],
+ "scenes": [
+  {
+   "id": "c01",
+   "text": "A pencil begins with cedar wood, graphite, clay",
+   "visual_prompt": "A cedar log and a finished yellow pencil on a clean dark studio floor",
+   "shot": "reveal",
+   "t0": 0.0,
+   "t1": 3.0,
+   "pivot": "hero",
+   "dist": [
+    5.4,
+    4.4
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c02",
+   "text": "and a plan for a useful writing tool",
+   "visual_prompt": "A cedar log and a finished yellow pencil on a clean dark studio floor",
+   "shot": "reveal",
+   "t0": 3.0,
+   "t1": 6.0,
+   "pivot": "hero",
+   "dist": [
+    5.4,
+    4.4
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c03",
+   "text": "Workers cut cedar logs into boards, then dry",
+   "visual_prompt": "Cedar boards are cut into thin flat slats and dried in a timber workshop",
+   "shot": "detail",
+   "t0": 6.0,
+   "t1": 9.0,
+   "pivot": "hero",
+   "dist": [
+    3.7,
+    3.3
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c04",
+   "text": "each board until its moisture level is right",
+   "visual_prompt": "Cedar boards are cut into thin flat slats and dried in a timber workshop",
+   "shot": "detail",
+   "t0": 9.0,
+   "t1": 12.0,
+   "pivot": "hero",
+   "dist": [
+    3.7,
+    3.3
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c05",
+   "text": "Machines carve long grooves in each slat, and",
+   "visual_prompt": "Grooves are carved into a cedar slat and dark graphite clay cores are laid in place",
+   "shot": "aerial",
+   "t0": 12.0,
+   "t1": 15.0,
+   "pivot": "mid",
+   "dist": [
+    7.4,
+    8.0
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c06",
+   "text": "graphite and clay cores fit neatly inside.",
+   "visual_prompt": "Grooves are carved into a cedar slat and dark graphite clay cores are laid in place",
+   "shot": "aerial",
+   "t0": 15.0,
+   "t1": 17.822,
+   "pivot": "mid",
+   "dist": [
+    7.4,
+    8.0
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c07",
+   "text": "Glue joins a second slat on top, so",
+   "visual_prompt": "A second grooved slat closes over the cores and forms a pencil sandwich",
+   "shot": "detail",
+   "t0": 17.822,
+   "t1": 20.822,
+   "pivot": "hero",
+   "dist": [
+    3.7,
+    3.3
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c08",
+   "text": "the cores sit safely between two layers of cedar",
+   "visual_prompt": "A second grooved slat closes over the cores and forms a pencil sandwich",
+   "shot": "detail",
+   "t0": 20.822,
+   "t1": 23.822,
+   "pivot": "hero",
+   "dist": [
+    3.7,
+    3.3
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c09",
+   "text": "Cutters shape the joined wood into pencils, then",
+   "visual_prompt": "The bonded sandwich is shaped into separate hexagonal pencils and sharpened",
+   "shot": "track",
+   "t0": 23.822,
+   "t1": 26.822,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "each pencil is sanded and sharpened.",
+   "visual_prompt": "The bonded sandwich is shaped into separate hexagonal pencils and sharpened",
+   "shot": "track",
+   "t0": 26.822,
+   "t1": 29.266,
+   "pivot": "mid",
+   "dist": [
+    6.2,
+    5.6
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Paint adds color, a metal band holds the",
+   "visual_prompt": "Yellow paint, printed branding, and metal ferrules finish rows of pencils for packing",
+   "shot": "wide",
+   "t0": 29.266,
+   "t1": 32.0,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "eraser, and inspection checks each pencil before packing",
+   "visual_prompt": "Yellow paint, printed branding, and metal ferrules finish rows of pencils for packing",
+   "shot": "wide",
+   "t0": 32.0,
+   "t1": 32.5,
+   "pivot": "mid",
+   "dist": [
+    7.6,
+    8.2
+   ],
+   "ease": "smooth",
+   "shake": 0.0,
+   "actors": [],
+   "moving": false,
+   "can": [
+    "stand",
+    "wait",
+    "hold"
+   ]
+  }
+ ]
+}

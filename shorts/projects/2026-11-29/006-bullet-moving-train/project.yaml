@@ -1,0 +1,47 @@
+# bullet fired inside a moving train. actor-only scene.
+id: ""
+voice: am_michael
+model: ""
+support: ""
+floor: studio_dark
+light: cool_mood
+
+road: {width: 7.0, colour: "#2f343c"}
+
+actors:
+  - kind: car
+    path: [[-5.6, 0, 0.9], [-2.2, 0, 1.1], [1.6, 0, 0.9], [5.6, 0, 1.1]]
+    speed: 0.016
+    loop: true
+  - kind: human
+    path: [[-4.8, 0, -1.0], [-1.6, 0, -0.9], [1.8, 0, -1.0], [4.8, 0, -0.9]]
+    speed: 0.016
+    loop: true
+
+scenes:
+  - shot: chase
+    visual_prompt: "A red car races beside a blue figure on a dark road."
+    motion: {actor: car, speed: 0.016, ease: linear}
+    ease: snap
+    shake: 0.6
+    text: "A bullet leaves the gun in slow motion as the car races hard, and the whole car shakes under the sudden loud shot impact."
+  - shot: track
+    visual_prompt: "A side view follows the red car beside the blue figure."
+    motion: {actor: car, speed: 0.016, ease: linear}
+    text: "The bullet already carries the full speed of the moving car, because the car was moving long before the trigger was ever gently pulled."
+  - shot: two
+    visual_prompt: "A wide two shot keeps both moving actors in frame."
+    motion: {actor: car, speed: 0.016, ease: linear}
+    text: "Inside the car, the air moves with the train, so the bullet flies perfectly straight, just like it would in a still, quiet room."
+  - shot: aerial
+    visual_prompt: "A high view shows the car path across the road."
+    motion: {actor: car, speed: 0.016, ease: linear}
+    text: "From the ground, the speeds add up, so a shot fired forward flies much faster than the very same shot fired the other way."
+  - shot: wide
+    visual_prompt: "A wide road view holds the red car and blue figure."
+    motion: {actor: car, speed: 0.016, ease: linear}
+    text: "Gravity bends the bullet down at the same steady rate either way, so the drop does not change with the speed of the car."
+  - shot: chase
+    visual_prompt: "A low chase view closes on the moving red car."
+    motion: {actor: car, speed: 0.016, ease: linear}
+    text: "So inside the train the shot looks very normal, but outside, the train speed and the bullet speed join into one single fast path."

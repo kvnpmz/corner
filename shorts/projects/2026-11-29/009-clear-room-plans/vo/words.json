@@ -1,0 +1,98 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "clauses": [
+  {
+   "id": "c01",
+   "scene": "c01",
+   "text": "Two plans to clear a room are on test here today",
+   "file": "vo/c01.wav",
+   "start": 0.0,
+   "dur": 3.607,
+   "end": 3.607
+  },
+  {
+   "id": "c02",
+   "scene": "c02",
+   "text": "Plan A is slow and plan B is fast",
+   "file": "vo/c02.wav",
+   "start": 3.607,
+   "dur": 2.946,
+   "end": 6.553
+  },
+  {
+   "id": "c03",
+   "scene": "c03",
+   "text": "The man waits at the edge and the slow peek begins",
+   "file": "vo/c03.wav",
+   "start": 6.553,
+   "dur": 3.629,
+   "end": 10.182
+  },
+  {
+   "id": "c04",
+   "scene": "c04",
+   "text": "The man moves up to the door edge",
+   "file": "vo/c04.wav",
+   "start": 10.182,
+   "dur": 2.711,
+   "end": 12.893
+  },
+  {
+   "id": "c05",
+   "scene": "c05",
+   "text": "The slow peek takes a long quiet beat here",
+   "file": "vo/c05.wav",
+   "start": 12.893,
+   "dur": 3.01,
+   "end": 15.903
+  },
+  {
+   "id": "c06",
+   "scene": "c06",
+   "text": "Plan B is the fast entry and the man moves in",
+   "file": "vo/c06.wav",
+   "start": 15.903,
+   "dur": 3.778,
+   "end": 19.681
+  },
+  {
+   "id": "c07",
+   "scene": "c07",
+   "text": "The floor rumbles hard and the room is clear",
+   "file": "vo/c07.wav",
+   "start": 19.681,
+   "dur": 2.989,
+   "end": 22.67
+  },
+  {
+   "id": "c08",
+   "scene": "c08",
+   "text": "From high above the room is clear and",
+   "file": "vo/c08.wav",
+   "start": 22.67,
+   "dur": 2.882,
+   "end": 25.552
+  },
+  {
+   "id": "c09",
+   "scene": "c09",
+   "text": "open. The man stands in the centre of the floor",
+   "file": "vo/c09.wav",
+   "start": 25.552,
+   "dur": 3.117,
+   "end": 28.669
+  },
+  {
+   "id": "c10",
+   "scene": "c10",
+   "text": "Which plan do you pick, A or B, and why",
+   "file": "vo/c10.wav",
+   "start": 28.669,
+   "dur": 3.159,
+   "end": 31.828
+  }
+ ],
+ "total": 31.828
+}

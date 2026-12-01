@@ -1,0 +1,179 @@
+{
+ "id": "901-t3-words",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lang": "en-us",
+ "fps": 15,
+ "size": [
+  360,
+  640
+ ],
+ "dur": 8.582,
+ "min_dur": 6.0,
+ "max_dur": 9.0,
+ "runtime": "smoke",
+ "draft": true,
+ "res": "draft",
+ "scenes": [
+  {
+   "id": "c01",
+   "start": 0.0,
+   "dur": 2.605,
+   "shot": "product",
+   "text": "Water climbs the stem from the roots.",
+   "clause_start": 0.0,
+   "clause_end": 2.605,
+   "visual_prompt": "Water climbs the stem from the roots.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "words": [
+    {
+     "word": "Water",
+     "start": 0.0,
+     "end": 0.348
+    },
+    {
+     "word": "climbs",
+     "start": 0.348,
+     "end": 0.765
+    },
+    {
+     "word": "the",
+     "start": 0.765,
+     "end": 0.973
+    },
+    {
+     "word": "stem",
+     "start": 0.973,
+     "end": 1.251
+    },
+    {
+     "word": "from",
+     "start": 1.251,
+     "end": 1.529
+    },
+    {
+     "word": "the",
+     "start": 1.529,
+     "end": 1.738
+    },
+    {
+     "word": "roots.",
+     "start": 1.738,
+     "end": 2.155
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "start": 2.605,
+   "dur": 2.754,
+   "shot": "macro",
+   "text": "Leaves open wide to catch the light.",
+   "clause_start": 2.605,
+   "clause_end": 5.359,
+   "visual_prompt": "Leaves open wide to catch the light.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 2.605,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "words": [
+    {
+     "word": "Leaves",
+     "start": 2.605,
+     "end": 3.066
+    },
+    {
+     "word": "open",
+     "start": 3.066,
+     "end": 3.373
+    },
+    {
+     "word": "wide",
+     "start": 3.373,
+     "end": 3.68
+    },
+    {
+     "word": "to",
+     "start": 3.68,
+     "end": 3.834
+    },
+    {
+     "word": "catch",
+     "start": 3.834,
+     "end": 4.218
+    },
+    {
+     "word": "the",
+     "start": 4.218,
+     "end": 4.448
+    },
+    {
+     "word": "light.",
+     "start": 4.448,
+     "end": 4.909
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "start": 5.359,
+   "dur": 3.223,
+   "shot": "top",
+   "text": "That reach for light is phototropism.",
+   "clause_start": 5.359,
+   "clause_end": 8.582,
+   "visual_prompt": "That reach for light is phototropism.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 5.359,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "words": [
+    {
+     "word": "That",
+     "start": 5.359,
+     "end": 5.706
+    },
+    {
+     "word": "reach",
+     "start": 5.706,
+     "end": 6.139
+    },
+    {
+     "word": "for",
+     "start": 6.139,
+     "end": 6.399
+    },
+    {
+     "word": "light",
+     "start": 6.399,
+     "end": 6.832
+    },
+    {
+     "word": "is",
+     "start": 6.832,
+     "end": 7.006
+    },
+    {
+     "word": "phototropism.",
+     "start": 7.006,
+     "end": 8.132
+    }
+   ]
+  }
+ ]
+}

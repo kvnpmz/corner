@@ -1,0 +1,68 @@
+1
+00:00:00,100 --> 00:00:02,623
+Two plans to clear a
+room are on
+
+2
+00:00:02,623 --> 00:00:03,587
+test here today
+
+3
+00:00:03,707 --> 00:00:06,226
+Plan A is slow and plan
+B is
+
+4
+00:00:06,653 --> 00:00:09,192
+The man waits at the
+edge and the
+
+5
+00:00:09,192 --> 00:00:10,162
+slow peek begins
+
+6
+00:00:10,282 --> 00:00:12,873
+The man moves up to the
+door edge
+
+7
+00:00:12,993 --> 00:00:15,569
+The slow peek takes a
+long quiet beat
+
+8
+00:00:16,003 --> 00:00:18,651
+Plan B is the fast entry
+and the
+
+9
+00:00:18,651 --> 00:00:19,661
+man moves in
+
+10
+00:00:19,781 --> 00:00:22,338
+The floor rumbles hard
+and the room is
+
+11
+00:00:22,770 --> 00:00:25,532
+From high above the room
+is clear and
+
+12
+00:00:25,864 --> 00:00:28,357
+The man stands in the
+centre of the
+
+13
+00:00:28,769 --> 00:00:30,248
+Which plan do you pick,
+
+14
+00:00:30,248 --> 00:00:31,196
+A or B,
+
+15
+00:00:31,196 --> 00:00:31,808
+and why

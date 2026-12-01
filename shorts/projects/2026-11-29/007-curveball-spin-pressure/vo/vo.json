@@ -1,0 +1,74 @@
+{
+ "c01": {
+  "file": "vo/c01.wav",
+  "dur": 3.757
+ },
+ "c02": {
+  "file": "vo/c02.wav",
+  "dur": 3.138
+ },
+ "c03": {
+  "file": "vo/c03.wav",
+  "dur": 3.437
+ },
+ "c04": {
+  "file": "vo/c04.wav",
+  "dur": 2.477
+ },
+ "c05": {
+  "file": "vo/c05.wav",
+  "dur": 3.01
+ },
+ "c06": {
+  "file": "vo/c06.wav",
+  "dur": 2.861
+ },
+ "c07": {
+  "file": "vo/c07.wav",
+  "dur": 3.458
+ },
+ "c08": {
+  "file": "vo/c08.wav",
+  "dur": 3.181
+ },
+ "c09": {
+  "file": "vo/c09.wav",
+  "dur": 4.781
+ },
+ "c10": {
+  "file": "vo/c10.wav",
+  "dur": 3.671
+ },
+ "c11": {
+  "file": "vo/c11.wav",
+  "dur": 3.031
+ },
+ "c12": {
+  "file": "vo/c12.wav",
+  "dur": 2.989
+ },
+ "c13": {
+  "file": "vo/c13.wav",
+  "dur": 3.735
+ },
+ "c14": {
+  "file": "vo/c14.wav",
+  "dur": 2.327
+ },
+ "c15": {
+  "file": "vo/c15.wav",
+  "dur": 2.946
+ },
+ "c16": {
+  "file": "vo/c16.wav",
+  "dur": 3.394
+ },
+ "c17": {
+  "file": "vo/c17.wav",
+  "dur": 3.287
+ },
+ "c18": {
+  "file": "vo/c18.wav",
+  "dur": 3.565
+ }
+}
