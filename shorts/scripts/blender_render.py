@@ -10,7 +10,9 @@ writes frames/f_%05d.png.  Assets are placeholders until the production soldier
 GLB and bunker set land; both are looked up by path and the primitives remain
 the fallback.
 """
+import inspect
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -51,6 +53,93 @@ def soldier_glb() -> str:
         if cand and Path(cand).is_file():
             return cand
     return ""
+
+
+def eval_actor_path(a: dict, now: float):
+    """Sample an actor's existing polyline `path` at frame time `now`.
+
+    Path points are [x, y, z] triples; an optional 4th value carries a yaw in
+    radians for that waypoint.  `speed` is the fraction of the whole path
+    travelled per second (the same meaning facts.py uses), starting at the
+    actor's `t0`.  With `loop` the traversal wraps; otherwise the actor holds
+    on the last point after one pass.  Interpolation between waypoints is
+    linear.  Returns (x, y, z, yaw_or_None), or None when there is no usable
+    path.  This is the only motion model: no new state format, no keyframes.
+    """
+    pts = a.get("path") or []
+    if not isinstance(pts, (list, tuple)) or len(pts) < 2:
+        return None
+    clean = []
+    for p in pts:
+        try:
+            q = [float(p[0]), float(p[1]), float(p[2])]
+            if len(p) > 3:
+                q.append(float(p[3]))
+        except (TypeError, ValueError, IndexError):
+            return None
+        clean.append(q)
+    lengths = []
+    total = 0.0
+    for i in range(len(clean) - 1):
+        d = math.dist(clean[i][:3], clean[i + 1][:3])
+        lengths.append(d)
+        total += d
+    if total <= 1e-9:
+        p0 = clean[0]
+        return (p0[0], p0[1], p0[2], p0[3] if len(p0) > 3 else None)
+    speed = float(a.get("speed") or 0.08)
+    t0 = float(a.get("t0") or 0.0)
+    u = max(0.0, float(now) - t0) * speed
+    if a.get("loop"):
+        u = u % 1.0
+    else:
+        u = min(u, 1.0)
+    target = u * total
+    acc = 0.0
+    seg = len(lengths) - 1
+    for i, d in enumerate(lengths):
+        if target <= acc + d or i == len(lengths) - 1:
+            seg = i
+            break
+        acc += d
+    d = lengths[seg]
+    f = 0.0 if d <= 1e-9 else max(0.0, min(1.0, (target - acc) / d))
+    p0, p1 = clean[seg], clean[seg + 1]
+    yaw = None
+    if len(p0) > 3 or len(p1) > 3:
+        y0 = p0[3] if len(p0) > 3 else 0.0
+        y1 = p1[3] if len(p1) > 3 else y0
+        yaw = y0 + (y1 - y0) * f
+    return (p0[0] + (p1[0] - p0[0]) * f,
+            p0[1] + (p1[1] - p0[1]) * f,
+            p0[2] + (p1[2] - p0[2]) * f, yaw)
+
+
+def actor_pose(actor: dict, state: dict, now: float):
+    """Merged actor + per-shot state -> (x, y, z, yaw, scale, visible) at `now`.
+
+    A per-shot `at` is a deliberate blocking pose and wins; otherwise an actor
+    with a path of two or more points moves along it.  Without either, the
+    actor's static `at` is held for every frame.
+    """
+    st = dict(actor)
+    st.update(state or {})
+    at = st.get("at") or actor.get("at") or [0, 0, 0]
+    yaw = float(st.get("yaw") or 0.0)
+    traced = None if (state or {}).get("at") else eval_actor_path(st, now)
+    if traced is not None:
+        at = (traced[0], traced[1], traced[2])
+        if traced[3] is not None:
+            yaw = traced[3]
+    return (float(at[0]), float(at[1]),
+            float(at[2]) + float(st.get("z_off", 0) or 0), yaw,
+            float(st.get("scale") or actor.get("scale") or 1.0),
+            float(st.get("t0", 0) or 0) <= float(now) + 0.001)
+
+
+def _injected() -> str:
+    return (inspect.getsource(eval_actor_path).rstrip() + "\n\n\n"
+            + inspect.getsource(actor_pose).rstrip() + "\n")
 
 
 def _shots_stills(job: dict, proj: Path) -> list:
@@ -113,7 +202,8 @@ def render(proj: Path, job: dict, shots: list) -> int:
     script_file = Path(tempfile.mkstemp(prefix="bunker_render_", suffix=".py")[1])
     try:
         job_file.write_text(json.dumps(payload))
-        script_file.write_text(RENDER_SCRIPT)
+        script_file.write_text(
+            RENDER_SCRIPT.replace("@@ACTOR_POSE@@", _injected()))
         cmd = [BLENDER_BIN, "-b", "--factory-startup", "--python", str(script_file),
                "--", str(job_file)]
         r = subprocess.run(cmd, capture_output=True, text=True)
@@ -180,6 +270,9 @@ import sys
 from mathutils import Vector
 
 JOB = json.load(open(sys.argv[-1]))
+
+
+@@ACTOR_POSE@@
 
 
 def srgb(hex_str):
@@ -409,14 +502,11 @@ def apply(sc):
     cam_obj.data.angle = math.radians(max(8.0, fov))
     states = sc.get("actor_states") or {}
     for aid, a, root in actors:
-        st = dict(a)
-        st.update(states.get(aid) or {})
-        at = st.get("at") or a.get("at") or [0, 0, 0]
-        root.hide_render = float(st.get("t0", 0) or 0) > now + 0.001
-        root.location = (float(at[0]), float(at[1]),
-                         float(at[2]) + float(st.get("z_off", 0) or 0))
-        root.scale = (float(st.get("scale") or a.get("scale") or 1.0),) * 3
-        root.rotation_euler = (0.0, 0.0, float(st.get("yaw") or 0.0))
+        x, y, z, yaw, scale, visible = actor_pose(a, states.get(aid) or {}, now)
+        root.hide_render = not visible
+        root.location = (x, y, z)
+        root.scale = (scale, scale, scale)
+        root.rotation_euler = (0.0, 0.0, yaw)
 
 
 for shot in JOB["shots"]:
