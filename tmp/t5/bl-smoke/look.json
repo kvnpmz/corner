@@ -1,0 +1,103 @@
+{
+ "id": "bl-smoke",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 60
+ },
+ "runtime": {
+  "name": "reference",
+  "min": 1,
+  "max": 600,
+  "words": 150
+ },
+ "draft": false,
+ "quality": {
+  "shadows": true,
+  "antialias": true,
+  "crf": 20.0,
+  "preset": "medium"
+ },
+ "res": "hd",
+ "models": {
+  "hero": "",
+  "support": ""
+ },
+ "floor": {
+  "colour": "#1a2133",
+  "roughness": 0.88
+ },
+ "light": {
+  "hemi": 1.25,
+  "key": 3.5,
+  "fill": 1.35,
+  "rim": 2.4
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 1.0,
+   "ref_t0": 0.0,
+   "ref_t1": 1.0,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "hold the line.",
+   "device": "draw_path",
+   "visual_prompt": "hold the line.",
+   "pose": "stand",
+   "poses": [
+    {
+     "t": 0.0,
+     "pose": "stand",
+     "action": null
+    }
+   ],
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "hold the line."
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0
+  }
+ ],
+ "actors": [],
+ "props": [],
+ "road": null,
+ "v2": true,
+ "lookHash": "236b8a69a379e427"
+}

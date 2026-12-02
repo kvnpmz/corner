@@ -67,6 +67,9 @@ def main(proj: Path) -> int:
     if not pj.exists():
         die("no project.yaml in " + str(proj))
     p = yaml.safe_load(pj.read_text()) or {}
+    renderer = str(p.get("renderer") or "raea").strip().lower() or "raea"
+    if renderer not in ("raea", "blender"):
+        die("unknown renderer " + renderer + "; try raea, blender")
     fmt = dict(CFG["format"])
     presets, shots = CFG["presets"], CFG["shots"]
     scenes = p.get("scenes") or []
@@ -190,6 +193,7 @@ def main(proj: Path) -> int:
     if not n:
         die("no clauses")
     story, beats, t = [], [], 0.0
+    blender_scenes = []
     for i, c in enumerate(cs):
         s = source.get(c.get("scene", ""), {})
         shot = c.get("shot") or s.get("shot") or "wide"
@@ -286,6 +290,21 @@ def main(proj: Path) -> int:
             beat["cam"] = cam2
             beat["annot"] = annot
         beats.append(beat)
+        if renderer == "blender":
+            rt0 = None if ref0 is None else round(float(ref0), 3)
+            rt1 = None if ref1 is None else round(float(ref1), 3)
+            blender_scenes.append({
+                "id": cid,
+                "scene": str(s.get("id") or ""),
+                "t0": round(start, 3), "t1": round(start + d, 3),
+                "shot": shot, "text": text,
+                "visual_prompt": s.get("visual_prompt") or text,
+                "camera": dict((cam2 if v2 else s.get("cam")) or {}),
+                "actor_states": dict(s.get("actor_states") or {}),
+                "ref_t0": rt0, "ref_t1": rt1,
+                "props": beat_props(s),
+                "words": words_out,
+            })
         t = start + d
 
     look = {
@@ -307,9 +326,7 @@ def main(proj: Path) -> int:
         look["caption"].setdefault("y", 0.795)
         look["caption"].setdefault(
             "emphasis", [str(x).upper() for x in (p.get("emphasis") or [])])
-    if str(p.get("renderer") or "").lower() == "raea":
-        look["v2"] = True
-    if str(p.get("renderer") or "").lower() == "raea":
+    if str(p.get("renderer") or "").lower() in ("raea", "blender"):
         look["v2"] = True
     look["lookHash"] = hashlib.sha256(
         json.dumps(look, sort_keys=True).encode()).hexdigest()[:16]
@@ -356,6 +373,7 @@ def main(proj: Path) -> int:
 
     spec = {
         "id": pid,
+        "renderer": renderer,
         "format": {"width": fmt["width"], "height": fmt["height"],
                    "fps": fmt["fps"], "dur": round(t, 3)},
         "look": {"runtime": profile, "res": profile_res},
@@ -385,6 +403,23 @@ def main(proj: Path) -> int:
         "dur": round(t, 3), "min_dur": float(bounds["min"]),
         "max_dur": max_dur, "runtime": profile, "draft": is_draft,
         "res": profile_res, "scenes": story}, indent=1))
+    if renderer == "blender":
+        job = {
+            "id": pid, "renderer": "blender", "res": profile_res,
+            "format": dict(spec["format"]),
+            "actors": actors, "set": set_spec, "rig": spec["rig"],
+            "look": {"floor": look["floor"], "light": look["light"],
+                     "quality": quality},
+            "scenes": blender_scenes,
+        }
+        (proj / "scene" / "blender.json").write_text(json.dumps(job, indent=1))
+        print("STEP ok compile blender job %d scenes %dx%d -> %s"
+              % (len(blender_scenes), fmt["width"], fmt["height"],
+                 proj / "scene" / "blender.json"))
+    else:
+        stale = proj / "scene" / "blender.json"
+        if stale.exists():
+            stale.unlink()
     print("STEP ok compile %d scenes %s %dx%d %s"
           % (len(story), look["lookHash"], fmt["width"], fmt["height"],
              "draft" if is_draft else profile_res))

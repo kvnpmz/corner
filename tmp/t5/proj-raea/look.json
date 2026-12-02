@@ -1,0 +1,1080 @@
+{
+ "id": "008-blue-soldier-hunts",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 60
+ },
+ "runtime": {
+  "name": "reference",
+  "min": 1,
+  "max": 600,
+  "words": 150
+ },
+ "draft": false,
+ "quality": {
+  "shadows": true,
+  "antialias": true,
+  "crf": 20.0,
+  "preset": "medium"
+ },
+ "res": "hd",
+ "models": {
+  "hero": "",
+  "support": ""
+ },
+ "floor": {
+  "colour": "#1a2133",
+  "roughness": 0.88
+ },
+ "light": {
+  "hemi": 1.25,
+  "key": 3.5,
+  "fill": 1.35,
+  "rim": 2.4
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 4.3,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "everyone goes down into a bunker like this",
+   "device": "none",
+   "visual_prompt": "blue armored toy-soldier stands on tan bunker stairs aiming",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "everyone goes down into a bunker like this"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     0,
+     0.8,
+     1.2
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.15,
+    "az1": 0.95,
+    "rad": 4.371,
+    "rad1": 3.999,
+    "dy": 3.2,
+    "dy1": 2.9,
+    "fov": 39.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 4.3,
+   "t1": 4.4,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "the enemy's inside",
+   "device": "none",
+   "visual_prompt": "very short motion-blurred whip-pan of the same tan gray bunk",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "the enemy's inside"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     0,
+     0.8,
+     1.2
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.17,
+    "az1": 0.97,
+    "rad": 4.418,
+    "rad1": 3.976,
+    "dy": 3.0,
+    "dy1": 2.7,
+    "fov": 37.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 4.4,
+   "t1": 7.2,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "the enemy's inside way in down",
+   "device": "none",
+   "visual_prompt": "wide shot of tan bunker and white staircase tiny red-armore",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.35,
+    "az1": 1.0,
+    "rad0": 7.6,
+    "rad1": 8.2,
+    "dy0": 1.45,
+    "dy1": 1.75,
+    "fov0": 36.0,
+    "fov1": 34.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "wide"
+    ],
+    "velocity_arrows": false,
+    "caption": "the enemy's inside way in down"
+   },
+   "az0": 1.35,
+   "az1": 1.0,
+   "rad0": 7.6,
+   "rad1": 8.2,
+   "dy0": 1.45,
+   "dy1": 1.75,
+   "fov0": 36.0,
+   "fov1": 34.0,
+   "cam": {
+    "at": [
+     0,
+     0.6,
+     -0.8
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.4,
+    "az1": 1.0,
+    "rad": 8.5,
+    "rad1": 8.0,
+    "dy": 2.2,
+    "dy1": 2.0,
+    "fov": 34.0,
+    "fov1": 34.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 7.2,
+   "t1": 8.1,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "the steps",
+   "device": "count_up",
+   "visual_prompt": "close-up of the white staircase and bunker corner with a",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "the steps"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     -0.3,
+     0.5,
+     1.2
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 0.9,
+    "az1": 0.7,
+    "rad": 3.8,
+    "rad1": 3.4,
+    "dy": 1.8,
+    "dy1": 1.5,
+    "fov": 38.0,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 8.1,
+   "t1": 11.4,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "so you creep down rifle on the door",
+   "device": "none",
+   "visual_prompt": "blue armored soldier creeps down the stairs with rifle raise",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "so you creep down rifle on the door"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     -0.4,
+     0.7,
+     0.5
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.25,
+    "az1": 1.05,
+    "rad": 4.836,
+    "rad1": 4.464,
+    "dy": 2.4,
+    "dy1": 2.2,
+    "fov": 37.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 11.4,
+   "t1": 12.7,
+   "pivot": "hero",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "inside the door",
+   "device": "none",
+   "visual_prompt": "gray concrete bunker wall and recessed doorway red laser li",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 0.8,
+    "az1": 0.45,
+    "rad0": 3.7,
+    "rad1": 3.3,
+    "dy0": -0.35,
+    "dy1": -0.15,
+    "fov0": 44.0,
+    "fov1": 40.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "detail"
+    ],
+    "velocity_arrows": false,
+    "caption": "inside the door"
+   },
+   "az0": 0.8,
+   "az1": 0.45,
+   "rad0": 3.7,
+   "rad1": 3.3,
+   "dy0": -0.35,
+   "dy1": -0.15,
+   "fov0": 44.0,
+   "fov1": 40.0,
+   "cam": {
+    "at": [
+     0.6,
+     0.6,
+     -1.8
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.52,
+    "az1": 1.22,
+    "rad": 3.887,
+    "rad1": 3.534,
+    "dy": 1.6,
+    "dy1": 1.4,
+    "fov": 39.1,
+    "fov1": 40.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 12.7,
+   "t1": 22.0,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "he's inside this little slit aimed right",
+   "device": "none",
+   "visual_prompt": "merged sequence red soldier aims around a gray corner blue",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "he's inside this little slit aimed right"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     0.3,
+     0.7,
+     -1.0
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.5,
+    "az1": 1.2,
+    "rad": 5.022,
+    "rad1": 4.65,
+    "dy": 2.0,
+    "dy1": 1.8,
+    "fov": 37.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 22.0,
+   "t1": 25.2,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "two metres of concrete he can",
+   "device": "none",
+   "visual_prompt": "red armored soldier aims rifle from inside white concrete co",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "two metres of concrete he can"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     0.3,
+     0.7,
+     -1.0
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.6,
+    "az1": 1.3,
+    "rad": 5.6,
+    "rad1": 5.1,
+    "dy": 2.1,
+    "dy1": 1.9,
+    "fov": 35.0,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 25.2,
+   "t1": 25.6,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "you get in when",
+   "device": "none",
+   "visual_prompt": "motion-blurred whip transition from the concrete cover back",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "you get in when"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     -0.3,
+     0.8,
+     0.6
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 2.18,
+    "az1": 2.58,
+    "rad": 4.064,
+    "rad1": 3.711,
+    "dy": 2.0,
+    "dy1": 1.8,
+    "fov": 39.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 25.6,
+   "t1": 27.9,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "you get in when the only way in is a",
+   "device": "none",
+   "visual_prompt": "blue soldier moves across a flat tan bunker roof laser",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "you get in when the only way in is a"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     0,
+     1.2,
+     -1.0
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.22,
+    "az1": 1.02,
+    "rad": 5.478,
+    "rad1": 5.124,
+    "dy": 3.4,
+    "dy1": 3.0,
+    "fov": 39.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 27.9,
+   "t1": 30.9,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "you don't take the steps climb onto",
+   "device": "count_up",
+   "visual_prompt": "blue soldier on the roof aims at the stairs while",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "you don't take the steps climb onto"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     0,
+     1.2,
+     -1.1
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.28,
+    "az1": 1.08,
+    "rad": 5.654,
+    "rad1": 5.301,
+    "dy": 3.5,
+    "dy1": 3.1,
+    "fov": 39.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 30.9,
+   "t1": 36.6,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "that slit only looks so it",
+   "device": "none",
+   "visual_prompt": "blue soldier above the stairs move along the roof edge",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 2.35,
+    "az1": 2.7,
+    "rad0": 6.2,
+    "rad1": 5.6,
+    "dy0": 0.6,
+    "dy1": 0.5,
+    "fov0": 42.0,
+    "fov1": 39.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "track"
+    ],
+    "velocity_arrows": false,
+    "caption": "that slit only looks so it"
+   },
+   "az0": 2.35,
+   "az1": 2.7,
+   "rad0": 6.2,
+   "rad1": 5.6,
+   "dy0": 0.6,
+   "dy1": 0.5,
+   "fov0": 42.0,
+   "fov1": 39.0,
+   "cam": {
+    "at": [
+     -0.2,
+     1.6,
+     -1.2
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.72,
+    "az1": 2.12,
+    "rad": 5.301,
+    "rad1": 4.859,
+    "dy": 3.0,
+    "dy1": 2.8,
+    "fov": 39.1,
+    "fov1": 39.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 36.6,
+   "t1": 37.0,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "right in",
+   "device": "none",
+   "visual_prompt": "blue soldier leaps over the parapet while the red soldier",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "right in"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     0.1,
+     1.4,
+     -0.4
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.48,
+    "az1": 1.18,
+    "rad": 4.064,
+    "rad1": 3.711,
+    "dy": 1.6,
+    "dy1": 1.4,
+    "fov": 39.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  },
+  {
+   "t0": 37.0,
+   "t1": 40.4,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "so he dies the steps a",
+   "device": "count_up",
+   "visual_prompt": "grenade explosion at the doorway bright white yellow flash",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "so he dies the steps a"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "at": [
+     0.8,
+     0.7,
+     -1.9
+    ],
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.3,
+    "az1": 1.0,
+    "rad": 3.799,
+    "rad1": 3.446,
+    "dy": 1.7,
+    "dy1": 1.5,
+    "fov": 39.1,
+    "fov1": 35.0
+   },
+   "annot": []
+  }
+ ],
+ "actors": [
+  {
+   "id": "blue",
+   "kind": "soldier",
+   "colour": "#2457D8",
+   "at": [
+    -0.35,
+    0,
+    1.25
+   ],
+   "scale": 1.418,
+   "pose": "aim",
+   "yaw": -1.45,
+   "speed": 0.12,
+   "loop": true,
+   "path": [
+    [
+     -0.35,
+     0,
+     1.25
+    ],
+    [
+     -0.15,
+     0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "red",
+   "kind": "soldier",
+   "colour": "#C0392B",
+   "at": [
+    0.5,
+    0,
+    0.35
+   ],
+   "scale": 1.311,
+   "pose": "stand",
+   "speed": 0.08,
+   "loop": true,
+   "path": [
+    [
+     0.5,
+     0,
+     0.35
+    ],
+    [
+     0.35,
+     0,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "flash",
+   "kind": "sphere",
+   "colour": "#FFE8A0",
+   "at": [
+    0.8,
+    0.8,
+    -2.0
+   ],
+   "scale": 2.2,
+   "t0": 36.6
+  },
+  {
+   "id": "smoke",
+   "kind": "sphere",
+   "colour": "#B8B8B8",
+   "at": [
+    0.8,
+    1.8,
+    -2.2
+   ],
+   "scale": 1.4,
+   "t0": 36.8
+  }
+ ],
+ "props": [],
+ "road": null,
+ "v2": true,
+ "set": {},
+ "caption": {
+  "size": 0.04,
+  "y": 0.795,
+  "emphasis": []
+ },
+ "lookHash": "4d7d4218a9be56d9"
+}

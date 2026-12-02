@@ -1,0 +1,51 @@
+{
+ "id": "bl-smoke",
+ "renderer": "blender",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 1.0
+ },
+ "look": {
+  "runtime": "reference",
+  "res": "hd"
+ },
+ "actors": [],
+ "rig": "studio",
+ "kicker": "SHORT bl",
+ "watermark": "",
+ "scenes": [
+  {
+   "id": "c01",
+   "t0": 0.0,
+   "t1": 1.0,
+   "ref_t0": 0.0,
+   "ref_t1": 1.0,
+   "shot": "wide",
+   "text": "hold the line.",
+   "visual_prompt": "hold the line.",
+   "props": [],
+   "marks": [],
+   "camera": {},
+   "actor_states": {},
+   "words": [
+    {
+     "word": "hold",
+     "start": 0.0,
+     "end": 0.333
+    },
+    {
+     "word": "the",
+     "start": 0.333,
+     "end": 0.667
+    },
+    {
+     "word": "line.",
+     "start": 0.667,
+     "end": 1.0
+    }
+   ]
+  }
+ ]
+}
