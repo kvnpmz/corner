@@ -2,11 +2,11 @@
 import { ReactNode } from "react";
 import { Bloom, Fog, Grade, Shadows, ToneMapping } from "raea";
 import { AmbientLight, DirectionalLight, PointLight } from "raea/light";
-import { Cuboid, Mesh3d } from "raea/mesh";
+import { Cone, Cuboid, Mesh3d } from "raea/mesh";
 import { StandardMaterial } from "raea/pbr";
 import { Transform } from "raea/transform";
 
-export type Rig = "studio" | "overcast" | "night" | "table";
+export type Rig = "studio" | "overcast" | "night" | "table" | "field";
 
 const RIGS: Record<Rig, {
   ambient: number; key: number; fill: number; back: number;
@@ -16,7 +16,37 @@ const RIGS: Record<Rig, {
   overcast: { ambient: 60,  key: 2600,  fill: 900,   back: 900,  sky: "#5B6672", floor: "#7E858C", exposure: 0.95, fog: [12, 40] },
   night:    { ambient: 8,   key: 700,   fill: 120,   back: 2400, sky: "#0E1319", floor: "#4A5058", exposure: 1.15, fog: [7, 22] },
   table:    { ambient: 30,  key: 3400,  fill: 800,   back: 1400,  sky: "#20262E", floor: "#9B9488", exposure: 1.0, fog: [6, 18] },
+  field:    { ambient: 45,  key: 2800,  fill: 900,   back: 1200, sky: "#3E7FAE", floor: "#4E6B3B", exposure: 1.0, fog: [8, 26] },
 };
+
+function FieldBackdrop() {
+  const dirt = ["#4E6B3B", "#5C7842", "#425C31", "#67834A"];
+  const patches: number[][] = [
+    [-3.2, -1.4, 0.9, 0.5], [-1.8, 1.6, 0.7, 0.4], [0.4, -2.2, 1.1, 0.6],
+    [2.1, 0.9, 0.8, 0.5], [3.4, -0.6, 0.6, 0.35], [-0.9, 2.3, 0.7, 0.3],
+  ];
+  const trees = [-9, -7, -5, -3, 0, 2, 4, 6, 8];
+  return (
+    <>
+      {patches.map((p, i) => (
+        <Mesh3d key={"p" + i} transform={Transform.fromXyz(p[0], 0.003, p[1])}>
+          <Cuboid half_size={[p[2], 0.002, p[3]]} />
+          <StandardMaterial base_color={dirt[i % dirt.length]} perceptual_roughness={0.98} />
+        </Mesh3d>
+      ))}
+      {trees.map((x, i) => (
+        <Mesh3d key={"t" + i} transform={Transform.fromXyz(x, 0.75, -8.5 - (i % 3))}>
+          <Cone radius={0.55 + (i % 2) * 0.15} height={1.5} />
+          <StandardMaterial base_color="#16221C" perceptual_roughness={1} />
+        </Mesh3d>
+      ))}
+      <Mesh3d transform={Transform.fromXyz(0, 0.22, -2.6)}>
+        <Cuboid half_size={[4.5, 0.22, 0.28]} />
+        <StandardMaterial base_color="#3A3527" perceptual_roughness={0.96} />
+      </Mesh3d>
+    </>
+  );
+}
 
 export function Stage({ rig = "studio", floor = true, backdrop = true, children }: {
   rig?: Rig; floor?: boolean; backdrop?: boolean; children?: ReactNode;
@@ -25,8 +55,8 @@ export function Stage({ rig = "studio", floor = true, backdrop = true, children 
   return (
     <>
       {backdrop ? (
-        <Mesh3d transform={Transform.fromXyz(0, 6, -12)}>
-          <Cuboid half_size={[24, 9, 0.2]} />
+        <Mesh3d transform={Transform.fromXyz(0, 8, -20)}>
+          <Cuboid half_size={[60, 20, 0.2]} />
           <StandardMaterial base_color={R.sky} perceptual_roughness={1} />
         </Mesh3d>
       ) : null}
@@ -36,6 +66,7 @@ export function Stage({ rig = "studio", floor = true, backdrop = true, children 
           <StandardMaterial base_color={R.floor} perceptual_roughness={0.92} />
         </Mesh3d>
       ) : null}
+      {rig === "field" ? <FieldBackdrop /> : null}
       <AmbientLight brightness={R.ambient} />
       <DirectionalLight
         transform={Transform.fromXyz(3.2, 5.0, 3.6).lookingAt([0, 0, 0])}

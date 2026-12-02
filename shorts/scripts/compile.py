@@ -174,8 +174,15 @@ def main(proj: Path) -> int:
     profile = str(p.get("runtime") or "full")
     if profile not in DURATIONS:
         die("unknown runtime " + profile + "; try: " + ", ".join(DURATIONS))
-    bounds = DURATIONS[profile]
+    bounds = dict(DURATIONS[profile])
+    if profile == "reference" and p.get("duration"):
+        ref_dur = float(p["duration"])
+        bounds["min"] = round(ref_dur - 0.6, 3)
+        bounds["max"] = round(ref_dur + 0.6, 3)
+        bounds["words"] = int(bounds.get("words") or 150)
     target = (float(bounds["min"]) + float(bounds["max"])) / 2.0
+    if profile == "reference" and p.get("duration"):
+        target = float(p["duration"])
     max_dur = float(bounds["max"])
 
     for i, s in enumerate(scenes):
@@ -235,13 +242,20 @@ def main(proj: Path) -> int:
                 if k in cc_raw:
                     camera_cue[k] = float(cc_raw[k])
         story.append({"id": cid, "start": round(start, 3), "dur": round(d, 3),
-                      "shot": shot, "text": text, "clause_start": round(start, 3),
+                      "ref_t0": None if ref0 is None else round(float(ref0), 3),
+                      "ref_t1": None if ref1 is None else round(float(ref1), 3),
+                      "shot": shot, "text": text,
+                      "clause_start": round(start, 3),
                       "clause_end": round(start + d, 3),
                       "visual_prompt": s.get("visual_prompt") or text,
-                      "pose": pose, "cues": cues, "camera_cue": camera_cue,
+                      "pose": pose, "poses": [{"t": round(start, 3),
+                                               "pose": pose, "action": None}],
+                      "cues": cues, "camera_cue": camera_cue,
                       "props": beat_props(s), "marks": list(s.get("marks") or []),
                       "annot": list(s.get("annot") or []),
-                      "cam": dict(s.get("cam") or {}), "words": words_out})
+                      "cam": dict(s.get("cam") or {}),
+                      "actor_states": dict(s.get("actor_states") or {}),
+                      "words": words_out})
         device = pick_device(s.get("device"), text, shot)
         cam2, annot = None, list(s.get("annot") or [])
         if v2:
@@ -259,11 +273,15 @@ def main(proj: Path) -> int:
                 if not isinstance(it, dict) or it.get("kind") not in ANNOT_KINDS:
                     die("scene s%d annot kind %s not in %s"
                         % (i + 1, (it or {}).get("kind"), ", ".join(ANNOT_KINDS)))
-        beat = {"t0": round(start, 3), "t1": round(start + d, 3), "pivot": pr["pivot"],
-                "ease": ease, "shake": camera["shake"],
+        beat = {"t0": round(start, 3), "t1": round(start + d, 3),
+                "ref_t0": None if ref0 is None else round(float(ref0), 3),
+                "ref_t1": None if ref1 is None else round(float(ref1), 3),
+                "pivot": pr["pivot"], "ease": ease, "shake": camera["shake"],
                 "text": text, "device": device,
                 "visual_prompt": s.get("visual_prompt") or text,
-                "pose": pose, "cues": cues, "camera_cue": camera_cue,
+                "pose": pose, "poses": [{"t": round(start, 3),
+                                        "pose": pose, "action": None}],
+                "cues": cues, "camera_cue": camera_cue,
                 "props": beat_props(s), "subject": subject, "camera": camera,
                 "overlay": overlay, **camera}
         if raw_motion:
@@ -273,9 +291,8 @@ def main(proj: Path) -> int:
             beat["annot"] = annot
         beats.append(beat)
         if renderer == "blender":
-            rb = s.get("ref_bounds") or []
-            rt0 = s.get("ref_t0", rb[0] if len(rb) > 1 else None)
-            rt1 = s.get("ref_t1", rb[1] if len(rb) > 1 else None)
+            rt0 = None if ref0 is None else round(float(ref0), 3)
+            rt1 = None if ref1 is None else round(float(ref1), 3)
             blender_scenes.append({
                 "id": cid,
                 "scene": str(s.get("id") or ""),
@@ -309,7 +326,7 @@ def main(proj: Path) -> int:
         look["caption"].setdefault("y", 0.795)
         look["caption"].setdefault(
             "emphasis", [str(x).upper() for x in (p.get("emphasis") or [])])
-    if renderer in ("raea", "blender"):
+    if str(p.get("renderer") or "").lower() in ("raea", "blender"):
         look["v2"] = True
     look["lookHash"] = hashlib.sha256(
         json.dumps(look, sort_keys=True).encode()).hexdigest()[:16]
@@ -366,10 +383,12 @@ def main(proj: Path) -> int:
         "watermark": p.get("watermark") or "",
         "scenes": [
             {"id": sc["id"], "t0": sc["start"], "t1": round(sc["start"] + sc["dur"], 3),
+             "ref_t0": sc.get("ref_t0"), "ref_t1": sc.get("ref_t1"),
              "shot": sc.get("shot"), "text": sc.get("text"),
              "visual_prompt": sc.get("visual_prompt"),
              "props": scene_props(sc), "marks": sc.get("marks") or [],
              "camera": sc.get("cam") or {},
+             "actor_states": sc.get("actor_states") or {},
              "words": [{"word": w["word"], "start": w["start"], "end": w["end"]}
                        for w in sc.get("words") or []]}
             for sc in story],

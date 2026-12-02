@@ -58,8 +58,8 @@ def main() -> int:
         die("args", "no --project")
     if not idea.strip():
         die("args", "no --idea")
-    if runtime not in ("test", "fast", "full"):
-        die("args", "runtime %s is not test, fast or full" % runtime)
+    if runtime not in ("test", "fast", "full", "reference"):
+        die("args", "runtime %s is not test, fast, full or reference" % runtime)
     proj = Path(a[a.index("--project") + 1]).resolve()
     pilot = proj / "pilot"
     plan = proj / "project.yaml"

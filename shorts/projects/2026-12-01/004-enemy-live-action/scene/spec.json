@@ -16,41 +16,43 @@
  "actors": [
   {
    "id": "flare",
-   "kind": "arrow",
+   "kind": "sphere",
    "colour": "#57D98A",
    "path": [
     [
      0,
-     0.3,
-     -0.4
+     1.9,
+     -0.85
     ],
     [
      0,
-     2.2,
-     -0.4
+     3.1,
+     -0.85
     ]
    ],
    "t0": 13.85,
-   "t1": 21.26
+   "t1": 21.26,
+   "scale": 1.5
   },
   {
    "id": "runner",
-   "kind": "human",
+   "kind": "person",
    "colour": "#4CD7F0",
    "path": [
     [
-     1.6,
+     -1.2,
      0,
-     0.2
+     -1.35
     ],
     [
-     -1.6,
+     0.9,
      0,
-     0.2
+     -1.35
     ]
    ],
    "t0": 17.1,
-   "t1": 25.4
+   "t1": 25.4,
+   "scale": 1.15
   }
  ],
  "scenes": [
@@ -60,28 +62,27 @@
    "t1": 3.842,
    "shot": "two",
    "text": "Static on the radio means a jammer sits on your channel",
-   "visual_prompt": "One boombox radio on dry ground with a green static screen, beside a bolt_action_rifle_7_62 propped upright.",
+   "visual_prompt": "One field radio radio on dry ground with a green static screen, beside a bolt_action_rifle_7_62 propped upright.",
    "props": [
     {
-     "id": "boombox",
-     "glb": "boombox/boombox.glb",
+     "id": "field_radio",
+     "glb": "",
      "size_m": [
-      0.724,
-      0.47,
-      0.186
+      0.5,
+      0.35,
+      0.25
      ],
      "tags": [
-      "appliances",
-      "boombox",
-      "electronics"
+      "radio",
+      "field"
      ],
-     "licence": "CC0-1.0",
+     "licence": "procedural",
      "at": [
       0,
       0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.92,
+     "yaw": 0.2
     },
     {
      "id": "bolt_action_rifle_7_62",
@@ -91,44 +92,14 @@
       0.203,
       0.062
      ],
-     "tags": [
-      "action",
-      "bolt",
-      "firearms",
-      "rifle",
-      "weapons"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      1.1,
-      0.2
+      1.35,
+      -0.75
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "potted_plant_01",
-     "glb": "potted_plant_01/potted_plant_01.glb",
-     "size_m": [
-      0.587,
-      1.336,
-      0.634
-     ],
-     "tags": [
-      "decorative",
-      "nature",
-      "plant",
-      "plants",
-      "potted",
-      "potted plants"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      3.0,
-      2.0
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.15,
+     "yaw": 0.1
     },
     {
      "id": "wooden_crate_01",
@@ -138,18 +109,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      0,
-      -0.75
+      -1.45,
+      -1.1
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.24,
+     "yaw": 0.0
     }
    ],
    "marks": [
@@ -157,33 +124,28 @@
      "kind": "ring",
      "at": [
       0,
-      0
+      -0.85
      ],
-     "r": 0.3,
+     "r": 0.32,
      "colour": "#FFC24B"
-    },
-    {
-     "kind": "bar",
-     "from": [
-      -0.6,
-      0.9
-     ],
-     "to": [
-      0.6,
-      0.9
-     ],
-     "colour": "#4CD7F0"
     }
    ],
    "camera": {
     "type": "three_quarter",
     "target": "scene",
-    "az": 1.3,
-    "az1": 0.9,
-    "rad": 6.0,
-    "rad1": 5.2,
-    "dy": 1.6,
-    "fov": 36
+    "az": 1.25,
+    "az1": 1.05,
+    "rad": 2.55,
+    "rad1": 2.4,
+    "dy": 0.45,
+    "dy1": 0.5,
+    "fov": 44,
+    "at": [
+     0,
+     0.46,
+     0
+    ],
+    "distance": 2.55
    },
    "words": [
     {
@@ -241,7 +203,8 @@
      "start": 2.864,
      "end": 3.392
     }
-   ]
+   ],
+   "rig": "field"
   },
   {
    "id": "c02",
@@ -249,28 +212,27 @@
    "t1": 7.513,
    "shot": "two",
    "text": "Every transmission helps the enemy find your squad",
-   "visual_prompt": "One boombox radio on dry ground with a green static screen, beside a bolt_action_rifle_7_62 propped upright.",
+   "visual_prompt": "One field radio radio on dry ground with a green static screen, beside a bolt_action_rifle_7_62 propped upright.",
    "props": [
     {
-     "id": "boombox",
-     "glb": "boombox/boombox.glb",
+     "id": "field_radio",
+     "glb": "",
      "size_m": [
-      0.724,
-      0.47,
-      0.186
+      0.5,
+      0.35,
+      0.25
      ],
      "tags": [
-      "appliances",
-      "boombox",
-      "electronics"
+      "radio",
+      "field"
      ],
-     "licence": "CC0-1.0",
+     "licence": "procedural",
      "at": [
       0,
       0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.92,
+     "yaw": 0.2
     },
     {
      "id": "bolt_action_rifle_7_62",
@@ -280,44 +242,14 @@
       0.203,
       0.062
      ],
-     "tags": [
-      "action",
-      "bolt",
-      "firearms",
-      "rifle",
-      "weapons"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      1.1,
-      0.2
+      1.35,
+      -0.75
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "potted_plant_01",
-     "glb": "potted_plant_01/potted_plant_01.glb",
-     "size_m": [
-      0.587,
-      1.336,
-      0.634
-     ],
-     "tags": [
-      "decorative",
-      "nature",
-      "plant",
-      "plants",
-      "potted",
-      "potted plants"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      3.0,
-      2.0
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.15,
+     "yaw": 0.1
     },
     {
      "id": "wooden_crate_01",
@@ -327,18 +259,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      0,
-      -0.75
+      -1.45,
+      -1.1
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.24,
+     "yaw": 0.0
     }
    ],
    "marks": [
@@ -346,33 +274,28 @@
      "kind": "ring",
      "at": [
       0,
-      0
+      -0.85
      ],
-     "r": 0.3,
+     "r": 0.32,
      "colour": "#FFC24B"
-    },
-    {
-     "kind": "bar",
-     "from": [
-      -0.6,
-      0.9
-     ],
-     "to": [
-      0.6,
-      0.9
-     ],
-     "colour": "#4CD7F0"
     }
    ],
    "camera": {
     "type": "three_quarter",
     "target": "scene",
-    "az": 1.3,
-    "az1": 0.9,
-    "rad": 6.0,
-    "rad1": 5.2,
-    "dy": 1.6,
-    "fov": 36
+    "az": 1.25,
+    "az1": 1.05,
+    "rad": 2.55,
+    "rad1": 2.4,
+    "dy": 0.45,
+    "dy1": 0.5,
+    "fov": 44,
+    "at": [
+     0,
+     0.46,
+     0
+    ],
+    "distance": 2.55
    },
    "words": [
     {
@@ -415,7 +338,8 @@
      "start": 6.689,
      "end": 7.063
     }
-   ]
+   ],
+   "rig": "field"
   },
   {
    "id": "c03",
@@ -423,7 +347,7 @@
    "t1": 10.182,
    "shot": "track",
    "text": "A squad never goes into a fight with",
-   "visual_prompt": "Four small ammo_box props set in a low line on brown dirt, with a wooden_crate_01 marking the lead position.",
+   "visual_prompt": "Four small ammo_box props set in a low row on brown dirt.",
    "props": [
     {
      "id": "ammo_box",
@@ -433,19 +357,14 @@
       0.181,
       0.258
      ],
-     "tags": [
-      "ammo",
-      "box",
-      "industrial",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      -1.2,
+      -0.42,
       0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.22,
+     "yaw": 0.0
     },
     {
      "id": "ammo_box",
@@ -455,19 +374,14 @@
       0.181,
       0.258
      ],
-     "tags": [
-      "ammo",
-      "box",
-      "industrial",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      -0.4,
+      -0.14,
       0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.22,
+     "yaw": 0.0
     },
     {
      "id": "ammo_box",
@@ -477,19 +391,14 @@
       0.181,
       0.258
      ],
-     "tags": [
-      "ammo",
-      "box",
-      "industrial",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      0.4,
+      0.14,
       0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.22,
+     "yaw": 0.0
     },
     {
      "id": "ammo_box",
@@ -499,119 +408,43 @@
       0.181,
       0.258
      ],
-     "tags": [
-      "ammo",
-      "box",
-      "industrial",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      1.2,
+      0.42,
       0
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "wooden_crate_01",
-     "glb": "wooden_crate_01/wooden_crate_01.glb",
-     "size_m": [
-      0.825,
-      0.35,
-      0.409
-     ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      -1.9,
-      -0.75
-     ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "potted_plant_01",
-     "glb": "potted_plant_01/potted_plant_01.glb",
-     "size_m": [
-      0.587,
-      1.336,
-      0.634
-     ],
-     "tags": [
-      "decorative",
-      "nature",
-      "plant",
-      "plants",
-      "potted",
-      "potted plants"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      3.0,
-      2.0
-     ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "wooden_crate_01",
-     "glb": "wooden_crate_01/wooden_crate_01.glb",
-     "size_m": [
-      0.825,
-      0.35,
-      0.409
-     ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      0,
-      -0.75
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.22,
+     "yaw": 0.0
     }
    ],
    "marks": [
     {
-     "kind": "bar",
-     "from": [
-      -0.7,
-      0.8
-     ],
-     "to": [
-      0.7,
-      0.8
-     ],
-     "colour": "#FFC24B"
-    },
-    {
      "kind": "disc",
      "at": [
       0,
-      0
+      -0.85
      ],
-     "r": 0.35,
+     "r": 0.3,
      "colour": "#4CD7F0"
     }
    ],
    "camera": {
     "type": "follow",
     "target": "scene",
-    "az": 2.35,
-    "az1": 2.7,
-    "rad": 6.2,
-    "rad1": 5.6,
-    "dy": 0.6,
-    "fov": 42
+    "az": 0.35,
+    "az1": 0.25,
+    "rad": 2.6,
+    "rad1": 2.4,
+    "dy": 0.45,
+    "dy1": 0.5,
+    "fov": 44,
+    "at": [
+     0,
+     0.58,
+     0
+    ],
+    "distance": 2.6
    },
    "words": [
     {
@@ -654,7 +487,8 @@
      "start": 9.426,
      "end": 9.732
     }
-   ]
+   ],
+   "rig": "field"
   },
   {
    "id": "c04",
@@ -662,7 +496,7 @@
    "t1": 13.853,
    "shot": "track",
    "text": "one way to talk. It goes in with four signals",
-   "visual_prompt": "Four small ammo_box props set in a low line on brown dirt, with a wooden_crate_01 marking the lead position.",
+   "visual_prompt": "Four small ammo_box props set in a low row on brown dirt.",
    "props": [
     {
      "id": "ammo_box",
@@ -672,19 +506,14 @@
       0.181,
       0.258
      ],
-     "tags": [
-      "ammo",
-      "box",
-      "industrial",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      -1.2,
+      -0.42,
       0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.22,
+     "yaw": 0.0
     },
     {
      "id": "ammo_box",
@@ -694,19 +523,14 @@
       0.181,
       0.258
      ],
-     "tags": [
-      "ammo",
-      "box",
-      "industrial",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      -0.4,
+      -0.14,
       0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.22,
+     "yaw": 0.0
     },
     {
      "id": "ammo_box",
@@ -716,19 +540,14 @@
       0.181,
       0.258
      ],
-     "tags": [
-      "ammo",
-      "box",
-      "industrial",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      0.4,
+      0.14,
       0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.22,
+     "yaw": 0.0
     },
     {
      "id": "ammo_box",
@@ -738,119 +557,43 @@
       0.181,
       0.258
      ],
-     "tags": [
-      "ammo",
-      "box",
-      "industrial",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      1.2,
+      0.42,
       0
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "wooden_crate_01",
-     "glb": "wooden_crate_01/wooden_crate_01.glb",
-     "size_m": [
-      0.825,
-      0.35,
-      0.409
-     ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      -1.9,
-      -0.75
-     ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "potted_plant_01",
-     "glb": "potted_plant_01/potted_plant_01.glb",
-     "size_m": [
-      0.587,
-      1.336,
-      0.634
-     ],
-     "tags": [
-      "decorative",
-      "nature",
-      "plant",
-      "plants",
-      "potted",
-      "potted plants"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      3.0,
-      2.0
-     ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "wooden_crate_01",
-     "glb": "wooden_crate_01/wooden_crate_01.glb",
-     "size_m": [
-      0.825,
-      0.35,
-      0.409
-     ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      0,
-      -0.75
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.22,
+     "yaw": 0.0
     }
    ],
    "marks": [
     {
-     "kind": "bar",
-     "from": [
-      -0.7,
-      0.8
-     ],
-     "to": [
-      0.7,
-      0.8
-     ],
-     "colour": "#FFC24B"
-    },
-    {
      "kind": "disc",
      "at": [
       0,
-      0
+      -0.85
      ],
-     "r": 0.35,
+     "r": 0.3,
      "colour": "#4CD7F0"
     }
    ],
    "camera": {
     "type": "follow",
     "target": "scene",
-    "az": 2.35,
-    "az1": 2.7,
-    "rad": 6.2,
-    "rad1": 5.6,
-    "dy": 0.6,
-    "fov": 42
+    "az": 0.35,
+    "az1": 0.25,
+    "rad": 2.6,
+    "rad1": 2.4,
+    "dy": 0.45,
+    "dy1": 0.5,
+    "fov": 44,
+    "at": [
+     0,
+     0.58,
+     0
+    ],
+    "distance": 2.6
    },
    "words": [
     {
@@ -903,7 +646,8 @@
      "start": 12.777,
      "end": 13.403
     }
-   ]
+   ],
+   "rig": "field"
   },
   {
    "id": "c05",
@@ -911,7 +655,7 @@
    "t1": 17.098,
    "shot": "wide",
    "text": "One green flare says the machine gun has stopped",
-   "visual_prompt": "One green flare mark rising above a low mud wall built from wooden_crate_01 props, with a bolt_action_rifle_7_62 on the dirt.",
+   "visual_prompt": "One small green glowing sphere above a low mud wall built from wooden_crate_01 props, with a bolt_action_rifle_7_62 on the dirt.",
    "props": [
     {
      "id": "wooden_crate_01",
@@ -921,18 +665,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      -1.0,
-      -0.5
+      -0.85,
+      -0.85
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.3,
+     "yaw": 0.0
     },
     {
      "id": "wooden_crate_01",
@@ -942,18 +682,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
       0,
-      -0.5
+      -0.85
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.3,
+     "yaw": 0.0
     },
     {
      "id": "wooden_crate_01",
@@ -963,18 +699,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      1.0,
-      -0.5
+      0.85,
+      -0.85
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.3,
+     "yaw": 0.0
     },
     {
      "id": "bolt_action_rifle_7_62",
@@ -984,65 +716,14 @@
       0.203,
       0.062
      ],
-     "tags": [
-      "action",
-      "bolt",
-      "firearms",
-      "rifle",
-      "weapons"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      0.6,
-      0.4
+      1.25,
+      0.2
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "potted_plant_01",
-     "glb": "potted_plant_01/potted_plant_01.glb",
-     "size_m": [
-      0.587,
-      1.336,
-      0.634
-     ],
-     "tags": [
-      "decorative",
-      "nature",
-      "plant",
-      "plants",
-      "potted",
-      "potted plants"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      3.0,
-      2.0
-     ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "wooden_crate_01",
-     "glb": "wooden_crate_01/wooden_crate_01.glb",
-     "size_m": [
-      0.825,
-      0.35,
-      0.409
-     ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      0,
-      -0.75
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.15,
+     "yaw": 0.1
     }
    ],
    "marks": [
@@ -1052,33 +733,26 @@
       0,
       0
      ],
-     "r": 0.45,
+     "r": 0.32,
      "colour": "#4CD7F0"
-    },
-    {
-     "kind": "arrow",
-     "from": [
-      0.4,
-      0.05,
-      0
-     ],
-     "to": [
-      0.4,
-      1.1,
-      0
-     ],
-     "colour": "#FFC24B"
     }
    ],
    "camera": {
-    "type": "tactical",
+    "type": "wide",
     "target": "scene",
-    "az": 1.35,
-    "az1": 1.0,
-    "rad": 7.6,
-    "rad1": 8.2,
-    "dy": 1.45,
-    "fov": 36
+    "az": 1.3,
+    "az1": 1.05,
+    "rad": 3.0,
+    "rad1": 2.85,
+    "dy": 0.55,
+    "dy1": 0.6,
+    "fov": 42,
+    "at": [
+     0,
+     0.9,
+     -0.5
+    ],
+    "distance": 3.0
    },
    "words": [
     {
@@ -1126,7 +800,8 @@
      "start": 16.159,
      "end": 16.648
     }
-   ]
+   ],
+   "rig": "field"
   },
   {
    "id": "c06",
@@ -1134,7 +809,7 @@
    "t1": 21.26,
    "shot": "wide",
    "text": "A runner carries the word on foot when the signal is longer",
-   "visual_prompt": "One green flare mark rising above a low mud wall built from wooden_crate_01 props, with a bolt_action_rifle_7_62 on the dirt.",
+   "visual_prompt": "One small green glowing sphere above a low mud wall built from wooden_crate_01 props, with a bolt_action_rifle_7_62 on the dirt.",
    "props": [
     {
      "id": "wooden_crate_01",
@@ -1144,18 +819,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      -1.0,
-      -0.5
+      -0.85,
+      -0.85
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.3,
+     "yaw": 0.0
     },
     {
      "id": "wooden_crate_01",
@@ -1165,18 +836,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
       0,
-      -0.5
+      -0.85
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.3,
+     "yaw": 0.0
     },
     {
      "id": "wooden_crate_01",
@@ -1186,18 +853,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      1.0,
-      -0.5
+      0.85,
+      -0.85
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.3,
+     "yaw": 0.0
     },
     {
      "id": "bolt_action_rifle_7_62",
@@ -1207,65 +870,14 @@
       0.203,
       0.062
      ],
-     "tags": [
-      "action",
-      "bolt",
-      "firearms",
-      "rifle",
-      "weapons"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      0.6,
-      0.4
+      1.25,
+      0.2
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "potted_plant_01",
-     "glb": "potted_plant_01/potted_plant_01.glb",
-     "size_m": [
-      0.587,
-      1.336,
-      0.634
-     ],
-     "tags": [
-      "decorative",
-      "nature",
-      "plant",
-      "plants",
-      "potted",
-      "potted plants"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      3.0,
-      2.0
-     ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "wooden_crate_01",
-     "glb": "wooden_crate_01/wooden_crate_01.glb",
-     "size_m": [
-      0.825,
-      0.35,
-      0.409
-     ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      0,
-      -0.75
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.15,
+     "yaw": 0.1
     }
    ],
    "marks": [
@@ -1275,33 +887,26 @@
       0,
       0
      ],
-     "r": 0.45,
+     "r": 0.32,
      "colour": "#4CD7F0"
-    },
-    {
-     "kind": "arrow",
-     "from": [
-      0.4,
-      0.05,
-      0
-     ],
-     "to": [
-      0.4,
-      1.1,
-      0
-     ],
-     "colour": "#FFC24B"
     }
    ],
    "camera": {
-    "type": "tactical",
+    "type": "wide",
     "target": "scene",
-    "az": 1.35,
-    "az1": 1.0,
-    "rad": 7.6,
-    "rad1": 8.2,
-    "dy": 1.45,
-    "fov": 36
+    "az": 1.3,
+    "az1": 1.05,
+    "rad": 3.0,
+    "rad1": 2.85,
+    "dy": 0.55,
+    "dy1": 0.6,
+    "fov": 42,
+    "at": [
+     0,
+     0.9,
+     -0.5
+    ],
+    "distance": 3.0
    },
    "words": [
     {
@@ -1364,7 +969,8 @@
      "start": 20.346,
      "end": 20.81
     }
-   ]
+   ],
+   "rig": "field"
   },
   {
    "id": "c07",
@@ -1372,8 +978,28 @@
    "t1": 25.401,
    "shot": "chase",
    "text": "If nothing gets through, every soldier already knows the goal",
-   "visual_prompt": "An open metal_toolbox radio case with a dark boombox screen, set against a long mud wall of stacked wooden_crate_01 props.",
+   "visual_prompt": "An open metal_toolbox radio case with a dark field radio screen, set against a long mud wall of stacked wooden_crate_01 props.",
    "props": [
+    {
+     "id": "field_radio",
+     "glb": "",
+     "size_m": [
+      0.5,
+      0.35,
+      0.25
+     ],
+     "tags": [
+      "radio",
+      "field"
+     ],
+     "licence": "procedural",
+     "at": [
+      0,
+      0
+     ],
+     "height": 0.85,
+     "yaw": 0.35
+    },
     {
      "id": "metal_toolbox",
      "glb": "metal_toolbox/metal_toolbox.glb",
@@ -1382,41 +1008,14 @@
       0.172,
       0.32
      ],
-     "tags": [
-      "containers",
-      "industrial",
-      "metal",
-      "toolbox",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      0,
-      0
+      1.1,
+      -0.55
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "boombox",
-     "glb": "boombox/boombox.glb",
-     "size_m": [
-      0.724,
-      0.47,
-      0.186
-     ],
-     "tags": [
-      "appliances",
-      "boombox",
-      "electronics"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      0.2,
-      0.5
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.18,
+     "yaw": 0.0
     },
     {
      "id": "wooden_crate_01",
@@ -1426,18 +1025,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      -1.5,
-      -0.8
+      -1.35,
+      -1.0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.25,
+     "yaw": 0.0
     },
     {
      "id": "wooden_crate_01",
@@ -1447,63 +1042,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      1.5,
-      -0.8
+      1.35,
+      -1.0
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "potted_plant_01",
-     "glb": "potted_plant_01/potted_plant_01.glb",
-     "size_m": [
-      0.587,
-      1.336,
-      0.634
-     ],
-     "tags": [
-      "decorative",
-      "nature",
-      "plant",
-      "plants",
-      "potted",
-      "potted plants"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      3.0,
-      2.0
-     ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "wooden_crate_01",
-     "glb": "wooden_crate_01/wooden_crate_01.glb",
-     "size_m": [
-      0.825,
-      0.35,
-      0.409
-     ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      0,
-      -0.75
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.25,
+     "yaw": 0.0
     }
    ],
    "marks": [
@@ -1511,33 +1057,28 @@
      "kind": "ring",
      "at": [
       0,
-      0
+      -0.95
      ],
-     "r": 0.35,
+     "r": 0.32,
      "colour": "#FFC24B"
-    },
-    {
-     "kind": "bar",
-     "from": [
-      -0.8,
-      1.0
-     ],
-     "to": [
-      0.8,
-      1.0
-     ],
-     "colour": "#4CD7F0"
     }
    ],
    "camera": {
-    "type": "cut_in",
+    "type": "three_quarter",
     "target": "scene",
-    "az": 1.55,
-    "az1": 1.3,
-    "rad": 5.8,
-    "rad1": 5.1,
-    "dy": 0.55,
-    "fov": 44
+    "az": 1.2,
+    "az1": 1.0,
+    "rad": 2.55,
+    "rad1": 2.4,
+    "dy": 0.45,
+    "dy1": 0.5,
+    "fov": 46,
+    "at": [
+     0,
+     0.43,
+     0
+    ],
+    "distance": 2.55
    },
    "words": [
     {
@@ -1590,7 +1131,8 @@
      "start": 24.667,
      "end": 24.951
     }
-   ]
+   ],
+   "rig": "field"
   },
   {
    "id": "c08",
@@ -1598,8 +1140,28 @@
    "t1": 29.627,
    "shot": "chase",
    "text": "The jammer killed the radios, yet the attack arrived anyway",
-   "visual_prompt": "An open metal_toolbox radio case with a dark boombox screen, set against a long mud wall of stacked wooden_crate_01 props.",
+   "visual_prompt": "An open metal_toolbox radio case with a dark field radio screen, set against a long mud wall of stacked wooden_crate_01 props.",
    "props": [
+    {
+     "id": "field_radio",
+     "glb": "",
+     "size_m": [
+      0.5,
+      0.35,
+      0.25
+     ],
+     "tags": [
+      "radio",
+      "field"
+     ],
+     "licence": "procedural",
+     "at": [
+      0,
+      0
+     ],
+     "height": 0.85,
+     "yaw": 0.35
+    },
     {
      "id": "metal_toolbox",
      "glb": "metal_toolbox/metal_toolbox.glb",
@@ -1608,41 +1170,14 @@
       0.172,
       0.32
      ],
-     "tags": [
-      "containers",
-      "industrial",
-      "metal",
-      "toolbox",
-      "tools"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      0,
-      0
+      1.1,
+      -0.55
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "boombox",
-     "glb": "boombox/boombox.glb",
-     "size_m": [
-      0.724,
-      0.47,
-      0.186
-     ],
-     "tags": [
-      "appliances",
-      "boombox",
-      "electronics"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      0.2,
-      0.5
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.18,
+     "yaw": 0.0
     },
     {
      "id": "wooden_crate_01",
@@ -1652,18 +1187,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      -1.5,
-      -0.8
+      -1.35,
+      -1.0
      ],
-     "height": null,
-     "yaw": null
+     "height": 0.25,
+     "yaw": 0.0
     },
     {
      "id": "wooden_crate_01",
@@ -1673,63 +1204,14 @@
       0.35,
       0.409
      ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
+     "tags": [],
      "licence": "CC0-1.0",
      "at": [
-      1.5,
-      -0.8
+      1.35,
+      -1.0
      ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "potted_plant_01",
-     "glb": "potted_plant_01/potted_plant_01.glb",
-     "size_m": [
-      0.587,
-      1.336,
-      0.634
-     ],
-     "tags": [
-      "decorative",
-      "nature",
-      "plant",
-      "plants",
-      "potted",
-      "potted plants"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      3.0,
-      2.0
-     ],
-     "height": null,
-     "yaw": null
-    },
-    {
-     "id": "wooden_crate_01",
-     "glb": "wooden_crate_01/wooden_crate_01.glb",
-     "size_m": [
-      0.825,
-      0.35,
-      0.409
-     ],
-     "tags": [
-      "containers",
-      "crate",
-      "wooden"
-     ],
-     "licence": "CC0-1.0",
-     "at": [
-      0,
-      -0.75
-     ],
-     "height": null,
-     "yaw": null
+     "height": 0.25,
+     "yaw": 0.0
     }
    ],
    "marks": [
@@ -1737,33 +1219,28 @@
      "kind": "ring",
      "at": [
       0,
-      0
+      -0.95
      ],
-     "r": 0.35,
+     "r": 0.32,
      "colour": "#FFC24B"
-    },
-    {
-     "kind": "bar",
-     "from": [
-      -0.8,
-      1.0
-     ],
-     "to": [
-      0.8,
-      1.0
-     ],
-     "colour": "#4CD7F0"
     }
    ],
    "camera": {
-    "type": "cut_in",
+    "type": "three_quarter",
     "target": "scene",
-    "az": 1.55,
-    "az1": 1.3,
-    "rad": 5.8,
-    "rad1": 5.1,
-    "dy": 0.55,
-    "fov": 44
+    "az": 1.2,
+    "az1": 1.0,
+    "rad": 2.55,
+    "rad1": 2.4,
+    "dy": 0.45,
+    "dy1": 0.5,
+    "fov": 46,
+    "at": [
+     0,
+     0.43,
+     0
+    ],
+    "distance": 2.55
    },
    "words": [
     {
@@ -1816,7 +1293,8 @@
      "start": 28.724,
      "end": 29.177
     }
-   ]
+   ],
+   "rig": "field"
   }
  ]
 }

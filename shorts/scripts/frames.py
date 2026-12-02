@@ -54,6 +54,8 @@ def project_renderer(proj: Path) -> str:
     if not pj.exists():
         return "raea"
     for line in pj.read_text(errors="replace").splitlines():
+        if line[:1].isspace():
+            continue
         key, sep, val = line.partition(":")
         if sep and key.strip() == "renderer":
             name = val.split("#", 1)[0].strip().strip("'\"").lower()

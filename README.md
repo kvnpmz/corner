@@ -4,9 +4,21 @@ One 9:16 short from one sentence. A router, a watchdog, and two workers.
 
 ## `/shs <one sentence>`
 
-`shorts.yaml` is a router. It does no pipeline work itself. It starts a frozen
-pilot with 3 launches, watches them, merges the two rows, runs the strict gate,
-and publishes one mp4.
+`shorts.yaml` is a router. It does no pipeline work itself. It runs a picture-first
+gate, starts a frozen pilot with 3 launches, watches them, merges the two rows,
+runs the strict gate, and publishes one mp4.
+
+Picture mode:
+
+- `pictures=true` (default) — run the still gate; repair up to 3 passes; continue
+  to the team only after the gate passes.
+- `pictures=hold` — run the same gate and stop after the stills.
+- `pictures=false` — skip the gate and build directly.
+
+With `video=`, Step 0b calls `shorts/scripts/reference_project.py`. It writes one
+scene per reference shot, exact `ref_t0/ref_t1` bounds, the matched rig and actor
+kinds, and the source duration. Reference runs use `runtime: reference`; the words
+pipeline skips `retime.py` so those bounds survive into the final film.
 
 Roles:
 

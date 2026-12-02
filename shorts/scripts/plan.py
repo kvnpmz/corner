@@ -42,18 +42,19 @@ def main(argv) -> int:
     args = dict(zip(argv[::2], argv[1::2]))
     idea = one_line(args.get("--idea") or "")
     runtime = str(args.get("--runtime") or "fast")
-    if runtime not in ("test", "fast", "full"):
-        die("unknown runtime %s; try test, fast or full" % runtime)
+    if runtime not in ("test", "fast", "full", "reference"):
+        die("unknown runtime %s; try test, fast, full or reference" % runtime)
     if not idea:
         die("no --idea")
     if "--out" not in args:
         die("no --out")
     out = Path(args["--out"]).resolve()
     core = one_line(idea.rstrip("."), 10).replace('"', "").replace("'", "")
-    n = 6 if runtime == "full" else (3 if runtime == "test" else 4)
+    n = 14 if runtime == "reference" else (
+        6 if runtime == "full" else (3 if runtime == "test" else 4))
     texts = ["This short film opens on one simple idea: %s." % core]
-    texts += list(LINES)[:n - 1]
-    shots = list(SHOTS)[:n]
+    texts += [LINES[i % len(LINES)] for i in range(1, n)]
+    shots = [SHOTS[i % len(SHOTS)] for i in range(n)]
     name = out.parent.name
     pid = name if re.match(r"^[0-9]{3}-", name) else slug(idea)
     rows = [

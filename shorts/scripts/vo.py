@@ -69,29 +69,48 @@ def main(proj: Path) -> int:
             die("ffprobe duration for %s failed; raw kept at %s; detail: %s"
                 % (name, raw, detail.strip()))
         raw.unlink()
-        d = round(d, 3)
-        end = round(start + d, 3)
+        audio_d = round(d, 3)
+        audio_start = start
         file = "vo/" + name
         tokens = text.split()
-        span = min(float(speech), max(d - 0.2, 0.1)) if tokens else 0.0
+        span = min(float(speech), max(audio_d - 0.2, 0.1)) if tokens else 0.0
         weights = [max(1, len(t)) for t in tokens] or [1]
         total_w = float(sum(weights))
         wtimes, acc = [], 0
         for tok, wt in zip(tokens, weights):
-            w0 = round(start + span * acc / total_w, 3)
+            w0 = round(audio_start + span * acc / total_w, 3)
             acc += wt
-            w1 = round(start + span * acc / total_w, 3)
+            w1 = round(audio_start + span * acc / total_w, 3)
             wtimes.append({"word": tok, "start": w0, "end": w1})
-        meta[c["id"]] = {"file": file, "dur": d, "words": wtimes}
+        use_ref = (str(story.get("runtime") or "") == "reference"
+                   and c.get("ref_t0") is not None
+                   and c.get("ref_t1") is not None)
+        if use_ref:
+            r0, r1 = float(c["ref_t0"]), float(c["ref_t1"])
+            a0, a1 = audio_start, audio_start + span
+            width = max(a1 - a0, 0.001)
+
+            def remap(value):
+                return round(r0 + (float(value) - a0) * (r1 - r0) / width, 3)
+
+            wtimes = [{"word": w["word"], "start": remap(w["start"]),
+                       "end": remap(w["end"])} for w in wtimes]
+            start, d = round(r0, 3), round(r1 - r0, 3)
+        else:
+            d = audio_d
+        end = round(start + d, 3)
+        meta[c["id"]] = {"file": file, "dur": audio_d, "words": wtimes}
         timed.append({"id": c["id"], "scene": c.get("scene", ""),
                       "text": text, "file": file, "start": start,
-                      "dur": d, "end": end, "words": wtimes})
+                      "dur": d, "end": end, "words": wtimes,
+                      "ref_t0": c.get("ref_t0"), "ref_t1": c.get("ref_t1")})
         start = end
+    total = float(timed[-1]["end"]) if timed else start
     flat = [{"word": w["word"], "start": w["start"], "end": w["end"],
              "clause": c["id"]} for c in timed for w in c["words"]]
     words = {"voice": story["voice"], "speed": story["speed"],
              "lang": story["lang"], "clauses": timed, "words": flat,
-             "total": start}
+             "total": round(total, 3)}
     (out / "words.json").write_text(json.dumps(words, indent=1))
     (out / "vo.json").write_text(json.dumps(meta, indent=1))
     print("STEP ok vo %d clauses %d words %.1f s"

@@ -48,6 +48,9 @@ def main(proj: Path) -> int:
     min_w, max_w = int(W.get("min_words", 8)), int(W.get("max_words", 24))
     if str(story.get("runtime") or "") == "test":
         min_w = 3      # 3 short beats, 6-9 s total
+    if str(story.get("runtime") or "") == "reference":
+        min_w = 1
+        max_w = 24
     nouns = W.get("actor_nouns") or {}
     motion = [w.lower() for w in (W.get("motion_words") or [])]
     no_shake = [w.lower() for w in (W.get("forbid_without_shake") or [])]

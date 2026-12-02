@@ -127,6 +127,23 @@ extensions:
     - mcp
     timeout: 300
     bundled: false
+  vectorcraft:
+    enabled: true
+    type: stdio
+    name: vectorcraft
+    description: VectorCraft MCP - vector wireframes and SVG exports
+    display_name: VectorCraft
+    cmd: /workspace/apps/vectorcraft/usr/bin/vectorcraft-cli
+    args:
+    - --safe-mode
+    - mcp
+    - --headless
+    - --automation-read-root
+    - /workspace
+    - --automation-write-root
+    - /workspace/shorts/ref/fs-ytP2dzZs/boards
+    timeout: 300
+    bundled: false
 active_provider: opencode_go
 providers:
   custom_deepseek:
@@ -148,5 +165,3 @@ slash_commands:
   recipe_path: /root/.config/goose/recipes/agent-pair.yaml
 - command: shs
   recipe_path: /workspace/tools/goose/recipes/shorts.yaml
-- command: shs-video
-  recipe_path: /workspace/tools/goose/recipes/shs-video.yaml
