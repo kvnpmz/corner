@@ -1,0 +1,44 @@
+{
+  "still": "shorts/kit3d/out/t58/still_2p15_iter2.png",
+  "t": 2.15,
+  "tol": 0.012,
+  "classes": {
+    "tan": {
+      "render": 0.43933,
+      "ref": 0.46641,
+      "diff": -0.02708,
+      "ok": false
+    },
+    "white": {
+      "render": 0.17456,
+      "ref": 0.14973,
+      "diff": 0.02483,
+      "ok": false
+    },
+    "grey": {
+      "render": 0.12592,
+      "ref": 0.11192,
+      "diff": 0.014,
+      "ok": false
+    },
+    "blue": {
+      "render": 0.14652,
+      "ref": 0.1605,
+      "diff": -0.01398,
+      "ok": false
+    },
+    "dark": {
+      "render": 0.10395,
+      "ref": 0.11144,
+      "diff": -0.00749,
+      "ok": true
+    },
+    "cobalt": {
+      "render": 0.00972,
+      "ref": 0.0,
+      "diff": 0.00972,
+      "ok": true
+    }
+  },
+  "ok": false
+}
