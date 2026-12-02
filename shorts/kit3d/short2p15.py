@@ -19,6 +19,7 @@ world +X and must vanish at the shallow point (u = +1095 px), not the steep one.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -52,6 +53,38 @@ GREY = "#7A766C"
 DARK = "#3A3733"
 BLUE = "#4D74BE"
 CYAN = "#7FD8FF"
+
+# t64: shot 1 is described as "camera slowly pulls back/orbits", so the
+# start/mid/end samples need a real camera move.  The solved camera is the mid
+# sample; the move is an orbit about a vertical axis through the set anchor plus
+# a slow dolly and lift, expressed as rates per second.  All rates default to 0,
+# which reproduces the solved still exactly.
+T_MID = 2.15
+ORBIT_DEG_S = float(os.environ.get("T64_ORBIT_DEG_S", "1.0"))
+DOLLY_S = float(os.environ.get("T64_DOLLY_S", "-0.02"))
+LIFT_M_S = float(os.environ.get("T64_LIFT_M_S", "0.02"))
+
+
+def move_camera(t: float, basis: Matrix, loc: Vector, anchor: Vector):
+    """Camera at time ``t`` (s) for the shot's slow pull-back/orbit.
+
+    Rotation about the vertical axis through ``anchor`` keeps the shot's
+    vanishing-point solve (yaw/pitch/roll) at t = T_MID and lets the set show
+    parallax at the track's other two samples.  Translation only: no reference
+    geometry, no per-pixel reference information.
+    """
+    dt = float(t) - T_MID
+    if abs(dt) < 1e-9 or not (ORBIT_DEG_S or DOLLY_S or LIFT_M_S):
+        return basis.copy(), loc.copy()
+    th = math.radians(ORBIT_DEG_S * dt)
+    k = math.exp(DOLLY_S * dt)
+    ax = Vector((anchor.x, anchor.y, 0.0))
+    h = Vector((loc.x - ax.x, loc.y - ax.y, 0.0)) * k
+    c, s = math.cos(th), math.sin(th)
+    hr = Vector((c * h.x - s * h.y, s * h.x + c * h.y, 0.0))
+    new_loc = ax + hr + Vector((0.0, 0.0, loc.z + LIFT_M_S * dt))
+    new_basis = (Matrix.Rotation(th, 3, "Z") @ basis)
+    return new_basis, new_loc
 
 
 def camera_model(cam: dict):
@@ -113,6 +146,13 @@ def _ramp_emission(name: str, emission_rgb, x0: float, x1: float,
 def main() -> int:
     still = common.arg("--still") or os.path.join(HERE, "out", "t36", "still_2p15.png")
     glb = common.arg("--soldier") or os.path.join(HERE, "out", "soldier.glb")
+    t_single = float(common.arg("--time", str(T_MID)))
+    samples_arg = common.arg("--samples")      # "start=0.05,mid=2.15,end=4.25"
+    outdir = common.arg("--outdir")
+    with open(glb, "rb") as fh:
+        glb_bytes = fh.read()
+    glb_sha = hashlib.sha256(glb_bytes).hexdigest()
+    print("GLB %s %d B sha256 %s" % (glb, len(glb_bytes), glb_sha))
 
     with open(CAM_JSON, encoding="utf-8") as fh:
         cam = json.load(fh)
@@ -226,6 +266,8 @@ def main() -> int:
     B("dark_rifle_stock", (0.1, 0.28, 0.12), (2.4, 2.95, 1.32), mats["dark"], bevel=0.01)
 
     # --- camera -----------------------------------------------------------
+    # The solved camera is the mid sample (t = 2.15 s).  The actor is placed
+    # once against it; the start/end samples move the camera, not the actor.
     cam_obj = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     bpy.context.scene.collection.objects.link(cam_obj)
     cam_obj.matrix_world = Matrix.Translation(loc) @ basis.to_4x4()
@@ -302,11 +344,42 @@ def main() -> int:
         print("ESTIMATE " + json.dumps(estimate(f, right, up, fwd, loc), indent=1))
         return 0
 
-    common.render(still, WIDTH, HEIGHT, samples=64)
-    with open(os.path.splitext(still)[0] + ".json", "w", encoding="utf-8") as fh:
-        json.dump(report, fh, indent=1)
-        fh.write("\n")
-    print("STEP ok short2p15 still", still)
+    samples: list[tuple[str, float]] = []
+    if samples_arg:
+        for item in samples_arg.split(","):
+            tag, _, t = item.partition("=")
+            samples.append((tag.strip(), float(t)))
+    else:
+        samples.append(("", t_single))
+
+    for tag, t in samples:
+        c_basis, c_loc = move_camera(t, basis, loc, Vector(g))
+        cam_obj.matrix_world = Matrix.Translation(c_loc) @ c_basis.to_4x4()
+        bpy.context.view_layer.update()
+        rep = dict(report)
+        rep["t"] = round(t, 3)
+        rep["tag"] = tag or None
+        rep["camera"] = dict(report["camera"])
+        rep["camera"]["location"] = [round(v, 3) for v in c_loc]
+        rep["camera"]["move"] = {
+            "orbit_deg_s": ORBIT_DEG_S, "dolly_frac_s": DOLLY_S,
+            "lift_m_s": LIFT_M_S,
+            "orbit_deg": round(ORBIT_DEG_S * (t - T_MID), 3),
+            "dolly": round(DOLLY_S * (t - T_MID), 4),
+            "lift_m": round(LIFT_M_S * (t - T_MID), 3)}
+        rep["soldier"] = dict(report["soldier"])
+        rep["soldier"]["glb_sha256"] = glb_sha
+        if tag and outdir:
+            path = os.path.join(outdir, tag + ".png")
+        elif tag:
+            path = os.path.splitext(still)[0] + "_" + tag + ".png"
+        else:
+            path = still
+        common.render(path, WIDTH, HEIGHT, samples=64)
+        with open(os.path.splitext(path)[0] + ".json", "w", encoding="utf-8") as fh:
+            json.dump(rep, fh, indent=1)
+            fh.write("\n")
+        print("STEP ok short2p15 still", path, "t=%.3f" % t, "glb=" + glb_sha)
     return 0
 
 
