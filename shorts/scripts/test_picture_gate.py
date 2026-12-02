@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Unit tests for picture_gate.  Run: python -m unittest test_picture_gate"""
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -302,6 +303,155 @@ class OverlayMasking(unittest.TestCase):
         ov = pg.overlay_mask(ref_path=str(refdir / "video.mp4"))
         self.assertTrue(ov.active())
         self.assertEqual(len(ov.events), 1)
+
+
+class AcceptanceMode(unittest.TestCase):
+    """Option C: two_time gates, ssim/edge stay as non-gating diagnostics."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = self.tmp.name
+
+    def _run(self, gen_by_tag, ref_by_tag, acceptance=pg.ACCEPTANCE_STRICT):
+        samples, refs = [], {}
+        for i, tag in enumerate(("start", "mid", "end")):
+            samples.append({
+                "shot": "c01", "tag": tag, "ref_t": float(i),
+                "still": str(write_tmp(self.dir, tag + ".png", gen_by_tag(tag))),
+            })
+            refs[float(i)] = ref_by_tag(tag)
+        with mock.patch.object(pg, "ref_frame",
+                               side_effect=lambda p, t: refs[float(t)]):
+            return pg.evaluate(samples, "ref.mp4", acceptance=acceptance)
+
+    @staticmethod
+    def _ref(tag):
+        return {"start": scene(grow=0.0), "mid": scene(grow=0.25),
+                "end": scene(grow=0.5)}[tag]
+
+    @staticmethod
+    def _shifted(im, dy=25):
+        return np.roll(im, dy, axis=0)
+
+    def test_strict_rejects_offset_track(self):
+        rep = self._run(lambda t: self._shifted(self._ref(t)), self._ref)
+        self.assertFalse(rep["ok"])
+        self.assertEqual(rep["acceptance"], pg.ACCEPTANCE_STRICT)
+        self.assertTrue(any((" ssim " in b) or (" edge " in b)
+                            for b in rep["bad"]), rep["bad"])
+        self.assertEqual(rep["diagnostics"], [])
+
+    def test_two_time_accepts_same_track_non_gating_metrics(self):
+        rep = self._run(lambda t: self._shifted(self._ref(t)), self._ref,
+                        acceptance=pg.ACCEPTANCE_TWO_TIME)
+        self.assertTrue(rep["ok"], rep["gating"])
+        self.assertEqual(rep["gating"], [])
+        self.assertTrue(rep["diagnostics"])
+        self.assertTrue(all((" ssim " in b) or (" edge " in b)
+                            for b in rep["diagnostics"]), rep["diagnostics"])
+        self.assertTrue(any("two_time" not in b for b in rep["bad"]))
+        self.assertEqual(rep["acceptance"], pg.ACCEPTANCE_TWO_TIME)
+
+    def test_two_time_still_fails_a_static_track(self):
+        static = scene()
+        rep = self._run(lambda t: static, self._ref,
+                        acceptance=pg.ACCEPTANCE_TWO_TIME)
+        self.assertFalse(rep["ok"])
+        self.assertTrue(any("c01/two_time" in b for b in rep["gating"]),
+                        rep["gating"])
+
+    def test_two_time_still_fails_a_stale_still(self):
+        still = write_tmp(self.dir, "end.png", scene())
+        sample = {"shot": "c01", "tag": "end", "ref_t": 4.085,
+                  "window": [0.215, 4.085], "rendered_t": 4.25,
+                  "still": str(still)}
+        with mock.patch.object(pg, "ref_frame", return_value=scene()):
+            rep = pg.evaluate([sample], "ref.mp4",
+                              acceptance=pg.ACCEPTANCE_TWO_TIME)
+        self.assertFalse(rep["ok"])
+        self.assertTrue(any("stale" in b for b in rep["gating"]), rep["gating"])
+
+    def test_two_time_still_fails_a_missing_sample(self):
+        samples = [{"shot": "c01", "tag": "mid", "ref_t": 1.0,
+                    "still": str(write_tmp(self.dir, "mid.png", scene()))}]
+        with mock.patch.object(pg, "ref_frame", return_value=scene()):
+            rep = pg.evaluate(samples, "ref.mp4",
+                              acceptance=pg.ACCEPTANCE_TWO_TIME)
+        self.assertFalse(rep["ok"])
+        self.assertTrue(any("incomplete" in b for b in rep["gating"]),
+                        rep["gating"])
+
+    def test_unknown_acceptance_is_rejected(self):
+        with self.assertRaises(ValueError):
+            pg.evaluate([], "ref.mp4", acceptance="lenient")
+
+    def test_manifest_still_carries_its_sidecar_time(self):
+        still = write_tmp(self.dir, "end.png", scene())
+        Path(still).with_suffix(".json").write_text(
+            json.dumps({"t": 4.085}), encoding="utf-8")
+        manifest = Path(self.dir) / "samples.json"
+        manifest.write_text(json.dumps([{
+            "shot": "c01", "tag": "end", "ref_t": 4.25,
+            "still": str(still)}]), encoding="utf-8")
+        proj = Path(self.dir) / "proj"
+        proj.mkdir()
+        samples, missing = pg.discover_samples(proj, str(manifest))
+        self.assertEqual(missing, [])
+        self.assertEqual(samples[0]["rendered_t"], 4.085)
+        with mock.patch.object(pg, "ref_frame", return_value=scene()):
+            rep = pg.evaluate(samples, "ref.mp4",
+                              acceptance=pg.ACCEPTANCE_TWO_TIME)
+        self.assertFalse(rep["ok"])
+        self.assertTrue(any("stale" in b for b in rep["gating"]), rep["gating"])
+
+
+class GateStillsAcceptance(unittest.TestCase):
+    """gate_stills --two-time-only wires the mode through and returns its rc."""
+
+    def setUp(self):
+        import gate_stills
+        self.gs = gate_stills
+
+    def _report(self, ok):
+        return {"ok": ok, "acceptance": "two_time", "samples": [],
+                "two_time": [], "bad": [], "diagnostics": [],
+                "gating": [], "thresholds": {"ssim": 0.812, "edge": 0.429,
+                                             "two_time": 5.0 / 6.0}}
+
+    def test_two_time_mode_passes_and_is_forwarded(self):
+        with mock.patch.object(pg, "gate_project",
+                               return_value=self._report(True)) as gp, \
+                mock.patch.object(pg, "print_result"), \
+                mock.patch.object(self.gs, "acceptance_mode",
+                                  return_value="two_time"):
+            rc = self.gs.strict_picture_gate(Path("."))
+        self.assertEqual(rc, 0)
+        self.assertEqual(gp.call_args.kwargs.get("acceptance"), "two_time")
+
+    def test_two_time_mode_fails_and_is_forwarded(self):
+        report = self._report(False)
+        report["gating"] = ["c01/two_time 0.500 < 0.833"]
+        with mock.patch.object(pg, "gate_project",
+                               return_value=report) as gp, \
+                mock.patch.object(pg, "print_result"), \
+                mock.patch.object(self.gs, "acceptance_mode",
+                                  return_value="two_time"):
+            rc = self.gs.strict_picture_gate(Path("."))
+        self.assertEqual(rc, 1)
+        self.assertEqual(gp.call_args.kwargs.get("acceptance"), "two_time")
+
+    def test_default_mode_stays_strict(self):
+        with mock.patch.object(pg, "gate_project",
+                               return_value=self._report(True)), \
+                mock.patch.object(pg, "print_result"), \
+                mock.patch("sys.argv", ["gate_stills.py"]), \
+                mock.patch.dict("os.environ", {}, clear=False):
+            os.environ.pop("PICTURE_ACCEPTANCE", None)
+            os.environ.pop("PICTURE_STRICT", None)
+            rc = self.gs.strict_picture_gate(Path("."))
+            self.assertEqual(self.gs.acceptance_mode(), "strict")
+        self.assertEqual(rc, 0)
 
 
 if __name__ == "__main__":

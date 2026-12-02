@@ -48,27 +48,51 @@ def link_media(proj: Path, spec_p: Path) -> None:
                     shutil.copy2(f, target)
 
 
-def picture_gate_strict(proj: Path) -> int:
+def gate_acceptance() -> str:
+    """--gate-two-time / PICTURE_ACCEPTANCE -> acceptance mode (default strict).
+
+    Explicit flags win over the environment; ``--acceptance`` is the most
+    specific, then ``--gate-two-time`` / ``--gate-strict``.
+    """
+    import picture_gate as pg
+
+    mode = os.environ.get("PICTURE_ACCEPTANCE", "")
+    if "--acceptance" in sys.argv:
+        i = sys.argv.index("--acceptance")
+        if i + 1 < len(sys.argv):
+            mode = sys.argv[i + 1]
+    elif "--gate-two-time" in sys.argv:
+        mode = pg.ACCEPTANCE_TWO_TIME
+    elif "--gate-strict" in sys.argv:
+        mode = pg.ACCEPTANCE_STRICT
+    return mode or pg.ACCEPTANCE_STRICT
+
+
+def picture_gate_strict(proj: Path, acceptance: str | None = None) -> int:
     """--gate-strict: block a render when any reference metric misses.
+
+    With ``acceptance="two_time"`` (``--gate-two-time``) the per-shot two-time
+    track is the bar; SSIM/edge are printed as non-gating diagnostics.
 
     Runs before any renderer starts.  On failure every f_*.png is removed so
     a failed run leaves 0 frames, and the missing sample/metric is printed.
     """
     import picture_gate as pg
 
+    acceptance = acceptance or gate_acceptance()
     manifest = str(proj / "preview" / "gate" / "samples.json")
     if not Path(manifest).exists():
         manifest = None
-    report = pg.gate_project(proj, manifest)
+    report = pg.gate_project(proj, manifest, acceptance=acceptance)
     pg.print_result(report)
     if report["ok"]:
-        print("STEP ok picture gate strict")
+        print("STEP ok picture gate %s" % acceptance)
         return 0
     removed = 0
     for f in (proj / "frames").glob("f_*.png"):
         f.unlink()
         removed += 1
-    print("STEP fail picture gate strict; removed %d f_*.png" % removed)
+    print("STEP fail picture gate %s; removed %d f_*.png" % (acceptance, removed))
     return 1
 
 
@@ -175,7 +199,8 @@ def server_up():
 
 
 def main(proj: Path) -> int:
-    if "--gate-strict" in sys.argv or os.environ.get("PICTURE_GATE_STRICT") == "1":
+    if ("--gate-strict" in sys.argv or "--gate-two-time" in sys.argv
+            or os.environ.get("PICTURE_GATE_STRICT") == "1"):
         rc = picture_gate_strict(proj)
         if rc != 0:
             return rc
