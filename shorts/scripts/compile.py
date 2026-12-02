@@ -35,7 +35,7 @@ DEVICE_WORDS = (
 
 
 V2_KINDS = ("sphere", "human", "bat", "arrow", "cone", "block", "glb",
-            "tank", "car")
+            "tank", "car", "soldier")
 CAM_TYPES = ("tactical", "three_quarter", "over_shoulder", "cut_in", "arc",
              "follow")
 SHOT_TO_CAM = {"reveal": "three_quarter", "detail": "cut_in", "arc": "arc",
@@ -171,8 +171,15 @@ def main(proj: Path) -> int:
     profile = str(p.get("runtime") or "full")
     if profile not in DURATIONS:
         die("unknown runtime " + profile + "; try: " + ", ".join(DURATIONS))
-    bounds = DURATIONS[profile]
+    bounds = dict(DURATIONS[profile])
+    if profile == "reference" and p.get("duration"):
+        ref_dur = float(p["duration"])
+        bounds["min"] = round(ref_dur - 0.6, 3)
+        bounds["max"] = round(ref_dur + 0.6, 3)
+        bounds["words"] = int(bounds.get("words") or 150)
     target = (float(bounds["min"]) + float(bounds["max"])) / 2.0
+    if profile == "reference" and p.get("duration"):
+        target = float(p["duration"])
     max_dur = float(bounds["max"])
 
     for i, s in enumerate(scenes):
@@ -188,15 +195,21 @@ def main(proj: Path) -> int:
         shot = c.get("shot") or s.get("shot") or "wide"
         pr = presets[shot]
         words = str(c.get("text", "")).split()
-        d = max(2.0, min(3.0, len(words) / 2.65 + 0.18))
-        if i == n - 1:
-            d = max(2.0, target - t)
-        d = min(d, max(0.5, max_dur - t))
+        ref0, ref1 = c.get("ref_t0"), c.get("ref_t1")
+        if ref0 is not None and ref1 is not None:
+            start = float(ref0)
+            d = max(0.05, float(ref1) - start)
+        else:
+            start = t
+            d = max(2.0, min(3.0, len(words) / 2.65 + 0.18))
+            if i == n - 1:
+                d = max(2.0, target - t)
+            d = min(d, max(0.5, max_dur - t))
         text = " ".join(words)
         cid = c.get("id") or "c%02d" % (i + 1)
         words_out = [{"word": w,
-                      "start": round(t + d * j / max(len(words), 1), 3),
-                      "end": round(t + d * (j + 1) / max(len(words), 1), 3)}
+                      "start": round(start + d * j / max(len(words), 1), 3),
+                      "end": round(start + d * (j + 1) / max(len(words), 1), 3)}
                      for j, w in enumerate(words)]
         camera = {k: float(s.get(k, pr[k])) for k in
                   ("az0", "az1", "rad0", "rad1", "dy0", "dy1", "fov0", "fov1")}
@@ -224,14 +237,21 @@ def main(proj: Path) -> int:
             for k in CAM_CUE:
                 if k in cc_raw:
                     camera_cue[k] = float(cc_raw[k])
-        story.append({"id": cid, "start": round(t, 3), "dur": round(d, 3),
-                      "shot": shot, "text": text, "clause_start": round(t, 3),
-                      "clause_end": round(t + d, 3),
+        story.append({"id": cid, "start": round(start, 3), "dur": round(d, 3),
+                      "ref_t0": None if ref0 is None else round(float(ref0), 3),
+                      "ref_t1": None if ref1 is None else round(float(ref1), 3),
+                      "shot": shot, "text": text,
+                      "clause_start": round(start, 3),
+                      "clause_end": round(start + d, 3),
                       "visual_prompt": s.get("visual_prompt") or text,
-                      "pose": pose, "cues": cues, "camera_cue": camera_cue,
+                      "pose": pose, "poses": [{"t": round(start, 3),
+                                               "pose": pose, "action": None}],
+                      "cues": cues, "camera_cue": camera_cue,
                       "props": beat_props(s), "marks": list(s.get("marks") or []),
                       "annot": list(s.get("annot") or []),
-                      "cam": dict(s.get("cam") or {}), "words": words_out})
+                      "cam": dict(s.get("cam") or {}),
+                      "actor_states": dict(s.get("actor_states") or {}),
+                      "words": words_out})
         device = pick_device(s.get("device"), text, shot)
         cam2, annot = None, list(s.get("annot") or [])
         if v2:
@@ -249,11 +269,15 @@ def main(proj: Path) -> int:
                 if not isinstance(it, dict) or it.get("kind") not in ANNOT_KINDS:
                     die("scene s%d annot kind %s not in %s"
                         % (i + 1, (it or {}).get("kind"), ", ".join(ANNOT_KINDS)))
-        beat = {"t0": round(t, 3), "t1": round(t + d, 3), "pivot": pr["pivot"],
-                "ease": ease, "shake": camera["shake"],
+        beat = {"t0": round(start, 3), "t1": round(start + d, 3),
+                "ref_t0": None if ref0 is None else round(float(ref0), 3),
+                "ref_t1": None if ref1 is None else round(float(ref1), 3),
+                "pivot": pr["pivot"], "ease": ease, "shake": camera["shake"],
                 "text": text, "device": device,
                 "visual_prompt": s.get("visual_prompt") or text,
-                "pose": pose, "cues": cues, "camera_cue": camera_cue,
+                "pose": pose, "poses": [{"t": round(start, 3),
+                                        "pose": pose, "action": None}],
+                "cues": cues, "camera_cue": camera_cue,
                 "props": beat_props(s), "subject": subject, "camera": camera,
                 "overlay": overlay, **camera}
         if raw_motion:
@@ -262,7 +286,7 @@ def main(proj: Path) -> int:
             beat["cam"] = cam2
             beat["annot"] = annot
         beats.append(beat)
-        t += d
+        t = start + d
 
     look = {
         "id": pid, "format": fmt, "runtime": {"name": profile, **bounds},
@@ -341,10 +365,12 @@ def main(proj: Path) -> int:
         "watermark": p.get("watermark") or "",
         "scenes": [
             {"id": sc["id"], "t0": sc["start"], "t1": round(sc["start"] + sc["dur"], 3),
+             "ref_t0": sc.get("ref_t0"), "ref_t1": sc.get("ref_t1"),
              "shot": sc.get("shot"), "text": sc.get("text"),
              "visual_prompt": sc.get("visual_prompt"),
              "props": scene_props(sc), "marks": sc.get("marks") or [],
              "camera": sc.get("cam") or {},
+             "actor_states": sc.get("actor_states") or {},
              "words": [{"word": w["word"], "start": w["start"], "end": w["end"]}
                        for w in sc.get("words") or []]}
             for sc in story],

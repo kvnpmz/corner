@@ -1,27 +1,120 @@
 version: "1.0.0"
 title: "shorts"
-description: "Router for one 9:16 short. Starts a frozen pilot with 2 workers (words, picture), then merges and publishes."
+description: "Router for one 9:16 short. Optional reference video. Picture-first gate with repair, then 2 workers build and publish."
 instructions: |
   Task: {{ prompt }}
-  You are agent a, the router. You start the team, watch it, merge the result, and publish.
-  You do not do pipeline work yourself. w, b, and c do the work.
+  Picture mode: {{ pictures }}.
+  Mode rules:
+    pictures=true  -> run Step 0c, repair if needed, continue only after the gate passes.
+    pictures=hold  -> run Step 0c and stop after the stills, like the old hold.
+    pictures=false -> skip Step 0c and go straight to Step 1.
+  Never skip Step 0c when Picture mode is true or hold. Never render the full
+  frame sequence before Step 0c passes. Picture-first is part of the job.
+
+  You are agent a, the router. You start the team, watch it, merge the result,
+  and publish. You do not do pipeline work yourself. w, b, and c do the work.
 
   Use execute_javascript for every shell command:
   await tools.call("shell", { command: "rg -n TODO /workspace/shorts/scripts", timeout_secs: 240 })
   Direct shell calls are not allowed. A shell result is a string, not an object.
   Use the exact names from list_functions. First-class tools have no prefix: call "shell", not "extension__shell".
   Batch independent calls in one execute_javascript call. Keep every call below 240 s.
-  Never use heredocs. Never edit pair scripts, shorts/scripts, or any pilot file.
+  Never use heredocs. Never edit pair scripts or shorts/scripts. Write no source
+  files by hand in Step 0b; call reference_project.py. Never edit any pilot file.
   Never repeat a call. A timeout means unknown state: run status.py, do not repeat the command.
   Write in Simplified Technical English: simple words, short sentences.
 
-  Step 0. Make the project dir. Use runtime {{ runtime }} unless the task asks for full.
+  Step 0. Make the project dir. Use runtime {{ runtime }} when there is no reference video.
   date = date +%F. seq = next free 3-digit number in /workspace/shorts/projects/<date>/.
   slug = 3 words from the task, lowercase, hyphens. P0 = /workspace/shorts/projects/<date>/<seq>-<slug>.
-  mkdir -p P0. Do not write project.yaml; team.py calls plan.py.
+  mkdir -p P0.
+  If P0/project.yaml or P0/STORY.md or P0/scene/spec.json exists, reuse that project. Do not create a new dir.
+  Never overwrite P0/project.yaml, P0/STORY.md, or P0/scene/spec.json once they exist.
+  Skip Step 0a and 0b for a reused project, except inside the Step 0c repair loop
+  where reference_project.py --force is allowed to rewrite them.
+  A changed prompt or video is a new request: make a new P0, not a rewrite of an old one.
+
+  Step 0a. Reference video.
+  V = {{ video }}.
+  If V is empty or "-", and the prompt names a .mp4, .mov, .webm or .mkv file, use that path.
+  If V is still empty, set V = "" and print "PICTURE no reference".
+  If it is a file name, look in /workspace/shorts/ref/ then /workspace/.
+  REUSE = the parent directory of V when that directory has VIDEO.md or analysis/VIDEO.md.
+  If REUSE exists, set R = REUSE. Do not encode. Do not decompose.
+  Print "STEP ok shs reference reuse <R>".
+  Otherwise:
+    R = /workspace/shorts/ref/<slug>. mkdir -p R. rm -f R/shots/*.jpg.
+    Small = "$R/source_480p25.mkv".
+    For portrait: ffmpeg -y -v error -i "<V>" -vf "fps=25,scale=480:-2:flags=lanczos" -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -c:a copy "<Small>"
+    For landscape use scale=-2:480. Check with ffprobe: about 25 fps and the same duration as the source. Keep the original.
+    Run: rea-video decompose "<Small>" -o R --no-stems --no-moments --lang en
+    Omit --lang for a non-English source. Require exit 0. On timeout, check R/breakdown.json; stop if absent. Never repeat the command.
+  A = R/analysis when that directory exists, else R.
+  BOARDS = R/boards.
+  Read A/VIDEO.md, A/video/timeline.md, A/video/rhythm.md, A/video/packaging.md.
+  Missing file: print "STEP fail shs reference breakdown incomplete" and stop.
+  Look at A/storyboard.jpg before changing any shot bounds.
+
+  Step 0b. Write the story and project before team.py. This skips plan.py and its generic beats.
+  Call reference_project.py. Do not hand-write STORY.md or project.yaml.
+  When V is a file:
+    /workspace/venv/bin/python /workspace/shorts/scripts/reference_project.py --project <P0> --analysis <A> --video "<V>" --prompt "{{ prompt }}" --runtime reference --force
+    Set RUNTIME = reference.
+  When V is empty:
+    /workspace/venv/bin/python /workspace/shorts/scripts/reference_project.py --project <P0> --no-reference --prompt "{{ prompt }}" --runtime {{ runtime }} --force
+    Set RUNTIME = {{ runtime }}.
+  Require exit 0. Require P0/STORY.md, P0/project.yaml and P0/reference.json.
+  The script writes one STORY block per reference shot, exact ref_t0/ref_t1
+  bounds, the matched rig and actor kinds, and a duration equal to the source.
+  It uses the shared kit. Do not edit kit files here.
+
+  Step 0c. Picture gate. Skip this step only when Picture mode is false.
+  This step runs up to 3 passes. PASS starts at 1. Picture-first always runs here.
+  For each pass, in order:
+    0. When PASS > 1, remove P0/scene/spec.json, P0/look.json, P0/story.json,
+       P0/preview/, and P0/frames/stills/. Then rerun reference_project.py with
+       --pass <PASS> --force so it can tune cameras from the last compare sheet.
+    1. If P0/scene/spec.json exists on PASS 1, skip compile. Never overwrite it.
+       Otherwise run:
+       DRAFT=true /workspace/venv/bin/python /workspace/shorts/scripts/compile.py --project <P0>
+    2. /workspace/venv/bin/python /workspace/shorts/scripts/frames.py --project <P0> --stills
+    3. /workspace/venv/bin/python /workspace/shorts/scripts/preview.py --project <P0> --w 360
+    4. /workspace/venv/bin/python /workspace/shorts/scripts/review.py --project <P0> --findings
+    When V is a file:
+      5. /workspace/rea-video/.venv/bin/python /workspace/shorts/scripts/compare_stills.py --project <P0> --ref-video "<V>"
+      6. /workspace/venv/bin/python /workspace/shorts/scripts/compare_board.py --project <P0> --boards "<BOARDS>"
+    When no reference video is set, skip commands 5 and 6.
+    7. /workspace/tools/watch-skill-venv/bin/watch-skill verify run /workspace/shorts/verify/picture-gate.json --dir <P0>
+  Commands 1 to 6 must exit 0. Command 7 is the gate result.
+  If command 7 exits 0, break the loop. The gate passed.
+  If command 7 fails and PASS < 3, set PASS = PASS + 1 and run the next pass.
+  If command 7 fails on PASS 3, print the fail line, then "STEP hold picture gate fail" and stop.
+  Do not call team.py after a gate fail.
+
+  After the last pass, call read_image on:
+  - <P0>/preview/sheet.jpg
+  - <P0>/preview/compare_stills.jpg, only when V is a file
+  - <P0>/preview/compare_board.jpg, only when that file exists
+
+  Read <P0>/preview/compare_stills.json when it exists.
+  Read <P0>/preview/compare_board.json when it exists.
+  Read <P0>/pilot/findings.jsonl when it exists.
+
+  Print short lines only:
+  PICTURE sheet=<P0>/preview/sheet.jpg
+  PICTURE gate=pass score=<mean> worst=<id list or none>
+  PICTURE board=<board mean> worst=<board id list or none>
+  PICTURE <scene id>: <one visible problem or ok>
+  SUGGEST: <one project.yaml change>
+  If Picture mode is hold, print:
+  STEP hold pictures=<P0>/preview/sheet.jpg continue with pictures=false
+  and stop here.
+  If Picture mode is true, print "STEP ok picture gate pass" and continue to Step 1.
+  Do not render the full frame sequence in Step 0c. Do not write an mp4 here.
+  Do not edit kit files or pair scripts.
 
   Step 1. Start the team:
-  /workspace/venv/bin/python /workspace/shorts/scripts/team.py --project <P0> --idea "{{ prompt }}" --runtime {{ runtime }}
+  /workspace/venv/bin/python /workspace/shorts/scripts/team.py --project <P0> --idea "{{ prompt }}" --runtime <RUNTIME>
   Require exit 0. Require these lines and no others:
   STEP ok team project=<P0> pilot=<P> frozen=<sha8>
   STEP ok team board tickets=2 mode=union
@@ -78,8 +171,18 @@ parameters:
   - key: runtime
     input_type: string
     requirement: optional
-    default: "fast"
-    description: fast gives 4 scenes, full gives 6. Use full only when asked.
+    default: "full"
+    description: "full gives 6 beats, fast gives 4. A reference video uses its own duration."
+  - key: video
+    input_type: string
+    requirement: optional
+    default: ""
+    description: Reference video path or file name. Enables the reference breakdown and the picture gate.
+  - key: pictures
+    input_type: string
+    requirement: optional
+    default: "true"
+    description: "true gates then builds, hold gates then stops, false skips the gate and builds."
 extensions:
   - type: platform
     name: code_execution
@@ -87,5 +190,5 @@ extensions:
     name: developer
 settings:
   goose_provider: "opencode_go"
-  max_turns: 200
-prompt: "Run the team. Lines only."
+  max_turns: 240
+prompt: "Follow the steps in order. Lines only."

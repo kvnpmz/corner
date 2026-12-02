@@ -106,6 +106,7 @@ def rebuild(clauses, words, look):
         }
         subject = {"actor": actor, "speed_curve": list(curve), "ease": ease}
         beat = {"t0": round(t0, 3), "t1": round(t1, 3),
+                "ref_t0": c.get("ref_t0"), "ref_t1": c.get("ref_t1"),
                 "pivot": parent.get("pivot", "mid"), "ease": ease,
                 "shake": camera["shake"], "visual_prompt": vp,
                 "pose": pose, "poses": poses, "cues": cues,
@@ -121,7 +122,9 @@ def rebuild(clauses, words, look):
             beat["annot"] = annot
         beats.append(beat)
         scenes.append({"id": c["id"], "start": round(t0, 3),
-                       "dur": round(t1 - t0, 3), "shot": c.get("shot", ""),
+                       "dur": round(t1 - t0, 3),
+                       "ref_t0": c.get("ref_t0"), "ref_t1": c.get("ref_t1"),
+                       "shot": c.get("shot", ""),
                        "text": c["text"], "clause_start": round(t0, 3),
                        "clause_end": round(t1, 3), "visual_prompt": vp,
                        "pose": pose, "poses": poses, "words": word_list})
@@ -159,6 +162,7 @@ def write_spec(proj: Path, story: dict, look: dict) -> None:
         t1 = t0 + float(sc.get("dur", 0))
         base.update({
             "id": sc.get("id"), "t0": round(t0, 3), "t1": round(t1, 3),
+            "ref_t0": sc.get("ref_t0"), "ref_t1": sc.get("ref_t1"),
             "shot": sc.get("shot") or base.get("shot"),
             "text": sc.get("text"),
             "visual_prompt": sc.get("visual_prompt") or base.get("visual_prompt"),

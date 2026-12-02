@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """driver: run the stages for one project. --only words|picture|all"""
-import subprocess, sys, os
+import json, subprocess, sys, os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,7 +14,17 @@ def main() -> int:
         os.environ["DRAFT"] = "true"
     proj = Path(a[a.index("--project") + 1]).resolve()
     only = a[a.index("--only") + 1] if "--only" in a else "all"
-    stages = {"words": WORDS, "picture": PICTURE}.get(only, ["doctor"] + WORDS + PICTURE[1:])
+    words = list(WORDS)
+    story_p = proj / "story.json"
+    if story_p.exists():
+        try:
+            runtime = str(json.loads(story_p.read_text()).get("runtime") or "")
+        except Exception:
+            runtime = ""
+        if runtime == "reference":
+            words = [s for s in words if s != "retime"]
+    stages = {"words": words, "picture": PICTURE}.get(
+        only, ["doctor"] + words + PICTURE[1:])
     if "--stage" in a:
         stages = [a[a.index("--stage") + 1]]
     for s in stages:

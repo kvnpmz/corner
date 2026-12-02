@@ -63,13 +63,22 @@ def split(scenes):
         words = str(sc.get("text", "")).split()
         if not words:
             continue
-        for cw in _chunk(words):
+        chunks = _chunk(words)
+        bounds = sc.get("ref_bounds") or []
+        r0 = sc.get("ref_t0", bounds[0] if len(bounds) > 1 else None)
+        r1 = sc.get("ref_t1", bounds[1] if len(bounds) > 1 else None)
+        for j, cw in enumerate(chunks):
             n += 1
             item = {"id": "c%02d" % n, "scene": sc.get("id", ""),
                     "text": " ".join(cw), "shot": sc.get("shot", "")}
             for key in ("visual_prompt", "motion"):
                 if sc.get(key):
                     item[key] = sc[key]
+            if r0 is not None and r1 is not None:
+                a, b = float(r0), float(r1)
+                step = (b - a) / float(len(chunks))
+                item["ref_t0"] = round(a + step * j, 3)
+                item["ref_t1"] = round(a + step * (j + 1), 3)
             out.append(item)
     return out
 

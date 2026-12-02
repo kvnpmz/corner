@@ -19,10 +19,18 @@ Do not touch frames/, edit/ or out/.
 
 0. Read {project}/project.yaml. plan.py leaves model empty. Fix it before step 1.
    Do not change res, fps, size, or format. publish.res is the only source.
+   If runtime is reference, reference_project.py wrote this file. Keep every
+   shot, ref_t0/ref_t1 bound, rig, actor kind and duration. Do not change style,
+   rig or actors. pipeline.py --only words skips retime in reference mode so
+   the shot bounds stay equal to the source. Do not replace the story.
    If project.yaml already has scenes from a storyboard, keep each shot, text and
    visual_prompt unless facts.json or textcheck rejects them. Do not replace the
    story with generic beats.
-   Build a DIORAMA, not a studio shot. Keep model empty and add:
+   If project.yaml has style: room_comedy or rig: room, keep that story. Do not
+   add a diorama rig, shelf props or a studio set. Keep actors, exprs, cuts,
+   camera and props fields. Add one sound hit per scene. The shared kit already
+   has room.tsx and character.tsx.
+   Otherwise build a DIORAMA, not a studio shot. Keep model empty and add:
 
      renderer: raea
      rig: studio                  # studio | overcast | night | table
@@ -91,6 +99,9 @@ Do not touch frames/, edit/ or out/.
 4. Read {project}/facts.json. Revise the text from the facts. Use no new fact.
 5. Run the words stages:
    python3 shorts/scripts/pipeline.py --project {project} --only words
+   For style: room_comedy, read {project}/vo/words.json. Set the smile key just
+   before the smile stops, the annoyed key at that drop, and the away key on the
+   look-away word in {project}/look.json. Keep other keys.
 6. Run the seal:
    python3 shorts/scripts/pipeline.py --project {project} --stage seal
 
@@ -101,6 +112,9 @@ Do not edit project.yaml, story.json, vo/, subs/, look.json, facts.json or rende
 
 1. Wait until {project}/seal.json and {project}/subs/subs.ass exist.
    Sleep 15 s. Try up to 40 times.
+   For style: room_comedy, run preview.py first. Read preview/sheet.jpg with
+   read_image and preview/raea.log. Fix geometry errors before the full render.
+   Two fix passes at most.
 2. Run the picture stages:
    python3 shorts/scripts/pipeline.py --project {project} --only picture
    A diorama look draws its own captions and arrows, so export.py skips the

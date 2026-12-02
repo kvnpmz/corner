@@ -19,6 +19,7 @@ durations:
   full: {min: 55, max: 60, words: 150}
   fast: {min: 28, max: 32, words: 80}
   test: {min: 6, max: 9, words: 24}
+  reference: {min: 1, max: 600, words: 150}
 
 voice:
   engine: kokoro
@@ -96,6 +97,7 @@ words:
     tank: [tank, tanks]
     car: [car, cars, truck, trucks, van, vans]
     human: [man, men, guy, woman, person, figure, driver]
+    soldier: [soldier, soldiers, enemy, enemies]
   motion_words: [move, moves, moving, follow, follows, following, pass, passes,
                  near, nears, approach, approaches, pull, pulls, drive, drives,
                  chase, chases, roll, rolls, keep, keeps]
