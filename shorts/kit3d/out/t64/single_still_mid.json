@@ -1,0 +1,16 @@
+{
+  "still": "shorts/kit3d/out/t64/track/mid.png",
+  "ref": "/workspace/shorts/ref/fs-ytP2dzZs/video.mp4",
+  "t": 2.15,
+  "thresholds": {
+    "ssim": 0.812,
+    "edge": 0.429,
+    "two_time": 0.8333333333333334
+  },
+  "score": {
+    "ok": true,
+    "ssim": 0.8093,
+    "edge": 0.2701
+  },
+  "ok": false
+}
