@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import bmesh  # noqa: E402
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
@@ -27,6 +28,64 @@ ARMOUR_ROUGHNESS = 0.26
 BLUE = "#2457D8"
 SUIT = "#1B3FA8"
 DARK = "#20242C"
+
+# The base mannequin's arms hang outside the torso: everything past ARM_X is a
+# limb, and only an arm/hand reaches past ARM_TIP_X at thigh height. The old
+# build folded upper-arm vertices past ARM_X down to the torso at CLAMP_Z;
+# they are deleted here instead.
+ARM_X = 0.17
+ARM_TIP_X = 0.30
+CLAMP_Z = 1.05
+CLAMP_X = 0.16
+
+
+def _delete_base_arms(obj):
+    """Delete the mannequin's arm/hand geometry outright.
+
+    The armour supplies the limbs. The base arms otherwise stick out past the
+    thighs (|x| up to 0.52 at z 0.3-0.77) as exposed skin. We delete every
+    connected piece that lives beyond the torso half-width and reaches past
+    ARM_TIP_X (the arm and hand shells), plus the upper-arm/shoulder vertices
+    above CLAMP_Z, which the previous build folded flat inside the torso. The
+    torso side strip beyond ARM_X below CLAMP_Z never reaches ARM_TIP_X and is
+    kept untouched.
+    """
+    verts = obj.data.vertices
+    adj = [[] for _ in range(len(verts))]
+    for edge in obj.data.edges:
+        a, b = edge.vertices
+        adj[a].append(b)
+        adj[b].append(a)
+
+    outside = {i for i, v in enumerate(verts) if abs(v.co.x) > ARM_X}
+    seen: set[int] = set()
+    doomed: set[int] = {i for i, v in enumerate(verts)
+                        if abs(v.co.x) > CLAMP_X and v.co.z > CLAMP_Z}
+    for start in sorted(outside):
+        if start in seen:
+            continue
+        comp = [start]
+        seen.add(start)
+        stack = [start]
+        while stack:
+            i = stack.pop()
+            for j in adj[i]:
+                if j in outside and j not in seen:
+                    seen.add(j)
+                    stack.append(j)
+                    comp.append(j)
+        if any(abs(verts[i].co.x) > ARM_TIP_X for i in comp):
+            doomed.update(comp)
+    if not doomed:
+        raise RuntimeError("base mesh: no arm/hand geometry found")
+
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in sorted(doomed)], context="VERTS")
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
 
 
 def _import_base(path: str, scale: float = 0.1055):
@@ -44,12 +103,10 @@ def _import_base(path: str, scale: float = 0.1055):
     obj.location = (0.0, 0.0, -low)
     bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
 
-    # The base is a T-pose mannequin: fold the arms inside the armour shell so
-    # they never break the toy silhouette (armour supplies the limbs).
-    for v in obj.data.vertices:
-        if abs(v.co.x) > 0.16 and v.co.z > 1.05:
-            v.co.x = math.copysign(0.16, v.co.x)
-            v.co.y = min(v.co.y, 0.09)
+    # The base is a mannequin with its arms hanging outside the armour; the
+    # armour supplies the limbs, so drop the base arms/hands instead of
+    # folding or hiding them.
+    _delete_base_arms(obj)
     return obj
 
 
