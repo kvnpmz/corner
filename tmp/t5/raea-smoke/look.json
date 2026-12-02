@@ -1,0 +1,136 @@
+{
+ "id": "raea-smoke",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 60
+ },
+ "runtime": {
+  "name": "reference",
+  "min": 1,
+  "max": 600,
+  "words": 150
+ },
+ "draft": false,
+ "quality": {
+  "shadows": true,
+  "antialias": true,
+  "crf": 20.0,
+  "preset": "medium"
+ },
+ "res": "hd",
+ "models": {
+  "hero": "",
+  "support": ""
+ },
+ "floor": {
+  "colour": "#1a2133",
+  "roughness": 0.88
+ },
+ "light": {
+  "hemi": 1.25,
+  "key": 3.5,
+  "fill": 1.35,
+  "rim": 2.4
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "t1": 0.4,
+   "pivot": "mid",
+   "ease": "smooth",
+   "shake": 0.0,
+   "text": "one two three four five six seven eight",
+   "device": "none",
+   "visual_prompt": "one two three four five six seven eight",
+   "pose": "stand",
+   "cues": [],
+   "camera_cue": null,
+   "props": [],
+   "subject": {
+    "actor": "scene",
+    "speed_curve": [
+     0.0,
+     0.35,
+     0.75,
+     1.0
+    ],
+    "ease": "smooth"
+   },
+   "camera": {
+    "az0": 1.45,
+    "az1": 1.15,
+    "rad0": 7.2,
+    "rad1": 6.8,
+    "dy0": 0.95,
+    "dy1": 1.15,
+    "fov0": 38.0,
+    "fov1": 35.0,
+    "shake": 0.0
+   },
+   "overlay": {
+    "labels": [
+     "two"
+    ],
+    "velocity_arrows": false,
+    "caption": "one two three four five six seven eight"
+   },
+   "az0": 1.45,
+   "az1": 1.15,
+   "rad0": 7.2,
+   "rad1": 6.8,
+   "dy0": 0.95,
+   "dy1": 1.15,
+   "fov0": 38.0,
+   "fov1": 35.0,
+   "cam": {
+    "type": "three_quarter",
+    "target": "scene",
+    "az": 1.45,
+    "az1": 1.15,
+    "rad": 7.2,
+    "rad1": 6.8,
+    "dy": 0.95,
+    "dy1": 1.15,
+    "fov": 38.0,
+    "fov1": 35.0
+   },
+   "annot": []
+  }
+ ],
+ "actors": [
+  {
+   "id": "blue",
+   "kind": "soldier",
+   "colour": "#2457D8",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "path": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "props": [],
+ "road": null,
+ "v2": true,
+ "set": {},
+ "caption": {
+  "size": 0.04,
+  "y": 0.795,
+  "emphasis": []
+ },
+ "lookHash": "17789065fe1f7b6a"
+}

@@ -1,0 +1,96 @@
+{
+ "id": "raea-smoke",
+ "renderer": "raea",
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "dur": 0.4
+ },
+ "look": {
+  "runtime": "reference",
+  "res": "hd"
+ },
+ "actors": [
+  {
+   "id": "blue",
+   "kind": "soldier",
+   "colour": "#2457D8",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "path": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "rig": "studio",
+ "kicker": "SHORT raea",
+ "watermark": "",
+ "scenes": [
+  {
+   "id": "c01",
+   "t0": 0.0,
+   "t1": 0.4,
+   "shot": "two",
+   "text": "one two three four five six seven eight",
+   "visual_prompt": "one two three four five six seven eight",
+   "props": [],
+   "marks": [],
+   "camera": {},
+   "words": [
+    {
+     "word": "one",
+     "start": 0.0,
+     "end": 0.05
+    },
+    {
+     "word": "two",
+     "start": 0.05,
+     "end": 0.1
+    },
+    {
+     "word": "three",
+     "start": 0.1,
+     "end": 0.15
+    },
+    {
+     "word": "four",
+     "start": 0.15,
+     "end": 0.2
+    },
+    {
+     "word": "five",
+     "start": 0.2,
+     "end": 0.25
+    },
+    {
+     "word": "six",
+     "start": 0.25,
+     "end": 0.3
+    },
+    {
+     "word": "seven",
+     "start": 0.3,
+     "end": 0.35
+    },
+    {
+     "word": "eight",
+     "start": 0.35,
+     "end": 0.4
+    }
+   ]
+  }
+ ]
+}
