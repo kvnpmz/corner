@@ -65,7 +65,13 @@ def _mesh_obj(name, verts, faces, material):
 
 
 def slab(name, poly, cam, width, height, plane, value, material, thickness=0.6,
-         expand=0.0):
+         expand=0.0, offset=0.0):
+    """Extrude a decoded polygon into a solid at its depth.
+
+    offset pushes the whole slab away from the camera along its plane normal, so
+    a same-shape rim slab can sit just behind the colour face without the two
+    coplanar surfaces z-fighting across the whole region.
+    """
     if expand:
         cx = sum(p[0] for p in poly) / len(poly)
         cy = sum(p[1] for p in poly) / len(poly)
@@ -76,8 +82,14 @@ def slab(name, poly, cam, width, height, plane, value, material, thickness=0.6,
     n = len(front)
     if plane == "y":
         back = [Vector((v.x, v.y + thickness, v.z)) for v in front]
+        if offset:
+            front = [Vector((v.x, v.y + offset, v.z)) for v in front]
+            back = [Vector((v.x, v.y + offset, v.z)) for v in back]
     else:
         back = [Vector((v.x, v.y, v.z - thickness)) for v in front]
+        if offset:
+            front = [Vector((v.x, v.y, v.z - offset)) for v in front]
+            back = [Vector((v.x, v.y, v.z - offset)) for v in back]
     faces = [tuple(range(n)), tuple(range(n, 2 * n))[::-1]]
     for i in range(n):
         j = (i + 1) % n
@@ -109,17 +121,50 @@ def build(layout: dict, cam, width: int, height: int, materials: dict,
         rim_mat = materials.get("rim")
         if rim_mat is not None:
             rim = slab("%s_%02d_rim" % (name, i), region["poly"], cam, width, height,
-                       plane, value, rim_mat, thickness, expand=0.004)
+                       plane, value, rim_mat, thickness, expand=0.004, offset=0.05)
             created.append((rim, region))
         obj = slab("%s_%02d" % (name, i), region["poly"], cam, width, height,
                    plane, value, mat, thickness)
         created.append((obj, region))
 
-    # Cyan wireframe over the sky region.
+    # Cyan wireframe over the sky region, only where the decode actually saw
+    # grid lines (frames whose sky is a plain gradient have no cyan region).
     sky = next((r for r in layout["regions"] if r["name"] == "blue"), None)
-    if sky:
+    has_cyan = any(r["name"] == "cyan" for r in layout["regions"])
+    if sky and has_cyan:
         _grid(cam, width, height, sky["bbox"], materials["cyan"])
     return created
+
+
+def grain(mat, scale: float = 12.0, lo: float = 0.45, hi: float = 1.35):
+    """Break a flat palette colour with a fine procedural grain.
+
+    The reference's drawn layer is dense on every surface (worn concrete, stair
+    treads, dirt). A uniform colour only yields border edges, so each wall
+    material gets a noise-driven two-tone ramp, ~0.25 m features on the real set.
+    """
+    if mat is None or not mat.use_nodes:
+        return mat
+    nt = mat.node_tree
+    bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None:
+        return mat
+    base = tuple(bsdf.inputs["Base Color"].default_value)[:3]
+    tex = nt.nodes.new("ShaderNodeTexNoise")
+    tex.inputs["Scale"].default_value = scale
+    tex.inputs["Detail"].default_value = 8.0
+    tex.inputs["Roughness"].default_value = 0.6
+    coords = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(coords.outputs["Object"], tex.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.3
+    ramp.color_ramp.elements[1].position = 0.7
+    ramp.color_ramp.elements[0].color = (base[0] * lo, base[1] * lo, base[2] * lo, 1.0)
+    ramp.color_ramp.elements[1].color = (min(1.0, base[0] * hi), min(1.0, base[1] * hi),
+                                         min(1.0, base[2] * hi), 1.0)
+    nt.links.new(tex.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    return mat
 
 
 def _region_material(name, rgb, roughness):
@@ -128,6 +173,7 @@ def _region_material(name, rgb, roughness):
     if mat is None:
         import common
         mat = common.material(key, "#%02x%02x%02x" % tuple(rgb), roughness)
+        grain(mat)
     return mat
 
 

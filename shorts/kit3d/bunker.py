@@ -111,7 +111,13 @@ def build(*, with_soldier: bool = False, soldier_path: str | None = None,
 
 def build_matched(layout_path: str, width: int, height: int, cam_loc, target, lens,
                   soldier_path: str | None = None, soldier_scale: float = 1.0):
-    """Build the set from a decoded reference layout (layout.py JSON)."""
+    """The 2.15 s shot, built from real block primitives.
+
+    A high-angle close-up down a stair well: crouched soldier across the
+    bottom-right treads, white concrete run, dark alcove with grey shelving
+    upper-left, tan overhang on piers, rifle left on the landing, blood dots.
+    The decoded layout only supplies the soldier's screen box.
+    """
     import json
 
     import plate
@@ -119,41 +125,80 @@ def build_matched(layout_path: str, width: int, height: int, cam_loc, target, le
     common.reset()
     mats = {name: common.material(name, colour, plate.ROUGHNESS.get(name, 0.7))
             for name, colour in plate.COLOUR.items()}
-    mats["rim"] = common.material("rim", "#2B2A26", 0.8)
-    common.world("#A8C4D8", 0.4)
-    common.sun((-0.42, 0.55, -0.72), strength=4.2, angle=1.2)
+    common.world("#B9C8D4", 0.35)
+    common.sun((-0.45, 0.40, -0.80), strength=4.4, angle=1.0)
 
-    # Invisible-ish backstops so no void shows outside the decoded regions.
-    common.box("floor_all", (70.0, 70.0, 0.3), (0.0, 8.0, -0.15), mats["tan"])
-    common.box("sky_all", (90.0, 0.2, 50.0), (0.0, 40.0, 20.0), mats["blue"])
+    common.box("ground", (40.0, 40.0, 0.3), (0.0, 6.0, -0.15), mats["tan"])
+    common.box("back_wall", (12.0, 0.4, 6.0), (0.0, 6.6, 3.0), mats["tan"])
+    common.box("left_wall", (0.4, 9.0, 6.0), (-3.4, 2.0, 3.0), mats["tan"])
+
+    # Stair run: real treads descending toward the camera and to the right.
+    steps = 7
+    x0, y0, z0 = -1.0, 3.4, 2.35
+    dx, dy, dz = 0.48, -0.52, -0.30
+    for i in range(steps):
+        common.box("step_%d" % i, (2.4, 1.1, 0.30),
+                   (x0 + i * dx, y0 + i * dy, z0 + i * dz - 0.15),
+                   mats["white"], bevel=0.02)
+    common.box("landing", (2.6, 1.7, 0.34), (x0 - 0.1, y0 + 0.85, z0 - 0.17),
+               mats["white"], bevel=0.02)
+    common.box("well_side", (0.4, 5.6, 3.0), (-2.4, 1.6, 0.9), mats["white"], bevel=0.03)
+
+    # Dark alcove with grey shelving, upper-left.
+    common.box("alcove", (1.6, 2.0, 1.8), (-2.6, 2.8, 1.7), mats["dark"], bevel=0.03)
+    for j, z in enumerate((1.05, 1.50, 1.95)):
+        common.box("shelf_%d" % j, (1.5, 1.9, 0.08), (-2.45, 2.8, z),
+                   mats["grey"], bevel=0.01)
+
+    # Tan overhang on two piers above the well.
+    common.box("overhang", (5.0, 4.0, 0.35), (-0.2, 3.2, 3.35), mats["tan"], bevel=0.03)
+    common.box("pier_l", (0.4, 0.4, 3.3), (-2.2, 5.0, 1.65), mats["tan"], bevel=0.02)
+    common.box("pier_r", (0.4, 0.4, 3.3), (1.8, 5.0, 1.65), mats["tan"], bevel=0.02)
+
+    # Rifle left on the landing.
+    common.box("rifle_body", (0.08, 0.95, 0.09), (-1.5, 3.9, z0 + 0.05),
+               mats["dark"], bevel=0.01)
+    common.box("rifle_stock", (0.09, 0.28, 0.12), (-1.5, 4.5, z0 + 0.03),
+               mats["dark"], bevel=0.01)
+
+    # Blood dots on the top treads.
+    for k, (bx, by) in enumerate(((-0.6, 2.7), (-0.3, 2.5), (0.1, 2.3), (0.4, 2.6))):
+        common.sphere("blood_%d" % k, 0.06 + 0.02 * (k % 2), (bx, by, z0 + 0.05),
+                      mats["red"], segments=12, rings=8)
 
     cam = common.camera(cam_loc, target, lens=lens)
-    with open(layout_path, encoding="utf-8") as f:
-        layout = json.load(f)
-    plate.build(layout, cam, width, height, mats)
 
-    if soldier_path and layout.get("soldier"):
+    if soldier_path:
         import soldier
+        from bpy_extras.object_utils import world_to_camera_view
 
-        bbox = layout["soldier"]["bbox"]
+        with open(layout_path, encoding="utf-8") as f:
+            layout = json.load(f)
+        bbox = (layout.get("soldier") or {}).get("bbox") or [0.36, 0.48, 0.56, 0.67]
         cx = (bbox[0] + bbox[2]) / 2.0
-        cy = (bbox[1] + bbox[3]) / 2.0
-        h_frac = max(0.05, bbox[3] - bbox[1])
-        loc, right, up, back, f, _, _ = plate.camera_basis(cam, width, height)
-        f_px = f
-        dist = f_px * 1.75 / (h_frac * height)
-        d = ((cx * width - width / 2) / f_px) * right - ((cy * height - height / 2) / f_px) * up - back
-        pos = loc + d.normalized() * dist
-        pos.z = 0.0
-        soldier.place(soldier_path, location=tuple(pos), yaw=math.pi, scale=soldier_scale)
+        # Feet of the crouched model rest on a tread; scale so its top lands on
+        # the decoded bbox top.
+        feet = plate.backproject(cam, cx * width, bbox[3] * height, "z", 1.35,
+                                 width, height)
+        roots = soldier.place(soldier_path, location=tuple(feet), yaw=math.pi / 2)
+        bpy.context.view_layer.update()
+        v_bottom = world_to_camera_view(bpy.context.scene, cam, feet).y
+        v_unit = world_to_camera_view(bpy.context.scene, cam,
+                                      feet + Vector((0.0, 0.0, 1.0))).y
+        got = abs(v_unit - v_bottom)
+        target_h = max(0.05, bbox[3] - bbox[1])
+        if got > 1e-5:
+            s = target_h / got
+            for r in roots:
+                r.scale = (s, s, s)
     return cam
 
 
 def main() -> int:
     still = common.arg("--still")
-    cam = [float(x) for x in (common.arg("--cam") or "2.6 -8.5 2.7").split()]
-    target = [float(x) for x in (common.arg("--target") or "0.2 0.0 2.2").split()]
-    lens = float(common.arg("--lens") or 39.0)
+    cam = [float(x) for x in (common.arg("--cam") or "0.2 -3.0 6.6").split()]
+    target = [float(x) for x in (common.arg("--target") or "0.2 1.8 0.6").split()]
+    lens = float(common.arg("--lens") or 34.0)
     width = int(common.arg("--width") or 720)
     height = int(common.arg("--height") or 1280)
     layout = common.arg("--layout")
