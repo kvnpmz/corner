@@ -1,0 +1,31 @@
+{
+ "sheet": "/root/.agentcraft/goose/worktrees/workspace/kit-t48/tmp/t48/out/sheet.png",
+ "times": [
+  8.3,
+  9.87,
+  11.3
+ ],
+ "rows": [
+  "a_blocking",
+  "b_3pose",
+  "c_3pose_inbetween",
+  "cplus_swing_key"
+ ],
+ "rest_pose": {
+  "image": "/root/.agentcraft/goose/worktrees/workspace/kit-t48/tmp/t48/out/rest_glb.png",
+  "bbox_px": [
+   30,
+   0,
+   719,
+   1159
+  ],
+  "bbox_wh": [
+   690,
+   1160
+  ],
+  "area_px": 404652,
+  "mask_sha256": "51c5ec59c4c7bb428f301bb1c4112dfda3f1e8cdc11d2b37b5110bf29340d29f",
+  "mask_sha256_16": "51c5ec59c4c7bb42",
+  "criterion": "a rigged GLB in REST pose must give this same mask hash and the same bbox (same origin, same silhouette)"
+ }
+}
