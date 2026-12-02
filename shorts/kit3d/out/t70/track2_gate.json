@@ -1,0 +1,142 @@
+{
+  "thresholds": {
+    "ssim": 0.812,
+    "edge": 0.429,
+    "two_time": 0.8333333333333334
+  },
+  "samples": [
+    {
+      "shot": "c01",
+      "tag": "start",
+      "ref_t": 0.215,
+      "still": "shorts/kit3d/out/t70/track2/start.png",
+      "ok": true,
+      "ssim": 0.7449,
+      "edge": 0.3238,
+      "overlay_boxes": [
+        [
+          0.1208,
+          0.6602,
+          0.7611,
+          0.0578
+        ]
+      ]
+    },
+    {
+      "shot": "c01",
+      "tag": "mid",
+      "ref_t": 2.15,
+      "still": "shorts/kit3d/out/t70/track2/mid.png",
+      "ok": true,
+      "ssim": 0.7875,
+      "edge": 0.2727
+    },
+    {
+      "shot": "c01",
+      "tag": "end",
+      "ref_t": 4.085,
+      "still": "shorts/kit3d/out/t70/track2/end.png",
+      "ok": true,
+      "ssim": 0.8314,
+      "edge": 0.1116,
+      "overlay_boxes": [
+        [
+          0.2514,
+          0.6547,
+          0.4972,
+          0.068
+        ]
+      ]
+    }
+  ],
+  "two_time": [
+    {
+      "shot": "c01",
+      "score": 1.0,
+      "hits": 6,
+      "checks": 6,
+      "detail": [
+        {
+          "interval": "0->1",
+          "metric": "coverage",
+          "gen": -0.0117,
+          "ref": -0.0719,
+          "ok": true
+        },
+        {
+          "interval": "0->1",
+          "metric": "cx",
+          "gen": -0.0619,
+          "ref": -0.0555,
+          "ok": true
+        },
+        {
+          "interval": "0->1",
+          "metric": "cy",
+          "gen": 0.0387,
+          "ref": 0.1313,
+          "ok": true
+        },
+        {
+          "interval": "1->2",
+          "metric": "coverage",
+          "gen": -0.0387,
+          "ref": -0.0571,
+          "ok": true
+        },
+        {
+          "interval": "1->2",
+          "metric": "cx",
+          "gen": 0.0918,
+          "ref": 0.0455,
+          "ok": true
+        },
+        {
+          "interval": "1->2",
+          "metric": "cy",
+          "gen": -0.0304,
+          "ref": -0.0685,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "bad": [
+    "c01/start ssim 0.745 < 0.812",
+    "c01/start edge 0.324 < 0.429",
+    "c01/mid ssim 0.787 < 0.812",
+    "c01/mid edge 0.273 < 0.429",
+    "c01/end edge 0.112 < 0.429"
+  ],
+  "strict": true,
+  "ok": false,
+  "reference": "/workspace/shorts/ref/fs-ytP2dzZs/video.mp4",
+  "overlay": {
+    "sources": [
+      "/workspace/shorts/ref/fs-ytP2dzZs/analysis/packaging/timeline.json",
+      "/workspace/shorts/ref/fs-ytP2dzZs/analysis/packaging/subtitles.srt"
+    ],
+    "events": 52,
+    "cues": 50,
+    "active": true
+  },
+  "deliverable": "start/mid/end track (Option C)",
+  "stills": {
+    "start": {
+      "path": "shorts/kit3d/out/t70/track2/start.png",
+      "ref_t": 0.215,
+      "sha256": "98a53d95b2f5ead95d5528455692c7141eb100e99079ebd6b434a2c9ece56e90"
+    },
+    "mid": {
+      "path": "shorts/kit3d/out/t70/track2/mid.png",
+      "ref_t": 2.15,
+      "sha256": "9e3405a652763a9b398aac61e2d95008026aa6efdb8cf49097c30650152bd448"
+    },
+    "end": {
+      "path": "shorts/kit3d/out/t70/track2/end.png",
+      "ref_t": 4.085,
+      "sha256": "737c10c38ed82c2cac2c315ded26b55b9346729c46f03780f72df874084b0cff"
+    }
+  },
+  "glb": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a"
+}

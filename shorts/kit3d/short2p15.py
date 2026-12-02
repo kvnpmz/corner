@@ -54,37 +54,86 @@ DARK = "#3A3733"
 BLUE = "#4D74BE"
 CYAN = "#7FD8FF"
 
-# t64: shot 1 is described as "camera slowly pulls back/orbits", so the
-# start/mid/end samples need a real camera move.  The solved camera is the mid
-# sample; the move is an orbit about a vertical axis through the set anchor plus
-# a slow dolly and lift, expressed as rates per second.  All rates default to 0,
-# which reproduces the solved still exactly.
+# t70: shot 1 is described as "camera slowly pulls back/orbits"; the solved
+# camera is the 2.15 s sample.  The reference shot's energy centroid drifts
+# left and down into the stair band by mid-shot and settles higher/farther by
+# the end, so the camera pose is expressed as three keyed offsets (yaw, pitch,
+# radius and lift) interpolated through the start/mid/end samples.  All
+# offsets default to 0, which reproduces the solved still exactly at mid.
 T_MID = 2.15
-ORBIT_DEG_S = float(os.environ.get("T64_ORBIT_DEG_S", "1.0"))
-DOLLY_S = float(os.environ.get("T64_DOLLY_S", "-0.02"))
-LIFT_M_S = float(os.environ.get("T64_LIFT_M_S", "0.02"))
+T_START = 0.215
+T_END = 4.085
+
+# Actor: the soldier creeps down the stair run (local set coords: -Y and down
+# Z).  Keys are the actor's foot position at the three sample times; the mid
+# key IS the solved placement, so only the delta moves him.
+ACTOR_START = (3.0, 2.42, 0.95)
+ACTOR_MID = (3.0, 1.90, 0.90)
+ACTOR_END = (3.0, 1.12, 0.60)
+ACTOR_MOVE = float(os.environ.get("T70_ACTOR_M", "1.0"))
+
+
+def _smoothstep(u: float) -> float:
+    u = max(0.0, min(1.0, float(u)))
+    return u * u * (3.0 - 2.0 * u)
+
+
+def _keyed(t: float, start, mid, end, t0: float = T_START,
+           t1: float = T_END):
+    """Smooth three-key track through ``mid`` at T_MID (start/end at t0/t1)."""
+    t = float(t)
+    if t <= T_MID:
+        u = _smoothstep((t - t0) / max(1e-6, T_MID - t0))
+        w0 = 1.0 - u
+        w1 = 0.0
+    else:
+        v = _smoothstep((t - T_MID) / max(1e-6, t1 - T_MID))
+        w0 = 0.0
+        w1 = v
+    return tuple(float(mid[i]) + w0 * (float(start[i]) - float(mid[i]))
+                 + w1 * (float(end[i]) - float(mid[i]))
+                 for i in range(len(mid)))
+
+
+def actor_offset(t: float):
+    """Local offset from the solved mid placement, in metres (set coords)."""
+    p = _keyed(t, ACTOR_START, ACTOR_MID, ACTOR_END)
+    return tuple(ACTOR_MOVE * (p[i] - ACTOR_MID[i]) for i in range(3))
+
+
+def cam_offsets(t: float) -> dict:
+    """Keyed camera offsets: yaw deg, pitch deg, radius frac, lift m."""
+    yaw = _keyed(t, (float(os.environ.get("T70_YAW_START", "7.0")),),
+                 (0.0,), (float(os.environ.get("T70_YAW_END", "12.0")),))[0]
+    pitch = _keyed(t, (float(os.environ.get("T70_PITCH_START", "0")),),
+                   (0.0,), (float(os.environ.get("T70_PITCH_END", "-6.0")),))[0]
+    rad = _keyed(t, (float(os.environ.get("T70_RAD_START", "0")),),
+                 (0.0,), (float(os.environ.get("T70_RAD_END", "0")),))[0]
+    lift = _keyed(t, (float(os.environ.get("T70_LIFT_START", "0")),),
+                  (0.0,), (float(os.environ.get("T70_LIFT_END", "0")),))[0]
+    return {"yaw_deg": yaw, "pitch_deg": pitch, "radius_frac": rad,
+            "lift_m": lift}
 
 
 def move_camera(t: float, basis: Matrix, loc: Vector, anchor: Vector):
-    """Camera at time ``t`` (s) for the shot's slow pull-back/orbit.
+    """Camera at time ``t`` (s) for the shot's keyed pull-back/orbit.
 
-    Rotation about the vertical axis through ``anchor`` keeps the shot's
-    vanishing-point solve (yaw/pitch/roll) at t = T_MID and lets the set show
-    parallax at the track's other two samples.  Translation only: no reference
-    geometry, no per-pixel reference information.
+    Rotation about the vertical axis through ``anchor`` plus a pitch about the
+    solved camera's right axis, a radial scale about the anchor and a lift.
+    The mid sample has zero offsets, so the vanishing-point solve (yaw/pitch/
+    roll) holds exactly there.  No reference geometry, no reference pixels.
     """
-    dt = float(t) - T_MID
-    if abs(dt) < 1e-9 or not (ORBIT_DEG_S or DOLLY_S or LIFT_M_S):
+    off = cam_offsets(t)
+    if not any(abs(v) > 1e-9 for v in off.values()):
         return basis.copy(), loc.copy()
-    th = math.radians(ORBIT_DEG_S * dt)
-    k = math.exp(DOLLY_S * dt)
+    th = math.radians(off["yaw_deg"])
+    ph = math.radians(off["pitch_deg"])
+    right = Vector((basis[0][0], basis[1][0], basis[2][0]))
+    rot = Matrix.Rotation(th, 3, "Z") @ Matrix.Rotation(ph, 3, right)
     ax = Vector((anchor.x, anchor.y, 0.0))
-    h = Vector((loc.x - ax.x, loc.y - ax.y, 0.0)) * k
-    c, s = math.cos(th), math.sin(th)
-    hr = Vector((c * h.x - s * h.y, s * h.x + c * h.y, 0.0))
-    new_loc = ax + hr + Vector((0.0, 0.0, loc.z + LIFT_M_S * dt))
-    new_basis = (Matrix.Rotation(th, 3, "Z") @ basis)
-    return new_basis, new_loc
+    h = Vector((loc.x - ax.x, loc.y - ax.y, loc.z)) * (1.0 + off["radius_frac"])
+    new_loc = ax + h + Vector((0.0, 0.0, off["lift_m"]))
+    return rot @ basis, new_loc
 
 
 def camera_model(cam: dict):
@@ -116,6 +165,52 @@ def set_frame(fwd, loc):
     d1 = math.hypot(g.x - loc.x, g.y - loc.y)
     scale = SET_SCALE or (d1 / d0)
     return g0, g, scale
+
+
+def _rng(seed: int = 70):
+    """Deterministic 0..1 stream (LCG) so procedural wear is reproducible."""
+    state = [int(seed) & 0x7FFFFFFF]
+
+    def nxt() -> float:
+        state[0] = (1103515245 * state[0] + 12345) % (1 << 31)
+        return state[0] / float(1 << 31)
+
+    return nxt
+
+
+def _weathered(name: str, colour: str, rough: float = 0.7,
+               grain: float = 0.30, tex_scale: float = 16.0,
+               bump: float = 0.22):
+    """Procedural concrete/grime material: no image texture is read.
+
+    Noise -> colour ramp around the base colour plus a bump, so flat block
+    faces carry the fine surface variation the reference's photographic set
+    has (grime, aggregate, worn paint).
+    """
+    mat = common.material(name, colour, rough)
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = tex_scale
+    noise.inputs["Detail"].default_value = 8.0
+    noise.inputs["Roughness"].default_value = 0.62
+    nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    base = bsdf.inputs["Base Color"].default_value[:3]
+    lo = tuple(max(0.0, c * (1.0 - grain)) for c in base) + (1.0,)
+    hi = tuple(min(1.0, c * (1.0 + grain * 1.4)) for c in base) + (1.0,)
+    stops = ramp.color_ramp.elements
+    stops[0].position, stops[0].color = 0.32, lo
+    stops[1].position, stops[1].color = 0.78, hi
+    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = bump
+    bmp.inputs["Distance"].default_value = 0.06
+    nt.links.new(noise.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
 
 
 def _ramp_emission(name: str, emission_rgb, x0: float, x1: float,
@@ -160,9 +255,28 @@ def main() -> int:
     g0, g, scale = set_frame(fwd, loc)
 
     common.reset()
-    mats = {name: common.material(name, colour, 0.7)
-            for name, colour in (("tan", TAN), ("white", WHITE), ("grey", GREY),
-                                 ("dark", DARK), ("red", "#C0392B"))}
+    grain = float(os.environ.get("T70_GRAIN", "0.15"))
+    if grain > 0.0:
+        mats = {name: _weathered(name, colour, 0.7,
+                                 grain=grain,
+                                 tex_scale=float(os.environ.get(
+                                     "T70_GRAIN_SCALE", "16.0")),
+                                 bump=float(os.environ.get(
+                                     "T70_GRAIN_BUMP", "0.22")))
+                for name, colour in (("tan", TAN), ("white", WHITE),
+                                     ("grey", GREY), ("dark", DARK))}
+        mats["red"] = common.material("red", "#C0392B", 0.7)
+        # Ground planes stay matte: the reference's floor carries almost no
+        # edge energy, so grain there would only add unmatched gradients.
+        mats["tan_flat"] = common.material("tan_flat", TAN, 0.7)
+        mats["grey_flat"] = common.material("grey_flat", GREY, 0.7)
+    else:
+        mats = {name: common.material(name, colour, 0.7)
+                for name, colour in (("tan", TAN), ("white", WHITE),
+                                     ("grey", GREY), ("dark", DARK),
+                                     ("red", "#C0392B"))}
+        mats["tan_flat"] = mats["tan"]
+        mats["grey_flat"] = mats["grey"]
     mats["cyan"] = common.material("cyan", CYAN, 0.4,
                                    emission=float(os.environ.get("T55_CYAN", "0.75")))
     mats["blue"] = common.material("blue", "#05070C", 0.9, emission=1.15)
@@ -195,7 +309,7 @@ def main() -> int:
     # top-right corner of frame (the reference has lattice sky there).
     fx = float(os.environ.get("T58_FLOOR_X", "34.0"))
     B("tan_floor", (fx, 30.0, 0.3), (3.43 - (40.0 - fx) / 2.0, -4.0, -0.15),
-      mats["tan"])
+      mats["tan_flat"])
     # Tall wall along +Y at constant x: its top edge is the reference skyline.
     # t58 layout correction: the near (frame-left) end is shortened so the
     # white mass can own the upper-left band instead of the wall's top face.
@@ -231,10 +345,46 @@ def main() -> int:
     # White parapet at the head of the stairs, upper-left in frame.
     B("white_parapet", (1.0, 0.8, 0.8), (4.0, 2.8, 1.3), mats["white"], bevel=0.02)
 
+    # --- procedural tread/riser wear ------------------------------------
+    # The reference's stair band (screen y 0.62-0.75) carries a third of its
+    # edge energy: tread joints, grime and chip shadows.  Generated geometry
+    # only — grooves and deterministic chip scatter, no image texture and no
+    # reference pixel is read.
+    wear = float(os.environ.get("T70_WEAR", "1.0"))
+    if wear > 0.0:
+        rnd = _rng(70)
+        def chip(name, size, centre, mat):
+            B(name, tuple(v * wear for v in size), centre, mat)
+
+        def wear_tread(tag, y0, z_top, depth):
+            ny = max(1, int(round(depth / 0.075)))
+            for k in range(ny):
+                gy = y0 - depth / 2.0 + (k + 0.5) * depth / ny
+                chip("%s_joint_%d" % (tag, k), (2.10, 0.009, 0.006),
+                     (2.9, gy, z_top + 0.003), mats["dark"])
+            for k in range(7):
+                cx = 1.85 + 2.1 * rnd()
+                cy = y0 - depth / 2.0 + depth * (0.12 + 0.76 * rnd())
+                chip("%s_chip_%d" % (tag, k),
+                     (0.04 + 0.11 * rnd(), 0.012 + 0.02 * rnd(), 0.004),
+                     (cx, cy, z_top + 0.004),
+                     mats["grey"] if rnd() < 0.6 else mats["dark"])
+            for k in range(3):
+                sx = 1.9 + 2.0 * rnd()
+                chip("%s_risk_%d" % (tag, k),
+                     (0.007 + 0.006 * rnd(), 0.006, max(0.05, z_top * 0.8)),
+                     (sx, y0 - depth / 2.0 - 0.004, z_top * 0.5), mats["grey"])
+
+        wear_tread("landing_wear", 2.05, 0.95, 0.78)
+        for i in range(8):
+            z = 0.18 + i * 0.09
+            y = 0.15 + i * 0.23
+            wear_tread("step_wear_%d" % i, y, z, 0.24)
+
 
     # --- near floor: tan left, grey right --------------------------------
-    B("grey_floor", (2.1, 2.0, 0.22), (2.4, -0.40, 0.11), mats["grey"])
-    B("tan_apron", (6.0, 3.0, 0.2), (-0.6, -0.6, 0.1), mats["tan"])
+    B("grey_floor", (2.1, 2.0, 0.22), (2.4, -0.40, 0.11), mats["grey_flat"])
+    B("tan_apron", (6.0, 3.0, 0.2), (-0.6, -0.6, 0.1), mats["tan_flat"])
 
     # --- blue lattice: the y=22 sky wall plus the horizontal lattice floor
     # the camera was solved from (both horizontal families hit the horizon).
@@ -278,9 +428,11 @@ def main() -> int:
     cam_obj.data.clip_end = 300.0
     bpy.context.scene.camera = cam_obj
 
-    soldier_px, soldier_centre = place_soldier(glb, f, right, up, fwd, loc, P, scale)
+    soldier_px, soldier_centre, actor_roots = place_soldier(
+        glb, f, right, up, fwd, loc, P, scale)
     bpy.context.view_layer.update()
     sw = bpy.data.objects["soldier"].location.copy()
+    actor_mid = sw.copy()
     if os.environ.get("T58_DEBUG"):
         print("DEBUG soldier_local",
               [round(v, 3) for v in ((sw - Vector(g)) / scale + Vector(g0))])
@@ -355,20 +507,27 @@ def main() -> int:
     for tag, t in samples:
         c_basis, c_loc = move_camera(t, basis, loc, Vector(g))
         cam_obj.matrix_world = Matrix.Translation(c_loc) @ c_basis.to_4x4()
+        # Real actor motion: creep down the stair run between the samples.
+        act = actor_offset(t)
+        for r in actor_roots:
+            r.location = actor_mid + Vector(act) * scale
         bpy.context.view_layer.update()
+        if any(abs(v) > 1e-9 for v in act):
+            pull_in(actor_roots, f, right, up, fwd, c_loc)
+        bpy.context.view_layer.update()
+        sbox, scentre = soldier_box(actor_roots, f, right, up, fwd, c_loc)
         rep = dict(report)
         rep["t"] = round(t, 3)
         rep["tag"] = tag or None
         rep["camera"] = dict(report["camera"])
         rep["camera"]["location"] = [round(v, 3) for v in c_loc]
-        rep["camera"]["move"] = {
-            "orbit_deg_s": ORBIT_DEG_S, "dolly_frac_s": DOLLY_S,
-            "lift_m_s": LIFT_M_S,
-            "orbit_deg": round(ORBIT_DEG_S * (t - T_MID), 3),
-            "dolly": round(DOLLY_S * (t - T_MID), 4),
-            "lift_m": round(LIFT_M_S * (t - T_MID), 3)}
+        rep["camera"]["move"] = {k: round(float(v), 4)
+                                 for k, v in cam_offsets(t).items()}
         rep["soldier"] = dict(report["soldier"])
         rep["soldier"]["glb_sha256"] = glb_sha
+        rep["soldier"]["bbox_px"] = [round(v, 1) for v in sbox]
+        rep["soldier"]["centre"] = [round(v, 4) for v in scentre]
+        rep["soldier"]["offset_m"] = [round(float(v), 4) for v in act]
         if tag and outdir:
             path = os.path.join(outdir, tag + ".png")
         elif tag:
@@ -550,8 +709,45 @@ def place_soldier(glb, f, right, up, fwd, loc, P, scale):
         bpy.context.view_layer.update()
         deps = bpy.context.evaluated_depsgraph_get()
     lo, hi = bbox_px(model_loc, s)
-    return [lo[0], lo[1], hi[0], hi[1]], ((lo[0] + hi[0]) / 2.0 / WIDTH,
-                                          (lo[1] + hi[1]) / 2.0 / HEIGHT)
+    return ([lo[0], lo[1], hi[0], hi[1]],
+            ((lo[0] + hi[0]) / 2.0 / WIDTH, (lo[1] + hi[1]) / 2.0 / HEIGHT),
+            roots)
+
+
+def soldier_box(roots, f, right, up, fwd, loc):
+    """Screen bbox + centre of the placed actor for the given camera."""
+    deps = bpy.context.evaluated_depsgraph_get()
+    lo = [1e9, 1e9]
+    hi = [-1e9, -1e9]
+    for r in roots:
+        ev = r.evaluated_get(deps)
+        for c in ev.bound_box:
+            p = project(ev.matrix_world @ Vector(c), f, right, up, fwd, loc)
+            if p is None:
+                continue
+            lo[0] = min(lo[0], p[0])
+            lo[1] = min(lo[1], p[1])
+            hi[0] = max(hi[0], p[0])
+            hi[1] = max(hi[1], p[1])
+    return ([lo[0], lo[1], hi[0], hi[1]],
+            ((lo[0] + hi[0]) / 2.0 / WIDTH, (lo[1] + hi[1]) / 2.0 / HEIGHT))
+
+
+def pull_in(roots, f, right, up, fwd, loc):
+    """Move the actor toward the camera until nothing else hides his centre."""
+    deps = bpy.context.evaluated_depsgraph_get()
+    for _ in range(24):
+        lo = soldier_box(roots, f, right, up, fwd, loc)[0]
+        u, v = (lo[0] + lo[2]) / 2.0, (lo[1] + lo[3]) / 2.0
+        d = (right * ((u - WIDTH / 2.0) / f)
+             + up * (-(v - HEIGHT / 2.0) / f) + fwd).normalized()
+        hit, _hl, _n, _i, obj, _m = bpy.context.scene.ray_cast(deps, loc, d)
+        if hit and obj is not None and obj.name.startswith("soldier"):
+            break
+        for r in roots:
+            r.location = r.location - fwd * 0.12
+        bpy.context.view_layer.update()
+        deps = bpy.context.evaluated_depsgraph_get()
 
 
 if __name__ == "__main__":
