@@ -5,11 +5,15 @@ Loose mode (default) is unchanged from t7: compare_stills mean, reference
 contract and review findings.  ``--strict`` replaces that with the
 reference-video instrument (SSIM + edge agreement + per-shot two-time
 consistency) from ``picture_gate.py``; any miss fails and names the sample and
-metric.  Boards are not scored.
+metric.  ``--two-time-only`` is the Option C acceptance: the per-shot
+two-time track gates, while SSIM and edge are still computed and printed as
+non-gating diagnostics.  Missing/stale samples still fail.  Boards are not
+scored.
 
 Usage:
     python gate_stills.py --project <proj> [--scores preview/compare_stills.json]
     python gate_stills.py --project <proj> --strict [--manifest samples.json]
+    python gate_stills.py --project <proj> --two-time-only [--manifest samples.json]
 """
 from __future__ import annotations
 
@@ -27,31 +31,62 @@ def arg(name: str, default=None):
     return default
 
 
-def strict_picture_gate(proj: Path) -> int:
-    """Release bar: every sample passes SSIM + edge + two-time."""
+def acceptance_mode() -> str:
+    """CLI/env -> acceptance mode.  Default stays ``strict``.
+
+    Explicit flags win over the environment; ``--acceptance`` is the most
+    specific, then ``--two-time-only`` / ``--strict``.
+    """
     import picture_gate
 
-    report = gate_project(proj)
+    mode = os.environ.get("PICTURE_ACCEPTANCE", "")
+    if "--acceptance" in sys.argv:
+        mode = arg("--acceptance") or mode
+    elif "--two-time-only" in sys.argv:
+        mode = picture_gate.ACCEPTANCE_TWO_TIME
+    elif "--strict" in sys.argv:
+        mode = picture_gate.ACCEPTANCE_STRICT
+    return mode or picture_gate.ACCEPTANCE_STRICT
+
+
+def strict_picture_gate(proj: Path, acceptance: str | None = None) -> int:
+    """Release bar: every sample passes SSIM + edge + two-time by default.
+
+    With ``acceptance="two_time"`` the per-shot two-time track is the bar and
+    SSIM/edge are reported as non-gating diagnostics.
+    """
+    import picture_gate
+
+    acceptance = acceptance or acceptance_mode()
+    report = gate_project(proj, acceptance=acceptance)
     picture_gate.print_result(report)
     return 0 if report["ok"] else 1
 
 
-def gate_project(proj: Path) -> dict:
+def gate_project(proj: Path, acceptance: str = "strict") -> dict:
     import picture_gate
 
     manifest = arg("--manifest") or str(proj / "preview" / "gate" / "samples.json")
     if not Path(manifest).exists():
         manifest = None
     return picture_gate.gate_project(
-        proj, manifest, arg("--ref-video"))
+        proj, manifest, arg("--ref-video"), acceptance=acceptance)
 
 
 def main() -> int:
     proj = Path(arg("--project", ".")).resolve()
-    strict = "--strict" in sys.argv or os.environ.get("PICTURE_STRICT") == "1"
+    strict = ("--strict" in sys.argv
+              or "--two-time-only" in sys.argv
+              or "--acceptance" in sys.argv
+              or os.environ.get("PICTURE_STRICT") == "1"
+              or os.environ.get("PICTURE_ACCEPTANCE", "") != "")
     if strict:
         rc = strict_picture_gate(proj)
-        print("GATE %s strict picture" % ("ok" if rc == 0 else "fail"))
+        mode = acceptance_mode()
+        if mode == "two_time":
+            print("GATE %s two-time acceptance" % ("ok" if rc == 0 else "fail"))
+        else:
+            print("GATE %s strict picture" % ("ok" if rc == 0 else "fail"))
         return rc
 
     threshold = float(os.environ.get("PICTURE_MIN_SCORE", "0.30"))

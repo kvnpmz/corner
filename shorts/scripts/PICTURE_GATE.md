@@ -31,19 +31,43 @@ $PY shorts/scripts/picture_gate.py --project <proj> --no-mask
 # release bar (same instrument; any miss fails)
 $PY shorts/scripts/gate_stills.py --project <proj> --strict
 
+# Option C acceptance: per-shot two_time gates, ssim/edge are printed as
+# non-gating diagnostics; missing/stale samples still fail
+$PY shorts/scripts/gate_stills.py --project <proj> --two-time-only
+
 # block a render before it starts; on fail frames/f_*.png is emptied
 $PY shorts/scripts/frames.py --project <proj> --gate-strict
+# same, under the Option C acceptance
+$PY shorts/scripts/frames.py --project <proj> --gate-two-time
 
 # recalibrate the thresholds on a reference video
 $PY shorts/scripts/picture_gate.py --calibrate --project <proj>
 
-# unit tests (24, cv2+numpy only, no reference video needed)
+# unit tests (34, cv2+numpy only, no reference video needed)
 cd shorts/scripts && $PY -m unittest test_picture_gate
 ```
 
 Loose `gate_stills.py` (no `--strict`) is unchanged: it still reads
 `preview/compare_stills.json` mean with `PICTURE_MIN_SCORE` (0.30). The
 `compare_stills` mean is provisional and is **not** this gate.
+
+## Acceptance modes
+
+`strict` (default) gates on all three metrics.  `two_time` is the Option C
+acceptance accepted by Root for this short: the per-shot start→mid→end
+two-time track must reach the frozen 0.833 (5/6), while SSIM and edge are
+still computed and printed as **non-gating diagnostics** with their actual
+numbers.  Thresholds are unchanged in both modes.
+
+Integrity misses — a missing/unreadable still, a sample outside the shot
+interior, or a still whose sidecar `t` does not match the sample (stale) —
+fail in **both** modes.  Only the two per-sample picture thresholds are
+demoted in `two_time`.
+
+Flags: `--two-time-only` / `--acceptance two_time` (gate_stills,
+picture_gate) and `--gate-two-time` / `--acceptance two_time` (frames.py).
+`PICTURE_ACCEPTANCE=two_time` sets the mode when no flag is given; an
+explicit `--strict` / `--gate-strict` always means strict.
 
 ## Metrics
 

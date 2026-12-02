@@ -116,6 +116,16 @@ overridden with ``PICTURE_SSIM_MIN`` / ``PICTURE_EDGE_MIN`` /
 
 A sample passes only when every metric passes.  The gate names the sample and
 the metric that missed; nothing is averaged away.
+
+Acceptance modes
+----------------
+``strict`` (default, unchanged) gates on all three metrics.  ``two_time`` is
+the Option C acceptance: a shot passes when its start/mid/end ``two_time``
+score meets the frozen threshold, while SSIM and edge are still computed and
+printed as *non-gating diagnostics*.  Integrity misses - missing samples,
+unreadable stills, placement outside the shot window, stale sidecar times -
+still fail in ``two_time`` mode; only the two per-sample picture thresholds
+are demoted.  No threshold changes.
 """
 from __future__ import annotations
 
@@ -150,6 +160,12 @@ OVERLAY_KINDS = ("subtitle", "huazi", "label", "caption", "text")
 T_SSIM = 0.812
 T_EDGE = 0.429
 T_TWO_TIME = 5.0 / 6.0
+
+# Acceptance modes: strict gates on every metric; two_time gates on the
+# per-shot two-time track only and keeps ssim/edge as diagnostics.
+ACCEPTANCE_STRICT = "strict"
+ACCEPTANCE_TWO_TIME = "two_time"
+ACCEPTANCE_MODES = (ACCEPTANCE_STRICT, ACCEPTANCE_TWO_TIME)
 
 
 def thresholds() -> dict:
@@ -526,6 +542,9 @@ def discover_samples(proj: Path, manifest=None,
                 still = proj / still
             s = _sample_dict(r.get("shot") or "?", r.get("tag") or "mid",
                              float(r.get("ref_t") or 0.0), still)
+            rendered = _still_time(still) if still.is_file() else None
+            if rendered is not None:
+                s["rendered_t"] = round(rendered, 3)
             (samples if still.is_file() else missing).append(s)
         return samples, missing
 
@@ -672,13 +691,20 @@ def _sample_misses(s: dict) -> list:
 
 
 def evaluate(samples: list, ref_path: str, missing=(), strict=True,
-             overlay=None) -> dict:
+             overlay=None, acceptance: str = ACCEPTANCE_STRICT) -> dict:
     """Score samples and per-shot two-time consistency.  No averaging.
 
     ``overlay`` is an :class:`OverlayMask` (resolved from the reference when
     not given); its rectangles are excluded from coverage/centroid on both
     the generated and the reference frame.
+
+    ``acceptance`` is ``strict`` (every metric gates) or ``two_time`` (only
+    the per-shot two-time track and integrity misses gate; ssim/edge are
+    returned under ``diagnostics``).  Thresholds never change.
     """
+    if acceptance not in ACCEPTANCE_MODES:
+        raise ValueError("acceptance must be one of %s, not %r"
+                         % (", ".join(ACCEPTANCE_MODES), acceptance))
     th = thresholds()
     if overlay is None:
         overlay = overlay_mask(ref_path=ref_path)
@@ -748,19 +774,34 @@ def evaluate(samples: list, ref_path: str, missing=(), strict=True,
             bad.append("%s/two_time %.3f < %.3f"
                        % (shot, res["score"], th["two_time"]))
 
+    diagnostics, gating = [], []
+    for item in bad:
+        is_metric = (" ssim " in item) or (" edge " in item)
+        if acceptance == ACCEPTANCE_TWO_TIME and is_metric:
+            diagnostics.append(item)
+        else:
+            gating.append(item)
+
     return {
         "thresholds": th,
         "samples": rows,
         "two_time": two_rows,
         "bad": bad,
+        "acceptance": acceptance,
+        "diagnostics": diagnostics,
+        "gating": gating,
         "strict": bool(strict),
-        "ok": not bad,
+        "ok": not gating,
         "reference": ref_path,
         "overlay": overlay.summary() if overlay is not None else None,
     }
 
 
 def print_result(report: dict) -> None:
+    acc = report.get("acceptance", ACCEPTANCE_STRICT)
+    print("PICTURE acceptance %s%s"
+          % (acc, "" if acc == ACCEPTANCE_STRICT
+             else " (ssim/edge are non-gating diagnostics)"))
     print("PICTURE thresholds ssim=%.3f edge=%.3f two_time=%.3f"
           % (report["thresholds"]["ssim"], report["thresholds"]["edge"],
              report["thresholds"]["two_time"]))
@@ -775,18 +816,29 @@ def print_result(report: dict) -> None:
     for r in report["two_time"]:
         print("  %s/two_time score=%.3f (%d/%d)"
               % (r["shot"], r["score"], r["hits"], r["checks"]))
-    if report["bad"]:
-        bad = report["bad"]
-        metric_bad = [b for b in bad if "two_time" not in b]
+    diag = report.get("diagnostics") or []
+    if diag:
+        print("PICTURE diagnostic (non-gating, %d) " % len(diag)
+              + "; ".join(diag[:8]))
+    gating = report.get("gating")
+    if gating is None:
+        gating = report.get("bad") or []
+    if gating:
+        bad = list(gating)
         two_bad = [b for b in bad if "two_time" in b]
+        other_bad = [b for b in bad if "two_time" not in b]
         print("PICTURE fail (%d misses) " % len(bad)
-              + "; ".join((metric_bad[:8] + two_bad[:8])))
-    else:
+              + "; ".join((other_bad[:8] + two_bad[:8])))
+    elif acc == ACCEPTANCE_STRICT:
         print("PICTURE ok all metrics above thresholds")
+    else:
+        print("PICTURE ok two_time track above threshold "
+              "(%d ssim/edge diagnostics)" % len(diag))
 
 
 def gate_project(proj: Path, manifest=None, ref_video=None, timeline=None,
-                 subtitles=None, breakdown=None) -> dict:
+                 subtitles=None, breakdown=None,
+                 acceptance: str = ACCEPTANCE_STRICT) -> dict:
     """Run the full gate for a project.  Used by gate_stills and frames."""
     ref = reference_video(proj, ref_video)
     if isinstance(breakdown, (list, tuple)):
@@ -804,8 +856,10 @@ def gate_project(proj: Path, manifest=None, ref_video=None, timeline=None,
     if not ref:
         return {"ok": False, "bad": ["no reference video (reference.json source)"],
                 "samples": [], "two_time": [], "thresholds": thresholds(),
+                "acceptance": acceptance, "diagnostics": [],
+                "gating": ["no reference video (reference.json source)"],
                 "strict": True, "reference": "", "overlay": ov.summary()}
-    return evaluate(samples, ref, missing, overlay=ov)
+    return evaluate(samples, ref, missing, overlay=ov, acceptance=acceptance)
 
 
 def calibrate(ref_path: str, shots: list, n: int = 30, seed: int = 0) -> dict:
@@ -876,7 +930,21 @@ def main(argv=None) -> int:
     ap.add_argument("--json", help="write the report JSON here")
     ap.add_argument("--calibrate", action="store_true",
                     help="print reference-vs-reference baselines for --project")
+    ap.add_argument("--two-time-only", action="store_true",
+                    help="Option C acceptance: gate on two_time only; "
+                         "ssim/edge are printed as non-gating diagnostics")
+    ap.add_argument("--acceptance", choices=ACCEPTANCE_MODES,
+                    help="explicit acceptance mode (default: strict, or "
+                         "PICTURE_ACCEPTANCE)")
     args = ap.parse_args(argv)
+
+    acceptance = args.acceptance or os.environ.get("PICTURE_ACCEPTANCE", "")
+    if args.two_time_only:
+        acceptance = ACCEPTANCE_TWO_TIME
+    acceptance = acceptance or ACCEPTANCE_STRICT
+    if acceptance not in ACCEPTANCE_MODES:
+        ap.error("acceptance must be one of %s, not %r"
+                 % (", ".join(ACCEPTANCE_MODES), acceptance))
 
     if args.calibrate:
         if not args.project:
@@ -929,7 +997,7 @@ def main(argv=None) -> int:
         return 0
     report = gate_project(proj, args.manifest, args.ref_video,
                           timeline=args.timeline, subtitles=args.subtitles,
-                          breakdown=args.breakdown)
+                          breakdown=args.breakdown, acceptance=acceptance)
     print_result(report)
     if args.json:
         Path(args.json).write_text(json.dumps(report, indent=2) + "\n",
