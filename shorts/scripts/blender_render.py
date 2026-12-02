@@ -2,13 +2,20 @@
 """Blender picture path for frames.py.
 
 `renderer: blender` projects get scene/blender.json from compile.py.  This
-module renders that job through one headless Blender process.  It never reads
-or writes scene/EDIT.tsx; raea remains the default renderer.
+module renders that job through a bounded pool of headless Blender processes
+(`BLENDER_WORKERS`, default 4, clamped to 1..6).  The shot/frame list is split
+into contiguous chunks, one per process, so each frame is rendered once by one
+worker and output names stay the canonical frames/f_%05d.png (or the still
+names).  It never reads or writes scene/EDIT.tsx; raea remains the default
+renderer.
 
 Stills are one PNG per scene at 720x1280 (the project `res`).  A full render
-writes frames/f_%05d.png.  Assets are placeholders until the production soldier
-GLB and bunker set land; both are looked up by path and the primitives remain
-the fallback.
+writes frames/f_%05d.png.  Each frame is written to a `.part.png` sibling and
+atomically renamed, and frames/render.json records the look hash plus the
+frames that are done; a re-run of the same look skips them and completed frames
+are never deleted.  Assets are placeholders until the production soldier GLB
+and bunker set land; both are looked up by path and the primitives remain the
+fallback.
 """
 import inspect
 import json
@@ -27,6 +34,53 @@ GLB_PATHS = (
     str(ROOT.parent / "assets" / "blender" / "soldier.glb"),
     "/workspace/tools/thirdparty/soldier_test.glb",
 )
+
+# Bounded worker pool: the box has 12 cores but one other Blender (the MCP
+# bridge) and 25 GB free; a measured EEVEE worker peaks at 0.6-0.7 GB, so 4
+# fits in ~2.2 GB and 6 is the ceiling.  The measured 12-frame run, including
+# the GPU-bound finding, is in tmp/t61/REPORT.md.
+DEFAULT_WORKERS = 4
+MAX_WORKERS = 6
+
+
+def worker_count() -> int:
+    """BLENDER_WORKERS -> clamped worker count (default 4, range 1..6)."""
+    raw = os.environ.get("BLENDER_WORKERS")
+    try:
+        n = int(str(raw).strip())
+    except (TypeError, ValueError):
+        n = DEFAULT_WORKERS
+    return max(1, min(MAX_WORKERS, n))
+
+
+def worker_threads(workers: int) -> int:
+    """Threads per Blender process so the pool plus the MCP bridge fit the box.
+
+    EEVEE happily takes every core per process; four such processes thrash.
+    Leave one core to the resident MCP bridge and split the rest evenly.
+    """
+    cores = os.cpu_count() or 8
+    usable = max(1, cores - 1)
+    return max(1, min(cores, usable // max(1, int(workers))))
+
+
+def plan_chunks(items: list, workers: int) -> list:
+    """Split `items` into contiguous, disjoint chunks, one per worker.
+
+    Deterministic: the first len(items) % workers chunks take one extra item.
+    Order is preserved, so a chunk's frames stay consecutive and the union of
+    all chunks is exactly `items` with no duplicates.
+    """
+    if not items:
+        return []
+    n = max(1, min(int(workers), len(items)))
+    base, rem = divmod(len(items), n)
+    chunks, start = [], 0
+    for i in range(n):
+        size = base + (1 if i < rem else 0)
+        chunks.append(items[start:start + size])
+        start += size
+    return chunks
 
 
 def die(reason):
@@ -53,6 +107,57 @@ def soldier_glb() -> str:
         if cand and Path(cand).is_file():
             return cand
     return ""
+
+
+def checkpoint_path(proj: Path) -> Path:
+    return proj / "frames" / "render.json"
+
+
+def read_checkpoint(proj: Path) -> dict:
+    try:
+        data = json.loads(checkpoint_path(proj).read_text())
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def write_checkpoint(proj: Path, look_hash: str, size, fps: int,
+                     total: int, done, workers: int) -> None:
+    """Atomically record the build hash and the frames that are completed."""
+    p = checkpoint_path(proj)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.parent / (p.name + ".tmp")
+    tmp.write_text(json.dumps({
+        "renderer": "blender", "lookHash": look_hash,
+        "size": [int(size[0]), int(size[1])], "fps": int(fps),
+        "count": int(total), "done": sorted(done),
+        "doneCount": len(done), "workers": int(workers),
+    }, indent=1))
+    os.replace(tmp, p)
+
+
+def complete(path: Path) -> bool:
+    """A frame is done only once it has been renamed off its `.part.png`."""
+    try:
+        return path.is_file() and path.stat().st_size > 0
+    except OSError:
+        return False
+
+
+def resume_done(proj: Path, shots: list, look_hash: str, size, fps: int) -> list:
+    """Output basenames a previous run of this exact build already finished.
+
+    The checkpoint's look hash/size/fps must all match; otherwise every frame
+    is re-rendered (atomically overwritten, never deleted).  File existence is
+    authoritative because frames are renamed into place only when complete, so
+    a worker killed mid-frame loses just that frame, not the chunk.
+    """
+    cp = read_checkpoint(proj)
+    if (not look_hash or cp.get("lookHash") != look_hash
+            or cp.get("size") != [int(size[0]), int(size[1])]
+            or int(cp.get("fps") or -1) != int(fps)):
+        return []
+    return [Path(s["out"]).name for s in shots if complete(Path(s["out"]))]
 
 
 def eval_actor_path(a: dict, now: float):
@@ -159,19 +264,19 @@ def _shots_stills(job: dict, proj: Path) -> list:
     return shots
 
 
-def _shots_frames(job: dict, proj: Path) -> list:
+def _shots_frames(job: dict, proj: Path, total: int = 0) -> list:
     fmt = job.get("format") or {}
     w, h = int(fmt.get("width") or 720), int(fmt.get("height") or 1280)
     fps = int(fmt.get("fps") or 30)
     dur = float(fmt.get("dur") or 0)
-    total = int(round(dur * fps))
+    total = int(total or round(dur * fps))
     scenes = sorted(job.get("scenes") or [], key=lambda s: float(s.get("t0") or 0))
     if not scenes or total <= 0:
         die("job has no scenes or duration")
     out = proj / "frames"
     out.mkdir(parents=True, exist_ok=True)
-    for f in out.glob("f_*.png"):
-        f.unlink()
+    # Completed frames are never deleted: the checkpoint decides what is done
+    # and the renderer only fills (or atomically overwrites) the missing ones.
     shots = []
     si = 0
     for i in range(total):
@@ -185,9 +290,7 @@ def _shots_frames(job: dict, proj: Path) -> list:
     return shots
 
 
-def render(proj: Path, job: dict, shots: list) -> int:
-    if not Path(BLENDER_BIN).exists() and not shutil.which(BLENDER_BIN):
-        die("blender binary not found at " + BLENDER_BIN)
+def _payload(job: dict, shots: list, chunk=None) -> dict:
     payload = {
         "renderer": "blender",
         "palette": {
@@ -198,40 +301,153 @@ def render(proj: Path, job: dict, shots: list) -> int:
         "soldier_glb": soldier_glb(),
         "shots": shots,
     }
-    job_file = Path(tempfile.mkstemp(prefix="bunker_job_", suffix=".json")[1])
-    script_file = Path(tempfile.mkstemp(prefix="bunker_render_", suffix=".py")[1])
-    try:
-        job_file.write_text(json.dumps(payload))
-        script_file.write_text(
-            RENDER_SCRIPT.replace("@@ACTOR_POSE@@", _injected()))
-        cmd = [BLENDER_BIN, "-b", "--factory-startup", "--python", str(script_file),
-               "--", str(job_file)]
-        r = subprocess.run(cmd, capture_output=True, text=True)
-        text = (r.stdout + r.stderr).strip()
-        if r.returncode != 0:
-            tail = [l for l in text.splitlines() if l.strip()][-6:]
-            die("blender exited %d | %s" % (r.returncode, " | ".join(tail)))
-        missing = [s["out"] for s in shots if not Path(s["out"]).is_file()]
-        if missing:
-            tail = [l for l in text.splitlines() if l.strip()][-4:]
-            die("blender wrote %d of %d | missing %s | %s"
-                % (len(shots) - len(missing), len(shots), missing[0],
-                   " | ".join(tail)))
+    if chunk:
+        payload["chunk"] = chunk
+    return payload
+
+
+def _tail(text: str, lines: int = 6) -> str:
+    return " | ".join([l.strip() for l in text.splitlines() if l.strip()][-lines:])
+
+
+def render(proj: Path, job: dict, shots: list, look_hash: str = "",
+           stills: bool = False, workers: int = 0, threads: int = 0) -> int:
+    """Render `shots` in up to BLENDER_WORKERS headless Blender processes.
+
+    Frames are partitioned into contiguous chunks (see plan_chunks), so every
+    output path is produced by exactly one process.  Any worker failure fails
+    the run and names the failing chunk; successful chunks are checkpointed so
+    the next run resumes from them.
+    """
+    if not Path(BLENDER_BIN).exists() and not shutil.which(BLENDER_BIN):
+        die("blender binary not found at " + BLENDER_BIN)
+    fmt = job.get("format") or {}
+    size = (int(shots[0]["w"]), int(shots[0]["h"]))
+    fps = int(fmt.get("fps") or 30)
+    done = [] if stills else resume_done(proj, shots, look_hash, size, fps)
+    done_set = set(done)
+    todo = [s for s in shots if Path(s["out"]).name not in done_set]
+    n_workers = workers or worker_count()
+    n_workers = max(1, min(n_workers, len(todo) or 1))
+    chunks = plan_chunks(todo, n_workers)
+    if done:
+        print("STEP blender resume %d done, %d to render"
+              % (len(done), len(todo)))
+    if not todo:
         return 0
-    finally:
-        for f in (job_file, script_file):
+    # A hard-killed worker can leave a `.part.png` behind; it was never a
+    # completed frame, so it is safe to drop before (re)trying that frame.
+    for s in todo:
+        try:
+            Path(str(s["out"]) + ".part.png").unlink()
+        except OSError:
+            pass
+
+    script_file = Path(tempfile.mkstemp(prefix="bunker_render_", suffix=".py")[1])
+    script_file.write_text(RENDER_SCRIPT.replace("@@ACTOR_POSE@@", _injected()))
+    try:
+        n_threads = int(threads or os.environ.get("BLENDER_THREADS") or 0)
+    except ValueError:
+        n_threads = 0
+    n_threads = max(1, min(os.cpu_count() or 8,
+                           n_threads or worker_threads(n_workers)))
+    if n_workers > 1:
+        print("STEP blender pool %d workers x %d threads"
+              % (n_workers, n_threads))
+    procs, done_now = [], set(done)
+    if not stills:
+        # Record the build hash before the first frame so a run killed mid-pool
+        # can still resume: matched hash + an on-disk complete frame means done.
+        write_checkpoint(proj, look_hash, size, fps, len(shots), done_now,
+                         len(chunks))
+    try:
+        for i, chunk in enumerate(chunks):
+            payload = _payload(job, chunk, {"index": i, "count": len(chunks),
+                                            "total": len(shots)})
+            job_file = Path(tempfile.mkstemp(prefix="bunker_job_%d_" % i,
+                                             suffix=".json")[1])
+            job_file.write_text(json.dumps(payload))
+            log_file = Path(tempfile.mkstemp(prefix="bunker_log_%d_" % i,
+                                             suffix=".log")[1])
+            log = log_file.open("w")
+            cmd = [BLENDER_BIN, "-b", "-t", str(n_threads), "--factory-startup",
+                   "--python", str(script_file), "--", str(job_file)]
+            p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT,
+                                 text=True)
+            log.close()
+            procs.append({"i": i, "chunk": chunk, "job": job_file,
+                          "log": log_file, "proc": p})
+            print("STEP blender worker %d/%d frames %s..%s (%d frames)"
+                  % (i + 1, len(chunks),
+                     Path(chunk[0]["out"]).name,
+                     Path(chunk[-1]["out"]).name, len(chunk)))
+
+        failures = []
+        for w in procs:
+            rc = w["proc"].wait()
+            text = ""
             try:
-                f.unlink()
+                text = w["log"].read_text()
             except OSError:
                 pass
+            missing = [s["out"] for s in w["chunk"]
+                       if not complete(Path(s["out"]))]
+            if rc != 0 or missing:
+                failures.append((w["i"], len(chunks), rc, missing, text))
+            else:
+                done_now.update(Path(s["out"]).name for s in w["chunk"])
+                print("STEP blender worker %d/%d done %d frames"
+                      % (w["i"] + 1, len(chunks), len(w["chunk"])))
+            if not stills:
+                write_checkpoint(proj, look_hash, size, fps, len(shots),
+                                 done_now, len(chunks))
+        if failures:
+            for i, n, rc, missing, text in failures:
+                why = ("exited %d" % rc if rc != 0
+                       else "wrote %d of %d, missing %s"
+                       % (len(chunks[i]) - len(missing), len(chunks[i]),
+                          Path(missing[0]).name))
+                print("STEP fail blender chunk %d/%d %s | %s"
+                      % (i + 1, n, why, _tail(text, 4)))
+            print("STEP fail blender %d of %d chunks failed: %s"
+                  % (len(failures), len(chunks),
+                     ",".join("%d/%d" % (i + 1, n)
+                              for i, n, _, _, _ in failures)))
+            return 1
+        return 0
+    finally:
+        for w in procs:
+            if w["proc"].poll() is None:
+                w["proc"].kill()
+                w["proc"].wait()
+            for f in (w["job"], w["log"]):
+                try:
+                    f.unlink()
+                except OSError:
+                    pass
+        try:
+            script_file.unlink()
+        except OSError:
+            pass
 
 
-def main(proj: Path, look: dict, stills: bool = False) -> int:
+def main(proj: Path, look: dict, stills: bool = False, total: int = 0) -> int:
     job = load_job(proj)
-    shots = _shots_stills(job, proj) if stills else _shots_frames(job, proj)
+    look_hash = str(look.get("lookHash") or "")
+    shots = (_shots_stills(job, proj) if stills
+             else _shots_frames(job, proj, total))
     if not shots:
         die("no scenes to render")
-    rc = render(proj, job, shots)
+    if not stills:
+        pre = sum(1 for s in shots if complete(Path(s["out"])))
+        if pre == len(shots) and resume_done(proj, shots, look_hash,
+                                             (shots[0]["w"], shots[0]["h"]),
+                                             int((job.get("format") or {})
+                                                 .get("fps") or 30)):
+            print("STEP ok frames skip %d (look unchanged)" % pre)
+        rc = render(proj, job, shots, look_hash, stills=False)
+    else:
+        rc = render(proj, job, shots, look_hash, stills=True)
     if rc != 0:
         return rc
     if stills:
@@ -247,16 +463,20 @@ def main(proj: Path, look: dict, stills: bool = False) -> int:
         for f in pngs:
             shutil.copy2(f, prev / f.name)
         (out / "stills.json").write_text(json.dumps(
-            {"renderer": "blender", "lookHash": look.get("lookHash", ""),
+            {"renderer": "blender", "lookHash": look_hash,
              "count": n, "size": [w, h]}, indent=1))
         print("STEP ok stills %d %s %dx%d" % (n, out, w, h))
         return 0 if n == len(job.get("scenes") or []) else 1
     fmt = job.get("format") or {}
     w, h = int(fmt.get("width") or 720), int(fmt.get("height") or 1280)
     fps = int(fmt.get("fps") or 30)
-    n = len(list((proj / "frames").glob("f_*.png")))
+    missing = [s["out"] for s in shots if not complete(Path(s["out"]))]
+    if missing:
+        die("blender wrote %d of %d | missing %s"
+            % (len(shots) - len(missing), len(shots), missing[0]))
+    n = len(shots)
     (proj / "frames" / "frames.json").write_text(json.dumps(
-        {"renderer": "blender", "lookHash": look.get("lookHash", ""),
+        {"renderer": "blender", "lookHash": look_hash,
          "count": n, "fps": fps, "size": [w, h]}, indent=1))
     print("STEP ok frames %d png blender %dx%d %dfps" % (n, w, h, fps))
     return 0
@@ -266,6 +486,7 @@ RENDER_SCRIPT = r'''
 import bpy
 import json
 import math
+import os
 import sys
 from mathutils import Vector
 
@@ -509,14 +730,26 @@ def apply(sc):
         root.rotation_euler = (0.0, 0.0, yaw)
 
 
+chunk = JOB.get("chunk") or {"index": 0, "count": 1, "total": len(JOB["shots"])}
+rendered = 0
 for shot in JOB["shots"]:
     sc = dict(shot["scene"])
     sc["_now"] = shot["time"]
     apply(sc)
     scene.render.resolution_x = int(shot["w"])
     scene.render.resolution_y = int(shot["h"])
-    scene.render.filepath = shot["out"]
+    out = shot["out"]
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    part = out + ".part.png"
+    scene.render.filepath = part
     bpy.ops.render.render(write_still=True)
+    if not os.path.isfile(part) or os.path.getsize(part) == 0:
+        print("BLENDER_MISSING %s" % out)
+        sys.exit(3)
+    os.replace(part, out)
+    rendered += 1
 
-print("BLENDER_DONE %d" % len(JOB["shots"]))
+print("BLENDER_DONE chunk=%d/%d rendered=%d total=%d"
+      % (int(chunk["index"]) + 1, int(chunk["count"]), rendered,
+         int(chunk["total"])))
 '''
