@@ -48,6 +48,19 @@ def link_media(proj: Path, spec_p: Path) -> None:
                     shutil.copy2(f, target)
 
 
+def project_renderer(proj: Path) -> str:
+    """project.yaml renderer -> "raea" (default) or "blender"."""
+    pj = proj / "project.yaml"
+    if not pj.exists():
+        return "raea"
+    for line in pj.read_text(errors="replace").splitlines():
+        key, sep, val = line.partition(":")
+        if sep and key.strip() == "renderer":
+            name = val.split("#", 1)[0].strip().strip("'\"").lower()
+            return name or "raea"
+    return "raea"
+
+
 def stills(proj: Path, look: dict, comp: Path) -> int:
     """One frame per beat, for looking at the film before paying for the render."""
     fmt = look.get("format") or {}
@@ -137,6 +150,9 @@ def server_up():
 
 def main(proj: Path) -> int:
     look = json.loads((proj / "look.json").read_text())
+    if project_renderer(proj) == "blender":
+        import blender_render
+        return blender_render.main(proj, look, stills=("--stills" in sys.argv))
     spec_p = proj / "scene" / "spec.json"
     entry_src = Path("/workspace/shorts/kit/entry.tsx")
     if spec_p.exists() and entry_src.exists():

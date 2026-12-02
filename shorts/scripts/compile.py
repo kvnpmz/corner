@@ -35,7 +35,7 @@ DEVICE_WORDS = (
 
 
 V2_KINDS = ("sphere", "human", "bat", "arrow", "cone", "block", "glb",
-            "tank", "car")
+            "tank", "car", "soldier")
 CAM_TYPES = ("tactical", "three_quarter", "over_shoulder", "cut_in", "arc",
              "follow")
 SHOT_TO_CAM = {"reveal": "three_quarter", "detail": "cut_in", "arc": "arc",
@@ -67,6 +67,9 @@ def main(proj: Path) -> int:
     if not pj.exists():
         die("no project.yaml in " + str(proj))
     p = yaml.safe_load(pj.read_text()) or {}
+    renderer = str(p.get("renderer") or "raea").strip().lower() or "raea"
+    if renderer not in ("raea", "blender"):
+        die("unknown renderer " + renderer + "; try raea, blender")
     fmt = dict(CFG["format"])
     presets, shots = CFG["presets"], CFG["shots"]
     scenes = p.get("scenes") or []
@@ -183,20 +186,27 @@ def main(proj: Path) -> int:
     if not n:
         die("no clauses")
     story, beats, t = [], [], 0.0
+    blender_scenes = []
     for i, c in enumerate(cs):
         s = source.get(c.get("scene", ""), {})
         shot = c.get("shot") or s.get("shot") or "wide"
         pr = presets[shot]
         words = str(c.get("text", "")).split()
-        d = max(2.0, min(3.0, len(words) / 2.65 + 0.18))
-        if i == n - 1:
-            d = max(2.0, target - t)
-        d = min(d, max(0.5, max_dur - t))
+        ref0, ref1 = c.get("ref_t0"), c.get("ref_t1")
+        if ref0 is not None and ref1 is not None:
+            start = float(ref0)
+            d = max(0.05, float(ref1) - start)
+        else:
+            start = t
+            d = max(2.0, min(3.0, len(words) / 2.65 + 0.18))
+            if i == n - 1:
+                d = max(2.0, target - t)
+            d = min(d, max(0.5, max_dur - t))
         text = " ".join(words)
         cid = c.get("id") or "c%02d" % (i + 1)
         words_out = [{"word": w,
-                      "start": round(t + d * j / max(len(words), 1), 3),
-                      "end": round(t + d * (j + 1) / max(len(words), 1), 3)}
+                      "start": round(start + d * j / max(len(words), 1), 3),
+                      "end": round(start + d * (j + 1) / max(len(words), 1), 3)}
                      for j, w in enumerate(words)]
         camera = {k: float(s.get(k, pr[k])) for k in
                   ("az0", "az1", "rad0", "rad1", "dy0", "dy1", "fov0", "fov1")}
@@ -224,9 +234,9 @@ def main(proj: Path) -> int:
             for k in CAM_CUE:
                 if k in cc_raw:
                     camera_cue[k] = float(cc_raw[k])
-        story.append({"id": cid, "start": round(t, 3), "dur": round(d, 3),
-                      "shot": shot, "text": text, "clause_start": round(t, 3),
-                      "clause_end": round(t + d, 3),
+        story.append({"id": cid, "start": round(start, 3), "dur": round(d, 3),
+                      "shot": shot, "text": text, "clause_start": round(start, 3),
+                      "clause_end": round(start + d, 3),
                       "visual_prompt": s.get("visual_prompt") or text,
                       "pose": pose, "cues": cues, "camera_cue": camera_cue,
                       "props": beat_props(s), "marks": list(s.get("marks") or []),
@@ -249,7 +259,7 @@ def main(proj: Path) -> int:
                 if not isinstance(it, dict) or it.get("kind") not in ANNOT_KINDS:
                     die("scene s%d annot kind %s not in %s"
                         % (i + 1, (it or {}).get("kind"), ", ".join(ANNOT_KINDS)))
-        beat = {"t0": round(t, 3), "t1": round(t + d, 3), "pivot": pr["pivot"],
+        beat = {"t0": round(start, 3), "t1": round(start + d, 3), "pivot": pr["pivot"],
                 "ease": ease, "shake": camera["shake"],
                 "text": text, "device": device,
                 "visual_prompt": s.get("visual_prompt") or text,
@@ -262,7 +272,23 @@ def main(proj: Path) -> int:
             beat["cam"] = cam2
             beat["annot"] = annot
         beats.append(beat)
-        t += d
+        if renderer == "blender":
+            rb = s.get("ref_bounds") or []
+            rt0 = s.get("ref_t0", rb[0] if len(rb) > 1 else None)
+            rt1 = s.get("ref_t1", rb[1] if len(rb) > 1 else None)
+            blender_scenes.append({
+                "id": cid,
+                "scene": str(s.get("id") or ""),
+                "t0": round(start, 3), "t1": round(start + d, 3),
+                "shot": shot, "text": text,
+                "visual_prompt": s.get("visual_prompt") or text,
+                "camera": dict((cam2 if v2 else s.get("cam")) or {}),
+                "actor_states": dict(s.get("actor_states") or {}),
+                "ref_t0": rt0, "ref_t1": rt1,
+                "props": beat_props(s),
+                "words": words_out,
+            })
+        t = start + d
 
     look = {
         "id": pid, "format": fmt, "runtime": {"name": profile, **bounds},
@@ -283,9 +309,7 @@ def main(proj: Path) -> int:
         look["caption"].setdefault("y", 0.795)
         look["caption"].setdefault(
             "emphasis", [str(x).upper() for x in (p.get("emphasis") or [])])
-    if str(p.get("renderer") or "").lower() == "raea":
-        look["v2"] = True
-    if str(p.get("renderer") or "").lower() == "raea":
+    if renderer in ("raea", "blender"):
         look["v2"] = True
     look["lookHash"] = hashlib.sha256(
         json.dumps(look, sort_keys=True).encode()).hexdigest()[:16]
@@ -332,6 +356,7 @@ def main(proj: Path) -> int:
 
     spec = {
         "id": pid,
+        "renderer": renderer,
         "format": {"width": fmt["width"], "height": fmt["height"],
                    "fps": fmt["fps"], "dur": round(t, 3)},
         "look": {"runtime": profile, "res": profile_res},
@@ -359,6 +384,23 @@ def main(proj: Path) -> int:
         "dur": round(t, 3), "min_dur": float(bounds["min"]),
         "max_dur": max_dur, "runtime": profile, "draft": is_draft,
         "res": profile_res, "scenes": story}, indent=1))
+    if renderer == "blender":
+        job = {
+            "id": pid, "renderer": "blender", "res": profile_res,
+            "format": dict(spec["format"]),
+            "actors": actors, "set": set_spec, "rig": spec["rig"],
+            "look": {"floor": look["floor"], "light": look["light"],
+                     "quality": quality},
+            "scenes": blender_scenes,
+        }
+        (proj / "scene" / "blender.json").write_text(json.dumps(job, indent=1))
+        print("STEP ok compile blender job %d scenes %dx%d -> %s"
+              % (len(blender_scenes), fmt["width"], fmt["height"],
+                 proj / "scene" / "blender.json"))
+    else:
+        stale = proj / "scene" / "blender.json"
+        if stale.exists():
+            stale.unlink()
     print("STEP ok compile %d scenes %s %dx%d %s"
           % (len(story), look["lookHash"], fmt["width"], fmt["height"],
              "draft" if is_draft else profile_res))
