@@ -151,10 +151,30 @@ def main() -> int:
         common.box(name, tuple(float(s) * scale for s in size), P(centre), mat, bevel=bevel)
 
     # --- tan architecture -------------------------------------------------
-    B("tan_floor", (40.0, 30.0, 0.3), (3.43, -4.0, -0.15), mats["tan"])
+    # t58: the tan floor is shortened along +X so it no longer reaches the
+    # top-right corner of frame (the reference has lattice sky there).
+    fx = float(os.environ.get("T58_FLOOR_X", "34.0"))
+    B("tan_floor", (fx, 30.0, 0.3), (3.43 - (40.0 - fx) / 2.0, -4.0, -0.15),
+      mats["tan"])
     # Tall wall along +Y at constant x: its top edge is the reference skyline.
-    B("tan_wall", (0.6, 11.0, 1.85), (3.4, 1.5, 0.925), mats["tan"])
+    # t58 layout correction: the near (frame-left) end is shortened so the
+    # white mass can own the upper-left band instead of the wall's top face.
+    tan_y0 = float(os.environ.get("T58_TAN_Y0", "1.6"))
+    tan_h = float(os.environ.get("T58_TAN_H", "1.4"))
+    B("tan_wall", (0.6, 7.0 - tan_y0, tan_h),
+      (3.4, (7.0 + tan_y0) / 2.0, tan_h / 2.0), mats["tan"])
+    B("tan_wall_near", (0.6, tan_y0 + 4.0, 1.0),
+      (3.4, (tan_y0 - 4.0) / 2.0, 0.5), mats["tan"])
     B("tan_wall_base", (0.8, 11.0, 0.9), (3.5, 1.5, 0.45), mats["tan"], bevel=0.03)
+    # White mass, upper-left: it is the shortened wall's near end, raised above
+    # the tan section so the bright band lands at screen y 0.11-0.29.
+    B("white_upper",
+      (float(os.environ.get("T58_W_SIZE_X", "0.4")),
+       float(os.environ.get("T58_W_SIZE_Y", "0.8")),
+       float(os.environ.get("T58_W_SIZE_Z", "0.58"))),
+      (float(os.environ.get("T58_W_X", "3.0")),
+       float(os.environ.get("T58_W_Y", "3.0")),
+       float(os.environ.get("T58_W_Z", "2.04"))), mats["white"], bevel=0.02)
 
     # --- white stair run (treads long along X, run along +Y) --------------
     for i in range(8):
@@ -173,7 +193,7 @@ def main() -> int:
 
 
     # --- near floor: tan left, grey right --------------------------------
-    B("grey_floor", (2.5, 2.3, 0.22), (2.4, -0.40, 0.11), mats["grey"])
+    B("grey_floor", (2.1, 2.0, 0.22), (2.4, -0.40, 0.11), mats["grey"])
     B("tan_apron", (6.0, 3.0, 0.2), (-0.6, -0.6, 0.1), mats["tan"])
 
     # --- blue lattice: the y=22 sky wall plus the horizontal lattice floor
@@ -219,14 +239,24 @@ def main() -> int:
     soldier_px, soldier_centre = place_soldier(glb, f, right, up, fwd, loc, P, scale)
     bpy.context.view_layer.update()
     sw = bpy.data.objects["soldier"].location.copy()
+    if os.environ.get("T58_DEBUG"):
+        print("DEBUG soldier_local",
+              [round(v, 3) for v in ((sw - Vector(g)) / scale + Vector(g0))])
     # Dark alcove immediately image-left of the actor, behind him, with shelves.
-    common.box("dark_alcove", (1.3, 0.5, 2.0), (sw.x - 1.15, sw.y + 0.60, sw.z + 0.85),
+    # t58 layout correction: raised to screen y 0.28-0.60 (it sat ~0.31 frame
+    # heights too low) and narrowed to screen x 0.05-0.25.
+    az0 = float(os.environ.get("T58_ALC_Z0", "3.40"))
+    az1 = float(os.environ.get("T58_ALC_Z1", "3.90"))
+    acz = (az0 + az1) / 2.0
+    ah = az1 - az0
+    acx = float(os.environ.get("T58_ALC_DX", "-0.35"))
+    common.box("dark_alcove", (1.17, 0.5, ah), (sw.x + acx, sw.y + 0.60, acz),
                mats["dark"])
-    common.box("dark_side", (0.35, 1.4, 1.9), (sw.x - 1.65, sw.y + 0.25, sw.z + 0.8),
-               mats["dark"])
-    for j, dz in enumerate((0.30, 0.75, 1.20)):
+    common.box("dark_side", (0.35, 1.4, ah * 0.95),
+               (sw.x + acx - 0.50, sw.y + 0.25, acz - 0.05), mats["dark"])
+    for j, dz in enumerate((0.30, 0.60, 0.90)):
         common.box("grey_shelf_%d" % j, (0.85, 0.22, 0.06),
-                   (sw.x - 1.15, sw.y + 0.42, sw.z + dz), mats["grey"])
+                   (sw.x + acx, sw.y + 0.42, az0 + dz * ah), mats["grey"])
 
     anchor = {
         "tread_edges_plus_X": [round(WIDTH / 2.0 + f * right.x / fwd.x, 2),
@@ -255,6 +285,16 @@ def main() -> int:
     print("CONFIG " + json.dumps(report, indent=1))
 
     if "--probe" in sys.argv:
+        if os.environ.get("T58_DEBUG"):
+            deps = bpy.context.evaluated_depsgraph_get()
+            for nu, nv in ((0.1, 0.2), (0.1, 0.3), (0.15, 0.45), (0.1, 0.6),
+                           (0.1, 0.8), (0.3, 0.3), (0.6, 0.3), (0.1, 0.55)):
+                u, v = nu * WIDTH, nv * HEIGHT
+                d = (right * ((u - WIDTH / 2.0) / f)
+                     + up * (-(v - HEIGHT / 2.0) / f) + fwd).normalized()
+                hit, p, _n, _i, obj, _m = bpy.context.scene.ray_cast(deps, loc, d)
+                print("DEBUG ray", nu, nv, obj.name if hit else None,
+                      [round(c, 2) for c in p] if hit else None)
         print("PROBE " + json.dumps(probe(f, right, up, fwd, loc), indent=1))
         return 0
 
