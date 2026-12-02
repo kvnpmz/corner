@@ -144,6 +144,15 @@ extensions:
     - /workspace/shorts/ref/fs-ytP2dzZs/boards
     timeout: 300
     bundled: false
+  blender:
+    enabled: true
+    type: stdio
+    name: blender
+    description: MCP for Blender - drive Blender headless (bpy code, scene inspect, 3D asset generation)
+    display_name: Blender
+    cmd: /workspace/tools/blender-mcp/run.sh
+    timeout: 300
+    bundled: false
 active_provider: opencode_go
 providers:
   custom_deepseek:
