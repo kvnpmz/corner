@@ -123,6 +123,20 @@ def decode(bgr: np.ndarray, min_share: float = 0.0025):
                         "rgb": [int(round(v)) for v in mean[::-1]],
                         "area": round(float(area) / (h * w), 5)})
     out.sort(key=lambda r: -r["area"])
+
+    # The toy soldier is the one small blue patch that sits inside the frame
+    # instead of running along the sky; re-label it so the set builder leaves
+    # a hole there and bunker.py places the GLB in it.
+    if soldier is None:
+        inner = [r for r in out if r["name"] == "blue" and 0.004 < r["area"] < 0.05
+                 and r["bbox"][0] > 0.02 and r["bbox"][2] < 0.98
+                 and r["bbox"][1] > 0.06 and r["bbox"][3] < 0.94]
+        if inner:
+            c = max(inner, key=lambda r: r["area"])
+            c["name"] = SOLDIER
+            x0, y0, x1, y1 = c["bbox"]
+            soldier = {"bbox": c["bbox"], "centre": [(x0 + x1) / 2.0, (y0 + y1) / 2.0],
+                       "share": c["area"]}
     return {"regions": out, "soldier": soldier}
 
 

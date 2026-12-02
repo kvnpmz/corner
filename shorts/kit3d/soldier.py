@@ -65,6 +65,38 @@ def _build_soldier(mats, pose: str = "aim"):
         parts.append(obj)
         return obj
 
+    if pose == "crouch":
+        # Folded low over the knees, arms tucked to the chest: no splayed
+        # silhouette, the back and helmet carry the read from a high camera.
+        add(common.box("abdomen", (0.30, 0.22, 0.20), (0.0, 0.02, 0.62), suit, bevel=0.04))
+        add(common.box("belt", (0.32, 0.22, 0.06), (0.0, 0.03, 0.55), dark, bevel=0.02))
+        add(common.box("chest", (0.40, 0.26, 0.36), (0.0, -0.12, 0.86), blue,
+                       rotation=(0.95, 0.0, 0.0), bevel=0.05))
+        add(common.box("backpack", (0.26, 0.18, 0.30), (0.0, 0.10, 0.90), dark,
+                       rotation=(0.95, 0.0, 0.0), bevel=0.04))
+        add(common.sphere("head", 0.105, (0.0, -0.36, 1.02), suit))
+        add(common.sphere("helmet", 0.135, (0.0, -0.36, 1.05), blue))
+        add(common.cylinder("helmet_brim", 0.15, 0.025, (0.0, -0.38, 1.00), blue,
+                            rotation=(0.10, 0.0, 0.0), vertices=24))
+        for side, sx in (("l", -0.10), ("r", 0.10)):
+            add(common.box("thigh_" + side, (0.145, 0.42, 0.16), (sx, -0.16, 0.56),
+                           suit, bevel=0.04))
+            add(common.box("knee_" + side, (0.12, 0.13, 0.11), (sx, -0.36, 0.48),
+                           blue, bevel=0.03))
+            add(common.box("shin_" + side, (0.13, 0.14, 0.30), (sx, -0.38, 0.28),
+                           suit, bevel=0.04))
+            add(common.box("boot_" + side, (0.15, 0.24, 0.14), (sx, -0.40, 0.08),
+                           blue, bevel=0.03))
+            add(common.box("upperarm_" + side, (0.11, 0.13, 0.26), (sx * 2.3, -0.10, 0.80),
+                           suit, rotation=(0.85, 0.0, 0.0), bevel=0.03))
+            add(common.box("forearm_" + side, (0.10, 0.22, 0.10), (sx * 1.7, -0.26, 0.74),
+                           suit, rotation=(0.30, 0.0, 0.0), bevel=0.03))
+        add(common.box("rifle_body", (0.07, 0.50, 0.09), (0.10, -0.26, 0.86), dark, bevel=0.012))
+        add(common.cylinder("rifle_barrel", 0.028, 0.38, (0.10, -0.66, 0.87), dark,
+                            rotation=(math.pi / 2, 0.0, 0.0), vertices=12))
+        return parts
+
+
     # Torso.
     add(common.box("chest", (0.40, 0.24, 0.34), (0.0, 0.0, 1.26), blue, bevel=0.05))
     add(common.box("abdomen", (0.30, 0.20, 0.18), (0.0, 0.0, 1.03), suit, bevel=0.04))
@@ -139,14 +171,17 @@ def _join(objs):
     return obj
 
 
-def build(obj_path: str = BASE_OBJ, colour: str = BLUE):
+def build(obj_path: str = BASE_OBJ, colour: str = BLUE, pose: str = "aim"):
     common.reset()
     body = _import_base(obj_path)
+    if pose == "crouch":
+        body.scale = (1.0, 1.0, 0.60)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     blue = common.material("armour_blue", colour, ARMOUR_ROUGHNESS, metallic=0.15)
     suit = common.material("suit_blue", SUIT, 0.55)
     dark = common.material("suit_dark", DARK, 0.45)
     body.data.materials.append(suit)
-    parts = _build_soldier((blue, suit, dark), pose="aim")
+    parts = _build_soldier((blue, suit, dark), pose=pose)
     soldier = _join([body] + parts)
 
     # Origin at the feet, facing -Y.
@@ -155,8 +190,8 @@ def build(obj_path: str = BASE_OBJ, colour: str = BLUE):
     return soldier
 
 
-def export(glb: str, obj_path: str = BASE_OBJ, colour: str = BLUE):
-    build(obj_path, colour)
+def export(glb: str, obj_path: str = BASE_OBJ, colour: str = BLUE, pose: str = "aim"):
+    build(obj_path, colour, pose)
     os.makedirs(os.path.dirname(os.path.abspath(glb)), exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=glb, export_format="GLB",
                               export_apply=True, use_selection=False)
@@ -182,7 +217,7 @@ def main() -> int:
     glb = common.arg("--glb") or os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                               "out", "soldier.glb")
     obj_path = common.arg("--obj") or BASE_OBJ
-    export(glb, obj_path)
+    export(glb, obj_path, pose=common.arg("--pose") or "aim")
     return 0
 
 
