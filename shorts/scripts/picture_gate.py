@@ -54,6 +54,46 @@ or both are above +tol, or both below -tol.  Tolerances:
 coverage 0.01, centroid x/y 0.02 (normalised frame units).
 ``score = hits / 6``.  Six checks per shot: 2 intervals x 3 descriptors.
 
+Sample placement (t67)
+----------------------
+Samples are the shot's *picture*, not its transitions.  For a shot with
+reference bounds ``t0..t1`` the three sample times are
+
+    margin = clamp(0.05 * (t1 - t0), 0.15 s, 0.30 s)
+    start  = t0 + margin
+    end    = t1 - margin
+    mid    = midpoint of [start, end]   (i.e. (t0 + t1) / 2 when symmetric)
+
+so every sample sits at least ``margin`` inside its shot.  A transition
+declared in the reference breakdown (``transition`` span, type not
+``cut``/``start``) can only widen the trim: the sample is pushed past the
+declared span plus ``TRANSITION_PAD`` (0.05 s).  A shot shorter than
+2 x 0.15 s cannot honour that floor; it keeps three distinct samples at
+20 % of its duration and is marked ``narrow`` (advisory, not a clean track).
+
+Samples carried in a manifest are the caller's explicit times and are not
+re-placed, but a still that ships a ``<still>.json`` sidecar with ``t`` is
+checked: if the still was rendered for a different time than the sample's
+``ref_t`` (more than one 30 fps frame away) the sample fails as *stale*
+instead of being silently re-labelled.  Discovered samples also carry the
+shot's ``window``; a manifest/discovered sample outside it is named.
+
+Overlay masking (t67)
+---------------------
+Burned-in subtitles / title cards are overlay, not picture.  Before the
+coverage/centroid descriptor is computed, the overlay rectangles active at
+that reference time are excluded from *both* the generated and the reference
+image, so the same pixels are ignored on both sides.  Rectangles come from
+the reference analysis ``analysis/packaging/timeline.json`` (each entry's
+normalised ``bbox``, entries with ``part_of_picture`` skipped); if only
+``analysis/packaging/subtitles.srt`` exists, the cue interval selects a text
+band *detected* on the reference frame (bright strokes with a dark outline).
+Rectangles are padded by ``MASK_PAD`` px at gate width for Sobel/blur
+leakage, and coverage/centroid are computed over the kept pixels only (the
+masked pixels are neither picture nor denominator).  ``PICTURE_MASK=0``
+disables masking for an A/B comparison; SSIM and edge are never masked (the
+frozen thresholds were calibrated on whole frames).
+
 Thresholds (calibrated on this reference, not guessed)
 -----------------------------------------------------
 Reference-vs-reference baselines, deterministic draws (seed 0) over the 14
@@ -94,6 +134,17 @@ C1 = (0.01 * 255) ** 2
 C2 = (0.03 * 255) ** 2
 EDGE_SIGMA = 1.0
 TWO_TIME_TOL = (0.01, 0.02, 0.02)  # coverage, centroid x, centroid y
+
+# Sample placement: keep >= margin inside each shot boundary (t67).
+SAMPLE_MARGIN_MIN = 0.15
+SAMPLE_MARGIN_FRAC = 0.05
+SAMPLE_MARGIN_MAX = 0.30
+TRANSITION_PAD = 0.05
+STALE_TOL = 1.0 / 30.0 + 1e-6      # one frame at 30 fps
+
+# Overlay masking: pad in px at gate width, and which timeline kinds are text.
+MASK_PAD = 6
+OVERLAY_KINDS = ("subtitle", "huazi", "label", "caption", "text")
 
 # Formula: (median_near + median_far) / 2; see module docstring.
 T_SSIM = 0.812
@@ -168,28 +219,220 @@ def edge_agreement(a: np.ndarray, b: np.ndarray) -> float:
     return float(2.0 * np.minimum(ga, gb).sum() / den)
 
 
-def descriptor(im: np.ndarray) -> tuple[float, float, float]:
-    """(coverage, centroid x, centroid y) for two-time consistency."""
+def _keep_mask(shape, boxes, pad: int = MASK_PAD) -> np.ndarray:
+    """Boolean mask of pixels to keep: everything outside the padded boxes."""
+    h, w = shape
+    keep = np.ones((h, w), dtype=bool)
+    for x, y, bw, bh in boxes:
+        x0 = int(min(w, max(0, round(float(x) * w) - pad)))
+        x1 = int(min(w, max(0, round((float(x) + float(bw)) * w) + pad)))
+        y0 = int(min(h, max(0, round(float(y) * h) - pad)))
+        y1 = int(min(h, max(0, round((float(y) + float(bh)) * h) + pad)))
+        if x1 > x0 and y1 > y0:
+            keep[y0:y1, x0:x1] = False
+    return keep
+
+
+def _transition_spans(entry) -> list[tuple[float, float]]:
+    """Declared (start, end) transition spans of one breakdown shot."""
+    if not isinstance(entry, dict):
+        return []
+    tr = entry.get("transition")
+    if not isinstance(tr, dict):
+        return []
+    if str(tr.get("type") or "") in ("", "cut", "start"):
+        return []
+    try:
+        a, b = float(tr["start"]), float(tr["end"])
+    except (KeyError, TypeError, ValueError):
+        return []
+    return [(a, b)] if b >= a else []
+
+
+def sample_times(t0, t1, transitions=()) -> dict:
+    """Interior sample times for one shot; see 'Sample placement' above.
+
+    ``transitions`` are declared (start, end) spans from the reference
+    breakdown; they widen the trim at the boundary they touch.
+    """
+    t0, t1 = float(t0), float(t1)
+    dur = max(1e-6, t1 - t0)
+    margin = min(SAMPLE_MARGIN_MAX,
+                 max(SAMPLE_MARGIN_MIN, dur * SAMPLE_MARGIN_FRAC))
+    narrow = dur < 2.0 * SAMPLE_MARGIN_MIN
+    if narrow:
+        margin = 0.20 * dur
+    trim_in = trim_out = 0.0
+    for a, b in transitions or ():
+        a, b = float(a), float(b)
+        if b <= t0 + 1e-9 or a >= t1 - 1e-9:
+            continue
+        if a <= t0 + 1e-9:
+            trim_in = max(trim_in, min(b, t1) - t0)
+        if b >= t1 - 1e-9:
+            trim_out = max(trim_out, t1 - max(a, t0))
+    lo = t0 + (max(margin, trim_in + TRANSITION_PAD) if trim_in else margin)
+    hi = t1 - (max(margin, trim_out + TRANSITION_PAD) if trim_out else margin)
+    if hi <= lo:
+        lo = hi = 0.5 * (t0 + t1)
+        narrow = True
+    return {"start": round(lo, 3), "mid": round(0.5 * (lo + hi), 3),
+            "end": round(hi, 3), "margin": round(margin, 3),
+            "window": [round(lo, 3), round(hi, 3)], "narrow": bool(narrow)}
+
+
+def parse_srt(path) -> list[tuple[float, float]]:
+    """Cue intervals from an .srt file (seconds)."""
+    import re
+    line_re = re.compile(
+        r"(\d+):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*"
+        r"(\d+):(\d{2}):(\d{2})[,.](\d{1,3})")
+    cues = []
+    text = Path(path).read_text(encoding="utf-8", errors="replace")
+    for m in line_re.finditer(text):
+        a = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) \
+            + int(m.group(4).ljust(3, "0")) / 1000.0
+        b = int(m.group(5)) * 3600 + int(m.group(6)) * 60 + int(m.group(7)) \
+            + int(m.group(8).ljust(3, "0")) / 1000.0
+        cues.append((a, b))
+    return sorted(cues)
+
+
+def text_band(im: np.ndarray, min_rows: int = 6):
+    """Detect a burned-in text band: bright strokes with a dark outline.
+
+    Returns a normalised (x, y, w, h) band, or None.  Used only when the
+    reference analysis ships subtitles without rectangle metadata.
+    """
+    g = gray(im)
+    h, w = g.shape
+    bright = g > 185
+    dark = g < 75
+    if bright.sum() < 20 or dark.sum() < 20:
+        return None
+    kernel = np.ones((3, 3), np.uint8)
+    near_dark = cv2.dilate(dark.astype(np.uint8), kernel).astype(bool)
+    counts = (bright & near_dark).sum(axis=1)
+    rows = np.where(counts > max(3, int(0.02 * w)))[0]
+    rows = rows[rows >= int(0.5 * h)]
+    if rows.size < min_rows:
+        return None
+    groups, cur = [], [int(rows[0])]
+    for y in rows[1:]:
+        if int(y) - cur[-1] <= 4:
+            cur.append(int(y))
+        else:
+            groups.append(cur)
+            cur = [int(y)]
+    groups.append(cur)
+    band = max(groups, key=len)
+    y0, y1 = band[0], band[-1] + 1
+    if y1 - y0 < min_rows or (y1 - y0) > 0.35 * h:
+        return None
+    return (0.0, round(y0 / float(h), 4), 1.0, round((y1 - y0) / float(h), 4))
+
+
+class OverlayMask:
+    """Overlay rectangles active at a reference time (see module docstring).
+
+    Timeline entries are authoritative: when any are loaded, a time with no
+    active entry has no overlay.  Only with srt-only evidence is a cue
+    interval used to detect a text band on the reference frame.
+    """
+
+    def __init__(self, events=(), cues=()):
+        self.events = [dict(e) for e in events]
+        self.cues = [(float(a), float(b)) for a, b in cues]
+        self.sources = []
+
+    @classmethod
+    def from_paths(cls, timeline=None, subtitles=None):
+        events, cues = [], []
+        if timeline and Path(timeline).is_file():
+            data = json.loads(Path(timeline).read_text(encoding="utf-8"))
+            rows = data if isinstance(data, list) else [
+                e for key in ("text", "stickers", "overlays")
+                for e in (data.get(key) or [])]
+            for e in rows:
+                if not isinstance(e, dict) or e.get("part_of_picture"):
+                    continue
+                if not e.get("bbox") or len(e["bbox"]) != 4:
+                    continue
+                if e.get("kind") and str(e["kind"]) not in OVERLAY_KINDS:
+                    continue
+                events.append(e)
+        if subtitles and Path(subtitles).is_file():
+            cues = parse_srt(subtitles)
+        obj = cls(events, cues)
+        obj.sources = [str(p) for p in (timeline, subtitles) if p]
+        return obj
+
+    def active(self) -> bool:
+        return bool(self.events or self.cues)
+
+    def boxes(self, t: float, im: np.ndarray) -> list:
+        """Normalised rectangles to exclude at time ``t``."""
+        if not self.active():
+            return []
+        t = float(t)
+        out = [tuple(float(v) for v in e["bbox"]) for e in self.events
+               if float(e.get("t0", 0.0)) - 1e-6 <= t
+               <= float(e.get("t1", 0.0)) + 1e-6]
+        if out or self.events:
+            return out
+        if any(a - 1e-6 <= t <= b + 1e-6 for a, b in self.cues):
+            band = text_band(im)
+            return [band] if band else []
+        return []
+
+    def summary(self) -> dict:
+        return {"sources": self.sources, "events": len(self.events),
+                "cues": len(self.cues), "active": self.active()}
+
+
+def descriptor(im: np.ndarray, boxes=None) -> tuple[float, float, float]:
+    """(coverage, centroid x, centroid y) for two-time consistency.
+
+    ``boxes`` are normalised overlay rectangles (x, y, w, h) excluded from
+    both the coverage denominator and the centroid, so a burned-in subtitle
+    cannot move either number.  Pixels are excluded, not filled.
+    """
     g = gradient(im)
-    total = float(g.sum())
-    cov = float((g > g.mean()).mean())
+    keep = _keep_mask(g.shape, boxes or ())
+    vals = g[keep]
+    if vals.size == 0:
+        return 0.0, 0.5, 0.5
+    cov = float((vals > vals.mean()).mean())
+    total = float(vals.sum())
     if total <= 1e-12:
         return cov, 0.5, 0.5
     h, w = g.shape
+    gm = g * keep
     xs = np.arange(w, dtype=np.float64)
     ys = np.arange(h, dtype=np.float64)
-    cx = float((g.sum(axis=0) * xs).sum() / total / max(1, w - 1))
-    cy = float((g.sum(axis=1) * ys).sum() / total / max(1, h - 1))
+    cx = float((gm.sum(axis=0) * xs).sum() / total / max(1, w - 1))
+    cy = float((gm.sum(axis=1) * ys).sum() / total / max(1, h - 1))
     return cov, cx, cy
 
 
-def two_time_consistency(gen: list[np.ndarray], ref: list[np.ndarray]) -> dict:
-    """Compare start/mid/end motion direction.  Returns score + detail."""
+def two_time_consistency(gen: list[np.ndarray], ref: list[np.ndarray],
+                         gen_boxes=None, ref_boxes=None) -> dict:
+    """Compare start/mid/end motion direction.  Returns score + detail.
+
+    ``ref_boxes`` is one overlay-box list per reference frame; by default the
+    same boxes are excluded from the generated frames too (the overlay is a
+    reference-layout artefact, absent from a clean render, so both sides must
+    be measured on the same picture pixels).
+    """
     if len(gen) != 3 or len(ref) != 3:
         return {"score": 0.0, "hits": 0, "checks": 6,
                 "error": "need exactly 3 generated and 3 reference frames"}
-    dg = [descriptor(x) for x in gen]
-    dr = [descriptor(x) for x in ref]
+    if ref_boxes is None:
+        ref_boxes = [(), (), ()]
+    if gen_boxes is None:
+        gen_boxes = ref_boxes
+    dg = [descriptor(x, b) for x, b in zip(gen, gen_boxes)]
+    dr = [descriptor(x, b) for x, b in zip(ref, ref_boxes)]
     hits, checks, detail = 0, 0, []
     for i in range(2):
         for k, name in enumerate(("coverage", "cx", "cy")):
@@ -265,8 +508,14 @@ def _find_still(proj: Path, idx: int, sid: str, tag: str):
     return None
 
 
-def discover_samples(proj: Path, manifest=None) -> tuple[list, list]:
-    """Return (samples, missing).  Manifest wins; otherwise spec+build dirs."""
+def discover_samples(proj: Path, manifest=None,
+                     breakdown=None) -> tuple[list, list]:
+    """Return (samples, missing).  Manifest wins; otherwise spec+build dirs.
+
+    Discovered samples are placed on the shot interior (``sample_times``) and
+    carry the ``window`` plus, when the still has a ``.json`` sidecar, the
+    ``rendered_t`` used to reject stale stills rather than re-label them.
+    """
     if manifest:
         data = json.loads(Path(manifest).read_text(encoding="utf-8"))
         rows = data.get("samples") if isinstance(data, dict) else data
@@ -284,19 +533,24 @@ def discover_samples(proj: Path, manifest=None) -> tuple[list, list]:
     if not spec_p.exists():
         return [], []
     scenes = json.loads(spec_p.read_text(encoding="utf-8")).get("scenes") or []
+    shots = breakdown or []
     samples, missing = [], []
     for i, sc in enumerate(scenes):
         sid = str(sc.get("id") or "s%d" % (i + 1))
         t0 = float(sc.get("ref_t0", sc.get("t0", 0.0)))
         t1 = float(sc.get("ref_t1", sc.get("t1", t0)))
-        tags = (("start", t0 + 0.05), ("mid", (t0 + t1) / 2.0),
-                ("end", max(t0 + 0.05, t1 - 0.05)))
-        for tag, t in tags:
+        times = sample_times(t0, t1, _transitions_for(shots, i, t0, t1))
+        for tag in ("start", "mid", "end"):
+            t = times[tag]
             still = _find_still(proj, i, sid, tag)
-            if still:
-                samples.append(_sample_dict(sid, tag, t, still))
-            else:
-                missing.append(_sample_dict(sid, tag, t, ""))
+            s = _sample_dict(sid, tag, t, still or "")
+            s["window"] = times["window"]
+            if times["narrow"]:
+                s["narrow"] = True
+            rendered = _still_time(still) if still else None
+            if rendered is not None:
+                s["rendered_t"] = round(rendered, 3)
+            (samples if still else missing).append(s)
     return samples, missing
 
 
@@ -312,16 +566,144 @@ def reference_video(proj: Path, explicit=None) -> str:
     return ""
 
 
-def evaluate(samples: list, ref_path: str, missing=(), strict=True) -> dict:
-    """Score samples and per-shot two-time consistency.  No averaging."""
+def _analysis_dirs(proj, ref_path=None) -> list:
+    """Candidate reference-analysis directories, most specific first."""
+    dirs = []
+    if proj is not None:
+        ref_p = Path(proj) / "reference.json"
+        if ref_p.is_file():
+            try:
+                a = json.loads(ref_p.read_text(encoding="utf-8")).get("analysis")
+            except json.JSONDecodeError:
+                a = None
+            if a:
+                dirs.append(Path(a))
+    if ref_path:
+        dirs.append(Path(str(ref_path)).parent / "analysis")
+    if proj is not None:
+        dirs.append(Path(proj) / "analysis")
+    return dirs
+
+
+def breakdown_shots(proj, ref_path=None) -> list:
+    """Reference breakdown shots (for declared transition spans), or []."""
+    for d in _analysis_dirs(proj, ref_path):
+        p = d / "breakdown.json"
+        if p.is_file():
+            try:
+                return json.loads(p.read_text(encoding="utf-8")).get("shots") or []
+            except json.JSONDecodeError:
+                return []
+    return []
+
+
+def overlay_mask(proj=None, ref_path=None, timeline=None, subtitles=None):
+    """Resolve the overlay mask for a project or a bare reference video."""
+    if os.environ.get("PICTURE_MASK", "1") == "0":
+        return OverlayMask()
+    tl = timeline or os.environ.get("PICTURE_OVERLAY_TIMELINE")
+    srt = subtitles or os.environ.get("PICTURE_OVERLAY_SUBTITLES")
+    if not tl:
+        for d in _analysis_dirs(proj, ref_path):
+            p = d / "packaging" / "timeline.json"
+            if p.is_file():
+                tl = str(p)
+                break
+    if not srt:
+        for d in _analysis_dirs(proj, ref_path):
+            p = d / "packaging" / "subtitles.srt"
+            if p.is_file():
+                srt = str(p)
+                break
+    return OverlayMask.from_paths(tl, srt)
+
+
+def _transitions_for(shots: list, idx: int, t0: float, t1: float) -> list:
+    """Declared transition spans of the breakdown shot matching (idx, t0, t1)."""
+    entry = None
+    if shots:
+        if idx < len(shots):
+            e = shots[idx]
+            if (abs(float(e.get("start", -1e9)) - t0) <= 0.2
+                    and abs(float(e.get("end", -1e9)) - t1) <= 0.2):
+                entry = e
+        if entry is None:
+            for e in shots:
+                if (abs(float(e.get("start", -1e9)) - t0) <= 0.2
+                        and abs(float(e.get("end", -1e9)) - t1) <= 0.2):
+                    entry = e
+                    break
+    return _transition_spans(entry)
+
+
+def _still_time(still):
+    """Render time from a ``<still>.json`` sidecar, if it declares one."""
+    if not still:
+        return None
+    side = Path(str(still)).with_suffix(".json")
+    if not side.is_file():
+        return None
+    try:
+        d = json.loads(side.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    try:
+        return float(d.get("t"))
+    except (TypeError, ValueError):
+        return None
+
+
+def _sample_misses(s: dict) -> list:
+    """Placement/staleness misses for one sample (t67 rules)."""
+    out = []
+    t = float(s.get("ref_t", 0.0))
+    window = s.get("window")
+    if window:
+        lo, hi = float(window[0]), float(window[1])
+        if t < lo - 1e-6 or t > hi + 1e-6:
+            out.append("%s/%s t=%.3f outside shot interior [%.3f, %.3f]"
+                       % (s["shot"], s["tag"], t, lo, hi))
+    rt = s.get("rendered_t")
+    if rt is not None and abs(float(rt) - t) > STALE_TOL:
+        out.append("%s/%s still rendered at %.3f s for a %.3f s sample "
+                   "(stale: re-render, do not re-label)"
+                   % (s["shot"], s["tag"], float(rt), t))
+    return out
+
+
+def evaluate(samples: list, ref_path: str, missing=(), strict=True,
+             overlay=None) -> dict:
+    """Score samples and per-shot two-time consistency.  No averaging.
+
+    ``overlay`` is an :class:`OverlayMask` (resolved from the reference when
+    not given); its rectangles are excluded from coverage/centroid on both
+    the generated and the reference frame.
+    """
     th = thresholds()
+    if overlay is None:
+        overlay = overlay_mask(ref_path=ref_path)
     bad, rows = [], []
     by_shot: dict = {}
     for s in samples:
         row = dict(s)
+        misses = _sample_misses(s)
+        if any("stale" in m for m in misses):
+            row["error"] = "stale still (time does not match the sample)"
+            rows.append(row)
+            bad.extend(misses)
+            continue
         c = compare(s["still"], ref_path, float(s["ref_t"]))
         row.update(c)
+        boxes = []
+        if overlay.active():
+            r = ref_frame(ref_path, float(s["ref_t"]))
+            if r is not None:
+                boxes = overlay.boxes(float(s["ref_t"]), r)
+                if boxes:
+                    row["overlay_boxes"] = [
+                        [round(float(v), 4) for v in b] for b in boxes]
         rows.append(row)
+        bad.extend(misses)
         if not c.get("ok"):
             bad.append("%s/%s %s" % (s["shot"], s["tag"], c.get("error", "read")))
             continue
@@ -344,6 +726,7 @@ def evaluate(samples: list, ref_path: str, missing=(), strict=True) -> dict:
             continue
         gen = []
         ref = []
+        ref_boxes = []
         ok = True
         for tag in ("start", "mid", "end"):
             s = tags[tag]
@@ -354,10 +737,12 @@ def evaluate(samples: list, ref_path: str, missing=(), strict=True) -> dict:
                 break
             gen.append(a)
             ref.append(r)
+            ref_boxes.append(overlay.boxes(float(s["ref_t"]), r)
+                             if overlay.active() else [])
         if not ok:
             bad.append("%s/two_time unreadable samples" % shot)
             continue
-        res = two_time_consistency(gen, ref)
+        res = two_time_consistency(gen, ref, ref_boxes=ref_boxes)
         two_rows.append({"shot": shot, **res})
         if res["score"] < th["two_time"]:
             bad.append("%s/two_time %.3f < %.3f"
@@ -371,6 +756,7 @@ def evaluate(samples: list, ref_path: str, missing=(), strict=True) -> dict:
         "strict": bool(strict),
         "ok": not bad,
         "reference": ref_path,
+        "overlay": overlay.summary() if overlay is not None else None,
     }
 
 
@@ -378,6 +764,10 @@ def print_result(report: dict) -> None:
     print("PICTURE thresholds ssim=%.3f edge=%.3f two_time=%.3f"
           % (report["thresholds"]["ssim"], report["thresholds"]["edge"],
              report["thresholds"]["two_time"]))
+    ov = report.get("overlay")
+    if ov and ov.get("active"):
+        print("PICTURE overlay mask %d rectangles, %d cues (%s)"
+              % (ov["events"], ov["cues"], "; ".join(ov["sources"])))
     for r in report["samples"]:
         if r.get("ok"):
             print("  %s/%s ssim=%.3f edge=%.3f"
@@ -395,15 +785,27 @@ def print_result(report: dict) -> None:
         print("PICTURE ok all metrics above thresholds")
 
 
-def gate_project(proj: Path, manifest=None, ref_video=None) -> dict:
+def gate_project(proj: Path, manifest=None, ref_video=None, timeline=None,
+                 subtitles=None, breakdown=None) -> dict:
     """Run the full gate for a project.  Used by gate_stills and frames."""
     ref = reference_video(proj, ref_video)
-    samples, missing = discover_samples(proj, manifest)
+    if isinstance(breakdown, (list, tuple)):
+        shots = list(breakdown)
+    elif breakdown:
+        try:
+            shots = json.loads(Path(breakdown).read_text(
+                encoding="utf-8")).get("shots") or []
+        except (json.JSONDecodeError, OSError):
+            shots = []
+    else:
+        shots = breakdown_shots(proj, ref)
+    ov = overlay_mask(proj, ref, timeline, subtitles)
+    samples, missing = discover_samples(proj, manifest, shots)
     if not ref:
         return {"ok": False, "bad": ["no reference video (reference.json source)"],
                 "samples": [], "two_time": [], "thresholds": thresholds(),
-                "strict": True, "reference": ""}
-    return evaluate(samples, ref, missing)
+                "strict": True, "reference": "", "overlay": ov.summary()}
+    return evaluate(samples, ref, missing, overlay=ov)
 
 
 def calibrate(ref_path: str, shots: list, n: int = 30, seed: int = 0) -> dict:
@@ -464,6 +866,13 @@ def main(argv=None) -> int:
     ap.add_argument("--ref-video")
     ap.add_argument("--still", help="single still to score")
     ap.add_argument("--time", type=float, help="reference time for --still")
+    ap.add_argument("--timeline", help="overlay timeline.json (default: reference analysis)")
+    ap.add_argument("--subtitles", help="subtitles.srt fallback (default: reference analysis)")
+    ap.add_argument("--breakdown", help="reference breakdown.json for transition spans")
+    ap.add_argument("--samples", action="store_true",
+                    help="print the sample times/stills discovery would score")
+    ap.add_argument("--no-mask", action="store_true",
+                    help="disable overlay masking (A/B comparison only)")
     ap.add_argument("--json", help="write the report JSON here")
     ap.add_argument("--calibrate", action="store_true",
                     help="print reference-vs-reference baselines for --project")
@@ -503,7 +912,24 @@ def main(argv=None) -> int:
     if not args.project:
         ap.error("need --project or --still")
     proj = Path(args.project).resolve()
-    report = gate_project(proj, args.manifest, args.ref_video)
+    if args.no_mask:
+        os.environ["PICTURE_MASK"] = "0"
+    if args.samples:
+        ref = reference_video(proj, args.ref_video)
+        if args.breakdown:
+            try:
+                shots = json.loads(Path(args.breakdown).read_text(
+                    encoding="utf-8")).get("shots") or []
+            except (json.JSONDecodeError, OSError):
+                shots = []
+        else:
+            shots = breakdown_shots(proj, ref)
+        samples, missing = discover_samples(proj, args.manifest, shots)
+        print(json.dumps({"samples": samples, "missing": missing}, indent=2))
+        return 0
+    report = gate_project(proj, args.manifest, args.ref_video,
+                          timeline=args.timeline, subtitles=args.subtitles,
+                          breakdown=args.breakdown)
     print_result(report)
     if args.json:
         Path(args.json).write_text(json.dumps(report, indent=2) + "\n",
