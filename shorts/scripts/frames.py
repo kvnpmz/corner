@@ -48,6 +48,30 @@ def link_media(proj: Path, spec_p: Path) -> None:
                     shutil.copy2(f, target)
 
 
+def picture_gate_strict(proj: Path) -> int:
+    """--gate-strict: block a render when any reference metric misses.
+
+    Runs before any renderer starts.  On failure every f_*.png is removed so
+    a failed run leaves 0 frames, and the missing sample/metric is printed.
+    """
+    import picture_gate as pg
+
+    manifest = str(proj / "preview" / "gate" / "samples.json")
+    if not Path(manifest).exists():
+        manifest = None
+    report = pg.gate_project(proj, manifest)
+    pg.print_result(report)
+    if report["ok"]:
+        print("STEP ok picture gate strict")
+        return 0
+    removed = 0
+    for f in (proj / "frames").glob("f_*.png"):
+        f.unlink()
+        removed += 1
+    print("STEP fail picture gate strict; removed %d f_*.png" % removed)
+    return 1
+
+
 def project_renderer(proj: Path) -> str:
     """project.yaml renderer -> "raea" (default) or "blender"."""
     pj = proj / "project.yaml"
@@ -151,6 +175,10 @@ def server_up():
 
 
 def main(proj: Path) -> int:
+    if "--gate-strict" in sys.argv or os.environ.get("PICTURE_GATE_STRICT") == "1":
+        rc = picture_gate_strict(proj)
+        if rc != 0:
+            return rc
     look = json.loads((proj / "look.json").read_text())
     if project_renderer(proj) == "blender":
         import blender_render
