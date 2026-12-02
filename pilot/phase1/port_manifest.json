@@ -61,12 +61,16 @@
     },
     {
       "path": "shorts/kit3d/out/soldier.glb",
-      "bytes": 2804072,
-      "sha256": "2846a8427aa0ef36fbf27e1135f94bfe3daa55086416e089458af09ebb8c0c52",
+      "bytes": 1529552,
+      "sha256": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a",
       "source_path": "/workspace/assets/blender/soldier.glb",
-      "source_bytes": 2804072,
-      "source_sha256": "2846a8427aa0ef36fbf27e1135f94bfe3daa55086416e089458af09ebb8c0c52",
-      "note": "Already present and byte-identical in the worktree; validated against /workspace/assets/blender/soldier.glb instead of re-copying."
+      "source_bytes": 1529552,
+      "source_sha256": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a",
+      "note": "t54: base-mesh arm/hand geometry deleted (old sha256 2846a842..., 2804072 B).",
+      "previous": {
+        "bytes": 2804072,
+        "sha256": "2846a8427aa0ef36fbf27e1135f94bfe3daa55086416e089458af09ebb8c0c52"
+      }
     }
   ]
 }
