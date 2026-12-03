@@ -1,0 +1,1 @@
+PASS: frozen contract, scorer, spec and both SHA sidecars match

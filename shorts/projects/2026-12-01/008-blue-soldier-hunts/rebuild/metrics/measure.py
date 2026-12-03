@@ -475,13 +475,68 @@ def sample_frames(shots: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def edge_agreement(ratio: float, low: float, high: float) -> float:
-    """1.0 inside [low,high], linearly decaying to 0 at low-0.35/high+0.85."""
-    deficit = max(0.0, low - ratio) / 0.35 + max(0.0, ratio - high) / 0.85
-    return float(min(1.0, max(0.0, 1.0 - deficit)))
+    """Hard band: 1.0 only inside [low, high], 0.0 outside (v2 correction)."""
+    return 1.0 if low <= ratio <= high else 0.0
 
 
 def mean(values: list[float]) -> float:
     return float(sum(values) / len(values)) if values else 0.0
+
+
+def metric_values(
+    spec: dict[str, Any], per_shot: list[dict[str, Any]], overall: dict[str, Any]
+) -> dict[str, float]:
+    """Flat higher-is-better mirror of every numeric target in the contract.
+
+    Per-shot observed values are the MINIMUM over that shot's 3 samples, so a
+    single bad sample cannot be hidden by averaging.  Verdict keys are emitted
+    at the report top level and into --metrics-out for visual_contract.py.
+    """
+    ov = spec["targets"]["overall"]
+    low = float(ov["min"]["edge_density_ratio"])
+    high = float(ov["max"]["edge_density_ratio"])
+    values: dict[str, float] = {
+        "overall_ssim": float(overall["mean_ssim"]),
+        "overall_edge": edge_agreement(float(overall["edge_density_ratio"]), low, high),
+        "per_shot_min_ssim": min(float(s["ssim_min"]) for s in per_shot),
+        "per_shot_min_edge": min(float(s["edge_agreement_min"]) for s in per_shot),
+        "two_time": float(overall["two_time_ssim"]),
+        "overall_actor_iou": float(overall["actor_iou_mean"]),
+        "overall_thumbnail": float(overall["thumbnail_edge_retention"]),
+        "overall_chroma": 1.0 - float(overall["chroma_hist_distance"]),
+    }
+    for target in spec["targets"]["per_shot"]:
+        shot = int(target["shot"])
+        s = next(row for row in per_shot if int(row["shot"]) == shot)
+        prefix = f"shot_{shot:02d}_"
+        values[prefix + "ssim_min"] = float(s["ssim_min"])
+        values[prefix + "edge_agreement_min"] = float(s["edge_agreement_min"])
+        values[prefix + "actor_iou_min"] = float(s["actor_iou_min"])
+        values[prefix + "thumbnail_min"] = float(s["thumbnail_min"])
+    return values
+
+
+def internal_verdict(spec: dict[str, Any], values: dict[str, float]) -> tuple[bool, list[str]]:
+    """One source of truth: compare emitted values to frozen targets + floors.
+
+    This is the exact comparison visual_contract.py evaluate performs on the
+    emitted flat metrics, plus the hard 0.40 sample floor / chroma ceiling /
+    gradient band that have no higher-is-better helper mirror.
+    """
+    failures: list[str] = []
+    for key, target in sorted(spec["targets"]["helper_targets"].items()):
+        observed = values.get(key)
+        if observed is None or float(observed) < float(target):
+            failures.append(f"{key}: measured {observed!r} < target {float(target)!r}")
+    floors = spec["targets"]["absolute_floors"]
+    if float(values.get("internal_min_sample_ssim", 1.0)) < floors["per_shot_ssim_hard_floor"]:
+        failures.append("a sample is below the absolute 0.40 SSIM floor")
+    if float(values.get("internal_max_chroma_distance", 0.0)) > floors["chroma_hist_distance_max"]:
+        failures.append("a sample exceeds the chroma/histogram ceiling")
+    grad = float(values.get("internal_mean_gradient_ratio", 1.0))
+    if not floors.get("mean_gradient_ratio_min", 0.0) <= grad <= floors.get("mean_gradient_ratio_max", 2.0):
+        failures.append("mean gradient ratio outside frozen band")
+    return (not failures), failures
 
 
 def read_contract(contract_path: Path, spec_path: Path | None) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -614,27 +669,38 @@ def score(args: argparse.Namespace) -> int:
     for shot_idx in range(1, 15):
         group = [s for s in samples if s["shot"] == shot_idx]
         shot_target = next((t for t in spec["targets"]["per_shot"] if t["shot"] == shot_idx), {}) if spec else {}
-        low = float(shot_target.get("edge_ratio_soft_low", 0.88))
-        high = float(shot_target.get("edge_ratio_soft_high", 1.15))
+        low = float(shot_target.get("edge_ratio_min", 0.75))
+        high = float(shot_target.get("edge_ratio_max", 1.35))
         edge_scores = [edge_agreement(s["edge_density_ratio"], low, high) for s in group]
         per_shot.append({
             "shot": shot_idx,
             "ssim": mean([s["ssim"] for s in group]),
+            "ssim_min": min(s["ssim"] for s in group),
             "min_sample_ssim": min(s["ssim"] for s in group),
             "edge_density_ratio": mean([s["edge_density_ratio"] for s in group]),
+            "edge_ratio_sample_min": min(s["edge_density_ratio"] for s in group),
+            "edge_ratio_sample_max": max(s["edge_density_ratio"] for s in group),
             "edge_agreement": mean(edge_scores),
+            "edge_agreement_min": min(edge_scores),
             "mean_gradient_ratio": mean([s["mean_gradient_ratio"] for s in group]),
             "actor_iou": mean([s["actor_iou"] for s in group]),
+            "actor_iou_min": min(s["actor_iou"] for s in group),
             "chroma_hist_distance": mean([s["chroma_hist_distance"] for s in group]),
+            "chroma_hist_distance_max": max(s["chroma_hist_distance"] for s in group),
             "thumbnail_edge_retention": mean([s["thumbnail_edge_retention"] for s in group]),
+            "thumbnail_min": min(s["thumbnail_edge_retention"] for s in group),
             "two_time_ssim": mean([s["two_time_ssim"] for s in group]),
             "sample_count": len(group),
         })
 
+    ov_targets = spec["targets"]["overall"] if spec else {}
+    ov_low = float(ov_targets.get("min", {}).get("edge_density_ratio", 0.90))
+    ov_high = float(ov_targets.get("max", {}).get("edge_density_ratio", 1.20))
+    ov_ratio = mean([s["edge_density_ratio"] for s in per_shot])
     overall = {
         "mean_ssim": mean([s["ssim"] for s in per_shot]),
-        "edge_density_ratio": mean([s["edge_density_ratio"] for s in per_shot]),
-        "edge_agreement": mean([s["edge_agreement"] for s in per_shot]),
+        "edge_density_ratio": ov_ratio,
+        "edge_agreement": edge_agreement(ov_ratio, ov_low, ov_high),
         "mean_gradient_ratio": mean([s["mean_gradient_ratio"] for s in per_shot]),
         "actor_iou_mean": mean([s["actor_iou"] for s in per_shot]),
         "chroma_hist_distance": mean([s["chroma_hist_distance"] for s in per_shot]),
@@ -643,65 +709,40 @@ def score(args: argparse.Namespace) -> int:
         "masked_fraction_mean": mean([s["masked_fraction"] for s in samples]),
         "min_shot_ssim": min(s["ssim"] for s in per_shot),
     }
-    helper_metrics = {
-        "overall_ssim": overall["mean_ssim"],
-        "overall_edge": overall["edge_agreement"],
-        "per_shot_min_ssim": min(s["ssim"] for s in per_shot),
-        "per_shot_min_edge": min(s["edge_agreement"] for s in per_shot),
-        "two_time": overall["two_time_ssim"],
-        "per_shot_ssim": {str(s["shot"]): s["ssim"] for s in per_shot},
-        "per_shot_edge": {str(s["shot"]): s["edge_agreement"] for s in per_shot},
-        "overall_chroma": 1.0 - overall["chroma_hist_distance"],
-        "overall_thumbnail": overall["thumbnail_edge_retention"],
-        "overall_actor_iou": overall["actor_iou_mean"],
-    }
+    helper_metrics = metric_values(spec, per_shot, overall) if spec else {}
+    helper_metrics.update({
+        "internal_min_sample_ssim": min(s["ssim"] for s in samples),
+        "internal_max_chroma_distance": max(s["chroma_hist_distance"] for s in samples),
+        "internal_mean_gradient_ratio": overall["mean_gradient_ratio"],
+        "per_shot_ssim": {str(s["shot"]): s["ssim_min"] for s in per_shot},
+        "per_shot_edge": {str(s["shot"]): s["edge_agreement_min"] for s in per_shot},
+    }) if spec else {}
 
     failures: list[str] = []
     passed: bool | None = None
     if spec is not None:
-        floors = spec["targets"]["absolute_floors"]
-        ot = spec["targets"]["overall"]
-        if overall["mean_ssim"] < floors["overall_mean_ssim_min"]:
-            failures.append("overall mean SSIM below frozen floor")
-        if overall["min_shot_ssim"] < floors["per_shot_ssim_hard_floor"]:
-            failures.append("a shot mean SSIM is below the absolute 0.40 floor")
-        if not floors["edge_ratio_min"] <= overall["edge_density_ratio"] <= floors["edge_ratio_max"]:
-            failures.append("overall edge-density ratio outside frozen band")
-        if overall["actor_iou_mean"] < floors["actor_box_iou_mean_min"]:
-            failures.append("overall actor-box IoU below frozen floor")
-        if overall["thumbnail_edge_retention"] < floors["thumbnail_edge_retention_min"]:
-            failures.append("overall thumbnail retention below frozen floor")
-        if overall["chroma_hist_distance"] > floors["chroma_hist_distance_max"]:
-            failures.append("overall chroma/histogram distance above frozen ceiling")
+        missing_keys = sorted(set(spec["targets"]["helper_targets"]) - set(helper_metrics))
+        if missing_keys:
+            raise FrozenFailure("scorer does not emit contract target keys: " + ", ".join(missing_keys))
+        passed, failures = internal_verdict(spec, helper_metrics)
         for s in per_shot:
             target = next((t for t in spec["targets"]["per_shot"] if t["shot"] == s["shot"]), None)
             if target is None:
                 failures.append(f"shot {s['shot']} has no frozen per-shot target")
                 continue
-            if s["ssim"] < target["ssim_min"]:
-                failures.append(f"shot {s['shot']} SSIM below target")
-            if s["min_sample_ssim"] < floors["per_shot_ssim_hard_floor"]:
-                failures.append(f"shot {s['shot']} has a sample below the 0.40 floor")
-            if not target["edge_ratio_min"] <= s["edge_density_ratio"] <= target["edge_ratio_max"]:
-                failures.append(f"shot {s['shot']} edge ratio outside target band")
-            if not target["mean_gradient_ratio_min"] <= s["mean_gradient_ratio"] <= target["mean_gradient_ratio_max"]:
+            if not (target["edge_ratio_min"] <= s["edge_ratio_sample_min"]
+                    and s["edge_ratio_sample_max"] <= target["edge_ratio_max"]):
+                failures.append(f"shot {s['shot']} has a sample outside the hard edge-ratio band")
+            if not (target["mean_gradient_ratio_min"] <= s["mean_gradient_ratio"]
+                    <= target["mean_gradient_ratio_max"]):
                 failures.append(f"shot {s['shot']} mean gradient ratio outside target band")
-            if s["actor_iou"] < target["actor_iou_min"]:
-                failures.append(f"shot {s['shot']} actor IoU below target")
-            if s["thumbnail_edge_retention"] < target["thumbnail_retention_min"]:
-                failures.append(f"shot {s['shot']} thumbnail retention below target")
-            if s["chroma_hist_distance"] > target["chroma_hist_max"]:
+            if s["chroma_hist_distance_max"] > target["chroma_hist_max"]:
                 failures.append(f"shot {s['shot']} chroma distance above target")
-        for key, limit in ot.get("min", {}).items():
-            if overall.get(key, 0.0) < float(limit):
-                failures.append(f"overall {key} below target")
-        for key, limit in ot.get("max", {}).items():
-            if overall.get(key, 0.0) > float(limit):
-                failures.append(f"overall {key} above target")
         passed = not failures
 
     report = {
-        "schema": "bunker_rebuild_visual_metrics_v1",
+        "schema": "bunker_rebuild_visual_metrics_v2",
+        "metrics": helper_metrics,
         "contract": str(contract_path) if contract_path else None,
         "contract_sha256": sha256_file(Path(args.contract)) if contract_path else None,
         "measure_sha256": sha256_file(Path(__file__).resolve()),
@@ -718,6 +759,7 @@ def score(args: argparse.Namespace) -> int:
         "pass": passed,
         "failures": failures,
     }
+    report.update(helper_metrics)  # top-level keys for visual_contract.py evaluate
     if args.out:
         out = within_rebuild(Path(args.out), "--out")
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -725,6 +767,12 @@ def score(args: argparse.Namespace) -> int:
             json.dump(report, handle, sort_keys=True, indent=1, ensure_ascii=True)
             handle.write("\n")
         report["out"] = str(out)
+    if args.metrics_out:
+        metrics_out = within_rebuild(Path(args.metrics_out), "--metrics-out")
+        metrics_out.parent.mkdir(parents=True, exist_ok=True)
+        with metrics_out.open("w", encoding="utf-8", newline="\n") as handle:
+            json.dump(helper_metrics, handle, sort_keys=True, indent=1, ensure_ascii=True)
+            handle.write("\n")
     emit(report)
     return EXIT_OK if passed is None or passed else EXIT_HOLD
 
@@ -868,6 +916,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     sc.add_argument("--frame-offset", type=int, default=0)
     sc.add_argument("--manifest")
     sc.add_argument("--out", default=str(DEFAULT_OUT))
+    sc.add_argument("--metrics-out", help="flat verdict metrics JSON for visual_contract.py evaluate (must be inside rebuild/)")
     sc.set_defaults(func=score)
     st = sub.add_parser("self-test", help="synthetic identical-image sanity check")
     st.set_defaults(func=self_test)
