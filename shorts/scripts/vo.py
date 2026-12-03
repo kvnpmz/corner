@@ -16,6 +16,7 @@ REPO = ROOT.parent
 VOICES = Path(os.environ.get("SHORTS_VOICES") or (REPO / "voices"))
 SR = 48000
 SLOWEST, FASTEST = 0.80, 1.30      # natural range for the speed search
+SLOWEST_FIT = 0.85                 # never stretch a short take to fill a long slot (drawl)
 HEAD, TAIL = 0.015, 0.020          # keep a breath of room tone at the edges
 TAILGAP = 0.04                     # breath left between a clip and its cut
 
@@ -179,6 +180,8 @@ def synth(k, story, c, text, slot, out: Path, dst: Path) -> float:
         speed = min(FASTEST, max(SLOWEST, speed * factor))
         seg = speech(k, story, c, text, speed, out)
         factor = (len(seg) / float(SR)) / want
+    if factor < SLOWEST_FIT:
+        factor = 1.0          # cannot fill the slot without a drawl: keep the take, pad the rest
     if abs(factor - 1.0) > 0.005:
         seg = stretch(seg, factor, out, c["id"])
     target = int(round(slot * SR))

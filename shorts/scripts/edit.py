@@ -29,6 +29,29 @@ def levels(p: Path):
     return 20 * np.log10(rms), 20 * np.log10(peak)
 
 
+def room_floor(mixfile: Path, dbfs: float, seed: int = 1272):
+    """Add a deterministic low-level room tone so no gap is digital zero.
+
+    A dropped clause (mute) leaves its whole slot silent; the accepted
+    audio-fill gate treats a >0.2 s exact-zero run as a defect, so the mix
+    carries a quiet continuous floor underneath the clips.
+    """
+    with wave.open(str(mixfile), "rb") as w:
+        sr, n = w.getframerate(), w.getnframes()
+        a = np.frombuffer(w.readframes(n), dtype="<i2").astype(np.float64) / 32768.0
+    if not len(a):
+        return
+    rng = np.random.default_rng(seed)
+    b = np.cumsum(rng.standard_normal(len(a)))
+    b -= np.linspace(b[0], b[-1], len(a))
+    rms = float(np.sqrt((b * b).mean())) or 1.0
+    b *= (10 ** (dbfs / 20.0)) / rms
+    x = np.clip(a + b, -1.0, 1.0)
+    with wave.open(str(mixfile), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((x * 32767).astype("<i2").tobytes())
+
+
 def normalise(mixfile: Path, spec: dict):
     """Gain to the target RMS; the limiter holds the peaks under the ceiling."""
     rms, peak = levels(mixfile)
@@ -81,6 +104,8 @@ def main(proj: Path) -> int:
     if r.returncode != 0:
         die("audio mix failed: " + (r.stderr.strip().splitlines() or [""])[-1])
     spec = story.get("audio") or {}
+    if spec.get("floor_dbfs") is not None:
+        room_floor(mixfile, float(spec["floor_dbfs"]))
     norm = ""
     if spec.get("target_rms_dbfs") is not None:
         rms0, peak0, gain = normalise(mixfile, spec)

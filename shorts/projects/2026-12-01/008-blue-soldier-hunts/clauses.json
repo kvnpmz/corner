@@ -3,7 +3,7 @@
   {
    "id": "c01",
    "scene": "c01",
-   "text": "everyone goes down into a bunker like this one, single file.",
+   "text": "everyone goes down into a bunker like this",
    "shot": "two",
    "visual_prompt": "blue armored toy-soldier stands on tan bunker stairs aiming",
    "ref_t0": 0.0,
@@ -12,7 +12,7 @@
   {
    "id": "c02",
    "scene": "c02",
-   "text": "inside",
+   "text": "the enemy's inside",
    "shot": "two",
    "visual_prompt": "very short motion-blurred whip-pan of the same tan gray bunk",
    "ref_t0": 4.3,
@@ -22,7 +22,7 @@
   {
    "id": "c03",
    "scene": "c03",
-   "text": "the enemy is inside, way in, down below.",
+   "text": "the enemy's inside way in down",
    "shot": "wide",
    "visual_prompt": "wide shot of tan bunker and white staircase tiny red-armore",
    "ref_t0": 4.4,
@@ -31,7 +31,7 @@
   {
    "id": "c04",
    "scene": "c04",
-   "text": "the steps.",
+   "text": "the steps",
    "shot": "two",
    "visual_prompt": "close-up of the white staircase and bunker corner with a",
    "ref_t0": 7.2,
@@ -40,7 +40,7 @@
   {
    "id": "c05",
    "scene": "c05",
-   "text": "so you creep down, rifle pointed right at the door.",
+   "text": "so you creep down rifle on the door",
    "shot": "two",
    "visual_prompt": "blue armored soldier creeps down the stairs with rifle raise",
    "ref_t0": 8.1,
@@ -49,7 +49,7 @@
   {
    "id": "c06",
    "scene": "c06",
-   "text": "inside the door, nothing.",
+   "text": "inside the door",
    "shot": "detail",
    "visual_prompt": "gray concrete bunker wall and recessed doorway red laser li",
    "ref_t0": 11.4,
@@ -58,7 +58,7 @@
   {
    "id": "c07",
    "scene": "c07",
-   "text": "he's inside this little slit, aimed right down the stairs. you can't see him from here, but he sees every single step you take.",
+   "text": "he's inside this little slit aimed right",
    "shot": "two",
    "visual_prompt": "merged sequence red soldier aims around a gray corner blue",
    "ref_t0": 12.7,
@@ -67,7 +67,7 @@
   {
    "id": "c08",
    "scene": "c08",
-   "text": "two metres of concrete, and he can wait all day.",
+   "text": "two metres of concrete he can",
    "shot": "two",
    "visual_prompt": "red armored soldier aims rifle from inside white concrete co",
    "ref_t0": 22.0,
@@ -76,17 +76,17 @@
   {
    "id": "c09",
    "scene": "c09",
-   "text": "so",
+   "text": "you get in when",
    "shot": "two",
    "visual_prompt": "motion-blurred whip transition from the concrete cover back",
    "ref_t0": 25.2,
    "ref_t1": 25.6,
-   "speed": 1.55
+   "mute": true
   },
   {
    "id": "c10",
    "scene": "c10",
-   "text": "you get in from the top. that's the way.",
+   "text": "you get in when the only way in is a",
    "shot": "two",
    "visual_prompt": "blue soldier moves across a flat tan bunker roof laser",
    "ref_t0": 25.6,
@@ -95,7 +95,7 @@
   {
    "id": "c11",
    "scene": "c11",
-   "text": "you don't take the steps, you climb onto the roof.",
+   "text": "you don't take the steps climb onto",
    "shot": "two",
    "visual_prompt": "blue soldier on the roof aims at the stairs while",
    "ref_t0": 27.9,
@@ -104,7 +104,7 @@
   {
    "id": "c12",
    "scene": "c12",
-   "text": "that slit only looks down the stairs, so it can't see you up here on the roof at all.",
+   "text": "that slit only looks so it",
    "shot": "track",
    "visual_prompt": "blue soldier above the stairs move along the roof edge",
    "ref_t0": 30.9,
@@ -113,7 +113,7 @@
   {
    "id": "c13",
    "scene": "c13",
-   "text": "right",
+   "text": "right in",
    "shot": "two",
    "visual_prompt": "blue soldier leaps over the parapet while the red soldier",
    "ref_t0": 36.6,
@@ -123,7 +123,7 @@
   {
    "id": "c14",
    "scene": "c14",
-   "text": "so he dies on the steps, and the bunker goes quiet",
+   "text": "so he dies the steps a",
    "shot": "two",
    "visual_prompt": "grenade explosion at the doorway bright white yellow flash",
    "ref_t0": 37.0,

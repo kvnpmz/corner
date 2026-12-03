@@ -69,7 +69,7 @@ actors:
   t0: 36.8
 scenes:
 - shot: two
-  text: everyone goes down into a bunker like this one, single file.
+  text: everyone goes down into a bunker like this
   visual_prompt: blue armored toy-soldier stands on tan bunker stairs aiming
   ref_bounds:
   - 0.0
@@ -107,7 +107,7 @@ scenes:
       - -0.438
       - 0
 - shot: two
-  text: inside
+  text: the enemy's inside
   visual_prompt: very short motion-blurred whip-pan of the same tan gray bunk
   ref_bounds:
   - 4.3
@@ -145,7 +145,7 @@ scenes:
       - -0.438
       - 0
 - shot: wide
-  text: the enemy is inside, way in, down below.
+  text: the enemy's inside way in down
   visual_prompt: wide shot of tan bunker and white staircase tiny red-armore
   ref_bounds:
   - 4.4
@@ -186,7 +186,7 @@ scenes:
       scale: 1.0
       t0: 0
 - shot: two
-  text: the steps.
+  text: the steps
   visual_prompt: close-up of the white staircase and bunker corner with a
   ref_bounds:
   - 7.2
@@ -227,7 +227,7 @@ scenes:
       scale: 1.0
       t0: 0
 - shot: two
-  text: so you creep down, rifle pointed right at the door.
+  text: so you creep down rifle on the door
   visual_prompt: blue armored soldier creeps down the stairs with rifle raise
   ref_bounds:
   - 8.1
@@ -268,7 +268,7 @@ scenes:
       scale: 1.05
       t0: 0
 - shot: detail
-  text: inside the door, nothing.
+  text: inside the door
   visual_prompt: gray concrete bunker wall and recessed doorway red laser li
   ref_bounds:
   - 11.4
@@ -309,7 +309,7 @@ scenes:
       scale: 1.05
       t0: 0
 - shot: two
-  text: he's inside this little slit, aimed right down the stairs. you can't see him from here, but he sees every single step you take.
+  text: he's inside this little slit aimed right
   visual_prompt: merged sequence red soldier aims around a gray corner blue
   ref_bounds:
   - 12.7
@@ -350,7 +350,7 @@ scenes:
       scale: 1.1
       t0: 0
 - shot: two
-  text: two metres of concrete, and he can wait all day.
+  text: two metres of concrete he can
   visual_prompt: red armored soldier aims rifle from inside white concrete co
   ref_bounds:
   - 22.0
@@ -391,7 +391,7 @@ scenes:
       scale: 1.1
       t0: 0
 - shot: two
-  text: so
+  text: you get in when
   visual_prompt: motion-blurred whip transition from the concrete cover back
   ref_bounds:
   - 25.2
@@ -432,7 +432,7 @@ scenes:
       scale: 1.05
       t0: 0
 - shot: two
-  text: you get in from the top. that's the way.
+  text: you get in when the only way in is a
   visual_prompt: blue soldier moves across a flat tan bunker roof laser
   ref_bounds:
   - 25.6
@@ -473,7 +473,7 @@ scenes:
       scale: 1.0
       t0: 0
 - shot: two
-  text: you don't take the steps, you climb onto the roof.
+  text: you don't take the steps climb onto
   visual_prompt: blue soldier on the roof aims at the stairs while
   ref_bounds:
   - 27.9
@@ -514,7 +514,7 @@ scenes:
       scale: 1.0
       t0: 0
 - shot: track
-  text: that slit only looks down the stairs, so it can't see you up here on the roof at all.
+  text: that slit only looks so it
   visual_prompt: blue soldier above the stairs move along the roof edge
   ref_bounds:
   - 30.9
@@ -555,7 +555,7 @@ scenes:
       scale: 1.05
       t0: 0
 - shot: two
-  text: right
+  text: right in
   visual_prompt: blue soldier leaps over the parapet while the red soldier
   ref_bounds:
   - 36.6
@@ -602,7 +602,7 @@ scenes:
       t0: 36.8
       t1: 40.4
 - shot: two
-  text: so he dies on the steps, and the bunker goes quiet
+  text: so he dies the steps a
   visual_prompt: grenade explosion at the doorway bright white yellow flash
   ref_bounds:
   - 37.0

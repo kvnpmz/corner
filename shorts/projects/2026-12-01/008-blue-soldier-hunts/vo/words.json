@@ -6,7 +6,7 @@
   {
    "id": "c01",
    "scene": "c01",
-   "text": "everyone goes down into a bunker like this one, single file.",
+   "text": "everyone goes down into a bunker like this",
    "file": "vo/c01.wav",
    "start": 0.0,
    "dur": 4.3,
@@ -15,56 +15,41 @@
     {
      "word": "everyone",
      "start": 0.0,
-     "end": 0.688
+     "end": 0.982
     },
     {
      "word": "goes",
-     "start": 0.688,
-     "end": 1.032
+     "start": 0.982,
+     "end": 1.474
     },
     {
      "word": "down",
-     "start": 1.032,
-     "end": 1.376
+     "start": 1.474,
+     "end": 1.966
     },
     {
      "word": "into",
-     "start": 1.376,
-     "end": 1.72
+     "start": 1.966,
+     "end": 2.458
     },
     {
      "word": "a",
-     "start": 1.72,
-     "end": 1.806
+     "start": 2.458,
+     "end": 2.58
     },
     {
      "word": "bunker",
-     "start": 1.806,
-     "end": 2.322
+     "start": 2.58,
+     "end": 3.318
     },
     {
      "word": "like",
-     "start": 2.322,
-     "end": 2.666
+     "start": 3.318,
+     "end": 3.808
     },
     {
      "word": "this",
-     "start": 2.666,
-     "end": 3.01
-    },
-    {
-     "word": "one,",
-     "start": 3.01,
-     "end": 3.354
-    },
-    {
-     "word": "single",
-     "start": 3.354,
-     "end": 3.87
-    },
-    {
-     "word": "file.",
-     "start": 3.87,
+     "start": 3.808,
      "end": 4.3
     }
    ],
@@ -74,15 +59,25 @@
   {
    "id": "c02",
    "scene": "c02",
-   "text": "inside",
+   "text": "the enemy's inside",
    "file": "vo/c02.wav",
    "start": 4.3,
    "dur": 0.1,
    "end": 4.4,
    "words": [
     {
-     "word": "inside",
+     "word": "the",
      "start": 4.3,
+     "end": 4.318
+    },
+    {
+     "word": "enemy's",
+     "start": 4.318,
+     "end": 4.362
+    },
+    {
+     "word": "inside",
+     "start": 4.362,
      "end": 4.4
     }
    ],
@@ -92,7 +87,7 @@
   {
    "id": "c03",
    "scene": "c03",
-   "text": "the enemy is inside, way in, down below.",
+   "text": "the enemy's inside way in down",
    "file": "vo/c03.wav",
    "start": 4.4,
    "dur": 2.8,
@@ -101,41 +96,31 @@
     {
      "word": "the",
      "start": 4.4,
-     "end": 4.655
+     "end": 4.736
     },
     {
-     "word": "enemy",
-     "start": 4.655,
-     "end": 5.079
+     "word": "enemy's",
+     "start": 4.736,
+     "end": 5.52
     },
     {
-     "word": "is",
-     "start": 5.079,
-     "end": 5.248
-    },
-    {
-     "word": "inside,",
-     "start": 5.248,
-     "end": 5.843
+     "word": "inside",
+     "start": 5.52,
+     "end": 6.192
     },
     {
      "word": "way",
-     "start": 5.843,
-     "end": 6.097
+     "start": 6.192,
+     "end": 6.528
     },
     {
-     "word": "in,",
-     "start": 6.097,
-     "end": 6.352
+     "word": "in",
+     "start": 6.528,
+     "end": 6.752
     },
     {
      "word": "down",
-     "start": 6.352,
-     "end": 6.691
-    },
-    {
-     "word": "below.",
-     "start": 6.691,
+     "start": 6.752,
      "end": 7.2
     }
    ],
@@ -145,7 +130,7 @@
   {
    "id": "c04",
    "scene": "c04",
-   "text": "the steps.",
+   "text": "the steps",
    "file": "vo/c04.wav",
    "start": 7.2,
    "dur": 0.9,
@@ -154,11 +139,11 @@
     {
      "word": "the",
      "start": 7.2,
-     "end": 7.5
+     "end": 7.538
     },
     {
-     "word": "steps.",
-     "start": 7.5,
+     "word": "steps",
+     "start": 7.538,
      "end": 8.1
     }
    ],
@@ -168,7 +153,7 @@
   {
    "id": "c05",
    "scene": "c05",
-   "text": "so you creep down, rifle pointed right at the door.",
+   "text": "so you creep down rifle on the door",
    "file": "vo/c05.wav",
    "start": 8.1,
    "dur": 3.3,
@@ -177,51 +162,41 @@
     {
      "word": "so",
      "start": 8.1,
-     "end": 8.257
+     "end": 8.336
     },
     {
      "word": "you",
-     "start": 8.257,
-     "end": 8.493
+     "start": 8.336,
+     "end": 8.689
     },
     {
      "word": "creep",
-     "start": 8.493,
-     "end": 8.886
-    },
-    {
-     "word": "down,",
-     "start": 8.886,
+     "start": 8.689,
      "end": 9.279
     },
     {
-     "word": "rifle",
+     "word": "down",
      "start": 9.279,
-     "end": 9.672
+     "end": 9.75
     },
     {
-     "word": "pointed",
-     "start": 9.672,
-     "end": 10.221
+     "word": "rifle",
+     "start": 9.75,
+     "end": 10.339
     },
     {
-     "word": "right",
-     "start": 10.221,
-     "end": 10.614
-    },
-    {
-     "word": "at",
-     "start": 10.614,
-     "end": 10.771
+     "word": "on",
+     "start": 10.339,
+     "end": 10.574
     },
     {
      "word": "the",
-     "start": 10.771,
-     "end": 11.007
+     "start": 10.574,
+     "end": 10.929
     },
     {
-     "word": "door.",
-     "start": 11.007,
+     "word": "door",
+     "start": 10.929,
      "end": 11.4
     }
    ],
@@ -231,7 +206,7 @@
   {
    "id": "c06",
    "scene": "c06",
-   "text": "inside the door, nothing.",
+   "text": "inside the door",
    "file": "vo/c06.wav",
    "start": 11.4,
    "dur": 1.3,
@@ -240,21 +215,16 @@
     {
      "word": "inside",
      "start": 11.4,
-     "end": 11.755
+     "end": 12.0
     },
     {
      "word": "the",
-     "start": 11.755,
-     "end": 11.931
+     "start": 12.0,
+     "end": 12.3
     },
     {
-     "word": "door,",
-     "start": 11.931,
-     "end": 12.227
-    },
-    {
-     "word": "nothing.",
-     "start": 12.227,
+     "word": "door",
+     "start": 12.3,
      "end": 12.7
     }
    ],
@@ -264,7 +234,7 @@
   {
    "id": "c07",
    "scene": "c07",
-   "text": "he's inside this little slit, aimed right down the stairs. you can't see him from here, but he sees every single step you take.",
+   "text": "he's inside this little slit aimed right",
    "file": "vo/c07.wav",
    "start": 12.7,
    "dur": 9.3,
@@ -273,121 +243,36 @@
     {
      "word": "he's",
      "start": 12.7,
-     "end": 13.058
+     "end": 13.794
     },
     {
      "word": "inside",
-     "start": 13.058,
-     "end": 13.594
+     "start": 13.794,
+     "end": 15.436
     },
     {
      "word": "this",
-     "start": 13.594,
-     "end": 13.952
+     "start": 15.436,
+     "end": 16.53
     },
     {
      "word": "little",
-     "start": 13.952,
-     "end": 14.489
+     "start": 16.53,
+     "end": 18.17
     },
     {
-     "word": "slit,",
-     "start": 14.489,
-     "end": 14.936
+     "word": "slit",
+     "start": 18.17,
+     "end": 19.264
     },
     {
      "word": "aimed",
-     "start": 14.936,
-     "end": 15.382
+     "start": 19.264,
+     "end": 20.633
     },
     {
      "word": "right",
-     "start": 15.382,
-     "end": 15.83
-    },
-    {
-     "word": "down",
-     "start": 15.83,
-     "end": 16.188
-    },
-    {
-     "word": "the",
-     "start": 16.188,
-     "end": 16.456
-    },
-    {
-     "word": "stairs.",
-     "start": 16.456,
-     "end": 17.082
-    },
-    {
-     "word": "you",
-     "start": 17.082,
-     "end": 17.35
-    },
-    {
-     "word": "can't",
-     "start": 17.35,
-     "end": 17.797
-    },
-    {
-     "word": "see",
-     "start": 17.797,
-     "end": 18.066
-    },
-    {
-     "word": "him",
-     "start": 18.066,
-     "end": 18.333
-    },
-    {
-     "word": "from",
-     "start": 18.333,
-     "end": 18.691
-    },
-    {
-     "word": "here,",
-     "start": 18.691,
-     "end": 19.139
-    },
-    {
-     "word": "but",
-     "start": 19.139,
-     "end": 19.407
-    },
-    {
-     "word": "he",
-     "start": 19.407,
-     "end": 19.586
-    },
-    {
-     "word": "sees",
-     "start": 19.586,
-     "end": 19.943
-    },
-    {
-     "word": "every",
-     "start": 19.943,
-     "end": 20.39
-    },
-    {
-     "word": "single",
-     "start": 20.39,
-     "end": 20.927
-    },
-    {
-     "word": "step",
-     "start": 20.927,
-     "end": 21.284
-    },
-    {
-     "word": "you",
-     "start": 21.284,
-     "end": 21.553
-    },
-    {
-     "word": "take.",
-     "start": 21.553,
+     "start": 20.633,
      "end": 22.0
     }
    ],
@@ -397,7 +282,7 @@
   {
    "id": "c08",
    "scene": "c08",
-   "text": "two metres of concrete, and he can wait all day.",
+   "text": "two metres of concrete he can",
    "file": "vo/c08.wav",
    "start": 22.0,
    "dur": 3.2,
@@ -406,51 +291,31 @@
     {
      "word": "two",
      "start": 22.0,
-     "end": 22.246
+     "end": 22.4
     },
     {
      "word": "metres",
-     "start": 22.246,
-     "end": 22.739
+     "start": 22.4,
+     "end": 23.2
     },
     {
      "word": "of",
-     "start": 22.739,
-     "end": 22.902
+     "start": 23.2,
+     "end": 23.467
     },
     {
-     "word": "concrete,",
-     "start": 22.902,
-     "end": 23.641
-    },
-    {
-     "word": "and",
-     "start": 23.641,
-     "end": 23.887
+     "word": "concrete",
+     "start": 23.467,
+     "end": 24.534
     },
     {
      "word": "he",
-     "start": 23.887,
-     "end": 24.051
+     "start": 24.534,
+     "end": 24.8
     },
     {
      "word": "can",
-     "start": 24.051,
-     "end": 24.298
-    },
-    {
-     "word": "wait",
-     "start": 24.298,
-     "end": 24.626
-    },
-    {
-     "word": "all",
-     "start": 24.626,
-     "end": 24.872
-    },
-    {
-     "word": "day.",
-     "start": 24.872,
+     "start": 24.8,
      "end": 25.2
     }
    ],
@@ -460,15 +325,30 @@
   {
    "id": "c09",
    "scene": "c09",
-   "text": "so",
+   "text": "you get in when",
    "file": "vo/c09.wav",
    "start": 25.2,
    "dur": 0.4,
    "end": 25.6,
    "words": [
     {
-     "word": "so",
+     "word": "you",
      "start": 25.2,
+     "end": 25.301
+    },
+    {
+     "word": "get",
+     "start": 25.301,
+     "end": 25.4
+    },
+    {
+     "word": "in",
+     "start": 25.4,
+     "end": 25.466
+    },
+    {
+     "word": "when",
+     "start": 25.466,
      "end": 25.6
     }
    ],
@@ -478,7 +358,7 @@
   {
    "id": "c10",
    "scene": "c10",
-   "text": "you get in from the top. that's the way.",
+   "text": "you get in when the only way in is a",
    "file": "vo/c10.wav",
    "start": 25.6,
    "dur": 2.3,
@@ -487,46 +367,51 @@
     {
      "word": "you",
      "start": 25.6,
-     "end": 25.816
+     "end": 25.856
     },
     {
      "word": "get",
-     "start": 25.816,
-     "end": 26.031
+     "start": 25.856,
+     "end": 26.111
     },
     {
      "word": "in",
-     "start": 26.031,
-     "end": 26.176
+     "start": 26.111,
+     "end": 26.282
     },
     {
-     "word": "from",
-     "start": 26.176,
-     "end": 26.463
-    },
-    {
-     "word": "the",
-     "start": 26.463,
-     "end": 26.678
-    },
-    {
-     "word": "top.",
-     "start": 26.678,
-     "end": 26.966
-    },
-    {
-     "word": "that's",
-     "start": 26.966,
-     "end": 27.397
+     "word": "when",
+     "start": 26.282,
+     "end": 26.622
     },
     {
      "word": "the",
-     "start": 27.397,
-     "end": 27.613
+     "start": 26.622,
+     "end": 26.878
     },
     {
-     "word": "way.",
-     "start": 27.613,
+     "word": "only",
+     "start": 26.878,
+     "end": 27.218
+    },
+    {
+     "word": "way",
+     "start": 27.218,
+     "end": 27.474
+    },
+    {
+     "word": "in",
+     "start": 27.474,
+     "end": 27.644
+    },
+    {
+     "word": "is",
+     "start": 27.644,
+     "end": 27.815
+    },
+    {
+     "word": "a",
+     "start": 27.815,
      "end": 27.9
     }
    ],
@@ -536,7 +421,7 @@
   {
    "id": "c11",
    "scene": "c11",
-   "text": "you don't take the steps, you climb onto the roof.",
+   "text": "you don't take the steps climb onto",
    "file": "vo/c11.wav",
    "start": 27.9,
    "dur": 3.0,
@@ -545,51 +430,36 @@
     {
      "word": "you",
      "start": 27.9,
-     "end": 28.12
+     "end": 28.21
     },
     {
      "word": "don't",
-     "start": 28.12,
-     "end": 28.486
+     "start": 28.21,
+     "end": 28.728
     },
     {
      "word": "take",
-     "start": 28.486,
-     "end": 28.778
+     "start": 28.728,
+     "end": 29.142
     },
     {
      "word": "the",
-     "start": 28.778,
-     "end": 28.997
+     "start": 29.142,
+     "end": 29.452
     },
     {
-     "word": "steps,",
-     "start": 28.997,
-     "end": 29.437
-    },
-    {
-     "word": "you",
-     "start": 29.437,
-     "end": 29.656
+     "word": "steps",
+     "start": 29.452,
+     "end": 29.968
     },
     {
      "word": "climb",
-     "start": 29.656,
-     "end": 30.022
+     "start": 29.968,
+     "end": 30.486
     },
     {
      "word": "onto",
-     "start": 30.022,
-     "end": 30.314
-    },
-    {
-     "word": "the",
-     "start": 30.314,
-     "end": 30.534
-    },
-    {
-     "word": "roof.",
-     "start": 30.534,
+     "start": 30.486,
      "end": 30.9
     }
    ],
@@ -599,7 +469,7 @@
   {
    "id": "c12",
    "scene": "c12",
-   "text": "that slit only looks down the stairs, so it can't see you up here on the roof at all.",
+   "text": "that slit only looks so it",
    "file": "vo/c12.wav",
    "start": 30.9,
    "dur": 5.7,
@@ -608,96 +478,31 @@
     {
      "word": "that",
      "start": 30.9,
-     "end": 31.24
+     "end": 31.986
     },
     {
      "word": "slit",
-     "start": 31.24,
-     "end": 31.581
+     "start": 31.986,
+     "end": 33.071
     },
     {
      "word": "only",
-     "start": 31.581,
-     "end": 31.921
+     "start": 33.071,
+     "end": 34.158
     },
     {
      "word": "looks",
-     "start": 31.921,
-     "end": 32.347
-    },
-    {
-     "word": "down",
-     "start": 32.347,
-     "end": 32.687
-    },
-    {
-     "word": "the",
-     "start": 32.687,
-     "end": 32.942
-    },
-    {
-     "word": "stairs,",
-     "start": 32.942,
-     "end": 33.537
+     "start": 34.158,
+     "end": 35.514
     },
     {
      "word": "so",
-     "start": 33.537,
-     "end": 33.708
+     "start": 35.514,
+     "end": 36.057
     },
     {
      "word": "it",
-     "start": 33.708,
-     "end": 33.877
-    },
-    {
-     "word": "can't",
-     "start": 33.877,
-     "end": 34.303
-    },
-    {
-     "word": "see",
-     "start": 34.303,
-     "end": 34.558
-    },
-    {
-     "word": "you",
-     "start": 34.558,
-     "end": 34.813
-    },
-    {
-     "word": "up",
-     "start": 34.813,
-     "end": 34.984
-    },
-    {
-     "word": "here",
-     "start": 34.984,
-     "end": 35.324
-    },
-    {
-     "word": "on",
-     "start": 35.324,
-     "end": 35.494
-    },
-    {
-     "word": "the",
-     "start": 35.494,
-     "end": 35.75
-    },
-    {
-     "word": "roof",
-     "start": 35.75,
-     "end": 36.09
-    },
-    {
-     "word": "at",
-     "start": 36.09,
-     "end": 36.26
-    },
-    {
-     "word": "all.",
-     "start": 36.26,
+     "start": 36.057,
      "end": 36.6
     }
    ],
@@ -707,7 +512,7 @@
   {
    "id": "c13",
    "scene": "c13",
-   "text": "right",
+   "text": "right in",
    "file": "vo/c13.wav",
    "start": 36.6,
    "dur": 0.4,
@@ -716,6 +521,11 @@
     {
      "word": "right",
      "start": 36.6,
+     "end": 36.886
+    },
+    {
+     "word": "in",
+     "start": 36.886,
      "end": 37.0
     }
    ],
@@ -725,7 +535,7 @@
   {
    "id": "c14",
    "scene": "c14",
-   "text": "so he dies on the steps, and the bunker goes quiet",
+   "text": "so he dies the steps a",
    "file": "vo/c14.wav",
    "start": 37.0,
    "dur": 3.4,
@@ -734,56 +544,31 @@
     {
      "word": "so",
      "start": 37.0,
-     "end": 37.169
+     "end": 37.4
     },
     {
      "word": "he",
-     "start": 37.169,
-     "end": 37.34
+     "start": 37.4,
+     "end": 37.8
     },
     {
      "word": "dies",
-     "start": 37.34,
-     "end": 37.68
-    },
-    {
-     "word": "on",
-     "start": 37.68,
-     "end": 37.849
+     "start": 37.8,
+     "end": 38.6
     },
     {
      "word": "the",
-     "start": 37.849,
-     "end": 38.105
+     "start": 38.6,
+     "end": 39.2
     },
     {
-     "word": "steps,",
-     "start": 38.105,
-     "end": 38.615
+     "word": "steps",
+     "start": 39.2,
+     "end": 40.2
     },
     {
-     "word": "and",
-     "start": 38.615,
-     "end": 38.871
-    },
-    {
-     "word": "the",
-     "start": 38.871,
-     "end": 39.125
-    },
-    {
-     "word": "bunker",
-     "start": 39.125,
-     "end": 39.635
-    },
-    {
-     "word": "goes",
-     "start": 39.635,
-     "end": 39.975
-    },
-    {
-     "word": "quiet",
-     "start": 39.975,
+     "word": "a",
+     "start": 40.2,
      "end": 40.4
     }
    ],
@@ -795,726 +580,468 @@
   {
    "word": "everyone",
    "start": 0.0,
-   "end": 0.688,
+   "end": 0.982,
    "clause": "c01"
   },
   {
    "word": "goes",
-   "start": 0.688,
-   "end": 1.032,
+   "start": 0.982,
+   "end": 1.474,
    "clause": "c01"
   },
   {
    "word": "down",
-   "start": 1.032,
-   "end": 1.376,
+   "start": 1.474,
+   "end": 1.966,
    "clause": "c01"
   },
   {
    "word": "into",
-   "start": 1.376,
-   "end": 1.72,
+   "start": 1.966,
+   "end": 2.458,
    "clause": "c01"
   },
   {
    "word": "a",
-   "start": 1.72,
-   "end": 1.806,
+   "start": 2.458,
+   "end": 2.58,
    "clause": "c01"
   },
   {
    "word": "bunker",
-   "start": 1.806,
-   "end": 2.322,
+   "start": 2.58,
+   "end": 3.318,
    "clause": "c01"
   },
   {
    "word": "like",
-   "start": 2.322,
-   "end": 2.666,
+   "start": 3.318,
+   "end": 3.808,
    "clause": "c01"
   },
   {
    "word": "this",
-   "start": 2.666,
-   "end": 3.01,
-   "clause": "c01"
-  },
-  {
-   "word": "one,",
-   "start": 3.01,
-   "end": 3.354,
-   "clause": "c01"
-  },
-  {
-   "word": "single",
-   "start": 3.354,
-   "end": 3.87,
-   "clause": "c01"
-  },
-  {
-   "word": "file.",
-   "start": 3.87,
+   "start": 3.808,
    "end": 4.3,
    "clause": "c01"
   },
   {
-   "word": "inside",
+   "word": "the",
    "start": 4.3,
+   "end": 4.318,
+   "clause": "c02"
+  },
+  {
+   "word": "enemy's",
+   "start": 4.318,
+   "end": 4.362,
+   "clause": "c02"
+  },
+  {
+   "word": "inside",
+   "start": 4.362,
    "end": 4.4,
    "clause": "c02"
   },
   {
    "word": "the",
    "start": 4.4,
-   "end": 4.655,
+   "end": 4.736,
    "clause": "c03"
   },
   {
-   "word": "enemy",
-   "start": 4.655,
-   "end": 5.079,
+   "word": "enemy's",
+   "start": 4.736,
+   "end": 5.52,
    "clause": "c03"
   },
   {
-   "word": "is",
-   "start": 5.079,
-   "end": 5.248,
-   "clause": "c03"
-  },
-  {
-   "word": "inside,",
-   "start": 5.248,
-   "end": 5.843,
+   "word": "inside",
+   "start": 5.52,
+   "end": 6.192,
    "clause": "c03"
   },
   {
    "word": "way",
-   "start": 5.843,
-   "end": 6.097,
+   "start": 6.192,
+   "end": 6.528,
    "clause": "c03"
   },
   {
-   "word": "in,",
-   "start": 6.097,
-   "end": 6.352,
+   "word": "in",
+   "start": 6.528,
+   "end": 6.752,
    "clause": "c03"
   },
   {
    "word": "down",
-   "start": 6.352,
-   "end": 6.691,
-   "clause": "c03"
-  },
-  {
-   "word": "below.",
-   "start": 6.691,
+   "start": 6.752,
    "end": 7.2,
    "clause": "c03"
   },
   {
    "word": "the",
    "start": 7.2,
-   "end": 7.5,
+   "end": 7.538,
    "clause": "c04"
   },
   {
-   "word": "steps.",
-   "start": 7.5,
+   "word": "steps",
+   "start": 7.538,
    "end": 8.1,
    "clause": "c04"
   },
   {
    "word": "so",
    "start": 8.1,
-   "end": 8.257,
+   "end": 8.336,
    "clause": "c05"
   },
   {
    "word": "you",
-   "start": 8.257,
-   "end": 8.493,
+   "start": 8.336,
+   "end": 8.689,
    "clause": "c05"
   },
   {
    "word": "creep",
-   "start": 8.493,
-   "end": 8.886,
-   "clause": "c05"
-  },
-  {
-   "word": "down,",
-   "start": 8.886,
+   "start": 8.689,
    "end": 9.279,
    "clause": "c05"
   },
   {
-   "word": "rifle",
+   "word": "down",
    "start": 9.279,
-   "end": 9.672,
+   "end": 9.75,
    "clause": "c05"
   },
   {
-   "word": "pointed",
-   "start": 9.672,
-   "end": 10.221,
+   "word": "rifle",
+   "start": 9.75,
+   "end": 10.339,
    "clause": "c05"
   },
   {
-   "word": "right",
-   "start": 10.221,
-   "end": 10.614,
-   "clause": "c05"
-  },
-  {
-   "word": "at",
-   "start": 10.614,
-   "end": 10.771,
+   "word": "on",
+   "start": 10.339,
+   "end": 10.574,
    "clause": "c05"
   },
   {
    "word": "the",
-   "start": 10.771,
-   "end": 11.007,
+   "start": 10.574,
+   "end": 10.929,
    "clause": "c05"
   },
   {
-   "word": "door.",
-   "start": 11.007,
+   "word": "door",
+   "start": 10.929,
    "end": 11.4,
    "clause": "c05"
   },
   {
    "word": "inside",
    "start": 11.4,
-   "end": 11.755,
+   "end": 12.0,
    "clause": "c06"
   },
   {
    "word": "the",
-   "start": 11.755,
-   "end": 11.931,
+   "start": 12.0,
+   "end": 12.3,
    "clause": "c06"
   },
   {
-   "word": "door,",
-   "start": 11.931,
-   "end": 12.227,
-   "clause": "c06"
-  },
-  {
-   "word": "nothing.",
-   "start": 12.227,
+   "word": "door",
+   "start": 12.3,
    "end": 12.7,
    "clause": "c06"
   },
   {
    "word": "he's",
    "start": 12.7,
-   "end": 13.058,
+   "end": 13.794,
    "clause": "c07"
   },
   {
    "word": "inside",
-   "start": 13.058,
-   "end": 13.594,
+   "start": 13.794,
+   "end": 15.436,
    "clause": "c07"
   },
   {
    "word": "this",
-   "start": 13.594,
-   "end": 13.952,
+   "start": 15.436,
+   "end": 16.53,
    "clause": "c07"
   },
   {
    "word": "little",
-   "start": 13.952,
-   "end": 14.489,
+   "start": 16.53,
+   "end": 18.17,
    "clause": "c07"
   },
   {
-   "word": "slit,",
-   "start": 14.489,
-   "end": 14.936,
+   "word": "slit",
+   "start": 18.17,
+   "end": 19.264,
    "clause": "c07"
   },
   {
    "word": "aimed",
-   "start": 14.936,
-   "end": 15.382,
+   "start": 19.264,
+   "end": 20.633,
    "clause": "c07"
   },
   {
    "word": "right",
-   "start": 15.382,
-   "end": 15.83,
-   "clause": "c07"
-  },
-  {
-   "word": "down",
-   "start": 15.83,
-   "end": 16.188,
-   "clause": "c07"
-  },
-  {
-   "word": "the",
-   "start": 16.188,
-   "end": 16.456,
-   "clause": "c07"
-  },
-  {
-   "word": "stairs.",
-   "start": 16.456,
-   "end": 17.082,
-   "clause": "c07"
-  },
-  {
-   "word": "you",
-   "start": 17.082,
-   "end": 17.35,
-   "clause": "c07"
-  },
-  {
-   "word": "can't",
-   "start": 17.35,
-   "end": 17.797,
-   "clause": "c07"
-  },
-  {
-   "word": "see",
-   "start": 17.797,
-   "end": 18.066,
-   "clause": "c07"
-  },
-  {
-   "word": "him",
-   "start": 18.066,
-   "end": 18.333,
-   "clause": "c07"
-  },
-  {
-   "word": "from",
-   "start": 18.333,
-   "end": 18.691,
-   "clause": "c07"
-  },
-  {
-   "word": "here,",
-   "start": 18.691,
-   "end": 19.139,
-   "clause": "c07"
-  },
-  {
-   "word": "but",
-   "start": 19.139,
-   "end": 19.407,
-   "clause": "c07"
-  },
-  {
-   "word": "he",
-   "start": 19.407,
-   "end": 19.586,
-   "clause": "c07"
-  },
-  {
-   "word": "sees",
-   "start": 19.586,
-   "end": 19.943,
-   "clause": "c07"
-  },
-  {
-   "word": "every",
-   "start": 19.943,
-   "end": 20.39,
-   "clause": "c07"
-  },
-  {
-   "word": "single",
-   "start": 20.39,
-   "end": 20.927,
-   "clause": "c07"
-  },
-  {
-   "word": "step",
-   "start": 20.927,
-   "end": 21.284,
-   "clause": "c07"
-  },
-  {
-   "word": "you",
-   "start": 21.284,
-   "end": 21.553,
-   "clause": "c07"
-  },
-  {
-   "word": "take.",
-   "start": 21.553,
+   "start": 20.633,
    "end": 22.0,
    "clause": "c07"
   },
   {
    "word": "two",
    "start": 22.0,
-   "end": 22.246,
+   "end": 22.4,
    "clause": "c08"
   },
   {
    "word": "metres",
-   "start": 22.246,
-   "end": 22.739,
+   "start": 22.4,
+   "end": 23.2,
    "clause": "c08"
   },
   {
    "word": "of",
-   "start": 22.739,
-   "end": 22.902,
+   "start": 23.2,
+   "end": 23.467,
    "clause": "c08"
   },
   {
-   "word": "concrete,",
-   "start": 22.902,
-   "end": 23.641,
-   "clause": "c08"
-  },
-  {
-   "word": "and",
-   "start": 23.641,
-   "end": 23.887,
+   "word": "concrete",
+   "start": 23.467,
+   "end": 24.534,
    "clause": "c08"
   },
   {
    "word": "he",
-   "start": 23.887,
-   "end": 24.051,
+   "start": 24.534,
+   "end": 24.8,
    "clause": "c08"
   },
   {
    "word": "can",
-   "start": 24.051,
-   "end": 24.298,
-   "clause": "c08"
-  },
-  {
-   "word": "wait",
-   "start": 24.298,
-   "end": 24.626,
-   "clause": "c08"
-  },
-  {
-   "word": "all",
-   "start": 24.626,
-   "end": 24.872,
-   "clause": "c08"
-  },
-  {
-   "word": "day.",
-   "start": 24.872,
+   "start": 24.8,
    "end": 25.2,
    "clause": "c08"
   },
   {
-   "word": "so",
+   "word": "you",
    "start": 25.2,
+   "end": 25.301,
+   "clause": "c09"
+  },
+  {
+   "word": "get",
+   "start": 25.301,
+   "end": 25.4,
+   "clause": "c09"
+  },
+  {
+   "word": "in",
+   "start": 25.4,
+   "end": 25.466,
+   "clause": "c09"
+  },
+  {
+   "word": "when",
+   "start": 25.466,
    "end": 25.6,
    "clause": "c09"
   },
   {
    "word": "you",
    "start": 25.6,
-   "end": 25.816,
+   "end": 25.856,
    "clause": "c10"
   },
   {
    "word": "get",
-   "start": 25.816,
-   "end": 26.031,
+   "start": 25.856,
+   "end": 26.111,
    "clause": "c10"
   },
   {
    "word": "in",
-   "start": 26.031,
-   "end": 26.176,
+   "start": 26.111,
+   "end": 26.282,
    "clause": "c10"
   },
   {
-   "word": "from",
-   "start": 26.176,
-   "end": 26.463,
-   "clause": "c10"
-  },
-  {
-   "word": "the",
-   "start": 26.463,
-   "end": 26.678,
-   "clause": "c10"
-  },
-  {
-   "word": "top.",
-   "start": 26.678,
-   "end": 26.966,
-   "clause": "c10"
-  },
-  {
-   "word": "that's",
-   "start": 26.966,
-   "end": 27.397,
+   "word": "when",
+   "start": 26.282,
+   "end": 26.622,
    "clause": "c10"
   },
   {
    "word": "the",
-   "start": 27.397,
-   "end": 27.613,
+   "start": 26.622,
+   "end": 26.878,
    "clause": "c10"
   },
   {
-   "word": "way.",
-   "start": 27.613,
+   "word": "only",
+   "start": 26.878,
+   "end": 27.218,
+   "clause": "c10"
+  },
+  {
+   "word": "way",
+   "start": 27.218,
+   "end": 27.474,
+   "clause": "c10"
+  },
+  {
+   "word": "in",
+   "start": 27.474,
+   "end": 27.644,
+   "clause": "c10"
+  },
+  {
+   "word": "is",
+   "start": 27.644,
+   "end": 27.815,
+   "clause": "c10"
+  },
+  {
+   "word": "a",
+   "start": 27.815,
    "end": 27.9,
    "clause": "c10"
   },
   {
    "word": "you",
    "start": 27.9,
-   "end": 28.12,
+   "end": 28.21,
    "clause": "c11"
   },
   {
    "word": "don't",
-   "start": 28.12,
-   "end": 28.486,
+   "start": 28.21,
+   "end": 28.728,
    "clause": "c11"
   },
   {
    "word": "take",
-   "start": 28.486,
-   "end": 28.778,
+   "start": 28.728,
+   "end": 29.142,
    "clause": "c11"
   },
   {
    "word": "the",
-   "start": 28.778,
-   "end": 28.997,
+   "start": 29.142,
+   "end": 29.452,
    "clause": "c11"
   },
   {
-   "word": "steps,",
-   "start": 28.997,
-   "end": 29.437,
-   "clause": "c11"
-  },
-  {
-   "word": "you",
-   "start": 29.437,
-   "end": 29.656,
+   "word": "steps",
+   "start": 29.452,
+   "end": 29.968,
    "clause": "c11"
   },
   {
    "word": "climb",
-   "start": 29.656,
-   "end": 30.022,
+   "start": 29.968,
+   "end": 30.486,
    "clause": "c11"
   },
   {
    "word": "onto",
-   "start": 30.022,
-   "end": 30.314,
-   "clause": "c11"
-  },
-  {
-   "word": "the",
-   "start": 30.314,
-   "end": 30.534,
-   "clause": "c11"
-  },
-  {
-   "word": "roof.",
-   "start": 30.534,
+   "start": 30.486,
    "end": 30.9,
    "clause": "c11"
   },
   {
    "word": "that",
    "start": 30.9,
-   "end": 31.24,
+   "end": 31.986,
    "clause": "c12"
   },
   {
    "word": "slit",
-   "start": 31.24,
-   "end": 31.581,
+   "start": 31.986,
+   "end": 33.071,
    "clause": "c12"
   },
   {
    "word": "only",
-   "start": 31.581,
-   "end": 31.921,
+   "start": 33.071,
+   "end": 34.158,
    "clause": "c12"
   },
   {
    "word": "looks",
-   "start": 31.921,
-   "end": 32.347,
-   "clause": "c12"
-  },
-  {
-   "word": "down",
-   "start": 32.347,
-   "end": 32.687,
-   "clause": "c12"
-  },
-  {
-   "word": "the",
-   "start": 32.687,
-   "end": 32.942,
-   "clause": "c12"
-  },
-  {
-   "word": "stairs,",
-   "start": 32.942,
-   "end": 33.537,
+   "start": 34.158,
+   "end": 35.514,
    "clause": "c12"
   },
   {
    "word": "so",
-   "start": 33.537,
-   "end": 33.708,
+   "start": 35.514,
+   "end": 36.057,
    "clause": "c12"
   },
   {
    "word": "it",
-   "start": 33.708,
-   "end": 33.877,
-   "clause": "c12"
-  },
-  {
-   "word": "can't",
-   "start": 33.877,
-   "end": 34.303,
-   "clause": "c12"
-  },
-  {
-   "word": "see",
-   "start": 34.303,
-   "end": 34.558,
-   "clause": "c12"
-  },
-  {
-   "word": "you",
-   "start": 34.558,
-   "end": 34.813,
-   "clause": "c12"
-  },
-  {
-   "word": "up",
-   "start": 34.813,
-   "end": 34.984,
-   "clause": "c12"
-  },
-  {
-   "word": "here",
-   "start": 34.984,
-   "end": 35.324,
-   "clause": "c12"
-  },
-  {
-   "word": "on",
-   "start": 35.324,
-   "end": 35.494,
-   "clause": "c12"
-  },
-  {
-   "word": "the",
-   "start": 35.494,
-   "end": 35.75,
-   "clause": "c12"
-  },
-  {
-   "word": "roof",
-   "start": 35.75,
-   "end": 36.09,
-   "clause": "c12"
-  },
-  {
-   "word": "at",
-   "start": 36.09,
-   "end": 36.26,
-   "clause": "c12"
-  },
-  {
-   "word": "all.",
-   "start": 36.26,
+   "start": 36.057,
    "end": 36.6,
    "clause": "c12"
   },
   {
    "word": "right",
    "start": 36.6,
+   "end": 36.886,
+   "clause": "c13"
+  },
+  {
+   "word": "in",
+   "start": 36.886,
    "end": 37.0,
    "clause": "c13"
   },
   {
    "word": "so",
    "start": 37.0,
-   "end": 37.169,
+   "end": 37.4,
    "clause": "c14"
   },
   {
    "word": "he",
-   "start": 37.169,
-   "end": 37.34,
+   "start": 37.4,
+   "end": 37.8,
    "clause": "c14"
   },
   {
    "word": "dies",
-   "start": 37.34,
-   "end": 37.68,
-   "clause": "c14"
-  },
-  {
-   "word": "on",
-   "start": 37.68,
-   "end": 37.849,
+   "start": 37.8,
+   "end": 38.6,
    "clause": "c14"
   },
   {
    "word": "the",
-   "start": 37.849,
-   "end": 38.105,
+   "start": 38.6,
+   "end": 39.2,
    "clause": "c14"
   },
   {
-   "word": "steps,",
-   "start": 38.105,
-   "end": 38.615,
+   "word": "steps",
+   "start": 39.2,
+   "end": 40.2,
    "clause": "c14"
   },
   {
-   "word": "and",
-   "start": 38.615,
-   "end": 38.871,
-   "clause": "c14"
-  },
-  {
-   "word": "the",
-   "start": 38.871,
-   "end": 39.125,
-   "clause": "c14"
-  },
-  {
-   "word": "bunker",
-   "start": 39.125,
-   "end": 39.635,
-   "clause": "c14"
-  },
-  {
-   "word": "goes",
-   "start": 39.635,
-   "end": 39.975,
-   "clause": "c14"
-  },
-  {
-   "word": "quiet",
-   "start": 39.975,
+   "word": "a",
+   "start": 40.2,
    "end": 40.4,
    "clause": "c14"
   }

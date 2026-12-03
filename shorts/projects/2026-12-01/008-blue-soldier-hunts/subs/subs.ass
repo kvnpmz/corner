@@ -10,27 +10,14 @@ Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.10,0:00:03.01,Cap,,0,0,0,,everyone goes down into\Na bunker like this
-Dialogue: 0,0:00:03.35,0:00:04.28,Cap,,0,0,0,,single file.
-Dialogue: 0,0:00:04.50,0:00:05.84,Cap,,0,0,0,,the enemy is inside,
-Dialogue: 0,0:00:05.84,0:00:06.35,Cap,,0,0,0,,way in,
-Dialogue: 0,0:00:06.35,0:00:07.18,Cap,,0,0,0,,down below.
-Dialogue: 0,0:00:07.30,0:00:08.08,Cap,,0,0,0,,the steps.
-Dialogue: 0,0:00:08.20,0:00:09.28,Cap,,0,0,0,,so you creep down,
-Dialogue: 0,0:00:09.28,0:00:11.38,Cap,,0,0,0,,rifle pointed right at\Nthe door.
-Dialogue: 0,0:00:11.50,0:00:12.23,Cap,,0,0,0,,inside the door,
-Dialogue: 0,0:00:12.80,0:00:14.94,Cap,,0,0,0,,he's inside this little\Nslit,
-Dialogue: 0,0:00:14.94,0:00:17.08,Cap,,0,0,0,,aimed right down the\Nstairs.
-Dialogue: 0,0:00:17.08,0:00:19.14,Cap,,0,0,0,,you can't see him from\Nhere,
-Dialogue: 0,0:00:19.14,0:00:21.98,Cap,,0,0,0,,but he sees every single\Nstep you take.
-Dialogue: 0,0:00:22.10,0:00:23.64,Cap,,0,0,0,,two metres of concrete,
-Dialogue: 0,0:00:23.64,0:00:25.18,Cap,,0,0,0,,and he can wait all day.
-Dialogue: 0,0:00:25.70,0:00:26.97,Cap,,0,0,0,,you get in from the top.
-Dialogue: 0,0:00:26.97,0:00:27.88,Cap,,0,0,0,,that's the way.
-Dialogue: 0,0:00:28.00,0:00:29.44,Cap,,0,0,0,,you don't take the\Nsteps,
-Dialogue: 0,0:00:29.44,0:00:30.88,Cap,,0,0,0,,you climb onto the roof.
-Dialogue: 0,0:00:31.00,0:00:33.54,Cap,,0,0,0,,that slit only looks\Ndown the stairs,
-Dialogue: 0,0:00:33.54,0:00:35.49,Cap,,0,0,0,,so it can't see you up\Nhere on
-Dialogue: 0,0:00:35.49,0:00:36.58,Cap,,0,0,0,,the roof at all.
-Dialogue: 0,0:00:37.10,0:00:38.62,Cap,,0,0,0,,so he dies on the steps,
-Dialogue: 0,0:00:38.62,0:00:40.38,Cap,,0,0,0,,and the bunker goes\Nquiet
+Dialogue: 0,0:00:00.10,0:00:04.28,Cap,,0,0,0,,everyone goes down into\Na bunker like this
+Dialogue: 0,0:00:04.50,0:00:07.18,Cap,,0,0,0,,the enemy's inside way\Nin down
+Dialogue: 0,0:00:07.30,0:00:08.08,Cap,,0,0,0,,the steps
+Dialogue: 0,0:00:08.20,0:00:11.38,Cap,,0,0,0,,so you creep down rifle\Non the door
+Dialogue: 0,0:00:11.50,0:00:12.68,Cap,,0,0,0,,inside the door
+Dialogue: 0,0:00:12.80,0:00:21.98,Cap,,0,0,0,,he's inside this little\Nslit aimed right
+Dialogue: 0,0:00:22.10,0:00:25.18,Cap,,0,0,0,,two metres of concrete\Nhe can
+Dialogue: 0,0:00:25.70,0:00:27.64,Cap,,0,0,0,,you get in when the only\Nway in
+Dialogue: 0,0:00:28.00,0:00:30.88,Cap,,0,0,0,,you don't take the steps\Nclimb onto
+Dialogue: 0,0:00:31.00,0:00:36.58,Cap,,0,0,0,,that slit only looks so\Nit
+Dialogue: 0,0:00:37.10,0:00:40.38,Cap,,0,0,0,,so he dies the steps a

@@ -1,5 +1,6 @@
 {
  "id": "008-blue-soldier-hunts",
+ "renderer": "raea",
  "format": {
   "width": 720,
   "height": 1280,

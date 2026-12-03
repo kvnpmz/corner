@@ -1,105 +1,51 @@
 1
-00:00:00,100 --> 00:00:03,010
+00:00:00,100 --> 00:00:04,280
 everyone goes down into
 a bunker like this
 
 2
-00:00:03,354 --> 00:00:04,280
-single file.
+00:00:04,500 --> 00:00:07,180
+the enemy's inside way
+in down
 
 3
-00:00:04,500 --> 00:00:05,843
-the enemy is inside,
+00:00:07,300 --> 00:00:08,080
+the steps
 
 4
-00:00:05,843 --> 00:00:06,352
-way in,
+00:00:08,200 --> 00:00:11,380
+so you creep down rifle
+on the door
 
 5
-00:00:06,352 --> 00:00:07,180
-down below.
+00:00:11,500 --> 00:00:12,680
+inside the door
 
 6
-00:00:07,300 --> 00:00:08,080
-the steps.
+00:00:12,800 --> 00:00:21,980
+he's inside this little
+slit aimed right
 
 7
-00:00:08,200 --> 00:00:09,279
-so you creep down,
+00:00:22,100 --> 00:00:25,180
+two metres of concrete
+he can
 
 8
-00:00:09,279 --> 00:00:11,380
-rifle pointed right at
-the door.
+00:00:25,700 --> 00:00:27,644
+you get in when the only
+way in
 
 9
-00:00:11,500 --> 00:00:12,227
-inside the door,
+00:00:28,000 --> 00:00:30,880
+you don't take the steps
+climb onto
 
 10
-00:00:12,800 --> 00:00:14,936
-he's inside this little
-slit,
+00:00:31,000 --> 00:00:36,580
+that slit only looks so
+it
 
 11
-00:00:14,936 --> 00:00:17,082
-aimed right down the
-stairs.
-
-12
-00:00:17,082 --> 00:00:19,139
-you can't see him from
-here,
-
-13
-00:00:19,139 --> 00:00:21,980
-but he sees every single
-step you take.
-
-14
-00:00:22,100 --> 00:00:23,641
-two metres of concrete,
-
-15
-00:00:23,641 --> 00:00:25,180
-and he can wait all day.
-
-16
-00:00:25,700 --> 00:00:26,966
-you get in from the top.
-
-17
-00:00:26,966 --> 00:00:27,880
-that's the way.
-
-18
-00:00:28,000 --> 00:00:29,437
-you don't take the
-steps,
-
-19
-00:00:29,437 --> 00:00:30,880
-you climb onto the roof.
-
-20
-00:00:31,000 --> 00:00:33,537
-that slit only looks
-down the stairs,
-
-21
-00:00:33,537 --> 00:00:35,494
-so it can't see you up
-here on
-
-22
-00:00:35,494 --> 00:00:36,580
-the roof at all.
-
-23
-00:00:37,100 --> 00:00:38,615
-so he dies on the steps,
-
-24
-00:00:38,615 --> 00:00:40,380
-and the bunker goes
-quiet
+00:00:37,100 --> 00:00:40,380
+so he dies the steps a
