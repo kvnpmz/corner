@@ -1,32 +1,35 @@
 {
-  "estimate_status": "PROVISIONAL",
-  "estimate_basis": "Measured on the 10-frame code-generated spike scene, NOT the real t4 bunker set. t4 must re-measure on the real set and update this file before the 1212-frame render.",
-  "real_set_remeasure_required": true,
-  "escalation": "If EEVEE cannot deliver the required shadows/AO/material detail on the real set, escalate to Marlow instead of silently switching engines mid-render; the engine settings hash guard would invalidate finished frames.",
   "chosen_engine": "BLENDER_EEVEE",
+  "eevee_error_text": null,
+  "engine_exit_codes": {
+    "BLENDER_EEVEE": 0,
+    "CYCLES": 0
+  },
+  "escalation": "If EEVEE cannot deliver the required shadows/AO/material detail on the real set, escalate to Marlow instead of silently switching engines mid-render; the engine settings hash guard would invalidate finished frames.",
+  "estimate_basis": "Real t4 bunker set + actor + t5 cameras, 14-shot still-pass measurement: 8.13/8.38/8.46 s/frame for 4/5/6 workers; BLENDER_EEVEE, 16 samples, 6 threads.",
+  "estimate_status": "MEASURED_REAL_SET",
+  "justification": "EEVEE headless completed all 5 spike views at 1.461 s/frame vs Cycles CPU/OIDN 24.777 s/frame (17.0x faster). Both produced 720x1280 PNGs with exit 0; the Cycles CPU estimate is ~5005 s even at 6 workers, versus ~295 s for EEVEE, so EEVEE is the bounded choice. Cycles used OPENIMAGEDENOISE (the Blender 5.0 enum name for OIDN). EEVEE headless was usable; no error text to report.",
+  "look_hash": "da399e8334ed5382074560ca0ed5ba27ee5ee3b0805d57eff808e28b31761ece",
+  "measured_seconds_per_frame_by_engine": {
+    "BLENDER_EEVEE": 1.461,
+    "CYCLES_CPU_OIDN": 24.777
+  },
+  "real_set_estimate": {
+    "chosen_s_per_frame": 8.46,
+    "chosen_workers": 6,
+    "estimated_seconds_at_6_workers": 10253.52,
+    "frames": 1212,
+    "source": "t6 real-set still pass; see look/stills_evidence.json",
+    "workers_4_s_per_frame": 8.13,
+    "workers_5_s_per_frame": 8.38,
+    "workers_6_s_per_frame": 8.46
+  },
+  "real_set_remeasure_required": false,
   "settings": {
     "name": "BLENDER_EEVEE",
     "samples": 16,
     "threads": 6
   },
-  "estimate": {
-    "workers_4_s": 442.6,
-    "workers_5_s": 354.0,
-    "workers_6_s": 295.0,
-    "measured_seconds_per_frame": 1.461,
-    "frames": 1212
-  },
-  "justification": "EEVEE headless completed all 5 spike views at 1.461 s/frame vs Cycles CPU/OIDN 24.777 s/frame (17.0x faster). Both produced 720x1280 PNGs with exit 0; the Cycles CPU estimate is ~5005 s even at 6 workers, versus ~295 s for EEVEE, so EEVEE is the bounded choice. Cycles used OPENIMAGEDENOISE (the Blender 5.0 enum name for OIDN). EEVEE headless was usable; no error text to report.",
-  "measured_seconds_per_frame_by_engine": {
-    "CYCLES_CPU_OIDN": 24.777,
-    "BLENDER_EEVEE": 1.461
-  },
-  "eevee_error_text": null,
-  "look_hash": "da399e8334ed5382074560ca0ed5ba27ee5ee3b0805d57eff808e28b31761ece",
   "spike_frames": 10,
-  "spike_report_sha256": "95a226c49175ce87bec50f4f412bb2055c6388bde370f9790535cccc8f037e4c",
-  "engine_exit_codes": {
-    "CYCLES": 0,
-    "BLENDER_EEVEE": 0
-  }
+  "spike_report_sha256": "95a226c49175ce87bec50f4f412bb2055c6388bde370f9790535cccc8f037e4c"
 }
