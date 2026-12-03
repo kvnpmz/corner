@@ -16,5 +16,5 @@
   "tolerance": [0.01, 0.02, 0.02],
   "targets": "shorts/kit3d/out/t82/ref_targets.json",
   "project": "tmp/t82/proj",
-  "params": "tmp/t89/params_t89.json"
+  "params": "tmp/t93/params_t93.json"
 }
