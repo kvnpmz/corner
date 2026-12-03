@@ -1,0 +1,10 @@
+# Protected gate/threshold/renderer SHA-256 record at freeze time
+# Command: git diff --stat main -- <paths> (must be empty)
+shorts/scripts/picture_gate.py	89d84708bdc440b1cd608298f22c2f576bcc81969f012856f501a0a33da9ad35	PRESENT
+shorts/scripts/stylegate.py	ABSENT	ABSENT
+shorts/scripts/blender_render.py	55323d0b42046b3d7fed2915ff82276d7f7835ae15f1069b48765febac90bb94	PRESENT
+shorts/scripts/thresholds.json	ABSENT	ABSENT
+shorts/scripts/gates	ABSENT	ABSENT
+shorts/video-pass	ABSENT	ABSENT
+shorts/verify	ABSENT	ABSENT
+git diff --stat main -- shorts/scripts/picture_gate.py shorts/scripts/stylegate.py shorts/scripts/blender_render.py shorts/scripts/thresholds.json shorts/gates shorts/video-pass shorts/verify => EMPTY
