@@ -278,6 +278,7 @@ def score_candidate(pg, files: dict, ref: str, refs: list, boxes: list,
     ssim = [round(pg.compare(files[tag], ref, float(times[tag]))["ssim"], 4)
             for tag in TAGS]
     return {"hits": two["hits"], "score": round(two["score"], 3),
+            "raw_score": float(two["score"]),
             "gen_desc": [[round(float(v), 4) for v in d] for d in desc],
             "deltas": two["detail"], "ssim": ssim}
 
@@ -314,7 +315,8 @@ def determinism(pg, br, proj: Path, job: dict, items: list, files: dict,
 
 def rank_rows(rows: list, threshold: float) -> list:
     for row in rows:
-        row["pass"] = bool(float(row["score"]) >= float(threshold))
+        raw = row.get("raw_score", row.get("score"))
+        row["pass"] = bool(float(raw) >= float(threshold))
     ordered = sorted(rows, key=lambda r: (-int(r["hits"]), -sum(r["ssim"]),
                                           int(r["index"])))
     for pos, row in enumerate(ordered, 1):

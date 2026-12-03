@@ -122,6 +122,12 @@ class RankTest(unittest.TestCase):
         rows = [{"index": 0, "hits": 5, "score": 0.8333, "ssim": [0, 0, 0]}]
         self.assertTrue(sw.rank_rows(rows, 0.8333)[0]["pass"])
 
+    def test_unrounded_score_used_for_pass(self):
+        rows = [{"index": 0, "hits": 5, "score": 0.833,
+                 "raw_score": 5.0 / 6.0, "ssim": [0, 0, 0]}]
+        self.assertTrue(sw.rank_rows(
+            rows, 0.8333333333333334)[0]["pass"])
+
 
 class WorktreeGuardTest(unittest.TestCase):
     def test_inside_is_allowed(self):
