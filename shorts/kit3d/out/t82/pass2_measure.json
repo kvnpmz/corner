@@ -1,0 +1,1260 @@
+{
+ "passing": [
+  "c01",
+  "c05"
+ ],
+ "shots": {
+  "c01": {
+   "checks": 6,
+   "d_d01": [
+    0.0071,
+    -0.0863,
+    0.1018
+   ],
+   "d_d12": [
+    -0.0442,
+    0.0783,
+    -0.0769
+   ],
+   "detail": [
+    {
+     "gen": 0.0071,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": false,
+     "ref": -0.0719
+    },
+    {
+     "gen": -0.0863,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": true,
+     "ref": -0.0555
+    },
+    {
+     "gen": 0.1018,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.1313
+    },
+    {
+     "gen": -0.0442,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": true,
+     "ref": -0.0571
+    },
+    {
+     "gen": 0.0783,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": true,
+     "ref": 0.0455
+    },
+    {
+     "gen": -0.0769,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": true,
+     "ref": -0.0685
+    }
+   ],
+   "hits": 5,
+   "ref_d01": [
+    -0.0719,
+    -0.0555,
+    0.1313
+   ],
+   "ref_d12": [
+    -0.0571,
+    0.0455,
+    -0.0685
+   ],
+   "samples": [
+    {
+     "edge": 0.2037,
+     "ref_t": 0.215,
+     "ssim": 0.8171,
+     "tag": "start"
+    },
+    {
+     "edge": 0.1397,
+     "ref_t": 2.15,
+     "ssim": 0.8412,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.1293,
+     "ref_t": 4.085,
+     "ssim": 0.8639,
+     "tag": "end"
+    }
+   ],
+   "score": 0.8333333333333334
+  },
+  "c02": {
+   "checks": 6,
+   "d_d01": [
+    -0.001,
+    -0.0121,
+    0.0156
+   ],
+   "d_d12": [
+    0.0124,
+    0.0273,
+    -0.0052
+   ],
+   "detail": [
+    {
+     "gen": -0.001,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.0274
+    },
+    {
+     "gen": -0.0121,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": true,
+     "ref": 0.0091
+    },
+    {
+     "gen": 0.0156,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.0041
+    },
+    {
+     "gen": 0.0124,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.0
+    },
+    {
+     "gen": 0.0273,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0
+    },
+    {
+     "gen": -0.0052,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.0
+    }
+   ],
+   "hits": 3,
+   "ref_d01": [
+    0.0274,
+    0.0091,
+    0.0041
+   ],
+   "ref_d12": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "samples": [
+    {
+     "edge": 0.2245,
+     "ref_t": 4.32,
+     "ssim": 0.8878,
+     "tag": "start"
+    },
+    {
+     "edge": 0.2428,
+     "ref_t": 4.35,
+     "ssim": 0.8972,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.2218,
+     "ref_t": 4.38,
+     "ssim": 0.8883,
+     "tag": "end"
+    }
+   ],
+   "score": 0.5
+  },
+  "c03": {
+   "checks": 6,
+   "d_d01": [
+    0.4059,
+    -0.096,
+    0.0893
+   ],
+   "d_d12": [
+    -0.1805,
+    -0.0103,
+    0.081
+   ],
+   "detail": [
+    {
+     "gen": 0.4059,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": true,
+     "ref": 0.05
+    },
+    {
+     "gen": -0.096,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0578
+    },
+    {
+     "gen": 0.0893,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.1459
+    },
+    {
+     "gen": -0.1805,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": true,
+     "ref": -0.0544
+    },
+    {
+     "gen": -0.0103,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.0859
+    },
+    {
+     "gen": 0.081,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": false,
+     "ref": -0.1504
+    }
+   ],
+   "hits": 3,
+   "ref_d01": [
+    0.05,
+    0.0578,
+    0.1459
+   ],
+   "ref_d12": [
+    -0.0544,
+    -0.0859,
+    -0.1504
+   ],
+   "samples": [
+    {
+     "edge": 0.1407,
+     "ref_t": 4.55,
+     "ssim": 0.8516,
+     "tag": "start"
+    },
+    {
+     "edge": 0.0451,
+     "ref_t": 5.8,
+     "ssim": 0.8198,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.0611,
+     "ref_t": 7.05,
+     "ssim": 0.8832,
+     "tag": "end"
+    }
+   ],
+   "score": 0.5
+  },
+  "c04": {
+   "checks": 6,
+   "d_d01": [
+    -0.0504,
+    0.0414,
+    -0.0168
+   ],
+   "d_d12": [
+    0.0001,
+    -0.0198,
+    -0.0465
+   ],
+   "detail": [
+    {
+     "gen": -0.0504,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": true,
+     "ref": -0.034
+    },
+    {
+     "gen": 0.0414,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0063
+    },
+    {
+     "gen": -0.0168,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": false,
+     "ref": -0.0301
+    },
+    {
+     "gen": 0.0001,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.014
+    },
+    {
+     "gen": -0.0198,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.0295
+    },
+    {
+     "gen": -0.0465,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": false,
+     "ref": 0.018
+    }
+   ],
+   "hits": 1,
+   "ref_d01": [
+    -0.034,
+    0.0063,
+    -0.0301
+   ],
+   "ref_d12": [
+    0.014,
+    -0.0295,
+    0.018
+   ],
+   "samples": [
+    {
+     "edge": 0.164,
+     "ref_t": 7.35,
+     "ssim": 0.8671,
+     "tag": "start"
+    },
+    {
+     "edge": 0.1716,
+     "ref_t": 7.65,
+     "ssim": 0.8571,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.1674,
+     "ref_t": 7.95,
+     "ssim": 0.8857,
+     "tag": "end"
+    }
+   ],
+   "score": 0.16666666666666666
+  },
+  "c05": {
+   "checks": 6,
+   "d_d01": [
+    0.0309,
+    -0.031,
+    -0.0456
+   ],
+   "d_d12": [
+    -0.0024,
+    0.0483,
+    0.002
+   ],
+   "detail": [
+    {
+     "gen": 0.0309,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": true,
+     "ref": 0.0368
+    },
+    {
+     "gen": -0.031,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.02
+    },
+    {
+     "gen": -0.0456,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": -0.1086
+    },
+    {
+     "gen": -0.0024,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": true,
+     "ref": -0.0007
+    },
+    {
+     "gen": 0.0483,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": true,
+     "ref": 0.049
+    },
+    {
+     "gen": 0.002,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.0157
+    }
+   ],
+   "hits": 5,
+   "ref_d01": [
+    0.0368,
+    -0.02,
+    -0.1086
+   ],
+   "ref_d12": [
+    -0.0007,
+    0.049,
+    0.0157
+   ],
+   "samples": [
+    {
+     "edge": 0.2119,
+     "ref_t": 8.265,
+     "ssim": 0.8772,
+     "tag": "start"
+    },
+    {
+     "edge": 0.2061,
+     "ref_t": 9.75,
+     "ssim": 0.8217,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.1914,
+     "ref_t": 11.235,
+     "ssim": 0.8331,
+     "tag": "end"
+    }
+   ],
+   "score": 0.8333333333333334
+  },
+  "c06": {
+   "checks": 6,
+   "d_d01": [
+    0.0113,
+    -0.0726,
+    -0.1387
+   ],
+   "d_d12": [
+    -0.0217,
+    0.0866,
+    0.1494
+   ],
+   "detail": [
+    {
+     "gen": 0.0113,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": false,
+     "ref": -0.0613
+    },
+    {
+     "gen": -0.0726,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0561
+    },
+    {
+     "gen": -0.1387,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": -0.0229
+    },
+    {
+     "gen": -0.0217,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.0017
+    },
+    {
+     "gen": 0.0866,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.0057
+    },
+    {
+     "gen": 0.1494,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.0376
+    }
+   ],
+   "hits": 2,
+   "ref_d01": [
+    -0.0613,
+    0.0561,
+    -0.0229
+   ],
+   "ref_d12": [
+    0.0017,
+    -0.0057,
+    0.0376
+   ],
+   "samples": [
+    {
+     "edge": 0.1086,
+     "ref_t": 11.55,
+     "ssim": 0.8736,
+     "tag": "start"
+    },
+    {
+     "edge": 0.123,
+     "ref_t": 12.05,
+     "ssim": 0.8461,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.1064,
+     "ref_t": 12.55,
+     "ssim": 0.8473,
+     "tag": "end"
+    }
+   ],
+   "score": 0.3333333333333333
+  },
+  "c07": {
+   "checks": 6,
+   "d_d01": [
+    0.0365,
+    -0.0149,
+    -0.0868
+   ],
+   "d_d12": [
+    0.0067,
+    0.1085,
+    -0.0541
+   ],
+   "detail": [
+    {
+     "gen": 0.0365,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": false,
+     "ref": -0.0
+    },
+    {
+     "gen": -0.0149,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0735
+    },
+    {
+     "gen": -0.0868,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": -0.0201
+    },
+    {
+     "gen": 0.0067,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": false,
+     "ref": -0.0835
+    },
+    {
+     "gen": 0.1085,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0176
+    },
+    {
+     "gen": -0.0541,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": true,
+     "ref": -0.1212
+    }
+   ],
+   "hits": 2,
+   "ref_d01": [
+    -0.0,
+    0.0735,
+    -0.0201
+   ],
+   "ref_d12": [
+    -0.0835,
+    0.0176,
+    -0.1212
+   ],
+   "samples": [
+    {
+     "edge": 0.1102,
+     "ref_t": 13.083,
+     "ssim": 0.8891,
+     "tag": "start"
+    },
+    {
+     "edge": 0.109,
+     "ref_t": 17.392,
+     "ssim": 0.8676,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.1112,
+     "ref_t": 21.7,
+     "ssim": 0.8494,
+     "tag": "end"
+    }
+   ],
+   "score": 0.3333333333333333
+  },
+  "c08": {
+   "checks": 6,
+   "d_d01": [
+    0.0115,
+    -0.2113,
+    -0.0074
+   ],
+   "d_d12": [
+    -0.0171,
+    0.2638,
+    -0.0805
+   ],
+   "detail": [
+    {
+     "gen": 0.0115,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": true,
+     "ref": 0.05
+    },
+    {
+     "gen": -0.2113,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0821
+    },
+    {
+     "gen": -0.0074,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": false,
+     "ref": -0.0215
+    },
+    {
+     "gen": -0.0171,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.0711
+    },
+    {
+     "gen": 0.2638,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": true,
+     "ref": 0.0371
+    },
+    {
+     "gen": -0.0805,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": false,
+     "ref": 0.0695
+    }
+   ],
+   "hits": 2,
+   "ref_d01": [
+    0.05,
+    0.0821,
+    -0.0215
+   ],
+   "ref_d12": [
+    0.0711,
+    0.0371,
+    0.0695
+   ],
+   "samples": [
+    {
+     "edge": 0.1261,
+     "ref_t": 22.16,
+     "ssim": 0.8763,
+     "tag": "start"
+    },
+    {
+     "edge": 0.1391,
+     "ref_t": 23.6,
+     "ssim": 0.8367,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.2359,
+     "ref_t": 25.04,
+     "ssim": 0.7944,
+     "tag": "end"
+    }
+   ],
+   "score": 0.3333333333333333
+  },
+  "c09": {
+   "checks": 6,
+   "d_d01": [
+    0.0509,
+    -0.0347,
+    0.024
+   ],
+   "d_d12": [
+    -0.0557,
+    0.077,
+    0.0089
+   ],
+   "detail": [
+    {
+     "gen": 0.0509,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": false,
+     "ref": -0.0121
+    },
+    {
+     "gen": -0.0347,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0012
+    },
+    {
+     "gen": 0.024,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": false,
+     "ref": -0.0042
+    },
+    {
+     "gen": -0.0557,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": true,
+     "ref": -0.025
+    },
+    {
+     "gen": 0.077,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0112
+    },
+    {
+     "gen": 0.0089,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": false,
+     "ref": 0.0492
+    }
+   ],
+   "hits": 1,
+   "ref_d01": [
+    -0.0121,
+    0.0012,
+    -0.0042
+   ],
+   "ref_d12": [
+    -0.025,
+    0.0112,
+    0.0492
+   ],
+   "samples": [
+    {
+     "edge": 0.1879,
+     "ref_t": 25.35,
+     "ssim": 0.8345,
+     "tag": "start"
+    },
+    {
+     "edge": 0.229,
+     "ref_t": 25.4,
+     "ssim": 0.8417,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.1606,
+     "ref_t": 25.45,
+     "ssim": 0.8503,
+     "tag": "end"
+    }
+   ],
+   "score": 0.16666666666666666
+  },
+  "c10": {
+   "checks": 6,
+   "d_d01": [
+    0.0035,
+    0.0393,
+    0.0561
+   ],
+   "d_d12": [
+    -0.0309,
+    -0.0157,
+    -0.0861
+   ],
+   "detail": [
+    {
+     "gen": 0.0035,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.0659
+    },
+    {
+     "gen": 0.0393,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": true,
+     "ref": 0.0915
+    },
+    {
+     "gen": 0.0561,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": false,
+     "ref": 0.002
+    },
+    {
+     "gen": -0.0309,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": true,
+     "ref": -0.0713
+    },
+    {
+     "gen": -0.0157,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.1244
+    },
+    {
+     "gen": -0.0861,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": false,
+     "ref": 0.0114
+    }
+   ],
+   "hits": 2,
+   "ref_d01": [
+    0.0659,
+    0.0915,
+    0.002
+   ],
+   "ref_d12": [
+    -0.0713,
+    -0.1244,
+    0.0114
+   ],
+   "samples": [
+    {
+     "edge": 0.2127,
+     "ref_t": 25.75,
+     "ssim": 0.8921,
+     "tag": "start"
+    },
+    {
+     "edge": 0.1957,
+     "ref_t": 26.75,
+     "ssim": 0.8122,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.1789,
+     "ref_t": 27.75,
+     "ssim": 0.8625,
+     "tag": "end"
+    }
+   ],
+   "score": 0.3333333333333333
+  },
+  "c11": {
+   "checks": 6,
+   "d_d01": [
+    0.0239,
+    0.0159,
+    0.0555
+   ],
+   "d_d12": [
+    0.0239,
+    0.0306,
+    0.0374
+   ],
+   "detail": [
+    {
+     "gen": 0.0239,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": true,
+     "ref": 0.0742
+    },
+    {
+     "gen": 0.0159,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.0616
+    },
+    {
+     "gen": 0.0555,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.0983
+    },
+    {
+     "gen": 0.0239,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": false,
+     "ref": -0.0005
+    },
+    {
+     "gen": 0.0306,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": true,
+     "ref": 0.0311
+    },
+    {
+     "gen": 0.0374,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.0511
+    }
+   ],
+   "hits": 4,
+   "ref_d01": [
+    0.0742,
+    -0.0616,
+    0.0983
+   ],
+   "ref_d12": [
+    -0.0005,
+    0.0311,
+    0.0511
+   ],
+   "samples": [
+    {
+     "edge": 0.1628,
+     "ref_t": 28.05,
+     "ssim": 0.8689,
+     "tag": "start"
+    },
+    {
+     "edge": 0.1901,
+     "ref_t": 29.4,
+     "ssim": 0.8085,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.2136,
+     "ref_t": 30.75,
+     "ssim": 0.8117,
+     "tag": "end"
+    }
+   ],
+   "score": 0.6666666666666666
+  },
+  "c12": {
+   "checks": 6,
+   "d_d01": [
+    0.0105,
+    0.0239,
+    0.0442
+   ],
+   "d_d12": [
+    0.0371,
+    -0.1111,
+    -0.0773
+   ],
+   "detail": [
+    {
+     "gen": 0.0105,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": false,
+     "ref": -0.0092
+    },
+    {
+     "gen": 0.0239,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.011
+    },
+    {
+     "gen": 0.0442,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.0368
+    },
+    {
+     "gen": 0.0371,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": true,
+     "ref": 0.0149
+    },
+    {
+     "gen": -0.1111,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0556
+    },
+    {
+     "gen": -0.0773,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": true,
+     "ref": -0.0464
+    }
+   ],
+   "hits": 3,
+   "ref_d01": [
+    -0.0092,
+    -0.011,
+    0.0368
+   ],
+   "ref_d12": [
+    0.0149,
+    0.0556,
+    -0.0464
+   ],
+   "samples": [
+    {
+     "edge": 0.1864,
+     "ref_t": 31.185,
+     "ssim": 0.8139,
+     "tag": "start"
+    },
+    {
+     "edge": 0.2392,
+     "ref_t": 33.75,
+     "ssim": 0.8121,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.2248,
+     "ref_t": 36.315,
+     "ssim": 0.7684,
+     "tag": "end"
+    }
+   ],
+   "score": 0.5
+  },
+  "c13": {
+   "checks": 6,
+   "d_d01": [
+    -0.0148,
+    -0.0836,
+    -0.0518
+   ],
+   "d_d12": [
+    0.0643,
+    0.0342,
+    0.0574
+   ],
+   "detail": [
+    {
+     "gen": -0.0148,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.0037
+    },
+    {
+     "gen": -0.0836,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.0034
+    },
+    {
+     "gen": -0.0518,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": false,
+     "ref": -0.0116
+    },
+    {
+     "gen": 0.0643,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.0007
+    },
+    {
+     "gen": 0.0342,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0086
+    },
+    {
+     "gen": 0.0574,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": false,
+     "ref": -0.0241
+    }
+   ],
+   "hits": 0,
+   "ref_d01": [
+    0.0037,
+    -0.0034,
+    -0.0116
+   ],
+   "ref_d12": [
+    0.0007,
+    0.0086,
+    -0.0241
+   ],
+   "samples": [
+    {
+     "edge": 0.1542,
+     "ref_t": 36.75,
+     "ssim": 0.8621,
+     "tag": "start"
+    },
+    {
+     "edge": 0.1721,
+     "ref_t": 36.8,
+     "ssim": 0.8591,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.1763,
+     "ref_t": 36.85,
+     "ssim": 0.8403,
+     "tag": "end"
+    }
+   ],
+   "score": 0.0
+  },
+  "c14": {
+   "checks": 6,
+   "d_d01": [
+    -0.0217,
+    -0.093,
+    -0.0198
+   ],
+   "d_d12": [
+    -0.0077,
+    0.0483,
+    0.0179
+   ],
+   "detail": [
+    {
+     "gen": -0.0217,
+     "interval": "d01",
+     "metric": "coverage",
+     "ok": true,
+     "ref": -0.0215
+    },
+    {
+     "gen": -0.093,
+     "interval": "d01",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0173
+    },
+    {
+     "gen": -0.0198,
+     "interval": "d01",
+     "metric": "cy",
+     "ok": true,
+     "ref": -0.0075
+    },
+    {
+     "gen": -0.0077,
+     "interval": "d12",
+     "metric": "coverage",
+     "ok": false,
+     "ref": -0.0241
+    },
+    {
+     "gen": 0.0483,
+     "interval": "d12",
+     "metric": "cx",
+     "ok": false,
+     "ref": -0.0318
+    },
+    {
+     "gen": 0.0179,
+     "interval": "d12",
+     "metric": "cy",
+     "ok": false,
+     "ref": 0.0433
+    }
+   ],
+   "hits": 2,
+   "ref_d01": [
+    -0.0215,
+    0.0173,
+    -0.0075
+   ],
+   "ref_d12": [
+    -0.0241,
+    -0.0318,
+    0.0433
+   ],
+   "samples": [
+    {
+     "edge": 0.1205,
+     "ref_t": 38.25,
+     "ssim": 0.8363,
+     "tag": "start"
+    },
+    {
+     "edge": 0.127,
+     "ref_t": 39.24,
+     "ssim": 0.866,
+     "tag": "mid"
+    },
+    {
+     "edge": 0.132,
+     "ref_t": 40.23,
+     "ssim": 0.8967,
+     "tag": "end"
+    }
+   ],
+   "score": 0.3333333333333333
+  }
+ },
+ "threshold": 0.8333333333333334,
+ "tolerance": [
+  0.01,
+  0.02,
+  0.02
+ ]
+}
