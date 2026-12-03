@@ -1,0 +1,308 @@
+[
+ {
+  "name": "h1_yaw_-15",
+  "sid": "c14",
+  "score": 0.6666666666666666,
+  "hits": 4,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0058,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.014,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.012,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0138,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.0318,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.031,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "h2_yaw_-30",
+  "sid": "c14",
+  "score": 0.6666666666666666,
+  "hits": 4,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0058,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.014,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.012,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0287,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.0182,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0215,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "h3_yaw_+15",
+  "sid": "c14",
+  "score": 0.6666666666666666,
+  "hits": 4,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0058,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.014,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.012,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0221,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0376,
+    "ref": -0.0318,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0153,
+    "ref": 0.0433,
+    "ok": false
+   }
+  ]
+ },
+ {
+  "name": "h4_yaw_+30",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0058,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.014,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.012,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0231,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.0203,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0186,
+    "ref": 0.0433,
+    "ok": false
+   }
+  ]
+ },
+ {
+  "name": "h5_yaw_-60",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0058,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.014,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.012,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0363,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.017,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": -0.0039,
+    "ref": 0.0433,
+    "ok": false
+   }
+  ]
+ },
+ {
+  "name": "h6_yaw_ramp",
+  "sid": "c14",
+  "score": 0.6666666666666666,
+  "hits": 4,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0007,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": 0.0117,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0026,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0235,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0075,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0309,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ }
+]

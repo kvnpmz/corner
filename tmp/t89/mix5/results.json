@@ -1,0 +1,206 @@
+[
+ {
+  "name": "w1",
+  "sid": "c13",
+  "score": 0.8333333333333334,
+  "hits": 5,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": -0.0001,
+    "ref": 0.0037,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": 0.0012,
+    "ref": -0.0034,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0032,
+    "ref": -0.0116,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0139,
+    "ref": 0.0007,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0154,
+    "ref": 0.0086,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": -0.0274,
+    "ref": -0.0241,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "w2",
+  "sid": "c13",
+  "score": 0.8333333333333334,
+  "hits": 5,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": -0.0001,
+    "ref": 0.0037,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": 0.0012,
+    "ref": -0.0034,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0032,
+    "ref": -0.0116,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0164,
+    "ref": 0.0007,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0193,
+    "ref": 0.0086,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": -0.0279,
+    "ref": -0.0241,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "w3",
+  "sid": "c13",
+  "score": 0.8333333333333334,
+  "hits": 5,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": -0.0001,
+    "ref": 0.0037,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": 0.0012,
+    "ref": -0.0034,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0032,
+    "ref": -0.0116,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0079,
+    "ref": 0.0007,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.022,
+    "ref": 0.0086,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": -0.0252,
+    "ref": -0.0241,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "w4",
+  "sid": "c13",
+  "score": 0.8333333333333334,
+  "hits": 5,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": -0.0042,
+    "ref": 0.0037,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0107,
+    "ref": -0.0034,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": -0.0063,
+    "ref": -0.0116,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0098,
+    "ref": 0.0007,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0035,
+    "ref": 0.0086,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": -0.0179,
+    "ref": -0.0241,
+    "ok": false
+   }
+  ]
+ }
+]

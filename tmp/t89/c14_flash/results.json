@@ -1,0 +1,308 @@
+[
+ {
+  "name": "i1_flash_static",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0085,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0093,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0173,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0037,
+    "ref": -0.0241,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0028,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0333,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "i2_flash_sweep",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0074,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0135,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0177,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0048,
+    "ref": -0.0241,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0038,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0322,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "i3_flash_big_sweep",
+  "sid": "c14",
+  "score": 0.6666666666666666,
+  "hits": 4,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.012,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0019,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0125,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0149,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0065,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0322,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "i4_flash_big_static",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0082,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0098,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0178,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0037,
+    "ref": -0.0241,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0026,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0331,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "i5_flash_smoke",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0085,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0158,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0177,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0064,
+    "ref": -0.0241,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0035,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0333,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "i6_flash_sweep_yaw30",
+  "sid": "c14",
+  "score": 0.6666666666666666,
+  "hits": 4,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0074,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0135,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0177,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0195,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.0207,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0283,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ }
+]
