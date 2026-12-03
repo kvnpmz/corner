@@ -1,0 +1,8 @@
+{
+  "retracted": true,
+  "reason": "Earlier run silently used scene/camera/shots.json which does not exist and fell back to blocking.json cameras; numbers were identical to t3 and were NOT independent.",
+  "corrected_report": "camera/evidence/silhouette_t5.json",
+  "corrected_mean_iou": 0.04272,
+  "corrected_min_iou": 0.0,
+  "camera_source": "camera/shots.json for all 14"
+}

@@ -1,0 +1,58 @@
+t5 per-shot camera evidence (reference px; render px = 0.6667 * ref px)
+
+shot 01: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.08, -0.262326, 2.012577], RMS 0.00 px, move=pull-out / slow orbit, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_01_lines.json; actor boxes: {'blue': [248.0, 708.0, 332.0, 888.0], 'red': [28.0, 872.0, 52.0, 988.0]}
+  actor landmarks in RMS: blue_head residual_ref=[0.0, -0.0], blue_feet residual_ref=[-0.0, 0.0]
+
+shot 02: lens 28.00 mm, focal 560.0 px, euler(rad)=[-0.08, 0.256446, 2.064686], RMS 0.00 px, move=whip blur bridge, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_02_lines.json; actor boxes: {'blue': [244.0, 908.0, 324.0, 1124.0], 'red': None}
+  actor landmarks in RMS: blue_head residual_ref=[-0.0, 0.0], blue_feet residual_ref=[0.0, 0.0]
+
+shot 03: lens 28.00 mm, focal 560.0 px, euler(rad)=[-0.08, -0.374574, 2.100579], RMS 5.90 px, move=drift right / pull-out, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_03_lines.json; actor boxes: {'blue': None, 'red': [656.0, 636.0, 1076.0, 944.0]}
+  actor landmarks in RMS: red_head residual_ref=[7.78, 2.12], red_feet residual_ref=[-8.56, -1.0]
+
+shot 04: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.0, -0.0, 2.16814], RMS 0.00 px, move=stair close-up push-in, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_04_lines.json; actor boxes: {'blue': [1024.0, 428.0, 1076.0, 544.0], 'red': [808.0, 684.0, 1076.0, 1056.0]}
+  actor landmarks in RMS: None_head residual_ref=[-0.0, 0.0], None_feet residual_ref=[0.0, -0.0]
+
+shot 05: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.08, 0.673423, 1.993474], RMS 2.60 px, move=tracking pull-out, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_05_lines.json; actor boxes: {'blue': [564.0, 848.0, 628.0, 1236.0], 'red': [720.0, 784.0, 1044.0, 944.0]}
+  actor landmarks in RMS: blue_head residual_ref=[4.13, 0.14], blue_feet residual_ref=[-3.16, -0.13]
+
+shot 06: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.08, -0.152078, 0.248854], RMS 0.00 px, move=near-static / laser cross, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_06_lines.json; actor boxes: {'blue': [184.0, 816.0, 212.0, 956.0], 'red': [0.0, 760.0, 204.0, 920.0]}
+  actor landmarks in RMS: red_head residual_ref=[-0.0, 0.0], red_feet residual_ref=[0.0, 0.0]
+
+shot 07: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.08, -0.501801, 2.030496], RMS 0.03 px, move=merged: corner / above / run / wall cuts, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_07_lines.json; actor boxes: {'blue': [408.0, 952.0, 428.0, 1296.0], 'red': None}
+  actor landmarks in RMS: blue_head residual_ref=[0.03, 0.0], blue_feet residual_ref=[-0.04, -0.0]
+  sub-cameras: 7a, 7b, 7c
+
+shot 08: lens 28.00 mm, focal 560.0 px, euler(rad)=[-0.08, 0.64683, 1.27041], RMS 3.87 px, move=pull back then push-in, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_08_lines.json; actor boxes: {'blue': None, 'red': [400.0, 784.0, 564.0, 1360.0]}
+  actor landmarks in RMS: red_head residual_ref=[-6.35, 0.13], red_feet residual_ref=[4.41, -0.16]
+
+shot 09: lens 28.00 mm, focal 560.0 px, euler(rad)=[-0.08, -0.162288, 1.314739], RMS 0.00 px, move=whip back to stairs, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_09_lines.json; actor boxes: {'blue': [920.0, 404.0, 980.0, 620.0], 'red': [0.0, 1440.0, 36.0, 1676.0]}
+  actor landmarks in RMS: blue_head residual_ref=[0.0, 0.0], blue_feet residual_ref=[-0.0, 0.0]
+
+shot 10: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.08, 0.005204, -1.572728], RMS 8.03 px, move=push-in from above, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_10_lines.json; actor boxes: {'blue': [912.0, 748.0, 988.0, 1116.0], 'red': [272.0, 1548.0, 380.0, 1916.0]}
+  actor landmarks in RMS: blue_head residual_ref=[11.12, 1.95], blue_feet residual_ref=[-11.38, 1.04]
+
+shot 11: lens 28.00 mm, focal 560.0 px, euler(rad)=[-0.08, 0.152501, -2.297559], RMS 0.87 px, move=push and pan / pull-out note, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_11_lines.json; actor boxes: {'blue': [112.0, 744.0, 184.0, 1112.0], 'red': [808.0, 1268.0, 876.0, 1668.0]}
+  actor landmarks in RMS: blue_head residual_ref=[-1.22, -0.06], blue_feet residual_ref=[1.17, 0.43]
+
+shot 12: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.08, -0.338963, -2.587694], RMS 5.79 px, move=track along parapet / pull-out, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_12_lines.json; actor boxes: {'blue': [608.0, 588.0, 640.0, 788.0], 'red': [0.0, 1232.0, 68.0, 1624.0]}
+  actor landmarks in RMS: blue_head residual_ref=[7.89, 0.89], blue_feet residual_ref=[-8.39, -0.83]
+
+shot 13: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.0, -0.027301, -1.998869], RMS 0.56 px, move=short push-in / leap, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_13_lines.json; actor boxes: {'blue': None, 'red': [440.0, 736.0, 628.0, 1400.0]}
+  actor landmarks in RMS: blue_head residual_ref=[-0.79, 0.14], blue_feet residual_ref=[0.79, -0.0]
+
+shot 14: lens 28.00 mm, focal 560.0 px, euler(rad)=[0.0, -0.266509, -0.337217], RMS 7.88 px, move=flash / push-in explosion, orientation=framing seed + measured actor box; Hough/VP lines weak, roll clipped
+  lines/VP evidence: evidence/shot_14_lines.json; actor boxes: {'blue': None, 'red': [320.0, 720.0, 476.0, 1308.0]}
+  actor landmarks in RMS: red_head residual_ref=[-10.51, -0.48], red_feet residual_ref=[11.64, 1.4]
