@@ -1,0 +1,1500 @@
+00:00.041  translation      | WARNING Falling back to standard locale ("C")
+17:16:05 | INFO: Data are loaded, start creating Blender stuff
+17:16:05 | INFO: Blender create Mesh node 0
+17:16:05 | INFO: Blender create Mesh node 1
+17:16:05 | INFO: glTF import finished in 0.01s
+/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t9/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/assets/build_polyfork_assets.py:88: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes:
+ERROR Draco mesh compression is not available because library could not be found at /usr/share/blender/5.0/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+17:16:05 | INFO: Starting glTF 2.0 export
+17:16:05 | INFO: Extracting primitive: Mesh_1
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_0
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Finished glTF 2.0 export in 0.04460573196411133 s
+
+17:16:05 | INFO: Starting glTF 2.0 export
+17:16:05 | INFO: Extracting primitive: Mesh_1
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_0
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Finished glTF 2.0 export in 0.01125788688659668 s
+
+17:16:05 | INFO: Data are loaded, start creating Blender stuff
+17:16:05 | INFO: Blender create Mesh node Mesh_1
+17:16:05 | INFO: Blender create Mesh node Mesh_0
+17:16:05 | INFO: glTF import finished in 0.01s
+BUILT concrete-pillbox-ea855a sha256=e8f23cc214737515c9a06bca894d201f6f4f7c0d61afb19772b477004952db4c tris=780 bbox=[4.0, 4.0, 2.17]
+17:16:05 | INFO: Data are loaded, start creating Blender stuff
+17:16:05 | INFO: Blender create Mesh node 0
+17:16:05 | INFO: glTF import finished in 0.02s
+17:16:05 | INFO: Starting glTF 2.0 export
+17:16:05 | INFO: Extracting primitive: Mesh_0
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Finished glTF 2.0 export in 0.011517763137817383 s
+
+17:16:05 | INFO: Starting glTF 2.0 export
+17:16:05 | INFO: Extracting primitive: Mesh_0
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Finished glTF 2.0 export in 0.010828256607055664 s
+
+17:16:05 | INFO: Data are loaded, start creating Blender stuff
+17:16:05 | INFO: Blender create Mesh node Mesh_0
+17:16:05 | INFO: glTF import finished in 0.01s
+BUILT sanctuary-stair-run-0a2120 sha256=14b2547df58ddfce059c43739460fcd7a43df04750e8a94f678e3ba2f8b9ebcf tris=1800 bbox=[4.0, 8.0, 3.45]
+17:16:05 | INFO: Data are loaded, start creating Blender stuff
+17:16:05 | INFO: Blender create Mesh node 0
+17:16:05 | INFO: Blender create Mesh node 1
+17:16:05 | INFO: Blender create Mesh node 2
+17:16:05 | INFO: Blender create Mesh node 3
+17:16:05 | INFO: Blender create Mesh node 4
+17:16:05 | INFO: glTF import finished in 0.02s
+17:16:05 | INFO: Starting glTF 2.0 export
+17:16:05 | INFO: Extracting primitive: Mesh_0
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_1
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_3
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_4
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_2
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Finished glTF 2.0 export in 0.0334477424621582 s
+
+17:16:05 | INFO: Starting glTF 2.0 export
+17:16:05 | INFO: Extracting primitive: Mesh_0
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_1
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_3
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_4
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Extracting primitive: Mesh_2
+17:16:05 | INFO: Primitives created: 1
+17:16:05 | INFO: Finished glTF 2.0 export in 0.039099931716918945 s
+
+17:16:05 | INFO: Data are loaded, start creating Blender stuff
+17:16:05 | INFO: Blender create Mesh node Mesh_0
+17:16:05 | INFO: Blender create Mesh node Mesh_1
+17:16:05 | INFO: Blender create Mesh node Mesh_3
+17:16:05 | INFO: Blender create Mesh node Mesh_4
+17:16:05 | INFO: Blender create Mesh node Mesh_2
+17:16:05 | INFO: glTF import finished in 0.02s
+BUILT ammo-crate-ee3ec0 sha256=298d74669f5c026163b71facbb46d00abfe5d6b16eb0a311f53bad8249589b4d tris=845 bbox=[0.878434, 0.464, 0.3]
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: Blender create Mesh node 3
+17:16:06 | INFO: Blender create Mesh node 4
+17:16:06 | INFO: Blender create Mesh node 5
+17:16:06 | INFO: Blender create Mesh node 6
+17:16:06 | INFO: Blender create Mesh node 7
+17:16:06 | INFO: glTF import finished in 0.17s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: glTF import finished in 0.03s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: Blender create Mesh node 3
+17:16:06 | INFO: Blender create Mesh node 4
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: Blender create Mesh node 3
+17:16:06 | INFO: Blender create Mesh node 4
+17:16:06 | INFO: Blender create Mesh node 5
+17:16:06 | INFO: Blender create Mesh node 6
+17:16:06 | INFO: Blender create Mesh node 7
+17:16:06 | INFO: Blender create Mesh node 8
+17:16:06 | INFO: glTF import finished in 0.03s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: Blender create Mesh node 3
+17:16:06 | INFO: Blender create Mesh node 4
+17:16:06 | INFO: Blender create Mesh node 5
+17:16:06 | INFO: glTF import finished in 0.04s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: glTF import finished in 0.07s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: Blender create Mesh node 3
+17:16:06 | INFO: glTF import finished in 0.05s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: glTF import finished in 0.06s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: glTF import finished in 0.05s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: Blender create Mesh node 2
+17:16:06 | INFO: Blender create Mesh node 3
+17:16:06 | INFO: Blender create Mesh node 4
+17:16:06 | INFO: Blender create Mesh node 5
+17:16:06 | INFO: glTF import finished in 0.02s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: Blender create Mesh node 1
+17:16:06 | INFO: glTF import finished in 0.01s
+17:16:06 | INFO: Data are loaded, start creating Blender stuff
+17:16:06 | INFO: Blender create Mesh node 0
+17:16:06 | INFO: glTF import finished in 0.03s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: glTF import finished in 0.01s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: glTF import finished in 0.01s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: glTF import finished in 0.01s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: glTF import finished in 0.01s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: glTF import finished in 0.01s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: Blender create Mesh node 2
+17:16:07 | INFO: glTF import finished in 0.02s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: Blender create Mesh node 2
+17:16:07 | INFO: Blender create Mesh node 3
+17:16:07 | INFO: Blender create Mesh node 4
+17:16:07 | INFO: Blender create Mesh node 5
+17:16:07 | INFO: glTF import finished in 0.03s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: Blender create Mesh node 2
+17:16:07 | INFO: Blender create Mesh node 3
+17:16:07 | INFO: Blender create Mesh node 4
+17:16:07 | INFO: Blender create Mesh node 5
+17:16:07 | INFO: Blender create Mesh node 6
+17:16:07 | INFO: glTF import finished in 0.14s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: glTF import finished in 0.02s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: Blender create Mesh node 2
+17:16:07 | INFO: glTF import finished in 0.02s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: glTF import finished in 0.02s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: Blender create Mesh node 2
+17:16:07 | INFO: glTF import finished in 0.02s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: Blender create Mesh node 2
+17:16:07 | INFO: Blender create Mesh node 3
+17:16:07 | INFO: Blender create Mesh node 4
+17:16:07 | INFO: Blender create Mesh node 5
+17:16:07 | INFO: Blender create Mesh node 6
+17:16:07 | INFO: Blender create Mesh node 7
+17:16:07 | INFO: glTF import finished in 0.17s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: glTF import finished in 0.02s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: Blender create Mesh node 2
+17:16:07 | INFO: Blender create Mesh node 3
+17:16:07 | INFO: Blender create Mesh node 4
+17:16:07 | INFO: Blender create Mesh node 5
+17:16:07 | INFO: Blender create Mesh node 6
+17:16:07 | INFO: Blender create Mesh node 7
+17:16:07 | INFO: Blender create Mesh node 8
+17:16:07 | INFO: Blender create Mesh node 9
+17:16:07 | INFO: Blender create Mesh node 10
+17:16:07 | INFO: Blender create Mesh node 11
+17:16:07 | INFO: Blender create Mesh node 12
+17:16:07 | INFO: Blender create Mesh node 13
+17:16:07 | INFO: Blender create Mesh node 14
+17:16:07 | INFO: Blender create Mesh node 15
+17:16:07 | INFO: Blender create Mesh node 16
+17:16:07 | INFO: Blender create Mesh node 17
+17:16:07 | INFO: Blender create Mesh node 18
+17:16:07 | INFO: glTF import finished in 0.06s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: Blender create Mesh node 2
+17:16:07 | INFO: Blender create Mesh node 3
+17:16:07 | INFO: Blender create Mesh node 4
+17:16:07 | INFO: Blender create Mesh node 5
+17:16:07 | INFO: Blender create Mesh node 6
+17:16:07 | INFO: Blender create Mesh node 7
+17:16:07 | INFO: glTF import finished in 0.07s
+17:16:07 | INFO: Data are loaded, start creating Blender stuff
+17:16:07 | INFO: Blender create Mesh node 0
+17:16:07 | INFO: Blender create Mesh node 1
+17:16:07 | INFO: glTF import finished in 0.04s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: Blender create Mesh node 1
+17:16:08 | INFO: Blender create Mesh node 2
+17:16:08 | INFO: Blender create Mesh node 3
+17:16:08 | INFO: Blender create Mesh node 4
+17:16:08 | INFO: Blender create Mesh node 5
+17:16:08 | INFO: Blender create Mesh node 6
+17:16:08 | INFO: glTF import finished in 0.06s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: Blender create Mesh node 1
+17:16:08 | INFO: Blender create Mesh node 2
+17:16:08 | INFO: glTF import finished in 0.04s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: glTF import finished in 0.04s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: Blender create Mesh node 1
+17:16:08 | INFO: Blender create Mesh node 2
+17:16:08 | INFO: Blender create Mesh node 3
+17:16:08 | INFO: Blender create Mesh node 4
+17:16:08 | INFO: glTF import finished in 0.09s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: Blender create Mesh node 1
+17:16:08 | INFO: glTF import finished in 0.04s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: glTF import finished in 0.07s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: Blender create Mesh node 1
+17:16:08 | INFO: glTF import finished in 0.07s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: glTF import finished in 0.08s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: Blender create Mesh node 1
+17:16:08 | INFO: Blender create Mesh node 2
+17:16:08 | INFO: Blender create Mesh node 3
+17:16:08 | INFO: Blender create Mesh node 4
+17:16:08 | INFO: Blender create Mesh node 5
+17:16:08 | INFO: Blender create Mesh node 6
+17:16:08 | INFO: glTF import finished in 0.05s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: glTF import finished in 0.03s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: glTF import finished in 0.04s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: Blender create Mesh node 1
+17:16:08 | INFO: glTF import finished in 0.03s
+17:16:08 | INFO: Data are loaded, start creating Blender stuff
+17:16:08 | INFO: Blender create Mesh node 0
+17:16:08 | INFO: Blender create Mesh node 1
+17:16:08 | INFO: Blender create Mesh node 2
+17:16:08 | INFO: Blender create Mesh node 3
+17:16:08 | INFO: Blender create Mesh node 4
+17:16:08 | INFO: Blender create Mesh node 5
+17:16:08 | INFO: Blender create Mesh node 6
+17:16:08 | INFO: Blender create Mesh node 7
+17:16:09 | INFO: glTF import finished in 0.04s
+17:16:09 | INFO: Data are loaded, start creating Blender stuff
+17:16:09 | INFO: Blender create Mesh node 0
+17:16:09 | INFO: Blender create Mesh node 1
+17:16:09 | INFO: glTF import finished in 0.06s
+17:16:09 | INFO: Data are loaded, start creating Blender stuff
+17:16:09 | INFO: Blender create Mesh node 0
+17:16:09 | INFO: Blender create Mesh node 1
+17:16:09 | INFO: Blender create Mesh node 2
+17:16:09 | INFO: Blender create Mesh node 3
+17:16:09 | INFO: Blender create Mesh node 4
+17:16:09 | INFO: Blender create Mesh node 5
+17:16:09 | INFO: Blender create Mesh node 6
+17:16:09 | INFO: Blender create Mesh node 7
+17:16:09 | INFO: glTF import finished in 0.26s
+17:16:09 | INFO: Data are loaded, start creating Blender stuff
+17:16:09 | INFO: Blender create Mesh node 0
+17:16:09 | INFO: Blender create Mesh node 1
+17:16:09 | INFO: glTF import finished in 0.06s
+17:16:09 | INFO: Data are loaded, start creating Blender stuff
+17:16:09 | INFO: Blender create Mesh node 0
+17:16:09 | INFO: Blender create Mesh node 1
+17:16:09 | INFO: glTF import finished in 0.06s
+17:16:09 | INFO: Data are loaded, start creating Blender stuff
+17:16:09 | INFO: Blender create Mesh node 0
+17:16:09 | INFO: glTF import finished in 0.04s
+17:16:09 | INFO: Data are loaded, start creating Blender stuff
+17:16:09 | INFO: Blender create Mesh node 0
+17:16:09 | INFO: Blender create Mesh node 1
+17:16:09 | INFO: Blender create Mesh node 2
+17:16:09 | INFO: Blender create Mesh node 3
+17:16:09 | INFO: glTF import finished in 0.06s
+17:16:09 | INFO: Data are loaded, start creating Blender stuff
+17:16:09 | INFO: Blender create Mesh node 0
+17:16:09 | INFO: Blender create Mesh node 1
+17:16:09 | INFO: Blender create Mesh node 2
+17:16:09 | INFO: Blender create Mesh node 3
+17:16:09 | INFO: Blender create Mesh node 4
+17:16:09 | INFO: Blender create Mesh node 5
+17:16:09 | INFO: Blender create Mesh node 6
+17:16:09 | INFO: Blender create Mesh node 7
+17:16:09 | INFO: Blender create Mesh node 8
+17:16:09 | INFO: glTF import finished in 0.11s
+17:16:10 | INFO: Data are loaded, start creating Blender stuff
+17:16:10 | INFO: Blender create Mesh node 0
+17:16:10 | INFO: Blender create Mesh node 1
+17:16:10 | INFO: Blender create Mesh node 2
+17:16:10 | INFO: Blender create Mesh node 3
+17:16:10 | INFO: glTF import finished in 0.09s
+17:16:10 | INFO: Data are loaded, start creating Blender stuff
+17:16:10 | INFO: Blender create Mesh node 0
+17:16:10 | INFO: Blender create Mesh node 1
+17:16:10 | INFO: Blender create Mesh node 2
+17:16:10 | INFO: Blender create Mesh node 3
+17:16:10 | INFO: glTF import finished in 0.10s
+17:16:10 | INFO: Data are loaded, start creating Blender stuff
+17:16:10 | INFO: Blender create Mesh node 0
+17:16:10 | INFO: Blender create Mesh node 1
+17:16:10 | INFO: glTF import finished in 0.18s
+17:16:10 | INFO: Starting glTF 2.0 export
+17:16:10 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_7
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_5
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_4
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_6
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_3
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: airfield-control-tower-ab8d3e__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: airfield-control-tower-ab8d3e__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: airfield-control-tower-ab8d3e__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: ammunition-crate-a5c550__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: ammunition-crate-a5c550__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: ammunition-crate-a5c550__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_4
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_3
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_5
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_7
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_8
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_6
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_4
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_3
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-tank-mine-4dde16__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: anti-tank-mine-4dde16__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_4
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_3
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_5
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: artillery-shell-0870bc__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: bailey-bridge-section-d5c408__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: barbed-wire-fence-section-a01906__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: barrage-balloon-2edc43__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: barrage-balloon-2edc43__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: battle-damaged-wall-module-021883__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: blackout-lamp-post-3af3ca__Mesh_3
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: blackout-lamp-post-3af3ca__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: blackout-lamp-post-3af3ca__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: blackout-lamp-post-3af3ca__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: bocage-hedgerow-section-4c3126__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: bocage-hedgerow-section-4c3126__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: bolt-action-rifle-2f1793__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: bolt-action-rifle-2f1793__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: brick-depot-warehouse-3dd642__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: brick-depot-warehouse-3dd642__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: brick-depot-warehouse-3dd642__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: camouflage-net-canopy-ce6249__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: camouflage-net-canopy-ce6249__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_4
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_5
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_2
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_3
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: checkpoint-barrier-pole-59c197__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: checkpoint-barrier-pole-59c197__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: cobblestone-street-tile-c1dca2__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: collapse-rubble-mound-4fbfed__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: collapse-rubble-mound-4fbfed__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: concrete-pillbox-ea855a__Mesh_1
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: concrete-pillbox-ea855a__Mesh_0
+17:16:10 | INFO: Primitives created: 1
+17:16:10 | INFO: Extracting primitive: czech-hedgehog-d77ae5__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: dragon-s-tooth-block-2f980d__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: duckboard-walkway-b523bc__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-grave-marker-15380b__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-grave-marker-15380b__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-grave-marker-15380b__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-medic-fd8919__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-medic-fd8919__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-medic-fd8919__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-medic-fd8919__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-medic-fd8919__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-medic-fd8919__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-medic-fd8919__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-radio-set-b6f3fd__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: field-radio-set-b6f3fd__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: fuel-jerrycan-6f1d85__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: fuel-jerrycan-6f1d85__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: fuel-jerrycan-6f1d85__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-landing-craft-3a45c5__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-landing-craft-3a45c5__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-mortar-5b6799__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-mortar-5b6799__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-mortar-5b6799__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_7
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: masonry-rubble-chunk-c4da0b__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_7
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_14
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_13
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_18
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_16
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_17
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_15
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_8
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_9
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_10
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_11
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_12
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_7
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: minefield-warning-sign-296d9e__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: minefield-warning-sign-296d9e__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: nissen-hut-dafb56__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: nissen-hut-dafb56__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: nissen-hut-dafb56__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: pierced-steel-plank-tile-5653ca__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: radar-aerial-mast-f88914__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: radar-aerial-mast-f88914__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: revetted-trench-section-2603a5__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: ruined-gable-end-834895__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: ruined-gable-end-834895__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: sandbag-wall-section-7075ee__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: sentry-box-fc915e__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: shelled-townhouse-2483d1__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: signal-cable-drum-88e3f8__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: signal-cable-drum-88e3f8__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_7
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: splintered-roadside-poplar-5859d8__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: splintered-roadside-poplar-5859d8__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_7
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: steel-helmet-f5aa7d__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: steel-helmet-f5aa7d__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: stone-farmhouse-billet-2dbbf2__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: stone-farmhouse-billet-2dbbf2__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: tank-track-rut-decal-8c32a2__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: timber-dugout-shelter-bbb56d__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: timber-dugout-shelter-bbb56d__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: timber-dugout-shelter-bbb56d__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: timber-dugout-shelter-bbb56d__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_4
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_8
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_7
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_6
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_5
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: tripod-machine-gun-80f906__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: tripod-machine-gun-80f906__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: tripod-machine-gun-80f906__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: tripod-machine-gun-80f906__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: two-wheel-supply-trailer-90d380__Mesh_3
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: two-wheel-supply-trailer-90d380__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: two-wheel-supply-trailer-90d380__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: two-wheel-supply-trailer-90d380__Mesh_2
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: world-war-ii-terrain-df5f03__Mesh_0
+17:16:11 | INFO: Primitives created: 1
+17:16:11 | INFO: Extracting primitive: world-war-ii-terrain-df5f03__Mesh_1
+17:16:11 | INFO: Primitives created: 1
+17:16:12 | INFO: Finished glTF 2.0 export in 1.621605634689331 s
+
+17:16:12 | INFO: Starting glTF 2.0 export
+17:16:12 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_7
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_6
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: aircrew-pilot-e6b732__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: airfield-control-tower-ab8d3e__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: airfield-control-tower-ab8d3e__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: airfield-control-tower-ab8d3e__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: ammunition-crate-a5c550__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: ammunition-crate-a5c550__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: ammunition-crate-a5c550__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-gun-93cc80__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_7
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_8
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_6
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-aircraft-searchlight-ba3f07__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-tank-mine-4dde16__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: anti-tank-mine-4dde16__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: armoured-half-track-3deded__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: artillery-shell-0870bc__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: bailey-bridge-section-d5c408__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: barbed-wire-fence-section-a01906__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: barrage-balloon-2edc43__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: barrage-balloon-2edc43__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: battle-damaged-wall-module-021883__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: blackout-lamp-post-3af3ca__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: blackout-lamp-post-3af3ca__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: blackout-lamp-post-3af3ca__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: blackout-lamp-post-3af3ca__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: bocage-hedgerow-section-4c3126__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: bocage-hedgerow-section-4c3126__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: bolt-action-rifle-2f1793__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: bolt-action-rifle-2f1793__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: brick-depot-warehouse-3dd642__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: brick-depot-warehouse-3dd642__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: brick-depot-warehouse-3dd642__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: camouflage-net-canopy-ce6249__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: camouflage-net-canopy-ce6249__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: casualty-stretcher-965771__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: checkpoint-barrier-pole-59c197__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: checkpoint-barrier-pole-59c197__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: cobblestone-street-tile-c1dca2__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: collapse-rubble-mound-4fbfed__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: collapse-rubble-mound-4fbfed__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: concrete-pillbox-ea855a__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: concrete-pillbox-ea855a__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: czech-hedgehog-d77ae5__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: dragon-s-tooth-block-2f980d__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: duckboard-walkway-b523bc__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-grave-marker-15380b__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-grave-marker-15380b__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-grave-marker-15380b__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-hospital-marquee-8cf79b__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-medic-fd8919__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-medic-fd8919__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-medic-fd8919__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-medic-fd8919__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-medic-fd8919__Mesh_6
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-medic-fd8919__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-medic-fd8919__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-radio-set-b6f3fd__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: field-radio-set-b6f3fd__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: fuel-jerrycan-6f1d85__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: fuel-jerrycan-6f1d85__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: fuel-jerrycan-6f1d85__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-landing-craft-3a45c5__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-landing-craft-3a45c5__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-mortar-5b6799__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-mortar-5b6799__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-mortar-5b6799__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_6
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_7
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: infantry-rifleman-c1c0a5__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: masonry-rubble-chunk-c4da0b__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_7
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_14
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_6
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_13
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_18
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_16
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_17
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_15
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_8
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_9
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_10
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_11
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: medium-tank-65da6b__Mesh_12
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_7
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: military-cargo-truck-652f66__Mesh_6
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: minefield-warning-sign-296d9e__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: minefield-warning-sign-296d9e__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_6
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: motorcycle-and-sidecar-7d39b8__Mesh_5
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: nissen-hut-dafb56__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: nissen-hut-dafb56__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: nissen-hut-dafb56__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: pierced-steel-plank-tile-5653ca__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_2
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_3
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: public-notice-board-d21c89__Mesh_4
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: radar-aerial-mast-f88914__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: radar-aerial-mast-f88914__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: revetted-trench-section-2603a5__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: ruined-gable-end-834895__Mesh_0
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: ruined-gable-end-834895__Mesh_1
+17:16:12 | INFO: Primitives created: 1
+17:16:12 | INFO: Extracting primitive: sandbag-wall-section-7075ee__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_6
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_2
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_3
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_4
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_5
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: scout-jeep-c02efe__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: sentry-box-fc915e__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: shelled-townhouse-2483d1__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: signal-cable-drum-88e3f8__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: signal-cable-drum-88e3f8__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_7
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_3
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_2
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_5
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_4
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: single-engine-fighter-a6addf__Mesh_6
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: splintered-roadside-poplar-5859d8__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: splintered-roadside-poplar-5859d8__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_6
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_4
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_3
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_5
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_2
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_7
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: squad-officer-e5c52b__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: steel-helmet-f5aa7d__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: steel-helmet-f5aa7d__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: stone-farmhouse-billet-2dbbf2__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: stone-farmhouse-billet-2dbbf2__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: tank-track-rut-decal-8c32a2__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: timber-dugout-shelter-bbb56d__Mesh_3
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: timber-dugout-shelter-bbb56d__Mesh_2
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: timber-dugout-shelter-bbb56d__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: timber-dugout-shelter-bbb56d__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_4
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_3
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_8
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_7
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_6
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_5
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_2
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: towed-field-howitzer-bb9a08__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: tripod-machine-gun-80f906__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: tripod-machine-gun-80f906__Mesh_3
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: tripod-machine-gun-80f906__Mesh_2
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: tripod-machine-gun-80f906__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: two-wheel-supply-trailer-90d380__Mesh_3
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: two-wheel-supply-trailer-90d380__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: two-wheel-supply-trailer-90d380__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: two-wheel-supply-trailer-90d380__Mesh_2
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: world-war-ii-terrain-df5f03__Mesh_0
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Extracting primitive: world-war-ii-terrain-df5f03__Mesh_1
+17:16:13 | INFO: Primitives created: 1
+17:16:13 | INFO: Finished glTF 2.0 export in 1.585667610168457 s
+
+17:16:14 | INFO: Data are loaded, start creating Blender stuff
+17:16:14 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_7
+17:16:14 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_5
+17:16:14 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_4
+17:16:14 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_1
+17:16:14 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_2
+17:16:14 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_6
+17:16:14 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_3
+17:16:14 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_0
+17:16:14 | INFO: Blender create Mesh node airfield-control-tower-ab8d3e__Mesh_1
+17:16:14 | INFO: Blender create Mesh node airfield-control-tower-ab8d3e__Mesh_2
+17:16:14 | INFO: Blender create Mesh node airfield-control-tower-ab8d3e__Mesh_0
+17:16:14 | INFO: Blender create Mesh node ammunition-crate-a5c550__Mesh_0
+17:16:14 | INFO: Blender create Mesh node ammunition-crate-a5c550__Mesh_1
+17:16:14 | INFO: Blender create Mesh node ammunition-crate-a5c550__Mesh_2
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_0
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_4
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_3
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_1
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_2
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_5
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_0
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_7
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_8
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_6
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_2
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_1
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_4
+17:16:14 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_3
+17:16:14 | INFO: Blender create Mesh node anti-tank-mine-4dde16__Mesh_1
+17:16:14 | INFO: Blender create Mesh node anti-tank-mine-4dde16__Mesh_0
+17:16:14 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_0
+17:16:14 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_4
+17:16:14 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_3
+17:16:14 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_1
+17:16:14 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_2
+17:16:14 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_5
+17:16:14 | INFO: Blender create Mesh node artillery-shell-0870bc__Mesh_0
+17:16:14 | INFO: Blender create Mesh node bailey-bridge-section-d5c408__Mesh_0
+17:16:14 | INFO: Blender create Mesh node barbed-wire-fence-section-a01906__Mesh_0
+17:16:14 | INFO: Blender create Mesh node barrage-balloon-2edc43__Mesh_0
+17:16:14 | INFO: Blender create Mesh node barrage-balloon-2edc43__Mesh_1
+17:16:14 | INFO: Blender create Mesh node battle-damaged-wall-module-021883__Mesh_0
+17:16:14 | INFO: Blender create Mesh node blackout-lamp-post-3af3ca__Mesh_3
+17:16:14 | INFO: Blender create Mesh node blackout-lamp-post-3af3ca__Mesh_2
+17:16:14 | INFO: Blender create Mesh node blackout-lamp-post-3af3ca__Mesh_1
+17:16:14 | INFO: Blender create Mesh node blackout-lamp-post-3af3ca__Mesh_0
+17:16:14 | INFO: Blender create Mesh node bocage-hedgerow-section-4c3126__Mesh_1
+17:16:14 | INFO: Blender create Mesh node bocage-hedgerow-section-4c3126__Mesh_0
+17:16:14 | INFO: Blender create Mesh node bolt-action-rifle-2f1793__Mesh_1
+17:16:14 | INFO: Blender create Mesh node bolt-action-rifle-2f1793__Mesh_0
+17:16:14 | INFO: Blender create Mesh node brick-depot-warehouse-3dd642__Mesh_1
+17:16:14 | INFO: Blender create Mesh node brick-depot-warehouse-3dd642__Mesh_2
+17:16:14 | INFO: Blender create Mesh node brick-depot-warehouse-3dd642__Mesh_0
+17:16:14 | INFO: Blender create Mesh node camouflage-net-canopy-ce6249__Mesh_0
+17:16:14 | INFO: Blender create Mesh node camouflage-net-canopy-ce6249__Mesh_1
+17:16:14 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_1
+17:16:14 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_0
+17:16:14 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_4
+17:16:14 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_5
+17:16:14 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_2
+17:16:14 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_3
+17:16:14 | INFO: Blender create Mesh node checkpoint-barrier-pole-59c197__Mesh_1
+17:16:14 | INFO: Blender create Mesh node checkpoint-barrier-pole-59c197__Mesh_0
+17:16:14 | INFO: Blender create Mesh node cobblestone-street-tile-c1dca2__Mesh_0
+17:16:14 | INFO: Blender create Mesh node collapse-rubble-mound-4fbfed__Mesh_0
+17:16:14 | INFO: Blender create Mesh node collapse-rubble-mound-4fbfed__Mesh_1
+17:16:14 | INFO: Blender create Mesh node concrete-pillbox-ea855a__Mesh_1
+17:16:14 | INFO: Blender create Mesh node concrete-pillbox-ea855a__Mesh_0
+17:16:14 | INFO: Blender create Mesh node czech-hedgehog-d77ae5__Mesh_0
+17:16:14 | INFO: Blender create Mesh node dragon-s-tooth-block-2f980d__Mesh_0
+17:16:14 | INFO: Blender create Mesh node duckboard-walkway-b523bc__Mesh_0
+17:16:14 | INFO: Blender create Mesh node field-grave-marker-15380b__Mesh_1
+17:16:14 | INFO: Blender create Mesh node field-grave-marker-15380b__Mesh_2
+17:16:14 | INFO: Blender create Mesh node field-grave-marker-15380b__Mesh_0
+17:16:14 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_5
+17:16:14 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_1
+17:16:14 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_2
+17:16:14 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_3
+17:16:14 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_4
+17:16:14 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_0
+17:16:14 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_5
+17:16:14 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_3
+17:16:14 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_4
+17:16:14 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_1
+17:16:14 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_6
+17:16:14 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_2
+17:16:14 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_0
+17:16:14 | INFO: Blender create Mesh node field-radio-set-b6f3fd__Mesh_1
+17:16:14 | INFO: Blender create Mesh node field-radio-set-b6f3fd__Mesh_0
+17:16:14 | INFO: Blender create Mesh node fuel-jerrycan-6f1d85__Mesh_2
+17:16:14 | INFO: Blender create Mesh node fuel-jerrycan-6f1d85__Mesh_1
+17:16:14 | INFO: Blender create Mesh node fuel-jerrycan-6f1d85__Mesh_0
+17:16:14 | INFO: Blender create Mesh node infantry-landing-craft-3a45c5__Mesh_1
+17:16:14 | INFO: Blender create Mesh node infantry-landing-craft-3a45c5__Mesh_0
+17:16:14 | INFO: Blender create Mesh node infantry-mortar-5b6799__Mesh_1
+17:16:14 | INFO: Blender create Mesh node infantry-mortar-5b6799__Mesh_0
+17:16:14 | INFO: Blender create Mesh node infantry-mortar-5b6799__Mesh_2
+17:16:14 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_6
+17:16:14 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_4
+17:16:14 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_1
+17:16:14 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_5
+17:16:14 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_2
+17:16:14 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_7
+17:16:14 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_3
+17:16:14 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_0
+17:16:14 | INFO: Blender create Mesh node masonry-rubble-chunk-c4da0b__Mesh_0
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_7
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_14
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_6
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_13
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_18
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_0
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_16
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_17
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_15
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_1
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_2
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_3
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_4
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_5
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_8
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_9
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_10
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_11
+17:16:14 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_12
+17:16:14 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_1
+17:16:14 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_2
+17:16:14 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_7
+17:16:14 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_0
+17:16:14 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_3
+17:16:14 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_4
+17:16:14 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_5
+17:16:14 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_6
+17:16:14 | INFO: Blender create Mesh node minefield-warning-sign-296d9e__Mesh_1
+17:16:14 | INFO: Blender create Mesh node minefield-warning-sign-296d9e__Mesh_0
+17:16:14 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_0
+17:16:14 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_1
+17:16:14 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_2
+17:16:14 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_3
+17:16:14 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_4
+17:16:14 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_6
+17:16:14 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_5
+17:16:14 | INFO: Blender create Mesh node nissen-hut-dafb56__Mesh_1
+17:16:14 | INFO: Blender create Mesh node nissen-hut-dafb56__Mesh_2
+17:16:14 | INFO: Blender create Mesh node nissen-hut-dafb56__Mesh_0
+17:16:14 | INFO: Blender create Mesh node pierced-steel-plank-tile-5653ca__Mesh_0
+17:16:14 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_0
+17:16:14 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_1
+17:16:14 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_2
+17:16:14 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_3
+17:16:14 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_4
+17:16:14 | INFO: Blender create Mesh node radar-aerial-mast-f88914__Mesh_1
+17:16:14 | INFO: Blender create Mesh node radar-aerial-mast-f88914__Mesh_0
+17:16:14 | INFO: Blender create Mesh node revetted-trench-section-2603a5__Mesh_0
+17:16:14 | INFO: Blender create Mesh node ruined-gable-end-834895__Mesh_0
+17:16:14 | INFO: Blender create Mesh node ruined-gable-end-834895__Mesh_1
+17:16:14 | INFO: Blender create Mesh node sandbag-wall-section-7075ee__Mesh_0
+17:16:14 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_0
+17:16:14 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_6
+17:16:14 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_2
+17:16:14 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_3
+17:16:14 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_4
+17:16:14 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_5
+17:16:14 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_1
+17:16:14 | INFO: Blender create Mesh node sentry-box-fc915e__Mesh_0
+17:16:15 | INFO: Blender create Mesh node shelled-townhouse-2483d1__Mesh_0
+17:16:15 | INFO: Blender create Mesh node signal-cable-drum-88e3f8__Mesh_1
+17:16:15 | INFO: Blender create Mesh node signal-cable-drum-88e3f8__Mesh_0
+17:16:15 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_7
+17:16:15 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_1
+17:16:15 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_3
+17:16:15 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_0
+17:16:15 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_2
+17:16:15 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_5
+17:16:15 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_4
+17:16:15 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_6
+17:16:15 | INFO: Blender create Mesh node splintered-roadside-poplar-5859d8__Mesh_0
+17:16:15 | INFO: Blender create Mesh node splintered-roadside-poplar-5859d8__Mesh_1
+17:16:15 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_6
+17:16:15 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_4
+17:16:15 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_3
+17:16:15 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_5
+17:16:15 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_1
+17:16:15 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_2
+17:16:15 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_7
+17:16:15 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_0
+17:16:15 | INFO: Blender create Mesh node steel-helmet-f5aa7d__Mesh_0
+17:16:15 | INFO: Blender create Mesh node steel-helmet-f5aa7d__Mesh_1
+17:16:15 | INFO: Blender create Mesh node stone-farmhouse-billet-2dbbf2__Mesh_1
+17:16:15 | INFO: Blender create Mesh node stone-farmhouse-billet-2dbbf2__Mesh_0
+17:16:15 | INFO: Blender create Mesh node tank-track-rut-decal-8c32a2__Mesh_0
+17:16:15 | INFO: Blender create Mesh node timber-dugout-shelter-bbb56d__Mesh_3
+17:16:15 | INFO: Blender create Mesh node timber-dugout-shelter-bbb56d__Mesh_2
+17:16:15 | INFO: Blender create Mesh node timber-dugout-shelter-bbb56d__Mesh_0
+17:16:15 | INFO: Blender create Mesh node timber-dugout-shelter-bbb56d__Mesh_1
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_0
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_4
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_3
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_8
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_7
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_6
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_5
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_2
+17:16:15 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_1
+17:16:15 | INFO: Blender create Mesh node tripod-machine-gun-80f906__Mesh_1
+17:16:15 | INFO: Blender create Mesh node tripod-machine-gun-80f906__Mesh_3
+17:16:15 | INFO: Blender create Mesh node tripod-machine-gun-80f906__Mesh_2
+17:16:15 | INFO: Blender create Mesh node tripod-machine-gun-80f906__Mesh_0
+17:16:15 | INFO: Blender create Mesh node two-wheel-supply-trailer-90d380__Mesh_3
+17:16:15 | INFO: Blender create Mesh node two-wheel-supply-trailer-90d380__Mesh_0
+17:16:15 | INFO: Blender create Mesh node two-wheel-supply-trailer-90d380__Mesh_1
+17:16:15 | INFO: Blender create Mesh node two-wheel-supply-trailer-90d380__Mesh_2
+17:16:15 | INFO: Blender create Mesh node world-war-ii-terrain-df5f03__Mesh_0
+17:16:15 | INFO: Blender create Mesh node world-war-ii-terrain-df5f03__Mesh_1
+17:16:15 | INFO: glTF import finished in 1.62s
+Blender 5.0.0
+BUILT world-war-ii-ba2289 sha256=c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27 tris=93276 bbox=[120.0, 166.0, 14.331498]
+MANIFEST /root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t9/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/assets/polyfork/manifest.json assets=4
