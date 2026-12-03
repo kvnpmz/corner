@@ -1,0 +1,39 @@
+{
+  "budget_sha256": "16482e1e741a36e669d368ef5765ab71880f43ec2d497ba8261f589fb73b96af",
+  "budget_sidecar_sha256": "16482e1e741a36e669d368ef5765ab71880f43ec2d497ba8261f589fb73b96af",
+  "check_command": [
+    "/usr/sbin/python3",
+    "shorts/scripts/visual_contract.py",
+    "check",
+    "--contract",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json"
+  ],
+  "check_exit_code": 0,
+  "check_stdout": "{\"changed_paths\":[],\"checked_paths\":11,\"contract\":\"/root/.agentcraft/bunker-rebuild/worktrees/workspace/wren-t12/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json\",\"contract_sha256\":\"7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd\",\"missing_paths\":[],\"not_present_at_freeze\":[],\"ok\":true,\"status\":\"OK\",\"writes\":[]}\n",
+  "contract_sha256": "7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd",
+  "contract_sidecar_text": "7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd  visual_contract.json",
+  "init_command": [
+    "/usr/sbin/python3",
+    "shorts/scripts/visual_contract.py",
+    "init",
+    "--out",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json",
+    "--targets",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/targets_g2.json",
+    "--preflight",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/preflight_g2.json",
+    "--handoff",
+    "HANDOFF_BUNKER_REBUILD.md",
+    "--note",
+    "{\"budget_limits\":{\"full_film_frames_allowed\":0,\"max_contact_sheets\":3,\"max_critic_rounds\":2,\"max_look_still_render_passes\":3,\"max_seconds_per_command\":330,\"max_seconds_per_render_chunk\":330,\"max_stills_per_pass\":14,\"max_total_generated_stills\":42,\"max_vision_review_rounds\":2},\"budget_sha256\":\"16482e1e741a36e669d368ef5765ab71880f43ec2d497ba8261f589fb73b96af\",\"no_copied_or_extracted_reference_frames\":true,\"no_refreeze_after_first_still\":true,\"no_still_at_freeze\":true,\"preflight_sha256\":\"5e06dfa26bffc5a35a900f5cc5b0dc8b228c7b12acd3d5a3448b4b35bef30392\",\"purpose\":\"NEW g2 port-7882 frozen visual contract + render/critic budget, frozen before any still\",\"rebuild2_budget_path\":\"shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_budget.json\",\"t8_root_cause\":\"camera +Z/-Z inversion dot=-1.0 all 14 shots; 8/14 zero set vertices; shots 2/9 in-frame yet near-void; primitive set and weak material read remain a cause\",\"targets_policy\":\"64 explicit numeric targets copied unchanged from frozen g1 v3 targets; no lowering, no threshold edits\",\"targets_sha256\":\"b63cc53c76b5d8e1288b0a6b9d0c7b9859c655edc9c202fcee749ec51fc1eea1\"}"
+  ],
+  "init_exit_code": 0,
+  "init_stdout": "{\"contract\":\"/root/.agentcraft/bunker-rebuild/worktrees/workspace/wren-t12/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json\",\"contract_sha256\":\"7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd\",\"forced_overwrite\":false,\"frozen_do_not_edit_count\":7,\"frozen_tool_count\":4,\"ok\":true,\"sidecar\":\"/root/.agentcraft/bunker-rebuild/worktrees/workspace/wren-t12/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json.sha256\",\"status\":\"FROZEN\",\"targets\":{\"overall_actor_iou\":0.45,\"overall_chroma\":0.82,\"overall_edge\":0.8,\"overall_ssim\":0.55,\"overall_thumbnail\":0.6,\"per_shot_min_edge\":0.6,\"per_shot_min_ssim\":0.45,\"shot_01_actor_iou_min\":0.46,\"shot_01_edge_agreement_min\":0.6,\"shot_01_ssim_min\":0.47,\"shot_01_thumbnail_min\":0.62,\"shot_02_actor_iou_min\":0.45,\"shot_02_edge_agreement_min\":0.6,\"shot_02_ssim_min\":0.45,\"shot_02_thumbnail_min\":0.6,\"shot_03_actor_iou_min\":0.46,\"shot_03_edge_agreement_min\":0.6,\"shot_03_ssim_min\":0.47,\"shot_03_thumbnail_min\":0.62,\"shot_04_actor_iou_min\":0.47,\"shot_04_edge_agreement_min\":0.6,\"shot_04_ssim_min\":0.48,\"shot_04_thumbnail_min\":0.63,\"shot_05_actor_iou_min\":0.47,\"shot_05_edge_agreement_min\":0.6,\"shot_05_ssim_min\":0.47,\"shot_05_thumbnail_min\":0.62,\"shot_06_actor_iou_min\":0.45,\"shot_06_edge_agreement_min\":0.6,\"shot_06_ssim_min\":0.46,\"shot_06_thumbnail_min\":0.61,\"shot_07_actor_iou_min\":0.45,\"shot_07_edge_agreement_min\":0.6,\"shot_07_ssim_min\":0.45,\"shot_07_thumbnail_min\":0.6,\"shot_08_actor_iou_min\":0.46,\"shot_08_edge_agreement_min\":0.6,\"shot_08_ssim_min\":0.46,\"shot_08_thumbnail_min\":0.61,\"shot_09_actor_iou_min\":0.45,\"shot_09_edge_agreement_min\":0.6,\"shot_09_ssim_min\":0.45,\"shot_09_thumbnail_min\":0.6,\"shot_10_actor_iou_min\":0.46,\"shot_10_edge_agreement_min\":0.6,\"shot_10_ssim_min\":0.46,\"shot_10_thumbnail_min\":0.61,\"shot_11_actor_iou_min\":0.46,\"shot_11_edge_agreement_min\":0.6,\"shot_11_ssim_min\":0.46,\"shot_11_thumbnail_min\":0.61,\"shot_12_actor_iou_min\":0.46,\"shot_12_edge_agreement_min\":0.6,\"shot_12_ssim_min\":0.46,\"shot_12_thumbnail_min\":0.62,\"shot_13_actor_iou_min\":0.45,\"shot_13_edge_agreement_min\":0.6,\"shot_13_ssim_min\":0.45,\"shot_13_thumbnail_min\":0.6,\"shot_14_actor_iou_min\":0.47,\"shot_14_edge_agreement_min\":0.6,\"shot_14_ssim_min\":0.47,\"shot_14_thumbnail_min\":0.62,\"two_time\":0.85},\"writes\":[\"/root/.agentcraft/bunker-rebuild/worktrees/workspace/wren-t12/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json\",\"/root/.agentcraft/bunker-rebuild/worktrees/workspace/wren-t12/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json.sha256\"]}\n",
+  "note": "{\"budget_limits\":{\"full_film_frames_allowed\":0,\"max_contact_sheets\":3,\"max_critic_rounds\":2,\"max_look_still_render_passes\":3,\"max_seconds_per_command\":330,\"max_seconds_per_render_chunk\":330,\"max_stills_per_pass\":14,\"max_total_generated_stills\":42,\"max_vision_review_rounds\":2},\"budget_sha256\":\"16482e1e741a36e669d368ef5765ab71880f43ec2d497ba8261f589fb73b96af\",\"no_copied_or_extracted_reference_frames\":true,\"no_refreeze_after_first_still\":true,\"no_still_at_freeze\":true,\"preflight_sha256\":\"5e06dfa26bffc5a35a900f5cc5b0dc8b228c7b12acd3d5a3448b4b35bef30392\",\"purpose\":\"NEW g2 port-7882 frozen visual contract + render/critic budget, frozen before any still\",\"rebuild2_budget_path\":\"shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_budget.json\",\"t8_root_cause\":\"camera +Z/-Z inversion dot=-1.0 all 14 shots; 8/14 zero set vertices; shots 2/9 in-frame yet near-void; primitive set and weak material read remain a cause\",\"targets_policy\":\"64 explicit numeric targets copied unchanged from frozen g1 v3 targets; no lowering, no threshold edits\",\"targets_sha256\":\"b63cc53c76b5d8e1288b0a6b9d0c7b9859c655edc9c202fcee749ec51fc1eea1\"}",
+  "preflight_sha256": "5e06dfa26bffc5a35a900f5cc5b0dc8b228c7b12acd3d5a3448b4b35bef30392",
+  "sha256sum_status": {
+    "budget_sidecar": "OK (sha256sum -c from rebuild2 dir)",
+    "contract_sidecar": "OK via canonical compact JSON digest used by visual_contract.py; raw-file sha256sum differs by the trailing newline by design"
+  },
+  "targets_sha256": "b63cc53c76b5d8e1288b0a6b9d0c7b9859c655edc9c202fcee749ec51fc1eea1"
+}
