@@ -1,0 +1,8 @@
+[
+ {},
+ {"$name": "closer", "camera": {"rad": 3.55, "rad1": 3.25}},
+ {"$name": "lower", "camera": {"at": [0.05, 1.15, -0.6], "az": 1.36}},
+ {"$name": "cover", "set": {"extra": [
+   {"name": "cover", "loc": [0.45, -1.25, 0.5], "size": [1.2, 0.6, 1.0],
+    "mat": "grey"}]}}
+]

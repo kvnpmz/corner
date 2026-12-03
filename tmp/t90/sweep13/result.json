@@ -1,0 +1,403 @@
+{
+ "command": "tools/video-pass/sweep_shot.py --shot c13 --candidates tmp/t90/c13_cands.json --params tmp/t87/params_t87.json --project tmp/t82/proj --outdir tmp/t90/sweep13 --workers 4 --profile tools/video-pass/profiles/example-bunker.json --glb shorts/kit3d/out/soldier.glb --label c13-smoke",
+ "shot": "c13",
+ "label": "c13-smoke",
+ "project": "/root/.agentcraft/goose/worktrees/workspace/wren-t90/tmp/t82/proj",
+ "params": "/root/.agentcraft/goose/worktrees/workspace/wren-t90/tmp/t87/params_t87.json",
+ "candidates_file": "/root/.agentcraft/goose/worktrees/workspace/wren-t90/tmp/t90/c13_cands.json",
+ "input_sha": "a64324c6621ff58564fa7c8e",
+ "times": {
+  "start": 36.75,
+  "mid": 36.8,
+  "end": 36.85
+ },
+ "freeze": {
+  "glb_path": "/root/.agentcraft/goose/worktrees/workspace/wren-t90/shorts/kit3d/out/soldier.glb",
+  "glb_sha": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a",
+  "renderer_path": "/root/.agentcraft/goose/worktrees/workspace/wren-t90/shorts/scripts/blender_render.py",
+  "renderer_sha": "55323d0b42046b3d7fed2915ff82276d7f7835ae15f1069b48765febac90bb94",
+  "gate_path": "/root/.agentcraft/goose/worktrees/workspace/wren-t90/shorts/scripts/picture_gate.py",
+  "gate_sha": "89d84708bdc440b1cd608298f22c2f576bcc81969f012856f501a0a33da9ad35",
+  "tolerance": [
+   0.01,
+   0.02,
+   0.02
+  ],
+  "thresholds": {
+   "ssim": 0.812,
+   "edge": 0.429,
+   "two_time": 0.8333333333333334
+  },
+  "profile": "/root/.agentcraft/goose/worktrees/workspace/wren-t90/tools/video-pass/profiles/example-bunker.json"
+ },
+ "threshold": 0.8333333333333334,
+ "reference": {
+  "path": "/workspace/shorts/ref/fs-ytP2dzZs/video.mp4",
+  "read_only": true
+ },
+ "timing": {
+  "total_s": 32.59,
+  "render_s": 0.14,
+  "score_s": 5.37,
+  "cache_hits": 12,
+  "cache_misses": 0,
+  "stills": 12
+ },
+ "previous": {
+  "total_s": 23.03,
+  "cache_hits": 12,
+  "cache_misses": 0
+ },
+ "determinism": {
+  "candidate": 0,
+  "render": {
+   "wall_s": 17.89,
+   "cache_hits": 0,
+   "cache_misses": 3
+  },
+  "desc_delta": 0.0,
+  "ssim": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "bytes_equal": false,
+  "ok": true
+ },
+ "passing": 0,
+ "ranked": [
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.1575,
+     0.4256,
+     0.3799
+    ],
+    [
+     0.1642,
+     0.4152,
+     0.398
+    ],
+    [
+     0.1406,
+     0.525,
+     0.3605
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": 0.0067,
+     "ref": 0.0037,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0104,
+     "ref": -0.0034,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": 0.0181,
+     "ref": -0.0116,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.0236,
+     "ref": 0.0007,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": 0.1098,
+     "ref": 0.0086,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": -0.0375,
+     "ref": -0.0241,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.8402,
+    0.8385,
+    0.8511
+   ],
+   "index": 1,
+   "name": "closer",
+   "override": {
+    "camera": {
+     "rad": 3.55,
+     "rad1": 3.25
+    }
+   },
+   "pass": false,
+   "rank": 1
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.1653,
+     0.471,
+     0.3743
+    ],
+    [
+     0.1578,
+     0.4761,
+     0.3544
+    ],
+    [
+     0.138,
+     0.5556,
+     0.3101
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": -0.0075,
+     "ref": 0.0037,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": 0.0051,
+     "ref": -0.0034,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0199,
+     "ref": -0.0116,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.0198,
+     "ref": 0.0007,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": 0.0794,
+     "ref": 0.0086,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": -0.0444,
+     "ref": -0.0241,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.8391,
+    0.8383,
+    0.8493
+   ],
+   "index": 3,
+   "name": "cover",
+   "override": {
+    "set": {
+     "extra": [
+      {
+       "name": "cover",
+       "loc": [
+        0.45,
+        -1.25,
+        0.5
+       ],
+       "size": [
+        1.2,
+        0.6,
+        1.0
+       ],
+       "mat": "grey"
+      }
+     ]
+    }
+   },
+   "pass": false,
+   "rank": 2
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.1604,
+     0.4749,
+     0.3637
+    ],
+    [
+     0.1552,
+     0.4763,
+     0.3503
+    ],
+    [
+     0.1383,
+     0.5445,
+     0.3169
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": -0.0052,
+     "ref": 0.0037,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": 0.0014,
+     "ref": -0.0034,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0134,
+     "ref": -0.0116,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.0169,
+     "ref": 0.0007,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": 0.0682,
+     "ref": 0.0086,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": -0.0334,
+     "ref": -0.0241,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.8384,
+    0.8372,
+    0.8481
+   ],
+   "index": 0,
+   "name": "#0",
+   "override": {},
+   "pass": false,
+   "rank": 3
+  },
+  {
+   "hits": 3,
+   "score": 0.5,
+   "gen_desc": [
+    [
+     0.1485,
+     0.4186,
+     0.3412
+    ],
+    [
+     0.1454,
+     0.3591,
+     0.3804
+    ],
+    [
+     0.1366,
+     0.4764,
+     0.3461
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": -0.0031,
+     "ref": 0.0037,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0595,
+     "ref": -0.0034,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": 0.0392,
+     "ref": -0.0116,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.0088,
+     "ref": 0.0007,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": 0.1173,
+     "ref": 0.0086,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": -0.0342,
+     "ref": -0.0241,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.8417,
+    0.8423,
+    0.8466
+   ],
+   "index": 2,
+   "name": "lower",
+   "override": {
+    "camera": {
+     "at": [
+      0.05,
+      1.15,
+      -0.6
+     ],
+     "az": 1.36
+    }
+   },
+   "pass": false,
+   "rank": 4
+  }
+ ]
+}
