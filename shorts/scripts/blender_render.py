@@ -679,7 +679,7 @@ m_skin = mat("skin", "#B98A6B", 0.6)
 box("floor", (0, 0, -0.15), (30, 30, 0.3), m_tan_flat)
 box("back_wall", (0, 8.0, 2.6), (16, 0.4, 5.2), m_grey_flat)
 box("left_wall", (-6.0, 2.0, 2.2), (0.4, 12, 4.4), m_grey)
-box("right_wall", (6.0, 2.0, 2.2), (0.4, 12, 4.4), m_grey)
+set_right_wall = box("right_wall", (6.0, 2.0, 2.2), (0.4, 12, 4.4), m_grey)
 box("parapet_l", (-2.2, 1.6, 0.7), (3.2, 0.5, 1.4), m_tan)
 box("parapet_r", (2.4, 1.8, 0.6), (2.6, 0.5, 1.2), m_tan)
 for i in range(4):
@@ -694,6 +694,28 @@ for i in range(9):
 for j in range(7):
     z = 0.55 + j * 0.65
     box("grid_h_%d" % j, (0, 7.52, z), (9.0, 0.04, 0.035), m_cyan)
+
+# t85/t87: per-shot foreground set pieces (generated blocks only).  A scene
+# may declare ``set.extra`` as a list of {name, loc, size, mat}; the blocks are
+# built lazily from the scene the shot carries and shown only while that shot
+# renders, so one shot can gain a foreground cover mass without touching the
+# other thirteen.  (The render payload carries scenes per shot, not a
+# top-level list, so this cannot be built at import time.)
+EXTRA_BY_SCENE = {}
+
+
+def scene_extras(sc):
+    sid = str(sc.get("id") or "")
+    if sid not in EXTRA_BY_SCENE:
+        objs = []
+        specs = (sc.get("set") or {}).get("extra") or []
+        for k, b in enumerate(specs):
+            m = m_white if str(b.get("mat") or "white") == "white" else m_grey
+            o = box("set_%s_%d" % (sid, k), b["loc"], b["size"], m)
+            o.hide_render = True
+            objs.append(o)
+        EXTRA_BY_SCENE[sid] = objs
+    return EXTRA_BY_SCENE[sid]
 
 # t70 content: procedural tread/riser wear.  Tread joints, chip shadows and
 # riser streaks on the stair set, deterministic LCG scatter, generated
@@ -930,6 +952,21 @@ def apply(sc):
     if abs(pitch_off) > 1e-9:
         cam_obj.rotation_euler.rotate_axis("X", math.radians(pitch_off))
     cam_obj.data.angle = math.radians(max(8.0, fov))
+    # t85: per-shot set reshape.  A scene may move the right-hand wall outward
+    # so a camera that the global wall would swallow sees the set instead.
+    # Every other shot keeps the authored wall position.
+    set_ov = sc.get("set") or {}
+    try:
+        wall_x = float(set_ov.get("right_wall_x", 6.0))
+    except (TypeError, ValueError):
+        wall_x = 6.0
+    set_right_wall.location.x = wall_x
+    _sid_now = str(sc.get("id") or "")
+    scene_extras(sc)
+    for _sid_ex, _objs in EXTRA_BY_SCENE.items():
+        _show = _sid_ex == _sid_now
+        for _o in _objs:
+            _o.hide_render = not _show
     states = sc.get("actor_states") or {}
     for aid, a, root in actors:
         state = states.get(aid) or {}
