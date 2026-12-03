@@ -1,0 +1,2087 @@
+{
+  "assets": [
+    {
+      "bbox_m": {
+        "max": [
+          2.0,
+          2.0,
+          2.17
+        ],
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "size": [
+          4.0,
+          4.0,
+          2.17
+        ]
+      },
+      "file": "concrete-pillbox-ea855a.glb",
+      "id": "concrete-pillbox-ea855a",
+      "kit_export_semantics": null,
+      "knobs": null,
+      "sha256": "e8f23cc214737515c9a06bca894d201f6f4f7c0d61afb19772b477004952db4c",
+      "tri_count": 780
+    },
+    {
+      "bbox_m": {
+        "max": [
+          2.0,
+          4.0,
+          3.45
+        ],
+        "min": [
+          -2.0,
+          -4.0,
+          0.0
+        ],
+        "size": [
+          4.0,
+          8.0,
+          3.45
+        ]
+      },
+      "file": "sanctuary-stair-run-0a2120.glb",
+      "id": "sanctuary-stair-run-0a2120",
+      "kit_export_semantics": null,
+      "knobs": null,
+      "sha256": "14b2547df58ddfce059c43739460fcd7a43df04750e8a94f678e3ba2f8b9ebcf",
+      "tri_count": 1800
+    },
+    {
+      "bbox_m": {
+        "max": [
+          0.439217,
+          0.228,
+          0.3
+        ],
+        "min": [
+          -0.439217,
+          -0.236,
+          0.0
+        ],
+        "size": [
+          0.878434,
+          0.464,
+          0.3
+        ]
+      },
+      "file": "ammo-crate-ee3ec0.glb",
+      "id": "ammo-crate-ee3ec0",
+      "kit_export_semantics": null,
+      "knobs": null,
+      "sha256": "298d74669f5c026163b71facbb46d00abfe5d6b16eb0a311f53bad8249589b4d",
+      "tri_count": 845
+    },
+    {
+      "bbox_m": {
+        "max": [
+          118.0,
+          162.0,
+          12.521227
+        ],
+        "min": [
+          -2.0,
+          -4.0,
+          -1.810271
+        ],
+        "size": [
+          120.0,
+          166.0,
+          14.331498
+        ]
+      },
+      "file": "world-war-ii-ba2289.glb",
+      "id": "world-war-ii-ba2289",
+      "kit_export_semantics": "One instance of each of the 60 free parts on a 16 m catalogue grid. The authored 553-placement composition lives only in the kit zip, which needs a free account (polyfork add --kit failed with exit 3: 'This one needs a free account (just an email). Run: polyfork login'). This GLB is NOT that composed place.",
+      "knobs": null,
+      "sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "tri_count": 93276
+    }
+  ],
+  "coordinate_system": {
+    "axes": "Blender Z-up; X across stair width; +Y from lower courtyard up the stairs; Z=0 at courtyard floor",
+    "origin": "lower landing centre at foot of stairs (x=0,y=0,z=0)",
+    "units": "m",
+    "up": "Z"
+  },
+  "generated_by": "rebuild2/scene/build_real_set.py",
+  "layout_source": {
+    "note": "reference source only; copied or edited never",
+    "path": "rebuild/scene/layout.json",
+    "sha256": "e88b7cc918d2a519cac9383cd37018691d7fd347ee7ca7fc9aa0668ac39faab6"
+  },
+  "lighting": {
+    "bounce_energy": 55.0,
+    "contact_occlusion": "hard-shadow sun plus PolyFork rubble/decal geometry at wall, cover and step junctions; no rendered shadow cards",
+    "fill_energy": 72.0,
+    "sun_angle_deg": 0.8,
+    "sun_direction": [
+      -0.651718,
+      0.220874,
+      0.725588
+    ],
+    "sun_energy": 3.45,
+    "sun_shadow_xy": [
+      0.947087,
+      -0.320978,
+      0.0
+    ],
+    "world_strength": 0.2
+  },
+  "palette": [
+    {
+      "hex": "#9c8a80",
+      "share": 0.551,
+      "source_asset_id": "concrete-pillbox-ea855a"
+    },
+    {
+      "hex": "#7e6a62",
+      "share": 0.205,
+      "source_asset_id": "concrete-pillbox-ea855a"
+    },
+    {
+      "hex": "#3a3f45",
+      "share": 0.187,
+      "source_asset_id": "concrete-pillbox-ea855a"
+    },
+    {
+      "hex": "#a89a72",
+      "share": 0.041,
+      "source_asset_id": "concrete-pillbox-ea855a"
+    },
+    {
+      "hex": "#6e6244",
+      "share": 0.015,
+      "source_asset_id": "concrete-pillbox-ea855a"
+    },
+    {
+      "hex": "#ded7cc",
+      "share": 0.364,
+      "source_asset_id": "sanctuary-stair-run-0a2120"
+    },
+    {
+      "hex": "#f0eae0",
+      "share": 0.253,
+      "source_asset_id": "sanctuary-stair-run-0a2120"
+    },
+    {
+      "hex": "#e7dfd2",
+      "share": 0.124,
+      "source_asset_id": "sanctuary-stair-run-0a2120"
+    },
+    {
+      "hex": "#ebe4d8",
+      "share": 0.123,
+      "source_asset_id": "sanctuary-stair-run-0a2120"
+    },
+    {
+      "hex": "#f4f0e8",
+      "share": 0.101,
+      "source_asset_id": "sanctuary-stair-run-0a2120"
+    },
+    {
+      "hex": "#bf8569",
+      "share": 0.033,
+      "source_asset_id": "sanctuary-stair-run-0a2120"
+    },
+    {
+      "hex": "#45495d",
+      "share": 0.405,
+      "source_asset_id": "ammo-crate-ee3ec0"
+    },
+    {
+      "hex": "#4f6284",
+      "share": 0.383,
+      "source_asset_id": "ammo-crate-ee3ec0"
+    },
+    {
+      "hex": "#b2a299",
+      "share": 0.142,
+      "source_asset_id": "ammo-crate-ee3ec0"
+    },
+    {
+      "hex": "#c6ab55",
+      "share": 0.067,
+      "source_asset_id": "ammo-crate-ee3ec0"
+    },
+    {
+      "hex": "#d9dbe0",
+      "share": 0.002,
+      "source_asset_id": "ammo-crate-ee3ec0"
+    }
+  ],
+  "placement_count": 38,
+  "placements": [
+    {
+      "group": "stairs",
+      "measured": {
+        "object_count": 1,
+        "stair_crop": {
+          "cropped_triangles": 344,
+          "source_triangles": 1800
+        },
+        "triangle_count": 344,
+        "vertex_count": 1032,
+        "world_bbox_max_m": [
+          0.5672,
+          2.836,
+          4.254
+        ],
+        "world_bbox_min_m": [
+          -0.5672,
+          0.0,
+          0.22688
+        ]
+      },
+      "name": "stair_real_five_treads",
+      "note": "top five PolyFork steps; non-uniform scale, no primitive treads",
+      "role": "visible 5-tread flight",
+      "source_asset_id": "sanctuary-stair-run-0a2120",
+      "source_grid_m": null,
+      "source_part_id": "sanctuary-stair-run-0a2120",
+      "source_sha256": "14b2547df58ddfce059c43739460fcd7a43df04750e8a94f678e3ba2f8b9ebcf",
+      "transform": {
+        "crop": {
+          "scale": [
+            0.3545,
+            1.418,
+            5.672
+          ],
+          "source_pivot_m": [
+            0.0,
+            2.0,
+            2.25
+          ],
+          "source_step_geometry": {
+            "going_m": 0.4,
+            "rise_m": 0.15,
+            "rises_m": 0.75,
+            "run_m": 2.0,
+            "step_count": 5,
+            "width_m": 4.0
+          },
+          "source_y_range_m": [
+            2.0,
+            4.0
+          ],
+          "source_z_max_m": 3.0,
+          "target_anchors_m": {
+            "going_m": 0.5672,
+            "rise_m": 0.8508,
+            "run_m": 2.836,
+            "step_count": 5,
+            "total_rise_m": 4.254,
+            "width_m": 1.418
+          },
+          "target_base_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.3545,
+          1.418,
+          5.672
+        ],
+        "target_xy_m": [
+          0.0,
+          0.0
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "courtyard",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 898,
+        "vertex_count": 2694,
+        "world_bbox_max_m": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "world_bbox_min_m": [
+          -2.836,
+          -3.038572,
+          -0.05
+        ]
+      },
+      "name": "courtyard_tile_00",
+      "note": "4 m kit tile; top face pinned to reference floor z=0",
+      "role": "walkable courtyard",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        32.0,
+        0.0
+      ],
+      "source_part_id": "cobblestone-street-tile-c1dca2",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.709,
+          0.759643,
+          1.0
+        ],
+        "target_xy_m": [
+          -1.418,
+          -1.519286
+        ],
+        "vertical_anchor": {
+          "mode": "top_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "courtyard",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 898,
+        "vertex_count": 2694,
+        "world_bbox_max_m": [
+          -0.0,
+          -3.038571,
+          0.0
+        ],
+        "world_bbox_min_m": [
+          -2.836,
+          -6.077143,
+          -0.05
+        ]
+      },
+      "name": "courtyard_tile_01",
+      "note": "4 m kit tile; top face pinned to reference floor z=0",
+      "role": "walkable courtyard",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        32.0,
+        0.0
+      ],
+      "source_part_id": "cobblestone-street-tile-c1dca2",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.709,
+          0.759643,
+          1.0
+        ],
+        "target_xy_m": [
+          -1.418,
+          -4.557857
+        ],
+        "vertical_anchor": {
+          "mode": "top_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "courtyard",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 898,
+        "vertex_count": 2694,
+        "world_bbox_max_m": [
+          2.836,
+          0.0,
+          0.0
+        ],
+        "world_bbox_min_m": [
+          0.0,
+          -3.038572,
+          -0.05
+        ]
+      },
+      "name": "courtyard_tile_10",
+      "note": "4 m kit tile; top face pinned to reference floor z=0",
+      "role": "walkable courtyard",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        32.0,
+        0.0
+      ],
+      "source_part_id": "cobblestone-street-tile-c1dca2",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.709,
+          0.759643,
+          1.0
+        ],
+        "target_xy_m": [
+          1.418,
+          -1.519286
+        ],
+        "vertical_anchor": {
+          "mode": "top_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "courtyard",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 898,
+        "vertex_count": 2694,
+        "world_bbox_max_m": [
+          2.836,
+          -3.038571,
+          0.0
+        ],
+        "world_bbox_min_m": [
+          0.0,
+          -6.077143,
+          -0.05
+        ]
+      },
+      "name": "courtyard_tile_11",
+      "note": "4 m kit tile; top face pinned to reference floor z=0",
+      "role": "walkable courtyard",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        32.0,
+        0.0
+      ],
+      "source_part_id": "cobblestone-street-tile-c1dca2",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.709,
+          0.759643,
+          1.0
+        ],
+        "target_xy_m": [
+          1.418,
+          -4.557857
+        ],
+        "vertical_anchor": {
+          "mode": "top_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "stairs",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 852,
+        "vertex_count": 2556,
+        "world_bbox_max_m": [
+          2.836,
+          -1e-06,
+          0.0
+        ],
+        "world_bbox_min_m": [
+          -2.836,
+          -0.810285,
+          -0.05
+        ]
+      },
+      "name": "lower_landing_tile",
+      "note": "",
+      "role": "lower landing",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        112.0,
+        64.0,
+        0.0
+      ],
+      "source_part_id": "pierced-steel-plank-tile-5653ca",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          1.418,
+          0.202571,
+          1.0
+        ],
+        "target_xy_m": [
+          0.0,
+          -0.405143
+        ],
+        "vertical_anchor": {
+          "mode": "top_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "stairs",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 852,
+        "vertex_count": 2556,
+        "world_bbox_max_m": [
+          2.836,
+          3.443713,
+          4.254
+        ],
+        "world_bbox_min_m": [
+          -2.836,
+          2.836001,
+          4.204
+        ]
+      },
+      "name": "upper_landing_tile",
+      "note": "",
+      "role": "upper landing",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        112.0,
+        64.0,
+        0.0
+      ],
+      "source_part_id": "pierced-steel-plank-tile-5653ca",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          1.418,
+          0.151928,
+          1.0
+        ],
+        "target_xy_m": [
+          0.0,
+          3.139857
+        ],
+        "vertical_anchor": {
+          "mode": "top_z",
+          "z_m": 4.254
+        }
+      }
+    },
+    {
+      "group": "walls",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 1694,
+        "vertex_count": 5082,
+        "world_bbox_max_m": [
+          -2.836,
+          1e-06,
+          5.266857
+        ],
+        "world_bbox_min_m": [
+          -4.836,
+          -6.077143,
+          0.0
+        ]
+      },
+      "name": "left_wall",
+      "note": "inner face x=-2.836, height 5.266857 m",
+      "role": "west concrete retaining wall",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        16.0,
+        0.0
+      ],
+      "source_part_id": "battle-damaged-wall-module-021883",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.5,
+          1.519286,
+          1.755619
+        ],
+        "target_xy_m": [
+          -3.836,
+          -3.038571
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "walls",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 1694,
+        "vertex_count": 5082,
+        "world_bbox_max_m": [
+          4.836,
+          -5.477,
+          5.266857
+        ],
+        "world_bbox_min_m": [
+          2.836,
+          -6.077,
+          0.0
+        ]
+      },
+      "name": "right_wall_south",
+      "note": "",
+      "role": "east wall south of doorway",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        16.0,
+        0.0
+      ],
+      "source_part_id": "battle-damaged-wall-module-021883",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.5,
+          0.15,
+          1.755619
+        ],
+        "target_xy_m": [
+          3.836,
+          -5.777
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "walls",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 1694,
+        "vertex_count": 5082,
+        "world_bbox_max_m": [
+          4.836,
+          0.0,
+          5.266857
+        ],
+        "world_bbox_min_m": [
+          2.836,
+          -0.6,
+          0.0
+        ]
+      },
+      "name": "right_wall_north",
+      "note": "",
+      "role": "east wall north of doorway",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        16.0,
+        0.0
+      ],
+      "source_part_id": "battle-damaged-wall-module-021883",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.5,
+          0.15,
+          1.755619
+        ],
+        "target_xy_m": [
+          3.836,
+          -0.3
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "walls",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 1694,
+        "vertex_count": 5082,
+        "world_bbox_max_m": [
+          2.836,
+          5.443714,
+          5.266857
+        ],
+        "world_bbox_min_m": [
+          -2.836,
+          3.443714,
+          0.0
+        ]
+      },
+      "name": "rear_wall",
+      "note": "inner face y=3.443714, clear of upper landing",
+      "role": "north wall behind upper terrace",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        16.0,
+        0.0
+      ],
+      "source_part_id": "battle-damaged-wall-module-021883",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          1.418,
+          0.5,
+          1.755619
+        ],
+        "target_xy_m": [
+          0.0,
+          4.443714
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "doorway",
+      "measured": {
+        "object_count": 2,
+        "triangle_count": 780,
+        "vertex_count": 2340,
+        "world_bbox_max_m": [
+          4.836,
+          -0.600571,
+          3.038
+        ],
+        "world_bbox_min_m": [
+          2.836,
+          -5.476571,
+          0.0
+        ]
+      },
+      "name": "pillbox_doorway_alcove",
+      "note": "face x=2.836; door opening 0.93x1.340 source m -> 0.93x1.876 world m",
+      "role": "real pillbox doorway + recess",
+      "source_asset_id": "concrete-pillbox-ea855a",
+      "source_grid_m": null,
+      "source_part_id": "concrete-pillbox-ea855a",
+      "source_sha256": "e8f23cc214737515c9a06bca894d201f6f4f7c0d61afb19772b477004952db4c",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 180.0,
+        "scale": [
+          0.5,
+          1.219,
+          1.4
+        ],
+        "target_xy_m": [
+          3.836,
+          -3.038571
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "parapet",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 520,
+        "vertex_count": 1560,
+        "world_bbox_max_m": [
+          2.836,
+          4.545177,
+          6.26311
+        ],
+        "world_bbox_min_m": [
+          -2.836,
+          4.342253,
+          5.266857
+        ]
+      },
+      "name": "parapet_rear",
+      "note": "",
+      "role": "rear parapet coping",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        64.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "sandbag-wall-section-7075ee",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          1.418,
+          0.333333,
+          0.830211
+        ],
+        "target_xy_m": [
+          0.0,
+          4.443714
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 5.266857
+        }
+      }
+    },
+    {
+      "group": "parapet",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 520,
+        "vertex_count": 1560,
+        "world_bbox_max_m": [
+          -2.836,
+          -1.497053,
+          6.26311
+        ],
+        "world_bbox_min_m": [
+          -4.836,
+          -4.58005,
+          5.266857
+        ]
+      },
+      "name": "parapet_left",
+      "note": "",
+      "role": "west parapet coping",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        64.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "sandbag-wall-section-7075ee",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.5,
+          5.064286,
+          0.830211
+        ],
+        "target_xy_m": [
+          -3.836,
+          -3.038571
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 5.266857
+        }
+      }
+    },
+    {
+      "group": "parapet",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 520,
+        "vertex_count": 1560,
+        "world_bbox_max_m": [
+          4.836,
+          -5.624805,
+          6.26311
+        ],
+        "world_bbox_min_m": [
+          2.836,
+          -5.929191,
+          5.266857
+        ]
+      },
+      "name": "parapet_right_south",
+      "note": "",
+      "role": "east parapet south",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        64.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "sandbag-wall-section-7075ee",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.5,
+          0.5,
+          0.830211
+        ],
+        "target_xy_m": [
+          3.836,
+          -5.777
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 5.266857
+        }
+      }
+    },
+    {
+      "group": "parapet",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 520,
+        "vertex_count": 1560,
+        "world_bbox_max_m": [
+          4.836,
+          -0.147805,
+          6.26311
+        ],
+        "world_bbox_min_m": [
+          2.836,
+          -0.452191,
+          5.266857
+        ]
+      },
+      "name": "parapet_right_north",
+      "note": "",
+      "role": "east parapet north",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        64.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "sandbag-wall-section-7075ee",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.5,
+          0.5,
+          0.830211
+        ],
+        "target_xy_m": [
+          3.836,
+          -0.3
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 5.266857
+        }
+      }
+    },
+    {
+      "group": "cover",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 1694,
+        "vertex_count": 5082,
+        "world_bbox_max_m": [
+          2.361016,
+          1.098754,
+          1.7538
+        ],
+        "world_bbox_min_m": [
+          -0.625384,
+          -0.901246,
+          0.0
+        ]
+      },
+      "name": "cover_shot_06",
+      "note": "centre_nx=0.153, centre_ny=0.5325",
+      "role": "shot_06 cover block",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        16.0,
+        0.0
+      ],
+      "source_part_id": "battle-damaged-wall-module-021883",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.7466,
+          0.5,
+          0.5846
+        ],
+        "target_xy_m": [
+          0.867816,
+          0.098754
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "cover",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 520,
+        "vertex_count": 1560,
+        "world_bbox_max_m": [
+          2.361016,
+          0.504607,
+          2.186587
+        ],
+        "world_bbox_min_m": [
+          -0.625384,
+          -0.307089,
+          1.7538
+        ]
+      },
+      "name": "cover_shot_06_sandbag_cap",
+      "note": "",
+      "role": "shot_06 cover cap",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        64.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "sandbag-wall-section-7075ee",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.7466,
+          1.333333,
+          0.360656
+        ],
+        "target_xy_m": [
+          0.867816,
+          0.098754
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 1.7538
+        }
+      }
+    },
+    {
+      "group": "cover",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 1694,
+        "vertex_count": 5082,
+        "world_bbox_max_m": [
+          2.940022,
+          0.911578,
+          1.593399
+        ],
+        "world_bbox_min_m": [
+          -0.056378,
+          -1.088422,
+          0.0
+        ]
+      },
+      "name": "cover_shot_08",
+      "note": "centre_nx=0.2542, centre_ny=0.4709",
+      "role": "shot_08 cover block",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        16.0,
+        0.0
+      ],
+      "source_part_id": "battle-damaged-wall-module-021883",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.7491,
+          0.5,
+          0.531133
+        ],
+        "target_xy_m": [
+          1.441822,
+          -0.088422
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "cover",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 520,
+        "vertex_count": 1560,
+        "world_bbox_max_m": [
+          2.940022,
+          0.317431,
+          2.026187
+        ],
+        "world_bbox_min_m": [
+          -0.056378,
+          -0.494265,
+          1.5934
+        ]
+      },
+      "name": "cover_shot_08_sandbag_cap",
+      "note": "",
+      "role": "shot_08 cover cap",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        64.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "sandbag-wall-section-7075ee",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.7491,
+          1.333333,
+          0.360656
+        ],
+        "target_xy_m": [
+          1.441822,
+          -0.088422
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 1.5934
+        }
+      }
+    },
+    {
+      "group": "cover",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 1694,
+        "vertex_count": 5082,
+        "world_bbox_max_m": [
+          3.02861,
+          1.258279,
+          1.7538
+        ],
+        "world_bbox_min_m": [
+          0.04221,
+          -0.741721,
+          0.0
+        ]
+      },
+      "name": "cover_shot_10",
+      "note": "centre_nx=0.2707, centre_ny=0.585",
+      "role": "shot_10 cover block",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        16.0,
+        0.0
+      ],
+      "source_part_id": "battle-damaged-wall-module-021883",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.7466,
+          0.5,
+          0.5846
+        ],
+        "target_xy_m": [
+          1.53541,
+          0.258279
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "cover",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 520,
+        "vertex_count": 1560,
+        "world_bbox_max_m": [
+          3.02861,
+          0.664132,
+          2.186587
+        ],
+        "world_bbox_min_m": [
+          0.04221,
+          -0.147564,
+          1.7538
+        ]
+      },
+      "name": "cover_shot_10_sandbag_cap",
+      "note": "",
+      "role": "shot_10 cover cap",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        64.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "sandbag-wall-section-7075ee",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.7466,
+          1.333333,
+          0.360656
+        ],
+        "target_xy_m": [
+          1.53541,
+          0.258279
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 1.7538
+        }
+      }
+    },
+    {
+      "group": "cover",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 1694,
+        "vertex_count": 5082,
+        "world_bbox_max_m": [
+          3.008191,
+          0.960802,
+          1.7538
+        ],
+        "world_bbox_min_m": [
+          0.021791,
+          -1.039198,
+          0.0
+        ]
+      },
+      "name": "cover_shot_12",
+      "note": "centre_nx=0.2671, centre_ny=0.4871",
+      "role": "shot_12 cover block",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        48.0,
+        16.0,
+        0.0
+      ],
+      "source_part_id": "battle-damaged-wall-module-021883",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.7466,
+          0.5,
+          0.5846
+        ],
+        "target_xy_m": [
+          1.514991,
+          -0.039198
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "cover",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 520,
+        "vertex_count": 1560,
+        "world_bbox_max_m": [
+          3.008191,
+          0.366655,
+          2.186587
+        ],
+        "world_bbox_min_m": [
+          0.021791,
+          -0.445041,
+          1.7538
+        ]
+      },
+      "name": "cover_shot_12_sandbag_cap",
+      "note": "",
+      "role": "shot_12 cover cap",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        64.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "sandbag-wall-section-7075ee",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.7466,
+          1.333333,
+          0.360656
+        ],
+        "target_xy_m": [
+          1.514991,
+          -0.039198
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 1.7538
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 5,
+        "triangle_count": 845,
+        "vertex_count": 2535,
+        "world_bbox_max_m": [
+          2.359217,
+          -1.948,
+          0.3
+        ],
+        "world_bbox_min_m": [
+          1.480783,
+          -2.412,
+          0.0
+        ]
+      },
+      "name": "ammo_crate_00",
+      "note": "0.878x0.464x0.300 m PolyFork crate",
+      "role": "olive ammunition crate",
+      "source_asset_id": "ammo-crate-ee3ec0",
+      "source_grid_m": null,
+      "source_part_id": "ammo-crate-ee3ec0",
+      "source_sha256": "298d74669f5c026163b71facbb46d00abfe5d6b16eb0a311f53bad8249589b4d",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "target_xy_m": [
+          1.92,
+          -2.18
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 5,
+        "triangle_count": 845,
+        "vertex_count": 2535,
+        "world_bbox_max_m": [
+          -1.628,
+          -3.920783,
+          0.3
+        ],
+        "world_bbox_min_m": [
+          -2.092,
+          -4.799217,
+          0.0
+        ]
+      },
+      "name": "ammo_crate_01",
+      "note": "0.878x0.464x0.300 m PolyFork crate",
+      "role": "olive ammunition crate",
+      "source_asset_id": "ammo-crate-ee3ec0",
+      "source_grid_m": null,
+      "source_part_id": "ammo-crate-ee3ec0",
+      "source_sha256": "298d74669f5c026163b71facbb46d00abfe5d6b16eb0a311f53bad8249589b4d",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 90.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "target_xy_m": [
+          -1.86,
+          -4.36
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 5,
+        "triangle_count": 845,
+        "vertex_count": 2535,
+        "world_bbox_max_m": [
+          2.102536,
+          -4.720685,
+          0.3
+        ],
+        "world_bbox_min_m": [
+          1.202053,
+          -5.532761,
+          0.0
+        ]
+      },
+      "name": "ammo_crate_02",
+      "note": "0.878x0.464x0.300 m PolyFork crate",
+      "role": "olive ammunition crate",
+      "source_asset_id": "ammo-crate-ee3ec0",
+      "source_grid_m": null,
+      "source_part_id": "ammo-crate-ee3ec0",
+      "source_sha256": "298d74669f5c026163b71facbb46d00abfe5d6b16eb0a311f53bad8249589b4d",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": -35.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "target_xy_m": [
+          1.65,
+          -5.13
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 402,
+        "vertex_count": 1206,
+        "world_bbox_max_m": [
+          -1.979999,
+          -5.079999,
+          1.350663
+        ],
+        "world_bbox_min_m": [
+          -2.920001,
+          -6.02,
+          0.0
+        ]
+      },
+      "name": "dragons_tooth_00",
+      "note": "",
+      "role": "anti-tank obstacle",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        112.0,
+        32.0,
+        0.0
+      ],
+      "source_part_id": "dragon-s-tooth-block-2f980d",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "target_xy_m": [
+          -2.45,
+          -5.55
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 402,
+        "vertex_count": 1206,
+        "world_bbox_max_m": [
+          2.858751,
+          -0.641249,
+          1.215596
+        ],
+        "world_bbox_min_m": [
+          1.841249,
+          -1.658749,
+          0.0
+        ]
+      },
+      "name": "dragons_tooth_01",
+      "note": "",
+      "role": "anti-tank obstacle",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        112.0,
+        32.0,
+        0.0
+      ],
+      "source_part_id": "dragon-s-tooth-block-2f980d",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 15.0,
+        "scale": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "target_xy_m": [
+          2.35,
+          -1.15
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 402,
+        "vertex_count": 1206,
+        "world_bbox_max_m": [
+          -1.939583,
+          -0.349583,
+          1.148063
+        ],
+        "world_bbox_min_m": [
+          -2.940417,
+          -1.350415,
+          0.0
+        ]
+      },
+      "name": "dragons_tooth_02",
+      "note": "",
+      "role": "anti-tank obstacle",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        112.0,
+        32.0,
+        0.0
+      ],
+      "source_part_id": "dragon-s-tooth-block-2f980d",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": -20.0,
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ],
+        "target_xy_m": [
+          -2.44,
+          -0.85
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 394,
+        "vertex_count": 1182,
+        "world_bbox_max_m": [
+          -2.091972,
+          -1.931197,
+          0.530164
+        ],
+        "world_bbox_min_m": [
+          -2.608028,
+          -2.1688,
+          0.0
+        ]
+      },
+      "name": "masonry_rubble_00",
+      "note": "",
+      "role": "wall-foot rubble / contact break-up",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        16.0,
+        64.0,
+        0.0
+      ],
+      "source_part_id": "masonry-rubble-chunk-c4da0b",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "target_xy_m": [
+          -2.35,
+          -2.05
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 394,
+        "vertex_count": 1182,
+        "world_bbox_max_m": [
+          2.625367,
+          -4.094796,
+          0.647979
+        ],
+        "world_bbox_min_m": [
+          1.994632,
+          -4.3852,
+          0.0
+        ]
+      },
+      "name": "masonry_rubble_01",
+      "note": "",
+      "role": "wall-foot rubble / contact break-up",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        16.0,
+        64.0,
+        0.0
+      ],
+      "source_part_id": "masonry-rubble-chunk-c4da0b",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "target_xy_m": [
+          2.31,
+          -4.24
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 394,
+        "vertex_count": 1182,
+        "world_bbox_max_m": [
+          -1.020642,
+          -5.744397,
+          0.471257
+        ],
+        "world_bbox_min_m": [
+          -1.479359,
+          -5.9556,
+          0.0
+        ]
+      },
+      "name": "masonry_rubble_02",
+      "note": "",
+      "role": "wall-foot rubble / contact break-up",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        16.0,
+        64.0,
+        0.0
+      ],
+      "source_part_id": "masonry-rubble-chunk-c4da0b",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "target_xy_m": [
+          -1.25,
+          -5.85
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "props",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 394,
+        "vertex_count": 1182,
+        "world_bbox_max_m": [
+          1.315023,
+          3.549003,
+          0.441804
+        ],
+        "world_bbox_min_m": [
+          0.884976,
+          3.351,
+          0.0
+        ]
+      },
+      "name": "masonry_rubble_03",
+      "note": "",
+      "role": "wall-foot rubble / contact break-up",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        16.0,
+        64.0,
+        0.0
+      ],
+      "source_part_id": "masonry-rubble-chunk-c4da0b",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 0.0,
+        "scale": [
+          0.75,
+          0.75,
+          0.75
+        ],
+        "target_xy_m": [
+          1.1,
+          3.45
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "courtyard",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 554,
+        "vertex_count": 1662,
+        "world_bbox_max_m": [
+          0.881702,
+          -1.001242,
+          0.021893
+        ],
+        "world_bbox_min_m": [
+          -2.773526,
+          -4.137224,
+          0.004
+        ]
+      },
+      "name": "track_rut_decal_00",
+      "note": "real PolyFork decal; no flat primitive shadow card",
+      "role": "floor dirt / contact occlusion",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        96.0,
+        96.0,
+        0.0
+      ],
+      "source_part_id": "tank-track-rut-decal-8c32a2",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 12.0,
+        "scale": [
+          0.8,
+          0.8,
+          1.0
+        ],
+        "target_xy_m": [
+          -0.95,
+          -2.55
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.004
+        }
+      }
+    },
+    {
+      "group": "courtyard",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 554,
+        "vertex_count": 1662,
+        "world_bbox_max_m": [
+          2.69923,
+          -2.554189,
+          0.021893
+        ],
+        "world_bbox_min_m": [
+          -1.213962,
+          -6.13857,
+          0.004
+        ]
+      },
+      "name": "track_rut_decal_01",
+      "note": "real PolyFork decal; no flat primitive shadow card",
+      "role": "floor dirt / contact occlusion",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        96.0,
+        96.0,
+        0.0
+      ],
+      "source_part_id": "tank-track-rut-decal-8c32a2",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": -22.0,
+        "scale": [
+          0.8,
+          0.8,
+          1.0
+        ],
+        "target_xy_m": [
+          0.75,
+          -4.35
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.004
+        }
+      }
+    },
+    {
+      "group": "walls",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 750,
+        "vertex_count": 2250,
+        "world_bbox_max_m": [
+          -2.35,
+          -3.620001,
+          0.378
+        ],
+        "world_bbox_min_m": [
+          -3.75,
+          -4.98,
+          0.0
+        ]
+      },
+      "name": "revetted_trench_00",
+      "note": "",
+      "role": "wall-foot trench section",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        32.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "revetted-trench-section-2603a5",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 90.0,
+        "scale": [
+          0.8,
+          0.35,
+          0.3
+        ],
+        "target_xy_m": [
+          -3.05,
+          -4.3
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    },
+    {
+      "group": "walls",
+      "measured": {
+        "object_count": 1,
+        "triangle_count": 750,
+        "vertex_count": 2250,
+        "world_bbox_max_m": [
+          3.75,
+          -0.320001,
+          0.378
+        ],
+        "world_bbox_min_m": [
+          2.35,
+          -1.68,
+          0.0
+        ]
+      },
+      "name": "revetted_trench_01",
+      "note": "",
+      "role": "wall-foot trench section",
+      "source_asset_id": "world-war-ii-ba2289",
+      "source_grid_m": [
+        32.0,
+        80.0,
+        0.0
+      ],
+      "source_part_id": "revetted-trench-section-2603a5",
+      "source_sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "transform": {
+        "crop": null,
+        "rotation_deg_z": 90.0,
+        "scale": [
+          0.8,
+          0.35,
+          0.3
+        ],
+        "target_xy_m": [
+          3.05,
+          -1.0
+        ],
+        "vertical_anchor": {
+          "mode": "base_z",
+          "z_m": 0.0
+        }
+      }
+    }
+  ],
+  "scale_policy": {
+    "kit_floor_height_m": 3.0,
+    "kit_grid_m": 4.0,
+    "material": "MAT_PolyFork_OnePalette (source vertex colour + procedural roughness/dirt)",
+    "no_image_textures": true,
+    "one_palette": true,
+    "polyfork_units_per_metre": 1.0
+  },
+  "scene": {
+    "collections": [
+      "COL_RP_Stairs",
+      "COL_RP_Courtyard",
+      "COL_RP_Walls",
+      "COL_RP_Doorway",
+      "COL_RP_Parapet",
+      "COL_RP_Cover",
+      "COL_RP_Props"
+    ],
+    "mesh_object_count": 51,
+    "primitive_mesh_count": 0,
+    "triangle_count": 32057,
+    "vertex_count": 96171
+  },
+  "schema": "bunker-rebuild/real-polyfork-world@1",
+  "source_manifest": {
+    "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/assets/polyfork/manifest.json",
+    "sha256": "92b899cbf4de6cdcca8ead9b74a5f35d9f39b49287df4ca4e92ca5a1384812e1",
+    "tracked_copy": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/assets/polyfork_manifest.json"
+  },
+  "stair_residual_discrepancy": {
+    "first_real_vertex_above_landing_m": 0.22688,
+    "going_per_step_m": 0.0,
+    "nosing_residual_m": 0.02672,
+    "note": "Frozen anchors are matched exactly after the documented crop and non-uniform scale. Residual is in secondary profile details: source nosing/stringer/bevel proportions were stretched with the step, and the 20-step source is cropped to five real steps. t9 scale_to_match_reference values (rise x1.418, run x0.3545) apply to the WHOLE 20-step asset and do not describe this five-step crop.",
+    "note_first_vertex": "The imported five-step slab has no source vertex exactly at crop z=2.25 m; the lowest kept triangle starts 0.22688 m above the landing after scaling. Tread pitch, going, width and upper landing height remain exact; this small nosing/riser-foot gap is the measured residual, not hidden by a primitive tread.",
+    "reference_nosing_overhang_m": 0.03,
+    "rise_per_step_m": 0.0,
+    "source_nosing_overhang_m": 0.04,
+    "step_count": 0.0,
+    "total_rise_m": 0.0,
+    "total_run_m": 0.0,
+    "width_m": 0.0
+  },
+  "stair_transform": {
+    "scale": [
+      0.3545,
+      1.418,
+      5.672
+    ],
+    "source_pivot_m": [
+      0.0,
+      2.0,
+      2.25
+    ],
+    "source_step_geometry": {
+      "going_m": 0.4,
+      "rise_m": 0.15,
+      "rises_m": 0.75,
+      "run_m": 2.0,
+      "step_count": 5,
+      "width_m": 4.0
+    },
+    "source_y_range_m": [
+      2.0,
+      4.0
+    ],
+    "source_z_max_m": 3.0,
+    "target_anchors_m": {
+      "going_m": 0.5672,
+      "rise_m": 0.8508,
+      "run_m": 2.836,
+      "step_count": 5,
+      "total_rise_m": 4.254,
+      "width_m": 1.418
+    },
+    "target_base_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "version": "real-polyfork-world/1",
+  "world_bounds": {
+    "max_m": [
+      4.836,
+      5.443714,
+      6.26311
+    ],
+    "min_m": [
+      -4.836,
+      -6.13857,
+      -0.05
+    ],
+    "size_m": [
+      9.672,
+      11.582284,
+      6.31311
+    ]
+  }
+}

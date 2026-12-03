@@ -1,0 +1,1841 @@
+{
+  "blender_version": "5.0.0",
+  "builder": "rebuild2/scene/build_real_set.py",
+  "cameras": {
+    "count": 14,
+    "method": "solved position + look_at/forward, forward written with Vector.to_track_quat('-Z','Y') (t8 180-degree fix), roll preserved; world_to_camera_view projection of placed GLB vertices; no render",
+    "sha256": "42e53c7af77ffb4312a70b9fc2179325a6a35094a9dd2fb2de633242fe39c6f0",
+    "source": "rebuild/camera/shots.json"
+  },
+  "frustum_audit": {
+    "criteria": ">=400 placed GLB vertices and >=2 geometry groups per shot",
+    "min_visible_vertices": 4599,
+    "pass": true,
+    "shots": [
+      {
+        "depth_range_m": [
+          3.539466,
+          10.214701
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -3.7729,
+          7.7203,
+          1.8523
+        ],
+        "pass": true,
+        "position_m": [
+          0.8832,
+          -2.7159,
+          5.514
+        ],
+        "roll_deg": 0.08,
+        "screen_bbox_normalized": [
+          0.264564,
+          -0.019925,
+          1.018818,
+          0.842861
+        ],
+        "set_vertices_in_frustum": 9827,
+        "set_vertices_projected": 96171,
+        "shot": 1,
+        "visible_by_group": {
+          "cover": 2647,
+          "parapet": 855,
+          "props": 151,
+          "stairs": 2205,
+          "walls": 3969
+        }
+      },
+      {
+        "depth_range_m": [
+          3.068609,
+          8.149762
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -4.3127,
+          8.3157,
+          7.7921
+        ],
+        "pass": true,
+        "position_m": [
+          0.8926,
+          -1.8855,
+          4.2087
+        ],
+        "roll_deg": -0.08,
+        "screen_bbox_normalized": [
+          0.211956,
+          -0.019327,
+          1.019279,
+          0.51312
+        ],
+        "set_vertices_in_frustum": 4810,
+        "set_vertices_projected": 96171,
+        "shot": 2,
+        "visible_by_group": {
+          "parapet": 825,
+          "stairs": 1600,
+          "walls": 2385
+        }
+      },
+      {
+        "depth_range_m": [
+          5.735085,
+          11.722497
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -2.7255,
+          -5.1383,
+          -5.7094
+        ],
+        "pass": true,
+        "position_m": [
+          3.0666,
+          -11.4531,
+          2.6915
+        ],
+        "roll_deg": -0.08,
+        "screen_bbox_normalized": [
+          0.114256,
+          0.746673,
+          1.019873,
+          1.019999
+        ],
+        "set_vertices_in_frustum": 15634,
+        "set_vertices_projected": 96171,
+        "shot": 3,
+        "visible_by_group": {
+          "courtyard": 5844,
+          "props": 6434,
+          "stairs": 419,
+          "walls": 2937
+        }
+      },
+      {
+        "depth_range_m": [
+          3.521801,
+          11.243202
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -4.7189,
+          5.0782,
+          2.3505
+        ],
+        "pass": true,
+        "position_m": [
+          2.0305,
+          -4.8438,
+          2.3505
+        ],
+        "roll_deg": 0.0,
+        "screen_bbox_normalized": [
+          -0.019028,
+          -0.019822,
+          1.019677,
+          0.837204
+        ],
+        "set_vertices_in_frustum": 28859,
+        "set_vertices_projected": 96171,
+        "shot": 4,
+        "visible_by_group": {
+          "courtyard": 3000,
+          "cover": 15913,
+          "parapet": 741,
+          "props": 1206,
+          "stairs": 4144,
+          "walls": 3855
+        }
+      },
+      {
+        "depth_range_m": [
+          4.247774,
+          10.888522
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -4.9825,
+          6.4136,
+          2.5406
+        ],
+        "pass": true,
+        "position_m": [
+          1.0943,
+          -3.2773,
+          6.1683
+        ],
+        "roll_deg": 0.08,
+        "screen_bbox_normalized": [
+          0.484976,
+          -0.01965,
+          1.019337,
+          0.756516
+        ],
+        "set_vertices_in_frustum": 8385,
+        "set_vertices_projected": 96171,
+        "shot": 5,
+        "visible_by_group": {
+          "cover": 2211,
+          "parapet": 634,
+          "stairs": 1868,
+          "walls": 3672
+        }
+      },
+      {
+        "depth_range_m": [
+          3.245501,
+          10.350021
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          6.6479,
+          -3.18,
+          0.0164
+        ],
+        "pass": true,
+        "position_m": [
+          -4.8573,
+          -2.8376,
+          3.4094
+        ],
+        "roll_deg": 0.08,
+        "screen_bbox_normalized": [
+          -0.019977,
+          -0.019838,
+          1.019998,
+          1.019975
+        ],
+        "set_vertices_in_frustum": 42670,
+        "set_vertices_projected": 96171,
+        "shot": 6,
+        "visible_by_group": {
+          "courtyard": 9410,
+          "cover": 8917,
+          "doorway": 2340,
+          "parapet": 2003,
+          "props": 8974,
+          "stairs": 614,
+          "walls": 10412
+        }
+      },
+      {
+        "depth_range_m": [
+          3.216482,
+          10.619059
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -3.8807,
+          6.9526,
+          1.2161
+        ],
+        "pass": true,
+        "position_m": [
+          1.0412,
+          -3.4069,
+          4.7455
+        ],
+        "roll_deg": 0.08,
+        "screen_bbox_normalized": [
+          -0.019022,
+          -0.019998,
+          1.019965,
+          0.917639
+        ],
+        "set_vertices_in_frustum": 18549,
+        "set_vertices_projected": 96171,
+        "shot": 7,
+        "visible_by_group": {
+          "courtyard": 280,
+          "cover": 10441,
+          "parapet": 810,
+          "props": 170,
+          "stairs": 2919,
+          "walls": 3929
+        }
+      },
+      {
+        "depth_range_m": [
+          3.366351,
+          11.765949
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          1.2211,
+          3.0362,
+          -5.1584
+        ],
+        "pass": true,
+        "position_m": [
+          -1.0084,
+          -7.9891,
+          -0.9784
+        ],
+        "roll_deg": -0.08,
+        "screen_bbox_normalized": [
+          -0.019367,
+          0.857664,
+          1.019971,
+          1.01997
+        ],
+        "set_vertices_in_frustum": 24946,
+        "set_vertices_projected": 96171,
+        "shot": 8,
+        "visible_by_group": {
+          "courtyard": 6596,
+          "cover": 9408,
+          "props": 3910,
+          "stairs": 2410,
+          "walls": 2622
+        }
+      },
+      {
+        "depth_range_m": [
+          1.880656,
+          6.72533
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -2.2248,
+          10.6556,
+          7.2161
+        ],
+        "pass": true,
+        "position_m": [
+          0.55,
+          -0.4485,
+          3.6107
+        ],
+        "roll_deg": -0.08,
+        "screen_bbox_normalized": [
+          -0.019839,
+          -0.014296,
+          1.019988,
+          0.667455
+        ],
+        "set_vertices_in_frustum": 4599,
+        "set_vertices_projected": 96171,
+        "shot": 9,
+        "visible_by_group": {
+          "parapet": 1114,
+          "stairs": 1574,
+          "walls": 1911
+        }
+      },
+      {
+        "depth_range_m": [
+          1.903298,
+          14.367129
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          4.1219,
+          -3.2148,
+          0.2306
+        ],
+        "pass": true,
+        "position_m": [
+          1.2516,
+          5.3643,
+          8.1147
+        ],
+        "roll_deg": 0.08,
+        "screen_bbox_normalized": [
+          0.046684,
+          -0.019394,
+          1.01998,
+          0.98832
+        ],
+        "set_vertices_in_frustum": 60932,
+        "set_vertices_projected": 96171,
+        "shot": 10,
+        "visible_by_group": {
+          "courtyard": 8051,
+          "cover": 23045,
+          "doorway": 2340,
+          "parapet": 3522,
+          "props": 7458,
+          "stairs": 3051,
+          "walls": 13465
+        }
+      },
+      {
+        "depth_range_m": [
+          2.616277,
+          15.514675
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -3.5199,
+          -2.3317,
+          6.2599
+        ],
+        "pass": true,
+        "position_m": [
+          5.0006,
+          6.0963,
+          5.6511
+        ],
+        "roll_deg": -0.08,
+        "screen_bbox_normalized": [
+          -0.019395,
+          -0.019994,
+          1.019349,
+          0.637274
+        ],
+        "set_vertices_in_frustum": 38831,
+        "set_vertices_projected": 96171,
+        "shot": 11,
+        "visible_by_group": {
+          "courtyard": 6386,
+          "cover": 11933,
+          "parapet": 2010,
+          "props": 7311,
+          "stairs": 3129,
+          "walls": 8062
+        }
+      },
+      {
+        "depth_range_m": [
+          2.423575,
+          16.243099
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -3.4126,
+          -1.4646,
+          1.4001
+        ],
+        "pass": true,
+        "position_m": [
+          5.4712,
+          5.7178,
+          5.0732
+        ],
+        "roll_deg": 0.08,
+        "screen_bbox_normalized": [
+          -0.019909,
+          -0.01508,
+          1.019851,
+          1.016532
+        ],
+        "set_vertices_in_frustum": 56227,
+        "set_vertices_projected": 96171,
+        "shot": 12,
+        "visible_by_group": {
+          "courtyard": 8882,
+          "cover": 22038,
+          "parapet": 1766,
+          "props": 8575,
+          "stairs": 5614,
+          "walls": 9352
+        }
+      },
+      {
+        "depth_range_m": [
+          3.15498,
+          16.148479
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          -1.4694,
+          -3.2399,
+          6.2713
+        ],
+        "pass": true,
+        "position_m": [
+          3.5102,
+          7.6732,
+          6.5989
+        ],
+        "roll_deg": 0.0,
+        "screen_bbox_normalized": [
+          -0.019967,
+          -0.019994,
+          1.019818,
+          0.502238
+        ],
+        "set_vertices_in_frustum": 60926,
+        "set_vertices_projected": 96171,
+        "shot": 13,
+        "visible_by_group": {
+          "courtyard": 12008,
+          "cover": 20056,
+          "doorway": 5,
+          "parapet": 2430,
+          "props": 14054,
+          "stairs": 3418,
+          "walls": 8955
+        }
+      },
+      {
+        "depth_range_m": [
+          1.094353,
+          10.043776
+        ],
+        "lens_mm": 28.0,
+        "look_at_m": [
+          4.5082,
+          -4.5872,
+          -6.0567
+        ],
+        "pass": true,
+        "position_m": [
+          0.3612,
+          4.6919,
+          0.323
+        ],
+        "roll_deg": 0.0,
+        "screen_bbox_normalized": [
+          0.011143,
+          0.720669,
+          1.019927,
+          1.019897
+        ],
+        "set_vertices_in_frustum": 17455,
+        "set_vertices_projected": 96171,
+        "shot": 14,
+        "visible_by_group": {
+          "courtyard": 3655,
+          "cover": 1981,
+          "doorway": 435,
+          "props": 7140,
+          "stairs": 833,
+          "walls": 3411
+        }
+      }
+    ]
+  },
+  "layout_sha256": "e88b7cc918d2a519cac9383cd37018691d7fd347ee7ca7fc9aa0668ac39faab6",
+  "manifest_assets": [
+    {
+      "acquire_command": "cd /workspace/tools/polyfork && ./node_modules/.bin/polyfork add concrete-pillbox-ea855a --dir <worktree>/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/assets --first --json",
+      "api": {
+        "credit": "Concrete Pillbox by Polyfork (https://polyfork.dev/asset/concrete-pillbox-ea855a), CC BY 4.0",
+        "description": "4x4m squat hexagonal reinforced-concrete pillbox roughly 2m tall with a stepped embrasure slot on each seaward face, a shielded rear entry and a flat overhanging roof lip, with a size knob from a small infantry box to a heavy casemate.",
+        "kit": "world-war-ii-ba2289",
+        "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+        "origin_y": 0,
+        "palette": [
+          {
+            "hex": "#9c8a80",
+            "share": 0.551
+          },
+          {
+            "hex": "#7e6a62",
+            "share": 0.205
+          },
+          {
+            "hex": "#3a3f45",
+            "share": 0.187
+          },
+          {
+            "hex": "#a89a72",
+            "share": 0.041
+          },
+          {
+            "hex": "#6e6244",
+            "share": 0.015
+          }
+        ],
+        "size_m_source_y_up": {
+          "x": 4,
+          "y": 2.17,
+          "z": 4
+        },
+        "style": "low-poly, flat-shaded vertex colors, no textures, single shared material, so any set of these merges to one draw call; shares palette and scale with its kit",
+        "triangles": 780
+      },
+      "bbox_m": {
+        "max": [
+          2.0,
+          2.0,
+          2.17
+        ],
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "size": [
+          4.0,
+          4.0,
+          2.17
+        ]
+      },
+      "bytes": 90968,
+      "deterministic_reexport": true,
+      "exported_import_probe": {
+        "bbox_m": {
+          "max": [
+            2.0,
+            2.0,
+            2.17
+          ],
+          "min": [
+            -2.0,
+            -2.0,
+            0.0
+          ],
+          "size": [
+            4.0,
+            4.0,
+            2.17
+          ]
+        },
+        "image_texture_nodes": [],
+        "material_count": 1,
+        "materials": [
+          "Material_0"
+        ],
+        "mesh_count": 2,
+        "object_count": 5,
+        "tri_count": 780
+      },
+      "file": "concrete-pillbox-ea855a.glb",
+      "id": "concrete-pillbox-ea855a",
+      "import_transform": {
+        "glb_file_up_axis": "Y (glTF spec)",
+        "note": "1 PolyFork unit = 1 metre; bpy glTF import applies the Y-up to Z-up conversion; no extra rotation or scaling needed.",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "scene_units": "m",
+        "scene_up_axis": "Z (Blender after bpy.ops.import_scene.gltf)",
+        "source_units": "m",
+        "source_up_axis": "Y (glTF/PolyFork convention; front +Z)"
+      },
+      "material_notes": {
+        "image_texture_nodes": [],
+        "material_count": 1,
+        "materials": [
+          "Material_0"
+        ],
+        "palette": [
+          {
+            "hex": "#9c8a80",
+            "share": 0.551
+          },
+          {
+            "hex": "#7e6a62",
+            "share": 0.205
+          },
+          {
+            "hex": "#3a3f45",
+            "share": 0.187
+          },
+          {
+            "hex": "#a89a72",
+            "share": 0.041
+          },
+          {
+            "hex": "#6e6244",
+            "share": 0.015
+          }
+        ],
+        "vertex_colors": [
+          "Color"
+        ]
+      },
+      "mesh_count": 2,
+      "object_count": 5,
+      "sha256": "e8f23cc214737515c9a06bca894d201f6f4f7c0d61afb19772b477004952db4c",
+      "source": "PolyFork OFFLINE catalog catalog/catalog.json; GLB via polyfork CLI add",
+      "source_bytes": 91512,
+      "source_file": "../concrete-pillbox-ea855a.glb",
+      "source_import_probe": {
+        "bbox_m": {
+          "max": [
+            2.0,
+            2.0,
+            2.17
+          ],
+          "min": [
+            -2.0,
+            -2.0,
+            0.0
+          ],
+          "size": [
+            4.0,
+            4.0,
+            2.17
+          ]
+        },
+        "color_attributes": [
+          "Color"
+        ],
+        "image_texture_nodes": [],
+        "material_count": 1,
+        "materials": [
+          "Material_0"
+        ],
+        "mesh_count": 2,
+        "object_count": 5,
+        "tri_count": 780
+      },
+      "source_sha256": "5664cea5c9f15cb3c4579d5968634bb6344d0765f57b45b092c79c8de57ef5a2",
+      "title": "Concrete Pillbox",
+      "tri_count": 780,
+      "tri_count_source_api": 780
+    },
+    {
+      "acquire_command": "cd /workspace/tools/polyfork && ./node_modules/.bin/polyfork add sanctuary-stair-run-0a2120 --dir <worktree>/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/assets --first --json",
+      "api": {
+        "credit": "Sanctuary Stair Run by Polyfork (https://polyfork.dev/asset/sanctuary-stair-run-0a2120), CC BY 4.0",
+        "description": "Marble sanctuary stair that climbs one 3 m terrace over two 4 m bays: 8 m long x 4 m wide, twenty steps of 0.15 m rise and 0.4 m tread from y = 0 to a top landing flush at exactly y = 3.0.",
+        "kit": "myths-of-olympus-d03622",
+        "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+        "origin_y": 0,
+        "palette": [
+          {
+            "hex": "#ded7cc",
+            "share": 0.364
+          },
+          {
+            "hex": "#f0eae0",
+            "share": 0.253
+          },
+          {
+            "hex": "#e7dfd2",
+            "share": 0.124
+          },
+          {
+            "hex": "#ebe4d8",
+            "share": 0.123
+          },
+          {
+            "hex": "#f4f0e8",
+            "share": 0.101
+          },
+          {
+            "hex": "#bf8569",
+            "share": 0.033
+          }
+        ],
+        "size_m_source_y_up": {
+          "x": 4,
+          "y": 3.45,
+          "z": 8
+        },
+        "style": "low-poly, flat-shaded vertex colors, no textures, single shared material, so any set of these merges to one draw call; shares palette and scale with its kit",
+        "triangles": 1800
+      },
+      "bbox_m": {
+        "max": [
+          2.0,
+          4.0,
+          3.45
+        ],
+        "min": [
+          -2.0,
+          -4.0,
+          0.0
+        ],
+        "size": [
+          4.0,
+          8.0,
+          3.45
+        ]
+      },
+      "bytes": 206308,
+      "deterministic_reexport": true,
+      "exported_import_probe": {
+        "bbox_m": {
+          "max": [
+            2.0,
+            4.0,
+            3.45
+          ],
+          "min": [
+            -2.0,
+            -4.0,
+            0.0
+          ],
+          "size": [
+            4.0,
+            8.0,
+            3.45
+          ]
+        },
+        "image_texture_nodes": [],
+        "material_count": 1,
+        "materials": [
+          "Material_0"
+        ],
+        "mesh_count": 1,
+        "object_count": 2,
+        "tri_count": 1800
+      },
+      "file": "sanctuary-stair-run-0a2120.glb",
+      "id": "sanctuary-stair-run-0a2120",
+      "import_transform": {
+        "glb_file_up_axis": "Y (glTF spec)",
+        "note": "1 PolyFork unit = 1 metre; bpy glTF import applies the Y-up to Z-up conversion; no extra rotation or scaling needed.",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "scene_units": "m",
+        "scene_up_axis": "Z (Blender after bpy.ops.import_scene.gltf)",
+        "source_units": "m",
+        "source_up_axis": "Y (glTF/PolyFork convention; front +Z)"
+      },
+      "material_notes": {
+        "image_texture_nodes": [],
+        "material_count": 1,
+        "materials": [
+          "Material_0"
+        ],
+        "palette": [
+          {
+            "hex": "#ded7cc",
+            "share": 0.364
+          },
+          {
+            "hex": "#f0eae0",
+            "share": 0.253
+          },
+          {
+            "hex": "#e7dfd2",
+            "share": 0.124
+          },
+          {
+            "hex": "#ebe4d8",
+            "share": 0.123
+          },
+          {
+            "hex": "#f4f0e8",
+            "share": 0.101
+          },
+          {
+            "hex": "#bf8569",
+            "share": 0.033
+          }
+        ],
+        "vertex_colors": [
+          "Color"
+        ]
+      },
+      "mesh_count": 1,
+      "object_count": 2,
+      "sha256": "14b2547df58ddfce059c43739460fcd7a43df04750e8a94f678e3ba2f8b9ebcf",
+      "source": "PolyFork OFFLINE catalog catalog/catalog.json; GLB via polyfork CLI add",
+      "source_bytes": 206472,
+      "source_file": "../sanctuary-stair-run-0a2120.glb",
+      "source_import_probe": {
+        "bbox_m": {
+          "max": [
+            2.0,
+            4.0,
+            3.45
+          ],
+          "min": [
+            -2.0,
+            -4.0,
+            0.0
+          ],
+          "size": [
+            4.0,
+            8.0,
+            3.45
+          ]
+        },
+        "color_attributes": [
+          "Color"
+        ],
+        "image_texture_nodes": [],
+        "material_count": 1,
+        "materials": [
+          "Material_0"
+        ],
+        "mesh_count": 1,
+        "object_count": 2,
+        "tri_count": 1800
+      },
+      "source_sha256": "62e3714544ec4547668e45ccafd486c21c63b288f50672241587bf9311c165ce",
+      "title": "Sanctuary Stair Run",
+      "tri_count": 1800,
+      "tri_count_source_api": 1800
+    },
+    {
+      "acquire_command": "cd /workspace/tools/polyfork && ./node_modules/.bin/polyfork add ammo-crate-ee3ec0 --dir <worktree>/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/assets --first --json",
+      "api": {
+        "credit": "Ammo Crate by Polyfork (https://polyfork.dev/asset/ammo-crate-ee3ec0), CC BY 4.0",
+        "description": "Ammo crate 0.8m long: a sturdy olive-green military box of thick faceted panels with a raised lid rim, dark metal corner caps, front latches and a rope carry handle at each end, a plain painted band across the lid with no lettering.",
+        "kit": "primal-future-armory-kit-d7c368",
+        "license": "Mesh files (GLB, FBX, USD, OBJ): CC BY 4.0 with the line in `credit`, or the Polyfork licence with no credit and no redistribution, your choice. The .mjs source and the HD edition: Polyfork licence only, commercial use, no attribution, no redistribution. https://polyfork.dev/licensing",
+        "origin_y": 0,
+        "palette": [
+          {
+            "hex": "#45495d",
+            "share": 0.405
+          },
+          {
+            "hex": "#4f6284",
+            "share": 0.383
+          },
+          {
+            "hex": "#b2a299",
+            "share": 0.142
+          },
+          {
+            "hex": "#c6ab55",
+            "share": 0.067
+          },
+          {
+            "hex": "#d9dbe0",
+            "share": 0.002
+          }
+        ],
+        "size_m_source_y_up": {
+          "x": 0.88,
+          "y": 0.3,
+          "z": 0.46
+        },
+        "style": "low-poly, flat-shaded vertex colors, no textures, 5 materials: the shared opaque one plus a distinct surface (glass, water or chrome), which stays its own mesh through mergeAssets rather than merging into the rest; shares palette and scale with its kit",
+        "triangles": 845
+      },
+      "bbox_m": {
+        "max": [
+          0.439217,
+          0.228,
+          0.3
+        ],
+        "min": [
+          -0.439217,
+          -0.236,
+          0.0
+        ],
+        "size": [
+          0.878434,
+          0.464,
+          0.3
+        ]
+      },
+      "bytes": 101216,
+      "deterministic_reexport": true,
+      "exported_import_probe": {
+        "bbox_m": {
+          "max": [
+            0.439217,
+            0.228,
+            0.3
+          ],
+          "min": [
+            -0.439217,
+            -0.236,
+            0.0
+          ],
+          "size": [
+            0.878434,
+            0.464,
+            0.3
+          ]
+        },
+        "image_texture_nodes": [],
+        "material_count": 5,
+        "materials": [
+          "Material_0",
+          "Material_1",
+          "Material_2",
+          "Material_3",
+          "Material_4"
+        ],
+        "mesh_count": 5,
+        "object_count": 8,
+        "tri_count": 845
+      },
+      "file": "ammo-crate-ee3ec0.glb",
+      "id": "ammo-crate-ee3ec0",
+      "import_transform": {
+        "glb_file_up_axis": "Y (glTF spec)",
+        "note": "1 PolyFork unit = 1 metre; bpy glTF import applies the Y-up to Z-up conversion; no extra rotation or scaling needed.",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "scene_units": "m",
+        "scene_up_axis": "Z (Blender after bpy.ops.import_scene.gltf)",
+        "source_units": "m",
+        "source_up_axis": "Y (glTF/PolyFork convention; front +Z)"
+      },
+      "material_notes": {
+        "image_texture_nodes": [],
+        "material_count": 5,
+        "materials": [
+          "Material_0",
+          "Material_1",
+          "Material_2",
+          "Material_3",
+          "Material_4"
+        ],
+        "palette": [
+          {
+            "hex": "#45495d",
+            "share": 0.405
+          },
+          {
+            "hex": "#4f6284",
+            "share": 0.383
+          },
+          {
+            "hex": "#b2a299",
+            "share": 0.142
+          },
+          {
+            "hex": "#c6ab55",
+            "share": 0.067
+          },
+          {
+            "hex": "#d9dbe0",
+            "share": 0.002
+          }
+        ],
+        "vertex_colors": [
+          "Color"
+        ]
+      },
+      "mesh_count": 5,
+      "object_count": 8,
+      "sha256": "298d74669f5c026163b71facbb46d00abfe5d6b16eb0a311f53bad8249589b4d",
+      "source": "PolyFork OFFLINE catalog catalog/catalog.json; GLB via polyfork CLI add",
+      "source_bytes": 99028,
+      "source_file": "../ammo-crate-ee3ec0.glb",
+      "source_import_probe": {
+        "bbox_m": {
+          "max": [
+            0.439217,
+            0.228,
+            0.3
+          ],
+          "min": [
+            -0.439217,
+            -0.236,
+            0.0
+          ],
+          "size": [
+            0.878434,
+            0.464,
+            0.3
+          ]
+        },
+        "color_attributes": [
+          "Color"
+        ],
+        "image_texture_nodes": [],
+        "material_count": 5,
+        "materials": [
+          "Material_0",
+          "Material_1",
+          "Material_2",
+          "Material_3",
+          "Material_4"
+        ],
+        "mesh_count": 5,
+        "object_count": 8,
+        "tri_count": 845
+      },
+      "source_sha256": "fe2a89eabf21effea3803e2a7951f1b7c3245ec2cf231ff8ece89ed763313d3d",
+      "title": "Ammo Crate",
+      "tri_count": 845,
+      "tri_count_source_api": 845
+    },
+    {
+      "acquire_command": "cd /workspace/tools/polyfork && ./node_modules/.bin/polyfork kits \"world war ii\" --json ; curl -s --max-time 60 -X POST https://polyfork.dev/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"get_kit\",\"arguments\":{\"id\":\"world-war-ii-ba2289\"}}}' ; python3 fetch_polyfork_kit.py",
+      "api": {
+        "composition": {
+          "distinct_parts": 60,
+          "placements": 553,
+          "units": "metres, Y up, right-handed; rotations in degrees"
+        },
+        "credit": "World War II kit parts by Polyfork (https://polyfork.dev/kit/world-war-ii-ba2289), CC BY 4.0",
+        "floor_top_m": 0.05,
+        "grid_m": 4,
+        "license": "Mesh GLBs: CC BY 4.0 with per-part credit line, or Polyfork licence with no credit and no redistribution (https://polyfork.dev/licensing)",
+        "palette_agreement": "the kit agrees on the knobs below. Knobs not listed here are local to one part, vary them freely.",
+        "parts_planned": 60,
+        "parts_published": 60,
+        "placing": "snap positions to the 4m grid and rotate in 90 degree steps: tiles are whole 4m modules with flush edges, so copies butt seamlessly. The floor and ground tiles sit ON y=0 and their walkable top is at y=0.05 m (their own thickness), so stand what goes on them at y=0.05, and at y=0 where there is no tile. The scene editor at https://polyfork.dev/editor snaps to this automatically.",
+        "scale": "One 4m grid module and one 3m floor height: every ground tile is exactly 4x4m and 0.06m thick, buildings state footprints in whole 4m multiples with flat side walls exactly on the footprint edges, doors are 2.1m tall, and infantry stand 1.8m."
+      },
+      "bbox_m": {
+        "max": [
+          118.0,
+          162.0,
+          12.521227
+        ],
+        "min": [
+          -2.0,
+          -4.0,
+          -1.810271
+        ],
+        "size": [
+          120.0,
+          166.0,
+          14.331498
+        ]
+      },
+      "bytes": 10950976,
+      "deterministic_reexport": true,
+      "exported_import_probe": {
+        "bbox_m": {
+          "max": [
+            118.0,
+            162.0,
+            12.521227
+          ],
+          "min": [
+            -2.0,
+            -4.0,
+            -1.810271
+          ],
+          "size": [
+            120.0,
+            166.0,
+            14.331498
+          ]
+        },
+        "image_texture_nodes": [],
+        "material_count": 62,
+        "materials": [
+          "Material_0",
+          "Material_0.001",
+          "Material_0.002",
+          "Material_0.003",
+          "Material_0.004",
+          "Material_0.005",
+          "Material_0.006",
+          "Material_0.007",
+          "Material_0.008",
+          "Material_0.009",
+          "Material_0.010",
+          "Material_0.011",
+          "Material_0.012",
+          "Material_0.013",
+          "Material_0.014",
+          "Material_0.015",
+          "Material_0.016",
+          "Material_0.017",
+          "Material_0.018",
+          "Material_0.019",
+          "Material_0.020",
+          "Material_0.021",
+          "Material_0.022",
+          "Material_0.023",
+          "Material_0.024",
+          "Material_0.025",
+          "Material_0.026",
+          "Material_0.027",
+          "Material_0.028",
+          "Material_0.029",
+          "Material_0.030",
+          "Material_0.031",
+          "Material_0.032",
+          "Material_0.033",
+          "Material_0.034",
+          "Material_0.035",
+          "Material_0.036",
+          "Material_0.037",
+          "Material_0.038",
+          "Material_0.039",
+          "Material_0.040",
+          "Material_0.041",
+          "Material_0.042",
+          "Material_0.043",
+          "Material_0.044",
+          "Material_0.045",
+          "Material_0.046",
+          "Material_0.047",
+          "Material_0.048",
+          "Material_0.049",
+          "Material_0.050",
+          "Material_0.051",
+          "Material_0.052",
+          "Material_0.053",
+          "Material_0.054",
+          "Material_0.055",
+          "Material_0.056",
+          "Material_0.057",
+          "Material_0.058",
+          "Material_0.059",
+          "Material_1",
+          "Material_1.001"
+        ],
+        "mesh_count": 214,
+        "object_count": 632,
+        "tri_count": 93276
+      },
+      "file": "world-war-ii-ba2289.glb",
+      "id": "world-war-ii-ba2289",
+      "import_transform": {
+        "glb_file_up_axis": "Y (glTF spec)",
+        "note": "1 PolyFork unit = 1 metre; 4 m grid, 90-degree rotations, 3 m floor height; bpy glTF import converts Y-up to Z-up.",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "scene_units": "m",
+        "scene_up_axis": "Z (Blender after bpy.ops.import_scene.gltf)",
+        "source_units": "m",
+        "source_up_axis": "Y (glTF/PolyFork convention; front +Z)"
+      },
+      "kit_export_semantics": "One instance of each of the 60 free parts on a 16 m catalogue grid. The authored 553-placement composition lives only in the kit zip, which needs a free account (polyfork add --kit failed with exit 3: 'This one needs a free account (just an email). Run: polyfork login'). This GLB is NOT that composed place.",
+      "kit_placements_in_export": [
+        {
+          "grid_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "id": "aircrew-pilot-e6b732"
+        },
+        {
+          "grid_m": [
+            16.0,
+            0.0,
+            0.0
+          ],
+          "id": "airfield-control-tower-ab8d3e"
+        },
+        {
+          "grid_m": [
+            32.0,
+            0.0,
+            0.0
+          ],
+          "id": "ammunition-crate-a5c550"
+        },
+        {
+          "grid_m": [
+            48.0,
+            0.0,
+            0.0
+          ],
+          "id": "anti-aircraft-gun-93cc80"
+        },
+        {
+          "grid_m": [
+            64.0,
+            0.0,
+            0.0
+          ],
+          "id": "anti-aircraft-searchlight-ba3f07"
+        },
+        {
+          "grid_m": [
+            80.0,
+            0.0,
+            0.0
+          ],
+          "id": "anti-tank-mine-4dde16"
+        },
+        {
+          "grid_m": [
+            96.0,
+            0.0,
+            0.0
+          ],
+          "id": "armoured-half-track-3deded"
+        },
+        {
+          "grid_m": [
+            112.0,
+            0.0,
+            0.0
+          ],
+          "id": "artillery-shell-0870bc"
+        },
+        {
+          "grid_m": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "id": "bailey-bridge-section-d5c408"
+        },
+        {
+          "grid_m": [
+            16.0,
+            16.0,
+            0.0
+          ],
+          "id": "barbed-wire-fence-section-a01906"
+        },
+        {
+          "grid_m": [
+            32.0,
+            16.0,
+            0.0
+          ],
+          "id": "barrage-balloon-2edc43"
+        },
+        {
+          "grid_m": [
+            48.0,
+            16.0,
+            0.0
+          ],
+          "id": "battle-damaged-wall-module-021883"
+        },
+        {
+          "grid_m": [
+            64.0,
+            16.0,
+            0.0
+          ],
+          "id": "blackout-lamp-post-3af3ca"
+        },
+        {
+          "grid_m": [
+            80.0,
+            16.0,
+            0.0
+          ],
+          "id": "bocage-hedgerow-section-4c3126"
+        },
+        {
+          "grid_m": [
+            96.0,
+            16.0,
+            0.0
+          ],
+          "id": "bolt-action-rifle-2f1793"
+        },
+        {
+          "grid_m": [
+            112.0,
+            16.0,
+            0.0
+          ],
+          "id": "brick-depot-warehouse-3dd642"
+        },
+        {
+          "grid_m": [
+            0.0,
+            32.0,
+            0.0
+          ],
+          "id": "camouflage-net-canopy-ce6249"
+        },
+        {
+          "grid_m": [
+            16.0,
+            32.0,
+            0.0
+          ],
+          "id": "casualty-stretcher-965771"
+        },
+        {
+          "grid_m": [
+            32.0,
+            32.0,
+            0.0
+          ],
+          "id": "checkpoint-barrier-pole-59c197"
+        },
+        {
+          "grid_m": [
+            48.0,
+            32.0,
+            0.0
+          ],
+          "id": "cobblestone-street-tile-c1dca2"
+        },
+        {
+          "grid_m": [
+            64.0,
+            32.0,
+            0.0
+          ],
+          "id": "collapse-rubble-mound-4fbfed"
+        },
+        {
+          "grid_m": [
+            80.0,
+            32.0,
+            0.0
+          ],
+          "id": "concrete-pillbox-ea855a"
+        },
+        {
+          "grid_m": [
+            96.0,
+            32.0,
+            0.0
+          ],
+          "id": "czech-hedgehog-d77ae5"
+        },
+        {
+          "grid_m": [
+            112.0,
+            32.0,
+            0.0
+          ],
+          "id": "dragon-s-tooth-block-2f980d"
+        },
+        {
+          "grid_m": [
+            0.0,
+            48.0,
+            0.0
+          ],
+          "id": "duckboard-walkway-b523bc"
+        },
+        {
+          "grid_m": [
+            16.0,
+            48.0,
+            0.0
+          ],
+          "id": "field-grave-marker-15380b"
+        },
+        {
+          "grid_m": [
+            32.0,
+            48.0,
+            0.0
+          ],
+          "id": "field-hospital-marquee-8cf79b"
+        },
+        {
+          "grid_m": [
+            48.0,
+            48.0,
+            0.0
+          ],
+          "id": "field-medic-fd8919"
+        },
+        {
+          "grid_m": [
+            64.0,
+            48.0,
+            0.0
+          ],
+          "id": "field-radio-set-b6f3fd"
+        },
+        {
+          "grid_m": [
+            80.0,
+            48.0,
+            0.0
+          ],
+          "id": "fuel-jerrycan-6f1d85"
+        },
+        {
+          "grid_m": [
+            96.0,
+            48.0,
+            0.0
+          ],
+          "id": "infantry-landing-craft-3a45c5"
+        },
+        {
+          "grid_m": [
+            112.0,
+            48.0,
+            0.0
+          ],
+          "id": "infantry-mortar-5b6799"
+        },
+        {
+          "grid_m": [
+            0.0,
+            64.0,
+            0.0
+          ],
+          "id": "infantry-rifleman-c1c0a5"
+        },
+        {
+          "grid_m": [
+            16.0,
+            64.0,
+            0.0
+          ],
+          "id": "masonry-rubble-chunk-c4da0b"
+        },
+        {
+          "grid_m": [
+            32.0,
+            64.0,
+            0.0
+          ],
+          "id": "medium-tank-65da6b"
+        },
+        {
+          "grid_m": [
+            48.0,
+            64.0,
+            0.0
+          ],
+          "id": "military-cargo-truck-652f66"
+        },
+        {
+          "grid_m": [
+            64.0,
+            64.0,
+            0.0
+          ],
+          "id": "minefield-warning-sign-296d9e"
+        },
+        {
+          "grid_m": [
+            80.0,
+            64.0,
+            0.0
+          ],
+          "id": "motorcycle-and-sidecar-7d39b8"
+        },
+        {
+          "grid_m": [
+            96.0,
+            64.0,
+            0.0
+          ],
+          "id": "nissen-hut-dafb56"
+        },
+        {
+          "grid_m": [
+            112.0,
+            64.0,
+            0.0
+          ],
+          "id": "pierced-steel-plank-tile-5653ca"
+        },
+        {
+          "grid_m": [
+            0.0,
+            80.0,
+            0.0
+          ],
+          "id": "public-notice-board-d21c89"
+        },
+        {
+          "grid_m": [
+            16.0,
+            80.0,
+            0.0
+          ],
+          "id": "radar-aerial-mast-f88914"
+        },
+        {
+          "grid_m": [
+            32.0,
+            80.0,
+            0.0
+          ],
+          "id": "revetted-trench-section-2603a5"
+        },
+        {
+          "grid_m": [
+            48.0,
+            80.0,
+            0.0
+          ],
+          "id": "ruined-gable-end-834895"
+        },
+        {
+          "grid_m": [
+            64.0,
+            80.0,
+            0.0
+          ],
+          "id": "sandbag-wall-section-7075ee"
+        },
+        {
+          "grid_m": [
+            80.0,
+            80.0,
+            0.0
+          ],
+          "id": "scout-jeep-c02efe"
+        },
+        {
+          "grid_m": [
+            96.0,
+            80.0,
+            0.0
+          ],
+          "id": "sentry-box-fc915e"
+        },
+        {
+          "grid_m": [
+            112.0,
+            80.0,
+            0.0
+          ],
+          "id": "shelled-townhouse-2483d1"
+        },
+        {
+          "grid_m": [
+            0.0,
+            96.0,
+            0.0
+          ],
+          "id": "signal-cable-drum-88e3f8"
+        },
+        {
+          "grid_m": [
+            16.0,
+            96.0,
+            0.0
+          ],
+          "id": "single-engine-fighter-a6addf"
+        },
+        {
+          "grid_m": [
+            32.0,
+            96.0,
+            0.0
+          ],
+          "id": "splintered-roadside-poplar-5859d8"
+        },
+        {
+          "grid_m": [
+            48.0,
+            96.0,
+            0.0
+          ],
+          "id": "squad-officer-e5c52b"
+        },
+        {
+          "grid_m": [
+            64.0,
+            96.0,
+            0.0
+          ],
+          "id": "steel-helmet-f5aa7d"
+        },
+        {
+          "grid_m": [
+            80.0,
+            96.0,
+            0.0
+          ],
+          "id": "stone-farmhouse-billet-2dbbf2"
+        },
+        {
+          "grid_m": [
+            96.0,
+            96.0,
+            0.0
+          ],
+          "id": "tank-track-rut-decal-8c32a2"
+        },
+        {
+          "grid_m": [
+            112.0,
+            96.0,
+            0.0
+          ],
+          "id": "timber-dugout-shelter-bbb56d"
+        },
+        {
+          "grid_m": [
+            0.0,
+            112.0,
+            0.0
+          ],
+          "id": "towed-field-howitzer-bb9a08"
+        },
+        {
+          "grid_m": [
+            16.0,
+            112.0,
+            0.0
+          ],
+          "id": "tripod-machine-gun-80f906"
+        },
+        {
+          "grid_m": [
+            32.0,
+            112.0,
+            0.0
+          ],
+          "id": "two-wheel-supply-trailer-90d380"
+        },
+        {
+          "grid_m": [
+            48.0,
+            112.0,
+            0.0
+          ],
+          "id": "world-war-ii-terrain-df5f03"
+        }
+      ],
+      "material_notes": {
+        "image_texture_nodes": [],
+        "material_count": 62,
+        "material_count_total": 62,
+        "materials_sample": [
+          "Material_0",
+          "Material_0.001",
+          "Material_0.002",
+          "Material_0.003",
+          "Material_0.004",
+          "Material_0.005",
+          "Material_0.006",
+          "Material_0.007",
+          "Material_0.008",
+          "Material_0.009",
+          "Material_0.010",
+          "Material_0.011"
+        ],
+        "palette": "one shared kit palette/scale; representative part palette from api_ammunition-crate-a5c550.json",
+        "palette_representative": [
+          {
+            "hex": "#c4b68c",
+            "share": 0.285
+          },
+          {
+            "hex": "#2e3236",
+            "share": 0.178
+          },
+          {
+            "hex": "#897a54",
+            "share": 0.148
+          },
+          {
+            "hex": "#978558",
+            "share": 0.119
+          },
+          {
+            "hex": "#4a5340",
+            "share": 0.071
+          },
+          {
+            "hex": "#b7842f",
+            "share": 0.059
+          }
+        ]
+      },
+      "mesh_count": 214,
+      "object_count": 632,
+      "sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "source": "PolyFork MCP list_kits/get_kit (NOT in offline catalog); 60 free CDN GLB parts",
+      "source_bytes": 12528816,
+      "source_file": "kit_parts/*.glb (60 files; see source_meta/kit_parts_sha256.json)",
+      "source_import_probe": {
+        "bbox_m": {
+          "max": [
+            118.0,
+            113.826576,
+            12.521227
+          ],
+          "min": [
+            -48.0,
+            -51.0,
+            -1.810271
+          ],
+          "size": [
+            166.0,
+            164.826576,
+            14.331498
+          ]
+        },
+        "color_attributes": [
+          "Color"
+        ],
+        "image_texture_nodes": [],
+        "material_count": 62,
+        "materials": [
+          "Material_0",
+          "Material_0.001",
+          "Material_0.002",
+          "Material_0.003",
+          "Material_0.004",
+          "Material_0.005",
+          "Material_0.006",
+          "Material_0.007",
+          "Material_0.008",
+          "Material_0.009",
+          "Material_0.010",
+          "Material_0.011",
+          "Material_0.012",
+          "Material_0.013",
+          "Material_0.014",
+          "Material_0.015",
+          "Material_0.016",
+          "Material_0.017",
+          "Material_0.018",
+          "Material_0.019",
+          "Material_0.020",
+          "Material_0.021",
+          "Material_0.022",
+          "Material_0.023",
+          "Material_0.024",
+          "Material_0.025",
+          "Material_0.026",
+          "Material_0.027",
+          "Material_0.028",
+          "Material_0.029",
+          "Material_0.030",
+          "Material_0.031",
+          "Material_0.032",
+          "Material_0.033",
+          "Material_0.034",
+          "Material_0.035",
+          "Material_0.036",
+          "Material_0.037",
+          "Material_0.038",
+          "Material_0.039",
+          "Material_0.040",
+          "Material_0.041",
+          "Material_0.042",
+          "Material_0.043",
+          "Material_0.044",
+          "Material_0.045",
+          "Material_0.046",
+          "Material_0.047",
+          "Material_0.048",
+          "Material_0.049",
+          "Material_0.050",
+          "Material_0.051",
+          "Material_0.052",
+          "Material_0.053",
+          "Material_0.054",
+          "Material_0.055",
+          "Material_0.056",
+          "Material_0.057",
+          "Material_0.058",
+          "Material_0.059",
+          "Material_1",
+          "Material_1.001"
+        ],
+        "mesh_count": 218,
+        "object_count": 218,
+        "tri_count": 93596
+      },
+      "source_sha256": "8be810535162d82bb041d261f81e55df9a9f4a808a5b27131607f61fb4877d59",
+      "title": "World War II kit",
+      "tri_count": 93276,
+      "tri_count_source_api": 93276
+    }
+  ],
+  "manifest_sha256": "92b899cbf4de6cdcca8ead9b74a5f35d9f39b49287df4ca4e92ca5a1384812e1",
+  "method": "build-only bpy import + placement + projection; no bpy.ops.render, no image read",
+  "polyfork_sha256_verified": {
+    "ammo-crate-ee3ec0": "298d74669f5c026163b71facbb46d00abfe5d6b16eb0a311f53bad8249589b4d",
+    "concrete-pillbox-ea855a": "e8f23cc214737515c9a06bca894d201f6f4f7c0d61afb19772b477004952db4c",
+    "sanctuary-stair-run-0a2120": "14b2547df58ddfce059c43739460fcd7a43df04750e8a94f678e3ba2f8b9ebcf",
+    "world-war-ii-ba2289": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27"
+  },
+  "schema": "rebuild2/build-audit@1",
+  "verdict": {
+    "assets_verified": 4,
+    "frustum_pass": true,
+    "no_render_calls": true,
+    "pass": true,
+    "placement_count": 38,
+    "triangle_count": 32057,
+    "vertex_count": 96171
+  },
+  "world_digest": "82e2f8a1a35fad92ab2a7afc34536579c607194a0b251d28d59e4d0db60e602b"
+}
