@@ -10,6 +10,8 @@ WANT = (CFG["format"]["width"], CFG["format"]["height"])
 PUBLISH = CFG.get("publish") or {"res": "fhd"}
 RESOLUTIONS = CFG.get("resolutions") or {}
 MIN_MBPS = 4.0
+MAX_ZERO_RUN = 0.2      # a mix with a longer dead-air run is not fit to publish
+MIN_RMS_DBFS = -22.0    # a mix quieter than this is a broken build, not a quiet one
 POSES = set(CFG.get("poses")
             or ["stand", "crouch", "aim_up", "shoot", "kneel"])
 BASE_PX = 720 * 1280
@@ -219,6 +221,38 @@ def strict(story, look, proj, dur, size, mbps, video_size=None):
         bad.append("no frames/ dir")
     if mbps < MIN_MBPS:
         bad.append("bitrate %.2f under %.1f Mbps" % (mbps, MIN_MBPS))
+    bad += audio_fill(proj, story)
+    return bad
+
+
+def audio_fill(proj, story):
+    """The mix must run the whole timeline and carry speech, not torch it."""
+    mix = proj / "edit" / "mix.wav"
+    if not mix.exists():
+        return ["no edit/mix.wav to measure"]
+    try:
+        import numpy as np
+        import wave
+    except Exception:
+        return []
+    with wave.open(str(mix), "rb") as w:
+        sr = w.getframerate()
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
+    dur = len(a) / float(sr)
+    bad = []
+    want = float(story.get("dur") or dur)
+    if abs(dur - want) > 0.05:
+        bad.append("mix %.2fs not %.2fs" % (dur, want))
+    z = (a == 0).astype(np.int8)
+    d = np.diff(np.concatenate(([0], z, [0])))
+    runs = (np.where(d == -1)[0] - np.where(d == 1)[0]) / float(sr)
+    gap = float(runs.max()) if len(runs) else 0.0
+    if gap > MAX_ZERO_RUN:
+        bad.append("mix has %.2fs of digital silence" % gap)
+    x = a.astype(np.float64) / 32768.0
+    rms = 20 * np.log10(max(float(np.sqrt((x * x).mean())), 1e-9))
+    if rms < MIN_RMS_DBFS:
+        bad.append("mix rms %.1f dBFS under %.1f" % (rms, MIN_RMS_DBFS))
     return bad
 
 
