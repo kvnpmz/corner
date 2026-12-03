@@ -1,0 +1,218 @@
+[
+ {
+  "name": "p3.8_y-5.7",
+  "abs": {
+   "pitch": [
+    3.813,
+    3.813,
+    3.813
+   ],
+   "yaw": [
+    -5.697,
+    -5.697,
+    -5.697
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p3.8_y-2.0",
+  "abs": {
+   "pitch": [
+    3.813,
+    3.813,
+    3.813
+   ],
+   "yaw": [
+    -5.697,
+    -2.0,
+    -2.0
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p3.8_y1.5",
+  "abs": {
+   "pitch": [
+    3.813,
+    3.813,
+    3.813
+   ],
+   "yaw": [
+    -5.697,
+    1.5,
+    1.5
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p1.5_y-5.7",
+  "abs": {
+   "pitch": [
+    3.813,
+    1.5,
+    1.5
+   ],
+   "yaw": [
+    -5.697,
+    -5.697,
+    -5.697
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p1.5_y-2.0",
+  "abs": {
+   "pitch": [
+    3.813,
+    1.5,
+    1.5
+   ],
+   "yaw": [
+    -5.697,
+    -2.0,
+    -2.0
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p1.5_y1.5",
+  "abs": {
+   "pitch": [
+    3.813,
+    1.5,
+    1.5
+   ],
+   "yaw": [
+    -5.697,
+    1.5,
+    1.5
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p-1.5_y-5.7",
+  "abs": {
+   "pitch": [
+    3.813,
+    -1.5,
+    -1.5
+   ],
+   "yaw": [
+    -5.697,
+    -5.697,
+    -5.697
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p-1.5_y-2.0",
+  "abs": {
+   "pitch": [
+    3.813,
+    -1.5,
+    -1.5
+   ],
+   "yaw": [
+    -5.697,
+    -2.0,
+    -2.0
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p-1.5_y1.5",
+  "abs": {
+   "pitch": [
+    3.813,
+    -1.5,
+    -1.5
+   ],
+   "yaw": [
+    -5.697,
+    1.5,
+    1.5
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p-4.0_y-5.7",
+  "abs": {
+   "pitch": [
+    3.813,
+    -4.0,
+    -4.0
+   ],
+   "yaw": [
+    -5.697,
+    -5.697,
+    -5.697
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p-4.0_y-2.0",
+  "abs": {
+   "pitch": [
+    3.813,
+    -4.0,
+    -4.0
+   ],
+   "yaw": [
+    -5.697,
+    -2.0,
+    -2.0
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ },
+ {
+  "name": "p-4.0_y1.5",
+  "abs": {
+   "pitch": [
+    3.813,
+    -4.0,
+    -4.0
+   ],
+   "yaw": [
+    -5.697,
+    1.5,
+    1.5
+   ]
+  },
+  "freeze_base": true,
+  "freeze_keys": true,
+  "freeze_actors": true
+ }
+]
