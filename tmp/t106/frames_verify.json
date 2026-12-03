@@ -1,0 +1,49 @@
+{
+ "frame_dir": "/workspace/shorts/projects/2026-12-01/008-blue-soldier-hunts/frames",
+ "manifest": "/workspace/shorts/projects/2026-12-01/008-blue-soldier-hunts/frames/t100_manifest.json",
+ "count_disk": 1212,
+ "count_manifest": 1212,
+ "names_expected": 1212,
+ "missing": [],
+ "extra": [],
+ "size_mismatch": [],
+ "total_bytes_disk": 1320053257,
+ "total_bytes_manifest": 1320053257,
+ "canvas_check": [
+  "720x1280",
+  "720x1280",
+  "720x1280"
+ ],
+ "fps_manifest": 30,
+ "size_manifest": "720x1280",
+ "spot_sha_checked": 15,
+ "spot_sha_bad": [],
+ "frames_json": {
+  "renderer": "blender",
+  "lookHash": "t94-7f47066812ad7b7bf28f8cd4",
+  "count": 1212,
+  "fps": 30,
+  "size": [
+   720,
+   1280
+  ]
+ },
+ "render_json": {
+  "renderer": "blender",
+  "lookHash": "t94-7f47066812ad7b7bf28f8cd4",
+  "glb": {
+   "path": "/root/.agentcraft/goose/worktrees/workspace/kit-t100/shorts/kit3d/out/soldier.glb",
+   "bytes": 1529552,
+   "sha256": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a"
+  },
+  "size": [
+   720,
+   1280
+  ],
+  "fps": 30,
+  "count": 1212,
+  "doneCount": 1212,
+  "workers": 6
+ },
+ "ok": true
+}
