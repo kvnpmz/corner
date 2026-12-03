@@ -1,0 +1,79 @@
+{
+  "done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "engineHash": "3027661047ef8f36f0fe91fde9d3df9bb09c0282ccb4653117a3b0790ed466c1",
+  "frames": {
+    "1": {
+      "exit_code": 0,
+      "frame": 1,
+      "pngSha256": "54b6bf7368d606438c937a56a50db1a062843fb891589e77318d68a7fb140c46",
+      "seconds": 0.802
+    },
+    "10": {
+      "exit_code": 0,
+      "frame": 10,
+      "pngSha256": "c5e8dc28bfb5f397d03a410ae87b958ac67bfcc7413786969bcd0da9433b5b28",
+      "seconds": 0.802
+    },
+    "2": {
+      "exit_code": 0,
+      "frame": 2,
+      "pngSha256": "75eab050edf1c30457f767d68f2fd7aedf31fb2409b336f752edd4e448b74ace",
+      "seconds": 0.802
+    },
+    "3": {
+      "exit_code": 0,
+      "frame": 3,
+      "pngSha256": "d8ad7c36baa68b4718bfd0dda1271c3ce48a4c254f399815614fecf816bd3aa3",
+      "seconds": 0.802
+    },
+    "4": {
+      "exit_code": 0,
+      "frame": 4,
+      "pngSha256": "e6b5bfa30debe998e288a3c336fca771b7b6d613f6b96b686d5bf00e3033a367",
+      "seconds": 0.802
+    },
+    "5": {
+      "exit_code": 0,
+      "frame": 5,
+      "pngSha256": "57769bc47592141efd3e51db9a310f609e16e8a5c36f2c1edcdb8e6695994ddb",
+      "seconds": 0.801
+    },
+    "6": {
+      "exit_code": 0,
+      "frame": 6,
+      "pngSha256": "e1912362491041c2ccb04262c69e8266a87622b15bc1c34acee1868a86300b05",
+      "seconds": 0.802
+    },
+    "7": {
+      "exit_code": 0,
+      "frame": 7,
+      "pngSha256": "f21125d15d3a3148f4031d97a146ac055329729fbbd666d51a98c3edf8b9a888",
+      "seconds": 0.802
+    },
+    "8": {
+      "exit_code": 0,
+      "frame": 8,
+      "pngSha256": "17ed4b2c0c5e9d4700c8a6642ce5614834311323e9673dc1eebfd501fd43b0a6",
+      "seconds": 0.802
+    },
+    "9": {
+      "exit_code": 0,
+      "frame": 9,
+      "pngSha256": "e6488d6a19f140e6245d6ecd2cba101d961846f18e8128e934c4c85623f7ef72",
+      "seconds": 0.802
+    }
+  },
+  "lookHash": "selftest-look",
+  "sceneModuleSha": "fake-scene"
+}

@@ -1,0 +1,61 @@
+{
+  "engine": "BLENDER_EEVEE",
+  "settings": {
+    "engine": "BLENDER_EEVEE",
+    "samples": 16,
+    "threads": 6,
+    "views": [
+      "stairs_closeup",
+      "courtyard",
+      "roof",
+      "doorway",
+      "actor"
+    ],
+    "out_dir": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/spike/eevee",
+    "layout": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/scene/layout.json",
+    "layout_schema": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/scene",
+    "look_hash": "da399e8334ed5382074560ca0ed5ba27ee5ee3b0805d57eff808e28b31761ece"
+  },
+  "frames": [
+    {
+      "view": "stairs_closeup",
+      "frame": 1,
+      "seconds": 1.78,
+      "png": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/spike/eevee/f_00001.png",
+      "exit_code": 0,
+      "peak_rss_kb": 601224
+    },
+    {
+      "view": "courtyard",
+      "frame": 2,
+      "seconds": 1.388,
+      "png": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/spike/eevee/f_00002.png",
+      "exit_code": 0,
+      "peak_rss_kb": 612112
+    },
+    {
+      "view": "roof",
+      "frame": 3,
+      "seconds": 1.452,
+      "png": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/spike/eevee/f_00003.png",
+      "exit_code": 0,
+      "peak_rss_kb": 612112
+    },
+    {
+      "view": "doorway",
+      "frame": 4,
+      "seconds": 1.337,
+      "png": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/spike/eevee/f_00004.png",
+      "exit_code": 0,
+      "peak_rss_kb": 612112
+    },
+    {
+      "view": "actor",
+      "frame": 5,
+      "seconds": 1.346,
+      "png": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/spike/eevee/f_00005.png",
+      "exit_code": 0,
+      "peak_rss_kb": 612112
+    }
+  ]
+}
