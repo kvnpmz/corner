@@ -19,6 +19,7 @@ fallback.
 """
 import inspect
 import json
+import hashlib
 import math
 import os
 import shutil
@@ -121,14 +122,34 @@ def read_checkpoint(proj: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
+def glb_identity() -> dict:
+    """The soldier asset a run actually used: path, bytes and sha256.
+
+    The checkpoint keys on the look hash, which does not encode the GLB, so a
+    swapped asset would silently reuse frames.  Recording the sha here (and
+    requiring it on resume) closes that hole: a different GLB invalidates the
+    done list and every frame is re-rendered.
+    """
+    path = soldier_glb()
+    if not path:
+        return {"path": "", "bytes": 0, "sha256": ""}
+    try:
+        data = Path(path).read_bytes()
+    except OSError:
+        return {"path": str(path), "bytes": 0, "sha256": ""}
+    return {"path": str(path), "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest()}
+
+
 def write_checkpoint(proj: Path, look_hash: str, size, fps: int,
-                     total: int, done, workers: int) -> None:
+                     total: int, done, workers: int, glb=None) -> None:
     """Atomically record the build hash and the frames that are completed."""
     p = checkpoint_path(proj)
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.parent / (p.name + ".tmp")
     tmp.write_text(json.dumps({
         "renderer": "blender", "lookHash": look_hash,
+        "glb": glb if glb is not None else glb_identity(),
         "size": [int(size[0]), int(size[1])], "fps": int(fps),
         "count": int(total), "done": sorted(done),
         "doneCount": len(done), "workers": int(workers),
@@ -144,18 +165,23 @@ def complete(path: Path) -> bool:
         return False
 
 
-def resume_done(proj: Path, shots: list, look_hash: str, size, fps: int) -> list:
+def resume_done(proj: Path, shots: list, look_hash: str, size, fps: int,
+                glb=None) -> list:
     """Output basenames a previous run of this exact build already finished.
 
-    The checkpoint's look hash/size/fps must all match; otherwise every frame
-    is re-rendered (atomically overwritten, never deleted).  File existence is
-    authoritative because frames are renamed into place only when complete, so
-    a worker killed mid-frame loses just that frame, not the chunk.
+    The checkpoint's look hash/size/fps and soldier GLB sha256 must all match;
+    otherwise every frame is re-rendered (atomically overwritten, never
+    deleted).  File existence is authoritative because frames are renamed into
+    place only when complete, so a worker killed mid-frame loses just that
+    frame, not the chunk.
     """
     cp = read_checkpoint(proj)
+    want = glb if glb is not None else glb_identity()
+    have = cp.get("glb") or {}
     if (not look_hash or cp.get("lookHash") != look_hash
             or cp.get("size") != [int(size[0]), int(size[1])]
-            or int(cp.get("fps") or -1) != int(fps)):
+            or int(cp.get("fps") or -1) != int(fps)
+            or str((have or {}).get("sha256") or "") != str(want.get("sha256") or "")):
         return []
     return [Path(s["out"]).name for s in shots if complete(Path(s["out"]))]
 
@@ -324,7 +350,9 @@ def render(proj: Path, job: dict, shots: list, look_hash: str = "",
     fmt = job.get("format") or {}
     size = (int(shots[0]["w"]), int(shots[0]["h"]))
     fps = int(fmt.get("fps") or 30)
-    done = [] if stills else resume_done(proj, shots, look_hash, size, fps)
+    glb = glb_identity()
+    done = [] if stills else resume_done(proj, shots, look_hash, size, fps,
+                                         glb)
     done_set = set(done)
     todo = [s for s in shots if Path(s["out"]).name not in done_set]
     n_workers = workers or worker_count()
@@ -359,7 +387,7 @@ def render(proj: Path, job: dict, shots: list, look_hash: str = "",
         # Record the build hash before the first frame so a run killed mid-pool
         # can still resume: matched hash + an on-disk complete frame means done.
         write_checkpoint(proj, look_hash, size, fps, len(shots), done_now,
-                         len(chunks))
+                         len(chunks), glb)
     try:
         for i, chunk in enumerate(chunks):
             payload = _payload(job, chunk, {"index": i, "count": len(chunks),
@@ -400,7 +428,7 @@ def render(proj: Path, job: dict, shots: list, look_hash: str = "",
                       % (w["i"] + 1, len(chunks), len(w["chunk"])))
             if not stills:
                 write_checkpoint(proj, look_hash, size, fps, len(shots),
-                                 done_now, len(chunks))
+                                 done_now, len(chunks), glb)
         if failures:
             for i, n, rc, missing, text in failures:
                 why = ("exited %d" % rc if rc != 0
@@ -518,6 +546,58 @@ def mat(name, colour, rough=0.55, metal=0.0, emit=0.0):
     return m
 
 
+# t70 content (ported from shorts/kit3d/short2p15.py): procedural grain and
+# bump on the set materials.  Object-space noise, no image texture and no
+# reference pixels, so it is reproducible frame to frame.
+T70_GRAIN = float(os.environ.get("T70_GRAIN", "0.15"))
+T70_GRAIN_SCALE = float(os.environ.get("T70_GRAIN_SCALE", "16.0"))
+T70_GRAIN_BUMP = float(os.environ.get("T70_GRAIN_BUMP", "0.22"))
+T70_WEAR = float(os.environ.get("T70_WEAR", "1.0"))
+T70_ACTOR_M = float(os.environ.get("T70_ACTOR_M", "1.0"))
+
+
+def weathered(name, colour, rough, grain=None, tex_scale=None, bump=None):
+    grain = T70_GRAIN if grain is None else grain
+    tex_scale = T70_GRAIN_SCALE if tex_scale is None else tex_scale
+    bump = T70_GRAIN_BUMP if bump is None else bump
+    if grain <= 0.0:
+        return mat(name, colour, rough)
+    m = mat(name, colour, rough)
+    nt = m.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = tex_scale
+    noise.inputs["Detail"].default_value = 8.0
+    noise.inputs["Roughness"].default_value = 0.62
+    nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    base = bsdf.inputs["Base Color"].default_value[:3]
+    lo = tuple(max(0.0, c * (1.0 - grain)) for c in base) + (1.0,)
+    hi = tuple(min(1.0, c * (1.0 + grain * 1.4)) for c in base) + (1.0,)
+    stops = ramp.color_ramp.elements
+    stops[0].position, stops[0].color = 0.32, lo
+    stops[1].position, stops[1].color = 0.78, hi
+    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = bump
+    bmp.inputs["Distance"].default_value = 0.06
+    nt.links.new(noise.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
+def _rng(seed):
+    """Deterministic 0..1 stream (LCG) so procedural wear is reproducible."""
+    state = [int(seed) & 0xFFFFFFFF]
+
+    def nxt():
+        state[0] = (1103515245 * state[0] + 12345) & 0x7FFFFFFF
+        return state[0] / float(0x7FFFFFFF)
+    return nxt
+
+
 def box(name, loc, size, material, parent=None):
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc)
     o = bpy.context.active_object
@@ -583,17 +663,21 @@ world.node_tree.nodes["Background"].inputs[0].default_value = (
 world.node_tree.nodes["Background"].inputs[1].default_value = 1.0
 
 P = JOB["palette"]
-m_tan = mat("tan", P["tan"], 0.62)
-m_white = mat("white", P["white"], 0.58)
-m_grey = mat("grey", P["grey"], 0.5)
+m_tan = weathered("tan", P["tan"], 0.62)
+m_white = weathered("white", P["white"], 0.58)
+m_grey = weathered("grey", P["grey"], 0.5)
 m_blue = mat("blue", P["blue"], 0.45)
 m_cyan = mat("cyan", P["cyan"], 0.4, emit=2.0)
-m_dark = mat("dark", "#20262E", 0.45, metal=0.35)
+m_dark = weathered("dark", "#20262E", 0.45)
+# Ground planes stay matte: the reference floor carries almost no edge
+# energy, so grain there would only add unmatched gradients (t70).
+m_tan_flat = mat("tan_flat", P["tan"], 0.62)
+m_grey_flat = mat("grey_flat", P["grey"], 0.5)
 m_skin = mat("skin", "#B98A6B", 0.6)
 
 # bunker set built from geometry, never from reference image planes
-box("floor", (0, 0, -0.15), (30, 30, 0.3), m_tan)
-box("back_wall", (0, 8.0, 2.6), (16, 0.4, 5.2), m_grey)
+box("floor", (0, 0, -0.15), (30, 30, 0.3), m_tan_flat)
+box("back_wall", (0, 8.0, 2.6), (16, 0.4, 5.2), m_grey_flat)
 box("left_wall", (-6.0, 2.0, 2.2), (0.4, 12, 4.4), m_grey)
 box("right_wall", (6.0, 2.0, 2.2), (0.4, 12, 4.4), m_grey)
 box("parapet_l", (-2.2, 1.6, 0.7), (3.2, 0.5, 1.4), m_tan)
@@ -601,8 +685,8 @@ box("parapet_r", (2.4, 1.8, 0.6), (2.6, 0.5, 1.2), m_tan)
 for i in range(4):
     box("step_%d" % i, (-1.3, 2.8 + i * 0.55, 0.18 + i * 0.34),
         (4.2, 0.55, 0.36 + i * 0.68), m_white)
-box("cover_front", (1.9, -1.4, 0.45), (1.8, 0.6, 0.9), m_grey)
-box("cover_side", (-2.3, -1.2, 0.32), (1.0, 0.7, 0.64), m_grey)
+box("cover_front", (1.9, -1.4, 0.45), (1.8, 0.6, 0.9), m_grey_flat)
+box("cover_side", (-2.3, -1.2, 0.32), (1.0, 0.7, 0.64), m_grey_flat)
 box("grid_bb", (0, 7.6, 2.6), (10, 0.12, 4.4), m_blue)
 for i in range(9):
     x = -4.4 + i * 1.1
@@ -610,6 +694,39 @@ for i in range(9):
 for j in range(7):
     z = 0.55 + j * 0.65
     box("grid_h_%d" % j, (0, 7.52, z), (9.0, 0.04, 0.035), m_cyan)
+
+# t70 content: procedural tread/riser wear.  Tread joints, chip shadows and
+# riser streaks on the stair set, deterministic LCG scatter, generated
+# geometry only.
+if T70_WEAR > 0.0:
+    _r = _rng(70)
+
+    def chip(name, size, centre, material):
+        box(name, centre, tuple(v * T70_WEAR for v in size), material)
+
+    def wear_tread(tag, y0, z_top, depth, x0, width):
+        ny = max(1, int(round(depth / 0.075)))
+        for k in range(ny):
+            gy = y0 - depth / 2.0 + (k + 0.5) * depth / ny
+            chip("%s_joint_%d" % (tag, k), (width, 0.009, 0.006),
+                 (x0, gy, z_top + 0.003), m_dark)
+        for k in range(7):
+            cx = x0 - width / 2.0 + 0.22 + (width - 0.44) * _r()
+            cy = y0 - depth / 2.0 + depth * (0.12 + 0.76 * _r())
+            chip("%s_chip_%d" % (tag, k),
+                 (0.04 + 0.11 * _r(), 0.012 + 0.02 * _r(), 0.004),
+                 (cx, cy, z_top + 0.004),
+                 m_grey if _r() < 0.6 else m_dark)
+        for k in range(3):
+            sx = x0 - width / 2.0 + 0.3 + (width - 0.6) * _r()
+            chip("%s_risk_%d" % (tag, k),
+                 (0.007 + 0.006 * _r(), 0.006, max(0.05, z_top * 0.8)),
+                 (sx, y0 - depth / 2.0 - 0.004, z_top * 0.5), m_grey)
+
+    for i in range(4):
+        wear_tread("step_wear_%d" % i, 2.8 + i * 0.55, 0.36 + 0.68 * i,
+                   0.55, -1.3, 4.2)
+    wear_tread("landing_wear", 4.45, 2.4, 0.55, -1.3, 4.2)
 
 
 def clear_actor(root):
@@ -701,6 +818,88 @@ def lerp(a, b, u):
     return float(a) + (float(b) - float(a)) * u
 
 
+# t70 content: the reference shot's energy centroid drifts through the shot,
+# so each shot's camera carries a keyed start/mid/end offset on top of the
+# authored look interpolant.  Offsets are zero at the shot's mid point, which
+# keeps the merged grid-camera solve exact there.  Defaults are t70's tuned
+# values; env-switchable like the still renderer.
+def smoothstep(u):
+    u = max(0.0, min(1.0, float(u)))
+    return u * u * (3.0 - 2.0 * u)
+
+
+def keyed(u, start, mid, end, anchors=(0.0, 0.5, 1.0)):
+    """Piecewise smoothstep through (start, mid, end) at the given anchors.
+
+    Anchors default to the shot boundaries/mid; a shot may declare its sample
+    anchors ("u": [u_start, u_mid, u_end]) so a key is exact at the gate's
+    sample time instead of being heavily diluted near the shot edge.
+    """
+    u0, um, u1 = (float(v) for v in triple(anchors, (0.0, 0.5, 1.0)))
+    if u <= um:
+        w = smoothstep((u - u0) / max(1e-6, um - u0))
+        return float(start) + w * (float(mid) - float(start))
+    w = smoothstep((u - um) / max(1e-6, u1 - um))
+    return float(mid) + w * (float(end) - float(mid))
+
+
+K_YAW_START = float(os.environ.get("T70_YAW_START", "7.0"))
+K_YAW_END = float(os.environ.get("T70_YAW_END", "12.0"))
+K_PITCH_START = float(os.environ.get("T70_PITCH_START", "0"))
+K_PITCH_END = float(os.environ.get("T70_PITCH_END", "-6.0"))
+K_RAD_START = float(os.environ.get("T70_RAD_START", "0"))
+K_RAD_END = float(os.environ.get("T70_RAD_END", "0"))
+K_LIFT_START = float(os.environ.get("T70_LIFT_START", "0"))
+K_LIFT_END = float(os.environ.get("T70_LIFT_END", "0"))
+# t70 actor keys, metres in set coordinates (x lateral, y depth, z up); the
+# mid key is zero so the authored placement is exact at the shot's mid point.
+CREEP_START = (0.0, 0.52, 0.05)
+CREEP_END = (0.0, -0.78, -0.30)
+# t82: per-shot tracks.  A scene's camera may carry
+#   "keys": {"yaw": [s, m, e], "pitch": [...], "rad": [...], "lift": [...]}
+# and an actor state may carry
+#   "keys": {"move": [[sx, sy, sz], [mx, my, mz], [ex, ey, ez]]}
+# (metres, set coordinates).  When present they replace the global t70
+# profile above for that shot only, so one tuning profile is no longer forced
+# on all 14 shots.  Missing keys fall back to the global values, which keeps
+# an unkeyed job rendering exactly as before.
+KEY_NAMES = ("yaw", "pitch", "rad", "lift")
+GLOBAL_KEYS = {
+    "yaw": (K_YAW_START, 0.0, K_YAW_END),
+    "pitch": (K_PITCH_START, 0.0, K_PITCH_END),
+    "rad": (K_RAD_START, 0.0, K_RAD_END),
+    "lift": (K_LIFT_START, 0.0, K_LIFT_END),
+}
+
+
+def triple(value, default):
+    try:
+        if isinstance(value, (list, tuple)) and len(value) == 3:
+            return tuple(float(v) for v in value)
+    except (TypeError, ValueError):
+        pass
+    return tuple(float(v) for v in default)
+
+
+def scene_keys(sc, name):
+    keys = (sc.get("camera") or {}).get("keys") or {}
+    return (triple(keys.get(name), GLOBAL_KEYS[name]),
+            triple(keys.get("u"), (0.0, 0.5, 1.0)))
+
+
+def actor_keys(state):
+    keys = (state or {}).get("keys") or {}
+    anchors = keys.get("u") or (0.0, 0.5, 1.0)
+    move = keys.get("move")
+    if isinstance(move, (list, tuple)) and len(move) == 3:
+        try:
+            return (tuple(tuple(float(v) for v in p) for p in move),
+                    tuple(float(v) for v in anchors))
+        except (TypeError, ValueError):
+            pass
+    return ((CREEP_START, (0.0, 0.0, 0.0), CREEP_END), (0.0, 0.5, 1.0))
+
+
 def apply(sc):
     t0 = float(sc.get("t0") or 0)
     t1 = float(sc.get("t1") or t0 + 0.01)
@@ -715,17 +914,32 @@ def apply(sc):
     rad = lerp(cam.get("rad", 4.0), cam.get("rad1", cam.get("rad", 4.0)), u)
     dy = lerp(cam.get("dy", 2.2), cam.get("dy1", cam.get("dy", 2.2)), u)
     fov = lerp(cam.get("fov", 39.0), cam.get("fov1", cam.get("fov", 39.0)), u)
+    yaw_key, anchors = scene_keys(sc, "yaw")
+    yaw_off = keyed(u, *yaw_key, anchors)
+    pitch_off = keyed(u, *scene_keys(sc, "pitch")[0], anchors)
+    rad_off = keyed(u, *scene_keys(sc, "rad")[0], anchors)
+    lift_off = keyed(u, *scene_keys(sc, "lift")[0], anchors)
+    az = az + math.radians(yaw_off)
+    rad = rad * (1.0 + rad_off)
+    dy = dy + lift_off
     target = cam.get("at") or [0, 0.8, 1.2]
     if not isinstance(target, (list, tuple)) or len(target) < 3:
         target = [0, 0.8, 1.2]
     cam_obj.location = (rad * math.sin(az), -rad * math.cos(az), dy)
     look_at(cam_obj, (target[0], target[1], target[2]))
+    if abs(pitch_off) > 1e-9:
+        cam_obj.rotation_euler.rotate_axis("X", math.radians(pitch_off))
     cam_obj.data.angle = math.radians(max(8.0, fov))
     states = sc.get("actor_states") or {}
     for aid, a, root in actors:
-        x, y, z, yaw, scale, visible = actor_pose(a, states.get(aid) or {}, now)
+        state = states.get(aid) or {}
+        x, y, z, yaw, scale, visible = actor_pose(a, state, now)
+        move, m_anchors = actor_keys(state)
+        cx = keyed(u, move[0][0], move[1][0], move[2][0], m_anchors) * T70_ACTOR_M
+        cy = keyed(u, move[0][1], move[1][1], move[2][1], m_anchors) * T70_ACTOR_M
+        cz = keyed(u, move[0][2], move[1][2], move[2][2], m_anchors) * T70_ACTOR_M
         root.hide_render = not visible
-        root.location = (x, y, z)
+        root.location = (x + cx * scale, y + cy * scale, z + cz * scale)
         root.scale = (scale, scale, scale)
         root.rotation_euler = (0.0, 0.0, yaw)
 
