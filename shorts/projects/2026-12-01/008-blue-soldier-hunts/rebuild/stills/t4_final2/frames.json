@@ -1,0 +1,30 @@
+{
+  "done": [
+    1,
+    2,
+    3
+  ],
+  "engineHash": "fe9950a9284f62811c830fd01096804189b81c93fc6abe6c3ad308502052cfe1",
+  "frames": {
+    "1": {
+      "exit_code": 0,
+      "frame": 1,
+      "pngSha256": "42ce11a2984da33719de72c697c505ddb408065b5e8ef8f3f2834836f9b0d3e8",
+      "seconds": 17.41
+    },
+    "2": {
+      "exit_code": 0,
+      "frame": 2,
+      "pngSha256": "8f4ae749e625a9a198e027ecd5e5022ba378121d7ac3374334766736e4a03dba",
+      "seconds": 17.538
+    },
+    "3": {
+      "exit_code": 0,
+      "frame": 3,
+      "pngSha256": "627f1028acb4a2d13ae9e8df729e117e598eb20a8b65c70bab8cfcb8bff35a96",
+      "seconds": 17.171
+    }
+  },
+  "lookHash": "da399e8334ed5382074560ca0ed5ba27ee5ee3b0805d57eff808e28b31761ece",
+  "sceneModuleSha": "07c7b492826c6d57a64cac3633840facda5fe29fc7950fa32e41c6cabd021a3a"
+}
