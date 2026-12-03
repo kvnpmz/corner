@@ -1,0 +1,85 @@
+00:00.018  translation      | WARNING Falling back to standard locale ("C")
+17:11:59 | INFO: Data are loaded, start creating Blender stuff
+17:11:59 | INFO: Blender create Mesh node base
+17:12:00 | INFO: glTF import finished in 0.05s
+/root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t8/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/camera/audit_probe.py:239: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  bg = world.node_tree.nodes.get("Background") if world and world.use_nodes else None
+/root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t8/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/camera/audit_probe.py:242: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  "use_nodes": bool(world.use_nodes) if world else None,
+/root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t8/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/camera/audit_probe.py:88: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  "use_nodes": bool(mat.use_nodes),
+built shot 01 frame 6: set_objects=323
+17:12:00 | INFO: Data are loaded, start creating Blender stuff
+17:12:00 | INFO: Blender create Mesh node base
+17:12:00 | INFO: glTF import finished in 0.08s
+built shot 02 frame 130: set_objects=323
+17:12:01 | INFO: Data are loaded, start creating Blender stuff
+17:12:01 | INFO: Blender create Mesh node base
+17:12:01 | INFO: glTF import finished in 0.08s
+built shot 03 frame 174: set_objects=323
+built shot 04 frame 230: set_objects=323
+17:12:03 | INFO: Data are loaded, start creating Blender stuff
+17:12:03 | INFO: Blender create Mesh node base
+17:12:03 | INFO: glTF import finished in 0.07s
+built shot 05 frame 293: set_objects=323
+17:12:04 | INFO: Data are loaded, start creating Blender stuff
+17:12:04 | INFO: Blender create Mesh node base
+17:12:04 | INFO: glTF import finished in 0.08s
+built shot 06 frame 362: set_objects=323
+17:12:05 | INFO: Data are loaded, start creating Blender stuff
+17:12:05 | INFO: Blender create Mesh node base
+17:12:05 | INFO: glTF import finished in 0.08s
+17:12:06 | INFO: Data are loaded, start creating Blender stuff
+17:12:06 | INFO: Blender create Mesh node base
+17:12:06 | INFO: glTF import finished in 0.09s
+built shot 07 frame 521: set_objects=323
+17:12:08 | INFO: Data are loaded, start creating Blender stuff
+17:12:08 | INFO: Blender create Mesh node base
+17:12:08 | INFO: glTF import finished in 0.10s
+17:12:09 | INFO: Data are loaded, start creating Blender stuff
+17:12:09 | INFO: Blender create Mesh node base
+17:12:09 | INFO: glTF import finished in 0.09s
+built shot 08 frame 708: set_objects=323
+17:12:11 | INFO: Data are loaded, start creating Blender stuff
+17:12:11 | INFO: Blender create Mesh node base
+17:12:11 | INFO: glTF import finished in 0.09s
+17:12:12 | INFO: Data are loaded, start creating Blender stuff
+17:12:12 | INFO: Blender create Mesh node base
+17:12:12 | INFO: glTF import finished in 0.09s
+built shot 09 frame 762: set_objects=323
+17:12:14 | INFO: Data are loaded, start creating Blender stuff
+17:12:14 | INFO: Blender create Mesh node base
+17:12:14 | INFO: glTF import finished in 0.11s
+17:12:15 | INFO: Data are loaded, start creating Blender stuff
+17:12:15 | INFO: Blender create Mesh node base
+17:12:15 | INFO: glTF import finished in 0.11s
+built shot 10 frame 803: set_objects=323
+17:12:18 | INFO: Data are loaded, start creating Blender stuff
+17:12:18 | INFO: Blender create Mesh node base
+17:12:18 | INFO: glTF import finished in 0.11s
+17:12:19 | INFO: Data are loaded, start creating Blender stuff
+17:12:19 | INFO: Blender create Mesh node base
+17:12:19 | INFO: glTF import finished in 0.10s
+built shot 11 frame 882: set_objects=323
+17:12:22 | INFO: Data are loaded, start creating Blender stuff
+17:12:22 | INFO: Blender create Mesh node base
+17:12:22 | INFO: glTF import finished in 0.12s
+17:12:24 | INFO: Data are loaded, start creating Blender stuff
+17:12:24 | INFO: Blender create Mesh node base
+17:12:24 | INFO: glTF import finished in 0.12s
+built shot 12 frame 1013: set_objects=323
+17:12:27 | INFO: Data are loaded, start creating Blender stuff
+17:12:27 | INFO: Blender create Mesh node base
+17:12:27 | INFO: glTF import finished in 0.13s
+17:12:28 | INFO: Data are loaded, start creating Blender stuff
+17:12:28 | INFO: Blender create Mesh node base
+17:12:28 | INFO: glTF import finished in 0.11s
+built shot 13 frame 1104: set_objects=323
+17:12:31 | INFO: Data are loaded, start creating Blender stuff
+17:12:31 | INFO: Blender create Mesh node base
+17:12:31 | INFO: glTF import finished in 0.18s
+built shot 14 frame 1161: set_objects=323
+WROTE /root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t8/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/camera/audit_evidence/build_probe.json
+Blender 5.0.0
+
+Blender quit
