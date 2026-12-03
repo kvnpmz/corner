@@ -315,8 +315,14 @@ def determinism(pg, br, proj: Path, job: dict, items: list, files: dict,
 
 def rank_rows(rows: list, threshold: float) -> list:
     for row in rows:
-        raw = row.get("raw_score", row.get("score"))
-        row["pass"] = bool(float(raw) >= float(threshold))
+        deltas = row.get("deltas") or []
+        if "raw_score" in row:
+            raw = float(row["raw_score"])
+        elif deltas:
+            raw = float(row["hits"]) / float(len(deltas))
+        else:
+            raw = float(row["score"])
+        row["pass"] = bool(raw >= float(threshold))
     ordered = sorted(rows, key=lambda r: (-int(r["hits"]), -sum(r["ssim"]),
                                           int(r["index"])))
     for pos, row in enumerate(ordered, 1):

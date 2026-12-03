@@ -128,6 +128,12 @@ class RankTest(unittest.TestCase):
         self.assertTrue(sw.rank_rows(
             rows, 0.8333333333333334)[0]["pass"])
 
+    def test_legacy_rows_use_hits_over_checks(self):
+        rows = [{"index": 0, "hits": 5, "score": 0.833, "ssim": [0, 0, 0],
+                 "deltas": [{"ok": True}] * 6}]
+        self.assertTrue(sw.rank_rows(
+            rows, 0.8333333333333334)[0]["pass"])
+
 
 class WorktreeGuardTest(unittest.TestCase):
     def test_inside_is_allowed(self):
