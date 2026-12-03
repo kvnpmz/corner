@@ -1,0 +1,208 @@
+{
+  "assets_checked": 4,
+  "blender_version": "5.0.0",
+  "manifest": "polyfork/manifest.json",
+  "ok": true,
+  "passed": 4,
+  "results": [
+    {
+      "bbox_m": {
+        "max": [
+          0.439217,
+          0.228,
+          0.3
+        ],
+        "min": [
+          -0.439217,
+          -0.236,
+          0.0
+        ],
+        "size": [
+          0.878434,
+          0.464,
+          0.3
+        ]
+      },
+      "errors": [],
+      "file": "ammo-crate-ee3ec0.glb",
+      "file_images": [],
+      "id": "ammo-crate-ee3ec0",
+      "image_texture_nodes": [],
+      "materials": [
+        "Material_0",
+        "Material_1",
+        "Material_2",
+        "Material_3",
+        "Material_4"
+      ],
+      "mesh_count": 5,
+      "object_count": 8,
+      "ok": true,
+      "sha256": "298d74669f5c026163b71facbb46d00abfe5d6b16eb0a311f53bad8249589b4d",
+      "tri_count": 845,
+      "tri_delta_percent": 0.0
+    },
+    {
+      "bbox_m": {
+        "max": [
+          2.0,
+          2.0,
+          2.17
+        ],
+        "min": [
+          -2.0,
+          -2.0,
+          0.0
+        ],
+        "size": [
+          4.0,
+          4.0,
+          2.17
+        ]
+      },
+      "errors": [],
+      "file": "concrete-pillbox-ea855a.glb",
+      "file_images": [],
+      "id": "concrete-pillbox-ea855a",
+      "image_texture_nodes": [],
+      "materials": [
+        "Material_0"
+      ],
+      "mesh_count": 2,
+      "object_count": 5,
+      "ok": true,
+      "sha256": "e8f23cc214737515c9a06bca894d201f6f4f7c0d61afb19772b477004952db4c",
+      "tri_count": 780,
+      "tri_delta_percent": 0.0
+    },
+    {
+      "bbox_m": {
+        "max": [
+          2.0,
+          4.0,
+          3.45
+        ],
+        "min": [
+          -2.0,
+          -4.0,
+          0.0
+        ],
+        "size": [
+          4.0,
+          8.0,
+          3.45
+        ]
+      },
+      "errors": [],
+      "file": "sanctuary-stair-run-0a2120.glb",
+      "file_images": [],
+      "id": "sanctuary-stair-run-0a2120",
+      "image_texture_nodes": [],
+      "materials": [
+        "Material_0"
+      ],
+      "mesh_count": 1,
+      "object_count": 2,
+      "ok": true,
+      "sha256": "14b2547df58ddfce059c43739460fcd7a43df04750e8a94f678e3ba2f8b9ebcf",
+      "tri_count": 1800,
+      "tri_delta_percent": 0.0
+    },
+    {
+      "bbox_m": {
+        "max": [
+          118.0,
+          162.0,
+          12.521227
+        ],
+        "min": [
+          -2.0,
+          -4.0,
+          -1.810271
+        ],
+        "size": [
+          120.0,
+          166.0,
+          14.331498
+        ]
+      },
+      "errors": [],
+      "file": "world-war-ii-ba2289.glb",
+      "file_images": [],
+      "id": "world-war-ii-ba2289",
+      "image_texture_nodes": [],
+      "materials": [
+        "Material_0",
+        "Material_0.001",
+        "Material_0.002",
+        "Material_0.003",
+        "Material_0.004",
+        "Material_0.005",
+        "Material_0.006",
+        "Material_0.007",
+        "Material_0.008",
+        "Material_0.009",
+        "Material_0.010",
+        "Material_0.011",
+        "Material_0.012",
+        "Material_0.013",
+        "Material_0.014",
+        "Material_0.015",
+        "Material_0.016",
+        "Material_0.017",
+        "Material_0.018",
+        "Material_0.019",
+        "Material_0.020",
+        "Material_0.021",
+        "Material_0.022",
+        "Material_0.023",
+        "Material_0.024",
+        "Material_0.025",
+        "Material_0.026",
+        "Material_0.027",
+        "Material_0.028",
+        "Material_0.029",
+        "Material_0.030",
+        "Material_0.031",
+        "Material_0.032",
+        "Material_0.033",
+        "Material_0.034",
+        "Material_0.035",
+        "Material_0.036",
+        "Material_0.037",
+        "Material_0.038",
+        "Material_0.039",
+        "Material_0.040",
+        "Material_0.041",
+        "Material_0.042",
+        "Material_0.043",
+        "Material_0.044",
+        "Material_0.045",
+        "Material_0.046",
+        "Material_0.047",
+        "Material_0.048",
+        "Material_0.049",
+        "Material_0.050",
+        "Material_0.051",
+        "Material_0.052",
+        "Material_0.053",
+        "Material_0.054",
+        "Material_0.055",
+        "Material_0.056",
+        "Material_0.057",
+        "Material_0.058",
+        "Material_0.059",
+        "Material_1",
+        "Material_1.001"
+      ],
+      "mesh_count": 214,
+      "object_count": 632,
+      "ok": true,
+      "sha256": "c8be3aead6c86de0cfe62dd50317fa4c0af29518167503ae235e2b1b1ef7ea27",
+      "tri_count": 93276,
+      "tri_delta_percent": 0.0
+    }
+  ],
+  "scene_digest": "9d06feea1520542de5e3eba8a5e8e72c51bda475fcc491a04b48f3e40882e7dd",
+  "tool": "import_check.py"
+}

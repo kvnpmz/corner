@@ -1,0 +1,422 @@
+{
+  "aircrew-pilot-e6b732": {
+    "bytes": 729084,
+    "placements_composed": 2,
+    "sha256": "3b16b610ac9eed575d17f4bfd2c01505e952902f3622bf8beffe159315950c06",
+    "triangles_api": 3231,
+    "url": "https://polyfork.dev/cdn/aircrew-pilot-e6b732.glb"
+  },
+  "airfield-control-tower-ab8d3e": {
+    "bytes": 106100,
+    "placements_composed": 1,
+    "sha256": "e7aa1a5e6099c09f5fb674f1af03fe4617ef749944e2aa2c785ca15366e21842",
+    "triangles_api": 904,
+    "url": "https://polyfork.dev/cdn/airfield-control-tower-ab8d3e.glb"
+  },
+  "ammunition-crate-a5c550": {
+    "bytes": 79460,
+    "placements_composed": 34,
+    "sha256": "859aab84a90c7cf4d286b0368f581fa51465bbb135ed08a979a927d7b6957738",
+    "triangles_api": 674,
+    "url": "https://polyfork.dev/cdn/ammunition-crate-a5c550.glb"
+  },
+  "anti-aircraft-gun-93cc80": {
+    "bytes": 117368,
+    "placements_composed": 2,
+    "sha256": "7b1baef714f6066414c216740afcf8718b9e62846d2ecfa511c1b612b3301132",
+    "triangles_api": 1014,
+    "url": "https://polyfork.dev/cdn/anti-aircraft-gun-93cc80.glb"
+  },
+  "anti-aircraft-searchlight-ba3f07": {
+    "bytes": 88604,
+    "placements_composed": 2,
+    "sha256": "a3c6cd283ad35a5635c0ac7e8c79bdec76b4fa110653af91fe02dde954f75dfa",
+    "triangles_api": 716,
+    "url": "https://polyfork.dev/cdn/anti-aircraft-searchlight-ba3f07.glb"
+  },
+  "anti-tank-mine-4dde16": {
+    "bytes": 58712,
+    "placements_composed": 11,
+    "sha256": "41b2a46cf8560bb50471a433451a22193a642ca0e59653150abf6610847e3111",
+    "triangles_api": 494,
+    "url": "https://polyfork.dev/cdn/anti-tank-mine-4dde16.glb"
+  },
+  "armoured-half-track-3deded": {
+    "bytes": 305332,
+    "placements_composed": 5,
+    "sha256": "27345053c4a4a5cfab2bdaa5c10783ce932c03ff2fef17d36008b8abc0ca578a",
+    "triangles_api": 2652,
+    "url": "https://polyfork.dev/cdn/armoured-half-track-3deded.glb"
+  },
+  "artillery-shell-0870bc": {
+    "bytes": 59132,
+    "placements_composed": 23,
+    "sha256": "55f96241f9325c53927276f8f000ac65dca039c4528fe324edb7e387ac410f63",
+    "triangles_api": 504,
+    "url": "https://polyfork.dev/cdn/artillery-shell-0870bc.glb"
+  },
+  "bailey-bridge-section-d5c408": {
+    "bytes": 109256,
+    "placements_composed": 3,
+    "sha256": "cea796421f838dc666da4d7d6c248cf38191d2d293ceb535808147ce60383b63",
+    "triangles_api": 944,
+    "url": "https://polyfork.dev/cdn/bailey-bridge-section-d5c408.glb"
+  },
+  "barbed-wire-fence-section-a01906": {
+    "bytes": 89044,
+    "placements_composed": 18,
+    "sha256": "ab442940cb35561c9e8a2e2122dc6bf6c6ba22245aa0ad573ba234396b9f4edb",
+    "triangles_api": 766,
+    "url": "https://polyfork.dev/cdn/barbed-wire-fence-section-a01906.glb"
+  },
+  "barrage-balloon-2edc43": {
+    "bytes": 83564,
+    "placements_composed": 2,
+    "sha256": "c98efe8196cc0032d4785de4b3b4f07f96d063cfd686cf91ca899dbceb986a5b",
+    "triangles_api": 716,
+    "url": "https://polyfork.dev/cdn/barrage-balloon-2edc43.glb"
+  },
+  "battle-damaged-wall-module-021883": {
+    "bytes": 194744,
+    "placements_composed": 12,
+    "sha256": "14b4ecc1f24f82ee46e02a5249fe99ce0c743136f61d9af5b219508917b377ba",
+    "triangles_api": 1694,
+    "url": "https://polyfork.dev/cdn/battle-damaged-wall-module-021883.glb"
+  },
+  "blackout-lamp-post-3af3ca": {
+    "bytes": 44976,
+    "placements_composed": 8,
+    "sha256": "e6975cf862f00619642a60f5e40a20a00339e3703c8f5b96cad5ebcd7dda7a46",
+    "triangles_api": 360,
+    "url": "https://polyfork.dev/cdn/blackout-lamp-post-3af3ca.glb"
+  },
+  "bocage-hedgerow-section-4c3126": {
+    "bytes": 62656,
+    "placements_composed": 39,
+    "sha256": "aabe5d8ba150ed34a122bdd7c12cb87867a5f58c7632d7ada894f0574bdd54ee",
+    "triangles_api": 490,
+    "url": "https://polyfork.dev/cdn/bocage-hedgerow-section-4c3126.glb"
+  },
+  "bolt-action-rifle-2f1793": {
+    "bytes": 77240,
+    "placements_composed": 1,
+    "sha256": "433a8f338cec06a02271f9d92eaf3e515cca1e355f8dcea34266234d8af25c6b",
+    "triangles_api": 658,
+    "url": "https://polyfork.dev/cdn/bolt-action-rifle-2f1793.glb"
+  },
+  "brick-depot-warehouse-3dd642": {
+    "bytes": 168764,
+    "placements_composed": 1,
+    "sha256": "06e8a0966e94d8d11e72f9105527bb5845961750fa5ebbca133cef9ee6426b0a",
+    "triangles_api": 1456,
+    "url": "https://polyfork.dev/cdn/brick-depot-warehouse-3dd642.glb"
+  },
+  "camouflage-net-canopy-ce6249": {
+    "bytes": 76440,
+    "placements_composed": 4,
+    "sha256": "df4c1d9e49a718f9d01c628f7d108193424a531ca186e733f2fa5f38de6dd5dc",
+    "triangles_api": 592,
+    "url": "https://polyfork.dev/cdn/camouflage-net-canopy-ce6249.glb"
+  },
+  "casualty-stretcher-965771": {
+    "bytes": 79856,
+    "placements_composed": 3,
+    "sha256": "7be5ee5956100f4577abacc0aee26ae9e3c03c3715d15bfb81c478ce81190fa1",
+    "triangles_api": 656,
+    "url": "https://polyfork.dev/cdn/casualty-stretcher-965771.glb"
+  },
+  "checkpoint-barrier-pole-59c197": {
+    "bytes": 51032,
+    "placements_composed": 2,
+    "sha256": "01cee4b699ca6a92a22c4e1859094c38a2002f12510e8c993a3e39ed7d09c6e3",
+    "triangles_api": 430,
+    "url": "https://polyfork.dev/cdn/checkpoint-barrier-pole-59c197.glb"
+  },
+  "cobblestone-street-tile-c1dca2": {
+    "bytes": 104016,
+    "placements_composed": 66,
+    "sha256": "39935e9e1c4baae1aecb81bc05aa3eafa093b6675538d64f251642e39330d324",
+    "triangles_api": 898,
+    "url": "https://polyfork.dev/cdn/cobblestone-street-tile-c1dca2.glb"
+  },
+  "collapse-rubble-mound-4fbfed": {
+    "bytes": 88336,
+    "placements_composed": 7,
+    "sha256": "7c49d74e03a62f0a0825069ee41060ec1d6b50d2ac9c0dbfd7fb248cbd9506c1",
+    "triangles_api": 754,
+    "url": "https://polyfork.dev/cdn/collapse-rubble-mound-4fbfed.glb"
+  },
+  "concrete-pillbox-ea855a": {
+    "bytes": 91512,
+    "placements_composed": 1,
+    "sha256": "5664cea5c9f15cb3c4579d5968634bb6344d0765f57b45b092c79c8de57ef5a2",
+    "triangles_api": 780,
+    "url": "https://polyfork.dev/cdn/concrete-pillbox-ea855a.glb"
+  },
+  "czech-hedgehog-d77ae5": {
+    "bytes": 51896,
+    "placements_composed": 7,
+    "sha256": "a7e8f136018de9c3235fd41c19231ef8f02689a6352c7a51f5f98b6b6d0b1f50",
+    "triangles_api": 440,
+    "url": "https://polyfork.dev/cdn/czech-hedgehog-d77ae5.glb"
+  },
+  "dragon-s-tooth-block-2f980d": {
+    "bytes": 47516,
+    "placements_composed": 13,
+    "sha256": "a96de8ce233128c2c4f628f9e49e9033e08aac088f8d79f6954af1ebb57bc745",
+    "triangles_api": 402,
+    "url": "https://polyfork.dev/cdn/dragon-s-tooth-block-2f980d.glb"
+  },
+  "duckboard-walkway-b523bc": {
+    "bytes": 53148,
+    "placements_composed": 4,
+    "sha256": "8c41d982866328d805c8668c277f1c51447338eb70aaa7a3670f199fc7a22124",
+    "triangles_api": 452,
+    "url": "https://polyfork.dev/cdn/duckboard-walkway-b523bc.glb"
+  },
+  "field-grave-marker-15380b": {
+    "bytes": 66420,
+    "placements_composed": 7,
+    "sha256": "385eea2faa25d27c9a54f5bdb9dbd99325a4ac93be321cb7c3d9a4c8949a6b62",
+    "triangles_api": 510,
+    "url": "https://polyfork.dev/cdn/field-grave-marker-15380b.glb"
+  },
+  "field-hospital-marquee-8cf79b": {
+    "bytes": 186608,
+    "placements_composed": 1,
+    "sha256": "098e524cfd56c43b3823c80c1409b154680476512c6b1eba7a204d322fc023e1",
+    "triangles_api": 1408,
+    "url": "https://polyfork.dev/cdn/field-hospital-marquee-8cf79b.glb"
+  },
+  "field-medic-fd8919": {
+    "bytes": 796352,
+    "placements_composed": 4,
+    "sha256": "fe5b64ddd3a65dd44b479b7f2d0b973b224dcd8c1dbd18af80b24236cdfcbcd1",
+    "triangles_api": 3495,
+    "url": "https://polyfork.dev/cdn/field-medic-fd8919.glb"
+  },
+  "field-radio-set-b6f3fd": {
+    "bytes": 69840,
+    "placements_composed": 4,
+    "sha256": "ac96d74eb776d76aa6c71328cded44f92ed45d4ea13ddd67e4036afa7cbc8844",
+    "triangles_api": 594,
+    "url": "https://polyfork.dev/cdn/field-radio-set-b6f3fd.glb"
+  },
+  "fuel-jerrycan-6f1d85": {
+    "bytes": 53612,
+    "placements_composed": 15,
+    "sha256": "2655a5e80f21045941ee31b90eb201e44eaf11926069d536e52a375bc6d33331",
+    "triangles_api": 444,
+    "url": "https://polyfork.dev/cdn/fuel-jerrycan-6f1d85.glb"
+  },
+  "infantry-landing-craft-3a45c5": {
+    "bytes": 208864,
+    "placements_composed": 1,
+    "sha256": "b9d0a350bd533c52a8452ebf428663b25a6d751bde64f96fa52a822f4c63bbc3",
+    "triangles_api": 1814,
+    "url": "https://polyfork.dev/cdn/infantry-landing-craft-3a45c5.glb"
+  },
+  "infantry-mortar-5b6799": {
+    "bytes": 53444,
+    "placements_composed": 2,
+    "sha256": "ac35b54bc5f7653e37b6bea22d723785e2135f881c3f43627dff0c10d226e7a5",
+    "triangles_api": 442,
+    "url": "https://polyfork.dev/cdn/infantry-mortar-5b6799.glb"
+  },
+  "infantry-rifleman-c1c0a5": {
+    "bytes": 805196,
+    "placements_composed": 85,
+    "sha256": "f3eb218f992f2e37c976b84e6220bdd21a66ede2208e57583f592e0a4781b624",
+    "triangles_api": 3651,
+    "url": "https://polyfork.dev/cdn/infantry-rifleman-c1c0a5.glb"
+  },
+  "masonry-rubble-chunk-c4da0b": {
+    "bytes": 46588,
+    "placements_composed": 16,
+    "sha256": "6166e13fcc83910b3dde644d6d745f28712438add4449440be1d75a5dda3b806",
+    "triangles_api": 394,
+    "url": "https://polyfork.dev/cdn/masonry-rubble-chunk-c4da0b.glb"
+  },
+  "medium-tank-65da6b": {
+    "bytes": 301064,
+    "placements_composed": 6,
+    "sha256": "b052586d39bd86d79a4cb5295cd240b12f4a4ce2bb6442b5193bebb2efee4d1d",
+    "triangles_api": 2534,
+    "url": "https://polyfork.dev/cdn/medium-tank-65da6b.glb"
+  },
+  "military-cargo-truck-652f66": {
+    "bytes": 264560,
+    "placements_composed": 7,
+    "sha256": "7bbc2b4d850d26582e95734741e4dd1ccb7d426fac73da6668d04fb92491df0e",
+    "triangles_api": 2284,
+    "url": "https://polyfork.dev/cdn/military-cargo-truck-652f66.glb"
+  },
+  "minefield-warning-sign-296d9e": {
+    "bytes": 29256,
+    "placements_composed": 5,
+    "sha256": "d73138765f35b55c9eec99829bf3e1dd6880b140af21d155110834c5b5b900a7",
+    "triangles_api": 238,
+    "url": "https://polyfork.dev/cdn/minefield-warning-sign-296d9e.glb"
+  },
+  "motorcycle-and-sidecar-7d39b8": {
+    "bytes": 271444,
+    "placements_composed": 2,
+    "sha256": "5e47a65ff3d53400b45e71e88a59df93403257075f513c65fb49dc2100eefcee",
+    "triangles_api": 2396,
+    "url": "https://polyfork.dev/cdn/motorcycle-and-sidecar-7d39b8.glb"
+  },
+  "nissen-hut-dafb56": {
+    "bytes": 131272,
+    "placements_composed": 2,
+    "sha256": "4fa417717cfaef070f39eb7d3ce179c2bda29dfa675c00f756e856e045ddfcfc",
+    "triangles_api": 1128,
+    "url": "https://polyfork.dev/cdn/nissen-hut-dafb56.glb"
+  },
+  "pierced-steel-plank-tile-5653ca": {
+    "bytes": 98780,
+    "placements_composed": 12,
+    "sha256": "6f5f1c3bd29b27a6b3483fe15d6d8d00c61ed76ced4f8178f177905972c31a3d",
+    "triangles_api": 852,
+    "url": "https://polyfork.dev/cdn/pierced-steel-plank-tile-5653ca.glb"
+  },
+  "public-notice-board-d21c89": {
+    "bytes": 54780,
+    "placements_composed": 1,
+    "sha256": "c4bd6c8f6863974ef914010e13a68e30255115699f35559bbb4dc24d5ada739a",
+    "triangles_api": 382,
+    "url": "https://polyfork.dev/cdn/public-notice-board-d21c89.glb"
+  },
+  "radar-aerial-mast-f88914": {
+    "bytes": 79724,
+    "placements_composed": 1,
+    "sha256": "ced23812cae382a86dfe71b74602462fd311041e890ae66d41b10e4c87f68ab2",
+    "triangles_api": 676,
+    "url": "https://polyfork.dev/cdn/radar-aerial-mast-f88914.glb"
+  },
+  "revetted-trench-section-2603a5": {
+    "bytes": 87168,
+    "placements_composed": 7,
+    "sha256": "8f51088f241cf1e4b48af1ae102e86b63a4c53db5c2a6288bb9f7a132e666cef",
+    "triangles_api": 750,
+    "url": "https://polyfork.dev/cdn/revetted-trench-section-2603a5.glb"
+  },
+  "ruined-gable-end-834895": {
+    "bytes": 118492,
+    "placements_composed": 2,
+    "sha256": "bdb1c830b96a13b9a8ef44111057d31b47cc855c2c34086b7230ea032c5b9b41",
+    "triangles_api": 1020,
+    "url": "https://polyfork.dev/cdn/ruined-gable-end-834895.glb"
+  },
+  "sandbag-wall-section-7075ee": {
+    "bytes": 60972,
+    "placements_composed": 41,
+    "sha256": "46d85f3634fb37df6c67b0c906a723cf48af32ffb68e642e13eb8bb99a919df7",
+    "triangles_api": 520,
+    "url": "https://polyfork.dev/cdn/sandbag-wall-section-7075ee.glb"
+  },
+  "scout-jeep-c02efe": {
+    "bytes": 206144,
+    "placements_composed": 4,
+    "sha256": "7fe0792661f051f24dcfe444d2433bef431b98141a4999f6a599278fd40b5c0c",
+    "triangles_api": 1772,
+    "url": "https://polyfork.dev/cdn/scout-jeep-c02efe.glb"
+  },
+  "sentry-box-fc915e": {
+    "bytes": 169472,
+    "placements_composed": 2,
+    "sha256": "ebc672a8a96290576554ab5eac15f3f2dca4e718a1af2ee68b2d1bd90c5eae72",
+    "triangles_api": 1472,
+    "url": "https://polyfork.dev/cdn/sentry-box-fc915e.glb"
+  },
+  "shelled-townhouse-2483d1": {
+    "bytes": 160968,
+    "placements_composed": 13,
+    "sha256": "79dfb09341282be7ec9f8ccac245524f68b2f1f797eb770e8c9cb6105cd6d57f",
+    "triangles_api": 1398,
+    "url": "https://polyfork.dev/cdn/shelled-townhouse-2483d1.glb"
+  },
+  "signal-cable-drum-88e3f8": {
+    "bytes": 71568,
+    "placements_composed": 2,
+    "sha256": "3abeddbc6e63d75fc33d612bb269397819fd637e91cf337882af301d4ab70706",
+    "triangles_api": 606,
+    "url": "https://polyfork.dev/cdn/signal-cable-drum-88e3f8.glb"
+  },
+  "single-engine-fighter-a6addf": {
+    "bytes": 238208,
+    "placements_composed": 2,
+    "sha256": "4916491f542975e3c5b99068c95a2994179950b9a2b7e07738502e7cde5dfb2a",
+    "triangles_api": 2038,
+    "url": "https://polyfork.dev/cdn/single-engine-fighter-a6addf.glb"
+  },
+  "splintered-roadside-poplar-5859d8": {
+    "bytes": 49076,
+    "placements_composed": 15,
+    "sha256": "a6d55d4ef9a5a09c3f374e061b7886711127091d5e20d4232442198efda66a88",
+    "triangles_api": 360,
+    "url": "https://polyfork.dev/cdn/splintered-roadside-poplar-5859d8.glb"
+  },
+  "squad-officer-e5c52b": {
+    "bytes": 760904,
+    "placements_composed": 5,
+    "sha256": "f67c581bd834056f575d8324d661bf2842a05c859e04bb87faffda424faa3397",
+    "triangles_api": 3279,
+    "url": "https://polyfork.dev/cdn/squad-officer-e5c52b.glb"
+  },
+  "steel-helmet-f5aa7d": {
+    "bytes": 86092,
+    "placements_composed": 2,
+    "sha256": "bf47280cb37d0a3287e9a8424978a785b0a48c9752b9732b195fab1cc81aac4f",
+    "triangles_api": 684,
+    "url": "https://polyfork.dev/cdn/steel-helmet-f5aa7d.glb"
+  },
+  "stone-farmhouse-billet-2dbbf2": {
+    "bytes": 212548,
+    "placements_composed": 1,
+    "sha256": "0f4fb3c11359162b93e2cbac6e1ba9dc66331fb800fc952cd154e012a992390d",
+    "triangles_api": 1844,
+    "url": "https://polyfork.dev/cdn/stone-farmhouse-billet-2dbbf2.glb"
+  },
+  "tank-track-rut-decal-8c32a2": {
+    "bytes": 64860,
+    "placements_composed": 5,
+    "sha256": "3d218b2f40cf21fe2e922bdffe3b9d9e880683bde8f612ba4a34074f16d0e3c0",
+    "triangles_api": 554,
+    "url": "https://polyfork.dev/cdn/tank-track-rut-decal-8c32a2.glb"
+  },
+  "timber-dugout-shelter-bbb56d": {
+    "bytes": 165688,
+    "placements_composed": 2,
+    "sha256": "54b1c8bbf791c8f13ac330d84dc14b9baa9d8a6198a40b5a44c8513a5294a161",
+    "triangles_api": 1418,
+    "url": "https://polyfork.dev/cdn/timber-dugout-shelter-bbb56d.glb"
+  },
+  "towed-field-howitzer-bb9a08": {
+    "bytes": 200336,
+    "placements_composed": 3,
+    "sha256": "657c3e22cb72150ee809089459d50dc38d8579d371c8a7ccacda0f5609ec6f70",
+    "triangles_api": 1744,
+    "url": "https://polyfork.dev/cdn/towed-field-howitzer-bb9a08.glb"
+  },
+  "tripod-machine-gun-80f906": {
+    "bytes": 66104,
+    "placements_composed": 2,
+    "sha256": "5922f5d543bcae505a8638057d1c55fe4c519b51c4da0aeaa7ddb3669dcd619b",
+    "triangles_api": 558,
+    "url": "https://polyfork.dev/cdn/tripod-machine-gun-80f906.glb"
+  },
+  "two-wheel-supply-trailer-90d380": {
+    "bytes": 180792,
+    "placements_composed": 2,
+    "sha256": "0affcda7e8192b8a92fe04de6d05aa96f908b8cc3b11497404e65e82260a249e",
+    "triangles_api": 1564,
+    "url": "https://polyfork.dev/cdn/two-wheel-supply-trailer-90d380.glb"
+  },
+  "world-war-ii-terrain-df5f03": {
+    "bytes": 3093832,
+    "placements_composed": 0,
+    "sha256": "0a9679a124816fd31d0ba068d0ca5c2e66f3aa3a4ac42d76d7586264049c3c43",
+    "triangles_api": 25776,
+    "url": "https://polyfork.dev/cdn/world-war-ii-terrain-df5f03.glb"
+  }
+}
