@@ -1,0 +1,104 @@
+{
+ "all_ok": true,
+ "band_tests": [
+  {
+   "agreement": 0.0,
+   "band": [
+    0.75,
+    1.35
+   ],
+   "case": "shot_ratio_0.74",
+   "expected": false,
+   "ok": true,
+   "passes": false,
+   "ratio": 0.74
+  },
+  {
+   "agreement": 1.0,
+   "band": [
+    0.75,
+    1.35
+   ],
+   "case": "shot_ratio_0.76",
+   "expected": true,
+   "ok": true,
+   "passes": true,
+   "ratio": 0.76
+  },
+  {
+   "agreement": 1.0,
+   "band": [
+    0.75,
+    1.35
+   ],
+   "case": "shot_ratio_1.34",
+   "expected": true,
+   "ok": true,
+   "passes": true,
+   "ratio": 1.34
+  },
+  {
+   "agreement": 0.0,
+   "band": [
+    0.75,
+    1.35
+   ],
+   "case": "shot_ratio_1.40",
+   "expected": false,
+   "ok": true,
+   "passes": false,
+   "ratio": 1.4
+  },
+  {
+   "agreement": 0.0,
+   "band": [
+    0.9,
+    1.2
+   ],
+   "case": "overall_ratio_0.89",
+   "expected": false,
+   "ok": true,
+   "passes": false,
+   "ratio": 0.89
+  },
+  {
+   "agreement": 0.0,
+   "band": [
+    0.9,
+    1.2
+   ],
+   "case": "overall_ratio_1.21",
+   "expected": false,
+   "ok": true,
+   "passes": false,
+   "ratio": 1.21
+  }
+ ],
+ "coverage": {
+  "contract_target_keys": 64,
+  "emitted_keys": 64,
+  "missing_metrics": [],
+  "ok": true
+ },
+ "frozen_path_check_stubbed": true,
+ "helper_hold_and_agreement": {
+  "agreed": true,
+  "evaluate_exit_code": 2,
+  "evaluate_failure": [
+   "shot_04_ssim_min: measured 0.43 < target 0.48"
+  ],
+  "evaluate_status": "HOLD",
+  "key": "shot_04_ssim_min",
+  "measure_internal_failures": [
+   "shot_04_ssim_min: measured 0.43 < target 0.48"
+  ],
+  "measure_internal_pass": false,
+  "missing_metrics": []
+ },
+ "helper_pass": {
+  "exit_code": 0,
+  "failures": [],
+  "missing_metrics": [],
+  "status": "PASS"
+ }
+}

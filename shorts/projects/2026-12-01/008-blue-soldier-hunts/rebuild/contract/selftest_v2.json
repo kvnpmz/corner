@@ -1,0 +1,1 @@
+{"actor_box_iou":1.0,"chroma_hist_distance":0.0,"edge_density_ratio":1.0,"images":"two identical deterministic synthetic RGB arrays (80x64)","mean_gradient_ratio":1.0,"sane":true,"schema":"bunker_rebuild_visual_metrics_selftest_v1","ssim":1.0,"thumbnail_edge_retention":1.0}
