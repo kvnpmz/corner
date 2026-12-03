@@ -1,0 +1,11 @@
+{
+ "glb": "/root/.agentcraft/goose/worktrees/workspace/kit-t100/shorts/kit3d/out/soldier.glb",
+ "glb_sha": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a",
+ "glb_bytes": 1529552,
+ "params": "080cc1b8456f7ea23801310b08e3159548bf63a50bea2a4ac19fc22c58b59737",
+ "renderer": "55323d0b42046b3d7fed2915ff82276d7f7835ae15f1069b48765febac90bb94",
+ "scene": "/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/scene/blender.json",
+ "scene_sha": "0b22a8eed28da22445fee400c4234a64d3edf3e7593d0358b8d6a89548010e36",
+ "lookHash": "t94-7f47066812ad7b7bf28f8cd4",
+ "samples": 42
+}
