@@ -1,0 +1,5 @@
+[
+ {},
+ {"$name": "closer", "camera": {"rad": 3.2, "rad1": 3.0}},
+ {"$name": "wider-yaw", "camera": {"az": 1.45, "az1": 1.15}}
+]
