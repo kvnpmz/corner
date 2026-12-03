@@ -1,0 +1,44 @@
+{
+  "schema": "rebuild2_visual_budget_v1",
+  "name": "g2_bounded_lookdev_and_critic_budget",
+  "port": 7882,
+  "scope": "rebuild2 visual lookdev only: bounded generated stills, contact sheets, real vision review and honest verdict; no full-film render, no publish, no deploy",
+  "contract_path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json",
+  "frozen_before_first_still": true,
+  "no_refreeze_after_first_still": true,
+  "renderer": {
+    "primary": "Blender 5.0 headless (/usr/sbin/blender)",
+    "generated_frames_only": true,
+    "copied_or_extracted_reference_frames_as_render_inputs": false,
+    "still_resolution": [720, 1280],
+    "still_sampling": "mid frame of each of the 14 frozen shots",
+    "full_film_frames_allowed": 0
+  },
+  "limits": {
+    "max_look_still_render_passes": 3,
+    "max_stills_per_pass": 14,
+    "max_total_generated_stills": 42,
+    "max_vision_review_rounds": 2,
+    "max_critic_rounds": 2,
+    "max_contact_sheets": 3,
+    "max_seconds_per_command": 330,
+    "max_seconds_per_render_chunk": 330,
+    "max_build_or_projection_audit_seconds_per_command": 330
+  },
+  "stop_rules": [
+    "No render, still or bpy.ops.render call until visual_contract.py check --contract rebuild2/visual_contract.json exits 0 on the frozen contract and this budget.",
+    "Every command must finish within 330 s and exit 0 before the next dependent command; use bounded resumable chunks only.",
+    "Score with the unmodified rebuild/metrics/measure.py and evaluate with the unmodified visual_contract.py evaluate; never edit targets, thresholds, gates, profiles, measure.py or renderer hashes to force a pass.",
+    "If the bounded still review misses the frozen numeric targets, report did-not-meet with exact scores, paths, SHAs and exit codes and stop; do not render 1212 frames and do not publish.",
+    "No threshold/budget/contract edits after the first still; no g1 v3 contract, publish output or reference-frame reuse is allowed.",
+    "Build and projection audits are read-only/bpy-build only: no bpy.ops.render and no stills."
+  ],
+  "required_evidence": [
+    "t8-informed root-cause report separating camera axis inversion, set/geometry and lighting/material causes",
+    "PolyFork asset manifest with IDs, GLB SHA-256, knobs, placements and provenance",
+    "frozen contract SHA-256 sidecar and check exit 0 before the first still",
+    "per-shot camera pose/target/lens/roll and dot(camera_forward, solved_forward) >= 0.999",
+    "per-shot landmark fit RMS px or explicit honest miss, and actor screen bbox/height evidence",
+    "generated look stills, contact sheets, real vision review and exact evaluation scores/exit codes"
+  ]
+}

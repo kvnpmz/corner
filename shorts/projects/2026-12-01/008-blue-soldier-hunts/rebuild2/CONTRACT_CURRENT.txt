@@ -1,0 +1,20 @@
+status=FROZEN_G2_PRE_STILL
+port=7882
+contract=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json
+sidecar=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json.sha256
+contract_sha256=7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd
+budget=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_budget.json
+budget_sidecar=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_budget.json.sha256
+budget_sha256=16482e1e741a36e669d368ef5765ab71880f43ec2d497ba8261f589fb73b96af
+targets=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/targets_g2.json
+targets_sha256=b63cc53c76b5d8e1288b0a6b9d0c7b9859c655edc9c202fcee749ec51fc1eea1
+preflight=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/preflight_g2.json
+preflight_sha256=5e06dfa26bffc5a35a900f5cc5b0dc8b228c7b12acd3d5a3448b4b35bef30392
+freeze_record=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/freeze_record.json
+check_command=python3 shorts/scripts/visual_contract.py check --contract shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json
+check_exit_code=0
+check_status=OK changed_paths=[] missing_paths=[] checked_paths=11
+budget_limits=3 still passes; 14 stills per pass; 42 total generated stills; 2 critic/vision rounds; 3 contact sheets; 330 s max per command; 0 full-film frames; no publish
+numeric_targets=64 explicit values copied unchanged from g1 v3 (overall_ssim 0.55, overall_edge 0.8, per_shot_min_ssim 0.45, per_shot_min_edge 0.6, two_time 0.85, plus the full v3 per-shot ladder)
+rule=No render, still or critic round before this frozen contract checks exit 0; no re-freeze or threshold/budget edit after the first still.
+note=Contract sidecar is the canonical compact JSON digest with no trailing newline, as produced and verified by visual_contract.py check. The budget sidecar is a raw-file SHA-256.
