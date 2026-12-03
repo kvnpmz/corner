@@ -7,7 +7,7 @@
   "glb_path": "shorts/kit3d/out/soldier.glb",
   "glb_sha": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a",
   "renderer_path": "shorts/scripts/blender_render.py",
-  "renderer_sha": "41eec12413ef536c9d81e58d0374e1120524f5b25fb797b00ab99e79f71c2bd0",
+  "renderer_sha": "55323d0b42046b3d7fed2915ff82276d7f7835ae15f1069b48765febac90bb94",
   "thresholds": {
     "ssim": 0.812,
     "edge": 0.429,
@@ -16,5 +16,5 @@
   "tolerance": [0.01, 0.02, 0.02],
   "targets": "shorts/kit3d/out/t82/ref_targets.json",
   "project": "tmp/t82/proj",
-  "params": "tmp/t84/params_final.json"
+  "params": "tmp/t87/params_t87.json"
 }
