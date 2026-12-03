@@ -1,0 +1,382 @@
+{
+ "pairs": [
+  {
+   "shot": "c01",
+   "tag": "start",
+   "t": 0.215,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c01_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c01_start.png"
+  },
+  {
+   "shot": "c01",
+   "tag": "mid",
+   "t": 2.15,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c01_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c01_mid.png"
+  },
+  {
+   "shot": "c01",
+   "tag": "end",
+   "t": 4.085,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c01_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c01_end.png"
+  },
+  {
+   "shot": "c02",
+   "tag": "start",
+   "t": 4.32,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c02_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c02_start.png"
+  },
+  {
+   "shot": "c02",
+   "tag": "mid",
+   "t": 4.35,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c02_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c02_mid.png"
+  },
+  {
+   "shot": "c02",
+   "tag": "end",
+   "t": 4.38,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c02_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c02_end.png"
+  },
+  {
+   "shot": "c03",
+   "tag": "start",
+   "t": 4.55,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c03_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c03_start.png"
+  },
+  {
+   "shot": "c03",
+   "tag": "mid",
+   "t": 5.8,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c03_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c03_mid.png"
+  },
+  {
+   "shot": "c03",
+   "tag": "end",
+   "t": 7.05,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c03_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c03_end.png"
+  },
+  {
+   "shot": "c04",
+   "tag": "start",
+   "t": 7.35,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c04_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c04_start.png"
+  },
+  {
+   "shot": "c04",
+   "tag": "mid",
+   "t": 7.65,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c04_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c04_mid.png"
+  },
+  {
+   "shot": "c04",
+   "tag": "end",
+   "t": 7.95,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c04_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c04_end.png"
+  },
+  {
+   "shot": "c05",
+   "tag": "start",
+   "t": 8.265,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c05_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c05_start.png"
+  },
+  {
+   "shot": "c05",
+   "tag": "mid",
+   "t": 9.75,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c05_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c05_mid.png"
+  },
+  {
+   "shot": "c05",
+   "tag": "end",
+   "t": 11.235,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c05_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c05_end.png"
+  },
+  {
+   "shot": "c06",
+   "tag": "start",
+   "t": 11.55,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c06_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c06_start.png"
+  },
+  {
+   "shot": "c06",
+   "tag": "mid",
+   "t": 12.05,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c06_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c06_mid.png"
+  },
+  {
+   "shot": "c06",
+   "tag": "end",
+   "t": 12.55,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c06_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c06_end.png"
+  },
+  {
+   "shot": "c07",
+   "tag": "start",
+   "t": 13.083,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c07_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c07_start.png"
+  },
+  {
+   "shot": "c07",
+   "tag": "mid",
+   "t": 17.392,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c07_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c07_mid.png"
+  },
+  {
+   "shot": "c07",
+   "tag": "end",
+   "t": 21.7,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c07_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c07_end.png"
+  },
+  {
+   "shot": "c08",
+   "tag": "start",
+   "t": 22.16,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c08_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c08_start.png"
+  },
+  {
+   "shot": "c08",
+   "tag": "mid",
+   "t": 23.6,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c08_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c08_mid.png"
+  },
+  {
+   "shot": "c08",
+   "tag": "end",
+   "t": 25.04,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c08_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c08_end.png"
+  },
+  {
+   "shot": "c09",
+   "tag": "start",
+   "t": 25.35,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c09_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c09_start.png"
+  },
+  {
+   "shot": "c09",
+   "tag": "mid",
+   "t": 25.4,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c09_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c09_mid.png"
+  },
+  {
+   "shot": "c09",
+   "tag": "end",
+   "t": 25.45,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c09_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c09_end.png"
+  },
+  {
+   "shot": "c10",
+   "tag": "start",
+   "t": 25.75,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c10_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c10_start.png"
+  },
+  {
+   "shot": "c10",
+   "tag": "mid",
+   "t": 26.75,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c10_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c10_mid.png"
+  },
+  {
+   "shot": "c10",
+   "tag": "end",
+   "t": 27.75,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c10_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c10_end.png"
+  },
+  {
+   "shot": "c11",
+   "tag": "start",
+   "t": 28.05,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c11_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c11_start.png"
+  },
+  {
+   "shot": "c11",
+   "tag": "mid",
+   "t": 29.4,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c11_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c11_mid.png"
+  },
+  {
+   "shot": "c11",
+   "tag": "end",
+   "t": 30.75,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c11_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c11_end.png"
+  },
+  {
+   "shot": "c12",
+   "tag": "start",
+   "t": 31.185,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c12_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c12_start.png"
+  },
+  {
+   "shot": "c12",
+   "tag": "mid",
+   "t": 33.75,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c12_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c12_mid.png"
+  },
+  {
+   "shot": "c12",
+   "tag": "end",
+   "t": 36.315,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c12_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c12_end.png"
+  },
+  {
+   "shot": "c13",
+   "tag": "start",
+   "t": 36.75,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c13_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c13_start.png"
+  },
+  {
+   "shot": "c13",
+   "tag": "mid",
+   "t": 36.8,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c13_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c13_mid.png"
+  },
+  {
+   "shot": "c13",
+   "tag": "end",
+   "t": 36.85,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c13_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c13_end.png"
+  },
+  {
+   "shot": "c14",
+   "tag": "start",
+   "t": 38.25,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c14_start.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c14_start.png"
+  },
+  {
+   "shot": "c14",
+   "tag": "mid",
+   "t": 39.24,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c14_mid.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c14_mid.png"
+  },
+  {
+   "shot": "c14",
+   "tag": "end",
+   "t": 40.23,
+   "ssim": 1.0,
+   "max_delta": 0,
+   "frame": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/parity/c14_end.png",
+   "accepted": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t94/still42/c14_end.png"
+  }
+ ]
+}
