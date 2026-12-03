@@ -1,0 +1,1075 @@
+{
+  "actor": {
+    "bbox_px_height": {
+      "derivation": "(y1-y0)*1280",
+      "sources": [
+        {
+          "field": "soldier.bbox",
+          "path": "shorts/kit3d/out/layout_2p15.json",
+          "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+        },
+        {
+          "field": "size",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        }
+      ],
+      "unit": "px",
+      "value": 282.9952
+    },
+    "eye_height": {
+      "derivation": "0.92 * scale, anatomical eye fraction for the soldier mesh",
+      "sources": [
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 1.30456
+    },
+    "scale": {
+      "derivation": "project.yaml required scale",
+      "sources": [
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 1.418
+    }
+  },
+  "alcove": {
+    "lintel_height": {
+      "derivation": "25 board px step FACE height * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 tread height 25",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 0.506429
+    },
+    "opening_height": {
+      "derivation": "(70 + 25) board px * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 actor height 70 and tread height 25",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 1.925
+    },
+    "opening_width": {
+      "derivation": "42 board px actor + 14 px clearance, scaled by 1.418/70",
+      "sources": [
+        {
+          "field": "s01 actor width 42",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        },
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 1.134
+    },
+    "recess_depth": {
+      "derivation": "30 board px * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 right wall width 60",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 0.608
+    },
+    "sill_height": {
+      "derivation": "10 board px * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 tread height 25",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 0.2026
+    },
+    "wall_thickness": {
+      "derivation": "literal subtitle 'two metres of concrete'",
+      "sources": [
+        {
+          "field": "scenes[9].text",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        },
+        {
+          "field": "scenes[13].text",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 2.0
+    }
+  },
+  "coordinate_system": {
+    "axes": "Blender Z-up; X across stair width; +Y from lower courtyard up the stairs; Z=0 at courtyard floor",
+    "origin": "lower landing centre at foot of stairs (x=0,y=0,z=0)",
+    "units": "m"
+  },
+  "courtyard": {
+    "depth_m": {
+      "derivation": "300 board px * (1.418 / 70)",
+      "sources": [
+        {
+          "field": "s01 left wall height 300",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 6.077143
+    },
+    "floor_z": {
+      "derivation": "reference ground plane",
+      "sources": [
+        {
+          "field": "scenes[0].measure.ground",
+          "path": "shorts/ref/fs-ytP2dzZs/analysis/frames/scenes.json",
+          "sha256": "110e2448d673a904f308f76d183e3ee6bbba4489c7be3a62bb16463f5fe16f4f"
+        }
+      ],
+      "unit": "m",
+      "value": 0.0
+    },
+    "width_m": {
+      "derivation": "280 board px * (1.418 / 70)",
+      "sources": [
+        {
+          "field": "s01 slab width 280",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 5.672
+    },
+    "x_range": {
+      "derivation": "centred on the stair axis",
+      "sources": [
+        {
+          "field": "s01 slab width 280",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": [
+        -2.836,
+        2.836
+      ]
+    },
+    "y_range": {
+      "derivation": "extends away from the stair foot",
+      "sources": [
+        {
+          "field": "s01 left wall height 300",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": [
+        -6.077143,
+        0.0
+      ]
+    }
+  },
+  "cover_blocks": {
+    "shot_06": {
+      "centre_nx": {
+        "derivation": "t82 mid-frame actor coverage centroid; cover placed on the same screen ray",
+        "sources": [
+          {
+            "field": "shots.c06.desc.mid[0]",
+            "path": "shorts/kit3d/out/t82/ref_targets.json",
+            "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+          }
+        ],
+        "unit": "normalized",
+        "value": 0.153
+      },
+      "centre_ny": {
+        "derivation": "t82 mid-frame actor coverage centroid",
+        "sources": [
+          {
+            "field": "shots.c06.desc.mid[1]",
+            "path": "shorts/kit3d/out/t82/ref_targets.json",
+            "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+          }
+        ],
+        "unit": "normalized",
+        "value": 0.5325
+      },
+      "height_m": {
+        "derivation": "bbox height * frame height * (actor depth / focal)",
+        "sources": [
+          {
+            "field": "regions[grey].poly bbox",
+            "path": "shorts/kit3d/out/layout_2p15.json",
+            "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+          },
+          {
+            "field": "focal_px",
+            "path": "shorts/kit3d/out/camera_2p15.json",
+            "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+          }
+        ],
+        "unit": "m",
+        "value": 1.7538
+      },
+      "width_m": {
+        "derivation": "bbox width * frame width * (actor depth / focal)",
+        "sources": [
+          {
+            "field": "regions[grey].poly bbox",
+            "path": "shorts/kit3d/out/layout_2p15.json",
+            "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+          },
+          {
+            "field": "focal_px",
+            "path": "shorts/kit3d/out/camera_2p15.json",
+            "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+          }
+        ],
+        "unit": "m",
+        "value": 2.9864
+      }
+    },
+    "shot_08": {
+      "centre_nx": {
+        "derivation": "t82 mid-frame actor coverage centroid; cover placed on the same screen ray",
+        "sources": [
+          {
+            "field": "shots.c08.desc.mid[0]",
+            "path": "shorts/kit3d/out/t82/ref_targets.json",
+            "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+          }
+        ],
+        "unit": "normalized",
+        "value": 0.2542
+      },
+      "centre_ny": {
+        "derivation": "t82 mid-frame actor coverage centroid",
+        "sources": [
+          {
+            "field": "shots.c08.desc.mid[1]",
+            "path": "shorts/kit3d/out/t82/ref_targets.json",
+            "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+          }
+        ],
+        "unit": "normalized",
+        "value": 0.4709
+      },
+      "height_m": {
+        "derivation": "bbox height * frame height * (actor depth / focal)",
+        "sources": [
+          {
+            "field": "regions[white].poly bbox",
+            "path": "shorts/kit3d/out/layout_2p15.json",
+            "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+          },
+          {
+            "field": "focal_px",
+            "path": "shorts/kit3d/out/camera_2p15.json",
+            "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+          }
+        ],
+        "unit": "m",
+        "value": 1.5934
+      },
+      "width_m": {
+        "derivation": "bbox width * frame width * (actor depth / focal)",
+        "sources": [
+          {
+            "field": "regions[white].poly bbox",
+            "path": "shorts/kit3d/out/layout_2p15.json",
+            "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+          },
+          {
+            "field": "focal_px",
+            "path": "shorts/kit3d/out/camera_2p15.json",
+            "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+          }
+        ],
+        "unit": "m",
+        "value": 2.9964
+      }
+    },
+    "shot_10": {
+      "centre_nx": {
+        "derivation": "t82 mid-frame actor coverage centroid; cover placed on the same screen ray",
+        "sources": [
+          {
+            "field": "shots.c10.desc.mid[0]",
+            "path": "shorts/kit3d/out/t82/ref_targets.json",
+            "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+          }
+        ],
+        "unit": "normalized",
+        "value": 0.2707
+      },
+      "centre_ny": {
+        "derivation": "t82 mid-frame actor coverage centroid",
+        "sources": [
+          {
+            "field": "shots.c10.desc.mid[1]",
+            "path": "shorts/kit3d/out/t82/ref_targets.json",
+            "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+          }
+        ],
+        "unit": "normalized",
+        "value": 0.585
+      },
+      "height_m": {
+        "derivation": "bbox height * frame height * (actor depth / focal)",
+        "sources": [
+          {
+            "field": "regions[grey].poly bbox",
+            "path": "shorts/kit3d/out/layout_2p15.json",
+            "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+          },
+          {
+            "field": "focal_px",
+            "path": "shorts/kit3d/out/camera_2p15.json",
+            "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+          }
+        ],
+        "unit": "m",
+        "value": 1.7538
+      },
+      "width_m": {
+        "derivation": "bbox width * frame width * (actor depth / focal)",
+        "sources": [
+          {
+            "field": "regions[grey].poly bbox",
+            "path": "shorts/kit3d/out/layout_2p15.json",
+            "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+          },
+          {
+            "field": "focal_px",
+            "path": "shorts/kit3d/out/camera_2p15.json",
+            "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+          }
+        ],
+        "unit": "m",
+        "value": 2.9864
+      }
+    },
+    "shot_12": {
+      "centre_nx": {
+        "derivation": "t82 mid-frame actor coverage centroid; cover placed on the same screen ray",
+        "sources": [
+          {
+            "field": "shots.c12.desc.mid[0]",
+            "path": "shorts/kit3d/out/t82/ref_targets.json",
+            "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+          }
+        ],
+        "unit": "normalized",
+        "value": 0.2671
+      },
+      "centre_ny": {
+        "derivation": "t82 mid-frame actor coverage centroid",
+        "sources": [
+          {
+            "field": "shots.c12.desc.mid[1]",
+            "path": "shorts/kit3d/out/t82/ref_targets.json",
+            "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+          }
+        ],
+        "unit": "normalized",
+        "value": 0.4871
+      },
+      "height_m": {
+        "derivation": "bbox height * frame height * (actor depth / focal)",
+        "sources": [
+          {
+            "field": "regions[grey].poly bbox",
+            "path": "shorts/kit3d/out/layout_2p15.json",
+            "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+          },
+          {
+            "field": "focal_px",
+            "path": "shorts/kit3d/out/camera_2p15.json",
+            "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+          }
+        ],
+        "unit": "m",
+        "value": 1.7538
+      },
+      "width_m": {
+        "derivation": "bbox width * frame width * (actor depth / focal)",
+        "sources": [
+          {
+            "field": "regions[grey].poly bbox",
+            "path": "shorts/kit3d/out/layout_2p15.json",
+            "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+          },
+          {
+            "field": "focal_px",
+            "path": "shorts/kit3d/out/camera_2p15.json",
+            "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+          }
+        ],
+        "unit": "m",
+        "value": 2.9864
+      }
+    }
+  },
+  "frame": {
+    "fps": {
+      "derivation": "reference 30 fps",
+      "sources": [
+        {
+          "field": "video and every=0.25",
+          "path": "shorts/ref/fs-ytP2dzZs/analysis/frames/scenes.json",
+          "sha256": "110e2448d673a904f308f76d183e3ee6bbba4489c7be3a62bb16463f5fe16f4f"
+        },
+        {
+          "field": "shots.c01.times",
+          "path": "shorts/kit3d/out/t82/ref_targets.json",
+          "sha256": "df79a514807a79f259ceabde2355183a14c29471a51035d33bc8cfac8f4fb33e"
+        }
+      ],
+      "unit": "fps",
+      "value": 30.0
+    },
+    "frames": {
+      "derivation": "40.4 * 30",
+      "sources": [
+        {
+          "field": "section 3: 40.400 s at 30 fps",
+          "path": "HANDOFF_BUNKER_REBUILD.md",
+          "sha256": "8319eab0c5540f5fcce2aac0adb5fe381add13971b158eec13a01f02f37df1f3"
+        }
+      ],
+      "unit": "count",
+      "value": 1212.0
+    },
+    "height": {
+      "derivation": "camera fit size / render target",
+      "sources": [
+        {
+          "field": "size",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        }
+      ],
+      "unit": "px",
+      "value": 1280.0
+    },
+    "width": {
+      "derivation": "camera fit size / render target",
+      "sources": [
+        {
+          "field": "size",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        }
+      ],
+      "unit": "px",
+      "value": 720.0
+    }
+  },
+  "generated_by": "rebuild/scene/derive_layout.py",
+  "lower_landing": {
+    "depth_m": {
+      "derivation": "40 board px * (1.418 / 70); >= stair.going",
+      "sources": [
+        {
+          "field": "s01 left wall width 40",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 0.810286
+    },
+    "floor_z": {
+      "derivation": "reference ground plane",
+      "sources": [
+        {
+          "field": "scenes[0].measure.ground",
+          "path": "shorts/ref/fs-ytP2dzZs/analysis/frames/scenes.json",
+          "sha256": "110e2448d673a904f308f76d183e3ee6bbba4489c7be3a62bb16463f5fe16f4f"
+        }
+      ],
+      "unit": "m",
+      "value": 0.0
+    },
+    "width_m": {
+      "derivation": "280 board px * (1.418 / 70)",
+      "sources": [
+        {
+          "field": "s01 slab width 280",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 5.672
+    },
+    "y_start": {
+      "derivation": "-landing depth",
+      "sources": [
+        {
+          "field": "s01 left wall width 40",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": -0.810286
+    }
+  },
+  "parapet_and_roof": {
+    "coping_thickness": {
+      "derivation": "6 board px * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 tread height 25",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 0.1212
+    },
+    "parapet_height": {
+      "derivation": "25 board px step FACE height * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 tread height 25",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 0.506429
+    },
+    "roof_height": {
+      "derivation": "upper landing floor + measured 30 px slab thickness",
+      "sources": [
+        {
+          "field": "s01 tread offsets and slab height 30",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 4.861714
+    },
+    "roof_thickness": {
+      "derivation": "30 board px * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 slab height 30",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 0.607714
+    }
+  },
+  "schema": "bunker-rebuild/layout@1",
+  "sky_lattice": {
+    "colour_source": {
+      "field": "Visual style dark blue wireframe grid sky",
+      "path": "shorts/ref/fs-ytP2dzZs/analysis/video/cast.md",
+      "sha256": "ebb67dbaa4d0d6fbacf24e93bc83bc2294e2a323efe6918778cbc3183e9c6443"
+    },
+    "normal": {
+      "derivation": "plane faces the courtyards, perpendicular to +Y",
+      "sources": [
+        {
+          "field": "forward",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        }
+      ],
+      "unit": "unit",
+      "value": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "plane_y": {
+      "derivation": "twice the measured courtyard depth, behind the set",
+      "sources": [
+        {
+          "field": "s01 left wall height 300",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 12.154286
+    },
+    "plane_z": {
+      "derivation": "mid-height of the measured wall above the upper landing",
+      "sources": [
+        {
+          "field": "s01 tread offsets and right wall height 260",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 6.887429
+    },
+    "step": {
+      "derivation": "measured doorway opening width, used as the grid cell pitch",
+      "sources": [
+        {
+          "field": "s01 actor width 42",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 1.134
+    }
+  },
+  "source_facts": {
+    "actor_bbox_normalized": {
+      "derivation": "measured at t=2.15",
+      "sources": [
+        {
+          "field": "soldier.bbox",
+          "path": "shorts/kit3d/out/layout_2p15.json",
+          "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+        }
+      ],
+      "unit": "normalized [x0,y0,x1,y1]",
+      "value": [
+        0.36111,
+        0.47969,
+        0.55694,
+        0.70078
+      ]
+    },
+    "actor_depth_m": {
+      "derivation": "focal * actor_scale / measured bbox pixel height",
+      "sources": [
+        {
+          "field": "soldier.bbox",
+          "path": "shorts/kit3d/out/layout_2p15.json",
+          "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+        },
+        {
+          "field": "focal_px",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        },
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 4.618438
+    },
+    "actor_scale": {
+      "derivation": "project.yaml blue soldier scale, required by task",
+      "sources": [
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 1.418
+    },
+    "camera_pitch_deg": {
+      "derivation": "vanishing-point fit",
+      "sources": [
+        {
+          "field": "pitch_deg",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        }
+      ],
+      "unit": "deg",
+      "value": -42.096202
+    },
+    "camera_yaw_deg": {
+      "derivation": "vanishing-point fit",
+      "sources": [
+        {
+          "field": "yaw_deg",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        }
+      ],
+      "unit": "deg",
+      "value": 59.394443
+    },
+    "focal_px": {
+      "derivation": "line-fit camera intrinsics at 720x1280",
+      "sources": [
+        {
+          "field": "focal_px",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        }
+      ],
+      "unit": "px",
+      "value": 921.717742
+    },
+    "scene_measure_box": {
+      "derivation": "reference scene measurement",
+      "sources": [
+        {
+          "field": "scenes[0].measure.box",
+          "path": "shorts/ref/fs-ytP2dzZs/analysis/frames/scenes.json",
+          "sha256": "110e2448d673a904f308f76d183e3ee6bbba4489c7be3a62bb16463f5fe16f4f"
+        }
+      ],
+      "unit": "normalized",
+      "value": [
+        0.065,
+        0.356,
+        0.948,
+        0.78
+      ]
+    }
+  },
+  "stair": {
+    "going": {
+      "derivation": "28 board px * (1.418 / 70)",
+      "sources": [
+        {
+          "field": "s01 tread x offsets 28",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        },
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 0.5672
+    },
+    "nosing_overhang": {
+      "derivation": "assumption, not measured: wireboard does not resolve a nosing; 0.03 m within 0.02-0.05 m and < 0.2*going",
+      "sources": [
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 0.03
+    },
+    "rise": {
+      "derivation": "42 board px * (1.418 m / 70 board px actor height)",
+      "sources": [
+        {
+          "field": "s01 tread y offsets 42",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        },
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 0.8508
+    },
+    "rise_over_going": {
+      "derivation": "measured 42/28 = 1.5; rise and going keep their sourced values",
+      "sources": [
+        {
+          "field": "s01 tread y offsets 42",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        },
+        {
+          "field": "s01 tread x offsets 28",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "ratio",
+      "value": 1.5
+    },
+    "run_length": {
+      "derivation": "tread_count * going",
+      "sources": [
+        {
+          "field": "s01 tread offsets",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 2.836
+    },
+    "step_face_height": {
+      "derivation": "25 board px is the step FACE HEIGHT, not a nosing; 25 * (1.418 / 70)",
+      "sources": [
+        {
+          "field": "s01 tread height 25",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        },
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 0.506429
+    },
+    "stringer_thickness": {
+      "derivation": "assumption, not measured: 40 px is the bunker wall, not a stair stringer; 0.12 m < stair.width",
+      "sources": [
+        {
+          "field": "s01 left wall width 40",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        },
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 0.12
+    },
+    "total_rise": {
+      "derivation": "tread_count * rise",
+      "sources": [
+        {
+          "field": "s01 tread offsets",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 4.254
+    },
+    "tread_count": {
+      "derivation": "five measured tread rectangles in the s01 wire annotation",
+      "sources": [
+        {
+          "field": "s01 rectangle treads",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "count",
+      "value": 5.0
+    },
+    "tread_depth": {
+      "derivation": "horizontal tread depth = measured 28 board px going * (1.418 / 70)",
+      "sources": [
+        {
+          "field": "s01 tread x offsets 28",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        },
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 0.5672
+    },
+    "width": {
+      "derivation": "70 board px * (1.418 / 70)",
+      "sources": [
+        {
+          "field": "s01 tread width 70",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        },
+        {
+          "field": "actors[blue].scale",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 1.418
+    }
+  },
+  "sun": {
+    "azimuth_deg": {
+      "derivation": "camera yaw + atan2 of measured dark-to-lit centroid vector; upper-right screen side per handoff",
+      "sources": [
+        {
+          "field": "yaw_deg",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        },
+        {
+          "field": "regions dark/white centroids",
+          "path": "shorts/kit3d/out/layout_2p15.json",
+          "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+        },
+        {
+          "field": "section 3 upper-right hard sun",
+          "path": "HANDOFF_BUNKER_REBUILD.md",
+          "sha256": "8319eab0c5540f5fcce2aac0adb5fe381add13971b158eec13a01f02f37df1f3"
+        }
+      ],
+      "unit": "deg",
+      "value": 161.277907
+    },
+    "elevation_deg": {
+      "derivation": "camera pitch magnitude + measured soldier bbox height fraction * 20 deg",
+      "sources": [
+        {
+          "field": "pitch_deg",
+          "path": "shorts/kit3d/out/camera_2p15.json",
+          "sha256": "93449acb6a94432eb05afa2cf9eac45973b4aaa4780b0ef5167c2be67bac1bb2"
+        },
+        {
+          "field": "soldier.bbox",
+          "path": "shorts/kit3d/out/layout_2p15.json",
+          "sha256": "5e8bd927ab58f457fc4adc36a93e38827b7befed0482772bc357a72b84272315"
+        },
+        {
+          "field": "section 3 hard sun",
+          "path": "HANDOFF_BUNKER_REBUILD.md",
+          "sha256": "8319eab0c5540f5fcce2aac0adb5fe381add13971b158eec13a01f02f37df1f3"
+        }
+      ],
+      "unit": "deg",
+      "value": 46.5178
+    },
+    "shadow": "hard",
+    "shadow_source": {
+      "field": "section 3 hard sun / crisp shadows",
+      "path": "HANDOFF_BUNKER_REBUILD.md",
+      "sha256": "8319eab0c5540f5fcce2aac0adb5fe381add13971b158eec13a01f02f37df1f3"
+    }
+  },
+  "upper_landing": {
+    "depth_m": {
+      "derivation": "30 board px * (1.418 / 70); >= stair.going",
+      "sources": [
+        {
+          "field": "s01 roof slab height 30",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 0.607714
+    },
+    "floor_z": {
+      "derivation": "stair.total_rise",
+      "sources": [
+        {
+          "field": "s01 tread offsets",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 4.254
+    },
+    "width_m": {
+      "derivation": "280 board px * (1.418 / 70)",
+      "sources": [
+        {
+          "field": "s01 slab width 280",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 5.672
+    },
+    "y_start": {
+      "derivation": "end of stair run",
+      "sources": [
+        {
+          "field": "s01 tread offsets",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 2.836
+    }
+  },
+  "walls": {
+    "height": {
+      "derivation": "260 board px * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 right wall height 260",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 5.266857
+    },
+    "length": {
+      "derivation": "280 board px * 1.418/70",
+      "sources": [
+        {
+          "field": "s01 slab width 280",
+          "path": "shorts/ref/fs-ytP2dzZs/boards/wireboard_commands.json",
+          "sha256": "8ac91ea1bbd3eb69137e0d23860adea1999768f4b89a9be438952eaf8ce1ff32"
+        }
+      ],
+      "unit": "m",
+      "value": 5.672
+    },
+    "thickness": {
+      "derivation": "literal subtitle 'two metres of concrete'",
+      "sources": [
+        {
+          "field": "scenes[9].text",
+          "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/project.yaml",
+          "sha256": "45cc852b0d7c477d62331b4061109ee620daa5e0dc321293750af1c544544648"
+        }
+      ],
+      "unit": "m",
+      "value": 2.0
+    }
+  }
+}

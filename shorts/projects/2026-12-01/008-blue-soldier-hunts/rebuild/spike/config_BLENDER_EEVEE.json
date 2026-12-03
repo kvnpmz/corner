@@ -1,0 +1,16 @@
+{
+  "engine": "BLENDER_EEVEE",
+  "samples": 16,
+  "threads": 6,
+  "views": [
+    "stairs_closeup",
+    "courtyard",
+    "roof",
+    "doorway",
+    "actor"
+  ],
+  "out_dir": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/spike/eevee",
+  "layout": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/scene/layout.json",
+  "layout_schema": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t1/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/scene",
+  "look_hash": "da399e8334ed5382074560ca0ed5ba27ee5ee3b0805d57eff808e28b31761ece"
+}
