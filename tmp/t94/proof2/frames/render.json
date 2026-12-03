@@ -1,0 +1,43 @@
+{
+ "renderer": "blender",
+ "lookHash": "t94-proof",
+ "glb": {
+  "path": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/shorts/kit3d/out/soldier.glb",
+  "bytes": 1529552,
+  "sha256": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a"
+ },
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30,
+ "count": 24,
+ "done": [
+  "f_00000.png",
+  "f_00001.png",
+  "f_00002.png",
+  "f_00003.png",
+  "f_00004.png",
+  "f_00005.png",
+  "f_00006.png",
+  "f_00007.png",
+  "f_00008.png",
+  "f_00009.png",
+  "f_00010.png",
+  "f_00011.png",
+  "f_00012.png",
+  "f_00013.png",
+  "f_00014.png",
+  "f_00015.png",
+  "f_00016.png",
+  "f_00017.png",
+  "f_00018.png",
+  "f_00019.png",
+  "f_00020.png",
+  "f_00021.png",
+  "f_00022.png",
+  "f_00023.png"
+ ],
+ "doneCount": 24,
+ "workers": 4
+}

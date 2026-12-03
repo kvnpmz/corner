@@ -1,0 +1,224 @@
+{
+ "lookHash": "t94-7f47066812ad7b7bf28f8cd4",
+ "scene_sha256": "fd6e31bb544c30ed5e89c5e93d81abb3a1105f12b67d4b9d19cd46f0a0233254",
+ "params": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/tmp/t93/params_t93.json",
+ "params_sha256": "080cc1b8456f7ea23801310b08e3159548bf63a50bea2a4ac19fc22c58b59737",
+ "glb": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/shorts/kit3d/out/soldier.glb",
+ "glb_sha256": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a",
+ "glb_bytes": 1529552,
+ "renderer": "/root/.agentcraft/goose/worktrees/workspace/kit-t94/shorts/scripts/blender_render.py",
+ "renderer_sha256": "55323d0b42046b3d7fed2915ff82276d7f7835ae15f1069b48765febac90bb94",
+ "samples": [
+  {
+   "shot": "c01",
+   "tag": "start",
+   "t": 0.215
+  },
+  {
+   "shot": "c01",
+   "tag": "mid",
+   "t": 2.15
+  },
+  {
+   "shot": "c01",
+   "tag": "end",
+   "t": 4.085
+  },
+  {
+   "shot": "c02",
+   "tag": "start",
+   "t": 4.32
+  },
+  {
+   "shot": "c02",
+   "tag": "mid",
+   "t": 4.35
+  },
+  {
+   "shot": "c02",
+   "tag": "end",
+   "t": 4.38
+  },
+  {
+   "shot": "c03",
+   "tag": "start",
+   "t": 4.55
+  },
+  {
+   "shot": "c03",
+   "tag": "mid",
+   "t": 5.8
+  },
+  {
+   "shot": "c03",
+   "tag": "end",
+   "t": 7.05
+  },
+  {
+   "shot": "c04",
+   "tag": "start",
+   "t": 7.35
+  },
+  {
+   "shot": "c04",
+   "tag": "mid",
+   "t": 7.65
+  },
+  {
+   "shot": "c04",
+   "tag": "end",
+   "t": 7.95
+  },
+  {
+   "shot": "c05",
+   "tag": "start",
+   "t": 8.265
+  },
+  {
+   "shot": "c05",
+   "tag": "mid",
+   "t": 9.75
+  },
+  {
+   "shot": "c05",
+   "tag": "end",
+   "t": 11.235
+  },
+  {
+   "shot": "c06",
+   "tag": "start",
+   "t": 11.55
+  },
+  {
+   "shot": "c06",
+   "tag": "mid",
+   "t": 12.05
+  },
+  {
+   "shot": "c06",
+   "tag": "end",
+   "t": 12.55
+  },
+  {
+   "shot": "c07",
+   "tag": "start",
+   "t": 13.083
+  },
+  {
+   "shot": "c07",
+   "tag": "mid",
+   "t": 17.392
+  },
+  {
+   "shot": "c07",
+   "tag": "end",
+   "t": 21.7
+  },
+  {
+   "shot": "c08",
+   "tag": "start",
+   "t": 22.16
+  },
+  {
+   "shot": "c08",
+   "tag": "mid",
+   "t": 23.6
+  },
+  {
+   "shot": "c08",
+   "tag": "end",
+   "t": 25.04
+  },
+  {
+   "shot": "c09",
+   "tag": "start",
+   "t": 25.35
+  },
+  {
+   "shot": "c09",
+   "tag": "mid",
+   "t": 25.4
+  },
+  {
+   "shot": "c09",
+   "tag": "end",
+   "t": 25.45
+  },
+  {
+   "shot": "c10",
+   "tag": "start",
+   "t": 25.75
+  },
+  {
+   "shot": "c10",
+   "tag": "mid",
+   "t": 26.75
+  },
+  {
+   "shot": "c10",
+   "tag": "end",
+   "t": 27.75
+  },
+  {
+   "shot": "c11",
+   "tag": "start",
+   "t": 28.05
+  },
+  {
+   "shot": "c11",
+   "tag": "mid",
+   "t": 29.4
+  },
+  {
+   "shot": "c11",
+   "tag": "end",
+   "t": 30.75
+  },
+  {
+   "shot": "c12",
+   "tag": "start",
+   "t": 31.185
+  },
+  {
+   "shot": "c12",
+   "tag": "mid",
+   "t": 33.75
+  },
+  {
+   "shot": "c12",
+   "tag": "end",
+   "t": 36.315
+  },
+  {
+   "shot": "c13",
+   "tag": "start",
+   "t": 36.75
+  },
+  {
+   "shot": "c13",
+   "tag": "mid",
+   "t": 36.8
+  },
+  {
+   "shot": "c13",
+   "tag": "end",
+   "t": 36.85
+  },
+  {
+   "shot": "c14",
+   "tag": "start",
+   "t": 38.25
+  },
+  {
+   "shot": "c14",
+   "tag": "mid",
+   "t": 39.24
+  },
+  {
+   "shot": "c14",
+   "tag": "end",
+   "t": 40.23
+  }
+ ],
+ "frames": 1212
+}
