@@ -1,0 +1,3 @@
+checkpoint rewritten to done=[] (as after a mid-chunk kill)
+CHECK resume_done=24 of 24 (lookHash, size/fps and GLB sha must match)
+checkpoint restored: doneCount 24

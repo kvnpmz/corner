@@ -1,0 +1,1 @@
+CHECK resume_done=0 of 24 (lookHash, size/fps and GLB sha must match)

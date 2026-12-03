@@ -1,0 +1,37 @@
+00:00.102  translation      | WARNING Falling back to standard locale ("C")
+/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/bpy/bunker_render_gbdvcw3h.py:228: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/bpy/bunker_render_gbdvcw3h.py:106: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+10:14:40 | INFO: Data are loaded, start creating Blender stuff
+10:14:40 | INFO: Blender create Mesh node base
+10:14:40 | INFO: glTF import finished in 0.28s
+10:14:40 | INFO: Data are loaded, start creating Blender stuff
+10:14:40 | INFO: Blender create Mesh node base
+10:14:41 | INFO: glTF import finished in 0.36s
+/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/bpy/bunker_render_gbdvcw3h.py:106: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:28.741  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00909.png.part.png'
+00:45.857  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00910.png.part.png'
+01:00.860  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00911.png.part.png'
+01:16.361  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00912.png.part.png'
+01:30.865  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00913.png.part.png'
+01:46.984  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00914.png.part.png'
+02:01.736  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00915.png.part.png'
+02:16.449  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00916.png.part.png'
+02:31.152  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00917.png.part.png'
+02:47.166  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00918.png.part.png'
+03:02.523  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00919.png.part.png'
+03:18.701  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00920.png.part.png'
+03:34.908  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00921.png.part.png'
+03:51.907  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00922.png.part.png'
+04:08.375  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00923.png.part.png'
+04:26.852  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00924.png.part.png'
+04:45.668  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00925.png.part.png'
+05:03.066  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00926.png.part.png'
+05:19.110  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00927.png.part.png'
+05:35.169  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00928.png.part.png'
+05:50.939  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00929.png.part.png'
+06:07.002  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00930.png.part.png'
+06:22.285  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00931.png.part.png'
+06:38.649  render           | Saved: '/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames/f_00932.png.part.png'
