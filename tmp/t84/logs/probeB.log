@@ -1,0 +1,14 @@
+STEP blender pool 6 workers x 1 threads
+STEP blender worker 1/6 frames c01_start_base.png..c02_mid_bx.png (50 frames)
+STEP blender worker 2/6 frames c02_mid_by.png..c05_start_base.png (50 frames)
+STEP blender worker 3/6 frames c05_start_yaw.png..c06_mid_by.png (50 frames)
+STEP blender worker 4/6 frames c06_mid_bz.png..c10_start_base.png (49 frames)
+STEP blender worker 5/6 frames c10_start_yaw.png..c11_mid_bx.png (49 frames)
+STEP blender worker 6/6 frames c11_mid_by.png..c13_end_rz.png (49 frames)
+STEP blender worker 1/6 done 50 frames
+STEP blender worker 2/6 done 50 frames
+STEP blender worker 3/6 done 50 frames
+STEP blender worker 4/6 done 49 frames
+STEP blender worker 5/6 done 49 frames
+STEP blender worker 6/6 done 49 frames
+STEP ok probes 297 -> tmp/t84/probeB
