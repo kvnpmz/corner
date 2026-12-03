@@ -1,0 +1,1066 @@
+{
+ "command": "tools/video-pass/sweep_shot.py --shot c09 --candidates tmp/t93/cands/c09_g4_c.json --params tmp/t89/params_t89.json --project tmp/t82/proj --outdir tmp/t93/sw/c09g4 --workers 3 --glb /root/.agentcraft/goose/worktrees/workspace/kit-t93/shorts/kit3d/out/soldier.glb --profile tools/video-pass/profiles/example-bunker.json",
+ "shot": "c09",
+ "label": "c09",
+ "project": "/root/.agentcraft/goose/worktrees/workspace/kit-t93/tmp/t82/proj",
+ "params": "/root/.agentcraft/goose/worktrees/workspace/kit-t93/tmp/t89/params_t89.json",
+ "candidates_file": "/root/.agentcraft/goose/worktrees/workspace/kit-t93/tmp/t93/cands/c09_g4_c.json",
+ "input_sha": "9908abf831b5e06de7f16749",
+ "times": {
+  "start": 25.35,
+  "mid": 25.4,
+  "end": 25.45
+ },
+ "freeze": {
+  "glb_path": "/root/.agentcraft/goose/worktrees/workspace/kit-t93/shorts/kit3d/out/soldier.glb",
+  "glb_sha": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a",
+  "renderer_path": "/root/.agentcraft/goose/worktrees/workspace/kit-t93/shorts/scripts/blender_render.py",
+  "renderer_sha": "55323d0b42046b3d7fed2915ff82276d7f7835ae15f1069b48765febac90bb94",
+  "gate_path": "/root/.agentcraft/goose/worktrees/workspace/kit-t93/shorts/scripts/picture_gate.py",
+  "gate_sha": "89d84708bdc440b1cd608298f22c2f576bcc81969f012856f501a0a33da9ad35",
+  "tolerance": [
+   0.01,
+   0.02,
+   0.02
+  ],
+  "thresholds": {
+   "ssim": 0.812,
+   "edge": 0.429,
+   "two_time": 0.8333333333333334
+  },
+  "profile": "/root/.agentcraft/goose/worktrees/workspace/kit-t93/tools/video-pass/profiles/example-bunker.json"
+ },
+ "threshold": 0.8333333333333334,
+ "reference": {
+  "path": "/workspace/shorts/ref/fs-ytP2dzZs/video.mp4",
+  "read_only": true
+ },
+ "timing": {
+  "total_s": 108.72,
+  "render_s": 91.22,
+  "score_s": 8.17,
+  "cache_hits": 0,
+  "cache_misses": 30,
+  "stills": 30
+ },
+ "previous": null,
+ "determinism": {
+  "candidate": 0,
+  "render": {
+   "wall_s": 7.78,
+   "cache_hits": 0,
+   "cache_misses": 3
+  },
+  "desc_delta": 0.0,
+  "ssim": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "bytes_equal": false,
+  "ok": true
+ },
+ "passing": 0,
+ "ranked": [
+  {
+   "hits": 5,
+   "score": 0.833,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.2439,
+     0.5047,
+     0.4857
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": 0.0166,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": 0.0054,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0048,
+     "ref": -0.0042,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.1149,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": -0.0169,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0374,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8389,
+    0.8388
+   ],
+   "index": 6,
+   "name": "pred_p-2.3",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -1.2,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.3,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.4,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 1
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.246,
+     0.509,
+     0.4911
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": 0.0187,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": 0.0097,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": 0.0006,
+     "ref": -0.0042,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.117,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": -0.0211,
+     "ref": 0.0112,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.032,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8393,
+    0.8388
+   ],
+   "index": 3,
+   "name": "pred_L0.30",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -1.2,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.0,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.3,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 2
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.2184,
+     0.4927,
+     0.4565
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": -0.0089,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0067,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0341,
+     "ref": -0.0042,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.0893,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": -0.0048,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0667,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8388,
+    0.8388
+   ],
+   "index": 9,
+   "name": "pred_y0.0",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       0.0,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.0,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.4,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 3
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.2328,
+     0.494,
+     0.4654
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": 0.0055,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0053,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0252,
+     "ref": -0.0042,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.1038,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": -0.0062,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0578,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8384,
+    0.8388
+   ],
+   "index": 1,
+   "name": "pred_y-1.6",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -1.6,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.0,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.4,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 4
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.226,
+     0.4921,
+     0.462
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": -0.0013,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0073,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0286,
+     "ref": -0.0042,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.097,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": -0.0042,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0611,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8381,
+    0.8388
+   ],
+   "index": 2,
+   "name": "pred_y-0.8",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -0.8,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.0,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.4,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 5
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.2272,
+     0.4927,
+     0.4635
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": -0.0,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0067,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0271,
+     "ref": -0.0042,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.0982,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": -0.0048,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0596,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8381,
+    0.8388
+   ],
+   "index": 4,
+   "name": "pred_L0.50",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -1.2,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.0,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.5,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 6
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.2295,
+     0.4931,
+     0.4639
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": 0.0023,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0062,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0267,
+     "ref": -0.0042,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.1005,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": -0.0053,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0592,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8379,
+    0.8388
+   ],
+   "index": 0,
+   "name": "pred",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -1.2,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.0,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.4,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 7
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.2278,
+     0.4916,
+     0.4603
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": 0.0005,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0077,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0303,
+     "ref": -0.0042,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.0988,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": -0.0038,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0628,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8378,
+    0.8388
+   ],
+   "index": 5,
+   "name": "pred_p-1.7",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -1.2,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -1.7,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.4,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 8
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.2295,
+     0.4931,
+     0.4639
+    ],
+    [
+     0.1206,
+     0.5026,
+     0.5393
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": 0.0023,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0062,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.0267,
+     "ref": -0.0042,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.1089,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": 0.0094,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0755,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8379,
+    0.8387
+   ],
+   "index": 8,
+   "name": "pred_e15",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -1.2,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.0,
+       15.0
+      ],
+      "rad": [
+       0.036,
+       0.036,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.4,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 9
+  },
+  {
+   "hits": 4,
+   "score": 0.667,
+   "gen_desc": [
+    [
+     0.2273,
+     0.4993,
+     0.4906
+    ],
+    [
+     0.2213,
+     0.4844,
+     0.4536
+    ],
+    [
+     0.129,
+     0.4878,
+     0.5231
+    ]
+   ],
+   "deltas": [
+    {
+     "interval": "0->1",
+     "metric": "coverage",
+     "gen": -0.006,
+     "ref": -0.0121,
+     "ok": false
+    },
+    {
+     "interval": "0->1",
+     "metric": "cx",
+     "gen": -0.0149,
+     "ref": 0.0012,
+     "ok": true
+    },
+    {
+     "interval": "0->1",
+     "metric": "cy",
+     "gen": -0.037,
+     "ref": -0.0042,
+     "ok": false
+    },
+    {
+     "interval": "1->2",
+     "metric": "coverage",
+     "gen": -0.0923,
+     "ref": -0.025,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cx",
+     "gen": 0.0034,
+     "ref": 0.0112,
+     "ok": true
+    },
+    {
+     "interval": "1->2",
+     "metric": "cy",
+     "gen": 0.0695,
+     "ref": 0.0492,
+     "ok": true
+    }
+   ],
+   "ssim": [
+    0.834,
+    0.8374,
+    0.8388
+   ],
+   "index": 7,
+   "name": "pred_r0.06",
+   "override": {
+    "camera": {
+     "keys": {
+      "yaw": [
+       1.115,
+       -1.2,
+       1.129
+      ],
+      "pitch": [
+       -0.99,
+       -2.0,
+       13.0
+      ],
+      "rad": [
+       0.036,
+       0.06,
+       0.0446
+      ],
+      "lift": [
+       -0.061,
+       0.4,
+       0.203
+      ]
+     }
+    }
+   },
+   "pass": false,
+   "rank": 10
+  }
+ ]
+}
