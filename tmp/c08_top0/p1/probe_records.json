@@ -1,0 +1,331 @@
+{
+ "dir": "/root/.agentcraft/goose/worktrees/workspace/kit-t86/tmp/c08_top0/p1/probe",
+ "knobs": [
+  [
+   "yaw",
+   6.0,
+   "cam",
+   0
+  ],
+  [
+   "pitch",
+   4.0,
+   "cam",
+   0
+  ],
+  [
+   "rad",
+   0.08,
+   "cam",
+   0
+  ],
+  [
+   "lift",
+   0.5,
+   "cam",
+   0
+  ],
+  [
+   "bx",
+   0.5,
+   "blue",
+   0
+  ],
+  [
+   "by",
+   0.6,
+   "blue",
+   1
+  ],
+  [
+   "bz",
+   0.4,
+   "blue",
+   2
+  ],
+  [
+   "rx",
+   0.5,
+   "red",
+   0
+  ],
+  [
+   "ry",
+   0.6,
+   "red",
+   1
+  ],
+  [
+   "rz",
+   0.4,
+   "red",
+   2
+  ]
+ ],
+ "records": [
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c08",
+   "tag": "start",
+   "time": 22.16
+  },
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c08",
+   "tag": "mid",
+   "time": 23.6
+  },
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c08",
+   "tag": "end",
+   "time": 25.04
+  }
+ ]
+}
