@@ -1,0 +1,420 @@
+{
+ "frame": {
+  "height": 1280,
+  "width": 720
+ },
+ "generated_by": "rebuild/scene/silhouette.py (render-free projection)",
+ "honest_note": "Only shots whose reference explicitly shows a soldier are scored; shot 2/6/9 transitions and shot 4 set-only close-up are reported with null IoU. Reference boxes are estimates derived from layout.json's measured 2.15 s bbox plus breakdown.json framing measurements; t82 coverage/cx/cy are full-frame gradient descriptors, used only as a weak size prior. IMPORTANT: the provisional shot cameras were inverse-fitted to the same reference box centre/height, so IoU validates that the rigged hull, staging and camera agree with each other; it is NOT an independent camera-solve or render-quality score. t5's independent camera solve can replace camera/shots.json and this check re-runs. No reference pixels were read.",
+ "hull_stride": 5,
+ "mean_iou": 0.87393,
+ "measured_shots": 10,
+ "min_iou": 0.65494,
+ "schema": "bunker-rebuild/silhouette@1",
+ "shots": [
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.8984,
+   "pose": "stand_aim",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    252.17,
+    613.99,
+    408.83,
+    896.44
+   ],
+   "ref_t0": 0.0,
+   "ref_t1": 4.3,
+   "reference_box_px": [
+    260.0,
+    614.0,
+    401.0,
+    897.0
+   ],
+   "residual_px": [
+    0.0,
+    -0.28,
+    15.66,
+    -0.55
+   ],
+   "shot": 1,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": null,
+   "pose": "whip",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    253.32,
+    920.41,
+    397.59,
+    1240.72
+   ],
+   "ref_t0": 4.3,
+   "ref_t1": 4.4,
+   "reference_box_px": [
+    245.64,
+    920.41,
+    405.28,
+    1240.83
+   ],
+   "residual_px": null,
+   "shot": 2,
+   "status": "excluded_transition_or_no_reference_actor",
+   "visible": false
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.99925,
+   "pose": "aim_crouch",
+   "primary_actor": "red",
+   "projected_box_px": [
+    318.65,
+    367.45,
+    438.84,
+    608.51
+   ],
+   "ref_t0": 4.4,
+   "ref_t1": 7.2,
+   "reference_box_px": [
+    318.69,
+    367.45,
+    438.79,
+    608.51
+   ],
+   "residual_px": [
+    0.0,
+    0.0,
+    0.09,
+    0.0
+   ],
+   "shot": 3,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": null,
+   "frame_visibility": null,
+   "iou": null,
+   "pose": null,
+   "primary_actor": null,
+   "projected_box_px": null,
+   "ref_t0": 7.2,
+   "ref_t1": 8.1,
+   "reference_box_px": [
+    302.24,
+    918.99,
+    436.51,
+    1188.49
+   ],
+   "residual_px": null,
+   "shot": 4,
+   "status": "no_actor",
+   "visible": false
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.77598,
+   "pose": "crouch_creep",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    286.47,
+    1008.59,
+    370.21,
+    1224.4
+   ],
+   "ref_t0": 8.1,
+   "ref_t1": 11.4,
+   "reference_box_px": [
+    274.48,
+    1008.36,
+    382.2,
+    1224.56
+   ],
+   "residual_px": [
+    0.0,
+    0.04,
+    -23.98,
+    -0.39
+   ],
+   "shot": 5,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": null,
+   "pose": "aim",
+   "primary_actor": "red",
+   "projected_box_px": [
+    283.25,
+    1062.29,
+    386.38,
+    1237.19
+   ],
+   "ref_t0": 11.4,
+   "ref_t1": 12.7,
+   "reference_box_px": [
+    291.25,
+    1062.29,
+    378.39,
+    1237.19
+   ],
+   "residual_px": null,
+   "shot": 6,
+   "status": "excluded_transition_or_no_reference_actor",
+   "visible": false
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.95555,
+   "pose": "run",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    250.75,
+    496.27,
+    392.94,
+    768.97
+   ],
+   "ref_t0": 12.7,
+   "ref_t1": 22.0,
+   "reference_box_px": [
+    253.92,
+    496.27,
+    389.79,
+    768.97
+   ],
+   "residual_px": [
+    -0.01,
+    0.0,
+    6.32,
+    0.0
+   ],
+   "shot": 7,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.90913,
+   "pose": "cover_lean",
+   "primary_actor": "red",
+   "projected_box_px": [
+    258.2,
+    248.35,
+    410.01,
+    525.39
+   ],
+   "ref_t0": 22.0,
+   "ref_t1": 25.2,
+   "reference_box_px": [
+    265.09,
+    248.35,
+    403.11,
+    525.38
+   ],
+   "residual_px": [
+    0.01,
+    0.0,
+    13.79,
+    0.01
+   ],
+   "shot": 8,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": null,
+   "pose": "whip",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    229.41,
+    678.4,
+    424.42,
+    1070.33
+   ],
+   "ref_t0": 25.2,
+   "ref_t1": 25.6,
+   "reference_box_px": [
+    229.18,
+    678.41,
+    424.62,
+    1070.67
+   ],
+   "residual_px": null,
+   "shot": 9,
+   "status": "excluded_transition_or_no_reference_actor",
+   "visible": false
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.8029,
+   "pose": "cover_lean",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    408.05,
+    920.37,
+    517.83,
+    1194.8
+   ],
+   "ref_t0": 25.6,
+   "ref_t1": 27.9,
+   "reference_box_px": [
+    394.61,
+    920.37,
+    531.34,
+    1194.8
+   ],
+   "residual_px": [
+    -0.03,
+    0.0,
+    -26.95,
+    0.0
+   ],
+   "shot": 10,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.96285,
+   "pose": "aim",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    239.32,
+    904.85,
+    353.99,
+    1143.62
+   ],
+   "ref_t0": 27.9,
+   "ref_t1": 30.9,
+   "reference_box_px": [
+    237.14,
+    904.85,
+    356.17,
+    1143.75
+   ],
+   "residual_px": [
+    -0.0,
+    -0.07,
+    -4.36,
+    -0.13
+   ],
+   "shot": 11,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.65494,
+   "pose": "run",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    285.81,
+    435.91,
+    376.63,
+    714.04
+   ],
+   "ref_t0": 30.9,
+   "ref_t1": 36.6,
+   "reference_box_px": [
+    261.91,
+    435.91,
+    400.53,
+    714.14
+   ],
+   "residual_px": [
+    0.0,
+    -0.05,
+    -47.8,
+    -0.1
+   ],
+   "shot": 12,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.81622,
+   "pose": "leap",
+   "primary_actor": "blue",
+   "projected_box_px": [
+    260.9,
+    878.53,
+    372.73,
+    1151.84
+   ],
+   "ref_t0": 36.6,
+   "ref_t1": 37.0,
+   "reference_box_px": [
+    248.52,
+    878.27,
+    385.11,
+    1152.42
+   ],
+   "residual_px": [
+    0.0,
+    -0.16,
+    -24.76,
+    -0.84
+   ],
+   "shot": 13,
+   "status": "measured",
+   "visible": true
+  },
+  {
+   "camera_source": "blocking.json",
+   "frame_visibility": 1.0,
+   "iou": 0.96411,
+   "pose": "thrown_back",
+   "primary_actor": "red",
+   "projected_box_px": [
+    272.82,
+    240.55,
+    388.18,
+    479.85
+   ],
+   "ref_t0": 37.0,
+   "ref_t1": 40.4,
+   "reference_box_px": [
+    270.78,
+    240.12,
+    390.22,
+    479.85
+   ],
+   "residual_px": [
+    0.0,
+    0.22,
+    -4.08,
+    -0.43
+   ],
+   "shot": 14,
+   "status": "measured",
+   "visible": true
+  }
+ ],
+ "source_hashes": {
+  "blocking": "1b087a156b593ede1be79147d2cb7a258735d9311943bc2c93c7af761715ca98",
+  "layout": "e88b7cc918d2a519cac9383cd37018691d7fd347ee7ca7fc9aa0668ac39faab6",
+  "soldier_glb": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a"
+ },
+ "target_met": true,
+ "targets": {
+  "mean_iou": 0.45,
+  "min_iou": 0.3
+ }
+}
