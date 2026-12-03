@@ -111,12 +111,16 @@ The dominant cause is **structural**, not a threshold problem: the t5 base camer
 framing seed, not a validated solve (self-consistency IoU 0.004, structural RMS mean 2104 px,
 shot 6 solve_failed). Shot 1's forward vector is approximately `[-0.388, +0.870, -0.305]`,
 pointing toward +Y, while the built courtyard occupies `y = -6.077…0`. Most cameras therefore
-see only the dark world background. T5's preflight also disclosed shot 7 red out of frame, shot 8
-blue 1018 px and shot 9 red 827 px; these persist. Applying the mandatory shot-3 blocking
-override leaves the t3 whip continuity check at **9.113 m > 6.0 m** (shot 2 blue → shot 3 red;
-different character across a 0.1 s flash cut). These require a new camera/layout/staging plan
-and a new contract; they were **not** fixed by moving reference boxes, retargeting the scorer,
-or editing the frozen contract.
+see only the dark world background. The rendered set was the **procedural** t4 build from
+`layout.json`, not real source geometry. Real PolyFork assets are now available at
+`/workspace/tools/polyfork` (kit `world-war-ii-ba2289` plus `concrete-pillbox-ea855a`,
+`sanctuary-stair-run-0a2120`, `ammo-crate-ee3ec0`) and are the candidate remedy for the weak
+stairs/cover/doorway/material detail, but they do not fix the +Y camera error. T5's preflight
+also disclosed shot 7 red out of frame, shot 8 blue 1018 px and shot 9 red 827 px; these
+persist. Applying the mandatory shot-3 blocking override leaves the t3 whip continuity check
+at **9.113 m > 6.0 m** (shot 2 blue → shot 3 red; different character across a 0.1 s flash
+cut). These require a new camera/layout/staging plan and a new contract; they were **not**
+fixed by moving reference boxes, retargeting the scorer, or editing the frozen contract.
 
 **Recommendation:** do **not** spend the 1212-frame render. At ~8.46–15.42 s/frame it costs
 roughly 2.85–5.2 hours, and the frozen visual contract misses by 0.33 SSIM, 0.80 edge, 0.45 IoU

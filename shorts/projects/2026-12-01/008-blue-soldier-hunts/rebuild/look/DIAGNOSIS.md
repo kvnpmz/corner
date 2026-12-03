@@ -79,3 +79,16 @@ screen position/height in the real render, fix the shot 7/8 framing exceptions, 
 shot 2→3 cut with an explicit continuity rule, and then freeze a **new** contract before any
 new still pass. None of that was done here. No contract, target, gate, threshold, layout, set,
 material, lighting or camera file was edited to force a pass.
+
+## 7. Candidate remedy now available for t8 (not used in this pass)
+
+The geometry rendered here is the **procedural** t4 bunker set generated from `layout.json`
+(boxes/primitives with procedural materials). Root has confirmed that real source geometry is
+now available under `/workspace/tools/polyfork` — specifically kit `world-war-ii-ba2289` plus
+`concrete-pillbox-ea855a`, `sanctuary-stair-run-0a2120` and `ammo-crate-ee3ec0`. These are
+candidate real-asset remedies for the weak procedural treads/landings, pillbox/doorway, cover
+and material/edge detail that the frozen metrics could not see. They do **not** by themselves
+fix cause 1: the base cameras still look toward +Y while the built courtyard is
+`y = -6.077…0`, so any follow-up must combine real PolyFork geometry with a re-solved camera
+and staging plan and a newly frozen contract before any further still/render pass. No PolyFork
+asset was used as a render input, and no new render was made for t6.
