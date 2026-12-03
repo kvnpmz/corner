@@ -187,3 +187,5 @@ slash_commands:
   recipe_path: /workspace/tools/goose/recipes/shorts.yaml
 - command: frameloop
   recipe_path: /workspace/frameloop/recipes/frameloop.yaml
+- command: kwm
+  recipe_path: /workspace/tools/goose/recipes/keep-warm.yaml
