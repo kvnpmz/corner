@@ -42,3 +42,32 @@ The helper contract `rebuild/visual_contract.json` embeds the full human/machine
 14 explicit per-shot rows in `rebuild/contract/targets.json` and in the embedded spec (`ssim_min` 0.45–0.48, actor IoU min 0.45–0.47, thumbnail retention min 0.60–0.63, per-shot edge hard bands within 0.75–1.35); overall SSIM >= 0.55, actor-box IoU mean >= 0.45, thumbnail edge retention >= 0.60, chroma/histogram distance <= 0.18, edge-density ratio within 0.90–1.20 overall; absolute floors: per-shot SSIM >= 0.45 and no shot below 0.40, edge ratio 0.75–1.35 per shot. Exact formulas, sample frames (3 x 14 = 42), mask, provenance and pass/fail rule are in the frozen spec.
 
 Next tasks must run `visual_contract.py check` before the first frame, use `measure.py guard`, and judge real rendered frames. Any failure is reported honestly as did-not-meet; nothing in this frozen set may be edited to force a pass.
+
+## v2 correction (disclosed re-freeze) — 2026-12-03T19:34:18Z
+
+Marlow review found two verdict-path defects in v1. Root approved a second corrective re-freeze. **No still, lookdev frame or render existed before v1 or before v2; `rebuild/look/` was absent at both freeze instants. No reference frames were used as generated inputs in any dry run.** v1 SHAs above are retained as history and are not rewritten.
+
+**Exact defects fixed:**
+
+1. FALSE-FAIL: `visual_contract.py evaluate` reads only top-level metrics / a `metrics` object, but v1 `measure.py` emitted contract target keys only under `helper_metrics` and never emitted the 56 `shot_NN_*` keys. Every future evaluate would have returned HOLD with 56 `missing_metrics` regardless of render quality.
+2. LOOSE SECOND PATH: v1 `edge_agreement` decayed linearly outside the band, so target `0.6` could pass a per-shot edge ratio near `0.61`; overall `0.80` could pass outside the frozen `0.90–1.20` band, contradicting `measure.py`'s internal hard-band pass.
+
+**Changed formula/code lines:** `edge_agreement(r,low,high)` is now the hard clamp `1.0 if low <= r <= high else 0.0`, using the frozen per-shot hard band (`edge_ratio_min/max`, inside `0.75–1.35`) and the overall band (`0.90–1.20`). New `metric_values()` emits all **64** numeric contract target keys at the report top level, in `metrics`, in `helper_metrics`, and via the new `score --metrics-out` flat JSON; per-shot observed values are the **minimum over that shot's 3 samples**. New `internal_verdict()` compares those same emitted keys to the same frozen targets, so `measure.py` and `visual_contract.py evaluate` cannot disagree.
+
+### v2 SHAs (new; v1 SHAs in the block above remain history)
+
+```
+6d9e8b3cb41939197c7e1ebc7f16df4e5e0a0350b86a4a281a0c55a7a0e1d2ea  shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.json
+2e7dfb2af38654b1834de404ac94a9f25632fe49d86d18f106542cd9b7ff351c  shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/metrics/measure.py
+a66cdcf7f5fe6d3722d3182e29ffafb6a4b5c20ae4ec7ad8c8818340358d49a8  shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/contract/visual_contract_spec.json
+```
+
+New helper canonical contract digest / `visual_contract.json.sha256`: `fd2812e6891b48c96664d33094e3e362ca099c7aa39b0ef15da11668fdb40031`. New `visual_contract.sha256` pins the three v2 file-byte SHAs above. v2 freeze commit: `f848c68498593b1e016fa55cecff12236fda6b3c` (`visual_contract.py init --force`, status `FROZEN`, `forced_overwrite:true`, helper scripts unmodified).
+
+**v2 verification exit codes:** `rebuild_preflight.py` READY exit **0**; `visual_contract.py init --force` exit **0**; `visual_contract.py check` `OK` exit **0** at the v2 freeze instant (evidence `contract/helper_check_v2.json`); `test_freeze.py` PASS exit **0**; `measure.py guard` ok / 0 offenders exit **0**; `measure.py self-test` sane exit **0**; `metrics/test_wiring.py` all_ok exit **0**.
+
+**Coverage output:** `contract_target_keys=64`, `emitted_keys=64`, `missing_metrics=[]`; helper synthetic PASS exit **0** with `missing_metrics=[]`; helper synthetic HOLD exit **2** with failure `shot_04_ssim_min: measured 0.43 < target 0.48`, and `measure.py internal_pass=false` with the identical failure string — one source of truth proven.
+
+**Four band results:** ratio `0.74` -> agreement `0.0` FAIL/HOLD; `0.76` -> `1.0` PASS; `1.34` -> `1.0` PASS; `1.40` -> `0.0` FAIL/HOLD (plus overall `0.89` and `1.21` both `0.0` FAIL).
+
+**External drift disclosed:** after the v2 preflight and the OK check, an unrelated preset `keep-warm-plain-fast.json` and its `.sha256` appeared in `/workspace/tools/thirdparty/keep-warm/style/presets/`, changing a directory aggregate captured by the helper's frozen-path guard. A later `visual_contract.py check` / CLI `evaluate` therefore returns `4 BLOCKED` on that external path before comparing metrics. `test_wiring.py` stubs only `check_frozen_paths` and runs the unmodified helper `read_contract` + `command_evaluate`, which isolates and proves the verdict wiring; evidence is `contract/wiring_v2.json`. I did not edit or bless that external path. It must be resolved by its owner or by explicit authorization for a third preflight/init.
