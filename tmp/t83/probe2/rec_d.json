@@ -1,0 +1,595 @@
+{
+ "dir": "tmp/t83/probe2",
+ "knobs": [
+  [
+   "yaw",
+   6.0,
+   "cam",
+   0
+  ],
+  [
+   "pitch",
+   4.0,
+   "cam",
+   0
+  ],
+  [
+   "rad",
+   0.08,
+   "cam",
+   0
+  ],
+  [
+   "lift",
+   0.5,
+   "cam",
+   0
+  ],
+  [
+   "bx",
+   0.5,
+   "blue",
+   0
+  ],
+  [
+   "by",
+   0.6,
+   "blue",
+   1
+  ],
+  [
+   "bz",
+   0.4,
+   "blue",
+   2
+  ],
+  [
+   "rx",
+   0.5,
+   "red",
+   0
+  ],
+  [
+   "ry",
+   0.6,
+   "red",
+   1
+  ],
+  [
+   "rz",
+   0.4,
+   "red",
+   2
+  ]
+ ],
+ "records": [
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c13",
+   "tag": "start",
+   "time": 36.75
+  },
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c13",
+   "tag": "mid",
+   "time": 36.8
+  },
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c13",
+   "tag": "end",
+   "time": 36.85
+  },
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c14",
+   "tag": "start",
+   "time": 38.25
+  },
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c14",
+   "tag": "mid",
+   "time": 39.24
+  },
+  {
+   "eps": 0.0,
+   "knob": "",
+   "probe": "base",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 6.0,
+   "knob": "yaw",
+   "probe": "yaw",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 4.0,
+   "knob": "pitch",
+   "probe": "pitch",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 0.08,
+   "knob": "rad",
+   "probe": "rad",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 0.5,
+   "knob": "lift",
+   "probe": "lift",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 0.5,
+   "knob": "bx",
+   "probe": "bx",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 0.6,
+   "knob": "by",
+   "probe": "by",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 0.4,
+   "knob": "bz",
+   "probe": "bz",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 0.5,
+   "knob": "rx",
+   "probe": "rx",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 0.6,
+   "knob": "ry",
+   "probe": "ry",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  },
+  {
+   "eps": 0.4,
+   "knob": "rz",
+   "probe": "rz",
+   "shot": "c14",
+   "tag": "end",
+   "time": 40.23
+  }
+ ]
+}
