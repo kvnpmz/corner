@@ -1,0 +1,159 @@
+{
+ "audible_frames": {
+  "new_s": 32.92,
+  "old_s": 17.565
+ },
+ "worst_span_16.82_17.44": {
+  "zeros_frac": 0.315,
+  "peak_dbfs": -40.6,
+  "rms_dbfs": -59.4
+ },
+ "worst_span_33.27_33.705": {
+  "zeros_frac": 0.11,
+  "peak_dbfs": -38.5,
+  "rms_dbfs": -55.2
+ },
+ "first_last": {
+  "zeros_frac": 0.098,
+  "peak_dbfs": -1.5,
+  "rms_dbfs": -19.7
+ },
+ "frames": {
+  "count": 1212,
+  "first": "f_00000.png",
+  "last": "f_01211.png"
+ },
+ "ref_frames": {
+  "count": 1212,
+  "identical_sha_matches": 0,
+  "examples": []
+ },
+ "mp4_frames": 1212,
+ "cues": {
+  "n": 24,
+  "drift_max": 0.1,
+  "drift_mean": 0.05,
+  "all": [
+   {
+    "t0": 0.1,
+    "t1": 3.01,
+    "text": "everyone goes down into a bunker like this"
+   },
+   {
+    "t0": 3.354,
+    "t1": 4.28,
+    "text": "single file."
+   },
+   {
+    "t0": 4.5,
+    "t1": 5.843,
+    "text": "the enemy is inside,"
+   },
+   {
+    "t0": 5.843,
+    "t1": 6.352,
+    "text": "way in,"
+   },
+   {
+    "t0": 6.352,
+    "t1": 7.18,
+    "text": "down below."
+   },
+   {
+    "t0": 7.3,
+    "t1": 8.08,
+    "text": "the steps."
+   },
+   {
+    "t0": 8.2,
+    "t1": 9.279,
+    "text": "so you creep down,"
+   },
+   {
+    "t0": 9.279,
+    "t1": 11.38,
+    "text": "rifle pointed right at the door."
+   },
+   {
+    "t0": 11.5,
+    "t1": 12.227,
+    "text": "inside the door,"
+   },
+   {
+    "t0": 12.8,
+    "t1": 14.936,
+    "text": "he's inside this little slit,"
+   },
+   {
+    "t0": 14.936,
+    "t1": 17.082,
+    "text": "aimed right down the stairs."
+   },
+   {
+    "t0": 17.082,
+    "t1": 19.139,
+    "text": "you can't see him from here,"
+   },
+   {
+    "t0": 19.139,
+    "t1": 21.98,
+    "text": "but he sees every single step you take."
+   },
+   {
+    "t0": 22.1,
+    "t1": 23.641,
+    "text": "two metres of concrete,"
+   },
+   {
+    "t0": 23.641,
+    "t1": 25.18,
+    "text": "and he can wait all day."
+   },
+   {
+    "t0": 25.7,
+    "t1": 26.966,
+    "text": "you get in from the top."
+   },
+   {
+    "t0": 26.966,
+    "t1": 27.88,
+    "text": "that's the way."
+   },
+   {
+    "t0": 28.0,
+    "t1": 29.437,
+    "text": "you don't take the steps,"
+   },
+   {
+    "t0": 29.437,
+    "t1": 30.88,
+    "text": "you climb onto the roof."
+   },
+   {
+    "t0": 31.0,
+    "t1": 33.537,
+    "text": "that slit only looks down the stairs,"
+   },
+   {
+    "t0": 33.537,
+    "t1": 35.494,
+    "text": "so it can't see you up here on"
+   },
+   {
+    "t0": 35.494,
+    "t1": 36.58,
+    "text": "the roof at all."
+   },
+   {
+    "t0": 37.1,
+    "t1": 38.615,
+    "text": "so he dies on the steps,"
+   },
+   {
+    "t0": 38.615,
+    "t1": 40.38,
+    "text": "and the bunker goes quiet"
+   }
+  ]
+ }
+}

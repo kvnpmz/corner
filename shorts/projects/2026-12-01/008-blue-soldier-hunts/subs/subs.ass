@@ -1,0 +1,23 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,4,3,2,40,40,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:04.28,Cap,,0,0,0,,everyone goes down into\Na bunker like this
+Dialogue: 0,0:00:04.50,0:00:07.18,Cap,,0,0,0,,the enemy's inside way\Nin down
+Dialogue: 0,0:00:07.30,0:00:08.08,Cap,,0,0,0,,the steps
+Dialogue: 0,0:00:08.20,0:00:11.38,Cap,,0,0,0,,so you creep down rifle\Non the door
+Dialogue: 0,0:00:11.50,0:00:12.68,Cap,,0,0,0,,inside the door
+Dialogue: 0,0:00:12.80,0:00:21.98,Cap,,0,0,0,,he's inside this little\Nslit aimed right
+Dialogue: 0,0:00:22.10,0:00:25.18,Cap,,0,0,0,,two metres of concrete\Nhe can
+Dialogue: 0,0:00:25.70,0:00:27.64,Cap,,0,0,0,,you get in when the only\Nway in
+Dialogue: 0,0:00:28.00,0:00:30.88,Cap,,0,0,0,,you don't take the steps\Nclimb onto
+Dialogue: 0,0:00:31.00,0:00:36.58,Cap,,0,0,0,,that slit only looks so\Nit
+Dialogue: 0,0:00:37.10,0:00:40.38,Cap,,0,0,0,,so he dies the steps a
