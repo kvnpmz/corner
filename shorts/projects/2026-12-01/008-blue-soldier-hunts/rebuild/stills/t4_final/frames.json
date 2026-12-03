@@ -1,0 +1,26 @@
+{
+  "done": [],
+  "engineHash": "fe9950a9284f62811c830fd01096804189b81c93fc6abe6c3ad308502052cfe1",
+  "frames": {
+    "1": {
+      "exit_code": 0,
+      "frame": 1,
+      "pngSha256": null,
+      "seconds": 0.464
+    },
+    "2": {
+      "exit_code": 0,
+      "frame": 2,
+      "pngSha256": null,
+      "seconds": 0.352
+    },
+    "3": {
+      "exit_code": 0,
+      "frame": 3,
+      "pngSha256": null,
+      "seconds": 0.403
+    }
+  },
+  "lookHash": "da399e8334ed5382074560ca0ed5ba27ee5ee3b0805d57eff808e28b31761ece",
+  "sceneModuleSha": "3d799143a0477b6562572d100fd4ed4c5b1157ca549e9fe9a3657dcb2d04a0fc"
+}
