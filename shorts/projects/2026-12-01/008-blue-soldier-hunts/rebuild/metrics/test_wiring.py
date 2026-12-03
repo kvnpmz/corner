@@ -10,17 +10,20 @@ import sys
 
 sys.dont_write_bytecode = True
 
-import argparse
-import contextlib
 import importlib.util
-import io
 import json
+import subprocess
 from pathlib import Path
 
 METRICS_DIR = Path(__file__).resolve().parent
 REBUILD = METRICS_DIR.parent
 REPO = REBUILD.parents[4]
-CONTRACT = REBUILD / "visual_contract.json"
+_CURRENT = {}
+for _line in (REBUILD / "CONTRACT_CURRENT.txt").read_text(encoding="utf-8").splitlines():
+    if "=" in _line and not _line.startswith("#"):
+        _key, _value = _line.split("=", 1)
+        _CURRENT[_key.strip()] = _value.strip()
+CONTRACT = REPO / _CURRENT["contract"]
 HELPER = REPO / "shorts/scripts/visual_contract.py"
 MEASURE = METRICS_DIR / "measure.py"
 
@@ -73,30 +76,23 @@ def write_metrics(name: str, values: dict) -> Path:
 
 
 def run_helper(metrics_path: Path) -> tuple[int, dict]:
-    """Run the real helper evaluate logic with only frozen-path check stubbed.
+    """Run the unmodified helper CLI evaluate against the ACTIVE contract.
 
-    An unrelated preset file appeared in /workspace/tools/thirdparty/keep-warm/
-    after the v2 preflight, so the full CLI would return BLOCKED before it ever
-    compares metrics. Stubbing only check_frozen_paths isolates the target
-    coverage/verdict wiring this test is meant to prove; read_contract and
-    command_evaluate are the unmodified helper functions.
+    v3 was frozen from a fresh preflight after the external preset drift, so
+    the full frozen-path check is exercised here: no stubs and no edits to the
+    helper or to the external preset.
     """
-    helper_spec = importlib.util.spec_from_file_location("vc_under_test", HELPER)
-    helper = importlib.util.module_from_spec(helper_spec)
-    helper_spec.loader.exec_module(helper)
-    helper.check_frozen_paths = lambda contract: {
-        "ok": True, "changed_paths": [], "missing_paths": [], "not_present_at_freeze": [],
-        "checked_paths": 0,
-    }
-    args = argparse.Namespace(contract=str(CONTRACT), metrics=str(metrics_path))
-    buffer = io.StringIO()
-    with contextlib.redirect_stdout(buffer):
-        code = helper.command_evaluate(args)
+    proc = subprocess.run(
+        [sys.executable, str(HELPER), "evaluate", "--contract", str(CONTRACT),
+         "--metrics", str(metrics_path)],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        text=True, timeout=120, check=False,
+    )
     try:
-        payload = json.loads(buffer.getvalue().strip().splitlines()[-1])
+        payload = json.loads(proc.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
-        payload = {"status": "UNREADABLE"}
-    return code, payload
+        payload = {"status": "UNREADABLE", "stderr": proc.stderr[-300:]}
+    return proc.returncode, payload
 
 
 def main() -> int:
@@ -120,7 +116,7 @@ def main() -> int:
     pass_values = synthetic_values(spec)
     pass_path = write_metrics(".wiring_pass.json", pass_values)
     pass_ec, pass_payload = run_helper(pass_path)
-    results["frozen_path_check_stubbed"] = True
+    results["frozen_path_check_stubbed"] = False
     results["helper_pass"] = {
         "exit_code": pass_ec, "status": pass_payload.get("status"),
         "missing_metrics": pass_payload.get("missing_metrics"),

@@ -1,0 +1,10 @@
+status=ACTIVE_V3
+contract=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json
+sidecar=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.sha256
+helper_sidecar=shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json.sha256
+check_exit_code=0
+guard_command=python3 shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/metrics/measure.py guard --contract shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json
+check_command=python3 shorts/scripts/visual_contract.py check --contract shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json
+evaluate_command=python3 shorts/scripts/visual_contract.py evaluate --contract shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json --metrics <flat metrics from measure.py score --metrics-out>
+note=measure.py guard default --contract path is the retired visual_contract.json; always pass the active --contract from this file. visual_contract.sha256 is the active-pointer alias to visual_contract.v3.sha256; v2 sidecar/history retained as visual_contract.v2.sha256 + snapshots.
+reason=new path v3 after external keep-warm presets drift; no --force; v1/v2 kept as history

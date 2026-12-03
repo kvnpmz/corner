@@ -3,7 +3,7 @@
   "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/look"
  ],
  "frozen_files": {
-  "contract": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.json",
+  "contract": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json",
   "measure": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/metrics/measure.py",
   "sidecar": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.sha256",
   "spec": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/contract/visual_contract_spec.json"
@@ -108,7 +108,7 @@
  "port": 7882,
  "provenance": {
   "frozen_files": {
-   "contract": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.json",
+   "contract": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json",
    "measure": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/metrics/measure.py",
    "spec": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/contract/visual_contract_spec.json"
   },
@@ -126,7 +126,7 @@
   "post_freeze_inputs_rule": "New generator/render input modules created after the freeze must be listed with sha256 in rebuild/render_inputs.json before use; measure.py guard verifies that appendix when present.",
   "preflight": {
    "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/preflight.json",
-   "sha256": "35880656db6b7deaf214142f4fd6db87ec3931569d70942594f0710ebd23640f",
+   "sha256": "1757769e60dd585f1e985a8b03b282108955be90e58221758ebf6bf7e840558f",
    "status": "READY"
   },
   "protected_files": [
@@ -335,8 +335,8 @@
   ],
   "statement": "No reference frame, extracted still, screenshot, storyboard image or reference-derived texture is a render input. Every render input is code/scene/data/audio listed here; reference pixels are accessed only by metrics/measure.py for scoring."
  },
- "revision": 2,
- "revision_reason": "v2 verdict wiring: emit all 64 contract target keys at top level and --metrics-out; hard-clamp edge agreement to the frozen ratio band; internal pass and visual_contract.py evaluate now agree.",
+ "revision": 3,
+ "revision_reason": "v3 at new path after external keep-warm presets directory drift from another port; fresh preflight captures current aggregate; no --force; v1/v2 retained as history.",
  "sampling": {
   "fps": 30,
   "nominal_rule": "start+0.2 s, mid=(t0+t1)/2, end-0.2 s; frame = floor(t*30+0.5), clamped to [ceil(t0*30), ceil(t1*30)-1]; shots shorter than the offsets get 3 distinct clamped frames.",
@@ -576,7 +576,7 @@
   "shot_count": 14,
   "source_of_shot_times": "shorts/projects/2026-12-01/008-blue-soldier-hunts/reference.json"
  },
- "status": "FROZEN_BEFORE_ANY_STILL_OR_LOOKDEV",
+ "status": "FROZEN_V3_ACTIVE_AT_NEW_PATH_BEFORE_ANY_STILL",
  "targets": {
   "absolute_floors": {
    "actor_box_iou_mean_min": 0.45,
