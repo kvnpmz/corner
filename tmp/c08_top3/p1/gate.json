@@ -1,0 +1,144 @@
+{
+ "acceptance": "two_time",
+ "bad": [
+  "c08/start edge 0.167 < 0.429",
+  "c08/mid edge 0.144 < 0.429",
+  "c08/end ssim 0.806 < 0.812",
+  "c08/end edge 0.103 < 0.429",
+  "c08/two_time 0.500 < 0.833"
+ ],
+ "diagnostics": [
+  "c08/start edge 0.167 < 0.429",
+  "c08/mid edge 0.144 < 0.429",
+  "c08/end ssim 0.806 < 0.812",
+  "c08/end edge 0.103 < 0.429"
+ ],
+ "gating": [
+  "c08/two_time 0.500 < 0.833"
+ ],
+ "ok": false,
+ "overlay": {
+  "active": true,
+  "cues": 50,
+  "events": 52,
+  "sources": [
+   "/workspace/shorts/ref/fs-ytP2dzZs/analysis/packaging/timeline.json",
+   "/workspace/shorts/ref/fs-ytP2dzZs/analysis/packaging/subtitles.srt"
+  ]
+ },
+ "reference": "/workspace/shorts/ref/fs-ytP2dzZs/video.mp4",
+ "samples": [
+  {
+   "edge": 0.1672,
+   "ok": true,
+   "overlay_boxes": [
+    [
+     0.2875,
+     0.6586,
+     0.4208,
+     0.0562
+    ]
+   ],
+   "ref_t": 22.16,
+   "rendered_t": 22.16,
+   "shot": "c08",
+   "ssim": 0.8642,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t86/tmp/c08_top3/p1/samples/c08_start.png",
+   "tag": "start"
+  },
+  {
+   "edge": 0.144,
+   "ok": true,
+   "overlay_boxes": [
+    [
+     0.2778,
+     0.6578,
+     0.4361,
+     0.0562
+    ]
+   ],
+   "ref_t": 23.6,
+   "rendered_t": 23.6,
+   "shot": "c08",
+   "ssim": 0.8375,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t86/tmp/c08_top3/p1/samples/c08_mid.png",
+   "tag": "mid"
+  },
+  {
+   "edge": 0.1026,
+   "ok": true,
+   "overlay_boxes": [
+    [
+     0.3458,
+     0.6617,
+     0.3014,
+     0.0492
+    ]
+   ],
+   "ref_t": 25.04,
+   "rendered_t": 25.04,
+   "shot": "c08",
+   "ssim": 0.8064,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t86/tmp/c08_top3/p1/samples/c08_end.png",
+   "tag": "end"
+  }
+ ],
+ "strict": true,
+ "thresholds": {
+  "edge": 0.429,
+  "ssim": 0.812,
+  "two_time": 0.8333333333333334
+ },
+ "two_time": [
+  {
+   "checks": 6,
+   "detail": [
+    {
+     "gen": -0.0569,
+     "interval": "0->1",
+     "metric": "coverage",
+     "ok": false,
+     "ref": 0.05
+    },
+    {
+     "gen": -0.0959,
+     "interval": "0->1",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0821
+    },
+    {
+     "gen": -0.0867,
+     "interval": "0->1",
+     "metric": "cy",
+     "ok": true,
+     "ref": -0.0215
+    },
+    {
+     "gen": 0.0345,
+     "interval": "1->2",
+     "metric": "coverage",
+     "ok": true,
+     "ref": 0.0711
+    },
+    {
+     "gen": -0.0254,
+     "interval": "1->2",
+     "metric": "cx",
+     "ok": false,
+     "ref": 0.0371
+    },
+    {
+     "gen": 0.1686,
+     "interval": "1->2",
+     "metric": "cy",
+     "ok": true,
+     "ref": 0.0695
+    }
+   ],
+   "hits": 3,
+   "score": 0.5,
+   "shot": "c08"
+  }
+ ]
+}
