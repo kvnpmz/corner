@@ -1,0 +1,41 @@
+{
+ "samples": [
+  {
+   "shot": "c13",
+   "tag": "start",
+   "ref_t": 36.75,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t89/tmp/t89/base_glb/c13_start.png"
+  },
+  {
+   "shot": "c13",
+   "tag": "mid",
+   "ref_t": 36.8,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t89/tmp/t89/base_glb/c13_mid.png"
+  },
+  {
+   "shot": "c13",
+   "tag": "end",
+   "ref_t": 36.85,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t89/tmp/t89/base_glb/c13_end.png"
+  },
+  {
+   "shot": "c14",
+   "tag": "start",
+   "ref_t": 38.25,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t89/tmp/t89/base_glb/c14_start.png"
+  },
+  {
+   "shot": "c14",
+   "tag": "mid",
+   "ref_t": 39.24,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t89/tmp/t89/base_glb/c14_mid.png"
+  },
+  {
+   "shot": "c14",
+   "tag": "end",
+   "ref_t": 40.23,
+   "still": "/root/.agentcraft/goose/worktrees/workspace/kit-t89/tmp/t89/base_glb/c14_end.png"
+  }
+ ],
+ "source": "shot_samples.py"
+}

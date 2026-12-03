@@ -1,0 +1,308 @@
+[
+ {
+  "name": "e0_base",
+  "sid": "c14",
+  "score": 0.16666666666666666,
+  "hits": 1,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0137,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0859,
+    "ref": 0.0173,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0275,
+    "ref": -0.0075,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": 0.0954,
+    "ref": -0.0241,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.09,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.1088,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "e1_stairs",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0017,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": 0.0019,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0006,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0031,
+    "ref": -0.0241,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.014,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0279,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "e2_stairs_low",
+  "sid": "c14",
+  "score": 0.3333333333333333,
+  "hits": 2,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": -0.0022,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": 0.0015,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": -0.0237,
+    "ref": -0.0075,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0217,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.0166,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0088,
+    "ref": 0.0433,
+    "ok": false
+   }
+  ]
+ },
+ {
+  "name": "e3_wide",
+  "sid": "c14",
+  "score": 0.6666666666666666,
+  "hits": 4,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0023,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": -0.0056,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": -0.0173,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0402,
+    "ref": -0.0241,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": -0.0363,
+    "ref": -0.0318,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0056,
+    "ref": 0.0433,
+    "ok": false
+   }
+  ]
+ },
+ {
+  "name": "e4_close",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": -0.0044,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": 0.0072,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": -0.0157,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": 0.0194,
+    "ref": -0.0241,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.0316,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.076,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "name": "e5_noflash",
+  "sid": "c14",
+  "score": 0.5,
+  "hits": 3,
+  "checks": 6,
+  "detail": [
+   {
+    "interval": "0->1",
+    "metric": "coverage",
+    "gen": 0.0017,
+    "ref": -0.0215,
+    "ok": false
+   },
+   {
+    "interval": "0->1",
+    "metric": "cx",
+    "gen": 0.0019,
+    "ref": 0.0173,
+    "ok": true
+   },
+   {
+    "interval": "0->1",
+    "metric": "cy",
+    "gen": 0.0006,
+    "ref": -0.0075,
+    "ok": true
+   },
+   {
+    "interval": "1->2",
+    "metric": "coverage",
+    "gen": -0.0031,
+    "ref": -0.0241,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cx",
+    "gen": 0.014,
+    "ref": -0.0318,
+    "ok": false
+   },
+   {
+    "interval": "1->2",
+    "metric": "cy",
+    "gen": 0.0279,
+    "ref": 0.0433,
+    "ok": true
+   }
+  ]
+ }
+]
