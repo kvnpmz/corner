@@ -1,0 +1,20 @@
+{
+  "name": "bunker-t84-example",
+  "work_root": "/root/.agentcraft/goose/worktrees/workspace/kit-t85",
+  "budget_s": 1800,
+  "solver_dir": "shorts/kit3d",
+  "scripts_dir": "shorts/scripts",
+  "glb_path": "shorts/kit3d/out/soldier.glb",
+  "glb_sha": "715e2600b2f75e2dbdcd27c638f99afe890567ad31632b5781b3aa9b1b3e810a",
+  "renderer_path": "shorts/scripts/blender_render.py",
+  "renderer_sha": "41eec12413ef536c9d81e58d0374e1120524f5b25fb797b00ab99e79f71c2bd0",
+  "thresholds": {
+    "ssim": 0.812,
+    "edge": 0.429,
+    "two_time": 0.8333333333333334
+  },
+  "tolerance": [0.01, 0.02, 0.02],
+  "targets": "shorts/kit3d/out/t82/ref_targets.json",
+  "project": "tmp/t82/proj",
+  "params": "tmp/t84/params_final.json"
+}

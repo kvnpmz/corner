@@ -87,6 +87,14 @@ scene does not have. Word rules live in `shorts/shorts.yaml` under `words:`.
 picture half) fails if one changed. `verify` reads the frames and fails if the
 words name an actor that is not on screen. Thresholds: `shorts.yaml` `verify:`.
 
+## Video-pass tuning
+
+`tools/video-pass/run_pass.py` runs one profile-driven tuning pass on generated
+stills. Use the per-video profile `tools/video-pass/profiles/example-bunker.json`
+and keep every output inside the worktree:
+
+    /workspace/venv/bin/python tools/video-pass/run_pass.py --profile tools/video-pass/profiles/example-bunker.json --work-root <worktree> --shots <ids> --top-k <n> --outdir <worktree>/tmp/<name>
+
 ## Comments, decisions, and hacks
 
     npm run lint:comments
