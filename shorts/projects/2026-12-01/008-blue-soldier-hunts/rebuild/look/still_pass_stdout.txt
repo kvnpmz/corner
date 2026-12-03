@@ -1,0 +1,15 @@
+frames requested=14 pending=14 workers=6
+frame 230: exit=0 9.185s done=1
+frame 174: exit=0 16.625s done=2
+frame 362: exit=0 17.949s done=3
+frame 6: exit=0 18.695s done=4
+frame 521: exit=0 9.858s done=5
+frame 293: exit=0 19.117s done=6
+frame 130: exit=0 19.119s done=7
+frame 708: exit=0 8.757s done=8
+frame 1013: exit=0 15.426s done=9
+frame 1104: exit=0 16.252s done=10
+frame 803: exit=0 17.224s done=11
+frame 882: exit=0 17.247s done=12
+frame 762: exit=0 18.754s done=13
+frame 1161: exit=0 11.658s done=14
