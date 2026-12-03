@@ -1,0 +1,826 @@
+{
+  "schema": "bunker-rebuild/structural-rms@1",
+  "prior": "28 mm / 560 px disclosed",
+  "method": "built bunker_set anchors from layout.json projected through camera_basis(shots.json); targets = Hough horizontal/vertical peak scanlines from analysis stills (measurement only)",
+  "rows": [
+    {
+      "shot": 1,
+      "structural_rms_px_ref": 1142.29,
+      "landmarks": [
+        {
+          "name": "stair_tread_edge",
+          "world": [
+            0.0,
+            0.0,
+            0.851
+          ],
+          "measured_px_ref": [
+            1344.0,
+            716.0
+          ],
+          "projected_px_ref": [
+            421.01,
+            1680.17
+          ],
+          "residual_px_ref": [
+            -922.99,
+            964.17
+          ]
+        },
+        {
+          "name": "stair_top_edge",
+          "world": [
+            0.0,
+            2.836,
+            4.254
+          ],
+          "measured_px_ref": [
+            1344.0,
+            360.0
+          ],
+          "projected_px_ref": [
+            326.15,
+            873.53
+          ],
+          "residual_px_ref": [
+            -1017.85,
+            513.53
+          ]
+        },
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            1344.0,
+            16.0
+          ],
+          "projected_px_ref": [
+            462.81,
+            2008.8
+          ],
+          "residual_px_ref": [
+            -881.19,
+            1992.8
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "structural_rms_px_ref": 10000.0,
+      "landmarks": [
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            1308.0,
+            540.0
+          ],
+          "projected_px_ref": null,
+          "residual_px_ref": [
+            10000.0,
+            10000.0
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "structural_rms_px_ref": 1040.71,
+      "landmarks": [
+        {
+          "name": "stair_tread_edge",
+          "world": [
+            0.0,
+            0.0,
+            0.851
+          ],
+          "measured_px_ref": [
+            1300.0,
+            540.0
+          ],
+          "projected_px_ref": [
+            -27.97,
+            426.32
+          ],
+          "residual_px_ref": [
+            -1327.97,
+            -113.68
+          ]
+        },
+        {
+          "name": "stair_top_edge",
+          "world": [
+            0.0,
+            2.836,
+            4.254
+          ],
+          "measured_px_ref": [
+            1300.0,
+            652.0
+          ],
+          "projected_px_ref": [
+            -328.01,
+            -29.83
+          ],
+          "residual_px_ref": [
+            -1628.01,
+            -681.83
+          ]
+        },
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            1300.0,
+            680.0
+          ],
+          "projected_px_ref": [
+            41.58,
+            528.08
+          ],
+          "residual_px_ref": [
+            -1258.42,
+            -151.92
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 4,
+      "structural_rms_px_ref": 612.95,
+      "landmarks": [
+        {
+          "name": "stair_tread_edge",
+          "world": [
+            0.0,
+            0.0,
+            0.851
+          ],
+          "measured_px_ref": [
+            80.0,
+            808.0
+          ],
+          "projected_px_ref": [
+            369.37,
+            1204.75
+          ],
+          "residual_px_ref": [
+            289.37,
+            396.75
+          ]
+        },
+        {
+          "name": "stair_top_edge",
+          "world": [
+            0.0,
+            2.836,
+            4.254
+          ],
+          "measured_px_ref": [
+            80.0,
+            536.0
+          ],
+          "projected_px_ref": [
+            243.93,
+            746.58
+          ],
+          "residual_px_ref": [
+            163.93,
+            210.58
+          ]
+        },
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            80.0,
+            52.0
+          ],
+          "projected_px_ref": [
+            429.35,
+            1401.01
+          ],
+          "residual_px_ref": [
+            349.35,
+            1349.01
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 5,
+      "structural_rms_px_ref": 905.93,
+      "landmarks": [
+        {
+          "name": "stair_tread_edge",
+          "world": [
+            0.0,
+            0.0,
+            0.851
+          ],
+          "measured_px_ref": [
+            1312.0,
+            716.0
+          ],
+          "projected_px_ref": [
+            341.66,
+            1654.51
+          ],
+          "residual_px_ref": [
+            -970.34,
+            938.51
+          ]
+        },
+        {
+          "name": "stair_top_edge",
+          "world": [
+            0.0,
+            2.836,
+            4.254
+          ],
+          "measured_px_ref": [
+            1312.0,
+            360.0
+          ],
+          "projected_px_ref": [
+            218.96,
+            945.82
+          ],
+          "residual_px_ref": [
+            -1093.04,
+            585.82
+          ]
+        },
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            1312.0,
+            1072.0
+          ],
+          "projected_px_ref": [
+            390.02,
+            1916.92
+          ],
+          "residual_px_ref": [
+            -921.98,
+            844.92
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 6,
+      "structural_rms_px_ref": 638.34,
+      "landmarks": [
+        {
+          "name": "doorway_jamb_south",
+          "world": [
+            2.836,
+            -3.606,
+            1.1
+          ],
+          "measured_px_ref": [
+            1344.0,
+            860.0
+          ],
+          "projected_px_ref": [
+            483.68,
+            959.09
+          ],
+          "residual_px_ref": [
+            -860.32,
+            99.09
+          ]
+        },
+        {
+          "name": "doorway_jamb_north",
+          "world": [
+            2.836,
+            -2.472,
+            1.1
+          ],
+          "measured_px_ref": [
+            1344.0,
+            648.0
+          ],
+          "projected_px_ref": [
+            601.73,
+            969.57
+          ],
+          "residual_px_ref": [
+            -742.27,
+            321.57
+          ]
+        },
+        {
+          "name": "doorway_lintel",
+          "world": [
+            2.836,
+            -3.039,
+            2.128
+          ],
+          "measured_px_ref": [
+            1344.0,
+            216.0
+          ],
+          "projected_px_ref": [
+            551.23,
+            857.91
+          ],
+          "residual_px_ref": [
+            -792.77,
+            641.91
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 7,
+      "structural_rms_px_ref": 877.41,
+      "landmarks": [
+        {
+          "name": "stair_tread_edge",
+          "world": [
+            0.0,
+            0.0,
+            0.851
+          ],
+          "measured_px_ref": [
+            1308.0,
+            808.0
+          ],
+          "projected_px_ref": [
+            403.3,
+            1450.51
+          ],
+          "residual_px_ref": [
+            -904.7,
+            642.51
+          ]
+        },
+        {
+          "name": "stair_top_edge",
+          "world": [
+            0.0,
+            2.836,
+            4.254
+          ],
+          "measured_px_ref": [
+            1308.0,
+            268.0
+          ],
+          "projected_px_ref": [
+            310.66,
+            754.99
+          ],
+          "residual_px_ref": [
+            -997.34,
+            486.99
+          ]
+        },
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            1308.0,
+            536.0
+          ],
+          "projected_px_ref": [
+            442.84,
+            1722.34
+          ],
+          "residual_px_ref": [
+            -865.16,
+            1186.34
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 8,
+      "structural_rms_px_ref": 488.25,
+      "landmarks": [
+        {
+          "name": "cover_cap",
+          "world": [
+            -1.278,
+            -2.291,
+            1.593
+          ],
+          "measured_px_ref": [
+            1308.0,
+            276.0
+          ],
+          "projected_px_ref": [
+            744.12,
+            91.47
+          ],
+          "residual_px_ref": [
+            -563.88,
+            -184.53
+          ]
+        },
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            1308.0,
+            716.0
+          ],
+          "projected_px_ref": [
+            560.64,
+            508.66
+          ],
+          "residual_px_ref": [
+            -747.36,
+            -207.34
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 9,
+      "structural_rms_px_ref": 10000.0,
+      "landmarks": [
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            1308.0,
+            356.0
+          ],
+          "projected_px_ref": null,
+          "residual_px_ref": [
+            10000.0,
+            10000.0
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 10,
+      "structural_rms_px_ref": 1222.66,
+      "landmarks": [
+        {
+          "name": "parapet_top",
+          "world": [
+            0.0,
+            2.836,
+            4.862
+          ],
+          "measured_px_ref": [
+            1308.0,
+            808.0
+          ],
+          "projected_px_ref": [
+            62.17,
+            1184.75
+          ],
+          "residual_px_ref": [
+            -1245.83,
+            376.75
+          ]
+        },
+        {
+          "name": "parapet_corner",
+          "world": [
+            -2.836,
+            2.836,
+            4.862
+          ],
+          "measured_px_ref": [
+            1308.0,
+            268.0
+          ],
+          "projected_px_ref": [
+            -819.43,
+            1342.12
+          ],
+          "residual_px_ref": [
+            -2127.43,
+            1074.12
+          ]
+        },
+        {
+          "name": "cover_cap",
+          "world": [
+            -1.283,
+            -3.456,
+            1.754
+          ],
+          "measured_px_ref": [
+            1308.0,
+            540.0
+          ],
+          "projected_px_ref": [
+            100.25,
+            910.08
+          ],
+          "residual_px_ref": [
+            -1207.75,
+            370.08
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 11,
+      "structural_rms_px_ref": 869.49,
+      "landmarks": [
+        {
+          "name": "parapet_top",
+          "world": [
+            0.0,
+            2.836,
+            4.862
+          ],
+          "measured_px_ref": [
+            1304.0,
+            536.0
+          ],
+          "projected_px_ref": [
+            379.52,
+            1130.5
+          ],
+          "residual_px_ref": [
+            -924.48,
+            594.5
+          ]
+        },
+        {
+          "name": "parapet_corner",
+          "world": [
+            -2.836,
+            2.836,
+            4.862
+          ],
+          "measured_px_ref": [
+            1304.0,
+            808.0
+          ],
+          "projected_px_ref": [
+            208.04,
+            1114.66
+          ],
+          "residual_px_ref": [
+            -1095.96,
+            306.66
+          ]
+        },
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            1304.0,
+            268.0
+          ],
+          "projected_px_ref": [
+            734.02,
+            1574.87
+          ],
+          "residual_px_ref": [
+            -569.98,
+            1306.87
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 12,
+      "structural_rms_px_ref": 663.09,
+      "landmarks": [
+        {
+          "name": "parapet_top",
+          "world": [
+            0.0,
+            2.836,
+            4.862
+          ],
+          "measured_px_ref": [
+            1292.0,
+            808.0
+          ],
+          "projected_px_ref": [
+            387.16,
+            708.85
+          ],
+          "residual_px_ref": [
+            -904.84,
+            -99.15
+          ]
+        },
+        {
+          "name": "parapet_corner",
+          "world": [
+            -2.836,
+            2.836,
+            4.862
+          ],
+          "measured_px_ref": [
+            1292.0,
+            140.0
+          ],
+          "projected_px_ref": [
+            245.24,
+            689.0
+          ],
+          "residual_px_ref": [
+            -1046.76,
+            549.0
+          ]
+        },
+        {
+          "name": "cover_cap",
+          "world": [
+            -1.283,
+            -4.602,
+            1.754
+          ],
+          "measured_px_ref": [
+            1292.0,
+            536.0
+          ],
+          "projected_px_ref": [
+            801.88,
+            951.03
+          ],
+          "residual_px_ref": [
+            -490.12,
+            415.03
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 13,
+      "structural_rms_px_ref": 667.33,
+      "landmarks": [
+        {
+          "name": "parapet_top",
+          "world": [
+            0.0,
+            2.836,
+            4.862
+          ],
+          "measured_px_ref": [
+            80.0,
+            716.0
+          ],
+          "projected_px_ref": [
+            371.31,
+            1184.35
+          ],
+          "residual_px_ref": [
+            291.31,
+            468.35
+          ]
+        },
+        {
+          "name": "parapet_corner",
+          "world": [
+            -2.836,
+            2.836,
+            4.862
+          ],
+          "measured_px_ref": [
+            80.0,
+            272.0
+          ],
+          "projected_px_ref": [
+            93.24,
+            1143.25
+          ],
+          "residual_px_ref": [
+            13.24,
+            871.25
+          ]
+        },
+        {
+          "name": "landing_edge",
+          "world": [
+            0.0,
+            -0.81,
+            0.0
+          ],
+          "measured_px_ref": [
+            80.0,
+            360.0
+          ],
+          "projected_px_ref": [
+            569.48,
+            1530.01
+          ],
+          "residual_px_ref": [
+            489.48,
+            1170.01
+          ]
+        }
+      ]
+    },
+    {
+      "shot": 14,
+      "structural_rms_px_ref": 331.61,
+      "landmarks": [
+        {
+          "name": "doorway_jamb_south",
+          "world": [
+            2.836,
+            -3.606,
+            1.1
+          ],
+          "measured_px_ref": [
+            80.0,
+            808.0
+          ],
+          "projected_px_ref": [
+            402.07,
+            320.37
+          ],
+          "residual_px_ref": [
+            322.07,
+            -487.63
+          ]
+        },
+        {
+          "name": "doorway_jamb_north",
+          "world": [
+            2.836,
+            -2.472,
+            1.1
+          ],
+          "measured_px_ref": [
+            80.0,
+            536.0
+          ],
+          "projected_px_ref": [
+            446.83,
+            303.9
+          ],
+          "residual_px_ref": [
+            366.83,
+            -232.1
+          ]
+        },
+        {
+          "name": "doorway_lintel",
+          "world": [
+            2.836,
+            -3.039,
+            2.128
+          ],
+          "measured_px_ref": [
+            80.0,
+            268.0
+          ],
+          "projected_px_ref": [
+            412.03,
+            128.02
+          ],
+          "residual_px_ref": [
+            332.03,
+            -139.98
+          ]
+        }
+      ]
+    }
+  ],
+  "mean_rms_px_ref": 2104.29
+}
