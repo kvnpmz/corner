@@ -1,0 +1,247 @@
+{
+  "done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "engine": "BLENDER_EEVEE",
+  "inputs": {
+    "budget_sha256": "16482e1e741a36e669d368ef5765ab71880f43ec2d497ba8261f589fb73b96af",
+    "build_audit2_sha256": "b76cc3c3fc9afd3f4e7d9c9af7aa27287bcdb9419e35aefd64f79aa17fa4ef56",
+    "contract_sha256": "741b2056e26001a7f5eb8ff3dc97ddd0f681cf0f4279e2ed3289c9ff4c1f91ef",
+    "layout_sha256": "e88b7cc918d2a519cac9383cd37018691d7fd347ee7ca7fc9aa0668ac39faab6",
+    "pre_still_evidence_sha256": "d05957a92587ac96843727170eee790ad24b8eacfc923cc99e67e2943d7c2fe5",
+    "shots2_sha256": "3e2a09ec42c15bc449a49a84c990182f013e3b6ef9418a47e2fac043e52030b8",
+    "staging2_sha256": "1c26f0b4a2b4e72cd2d91d2d7fbf5082f80c9c710536952e211d6b8f5c72b335"
+  },
+  "limit_seconds": 285.0,
+  "pass": 3,
+  "resolution": [
+    720,
+    1280
+  ],
+  "samples": 16,
+  "shot_range": "1-7",
+  "shots": {
+    "1": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "stand_aim",
+          "position_mid": [
+            0.04,
+            2.42,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 757520,
+      "camera_dot_solved": 0.9999998863786459,
+      "camera_position": [
+        -3.148562,
+        3.091877,
+        5.164465
+      ],
+      "exit_code": 0,
+      "frame": 6,
+      "landmark_rms_px": 6.774338,
+      "lens_mm": 26.242988,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00006.png",
+      "png_sha256": "ef468d6d37b04de3eb59f37d648555a1c4a0c594bf96168ed7c025105bc36156",
+      "roll_deg": 4.583662,
+      "seconds": 6.622,
+      "shot": 1
+    },
+    "2": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "whip",
+          "position_mid": [
+            -0.04,
+            2.5,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 718868,
+      "camera_dot_solved": 0.999999925494194,
+      "camera_position": [
+        -4.29558,
+        3.178793,
+        5.334528
+      ],
+      "exit_code": 0,
+      "frame": 130,
+      "landmark_rms_px": 6.590587,
+      "lens_mm": 21.926952,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00130.png",
+      "png_sha256": "6659163a4f38a1b69ced21154b4d9ad56c38b5e64b15f7d25e044c4bc3050fdf",
+      "roll_deg": -4.583662,
+      "seconds": 3.037,
+      "shot": 2
+    },
+    "3": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim_crouch",
+          "position_mid": [
+            -1.1,
+            -5.4889,
+            0.0
+          ]
+        }
+      ],
+      "bytes": 852272,
+      "camera_dot_solved": 1.000000011175871,
+      "camera_position": [
+        -0.5,
+        -6.10857,
+        2.6
+      ],
+      "exit_code": 0,
+      "frame": 174,
+      "landmark_rms_px": 0.802268,
+      "lens_mm": 34.151435,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00174.png",
+      "png_sha256": "f820dafc7485a25f53856efb264478bd0d7ecdb87509dbe8274544c7e7927201",
+      "roll_deg": -4.583662,
+      "seconds": 3.035,
+      "shot": 3
+    },
+    "4": {
+      "actors": [],
+      "bytes": 753312,
+      "camera_dot_solved": 0.9999999757856131,
+      "camera_position": [
+        -1.538844,
+        -6.103241,
+        3.398813
+      ],
+      "exit_code": 0,
+      "frame": 230,
+      "landmark_rms_px": 7.903512,
+      "lens_mm": 31.272477,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00230.png",
+      "png_sha256": "e149094555bbc5d2a4ec78d2fab49e4adecd2f9aa225aa068552a2a174dd7d0c",
+      "roll_deg": 0.0,
+      "seconds": 2.935,
+      "shot": 4
+    },
+    "5": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "crouch_creep",
+          "position_mid": [
+            -0.45,
+            1.7,
+            2.7729
+          ]
+        }
+      ],
+      "bytes": 729948,
+      "camera_dot_solved": 1.0,
+      "camera_position": [
+        2.190021,
+        -4.011066,
+        4.69425
+      ],
+      "exit_code": 0,
+      "frame": 293,
+      "landmark_rms_px": 9.61086,
+      "lens_mm": 23.973238,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00293.png",
+      "png_sha256": "40264d1cb7f4fc78b0058cdb18945d4619c934493f0a4fa47de032ca57e69cd8",
+      "roll_deg": 4.583662,
+      "seconds": 4.069,
+      "shot": 5
+    },
+    "6": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim",
+          "position_mid": [
+            2.28,
+            -3.05,
+            0.0
+          ]
+        }
+      ],
+      "bytes": 776094,
+      "camera_dot_solved": 1.0000000149011612,
+      "camera_position": [
+        -3.341192,
+        0.42236,
+        5.163035
+      ],
+      "exit_code": 0,
+      "frame": 362,
+      "landmark_rms_px": 3.764545,
+      "lens_mm": 24.479816,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00362.png",
+      "png_sha256": "1b62bf93b85f299e70a8415ccabe8d6c63f1692cbd96318b8617ec4114fd826a",
+      "roll_deg": 4.583662,
+      "seconds": 3.872,
+      "shot": 6
+    },
+    "7": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "run",
+          "position_mid": [
+            0.0,
+            2.4,
+            4.254
+          ]
+        },
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim",
+          "position_mid": [
+            -1.046548,
+            3.103616,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 767843,
+      "camera_dot_solved": 0.9999999145511538,
+      "camera_position": [
+        -3.327353,
+        2.987714,
+        5.208015
+      ],
+      "exit_code": 0,
+      "frame": 521,
+      "landmark_rms_px": 5.792381,
+      "lens_mm": 27.93429,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00521.png",
+      "png_sha256": "14e125793ddef72c562884be1bafc3dc42440ddcc89c94c66b0daf017f795c74",
+      "roll_deg": 4.583662,
+      "seconds": 3.797,
+      "shot": 7
+    }
+  }
+}

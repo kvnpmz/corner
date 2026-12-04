@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/usr/sbin/blender",
+    "-b",
+    "--factory-startup",
+    "--python",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/render_stills.py",
+    "--",
+    "--render-pass",
+    "1",
+    "--shots",
+    "1-7",
+    "--out",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills",
+    "--checkpoint",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/render_pass_01.json",
+    "--max-seconds",
+    "285"
+  ],
+  "cwd": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13",
+  "elapsed_seconds": 0.49,
+  "exit_code": 0,
+  "name": "render_pass01_chunk1_go",
+  "started_utc": "2026-12-04T02:02:00Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/render_stills.py\", line 245, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/render_stills.py\", line 165, in main\n    world = build_real_set.build_world(build_real_set.load_inputs()[0], raw_layout, audit)\n  File \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/scene/build_real_set.py\", line 462, in build_world\n    sources = import_glbs(by_id)\n  File \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/scene/build_real_set.py\", line 267, in import_glbs\n    path = ASSET_DIR / entry[\"file\"]\n                       ~~~~~^^^^^^^^\nKeyError: 'file'\n",
+  "stdout": "00:00.015  translation      | WARNING Falling back to standard locale (\"C\")\nBUILD_IMPORTS_DONE\nBlender 5.0.0\n\nBlender quit\n",
+  "timed_out": false,
+  "timeout_seconds": 300
+}

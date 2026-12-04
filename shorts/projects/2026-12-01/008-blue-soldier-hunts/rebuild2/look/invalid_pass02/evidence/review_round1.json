@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/review_stills.py"
+  ],
+  "cwd": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13",
+  "elapsed_seconds": 2.915,
+  "exit_code": 1,
+  "name": "review_round1",
+  "started_utc": "2026-12-04T02:05:07Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/review_stills.py\", line 210, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/review_stills.py\", line 158, in main\n    manifest = make_score_manifest()\n  File \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/review_stills.py\", line 132, in make_score_manifest\n    ends = {int(s[\"shot\"]): float(s[\"ref_t1\"]) for s in REFERENCE[\"shots\"]}\n                ~^^^^^^^^\nKeyError: 'shot'\n",
+  "stdout": "",
+  "timed_out": false,
+  "timeout_seconds": 300
+}

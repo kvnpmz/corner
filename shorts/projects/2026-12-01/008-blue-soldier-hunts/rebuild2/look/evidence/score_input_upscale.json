@@ -1,0 +1,102 @@
+{
+  "files": [
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00006.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00006.png",
+      "source_sha256": "ef468d6d37b04de3eb59f37d648555a1c4a0c594bf96168ed7c025105bc36156",
+      "surrogate_sha256": "503f90468b952929eada79ebc771b2ca036d88f8aaca209a431e8cd8967ad565"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00130.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00130.png",
+      "source_sha256": "6659163a4f38a1b69ced21154b4d9ad56c38b5e64b15f7d25e044c4bc3050fdf",
+      "surrogate_sha256": "887276bf8feb466a7e4b829d601bed95a62e83d4e0198330baa3335ff6351b7b"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00174.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00174.png",
+      "source_sha256": "f820dafc7485a25f53856efb264478bd0d7ecdb87509dbe8274544c7e7927201",
+      "surrogate_sha256": "1a1d796094c5e110408d87d5ef9b1485b6ee917072fe4fb9d4dfa5e953832b14"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00230.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00230.png",
+      "source_sha256": "e149094555bbc5d2a4ec78d2fab49e4adecd2f9aa225aa068552a2a174dd7d0c",
+      "surrogate_sha256": "b5207606b580d9d5d21352e3825c2687e5e835212cefcd0127b554b53ae16e51"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00293.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00293.png",
+      "source_sha256": "40264d1cb7f4fc78b0058cdb18945d4619c934493f0a4fa47de032ca57e69cd8",
+      "surrogate_sha256": "f6cbc5167a603fc6881289931d46cf81eab36e6b9861db76c103fed0c3018cf1"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00362.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00362.png",
+      "source_sha256": "1b62bf93b85f299e70a8415ccabe8d6c63f1692cbd96318b8617ec4114fd826a",
+      "surrogate_sha256": "e6d5592fde70eeca5acfe9b6fa71c3e730f8add6a5b0a5a2cd12068ebd787a22"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00521.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00521.png",
+      "source_sha256": "14e125793ddef72c562884be1bafc3dc42440ddcc89c94c66b0daf017f795c74",
+      "surrogate_sha256": "20efbd68f642a39221d4ab823196fc5b133a39475baa1973041151ad96254c6d"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00708.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00708.png",
+      "source_sha256": "67ccbf396b33d3a00404aa3537cd4453f32ebacb21f64aa2470945cc12f706fa",
+      "surrogate_sha256": "23f9b95d3309eb213a245fe14b6861586597a7ce6be1441245290f0d83180a86"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00762.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00762.png",
+      "source_sha256": "d42ce1a0b153dd410e37fb1ba0331870dcbaeb78961f2a71d53f6c3ac4470be7",
+      "surrogate_sha256": "fbf0393055d366daee190e52da6a29ecf4a37beb719844a8907bc097d0472789"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00803.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00803.png",
+      "source_sha256": "19bee43015e8517c278450eb0842fedc83bfce6c46082e4f6861ee4750c58d3c",
+      "surrogate_sha256": "0bf5fa014934e8e0e9271e4ecd81a4e036a4d4b5426a18415b33b7cc0e8a43c5"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_00882.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_00882.png",
+      "source_sha256": "428df901a4ba92abac1f198a5526f128a7b359c5d65e7a878ce978a043415d0a",
+      "surrogate_sha256": "eafbf8b7ea770ffc5ffefbe1e9d69b7e1817fb7b945eb646413a878d9a2e33af"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_01013.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_01013.png",
+      "source_sha256": "55b267f11def2a2cfed38b3a891a0187688c0b670f4e1eb8dc00f1cf37b4efd9",
+      "surrogate_sha256": "549bd48be51f0e5da9a2d3e4585a0b8379c035833086cc08ac031ba47a997944"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_01104.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_01104.png",
+      "source_sha256": "878755762fcb49ef90e0ee710660e775afd343553a1e53740802c3db1b988f38",
+      "surrogate_sha256": "ac157295401f50b6e4ef820400e4b7137c7e59b92f9e4acf2093e7c7903f7268"
+    },
+    {
+      "scoring_surrogate": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/score_inputs/f_01161.png",
+      "source": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills_corrected/f_01161.png",
+      "source_sha256": "0d998f84861519478c8da1a66317040592fc0e707b7c73f861ef5bfef660a42c",
+      "surrogate_sha256": "7a5f1c2d730a8f8e8d20beddc5a1b0e455b009e0ef133cfd620e1299943e6679"
+    }
+  ],
+  "generated_stills": "720x1280 from Blender pass 3",
+  "measure_sha256": "2e7dfb2af38654b1834de404ac94a9f25632fe49d86d18f106542cd9b7ff351c",
+  "output_manifest": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/score_manifest_v3_scaled.json",
+  "output_manifest_sha256": "5f3221b091da86f6ebd0858641810fa0898005055f9f647c1603b1d545146108",
+  "purpose": "scoring-only size adaptation; frozen measure.py unchanged",
+  "reference_pixels_used": false,
+  "render_input_used": false,
+  "resize": "unmodified rebuild/metrics/measure.py resize_rgb (centre-aligned bilinear, rint/clip)",
+  "scoring_surrogate_size": [
+    1080,
+    1920
+  ],
+  "source_manifest": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t16/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/score_manifest_v3.json",
+  "source_manifest_sha256": "55e7151738611f7b99fade90ec313e948d9ce2eae78afc0af493c109f39e31f3"
+}
