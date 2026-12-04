@@ -1,0 +1,21 @@
+SHOT 01 dot=1.000000 rms=6.77px lens=26.24mm groups=6 samples=33
+SHOT 02 dot=1.000000 rms=6.59px lens=21.93mm groups=3 samples=11
+SHOT 03 dot=1.000000 rms=0.80px lens=34.15mm groups=3 samples=14
+SHOT 04 dot=1.000000 rms=7.90px lens=31.27mm groups=5 samples=26
+SHOT 05 dot=1.000000 rms=4.64px lens=37.47mm groups=3 samples=10
+SHOT 06 dot=1.000000 rms=3.76px lens=24.48mm groups=6 samples=34
+SHOT 07 dot=1.000000 rms=5.79px lens=27.93mm groups=7 samples=49
+SHOT 08 dot=1.000000 rms=6.52px lens=39.93mm groups=5 samples=48
+SHOT 09 dot=1.000000 rms=1.22px lens=20.46mm groups=3 samples=7
+SHOT 10 dot=1.000000 rms=4.55px lens=58.73mm groups=2 samples=5
+SHOT 11 dot=1.000000 rms=22.92px lens=18.84mm groups=3 samples=9
+SHOT 12 dot=1.000000 rms=4.83px lens=28.54mm groups=5 samples=41
+SHOT 13 dot=1.000000 rms=0.97px lens=54.43mm groups=1 samples=2
+SHOT 14 dot=1.000000 rms=2.26px lens=19.63mm groups=5 samples=39
+RESTAGE 07 red -> [-1.046548, 3.103616, 4.254]
+RESTAGE 08 blue -> [0.7, -2.5, 0.0]
+RESTAGE 10 red -> [1.112261, 3.039864, 4.254]
+RESTAGE 11 red -> [-0.5, 2.9, 4.254]
+RESTAGE 12 red -> [0.064308, 3.030732, 4.254]
+RESTAGE 13 red -> [2.0, 4.36, 6.26311]
+{"max_rms_px": 22.923149, "min_dot": 1.0, "shots": 14, "shots2_sha256": "58a4a7ec8e829264f90b4ffc42feaa629757fc274f81519046ef410ace0a241f"}
