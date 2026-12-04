@@ -1,0 +1,46 @@
+{
+  "canonical_paths": {
+    "generated_pngs": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/stills/ (14 PNGs, canonical)",
+    "new_scripts": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/*.py (canonical)",
+    "scores_reports_evidence": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/score/ (canonical; final/ copies are read-only duplicates)",
+    "scoring_surrogates": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/score_inputs/ (canonical)"
+  },
+  "evaluate_exit_code": 2,
+  "evaluate_status": "HOLD",
+  "extra_stills": 0,
+  "final_still_count": 14,
+  "gate_rerun_note": "Pre-render gate was re-run with the final g3_scene_overlay.py SHA after the wrapper repairs and before the first successful still; it passed 14/14, and the regenerated pre_render_gate.json(+.sha256) and PRE_RENDER_GATE.md are committed.",
+  "measure_exit_code": 2,
+  "overall": {
+    "overall_actor_iou": 0.025692714086643077,
+    "overall_chroma": 0.792013271865766,
+    "overall_edge": 0.0,
+    "overall_ssim": 0.6624079299788521,
+    "overall_thumbnail": 1.4437671208055491,
+    "per_shot_min_edge": 0.0,
+    "per_shot_min_ssim": 0.43482113699096747,
+    "two_time": 1.0
+  },
+  "sheets": [
+    {
+      "exit_code": 0,
+      "layout": "14 generated stills, 4x4",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/sheets/overview_14_generated.jpg",
+      "sha256": "32895a9aba2cb6e377ed7f96f1740359a45dd570ccec23dff7f8d09dfe7d916c"
+    },
+    {
+      "exit_code": 0,
+      "layout": "generated left / reference right, shots 1-7",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/sheets/compare_a.jpg",
+      "sha256": "3a611dbfd3c0788622f2a1bf9fc9b5e7f07536f28d200b2237fb0c1841467f6f"
+    },
+    {
+      "exit_code": 0,
+      "layout": "generated left / reference right, shots 8-14",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/sheets/compare_b.jpg",
+      "sha256": "10c7850fe6eda59e51f309218a0399da29d1033472d0f7936f8e508bbe0266d8"
+    }
+  ],
+  "stills": 14,
+  "verdict": "DID-NOT-MEET"
+}

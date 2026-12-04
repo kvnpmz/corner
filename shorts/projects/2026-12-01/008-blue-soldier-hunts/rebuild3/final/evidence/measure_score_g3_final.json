@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/run_measure.py",
+    "score",
+    "--contract",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json",
+    "--manifest",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/score_manifest_g3.json"
+  ],
+  "cwd": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21",
+  "elapsed_seconds": 70.062,
+  "exit_code": 2,
+  "name": "measure_score_g3_final",
+  "started_utc": "2026-12-04T09:21:30Z",
+  "stdout_path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/evidence/measure_score_g3_final_stdout.txt",
+  "timed_out": false,
+  "within_330s": true
+}

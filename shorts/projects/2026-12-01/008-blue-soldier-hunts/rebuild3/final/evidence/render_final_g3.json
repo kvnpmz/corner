@@ -1,0 +1,537 @@
+{
+  "done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "engine": "BLENDER_EEVEE",
+  "inputs": {
+    "budget_sha256": "16482e1e741a36e669d368ef5765ab71880f43ec2d497ba8261f589fb73b96af",
+    "build_audit2_sha256": "b76cc3c3fc9afd3f4e7d9c9af7aa27287bcdb9419e35aefd64f79aa17fa4ef56",
+    "contract_sha256": "741b2056e26001a7f5eb8ff3dc97ddd0f681cf0f4279e2ed3289c9ff4c1f91ef",
+    "layout_sha256": "e88b7cc918d2a519cac9383cd37018691d7fd347ee7ca7fc9aa0668ac39faab6",
+    "pre_still_evidence_sha256": "d05957a92587ac96843727170eee790ad24b8eacfc923cc99e67e2943d7c2fe5",
+    "shots2_sha256": "3e2a09ec42c15bc449a49a84c990182f013e3b6ef9418a47e2fac043e52030b8",
+    "staging2_sha256": "1c26f0b4a2b4e72cd2d91d2d7fbf5082f80c9c710536952e211d6b8f5c72b335"
+  },
+  "limit_seconds": 300.0,
+  "pass": 3,
+  "resolution": [
+    720,
+    1280
+  ],
+  "samples": 16,
+  "shot_range": "1-7",
+  "shots": {
+    "1": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "stand_aim",
+          "position_mid": [
+            0.04,
+            2.42,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 861435,
+      "camera_dot_solved": 0.9999998863786459,
+      "camera_position": [
+        -3.148562,
+        3.091877,
+        5.164465
+      ],
+      "exit_code": 0,
+      "frame": 6,
+      "landmark_rms_px": 6.774338,
+      "lens_mm": 26.242988,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00006.png",
+      "png_sha256": "999eec0441336bd3049657525ddcfa736bacfc48b4ef9da7743e90f498e0ec81",
+      "roll_deg": 4.583662,
+      "seconds": 1.755,
+      "shot": 1
+    },
+    "10": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "cover_lean",
+          "position_mid": [
+            1.68541,
+            3.24,
+            4.254
+          ]
+        },
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim",
+          "position_mid": [
+            1.112261,
+            3.039864,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 809336,
+      "camera_dot_solved": 0.9999998696148396,
+      "camera_position": [
+        3.588913,
+        -4.424999,
+        6.181046
+      ],
+      "exit_code": 0,
+      "frame": 803,
+      "landmark_rms_px": 4.546056,
+      "lens_mm": 58.733294,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00803.png",
+      "png_sha256": "9d8eb6439ebae5512080046c6721c4c59eb7d2561232ffc91f8ec447cee9068d",
+      "roll_deg": 4.583662,
+      "seconds": 1.419,
+      "shot": 10
+    },
+    "11": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "aim",
+          "position_mid": [
+            -0.4,
+            3.2,
+            4.254
+          ]
+        },
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim_up",
+          "position_mid": [
+            -0.5,
+            2.9,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 844814,
+      "camera_dot_solved": 1.0000000481886673,
+      "camera_position": [
+        -4.083955,
+        2.489623,
+        5.864497
+      ],
+      "exit_code": 0,
+      "frame": 882,
+      "landmark_rms_px": 22.923149,
+      "lens_mm": 18.839415,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00882.png",
+      "png_sha256": "86b4081b44321379152dfc71dd1667fb76169bd1bb938d9edb8a22a34e62e7f8",
+      "roll_deg": -4.583662,
+      "seconds": 1.417,
+      "shot": 11
+    },
+    "12": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "run",
+          "position_mid": [
+            0.0,
+            3.25,
+            4.254
+          ]
+        },
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim_up",
+          "position_mid": [
+            0.064308,
+            3.030732,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 897918,
+      "camera_dot_solved": 1.000000026077032,
+      "camera_position": [
+        -3.21087,
+        2.988765,
+        5.729079
+      ],
+      "exit_code": 0,
+      "frame": 1013,
+      "landmark_rms_px": 4.825353,
+      "lens_mm": 28.542094,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_01013.png",
+      "png_sha256": "aa882872cfcf29e375dae1a5532ee434b7059c14a63fc477172bd2ea04390699",
+      "roll_deg": 4.583662,
+      "seconds": 1.706,
+      "shot": 12
+    },
+    "13": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "leap",
+          "position_mid": [
+            0.2,
+            3.65,
+            4.8
+          ]
+        },
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim",
+          "position_mid": [
+            0.7,
+            2.9,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 804162,
+      "camera_dot_solved": 1.000000149011612,
+      "camera_position": [
+        4.27074,
+        -3.169963,
+        4.494802
+      ],
+      "exit_code": 0,
+      "frame": 1104,
+      "landmark_rms_px": 1.179613,
+      "lens_mm": 60.0,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_01104.png",
+      "png_sha256": "e75b1056f84f27a15aea6928b100f75eb166887d6a4a58087b417a3e5715b973",
+      "roll_deg": 0.0,
+      "seconds": 1.475,
+      "shot": 13
+    },
+    "14": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "thrown_back",
+          "position_mid": [
+            2.15,
+            -3.35,
+            0.0
+          ]
+        }
+      ],
+      "bytes": 997295,
+      "camera_dot_solved": 1.0000000149011612,
+      "camera_position": [
+        -0.939729,
+        -5.661531,
+        0.6525
+      ],
+      "exit_code": 0,
+      "frame": 1161,
+      "landmark_rms_px": 2.260484,
+      "lens_mm": 19.625816,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_01161.png",
+      "png_sha256": "f6cae0034d91b7d9d560534b8c0e95c7af11710b2a9e2aa29f24b4944062edf7",
+      "roll_deg": 0.0,
+      "seconds": 1.795,
+      "shot": 14
+    },
+    "2": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "whip",
+          "position_mid": [
+            -0.04,
+            2.5,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 826874,
+      "camera_dot_solved": 0.999999925494194,
+      "camera_position": [
+        -4.29558,
+        3.178793,
+        5.334528
+      ],
+      "exit_code": 0,
+      "frame": 130,
+      "landmark_rms_px": 6.590587,
+      "lens_mm": 21.926952,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00130.png",
+      "png_sha256": "145c8e3cd79db20fac7eec58e6e30c8bb9436cb10fe217f951adba02c35be39a",
+      "roll_deg": -4.583662,
+      "seconds": 1.372,
+      "shot": 2
+    },
+    "3": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim_crouch",
+          "position_mid": [
+            -1.1,
+            -5.4889,
+            0.0
+          ]
+        }
+      ],
+      "bytes": 955642,
+      "camera_dot_solved": 1.000000011175871,
+      "camera_position": [
+        -0.5,
+        -6.10857,
+        2.6
+      ],
+      "exit_code": 0,
+      "frame": 174,
+      "landmark_rms_px": 0.802268,
+      "lens_mm": 34.151435,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00174.png",
+      "png_sha256": "a5713ac17fd660a000fd721455961c9d51dbd9b8bb2c1cd4885bcf15b2a1b6b7",
+      "roll_deg": -4.583662,
+      "seconds": 1.573,
+      "shot": 3
+    },
+    "4": {
+      "actors": [],
+      "bytes": 819608,
+      "camera_dot_solved": 0.9999999757856131,
+      "camera_position": [
+        -1.538844,
+        -6.103241,
+        3.398813
+      ],
+      "exit_code": 0,
+      "frame": 230,
+      "landmark_rms_px": 7.903512,
+      "lens_mm": 31.272477,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00230.png",
+      "png_sha256": "a5b674778065e94ac16d50a8c5c665727bdb3a037aae28d32c0c8dd5c5fbdfa0",
+      "roll_deg": 0.0,
+      "seconds": 1.413,
+      "shot": 4
+    },
+    "5": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "crouch_creep",
+          "position_mid": [
+            -0.45,
+            1.7,
+            2.7729
+          ]
+        }
+      ],
+      "bytes": 790880,
+      "camera_dot_solved": 1.0,
+      "camera_position": [
+        2.190021,
+        -4.011066,
+        4.69425
+      ],
+      "exit_code": 0,
+      "frame": 293,
+      "landmark_rms_px": 9.61086,
+      "lens_mm": 23.973238,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00293.png",
+      "png_sha256": "3e82e1091d1756545cc5f4bf47697527ca08903fbb58f7fada75bf2755895f52",
+      "roll_deg": 4.583662,
+      "seconds": 1.478,
+      "shot": 5
+    },
+    "6": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim",
+          "position_mid": [
+            2.28,
+            -3.05,
+            0.0
+          ]
+        }
+      ],
+      "bytes": 874390,
+      "camera_dot_solved": 1.0000000149011612,
+      "camera_position": [
+        -3.341192,
+        0.42236,
+        5.163035
+      ],
+      "exit_code": 0,
+      "frame": 362,
+      "landmark_rms_px": 3.764545,
+      "lens_mm": 24.479816,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00362.png",
+      "png_sha256": "c674e127b1d457319c9839ac3cca9337b6f9093a36d4b86cd0658663aaa14aa8",
+      "roll_deg": 4.583662,
+      "seconds": 1.399,
+      "shot": 6
+    },
+    "7": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "run",
+          "position_mid": [
+            0.0,
+            2.4,
+            4.254
+          ]
+        },
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "aim",
+          "position_mid": [
+            -1.046548,
+            3.103616,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 911908,
+      "camera_dot_solved": 0.9999999145511538,
+      "camera_position": [
+        -3.327353,
+        2.987714,
+        5.208015
+      ],
+      "exit_code": 0,
+      "frame": 521,
+      "landmark_rms_px": 5.792381,
+      "lens_mm": 27.93429,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00521.png",
+      "png_sha256": "b2ad4bb79ed9b1dde2bc357f145b13116cf7af81d6a99cd43a1b9edaf022e7e0",
+      "roll_deg": 4.583662,
+      "seconds": 1.909,
+      "shot": 7
+    },
+    "8": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "stand_aim",
+          "position_mid": [
+            0.7,
+            -2.5,
+            0.0
+          ]
+        },
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "cover_lean",
+          "position_mid": [
+            1.442,
+            -1.5,
+            0.0
+          ]
+        }
+      ],
+      "bytes": 1016889,
+      "camera_dot_solved": 1.0000000149011612,
+      "camera_position": [
+        -0.094818,
+        -6.088761,
+        1.945033
+      ],
+      "exit_code": 0,
+      "frame": 708,
+      "landmark_rms_px": 6.522763,
+      "lens_mm": 39.9327,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00708.png",
+      "png_sha256": "1662a3c305a6facb0cf123aa4c1f5993cd417cbb8ba673f82685b58586d5807c",
+      "roll_deg": -4.583662,
+      "seconds": 2.406,
+      "shot": 8
+    },
+    "9": {
+      "actors": [
+        {
+          "height_m": 1.305,
+          "id": "blue",
+          "meshes": 1,
+          "pose": "whip",
+          "position_mid": [
+            0.6,
+            2.7,
+            4.254
+          ]
+        },
+        {
+          "height_m": 1.305,
+          "id": "red",
+          "meshes": 1,
+          "pose": "whip",
+          "position_mid": [
+            0.0,
+            2.28,
+            4.254
+          ]
+        }
+      ],
+      "bytes": 882526,
+      "camera_dot_solved": 0.9999998584389687,
+      "camera_position": [
+        -1.731851,
+        2.7,
+        4.554075
+      ],
+      "exit_code": 0,
+      "frame": 762,
+      "landmark_rms_px": 1.219195,
+      "lens_mm": 20.462352,
+      "path": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/rebuild3/final/stills/f_00762.png",
+      "png_sha256": "6bbd1cc0410b4f9c47e9081097832e0d69c0c728b89e7d14a1c3a2f941fc5db9",
+      "roll_deg": -4.583662,
+      "seconds": 1.522,
+      "shot": 9
+    }
+  }
+}

@@ -2,9 +2,9 @@
 
 - Result: **PASS** (14/14 shots, exit code 0).
 - Frozen canonical contract SHA-256: `7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd`; all frozen inputs byte-identical (see JSON).
-- Gate JSON: `rebuild3/gates/pre_render_gate.json` — `f287451aa32361dff49aa6f56110dfdb9045ad8d031f1e6f3f0fadc442140764`.
+- Gate JSON: `rebuild3/gates/pre_render_gate.json` — `a963983aa1bb32cf4b609df8870f07b35c75e16bdc19d24403e93e053a362fc7`.
 - Derived re-audit: `rebuild3/gates/audit_rerun.json` — `54ce9b6b4a1779b083f09f98610ee96436d5cfd0b136652e155acc6a81deda68`.
-- Overlay source SHA: `b7f71dc614d9d5ae8b0f8a371f2eb72ab7ee10de38399c44ea26293e3a9f8e87`; config SHA: `b393af0c9c3e3fcff0745c18a6e642781e5e95ac3999e9ae3f076b6942acb807`.
+- Overlay source SHA: `c89debf134df7ea927c418730ae5918ea3315cc8ab4a8e99570dbe84cf14ac45`; config SHA: `b393af0c9c3e3fcff0745c18a6e642781e5e95ac3999e9ae3f076b6942acb807`.
 
 ## What changed (scene-side only)
 
