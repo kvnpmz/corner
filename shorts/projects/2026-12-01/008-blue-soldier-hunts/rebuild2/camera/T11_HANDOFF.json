@@ -1,0 +1,373 @@
+{
+  "branch": "agentcraft/juniper/t15-t11-final-state-report",
+  "constraints": "Every command <=330 s. No fixes, no solver re-run, no renders, no OS-temp deliverables. Frozen g1 contract/targets/measure.py/gates/thresholds/profiles/renderer hashes/publish outputs untouched.",
+  "exact_crash": {
+    "captured_traceback_tail_verbatim": "                                               ~~~~~~~~^\n        cam, stage_by_shot[shot], world, lower, upper, solids)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t11/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/solve2.py\", line 460, in fit_shot\n    \"secondary\": actors_out})\n                 ^^^^^^^^^^\nUnboundLocalError: cannot access local variable 'actors_out' where it is not associated with a value",
+    "location": "solve2.py:460, in fit_shot",
+    "note": "Retained agent log contains only this traceback tail; earlier frames were not persisted. Original defect read actors_out in the low-coverage fallback before assignment. Snapshot solve2.py has an assignment before that branch; t15 did not run the solver to confirm.",
+    "shot": 10,
+    "when_utc": "2026-12-04T00:33:00.852Z"
+  },
+  "excluded": [
+    "camera/__pycache__/ (bytecode cache, excluded by instruction)"
+  ],
+  "existence_check": {
+    "CAMERAS2.md": "PRESENT (stale task snapshot expected absent; superseded by later t11 work)",
+    "shots2.json": "PRESENT (stale task snapshot expected absent; superseded by later t11 work)",
+    "staging2.json": "PRESENT (stale task snapshot expected absent; superseded by later t11 work)"
+  },
+  "generated_utc": "2026-12-04T01:00:49+00:00",
+  "missing_outputs": [
+    "No generated look stills, contact sheets, vision reviews or visual verdict for t11 (t13 has not started).",
+    "No 1212-frame render; t7 remains blocked. No publish or deploy.",
+    "No rendered-lighting proof: per-actor sun_ray_clear values are AABB ray checks, not image measurements.",
+    "No durable commit of t11 work existed on agentcraft/juniper/t11-re-solve-14-base-cameras at snapshot time (branch tip dd2dbee)."
+  ],
+  "original_last_run_shots_1_9": {
+    "dot": 1.0,
+    "rms_px_by_shot": {
+      "1": 6.77,
+      "2": 46.6,
+      "3": 3.8,
+      "4": 14.01,
+      "5": 41.21,
+      "6": 9.18,
+      "7": 5.79,
+      "8": 6.95,
+      "9": 1.22
+    },
+    "shot_10": "crashed; see exact_crash"
+  },
+  "partial_files": [
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/CAMERAS2.md",
+      "sha256": "2d9ef312259c044a3d2baf7683f9fe6dbac41e6134308e903b2821bbecace6f2",
+      "size_bytes": 2048,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/build_audit2.json",
+      "sha256": "a20d561393f62f04a468eaef81f59dcceb83b5061c930e72579d9c91e14cd0ed",
+      "size_bytes": 45612,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/builder_exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/builder_stdout.txt",
+      "sha256": "6f692d7da23904d1b4bb470b58b88c21e9f1af713a0977885dd2ebcc3ccb8ace",
+      "size_bytes": 18317,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/mesh_occlusion.json",
+      "sha256": "c84f2649026b401b6f5a6f703338854b330d2ef018510fbacebc96e8fe3f6375",
+      "size_bytes": 5755,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/mesh_occlusion_stdout.txt",
+      "sha256": "1b4a6db34fb504175a1441eadfee1b10e6da5eaa2996f2be0a565990b47d73ac",
+      "size_bytes": 17493,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_01_projection.json",
+      "sha256": "e808e20613fe24f3c470f152e512cd0f9d9b7b585bbb1b6340b9fd8c42820658",
+      "size_bytes": 30435,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_02_projection.json",
+      "sha256": "a25a201edd9d45568b208bc095a46075cec8e336b6d635657453285dd1e6af34",
+      "size_bytes": 26825,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_03_projection.json",
+      "sha256": "e5ef5559390388c8f90aedb875297e66e610dca56a09823aa65c2301c6e1a7b5",
+      "size_bytes": 19599,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_04_projection.json",
+      "sha256": "79fbcd997d5ffa83a7469510bfec25c95b9a171cd8eaaffc6390a7b9f187650d",
+      "size_bytes": 28379,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_05_projection.json",
+      "sha256": "d4aa4a3a462b4be250873dc22d63598e5c43a52cd87565e6795b6dcdbe7e1608",
+      "size_bytes": 28141,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_06_projection.json",
+      "sha256": "9bdef647886334bc2b733e05008361df384a8d98dc8446aeb4bfbf27deada32d",
+      "size_bytes": 28181,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_07_projection.json",
+      "sha256": "0c8ce953dbb5e0b67d9d10806fe59488bd69c39202bb12c3836bd451d00165dd",
+      "size_bytes": 33208,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_08_projection.json",
+      "sha256": "f158d4bec3e4a55f68b59cad923893d0cfb5d39e173a34f4d5e69bf4beb1cbc4",
+      "size_bytes": 28596,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_09_projection.json",
+      "sha256": "264ee7268cb22fd753fb122eb294e5d85a094e7dc7ebbb0d8b4eceffbb4ec137",
+      "size_bytes": 15615,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_10_projection.json",
+      "sha256": "fe8ef2a1693928d7b0d1855400b343169084972c0a5fbc353cdb00eee360048c",
+      "size_bytes": 29588,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_11_projection.json",
+      "sha256": "1b34742f28ccec1f1e851dd34f9dbfe30d5606632784ffcbe5148b9cf9e09e7b",
+      "size_bytes": 27330,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_12_projection.json",
+      "sha256": "b5d1b2b9cda361f9be702edc3822c96dea2da0117a13afe65be154f2c190b4bb",
+      "size_bytes": 31354,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_13_projection.json",
+      "sha256": "d12be2c1bc3d2736c588cee77a9eb1d3b8f19466ced549b341a712464fdc7eaa",
+      "size_bytes": 25963,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/shot_14_projection.json",
+      "sha256": "f6fc60780b3796257f6f3939462fc4dea74c2cef3d7575ad2b1e32222eefaaa2",
+      "size_bytes": 28115,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/solver_stdout.txt",
+      "sha256": "45ebc31f957b8fd0808cff397521bdade07ca059c6339c4379b5ef9439a2d97f",
+      "size_bytes": 1298,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/summary.json",
+      "sha256": "a277441f8c8e0e302410c4c85c7ab882015ad763bf8670c29655b74e4ed51880",
+      "size_bytes": 6887,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/world_audit2.json",
+      "sha256": "83bfe15b8df9dffe815c976556077127807909bb07fc057af677d15d0fe56cea",
+      "size_bytes": 48702,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/shots2.json",
+      "sha256": "5f87b7d0d0fc359c987208f291062e5c4230ebd0725ac24df2c01253d9e1903b",
+      "size_bytes": 473732,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/solve2.py",
+      "sha256": "1c702d7514f49eeb2a2e727834698e467fd90a7b484aec863b72e6a263b19583",
+      "size_bytes": 44903,
+      "source_byte_match_at_snapshot": true
+    },
+    {
+      "mtime_utc": "2026-12-04T01:00:49+00:00",
+      "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/staging2.json",
+      "sha256": "080e5c82dc6ae156bac7e825e12f7195a35a2e3a25012ecc15b95d4590e9e9af",
+      "size_bytes": 22855,
+      "source_byte_match_at_snapshot": true
+    }
+  ],
+  "resume_commands": [
+    "cd /root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t15",
+    "python3 shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/solve2.py",
+    "/usr/sbin/blender -b --factory-startup --python shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/scene/build_real_set.py -- --cameras shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/shots2.json --world-out shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/world_audit2.json --evidence-out shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/camera/evidence/build_audit2.json",
+    "sha256sum -c <(printf '<sha256>  <path>\\n')  # verify any listed SHA-256"
+  ],
+  "schema": "t11-final-state-handoff@1",
+  "snapshot_note": "Byte-for-byte copy of the uncommitted t11 camera output taken at generated_utc. t11 remained in progress and its source kept changing; this is the durable state captured by t15, not a claim about later edits. No solver run and no partial file was modified by t15.",
+  "snapshot_solve": {
+    "honest_exceptions_over_15px_rms": [
+      {
+        "rms_px": 22.92,
+        "shot": 11
+      }
+    ],
+    "max_rms_px": 22.923149,
+    "min_dot": 1.0,
+    "per_shot": [
+      {
+        "dot": 1.0,
+        "groups": 6,
+        "lens_mm": 26.24,
+        "rms_px": 6.77,
+        "samples": 33,
+        "shot": 1
+      },
+      {
+        "dot": 1.0,
+        "groups": 3,
+        "lens_mm": 21.93,
+        "rms_px": 6.59,
+        "samples": 11,
+        "shot": 2
+      },
+      {
+        "dot": 1.0,
+        "groups": 3,
+        "lens_mm": 34.15,
+        "rms_px": 0.8,
+        "samples": 14,
+        "shot": 3
+      },
+      {
+        "dot": 1.0,
+        "groups": 5,
+        "lens_mm": 31.27,
+        "rms_px": 7.9,
+        "samples": 26,
+        "shot": 4
+      },
+      {
+        "dot": 1.0,
+        "groups": 3,
+        "lens_mm": 37.47,
+        "rms_px": 4.64,
+        "samples": 10,
+        "shot": 5
+      },
+      {
+        "dot": 1.0,
+        "groups": 6,
+        "lens_mm": 24.48,
+        "rms_px": 3.76,
+        "samples": 34,
+        "shot": 6
+      },
+      {
+        "dot": 1.0,
+        "groups": 7,
+        "lens_mm": 27.93,
+        "rms_px": 5.79,
+        "samples": 49,
+        "shot": 7
+      },
+      {
+        "dot": 1.0,
+        "groups": 5,
+        "lens_mm": 39.93,
+        "rms_px": 6.52,
+        "samples": 48,
+        "shot": 8
+      },
+      {
+        "dot": 1.0,
+        "groups": 3,
+        "lens_mm": 20.46,
+        "rms_px": 1.22,
+        "samples": 7,
+        "shot": 9
+      },
+      {
+        "dot": 1.0,
+        "groups": 2,
+        "lens_mm": 58.73,
+        "rms_px": 4.55,
+        "samples": 5,
+        "shot": 10
+      },
+      {
+        "dot": 1.0,
+        "groups": 3,
+        "lens_mm": 18.84,
+        "rms_px": 22.92,
+        "samples": 9,
+        "shot": 11
+      },
+      {
+        "dot": 1.0,
+        "groups": 5,
+        "lens_mm": 28.54,
+        "rms_px": 4.83,
+        "samples": 41,
+        "shot": 12
+      },
+      {
+        "dot": 1.0,
+        "groups": 1,
+        "lens_mm": 54.43,
+        "rms_px": 0.97,
+        "samples": 2,
+        "shot": 13
+      },
+      {
+        "dot": 1.0,
+        "groups": 5,
+        "lens_mm": 19.63,
+        "rms_px": 2.26,
+        "samples": 39,
+        "shot": 14
+      }
+    ],
+    "shot_count": 14,
+    "shots2_sha256_in_summary": "5f87b7d0d0fc359c987208f291062e5c4230ebd0725ac24df2c01253d9e1903b",
+    "source": "evidence/solver_stdout.txt",
+    "staging2_sha256_in_summary": "080e5c82dc6ae156bac7e825e12f7195a35a2e3a25012ecc15b95d4590e9e9af"
+  },
+  "source_branch": "agentcraft/juniper/t11-re-solve-14-base-cameras",
+  "source_worktree_abs": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t11",
+  "task": "t15",
+  "verification": {
+    "bpy_ops_render_invocations_in_python_sources": 0,
+    "bpy_ops_render_text_mentions": 1,
+    "frozen_g1_files_touched": false,
+    "image_frames_under_rebuild2_in_this_worktree": [],
+    "os_temp_dir_deliverable_path_occurrences_in_snapshot": 0,
+    "partial_files_modified_by_t15": false
+  },
+  "worktree_abs": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t15"
+}
