@@ -39,7 +39,7 @@
       "camera_ray_clear": true,
       "head_ray_clear": true,
       "in_frame": true,
-      "penetration_clear": false,
+      "penetration_clear": true,
       "shot": 5,
       "support_hit_z_m": 2.7729,
       "visible_in_frame": true
@@ -206,7 +206,7 @@
       "in_frame": true,
       "penetration_clear": true,
       "shot": 13,
-      "support_hit_z_m": 5.7692,
+      "support_hit_z_m": null,
       "visible_in_frame": true
     },
     {
@@ -222,7 +222,7 @@
     }
   ],
   "method": "BVH ray cast against 32k placed PolyFork triangles; no render",
-  "pass": false,
+  "pass": true,
   "placed_triangles": 32057,
   "placed_vertices": 96171,
   "schema": "rebuild2/camera-mesh-occlusion@1",

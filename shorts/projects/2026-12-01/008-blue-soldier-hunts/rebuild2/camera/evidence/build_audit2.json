@@ -4,213 +4,211 @@
   "cameras": {
     "count": 14,
     "method": "solved position + look_at/forward, forward written with Vector.to_track_quat('-Z','Y') (t8 180-degree fix), roll preserved; world_to_camera_view projection of placed GLB vertices; no render",
-    "sha256": "d3d6c7d62d0cf4b389903efe31d0155b4f601e10c7b347bfc2edbd953612c67c",
+    "sha256": "3e2a09ec42c15bc449a49a84c990182f013e3b6ef9418a47e2fac043e52030b8",
     "source": "camera/shots2.json"
   },
   "frustum_audit": {
     "criteria": ">=400 placed GLB vertices and >=2 geometry groups per shot",
-    "min_visible_vertices": 446,
+    "min_visible_vertices": 1010,
     "pass": true,
     "shots": [
       {
         "depth_range_m": [
-          2.740694,
-          6.867883
+          1.722588,
+          8.638957
         ],
         "lens_mm": 26.242988,
         "look_at_m": [
-          -2.242062,
-          10.677206,
+          8.331982,
+          0.267725,
           7.219009
         ],
         "pass": true,
         "position_m": [
-          1.052418,
-          -0.677314,
+          -3.148562,
+          3.091877,
           5.164465
         ],
         "roll_deg": 0.08,
         "screen_bbox_normalized": [
-          -0.019777,
-          -0.018291,
-          1.014947,
-          0.539264
+          -0.019161,
+          -0.019874,
+          1.011183,
+          0.494434
         ],
-        "set_vertices_in_frustum": 4477,
+        "set_vertices_in_frustum": 8085,
         "set_vertices_projected": 96171,
         "shot": 1,
         "visible_by_group": {
-          "parapet": 1179,
-          "stairs": 1422,
-          "walls": 1876
+          "cover": 194,
+          "doorway": 402,
+          "parapet": 1560,
+          "stairs": 1750,
+          "walls": 4179
         }
       },
       {
         "depth_range_m": [
-          2.814197,
-          5.121132
+          3.593098,
+          8.124773
         ],
-        "lens_mm": 19.976178,
+        "lens_mm": 21.926952,
         "look_at_m": [
-          4.322754,
-          3.278348,
-          14.033316
+          4.64496,
+          0.693269,
+          12.942996
         ],
         "pass": true,
         "position_m": [
-          -2.70615,
-          1.479908,
-          4.475064
+          -4.29558,
+          3.178793,
+          5.334528
         ],
         "roll_deg": -0.08,
         "screen_bbox_normalized": [
-          -0.018084,
-          -0.016272,
-          0.231464,
-          0.189375
+          -0.018458,
+          -0.018998,
+          0.810828,
+          0.111445
         ],
-        "set_vertices_in_frustum": 446,
+        "set_vertices_in_frustum": 1796,
         "set_vertices_projected": 96171,
         "shot": 2,
         "visible_by_group": {
-          "parapet": 410,
-          "walls": 36
+          "parapet": 1560,
+          "walls": 236
         }
       },
       {
         "depth_range_m": [
-          1.196193,
-          7.414289
+          2.21768,
+          3.212387
         ],
-        "lens_mm": 26.926507,
+        "lens_mm": 34.151435,
         "look_at_m": [
-          -7.938502,
-          -7.316347,
-          -3.710079
+          -2.887592,
+          -4.069254,
+          -8.981908
         ],
         "pass": true,
         "position_m": [
-          2.586254,
-          -4.828531,
-          1.489941
+          -0.5,
+          -6.10857,
+          2.6
         ],
         "roll_deg": -0.08,
         "screen_bbox_normalized": [
-          -0.015649,
-          -0.018245,
-          1.019938,
-          1.019466
+          -0.019885,
+          0.053639,
+          1.018761,
+          1.019755
         ],
-        "set_vertices_in_frustum": 11894,
+        "set_vertices_in_frustum": 4861,
         "set_vertices_projected": 96171,
         "shot": 3,
         "visible_by_group": {
-          "courtyard": 3305,
-          "props": 5732,
-          "walls": 2857
+          "courtyard": 1430,
+          "props": 3336,
+          "walls": 95
         }
       },
       {
         "depth_range_m": [
-          3.374942,
-          8.720382
+          6.879118,
+          11.255006
         ],
-        "lens_mm": 19.79214,
+        "lens_mm": 31.272477,
         "look_at_m": [
-          0.297995,
-          3.461774,
-          11.420118
+          0.414072,
+          4.328923,
+          8.998469
         ],
         "pass": true,
         "position_m": [
-          -1.028881,
-          -3.516766,
-          1.748538
+          -1.538844,
+          -6.103241,
+          3.398813
         ],
         "roll_deg": 0.0,
         "screen_bbox_normalized": [
-          -0.019079,
-          -0.019858,
-          0.920848,
-          0.993821
+          -0.019968,
+          -0.019865,
+          0.962874,
+          0.315854
         ],
-        "set_vertices_in_frustum": 6624,
+        "set_vertices_in_frustum": 6524,
         "set_vertices_projected": 96171,
         "shot": 4,
         "visible_by_group": {
-          "parapet": 1609,
-          "stairs": 2801,
-          "walls": 2214
+          "parapet": 1560,
+          "stairs": 2693,
+          "walls": 2271
         }
       },
       {
         "depth_range_m": [
-          3.807226,
-          7.601851
+          5.069553,
+          9.192945
         ],
-        "lens_mm": 22.779403,
+        "lens_mm": 23.973238,
         "look_at_m": [
-          -1.759949,
-          4.31016,
-          12.202435
+          -2.103687,
+          4.984278,
+          11.376162
         ],
         "pass": true,
         "position_m": [
-          1.325287,
-          -2.140416,
-          2.565463
+          2.190021,
+          -4.011066,
+          4.69425
         ],
         "roll_deg": 0.08,
         "screen_bbox_normalized": [
-          0.141582,
-          -0.019841,
-          1.019975,
-          0.238472
+          0.216686,
+          -0.019703,
+          1.017126,
+          0.222236
         ],
-        "set_vertices_in_frustum": 3844,
+        "set_vertices_in_frustum": 4316,
         "set_vertices_projected": 96171,
         "shot": 5,
         "visible_by_group": {
-          "parapet": 1115,
-          "stairs": 1772,
-          "walls": 957
+          "parapet": 1197,
+          "stairs": 1850,
+          "walls": 1269
         }
       },
       {
         "depth_range_m": [
-          3.72493,
-          7.218024
+          5.320333,
+          10.216022
         ],
-        "lens_mm": 25.542752,
+        "lens_mm": 24.479816,
         "look_at_m": [
-          9.679125,
-          1.427402,
-          3.566905
+          6.798724,
+          -5.449612,
+          7.751843
         ],
         "pass": true,
         "position_m": [
-          -0.618591,
-          -4.610422,
-          4.792333
+          -3.341192,
+          0.42236,
+          5.163035
         ],
         "roll_deg": 0.08,
         "screen_bbox_normalized": [
-          -0.019977,
-          -0.019781,
-          1.001021,
-          0.784977
+          -0.019987,
+          -0.019797,
+          0.903554,
+          0.481362
         ],
-        "set_vertices_in_frustum": 12260,
+        "set_vertices_in_frustum": 8168,
         "set_vertices_projected": 96171,
         "shot": 6,
         "visible_by_group": {
-          "courtyard": 8,
-          "cover": 2654,
-          "doorway": 1551,
-          "parapet": 1560,
-          "props": 482,
-          "stairs": 3,
-          "walls": 6002
+          "doorway": 1140,
+          "parapet": 1831,
+          "walls": 5197
         }
       },
       {
@@ -252,38 +250,38 @@
       },
       {
         "depth_range_m": [
-          0.906452,
-          5.90688
+          2.113134,
+          9.721061
         ],
-        "lens_mm": 27.89021,
+        "lens_mm": 39.9327,
         "look_at_m": [
-          5.543516,
-          -2.955343,
-          -7.186436
+          3.25995,
+          3.661791,
+          -4.192751
         ],
         "pass": true,
         "position_m": [
-          -1.239076,
-          -0.602083,
-          2.429104
+          -0.094818,
+          -6.088761,
+          1.945033
         ],
         "roll_deg": -0.08,
         "screen_bbox_normalized": [
           -0.019993,
-          -0.019894,
-          1.019874,
-          1.019922
+          -0.018858,
+          1.019526,
+          1.019979
         ],
-        "set_vertices_in_frustum": 22930,
+        "set_vertices_in_frustum": 19973,
         "set_vertices_projected": 96171,
         "shot": 8,
         "visible_by_group": {
-          "courtyard": 3598,
-          "cover": 11878,
-          "doorway": 359,
-          "props": 3650,
-          "stairs": 1386,
-          "walls": 2059
+          "courtyard": 4205,
+          "cover": 7315,
+          "doorway": 40,
+          "props": 4923,
+          "stairs": 1132,
+          "walls": 2358
         }
       },
       {
@@ -321,173 +319,170 @@
       },
       {
         "depth_range_m": [
-          2.318283,
-          6.738988
+          3.864701,
+          9.964716
         ],
-        "lens_mm": 20.478705,
+        "lens_mm": 58.733294,
         "look_at_m": [
-          -3.853788,
-          5.95162,
-          12.64054
+          -0.504515,
+          6.631045,
+          8.418818
         ],
         "pass": true,
         "position_m": [
-          4.017252,
-          0.820792,
-          5.17588
+          3.588913,
+          -4.424999,
+          6.181046
         ],
         "roll_deg": 0.08,
         "screen_bbox_normalized": [
-          0.215767,
-          -0.015804,
-          1.015557,
-          0.266659
+          -0.009811,
+          -0.019685,
+          1.01887,
+          0.223834
         ],
-        "set_vertices_in_frustum": 1955,
+        "set_vertices_in_frustum": 1010,
         "set_vertices_projected": 96171,
         "shot": 10,
         "visible_by_group": {
-          "parapet": 1226,
-          "walls": 729
+          "parapet": 965,
+          "walls": 45
         }
       },
       {
         "depth_range_m": [
-          0.891968,
-          11.334455
+          3.078611,
+          7.893467
         ],
-        "lens_mm": 18.828342,
+        "lens_mm": 18.839415,
         "look_at_m": [
-          5.387664,
-          -0.840236,
-          11.551241
+          6.304637,
+          2.613619,
+          11.869645
         ],
         "pass": true,
         "position_m": [
-          -3.895908,
-          4.409584,
-          6.050813
+          -4.083955,
+          2.489623,
+          5.864497
         ],
         "roll_deg": -0.08,
         "screen_bbox_normalized": [
-          -0.013661,
-          -0.019985,
-          1.019753,
-          0.306831
+          -0.019117,
+          -0.019665,
+          1.019709,
+          0.266831
         ],
-        "set_vertices_in_frustum": 6835,
+        "set_vertices_in_frustum": 4434,
         "set_vertices_projected": 96171,
         "shot": 11,
         "visible_by_group": {
-          "doorway": 198,
-          "parapet": 2886,
-          "stairs": 372,
-          "walls": 3379
+          "parapet": 2366,
+          "stairs": 362,
+          "walls": 1706
         }
       },
       {
         "depth_range_m": [
-          1.219978,
-          7.7021
+          1.202612,
+          7.525632
         ],
-        "lens_mm": 28.926076,
+        "lens_mm": 28.542094,
         "look_at_m": [
-          8.064367,
-          3.245349,
-          1.667962
+          8.207382,
+          3.246609,
+          2.047083
         ],
         "pass": true,
         "position_m": [
-          -3.165881,
-          2.992425,
-          5.889058
+          -3.21087,
+          2.988765,
+          5.729079
         ],
         "roll_deg": 0.08,
         "screen_bbox_normalized": [
-          -0.018359,
-          -0.019436,
-          1.019884,
-          0.877145
+          -0.018604,
+          -0.019613,
+          1.019665,
+          0.877379
         ],
-        "set_vertices_in_frustum": 5649,
+        "set_vertices_in_frustum": 5047,
         "set_vertices_projected": 96171,
         "shot": 12,
         "visible_by_group": {
           "cover": 66,
-          "parapet": 570,
-          "props": 913,
-          "stairs": 2453,
+          "parapet": 603,
+          "props": 286,
+          "stairs": 2445,
           "walls": 1647
         }
       },
       {
         "depth_range_m": [
-          4.293552,
-          10.942402
+          2.778698,
+          9.423803
         ],
-        "lens_mm": 18.0,
+        "lens_mm": 60.0,
         "look_at_m": [
-          5.481612,
-          -6.530696,
-          7.748268
+          -0.981,
+          6.357425,
+          9.559186
         ],
         "pass": true,
         "position_m": [
-          0.0,
-          4.0,
-          6.0
+          4.27074,
+          -3.169963,
+          4.494802
         ],
         "roll_deg": 0.0,
         "screen_bbox_normalized": [
-          0.134525,
-          -0.019982,
-          1.019935,
-          0.452698
+          -0.015458,
+          -0.019509,
+          1.008991,
+          0.6772
         ],
-        "set_vertices_in_frustum": 20221,
+        "set_vertices_in_frustum": 1382,
         "set_vertices_projected": 96171,
         "shot": 13,
         "visible_by_group": {
-          "courtyard": 2539,
-          "cover": 200,
-          "doorway": 1954,
-          "parapet": 3120,
-          "props": 3717,
-          "walls": 8691
+          "parapet": 914,
+          "walls": 468
         }
       },
       {
         "depth_range_m": [
-          2.260614,
-          5.630361
+          0.524051,
+          6.782564
         ],
-        "lens_mm": 27.028166,
+        "lens_mm": 19.625816,
         "look_at_m": [
-          4.903731,
-          -4.922135,
-          -7.391059
+          7.507203,
+          -0.120159,
+          -5.823816
         ],
         "pass": true,
         "position_m": [
-          -0.816621,
-          -2.078591,
-          2.767277
+          -0.939729,
+          -5.661531,
+          0.6525
         ],
         "roll_deg": 0.0,
         "screen_bbox_normalized": [
-          -0.019949,
-          -0.019768,
-          1.019936,
-          1.014122
+          -0.019884,
+          -0.007466,
+          1.019713,
+          1.01993
         ],
-        "set_vertices_in_frustum": 10091,
+        "set_vertices_in_frustum": 19748,
         "set_vertices_projected": 96171,
         "shot": 14,
         "visible_by_group": {
-          "courtyard": 5027,
-          "doorway": 320,
-          "props": 4465,
-          "walls": 279
+          "courtyard": 4854,
+          "cover": 2800,
+          "doorway": 1172,
+          "props": 6754,
+          "stairs": 329,
+          "walls": 3839
         }
       }
     ]

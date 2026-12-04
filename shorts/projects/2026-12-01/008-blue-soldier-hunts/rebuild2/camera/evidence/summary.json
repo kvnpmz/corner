@@ -1,6 +1,6 @@
 {
   "max_rms_px": 22.923149,
-  "mesh_occlusion_pass": false,
+  "mesh_occlusion_pass": true,
   "min_dot": 1.0,
   "rms_table": [
     {
@@ -72,19 +72,19 @@
       "actors": {
         "blue": {
           "bbox_px": [
-            278.45673,
-            1041.017469,
-            378.511761,
-            1230.195498
+            271.326019,
+            1027.570294,
+            378.392482,
+            1250.484975
           ],
-          "height_fraction": 0.147795,
+          "height_fraction": 0.174152,
           "in_frame": true
         }
       },
       "dot": 1.0,
       "groups": 3,
-      "lens_mm": 37.473009,
-      "rms_px": 4.641266,
+      "lens_mm": 23.973238,
+      "rms_px": 9.61086,
       "shot": 5
     },
     {
@@ -284,29 +284,29 @@
       "actors": {
         "blue": {
           "bbox_px": [
-            244.806179,
-            922.150881,
-            385.825218,
-            1150.413876
+            243.498303,
+            915.692095,
+            386.865111,
+            1145.940199
           ],
-          "height_fraction": 0.17833,
+          "height_fraction": 0.179881,
           "in_frame": true
         },
         "red": {
           "bbox_px": [
-            540.777967,
-            770.918816,
-            690.368817,
-            990.551023
+            238.59517,
+            981.522817,
+            405.77821,
+            1252.306613
           ],
-          "height_fraction": 0.171588,
+          "height_fraction": 0.21155,
           "in_frame": true
         }
       },
       "dot": 1.0,
       "groups": 1,
-      "lens_mm": 54.433931,
-      "rms_px": 0.96805,
+      "lens_mm": 60.0,
+      "rms_px": 1.179613,
       "shot": 13
     },
     {
@@ -331,6 +331,6 @@
   ],
   "schema": "rebuild2/camera-summary@2",
   "shot_count": 14,
-  "shots2_sha256": "5f87b7d0d0fc359c987208f291062e5c4230ebd0725ac24df2c01253d9e1903b",
-  "staging2_sha256": "080e5c82dc6ae156bac7e825e12f7195a35a2e3a25012ecc15b95d4590e9e9af"
+  "shots2_sha256": "3e2a09ec42c15bc449a49a84c990182f013e3b6ef9418a47e2fac043e52030b8",
+  "staging2_sha256": "1c26f0b4a2b4e72cd2d91d2d7fbf5082f80c9c710536952e211d6b8f5c72b335"
 }

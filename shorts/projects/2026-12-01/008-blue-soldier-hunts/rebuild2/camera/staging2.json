@@ -1,6 +1,13 @@
 {
   "corrections": [
     {
+      "action": "feet moved to BVH-measured stair tread z=2.7729",
+      "actor": "blue",
+      "field": "all",
+      "reason": "shot5_blue_inside_real_riser",
+      "shot": 5
+    },
+    {
       "action": "z 4.861714 -> 4.254",
       "actor": "blue",
       "field": "position_start",
@@ -113,6 +120,13 @@
       "shot": 13
     },
     {
+      "action": "apex z 5.35 -> 4.8, feet 0.55 m over landing",
+      "actor": "blue",
+      "field": "position_mid",
+      "reason": "shot13_leap_above_real_ceiling",
+      "shot": 13
+    },
+    {
       "action": "moved to [-1.046548, 3.103616, 4.254] on upper_landing",
       "actor": "red",
       "field": "all",
@@ -148,7 +162,7 @@
       "shot": 12
     },
     {
-      "action": "moved to [2.0, 4.36, 6.26311] on parapet_rear",
+      "action": "moved to [0.7, 2.9, 4.254] on upper_landing",
       "actor": "red",
       "field": "all",
       "reason": "secondary actor outside 720x1280 frame",
@@ -166,7 +180,7 @@
   "mesh_occlusion": {
     "actor_count": 20,
     "evidence": "evidence/mesh_occlusion.json",
-    "pass": false
+    "pass": true
   },
   "rule": "feet on t10 real surfaces (courtyard floor z=0 or upper landing top z=4.254); no actor inside a t10 solid AABB; no t5 roof-floating feet",
   "schema": "rebuild2/staging@2",
@@ -303,33 +317,33 @@
           "head_mid": [
             -0.45,
             1.7,
-            3.8574
+            4.0779
           ],
           "height_m": 1.305,
           "id": "blue",
-          "mesh_penetration_clear": false,
+          "mesh_penetration_clear": true,
           "mesh_support_hit_z_m": 2.7729,
           "nearest_set_solid": null,
           "pose": "crouch_creep",
           "position_end": [
             -0.45,
             1.15,
-            2.5524
+            2.7729
           ],
           "position_mid": [
             -0.45,
             1.7,
-            2.5524
+            2.7729
           ],
           "position_start": [
             -0.45,
             2.55,
-            4.254
+            2.7729
           ],
           "sun_blocker": null,
           "sun_ray_clear": true,
-          "support": "airborne",
-          "support_z_m": null,
+          "support": "stair_tread",
+          "support_z_m": 2.7729,
           "visible_in_frame": true
         }
       ],
@@ -838,7 +852,7 @@
           "head_mid": [
             0.2,
             3.65,
-            6.655
+            6.105
           ],
           "height_m": 1.305,
           "id": "blue",
@@ -854,7 +868,7 @@
           "position_mid": [
             0.2,
             3.65,
-            5.35
+            4.8
           ],
           "position_start": [
             0.2,
@@ -871,36 +885,36 @@
           "camera_mesh_ray_clear": true,
           "clear_of_set_aabb": true,
           "head_mid": [
-            2.0,
-            4.36,
-            7.56811
+            0.7,
+            2.9,
+            5.559
           ],
           "height_m": 1.305,
           "id": "red",
           "mesh_penetration_clear": true,
-          "mesh_support_hit_z_m": 5.7692,
+          "mesh_support_hit_z_m": null,
           "nearest_set_solid": null,
           "pose": "aim",
           "position_end": [
-            2.0,
-            4.36,
-            6.26311
+            0.7,
+            2.9,
+            4.254
           ],
           "position_mid": [
-            2.0,
-            4.36,
-            6.26311
+            0.7,
+            2.9,
+            4.254
           ],
           "position_start": [
-            2.0,
-            4.36,
-            6.26311
+            0.7,
+            2.9,
+            4.254
           ],
           "sun_blocker": null,
           "sun_ray_clear": true,
-          "support": "parapet_rear",
-          "support_z_m": 6.26311,
-          "t11_frame_fit_move_m": 11.841764,
+          "support": "upper_landing",
+          "support_z_m": 4.254,
+          "t11_frame_fit_move_m": 9.431869,
           "visible_in_frame": true
         }
       ],
