@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/usr/sbin/blender",
+    "-b",
+    "--factory-startup",
+    "--python",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/render_stills.py",
+    "--",
+    "--pass",
+    "1",
+    "--shots",
+    "1-7",
+    "--out",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills",
+    "--checkpoint",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/evidence/render_pass_01.json",
+    "--max-seconds",
+    "285"
+  ],
+  "cwd": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13",
+  "elapsed_seconds": 0.31,
+  "exit_code": 2,
+  "name": "render_pass01_chunk1_retry",
+  "started_utc": "2026-12-04T02:00:40Z",
+  "stderr": "usage: blender [-h] --pass {1,2,3} [--shots SHOTS] [--out OUT]\n               [--checkpoint CHECKPOINT] [--max-seconds MAX_SECONDS]\nblender: error: the following arguments are required: --pass\n",
+  "stdout": "00:00.015  translation      | WARNING Falling back to standard locale (\"C\")\nBlender 5.0.0\n",
+  "timed_out": false,
+  "timeout_seconds": 300
+}

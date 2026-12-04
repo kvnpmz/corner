@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/run_measure.py",
+    "score",
+    "--contract",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/visual_contract.v3.json",
+    "--manifest",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/score_manifest.json",
+    "--out",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/look/t13_g2_measure_report.json",
+    "--metrics-out",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/look/t13_g2_evaluate_metrics.json"
+  ],
+  "cwd": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13",
+  "elapsed_seconds": 0.493,
+  "exit_code": 3,
+  "name": "measure_score",
+  "started_utc": "2026-12-04T02:05:27Z",
+  "stderr": "",
+  "stdout": "{\"error\":\"generated image /root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t13/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/look/stills/f_00006.png: expected 6220800 bytes, got 2764800\",\"ok\":false,\"status\":\"BAD_INPUT\"}\n",
+  "timed_out": false,
+  "timeout_seconds": 300
+}
