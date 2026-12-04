@@ -1,0 +1,15 @@
+00:00.046  translation      | WARNING Falling back to standard locale ("C")
+Traceback (most recent call last):
+  File "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/scene/render_g3.py", line 63, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/scene/render_g3.py", line 51, in main
+    original_build, original_camera = load()
+                                      ~~~~^^
+  File "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/scene/render_g3.py", line 30, in load
+    original_build = harness.build_real_set.build_world
+                     ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'render_stills' has no attribute 'build_real_set'
+Blender 5.0.0
+
+Blender quit

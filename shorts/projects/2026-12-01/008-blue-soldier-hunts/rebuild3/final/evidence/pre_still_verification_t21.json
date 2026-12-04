@@ -1,0 +1,82 @@
+{
+  "all_gates_ok": true,
+  "budget": {
+    "canonical_sha256": "b17e341a71cc38815bd070bbe18877dee34e4255fbe0e06d4431571e383dd231",
+    "expected_raw_sha256": "f509f4753e4fa3a5a12519c037984a6786efc128e8839296dde496a8a7ef6a79",
+    "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/visual_budget.json",
+    "raw_sha256": "f509f4753e4fa3a5a12519c037984a6786efc128e8839296dde496a8a7ef6a79",
+    "sidecar_sha256": "29186a5522d666336fee3118c8fc1db9ae901adc72e82b54e639a63017b3b287",
+    "sidecar_text": "f509f4753e4fa3a5a12519c037984a6786efc128e8839296dde496a8a7ef6a79  shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/visual_budget.json"
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/scripts/visual_contract.py",
+        "check",
+        "--contract",
+        "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json"
+      ],
+      "cwd": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21",
+      "elapsed_seconds": 0.084,
+      "exit_code": 0,
+      "name": "contract_check",
+      "stderr": "",
+      "stdout": "{\"changed_paths\":[],\"checked_paths\":11,\"contract\":\"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json\",\"contract_sha256\":\"7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd\",\"missing_paths\":[],\"not_present_at_freeze\":[],\"ok\":true,\"status\":\"OK\",\"writes\":[]}\n"
+    },
+    {
+      "command": [
+        "sha256sum",
+        "-c",
+        "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/visual_budget.json.sha256"
+      ],
+      "cwd": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21",
+      "elapsed_seconds": 0.001,
+      "exit_code": 0,
+      "name": "budget_sha256_check",
+      "stderr": "",
+      "stdout": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/visual_budget.json: OK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/gates/pre_render_gate.py"
+      ],
+      "cwd": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21",
+      "elapsed_seconds": 0.034,
+      "exit_code": 0,
+      "name": "pre_render_gate",
+      "stderr": "",
+      "stdout": "PRE_RENDER_GATE {\"exit_code\": 0, \"failed\": [], \"json\": \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/gates/pre_render_gate.json\", \"json_sha256\": \"a963983aa1bb32cf4b609df8870f07b35c75e16bdc19d24403e93e053a362fc7\", \"md\": \"/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/gates/PRE_RENDER_GATE.md\", \"min_predicted_median_luminance\": 43.342, \"passed\": 14}\n"
+    }
+  ],
+  "contract": {
+    "canonical_sha256": "7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd",
+    "changed_paths": [],
+    "expected_canonical_sha256": "7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd",
+    "missing_paths": [],
+    "ok": true,
+    "path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json",
+    "raw_sha256": "741b2056e26001a7f5eb8ff3dc97ddd0f681cf0f4279e2ed3289c9ff4c1f91ef",
+    "status": "OK"
+  },
+  "existing_generated_stills_before_t21": [
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/diagnostics/stills/f_00521.png",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/diagnostics/stills/f_00708.png"
+  ],
+  "gate": {
+    "exit_code": 0,
+    "failed": [],
+    "json": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/gates/pre_render_gate.json",
+    "json_sha256_after": "a963983aa1bb32cf4b609df8870f07b35c75e16bdc19d24403e93e053a362fc7",
+    "json_sha256_before": "a963983aa1bb32cf4b609df8870f07b35c75e16bdc19d24403e93e053a362fc7",
+    "min_predicted_median_luminance": 43.342,
+    "passed": 14,
+    "script": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/gates/pre_render_gate.py",
+    "unchanged_by_verification": true
+  },
+  "root": "/root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21",
+  "schema": "g3_t21_pre_still_verification_v1",
+  "task": "t21 ONE final 14-still pass: gates verified before first still",
+  "timestamp_utc": "2026-12-04T09:18:14Z"
+}

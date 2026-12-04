@@ -95,9 +95,20 @@ def apply_to_scene(scene) -> dict:
 
     sun_dir = Vector(layout_sun_direction())
     desired_ray = -sun_dir
+    def is_sun(ob) -> bool:
+        return ob is not None and ob.type == "LIGHT" and getattr(ob.data, "type", None) == "SUN"
+
     sun = bpy.data.objects.get("LGT_Sun_HardUpperRight")
-    if sun is None or sun.type != "SUN":
-        raise RuntimeError("g3 overlay: LGT_Sun_HardUpperRight SUN object missing")
+    if not is_sun(sun):
+        sun = next((ob for ob in bpy.data.objects if is_sun(ob)), None)
+    if sun is None:
+        sunlight = next((light for light in bpy.data.lights if light.type == "SUN"), None)
+        if sunlight is None:
+            raise RuntimeError("g3 overlay: no SUN light data in built scene")
+        sun = bpy.data.objects.new("LGT_Sun_G3", sunlight)
+        scene.collection.objects.link(sun)
+    if not is_sun(sun):
+        raise RuntimeError("g3 overlay: resolved light is not a SUN")
     sun.rotation_mode = "XYZ"
     sun.rotation_euler = desired_ray.to_track_quat("-Z", "Y").to_euler()
     bpy.context.view_layer.update()

@@ -27,12 +27,19 @@ import render_stills as harness  # noqa: E402  (byte-identical g2 file)
 
 
 def load():
-    original_build = harness.build_real_set.build_world
+    # render_stills.py imports build_real_set lazily inside main(); import it here
+    # so the same cached module is patched before the harness builds the world.
+    import build_real_set
+
+    original_build = build_real_set.build_world
     original_camera = harness.make_camera
+    harness.build_real_set = build_real_set
 
     def patched_build(bundle, layout, audit):
+        import bpy
+
         world = original_build(bundle, layout, audit)
-        result = overlay.apply_to_scene(harness.bpy.context.scene)
+        result = overlay.apply_to_scene(bpy.context.scene)
         print("G3_OVERLAY_SCENE", json.dumps(result, sort_keys=True), flush=True)
         return world
 
@@ -42,7 +49,8 @@ def load():
         print("G3_OVERLAY_STATE", json.dumps(state, sort_keys=True), flush=True)
         return cam, dot
 
-    harness.build_real_set.build_world = patched_build
+    build_real_set.build_world = patched_build
+    harness.build_world = patched_build
     harness.make_camera = patched_camera
     return original_build, original_camera
 
