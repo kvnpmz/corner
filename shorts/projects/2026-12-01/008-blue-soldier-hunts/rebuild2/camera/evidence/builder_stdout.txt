@@ -1,0 +1,253 @@
+00:00.016  translation      | WARNING Falling back to standard locale ("C")
+BUILD_IMPORTS_DONE
+19:50:39 | INFO: Data are loaded, start creating Blender stuff
+19:50:39 | INFO: Blender create Mesh node Mesh_1
+19:50:39 | INFO: Blender create Mesh node Mesh_0
+19:50:39 | INFO: glTF import finished in 0.01s
+19:50:39 | INFO: Data are loaded, start creating Blender stuff
+19:50:39 | INFO: Blender create Mesh node Mesh_0
+19:50:39 | INFO: glTF import finished in 0.01s
+19:50:39 | INFO: Data are loaded, start creating Blender stuff
+19:50:39 | INFO: Blender create Mesh node Mesh_0
+19:50:39 | INFO: Blender create Mesh node Mesh_1
+19:50:39 | INFO: Blender create Mesh node Mesh_3
+19:50:39 | INFO: Blender create Mesh node Mesh_4
+19:50:39 | INFO: Blender create Mesh node Mesh_2
+19:50:39 | INFO: glTF import finished in 0.01s
+19:50:39 | INFO: Data are loaded, start creating Blender stuff
+19:50:39 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_7
+19:50:39 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_5
+19:50:39 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_4
+19:50:39 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_1
+19:50:39 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_2
+19:50:39 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_6
+19:50:39 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_3
+19:50:39 | INFO: Blender create Mesh node aircrew-pilot-e6b732__Mesh_0
+19:50:39 | INFO: Blender create Mesh node airfield-control-tower-ab8d3e__Mesh_1
+19:50:39 | INFO: Blender create Mesh node airfield-control-tower-ab8d3e__Mesh_2
+19:50:39 | INFO: Blender create Mesh node airfield-control-tower-ab8d3e__Mesh_0
+19:50:39 | INFO: Blender create Mesh node ammunition-crate-a5c550__Mesh_0
+19:50:39 | INFO: Blender create Mesh node ammunition-crate-a5c550__Mesh_1
+19:50:39 | INFO: Blender create Mesh node ammunition-crate-a5c550__Mesh_2
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_0
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_4
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_3
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_1
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-gun-93cc80__Mesh_2
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_5
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_0
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_7
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_8
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_6
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_2
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_1
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_4
+19:50:39 | INFO: Blender create Mesh node anti-aircraft-searchlight-ba3f07__Mesh_3
+19:50:39 | INFO: Blender create Mesh node anti-tank-mine-4dde16__Mesh_1
+19:50:39 | INFO: Blender create Mesh node anti-tank-mine-4dde16__Mesh_0
+19:50:39 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_0
+19:50:39 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_4
+19:50:39 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_3
+19:50:39 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_1
+19:50:39 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_2
+19:50:39 | INFO: Blender create Mesh node armoured-half-track-3deded__Mesh_5
+19:50:39 | INFO: Blender create Mesh node artillery-shell-0870bc__Mesh_0
+19:50:39 | INFO: Blender create Mesh node bailey-bridge-section-d5c408__Mesh_0
+19:50:39 | INFO: Blender create Mesh node barbed-wire-fence-section-a01906__Mesh_0
+19:50:39 | INFO: Blender create Mesh node barrage-balloon-2edc43__Mesh_0
+19:50:39 | INFO: Blender create Mesh node barrage-balloon-2edc43__Mesh_1
+19:50:39 | INFO: Blender create Mesh node battle-damaged-wall-module-021883__Mesh_0
+19:50:39 | INFO: Blender create Mesh node blackout-lamp-post-3af3ca__Mesh_3
+19:50:39 | INFO: Blender create Mesh node blackout-lamp-post-3af3ca__Mesh_2
+19:50:39 | INFO: Blender create Mesh node blackout-lamp-post-3af3ca__Mesh_1
+19:50:39 | INFO: Blender create Mesh node blackout-lamp-post-3af3ca__Mesh_0
+19:50:39 | INFO: Blender create Mesh node bocage-hedgerow-section-4c3126__Mesh_1
+19:50:39 | INFO: Blender create Mesh node bocage-hedgerow-section-4c3126__Mesh_0
+19:50:39 | INFO: Blender create Mesh node bolt-action-rifle-2f1793__Mesh_1
+19:50:39 | INFO: Blender create Mesh node bolt-action-rifle-2f1793__Mesh_0
+19:50:39 | INFO: Blender create Mesh node brick-depot-warehouse-3dd642__Mesh_1
+19:50:39 | INFO: Blender create Mesh node brick-depot-warehouse-3dd642__Mesh_2
+19:50:39 | INFO: Blender create Mesh node brick-depot-warehouse-3dd642__Mesh_0
+19:50:39 | INFO: Blender create Mesh node camouflage-net-canopy-ce6249__Mesh_0
+19:50:39 | INFO: Blender create Mesh node camouflage-net-canopy-ce6249__Mesh_1
+19:50:39 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_1
+19:50:39 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_0
+19:50:39 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_4
+19:50:39 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_5
+19:50:39 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_2
+19:50:39 | INFO: Blender create Mesh node casualty-stretcher-965771__Mesh_3
+19:50:39 | INFO: Blender create Mesh node checkpoint-barrier-pole-59c197__Mesh_1
+19:50:39 | INFO: Blender create Mesh node checkpoint-barrier-pole-59c197__Mesh_0
+19:50:39 | INFO: Blender create Mesh node cobblestone-street-tile-c1dca2__Mesh_0
+19:50:39 | INFO: Blender create Mesh node collapse-rubble-mound-4fbfed__Mesh_0
+19:50:39 | INFO: Blender create Mesh node collapse-rubble-mound-4fbfed__Mesh_1
+19:50:39 | INFO: Blender create Mesh node concrete-pillbox-ea855a__Mesh_1
+19:50:39 | INFO: Blender create Mesh node concrete-pillbox-ea855a__Mesh_0
+19:50:39 | INFO: Blender create Mesh node czech-hedgehog-d77ae5__Mesh_0
+19:50:39 | INFO: Blender create Mesh node dragon-s-tooth-block-2f980d__Mesh_0
+19:50:39 | INFO: Blender create Mesh node duckboard-walkway-b523bc__Mesh_0
+19:50:39 | INFO: Blender create Mesh node field-grave-marker-15380b__Mesh_1
+19:50:39 | INFO: Blender create Mesh node field-grave-marker-15380b__Mesh_2
+19:50:39 | INFO: Blender create Mesh node field-grave-marker-15380b__Mesh_0
+19:50:39 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_5
+19:50:39 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_1
+19:50:39 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_2
+19:50:39 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_3
+19:50:39 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_4
+19:50:39 | INFO: Blender create Mesh node field-hospital-marquee-8cf79b__Mesh_0
+19:50:39 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_5
+19:50:39 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_3
+19:50:39 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_4
+19:50:39 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_1
+19:50:39 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_6
+19:50:39 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_2
+19:50:39 | INFO: Blender create Mesh node field-medic-fd8919__Mesh_0
+19:50:39 | INFO: Blender create Mesh node field-radio-set-b6f3fd__Mesh_1
+19:50:39 | INFO: Blender create Mesh node field-radio-set-b6f3fd__Mesh_0
+19:50:39 | INFO: Blender create Mesh node fuel-jerrycan-6f1d85__Mesh_2
+19:50:39 | INFO: Blender create Mesh node fuel-jerrycan-6f1d85__Mesh_1
+19:50:39 | INFO: Blender create Mesh node fuel-jerrycan-6f1d85__Mesh_0
+19:50:39 | INFO: Blender create Mesh node infantry-landing-craft-3a45c5__Mesh_1
+19:50:39 | INFO: Blender create Mesh node infantry-landing-craft-3a45c5__Mesh_0
+19:50:39 | INFO: Blender create Mesh node infantry-mortar-5b6799__Mesh_1
+19:50:39 | INFO: Blender create Mesh node infantry-mortar-5b6799__Mesh_0
+19:50:39 | INFO: Blender create Mesh node infantry-mortar-5b6799__Mesh_2
+19:50:39 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_6
+19:50:39 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_4
+19:50:39 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_1
+19:50:39 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_5
+19:50:39 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_2
+19:50:39 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_7
+19:50:39 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_3
+19:50:39 | INFO: Blender create Mesh node infantry-rifleman-c1c0a5__Mesh_0
+19:50:39 | INFO: Blender create Mesh node masonry-rubble-chunk-c4da0b__Mesh_0
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_7
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_14
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_6
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_13
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_18
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_0
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_16
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_17
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_15
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_1
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_2
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_3
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_4
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_5
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_8
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_9
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_10
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_11
+19:50:39 | INFO: Blender create Mesh node medium-tank-65da6b__Mesh_12
+19:50:39 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_1
+19:50:39 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_2
+19:50:39 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_7
+19:50:39 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_0
+19:50:39 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_3
+19:50:39 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_4
+19:50:39 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_5
+19:50:39 | INFO: Blender create Mesh node military-cargo-truck-652f66__Mesh_6
+19:50:39 | INFO: Blender create Mesh node minefield-warning-sign-296d9e__Mesh_1
+19:50:39 | INFO: Blender create Mesh node minefield-warning-sign-296d9e__Mesh_0
+19:50:39 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_0
+19:50:39 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_1
+19:50:39 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_2
+19:50:39 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_3
+19:50:39 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_4
+19:50:39 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_6
+19:50:39 | INFO: Blender create Mesh node motorcycle-and-sidecar-7d39b8__Mesh_5
+19:50:39 | INFO: Blender create Mesh node nissen-hut-dafb56__Mesh_1
+19:50:39 | INFO: Blender create Mesh node nissen-hut-dafb56__Mesh_2
+19:50:39 | INFO: Blender create Mesh node nissen-hut-dafb56__Mesh_0
+19:50:39 | INFO: Blender create Mesh node pierced-steel-plank-tile-5653ca__Mesh_0
+19:50:39 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_0
+19:50:39 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_1
+19:50:39 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_2
+19:50:39 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_3
+19:50:39 | INFO: Blender create Mesh node public-notice-board-d21c89__Mesh_4
+19:50:39 | INFO: Blender create Mesh node radar-aerial-mast-f88914__Mesh_1
+19:50:39 | INFO: Blender create Mesh node radar-aerial-mast-f88914__Mesh_0
+19:50:39 | INFO: Blender create Mesh node revetted-trench-section-2603a5__Mesh_0
+19:50:39 | INFO: Blender create Mesh node ruined-gable-end-834895__Mesh_0
+19:50:39 | INFO: Blender create Mesh node ruined-gable-end-834895__Mesh_1
+19:50:39 | INFO: Blender create Mesh node sandbag-wall-section-7075ee__Mesh_0
+19:50:39 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_0
+19:50:39 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_6
+19:50:39 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_2
+19:50:39 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_3
+19:50:39 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_4
+19:50:39 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_5
+19:50:39 | INFO: Blender create Mesh node scout-jeep-c02efe__Mesh_1
+19:50:39 | INFO: Blender create Mesh node sentry-box-fc915e__Mesh_0
+19:50:39 | INFO: Blender create Mesh node shelled-townhouse-2483d1__Mesh_0
+19:50:39 | INFO: Blender create Mesh node signal-cable-drum-88e3f8__Mesh_1
+19:50:39 | INFO: Blender create Mesh node signal-cable-drum-88e3f8__Mesh_0
+19:50:39 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_7
+19:50:39 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_1
+19:50:39 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_3
+19:50:39 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_0
+19:50:39 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_2
+19:50:39 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_5
+19:50:39 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_4
+19:50:39 | INFO: Blender create Mesh node single-engine-fighter-a6addf__Mesh_6
+19:50:39 | INFO: Blender create Mesh node splintered-roadside-poplar-5859d8__Mesh_0
+19:50:39 | INFO: Blender create Mesh node splintered-roadside-poplar-5859d8__Mesh_1
+19:50:39 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_6
+19:50:39 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_4
+19:50:39 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_3
+19:50:39 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_5
+19:50:39 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_1
+19:50:39 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_2
+19:50:39 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_7
+19:50:39 | INFO: Blender create Mesh node squad-officer-e5c52b__Mesh_0
+19:50:39 | INFO: Blender create Mesh node steel-helmet-f5aa7d__Mesh_0
+19:50:39 | INFO: Blender create Mesh node steel-helmet-f5aa7d__Mesh_1
+19:50:39 | INFO: Blender create Mesh node stone-farmhouse-billet-2dbbf2__Mesh_1
+19:50:39 | INFO: Blender create Mesh node stone-farmhouse-billet-2dbbf2__Mesh_0
+19:50:39 | INFO: Blender create Mesh node tank-track-rut-decal-8c32a2__Mesh_0
+19:50:39 | INFO: Blender create Mesh node timber-dugout-shelter-bbb56d__Mesh_3
+19:50:39 | INFO: Blender create Mesh node timber-dugout-shelter-bbb56d__Mesh_2
+19:50:39 | INFO: Blender create Mesh node timber-dugout-shelter-bbb56d__Mesh_0
+19:50:39 | INFO: Blender create Mesh node timber-dugout-shelter-bbb56d__Mesh_1
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_0
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_4
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_3
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_8
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_7
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_6
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_5
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_2
+19:50:39 | INFO: Blender create Mesh node towed-field-howitzer-bb9a08__Mesh_1
+19:50:39 | INFO: Blender create Mesh node tripod-machine-gun-80f906__Mesh_1
+19:50:39 | INFO: Blender create Mesh node tripod-machine-gun-80f906__Mesh_3
+19:50:39 | INFO: Blender create Mesh node tripod-machine-gun-80f906__Mesh_2
+19:50:39 | INFO: Blender create Mesh node tripod-machine-gun-80f906__Mesh_0
+19:50:39 | INFO: Blender create Mesh node two-wheel-supply-trailer-90d380__Mesh_3
+19:50:39 | INFO: Blender create Mesh node two-wheel-supply-trailer-90d380__Mesh_0
+19:50:39 | INFO: Blender create Mesh node two-wheel-supply-trailer-90d380__Mesh_1
+19:50:39 | INFO: Blender create Mesh node two-wheel-supply-trailer-90d380__Mesh_2
+19:50:39 | INFO: Blender create Mesh node world-war-ii-terrain-df5f03__Mesh_0
+19:50:39 | INFO: Blender create Mesh node world-war-ii-terrain-df5f03__Mesh_1
+19:50:39 | INFO: glTF import finished in 0.39s
+BUILD_GLBS_IMPORTED {'concrete-pillbox-ea855a': 2, 'sanctuary-stair-run-0a2120': 1, 'ammo-crate-ee3ec0': 5, 'world-war-ii-ba2289': 214}
+/root/.agentcraft/bunker-rebuild/worktrees/workspace/juniper-t11/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/scene/build_real_set.py:286: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+BUILD_PLACEMENTS_DONE 38
+AUDIT_POINTS 96171
+AUDIT_SHOT 1 8085
+AUDIT_SHOT 2 1796
+AUDIT_SHOT 3 4861
+AUDIT_SHOT 4 6524
+AUDIT_SHOT 5 4316
+AUDIT_SHOT 6 8168
+AUDIT_SHOT 7 19024
+AUDIT_SHOT 8 19973
+AUDIT_SHOT 9 2041
+AUDIT_SHOT 10 1010
+AUDIT_SHOT 11 4434
+AUDIT_SHOT 12 5047
+AUDIT_SHOT 13 1382
+AUDIT_SHOT 14 19748
+Blender 5.0.0
+REAL_SET_BUILD {"assets": 4, "bounds": {"max_m": [4.836, 5.443714, 6.26311], "min_m": [-4.836, -6.13857, -0.05], "size_m": [9.672, 11.582284, 6.31311]}, "camera_source": "camera/shots2.json", "evidence": "camera/evidence/build_audit2.json", "frustum_min_visible": 1010, "frustum_pass": true, "pass": true, "placements": 38, "triangles": 32057, "vertices": 96171, "world": "scene/world.json", "world_sha256": "83bfe15b8df9dffe815c976556077127807909bb07fc057af677d15d0fe56cea"}

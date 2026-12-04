@@ -1,0 +1,336 @@
+{
+  "max_rms_px": 22.923149,
+  "mesh_occlusion_pass": true,
+  "min_dot": 1.0,
+  "rms_table": [
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            276.165595,
+            654.291162,
+            393.385411,
+            910.197408
+          ],
+          "height_fraction": 0.199927,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 6,
+      "lens_mm": 26.242988,
+      "rms_px": 6.774338,
+      "shot": 1
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            283.068913,
+            960.850523,
+            378.394136,
+            1273.145654
+          ],
+          "height_fraction": 0.243981,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 3,
+      "lens_mm": 21.926952,
+      "rms_px": 6.590587,
+      "shot": 2
+    },
+    {
+      "actors": {
+        "red": {
+          "bbox_px": [
+            187.342223,
+            251.034295,
+            581.374325,
+            706.353562
+          ],
+          "height_fraction": 0.355718,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 3,
+      "lens_mm": 34.151435,
+      "rms_px": 0.802268,
+      "shot": 3
+    },
+    {
+      "actors": {},
+      "dot": 1.0,
+      "groups": 5,
+      "lens_mm": 31.272477,
+      "rms_px": 7.903512,
+      "shot": 4
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            271.326019,
+            1027.570294,
+            378.392482,
+            1250.484975
+          ],
+          "height_fraction": 0.174152,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 3,
+      "lens_mm": 23.973238,
+      "rms_px": 9.61086,
+      "shot": 5
+    },
+    {
+      "actors": {
+        "red": {
+          "bbox_px": [
+            296.879259,
+            1068.136534,
+            374.250457,
+            1275.018432
+          ],
+          "height_fraction": 0.161626,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 6,
+      "lens_mm": 24.479816,
+      "rms_px": 3.764545,
+      "shot": 6
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            271.694645,
+            535.16016,
+            383.13287,
+            779.660952
+          ],
+          "height_fraction": 0.191016,
+          "in_frame": true
+        },
+        "red": {
+          "bbox_px": [
+            98.789645,
+            475.138722,
+            266.04757,
+            880.269733
+          ],
+          "height_fraction": 0.316509,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 7,
+      "lens_mm": 27.93429,
+      "rms_px": 5.792381,
+      "shot": 7
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            145.858614,
+            326.408775,
+            359.953598,
+            646.315062
+          ],
+          "height_fraction": 0.249927,
+          "in_frame": true
+        },
+        "red": {
+          "bbox_px": [
+            250.872164,
+            287.12849,
+            411.354465,
+            540.713833
+          ],
+          "height_fraction": 0.198114,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 5,
+      "lens_mm": 39.9327,
+      "rms_px": 6.522763,
+      "shot": 8
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            258.884896,
+            719.080205,
+            395.989736,
+            1086.773428
+          ],
+          "height_fraction": 0.28726,
+          "in_frame": true
+        },
+        "red": {
+          "bbox_px": [
+            359.779791,
+            650.27607,
+            612.348024,
+            1130.93612
+          ],
+          "height_fraction": 0.375516,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 3,
+      "lens_mm": 20.462352,
+      "rms_px": 1.219195,
+      "shot": 9
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            388.749481,
+            962.866245,
+            533.70027,
+            1204.945263
+          ],
+          "height_fraction": 0.189124,
+          "in_frame": true
+        },
+        "red": {
+          "bbox_px": [
+            291.102355,
+            955.550701,
+            440.952276,
+            1196.295521
+          ],
+          "height_fraction": 0.188082,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 2,
+      "lens_mm": 58.733294,
+      "rms_px": 4.546056,
+      "shot": 10
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            241.816006,
+            900.371503,
+            337.565982,
+            1207.915369
+          ],
+          "height_fraction": 0.240269,
+          "in_frame": true
+        },
+        "red": {
+          "bbox_px": [
+            292.385485,
+            898.810112,
+            378.981772,
+            1219.267546
+          ],
+          "height_fraction": 0.250357,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 3,
+      "lens_mm": 18.839415,
+      "rms_px": 22.923149,
+      "shot": 11
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            276.37292,
+            480.503419,
+            379.699456,
+            736.766539
+          ],
+          "height_fraction": 0.200206,
+          "in_frame": true
+        },
+        "red": {
+          "bbox_px": [
+            317.118283,
+            482.971183,
+            422.154915,
+            734.971325
+          ],
+          "height_fraction": 0.196875,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 5,
+      "lens_mm": 28.542094,
+      "rms_px": 4.825353,
+      "shot": 12
+    },
+    {
+      "actors": {
+        "blue": {
+          "bbox_px": [
+            243.498303,
+            915.692095,
+            386.865111,
+            1145.940199
+          ],
+          "height_fraction": 0.179881,
+          "in_frame": true
+        },
+        "red": {
+          "bbox_px": [
+            238.59517,
+            981.522817,
+            405.77821,
+            1252.306613
+          ],
+          "height_fraction": 0.21155,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 1,
+      "lens_mm": 60.0,
+      "rms_px": 1.179613,
+      "shot": 13
+    },
+    {
+      "actors": {
+        "red": {
+          "bbox_px": [
+            269.165291,
+            267.75472,
+            380.057191,
+            482.656751
+          ],
+          "height_fraction": 0.167892,
+          "in_frame": true
+        }
+      },
+      "dot": 1.0,
+      "groups": 5,
+      "lens_mm": 19.625816,
+      "rms_px": 2.260484,
+      "shot": 14
+    }
+  ],
+  "schema": "rebuild2/camera-summary@2",
+  "shot_count": 14,
+  "shots2_sha256": "3e2a09ec42c15bc449a49a84c990182f013e3b6ef9418a47e2fac043e52030b8",
+  "staging2_sha256": "1c26f0b4a2b4e72cd2d91d2d7fbf5082f80c9c710536952e211d6b8f5c72b335"
+}
