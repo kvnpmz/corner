@@ -1,0 +1,62 @@
+{
+  "schema": "rebuild3_visual_budget_v1_g3",
+  "name": "g3_bounded_stills_budget_frozen_before_first_still",
+  "generation": "g3",
+  "port": 7882,
+  "scope": "bounded g3 stills only: at most 2 generated diagnostic 720x1280 stills plus ONE final 14-still 720x1280 pass, contact sheets and real vision review against the SAME frozen rebuild2 targets; no full-film render, no 1212-frame render, no publish, no deploy.",
+  "contract_path": "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json",
+  "contract_canonical_sha256": "7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd",
+  "frozen_before_first_still": true,
+  "no_refreeze_after_first_still": true,
+  "generated_frames_only": true,
+  "copied_or_extracted_reference_frames_as_render_inputs": false,
+  "renderer": {
+    "primary": "Blender 5.0 headless (/usr/sbin/blender)",
+    "generated_frames_only": true,
+    "copied_or_extracted_reference_frames_as_render_inputs": false,
+    "still_resolution": [720, 1280],
+    "full_film_frames_allowed": 0
+  },
+  "limits": {
+    "max_diagnostic_stills": 2,
+    "max_final_passes": 1,
+    "final_pass_stills": 14,
+    "still_resolution": [720, 1280],
+    "full_film_frames_allowed": 0,
+    "max_seconds_per_command": 330,
+    "max_contact_sheets": 3,
+    "max_vision_review_rounds": 2,
+    "vision_review_rounds": 2
+  },
+  "stop_rules": [
+    "No still, render, bpy render call or scene-changing command is allowed until visual_contract.py check --contract shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json exits 0 with status OK and changed_paths [] AND sha256sum -c shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/visual_budget.json.sha256 exits 0 for this exact budget. Freeze happens before the first still; no re-freeze after the first still.",
+    "Use port 7882 only. Every command must finish within 330 s and exit 0 before any dependent command; no long-running unbounded render, no /tmp scratch, no sudo, no network installs.",
+    "At most TWO generated 720x1280 diagnostic stills total (worst void shots plus a readable control); no third or fourth diagnostic still under any circumstances.",
+    "At most ONE final pass of exactly 14 generated 720x1280 stills; no extra final pass, no 1212-frame render and no publish/deploy.",
+    "No copied or extracted reference frames as render inputs: only generated frames may be rendered, scored and reviewed. No pass may be claimed without generated-frame evidence.",
+    "Score with the unmodified rebuild/metrics/measure.py and evaluate with the unmodified shorts/scripts/visual_contract.py evaluate against the frozen rebuild2 contract; never edit or lower targets, thresholds, gates, profiles, renderer hashes, budget or contract to force a pass.",
+    "If the frozen numeric targets still miss after the single final pass, report did-not-meet with exact scores, paths, SHA-256 values and exit codes and STOP: no 4th diagnostic, no extra final pass, no 1212-frame render, no publish, no further vision round.",
+    "Contact sheets are capped at 3 and vision review rounds at 2. Frozen rebuild2 files, measure.py, visual_contract.py, gates/profiles, renderer hashes, old publish outputs and t7's blocked state stay byte-identical and untouched."
+  ],
+  "required_evidence": [
+    "visual_contract.py check stdout JSON, exit code 0, canonical contract SHA 7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd, status OK and changed_paths [], captured before any still",
+    "sha256sum -c of rebuild3/visual_budget.json.sha256 with stdout and exit code 0, plus the raw SHA-256 of visual_budget.json and its sidecar",
+    "explicit record that no g3 still existed at freeze (no PNG/JPG/EXR under rebuild3) and that no bpy render call was made in the freeze task",
+    "build-only audit JSON/MD with per-shot in-frustum mesh TRIANGLE counts with depth and screen coverage, GLB import/visibility/scale/material/normals, lights, world strength, exposure, colour management and occlusion suspects",
+    "at most 2 generated 720x1280 diagnostic stills with per-still SHA-256, command durations <=330 s and real vision review against reference stills",
+    "pre-render gate proof for all 14 shots: camera dot(solved, actual) >= 0.999, projected actor bbox visible and non-trivial, substantial set coverage, median luminance well above 13 and visible edge/detail content",
+    "ONE final 14-still 720x1280 pass with per-still SHA-256, at most 3 contact sheets and at most 2 real vision review rounds",
+    "unmodified measure.py score output and unmodified visual_contract.py evaluate stdout/exit with exact numeric scores against the frozen rebuild2 targets",
+    "honest VERDICT (PASS only with generated-frame evidence, otherwise DID-NOT-MEET and STOP) with exact scores, paths, SHA-256 values and exit codes"
+  ],
+  "frozen_inputs_do_not_edit": [
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/visual_contract.json (raw SHA-256 741b2056e26001a7f5eb8ff3dc97ddd0f681cf0f4279e2ed3289c9ff4c1f91ef; canonical digest 7997a5eb2de42bd492ecc4d77ec2dca6d819491a617ea704b64893f0bf62a8cd)",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild2/targets_g2.json (SHA-256 b63cc53c76b5d8e1288b0a6b9d0c7b9859c655edc9c202fcee749ec51fc1eea1)",
+    "shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild/metrics/measure.py (SHA-256 2e7dfb2af38654b1834de404ac94a9f25632fe49d86d18f106542cd9b7ff351c)",
+    "shorts/scripts/visual_contract.py (SHA-256 9f47362c1b094a8828944806cdad54fcb454e636d73dce4691dd725718a5e6be)",
+    "shorts/scripts/blender_render.py (SHA-256 55323d0b42046b3d7fed2915ff82276d7f7835ae15f1069b48765febac90bb94)",
+    "shorts/scripts/rebuild_preflight.py (SHA-256 02cf2c896490b5029aa78335e3d43e15afc2ff0ad2837ebda127a28a7918285b)",
+    "t7 blocked state and all existing publish outputs"
+  ],
+  "prior_state": "g1 and g2 ended in honest did-not-meet; g3 is a new bounded continuation against the unchanged frozen rebuild2 targets, not a reuse of 7878 history/gates."
+}
