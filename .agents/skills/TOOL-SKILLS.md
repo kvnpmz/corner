@@ -4,10 +4,11 @@ These skills belong to the tool they ship with. They are **not** copied into thi
 folder, because they track that tool's version and would go stale. Look for them
 inside the tool repos listed below.
 
-Total: **146** skills across **7** tools.
+Total: **240** skills across **8** tools.
 
 | Tool | Skills | Location |
 |---|---:|---|
+| blender-skills (arjun988) | 94 | `tools/blender-skills-arjun988/.claude/skills` |
 | cli-anything | 70 | `tools/cli-anything/skills` |
 | raea | 66 | `tools/raea-dist/raea/share/raea/skills` |
 | archify | 6 | `tools/archify` |
@@ -15,6 +16,107 @@ Total: **146** skills across **7** tools.
 | forma | 1 | `tools` |
 | make-the-film | 1 | `tools/make-the-film/skills` |
 | polyfork | 1 | `tools/polyfork/agents-plugin/plugins/polyfork/skills` |
+
+## blender-skills (94)
+
+Upstream `arjun988/blender-skills` v1.3.0. Formerly copied into this folder; the
+copies were removed because the repo is version-tracked. `/root/.agents/skills/*`
+symlink into `.claude/skills/` here, and the shared `references/` docs live beside them.
+
+- `analog-found-footage-horror` — `tools/blender-skills-arjun988/.claude/skills/analog-found-footage-horror`
+- `animation` — `tools/blender-skills-arjun988/.claude/skills/animation`
+- `anime-style` — `tools/blender-skills-arjun988/.claude/skills/anime-style`
+- `apocalypse-worlds` — `tools/blender-skills-arjun988/.claude/skills/apocalypse-worlds`
+- `archviz` — `tools/blender-skills-arjun988/.claude/skills/archviz`
+- `asset-optimization` — `tools/blender-skills-arjun988/.claude/skills/asset-optimization`
+- `biome-worlds` — `tools/blender-skills-arjun988/.claude/skills/biome-worlds`
+- `blender-director` — `tools/blender-skills-arjun988/.claude/skills/blender-director`
+- `blender-modeler` — `tools/blender-skills-arjun988/.claude/skills/blender-modeler`
+- `body-horror-style` — `tools/blender-skills-arjun988/.claude/skills/body-horror-style`
+- `brutalist-mood` — `tools/blender-skills-arjun988/.claude/skills/brutalist-mood`
+- `camera-cinematography` — `tools/blender-skills-arjun988/.claude/skills/camera-cinematography`
+- `cartoon-style` — `tools/blender-skills-arjun988/.claude/skills/cartoon-style`
+- `character-archetypes` — `tools/blender-skills-arjun988/.claude/skills/character-archetypes`
+- `character-artist` — `tools/blender-skills-arjun988/.claude/skills/character-artist`
+- `chibi-style` — `tools/blender-skills-arjun988/.claude/skills/chibi-style`
+- `cloth-sim` — `tools/blender-skills-arjun988/.claude/skills/cloth-sim`
+- `collision-proxy` — `tools/blender-skills-arjun988/.claude/skills/collision-proxy`
+- `comic-book-style` — `tools/blender-skills-arjun988/.claude/skills/comic-book-style`
+- `compositing` — `tools/blender-skills-arjun988/.claude/skills/compositing`
+- `cosmic-eldritch-horror` — `tools/blender-skills-arjun988/.claude/skills/cosmic-eldritch-horror`
+- `cozy-wholesome-mood` — `tools/blender-skills-arjun988/.claude/skills/cozy-wholesome-mood`
+- `creature-artist` — `tools/blender-skills-arjun988/.claude/skills/creature-artist`
+- `dark-gritty-mood` — `tools/blender-skills-arjun988/.claude/skills/dark-gritty-mood`
+- `dream-surreal-mood` — `tools/blender-skills-arjun988/.claude/skills/dream-surreal-mood`
+- `dream-weirdcore-style` — `tools/blender-skills-arjun988/.claude/skills/dream-weirdcore-style`
+- `environment-artist` — `tools/blender-skills-arjun988/.claude/skills/environment-artist`
+- `export-pipeline` — `tools/blender-skills-arjun988/.claude/skills/export-pipeline`
+- `fantasy-worlds` — `tools/blender-skills-arjun988/.claude/skills/fantasy-worlds`
+- `folk-horror-style` — `tools/blender-skills-arjun988/.claude/skills/folk-horror-style`
+- `frutiger-aero-style` — `tools/blender-skills-arjun988/.claude/skills/frutiger-aero-style`
+- `genre-action-combat` — `tools/blender-skills-arjun988/.claude/skills/genre-action-combat`
+- `genre-card-party-idle` — `tools/blender-skills-arjun988/.claude/skills/genre-card-party-idle`
+- `genre-metroidvania-roguelike` — `tools/blender-skills-arjun988/.claude/skills/genre-metroidvania-roguelike`
+- `genre-narrative-vn` — `tools/blender-skills-arjun988/.claude/skills/genre-narrative-vn`
+- `genre-open-world-sandbox` — `tools/blender-skills-arjun988/.claude/skills/genre-open-world-sandbox`
+- `genre-puzzle-platformer` — `tools/blender-skills-arjun988/.claude/skills/genre-puzzle-platformer`
+- `genre-racing-sports` — `tools/blender-skills-arjun988/.claude/skills/genre-racing-sports`
+- `genre-rpg` — `tools/blender-skills-arjun988/.claude/skills/genre-rpg`
+- `genre-shooter` — `tools/blender-skills-arjun988/.claude/skills/genre-shooter`
+- `genre-soulslike` — `tools/blender-skills-arjun988/.claude/skills/genre-soulslike`
+- `genre-stealth` — `tools/blender-skills-arjun988/.claude/skills/genre-stealth`
+- `genre-strategy-sim` — `tools/blender-skills-arjun988/.claude/skills/genre-strategy-sim`
+- `genre-survival` — `tools/blender-skills-arjun988/.claude/skills/genre-survival`
+- `geometry-nodes` — `tools/blender-skills-arjun988/.claude/skills/geometry-nodes`
+- `godot-export` — `tools/blender-skills-arjun988/.claude/skills/godot-export`
+- `hair-groom` — `tools/blender-skills-arjun988/.claude/skills/hair-groom`
+- `hand-painted-style` — `tools/blender-skills-arjun988/.claude/skills/hand-painted-style`
+- `hard-surface` — `tools/blender-skills-arjun988/.claude/skills/hard-surface`
+- `hd-2d-style` — `tools/blender-skills-arjun988/.claude/skills/hd-2d-style`
+- `historical-worlds` — `tools/blender-skills-arjun988/.claude/skills/historical-worlds`
+- `horror-style` — `tools/blender-skills-arjun988/.claude/skills/horror-style`
+- `indie-horror-aesthetics` — `tools/blender-skills-arjun988/.claude/skills/indie-horror-aesthetics`
+- `isometric-style` — `tools/blender-skills-arjun988/.claude/skills/isometric-style`
+- `lighting` — `tools/blender-skills-arjun988/.claude/skills/lighting`
+- `liminal-space-style` — `tools/blender-skills-arjun988/.claude/skills/liminal-space-style`
+- `lod-pipeline` — `tools/blender-skills-arjun988/.claude/skills/lod-pipeline`
+- `lookdev` — `tools/blender-skills-arjun988/.claude/skills/lookdev`
+- `lowpoly-style` — `tools/blender-skills-arjun988/.claude/skills/lowpoly-style`
+- `manga-style` — `tools/blender-skills-arjun988/.claude/skills/manga-style`
+- `mascot-puppet-horror` — `tools/blender-skills-arjun988/.claude/skills/mascot-puppet-horror`
+- `materials` — `tools/blender-skills-arjun988/.claude/skills/materials`
+- `minimalist-style` — `tools/blender-skills-arjun988/.claude/skills/minimalist-style`
+- `neon-retrofuturism` — `tools/blender-skills-arjun988/.claude/skills/neon-retrofuturism`
+- `noir-style` — `tools/blender-skills-arjun988/.claude/skills/noir-style`
+- `painterly-style` — `tools/blender-skills-arjun988/.claude/skills/painterly-style`
+- `physics-sim` — `tools/blender-skills-arjun988/.claude/skills/physics-sim`
+- `pixel-art-style` — `tools/blender-skills-arjun988/.claude/skills/pixel-art-style`
+- `procedural-modeling` — `tools/blender-skills-arjun988/.claude/skills/procedural-modeling`
+- `prop-artist` — `tools/blender-skills-arjun988/.claude/skills/prop-artist`
+- `psx-horror-style` — `tools/blender-skills-arjun988/.claude/skills/psx-horror-style`
+- `qa-review` — `tools/blender-skills-arjun988/.claude/skills/qa-review`
+- `realistic-style` — `tools/blender-skills-arjun988/.claude/skills/realistic-style`
+- `rendering` — `tools/blender-skills-arjun988/.claude/skills/rendering`
+- `retopology` — `tools/blender-skills-arjun988/.claude/skills/retopology`
+- `retro-16bit-style` — `tools/blender-skills-arjun988/.claude/skills/retro-16bit-style`
+- `retro-8bit-style` — `tools/blender-skills-arjun988/.claude/skills/retro-8bit-style`
+- `rigging` — `tools/blender-skills-arjun988/.claude/skills/rigging`
+- `scene-assembly` — `tools/blender-skills-arjun988/.claude/skills/scene-assembly`
+- `sci-fi-punk-worlds` — `tools/blender-skills-arjun988/.claude/skills/sci-fi-punk-worlds`
+- `sculpting` — `tools/blender-skills-arjun988/.claude/skills/sculpting`
+- `set-dressing` — `tools/blender-skills-arjun988/.claude/skills/set-dressing`
+- `stop-motion-craft-style` — `tools/blender-skills-arjun988/.claude/skills/stop-motion-craft-style`
+- `stylized-style` — `tools/blender-skills-arjun988/.claude/skills/stylized-style`
+- `texture-workflow` — `tools/blender-skills-arjun988/.claude/skills/texture-workflow`
+- `unity-export` — `tools/blender-skills-arjun988/.claude/skills/unity-export`
+- `unreal-export` — `tools/blender-skills-arjun988/.claude/skills/unreal-export`
+- `uv-workflow` — `tools/blender-skills-arjun988/.claude/skills/uv-workflow`
+- `vector-style` — `tools/blender-skills-arjun988/.claude/skills/vector-style`
+- `vegetation-artist` — `tools/blender-skills-arjun988/.claude/skills/vegetation-artist`
+- `vehicle-artist` — `tools/blender-skills-arjun988/.claude/skills/vehicle-artist`
+- `vfx-fx` — `tools/blender-skills-arjun988/.claude/skills/vfx-fx`
+- `visual-console-eras` — `tools/blender-skills-arjun988/.claude/skills/visual-console-eras`
+- `voxel-style` — `tools/blender-skills-arjun988/.claude/skills/voxel-style`
 
 ## cli-anything (70)
 
