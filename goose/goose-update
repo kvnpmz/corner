@@ -251,9 +251,16 @@ else:
         sys.exit(f'no goose_*_{arch}.deb published yet (newest tag: {newest})')
     print(f'latest with a desktop build: v{tag}')
 
+def _ver(s):
+    return tuple(int(x) for x in (re.findall(r'\d+', s or '') + ['0', '0', '0'])[:3])
+
 current = installed_version(dest)
 if tag and current == tag:
     print(f'already installed ({current}) — nothing to do')
+    sys.exit(0)
+if tag and current and _ver(current) > _ver(tag) and not os.environ.get('GOOSE_ALLOW_DOWNGRADE'):
+    print(f'installed {current} is newer than the newest desktop build (v{tag}) — nothing to do')
+    print('a source build or a tag whose assets have not uploaded yet; set GOOSE_ALLOW_DOWNGRADE=1 to force')
     sys.exit(0)
 print(f'installed: {current or "none"}  ->  {tag or "(from local deb)"}')
 

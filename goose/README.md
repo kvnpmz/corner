@@ -1,14 +1,12 @@
 # goose
 
-Everything goose-specific in one folder: the update/build tooling, the live
-config, plus the tooling that keeps the theme in place.
+Everything goose-specific in one folder: the updater that carries the theme, the
+live config, and the script that installs it.
 
 ```
 goose/
-├── goose-update      patch a packaged app.asar (fonts, colours, nav, 22px root)
-├── goose-build       clone → theme → build backend → package, one command
-├── source-apply.sh   bake the theme into a checkout (used by goose-build)
-├── config.yaml       extends/slash commands, copied to ~/.config/goose
+├── goose-update      newest desktop release, themed and installed
+├── config.yaml       extensions/slash commands, copied to ~/.config/goose
 ├── permission.yaml   tool permissions
 └── restore.sh        install config + permissions into ~/.config/goose
 ```
@@ -38,9 +36,10 @@ The retired `/shs`, `/kwm` and `/room-build` recipes live in
 
 ---
 
-## Theme tooling
+## Updating
 
-One file. Fetches the newest goose desktop Linux release, applies the theme, installs it.
+One file. Fetches the newest goose desktop Linux release, applies the theme,
+installs it, keeps one rollback.
 
 ```bash
 goose-update                  # newest release that ships a Linux .deb
@@ -49,32 +48,27 @@ goose-update --from-deb X     # local .deb, no network
 goose-update --theme-only     # re-theme the current install
 ```
 
-Env: `GOOSE_APP_DIR` (default `~/.local/opt/goose/Goose-linux-x64`), `GOOSE_KEEP` (default 1).
+Env: `GOOSE_APP_DIR` (default `~/.local/opt/goose/Goose-linux-x64`),
+`GOOSE_KEEP` (default 1), `GOOSE_ALLOW_DOWNGRADE=1`.
 
 Requires `python3`, `curl`, `ar`, `tar` — no root, no dpkg, no build toolchain.
+Install it as `$HOME/bin/goose-update` (or `/bin/goose-update`).
 
-## Source builds
+There is no source-build path any more. A from-source build was used once to get
+1.62.0 with the theme baked in, but it costs a Rust toolchain and ~27 minutes for
+output the asar patch produces in under a minute. `goose-build` and
+`source-apply.sh` were removed for that reason; the tag lineage is in git history
+(`bc5a149`..`ea4fe73`) if a rebuild is ever genuinely needed.
 
-One command — clones, themes, builds the backend, packages:
+### Two things to know
 
-```bash
-./goose-build                 # newest release
-./goose-build 1.63.0          # pinned
-./goose-build --no-cli        # skip the Rust backend (UI only, won't run)
-./goose-build --no-build      # clone + theme only
-```
-
-Checkout lands in `~/.cache/goose-build/goose-<version>` (`GOOSE_BUILD_DIR`
-overrides), so a second run reuses it and cargo's `target/` cache. Cold backend
-build is ~25 min; warm UI-only rebuild is ~1 min.
-
-Or run the steps by hand:
-
-`source-apply.sh` copies the four Nerd Font cuts from the system install into
-`ui/desktop/src/styles/fonts/`, drops the remote Cash Sans faces, appends the
-marked block (22px root, GooseUI/GooseMono, `#231F1D`/`#FF9100`, compact nav) to
-`src/styles/main.css`, and rewrites `--font-sans`/`--font-mono` in
-`src/theme/theme-tokens.ts`. Idempotent; nothing else in the tree is touched.
+- **Asset lag.** A release tag can exist before its desktop artifacts upload.
+  `v1.62.0` shipped with only `goose-acp-*` tarballs and no `.deb`; `v1.61.1` is
+  the newest tag with a full set. The script walks the last 15 releases and picks
+  the newest that actually has `goose_<ver>_amd64.deb` (or `arm64`).
+- **No downgrades.** If what is installed is newer than that tag — the case for a
+  source-built 1.62.0 — the script now says so and exits instead of quietly
+  replacing it. `GOOSE_ALLOW_DOWNGRADE=1` overrides.
 
 ## Theme it applies
 
@@ -94,13 +88,11 @@ and content-hashed asset names don't matter.
 
 ## Behaviour
 
-- Walks the last 15 releases and picks the newest non-prerelease that actually
-  has `goose_<ver>_amd64.deb` (or `arm64`) — a tag whose desktop artifacts
-  haven't uploaded yet is skipped rather than failing.
-- Exits early if that version is already installed.
+- Picks the newest non-prerelease that actually has a desktop `.deb`.
+- Exits early when that version is already installed, or when the install is newer.
 - Verifies `resources/bin/goose --version` **and** the theme marker before
   swapping anything.
-- Keeps one rollback as `<dir>.old-<version>`; raises with `GOOSE_KEEP=N`.
+- Keeps one rollback as `<dir>.old-<version>`; raise with `GOOSE_KEEP=N`.
 
 ## cron
 
