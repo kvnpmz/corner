@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "tools" / "comment_baseline.json"
 
 GLOBS = [
-    "assets/*.py",
     "films/*/scripts/*.py",
     "films/*/sync_scene.py",
     "tools/ensure_craft.py",

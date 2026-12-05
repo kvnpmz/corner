@@ -35,7 +35,6 @@ vidkit/projects/*/stills/
 
 # large vendored binaries and distributions
 /tools/raea-dist/
-/assets/shelf/
 
 # locally installed tools/skills: never commit
 
