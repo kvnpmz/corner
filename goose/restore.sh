@@ -23,6 +23,7 @@ fi
 
 for c in agt rev; do
   p=$(awk -v c="$c" '$1=="-" && $2=="command:" && $3==c {f=1} f&&/recipe_path:/ {print $2; exit}' "$G/config.yaml")
+  if [ "${p%%/*}" = "~" ]; then p="$HOME/${p#*/}"; fi
   [ -n "$p" ] && [ -f "$p" ] || echo "warn: /$c recipe missing: $p"
 done
 
