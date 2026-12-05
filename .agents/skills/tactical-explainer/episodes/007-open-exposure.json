@@ -1,0 +1,94 @@
+{
+  "id": "007-tactical-explainer",
+  "title": "Why stopping in the open gets you killed",
+  "slug": "tactical-explainer",
+  "topic": "Why stopping in the open to take aim gets you killed, and why cover plus lateral movement saves you.",
+  "style": "tactical-v1",
+  "script": [
+    "If you stop in the open to take aim, you give the enemy time to aim first.",
+    "Drop to one knee and the shot steadies, but you are still a target.",
+    "Cover breaks the line of fire: a crate, a wall, anything solid between.",
+    "Keep moving low, because his rifle stays where he last saw you standing.",
+    "Wait one second, then rise on the other side of the crate instead.",
+    "He aims where you were, not where you are, and that one second saves you."
+  ],
+  "captions": [
+    [
+      "If you stop",
+      "in the open",
+      "to take aim",
+      "you give the enemy",
+      "time to aim first"
+    ],
+    [
+      "Drop to one knee",
+      "the shot steadies",
+      "but you are",
+      "still a target"
+    ],
+    [
+      "Cover breaks",
+      "the line of fire",
+      "a crate",
+      "a wall",
+      "anything solid"
+    ],
+    [
+      "Keep moving low",
+      "his rifle stays",
+      "where he last",
+      "saw you standing"
+    ],
+    [
+      "Wait one second",
+      "then rise",
+      "the other side",
+      "of the crate"
+    ],
+    [
+      "He aims where you were",
+      "not where you are",
+      "that one second",
+      "saves you"
+    ]
+  ],
+  "speech": [
+    [
+      0.22,
+      3.93
+    ],
+    [
+      6.51,
+      9.79
+    ],
+    [
+      13.04,
+      17.63
+    ],
+    [
+      19.55,
+      23.24
+    ],
+    [
+      26.09,
+      29.6
+    ],
+    [
+      32.65,
+      36.49
+    ]
+  ],
+  "sfx": {
+    "name": "shot",
+    "at": 19.5,
+    "gain_db": -16
+  },
+  "variant": {
+    "camera": "A",
+    "mirror": false,
+    "azimuthDeg": 0,
+    "gridSpacing": 1.5,
+    "frontWall": true,
+    "omitCrates": []
+  }
+}

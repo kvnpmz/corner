@@ -8,7 +8,7 @@ clock is the mtime of the file each step wrote (all times 2026-12-04, local).
 ## 0. Rebuild the studio (no film yet)
 
 ```
-$ cd /workspace/tools/tactical-explainer
+$ cd /workspace/.agents/skills/tactical-explainer
 $ cat SCRAP_AND_REBUILD.md                     # read first, as instructed
 ```
 
@@ -71,8 +71,8 @@ helper `iou()` returned `1 - inter/union` and the row printer then read it as si
 with `overlap()` returning `inter/union` and reworked the rows loop. After the fix:
 
 ```
-$ N=/workspace/tools/tactical-explainer/scripts/novelty.py
-$ R=/workspace/tools/tactical-explainer/archive/reference
+$ N=/workspace/.agents/skills/tactical-explainer/scripts/novelty.py
+$ R=/workspace/.agents/skills/tactical-explainer/archive/reference
 $ python3 $N . --vs $R/009-structure.json
   wall footprint 0.00 · cover footprint 0.03 · camera 0.419 · blocking 0.200   PASS  (exit 0)
 $ python3 $N . --vs $R/007-structure.json

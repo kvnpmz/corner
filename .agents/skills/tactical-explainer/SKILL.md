@@ -62,7 +62,7 @@ If the topic cannot be shown this way, choose the closest fitting tactical lesso
 
 ## Workflow
 
-From `/workspace/tools/tactical-explainer`:
+From `/workspace/.agents/skills/tactical-explainer`:
 
 ```bash
 python3 scripts/new_episode.py --topic "..." --slug "..." --title "..."

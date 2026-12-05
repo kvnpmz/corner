@@ -4,7 +4,7 @@ All commands run from the project dir unless noted. Times are wall clock, exit c
 
 | step | command | time | exit |
 |---|---|---|---|
-| scaffold | `python3 scripts/new_episode.py --topic "Why you never cross an open doorway one at a time"` (in /workspace/tools/tactical-explainer) | <1 s | 0 |
+| scaffold | `python3 scripts/new_episode.py --topic "Why you never cross an open doorway one at a time"` (in /workspace/.agents/skills/tactical-explainer) | <1 s | 0 |
 | audio v1 | `python3 scripts/build_audio.py .` | 23.8 s | 0 |
 | apply v1 | `python3 scripts/apply_episode.py .` | <1 s | 0 |
 | preflight v1 | `python3 scripts/preflight.py .` | <1 s | 1 (79 words) |

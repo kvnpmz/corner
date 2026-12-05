@@ -1,7 +1,7 @@
 # WORK LOG — 008 why cover beats concealment
 
 Project: `/workspace/films/008-why-cover-works`
-System: `/workspace/tools/tactical-explainer`
+System: `/workspace/.agents/skills/tactical-explainer`
 R: `/workspace/tools/raea-dist/raea/bin/raea`
 
 ## 0. Scaffold and content

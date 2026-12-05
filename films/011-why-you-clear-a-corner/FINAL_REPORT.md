@@ -9,7 +9,7 @@
 ## What was rebuilt (the studio, not just the film)
 
 v1 was a template *of film 007*. It is archived at
-`/workspace/tools/tactical-explainer/archive/engine-v1/` (room table, choreography, camera presets,
+`/workspace/.agents/skills/tactical-explainer/archive/engine-v1/` (room table, choreography, camera presets,
 variant knobs, six-line spec, the scripts that enforced 6 × 6.5 s / 80–95 words). Nothing was
 deleted — 007 and 008 still build from it, and the three media assets were copied in with matching
 md5s so both old films stay reproducible.
