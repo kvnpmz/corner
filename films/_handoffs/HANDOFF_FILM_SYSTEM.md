@@ -1,5 +1,10 @@
 # Handoff — Build the one-command 3D film system, and prove it with one 30 s film
 
+> **Stale dependency (checked 2026-12-05).** The Lemo-Opuscar library this handoff is built
+> on (`tools/thirdparty/lemo-opuscar`, `tools/thirdparty/skills/lemo-opuscar/`) is **not on
+> disk anywhere** — `tools/thirdparty/` itself is gone. The rest of this file describes a run
+> that assumed it; treat the style library as unavailable unless it is cloned again.
+
 ## 0. Outcome
 
 Deliver **both** of these in one focused run:

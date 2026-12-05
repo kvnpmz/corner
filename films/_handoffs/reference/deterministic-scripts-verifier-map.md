@@ -1,5 +1,8 @@
 # Deterministic scripts verifier map
 
+> **Stale paths (checked 2026-12-05).** Every `/workspace/tools/thirdparty/keep-warm/...`
+> command below now lives at `/workspace/archive/legacy/keep-warm/...`.
+
 This map is read-only. `session_verifiers.py` prints the mapped commands by default. It runs them only with `--run`. It writes no files. It does not edit gates, thresholds, profiles, reference frames, or AgentCraft state.
 
 Use `--port` to filter one or more ports. Repeat `--port` for more ports. Use `--self-test` to check that mapped paths exist. `--self-test` does not run verifiers.

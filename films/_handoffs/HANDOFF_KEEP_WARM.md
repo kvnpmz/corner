@@ -1,5 +1,10 @@
 # Handoff — Keep Warm reusable film style + `/kwm` Goose command
 
+> **Stale paths (checked 2026-12-05).** The repo moved to `archive/legacy/keep-warm/`
+> and the Foreman to `archive/legacy/agentcraft/foreman/`; `/workspace/agentcraft/foreman`
+> no longer exists, and no `agentcraft` CLI is installed. Read `/workspace/tools/thirdparty/...`
+> below as `/workspace/archive/legacy/...`.
+
 ## 0. Ground truth
 
 - Repo: `/workspace/tools/thirdparty/keep-warm`

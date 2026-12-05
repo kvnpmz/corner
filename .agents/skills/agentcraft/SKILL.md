@@ -4,7 +4,14 @@ description: Drive AgentCraft (multi-agent Claude orchestrator) from the CLI. Us
 ---
 # AgentCraft CLI
 
-Commands:
+> **Status 2026-12-05 — there is no `agentcraft` command installed.** Nothing by that
+> name is on `PATH`, and `AGENTCRAFT_PORT` has no client. The code was moved to
+> `archive/legacy/agentcraft/`: the Foreman runs from `foreman/` with `npm start`
+> (`node --import tsx src/main.ts`), and the working clients are
+> `archive/legacy/agentcraft/tools/{foremancli,devcli}.mjs`. The verb list below is the
+> old CLI's surface, kept for reference — do not rely on it until a CLI is reinstalled.
+
+Commands (historical):
 - `agentcraft goal <text>` — submit a new goal
 - `agentcraft message <agent|all> <text>` — message an agent
 - `agentcraft repo add <path>` — register a repo

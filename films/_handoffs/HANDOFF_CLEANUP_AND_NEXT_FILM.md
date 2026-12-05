@@ -2,6 +2,11 @@
 
 Prepared 2026-12-03 15:12 local. Use a fresh AgentCraft port, not 7878/7879/7880/7881. Recommended port: 7883. Use `AGENTCRAFT_PORT=7883` for every CLI command.
 
+> **Stale state (checked 2026-12-05).** `/root/.agentcraft` and `films/001-first-3d-film/`
+> no longer exist, and no `agentcraft` CLI is installed. The goal/task snapshot and the
+> worktree paths below are therefore unresolvable; the PolyFork section still holds
+> (`tools/polyfork` exists).
+
 ## Current state (real status snapshot)
 
 - Goals: g1:active 75%, g2:active 50%, g3:done 100%, g4:done 100%, g5:done 100%, g6:cancelled 0%.
