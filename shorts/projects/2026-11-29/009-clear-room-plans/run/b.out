@@ -1,7 +1,0 @@
-STEP ok doctor 15 checks, port ok, crafts: designcraft effectcraft soundcraft
-STEP ok guard 17 files match the seal
-STEP ok frames 955 png frames=955 ms_per_frame=101
-STEP ok verify 10 scenes, 955 frames, seen: human
-STEP ok edit mix 31.83 s, 10 clips
-STEP ok export 009-clear-room-plans.mp4 2.2 MB
-STEP ok check 31.8 s 2.2 MB 720x1280 audio=aac

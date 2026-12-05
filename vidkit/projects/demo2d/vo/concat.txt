@@ -1,3 +1,0 @@
-file '/workspace/vidkit/projects/demo2d/vo/s01.wav'
-file '/workspace/vidkit/projects/demo2d/vo/s02.wav'
-file '/workspace/vidkit/projects/demo2d/vo/s03.wav'

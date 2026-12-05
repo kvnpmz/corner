@@ -1,2 +1,0 @@
-MANIFEST count=1212 expected=1212 missing=0 extra=0 bytes=1320053257 path=/root/.agentcraft/goose/worktrees/workspace/kit-t100/tmp/t100/proj/frames
-MANIFEST canvas=['720x1280', '720x1280', '720x1280'] lookHash=t94-7f47066812ad7b7bf28f8cd4 ok=True

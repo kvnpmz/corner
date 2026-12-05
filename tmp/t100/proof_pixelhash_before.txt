@@ -1,1 +1,0 @@
-PIXELHASH f_00000 da6f93f71cd7e645 shape=(1280, 720, 4)

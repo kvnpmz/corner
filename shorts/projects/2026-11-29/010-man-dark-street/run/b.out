@@ -1,7 +1,0 @@
-STEP ok doctor 15 checks, port ok, crafts: designcraft effectcraft soundcraft
-STEP ok guard 25 files match the seal
-STEP ok frames 1723 png frames=1723 ms_per_frame=84
-STEP ok verify 18 scenes, 1723 frames, seen: car human
-STEP ok edit mix 57.44 s, 18 clips
-STEP ok export 010-man-dark-street.mp4 7.2 MB
-STEP ok check 57.4 s 7.2 MB 720x1280 audio=aac

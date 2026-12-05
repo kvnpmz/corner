@@ -1,9 +1,0 @@
-STEP ok b voice ready
-STEP ok b sealed
-STEP ok doctor 16 checks, port ok, crafts: designcraft effectcraft soundcraft
-STEP ok guard 13 files match the seal
-STEP ok frames 1800 png frames=1800 ms_per_frame=59
-STEP ok verify 6 scenes, 1800 frames, seen: car
-STEP ok edit mix 60.00 s, 6 clips
-STEP ok export 006-bullet-moving-train.mp4 3.9 MB
-STEP ok check 60.0 s 3.9 MB 720x1280 audio=aac

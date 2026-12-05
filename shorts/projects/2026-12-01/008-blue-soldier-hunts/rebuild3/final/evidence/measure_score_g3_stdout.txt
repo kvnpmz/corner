@@ -1,1 +1,0 @@
-{"error":"contract has no embedded visual contract spec and no --spec supplied","ok":false,"status":"FROZEN"}

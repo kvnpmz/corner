@@ -1,7 +1,0 @@
-STEP ok doctor 15 checks, port ok, crafts: designcraft effectcraft soundcraft
-STEP ok guard 18 files match the seal
-STEP ok frames 854 png frames=854 ms_per_frame=72
-STEP ok verify 9 scenes, 854 frames, seen: -
-STEP ok edit mix 28.48 s, 9 clips
-STEP ok export 002-how-pencil-made.mp4 2.3 MB
-STEP ok check 28.5 s 2.3 MB 720x1280 audio=aac

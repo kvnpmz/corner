@@ -1,1 +1,0 @@
-{"error":"manifest frame path is not a file: /root/.agentcraft/bunker-rebuild/worktrees/workspace/kit-t21/shorts/projects/2026-12-01/008-blue-soldier-hunts/rebuild3/final/rebuild3/final/score_inputs/f_00006.png","ok":false,"status":"BAD_INPUT"}
