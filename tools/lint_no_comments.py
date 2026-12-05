@@ -18,14 +18,14 @@ GLOBS = [
     "films/*/scripts/*.py",
     "films/*/sync_scene.py",
     "tools/ensure_craft.py",
-    "tools/goose/config.yaml",
-    "tools/goose/permission.yaml",
-    "tools/goose/restore.sh",
-    "tools/goose/recipes/*.yaml",
-    "tools/goose/recipes/*.yml",
-    "tools/goose/recipes/bin/*.py",
-    "tools/goose/recipes/pair/*.py",
-    "tools/goose/recipes/egm/goldfish.yaml",
+    "goose/config.yaml",
+    "goose/permission.yaml",
+    "goose/restore.sh",
+    "goose/recipes/*.yaml",
+    "goose/recipes/*.yml",
+    "goose/recipes/bin/*.py",
+    "goose/recipes/pair/*.py",
+    "goose/recipes/egm/goldfish.yaml",
 ]
 
 ALLOWED = re.compile(

@@ -1,4 +1,39 @@
-# goose-update
+# goose
+
+Everything goose-specific in one folder: the update/build tooling, the live
+config, and every recipe.
+
+```
+goose/
+├── goose-update      patch a packaged app.asar (fonts, colours, nav, 22px root)
+├── goose-build       clone → theme → build backend → package, one command
+├── source-apply.sh   bake the theme into a checkout (used by goose-build)
+├── config.yaml       extends/slash commands, copied to ~/.config/goose
+├── permission.yaml   tool permissions
+├── restore.sh        install config + recipes into ~/.config/goose
+└── recipes/
+    ├── agent-pair.yaml   /agt — router + two workers
+    ├── review-loop.yaml  /rev — draft, blind critic panel, one revision
+    ├── review-critic.yaml
+    ├── contract.py
+    └── pair/             board, brief template, decide/emit/freeze, HUB.md
+```
+
+`restore.sh` is idempotent-safe: it backs up the existing install config, copies
+`config.yaml` / `permission.yaml` / `recipes/*`, and removes any retired recipe
+copies (`shorts.yaml`, `keep-warm.yaml`, `room-build.yaml`) left in the install.
+
+```bash
+sh goose/restore.sh && pkill -x Goose; sleep 1; setsid goose >/dev/null 2>&1 &
+```
+
+Slash commands load at start only, so a restart is required after a restore.
+The retired `/shs`, `/kwm` and `/room-build` recipes live in
+`archive/goose-recipes/`.
+
+---
+
+## Theme tooling
 
 One file. Fetches the newest goose desktop Linux release, applies the theme, installs it.
 

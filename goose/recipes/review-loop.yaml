@@ -55,12 +55,12 @@ parameters:
   - key: contract
     input_type: string
     requirement: optional
-    default: "/workspace/tools/goose/recipes/contract.py"
+    default: "/workspace/goose/recipes/contract.py"
     description: "Locked contract checker."
   - key: critic
     input_type: string
     requirement: optional
-    default: "/workspace/tools/goose/recipes/review-critic.yaml"
+    default: "/workspace/goose/recipes/review-critic.yaml"
     description: "Blind critic recipe."
 extensions:
   - type: platform

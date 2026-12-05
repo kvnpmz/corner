@@ -45,20 +45,20 @@ Add `--dry-run` to print the DRY lines and the launch commands only.
 
 ## Restore after a rebuild
 
-    sh tools/goose/restore.sh
+    sh goose/restore.sh
 
 It puts `~/.config/goose/config.yaml`, `permission.yaml` and the `/agt` recipes in place.
 It never deletes a recipe, but it removes the old global copies of `shorts.yaml` and `shorts-b.yaml`.
-`tools/goose/retired/shorts-b.yaml` is the old picture-half recipe. Nothing loads it. Keep it for reference.
+`archive/goose-recipes/shorts.yaml` is the old picture-half recipe. Nothing loads it. Keep it for reference.
 
-`/shs` is not copied. It lives in `tools/goose/recipes/` and the `shs` slash command in
+`/shs` is not copied. It is archived in `archive/goose-recipes/` and the `shs` slash command in
 `config.yaml` points there, so there is only one copy of it.
 
 Then restart goose. Slash commands load at start only.
 
 ## Tracked here
 
-- `tools/goose/` — live config, permissions, all recipes, restore script
+- `goose/` — update/build tooling, live config, permissions, recipes, restore script
 - `shorts/scripts/`, `shorts/scene/` — the pipeline (9 python files, 3 js files)
 - `shorts/shorts.yaml`, `shorts/_templates/project.yaml`, `shorts/catalog.csv`
 - `shorts/publish/` — the finished mp4 files
