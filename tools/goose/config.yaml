@@ -135,5 +135,3 @@ LOCAL_WHISPER_MODEL: base
 slash_commands:
 - command: agt
   recipe_path: /root/.config/goose/recipes/agent-pair.yaml
-- command: kwm
-  recipe_path: /workspace/tools/goose/recipes/keep-warm.yaml

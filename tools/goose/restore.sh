@@ -16,10 +16,10 @@ for f in "$D"/recipes/*; do
   cp -af "$f" "$G/recipes/" 2>/dev/null
 done
 
-rm -f "$G/recipes/shorts.yaml" "$G/recipes/shorts-b.yaml"
+rm -f "$G/recipes/shorts.yaml" "$G/recipes/shorts-b.yaml" "$G/recipes/keep-warm.yaml" "$G/recipes/room-build.yaml"
 
 bad=""
-for f in config.yaml permission.yaml recipes/agent-pair.yaml recipes/pair/merge.py; do
+for f in config.yaml permission.yaml; do
   [ -f "$G/$f" ] || bad="$bad $f"
 done
 if [ -n "$bad" ]; then
@@ -27,4 +27,4 @@ if [ -n "$bad" ]; then
   exit 1
 fi
 echo "restored: $(ls "$G/recipes" | tr '\n' ' ')"
-echo "shs stays in repo: $D/recipes/shorts.yaml"
+echo "retired router recipes archived at: /workspace/archive/goose-recipes"
