@@ -18,10 +18,10 @@ Recipes are user config, not repo files: `/agt` and `/rev` live in
 `review-critic.yaml` + `contract.py`). Copies of what shipped here previously are
 in `archive/goose-recipes/repo-copies/`.
 
-The repo config writes `~/…` for recipe paths; goose's Rust core does **not**
-expand `~` there (`PathBuf::from("~/x").exists()` is false, so the command is
-silently dropped). `restore.sh` expands it to `$HOME` when installing, so the
-checkout stays portable and the installed config is absolute.
+The repo config writes `$HOME/…` for recipe paths; goose's Rust core expands
+neither `~` nor `$HOME` there (`PathBuf::from("$HOME/x").exists()` is false, so
+the command is silently dropped). `restore.sh` substitutes the real home dir when
+installing, so the checkout stays portable and the installed config is absolute.
 
 `restore.sh` backs up the existing install config, copies `config.yaml` and
 `permission.yaml`, removes retired recipe copies (`shorts.yaml`, `keep-warm.yaml`,

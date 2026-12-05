@@ -7,7 +7,8 @@ if [ -f "$G/config.yaml" ]; then
   cp -f "$G/config.yaml" "$G/config.yaml.bak-$(date +%Y%m%d-%H%M%S)-$$" 2>/dev/null
 fi
 cp -f "$D/config.yaml" "$G/config.yaml" 2>/dev/null
-sed -i "s#recipe_path: ~/#recipe_path: $HOME/#" "$G/config.yaml" 2>/dev/null || true
+sed -i -e "s#recipe_path: \$HOME/#recipe_path: $HOME/#" \
+       -e "s#recipe_path: ~/#recipe_path: $HOME/#" "$G/config.yaml" 2>/dev/null || true
 cp -f "$D/permission.yaml" "$G/permission.yaml" 2>/dev/null
 
 rm -f "$G/recipes/shorts.yaml" "$G/recipes/shorts-b.yaml" \
