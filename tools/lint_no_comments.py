@@ -17,9 +17,6 @@ GLOBS = [
     "films/*/scripts/*.py",
     "films/*/sync_scene.py",
     "tools/ensure_craft.py",
-    "goose/config.yaml",
-    "goose/permission.yaml",
-    "goose/restore.sh",
 ]
 
 ALLOWED = re.compile(

@@ -42,23 +42,21 @@ Add `--dry-run` to print the DRY lines and the launch commands only.
 ## Slash commands
 
 - `/agt <task>` — general agent pair: frozen brief, fixed file list, checked output shape.
+- `/rev <task>` — draft, three blind critics, one revision.
 
-## Restore after a rebuild
+## Goose config
 
-    sh goose/restore.sh
+Goose config is user state, not repo content: `~/.config/goose/config.yaml`,
+`permission.yaml` and `recipes/` are edited in place and are not mirrored here.
+goose expands neither `~` nor `$HOME` in `recipe_path`, so those entries must be
+absolute. Slash commands load at start only — restart goose after a change.
 
-It puts `~/.config/goose/config.yaml`, `permission.yaml` and the `/agt` recipes in place.
-It never deletes a recipe, but it removes the old global copies of `shorts.yaml` and `shorts-b.yaml`.
-`archive/goose-recipes/shorts.yaml` is the old picture-half recipe. Nothing loads it. Keep it for reference.
-
-`/shs` is not copied. It is archived in `archive/goose-recipes/` and the `shs` slash command in
-`config.yaml` points there, so there is only one copy of it.
-
-Then restart goose. Slash commands load at start only.
+The updater is installed at `/bin/goose-update` (container) and `~/bin/goose-update`
+(host); it fetches the newest desktop release, reapplies the theme, and refuses to
+downgrade. Retired recipes are in `archive/goose-recipes/`.
 
 ## Tracked here
 
-- `goose/` — update/build tooling, live config, permissions, restore script
 - `shorts/scripts/`, `shorts/scene/` — the pipeline (9 python files, 3 js files)
 - `shorts/shorts.yaml`, `shorts/_templates/project.yaml`, `shorts/catalog.csv`
 - `shorts/publish/` — the finished mp4 files
