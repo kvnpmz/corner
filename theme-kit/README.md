@@ -13,6 +13,23 @@ Env: `GOOSE_APP_DIR` (default `~/.local/opt/goose/Goose-linux-x64`), `GOOSE_KEEP
 
 Requires `python3`, `curl`, `ar`, `tar` — no root, no dpkg, no build toolchain.
 
+## Source builds
+
+For a checkout rather than a `.deb`, bake the same theme in before `pnpm make`:
+
+```bash
+git clone --depth 1 --branch v1.63.0 https://github.com/aaif-goose/goose
+./source-apply.sh goose
+cd goose/ui/desktop && pnpm install
+pnpm run make --targets=@electron-forge/maker-zip
+```
+
+`source-apply.sh` copies the four Nerd Font cuts from the system install into
+`ui/desktop/src/styles/fonts/`, drops the remote Cash Sans faces, appends the
+marked block (22px root, GooseUI/GooseMono, `#231F1D`/`#FF9100`, compact nav) to
+`src/styles/main.css`, and rewrites `--font-sans`/`--font-mono` in
+`src/theme/theme-tokens.ts`. Idempotent; nothing else in the tree is touched.
+
 ## Theme it applies
 
 - `html{font-size:22px}` — rem-based Tailwind utilities scale up
