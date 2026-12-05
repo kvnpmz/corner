@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Workspace-local entry point for rea-video; rebuilds the install if needed.
+set -euo pipefail
+
+ROOT=/workspace/tools/rea-video
+REAL="$ROOT/venv/bin/rea-video"
+if [[ ! -x "$REAL" ]]; then
+  bash /workspace/tools/rea_video_bootstrap.sh
+fi
+
+# Keep prefs, source mappings and downloaded models inside the workspace.
+export REA_VIDEO_HOME="$ROOT/home"
+export REA_VIDEO_MODELS="$ROOT/home/models"
+mkdir -p "$REA_VIDEO_MODELS"
+
+exec "$REAL" "$@"

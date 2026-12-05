@@ -29,10 +29,16 @@ transcript if captions or whisper exist. Local-only; no API key needed.
 **Don't use it for:** judging composition, space or blocking. Without a vision model it is a frame
 extractor with OCR, not a viewer.
 
-## rea-video — `/workspace/rea-video/.venv/bin/rea-video`
+## rea-video — `/workspace/tools/bin/rea-video`
+
+Workspace-local install: `/workspace/tools/rea-video/` (gitignored), pinned to upstream commit
+`966fe40a3ca22bb15d3fab7935f0e24727163e20`; the tracked wrapper rebuilds it if deleted.
+Prefs, source mappings and models stay in `/workspace/tools/rea-video/home/` via
+`REA_VIDEO_HOME` / `REA_VIDEO_MODELS`, so no state is written outside the workspace.
 
 ```
-rea-video decompose final.mp4 -o out/ --lang en     # then: rea-video summary out/breakdown.json
+/workspace/tools/bin/rea-video decompose final.mp4 -o out/ --lang en
+/workspace/tools/bin/rea-video summary out/breakdown.json
 ```
 
 Reverse-engineers how a video was made: shot boundaries, live/AI/3D/code-render verdict, packaging
@@ -62,7 +68,7 @@ about whether they are the same place.
 1. **Per-film, cheap loop:** after every render, `watch-skill watch` (cached rerun ≈ 0.4 s) →
    contact sheet + OCR. Diff the OCR against `film.json`'s caption strings: that catches a caption
    that was clipped, mistyped or never drawn, independently of `raea check`.
-2. **Once per reference film:** `rea-video decompose` on 007 and 009 → `VIDEO.md` → evidence for
+2. **Once per reference film:** `/workspace/tools/bin/rea-video decompose` on 007 and 009 → `VIDEO.md` → evidence for
    `STYLE_CARD.md` §1. One-time cost, ~12 min each, not in the loop.
 3. **Neither replaces `novelty.py`.** Structure has to be compared from the authored spec; pixel
    classifiers are blind to layout, and a 12-minute tool that cannot see a caption will not notice
