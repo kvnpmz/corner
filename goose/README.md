@@ -1,7 +1,7 @@
 # goose
 
 Everything goose-specific in one folder: the update/build tooling, the live
-config, and every recipe.
+config, plus the tooling that keeps the theme in place.
 
 ```
 goose/
@@ -10,18 +10,18 @@ goose/
 ├── source-apply.sh   bake the theme into a checkout (used by goose-build)
 ├── config.yaml       extends/slash commands, copied to ~/.config/goose
 ├── permission.yaml   tool permissions
-├── restore.sh        install config + recipes into ~/.config/goose
-└── recipes/
-    ├── agent-pair.yaml   /agt — router + two workers
-    ├── review-loop.yaml  /rev — draft, blind critic panel, one revision
-    ├── review-critic.yaml
-    ├── contract.py
-    └── pair/             board, brief template, decide/emit/freeze, HUB.md
+└── restore.sh        install config + permissions into ~/.config/goose
 ```
 
-`restore.sh` is idempotent-safe: it backs up the existing install config, copies
-`config.yaml` / `permission.yaml` / `recipes/*`, and removes any retired recipe
-copies (`shorts.yaml`, `keep-warm.yaml`, `room-build.yaml`) left in the install.
+Recipes are user config, not repo files: `/agt` and `/rev` live in
+`~/.config/goose/recipes/` (`agent-pair.yaml` + `pair/`, `review-loop.yaml` +
+`review-critic.yaml` + `contract.py`). Copies of what shipped here previously are
+in `archive/goose-recipes/repo-copies/`.
+
+`restore.sh` backs up the existing install config, copies `config.yaml` and
+`permission.yaml`, removes retired recipe copies (`shorts.yaml`, `keep-warm.yaml`,
+`room-build.yaml`) left in the install, and warns if a slash command's recipe is
+missing. It never overwrites recipes.
 
 ```bash
 sh goose/restore.sh && pkill -x Goose; sleep 1; setsid goose >/dev/null 2>&1 &

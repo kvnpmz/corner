@@ -21,11 +21,6 @@ GLOBS = [
     "goose/config.yaml",
     "goose/permission.yaml",
     "goose/restore.sh",
-    "goose/recipes/*.yaml",
-    "goose/recipes/*.yml",
-    "goose/recipes/bin/*.py",
-    "goose/recipes/pair/*.py",
-    "goose/recipes/egm/goldfish.yaml",
 ]
 
 ALLOWED = re.compile(

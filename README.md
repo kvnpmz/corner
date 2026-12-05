@@ -58,7 +58,7 @@ Then restart goose. Slash commands load at start only.
 
 ## Tracked here
 
-- `goose/` — update/build tooling, live config, permissions, recipes, restore script
+- `goose/` — update/build tooling, live config, permissions, restore script
 - `shorts/scripts/`, `shorts/scene/` — the pipeline (9 python files, 3 js files)
 - `shorts/shorts.yaml`, `shorts/_templates/project.yaml`, `shorts/catalog.csv`
 - `shorts/publish/` — the finished mp4 files

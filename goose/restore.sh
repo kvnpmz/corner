@@ -9,14 +9,8 @@ fi
 cp -f "$D/config.yaml" "$G/config.yaml" 2>/dev/null
 cp -f "$D/permission.yaml" "$G/permission.yaml" 2>/dev/null
 
-for f in "$D"/recipes/*; do
-  case "$(basename "$f")" in
-    shorts.yaml|shorts-b.yaml) continue ;;
-  esac
-  cp -af "$f" "$G/recipes/" 2>/dev/null
-done
-
-rm -f "$G/recipes/shorts.yaml" "$G/recipes/shorts-b.yaml" "$G/recipes/keep-warm.yaml" "$G/recipes/room-build.yaml"
+rm -f "$G/recipes/shorts.yaml" "$G/recipes/shorts-b.yaml" \
+      "$G/recipes/keep-warm.yaml" "$G/recipes/room-build.yaml"
 
 bad=""
 for f in config.yaml permission.yaml; do
@@ -26,5 +20,11 @@ if [ -n "$bad" ]; then
   echo "STEP fail restore missing:$bad"
   exit 1
 fi
+
+for c in agt rev; do
+  p=$(awk -v c="$c" '$1=="-" && $2=="command:" && $3==c {f=1} f&&/recipe_path:/ {print $2; exit}' "$G/config.yaml")
+  [ -n "$p" ] && [ -f "$p" ] || echo "warn: /$c recipe missing: $p"
+done
+
 echo "restored: $(ls "$G/recipes" | tr '\n' ' ')"
-echo "retired router recipes archived at: /workspace/archive/goose-recipes"
+echo "recipes live in $G/recipes; tools in $D"
