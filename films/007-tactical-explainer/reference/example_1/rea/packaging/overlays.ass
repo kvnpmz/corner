@@ -1,0 +1,98 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: label_1,Sans,85,&H00F2F3F0,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_2,Sans,81,&H00F4F4F2,&H0000FFFF,&H00100E0D,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_3,Sans,83,&H00F2F3F0,&H0000FFFF,&H00100F0E,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_4,Sans,77,&H00F2F3F0,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_5,Sans,74,&H00F1F2EF,&H0000FFFF,&H0022120E,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_6,Sans,87,&H00F2F3F0,&H0000FFFF,&H0018100D,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_7,Sans,81,&H00F1F2EF,&H0000FFFF,&H00100F0E,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_8,Sans,74,&H00F2F1ED,&H0000FFFF,&H00040404,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_9,Sans,80,&H00F4F3F0,&H0000FFFF,&H000D0D0D,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_10,Sans,90,&H00F1F2EF,&H0000FFFF,&H000A0706,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_11,Sans,88,&H00F1F2EF,&H0000FFFF,&H000A0706,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_12,Sans,93,&H00F1F2EF,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_13,Sans,86,&H00F2F3F0,&H0000FFFF,&H00100F0E,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_14,Sans,91,&H00F1F2EF,&H0000FFFF,&H000D0906,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_15,Sans,70,&H00F2F3F0,&H0000FFFF,&H00130806,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_16,Sans,93,&H00F2F3F0,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_17,Sans,85,&H00F1F2EF,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_18,Sans,81,&H00F2F3F0,&H0000FFFF,&H00120E0C,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_19,Sans,76,&H00F0F1EE,&H0000FFFF,&H00100E0D,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_20,Sans,83,&H00EFF0ED,&H0000FFFF,&H00090B0D,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_21,Sans,81,&H00F2F3F0,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_22,Sans,85,&H00F1F2EF,&H0000FFFF,&H000D0B0A,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_23,Sans,89,&H00F2F3F0,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_24,Sans,77,&H00EEECEB,&H0000FFFF,&H000B0B0B,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_25,Sans,107,&H00EFF0ED,&H0000FFFF,&H00070A0B,&H00000000,0,0,0,0,100,100,0,-2,1,2,0,5,0,0,0,1
+Style: label_26,Sans,88,&H00DBDCD9,&H0000FFFF,&H000C0A09,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_27,Sans,78,&H00F4F3F2,&H0000FFFF,&H000F0D0C,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_28,Sans,99,&H00F2F3F0,&H0000FFFF,&H000C0A09,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_29,Sans,88,&H00F2F3F0,&H0000FFFF,&H000D0B0A,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_30,Sans,77,&H00F2F3F0,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_31,Sans,70,&H00F2F3F0,&H0000FFFF,&H000C0A09,&H00000000,0,0,0,0,100,100,0,-2,1,1,0,5,0,0,0,1
+Style: label_32,Sans,89,&H00F2F3F0,&H0000FFFF,&H00110C08,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_33,Sans,80,&H00F2F3F0,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_34,Sans,97,&H00F2F3F0,&H0000FFFF,&H000F0D0C,&H00000000,0,0,0,0,100,100,0,-1,1,1,0,5,0,0,0,1
+Style: label_35,Sans,73,&H00F1F2EF,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,-0,1,1,0,5,0,0,0,1
+Style: label_36,Sans,78,&H00F1F2EF,&H0000FFFF,&H000B0907,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_37,Sans,91,&H00F2F3F0,&H0000FFFF,&H000A0803,&H00000000,0,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1
+Style: label_38,Sans,99,&H00F2F3F0,&H0000FFFF,&H002B1812,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_39,Sans,92,&H00F1F2EF,&H0000FFFF,&H000A0A0A,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_40,Sans,85,&H00F1F2EF,&H0000FFFF,&H00130F0D,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_41,Sans,72,&H00F1F2EF,&H0000FFFF,&H000E0E0E,&H00000000,0,0,0,0,100,100,0,-1,1,2,0,5,0,0,0,1
+Style: label_42,Sans,76,&H00F2F3F0,&H0000FFFF,&H000F0F0F,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+Style: label_43,Sans,94,&H00F2F3F0,&H0000FFFF,&H000E0E0E,&H00000000,0,0,0,0,100,100,0,-2,1,2,0,5,0,0,0,1
+Style: label_44,Sans,70,&H00F4F4F2,&H0000FFFF,&H000E0E0E,&H00000000,0,0,0,0,100,100,0,-0,1,2,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.90,label_1,,0,0,0,,{\pos(539,1325)}Everyone stops
+Dialogue: 1,0:00:00.90,0:00:01.40,label_2,,0,0,0,,{\pos(537,1323)}in the open
+Dialogue: 1,0:00:01.40,0:00:01.80,label_3,,0,0,0,,{\pos(536,1321)}to take
+Dialogue: 1,0:00:02.50,0:00:03.10,label_4,,0,0,0,,{\pos(529,1319)\fad(200,200)}feels steadier
+Dialogue: 1,0:00:03.50,0:00:04.10,label_5,,0,0,0,,{\pos(535,1322)}and that's exactly
+Dialogue: 1,0:00:04.50,0:00:05.50,label_6,,0,0,0,,{\pos(538,1323)}why they DIE
+Dialogue: 1,0:00:05.50,0:00:05.90,label_7,,0,0,0,,{\pos(537,1320)}You're crossing
+Dialogue: 1,0:00:06.50,0:00:07.40,label_8,,0,0,0,,{\pos(537,1318)}to that crate
+Dialogue: 1,0:00:07.40,0:00:07.90,label_9,,0,0,0,,{\pos(540,1318)}and there's
+Dialogue: 1,0:00:07.90,0:00:09.00,label_10,,0,0,0,,{\pos(541,1321)}ONE enemy behind
+Dialogue: 1,0:00:09.00,0:00:09.90,label_11,,0,0,0,,{\pos(536,1322)}the sandbags
+Dialogue: 1,0:00:09.90,0:00:10.50,label_12,,0,0,0,,{\pos(541,1322)}You spot
+Dialogue: 1,0:00:10.50,0:00:11.30,label_13,,0,0,0,,{\pos(538,1322)}him halfway
+Dialogue: 1,0:00:11.50,0:00:12.30,label_14,,0,0,0,,{\pos(533,1322)}so you stop
+Dialogue: 1,0:00:12.50,0:00:13.90,label_15,,0,0,0,,{\pos(539,1321)}raise your rifle
+Dialogue: 1,0:00:13.90,0:00:14.30,label_16,,0,0,0,,{\pos(539,1319)}and aim
+Dialogue: 1,0:00:14.50,0:00:15.30,label_17,,0,0,0,,{\pos(541,1322)}But he was
+Dialogue: 1,0:00:15.30,0:00:16.30,label_18,,0,0,0,,{\pos(538,1324)}already aiming
+Dialogue: 1,0:00:16.50,0:00:17.90,label_19,,0,0,0,,{\pos(538,1322)}before you fire
+Dialogue: 1,0:00:18.00,0:00:19.00,label_20,,0,0,0,,{\pos(543,1323)}drop to one
+Dialogue: 1,0:00:19.00,0:00:19.80,label_21,,0,0,0,,{\pos(538,1321)}knee to steady
+Dialogue: 1,0:00:19.80,0:00:20.40,label_22,,0,0,0,,{\pos(538,1318)}the shot
+Dialogue: 1,0:00:20.40,0:00:22.20,label_23,,0,0,0,,{\pos(538,1322)}You're smaller
+Dialogue: 1,0:00:22.40,0:00:22.70,label_24,,0,0,0,,{\pos(537,1324)}sitting
+Dialogue: 1,0:00:23.30,0:00:23.70,label_25,,0,0,0,,{\pos(541,1316)\fad(200,200)}SO how
+Dialogue: 1,0:00:23.80,0:00:24.20,label_26,,0,0,0,,{\pos(542,1323)}do you win
+Dialogue: 1,0:00:24.50,0:00:24.90,label_27,,0,0,0,,{\pos(541,1324)}a fight
+Dialogue: 1,0:00:24.90,0:00:26.40,label_28,,0,0,0,,{\pos(536,1320)}Don't stop
+Dialogue: 1,0:00:26.40,0:00:26.90,label_29,,0,0,0,,{\pos(536,1324)}Keep running
+Dialogue: 1,0:00:26.90,0:00:27.20,label_30,,0,0,0,,{\pos(536,1316)}to the crate
+Dialogue: 1,0:00:27.50,0:00:28.40,label_31,,0,0,0,,{\pos(539,1322)\fad(200,200)}His rifle stays
+Dialogue: 1,0:00:28.50,0:00:28.90,label_32,,0,0,0,,{\pos(557,1324)\fad(200,200)}on the open
+Dialogue: 1,0:00:29.50,0:00:30.30,label_33,,0,0,0,,{\pos(540,1319)\fad(200,200)}where he last
+Dialogue: 1,0:00:30.30,0:00:30.80,label_34,,0,0,0,,{\pos(537,1326)}saw you
+Dialogue: 1,0:00:30.80,0:00:31.50,label_35,,0,0,0,,{\pos(542,1322)}He is waiting for
+Dialogue: 1,0:00:31.50,0:00:32.50,label_36,,0,0,0,,{\pos(537,1325)}you to stop again
+Dialogue: 1,0:00:33.00,0:00:34.00,label_37,,0,0,0,,{\pos(541,1322)}one second
+Dialogue: 1,0:00:34.00,0:00:34.30,label_38,,0,0,0,,{\pos(538,1322)\fad(200,200)}and come
+Dialogue: 1,0:00:34.50,0:00:34.70,label_39,,0,0,0,,{\pos(539,1324)\fad(200,200)}up from
+Dialogue: 1,0:00:34.80,0:00:35.30,label_40,,0,0,0,,{\pos(539,1318)\fad(200,200)}the OTHER side
+Dialogue: 1,0:00:35.40,0:00:35.60,label_41,,0,0,0,,{\pos(539,1320)}of the crate
+Dialogue: 1,0:00:36.00,0:00:36.90,label_42,,0,0,0,,{\pos(541,1319)\fad(200,200)}where he isn't
+Dialogue: 1,0:00:36.90,0:00:37.40,label_43,,0,0,0,,{\pos(538,1324)}aiming
+Dialogue: 1,0:00:37.40,0:00:39.10,label_44,,0,0,0,,{\pos(542,1321)}even s-

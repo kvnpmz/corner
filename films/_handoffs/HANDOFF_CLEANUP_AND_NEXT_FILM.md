@@ -37,7 +37,7 @@ PolyFork is installed at `/workspace/tools/polyfork`. Use it for real, metre-sca
 
 ## Deterministic helper scripts (read-only / print-first)
 
-These helpers already exist. Details: `/workspace/reports/deterministic-scripts-implementation.md`.
+These helpers already exist. Details: `films/_handoffs/reference/deterministic-scripts-implementation.md`.
 
 - Compact status digest for old port 7880:
   `/workspace/venv/bin/python /workspace/tools/agentcraft_digest.py --port 7880 --json`

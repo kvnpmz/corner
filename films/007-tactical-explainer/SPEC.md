@@ -7,9 +7,9 @@ Mode: one primary agent in one session. No subagents.
 Method: spec-driven + `make-the-film` workprint-first.
 Model: user will run this session with DeepSeek.
 
-Reference video: `/workspace/example_1.webm`
-Reference analysis: `/workspace/reports/example_1_rea/VIDEO.md`
-Watch index: `/workspace/reports/example_1_watch/contact_32.jpg`
+Reference video: `example_1.webm` (source deleted 2026-12-05; 40 cached frames remain in `~/.watch-skill/frames/162caf5bc68a4861/`)
+Reference analysis: `reference/example_1/rea/VIDEO.md`
+Watch index: `reference/example_1/watch/contact_32.jpg`
 
 Use the reference only as a visual/story target. Do not copy, extract, or reuse its frames.
 
