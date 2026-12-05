@@ -102,3 +102,7 @@ kphone.txt
 /films/**/reference/**/*.jpg
 /films/**/reference/**/*.png
 /films/**/reference/**/*.wav
+
+# binary tool trees moved under tools/ (previously ignored at root)
+/tools/obscura/
+/tools/cli-anything/
