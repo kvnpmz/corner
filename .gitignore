@@ -77,7 +77,6 @@ vidkit/projects/*/stills/
 /agentcraft-harness/
 /cli-anything/
 /obscura/
-/reverse-engineer-video/
 /assets/film-kit/
 /ref/
 /tools/forma/
@@ -95,3 +94,6 @@ vidkit/projects/*/stills/
 colab_faq.txt
 compare.txt
 kphone.txt
+
+# cloned skill repos keep their own history; uncomment to track as a submodule
+/.agents/skills/reverse-engineer-video/
