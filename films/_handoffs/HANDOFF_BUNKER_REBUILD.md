@@ -75,9 +75,12 @@ Judge real rendered frames with vision and per-shot contact sheets. A text-only 
 
 ## 4. Skills and tools
 
-Available Blender skills are installed at `/root/.agents/skills/` and sourced from:
+Available Blender skills live in the skills repo at:
 
-`/workspace/tools/thirdparty/blender-skills-arjun988/.claude/skills/`
+`/workspace/tools/blender-skills-arjun988/.claude/skills/`
+
+(There is no `/root/.agents/skills` install and no `tools/thirdparty` path; both were
+retired. Read the 94 skills directly from `.claude/skills/`.)
 
 Most relevant for this rebuild:
 
