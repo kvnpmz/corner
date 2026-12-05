@@ -1,118 +1,97 @@
 ---
 name: tactical-explainer
-description: Produce a 39-second 007-style vertical tactical explainer with raea-native 3D, bright blue grid arena, two toy soldiers, orange line-of-sight beam, dense captions, deterministic audio/scripts, and workprint-first QA. Use when the user wants another video in the 007 tactical-explainer style or a reusable one-shot film pipeline.
+description: Produce a vertical tactical explainer film in the 007 style — raea-native 3D, bright blue grid arena, toy soldiers, orange line-of-sight beam, dense captions, deterministic audio and gates. Use when the user wants another film in this style or a reusable one-shot production pipeline.
 ---
 
 # Tactical explainer
 
-This is a **production system**, not a blank canvas. It exists so a fresh session can make another
-007-style film without rediscovering the renderer, camera, rig, arena or checks.
+A production system for a short vertical tactical explainer: a soldier demonstrates one tactical
+idea, an enemy's orange line of sight makes the danger visible, and captions land the lesson.
 
-## What is fixed
+**This is v2: a style card plus a studio, not a template of one film.** Every film is a new place
+with new blocking. If you find yourself copying a layout from a previous film, stop.
 
-- 39.000 s, 30 fps, 1170 frames, 1080×1920 master, 540×960 workprint.
-- Bright blue grid backdrop, pale ground, low dark walls, tan crates, blue + red toy soldiers.
-- Orange line-of-sight beam; one muzzle flash at 19.5 s.
-- One continuous high three-quarter camera, no cuts.
-- White captions with black outline, lower-centre, one fragment at a time.
-- Fixed choreography: blue starts in the open, takes a knee, moves low to cover, reappears on the far
-  side; red freezes on the last spot he saw.
-- raea native TSX only. No Blender, AgentCraft, subagents, three.js/WebGL, Cycles, Forma or installs.
+## Read first, in this order
 
-## What changes per episode
+1. `STYLE_CARD.md` — the fixed look and the explicit "vary these freely" list.
+2. `START_PROMPT.md` — the brief for making one film end to end.
+3. `kit/README.md` — the rig, scene components and assets you may reuse. The kit has craft, no room.
+4. `/workspace/tools/raea-dist/raea/bin/raea guide motion` — how to write the TSX.
 
-Only `episode.json`:
+Look at previous films' **output only** (`final.mp4`), never their source.
 
-```json
-{
-  "id": "008-why-cover-works",
-  "title": "Why cover works",
-  "slug": "why-cover-works",
-  "topic": "one-line lesson",
-  "script": ["six spoken lines"],
-  "captions": [["4–6 fragments"], ["..."], ["..."], ["..."], ["..."], ["..."]],
-  "speech": [],
-  "variant": {"layout": "A", "camera": "A", "mirror": false, "azimuthDeg": 0, "gridSpacing": 1.5, "frontWall": true, "omitCrates": []},
-  "sfx": {"name": "shot", "at": 19.5, "gain_db": -16}
-}
-```
+## Fixed vs free
 
-`new_episode.py` rotates the variant automatically so consecutive films are different films, not different framings: it alternates the **room** (`layout` A/B: a different cover arrangement, room tone and backdrop), then the camera preset (A/B/C), mirror, orbit (±12°), grid density, front wall and an omitted crate. The room is the part that matters — a camera-only change is what made 008 look like 007, so `novelty.py` now fails a run that shares a layout with the previous episode. Keep the scaffolded variant unless a gate proves it is unusable.
+- **Fixed (style):** palette hexes, blue grid wall grammar, pale ground, dark perimeter, tan crates,
+  soldier read at 10–16 % of frame height, one continuous camera move at 44–47° vFOV, white captions
+  on a heavy black stroke, hard sun, −14 LUFS audio, raea-native TSX only.
+- **Free (authored per film):** room size and silhouette, cover arrangement, beat count and lengths,
+  camera path and height, number of actors and props, words.
 
-The six lines must total **80–95 words**, one line per 6.5 s beat, each line **≤5.0 s** when spoken.
-The captions are the same six beats, 4–6 fragments per beat. `build_audio.py` fills `speech`.
-
-## Topic fit — enforce this
-
-The lesson must fit the fixed demonstration:
-
-1. A soldier is exposed in the open.
-2. A partial fix still leaves him a target.
-3. Cover breaks the line of fire.
-4. The enemy keeps aiming at the last seen spot.
-5. The soldier moves low and reappears elsewhere.
-6. That movement is what saves him.
-
-Good topics: cover vs concealment, why stopping in the open kills, why kneeling is not cover,
-why shoot-and-scoot works, why the enemy watches the last-known position, why lateral movement beats
-backing away, why a crate beats an open doorway.
-
-If the topic cannot be shown this way, choose the closest fitting tactical lesson or write
-`STOP_REPORT.md`. Do not redesign the arena, camera, rig or shot.
+Details and exact values live in `STYLE_CARD.md`. Do not restate or improvise them here.
 
 ## Workflow
 
-From `/workspace/.agents/skills/tactical-explainer`:
+Make `/workspace/films/NNN-<slug>/` (next number after the last film), with `media/`, `src/`,
+`edit.tsx`, `film.json` and `scene.json`. Write `PLAN.md` first: lesson, place, blocking, beats,
+camera move, words.
 
 ```bash
-python3 scripts/new_episode.py --topic "..." --slug "..." --title "..."
+# Audio: speaks each line, ASR-checks it (>= 0.92), mixes at the beat, room tone, -14 LUFS
+python3 scripts/build_audio.py <project>
+
+# Look gate
+raea render edit.tsx --at <stills> -o stills/
+python3 scripts/still_gates.py <project>        # not dark/blank, both soldiers, LOS, captions
+
+# Workprint
+raea render edit.tsx --scale 0.5 --frames <N> -o workprint/frames/
+
+# Novelty: compares authored scene structure, not pixels
+python3 scripts/novelty.py <project> --vs <previous film>
+
+# Master and verify
+raea render edit.tsx -o final.mp4 --manifest render.json
+python3 scripts/verify.py <project>             # ffprobe, numeric, raea check
 ```
 
-Then in the new project:
+Iterate on stills until the frame reads, then the workprint, then the master. Fix at most three
+named issues per gate. Change the set and blocking if the film reads as the same place — not the camera.
 
-```bash
-# 1. Fill episode.json: six lines, six caption arrays.
-python3 scripts/build_audio.py .      # TTS, ASR, 39.000 s master
-python3 scripts/apply_episode.py .    # writes src/episode.ts, SPEC.md, FAST_PATH.md
-python3 scripts/preflight.py .
+## Gates (all must pass)
 
-# 2. Look gate
-python3 scripts/render_stage.py stills .
-# view stills/contact_six.png
+- `scripts/build_audio.py` — voice, speech windows, `src/timing.ts`, `audio/master.wav`, 39.000 s class.
+- `scripts/still_gates.py` — not dark, not blank, both soldiers present, line of sight, captions.
+- `scripts/novelty.py` — new room silhouette and blocking versus the previous film.
+- `scripts/verify.py` — ffprobe duration/size/frames, numeric checks, `raea check` 0 findings.
+- Human eye check: two frames from this film beside two from the previous one read as two places.
 
-# 3. Workprint gate
-python3 scripts/render_stage.py workprint .
-# view workprint/contact_sheet.png; watch workprint/workprint_v1.mp4
+## Legacy v1 (archived — do not use for new films)
 
-# 4. Master and delivery
-python3 scripts/render_stage.py master .
-python3 scripts/verify.py .
-```
+007 and 008 were built on engine v1 and must stay reproducible. Its scripts and docs are preserved
+under `archive/engine-v1/`:
 
-Fix at most three named issues at each look gate. Change captions/timing or text, not the engine.
-If a gate is failed by an engine bug, stop and report; do not redesign.
+- `archive/engine-v1/scripts/new_episode.py` — copied the template and rotated the variant.
+- `archive/engine-v1/scripts/apply_episode.py` — wrote `src/episode.ts`, `SPEC.md`, `FAST_PATH.md`.
+- `archive/engine-v1/scripts/preflight.py` — six-line / 80–95-word / 4–6-fragment rules.
+- `archive/engine-v1/scripts/render_stage.py` — stills / workprint / master, hard-coded to 1170 frames.
+- `archive/engine-v1/docs/` — v1 `SPEC_TEMPLATE.md` and `FAST_PATH_TEMPLATE.md`.
 
-## Gates
-
-- `preflight.py`: 6 lines, 80–95 words, 4–6 caption fragments per beat, audio 39.000 s, assets present.
-- `render_stage.py stills`: six 1080×1920 stills, contact sheet, `still_gates.py` PASS.
-- `render_stage.py workprint`: exactly 1170 frames, 39.000 s MP4, audio, contact sheet.
-- `render_stage.py master`: 1170 frames at 1080×1920, H.264 yuv420p CRF 18 + AAC 48 kHz.
-- `verify.py`: ffprobe, numeric frames, `raea check`; no flash/clipping/dropout/frozen/zfight/clips defects.
+The v1 workflow froze the room, choreography, camera and beat count. That is why it was scrapped;
+see `SCRAP_AND_REBUILD.md` for the diagnosis.
 
 ## Token and time discipline
 
-- Read this skill, `SPEC.md`, `FAST_PATH.md` and `episode.json`. Do **not** read 007's source, old frames,
-  raea docs or unrelated workspace files.
+- Read `STYLE_CARD.md`, `START_PROMPT.md`, `kit/README.md`, `film.json` and `scene.json`.
+  Do **not** read previous films' source, old frames, raea docs or unrelated workspace files.
 - Do not search the web, inspect the SDK, write scratch TSX, or create test scenes.
 - Do not use subagents. One primary session.
 - Use the scripts. Do not retype ffmpeg filters or renaming loops.
-- Workprint first. A full half-res render is ~80 s; the master is ~2 min on this machine. The bottleneck
-  is looking and naming problems, not rendering.
+- Workprint first. The bottleneck is looking and naming problems, not rendering.
 
 ## Known non-defects
 
-`raea render` may warn that the wall-mounted grid lines and held rifle are "in the air", and that the
+`raea render` may warn that wall-mounted grid lines and the held rifle are "in the air", and that the
 read-only `media/rifle.glb` has three internal doubled faces. Those are known; `raea check final.mp4`
-must still be 0 errors / 0 warnings / 0 notes. Treat actual flash, clipping, dropout, frozen, zfight or
-clips findings as defects.
+must still report 0 findings. Treat actual flash, clipping, dropout, frozen, zfight or clips findings
+as defects.
