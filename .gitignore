@@ -32,16 +32,12 @@ vidkit/projects/*/stills/
 *.webm
 *.mkv
 *.mov
-/enemy.webm
 
 # large vendored binaries and distributions
 /tools/raea-dist/
 /assets/shelf/
-/demo2d/frames/
 
 # locally installed tools/skills: never commit
-/tools/rea-video/
-/tools/watch-skill-venv/
 
 # generated outputs, local references, and imported media
 # keep source files under tmp/ and shorts/lab/, ignore everything else there
@@ -51,19 +47,15 @@ vidkit/projects/*/stills/
 !/tmp/**/*.tsx
 !/tmp/**/*.md
 !/tmp/**/*.json
-/tmp/ecc/
-/shorts/publish/
 /shorts/lab/**
 !/shorts/lab/**/
 !/shorts/lab/**/*.py
 !/shorts/lab/**/*.tsx
 !/shorts/lab/**/*.md
 !/shorts/lab/**/*.json
-/shorts/ref/
 /shorts/projects/*/*/media/
 
 # local nested checkout; register as a submodule explicitly if needed
-/rea-video/
 
 # frozen legacy trees (archive/shorts, archive/films-early, archive/legacy, archive/scratch)
 /archive/
@@ -71,26 +63,16 @@ vidkit/projects/*/stills/
 # vendored clones, tool builds, media, generated outputs (not source)
 /.local/
 /.archify/
-/reports/
-/agentcraft/
-/agentcraft-cli/
-/agentcraft-harness/
-/cli-anything/
-/obscura/
 /assets/film-kit/
 /ref/
 /tools/forma/
 /tools/watch-skill/
 /tools/polyfork/
-/tools/thirdparty/
-/tools/tactical-explainer/
-/tools/video-pass.pre-t88.bak/
 /films/**/frames/
 /films/**/workprint/
 /films/**/media/
 /films/**/stills/
 /films/**/audio/
-/tmp_t106_preflight.json
 colab_faq.txt
 compare.txt
 kphone.txt

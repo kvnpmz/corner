@@ -84,7 +84,7 @@ instructions: |
       5. /workspace/rea-video/.venv/bin/python /workspace/shorts/scripts/compare_stills.py --project <P0> --ref-video "<V>"
       6. /workspace/venv/bin/python /workspace/shorts/scripts/compare_board.py --project <P0> --boards "<BOARDS>"
     When no reference video is set, skip commands 5 and 6.
-    7. /workspace/tools/watch-skill-venv/bin/watch-skill verify run /workspace/shorts/verify/picture-gate.json --dir <P0>
+    7. /workspace/tools/watch-skill/bin/watch-skill verify run /workspace/shorts/verify/picture-gate.json --dir <P0>
   Commands 1 to 6 must exit 0. Command 7 is the gate result.
   If command 7 exits 0, break the loop. The gate passed.
   If command 7 fails and PASS < 3, set PASS = PASS + 1 and run the next pass.
