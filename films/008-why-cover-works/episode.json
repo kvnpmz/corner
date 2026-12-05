@@ -1,0 +1,95 @@
+{
+  "id": "008-why-cover-works",
+  "title": "Why cover beats concealment",
+  "slug": "why-cover-works",
+  "topic": "Why cover beats concealment",
+  "style": "tactical-v1",
+  "script": [
+    "If you stand in the open, you give the enemy a free shot before you can react.",
+    "Kneeling lowers your body, but his rifle already knows exactly where you are.",
+    "Solid cover breaks the line of fire; concealment only hides you from his eyes.",
+    "The moment you disappear, his aim stays fixed on the last place he saw you.",
+    "Move low behind the crate, wait one second, then rise on the far side.",
+    "He fires where you were, not where you are, and that one second saves you."
+  ],
+  "captions": [
+    [
+      "Stand in the open",
+      "you give the enemy",
+      "a free shot",
+      "before you react"
+    ],
+    [
+      "Kneeling lowers you",
+      "but his rifle",
+      "already knows",
+      "where you are"
+    ],
+    [
+      "Solid cover breaks",
+      "the line of fire",
+      "concealment",
+      "only hides you"
+    ],
+    [
+      "The moment you disappear",
+      "his aim stays",
+      "on the last place",
+      "he saw you"
+    ],
+    [
+      "Move low",
+      "behind the crate",
+      "wait one second",
+      "then rise",
+      "far side"
+    ],
+    [
+      "He fires where you were",
+      "not where you are",
+      "that one second",
+      "saves you"
+    ]
+  ],
+  "speech": [
+    [
+      0.22,
+      3.74
+    ],
+    [
+      6.72,
+      10.72
+    ],
+    [
+      13.22,
+      17.54
+    ],
+    [
+      19.72,
+      23.88
+    ],
+    [
+      26.22,
+      30.7
+    ],
+    [
+      32.72,
+      36.24
+    ]
+  ],
+  "sfx": {
+    "name": "shot",
+    "at": 19.5,
+    "gain_db": -16
+  },
+  "variant": {
+    "camera": "B",
+    "mirror": true,
+    "gridSpacing": 2.0,
+    "frontWall": false,
+    "omitCrates": [
+      "crate-right-far"
+    ],
+    "azimuthDeg": -12
+  }
+}

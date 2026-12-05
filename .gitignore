@@ -64,3 +64,34 @@ vidkit/projects/*/stills/
 
 # local nested checkout; register as a submodule explicitly if needed
 /rea-video/
+
+# frozen legacy trees (archive/shorts, archive/films-early, archive/legacy, archive/scratch)
+/archive/
+
+# vendored clones, tool builds, media, generated outputs (not source)
+/.local/
+/.archify/
+/reports/
+/agentcraft/
+/agentcraft-cli/
+/agentcraft-harness/
+/cli-anything/
+/obscura/
+/reverse-engineer-video/
+/assets/film-kit/
+/ref/
+/tools/forma/
+/tools/watch-skill/
+/tools/polyfork/
+/tools/thirdparty/
+/tools/tactical-explainer/
+/tools/video-pass.pre-t88.bak/
+/films/**/frames/
+/films/**/workprint/
+/films/**/media/
+/films/**/stills/
+/films/**/audio/
+/tmp_t106_preflight.json
+colab_faq.txt
+compare.txt
+kphone.txt

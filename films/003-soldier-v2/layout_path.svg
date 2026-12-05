@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600">
+  <rect width="900" height="1600" fill="#101820"/>
+  <text x="450" y="38" fill="#dbe8f2" font-family="DejaVu Sans" font-size="27" text-anchor="middle">SOLDIER V2 — ONE CONTINUOUS CAMERA PATH</text>
+  <text x="450" y="66" fill="#8fa7bb" font-family="DejaVu Sans" font-size="17" text-anchor="middle">top-down bunker plan · compact reveal keeps hero 10–16% · z increases toward panel</text>
+
+  <rect x="180" y="120" width="540" height="1330" rx="14" fill="#1d2a35" stroke="#6f8da3" stroke-width="5"/>
+  <rect x="204" y="140" width="492" height="1290" fill="#243441" stroke="#3e5669" stroke-width="2"/>
+  <line x1="450" y1="120" x2="450" y2="1450" stroke="#385064" stroke-width="2" stroke-dasharray="10 14"/>
+  <text x="450" y="1482" fill="#8fa7bb" font-family="DejaVu Sans" font-size="16" text-anchor="middle">entrance z=-1.2</text>
+  <text x="450" y="108" fill="#8fa7bb" font-family="DejaVu Sans" font-size="16" text-anchor="middle">far wall z=19.0</text>
+
+  <!-- cover props, x ±2.2 m -->
+  <g fill="#8a6b45" stroke="#d2a66a" stroke-width="2">
+    <rect x="296" y="415" width="58" height="46" rx="4"/>
+    <rect x="546" y="507" width="58" height="46" rx="4"/>
+    <rect x="296" y="599" width="58" height="46" rx="4"/>
+    <rect x="546" y="691" width="58" height="46" rx="4"/>
+    <rect x="296" y="831" width="58" height="46" rx="4"/>
+    <rect x="546" y="923" width="58" height="46" rx="4"/>
+  </g>
+  <text x="140" y="440" fill="#d2a66a" font-family="DejaVu Sans" font-size="15">cover</text>
+
+  <rect x="300" y="136" width="24" height="42" fill="#7e96a8"/>
+  <rect x="576" y="136" width="24" height="42" fill="#7e96a8"/>
+
+  <!-- final panel and static red hologram -->
+  <rect x="318" y="469" width="84" height="34" rx="4" fill="#ff5d70" stroke="#ffd0d6" stroke-width="2"/>
+  <text x="360" y="455" fill="#ffb4bf" font-family="DejaVu Sans" font-size="15" text-anchor="middle">panel</text>
+  <circle cx="392" cy="566" r="15" fill="#ff4054" stroke="#ffd0d6" stroke-width="2"/>
+  <text x="424" y="572" fill="#ff8f9c" font-family="DejaVu Sans" font-size="15">red hologram (static)</text>
+
+  <!-- blue hero short path -->
+  <path d="M 357 1290 C 355 1260 353 1230 352 1194" fill="none" stroke="#59a6ff" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="357" cy="1290" r="10" fill="#9ccbff"/>
+  <circle cx="352" cy="1194" r="10" fill="#9ccbff"/>
+  <text x="292" y="1316" fill="#9ccbff" font-family="DejaVu Sans" font-size="16">blue path 1.86 m</text>
+
+  <!-- one continuous camera spline, with C0 plus six beat markers -->
+  <path d="M 517 1405 C 526 1360 540 1320 549 1285 S 574 1200 584 1130 S 630 1050 644 980 S 650 900 638 830 S 640 750 640 690 S 600 630 530 590 S 470 560 424 525"
+        fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#ffd166" stroke="#202b34" stroke-width="3">
+    <circle cx="517" cy="1405" r="17"/>
+    <circle cx="549" cy="1285" r="17"/>
+    <circle cx="584" cy="1130" r="17"/>
+    <circle cx="644" cy="980" r="17"/>
+    <circle cx="638" cy="830" r="17"/>
+    <circle cx="530" cy="590" r="17"/>
+    <circle cx="424" cy="525" r="17"/>
+  </g>
+  <g fill="#202b34" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle">
+    <text x="517" y="1411">C0</text>
+    <text x="549" y="1291">B1</text>
+    <text x="584" y="1136">B2</text>
+    <text x="644" y="986">B3</text>
+    <text x="638" y="836">B4</text>
+    <text x="530" y="596">B5</text>
+    <text x="424" y="531">B6</text>
+  </g>
+
+  <g stroke="#f6c177" stroke-width="3" fill="none">
+    <path d="M 705 520 L 612 520 L 596 530"/>
+    <path d="M 705 760 L 620 760 L 604 770"/>
+    <path d="M 705 1080 L 610 1080 L 594 1090"/>
+  </g>
+  <text x="724" y="535" fill="#f6c177" font-family="DejaVu Sans" font-size="15">key</text>
+
+  <rect x="42" y="980" width="118" height="170" rx="8" fill="#16212a" stroke="#3e5669" stroke-width="2"/>
+  <g font-family="DejaVu Sans" font-size="14" fill="#cbd8e3">
+    <line x1="56" y1="1010" x2="88" y2="1010" stroke="#ffd166" stroke-width="6"/><text x="98" y="1015">camera</text>
+    <line x1="56" y1="1044" x2="88" y2="1044" stroke="#59a6ff" stroke-width="6"/><text x="98" y="1049">hero</text>
+    <rect x="56" y="1072" width="32" height="18" fill="#d2a66a"/><text x="98" y="1087">crate</text>
+    <circle cx="72" cy="1122" r="9" fill="#ff4054"/><text x="98" y="1127">red</text>
+  </g>
+  <text x="450" y="1530" fill="#71899c" font-family="DejaVu Sans" font-size="14" text-anchor="middle">camera clearance ≥0.40 m · camera-to-hero ≥3.0 m · constant 0.46 m miniature · no cuts</text>
+</svg>

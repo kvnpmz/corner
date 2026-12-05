@@ -116,54 +116,6 @@ extensions:
     display_name: Tutorial
     timeout: 300
     bundled: true
-  filmcraft:
-    enabled: true
-    type: stdio
-    name: filmcraft
-    description: FilmCraft NLE MCP - cut, color, titles, captions, export video by engine commands
-    display_name: FilmCraft
-    cmd: /workspace/apps/filmcraft/usr/bin/filmcraft-cli
-    args:
-    - mcp
-    timeout: 300
-    bundled: false
-  vectorcraft:
-    enabled: true
-    type: stdio
-    name: vectorcraft
-    description: VectorCraft MCP - vector wireframes and SVG exports
-    display_name: VectorCraft
-    cmd: /workspace/apps/vectorcraft/usr/bin/vectorcraft-cli
-    args:
-    - --safe-mode
-    - mcp
-    - --headless
-    - --automation-read-root
-    - /workspace
-    - --automation-write-root
-    - /workspace/shorts/ref/fs-ytP2dzZs/boards
-    timeout: 300
-    bundled: false
-  blender:
-    enabled: true
-    type: stdio
-    name: blender
-    description: MCP for Blender - drive Blender headless (bpy code, scene inspect, 3D asset generation)
-    display_name: Blender
-    cmd: /workspace/tools/blender-mcp/run.sh
-    timeout: 300
-    bundled: false
-  frameloop:
-    enabled: true
-    type: stdio
-    name: frameloop
-    description: FrameLoop MCP - deterministic generated-video replication control and gates
-    display_name: FrameLoop
-    cmd: /workspace/tools/blender-mcp/.venv/bin/python
-    args:
-    - /workspace/frameloop/extension/server.py
-    timeout: 330
-    bundled: false
 active_provider: opencode_go
 providers:
   custom_deepseek:
@@ -183,9 +135,5 @@ LOCAL_WHISPER_MODEL: base
 slash_commands:
 - command: agt
   recipe_path: /root/.config/goose/recipes/agent-pair.yaml
-- command: shs
-  recipe_path: /workspace/tools/goose/recipes/shorts.yaml
-- command: frameloop
-  recipe_path: /workspace/frameloop/recipes/frameloop.yaml
 - command: kwm
   recipe_path: /workspace/tools/goose/recipes/keep-warm.yaml

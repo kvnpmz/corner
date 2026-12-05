@@ -1,0 +1,2 @@
+f3eb218f992f2e37c976b84e6220bdd21a66ede2208e57583f592e0a4781b624  media/blue-soldier.glb
+433a8f338cec06a02271f9d92eaf3e515cca1e355f8dcea34266234d8af25c6b  media/rifle.glb
