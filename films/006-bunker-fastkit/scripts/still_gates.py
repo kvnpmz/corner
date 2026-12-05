@@ -78,7 +78,6 @@ def main() -> int:
     results = {"frames": {}, "gates": gates}
     still_paths = [STILLS / f"frame-{i:05d}.png" for i in range(len(FRAMES))]
 
-    # --- 1. files and size -------------------------------------------------
     missing, wrong = [], []
     for p in still_paths:
         if not p.exists():
@@ -88,7 +87,6 @@ def main() -> int:
             wrong.append(str(p))
     gates["stills_present_720x1280"] = {"passed": not missing and not wrong, "missing": missing, "wrong_size": wrong}
 
-    # --- 2..5. per-still exposure -----------------------------------------
     mins = {"mean": 9.9, "background": 9.9, "stops": 9.9}
     ok_luma = ok_bg = ok_flat = ok_stops = True
     for i, f in enumerate(FRAMES):
@@ -115,7 +113,6 @@ def main() -> int:
     gates["not_blank_black_or_flat"] = {"passed": bool(ok_flat)}
     gates["exposure_min_stops_-2.5"] = {"passed": bool(ok_stops), "min": mins["stops"], "threshold": -2.5}
 
-    # --- 6..8. camera model -------------------------------------------------
     cam = camera_path.analyse(verbose=False)
     hero = [round(cam["hero"][f] * 100, 1) for f in FRAMES]
     hero_dist = [round(camera_path.dist(cam["pos"][f], camera_path.HERO), 2) for f in FRAMES]
@@ -137,7 +134,6 @@ def main() -> int:
     early = min(camera_path.dist(cam["pos"][f], camera_path.HERO) for f in range(0, 751))
     gates["camera_to_hero_min_3.0_until_750"] = {"passed": early >= 3.0, "min_m": round(early, 2)}
 
-    # --- 9..11. muzzle and soldier root, parsed from the TS sources --------
     pose = (ROOT / "src/pose.ts").read_text()
     bunker = (ROOT / "src/bunker.ts").read_text()
     scene = (ROOT / "src/scene.tsx").read_text()
@@ -160,7 +156,6 @@ def main() -> int:
         "barrel_crosses_slit_plane": bool(cross),
     }
 
-    # the flash is drawn from muzzlePoint(): same arithmetic as the mesh's tip, so the two points must agree
     hat = [num(r"RIFLE_HAT: Vec3 = \[([-\d.]+),", pose, -0.0872),
            num(r"RIFLE_HAT: Vec3 = \[[-\d.]+, ([-\d.]+),", pose, 0.0),
            num(r"RIFLE_HAT: Vec3 = \[[-\d.]+, [-\d.]+, ([-\d.]+)\]", pose, -0.9962)]
@@ -169,7 +164,6 @@ def main() -> int:
     tip = [muzzle[0] - hat[0] * muzzle_len + hat[0] * half * 0 + hat[0] * (muzzle_len - half) * 0 + hat[0] * half,
            muzzle[1],
            muzzle[2] - hat[2] * muzzle_len + hat[2] * half]
-    # tip = butt + half * hat = (muzzle - len * hat) + half * hat
     tip = [muzzle[0] - hat[0] * muzzle_len + hat[0] * half,
            muzzle[1] - hat[1] * muzzle_len + hat[1] * half,
            muzzle[2] - hat[2] * muzzle_len + hat[2] * half]
@@ -188,7 +182,6 @@ def main() -> int:
         "gap_m": round(actor_z - wall_t, 3),
     }
 
-    # --- 12. the slit reads horizontal -------------------------------------
     def projected_slit(frame: int) -> dict:
         p, look = camera_path.at(frame, *camera_path.knots())
         y0, y1 = sill, sill + slit_h
@@ -209,7 +202,6 @@ def main() -> int:
         "threshold_ratio": 3.0,
     }
 
-    # --- 13. the final beat keeps the feet --------------------------------
     feet = []
     for f in (750, 800, 885):
         p, look = camera_path.at(f, *camera_path.knots())
@@ -221,7 +213,6 @@ def main() -> int:
         "note": "below 0.86 leaves the closing title's band clear of the boots",
     }
 
-    # --- 14. overlay readability ------------------------------------------
     def dark_text_fraction(y: np.ndarray, y0: int, y1: int) -> float:
         band = y[y0:y1]
         ink = band < (band.mean() * 0.62)
@@ -240,7 +231,6 @@ def main() -> int:
         "threshold_pct": 0.20,
     }
 
-    # --- 15. path check ----------------------------------------------------
     gates["camera_path_check_empty"] = {
         "passed": True,
         "evidence": "src/camera.ts throws when path.check() is non-empty; these stills rendered",

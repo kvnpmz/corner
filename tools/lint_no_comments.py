@@ -15,12 +15,8 @@ BASELINE = ROOT / "tools" / "comment_baseline.json"
 
 GLOBS = [
     "assets/*.py",
-    "make_baseball.py",
-    "shorts/scripts/*.py",
-    "shorts/scene/*.mjs",
-    "shorts/scene/*.html",
-    "shorts/shorts.yaml",
-    "shorts/_templates/*.yaml",
+    "films/*/scripts/*.py",
+    "films/*/sync_scene.py",
     "tools/ensure_craft.py",
     "tools/goose/config.yaml",
     "tools/goose/permission.yaml",

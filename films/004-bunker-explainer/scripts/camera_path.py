@@ -12,7 +12,6 @@ TAN_HALF = math.tan(math.radians(FOV / 2))
 HERO_HEIGHT = 1.8231
 ASPECT = 720 / 1280
 
-# --- keys: (at, pos, look) -----------------------------------------------------------------------------------
 KEYS = [
     (0, (8.4, 2.15, -9.4), (-0.3, 1.18, 0.06)),
     (150, (7.55, 2.05, -8.3), (-0.3, 1.16, 0.06)),
@@ -25,7 +24,6 @@ KEYS = [
     (899, (0.90, 1.50, 3.55), (-0.30, 1.10, 0.60)),
 ]
 
-# --- bunker boxes (mirror of src/bunker.ts) -----------------------------------------------------------------
 outerW, outerH, depth, wallT = 4.6, 2.9, 12.0, 0.40
 slitW, slitH, sillY, slitX = 0.55, 0.14, 1.02, -0.30
 slitOuterT, slitInnerW, slitInnerH = 0.16, 0.95, 0.42
@@ -94,7 +92,7 @@ BOXES = [
     box("joint-side-2", (halfW, 0.02, 8.90), (halfW + 0.012, outerH - 0.02, 8.92)),
 ]
 
-HERO = (-0.30, 0.58, 0.78)  # the soldier's chest
+HERO = (-0.30, 0.58, 0.78)
 
 
 def knots():
@@ -184,7 +182,6 @@ def analyse(verbose=True):
     for f in (15, 165, 315, 465, 615, 885):
         beat_hero.append((f, hero[f], dist(pos[f], HERO)))
 
-    # raea's own lurch rule: speed 3 frames either side of each inner key
     lurch = []
     for i, (k, _) in enumerate(zip(KEYS, vel)):
         if i == 0 or i == len(KEYS) - 1:

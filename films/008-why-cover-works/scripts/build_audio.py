@@ -113,7 +113,6 @@ def main() -> None:
             f"adelay={ms}|{ms},apad,atrim=0:{TOTAL_SECONDS}[a{i}]"
         )
     filters.append("".join(f"[a{i}]" for i in range(6)) + "amix=inputs=6:normalize=0:duration=longest[voice]")
-    # A barely audible room tone keeps the quiet beats from reading as a dropout to raea check.
     filters.append(
         f"anoisesrc=color=pink:amplitude=0.0005:duration={TOTAL_SECONDS},"
         "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[tone]"

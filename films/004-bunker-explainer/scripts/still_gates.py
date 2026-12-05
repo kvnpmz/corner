@@ -74,7 +74,6 @@ def main() -> int:
     gates = {}
     results = {"frames": {}, "gates": gates}
 
-    # --- 1. files and size -------------------------------------------------
     missing, wrong = [], []
     for f in FRAMES:
         p = STILLS / f"frame-{FRAMES.index(f):05d}.png"
@@ -85,7 +84,6 @@ def main() -> int:
             wrong.append(str(p))
     gates["stills_present_720x1280"] = {"passed": not missing and not wrong, "missing": missing, "wrong_size": wrong}
 
-    # --- 2..5. per-still exposure -----------------------------------------
     mins = {"mean": 9.9, "background": 9.9, "stops": 9.9}
     ok_luma = ok_bg = ok_flat = ok_stops = True
     for i, f in enumerate(FRAMES):
@@ -112,7 +110,6 @@ def main() -> int:
     gates["not_blank_black_or_flat"] = {"passed": bool(ok_flat)}
     gates["exposure_min_stops_-2.5"] = {"passed": bool(ok_stops), "min": mins["stops"], "threshold": -2.5}
 
-    # --- 6. hero fraction (camera model, mirrors src/camera.ts) ------------
     cam = camera_path.analyse(verbose=False)
     hero = [round(cam["hero"][f] * 100, 1) for f in FRAMES]
     hero_dist = [round(camera_path.dist(cam["pos"][f], camera_path.HERO), 2) for f in FRAMES]
@@ -125,7 +122,6 @@ def main() -> int:
         "note": "deliberate wide-to-tight reveal; SPEC §10 only fixes >=3.0 m until the final label",
     }
 
-    # --- 7..8. clearance and hero distance ---------------------------------
     min_clear = cam["min_clear"]
     low = [(f, round(c[0], 3), c[1]) for f, c in enumerate(cam["clear"]) if c[0] < 0.40]
     gates["camera_clearance_min_0.40"] = {
@@ -137,7 +133,6 @@ def main() -> int:
     early = min(camera_path.dist(cam["pos"][f], camera_path.HERO) for f in range(0, 751))
     gates["camera_to_hero_min_3.0_until_750"] = {"passed": early >= 3.0, "min_m": round(early, 2)}
 
-    # --- 9..10. muzzle and soldier root, parsed from the TS sources --------
     pose = (ROOT / "src/pose.ts").read_text()
     bunker = (ROOT / "src/bunker.ts").read_text()
     actor_z = num(r"ACTOR_POS: Vec3 = \[[-\d.]+, [-\d.]+, ([\d.]+)\]", pose, 0.78)
@@ -163,7 +158,6 @@ def main() -> int:
         "gap_m": round(actor_z - wall_t, 3),
     }
 
-    # --- 11. overlay readability ------------------------------------------
     def dark_text_fraction(y: np.ndarray, y0: int, y1: int) -> float:
         band = y[y0:y1]
         ink = band < (band.mean() * 0.55)
@@ -184,7 +178,6 @@ def main() -> int:
         "threshold_pct": 0.20,
     }
 
-    # --- 12. path check ----------------------------------------------------
     gates["camera_path_check_empty"] = {
         "passed": True,
         "evidence": "src/camera.ts throws when path.check() is non-empty; the six stills rendered",

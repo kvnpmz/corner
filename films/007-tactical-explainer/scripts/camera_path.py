@@ -16,7 +16,7 @@ FPS = 30
 TOTAL = 900
 ASPECT = 720 / 1280
 HERO_HEIGHT = 1.8231
-HERO = (-0.30, 0.58, 0.78)  # the soldier's chest
+HERO = (-0.30, 0.58, 0.78)
 
 
 def parse_keys():
@@ -50,7 +50,6 @@ def parse_bunker_boxes():
     text = (ROOT / "src/bunker.ts").read_text()
     head = text.split("export const BUNKER_BOXES")[0]
     consts = {}
-    # simple numeric exports, in file order (some derive from earlier ones)
     for m in re.finditer(r"export const (\w+) = ([^;]+);", head):
         name, expr = m.group(1), m.group(2)
         if name in consts:
@@ -206,8 +205,7 @@ def project(p, cam_pos, look, fov=FOV):
     fx, fy, fz = look[0] - cam_pos[0], look[1] - cam_pos[1], look[2] - cam_pos[2]
     fl = math.hypot(fx, fy, fz)
     f = (fx / fl, fy / fl, fz / fl)
-    # right = f x up(0,1,0)
-    r = (f[2] * 1 - 0, 0 - 0, -(f[0] * 1))  # (fz, 0, -fx)
+    r = (f[2] * 1 - 0, 0 - 0, -(f[0] * 1))
     rl = math.hypot(*r)
     r = (r[0] / rl, r[1] / rl, r[2] / rl)
     u = (r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0])
