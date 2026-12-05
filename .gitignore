@@ -87,6 +87,7 @@ kphone.txt
 # binary tool trees moved under tools/ (previously ignored at root)
 /tools/obscura/
 /tools/cli-anything/
+/agentcraft-harness/
 
 # flattened out of tools/thirdparty/
 /tools/archify/
