@@ -5,7 +5,7 @@ scene while it is being built, so neither one removes the authoring bottleneck. 
 "look at it" costs. Numbers below are from running both against
 `/workspace/films/011-why-you-clear-a-corner/final.mp4`.
 
-## watch-skill 1.4.3 — `/workspace/tools/watch-skill-venv/bin/watch-skill`
+## watch-skill 1.4.3 — `/workspace/tools/watch-skill/bin/watch-skill` (and linked at `/root/.local/bin/watch-skill`)
 
 ```
 watch-skill watch final.mp4 "<question>" --max-frames 18 --detail efficient

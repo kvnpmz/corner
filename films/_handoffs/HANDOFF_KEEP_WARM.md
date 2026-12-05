@@ -3,7 +3,9 @@
 > **Stale paths (checked 2026-12-05).** The repo moved to `archive/legacy/keep-warm/`
 > and the Foreman to `archive/legacy/agentcraft/foreman/`; `/workspace/agentcraft/foreman`
 > no longer exists, and no `agentcraft` CLI is installed. Read `/workspace/tools/thirdparty/...`
-> below as `/workspace/archive/legacy/...`.
+> below as `/workspace/archive/legacy/...`. There is also no `/workspace/tools/goose/`: goose
+> config is user state at `~/.config/goose/`, and the retired recipes are in
+> `archive/goose-recipes/` (`keep-warm.yaml` among them).
 
 ## 0. Ground truth
 
