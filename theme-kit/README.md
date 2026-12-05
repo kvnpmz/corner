@@ -15,14 +15,20 @@ Requires `python3`, `curl`, `ar`, `tar` — no root, no dpkg, no build toolchain
 
 ## Source builds
 
-For a checkout rather than a `.deb`, bake the same theme in before `pnpm make`:
+One command — clones, themes, builds the backend, packages:
 
 ```bash
-git clone --depth 1 --branch v1.63.0 https://github.com/aaif-goose/goose
-./source-apply.sh goose
-cd goose/ui/desktop && pnpm install
-pnpm run make --targets=@electron-forge/maker-zip
+./goose-build                 # newest release
+./goose-build 1.63.0          # pinned
+./goose-build --no-cli        # skip the Rust backend (UI only, won't run)
+./goose-build --no-build      # clone + theme only
 ```
+
+Checkout lands in `~/.cache/goose-build/goose-<version>` (`GOOSE_BUILD_DIR`
+overrides), so a second run reuses it and cargo's `target/` cache. Cold backend
+build is ~25 min; warm UI-only rebuild is ~1 min.
+
+Or run the steps by hand:
 
 `source-apply.sh` copies the four Nerd Font cuts from the system install into
 `ui/desktop/src/styles/fonts/`, drops the remote Cash Sans faces, appends the
