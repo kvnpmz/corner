@@ -1,0 +1,11 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "films pipeline entry points",
+  "scripts": {
+    "lint:comments": "python3 tools/lint_no_comments.py"
+  },
+  "license": "ISC",
+  "type": "commonjs"
+}
