@@ -34,20 +34,20 @@ It reuses the solver family named by the profile (`t82_shot_tracks`,
 | `targets` | reference-target JSON table |
 | `project`, `params` | project dir and starting params JSON |
 
-Copy `profiles/example-bunker.json`, change `name`, paths and frozen values,
-and point it at another video using the same solver family. A different
+Write one profile per video, giving it a `name`, paths and frozen values,
+for a video using the same solver family. A different
 renderer needs its own solver modules; the driver and report format stay.
 
 ## Usage
 
-The per-video profile path is `tools/video-pass/profiles/example-bunker.json`.
-Run from a repo root, because that profile path is relative to the current
-directory; `--work-root` selects the worktree that holds the assets, and every
+The tool ships no profile; point `--profile` at your own. Run from a repo
+root, because a relative profile path is relative to the current directory;
+`--work-root` selects the worktree that holds the assets, and every
 output stays under `--outdir` in that worktree:
 
 ```bash
 /workspace/venv/bin/python tools/video-pass/run_pass.py \
-  --profile tools/video-pass/profiles/example-bunker.json \
+  --profile <profile>.json \
   --work-root <worktree> --shots <ids> --top-k <n> \
   --outdir <worktree>/tmp/<name>
 ```
@@ -63,7 +63,7 @@ the frozen GLB and renderer shas, exits 0):
 
 ```bash
 /workspace/venv/bin/python tools/video-pass/run_pass.py \
-  --profile tools/video-pass/profiles/example-bunker.json \
+  --profile <profile>.json \
   --work-root <worktree> --outdir <worktree>/tmp/validate \
   --validate-profile
 ```
@@ -84,8 +84,8 @@ and ranks by hit count (ties broken by mean SSIM).
   --shot c13 --candidates tmp/t90/c13_cands.json \
   --params tmp/t87/params_t87.json --project tmp/t82/proj \
   --outdir tmp/t90/sweep13 --workers 4 \
-  --glb shorts/kit3d/out/soldier.glb \
-  --profile tools/video-pass/profiles/example-bunker.json
+  --glb <soldier.glb> \
+  --profile <profile.json>
 ```
 
 | flag | meaning |
@@ -105,12 +105,8 @@ ranked descriptors/deltas, determinism proof) and a 7-line `REPORT.md`. Exit
 code is the gate outcome: 0 when a candidate meets the two-time threshold, 1
 when none does (the sweep still wrote every artifact).
 
-`--glb` matters: `blender_render.GLB_PATHS` prefers
-`<worktree>/assets/blender/soldier.glb`, which is untracked, so a worktree
-without that copy silently falls back to
-`/workspace/tools/thirdparty/soldier_test.glb`. Pin the production asset with
-`--glb` (and keep the profile's `glb_sha` in step) or the pass scores a
-different actor.
+`--glb` matters: pin the production asset with `--glb` and keep the profile's
+`glb_sha` in step, or the pass scores a different actor.
 
 The cache key is scene JSON + time + GLB sha + renderer sha, so a rerun of the
 same command is a pure cache hit; `result.json.previous` carries the last

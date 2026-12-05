@@ -19,11 +19,8 @@ Total: **240** skills across **8** tools.
 
 ## blender-skills (94)
 
-Upstream `arjun988/blender-skills` v1.3.0. Formerly copied into this folder; the
-copies were removed because the repo is version-tracked. Read the skills straight
-from `tools/blender-skills-arjun988/.claude/skills/`; the shared `references/` docs
-live beside them. No `/root/.agents/skills` links point there — that directory was
-emptied and removed, and nothing in the agent configs referenced it.
+Upstream `arjun988/blender-skills` v1.3.0. Read them from
+`tools/blender-skills-arjun988/.claude/skills/`; the shared `references/` docs live beside them.
 
 - `analog-found-footage-horror` — `tools/blender-skills-arjun988/.claude/skills/analog-found-footage-horror`
 - `animation` — `tools/blender-skills-arjun988/.claude/skills/animation`

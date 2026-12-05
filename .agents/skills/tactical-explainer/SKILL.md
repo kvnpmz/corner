@@ -66,20 +66,6 @@ named issues per gate. Change the set and blocking if the film reads as the same
 - `scripts/verify.py` — ffprobe duration/size/frames, numeric checks, `raea check` 0 findings.
 - Human eye check: two frames from this film beside two from the previous one read as two places.
 
-## Legacy v1 (archived — do not use for new films)
-
-007 and 008 were built on engine v1 and must stay reproducible. Its scripts and docs are preserved
-under `archive/engine-v1/`:
-
-- `archive/engine-v1/scripts/new_episode.py` — copied the template and rotated the variant.
-- `archive/engine-v1/scripts/apply_episode.py` — wrote `src/episode.ts`, `SPEC.md`, `FAST_PATH.md`.
-- `archive/engine-v1/scripts/preflight.py` — six-line / 80–95-word / 4–6-fragment rules.
-- `archive/engine-v1/scripts/render_stage.py` — stills / workprint / master, hard-coded to 1170 frames.
-- `archive/engine-v1/docs/` — v1 `SPEC_TEMPLATE.md` and `FAST_PATH_TEMPLATE.md`.
-
-The v1 workflow froze the room, choreography, camera and beat count. That is why it was scrapped;
-see `SCRAP_AND_REBUILD.md` for the diagnosis.
-
 ## Token and time discipline
 
 - Read `STYLE_CARD.md`, `START_PROMPT.md`, `kit/README.md`, `film.json` and `scene.json`.

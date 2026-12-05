@@ -20,7 +20,7 @@ solver modules; the driver, profile and report format stay the same.
 
 Usage:
     /workspace/venv/bin/python tools/video-pass/run_pass.py \
-      --profile tools/video-pass/profiles/example-bunker.json \
+      --profile <profile>.json \
       --work-root <worktree> --shots <ids> --top-k <n> \
       --outdir <worktree>/tmp/pass5
 """

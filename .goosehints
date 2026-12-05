@@ -1,0 +1,3 @@
+- Use `execute_javascript` for shell: async `run()`, `await tools.call("shell", …)` returns stdout as a string; never call `shell` directly; `read_image`/`list_functions` direct.
+- Files via direct `write`/`edit`, never heredocs, `cat >`, `sed -i`, or script writes; search with `rg`, never `grep`.
+- Never pass `tool_graph` to `execute_javascript`; a node missing `depends_on` crashes the desktop renderer.

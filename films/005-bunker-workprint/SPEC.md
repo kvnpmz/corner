@@ -26,7 +26,7 @@ This is not a story and not a reference reconstruction. It is an educational exp
 
 - One primary agent owns the film.
 - Use the copied deterministic raea TSX source in this project as the starting point.
-- Load and follow `/workspace/tools/thirdparty/make-the-film/skills/make-the-film/SKILL.md` as the working method.
+- Load and follow `/workspace/tools/make-the-film/skills/make-the-film/SKILL.md` as the working method.
 - Do not use AgentCraft, subagents for building, worktrees, web search, new installs, three.js/WebGL, Blender Cycles CPU, or Forma.
 - Do not edit this `SPEC.md`, thresholds, gates, or renderer profiles.
 - Do not write into `/workspace/films/004-bunker-explainer`. It is read-only reference only.
@@ -259,7 +259,7 @@ Quality outranks speed. At hard stop, write `STOP_REPORT.md` with exact evidence
 ```text
 Read /workspace/films/005-bunker-workprint/SPEC.md first. Follow it exactly. Do not edit SPEC.md.
 
-Load /workspace/tools/thirdparty/make-the-film/skills/make-the-film/SKILL.md and use it as the working method. Do not let it override this brief, the frozen script, raea stack, duration, voice, or quality gates.
+Load /workspace/tools/make-the-film/skills/make-the-film/SKILL.md and use it as the working method. Do not let it override this brief, the frozen script, raea stack, duration, voice, or quality gates.
 
 You are one primary agent in one session. Do not use AgentCraft, subagents for building, worktrees, web search, new installs, three.js/WebGL, Blender Cycles CPU, or Forma. Work only inside /workspace/films/005-bunker-workprint. Use /workspace/films/004-bunker-explainer only as read-only reference. Do not reuse prior frames or MP4s as render input.
 

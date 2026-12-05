@@ -2,7 +2,7 @@ Read /workspace/films/007-tactical-explainer/SPEC.md and /workspace/films/007-ta
 
 You are one primary agent in one session. Do not use AgentCraft, subagents, worktrees, web search, new installs, three.js/WebGL, Blender, Cycles CPU, or Forma. Work only inside /workspace/films/007-tactical-explainer.
 
-Load /workspace/tools/thirdparty/make-the-film/skills/make-the-film/SKILL.md and use it as the working method. Do not let it override this brief, the frozen script, raea stack, duration, voice, or quality gates.
+Load /workspace/tools/make-the-film/skills/make-the-film/SKILL.md and use it as the working method. Do not let it override this brief, the frozen script, raea stack, duration, voice, or quality gates.
 
 Must use the precomputed audio and media. Must not regenerate voice, SFX, or music. Must not reuse prior frames or MP4s as render input. Must not copy frames from example_1.webm.
 
