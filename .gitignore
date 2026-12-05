@@ -106,3 +106,10 @@ kphone.txt
 # binary tool trees moved under tools/ (previously ignored at root)
 /tools/obscura/
 /tools/cli-anything/
+
+# flattened out of tools/thirdparty/
+/tools/archify/
+/tools/make-the-film/
+/tools/blender-skills-arjun988/
+/tools/skills/
+/tools/skills-lock.json

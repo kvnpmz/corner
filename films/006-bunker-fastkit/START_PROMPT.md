@@ -4,7 +4,7 @@ You are one primary agent in one session. Do not use AgentCraft, subagents for b
 
 Must reuse the deterministic source snapshot already in this project. Must use the copied GLBs and precomputed audio. Must not regenerate voice, wind, shot, or master audio. Must not generate new SFX. Must not reuse any prior frames or MP4s as render input.
 
-Load /workspace/tools/thirdparty/make-the-film/skills/make-the-film/SKILL.md and use it as the working method. Do not let it override this brief, the frozen script, raea stack, duration, voice, or quality gates.
+Load /workspace/tools/make-the-film/skills/make-the-film/SKILL.md and use it as the working method. Do not let it override this brief, the frozen script, raea stack, duration, voice, or quality gates.
 
 Workflow:
 1. Verify the snapshot with sha256sum -c SOURCE_HASHES.txt and verify audio/master.wav is 30.000000 s.
