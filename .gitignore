@@ -37,6 +37,8 @@ vidkit/projects/*/stills/
 /tools/raea-dist/
 
 # locally installed tools/skills: never commit
+/tools/llmfit/llmfit
+/tools/llmfit/UPSTREAM-README.md
 
 # generated outputs, local references, and imported media
 # keep source files under tmp/ and shorts/lab/, ignore everything else there
@@ -95,3 +97,13 @@ kphone.txt
 /tools/make-the-film/
 /tools/blender-skills-arjun988/
 /tools/skills-lock.json
+
+# per-frame render output: 1.5 GB of derived PNGs, rebuilt by build.sh
+/work/**/out/eng/
+/work/**/out/eng2/
+/work/**/out/up/
+/work/**/out/graded/
+/work/**/*.render.json
+/work/**/out/*.png
+!/work/**/out/poster.png
+/work/**/out/*.mp4
