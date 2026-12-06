@@ -1,0 +1,8 @@
+POST checks on final.png
+  centre patch (800,430) luma 135.6
+  border patches (15 % inset): 136, 136, 136, 73, 97, 60, 87
+  mean border / centre = 0.76  (no vignette: a >4 % fall-off would show here as < 0.96)
+  four corners (80 px in): 136, 135, 72, 86  mean 107
+  the corners are darker than the centre because of what is in them: the grass-free shadow of the
+  right-hand block (bottom-right) and the radar disc (bottom-left) - not a vignette; the composition
+  has no Grade/Vignette/Bloom/DepthOfField/MotionBlur element at all (see POST.md).

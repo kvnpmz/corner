@@ -1,0 +1,86 @@
+{
+ "part": "character (raea, src/character.ts -> char/char.glb)",
+ "triangles": {
+  "head": 498,
+  "hair": 58,
+  "eye_l": 12,
+  "eye_r": 12,
+  "neck": 92,
+  "torso": 236,
+  "collar": 92,
+  "hips": 140,
+  "belt": 92,
+  "thigh_l": 140,
+  "thigh_r": 140,
+  "shin_l": 140,
+  "shin_r": 140,
+  "sole_l": 12,
+  "sole_r": 12,
+  "shoe_l": 12,
+  "shoe_r": 12,
+  "toecap_l": 12,
+  "toecap_r": 12,
+  "delt_l": 140,
+  "delt_r": 140,
+  "uarm_l": 140,
+  "uarm_r": 140,
+  "farm_l": 140,
+  "farm_r": 140,
+  "hand_l": 12,
+  "hand_r": 12,
+  "thumb_l": 12,
+  "thumb_r": 12,
+  "knuckle_l": 12,
+  "knuckle_r": 12
+ },
+ "triangles_total": 2776,
+ "glb_faces_reported_by_forma": "2776",
+ "materials": {
+  "skin": "#66402A",
+  "shirt": "#9EA3A6",
+  "denim": "#274772",
+  "hair": "#221A14",
+  "shoe": "#2A241D"
+ },
+ "material_count": 5,
+ "texture_maps": 0,
+ "height_m": 1.8,
+ "head_m": 0.262,
+ "head_over_height": 0.1456,
+ "head_one_in": 6.87,
+ "head_width_m": 0.188,
+ "shoulders_m": 0.402,
+ "shoulders_over_head_width": 2.14,
+ "feet_clearance_m": 0.0,
+ "raea_bounds_y": [
+  -0.206,
+  0.0,
+  -0.188
+ ],
+ "raea_bounds_max": [
+  0.206,
+  1.8,
+  0.125
+ ],
+ "glb_bbox_size": [
+  0.412,
+  0.312,
+  1.8
+ ],
+ "modelled_features": [
+  "nose (two boxes, 62 mm tall)",
+  "brow ridge",
+  "two ears",
+  "hair block",
+  "jaw + chin",
+  "eye slots",
+  "separate thumb on each hand",
+  "shoes as separate blocks"
+ ],
+ "spec": {
+  "triangles": "1800-3200 (era budget: GTA pedestrians ~2000 or 1000)",
+  "materials": ">=3 flat (skin, shirt, trousers), no maps",
+  "head": "1/7 to 1/6.8 of height",
+  "shoulders": "1.9-2.2 head widths"
+ }
+}

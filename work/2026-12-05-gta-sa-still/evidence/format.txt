@@ -1,0 +1,10 @@
+format and upscale
+
+identify: 1600x1200 srgb  3.0 8bit
+
+left facade edge against the sky (row 470) transition 3 px at 1600 wide (1 px at 800 in the engine frame)
+
+the master is the engine's 800x600 frame (out/raw.png) resized 200 % with lanczos
+(out/upscaled.png, and ImageMagick's lanczos in build.sh), so every edge carries a
+2-3 px transition at 1600 wide: soft, but a straight ramp, not the 2x2 blocks a
+nearest-neighbour upscale leaves and not the 1 px step a native 1600 render gives.

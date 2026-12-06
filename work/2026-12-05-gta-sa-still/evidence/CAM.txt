@@ -1,0 +1,12 @@
+CAM measurements
+camera: pos (0.45, 1.75, 3.15) yaw +9.0 deg  pitch +4.0 deg (above horizontal)  fov 70 deg vertical
+character mask (src/char_mask.tsx, same camera): bbox x 211..269  y 323..571 in the 800x600 engine frame
+
+  character height      498 px of 1200 = 41.5 %   (spec 30-45)
+  head row              646  (53.8 % from the top)
+  feet row              1144  (95.3 % from the top)
+  character bbox x      422..538  (26.4 % .. 33.6 % of width) -> in the lower-left third
+  horizon row           660  (55.0 % from the top; spec 52-58)
+  road vanishing point  x 58.5 % of width (right of centre, as asked)
+  camera to feet        3.60 m straight, 3.15 m along the street (spec 2.6-3.2 behind)
+  camera above feet     1.75 m (spec 1.6-1.9)

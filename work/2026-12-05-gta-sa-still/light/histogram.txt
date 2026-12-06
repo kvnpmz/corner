@@ -1,0 +1,7 @@
+luminance histogram of final.png (Rec.709 luma of the 8-bit sRGB pixels)
+  p5  38    (spec 20-45)
+  p50 105    (spec 85-115)
+  p95 212    (spec 200-240)
+  min 0  max 255  mean 115
+
+  0,255,114.836

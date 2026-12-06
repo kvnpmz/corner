@@ -1,0 +1,52 @@
+HUD measurements, 1600x1200 master (all rows/cols measured on final.png)
+
+radar disc (bbox of the black ring, bottom-left)
+  bbox x 9..214  y 1004..1199   -> 206 x 196 px
+  outer diameter  12.88 % of frame width  (spec 12-14)
+  centre  x 6.97 % in from the left  (spec 5-7)
+          y 7.75 % up from the bottom (spec 6-8; the disc's lower edge runs off the frame,
+          so the centre is taken as the top edge plus half the measured diameter)
+  ring: 9 px of near-black at the disc's top edge (= 4 px at 800 wide, 2x upscaled)
+
+health bar (red fill on a dark track), directly above the disc
+  bbox x 44..180  y 996..1002  -> 137 x 7 px
+  length 137.0 px = 66.5 % of the radar diameter (spec 60-70)
+  red fill #B6402D on a dark track #2C211B (track sampled on the empty armour bar)
+  armour bar: 8 px tall at y 982..989, dark track #2C211B, no fill
+
+money counter, top-right
+  bbox x 1418..1568  y 20..41  -> 151 x 22 px
+  right edge 2.00 % from the right edge of the frame, top 1.67 % from the top
+  text: $004820 (a $ and 6 digits), white #FFFFFF
+  dark outline runs beside the glyphs: min 1 px, median 2 px, max 6 px (spec 2-3 px at 1600 wide)
+  glyph strokes are 1 px of the 800-wide engine frame -> hard, not smoothed, before the 2x upscale
+
+CAM measurements
+camera: pos (0.45, 1.75, 3.15) yaw +9.0 deg  pitch +4.0 deg (above horizontal)  fov 70 deg vertical
+character mask (src/char_mask.tsx, same camera): bbox x 211..269  y 323..571 in the 800x600 engine frame
+
+  character height      498 px of 1200 = 41.5 %   (spec 30-45)
+  head row              646  (53.8 % from the top)
+  feet row              1144  (95.3 % from the top)
+  character bbox x      422..538  (26.4 % .. 33.6 % of width) -> in the lower-left third
+  horizon row           660  (55.0 % from the top; spec 52-58)
+  road vanishing point  x 58.5 % of width (right of centre, as asked)
+  camera to feet        3.60 m straight, 3.15 m along the street (spec 2.6-3.2 behind)
+  camera above feet     1.75 m (spec 1.6-1.9)
+
+luminance histogram of final.png (Rec.709 luma of the 8-bit sRGB pixels)
+  p5  38    (spec 20-45)
+  p50 105    (spec 85-115)
+  p95 212    (spec 200-240)
+  min 0  max 255  mean 115
+
+  0,255,114.836
+
+POST checks on final.png
+  centre patch (800,430) luma 135.6
+  border patches (15 % inset): 136, 136, 136, 73, 97, 60, 87
+  mean border / centre = 0.76  (no vignette: a >4 % fall-off would show here as < 0.96)
+  four corners (80 px in): 136, 135, 72, 86  mean 107
+  the corners are darker than the centre because of what is in them: the grass-free shadow of the
+  right-hand block (bottom-right) and the radar disc (bottom-left) - not a vignette; the composition
+  has no Grade/Vignette/Bloom/DepthOfField/MotionBlur element at all (see POST.md).

@@ -1,0 +1,228 @@
+# set.forma - the hard-surface set for the 2026-12-05-gta-sa-still frame.
+# Forma-Pipe, Z up, metres. x lateral (+x = the right-hand side of the street),
+# y depth into the street (the camera sits at y = -2.7), z up.
+#
+# Albedos are solved, not chosen: each is the spec's tone divided by the measured
+# response of its surface and by the 10 % warm grade (evidence/scripts/palette_solve.py).
+
+a_asphalt = (0.096, 0.107, 0.103)
+a_pave    = (0.320, 0.315, 0.288)
+a_kerb    = (0.430, 0.416, 0.384)
+a_dirt    = (0.441, 0.298, 0.109)
+a_foliage = (0.154, 0.344, 0.040)
+a_stucco  = (0.620, 0.593, 0.524)
+a_stucco2 = (0.556, 0.523, 0.457)
+a_glass   = (0.006, 0.006, 0.005)
+a_metal   = (0.196, 0.193, 0.186)
+a_bark    = (0.208, 0.166, 0.118)
+a_paint_c = (0.286, 0.116, 0.086)
+a_tyre    = (0.045, 0.045, 0.045)
+a_white   = (0.612, 0.607, 0.585)
+a_red     = (0.302, 0.070, 0.055)
+a_line    = (0.717, 0.702, 0.640)
+
+# ---------------------------------------------------------------- ground
+road = box(7.8, 92, 0.4) | move(0, 36, -0.2)
+  | mat("asphalt", color=a_asphalt, roughness=1)
+
+_kerb_l = box(0.75, 92, 0.27) | move(-3.875, 36, 0.035)
+_kerb_r = box(0.75, 92, 0.27) | move(3.875, 36, 0.035)
+kerbs = _kerb_l | add(_kerb_r)
+  | mat("kerb", color=a_kerb, roughness=1)
+
+_walk_l = box(2.5, 92, 0.36) | move(-5.35, 36, -0.02)
+_walk_r = box(2.5, 92, 0.36) | move(5.35, 36, -0.02)
+sidewalks = _walk_l | add(_walk_r)
+  | mat("pavement", color=a_pave, roughness=1)
+
+_dash = box(0.14, 2.6, 0.014) | move(0, 0, 0.007) | array(11, step=(0, 6.6, 0))
+centreline = _dash | move(0, -2, 0)
+  | mat("roadpaint", color=a_line, roughness=1)
+
+# dry verge in front of the right-hand buildings, and the scrub that grows in it
+dirt = box(1.1, 13, 0.03) | move(6.05, 8.0, 0.175)
+  | mat("dirt", color=a_dirt, roughness=1)
+
+# ---------------------------------------------------------------- buildings
+# each block: a solid box; the shopfront is a niche cut into its street face,
+# a dark glass panel set back inside it, a sign band, and (on L1) an awning.
+b_l1 = box(5.0, 14.0, 5.5) | move(-9.1, 7.0, 2.65)
+  | cut(box(0.44, 5.2, 2.48) | move(-6.62, 6.0, 1.40))
+  | cut(box(0.44, 0.95, 1.1) | move(-6.62, 2.7, 4.2))
+  | cut(box(0.44, 0.95, 1.1) | move(-6.62, 9.4, 4.2))
+  | mat("stucco", color=a_stucco, roughness=1)
+
+b_l2 = box(5.0, 11.5, 4.3) | move(-9.1, 20.25, 2.05)
+  | cut(box(0.44, 4.6, 2.30) | move(-6.62, 19.6, 1.31))
+  | mat("stucco", color=a_stucco2, roughness=1)
+
+b_l3 = box(5.0, 11.5, 6.3) | move(-9.1, 32.25, 3.05)
+  | mat("stucco", color=a_stucco, roughness=1)
+
+b_l4 = box(5.0, 13.0, 4.7) | move(-9.1, 45.5, 2.25)
+  | mat("stucco", color=a_stucco2, roughness=1)
+
+b_l5 = box(5.0, 12.0, 5.6) | move(-9.1, 59.0, 2.70)
+  | mat("stucco", color=a_stucco, roughness=1)
+
+b_r0 = box(5.0, 12.0, 4.9) | move(9.1, -3.0, 2.35)
+  | mat("stucco", color=a_stucco2, roughness=1)
+
+b_r1 = box(5.0, 10.0, 6.1) | move(9.1, 9.0, 2.95)
+  | cut(box(0.44, 4.8, 2.48) | move(6.62, 8.6, 1.40))
+  | cut(box(0.44, 0.95, 1.1) | move(6.62, 5.6, 4.6))
+  | cut(box(0.44, 0.95, 1.1) | move(6.62, 10.6, 4.6))
+  | mat("stucco", color=a_stucco, roughness=1)
+
+b_r2 = box(5.0, 9.0, 4.5) | move(9.9, 19.5, 2.15)
+  | mat("stucco", color=a_stucco2, roughness=1)
+
+b_r3 = box(5.0, 11.0, 5.9) | move(9.1, 30.5, 2.85)
+  | mat("stucco", color=a_stucco, roughness=1)
+
+b_r4 = box(5.0, 12.0, 4.4) | move(9.1, 43.0, 2.10)
+  | mat("stucco", color=a_stucco2, roughness=1)
+
+b_r5 = box(5.0, 12.0, 5.4) | move(9.1, 57.0, 2.60)
+  | mat("stucco", color=a_stucco, roughness=1)
+
+# dark glass behind the three shopfront niches
+_gl = box(0.07, 5.0, 2.40) | move(-6.79, 6.0, 1.36)
+_gl2 = box(0.07, 4.4, 2.22) | move(-6.79, 19.6, 1.27)
+_gr = box(0.07, 4.6, 2.40) | move(6.79, 8.6, 1.36)
+_wl = box(0.07, 0.87, 1.02) | move(-6.79, 2.7, 4.2) | array(2, step=(0, 6.7, 0))
+_wr = box(0.07, 0.87, 1.02) | move(6.79, 5.6, 4.6) | array(2, step=(0, 5.0, 0))
+shopglass = _gl | add(_gl2) | add(_gr) | add(_wl) | add(_wr)
+  | mat("shopglass", color=a_glass, roughness=1)
+
+# sign bands over the shopfronts (a little proud of the facade)
+_sb1 = box(0.11, 5.4, 0.72) | move(-6.53, 6.0, 3.06)
+_sb2 = box(0.11, 4.8, 0.62) | move(-6.53, 19.6, 2.86)
+_sb3 = box(0.11, 5.0, 0.66) | move(6.53, 8.6, 3.02)
+signbands = _sb1 | add(_sb2) | add(_sb3)
+  | mat("signband", color=a_stucco2, roughness=1)
+
+# awning over L1's shopfront, tipped down towards the street
+_aw = box(1.7, 5.3, 0.07) | rot(0, 12, 0) | move(-6.0, 6.0, 3.22)
+_av = box(0.05, 5.3, 0.26) | move(-5.18, 6.0, 2.92)
+awning = _aw | add(_av)
+  | mat("awning", color=a_paint_c, roughness=1)
+
+# blade sign on L1 (projects over the pavement)
+_bl = box(1.25, 0.08, 0.52) | move(-6.27, 2.6, 2.95)
+_br1 = box(0.06, 0.06, 0.34) | move(-5.72, 2.6, 3.28)
+_blade = _bl | add(_br1)
+  | mat("signboard", color=a_glass, roughness=1)
+
+# ---------------------------------------------------------------- street furniture
+# 1 palm tree: leaning trunk, nine drooping fronds
+_palm_t = cone(0.28, 0.17, 4.1, segs=7, z0=0) | rot(0, 3.5, 0) | move(-4.55, 5.2, 0.11)
+palm_trunk = _palm_t
+  | mat("bark", color=a_bark, roughness=1)
+
+_f0 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 0) | move(-4.4, 5.2, 4.12)
+_f1 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 40) | move(-4.4, 5.2, 4.12)
+_f2 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 80) | move(-4.4, 5.2, 4.12)
+_f3 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 120) | move(-4.4, 5.2, 4.12)
+_f4 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 160) | move(-4.4, 5.2, 4.12)
+_f5 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 200) | move(-4.4, 5.2, 4.12)
+_f6 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 240) | move(-4.4, 5.2, 4.12)
+_f7 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 280) | move(-4.4, 5.2, 4.12)
+_f8 = box(2.0, 0.42, 0.06) | move(1.1, 0, 0) | rot(0, -16, 0) | rot(0, 0, 320) | move(-4.4, 5.2, 4.12)
+palm_fronds = _f0 | add(_f1) | add(_f2) | add(_f3) | add(_f4) | add(_f5) | add(_f6) | add(_f7) | add(_f8)
+  | mat("foliage", color=a_foliage, roughness=1)
+
+# 2 street lamp on the right pavement, arm reaching over the road
+_lp = cyl(0.065, 4.5, segs=6, z0=0) | move(4.55, 8.5, 0.11)
+_la = box(1.15, 0.08, 0.08) | move(3.98, 8.5, 4.58)
+_lh = box(0.5, 0.22, 0.12) | move(3.5, 8.5, 4.52)
+streetlamp = _lp | add(_la) | add(_lh)
+  | mat("lampmetal", color=a_metal, roughness=1)
+
+# 3 fire hydrant, left pavement
+_hy = cyl(0.105, 0.52, segs=8, z0=0) | move(-4.28, 1.5, 0.11)
+_hyc = cone(0.105, 0.07, 0.13, segs=8, z0=0) | move(-4.28, 1.5, 0.63)
+_hyn = cyl(0.05, 0.17, segs=6, axis=x) | move(-4.28, 1.5, 0.44)
+hydrant = _hy | add(_hyc) | add(_hyn)
+  | mat("hydrant", color=a_red, roughness=1)
+
+# 4 low wall with railing, right pavement (a fenced yard in front of the set-back block)
+_lw = box(0.26, 7.0, 0.52) | move(6.34, 18.5, 0.42)
+_rail_hi = box(0.05, 7.0, 0.05) | move(6.34, 18.5, 1.42)
+_rail_lo = box(0.05, 7.0, 0.05) | move(6.34, 18.5, 1.10)
+_p1 = box(0.05, 0.05, 0.62) | move(6.34, 15.2, 0.99) | array(6, step=(0, 1.32, 0))
+lowwall = _lw | add(_rail_hi) | add(_rail_lo) | add(_p1)
+  | mat("railing", color=a_metal, roughness=1)
+
+# 5 power pole and its wires, left pavement
+_pp = cyl(0.125, 7.9, segs=6, z0=0) | move(-5.0, 20.0, 0.11)
+_pc = box(1.7, 0.11, 0.11) | move(-5.0, 20.0, 7.55)
+_pp2 = cyl(0.125, 7.9, segs=6, z0=0) | move(-5.0, 44.0, 0.11)
+_pc2 = box(1.7, 0.11, 0.11) | move(-5.0, 44.0, 7.55)
+_pp3 = cyl(0.125, 7.9, segs=6, z0=0) | move(-5.0, -4.0, 0.11)
+_poles = _pp | add(_pc) | add(_pp2) | add(_pc2) | add(_pp3)
+powerpole = _poles
+  | mat("polewood", color=a_bark, roughness=1)
+
+_w1 = tube([(-5.72, -4.0, 7.5), (-5.72, 2.0, 7.15), (-5.72, 8.0, 6.95), (-5.72, 14.0, 7.28), (-5.72, 20.0, 7.5), (-5.72, 26.0, 7.2), (-5.72, 32.0, 7.0), (-5.72, 38.0, 7.3), (-5.72, 44.0, 7.5)], 0.035)
+_w2 = tube([(-6.28, -4.0, 7.5), (-6.28, 2.0, 7.12), (-6.28, 8.0, 6.92), (-6.28, 14.0, 7.25), (-6.28, 20.0, 7.5), (-6.28, 26.0, 7.18), (-6.28, 32.0, 6.98), (-6.28, 38.0, 7.28), (-6.28, 44.0, 7.5)], 0.035)
+wires = _w1 | add(_w2)
+  | mat("wire", color=a_tyre, roughness=1)
+
+# 6 parked car, box-modelled: panels, a rectangular cabin, ten-sided wheels
+_carb = box(1.72, 4.3, 0.66) | move(2.45, 8.6, 0.69)
+_chood = box(1.68, 1.35, 0.10) | move(2.45, 7.15, 1.05)
+_cboot = box(1.68, 1.05, 0.10) | move(2.45, 10.1, 1.05)
+_arch = box(1.80, 0.86, 0.30) | move(2.45, 7.18, 0.55) | array(2, step=(0, 2.84, 0))
+car_body = _carb | add(_chood) | add(_cboot) | add(_arch)
+  | mat("carpaint", color=a_paint_c, roughness=1)
+
+_cabin = box(1.52, 2.35, 0.52) | move(2.45, 8.65, 1.28)
+car_glass = _cabin
+  | mat("carglass", color=a_glass, roughness=1)
+
+_roof = box(1.46, 2.25, 0.09) | move(2.45, 8.65, 1.57)
+_apil = box(0.10, 0.10, 0.54) | move(1.70, 7.52, 1.28) | array(2, step=(1.50, 0, 0))
+_bpil = box(0.10, 0.10, 0.54) | move(1.70, 8.65, 1.28) | array(2, step=(1.50, 0, 0))
+_hinge = box(0.10, 0.10, 0.54) | move(1.70, 9.8, 1.28) | array(2, step=(1.50, 0, 0))
+car_roof = _roof | add(_apil) | add(_bpil) | add(_hinge) | mat("carpaint", color=a_paint_c, roughness=1)
+
+_wheel = cyl(0.32, 0.20, segs=10, axis=x) | move(1.59, 7.18, 0.2994) | array(2, step=(0, 2.84, 0))
+_wheel2 = cyl(0.32, 0.20, segs=10, axis=x) | move(3.31, 7.18, 0.2994) | array(2, step=(0, 2.84, 0))
+car_tyres = _wheel | add(_wheel2)
+  | mat("tyre", color=a_tyre, roughness=1)
+
+_hub = cyl(0.135, 0.05, segs=8, axis=x) | move(1.48, 7.18, 0.2994) | array(2, step=(0, 2.84, 0))
+_hub2 = cyl(0.135, 0.05, segs=8, axis=x) | move(3.42, 7.18, 0.2994) | array(2, step=(0, 2.84, 0))
+car_hubs = _hub | add(_hub2)
+  | mat("hubcap", color=a_white, roughness=1)
+
+_fb = box(1.80, 0.16, 0.17) | move(2.45, 6.41, 0.50)
+_rb = box(1.80, 0.16, 0.17) | move(2.45, 10.79, 0.50)
+_pg = box(1.14, 0.06, 0.20) | move(2.45, 10.70, 0.80)
+_strip = box(1.78, 4.02, 0.07) | move(2.45, 8.6, 0.64)
+_plate = box(0.44, 0.04, 0.14) | move(2.45, 6.43, 0.44) | array(2, step=(0, 4.34, 0))
+car_trim = _fb | add(_rb) | add(_pg) | add(_strip) | add(_plate)
+  | mat("trim", color=a_metal, roughness=1)
+
+_hl = box(0.28, 0.07, 0.15) | move(1.99, 10.72, 0.86) | array(2, step=(0.92, 0, 0))
+car_lights = _hl | mat("hubcap", color=a_white, roughness=1)
+
+_tl = box(0.26, 0.07, 0.13) | move(2.02, 6.43, 0.88) | array(2, step=(0.86, 0, 0))
+car_taillights = _tl | mat("taillight", color=a_red, roughness=1)
+
+# 8 trash bin, left pavement
+_binb = cyl(0.26, 0.76, segs=8, z0=0) | move(-4.55, 3.5, 0.11)
+_binl = cyl(0.285, 0.06, segs=8, z0=0) | move(-4.55, 3.5, 0.87)
+trashbin = _binb | add(_binl)
+  | mat("binmetal", color=a_metal, roughness=1)
+
+# scrub in the dry verge
+_s0 = cone(0.42, 0.05, 0.66, segs=6, z0=0) | move(6.10, 3.0, 0.19)
+_s1 = cone(0.30, 0.04, 0.46, segs=5, z0=0) | move(6.05, 12.4, 0.19)
+_s2 = cone(0.34, 0.05, 0.52, segs=5, z0=0) | move(-6.10, 22.5, 0.19)
+_s3 = cone(0.26, 0.04, 0.40, segs=5, z0=0) | move(5.70, 13.2, 0.19)
+scrub = _s0 | add(_s1) | add(_s2) | add(_s3)
+  | mat("scrub", color=a_foliage, roughness=1)
+
+
