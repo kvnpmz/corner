@@ -1,0 +1,57 @@
+pilot_stand.glb: animations ['Idle', 'Walk', 'Run', 'Stand'] channels 78
+pilot_step.glb: animations ['Idle', 'Walk', 'Run', 'Stand', 'Step']
+driver.glb: animations ['Idle', 'Walk', 'Run', 'Drive']
+# char.md - character pose measurements (own LBS on the authored clip poses)
+
+# pilot bind: LeftArm at [0.21275, 1.3427225, 0.0], LeftHand at [0.6927456249999999, 1.3427225, 0.0] (arm along [0.4799956249999999, 0.0, 0.0] => T-pose if +-X)
+
+## pilot arms down 75 deg (t=0)
+- bounds: y -0.0000 .. 1.7257  height 1.7257 m  (headwear top 1.7257, anatomical top 1.6975)
+- left arm from vertical:  15.0 deg
+- right arm from vertical: 15.0 deg
+- head (chin..crown skin): 1.4516 .. 1.6975  head height 0.2459 m
+- head/height: 1/7.02 with headwear on; anatomical 1/6.90
+- right hand at [-0.33698200931588773, 0.8790823293067374, 0.0]
+
+## pilot arms down + head yaw 15 deg (t=3.4 s)
+- bounds: y -0.0000 .. 1.7257  height 1.7257 m  (headwear top 1.7257, anatomical top 1.6975)
+- left arm from vertical:  15.0 deg
+- right arm from vertical: 15.0 deg
+- head (chin..crown skin): 1.4516 .. 1.6975  head height 0.2459 m
+- head/height: 1/7.02 with headwear on; anatomical 1/6.90
+- right hand at [-0.33698200931588773, 0.8790823293067374, 0.0]
+
+# reach: swing -55 deg, elbow bend 35 deg -> hand model [-0.202, 1.08, 0.375]
+#        hand world [np.float64(-3.834), np.float64(1.305), np.float64(-77.502)]  (car near flank x -3.2, body y 0.36..1.43)
+## pilot reach pose (t=19.7 s)
+- bounds: y -0.0000 .. 1.7257  height 1.7257 m  (headwear top 1.7257, anatomical top 1.6975)
+- left arm from vertical:  15.0 deg
+- right arm from vertical: 55.0 deg
+- head (chin..crown skin): 1.4516 .. 1.6975  head height 0.2459 m
+- head/height: 1/7.02 with headwear on; anatomical 1/6.90
+- right hand at [-0.20179582059099466, 1.0801748757335203, 0.3749568662710505]
+
+## pilot step pose (t=14.7 s)
+- bounds: y -0.0196 .. 1.7257  height 1.7453 m  (headwear top 1.7257, anatomical top 1.6975)
+- left arm from vertical:  15.0 deg
+- right arm from vertical: 15.0 deg
+- head (chin..crown skin): 1.4516 .. 1.6975  head height 0.2459 m
+- head/height: 1/7.10 with headwear on; anatomical 1/6.98
+- right hand at [-0.33698200931588773, 0.8790823293067374, 0.0]
+
+## commuter arms forward 62 deg, hands to the wheel
+- bounds: y -0.0000 .. 1.8655  height 1.8655 m  (headwear top 1.8655, anatomical top 1.6975)
+- left arm from vertical:  100.6 deg
+- right arm from vertical: 100.6 deg
+- head (chin..crown skin): 1.4595 .. 1.6975  head height 0.2380 m
+- head/height: 1/7.84 with headwear on; anatomical 1/7.13
+- right hand at [-0.43809429619914037, 1.4308377577875093, 0.414549694891572]
+
+# face direction: max z at head height 0.151, min z -0.114  (faces +z if max > 0)
+
+media/pilot_stand.glb: 8 meshes, 3231 tris (unchanged), atlas 256x256 (3231 cells of 4px), media/atlas-pilot.png, 814588 bytes
+media/pilot_step.glb: 8 meshes, 3231 tris (unchanged), atlas 256x256 (3231 cells of 4px), media/atlas-pilot.png, 818172 bytes
+media/driver.glb: 6 meshes, 3375 tris (unchanged), atlas 256x256 (3375 cells of 4px), media/atlas-driver.png, 833988 bytes
+media/pilot_stand.glb: 8 meshes, 3231 tris (unchanged), atlas 256x256 (3231 cells of 4px), media/atlas-pilot.png, 814588 bytes
+media/pilot_step.glb: 8 meshes, 3231 tris (unchanged), atlas 256x256 (3231 cells of 4px), media/atlas-pilot.png, 818172 bytes
+media/driver.glb: 6 meshes, 3375 tris (unchanged), atlas 256x256 (3375 cells of 4px), media/atlas-driver.png, 833988 bytes

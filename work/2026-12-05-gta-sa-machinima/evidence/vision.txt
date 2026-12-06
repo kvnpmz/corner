@@ -1,0 +1,22 @@
+# evidence/vision.txt - independent vision judge (glance) answers, quoted verbatim
+# each block: the question asked, then the answer.  Renders are from the delivered master.
+
+## 1. arms down vs T-pose (stills/f0000.png, the waiting man in shot 1)
+Based on the image, the person's arms are hanging down at their sides.
+
+## 2. the hand on the door handle (frame 620, shot 2)
+Yes.
+
+## 3. er/compare: the film's frame beside the era anchor
+The image on the RIGHT reads strongly as **modern low-poly**, not as a 2004 PS2 render. 
+
+While both images share blocky geometry, the rendering techniques in the right image are distinctly modern. Here is why it breaks the 2004 illusion:
+
+*   **Lighting and Shadows**: The right image features sharp, dynamically cast directional shadows from the sun (notice the crisp shadow of the character and the palm tree). The lighting on the wall exhibits modern ambient occlusion and a subtle gradient (color bounce). PS2-era games relied on very flat ambient lighting, baked textures for shadows, or very basic stencil shadows.
+*   **Materials and Textures**: The right image uses clean, flat shading with solid colors. There are no visible pixelated bitmap textures (which are heavily present on the left image's road, buildings, and truck). Modern low-poly games often use vertex colors or clean, untextured materials with high-resolution output.
+*   **Geometry**: The palm tree on the right is actual 3D geometry with volumetric leaves. On the left, trees are typically flat "billboards" (crossed 2D planes) designed to always face the camera. 
+*   **Sky and Fog**: The left image has the classic PS2 "distance fog" to hide the low draw distance. The right image features a smooth, modern gradient skybox with a clean, infinite horizon.
+
+## 4. the palm fronds' colour (frame 164, shot 1)
+164, shot 1)
+Based on the image, the palm tree fronds are **green**. They appear to be a solid, dark green color, consistent with the low-poly, stylized art style of the scene. They are not yellow or near-white.

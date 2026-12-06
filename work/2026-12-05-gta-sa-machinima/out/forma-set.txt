@@ -1,0 +1,78 @@
+OK [28.22ms] parts=38
+- awning: V=32 F=56 WT=ok NM=0 B=0 g=0 vol=1.425 bbox=[-6.84,3.35,2.73]..[-5.15,75.20,3.43] size=[1.68,71.85,0.70]
+  tags: back(12) bottom(8) front(12) left(8) right(8) top(8)
+- b_l1: V=32 F=60 WT=ok NM=0 B=0 g=0 vol=381.403 bbox=[-11.60,0.00,-0.10]..[-6.60,14.00,5.40] size=[5.00,14.00,5.50]
+  tags: back(8) bottom(8) front(8) left(8) right(20) top(8)
+- b_l2: V=16 F=28 WT=ok NM=0 B=0 g=0 vol=244.711 bbox=[-11.60,14.50,-0.10]..[-6.60,26.00,4.20] size=[5.00,11.50,4.30]
+  tags: back(4) bottom(4) front(4) left(4) right(8) top(4)
+- b_l3: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=362.250 bbox=[-11.60,26.50,-0.10]..[-6.60,38.00,6.20] size=[5.00,11.50,6.30]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_l4: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=305.500 bbox=[-11.60,39.00,-0.10]..[-6.60,52.00,4.60] size=[5.00,13.00,4.70]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_l5: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=336.000 bbox=[-11.60,53.00,-0.10]..[-6.60,65.00,5.50] size=[5.00,12.00,5.60]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_l6: V=32 F=60 WT=ok NM=0 B=0 g=0 vol=308.246 bbox=[-11.60,66.00,-0.10]..[-6.60,78.00,5.10] size=[5.00,12.00,5.20]
+  tags: back(8) bottom(8) front(8) left(8) right(20) top(8)
+- b_l7: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=276.000 bbox=[-11.60,78.50,-0.10]..[-6.60,90.50,4.50] size=[5.00,12.00,4.60]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_l8: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=354.000 bbox=[-11.60,91.00,-0.10]..[-6.60,103.00,5.80] size=[5.00,12.00,5.90]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_l9: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=312.000 bbox=[-11.60,103.00,-0.10]..[-6.60,116.00,4.70] size=[5.00,13.00,4.80]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r0: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=294.000 bbox=[6.60,-9.00,-0.10]..[11.60,3.00,4.80] size=[5.00,12.00,4.90]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r1: V=32 F=60 WT=ok NM=0 B=0 g=0 vol=301.641 bbox=[6.60,4.00,-0.10]..[11.60,14.00,6.00] size=[5.00,10.00,6.10]
+  tags: back(8) bottom(8) front(8) left(20) right(8) top(8)
+- b_r2: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=202.500 bbox=[7.40,15.00,-0.10]..[12.40,24.00,4.40] size=[5.00,9.00,4.50]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r3: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=324.500 bbox=[6.60,25.00,-0.10]..[11.60,36.00,5.80] size=[5.00,11.00,5.90]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r4: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=264.000 bbox=[6.60,37.00,-0.10]..[11.60,49.00,4.30] size=[5.00,12.00,4.40]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r5: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=324.000 bbox=[6.60,51.00,-0.10]..[11.60,63.00,5.30] size=[5.00,12.00,5.40]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r6: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=258.500 bbox=[6.60,66.00,-0.10]..[11.60,77.00,4.60] size=[5.00,11.00,4.70]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r7: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=360.000 bbox=[6.60,77.00,-0.10]..[11.60,89.00,5.90] size=[5.00,12.00,6.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r8: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=270.000 bbox=[6.60,89.00,-0.10]..[11.60,101.00,4.40] size=[5.00,12.00,4.50]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- b_r9: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=330.000 bbox=[6.60,101.00,-0.10]..[11.60,113.00,5.40] size=[5.00,12.00,5.50]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- centreline: V=88 F=66 WT=ok NM=0 B=0 g=0 vol=0.056 bbox=[-0.07,-3.30,0.00]..[0.07,65.30,0.01] size=[0.14,68.60,0.01]
+  tags: back(11) bottom(11) front(11) left(11) right(11) top(11)
+- dirt: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.429 bbox=[5.50,1.50,0.16]..[6.60,14.50,0.19] size=[1.10,13.00,0.03]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- hydrant: V=24 F=44 WT=ok NM=0 B=0 g=0 vol=0.019 bbox=[-4.39,1.40,0.11]..[-4.17,1.60,0.76] size=[0.21,0.21,0.65]
+  tags: bottom(6) side(32) top(6)
+- kerbs: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=125.550 bbox=[-4.25,-160.00,-0.10]..[4.25,150.00,0.17] size=[8.50,310.00,0.27]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- lowwall: V=120 F=252 WT=ok NM=0 B=0 g=5 vol=0.990 bbox=[6.21,15.00,0.16]..[6.47,22.00,1.44] size=[0.26,7.00,1.28]
+  tags: back(30) bottom(18) front(30) left(54) right(54) top(66)
+- palm2_fronds: V=180 F=360 WT=ok NM=0 B=0 g=1 vol=0.412 bbox=[-6.38,44.97,3.21]..[-2.37,49.03,3.82] size=[4.00,4.07,0.61]
+  tags: back(45) bottom(36) front(45) left(72) right(18) top(144)
+- palm2_trunk: V=14 F=9 WT=ok NM=0 B=0 g=0 vol=0.537 bbox=[-4.93,46.73,0.09]..[-4.27,47.27,3.91] size=[0.66,0.55,3.82]
+  tags: bottom(1) side(7) top(1)
+- palm_fronds: V=180 F=360 WT=ok NM=0 B=0 g=1 vol=0.412 bbox=[-6.38,80.97,4.12]..[-2.37,85.03,4.73] size=[4.00,4.07,0.61]
+  tags: back(45) bottom(144) front(45) left(72) right(18) top(36)
+- palm_trunk: V=14 F=9 WT=ok NM=0 B=0 g=0 vol=0.579 bbox=[-4.80,82.73,0.09]..[-4.13,83.27,4.21] size=[0.67,0.55,4.12]
+  tags: bottom(1) side(7) top(1)
+- powerpole: V=76 F=128 WT=ok NM=0 B=0 g=0 vol=0.998 bbox=[-5.85,-4.11,0.11]..[-4.15,44.11,8.01] size=[1.70,48.22,7.90]
+  tags: back(8) bottom(21) front(8) left(4) right(4) side(62) top(21)
+- road: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=967.200 bbox=[-3.90,-160.00,-0.40]..[3.90,150.00,0.00] size=[7.80,310.00,0.40]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- scrub: V=42 F=68 WT=ok NM=0 B=0 g=0 vol=0.233 bbox=[-6.38,2.64,0.19]..[6.52,22.82,0.85] size=[12.90,20.19,0.66]
+  tags: bottom(13) side(42) top(13)
+- shopglass: V=80 F=120 WT=ok NM=0 B=0 g=0 vol=3.521 bbox=[-6.83,2.27,0.16]..[6.83,76.04,5.11] size=[13.65,73.77,4.95]
+  tags: back(20) bottom(20) front(20) left(20) right(20) top(20)
+- sidewalks: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=558.000 bbox=[-6.60,-160.00,-0.20]..[6.60,150.00,0.16] size=[13.20,310.00,0.36]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- signbands: V=32 F=24 WT=ok NM=0 B=0 g=0 vol=1.565 bbox=[-6.58,3.30,2.55]..[6.58,75.30,3.42] size=[13.17,72.00,0.87]
+  tags: back(4) bottom(4) front(4) left(4) right(4) top(4)
+- streetlamp: V=36 F=68 WT=ok NM=0 B=0 g=0 vol=0.069 bbox=[3.25,8.39,0.11]..[4.62,8.61,4.62] size=[1.37,0.22,4.51]
+  tags: back(8) bottom(9) front(8) left(4) right(8) side(16) top(15)
+- trashbin: V=32 F=60 WT=ok NM=0 B=0 g=0 vol=0.159 bbox=[-4.83,3.21,0.11]..[-4.26,3.79,0.93] size=[0.57,0.57,0.82]
+  tags: bottom(22) side(32) top(6)
+- wires: V=216 F=196 WT=ok NM=0 B=0 g=0 vol=0.353 bbox=[-6.32,-4.00,6.88]..[-5.68,44.00,7.54] size=[0.63,48.00,0.65]
+  tags: cap_end(2) cap_start(2) tube(192)
+diff: +awning (vol=1.425); +b_l1 (vol=381.403); +b_l2 (vol=244.711); +b_l3 (vol=362.250); +b_l4 (vol=305.500); +b_l5 (vol=336.000); +b_l6 (vol=308.246); +b_l7 (vol=276.000); +b_l8 (vol=354.000); +b_l9 (vol=312.000); +b_r0 (vol=294.000); +b_r1 (vol=301.641); +b_r2 (vol=202.500); +b_r3 (vol=324.500); +b_r4 (vol=264.000); +b_r5 (vol=324.000); +b_r6 (vol=258.500); +b_r7 (vol=360.000); +b_r8 (vol=270.000); +b_r9 (vol=330.000); +centreline (vol=0.056); +dirt (vol=0.429); +hydrant (vol=0.019); +kerbs (vol=125.550); +lowwall (vol=0.990); +palm2_fronds (vol=0.412); +palm2_trunk (vol=0.537); +palm_fronds (vol=0.412); +palm_trunk (vol=0.579); +powerpole (vol=0.998); +road (vol=967.200); +scrub (vol=0.233); +shopglass (vol=3.521); +sidewalks (vol=558.000); +signbands (vol=1.565); +streetlamp (vol=0.069); +trashbin (vol=0.159); +wires (vol=0.353)

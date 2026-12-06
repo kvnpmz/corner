@@ -1,0 +1,52 @@
+# evidence/FACT1.txt - the entity-frame bisect, measured
+
+## The probe
+
+`bisect.tsx` renders shot 1's camera with ONE 1 m unlit magenta cube at the shot-1 look-at
+target `[-2.6, 1.30, -88.0]`, beside `set.glb` and `pilot_stand.glb`. Frame 0, 540x960.
+
+    PROBE bbox x 241..297 (w=57 px) y 452..508 (h=57 px)
+    PROBE centre (269.0, 480.0) ; frame centre (270.0, 480.0)
+
+## What that means
+
+A 1 m object 17.4 m from a 24 mm lens on a 960 px frame projects to
+
+    fl   = (960/2) / tan(atan(12/24)) = 960 px
+    size = fl * 1.0 / 17.4            = 55.2 px
+
+Measured **57 px**, centred to **1 px** of the frame centre. So the entity frame and
+`set.glb` share one world: no scale error, no offset, no fov error. The ~9x reading came from
+the figure being clipped by the frame edge, not from a transform.
+
+## The actual fault: the man is off the left edge
+
+`edit.tsx` frame 164 against `edit_nocast.tsx` frame 164 (the same film with the man and the
+car deleted), differenced per pixel at a threshold of 6/255 - every differing pixel belongs to
+the cast, so the bounding box is exact:
+
+    frame 164 (shot 1, t=5.47s): 540x960
+      cast bbox x 0..338   y 413..652 (h 240 px = 25.0% of frame height)
+      column runs: [(0, 31), (284, 312), (324, 338)]
+        run 0: x 0..31   (w 32)  y 413..652 (h 240 px)   <- the man, clipped by the edge
+        run 1: x 284..312(w 29)  y 463..486 (h  24 px)   <- the car, 20 m away
+        run 2: x 324..338(w 15)  y 463..483 (h  21 px)   <- the car
+
+Analytic projection of the same man (camera `[-2.0,1.6,-70.6]`, look-at `[-2.6,1.30,-88.0]`,
+man `[-4.38,0.16,-78.0]`, 1.80 m tall, 7.50 m deep):
+
+    base y 647.8 px, head y 417.2 px  ->  230.4 px tall = 24.0% of frame
+    screen x  -1.8 px at the base, -2.9 px at the head   <- OFF THE LEFT EDGE
+
+So the height is right (240 measured vs 230 analytic) and the **lateral placement is wrong**:
+the camera stood at x -2.0 while the man stood at x -4.38, 2.38 m to its left, which at 7.5 m
+through a 960 px focal length is 304 px left of centre - past the frame edge at 270 px.
+
+Fix (in the shot table, not a compensating fudge): the camera moves to the left lane at
+x -3.25, 0.65 m inside the road edge, keeping the brief's numbers - 1.60 m high, 7.4 m back,
+in the road, looking down the street - and the man's 1.13 m lateral offset then projects to
+-145 px, i.e. x 125 px = 23 % of frame width, the lower-left third the brief asks for.
+
+## Corrected, measured on the re-render
+
+See evidence/FACT1-after.txt (same differencing method, camera at x -3.25).

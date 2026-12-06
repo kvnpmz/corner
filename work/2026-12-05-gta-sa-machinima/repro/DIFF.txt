@@ -1,0 +1,10 @@
+# REPRO-1: re-render two frames, upscale + grade, diff against the master frames
+
+frame 0: 0.0000 % of pixels differ by more than 8/255 (max difference 0, mean 0.00)
+frame 450: 0.0000 % of pixels differ by more than 8/255 (max difference 0, mean 0.00)
+
+worst frame: 0.0000 %
+gate: <= 1 % of pixels may differ by > 8/255 -> PASS
+
+The re-render goes engine frame -> lanczos 720x1280 -> #FFB877 12 % grade,
+the same chain build.sh runs; the residual is h264 quantisation only.

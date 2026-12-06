@@ -1,0 +1,122 @@
+{
+ "pilot_down": {
+  "label": "pilot arms down 75 deg (t=0)",
+  "miny": -3.576278662098531e-09,
+  "maxy": 1.7257056427001953,
+  "height": 1.725705646276474,
+  "left_arm_deg_from_vertical": 14.99999999999999,
+  "right_arm_deg_from_vertical": 14.99999999999999,
+  "right_hand_pos": [
+   -0.33698200931588773,
+   0.8790823293067374,
+   0.0
+  ],
+  "head_pos": [
+   0.0,
+   1.52,
+   0.0
+  ],
+  "head_top": 1.6975399446487427,
+  "head_bottom": 1.4516136503623647,
+  "hat_top": 1.7257056427001953,
+  "head_height": 0.24592629428637802,
+  "anatomical_height": 1.6975399482250213
+ },
+ "pilot_turn": {
+  "label": "pilot arms down + head yaw 15 deg (t=3.4 s)",
+  "miny": -3.576278662098531e-09,
+  "maxy": 1.7257056427001953,
+  "height": 1.725705646276474,
+  "left_arm_deg_from_vertical": 14.99999999999999,
+  "right_arm_deg_from_vertical": 14.99999999999999,
+  "right_hand_pos": [
+   -0.33698200931588773,
+   0.8790823293067374,
+   0.0
+  ],
+  "head_pos": [
+   0.0,
+   1.52,
+   0.0
+  ],
+  "head_top": 1.6975399446487427,
+  "head_bottom": 1.4516136503623647,
+  "hat_top": 1.7257056427001953,
+  "head_height": 0.24592629428637802,
+  "anatomical_height": 1.6975399482250213
+ },
+ "pilot_reach": {
+  "label": "pilot reach pose (t=19.7 s)",
+  "miny": -3.576278662098531e-09,
+  "maxy": 1.7257056427001953,
+  "height": 1.725705646276474,
+  "left_arm_deg_from_vertical": 14.99999999999999,
+  "right_arm_deg_from_vertical": 55.0114822917348,
+  "right_hand_pos": [
+   -0.20179582059099466,
+   1.0801748757335203,
+   0.3749568662710505
+  ],
+  "head_pos": [
+   0.0,
+   1.52,
+   0.0
+  ],
+  "head_top": 1.6975399446487427,
+  "head_bottom": 1.4516136503623647,
+  "hat_top": 1.7257056427001953,
+  "head_height": 0.24592629428637802,
+  "anatomical_height": 1.6975399482250213
+ },
+ "pilot_reach_hand": [
+  -0.20179582059099466,
+  1.0801748757335203,
+  0.3749568662710505
+ ],
+ "pilot_step": {
+  "label": "pilot step pose (t=14.7 s)",
+  "miny": -0.019622698400052586,
+  "maxy": 1.7257056427001953,
+  "height": 1.7453283411002478,
+  "left_arm_deg_from_vertical": 14.99999999999999,
+  "right_arm_deg_from_vertical": 14.99999999999999,
+  "right_hand_pos": [
+   -0.33698200931588773,
+   0.8790823293067374,
+   0.0
+  ],
+  "head_pos": [
+   0.0,
+   1.52,
+   0.0
+  ],
+  "head_top": 1.6975399446487427,
+  "head_bottom": 1.4516136503623647,
+  "hat_top": 1.7257056427001953,
+  "head_height": 0.24592629428637802,
+  "anatomical_height": 1.7171626430487952
+ },
+ "driver_fwd": {
+  "label": "commuter arms forward 62 deg, hands to the wheel",
+  "miny": -3.576278662098531e-09,
+  "maxy": 1.8655172777175903,
+  "height": 1.865517281293869,
+  "left_arm_deg_from_vertical": 100.57807052369935,
+  "right_arm_deg_from_vertical": 100.57807052369935,
+  "right_hand_pos": [
+   -0.43809429619914037,
+   1.4308377577875093,
+   0.414549694891572
+  ],
+  "head_pos": [
+   0.0,
+   1.52,
+   0.0
+  ],
+  "head_top": 1.6975399446487427,
+  "head_bottom": 1.4594999409125966,
+  "hat_top": 1.8655172777175903,
+  "head_height": 0.2380400037361461,
+  "anatomical_height": 1.6975399482250213
+ }
+}
