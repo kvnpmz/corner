@@ -1,0 +1,298 @@
+"""blocking.py - the film's blocking, solved once, and written as per-frame data.
+
+One source for the render (edit.tsx) and the measurement (kit/gate.py): `blocking.json` holds,
+for every one of the 900 frames, the active shot, the camera position and target, and the world
+position of the hero, the car, the driver and every background pedestrian.
+
+The plan is work/ref/top-downview.png: the camera sits in the cross street at the SW of the
+crossing, looking north-east at the chamfered corner.  The car arrives southbound down the main
+street and parks at the west kerb just north of the crossing; the man leaves the corner shop
+and walks to the car's road-side door.
+
+Coordinates are raea's: x right, y up, +z toward the audience.  The street is modelled in
+forma (x lateral, y north, z up), and forma (x, y, z) -> raea (x, z, -y).  So north is -z.
+
+usage: python3 kit/blocking.py [--json PATH]
+"""
+import json
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+
+FPS = 30
+FRAMES = 900
+SHOT_DEF = [("arrival", 0, 330, 22.0), ("walk", 330, 330, 30.0), ("departure", 660, 240, 24.0)]
+
+# ---- from kit/street.py (forma coords)
+START = (-7.05, 69.02, 0.16)        # on the corner pavement, in front of the shop door
+CAR_PARK = (-3.30, 72.00)           # car centre, west lane, facing south
+CAR_L, CAR_W, CAR_H = 4.54, 1.80, 1.61
+
+PATH = [
+    (-7.05, 69.02, 0.16),
+    (-6.20, 69.55, 0.16),
+    (-5.10, 70.05, 0.16),
+    (-4.92, 70.30, 0.00),           # off the kerb at the car's near side
+    (-4.58, 70.80, 0.00),
+    (-4.52, 71.40, 0.00),           # at the car's pavement-side door
+]
+SEAT = (-2.95, 71.80, 0.30)         # in the driver's seat (raea y = 0.30)
+
+
+def smooth(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
+
+
+def path_point(path, p):
+    segs, total = [], 0.0
+    for a, b in zip(path, path[1:]):
+        d = math.hypot(b[0] - a[0], b[1] - a[1])
+        segs.append((a, b, d))
+        total += d
+    s = max(0.0, min(1.0, p)) * total
+    for a, b, d in segs:
+        if s <= d or (a, b, d) == segs[-1]:
+            k = 0.0 if d == 0 else s / d
+            return (lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k))
+        s -= d
+    return path[-1]
+
+
+def car_progress(t):
+    """shot 1: 56.40 m from the north to the bay; starts at t 2.0 s, stops at 8.0 s."""
+    t0, T, vmax, acc, dec = 2.0, 6.0, 12.0, 1.0, 1.6
+    if t <= t0:
+        return 0.0
+    if t >= t0 + T:
+        return 56.40
+    x = t - t0
+    if x < acc:
+        return 0.5 * (vmax / acc) * x * x
+    d = 0.5 * vmax * acc
+    cruise = T - acc - dec
+    if x < acc + cruise:
+        return d + vmax * (x - acc)
+    d += vmax * cruise
+    y = x - acc - cruise
+    return d + vmax * y - 0.5 * (vmax / dec) * y * y
+
+
+def depart_state(t):
+    """shot 3: straight south from the bay and away down the street.
+    Returns (forma y, heading yaw in raea).  south is yaw PI."""
+    t0 = 0.7
+    if t <= t0:
+        return CAR_PARK[1], math.pi
+    x = t - t0
+    a, vmax = 2.2, 7.2
+    if x < a:
+        d = 0.5 * (vmax / a) * x * x
+    else:
+        d = 0.5 * vmax * a + vmax * (x - a)
+    return CAR_PARK[1] - d, math.pi
+
+
+def raea(x, y, zup):
+    return (x, zup, -y)
+
+
+# camera keys, raea coords
+SHOT1 = (raea(-10.6, 49.0, 1.80), raea(-1.0, 80.0, 2.30))
+SHOT2_KEYS = [
+    (0.0, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
+    (11.0, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
+]
+SHOT3_CAM = raea(-11.2, 55.0, 1.72)
+
+CROWD = [
+    # name, glb, forma x, y, z, yaw(rad), clip, walk m over the film
+    ("rosa",  "rosa",  -8.90, 57.0, 0.16, 0.0, "Idle", None),
+    ("lenny", "lenny", -5.45, 76.0, 0.16, 0.0, "Idle", None),
+    ("carl",  "carl",   5.35, 64.0, 0.16, math.pi, "Walk", -7.0),
+    ("wes",   "wes",    5.40, 82.0, 0.16, math.pi, "Idle", None),
+    ("rosa2", "rosa",  -5.40, 92.0, 0.16, 0.0, "Walk", 5.0),
+    ("carl2", "carl",   5.30, 122.0, 0.16, math.pi, "Idle", None),
+]
+
+
+def keyed(keys, t):
+    if t <= keys[0][0]:
+        return keys[0][1], keys[0][2]
+    for (ta, ca, tb_), (tb, cb, tb2) in zip(keys, keys[1:]):
+        if t <= tb:
+            k = smooth((t - ta) / max(1e-6, tb - ta))
+            return (tuple(lerp(ca[i], cb[i], k) for i in range(3)),
+                    tuple(lerp(tb_[i], tb2[i], k) for i in range(3)))
+    return keys[-1][1], keys[-1][2]
+
+
+def build():
+    shots = [{"name": n, "from": f, "dur": d, "lens": lens} for (n, f, d, lens) in SHOT_DEF]
+    cam, car, man, driver = [], [], [], []
+    crowd = {c[0]: [] for c in CROWD}
+
+    for f in range(FRAMES):
+        man_visible = True
+        car_visible = True
+        if f < 330:
+            si = 0
+            t = f / FPS
+            c, tg = SHOT1
+            y = CAR_PARK[1] + (56.40 - car_progress(t))
+            carpos = raea(CAR_PARK[0], y, 0.0)
+            caryaw = math.pi
+            manpos = raea(*START)
+            manyaw = math.pi / 2
+            clip = "Stand"
+            drv = False
+            man_visible = False
+            car_visible = f >= 66
+        elif f < 660:
+            si = 1
+            t = (f - 330) / FPS
+            c, tg = keyed(SHOT2_KEYS, t)
+            carpos = raea(CAR_PARK[0], CAR_PARK[1], 0.0)
+            caryaw = math.pi
+            if t < 0.7:
+                p, clip = 0.0, "Stand"
+                pos = PATH[0]
+            elif t < 5.0:
+                p = (t - 0.7) / 4.3
+                pos = path_point(PATH, p)
+                clip = "Walk"
+            elif t < 6.0:
+                pos = PATH[-1]
+                clip = "Reach"
+            elif t < 9.5:
+                pos = PATH[-1]
+                clip = "Reach"
+            else:
+                k = ((t - 9.5) / 1.2) ** 1.6
+                pos = PATH[-1]
+                m = (lerp(raea(*pos)[0], SEAT[0], k), 0.0,
+                     lerp(raea(*pos)[2], -SEAT[1], k))
+                m = (m[0], lerp(0.0, SEAT[2], k), m[2])
+                clip = "Drive"
+            if t < 9.5:
+                m = raea(pos[0], pos[1], pos[2])
+            manpos = m
+            manyaw = math.pi / 2
+            drv = t >= 10.2
+        else:
+            si = 2
+            t = (f - 660) / FPS
+            y, caryaw = depart_state(t)
+            carpos = raea(CAR_PARK[0], y, 0.0)
+            c = raea(-2.40, y + 9.0, 1.78)
+            tg = raea(-3.30, y - 0.5, 1.00)
+            manpos = (SEAT[0], SEAT[2], -y)
+            manyaw = math.pi / 2
+            clip = "Drive"
+            drv = True
+            man_visible = False
+        cam.append({"cam": c, "target": tg, "shot": si,
+                    "man_visible": man_visible, "car_visible": car_visible})
+        car.append([carpos[0], carpos[1], carpos[2], caryaw])
+        def pose_of(clipname, phase):
+            if clipname == "Walk":
+                return "Walk%d" % (int(phase / 0.3) % 4)
+            return "%s0" % clipname
+        man_pose = pose_of(clip, max(0.0, (f - 330) / FPS - 0.7)) if si == 1 else pose_of(clip, 0)
+        man.append({"pos": list(manpos), "yaw": manyaw, "clip": clip, "pose": man_pose})
+        driver.append(drv)
+        for (nm, glb, cx, cy, cz, yaw, clip2, travel) in CROWD:
+            walk = 0.0 if travel is None else travel * (f / FPS) / 30.0
+            cpose = ("Walk%d" % (int((f / FPS) / 0.3 + (len(nm) * 0.37)) % 4)
+                     if clip2 == "Walk" else "%s0" % clip2)
+            crowd[nm].append({"pos": list(raea(cx, cy + walk, cz)), "yaw": yaw,
+                              "clip": clip2, "pose": cpose})
+    return {"fps": FPS, "frames": FRAMES, "shots": shots, "cam": cam, "car": car,
+            "man": man, "driver": driver, "crowd": crowd,
+            "cast": {c[0]: {"glb": c[1], "clip": c[6]} for c in CROWD},
+            "car_box": {"half_len": CAR_L / 2, "half_w": CAR_W / 2, "height": CAR_H}}
+
+
+# ------------------------------------------------------------------ projection check
+def vfov(lens):
+    return 2 * math.atan(12.0 / lens)
+
+
+def project(p, cam, target, lens, w=720.0, h=1280.0):
+    fx, fy, fz = target[0] - cam[0], target[1] - cam[1], target[2] - cam[2]
+    n = math.sqrt(fx * fx + fy * fy + fz * fz)
+    f = (fx / n, fy / n, fz / n)
+    r = (f[1] * 0 - f[2] * 1, f[2] * 0 - f[0] * 0, f[0] * 1 - f[1] * 0)
+    rn = math.hypot(*r)
+    r = (r[0] / rn, r[1] / rn, r[2] / rn)
+    u = (r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0])
+    d = (p[0] - cam[0], p[1] - cam[1], p[2] - cam[2])
+    z = d[0] * f[0] + d[1] * f[1] + d[2] * f[2]
+    if z <= 0.05:
+        return None
+    t = math.tan(vfov(lens) / 2)
+    x = (d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) / (z * t * (h / w))
+    y = -(d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) / (z * t)
+    return ((x * 0.5 + 0.5) * w, (y * 0.5 + 0.5) * h, z)
+
+
+def box_on_screen(data, f, centre, half_w, height, half_l=None, yaw=0.0,
+                  w=720.0, h=1280.0):
+    c = data["cam"][f]
+    shot = data["shots"][c["shot"]]
+    hl = half_w if half_l is None else half_l
+    ca, sa = math.cos(yaw), math.sin(yaw)
+    pts = []
+    for dx in (-half_w, half_w):
+        for dy in (0.0, height):
+            for dz in (-hl, hl):
+                rr = (dx * ca + dz * sa, dy, -dx * sa + dz * ca)
+                q = project((centre[0] + rr[0], centre[1] + rr[1], centre[2] + rr[2]),
+                            c["cam"], c["target"], shot["lens"], w, h)
+                if q:
+                    pts.append(q)
+    if not pts:
+        return None
+    return (min(p[0] for p in pts), min(p[1] for p in pts),
+            max(p[0] for p in pts), max(p[1] for p in pts))
+
+
+def report(data):
+    print("frame shot       subject bbox / height fraction          car bbox / area")
+    for f in (0, 60, 120, 180, 240, 300, 329, 340, 420, 500, 560, 659,
+              660, 700, 760, 820, 899):
+        c = data["cam"][f]
+        sh = data["shots"][c["shot"]]
+        m = data["man"][f]["pos"]
+        bm = box_on_screen(data, f, (m[0], m[1], m[2]), 0.30, 1.82)
+        cp = data["car"][f]
+        bc = box_on_screen(data, f, (cp[0], cp[1], cp[2]), CAR_W / 2, CAR_H,
+                           CAR_L / 2, cp[3])
+        sm = ("  -  " if not bm else "%4.0f %4.0f %4.0f %4.0f h %.2f" %
+              (bm[0], bm[1], bm[2], bm[3], (bm[3] - bm[1]) / 1280))
+        sc = ("  -  " if not bc else "%4.0f %4.0f %4.0f %4.0f a %6.0f" %
+              (bc[0], bc[1], bc[2], bc[3], max(0, bc[2] - bc[0]) * max(0, bc[3] - bc[1])))
+        print("%4d %-11s %s  %s" % (f, sh["name"], sm, sc))
+
+
+def main():
+    data = build()
+    out = os.path.join(ROOT, "blocking.json")
+    if "--json" in sys.argv:
+        out = sys.argv[sys.argv.index("--json") + 1]
+    with open(out, "w") as f:
+        json.dump(data, f)
+    print("blocking.json: %d frames, %.0f KB" % (len(data["cam"]), os.path.getsize(out) / 1024))
+    report(data)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

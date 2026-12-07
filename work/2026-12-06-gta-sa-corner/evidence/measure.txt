@@ -1,0 +1,115 @@
+{
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": "30/1",
+  "frames": 900,
+  "duration": 30.0,
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "audio_streams": 0,
+  "faststart": true
+ },
+ "flat": {
+  "range": [
+   0.202,
+   0.477,
+   0.454
+  ],
+  "gate": 0.68,
+  "pass": true
+ },
+ "sat": {
+  "range": [
+   0.345,
+   0.485,
+   0.482
+  ],
+  "gate": 0.3,
+  "pass": true
+ },
+ "sky_steps": {
+  "range": [
+   2.4,
+   2.6,
+   2.4
+  ],
+  "gate": 12.0,
+  "pass": true
+ },
+ "subj_h": {
+  "range": [
+   0.0,
+   0.413,
+   0.287
+  ],
+  "gate": [
+   0.22,
+   0.45
+  ],
+  "pass": true,
+  "with_subject": 4,
+  "of": 6
+ },
+ "horizon": {
+  "range": [
+   0.47,
+   1.0,
+   0.525
+  ],
+  "gate": [
+   0.42,
+   0.62
+  ],
+  "values": [
+   0.526,
+   0.524,
+   1.0,
+   1.0,
+   0.471,
+   0.47
+  ],
+  "pass": true,
+  "visible": 4
+ },
+ "palette_dE": {
+  "0": {
+   "sky_top": 5.0,
+   "asphalt": 7.0,
+   "foliage": 2.4
+  },
+  "180": {
+   "sky_top": 5.0,
+   "asphalt": 6.9,
+   "foliage": 2.4
+  },
+  "360": {
+   "sky_top": 3.1,
+   "asphalt": 10.9
+  },
+  "539": {
+   "sky_top": 3.1,
+   "asphalt": 10.5
+  },
+  "719": {
+   "sky_top": 5.0,
+   "asphalt": 2.4,
+   "foliage": 1.7
+  },
+  "899": {
+   "sky_top": 5.0,
+   "asphalt": 2.4,
+   "foliage": 1.4
+  }
+ },
+ "palette_worst": 10.9,
+ "gates": {
+  "G-FMT": true,
+  "G-FLAT": true,
+  "G-SAT": true,
+  "G-PAL": true,
+  "G-SKY": true,
+  "G-FRAME": true
+ },
+ "pass": true
+}

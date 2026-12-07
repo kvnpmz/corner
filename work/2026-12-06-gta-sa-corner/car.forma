@@ -1,0 +1,60 @@
+# car.forma - the hero car.  Forma-Pipe, Z up, metres.
+# Origin at the centre of the car on the ground plane; +y is the front, +x the car's right
+# (east when facing north).  Length 4.54 m, width 1.80 m, height 1.61 m.  Wheels touch z = 0.
+# Placed per shot as an Entity in edit.tsx so it can move.  Right-hand traffic: the driver
+# sits on the car's left (-x), which is the road side when it is parked facing south.
+
+a_glass   = (0.006, 0.006, 0.005)
+a_metal   = (0.196, 0.193, 0.186)
+a_paint_c = (0.150, 0.190, 0.220)
+a_tyre    = (0.045, 0.045, 0.045)
+a_white   = (0.612, 0.607, 0.585)
+a_red     = (0.230, 0.055, 0.045)
+
+_carb = box(1.72, 4.30, 0.66) | move(0, 0, 0.69)
+_chood = box(1.68, 1.35, 0.10) | move(0, -1.45, 1.05)
+_cboot = box(1.68, 1.05, 0.10) | move(0, 1.50, 1.05)
+_arch = box(1.80, 0.86, 0.30) | move(0, -1.42, 0.55) | array(2, step=(0, 2.84, 0))
+car_body = _carb | add(_chood) | add(_cboot) | add(_arch)
+  | mat("car_paint", color=a_paint_c, roughness=1)
+
+# tinted glass (alpha 0.62): the driver reads as a dark silhouette behind it, nothing more
+# glazing is a shell of four thin panes, not a solid block: a solid block hides the driver
+# behind 40 cm of tinted volume and the car reads as a van with a black cabin.
+_sl = box(0.02, 2.08, 0.40) | move(-0.745, 0.06, 1.25)
+_sr = box(0.02, 2.08, 0.40) | move(0.745, 0.06, 1.25)
+_sf = box(1.44, 0.02, 0.38) | move(0, -1.02, 1.24)
+_sb = box(1.44, 0.02, 0.36) | move(0, 1.16, 1.24)
+car_glass = _sl | add(_sr) | add(_sf)
+  | mat("carglass", color=(0.52, 0.60, 0.68), alpha=0.45, roughness=1)
+
+_roof = box(1.46, 2.20, 0.09) | move(0, 0.05, 1.51)
+_apil = box(0.10, 0.10, 0.46) | move(-0.75, -1.08, 1.25) | array(2, step=(1.50, 0, 0))
+_bpil = box(0.10, 0.10, 0.46) | move(-0.75, 0.05, 1.25) | array(2, step=(1.50, 0, 0))
+_hinge = box(0.10, 0.10, 0.46) | move(-0.75, 1.20, 1.25) | array(2, step=(1.50, 0, 0))
+car_roof = _roof | add(_apil) | add(_bpil) | add(_hinge) | mat("car_paint", color=a_paint_c, roughness=1)
+
+_wheel = cyl(0.32, 0.20, segs=10, axis=x) | move(-0.86, -1.42, 0.2994) | array(2, step=(0, 2.84, 0))
+_wheel2 = cyl(0.32, 0.20, segs=10, axis=x) | move(0.86, -1.42, 0.2994) | array(2, step=(0, 2.84, 0))
+car_tyres = _wheel | add(_wheel2)
+  | mat("metal_tyre", color=a_tyre, roughness=1)
+
+_hub = cyl(0.135, 0.05, segs=8, axis=x) | move(-0.97, -1.42, 0.2994) | array(2, step=(0, 2.84, 0))
+_hub2 = cyl(0.135, 0.05, segs=8, axis=x) | move(0.97, -1.42, 0.2994) | array(2, step=(0, 2.84, 0))
+car_hubs = _hub | add(_hub2)
+  | mat("metal_hubcap", color=a_white, roughness=1)
+
+_fb = box(1.80, 0.16, 0.17) | move(0, -2.19, 0.50)
+_rb = box(1.80, 0.16, 0.17) | move(0, 2.19, 0.50)
+_pg = box(1.14, 0.06, 0.20) | move(0, 2.10, 0.80)
+_strip = box(1.78, 4.02, 0.07) | move(0, 0, 0.64)
+_plate = box(0.44, 0.04, 0.14) | move(0, -2.17, 0.44) | array(2, step=(0, 4.34, 0))
+car_trim = _fb | add(_rb) | add(_pg) | add(_strip) | add(_plate)
+  | mat("metal_trim", color=a_metal, roughness=1)
+
+_hl = box(0.28, 0.07, 0.15) | move(-0.46, 2.12, 0.86) | array(2, step=(0.92, 0, 0))
+car_lights = _hl | mat("metal_hubcap", color=a_white, roughness=1)
+
+# tail lights: dark red, unlit; an overcast day does not run its lights
+_tl = box(0.26, 0.07, 0.13) | move(-0.43, -2.17, 0.88) | array(2, step=(0.86, 0, 0))
+car_taillights = _tl | mat("taillight", color=a_red, roughness=1)

@@ -1,0 +1,888 @@
+{
+ "street": {
+  "road_half_width": 4.2,
+  "y": [
+   -46.0,
+   186.0
+  ],
+  "facade_x": [
+   -7.0,
+   7.0
+  ]
+ },
+ "cross": {
+  "y0": 54.0,
+  "y1": 65.25,
+  "north_face": 68.0,
+  "south_face": 55.5
+ },
+ "hero": {
+  "door": [
+   -7.35,
+   69.4
+  ],
+  "park": [
+   -3.3,
+   72.0
+  ]
+ },
+ "chamfers": [
+  {
+   "name": "NW_ch",
+   "a": [
+    -7.0,
+    70.0
+   ],
+   "b": [
+    -9.0,
+    68.0
+   ],
+   "width": 2.828,
+   "normal": [
+    0.707,
+    -0.707
+   ],
+   "angle_to_street_deg": 45.0
+  },
+  {
+   "name": "NE_ch",
+   "a": [
+    9.0,
+    68.0
+   ],
+   "b": [
+    7.0,
+    70.0
+   ],
+   "width": 2.828,
+   "normal": [
+    -0.707,
+    -0.707
+   ],
+   "angle_to_street_deg": 45.0
+  }
+ ],
+ "vehicles": [
+  {
+   "name": "set_car_east",
+   "x": 3.34,
+   "y": 58.0,
+   "sx": 1.72,
+   "sy": 4.3,
+   "lane": false,
+   "parked": true
+  },
+  {
+   "name": "set_car_east2",
+   "x": 3.34,
+   "y": 128.0,
+   "sx": 1.72,
+   "sy": 4.3,
+   "lane": false,
+   "parked": true
+  },
+  {
+   "name": "hero_parked",
+   "x": -3.3,
+   "y": 72.0,
+   "sx": 1.72,
+   "sy": 4.54,
+   "lane": false,
+   "parked": true,
+   "door": [
+    -7.35,
+    69.4
+   ]
+  }
+ ],
+ "placed": [
+  {
+   "kind": "prop",
+   "name": "drain",
+   "x": -5.05,
+   "y": 80.0,
+   "z": 0.185,
+   "sx": 0.44,
+   "sy": 0.62,
+   "sz": 0.03,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "drain",
+   "x": 5.05,
+   "y": 86.0,
+   "z": 0.185,
+   "sx": 0.44,
+   "sy": 0.62,
+   "sz": 0.03,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "drain",
+   "x": -5.05,
+   "y": 70.0,
+   "z": 0.185,
+   "sx": 0.44,
+   "sy": 0.62,
+   "sz": 0.03,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "drain",
+   "x": 5.05,
+   "y": 120.0,
+   "z": 0.185,
+   "sx": 0.44,
+   "sy": 0.62,
+   "sz": 0.03,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "block",
+   "name": "SW_main",
+   "x": -9.5,
+   "y": -7.0,
+   "z": 7.025,
+   "sx": 5.0,
+   "sy": 74.0,
+   "sz": 14.05,
+   "mat": "stucco_green",
+   "prop": false,
+   "storeys": 4,
+   "face": [
+    -7.0,
+    -44.0
+   ],
+   "angle": 90.0
+  },
+  {
+   "kind": "block",
+   "name": "SW_north",
+   "x": -25.0,
+   "y": 27.5,
+   "z": 8.625,
+   "sx": 5.0,
+   "sy": 32.0,
+   "sz": 17.25,
+   "mat": "stucco_warm",
+   "prop": false,
+   "storeys": 5,
+   "face": [
+    -41.0,
+    30.0
+   ],
+   "angle": 0.0
+  },
+  {
+   "kind": "block",
+   "name": "SE_main",
+   "x": 9.5,
+   "y": -7.0,
+   "z": 7.025,
+   "sx": 5.0,
+   "sy": 74.0,
+   "sz": 14.05,
+   "mat": "stucco_warm",
+   "prop": false,
+   "storeys": 4,
+   "face": [
+    7.0,
+    -44.0
+   ],
+   "angle": 90.0
+  },
+  {
+   "kind": "block",
+   "name": "SE_north",
+   "x": 25.0,
+   "y": 27.5,
+   "z": 8.625,
+   "sx": 5.0,
+   "sy": 32.0,
+   "sz": 17.25,
+   "mat": "stucco_pink",
+   "prop": false,
+   "storeys": 5,
+   "face": [
+    9.0,
+    30.0
+   ],
+   "angle": 0.0
+  },
+  {
+   "kind": "block",
+   "name": "NW_main",
+   "x": -9.5,
+   "y": 122.0,
+   "z": 8.625,
+   "sx": 5.0,
+   "sy": 104.0,
+   "sz": 17.25,
+   "mat": "stucco_lit",
+   "prop": false,
+   "storeys": 5,
+   "face": [
+    -7.0,
+    70.0
+   ],
+   "angle": 90.0
+  },
+  {
+   "kind": "block",
+   "name": "NW_south",
+   "x": -26.0,
+   "y": 70.5,
+   "z": 8.625,
+   "sx": 5.0,
+   "sy": 34.0,
+   "sz": 17.25,
+   "mat": "brick",
+   "prop": false,
+   "storeys": 5,
+   "face": [
+    -9.0,
+    68.0
+   ],
+   "angle": 180.0
+  },
+  {
+   "kind": "block",
+   "name": "NE_main",
+   "x": 9.5,
+   "y": 122.0,
+   "z": 8.625,
+   "sx": 5.0,
+   "sy": 104.0,
+   "sz": 17.25,
+   "mat": "stucco_green",
+   "prop": false,
+   "storeys": 5,
+   "face": [
+    7.0,
+    70.0
+   ],
+   "angle": 90.0
+  },
+  {
+   "kind": "block",
+   "name": "NE_south",
+   "x": 26.0,
+   "y": 70.5,
+   "z": 7.025,
+   "sx": 5.0,
+   "sy": 34.0,
+   "sz": 14.05,
+   "mat": "clapboard",
+   "prop": false,
+   "storeys": 4,
+   "face": [
+    43.0,
+    68.0
+   ],
+   "angle": 180.0
+  },
+  {
+   "kind": "block",
+   "name": "END_north",
+   "x": 0.0,
+   "y": 174.5,
+   "z": 7.025,
+   "sx": 5.0,
+   "sy": 32.0,
+   "sz": 14.05,
+   "mat": "clapboard",
+   "prop": false,
+   "storeys": 4,
+   "face": [
+    -16.0,
+    172.0
+   ],
+   "angle": 0.0
+  },
+  {
+   "kind": "block",
+   "name": "END_south",
+   "x": 0.0,
+   "y": -46.5,
+   "z": 8.625,
+   "sx": 5.0,
+   "sy": 32.0,
+   "sz": 17.25,
+   "mat": "brick",
+   "prop": false,
+   "storeys": 5,
+   "face": [
+    -16.0,
+    -44.0
+   ],
+   "angle": 0.0
+  },
+  {
+   "kind": "block",
+   "name": "NW_ch",
+   "x": -9.76775,
+   "y": 70.76775,
+   "z": 7.025,
+   "sx": 5.0,
+   "sy": 2.8284271247461903,
+   "sz": 14.05,
+   "mat": "brick",
+   "prop": false,
+   "storeys": 4,
+   "face": [
+    -7.0,
+    70.0
+   ],
+   "angle": -135.0
+  },
+  {
+   "kind": "block",
+   "name": "NE_ch",
+   "x": 9.76775,
+   "y": 70.76775,
+   "z": 8.625,
+   "sx": 5.0,
+   "sy": 2.8284271247461903,
+   "sz": 17.25,
+   "mat": "stucco_green",
+   "prop": false,
+   "storeys": 5,
+   "face": [
+    9.0,
+    68.0
+   ],
+   "angle": 135.0
+  },
+  {
+   "kind": "palm",
+   "name": "palm3",
+   "x": -5.3500000000000005,
+   "y": 88.035,
+   "z": 3.23,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.46,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    -5.45,
+    88.0
+   ],
+   "crown": 6.46
+  },
+  {
+   "kind": "palm",
+   "name": "palm5",
+   "x": -5.67,
+   "y": 54.958,
+   "z": 2.93,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 5.86,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    -5.55,
+    55.0
+   ],
+   "crown": 5.86
+  },
+  {
+   "kind": "palm",
+   "name": "palm7",
+   "x": 5.300000000000001,
+   "y": 83.965,
+   "z": 3.38,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.76,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    5.4,
+    84.0
+   ],
+   "crown": 6.76
+  },
+  {
+   "kind": "palm",
+   "name": "palm11",
+   "x": -5.300000000000001,
+   "y": 118.035,
+   "z": 3.48,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.96,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    -5.4,
+    118.0
+   ],
+   "crown": 6.96
+  },
+  {
+   "kind": "palm",
+   "name": "palm13",
+   "x": 5.4799999999999995,
+   "y": 122.021,
+   "z": 3.13,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.26,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    5.42,
+    122.0
+   ],
+   "crown": 6.26
+  },
+  {
+   "kind": "palm",
+   "name": "palm17",
+   "x": 5.340000000000001,
+   "y": 45.979,
+   "z": 3.0300000000000002,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.0600000000000005,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    5.4,
+    46.0
+   ],
+   "crown": 6.0600000000000005
+  },
+  {
+   "kind": "palm",
+   "name": "palm19",
+   "x": -5.37,
+   "y": 44.028,
+   "z": 3.08,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.16,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    -5.45,
+    44.0
+   ],
+   "crown": 6.16
+  },
+  {
+   "kind": "palm",
+   "name": "palm23",
+   "x": 5.46,
+   "y": 100.0175,
+   "z": 3.2800000000000002,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.5600000000000005,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    5.41,
+    100.0
+   ],
+   "crown": 6.5600000000000005
+  },
+  {
+   "kind": "palm",
+   "name": "palm29",
+   "x": -5.46,
+   "y": 139.979,
+   "z": 3.23,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.46,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    -5.4,
+    140.0
+   ],
+   "crown": 6.46
+  },
+  {
+   "kind": "palm",
+   "name": "palm31",
+   "x": 5.45,
+   "y": 150.0245,
+   "z": 3.08,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.16,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    5.38,
+    150.0
+   ],
+   "crown": 6.16
+  },
+  {
+   "kind": "palm",
+   "name": "palm37",
+   "x": -5.380000000000001,
+   "y": 106.021,
+   "z": 3.33,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.66,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    -5.44,
+    106.0
+   ],
+   "crown": 6.66
+  },
+  {
+   "kind": "palm",
+   "name": "palm41",
+   "x": 5.33,
+   "y": 157.9755,
+   "z": 3.18,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.36,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    5.4,
+    158.0
+   ],
+   "crown": 6.36
+  },
+  {
+   "kind": "palm",
+   "name": "palm43",
+   "x": -5.37,
+   "y": 30.0175,
+   "z": 2.98,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 5.96,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    -5.42,
+    30.0
+   ],
+   "crown": 5.96
+  },
+  {
+   "kind": "palm",
+   "name": "palm47",
+   "x": -5.36,
+   "y": 20.014,
+   "z": 2.88,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 5.76,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    -5.4,
+    20.0
+   ],
+   "crown": 5.76
+  },
+  {
+   "kind": "palm",
+   "name": "palm49",
+   "x": 5.33,
+   "y": 39.9825,
+   "z": 3.0300000000000002,
+   "sx": 0.32,
+   "sy": 0.32,
+   "sz": 6.0600000000000005,
+   "mat": "bark",
+   "prop": true,
+   "axis": [
+    5.38,
+    40.0
+   ],
+   "crown": 6.0600000000000005
+  },
+  {
+   "kind": "prop",
+   "name": "lamp",
+   "x": 5.65,
+   "y": 76.0,
+   "z": 2.47,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 4.62,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "lamp",
+   "x": 5.65,
+   "y": 96.0,
+   "z": 2.47,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 4.62,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "lamp",
+   "x": 5.65,
+   "y": 118.0,
+   "z": 2.47,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 4.62,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "lamp",
+   "x": 5.65,
+   "y": 142.0,
+   "z": 2.47,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 4.62,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "lamp",
+   "x": 5.65,
+   "y": 166.0,
+   "z": 2.47,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 4.62,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bin",
+   "x": -5.45,
+   "y": 82.0,
+   "z": 0.66,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 1.0,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bin",
+   "x": 5.35,
+   "y": 66.0,
+   "z": 0.66,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 1.0,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bin",
+   "x": -5.4,
+   "y": 112.0,
+   "z": 0.66,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 1.0,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bin",
+   "x": 5.38,
+   "y": 136.0,
+   "z": 0.66,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 1.0,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bollard",
+   "x": -4.95,
+   "y": 67.0,
+   "z": 0.635,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 0.95,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bollard",
+   "x": 4.95,
+   "y": 67.0,
+   "z": 0.635,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 0.95,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bollard",
+   "x": -4.95,
+   "y": 52.9,
+   "z": 0.635,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 0.95,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bollard",
+   "x": 4.95,
+   "y": 52.9,
+   "z": 0.635,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 0.95,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bollard",
+   "x": -4.95,
+   "y": 92.0,
+   "z": 0.635,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 0.95,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bollard",
+   "x": 4.95,
+   "y": 92.0,
+   "z": 0.635,
+   "sx": 0.2,
+   "sy": 0.2,
+   "sz": 0.95,
+   "mat": "metal",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "bench",
+   "x": 5.55,
+   "y": 108.0,
+   "z": 0.41,
+   "sx": 0.5,
+   "sy": 1.7,
+   "sz": 0.5,
+   "mat": "pavement",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "crate",
+   "x": -6.6,
+   "y": 71.0,
+   "z": 0.37,
+   "sx": 0.55,
+   "sy": 0.5,
+   "sz": 0.42,
+   "mat": "pavement",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "crate",
+   "x": -6.6,
+   "y": 71.6,
+   "z": 0.37,
+   "sx": 0.55,
+   "sy": 0.5,
+   "sz": 0.42,
+   "mat": "pavement",
+   "prop": true
+  },
+  {
+   "kind": "prop",
+   "name": "crate",
+   "x": -6.6,
+   "y": 71.3,
+   "z": 0.8,
+   "sx": 0.55,
+   "sy": 0.5,
+   "sz": 0.42,
+   "mat": "pavement",
+   "prop": true
+  },
+  {
+   "kind": "vehicle",
+   "name": "set_car_east",
+   "x": 3.34,
+   "y": 58.0,
+   "z": 0.8,
+   "sx": 1.72,
+   "sy": 4.3,
+   "sz": 1.6,
+   "mat": "car_paint",
+   "prop": true
+  },
+  {
+   "kind": "vehicle",
+   "name": "set_car_east2",
+   "x": 3.34,
+   "y": 128.0,
+   "z": 0.8,
+   "sx": 1.72,
+   "sy": 4.3,
+   "sz": 1.6,
+   "mat": "car_paint",
+   "prop": true
+  }
+ ],
+ "solids": {
+  "asphalt": 4,
+  "kerb": 6,
+  "pavement": 2605,
+  "roadline": 29,
+  "stucco_lit": 1,
+  "stucco_warm": 588,
+  "stucco_pink": 1,
+  "stucco_green": 3,
+  "brick": 3,
+  "clapboard": 2,
+  "signband": 2,
+  "awning": 31,
+  "metal": 644,
+  "bark": 42,
+  "car_paint": 4
+ }
+}

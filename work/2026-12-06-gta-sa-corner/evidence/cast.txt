@@ -1,0 +1,5 @@
+carl    tris  3300  head/height 1/7.00  foot y 0.0000  open-edges 48/4974  742 KB
+lenny   tris  3300  head/height 1/7.00  foot y 0.0000  open-edges 48/4974  743 KB
+driver  tris  3300  head/height 1/7.00  foot y 0.0000  open-edges 48/4974  742 KB
+wes     tris  3300  head/height 1/7.00  foot y 0.0000  open-edges 48/4974  744 KB
+rosa    tris  3300  head/height 1/7.00  foot y 0.0000  open-edges 48/4974  743 KB

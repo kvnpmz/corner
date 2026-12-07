@@ -1,0 +1,18 @@
+OK [5.47ms] parts=8
+- car_body: V=56 F=108 WT=ok NM=0 B=0 g=0 vol=5.245 bbox=[-0.90,-2.15,0.36]..[0.90,2.15,1.10] size=[1.80,4.30,0.74]
+  tags: back(14) bottom(10) front(14) left(22) right(22) top(26)
+- car_glass: V=24 F=18 WT=ok NM=0 B=0 g=0 vol=0.044 bbox=[-0.76,-1.03,1.05]..[0.76,1.10,1.45] size=[1.51,2.13,0.40]
+  tags: back(3) bottom(3) front(3) left(3) right(3) top(3)
+- car_hubs: V=64 F=40 WT=ok NM=0 B=0 g=0 vol=0.010 bbox=[-0.99,-1.55,0.16]..[0.99,1.55,0.43] size=[1.99,3.11,0.27]
+  tags: bottom(4) side(32) top(4)
+- car_lights: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.006 bbox=[-0.60,2.08,0.79]..[0.60,2.16,0.93] size=[1.20,0.07,0.15]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- car_roof: V=76 F=148 WT=ok NM=0 B=0 g=0 vol=0.317 bbox=[-0.80,-1.13,1.02]..[0.80,1.25,1.55] size=[1.60,2.38,0.53]
+  tags: back(26) bottom(28) front(26) left(24) right(24) top(20)
+- car_taillights: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.005 bbox=[-0.56,-2.21,0.81]..[0.56,-2.13,0.95] size=[1.12,0.07,0.13]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- car_trim: V=48 F=80 WT=ok NM=0 B=0 g=0 vol=0.614 bbox=[-0.90,-2.27,0.37]..[0.90,2.27,0.90] size=[1.80,4.54,0.53]
+  tags: back(12) bottom(24) front(12) left(12) right(12) top(8)
+- car_tyres: V=80 F=48 WT=ok NM=0 B=0 g=0 vol=0.241 bbox=[-0.96,-1.72,-0.02]..[0.96,1.72,0.62] size=[1.92,3.45,0.64]
+  tags: bottom(4) side(40) top(4)
+diff: +car_body (vol=5.245); +car_glass (vol=0.044); +car_hubs (vol=0.010); +car_lights (vol=0.006); +car_roof (vol=0.317); +car_taillights (vol=0.005); +car_trim (vol=0.614); +car_tyres (vol=0.241)

@@ -1,0 +1,269 @@
+{
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": "30/1",
+  "frames": 900,
+  "duration": 30.0,
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "audio_streams": 0,
+  "faststart": true
+ },
+ "format_pass": true,
+ "flat": {
+  "range": [
+   0.202,
+   0.477,
+   0.454
+  ],
+  "gate": 0.68,
+  "pass": true
+ },
+ "sat": {
+  "range": [
+   0.345,
+   0.485,
+   0.482
+  ],
+  "gate": 0.3,
+  "pass": true
+ },
+ "sky_steps": {
+  "range": [
+   2.4,
+   2.6,
+   2.4
+  ],
+  "gate": 12.0,
+  "pass": true
+ },
+ "subj_h": {
+  "range": [
+   0.0,
+   0.413,
+   0.287
+  ],
+  "gate": [
+   0.22,
+   0.45
+  ],
+  "pass": true,
+  "with_subject": 4,
+  "of": 6
+ },
+ "horizon": {
+  "range": [
+   0.47,
+   1.0,
+   0.525
+  ],
+  "gate": [
+   0.42,
+   0.62
+  ],
+  "values": [
+   0.526,
+   0.524,
+   1.0,
+   1.0,
+   0.471,
+   0.47
+  ],
+  "pass": true,
+  "visible": 4
+ },
+ "palette_dE": {
+  "0": {
+   "sky_top": 5.0,
+   "asphalt": 7.0,
+   "foliage": 2.4
+  },
+  "180": {
+   "sky_top": 5.0,
+   "asphalt": 6.9,
+   "foliage": 2.4
+  },
+  "360": {
+   "sky_top": 3.1,
+   "asphalt": 10.9
+  },
+  "539": {
+   "sky_top": 3.1,
+   "asphalt": 10.5
+  },
+  "719": {
+   "sky_top": 5.0,
+   "asphalt": 2.4,
+   "foliage": 1.7
+  },
+  "899": {
+   "sky_top": 5.0,
+   "asphalt": 2.4,
+   "foliage": 1.4
+  }
+ },
+ "palette_worst": 10.9,
+ "palette_pass": true,
+ "frame_vectors": {
+  "0": {
+   "flat": 0.4772,
+   "sat_mean": 0.4824,
+   "sat_p95": 0.6437,
+   "p5": 50.1,
+   "p50": 159.6,
+   "p95": 216.2,
+   "c_lo": 0.0236,
+   "c_hi": 0.0114,
+   "hf": 2.22,
+   "sky": "#5CAFF2",
+   "sky_share": 0.4703,
+   "sky_steps": 2.4,
+   "sky_slices": [
+    155.3,
+    157.7,
+    159.8,
+    161.9,
+    162.7
+   ],
+   "subj_h": 0.287,
+   "subj_x": 0.425,
+   "horizon": 0.526,
+   "subj_w": 0.061
+  },
+  "180": {
+   "flat": 0.4769,
+   "sat_mean": 0.4824,
+   "sat_p95": 0.6437,
+   "p5": 50.1,
+   "p50": 159.6,
+   "p95": 216.2,
+   "c_lo": 0.0236,
+   "c_hi": 0.0114,
+   "hf": 2.22,
+   "sky": "#5CAFF2",
+   "sky_share": 0.4702,
+   "sky_steps": 2.4,
+   "sky_slices": [
+    155.3,
+    157.7,
+    159.8,
+    161.9,
+    162.7
+   ],
+   "subj_h": 0.287,
+   "subj_x": 0.425,
+   "horizon": 0.524,
+   "subj_w": 0.061
+  },
+  "360": {
+   "flat": 0.2019,
+   "sat_mean": 0.485,
+   "sat_p95": 0.6887,
+   "p5": 39.7,
+   "p50": 192.1,
+   "p95": 220.9,
+   "c_lo": 0.0345,
+   "c_hi": 0.0213,
+   "hf": 2.53,
+   "sky": "#5AADF3",
+   "sky_share": 0.0608,
+   "sky_steps": 2.6,
+   "sky_slices": [
+    155.2,
+    157.8,
+    null,
+    null,
+    null
+   ],
+   "subj_h": 0.41,
+   "subj_x": 0.687,
+   "horizon": 1.0,
+   "subj_w": 0.096
+  },
+  "539": {
+   "flat": 0.207,
+   "sat_mean": 0.4843,
+   "sat_p95": 0.6875,
+   "p5": 39.8,
+   "p50": 192.1,
+   "p95": 220.9,
+   "c_lo": 0.0342,
+   "c_hi": 0.0213,
+   "hf": 2.52,
+   "sky": "#5AADF3",
+   "sky_share": 0.0612,
+   "sky_steps": 2.6,
+   "sky_slices": [
+    155.2,
+    157.8,
+    null,
+    null,
+    null
+   ],
+   "subj_h": 0.413,
+   "subj_x": 0.697,
+   "horizon": 1.0,
+   "subj_w": 0.099
+  },
+  "719": {
+   "flat": 0.4558,
+   "sat_mean": 0.3454,
+   "sat_p95": 0.6393,
+   "p5": 59.9,
+   "p50": 153.0,
+   "p95": 165.9,
+   "c_lo": 0.0065,
+   "c_hi": 0.005,
+   "hf": 2.07,
+   "sky": "#5CAFF2",
+   "sky_share": 0.4525,
+   "sky_steps": 2.4,
+   "sky_slices": [
+    155.5,
+    157.8,
+    159.8,
+    161.8,
+    162.5
+   ],
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "horizon": 0.471,
+   "subj_w": 0.0
+  },
+  "899": {
+   "flat": 0.4521,
+   "sat_mean": 0.3451,
+   "sat_p95": 0.6393,
+   "p5": 59.8,
+   "p50": 153.0,
+   "p95": 165.9,
+   "c_lo": 0.0065,
+   "c_hi": 0.005,
+   "hf": 2.07,
+   "sky": "#5CAFF2",
+   "sky_share": 0.4525,
+   "sky_steps": 2.4,
+   "sky_slices": [
+    155.5,
+    157.8,
+    159.8,
+    161.8,
+    162.5
+   ],
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "horizon": 0.47,
+   "subj_w": 0.0
+  }
+ },
+ "gates": {
+  "G-FMT": true,
+  "G-FLAT": true,
+  "G-SAT": true,
+  "G-PAL": true,
+  "G-SKY": true,
+  "G-FRAME": true
+ },
+ "pass": true
+}

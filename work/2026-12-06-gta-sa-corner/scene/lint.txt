@@ -1,0 +1,7 @@
+geometry: 3965 solids, 15 materials
+distinct prop kinds in the set: 8 ['bench', 'bin', 'bollard', 'crate', 'drain', 'lamp', 'palm', 'set_car_east']
+placed blocks: 12 (min height 14.05 m, max 17.25 m)
+floating parts: 0 []
+props in the traffic lane: 0 []
+same-material overlaps (z-fight risk): 0 []
+triangles (boxes only, before cards): 47580
