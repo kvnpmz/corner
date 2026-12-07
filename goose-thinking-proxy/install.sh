@@ -78,12 +78,13 @@ mkdir -p /etc/service
 ln -sfn /etc/sv/goose-thinking-proxy /etc/service/goose-thinking-proxy
 
 echo "==> starting"
+install -m 755 "$HERE/ensure.sh" "$DEST/ensure.sh"
 if command -v sv >/dev/null 2>&1; then
     SVDIR=/etc/service sv restart goose-thinking-proxy >/dev/null 2>&1 || true
-    sleep 2
-    SVDIR=/etc/service sv status goose-thinking-proxy || true
-else
-    echo "   sv not found; start manually: python3 $DEST/proxy.py &"
+fi
+"$DEST/ensure.sh" || true
+if command -v sv >/dev/null 2>&1; then
+    SVDIR=/etc/service sv status goose-thinking-proxy 2>/dev/null || true
 fi
 
 echo "==> health check"
