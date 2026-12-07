@@ -1,50 +1,88 @@
-# ⬇️ START HERE
+# START HERE
 
-**Last touched:** 2026-12-07 17:10. Read only the top block unless you're doing that step.
-
----
-
-## DONE
-
-- Best work committed: `7ae7aa7` — the corner build, its reference corpus, the cast v2 audit.
-  (842 files, 179 MB.)
-- **22 GB → 9.5 GB.** Deleted: 2.2 GB stale session backup, all render frames (regenerate with
-  `build.sh`), 6 root files that were one ChatGPT conversation.
-
-**All 11 films still exist.** Nothing you'd want to watch or rebuild is gone.
+*A note to future-you, written by past-you's assistant. One screen, no jargon.*
 
 ---
 
-## NEXT — pick one, 10 minutes each
+## What this file is
 
-### Option 1: backtrack (safest)
+The repo got messy. There are now two documents: this one, and `PLAN-repo-prune-20261207.md`
+(the long reasoning, only needed if you want to argue with a decision).
 
-Rename `tmp/` → `scratch/` and ignore it wholesale, so future AI mess costs nothing.
+**Read this file. Ignore the other one.** Nothing in it needs a decision today.
 
-    git mv tmp scratch && echo 'scratch/' >> .gitignore
+---
 
-Then add `scratch/README.md`: *"Everything here is deletable. If it matters, promote it before
-you close the session."*
+## Where things stand — 2026-12-07 17:15
 
-### Option 2: the cast question (most valuable)
+**Size: 22 GB → 9.5 GB.**
 
-`kit/cast.py` exists in 4 places. Two are identical, `tmp/castv2/kit/cast.py` is newer/different.
+**Safe:** your best work is committed to git (`7ae7aa7`). 842 files that were untracked —
+the corner film's source, its reference corpus, the cast audit.
+
+**All films intact:** 9 in `films/`, 2 GTA masters in `work/`, 11 workprint videos,
+5 contact sheets. Nothing you can watch or rebuild was removed.
+
+**Removed, all of it:**
+- Render frames — the raw PNG sequences videos are made from. They regenerate.
+- A 2.2 GB backup of your chat history. The live one is healthy.
+- 6 root files that were one exported ChatGPT conversation.
+
+---
+
+## Folder guide — what each top-level thing is
+
+| folder | what it is | touch it? |
+|---|---|---|
+| `films/` | your 9 finished films | **yes, this is the product** |
+| `work/` | dated lab notebooks — the GTA films, their specs, evidence | yes, for the GTA work |
+| `.agents/skills/` | the tactical-explainer and gta-sa-film skill packs | yes, these drive new films |
+| `reference/`, `subtitles/` | the PS2/E3 aesthetic ground truth | read-only |
+| `tools/` | the render engines (raea, forma, watch-skill) | yes, don't edit |
+| `archive/` | frozen old work, 1.9 GB | no |
+| `tmp/` | **50 folders + 57 loose scripts of AI scratch. Unchecked garbage.** | your call, later |
+| `assets/`, `voices/`, `venv/` | model files and python env | no, already ignored |
+
+---
+
+## Still to clean, in order of value
+
+**1. `tmp/` — 819 MB, 50 folders**
+Three generations of "get a PS2 head": `head-*` (20 folders), `ps2-*` (9), plus `r3`, `r12a`,
+`r12b`, `fcmp`, `final`, `walkaudit`. Plus 57 loose `.py` files in `tmp/` root.
+Almost all dead ends. Keep only `tmp/head-final/` and `tmp/skull-kit/` (the cast ancestors).
+
+**2. 6 unused vendored tools — 551 MB**
+`obscura`, `archify`, `cli-anything`, `llmfit`, `fast-anything`, `agentskills`.
+Zero references from any film or skill. Either `tools/_vendor/` or delete.
+
+**3. `GTA-SA-SYSTEM/` — 96 KB**
+A spec that says "awaiting approval, no code written". The skill it specifies exists now
+and is implemented. Probably archive.
+
+**4. `films/002`–`005` stills — ~53 MB**
+The four pre-tactical-era films. Keep the films, archive the stills.
+
+**5. Root clutter**
+- `SPEC-fast-20261205-0612.md` — a spec for a 5-second test, superseded
+- `films/SPEC-look-20261204-1849.md` — same, earlier
+- `.archify/` — 2.3 MB cache
+- `Applications` — a dead symlink
+
+---
+
+## The cast fork — the one real question
+
+`kit/cast.py` exists in 4 places. Three are identical. `tmp/castv2/kit/cast.py` is *newer and
+different* — it's the v2 face. You may have forgotten forking it.
 
     diff .agents/skills/gta-sa-film/kit/cast.py tmp/castv2/kit/cast.py | head -40
 
-If the v2 face is good → copy it over the skill's kit, done. If not → `rm -rf tmp/castv2` and done.
-
-### Option 3: stop
-
-Nothing above is urgent. The repo is safe and half the size. Come back when you want.
+Good → copy it over the skill's kit. Not good → `rm -rf tmp/castv2`.
 
 ---
 
-## LATER — not now
+## Housekeeping
 
-- Archive `GTA-SA-SYSTEM/` (spec that says "no code written"; the skill exists now).
-- Move `films/002`–`005` stills to `archive/films-early/`.
-- `tools/_vendor/` for 6 unused tools (~553 MB).
-- One root `MANIFEST.md`; fix `README.md` (still lists deleted `video-pass`).
-
-Full reasoning: `PLAN-repo-prune-20261207.md`. Decisions pending: §4 of that file.
+- Rename `tmp/` → `scratch/` and gitignore it wholesale, so AI mess costs nothing next time.
+- Fix `README.md` — it still lists `video-pass`, which is deleted.
