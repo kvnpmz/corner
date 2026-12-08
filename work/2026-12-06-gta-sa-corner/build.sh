@@ -13,9 +13,9 @@ cp tex/*.png media/tex/
 cp tex/manifest.json media/tex/
 
 $PY kit/street.py | tee scene/lint.txt
-$PY kit/blocking.py | tee evidence/blocking.txt
-
 $PY scratch/cast_export_local.py | tee evidence/cast-atlas.txt
+# after the cast: blocking samples each drawn pose glb's lowest vertex for ground contact
+$PY kit/blocking.py | tee evidence/blocking.txt
 
 $FORMA eval --scene --out media/set_raw.glb set.forma > out/forma-set.txt
 $FORMA eval --scene --out media/cards_raw.glb cards.forma > out/forma-cards.txt

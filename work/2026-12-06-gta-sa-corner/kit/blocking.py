@@ -40,6 +40,30 @@ PATH = [
 ]
 SEAT = (-2.95, 71.80, 0.30)
 
+_MIN_Y = {}
+
+def pose_min_y(glb, pose):
+    """lowest vertex y of the drawn pose glb (media/cast/<glb>_<pose>.glb), in its own frame.
+    A Y rotation cannot change it, so it holds for any yaw."""
+    key = (glb, pose)
+    if key not in _MIN_Y:
+        import glbmesh
+        T = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", "%s_%s.glb" % (glb, pose)))
+        _MIN_Y[key] = float(T.reshape(-1, 3)[:, 1].min())
+    return _MIN_Y[key]
+
+def stand_y(glb, pose, x, y):
+    """raea y that puts the pose's lowest vertex exactly on the surface at forma (x, y)."""
+    import street
+    return street.ground_top(x, y) - pose_min_y(glb, pose)
+
+def yaw_toward(dx, dz):
+    """raea yaw that points the exported cast glb's face along raea (dx, dz).  VERIFIED by render
+    (scratch/swap/yawf_sheet.png): the exported figure faces local +z, and yaw turns it to raea
+    (sin yaw, cos yaw), i.e. compass bearing 180 - yaw.  Writing a compass bearing in as yaw
+    reflects him about east-west (error |180 - 2 yaw|): the mirror, not a 180 offset."""
+    return math.atan2(dx, dz)
+
 def smooth(t):
     t = max(0.0, min(1.0, t))
     return t * t * (3 - 2 * t)
@@ -200,12 +224,45 @@ def build():
             walk = 0.0 if travel is None else travel * (f / FPS) / 30.0
             cpose = ("Walk%d" % (int((f / FPS) / 0.3 + (len(nm) * 0.37)) % 4)
                      if clip2 == "Walk" else "%s0" % clip2)
+            cz = stand_y(glb, cpose, cx, cy + walk)
+            if travel is not None:          # face the way they walk (forma +y = raea -z)
+                yaw = yaw_toward(0.0, -travel)
             crowd[nm].append({"pos": list(raea(cx, cy + walk, cz)), "yaw": yaw,
                               "clip": clip2, "pose": cpose})
+    face_and_ground(man, car)
     return {"fps": FPS, "frames": FRAMES, "shots": shots, "cam": cam, "car": car,
             "man": man, "driver": driver, "crowd": crowd,
             "cast": {c[0]: {"glb": c[1], "clip": c[6]} for c in CROWD},
             "car_box": {"half_len": CAR_L / 2, "half_w": CAR_W / 2, "height": CAR_H}}
+
+FOOT_CLIPS = ("Stand", "Walk", "Reach")
+
+def face_and_ground(man, car):
+    """the walker, on his feet: yaw along his travel (centred 6-frame difference) while walking,
+    along the first walk step before it, toward the car's centre once he stops; and his y set so
+    the drawn pose's lowest vertex sits on the surface under him, every frame."""
+    n = len(man)
+    walk = [f for f in range(n) if man[f]["clip"] == "Walk"]
+    first = None
+    for f in range(n):
+        m = man[f]
+        if m["clip"] not in FOOT_CLIPS:
+            continue
+        p = m["pos"]
+        if m["clip"] == "Walk":
+            a = man[max(f - 3, walk[0])]["pos"]
+            b = man[min(f + 3, walk[-1])]["pos"]
+            m["yaw"] = yaw_toward(b[0] - a[0], b[2] - a[2])
+            if first is None:
+                first = m["yaw"]
+        elif m["clip"] == "Reach":
+            c = car[f]
+            m["yaw"] = yaw_toward(c[0] - p[0], c[2] - p[2])
+        m["pos"][1] = stand_y("carl", m["pose"], p[0], -p[2])
+    w0 = man[walk[0]]["pos"], man[min(walk[0] + 6, walk[-1])]["pos"]
+    for m in man:
+        if m["clip"] == "Stand":
+            m["yaw"] = yaw_toward(w0[1][0] - w0[0][0], w0[1][2] - w0[0][2])
 
 def vfov(lens):
     return 2 * math.atan(12.0 / lens)
