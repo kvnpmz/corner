@@ -1,10 +1,10 @@
-carl    tris 3300  head 1/7.00  foot 0.0000  nose 0.030 m  ear 0.010 m  arm-down 1.00  head-open 0  hair-facing 0.94  PASS
+carl    tris 3120  head 1/7.00  foot 0.0000  nose 0.027 m  ear 0.014 m  arm-down 1.00  head-open 0  hair-facing 0.88  PASS
         tris 1000-5000=y  head 1/7=y  feet 0 +-1cm=y  nose modelled=y  ears modelled=y  no neck seam=y  hair normals outward=y  arms down (no T-pose)=y
-lenny   tris 3300  head 1/7.00  foot 0.0000  nose 0.032 m  ear 0.009 m  arm-down 1.00  head-open 0  hair-facing 0.94  PASS
+lenny   tris 3120  head 1/7.00  foot 0.0000  nose 0.026 m  ear 0.013 m  arm-down 1.00  head-open 0  hair-facing 0.88  PASS
         tris 1000-5000=y  head 1/7=y  feet 0 +-1cm=y  nose modelled=y  ears modelled=y  no neck seam=y  hair normals outward=y  arms down (no T-pose)=y
-driver  tris 3300  head 1/7.00  foot 0.0000  nose 0.031 m  ear 0.009 m  arm-down 1.00  head-open 0  hair-facing 0.94  PASS
+driver  tris 3120  head 1/7.00  foot 0.0000  nose 0.026 m  ear 0.013 m  arm-down 1.00  head-open 0  hair-facing 0.88  PASS
         tris 1000-5000=y  head 1/7=y  feet 0 +-1cm=y  nose modelled=y  ears modelled=y  no neck seam=y  hair normals outward=y  arms down (no T-pose)=y
-wes     tris 3300  head 1/7.00  foot 0.0000  nose 0.033 m  ear 0.009 m  arm-down 1.00  head-open 0  hair-facing 0.94  PASS
+wes     tris 3120  head 1/7.00  foot 0.0000  nose 0.027 m  ear 0.014 m  arm-down 1.00  head-open 0  hair-facing 0.88  PASS
         tris 1000-5000=y  head 1/7=y  feet 0 +-1cm=y  nose modelled=y  ears modelled=y  no neck seam=y  hair normals outward=y  arms down (no T-pose)=y
-rosa    tris 3300  head 1/7.00  foot 0.0000  nose 0.031 m  ear 0.009 m  arm-down 1.00  head-open 0  hair-facing 0.94  PASS
+rosa    tris 3120  head 1/7.00  foot 0.0000  nose 0.026 m  ear 0.013 m  arm-down 1.00  head-open 0  hair-facing 0.88  PASS
         tris 1000-5000=y  head 1/7=y  feet 0 +-1cm=y  nose modelled=y  ears modelled=y  no neck seam=y  hair normals outward=y  arms down (no T-pose)=y

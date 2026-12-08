@@ -47,6 +47,9 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import head_mh  # noqa: E402  - the decimated MakeHuman CC0 head (from tmp/castv6-mh), all actors
+import head_paint  # noqa: E402  - paints the MH head positionally, in each actor's own skin ramp
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 S = 256
 
@@ -372,15 +375,14 @@ class Figure:
             hw.update({"cheek": 0.88, "jaw": 0.88, "socket": 1.12, "hollow": 1.12})
         self.feat = hw
 
-        V, F, UV = head_mesh(hw, head_h, crown)
-        UV = region_uv(UV, "face")
+        # every actor's head is MakeHuman's base mesh, decimated (head_mh.py), with its own unwrap
+        # into face+nhalf (u 0..0.80, v 0..0.64).  The ears are inside the one shell, so the old
+        # ear parts are gone.  Hair colour, skin ramp, height and build stay each actor's own.
+        V, F, UV = head_mh.part(crown, head_h)
         self.parts.append((V, F, UV, "skin"))
         self.head_verts = len(V)
         self.head_height = head_h
-        for side in (1, -1):
-            eV, eF, eUV = ear_mesh(side, head_h, crown, hw)
-            eUV = region_uv(eUV, "ear")
-            self.parts.append((eV, eF, eUV, "skin"))
+        self.head_V = V
 
         tw = {"average": 0.150, "heavy": 0.170, "slim": 0.140}[self.build] * s
         self.tw = tw
@@ -469,53 +471,117 @@ class Figure:
                 region_uv(np.array(UV, np.float64), "limb"))
 
     def hair_shell(self, head_h, crown, w):
-        """A shell over the skull in three flat tonal bands.  It FOLLOWS the head's own ring
-        function, so the hairline is the only edge and there is no brim to fold over the temples.
-        Rows: crown ring, then four rows that stop at a per-column hairline (low at the forehead,
-        high at the nape)."""
-        nape = 0.60
-        sides = NC
+        """A BUZZ CUT, fitted per direction to the MakeHuman skull (reference: tmp/castv6-mh/audit/
+        ref/marlon_head.png, m5/head_front.png - flat to the scalp, a hard straight line-up high on
+        the forehead, a sharp corner at the temple down to just above the ear, short at the nape).
+
+        Built in a spherical frame about the head centre C (the same C evidence/hair_clearance.py
+        measures from).  Each shell vertex is C + d * (R(d) + standoff), where R(d) is the skull's
+        own largest extent along d over every skull vertex inside a cone around d.  The cone is wider
+        than the grid spacing, so the flat facet between two shell vertices also stays outside the
+        skull.  Rows run from the crown (polar angle 0) down to the hairline in that column."""
+        hv = self.head_V
+        C = np.array([0.0, crown - 0.5 * head_h, 0.5 * (hv[:, 2].max() + hv[:, 2].min())])
+        D = hv - C
+        Rv = np.linalg.norm(D, axis=1)
+        U = D / np.maximum(Rv[:, None], 1e-9)
+        STANDOFF = 0.004                       # m: a buzz cut lies on the scalp
+        CONE = math.radians(18.0)
 
         def hairline(theta):
+            """yf of the hairline in column theta (0 = the face, +z).  Measured on m5/head_front:
+            line-up at yf 0.215, straight across the brow, temple corner down to 0.37."""
             d = abs(math.degrees(theta))
-            if d < 22:
-                return 0.205
-            if d < 62:
-                return 0.205 + (0.250 - 0.205) * (d - 22) / 40.0
-            if d < 95:
-                return 0.250 + (0.275 - 0.250) * (d - 62) / 33.0
-            if d < 125:
-                return 0.275 + (0.365 - 0.275) * (d - 95) / 30.0
-            if d < 155:
-                return 0.365 + (0.535 - 0.365) * (d - 125) / 30.0
-            return 0.535 + (nape - 0.535) * (d - 155) / 25.0
+            if d < 38:
+                return 0.215
+            if d < 50:
+                return 0.215 + (0.370 - 0.215) * (d - 38) / 12.0     # the hard temple corner
+            if d < 105:
+                return 0.370 + (0.400 - 0.370) * (d - 50) / 55.0     # over the ear
+            if d < 150:
+                return 0.400 + (0.600 - 0.400) * (d - 105) / 45.0    # behind the ear
+            return 0.600 + (0.640 - 0.600) * (d - 150) / 30.0        # nape
 
-        ts = [0.0, 0.22, 0.48, 0.74, 1.0]
+        def direction(alpha, theta):
+            return np.array([math.sin(alpha) * math.sin(theta), math.cos(alpha),
+                             math.sin(alpha) * math.cos(theta)])
+
+        def reach(d):
+            m = U @ d > math.cos(CONE)
+            proj = (D[m] @ d) if m.any() else np.array([0.5 * head_h])
+            return float(proj.max())
+
+        def alpha_at(theta, yf):
+            """polar angle in this column whose skull point is at height crown - yf * head_h."""
+            target = crown - yf * head_h
+            best, prev = 0.0, None
+            for al in np.linspace(0.0, math.radians(150.0), 151):
+                d = direction(al, theta)
+                y = C[1] + d[1] * reach(d)
+                if y <= target:
+                    if prev is None:
+                        return al
+                    pa, py = prev
+                    k = (py - target) / max(1e-9, py - y)
+                    return pa + (al - pa) * k
+                prev = (al, y)
+                best = al
+            return best
+
+        ts = [0.08, 0.20, 0.34, 0.48, 0.62, 0.75, 0.88, 1.0]
         V, UV = [], []
-        for i, t in enumerate(ts):
-            for j, theta in enumerate(THETAS):
-                yf_h = hairline(theta)
-                yf = 0.012 + (yf_h - 0.012) * t
-                hw, zf, zb = prof(yf)
-                grow = 0.008 + 0.016 * (1.0 - t)
-                x, z = ring_pt(theta, yf, hw, zf, zb, w, grow=grow)
-                V.append([x * head_h, crown - yf * head_h - 0.002 * head_h, z * head_h])
+        for t in ts:
+            for theta in THETAS:
+                al = t * alpha_at(theta, hairline(theta))
+                d = direction(al, theta)
+                V.append(list(C + d * (reach(d) + STANDOFF)))
                 UV.append([(math.degrees(theta) + 180.0) / 360.0, t])
+        sides = NC
         F = []
         for r in range(len(ts) - 1):
             for j in range(sides):
                 j2 = (j + 1) % sides
-                a, b = r * sides + j, r * sides + j2
-                c, d = (r + 1) * sides + j2, (r + 1) * sides + j
-                F.append((a, b, c))
-                F.append((a, c, d))
+                a0, b0 = r * sides + j, r * sides + j2
+                c0, d0 = (r + 1) * sides + j2, (r + 1) * sides + j
+                F.append((a0, b0, c0))
+                F.append((a0, c0, d0))
         top = len(V)
-        hw0, zf0, zb0 = prof(0.0)
-        V.append([0.0, crown + 0.018 * head_h, 0.5 * (zf0 + zb0) * head_h])
+        up = np.array([0.0, 1.0, 0.0])
+        V.append(list(C + up * (reach(up) + STANDOFF)))
         UV.append([0.5, 0.0])
         for j in range(sides):
             F.append((top, (j + 1) % sides, j))
-        return np.array(V, np.float64), np.array(F, np.int64), np.array(UV, np.float64)
+        V, F = np.array(V, np.float64), np.array(F, np.int64)
+        # closing pass: a skull vertex the flat facets still cut under (ray from C, the same test
+        # evidence/hair_clearance.py makes) pushes that facet's three vertices out along their own
+        # directions from C until it clears by 1 mm.  Repeats until nothing is inside.
+        for _ in range(20):
+            moved = False
+            A, B, Cc = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+            e1, e2 = B - A, Cc - A
+            for p, d, r in zip(hv, U, Rv):
+                pv = np.cross(d, e2)
+                det = (e1 * pv).sum(1)
+                ok = np.abs(det) > 1e-12
+                inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+                tv = C - A
+                u = (tv * pv).sum(1) * inv
+                qv = np.cross(tv, e1)
+                v = (qv * d).sum(1) * inv
+                t = (e2 * qv).sum(1) * inv
+                hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)
+                if not hit.any():
+                    continue
+                k = np.where(hit)[0][np.argmax(t[hit])]
+                gap = t[k] - r
+                if gap < 0.001:
+                    for vi in F[k]:
+                        q = V[vi] - C
+                        V[vi] = C + q * (1.0 + (0.001 - gap) / max(1e-9, float(np.linalg.norm(q))))
+                    moved = True
+            if not moved:
+                break
+        return V, F, np.array(UV, np.float64)
 
     def build_rig(self):
         """Bone transforms are scaled to the figure's height; joint positions are the same
@@ -736,6 +802,10 @@ class Figure:
         img[y0:y0 + 3, x0:x1] = np.clip(shoe * 0.7, 0, 1)
 
         img = np.clip(img, 0, 1)
+        # the MakeHuman head has its own unwrap: paint it positionally, in this actor's skin
+        hv, hf, huv, _ = self.parts[0]
+        head_paint.paint(img, hv, hf, huv, S, self.crown, self.head_height, ramp=skin)
+        img = np.clip(img, 0, 1)
         bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 - 0.5
         bd = np.tile(bayer, (S // 4, S // 4))[..., None]
         step = 1 / 31.0
@@ -793,7 +863,11 @@ class Figure:
         cheek = head[band_ & (np.abs(np.abs(head[:, 0]) - 0.046) < 0.012), 2]
         nose_proj = float(nose - cheek.max()) if len(cheek) else 0.0
         skull_w = float(head[:, 0].max())
-        ear_w = max(float(self.parts[i][0][:, 0].max()) for i in (1, 2))
+        # the ears are inside the MakeHuman shell: measure them in the ear band of the head itself
+        eb = (head[:, 1] > self.crown - 0.68 * self.head_h) & (head[:, 1] < self.crown - 0.38 * self.head_h)
+        tb = (head[:, 1] > self.crown - 0.38 * self.head_h) & (head[:, 1] < self.crown - 0.26 * self.head_h)
+        ear_w = float(np.abs(head[eb, 0]).max())
+        skull_w = float(np.abs(head[tb, 0]).max())
         names = [b[0] for b in BONES]
         sh = self.bone_pos[names.index("upperarm.L")]
         hd = self.bone_pos[names.index("hand.L")]

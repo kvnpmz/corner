@@ -1,0 +1,5 @@
+carl   skull verts under the hair: 79  poke through: 0  min clearance +1.0 mm  median +5.4 mm
+lenny  skull verts under the hair: 79  poke through: 0  min clearance +1.0 mm  median +5.4 mm
+driver skull verts under the hair: 79  poke through: 0  min clearance +1.0 mm  median +5.4 mm
+wes    skull verts under the hair: 79  poke through: 0  min clearance +1.0 mm  median +5.4 mm
+rosa   skull verts under the hair: 79  poke through: 0  min clearance +1.0 mm  median +5.3 mm
