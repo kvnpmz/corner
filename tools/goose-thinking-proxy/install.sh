@@ -1,20 +1,32 @@
 #!/bin/sh
-# Install goose-thinking-proxy into ~/.config/goose and wire it up.
-# Safe to re-run: backs up provider configs before touching them.
+# Deploy goose-thinking-proxy into the CONTAINER LAYER (not /workspace).
+#
+# Why: /workspace is a host bind mount and is NOT captured by `docker commit`.
+# Everything here must land under /root, /etc or /usr/local so a committed
+# image carries it.
+#
+# Idempotent. Run after editing the repo, or after any rebuild.
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
 DEST="$HOME/.config/goose/thinking-proxy"
 PROVIDERS="$HOME/.config/goose/custom_providers"
-PORT=$(python3 -c "import json;print(json.load(open('$HERE/config.json'))['port'])")
 STAMP=$(date +%Y%m%d-%H%M%S)
 
-echo "==> installing to $DEST"
+[ "$(id -u)" = "0" ] || { echo "run as root" >&2; exit 1; }
+[ -f "$HERE/proxy.py" ] || { echo "proxy.py missing next to this script" >&2; exit 1; }
+
+echo "==> deploying code to $DEST"
 mkdir -p "$DEST" "$PROVIDERS"
-cp "$HERE/proxy.py" "$HERE/session_effort.py" "$HERE/config.json" "$DEST/"
+cp "$HERE/proxy.py" "$HERE/session_effort.py" "$HERE/config.json" "$HERE/ensure.sh" "$DEST/"
+chmod +x "$DEST/ensure.sh"
+[ -f "$DEST/config.json" ] || cp "$HERE/config.json" "$DEST/config.json"
 
 echo "==> installing goose-effort"
+rm -f /usr/local/bin/goose-effort
 install -m 755 "$HERE/goose-effort" /usr/local/bin/goose-effort
+
+PORT=$(python3 -c "import json;print(json.load(open('$DEST/config.json'))['port'])")
 
 echo "==> pointing providers at 127.0.0.1:$PORT"
 python3 - "$PROVIDERS" "$STAMP" "$PORT" <<'PY'
@@ -77,20 +89,27 @@ install -m 755 "$HERE/runit-run.sh" /etc/sv/goose-thinking-proxy/run
 mkdir -p /etc/service
 ln -sfn /etc/sv/goose-thinking-proxy /etc/service/goose-thinking-proxy
 
+echo "==> hooking rc.local (survives same-container restart)"
+cat > /etc/rc.local <<EOF
+#!/bin/sh
+# Run by runit in stage 2 (see /etc/runit/2).
+# Keeps the thinking-effort proxy alive across container restarts.
+# Lives on the container layer, NOT /workspace, so an image commit captures it.
+
+[ -x $DEST/ensure.sh ] && $DEST/ensure.sh
+EOF
+chmod +x /etc/rc.local
+echo "   written ($DEST/ensure.sh)"
+
 echo "==> starting"
-install -m 755 "$HERE/ensure.sh" "$DEST/ensure.sh"
-if command -v sv >/dev/null 2>&1; then
-    SVDIR=/etc/service sv restart goose-thinking-proxy >/dev/null 2>&1 || true
-fi
 "$DEST/ensure.sh" || true
 if command -v sv >/dev/null 2>&1; then
     SVDIR=/etc/service sv status goose-thinking-proxy 2>/dev/null || true
 fi
 
-echo "==> health check"
 code=$(curl -s -m 5 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/health" || echo 000)
-echo "   http $code"
+echo "==> health: http $code"
+[ "$code" = "200" ] || { echo "proxy did not come up" >&2; exit 1; }
 
 echo
-echo "Done. Restart the Goose app, then use the thinking-effort dropdown."
-echo "CLI: goose-effort off|low|medium|high|max"
+echo "Deployed to the container layer. Restart the Goose app, then use the dropdown."

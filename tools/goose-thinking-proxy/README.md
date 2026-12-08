@@ -40,10 +40,12 @@ Behaviour worth knowing:
 ## Install
 
 ```sh
-git clone <this repo> ~/.config/goose/thinking-proxy
-cd ~/.config/goose/thinking-proxy
-./install.sh
+sudo /workspace/tools/goose-thinking-proxy/install.sh
 ```
+
+This deploys into the **container layer** (`/root`, `/etc`, `/usr/local`) - not
+`/workspace`, which is a host bind mount and would be lost by `docker commit`.
+See `PERSISTENCE.md`.
 
 Then **restart the Goose app** so it picks up the new provider URLs.
 
