@@ -38,7 +38,20 @@ WALK_SPEED = 2 * WALK_STEP / WALK_CYCLE
 
 START = (-7.05, 69.02, 0.16)
 CAR_PARK = (-3.30, 72.00)
-CAR_L, CAR_W, CAR_H = 4.54, 1.80, 1.61
+# the car: the wedge coupe (car/car_body.glb + car/car_door_w.glb), MEASURED from the glb, never
+# typed.  Its nose is local +z (verified, scratch/swap/ends_sheet.png) and it is NOT rotated in
+# the mesh: yaw 0 maps local +z to raea +z = south, so the nose leads every southbound frame, and
+# local -x (the cut passenger door) is world west = the kerb.
+CAR_YAW = 0.0
+def _car_box():
+    import glbmesh
+    P = glbmesh.part_triangles(os.path.join(ROOT, "car", "car_body.glb")).reshape(-1, 3)
+    return (float(P[:, 2].max() - P[:, 2].min()), float(P[:, 0].max() - P[:, 0].min()),
+            float(P[:, 1].max()))
+CAR_L, CAR_W, CAR_H = _car_box()
+DOOR_HINGE = (-0.955, 0.0, 0.40)     # car-local glTF, car/cut_west_door.py's printed hinge
+DOOR_OPEN = 62.0                     # deg, +Y opens the -x leaf outward (render-verified)
+SEAT_LOCAL = (-0.42, -0.05)          # passenger: car-local x (kerb side), z over the seat deck
 
 PATH = [
     (-7.05, 69.02, 0.16),
@@ -46,9 +59,13 @@ PATH = [
     (-5.10, 70.05, 0.16),
     (-4.92, 70.30, 0.00),
     (-4.58, 70.80, 0.00),
-    (-4.52, 71.40, 0.00),
-]
-SEAT = (-2.95, 71.80, 0.30)
+    (-4.60, 72.20, 0.00),     # the arrow's tip, at the passenger door's opening (was 71.40,
+]                             # the old car's front-quarter door; 0.8 m north, same flank)
+def car_local_to_forma(lx, lz, car_y=None):
+    """car-local (x, z) -> forma (x, y) at yaw CAR_YAW (0): local +z is forma -y."""
+    cy = CAR_PARK[1] if car_y is None else car_y
+    return (CAR_PARK[0] + lx, cy - lz)
+SEAT = car_local_to_forma(*SEAT_LOCAL) + (0.30,)
 
 _MIN_Y = {}
 
@@ -127,14 +144,14 @@ def depart_state(t):
     Returns (forma y, heading yaw in raea).  south is yaw PI."""
     t0 = 0.7
     if t <= t0:
-        return CAR_PARK[1], math.pi
+        return CAR_PARK[1], CAR_YAW
     x = t - t0
     a, vmax = 2.2, 7.2
     if x < a:
         d = 0.5 * (vmax / a) * x * x
     else:
         d = 0.5 * vmax * a + vmax * (x - a)
-    return CAR_PARK[1] - d, math.pi
+    return CAR_PARK[1] - d, CAR_YAW
 
 def raea(x, y, zup):
     return (x, zup, -y)
@@ -167,7 +184,7 @@ def keyed(keys, t):
 
 def build():
     shots = [{"name": n, "from": f, "dur": d, "lens": lens} for (n, f, d, lens) in SHOT_DEF]
-    cam, car, man, driver = [], [], [], []
+    cam, car, man, driver, door = [], [], [], [], []
     crowd = {c[0]: [] for c in CROWD}
 
     for f in range(FRAMES):
@@ -179,7 +196,7 @@ def build():
             c, tg = SHOT1
             y = CAR_PARK[1] + (56.40 - car_progress(t))
             carpos = raea(CAR_PARK[0], y, 0.0)
-            caryaw = math.pi
+            caryaw = CAR_YAW
             manpos = raea(*START)
             manyaw = math.pi / 2
             clip = "Stand"
@@ -191,7 +208,7 @@ def build():
             t = (f - SH2) / FPS
             c, tg = keyed(SHOT2_KEYS, t)
             carpos = raea(CAR_PARK[0], CAR_PARK[1], 0.0)
-            caryaw = math.pi
+            caryaw = CAR_YAW
             if t < WAIT_T:
                 p, clip = 0.0, "Stand"
                 pos = PATH[0]
@@ -217,6 +234,17 @@ def build():
             manpos = m
             manyaw = math.pi / 2
             drv = t >= S0 + 0.7
+            # the door: shut until his hand is on it, open through the sit, shut before he settles
+            o0, o1 = W1 + 1.0, W1 + 1.6
+            c0, c1 = S0 + SIT_T + 0.05, S0 + SIT_T + 0.45
+            if t < o0 or t >= c1:
+                dang = 0.0
+            elif t < o1:
+                dang = DOOR_OPEN * smooth((t - o0) / (o1 - o0))
+            elif t < c0:
+                dang = DOOR_OPEN
+            else:
+                dang = DOOR_OPEN * (1.0 - smooth((t - c0) / (c1 - c0)))
         else:
             si = 2
             t = (f - SH3) / FPS
@@ -224,7 +252,7 @@ def build():
             carpos = raea(CAR_PARK[0], y, 0.0)
             c = raea(-2.40, y + 9.0, 1.78)
             tg = raea(-3.30, y - 0.5, 1.00)
-            manpos = (SEAT[0], SEAT[2], -y)
+            manpos = (SEAT[0], SEAT[2], -(y + SEAT[1] - CAR_PARK[1]))
             manyaw = math.pi / 2
             clip = "Drive"
             drv = True
@@ -232,6 +260,7 @@ def build():
         cam.append({"cam": c, "target": tg, "shot": si,
                     "man_visible": man_visible, "car_visible": car_visible})
         car.append([carpos[0], carpos[1], carpos[2], caryaw])
+        door.append(dang if si == 1 else 0.0)
         def pose_of(clipname, phase):
             if clipname == "Walk":
                 return "Walk%d" % (int(phase / (WALK_CYCLE / 4)) % 4)
@@ -250,9 +279,11 @@ def build():
                               "clip": clip2, "pose": cpose})
     face_and_ground(man, car)
     return {"fps": FPS, "frames": FRAMES, "shots": shots, "cam": cam, "car": car,
-            "man": man, "driver": driver, "crowd": crowd,
+            "man": man, "driver": driver, "crowd": crowd, "door": door,
             "cast": {c[0]: {"glb": c[1], "clip": c[6]} for c in CROWD},
-            "car_box": {"half_len": CAR_L / 2, "half_w": CAR_W / 2, "height": CAR_H}}
+            "car_box": {"half_len": CAR_L / 2, "half_w": CAR_W / 2, "height": CAR_H,
+                        "door": {"part": "car_door_w", "hinge": DOOR_HINGE, "open_deg": DOOR_OPEN},
+                        "seat": {"passenger": SEAT_LOCAL}}}
 
 FOOT_CLIPS = ("Stand", "Walk", "Reach")
 

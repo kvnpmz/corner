@@ -72,19 +72,17 @@ function Street() {
   );
 }
 
-function CarBody() {
+// the wedge coupe: body (aperture cut) + the passenger door leaf, whose glb origin IS the hinge
+// (car/cut_west_door.py), swung about +Y by blocking.json's per-frame door angle.
+function CarBody({ door }: { door: number }) {
+  const h = DATA.car_box.door.hinge as V3;
   return (
     <>
-      <Model name="car" src={staticFile("car.glb")}>
-        <Surface name="car_paint" material="car_paint" />
-        <Surface name="metal" material="metal_trim" />
-        <Surface name="metal" material="metal_hubcap" />
-        <Surface name="kerb" material="metal_tyre" tint="#4A4744" />
-        <StandardMaterial material="carglass" base_color="#8CA0B0"
-          alpha_mode={{ Blend: 0.45 }} perceptual_roughness={1} metallic={0} reflectance={0} />
-        <StandardMaterial material="taillight" base_color="#5A1512" perceptual_roughness={1}
-          metallic={0} />
-      </Model>
+      <Model name="car" src={staticFile("car.glb")} />
+      <Entity transform={Transform.fromXyz(...h)
+        .withRotation(Quat.fromEuler("XYZ", 0, (door * Math.PI) / 180, 0))}>
+        <Model name="car_door_w" src={staticFile("car_door_w.glb")} allowOverlap />
+      </Entity>
     </>
   );
 }
@@ -94,7 +92,7 @@ function CarAt({ f }: { f: number }) {
   return (
     <Entity transform={Transform.fromXyz(c[0], c[1], c[2])
       .withRotation(Quat.fromEuler("XYZ", 0, c[3], 0))}>
-      <CarBody />
+      <CarBody door={DATA.door[f]} />
     </Entity>
   );
 }

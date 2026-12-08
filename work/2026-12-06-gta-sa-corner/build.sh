@@ -19,12 +19,13 @@ $PY kit/blocking.py | tee evidence/blocking.txt
 
 $FORMA eval --scene --out media/set_raw.glb set.forma > out/forma-set.txt
 $FORMA eval --scene --out media/cards_raw.glb cards.forma > out/forma-cards.txt
-$FORMA eval --scene --out media/car_raw.glb car.forma > out/forma-car.txt
 
-$PY kit/uvbake.py media/set_raw.glb media/cards_raw.glb media/car_raw.glb | tee evidence/uvbake.txt
+$PY kit/uvbake.py media/set_raw.glb media/cards_raw.glb | tee evidence/uvbake.txt
 mv media/set_raw.glb media/set.glb
 mv media/cards_raw.glb media/cards.glb
-mv media/car_raw.glb media/car.glb
+# the car is the wedge coupe with the cut passenger door (car/cut_west_door.py), not car.forma
+cp car/car_body.glb media/car.glb
+cp car/car_door_w.glb media/car_door_w.glb
 
 rm -rf out/eng && mkdir -p out/eng
 $RAEA render edit.tsx -o out/eng --w 540 --h 960 --fps 30 --frames 900 --quality master \
