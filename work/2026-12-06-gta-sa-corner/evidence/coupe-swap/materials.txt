@@ -1,0 +1,2 @@
+glb materials: ['car_bumper', 'car_grille', 'car_handle', 'car_hinge', 'car_lid', 'car_paint', 'car_seam', 'car_sill', 'car_swing', 'car_taillight', 'car_wing', 'carglass', 'carpillar', 'metal_hubcap', 'metal_tyre']
+unbound: []

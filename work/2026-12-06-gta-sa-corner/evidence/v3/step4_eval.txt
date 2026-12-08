@@ -1,0 +1,10 @@
+OK [74.82ms] parts=4
+- car_body: V=22656 F=22562 WT=ok NM=0 B=0 g=0 vol=6.523 bbox=[-0.95,-2.25,0.12]..[0.95,2.25,1.49] size=[1.90,4.50,1.36]
+  tags: bottom(1) loft(22560) top(1)
+- car_glass: V=364 F=724 WT=ok NM=0 B=0 g=0 vol=0.976 bbox=[-0.96,-0.78,1.04]..[0.96,1.02,1.50] size=[1.92,1.80,0.46]
+  tags: back(55) bottom(30) front(54) left(4) loft(548) right(4) top(29)
+- car_hubs: V=112 F=64 WT=ok NM=0 B=0 g=0 vol=0.044 bbox=[-1.21,-1.59,0.11]..[1.21,1.59,0.71] size=[2.42,3.18,0.60]
+  tags: bottom(4) side(56) top(4)
+- car_tyres: V=160 F=88 WT=ok NM=0 B=0 g=0 vol=0.831 bbox=[-1.20,-1.71,0.00]..[1.20,1.71,0.82] size=[2.40,3.42,0.82]
+  tags: bottom(4) side(80) top(4)
+diff: +car_body (vol=6.523); +car_glass (vol=0.976); +car_hubs (vol=0.044); +car_tyres (vol=0.831)

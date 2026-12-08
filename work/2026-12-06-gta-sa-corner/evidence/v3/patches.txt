@@ -1,0 +1,38 @@
+patches: PLAN-hero-coupe-v3.md 7 step 0 / 0.0 MANDATORY INSTRUMENTS
+
+STATUS ON ARRIVAL (03:12 session start): both patches were ALREADY PRESENT IN THE WORKING TREE.
+A plain `git apply` fails with "patch does not apply"; `git apply --check --reverse` succeeds on
+BOTH:
+
+    $ cd /workspace
+    $ git apply --check --reverse work/2026-12-06-gta-sa-corner/evidence/PROPOSED-glbmesh.patch
+    glbmesh: already applied
+    $ git apply --check --reverse work/2026-12-06-gta-sa-corner/evidence/PROPOSED-car_audit.patch
+    car_audit: already applied
+
+So STOP CRITERION 1's precondition is met: the instrument code is the patched code.  Verified by
+reading the source, not by assuming:
+
+    kit/glbmesh.py:  `triangles()` builds `mesh_nodes` and names each output from
+                     `js["nodes"][ni].get("name")`; `unique_edges()` uses `exact_point_ids()`.
+    kit/car_audit.py: `islands()` uses `glbmesh.exact_point_ids()`;
+                     `ends` = (("nose", body_hi[2]), ("tail", body_lo[2])).
+
+FUNCTIONAL TEST (the one PLAN 7 step 0 asks for): `python3 kit/car_audit.py media/car.glb` now
+prints READABLE names.  Before the patch the 16 build helpers came back unreadable; now the table
+is 26 names, all of them the file's own part names:
+
+    car_apillar  car_backlight  car_body  car_bonnet  car_bpillar  car_bumper_nose
+    car_bumper_tail  car_cowl  car_deck  car_deck_seam  car_glass_band  car_hub_fl
+    car_hub_fr  car_hub_rl  car_hub_rr  car_lights  car_roof  car_sill  car_tail
+    car_taillights  car_tyre_fl  car_tyre_fr  car_tyre_rl  car_tyre_rr  car_windscreen
+    car_wing
+
+No `a1`..`e1`, no `nodeNN`, no `meshNN`.  Nose/tail are also un-swapped: the nose bumper is the
+part at the -y end and the tail bumper at +y, which is what the body's own bbox says.
+
+Full first-run transcript (26-part table, contact list, and the R3/R4 checks) is the output of
+`python3 kit/car_audit.py media/car.glb`; it is reproduced in this session's step-0 read and its
+final form for the NEW car is evidence/v3/step5_car_audit.txt.
+
+VERDICT: patches are applied and the names are readable.  Proceeded to step 2.

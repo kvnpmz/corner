@@ -18,13 +18,32 @@
 /evidence/**/*.jpg
 /evidence/**/*.jpeg
 
-# comparison copies made by hand for one-off renders
+# per-session evidence screenshots and one-off glb copies
+/car-evidence/
+/evidence/**/*.glb
+/evidence/**/*.mp4
+
+# build products of build.sh (regenerated every run)
+/media/*_raw.glb
+/media/car.glb
+/media/car_old.glb
+/media/car_v3.glb
+/media/car_closed.glb
+/media/car_open.glb
 /media/car_forma_cmp.glb
 /media/car_wedge_cmp.glb
+/media/cards.glb
+/media/set.glb
 
-# python cruft
+# per-pose cast glbs, written by cast_export.py every build
+/media/cast/*_*.glb
+/media/cast/_marker_*.glb
+/media/cast/_orig.glb
+
+# python cruft and editor leftovers
 __pycache__/
 *.pyc
+*.orig-*
 
 # local logs and test artefacts
 *.log

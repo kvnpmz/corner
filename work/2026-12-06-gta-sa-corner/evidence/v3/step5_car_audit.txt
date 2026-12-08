@@ -1,0 +1,44 @@
+car_audit: media/car_v3.glb
+part           material        tris  edges   open    nm islands
+car_body       car_paint      45308  67962      0     0       1
+car_bumper_nose car_bumper        12     18      0     0       1
+car_bumper_tail car_bumper        12     18      0     0       1
+car_deck_seam  car_seam          12     18      0     0       1
+car_glass      carglass         724   1086      0     0       1
+car_grille     car_grille        52     78      0     0       3
+car_hinge      car_hinge         12     18      0     0       1
+car_hubs       metal_hubcap     208    312      0     0       4
+car_swing      car_swing         12     18      0     0       1
+car_taillights car_taillight     24     36      0     0       2
+car_trim       car_sill          60     90      0     0       5
+car_tyres      metal_tyre       304    456      0     0       4
+car_wing       car_wing          44     66      0     0       1
+
+contact (nearest other part):
+  car_body       0.007 m from car_glass
+  car_bumper_nose 0.036 m from car_body   <-- FLOATING
+  car_bumper_tail 0.077 m from car_body   <-- FLOATING
+  car_deck_seam  0.024 m from car_body   <-- FLOATING
+  car_glass      0.007 m from car_body
+  car_grille     0.046 m from car_body   <-- FLOATING
+  car_hinge      0.016 m from car_swing
+  car_hubs       0.008 m from car_body
+  car_swing      0.016 m from car_hinge
+  car_taillights 0.100 m from car_wing   <-- FLOATING
+  car_trim       0.010 m from car_body
+  car_tyres      0.011 m from car_body
+  car_wing       0.019 m from car_body
+
+wheels: 4  arches: [('left', 'cut'), ('left', 'cut'), ('right', 'cut'), ('right', 'cut')]
+nose parts beyond body: ['car_bumper_nose']   tail parts beyond body: ['car_bumper_tail', 'car_taillights']   wing: ['car_swing', 'car_wing']
+bbox: [-1.788  0.    -2.335] .. [1.215 1.54  2.315]  size [3.003 1.54  4.65 ]
+PASS  R3_open_edges_zero
+FAIL  R3_no_floating_parts
+PASS  R4_wheels_4
+PASS  R4_arch_cut_at_every_wheel
+PASS  R4_bumper_at_nose
+PASS  R4_bumper_at_tail
+PASS  R4_boot_deck_or_deck_seam
+FAIL  R4_wing_above_body
+PASS  R4_named_parts_ge_6
+car_audit: R3 FAIL   R4 FAIL   (7/9)

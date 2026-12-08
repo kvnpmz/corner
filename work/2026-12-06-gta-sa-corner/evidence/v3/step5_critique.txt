@@ -1,0 +1,51 @@
+OK [79.99ms] parts=13
+- car_body: V=22656 F=22562 WT=ok NM=0 B=0 g=0 vol=6.572 bbox=[-0.95,-2.25,0.12]..[0.95,2.25,1.49] size=[1.90,4.50,1.36]
+  tags: bottom(1) loft(22560) top(1)
+- car_bumper_nose: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.076 bbox=[-0.70,-2.31,0.21]..[0.70,-2.02,0.39] size=[1.40,0.30,0.18]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- car_bumper_tail: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.085 bbox=[-0.79,2.04,0.21]..[0.79,2.33,0.39] size=[1.58,0.30,0.18]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- car_deck_seam: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.001 bbox=[-0.70,1.19,1.02]..[0.70,1.22,1.04] size=[1.40,0.03,0.02]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- car_glass: V=364 F=724 WT=ok NM=0 B=0 g=0 vol=0.976 bbox=[-0.96,-0.78,1.04]..[0.96,1.02,1.50] size=[1.92,1.80,0.46]
+  tags: back(55) bottom(30) front(54) left(4) loft(548) right(4) top(29)
+- car_grille: V=32 F=52 WT=ok NM=0 B=0 g=0 vol=0.007 bbox=[-0.59,-2.27,0.24]..[0.59,-1.82,0.69] size=[1.18,0.45,0.46]
+  tags: back(8) bottom(8) front(8) left(10) right(10) top(8)
+- car_hinge: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.002 bbox=[-0.97,-0.57,0.40]..[-0.90,-0.50,0.74] size=[0.07,0.07,0.34]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- car_hubs: V=112 F=64 WT=ok NM=0 B=0 g=0 vol=0.481 bbox=[-1.22,-1.59,0.11]..[1.22,1.59,0.71] size=[2.43,3.18,0.60]
+  tags: bottom(4) side(56) top(4)
+- car_swing: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.009 bbox=[-1.79,-0.51,0.40]..[-0.90,-0.30,0.74] size=[0.89,0.22,0.34]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- car_taillights: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.012 bbox=[-0.98,2.21,0.70]..[0.98,2.29,0.94] size=[1.96,0.07,0.24]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- car_trim: V=40 F=30 WT=ok NM=0 B=0 g=0 vol=0.025 bbox=[-0.97,-0.96,0.13]..[0.94,0.96,0.92] size=[1.92,1.92,0.79]
+  tags: back(5) bottom(5) front(5) left(5) right(5) top(5)
+- car_tyres: V=160 F=88 WT=ok NM=0 B=0 g=0 vol=0.831 bbox=[-1.20,-1.71,0.00]..[1.20,1.71,0.82] size=[2.40,3.42,0.82]
+  tags: bottom(4) side(80) top(4)
+- car_wing: V=24 F=44 WT=ok NM=0 B=0 g=0 vol=0.027 bbox=[-0.85,1.93,0.98]..[0.85,2.23,1.54] size=[1.70,0.30,0.56]
+  tags: back(6) bottom(18) front(6) left(6) right(6) top(2)
+diff: +car_body (vol=6.572); +car_bumper_nose (vol=0.076); +car_bumper_tail (vol=0.085); +car_deck_seam (vol=0.001); +car_glass (vol=0.976); +car_grille (vol=0.007); +car_hinge (vol=0.002); +car_hubs (vol=0.481); +car_swing (vol=0.009); +car_taillights (vol=0.012); +car_trim (vol=0.025); +car_tyres (vol=0.831); +car_wing (vol=0.027)
+lint[WARN|EXTREME_ASPECT]: car_deck_seam: extreme aspect ratio (63.6:1 > 20.0:1)
+lint[WARN|FLOATING_SHELL]: car_grille: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: car_hubs: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: car_taillights: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|EXTREME_ASPECT]: car_taillights: extreme aspect ratio (28.0:1 > 20.0:1)
+lint[WARN|FLOATING_SHELL]: car_trim: 5 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: car_tyres: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: car_body<->car_bumper_nose: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_bumper_tail: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_deck_seam: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_glass: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_grille: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_hinge: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_hubs: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_swing: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_taillights: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_trim: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_tyres: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_body<->car_wing: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_bumper_nose<->car_grille: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_hinge<->car_swing: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_hubs<->car_tyres: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: car_trim<->car_tyres: parts volumetrically interpenetrate (add clearance or boolean-union)

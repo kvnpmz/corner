@@ -1,0 +1,23 @@
+--- a/work/2026-12-06-gta-sa-corner/kit/car_audit.py
++++ b/work/2026-12-06-gta-sa-corner/kit/car_audit.py
+@@ -49,9 +49,7 @@
+     """connected components of a triangle soup, welded at 1e-5 m."""
+     if len(T) == 0:
+         return []
+-    P = np.round(T.reshape(-1, 3) / 1e-5).astype(np.int64)
+-    K = (P[:, 0] * 73856093) ^ (P[:, 1] * 19349663) ^ (P[:, 2] * 83492791)
+-    tri = K.reshape(-1, 3)
++    tri = glbmesh.exact_point_ids(T.reshape(-1, 3)).reshape(-1, 3)
+     parent = {}
+ 
+     def find(a):
+@@ -207,8 +205,7 @@
+     body_lo, body_hi = glbmesh.bbox(body)
+     BUMPER_H, BUMPER_W, BUMPER_BAND = 0.14, 0.60, 0.10
+     ends = {}
+-    for nm_end, sgn in (("nose", -1.0), ("tail", +1.0)):
+-        end_z = body_lo[2] if sgn < 0 else body_hi[2]
++    for nm_end, end_z in (("nose", body_hi[2]), ("tail", body_lo[2])):
+         far = []
+         for n in names:
+             if n == body_name or "tyre" in n:

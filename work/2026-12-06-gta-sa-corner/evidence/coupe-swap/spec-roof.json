@@ -1,0 +1,4 @@
+{"units": "m", "tol": 0.002,
+ "parts": {"car_roof": {"dims": [1.375, 0.600, 0.0505], "solids": 1, "attached_to": ["car_body"]}},
+ "expect_embedded": [["car_roof", "car_body"]],
+ "ground": false}

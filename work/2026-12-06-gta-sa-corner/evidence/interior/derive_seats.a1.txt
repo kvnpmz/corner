@@ -1,0 +1,6 @@
+CAR_L (z) 4.6500   CAR_W (x) 1.9600   CAR_H (y) 1.5400
+body underside y=0.1250  roof top y=1.4850  half width x=0.9500
+  station z=+0.16  crown y=1.4849
+  station z=+0.00  crown y=nan
+car_swing (door leaf) x[0.890,0.920] z[-0.500,0.400]  flank=+x  z-centre -0.0500
+car_hinge x[0.895,0.965] z[-0.570,-0.500] flank=+x

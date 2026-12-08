@@ -1,0 +1,6 @@
+OK [8.15ms] parts=2
+- car_body: V=1728 F=1698 WT=ok NM=0 B=0 g=0 vol=7.890 bbox=[-0.96,-2.25,0.12]..[0.96,2.25,1.50] size=[1.92,4.50,1.37]
+  tags: bottom(1) loft(1696) top(1)
+- car_glass: V=128 F=98 WT=ok NM=0 B=0 g=0 vol=1.014 bbox=[-0.96,-0.78,1.04]..[0.96,1.02,1.50] size=[1.92,1.80,0.45]
+  tags: bottom(1) loft(96) top(1)
+diff: +car_body (vol=7.890); +car_glass (vol=1.014)

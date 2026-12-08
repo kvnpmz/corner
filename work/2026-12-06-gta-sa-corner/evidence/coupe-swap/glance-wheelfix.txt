@@ -1,0 +1,24 @@
+
+################################################################################
+# RE-RUN AFTER THE WHEEL FIX (2026-12-08 11:0x)
+# Wheels moved from centre x +-1.00 to +-0.72 (outer face 1.20 -> 0.92, inside the
+# 0.950 body flank).  media/car.glb sha now dad65836... ; master 1170 frames.
+################################################################################
+
+CALL 1 (same command, new master)
+  glance evidence/coupe-swap/frames/f03.png -q "What vehicle is this? One sentence. Then: is it a low wedge coupe, or a pickup / sedan?"
+ANSWER (verbatim):
+  "This is a light blue, blocky pickup truck rendered in a voxel style. \n\nBased on the options provided, it is a **pickup**."
+
+CALL 2 (same command, new master)
+  glance evidence/coupe-swap/frames/f02.png evidence/coupe-swap/frames/f04.png -q "Same vehicle in both? Name the body style in one phrase for each."
+ANSWER (verbatim):
+  "Yes, it is the same vehicle in both images. \n\n*   **Image 1:** Classic sedan\n*   **Image 2:** Vintage coupe"
+
+Unchanged conclusion: f03/f04 still come from shot 2, whose camera crops the car to its rear
+corner (measured: car spans screen x 520..722 of 720).  The wheel fix did not change that, and it
+was not expected to.  Shot-3 framing and zoomed crops name a coupe.
+
+WHEEL CHECK on the DELIVERED master (master frame 1120, zoom 3x):
+  "Based on the image, the wheels are **inside** the body's outer edges. \n\nThe body style appears
+   to be a **sedan**."

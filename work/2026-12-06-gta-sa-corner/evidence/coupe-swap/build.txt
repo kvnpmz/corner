@@ -1,0 +1,154 @@
+stucco_lit     rgb  256px  2.4 m  seam x1.01 its own variation (4.2/255 vs 4.1)
+stucco_warm    rgb  256px  2.4 m  seam x1.03 its own variation (4.2/255 vs 4.1)
+stucco_green   rgb  256px  2.4 m  seam x1.03 its own variation (4.2/255 vs 4.0)
+stucco_pink    rgb  256px  2.4 m  seam x1.08 its own variation (4.3/255 vs 4.0)
+brick          rgb  256px  1.2 m  seam x1.71 its own variation (11.2/255 vs 6.5)
+asphalt        rgb  256px  3.0 m  seam x1.02 its own variation (4.5/255 vs 4.5)
+pavement       rgb  256px  2.0 m  seam x1.04 its own variation (4.3/255 vs 4.1)
+kerb           rgb  256px  1.0 m  seam x1.02 its own variation (3.9/255 vs 3.9)
+clapboard      rgb  256px  1.5 m  seam x0.99 its own variation (4.0/255 vs 4.3)
+corrugated     rgb  256px  1.2 m  seam x1.26 its own variation (5.2/255 vs 4.1)
+tile_floor     rgb  256px  1.2 m  seam x0.49 its own variation (2.8/255 vs 5.7)
+wallpaper      rgb  256px  1.6 m  seam x0.98 its own variation (4.2/255 vs 4.4)
+dirt           rgb  256px  2.0 m  seam x1.23 its own variation (6.8/255 vs 5.6)
+signband       rgb  256px  2.0 m  seam x1.07 its own variation (5.0/255 vs 4.7)
+car_paint      rgb  256px  1.6 m  seam x0.99 its own variation (3.9/255 vs 4.0)
+metal          rgb  256px  1.0 m  seam x1.07 its own variation (4.5/255 vs 4.2)
+bark           rgb  256px  1.2 m  seam x1.01 its own variation (4.3/255 vs 4.3)
+roadline       rgb  256px  2.6 m  seam x1.07 its own variation (8.8/255 vs 8.2)
+awning         rgb  256px  1.6 m  seam x1.04 its own variation (4.2/255 vs 8.8)
+window_upper   rgb  256px  1.5 m  seam x5.81 its own variation (32.0/255 vs 5.5)
+window_shop    rgb  256px  2.6 m  seam x0.99 its own variation (4.5/255 vs 4.7)
+door           rgb  256px  2.2 m  seam x11.24 its own variation (52.5/255 vs 4.7)
+palm_frond     rgba  512px  2.6 m  seam x6.65 its own variation (28.0/255 vs 4.2)
+shrub          rgba  256px  1.4 m  seam x0.45 its own variation (1.1/255 vs 2.4)
+grass          rgba  256px  1.2 m  seam x0.25 its own variation (3.0/255 vs 11.8)
+sky            rgb   64px  90.0 m  seam x37.03 its own variation (70.0/255 vs 1.9)
+
+wrap: worst edge/internal ratio 1.71 (1.00 = the seam is no worse than the interior)
+wrap: 18 tiled surfaces all periodic; 8 cards/sky exempt (their edges are meant to differ)
+geometry: 3965 solids, 15 materials
+distinct prop kinds in the set: 8 ['bench', 'bin', 'bollard', 'crate', 'drain', 'lamp', 'palm', 'set_car_east']
+placed blocks: 12 (min height 14.05 m, max 17.25 m)
+floating parts: 0 []
+props in the traffic lane: 0 []
+same-material overlaps (z-fight risk): 0 []
+triangles (boxes only, before cards): 47580
+blocking.json: 1170 frames, 930 KB
+frame shot       subject bbox / height fraction          car bbox / area
+   0 arrival      307  647  320  755 h 0.08   276  664  287  686 a    249
+  60 arrival      307  647  320  755 h 0.08   276  664  287  686 a    249
+ 120 arrival      307  647  320  755 h 0.08   284  666  299  694 a    433
+ 180 arrival      307  647  320  755 h 0.08   307  670  334  718 a   1294
+ 240 arrival      307  647  320  755 h 0.08   340  676  389  756 a   3923
+ 300 arrival      307  647  320  755 h 0.08   340  676  389  756 a   3923
+ 329 arrival      307  647  320  755 h 0.08   340  676  389  756 a   3923
+ 340 walk         155  430  225  886 h 0.36   562  556  760  947 a  77284
+ 420 walk         288  438  341  888 h 0.35   443  561  604  901 a  54794
+ 500 walk         508  436  576  917 h 0.38   404  566  558  894 a  50638
+ 560 walk         525  451  589  887 h 0.34   393  571  546  896 a  49694
+ 659 walk         465  506  508  828 h 0.25   387  573  544  907 a  52210
+ 660 walk         465  506  508  828 h 0.25   387  573  544  907 a  52323
+ 700 walk         467  504  511  835 h 0.26   387  573  550  920 a  56701
+ 760 walk         468  504  512  837 h 0.26   387  573  551  922 a  57571
+ 820 walk         468  504  512  837 h 0.26   387  573  551  922 a  57571
+ 899 departure    299  529  328  797 h 0.21   319  578  431  870 a  32651
+film: 1170 frames from blocking.json | plan R8 expects 1170 | MATCH
+carl    tris  3324  head/height 1/7.00  foot y 0.0000  open-edges 48/5010  751 KB  baked 31
+lenny   tris  3324  head/height 1/7.00  foot y 0.0000  open-edges 48/5010  750 KB  baked 23
+driver  tris  3324  head/height 1/7.00  foot y 0.0000  open-edges 48/5010  750 KB  baked 4
+wes     tris  3324  head/height 1/7.00  foot y 0.0000  open-edges 48/5010  751 KB  baked 24
+rosa    tris  3324  head/height 1/7.00  foot y 0.0000  open-edges 48/5010  751 KB  baked 23
+media/set_raw.glb: 1485 meshes, world-scale UVs, 9871.8 KB
+media/cards_raw.glb: 563 meshes, world-scale UVs, 1140.1 KB
+media/car_raw.glb: 18 meshes, world-scale UVs, 4970.4 KB
+grading 1170 frames with 12 workers
+  200/1170
+  400/1170
+  600/1170
+  800/1170
+  1000/1170
+graded: 1170 frames in out/graded
+encode: complete on attempt 1 (1170 frames, decodes clean)
+PASS  fmt_1170_30_h264_yuv420p_silent
+PASS  building_height_ge_12m
+PASS  sky_le_25pct_both_wides
+PASS  car_last_third_shot1
+PASS  car_absent_first_10pct_shot1
+PASS  subject_90pct_shot2
+PASS  subject_travel_ge_12pct
+PASS  car_95pct_shot3
+PASS  driver_in_car_shot3
+PASS  five_figures_60pct_wides
+PASS  three_depth_bands
+PASS  sat_0.26_0.40
+PASS  p50_90_140
+PASS  flat_le_0.40
+PASS  no_black_quad_shot2
+{
+ "sat": [
+  0.271,
+  0.31
+ ],
+ "p50": [
+  95.3,
+  138.9
+ ],
+ "flat": [
+  0.1479,
+  0.2606
+ ],
+ "sky_s1": [
+  0.116,
+  0.1161
+ ],
+ "sky_s3": [
+  0.1022,
+  0.1818
+ ],
+ "car_s1_end": [
+  3920,
+  3920,
+  3920
+ ],
+ "subj_found": [
+  18,
+  18
+ ],
+ "travel": 0.606,
+ "car_s3": [
+  10,
+  10
+ ],
+ "drv_s3": [
+  10,
+  10
+ ],
+ "fig5": [
+  11,
+  11
+ ],
+ "bands": [
+  "far",
+  "mid",
+  "near"
+ ],
+ "heights": [
+  14.05,
+  17.25
+ ]
+}
+gate: 15/15
+A1  PASS  {"note": "per-frame static bake; this raea build does not play clips (plan \u00a78 fallback)"}
+B1  PASS  {"worst_slide": 0.00735456597892184, "sides": {"L": {"world_spread": 0.007354565978921729, "stance_frames": 12, "contact_vs_clip": 0.00731768553779516, "ground_rate": 1.3721821289352794}, "R": {"world_spread": 0.00735456597892184, "stance_frames": 12, "contact_vs_clip": 0.00731768553779516, "ground_rate": 1.3721821289352794}}}
+B2  PASS  {"lowest": 0.00159266561067202}
+B3  PASS  {"speed": 1.361312637674614, "speed_clip": 1.3636363636363638, "speed_feet": 1.3589889117128644, "clip_travel": 1.353, "timed_to": "treadmill 1.361 m/s (kit/blocking.py WALK_SPEED); the baked clip travels 1.353 m/s, so the film needs a render-time transport of 1.01 x the clip phase to walk at the treadmill speed", "planted_s": 0.36666666666666664, "step": 0.5, "stance": 0.5}
+B4  PASS  {"range": 0.04408859190632619}
+B5  PASS  {"yaw_swing": 0.0}
+B6  PASS  {"hips": 4.5, "chest": 3.0, "arm": 21.77607172138052}
+B7  PASS  {"frac": 1.0}
+C1  PASS  {"carl": {"hip": 0.45, "soles": -0.0573257510741197, "hip_over_soles": 0.5073257510741197, "crown": 1.3421017955441334, "crown_above_hip": 0.8921017955441335}, "driver": {"hip": 0.45, "soles": -0.0573257510741197, "hip_over_soles": 0.5073257510741197, "crown": 1.28263506918337, "crown_above_hip": 0.8326350691833699}}
+C2  FAIL  {"crown": 1.3421017955441334, "roof_under_now": 1.434, "roof_src": "car_roof part underside", "roof_respecified": 1.35, "level1_world_pass": true, "blocked_on_car": false, "in_shot": {"driver": {"verdict": "fail", "min_gap_px": -39.9, "frames": 73}, "carl": {"verdict": "fail", "min_gap_px": -27.3, "frames": 73}}, "note": "verdict = IN SHOT (crown pixel vs the projected car_roof, blocking.json's own camera): kit/_coupe.py cabin_check, on the pose glbs in media/cast.  The car session re-exported the 1.40 roof (media/car.glb roof underside now 1.434 m, crown +1.342), and through the shot-2/3 cameras the seated crowns now project -39.9 px (driver) and -27.3 px (walker) ABOVE that roofline - a head-in-the-roof defect in the car's cabin shape, not a pose: the pose is unchanged and level 1 (world) passes.  Red until the car session re-shapes the cabin or the seats drop.  Reported, not tuned here."}
+C3  PASS  {"walker_clip": "Walk", "note": "C3's in-shot half (walker removed at the sit) is blocking.py's"}
+C6  PASS  {"walker": "carl", "sitter": "driver", "roster": ["carl", "carl2", "lenny", "rosa", "rosa2", "wes"]}
+anim_gate: FAIL (11/12)

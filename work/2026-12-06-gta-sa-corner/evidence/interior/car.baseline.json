@@ -1,0 +1,1450 @@
+{
+  "ok": true,
+  "file": "car_v3.forma",
+  "spec": null,
+  "baseline": null,
+  "tolerance": 0.0001,
+  "expected_changes": [],
+  "expected_change_failures": [],
+  "metrics": {
+    "overall": {
+      "bbox_min": [
+        -0.98,
+        -2.315,
+        0.0
+      ],
+      "bbox_max": [
+        0.98,
+        2.335,
+        1.54
+      ],
+      "size": [
+        1.96,
+        4.65,
+        1.54
+      ],
+      "volume": 9.12925089281603,
+      "parts": 14
+    },
+    "parts": {
+      "car_body": {
+        "volume": 6.571756446541628,
+        "bbox_min": [
+          -0.9500000000000001,
+          -2.25,
+          0.12499999999999988
+        ],
+        "bbox_max": [
+          0.9499999999999998,
+          2.25,
+          1.4850191717380918
+        ],
+        "size": [
+          1.9,
+          4.5,
+          1.360019171738092
+        ],
+        "components": 1,
+        "tags": {
+          "bottom": 1,
+          "loft": 22560,
+          "top": 1
+        }
+      },
+      "car_bumper_nose": {
+        "volume": 0.07559999999999997,
+        "bbox_min": [
+          -0.7,
+          -2.315,
+          0.21
+        ],
+        "bbox_max": [
+          0.7,
+          -2.015,
+          0.39
+        ],
+        "size": [
+          1.4,
+          0.2999999999999998,
+          0.18000000000000002
+        ],
+        "components": 1,
+        "tags": {
+          "back": 1,
+          "bottom": 1,
+          "front": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        }
+      },
+      "car_bumper_tail": {
+        "volume": 0.08531999999999997,
+        "bbox_min": [
+          -0.79,
+          2.035,
+          0.21
+        ],
+        "bbox_max": [
+          0.79,
+          2.335,
+          0.39
+        ],
+        "size": [
+          1.58,
+          0.2999999999999998,
+          0.18000000000000002
+        ],
+        "components": 1,
+        "tags": {
+          "back": 1,
+          "bottom": 1,
+          "front": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        }
+      },
+      "car_deck_seam": {
+        "volume": 0.0009239999999999855,
+        "bbox_min": [
+          -0.7,
+          1.1900000000000002,
+          1.0190000000000001
+        ],
+        "bbox_max": [
+          0.7,
+          1.22,
+          1.041
+        ],
+        "size": [
+          1.4,
+          0.029999999999999805,
+          0.021999999999999797
+        ],
+        "components": 1,
+        "tags": {
+          "back": 1,
+          "bottom": 1,
+          "front": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        }
+      },
+      "car_glass": {
+        "volume": 0.9761380494569737,
+        "bbox_min": [
+          -0.9579000000000001,
+          -0.7800000000000002,
+          1.043
+        ],
+        "bbox_max": [
+          0.9578999999999999,
+          1.0200000000000002,
+          1.4985613853814175
+        ],
+        "size": [
+          1.9158,
+          1.8000000000000005,
+          0.45556138538141755
+        ],
+        "components": 1,
+        "tags": {
+          "back": 55,
+          "bottom": 30,
+          "front": 54,
+          "left": 4,
+          "loft": 548,
+          "right": 4,
+          "top": 29
+        }
+      },
+      "car_grille": {
+        "volume": 0.00703400000000001,
+        "bbox_min": [
+          -0.5900000000000001,
+          -2.27,
+          0.23700000000000002
+        ],
+        "bbox_max": [
+          0.5900000000000001,
+          -1.8199999999999998,
+          0.6940000000000001
+        ],
+        "size": [
+          1.1800000000000002,
+          0.4500000000000002,
+          0.4570000000000001
+        ],
+        "components": 3,
+        "tags": {
+          "back": 8,
+          "bottom": 8,
+          "front": 8,
+          "left": 10,
+          "right": 10,
+          "top": 8
+        }
+      },
+      "car_hinge": {
+        "volume": 0.0016660000000000032,
+        "bbox_min": [
+          -0.9650000000000001,
+          -0.5700000000000001,
+          0.3999999999999999
+        ],
+        "bbox_max": [
+          -0.895,
+          -0.5,
+          0.74
+        ],
+        "size": [
+          0.07000000000000006,
+          0.07000000000000006,
+          0.3400000000000001
+        ],
+        "components": 1,
+        "tags": {
+          "back": 1,
+          "bottom": 1,
+          "front": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        }
+      },
+      "car_hubs": {
+        "volume": 0.48109028993354874,
+        "bbox_min": [
+          -0.935,
+          -1.5924783736545471,
+          0.10999999999999999
+        ],
+        "bbox_max": [
+          0.935,
+          1.5924783736545471,
+          0.71
+        ],
+        "size": [
+          1.87,
+          3.1849567473090943,
+          0.6
+        ],
+        "components": 4,
+        "tags": {
+          "bottom": 4,
+          "side": 56,
+          "top": 4
+        }
+      },
+      "car_roof": {
+        "volume": 0.02564109881302204,
+        "bbox_min": [
+          -0.6887999999999999,
+          -0.10000000000000017,
+          1.4335
+        ],
+        "bbox_max": [
+          0.686379165543238,
+          0.5,
+          1.483954029988727
+        ],
+        "size": [
+          1.375179165543238,
+          0.6000000000000002,
+          0.050454029988727056
+        ],
+        "components": 1,
+        "tags": {
+          "bottom": 1,
+          "loft": 64,
+          "top": 1
+        }
+      },
+      "car_swing": {
+        "volume": 0.00918000000000001,
+        "bbox_min": [
+          -0.92,
+          -0.5,
+          0.3999999999999999
+        ],
+        "bbox_max": [
+          -0.89,
+          0.4,
+          0.74
+        ],
+        "size": [
+          0.030000000000000027,
+          0.9,
+          0.3400000000000001
+        ],
+        "components": 1,
+        "tags": {
+          "back": 1,
+          "bottom": 1,
+          "front": 1,
+          "left": 1,
+          "right": 1,
+          "top": 1
+        }
+      },
+      "car_taillights": {
+        "volume": 0.012096000000000044,
+        "bbox_min": [
+          -0.98,
+          2.215,
+          0.7
+        ],
+        "bbox_max": [
+          0.98,
+          2.285,
+          0.94
+        ],
+        "size": [
+          1.96,
+          0.07000000000000028,
+          0.24
+        ],
+        "components": 2,
+        "tags": {
+          "back": 2,
+          "bottom": 2,
+          "front": 2,
+          "left": 2,
+          "right": 2,
+          "top": 2
+        }
+      },
+      "car_trim": {
+        "volume": 0.025014900000000017,
+        "bbox_min": [
+          -0.973,
+          -0.96,
+          0.13249999999999998
+        ],
+        "bbox_max": [
+          0.9425,
+          0.96,
+          0.9225
+        ],
+        "size": [
+          1.9155,
+          1.92,
+          0.79
+        ],
+        "components": 5,
+        "tags": {
+          "back": 5,
+          "bottom": 5,
+          "front": 5,
+          "left": 5,
+          "right": 5,
+          "top": 5
+        }
+      },
+      "car_tyres": {
+        "volume": 0.8311321080708566,
+        "bbox_min": [
+          -0.92,
+          -1.71,
+          0.0
+        ],
+        "bbox_max": [
+          0.92,
+          1.71,
+          0.82
+        ],
+        "size": [
+          1.84,
+          3.42,
+          0.82
+        ],
+        "components": 4,
+        "tags": {
+          "bottom": 4,
+          "side": 80,
+          "top": 4
+        }
+      },
+      "car_wing": {
+        "volume": 0.026657999999999998,
+        "bbox_min": [
+          -0.8500000000000002,
+          1.9300000000000002,
+          0.98
+        ],
+        "bbox_max": [
+          0.8500000000000002,
+          2.23,
+          1.54
+        ],
+        "size": [
+          1.7000000000000004,
+          0.2999999999999998,
+          0.56
+        ],
+        "components": 1,
+        "tags": {
+          "back": 6,
+          "bottom": 18,
+          "front": 6,
+          "left": 6,
+          "right": 6,
+          "top": 2
+        }
+      }
+    }
+  },
+  "parts": {
+    "car_body": {
+      "bbox_max": [
+        0.9499999999999998,
+        2.25,
+        1.4850191717380918
+      ],
+      "bbox_min": [
+        -0.9500000000000001,
+        -2.25,
+        0.12499999999999988
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 45216,
+      "euler": 2,
+      "faces": 22562,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 6.571756446541628,
+      "size": [
+        1.9,
+        4.5,
+        1.360019171738092
+      ],
+      "surface_area": 28.983271125955188,
+      "tags": {
+        "bottom": 1,
+        "loft": 22560,
+        "top": 1
+      },
+      "tris": 45308,
+      "verts": 22656,
+      "volume": 6.571756446541628,
+      "watertight": true
+    },
+    "car_bumper_nose": {
+      "bbox_max": [
+        0.7,
+        -2.015,
+        0.39
+      ],
+      "bbox_min": [
+        -0.7,
+        -2.315,
+        0.21
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 12,
+      "euler": 2,
+      "faces": 6,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.07559999999999997,
+      "size": [
+        1.4,
+        0.2999999999999998,
+        0.18000000000000002
+      ],
+      "surface_area": 1.4519999999999995,
+      "tags": {
+        "back": 1,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 12,
+      "verts": 8,
+      "volume": 0.07559999999999997,
+      "watertight": true
+    },
+    "car_bumper_tail": {
+      "bbox_max": [
+        0.79,
+        2.335,
+        0.39
+      ],
+      "bbox_min": [
+        -0.79,
+        2.035,
+        0.21
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 12,
+      "euler": 2,
+      "faces": 6,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.08531999999999997,
+      "size": [
+        1.58,
+        0.2999999999999998,
+        0.18000000000000002
+      ],
+      "surface_area": 1.6247999999999996,
+      "tags": {
+        "back": 1,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 12,
+      "verts": 8,
+      "volume": 0.08531999999999997,
+      "watertight": true
+    },
+    "car_deck_seam": {
+      "bbox_max": [
+        0.7,
+        1.22,
+        1.041
+      ],
+      "bbox_min": [
+        -0.7,
+        1.1900000000000002,
+        1.0190000000000001
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 12,
+      "euler": 2,
+      "faces": 6,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.0009239999999999855,
+      "size": [
+        1.4,
+        0.029999999999999805,
+        0.021999999999999797
+      ],
+      "surface_area": 0.14691999999999886,
+      "tags": {
+        "back": 1,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 12,
+      "verts": 8,
+      "volume": 0.0009239999999999855,
+      "watertight": true
+    },
+    "car_glass": {
+      "bbox_max": [
+        0.9578999999999999,
+        1.0200000000000002,
+        1.4985613853814175
+      ],
+      "bbox_min": [
+        -0.9579000000000001,
+        -0.7800000000000002,
+        1.043
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 1086,
+      "euler": 2,
+      "faces": 724,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.9761380494569737,
+      "size": [
+        1.9158,
+        1.8000000000000005,
+        0.45556138538141755
+      ],
+      "surface_area": 8.232611602876641,
+      "tags": {
+        "back": 55,
+        "bottom": 30,
+        "front": 54,
+        "left": 4,
+        "loft": 548,
+        "right": 4,
+        "top": 29
+      },
+      "tris": 724,
+      "verts": 364,
+      "volume": 0.9761380494569737,
+      "watertight": true
+    },
+    "car_grille": {
+      "bbox_max": [
+        0.5900000000000001,
+        -1.8199999999999998,
+        0.6940000000000001
+      ],
+      "bbox_min": [
+        -0.5900000000000001,
+        -2.27,
+        0.23700000000000002
+      ],
+      "boundary_edges": 0,
+      "components": 3,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 78,
+      "euler": 6,
+      "faces": 52,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.00703400000000001,
+      "size": [
+        1.1800000000000002,
+        0.4500000000000002,
+        0.4570000000000001
+      ],
+      "surface_area": 0.8606400000000003,
+      "tags": {
+        "back": 8,
+        "bottom": 8,
+        "front": 8,
+        "left": 10,
+        "right": 10,
+        "top": 8
+      },
+      "tris": 52,
+      "verts": 32,
+      "volume": 0.00703400000000001,
+      "watertight": true
+    },
+    "car_hinge": {
+      "bbox_max": [
+        -0.895,
+        -0.5,
+        0.74
+      ],
+      "bbox_min": [
+        -0.9650000000000001,
+        -0.5700000000000001,
+        0.3999999999999999
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 12,
+      "euler": 2,
+      "faces": 6,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.0016660000000000032,
+      "size": [
+        0.07000000000000006,
+        0.07000000000000006,
+        0.3400000000000001
+      ],
+      "surface_area": 0.10500000000000013,
+      "tags": {
+        "back": 1,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 12,
+      "verts": 8,
+      "volume": 0.0016660000000000032,
+      "watertight": true
+    },
+    "car_hubs": {
+      "bbox_max": [
+        0.935,
+        1.5924783736545471,
+        0.71
+      ],
+      "bbox_min": [
+        -0.935,
+        -1.5924783736545471,
+        0.10999999999999999
+      ],
+      "boundary_edges": 0,
+      "components": 4,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 168,
+      "euler": 8,
+      "faces": 64,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.48109028993354874,
+      "size": [
+        1.87,
+        3.1849567473090943,
+        0.6
+      ],
+      "surface_area": 5.476523532762641,
+      "tags": {
+        "bottom": 4,
+        "side": 56,
+        "top": 4
+      },
+      "tris": 208,
+      "verts": 112,
+      "volume": 0.48109028993354874,
+      "watertight": true
+    },
+    "car_roof": {
+      "bbox_max": [
+        0.686379165543238,
+        0.5,
+        1.483954029988727
+      ],
+      "bbox_min": [
+        -0.6887999999999999,
+        -0.10000000000000017,
+        1.4335
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 160,
+      "euler": 2,
+      "faces": 66,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.02564109881302204,
+      "size": [
+        1.375179165543238,
+        0.6000000000000002,
+        0.050454029988727056
+      ],
+      "surface_area": 1.6794465944124226,
+      "tags": {
+        "bottom": 1,
+        "loft": 64,
+        "top": 1
+      },
+      "tris": 188,
+      "verts": 96,
+      "volume": 0.02564109881302204,
+      "watertight": true
+    },
+    "car_swing": {
+      "bbox_max": [
+        -0.89,
+        0.4,
+        0.74
+      ],
+      "bbox_min": [
+        -0.92,
+        -0.5,
+        0.3999999999999999
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 12,
+      "euler": 2,
+      "faces": 6,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.00918000000000001,
+      "size": [
+        0.030000000000000027,
+        0.9,
+        0.3400000000000001
+      ],
+      "surface_area": 0.6864000000000003,
+      "tags": {
+        "back": 1,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 12,
+      "verts": 8,
+      "volume": 0.00918000000000001,
+      "watertight": true
+    },
+    "car_taillights": {
+      "bbox_max": [
+        0.98,
+        2.285,
+        0.94
+      ],
+      "bbox_min": [
+        -0.98,
+        2.215,
+        0.7
+      ],
+      "boundary_edges": 0,
+      "components": 2,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 24,
+      "euler": 4,
+      "faces": 12,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.012096000000000044,
+      "size": [
+        1.96,
+        0.07000000000000028,
+        0.24
+      ],
+      "surface_area": 0.5136000000000006,
+      "tags": {
+        "back": 2,
+        "bottom": 2,
+        "front": 2,
+        "left": 2,
+        "right": 2,
+        "top": 2
+      },
+      "tris": 24,
+      "verts": 16,
+      "volume": 0.012096000000000044,
+      "watertight": true
+    },
+    "car_trim": {
+      "bbox_max": [
+        0.9425,
+        0.96,
+        0.9225
+      ],
+      "bbox_min": [
+        -0.973,
+        -0.96,
+        0.13249999999999998
+      ],
+      "boundary_edges": 0,
+      "components": 5,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 60,
+      "euler": 10,
+      "faces": 30,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.025014900000000017,
+      "size": [
+        1.9155,
+        1.92,
+        0.79
+      ],
+      "surface_area": 1.3634999999999997,
+      "tags": {
+        "back": 5,
+        "bottom": 5,
+        "front": 5,
+        "left": 5,
+        "right": 5,
+        "top": 5
+      },
+      "tris": 60,
+      "verts": 40,
+      "volume": 0.025014900000000017,
+      "watertight": true
+    },
+    "car_tyres": {
+      "bbox_max": [
+        0.92,
+        1.71,
+        0.82
+      ],
+      "bbox_min": [
+        -0.92,
+        -1.71,
+        0.0
+      ],
+      "boundary_edges": 0,
+      "components": 4,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 240,
+      "euler": 8,
+      "faces": 88,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.8311321080708566,
+      "size": [
+        1.84,
+        3.42,
+        0.82
+      ],
+      "surface_area": 8.260500903009945,
+      "tags": {
+        "bottom": 4,
+        "side": 80,
+        "top": 4
+      },
+      "tris": 304,
+      "verts": 160,
+      "volume": 0.8311321080708566,
+      "watertight": true
+    },
+    "car_wing": {
+      "bbox_max": [
+        0.8500000000000002,
+        2.23,
+        1.54
+      ],
+      "bbox_min": [
+        -0.8500000000000002,
+        1.9300000000000002,
+        0.98
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 66,
+      "euler": 2,
+      "faces": 44,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.026657999999999998,
+      "size": [
+        1.7000000000000004,
+        0.2999999999999998,
+        0.56
+      ],
+      "surface_area": 1.467799999999999,
+      "tags": {
+        "back": 6,
+        "bottom": 18,
+        "front": 6,
+        "left": 6,
+        "right": 6,
+        "top": 2
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.026657999999999998,
+      "watertight": true
+    }
+  },
+  "contacts": [
+    {
+      "a": "car_body",
+      "b": "car_bumper_nose",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_bumper_tail",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_deck_seam",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_glass",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.067516548,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_grille",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_hinge",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_hubs",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.238416507,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_roof",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_swing",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_taillights",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_trim",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_tyres",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.162898929,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_body",
+      "b": "car_wing",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_bumper_nose",
+      "b": "car_grille",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_glass",
+      "b": "car_roof",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_hinge",
+      "b": "car_swing",
+      "classification": "flush",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.0,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_hubs",
+      "b": "car_tyres",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.122275787,
+      "basis": "forma_critique",
+      "expected": false
+    },
+    {
+      "a": "car_trim",
+      "b": "car_tyres",
+      "classification": "embedded",
+      "bbox_gap": 0.0,
+      "min_distance": 0.0,
+      "min_distance_basis": "forma",
+      "penetration_depth_est": 0.064482785,
+      "basis": "forma_critique",
+      "expected": false
+    }
+  ],
+  "findings": [
+    {
+      "code": "MULTI_SHELL",
+      "severity": "warning",
+      "subject": "car_grille",
+      "measured": 3,
+      "expected": 1,
+      "delta": 2.0,
+      "tolerance": 0,
+      "message": "car_grille: 3 disconnected shells (one named part = several solids)"
+    },
+    {
+      "code": "MULTI_SHELL",
+      "severity": "warning",
+      "subject": "car_hubs",
+      "measured": 4,
+      "expected": 1,
+      "delta": 3.0,
+      "tolerance": 0,
+      "message": "car_hubs: 4 disconnected shells (one named part = several solids)"
+    },
+    {
+      "code": "MULTI_SHELL",
+      "severity": "warning",
+      "subject": "car_taillights",
+      "measured": 2,
+      "expected": 1,
+      "delta": 1.0,
+      "tolerance": 0,
+      "message": "car_taillights: 2 disconnected shells (one named part = several solids)"
+    },
+    {
+      "code": "MULTI_SHELL",
+      "severity": "warning",
+      "subject": "car_trim",
+      "measured": 5,
+      "expected": 1,
+      "delta": 4.0,
+      "tolerance": 0,
+      "message": "car_trim: 5 disconnected shells (one named part = several solids)"
+    },
+    {
+      "code": "MULTI_SHELL",
+      "severity": "warning",
+      "subject": "car_tyres",
+      "measured": 4,
+      "expected": 1,
+      "delta": 3.0,
+      "tolerance": 0,
+      "message": "car_tyres: 4 disconnected shells (one named part = several solids)"
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_bumper_nose",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_bumper_nose: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_bumper_tail",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_bumper_tail: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_deck_seam",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_deck_seam: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_glass",
+      "measured": 0.06751654750339776,
+      "expected": 0.0,
+      "delta": 0.06751654750339776,
+      "tolerance": 0.0001,
+      "message": "car_body and car_glass: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_grille",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_grille: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_hinge",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_hinge: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_hubs",
+      "measured": 0.23841650659909838,
+      "expected": 0.0,
+      "delta": 0.23841650659909838,
+      "tolerance": 0.0001,
+      "message": "car_body and car_hubs: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_roof",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_roof: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_swing",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_swing: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_taillights",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_taillights: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_trim",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_trim: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_tyres",
+      "measured": 0.16289892873991912,
+      "expected": 0.0,
+      "delta": 0.16289892873991912,
+      "tolerance": 0.0001,
+      "message": "car_body and car_tyres: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_body<->car_wing",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_body and car_wing: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_bumper_nose<->car_grille",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_bumper_nose and car_grille: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_glass<->car_roof",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_glass and car_roof: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_FLUSH",
+      "severity": "info",
+      "subject": "car_hinge<->car_swing",
+      "measured": 0.0,
+      "expected": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.0001,
+      "message": "car_hinge and car_swing: flush (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_hubs<->car_tyres",
+      "measured": 0.12227578685364437,
+      "expected": 0.0,
+      "delta": 0.12227578685364437,
+      "tolerance": 0.0001,
+      "message": "car_hubs and car_tyres: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    },
+    {
+      "code": "CONTACT_EMBEDDED",
+      "severity": "info",
+      "subject": "car_trim<->car_tyres",
+      "measured": 0.06448278492251604,
+      "expected": 0.0,
+      "delta": 0.06448278492251604,
+      "tolerance": 0.0001,
+      "message": "car_trim and car_tyres: embedded (bbox gap 0, min distance 0)",
+      "spec_expected": false
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 5,
+    "info": 18
+  },
+  "summary_total": {
+    "findings": 23,
+    "parts": 14
+  },
+  "forma": {
+    "ok": true,
+    "strict_returncode": 0,
+    "strict_failed": false,
+    "warnings": [],
+    "stderr": "",
+    "lint_finding_codes": [
+      "EXTREME_ASPECT",
+      "FLOATING_SHELL",
+      "PART_INTERSECTION"
+    ]
+  },
+  "exit_code": 0
+}

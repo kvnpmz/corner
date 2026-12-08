@@ -1,0 +1,2 @@
+['car_paint', 'car_glass', 'car_metal', 'car_hubcap', 'car_taillight', 'car_tyre']
+26 ['car_apillar', 'car_backlight', 'car_body', 'car_bonnet', 'car_bpillar', 'car_bumper_nose', 'car_bumper_tail', 'car_cowl', 'car_deck', 'car_deck_seam', 'car_glass_band', 'car_hub_fl', 'car_hub_fr', 'car_hub_rl', 'car_hub_rr', 'car_lights', 'car_roof', 'car_sill', 'car_tail', 'car_taillights', 'car_tyre_fl', 'car_tyre_fr', 'car_tyre_rl', 'car_tyre_rr', 'car_windscreen', 'car_wing']

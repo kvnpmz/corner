@@ -1,0 +1,61 @@
+--- a/work/2026-12-06-gta-sa-corner/kit/glbmesh.py
++++ b/work/2026-12-06-gta-sa-corner/kit/glbmesh.py
+@@ -89,14 +89,14 @@
+         mi = js["nodes"][ni].get("mesh")
+         if mi is not None:
+             mats_by_mesh.setdefault(mi, []).append(M)
+-    node_name = {}
++    matnames = [m.get("name", "mat%d" % i) for i, m in enumerate(js.get("materials", []))]
++    mesh_nodes = {}
+     for ni, nd in enumerate(js["nodes"]):
+         if "mesh" in nd:
+-            node_name.setdefault(nd["mesh"], nd.get("name") or "node%d" % ni)
+-    matnames = [m.get("name", "mat%d" % i) for i, m in enumerate(js.get("materials", []))]
++            mesh_nodes.setdefault(nd["mesh"], []).append(ni)
+     out = []
+     for mi, mesh in enumerate(js.get("meshes", [])):
+-        Ms = mats_by_mesh.get(mi, [np.eye(4)])
++        nodes = mesh_nodes.get(mi, [])
+         for p in mesh.get("primitives", []):
+             if p.get("mode", 4) != 4:
+                 continue
+@@ -107,10 +107,12 @@
+                 idx = idx[:len(idx) - len(idx) % 3]
+             uv = acc(js, blob, p["attributes"]["TEXCOORD_0"]) if "TEXCOORD_0" in p["attributes"] else None
+             mat = matnames[p["material"]] if "material" in p else ""
+-            for M in Ms:
++            for ni in nodes:
++                nd = js["nodes"][ni]
++                M = mats[ni]
+                 Vh = np.concatenate([P, np.ones((len(P), 1))], axis=1) @ M.T
+                 V = Vh[:, :3]
+-                out.append(dict(name=node_name.get(mi, mesh.get("name", "mesh%d" % mi)),
++                out.append(dict(name=nd.get("name") or "node%d" % ni,
+                                 material=mat, V=V, I=idx.reshape(-1, 3), UV=uv))
+     return out
+ 
+@@ -134,12 +136,20 @@
+     return tuple(P.min(axis=0)), tuple(P.max(axis=0))
+ 
+ 
++def exact_point_ids(P, tol=1e-5):
++    """Collision-free welding ids: identical quantised corners share an id.
++
++    np.unique(axis=0) is a lexicographic sort, not a hash, so it cannot collide.
++    """
++    _, inv = np.unique(np.round(P / tol).astype(np.int64), axis=0, return_inverse=True)
++    return inv.reshape(-1)
++
++
+ def unique_edges(T):
+     """edge -> number of triangles that have it, keyed on the welding quantum 1e-5 m."""
+-    P = np.round(T.reshape(-1, 3) / 1e-5).astype(np.int64)
+-    key = (P[:, 0] * 73856093) ^ (P[:, 1] * 19349663) ^ (P[:, 2] * 83492791)
+-    e = np.stack([key.reshape(-1, 3)[:, [0, 1]], key.reshape(-1, 3)[:, [1, 2]],
+-                  key.reshape(-1, 3)[:, [2, 0]]], axis=1).reshape(-1, 2)
++    ids = exact_point_ids(T.reshape(-1, 3))
++    e = np.stack([ids.reshape(-1, 3)[:, [0, 1]], ids.reshape(-1, 3)[:, [1, 2]],
++                  ids.reshape(-1, 3)[:, [2, 0]]], axis=1).reshape(-1, 2)
+     e = np.sort(e, axis=1)
+     U, C = np.unique(e, axis=0, return_counts=True)
+     return U, C

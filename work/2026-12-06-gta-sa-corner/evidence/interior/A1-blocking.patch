@@ -1,0 +1,41 @@
+--- evidence/interior/a0/blocking.py.a0	2026-12-08 11:57:51.607311195 -0600
++++ evidence/interior/a1_blocking.py	2026-12-08 12:35:15.970079075 -0600
+@@ -42,7 +42,12 @@
+ # the car: the route measures 6.03 m and the clip walks it in 6.03 / 0.682 = 8.8 s.
+ START_W = (-9.20, 68.20, 0.16)
+ CAR_PARK = (-3.30, 72.00)           # car centre, west lane, facing south
+-CAR_L, CAR_W, CAR_H = 4.50, 1.90, 1.40   # R2 (revised 02:00: roof 0.77 -> 1.40)
++# R2/R14: measured from the FLIPPED media/car.glb (evidence/interior/derive_seats.py), not
++# sign-flipped by hand.  bbox size = [1.960, 1.540, 4.650] (x,y,z): length 4.65 (bumper to bumper,
++# body alone is 4.50), width 1.96 (body flanks 1.90 + bumpers), height 1.54 (wing top; the roof
++# crown is 1.485 - CAR_H tracks the full silhouette the box projection samples).  The old
++# 4.50/1.90/1.40 was the body alone, 0.15 short in length and 0.14 short in height.
++CAR_L, CAR_W, CAR_H = 4.65, 1.96, 1.54
+ 
+ PATH = [   # start -> corner arc (R 1.5) -> along the car
+     (-9.200, 68.200, 0.16),
+@@ -374,7 +379,23 @@
+                                  "open_deg": 62.0, "part": None,
+                                  "note": "no car_door_* part in media/car.glb: blocked on the "
+                                          "car session, never drawn"},
+-                        "seat": {"driver": {"x": 0.34, "y": 0.0, "z": 0.16},
++                        # R2, re-derived from the FLIPPED GLB (evidence/interior/seat_frame.py).
++                        # The film's car carries yaw pi in every shot, so world x = car_x - glb_x.
++                        # The DOOR flank (car_swing) sits at glb +x 0.905 -> world -4.205; the
++                        # pavement/kerb the walker came from is world x < -3.30 (street.py
++                        # pavement -7.00..-4.80).  So the driver's kerb-side seat is the door
++                        # flank: world x -3.64, i.e. car_x - 0.34.  edit.tsx consumes this value
++                        # as a WORLD offset (position = car + seat), so the number that lands him
++                        # there is -0.34.  Read as a car-local coordinate that is the road flank
++                        # and would put him in the traffic lane; the GLB-frame coordinate he
++                        # actually occupies is glb x +0.34 (the door flank).  SPEC NOTE: R2's
++                        # "car-local -0.34 is the kerb side" holds only if world x = car_x + glb_x;
++                        # the film's yaw pi makes it car_x - glb_x, so -0.34 is kerb side only in
++                        # the WORLD-offset sense this block is consumed in.  That is why the A0
++                        # value (+0.34, road side, and door side before the flip) and this one
++                        # differ by 0.68 m, not by a hand sign flip: the flip moved the door to the
++                        # kerb, and the seat is now placed to follow it.
++                        "seat": {"driver": {"x": -0.34, "y": 0.0, "z": 0.16},
+                                  "passenger": {"x": 0.95 - 0.90 + 0.0 - 0.05, "y": 0.0, "z": 0.0}}}}
+ 
+ 

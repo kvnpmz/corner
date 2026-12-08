@@ -1,0 +1,585 @@
+"""cast_export.py - turn a Figure into a rigged, animated GLB, and record its measurements.
+
+The skeleton is written as glTF nodes with inverse bind matrices; the skin is two-bone linear
+blend.  Clips are authored as joint rotations in radians at a handful of times, so a rebuild
+gives byte-identical animation (NFR-1) and a pose can be inspected as numbers rather than as a
+picture.
+
+Clips: "Idle" (arms at the sides, a slow breath), "Stand" (the wait), "Reach" (the hand out to
+the car door), "Drive" (hands on a wheel), "Walk" (six keys, stepped, never a T-pose).
+
+usage: python3 kit/cast_export.py
+"""
+import io
+import json
+import math
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glb
+import cast as C
+from cast import BONES, Figure, face_normals
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+OUT = os.path.join(ROOT, "media", "cast")
+
+
+def rot(axis, deg):
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    if axis == "x":
+        return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    if axis == "y":
+        return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+
+
+def quat_from_mat(R):
+    tr = R[0, 0] + R[1, 1] + R[2, 2]
+    if tr > 0:
+        s = math.sqrt(tr + 1.0) * 2
+        w = 0.25 * s
+        x = (R[2, 1] - R[1, 2]) / s
+        y = (R[0, 2] - R[2, 0]) / s
+        z = (R[1, 0] - R[0, 1]) / s
+    elif R[0, 0] > R[1, 1] and R[0, 0] > R[2, 2]:
+        s = math.sqrt(1.0 + R[0, 0] - R[1, 1] - R[2, 2]) * 2
+        w = (R[2, 1] - R[1, 2]) / s
+        x = 0.25 * s
+        y = (R[0, 1] + R[1, 0]) / s
+        z = (R[0, 2] + R[2, 0]) / s
+    elif R[1, 1] > R[2, 2]:
+        s = math.sqrt(1.0 + R[1, 1] - R[0, 0] - R[2, 2]) * 2
+        w = (R[0, 2] - R[2, 0]) / s
+        x = (R[0, 1] + R[1, 0]) / s
+        y = 0.25 * s
+        z = (R[1, 2] + R[2, 1]) / s
+    else:
+        s = math.sqrt(1.0 + R[2, 2] - R[0, 0] - R[1, 1]) * 2
+        w = (R[1, 0] - R[0, 1]) / s
+        x = (R[0, 2] + R[2, 0]) / s
+        y = (R[1, 2] + R[2, 1]) / s
+        z = 0.25 * s
+    return np.array([x, y, z, w])
+
+
+# joint rotations per clip: {bone: (x, y, z) degrees}, and an optional root translation.
+# Arms are brought DOWN from the rest pose (the mesh is built arms-down already, so these are
+# small): a held stance is wedges of rotation, not a T-pose.
+CLIPS = {
+    "Idle": {
+        "length": 3.0,
+        "keys": [
+            (0.0, {"chest": (1.5, 0, 0), "head": (-1, 1.5, 0),
+                   "upperarm.L": (2, 0, -3), "upperarm.R": (2, 0, 3),
+                   "forearm.L": (3, 0, -2), "forearm.R": (3, 0, 2)}),
+            (1.5, {"chest": (3.0, 0, 0), "head": (-0.4, 1.5, 0),
+                   "upperarm.L": (3.2, 0, -3.4), "upperarm.R": (3.2, 0, 3.4),
+                   "forearm.L": (4, 0, -2), "forearm.R": (4, 0, 2)}),
+            (3.0, {"chest": (1.5, 0, 0), "head": (-1, 1.5, 0),
+                   "upperarm.L": (2, 0, -3), "upperarm.R": (2, 0, 3),
+                   "forearm.L": (3, 0, -2), "forearm.R": (3, 0, 2)}),
+        ],
+    },
+    "Stand": {
+        "length": 6.0,
+        "keys": [
+            (0.0, {"hips": (0, 0, 1.5), "chest": (2, 0, -1), "head": (-2, -8, 1),
+                   "upperarm.L": (4, 0, -5), "upperarm.R": (5, 0, 4),
+                   "forearm.L": (8, 0, -3), "forearm.R": (6, 0, 2),
+                   "thigh.L": (0, 0, -2), "thigh.R": (-3, 0, 2)}),
+            (2.0, {"hips": (0, 0, 1.0), "chest": (3, 0, -1), "head": (-1, -14, 1),
+                   "upperarm.L": (5, 0, -5.5), "upperarm.R": (6, 0, 4),
+                   "forearm.L": (9, 0, -3), "forearm.R": (7, 0, 2),
+                   "thigh.L": (0, 0, -2), "thigh.R": (-3, 0, 2)}),
+            (4.2, {"hips": (0, 0, 2.0), "chest": (1, 0, -1), "head": (-3, -2, 1),
+                   "upperarm.L": (3, 0, -4), "upperarm.R": (4, 0, 4.5),
+                   "forearm.L": (7, 0, -3), "forearm.R": (5, 0, 2),
+                   "thigh.L": (0, 0, -2), "thigh.R": (-3, 0, 2)}),
+            (6.0, {"hips": (0, 0, 1.5), "chest": (2, 0, -1), "head": (-2, -8, 1),
+                   "upperarm.L": (4, 0, -5), "upperarm.R": (5, 0, 4),
+                   "forearm.L": (8, 0, -3), "forearm.R": (6, 0, 2),
+                   "thigh.L": (0, 0, -2), "thigh.R": (-3, 0, 2)}),
+        ],
+    },
+    "Reach": {
+        "length": 4.0,
+        "keys": [
+            (0.0, {"hips": (0, 0, 1.5), "chest": (2, 0, -1), "head": (-2, -8, 1),
+                   "upperarm.R": (5, 0, 4), "forearm.R": (6, 0, 2)}),
+            (1.2, {"hips": (0, -4, 1.0), "chest": (4, -10, -2), "head": (-4, -34, 2),
+                   "upperarm.R": (-24, -18, 16), "forearm.R": (-34, 0, 6),
+                   "hand.R": (0, -14, 0),
+                   "upperarm.L": (3, 0, -3), "forearm.L": (5, 0, -2)}),
+            (2.6, {"hips": (0, -4, 1.0), "chest": (5, -11, -2), "head": (-5, -38, 2),
+                   "upperarm.R": (-30, -24, 18), "forearm.R": (-20, 0, 4),
+                   "hand.R": (-6, -20, 4),
+                   "upperarm.L": (3, 0, -3), "forearm.L": (5, 0, -2)}),
+            (4.0, {"hips": (0, -4, 1.0), "chest": (5, -11, -2), "head": (-5, -38, 2),
+                   "upperarm.R": (-30, -24, 18), "forearm.R": (-20, 0, 4),
+                   "hand.R": (-6, -20, 4),
+                   "upperarm.L": (3, 0, -3), "forearm.L": (5, 0, -2)}),
+        ],
+    },
+    "Sit": {
+        "length": 2.0,
+        "keys": [
+            (0.0, {"thigh.L": (80, 0, 3), "thigh.R": (80, 0, 3), "shin.L": (-46, 0, 0),
+                   "shin.R": (-46, 0, 0), "foot.L": (56, 0, 0), "foot.R": (56, 0, 0),
+                   "upperarm.L": (-30, 0, -6), "upperarm.R": (-30, 0, 6),
+                   "bendL": 30, "bendR": 30}),
+            (2.0, {"thigh.L": (80, 0, 3), "thigh.R": (80, 0, 3), "shin.L": (-46, 0, 0),
+                   "shin.R": (-46, 0, 0), "foot.L": (56, 0, 0), "foot.R": (56, 0, 0),
+                   "upperarm.L": (-30.8, 0, -6), "upperarm.R": (-30.8, 0, 6),
+                   "bendL": 30, "bendR": 30}),
+        ],
+    },
+    "Drive": {
+        "length": 2.0,
+        "keys": [
+            (0.0, {"chest": (6, 0, 0), "head": (-4, 6, 0),
+                   "upperarm.L": (-62, 12, -14), "forearm.L": (-42, 0, -6),
+                   "upperarm.R": (-62, -12, 14), "forearm.R": (-42, 0, 6),
+                   "thigh.L": (72, 0, -4), "shin.L": (-78, 0, 0),
+                   "thigh.R": (72, 0, 4), "shin.R": (-78, 0, 0)}),
+            (1.0, {"chest": (7, 0, 0), "head": (-5, 8, 0),
+                   "upperarm.L": (-63, 12, -14), "forearm.L": (-43, 0, -6),
+                   "upperarm.R": (-63, -12, 14), "forearm.R": (-43, 0, 6),
+                   "thigh.L": (72, 0, -4), "shin.L": (-78, 0, 0),
+                   "thigh.R": (72, 0, 4), "shin.R": (-78, 0, 0)}),
+            (2.0, {"chest": (6, 0, 0), "head": (-4, 6, 0),
+                   "upperarm.L": (-62, 12, -14), "forearm.L": (-42, 0, -6),
+                   "upperarm.R": (-62, -12, 14), "forearm.R": (-42, 0, 6),
+                   "thigh.L": (72, 0, -4), "shin.L": (-78, 0, 0),
+                   "thigh.R": (72, 0, 4), "shin.R": (-78, 0, 0)}),
+        ],
+    },
+    "Walk": {
+        "length": 3.20,
+        "keys": [
+            (0.0, {"thigh.L": (24, 0, 2), "shin.L": (0, 0, 0), "foot.L": (118, 0, 0),
+                   "thigh.R": (22, 0, 2), "shin.R": (0, 0, 0), "foot.R": (118, 0, 0),
+                   "upperarm.L": (0, 0, -6), "bendL": 12, "upperarm.R": (0, 0, 6), "bendR": 12}),
+            (0.8, {"thigh.L": (12, 0, 2), "shin.L": (0, 0, 0), "foot.L": (122, 0, 0),
+                   "thigh.R": (22, 0, 2), "shin.R": (0, 0, 0), "foot.R": (118, 0, 0),
+                   "upperarm.L": (-11, 0, -6), "bendL": 12, "upperarm.R": (11, 0, 6), "bendR": 12}),
+            (1.6, {"thigh.L": (0, 0, 2), "shin.L": (0, 0, 0), "foot.L": (124, 0, 0),
+                   "thigh.R": (22, 0, 2), "shin.R": (0, 0, 0), "foot.R": (118, 0, 0),
+                   "upperarm.L": (-22, 0, -6), "bendL": 12, "upperarm.R": (22, 0, 6), "bendR": 12}),
+            (2.4, {"thigh.L": (-11, 0, 2), "shin.L": (0, 0, 0), "foot.L": (126, 0, 0),
+                   "thigh.R": (22, 0, 2), "shin.R": (0, 0, 0), "foot.R": (118, 0, 0),
+                   "upperarm.L": (-11, 0, -6), "bendL": 12, "upperarm.R": (11, 0, 6), "bendR": 12}),
+            (3.2, {"thigh.L": (24, 0, 2), "shin.L": (0, 0, 0), "foot.L": (118, 0, 0),
+                   "thigh.R": (22, 0, 2), "shin.R": (0, 0, 0), "foot.R": (118, 0, 0),
+                   "upperarm.L": (0, 0, -6), "bendL": 12, "upperarm.R": (0, 0, 6), "bendR": 12}),
+        ],
+    },
+}
+
+NAMES = [b[0] for b in BONES]
+PARENT = [b[1] for b in BONES]
+
+
+def export(fig, path, atlas_path):
+    fig.assemble()
+    bad, horiz = fig.manifold_check()
+    w = glb.Writer()
+    tex = w.add_texture(open(atlas_path, "rb").read(), os.path.basename(atlas_path))
+    mat_skin = w.material("skin", (1, 1, 1, 1), tex)
+    # one primitive per material band, all sharing the skin
+    prims = []
+    for mi, key in enumerate(("skin", "shirt", "trousers", "hair", "shoe")):
+        sel = np.where(fig.FM == mi)[0]
+        if not len(sel):
+            continue
+        tri = fig.F[sel]
+        # flatten to one corner per triangle: the era is flat-shaded, and an index that is
+        # unique per corner is the only way to carry a face normal through a glTF vertex
+        corn = tri                                   # (n_tri, 3) vertex ids
+        cv = fig.V[corn.reshape(-1)]
+        triN = np.repeat(fig.N[sel], 3, axis=0)
+        prim = {
+            "key": key,
+            "P": cv,
+            "N": triN,
+            "UV": fig.UV[corn.reshape(-1)],
+            "IDX": np.arange(len(cv)).reshape(-1, 3),
+            "MAT": w.material(key, (1, 1, 1, 1), tex),
+            "C": np.ones((len(cv), 4), np.float32),
+        }
+        W = fig.W[corn.reshape(-1)]
+        J = fig.J[corn.reshape(-1)]
+        # pack to exactly two influences.  A vertex's weights are a (20,) row INDEXED BY joint
+        # (fig.W[:, 5] is the head's weight), so the joint of a weight is its own COLUMN.  This
+        # used to read the joint out of fig.J - a different 20-wide array - so every packed
+        # "joint" was the head's id (5) or 0, and the bake pinned the whole body to the root.
+        order = np.argsort(-W, axis=1, kind="stable")[:, :2]
+        j0 = order.astype(np.uint8)                      # the column IS the joint
+        w0 = np.take_along_axis(W, order, 1)
+        s = w0.sum(axis=1, keepdims=True)
+        w0 = w0 / np.maximum(s, 1e-6)
+        n = len(cv)
+        # per CORNER (the corners are the vertices a static bake re-poses); the rig reads them
+        # too, so the bones and the bake move the same vertex the same way
+        prim["J"] = np.stack([j0[:, 0], j0[:, 1], np.zeros(n, np.uint8),
+                              np.zeros(n, np.uint8)], 1).astype(np.uint8)
+        prim["W"] = np.stack([w0[:, 0], w0[:, 1], np.zeros(n), np.zeros(n)], 1).astype(np.float32)
+        prim["REST"] = fig.V[corn.reshape(-1)]   # the corner's own rest position
+        prim["WW"] = W         # the corner's own weights over the 20 joints, (n, 20)
+        prim["JJ"] = J         # and the joint each of them is for
+        prims.append(prim)
+    mesh = w.mesh(fig.name, prims)
+
+    # ---- skeleton nodes: root node carries the mesh + skin, joints are its children
+    root = {"name": fig.name, "mesh": mesh, "children": [], "skin": 0}
+    joints = list(range(1, 1 + len(BONES)))
+    for i, nm in enumerate(NAMES):
+        node = {"name": nm}
+        node["translation"] = [0, 0, 0]   # joint pose is baked in the bind matrices instead
+        root["children"].append(joints[i])
+        w.js["nodes"].append(node)
+    w.js["nodes"].insert(0, root)
+    # A2: the mesh node owns no joint.  The root joint is a SCENE ROOT beside the mesh node (the
+    # engine drops a skinned mesh whose node has children: a render of that build is the bind
+    # pose with its feet in spikes), and the other nineteen joints hang under it as the skeleton
+    # says.
+    root["children"] = [joints[j] for j, p in enumerate(PARENT) if p == 0]
+    w.js["scenes"][0]["nodes"] = [0, joints[0]]
+    # re-index: node i+1 is joint i; its children are its bone children
+    for i, nm in enumerate(NAMES):
+        kids = [joints[j] for j, p in enumerate(PARENT) if p == nm]
+        w.js["nodes"][joints[i]]["children"] = kids
+    # the mesh's node transform is identity, so joint bind matrices are in figure space
+    ibm = []
+    for i, (nm, parent, _) in enumerate(BONES):
+        M = np.eye(4)
+        M[:3, 3] = -fig.bone_pos[i]
+        ibm.append(M)
+    acc = np.array(ibm, np.float32).reshape(len(BONES), 16)
+    # glTF wants column-major
+    acc = acc.reshape(len(BONES), 4, 4).transpose(0, 2, 1).reshape(len(BONES), 16)
+    w.js["skins"].append({"name": fig.name + "_rig", "joints": joints,
+                          "inverseBindMatrices": w._acc(acc, 5126, "MAT4"),
+                          "skeleton": joints[0]})
+
+    # ---- clips
+    for clip, spec in CLIPS.items():
+        times, rots = [], []
+        keys = spec["keys"]
+        rank = {nm: i for i, nm in enumerate(NAMES)}
+        names = sorted({k for (_, d) in keys for k in d if k in NAMES}, key=rank.get)
+        samplers, channels = [], []
+        for nm in names:
+            bi = NAMES.index(nm)
+            t = np.array([k[0] for k in keys], np.float32)
+            q = []
+            for (_, d) in keys:
+                rx, ry, rz = d.get(nm, (0, 0, 0))
+                R = rot("y", ry) @ rot("x", rx) @ rot("z", rz)
+                q.append(quat_from_mat(R))
+            q = np.array(q, np.float32)
+            at = w._acc(t, 5126, "SCALAR")
+            aq = w._acc(q, 5126, "VEC4")
+            samplers.append({"input": at, "output": aq, "interpolation": "LINEAR"})
+            channels.append({"sampler": len(samplers) - 1,
+                             "target": {"node": joints[bi], "path": "rotation"}})
+        w.js["animations"].append({"name": clip, "samplers": samplers, "channels": channels})
+
+    size = w.save(path)
+    return dict(verts=len(fig.V), tris=len(fig.F), bad_normals=bad, horiz=horiz,
+                size=size, head_ratio=fig.head_h / fig.h, clip=spec_len(None),
+                P=prims)
+
+
+def spec_len(_):
+    return 0
+
+
+
+
+# ---------------------------------------------------------------- the baked poses (§8)
+# The engine loads the skeleton but does not play its clips (A1's probe: every frame one still,
+# and a second copy of the same rig not identical to the first - evidence/anim-gate-before.txt).
+# So each clip's poses are skinned on the CPU and written as static meshes: the Walk as its 48
+# film frames (animate.WALK["cycle"]) and the held poses as one each.  The joints come from
+# kit/animate.py - the library the walk was designed in - so a baked frame IS the pose the
+# numbers describe; kit/anim_gate.py reads the library back and measures the .glb on disk.
+import animate as A  # noqa: E402
+import cast_rig as R  # noqa: E402
+
+WALK_BAKE = A.WALK["cycle"]   # 48 film frames a stride: the 30 fps clip time is in WALK["cycle"]
+# the held poses each clip keeps, in film frames at 30 fps, with the clip time to pose at
+POSE_SPECS = {"Idle": [("Idle0", 1.45)], "Stand": [("Stand0", 0.0)],
+              "Reach": [("Reach0", 2.0), ("Handle0", 2.3), ("Handle5", 2.5)],
+              "Sit": [("Sit0", 0.0)],
+              "Drive": [("Drive0", 0.2), ("Drive1", 0.8), ("Drive2", 1.6)]}
+ACTOR_BAKE = {"carl": ["Walk", "Idle", "Stand", "Reach", "Sit", "Drive"],
+              "rosa": ["Walk", "Idle"], "lenny": ["Walk", "Idle"],
+              "wes": ["Walk", "Idle", "Sit"], "driver": ["Drive", "Sit"]}
+
+
+def skin_corners(prim, bones):
+    """one primitive's triangle corners, skinned by the pose's joint matrices: the sum over the
+    corner's two influences, exactly as a glTF player would do it."""
+    return skin_world(prim, R.fk(bones))
+
+
+def pose_of(clip, t):
+    """the body's joint matrices for one baked pose: WORLD matrices, lowered to the ground or
+    the seat.  A walk frame is the film frame at 30 fps (phase k/48 of WALK["cycle"])."""
+    if clip == "Walk":
+        bones = A.bones_of(A.walk_frame_key(int(round(t * 30.0))))
+        return R.fk(bones)
+    if clip == "Idle":
+        return R.fk(A.stand_bones(breath=0.8 * math.sin(math.pi * t)))
+    if clip == "Stand":
+        return R.fk(A.stand_bones())
+    if clip == "Reach":
+        # the hand comes out to the door's handle over the six frames the polish gives it
+        r = min(1.0, max(0.0, (t - 1.9) / 0.5))
+        return R.fk(A.stand_bones(reach=r, handle=r > 0.5))
+    if clip == "Sit":
+        return A.seated_world(A.sit_key(0.0, 0.0, 0.0))
+    if clip == "Drive":
+        return A.seated_world(A.drive_key(t))
+    raise KeyError(clip)
+
+
+def skin_world(prim, w):
+    """skin a primitive by joint matrices - the sum over each corner's two influences, exactly as
+    a glTF player does it."""
+    M = np.array(w)                                   # (20, 4, 4), WORLD
+    # by difference: a joint's motion about its own position is M_world @ M_rest-inverse (the
+    # same transform the IBM pair gives a glTF player).  Multiplying the world matrix straight
+    # into a rest position rotates the whole body about the root, not each part about its joint.
+    # un-pose against the SAME skeleton the pose was built on: R.fk({}) is the rig's true rest
+    # (hips 0.92, soles at 0).  This used to be R.fk({}, hip_y=0.0), which drops every joint to
+    # the floor (hips 0, foot -0.82); the difference then translated the whole skinned body up
+    # ~1.34 m, which put the shoes above the head and made every seated crown meaningless.
+    # At the rest pose the round-trip is now exactly zero (measured, scratch/verify_fix.py).
+    MR = np.array(R.fk({}))
+    if any(m.shape == (3, 3) for m in M):
+        # a pose written as rotations only (a joint's own 3x3, the joint at the origin): complete
+        # each to the affine matrix its rotation implies, so a 3x3 and a 4x4 can be one array
+        M = [np.vstack([np.hstack([m, np.zeros((3, 1))]), [0, 0, 0, 1]]) for m in M]
+    D = [m @ np.linalg.inv(r) for m, r in zip(M, MR)]   # M_world @ M_rest^-1: a joint at P moves where its world matrix says
+    M = np.array(D)
+    P = prim["P"]
+    if "W" not in prim and "WW" in prim:
+        # a whole-figure skin (the pose tools' own call): WW is (n, joints) weights indexed by the
+        # joint itself.  Each vertex follows the joint that holds the most of its weight (every
+        # row is one bone, or one bone and a joint's blend partner), transformed by that joint
+        # where the joint is, not rotated about the origin.
+        Wd = np.asarray(prim["WW"], np.float64)
+        j = Wd.argmax(1)
+        out = np.zeros_like(P)
+        for g in np.unique(j):
+            m = j == g
+            # M is M_world @ M_rest^-1, a motion ABOUT the joint's own rest position (M_rest
+            # already holds the joint's rest spot), so it applies straight to the rest vertex;
+            # subtracting R.REST[g] again would move each part twice.
+            out[m] = (M[g][:3, :3] @ P[m].T).T + M[g][:3, 3]
+        return out
+    # A SKINNED MESH IS SKINNED BY ALL ITS WEIGHTS, about each joint's OWN REST POSITION.
+    # This branch used to blend `M[j] @ P + T[j]` - the full world matrix applied as if a
+    # vertex's rest position were already in the joint's frame.  A rest vertex at
+    # (0.09, 0.00, -0.12) is just a small number, so a seated pose moved the torso only by the
+    # world translation: the baked Sit0 was a standing figure.  That is why every pose tonight
+    # rendered as a plank while the library's own numbers were right.
+    # export()'s prims carry BOTH W (two packed influences for the glTF player) and WW
+    # (n x 20 for this CPU bake); this path blends over all twenty, as glTF's linear blend does.
+    Jp = np.asarray(prim["J"]).astype(np.int64)
+    Wp = np.asarray(prim["W"]).astype(np.float64)
+    REST = np.asarray(R.REST, np.float64)
+    out = np.zeros_like(P)
+    # M is the joint's WORLD matrix un-posed against the same rest (M = W @ MR^-1): applied to
+    # a rest vertex it is already a motion about the joint (MR^-1 puts the vertex in the joint's
+    # own frame), so the constraint is M @ P + T - NOT (P - R.REST[g]) again, which un-poses a
+    # second time and threw the body 0.46 m below where its own joints are.
+    j0 = Wp.argmax(1)
+    j1 = np.argsort(-Wp, axis=1, kind="mergesort")[:, 1]
+    w0 = Wp[np.arange(len(Wp)), j0]
+    w1 = Wp[np.arange(len(Wp)), j1]
+    ssum = np.where(w0 + w1 > 0, w0 + w1, 1.0)
+    w0, w1 = w0 / ssum, w1 / ssum
+    J0 = Jp[np.arange(len(Jp)), j0]
+    J1 = Jp[np.arange(len(Jp)), j1]
+    for j, wt in ((J0, w0), (J1, w1)):
+        out += (np.einsum("nij,nj->ni", M[j][:, :3, :3], P) + M[j][:, :3, 3]) * wt[:, None]
+    return out
+
+
+def bake(fig, name, atlas_path, prims):
+    """the clips' poses as static meshes: Walk0..Walk47, Idle0, Stand0, Reach0, Sit0, Drive0.."""
+    n = 0
+    for clip in ACTOR_BAKE.get(name, []):
+        specs = ([("Walk%d" % k, k / 30.0) for k in range(WALK_BAKE)]
+                 if clip == "Walk" else POSE_SPECS[clip])
+        for tag, t in specs:
+            w = pose_of(clip, t)
+            posed = [dict(p, P=skin_world(p, w)) for p in prims]
+            write_static(fig, name, tag, posed, atlas_path)
+            n += 1
+    return n
+
+
+_REST = {}
+
+
+def fig_rest(fig):
+    """the bake's vertex order: cast_export runs on cast.Figure as it is built - its parts, in
+    order, each part's vertices in order - the same order export() flattens per material."""
+    k = (fig.h, fig.build, fig.seed)
+    if k not in _REST:
+        _REST[k] = np.vstack([np.asarray(q[0], np.float64) for q in fig.parts])
+    return _REST[k]
+
+
+def write_static(fig, name, tag, prims, atlas_path):
+    """one static mesh: the rig's primitives, materials and atlas, posed, with no skin."""
+    w = glb.Writer()
+    tex = w.add_texture(open(atlas_path, "rb").read(), os.path.basename(atlas_path))
+    # the ONE atlas, shared by every material: the mesh primitive is keyed by its name, the
+    # shader by its texture; five materials with five textures of the same image are five
+    # uploads of it for nothing
+    mat = w.material("skin", (1, 1, 1, 1), tex)
+    out = []
+    for p in prims:
+        P = np.asarray(p["P"], np.float64)
+        # re-index: the rig's corners come three per triangle, so a static mesh that keeps
+        # them repeats every position twelve times (the hair 32x) and Bevy refuses the file
+        # (its vertex count must equal the attributes' count).  A posed mesh does not need
+        # one vertex per corner: its normals are per FACE.
+        # weld by POSITION IN THE REST POSE, not in this pose: two different joints' vertices
+        # can land on the same point in one pose, and welding them there fuses a hand to a hip
+        # (measured: a walk frame rendered as ribbons).  The rest mesh is the key every actor's
+        # rig was bound against (cast.BONES).
+        rest = np.asarray(p["REST"], np.float64)
+        # Weld by the REST position, but WRITE THE POSED one: `uniq` is a rest vertex, and
+        # using it as the mesh's P wrote every baked pose back as the standing figure (the
+        # bake was correct and the file was not).  The posed position of a welded vertex is
+        # its first corner's.  (numpy 2 returns `inv` shaped like `rest`; ravel it.)
+        uniq, inv = np.unique(np.round(rest, 5), axis=0, return_inverse=True)
+        inv = np.asarray(inv).ravel()
+        posed = np.asarray(p["P"], np.float64)
+        P2 = np.zeros((len(uniq), 3), np.float64)
+        first = np.full(len(uniq), -1, np.int64)
+        for i, u in enumerate(inv):
+            if first[u] < 0:
+                first[u] = i
+        P2[first >= 0] = posed[first[first >= 0]]
+        UV = np.asarray(p["UV"], np.float64)
+        UV2 = np.zeros((len(uniq), 2), np.float64)
+        seen = np.zeros(len(uniq), bool)
+        for i, u in enumerate(inv):
+            if not seen[u]:
+                seen[u] = True
+                UV2[u] = UV[i]
+        IDX = inv.reshape(-1, 3).astype(np.int64)
+        # one normal per VERTEX (the faces around each vertex averaged, so hard edges stay hard
+        # through the UV seams): Bevy refuses a mesh whose normals outnumber its positions
+        FN = face_normals(P2, IDX)
+        N = np.zeros_like(P2)
+        for c in range(3):
+            np.add.at(N, IDX[:, c], FN)
+        N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        out.append({"P": P2, "N": N, "UV": UV2, "IDX": IDX, "name": p["key"],
+                    "MAT": mat, "C": np.ones((len(P2), 4), np.float32)})
+    mesh = w.mesh("%s_%s" % (name, tag), out)
+    if len(out) and "name" in out[0]:
+        for pr, q in zip(w.js["meshes"][mesh]["primitives"], out):
+            pr["extras"] = {"name": q["name"]}        # the primitive's name, as the set does
+    w.js["nodes"].append({"name": "%s_%s" % (name, tag), "mesh": mesh})
+    # a MESH NODE THE SCENE ROOTS: a scene that lists no root renders in the preview renderer
+    # and not in the engine (measured: three baked poses, a cube in front of them, one still).
+    # The rigged file has always put its mesh node first in the scene's roots; a bake does too.
+    w.js["scenes"][0]["nodes"] = [len(w.js["nodes"]) - 1]
+    w.save(os.path.join(OUT, "%s_%s.glb" % (name, tag)))
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    actors = [
+        dict(name="carl", height=1.82, build="average", skin="dark",
+             shirt="#C8C4B8", trousers="#38495E", hair="#1E1611", shoe="#241F1A", seed=3,
+             v2=getattr(C, "V2_CARL", None)),
+        dict(name="lenny", height=1.71, build="slim", skin="mid",
+             shirt="#8E7C5A", trousers="#3E4A55", hair="#2A1D14", shoe="#2A241D", seed=7),
+        dict(name="driver", height=1.76, build="heavy", skin="dark",
+             shirt="#5A5F63", trousers="#2E3844", hair="#1A1310", shoe="#1F1B17", seed=11),
+        dict(name="wes", height=1.79, build="average", skin="light",
+             shirt="#A8A296", trousers="#3F5675", hair="#4A3524", shoe="#2A241D", seed=13),
+        dict(name="rosa", height=1.66, build="slim", skin="light",
+             shirt="#B8543E", trousers="#42474E", hair="#241810", shoe="#3A3028", seed=17),
+    ]
+    only = None
+    if "--only" in sys.argv:
+        only = sys.argv[sys.argv.index("--only") + 1]
+    lines = []
+    gcast_lines = []
+    all_ok = True
+    name_w = open(os.path.join(ROOT, "evidence", "cast-proportions.txt"), "w")
+    for a in actors:
+        if only and a["name"] != only:
+            continue
+        fig = Figure(**a)
+        ap = os.path.join(OUT, a["name"] + "_atlas.png")
+        img = fig.atlas()
+        Image.fromarray((img * 255).astype(np.uint8)).save(ap)
+        info = export(fig, os.path.join(OUT, a["name"] + ".glb"), ap)
+        nbaked = bake(fig, a["name"], ap, info["P"])
+        fig.assemble()
+        bad, horiz = fig.manifold_check()
+        foot = fig.V[:, 1].min()
+        V = fig.V
+        w_head = float(V[:fig.head_verts, 0].max() - V[:fig.head_verts, 0].min())
+        z_head = float(V[:fig.head_verts, 2].max() - V[:fig.head_verts, 2].min())
+        sh_y = 0.79 * fig.h
+        band = np.abs(V[:, 1] - sh_y) < 0.02
+        w_sh = float(V[band, 0].max() - V[band, 0].min()) if band.any() else 0.0
+        name_w.write("%s head w %.3f d %.3f h %.3f  shoulders %.3f  (head/sh %.2f)\n"
+                     % (a["name"], w_head, z_head, fig.head_height, w_sh,
+                        fig.head_height / max(1e-6, w_sh)))
+        lines.append("%-7s tris %5d  head/height 1/%.2f  foot y %.4f  open-edges %d/%d  %.0f KB"
+                     "  baked %d" % (a["name"], info["tris"], fig.h / fig.head_height, foot, bad,
+                                     horiz, info["size"] / 1024, nbaked))
+        print(lines[-1])
+        g = fig.gcast()
+        checks = {
+            "tris 1000-5000": 1000 <= g["tris"] <= 5000,
+            "head 1/7": 6.85 <= g["head_ratio"] <= 7.15,
+            "feet 0 +-1cm": abs(g["foot"]) <= 0.01,
+            "nose modelled": g["nose_proj"] >= 0.015,
+            "ears modelled": g["ear_out"] >= 0.005,
+            "no neck seam": g["head_open"] == 0,
+            "hair normals outward": g["hair_facing"] >= 0.5,
+            "arms down (no T-pose)": g["arm_down"] >= 0.80,
+        }
+        ok = all(checks.values())
+        gcast_lines.append(
+            "%-7s tris %4d  head 1/%.2f  foot %.4f  nose %.3f m  ear %.3f m  arm-down %.2f  "
+            "head-open %d  hair-facing %.2f  %s"
+            % (a["name"], g["tris"], g["head_ratio"], g["foot"], g["nose_proj"], g["ear_out"],
+               g["arm_down"], g["head_open"], g["hair_facing"], "PASS" if ok else "FAIL"))
+        gcast_lines.append("        " + "  ".join("%s=%s" % (k, "y" if v else "N") for k, v in checks.items()))
+        if not ok:
+            failed = [k for k, v in checks.items() if not v]
+            print("G-CAST FAIL %s: %s" % (a["name"], ", ".join(failed)))
+            all_ok = False
+    os.makedirs(os.path.join(ROOT, "evidence"), exist_ok=True)
+    with open(os.path.join(ROOT, "evidence", "cast.txt"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+    with open(os.path.join(ROOT, "evidence", "cast-gcast.txt"), "w") as f:
+        f.write("\n".join(gcast_lines) + "\n")
+    if not all_ok:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

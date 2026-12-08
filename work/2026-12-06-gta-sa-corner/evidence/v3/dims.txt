@@ -1,0 +1,15 @@
+PLAN section 5 dimensions, measured on media/car_v3.glb (Y-up)
+quantity           target measured    delta  verdict
+length              4.500    4.500   +0.000  ok
+width               1.900    1.900   -0.000  ok
+roof_top            1.500    1.485   -0.015  ok
+roof_underside      1.450    1.435   -0.015  ok
+wheelbase           2.600    2.600   +0.000  ok
+wheel_r             0.410    0.410   -0.000  ok
+ground              0.130    0.125   -0.005  ok
+beltline            1.045    1.043   -0.002  ok
+sill                0.106    0.125   +0.019  ok
+wing_top            1.540    1.540   -0.000  ok
+
+parts: 13  -> ok (13)
+verdict: PASS

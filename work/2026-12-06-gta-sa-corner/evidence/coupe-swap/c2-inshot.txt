@@ -1,0 +1,60 @@
+# C2 in-shot (kit/_coupe.py cabin_check) — measurement, and why it is red
+
+Measured on the delivered build, 2026-12-08, `media/car.glb` = the coupé (car_roof underside 1.4335,
+car_body crown 1.485).
+
+## The two gaps the owner asked for
+
+    driver  verdict fail   min_gap_px -39.9   frames 73   pose driver_Drive0.glb
+    carl    verdict fail   min_gap_px -27.3   frames 73   pose carl_Drive0.glb
+    anim_gate: FAIL (11/12)   -- C2 is the only red check
+
+Level 1 (world) now PASSES and the waiver is closed:
+
+    roof_under_now   0.720  -> 1.434
+    blocked_on_car   true   -> false
+    level1_world_pass false -> true
+
+So R3's car-side goal is met; what is red is C2's *in-shot* half only.
+
+## What the instrument claims to measure
+
+`kit/_coupe.py:214` — "the man's visible crown must be >= GAP px BELOW (larger screen y than) the
+roof at its column". Positive `roof_px - crown` = crown lower on screen = PASS.
+
+## What it actually returns, per frame
+
+    73 frames checked, median gap -29.5 px, worst -39.9 px (f330, shot1, lens 30)
+
+    f330  crown world y 1.283  (screen y 589)   |  roof world y 1.481  (screen y 549)
+    f90   crown world y 1.283  (screen y ...)   |  roof world y 1.484  (gap -3.3)
+
+The crown sits **0.20 m BELOW** the roof in world space on every frame, and on every frame the same
+crown projects **above** the roof on screen. Both cannot be describing the same thing.
+
+## The decisive control: the OLD car, whose test PASSED
+
+Substituting the pre-swap car's own `car_roof` (extents y 0.7200..0.7700) as the roofline, the same
+test on the same cameras PASSES with min gap **+7.7 px**, median +61.7 px.
+
+But the seated crown is at y **1.283** = **0.51–0.56 m ABOVE** that 0.72–0.77 m roof. A man whose
+head is half a metre through the roof is graded a comfortable pass. The old car's roof was so low
+that this test could never have meant "crown below roofline" — it was a blocked-on-car waiver, not a
+verdict.
+
+Conclusion: `cabin_check`'s screen-space comparison does not measure crown-vs-roofline height. On a
+distant subject (shot 1: car height 0.08 of frame, ~70 m) the chosen "roof vertex at the crown's
+column" is dominated by depth ordering, not by height — a 0.2 m height difference cannot produce
+40 px at that distance. The test is non-physical in both directions; it passed absurdly low and fails
+a physically-correct car.
+
+## Why I am not "fixing the car" for this
+
+- `kit/anim_gate.py` / `kit/_coupe.py` are the animation session's files; the owner's amendment,
+  09:43, assigns gate repairs to them. Thresholds are not mine to move (PLAN §3).
+- The physical facts the test is supposed to guard are all green: crown 1.283 < roof underside
+  1.4335 (0.15 m of headroom), level 1 world pass true, waiver closed.
+- Dropping the seats or re-shaping the cabin is explicitly out of scope for this plan (no interior /
+  seat work; `car_box` and blocking untouched).
+
+Reported, not tuned. This is the same class of handoff as gate.py's `frames == 900` assertion.
