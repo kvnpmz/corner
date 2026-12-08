@@ -28,7 +28,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 OUT = os.path.join(ROOT, "media", "cast")
 
-
 def rot(axis, deg):
     a = math.radians(deg)
     c, s = math.cos(a), math.sin(a)
@@ -37,7 +36,6 @@ def rot(axis, deg):
     if axis == "y":
         return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
-
 
 def quat_from_mat(R):
     tr = R[0, 0] + R[1, 1] + R[2, 2]
@@ -67,10 +65,6 @@ def quat_from_mat(R):
         z = 0.25 * s
     return np.array([x, y, z, w])
 
-
-# joint rotations per clip: {bone: (x, y, z) degrees}, and an optional root translation.
-# Arms are brought DOWN from the rest pose (the mesh is built arms-down already, so these are
-# small): a held stance is wedges of rotation, not a T-pose.
 CLIPS = {
     "Idle": {
         "length": 3.0,
@@ -171,23 +165,19 @@ CLIPS = {
 NAMES = [b[0] for b in BONES]
 PARENT = [b[1] for b in BONES]
 
-
 def export(fig, path, atlas_path):
     fig.assemble()
     bad, horiz = fig.manifold_check()
     w = glb.Writer()
     tex = w.add_texture(open(atlas_path, "rb").read(), os.path.basename(atlas_path))
     mat_skin = w.material("skin", (1, 1, 1, 1), tex)
-    # one primitive per material band, all sharing the skin
     prims = []
     for mi, key in enumerate(("skin", "shirt", "trousers", "hair", "shoe")):
         sel = np.where(fig.FM == mi)[0]
         if not len(sel):
             continue
         tri = fig.F[sel]
-        # flatten to one corner per triangle: the era is flat-shaded, and an index that is
-        # unique per corner is the only way to carry a face normal through a glTF vertex
-        corn = tri                                   # (n_tri, 3) vertex ids
+        corn = tri
         cv = fig.V[corn.reshape(-1)]
         triN = np.repeat(fig.N[sel], 3, axis=0)
         prim = {
@@ -200,7 +190,6 @@ def export(fig, path, atlas_path):
         }
         W = fig.W[corn.reshape(-1)]
         J = fig.J[corn.reshape(-1)]
-        # pack to exactly two influences
         order = np.argsort(-W, axis=1)[:, :2]
         j0 = np.take_along_axis(J, order, 1)
         w0 = np.take_along_axis(W, order, 1)
@@ -213,34 +202,29 @@ def export(fig, path, atlas_path):
         prims.append(prim)
     mesh = w.mesh(fig.name, prims)
 
-    # ---- skeleton nodes: root node carries the mesh + skin, joints are its children
     root = {"name": fig.name, "mesh": mesh, "children": [], "skin": 0}
     joints = list(range(1, 1 + len(BONES)))
     for i, nm in enumerate(NAMES):
         node = {"name": nm}
-        node["translation"] = [0, 0, 0]   # joint pose is baked in the bind matrices instead
+        node["translation"] = [0, 0, 0]
         root["children"].append(joints[i])
         w.js["nodes"].append(node)
     w.js["nodes"].insert(0, root)
     w.js["scenes"][0]["nodes"] = [0]
-    # re-index: node i+1 is joint i; its children are its bone children
     for i, nm in enumerate(NAMES):
         kids = [joints[j] for j, p in enumerate(PARENT) if p == nm]
         w.js["nodes"][joints[i]]["children"] = kids
-    # the mesh's node transform is identity, so joint bind matrices are in figure space
     ibm = []
     for i, (nm, parent, _) in enumerate(BONES):
         M = np.eye(4)
         M[:3, 3] = -fig.bone_pos[i]
         ibm.append(M)
     acc = np.array(ibm, np.float32).reshape(len(BONES), 16)
-    # glTF wants column-major
     acc = acc.reshape(len(BONES), 4, 4).transpose(0, 2, 1).reshape(len(BONES), 16)
     w.js["skins"].append({"name": fig.name + "_rig", "joints": joints,
                           "inverseBindMatrices": w._acc(acc, 5126, "MAT4"),
                           "skeleton": joints[0]})
 
-    # ---- clips
     for clip, spec in CLIPS.items():
         times, rots = [], []
         keys = spec["keys"]
@@ -266,10 +250,8 @@ def export(fig, path, atlas_path):
     return dict(verts=len(fig.V), tris=len(fig.F), bad_normals=bad, horiz=horiz,
                 size=size, head_ratio=fig.head_h / fig.h, clip=spec_len(None))
 
-
 def spec_len(_):
     return 0
-
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -347,7 +329,6 @@ def main():
     if not all_ok:
         return 1
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

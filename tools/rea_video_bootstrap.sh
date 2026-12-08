@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Rebuild the workspace-local rea-video install. Idempotent.
 set -euo pipefail
 
 ROOT=/workspace/tools/rea-video

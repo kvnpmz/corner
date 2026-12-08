@@ -1,0 +1,34 @@
+# D3 — glance on the "before" stills (what a reader sees, from the frame)
+
+Source frames: `scratch/fix/before-f0.png` (opening, shot 1) and `scratch/fix/before-f620.png`
+(shot 2), crops `before-f0-rosa2.png` (6x) and `before-f620-lenny.png` (6x).
+
+## f0 — the cast member on the left pavement (`rosa`, x -8.90, y 57.0)
+
+**Q: Is the figure standing exactly on the ground, floating above it, or sunk into it?**
+
+> "Looking at the feet and the ground line, the figure appears to be **floating slightly above
+> the ground**. […] There is no contact shadow beneath the feet to anchor it to the surface. The
+> bottom edges of the wooden leg blocks seem to hover just above the flat, blue-grey pavement,
+> rather than being firmly planted on or sunk into it."
+
+**VERDICT: floating.** Consistent with the measurement for `rosa` (her lowest drawn vertex sits
+0.0249 m above the crossing's asphalt, and her *soles* — the shoes — are higher still because the
+pose's lowest vertex is a trouser hem, not a foot).
+
+## f620 — the cast member in the right-middle distance (`lenny`, x -5.45, y 76.0)
+
+**Q: Where do the shoes meet the ground? Is there pavement visible under the shoes?**
+
+> "The figure's legs … meet the ground at the very bottom center of the image. […] **No, the
+> figure does not appear to be floating.** There is pavement/ground visible […] There is no
+> visible gap between the figure and the ground."
+
+**VERDICT: not floating — sunk.** At 6x from a 720-wide frame this actor is ~65 px tall and his
+cut-off trousers + shoes disappear into the pavement surface, which is exactly the number
+(`lenny` lowest vertex 0.0443 against a ground of 0.16 ⇒ **0.1157 m of him is under the
+pavement**). Two readers, two actors, opposite symptoms, one cause: a typed height.
+
+*(The two verdicts disagree about which direction the error goes, and both are right for the
+actor they saw. This is why the fix has to be a per-actor, per-pose ground sample and not a single
+nudged constant — a constant can only fix one direction at a time.)*

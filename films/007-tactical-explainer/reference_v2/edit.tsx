@@ -1,4 +1,3 @@
-// Bunker explainer v4 — raea 0.1.14 native 3D. One continuous camera, one still soldier, one shot fired.
 import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "raea";
 import { Canvas3D } from "raea/3d";
 import { AmbientOcclusion, Fog } from "raea/pbr";
@@ -44,7 +43,6 @@ function Film() {
       </Canvas3D>
 
       <div data-allow-overlap style={{ position: "absolute", inset: 0 }}>
-        {/* B1: the slot itself, named while the camera is close enough to read its shape */}
         <Label
           at={[-0.30, 1.172, 0.14]}
           camera={cam}
@@ -57,7 +55,6 @@ function Film() {
           FIRING SLIT
         </Label>
 
-        {/* B2: the slot's measurements, on the plate below it */}
         <Label
           at={[-0.30, 0.84, 0.02]}
           camera={cam}
@@ -70,7 +67,6 @@ function Film() {
           0.55 × 0.14 m
         </Label>
 
-        {/* B3: the wall's thickness, read as the camera reaches the entrance and crosses it */}
         <Label
           at={[1.52, 1.86, 0.02]}
           camera={cam}

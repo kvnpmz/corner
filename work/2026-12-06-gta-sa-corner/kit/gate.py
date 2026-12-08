@@ -28,13 +28,11 @@ W, H = 720, 1280
 FRAMES = 900
 STEP = 30
 
-
 def probe(path):
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", path],
         capture_output=True, text=True).stdout
     return json.loads(out)
-
 
 def decode(path, frames):
     got = {}
@@ -47,11 +45,8 @@ def decode(path, frames):
             got[f] = np.asarray(Image.open(__import__("io").BytesIO(o.stdout)).convert("RGB"))
     return got
 
-
-# ------------------------------------------------------------------ projection
 def vfov(lens):
     return 2 * math.atan(12.0 / lens)
-
 
 def project(p, cam, target, lens, w=W, h=H):
     fx, fy, fz = target[0] - cam[0], target[1] - cam[1], target[2] - cam[2]
@@ -69,7 +64,6 @@ def project(p, cam, target, lens, w=W, h=H):
     x = (d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) / (z * t * (h / w))
     y = -(d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) / (z * t)
     return ((x * 0.5 + 0.5) * w, (y * 0.5 + 0.5) * h, z)
-
 
 def box(data, f, centre, hw, hh, hl=None, yaw=0.0):
     c = data["cam"][f]
@@ -90,8 +84,6 @@ def box(data, f, centre, hw, hh, hl=None, yaw=0.0):
     return (min(p[0] for p in pts), min(p[1] for p in pts),
             max(p[0] for p in pts), max(p[1] for p in pts))
 
-
-# ------------------------------------------------------------------ pixel tests
 def ring_stats(rgb, bb, pad=14):
     x0, y0, x1, y1 = [int(round(v)) for v in bb]
     x0, y0 = max(0, x0), max(0, y0)
@@ -109,7 +101,6 @@ def ring_stats(rgb, bb, pad=14):
         return None
     return inner, ring
 
-
 def support(rgb, bb, min_diff=0.045):
     st = ring_stats(rgb, bb)
     if st is None:
@@ -120,7 +111,6 @@ def support(rgb, bb, min_diff=0.045):
     frac = float((diff > min_diff).mean())
     return frac, len(inner), float(np.abs(inner.mean(0) - med).max())
 
-
 def skin_fraction(rgb, bb):
     st = ring_stats(rgb, bb, pad=2)
     if st is None:
@@ -130,13 +120,11 @@ def skin_fraction(rgb, bb):
     m = (r > 0.28) & (r > g * 1.04) & (g >= b * 0.98)
     return float(m.mean())
 
-
 def sky_share(rgb):
     g = rgb @ np.array([0.299, 0.587, 0.114], np.float32) / 255.0
     mx = rgb.max(axis=2).astype(np.float32) / 255.0
     mn = rgb.min(axis=2).astype(np.float32) / 255.0
     sat = np.where(mx > 1e-5, (mx - mn) / np.maximum(mx, 1e-5), 0)
-    # overcast sky: bright, near-neutral, and smooth.  Walls are either darker or textured.
     grad = np.abs(np.diff(g, axis=0, prepend=g[:1])) + np.abs(np.diff(g, axis=1, prepend=g[:, :1]))
     grad = ndimage.uniform_filter(grad, 5)
     cand = (g > 0.50) & (sat < 0.30) & (grad < 0.010)
@@ -151,7 +139,6 @@ def sky_share(rgb):
         if m.sum() > 0.004 * W * H:
             keep |= m
     return float(keep.mean())
-
 
 def black_quads(rgb):
     g = rgb @ np.array([0.299, 0.587, 0.114], np.float32) / 255.0
@@ -175,13 +162,11 @@ def black_quads(rgb):
         fill = (lab[sl] == k).mean()
         if fill < 0.80:
             continue
-        # on the pavement / in the lower two thirds, not a window high on a wall
         cy = (sl[0].start + sl[0].stop) / 2.0
         if cy < H * 0.35:
             continue
         count += 1
     return count
-
 
 def main():
     path = sys.argv[1]
@@ -210,13 +195,11 @@ def main():
         mn = rgb.min(axis=2).astype(np.float32) / 255.0
         sat = float(np.where(mx > 1e-5, (mx - mn) / np.maximum(mx, 1e-5), 0).mean())
         p50 = float(np.percentile(g, 50) * 255)
-        # flat: 8x8 blocks with std < 1, at 960 wide (the project's own definition)
         im960 = np.asarray(Image.fromarray(rgb).resize((960, round(H * 960 / W)), Image.LANCZOS))
         g960 = im960 @ np.array([0.299, 0.587, 0.114], np.float32) / 255.0
         flat = metrics.flat_fraction(g960)
         subj_h, subj_x = metrics.subject_box(rgb)
         shot = data["shots"][data["cam"][f]["shot"]]["name"]
-        # car
         cp = data["car"][f]
         cb = box(data, f, (cp[0], cp[1], cp[2]), data["car_box"]["half_w"],
                  data["car_box"]["height"], data["car_box"]["half_len"], cp[3])
@@ -229,14 +212,10 @@ def main():
             ix0, iy0 = max(0, x0), max(0, y0)
             ix1, iy1 = min(W, x1), min(H, y1)
             inside = max(0, ix1 - ix0) * max(0, iy1 - iy0) / max(1, (x1 - x0) * (y1 - y0))
-        # driver head
         seat_local = (-0.35, 0.20 + 0.0, 0.16)
         ca, sa = math.cos(cp[3]), math.sin(cp[3])
         hx = cp[0] + seat_local[0] * ca + seat_local[2] * sa
         hz = cp[2] - seat_local[0] * sa + seat_local[2] * ca
-        # the driver: a head-sized box at his seat.  Skin is not measurable through the
-        # tinted glass, so the instrument asks whether the pixels where his head must be
-        # differ from the car around them.
         hb = box(data, f, (cp[0] + 0.34, cp[1] + 1.36, cp[2] + 0.16),
                  0.16, 0.20, 0.16)
         skin = 0.0
@@ -244,8 +223,6 @@ def main():
             frac, npx, _ = support(rgb, hb, 0.05)
             if npx >= 100 and frac >= 0.35:
                 skin = frac
-        # the hero (shot 2): his box from the blocking, his centre from the pixels that
-        # actually differ from the surround inside that box
         hero_found = False
         hero_x = None
         mp = data["man"][f]["pos"]
@@ -268,7 +245,6 @@ def main():
                                 hero_found = True
                                 hero_x = (x0 + float(np.median(xs))) / W
 
-        # crowd + hero
         people = []
         for name, arr in data["crowd"].items():
             p = arr[f]["pos"]
@@ -290,7 +266,6 @@ def main():
                          car_dist=round(car_d, 1), skin=round(skin, 3),
                          people=people, black=black_quads(rgb),
                          hero=hero_found, hero_x=(round(hero_x, 3) if hero_x is not None else None)))
-    # ---- the fifteen required checks
     s1 = [r for r in rows if r["shot"] == "arrival"]
     s2 = [r for r in rows if r["shot"] == "walk"]
     s3 = [r for r in rows if r["shot"] == "departure"]
@@ -356,7 +331,6 @@ def main():
     print(json.dumps(out["summary"], indent=1))
     print("gate: %d/%d" % (sum(checks.values()), len(checks)))
     return 0 if all(checks.values()) else 1
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -28,7 +28,6 @@ import composition  # noqa: E402
 
 RAEA = "/workspace/tools/raea-dist/raea/bin/raea"
 
-
 def one(frame):
     raw = os.path.join(ROOT, "stills", "probe", "raw-%04d.png" % frame)
     big = os.path.join(ROOT, "stills", "probe", "up-%04d.png" % frame)
@@ -43,11 +42,8 @@ def one(frame):
     Image.fromarray(grade.grade(np.asarray(Image.open(big).convert("RGB")))).save(grd)
     return grd
 
-
 def report(path):
     v = metrics.vector(path)
-    # composition comes from kit/composition.py: the subject is found by the cast's own declared
-    # garment colours, so the number is reproducible and 0.0 means "no subject in frame".
     import numpy as np
     from PIL import Image as _I
     arr = np.asarray(_I.open(path).convert("RGB")).astype(np.float32)
@@ -70,13 +66,11 @@ def report(path):
               % (name, palette.hexs(rgb), palette.target(key),
                  palette.dE(rgb, palette.C(palette.target(key)))))
 
-
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     frames = [int(a) for a in args] or [60, 400, 700]
     for f in frames:
         report(one(f))
-
 
 if __name__ == "__main__":
     main()

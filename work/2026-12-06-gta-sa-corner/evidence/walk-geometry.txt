@@ -1,0 +1,24 @@
+ground_top along the walk line (forma y 71.0):
+   x  -7.40  ground 0.16
+   x  -7.00  ground 0.16
+   x  -6.65  ground 0.16
+   x  -6.00  ground 0.16
+   x  -5.20  ground 0.16
+   x  -4.80  ground 0.17
+   x  -4.60  ground 0.17
+   x  -4.40  ground 0.17
+   x  -4.25  ground 0.17
+   x  -4.03  ground 0.00
+   x  -3.30  ground 0.00
+
+car footprint at x -3.30: west skin -4.28, east skin -2.32
+
+spec PATH (-6.65 -> -4.25)               2.40 m  1.760 s  52.8 frames  (x1 ground 0.17)
+face -> kerb strip  (-7.00 -> -4.80)     2.20 m  1.613 s  48.4 frames  (x1 ground 0.17)
+face -> car west skin (-7.00 -> -4.28)   2.72 m  1.994 s  59.8 frames  (x1 ground 0.17)
+
+shot 2 beats at 1.364 m/s, 30 fps:
+   wait 0.7 + walk 2.016 + hand 0.35 + open 0.2 + sit 2.0 + shut 0.4 = 5.666 s
+   x30 = 170.0 frames  (spec says 170)
+
+total film: 330 + 170 + 300 = 800 frames = 26.667 s

@@ -25,7 +25,6 @@ import glb
 
 GLB = "/workspace/work/2026-12-06-gta-sa-corner/media/cast/carl.glb"
 
-
 def load():
     js, b = glb.read(GLB)
     prims = []
@@ -47,7 +46,6 @@ def load():
         tex = np.asarray(Image.open(io.BytesIO(data)).convert("RGBA")) / 255.0
     return prims, tex
 
-
 def vertex_normals(P, F):
     """Area-weighted vertex normals, as a smooth-shaded exporter would write them.  The GLB is
     flattened (one vertex per corner), so vertices are welded by position first."""
@@ -58,12 +56,11 @@ def vertex_normals(P, F):
         vmap[i] = ids.setdefault((p[0], p[1], p[2]), len(ids))
     N = np.zeros((len(ids), 3))
     tri = P[F]
-    fn = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])   # magnitude = 2*area
+    fn = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
     for c in range(3):
         np.add.at(N, vmap[F[:, c]], fn)
     N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
     return N[vmap]
-
 
 def render(prims, tex, W, H, yaw, N_override=None, amb=0.86,
            lights=((np.array([-0.45, 0.55, 0.70]), 0.30),)):
@@ -106,7 +103,6 @@ def render(prims, tex, W, H, yaw, N_override=None, amb=0.86,
             mm = m & (depth < sub)
             if not mm.any():
                 continue
-            # shading: per-face normal OR interpolated per-vertex normals
             if Nv is not None and N_override is not None:
                 n = (w0[..., None] * Nv[i0] + w1[..., None] * Nv[i1] + w2[..., None] * Nv[i2])
                 n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9)
@@ -126,7 +122,6 @@ def render(prims, tex, W, H, yaw, N_override=None, amb=0.86,
             z[miny:maxy + 1, minx:maxx + 1][mm] = depth[mm]
     return np.clip(img, 0, 1)
 
-
 def edge_stats(img, box):
     x0, y0, x1, y1 = box
     s = img[y0:y1, x0:x1]
@@ -141,9 +136,7 @@ def edge_stats(img, box):
     d = np.concatenate(d)
     return np.percentile(d, 95) * 255, float((d * 255 > 6).mean())
 
-
 prims, tex = load()
-# smooth normals per material band
 smooth = {}
 for pr in prims:
     smooth[pr["M"]] = vertex_normals(pr["P"], pr["F"])

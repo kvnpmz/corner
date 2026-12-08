@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# The whole chain, from source to final.png. Run from anywhere; it cd's to its own folder.
-#   1. forma builds the hard-surface set and exports one set.glb (all parts, --scene)
-#   2. raea builds the character, lights and HUD and renders the 800x600 engine frame
-#   3. the frame is 2x lanczos-upscaled (the era's softness) and given the 10 % #FFD2A0 grade
 set -euo pipefail
 cd "$(dirname "$0")"
 

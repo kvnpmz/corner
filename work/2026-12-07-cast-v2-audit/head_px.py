@@ -22,7 +22,6 @@ import sys
 import numpy as np
 from PIL import Image
 
-
 def flood(a, seed, tol=26.0, warm=14.0):
     h, w = a.shape[:2]
     sx, sy = seed
@@ -33,7 +32,6 @@ def flood(a, seed, tol=26.0, warm=14.0):
     ok = (d <= tol * 3.0) & warmpix
     seen = np.zeros((h, w), bool)
     if not ok[sy, sx]:
-        # widen once: the seed may be a hair pixel; find the nearest good pixel in a 9 px box
         best = None
         for dy in range(-9, 10):
             for dx in range(-9, 10):
@@ -56,7 +54,6 @@ def flood(a, seed, tol=26.0, warm=14.0):
                 seen[yy, xx] = True
                 st.append((yy, xx))
     ys = sorted(rows)
-    # walk down from the seed: stop at the neck-shoulder break
     widths = [(y, max(rows[y]) - min(rows[y]) + 1) for y in ys]
     base = [wd for (y, wd) in widths if abs(y - sy) < 8]
     basew = max(base) if base else max(wd for _, wd in widths)
@@ -70,7 +67,6 @@ def flood(a, seed, tol=26.0, warm=14.0):
     xs_all = [x for y, wd in keep for x in rows[y]]
     x0, x1 = min(xs_all), max(xs_all)
     return dict(y0=y0, y1=y1, x0=x0, x1=x1, h=y1 - y0 + 1, w=x1 - x0 + 1, widest=basew)
-
 
 def main():
     args = sys.argv[1:]
@@ -88,12 +84,10 @@ def main():
         print("%-26s head %3d x %3d px  (%.1f %% of a %d px frame)  bbox y %4d..%4d x %4d..%4d"
               % (p.split("/")[-1], r["w"], r["h"], 100.0 * r["h"] / a.shape[0], a.shape[0],
                  r["y0"], r["y1"], r["x0"], r["x1"]))
-        # what a feature of a given size on the head becomes
         for mm, what in ((260, "head height"), (35, "nose projection"), (31, "eye width"),
                          (48, "mouth width"), (12, "iris")):
             print("      %-16s %3d mm -> %4.1f px" % (what, mm, mm / 260.0 * r["h"]))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

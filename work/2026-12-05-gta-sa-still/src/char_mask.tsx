@@ -1,5 +1,3 @@
-// Measurement only: the character alone, flat white on black, through the frame's own camera.
-// The mask's bounding box is what CAM.md measures the framing against.
 import { AbsoluteFill, Composition, registerRoot } from "raea";
 import { Entity } from "raea/3d";
 import { StandardMaterial } from "raea/pbr";

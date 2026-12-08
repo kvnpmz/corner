@@ -1,8 +1,3 @@
-// Everything the frame is made of: the blue grid room, the pale ground, the dark perimeter and the L-shaped
-// corner wall, the tan/sand cover, the two toy soldiers with their rifles, and the enemy's orange line of sight.
-// Geometry comes from src/set.ts (which reads scene.json); the rig comes from src/pose.ts. Nothing here invents
-// geometry per frame.
-
 import { staticFile } from "raea";
 import { Model, Refinish } from "raea/3d";
 import { Cuboid, Cylinder, Mesh3d, Sphere } from "raea/mesh";
@@ -39,7 +34,6 @@ function Solid({ spec, unlit = false }: { spec: BoxSpec; unlit?: boolean }) {
   );
 }
 
-/** The room: ground, blue grid walls, low dark walls, tan crates and sandbags. */
 export function Set() {
   return (
     <>
@@ -66,7 +60,6 @@ export function Set() {
   );
 }
 
-/** Hard warm sun with long shadows, cool sky fill — the same light in every film, whatever the set. */
 export function Lighting() {
   return (
     <>
@@ -118,7 +111,6 @@ export function Rifle({ rig, name }: { rig: ActorRig; name: string }) {
   );
 }
 
-/** The line of sight: a thin orange rod from the enemy's muzzle to whatever stops it. */
 export function Beam({ from, end }: { from: Vec3; end: Vec3 }) {
   const full: Vec3 = [end[0] - from[0], end[1] - from[1], end[2] - from[2]];
   const len = Math.hypot(full[0], full[1], full[2]);
@@ -134,7 +126,6 @@ export function Beam({ from, end }: { from: Vec3; end: Vec3 }) {
   );
 }
 
-/** The one round, if a film fires one: a bead of flame at the exact bore tip. */
 export function MuzzleFlash({ rig, flash }: { rig: ActorRig; flash: number }) {
   if (flash <= 0.03) return null;
   return (

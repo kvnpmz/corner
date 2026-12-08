@@ -29,12 +29,10 @@ from PIL import Image
 
 W = 960
 
-
 def load(path):
     im = Image.open(path).convert("RGB")
     h = int(round(im.height * W / im.width))
     return np.asarray(im.resize((W, h), Image.LANCZOS)).astype(np.float32)
-
 
 def masks(a):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -46,7 +44,6 @@ def masks(a):
     mass = ((r - b >= 30) & (r >= g) & (g > b) & (sat >= 0.38)
             & (lum > 35) & (lum < 215) & ~sky)
     return sky, mass, lum
-
 
 def wall_runs(mass, run=10):
     """A wall is wide; a pole is not.  Keep only pixels on a horizontal run of >= `run` mass
@@ -68,7 +65,6 @@ def wall_runs(mass, run=10):
                 x += 1
     return out
 
-
 def contrast(a, x0=0.32, x1=0.68, y0=0.34, y1=0.58, band=8):
     h, w = a.shape[:2]
     sky, mass, lum = masks(a)
@@ -80,11 +76,9 @@ def contrast(a, x0=0.32, x1=0.68, y0=0.34, y1=0.58, band=8):
         for y in range(int(y0 * h), int(y1 * h)):
             if not mass[y, x]:
                 continue
-            # sky immediately above, no intervening mass
             up = sky[max(0, y - 15):y, x]
             if up.sum() < 3:
                 continue
-            # sky pixels must be contiguous to the top of this window (immediately above)
             top = np.nonzero(up)[0]
             if len(top) == 0 or top.max() < len(up) - 4:
                 continue
@@ -99,11 +93,9 @@ def contrast(a, x0=0.32, x1=0.68, y0=0.34, y1=0.58, band=8):
     return dict(n=len(vals), median=float(np.median(v)), mean=float(v.mean()),
                 p25=float(np.percentile(v, 25)), coverage=len(cols_hit) / len(cols_all))
 
-
 def main():
     for p in [a for a in sys.argv[1:] if not a.startswith("-")]:
         print(p, contrast(load(p)))
-
 
 if __name__ == "__main__":
     main()

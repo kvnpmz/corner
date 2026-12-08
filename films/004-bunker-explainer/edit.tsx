@@ -1,4 +1,3 @@
-// Bunker explainer v3 — raea 0.1.14 native 3D. One continuous camera, one still soldier, one shot fired.
 import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "raea";
 import { Canvas3D } from "raea/3d";
 import { Fog } from "raea/pbr";
@@ -30,7 +29,6 @@ function Film() {
     <AbsoluteFill style={{ backgroundColor: SKY }}>
       <Canvas3D layered>
         <Camera3d {...cam} />
-        {/* <Atmosphere /> */}
         <Fog color="#AFC2D2" near={60} far={220} />
         <Lighting flash={st.flash} muzzle={muzzle} />
         <Landscape />

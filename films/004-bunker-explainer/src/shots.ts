@@ -1,6 +1,3 @@
-// The six beats, and the only things that move besides the camera: one slow settle, one muzzle flash with its recoil.
-// Pure functions of the frame. No cuts, no sine on the root, no scale changes anywhere.
-
 import { cameraAt } from "./camera.ts";
 import type { Vec3 } from "./bunker.ts";
 
@@ -37,7 +34,6 @@ export const smooth = (t: number): number => {
   return x * x * (3 - 2 * x);
 };
 
-/** The shot: one round at frame 690. Rise in two frames, fall away over ten. */
 export const FLASH_FRAME = 690;
 
 export function flashEnvelope(frame: number): number {
@@ -47,7 +43,6 @@ export function flashEnvelope(frame: number): number {
   return Math.exp(-(d - 2) / 3.2) * (1 - smooth((d - 2) / 12));
 }
 
-/** The soldier's offset: a settle of 1.5 cm early on, and recoil (rifle and soldier translate together). */
 export function actorOffset(frame: number): Vec3 {
   const settle = 0.015 * smooth((frame - 110) / 150);
   const recoil = 0.022 * flashEnvelope(frame);

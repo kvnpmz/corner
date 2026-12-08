@@ -8,7 +8,6 @@ import lib
 NAME = "pilot"
 GLB = NAME + ".glb"
 
-# ---- minimal GLB reader (trimesh drops COLOR_0 on these files) --------------
 raw = open(GLB, "rb").read()
 jlen, = struct.unpack("<I", raw[12:16])
 js = json.loads(raw[20:20 + jlen])
@@ -50,9 +49,8 @@ for nd in js["nodes"]:
 print("parts:", [(n, len(f)) for n, v, f, c in meshes])
 print("total tris %d" % sum(len(f) for _, _, f, _ in meshes))
 
-# ---- cut the head off above the collar -------------------------------------
-COLLAR_Y = 1.3506          # collar rim of the jacket (from the GLB proportions)
-CUT_Y = 1.4377             # top of the collar, above this the body's own head goes
+COLLAR_Y = 1.3506
+CUT_Y = 1.4377
 kept, drop = [], 0
 for nm, V, F, C in meshes:
     keep = V[F].mean(1)[:, 1] < CUT_Y
@@ -61,26 +59,22 @@ for nm, V, F, C in meshes:
         kept.append((nm, V, F[keep], C))
 print("removed %d head/hair/hat tris, kept %d" % (drop, sum(len(k[2]) for k in kept)))
 
-# merge, vertex colours carried per part
 Vs, Fs, Cs, off = [], [], [], 0
 for nm, V, F, C in kept:
     Vs.append(V); Fs.append(F + off); Cs.append(C); off += len(V)
 V = np.vstack(Vs); F = np.vstack(Fs); C = np.vstack(Cs)
 print("body after cut: %d tris" % len(F))
 
-# ---- integral decimation to <=2400 ----------------------------------------
 V, F, C = lib.decimate_colored(V, F, C, 2400)
 print("decimated body: %d tris, %d verts" % (len(F), len(V)))
 
-# ---- scale to 1.80 m -------------------------------------------------------
-H0 = 1.6975                      # the GLB's own crown height, before the cut
+H0 = 1.6975
 S = 1.80 / H0
 V = V * S
 print("body scaled by %.4f -> %.3f m tall" % (S, V[:, 1].max()))
 COLLAR_TOP = 1.4377 * S
 NECK_HALF = 0.0670 * S
 
-# ---- skin tone: sample the body's neck ------------------------------------
 h = np.load("out/head.npz")
 HP, HF, HUV = h["verts"], np.array(h["tris"]), h["uvs"]
 yl = float(h["yeye"])
@@ -92,7 +86,6 @@ neck = V[(V[:, 1] > COLLAR_TOP - 0.02) & (V[:, 1] < COLLAR_TOP + 0.03) &
          (np.abs(V[:, 0]) < 0.05) & (np.abs(V[:, 2]) < 0.09)]
 print("body neck samples: %d" % len(neck))
 
-# skin mask: warm, mid-luminance vertex colours
 R, G, B = C[:, 0], C[:, 1], C[:, 2]
 lum = C.mean(1)
 sat = C.max(1) - C.min(1)
@@ -104,7 +97,6 @@ if len(neck):
 else:
     body_neck = body_skin
 
-# head cheek: from the baked head map
 from PIL import Image
 ht = np.asarray(Image.open("out/head_tex.png").convert("RGB")).astype(float)
 hh, ww = ht.shape[:2]
@@ -123,7 +115,6 @@ after = np.median(C2[skin], 0) * 255
 print("body skin after tint RGB %s   delta vs head %s levels" %
       (np.round(after).astype(int), np.round(np.abs(after - head_skin)).astype(int)))
 
-# ---- place the head --------------------------------------------------------
 HP_W = HP + OFF
 head_bottom = HP_W[:, 1].min()
 print("head bottom %.4f, collar top %.4f, overlap %.1f mm" %
@@ -131,7 +122,6 @@ print("head bottom %.4f, collar top %.4f, overlap %.1f mm" %
 print("head is on the body axis; eye line %.4f m, crown %.4f m" %
       (EYE_Y, HP_W[:, 1].max()))
 
-# ---- body atlas: one 5x5 cell per triangle, its own UVs --------------------
 MAP = 256
 CELL, PER = 5, MAP // 5
 NB = len(F)
@@ -147,7 +137,6 @@ for t in range(NB):
         for xx in range(CELL):
             u = (xx + 0.5) / CELL
             v = (yy + 0.5) / CELL
-            # barycentric inside the cell's inscribed triangle
             w0 = np.clip(1 - u - v, 0, 1)
             img[yy, xx] = (w0 * C2[F[t, 0]] + u * C2[F[t, 1]] + v * C2[F[t, 2]])
     tex[cy:cy + CELL, cx:cx + CELL] = img * 255.0

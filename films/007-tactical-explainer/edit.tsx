@@ -1,7 +1,3 @@
-// 007 — tactical open-exposure explainer. One continuous camera over the arena, two toy soldiers, one orange line of
-// sight, and the frozen caption fragments burnt in white with a black outline. Picture only: audio/master.wav is
-// muxed at encode time, on the same 30 fps clock (SPEC.md sections 2, 6, 7).
-
 import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "raea";
 import { Canvas3D } from "raea/3d";
 import { AmbientOcclusion } from "raea/pbr";
@@ -15,7 +11,6 @@ const MAX_W = 950;
 const BASE = 104;
 const MIN = 82;
 
-/** Lay a fragment out in one or two lines, sized so it never runs into the frame's margins. */
 function layout(text: string): { lines: string[]; size: number } {
   const width = (s: string, size: number) => s.length * size * 0.56;
   let size = BASE;
@@ -103,6 +98,5 @@ registerRoot(() => (
   <Composition id="tactical-explainer" component={Film} width={1080} height={1920} fps={30} durationInFrames={1170} />
 ));
 
-// read by the render log so the checks and the report can quote the same numbers the scene was built from
 export { FRAME_FACTS } from "./src/shots.ts";
 export { CAMERA_FACTS } from "./src/camera.ts";

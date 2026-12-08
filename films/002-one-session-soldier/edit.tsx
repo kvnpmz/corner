@@ -1,4 +1,3 @@
-// Frozen 30.000 s vertical soldier film — raea 0.1.14 native 3D, no three.js, no Cycles.
 import {
   AbsoluteFill,
   Composition,
@@ -12,7 +11,6 @@ import { Transform } from "raea/transform";
 import { BunkerKit, MuzzleFlash, Soldiers } from "./src/scene.tsx";
 import { shotState } from "./src/shots.ts";
 
-// 48 degrees vertical keeps a 1.82 m soldier above 15% of 1280 px at every shot distance.
 const VFOV = (48 * Math.PI) / 180;
 
 function SoldierFilm() {

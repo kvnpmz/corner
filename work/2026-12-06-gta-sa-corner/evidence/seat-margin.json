@@ -1,0 +1,48 @@
+{
+ "roof": 1.35,
+ "roof_source": "plan \u00a71 default",
+ "pan": 0.24,
+ "hip_plan": 0.27,
+ "margin_min": 0.0026,
+ "rows": [
+  {
+   "actor": "carl",
+   "height": 1.82,
+   "source": "kinematics",
+   "hip": 0.45,
+   "crown": 1.3421017955441334,
+   "crown_seat": 1.1621017955441335,
+   "head_bottom": 1.0243068785569438,
+   "soles": -0.0573257510741197,
+   "knee_front": 0.34674318405139865,
+   "head_back": 0.09462140497856353,
+   "crown_above_hip": 0.8921017955441335,
+   "margin_as_exported": 0.007898204455866642,
+   "hip_over_soles": 0.5073257510741197,
+   "margin_hip_at_plan": 0.007898204455866642,
+   "pass": true
+  },
+  {
+   "actor": "driver",
+   "height": 1.76,
+   "source": "kinematics",
+   "hip": 0.45,
+   "crown": 1.28263506918337,
+   "crown_seat": 1.10263506918337,
+   "head_bottom": 0.9753169077012513,
+   "soles": -0.0573257510741197,
+   "knee_front": 0.3500430398190153,
+   "head_back": 0.09673967559694366,
+   "crown_above_hip": 0.8326350691833699,
+   "margin_as_exported": 0.0673649308166302,
+   "hip_over_soles": 0.5073257510741197,
+   "margin_hip_at_plan": 0.0673649308166302,
+   "pass": true
+  }
+ ],
+ "car_box": {
+  "height": 1.61,
+  "half_len": 2.27,
+  "half_w": 0.9
+ }
+}

@@ -1,12 +1,8 @@
-// The character: a low-poly male figure built from manifold solids, flat-shaded, no maps.
-// Y up, metres, feet at y = 0, facing -Z. Every part is its own solid + material so the
-// triangle count and the material list can be measured from what is actually drawn.
 import { grow, manifold, type Solid } from "raea/3d";
 import type { Vec3 } from "raea/3d";
 
 export const HEIGHT = 1.8;
 
-// solved albedos (evidence/scripts/palette_solve.py) - the rendered tones are the spec's
 export const MAT = {
   skin: { base_color: "#66402A", perceptual_roughness: 1, metallic: 0, reflectance: 0 },
   shirt: { base_color: "#9EA3A6", perceptual_roughness: 1, metallic: 0, reflectance: 0 },
@@ -19,7 +15,6 @@ export type CharPart = { name: string; solid: Solid; mat: keyof typeof MAT };
 
 const body = (sections: [number, string][]) => grow.loft(sections);
 
-// torso: twelve sides, five rings, then squashed front-to-back into a chest
 const TORSO = body([
   [1.045, "ngon 12 0.140"],
   [1.14, "ngon 12 0.152"],
@@ -39,7 +34,6 @@ const NECK = body([
   [1.53, "ngon 8 0.048"],
 ]).scale(1, 1, 0.9);
 
-// head: ten sides, six rings, deeper than it is wide; chin at 1.538, crown at 1.80
 const SKULL = body([
   [1.538, "ngon 10 0.058"],
   [1.566, "ngon 10 0.078"],
@@ -70,7 +64,6 @@ const HAIR = manifold.union(
 const EYE_L = box(0.03, 0.012, 0.01, [0.038, 1.7, -0.112]);
 const EYE_R = box(0.03, 0.012, 0.01, [-0.038, 1.7, -0.112]);
 
-// a limb: an n-sided lathe from y0 to y1, tapering, then slid into place
 function limb(x: number, y0: number, y1: number, r0: number, r1: number, segs: number, depth = 1) {
   const mid = (y0 + y1) / 2;
   const rmid = (r0 + r1) / 2;

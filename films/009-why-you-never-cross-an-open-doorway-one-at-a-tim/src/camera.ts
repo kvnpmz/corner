@@ -1,7 +1,3 @@
-// One continuous moving camera across all 1170 frames. The visual language is fixed: a high
-// three-quarter tactical view, no cuts, no handheld noise. Each episode picks a camera preset
-// (A/B/C); mirroring the staging also mirrors the path, so consecutive films do not repeat the frame.
-
 import { cameraPath, type CameraPath } from "raea/camera";
 import { aabbDistance, BOXES, mirrorVec, orbitVec, type Vec3 } from "./arena.ts";
 import { VARIANT } from "./variant.ts";
@@ -73,7 +69,6 @@ export function cameraProps(frame: number) {
   return path.camera(frame);
 }
 
-/** The camera's own facts, measured over every frame: clearance from the solids and whether the path is smooth. */
 export const CAMERA_FACTS = (() => {
   let minClear = Infinity;
   let minClearAt = 0;

@@ -15,10 +15,8 @@ import argparse
 import numpy as np
 from PIL import Image
 
-
 def load(p, box):
     return np.asarray(Image.open(p).convert("RGB").crop(box)).astype(np.float32)
-
 
 def skin_cc(a):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -51,7 +49,6 @@ def skin_cc(a):
                     bestn, best = n, (ymin, ymax, xmin, xmax)
     return best, lab
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image")
@@ -67,7 +64,6 @@ def main():
     lum = 0.299 * img[..., 0] + 0.587 * img[..., 1] + 0.114 * img[..., 2]
     keep = lab == lab[y0 + H // 2, (x0 + x1) // 2] if lab[y0 + H // 2, (x0 + x1) // 2] else lab > 0
 
-    # the face proper: stop at the chin, which is where the widest-lower-row rule puts it
     chin = y0 + H - 1
     for y in range(y0 + H - 1, y0 + int(0.6 * H), -1):
         xs = np.nonzero(keep[y])[0]
@@ -100,7 +96,6 @@ def main():
         print("  %-10s %s  L %5.1f  (p05 %5.1f p95 %5.1f)" %
               (k, "#" + "".join("%02X" % int(v) for v in mean), L.mean(),
                np.percentile(L, 5), np.percentile(L, 95)))
-    # dark share and level count over the face
     face = lum[y0:y0 + fh, x0:x1 + 1]
     fmask = keep[y0:y0 + fh, x0:x1 + 1]
     v = face[fmask]
@@ -112,7 +107,6 @@ def main():
           (out.get("cheek_lit", 0) - out.get("cheek_shd", 0)))
     print("  forehead - jaw = %.1f   brow - jaw = %.1f"
           % (out.get("forehead", 0) - out.get("jaw", 0), out.get("brow", 0) - out.get("jaw", 0)))
-
 
 if __name__ == "__main__":
     main()

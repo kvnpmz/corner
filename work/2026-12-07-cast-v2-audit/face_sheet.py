@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 OURS = "/workspace/work/2026-12-06-gta-sa-corner/stills/q_face.png"
-OURS_BOX = (168, 128, 336, 336)          # crown .. under the chin
+OURS_BOX = (168, 128, 336, 336)
 REF = "/workspace/work/2026-12-06-gta-sa-refs/ref/frames/09-face-3q-closeup.png"
 REF_BOX = (470, 122, 660, 312)
 
@@ -35,7 +35,6 @@ d.text((x, 8), "REFERENCE  160px", fill=(255, 255, 0)); out.paste(r_big, (x, 26)
 d.text((x, BIG + 34), "ref 70px", fill=(160, 160, 160)); out.paste(r_sm, (x + 4, BIG + 46))
 x += r_big.width + pad
 
-# boxes on the OURS 160 px head: eye band, hairline, jaw, mouth
 w, h = o_big.width, BIG
 def bx(u0, v0, u1, v1, col, tag):
     d.rectangle([ox + int(u0 * w), 26 + int(v0 * h), ox + int(u1 * w), 26 + int(v1 * h)],

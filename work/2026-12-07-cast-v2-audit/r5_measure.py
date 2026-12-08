@@ -17,16 +17,14 @@ from PIL import Image
 
 R5 = "/workspace/work/2026-12-07-cast-v2-audit/r5/"
 
-# (file, box, label) - boxes read off the 960x720 frames
 PICKS = [
-    (R5 + "h14.png", (250, 30, 700, 470), "girl h14"),      # Christine, frontal, big
-    (R5 + "h40.png", (470, 100, 900, 470), "girl h40"),     # Christine, frontal close
-    (R5 + "h4.png",  (560, 60, 790, 290),  "blonde h4"),    # Marlon, 3/4
-    (R5 + "h30.png", (620, 20, 880, 300),  "blonde h30"),   # Marlon, back of head
-    (R5 + "h5.png",  (600, 40, 830, 270),  "blonde h5"),    # Marlon, 3/4 other side
-    (R5 + "h18.png", (300, 180, 520, 400), "girl h18"),     # Christine in the diner
+    (R5 + "h14.png", (250, 30, 700, 470), "girl h14"),
+    (R5 + "h40.png", (470, 100, 900, 470), "girl h40"),
+    (R5 + "h4.png",  (560, 60, 790, 290),  "blonde h4"),
+    (R5 + "h30.png", (620, 20, 880, 300),  "blonde h30"),
+    (R5 + "h5.png",  (600, 40, 830, 270),  "blonde h5"),
+    (R5 + "h18.png", (300, 180, 520, 400), "girl h18"),
 ]
-
 
 def analyse(path, box, label):
     a = np.asarray(Image.open(path).convert("RGB").crop(box)).astype(np.float32)
@@ -49,7 +47,6 @@ def analyse(path, box, label):
     Rm = lum[skin & (np.arange(w)[None, :] >= mid)].mean()
     T = lum[skin & (np.arange(h)[:, None] < (sy0 + sy1) // 2)].mean()
     B = lum[skin & (np.arange(h)[:, None] >= (sy0 + sy1) // 2)].mean()
-    # eye: darkest 3 % inside the upper half is the lash/iris; brightest 2 % the catchlight
     upper = lum[sy0:sy0 + int(0.55 * (sy1 - sy0)), sx0:sx1 + 1]
     us = skin[sy0:sy0 + int(0.55 * (sy1 - sy0)), sx0:sx1 + 1]
     uv = upper[us]
@@ -59,7 +56,6 @@ def analyse(path, box, label):
           "across %+5.1f down %+5.1f  eye %.2f/%.2f"
           % (label, wh, p05, p50, p95, p95 - p05, int((hist >= 0.02).sum()),
              L - Rm, T - B, eye_bright / max(1.0, p50), eye_dark / max(1.0, p50)))
-
 
 print("ps2_refstyle5 characters (the target):")
 for p, b, l in PICKS:

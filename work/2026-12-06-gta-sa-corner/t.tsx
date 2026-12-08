@@ -17,17 +17,14 @@ function T() {
       <ToneMapping mode="none" />
       <AmbientLight color="#8A7A6A" brightness={479} />
       <DirectionalLight color="#FFC07A" transform={Transform.fromXyz(0, 20, 0).lookingAt([0, 0, -10])} illuminance={7300} />
-      {/* a lit box 3 m in front of the camera */}
       <Mesh3d transform={Transform.fromXyz(-3.2, 1.4, -74)}>
         <Cuboid half_size={[1, 1, 0.2]} />
         <StandardMaterial base_color="#DDCCAA" perceptual_roughness={1} metallic={0} />
       </Mesh3d>
-      {/* the same box with a texture */}
       <Mesh3d transform={Transform.fromXyz(-1.2, 1.4, -74)}>
         <Cuboid half_size={[1, 1, 0.2]} />
         <Surface name="stucco_lit" />
       </Mesh3d>
-      {/* the street */}
       <Model src={staticFile("set.glb")}>
         <Surface name="stucco_lit" material="stucco_lit" />
       </Model>

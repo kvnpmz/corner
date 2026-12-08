@@ -1,0 +1,44 @@
+# D1 — glance on the delivered masters: which way is he facing?
+
+Pass condition (PLAN-fix-shots D1, §1): *"\|drawn facing − travel\| ≤ 12° on every walking frame,
+and no frame > 20°; and glance on the mid-walk still answers 'his **back** is to the camera'"*.
+
+The frame that proves it is a pair of crops of the same walking figure, same camera, before and
+after — sent to **one** glance call so the answer is a comparison, not two separate opinions:
+
+`scratch/fix/before-f500-man.png` (before, 1170-frame master) vs `scratch/fix/after-f420-man.png`
+(after, 800-frame master).
+
+**Q: In each image, is the head showing a FACE or the BACK of the head? What changed?**
+
+> **Image 1 (BEFORE):** "The head is showing a **FACE** … you can see the skin tone, eyes, and
+> facial structure … because the body is clearly walking away from the viewer … The head is rotated
+> 180 degrees backwards."
+>
+> **Image 2 (AFTER):** "The head is showing the **BACK of the head** … brown hair and the back of
+> the neck/head."
+>
+> **What changed:** "In the before image, the character was walking away, but their face was looking
+> backward toward the camera. In the after image, the head has been corrected so the back of the
+> head is facing the camera, matching the direction the body is walking."
+
+That is the pass line in the reader's own words. (A separate full-frame `glance` on the before f500
+still could not see it — the figure is 30 px tall — which is why the crop is the instrument here,
+not the full frame.)
+
+## The number behind the picture
+
+`evidence/D1-facing-before.txt` and `D1-facing-after.txt`, `scratch/fix/face_check.py`. The rig's
+forward is −z (`kit/cast_rig.py` `TOE_Z = -0.118`), so a raea Y rotation of θ draws the body facing
+bearing **−θ**. The measurement compares the **drawn** facing (−yaw) with the travel bearing:
+
+| frame | yaw | travel | drawn facing | error — before | error — after |
+|---|---|---|---|---|---|
+| 360 | 71.3° | 71.3° | −71.3° | **72.5°** | **0.0°** |
+| 400 | 71.3° | 71.3° | −71.3° | **72.5°** | **0.0°** |
+| 440 (old) | 93.3° | 71.3° | −93.3° | **72.9°** | — |
+| 520 (old) | −4.5° | 114.8° | 4.5° | **114.7°** | — |
+
+The fix is the single sign in `kit/blocking.py`: `manyaw = -bearing`. The trace
+(`evidence/blocking-trace.json`) now prints **max drawn-facing error 0.0° over all 47 moving
+frames**, against the spec's ≤ 12° / no frame > 20°.

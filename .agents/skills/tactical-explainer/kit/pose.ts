@@ -1,10 +1,3 @@
-// The toy soldiers' rig: a fixed two-bone arm solve that puts both hands on the rifle, a leg chain that folds for the
-// crouch and the kneel (feet kept on the ground), and the rifle's exact placement — the same arithmetic gives the
-// drawn rifle and its muzzle point, so a flash can never drift off the barrel.
-//
-// The model is 1.8231 m tall with its origin at the feet and faces +Z at yaw 0. Scale is 1.0 on every frame: the
-// soldier only turns and folds at the joints, never stretches.
-
 import type { Vec3 } from "./vec.ts";
 
 export const RIG_HEIGHT = 1.8231;
@@ -22,7 +15,6 @@ const HIPS_Y = 0.9;
 const THIGH = 0.43;
 const SHIN = 0.38;
 
-/** The rifle: 1.10 m from butt to muzzle, its bore 0.131 m above the mesh origin, modelled along +X. */
 export const RIFLE_LEN = 1.1;
 export const RIFLE_MODEL_DROP = 0.131;
 const GRIP_R = 0.24;
@@ -31,11 +23,8 @@ const DROP_R = 0.062;
 const DROP_L = 0.05;
 const HAND_BACK = 0.035;
 
-/** The stock sits at the right shoulder; the barrel runs forward, a touch across the body toward the left hand. */
 export const BUTT_LOCAL: Vec3 = [-0.12, 1.275, 0.1];
 export const RIFLE_DIR_LOCAL: Vec3 = normalize([0.3, 0, 0.954]);
-
-// --- small vector and quaternion helpers ----------------------------------------------------------------------
 
 export function normalize(v: Vec3): Vec3 {
   const n = Math.hypot(v[0], v[1], v[2]) || 1;
@@ -79,7 +68,6 @@ export function quatRotate(q: Quat, v: Vec3): Vec3 {
   ];
 }
 
-/** The shortest rotation that takes unit vector a to unit vector b. */
 export function quatFromTo(a: Vec3, b: Vec3): Quat {
   const d = dot(a, b);
   if (d > 0.999999) return [0, 0, 0, 1];
@@ -96,19 +84,14 @@ export function quatFromTo(a: Vec3, b: Vec3): Quat {
 
 const QUAT_ID: Quat = [0, 0, 0, 1];
 
-/** A rotation of `a` radians about X (the axis a leg folds on). */
 export function quatX(a: number): Quat {
   return [Math.sin(a / 2), 0, 0, Math.cos(a / 2)];
 }
 
-/** A rotation of `a` radians about Y (the axis a body turns on). */
 export function quatY(a: number): Quat {
   return [0, Math.sin(a / 2), 0, Math.cos(a / 2)];
 }
 
-// --- arm IK ---------------------------------------------------------------------------------------------------
-
-/** Two-bone IK: the shoulder keeps its joint, the wrist reaches `target`, the elbow swings toward `pole`. */
 function solveArm(shoulder: Vec3, target: Vec3, restDir: Vec3, pole: Vec3): { upper: Quat; lower: Quat; reach: number } {
   const delta = sub(target, shoulder);
   const raw = Math.hypot(delta[0], delta[1], delta[2]);
@@ -140,7 +123,6 @@ function wristOnRifle(grip: number, drop: number): Vec3 {
 const R_ARM = solveArm(SHOULDER_R, wristOnRifle(GRIP_R, DROP_R), [-1, 0, 0], [-0.6, -1.0, 0.35]);
 const L_ARM = solveArm(SHOULDER_L, wristOnRifle(GRIP_L, DROP_L), [1, 0, 0], [0.9, -1.0, -0.35]);
 
-/** The arm and head rotations: the same on every frame (the soldier holds the rifle; the body turns under it). */
 export const ARM_NODES: Record<string, { rotation: Quat }> = {
   RightArm: { rotation: R_ARM.upper },
   RightForeArm: { rotation: R_ARM.lower },
@@ -149,7 +131,6 @@ export const ARM_NODES: Record<string, { rotation: Quat }> = {
   Head: { rotation: QUAT_ID },
 };
 
-/** Both wrists reach the rifle: the left arm is at its full span (a handguard grip), the right is bent at the elbow. */
 export const POSE_FACTS = {
   rigScale: RIG_SCALE,
   rightReach: R_ARM.reach,
@@ -158,12 +139,8 @@ export const POSE_FACTS = {
   rifleLen: RIFLE_LEN,
 };
 
-// --- legs -----------------------------------------------------------------------------------------------------
-
 export interface LegPose {
-  /** the root's height above the ground is -drop */
   drop: number;
-  /** each thigh's angle from straight down (negative: knee forward) and each shin's (positive: ankle back) */
   pR: number;
   wR: number;
   pL: number;
@@ -171,9 +148,7 @@ export interface LegPose {
 }
 
 export const STAND: LegPose = { drop: 0, pR: 0, wR: 0, pL: 0, wL: 0 };
-/** A deep crouch: knees forward, ankles under the hips, feet flat. */
 export const CROUCH: LegPose = { drop: 0.446, pR: -1.15, wR: 1.05, pL: -1.15, wL: 1.05 };
-/** One knee down: the left knee on the ground with the shin back, the right foot planted forward. */
 export const KNEEL: LegPose = { drop: 0.4, pR: -1.0, wR: 1.08, pL: 0.0, wL: 1.44 };
 
 export function blendLegs(a: LegPose, b: LegPose, t: number): LegPose {
@@ -187,8 +162,6 @@ export function blendLegs(a: LegPose, b: LegPose, t: number): LegPose {
   };
 }
 
-/** Each knee folds by its shin's angle less its thigh's; each foot turns back by its shin's world angle, so it
- *  stays flat on the ground. */
 function legNodes(legs: LegPose): Record<string, { rotation: Quat }> {
   return {
     RightUpLeg: { rotation: quatX(legs.pR) },
@@ -204,30 +177,21 @@ export function soldierNodes(legs: LegPose): Record<string, { rotation: Quat }> 
   return { ...ARM_NODES, ...legNodes(legs) };
 }
 
-// --- the actor in the world -----------------------------------------------------------------------------------
-
 export interface ActorRig {
-  /** the model's root (feet) */
   root: Vec3;
-  /** the body's yaw, radians (model faces +Z at 0) */
   yaw: number;
   legs: LegPose;
   nodes: Record<string, { rotation: Quat }>;
-  /** the rifle mesh's transform */
   rifle: { position: Vec3; rotation: Vec3 };
-  /** the bore's exact tip */
   muzzle: Vec3;
 }
 
-/** Rotate a local offset by the actor's yaw about Y. */
 export function yawRotate(yaw: number, v: Vec3): Vec3 {
   const c = Math.cos(yaw);
   const s = Math.sin(yaw);
   return [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c];
 }
 
-/** The rifle's world placement for a body at `root` turned by `yaw`. The mesh rotation is a pure Y turn, so the
- *  bore offset stays vertical: the muzzle is butt + 1.10 m along the barrel. */
 export function rifleFor(root: Vec3, yaw: number): { position: Vec3; rotation: Vec3; muzzle: Vec3; butt: Vec3; dir: Vec3 } {
   const buttLocal = BUTT_LOCAL;
   const dirLocal = RIFLE_DIR_LOCAL;
@@ -235,14 +199,12 @@ export function rifleFor(root: Vec3, yaw: number): { position: Vec3; rotation: V
   const dirWorld = yawRotate(yaw, dirLocal);
   const boreCenter = add(buttWorld, mul(dirWorld, RIFLE_LEN / 2));
   const position: Vec3 = [boreCenter[0], boreCenter[1] - RIFLE_MODEL_DROP, boreCenter[2]];
-  // world angle of the barrel, then the mesh's +X laid along it: a = theta - pi/2
   const theta = Math.atan2(dirWorld[0], dirWorld[2]);
   const rotation: Vec3 = [0, theta - Math.PI / 2, 0];
   const muzzle = add(buttWorld, mul(dirWorld, RIFLE_LEN));
   return { position, rotation, muzzle, butt: buttWorld, dir: dirWorld };
 }
 
-/** A soldier's whole rig for this frame. */
 export function actorRig(root: Vec3, yaw: number, legs: LegPose): ActorRig {
   const r = rifleFor(root, yaw);
   return {
@@ -255,12 +217,10 @@ export function actorRig(root: Vec3, yaw: number, legs: LegPose): ActorRig {
   };
 }
 
-/** Where the body's chest sits (the aim target): on the root, at chest height above the folded legs. */
 export function chestPoint(root: Vec3, legs: LegPose): Vec3 {
   return [root[0], 1.18 - legs.drop * 0.85, root[2]];
 }
 
-/** The body's yaw that turns the rifle's local barrel onto a world direction (the stock rides the right shoulder). */
 export function yawToFace(from: Vec3, to: Vec3): number {
   const dx = to[0] - from[0];
   const dz = to[2] - from[2];

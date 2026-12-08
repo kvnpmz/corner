@@ -19,7 +19,6 @@ from PIL import Image
 
 sys.path.insert(0, "/workspace/work/2026-12-06-gta-sa-corner/kit")
 
-
 def denim_mask(rgb):
     a = rgb
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -29,14 +28,12 @@ def denim_mask(rgb):
     sat = np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0.0)
     return (b >= r - 4) & (b > g - 2) & (lum > 55) & (lum < 152) & (sat > 0.04) & (sat < 0.32)
 
-
 def main():
     p = sys.argv[1]
     a = np.asarray(Image.open(p).convert("RGB")).astype(np.float32)
     H, W = a.shape[:2]
     m = denim_mask(a)
     ys = np.nonzero(m.any(axis=1))[0]
-    # rows with a meaningful denim run (>= 8 px), so a stray pixel cannot set the extent
     rows = [y for y in ys if m[y].sum() >= 8]
     if not rows:
         print("%s: no denim" % os.path.basename(p))
@@ -51,7 +48,6 @@ def main():
           % (fig, fig - 0.22))
     print("               implied figure %.0f px, head %.1f px (%.1f %% of frame)"
           % (fig * H, head * H, 100 * head))
-    # the same figure from its own landmarks, if the user gave a search window
     if len(sys.argv) >= 5:
         x0, x1 = int(sys.argv[2]), int(sys.argv[3])
         y0, y1 = int(sys.argv[4]), int(sys.argv[5])
@@ -67,7 +63,6 @@ def main():
             print("               the gate under-reads the figure by %.0f px (%.0f %%)"
                   % ((sole - crown) - fig * H, 100 * ((sole - crown) / (fig * H) - 1)))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

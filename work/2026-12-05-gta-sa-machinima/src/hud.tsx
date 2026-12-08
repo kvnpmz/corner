@@ -1,9 +1,5 @@
-// The HUD, drawn as page over the 3D at 800x600 and burned into the frame by the render.
-// Radar disc 104 px = 13 % of the frame width, centre 7 % in from the left and 7 % up from
-// the bottom (its lower edge runs off the bottom of the frame, as the era's did); health bar
-// 68 px = 65 % of the disc; armour bar above it, empty; money top-right.
 const INK = "#0A0A0A";
-const S = 104; // radar diameter at 800 wide
+const S = 104;
 
 export function Hud() {
   return (

@@ -20,15 +20,11 @@ import numpy as np
 from PIL import Image
 
 MAP = 256
-# A 5 px cell (body_build.py's, for 2 400 triangles) gives 51x51 = 2 601 cells, but these
-# GLBs carry 3 231 and 3 375 triangles.  A 4 px cell gives 64x64 = 4 096, and a 4 px cell
-# is exactly one period of the 4x4 Bayer dither, so every cell carries the full ramp.
 CELL = 4
-PER = MAP // CELL            # 64 cells a side -> 4096 triangles of capacity
+PER = MAP // CELL
 
 BAYER4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]],
                   np.float32) / 16.0
-
 
 def read_glb(path):
     data = open(path, "rb").read()
@@ -39,7 +35,6 @@ def read_glb(path):
     blen, _ = struct.unpack("<II", data[off:off + 8])
     return js, bytearray(data[off + 8:off + 8 + blen])
 
-
 def acc(js, bin_, i):
     a = js["accessors"][i]
     bv = js["bufferViews"][a["bufferView"]]
@@ -49,12 +44,10 @@ def acc(js, bin_, i):
     stride = bv.get("byteStride") or nc * np.dtype(dt).itemsize
     if stride == nc * np.dtype(dt).itemsize:
         return np.frombuffer(bytes(bin_[o:o + a["count"] * stride]), dt).reshape(a["count"], nc)
-    # interleaved: gather
     out = np.empty((a["count"], nc), dt)
     for k in range(a["count"]):
         out[k] = np.frombuffer(bytes(bin_[o + k * stride:o + k * stride + nc * 4]), dt)
     return out
-
 
 def rgb565_bayer(img):
     """5/6/5 quantisation with a 4x4 ordered dither (lib.py's rgb565, same numbers)."""
@@ -67,12 +60,10 @@ def rgb565_bayer(img):
         out[..., c] = np.round(np.clip(a[..., c] + t[..., 0] * step, 0, 255) / step) * step
     return np.clip(out, 0, 255)
 
-
 def bake(src, dst, label):
     js, bin_ = read_glb(src)
     meshes = js["meshes"]
 
-    # ---- lay every mesh's triangles into one atlas -----------------------------
     tex = np.zeros((MAP, MAP, 3), np.float32)
     uvs_per_mesh = []
     cell = 0
@@ -94,7 +85,6 @@ def bake(src, dst, label):
                 raise SystemExit("atlas full")
             cx, cy = (cell % PER) * CELL, (cell // PER) * CELL
             uv[F[t]] = (corner + np.array([cx, cy])) / MAP
-            # the cell's 5x5 texels: barycentric inside its inscribed triangle
             block = np.zeros((CELL, CELL, 3))
             for yy in range(CELL):
                 for xx in range(CELL):
@@ -110,7 +100,6 @@ def bake(src, dst, label):
     png = f"media/atlas-{label}.png"
     Image.fromarray(tex8).save(png)
 
-    # ---- append TEXCOORD_0 to the buffer and point each primitive at it --------
     base = len(bin_)
     pad = (4 - (base % 4)) % 4
     bin_ += b"\x00" * pad
@@ -126,7 +115,6 @@ def bake(src, dst, label):
                                 "componentType": 5126, "count": len(uv), "type": "VEC2"})
         prim["attributes"]["TEXCOORD_0"] = len(js["accessors"]) - 1
 
-    # ---- embed the atlas PNG and hang it on the single material ---------------
     pngbytes = open(png, "rb").read()
     off = len(bin_)
     bin_ += pngbytes
@@ -142,15 +130,14 @@ def bake(src, dst, label):
     mat["pbrMetallicRoughness"] = {
         "baseColorTexture": {"index": 0},
         "baseColorFactor": [1.0, 1.0, 1.0, 1.0],
-        "metallicFactor": 0.0,          # matte: no metal
-        "roughnessFactor": 1.0,         # chalk: no specular highlight
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0,
     }
     mat.pop("doubleSided", None)
 
-    # ---- rebuild the glb -----------------------------------------------------
     js["buffers"] = [{"byteLength": len(bin_)}]
     jsbytes = json.dumps(js, separators=(",", ":")).encode()
-    jsbytes += b" " * ((4 - (len(jsbytes) % 4)) % 4)   # glTF pads JSON with spaces
+    jsbytes += b" " * ((4 - (len(jsbytes) % 4)) % 4)
     total = 12 + 8 + len(jsbytes) + 8 + len(bin_)
     out = struct.pack("<III", 0x46546C67, 2, total)
     out += struct.pack("<II", len(jsbytes), 0x4E4F534A) + jsbytes
@@ -160,7 +147,6 @@ def bake(src, dst, label):
     ntri = sum(len(acc(js, bin_, m["primitives"][0]["indices"])) // 3 for m in meshes)
     print(f"{dst}: {len(meshes)} meshes, {ntri} tris (unchanged), atlas {MAP}x{MAP} "
           f"({cell} cells of {CELL}px), {png}, {len(out)} bytes")
-
 
 if __name__ == "__main__":
     bake("media/pilot_stand.glb", "media/pilot_stand.glb", "pilot")

@@ -1,0 +1,129 @@
+{
+ "pass_": false,
+ "rows": [
+  {
+   "check": "A1",
+   "ok": true,
+   "note": "per-frame static bake; this raea build does not play clips (plan \u00a78 fallback)"
+  },
+  {
+   "check": "B1",
+   "ok": true,
+   "worst_slide": 0.00735456597892184,
+   "sides": {
+    "L": {
+     "world_spread": 0.007354565978921729,
+     "stance_frames": 12,
+     "contact_vs_clip": 0.00731768553779516,
+     "ground_rate": 1.3721821289352794
+    },
+    "R": {
+     "world_spread": 0.00735456597892184,
+     "stance_frames": 12,
+     "contact_vs_clip": 0.00731768553779516,
+     "ground_rate": 1.3721821289352794
+    }
+   }
+  },
+  {
+   "check": "B2",
+   "ok": true,
+   "lowest": 0.00159266561067202
+  },
+  {
+   "check": "B3",
+   "ok": true,
+   "speed": 1.361312637674614,
+   "speed_clip": 1.3636363636363638,
+   "speed_feet": 1.3589889117128644,
+   "clip_travel": 1.353,
+   "timed_to": "treadmill 1.361 m/s (kit/blocking.py WALK_SPEED); the baked clip travels 1.353 m/s, so the film needs a render-time transport of 1.01 x the clip phase to walk at the treadmill speed",
+   "planted_s": 0.36666666666666664,
+   "step": 0.5,
+   "stance": 0.5
+  },
+  {
+   "check": "B4",
+   "ok": true,
+   "range": 0.04408859190632619
+  },
+  {
+   "check": "B5",
+   "ok": true,
+   "yaw_swing": 0.0
+  },
+  {
+   "check": "B6",
+   "ok": true,
+   "hips": 4.5,
+   "chest": 3.0,
+   "arm": 21.77607172138052
+  },
+  {
+   "check": "B7",
+   "ok": true,
+   "frac": 1.0
+  },
+  {
+   "check": "C1",
+   "ok": true,
+   "carl": {
+    "hip": 0.45,
+    "soles": -0.0573257510741197,
+    "hip_over_soles": 0.5073257510741197,
+    "crown": 1.3421017955441334,
+    "crown_above_hip": 0.8921017955441335
+   },
+   "driver": {
+    "hip": 0.45,
+    "soles": -0.0573257510741197,
+    "hip_over_soles": 0.5073257510741197,
+    "crown": 1.28263506918337,
+    "crown_above_hip": 0.8326350691833699
+   }
+  },
+  {
+   "check": "C2",
+   "ok": false,
+   "crown": 1.3421017955441334,
+   "roof_under_now": 1.434,
+   "roof_src": "car_roof part underside",
+   "roof_respecified": 1.35,
+   "level1_world_pass": true,
+   "blocked_on_car": false,
+   "in_shot": {
+    "driver": {
+     "verdict": "fail",
+     "min_gap_px": -36.9,
+     "frames": 49
+    },
+    "carl": {
+     "verdict": "fail",
+     "min_gap_px": -22.2,
+     "frames": 49
+    }
+   },
+   "note": "verdict = IN SHOT (crown pixel vs the projected car_roof, blocking.json's own camera): kit/_coupe.py cabin_check, on the pose glbs in media/cast.  The car session re-exported the 1.40 roof (media/car.glb roof underside now 1.434 m, crown +1.342), and through the shot-2/3 cameras the seated crowns now project -36.9 px (driver) and -22.2 px (walker) ABOVE that roofline - a head-in-the-roof defect in the car's cabin shape, not a pose: the pose is unchanged and level 1 (world) passes.  Red until the car session re-shapes the cabin or the seats drop.  Reported, not tuned here."
+  },
+  {
+   "check": "C3",
+   "ok": true,
+   "walker_clip": "Walk",
+   "note": "C3's in-shot half (walker removed at the sit) is blocking.py's"
+  },
+  {
+   "check": "C6",
+   "ok": true,
+   "walker": "carl",
+   "sitter": "driver",
+   "roster": [
+    "carl",
+    "carl2",
+    "lenny",
+    "rosa",
+    "rosa2",
+    "wes"
+   ]
+  }
+ ]
+}

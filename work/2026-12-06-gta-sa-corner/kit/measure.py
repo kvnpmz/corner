@@ -38,7 +38,6 @@ import composition  # noqa: E402
 GATES = {"flat": 0.68, "sat": 0.30, "pal_dE": 12.0, "sky_step": 12.0,
          "subj_h": (0.22, 0.45), "horizon": (0.42, 0.62)}
 
-
 def probe(path):
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries",
@@ -46,7 +45,6 @@ def probe(path):
          ":format=duration,nb_streams,format_name",
          "-of", "json", path], capture_output=True, text=True).stdout
     return json.loads(out)
-
 
 def decode(path, frames):
     """Decode specific frames to arrays, through ffmpeg's own decoder."""
@@ -61,12 +59,10 @@ def decode(path, frames):
             got[f] = np.asarray(Image.open(io.BytesIO(out.stdout)).convert("RGB"))
     return got
 
-
 def faststart(path):
     d = open(path, "rb").read(400000)
     m, md = d.find(b"moov"), d.find(b"mdat")
     return 0 < m < md, m, md
-
 
 def main():
     path = sys.argv[1]
@@ -94,9 +90,6 @@ def main():
         p = os.path.join(ROOT, "evidence", "frames", "master-%04d.png" % f)
         Image.fromarray(arr).save(p)
         ve = metrics.vector(p)
-        # composition is measured by kit/composition.py, not by metrics.vector: the subject is
-        # found from the cast's own declared colours, so the number is reproducible and it
-        # returns 0.0 when the subject is absent instead of measuring a wall.
         sh, sx, sw = composition.subject(arr.astype(np.float32))
         ve["subj_h"], ve["subj_x"], ve["subj_w"] = round(sh, 3), round(sx, 3), round(sw, 3)
         ve["horizon"] = round(composition.horizon_row(arr.astype(np.float32)), 3)
@@ -108,11 +101,6 @@ def main():
     steps = [x["sky_steps"] for x in vecs.values()]
     subj = [x["subj_h"] for x in vecs.values()]
     hor = [x["horizon"] for x in vecs.values()]
-    # G-FRAME's subject band applies to the shots that HAVE a subject.  A departure shot that
-    # follows a car down an empty street has no figure in it by design, and a gate that demands
-    # one would force a subject into every frame forever.  The rule is stated rather than
-    # applied silently: at least one sampled frame must show the subject (else the detector is
-    # broken, not the film) and every frame that shows one must be in the band.
     seen = [s for s in subj if s > 0.01]
     subj_ok = bool(seen) and all(GATES["subj_h"][0] <= s <= GATES["subj_h"][1] for s in seen)
     hor_vis = [h for h in hor if h < 0.99]
@@ -123,7 +111,7 @@ def main():
         for name, key in (("sky_top", "sky_day_top"), ("asphalt", "asphalt"),
                           ("foliage", "foliage")):
             if m.get(name) is None:
-                continue                       # that surface is not in this frame
+                continue
             row[name] = round(palette.dE_to(key, m[name]), 1)
         palw[f] = row
 
@@ -163,7 +151,6 @@ def main():
         with open(sys.argv[sys.argv.index("--json") + 1], "w") as f:
             json.dump(res, f, indent=1)
     return 0 if res["pass"] else 1
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

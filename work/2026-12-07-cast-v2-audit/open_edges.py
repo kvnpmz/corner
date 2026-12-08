@@ -32,7 +32,6 @@ for ti, tri in enumerate(F):
         tri_of.setdefault(k, ti)
 op = [k for k, n in edges.items() if n != 2]
 print("open edges %d of %d" % (len(op), len(edges)))
-# report by y band, since a collar edge and a wrist edge are at different heights
 ys = []
 for (a, b) in op:
     ys.append(0.5 * (V[np.where(idmap == a)[0][0], 1] + V[np.where(idmap == b)[0][0], 1]))
@@ -45,7 +44,6 @@ for lo, hi, nm in ((0.0, 0.08, "ankle/sole"), (0.44, 0.56, "wrist+hem"),
         sel = (ys >= lo * fig.h) & (ys <= hi * fig.h) if nm != "ankle/sole" else (ys <= hi * fig.h)
     print("  %-18s %3d edges  y %.3f..%.3f m" % (nm, int(sel.sum()),
           (ys[sel].min() if sel.any() else 0), (ys[sel].max() if sel.any() else 0)))
-# nearest-part attribution
 print()
 bounds = []
 off = 0

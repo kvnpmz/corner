@@ -10,20 +10,17 @@ import sys
 import numpy as np
 from PIL import Image
 
-TINT = np.array([242.0, 234.0, 224.0]) / 255.0  # #F2EAE0 (neutral-warm, overcast)
+TINT = np.array([242.0, 234.0, 224.0]) / 255.0
 A = 0.05
-
 
 def softlight(v, g):
     d = np.where(v < 0.25, ((16 * v - 12) * v + 4) * v, np.sqrt(np.clip(v, 0, None)))
     return np.where(g <= 0.5, v - (1 - 2 * g) * v * (1 - v), v + (2 * g - 1) * (d - v))
 
-
 def grade(arr):
     v = arr / 255.0
     out = (1 - A) * v + A * softlight(v, TINT.reshape((1, 1, 3)))
     return np.clip(np.round(out * 255), 0, 255).astype(np.uint8)
-
 
 def pre(target):
     t = np.array(target) / 255.0
@@ -39,7 +36,6 @@ def pre(target):
                 hi = mid
         out.append(round((lo + hi) / 2 * 255))
     return out
-
 
 if __name__ == "__main__":
     if len(sys.argv) > 3 and sys.argv[3] == "--pre":

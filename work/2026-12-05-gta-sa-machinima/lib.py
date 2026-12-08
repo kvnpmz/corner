@@ -5,8 +5,6 @@ the viewer (the face looks down +Z).
 """
 import numpy as np
 
-
-# ---------------------------------------------------------------- loading ----
 def load_obj(path):
     V, F = [], []
     for line in open(path, errors="ignore"):
@@ -14,10 +12,9 @@ def load_obj(path):
             V.append([float(x) for x in line.split()[1:4]])
         elif line.startswith("f "):
             idx = [int(p.split("/")[0]) - 1 for p in line.split()[1:]]
-            for k in range(1, len(idx) - 1):          # fan-triangulate quads
+            for k in range(1, len(idx) - 1):
                 F.append([idx[0], idx[k], idx[k + 1]])
     return np.array(V, np.float64), np.array(F, np.int64)
-
 
 def load_glb_parts(path):
     """Return list of (name, verts, tris, vertex_colours) for a vertex-coloured GLB."""
@@ -33,13 +30,10 @@ def load_glb_parts(path):
                     np.asarray(col, np.float64)[:, :3] / 255.0))
     return out
 
-
-# -------------------------------------------------------------- geometry ----
 def face_normals(V, F):
     n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
     ln = np.linalg.norm(n, axis=1, keepdims=True)
     return n / np.maximum(ln, 1e-12)
-
 
 def vertex_normals(V, F):
     fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
@@ -49,7 +43,6 @@ def vertex_normals(V, F):
     ln = np.linalg.norm(vn, axis=1, keepdims=True)
     return vn / np.maximum(ln, 1e-12)
 
-
 def decimate(V, F, target):
     import fast_simplification
     if len(F) <= target:
@@ -57,17 +50,15 @@ def decimate(V, F, target):
     ratio = target / len(F)
     v2, f2 = fast_simplification.simplify(V.astype(np.float32), F.astype(np.int32),
                                           target_reduction=1.0 - ratio)
-    # simplify() may undershoot; one more pass if far off
     if len(f2) > target:
         v2, f2 = fast_simplification.simplify(v2, f2, target_reduction=1.0 - target / len(f2))
     v2 = np.asarray(v2, np.float64); f2 = np.asarray(f2, np.int64)
-    if len(v2) == 3 * len(f2):                       # unindexed output: weld it
+    if len(v2) == 3 * len(f2):
         vq = np.round(v2, 6)
         uv, inv = np.unique(vq, axis=0, return_inverse=True)
         f2 = inv[f2]
         v2 = uv
     return v2, f2
-
 
 def decimate_colored(V, F, C, target):
     """Decimate and carry per-vertex colour across by nearest source vertex."""
@@ -75,7 +66,6 @@ def decimate_colored(V, F, C, target):
     V2, F2 = decimate(V, F, target)
     _, idx = cKDTree(V).query(V2)
     return V2, F2, C[idx]
-
 
 def cut_plane(V, F, keep):
     """Keep faces whose centroid satisfies keep(centroid).  Returns compacted mesh."""
@@ -87,8 +77,6 @@ def cut_plane(V, F, keep):
     remap[used] = np.arange(len(used))
     return V[used], remap[F2]
 
-
-# ------------------------------------------------------------ rasteriser ----
 def look_at(eye, target, up=(0, 1, 0)):
     eye, target, up = map(lambda a: np.array(a, float), (eye, target, up))
     f = target - eye; f /= np.linalg.norm(f)
@@ -99,7 +87,6 @@ def look_at(eye, target, up=(0, 1, 0)):
     M[:3, 3] = -M[:3, :3] @ eye
     return M
 
-
 def project(V, cam, W, H, fov_deg=26.0):
     """pinhole projection -> pixel coords + view depth."""
     P = np.c_[V, np.ones(len(V))] @ cam.T
@@ -108,7 +95,6 @@ def project(V, cam, W, H, fov_deg=26.0):
     x = W * 0.5 + fl * P[:, 0] / np.maximum(vz, 1e-6)
     y = H * 0.5 - fl * P[:, 1] / np.maximum(vz, 1e-6)
     return np.stack([x, y], 1), vz
-
 
 def raster(V, F, W, H, cam, fov_deg=26.0, vertex_rgb=None, uvs=None, tex=None,
            shade=True, light=(-0.45, 0.75, 0.75), ambient=0.42, spec=0.0,
@@ -134,7 +120,6 @@ def raster(V, F, W, H, cam, fov_deg=26.0, vertex_rgb=None, uvs=None, tex=None,
     else:
         fn = face_normals(V, F)
 
-    # per-triangle loop (small meshes: <=4k tris)
     x0 = np.floor(np.minimum.reduce([sx[F[:, 0]], sx[F[:, 1]], sx[F[:, 2]]])).astype(int)
     x1 = np.ceil(np.maximum.reduce([sx[F[:, 0]], sx[F[:, 1]], sx[F[:, 2]]])).astype(int)
     y0 = np.floor(np.minimum.reduce([sy[F[:, 0]], sy[F[:, 1]], sy[F[:, 2]]])).astype(int)
@@ -198,7 +183,6 @@ def raster(V, F, W, H, cam, fov_deg=26.0, vertex_rgb=None, uvs=None, tex=None,
             else:
                 n = np.repeat(fn[t][None, :], cnt, 0)
             n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
-            # light in view space -> world: camera rotation transpose
             R = cam[:3, :3].T
             nv = n @ R.T
             d = np.clip(nv @ L, 0, 1)
@@ -210,15 +194,11 @@ def raster(V, F, W, H, cam, fov_deg=26.0, vertex_rgb=None, uvs=None, tex=None,
         zbuf[ys0:ys1, xs0:xs1] = np.minimum(sub, zi)
     return np.clip(img, 0, 255), zbuf
 
-
-# ------------------------------------------------------- 16-bit dithering ----
 BAYER4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) / 16.0
-
 
 def bayer(h, w):
     t = np.tile(BAYER4, (h // 4 + 1, w // 4 + 1))[:h, :w]
     return t
-
 
 def rgb565(img, dither=True, levels=(32, 64, 32)):
     """Quantise to RGB565 (5/6/5 bits) with a 4x4 ordered dither."""

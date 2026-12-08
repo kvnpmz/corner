@@ -1,6 +1,3 @@
-// edit.tsx - one frame of a 2004-era open-world street: set from forma, character built here,
-// one hard sun, flat sky fill, HUD burned in. Rendered at 800x600 and 2x lanczos-upscaled by
-// build.sh (the softness is the era read).
 import { AbsoluteFill, Composition, registerRoot, staticFile } from "raea";
 import { Model, ToneMapping, Shadows, Entity } from "raea/3d";
 import { StandardMaterial } from "raea/pbr";

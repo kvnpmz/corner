@@ -40,7 +40,6 @@ from PIL import Image
 
 W = 960
 
-
 def load(path, w=W):
     im = Image.open(path).convert("RGB")
     h = max(1, round(im.height * w / im.width))
@@ -48,10 +47,8 @@ def load(path, w=W):
         im = im.resize((w, h), Image.LANCZOS)
     return np.asarray(im, np.float32) / 255.0
 
-
 def grey(rgb):
     return rgb @ np.array([0.299, 0.587, 0.114], np.float32)
-
 
 def flat_fraction(g, block=8):
     h, w = g.shape
@@ -60,19 +57,16 @@ def flat_fraction(g, block=8):
     std = b.reshape(hb, wb, -1).std(axis=2) * 255.0
     return float((std < 1.0).mean())
 
-
 def flat_map(g, block=8):
     h, w = g.shape
     hb, wb = h // block, w // block
     b = g[:hb * block, :wb * block].reshape(hb, block, wb, block).transpose(0, 2, 1, 3)
     return b.reshape(hb, wb, -1).std(axis=2) * 255.0
 
-
 def saturation(rgb):
     mx = rgb.max(axis=2)
     mn = rgb.min(axis=2)
     return np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0.0)
-
 
 def sky_mask(rgb):
     """Sky-like: bluish, and brighter than the set below it.  One definition, used by every
@@ -85,7 +79,6 @@ def sky_mask(rgb):
     the discriminating term."""
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     return (b >= r) & (grey(rgb) > 0.35)
-
 
 def sky_steps(rgb):
     """Mean luminance of five slices of the top 40 %, **over sky pixels only**; the largest
@@ -106,7 +99,6 @@ def sky_steps(rgb):
     if ok.sum() < 2:
         return 0.0, [None if np.isnan(x) else round(float(x), 1) for x in v]
     w = np.where(ok)[0]
-    # only a contiguous run of sky slices can have a step between them
     runs, cur = [], [w[0]]
     for k in w[1:]:
         if k == cur[-1] + 1:
@@ -121,24 +113,22 @@ def sky_steps(rgb):
             best = max(best, float(np.abs(np.diff(v[r])).max()))
     return best, [None if np.isnan(x) else round(float(x), 1) for x in v]
 
-
 def _subj_detect(rgb):
     """Return (h, x, w) of the largest figure-shaped component, in frame fractions."""
     from scipy import ndimage
     g = grey(rgb)
     h, w = g.shape
-    y0 = int(h * 0.28)                     # a vertical frame stages the subject low
+    y0 = int(h * 0.28)
     band = g[y0:]
     bg = np.median(band, axis=1, keepdims=True)
     mad = np.median(np.abs(band - bg), axis=1, keepdims=True)
     dev = np.abs(band - bg) / (1.4826 * np.maximum(mad, 1e-3))
     mask = dev > 1.6
-    # close small holes: a shirt the same value as the wall behind it must not split the figure
     mask = ndimage.binary_closing(mask, np.ones((9, 5)))
     lab, n = ndimage.label(mask)
     if n == 0:
         return 0.0, 0.5, 0.0
-    best = (0.0, 0.5, 0.0, 0)              # h, x, w, score
+    best = (0.0, 0.5, 0.0, 0)
     objs = ndimage.find_objects(lab)
     sizes = ndimage.sum(mask, lab, range(1, n + 1))
     for k in range(1, n + 1):
@@ -147,9 +137,6 @@ def _subj_detect(rgb):
             continue
         hh, ww = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
         area = float(sizes[k - 1])
-        # A figure is at least 15 % of frame high, roughly 1.4-4.5 times taller than wide
-        # (a standing person through a 24-50 mm lens), solid enough not to be a wire, and only
-        # a small share of the frame - a whole wall is not a person.
         if hh < h * 0.15 or hh > h * 0.80:
             continue
         ratio = hh / max(1.0, ww)
@@ -157,12 +144,10 @@ def _subj_detect(rgb):
             continue
         if area < hh * ww * 0.20 or area < h * w * 0.001:
             continue
-        # prefer tall and solid; a hand in front of the lens is not the subject
         score = (hh / h) * min(1.0, area / (hh * ww))
         if score > best[3]:
             best = (hh / h, (sl[1].start + sl[1].stop) / 2.0 / w, ww / w, score)
     return best[0], best[1], best[2]
-
 
 def subject_box(rgb):
     """The subject: the tallest figure-shaped component that stands away from its row's
@@ -175,7 +160,7 @@ def subject_box(rgb):
     height, and it was hiding real framing faults behind a number that looked like one."""
     try:
         from scipy import ndimage          # noqa: F401
-    except ImportError:                    # a fallback that at least cannot crash
+    except ImportError:
         g = grey(rgb)
         h = g.shape[0]
         dark = g < max(0.22, np.percentile(g, 8))
@@ -186,7 +171,6 @@ def subject_box(rgb):
         return float((ys[-1] - ys[0] + 1) / h), 0.5
     h, x, _ = _subj_detect(rgb)
     return float(h), float(x)
-
 
 def horizon_row(rgb, min_vote=0.25, x0=0.22, x1=0.78):
     """The skyline down the street.
@@ -223,7 +207,6 @@ def horizon_row(rgb, min_vote=0.25, x0=0.22, x1=0.78):
         return 1.0
     return float(np.median(ends))
 
-
 def vector(path):
     rgb = load(path)
     g = grey(rgb)
@@ -254,7 +237,6 @@ def vector(path):
         "horizon": round(horizon_row(rgb), 3),
     }
 
-
 def block_map_text(path, cols=48):
     """An ASCII map of the flat blocks: '#' flat, '.' textured.  Cheap way to see WHICH
     regions are flat, which is what a fix needs to know."""
@@ -268,7 +250,6 @@ def block_map_text(path, cols=48):
             row += "#" if m[r, c] < 1.0 else "."
         out.append(row)
     return "\n".join(out)
-
 
 def main():
     verbose = "-v" in sys.argv
@@ -285,7 +266,6 @@ def main():
         flats = [v["flat"] for v in res.values()]
         print("flat: min %.3f  median %.3f  max %.3f" %
               (min(flats), float(np.median(flats)), max(flats)))
-
 
 if __name__ == "__main__":
     main()

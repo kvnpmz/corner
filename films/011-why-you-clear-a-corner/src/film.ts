@@ -1,8 +1,3 @@
-// The film: blue walks up to the corner of the compound wall, hugs it once, backs off, and swings wide around
-// it — the enemy's rifle is zeroed on the corner's mouth the whole time. Every frame is a pure function of the
-// frame number: the blocking comes from scene.json's keys, the camera from its cameraKeys, the captions from
-// the measured voice in src/timing.ts.
-
 import { cameraPath, type CameraPath } from "raea/camera";
 import { SCENE as structure } from "./sceneData.ts";
 import { AIM_POINT, BOXES, aabbDistance, beamThrough, insideBox, type Vec3 } from "./set.ts";
@@ -34,7 +29,6 @@ const smooth = (t: number): number => {
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const lerp3 = (a: Vec3, b: Vec3, t: number): Vec3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
-/** angles close the short way round */
 function lerpAngle(a: number, b: number, t: number): number {
   let d = ((b - a + Math.PI) % (2 * Math.PI)) - Math.PI;
   if (d < -Math.PI) d += 2 * Math.PI;
@@ -80,12 +74,9 @@ export function blueRig(frame: number): ActorRig {
   return actorRig(k.pos, k.yaw, k.legs);
 }
 
-// --- the enemy: fixed, and zeroed on the corner's mouth -------------------------------------------------------
-
 const RED = RED_KEYS[0];
 export const RED_ROOT: Vec3 = RED.pos;
 
-/** the rifle's barrel sits 17.5 degrees across the body, so the body turns that much off the aim line */
 const BODY_OFFSET = Math.atan2(0.3, 0.954);
 
 export function redYaw(): number {
@@ -104,14 +95,11 @@ export interface BeamState {
   target: Vec3;
 }
 
-/** The rod from red's muzzle to the corner's mouth, stopped by the first solid if one is in the way. */
 export function beamAt(): BeamState {
   const red = redRig();
   const hit = beamThrough(red.muzzle, AIM_POINT, BOXES);
   return { from: red.muzzle, end: hit.end, blocked: hit.blocked, by: hit.by, target: AIM_POINT };
 }
-
-// --- the camera: one continuous move -------------------------------------------------------------------------
 
 export const FOV_DEG = 45.5;
 
@@ -127,8 +115,6 @@ export function cameraProps(frame: number) {
   return path.camera(frame);
 }
 
-// --- captions -------------------------------------------------------------------------------------------------
-
 export interface Caption {
   from: number;
   to: number;
@@ -136,8 +122,6 @@ export interface Caption {
   beat: number;
 }
 
-/** Each fragment's window: its share of the beat's spoken words, held to the next fragment. A caption is on
- *  every delivered frame, from frame 0 to the last. */
 export const CAPTIONS_WINDOWS: Caption[] = (() => {
   const out: Caption[] = [];
   CAPTIONS.forEach((frags, beat) => {
@@ -168,8 +152,6 @@ export function captionAt(frame: number): Caption | null {
   return found && f < found.to ? found : null;
 }
 
-// --- the whole shot -------------------------------------------------------------------------------------------
-
 export interface ShotState {
   frame: number;
   blue: ActorRig;
@@ -183,9 +165,6 @@ export function shotState(frame: number): ShotState {
   return { frame: f, blue: blueRig(f), red: redRig(), beam: beamAt(), caption: captionAt(f) };
 }
 
-// --- the checks that must hold on every frame -----------------------------------------------------------------
-
-/** project a world point through the camera at a frame: [x px, y px, depth m] on the delivered frame */
 export function projectAt(p: Vec3, frame: number, width = 1080, height = 1920): [number, number, number] {
   const cam = cameraAt(frame);
   const eye = cam.pos;

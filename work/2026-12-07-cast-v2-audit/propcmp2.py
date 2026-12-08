@@ -8,14 +8,12 @@ length, arm length - each as a fraction of the figure's own height. That is scal
 import numpy as np
 from PIL import Image
 
-# ---- ours: isolate from the flat preview background
 a = np.asarray(Image.open("/workspace/work/2026-12-07-cast-v2-audit/pv_full_big.png").convert("RGB")).astype(np.int16)
 fg = np.abs(a - np.array([40, 43, 45], np.int16)).max(axis=2) > 12
 ys, xs = np.nonzero(fg)
 our = Image.open("/workspace/work/2026-12-07-cast-v2-audit/pv_full_big.png").convert("RGB").crop(
     (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
 
-# ---- reference: the standing man in 04, cropped to his crown and sole
 r = Image.open("/workspace/work/2026-12-06-gta-sa-refs/ref/frames/04-dusk-street-car-figure.png").convert("RGB")
 print("ref frame", r.size)
 r.crop((980, 180, 1320, 790)).save("/workspace/work/2026-12-07-cast-v2-audit/ref04_crop.png")

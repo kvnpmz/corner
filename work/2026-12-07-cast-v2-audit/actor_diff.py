@@ -35,8 +35,6 @@ prof, face, deps = {}, {}, {}
 for nm, kw in ACTORS:
     fig = C.Figure(name=nm, **kw)
     V, F, _, _ = fig.parts[0]
-    # half-width profile of the head part: max |x| per row, normalised
-    # one row of the head loft = one of the 28 crown..collar rings, in build order
     NC = C.NC
     hw = []
     for r in range(len(V) // NC):
@@ -44,7 +42,6 @@ for nm, kw in ACTORS:
         hw.append(np.abs(s[:, 0]).max())
     hw = np.array(hw)
     prof[nm] = hw / hw.max()
-    # depth profile: the front-most z on the midline (|x| < 4 mm) per ring - the profile view
     dep = []
     for r in range(len(V) // NC):
         s = V[r * NC:(r + 1) * NC]

@@ -1,0 +1,35 @@
+car_audit: media/car.glb
+part           material        tris  edges   open    nm islands
+car_body       car_paint        108    162      0     0       1
+car_glass      carglass          48     72      0     0       4
+car_hubs       metal_hubcap     112    164      0     4       2
+car_lights     metal_hubcap      24     36      0     0       2
+car_roof       car_paint        148    222      0     0       1
+car_taillights taillight         24     36      0     0       2
+car_trim       metal_trim        80    110      0     6       4
+car_tyres      metal_tyre       144    216      0     0       4
+
+contact (nearest other part):
+  car_body       0.079 m from car_trim   <-- FLOATING
+  car_glass      0.023 m from car_roof   <-- FLOATING
+  car_hubs       0.186 m from car_tyres   <-- FLOATING
+  car_lights     0.048 m from car_trim   <-- FLOATING
+  car_roof       0.023 m from car_glass   <-- FLOATING
+  car_taillights 0.290 m from car_body   <-- FLOATING
+  car_trim       0.048 m from car_lights   <-- FLOATING
+  car_tyres      0.139 m from car_body   <-- FLOATING
+
+wheels: 4  arches: [('left', 'cut'), ('left', 'cut'), ('right', 'cut'), ('right', 'cut')]
+nose parts beyond body: ['car_lights', 'car_trim']   tail parts beyond body: ['car_trim']   wing: []
+bbox: [-0.995 -0.021 -2.27 ] .. [0.995 1.555 2.27 ]  size [1.99  1.576 4.54 ]
+PASS  R3_open_edges_zero
+FAIL  R3_no_floating_parts
+PASS  R4_wheels_4
+PASS  R4_arch_cut_at_every_wheel
+PASS  R4_bumper_at_nose
+PASS  R4_bumper_at_tail
+FAIL  R4_boot_deck_or_deck_seam
+FAIL  R4_wing_above_body
+PASS  R4_named_parts_ge_6
+car_audit: R3 FAIL   R4 FAIL   (6/9)
+exit 1

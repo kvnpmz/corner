@@ -20,9 +20,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 REFDIR = "/workspace/work/2026-12-06-gta-sa-refs/ref/frames"
 
-# The reference's own values, sampled by hand from the 12 curated frames and recorded in
-# work/2026-12-06-gta-sa-refs/REFERENCE.md section 3.  These are the ONLY palette numbers the
-# gates use, and every one is traceable to a frame.
 REF = {
     "sky_day_top":   ("#4FAAF6", "03-street-dialogue-day, top of frame"),
     "sky_dusk":      ("#5690C2", "05-street-wide-dusk, top of frame"),
@@ -33,19 +30,11 @@ REF = {
     "denim":         ("#3F5675", "09-face-3q-closeup, jeans"),
 }
 
-# What the reference measures for its own foliage, under the SAME code that measures the film:
-# the median of the green-dominant pixels, over the 9 curated frames that contain any foliage.
-# The hand-sampled #4E6A33 above is a *lit frond*, and the median is a whole canopy, which is
-# necessarily darker.  Gating against the lit-frond value fails the reference on its own frames
-# (ΔE 26-36), and a gate that fails its own reference is measuring the wrong thing.  So foliage
-# is compared against this measured value and the hand sample is kept above as the design
-# target, with the difference stated rather than hidden.
 REF_MEASURED = {
     "foliage": ("#344730", "median of green-dominant pixels, 9 reference frames, this code"),
 }
 
 C = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float64)
-
 
 def lab(rgb):
     """CIE L*a*b* from sRGB 0-255, D65.  ΔE here is CIE76, which is honest enough for a
@@ -63,20 +52,16 @@ def lab(rgb):
     b = 200 * (f[1] - f[2])
     return np.array([L, a, b])
 
-
 def dE(rgb1, rgb2):
     return float(np.linalg.norm(lab(rgb1) - lab(rgb2)))
 
-
 def hexs(rgb):
     return "#%02X%02X%02X" % tuple(int(round(c)) for c in rgb)
-
 
 def region(img, y0, y1, x0, x1):
     a = np.asarray(img, np.float64)
     h, w = a.shape[:2]
     return a[int(h * y0):int(h * y1), int(w * x0):int(w * x1)].reshape(-1, 3).mean(0)
-
 
 def foliage_mean(img, box):
     """The median of the pixels that read as foliage: green the dominant channel, yellow-green
@@ -101,7 +86,6 @@ def foliage_mean(img, box):
         return None
     return np.median(z[m], axis=0)
 
-
 def sky_mean(img, y0=0.0, y1=0.20):
     """The sky's colour in a band of the frame, over sky pixels only.
 
@@ -116,7 +100,6 @@ def sky_mean(img, y0=0.0, y1=0.20):
     if m.sum() < 200:
         return None
     return np.median(z[m], axis=0)
-
 
 def asphalt_mean(img):
     """The road: dark, neutral, and not a shadow or a green.
@@ -135,7 +118,6 @@ def asphalt_mean(img):
         return None
     return np.median(a[m], axis=0)
 
-
 def target(region):
     """The reference value a named region is scored against.  Foliage uses the measured canopy
     median (REF_MEASURED), everything else the hand-sampled design value (REF).  One function so
@@ -144,13 +126,11 @@ def target(region):
         return REF_MEASURED[region][0]
     return REF[region][0]
 
-
 def dE_to(region, rgb):
     """ΔE of a measured region colour from its reference.  None in, None out."""
     if rgb is None:
         return None
     return dE(rgb, C(target(region)))
-
 
 def measure(src):
     """`src` is a path or an already-open PIL image.  A region with no such surface in it
@@ -167,7 +147,6 @@ def measure(src):
     }
     return out
 
-
 def stucco_mean(img):
     """The sunlit wall: warm, bright, and red-dominant.  Same reasoning as foliage - find the
     surface, do not assume a box contains it."""
@@ -177,7 +156,6 @@ def stucco_mean(img):
     if m.sum() < 200:
         return None
     return np.median(a[m], axis=0)
-
 
 def main():
     if "--ref" in sys.argv:
@@ -198,13 +176,11 @@ def main():
                                                    dE(rgb, C(target(key)))))
             rows.append((os.path.basename(p), name, hexs(rgb), target(key),
                          dE(rgb, C(target(key)))))
-    # the gate the acceptance table names: every named region within dE 12
     worst = max(r[4] for r in rows) if rows else 999
     fails = [r for r in rows if r[4] > 12]
     print("\nG-PAL: worst region dE %.1f of 12 allowed, %d region(s) out of tolerance"
           % (worst, len(fails)))
     return 0 if not fails else 1
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

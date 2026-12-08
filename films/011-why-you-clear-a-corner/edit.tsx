@@ -1,7 +1,3 @@
-// 011 — "Why you clear a corner before you take it". One continuous camera over a walled yard with a
-// perpendicular blue grid room, two toy soldiers and one orange line of sight zeroed on the corner's mouth.
-// Picture only: audio/master.wav is muxed at encode time on the same 30 fps clock as src/timing.ts.
-
 import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "raea";
 import { Canvas3D } from "raea/3d";
 import { AmbientOcclusion } from "raea/pbr";
@@ -17,7 +13,6 @@ const BASE = 104;
 const MIN = 82;
 const BASELINE = 1400;
 
-/** Lay a fragment out in one or two lines, sized so it never runs into the frame's margins. */
 function layout(text: string): { lines: string[]; size: number } {
   const width = (s: string, size: number) => s.length * size * 0.56;
   let size = BASE;

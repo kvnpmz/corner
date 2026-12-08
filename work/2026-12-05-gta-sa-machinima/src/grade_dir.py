@@ -11,20 +11,17 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 
-TINT = np.array([255.0, 184.0, 119.0]) / 255.0  # #FFB877
+TINT = np.array([255.0, 184.0, 119.0]) / 255.0
 A = 0.12
-
 
 def softlight(v, g):
     d = np.where(v < 0.25, ((16 * v - 12) * v + 4) * v, np.sqrt(np.clip(v, 0, None)))
     return np.where(g <= 0.5, v - (1 - 2 * g) * v * (1 - v), v + (2 * g - 1) * (d - v))
 
-
 def grade(arr):
     v = arr / 255.0
     out = (1 - A) * v + A * softlight(v, TINT.reshape((1, 1, 3)))
     return np.clip(np.round(out * 255), 0, 255).astype(np.uint8)
-
 
 def one(job):
     src, dst = job
@@ -32,14 +29,12 @@ def one(job):
     Image.fromarray(grade(img)).save(dst, "PNG")
     return os.path.basename(dst)
 
-
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     workers = int(sys.argv[3]) if len(sys.argv) > 3 else (os.cpu_count() or 4)
     os.makedirs(dst, exist_ok=True)
     jobs = [(os.path.join(src, n), os.path.join(dst, n))
             for n in sorted(os.listdir(src)) if n.endswith(".png")]
-    # skip frames already graded, so an interrupted run resumes instead of restarting
     jobs = [(s, d) for s, d in jobs if not os.path.exists(d)]
     print(f"grading {len(jobs)} frames with {workers} workers", flush=True)
     with Pool(workers) as pool:
@@ -48,7 +43,6 @@ def main():
                 print(f"  {i}/{len(jobs)}", flush=True)
     total = len([n for n in os.listdir(dst) if n.endswith(".png")])
     print(f"graded: {total} frames in {dst}")
-
 
 if __name__ == "__main__":
     main()

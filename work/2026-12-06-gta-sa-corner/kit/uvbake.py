@@ -19,13 +19,10 @@ import sys
 
 import numpy as np
 
-# material name -> how its UVs are made.  "world" tiles in metres; "fit" maps the part's
-# dominant plane across [0,1] (a card: a frond or a shrub is one image, not a tiling).
 RULES = {
     "palm_frond": "fit", "shrub": "fit", "grass": "fit", "sky": "fit",
     "window_upper": "fit", "window_shop": "fit", "door": "fit", "signband": "fit",
 }
-
 
 def read_glb(path):
     raw = open(path, "rb").read()
@@ -37,11 +34,9 @@ def read_glb(path):
     assert btype == b"BIN\x00"
     return js, raw[off + 8:off + 8 + blen]
 
-
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16,
       5125: np.uint32, 5126: np.float32}
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
-
 
 def accessor(js, bin_, i):
     a = js["accessors"][i]
@@ -58,13 +53,12 @@ def accessor(js, bin_, i):
         return out
     return np.frombuffer(bin_, dt, count * n, off).reshape(count, n)
 
-
 def node_matrix(nd):
     if "matrix" in nd:
         return np.array(nd["matrix"], np.float64).reshape(4, 4).T
     m = np.eye(4)
     t = np.array(nd.get("translation", [0, 0, 0]), np.float64)
-    r = np.array(nd.get("rotation", [0, 0, 0, 1]), np.float64)   # x y z w
+    r = np.array(nd.get("rotation", [0, 0, 0, 1]), np.float64)
     s = np.array(nd.get("scale", [1, 1, 1]), np.float64)
     x, y, z, w = r
     R = np.array([
@@ -76,31 +70,25 @@ def node_matrix(nd):
     m[:3, 3] = t
     return m
 
-
 def world_uv(P, N, name):
     """Per-corner UVs.  P, N are (n,3).  Returns (n,2) in metres (or 0..1 for a card)."""
     if RULES.get(name) == "fit":
-        # A card: ONE plane for the whole part.  The two axes come from the primitive's mean
-        # normal, not from each triangle's, because a per-triangle choice projects the box's
-        # six faces differently and shears the picture into triangles.
         n = np.abs(N.mean(axis=0))
         drop = int(np.argmax(n))
         a, b = [k for k in range(3) if k != drop]
-        # the longer world span of the card runs along +u, so the image is upright on it
         span = P.max(0) - P.min(0)
         if span[a] < span[b]:
             a, b = b, a
         u = (P[:, a] - P[:, a].min()) / max(1e-6, span[a])
         v = (P[:, b] - P[:, b].min()) / max(1e-6, span[b])
         return np.stack([u, v], 1)
-    ax = np.argmax(np.abs(N), axis=1)                  # 0 = x, 1 = y, 2 = z
+    ax = np.argmax(np.abs(N), axis=1)
     u = np.zeros(len(P))
     v = np.zeros(len(P))
     u[ax == 0], v[ax == 0] = P[ax == 0, 1], P[ax == 0, 2]
     u[ax == 1], v[ax == 1] = P[ax == 1, 0], P[ax == 1, 2]
     u[ax == 2], v[ax == 2] = P[ax == 2, 0], P[ax == 2, 1]
     return np.stack([u, v], 1)
-
 
 def bake(path):
     js, bin_ = read_glb(path)
@@ -174,7 +162,6 @@ def bake(path):
            + struct.pack("<I", len(blob)) + b"BIN\x00" + blob)
     open(path, "wb").write(glb)
     return len(meshes), total
-
 
 if __name__ == "__main__":
     for p in sys.argv[1:]:

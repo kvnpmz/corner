@@ -18,21 +18,17 @@ from PIL import Image
 W = 960
 REF = "/workspace/work/2026-12-06-gta-sa-refs/ref/frames/*.png"
 
-
 def load(p, w=W):
     im = Image.open(p).convert("RGB")
     h = max(1, round(im.height * w / im.width))
     return np.asarray(im.resize((w, h), Image.LANCZOS), np.float32) / 255.0
 
-
 def grey(rgb):
     return rgb @ np.array([0.299, 0.587, 0.114], np.float32)
-
 
 def sky_mask(rgb):
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     return (b > r + 0.02) & (grey(rgb) > 0.35)
-
 
 def steps(rgb, sky_only):
     g = grey(rgb)
@@ -54,14 +50,12 @@ def steps(rgb, sky_only):
     v = np.array(v, float)
     if np.isnan(v).all():
         return float("nan"), [None] * 5
-    # a slice with no sky says nothing; compare only the contiguous run that has sky
     ok = ~np.isnan(v)
     if ok.sum() < 2:
         return 0.0, [None if x != x else round(x, 1) for x in v]
     w = np.where(ok)[0]
     d = np.abs(np.diff(v[w]))
     return float(d.max()) if len(d) else 0.0, [None if x != x else round(x, 1) for x in v]
-
 
 def main():
     paths = sys.argv[1:] or sorted(glob.glob(REF))
@@ -71,7 +65,6 @@ def main():
         a, _ = steps(rgb, False)
         b, sl = steps(rgb, True)
         print("%-34s %8.1f %8.1f   %s" % (p.split("/")[-1], a, b, sl))
-
 
 if __name__ == "__main__":
     main()

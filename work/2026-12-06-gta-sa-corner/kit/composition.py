@@ -32,34 +32,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
-# The colours kit/cast_export.py declares for the two actors this film puts on screen.
-# carl: shirt #C8C4B8, trousers #38495E, hair #1E1611, shoe #241F1A, skin from SKINS["dark"]
-# driver: shirt #5A5F63, trousers #2E3844
-# Only the garments are used: skin varies with the key light and the atlas's six-value ramp,
-# while a shirt is one flat value over a large area, which is what a bbox needs.
 SUBJECT_COLOURS = [
-    (0x38, 0x49, 0x5E),   # carl trousers (denim) - the distinct one
-    (0x2E, 0x38, 0x44),   # driver trousers
+    (0x38, 0x49, 0x5E),
+    (0x2E, 0x38, 0x44),
 ]
-# Carl's shirt (#C8C4B8) is deliberately NOT used: it is within 12/255 of the pavement
-# (#B4B4AC), so a shirt mask selects the whole sidewalk.  Denim is dark and blue-dominant and
-# appears nowhere in the street except the shop windows, which are not figure-shaped.
-TOL = 22.0                # per-channel; loose enough for the grade and the key light
+TOL = 22.0
 
-# The denim block as a share of figure height, from kit/cast.py's own numbers: the shoe box
-# tops out at 0.062 H and the shirt hem covers the trousers from 0.535 H up.  So the visible
-# denim spans 0.473 H, and a measured trouser height H_t is a figure height of H_t / 0.473.
-# This constant MUST be re-derived whenever the cast's waist or shoe height changes: it was
-# 0.495 against the previous mesh, and leaving it there under-read the subject by 5 %, which
-# is enough to drop a 22 % wide shot under G-FRAME's 22 % floor.
 LEGS_FRAC = 0.473
-
 
 def load(p, w=W):
     im = Image.open(p).convert("RGB")
     h = max(1, round(im.height * w / im.width))
     return np.asarray(im.resize((w, h), Image.LANCZOS), np.float32)
-
 
 def subject_mask(rgb):
     """Denim-like pixels: blue-dominant, mid-dark, low saturation.
@@ -83,7 +67,6 @@ def subject_mask(rgb):
     return (b >= r - 4) & (b > g - 2) & (lum > 55) & (lum < 152) & \
            (sat > 0.04) & (sat < 0.32)
 
-
 def subject(rgb, min_area=0.0004):
     m = subject_mask(rgb)
     if m.mean() < min_area * 0.5:
@@ -105,7 +88,6 @@ def subject(rgb, min_area=0.0004):
         area = float(sizes[k - 1])
         if area < h * w * min_area or hh < h * 0.05:
             continue
-        # a pair of legs is taller than wide; a shop window is wider than tall or square
         if hh < 1.05 * ww:
             continue
         score = hh / h
@@ -113,15 +95,8 @@ def subject(rgb, min_area=0.0004):
             best = (hh / h, (sl[1].start + sl[1].stop) / 2.0 / w, ww / w, score)
     if best[3] == 0.0:
         return 0.0, 0.5, 0.0
-    # The mask finds the TROUSERS, not the figure.  kit/cast.py puts the hip at 0.94 of height
-    # and the head top at 1.0, so the denim spans from the ankles to 0.94 - i.e. the visible
-    # trouser height is 0.94 of the figure's, minus whatever the shirt and shoes cover.
-    # Measured on the exported bust, the denim block is 0.52 of figure height: legs start at
-    # 0.055 (the sole) and the waist is at 0.55.  So the figure is the denim block / 0.495,
-    # which is a declared ratio from the same code that built the mesh, not a fudge factor.
     legs_h = best[0] / LEGS_FRAC
     return float(min(legs_h, 1.0)), best[1], best[2]
-
 
 def horizon_row(rgb, min_vote=0.25, x0=0.22, x1=0.78, sky_share=0.30):
     """The skyline: the median of the LOWEST sky row in each central column.
@@ -151,8 +126,6 @@ def horizon_row(rgb, min_vote=0.25, x0=0.22, x1=0.78, sky_share=0.30):
     "not visible" while plainly showing sky.  A gate threshold that hides the thing it
     measures is worse than no gate."""
     from metrics import sky_mask
-    # `rgb` arrives in 0-1 already (metrics.load normalises): do not divide again, or every
-    # pixel reads as near-black and no column is ever sky, which returns 1.0 for every frame.
     m = sky_mask(rgb if rgb.max() <= 1.0 else rgb.astype(np.float32) / 255.0)
     h, w = m.shape
     lo, hi = int(w * x0), int(w * x1)
@@ -166,10 +139,8 @@ def horizon_row(rgb, min_vote=0.25, x0=0.22, x1=0.78, sky_share=0.30):
         return 1.0
     return float(np.median(ends))
 
-
 def main():
     if "--self-test" in sys.argv:
-        # each actor rendered on its own: the mask must find the figure, not the backdrop
         paths = sorted(glob.glob(os.path.join(ROOT, "stills", "cast", "*.png")))
         for p in paths:
             rgb = load(p, 512)
@@ -183,7 +154,6 @@ def main():
         print("%-14s subj_h %.3f  subj_x %.3f  subj_w %.3f  horizon %.3f"
               % (os.path.basename(p), sh, sx, sw, horizon_row(rgb)))
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

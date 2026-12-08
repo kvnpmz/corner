@@ -1,7 +1,3 @@
-// All the geometry, light and colour of the film. Deterministic: no random, no frame-dependent scale, no textures.
-// The bunker is cuboids from src/bunker.ts; the world around it is a plain, a ridge, a treeline, rubble, sandbags
-// and one haze plane. Colours are kept far apart so ground, sky, concrete, soldier, rifle and flash never merge.
-
 import { staticFile } from "raea";
 import { Model, Refinish, Text3D } from "raea/3d";
 import { Cuboid, Mesh3d, Sphere } from "raea/mesh";
@@ -82,7 +78,6 @@ export function Bunker() {
   );
 }
 
-// A tiny deterministic hash, the same on every frame: it only lays rubble and trees out once.
 function hash(i: number): number {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
@@ -131,27 +126,21 @@ export function Landscape() {
 
   return (
     <>
-      {/* the plain: warm ochre, the one hue nothing else in the film uses. Four slabs, not one, so the ground
-          stops at the bunker's outer walls and does not floor the sunken firing room. */}
       <Solid name="ground-front" center={[0, -0.30, -55]} half={[110, 0.30, 55]} color={C_GROUND} roughness={1} />
       <Solid name="ground-back" center={[0, -0.30, 61]} half={[110, 0.30, 49]} color={C_GROUND} roughness={1} />
       <Solid name="ground-left" center={[-56.15, -0.30, 6]} half={[53.85, 0.30, 6]} color={C_GROUND} roughness={1} />
       <Solid name="ground-right" center={[56.15, -0.30, 6]} half={[53.85, 0.30, 6]} color={C_GROUND} roughness={1} />
 
-      {/* the apron of churned earth in front of the firing wall */}
       <Solid name="apron" center={[0.6, -0.004, -1.6]} half={[4.2, 0.006, 1.9]} color="#6B4728" roughness={1} />
       <Solid name="apron-2" center={[3.4, -0.004, -4.2]} half={[2.6, 0.006, 1.6]} color="#6B4728" roughness={1} />
-      {/* bare earth between the camera and the wall, so the foreground is not one flat field */}
       <Solid name="patch-a" center={[-1.2, -0.004, -6.4]} half={[3.4, 0.006, 2.2]} color="#714A29" roughness={1} />
       <Solid name="patch-b" center={[3.8, -0.004, -8.6]} half={[2.8, 0.006, 2.0]} color="#6E4828" roughness={1} />
       <Solid name="patch-c" center={[-5.4, -0.004, -3.4]} half={[2.4, 0.006, 1.8]} color="#734B2A" roughness={1} />
 
-      {/* the horizon: three low hazy hills far enough that the fog dissolves their edges */}
       <Solid name="hill-a" center={[-62, 2.2, 168]} half={[70, 4.0, 26]} color={C_HILL} roughness={1} />
       <Solid name="hill-b" center={[14, 1.4, 160]} half={[78, 3.0, 22]} color={C_HILL} roughness={1} />
       <Solid name="hill-c" center={[86, 2.6, 172]} half={[58, 5.0, 28]} color={C_HILL} roughness={1} />
 
-      {/* a treeline between the plain and the ridge: a trunk, and a crown wide enough that the crowns close up */}
       {trees.map((t) => (
         <Solid
           key={t.name}
@@ -173,7 +162,6 @@ export function Landscape() {
         />
       ))}
 
-      {/* rubble at the corner, sandbags at the other */}
       {rubble.map((r) => (
         <Solid
           key={r.name}
@@ -197,7 +185,6 @@ export function Landscape() {
         />
       ))}
 
-      {/* one haze plane, low and thin, that never crosses the bunker or the soldier */}
       <Mesh3d name="haze" transform={Transform.fromXyz(0, 4.4, 44)}>
         <Cuboid half_size={[60, 2.0, 0.12]} />
         <StandardMaterial
@@ -223,7 +210,6 @@ export function Lighting({ flash, muzzle }: { flash: number; muzzle: Vec3 }) {
       />
       <Shadows distance={42} firstCascade={14} cascades={1} mapSize={2048} />
 
-      {/* the bare bulb over the firing position, and a cooler one deeper in */}
       <PointLight
         transform={Transform.fromXyz(0.55, 2.30, 2.35)}
         color="#FFE4C4"
@@ -236,21 +222,18 @@ export function Lighting({ flash, muzzle }: { flash: number; muzzle: Vec3 }) {
         intensity={110000}
         range={10}
       />
-      {/* a work light deep in the room: the far wall is never a black hole when seen through the door */}
       <PointLight
         transform={Transform.fromXyz(0.30, 2.20, 7.80)}
         color="#C9D8E4"
         intensity={420000}
         range={16}
       />
-      {/* a low cool lamp just inside the entrance: the door reveal is never a black hole */}
       <PointLight
         transform={Transform.fromXyz(0.95, 1.70, 4.30)}
         color="#CBDDEA"
         intensity={120000}
         range={7}
       />
-      {/* daylight spilling in through the entrance */}
       <PointLight
         transform={Transform.fromXyz(3.30, 1.60, 4.40)}
         color="#EDF2F8"
@@ -263,14 +246,12 @@ export function Lighting({ flash, muzzle }: { flash: number; muzzle: Vec3 }) {
         intensity={70000}
         range={8}
       />
-      {/* a soft neutral kicker behind the soldier, so his silhouette separates from the dark wall */}
       <PointLight
         transform={Transform.fromXyz(0.30, 1.95, 2.30)}
         color="#DCE6F0"
         intensity={240000}
         range={7}
       />
-      {/* a cool fill from the camera side, so the last shot's inner wall is not a flat slab */}
       <PointLight
         transform={Transform.fromXyz(1.65, 2.05, 3.05)}
         color="#E6EDF4"
@@ -340,7 +321,6 @@ export function MuzzleFlash({ offset, flash }: { offset: Vec3; flash: number }) 
   );
 }
 
-/** A stencilled unit number on the firing wall, cut from the concrete: in-world type, no page overlay. */
 export function Stencil() {
   return (
     <Mesh3d

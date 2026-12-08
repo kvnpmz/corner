@@ -27,7 +27,6 @@ import sys
 import numpy as np
 from PIL import Image
 
-
 def load(path, box=None, up=1):
     im = Image.open(path).convert("RGB")
     if box:
@@ -36,13 +35,11 @@ def load(path, box=None, up=1):
         im = im.resize((im.width * up, im.height * up), Image.LANCZOS)
     return np.asarray(im).astype(np.float32)
 
-
 def masks(a):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     lum = 0.299 * r + 0.587 * g + 0.114 * b
     skin = (r > g) & (g > b) & (r - b >= 18) & (lum >= 35) & (lum <= 225)
     return skin, lum
-
 
 def largest_cc(mask):
     """Largest 4-connected component, flood fill with a stack. No scipy in this env."""
@@ -69,7 +66,6 @@ def largest_cc(mask):
                     best, best_n = cur, n
     return lab == best
 
-
 def flat_frac(lum, bs=8):
     h, w = lum.shape
     h8, w8 = h // bs, w // bs
@@ -80,7 +76,6 @@ def flat_frac(lum, bs=8):
     out = np.array(out)
     return float((out < 1.0).mean())
 
-
 def measure(a, label, cheek_box=None):
     skin_all, lum = masks(a)
     skin = largest_cc(skin_all)
@@ -89,7 +84,6 @@ def measure(a, label, cheek_box=None):
         print("%s: no skin found" % label)
         return {}
     y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
-    # widest row of the head: rows in the top 60 % of the mask (excludes shoulders)
     top = y0
     span = y1 - y0
     rows = []
@@ -98,7 +92,6 @@ def measure(a, label, cheek_box=None):
         if len(xs_r):
             rows.append((xs_r.max() - xs_r.min(), y))
     head_w, head_w_row = max(rows)
-    # chin = lowest row whose width is >= 25 % of head width (drops the neck taper)
     chin = y1
     for y in range(y1, y0, -1):
         xs_r = np.nonzero(skin[y])[0]
@@ -106,18 +99,15 @@ def measure(a, label, cheek_box=None):
             chin = y
             break
     head_h = chin - top
-    # iris: darkest pixels of the head box in the upper 60 %
     box = lum[top:top + int(0.60 * head_h), x0:x1 + 1]
     inskin = skin[top:top + int(0.60 * head_h), x0:x1 + 1]
     cand = box[inskin]
     thr = np.percentile(cand, 2.0)
     dark = (box <= thr) & inskin
-    # keep only blobs that are wide-ish and in the middle band (iris, not brow or nostril)
     iy = np.nonzero(dark)[0]
     iris = 0
     if len(iy):
         ys2, xs2 = np.nonzero(dark)
-        # cluster by coarse x for the two eyes; take the median blob span as the iris
         spans = []
         for cx in np.unique((xs2 // max(1, int(0.06 * head_w)))):
             sel = (xs2 // max(1, int(0.06 * head_w))) == cx
@@ -125,7 +115,6 @@ def measure(a, label, cheek_box=None):
         spans = [s for s in spans if 0.02 * head_w < s[0] < 0.20 * head_w]
         if spans:
             iris = float(np.median([s[0] for s in spans]))
-    # mouth: darkest row band in the lower third of the face, its widest dark run
     mb0 = top + int(0.62 * head_h)
     mb1 = top + int(0.90 * head_h)
     mband = lum[mb0:mb1, x0:x1 + 1]
@@ -140,14 +129,12 @@ def measure(a, label, cheek_box=None):
                 mouth = max(mouth, int(xs_r.max() - xs_r.min() + 1))
     else:
         mouth = 0
-    # painted-value count on the face only
     fbox = lum[top:chin + 1, x0:x1 + 1]
     fskin = skin[top:chin + 1, x0:x1 + 1]
     vals = np.round(fbox[fskin]).astype(int)
     hist = np.bincount(vals, minlength=256) / max(1, len(vals))
     levels = int((hist >= 0.01).sum())
-    rowmeans = fbox[fskin].reshape(-1)[:0]  # unused; keep for clarity
-    # largest single-row jump in mean luminance across the face
+    rowmeans = fbox[fskin].reshape(-1)[:0]
     row_l = []
     for y in range(top, chin + 1):
         m = skin[y, x0:x1 + 1]
@@ -155,7 +142,6 @@ def measure(a, label, cheek_box=None):
             row_l.append(lum[y, x0:x1 + 1][m].mean())
     row_l = np.array(row_l)
     jump = float(np.abs(np.diff(row_l)).max()) if len(row_l) > 2 else 0.0
-    # cheek patch, given in face-normalised coords, or default: mid-face right side
     if cheek_box is None:
         cx0 = x0 + int(0.58 * head_w)
         cx1 = x0 + int(0.88 * head_w)
@@ -182,7 +168,6 @@ def measure(a, label, cheek_box=None):
              out["levels"], out["row_jump"], out["cheek_range"], out["cheek_mean"], out["flat"]))
     return out
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image")
@@ -195,7 +180,6 @@ def main():
     cheek = None
     img = load(a.image, box, a.up)
     measure(img, a.label, cheek)
-
 
 if __name__ == "__main__":
     sys.exit(main())

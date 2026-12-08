@@ -1,0 +1,51 @@
+def self_weights(seg, V, h):
+    """every vertex's weights over the bones: one bone for each vertex, and a smooth share across
+    a joint's band (see Figure.weights).  The loop leaves a vertex early with 'break', never with
+    'continue': a continue inside this loop jumps back to the NEXT vertex and skips it, which
+    handed every vertex after the first one to joint 0 (measured: 1723 of 1723 at root)."""
+    n = len(V)
+    W = np.zeros((n, len(BONES)))
+    J = np.zeros((n, len(BONES)), np.uint8)
+    names = [b[0] for b in BONES]
+    head_i = names.index("head")
+    band = 0.045
+    for vi, p in enumerate(V):
+        dist = np.empty(len(seg))
+        for si, (a, b, nm) in enumerate(seg):
+            ab = b - a
+            t = np.clip(np.dot(p - a, ab) / max(1e-9, np.dot(ab, ab)), 0.0, 1.0)
+            dist[si] = np.linalg.norm(p - (a + ab * t))
+        i0 = int(np.argmin(dist))
+        # the FEET belong to their foot bone, whatever is nearest: the foot bone's segment is a
+        # stub above its joint, and "nearest" handed every sole to the root
+        if p[1] < 0.13 * h / 1.80:
+            f = names.index("foot.L" if p[0] >= 0 else "foot.R")
+            W[vi, f] = 1.0
+            J[vi, 0] = f
+            continue
+        if p[1] > 0.805 * h:
+            W[vi, head_i] = 1.0
+            J[vi, 0] = head_i
+            continue
+        # the joint a vertex near a joint shares with: the nearest end of its segment that meets
+        # another segment inside the band
+        name0 = names[i0]
+        partners = [j for j in range(len(seg))
+                    if j != i0 and (BONES[j][1] == name0 or name0 == BONES[j][1])]
+        best = None
+        for j in partners:
+            dj = dist[j]
+            if dj < band and (best is None or dj < best[1]):
+                best = (j, dj)
+        if best is None:
+            W[vi, i0] = 1.0
+            J[vi, 0] = i0
+            continue
+        j, dj = best
+        d0 = dist[i0]
+        x = (d0 - dj) / (2.0 * band)
+        s = max(0.0, min(1.0, 0.5 + x))
+        s = s * s * (3 - 2 * s)
+        W[vi, i0], W[vi, j] = 1.0 - s, s
+        J[vi, 0], J[vi, 1] = i0, j
+    return W, J

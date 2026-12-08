@@ -12,7 +12,6 @@ FR = "/workspace/work/2026-12-05-ps2-style/frames/ps2_refstyle-%s.png"
 OUT = "/workspace/work/2026-12-07-cast-v2-audit/hero_tiles/"
 os.makedirs(OUT, exist_ok=True)
 
-# (time, box) - boxes read off the 720x1280 frames
 PICKS = [
     ("24.70", (250, 700, 470, 900)),
     ("24.90", (250, 690, 470, 890)),

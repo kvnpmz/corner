@@ -42,7 +42,6 @@ PART_NAMES = ("head", "ear.L", "ear.R", "torso", "hips", "arm.L", "palm.L", "fin
               "thumb.L", "arm.R", "palm.R", "fingers.R", "thumb.R", "leg.L", "foot.L",
               "leg.R", "foot.R", "hair")
 
-
 def parts_of(fig):
     """Parts as built, in build_mesh order; names are positional and documented above."""
     out = []
@@ -51,7 +50,6 @@ def parts_of(fig):
         out.append((nm, len(F), key))
     return out
 
-
 def frontal_tris(fig):
     """Tris of the head part whose centroid is on the frontal band (+-70 deg) and between the
     hairline and the chin: the facets that can carry a face."""
@@ -59,10 +57,9 @@ def frontal_tris(fig):
     cen = V[F].mean(axis=1)
     y0 = fig.crown - 1.0 * fig.head_h
     y1 = fig.crown - 0.18 * fig.head_h
-    band = np.abs(cen[:, 0]) < 0.62 * fig.head_h * 0.62   # frontal half-ish in x
+    band = np.abs(cen[:, 0]) < 0.62 * fig.head_h * 0.62
     sel = (cen[:, 1] > y0) & (cen[:, 1] < y1) & band & (cen[:, 2] > 0)
     return int(sel.sum()), len(F)
-
 
 def feature_spans(fig):
     """Forward projection of each feature against the cheek plane at the same rows."""
@@ -71,8 +68,6 @@ def feature_spans(fig):
     H = fig.head_h
     cr = fig.crown
 
-    # x is in METRES, as in Figure.gcast(): the cheek reference plane sits 46 mm from the
-    # midline (0.046 m), which is mid-cheek on a 169 mm wide head.
     def proj(yf, halfw, xlim):
         lo = cr - (yf + halfw) * H
         hi = cr - (yf - halfw) * H
@@ -89,7 +84,6 @@ def feature_spans(fig):
         chin=proj(0.87, 0.030, 0.012),
     )
 
-
 def eye_extent(fig):
     """The painted eye, in mm on the face and in atlas px.
 
@@ -99,13 +93,12 @@ def eye_extent(fig):
     """
     H = fig.head_h
     hw_at_eye = float(np.interp(0.462, C.YFS, C.HWS))
-    eye_half = 0.060                      # head units, in x
-    lid_half = 0.027                      # head units, in yf
+    eye_half = 0.060
+    lid_half = 0.027
     return dict(half_w_mm=eye_half * H * 1000.0, half_h_mm=lid_half * H * 1000.0,
                 head_w_mm=2.0 * hw_at_eye * H * 1000.0,
                 ratio=2 * eye_half / (2 * hw_at_eye),
                 atlas_px_w=2 * 0.060 / 0.36 * 164.0)
-
 
 def main():
     rows = []
@@ -136,7 +129,6 @@ def main():
         print("eye: painted half-width %.1f mm x half-height %.1f mm; head width %.1f mm; "
               "eye/head_w %.3f" % (ee["half_w_mm"], ee["half_h_mm"], ee["head_w_mm"], ee["ratio"]))
         print("eye atlas footprint: %.1f px wide in a 164 px face region" % ee["atlas_px_w"])
-        # hair shell cover: how far down the skull the hair reaches at the front
         print("hairline yf at front %.3f  (= %.1f mm below the crown)"
               % (0.205, 0.205 * fig.head_h * 1000))
         print()
@@ -147,7 +139,6 @@ def main():
         print("%-7s %5d %5.1f %6.1f %6.1f %6.1f %6.1f"
               % (nm, tot, fs["nose"] * 1000, fs["brow"] * 1000, fs["lip"] * 1000,
                  fs["chin"] * 1000, 100.0 * ft / tot))
-
 
 if __name__ == "__main__":
     main()

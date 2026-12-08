@@ -15,10 +15,9 @@ import numpy as np
 from PIL import Image
 
 REF = ("/workspace/work/2026-12-06-gta-sa-refs/ref/frames/09-face-3q-closeup.png",
-       470, 122, 660, 300)          # head box in the reference close-up (crown..jaw)
+       470, 122, 660, 300)
 OURS = ("/workspace/work/2026-12-06-gta-sa-corner/stills/q_face.png",
-        168, 140, 330, 330)          # head box in the newest face still
-
+        168, 140, 330, 330)
 
 def stats(a, label):
     lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
@@ -31,7 +30,6 @@ def stats(a, label):
           % (label, np.percentile(v, 5), med, np.percentile(v, 95),
              int((hist >= 0.02).sum()), 100 * (eb > 1.55 * med).mean(),
              100 * (eb < 0.62 * med).mean()))
-
 
 def main():
     target = int(sys.argv[1]) if len(sys.argv) > 1 else 72
@@ -48,7 +46,6 @@ def main():
         s = target / float(im.height)
         im2 = im.resize((max(1, int(im.width * s)), target), Image.LANCZOS)
         stats(np.asarray(im2).astype(np.float32), nm)
-
 
 if __name__ == "__main__":
     main()

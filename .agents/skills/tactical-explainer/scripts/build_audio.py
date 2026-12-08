@@ -23,21 +23,18 @@ import sys
 from pathlib import Path
 
 RAEA = "/workspace/tools/raea-dist/raea/bin/raea"
-LEAD = 0.22  # a beat's line starts this far into the beat
-TAIL = 0.20  # and must end this far before the next beat
-MAX_LINE = 6.0  # seconds; a longer line is rewritten shorter, never sped up
+LEAD = 0.22
+TAIL = 0.20
+MAX_LINE = 6.0
 ROOM_TONE = 0.0005
-
 
 def fail(msg: str) -> None:
     raise SystemExit(f"build_audio: {msg}")
-
 
 def norm(s: str) -> str:
     s = s.lower().replace("’", "'")
     s = re.sub(r"[^a-z0-9' ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
-
 
 def last_json(text: str) -> dict:
     for line in reversed(text.splitlines()):
@@ -49,14 +46,12 @@ def last_json(text: str) -> dict:
                 continue
     fail(f"no JSON in raea voice output: {text[-500:]}")
 
-
 def duration(path: Path) -> float:
     out = subprocess.check_output(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
         text=True,
     ).strip()
     return float(out)
-
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -116,7 +111,6 @@ def main() -> None:
     film_path.write_text(json.dumps(film, indent=2) + "\n")
     (audio / "timing.json").write_text(json.dumps(timing, indent=2) + "\n")
 
-    # the composition reads its clock from here, so the captions and the choreography cannot drift
     n = len(windows)
     frames = int(round(total * fps))
     beats_ts = ", ".join(f"[{float(b['start']):.3f}, {float(b['end']):.3f}]" for b in beats)
@@ -178,7 +172,6 @@ def main() -> None:
     if abs(got - total) > 0.001:
         fail(f"master.wav is {got:.6f}s, expected {total:.6f}s")
     print(f"master.wav: {got:.6f}s  ({n} lines, {frames} frames at {fps} fps)")
-
 
 if __name__ == "__main__":
     main()

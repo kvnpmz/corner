@@ -1,9 +1,3 @@
-// The open tactical arena: pale ground, a blue grid backdrop, low dark grey walls, tan crates and sandbags.
-// Pure data and pure functions. All units are metres, Y up, the arena centred on the origin; the camera works in
-// front of it (+Z), the grid backdrop stands behind it (-Z). Every solid is an axis-aligned box, given once here as
-// its centre and half size, so the camera clearance and the beam's occlusion are checked against the same numbers
-// the renderer draws.
-
 export type Vec3 = [number, number, number];
 
 export interface BoxSpec {
@@ -12,7 +6,6 @@ export interface BoxSpec {
   half: Vec3;
   color: string;
   roughness?: number;
-  /** crates and sandbags: the cover the beam stops on (walls stop it too) */
   cover?: boolean;
 }
 
@@ -33,7 +26,6 @@ export const C = {
   rifle: "#23262B",
 } as const;
 
-/** The pale ground: from the grid backdrop's foot (z = -9) to behind the camera (z = 13). */
 export const GROUND: BoxSpec = {
   name: "ground",
   center: [0, -0.5, 2.0],
@@ -42,7 +34,6 @@ export const GROUND: BoxSpec = {
   roughness: 1,
 };
 
-/** The blue grid backdrop: a tall wall across the back, its foot at z = -9. The grid lines stand 1.2 cm proud. */
 export const GRID_Z = -9.0;
 export const GRID_W = 34;
 export const GRID_H = 18;
@@ -55,7 +46,6 @@ export const GRID_BASE: BoxSpec = {
   roughness: 1,
 };
 
-/** Grid lines: cyan, one every 2 m, 2.4 cm wide, on the backdrop's face. */
 export function gridLines(): BoxSpec[] {
   const out: BoxSpec[] = [];
   const z = GRID_Z + 0.02;
@@ -68,7 +58,6 @@ export function gridLines(): BoxSpec[] {
   return out;
 }
 
-/** Low dark grey perimeter: back and both sides, 1.05 m tall, 0.35 m thick. The camera side stays open. */
 export const ARENA_X = 5.2;
 export const ARENA_Z = 5.2;
 export const WALL_H = 1.05;
@@ -84,7 +73,6 @@ export const WALLS: BoxSpec[] = [
     roughness: 0.95,
   },
   {
-    // runs from 5 mm in front of the back wall's inner face to the open side: no faces share a plane
     name: "wall-left",
     center: [-ARENA_X, WALL_H / 2 - WALL_SINK, 0.09],
     half: [WALL_T / 2, WALL_H / 2, 5.11],
@@ -98,7 +86,6 @@ export const WALLS: BoxSpec[] = [
     color: C.wall,
     roughness: 0.95,
   },
-  // a short return on the camera side, left of frame: it frames the open ground without crossing the action
   {
     name: "wall-front-left",
     center: [-3.7, WALL_H / 2 - WALL_SINK, ARENA_Z],
@@ -108,7 +95,6 @@ export const WALLS: BoxSpec[] = [
   },
 ];
 
-/** The cover: five tan crates and two sandbag rows (seven pieces). The main crate is the one blue works around. */
 export const MAIN_CRATE: BoxSpec = {
   name: "crate-main",
   center: [1.0, 0.74, 0.2],
@@ -136,7 +122,6 @@ export const CRATES: BoxSpec[] = [
   sandbags("sandbags-left", [-4.05, 0.42, -3.85], [1.05, 0.42, 0.35]),
 ];
 
-/** Crate lids: a thin lighter slab on each crate, so their tops read at a glance. */
 export function crateLids(): BoxSpec[] {
   return CRATES.filter((b) => b.name.startsWith("crate-")).map((b) => ({
     name: `${b.name}-lid`,
@@ -147,7 +132,6 @@ export function crateLids(): BoxSpec[] {
   }));
 }
 
-/** Every solid the camera and the beam must respect: ground excluded (the camera is always above it). */
 export const BOXES: BoxSpec[] = [...WALLS, ...CRATES];
 
 export function aabbDistance(p: Vec3, b: BoxSpec): number {
@@ -169,7 +153,6 @@ export function insideBox(p: Vec3, b: BoxSpec, margin = 0): boolean {
   return true;
 }
 
-/** Where a ray from `a` toward `b` first enters a box, as a fraction of the segment (0..1), or null. */
 export function rayBoxT(a: Vec3, b: Vec3, box: BoxSpec): number | null {
   let tmin = 0;
   let tmax = 1;
@@ -191,7 +174,6 @@ export function rayBoxT(a: Vec3, b: Vec3, box: BoxSpec): number | null {
   return tmin;
 }
 
-/** The point the beam reaches: the target, or the face of the first cover between the muzzle and it. */
 export function beamThrough(from: Vec3, to: Vec3, boxes: BoxSpec[] = BOXES): { end: Vec3; blocked: boolean; by: string | null } {
   let best = 1;
   let by: string | null = null;
@@ -208,7 +190,6 @@ export function beamThrough(from: Vec3, to: Vec3, boxes: BoxSpec[] = BOXES): { e
     from[2] + (to[2] - from[2]) * best,
   ];
   if (by) {
-    // back off the surface by a hair so the beam's tip never sits inside the box
     const k = Math.max(0, best - 0.004);
     end[0] = from[0] + (to[0] - from[0]) * k;
     end[1] = from[1] + (to[1] - from[1]) * k;

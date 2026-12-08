@@ -1,4 +1,3 @@
-// V2 bunker kit and two constant-scale miniature rigs. No frame input, no scale jumps.
 import { staticFile } from "raea";
 import { Model, Refinish, Text3D } from "raea/3d";
 import { Cuboid, Mesh3d, Sphere } from "raea/mesh";
@@ -13,7 +12,6 @@ import {
   type Vec3,
 } from "./shots.ts";
 
-// Constant miniature scale: the object is never resized to fake a crouch.
 const RIG_SCALE = HERO_HEIGHT / 1.8231;
 const WALL_X = 4.15;
 const Z_START = -1.0;
@@ -21,7 +19,6 @@ const Z_END = 19.0;
 const RUN = Z_END - Z_START;
 const MID_Z = (Z_END + Z_START) / 2;
 
-// Cover is one instanced crate kit. Positions match layout_path.svg.
 const CRATES: ReadonlyArray<readonly [number, number, number, number]> = [
   [-2.20, 0, 4.60, 0.15],
   [2.20, 0, 6.30, -0.18],

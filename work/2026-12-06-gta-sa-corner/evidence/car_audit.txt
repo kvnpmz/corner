@@ -1,0 +1,44 @@
+car_audit: media/car.glb
+part           material        tris  edges   open    nm islands
+car_apillar    car_paint         24     36      0     0       2
+car_backlight  car_glass         12     18      0     0       1
+car_body       car_paint        260    387      0     3       1
+car_bonnet     car_paint         12     18      0     0       1
+car_bpillar    car_paint         24     36      0     0       2
+car_bumper_nose car_metal         36     54      0     0       3
+car_cowl       car_paint         60     90      0     0       5
+car_glass_band car_glass         24     36      0     0       2
+car_hub_fl     car_hubcap       112    160      0     8       2
+car_lights     car_hubcap        24     36      0     0       2
+car_taillights car_taillight     24     36      0     0       2
+car_tyre_fl    car_tyre         176    264      0     0       4
+car_wing       car_paint         44     66      0     0       1
+
+contact (nearest other part):
+  car_apillar    0.208 m from car_tyre_fl   <-- FLOATING
+  car_backlight  0.023 m from car_cowl   <-- FLOATING
+  car_body       0.028 m from car_taillights   <-- FLOATING
+  car_bonnet     0.020 m from car_glass_band   <-- FLOATING
+  car_bpillar    0.019 m from car_glass_band
+  car_bumper_nose 0.052 m from car_tyre_fl   <-- FLOATING
+  car_cowl       0.015 m from car_glass_band
+  car_glass_band 0.015 m from car_cowl
+  car_hub_fl     0.170 m from car_bumper_nose   <-- FLOATING
+  car_lights     0.041 m from car_body   <-- FLOATING
+  car_taillights 0.028 m from car_body   <-- FLOATING
+  car_tyre_fl    0.052 m from car_bumper_nose   <-- FLOATING
+  car_wing       0.191 m from car_taillights   <-- FLOATING
+
+wheels: 4  arches: [('right', 'cut'), ('left', 'cut'), ('right', 'cut'), ('left', 'cut')]
+nose parts beyond body: ['car_bumper_nose', 'car_cowl']   tail parts beyond body: ['car_bumper_nose']   wing: ['car_wing']
+bbox: [-0.96  0.   -2.28] .. [0.96 1.41 2.28]  size [1.92 1.41 4.56]
+PASS  R3_open_edges_zero
+FAIL  R3_no_floating_parts
+PASS  R4_wheels_4
+PASS  R4_arch_cut_at_every_wheel
+PASS  R4_bumper_at_nose
+PASS  R4_bumper_at_tail
+FAIL  R4_boot_deck_or_deck_seam
+PASS  R4_wing_above_body
+PASS  R4_named_parts_ge_6
+car_audit: R3 FAIL   R4 FAIL   (7/9)

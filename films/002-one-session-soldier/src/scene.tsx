@@ -1,5 +1,3 @@
-// One bunker kit and the two rig instances. All geometry is authored in metres,
-// floor pivot, no negative scale; no reference frame or external texture is used.
 import { staticFile } from "raea";
 import { Model, Refinish, Text3D } from "raea/3d";
 import { Cuboid, Mesh3d, Sphere } from "raea/mesh";
@@ -21,7 +19,6 @@ const Z_END = 18.0;
 const RUN = Z_END - Z_START;
 const MID_Z = (Z_END + Z_START) / 2;
 
-// Cover positions are one instanced crate kit, not new props.
 const CRATES: ReadonlyArray<readonly [number, number, number, number]> = [
   [-1.72, 0, 3.9, 0.15],
   [1.62, 0, 6.35, -0.22],
@@ -39,7 +36,6 @@ const RED_MATERIALS = [
   { color: "#FF4054", emissive: "#FF2538", emissiveIntensity: 1.35, roughness: 0.48, metalness: 0.0, transparent: true, opacity: 0.88 },
 ];
 
-/** Keep the same node set on every frame, as the glTF <Model> contract asks. */
 const NODE_NAMES = [
   "LeftArm", "LeftForeArm", "RightArm", "RightForeArm", "Spine", "Spine2", "Head",
 ] as const;

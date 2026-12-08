@@ -1,0 +1,61 @@
+# car.forma - the hero car: a 2004 coupe, built the way a low-poly artist in 2004 would have.
+#
+# PLAN-hero-coupe.md section 4.2.  Forma-Pipe.  ext=${CAR_EXT}: MEASURED.
+#
+# Origin = the centre of the wheel contact rectangle: x lateral (0 = the car's centre line), y
+# along the car (+y = the tail), z up, z = 0 on the road.  Length 4.50 m, width 1.90 m, roof
+# 0.77 m, wing tip 0.99 m, wheelbase 2.60 m.  Front bumper at y = -2.25, tail at +2.25.
+#
+# Resolution: schema init
+#
+# Forma facts this file depends on, each measured with `forma eval --strict --scene` (probes
+# P1-P12, in the report):
+#   * extrude2d(contour, a, b) extrudes the contour's (u, v) along Z: (u, v) = (x, y) gives a
+#     slab of that plan, a..b tall.  There is NO way to loft a side profile across the car in this
+#     build (a (z, y) contour is read as (x, y)); the side silhouette is made of stacked plan gores.
+#   * box(sx, sy, sz) is centred on its position: it spans -sx/2..sx/2 on x - the third argument
+#     is the HEIGHT, which is how the build's "box(1.72, 4.30, 0.66)" came to be 0.66 m tall.
+#   * rot turns a part about its own centre: +rx turns the front UP.
+#   * cyl(r, h, axis=x|y|z) has its axis along that word.
+#   * a `cut` must come after the solid it cuts.
+#   * a triangle list is a section at y = -2.70 (0.45 m ahead of the nose, x 0.45, z -0.32).
+#     Normally it is invisible under the car; it is a shape list when the part stands on its own,
+#     which is how the glass gets its windscreen rake with no boolean.
+#
+# Parts, one per material group (PLAN section 4.2): car_body, car_glass, car_roof, car_trim,
+# car_lights, car_taillights, car_wing, car_tyres, car_hubs.
+
+# ------------------------------------------------------------------ 1. car_body
+# Three plan gores, stacked: the sill, the flank with its shoulder crease, the belt shoulder.
+_g1 = extrude2d([
+    (-2.25, 0.62), (-2.20, 0.86), (-1.60, 0.95), (0.00, 0.95), (1.60, 0.95),
+    (2.05, 0.92), (2.25, 0.70), (2.25, -0.70), (2.05, -0.92), (1.60, -0.95),
+    (0.00, -0.95), (-1.60, -0.95), (-2.20, -0.86), (-2.25, -0.62),
+], 0.13, 0.42)
+# the shoulder steals 0.04 m of width between 0.42 and 0.50: one crease line along each flank
+_g2 = extrude2d([
+    (-2.25, 0.76), (-2.10, 0.92), (-1.60, 0.95), (0.00, 0.95), (1.60, 0.95),
+    (2.05, 0.92), (2.25, 0.70), (2.25, -0.70), (2.05, -0.92), (1.60, -0.95),
+    (0.00, -0.95), (-1.60, -0.95), (-2.10, -0.92), (-2.25, -0.76),
+], 0.42, 0.50)
+_g3 = extrude2d([
+    (-2.25, 0.70), (-2.10, 0.92), (-1.60, 0.95), (0.00, 0.95), (1.60, 0.95),
+    (2.05, 0.92), (2.25, 0.70), (2.25, -0.70), (2.05, -0.92), (1.60, -0.95),
+    (0.00, -0.95), (-1.60, -0.95), (-2.10, -0.92), (-2.25, -0.70),
+], 0.50, 0.72)
+# the arches: a 0.66 m cutter through both flanks at each axle, so each wheel stands in a hole
+_arch_f = cyl(0.33, 2.20, segs=16, axis=y) | move(0, -1.30, 0.32)
+_arch_r = cyl(0.33, 2.20, segs=16, axis=y) | move(0, 1.30, 0.32)
+car_body = _g1 | add(_g2) | add(_g3) | cut(_arch_f) | cut(_arch_r)
+  | mat("car_paint", color=(0.86, 0.85, 0.83), roughness=1)
+
+# ------------------------------------------------------------------ 2. car_glass
+# One dark shell as a SECTION in the (y, z) plane, 1.84 m wide: a sliver at y = -2.70 (0.45 m
+# ahead of the nose, under the car, invisible), then the cabin band from x = 0.45 to 1.68.  Seen
+# from the side it is the whole greenhouse - a raked windscreen at the front, a backlight behind -
+# and it is one closed solid.  Opaque: 0.05 linear, so no street (and no body) shows through it.
+_gh = extrude2d([
+    (0.70, -0.31), (0.775, -0.19), (0.775, 0.15), (0.77, 0.42), (0.74, 0.55),
+    (0.68, 0.55), (0.68, -0.31),
+], 0.45, 1.68) | rot(90, 0, 0)
+car_glass = _gh | mat("carglass", color=(0.05, 0.052, 0.058), roughness=1)

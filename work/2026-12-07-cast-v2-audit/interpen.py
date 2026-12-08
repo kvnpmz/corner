@@ -25,11 +25,9 @@ names = ("head", "ear.L", "ear.R", "torso", "hips", "arm.L", "palm.L", "fingers.
          "arm.R", "palm.R", "fingers.R", "thumb.R", "leg.L", "foot.L", "leg.R", "foot.R", "hair")
 P = {nm: fig.parts[i][0] for i, nm in enumerate(names)}
 
-
 def ring_at(V, y, tol=0.01):
     s = V[np.abs(V[:, 1] - y) < tol]
     return s
-
 
 def inside_depth(A, B):
     """For each vertex of A, how far inside B's local radius at that height.  B is assumed to be
@@ -52,7 +50,6 @@ def inside_depth(A, B):
                 worst, where = depth, p
     return worst, where
 
-
 pairs = [("palm.R", "leg.R"), ("fingers.R", "leg.R"), ("thumb.R", "leg.R"),
          ("palm.L", "leg.L"), ("fingers.L", "leg.L"),
          ("arm.R", "torso"), ("arm.L", "torso"),
@@ -66,7 +63,6 @@ for a, b in pairs:
         tag = "   <-- should be disjoint"
     print("  %-10s into %-7s %5.1f mm%s" % (a, b, d * 1000, tag))
 
-# and the hand's height against the thigh's widest point, which is what makes the overlap happen
 print()
 f = P["fingers.R"]
 l = P["leg.R"]

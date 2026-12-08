@@ -7,7 +7,6 @@ import { Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
 import { Surface } from "./src/textures";
 
-// a wide look down the street from 30 m up, to see what the set actually is
 function T() {
   return (
     <AbsoluteFill style={{ background: "#4F88BB" }}>

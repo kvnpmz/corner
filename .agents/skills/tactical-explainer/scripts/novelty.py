@@ -18,12 +18,10 @@ import json
 import sys
 from pathlib import Path
 
-GRID = 48  # occupancy cells per side, over the union footprint
-
+GRID = 48
 
 def fail(msg: str) -> None:
     raise SystemExit(f"novelty: {msg}")
-
 
 def load_structure(path: Path) -> dict:
     path = path.resolve()
@@ -39,10 +37,8 @@ def load_structure(path: Path) -> dict:
             fail(f"{path} has no '{key}'")
     return s
 
-
 def boxes(s: dict) -> list[dict]:
     return [b for b in (s.get("walls") or []) + (s.get("crates") or [])]
-
 
 def bounds(a: dict, b: dict):
     xs, zs = [], []
@@ -55,7 +51,6 @@ def bounds(a: dict, b: dict):
         fail("a structure has no walls or crates")
     pad = 0.5
     return min(xs) - pad, min(zs) - pad, max(xs) + pad, max(zs) + pad
-
 
 def occupancy(items: list[dict], bb, grid: int = GRID):
     x0, z0, x1, z1 = bb
@@ -73,7 +68,6 @@ def occupancy(items: list[dict], bb, grid: int = GRID):
                     cells[j][i] = 1.0
     return cells
 
-
 def overlap(a, b) -> float:
     """Footprint IoU: 1 = the same shape in the same place, 0 = nothing shared."""
     inter = union = 0.0
@@ -82,7 +76,6 @@ def overlap(a, b) -> float:
             inter += min(va, vb)
             union += max(va, vb)
     return inter / union if union else 0.0
-
 
 def keyed(points: list[dict], at: float):
     pts = sorted(points, key=lambda p: p["at"])
@@ -95,7 +88,6 @@ def keyed(points: list[dict], at: float):
                     "pos": [p["pos"][k] + (q["pos"][k] - p["pos"][k]) * t for k in range(3)],
                     "look": [p["look"][k] + (q["look"][k] - p["look"][k]) * t for k in range(3)]}
     return pts[-1]
-
 
 def camera_distance(a: dict, b: dict) -> float:
     ta = max(p["at"] for p in a["cameraKeys"])
@@ -110,12 +102,10 @@ def camera_distance(a: dict, b: dict) -> float:
         total += 0.5 * sum((pa["look"][k] - pb["look"][k]) ** 2 for k in range(3)) ** 0.5
     return total / n
 
-
 def path_points(points: list) -> list[tuple[float, float]]:
     """Blocking keys are [frame, x, z] and may be given at irregular frames."""
     pts = sorted(points, key=lambda p: p[0])
     return [(p[1], p[2]) for p in pts]
-
 
 def sample_path(points: list, n: int = 33) -> list[tuple[float, float]]:
     pts = sorted(points, key=lambda p: p[0])
@@ -135,7 +125,6 @@ def sample_path(points: list, n: int = 33) -> list[tuple[float, float]]:
             out.append((pts[-1][1], pts[-1][2]))
     return out
 
-
 def blocking_distance(a: dict, b: dict) -> float:
     total = 0.0
     count = 0
@@ -148,7 +137,6 @@ def blocking_distance(a: dict, b: dict) -> float:
             total += min(((x - u) ** 2 + (z - v) ** 2) ** 0.5 for u, v in pb)
             count += 1
     return total / count if count else 0.0
-
 
 def main() -> None:
     args = sys.argv[1:]
@@ -198,7 +186,6 @@ def main() -> None:
         print("  fix: author a different set and a different blocking; moving the camera is not enough.")
         raise SystemExit(1)
     print("PASS  (different room, different cover, different camera, different blocking)")
-
 
 if __name__ == "__main__":
     main()

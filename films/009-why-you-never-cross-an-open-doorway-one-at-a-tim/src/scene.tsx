@@ -1,7 +1,3 @@
-// Everything the frame is made of: the open arena (pale ground, blue grid backdrop, low dark walls, tan crates), the
-// two toy soldiers with their rifles, the orange line of sight, the muzzle flash and the bright daylight. All of it
-// is data from src/arena.ts, src/pose.ts and src/shots.ts; nothing here changes scale or invents geometry per frame.
-
 import { staticFile } from "raea";
 import { Model, Refinish } from "raea/3d";
 import { Cuboid, Cylinder, Mesh3d, Sphere } from "raea/mesh";
@@ -116,7 +112,6 @@ export function Rifle({ rig, name }: { rig: ActorRig; name: string }) {
   );
 }
 
-/** The line of sight: a thin orange rod from red's muzzle to whatever stops it, with a bead at its tip. */
 export function Beam({ beam }: { beam: BeamState }) {
   const full: Vec3 = [beam.end[0] - beam.from[0], beam.end[1] - beam.from[1], beam.end[2] - beam.from[2]];
   const fullLen = Math.hypot(full[0], full[1], full[2]);
@@ -135,7 +130,6 @@ export function Beam({ beam }: { beam: BeamState }) {
   );
 }
 
-/** The one round: a bead of flame at the exact bore tip, no bigger than the barrel is wide. */
 export function MuzzleFlash({ rig, flash }: { rig: ActorRig; flash: number }) {
   if (flash <= 0.03) return null;
   return (
@@ -145,4 +139,3 @@ export function MuzzleFlash({ rig, flash }: { rig: ActorRig; flash: number }) {
     </Mesh3d>
   );
 }
-

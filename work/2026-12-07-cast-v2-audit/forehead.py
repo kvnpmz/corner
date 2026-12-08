@@ -13,7 +13,6 @@ import sys
 import numpy as np
 from PIL import Image
 
-
 def run(p, x0, y0, x1, y1, label):
     a = np.asarray(Image.open(p).convert("RGB")).astype(np.float32)[y0:y1, x0:x1]
     lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
@@ -25,14 +24,12 @@ def run(p, x0, y0, x1, y1, label):
         print("%s: no hair" % label)
         return
     hairline = rows.min()
-    # brow: the darkest run in the 25-50 % band below the hairline
     seg = col[hairline:int(hairline + 0.5 * (h - hairline))]
     brow = hairline + int(np.argmin(seg))
     head = h - hairline
     print("%-8s hairline %.2f of frame-box   brow %.2f   forehead %.2f of head height "
           "(head from hairline = %d px)" % (label, hairline / h, brow / h,
                                             (brow - hairline) / max(1, h - hairline), head))
-
 
 if __name__ == "__main__":
     run("/workspace/work/2026-12-06-gta-sa-refs/ref/frames/09-face-3q-closeup.png",

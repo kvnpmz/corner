@@ -50,7 +50,6 @@ const shots: Record<string, string[]> = {
 };
 
 function Film() {
-  // one composition per test, each 1 frame, laid out as four <=1 s sequences
   const ids = Object.keys(shots);
   return (
     <AbsoluteFill>

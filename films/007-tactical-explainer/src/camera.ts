@@ -1,9 +1,3 @@
-// One continuous moving camera across all 1170 frames: a high three-quarter tactical view that arcs from the left of
-// the arena to the right and back, drifting forward and easing, with no cuts, no hold and no handheld noise. Every
-// key is a place and a look point; raea's cameraPath paces the curve by time, so the speed carries through each key
-// and the camera can neither lurch nor overshoot. The path is checked at module load: a lurch, a box too close or a
-// subject too far throws before a frame is drawn.
-
 import { cameraPath, type CameraPath } from "raea/camera";
 import { aabbDistance, BOXES, type Vec3 } from "./arena.ts";
 
@@ -31,7 +25,6 @@ export function cameraProps(frame: number) {
   return path.camera(frame);
 }
 
-/** The camera's own facts, measured over every frame: clearance from the solids and whether the path is smooth. */
 export const CAMERA_FACTS = (() => {
   let minClear = Infinity;
   let minClearAt = 0;

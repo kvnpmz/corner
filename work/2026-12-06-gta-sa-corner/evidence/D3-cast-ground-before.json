@@ -1,0 +1,206 @@
+[
+ {
+  "actor": "rosa",
+  "pose": "Idle0",
+  "glb": "rosa_Idle0.glb",
+  "min_y": -0.13513599336147308,
+  "block_y": 0.16,
+  "ground": 0.0,
+  "lowest_world": 0.0249,
+  "sunk": -0.0249
+ },
+ {
+  "actor": "lenny",
+  "pose": "Idle0",
+  "glb": "lenny_Idle0.glb",
+  "min_y": -0.11566194146871567,
+  "block_y": 0.16,
+  "ground": 0.16,
+  "lowest_world": 0.0443,
+  "sunk": 0.1157
+ },
+ {
+  "actor": "carl",
+  "pose": "Walk0",
+  "glb": "carl_Walk0.glb",
+  "min_y": -0.037620771676301956,
+  "block_y": 0.16,
+  "ground": 0.0,
+  "lowest_world": 0.1224,
+  "sunk": -0.1224
+ },
+ {
+  "actor": "carl",
+  "pose": "Walk1",
+  "glb": "carl_Walk1.glb",
+  "min_y": -0.025451771914958954,
+  "block_y": 0.16,
+  "ground": 0.0,
+  "lowest_world": 0.1345,
+  "sunk": -0.1345
+ },
+ {
+  "actor": "carl",
+  "pose": "Walk2",
+  "glb": "carl_Walk2.glb",
+  "min_y": -0.024370227009058,
+  "block_y": 0.16,
+  "ground": 0.0,
+  "lowest_world": 0.1356,
+  "sunk": -0.1356
+ },
+ {
+  "actor": "carl",
+  "pose": "Walk3",
+  "glb": "carl_Walk3.glb",
+  "min_y": -0.017999999225139618,
+  "block_y": 0.16,
+  "ground": 0.0,
+  "lowest_world": 0.142,
+  "sunk": -0.142
+ },
+ {
+  "actor": "wes",
+  "pose": "Idle0",
+  "glb": "wes_Idle0.glb",
+  "min_y": -0.08441372215747833,
+  "block_y": 0.16,
+  "ground": 0.16,
+  "lowest_world": 0.0756,
+  "sunk": 0.0844
+ },
+ {
+  "actor": "rosa2",
+  "pose": "Walk0",
+  "glb": "rosa_Walk0.glb",
+  "min_y": -0.037620771676301956,
+  "block_y": 0.16,
+  "ground": 0.16,
+  "lowest_world": 0.1224,
+  "sunk": 0.0376
+ },
+ {
+  "actor": "rosa2",
+  "pose": "Walk1",
+  "glb": "rosa_Walk1.glb",
+  "min_y": -0.025451771914958954,
+  "block_y": 0.16,
+  "ground": 0.16,
+  "lowest_world": 0.1345,
+  "sunk": 0.0255
+ },
+ {
+  "actor": "rosa2",
+  "pose": "Walk2",
+  "glb": "rosa_Walk2.glb",
+  "min_y": -0.024370227009058,
+  "block_y": 0.16,
+  "ground": 0.16,
+  "lowest_world": 0.1356,
+  "sunk": 0.0244
+ },
+ {
+  "actor": "rosa2",
+  "pose": "Walk3",
+  "glb": "rosa_Walk3.glb",
+  "min_y": -0.017999999225139618,
+  "block_y": 0.16,
+  "ground": 0.16,
+  "lowest_world": 0.142,
+  "sunk": 0.018
+ },
+ {
+  "actor": "carl2",
+  "pose": "Idle0",
+  "glb": "carl_Idle0.glb",
+  "min_y": -0.07272778451442719,
+  "block_y": 0.16,
+  "ground": 0.16,
+  "lowest_world": 0.0873,
+  "sunk": 0.0727
+ },
+ {
+  "actor": "MAN",
+  "pose": "Drive0",
+  "glb": "carl_Drive0.glb",
+  "min_y": -0.05732575058937073
+ },
+ {
+  "actor": "MAN",
+  "pose": "Reach0",
+  "glb": "carl_Reach0.glb",
+  "min_y": -0.07470791786909103
+ },
+ {
+  "actor": "MAN",
+  "pose": "Stand0",
+  "glb": "carl_Stand0.glb",
+  "min_y": -0.07470791786909103
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk0",
+  "glb": "carl_Walk0.glb",
+  "min_y": -0.037620771676301956
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk10",
+  "glb": "carl_Walk10.glb",
+  "min_y": -0.028843335807323456
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk12",
+  "glb": "carl_Walk12.glb",
+  "min_y": -0.025451771914958954
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk14",
+  "glb": "carl_Walk14.glb",
+  "min_y": -0.017999999225139618
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk16",
+  "glb": "carl_Walk16.glb",
+  "min_y": -0.01754729263484478
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk18",
+  "glb": "carl_Walk18.glb",
+  "min_y": -0.017999999225139618
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk2",
+  "glb": "carl_Walk2.glb",
+  "min_y": -0.024370227009058
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk20",
+  "glb": "carl_Walk20.glb",
+  "min_y": -0.020646043121814728
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk4",
+  "glb": "carl_Walk4.glb",
+  "min_y": -0.0176231786608696
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk6",
+  "glb": "carl_Walk6.glb",
+  "min_y": -0.017999999225139618
+ },
+ {
+  "actor": "MAN",
+  "pose": "Walk8",
+  "glb": "carl_Walk8.glb",
+  "min_y": -0.017999999225139618
+ }
+]

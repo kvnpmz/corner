@@ -14,11 +14,9 @@ import sys
 import numpy as np
 from PIL import Image
 
-
 def head(p, x0, y0, x1, y1, label):
     a = np.asarray(Image.open(p).convert("RGB")).astype(np.float32)[y0:y1, x0:x1]
     lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
-    # exclude hair: keep rows below the hairline for the value stats, but report the cap too
     h, w = lum.shape
     v = lum.ravel()
     med = np.median(v)
@@ -26,7 +24,6 @@ def head(p, x0, y0, x1, y1, label):
     print("%-10s %dx%d px  L p05 %5.1f p50 %5.1f p95 %5.1f  levels(>=2%%) %2d"
           % (label, w, h, np.percentile(v, 5), med, np.percentile(v, 95),
              int((hist >= 0.02).sum())))
-    # eye band = 28-40 % of the head height
     eb = lum[int(0.28 * h):int(0.40 * h)].ravel()
     print("           eye band: bright(>1.55x) %5.2f %%  dark(<0.62x) %5.2f %%  L p05 %5.1f p95 %5.1f"
           % (100 * (eb > 1.55 * med).mean(), 100 * (eb < 0.62 * med).mean(),
@@ -36,7 +33,6 @@ def head(p, x0, y0, x1, y1, label):
     fore = lum[int(0.10 * h):int(0.24 * h), int(0.30 * w):int(0.70 * w)].mean()
     print("           forehead %5.1f  cheek %5.1f  jaw %5.1f   (jaw - cheek) %+5.1f  (fore - cheek) %+5.1f"
           % (fore, cheek, jaw, jaw - cheek, fore - cheek))
-
 
 if __name__ == "__main__":
     head("/workspace/work/2026-12-06-gta-sa-refs/ref/frames/09-face-3q-closeup.png",

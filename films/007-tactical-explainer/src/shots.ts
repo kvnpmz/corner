@@ -1,10 +1,3 @@
-// The six beats as pure functions of the frame: where blue stands, folds and walks; where red aims; where the beam
-// stops; the rifle shot at 19.5 s; and the caption fragments, cut into each beat's spoken words. No random, no frame-
-// dependent scale, no per-frame textures. Everything the renderer draws is decided here.
-//
-// Story: blue stops in the open, drops to one knee, then moves low to the crate. Red fires into the crate, loses him,
-// and holds his aim on the empty standing spot while blue rises on the far side.
-
 import {
   BOXES,
   CRATES,
@@ -30,16 +23,11 @@ export const TOTAL_FRAMES = 1170;
 export const BEAT_FRAMES = 195;
 export const STILL_FRAMES = [98, 292, 488, 683, 877, 1072] as const;
 
-/** Blue in the open, where he first stands. */
 export const BLUE_START: Vec3 = [-1.9, 0, 2.4];
-/** Crouched on the camera side of the main crate. */
 export const BLUE_COVER: Vec3 = [0.95, 0, 1.5];
-/** The far side of the crate, clear of its east face by 0.65 m. */
 export const BLUE_END: Vec3 = [2.55, 0, -0.6];
-/** Red, fixed behind the sandbag row. */
 export const RED_ROOT: Vec3 = [2.4, 0, -4.15];
 
-/** The spot red last saw blue standing: the aim point after cover breaks the line of fire. */
 export const LAST_SEEN: Vec3 = [BLUE_START[0], 1.18, BLUE_START[2]];
 
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -50,14 +38,11 @@ const smooth = (t: number): number => {
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const lerp3 = (a: Vec3, b: Vec3, t: number): Vec3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
-/** Angles close the short way round. */
 function lerpAngle(a: number, b: number, t: number): number {
   let d = ((b - a + Math.PI) % (2 * Math.PI)) - Math.PI;
   if (d < -Math.PI) d += 2 * Math.PI;
   return a + d * clamp01(t);
 }
-
-// --- blue's path ---------------------------------------------------------------------------------------------
 
 const MID_A: Vec3 = [2.8, 0, 1.1];
 
@@ -107,14 +92,8 @@ export function blueRig(frame: number): ActorRig {
   return actorRig(blueRoot(frame), blueYaw(frame), blueLegs(frame));
 }
 
-// --- red's aim -----------------------------------------------------------------------------------------------
-
-/** The rifle's barrel sits 17.5 degrees across the body, so the body turns that much off the aim line. */
 const BODY_OFFSET = Math.atan2(0.3, 0.954);
 
-/** What red aims at, frame by frame: blue's chest while red can see it, then held on the last chest he could see.
- *  Once the crate takes the line, the aim does not follow blue any more — his rifle stays where he last saw him —
- *  so the beam's tip never has to jump from a crate face to a man, and the rod never crosses a solid. */
 export const AIM_TARGETS: Vec3[] = (() => {
   const out: Vec3[] = [];
   let target: Vec3 = chestPoint(BLUE_START, STAND);
@@ -133,7 +112,6 @@ export const AIM_TARGETS: Vec3[] = (() => {
   return out;
 })();
 
-/** What red aims at: blue's chest while the line is clear, then the spot where he last saw him. */
 export function redAimPoint(frame: number): Vec3 {
   const f = Math.max(0, Math.min(TOTAL_FRAMES - 1, frame));
   return AIM_TARGETS[f];
@@ -150,9 +128,6 @@ export function redRig(frame: number): ActorRig {
   return actorRig(RED_ROOT, redYaw(frame), STAND);
 }
 
-// --- the shot ------------------------------------------------------------------------------------------------
-
-/** The one round, at 19.5 s: exactly where audio/shot.wav sits in master.wav. */
 export const FLASH_FRAME = 585;
 
 export function flashEnvelope(frame: number): number {
@@ -161,8 +136,6 @@ export function flashEnvelope(frame: number): number {
   if (d <= 2) return smooth(d / 2);
   return Math.exp(-(d - 2) / 3.2) * (1 - smooth((d - 2) / 13));
 }
-
-// --- line of sight -------------------------------------------------------------------------------------------
 
 export interface BeamState {
   from: Vec3;
@@ -180,9 +153,6 @@ export function beamAt(frame: number): BeamState {
   return { from: red.muzzle, end: [target[0], target[1], target[2]], blocked: hit.blocked, by: hit.by, target };
 }
 
-// --- captions ------------------------------------------------------------------------------------------------
-
-/** Where each spoken beat actually sits in master.wav (measured from the mix), in seconds. */
 const SPEECH: [number, number][] = [
   [0.22, 3.93],
   [6.51, 9.79],
@@ -192,7 +162,6 @@ const SPEECH: [number, number][] = [
   [32.65, 36.49],
 ];
 
-/** The frozen caption fragments, one at a time, beat by beat (SPEC.md section 7). */
 const FRAGMENTS: string[][] = [
   ["If you stop", "in the open", "to take aim", "you give the enemy", "time to aim first"],
   ["Drop to one knee", "the shot steadies", "but you are", "still a target"],
@@ -209,8 +178,6 @@ export interface Caption {
   beat: number;
 }
 
-/** Each fragment's window: its share of the beat's words, from the first word to the last, then held to the beat's
- *  end so a caption is never missing while the beat is on screen. */
 export const CAPTIONS: Caption[] = (() => {
   const out: Caption[] = [];
   FRAGMENTS.forEach((frags, beat) => {
@@ -230,9 +197,6 @@ export const CAPTIONS: Caption[] = (() => {
       });
     });
   });
-  // no gap between one fragment and the next (rounding could leave a one-frame hole where no caption shows, or two
-  // windows could touch at a beat's seam): each fragment holds until the next one cuts in, and from frame 0 the first
-  // fragment is up, so a caption is on every delivered frame.
   out[0].from = 0;
   for (let i = 0; i < out.length - 1; i++) out[i].to = out[i + 1].from;
   out[out.length - 1].to = TOTAL_FRAMES;
@@ -248,8 +212,6 @@ export function captionAt(frame: number): Caption | null {
   }
   return found && f < found.to ? found : null;
 }
-
-// --- the whole shot ------------------------------------------------------------------------------------------
 
 export interface ShotState {
   frame: number;
@@ -275,9 +237,6 @@ export function shotState(frame: number): ShotState {
   };
 }
 
-// --- the checks that must hold on every frame ---------------------------------------------------------------
-
-/** Project a world point through the camera at a frame: [x px, y px, depth m] on a 1080x1920 frame. */
 export function projectAt(p: Vec3, frame: number, width = 1080, height = 1920): [number, number, number] {
   const cam = cameraAt(frame);
   const eye = cam.pos;

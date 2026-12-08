@@ -14,7 +14,6 @@ import sys
 import numpy as np
 from PIL import Image
 
-
 def main():
     p = sys.argv[1]
     x0, x1, y0, y1 = (int(v) for v in sys.argv[2:6])
@@ -23,7 +22,6 @@ def main():
     sub = lum[y0:y1, x0:x1]
     W = x1 - x0
     dark = sub < 82
-    # a landmark row must have a run of >= 6 px and a width of <= 60 px (a head, not a wall)
     rows = []
     for y in range(sub.shape[0]):
         xs = np.nonzero(dark[y])[0]
@@ -35,7 +33,6 @@ def main():
     wide = [r for r in rows if 20 <= r[3] <= 0.75 * W]
     crown = wide[0][0] if wide else rows[0][0]
     sole = wide[-1][0] if wide else rows[-1][0]
-    # chin: the top of the bright vest
     bright = sub > 205
     brows = [y for y in range(sub.shape[0]) if bright[y].sum() >= 6]
     chin = brows[0] if brows else None
@@ -53,7 +50,6 @@ def main():
         print("             head/figure = 1/%.2f   head %.1f px  iris(12mm) %.2f px  "
               "nose(35mm) %.2f px" % (fig / head, head, 12 / 260.0 * head, 35 / 260.0 * head))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

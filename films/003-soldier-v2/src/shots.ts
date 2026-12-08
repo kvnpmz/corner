@@ -1,5 +1,3 @@
-// Soldier v2: one continuous camera spline, six beat markers, constant miniature scale.
-// Coordinates are raea-native 3D metres, Y up. No sine jitter, no scale-based crouch.
 export const W = 720;
 export const H = 1280;
 export const FPS = 30;
@@ -18,7 +16,7 @@ export const REQUIRED_IDLE_CLIP: ClipName = "idle";
 export interface ClipPose {
   source: "Walk" | "Idle";
   time: number;
-  squash: number; // always 1: v2 never squashes object scale for crouch
+  squash: number;
   nodes: Record<string, Quat>;
   recoil: number;
 }
@@ -128,15 +126,14 @@ function catmull(points: readonly Vec3[], u: number): Vec3 {
   return out;
 }
 
-/** One spline through the six beat positions; no cuts and no sine jitter. */
 const CAMERA_KEYS: readonly Vec3[] = [
-  [1.15, 0.88, -1.05],  // C0 entrance
-  [1.70, 1.02, 0.75],   // B1 low doorway glide
-  [3.00, 1.18, 2.75],   // B2 past first crate
-  [2.90, 1.34, 4.15],   // B3 arc around crate
-  [3.25, 1.46, 6.30],   // B4 cover lane
-  [0.45, 1.42, 9.00],   // B5 push toward red
-  [-0.45, 1.36, 9.50],  // B6 panel insert
+  [1.15, 0.88, -1.05],
+  [1.70, 1.02, 0.75],
+  [3.00, 1.18, 2.75],
+  [2.90, 1.34, 4.15],
+  [3.25, 1.46, 6.30],
+  [0.45, 1.42, 9.00],
+  [-0.45, 1.36, 9.50],
 ];
 
 const BLUE_START: Vec3 = [-1.60, 0, 1.70];
@@ -161,7 +158,6 @@ function fireEnvelope(local: number, start: number, end: number): number {
   return clamp01(smooth(p / 0.18) * Math.exp(-2.6 * p));
 }
 
-/** Pure state for every frame 0..899. */
 export function shotState(frame: number): ShotState {
   const f = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(frame)));
   const shot = Math.min(5, Math.floor(f / SHOT_FRAMES));
@@ -171,11 +167,9 @@ export function shotState(frame: number): ShotState {
   const cameraPosition = catmull(CAMERA_KEYS, u);
   let cameraAim = catmull(AIM_KEYS, u);
   if (shot === 4) {
-    // B5 resolves onto the stationary red figure early in the push.
     cameraAim = mix3(AIM_KEYS[4], AIM_KEYS[5], smooth((local - 2) / 12));
   }
   if (shot === 5) {
-    // The red figure is held first; the panel tighten follows it.
     cameraAim = mix3(AIM_KEYS[5], PANEL_AIM, smooth((local - 14) / 62));
   }
 

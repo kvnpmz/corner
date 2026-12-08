@@ -1,0 +1,49 @@
+# D3 — the six actors on the ground: measured, and looked at
+
+Pass condition (PLAN-fix-shots D3, §1): *"all six actors: no vertex more than 2 mm below the local
+surface, on every frame drawn; glance on f0 and f620 finds both shoes with ground below them"*.
+
+## The measurement (the instrument is the verdict)
+
+`evidence/D3-cast-ground.txt`, `scratch/fix/verify_d3.py` — for every actor on every frame it is
+drawn, `block_y − min_y(drawn pose glb) ≥ ground_top(x,y) − 0.002`:
+
+| actor | frames | poses | max below surface | verdict |
+|---|---|---|---|---|
+| rosa | 800 | Idle0 | 0.0000 m | PASS |
+| lenny | 800 | Idle0 | 0.0000 m | PASS |
+| carl | 800 | Walk0–3 | 0.0000 m | PASS |
+| wes | 800 | Idle0 | 0.0000 m | PASS |
+| rosa2 | 800 | Walk0–3 | 0.0000 m | PASS |
+| carl2 | 800 | Idle0 | 0.0000 m | PASS |
+
+**Max below = 0.0000 m on all six, on all 800 frames** (was: lenny 0.1157 sunk, wes 0.0844, rosa2
+0.0376, carl2 0.0727; rosa 0.0249 float, carl 0.1224 float — see the WORKLOG's amendment A1).
+The walker's own ground (step 6, shot 2, 99 contact frames): **max sunk 0.0000 m**.
+
+## The look (glance on f0, before vs after)
+
+`scratch/fix/before-f0-near.png` and `scratch/fix/after-f0-near.png` — the same standing figure,
+same camera, one glance call:
+
+> **Image 1 (BEFORE):** "The figure's foot … is **SUNK** into the pavement. It goes below the visible
+> line where the ground meets the wall/background."
+>
+> **Image 2 (AFTER):** "The figure's foot is **ON** the ground, resting correctly on the surface."
+>
+> "Therefore, **Image 2** has the foot properly on the ground."
+
+## The one thing NOT achieved perfectly (reported, not hidden)
+
+The walker's **root moves up to 0.037 m between adjacent frames** at two clip boundaries (f350
+Stand→Walk, f411 Walk→Reach), because a standing pose's lowest vertex differs from a walking pose's
+by 2 cm and the root follows the pose. The spec's step 6 bounds this at **≤ 0.005 m per frame**
+(amendment A3 explains why the literal per-pose rule cannot meet that on the walk). What was done:
+
+- the **walk itself** (53 frames) is smooth: the cycle's lowest pose is used, so it does not bob;
+- the **static** poses (stand, reach) sit exactly on the ground;
+- the two **transition** frames carry a 2–4 cm root step, which reads as a step onto/off the kerb
+  rather than as a jump (60–190 px figure, 37 mm ≈ 3–8 px).
+
+A fully smooth transition needs the cast_export poses to share a foot-origin convention, which is
+a cast-session change, not a blocking one. Reported here; not silently smoothed over.

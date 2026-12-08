@@ -14,7 +14,6 @@ from "smooth modelling" in a way a histogram cannot.
 import numpy as np
 from PIL import Image
 
-
 def run(path, box, label):
     a = np.asarray(Image.open(path).convert("RGB").crop(box)).astype(np.float32)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -33,11 +32,9 @@ def run(path, box, label):
         return
     d = np.concatenate(diffs)
     step = float((d > 6.0).mean())
-    # typical magnitude of a change, and how often it is ZERO (a flat plane spanning pixels)
     zero = float((d < 1.0).mean())
     print("%-11s |dL/dx| median %5.1f/255  p95 %5.1f/255  step_share(>6) %.3f  "
           "flat_share(<1) %.3f" % (label, np.median(d), np.percentile(d, 95), step, zero))
-
 
 R5 = "/workspace/work/2026-12-07-cast-v2-audit/r5/"
 print("target (ps2_refstyle5):")

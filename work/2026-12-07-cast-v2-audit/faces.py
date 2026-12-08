@@ -14,7 +14,6 @@ from PIL import Image
 FR = "/workspace/work/2026-12-05-ps2-style/frames"
 OUT = "/workspace/work/2026-12-07-cast-v2-audit"
 
-
 def score(path):
     im = Image.open(path).convert("RGB")
     w, h = im.size
@@ -25,7 +24,6 @@ def score(path):
     skin = (r > g) & (g > b) & (r - b > 22) & (lum > 45) & (lum < 225)
     if skin.mean() < 0.004 or skin.mean() > 0.25:
         return None
-    # row bands: a face has a dark band (hair) 0.4-1.2 head heights above a skin band
     dark = lum < 60
     rows = skin.sum(axis=1)
     best = None
@@ -37,14 +35,12 @@ def score(path):
             wid = xs.max() - xs.min()
             if wid < 12 or wid > 0.35 * 480:
                 continue
-            # hair above: dark pixels in the band just above
             y0 = max(0, y - 22)
             hair = dark[y0:y, xs.min():xs.max() + 1].sum()
             sc = wid * (1.0 + min(1.0, hair / 40.0))
             if best is None or sc > best[0]:
                 best = (sc, xs.min(), xs.max(), y)
     return best, small.shape
-
 
 def main():
     files = sorted(glob.glob(os.path.join(FR, "*.png")))
@@ -89,7 +85,6 @@ def main():
         d.text((cx, cy - 12), nm.replace("ps2_refstyle", "").replace(".png", ""), fill=(255, 255, 0))
     out.save(os.path.join(OUT, "faces_sheet.png"))
     print("saved", out.size, "with", len(tiles), "faces")
-
 
 if __name__ == "__main__":
     main()

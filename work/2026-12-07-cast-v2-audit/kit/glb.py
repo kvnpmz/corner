@@ -15,7 +15,6 @@ CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16,
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 NCT = {1: "SCALAR", 2: "VEC2", 3: "VEC3", 4: "VEC4", 16: "MAT4"}
 
-
 class Writer:
     def __init__(self):
         self.js = {"asset": {"version": "2.0", "generator": "gta-sa-corner/kit/glb.py"},
@@ -50,7 +49,7 @@ class Writer:
         self.js["bufferViews"].append({"buffer": 0, "byteOffset": off, "byteLength": len(png_bytes)})
         self.js["images"].append({"bufferView": len(self.js["bufferViews"]) - 1,
                                   "mimeType": "image/png", "name": name})
-        self.js["samplers"].append({"magFilter": 9728, "minFilter": 9728,   # NEAREST: no mips
+        self.js["samplers"].append({"magFilter": 9728, "minFilter": 9728,
                                     "wrapS": 10497, "wrapT": 10497})
         self.js["textures"].append({"source": len(self.js["images"]) - 1,
                                     "sampler": len(self.js["samplers"]) - 1})
@@ -98,7 +97,6 @@ class Writer:
             + struct.pack("<I", len(blob)) + b"BIN\x00" + blob)
         return total
 
-
 def read(path):
     raw = open(path, "rb").read()
     assert raw[:4] == b"glTF"
@@ -107,7 +105,6 @@ def read(path):
     off = 20 + jlen
     blen, = struct.unpack("<I", raw[off:off + 4])
     return js, raw[off + 8:off + 8 + blen]
-
 
 def accessor(js, bin_, i):
     a = js["accessors"][i]

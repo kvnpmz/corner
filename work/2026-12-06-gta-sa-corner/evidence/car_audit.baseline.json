@@ -1,0 +1,156 @@
+{
+ "path": "media/car.glb",
+ "parts": {
+  "car_body": {
+   "material": "car_paint",
+   "tris": 108,
+   "open_edges": 0,
+   "islands": 1,
+   "nearest": [
+    0.0789,
+    "car_trim"
+   ]
+  },
+  "car_glass": {
+   "material": "carglass",
+   "tris": 48,
+   "open_edges": 0,
+   "islands": 4,
+   "nearest": [
+    0.0229,
+    "car_roof"
+   ]
+  },
+  "car_hubs": {
+   "material": "metal_hubcap",
+   "tris": 112,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.1856,
+    "car_tyres"
+   ]
+  },
+  "car_lights": {
+   "material": "metal_hubcap",
+   "tris": 24,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.0485,
+    "car_trim"
+   ]
+  },
+  "car_roof": {
+   "material": "car_paint",
+   "tris": 148,
+   "open_edges": 0,
+   "islands": 1,
+   "nearest": [
+    0.0229,
+    "car_glass"
+   ]
+  },
+  "car_taillights": {
+   "material": "taillight",
+   "tris": 24,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.29,
+    "car_body"
+   ]
+  },
+  "car_trim": {
+   "material": "metal_trim",
+   "tris": 80,
+   "open_edges": 0,
+   "islands": 4,
+   "nearest": [
+    0.0485,
+    "car_lights"
+   ]
+  },
+  "car_tyres": {
+   "material": "metal_tyre",
+   "tris": 144,
+   "open_edges": 0,
+   "islands": 4,
+   "nearest": [
+    0.1393,
+    "car_body"
+   ]
+  }
+ },
+ "arch": [
+  {
+   "centre": [
+    -0.86,
+    0.32,
+    1.42
+   ],
+   "side": "left",
+   "blocked": false
+  },
+  {
+   "centre": [
+    -0.86,
+    0.32,
+    -1.42
+   ],
+   "side": "left",
+   "blocked": false
+  },
+  {
+   "centre": [
+    0.86,
+    0.32,
+    1.42
+   ],
+   "side": "right",
+   "blocked": false
+  },
+  {
+   "centre": [
+    0.86,
+    0.32,
+    -1.42
+   ],
+   "side": "right",
+   "blocked": false
+  }
+ ],
+ "ends": {
+  "nose": [
+   "car_lights",
+   "car_trim"
+  ],
+  "tail": [
+   "car_trim"
+  ]
+ },
+ "wing": [],
+ "checks": {
+  "R3_open_edges_zero": true,
+  "R3_no_floating_parts": false,
+  "R4_wheels_4": true,
+  "R4_arch_cut_at_every_wheel": true,
+  "R4_bumper_at_nose": true,
+  "R4_bumper_at_tail": true,
+  "R4_boot_deck_or_deck_seam": false,
+  "R4_wing_above_body": false,
+  "R4_named_parts_ge_6": true
+ },
+ "bbox": {
+  "lo": [
+   -0.995,
+   -0.0206,
+   -2.27
+  ],
+  "hi": [
+   0.995,
+   1.555,
+   2.27
+  ]
+ }
+}

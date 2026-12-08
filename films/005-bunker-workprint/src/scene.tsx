@@ -1,9 +1,3 @@
-// All the geometry, light and colour of the film. Deterministic: no random, no frame-dependent scale, no textures.
-// The bunker is cuboids from src/bunker.ts; the world around it is a scarred plain, a conifer treeline, a low ridge,
-// rubble, a track and sandbags. Colours are kept far apart so ground, sky, concrete, soldier, rifle and flash never
-// merge: the ground is warm ochre, the concrete cool blue-grey, the soldier olive, the rifle near-black, the slot's
-// light the brightest thing outside the flash.
-
 import { staticFile } from "raea";
 import { Model, Refinish, Text3D } from "raea/3d";
 import { Cone, Cuboid, Cylinder, Mesh3d, Sphere } from "raea/mesh";
@@ -85,7 +79,6 @@ export function Bunker() {
   );
 }
 
-// A tiny deterministic hash, the same on every frame: it only lays out ground, trees and rubble once.
 function hash(i: number): number {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
@@ -94,7 +87,6 @@ function hash(i: number): number {
 const SCAR_TONES = ["#6D4B2C", "#835E38", "#5C4128", "#8B6640", "#6A4A2D"];
 
 export function Landscape() {
-  // shallow scars across the plain: plates 1-3 cm proud, each its own tone, so the ground is never one flat field
   const scars = Array.from({ length: 54 }, (_, i) => {
     const col = i % 9;
     const row = Math.floor(i / 9);
@@ -109,7 +101,6 @@ export function Landscape() {
       yaw: (a - 0.5) * 0.5,
     };
   });
-  // tufts of dry grass, small and dense near the wall, thinning out
   const tufts = Array.from({ length: 90 }, (_, i) => {
     const a = hash(i + 211);
     const b = hash(i + 233);
@@ -140,7 +131,6 @@ export function Landscape() {
       yaw: a * Math.PI,
     };
   });
-  // rubble heaped at the bunker's left corner and a sandbag wall to the right of frame
   const rubble = Array.from({ length: 8 }, (_, i) => {
     const a = hash(i + 1);
     const b = hash(i + 21);
@@ -165,7 +155,6 @@ export function Landscape() {
       yaw: (a - 0.5) * 0.34,
     };
   });
-  // conifers: cones of two tones, three rows deep, so the treeline is ragged rather than a row of boxes
   const trees = Array.from({ length: 96 }, (_, i) => {
     const row = i % 3;
     const col = Math.floor(i / 3);
@@ -184,13 +173,11 @@ export function Landscape() {
 
   return (
     <>
-      {/* the plain: four slabs, so the ground stops at the bunker's outer walls and never floors the sunken room */}
       <Solid name="ground-front" center={[0, -0.31, -58]} half={[120, 0.25, 58]} color={C_GROUND} roughness={1} />
       <Solid name="ground-back" center={[0, -0.31, 62]} half={[120, 0.25, 50]} color={C_GROUND} roughness={1} />
       <Solid name="ground-left" center={[-61.5, -0.31, 6]} half={[59.2, 0.25, 6]} color={C_GROUND} roughness={1} />
       <Solid name="ground-right" center={[61.5, -0.31, 6]} half={[59.2, 0.25, 6]} color={C_GROUND} roughness={1} />
 
-      {/* the churned apron along the firing wall, and the track the supply came in on */}
       <Solid name="apron" center={[0.2, -0.052, -1.5]} half={[4.6, 0.008, 1.5]} color="#6A4829" roughness={1} />
       <Solid name="rut-a" center={[1.55, -0.040, -8.0]} half={[0.16, 0.006, 8.0]} color={C_DIRT} roughness={1} />
       <Solid name="rut-b" center={[2.35, -0.040, -8.0]} half={[0.16, 0.006, 8.0]} color={C_DIRT} roughness={1} />
@@ -243,7 +230,6 @@ export function Landscape() {
         />
       ))}
 
-      {/* the ridge behind the treeline: long broken slabs of haze-grey rock */}
       <Solid name="ridge-a" center={[-46, 3.2, 132]} half={[54, 4.4, 18]} color={C_RIDGE} roughness={1} />
       <Solid name="ridge-b" center={[34, 2.2, 126]} half={[56, 3.2, 16]} color="#74838A" roughness={1} />
       <Solid name="ridge-c" center={[108, 4.0, 140]} half={[44, 5.6, 20]} color="#7F8C92" roughness={1} />
@@ -265,7 +251,6 @@ export function Landscape() {
         </Mesh3d>
       ))}
 
-      {/* one haze plane, low and thin, that never crosses the bunker or the soldier */}
       <Mesh3d name="haze" transform={Transform.fromXyz(0, 5.6, 70)}>
         <Cuboid half_size={[90, 2.6, 0.12]} />
         <StandardMaterial
@@ -289,7 +274,6 @@ export function Lighting({ flash, muzzle }: { flash: number; muzzle: Vec3 }) {
         color="#FFF1DE"
         shadow_maps_enabled
       />
-      {/* a cool bounce from the opposite side so the shaded face of the wall still reads */}
       <DirectionalLight
         transform={Transform.fromXyz(11.0, 6.0, -6.0).lookingAt([0, 1.4, 4.0])}
         illuminance={2400}
@@ -297,7 +281,6 @@ export function Lighting({ flash, muzzle }: { flash: number; muzzle: Vec3 }) {
       />
       <Shadows distance={52} firstCascade={18} cascades={2} mapSize={2048} />
 
-      {/* inside: a warm bulb at the firing position, a cooler one deeper in */}
       <PointLight
         transform={Transform.fromXyz(0.62, 2.32, 2.45)}
         color="#FFE0BD"
@@ -310,21 +293,18 @@ export function Lighting({ flash, muzzle }: { flash: number; muzzle: Vec3 }) {
         intensity={130000}
         range={10}
       />
-      {/* daylight through the entrance, and the spill that lifts the interior face */}
       <PointLight
         transform={Transform.fromXyz(3.60, 1.80, 4.45)}
         color="#EDF2F8"
         intensity={150000}
         range={11}
       />
-      {/* the sunlit plain seen through the slit: spill on the embrasure and the soldier's shoulder */}
       <PointLight
         transform={Transform.fromXyz(-0.30, 1.14, 0.66)}
         color="#FFE9C8"
         intensity={26000}
         range={2.2}
       />
-      {/* a neutral kicker behind the soldier, so his silhouette separates from the dark wall */}
       <PointLight
         transform={Transform.fromXyz(0.95, 1.95, 3.30)}
         color="#DCE6F0"
@@ -361,7 +341,6 @@ export function Soldier({ offset }: { offset: Vec3 }) {
   );
 }
 
-/** The rifle is one dark finish from stock to muzzle: no wood, no tan furniture anywhere on it. */
 export function Rifle({ offset }: { offset: Vec3 }) {
   const t = rifleTransform(offset);
   return (
@@ -378,7 +357,6 @@ export function Rifle({ offset }: { offset: Vec3 }) {
   );
 }
 
-/** The flash starts exactly at the barrel tip (muzzlePoint), with the flame cone on the bore's axis. */
 export function MuzzleFlash({ offset, flash }: { offset: Vec3; flash: number }) {
   if (flash <= 0.02) return null;
   const p = muzzlePoint(offset);
@@ -401,7 +379,6 @@ export function MuzzleFlash({ offset, flash }: { offset: Vec3; flash: number }) 
   );
 }
 
-/** A stencilled unit number on the firing wall, cut from the concrete: in-world type, no page overlay. */
 export function Stencil() {
   return (
     <Mesh3d

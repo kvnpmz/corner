@@ -1,5 +1,3 @@
-// Frozen six-shot table and the only authorised clip kit.
-// Coordinates are raea-native 3D metres, Y up. Screen-right for a camera facing +Z is world -X.
 export const W = 720;
 export const H = 1280;
 export const FPS = 30;
@@ -10,28 +8,21 @@ export const HERO_HEIGHT = 1.823;
 export type Vec3 = [number, number, number];
 export type Quat = [number, number, number, number];
 
-/** Exactly four action clips. `idle` below is the rig's required fifth hold. */
 export const ACTION_CLIPS = ["walk", "crouch", "aim", "fire"] as const;
 export type ActionClip = (typeof ACTION_CLIPS)[number];
 export type ClipName = ActionClip | "idle";
 export const REQUIRED_IDLE_CLIP: ClipName = "idle";
 
 export interface ClipPose {
-  /** the glTF clip that drives the skeleton */
   source: "Walk" | "Idle";
-  /** seconds into that source clip */
   time: number;
-  /** vertical squash, never negative: crouch is 0.78, every other clip is 1 */
   squash: number;
-  /** joint rotations, by the rig's own glTF node names */
   nodes: Record<string, Quat>;
-  /** short recoil translation along the facing axis */
   recoil: number;
 }
 
 const IDENTITY: Quat = [0, 0, 0, 1];
 
-/** Euler XYZ in radians to the quaternion order raea's `nodes` prop takes. */
 export function quatEuler(x: number, y: number, z: number): Quat {
   const c1 = Math.cos(x / 2), s1 = Math.sin(x / 2);
   const c2 = Math.cos(y / 2), s2 = Math.sin(y / 2);
@@ -44,7 +35,6 @@ export function quatEuler(x: number, y: number, z: number): Quat {
   ];
 }
 
-/** Both hands come up onto the rifle; authoring only, no new source clip. */
 const AIM_NODES: Record<string, Quat> = {
   LeftArm: quatEuler(-0.12, -1.34, 0.05),
   LeftForeArm: quatEuler(0, -0.24, 0),
@@ -58,7 +48,6 @@ const CROUCH_NODES: Record<string, Quat> = {
   Spine: quatEuler(0.10, 0, 0),
 };
 
-/** The clip kit: four action clips plus the rig's required idle hold. */
 export function clipPose(clip: ClipName, time: number, firePulse = 0): ClipPose {
   switch (clip) {
     case "walk":
@@ -113,7 +102,6 @@ const mix3 = (a: Vec3, b: Vec3, t: number): Vec3 => [
   mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t),
 ];
 
-/** A fire beat: three short flashes inside a shot, zero outside. */
 function fireEnvelope(t: number, start: number, end: number): number {
   if (t < start || t > end) return 0;
   const p = (t - start) / (end - start);
@@ -124,7 +112,6 @@ function fireEnvelope(t: number, start: number, end: number): number {
 
 const RED_POSITION: Vec3 = [0, 0, 16.45];
 
-/** Pure state for any frame 0..899. No clock, no random, no hidden state. */
 export function shotState(frame: number): ShotState {
   const f = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.floor(frame)));
   const shot = Math.min(5, Math.floor(f / SHOT_FRAMES));
@@ -134,7 +121,6 @@ export function shotState(frame: number): ShotState {
   const micro = Math.sin(local * 0.21);
 
   if (shot === 0) {
-    // S1 low wide: blue crouch-walks from the entrance to the first crate.
     const p: Vec3 = [mix(-2.45, -1.15, smooth(t)), 0, mix(1.2, 4.35, smooth(t))];
     return {
       shot, local,
@@ -148,7 +134,6 @@ export function shotState(frame: number): ShotState {
     };
   }
   if (shot === 1) {
-    // S2 over-shoulder: blue raises the rifle on a distant, motionless red shape.
     const p: Vec3 = [-0.88 + 0.035 * breath, 0, 5.85 + 0.05 * t];
     return {
       shot, local,
@@ -162,7 +147,6 @@ export function shotState(frame: number): ShotState {
     };
   }
   if (shot === 2) {
-    // S3 side medium: one rifle shot, flash on the wall, concrete chips.
     const p: Vec3 = [-0.42 + 0.02 * micro, 0, 8.95];
     const flash = fireEnvelope(local, 10, 34);
     return {
@@ -177,7 +161,6 @@ export function shotState(frame: number): ShotState {
     };
   }
   if (shot === 3) {
-    // S4 follow: advance, crouch behind cover, fire again, advance.
     const z = mix(7.4, 14.1, smooth(t));
     const x = -0.35 + 0.42 * Math.sin(t * Math.PI * 3.0);
     const p: Vec3 = [x, 0, z];
@@ -195,7 +178,6 @@ export function shotState(frame: number): ShotState {
     };
   }
   if (shot === 4) {
-    // S5 slow push: red does not move while blue closes the last metres.
     const p: Vec3 = [mix(-0.62, -0.12, smooth(t)), 0, mix(10.9, 14.15, smooth(t))];
     return {
       shot, local,
@@ -208,7 +190,6 @@ export function shotState(frame: number): ShotState {
       flash: 0, spark: 0,
     };
   }
-  // S6 tight insert: the camera pans off the hologram onto the wall panel.
   const pan = smooth((local - 12) / 60);
   const hold = Math.min(t, 0.62);
   const p: Vec3 = [-0.75 + 0.02 * breath, 0, 15.2];
@@ -224,5 +205,4 @@ export function shotState(frame: number): ShotState {
   };
 }
 
-/** Still-frame contract, also used by the numeric checks. */
 export const SPEC_STILL_FRAMES = [15, 165, 315, 465, 615, 885] as const;

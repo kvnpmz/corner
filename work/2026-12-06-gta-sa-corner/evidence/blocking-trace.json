@@ -1,0 +1,14 @@
+{
+ "fails": [],
+ "worst_facing_deg": 0.0,
+ "walk_frames": 55,
+ "block_speed": 1.3640000000000003,
+ "door_open_frames": 77,
+ "walker_local": [
+  -0.7299999999999995,
+  -0.01999999999999602
+ ],
+ "route_m": 2.75,
+ "walk_len": 61,
+ "turning_deg": 0.0
+}

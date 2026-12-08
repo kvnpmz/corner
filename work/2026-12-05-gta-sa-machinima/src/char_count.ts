@@ -1,4 +1,3 @@
-// Char counter: exports the character as one .glb and reports its triangle count per part.
 import { manifold } from "raea/3d";
 import { CHAR_PARTS, triangles } from "./character";
 

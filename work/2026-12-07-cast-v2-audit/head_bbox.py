@@ -19,7 +19,6 @@ import argparse
 import numpy as np
 from PIL import Image
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("frame")
@@ -35,13 +34,11 @@ def main():
     y0, y1 = a.y0, a.y1 or H
     sub = arr[y0:y1, x0:x1]
     lum = 0.299 * sub[..., 0] + 0.587 * sub[..., 1] + 0.114 * sub[..., 2]
-    # vest: the brightest large connected bright region
     bright = lum > 200
     ys, xs = np.nonzero(bright)
     if not len(ys):
         print("no bright region")
         return
-    # take the brightest 3x3-median row run to avoid a specular wire
     from collections import Counter
     rows = Counter(ys.tolist())
     dense = [y for y, c in rows.items() if c >= 8]
@@ -51,13 +48,10 @@ def main():
     vest_top = min(dense)
     vy = [y for y in ys if abs(y - vest_top) < 3]
     vx0, vx1 = xs.min(), xs.max()
-    # head columns: vest columns, narrowed to its middle 60 % (the head is narrower than the
-    # shoulders, so the darkest band above the vest in these columns is the hair)
     cx0 = x0 + int(vx0 + 0.20 * (vx1 - vx0))
     cx1 = x0 + int(vx0 + 0.80 * (vx1 - vx0))
     above = arr[y0:y0 + vest_top, cx0:cx1]
     alum = 0.299 * above[..., 0] + 0.587 * above[..., 1] + 0.114 * above[..., 2]
-    # hair pixels: dark and desaturated, and part of a wide run
     hair = (alum < 95) & (np.abs(above[..., 0] - above[..., 2]) < 45)
     hrows = [y for y in range(hair.shape[0]) if hair[y].sum() >= 10]
     if not hrows:
@@ -72,7 +66,6 @@ def main():
     for mm, what in ((260, "head height"), (35, "nose projection"), (31, "eye width"),
                      (48, "mouth width"), (12, "iris")):
         print("      %-16s %3d mm -> %4.1f px" % (what, mm, mm / 260.0 * head_h))
-
 
 if __name__ == "__main__":
     main()

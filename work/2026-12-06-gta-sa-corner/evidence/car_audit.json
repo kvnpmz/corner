@@ -1,0 +1,193 @@
+{
+ "path": "media/car.glb",
+ "parts": {
+  "car_apillar": {
+   "material": "car_paint",
+   "tris": 24,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.208,
+    "car_tyre_fl"
+   ]
+  },
+  "car_backlight": {
+   "material": "car_glass",
+   "tris": 12,
+   "open_edges": 0,
+   "islands": 1,
+   "nearest": [
+    0.0225,
+    "car_cowl"
+   ]
+  },
+  "car_body": {
+   "material": "car_paint",
+   "tris": 260,
+   "open_edges": 0,
+   "islands": 1,
+   "nearest": [
+    0.0283,
+    "car_taillights"
+   ]
+  },
+  "car_bonnet": {
+   "material": "car_paint",
+   "tris": 12,
+   "open_edges": 0,
+   "islands": 1,
+   "nearest": [
+    0.02,
+    "car_glass_band"
+   ]
+  },
+  "car_bpillar": {
+   "material": "car_paint",
+   "tris": 24,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.0187,
+    "car_glass_band"
+   ]
+  },
+  "car_bumper_nose": {
+   "material": "car_metal",
+   "tris": 36,
+   "open_edges": 0,
+   "islands": 3,
+   "nearest": [
+    0.0523,
+    "car_tyre_fl"
+   ]
+  },
+  "car_cowl": {
+   "material": "car_paint",
+   "tris": 60,
+   "open_edges": 0,
+   "islands": 5,
+   "nearest": [
+    0.015,
+    "car_glass_band"
+   ]
+  },
+  "car_glass_band": {
+   "material": "car_glass",
+   "tris": 24,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.015,
+    "car_cowl"
+   ]
+  },
+  "car_hub_fl": {
+   "material": "car_hubcap",
+   "tris": 112,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.17,
+    "car_bumper_nose"
+   ]
+  },
+  "car_lights": {
+   "material": "car_hubcap",
+   "tris": 24,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.0411,
+    "car_body"
+   ]
+  },
+  "car_taillights": {
+   "material": "car_taillight",
+   "tris": 24,
+   "open_edges": 0,
+   "islands": 2,
+   "nearest": [
+    0.0283,
+    "car_body"
+   ]
+  },
+  "car_tyre_fl": {
+   "material": "car_tyre",
+   "tris": 176,
+   "open_edges": 0,
+   "islands": 4,
+   "nearest": [
+    0.0523,
+    "car_bumper_nose"
+   ]
+  },
+  "car_wing": {
+   "material": "car_paint",
+   "tris": 44,
+   "open_edges": 0,
+   "islands": 1,
+   "nearest": [
+    0.1911,
+    "car_taillights"
+   ]
+  }
+ },
+ "arch": [
+  {
+   "centre": [
+    0.8,
+    0.32,
+    -1.3
+   ],
+   "side": "right",
+   "blocked": false
+  },
+  {
+   "centre": [
+    -0.8,
+    0.32,
+    -1.3
+   ],
+   "side": "left",
+   "blocked": false
+  },
+  {
+   "centre": [
+    0.8,
+    0.32,
+    1.3
+   ],
+   "side": "right",
+   "blocked": false
+  },
+  {
+   "centre": [
+    -0.8,
+    0.32,
+    1.3
+   ],
+   "side": "left",
+   "blocked": false
+  }
+ ],
+ "ends": {
+  "nose": [
+   "car_bumper_nose",
+   "car_cowl"
+  ],
+  "tail": [
+   "car_bumper_nose"
+  ]
+ },
+ "wing": [
+  "car_wing"
+ ],
+ "checks": {
+  "R3_open_edges_zero": true,
+  "R3_no_floating_parts": false,
+  "R4_wheels_4": true,
+  "R4_arch_cut_at_every_wheel": true,
+  "R4_bumper_at_nose": true,
+  "R4_bumper_at_tail": true,
+  "R4_boot_deck_or_deck_seam": false,
+  "R4_wing_above_body": 

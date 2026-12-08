@@ -18,7 +18,6 @@ import argparse
 import numpy as np
 from PIL import Image
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image")
@@ -36,7 +35,6 @@ def main():
     row = im[y]
     bg = np.array([float(v) for v in a.bg.split(",")], np.float32) if a.bg else row[2].copy()
     fg = np.abs(row - bg).max(axis=1) > a.tol
-    # longest run of fg, ignoring runs that start at the frame edge
     best = 0
     x = 0
     W = len(fg)
@@ -52,7 +50,6 @@ def main():
             x += 1
     print("%-8s head %dx%d px  w/h %.3f   shoulder row %d: widest run %d px = %.2f head widths"
           % (a.label, hw, hh, hw / max(1, hh), y, best, best / max(1, hw)))
-
 
 if __name__ == "__main__":
     main()

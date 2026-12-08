@@ -26,30 +26,26 @@ FPS = 30
 FRAMES = 900
 SHOT_DEF = [("arrival", 0, 330, 22.0), ("walk", 330, 330, 30.0), ("departure", 660, 240, 24.0)]
 
-# ---- from kit/street.py (forma coords)
-START = (-7.05, 69.02, 0.16)        # on the corner pavement, in front of the shop door
-CAR_PARK = (-3.30, 72.00)           # car centre, west lane, facing south
+START = (-7.05, 69.02, 0.16)
+CAR_PARK = (-3.30, 72.00)
 CAR_L, CAR_W, CAR_H = 4.54, 1.80, 1.61
 
 PATH = [
     (-7.05, 69.02, 0.16),
     (-6.20, 69.55, 0.16),
     (-5.10, 70.05, 0.16),
-    (-4.92, 70.30, 0.00),           # off the kerb at the car's near side
+    (-4.92, 70.30, 0.00),
     (-4.58, 70.80, 0.00),
-    (-4.52, 71.40, 0.00),           # at the car's pavement-side door
+    (-4.52, 71.40, 0.00),
 ]
-SEAT = (-2.95, 71.80, 0.30)         # in the driver's seat (raea y = 0.30)
-
+SEAT = (-2.95, 71.80, 0.30)
 
 def smooth(t):
     t = max(0.0, min(1.0, t))
     return t * t * (3 - 2 * t)
 
-
 def lerp(a, b, t):
     return a + (b - a) * t
-
 
 def path_point(path, p):
     segs, total = [], 0.0
@@ -64,7 +60,6 @@ def path_point(path, p):
             return (lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k))
         s -= d
     return path[-1]
-
 
 def car_progress(t):
     """shot 1: 56.40 m from the north to the bay; starts at t 2.0 s, stops at 8.0 s."""
@@ -84,7 +79,6 @@ def car_progress(t):
     y = x - acc - cruise
     return d + vmax * y - 0.5 * (vmax / dec) * y * y
 
-
 def depart_state(t):
     """shot 3: straight south from the bay and away down the street.
     Returns (forma y, heading yaw in raea).  south is yaw PI."""
@@ -99,12 +93,9 @@ def depart_state(t):
         d = 0.5 * vmax * a + vmax * (x - a)
     return CAR_PARK[1] - d, math.pi
 
-
 def raea(x, y, zup):
     return (x, zup, -y)
 
-
-# camera keys, raea coords
 SHOT1 = (raea(-10.6, 49.0, 1.80), raea(-1.0, 80.0, 2.30))
 SHOT2_KEYS = [
     (0.0, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
@@ -113,7 +104,6 @@ SHOT2_KEYS = [
 SHOT3_CAM = raea(-11.2, 55.0, 1.72)
 
 CROWD = [
-    # name, glb, forma x, y, z, yaw(rad), clip, walk m over the film
     ("rosa",  "rosa",  -8.90, 57.0, 0.16, 0.0, "Idle", None),
     ("lenny", "lenny", -5.45, 76.0, 0.16, 0.0, "Idle", None),
     ("carl",  "carl",   5.35, 64.0, 0.16, math.pi, "Walk", -7.0),
@@ -121,7 +111,6 @@ CROWD = [
     ("rosa2", "rosa",  -5.40, 92.0, 0.16, 0.0, "Walk", 5.0),
     ("carl2", "carl",   5.30, 122.0, 0.16, math.pi, "Idle", None),
 ]
-
 
 def keyed(keys, t):
     if t <= keys[0][0]:
@@ -132,7 +121,6 @@ def keyed(keys, t):
             return (tuple(lerp(ca[i], cb[i], k) for i in range(3)),
                     tuple(lerp(tb_[i], tb2[i], k) for i in range(3)))
     return keys[-1][1], keys[-1][2]
-
 
 def build():
     shots = [{"name": n, "from": f, "dur": d, "lens": lens} for (n, f, d, lens) in SHOT_DEF]
@@ -219,11 +207,8 @@ def build():
             "cast": {c[0]: {"glb": c[1], "clip": c[6]} for c in CROWD},
             "car_box": {"half_len": CAR_L / 2, "half_w": CAR_W / 2, "height": CAR_H}}
 
-
-# ------------------------------------------------------------------ projection check
 def vfov(lens):
     return 2 * math.atan(12.0 / lens)
-
 
 def project(p, cam, target, lens, w=720.0, h=1280.0):
     fx, fy, fz = target[0] - cam[0], target[1] - cam[1], target[2] - cam[2]
@@ -241,7 +226,6 @@ def project(p, cam, target, lens, w=720.0, h=1280.0):
     x = (d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) / (z * t * (h / w))
     y = -(d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) / (z * t)
     return ((x * 0.5 + 0.5) * w, (y * 0.5 + 0.5) * h, z)
-
 
 def box_on_screen(data, f, centre, half_w, height, half_l=None, yaw=0.0,
                   w=720.0, h=1280.0):
@@ -263,7 +247,6 @@ def box_on_screen(data, f, centre, half_w, height, half_l=None, yaw=0.0,
     return (min(p[0] for p in pts), min(p[1] for p in pts),
             max(p[0] for p in pts), max(p[1] for p in pts))
 
-
 def report(data):
     print("frame shot       subject bbox / height fraction          car bbox / area")
     for f in (0, 60, 120, 180, 240, 300, 329, 340, 420, 500, 560, 659,
@@ -281,7 +264,6 @@ def report(data):
               (bc[0], bc[1], bc[2], bc[3], max(0, bc[2] - bc[0]) * max(0, bc[3] - bc[1])))
         print("%4d %-11s %s  %s" % (f, sh["name"], sm, sc))
 
-
 def main():
     data = build()
     out = os.path.join(ROOT, "blocking.json")
@@ -292,7 +274,6 @@ def main():
     print("blocking.json: %d frames, %.0f KB" % (len(data["cam"]), os.path.getsize(out) / 1024))
     report(data)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

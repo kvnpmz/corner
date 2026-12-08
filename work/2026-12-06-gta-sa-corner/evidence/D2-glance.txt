@@ -1,0 +1,53 @@
+# D2 — glance on the delivered masters (what a reader sees, from the frame)
+
+Pass condition (PLAN-fix-shots D2, §1): *"glance on the f900 still answers 'we see the **back** of
+the car driving away'"* — i.e. the camera trails the car, and the car's nose leads it.
+
+## BEFORE — `scratch/fix/before-f900.png` (a delivered master, 1170 frames)
+
+**Q: Which end of this car is nearest the camera, the front (grille, headlights, windscreen) or the
+rear (boot, rear window, tail lights)?**
+
+> "the end nearest the camera is the **REAR**. […] Rear Window/Boot […] Tail Lights/Seams […] Rear
+> Bumper […] **Absence of Front Features:** There is no visible windscreen (glass), grille, prominent
+> headlights, or side mirrors."
+
+So the camera trails the car and reads its rear — **which is the same thing it reads AFTER**. The
+glance alone therefore does NOT distinguish the defect: a car whose *tail* faces the camera looks
+identical to a car whose tail faces the camera. The defect was never "which end do we see"; it was
+**which end leads**.
+
+**The discriminating measurement is where the NOSE is.** `evidence/D2-car-bbox.txt`,
+`scratch/fix/car_bbox.py` on `media/car.glb`:
+
+```
+car_bumper_nose   centre z +2.165   (local GLB frame; car travels so that +z is its forward once yaw = 0)
+car_grille        centre z +2.183
+car_taillights    centre z -2.250
+car_wing          centre z -2.080
+car_hinge         local x -0.965..-0.895   (door hardware, one side only)
+car_swing         local x -0.920..-0.890
+```
+
+## The before/after that does discriminate: the nose's world position
+
+`blocking.json` `car[].yaw` = `π` before, `0` after, while the car travels **north→south**
+(+z in raea). The nose is at local +z, so:
+
+| | `caryaw` | nose world z at f700 | leading end |
+|---|---|---|---|
+| **before** | π | car_z **−2.165** = **behind** the centreline → the tail leads | **tail-first** |
+| **after** | 0 | car_z **+2.165** = **ahead** of the centreline → the nose leads | **nose-first** |
+
+(The `car[].yaw` in `blocking.json` is now 0.00 on every frame of shots 1–3; the trace prints it.)
+
+## The after-still, read by the same glance
+
+**Q (on `scratch/fix/after-car-away-crop.png`, f700):** which end is nearest?
+
+> "the end nearest the camera is the **end with the BOOT and TAIL LIGHTS** (the rear of the car).
+> […] two thin, horizontal, light-coloured slits … the taillights … a small, vertical red marker
+> light … **You cannot see a front grille or headlights.**"
+
+That is the spec's pass line ("we see the back of the car driving away") met — and it is met together
+with the nose now leading, which the before frame did not do.

@@ -39,14 +39,13 @@ FACADE_L = -7.00
 FACADE_R = 7.00
 Y0, Y1 = -46.0, 186.0
 
-CROSS_Y0, CROSS_Y1 = 54.0, 65.25      # the cross street's carriageway
-NORTH_FACE = 68.0                      # the north blocks' south facade line
-SOUTH_FACE = 55.5                      # the south blocks' north facade line
-CH = 2.0                               # the 45 deg corner cut, each way
+CROSS_Y0, CROSS_Y1 = 54.0, 65.25
+NORTH_FACE = 68.0
+SOUTH_FACE = 55.5
+CH = 2.0
 
-# the hero: door on the west chamfer, car at the west kerb just north of the crossing
 HERO_DOOR = (-7.35, 69.40)
-HERO_PARK = (-3.30, 72.00)             # car centre; front bumper at y 69.93
+HERO_PARK = (-3.30, 72.00)
 CAR_L, CAR_W = 4.54, 1.80
 
 PLACED = []
@@ -56,7 +55,6 @@ CARDS = []
 FOLIAGE = {"palm_frond", "shrub", "grass"}
 
 _JIT = [0]
-
 
 def box(sx, sy, sz, x, y, z, rot=None):
     _JIT[0] += 1
@@ -73,24 +71,19 @@ def box(sx, sy, sz, x, y, z, rot=None):
     e += " | move(%.3f, %.3f, %.3f)" % (x, y, z)
     return e
 
-
 def cyl(r, h, x, y, z, segs=8, axis="z"):
     return "cyl(%.3f, %.3f, segs=%d, z0=0, axis=%s) | move(%.3f, %.3f, %.3f)" % (
         r, h, segs, axis, x, y, z)
 
-
 def cone(r0, r1, h, x, y, z, segs=7):
     return "cone(%.3f, %.3f, %.3f, segs=%d, z0=0) | move(%.3f, %.3f, %.3f)" % (
         r0, r1, h, segs, x, y, z)
-
 
 def place(kind, name, x, y, z, sx, sy, sz, mat, prop=False, **extra):
     d = dict(kind=kind, name=name, x=x, y=y, z=z, sx=sx, sy=sy, sz=sz, mat=mat, prop=prop)
     d.update(extra)
     PLACED.append(d)
 
-
-# (wall, storeys, ground use, awning, balconies)
 STYLES = [
     ("stucco_lit",   5, "shop", True,  True),
     ("stucco_warm",  4, "shop", False, False),
@@ -105,10 +98,8 @@ STYLES = [
 ]
 GROUND_H, STOREY_H = 4.0, 3.2
 
-
 def block_height(storeys):
     return GROUND_H + (storeys - 1) * STOREY_H + 0.45
-
 
 def face(B, ox, oy, ux, uy, nx, ny, length, style, tag, door=False):
     """One facade: a wall, cornice, plinth, window grid, balconies and a ground floor.
@@ -132,7 +123,6 @@ def face(B, ox, oy, ux, uy, nx, ny, length, style, tag, door=False):
         x, y, zz = at(t, off, z)
         CARDS.append((mat, box(sx, sy, sz, x, y, zz, rot=(0, 0, ang))))
 
-    # ---- mass + cornice + parapet + plinth
     b(wall, length, 5.0, H - 0.35, length / 2, -2.5, (H - 0.35) / 2)
     b("pavement", length + 0.18, 5.22, 0.32, length / 2, -2.5, H - 0.16)
     b("pavement", length + 0.28, 5.34, 0.18, length / 2, -2.5, H + 0.02)
@@ -141,7 +131,6 @@ def face(B, ox, oy, ux, uy, nx, ny, length, style, tag, door=False):
           H / 2, 5.0, length, H, wall, storeys=storeys,
           face=[round(ox, 2), round(oy, 2)], angle=round(ang, 2))
 
-    # ---- the upper storeys: a repeated window grid
     bays = max(2, int(round((length - 1.2) / 2.45)))
     bay_w = (length - 1.2) / bays
     for k in range(1, storeys):
@@ -162,7 +151,6 @@ def face(B, ox, oy, ux, uy, nx, ny, length, style, tag, door=False):
                 for q in range(6):
                     b("metal", 0.035, 0.035, 0.98, t - 0.85 + q * 0.34, 0.82, zc - 0.60)
 
-    # ---- the ground floor
     seg = length / max(1, int(round(length / 10.0)))
     for j in range(int(round(length / seg))):
         a = j * seg
@@ -189,11 +177,9 @@ def face(B, ox, oy, ux, uy, nx, ny, length, style, tag, door=False):
             b("pavement", 1.6, 0.42, 0.18, a + 0.95, 0.21, 0.09)
             card("window_shop", max(1.2, seg - 2.6), 0.06, 2.20, a + seg * 0.68, 0.02, 1.45)
             card("signband", seg - 0.4, 0.10, 0.55, a + seg / 2, 0.06, 3.55)
-    # a lamp over the frontage, a drainpipe at each end
     b("metal", 2.2, 0.30, 0.14, length / 2, 0.18, 3.10)
     for t in (0.12, length - 0.12):
         b("metal", 0.115, 0.115, H - 0.7, t, 0.09, 0.16 + (H - 0.7) / 2)
-
 
 def chamfer_face(B, A, Bp, style, tag, nrm):
     """A 45 deg corner face from A to Bp; `nrm` is its outward normal."""
@@ -204,7 +190,6 @@ def chamfer_face(B, A, Bp, style, tag, nrm):
     face(B, A[0], A[1], ux, uy, nrm[0], nrm[1], L, style, tag)
     CHAMFERS.append(dict(name=tag, a=list(A), b=list(Bp), width=round(L, 3),
                          normal=[round(nrm[0], 3), round(nrm[1], 3)], angle_to_street_deg=45.0))
-
 
 def palm(B, x, y, height, lean, seed):
     B["bark"].append(cone(0.16, 0.09, height, x, y, 0.16))
@@ -228,7 +213,6 @@ def palm(B, x, y, height, lean, seed):
     place("palm", "palm%d" % seed, tx, ty, tz / 2, 0.32, 0.32, tz, "bark", prop=True,
           axis=[x, y], crown=tz)
 
-
 def parked_car(B, x, y, tag, face=1):
     s = 1 if face > 0 else -1
 
@@ -245,34 +229,27 @@ def parked_car(B, x, y, tag, face=1):
     place("vehicle", tag, x, y, 0.8, 1.72, 4.30, 1.6, "car_paint", prop=True)
     VEHICLES.append(dict(name=tag, x=x, y=y, sx=1.72, sy=4.30, lane=False, parked=True))
 
-
 def ground(B):
-    # the main street north of the crossing, and the open plaza south of it (top-downview:
-    # the two blocks stand north of the crossing; everything south is carriageway)
     B["asphalt"].append(box(ROAD_HW * 2, Y1 - NORTH_FACE, 0.40, 0,
                             (NORTH_FACE + Y1) / 2, -0.20))
     B["asphalt"].append(box(90.0, NORTH_FACE - 46.0, 0.40, 0,
                             (46.0 + NORTH_FACE) / 2, -0.20))
     B["asphalt"].append(box(ROAD_HW * 2, 46.0 - Y0, 0.40, 0, (Y0 + 46.0) / 2, -0.20))
     B["asphalt"].append(box(90.0, 54.0 - 30.0, 0.40, 0, (30.0 + 54.0) / 2, -0.20))
-    # main-street pavements north of the crossing
     for s in (-1, 1):
         B["pavement"].append(box(WALK_W, Y1 - CROSS_Y1, 0.36,
                                  s * (ROAD_HW + KERB_W + WALK_W / 2),
                                  (CROSS_Y1 + Y1) / 2, -0.02))
         B["kerb"].append(box(KERB_W, Y1 - CROSS_Y1, 0.27,
                              s * (ROAD_HW + KERB_W / 2), (CROSS_Y1 + Y1) / 2, 0.035))
-    # the crossing's north pavements, in front of the blocks either side of the main street
     for s in (-1, 1):
         B["pavement"].append(box(36.0, NORTH_FACE - CROSS_Y1, 0.36,
                                  s * (8.55 + 18.0), (CROSS_Y1 + NORTH_FACE) / 2, -0.02))
         B["kerb"].append(box(36.0, KERB_W, 0.27, s * (8.55 + 18.0),
                              CROSS_Y1 + KERB_W / 2, 0.035))
-    # kerb returns at the two corners, turned to follow the chamfer
     for sx in (-1, 1):
         B["kerb"].append(box(1.55, 0.75, 0.27, sx * 5.95, CROSS_Y1 + 0.55, 0.033,
                              rot=(0, 0, sx * 45)))
-    # markings: centre dashes up the main street, a stop line, a crosswalk south of the crossing
     y = CROSS_Y1 + 3.0
     while y < Y1 - 3.0:
         B["roadline"].append(box(0.15, 2.4, 0.012, 0, y, 0.006))
@@ -280,13 +257,11 @@ def ground(B):
     B["roadline"].append(box(0.34, 4.3, 0.012, 2.4, CROSS_Y1 + 1.3, 0.006))
     for k in range(7):
         B["roadline"].append(box(1.1, 0.42, 0.012, -3.3 + k * 1.1, CROSS_Y1 - 1.8, 0.006))
-    # a few markings in the plaza so the foreground is not a dead field
     for k in range(3):
         B["roadline"].append(box(0.15, 2.4, 0.012, 0, 40.0 + k * 6.6, 0.006))
     for (gx, gy) in ((-5.05, 80.0), (5.05, 86.0), (-5.05, 70.0), (5.05, 120.0)):
         B["metal"].append(box(0.44, 0.62, 0.03, gx, gy, 0.176))
         place("prop", "drain", gx, gy, 0.185, 0.44, 0.62, 0.03, "metal", prop=True)
-
 
 def build():
     B = {k: [] for k in (
@@ -297,10 +272,7 @@ def build():
         "car_paint")}
     ground(B)
 
-    # ---- the four blocks, each face a run of shopfronts.  Only ~70 m of each run is built:
-    # beyond that the street is a haze and the geometry is wasted.
     runs = [
-        # (origin, tangent, outward normal, length, style, tag)
         ((-7.00, -44.0), (0, 1), (1, 0), 74.0, 8, "SW_main"),
         ((-41.0, 30.0), (1, 0), (0, 1), 32.0, 9, "SW_north"),
         ((7.00, -44.0), (0, 1), (-1, 0), 74.0, 1, "SE_main"),
@@ -313,14 +285,11 @@ def build():
     for (o, t, n, ln, si, tag) in runs:
         face(B, o[0], o[1], t[0], t[1], n[0], n[1], ln, STYLES[si], tag)
 
-    # ---- the four chamfers.  Each tangent runs so that the normal points at the crossing.
-    # a terrace across the far end of the main street: the sky is a slot, not a bay
     face(B, -16.0, 172.0, 1, 0, 0, -1, 32.0, STYLES[5], "END_north")
     face(B, -16.0, -44.0, 1, 0, 0, 1, 32.0, STYLES[3], "END_south")
     chamfer_face(B, (-7.00, 70.0), (-9.00, 68.0), STYLES[6], "NW_ch", (0.7071, -0.7071))
     chamfer_face(B, (9.00, 68.0), (7.00, 70.0), STYLES[2], "NE_ch", (-0.7071, -0.7071))
 
-    # the hero's shopfront on the west chamfer: a recessed door, a window, a sign band
     ux, uy = -0.7071, -0.7071
     nx, ny = -uy, ux
     ang = 225.0
@@ -335,10 +304,9 @@ def build():
         e = box(w, 0.08, h, x, y, z, rot=(0, 0, ang))
         if kind == "card":
             CARDS.append((mat, e))
-    x, y = at(2.62, 0.10)                    # a projecting blade sign
+    x, y = at(2.62, 0.10)
     CARDS.append(("signband", box(0.55, 0.08, 0.42, x, y, 2.55, rot=(0, 0, 135))))
 
-    # ---- palms, on the pavements, clear of the hero's bay and the walk
     for (px, py, ph, ln, sd) in (
             (-5.45, 88.0, 6.3, 0.10, 3), (-5.55, 55.0, 5.7, -0.12, 5),
             (5.40, 84.0, 6.6, -0.10, 7), (-5.40, 118.0, 6.8, 0.10, 11),
@@ -350,7 +318,6 @@ def build():
             (5.38, 40.0, 5.9, -0.05, 49)):
         palm(B, px, py, ph, ln, sd)
 
-    # ---- furniture: lamps on the east walk, bins, bollards, a bench, a sign pole
     for py in (76.0, 96.0, 118.0, 142.0, 166.0):
         B["metal"].append(cyl(0.07, 4.62, 5.65, py, 0.11, segs=6))
         B["metal"].append(box(1.10, 0.08, 0.08, 5.09, py, 4.70))
@@ -368,7 +335,6 @@ def build():
     B["pavement"].append(box(0.45, 1.7, 0.10, 5.55, 108.0, 0.60))
     B["metal"].append(box(0.08, 1.5, 0.36, 5.55, 108.0, 0.42))
     place("prop", "bench", 5.55, 108.0, 0.41, 0.5, 1.7, 0.5, "pavement", prop=True)
-    # crates outside the hero shop
     for (cx, cy, cz) in ((-6.60, 71.0, 0.37), (-6.60, 71.6, 0.37), (-6.60, 71.3, 0.80)):
         B["pavement"].append(box(0.55, 0.50, 0.42, cx, cy, cz))
         place("prop", "crate", cx, cy, cz, 0.55, 0.50, 0.42, "pavement", prop=True)
@@ -379,14 +345,12 @@ def build():
                       % (s, s, (k * 37) % 180, 6.55 + 0.10 * ((k * 7) % 3), yy, s * 0.44)))
     return B
 
-
 def add_vehicles(B):
     parked_car(B, 3.34, 58.0, "set_car_east", +1)
     parked_car(B, 3.34, 128.0, "set_car_east2", +1)
     VEHICLES.append(dict(name="hero_parked", x=HERO_PARK[0], y=HERO_PARK[1],
                          sx=1.72, sy=CAR_L, lane=False, parked=True,
                          door=[HERO_DOOR[0], HERO_DOOR[1]]))
-
 
 HEADER = """# set.forma - GENERATED by kit/street.py.  Do not hand-edit: change the component library
 # and re-run, so the street stays consistent with scene/scene.json and its lint.
@@ -395,7 +359,6 @@ HEADER = """# set.forma - GENERATED by kit/street.py.  Do not hand-edit: change 
 # kit/uvbake.py gives every triangle world-scale UVs; src/textures.tsx binds the image and
 # scales it by the metres in tex/manifest.json.
 """
-
 
 def balanced(exprs):
     level = list(exprs)
@@ -407,7 +370,6 @@ def balanced(exprs):
             nxt.append(level[-1])
         level = nxt
     return level[0]
-
 
 def to_forma(B, with_cards=True):
     s = HEADER
@@ -425,7 +387,6 @@ def to_forma(B, with_cards=True):
             s += '\n%s__%03d = %s\n  | mat("%s", color=(1, 1, 1), roughness=1)\n' % (mat, i, expr, mat)
     return s
 
-
 def cards_forma(foliage_only=True):
     s = HEADER.replace("set.forma", "cards.forma")
     for i, (mat, expr) in enumerate(CARDS):
@@ -433,7 +394,6 @@ def cards_forma(foliage_only=True):
             continue
         s += '\n%s__%03d = %s\n  | mat("%s", color=(1, 1, 1), roughness=1)\n' % (mat, i, expr, mat)
     return s
-
 
 def ground_top(x, y):
     ax = abs(x)
@@ -444,7 +404,6 @@ def ground_top(x, y):
     if ax <= ROAD_HW + KERB_W:
         return 0.17
     return 0.16
-
 
 def lint(B):
     lines = []
@@ -495,7 +454,6 @@ def lint(B):
     lines.append("triangles (boxes only, before cards): %d" % (12 * sum(len(v) for v in B.values())))
     return "\n".join(lines), len(floating), len(zf) + len(in_lane)
 
-
 def main():
     B = build()
     add_vehicles(B)
@@ -519,7 +477,6 @@ def main():
         f.write(txt + "\n")
     print(txt)
     return 0 if nbad == 0 and nzf == 0 else 1
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

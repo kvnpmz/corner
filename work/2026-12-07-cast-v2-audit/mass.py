@@ -33,7 +33,6 @@ NAMES = ("head", "ear.L", "ear.R", "torso", "hips", "arm.L", "palm.L", "fingers.
          "arm.R", "palm.R", "fingers.R", "thumb.R", "leg.L", "foot.L", "leg.R", "foot.R", "hair")
 P = {nm: fig.parts[i][0] for i, nm in enumerate(NAMES)}
 
-
 def girth(V, y, band=0.030):
     """Perimeter, in metres, of the cross-section at height y.
 
@@ -46,7 +45,6 @@ def girth(V, y, band=0.030):
     if len(s) < 6:
         return None
     pts = s[:, [0, 2]]
-    # monotone-chain convex hull
     pts = pts[np.lexsort((pts[:, 1], pts[:, 0]))]
     def half(ps):
         out = []
@@ -62,13 +60,10 @@ def girth(V, y, band=0.030):
     hull = half(pts)[:-1] + half(pts[::-1])[:-1]
     hull = np.array(hull)
     per = float(np.sum(np.linalg.norm(np.diff(np.vstack([hull, hull[:1]]), axis=0), axis=1)))
-    # polygon -> circle correction: for an n-gon of the same radius,
-    # circle/polygon = (2*pi*r) / (2*n*r*sin(pi/n)) = pi / (n*sin(pi/n))
     n = len(hull)
     if n < 3:
         return per
     return per * math.pi / (n * math.sin(math.pi / n))
-
 
 def show(part, yf, label, ref, notes=""):
     g = girth(P[part], yf * H)
@@ -78,7 +73,6 @@ def show(part, yf, label, ref, notes=""):
     cm = g * 100.0
     print("  %-28s %5.1f cm   ref %5.1f   %+5.1f cm  %+4.0f %%   %s"
           % (label, cm, ref, cm - ref, 100.0 * (cm / ref - 1.0), notes))
-
 
 print("carl: 1.82 m, average build. girth vs the mean adult male (convex-hull perimeter,")
 print("circle-corrected).")

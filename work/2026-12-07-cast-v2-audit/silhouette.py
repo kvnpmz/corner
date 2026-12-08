@@ -13,15 +13,12 @@ import argparse
 import numpy as np
 from PIL import Image
 
-
 def load(p, box):
     return np.asarray(Image.open(p).convert("RGB").crop(box)).astype(np.float32)
-
 
 def bg_mask(a, bg, tol):
     d = np.abs(a - np.array(bg, np.float32)).max(axis=2)
     return d > tol
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -36,11 +33,9 @@ def main():
     a = ap.parse_args()
     img = load(a.image, tuple(int(v) for v in a.box.split(",")))
     fg = bg_mask(img, tuple(float(v) for v in a.bg.split(",")), a.tol)
-    # largest component that starts near the top
     ys = np.nonzero(fg.any(axis=1))[0]
     top = ys.min() if a.top is None else a.top
     bot = ys.max()
-    # the head's vertical axis: the fg centroid x over the top 30 % of the run
     band = fg[top:top + max(4, int(0.30 * (bot - top)))]
     xs = np.nonzero(band.any(axis=0))[0]
     axis = int(0.5 * (xs.min() + xs.max()))
@@ -60,8 +55,6 @@ def main():
     if a.chin is not None:
         H = a.chin - top + 1
     else:
-        # chin: the first row below 45 % of the head run where the profile drops below 0.30 of
-        # its max and stays there for 3 rows (the jaw stops, the neck begins)
         m = prof.max()
         H = len(prof)
         for i in range(int(0.55 * len(prof)), len(prof) - 4):
@@ -76,11 +69,9 @@ def main():
           % (a.label, len(p), p.max() * prof.max(), 2 * prof.max() / max(1, len(p)), a.side))
     print("         y%%/H: " + " ".join("%5.0f" % (f * 100) for f in fr))
     print("         half: " + " ".join("%5.2f" % v for v in vals))
-    # the slope of the jaw: half width at 80 % / at 64 %
     jaw = vals[9] / max(1e-6, vals[7])
     print("         temple@20 %.2f  cheek@46 %.2f  jaw@80 %.2f  chin@95 %.2f  jaw-slope %.2f"
           % (vals[2], vals[5], vals[9], vals[11], jaw))
-
 
 if __name__ == "__main__":
     main()

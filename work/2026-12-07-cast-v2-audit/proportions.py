@@ -42,7 +42,6 @@ hip = P["hips"][0][:, 0].max() - P["hips"][0][:, 0].min()
 print("shoulder width %.3f m = %.2f head widths   hip width %.3f m = %.2f head widths"
       % (2 * sh, 2 * sh / hw, hip, hip / hw))
 
-
 def min_gap(A, B):
     """Smallest horizontal distance between two point sets in the x-y plane, at comparable
     heights (an arm beside a torso, not a hand below it)."""
@@ -53,12 +52,10 @@ def min_gap(A, B):
         b = B[np.abs(B[:, 1] - y) < 0.012]
         if not len(a) or not len(b):
             continue
-        # inner edge of the arm (smallest |x|) vs outer edge of the torso (largest |x|)
         ai = np.abs(a[:, 0]).min()
         bo = np.abs(b[:, 0]).max()
         best = min(best, ai - bo)
     return best
-
 
 gap_r = min_gap(P["arm.R"][0], P["torso"][0])
 gap_l = min_gap(P["arm.L"][0], P["torso"][0])
@@ -82,12 +79,10 @@ print("hand+fingers block: %.0f mm tall, %.0f mm wide"
       % ((P["palm.R"][0][:, 1].max() - hand[:, 1].min()) * 1000,
          (P["palm.R"][0][:, 0].max() - P["palm.R"][0][:, 0].min()) * 1000))
 
-# torso depth against width: a PS2 actor is slab-sided, a modern one is barrel-chested
 tor = P["torso"][0]
 tw = tor[:, 0].max() - tor[:, 0].min()
 td = tor[:, 2].max() - tor[:, 2].min()
 print("torso  w %.3f  d %.3f   depth/width %.2f" % (tw, td, td / tw))
 
-# the shirt hem: where the vest stops, as a fraction of height
 print("shirt hem y %.3f m = %.3f of height; trouser top %.3f"
       % (tor[:, 1].min(), tor[:, 1].min() / H, P["hips"][0][:, 1].max() / H))

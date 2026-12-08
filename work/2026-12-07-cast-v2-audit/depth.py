@@ -47,6 +47,4 @@ print()
 print("whole figure: max width %.1f cm, max depth %.1f cm -> side/front aspect %.2f"
       % ((V[:, 0].max() - V[:, 0].min()) * 100, (V[:, 2].max() - V[:, 2].min()) * 100,
          (V[:, 2].max() - V[:, 2].min()) / (V[:, 0].max() - V[:, 0].min())))
-# reference target for comparison: the mean adult male's chest is 100 cm round and 22 cm deep,
-# width 32 cm -> d/w 0.69. Waist 86 round, 20 deep, 29 wide -> 0.69.
 print("reference adult male: chest d/w ~0.69, waist d/w ~0.69")

@@ -1,0 +1,4 @@
+# probe: bumper at the NOSE only (forma -y = front). Names match what car_audit expects.
+car_body = box(1.70, 4.50, 0.60) | move(0, 0, 0.43) | mat("m_body", color=(0.2,0.2,0.2), roughness=1)
+car_bumper_nose = box(1.60, 0.16, 0.20) | move(0, -2.20, 0.32) | mat("m_bump", color=(0.5,0.5,0.5), roughness=1)
+car_deck_seam = box(1.60, 0.16, 0.05) | move(0, 2.20, 0.70) | mat("m_seam", color=(0.5,0.5,0.5), roughness=1)

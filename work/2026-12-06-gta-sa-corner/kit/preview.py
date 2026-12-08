@@ -25,7 +25,6 @@ import glb
 AMB = 0.86
 LIGHTS = [(np.array([-0.45, 0.55, 0.70]), 0.30), (np.array([0.55, -0.35, 0.30]), 0.06)]
 
-
 def load_glb(path):
     js, b = glb.read(path)
     prims = []
@@ -46,16 +45,12 @@ def load_glb(path):
         tex = np.asarray(Image.open(__import__("io").BytesIO(data)).convert("RGBA")) / 255.0
     return prims, tex
 
-
 def render(prims, tex, W, H, yaw, pitch, f, cx, cy, target=(0, 1.5, 0), dist=2.0,
            bg=(0.16, 0.17, 0.18), amb=AMB, lights=LIGHTS, ymin=-9, ymax=9, shade=True):
     """Perspective camera: the figure is turned by `yaw`, the camera sits `dist` metres in
     front of `target` and looks along +z, `f` is the focal length in pixels."""
     img = np.full((H, W, 3), np.array(bg, np.float32), np.float32)
     z = np.full((H, W), 1e9, np.float32)
-    # the camera sits at -z and the cast is built facing +z, so yaw=0 would be a view of the
-    # BACK.  Turn the model to the lens first: yaw=0 is the face, yaw=18 the three-quarter
-    # close-up, yaw=180 the back of the head.
     cy_, sy_ = math.cos(math.radians(180.0 + yaw)), math.sin(math.radians(180.0 + yaw))
     cp, sp = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
     R = np.array([[cy_, 0, sy_], [0, 1, 0], [-sy_, 0, cy_]]) @ np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]])
@@ -120,7 +115,6 @@ def render(prims, tex, W, H, yaw, pitch, f, cx, cy, target=(0, 1.5, 0), dist=2.0
             z[miny:maxy + 1, minx:maxx + 1][mm] = depth[mm]
     return np.clip(img, 0, 1)
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--glb", required=True)
@@ -132,7 +126,6 @@ def main():
     a = ap.parse_args()
     prims, tex = load_glb(a.glb)
     W = H = a.size
-    # 50 mm on a 36 mm frame over 512 px = 512 * 50/36; a bust is that lens 0.9 m away
     f50 = W * 50.0 / 36.0
     shots = {
         "bust": dict(f=f50, dist=1.55, target=(0, 1.45, 0)),
@@ -147,7 +140,6 @@ def main():
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     Image.fromarray((img * 255).astype(np.uint8)).save(a.out)
     print(a.out)
-
 
 if __name__ == "__main__":
     main()

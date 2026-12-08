@@ -1,0 +1,15 @@
+pose glb: sole z range (local) - the toe is the -z end, so FORWARD is -z
+  carl_Stand0  sole z mean -0.055  range -0.238..+0.132
+  carl_Walk0   sole z mean -0.118  range -0.429..+0.250
+  carl_Walk14  sole z mean -0.105  range -0.307..+0.159
+  carl_Reach0  sole z mean -0.055  range -0.238..+0.132
+
+wakin frames 359..411 (53)
+frame  yaw(deg)  travel bearing  DRAWN facing  error
+  359     -90.0           90.0          90.0    0.0
+  372     -90.0           90.0          90.0    0.0
+  385     -90.0           90.0          90.0    0.0
+  398     -90.0           90.0          90.0    0.0
+  411     -90.0           90.0          90.0    0.0
+
+worst drawn-facing error over the whole walk: 0.0 deg (48 frames)

@@ -1,0 +1,14 @@
+/tmp/masterB.mp4: 800 frames
+frame    0  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame    1  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame   89  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame  178  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame  267  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame  356  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame  445  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame  534  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame  623  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame  712  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+frame  799  mean|d|  0.000  pixels > 8/255: 0.0000 %  identical
+
+worst: 0.0000 % of pixels over 8/255 (plan R7 target: <= 0.1 %)

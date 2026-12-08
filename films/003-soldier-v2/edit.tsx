@@ -1,4 +1,3 @@
-// Soldier v2 — raea 0.1.14 native 3D. One continuous camera, no three.js, no Cycles.
 import {
   AbsoluteFill,
   Composition,
@@ -12,7 +11,6 @@ import { Transform } from "raea/transform";
 import { BunkerKit, MuzzleFlash, Soldiers } from "./src/scene.tsx";
 import { shotState } from "./src/shots.ts";
 
-// 42 degrees vertical keeps the 0.46 m miniature at 10–16% while camera-to-hero >=3 m.
 const VFOV = (42 * Math.PI) / 180;
 
 function SoldierFilm() {
