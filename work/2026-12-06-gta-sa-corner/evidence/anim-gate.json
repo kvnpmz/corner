@@ -33,13 +33,13 @@
   {
    "check": "B3",
    "ok": true,
-   "step": 0.2302,
-   "clip_speed": 0.3837,
-   "walker_travel": 0.3841,
-   "ratio": 1.001,
+   "step": 0.4605,
+   "clip_speed": 0.7675,
+   "walker_travel": 0.7672,
+   "ratio": 1.0,
    "crowd_travel": [
-    0.3842,
-    0.3842
+    0.7675,
+    0.7675
    ],
    "cadence_ok": true
   },
@@ -67,44 +67,26 @@
   },
   {
    "check": "C1",
-   "ok": false,
+   "ok": true,
    "carl": {
-    "hip": 0.92,
-    "soles": 0.0,
-    "hip_over_soles": 0.92,
-    "crown": 1.8093773299505516,
-    "crown_above_hip": 0.8893773299505515
+    "hip": 0.455,
+    "soles": -0.05842143835937726,
+    "hip_over_soles": 0.5134214383593773,
+    "crown": 1.3312460752786743,
+    "crown_above_hip": 0.8762460752786743
    },
    "driver": {
-    "hip": 0.92,
-    "soles": 0.0,
-    "hip_over_soles": 0.92,
-    "crown": 1.7498267273639931,
-    "crown_above_hip": 0.8298267273639931
+    "hip": 0.44,
+    "soles": -0.0564954568750022,
+    "hip_over_soles": 0.4964954568750022,
+    "crown": 1.2874905356885906,
+    "crown_above_hip": 0.8474905356885907
    }
   },
   {
    "check": "C2",
-   "ok": true,
-   "crown": 1.8093773299505516,
-   "roof_under_now": 1.02,
-   "roof_src": "car_roof part underside",
-   "roof_respecified": 1.35,
-   "level1_world_pass": false,
-   "blocked_on_car": true,
-   "in_shot": {
-    "driver": {
-     "verdict": "pass",
-     "min_gap_px": 2.9,
-     "frames": 75
-    },
-    "carl": {
-     "verdict": "pass",
-     "min_gap_px": 28.8,
-     "frames": 16
-    }
-   },
-   "note": "verdict = IN SHOT (crown pixel vs the projected car_roof, blocking.json's own camera): kit/_coupe.py cabin_check, on the pose glbs in media/cast.  The car session re-exported the 1.40 roof (media/car.glb roof underside now 1.020 m, crown +1.809), and through the shot-2/3 cameras the seated crowns now project 2.9 px (driver) and 28.8 px (walker) ABOVE that roofline - a head-in-the-roof defect in the car's cabin shape, not a pose: the pose is unchanged and level 1 (world) passes.  Red until the car session re-shapes the cabin or the seats drop.  Reported, not tuned here."
+   "ok": false,
+   "why": "no car_roof part in media/car.glb: C2/R6 have no roofline to measure heads against, so this gate cannot return a number.  Node names found (10): Mesh_1, Mesh_2, Mesh_3, Mesh_4, car_body, car_frame, car_hinge, car_hinge_w0, car_hinge_w1, car_swing.  Pass allow_fallback=True only to measure against a knowingly different surface (glass band top, else whole-car bbox)."
   },
   {
    "check": "C3",

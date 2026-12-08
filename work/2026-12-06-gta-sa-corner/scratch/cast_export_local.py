@@ -418,10 +418,46 @@ def pose_bone_matrices(clip, t):
     return worlds
 
 
+def seated_matrices(fig):
+    """the SEATED pose: kit/animate.py's sit rig (hips on a 0.45 m seat for a 1.80 m figure),
+    scaled to this figure, and MIRRORED front-to-back: that rig's knees go to -z, but the exported
+    figure faces +z (render-verified, scratch/swap/yawf_sheet.png).  S M S with S = diag(1,1,-1)
+    is still a proper rotation.  The driver's hands are on the wheel; the passenger's in his lap."""
+    import animate as A
+    k = fig.h / 1.80
+    hands = 1.0 if fig.name == "driver" else 0.0
+    S = np.diag([1.0, 1.0, -1.0, 1.0])
+    out = []
+    for M in A.seated_world(A.sit_key(0.0, 0.0, hands)):
+        M2 = S @ np.asarray(M, float) @ S
+        M2[:3, 3] *= k
+        out.append(M2)
+    return out
+
+
+def skin_blend(fig, worlds):
+    """linear blend skinning on the figure's own two-bone weights (fig.W): the rigid nearest-bone
+    rule below sheared the folded shin and shoe into one slab (scratch/swap/sit)."""
+    V = fig.V
+    out = np.zeros_like(V)
+    for b in range(len(BONES)):
+        w = fig.W[:, b]
+        if not w.any():
+            continue
+        rest = np.eye(4)
+        rest[:3, 3] = fig.bone_pos[b]
+        Sk = worlds[b] @ np.linalg.inv(rest)
+        out += w[:, None] * (V @ Sk[:3, :3].T + Sk[:3, 3])
+    return out
+
+
 def skin(fig, clip, t):
     """Rigid skinning: every vertex follows its single nearest bone.  A linear blend across a
     low-poly limb whose rings are only 10 verts wide pulls the shoe into long spikes, and the
-    era's characters were rigid-segmented anyway.  The head stays pinned as it is in weights()."""
+    era's characters were rigid-segmented anyway.  The head stays pinned as it is in weights().
+    Drive (seated) is the exception: it is skinned by skin_blend on seated_matrices."""
+    if clip == "Drive":
+        return skin_blend(fig, seated_matrices(fig))
     worlds = pose_bone_matrices(clip, t)
     V = fig.V.copy()
     out = np.zeros_like(V)

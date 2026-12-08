@@ -828,6 +828,33 @@ class Figure:
         self.FM = np.concatenate(MAT)
         self.N = face_normals(self.V, self.F)
         self.W, self.J = self.weights(self.V)
+        # the shoes ride their own foot bone, rigidly.  weights()'s docstring always said so, but
+        # by distance half of each shoe went to `root` (measured: 8 of 16 verts) - harmless while
+        # root never moved, and it sank the shoes 0.475 m through the floor once the seated rig
+        # lowered root to put the hips on the seat.
+        names = [bb[0] for bb in BONES]
+        # `root` carries no geometry: its segment runs the centreline floor->hips and caught 79
+        # crotch/hem verts, which the seated rig (root lowered 0.475 m) dragged below the seat.
+        # Below the knee that weight belongs to the shin on its side (6 hem verts went to hips
+        # first and swung 0.26 m below the floor when seated); above the knee, to the hips.
+        ri, hi = names.index("root"), names.index("hips")
+        knee_y = self.bone_pos[names.index("shin.L")][1]
+        for vi in np.where(self.W[:, ri] > 0)[0]:
+            if self.V[vi, 1] < knee_y:
+                tgt = names.index("shin.L" if self.V[vi, 0] >= 0 else "shin.R")
+            else:
+                tgt = hi
+            self.W[vi, tgt] += self.W[vi, ri]
+            self.W[vi, ri] = 0.0
+            self.J[vi][self.J[vi] == ri] = tgt
+        shoe = np.zeros(len(self.V), bool)
+        shoe[np.unique(self.F[self.FM == MATIDX["shoe"]])] = True
+        for side, sg in (("L", 1.0), ("R", -1.0)):
+            m = shoe & (np.sign(self.V[:, 0]) == sg)
+            self.W[m] = 0.0
+            self.W[m, names.index("foot." + side)] = 1.0
+            self.J[m] = 0
+            self.J[m, 0] = names.index("foot." + side)
         self.flipped = FLIP
         return self
 

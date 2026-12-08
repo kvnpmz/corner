@@ -220,7 +220,7 @@ def c1_seat():
         own = np.argmax(fig.W, axis=1)
         t_drive = CE.POSE_SPECS["Drive"][0]            # the seated pose the film draws
         V = np.asarray(CE.skin(fig, "Drive", t_drive), np.float64)
-        Wm = CE.pose_bone_matrices("Drive", t_drive)
+        Wm = CE.seated_matrices(fig)                   # the matrices the exporter skins with
         names = [b[0] for b in BONES]
         hip = float(Wm[names.index("hips")][1, 3])
         # the film rig skins the shoes to the shins, so the soles are found by MATERIAL

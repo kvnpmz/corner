@@ -29,11 +29,24 @@ FRAMES = SH3 + 240                 # shot 4 (600 frames) is appended in step 7
 SHOT_DEF = [("arrival", 0, SH2, 22.0), ("walk", SH2, SH2_DUR, 30.0), ("departure", SH3, 240, 24.0)]
 
 # the DRAWN walk: scratch/cast_export_local.py's Walk clip, 1.2 s, four keys 0.3 s apart.  Its
-# step (feet apart at the double-support keys Walk0/Walk2) MEASURED 0.225 / 0.236 m, two steps
-# per cycle -> 0.383 m/s.  The walker and the crowd walkers travel at exactly that, so a planted
+# step (feet apart at the double-support keys Walk0/Walk2) is MEASURED below, two steps per
+# cycle.  The walker and the crowd walkers travel at exactly that, so a planted
 # foot does not slide (kit/anim_gate.py B3 measures it on the drawn poses).
 WALK_CYCLE = 1.2
-WALK_STEP = 0.2305
+def _walk_step():
+    """feet apart along z at the double-support keys Walk0/Walk2 of the DRAWN walker glbs - the
+    same measure kit/anim_gate.py B3 makes.  Read, never typed: pinning the shoes to the foot
+    bones (kit/cast.py) moved it from 0.230 to 0.46 m, and a typed 0.2305 would have slid."""
+    import numpy as np
+    import glbmesh
+    st = []
+    for k in (0, 2):
+        P = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", "carl_Walk%d.glb" % k))
+        P = P.reshape(-1, 3)
+        z = [float(P[(np.sign(P[:, 0]) == sg) & (P[:, 1] < 0.10), 2].mean()) for sg in (1, -1)]
+        st.append(abs(z[0] - z[1]))
+    return sum(st) / len(st)
+WALK_STEP = _walk_step()
 WALK_SPEED = 2 * WALK_STEP / WALK_CYCLE
 
 START = (-7.05, 69.02, 0.16)
@@ -94,7 +107,7 @@ def yaw_toward(dx, dz):
 def path_len(path):
     return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path, path[1:]))
 
-WALK_T = path_len(PATH) / WALK_SPEED          # 3.695 m -> 9.65 s
+WALK_T = path_len(PATH) / WALK_SPEED
 REACH_T, SIT_T, HOLD_T = 4.5, 1.2, 0.6         # hand to door + open, the sit, the settle
 WAIT_T = SH2_DUR / FPS - WALK_T - REACH_T - SIT_T - HOLD_T
 W1 = WAIT_T + WALK_T                           # walk ends
