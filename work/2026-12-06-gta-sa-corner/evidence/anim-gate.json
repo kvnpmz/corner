@@ -33,14 +33,15 @@
   {
    "check": "B3",
    "ok": true,
-   "speed": 1.361312637674614,
-   "speed_clip": 1.3636363636363638,
-   "speed_feet": 1.3589889117128644,
-   "clip_travel": 1.353,
-   "timed_to": "treadmill 1.361 m/s (kit/blocking.py WALK_SPEED); the baked clip travels 1.353 m/s, so the film needs a render-time transport of 1.01 x the clip phase to walk at the treadmill speed",
-   "planted_s": 0.36666666666666664,
-   "step": 0.5,
-   "stance": 0.5
+   "step": 0.2302,
+   "clip_speed": 0.3837,
+   "walker_travel": 0.3841,
+   "ratio": 1.001,
+   "crowd_travel": [
+    0.3842,
+    0.3842
+   ],
+   "cadence_ok": true
   },
   {
    "check": "B4",
@@ -66,44 +67,44 @@
   },
   {
    "check": "C1",
-   "ok": true,
+   "ok": false,
    "carl": {
-    "hip": 0.45,
-    "soles": -0.0573257510741197,
-    "hip_over_soles": 0.5073257510741197,
-    "crown": 1.3421017955441334,
-    "crown_above_hip": 0.8921017955441335
+    "hip": 0.92,
+    "soles": 0.0,
+    "hip_over_soles": 0.92,
+    "crown": 1.8093773299505516,
+    "crown_above_hip": 0.8893773299505515
    },
    "driver": {
-    "hip": 0.45,
-    "soles": -0.0573257510741197,
-    "hip_over_soles": 0.5073257510741197,
-    "crown": 1.28263506918337,
-    "crown_above_hip": 0.8326350691833699
+    "hip": 0.92,
+    "soles": 0.0,
+    "hip_over_soles": 0.92,
+    "crown": 1.7498267273639931,
+    "crown_above_hip": 0.8298267273639931
    }
   },
   {
    "check": "C2",
-   "ok": false,
-   "crown": 1.3421017955441334,
-   "roof_under_now": 1.434,
+   "ok": true,
+   "crown": 1.8093773299505516,
+   "roof_under_now": 1.02,
    "roof_src": "car_roof part underside",
    "roof_respecified": 1.35,
-   "level1_world_pass": true,
-   "blocked_on_car": false,
+   "level1_world_pass": false,
+   "blocked_on_car": true,
    "in_shot": {
     "driver": {
-     "verdict": "fail",
-     "min_gap_px": -36.9,
-     "frames": 49
+     "verdict": "pass",
+     "min_gap_px": 2.9,
+     "frames": 75
     },
     "carl": {
-     "verdict": "fail",
-     "min_gap_px": -22.2,
-     "frames": 49
+     "verdict": "pass",
+     "min_gap_px": 28.8,
+     "frames": 16
     }
    },
-   "note": "verdict = IN SHOT (crown pixel vs the projected car_roof, blocking.json's own camera): kit/_coupe.py cabin_check, on the pose glbs in media/cast.  The car session re-exported the 1.40 roof (media/car.glb roof underside now 1.434 m, crown +1.342), and through the shot-2/3 cameras the seated crowns now project -36.9 px (driver) and -22.2 px (walker) ABOVE that roofline - a head-in-the-roof defect in the car's cabin shape, not a pose: the pose is unchanged and level 1 (world) passes.  Red until the car session re-shapes the cabin or the seats drop.  Reported, not tuned here."
+   "note": "verdict = IN SHOT (crown pixel vs the projected car_roof, blocking.json's own camera): kit/_coupe.py cabin_check, on the pose glbs in media/cast.  The car session re-exported the 1.40 roof (media/car.glb roof underside now 1.020 m, crown +1.809), and through the shot-2/3 cameras the seated crowns now project 2.9 px (driver) and 28.8 px (walker) ABOVE that roofline - a head-in-the-roof defect in the car's cabin shape, not a pose: the pose is unchanged and level 1 (world) passes.  Red until the car session re-shapes the cabin or the seats drop.  Reported, not tuned here."
   },
   {
    "check": "C3",

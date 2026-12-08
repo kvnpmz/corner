@@ -7,4 +7,4 @@ carl2   max sunk +0.0000 m  (min +0.0000)  PASS
 walker  max sunk +0.0000 m  (min +0.0000)  PASS
 crowd carl   facing error 0.0 deg  PASS
 crowd rosa2  facing error 0.0 deg  PASS
-walk frames 351..479  max |drawn facing - travel| 0.00 deg  PASS
+walk frames 481..770  max |drawn facing - travel| 0.00 deg  PASS

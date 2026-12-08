@@ -103,64 +103,48 @@ def v2_ground():
     lo = float(min(lows))
     return dict(ok=lo >= T["ground_min"], lowest=lo)
 
-def clip_travel(n):
-    """the clip's stance RATE on the BAKED glb: the foot's lowest points move back ~0.046 m per
-    frame for ~7 frames of the 22 while it is down, and retract forward through the swing.  Rate =
-    mean of the backward sub-steps x FPS.  This is the same kind of number as B1's treadmill rate
-    (1.372 m/s), so the two can be compared directly.  NOT comparable to the treadmill: the step
-    sums (0.426 / 0.198 / 0.338 m/s) disagree on the same data, so this row reports the rate and
-    the ratio, and stays RED until the clip is re-made or the transport is real."""
-    import glbmesh
-    per = []
-    for side, sgn in (("L", 1), ("R", -1)):
-        z = []
-        for k in range(n):
-            P = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", "carl_Walk%d.glb" % k))
-            P = P.reshape(-1, 3)
-            low = P[P[:, 1] < 0.06]
-            low = low[np.sign(low[:, 0]) == sgn]
-            z.append(float(low[:, 2].mean()) if len(low) else float("nan"))
-        dz = np.diff(np.array(z + z[:1]))
-        st = dz[dz > 0.0]
-        per.append(float(st.mean()) * FPS if len(st) else float("nan"))
-    return float(np.nanmean(per))
-
 def v3_speed():
-    """B3: two numbers, and the film is timed to the TREADMILL.
+    """B3: the film's walker travels at the speed his DRAWN feet step, so a planted foot does
+    not slide.  Measured on what the film draws: media/cast/carl_Walk0..3 (the exporter's Walk
+    clip, four keys at a quarter-cycle each).  Step = feet apart along z at the double-support
+    keys (Walk0, Walk2); clip speed = 2 steps per cycle.  Travel = the walker's own speed in
+    blocking.json over his Walk frames.  PASS: they agree within 5 %, the pose cadence in the
+    blocking is the clip's own quarter-cycle, and the crowd walkers move at the same speed.
 
-    treadmill = 2*reach / (stance*cycle/FPS) - the ground rate the clip's planted foot is solved
-    against (also measured on cast_rig's contact travel).  clip = the walker's own travel per
-    cycle on the baked glb.  MEASURED 09:20: clip 0.64 m/s vs treadmill 1.364 - the clip does not
-    reproduce the treadmill, so this row is RED and stays red until the bake carries the
-    transport or the clip is re-made to travel.  It is not a tune: with no body translation (the
-    hips sit still) both feet walk in place at the same treadmill rate.
-    """
-    n = A.WALK["cycle"]
-    c, st = A.WALK["reach"], A.WALK["stance"]
-    speed_clip = (2.0 * c) / (st * n / FPS)
-    side = "L"
-    phase = np.arange(n) / n
-    planted = [f for f in range(n) if A.sole_state(phase[f])[4]]
-    pts = [R.fwd(__import__("anim_gate").contact_pt(walk_world(f), side)) for f in planted]
-    span = float(np.max(pts) - np.min(pts))
-    dt = (len(planted) - 1) / FPS
-    speed_feet = span / dt if dt > 0 else 0.0
-    speed = 0.5 * (speed_clip + speed_feet)
-    try:
-        speed_glb = clip_travel(n)
-    except Exception as e:      # noqa: BLE001
-        speed_glb = float("nan")
-    travel_ok = abs(speed_glb - speed) <= 0.10 if speed_glb == speed_glb else False
-    ok = (T["speed"][0] <= speed <= T["speed"][1] and abs(speed_clip - speed_feet) < 0.05
-          and abs(A.WALK["stride"] - 2.0 * c) < 0.002 and travel_ok)
-    return dict(ok=ok, speed=speed, speed_clip=speed_clip, speed_feet=speed_feet,
-                clip_travel=round(speed_glb, 3) if speed_glb == speed_glb else None,
-                timed_to="treadmill %.3f m/s (kit/blocking.py WALK_SPEED); the baked clip "
-                         "travels %.3f m/s, so the film needs a render-time transport of %.2f x "
-                         "the clip phase to walk at the treadmill speed"
-                         % (speed, speed_glb if speed_glb == speed_glb else 0.0,
-                            speed / speed_glb if speed_glb else 0.0),
-                planted_s=len(planted) / FPS, step=2.0 * c, stance=st)
+    The old row compared animate.WALK (a 22-frame clip the film never draws) against 22 pose
+    files, 18 of them stale leftovers of another exporter."""
+    import glbmesh
+    sys.path.insert(0, os.path.join(ROOT, "scratch"))
+    import cast_export_local as CE
+    import blocking as BK
+    cycle = float(CE.CLIPS["Walk"]["length"])
+    keys = CE.POSE_SPECS["Walk"]
+    steps = []
+    for k in (0, 2):
+        P = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", "carl_Walk%d.glb" % k))
+        P = P.reshape(-1, 3)
+        z = [float(P[(np.sign(P[:, 0]) == sg) & (P[:, 1] < 0.10), 2].mean()) for sg in (1, -1)]
+        steps.append(abs(z[0] - z[1]))
+    step = float(np.mean(steps))
+    clip_speed = 2.0 * step / cycle
+    with open(os.path.join(ROOT, "blocking.json")) as f:
+        b = json.load(f)
+    W = [i for i, m in enumerate(b["man"]) if m["clip"] == "Walk"]
+    d = sum(math.hypot(b["man"][i + 1]["pos"][0] - b["man"][i]["pos"][0],
+                       b["man"][i + 1]["pos"][2] - b["man"][i]["pos"][2]) for i in W[:-1])
+    travel = d / ((len(W) - 1) / FPS)
+    crowd = []
+    for nm, seq in b["crowd"].items():
+        if b["cast"][nm]["clip"] == "Walk":
+            crowd.append(abs(seq[-1]["pos"][2] - seq[0]["pos"][2]) / ((len(seq) - 1) / FPS))
+    cadence_ok = (len(keys) == 4 and all(abs(keys[i] - i * cycle / 4) < 1e-6 for i in range(4))
+                  and abs(BK.WALK_CYCLE - cycle) < 1e-6)
+    ratio = travel / clip_speed
+    ok = (abs(ratio - 1.0) <= 0.05 and cadence_ok
+          and all(abs(c / clip_speed - 1.0) <= 0.05 for c in crowd))
+    return dict(ok=ok, step=round(step, 4), clip_speed=round(clip_speed, 4),
+                walker_travel=round(travel, 4), ratio=round(ratio, 3),
+                crowd_travel=[round(c, 4) for c in crowd], cadence_ok=cadence_ok)
 
 def v4_bob():
     """B4: the hip joint's height range over a cycle."""
@@ -218,8 +202,11 @@ def v7_footdown():
 def c1_seat():
     """C1 (amended): the seat is the rig's.  Hip over the shoe treads, and the crown over the
     hip - measured on the same seated pose the film bakes."""
-    import cast_export as CE
-    from cast import Figure
+    # the film's exporter (build.sh runs scratch/cast_export_local.py); kit/cast_export.py is a
+    # different, unused exporter with no skin_world - importing it made C1/C2 error out.
+    sys.path.insert(0, os.path.join(ROOT, "scratch"))
+    import cast_export_local as CE
+    from cast import Figure, BONES
     out = {}
     specs = {"carl": dict(name="carl", height=1.82, build="average", skin="dark",
                           shirt="#39434D", trousers="#2C3540", hair="#1E1611",
@@ -231,13 +218,17 @@ def c1_seat():
         fig = Figure(**spec)
         fig.assemble()
         own = np.argmax(fig.W, axis=1)
-        prim = dict(P=fig.V, JJ=fig.J, WW=fig.W)
-        W = A.seated_world(A.sit_key(0.0, 0.0, 0.0))
-        V = np.asarray(CE.skin_world(prim, W), np.float64).reshape(-1, 3)
-        hip = float(W[R.NAMES.index("hips")][1, 3])
-        shoe = np.isin(own, [R.NAMES.index("foot.L"), R.NAMES.index("foot.R")])
+        t_drive = CE.POSE_SPECS["Drive"][0]            # the seated pose the film draws
+        V = np.asarray(CE.skin(fig, "Drive", t_drive), np.float64)
+        Wm = CE.pose_bone_matrices("Drive", t_drive)
+        names = [b[0] for b in BONES]
+        hip = float(Wm[names.index("hips")][1, 3])
+        # the film rig skins the shoes to the shins, so the soles are found by MATERIAL
+        import cast as CA
+        shoe = np.zeros(len(V), bool)
+        shoe[np.unique(fig.F[fig.FM == CA.MATIDX["shoe"]])] = True
         soles = float(V[shoe, 1].min())
-        crown = float(V[own == R.NAMES.index("head"), 1].max())
+        crown = float(V[own == names.index("head"), 1].max())
         out[who] = dict(hip=hip, soles=soles, hip_over_soles=hip - soles,
                         crown=crown, crown_above_hip=crown - hip)
     ok = all(0.40 <= m["hip_over_soles"] <= 0.60 and 0.75 <= m["crown_above_hip"] <= 1.00

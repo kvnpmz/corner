@@ -23,8 +23,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 
 FPS = 30
-FRAMES = 900
-SHOT_DEF = [("arrival", 0, 330, 22.0), ("walk", 330, 330, 30.0), ("departure", 660, 240, 24.0)]
+SH2, SH2_DUR = 330, 630            # shot 2 padded to 21 s (owner, 2026-12-08): wait + walk grow
+SH3 = SH2 + SH2_DUR
+FRAMES = SH3 + 240                 # shot 4 (600 frames) is appended in step 7
+SHOT_DEF = [("arrival", 0, SH2, 22.0), ("walk", SH2, SH2_DUR, 30.0), ("departure", SH3, 240, 24.0)]
+
+# the DRAWN walk: scratch/cast_export_local.py's Walk clip, 1.2 s, four keys 0.3 s apart.  Its
+# step (feet apart at the double-support keys Walk0/Walk2) MEASURED 0.225 / 0.236 m, two steps
+# per cycle -> 0.383 m/s.  The walker and the crowd walkers travel at exactly that, so a planted
+# foot does not slide (kit/anim_gate.py B3 measures it on the drawn poses).
+WALK_CYCLE = 1.2
+WALK_STEP = 0.2305
+WALK_SPEED = 2 * WALK_STEP / WALK_CYCLE
 
 START = (-7.05, 69.02, 0.16)
 CAR_PARK = (-3.30, 72.00)
@@ -63,6 +73,15 @@ def yaw_toward(dx, dz):
     (sin yaw, cos yaw), i.e. compass bearing 180 - yaw.  Writing a compass bearing in as yaw
     reflects him about east-west (error |180 - 2 yaw|): the mirror, not a 180 offset."""
     return math.atan2(dx, dz)
+
+def path_len(path):
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path, path[1:]))
+
+WALK_T = path_len(PATH) / WALK_SPEED          # 3.695 m -> 9.65 s
+REACH_T, SIT_T, HOLD_T = 4.5, 1.2, 0.6         # hand to door + open, the sit, the settle
+WAIT_T = SH2_DUR / FPS - WALK_T - REACH_T - SIT_T - HOLD_T
+W1 = WAIT_T + WALK_T                           # walk ends
+S0 = W1 + REACH_T                              # sit starts
 
 def smooth(t):
     t = max(0.0, min(1.0, t))
@@ -123,7 +142,7 @@ def raea(x, y, zup):
 SHOT1 = (raea(-10.6, 49.0, 1.80), raea(-1.0, 80.0, 2.30))
 SHOT2_KEYS = [
     (0.0, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
-    (11.0, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
+    (SH2_DUR / FPS, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
 ]
 SHOT3_CAM = raea(-11.2, 55.0, 1.72)
 
@@ -154,7 +173,7 @@ def build():
     for f in range(FRAMES):
         man_visible = True
         car_visible = True
-        if f < 330:
+        if f < SH2:
             si = 0
             t = f / FPS
             c, tg = SHOT1
@@ -167,40 +186,40 @@ def build():
             drv = False
             man_visible = False
             car_visible = f >= 66
-        elif f < 660:
+        elif f < SH3:
             si = 1
-            t = (f - 330) / FPS
+            t = (f - SH2) / FPS
             c, tg = keyed(SHOT2_KEYS, t)
             carpos = raea(CAR_PARK[0], CAR_PARK[1], 0.0)
             caryaw = math.pi
-            if t < 0.7:
+            if t < WAIT_T:
                 p, clip = 0.0, "Stand"
                 pos = PATH[0]
-            elif t < 5.0:
-                p = (t - 0.7) / 4.3
+            elif t < W1:
+                p = (t - WAIT_T) / WALK_T
                 pos = path_point(PATH, p)
                 clip = "Walk"
-            elif t < 6.0:
+            elif t < W1 + 1.0:
                 pos = PATH[-1]
                 clip = "Reach"
-            elif t < 9.5:
+            elif t < S0:
                 pos = PATH[-1]
                 clip = "Reach"
             else:
-                k = ((t - 9.5) / 1.2) ** 1.6
+                k = min(1.0, (t - S0) / SIT_T) ** 1.6
                 pos = PATH[-1]
                 m = (lerp(raea(*pos)[0], SEAT[0], k), 0.0,
                      lerp(raea(*pos)[2], -SEAT[1], k))
                 m = (m[0], lerp(0.0, SEAT[2], k), m[2])
                 clip = "Drive"
-            if t < 9.5:
+            if t < S0:
                 m = raea(pos[0], pos[1], pos[2])
             manpos = m
             manyaw = math.pi / 2
-            drv = t >= 10.2
+            drv = t >= S0 + 0.7
         else:
             si = 2
-            t = (f - 660) / FPS
+            t = (f - SH3) / FPS
             y, caryaw = depart_state(t)
             carpos = raea(CAR_PARK[0], y, 0.0)
             c = raea(-2.40, y + 9.0, 1.78)
@@ -215,13 +234,13 @@ def build():
         car.append([carpos[0], carpos[1], carpos[2], caryaw])
         def pose_of(clipname, phase):
             if clipname == "Walk":
-                return "Walk%d" % (int(phase / 0.3) % 4)
+                return "Walk%d" % (int(phase / (WALK_CYCLE / 4)) % 4)
             return "%s0" % clipname
-        man_pose = pose_of(clip, max(0.0, (f - 330) / FPS - 0.7)) if si == 1 else pose_of(clip, 0)
+        man_pose = pose_of(clip, max(0.0, (f - SH2) / FPS - WAIT_T)) if si == 1 else pose_of(clip, 0)
         man.append({"pos": list(manpos), "yaw": manyaw, "clip": clip, "pose": man_pose})
         driver.append(drv)
         for (nm, glb, cx, cy, cz, yaw, clip2, travel) in CROWD:
-            walk = 0.0 if travel is None else travel * (f / FPS) / 30.0
+            walk = 0.0 if travel is None else math.copysign(WALK_SPEED, travel) * (f / FPS)
             cpose = ("Walk%d" % (int((f / FPS) / 0.3 + (len(nm) * 0.37)) % 4)
                      if clip2 == "Walk" else "%s0" % clip2)
             cz = stand_y(glb, cpose, cx, cy + walk)
@@ -307,7 +326,7 @@ def box_on_screen(data, f, centre, half_w, height, half_l=None, yaw=0.0,
 def report(data):
     print("frame shot       subject bbox / height fraction          car bbox / area")
     for f in (0, 60, 120, 180, 240, 300, 329, 340, 420, 500, 560, 659,
-              660, 700, 760, 820, 899):
+              SH3, SH3 + 40, SH3 + 100, SH3 + 160, FRAMES - 1):
         c = data["cam"][f]
         sh = data["shots"][c["shot"]]
         m = data["man"][f]["pos"]
