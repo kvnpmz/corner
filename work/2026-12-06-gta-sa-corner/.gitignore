@@ -1,0 +1,31 @@
+# generated output: frames, graded stills, encodes, engine renders
+/out/*
+!/out/*.txt
+
+# iteration renders and probes; keep the code that made them
+/scratch/*
+!/scratch/**/
+!/scratch/**/*.py
+!/scratch/**/*.tsx
+!/scratch/**/*.md
+!/scratch/**/*.json
+
+# review sheets and look tests
+/stills/
+
+# proof screenshots and crops; keep the measured text/json proofs
+/evidence/**/*.png
+/evidence/**/*.jpg
+/evidence/**/*.jpeg
+
+# comparison copies made by hand for one-off renders
+/media/car_forma_cmp.glb
+/media/car_wedge_cmp.glb
+
+# python cruft
+__pycache__/
+*.pyc
+
+# local logs and test artefacts
+*.log
+/tmp/
