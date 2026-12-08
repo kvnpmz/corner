@@ -1,0 +1,19 @@
+nodes:
+  0 car_body {'mesh': 0}
+  1 car_glass {'mesh': 1}
+  2 car_hubs {'mesh': 2}
+  3 car_lights {'mesh': 3}
+  4 car_roof {'mesh': 4}
+  5 car_taillights {'mesh': 5}
+  6 car_trim {'mesh': 6}
+  7 car_tyres {'mesh': 7}
+materials: ['car_paint', 'carglass', 'metal_hubcap', 'taillight', 'metal_trim', 'metal_tyre']
+car_body                   car_paint          tris   108  x -0.900..+0.900  y +0.360..+1.100  z -2.150..+2.150
+car_glass                  carglass           tris    36  x -0.755..+0.755  y +1.050..+1.450  z -1.100..+1.030
+car_hubs                   metal_hubcap       tris   112  x -0.995..+0.995  y +0.164..+0.434  z -1.555..+1.555
+car_lights                 metal_hubcap       tris    24  x -0.600..+0.600  y +0.785..+0.935  z -2.155..-2.085
+car_roof                   car_paint          tris   148  x -0.800..+0.800  y +1.020..+1.555  z -1.250..+1.130
+car_taillights             taillight          tris    24  x -0.560..+0.560  y +0.815..+0.945  z +2.135..+2.205
+car_trim                   metal_trim         tris    80  x -0.900..+0.900  y +0.370..+0.900  z -2.270..+2.270
+car_tyres                  metal_tyre         tris   144  x -0.960..+0.960  y -0.021..+0.619  z -1.724..+1.724
+ALL x -0.995..+0.995 y -0.021..+1.555 z -2.270..+2.270
