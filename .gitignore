@@ -107,3 +107,10 @@ kphone.txt
 /work/**/out/*.png
 !/work/**/out/poster.png
 /work/**/out/*.mp4
+
+# archived 2026-12-07: yesterday-or-older scratch from tmp/, moved not deleted
+/archive/tmp-2026-12-05/**
+# archived 2026-12-07: the superseded 00-05 system spec (the skill replaced it)
+/archive/gta-sa-system-spec/**
+# archived 2026-12-07: finished one-off scratch - r3, final, r12a, r12b, fcmp, walkaudit, prune
+/archive/tmp-2026-12-07-dead/**
