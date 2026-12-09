@@ -1,0 +1,1061 @@
+#!/usr/bin/env python3
+"""recall - fast, cheap retrieval from goose session history.
+
+Uses a small FTS5 side-index (~42 MB) instead of scanning the 2 GB sessions.db.
+
+  recall.py recent                 # what was I doing lately
+  recall.py search "bunker film"   # keyword search, snippet only
+  recall.py show 20261207_12       # tail of one session
+  recall.py show 20261207_12 -n 20 # more lines
+
+Every command is capped at --budget characters (default 4000 ~= 1000 tokens)
+so a lookup can never blow up the context window. --budget works both before
+and after the subcommand.
+"""
+import argparse
+import datetime
+import glob
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import re
+import time
+
+INDEX = os.path.expanduser("~/.local/share/goose/recall-index.db")
+SRC = os.path.expanduser("~/.local/share/goose/sessions/sessions.db")
+STAMP = os.path.expanduser("~/.local/share/goose/recall-refresh.stamp")
+CLAUDE_INDEX = os.path.expanduser("~/.local/share/goose/recall-claude-index.db")
+CLAUDE_STAMP = os.path.expanduser("~/.local/share/goose/recall-claude-refresh.stamp")
+CLAUDE_PROJECTS = os.path.expanduser("~/.claude/projects")
+CLAUDE_SESSIONS = os.path.expanduser("~/.claude/sessions")
+CLAUDE_TAIL_BYTES = 256 * 1024
+
+DEFAULT_BUDGET = 4000
+TRUNC_NOTE = "\n... truncated. Narrow the query or raise --budget."
+REFRESH_COOLDOWN = 300  # seconds between automatic rebuilds
+
+_refreshed = False
+_claude_refreshed = False
+
+
+SCHEMA_VERSION = "2"  # v2 adds the `kind` column (thinking + tool blocks)
+
+
+def index_schema(c):
+    """'1' for a pre-kind index, '2' for one that tracks block kinds."""
+    try:
+        cols = [r[1] for r in c.execute("PRAGMA table_info(msg)")]
+    except sqlite3.Error:
+        return None
+    return SCHEMA_VERSION if "kind" in cols else "1"
+
+
+def open_index():
+    if not os.path.exists(INDEX):
+        sys.exit(f"no index at {INDEX}\nrun: python3 {os.path.dirname(__file__)}/build_index.py")
+    auto_refresh()
+    c = sqlite3.connect(f"file:{INDEX}?mode=ro", uri=True)
+    c.row_factory = sqlite3.Row
+    if index_schema(c) != SCHEMA_VERSION:
+        sys.exit("index is from an older recall version (no thinking/tool blocks).\n"
+                 f"rebuild it once: python3 {os.path.dirname(os.path.abspath(__file__))}/build_index.py")
+    return c
+
+
+def head_id(db_path, table):
+    """Newest rowid in a table, or 0. Cheap: uses the primary key index."""
+    try:
+        c = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        try:
+            return c.execute(f"SELECT COALESCE(MAX(id),0) FROM {table}").fetchone()[0] or 0
+        finally:
+            c.close()
+    except Exception:
+        return 0
+
+
+def auto_refresh():
+    """Rebuild the index in-place if messages.db has grown past it.
+
+    Runs at most once per process, and at most once every REFRESH_COOLDOWN
+    seconds across processes (via a stamp file). A rebuild is ~10 s, so the
+    cooldown stops a burst of searches from each paying for one.
+    Silently does nothing on failure, so a broken build can never make
+    search unusable.
+    """
+    global _refreshed
+    if _refreshed:
+        return
+    _refreshed = True
+
+    try:
+        idx = sqlite3.connect(f"file:{INDEX}?mode=ro", uri=True)
+        try:
+            row = idx.execute(
+                "SELECT v FROM build_meta WHERE k='max_msg_id'"
+            ).fetchone()
+        finally:
+            idx.close()
+    except Exception:
+        return
+
+    # Older index without the high-water mark: leave it alone.
+    if not row or not str(row[0]).isdigit():
+        return
+
+    indexed = int(row[0])
+    live = head_id(SRC, "messages")
+    if live <= indexed:
+        return
+
+    # Cross-process cooldown: skip if we rebuilt very recently.
+    try:
+        if os.path.exists(STAMP) and time.time() - os.path.getmtime(STAMP) < REFRESH_COOLDOWN:
+            return
+    except OSError:
+        pass
+
+    behind = live - indexed
+    print(f"[recall] index is {behind:,} messages behind, refreshing...", file=sys.stderr)
+    builder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_index.py")
+    try:
+        subprocess.run(
+            [sys.executable, builder],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=600,
+        )
+        try:
+            open(STAMP, "w").close()
+        except OSError:
+            pass
+    except Exception as e:
+        print(f"[recall] refresh failed ({e}); using stale index", file=sys.stderr)
+
+
+def open_src():
+    if not os.path.exists(SRC):
+        sys.exit(f"no sessions.db at {SRC}")
+    c = sqlite3.connect(f"file:{SRC}?mode=ro", uri=True)
+    c.row_factory = sqlite3.Row
+    return c
+
+
+def emit(text, budget):
+    """Print text capped at budget chars, with the truncation note inside the cap."""
+    if len(text) <= budget:
+        print(text)
+        return
+    room = budget - len(TRUNC_NOTE) - 1  # -1 for print's trailing newline
+    if room < 0:
+        print(text[: max(0, budget)])
+        return
+    print(text[:room].rstrip() + TRUNC_NOTE)
+
+
+SHOW_KINDS = {
+    # kind key -> one-character tag used by `show`
+    "text": "",
+    "thinking": "\u00b7",   # reasoning turn
+    "tool": "\u2192",       # tool request/response
+}
+
+
+def _clip(s, n):
+    s = s.strip()
+    if not n or len(s) <= n:
+        return s
+    return s[: n - 1].rstrip() + "\u2026"
+
+
+def _flatten(v, out, depth=0):
+    if depth > 5:
+        return
+    if isinstance(v, str):
+        if v.strip():
+            out.append(v)
+    elif isinstance(v, dict):
+        for val in v.values():
+            _flatten(val, out, depth + 1)
+    elif isinstance(v, list):
+        for val in v:
+            _flatten(val, out, depth + 1)
+
+
+def render_tool_request(b, limit=0):
+    tc = b.get("toolCall") or {}
+    val = tc.get("value") if isinstance(tc.get("value"), dict) else tc
+    if not isinstance(val, dict):
+        return ""
+    name = val.get("name") or ""
+    args = val.get("arguments")
+    try:
+        argt = json.dumps(args, ensure_ascii=False) if args not in (None, {}) else ""
+    except Exception:
+        argt = str(args)
+    return _clip(f"{name} {argt}".strip(), limit)
+
+
+def render_tool_response(b, limit=0):
+    tr = b.get("toolResult") or {}
+    val = tr.get("value") if isinstance(tr.get("value"), dict) else {}
+    if not isinstance(val, dict):
+        val = {}
+    bits = []
+    for c in val.get("content") or []:
+        if isinstance(c, dict) and c.get("type") == "text":
+            t = c.get("text")
+            if isinstance(t, str) and t.strip():
+                bits.append(t)
+    if not bits:
+        _flatten(val.get("structuredContent"), bits)
+    body = "\n".join(bits)
+    status = tr.get("status") or ""
+    if val.get("isError"):
+        status = (status + " error").strip()
+    return _clip(f"{status} {body}".strip(), limit)
+
+
+def block_kind(b):
+    """Map a goose content block to (kind, body). None if not recall-relevant."""
+    if not isinstance(b, dict):
+        return None
+    bt = b.get("type")
+    if bt == "text":
+        t = b.get("text")
+        if not isinstance(t, str) or not t.strip():
+            return None
+        if t.lstrip().startswith("<turn-context>"):
+            return None
+        return "text", t
+    if bt == "thinking":
+        t = b.get("thinking")
+        if not isinstance(t, str) or not t.strip():
+            return None
+        return "thinking", t
+    if bt == "toolRequest":
+        t = render_tool_request(b)
+        return ("tool", t) if t else None
+    if bt == "toolResponse":
+        t = render_tool_response(b)
+        return ("tool", t) if t else None
+    return None
+
+
+def text_blocks(content_json, metadata_json, kinds=None):
+    """Yield (kind, text) for visible blocks: prose, reasoning and tool activity.
+
+    `kinds` is a set drawn from {"text", "thinking", "tool"}; None means all.
+    Agent-hidden rows and <turn-context> noise are always skipped.
+    """
+    try:
+        md = json.loads(metadata_json) if metadata_json else {}
+    except Exception:
+        md = {}
+    if isinstance(md, dict) and md.get("agentVisible") is False:
+        return
+    try:
+        blocks = json.loads(content_json)
+    except Exception:
+        return
+    if not isinstance(blocks, list):
+        return
+    for b in blocks:
+        r = block_kind(b)
+        if r is None:
+            continue
+        kind, t = r
+        if kinds is not None and kind not in kinds:
+            continue
+        yield kind, t
+
+
+
+def claude_index_error(message):
+    print(message, file=sys.stderr)
+    sys.exit(2)
+
+
+def claude_builder_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_claude_index.py")
+
+
+def auto_refresh_claude():
+    """Refresh the Claude index when a transcript has grown, at most every 5 min."""
+    global _claude_refreshed
+    if _claude_refreshed:
+        return
+    _claude_refreshed = True
+
+    try:
+        if (os.path.exists(CLAUDE_STAMP)
+                and time.time() - os.path.getmtime(CLAUDE_STAMP) < REFRESH_COOLDOWN):
+            return
+    except OSError:
+        pass
+
+    try:
+        idx = sqlite3.connect(f"file:{CLAUDE_INDEX}?mode=ro", uri=True)
+        rows = idx.execute(
+            "SELECT path,dev,ino,size,mtime_ns,offset FROM ingest_state"
+        ).fetchall()
+        idx.close()
+    except Exception:
+        return
+    known = {r[0]: tuple(r[1:]) for r in rows}
+
+    try:
+        paths = glob.glob(os.path.join(CLAUDE_PROJECTS, "*", "*.jsonl"))
+    except OSError as e:
+        print(f"[recall] cannot scan Claude transcripts: {e}", file=sys.stderr)
+        paths = []
+
+    changed = False
+    for path in paths:
+        try:
+            st = os.stat(path)
+        except OSError:
+            continue
+        old = known.get(os.path.abspath(path))
+        if not old or (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns) != old[:4] or st.st_size < old[4]:
+            changed = True
+            break
+    if not changed:
+        changed = any(not os.path.exists(p) for p in known)
+    if not changed:
+        return
+
+    print("[recall] Claude transcripts changed, refreshing index...", file=sys.stderr)
+    try:
+        subprocess.run(
+            [sys.executable, claude_builder_path()],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=600,
+        )
+        try:
+            open(CLAUDE_STAMP, "w").close()
+        except OSError:
+            pass
+    except Exception as e:
+        print(f"[recall] Claude refresh failed ({e}); using stale index", file=sys.stderr)
+
+
+def open_claude_index():
+    if not os.path.exists(CLAUDE_INDEX):
+        claude_index_error(
+            f"no Claude index at {CLAUDE_INDEX}\n"
+            f"run: python3 {claude_builder_path()}"
+        )
+    auto_refresh_claude()
+    try:
+        c = sqlite3.connect(f"file:{CLAUDE_INDEX}?mode=ro", uri=True)
+        c.execute("PRAGMA query_only=1")
+    except sqlite3.Error:
+        claude_index_error(
+            f"cannot read Claude index at {CLAUDE_INDEX}\n"
+            f"run: python3 {claude_builder_path()}"
+        )
+    c.row_factory = sqlite3.Row
+    try:
+        row = c.execute("SELECT v FROM build_meta WHERE k='schema_version'").fetchone()
+        tables = {r[0] for r in c.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+    except sqlite3.Error:
+        row, tables = None, set()
+    if not row or row[0] != "1" or "ingest_state" not in tables or "cc_session" not in tables:
+        c.close()
+        claude_index_error(
+            f"Claude index at {CLAUDE_INDEX} is missing or out of date.\n"
+            f"run: python3 {claude_builder_path()}"
+        )
+    return c
+
+
+def claude_session_meta(key):
+    """Find a live session by pid or UUID, reading only session JSON files."""
+    want = str(key)
+    if want.startswith("cc:"):
+        want = want[3:]
+    try:
+        files = glob.glob(os.path.join(CLAUDE_SESSIONS, "*.json"))
+    except OSError:
+        files = []
+    for path in sorted(files):
+        try:
+            with open(path, "rb") as f:
+                meta = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if not isinstance(meta, dict):
+            continue
+        sid = meta.get("sessionId")
+        if not isinstance(sid, str) or not sid:
+            continue
+        if want.isdigit():
+            stem = os.path.splitext(os.path.basename(path))[0]
+            if str(meta.get("pid")) != want and stem != want:
+                continue
+        elif sid != want:
+            continue
+        cwd = meta.get("cwd") or ""
+        transcript = os.path.join(CLAUDE_PROJECTS, cwd.replace("/", "-"), sid + ".jsonl")
+        if not os.path.exists(transcript):
+            candidates = glob.glob(os.path.join(CLAUDE_PROJECTS, "*", sid + ".jsonl"))
+            if candidates:
+                transcript = max(candidates, key=os.path.getmtime)
+        return {
+            "sid": sid, "pid": str(meta.get("pid") or ""),
+            "name": meta.get("name") or "(untitled)",
+            "status": meta.get("status") or "",
+            "waiting_for": meta.get("waitingFor") or "",
+            "cwd": cwd, "transcript": transcript,
+        }
+    if not want.isdigit():
+        candidates = glob.glob(os.path.join(CLAUDE_PROJECTS, "*", want + ".jsonl"))
+        if candidates:
+            path = max(candidates, key=os.path.getmtime)
+            return {
+                "sid": want, "pid": "", "name": "(untitled)", "status": "",
+                "waiting_for": "", "cwd": "", "transcript": path,
+            }
+    return None
+
+
+def resolve_session(value):
+    meta = claude_session_meta(value)
+    if not meta:
+        sys.exit(f"no Claude session for: {value}")
+    return meta
+
+
+def read_transcript_tail(path, size=CLAUDE_TAIL_BYTES):
+    """Parse only newline-terminated lines in the last bytes of a transcript."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            end = f.tell()
+            start = max(0, end - size)
+            f.seek(start)
+            data = f.read()
+    except OSError as e:
+        sys.exit(f"cannot read transcript {path}: {e}")
+    parts = data.split(b"\n")
+    if not data.endswith(b"\n"):
+        parts = parts[:-1]
+    if start:
+        parts = parts[1:]
+    records = []
+    for raw in parts:
+        if not raw.strip():
+            continue
+        try:
+            r = json.loads(raw.decode("utf-8", "replace"))
+        except (ValueError, UnicodeError):
+            continue
+        if isinstance(r, dict):
+            records.append(r)
+    return records, len(parts)
+
+
+def claude_ts(value):
+    if not isinstance(value, str) or not value:
+        return 0
+    try:
+        s = value[:-1] + "+00:00" if value.endswith("Z") else value
+        dt = datetime.datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return int(dt.timestamp())
+    except (ValueError, TypeError, OverflowError):
+        return 0
+
+
+def render_claude_blocks(record, width=200):
+    """Yield (role, kind, ts, body) for visible Claude blocks."""
+    rtype = record.get("type")
+    if rtype not in ("assistant", "user"):
+        return []
+    role = "assistant" if rtype == "assistant" else "user"
+    ts = claude_ts(record.get("timestamp"))
+    message = record.get("message") if isinstance(record.get("message"), dict) else {}
+    content = message.get("content")
+    out = []
+
+    def add(kind, body):
+        if not isinstance(body, str):
+            return
+        flat = " ".join(body.split())
+        if flat:
+            out.append((role, kind, ts, _clip(flat, width)))
+
+    if isinstance(content, str):
+        add("tool" if rtype == "user" else "text", content)
+        return out
+    if not isinstance(content, list):
+        return out
+    for b in content:
+        if not isinstance(b, dict):
+            continue
+        bt = b.get("type")
+        if bt == "text":
+            add("text", b.get("text"))
+        elif bt == "thinking":
+            add("thinking", b.get("thinking"))
+        elif bt == "tool_use":
+            name = b.get("name") or ""
+            try:
+                args = json.dumps(b.get("input"), ensure_ascii=False)
+            except (TypeError, ValueError):
+                args = str(b.get("input"))
+            add("tool", f"{name} {args}".strip())
+        elif bt == "tool_result":
+            value = b.get("content")
+            if isinstance(value, str):
+                add("tool", value)
+            elif isinstance(value, list):
+                bits = []
+                for c in value:
+                    if isinstance(c, dict) and isinstance(c.get("text"), str):
+                        bits.append(c["text"])
+                add("tool", "\n".join(bits))
+    return out
+
+
+def claude_tally(counts):
+    return "[text:{} thinking:{} tool:{}]".format(
+        *(counts.get(k, 0) for k in ("text", "thinking", "tool")))
+
+
+def claude_names(db):
+    names = {}
+    try:
+        for r in db.execute("SELECT session_id,name FROM cc_session"):
+            names[r[0]] = r[1] or "(untitled)"
+    except sqlite3.Error:
+        pass
+    return names
+
+
+def claude_short(sid):
+    return sid[3:] if sid.startswith("cc:") else sid
+
+
+def claude_when(ts, fmt):
+    return time.strftime(fmt, time.localtime(ts)) if ts else "??-??-?? ??:??:??"
+
+def cmd_recent(a):
+    db = open_src()
+    sql = """
+        SELECT s.id, s.name, s.working_dir,
+               CAST(ROUND((julianday('now') - julianday(s.updated_at)) * 1440) AS INTEGER) mins,
+               (SELECT count(*) FROM messages m WHERE m.session_id = s.id) n
+        FROM sessions s
+        WHERE s.session_type = 'user'
+    """
+    params = []
+    if a.within is not None:
+        sql += " AND s.updated_at >= datetime('now', ?)"
+        params.append(f"-{int(a.within)} minutes")
+    for sid in a.exclude or []:
+        sql += " AND s.id != ?"
+        params.append(sid)
+    sql += " ORDER BY s.updated_at DESC LIMIT ?"
+    params.append(a.limit)
+
+    rows = db.execute(sql, params).fetchall()
+    if not rows:
+        print("no sessions matched (try raising --within or dropping --exclude)")
+        return
+
+    out = []
+    for r in rows:
+        m = r["mins"] or 0
+        if m < 1:
+            age = "now"
+        elif m < 120:
+            age = f"{m}m ago"
+        else:
+            age = f"{m // 60}h ago"
+        out.append(f"{r['id']}  {r['name'][:52] or '(untitled)'}\n"
+                   f"    {age:<8} {r['n']} msgs  {r['working_dir']}")
+    emit("\n".join(out), a.budget)
+
+
+def fts_terms(query):
+    """Build an OR-of-terms FTS5 expression, honouring "quoted phrases".
+
+    Boolean keywords (AND/OR/NOT/NEAR) are dropped rather than passed through:
+    bare tokens are always quoted, so a literal AND would only ever match the
+    word "and" and silently swallow the user's intent.
+    """
+    phrases = re.findall(r'"([^"]*)"', query)
+    bare = re.sub(r'"[^"]*"', " ", query)
+    parts = [p for p in phrases if p.strip()]
+    for tok in bare.split():
+        tok = tok.strip()
+        # drop FTS5 operators / metacharacters that would change meaning or error
+        tok = re.sub(r'[\*\(\)\:\^\-]', " ", tok)
+        tok = tok.replace('"', "")
+        for piece in tok.split():
+            if piece and piece.upper() not in ("AND", "OR", "NOT", "NEAR"):
+                parts.append(piece)
+    if not parts:
+        return None
+    return " OR ".join(f'"{p.replace(chr(34), chr(34)*2)}"' for p in parts)
+
+
+KIND_TAGS = {
+    # how a block's origin is shown next to its role
+    "text": "",
+    "thinking": "think",
+    "tool": "tool",
+}
+
+
+def kind_set(values):
+    """Normalise --kind flags to a set, or None for everything."""
+    if not values:
+        return None
+    out = set()
+    for v in values:
+        for piece in str(v).split(","):
+            piece = piece.strip().lower()
+            if piece in ("all", ""):
+                continue
+            if piece in ("think", "thinking", "reasoning"):
+                out.add("thinking")
+            elif piece in ("tool", "tools", "toolcall", "toolrequest", "toolresponse"):
+                out.add("tool")
+            elif piece in ("text", "prose", "msg", "messages"):
+                out.add("text")
+            else:
+                sys.exit(f"unknown --kind: {piece} (use text, thinking, tool, all)")
+    return out or None
+
+
+def label(role, kind):
+    tag = KIND_TAGS.get(kind or "text", "")
+    return f"{role}/{tag}" if tag else f"{role}"
+
+
+def cmd_search(a):
+    match = fts_terms(a.query)
+    if not match:
+        sys.exit("empty query (nothing left after stripping operators)")
+
+    kinds = kind_set(a.kind)
+    idx = open_index()
+    tail = "AND ts >= ?" if a.since else ""
+    if kinds is not None:
+        tail += " AND kind IN ({})".format(",".join("?" * len(kinds)))
+    sql = """
+        SELECT session_id, msg_id, role, kind, ts,
+               snippet(msg, 0, '[', ']', '...', 18) AS sn
+        FROM msg
+        WHERE msg MATCH ?
+        {tail}
+        ORDER BY ts DESC
+        LIMIT ?
+    """.format(tail=tail)
+    params = [match]
+    if a.since:
+        params.append(a.since)
+    if kinds is not None:
+        params.extend(sorted(kinds))
+    params.append(a.limit)
+
+    try:
+        rows = idx.execute(sql, params).fetchall()
+    except sqlite3.OperationalError as e:
+        sys.exit(f"query error: {e}")
+
+    if not rows:
+        print(f"no matches for: {a.query}")
+        return
+
+    seen, order = {}, []
+    for r in rows:
+        sid = r["session_id"]
+        if sid not in seen:
+            seen[sid] = []
+            order.append(sid)
+        seen[sid].append(r)
+
+    src = open_src()
+    out = []
+    for sid in order:
+        meta = src.execute(
+            "SELECT name, datetime(updated_at,'localtime') u FROM sessions WHERE id=?", (sid,)
+        ).fetchone()
+        name = (meta["name"] if meta else "") or "(untitled)"
+        hits = seen[sid]
+        out.append(f"\n{sid}  {name[:52]}  ({len(hits)} hits)")
+        for r in hits[: a.per_session]:
+            sn = " ".join((r["sn"] or "").split())[:220]
+            out.append(f"  [{label(r['role'], r['kind'])}] {sn}")
+        if len(hits) > a.per_session:
+            out.append(f"  ... {len(hits) - a.per_session} more in this session")
+    emit("\n".join(out), a.budget)
+
+
+def cmd_show(a):
+    db = open_src()
+    meta = db.execute(
+        "SELECT name, datetime(updated_at,'localtime') u, working_dir FROM sessions WHERE id=?",
+        (a.session_id,),
+    ).fetchone()
+    if not meta:
+        sys.exit(f"no such session: {a.session_id}")
+
+    kinds = kind_set(a.kind)
+    want = a.lines
+    cap = a.scan
+    page = 400
+    offset = 0
+    collected = []  # newest-first
+    per_kind = {}
+
+    while len(collected) < want and offset < cap:
+        rows = db.execute("""
+            SELECT role, content_json, metadata_json, datetime(timestamp,'localtime') t
+            FROM messages WHERE session_id = ?
+            ORDER BY created_timestamp DESC, id DESC LIMIT ? OFFSET ?
+        """, (a.session_id, min(page, cap - offset), offset)).fetchall()
+        if not rows:
+            break
+        offset += len(rows)
+        for r in rows:
+            for kind, txt in text_blocks(r["content_json"], r["metadata_json"], kinds):
+                flat = " ".join(txt.split())
+                if not flat:
+                    continue
+                per_kind[kind] = per_kind.get(kind, 0) + 1
+                collected.append((r["t"][11:16], label(r["role"], kind), flat[: a.width]))
+
+    lines = list(reversed(collected))[-want:]
+
+    tally = "  ".join(f"{k}:{per_kind[k]}" for k in ("text", "thinking", "tool") if k in per_kind)
+    header = (f"{a.session_id}  {(meta['name'] or '(untitled)')[:52]}\n"
+              f"{meta['u']}  {meta['working_dir']}"
+              + (f"  [{tally}] over last {offset} msgs\n" if tally else "\n"))
+    if not lines:
+        print(header)
+        print(f"(no matching blocks in the first {offset} rows scanned)")
+        return
+    body = "\n".join(f"{t} [{who}] {txt}" for t, who, txt in lines)
+    emit(header + "\n" + body, a.budget)
+
+
+
+def cmd_claude_pid(a):
+    meta = claude_session_meta(a.pid)
+    if not meta:
+        sys.exit(f"no Claude session for pid: {a.pid}")
+    sid = "cc:" + meta["sid"]
+    counts = {"text": 0, "thinking": 0, "tool": 0}
+    indexed = "-"
+    if os.path.exists(CLAUDE_INDEX):
+        try:
+            db = sqlite3.connect(f"file:{CLAUDE_INDEX}?mode=ro", uri=True)
+            for r in db.execute(
+                    "SELECT kind,count(*) FROM msg WHERE session_id=? GROUP BY kind", (sid,)):
+                if r[0] in counts:
+                    counts[r[0]] = r[1]
+            row = db.execute("SELECT v FROM build_meta WHERE k='built_at'").fetchone()
+            if row:
+                indexed = str(row[0])[11:19]
+            db.close()
+        except sqlite3.Error:
+            pass
+    try:
+        st = os.stat(meta["transcript"])
+    except OSError as e:
+        sys.exit(f"cannot stat transcript {meta['transcript']}: {e}")
+    updated = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(st.st_mtime))
+    out = "\n".join([
+        f"{'pid':<10}{meta['pid'] or '-'}",
+        f"{'session':<10}{meta['sid']}",
+        f"{'name':<10}{meta['name'][:52]}",
+        f"{'status':<10}{meta['status'] or '(unknown)'}",
+        f"{'cwd':<10}{meta['cwd']}",
+        f"{'transcript':<11}{meta['transcript']}",
+        f"{'file':<10}{st.st_size/1e6:.1f} MB  updated {updated}",
+        f"{'blocks':<10}{claude_tally(counts)} indexed {indexed}",
+    ])
+    emit(out, a.budget)
+
+
+def cmd_claude_live(a):
+    meta = resolve_session(a.target)
+    records, nlines = read_transcript_tail(meta["transcript"])
+    blocks = []
+    for rec in records:
+        blocks.extend(render_claude_blocks(rec, a.width))
+    shown = blocks[-a.lines:]
+    counts = {}
+    for role, kind, ts, body in shown:
+        counts[kind] = counts.get(kind, 0) + 1
+    status = meta["status"] or "(unknown)"
+    if meta["waiting_for"]:
+        status += f"  ({meta['waiting_for']})"
+    first = f"{meta['sid']}  {meta['name'][:52]}"
+    if meta["pid"]:
+        first += f"  pid={meta['pid']}"
+    first += f"  {status}"
+    try:
+        st = os.stat(meta["transcript"])
+        updated = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(st.st_mtime))
+    except OSError:
+        updated = "??-??-?? ??:??:??"
+    out = [first, f"{updated}  {meta['cwd']}  {claude_tally(counts)} over last {nlines} lines"]
+    if shown:
+        for role, kind, ts, body in shown:
+            out.append(f"  {claude_when(ts, '%H:%M:%S')} [{label(role, kind)}] {body}")
+    else:
+        out.append("(no conversational blocks in the last 256 KiB)")
+    emit("\n".join(out), a.budget)
+
+
+def cmd_claude_thinking(a):
+    db = open_claude_index()
+    names = claude_names(db)
+    where = "kind='thinking'"
+    params = []
+    if a.session:
+        target = a.session
+        meta = claude_session_meta(target) if target.isdigit() else None
+        sid = meta["sid"] if meta else (target[3:] if target.startswith("cc:") else target)
+        where += " AND session_id=?"
+        params.append("cc:" + sid)
+    rows = db.execute(
+        f"SELECT session_id,msg_id,ts,body FROM msg WHERE {where} "
+        "ORDER BY ts DESC,msg_id DESC LIMIT ?",
+        params + [a.lines],
+    ).fetchall()
+
+    out = [f"[Claude Code — last {len(rows)} thinking blocks across "
+           f"{len({r['session_id'] for r in rows})} sessions]"]
+    if not rows:
+        out.append("(no thinking blocks indexed; try claude-live <pid> or --session <id>)")
+        emit("\n".join(out), a.budget)
+        return
+
+    order, grouped = [], {}
+    for r in rows:
+        sid = r["session_id"]
+        if sid not in grouped:
+            grouped[sid] = []
+            order.append(sid)
+        grouped[sid].append(r)
+    for sid in order:
+        hits = grouped[sid]
+        tally = claude_tally({"thinking": len(hits)})
+        out.append(f"{claude_short(sid)}  {names.get(sid, '(untitled)')[:52]}  "
+                   f"{claude_when(hits[0]['ts'], '%Y-%m-%d %H:%M:%S')}  {tally}")
+        for r in hits:
+            body = " ".join((r["body"] or "").split())
+            out.append(f"  {claude_when(r['ts'], '%H:%M:%S')}  {_clip(body, a.width)}")
+    emit("\n".join(out), a.budget)
+
+
+def cmd_claude_search(a):
+    match = fts_terms(a.query)
+    if not match:
+        sys.exit("empty query (nothing left after stripping operators)")
+    kinds = kind_set(a.kind) if a.kind else {"thinking"}
+    db = open_claude_index()
+    names = claude_names(db)
+    tail = "AND ts >= ?" if a.since else ""
+    if kinds is not None:
+        tail += " AND kind IN ({})".format(",".join("?" * len(kinds)))
+    sql = """
+        SELECT session_id,msg_id,role,kind,ts,
+               snippet(msg, 0, '[', ']', '...', 18) AS sn
+        FROM msg
+        WHERE msg MATCH ?
+        {tail}
+        ORDER BY ts DESC
+        LIMIT ?
+    """.format(tail=tail)
+    params = [match]
+    if a.since:
+        params.append(a.since)
+    if kinds is not None:
+        params.extend(sorted(kinds))
+    params.append(a.limit)
+    try:
+        rows = db.execute(sql, params).fetchall()
+    except sqlite3.OperationalError as e:
+        sys.exit(f"query error: {e}")
+    if not rows:
+        print(f"no Claude matches for: {a.query}")
+        return
+
+    order, grouped = [], {}
+    for r in rows:
+        sid = r["session_id"]
+        if sid not in grouped:
+            grouped[sid] = []
+            order.append(sid)
+        grouped[sid].append(r)
+    out = [f'[Claude Code search: "{a.query}" — {len(rows)} hits in '
+           f'{len(order)} sessions]']
+    for sid in order:
+        hits = grouped[sid]
+        shown = hits[: a.per_session]
+        counts = {}
+        for r in shown:
+            counts[r["kind"]] = counts.get(r["kind"], 0) + 1
+        out.append(f"{claude_short(sid)}  {names.get(sid, '(untitled)')[:52]}  "
+                   f"{claude_tally(counts)}  ({len(hits)} hits)")
+        for r in shown:
+            sn = " ".join((r["sn"] or "").split())[:220]
+            out.append(f"  [{label(r['role'], r['kind'])}] {sn}")
+        if len(hits) > a.per_session:
+            out.append(f"  ... {len(hits) - a.per_session} more in this session")
+    emit("\n".join(out), a.budget)
+
+
+def cmd_claude_recent(a):
+    db = open_claude_index()
+    sql = """
+        SELECT c.session_id,c.name,c.pid,c.status,c.waiting_for,c.cwd,c.transcript,
+               i.mtime_ns,
+               (SELECT count(DISTINCT msg_id) FROM msg m
+                 WHERE m.session_id=c.session_id) n
+        FROM cc_session c JOIN ingest_state i ON i.path=c.transcript
+        WHERE i.skipped=0
+    """
+    params = []
+    if a.within is not None:
+        sql += " AND i.mtime_ns >= ?"
+        params.append(int((time.time() - a.within * 60) * 1e9))
+    sql += " ORDER BY i.mtime_ns DESC LIMIT ?"
+    params.append(a.limit)
+    rows = db.execute(sql, params).fetchall()
+    if not rows:
+        print("(no Claude sessions indexed)")
+        return
+
+    now = time.time()
+    out = []
+    for r in rows:
+        minutes = max(0, int((now - r["mtime_ns"] / 1e9) / 60))
+        if minutes < 1:
+            age = "now"
+        elif minutes < 120:
+            age = f"{minutes}m ago"
+        else:
+            age = f"{minutes // 60}h ago"
+        status = r["status"] or "(unknown)"
+        if r["waiting_for"]:
+            status += f"  ({r['waiting_for']})"
+        out.append(f"{claude_short(r['session_id'])}  {(r['name'] or '(untitled)')[:52]}\n"
+                   f"    {age:<8} {r['n']} msgs  {r['cwd']}\n"
+                   f"    pid={r['pid']}  {status}")
+    emit("\n".join(out), a.budget)
+
+
+def positive_int(s):
+    try:
+        v = int(s)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not an integer: {s!r}")
+    if v < 1:
+        raise argparse.ArgumentTypeError(f"must be >= 1, got {v}")
+    return v
+
+
+def main():
+    common = argparse.ArgumentParser(add_help=False)
+    # SUPPRESS so a --budget given BEFORE the subcommand survives the
+    # subparser's own parse (its default would otherwise clobber it).
+    common.add_argument("--budget", type=positive_int, default=argparse.SUPPRESS,
+                        help=f"max output chars (default {DEFAULT_BUDGET})")
+
+    p = argparse.ArgumentParser(description="fast cheap goose session recall",
+                                parents=[common])
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    r = sub.add_parser("recent", parents=[common], help="list recently active sessions")
+    r.add_argument("-l", "--limit", type=positive_int, default=10)
+    r.add_argument("--within", type=int, default=None,
+                   help="only sessions updated in the last N minutes")
+    r.add_argument("--exclude", action="append", default=[],
+                   help="skip a session id (repeatable, e.g. this session)")
+    r.set_defaults(fn=cmd_recent)
+
+    s = sub.add_parser("search", parents=[common], help="keyword search across history")
+    s.add_argument("query")
+    s.add_argument("-l", "--limit", type=positive_int, default=8)
+    s.add_argument("--since", type=int, default=None,
+                   help="only messages after this unix timestamp")
+    s.add_argument("--per-session", type=positive_int, default=4,
+                   help="max hits shown per session (default 4)")
+    s.add_argument("--kind", action="append", default=None, metavar="K",
+                   help="only one kind of block: text | thinking | tool "
+                        "(repeatable or comma-separated; default all)")
+    s.set_defaults(fn=cmd_search)
+
+    w = sub.add_parser("show", parents=[common], help="tail of one session")
+    w.add_argument("session_id")
+    w.add_argument("-n", "--lines", type=positive_int, default=12)
+    w.add_argument("--scan", type=positive_int, default=5000,
+                   help="max raw rows to scan back (default 5000)")
+    w.add_argument("--width", type=positive_int, default=200)
+    w.add_argument("--kind", action="append", default=None, metavar="K",
+                   help="only one kind of block: text | thinking | tool | all "
+                        "(repeatable or comma-separated; default all)")
+    w.set_defaults(fn=cmd_show)
+
+
+    cp = sub.add_parser("claude-pid", parents=[common], help="Claude session for a PID")
+    cp.add_argument("pid")
+    cp.set_defaults(fn=cmd_claude_pid)
+
+    cl = sub.add_parser("claude-live", parents=[common],
+                        help="tail a live Claude transcript without an index")
+    cl.add_argument("target", help="pid or session id")
+    cl.add_argument("-n", "--lines", type=positive_int, default=6)
+    cl.add_argument("--width", type=positive_int, default=200)
+    cl.set_defaults(fn=cmd_claude_live)
+
+    ct = sub.add_parser("claude-thinking", parents=[common],
+                        help="newest Claude thinking blocks from the index")
+    ct.add_argument("-n", "--lines", type=positive_int, default=10)
+    ct.add_argument("--session", default=None, help="restrict to a session id or pid")
+    ct.add_argument("--width", type=positive_int, default=200)
+    ct.set_defaults(fn=cmd_claude_thinking)
+
+    cs = sub.add_parser("claude-search", parents=[common],
+                        help="keyword search in Claude transcripts (thinking by default)")
+    cs.add_argument("query")
+    cs.add_argument("-l", "--limit", type=positive_int, default=8)
+    cs.add_argument("--kind", action="append", default=None, metavar="K",
+                    help="block kind: thinking (default) | text | tool | all")
+    cs.add_argument("--since", type=int, default=None,
+                    help="only blocks after this unix timestamp")
+    cs.add_argument("--per-session", type=positive_int, default=4,
+                    help="max hits shown per session (default 4)")
+    cs.set_defaults(fn=cmd_claude_search)
+
+    cr = sub.add_parser("claude-recent", parents=[common],
+                        help="list indexed Claude sessions with name and status")
+    cr.add_argument("-l", "--limit", type=positive_int, default=10)
+    cr.add_argument("--within", type=int, default=None,
+                    help="only transcripts modified in the last N minutes")
+    cr.set_defaults(fn=cmd_claude_recent)
+
+    a = p.parse_args()
+    if not hasattr(a, "budget"):
+        a.budget = DEFAULT_BUDGET
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()
