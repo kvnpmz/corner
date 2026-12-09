@@ -1,4 +1,4 @@
-PASS  fmt_900_30_h264_yuv420p_silent
+PASS  fmt_1800_60_h264_yuv420p_silent
 PASS  building_height_ge_12m
 PASS  sky_le_25pct_both_wides
 PASS  car_last_third_shot1
@@ -6,51 +6,60 @@ PASS  car_absent_first_10pct_shot1
 PASS  subject_90pct_shot2
 PASS  subject_travel_ge_12pct
 PASS  car_95pct_shot3
-PASS  driver_in_car_shot3
+FAIL  driver_in_car_shot3
+PASS  both_men_90pct_shot4
 PASS  five_figures_60pct_wides
 PASS  three_depth_bands
-PASS  sat_0.26_0.40
-PASS  p50_90_140
-PASS  flat_le_0.40
+FAIL  sat_0.26_0.40
+FAIL  p50_90_140
+FAIL  flat_le_0.40
 PASS  no_black_quad_shot2
 {
  "sat": [
-  0.261,
-  0.294
+  0.257,
+  0.286
  ],
  "p50": [
-  92.3,
-  137.7
+  95.1,
+  149.2
  ],
  "flat": [
-  0.1247,
-  0.2501
+  0.1274,
+  0.514
  ],
  "sky_s1": [
   0.1165,
   0.1165
  ],
  "sky_s3": [
-  0.1087,
-  0.1822
+  0.1086,
+  0.1821
  ],
  "car_s1_end": [
-  4230,
-  4230,
-  4230
+  3723,
+  3723,
+  3723
  ],
  "subj_found": [
-  11,
-  11
+  21,
+  21
  ],
- "travel": 0.145,
+ "travel": 0.136,
  "car_s3": [
   8,
   8
  ],
  "drv_s3": [
-  8,
+  4,
   8
+ ],
+ "s4_driver": [
+  20,
+  20
+ ],
+ "s4_carl": [
+  20,
+  20
  ],
  "fig5": [
   11,
@@ -66,4 +75,4 @@ PASS  no_black_quad_shot2
   17.25
  ]
 }
-gate: 15/15
+gate: 12/16

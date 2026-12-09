@@ -1,7 +1,7 @@
 export type Vec3 = [number, number, number];
 
 export const FPS = 30;
-export const FRAMES = 900;
+export const FRAMES = 1800;
 
 export function lensFov(mm: number): number {
   return (2 * Math.atan(12 / mm) * 180) / Math.PI;

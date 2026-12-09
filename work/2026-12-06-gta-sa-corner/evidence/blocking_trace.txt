@@ -1,0 +1,72 @@
+f   shot        walker x, z        yaw  drawn  travel   clip.  door  driver
+   0 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+  30 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+  60 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+  90 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 120 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 150 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 180 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 210 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 240 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 270 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 300 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 329 arrival       -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 330 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 360 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 390 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 415 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 420 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 450 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 480 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 510 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 540 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 570 walk          -7.05  -69.02       121.9  121.9     nan  Stand0    0.0 yes
+ 600 walk          -6.92  -69.10       121.9  121.9     122  Walk0     0.0 yes
+ 630 walk          -6.27  -69.50       121.9  121.9     122  Walk3     0.0 yes
+ 660 walk          -5.58  -69.83       114.4  114.4     114  Walk3     0.0 yes
+ 690 walk          -4.96  -70.25       144.3  144.3     144  Walk2     0.0 yes
+ 720 walk          -4.58  -70.90      -179.2 -179.2    -179  Walk1     0.0 yes
+ 750 walk          -4.59  -71.66      -179.2 -179.2    -179  Walk1     0.0 yes
+ 780 walk          -4.60  -72.20        81.3   81.3     nan  Reach0    0.0 yes
+ 810 walk          -4.60  -72.20        81.3   81.3     nan  Reach0   31.0 yes
+ 840 walk          -4.60  -72.20        81.3   81.3     nan  Reach0   62.0 yes
+ 870 walk          -4.60  -72.20        81.3   81.3     nan  Reach0   62.0 yes
+ 900 walk          -4.60  -72.20        81.3   81.3     nan  Reach0   62.0 yes
+ 930 walk          -4.14  -72.12         0.0    0.0      80  Drive0   62.0 yes
+ 959 walk          -3.72  -72.05         0.0    0.0     nan  Drive0    0.0 yes
+ 960 departure     -3.72  -72.05         0.0    0.0     nan  Drive0    0.0 yes
+ 990 departure     -3.72  -71.90         0.0    0.0     nan  Drive0    0.0 yes
+1020 departure     -3.72  -69.28         0.0    0.0     nan  Drive0    0.0 yes
+1050 departure     -3.72  -63.41         0.0    0.0     nan  Drive0    0.0 yes
+1080 departure     -3.72  -56.21         0.0    0.0     nan  Drive0    0.0 yes
+1110 departure     -3.72  -49.01         0.0    0.0     nan  Drive0    0.0 yes
+1140 departure     -3.72  -41.81         0.0    0.0     nan  Drive0    0.0 yes
+1170 departure     -3.72  -34.61         0.0    0.0     nan  Drive0    0.0 yes
+1200 dialogue      -3.72  -27.41         0.0    0.0     nan  Drive0    0.0 yes
+1230 dialogue      -3.72  -20.43         0.0    0.0     nan  Drive0    0.0 yes
+1260 dialogue      -3.72  -14.65         0.0    0.0     nan  Drive0    0.0 yes
+1290 dialogue      -3.72  -10.53         0.0    0.0     nan  Drive0    0.0 yes
+1320 dialogue      -3.72   -7.61         0.0    0.0     nan  Drive0    0.0 yes
+1350 dialogue      -3.72   -4.91         0.0    0.0     nan  Drive0    0.0 yes
+1380 dialogue      -3.72   -2.21         0.0    0.0     nan  Drive0    0.0 yes
+1410 dialogue      -3.72    0.49         0.0    0.0     nan  Drive0    0.0 yes
+1440 dialogue      -3.72    3.19         0.0    0.0     nan  Drive0    0.0 yes
+1470 dialogue      -3.72    5.89         0.0    0.0     nan  Drive0    0.0 yes
+1500 dialogue      -3.72    8.59         0.0    0.0     nan  Drive0    0.0 yes
+1530 dialogue      -3.72   11.29         0.0    0.0     nan  Drive0    0.0 yes
+1560 dialogue      -3.72   13.99         0.0    0.0     nan  Drive0    0.0 yes
+1590 dialogue      -3.72   16.69         0.0    0.0     nan  Drive0    0.0 yes
+1620 dialogue      -3.72   19.39         0.0    0.0     nan  Drive0    0.0 yes
+1650 dialogue      -3.72   22.09         0.0    0.0     nan  Drive0    0.0 yes
+1680 dialogue      -3.72   24.79         0.0    0.0     nan  Drive0    0.0 yes
+1710 dialogue      -3.72   27.49         0.0    0.0     nan  Drive0    0.0 yes
+1740 dialogue      -3.72   30.19         0.0    0.0     nan  Drive0    0.0 yes
+1770 dialogue      -3.72   32.89         0.0    0.0     nan  Drive0    0.0 yes
+1799 dialogue      -3.72   35.50         0.0    0.0     nan  Drive0    0.0 yes
+
+route     one straight leg 4.52 m (PATH 4.52), walked in 177 frames, total turning 73.9 deg (PATH's own)
+walk      171 moving frames, 12.0 deg worst DRAWN-facing error (plan <= 12, hard <= 20), 0 clip snaps; block speed 0.77 m/s (clip 0.682)
+seats     walker local x -0.42 (passenger -0.42), local z -0.05; driver dx +0.42
+door      shut -> open at f801, open 153 frames, shut by f956
+C3 PASS, C6 PASS, D1 PASS, D2 PASS, B5b FAIL, WALK PASS, DOOR PASS
+  B5b FAIL: 1 frames over 12 deg (worst 12.0 at f715)

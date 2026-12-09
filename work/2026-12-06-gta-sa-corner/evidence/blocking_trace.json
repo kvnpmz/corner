@@ -1,0 +1,16 @@
+{
+ "fails": [
+  "B5b FAIL: 1 frames over 12 deg (worst 12.0 at f715)"
+ ],
+ "worst_facing_deg": 12.002425532690735,
+ "walk_frames": 171,
+ "block_speed": 0.7671574795762497,
+ "door_open_frames": 153,
+ "walker_local": [
+  -0.41999999999999993,
+  -0.04999999999999716
+ ],
+ "route_m": 4.522853098993953,
+ "walk_len": 177,
+ "turning_deg": 73.87529867850782
+}

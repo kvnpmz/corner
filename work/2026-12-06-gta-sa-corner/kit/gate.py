@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 import metrics  # noqa: E402
 
 W, H = 720, 1280
-FRAMES = 900
+FRAMES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blocking.json')))['frames']
 STEP = 30
 
 def probe(path):
@@ -212,12 +212,10 @@ def main():
             ix0, iy0 = max(0, x0), max(0, y0)
             ix1, iy1 = min(W, x1), min(H, y1)
             inside = max(0, ix1 - ix0) * max(0, iy1 - iy0) / max(1, (x1 - x0) * (y1 - y0))
-        seat_local = (-0.35, 0.20 + 0.0, 0.16)
-        ca, sa = math.cos(cp[3]), math.sin(cp[3])
-        hx = cp[0] + seat_local[0] * ca + seat_local[2] * sa
-        hz = cp[2] - seat_local[0] * sa + seat_local[2] * ca
-        hb = box(data, f, (cp[0] + 0.34, cp[1] + 1.36, cp[2] + 0.16),
-                 0.16, 0.20, 0.16)
+        # driver's head: his drawn seat position (blocking driver_pos), head centre at car-local
+        # y 1.02 (cabin_rays: crown 1.19 under the 1.219 roof)
+        dp = data["driver_pos"][f]
+        hb = box(data, f, (dp[0], cp[1] + 0.92, dp[2]), 0.16, 0.20, 0.16)
         skin = 0.0
         if hb:
             frac, npx, _ = support(rgb, hb, 0.05)
@@ -269,6 +267,9 @@ def main():
     s1 = [r for r in rows if r["shot"] == "arrival"]
     s2 = [r for r in rows if r["shot"] == "walk"]
     s3 = [r for r in rows if r["shot"] == "departure"]
+    s4 = [r for r in rows if r["shot"] == "dialogue"]
+    drv_s4 = [r for r in s4 if r["skin"] >= 0.10]
+    hero_s4 = [r for r in s4 if r["hero"]]
     blocks = [b for b in scene["placed"] if b["kind"] == "block"]
     heights = sorted(b["sz"] for b in blocks)
     present_car_s1 = [r for r in s1 if r["car_frac"] > 0.5 and r["car_px"] > 900]
@@ -289,9 +290,9 @@ def main():
     p50s = [r["p50"] for r in rows]
     flats = [r["flat"] for r in rows]
     checks = {
-        "fmt_900_30_h264_yuv420p_silent": (
-            fmt["width"] == 720 and fmt["height"] == 1280 and fmt["frames"] == 900
-            and abs(fmt["duration"] - 30.0) < 0.02 and fmt["codec"] == "h264"
+        "fmt_1800_60_h264_yuv420p_silent": (
+            fmt["width"] == 720 and fmt["height"] == 1280 and fmt["frames"] == 1800 == FRAMES
+            and abs(fmt["duration"] - 60.0) < 0.02 and fmt["codec"] == "h264"
             and fmt["pix_fmt"] == "yuv420p" and fmt["audio"] == 0 and fmt["faststart"]),
         "building_height_ge_12m": heights[0] >= 12.0,
         "sky_le_25pct_both_wides": (all(r["sky"] <= 0.25 for r in s1)
@@ -305,6 +306,8 @@ def main():
         "subject_travel_ge_12pct": travel >= 0.12,
         "car_95pct_shot3": len(car_s3) / max(1, len(s3)) >= 0.95,
         "driver_in_car_shot3": len(drv_s3) / max(1, len(s3)) >= 0.90,
+        "both_men_90pct_shot4": (len(s4) > 0 and len(drv_s4) / len(s4) >= 0.90
+                                 and len(hero_s4) / len(s4) >= 0.90),
         "five_figures_60pct_wides": len(fig5) / max(1, len(wide)) >= 0.60,
         "three_depth_bands": bands >= {"near", "mid", "far"},
         "sat_0.26_0.40": 0.26 <= min(sats) and max(sats) <= 0.40,
@@ -320,6 +323,7 @@ def main():
                             car_s1_end=[r["car_px"] for r in lastthird],
                             subj_found=[len(subj2), len(s2)], travel=round(travel, 3),
                             car_s3=[len(car_s3), len(s3)], drv_s3=[len(drv_s3), len(s3)],
+                            s4_driver=[len(drv_s4), len(s4)], s4_carl=[len(hero_s4), len(s4)],
                             fig5=[len(fig5), len(wide)], bands=sorted(bands),
                             heights=[heights[0], heights[-1]]))
     js = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else \

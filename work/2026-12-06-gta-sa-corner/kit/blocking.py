@@ -25,8 +25,22 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 FPS = 30
 SH2, SH2_DUR = 330, 630            # shot 2 padded to 21 s (owner, 2026-12-08): wait + walk grow
 SH3 = SH2 + SH2_DUR
-FRAMES = SH3 + 240                 # shot 4 (600 frames) is appended in step 7
-SHOT_DEF = [("arrival", 0, SH2, 22.0), ("walk", SH2, SH2_DUR, 30.0), ("departure", SH3, 240, 24.0)]
+SH4 = SH3 + 240                    # shot 4, the dialogue: 20 s (owner, 2026-12-08)
+FRAMES = SH4 + 600                 # 1800 frames = 60.000 s
+SHOT4_LENS = 20.0
+SHOT_DEF = [("arrival", 0, SH2, 22.0), ("walk", SH2, SH2_DUR, 30.0), ("departure", SH3, 240, 24.0),
+            ("dialogue", SH4, 600, SHOT4_LENS)]
+
+# shot 4: the camera is bolted to the bonnet (PLAN-shot4-dashcam R1), car-local glTF metres, aimed
+# back at the two heads.  Solved from the measured seated heads (car-local z -0.24, x +-0.42, crown
+# 1.19): from z +1.55 the faces are 1.79 m away, both heads + margin need 1.2 m of 9:16 width ->
+# vfov 61.6 deg -> 20 mm.  (The plan's 18-20 mm at "the nose" was solved for the old car.)
+CAM4_LOCAL = (0.0, 1.30, 1.45)
+TGT4_LOCAL = (0.0, 0.95, -0.24)
+BOB_AMP, BOB_WAVE = 0.008, 2.6     # m; one bump per 2.6 m of road (the wheelbase), so the same
+                                   # road gives the same bump (PLAN-shot4-dashcam §4, the jolt)
+CRUISE4, EASE4 = 2.7, 4.0          # m/s, s: shot 4 eases from shot 3's 7.2 m/s; the street ends at
+                                   # forma y -46 (PLAN §2.9), and 20 s at 7.2 would run 144 m
 
 # the DRAWN walk: scratch/cast_export_local.py's Walk clip, 1.2 s, four keys 0.3 s apart.  Its
 # step (feet apart at the double-support keys Walk0/Walk2) is MEASURED below, two steps per
@@ -159,8 +173,18 @@ def car_progress(t):
     return d + vmax * y - 0.5 * (vmax / dec) * y * y
 
 def depart_state(t):
-    """shot 3: straight south from the bay and away down the street.
-    Returns (forma y, heading yaw in raea).  south is yaw PI."""
+    """shots 3 and 4: straight south from the bay and away down the street, t from shot 3's
+    start.  Past shot 3's 8 s the speed eases (cosine) from 7.2 m/s to CRUISE4 over EASE4 s and
+    holds - continuous in position and speed across the 3->4 cut.  Returns (forma y, yaw)."""
+    T3 = 240 / FPS
+    if t > T3:
+        y3, _ = depart_state(T3)
+        u, dv = t - T3, 7.2 - CRUISE4
+        if u < EASE4:
+            d = CRUISE4 * u + dv * (0.5 * u + (EASE4 / (2 * math.pi)) * math.sin(math.pi * u / EASE4))
+        else:
+            d = CRUISE4 * u + dv * 0.5 * EASE4
+        return y3 - d, CAR_YAW
     t0 = 0.7
     if t <= t0:
         return CAR_PARK[1], CAR_YAW
@@ -263,6 +287,18 @@ def build():
                 dang = DOOR_OPEN
             else:
                 dang = DOOR_OPEN * (1.0 - smooth((t - c0) / (c1 - c0)))
+        elif f >= SH4:
+            si = 3
+            t = (f - SH3) / FPS
+            y, caryaw = depart_state(t)
+            bob = BOB_AMP * math.sin(2 * math.pi * (CAR_PARK[1] - y) / BOB_WAVE)
+            carpos = raea(CAR_PARK[0], y, bob)
+            c = (carpos[0] + CAM4_LOCAL[0], CAM4_LOCAL[1] + bob, carpos[2] + CAM4_LOCAL[2])
+            tg = (carpos[0] + TGT4_LOCAL[0], TGT4_LOCAL[1] + bob, carpos[2] + TGT4_LOCAL[2])
+            manpos = (SEAT[0], seated_y("carl") + bob, -(y + SEAT[1] - CAR_PARK[1]))
+            manyaw = caryaw            # seated: faces the car's forward (Drive clip)
+            clip = "Drive"
+            drv = True
         else:
             si = 2
             t = (f - SH3) / FPS
@@ -279,7 +315,7 @@ def build():
         car.append([carpos[0], carpos[1], carpos[2], caryaw])
         door.append(dang if si == 1 else 0.0)
         dx, dz = car_local_to_forma(*DRIVER_LOCAL, car_y=-carpos[2])
-        drvpos.append([dx, seated_y("driver"), -dz])
+        drvpos.append([dx, seated_y("driver") + carpos[1], -dz])
         def pose_of(clipname, phase):
             if clipname == "Walk":
                 return "Walk%d" % (int(phase / (WALK_CYCLE / 4)) % 4)

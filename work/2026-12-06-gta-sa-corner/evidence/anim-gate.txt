@@ -7,7 +7,7 @@ B5  PASS  {"yaw_swing": 0.0}
 B6  PASS  {"hips": 4.5, "chest": 3.0, "arm": 21.77607172138052}
 B7  PASS  {"frac": 1.0}
 C1  PASS  {"roof": 1.219, "floor": 0.254, "carl": {"hip": 0.455, "soles": 0.3484327868418656, "hip_over_soles": 0.10656721315813439, "crown": 1.2810455748769825, "crown_above_hip": 0.8260455748769824, "crown_in_car": 1.1866}, "driver": {"hip": 0.44, "soles": 0.3369459916712546, "hip_over_soles": 0.1030540083287454, "crown": 1.2389447273802214, "crown_above_hip": 0.7989447273802215, "crown_in_car": 1.156}}
-C2  FAIL  {"carl": {"frames": 275, "outside_car_frames": 18, "min_gap_m": -1.0, "worst_frame": 925, "crown_local_xz": [-0.988, -0.336]}, "driver": {"frames": 1200, "outside_car_frames": 0, "min_gap_m": 0.0641, "worst_frame": 0, "crown_local_xz": [0.416, -0.234]}}
+C2  FAIL  {"carl": {"frames": 875, "outside_car_frames": 18, "min_gap_m": -1.0, "worst_frame": 925, "crown_local_xz": [-0.988, -0.336]}, "driver": {"frames": 1800, "outside_car_frames": 0, "min_gap_m": 0.0641, "worst_frame": 1260, "crown_local_xz": [0.416, -0.234]}}
 C3  PASS  {"walker_clip": "Walk", "note": "C3's in-shot half (walker removed at the sit) is blocking.py's"}
 C6  PASS  {"walker": "carl", "sitter": "driver", "roster": ["carl", "carl2", "lenny", "rosa", "rosa2", "wes"]}
 anim_gate: FAIL (11/12)
