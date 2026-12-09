@@ -56,8 +56,11 @@ def main():
     man_frames = [i for i in range(n) if vis[i].get("man_visible")]
     car_frames = [i for i in range(n) if vis[i].get("car_visible")]
     # after the sit he rides along, seated, in shots 3 and 4 (owner: both men visible)
-    if any(f < SH2 or (f >= SH3 and d["man"][f]["clip"] != "Drive") for f in man_frames):
-        die("C3", "walker drawn outside shot 2 other than seated in the car")
+    # shot 1 shows him waiting on his corner (owner, 2026-12-08); after the sit he rides along
+    # seated in shots 3 and 4 (owner: both men visible)
+    if any((f < SH2 and d["man"][f]["clip"] != "Stand") or
+           (f >= SH3 and d["man"][f]["clip"] != "Drive") for f in man_frames):
+        die("C3", "walker drawn outside shot 2 other than waiting (shot 1) or seated (3, 4)")
     drv_frames = [i for i in range(n) if d["driver"][i]]
     if not set(car_frames) <= set(drv_frames):
         die("C6", "driver missing on %d frames the car is in" % len(set(car_frames) - set(drv_frames)))

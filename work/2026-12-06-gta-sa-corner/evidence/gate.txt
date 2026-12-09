@@ -8,37 +8,37 @@ PASS  subject_travel_ge_12pct
 PASS  car_95pct_shot3
 FAIL  driver_in_car_shot3
 PASS  both_men_90pct_shot4
-PASS  five_figures_60pct_wides
-PASS  three_depth_bands
+FAIL  five_figures_60pct_wides
+FAIL  three_depth_bands
 FAIL  sat_0.26_0.40
-FAIL  p50_90_140
-FAIL  flat_le_0.40
+PASS  p50_90_140
+PASS  flat_le_0.40
 PASS  no_black_quad_shot2
 {
  "sat": [
-  0.257,
-  0.286
+  0.238,
+  0.319
  ],
  "p50": [
   95.1,
-  149.2
+  138.9
  ],
  "flat": [
-  0.1274,
-  0.514
+  0.1276,
+  0.2405
  ],
  "sky_s1": [
-  0.1165,
-  0.1165
+  0.0769,
+  0.0769
  ],
  "sky_s3": [
-  0.1086,
+  0.1085,
   0.1821
  ],
  "car_s1_end": [
-  3723,
-  3723,
-  3723
+  84564,
+  84564,
+  84564
  ],
  "subj_found": [
   21,
@@ -62,11 +62,10 @@ PASS  no_black_quad_shot2
   20
  ],
  "fig5": [
-  11,
+  0,
   11
  ],
  "bands": [
-  "far",
   "mid",
   "near"
  ],

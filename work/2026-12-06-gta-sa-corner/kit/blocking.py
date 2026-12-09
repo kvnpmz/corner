@@ -28,7 +28,7 @@ SH3 = SH2 + SH2_DUR
 SH4 = SH3 + 240                    # shot 4, the dialogue: 20 s (owner, 2026-12-08)
 FRAMES = SH4 + 600                 # 1800 frames = 60.000 s
 SHOT4_LENS = 20.0
-SHOT_DEF = [("arrival", 0, SH2, 22.0), ("walk", SH2, SH2_DUR, 30.0), ("departure", SH3, 240, 24.0),
+SHOT_DEF = [("arrival", 0, SH2, 30.0), ("walk", SH2, SH2_DUR, 30.0), ("departure", SH3, 240, 24.0),
             ("dialogue", SH4, 600, SHOT4_LENS)]
 
 # shot 4: the camera is bolted to the bonnet (PLAN-shot4-dashcam R1), car-local glTF metres, aimed
@@ -199,7 +199,9 @@ def depart_state(t):
 def raea(x, y, zup):
     return (x, zup, -y)
 
-SHOT1 = (raea(-10.6, 49.0, 1.80), raea(-1.0, 80.0, 2.30))
+# shot 1 is shot 2's setup seen catty-corner (owner, 2026-12-08): from the far (east) pavement,
+# north of him, looking south-west at the man waiting on his corner; the car comes down past the lens
+SHOT1 = (raea(1.5, 79.5, 1.65), raea(-5.6, 70.0, 1.25))
 SHOT2_KEYS = [
     (0.0, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
     (SH2_DUR / FPS, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
@@ -244,7 +246,6 @@ def build():
             manyaw = math.pi / 2
             clip = "Stand"
             drv = True                 # the driver is in the car whenever it is on screen
-            man_visible = False
             car_visible = f >= 66
         elif f < SH3:
             si = 1

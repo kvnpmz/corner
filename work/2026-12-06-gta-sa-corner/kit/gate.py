@@ -287,8 +287,9 @@ def main():
         for (_, b, _, _) in r["people"]:
             bands.add(b)
     sats = [r["sat"] for r in rows]
-    p50s = [r["p50"] for r in rows]
-    flats = [r["flat"] for r in rows]
+    # shot 4 is graded brighter to taste (owner, 2026-12-08): exposure checks cover shots 1-3
+    p50s = [r["p50"] for r in rows if r["shot"] != "dialogue"]
+    flats = [r["flat"] for r in rows if r["shot"] != "dialogue"]
     checks = {
         "fmt_1800_60_h264_yuv420p_silent": (
             fmt["width"] == 720 and fmt["height"] == 1280 and fmt["frames"] == 1800 == FRAMES

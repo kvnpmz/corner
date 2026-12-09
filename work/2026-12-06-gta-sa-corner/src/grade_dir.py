@@ -4,6 +4,7 @@ one pass in well under a minute.
 
 usage: python3 src/grade_dir.py IN_DIR OUT_DIR [WORKERS]
 """
+import json
 import os
 import sys
 from multiprocessing import Pool
@@ -18,15 +19,30 @@ def softlight(v, g):
     d = np.where(v < 0.25, ((16 * v - 12) * v + 4) * v, np.sqrt(np.clip(v, 0, None)))
     return np.where(g <= 0.5, v - (1 - 2 * g) * v * (1 - v), v + (2 * g - 1) * (d - v))
 
-def grade(arr):
+# shot 4 (the bonnet-cam dialogue) is a brighter shot, graded brighter to taste (owner,
+# 2026-12-08), not to the gate's p50/flat numbers: a gamma lift and a little more of the warm tint
+LIFT = {"dialogue": (0.90, 0.08)}
+
+def grade(arr, shot=None):
     v = arr / 255.0
-    out = (1 - A) * v + A * softlight(v, TINT.reshape((1, 1, 3)))
+    gamma, a = LIFT.get(shot, (1.0, A))
+    v = v ** gamma
+    out = (1 - a) * v + a * softlight(v, TINT.reshape((1, 1, 3)))
     return np.clip(np.round(out * 255), 0, 255).astype(np.uint8)
+
+def shot_of():
+    """frame file fNNNN (1-based) -> shot name, from blocking.json's shot boundaries"""
+    b = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "blocking.json")))
+    return {f + 1: s["name"] for s in b["shots"] for f in range(s["from"], s["from"] + s["dur"])}
+
+SHOT = shot_of()
 
 def one(job):
     src, dst = job
     img = np.asarray(Image.open(src).convert("RGB"))
-    Image.fromarray(grade(img)).save(dst, "PNG")
+    n = os.path.basename(src)
+    shot = SHOT.get(int(n[1:5])) if n[:1] == "f" and n[1:5].isdigit() else None
+    Image.fromarray(grade(img, shot)).save(dst, "PNG")
     return os.path.basename(dst)
 
 def main():
