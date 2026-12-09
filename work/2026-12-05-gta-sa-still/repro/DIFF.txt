@@ -1,7 +1,0 @@
-REPRO-1  re-run of the documented chain into repro/final.png
-  pixels                    1920000
-  identical pixels          100.0000 %
-  max channel difference    0 / 255
-  mean absolute difference  0.0000 / 255
-  pixels differing > 8/255  0.0000 %   (spec <= 1 %)
-  verdict                   PASS

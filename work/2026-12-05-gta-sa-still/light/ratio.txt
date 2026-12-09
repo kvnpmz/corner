@@ -1,5 +1,0 @@
-road window 620,760..1500,1180  grey px 329138
-lit   #6A675F  (before the grade #63625D)
-shade #3B3835  (before the grade #333333)
-sky fill / key = 0.282   (spec 0.25-0.35)
-luma lit 103  shade 57  (post-grade)

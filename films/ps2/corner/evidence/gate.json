@@ -1,0 +1,2212 @@
+{
+ "format": {
+  "width": 720,
+  "height": 1280,
+  "fps": "30/1",
+  "frames": 1710,
+  "duration": 57.0,
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "audio": 0,
+  "faststart": true
+ },
+ "checks": {
+  "fmt_1710_57_h264_yuv420p_silent": true,
+  "building_height_ge_12m": true,
+  "sky_le_25pct_both_wides": true,
+  "car_last_third_shot1": true,
+  "car_absent_first_10pct_shot1": true,
+  "subject_90pct_shot2": true,
+  "subject_travel_ge_12pct": true,
+  "both_men_90pct_shot4": true,
+  "five_figures_60pct_wides": false,
+  "three_depth_bands": false,
+  "sat_0.26_0.40": false,
+  "p50_90_140": true,
+  "flat_le_0.40": true,
+  "no_black_quad_shot2": true
+ },
+ "rows": [
+  {
+   "f": 0,
+   "shot": "arrival",
+   "sat": 0.315,
+   "p50": 120.2,
+   "flat": 0.1547,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 0,
+   "car_inside": 0.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.49
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 30,
+   "shot": "arrival",
+   "sat": 0.315,
+   "p50": 120.2,
+   "flat": 0.1541,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 0,
+   "car_inside": 0.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.49
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 60,
+   "shot": "arrival",
+   "sat": 0.315,
+   "p50": 120.2,
+   "flat": 0.1541,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 0,
+   "car_inside": 0.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.49
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 90,
+   "shot": "arrival",
+   "sat": 0.315,
+   "p50": 120.2,
+   "flat": 0.1541,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 0,
+   "car_inside": 0.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.49
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 120,
+   "shot": "arrival",
+   "sat": 0.315,
+   "p50": 120.2,
+   "flat": 0.1541,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 0,
+   "car_inside": 0.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.49
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 150,
+   "shot": "arrival",
+   "sat": 0.315,
+   "p50": 120.2,
+   "flat": 0.1541,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 0,
+   "car_inside": 0.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.49
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 180,
+   "shot": "arrival",
+   "sat": 0.315,
+   "p50": 120.2,
+   "flat": 0.1541,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 0,
+   "car_inside": 0.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.49
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 210,
+   "shot": "arrival",
+   "sat": 0.318,
+   "p50": 118.2,
+   "flat": 0.1878,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.65,
+   "car_px": 245412,
+   "car_inside": 0.79,
+   "car_dist": 0.1,
+   "skin": 0.866,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.49
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     1.0
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 240,
+   "shot": "arrival",
+   "sat": 0.319,
+   "p50": 115.8,
+   "flat": 0.1935,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.94,
+   "car_px": 84564,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.804,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.73
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 270,
+   "shot": "arrival",
+   "sat": 0.319,
+   "p50": 115.8,
+   "flat": 0.1964,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.939,
+   "car_px": 84564,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.791,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.72
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 300,
+   "shot": "arrival",
+   "sat": 0.319,
+   "p50": 115.8,
+   "flat": 0.1964,
+   "sky": 0.0769,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.939,
+   "car_px": 84564,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.791,
+   "people": [
+    [
+     "rosa",
+     "mid",
+     24.8,
+     0.72
+    ],
+    [
+     "lenny",
+     "near",
+     7.9,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.529
+  },
+  {
+   "f": 330,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.6,
+   "flat": 0.1284,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     43.0,
+     0.95
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.404
+  },
+  {
+   "f": 360,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.6,
+   "flat": 0.1284,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     43.8,
+     0.94
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.404
+  },
+  {
+   "f": 390,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.6,
+   "flat": 0.1283,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     44.5,
+     0.95
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.404
+  },
+  {
+   "f": 420,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.6,
+   "flat": 0.1284,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     45.3,
+     0.95
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.404
+  },
+  {
+   "f": 450,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.6,
+   "flat": 0.1284,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     46.1,
+     0.95
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.404
+  },
+  {
+   "f": 480,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.6,
+   "flat": 0.1284,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     46.8,
+     0.95
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.404
+  },
+  {
+   "f": 510,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.6,
+   "flat": 0.1284,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     47.6,
+     0.94
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.404
+  },
+  {
+   "f": 540,
+   "shot": "walk",
+   "sat": 0.257,
+   "p50": 138.5,
+   "flat": 0.1291,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     48.4,
+     0.91
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.411
+  },
+  {
+   "f": 570,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.7,
+   "flat": 0.1288,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.834,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.474,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     49.1,
+     0.88
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.45
+  },
+  {
+   "f": 600,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.7,
+   "flat": 0.128,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.827,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.5,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.99
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     49.9,
+     1.0
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.78
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.489
+  },
+  {
+   "f": 630,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.7,
+   "flat": 0.1278,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.924,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.974,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     50.7,
+     0.97
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.98
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.519
+  },
+  {
+   "f": 660,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.7,
+   "flat": 0.127,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.835,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     51.4,
+     0.94
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.77
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.532
+  },
+  {
+   "f": 690,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.7,
+   "flat": 0.1273,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.888,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.89,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     52.2,
+     0.94
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.97
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.524
+  },
+  {
+   "f": 720,
+   "shot": "walk",
+   "sat": 0.258,
+   "p50": 138.8,
+   "flat": 0.1282,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.883,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.938,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     53.0,
+     0.98
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     1.0
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.519
+  },
+  {
+   "f": 750,
+   "shot": "walk",
+   "sat": 0.259,
+   "p50": 138.8,
+   "flat": 0.1281,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.895,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 1.0,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     53.7,
+     0.96
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     1.0
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.519
+  },
+  {
+   "f": 780,
+   "shot": "walk",
+   "sat": 0.259,
+   "p50": 138.8,
+   "flat": 0.1292,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.962,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.0,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     54.5,
+     0.97
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     1.0
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.519
+  },
+  {
+   "f": 810,
+   "shot": "walk",
+   "sat": 0.259,
+   "p50": 138.8,
+   "flat": 0.1292,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.962,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.0,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     1.0
+    ],
+    [
+     "rosa2",
+     "far",
+     55.3,
+     0.9
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     1.0
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.519
+  },
+  {
+   "f": 840,
+   "shot": "walk",
+   "sat": 0.259,
+   "p50": 138.8,
+   "flat": 0.129,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.96,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.0,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     0.99
+    ],
+    [
+     "rosa2",
+     "far",
+     56.0,
+     0.98
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.99
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.519
+  },
+  {
+   "f": 870,
+   "shot": "walk",
+   "sat": 0.259,
+   "p50": 138.9,
+   "flat": 0.1294,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.991,
+   "car_px": 18421,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.0,
+   "people": [
+    [
+     "lenny",
+     "mid",
+     18.6,
+     0.85
+    ],
+    [
+     "wes",
+     "mid",
+     27.6,
+     0.99
+    ],
+    [
+     "rosa2",
+     "far",
+     56.8,
+     0.99
+    ],
+    [
+     "carl2",
+     "far",
+     65.7,
+     0.77
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.54
+  },
+  {
+   "f": 900,
+   "shot": "dialogue",
+   "sat": 0.24,
+   "p50": 157.5,
+   "flat": 0.4903,
+   "sky": 0.0626,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.999,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.821,
+   "people": [
+    [
+     "rosa",
+     "far",
+     31.6,
+     0.99
+    ],
+    [
+     "lenny",
+     "far",
+     50.1,
+     0.93
+    ],
+    [
+     "carl",
+     "mid",
+     17.4,
+     0.96
+    ],
+    [
+     "wes",
+     "far",
+     56.8,
+     0.61
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.332
+  },
+  {
+   "f": 930,
+   "shot": "dialogue",
+   "sat": 0.238,
+   "p50": 157.5,
+   "flat": 0.4965,
+   "sky": 0.071,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.999,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.822,
+   "people": [
+    [
+     "rosa",
+     "far",
+     38.5,
+     0.96
+    ],
+    [
+     "lenny",
+     "far",
+     57.1,
+     0.9
+    ],
+    [
+     "carl",
+     "mid",
+     23.0,
+     0.92
+    ],
+    [
+     "wes",
+     "far",
+     63.7,
+     0.64
+    ],
+    [
+     "rosa2",
+     "far",
+     96.9,
+     0.94
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 960,
+   "shot": "dialogue",
+   "sat": 0.239,
+   "p50": 156.5,
+   "flat": 0.5002,
+   "sky": 0.0749,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.989,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.822,
+   "people": [
+    [
+     "rosa",
+     "far",
+     44.1,
+     0.99
+    ],
+    [
+     "lenny",
+     "far",
+     62.8,
+     0.89
+    ],
+    [
+     "carl",
+     "mid",
+     27.6,
+     0.96
+    ],
+    [
+     "wes",
+     "far",
+     69.3,
+     0.63
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 990,
+   "shot": "dialogue",
+   "sat": 0.242,
+   "p50": 156.5,
+   "flat": 0.509,
+   "sky": 0.0808,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.988,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.824,
+   "people": [
+    [
+     "rosa",
+     "far",
+     48.0,
+     0.98
+    ],
+    [
+     "lenny",
+     "far",
+     66.7,
+     0.91
+    ],
+    [
+     "carl",
+     "far",
+     30.6,
+     0.96
+    ],
+    [
+     "wes",
+     "far",
+     73.2,
+     0.62
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1020,
+   "shot": "dialogue",
+   "sat": 0.243,
+   "p50": 156.5,
+   "flat": 0.5085,
+   "sky": 0.0847,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.988,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.82,
+   "people": [
+    [
+     "rosa",
+     "far",
+     50.6,
+     1.0
+    ],
+    [
+     "lenny",
+     "far",
+     69.3,
+     0.93
+    ],
+    [
+     "carl",
+     "far",
+     32.4,
+     0.9
+    ],
+    [
+     "wes",
+     "far",
+     75.8,
+     0.68
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1050,
+   "shot": "dialogue",
+   "sat": 0.242,
+   "p50": 156.5,
+   "flat": 0.5135,
+   "sky": 0.0867,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.991,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.824,
+   "people": [
+    [
+     "rosa",
+     "far",
+     53.0,
+     0.98
+    ],
+    [
+     "lenny",
+     "far",
+     71.7,
+     0.91
+    ],
+    [
+     "carl",
+     "far",
+     34.0,
+     0.88
+    ],
+    [
+     "wes",
+     "far",
+     78.2,
+     0.69
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1080,
+   "shot": "dialogue",
+   "sat": 0.244,
+   "p50": 157.2,
+   "flat": 0.5135,
+   "sky": 0.0895,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.988,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.821,
+   "people": [
+    [
+     "rosa",
+     "far",
+     55.4,
+     1.0
+    ],
+    [
+     "carl",
+     "far",
+     35.5,
+     0.72
+    ],
+    [
+     "wes",
+     "far",
+     80.6,
+     0.72
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1110,
+   "shot": "dialogue",
+   "sat": 0.245,
+   "p50": 157.2,
+   "flat": 0.5218,
+   "sky": 0.0957,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.988,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.823,
+   "people": [
+    [
+     "rosa",
+     "far",
+     57.8,
+     0.97
+    ],
+    [
+     "lenny",
+     "far",
+     76.5,
+     0.86
+    ],
+    [
+     "carl",
+     "far",
+     37.1,
+     0.79
+    ],
+    [
+     "wes",
+     "far",
+     83.0,
+     0.69
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1140,
+   "shot": "dialogue",
+   "sat": 0.246,
+   "p50": 157.2,
+   "flat": 0.525,
+   "sky": 0.1007,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.992,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.822,
+   "people": [
+    [
+     "rosa",
+     "far",
+     60.2,
+     0.96
+    ],
+    [
+     "lenny",
+     "far",
+     78.9,
+     0.79
+    ],
+    [
+     "carl",
+     "far",
+     38.7,
+     0.78
+    ],
+    [
+     "wes",
+     "far",
+     85.3,
+     0.71
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1170,
+   "shot": "dialogue",
+   "sat": 0.247,
+   "p50": 157.3,
+   "flat": 0.5256,
+   "sky": 0.0996,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.991,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.824,
+   "people": [
+    [
+     "rosa",
+     "far",
+     62.6,
+     0.98
+    ],
+    [
+     "carl",
+     "far",
+     40.3,
+     0.64
+    ],
+    [
+     "wes",
+     "far",
+     87.7,
+     0.69
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1200,
+   "shot": "dialogue",
+   "sat": 0.247,
+   "p50": 157.3,
+   "flat": 0.5252,
+   "sky": 0.0982,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.991,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.824,
+   "people": [
+    [
+     "rosa",
+     "far",
+     64.9,
+     0.98
+    ],
+    [
+     "carl",
+     "far",
+     41.9,
+     0.59
+    ],
+    [
+     "wes",
+     "far",
+     90.1,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1230,
+   "shot": "dialogue",
+   "sat": 0.249,
+   "p50": 157.2,
+   "flat": 0.5231,
+   "sky": 0.0968,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.994,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.821,
+   "people": [
+    [
+     "rosa",
+     "far",
+     67.3,
+     0.98
+    ],
+    [
+     "lenny",
+     "far",
+     86.1,
+     0.9
+    ],
+    [
+     "carl",
+     "far",
+     43.5,
+     0.63
+    ],
+    [
+     "wes",
+     "far",
+     92.5,
+     0.71
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1260,
+   "shot": "dialogue",
+   "sat": 0.25,
+   "p50": 157.3,
+   "flat": 0.5251,
+   "sky": 0.0958,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.993,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.823,
+   "people": [
+    [
+     "rosa",
+     "far",
+     69.7,
+     0.93
+    ],
+    [
+     "lenny",
+     "far",
+     88.5,
+     0.86
+    ],
+    [
+     "carl",
+     "far",
+     45.1,
+     0.65
+    ],
+    [
+     "wes",
+     "far",
+     94.9,
+     0.73
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1290,
+   "shot": "dialogue",
+   "sat": 0.25,
+   "p50": 157.5,
+   "flat": 0.521,
+   "sky": 0.0946,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.994,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.823,
+   "people": [
+    [
+     "rosa",
+     "far",
+     72.1,
+     0.96
+    ],
+    [
+     "carl",
+     "far",
+     46.7,
+     0.63
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1320,
+   "shot": "dialogue",
+   "sat": 0.25,
+   "p50": 157.5,
+   "flat": 0.5224,
+   "sky": 0.0935,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.994,
+   "car_px": 60480,
+   "car_inside": 1.0,
+   "car_dist": 0.2,
+   "skin": 0.822,
+   "people": [
+    [
+     "rosa",
+     "far",
+     74.5,
+     0.94
+    ],
+    [
+     "carl",
+     "far",
+     48.3,
+     0.69
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.331
+  },
+  {
+   "f": 1350,
+   "shot": "dialogue",
+   "sat": 0.247,
+   "p50": 157.5,
+   "flat": 0.5221,
+   "sky": 0.0896,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.996,
+   "car_px": 60144,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.82,
+   "people": [
+    [
+     "rosa",
+     "far",
+     76.9,
+     0.95
+    ],
+    [
+     "lenny",
+     "far",
+     95.7,
+     1.0
+    ],
+    [
+     "carl",
+     "far",
+     49.9,
+     0.49
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.336
+  },
+  {
+   "f": 1380,
+   "shot": "dialogue",
+   "sat": 0.238,
+   "p50": 157.5,
+   "flat": 0.5275,
+   "sky": 0.0804,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.991,
+   "car_px": 60840,
+   "car_inside": 1.0,
+   "car_dist": 0.3,
+   "skin": 0.944,
+   "people": [
+    [
+     "rosa",
+     "far",
+     79.3,
+     1.0
+    ],
+    [
+     "carl",
+     "far",
+     51.5,
+     0.84
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.35
+  },
+  {
+   "f": 1410,
+   "shot": "dialogue",
+   "sat": 0.225,
+   "p50": 143.2,
+   "flat": 0.528,
+   "sky": 0.0598,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.866,
+   "car_px": 61740,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.727,
+   "people": [
+    [
+     "rosa",
+     "far",
+     81.7,
+     0.2
+    ],
+    [
+     "carl",
+     "far",
+     53.1,
+     0.28
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.369
+  },
+  {
+   "f": 1440,
+   "shot": "dialogue",
+   "sat": 0.207,
+   "p50": 115.2,
+   "flat": 0.5356,
+   "sky": 0.0319,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.773,
+   "car_px": 62988,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.451,
+   "people": [
+    [
+     "carl",
+     "far",
+     54.8,
+     0.76
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.396
+  },
+  {
+   "f": 1470,
+   "shot": "dialogue",
+   "sat": 0.203,
+   "p50": 99.6,
+   "flat": 0.5951,
+   "sky": 0.0,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.566,
+   "car_px": 65136,
+   "car_inside": 1.0,
+   "car_dist": 0.1,
+   "skin": 0.461,
+   "people": [
+    [
+     "rosa",
+     "far",
+     86.5,
+     0.65
+    ],
+    [
+     "carl",
+     "far",
+     56.4,
+     1.0
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.41
+  },
+  {
+   "f": 1500,
+   "shot": "dialogue",
+   "sat": 0.202,
+   "p50": 95.2,
+   "flat": 0.6369,
+   "sky": 0.0,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.431,
+   "car_px": 67146,
+   "car_inside": 1.0,
+   "car_dist": 0.0,
+   "skin": 0.402,
+   "people": [],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.421
+  },
+  {
+   "f": 1530,
+   "shot": "dialogue",
+   "sat": 0.167,
+   "p50": 87.2,
+   "flat": 0.7146,
+   "sky": 0.0,
+   "subj_h": 0.195,
+   "subj_x": 0.938,
+   "car_frac": 0.409,
+   "car_px": 69174,
+   "car_inside": 1.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [
+    [
+     "carl",
+     "far",
+     59.6,
+     0.6
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.451
+  },
+  {
+   "f": 1560,
+   "shot": "dialogue",
+   "sat": 0.134,
+   "p50": 86.5,
+   "flat": 0.7505,
+   "sky": 0.0,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.29,
+   "car_px": 70300,
+   "car_inside": 1.0,
+   "car_dist": 0.0,
+   "skin": 0.525,
+   "people": [
+    [
+     "carl",
+     "far",
+     61.2,
+     0.41
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.471
+  },
+  {
+   "f": 1590,
+   "shot": "dialogue",
+   "sat": 0.133,
+   "p50": 86.5,
+   "flat": 0.7484,
+   "sky": 0.0854,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.276,
+   "car_px": 70300,
+   "car_inside": 1.0,
+   "car_dist": 0.0,
+   "skin": 0.467,
+   "people": [
+    [
+     "carl",
+     "far",
+     62.8,
+     0.12
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.475
+  },
+  {
+   "f": 1620,
+   "shot": "dialogue",
+   "sat": 0.134,
+   "p50": 86.5,
+   "flat": 0.7455,
+   "sky": 0.0854,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.277,
+   "car_px": 70300,
+   "car_inside": 1.0,
+   "car_dist": 0.0,
+   "skin": 0.468,
+   "people": [
+    [
+     "carl",
+     "far",
+     64.4,
+     0.15
+    ]
+   ],
+   "black": 0,
+   "hero": true,
+   "hero_x": 0.475
+  },
+  {
+   "f": 1650,
+   "shot": "black",
+   "sat": 0.0,
+   "p50": 0.0,
+   "flat": 1.0,
+   "sky": 0.0,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 70300,
+   "car_inside": 1.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [],
+   "black": 1,
+   "hero": false,
+   "hero_x": null
+  },
+  {
+   "f": 1680,
+   "shot": "black",
+   "sat": 0.0,
+   "p50": 0.0,
+   "flat": 1.0,
+   "sky": 0.0,
+   "subj_h": 0.0,
+   "subj_x": 0.5,
+   "car_frac": 0.0,
+   "car_px": 70300,
+   "car_inside": 1.0,
+   "car_dist": 0.0,
+   "skin": 0.0,
+   "people": [],
+   "black": 1,
+   "hero": false,
+   "hero_x": null
+  }
+ ],
+ "summary": {
+  "sat": [
+   0.133,
+   0.319
+  ],
+  "p50": [
+   115.8,
+   138.9
+  ],
+  "flat": [
+   0.127,
+   0.1964
+  ],
+  "sky_s1": [
+   0.0769,
+   0.0769
+  ],
+  "car_s1_end": [
+   84564,
+   84564,
+   84564
+  ],
+  "subj_found": [
+   19,
+   19
+  ],
+  "travel": 0.136,
+  "s4_driver": [
+   24,
+   25
+  ],
+  "s4_carl": [
+   25,
+   25
+  ],
+  "fig5": [
+   0,
+   11
+  ],
+  "bands": [
+   "mid",
+   "near"
+  ],
+  "heights": [
+   14.05,
+   17.25
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+PASS  fmt_1710_57_h264_yuv420p_silent
+PASS  building_height_ge_12m
+PASS  sky_le_25pct_both_wides
+PASS  car_last_third_shot1
+PASS  car_absent_first_10pct_shot1
+PASS  subject_90pct_shot2
+PASS  subject_travel_ge_12pct
+PASS  both_men_90pct_shot4
+FAIL  five_figures_60pct_wides
+FAIL  three_depth_bands
+FAIL  sat_0.26_0.40
+PASS  p50_90_140
+PASS  flat_le_0.40
+PASS  no_black_quad_shot2
+{
+ "sat": [
+  0.133,
+  0.319
+ ],
+ "p50": [
+  115.8,
+  138.9
+ ],
+ "flat": [
+  0.127,
+  0.1964
+ ],
+ "sky_s1": [
+  0.0769,
+  0.0769
+ ],
+ "car_s1_end": [
+  84564,
+  84564,
+  84564
+ ],
+ "subj_found": [
+  19,
+  19
+ ],
+ "travel": 0.136,
+ "s4_driver": [
+  24,
+  25
+ ],
+ "s4_carl": [
+  25,
+  25
+ ],
+ "fig5": [
+  0,
+  11
+ ],
+ "bands": [
+  "mid",
+  "near"
+ ],
+ "heights": [
+  14.05,
+  17.25
+ ]
+}
+gate: 11/14
