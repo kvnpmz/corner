@@ -114,3 +114,13 @@ kphone.txt
 /archive/gta-sa-system-spec/**
 # archived 2026-12-07: finished one-off scratch - r3, final, r12a, r12b, fcmp, walkaudit, prune
 /archive/tmp-2026-12-07-dead/**
+
+# third-party tool clones (upstream repos, not ours)
+/tools/agent-vision-toolkit/
+/tools/blender-modeler/
+/tools/makehuman/
+# third-party skills: symlinks into tools/ or upstream copies
+/.agents/skills/forma
+/.agents/skills/make-the-film
+/.agents/skills/rea-video
+/.agents/skills/watch-skill/
