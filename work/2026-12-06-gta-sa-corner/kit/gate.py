@@ -286,14 +286,14 @@ def main():
     for r in wide:
         for (_, b, _, _) in r["people"]:
             bands.add(b)
-    sats = [r["sat"] for r in rows]
+    sats = [r["sat"] for r in rows if r["shot"] != "black"]
     # shot 4 is graded brighter to taste (owner, 2026-12-08): exposure checks cover shots 1-3
-    p50s = [r["p50"] for r in rows if r["shot"] != "dialogue"]
-    flats = [r["flat"] for r in rows if r["shot"] != "dialogue"]
+    p50s = [r["p50"] for r in rows if r["shot"] not in ("dialogue", "black")]
+    flats = [r["flat"] for r in rows if r["shot"] not in ("dialogue", "black")]
     checks = {
-        "fmt_1800_60_h264_yuv420p_silent": (
-            fmt["width"] == 720 and fmt["height"] == 1280 and fmt["frames"] == 1800 == FRAMES
-            and abs(fmt["duration"] - 60.0) < 0.02 and fmt["codec"] == "h264"
+        "fmt_1710_57_h264_yuv420p_silent": (
+            fmt["width"] == 720 and fmt["height"] == 1280 and fmt["frames"] == 1710 == FRAMES
+            and abs(fmt["duration"] - 57.0) < 0.02 and fmt["codec"] == "h264"
             and fmt["pix_fmt"] == "yuv420p" and fmt["audio"] == 0 and fmt["faststart"]),
         "building_height_ge_12m": heights[0] >= 12.0,
         "sky_le_25pct_both_wides": (all(r["sky"] <= 0.25 for r in s1)
@@ -305,8 +305,7 @@ def main():
                                             for r in first10),
         "subject_90pct_shot2": len(subj2) / max(1, len(s2)) >= 0.90,
         "subject_travel_ge_12pct": travel >= 0.12,
-        "car_95pct_shot3": len(car_s3) / max(1, len(s3)) >= 0.95,
-        "driver_in_car_shot3": len(drv_s3) / max(1, len(s3)) >= 0.90,
+        # (the departure shot was dropped, owner 2026-12-09: no shot-3 checks)
         "both_men_90pct_shot4": (len(s4) > 0 and len(drv_s4) / len(s4) >= 0.90
                                  and len(hero_s4) / len(s4) >= 0.90),
         "five_figures_60pct_wides": len(fig5) / max(1, len(wide)) >= 0.60,
@@ -320,10 +319,10 @@ def main():
                summary=dict(sat=[min(sats), max(sats)], p50=[min(p50s), max(p50s)],
                             flat=[min(flats), max(flats)],
                             sky_s1=[min(r["sky"] for r in s1), max(r["sky"] for r in s1)],
-                            sky_s3=[min(r["sky"] for r in s3), max(r["sky"] for r in s3)],
+                            
                             car_s1_end=[r["car_px"] for r in lastthird],
                             subj_found=[len(subj2), len(s2)], travel=round(travel, 3),
-                            car_s3=[len(car_s3), len(s3)], drv_s3=[len(drv_s3), len(s3)],
+                            
                             s4_driver=[len(drv_s4), len(s4)], s4_carl=[len(hero_s4), len(s4)],
                             fig5=[len(fig5), len(wide)], bands=sorted(bands),
                             heights=[heights[0], heights[-1]]))

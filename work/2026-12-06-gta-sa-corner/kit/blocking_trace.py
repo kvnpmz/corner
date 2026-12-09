@@ -7,7 +7,7 @@ then the verdicts:
 
   C3   the walker is not drawn in any shot but 2 (removed at the sit) and appears once per seat
   C6   the driver is in the car in every frame the car is in, and never moving
-  D1   shot durations 330 / 630 / 240 / 600 = 1800 frames = 60.000 s
+  D1   shot durations 330 / 570 / 750 / 60(black) = 1710 frames = 57.000 s
   D2   the walker sits in the PASSENGER seat (car-local -SEAT_DX) and the driver in the
        driver's seat (+0.34), both from car_box.seat
   B5b  while he walks, the DRAWN facing (= -yaw, the rig's forward being -z) is within 12 deg of
@@ -47,10 +47,10 @@ def main():
     end2 = SH2 + dur2
 
     durs = [s["dur"] for s in shots]
-    if durs != [330, 630, 240, 600] or n != 1800:
-        die("D1", "shots %s, frames %d (expected [330, 630, 240, 600] / 1800)" % (durs, n))
-    if abs(n / float(d["fps"]) - 60.0) > 0.02:
-        die("D1", "duration %.4f s, expected 60.000" % (n / float(d["fps"])))
+    if durs != [330, 570, 750, 60] or n != 1710:
+        die("D1", "shots %s, frames %d (expected [330, 570, 750, 60] / 1710)" % (durs, n))
+    if abs(n / float(d["fps"]) - 57.0) > 0.02:
+        die("D1", "duration %.4f s, expected 57.000" % (n / float(d["fps"])))
 
     vis = d["cam"]
     man_frames = [i for i in range(n) if vis[i].get("man_visible")]

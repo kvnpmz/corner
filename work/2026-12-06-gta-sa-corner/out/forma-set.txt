@@ -1,4 +1,4 @@
-OK [672.37ms] parts=1486
+OK [479.09ms] parts=1486
 - asphalt: V=41 F=74 WT=ok NM=0 B=0 g=0 vol=2021.630 bbox=[-45.01,-46.03,-0.40]..[45.02,185.98,0.00] size=[90.04,232.01,0.40]
   tags: back(6) bottom(11) front(21) left(12) right(12) top(12)
 - awning__0: V=64 F=48 WT=ok NM=0 B=0 g=0 vol=3.273 bbox=[-6.98,-39.64,3.69]..[17.82,31.58,3.75] size=[24.80,71.22,0.07]

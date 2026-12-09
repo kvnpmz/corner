@@ -23,13 +23,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 
 FPS = 30
-SH2, SH2_DUR = 330, 630            # shot 2 padded to 21 s (owner, 2026-12-08): wait + walk grow
-SH3 = SH2 + SH2_DUR
-SH4 = SH3 + 240                    # shot 4, the dialogue: 20 s (owner, 2026-12-08)
-FRAMES = SH4 + 600                 # 1800 frames = 60.000 s
+SH2, SH2_DUR = 330, 570            # shot 2: 19 s; the wait cut by 2 s so Part One is 30 s (owner, 2026-12-09)
+SH3 = SH2 + SH2_DUR                # the departure shot is dropped (owner, 2026-12-09): not in the script
+SH4 = SH3                          # the dialogue follows the door slam directly
+SH4_DUR = 750                      # 25 s, cut to the measured VO (audio/vo, owner 2026-12-09)
+BLACK = 60                         # 2 s cut to black, then the film ends
+FRAMES = SH4 + SH4_DUR + BLACK     # 1710 frames = 57.000 s
 SHOT4_LENS = 20.0
-SHOT_DEF = [("arrival", 0, SH2, 30.0), ("walk", SH2, SH2_DUR, 30.0), ("departure", SH3, 240, 24.0),
-            ("dialogue", SH4, 600, SHOT4_LENS)]
+DEPART_T0 = 8.0                    # the dialogue's car clock starts where the dropped shot 3 ended
+SHOT_DEF = [("arrival", 0, SH2, 30.0), ("walk", SH2, SH2_DUR, 30.0),
+            ("dialogue", SH4, SH4_DUR, SHOT4_LENS), ("black", SH4 + SH4_DUR, BLACK, SHOT4_LENS)]
+# the end zoom (owner, 2026-12-09): after the last line the bonnet cam pushes in on the passenger,
+# 20 mm -> ZOOM_LENS, the aim sliding onto his face, and holds there, too close, to the cut
+ZOOM_T0, ZOOM_T1 = 14.0, 22.5      # s from the dialogue's start: after L3 ends (~13.3 s), 2.5 s hold
+ZOOM_LENS = 95.0
+ZOOM_TGT_LOCAL = (-0.42, 1.02, -0.24)   # passenger's face, car-local (seat x, seated eye height)
 
 # shot 4: the camera is bolted to the bonnet (PLAN-shot4-dashcam R1), car-local glTF metres, aimed
 # back at the two heads.  Solved from the measured seated heads (car-local z -0.24, x +-0.42, crown
@@ -39,7 +47,7 @@ CAM4_LOCAL = (0.0, 1.30, 1.45)
 TGT4_LOCAL = (0.0, 0.95, -0.24)
 BOB_AMP, BOB_WAVE = 0.008, 2.6     # m; one bump per 2.6 m of road (the wheelbase), so the same
                                    # road gives the same bump (PLAN-shot4-dashcam §4, the jolt)
-CRUISE4, EASE4 = 2.7, 4.0          # m/s, s: shot 4 eases from shot 3's 7.2 m/s; the street ends at
+CRUISE4, EASE4 = 2.4, 4.0          # m/s, s: shot 4 eases from shot 3's 7.2 m/s; the street ends at
                                    # forma y -46 (PLAN §2.9), and 20 s at 7.2 would run 144 m
 
 # the DRAWN walk: scratch/cast_export_local.py's Walk clip, 1.2 s, four keys 0.3 s apart.  Its
@@ -289,13 +297,17 @@ def build():
             else:
                 dang = DOOR_OPEN * (1.0 - smooth((t - c0) / (c1 - c0)))
         elif f >= SH4:
-            si = 3
-            t = (f - SH3) / FPS
+            si = 2 if f < SH4 + SH4_DUR else 3
+            t = (min(f, SH4 + SH4_DUR - 1) - SH4) / FPS + DEPART_T0
             y, caryaw = depart_state(t)
             bob = BOB_AMP * math.sin(2 * math.pi * (CAR_PARK[1] - y) / BOB_WAVE)
             carpos = raea(CAR_PARK[0], y, bob)
             c = (carpos[0] + CAM4_LOCAL[0], CAM4_LOCAL[1] + bob, carpos[2] + CAM4_LOCAL[2])
-            tg = (carpos[0] + TGT4_LOCAL[0], TGT4_LOCAL[1] + bob, carpos[2] + TGT4_LOCAL[2])
+            zk = smooth((t - DEPART_T0 - ZOOM_T0) / (ZOOM_T1 - ZOOM_T0))
+            tl = tuple(lerp(TGT4_LOCAL[i], ZOOM_TGT_LOCAL[i], zk) for i in range(3))
+            tg = (carpos[0] + tl[0], tl[1] + bob, carpos[2] + tl[2])
+            # zoom linear in field of view, not focal length, so the push reads even
+            lens_f = 12 / math.tan(lerp(math.atan(12 / SHOT4_LENS), math.atan(12 / ZOOM_LENS), zk))
             manpos = (SEAT[0], seated_y("carl") + bob, -(y + SEAT[1] - CAR_PARK[1]))
             manyaw = caryaw            # seated: faces the car's forward (Drive clip)
             clip = "Drive"
@@ -312,6 +324,7 @@ def build():
             clip = "Drive"
             drv = True
         cam.append({"cam": c, "target": tg, "shot": si,
+                    "lens": lens_f if f >= SH4 else SHOT_DEF[si][3],
                     "man_visible": man_visible, "car_visible": car_visible})
         car.append([carpos[0], carpos[1], carpos[2], caryaw])
         door.append(dang if si == 1 else 0.0)
@@ -403,7 +416,7 @@ def box_on_screen(data, f, centre, half_w, height, half_l=None, yaw=0.0,
             for dz in (-hl, hl):
                 rr = (dx * ca + dz * sa, dy, -dx * sa + dz * ca)
                 q = project((centre[0] + rr[0], centre[1] + rr[1], centre[2] + rr[2]),
-                            c["cam"], c["target"], shot["lens"], w, h)
+                            c["cam"], c["target"], c["lens"], w, h)
                 if q:
                     pts.append(q)
     if not pts:

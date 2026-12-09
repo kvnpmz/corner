@@ -140,14 +140,15 @@ function Crowd({ f }: { f: number }) {
 
 function Scene({ f, shotIdx }: { f: number; shotIdx: number }) {
   const k = DATA.cam[f];
-  const shot = SHOTS[shotIdx];
+  const lens: number = k.lens ?? SHOTS[shotIdx].lens;
   const m = DATA.man[f];
+  if (SHOTS[shotIdx].name === "black") return <AbsoluteFill style={{ background: "#000000" }} />;
   return (
     <AbsoluteFill style={{ background: "#B4BBC1" }}>
       <Camera3d transform={Transform.fromXyz(...(k.cam as V3)).lookingAt(k.target)}
-        projection={{ Perspective: { fov: (lensFov(shot.lens) * Math.PI) / 180 } }} />
+        projection={{ Perspective: { fov: (lensFov(lens) * Math.PI) / 180 } }} />
       <ToneMapping mode="none" />
-      <Sky cam={k.cam} target={k.target} lens={shot.lens} />
+      <Sky cam={k.cam} target={k.target} lens={lens} />
       <Lights />
       <Street />
       {k.car_visible && <CarAt f={f} />}
@@ -155,7 +156,7 @@ function Scene({ f, shotIdx }: { f: number; shotIdx: number }) {
         <Model name="man" src={staticFile(`cast/carl_${m.pose}.glb`)}
           position={m.pos as V3} rotation={[0, m.yaw, 0]} />
       )}
-      {(shotIdx === 2 || DATA.driver[f]) && <Driver f={f} />}
+      {DATA.driver[f] && <Driver f={f} />}
       <Crowd f={f} />
     </AbsoluteFill>
   );

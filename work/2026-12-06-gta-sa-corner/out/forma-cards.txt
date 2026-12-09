@@ -1,4 +1,4 @@
-OK [17.21ms] parts=563
+OK [8.70ms] parts=563
 - palm_frond__1000: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.023 bbox=[-6.52,86.38,5.33]..[-4.90,88.25,6.32] size=[1.62,1.87,1.00]
   tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
 - palm_frond__1001: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.026 bbox=[-6.18,86.23,6.63]..[-4.81,88.11,7.67] size=[1.37,1.88,1.04]
