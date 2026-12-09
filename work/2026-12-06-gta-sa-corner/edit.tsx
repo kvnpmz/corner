@@ -97,12 +97,11 @@ function CarAt({ f }: { f: number }) {
   );
 }
 
-function Driver({ f, yaw }: { f: number; yaw: number }) {
-  const c = DATA.car[f];
+function Driver({ f }: { f: number }) {
+  // seated on the road-side (LHD) seat, blocking.json's per-frame position on the car's floor
   return (
-    <Model name="driver" src={staticFile("cast/driver.glb")} animation="Drive"
-      position={[c[0] + 0.34, -0.10, c[2] + 0.16]}
-      rotation={[0, yaw + Math.PI, 0]} />
+    <Model name="driver" src={staticFile("cast/driver_Drive0.glb")}
+      position={DATA.driver_pos[f] as V3} rotation={[0, DATA.car[f][3], 0]} />
   );
 }
 
@@ -139,7 +138,7 @@ function Scene({ f, shotIdx }: { f: number; shotIdx: number }) {
         <Model name="man" src={staticFile(`cast/carl_${m.pose}.glb`)}
           position={m.pos as V3} rotation={[0, m.yaw, 0]} />
       )}
-      {(shotIdx === 2 || DATA.driver[f]) && <Driver f={f} yaw={DATA.car[f][3]} />}
+      {(shotIdx === 2 || DATA.driver[f]) && <Driver f={f} />}
       <Crowd f={f} />
     </AbsoluteFill>
   );

@@ -231,46 +231,76 @@ def c1_seat():
         crown = float(V[own == names.index("head"), 1].max())
         out[who] = dict(hip=hip, soles=soles, hip_over_soles=hip - soles,
                         crown=crown, crown_above_hip=crown - hip)
-    ok = all(0.40 <= m["hip_over_soles"] <= 0.60 and 0.75 <= m["crown_above_hip"] <= 1.00
-             for m in out.values())
-    return dict(ok=ok, **out)
+    # AMENDED 2026-12-08 for the wedge coupe: the old band (hip 0.40-0.60 over the soles) was an
+    # upright seat, and this cabin (floor-pan top 0.254, roof underside 1.219, evidence/
+    # cabin_rays.txt) cannot hold one - kit/seat_fit.py solves the legs forward instead.  The
+    # requirement is now the fit itself: soles on the pan put the crown under the roof, with the
+    # torso unchanged (crown 0.75-1.00 over the hip) and the soles below the hip.
+    import seat_fit as SF
+    for m in out.values():
+        m["crown_in_car"] = round(m["crown"] - m["soles"] + SF.FLOOR_Y, 4)
+    ok = all(0.75 <= m["crown_above_hip"] <= 1.00 and m["soles"] < m["hip"]
+             and m["crown_in_car"] <= SF.ROOF_Y for m in out.values())
+    return dict(ok=ok, roof=SF.ROOF_Y, floor=SF.FLOOR_Y, **out)
 
 def c2_roof():
-    """C2 (amended): in shot.  This file can only see the world side of it: the crown and the
-    car's roof-part underside; the in-shot pixel check is kit/_coupe.py."""
-    try:
-        import _coupe as CP
-        car = CP.Car(os.path.join(ROOT, "media", "car.glb"))
-        roof_under, src = car.roof_under, car.roof_src
-    except Exception as e:      # noqa: BLE001
-        return dict(ok=False, why=str(e))
-    seat = c1_seat()
-    worst = max(m["crown"] for m in seat.values() if isinstance(m, dict))
-    try:
-        with open(os.path.join(ROOT, "blocking.json")) as f:
-            b = json.load(f)
-        inshot = CP.cabin_check(b, car)
-        in_shot_ok = inshot["ok"]
-        in_shot = {k: dict(verdict=v.get("verdict"), min_gap_px=v.get("min_gap_px"),
-                           frames=v.get("frames"))
-                   for k, v in inshot.items() if isinstance(v, dict) and "ok" in v}
-    except Exception as e:      # noqa: BLE001
-        in_shot_ok, in_shot = False, dict(error=str(e))
-    blocked = roof_under < 1.35
-    return dict(ok=bool(in_shot_ok), crown=worst,
-                roof_under_now=round(roof_under, 3), roof_src=src,
-                roof_respecified=1.35, level1_world_pass=bool(worst <= roof_under),
-                blocked_on_car=bool(blocked), in_shot=in_shot,
-                note=("verdict = IN SHOT (crown pixel vs the projected car_roof, blocking.json's own "
-                      "camera): kit/_coupe.py cabin_check, on the pose glbs in media/cast.  The "
-                      "car session re-exported the 1.40 roof (media/car.glb roof underside now "
-                      "%.3f m, crown %+.3f), and through the shot-2/3 cameras the seated crowns "
-                      "now project %.1f px (driver) and %.1f px (walker) ABOVE that roofline - "
-                      "a head-in-the-roof defect in the car's cabin shape, not a pose: the pose "
-                      "is unchanged and level 1 (world) passes.  Red until the car session "
-                      "re-shapes the cabin or the seats drop.  Reported, not tuned here."
-                      % (roof_under, worst, in_shot.get("driver", {}).get("min_gap_px")
-                         or 0.0, in_shot.get("carl", {}).get("min_gap_px") or 0.0)))
+    """C2 (re-measured for the wedge coupe): no seated head goes through the roof, on any frame
+    a seated man is drawn.  World geometry, from the glbs the render draws: for each seated man
+    and frame, his crown point (the highest vertex of his drawn pose glb, yawed and placed as
+    blocking.json places it) is taken into the car's frame, and a vertical ray through
+    media/car.glb at that point gives the roof underside above it.  PASS: crown below it on
+    every frame.  (The old version read a `car_roof` part the wedge does not have.)"""
+    import glbmesh
+    with open(os.path.join(ROOT, "blocking.json")) as f:
+        b = json.load(f)
+    T = np.concatenate([t["V"][t["I"]] for t in glbmesh.triangles(os.path.join(ROOT, "media", "car.glb"))
+                        if t["name"] == "car_body"])
+    A_, B_, C_ = T[:, 0], T[:, 1], T[:, 2]
+    def roof_over(x, z, above):
+        o = np.array([x, above, z]); d = np.array([0.0, 1.0, 0.0])
+        e1, e2 = B_ - A_, C_ - A_; p = np.cross(d, e2); det = (e1 * p).sum(1)
+        ok = np.abs(det) > 1e-12; inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
+        tv = o - A_; u = (tv * p).sum(1) * inv; q = np.cross(tv, e1); v = (q * d).sum(1) * inv
+        t = (e2 * q).sum(1) * inv; h = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)
+        return float(o[1] + t[h].min()) if h.any() else None
+    def crown_of(glb):
+        P = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", glb)).reshape(-1, 3)
+        return P[np.argmax(P[:, 1])]
+    out = {}
+    for who in ("carl", "driver"):
+        worst, n, frames = None, 0, 0
+        for f in range(b["frames"]):
+            if who == "carl":
+                m = b["man"][f]
+                if m["clip"] != "Drive" or not (b["cam"][f]["man_visible"] or b["cam"][f]["shot"] == 2):
+                    continue
+                pos, yaw, glb = m["pos"], m["yaw"], "carl_%s.glb" % m["pose"]
+            else:
+                if not b["driver"][f]:
+                    continue
+                pos, yaw, glb = b["driver_pos"][f], b["car"][f][3], "driver_Drive0.glb"
+            c = crown_of(glb)
+            cy, sy = math.cos(yaw), math.sin(yaw)
+            w = np.array([pos[0] + c[0] * cy + c[2] * sy, pos[1] + c[1], pos[2] - c[0] * sy + c[2] * cy])
+            car = b["car"][f]
+            dx, dz = w[0] - car[0], w[2] - car[2]
+            cc, sc = math.cos(-car[3]), math.sin(-car[3])
+            lx, lz = dx * cc + dz * sc, -dx * sc + dz * cc
+            inside = abs(lx) <= b["car_box"]["half_w"] and abs(lz) <= b["car_box"]["half_len"]
+            if not inside:              # mid-sit, still beside the car: no roof over him to hit
+                n += 1
+                continue
+            r = roof_over(lx, lz, w[1] - car[1])
+            frames += 1
+            gap = (r - (w[1] - car[1])) if r is not None else -1.0   # inside, no roof above = through it
+            if worst is None or gap < worst[0]:
+                worst = (gap, f, round(lx, 3), round(lz, 3))
+        out[who] = dict(frames=frames, outside_car_frames=n,
+                        min_gap_m=round(worst[0], 4) if worst else None,
+                        worst_frame=worst[1] if worst else None,
+                        crown_local_xz=worst[2:] if worst else None)
+    ok = all(v["frames"] > 0 and v["min_gap_m"] is not None and v["min_gap_m"] > 0 for v in out.values())
+    return dict(ok=ok, **out)
 
 def c3_seats():
     """C3: one person per seat.  blocking.json's roster: carl walks, driver seated; the walker

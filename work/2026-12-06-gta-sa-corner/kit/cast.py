@@ -847,6 +847,21 @@ class Figure:
             self.W[vi, tgt] += self.W[vi, ri]
             self.W[vi, ri] = 0.0
             self.J[vi][self.J[vi] == ri] = tgt
+        # the trouser crotch hangs 0.275 m below the hip joint (the era's cut) and rode the hips
+        # rigidly: seated, it stayed hanging under the level thighs.  Below the hip it blends into
+        # the thigh on its own side (both at the midline), fully so 0.20 m down.
+        hip_y = self.bone_pos[hi][1]
+        trou = np.zeros(len(self.V), bool)
+        trou[np.unique(self.F[self.FM == MATIDX["trousers"]])] = True
+        tl, tr = names.index("thigh.L"), names.index("thigh.R")
+        for vi in np.where(trou & (self.W[:, hi] > 0.5) & (self.V[:, 1] < hip_y - 0.03))[0]:
+            k = min(1.0, (hip_y - self.V[vi, 1]) / 0.20)
+            x = self.V[vi, 0]
+            fl = 1.0 if x > 0.01 else (0.0 if x < -0.01 else 0.5)
+            wh = self.W[vi, hi]
+            self.W[vi, hi] = wh * (1 - k)
+            self.W[vi, tl] += wh * k * fl
+            self.W[vi, tr] += wh * k * (1 - fl)
         shoe = np.zeros(len(self.V), bool)
         shoe[np.unique(self.F[self.FM == MATIDX["shoe"]])] = True
         for side, sg in (("L", 1.0), ("R", -1.0)):

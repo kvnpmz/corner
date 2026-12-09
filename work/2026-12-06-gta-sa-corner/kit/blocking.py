@@ -65,6 +65,12 @@ CAR_L, CAR_W, CAR_H = _car_box()
 DOOR_HINGE = (-0.955, 0.0, 0.40)     # car-local glTF, car/cut_west_door.py's printed hinge
 DOOR_OPEN = 62.0                     # deg, +Y opens the -x leaf outward (render-verified)
 SEAT_LOCAL = (-0.42, -0.05)          # passenger: car-local x (kerb side), z over the seat deck
+DRIVER_LOCAL = (0.42, -0.05)         # LHD: the driver on the road side (+x)
+FLOOR_Y = 0.254                      # floor-pan top, evidence/cabin_rays.txt (kit/seat_fit.py)
+
+def seated_y(glb):
+    """raea y of a seated figure's origin: its drawn Drive0 soles on the car's floor pan."""
+    return FLOOR_Y - pose_min_y(glb, "Drive0")
 
 PATH = [
     (-7.05, 69.02, 0.16),
@@ -197,7 +203,7 @@ def keyed(keys, t):
 
 def build():
     shots = [{"name": n, "from": f, "dur": d, "lens": lens} for (n, f, d, lens) in SHOT_DEF]
-    cam, car, man, driver, door = [], [], [], [], []
+    cam, car, man, driver, door, drvpos = [], [], [], [], [], []
     crowd = {c[0]: [] for c in CROWD}
 
     for f in range(FRAMES):
@@ -213,7 +219,7 @@ def build():
             manpos = raea(*START)
             manyaw = math.pi / 2
             clip = "Stand"
-            drv = False
+            drv = True                 # the driver is in the car whenever it is on screen
             man_visible = False
             car_visible = f >= 66
         elif f < SH3:
@@ -238,15 +244,14 @@ def build():
             else:
                 k = min(1.0, (t - S0) / SIT_T) ** 1.6
                 pos = PATH[-1]
-                m = (lerp(raea(*pos)[0], SEAT[0], k), 0.0,
+                m = (lerp(raea(*pos)[0], SEAT[0], k), seated_y("carl"),
                      lerp(raea(*pos)[2], -SEAT[1], k))
-                m = (m[0], lerp(0.0, SEAT[2], k), m[2])
                 clip = "Drive"
             if t < S0:
                 m = raea(pos[0], pos[1], pos[2])
             manpos = m
-            manyaw = math.pi / 2
-            drv = t >= S0 + 0.7
+            manyaw = caryaw            # seated: faces the car's forward (Drive clip)
+            drv = True
             # the door: shut until his hand is on it, open through the sit, shut before he settles
             o0, o1 = W1 + 1.0, W1 + 1.6
             c0, c1 = S0 + SIT_T + 0.05, S0 + SIT_T + 0.45
@@ -265,15 +270,16 @@ def build():
             carpos = raea(CAR_PARK[0], y, 0.0)
             c = raea(-2.40, y + 9.0, 1.78)
             tg = raea(-3.30, y - 0.5, 1.00)
-            manpos = (SEAT[0], SEAT[2], -(y + SEAT[1] - CAR_PARK[1]))
-            manyaw = math.pi / 2
+            manpos = (SEAT[0], seated_y("carl"), -(y + SEAT[1] - CAR_PARK[1]))
+            manyaw = caryaw            # seated: faces the car's forward (Drive clip)
             clip = "Drive"
             drv = True
-            man_visible = False
         cam.append({"cam": c, "target": tg, "shot": si,
                     "man_visible": man_visible, "car_visible": car_visible})
         car.append([carpos[0], carpos[1], carpos[2], caryaw])
         door.append(dang if si == 1 else 0.0)
+        dx, dz = car_local_to_forma(*DRIVER_LOCAL, car_y=-carpos[2])
+        drvpos.append([dx, seated_y("driver"), -dz])
         def pose_of(clipname, phase):
             if clipname == "Walk":
                 return "Walk%d" % (int(phase / (WALK_CYCLE / 4)) % 4)
@@ -293,6 +299,7 @@ def build():
     face_and_ground(man, car)
     return {"fps": FPS, "frames": FRAMES, "shots": shots, "cam": cam, "car": car,
             "man": man, "driver": driver, "crowd": crowd, "door": door,
+            "driver_pos": drvpos,
             "cast": {c[0]: {"glb": c[1], "clip": c[6]} for c in CROWD},
             "car_box": {"half_len": CAR_L / 2, "half_w": CAR_W / 2, "height": CAR_H,
                         "door": {"part": "car_door_w", "hinge": DOOR_HINGE, "open_deg": DOOR_OPEN},

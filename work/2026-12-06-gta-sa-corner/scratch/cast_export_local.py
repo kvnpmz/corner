@@ -418,7 +418,10 @@ def pose_bone_matrices(clip, t):
     return worlds
 
 
-def seated_matrices(fig):
+SEAT_LEGS = (90.0, -52.0, 0.0, 26.0)  # thigh, shin, foot, recline (deg): kit/seat_fit.py - lowest vertex and soles on the pan 0.254, crown 1.203 < roof 1.219
+
+
+def seated_matrices(fig, legs=None):
     """the SEATED pose: kit/animate.py's sit rig (hips on a 0.45 m seat for a 1.80 m figure),
     scaled to this figure, and MIRRORED front-to-back: that rig's knees go to -z, but the exported
     figure faces +z (render-verified, scratch/swap/yawf_sheet.png).  S M S with S = diag(1,1,-1)
@@ -428,7 +431,22 @@ def seated_matrices(fig):
     hands = 1.0 if fig.name == "driver" else 0.0
     S = np.diag([1.0, 1.0, -1.0, 1.0])
     out = []
-    for M in A.seated_world(A.sit_key(0.0, 0.0, hands)):
+    key = A.sit_key(0.0, 0.0, hands)
+    if legs is None:
+        legs = SEAT_LEGS
+    if legs is not None:                       # kit/seat_fit.py's solve for the car's own cabin
+        th, sh, ft = legs[:3]
+        if len(legs) > 3:                      # seat-back recline (hips x-rotation, deg)
+            key["hips"] = (legs[3], 0.0, 0.0)
+            # the head comes back level, so the gaze is forward through the windscreen, not up
+            # at the roof: neck + head take the recline back between them
+            key["neck"] = (-0.4 * legs[3], key["neck"][1], key["neck"][2])
+            key["head"] = (-0.6 * legs[3], key["head"][1], key["head"][2])
+        for side, sgn in (("L", 1.0), ("R", -1.0)):
+            key["thigh." + side] = (sgn * th, 0.0, 0.0)
+            key["shin." + side] = (sgn * sh, 0.0, 0.0)
+            key["foot." + side] = (sgn * ft, 0.0, 0.0)
+    for M in A.seated_world(key):
         M2 = S @ np.asarray(M, float) @ S
         M2[:3, 3] *= k
         out.append(M2)
