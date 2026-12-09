@@ -4,6 +4,7 @@ import {
 import { Entity, Model, Shadows, ToneMapping } from "raea/3d";
 import { Card, SkyMaterial, Surface } from "./src/textures";
 import { StandardMaterial } from "raea/pbr";
+import { Srgba } from "raea/color";
 import { AmbientLight, DirectionalLight } from "raea/light";
 import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
@@ -72,16 +73,32 @@ function Street() {
   );
 }
 
+// the car's glass (car/interior.py puts it on `carglass`): nearly clear so the men read through
+// it, a dark green-grey tint (a light tint washed the cabin to milk), a little gloss (target:
+// windshield_scene.jpg).  alpha_mode="Blend" with the alpha IN base_color - the film's old
+// {{ Blend: 0.45 }} was not an alpha at all, which is why the glass always rendered opaque.
+export const GLASS_ALPHA = 0.22;
+function Glass() {
+  return (
+    <StandardMaterial material="carglass" base_color={Srgba.hex("#3E4C4A").with_alpha(GLASS_ALPHA)} alpha_mode="Blend"
+      perceptual_roughness={0.18} metallic={0} reflectance={0.15} />
+  );
+}
+
 // the wedge coupe: body (aperture cut) + the passenger door leaf, whose glb origin IS the hinge
 // (car/cut_west_door.py), swung about +Y by blocking.json's per-frame door angle.
 function CarBody({ door }: { door: number }) {
   const h = DATA.car_box.door.hinge as V3;
   return (
     <>
-      <Model name="car" src={staticFile("car.glb")} />
+      <Model name="car" src={staticFile("car.glb")}>
+        <Glass />
+      </Model>
       <Entity transform={Transform.fromXyz(...h)
         .withRotation(Quat.fromEuler("XYZ", 0, (door * Math.PI) / 180, 0))}>
-        <Model name="car_door_w" src={staticFile("car_door_w.glb")} allowOverlap />
+        <Model name="car_door_w" src={staticFile("car_door_w.glb")} allowOverlap>
+          <Glass />
+        </Model>
       </Entity>
     </>
   );

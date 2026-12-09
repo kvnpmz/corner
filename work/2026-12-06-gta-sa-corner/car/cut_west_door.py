@@ -2,7 +2,7 @@
 
     blender -b -P car/cut_west_door.py -- car/wedge_source.glb car/
 
-Writes car/car_body.glb (the car, aperture cut, jamb, hinge barrel) and car/car_door_w.glb (the
+Writes car/car_body_cut.glb (the car, aperture cut, jamb, hinge barrel) and car/car_door_w_cut.glb (the
 leaf alone, its ORIGIN ON THE HINGE LINE so the engine swings it with one Y rotation).
 
 All numbers are glTF metres (x across, y up, z along; the wedge's FRONT IS +z, verified by render
@@ -106,8 +106,8 @@ def export(path, objs):
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True,
                               export_vertex_color="ACTIVE", export_apply=True)
 others = [o for o in bpy.data.objects if o is not leaf]
-export(OUT + "/car_body.glb", others)
+export(OUT + "/car_body_cut.glb", others)
 # the leaf alone, at the world origin == its hinge: un-parent and zero its location
 leaf.parent = None; loc = leaf.location.copy(); leaf.location = (0, 0, 0)
-export(OUT + "/car_door_w.glb", [leaf])
+export(OUT + "/car_door_w_cut.glb", [leaf])
 print("hinge in car frame (glTF x,y,z)", (loc.x, loc.z, -loc.y))
