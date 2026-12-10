@@ -53,4 +53,25 @@ POSES = {
         "upperarm01.L": (4, 0, -9), "lowerarm01.L": (-8, 0, 0),
         **curl("R", 28), **curl("L", 18),
     },
+    "sit_booth": {
+        "upperleg01.L": (-85, 0, -3), "upperleg01.R": (-85, 0, 3),
+        "lowerleg01.L": (85, 0, 0), "lowerleg01.R": (85, 0, 0),
+        "spine03": (6, 0, 0),
+        "neck01": (4, 0, 0), "head": (2, 0, 0),
+        "jaw": (-4, 0, 0),
+        "upperarm01.R": (-9, 35, 24), "lowerarm01.R": (-12, 30, 0),
+        "upperarm01.L": (-7, -31, -22), "lowerarm01.L": (-17, -35, 0),
+        **curl("R", 30), **curl("L", 30),
+    },
+
+    "stand_booth": {
+        "upperleg01.L": (-4, 0, -3), "lowerleg01.L": (5, 0, 0),
+        "upperleg01.R": (2, 0, 4), "lowerleg01.R": (1, 0, 0),
+        "spine01": (1, 0, 2), "spine03": (1, 0, -2),
+        "neck01": (2, 0, 0), "head": (2, 0, -3),
+        "jaw": (-3, 0, 0),
+        "upperarm01.R": (4, 0, 38), "lowerarm01.R": (-10, 0, 0),
+        "upperarm01.L": (4, 0, -38), "lowerarm01.L": (-10, 0, 0),
+        **curl("R", 22), **curl("L", 22),
+    },
 }

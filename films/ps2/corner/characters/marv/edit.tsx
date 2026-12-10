@@ -154,12 +154,12 @@ function Still() {
         <DepthOfField focal_distance={dist} aperture_f_stops={11} />
       </Camera3d>
       <ToneMapping mode="agx" exposure={-0.9} />
-      <AmbientOcclusion quality="high" />
+      {/* AO off */}
       <AntiAliasing mode="smaa" />
       <Bloom intensity={0.15} threshold={0.9} />
       <AmbientLight color="#c9d3e0" brightness={1400} />
       <DirectionalLight color="#fff3e4" illuminance={13000}
-        transform={Transform.fromXyz(-4, 5, 3).lookingAt([0, 0, 0])} shadow_maps_enabled />
+        transform={Transform.fromXyz(-4, 5, 3).lookingAt([0, 0, 0])}/>
       <Shadows distance={20} mapSize={4096} />
       <Box at={[0, -0.05, -2]} half={[20, 0.05, 20]} color="#5e8f3a" tex="p_lawn" tile={2.4} />
       <Hedge />

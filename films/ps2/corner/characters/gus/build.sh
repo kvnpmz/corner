@@ -4,11 +4,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 RAEA=/workspace/tools/raea-dist/raea/bin/raea
 
-export SKINMUL="0.80,0.68,0.60"
-export SKINSAT="0.45"
-export HAIRCOL="#b98a3f"
-export TEECOL="#e9e6de"
-export PRINTMUL="0.20"
+
+export SKINSAT="${SKINSAT:-0.45}"
+export HAIRCOL="${HAIRCOL:-#b98a3f}"
+export TEECOL="${TEECOL:-#e9e6de}"
+export PRINTMUL="${PRINTMUL:-0.20}"
 
 HSTYLE=short TUFTS=0 "$RAEA" blender run blend/hair.py blend/scalp.npz blend/hair.npz
 

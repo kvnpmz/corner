@@ -1,16 +1,8 @@
 #!/usr/bin/env bash
-
+# Bake the posed characters with the approved look (look.env). Poses: sit_car stand_door sit_booth stand_booth
 set -euo pipefail
 cd "$(dirname "$0")"
-RAEA=/workspace/tools/raea-dist/raea/bin/raea
-
-export SKINMUL="0.80,0.68,0.60"
-export SKINSAT="0.45"
-export HAIRCOL="#b98a3f"
-export TEECOL="#e9e6de"
-export PRINTMUL="0.20"
-
-for p in sit_car stand_door; do
+source ./look.env
+for p in ${POSES_TO_BUILD:-sit_booth stand_booth}; do
   (cd kit && HAIRMESH=../blend/hair.npz python3 hero.py "$p" real)
-  "$RAEA" render "pose_$p.tsx" -o "out/pose_$p.png" --frame 0
 done

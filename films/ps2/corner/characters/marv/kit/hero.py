@@ -102,6 +102,13 @@ def apply_targets(v):
             v[d[:, 0].astype(int)] += w * d[:, 1:4]
     return v
 
+
+def _spot(tag, a):
+    if os.environ.get("SPOT"):
+        r = np.asarray(a)[575:615, 880:920].reshape(-1, np.asarray(a).shape[-1]).mean(0)
+        o = np.asarray(a)[575:615, 780:820].reshape(-1, np.asarray(a).shape[-1]).mean(0)
+        print("SPOT", tag, np.round(r, 3), "ref", np.round(o, 3))
+
 def tris(quads):
     out = []
     for f in quads:
@@ -290,9 +297,10 @@ def main():
     if STYLE == "real":
 
         zc = 0.33 + 0.22 * smoothstep(7.35, 7.7, y)
-        btop = eye_y - 0.98 + 0.34 * smoothstep(0.25, 0.65, ax) + 0.7 * smoothstep(0.9, 0.55, z) * smoothstep(0.5, 0.65, ax)
-        beard = smoothstep(btop + 0.04, btop - 0.06, y) * smoothstep(zc - 0.08, zc + 0.06, z)
+        btop = eye_y - 0.98 + float(os.environ.get("BEARDTOP", "0")) + 0.34 * smoothstep(0.25, 0.65, ax) + 0.7 * smoothstep(0.9, 0.55, z) * smoothstep(0.5, 0.65, ax)
+        beard = smoothstep(btop + 0.04, btop - 0.06, y) * smoothstep(zc - 0.08, zc - 0.08 + float(os.environ.get("BEARDFADE", "0.14")), z)
         jl = eye_y - 1.1 + 0.15 * smoothstep(0.3, 0.68, ax) + 0.1 * smoothstep(0.5, 0.0, z)
+        jl = jl + float(os.environ.get("BEARDLIFT", "0"))
         beard *= smoothstep(jl - 0.06, jl + 0.04, y) * smoothstep(-0.75, -0.45, n[:, 1])
     if os.environ.get("DBG"):
         print('ear z', z[ear].min(), z[ear].max(), 'ear y', y[ear].min(), y[ear].max(), 'ear outer pts z', np.percentile(z[ear & (ax > 0.75)], [5, 50, 95]) if (ear & (ax>0.75)).any() else None)
@@ -301,7 +309,7 @@ def main():
             sel = b & (np.abs(z - zz) < 0.1); print(' z', zz, 'beard ymin', y[sel].min() if sel.any() else None, 'ax', ax[sel].mean() if sel.any() else None)
     if STYLE == "real":
         beard *= ~lips
-        beard = beard * 0.0
+        beard = beard * float(os.environ.get("BEARD", "0"))
     else:
         beard *= smoothstep(7.1, 7.28, y) * smoothstep(-0.6, -0.3, n[:, 1]) * ~lips
 
@@ -309,7 +317,15 @@ def main():
             * smoothstep(eye_y - 1.05, eye_y - 0.90, y) * smoothstep(eye_y - 0.30, eye_y - 0.45, y) * head)
     beard = np.maximum(beard, sb_b)
     beard = beard * smoothstep(0.15, 0.35, z)
-    beard = beard * 0.0
+    beard = beard * float(os.environ.get("BEARD", "0"))
+    _ms = float(os.environ.get("MUSTACHE", "0"))
+    if _ms > 0:
+        _ly = eye_y - 0.90
+        _w = float(os.environ.get("MUSTW", "0.30"))
+        _lo = float(os.environ.get("MUSTLO", "0.03")); _hi = float(os.environ.get("MUSTHI", "0.17"))
+        mus = (smoothstep(_w, _w - 0.08, ax) * smoothstep(_ly + _lo - 0.03, _ly + _lo + 0.03, y)
+               * smoothstep(_ly + _hi + 0.03, _ly + _hi - 0.03, y) * smoothstep(0.95, 1.12, z))
+        beard = np.maximum(beard, _ms * mus)
 
     bx = ax - 0.31
     brow_top = eye_y + 0.27 - 0.06 * smoothstep(0.0, 0.2, bx)
@@ -326,6 +342,22 @@ def main():
     hem_y = rig.head["foot.L"][1]
     shorts = smoothstep(0.30, 0.62, wleg[keep]) * smoothstep(1.18, 1.06, y) * smoothstep(hem_y - 0.14, hem_y + 0.02, y)
 
+    if os.environ.get("DIMINFO"):
+        print("DIM bones", [b for b in rig.head if ("leg" in b or "foot" in b or "upperarm" in b or "lowerarm" in b)])
+        for _nm in ("upperleg01.L", "lowerleg01.L", "foot.L", "upperarm01.L", "lowerarm01.L"):
+            if _nm in rig.head: print("DIM joint", _nm, np.round(rig.head[_nm], 2))
+        for _y0 in np.arange(0.9, 6.6, 0.6):
+            _s = (tee > 0.5) & (y >= _y0) & (y < _y0 + 0.6) & (ax < 1.7)
+            if _s.any(): print("DIM torso y", round(float(_y0), 1), "maxax", round(float(ax[_s].max()), 2), "z", round(float(z[_s].min()), 2), round(float(z[_s].max()), 2))
+        for _y0 in np.arange(-7.4, 1.2, 1.0):
+            _s = (shorts > 0.5) & (y >= _y0) & (y < _y0 + 1.0) & (x > 0.02)
+            if _s.any(): print("DIM leg y", round(float(_y0), 1), "x", round(float(x[_s].min()), 2), round(float(x[_s].max()), 2), "z", round(float(z[_s].min()), 2), round(float(z[_s].max()), 2))
+    if os.environ.get("MASKINFO"):
+        for _nm, _mk in (("tee", tee), ("shorts", shorts)):
+            _sel = _mk > 0.5
+            print("MASK", _nm, int(_sel.sum()), "of", len(_sel), "y", round(float(y[_sel].min()), 2), round(float(y[_sel].max()), 2), "ax", round(float(ax[_sel].max()), 2), "z", round(float(z[_sel].min()), 2), round(float(z[_sel].max()), 2))
+        print("MASK body y", round(float(y.min()), 2), round(float(y.max()), 2), "hem_y", round(float(hem_y), 2))
+        _both = (tee > 0.5) & (shorts > 0.5); print("MASK overlap", int(_both.sum()))
     off = lift + 0.02 * beard + 0.006 * brow + 0.05 * tee + 0.06 * shorts
     posed = mp.vertices + mp.vertex_normals * off[:, None]
     if STYLE == "real":
@@ -341,7 +373,7 @@ def main():
         wr = np.sin(y * 9.0 + 1.3 * np.sin(x * 3.1 + ph[0]) + ph[1]) * (0.6 + 0.4 * np.sin(x * 5.3 + ph[2]))
         sleeve = smoothstep(1.55, 1.75, ax) * smoothstep(6.2, 5.6, y)
         sr = np.sin(ax * 14.0 + 2 * np.sin(z * 4 + ph[3]))
-        fdisp = (0.16 * wr * (0.35 + 0.65 * belly) + 0.05 * belly + 0.035 * sr * sleeve) * tee
+        fdisp = (0.16 * wr * (0.35 + 0.65 * belly) + 0.05 * belly + 0.035 * sr * sleeve) * tee * float(os.environ.get("FOLD", "1"))
         pzone = smoothstep(1.45, 1.1, ax) * smoothstep(4.5, 4.8, y) * smoothstep(6.15, 5.9, y) * smoothstep(0.2, 0.5, z)
         fdisp = fdisp * (1 - 0.85 * pzone)
         posed = posed + mp.vertex_normals * fdisp[:, None]
@@ -391,6 +423,9 @@ def main():
     if os.environ.get("MASKDUMP"):
         Image.fromarray((np.clip(M[..., 4], 0, 1) * 255).astype(np.uint8)).save(os.environ["MASKDUMP"])
         print("maskdump ->", os.environ["MASKDUMP"])
+    if os.environ.get("PRDUMP"):
+        for _i, _n in ((8, "prU"), (9, "prV"), (10, "prF")):
+            Image.fromarray((np.clip(M[..., _i], 0, 1) * 255).astype(np.uint8)).save(f"../v/{_n}.png")
     hairM, beardM, browM, teeM, shortsM, clumpM, linerM, cheekM, prU, prV, prF, bakeM, seamM, lipvM, seamJM, grainJM = [M[..., i:i + 1] for i in range(16)]
 
     sm = shortsM[..., 0]
@@ -408,6 +443,11 @@ def main():
 
     skin = np.asarray(Image.open(SKIN).convert("RGB").resize((TEX, TEX), Image.LANCZOS), np.float32) / 255
     skin = skin * SKINMUL
+    _fl = float(os.environ.get("SKINFLAT", "0"))
+    if _fl > 0:
+        from scipy.ndimage import gaussian_filter as _gf
+        _bl = np.stack([_gf(skin[..., c], _fl) for c in range(3)], -1)
+        skin = _bl
     sat = float(os.environ.get("SKINSAT", "1.0"))
     if sat != 1.0:
         _l = skin.mean(-1, keepdims=True)
@@ -424,11 +464,19 @@ def main():
     grain = tr.random((TEX, TEX, 1)).astype(np.float32)
     dots = (grain > 0.35).astype(np.float32)
     col = skin
+    _sg = float(os.environ.get("SKINGRAIN", "0"))
+    if _sg > 0:
+        from scipy.ndimage import gaussian_filter as _g2
+        _gn = _g2(tr.random((TEX, TEX)).astype(np.float32), 0.8)
+        _gn = (_gn - _gn.mean()) / (_gn.std() + 1e-6)
+        col = col * (1 + _sg * _gn[..., None])
+    _spot("skin", col)
     beard_a = beardM * ((0.55 if STYLE == 'toon' else 0.70) + 0.30 * dots) * np.clip(beardM * 1.6, 0, 1)
     if STYLE == "real":
         beard_a = beard_a * smoothstep(0.10, 0.42, beardM + (dots - 0.5) * 0.12)
     col = col * (1 - 0.80 * beard_a) + hexc("#2e2014") * 0.80 * beard_a
-    col = col * (1 - 0.52 * browM) + hexc("#4a3520") * 0.52 * browM
+    _spot("beard", col)
+    _bw = float(os.environ.get("BROW", "0.52")); col = col * (1 - _bw * browM) + hexc("#2e2014") * _bw * browM
     if STYLE == "real":
         col = col * (1 - 0.55 * seamM) + hexc("#6b3a2e") * 0.55 * seamM
         col = np.clip(col + lipvM * (1 - seamM) * np.array([0.055, 0.014, 0.0]), 0, 1)
@@ -445,10 +493,13 @@ def main():
     hair_c = hexc(HAIRCOL) * strandm * (0.94 + 0.10 * clumpM)
     if STYLE == "real":
         hairM = hairM * np.where(hairM > 0.85, 1.0, 0.45 + 0.55 * dots)
+    if os.environ.get("NOHAIRPAINT"): hairM = hairM * 0.0
     col = col * (1 - hairM) + hair_c * hairM
+    _spot("hair", col)
 
     denim = hexc(JEANSCOL) * (0.972 + 0.06 * grainJM) * (0.99 + 0.02 * grain)
     col = col * (1 - shortsM) + denim * shortsM
+    _spot("denim", col)
     stitch = np.clip(seamJM, 0, 1) * shortsM
     col = col * (1 - 0.60 * stitch) + (np.clip(hexc(JEANSCOL) * 1.60 + 0.02, 0, 1)) * (0.60 * stitch)
     tee_c = hexc(TEECOL) * (0.9 + 0.2 * grain)
@@ -462,25 +513,28 @@ def main():
         if OUTFIT == "polo":
             tee_c = hexc("#2f6f73") * (0.92 + 0.12 * grain)
     col = col * (1 - teeM) + tee_c * teeM
+    _spot("tee", col)
     if STYLE == "real":
 
         rng2 = np.random.default_rng(21)
         blot = gaussian_filter(rng2.normal(size=(TEX, TEX)), 10); blot /= blot.std()
-        col = col * (1 + 0.05 * blot[..., None])
+        col = col * (1 + float(os.environ.get("BLOT", "0.05")) * blot[..., None] * np.clip(teeM + shortsM, 0, 1) if os.environ.get("BLOTCLOTH") else 1 + float(os.environ.get("BLOT", "0.05")) * blot[..., None])
+        _spot("blot", col)
         fu, fv = np.meshgrid(np.linspace(0, 1, TEX), np.linspace(0, 1, TEX))
         warp = gaussian_filter(rng2.normal(size=(TEX, TEX)), 30); warp /= warp.std()
         fold = np.sin((fu * 0.6 + fv) * 70 + 2.5 * warp) * np.clip(gaussian_filter(rng2.normal(size=(TEX, TEX)), 25) * 30, 0, 1)
-        col = col + teeM * (0.12 * fold[..., None])
+        col = col + teeM * (0.12 * float(os.environ.get("TEEFOLD", "1")) * fold[..., None])
 
         pim = np.asarray(Image.open(os.path.join(HERE, "..", "media", "tee_print.png")).convert("RGBA"), np.float32) / 255
         ph_, pw_ = pim.shape[:2]
         ok = (prU > 0) & (prU < 1) & (prV > 0) & (prV < 1) & (prF > 0.5)
         iu = np.clip((prU * pw_).astype(int), 0, pw_ - 1)[..., 0]; iv = np.clip((prV * ph_).astype(int), 0, ph_ - 1)[..., 0]
         pa = pim[iv, iu, 3:4] * ok
-        col = col * (1 - pa) + np.clip(pim[iv, iu, :3] * 1.25 * PRINTMUL, 0, 1) * (0.95 + 0.1 * fold[..., None]) * pa
+        if os.environ.get("DECAL"): pa = pa * 0.0
+        col = col * (1 - pa) + np.clip(pim[iv, iu, :3] * 1.25 * PRINTMUL, 0, 1) * (0.95 + 0.1 * float(os.environ.get("PRINTFOLD", "1")) * fold[..., None]) * pa
     tex = Image.fromarray((np.clip(col, 0, 1) ** GAMMA * 255).astype(np.uint8))
     if STYLE == "real":
-        b_ = 0.3 + 0.55 * bakeM
+        _ba = float(os.environ.get("BAKEAMP", "0.55")); b_ = (0.85 - _ba) + _ba * bakeM
         lit = np.array([1.42, 1.38, 1.31]); shade = np.array([0.95, 0.9, 0.85])
         lum_ = col.mean(2, keepdims=True); col = lum_ + 0.62 * (col - lum_)
         col = np.clip(col * (shade + (lit - shade) * b_), 0, 1)
@@ -491,13 +545,34 @@ def main():
         crush = int(os.environ.get("TEXCRUSH", "1"))
         if crush > 1:
             tex = tex.resize((TEX // crush, TEX // crush), Image.BOX).resize((TEX, TEX), Image.NEAREST)
+    if os.environ.get("TEXMARK"):
+        _t = np.asarray(tex).copy()
+        for _k, (_x, _y) in enumerate([(900, 595), (740, 490), (740, 566)]):
+            _t[_y - 20:_y + 20, _x - 20:_x + 20] = [(255, 0, 255), (0, 255, 255), (255, 255, 0)][_k]
+        tex = Image.fromarray(_t)
     tex.save(os.path.join(HERE, "..", "media", f"hero_{TAG}_tex.png"))
+    tex_body = tex
+    if os.environ.get("SHELLS"):
+        from scipy.ndimage import grey_dilation as _gd
+        _arr = np.asarray(tex).astype(np.float32)
+        _tm = _gd(teeM[..., 0], size=(11, 11)) > 0.12
+        _ok = (teeM[..., 0] < 0.01) & (shortsM[..., 0] < 0.01) & (hairM[..., 0] < 0.01) & (beardM[..., 0] < 0.01) & (browM[..., 0] < 0.01) & ~_tm
+        _fill = np.median(_arr[_ok], axis=0)
+        _noise = (0.97 + 0.06 * np.asarray(grain))[..., 0:1] if np.asarray(grain).ndim == 3 else 1.0
+        from scipy.ndimage import gaussian_filter as _gf2
+        _w = _ok.astype(np.float32)
+        _num = np.stack([_gf2(_arr[..., c] * _w, 14) for c in range(3)], -1)
+        _den = _gf2(_w, 14)[..., None]
+        _nf = _num / np.maximum(_den, 1e-4)
+        _nf = np.where(_den > 0.02, _nf, _fill)
+        _arr[_tm] = _nf[_tm]
+        tex_body = Image.fromarray(np.clip(_arr, 0, 255).astype(np.uint8))
 
-    dull = np.clip((0.4 if STYLE == "toon" else 0.35) * teeM + 0.8 * hairM + 0.6 * beardM + browM, 0, 1)[..., 0]
+    dull = np.clip((0.4 if STYLE == "toon" else 0.35) * teeM * (0.0 if os.environ.get("SHELLS") else 1.0) + 0.8 * hairM + 0.6 * beardM + browM, 0, 1)[..., 0]
     mr = np.zeros((TEX, TEX, 3), np.uint8)
     mr[..., 1] = (((0.82 if STYLE == "toon" else 0.6) + 0.18 * dull) * 255).astype(np.uint8)
     mr[..., 2] = (dull * 255).astype(np.uint8)
-    mat = trimesh.visual.material.PBRMaterial(baseColorTexture=tex, metallicRoughnessTexture=Image.fromarray(mr),
+    mat = trimesh.visual.material.PBRMaterial(baseColorTexture=tex_body, metallicRoughnessTexture=Image.fromarray(mr),
                                               metallicFactor=1.0, roughnessFactor=1.0)
     pn = trimesh.Trimesh(posed, mp.faces, process=False).vertex_normals
     body_mesh = trimesh.Trimesh(posed[pv] * 0.1, SF, vertex_normals=pn[pv], process=False)
@@ -574,6 +649,263 @@ def main():
         ec = ec ** 2.2
         s.visual = trimesh.visual.ColorVisuals(s, vertex_colors=(np.c_[ec, np.ones(len(ec))] * 255).astype(np.uint8))
         parts.append(s)
+
+    jm = (shorts > 0.5)
+    if os.environ.get("JEANFILL"):
+        _jt = float(os.environ.get("JEANTOP", "1.15")); _jb = float(os.environ.get("JEANFILLLOW", "-1.6"))
+        jm = jm | ((y < _jt) & (y > _jb) & (ax < 2.4))
+    dpos = np.zeros_like(posed)
+    if os.environ.get("SHAPE"):
+        drest = np.zeros_like(p)
+        _tee = (tee > 0.5)
+        _wy = smoothstep(5.5, 4.4, y)
+        _ta, _tc, _tz = float(os.environ.get("TEEA", "1.74")), float(os.environ.get("TEEC", "1.2")), 0.35
+        _tor = _tee & (ax < 1.85)
+        _re = np.sqrt((x / _ta) ** 2 + ((z - _tz) / _tc) ** 2)
+        _sc = np.where(_re < 1.0, 1.0 + _wy * (1.0 / np.maximum(_re, 0.25) - 1.0), 1.0)
+        drest[_tor, 0] = (x * (_sc - 1.0))[_tor]
+        drest[_tor, 2] = ((z - _tz) * (_sc - 1.0))[_tor]
+        _sw = float(os.environ.get("SLEEVEW", "0.35"))
+        for _sg in (1.0, -1.0):
+            _sh = np.array([_sg * 1.88, 5.82, 0.21]); _el = np.array([_sg * 3.69, 3.73, 0.19])
+            _ax_ = _el - _sh; _L = np.linalg.norm(_ax_); _u = _ax_ / _L
+            _sel = _tee & (ax >= 1.85) & (np.sign(x) == _sg)
+            _rv = p - _sh
+            _t = (_rv @ _u) / _L
+            _rad = _rv - np.outer(_rv @ _u, _u)
+            _k = _sw * smoothstep(0.1, 0.7, _t)
+            drest[_sel] += (_rad * _k[:, None])[_sel]
+            _dr = float(os.environ.get("SLEEVEDROP", "0"))
+            if _dr > 0:
+                _rn = _rad / np.maximum(np.linalg.norm(_rad, axis=1), 1e-4)[:, None]
+                _under = smoothstep(-0.3, 0.9, -_rn[:, 1])
+                _dd_ = _dr * smoothstep(0.2, 0.6, _t) * _under
+                drest[_sel, 1] -= _dd_[_sel]
+        if os.environ.get("CLEANCUT") and not os.environ.get("CLIP"):
+            _hemy = float(os.environ.get("HEMY", "1.15"))
+            _m1 = _tor & (y < _hemy)
+            drest[_m1, 1] += (_hemy - y)[_m1]
+            _tc_ = float(os.environ.get("SLEEVETC", "0.50"))
+            for _sg in (1.0, -1.0):
+                _sh = np.array([_sg * 1.88, 5.82, 0.21]); _el = np.array([_sg * 3.69, 3.73, 0.19])
+                _ax_ = _el - _sh; _L = np.linalg.norm(_ax_); _u = _ax_ / _L
+                _sel = _tee & (ax >= 1.85) & (np.sign(x) == _sg)
+                _t = ((p - _sh) @ _u) / _L
+                _over = _sel & (_t > _tc_)
+                drest[_over] -= np.outer((_t - _tc_) * _L, _u)[_over]
+            _cy = float(os.environ.get("COLLARY", "6.20")); _cd = float(os.environ.get("COLLARDROP", "0.40"))
+            _ycut = _cy - _cd * smoothstep(0.2, 1.0, z)
+            _wc = smoothstep(1.5, 1.1, ax)
+            _m2 = _tee & (y > _ycut)
+            drest[_m2, 1] += ((_ycut - y) * _wc)[_m2]
+        _R0 = float(os.environ.get("JEANR", "0.68")); _fl = float(os.environ.get("JEANFLARE", "0.0"))
+        for _sg in (1.0, -1.0):
+            _hp = np.array([_sg * 1.10, 1.15, -0.04]); _an = np.array([_sg * 1.96, -7.46, 0.19])
+            _ax_ = _an - _hp; _L = np.linalg.norm(_ax_); _u = _ax_ / _L
+            _sel = jm & (np.sign(x) == _sg)
+            _rv = p - _hp
+            _t = (_rv @ _u) / _L
+            _rad = _rv - np.outer(_rv @ _u, _u)
+            _r = np.linalg.norm(_rad, axis=1)
+            _rt = np.maximum(_r, _R0 * smoothstep(0.30, 0.55, _t) * (1.0 + _fl * smoothstep(0.85, 1.0, _t)))
+            _dd = (_rt - _r)[:, None] * _rad / np.maximum(_r, 1e-4)[:, None]
+            drest[_sel] += _dd[_sel]
+        v2 = v.copy(); v2[keep] = p + drest
+        vp2 = rig.pose(v2, POSES[POSE])
+        dpos = vp2[keep] - vp[keep]
+        vp = rig.pose(v, POSES[POSE])
+        print("shape max disp", round(float(np.abs(dpos).max()), 2))
+    posed_s = posed + dpos
+    _Bt = posed_s
+    _it = int(os.environ.get("TEESMOOTH", "0"))
+    if _it > 0:
+        _sm = trimesh.Trimesh(posed_s.copy(), mp.faces, process=False)
+        trimesh.smoothing.filter_taubin(_sm, lamb=0.5, nu=-0.53, iterations=_it)
+        _wsm = np.clip(tee * 1.0, 0, 1)[:, None]
+        _nb = trimesh.Trimesh(posed_s, mp.faces, process=False).vertex_normals
+        _sv = np.asarray(_sm.vertices)
+        _out = np.maximum(0.0, ((posed_s - _sv) * _nb).sum(1, keepdims=True))
+        _sv = _sv + _nb * _out * float(os.environ.get("KEEPCONVEX", "1.0"))
+        _Bt = posed_s * (1 - _wsm) + _sv * _wsm
+
+    if os.environ.get("DECAL"):
+        bn = os.environ.get("DECALBONE", "spine03")
+        Rb, h0b, h1b = rig.rw[bn], rig.head[bn], rig.hp[bn]
+        q = (posed - h1b) @ Rb + h0b
+        du = (q[:, 0] + 1.25) / 2.5
+        dv = (5.95 - q[:, 1]) / 1.25
+        inside = (du > -0.02) & (du < 1.02) & (dv > -0.02) & (dv < 1.02) & (tee > 0.5) & (z > 0.4)
+        fsel = inside[mp.faces].all(1)
+        fs = mp.faces[fsel]
+        used = np.unique(fs)
+        rmap = -np.ones(len(posed), int); rmap[used] = np.arange(len(used))
+        nrm = trimesh.Trimesh(posed, mp.faces, process=False).vertex_normals
+        off_ = float(os.environ.get("DECALOFF", "0.02"))
+        dvtx = ((_Bt if os.environ.get("SHELLS") else posed_s)[used] + nrm[used] * (off_ if not os.environ.get("SHELLS") else float(os.environ.get("TEEOFF", "0.18")) + float(os.environ.get("DECALGAP", "0.03")))) * 0.1
+        duv = np.c_[np.clip(du[used], 0, 1), 1 - np.clip(dv[used], 0, 1)]
+        pim2 = Image.open(os.path.join(HERE, "..", "media", "tee_print.png")).convert("RGBA")
+        pa2 = np.asarray(pim2, np.float32) / 255
+        pa2[..., :3] = np.clip(pa2[..., :3] * 1.25 * PRINTMUL, 0, 1)
+        pim2 = Image.fromarray((pa2 * 255).astype(np.uint8))
+        dm = trimesh.visual.material.PBRMaterial(baseColorTexture=pim2, alphaMode="MASK", alphaCutoff=0.5,
+                                                  metallicFactor=0.0, roughnessFactor=0.95, doubleSided=False)
+        dmesh = trimesh.Trimesh(dvtx, rmap[fs], vertex_normals=nrm[used], process=False)
+        dmesh.visual = trimesh.visual.TextureVisuals(uv=duv, material=dm)
+        parts.append(dmesh)
+        print("decal faces", len(fs), "verts", len(used))
+
+    if os.environ.get("SHELLS"):
+        nrm_s = trimesh.Trimesh(posed, mp.faces, process=False).vertex_normals
+        first = {}
+        for _i, _p in enumerate(pv):
+            first.setdefault(int(_p), _i)
+        shell_mat = trimesh.visual.material.PBRMaterial(baseColorTexture=tex, metallicFactor=0.0, roughnessFactor=0.95, doubleSided=True)
+        _blk = int(os.environ.get("TEEBLOCK", "0"))
+        if _blk > 1:
+            from scipy.ndimage import grey_dilation as _gd3
+            _ta = np.asarray(tex).astype(np.float32)
+            _mk = (_gd3(teeM[..., 0], size=(5, 5)) > 0.15).astype(np.float32)
+            _H, _W = _ta.shape[:2]
+            _hb, _wb = _H // _blk, _W // _blk
+            _a4 = _ta[:_hb * _blk, :_wb * _blk].reshape(_hb, _blk, _wb, _blk, 3)
+            _m4 = _mk[:_hb * _blk, :_wb * _blk].reshape(_hb, _blk, _wb, _blk, 1)
+            _num = (_a4 * _m4).sum((1, 3)); _den = _m4.sum((1, 3))
+            _bc = np.where(_den > 0, _num / np.maximum(_den, 1e-4), 0)
+            _rg = np.random.default_rng(31)
+            _nz = float(os.environ.get("TEEBLOCKNOISE", "0.08"))
+            _bc = _bc + float(os.environ.get("TEEBLOCKADD", "14")) * _rg.normal(size=(_hb, _wb, 1))
+            _gy, _gx = np.meshgrid(np.arange(_hb), np.arange(_wb), indexing="ij")
+            _weave = 1 + float(os.environ.get("TEEWEAVE", "0.05")) * (((_gx + _gy) % 2) * 2 - 1)[..., None]
+            _bc = _bc + float(os.environ.get("TEEWEAVEADD", "7")) * (((_gx + _gy) % 2) * 2 - 1)[..., None]
+            _full = np.repeat(np.repeat(_bc, _blk, 0), _blk, 1)
+            _out = _ta.copy()
+            _mm = _mk[:_hb * _blk, :_wb * _blk] > 0.5
+            _sub = _out[:_hb * _blk, :_wb * _blk]
+            _sub[_mm] = _full[_mm]
+            tex = Image.fromarray(np.clip(_out, 0, 255).astype(np.uint8))
+            shell_mat = trimesh.visual.material.PBRMaterial(baseColorTexture=tex, metallicFactor=0.0, roughnessFactor=0.95, doubleSided=True)
+        _sd = float(os.environ.get("SHELLDARK", "1.0"))
+        if _sd != 1.0:
+            _ta = np.asarray(tex).astype(np.float32)
+            _ta = np.clip(_ta * _sd, 0, 255).astype(np.uint8)
+            shell_mat = trimesh.visual.material.PBRMaterial(baseColorTexture=Image.fromarray(_ta), metallicFactor=0.0, roughnessFactor=0.95, doubleSided=True)
+        def make_shell(mask, off, rimoff, name, Bs, fld=None):
+            sel = (mask[pv[SF]] > 0.5).all(1)
+            fs = SF[sel]
+            if not len(fs):
+                return None
+            vx = np.array(list(Bs[pv] * 0.1 + nrm_s[pv] * off * 0.1))
+            vuv = np.array(uv)
+            nn = nrm_s[pv]
+            vid = pv.astype(np.int64).copy()
+            if fld is not None:
+                fv = fld[pv]
+                nx, nu, nnn, nid, nf = [], [], [], [], []
+                cache = {}; idmap = {}
+                base0 = len(vx)
+                def cut(a_, b_):
+                    k_ = (a_, b_) if int(pv[a_]) < int(pv[b_]) else (b_, a_)
+                    if k_ in cache:
+                        return cache[k_]
+                    t_ = fv[a_] / (fv[a_] - fv[b_])
+                    nx.append(vx[a_] + (vx[b_] - vx[a_]) * t_)
+                    nu.append(vuv[a_] + (vuv[b_] - vuv[a_]) * t_)
+                    nnn.append(nn[a_] + (nn[b_] - nn[a_]) * t_)
+                    pa_, pb_ = int(pv[a_]), int(pv[b_])
+                    nid.append(idmap.setdefault((min(pa_, pb_), max(pa_, pb_)), 10 ** 7 + len(idmap)))
+                    cache[k_] = base0 + len(nx) - 1
+                    return cache[k_]
+                for f3 in fs:
+                    ins = [fv[i] > 0 for i in f3]
+                    n_in = sum(ins)
+                    if n_in == 3:
+                        nf.append(list(f3)); continue
+                    if n_in == 0:
+                        continue
+                    r = [int(i) for i in f3]
+                    # rotate so r[0] is the odd one out
+                    for rot in range(3):
+                        q = [r[(rot + j) % 3] for j in range(3)]
+                        if (fv[q[0]] > 0) != (fv[q[1]] > 0) and (fv[q[0]] > 0) != (fv[q[2]] > 0):
+                            break
+                    q0, q1, q2 = q
+                    c01 = cut(q0, q1) if fv[q0] * fv[q1] < 0 else None
+                    c02 = cut(q0, q2) if fv[q0] * fv[q2] < 0 else None
+                    # odd vertex q0 inside only
+                    if fv[q0] > 0:
+                        nf.append([q0, c01, c02])
+                    else:
+                        c10 = cut(q1, q0); c20 = cut(q2, q0)
+                        nf.append([q1, q2, c20]); nf.append([q1, c20, c10])
+                if nx:
+                    vx = np.vstack([vx, np.array(nx)]); vuv = np.vstack([vuv, np.array(nu)])
+                    nn = np.vstack([nn, np.array(nnn)]); vid = np.concatenate([vid, np.array(nid)])
+                fs = np.array(nf, dtype=np.int64)
+            cnt = {}
+            third = {}
+            fidx = {}
+            for f3 in fs:
+                for k in range(3):
+                    ia_, ib_ = int(f3[k]), int(f3[(k + 1) % 3])
+                    a_, b_ = int(vid[ia_]), int(vid[ib_])
+                    key = (min(a_, b_), max(a_, b_))
+                    cnt[key] = cnt.get(key, 0) + 1
+                    third[key] = int(f3[(k + 2) % 3])
+                    fidx[key] = (ia_ if a_ == key[0] else ib_, ib_ if a_ == key[0] else ia_)
+            rim_v, rim_uv, rim_n, rim_f = [], [], [], []
+            _rw = float(os.environ.get("RIMUV", "0.6"))
+            _d = (rimoff - off) * 0.1
+            for key, c_ in cnt.items():
+                if c_ != 1:
+                    continue
+                ia, ib = fidx[key]
+                base = len(vx) + len(rim_v)
+                rim_v += [vx[ia], vx[ib], vx[ib] + nn[ib] * _d, vx[ia] + nn[ia] * _d]
+                _ut = vuv[third[key]]
+                _ua = vuv[ia] * _rw + _ut * (1 - _rw); _ub = vuv[ib] * _rw + _ut * (1 - _rw)
+                rim_uv += [_ua, _ub, _ub, _ua]
+                rim_n += [nn[ia], nn[ib], nn[ib], nn[ia]]
+                rim_f += [[base, base + 1, base + 2], [base, base + 2, base + 3]]
+            if rim_v:
+                vx = np.vstack([vx, np.array(rim_v)])
+                vuv = np.vstack([vuv, np.array(rim_uv)])
+                nn = np.vstack([nn, np.array(rim_n)])
+                fs = np.vstack([fs, np.array(rim_f)])
+            used = np.unique(fs)
+            rm = -np.ones(len(vx), int); rm[used] = np.arange(len(used))
+            m_ = trimesh.Trimesh(vx[used], rm[fs], vertex_normals=nn[used], process=False)
+            m_.visual = trimesh.visual.TextureVisuals(uv=vuv[used], material=shell_mat)
+            print("shell", name, "faces", len(fs), "rim edges", len(rim_f) // 2)
+            return m_
+        _rt_ = float(os.environ.get("RIMT", "0.05"))
+        _toff = float(os.environ.get("TEEOFF", "0.18"))
+        if os.environ.get("CLIP"):
+            _hemy = float(os.environ.get("HEMY", "1.15")); _tc_ = float(os.environ.get("SLEEVETC", "0.50"))
+            _cy = float(os.environ.get("COLLARY", "6.20")); _cd = float(os.environ.get("COLLARDROP", "0.40"))
+            _fl_ = y - _hemy
+            _ycut = _cy - _cd * smoothstep(0.2, 1.0, z)
+            _wc = smoothstep(1.5, 1.1, ax)
+            _fl_ = np.minimum(_fl_, np.where(_wc > 0.01, _ycut - y + (1 - _wc) * 50, 1e3))
+            for _sg in (1.0, -1.0):
+                _sh = np.array([_sg * 1.88, 5.82, 0.21]); _el = np.array([_sg * 3.69, 3.73, 0.19])
+                _ax_ = _el - _sh; _L = np.linalg.norm(_ax_); _u = _ax_ / _L
+                _tt = ((p - _sh) @ _u) / _L
+                _fl_ = np.where((ax >= 1.85) & (np.sign(x) == _sg), np.minimum(_fl_, (_tc_ - _tt) * _L), _fl_)
+            _ext = smoothstep(neckline, neckline - 0.05, y) * (y > 0.3)
+            _t = make_shell(_ext * 1.0, _toff, _toff - _rt_, "tee", _Bt, _fl_)
+        else:
+            _t = make_shell(tee * 1.0, _toff, _toff - _rt_, "tee", _Bt)
+        _joff = float(os.environ.get("JEANOFF", "0.12"))
+        if os.environ.get("CLIP"):
+            _jy = float(os.environ.get("JEANHEM", "-7.15"))
+            _jx = ((jm | ((y < -7.0) & (y > -7.9) & (shorts_ext if False else (jm.astype(bool) | True)) & (jm.astype(bool) | (np.abs(np.sign(x)) > 0)))) * 0.0)
+            _jx = (jm | ((y < -6.5) & (y > -7.9) & (np.abs(x) > 0.5) & (np.abs(x) < 3.2))) * 1.0
+            _j = make_shell(_jx, _joff, _joff - _rt_, "jeans", posed_s, y - _jy)
+        else:
+            _j = make_shell(jm * 1.0, _joff, _joff - _rt_, "jeans", posed_s)
+        for _m in (_t, _j):
+            if _m is not None:
+                parts.append(_m)
 
     scene = trimesh.Scene()
     for i, part in enumerate(parts):
