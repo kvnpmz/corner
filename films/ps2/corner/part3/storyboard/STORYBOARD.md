@@ -66,7 +66,7 @@ Inside the club. Marv announces he has found the love of his life; Gus points ou
 
 ## Open points
 
-1. **Destiny's look needs your approval** (turnaround `characters/destiny/v/turnaround_stand_booth.jpg`). Her hair is built from hanging locks, so close up (10, 14, 17) it reads as chunky strands, and the crown has a small notch.
+1. **Destiny's look: approved 2026-12-10** (turnaround `characters/destiny/v/turnaround_stand_booth.jpg`).
 2. **Sitters' hands rest in their laps under the table edge**, not on the table: the table had to sit above their knees (0.78 m).
 3. **Destiny's voice and the club room tone** still have to be made.
 4. **Background patrons** are recoloured Marv/Gus/Destiny builds. They are dim and out of focus, but Gus's hair shape is recognisable on `extra1`.

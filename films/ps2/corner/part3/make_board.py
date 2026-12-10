@@ -92,8 +92,7 @@ L.append("| asset | from |\n|---|---|\n"
          "| `marv_*`, `gus_*`, `destiny_*`, `extra1/2_sit_booth`, `dancer_stand_booth` | `club/cast_part3.sh` from `characters/*/media` |\n"
          "| scene | `club.tsx`, reads `part3/shots.json` |\n")
 L.append("## Open points\n")
-L.append("1. **Destiny's look needs your approval** (turnaround `characters/destiny/v/turnaround_stand_booth.jpg`). "
-         "Her hair is built from hanging locks, so close up (10, 14, 17) it reads as chunky strands, and the crown has a small notch.\n"
+L.append("1. **Destiny's look: approved 2026-12-10** (turnaround `characters/destiny/v/turnaround_stand_booth.jpg`).\n"
          "2. **Sitters' hands rest in their laps under the table edge**, not on the table: the table had to sit above their knees (0.78 m).\n"
          "3. **Destiny's voice and the club room tone** still have to be made.\n"
          "4. **Background patrons** are recoloured Marv/Gus/Destiny builds. They are dim and out of focus, but Gus's hair shape is recognisable on `extra1`.\n"
