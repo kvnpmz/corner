@@ -20,9 +20,9 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "kit"))
 
-FLOOR_Y = 0.254       # floor-pan top (evidence/cabin_rays.txt, both seat lines, z -0.8..+1.2)
-ROOF_Y = 1.219        # roof underside at z 0 over the seats
-CLEAR = 0.015         # crown under the roof
+FLOOR_Y = 0.254
+ROOF_Y = 1.219
+CLEAR = 0.015
 
 def measure(fig, thigh, shin, foot, recline=None):
     import cast
@@ -45,14 +45,14 @@ def solve(name="carl", height=1.82):
     fig = cast.Figure(name, height=height)
     fig.assemble()
     best = None
-    for recline in np.arange(0.0, 30.1, 2.0):          # +: leans BACK (render-verified)
+    for recline in np.arange(0.0, 30.1, 2.0):
         for thigh in np.arange(70.0, 110.1, 4.0):
             for shin in np.arange(-60.0, 0.1, 4.0):
                 hip, low, crown, toe, soles = measure(fig, thigh, shin, 0.0, recline)
                 lift = FLOOR_Y - low
                 if crown + lift > ROOF_Y - CLEAR:
                     continue
-                gap = round((soles + lift - FLOOR_Y) * 100.0)        # cm off the pan
+                gap = round((soles + lift - FLOOR_Y) * 100.0)
                 cand = (gap, recline, -(hip + lift), thigh, shin, recline, hip + lift,
                         crown + lift, toe, soles + lift)
                 if best is None or cand[:3] < best[:3]:

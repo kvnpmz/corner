@@ -124,16 +124,3 @@ kphone.txt
 /.agents/skills/make-the-film
 /.agents/skills/rea-video
 /.agents/skills/watch-skill/
-
-# local vendored, reference and generated trees (not source)
-/silent_hill_2_reference/
-/tools/anthropic-skills/
-/style-audit/
-/tools/blender/
-/tools/makehuman-assets/
-/tools/textures-cc0/
-/tools/skill-distill/
-/ACE-Step-1.5/
-/.agents/skills/skill-distill
-/films/ps2/corner/dynamic/
-/films/ps2/corner/characters/

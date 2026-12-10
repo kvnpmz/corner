@@ -1,0 +1,600 @@
+{
+  "film": "The Corner - Part 2",
+  "title": "You're All Jackets",
+  "status": "agreed board",
+  "fps": 30,
+  "frames": 1680,
+  "runtime_seconds": 56.0,
+  "format": {
+    "width": 720,
+    "height": 1280,
+    "orientation": "vertical",
+    "platform": "YouTube Shorts",
+    "hard_limit_seconds": 60
+  },
+  "files": {
+    "board_image": "storyboard.png",
+    "written_board": "STORYBOARD.md",
+    "generator": "make_board.py",
+    "sketch_library": "frame_sketches.py"
+  },
+  "characters": {
+    "MARV": {
+      "role": "the romantic",
+      "relationship": "friend of Gus, coworker, passenger",
+      "position_in_car": "left in the two-shot",
+      "rim_light": "amber",
+      "model_dir": "characters/marv"
+    },
+    "GUS": {
+      "role": "the witness",
+      "relationship": "friend of Marv, coworker, driver",
+      "position_in_car": "right in the two-shot",
+      "rim_light": "cool blue",
+      "model_dir": "characters/gus"
+    }
+  },
+  "continuity": {
+    "setting": "friends leaving work, driving to the strip club together",
+    "no_fare": true,
+    "bet": "Twenty dollars says Marv does not spend a dollar inside. Gus says 'Done.'",
+    "marv_goes_inside": true,
+    "both_go_inside": true,
+    "not_in_story": [
+      "bank teller",
+      "lanyard",
+      "forty-one weeks",
+      "For the money / For the day",
+      "Same speech. Different jacket / You're all jackets",
+      "paid driver / Uber",
+      "I'm only using the bathroom"
+    ],
+    "loop": "last frame of shot 22 cuts to first frame of shot 01"
+  },
+  "music": {
+    "file": "audio/music/neon_drive_bed.wav",
+    "source": "diegetic (car radio)",
+    "in_s": 0.0,
+    "out_s": 50.4,
+    "stop": "hard cut on the slam in shot 20",
+    "gain_db": 0,
+    "duck_db": -6,
+    "fade_in_s": 0.0,
+    "fade_out_s": 0.0,
+    "loop": false
+  },
+  "cut_rules": [
+    "every shot is between 2.0 and 4.0 seconds",
+    "every cut changes camera angle, height or lens",
+    "no two consecutive shots share the same height and lens pair",
+    "50mm is reserved for punchlines",
+    "no title card - shot 22 loops into shot 01"
+  ],
+  "shot_count": 22,
+  "shots": [
+    {
+      "id": "01",
+      "name": "THE CLUB",
+      "start_s": 0.0,
+      "duration_s": 3.2,
+      "frames": 96,
+      "camera": {
+        "height": "LOW",
+        "lens_mm": 20,
+        "mirrored": false,
+        "sketch": "two-shot through windscreen"
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "Every man in this town is going to the club."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Low dash-cam. He sets up the whole town as the enemy."
+    },
+    {
+      "id": "02",
+      "name": "CASH",
+      "start_s": 3.2,
+      "duration_s": 2.0,
+      "frames": 60,
+      "camera": {
+        "height": "HIGH",
+        "lens_mm": 28,
+        "mirrored": false,
+        "sketch": "Marv close"
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "To throw cash at dancers."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "From above. The thing he says he will not do."
+    },
+    {
+      "id": "03",
+      "name": "NOT ME",
+      "start_s": 5.2,
+      "duration_s": 3.2,
+      "frames": 96,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 35,
+        "mirrored": false,
+        "sketch": "Marv close"
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "Not me. I'm finding the love of my life."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "The claim, in full. He says it to a friend going to the same place."
+    },
+    {
+      "id": "04",
+      "name": "HER NAME",
+      "start_s": 8.4,
+      "duration_s": 2.0,
+      "frames": 60,
+      "camera": {
+        "height": "LOW",
+        "lens_mm": 40,
+        "mirrored": false,
+        "sketch": "Gus close"
+      },
+      "asset": "audio/vo/gus_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "GUS",
+            "text": "What's her name?"
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Tight on Gus. The obvious question, asked flatly."
+    },
+    {
+      "id": "05",
+      "name": "NOT YET",
+      "start_s": 10.4,
+      "duration_s": 2.0,
+      "frames": 60,
+      "camera": {
+        "height": "HIGH",
+        "lens_mm": 50,
+        "mirrored": false,
+        "sketch": "Marv close"
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "I don't know her yet."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Very tight. No metaphor, no puzzle — just the facts."
+    },
+    {
+      "id": "06",
+      "name": "DRIVING",
+      "start_s": 12.4,
+      "duration_s": 2.2,
+      "frames": 66,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 24,
+        "mirrored": true,
+        "sketch": "Gus close"
+      },
+      "asset": "audio/vo/gus_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "GUS",
+            "text": "So we're driving to a strip club"
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Mirrored. He starts repeating Marv's words back at him."
+    },
+    {
+      "id": "07",
+      "name": "A WOMAN",
+      "start_s": 14.6,
+      "duration_s": 2.2,
+      "frames": 66,
+      "camera": {
+        "height": "LOW",
+        "lens_mm": 35,
+        "mirrored": false,
+        "sketch": "Gus close"
+      },
+      "asset": "audio/vo/gus_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "GUS",
+            "text": "to meet a woman you don't know."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Same thought, new angle. The sentence finishes itself."
+    },
+    {
+      "id": "08",
+      "name": "DIFFERENT",
+      "start_s": 16.8,
+      "duration_s": 2.8,
+      "frames": 84,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 28,
+        "mirrored": false,
+        "sketch": "Marv close"
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "I'm not throwing cash. Love. That's different."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "His one defence, said out loud so Gus can demolish it."
+    },
+    {
+      "id": "09",
+      "name": "THE BET",
+      "start_s": 19.6,
+      "duration_s": 3.2,
+      "frames": 96,
+      "camera": {
+        "height": "HIGH",
+        "lens_mm": 40,
+        "mirrored": false,
+        "sketch": "reverse two-shot"
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "Twenty says I don't spend a dollar in there."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "He changes the subject to a bet. Friends, after work. No fare."
+    },
+    {
+      "id": "10",
+      "name": "DONE",
+      "start_s": 22.8,
+      "duration_s": 2.0,
+      "frames": 60,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 50,
+        "mirrored": false,
+        "sketch": "Gus close"
+      },
+      "asset": "audio/vo/gus_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "GUS",
+            "text": "Done."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "One word. He already knows how this ends."
+    },
+    {
+      "id": "11",
+      "name": "ARRIVAL",
+      "start_s": 24.8,
+      "duration_s": 2.4,
+      "frames": 72,
+      "camera": {
+        "height": "LOW",
+        "lens_mm": 28,
+        "mirrored": false,
+        "sketch": "lot wide"
+      },
+      "asset": "audio/sfx/engine.wav",
+      "audio": {
+        "dialogue": [],
+        "sfx": [
+          "tyres",
+          "engine",
+          "engine OFF"
+        ]
+      },
+      "note": "Grounded wide. The lot they both said they were going to."
+    },
+    {
+      "id": "12",
+      "name": "FOR LOVE",
+      "start_s": 27.2,
+      "duration_s": 2.8,
+      "frames": 84,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 32,
+        "mirrored": false,
+        "sketch": "side-on through window"
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "I'm only here for love."
+          },
+          {
+            "speaker": "GUS",
+            "text": "Sure."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Through the open window. Marv is already out; Gus stays at the wheel."
+    },
+    {
+      "id": "13",
+      "name": "LAST TRY",
+      "start_s": 30.0,
+      "duration_s": 3.4,
+      "frames": 102,
+      "camera": {
+        "height": "LOW",
+        "lens_mm": 35,
+        "mirrored": false,
+        "sketch": "Marv at club door"
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "You know, the love of my life might be in there."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Up at him from the ground. The neon is his only light."
+    },
+    {
+      "id": "14",
+      "name": "SHE'S NOT",
+      "start_s": 33.4,
+      "duration_s": 2.0,
+      "frames": 60,
+      "camera": {
+        "height": "HIGH",
+        "lens_mm": 50,
+        "mirrored": true,
+        "sketch": "Gus alone"
+      },
+      "asset": "audio/vo/gus_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "GUS",
+            "text": "She's not."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Mirrored, from the car. No pause, no kindness."
+    },
+    {
+      "id": "15",
+      "name": "HOW",
+      "start_s": 35.4,
+      "duration_s": 2.0,
+      "frames": 60,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 24,
+        "mirrored": true,
+        "sketch": "Marv at club door",
+        "off_axis": true
+      },
+      "asset": "audio/vo/marv_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "MARV",
+            "text": "How do you know?"
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Off-axis at the door. He genuinely does not know."
+    },
+    {
+      "id": "16",
+      "name": "TWELVE",
+      "start_s": 37.4,
+      "duration_s": 3.8,
+      "frames": 114,
+      "camera": {
+        "height": "LOW",
+        "lens_mm": 20,
+        "mirrored": false,
+        "sketch": "Gus alone"
+      },
+      "asset": "audio/vo/gus_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "GUS",
+            "text": "Because I said that. In a parking lot just like this."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "Wide, low, held. The film turns here, and he is not smiling."
+    },
+    {
+      "id": "17",
+      "name": "COURT DATE",
+      "start_s": 41.2,
+      "duration_s": 4.0,
+      "frames": 120,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 35,
+        "mirrored": true,
+        "sketch": "Gus alone"
+      },
+      "asset": "audio/vo/gus_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "GUS",
+            "text": "Twelve years ago. I came out with a bar tab and a court date."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "The weird line, said completely flat. Nothing is explained."
+    },
+    {
+      "id": "18",
+      "name": "GO ON",
+      "start_s": 45.2,
+      "duration_s": 2.0,
+      "frames": 60,
+      "camera": {
+        "height": "HIGH",
+        "lens_mm": 40,
+        "mirrored": false,
+        "sketch": "Gus alone"
+      },
+      "asset": "audio/vo/gus_take.wav",
+      "audio": {
+        "dialogue": [
+          {
+            "speaker": "GUS",
+            "text": "Go on, then."
+          }
+        ],
+        "sfx": []
+      },
+      "note": "He does not follow him in yet. He waits."
+    },
+    {
+      "id": "19",
+      "name": "OUT",
+      "start_s": 47.2,
+      "duration_s": 2.2,
+      "frames": 66,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 28,
+        "mirrored": true,
+        "sketch": "Marv at club door",
+        "off_axis": true
+      },
+      "asset": "audio/sfx/street.wav",
+      "audio": {
+        "dialogue": [],
+        "sfx": [
+          "street",
+          "radio"
+        ]
+      },
+      "note": "Both are already out of the car, standing at the kerb. The radio still plays. They look at the club."
+    },
+    {
+      "id": "20",
+      "name": "SLAM",
+      "start_s": 49.4,
+      "duration_s": 2.2,
+      "frames": 66,
+      "camera": {
+        "height": "LOW",
+        "lens_mm": 24,
+        "mirrored": false,
+        "sketch": "side-on through window"
+      },
+      "asset": "audio/sfx/slam.wav",
+      "audio": {
+        "dialogue": [],
+        "sfx": [
+          "car door slam"
+        ]
+      },
+      "note": "Gus swings the car door shut. The slam kills the radio. Both turn toward the club."
+    },
+    {
+      "id": "21",
+      "name": "INSIDE",
+      "start_s": 51.6,
+      "duration_s": 2.2,
+      "frames": 66,
+      "camera": {
+        "height": "HIGH",
+        "lens_mm": 35,
+        "mirrored": true,
+        "sketch": "Marv at club door",
+        "off_axis": true
+      },
+      "asset": "audio/sfx/street.wav",
+      "audio": {
+        "dialogue": [],
+        "sfx": [
+          "club door",
+          "room tone"
+        ]
+      },
+      "note": "From inside the club: their backs in the doorway, the door swinging shut behind them."
+    },
+    {
+      "id": "22",
+      "name": "DIAL",
+      "start_s": 53.8,
+      "duration_s": 2.2,
+      "frames": 66,
+      "camera": {
+        "height": "EYE",
+        "lens_mm": 50,
+        "mirrored": false,
+        "sketch": "radio dial"
+      },
+      "asset": "silence",
+      "audio": {
+        "dialogue": [],
+        "sfx": [
+          "silence"
+        ]
+      },
+      "note": "Close on the car radio dial in the empty car, lit. Last frames black. Loops into shot 01."
+    }
+  ]
+}

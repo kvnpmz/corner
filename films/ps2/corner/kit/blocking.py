@@ -23,37 +23,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 
 FPS = 30
-SH2, SH2_DUR = 330, 570            # shot 2: 19 s; the wait cut by 2 s so Part One is 30 s (owner, 2026-12-09)
-SH3 = SH2 + SH2_DUR                # the departure shot is dropped (owner, 2026-12-09): not in the script
-SH4 = SH3                          # the dialogue follows the door slam directly
-SH4_DUR = 750                      # 25 s, cut to the measured VO (audio/vo, owner 2026-12-09)
-BLACK = 60                         # 2 s cut to black, then the film ends
-FRAMES = SH4 + SH4_DUR + BLACK     # 1710 frames = 57.000 s
+SH2, SH2_DUR = 330, 570
+SH3 = SH2 + SH2_DUR
+SH4 = SH3
+SH4_DUR = 750
+BLACK = 60
+FRAMES = SH4 + SH4_DUR + BLACK
 SHOT4_LENS = 20.0
-DEPART_T0 = 8.0                    # the dialogue's car clock starts where the dropped shot 3 ended
+DEPART_T0 = 8.0
 SHOT_DEF = [("arrival", 0, SH2, 30.0), ("walk", SH2, SH2_DUR, 30.0),
             ("dialogue", SH4, SH4_DUR, SHOT4_LENS), ("black", SH4 + SH4_DUR, BLACK, SHOT4_LENS)]
-# the end zoom (owner, 2026-12-09): after the last line the bonnet cam pushes in on the passenger,
-# 20 mm -> ZOOM_LENS, the aim sliding onto his face, and holds there, too close, to the cut
-ZOOM_T0, ZOOM_T1 = 14.0, 22.5      # s from the dialogue's start: after L3 ends (~13.3 s), 2.5 s hold
-ZOOM_LENS = 95.0
-ZOOM_TGT_LOCAL = (-0.42, 1.02, -0.24)   # passenger's face, car-local (seat x, seated eye height)
 
-# shot 4: the camera is bolted to the bonnet (PLAN-shot4-dashcam R1), car-local glTF metres, aimed
-# back at the two heads.  Solved from the measured seated heads (car-local z -0.24, x +-0.42, crown
-# 1.19): from z +1.55 the faces are 1.79 m away, both heads + margin need 1.2 m of 9:16 width ->
-# vfov 61.6 deg -> 20 mm.  (The plan's 18-20 mm at "the nose" was solved for the old car.)
+ZOOM_T0, ZOOM_T1 = 14.0, 22.5
+ZOOM_LENS = 95.0
+ZOOM_TGT_LOCAL = (-0.42, 1.02, -0.24)
+
 CAM4_LOCAL = (0.0, 1.30, 1.45)
 TGT4_LOCAL = (0.0, 0.95, -0.24)
-BOB_AMP, BOB_WAVE = 0.008, 2.6     # m; one bump per 2.6 m of road (the wheelbase), so the same
-                                   # road gives the same bump (PLAN-shot4-dashcam §4, the jolt)
-CRUISE4, EASE4 = 2.4, 4.0          # m/s, s: shot 4 eases from shot 3's 7.2 m/s; the street ends at
-                                   # forma y -46 (PLAN §2.9), and 20 s at 7.2 would run 144 m
+BOB_AMP, BOB_WAVE = 0.008, 2.6
 
-# the DRAWN walk: kit/cast_export_local.py's Walk clip, 1.2 s, four keys 0.3 s apart.  Its
-# step (feet apart at the double-support keys Walk0/Walk2) is MEASURED below, two steps per
-# cycle.  The walker and the crowd walkers travel at exactly that, so a planted
-# foot does not slide (kit/anim_gate.py B3 measures it on the drawn poses).
+CRUISE4, EASE4 = 2.4, 4.0
+
 WALK_CYCLE = 1.2
 def _walk_step():
     """feet apart along z at the double-support keys Walk0/Walk2 of the DRAWN walker glbs - the
@@ -73,10 +63,7 @@ WALK_SPEED = 2 * WALK_STEP / WALK_CYCLE
 
 START = (-7.05, 69.02, 0.16)
 CAR_PARK = (-3.30, 72.00)
-# the car: the wedge coupe (car/car_body.glb + car/car_door_w.glb), MEASURED from the glb, never
-# typed.  Its nose is local +z (verified, scratch/swap/ends_sheet.png) and it is NOT rotated in
-# the mesh: yaw 0 maps local +z to raea +z = south, so the nose leads every southbound frame, and
-# local -x (the cut passenger door) is world west = the kerb.
+
 CAR_YAW = 0.0
 def _car_box():
     import glbmesh
@@ -84,11 +71,11 @@ def _car_box():
     return (float(P[:, 2].max() - P[:, 2].min()), float(P[:, 0].max() - P[:, 0].min()),
             float(P[:, 1].max()))
 CAR_L, CAR_W, CAR_H = _car_box()
-DOOR_HINGE = (-0.955, 0.0, 0.40)     # car-local glTF, car/cut_west_door.py's printed hinge
-DOOR_OPEN = 62.0                     # deg, +Y opens the -x leaf outward (render-verified)
-SEAT_LOCAL = (-0.42, -0.05)          # passenger: car-local x (kerb side), z over the seat deck
-DRIVER_LOCAL = (0.42, -0.05)         # LHD: the driver on the road side (+x)
-FLOOR_Y = 0.254                      # floor-pan top, evidence/cabin_rays.txt (kit/seat_fit.py)
+DOOR_HINGE = (-0.955, 0.0, 0.40)
+DOOR_OPEN = 62.0
+SEAT_LOCAL = (-0.42, -0.05)
+DRIVER_LOCAL = (0.42, -0.05)
+FLOOR_Y = 0.254
 
 def seated_y(glb):
     """raea y of a seated figure's origin: its drawn Drive0 soles on the car's floor pan."""
@@ -100,8 +87,8 @@ PATH = [
     (-5.10, 70.05, 0.16),
     (-4.92, 70.30, 0.00),
     (-4.58, 70.80, 0.00),
-    (-4.60, 72.20, 0.00),     # the arrow's tip, at the passenger door's opening (was 71.40,
-]                             # the old car's front-quarter door; 0.8 m north, same flank)
+    (-4.60, 72.20, 0.00),
+]
 def car_local_to_forma(lx, lz, car_y=None):
     """car-local (x, z) -> forma (x, y) at yaw CAR_YAW (0): local +z is forma -y."""
     cy = CAR_PARK[1] if car_y is None else car_y
@@ -136,10 +123,10 @@ def path_len(path):
     return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path, path[1:]))
 
 WALK_T = path_len(PATH) / WALK_SPEED
-REACH_T, SIT_T, HOLD_T = 4.5, 1.2, 0.6         # hand to door + open, the sit, the settle
+REACH_T, SIT_T, HOLD_T = 4.5, 1.2, 0.6
 WAIT_T = SH2_DUR / FPS - WALK_T - REACH_T - SIT_T - HOLD_T
-W1 = WAIT_T + WALK_T                           # walk ends
-S0 = W1 + REACH_T                              # sit starts
+W1 = WAIT_T + WALK_T
+S0 = W1 + REACH_T
 
 def smooth(t):
     t = max(0.0, min(1.0, t))
@@ -207,8 +194,6 @@ def depart_state(t):
 def raea(x, y, zup):
     return (x, zup, -y)
 
-# shot 1 is shot 2's setup seen catty-corner (owner, 2026-12-08): from the far (east) pavement,
-# north of him, looking south-west at the man waiting on his corner; the car comes down past the lens
 SHOT1 = (raea(1.5, 79.5, 1.65), raea(-5.6, 70.0, 1.25))
 SHOT2_KEYS = [
     (0.0, raea(-7.2, 57.5, 1.56), raea(-5.2, 71.0, 1.00)),
@@ -253,7 +238,7 @@ def build():
             manpos = raea(*START)
             manyaw = math.pi / 2
             clip = "Stand"
-            drv = True                 # the driver is in the car whenever it is on screen
+            drv = True
             car_visible = f >= 66
         elif f < SH3:
             si = 1
@@ -283,9 +268,9 @@ def build():
             if t < S0:
                 m = raea(pos[0], pos[1], pos[2])
             manpos = m
-            manyaw = caryaw            # seated: faces the car's forward (Drive clip)
+            manyaw = caryaw
             drv = True
-            # the door: shut until his hand is on it, open through the sit, shut before he settles
+
             o0, o1 = W1 + 1.0, W1 + 1.6
             c0, c1 = S0 + SIT_T + 0.05, S0 + SIT_T + 0.45
             if t < o0 or t >= c1:
@@ -306,10 +291,10 @@ def build():
             zk = smooth((t - DEPART_T0 - ZOOM_T0) / (ZOOM_T1 - ZOOM_T0))
             tl = tuple(lerp(TGT4_LOCAL[i], ZOOM_TGT_LOCAL[i], zk) for i in range(3))
             tg = (carpos[0] + tl[0], tl[1] + bob, carpos[2] + tl[2])
-            # zoom linear in field of view, not focal length, so the push reads even
+
             lens_f = 12 / math.tan(lerp(math.atan(12 / SHOT4_LENS), math.atan(12 / ZOOM_LENS), zk))
             manpos = (SEAT[0], seated_y("carl") + bob, -(y + SEAT[1] - CAR_PARK[1]))
-            manyaw = caryaw            # seated: faces the car's forward (Drive clip)
+            manyaw = caryaw
             clip = "Drive"
             drv = True
         else:
@@ -320,7 +305,7 @@ def build():
             c = raea(-2.40, y + 9.0, 1.78)
             tg = raea(-3.30, y - 0.5, 1.00)
             manpos = (SEAT[0], seated_y("carl"), -(y + SEAT[1] - CAR_PARK[1]))
-            manyaw = caryaw            # seated: faces the car's forward (Drive clip)
+            manyaw = caryaw
             clip = "Drive"
             drv = True
         cam.append({"cam": c, "target": tg, "shot": si,
@@ -342,7 +327,7 @@ def build():
             cpose = ("Walk%d" % (int((f / FPS) / 0.3 + (len(nm) * 0.37)) % 4)
                      if clip2 == "Walk" else "%s0" % clip2)
             cz = stand_y(glb, cpose, cx, cy + walk)
-            if travel is not None:          # face the way they walk (forma +y = raea -z)
+            if travel is not None:
                 yaw = yaw_toward(0.0, -travel)
             crowd[nm].append({"pos": list(raea(cx, cy + walk, cz)), "yaw": yaw,
                               "clip": clip2, "pose": cpose})

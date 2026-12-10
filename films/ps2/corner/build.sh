@@ -14,7 +14,7 @@ cp tex/manifest.json media/tex/
 
 $PY kit/street.py | tee scene/lint.txt
 $PY kit/cast_export_local.py | tee evidence/cast-atlas.txt
-# after the cast: blocking samples each drawn pose glb's lowest vertex for ground contact
+
 $PY kit/blocking.py | tee evidence/blocking.txt
 
 $FORMA eval --scene --out media/set_raw.glb set.forma > out/forma-set.txt
@@ -23,7 +23,7 @@ $FORMA eval --scene --out media/cards_raw.glb cards.forma > out/forma-cards.txt
 $PY kit/uvbake.py media/set_raw.glb media/cards_raw.glb | tee evidence/uvbake.txt
 mv media/set_raw.glb media/set.glb
 mv media/cards_raw.glb media/cards.glb
-# the car is the wedge coupe with the cut passenger door (car/cut_west_door.py), not car.forma
+
 cp car/car_body.glb media/car.glb
 cp car/car_door_w.glb media/car_door_w.glb
 

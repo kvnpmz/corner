@@ -202,8 +202,7 @@ def v7_footdown():
 def c1_seat():
     """C1 (amended): the seat is the rig's.  Hip over the shoe treads, and the crown over the
     hip - measured on the same seated pose the film bakes."""
-    # the film's exporter (build.sh runs kit/cast_export_local.py); kit/cast_export.py is a
-    # different, unused exporter with no skin_world - importing it made C1/C2 error out.
+
     sys.path.insert(0, os.path.join(ROOT, "kit"))
     import cast_export_local as CE
     from cast import Figure, BONES
@@ -218,12 +217,12 @@ def c1_seat():
         fig = Figure(**spec)
         fig.assemble()
         own = np.argmax(fig.W, axis=1)
-        t_drive = CE.POSE_SPECS["Drive"][0]            # the seated pose the film draws
+        t_drive = CE.POSE_SPECS["Drive"][0]
         V = np.asarray(CE.skin(fig, "Drive", t_drive), np.float64)
-        Wm = CE.seated_matrices(fig)                   # the matrices the exporter skins with
+        Wm = CE.seated_matrices(fig)
         names = [b[0] for b in BONES]
         hip = float(Wm[names.index("hips")][1, 3])
-        # the film rig skins the shoes to the shins, so the soles are found by MATERIAL
+
         import cast as CA
         shoe = np.zeros(len(V), bool)
         shoe[np.unique(fig.F[fig.FM == CA.MATIDX["shoe"]])] = True
@@ -231,11 +230,7 @@ def c1_seat():
         crown = float(V[own == names.index("head"), 1].max())
         out[who] = dict(hip=hip, soles=soles, hip_over_soles=hip - soles,
                         crown=crown, crown_above_hip=crown - hip)
-    # AMENDED 2026-12-08 for the wedge coupe: the old band (hip 0.40-0.60 over the soles) was an
-    # upright seat, and this cabin (floor-pan top 0.254, roof underside 1.219, evidence/
-    # cabin_rays.txt) cannot hold one - kit/seat_fit.py solves the legs forward instead.  The
-    # requirement is now the fit itself: soles on the pan put the crown under the roof, with the
-    # torso unchanged (crown 0.75-1.00 over the hip) and the soles below the hip.
+
     import seat_fit as SF
     for m in out.values():
         m["crown_in_car"] = round(m["crown"] - m["soles"] + SF.FLOOR_Y, 4)
@@ -287,12 +282,12 @@ def c2_roof():
             cc, sc = math.cos(-car[3]), math.sin(-car[3])
             lx, lz = dx * cc + dz * sc, -dx * sc + dz * cc
             inside = abs(lx) <= b["car_box"]["half_w"] and abs(lz) <= b["car_box"]["half_len"]
-            if not inside:              # mid-sit, still beside the car: no roof over him to hit
+            if not inside:
                 n += 1
                 continue
             r = roof_over(lx, lz, w[1] - car[1])
             frames += 1
-            gap = (r - (w[1] - car[1])) if r is not None else -1.0   # inside, no roof above = through it
+            gap = (r - (w[1] - car[1])) if r is not None else -1.0
             if worst is None or gap < worst[0]:
                 worst = (gap, f, round(lx, 3), round(lz, 3))
         out[who] = dict(frames=frames, outside_car_frames=n,
