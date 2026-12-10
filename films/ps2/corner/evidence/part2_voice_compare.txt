@@ -1,0 +1,2 @@
+MARV (jean): median f0 105 Hz (IQR 96-119), spectral centroid 875 Hz, 330 voiced frames
+GUS (javert): median f0 84 Hz (IQR 78-118), spectral centroid 1668 Hz, 66 voiced frames

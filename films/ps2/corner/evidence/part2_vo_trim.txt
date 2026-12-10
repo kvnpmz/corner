@@ -1,0 +1,18 @@
+01 MARV 1.89/3.2 gaps 0 pause 0.15 tempo 1.0 f0 128.0 Every man in this town is going to the club.
+02 MARV 1.25/2.0 gaps 0 pause 0.15 tempo 1.0 f0 100.4 To throw cash at dancers.
+03 MARV 1.77/3.2 gaps 0 pause 0.15 tempo 1.0 f0 97.5 Not me. I'm finding the love of my life.
+04 GUS 1.16/2.0 gaps 0 pause 0.15 tempo 1.0 f0 77.7 What's her name?
+05 MARV 0.83/2.0 gaps 0 pause 0.15 tempo 1.0 f0 95.7 I don't know her yet.
+06 GUS 1.80/2.2 gaps 0 pause 0.15 tempo 1.0 f0 75.1 So we're driving to a strip club
+07 GUS 1.76/2.2 gaps 0 pause 0.15 tempo 1.0 f0 78.9 to meet a woman you don't know.
+08 MARV 2.51/2.8 gaps 2 pause 0.08 tempo 1.0 f0 106.7 I'm not throwing cash. Love. That's different.
+09 MARV 1.95/3.2 gaps 0 pause 0.15 tempo 1.0 f0 97.6 Twenty says I don't spend a dollar in there.
+10 GUS 0.72/2.0 gaps 0 pause 0.15 tempo 1.0 f0 123.7 Done.
+12 MARV 1.09/2.8 gaps 0 pause 0.15 tempo 1.0 f0 102.6 I'm only here for love.
+12 GUS 0.64/2.8 gaps 0 pause 0.15 tempo 1.0 f0 0 Sure.
+13 MARV 2.30/3.4 gaps 1 pause 0.15 tempo 1.0 f0 98.6 You know, the love of my life might be in there.
+14 GUS 0.79/2.0 gaps 0 pause 0.15 tempo 1.0 f0 0 She's not.
+15 MARV 0.66/2.0 gaps 0 pause 0.15 tempo 1.0 f0 116.2 How do you know?
+16 GUS 3.08/3.8 gaps 1 pause 0.15 tempo 1.0 f0 112.6 Because I said that. In a parking lot just like this.
+17 GUS 3.82/4.0 gaps 2 pause 0.08 tempo 1.108 f0 109.1 Twelve years ago. I came out with a bar tab and a court date.
+18 GUS 1.15/2.0 gaps 0 pause 0.15 tempo 1.0 f0 87.9 Go on, then.

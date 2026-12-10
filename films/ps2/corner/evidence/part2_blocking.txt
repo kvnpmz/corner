@@ -1,0 +1,23 @@
+01 THE CLUB    f0000 + 96  LOW 20mm
+02 CASH        f0096 + 60  HIGH 28mm
+03 NOT ME      f0156 + 96  EYE 35mm
+04 HER NAME    f0252 + 60  LOW 40mm
+05 NOT YET     f0312 + 60  HIGH 50mm
+06 DRIVING     f0372 + 66  EYE 24mm mirrored
+07 A WOMAN     f0438 + 66  LOW 35mm
+08 DIFFERENT   f0504 + 84  EYE 28mm
+09 THE BET     f0588 + 96  HIGH 40mm
+10 DONE        f0684 + 60  EYE 50mm
+11 ARRIVAL     f0744 + 72  LOW 28mm
+12 FOR LOVE    f0816 + 84  EYE 32mm
+13 LAST TRY    f0900 +102  LOW 35mm
+14 SHE'S NOT   f1002 + 60  HIGH 50mm mirrored
+15 HOW         f1062 + 60  EYE 24mm mirrored
+16 TWELVE      f1122 +114  LOW 20mm
+17 COURT DATE  f1236 +120  EYE 35mm mirrored
+18 GO ON       f1356 + 60  HIGH 40mm
+19 OUT         f1416 + 66  EYE 28mm mirrored
+20 SLAM        f1482 + 66  LOW 24mm
+21 INSIDE      f1548 + 66  HIGH 35mm mirrored
+22 DIAL        f1614 + 66  EYE 50mm
+frames 1680; car door shut (slam) at f[1512] = 50.400 s; car stops at 26.40 s

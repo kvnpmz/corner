@@ -127,21 +127,16 @@ kphone.txt
 /.agents/skills/watch-skill/
 /.agents/skills/skill-distill
 
-# part 2 build outputs and local scratch: generated, not source
-/films/ps2/corner/part2/
-/films/ps2/corner/build_part2.sh
-/films/ps2/corner/edit_part2.tsx
-/films/ps2/corner/evidence/part2_*
-/films/ps2/corner/dynamic/
+# part 2 renders and local scratch: generated, not source
+/films/ps2/corner/part2/out/
+/films/ps2/corner/dynamic/out/
 /films/ps2/corner/characters/*/out/
-/films/ps2/corner/characters/*/blend/
-/films/ps2/corner/characters/*/ref/
-/films/ps2/corner/characters/*/pose_*.tsx
-/films/ps2/corner/characters/*/studio.tsx
 /ACE-Step-1.5/
 /style-audit/
 /tools/blender/
 /tools/makehuman-assets/
 /tools/textures-cc0/
-/films/ps2/corner/characters/*/README.md
-/films/ps2/corner/evidence/build_log.md
+
+# local vendored, reference and generated trees (not source)
+/silent_hill_2_reference/
+/tools/anthropic-skills/

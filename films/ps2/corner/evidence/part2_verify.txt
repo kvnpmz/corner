@@ -1,0 +1,32 @@
+master_silent.mp4: 720x1280 30/1 fps, 1680 frames, 56.000 s, audio=none  [MATCH]
+master_sound.mp4: 720x1280 30/1 fps, 1680 frames, 56.000 s, audio=aac 56.000000 s  [MATCH]
+
+shot  board in   frames  cut found      line(s): board in-point -> onset in master audio
+01    0.00 s    96    start         MARV 0.000->0.053  [MATCH]
+02    3.20 s    60    f96 84x       MARV 3.200->3.258  [MATCH]
+03    5.20 s    96    f156 243x     MARV 5.200->5.254  [MATCH]
+04    8.40 s    60    f252 247x     GUS 8.400->8.453  [MATCH]
+05   10.40 s    60    f312 230x     MARV 10.400->10.455  [MATCH]
+06   12.40 s    66    f372 182x     GUS 12.400->12.449  [MATCH]
+07   14.60 s    66    f438 121x     GUS 14.600->14.657  [MATCH]
+08   16.80 s    84    f504 203x     MARV 16.800->16.855  [MATCH]
+09   19.60 s    96    f588 169x     MARV 19.600->19.653  [MATCH]
+10   22.80 s    60    f684 260x     GUS 22.800->22.853  [MATCH]
+11   24.80 s    72    f744 161x     -  [MATCH]
+12   27.20 s    84    f816 97x      MARV 27.200->27.250; GUS 28.340->28.392  [MATCH]
+13   30.00 s   102    f900 419x     MARV 30.000->30.057  [MATCH]
+14   33.40 s    60    f1002 171x    GUS 33.400->33.453  [MATCH]
+15   35.40 s    60    f1062 468x    MARV 35.400->35.452  [MATCH]
+16   37.40 s   114    f1122 266x    GUS 37.400->37.457  [MATCH]
+17   41.20 s   120    f1236 267x    GUS 41.200->41.240  [MATCH]
+18   45.20 s    60    f1356 256x    GUS 45.200->45.255  [MATCH]
+19   47.20 s    66    f1416 322x    -  [MATCH]
+20   49.40 s    66    f1482 86x     -  [MATCH]
+21   51.60 s    66    f1548 14x     -  [MATCH]
+22   53.80 s    66    f1614 295x    -  [MATCH]
+
+overlapping lines: none
+radio: peak in the 0.1 s before 50.40 s = 0.0199; after = 0.000000  [MATCH]
+shot 22 (from 53.80 s): peak 0.000000 in master audio  [MATCH (silence)]
+
+RESULT: ALL MATCH

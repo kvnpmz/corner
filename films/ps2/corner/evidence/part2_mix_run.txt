@@ -1,0 +1,8 @@
+  17 GUS  41.200-45.017 (shot ends 45.200) ok  Twelve years ago. I came out with a bar tab and a court date.
+  18 GUS  45.200-46.350 (shot ends 47.200) ok  Go on, then.
+--- mix.wav
+    I:         -14.0 LUFS
+--- master_sound.mp4 (after AAC)
+    I:         -14.0 LUFS
+stream|codec_name=h264|duration=56.000000|nb_frames=1680
+stream|codec_name=aac|duration=56.000000|nb_frames=2626

@@ -1,0 +1,18 @@
+s01_0_marv.wav | want: Every man in this town is going to the club. | heard: Every man in this town is going to the club.
+s02_0_marv.wav | want: To throw cash at dancers. | heard: To throw cash at dancers.
+s03_0_marv.wav | want: Not me. I'm finding the love of my life. | heard: Not me. I'm finding the love of my life.
+s04_0_gus.wav | want: What's her name? | heard: What's her name?
+s05_0_marv.wav | want: I don't know her yet. | heard: I don't know her yet.
+s06_0_gus.wav | want: So we're driving to a strip club | heard: So driving to a strip club.
+s07_0_gus.wav | want: to meet a woman you don't know. | heard: To meet a woman you don't know.
+s08_0_marv.wav | want: I'm not throwing cash. Love. That's different. | heard: I'm not throwing cash. Love. That's different.
+s09_0_marv.wav | want: Twenty says I don't spend a dollar in there. | heard: Twenty. Says I don't spend a dollar in there.
+s10_0_gus.wav | want: Done. | heard: Done.
+s12_0_marv.wav | want: I'm only here for love. | heard: I'm only here for love.
+s12_1_gus.wav | want: Sure. | heard: Sure.
+s13_0_marv.wav | want: You know, the love of my life might be in there. | heard: You know, the love of my life might be in there.
+s14_0_gus.wav | want: She's not. | heard: She's not.
+s15_0_marv.wav | want: How do you know? | heard: How do you know?
+s16_0_gus.wav | want: Because I said that. In a parking lot just like this. | heard: Because I said that. In a parking lot just like this.
+s17_0_gus.wav | want: Twelve years ago. I came out with a bar tab and a court date. | heard: Twelve years ago, I came out with a bar tab and a court date.
+s18_0_gus.wav | want: Go on, then. | heard: Go on then.

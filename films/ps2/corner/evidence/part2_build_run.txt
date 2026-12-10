@@ -1,0 +1,56 @@
+01 THE CLUB    f0000 + 96  LOW 20mm
+02 CASH        f0096 + 60  HIGH 28mm
+03 NOT ME      f0156 + 96  EYE 35mm
+04 HER NAME    f0252 + 60  LOW 40mm
+05 NOT YET     f0312 + 60  HIGH 50mm
+06 DRIVING     f0372 + 66  EYE 24mm mirrored
+07 A WOMAN     f0438 + 66  LOW 35mm
+08 DIFFERENT   f0504 + 84  EYE 28mm
+09 THE BET     f0588 + 96  HIGH 40mm
+10 DONE        f0684 + 60  EYE 50mm
+11 ARRIVAL     f0744 + 72  LOW 28mm
+12 FOR LOVE    f0816 + 84  EYE 32mm
+13 LAST TRY    f0900 +102  LOW 35mm
+14 SHE'S NOT   f1002 + 60  HIGH 50mm mirrored
+15 HOW         f1062 + 60  EYE 24mm mirrored
+16 TWELVE      f1122 +114  LOW 20mm
+17 COURT DATE  f1236 +120  EYE 35mm mirrored
+18 GO ON       f1356 + 60  HIGH 40mm
+19 OUT         f1416 + 66  EYE 28mm mirrored
+20 SLAM        f1482 + 66  LOW 24mm
+21 INSIDE      f1548 + 66  HIGH 35mm mirrored
+22 DIAL        f1614 + 66  EYE 50mm
+frames 1680; car door shut (slam) at f[1512] = 50.400 s; car stops at 26.40 s
+encode: 1680 frames, decodes clean
+codec_name=h264
+width=720
+height=1280
+pix_fmt=yuv420p
+r_frame_rate=30/1
+nb_frames=1680
+duration=56.000000
+premix 56.000 s; radio 0 -> 50.400 s (hard cut on the slam, f1512); engine off 26.50 s; club door shut f1599; silence from 53.80 s
+  01 MARV  0.000- 1.890 (shot ends  3.200) ok  Every man in this town is going to the club.
+  02 MARV  3.200- 4.450 (shot ends  5.200) ok  To throw cash at dancers.
+  03 MARV  5.200- 6.970 (shot ends  8.400) ok  Not me. I'm finding the love of my life.
+  04 GUS   8.400- 9.560 (shot ends 10.400) ok  What's her name?
+  05 MARV 10.400-11.230 (shot ends 12.400) ok  I don't know her yet.
+  06 GUS  12.400-14.200 (shot ends 14.600) ok  So we're driving to a strip club
+  07 GUS  14.600-16.360 (shot ends 16.800) ok  to meet a woman you don't know.
+  08 MARV 16.800-19.310 (shot ends 19.600) ok  I'm not throwing cash. Love. That's different.
+  09 MARV 19.600-21.550 (shot ends 22.800) ok  Twenty says I don't spend a dollar in there.
+  10 GUS  22.800-23.520 (shot ends 24.800) ok  Done.
+  12 MARV 27.200-28.290 (shot ends 30.000) ok  I'm only here for love.
+  12 GUS  28.340-28.980 (shot ends 30.000) ok  Sure.
+  13 MARV 30.000-32.300 (shot ends 33.400) ok  You know, the love of my life might be in there.
+  14 GUS  33.400-34.190 (shot ends 35.400) ok  She's not.
+  15 MARV 35.400-36.060 (shot ends 37.400) ok  How do you know?
+  16 GUS  37.400-40.480 (shot ends 41.200) ok  Because I said that. In a parking lot just like this.
+  17 GUS  41.200-45.017 (shot ends 45.200) ok  Twelve years ago. I came out with a bar tab and a court date.
+  18 GUS  45.200-46.350 (shot ends 47.200) ok  Go on, then.
+--- mix.wav
+    I:         -14.8 LUFS
+--- master_sound.mp4 (after AAC)
+    I:         -14.8 LUFS
+stream|codec_name=h264|duration=56.000000|nb_frames=1680
+stream|codec_name=aac|duration=56.000000|nb_frames=2626
