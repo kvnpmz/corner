@@ -116,6 +116,7 @@ kphone.txt
 /archive/tmp-2026-12-07-dead/**
 
 # third-party tool clones (upstream repos, not ours)
+/tools/skill-distill/
 /tools/agent-vision-toolkit/
 /tools/blender-modeler/
 /tools/makehuman/
@@ -124,3 +125,23 @@ kphone.txt
 /.agents/skills/make-the-film
 /.agents/skills/rea-video
 /.agents/skills/watch-skill/
+/.agents/skills/skill-distill
+
+# part 2 build outputs and local scratch: generated, not source
+/films/ps2/corner/part2/
+/films/ps2/corner/build_part2.sh
+/films/ps2/corner/edit_part2.tsx
+/films/ps2/corner/evidence/part2_*
+/films/ps2/corner/dynamic/
+/films/ps2/corner/characters/*/out/
+/films/ps2/corner/characters/*/blend/
+/films/ps2/corner/characters/*/ref/
+/films/ps2/corner/characters/*/pose_*.tsx
+/films/ps2/corner/characters/*/studio.tsx
+/ACE-Step-1.5/
+/style-audit/
+/tools/blender/
+/tools/makehuman-assets/
+/tools/textures-cc0/
+/films/ps2/corner/characters/*/README.md
+/films/ps2/corner/evidence/build_log.md

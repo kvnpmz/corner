@@ -28,6 +28,11 @@ PRUNE_DIRS = {
 }
 
 PRUNE_PREFIXES = (
+    "ACE-Step-1.5",
+    "tools/blender",
+    "tools/skill-distill",
+    "tools/textures-cc0",
+    "tools/makehuman-assets",
     "tools/raea-dist",
     "tools/cli-anything",
     "tools/archify",
