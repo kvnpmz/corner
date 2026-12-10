@@ -134,9 +134,12 @@ kphone.txt
 /films/ps2/corner/dynamic/out/
 /films/ps2/corner/characters/*/out/
 /ACE-Step-1.5/
+
+# local vendored, reference and generated trees (not source)
+/silent_hill_2_reference/
 /style-audit/
 /tools/blender/
 /tools/makehuman-assets/
 /tools/textures-cc0/
 # reference dump, not source (779 MB)
-/silent_hill_2_reference/
+/films/ps2/corner/dynamic/
