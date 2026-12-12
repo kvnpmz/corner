@@ -1,10 +1,10 @@
 # PROPOSED — before/after for the two held patches
 
-**Re-measured 2026-08-12 02:10 CST against car.forma `md5 393a63a8…` (01:51)**, after cross-checking
+**Re-measured 2026-08-12 02:10 CST against car.sculta `md5 393a63a8…` (01:51)**, after cross-checking
 against session 28 (`#7/#27 car export dedupe`). Supersedes the 01:58 version, whose export claims
 were wrong. **No repo source was modified.**
 
-    car.forma   393a63a8a397604d0a3e3b66cd442140   (01:51, 29 nodes, 13 meshes)
+    car.sculta   393a63a8a397604d0a3e3b66cd442140   (01:51, 29 nodes, 13 meshes)
     export      /tmp/verify-proven/now.glb
 
 Patches, both `git apply --check` clean from the repo root:
@@ -25,7 +25,7 @@ only the height changes (1.00→0.20) — exactly the target cylinder. Measured 
 **1.000** on same-axis and cross-axis cases alike. The shell is right and I misread the shape.
 
 **(b) "The shipped `media/car.glb` is a wrong export with 0.53 m errors" — FALSE.** Its source is
-`scratch/coupe/car_rebuild_r1r4.forma`, not `final5.forma`, and against that file it is
+`scratch/coupe/car_rebuild_r1r4.sculta`, not `final5.sculta`, and against that file it is
 **26/26 parts, worst deviation 1.000 → 0.0000**. The differences I reported were my comparing it
 to the wrong source file. It is *stale* (22:56, an older generation of the car) but not
 *malformed*.
@@ -51,7 +51,7 @@ staircase), mesh 8 by `car_roof` and `car_swing`.
     part_triangles("car_roof")  ->  24 tris     (roof + door)
     part_triangles("a1")        -> 192 tris     (16 staircase parts)
 
-**Nothing is missing from the file.** Verified on a controlled case (`twin.forma`): two identical
+**Nothing is missing from the file.** Verified on a controlled case (`twin.sculta`): two identical
 same-material boxes at x ±3 give 2 nodes, 24 triangles, both at the right positions, both named
 `a`. It is a reader bug.
 
@@ -68,7 +68,7 @@ the single largest consequence of either patch and it is in #7's instrument.
 
 ## 2. Gate rows on the current car
 
-Current car.forma scores 5/9, not the 3/9 I reported at 01:58 (the car changed underneath that
+Current car.sculta scores 5/9, not the 3/9 I reported at 01:58 (the car changed underneath that
 measurement).
 
 | gate row | now | +glbmesh | +car_audit | both |
@@ -103,7 +103,7 @@ were colliding on the 01:43 file but are clean on this one.
 
 ## 4. Nose/tail: proven
 
-`evidence/probe-noseonly.forma` (bumper at the nose only):
+`evidence/probe-noseonly.sculta` (bumper at the nose only):
 
 | | nose | tail |
 |---|---|---|

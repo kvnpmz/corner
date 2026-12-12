@@ -10,7 +10,7 @@ street and parks at the west kerb just north of the crossing; the man leaves the
 and walks to the car's road-side door.
 
 Coordinates are raea's: x right, y up, +z toward the audience.  The street is modelled in
-forma (x lateral, y north, z up), and forma (x, y, z) -> raea (x, z, -y).  So north is -z.
+sculta (x lateral, y north, z up), and sculta (x, y, z) -> raea (x, z, -y).  So north is -z.
 
 usage: python3 kit/blocking.py [--json PATH]
 """
@@ -35,7 +35,7 @@ SHOT_DEF = [("arrival", 0, 330, 22.0), ("walk", 330, 540, 30.0), ("departure", 8
 FRAMES = sum(d for (_, _, d, _) in SHOT_DEF)
 SH2_START, SH3_START = 330, 870
 
-# ---- from kit/street.py (forma coords)
+# ---- from kit/street.py (sculta coords)
 START = (-7.05, 69.02, 0.16)        # on the corner pavement, in front of the shop door
 # D1: the walk has to be worth watching.  The corner shop's door is west of the pavement point,
 # so he starts by the shopfront and walks EAST along the pavement to the kerb, then out and along
@@ -179,7 +179,7 @@ def car_progress(t):
 
 def depart_state(t):
     """shot 3: straight south from the bay and away down the street.
-    Returns (forma y, heading yaw in raea).  south is yaw PI."""
+    Returns (sculta y, heading yaw in raea).  south is yaw PI."""
     t0 = 0.7
     if t <= t0:
         return CAR_PARK[1], math.pi
@@ -209,7 +209,7 @@ SHOT2_KEYS = [
 SHOT3_CAM = raea(-11.2, 55.0, 1.72)
 
 CROWD = [
-    # name, glb, forma x, y, z, yaw(rad), clip, walk m over the film
+    # name, glb, sculta x, y, z, yaw(rad), clip, walk m over the film
     ("rosa",  "rosa",  -8.90, 57.0, 0.16, 0.0, "Idle", None),
     ("lenny", "lenny", -5.45, 76.0, 0.16, 0.0, "Idle", None),
     ("carl",  "carl",   5.35, 64.0, 0.16, math.pi, "Walk", -7.0),

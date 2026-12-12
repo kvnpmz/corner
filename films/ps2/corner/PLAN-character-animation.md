@@ -9,7 +9,7 @@ Status: **approved (owner interview 2026-12-07, 17:04–19:03), not started.**
 Target tree: `/workspace/work/2026-12-06-gta-sa-corner/` (live tree, 15/15 gates, master 16:39).
 
 **Hard ownership boundary (owner, 19:03):** the exporter fix lands **in `kit/`** and this plan
-**never edits `car.forma`** — the **car session** owns it and builds the door together with the
+**never edits `car.sculta`** — the **car session** owns it and builds the door together with the
 coupe. This plan owns **the exporter and the rig**. C2, C4 and C5 are therefore *split*; §4 is the
 hand-off card.
 
@@ -20,7 +20,7 @@ hand-off card.
 | when | skill | what it is for here |
 |---|---|---|
 | first | `make-the-film` | the working method: proof your biggest doubt (§2) before building, keep a workprint, look → name → change, deliver what you saw |
-| before reading the car's exported door | `forma` | only to **read** what the car session produced (`media/car.glb` parts, hinge, roof height). `car.forma` itself is the car session's file and is not opened for editing |
+| before reading the car's exported door | `sculta` | only to **read** what the car session produced (`media/car.glb` parts, hinge, roof height). `car.sculta` itself is the car session's file and is not opened for editing |
 | before re-springing anything | `gta-sa-film` | the era's spring and settle constants for a PS2 walk cycle, so the clip timing is inherited, not invented |
 | when a frame needs a verdict | `watch-skill` | look at the rendered clip and answer "does he plant his feet" from the footage, not from the numbers alone |
 | last, on the delivered file | `rea-video` | check the master reads as a GTA-era cutscene and that no frame was AI-smoothed or altered |
@@ -53,7 +53,7 @@ listed option. Three rules bind every step:
 | D7 | smooth motion | fix the exporter so raea plays the clip; baked poses are the fallback only (§8) |
 | D8 | where the fix lives | the real `kit/cast_export.py`; `scratch/cast_export_local.py` deleted |
 | D9 | how far | correct first, then one polish pass, gated by the same instruments |
-| D10 | who edits the car | **the car session** owns `car.forma` and builds the door together with the coupe. **This plan owns the exporter and the rig** and never edits `car.forma`. Exporter/rig work lands in `kit/` |
+| D10 | who edits the car | **the car session** owns `car.sculta` and builds the door together with the coupe. **This plan owns the exporter and the rig** and never edits `car.sculta`. Exporter/rig work lands in `kit/` |
 
 ## 3. Requirements
 
@@ -107,7 +107,7 @@ was **wrong** (read transposed). They are correct. The owner's independent check
 
 ## 4. Ownership — who lands what (owner, 19:03)
 
-Two sessions, one boundary. **`car.forma` is the car session's file and is never opened by this
+Two sessions, one boundary. **`car.sculta` is the car session's file and is never opened by this
 plan.** Everything this plan lands lives in `kit/` (plus the composition's references to it).
 
 | owner | file | what they land |
@@ -117,7 +117,7 @@ plan.** Everything this plan lands lives in `kit/` (plus the composition's refer
 | **this plan** | `kit/anim_gate.py` (**new**) | A1, B1–B7, C1, C2, C3, C5, C6 |
 | **this plan** | `build.sh` | step 3 → `kit/cast_export.py`; `anim_gate.py` after `gate.py`; frame count |
 | **this plan** | `blocking.py`, `edit.tsx`, `src/scene.ts` | re-time (D1, D2), heading (B5), cast roster (C6), walker removed at the sit (C3), `animation=` instead of baked mesh names; **reads** `door_open[f]` — it does not author the door |
-| **car session** | `car.forma` | **the coupe and its door** (`car_door_psg`, passenger side, hinged at the front edge, open 70–85°); roof height as it decides; `--scene` export so both parts survive |
+| **car session** | `car.sculta` | **the coupe and its door** (`car_door_psg`, passenger side, hinged at the front edge, open 70–85°); roof height as it decides; `--scene` export so both parts survive |
 | **car session** | the car's placement/hinge arithmetic | the hinge origin the door rotates about, published as numbers |
 
 **Hand-off (this plan to the car session):** the animation worker needs three numbers and nothing
@@ -127,7 +127,7 @@ else — the **door hinge position** (raea x, y, z), the **door width** it occlu
 targets in C2/C4/C5, **the car session's numbers win** and those targets are amended here with the
 reason, visibly.
 
-If the door is not in `car.forma` by the time this plan reaches Step 5, this plan **still ships**:
+If the door is not in `car.sculta` by the time this plan reaches Step 5, this plan **still ships**:
 the walker is removed at the sit (C3 holds), C4 and C5 are reported **blocked on the car session**
 in `evidence/WORKLOG-animation.md`, and no door is faked.
 
@@ -154,10 +154,10 @@ has its planted foot's world position held.
 `Drive`: `Sit` + hands on the wheel at the column (z 0.80, y 0.86) + one breathing key.
 Proof: strip of 8 poses at 3×, plus `anim_gate` V1–V4 green on full length.
 
-### Step 4 — take the car session's numbers (C2, C4, C5) — **do not open `car.forma`**
+### Step 4 — take the car session's numbers (C2, C4, C5) — **do not open `car.sculta`**
 Read the hinge position, door width and sill height the car session publishes (or the door part's
 bounds from the exported `media/car.glb`). Write them into `blocking.json`'s `door` block and
-`door_open[f]`; place both men against them; export the door's own piece from `car.forma`'s output
+`door_open[f]`; place both men against them; export the door's own piece from `car.sculta`'s output
 if it exists (`car.glb` carries `car_door_psg` as a named part — pick it out of the GLB in
 `edit.tsx`, the car file itself is not edited).
 Proof: the cab render with both men fully inside and the door at 0° and its open angle. If the door
@@ -184,7 +184,7 @@ exaggerate only what reads).
 `edit.tsx` · `build.sh` · `src/scene.ts` (agree with blocking) · `scratch/cast_export_local.py`
 (deleted) · `media/cast/*_Walk*.glb`, `*_Idle0.glb` (deleted).
 
-**Never opened by this plan: `car.forma`.** It belongs to the car session.
+**Never opened by this plan: `car.sculta`.** It belongs to the car session.
 Untouched: `kit/street.py`, `kit/textures.py`, `kit/uvbake.py`, `kit/glb.py`, `kit/gate.py`
 thresholds, `src/grade.py`, `src/metrics.py`, `media/set.glb`, `media/tex/*`.
 

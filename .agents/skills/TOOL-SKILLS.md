@@ -13,7 +13,7 @@ Total: **240** skills across **8** tools.
 | raea | 66 | `tools/raea-dist/raea/share/raea/skills` |
 | archify | 6 | `tools/archify` |
 | rea-video | 1 | `tools/rea-video/src/skills` |
-| forma | 1 | `tools` |
+| sculta | 1 | `tools` |
 | make-the-film | 1 | `tools/make-the-film/skills` |
 | polyfork | 1 | `tools/polyfork/agents-plugin/plugins/polyfork/skills` |
 
@@ -280,11 +280,11 @@ Shipped in the rea-video package source.
 
 - `rea-video` — `tools/rea-video/src/skills/rea-video`
 
-## forma (1)
+## sculta (1)
 
-Shipped with the Forma modeling engine.
+Shipped with the Sculta modeling engine.
 
-- `forma` — `tools/forma`
+- `sculta` — `tools/sculta`
 
 ## make-the-film (1)
 

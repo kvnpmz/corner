@@ -101,7 +101,7 @@
      "frames": 17
     }
    },
-   "note": "verdict = IN SHOT (crown pixel vs the projected car_roof, blocking.json's own camera): kit/_coupe.py cabin_check.  Level 1 (crown +1.342 m vs the roofline media/car.glb carries, 0.720 m) is kept for the car side: the roof is re-specified to 1.40/1.35 (PLAN-hero-coupe 4.1, 02:00) and media/car.glb still exports the old one, so a level-1 red would be BLOCKED ON car.forma, not this plan's verdict.  When the car session re-exports the 1.40 roof, level 1 must read crown <= 1.35 and is reported, not gated here."
+   "note": "verdict = IN SHOT (crown pixel vs the projected car_roof, blocking.json's own camera): kit/_coupe.py cabin_check.  Level 1 (crown +1.342 m vs the roofline media/car.glb carries, 0.720 m) is kept for the car side: the roof is re-specified to 1.40/1.35 (PLAN-hero-coupe 4.1, 02:00) and media/car.glb still exports the old one, so a level-1 red would be BLOCKED ON car.sculta, not this plan's verdict.  When the car session re-exports the 1.40 roof, level 1 must read crown <= 1.35 and is reported, not gated here."
   },
   {
    "check": "C3",

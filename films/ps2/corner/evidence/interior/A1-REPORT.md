@@ -1,6 +1,6 @@
 # A1 — the flip: measured, and the spec's own probe is blind to it
 
-## The edit (car_v3.forma, one rotation per part, sequential, by targeted edit)
+## The edit (car_v3.sculta, one rotation per part, sequential, by targeted edit)
 
 The nose was at car-local z +2.315 and `blocking.json` drives yaw pi with travel world +z, so
 the car drove tail-first. R1 wants the nose at car-local -z.
@@ -10,9 +10,9 @@ the car drove tail-first. R1 wants the nose at car-local -z.
   the flip itself: the loft's own coordinate is already the +z-nose frame, and the 180 was
   turning it back.
 - The eleven BOX/cylinder parts are placed in the +z-nose frame, so each gained one
-  `| rot(0,0,180)` at the same terminal position (a macro cannot be a pipeline op in forma
+  `| rot(0,0,180)` at the same terminal position (a macro cannot be a pipeline op in sculta
   0.4.5 — `def flip() = rot(...)` is rejected at the call site — so it is written out per part).
-  A single 180 about forma's vertical is `f(x,y,z) = (-x, y, -z)`, det +1, winding-preserving.
+  A single 180 about sculta's vertical is `f(x,y,z) = (-x, y, -z)`, det +1, winding-preserving.
 
 ## Proof the edit did something (geometry, after uvbake, on the built GLB)
 
@@ -26,9 +26,9 @@ hubs and tyres - a rigid rotation leaves an AABB-sized-symmetric part's bbox unc
 (bonnet/headlights/grille)"; the door/kerb flank is screen-left with the walker. Confirms R1
 visually as well as numerically.
 
-## forma_check
+## sculta_check
 
-- plain `forma_check.py car_v3.forma` -> exit 0, 0 errors, WT=ok every part. Clean.
+- plain `sculta_check.py car_v3.sculta` -> exit 0, 0 errors, WT=ok every part. Clean.
 - `--expect-change part:car_body:bbox` (the plan's A1 probe) -> exit 4, "change NOT detected".
 
 **That exit 4 is a SPEC DEFECT, not an empty edit.** `--expect-change` compares one of

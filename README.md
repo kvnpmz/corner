@@ -21,7 +21,7 @@ indexes all 240 of them across 8 tools.
 
 ## Tools
 
-`tools/` — `agent-vision-toolkit`, `archify`, `blender-skills-arjun988`, `cli-anything`, `forma`,
+`tools/` — `agent-vision-toolkit`, `archify`, `blender-skills-arjun988`, `cli-anything`, `sculta`,
 `make-the-film`, `obscura`, `polyfork`, `raea-dist`, `rea-video`, `video-pass`, `watch-skill`.
 `video-pass` is profile-driven and ships no profile; its solver modules are not in the tree.
 `tools/bin` holds the wrappers that are on `PATH`.

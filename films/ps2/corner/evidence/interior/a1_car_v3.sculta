@@ -1,4 +1,4 @@
-# car_v3.forma - the hero coupe, rebuilt on a LOFTED closed section.
+# car_v3.sculta - the hero coupe, rebuilt on a LOFTED closed section.
 #
 # STATUS: STEP 1.  Two parts: car_body (paint) + car_glass (opaque dark).  Trim, lights, wing,
 # wheels and the door are later steps (PLAN-hero-coupe-v3.md 7).
@@ -8,7 +8,7 @@
 # flat 0.77 top IS the "no cabin" read.  Both are topology, not dimensions.  A loft has no step to
 # see at any angle, and its top line climbs into a real greenhouse inside the same closed shell.
 #
-# Frame (measured on forma 0.4.5, probes in scratch/plan/):
+# Frame (measured on sculta 0.4.5, probes in scratch/plan/):
 #   loft([(z, [(u, v), ...]), ...])   closed section, same point count in every section
 #   loft(...) | rot(90,0,0) | rot(0,0,180)   maps  (u, v, z) -> (x = -u, y = z, z = v)
 #   so: u = halfwidth, v = height, travel runs -y (nose) -> +y (tail).
@@ -20,7 +20,7 @@
 #   bubble over a slab.  The reference's greenhouse is 30 % of height (47 px of 155).
 #   length 4.50   width 1.90   wheelbase 2.60 (unchanged)   wheel r 0.41 (unchanged, CORRECT)
 #   crown of the taller occupant 1.423 over a 0.13 floor -> 27 mm under a 1.45 underside
-# Check `forma eval --strict --scene car_v3.forma` after every edit.
+# Check `sculta eval --strict --scene car_v3.sculta` after every edit.
 
 a_glass = (0.028, 0.028, 0.034)
 a_paint = (0.800, 0.790, 0.760)
@@ -41,8 +41,8 @@ a_red   = (0.230, 0.055, 0.045)
 # inline (`| rot(0,0,0)` replaces the old `| rot(0,0,180)`); the boxes carry this helper so the
 # turn is visible as one named operation rather than a sign typed into 40 numbers.
 # f is NOT a mirror (it would be one if it were a single 180 about x or z); it keeps winding, so
-# WT and the normals survive, which is why forma_check is the gate for it.
-# (a macro cannot BE a pipeline op in forma 0.4.5 - def flip() = rot(...) is rejected at the
+# WT and the normals survive, which is why sculta_check is the gate for it.
+# (a macro cannot BE a pipeline op in sculta 0.4.5 - def flip() = rot(...) is rejected at the
 #  call site with "unknown pipeline op 'flip'" - so the single rot(0,0,180) is written out on
 #  each part, exactly where the loft's own `| rot(0,0,180)` used to be.)
 
@@ -392,7 +392,7 @@ car_trim = box(0.075, 1.92, 0.085) | move(-0.905, 0.0, 0.175)
 # STEP 5, item 3: the boot/deck seam - the shut line between the backlight's base and the deck.
 # It is a real cut line on a real car, and it is here so the deck reads as a deck.  The body's
 # deck at y 1.20 is 0.86 halfwidth at its shoulder, so the seam is 1.40 wide and 0.022 deep - a
-# groove, not paper (an 0.012-deep one tripped forma's THIN_WALL lint at 0.0048 m).
+# groove, not paper (an 0.012-deep one tripped sculta's THIN_WALL lint at 0.0048 m).
 car_deck_seam = box(1.40, 0.030, 0.022) | move(0, 1.205, 1.030)
   | rot(0, 0, 180)
   | mat("car_seam", color=a_grille, roughness=1)
@@ -416,7 +416,7 @@ car_wing = box(1.70, 0.30, 0.045) | move(0, 2.080, 1.5175)
   | rot(0, 0, 180)
 
 # ============================================================================ car_swing
-# STEP 5, item 6: the passenger door (-x), FRONT-HINGED, open 78 deg.  Copied from car.forma -
+# STEP 5, item 6: the passenger door (-x), FRONT-HINGED, open 78 deg.  Copied from car.sculta -
 # that part was already right (PLAN 3: "this part is already right") - and retargeted to the new
 # aperture.  Authored with its hinge edge on the origin, turned +78 (swings to -x), then carried
 # to the hinge at (x -0.905, y -0.50).  Height 0.34 around z 0.57 matches the seam above.
@@ -431,7 +431,7 @@ car_hinge = box(0.070, 0.070, 0.340) | move(-0.930, -0.535, 0.570)
   | mat("car_hinge", color=a_metal, roughness=0.8)
 
 # ============================================================================ car_tyres
-# Copied UNCHANGED from car.forma (PLAN 7 step 3): r 0.41, 0.40 wide, wheelbase 2.60, centre
+# Copied UNCHANGED from car.sculta (PLAN 7 step 3): r 0.41, 0.40 wide, wheelbase 2.60, centre
 # z 0.41 so the tyre touches z = 0.  THE WHEELS ARE THE CORRECT SIZE - the reference tyre is
 # 0.83 m dia and this is 0.82 (PLAN 2).  They read as undersized on the old car only because
 # car_body was a slab with no arch cut.  Do not grow them.

@@ -59,7 +59,7 @@ READING, and what is still owed:
   no lip - that is a step-5 trim item arriving early as a silhouette; (b) the shoulder crease is
   currently rounded everywhere, so there is no single crisp beltline; (c) with no wheels and no arch
   cut, the flanks are unbroken planes 1.9 m wide, which is what "facet" means here.
-  NOT ours, and not to be chased: `forma render` is an unlit studio pass with hard-edged faceted
+  NOT ours, and not to be chased: `sculta render` is an unlit studio pass with hard-edged faceted
   normals. It will always show every polygon boundary. `kit/uvbake.py` + the film's matte surface
   is what smooths that in the actual shots - and that is a LATER plan (decision 5).
 
@@ -104,7 +104,7 @@ Step 3 (wheels) is the re-read that decides clause (1), exactly as the plan says
 
 
 ==================================================================================================
-RUN 5 - 04:02 - + car_tyres and car_hubs (step 3).  Wheels unchanged from car.forma: r 0.41,
+RUN 5 - 04:02 - + car_tyres and car_hubs (step 3).  Wheels unchanged from car.sculta: r 0.41,
                   wheelbase 2.60.  Arch openings already cut (step 2).  THIS is the re-read the
                   plan asked for, to decide whether run 3/4's clause (1) was about the unbroken
                   flank.
@@ -182,7 +182,7 @@ ALSO RECORDED, because it was a real defect caught in this step:
   (WT=ok, NM=0, correct bbox, monotone R4) passed the whole time.  Only the render showed it.
   This is the second instance of section 0.0's lesson in this session, and it is why the glass is
   now derived from the body's own sections by scratch/plan/gen_glass.py rather than typed.
-- A Forma-Pipe gotcha worth writing down: a `| mat()` AFTER a `| add()` replaces the material of
+- A Sculta-Pipe gotcha worth writing down: a `| mat()` AFTER a `| add()` replaces the material of
   the WHOLE part.  That silently turned the entire greenhouse body-colour.  Each sub-piece now
   carries its own material before it is added.
 
@@ -212,16 +212,16 @@ READING:
   failed.  The blade is 0.045 thick at 1.495..1.540, which is PLAN 5's 1.54.
 - (3) PASS.  This is now the THIRD consecutive run that names a specific, correct 1980s wedge
   (DeLorean, then F40).  The class question (R6) is settled beyond argument.
-- (4) PASS: front-hinged, passenger side, 78 deg - the part copied from car.forma unchanged in
+- (4) PASS: front-hinged, passenger side, 78 deg - the part copied from car.sculta unchanged in
   geometry and retargeted to the new aperture.
 
 WHAT IS STILL OWED, recorded so the sheet does not overclaim:
 - car_audit still prints FAIL on R3_no_floating_parts and R4_wing_above_body.  Both are properties
   of the INSTRUMENT, and this is stated with the number rather than argued away:
     * R3_no_floating_parts: car_audit measures VERTEX-to-VERTEX distance between parts with a
-      0.02 m tolerance and a 4000-point subsample.  On the baseline car.forma it flags 24 of 26
+      0.02 m tolerance and a 4000-point subsample.  On the baseline car.sculta it flags 24 of 26
       parts, including parts that are visibly one object (car_tyre_fl 0.052 m from car_sill).  It
-      is not measuring what it says it measures.  The check that IS reliable, forma's own
+      is not measuring what it says it measures.  The check that IS reliable, sculta's own
       `--critique`, reports every trim part as PART_INTERSECTION with car_body - i.e. touching,
       interpenetrating, never floating - and 0 NOT_TOUCHING warnings anywhere in 13 parts.
     * R4_wing_above_body: the audit asks for wing top > body top + 0.10, i.e. > 1.585.  PLAN 5
@@ -229,34 +229,34 @@ WHAT IS STILL OWED, recorded so the sheet does not overclaim:
       for the old 0.77-roof world where 0.99 was the target; 1.54 is correct and the test is
       stale.  The wing is 0.055 m above the roof, as the reference shows.
 - folowing PLAN's stop criterion 4, R1's real test is "0 open edges" and "0 floating parts".  Open
-  edges: PASS (0 on all 13).  Floating: 0 per forma --critique.  The discrepancy is reported to
+  edges: PASS (0 on all 13).  Floating: 0 per sculta --critique.  The discrepancy is reported to
   the owner in the final message, not hidden here.
 
 
 ==================================================================================================
 RUN 8 - 04:56 - STEP 6, the comparison sheet.  TWO images in ONE call, per PLAN 0.0 item 4.
-                  evidence/v3/step5_quad.png (NEW car_v3.forma) and evidence/v3/old_quad.png
-                  (OLD car.forma), same four views, same scale, in one comparative question.
+                  evidence/v3/step5_quad.png (NEW car_v3.sculta) and evidence/v3/old_quad.png
+                  (OLD car.sculta), same four views, same scale, in one comparative question.
 ==================================================================================================
 Q (verbatim): "These are two 3D car models, NEW (car_v3) in the top/left of each pair and OLD
-    (car.forma) below/right. (1) Which one has a smooth continuous body with no visible stepping
+    (car.sculta) below/right. (1) Which one has a smooth continuous body with no visible stepping
     or staircase? (2) Which one has a real cabin/greenhouse and visible wheel arches? (3) Which
     reads as a coherent 1980s wedge sports car, and what is the single biggest difference? Answer
     about each."
 
 A (verbatim): "Based on the provided images, here are the answers comparing the NEW (car_v3) model
-(first image) and the OLD (car.forma) model (second image):
+(first image) and the OLD (car.sculta) model (second image):
 
 (1) Which one has a smooth continuous body with no visible stepping or staircase?
 The NEW (car_v3) model. It uses smooth, continuous surfaces (especially noticeable on the hood and
-side panels). The OLD (car.forma) model clearly suffers from a "staircase" effect, particularly
+side panels). The OLD (car.sculta) model clearly suffers from a "staircase" effect, particularly
 visible on the front hood and sides in the isometric and top views, where the geometry is built
 from stacked, blocky steps.
 
 (2) Which one has a real cabin/greenhouse and visible wheel arches?
 The NEW (car_v3) model. It features a distinct, sculpted cabin/greenhouse with recognizable
 pillars, a windshield, and a roof, along with clearly defined wheel arches that curve over the
-tires. The OLD (car.forma) model has a flat, blocky roof and squared-off, rudimentary cutouts for
+tires. The OLD (car.sculta) model has a flat, blocky roof and squared-off, rudimentary cutouts for
 the wheels rather than actual sculpted arches.
 
 (3) Which reads as a coherent 1980s wedge sports car, and what is the single biggest difference?
@@ -286,4 +286,4 @@ READING - this is the answer the whole plan was for, and it is unambiguous:
 
 CARRIED FORWARD (unchanged by this run): car_audit's R3_no_floating_parts and R4_wing_above_body
 are stale instrument checks - see run 7's reading, which states the numbers, and the note that
-forma's own --critique reports 0 NOT_TOUCHING across all 13 parts.
+sculta's own --critique reports 0 NOT_TOUCHING across all 13 parts.

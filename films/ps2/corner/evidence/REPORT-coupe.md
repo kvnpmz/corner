@@ -1,7 +1,7 @@
 # REPORT — the hero coupé: stopped at the ownership boundary and at §9 stop 2
 
 Status: **STOPPED at §9 conditions 1 and 2, not delivered.** §9 stops 1 and 2 stand. `kit/blocking.py`,
-`edit.tsx`, `kit/textures.py`, `kit/street.py` and `build.sh` are **unchanged**; **`car.forma` was
+`edit.tsx`, `kit/textures.py`, `kit/street.py` and `build.sh` are **unchanged**; **`car.sculta` was
 rebuilt this pass** for R1–R4 (car-body items only, as asked), and `media/car.glb` is the export
 of it (`evidence/car_audit.txt`). The plan's full V1–V7 are **not** run: §9 conditions mean they
 cannot be.
@@ -88,20 +88,20 @@ matches. I did not build that part because the coupé (and therefore its door) i
 tree from the previous window; I4 was not re-run because the chain was moving (§1.1).
 
 `build.sh`, `kit/textures.py`, `kit/street.py`, `kit/blocking.py`, `edit.tsx` — no byte changed
-(`ls -la` mtimes unchanged: 14:23, 18:06, 18:18, 18:08, 17:48). `car.forma` was rewritten this
+(`ls -la` mtimes unchanged: 14:23, 18:06, 18:18, 18:08, 17:48). `car.sculta` was rewritten this
 pass (129 → 129 lines, 17:52 original replaced) for R1–R4 only, and `media/car.glb` re-exported
 from it; `kit/animate.py`, `kit/cast.py` and `media/cast/` were not touched (session 8 owns them).
 
-The car-body pass in short: `car.forma` now builds the coupé from the recipes pinned in
+The car-body pass in short: `car.sculta` now builds the coupé from the recipes pinned in
 `scratch/coupe/` (one axis=y bore per arch on a frame-A plan slab — an even 0.36 bore crowns at
 0.68, tangent to a 0.68 roof face, and will not close, so the slab's top is 0.67; every sloped
 part a box turned about the world origin then moved by its own centre; no chained oblique
-booleans). `forma eval --strict --scene` is green on all 26 parts. What keeps R3/R4 red in
-`kit/car_audit.py` is forma 0.4.5's scene export, not the car: it deduplicates meshes by material
+booleans). `sculta eval --strict --scene` is green on all 26 parts. What keeps R3/R4 red in
+`kit/car_audit.py` is sculta 0.4.5's scene export, not the car: it deduplicates meshes by material
 (13 meshes for 26 parts) and delivers `car_body` as the 316-vertex shell pool. The turning-point
 probe is `pCW`/`pCX`; the full note is `scratch/coupe/EXPORT-losses.md`. The car builders that
 read `media/car.glb` (`kit/glbmesh.py`) also swap y/z for a Y-up file, but this file is stored in
-forma's Z-up frame (per-node verts match forma's bboxes exactly, `scratch/coupe/gvert.py`), so
+sculta's Z-up frame (per-node verts match sculta's bboxes exactly, `scratch/coupe/gvert.py`), so
 the build chain's view of the car is nose-up until that is settled.
 
 ---
@@ -110,9 +110,9 @@ the build chain's view of the car is nose-up until that is settled.
 
 | id | today (measured, on disk) | verdict | why |
 |---|---|---|---|
-| R1 | **rebuilt this pass** (`car.forma`): bonnet lid 0.67 → 0.46 over y −1.10..−2.27 (10.5°), screen 8.1°, roof 0.77 at y −0.50..0.88, backlight to a 0.62 deck, 0.45 tail, plan taper 1.90 → 1.68. `forma eval --scene` bboxes: `car_deck` [1.58..2.23, 0.56..0.67], `car_tail` z to 0.63, `car_wing` 0.96 | **built; landmarks instrument not yet re-run** | `car.forma`; `scratch/coupe/objcheck.py` y-ranges |
-| R2 | `forma eval --scene` on the new `car.forma`: hull 1.90 × 4.50 × 0.54, roof 0.77, wing 0.96, body+wing 0.96, wheels y ±1.30 r 0.32, overall 1.92 (mirrors/sill) × 4.56 (bumpers) × 0.96 | **PASS (geometry, 4.50 × 1.90 × 0.99 roof)** | `car.forma` scene bboxes; `evidence/car_audit.txt` bbox line |
-| R3 | engine: 26/26 parts `WT=ok NM=0 B=0`, 832 tris. **`kit/car_audit.py` on the delivered glb: FAIL** — only 13 of 26 parts arrive (forma 0.4.5 deduplicates meshes by material) and `car_body` arrives as the 316-vertex shell pool (3 non-manifold edges). Floating list is an artefact of the missing parts. Root cause + probes: `scratch/coupe/EXPORT-losses.md` | **FAIL on the delivered file** | `evidence/car_audit.txt` |
+| R1 | **rebuilt this pass** (`car.sculta`): bonnet lid 0.67 → 0.46 over y −1.10..−2.27 (10.5°), screen 8.1°, roof 0.77 at y −0.50..0.88, backlight to a 0.62 deck, 0.45 tail, plan taper 1.90 → 1.68. `sculta eval --scene` bboxes: `car_deck` [1.58..2.23, 0.56..0.67], `car_tail` z to 0.63, `car_wing` 0.96 | **built; landmarks instrument not yet re-run** | `car.sculta`; `scratch/coupe/objcheck.py` y-ranges |
+| R2 | `sculta eval --scene` on the new `car.sculta`: hull 1.90 × 4.50 × 0.54, roof 0.77, wing 0.96, body+wing 0.96, wheels y ±1.30 r 0.32, overall 1.92 (mirrors/sill) × 4.56 (bumpers) × 0.96 | **PASS (geometry, 4.50 × 1.90 × 0.99 roof)** | `car.sculta` scene bboxes; `evidence/car_audit.txt` bbox line |
+| R3 | engine: 26/26 parts `WT=ok NM=0 B=0`, 832 tris. **`kit/car_audit.py` on the delivered glb: FAIL** — only 13 of 26 parts arrive (sculta 0.4.5 deduplicates meshes by material) and `car_body` arrives as the 316-vertex shell pool (3 non-manifold edges). Floating list is an artefact of the missing parts. Root cause + probes: `scratch/coupe/EXPORT-losses.md` | **FAIL on the delivered file** | `evidence/car_audit.txt` |
 | R4 | engine: eight arch bores (vol 0.670), bumper volume at each end (±2.28), `car_deck` + `car_deck_seam`, `car_wing` 0.96, 4 tyres + 4 hubs, 26 named parts. **`kit/car_audit.py` 7/9**: wheels 4, arches cut at all 4, nose+tail bumper PASS, wing PASS; `boot_deck` FAIL and `no_floating` FAIL because `car_deck` is delivered as the cowl's mesh under `car_deck`'s name (dedupe) | **mixed; deck check FAILs only because of the export** | `evidence/car_audit.txt` |
 | R5 | glance on old master: "pickup truck" ×2 | **FAIL today** | plan §3 |
 | R6 | head +97 mm over roof (plan §2.5); seated crown −0.61 m (§1.2) | **FAIL today** | `evidence/seat-margin.json` |
@@ -120,7 +120,7 @@ the build chain's view of the car is nose-up until that is settled.
 | R8 | path ends west flank, x −0.944 (plan §3) | **FAIL today** | plan §3 |
 | R9 | p99 10.79/255, cut pair 658→660 = 44.88 | **FAIL today** | `evidence/_coupe.baseline.json` |
 | R10 | shot-3 car p95 122–124 vs ring 95.8 (ΔL ≈ 28); shot-1 p95 207–224 | **mixed** | `evidence/_coupe.baseline.json` |
-| V1 | `forma eval --strict --scene car.forma` | **OK** — 26 parts, all `WT=ok NM=0 B=0`, 832 tris, 12 ms | `car.forma` |
+| V1 | `sculta eval --strict --scene car.sculta` | **OK** — 26 parts, all `WT=ok NM=0 B=0`, 832 tris, 12 ms | `car.sculta` |
 | V2 | `kit/car_audit.py` on R3/R4 | red (baseline) | `evidence/car_audit.baseline.json` |
 | V3 | `kit/_coupe.py` on master | red (baseline) | `evidence/_coupe.baseline.json` |
 | V4 | `kit/gate.py` | 15/15 on the **18:27** master; **not re-run** on the 19:43 build under a moving chain | `evidence/gate.txt` + `evidence/cast-gcast.txt` (3:10:5) |
@@ -146,12 +146,12 @@ the build chain's view of the car is nose-up until that is settled.
 ## 4. What would unblock this plan (for the owner)
 
 1. **Serialise the two plans.** `PLAN-character-animation` owns `kit/cast_export.py`, the rig and
-   `blocking.py`/`edit.tsx` and is live now; `PLAN-hero-coupe` owns `car.forma`/`build.sh` and
+   `blocking.py`/`edit.tsx` and is live now; `PLAN-hero-coupe` owns `car.sculta`/`build.sh` and
    needs a frozen chain for I4 and a finished seat for §4.1. One of them has to land first.
 2. **The seat pose is the roof question.** Until `sit_key` puts the crown 0.845 m over the hip
    (and the export lowers the seated meshes so the shoes land on the floor), §4.1 cannot be met
    at 0.77 m. That is `kit/animate.py` (`SIT`, `leg_ik`, `seated_world`) — the animation
-   session's file — not `car.forma`.
+   session's file — not `car.sculta`.
 3. Then re-run `kit/seat_margin.py --glb --json evidence/seat-margin.json`. It is the gate for
    §9 stop 2 and prints PASS/FAIL by itself.
 

@@ -1,6 +1,6 @@
 Read /workspace/films/007-tactical-explainer/SPEC.md and /workspace/films/007-tactical-explainer/FAST_PATH.md first. Follow SPEC.md exactly. Do not edit SPEC.md, FAST_PATH.md, AUDIO_ASSET_HASHES.txt, audio/*, media/*, or reference_v2/*.
 
-You are one primary agent in one session. Do not use AgentCraft, subagents, worktrees, web search, new installs, three.js/WebGL, Blender, Cycles CPU, or Forma. Work only inside /workspace/films/007-tactical-explainer.
+You are one primary agent in one session. Do not use AgentCraft, subagents, worktrees, web search, new installs, three.js/WebGL, Blender, Cycles CPU, or Sculta. Work only inside /workspace/films/007-tactical-explainer.
 
 Load /workspace/tools/make-the-film/skills/make-the-film/SKILL.md and use it as the working method. Do not let it override this brief, the frozen script, raea stack, duration, voice, or quality gates.
 

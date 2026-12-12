@@ -1,6 +1,6 @@
-"""Offline pytest coverage for forma_check.py.
+"""Offline pytest coverage for sculta_check.py.
 
-Every test runs the real Forma binary on a tiny .forma file created in tmp_path.
+Every test runs the real Sculta binary on a tiny .sculta file created in tmp_path.
 No Blender, no network, no writes under /workspace/work.
 """
 
@@ -19,9 +19,9 @@ try:
 except ImportError:  # sandbox without pytest: bundled offline shim
     import pytest_shim as pytest
 
-TOOL = Path(__file__).resolve().parents[1] / "forma_check.py"
+TOOL = Path(__file__).resolve().parents[1] / "sculta_check.py"
 sys.path.insert(0, str(TOOL.parent))
-import forma_check  # noqa: E402
+import sculta_check  # noqa: E402
 
 CLEAN = """\
 body = box(2, 4, 1)
@@ -60,7 +60,7 @@ def report_of(path, tmp_path, name="report.json", *args):
 
 
 def test_passing_case_clean_exit_zero(tmp_path):
-    file = tmp_path / "clean.forma"
+    file = tmp_path / "clean.sculta"
     file.write_text(CLEAN)
     proc, report = report_of(file, tmp_path)
     assert proc.returncode == 0, proc.stdout + proc.stderr
@@ -75,7 +75,7 @@ def test_passing_case_clean_exit_zero(tmp_path):
 
 
 def test_failing_case_dimension_assertion_exit_three(tmp_path):
-    file = tmp_path / "wrong_dims.forma"
+    file = tmp_path / "wrong_dims.sculta"
     file.write_text(CLEAN)
     spec = tmp_path / "spec.json"
     spec.write_text(json.dumps({"overall": {"dims": [9.0, 9.0, 9.0], "tol": 0.001}}))
@@ -94,13 +94,13 @@ def test_failing_case_dimension_assertion_exit_three(tmp_path):
 
 def test_silent_no_op_edit_detected_then_real_edit_passes(tmp_path):
     """Regression for the 6.922 volume that never moved after an arch edit."""
-    first = tmp_path / "before.forma"
+    first = tmp_path / "before.sculta"
     first.write_text(CLEAN)
     _, baseline = report_of(first, tmp_path, "baseline.json")
     assert baseline["metrics"]["overall"]["volume"] == pytest.approx(8.0, rel=1e-6)
 
     # Cosmetic rewrite: tag/colour changes, identical volume and bbox.
-    cosmetic = tmp_path / "cosmetic.forma"
+    cosmetic = tmp_path / "cosmetic.sculta"
     cosmetic.write_text(COSMETIC)
     proc, report = report_of(
         cosmetic, tmp_path, "cosmetic.json",
@@ -113,7 +113,7 @@ def test_silent_no_op_edit_detected_then_real_edit_passes(tmp_path):
     assert abs(finding["delta"]) <= finding["tolerance"]
 
     # Real edit: volume changes by 8 -> exit 0 (no other errors).
-    edited = tmp_path / "edited.forma"
+    edited = tmp_path / "edited.sculta"
     edited.write_text(REAL_EDIT)
     proc2, report2 = report_of(
         edited, tmp_path, "edited.json",
@@ -125,7 +125,7 @@ def test_silent_no_op_edit_detected_then_real_edit_passes(tmp_path):
 
 
 def test_floating_part_is_an_error(tmp_path):
-    file = tmp_path / "floating.forma"
+    file = tmp_path / "floating.sculta"
     file.write_text(FLOATING)
     proc, report = report_of(file, tmp_path, "floating.json")
     assert proc.returncode == 3, proc.stdout + proc.stderr
@@ -136,8 +136,8 @@ def test_floating_part_is_an_error(tmp_path):
 
 
 def test_declared_shell_count_mismatch_is_an_error(tmp_path):
-    """Forma parts can be multi-shell; the declared shell count is a hard contract."""
-    file = tmp_path / "shells.forma"
+    """Sculta parts can be multi-shell; the declared shell count is a hard contract."""
+    file = tmp_path / "shells.sculta"
     file.write_text(CLEAN)
     spec = tmp_path / "spec.json"
     spec.write_text(json.dumps({"parts": {"body": {"solids": 2}}}))
@@ -152,7 +152,7 @@ def test_declared_shell_count_mismatch_is_an_error(tmp_path):
 
 
 def test_json_mode_and_usage_errors(tmp_path):
-    file = tmp_path / "clean.forma"
+    file = tmp_path / "clean.sculta"
     file.write_text(CLEAN)
     proc = subprocess.run(
         [sys.executable, str(TOOL), str(file), "--json"],
@@ -211,7 +211,7 @@ def _write_two_primitive_glb(path):
 def test_defect1_multi_primitive_triangle_offset(tmp_path):
     glb = tmp_path / "two_prims.glb"
     _write_two_primitive_glb(glb)
-    mesh = forma_check.parse_glb(glb, {"multi"})["multi"]
+    mesh = sculta_check.parse_glb(glb, {"multi"})["multi"]
     assert len(mesh["coords"]) == 6
     assert mesh["tris"].tolist() == [[0, 1, 2], [3, 4, 5]]
     assert int(mesh["tris"].max()) < len(mesh["coords"])
@@ -234,7 +234,7 @@ def test_defect2_aabb_overlap_is_only_a_prefilter(tmp_path):
         "near_b": {"coords": np.array([[0., 0., 0.]])},
     }
     findings = []
-    contacts, adjacency = forma_check.check_contacts(
+    contacts, adjacency = sculta_check.check_contacts(
         findings, parts, geom, {"lint": {"contacts": []}}, {}, 1e-4,
     )
     # All six bboxes overlap, but only one pair is geometrically proximate.
@@ -253,7 +253,7 @@ def test_declared_embedded_pair_must_be_present(tmp_path):
         "b": {"coords": np.array([[10., 10., 10.]])},
     }
     findings = []
-    forma_check.check_contacts(
+    sculta_check.check_contacts(
         findings, parts, geom, {"lint": {"contacts": []}},
         {"expect_embedded": [["a", "b"]]}, 1e-4,
     )
@@ -262,15 +262,15 @@ def test_declared_embedded_pair_must_be_present(tmp_path):
     assert missing[0]["subject"] == "a<->b"
 
 
-STRICT_TORUS = "body = torus(0.5, 1)\n"
+STRICT_BAD = "body = box(1,1,1) | sub(box(1,1,1))\n"
 
 
 def test_defect3_strict_failure_beats_no_change(tmp_path):
-    file = tmp_path / "strict.forma"
-    file.write_text(STRICT_TORUS)
+    file = tmp_path / "strict.sculta"
+    file.write_text(STRICT_BAD)
     _, base = report_of(file, tmp_path, "strict_base.json")
     assert base["exit_code"] == 5
-    assert base["forma"]["strict_returncode"] == 3
+    assert base["sculta"]["strict_returncode"] == 3
     proc, report = report_of(
         file, tmp_path, "strict_noop.json",
         "--baseline", tmp_path / "strict_base.json", "--expect-change", "volume",
@@ -283,7 +283,7 @@ def test_defect3_strict_failure_beats_no_change(tmp_path):
 
 
 def test_defect4_part_selector_and_tag_identity(tmp_path):
-    first = tmp_path / "before.forma"
+    first = tmp_path / "before.sculta"
     first.write_text(CLEAN)
     _, baseline = report_of(first, tmp_path, "base.json")
     baseline_path = tmp_path / "base.json"
@@ -296,7 +296,7 @@ def test_defect4_part_selector_and_tag_identity(tmp_path):
     finding = next(f for f in noop_report["findings"] if f["code"] == "EXPECTED_CHANGE_NOT_DETECTED")
     assert finding["subject"] == "body.volume"
 
-    edited = tmp_path / "edited.forma"
+    edited = tmp_path / "edited.sculta"
     edited.write_text(REAL_EDIT)
     changed, changed_report = report_of(
         edited, tmp_path, "changed.json", "--baseline", baseline_path,
@@ -316,7 +316,7 @@ def test_defect4_part_selector_and_tag_identity(tmp_path):
     bad = run_check(first, "--baseline", baseline_path, "--expect-change", "bogus")
     assert bad.returncode == 2
     missing_file = subprocess.run(
-        [sys.executable, str(TOOL), str(tmp_path / "no_such.forma")],
+        [sys.executable, str(TOOL), str(tmp_path / "no_such.sculta")],
         capture_output=True, text=True, check=False,
     )
     assert missing_file.returncode == 2  # documented: missing input is usage
@@ -325,7 +325,7 @@ def test_defect4_part_selector_and_tag_identity(tmp_path):
     before = {"metrics": {"parts": {"body": {"tags": {"a": 2, "b": 3}}}, "overall": {}}}
     after = {"metrics": {"parts": {"body": {"tags": {"a": 3, "b": 2}}}, "overall": {}}}
     findings = []
-    failures = forma_check.check_baseline(findings, before, after, ["part:body:tags"], 1e-4)
+    failures = sculta_check.check_baseline(findings, before, after, ["part:body:tags"], 1e-4)
     assert failures == []
     tag_finding = next(f for f in findings if f["subject"] == "body.tags")
     assert tag_finding["code"] == "EXPECTED_CHANGE_DETECTED"
@@ -338,8 +338,8 @@ def test_up_axis_selects_the_grounded_part(tmp_path):
         "y_low": {"bbox_min": [0, 0, 9], "bbox_max": [1, 1, 10], "size": [1, 1, 1]},
     }
     z_findings, y_findings = [], []
-    forma_check.check_floating(z_findings, parts, {}, {}, 1e-4, 2)
-    forma_check.check_floating(y_findings, parts, {}, {}, 1e-4, 1)
+    sculta_check.check_floating(z_findings, parts, {}, {}, 1e-4, 2)
+    sculta_check.check_floating(y_findings, parts, {}, {}, 1e-4, 1)
     assert [f["subject"] for f in z_findings] == ["y_low"]  # default Z-up
     assert [f["subject"] for f in y_findings] == ["z_low"]  # Y-up flips root
     assert not [f for f in z_findings if f["subject"] == "z_low"]
@@ -349,8 +349,8 @@ def test_up_axis_also_selects_the_ground_check_axis(tmp_path):
     spec = {"ground": True}
     overall = {"bbox_min": [0, 2, 0], "bbox_max": [1, 3, 1]}
     z_findings, y_findings = [], []
-    forma_check.check_spec(z_findings, {}, spec, overall, 1e-4, 2)
-    forma_check.check_spec(y_findings, {}, spec, overall, 1e-4, 1)
+    sculta_check.check_spec(z_findings, {}, spec, overall, 1e-4, 2)
+    sculta_check.check_spec(y_findings, {}, spec, overall, 1e-4, 1)
     assert [f["code"] for f in z_findings] == []
     assert [f["code"] for f in y_findings] == ["OFF_GROUND"]
     assert y_findings[0]["measured"] == 2
@@ -366,12 +366,12 @@ def test_min_distance_is_one_source_and_depth_cap_is_reported(tmp_path):
         {"a": "a", "b": "c", "kind": "Intersecting", "min_distance": 0.02},
     ]}}
     findings = []
-    contacts, _ = forma_check.check_contacts(
+    contacts, _ = sculta_check.check_contacts(
         findings, parts, geom, obs, {}, 1e-4, depth_pair_cap=1,
     )
     embedded = [c for c in contacts if c["classification"] == "embedded"]
     assert [c["min_distance"] for c in embedded] == [0.01, 0.02]
-    assert [c["min_distance_basis"] for c in embedded] == ["forma", "forma"]
+    assert [c["min_distance_basis"] for c in embedded] == ["sculta", "sculta"]
     capped = [f for f in findings if f["code"] == "PENETRATION_DEPTH_CAPPED"]
     assert len(capped) == 1 and capped[0]["severity"] == "info"
     assert capped[0]["measured"] == 1  # one embedded pair left at depth 0
@@ -379,7 +379,7 @@ def test_min_distance_is_one_source_and_depth_cap_is_reported(tmp_path):
 
 
 def test_cli_up_and_depth_pairs_flags(tmp_path):
-    file = tmp_path / "flags.forma"
+    file = tmp_path / "flags.sculta"
     file.write_text(CLEAN)
     proc, report = report_of(file, tmp_path, "flags.json", "--up", "y", "--depth-pairs", "0")
     assert proc.returncode == 0, proc.stdout + proc.stderr
@@ -415,7 +415,7 @@ def test_defect2_face_contact_with_no_shared_vertices(tmp_path):
     }
     geom = {"a": va, "b": vb}
     findings = []
-    contacts, adjacency = forma_check.check_contacts(
+    contacts, adjacency = sculta_check.check_contacts(
         findings, parts, geom, {"lint": {"contacts": []}}, {}, 1e-4,
     )
     nearest_vertex = float(cKDTree(va["coords"]).query(vb["coords"])[0].min())
@@ -432,7 +432,7 @@ def test_json_with_a_path_is_accepted_as_out(tmp_path):
 
     Two live sessions hit that argparse error, so the spelling is accepted outright.
     """
-    model = tmp_path / "m.forma"
+    model = tmp_path / "m.sculta"
     model.write_text(CLEAN)
     report = tmp_path / "r.json"
     proc = subprocess.run(
@@ -448,7 +448,7 @@ def test_json_with_a_path_is_accepted_as_out(tmp_path):
 
 def test_second_bare_path_is_rejected_with_a_hint(tmp_path):
     """A stray second path must exit 2 and say to use --out, not stay cryptic."""
-    model = tmp_path / "m.forma"
+    model = tmp_path / "m.sculta"
     model.write_text(CLEAN)
     proc = subprocess.run(
         [sys.executable, str(TOOL), str(model), "--strict-typo", "x"],

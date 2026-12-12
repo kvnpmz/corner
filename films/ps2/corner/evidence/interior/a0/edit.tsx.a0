@@ -96,7 +96,7 @@ function CarBody() {
   return (
     <>
       <Model name="car" src={staticFile("car.glb")}>
-        {/* paint family - car_v3.forma's five paint-material parts share the car_paint map */}
+        {/* paint family - car_v3.sculta's five paint-material parts share the car_paint map */}
         <Surface name="car_paint" material="car_paint" />
         <Surface name="car_paint" material="car_swing" />
         <Surface name="car_paint" material="carpillar" />
@@ -116,7 +116,7 @@ function CarBody() {
           alpha_mode={{ Blend: 0.42 }} perceptual_roughness={1} metallic={0} reflectance={0} />
         <StandardMaterial material="car_taillight" base_color="#5A1512" perceptual_roughness={1}
           metallic={0} />
-        {/* old car.forma names, kept so a rollback to the sedan still renders */}
+        {/* old car.sculta names, kept so a rollback to the sedan still renders */}
         <Surface name="metal" material="car_metal" />
         <Surface name="metal" material="car_hubcap" />
         <Surface name="metal" material="car_tyre" tint="#4A4744" />

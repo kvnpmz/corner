@@ -66,7 +66,7 @@ vidkit/projects/*/stills/
 /.archify/
 /assets/film-kit/
 /ref/
-/tools/forma/
+/tools/sculta/
 /tools/watch-skill/
 /tools/rea-video/
 /tools/polyfork/
@@ -122,7 +122,7 @@ kphone.txt
 /tools/blender-modeler/
 /tools/makehuman/
 # third-party skills: symlinks into tools/ or upstream copies
-/.agents/skills/forma
+/.agents/skills/sculta
 /.agents/skills/make-the-film
 /.agents/skills/rea-video
 /.agents/skills/watch-skill/

@@ -9,7 +9,7 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import test_forma_check as suite  # noqa: E402
+import test_sculta_check as suite  # noqa: E402
 
 TESTS = [obj for name, obj in vars(suite).items() if name.startswith("test_") and callable(obj)]
 
@@ -17,7 +17,7 @@ TESTS = [obj for name, obj in vars(suite).items() if name.startswith("test_") an
 def main():
     failed = 0
     for test in TESTS:
-        with tempfile.TemporaryDirectory(prefix="forma-check-test-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="sculta-check-test-") as tmp:
             try:
                 test(Path(tmp))
             except Exception:

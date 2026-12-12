@@ -14,7 +14,7 @@ Master delivered: `out/master.mp4` **800 frames / 26.667 s**, gate **15/15**, an
 |---|---|---|
 | **make-the-film** (`/workspace/tools/make-the-film/skills/make-the-film/SKILL.md`) | in full | *Prove your biggest doubt first*, and *look → name → change*: every step ends in a thing I looked at, not a plan I believed. |
 | **vision-skills** (`…/agent-vision-toolkit/skills/vision-skills/SKILL.md`) + `bin/glance` | in full | *Never take a prose answer for a pixel fact, and always crop first*; compare two images in ONE `glance` call. |
-| **forma-check** (`/workspace/tools/forma-check/SKILL.md`) | in full | *The numbers beat your eyes*; `--up y` on the car GLB, `--baseline/--expect-change` to prove an edit changed something. |
+| **sculta-check** (`/workspace/tools/sculta-check/SKILL.md`) | in full | *The numbers beat your eyes*; `--up y` on the car GLB, `--baseline/--expect-change` to prove an edit changed something. |
 | **blender-modeler** (`/workspace/tools/blender-modeler/SKILL.md`) | in full | **Method only, no blender** (`which blender` → not found); *edit the script, never regenerate*. |
 | **raea** (`…/raea/skills/raea/SKILL.md` + `craft/checks`, `craft/rubric.md`) | in full | *Frame-pure, clamp every interpolate*, and *the render is the only truth about how `position`/`rotation` reach the screen*. |
 | **gta-sa-film** (`/workspace/.agents/skills/gta-sa-film/SKILL.md`) | in full | *Foot contact is measured on the mesh, never typed.* |
@@ -88,9 +88,9 @@ nb_read_frames=800   nb_streams=1   duration=26.666667
 **What was done.** `caryaw` was `π` in shots 1 and 2 (`blocking.py`) and `π` from `depart_state` in
 shot 3, while the car travels south. The nose is authored at **local +z** (`car_bumper_nose` centre
 z **+2.165**), so `yaw = π` pointed it **north** on all 800 frames. The fix is the number, not the
-mesh: `CARYAW = 0.0`, used in all three shots. `car_v3.forma` and `car.forma` were **not opened for
-editing** — `car.forma` mtime **01:51**, `car_v3.forma` mtime **12:10**, both before this
-   session's first edit (12:48), and neither was opened for writing (the git `M` on `car.forma` is
+mesh: `CARYAW = 0.0`, used in all three shots. `car_v3.sculta` and `car.sculta` were **not opened for
+editing** — `car.sculta` mtime **01:51**, `car_v3.sculta` mtime **12:10**, both before this
+   session's first edit (12:48), and neither was opened for writing (the git `M` on `car.sculta` is
    a prior session's change, not mine) — R6.
 
 **The seat, which is the trap the plan warned about.** Turning the car rotates its frame, so a

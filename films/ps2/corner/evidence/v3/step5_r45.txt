@@ -1,4 +1,4 @@
-file: car_v3.forma
+file: car_v3.sculta
 
 R4  a cabin: one loop at every level, area monotone decreasing, area@1.44 >= 0.35
    z     loops   area

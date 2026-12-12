@@ -1,7 +1,7 @@
 """Tiny offline stand-in for the pytest helpers used by these tests.
 
 The sandbox has no pytest installed and no network access. With real pytest
-present, test_forma_check.py imports it normally; this shim is only for the
+present, test_sculta_check.py imports it normally; this shim is only for the
 bundled `python3 tests/run_tests.py` runner.
 """
 

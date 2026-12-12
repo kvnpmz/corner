@@ -78,7 +78,7 @@ Do not reuse any prior MP4, PNG, or frame as render input.
 
 ## 4. Hard constraints
 
-- No AgentCraft, subagents, worktrees, web search, new installs, three.js/WebGL, Blender, Cycles CPU, or Forma.
+- No AgentCraft, subagents, worktrees, web search, new installs, three.js/WebGL, Blender, Cycles CPU, or Sculta.
 - Use raea native TSX only.
 - Do not regenerate voice, music, or SFX. `audio/master.wav` is final.
 - Do not copy frames from `example_1.webm`.

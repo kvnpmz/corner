@@ -12,7 +12,7 @@ reads as CGI.
 
 Usage: python3 kit/shotlist.py      writes dynamic/blocking.json + a framing report.
 
-The car, in forma coords (x east-west, y north, z up):
+The car, in sculta coords (x east-west, y north, z up):
     parked centre (-3.30, 72.00), nose south at y 69.68, rear at 74.32,
     flank (kerb side) x -4.29, door hinge (-4.26, 71.60), door opening y 71.6-72.4,
     open door leaf swings back to x -4.07..-4.93, y 72.6-73.2.
@@ -35,7 +35,7 @@ import blocking as B                                       # noqa: E402
 FPS = 30
 
 def F(x, y, h):
-    """forma (x east-west, y north, z up) -> raea (x, y up, z)."""
+    """sculta (x east-west, y north, z up) -> raea (x, y up, z)."""
     return (x, h, -y)
 
 def vadd(a, b):

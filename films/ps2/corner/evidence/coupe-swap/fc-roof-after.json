@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "file": "car_v3.forma",
+  "file": "car_v3.sculta",
   "spec": "evidence/coupe-swap/spec-roof.json",
   "baseline": null,
   "tolerance": 0.002,
@@ -982,9 +982,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -993,9 +993,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1004,9 +1004,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1015,9 +1015,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.067516548,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1026,9 +1026,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1037,9 +1037,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1048,9 +1048,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.324965669,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1059,9 +1059,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": true
     },
     {
@@ -1070,9 +1070,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1081,9 +1081,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1092,9 +1092,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1103,9 +1103,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.267843754,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1114,9 +1114,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1125,9 +1125,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1136,9 +1136,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1147,9 +1147,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.0,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1158,9 +1158,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.122275799,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     },
     {
@@ -1169,9 +1169,9 @@
       "classification": "embedded",
       "bbox_gap": 0.0,
       "min_distance": 0.0,
-      "min_distance_basis": "forma",
+      "min_distance_basis": "sculta",
       "penetration_depth_est": 0.523053517,
-      "basis": "forma_critique",
+      "basis": "sculta_critique",
       "expected": false
     }
   ],
@@ -1444,7 +1444,7 @@
     "findings": 24,
     "parts": 14
   },
-  "forma": {
+  "sculta": {
     "ok": true,
     "strict_returncode": 0,
     "strict_failed": false,

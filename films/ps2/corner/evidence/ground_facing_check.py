@@ -1,6 +1,6 @@
 """steps 5/6 check, read from blocking.json + the pose glbs (not from blocking.py's own numbers).
 usage: python3 evidence/ground_facing_check.py
- - sunk: street.ground_top(x, forma y) - (block y + min vertex y of the drawn pose glb), every
+ - sunk: street.ground_top(x, sculta y) - (block y + min vertex y of the drawn pose glb), every
    frame the actor is drawn (crowd: all frames; walker: man_visible frames on his feet)
  - facing: drawn bearing (-yaw) vs travel bearing over +/-3 frames, every Walk frame."""
 import json, math, os, sys
@@ -28,7 +28,7 @@ errs = []
 W = [f for f, m in enumerate(b["man"]) if m["clip"] == "Walk"]
 for f in W:
     a, c = b["man"][max(f - 3, W[0])]["pos"], b["man"][min(f + 3, W[-1])]["pos"]
-    trav = math.degrees(math.atan2(c[0] - a[0], -(c[2] - a[2])))   # compass bearing, forma
+    trav = math.degrees(math.atan2(c[0] - a[0], -(c[2] - a[2])))   # compass bearing, sculta
     drawn = 180.0 - math.degrees(b["man"][f]["yaw"])   # render-verified: face = raea (sin, cos)
     errs.append(abs((drawn - trav + 180) % 360 - 180))
 for nm in ("carl", "rosa2"):

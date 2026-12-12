@@ -1,4 +1,4 @@
-ground_top along the walk line (forma y 71.0):
+ground_top along the walk line (sculta y 71.0):
    x  -7.40  ground 0.16
    x  -7.00  ground 0.16
    x  -6.65  ground 0.16

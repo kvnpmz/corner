@@ -35,7 +35,7 @@ control below: 60, 300, 700, 1050, 1120.
 Evidence, in order of strength:
 1. media/car.glb sha = 3529f3c8... (NOT the old df72315d...), 18 nodes including car_roof.
 2. car_roof measured in the shipped GLB: y 1.4335..1.4840, length 0.6000, width 1.3752.
-3. forma render of car_v3.forma, --view right (evidence/coupe-swap/side.png): an unmistakable low
+3. sculta render of car_v3.sculta, --view right (evidence/coupe-swap/side.png): an unmistakable low
    wedge coupé — long bonnet, raked screen, fastback roof, big rear wing.
 4. The same delivered pixels, zoomed 3x, read as a coupé:
      crop f02 (master 300, arrival) region 300,640,470,760 --scale 3

@@ -1,12 +1,12 @@
 # INSTRUMENT-DELTAS — the two verified patches landed, measured
 
-Run 2026-12-08 02:15–02:35 CST by the landing session. Read-only with respect to `car.forma`
+Run 2026-12-08 02:15–02:35 CST by the landing session. Read-only with respect to `car.sculta`
 (md5 `393a63a8a397604d0a3e3b66cd442140` unchanged, before and after). Three files changed:
 `kit/glbmesh.py`, `kit/car_audit.py`, `kit/_coupe.py`.
 
     python3 kit/car_audit.py        before: exit 1 (7/9)   after: exit 1 (7/9)
     python3 kit/seat_margin.py      before: exit 0 PASS    after: exit 0 PASS
-    fordma eval --strict --scene car.forma   exit 0 (read-only, unchanged)
+    fordma eval --strict --scene car.sculta   exit 0 (read-only, unchanged)
 
 Patches applied exactly as shipped; both `git apply --check` clean from the repo root, no hunk
 rejected, no hand-merge:
@@ -20,7 +20,7 @@ rejected, no hand-merge:
 
 The gates read **`media/car.glb`** (md5 `21ea744a…`, 22:56, **26 nodes / 13 meshes**).
 `evidence/PROPOSED-gate-deltas.md` says its figures were measured on **`/tmp/verify-proven/now.glb`**
-(md5 `32cf31ef…`, **29 nodes / 13 meshes**), freshly exported from the same `car.forma`.
+(md5 `32cf31ef…`, **29 nodes / 13 meshes**), freshly exported from the same `car.sculta`.
 
 Same source file, different export generation. So the proposal's tables are right about its own
 export and **do not line up row-for-row with what the live gates print**. Both are reproduced below;

@@ -1,7 +1,7 @@
-"""uvbake.py - give a forma GLB world-scale UVs and faceted normals, so a 2.4 m stucco
+"""uvbake.py - give a sculta GLB world-scale UVs and faceted normals, so a 2.4 m stucco
 texture covers 2.4 m of wall whatever the face's size.
 
-Why this and not forma's `unwrap()`: unwrap packs each part's charts into [0,1] to fit one
+Why this and not sculta's `unwrap()`: unwrap packs each part's charts into [0,1] to fit one
 image.  That is right for a character's atlas and wrong for a street, where a brick course has
 to be 6.5 cm on a 30 m facade and on a 1 m wall alike.  So each triangle is projected onto its
 dominant axis and its UVs are written in METRES; the material's `uv_transform` in raea then

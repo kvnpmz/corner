@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Numeric geometry checks for Forma, ported from blender-modeler/check_geometry.py.
+"""Numeric geometry checks for Sculta, ported from blender-modeler/check_geometry.py.
 
 The rule is unchanged: findings are numbers with tolerances, never "looks wrong".
 Every finding carries a machine code, a severity, measured / expected / delta and
-the tolerance used to decide. Forma answers mesh health and contact questions in
-`forma eval --json --critique`; this script parses that single observation plus
+the tolerance used to decide. Sculta answers mesh health and contact questions in
+`sculta eval --json --critique`; this script parses that single observation plus
 the scene GLB (for per-part vertex samples) instead of reimplementing a BVH.
 
 Pure Python 3 + numpy. No Blender, no network.
@@ -37,7 +37,7 @@ EXIT_STRICT = 5
 # > failed expect-change gate 4 > geometry findings 3 > clean 0. Tool/IO errors
 # return before a report exists; the other four are selected in main().
 
-DEFAULT_FORMA = "/workspace/tools/forma/target/release/forma"
+DEFAULT_SCULTA = "/workspace/tools/sculta/target/release/sculta"
 RAY_DIRS = np.array(
     [(0.0123, 0.0071, 1.0), (-0.0093, 0.0157, -1.0), (0.577, 0.5953, 0.5587)]
 )
@@ -180,7 +180,7 @@ def _contact_distance(a, b, tol):
     resting contacts even when no vertex of one part is near a vertex of the
     other. It is a cheap proxy for true triangle-to-triangle distance, not a
     replacement for it: two triangles crossing only in their interiors, far
-    from every vertex, can still be missed (Forma's critique is the authority
+    from every vertex, can still be missed (Sculta's critique is the authority
     for those intersections). Distances above tolerance are not measured
     precisely -- the caller only needs to know that no contact exists.
 
@@ -306,7 +306,7 @@ def _penetration_estimate(src, dst, tris, diag):
 
     A conservative approximation of the Blender BVH surface distance: it uses
     vertex-to-vertex distance, so it can overestimate the true surface depth.
-    It is only reported for pairs Forma already classifies as Intersecting.
+    It is only reported for pairs Sculta already classifies as Intersecting.
     """
     if len(src) == 0 or len(tris) == 0:
         return 0.0
@@ -365,7 +365,7 @@ def _trs_matrix(node):
 def parse_glb(path, wanted):
     """Read world-space coords + triangles for named parts from a scene GLB.
 
-    `forma inspect --json` on a scene GLB reports aggregate geometry only, so
+    `sculta inspect --json` on a scene GLB reports aggregate geometry only, so
     per-part meshes come from the GLB node graph (with node transforms applied).
     """
     raw = Path(path).read_bytes()
@@ -431,33 +431,33 @@ def parse_glb(path, wanted):
 
 
 # --------------------------------------------------------------------------
-# Forma invocation
+# Sculta invocation
 # --------------------------------------------------------------------------
 
-def find_forma():
-    env = os.environ.get("FORMA_BIN")
+def find_sculta():
+    env = os.environ.get("SCULTA_BIN")
     if env:
         return env
-    if Path(DEFAULT_FORMA).is_file():
-        return DEFAULT_FORMA
-    found = shutil.which("forma")
+    if Path(DEFAULT_SCULTA).is_file():
+        return DEFAULT_SCULTA
+    found = shutil.which("sculta")
     if found:
         return found
-    raise ToolError("forma binary not found; set FORMA_BIN or add forma to PATH")
+    raise ToolError("sculta binary not found; set SCULTA_BIN or add sculta to PATH")
 
 
-def run_forma(file_path, glb_path):
+def run_sculta(file_path, glb_path):
     cmd = [
-        find_forma(), "eval", "--scene", "--critique", "--strict",
+        find_sculta(), "eval", "--scene", "--critique", "--strict",
         "--json", "--out", str(glb_path), str(file_path),
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     try:
         obs = json.loads(proc.stdout) if proc.stdout.strip() else {}
     except json.JSONDecodeError as exc:
-        raise ToolError(f"forma eval returned invalid JSON: {exc}; stderr={proc.stderr[:500]}") from exc
+        raise ToolError(f"sculta eval returned invalid JSON: {exc}; stderr={proc.stderr[:500]}") from exc
     if proc.returncode == 1:
-        raise ToolError(f"forma eval failed (1): {proc.stderr.strip() or proc.stdout[:400]}")
+        raise ToolError(f"sculta eval failed (1): {proc.stderr.strip() or proc.stdout[:400]}")
     return obs, proc.returncode, proc.stderr.strip()
 
 
@@ -532,7 +532,7 @@ def check_health(findings, parts, geom, spec, tol, strict_rc):
         g = geom.get(name)
         if g is not None and len(g["coords"]):
             # GLB duplicates positions per face/normal. Deduplicate by position so
-            # counts agree with forma's own `verts` / `degenerate_faces` fields.
+            # counts agree with sculta's own `verts` / `degenerate_faces` fields.
             uniq, inv = np.unique(np.round(g["coords"], 9), axis=0, return_inverse=True)
             tri = inv[g["tris"]] if len(g["tris"]) else np.empty((0, 3), dtype=np.int64)
             used = np.zeros(len(uniq), dtype=bool)
@@ -571,8 +571,8 @@ def check_health(findings, parts, geom, spec, tol, strict_rc):
             ))
     if strict_rc == 3:
         findings.append(_finding(
-            "STRICT_MANIFOLD_FAIL", "error", "forma --strict", 3, 0, 0,
-            "forma strict manifold/invariant check failed",
+            "STRICT_MANIFOLD_FAIL", "error", "sculta --strict", 3, 0, 0,
+            "sculta strict manifold/invariant check failed",
         ))
 
 
@@ -585,7 +585,7 @@ def check_contacts(findings, parts, geom, obs, spec, tol, depth_pair_cap=DEPTH_P
     depth_skipped = 0
     by_name = {}
     # AABB overlap is only a cheap prefilter (bbox gap > tol skips the pair).
-    # Contact itself needs a Forma critique observation or measured surface
+    # Contact itself needs a Sculta critique observation or measured surface
     # proximity: a 100 m gap between surfaces inside overlapping boxes is NOT
     # a contact and must never feed the grounded-part adjacency. Meshes are
     # built lazily, once per part, only for pairs that pass the AABB gate.
@@ -608,18 +608,18 @@ def check_contacts(findings, parts, geom, obs, spec, tol, depth_pair_cap=DEPTH_P
                 and float(c.get("min_distance", math.inf)) <= tol
             )
             if intersecting:
-                kind, basis = "embedded", "forma_critique"
+                kind, basis = "embedded", "sculta_critique"
             elif flush_critique:
-                kind, basis = "flush", "forma_critique"
+                kind, basis = "flush", "sculta_critique"
             elif dist <= tol:
                 kind, basis = "flush", measured_basis
             else:
                 continue
-            # Report one well-defined quantity: Forma's mesh distance when it
+            # Report one well-defined quantity: Sculta's mesh distance when it
             # exists, otherwise the vertex-sample distance (never a mix of both).
-            forma_md = c.get("min_distance")
-            if forma_md is not None:
-                min_dist, min_dist_basis = float(forma_md), "forma"
+            sculta_md = c.get("min_distance")
+            if sculta_md is not None:
+                min_dist, min_dist_basis = float(sculta_md), "sculta"
             else:
                 min_dist, min_dist_basis = float(dist), "vertex"
             depth = 0.0
@@ -913,15 +913,15 @@ def format_text(report, max_lines=80):
 
 def build_parser():
     p = _Parser(
-        prog="forma_check.py",
-        description="Numeric geometry gate for .forma files (numbers with tolerances, not eyeballs).",
+        prog="sculta_check.py",
+        description="Numeric geometry gate for .sculta files (numbers with tolerances, not eyeballs).",
         epilog=(
             "Exit codes: 0 clean, 1 tool/IO, 2 usage, 3 geometry findings, "
             "4 expected change not detected, 5 strict/invariant failure. "
             "Precedence: 5 > 1 > 4 > 3 > 0 (a no-op never masks a strict failure)."
         ),
     )
-    p.add_argument("file", help=".forma script to evaluate")
+    p.add_argument("file", help=".sculta script to evaluate")
     p.add_argument("--spec", help="spec JSON with dims/solids/attached_to/expect_embedded")
     p.add_argument("--json", action="store_true", help="print the full JSON report to stdout")
     p.add_argument("--verbose", action="store_true", help="print every finding (default truncates at 80 lines)")
@@ -954,8 +954,8 @@ class _Parser(argparse.ArgumentParser):
             first = stray.split()[0] if stray.split() else ""
             if first and not first.startswith("-"):
                 hint = (
-                    f"unexpected path {first}. Only one .forma file is taken; write the "
-                    f"report with --out. Use: forma_check.py <file.forma> --out "
+                    f"unexpected path {first}. Only one .sculta file is taken; write the "
+                    f"report with --out. Use: sculta_check.py <file.sculta> --out "
                     f"<report.json> [--json]. (`--json <path>` is also accepted as "
                     f"--out when it follows the file.)"
                 )
@@ -972,7 +972,7 @@ def _normalise_argv(argv):
     """Accept the argument spelling that used to be a cryptic argparse error.
 
     `--json report.json` looks like "print JSON to this file", and is the mis-call
-    two separate sessions actually made. Once the .forma file has been named, a
+    two separate sessions actually made. Once the .sculta file has been named, a
     path directly after `--json` is rewritten to `--json --out PATH`: the report
     is still printed and is also written. Values belonging to value-taking flags
     are never mistaken for a stray path.
@@ -1033,9 +1033,9 @@ def main(argv=None):
         if baseline and "metrics" not in baseline:
             raise ToolError(f"baseline has no metrics section: {args.baseline}")
         tol = args.tol if args.tol is not None else float(spec.get("tol", spec.get("contact_tolerance", 1e-4)))
-        with tempfile.TemporaryDirectory(prefix="forma-check-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="sculta-check-") as tmp:
             glb = Path(tmp) / "scene.glb"
-            obs, strict_rc, stderr = run_forma(source, glb)
+            obs, strict_rc, stderr = run_sculta(source, glb)
             parts = obs.get("parts", {})
             geom = parse_glb(glb, set(parts)) if glb.is_file() and parts else {}
             findings = []
@@ -1058,7 +1058,7 @@ def main(argv=None):
         print(f"TOOL ERROR: {exc}", file=sys.stderr)
         return EXIT_TOOL
     except (OSError, ValueError) as exc:
-        if os.environ.get("FORMA_CHECK_DEBUG"):
+        if os.environ.get("SCULTA_CHECK_DEBUG"):
             import traceback
             traceback.print_exc()
         print(f"TOOL ERROR: {exc}", file=sys.stderr)
@@ -1090,7 +1090,7 @@ def main(argv=None):
         "findings": findings,
         "summary": counts,
         "summary_total": {"findings": len(findings), "parts": len(obs.get("parts", {}))},
-        "forma": {
+        "sculta": {
             "ok": obs.get("ok"),
             "strict_returncode": strict_rc,
             "strict_failed": strict_failed,

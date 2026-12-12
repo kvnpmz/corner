@@ -10,7 +10,7 @@ street and parks at the west kerb just north of the crossing; the man leaves the
 and walks to the car's road-side door.
 
 Coordinates are raea's: x right, y up, +z toward the audience.  The street is modelled in
-forma (x lateral, y north, z up), and forma (x, y, z) -> raea (x, z, -y).  So north is -z.
+sculta (x lateral, y north, z up), and sculta (x, y, z) -> raea (x, z, -y).  So north is -z.
 
 usage: python3 kit/blocking.py [--json PATH]
 """
@@ -89,11 +89,11 @@ PATH = [
     (-4.58, 70.80, 0.00),
     (-4.60, 72.20, 0.00),
 ]
-def car_local_to_forma(lx, lz, car_y=None):
-    """car-local (x, z) -> forma (x, y) at yaw CAR_YAW (0): local +z is forma -y."""
+def car_local_to_sculta(lx, lz, car_y=None):
+    """car-local (x, z) -> sculta (x, y) at yaw CAR_YAW (0): local +z is sculta -y."""
     cy = CAR_PARK[1] if car_y is None else car_y
     return (CAR_PARK[0] + lx, cy - lz)
-SEAT = car_local_to_forma(*SEAT_LOCAL) + (0.30,)
+SEAT = car_local_to_sculta(*SEAT_LOCAL) + (0.30,)
 
 _MIN_Y = {}
 
@@ -108,7 +108,7 @@ def pose_min_y(glb, pose):
     return _MIN_Y[key]
 
 def stand_y(glb, pose, x, y):
-    """raea y that puts the pose's lowest vertex exactly on the surface at forma (x, y)."""
+    """raea y that puts the pose's lowest vertex exactly on the surface at sculta (x, y)."""
     import street
     return street.ground_top(x, y) - pose_min_y(glb, pose)
 
@@ -170,7 +170,7 @@ def car_progress(t):
 def depart_state(t):
     """shots 3 and 4: straight south from the bay and away down the street, t from shot 3's
     start.  Past shot 3's 8 s the speed eases (cosine) from 7.2 m/s to CRUISE4 over EASE4 s and
-    holds - continuous in position and speed across the 3->4 cut.  Returns (forma y, yaw)."""
+    holds - continuous in position and speed across the 3->4 cut.  Returns (sculta y, yaw)."""
     T3 = 240 / FPS
     if t > T3:
         y3, _ = depart_state(T3)
@@ -313,7 +313,7 @@ def build():
                     "man_visible": man_visible, "car_visible": car_visible})
         car.append([carpos[0], carpos[1], carpos[2], caryaw])
         door.append(dang if si == 1 else 0.0)
-        dx, dz = car_local_to_forma(*DRIVER_LOCAL, car_y=-carpos[2])
+        dx, dz = car_local_to_sculta(*DRIVER_LOCAL, car_y=-carpos[2])
         drvpos.append([dx, seated_y("driver") + carpos[1], -dz])
         def pose_of(clipname, phase):
             if clipname == "Walk":

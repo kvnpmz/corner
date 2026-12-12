@@ -1,4 +1,4 @@
-# REPORT — coupé swap: `car_v3.forma` into the film
+# REPORT — coupé swap: `car_v3.sculta` into the film
 
 Date: 2026-12-08. Tree: `/workspace/work/2026-12-06-gta-sa-corner/`.
 Spec: `/workspace/GTA-SA-SYSTEM/PLAN-coupe-swap.md` (amended twice today; see §5).
@@ -7,10 +7,10 @@ Spec: `/workspace/GTA-SA-SYSTEM/PLAN-coupe-swap.md` (amended twice today; see §
 
 ## 1. WHAT WAS DONE
 
-The car in the film is now the Lamborghini coupé from `car_v3.forma`, not the old sedan-pickup.
+The car in the film is now the Lamborghini coupé from `car_v3.sculta`, not the old sedan-pickup.
 Four edits, all targeted; nothing regenerated.
 
-1. **`car_v3.forma` — added a real `car_roof` part** (the only geometry work). Built from
+1. **`car_v3.sculta` — added a real `car_roof` part** (the only geometry work). Built from
    `car_body`'s own roof-band sections `y215`/`y245`/`y275` (loft positions −0.100/0.200/0.500),
    each closed to a flat underside, with the 1 mm anti-z-fight sink applied **to the v axis inside
    the polygon numbers** (1.4335/1.469/1.484) — never `move()`d after the rot, because a world-space
@@ -20,11 +20,11 @@ Four edits, all targeted; nothing regenerated.
    - The spec's section values were verified against the file before writing; all four matched
      (`w` 0.64896/0.65892/0.68880 and `arctan` 0.3744/0.3802/0.3976 match the arc's own u values).
      No amendment needed on this point.
-2. **`car_v3.forma` — closed the door plate**: `car_swing` `rot(0, 0, 78)` → `rot(0, 0, 0)`. One number.
+2. **`car_v3.sculta` — closed the door plate**: `car_swing` `rot(0, 0, 78)` → `rot(0, 0, 0)`. One number.
 3. **`edit.tsx` — bound all 15 coupé materials** on two existing textures (paint family → `car_paint`,
    metal family → `metal`, `metal_tyre` → `metal` tinted `#4A4744`, `carglass`/`car_taillight` as
-   `StandardMaterial`). The old six names are still bound so a rollback to `car.forma` renders.
-4. **`build.sh`** — step 4 now exports `car_v3.forma` (one functional line), and the two stale
+   `StandardMaterial`). The old six names are still bound so a rollback to `car.sculta` renders.
+4. **`build.sh`** — step 4 now exports `car_v3.sculta` (one functional line), and the two stale
    comment lines at 109–110 that claimed the roof was still the car session's were replaced with
    the measured truth (1.4335 m, waiver closed).
 
@@ -36,7 +36,7 @@ then 0.52, still outboard of the arch's 0.48 waist, so the wheel still reads as 
 Hubs followed to centre ±0.715 (span 0.495..0.935, i.e. behind the tyre's inner face and 0.015 under
 its outer face). Only `car_tyres` and `car_hubs` moved; `car_body` is untouched. Overall car width
 went 2.43 → **2.28** and the film's car now measures 1.84 m across.
-Verified three ways: `forma_check --expect-change part:car_tyres:bbox` **exit 0**, 0 errors;
+Verified three ways: `sculta_check --expect-change part:car_tyres:bbox` **exit 0**, 0 errors;
 the rendered front view names image 1 "wheels stick out beyond the bodywork" and image 2 "fully
 inside"; and on the **delivered master** (frame 1120, 3×) "the wheels are inside the body's outer
 edges". `evidence/coupe-swap/wheels-front.png`, `wheels-iso.png`.
@@ -61,7 +61,7 @@ not in the original plan:
     width             1.3752    (target 1.375 ±0.005)
     car_body crown    1.485     -> apex sits 1.0 mm under it; zero pixels drawn
 
-### The two forma-check exit codes from step 1
+### The two sculta-check exit codes from step 1
 
     before the car_roof edit : EXIT 3  (MISSING_PART car_roof + EMBEDDED_PAIR_MISSING)   fc-roof-before.json
     after  the car_roof edit : EXIT 0  14 parts, 0 errors, 0 warnings added              fc-roof-after.json
@@ -77,7 +77,7 @@ pre-edit render too — it is the pre-existing glass split, not my part. `car_ro
 
 ### Door plate
 
-    forma_check --baseline fc-after.json --expect-change part:car_swing:bbox  -> EXIT 0
+    sculta_check --baseline fc-after.json --expect-change part:car_swing:bbox  -> EXIT 0
     car_swing bbox delta 0.8684 m in x ; |x| max 0.92 (bound 0.96)
 
 ### Materials
@@ -89,10 +89,10 @@ pre-edit render too — it is the pre-existing glass split, not my part. `car_ro
     media/car.glb      sha dad65836b7abbff9381980d277e80cadf43a41687b548e19ed4fbfd6cf2026d1
                        (this is the wheel-corrected build; the pre-wheel-fix build was 3529f3c8...)
     media/car_old.glb  sha df72315d9405493a2ede1ca41e7ed766293e24b3cf061e197507fef92904e5b7
-    car.forma          sha 3321aadf3f76622f3b09e1cc27209235667d07e57e680faedfc5da34240d72e4  (start AND end)
+    car.sculta          sha 3321aadf3f76622f3b09e1cc27209235667d07e57e680faedfc5da34240d72e4  (start AND end)
     media/car.glb: 18 nodes including car_roof
 
-`car.forma` never moved and was never opened.
+`car.sculta` never moved and was never opened.
 
 ### The delivered master (ffprobe, not the plan)
 
@@ -175,9 +175,9 @@ and explicitly out of scope for this plan.
 
 | # | item | state |
 |---|---|---|
-| 1 | `car.forma` sha `3321aadf…` at start and end | **PASS** |
-| 2 | `media/car.glb` ≠ `df72315d…`; `car_old.glb` = `df72315d…`; `car_v3.forma` in build.sh | **PASS** (3529f3c8…; 1 functional line + 1 comment mention) |
-| 3 | `forma_check.py car_v3.forma` exit 0, 14 parts, 0 errors | **PASS** |
+| 1 | `car.sculta` sha `3321aadf…` at start and end | **PASS** |
+| 2 | `media/car.glb` ≠ `df72315d…`; `car_old.glb` = `df72315d…`; `car_v3.sculta` in build.sh | **PASS** (3529f3c8…; 1 functional line + 1 comment mention) |
+| 3 | `sculta_check.py car_v3.sculta` exit 0, 14 parts, 0 errors | **PASS** |
 | 4 | `car_roof` top 1.4840 / under 1.4335 / len 0.600 / wid 1.375 | **PASS** (1.4840 / 1.4335 / 0.6000 / 1.3752) |
 | 4b | wheels inside the bodywork | **PASS** — tyres outer ±0.92 vs body flank ±0.95; confirmed on the delivered master |
 | 5 | `gate.py` 15/15; `anim_gate.py` 12/12, C2 `blocked_on_car=false` | **PARTIAL** — gate **15/15 PASS** (resolved mid-session by the animation session); anim **11/12** (C2 in-shot only; level 1 closed, `blocked_on_car=false`) |

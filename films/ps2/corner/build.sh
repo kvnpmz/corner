@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-FORMA=/workspace/tools/forma/target/release/forma
+SCULTA=/workspace/tools/sculta/target/release/sculta
 RAEA=/workspace/tools/raea-dist/raea/bin/raea
 PY=python3
 
@@ -17,8 +17,8 @@ $PY kit/cast_export_local.py | tee evidence/cast-atlas.txt
 
 $PY kit/blocking.py | tee evidence/blocking.txt
 
-$FORMA eval --scene --out media/set_raw.glb set.forma > out/forma-set.txt
-$FORMA eval --scene --out media/cards_raw.glb cards.forma > out/forma-cards.txt
+$SCULTA eval --scene --out media/set_raw.glb set.sculta > out/sculta-set.txt
+$SCULTA eval --scene --out media/cards_raw.glb cards.sculta > out/sculta-cards.txt
 
 $PY kit/uvbake.py media/set_raw.glb media/cards_raw.glb | tee evidence/uvbake.txt
 mv media/set_raw.glb media/set.glb
