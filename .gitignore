@@ -123,6 +123,7 @@ kphone.txt
 /tools/makehuman/
 # third-party skills: symlinks into tools/ or upstream copies
 /.agents/skills/sculta
+/.agents/skills/sculta-check
 /.agents/skills/make-the-film
 /.agents/skills/rea-video
 /.agents/skills/watch-skill/
