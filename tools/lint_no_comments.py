@@ -29,6 +29,9 @@ PRUNE_DIRS = {
 
 PRUNE_PREFIXES = (
     "ACE-Step-1.5",
+    "style-audit",
+    "silent_hill_2_reference",
+    "tools/anthropic-skills",
     "tools/blender",
     "tools/skill-distill",
     "tools/textures-cc0",

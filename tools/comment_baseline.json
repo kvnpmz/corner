@@ -1,16 +1,1 @@
-{
-  "films/ps2/corner/car/build_car.sh": 2,
-  "films/ps2/corner/car/cut_west_door.py": 12,
-  "films/ps2/corner/car/interior.py": 13,
-  "films/ps2/corner/car/probe_colours.py": 2,
-  "films/ps2/corner/car/probe_flank.py": 2,
-  "films/ps2/corner/car/probe_paint.py": 1,
-  "films/ps2/corner/edit.tsx": 7,
-  "films/ps2/corner/kit/blocking_trace.py": 7,
-  "films/ps2/corner/kit/cast.py": 24,
-  "films/ps2/corner/kit/cast_export_local.py": 31,
-  "films/ps2/corner/kit/gate.py": 4,
-  "films/ps2/corner/kit/head_mh.py": 80,
-  "films/ps2/corner/kit/head_paint.py": 41,
-  "films/ps2/corner/src/grade_dir.py": 2
-}
+{}
