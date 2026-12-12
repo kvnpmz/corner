@@ -1,0 +1,785 @@
+{
+ "title": "Part 4 - The Lift",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "frames": 1746,
+ "seconds": 58.2,
+ "pose_rule": "sit_booth | sit_car | sit_rear_lean | stand_booth | stand_door | stand_kerb (held per shot; motion is rigid props + jaw swap only)",
+ "music": {
+  "a": {
+   "file": "audio/music/skyline_car_song.mp3",
+   "role": "car radio, the same station the club was playing",
+   "song_in_s": 101.6,
+   "film_in_s": 0.0,
+   "film_out_s": 19.7,
+   "killed_by": "shot 09: she turns the dial, hard cut on the click (1.3 s into the shot)"
+  },
+  "b": {
+   "file": "audio/music/neon_drive_bed.wav",
+   "role": "the next station, which the car lands on",
+   "song_in_s": 0.0,
+   "film_in_s": 20.0,
+   "film_out_s": 55.8,
+   "killed_by": "hard cut into shot 24"
+  }
+ },
+ "room_tone": {
+  "file": "audio/sfx/part4/club_room_tone.wav (01-03) + audio/sfx/street.wav (04-06) + audio/sfx/engine.wav (07-24, ducked)",
+  "from_s": 0.0,
+  "to_s": "end"
+ },
+ "voices": {
+  "MARV": "jean (as Parts 1-3)",
+  "GUS": "javert (as Parts 1-3)",
+  "DESTINY": "eponine (as Part 3)"
+ },
+ "motifs": {},
+ "shots": [
+  {
+   "id": "01",
+   "name": "romance",
+   "in_s": 0.0,
+   "dur_s": 2.2,
+   "frames": 66,
+   "in_frame": 0,
+   "camera": "EYE 40mm",
+   "poses": {
+    "marv": "sit_booth"
+   },
+   "motion": [
+    "marv jaw swap on the line"
+   ],
+   "in_frame_line": "Marv in the booth, deadpan, the last lights of the club behind him; he is shouting one word",
+   "props": [
+    "mop_bucket"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "Romance!"
+     }
+    ],
+    "music": "radio A (the club's station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s01.wav"
+  },
+  {
+   "id": "02",
+   "name": "closing",
+   "in_s": 2.2,
+   "dur_s": 2.6,
+   "frames": 78,
+   "in_frame": 66,
+   "camera": "HIGH 24mm",
+   "poses": {
+    "marv": "sit_booth",
+    "gus": "sit_booth",
+    "destiny": "stand_booth"
+   },
+   "motion": [],
+   "in_frame_line": "The club at closing: chairs up, the pole dark, Destiny in her coat with a mop bucket, both men still seated",
+   "props": [
+    "mop_bucket"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "My shift's over. My ride's not coming."
+     }
+    ],
+    "music": "radio A (the club's station)",
+    "sfx": [
+     "chairs",
+     "mop"
+    ]
+   },
+   "asset": "audio/vo/part4/s02.wav"
+  },
+  {
+   "id": "03",
+   "name": "a car",
+   "in_s": 4.8,
+   "dur_s": 2.4,
+   "frames": 72,
+   "in_frame": 144,
+   "camera": "LOW 35mm",
+   "poses": {
+    "marv": "sit_booth",
+    "gus": "sit_booth",
+    "destiny": "stand_booth"
+   },
+   "motion": [],
+   "in_frame_line": "Gus in the booth, not even looking up; his keys jingle off-screen on his line",
+   "props": [],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "I have a car."
+     },
+     {
+      "speaker": "GUS",
+      "text": "It's my car."
+     }
+    ],
+    "music": "radio A (the club's station)",
+    "sfx": [
+     "keys"
+    ]
+   },
+   "asset": "audio/vo/part4/s03.wav"
+  },
+  {
+   "id": "04",
+   "name": "the door",
+   "in_s": 7.2,
+   "dur_s": 2.2,
+   "frames": 66,
+   "in_frame": 216,
+   "camera": "LOW 28mm",
+   "poses": {
+    "marv": "stand_door",
+    "gus": "stand_kerb",
+    "destiny": "stand_kerb"
+   },
+   "motion": [],
+   "in_frame_line": "The kerb: door open, seat tipped forward, Marv in the gap holding the door, Destiny waiting behind it, Gus at the front wing",
+   "props": [
+    "car_door_open",
+    "passenger_seat_tipped"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "GUS",
+      "text": "She's not a door."
+     }
+    ],
+    "music": "radio A (the club's station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s04.wav"
+  },
+  {
+   "id": "05",
+   "name": "gentleman",
+   "in_s": 9.4,
+   "dur_s": 2.0,
+   "frames": 60,
+   "in_frame": 282,
+   "camera": "EYE 50mm",
+   "poses": {
+    "marv": "stand_door",
+    "gus": "stand_kerb",
+    "destiny": "stand_kerb"
+   },
+   "motion": [],
+   "in_frame_line": "Marv in the door gap, hand on the door top, the tipped seat beside him, neon from the club behind",
+   "props": [
+    "car_door_open",
+    "passenger_seat_tipped"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "I'm being a gentleman."
+     }
+    ],
+    "music": "radio A (the club's station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s05.wav"
+  },
+  {
+   "id": "06",
+   "name": "passenger",
+   "in_s": 11.4,
+   "dur_s": 2.2,
+   "frames": 66,
+   "in_frame": 342,
+   "camera": "HIGH 35mm",
+   "poses": {
+    "marv": "stand_door",
+    "gus": "stand_kerb",
+    "destiny": "stand_kerb"
+   },
+   "motion": [],
+   "in_frame_line": "Gus from above, past Marv's shoulder, at the front wing, unimpressed",
+   "props": [
+    "car_door_open",
+    "passenger_seat_tipped"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "GUS",
+      "text": "You're being a passenger."
+     }
+    ],
+    "music": "radio A (the club's station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s06.wav"
+  },
+  {
+   "id": "07",
+   "name": "where",
+   "in_s": 13.6,
+   "dur_s": 2.4,
+   "frames": 72,
+   "in_frame": 408,
+   "camera": "EYE 35mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Through the windscreen: Destiny in Marv's seat, Gus driving, Marv in the back leaning in between them",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "Where do you live?"
+     },
+     {
+      "speaker": "DESTINY",
+      "text": "Off the 90."
+     }
+    ],
+    "music": "radio A (the club's station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s07.wav"
+  },
+  {
+   "id": "08",
+   "name": "soul",
+   "in_s": 16.0,
+   "dur_s": 2.4,
+   "frames": 72,
+   "in_frame": 480,
+   "camera": "HIGH 40mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Marv from the dash, high, leaning in between the front seats",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "I meant in your soul."
+     }
+    ],
+    "music": "radio A (the club's station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s08.wav"
+  },
+  {
+   "id": "09",
+   "name": "the dial",
+   "in_s": 18.4,
+   "dur_s": 2.2,
+   "frames": 66,
+   "in_frame": 552,
+   "camera": "HIGH 50mm",
+   "poses": {},
+   "motion": [
+    "destiny_hand 90 deg in 0.3 s"
+   ],
+   "in_frame_line": "Insert: her hand on the radio dial, one turn, the station sliding off the club's song",
+   "props": [
+    "radio_dial",
+    "destiny_hand"
+   ],
+   "audio": {
+    "dialogue": [],
+    "music": "radio A (the club's station)",
+    "sfx": [
+     "radio click",
+     "station change"
+    ]
+   },
+   "asset": "room tone"
+  },
+  {
+   "id": "10",
+   "name": "our song",
+   "in_s": 20.6,
+   "dur_s": 2.2,
+   "frames": 66,
+   "in_frame": 618,
+   "camera": "LOW 40mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Marv in the back, low from the dash, between the seats",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "That was our song."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s10.wav"
+  },
+  {
+   "id": "11",
+   "name": "the club's song",
+   "in_s": 22.8,
+   "dur_s": 2.6,
+   "frames": 78,
+   "in_frame": 684,
+   "camera": "EYE 32mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Destiny in the front seat, street lights crossing the side glass behind her",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "That was the club's song."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s11.wav"
+  },
+  {
+   "id": "12",
+   "name": "sister's",
+   "in_s": 25.4,
+   "dur_s": 2.4,
+   "frames": 72,
+   "in_frame": 762,
+   "camera": "LOW 24mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Destiny, low from the dash, coat still on, Marv's face over her shoulder",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "Drop me at my sister's. I'm late."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s12.wav"
+  },
+  {
+   "id": "13",
+   "name": "fitting",
+   "in_s": 27.8,
+   "dur_s": 2.0,
+   "frames": 60,
+   "in_frame": 834,
+   "camera": "EYE 50mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Marv, tight, between the headrests, genuinely puzzled",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "Late for what?"
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s13.wav"
+  },
+  {
+   "id": "14",
+   "name": "wedding",
+   "in_s": 29.8,
+   "dur_s": 2.2,
+   "frames": 66,
+   "in_frame": 894,
+   "camera": "HIGH 40mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Destiny from above the seat backs, coat buttoned, eyes on the road",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "Her wedding. Saturday."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s14.wav"
+  },
+  {
+   "id": "15",
+   "name": "maid of honour",
+   "in_s": 32.0,
+   "dur_s": 2.2,
+   "frames": 66,
+   "in_frame": 960,
+   "camera": "LOW 35mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Destiny, low, the street light rolling across the roof lining",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "I'm the maid of honour."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s15.wav"
+  },
+  {
+   "id": "16",
+   "name": "we're going",
+   "in_s": 34.2,
+   "dur_s": 2.4,
+   "frames": 72,
+   "in_frame": 1026,
+   "camera": "EYE 28mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "From the dash, wide: Marv leaning in between their two heads, to nobody",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "We're going to a wedding."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s16.wav"
+  },
+  {
+   "id": "17",
+   "name": "the ex",
+   "in_s": 36.6,
+   "dur_s": 2.6,
+   "frames": 78,
+   "in_frame": 1098,
+   "camera": "HIGH 50mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Destiny, tight from above, eyes on the road, not looking at him",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "My ex will be there. With his new girlfriend."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s17.wav"
+  },
+  {
+   "id": "18",
+   "name": "a favour",
+   "in_s": 39.2,
+   "dur_s": 2.8,
+   "frames": 84,
+   "in_frame": 1176,
+   "camera": "LOW 28mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Destiny, low and close, the offer being made",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "I need someone. You'd be doing me a favour."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s18.wav"
+  },
+  {
+   "id": "19",
+   "name": "honoured",
+   "in_s": 42.0,
+   "dur_s": 2.2,
+   "frames": 66,
+   "in_frame": 1260,
+   "camera": "EYE 40mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Marv between the seats, and the second he decides this is a proposal",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "I'd be honoured."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s19.wav"
+  },
+  {
+   "id": "20",
+   "name": "a favour",
+   "in_s": 44.2,
+   "dur_s": 2.8,
+   "frames": 84,
+   "in_frame": 1326,
+   "camera": "HIGH 35mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Destiny from above, deadpan, the line said again",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "You'd be doing me a favour."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s20.wav"
+  },
+  {
+   "id": "21",
+   "name": "practise",
+   "in_s": 47.0,
+   "dur_s": 2.8,
+   "frames": 84,
+   "in_frame": 1410,
+   "camera": "LOW 40mm",
+   "poses": {
+    "destiny": "sit_car",
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "All three through the windscreen, low: Destiny and Gus up front, Marv leaning in between them",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "Should we practise?"
+     },
+     {
+      "speaker": "GUS",
+      "text": "He's been practising since the club."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s21.wav"
+  },
+  {
+   "id": "22",
+   "name": "jacket",
+   "in_s": 49.8,
+   "dur_s": 2.6,
+   "frames": 78,
+   "in_frame": 1494,
+   "camera": "LOW 24mm",
+   "poses": {
+    "gus": "sit_car",
+    "marv": "sit_rear_lean",
+    "destiny": "stand_kerb"
+   },
+   "motion": [],
+   "in_frame_line": "Destiny out first at the kerb, upright in the open door, coat closed, talking down into the car",
+   "props": [
+    "car_door_open"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "DESTINY",
+      "text": "Saturday. Wear a jacket."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s22.wav"
+  },
+  {
+   "id": "23",
+   "name": "likes me",
+   "in_s": 52.4,
+   "dur_s": 3.4,
+   "frames": 102,
+   "in_frame": 1572,
+   "camera": "HIGH 28mm",
+   "poses": {
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [],
+   "in_frame_line": "Through the windscreen, from the bonnet: Gus driving, the front passenger seat empty, Marv alone in the back",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "I think she likes me."
+     },
+     {
+      "speaker": "GUS",
+      "text": "She asked you to be a prop."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": [
+     "door slam (on the cut in)"
+    ]
+   },
+   "asset": "audio/vo/part4/s23.wav"
+  },
+  {
+   "id": "24",
+   "name": "a prop",
+   "in_s": 55.8,
+   "dur_s": 2.4,
+   "frames": 72,
+   "in_frame": 1674,
+   "camera": "EYE 50mm",
+   "poses": {
+    "gus": "sit_car",
+    "marv": "sit_rear_lean"
+   },
+   "motion": [
+    "marv jaw swap on the line"
+   ],
+   "in_frame_line": "Marv, close, alone in the back, past her empty seat; Gus is off-screen",
+   "props": [
+    "rear_bench"
+   ],
+   "audio": {
+    "dialogue": [
+     {
+      "speaker": "MARV",
+      "text": "A date."
+     },
+     {
+      "speaker": "GUS",
+      "text": "A prop."
+     }
+    ],
+    "music": "radio B (new station)",
+    "sfx": []
+   },
+   "asset": "audio/vo/part4/s24.wav"
+  }
+ ]
+}

@@ -47,7 +47,6 @@ out = os.path.join(HERE, "storyboard", "storyboard-part3.png")
 img.save(out)
 print("board ->", out, img.size)
 
-# ---------- STORYBOARD.md ----------
 L = []
 L.append("# STORYBOARD - Part 3: Destiny\n")
 L.append(f"**{B['seconds']:.1f} s / {B['frames']} frames, {len(SH)} shots, 720x1280 at {B['fps']} fps.** "

@@ -20,11 +20,11 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 SRC, OUT = argv[0], argv[1].rstrip("/")
 
 Z_REAR, Z_HINGE, Y_SILL, Y_RAIL, Z_RAIL_END, Y_HINGE_TOP = -0.47, 0.40, 0.40, 1.15, 0.05, 1.047
-X_LEAF = -0.70            # outboard of this is door
-JAMB = 0.07               # m the aperture's edge is returned inward
-HINGE_X = -0.955          # outer skin face at the hinge
+X_LEAF = -0.70
+JAMB = 0.07
+HINGE_X = -0.955
 
-def B(x, y, z):           # glTF -> blender
+def B(x, y, z):
     return Vector((x, -z, y))
 
 def top(z):
@@ -32,7 +32,7 @@ def top(z):
         return Y_RAIL
     return Y_RAIL + (Y_HINGE_TOP - Y_RAIL) * (z - Z_RAIL_END) / (Z_HINGE - Z_RAIL_END)
 
-def inside(c, pad=1e-4):  # c: blender co; region test in glTF
+def inside(c, pad=1e-4):
     x, y, z = c.x, c.z, -c.y
     return (x < X_LEAF and Z_REAR - pad <= z <= Z_HINGE + pad and y >= Y_SILL - pad
             and y <= top(z) + pad)
@@ -49,9 +49,8 @@ def flank_geom():
     fs = [f for f in bm.faces if f.calc_center_median().x < X_LEAF + 0.05]
     es = list({e for f in fs for e in f.edges}); vs = list({v for f in fs for v in f.verts})
     return fs + es + vs
-# straight cuts: two verticals, sill, rail, and the A-pillar slant (a plane containing x)
 dz, dy = Z_HINGE - Z_RAIL_END, Y_HINGE_TOP - Y_RAIL
-slant_n = Vector((0.0, -(-dy), dz)).normalized()   # normal of the (z,y) line, in blender (x,-z,y)
+slant_n = Vector((0.0, -(-dy), dz)).normalized()
 cuts = [(B(0, 0, Z_REAR), Vector((0, -1, 0))), (B(0, 0, Z_HINGE), Vector((0, -1, 0))),
         (B(0, Y_SILL, 0), Vector((0, 0, 1))), (B(0, Y_RAIL, 0), Vector((0, 0, 1))),
         (B(0, Y_RAIL, Z_RAIL_END), Vector((0, dz, dy)).normalized())]
@@ -68,13 +67,11 @@ bpy.ops.object.mode_set(mode="OBJECT")
 leaf = [o for o in bpy.context.selected_objects if o != body][0]
 leaf.name = "car_door_w"
 
-# the leaf: each skin gets a real edge (solidify with rim), so the open door has thickness
 mod = leaf.modifiers.new("edge", "SOLIDIFY"); mod.thickness = 0.018; mod.offset = 1.0
 mod.use_rim = True
 bpy.context.view_layer.objects.active = leaf
 bpy.ops.object.modifier_apply(modifier="edge")
 
-# the aperture: return the cut edge inward (+x) as a jamb, so the opening reads as a door frame
 bm = bmesh.new(); bm.from_mesh(body.data)
 bnd = [e for e in bm.edges if e.is_boundary and all(
     v.co.x < X_LEAF + 0.02 and Z_REAR - 0.01 <= -v.co.y <= Z_HINGE + 0.01
@@ -85,7 +82,6 @@ nv = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMVert)]
 bmesh.ops.translate(bm, verts=nv, vec=Vector((JAMB, 0, 0)))
 bm.to_mesh(body.data); bm.free()
 
-# two short hinge knuckles on the front edge, set into the skin (one 0.55 m barrel read as a post)
 for i, yk in enumerate((0.55, 0.88)):
     bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.014, depth=0.07,
                                         location=B(HINGE_X + 0.004, yk, Z_HINGE + 0.008))
@@ -93,7 +89,6 @@ for i, yk in enumerate((0.55, 0.88)):
     hb.data.materials.append(bpy.data.materials.get("car_hinge_mat"))
     hb.parent = body.parent
 
-# leaf origin on the hinge line (x on the outer skin, at the front edge)
 bpy.context.scene.cursor.location = B(HINGE_X, 0.0, Z_HINGE)
 bpy.ops.object.select_all(action="DESELECT"); leaf.select_set(True)
 bpy.context.view_layer.objects.active = leaf
@@ -107,7 +102,6 @@ def export(path, objs):
                               export_vertex_color="ACTIVE", export_apply=True)
 others = [o for o in bpy.data.objects if o is not leaf]
 export(OUT + "/car_body_cut.glb", others)
-# the leaf alone, at the world origin == its hinge: un-parent and zero its location
 leaf.parent = None; loc = leaf.location.copy(); leaf.location = (0, 0, 0)
 export(OUT + "/car_door_w_cut.glb", [leaf])
 print("hinge in car frame (glTF x,y,z)", (loc.x, loc.z, -loc.y))

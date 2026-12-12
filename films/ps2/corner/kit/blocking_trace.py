@@ -55,9 +55,6 @@ def main():
     vis = d["cam"]
     man_frames = [i for i in range(n) if vis[i].get("man_visible")]
     car_frames = [i for i in range(n) if vis[i].get("car_visible")]
-    # after the sit he rides along, seated, in shots 3 and 4 (owner: both men visible)
-    # shot 1 shows him waiting on his corner (owner, 2026-12-08); after the sit he rides along
-    # seated in shots 3 and 4 (owner: both men visible)
     if any((f < SH2 and d["man"][f]["clip"] != "Stand") or
            (f >= SH3 and d["man"][f]["clip"] != "Drive") for f in man_frames):
         die("C3", "walker drawn outside shot 2 other than waiting (shot 1) or seated (3, 4)")
@@ -73,7 +70,6 @@ def main():
     dz = man_seat[2] - car[2]
     local_x = dx * math.cos(car[3]) - dz * math.sin(car[3])
     local_z = dx * math.sin(car[3]) + dz * math.cos(car[3])
-    # car-local: nose +z, kerb/passenger -x (LHD; verified by render, evidence/swap/NOTES.md)
     dp = d["driver_pos"][fS]
     ddx, ddz = dp[0] - car[0], dp[2] - car[2]
     if abs(abs(local_x) - abs(seat["passenger"][0])) > 0.05 or local_x * ddx >= 0:
@@ -96,7 +92,7 @@ def main():
         if math.hypot(vx, vz) < 0.01:
             continue
         moving += 1
-        bearing = math.atan2(vx, vz)      # the cast faces +z: yaw atan2(dx, dz) (verified, f450)
+        bearing = math.atan2(vx, vz)
         drawn = b["yaw"]
         e = abs((drawn - bearing + math.pi) % (2 * math.pi) - math.pi)
         errors.append((f, math.degrees(e)))
@@ -126,7 +122,7 @@ def main():
             pass
 
     route = B.path_len(B.PATH)
-    if abs(route - 4.52) > 0.05:          # PATH as drawn, walk-arrow tip moved 0.8 m north (2026-12-07)
+    if abs(route - 4.52) > 0.05:
         die("WALK", "route %.3f m, expected 4.52 +/- 0.05" % route)
     wlen = (w1 - w0 + 1) if (w0 is not None and w1 is not None) else 0
     want = int(round(route / B.WALK_SPEED * B.FPS))
@@ -141,7 +137,7 @@ def main():
         if math.hypot(vx, vz) > 1e-4:
             bearings.append(math.degrees(math.atan2(vx, vz)))
     turning = sum(abs((b - a + 180.0) % 360.0 - 180.0) for a, b in zip(bearings, bearings[1:]))
-    P = B.PATH                          # the diagram's walk arrow bends; the walk follows it
+    P = B.PATH
     hd = [math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) for a, b in zip(P, P[1:])]
     path_turn = sum(abs((y - x + 180.0) % 360.0 - 180.0) for x, y in zip(hd, hd[1:]))
     if abs(turning - path_turn) > 5.0:

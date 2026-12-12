@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# turnaround of one baked pose: ./turn.sh stand_booth -> v/turnaround_<pose>.jpg
 set -euo pipefail
 cd "$(dirname "$0")"
 RAEA=/workspace/tools/raea-dist/raea/bin/raea

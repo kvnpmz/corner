@@ -1,4 +1,3 @@
-# blender -b -P car/probe_paint.py -- car/car_body.glb /tmp/probe.glb : paint colour clusters loud
 import bpy, sys
 a = sys.argv[sys.argv.index("--") + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)

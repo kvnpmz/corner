@@ -154,7 +154,6 @@ function Still() {
         <DepthOfField focal_distance={dist} aperture_f_stops={11} />
       </Camera3d>
       <ToneMapping mode="agx" exposure={-0.9} />
-      {/* AO off */}
       <AntiAliasing mode="smaa" />
       <Bloom intensity={0.15} threshold={0.9} />
       <AmbientLight color="#c9d3e0" brightness={1400} />

@@ -15,6 +15,7 @@ Coordinates: metres, y up, the booth opens toward +z. Marv sits at x=-0.45, Gus 
 Destiny stands across the table at z=+1.45 facing -z. Stage is behind the booth at z=-3.6.
 
 usage: python3 make_set.py   (reads PolyFork glbs from ./media)
+       python3 make_set.py part4   Part 4 props only, to ../media/part4/ (Part 3 outputs are not rewritten)
 """
 import os
 
@@ -29,6 +30,7 @@ os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(11)
 
 TABLE_Y = 0.78
+PART4 = os.sys.argv[1:] == ["part4"]
 
 
 def pf(name):
@@ -115,7 +117,7 @@ def bill():
     w, h = 0.156, 0.066
     v = np.array([[-w / 2, 0, -h / 2], [w / 2, 0, -h / 2], [w / 2, 0, h / 2], [-w / 2, 0, h / 2]])
     f = np.array([[0, 2, 1], [0, 3, 2], [0, 1, 2], [0, 2, 3]])
-    uv = np.array([[0, 1], [1, 1], [1, 0], [0, 0]])  # image rows run top-down
+    uv = np.array([[0, 1], [1, 1], [1, 0], [0, 0]])
     m = trimesh.Trimesh(v, f, process=False)
     mat = trimesh.visual.material.PBRMaterial(baseColorTexture=BILL_IMG, roughnessFactor=0.9, doubleSided=True)
     m.visual = trimesh.visual.TextureVisuals(uv=uv, material=mat)
@@ -134,14 +136,14 @@ def add_bill(scene, pos, rx, ry, rz):
 
 
 def save(scene, name):
+    if PART4:
+        return
     path = os.path.join(OUT, name)
     scene.export(path)
     print(name, len(scene.geometry), "parts")
 
 
-# ---------- static set ----------
 S = trimesh.Scene()
-# room shell: dark carpet, black walls, ceiling
 place(S, box([10.0, 0.04, 10.0], "#1b1218", rough=0.95), [0, -0.02, 0], name="floor")
 place(S, box([10.0, 4.2, 0.1], "#140d14"), [0, 2.1, -5.0], name="wall_back")
 place(S, box([10.0, 4.2, 0.1], "#140d14"), [0, 2.1, 5.0], name="wall_front")
@@ -149,41 +151,48 @@ place(S, box([0.1, 4.2, 10.0], "#160f17"), [-5.0, 2.1, 0], name="wall_left")
 place(S, box([0.1, 4.2, 10.0], "#160f17"), [5.0, 2.1, 0], name="wall_right")
 place(S, box([10.0, 0.06, 10.0], "#0b080c"), [0, 4.2, 0], name="ceiling")
 
-# the booth and its table
 place(S, recolor(pf("crescent-velvet-booth-c97ac6"), "#6e1426", 0.9), [0, 0, 0], name="booth")
 place(S, box([1.5, 0.05, 0.62], "#2a1a12", rough=0.35, metal=0.1), [0, TABLE_Y - 0.025, 0.76], name="table_top")
 place(S, cyl(0.06, TABLE_Y - 0.05, "#1a1a1d", metal=0.8), [0, (TABLE_Y - 0.05) / 2, 0.76], name="table_post")
 place(S, cyl(0.28, 0.03, "#1a1a1d", metal=0.8), [0, 0.015, 0.76], name="table_foot")
 
-# stage behind the booth, pole, truss
-for x in (-2.0, 0.0, 2.0):
-    place(S, pf("stage-riser-deck-6f7c04"), [x, 0, -3.8], name="stage")
+def riser(x, seams):
+    """One 2 m deck with its side walls removed where it butts a neighbour (local x = +-1): the
+    three decks touch at world x = +-1 and the doubled walls there z-fought."""
+    d = pf("stage-riser-deck-6f7c04")
+    for g in d.geometry.values():
+        c = g.triangles_center[:, 0]
+        keep = np.ones(len(g.faces), bool)
+        for sx in seams:
+            keep &= ~(np.abs(c - sx) < 1e-4) | ~(np.abs(g.vertices[g.faces][:, :, 0] - sx) < 1e-4).all(1)
+        g.update_faces(keep); g.remove_unreferenced_vertices()
+    return d
+
+
+for x, seams in ((-2.0, (1.0,)), (0.0, (-1.0, 1.0)), (2.0, (-1.0,))):
+    place(S, riser(x, seams), [x, 0, -3.8], name="stage")
 place(S, cyl(0.025, 3.8, "#d9d9e0", rough=0.15, metal=1.0), [0, 0.4 + 1.9, -3.6], name="pole")
 place(S, box([6.0, 0.04, 0.05], "#ff3fa4", emissive=[1.0, 0.25, 0.65]), [0, 0.42, -2.78], name="stage_edge_neon")
 for x in (-2.0, 0.0, 2.0):
     place(S, pf("stage-lighting-truss-run-34a824"), [x, -0.2, -3.2], name="truss")
 
-# bar along the right wall, facing the room (-x)
 for z in (0.0, 2.0):
     place(S, pf("onyx-bar-counter-run-636495"), [3.9, 0, z], yaw=-np.pi / 2, name="bar")
     place(S, pf("backlit-onyx-back-bar-0cb6e3"), [4.75, 0, z], yaw=-np.pi / 2, name="backbar")
 for z in (-0.6, 0.2, 1.0, 1.8, 2.6):
     place(S, pf("bar-stool-0de3c8"), [3.2, 0, z], name="stool")
 
-# second booth for background patrons, left side
 place(S, pf("diner-booth-d804ce"), [-3.2, 0, -0.6], name="booth2")
 
-# neon signs: back wall either side of the stage, front wall behind Destiny
 place(S, neon_sign("LIVE", (255, 70, 170)), [-3.4, 2.4, -4.93], name="neon")
 place(S, neon_sign("GIRLS", (90, 170, 255)), [3.4, 2.4, -4.93], name="neon")
 place(S, neon_sign("VIP", (255, 70, 170), w=1.0), [-0.9, 2.1, 4.93], yaw=np.pi, name="neon")
 place(S, neon_sign("BAR", (90, 170, 255), w=1.0), [3.6, 2.6, 4.93], yaw=np.pi, name="neon")
 save(S, "club_set.glb")
 
-# ---------- props ----------
 P = trimesh.Scene(); place(P, pf("banded-cash-bundle-7da278"), [0, 0, 0], name="bundle")
 place(P, pf("banded-cash-bundle-7da278"), [0.01, 0.022, 0.0], yaw=0.2, name="bundle2")
-save(P, "cash_bundle.glb")  # placed in the scene at Gus's hand
+save(P, "cash_bundle.glb")
 
 P = trimesh.Scene()
 for i in range(16):
@@ -223,3 +232,86 @@ g.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMat
     baseColorFactor=[0.75, 0.55, 0.3, 0.55], roughnessFactor=0.1, alphaMode="BLEND"))
 place(P, g, [0, 0.055, 0], name="glass")
 save(P, "drink.glb")
+
+
+def part4_props():
+    """rear_bench, passenger_seat_tipped, destiny_hand, radio_dial, mop_bucket. Every material is named (lift.tsx
+    re-skins each with a Part 4 tiling texture) and kit/texel_uv.py adds the metre UVs afterwards."""
+    out4 = os.path.join(HERE, "..", "media", "part4")
+    os.makedirs(out4, exist_ok=True)
+
+    def named(m, name, color="#ffffff", rough=0.9, metal=0.0):
+        m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
+            name=name, baseColorFactor=list(np.r_[trimesh.visual.color.hex_to_rgba(color)[:3] / 255, 1.0]),
+            roughnessFactor=rough, metallicFactor=metal))
+        return m
+
+    def bx(size, pos, name, **k):
+        m = named(trimesh.creation.box(extents=size), name, **k)
+        m.apply_translation(pos)
+        return m
+
+    def cy(r, h, pos, name, sections=16, axis="y", **k):
+        m = trimesh.creation.cylinder(radius=r, height=h, sections=sections)
+        if axis == "y":
+            m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+        named(m, name, **k)
+        m.apply_translation(pos)
+        return m
+
+    def write(parts, name):
+        sc = trimesh.Scene()
+        for i, p in enumerate(parts):
+            sc.add_geometry(p, node_name=f"{name}_{i}")
+        sc.export(os.path.join(out4, name + ".glb"))
+        print("part4", name, len(parts), "parts")
+
+    write([bx([1.2, 0.09, 0.40], [0, 0.265, 0], "bench_cloth"),
+           bx([1.16, 0.22, 0.36], [0, 0.11, 0], "bench_base"),
+           bx([1.2, 0.30, 0.06], [0, 0.46, -0.20], "bench_cloth")], "rear_bench")
+
+    car = trimesh.load(os.path.join(HERE, "..", "media", "part2", "car_cut.glb"))
+    piv = np.array([-0.42, 0.28, -0.22])
+    R = trimesh.transformations.rotation_matrix(np.radians(30), [1, 0, 0])
+    parts = []
+    for node in ("car_seat_back_p", "car_headrest_p"):
+        M, g = car.graph[node]
+        m = car.geometry[g].copy()
+        m.apply_transform(M)
+        m.apply_translation(-piv)
+        m.apply_transform(R)
+        parts.append(named(m, "seat_cloth", color="#ffffff"))
+    write(parts, "passenger_seat_tipped")
+
+    write([cy(0.013, 0.016, [0, 0, -0.008], "chrome", axis="z", sections=16),
+           bx([0.003, 0.011, 0.003], [0, 0.006, -0.017], "dial_mark", color="#ff6a20")], "radio_dial")
+
+    K = np.array([0.11, -0.047, 0.01])
+    D = np.array([-0.30, -0.28, -0.91]); D /= np.linalg.norm(D)
+    raw = trimesh.load(os.path.join(out4, "destiny_hand_raw.glb"))
+    pts = {k: np.array(v) * 0.92 for k, v in __import__("json").load(open(os.path.join(out4, "destiny_hand_raw.json"))).items()}
+    grip = (pts["tip"] + pts["thumb"]) / 2
+    fore = pts["elbow"] - pts["wrist"]; fore /= np.linalg.norm(fore)
+    R = trimesh.geometry.align_vectors(fore, D)
+    parts = []
+    for node in raw.graph.nodes_geometry:
+        M, gname = raw.graph[node]
+        m = raw.geometry[gname].copy()
+        m.apply_transform(M); m.apply_scale(0.92)
+        m.apply_translation(-grip); m.apply_transform(R); m.apply_translation(K + [0.017, 0.035, 0.0])
+        parts.append(m)
+    write(parts, "destiny_hand")
+
+    bucket = trimesh.creation.cylinder(radius=0.17, height=0.30, sections=20)
+    bucket.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+    named(bucket, "mop_plastic"); bucket.apply_translation([0, 0.15 + 0.06, 0])
+    write([bucket,
+           cy(0.155, 0.01, [0, 0.33, 0], "water"),
+           bx([0.30, 0.12, 0.14], [0, 0.40, -0.11], "mop_plastic"),
+           *[cy(0.035, 0.04, [x, 0.03, z], "dash_plastic", axis="z") for x, z in ((-0.13, 0.13), (0.13, 0.13), (0, -0.16))],
+           cy(0.012, 1.35, [0.04, 0.33 + 0.62, 0.05], "metal_dark", rough=0.5),
+           cy(0.07, 0.14, [0.04, 0.30, 0.05], "mop_head")], "mop_bucket")
+
+
+if PART4:
+    part4_props()

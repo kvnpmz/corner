@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# The Corner - Part 2.  Derived from build.sh; every output goes to out/part2/ (out/ itself is part 1, untouched).
-# The set (media/set.glb, cards.glb) is used as built by build.sh; the set-generation steps are not rerun here
-# because they write out/forma-*.txt and rebuild shared media.
 set -euo pipefail
 cd "$(dirname "$0")"
 

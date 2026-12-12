@@ -20,27 +20,17 @@ no mip chain - a sharper PS2 texture, not a filtered modern one.
 
 import numpy as np
 
-# ---------------------------------------------------------------- the head's own geometry, once
-# skin ramp values used, in the order SKINS["mid"] gives them (dark -> light)
 RAMP = [(0x4D, 0x33, 0x28), (0x64, 0x45, 0x34), (0x7D, 0x58, 0x41),
         (0x93, 0x69, 0x4D), (0xA6, 0x7B, 0x5C), (0xB8, 0x8D, 0x6C)]
-# Marlon's measured face colours, as the target the ramp is walked toward (§4.3)
 T_FOREHEAD = (0x8E, 0x5C, 0x3F)
 T_CHEEK_L = (0x7D, 0x4E, 0x3A)
 T_CHEEK_R = (0x97, 0x61, 0x49)
 T_CHIN = (0x79, 0x4E, 0x37)
 
-# the head's own z extents in cast coordinates, measured on the built mesh (see v6-FINAL.md)
-FWD_FRONT = -0.187      # the nose tip
-FWD_BACK = 0.044        # the back of the skull
+FWD_FRONT = -0.187
+FWD_BACK = 0.044
 
-# the feature geometry, in HEAD-HEIGHTS from the crown (yf) and from the midline (ax).
-# These are the rows v5's painter used (BROW_LO etc.), re-expressed as positions instead of as
-# indices into a row table, which is the whole point of painting positionally.
-BROW_Y = 0.415          # the brow ridge's own centre
-BROW_T = 0.030          # its vertical thickness
-EYE_Y = 0.462           # the eye slot's centre
-EYE_AX = 0.148          # its offset from the midline
+
 EYE_W, EYE_H = 0.062, 0.021
 NOSE_TOP, NOSE_BOT = 0.470, 0.640
 MOUTH_Y = 0.735
@@ -59,8 +49,6 @@ def _ramp_lookup(t):
 
 
 def _soft(a, edge, w=0.012):
-    # clipped: exp() of a large argument overflows to inf and the whole band silently becomes 0 or
-    # NaN.  Measured on the first wired render: every feature vanished and the head went flat pale.
     x = (np.asarray(a, np.float64) - edge) / w
     return 1.0 / (1.0 + np.exp(-np.clip(x, -60.0, 60.0)))
 
@@ -77,17 +65,16 @@ def paint(img, V, F, UV, S, crown, head_h, region_sdf=None, ramp=None):
     involved, so the paint follows the mesh however the islands are packed.
     """
     global RAMP
-    if ramp is not None:            # the actor's own skin ramp (cast.SKINS[...], 0..1 floats)
+    if ramp is not None:
         saved, RAMP = RAMP, [tuple(float(c) * 255.0 for c in r) for r in ramp]
         try:
             return paint(img, V, F, UV, S, crown, head_h, region_sdf)
         finally:
             RAMP = saved
     H = float(head_h)
-    tri_uv = UV[F]                       # (n,3,2)
-    tri_3d = V[F]                        # (n,3,3)
+    tri_uv = UV[F]
+    tri_3d = V[F]
 
-    # rasterise in texel space, per triangle
     px = tri_uv * (S - 1)
     for i in range(len(F)):
         xs = px[i, :, 0]
@@ -123,36 +110,25 @@ def colour_at(P, crown, H):
     """The face's colour at 3D points `P` (cast coordinates: Y up, face at -z)."""
     yf = (crown - P[..., 1]) / H
     ax = np.abs(P[..., 0]) / H
-    # how forward the point is: the nose tip is the most -z point of the head, the skull's back the
-    # most +z.  Normalised so 0 = the back of the skull, 1 = the most forward point.
-    # z runs -0.187 (the nose tip, most forward) .. +0.044 (the back of the skull).  This is
-    # measured off the built mesh, not assumed: with the first version's bounds the whole face
-    # band clipped to 1.0 and "turned away" could never fire.  1 = forward, 0 = behind.
     z = P[..., 2]
     fwd = np.clip((FWD_BACK - z) / (FWD_BACK - FWD_FRONT), 0, 1)
 
-    # ---- base value: a lit forehead plane, a mid cheek, a shadowed jaw side
-    # SIX values pulled apart, not six values huddled together (v5's own lesson: the delivered
-    # face spanned 33-49 luminance because the values were near each other).  The ramp is walked
-    # 0..1 and the bands below move a point most of its length, so a plane is a plane.
     t = 0.46
-    t += 0.34 * _band(yf, 0.13, 0.355) * _band(ax, 0.0, 0.285)     # lit forehead
-    t -= 0.34 * _band(yf, 0.375, 0.505) * _band(ax, 0.030, 0.330)  # the brow+socket dark run
-    t += 0.22 * _band(yf, 0.515, 0.625) * _band(ax, 0.085, 0.290)  # cheekbone catch
-    t -= 0.30 * _band(yf, 0.600, 0.790) * _soft(ax, 0.225, 0.045)  # shadowed jaw side
-    t -= 0.26 * _band(yf, 0.855, 0.975)                            # under the chin
-    t -= 0.30 * (1.0 - fwd) * _soft(yf, 0.315, 0.045)              # temple, turning away
-    t += 0.10 * fwd * _band(yf, 0.50, 0.62) * _band(ax, 0.0, 0.10) # the nose ridge catches
+    t += 0.34 * _band(yf, 0.13, 0.355) * _band(ax, 0.0, 0.285)
+    t -= 0.34 * _band(yf, 0.375, 0.505) * _band(ax, 0.030, 0.330)
+    t += 0.22 * _band(yf, 0.515, 0.625) * _band(ax, 0.085, 0.290)
+    t -= 0.30 * _band(yf, 0.600, 0.790) * _soft(ax, 0.225, 0.045)
+    t -= 0.26 * _band(yf, 0.855, 0.975)
+    t -= 0.30 * (1.0 - fwd) * _soft(yf, 0.315, 0.045)
+    t += 0.10 * fwd * _band(yf, 0.50, 0.62) * _band(ax, 0.0, 0.10)
     col = _ramp_lookup(t)
 
-    # ---- the brow: one thick bar, and only where the surface faces forward
     face = _soft(fwd, 0.45, 0.10)
     brow = _band(yf, BROW_Y - BROW_T / 2, BROW_Y + BROW_T / 2, 0.008) * \
         _band(ax, 0.030, 0.215) * face
     col = col * (1 - 0.55 * brow[..., None]) + \
         (np.array(RAMP[0], np.float32) / 255.0) * (0.55 * brow[..., None])
 
-    # ---- the eye: a hard dark slot over the eye rows, plus a lit lid plane above it
     lid = _band(yf, EYE_Y - EYE_H - 0.016, EYE_Y - EYE_H, 0.006) * \
         _band(ax, EYE_AX - EYE_W / 2, EYE_AX + EYE_W / 2, 0.010) * face
     col = col * (1 - 0.30 * lid[..., None]) + \
@@ -161,13 +137,11 @@ def colour_at(P, crown, H):
         _band(ax, EYE_AX - EYE_W / 2, EYE_AX + EYE_W / 2, 0.008) * face
     col = col * (1 - 0.86 * slot[..., None]) + \
         (np.array([0.13, 0.06, 0.05], np.float32)) * (0.86 * slot[..., None])
-    # the iris and pupil, as two small ordered values inside the slot
     iris = _band(yf, EYE_Y - 0.010, EYE_Y + 0.010, 0.004) * \
         _band(ax, EYE_AX - 0.026, EYE_AX + 0.026, 0.005) * face
     col = col * (1 - 0.55 * iris[..., None]) + \
         (np.array(RAMP[1], np.float32) / 255.0) * (0.55 * iris[..., None])
 
-    # ---- the nose: a lit dorsum, a dark alar shadow each side, and a shadow under the bulb
     dorsum = _band(ax, 0.0, 0.040, 0.010) * _band(yf, NOSE_TOP, NOSE_BOT, 0.012) * face
     col = col * (1 - 0.22 * dorsum[..., None]) + \
         (np.array(RAMP[4], np.float32) / 255.0) * (0.22 * dorsum[..., None])
@@ -180,7 +154,6 @@ def colour_at(P, crown, H):
     col = col * (1 - 0.62 * under[..., None]) + \
         (np.array(RAMP[0], np.float32) / 255.0) * (0.62 * under[..., None])
 
-    # ---- the mouth: a lip line and two lip planes, one value each
     lipu = _band(yf, MOUTH_Y - 0.024, MOUTH_Y - 0.004, 0.005) * _band(ax, 0.0, 0.075) * face
     lipd = _band(yf, MOUTH_Y + 0.004, MOUTH_Y + 0.026, 0.005) * _band(ax, 0.0, 0.068) * face
     line = _band(yf, MOUTH_Y - 0.004, MOUTH_Y + 0.004, 0.003) * _band(ax, 0.0, 0.070) * face
@@ -191,7 +164,6 @@ def colour_at(P, crown, H):
     col = col * (1 - 0.80 * line[..., None]) + \
         (np.array([0.15, 0.08, 0.06], np.float32)) * (0.80 * line[..., None])
 
-    # ---- the chin's own plane, lit from above
     chin = _band(yf, CHIN_Y - 0.030, CHIN_Y + 0.010, 0.010) * _band(ax, 0.0, 0.090) * face
     col = col * (1 - 0.10 * chin[..., None]) + \
         (np.array(RAMP[3], np.float32) / 255.0) * (0.10 * chin[..., None])

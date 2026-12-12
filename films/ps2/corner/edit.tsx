@@ -73,10 +73,6 @@ function Street() {
   );
 }
 
-// the car's glass (car/interior.py puts it on `carglass`): nearly clear so the men read through
-// it, a dark green-grey tint (a light tint washed the cabin to milk), a little gloss (target:
-// windshield_scene.jpg).  alpha_mode="Blend" with the alpha IN base_color - the film's old
-// {{ Blend: 0.45 }} was not an alpha at all, which is why the glass always rendered opaque.
 export const GLASS_ALPHA = 0.22;
 function Glass() {
   return (
@@ -85,8 +81,6 @@ function Glass() {
   );
 }
 
-// the wedge coupe: body (aperture cut) + the passenger door leaf, whose glb origin IS the hinge
-// (car/cut_west_door.py), swung about +Y by blocking.json's per-frame door angle.
 function CarBody({ door }: { door: number }) {
   const h = DATA.car_box.door.hinge as V3;
   return (
@@ -115,7 +109,7 @@ function CarAt({ f }: { f: number }) {
 }
 
 function Driver({ f }: { f: number }) {
-  // seated on the road-side (LHD) seat, blocking.json's per-frame position on the car's floor
+
   return (
     <Model name="driver" src={staticFile("cast/driver_Drive0.glb")}
       position={DATA.driver_pos[f] as V3} rotation={[0, DATA.car[f][3], 0]} />

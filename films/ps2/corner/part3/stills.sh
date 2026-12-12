@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Render the middle frame of every Part 3 shot to part3/stills/sNN.png (board frames).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 R=/workspace/tools/raea-dist/raea/bin/raea

@@ -1,4 +1,3 @@
-# blender -b -P car/probe_colours.py -- car/car_body.glb : face colour clusters above the beltline
 import bpy, sys
 from collections import Counter
 src = sys.argv[sys.argv.index("--") + 1]
@@ -8,7 +7,7 @@ ob = bpy.data.objects["car_body"]; me = ob.data; mw = ob.matrix_world
 ca = me.color_attributes[0]; print("attr", ca.name, ca.domain, ca.data_type)
 cnt = Counter(); where = {}
 for p in me.polygons:
-    c = mw @ p.center; x, y, z = c.x, c.z, -c.y          # blender -> glTF
+    c = mw @ p.center; x, y, z = c.x, c.z, -c.y
     if y < 0.90: continue
     if ca.domain == "CORNER":
         col = [sum(ca.data[li].color[i] for li in p.loop_indices) / p.loop_total for i in range(3)]

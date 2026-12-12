@@ -19,8 +19,6 @@ def softlight(v, g):
     d = np.where(v < 0.25, ((16 * v - 12) * v + 4) * v, np.sqrt(np.clip(v, 0, None)))
     return np.where(g <= 0.5, v - (1 - 2 * g) * v * (1 - v), v + (2 * g - 1) * (d - v))
 
-# shot 4 (the bonnet-cam dialogue) is a brighter shot, graded brighter to taste (owner,
-# 2026-12-08), not to the gate's p50/flat numbers: a gamma lift and a little more of the warm tint
 LIFT = {"dialogue": (0.90, 0.08)}
 
 def grade(arr, shot=None):

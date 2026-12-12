@@ -95,7 +95,6 @@ if SHORT and __import__('os').environ.get('TUFTS', '1') == '1':
             locks.append(lock(P2[idx] + N[idx] * 0.05, d, 0.16 + 0.16 * rock, 0.05 + 0.012 * rock))
 LONG = __import__('os').environ.get('HSTYLE') == 'long'
 if LONG:
-    # long hair: a curtain of locks hanging from the back and sides of the shell edge down past the shoulders
     import os as _os
     L0 = float(_os.environ.get('HLEN', '2.3'))
     ring = np.nonzero(edge)[0]
@@ -113,7 +112,6 @@ if LONG:
         ln = L0 * (0.85 + 0.25 * rs.random()) * (0.8 + 0.2 * min(1.0, abs(rz) / 0.9 + 0.3))
         root = Vector(P2[idx]) + Vector(N[idx]) * 0.02 + Vector((0, 0.25, 0))
         locks.append(lock(root, d, ln, float(_os.environ.get("HR0", "0.17")) + 0.05 * rs.random(), curl=out_ * -0.25 + Vector((0, 0, -0.1)), seg=8, ring=6, bend=-0.02, taper=0.3))
-    # crown volume so the locks read as one mass
     P2 = P2 + N * (0.06 * (1 - top))[:, None]
     for i, vv in enumerate(me.vertices): vv.co = P2[i]
 for o in [shell] + locks:

@@ -1,0 +1,2253 @@
+{
+ "fps": 30,
+ "shots": [
+  {
+   "id": "01",
+   "frames": 66,
+   "lens": 40,
+   "cam": [
+    -0.2,
+    1.2,
+    1.35
+   ],
+   "tgt": [
+    -0.45,
+    1.22,
+    -0.05
+   ],
+   "cam1": [
+    -0.2175,
+    1.2014,
+    1.252
+   ],
+   "tgt1": [
+    -0.45,
+    1.22,
+    -0.05
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "marv",
+     "pose": "sit_booth",
+     "pos": [
+      -0.45,
+      0.44,
+      -0.15
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.44,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitBooth",
+     "scale": 1.0,
+     "origin": [
+      -0.45,
+      0.4108,
+      -0.15
+     ],
+     "jaw": "vo_envelope"
+    }
+   ],
+   "props": [
+    {
+     "name": "mop_bucket",
+     "pos": [
+      1.05,
+      0.0,
+      1.25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "frames": 78,
+   "lens": 24,
+   "cam": [
+    1.95,
+    2.2,
+    3.3
+   ],
+   "tgt": [
+    0.0,
+    1.05,
+    0.45
+   ],
+   "cam1": [
+    1.8135,
+    2.1195,
+    3.1005
+   ],
+   "tgt1": [
+    0.0,
+    1.05,
+    0.45
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "marv",
+     "pose": "sit_booth",
+     "pos": [
+      -0.45,
+      0.44,
+      -0.15
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.44,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitBooth",
+     "scale": 1.0,
+     "origin": [
+      -0.45,
+      0.4108,
+      -0.15
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_booth",
+     "pos": [
+      0.45,
+      0.44,
+      -0.15
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.44,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitBooth",
+     "scale": 1.0,
+     "origin": [
+      0.45,
+      0.4108,
+      -0.15
+     ]
+    },
+    {
+     "who": "destiny",
+     "pose": "stand_booth",
+     "pos": [
+      0.2,
+      0.826,
+      1.45
+     ],
+     "yaw": 3.141592653589793,
+     "head": 1.52,
+     "foot": 0.0,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "StandBooth",
+     "scale": 0.92,
+     "origin": [
+      0.2,
+      0.7605,
+      1.45
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "mop_bucket",
+     "pos": [
+      1.05,
+      0.0,
+      1.25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "frames": 72,
+   "lens": 35,
+   "cam": [
+    0.95,
+    0.92,
+    1.05
+   ],
+   "tgt": [
+    0.45,
+    1.22,
+    -0.05
+   ],
+   "cam1": [
+    0.915,
+    0.941,
+    0.973
+   ],
+   "tgt1": [
+    0.45,
+    1.22,
+    -0.05
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "marv",
+     "pose": "sit_booth",
+     "pos": [
+      -0.45,
+      0.44,
+      -0.15
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.44,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitBooth",
+     "scale": 1.0,
+     "origin": [
+      -0.45,
+      0.4108,
+      -0.15
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_booth",
+     "pos": [
+      0.45,
+      0.44,
+      -0.15
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.44,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitBooth",
+     "scale": 1.0,
+     "origin": [
+      0.45,
+      0.4108,
+      -0.15
+     ]
+    },
+    {
+     "who": "destiny",
+     "pose": "stand_booth",
+     "pos": [
+      0.2,
+      0.826,
+      1.45
+     ],
+     "yaw": 3.141592653589793,
+     "head": 1.52,
+     "foot": 0.0,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "StandBooth",
+     "scale": 0.92,
+     "origin": [
+      0.2,
+      0.7605,
+      1.45
+     ]
+    }
+   ],
+   "props": []
+  },
+  {
+   "id": "04",
+   "frames": 66,
+   "lens": 28,
+   "cam": [
+    -3.1,
+    0.8,
+    -1.4
+   ],
+   "tgt": [
+    -1.7,
+    1.3,
+    0.3
+   ],
+   "cam1": [
+    -3.002,
+    0.835,
+    -1.281
+   ],
+   "tgt1": [
+    -1.7,
+    1.3,
+    0.3
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "marv",
+     "pose": "stand_door",
+     "pos": [
+      -1.5,
+      0.0,
+      -0.3
+     ],
+     "yaw": -0.3,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "StandDoor",
+     "scale": 1.0,
+     "origin": [
+      -1.5,
+      0.8277,
+      -0.3
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "stand_kerb",
+     "pos": [
+      -1.3,
+      0.0,
+      1.45
+     ],
+     "yaw": 3.75,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "StandBooth",
+     "scale": 1.0,
+     "origin": [
+      -1.3,
+      0.8286,
+      1.45
+     ]
+    },
+    {
+     "who": "destiny",
+     "pose": "stand_kerb",
+     "pos": [
+      -2.1,
+      0.0,
+      -0.7
+     ],
+     "yaw": 1.2,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "StandBooth",
+     "scale": 0.92,
+     "origin": [
+      -2.1,
+      0.7605,
+      -0.7
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "car_door_open",
+     "pos": [
+      -0.955,
+      0.0,
+      0.4
+     ],
+     "angle_deg": 75.0
+    },
+    {
+     "name": "passenger_seat_tipped",
+     "pos": [
+      -0.42,
+      0.28,
+      -0.22
+     ],
+     "angle_deg": 30
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "frames": 60,
+   "lens": 50,
+   "cam": [
+    -2.3,
+    1.62,
+    0.9
+   ],
+   "tgt": [
+    -1.5,
+    1.62,
+    -0.3
+   ],
+   "cam1": [
+    -2.244,
+    1.62,
+    0.816
+   ],
+   "tgt1": [
+    -1.5,
+    1.62,
+    -0.3
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "marv",
+     "pose": "stand_door",
+     "pos": [
+      -1.5,
+      0.0,
+      -0.3
+     ],
+     "yaw": -0.3,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "StandDoor",
+     "scale": 1.0,
+     "origin": [
+      -1.5,
+      0.8277,
+      -0.3
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "stand_kerb",
+     "pos": [
+      -1.3,
+      0.0,
+      1.45
+     ],
+     "yaw": 3.75,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "StandBooth",
+     "scale": 1.0,
+     "origin": [
+      -1.3,
+      0.8286,
+      1.45
+     ]
+    },
+    {
+     "who": "destiny",
+     "pose": "stand_kerb",
+     "pos": [
+      -2.1,
+      0.0,
+      -0.7
+     ],
+     "yaw": 1.2,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "StandBooth",
+     "scale": 0.92,
+     "origin": [
+      -2.1,
+      0.7605,
+      -0.7
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "car_door_open",
+     "pos": [
+      -0.955,
+      0.0,
+      0.4
+     ],
+     "angle_deg": 75.0
+    },
+    {
+     "name": "passenger_seat_tipped",
+     "pos": [
+      -0.42,
+      0.28,
+      -0.22
+     ],
+     "angle_deg": 30
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "frames": 66,
+   "lens": 35,
+   "cam": [
+    -1.75,
+    2.3,
+    -0.75
+   ],
+   "tgt": [
+    -1.3,
+    1.55,
+    1.45
+   ],
+   "cam1": [
+    -1.7185,
+    2.2475,
+    -0.596
+   ],
+   "tgt1": [
+    -1.3,
+    1.55,
+    1.45
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "marv",
+     "pose": "stand_door",
+     "pos": [
+      -1.5,
+      0.0,
+      -0.3
+     ],
+     "yaw": -0.3,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "StandDoor",
+     "scale": 1.0,
+     "origin": [
+      -1.5,
+      0.8277,
+      -0.3
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "stand_kerb",
+     "pos": [
+      -1.3,
+      0.0,
+      1.45
+     ],
+     "yaw": 3.75,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "StandBooth",
+     "scale": 1.0,
+     "origin": [
+      -1.3,
+      0.8286,
+      1.45
+     ]
+    },
+    {
+     "who": "destiny",
+     "pose": "stand_kerb",
+     "pos": [
+      -2.1,
+      0.0,
+      -0.7
+     ],
+     "yaw": 1.2,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "StandBooth",
+     "scale": 0.92,
+     "origin": [
+      -2.1,
+      0.7605,
+      -0.7
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "car_door_open",
+     "pos": [
+      -0.955,
+      0.0,
+      0.4
+     ],
+     "angle_deg": 75.0
+    },
+    {
+     "name": "passenger_seat_tipped",
+     "pos": [
+      -0.42,
+      0.28,
+      -0.22
+     ],
+     "angle_deg": 30
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "frames": 72,
+   "lens": 35,
+   "cam": [
+    0.1,
+    1.05,
+    1.3
+   ],
+   "tgt": [
+    -0.1,
+    1.0,
+    -0.6
+   ],
+   "cam1": [
+    0.086,
+    1.0465,
+    1.167
+   ],
+   "tgt1": [
+    -0.1,
+    1.0,
+    -0.6
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "frames": 72,
+   "lens": 40,
+   "cam": [
+    0.05,
+    1.18,
+    0.3
+   ],
+   "tgt": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "cam1": [
+    0.043,
+    1.1695,
+    0.2272
+   ],
+   "tgt1": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "frames": 66,
+   "lens": 50,
+   "cam": [
+    0.14,
+    1.02,
+    -0.1
+   ],
+   "tgt": [
+    0.0,
+    0.72,
+    0.372
+   ],
+   "cam1": [
+    0.1302,
+    0.999,
+    -0.06696
+   ],
+   "tgt1": [
+    0.0,
+    0.72,
+    0.372
+   ],
+   "move": false,
+   "figs": [],
+   "props": [
+    {
+     "name": "radio_dial",
+     "pos": [
+      0.0,
+      0.72,
+      0.372
+     ]
+    },
+    {
+     "name": "destiny_hand",
+     "pos": [
+      -0.12,
+      0.74,
+      0.36
+     ],
+     "move": {
+      "turn_deg": 90,
+      "at_s": 1.0,
+      "dur_s": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "frames": 66,
+   "lens": 40,
+   "cam": [
+    0.0,
+    0.86,
+    0.33
+   ],
+   "tgt": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "cam1": [
+    -0.0035,
+    0.8719,
+    0.2551
+   ],
+   "tgt1": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "frames": 78,
+   "lens": 32,
+   "cam": [
+    0.1,
+    1.06,
+    0.33
+   ],
+   "tgt": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "cam1": [
+    0.0636,
+    1.0593,
+    0.288
+   ],
+   "tgt1": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "frames": 72,
+   "lens": 24,
+   "cam": [
+    0.0,
+    0.86,
+    0.36
+   ],
+   "tgt": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "cam1": [
+    -0.0294,
+    0.8733,
+    0.3159
+   ],
+   "tgt1": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "frames": 60,
+   "lens": 50,
+   "cam": [
+    -0.04,
+    1.06,
+    0.3
+   ],
+   "tgt": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "cam1": [
+    -0.0407,
+    1.0579,
+    0.2272
+   ],
+   "tgt1": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "frames": 66,
+   "lens": 40,
+   "cam": [
+    -0.03,
+    1.18,
+    0.33
+   ],
+   "tgt": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "cam1": [
+    -0.0573,
+    1.1709,
+    0.288
+   ],
+   "tgt1": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "frames": 66,
+   "lens": 35,
+   "cam": [
+    0.08,
+    0.86,
+    0.36
+   ],
+   "tgt": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "cam1": [
+    0.045,
+    0.8733,
+    0.3159
+   ],
+   "tgt1": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "frames": 72,
+   "lens": 28,
+   "cam": [
+    0.1,
+    1.06,
+    0.32
+   ],
+   "tgt": [
+    -0.05,
+    1.02,
+    -0.7
+   ],
+   "cam1": [
+    0.0895,
+    1.0572,
+    0.2486
+   ],
+   "tgt1": [
+    -0.05,
+    1.02,
+    -0.7
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "frames": 78,
+   "lens": 50,
+   "cam": [
+    -0.02,
+    1.16,
+    0.38
+   ],
+   "tgt": [
+    -0.32,
+    1.0,
+    -0.12
+   ],
+   "cam1": [
+    -0.041,
+    1.1488,
+    0.345
+   ],
+   "tgt1": [
+    -0.32,
+    1.0,
+    -0.12
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "frames": 84,
+   "lens": 28,
+   "cam": [
+    0.12,
+    0.87,
+    0.37
+   ],
+   "tgt": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "cam1": [
+    0.0822,
+    0.8826,
+    0.3252
+   ],
+   "tgt1": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "frames": 66,
+   "lens": 40,
+   "cam": [
+    0.06,
+    1.06,
+    0.32
+   ],
+   "tgt": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "cam1": [
+    0.0523,
+    1.0579,
+    0.2458
+   ],
+   "tgt1": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "frames": 84,
+   "lens": 35,
+   "cam": [
+    0.0,
+    1.18,
+    0.32
+   ],
+   "tgt": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "cam1": [
+    -0.0294,
+    1.1709,
+    0.2787
+   ],
+   "tgt1": [
+    -0.42,
+    1.05,
+    -0.27
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "frames": 84,
+   "lens": 40,
+   "cam": [
+    0.0,
+    0.9,
+    1.45
+   ],
+   "tgt": [
+    0.0,
+    1.02,
+    -0.55
+   ],
+   "cam1": [
+    0.0,
+    0.9084,
+    1.31
+   ],
+   "tgt1": [
+    0.0,
+    1.02,
+    -0.55
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "destiny",
+     "pose": "sit_car",
+     "pos": [
+      -0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "SitCarHeld",
+     "scale": 0.92,
+     "origin": [
+      -0.42,
+      0.294,
+      -0.0965
+     ]
+    },
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "frames": 78,
+   "lens": 24,
+   "cam": [
+    -1.08,
+    0.5,
+    1.3
+   ],
+   "tgt": [
+    -1.5,
+    1.55,
+    -0.3
+   ],
+   "cam1": [
+    -1.1094,
+    0.5735,
+    1.188
+   ],
+   "tgt1": [
+    -1.5,
+    1.55,
+    -0.3
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    },
+    {
+     "who": "destiny",
+     "pose": "stand_kerb",
+     "pos": [
+      -1.5,
+      0.0,
+      -0.3
+     ],
+     "yaw": 1.0707963267948966,
+     "head": 1.72,
+     "foot": 0.0,
+     "model": "media/cast_sh2/destiny.glb",
+     "clip": "StandBooth",
+     "scale": 0.92,
+     "origin": [
+      -1.5,
+      0.7605,
+      -0.3
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "car_door_open",
+     "pos": [
+      -0.955,
+      0.0,
+      0.4
+     ],
+     "angle_deg": 75.0
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "frames": 102,
+   "lens": 28,
+   "cam": [
+    -0.25,
+    1.22,
+    1.1
+   ],
+   "tgt": [
+    0.05,
+    0.95,
+    -0.6
+   ],
+   "cam1": [
+    -0.229,
+    1.2011,
+    0.981
+   ],
+   "tgt1": [
+    0.05,
+    0.95,
+    -0.6
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ]
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "frames": 72,
+   "lens": 50,
+   "cam": [
+    0.02,
+    1.08,
+    0.3
+   ],
+   "tgt": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "cam1": [
+    0.0151,
+    1.0765,
+    0.2272
+   ],
+   "tgt1": [
+    -0.05,
+    1.03,
+    -0.74
+   ],
+   "move": false,
+   "figs": [
+    {
+     "who": "gus",
+     "pose": "sit_car",
+     "pos": [
+      0.42,
+      0.2737,
+      -0.04
+     ],
+     "yaw": 0.0,
+     "head": 1.22,
+     "foot": 0.2737,
+     "model": "media/cast_sh2/gus.glb",
+     "clip": "SitCarHeld",
+     "scale": 1.0,
+     "origin": [
+      0.42,
+      0.2848,
+      -0.0962
+     ]
+    },
+    {
+     "who": "marv",
+     "pose": "sit_rear_lean",
+     "pos": [
+      -0.05,
+      0.2,
+      -1.0
+     ],
+     "yaw": 0.0,
+     "head": 1.08,
+     "foot": 0.2,
+     "model": "media/cast_sh2/marv.glb",
+     "clip": "SitRearLean",
+     "scale": 1.0,
+     "origin": [
+      -0.05,
+      0.2848,
+      -1.0562
+     ],
+     "jaw": "vo_envelope"
+    }
+   ],
+   "props": [
+    {
+     "name": "rear_bench",
+     "pos": [
+      0.0,
+      0.0,
+      -1.05
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,3 @@
-// club.tsx - Part 3 club interior. One composition per still or the whole film, driven by part3/shots.json.
-// Each shot names: camera (cam, tgt, lens), figures (who, pose, pos, yaw) and props (name -> pos/yaw).
 import { AbsoluteFill, Composition, Sequence, registerRoot, staticFile, useCurrentFrame } from "raea";
 import { Bloom, Model, Shadows, ToneMapping, AntiAliasing } from "raea/3d";
 import { AmbientLight, PointLight } from "raea/light";
@@ -22,16 +20,11 @@ function Club() {
     <>
       <Model src={staticFile("part3/club_set.glb")} />
       <AmbientLight color="#5a3a6a" brightness={260} />
-      {/* stage: pink from above the pole */}
       <PointLight transform={Transform.fromXyz(0, 3.4, -3.3)} color="#ff4fb0" intensity={220000} range={7} />
       <PointLight transform={Transform.fromXyz(-2.2, 3.0, -3.0)} color="#b04fff" intensity={90000} range={6} />
-      {/* bar: cool blue */}
       <PointLight transform={Transform.fromXyz(4.2, 2.6, 1.0)} color="#4f8bff" intensity={120000} range={6} />
-      {/* table lamp: warm, low over the table */}
       <PointLight transform={Transform.fromXyz(0, 1.75, 0.75)} color="#ffb067" intensity={26000} range={3.2} />
-      {/* soft face key from the open side of the booth */}
       <PointLight transform={Transform.fromXyz(-0.8, 1.9, 2.6)} color="#ffd9c4" intensity={30000} range={5} />
-      {/* back light behind the booth for a rim on the sitters */}
       <PointLight transform={Transform.fromXyz(0.6, 2.2, -1.2)} color="#ff7ac8" intensity={24000} range={3.5} />
     </>
   );
@@ -61,7 +54,7 @@ function Props({ props }: { props: Prop[] }) {
 
 function ShotView({ s }: { s: Shot }) {
   const f = useCurrentFrame();
-  const t = s.frames > 1 ? Math.min(1, f / (s.frames - 1)) : 0;  // constant-speed push (Part 2 gate-clean)
+  const t = s.frames > 1 ? Math.min(1, f / (s.frames - 1)) : 0;
   const cam = r7(s.cam1 ? lerp(s.cam, s.cam1, t) : s.cam);
   const tgt = r7(s.tgt1 ? lerp(s.tgt, s.tgt1, t) : s.tgt);
   return (

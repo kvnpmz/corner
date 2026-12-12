@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Destiny: female scalp -> long hair -> posed glbs (sit_booth, stand_booth) -> turnaround renders.
 set -euo pipefail
 cd "$(dirname "$0")"
 RAEA=/workspace/tools/raea-dist/raea/bin/raea

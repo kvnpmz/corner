@@ -117,6 +117,7 @@ kphone.txt
 
 # third-party tool clones (upstream repos, not ours)
 /tools/skill-distill/
+/tools/anthropic-skills/
 /tools/agent-vision-toolkit/
 /tools/blender-modeler/
 /tools/makehuman/
@@ -136,3 +137,5 @@ kphone.txt
 /tools/blender/
 /tools/makehuman-assets/
 /tools/textures-cc0/
+# reference dump, not source (779 MB)
+/silent_hill_2_reference/

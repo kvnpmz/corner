@@ -19,9 +19,6 @@ import sys
 import numpy as np
 from PIL import Image
 
-# SCRATCH COPY of kit/cast_export.py (S8 owns that file).  This copy adds CPU-baked static
-# poses so raea can show a walk cycle without relying on skin playback; it imports the
-# project's own cast/glb modules from kit/.
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(ROOT, "kit"))
@@ -69,9 +66,6 @@ def quat_from_mat(R):
     return np.array([x, y, z, w])
 
 
-# joint rotations per clip: {bone: (x, y, z) degrees}, and an optional root translation.
-# Arms are brought DOWN from the rest pose (the mesh is built arms-down already, so these are
-# small): a held stance is wedges of rotation, not a T-pose.
 CLIPS = {
     "Idle": {
         "length": 3.0,
@@ -169,9 +163,6 @@ CLIPS = {
     },
 }
 
-# The rigid skin swings the arms into long blades at the shoulder (the low-poly arm has only
-# a handful of rings), so every clip holds the arms at the sides.  The read is carried by the
-# legs and by the body's travel, which is what a 2004 street character did at this distance.
 for _clip in CLIPS.values():
     for _k in _clip["keys"]:
         for _nm in ("upperarm.L", "upperarm.R", "forearm.L", "forearm.R", "hand.L", "hand.R"):
@@ -188,16 +179,13 @@ def export(fig, path, atlas_path):
     w = glb.Writer()
     tex = w.add_texture(open(atlas_path, "rb").read(), os.path.basename(atlas_path))
     mat_skin = w.material("skin", (1, 1, 1, 1), tex)
-    # one primitive per material band, all sharing the skin
     prims = []
     for mi, key in enumerate(("skin", "shirt", "trousers", "hair", "shoe")):
         sel = np.where(fig.FM == mi)[0]
         if not len(sel):
             continue
         tri = fig.F[sel]
-        # flatten to one corner per triangle: the era is flat-shaded, and an index that is
-        # unique per corner is the only way to carry a face normal through a glTF vertex
-        corn = tri                                   # (n_tri, 3) vertex ids
+        corn = tri
         cv = fig.V[corn.reshape(-1)]
         triN = np.repeat(fig.N[sel], 3, axis=0)
         prim = {
@@ -210,7 +198,6 @@ def export(fig, path, atlas_path):
         }
         W = fig.W[corn.reshape(-1)]
         J = fig.J[corn.reshape(-1)]
-        # pack to exactly two influences
         order = np.argsort(-W, axis=1)[:, :2]
         j0 = np.take_along_axis(J, order, 1)
         w0 = np.take_along_axis(W, order, 1)
@@ -223,13 +210,10 @@ def export(fig, path, atlas_path):
         prims.append(prim)
     mesh = w.mesh(fig.name, prims)
 
-    # ---- skeleton nodes: root node carries the mesh + skin, joints are its children
     root = {"name": fig.name, "mesh": mesh, "children": [], "skin": 0}
     joints = list(range(1, 1 + len(BONES)))
     for i, nm in enumerate(NAMES):
         node = {"name": nm}
-        # each joint sits at its rest position relative to its parent: without these the
-        # skeleton collapses to the origin and a clip can only spin the whole body
         if PARENT[i] is None:
             node["translation"] = [0, 0, 0]
         else:
@@ -240,24 +224,20 @@ def export(fig, path, atlas_path):
         w.js["nodes"].append(node)
     w.js["nodes"].insert(0, root)
     w.js["scenes"][0]["nodes"] = [0]
-    # re-index: node i+1 is joint i; its children are its bone children
     for i, nm in enumerate(NAMES):
         kids = [joints[j] for j, p in enumerate(PARENT) if p == nm]
         w.js["nodes"][joints[i]]["children"] = kids
-    # the mesh's node transform is identity, so joint bind matrices are in figure space
     ibm = []
     for i, (nm, parent, _) in enumerate(BONES):
         M = np.eye(4)
         M[:3, 3] = -fig.bone_pos[i]
         ibm.append(M)
     acc = np.array(ibm, np.float32).reshape(len(BONES), 16)
-    # glTF wants column-major
     acc = acc.reshape(len(BONES), 4, 4).transpose(0, 2, 1).reshape(len(BONES), 16)
     w.js["skins"].append({"name": fig.name + "_rig", "joints": joints,
                           "inverseBindMatrices": w._acc(acc, 5126, "MAT4"),
                           "skeleton": joints[0]})
 
-    # ---- clips
     for clip, spec in CLIPS.items():
         times, rots = [], []
         keys = spec["keys"]
@@ -366,13 +346,6 @@ def main():
     return 0
 
 
-
-
-
-# ---------------------------------------------------------------- baked poses
-# raea draws the base mesh and (in this build) does not pose the skin, so each clip is baked
-# to a few static meshes here: the vertex positions are skinned on the CPU at a known time and
-# exported without a skin.  A walk cycle is four of them; everything else is one.
 POSE_SPECS = {"Walk": [0.0, 0.3, 0.6, 0.9], "Idle": [0.7], "Stand": [0.0],
               "Reach": [2.6], "Drive": [1.0]}
 ACTOR_POSES = {"carl": ["Walk", "Idle", "Stand", "Reach", "Drive"],
@@ -402,7 +375,7 @@ def pose_bone_matrices(clip, t):
     worlds = []
     for i, (nm, parent, p) in enumerate(BONES):
         R = np.eye(4)
-        rx, ry, rz = rots.get(nm, (0, 0, 0))   # degrees; rot() converts
+        rx, ry, rz = rots.get(nm, (0, 0, 0))
         R[:3, :3] = rot("y", ry) @ rot("x", rx) @ rot("z", rz)
         if parent is None:
             off = np.array(p, float)
@@ -418,7 +391,7 @@ def pose_bone_matrices(clip, t):
     return worlds
 
 
-SEAT_LEGS = (90.0, -52.0, 0.0, 26.0)  # thigh, shin, foot, recline (deg): kit/seat_fit.py - lowest vertex and soles on the pan 0.254, crown 1.203 < roof 1.219
+SEAT_LEGS = (90.0, -52.0, 0.0, 26.0)
 
 
 def seated_matrices(fig, legs=None):
@@ -434,12 +407,10 @@ def seated_matrices(fig, legs=None):
     key = A.sit_key(0.0, 0.0, hands)
     if legs is None:
         legs = SEAT_LEGS
-    if legs is not None:                       # kit/seat_fit.py's solve for the car's own cabin
+    if legs is not None:
         th, sh, ft = legs[:3]
-        if len(legs) > 3:                      # seat-back recline (hips x-rotation, deg)
+        if len(legs) > 3:
             key["hips"] = (legs[3], 0.0, 0.0)
-            # the head comes back level, so the gaze is forward through the windscreen, not up
-            # at the roof: neck + head take the recline back between them
             key["neck"] = (-0.4 * legs[3], key["neck"][1], key["neck"][2])
             key["head"] = (-0.6 * legs[3], key["head"][1], key["head"][2])
         for side, sgn in (("L", 1.0), ("R", -1.0)):

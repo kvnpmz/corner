@@ -25,7 +25,7 @@ from mathutils import Vector, Matrix
 a = sys.argv[sys.argv.index("--") + 1:]
 BODY, DOOR, OUT = a[0], a[1], a[2].rstrip("/")
 GLASS = (0.02, 0.03, 0.04)
-LINING = (0.0, 0.0, 0.01)   # the glasshouse's inner lining: x -0.79..0.81, y 0.94..1.23 (probe_colours)
+LINING = (0.0, 0.0, 0.01)
 
 def B(x, y, z):
     return Vector((x, -z, y))
@@ -42,7 +42,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=BODY)
 body = bpy.data.objects["car_body"]
 GL = mat("carglass", (0.55, 0.62, 0.66), 0.2)
-INT = mat("car_interior", (0.035, 0.035, 0.04))      # charcoal, linear
+INT = mat("car_interior", (0.035, 0.035, 0.04))
 SEAT = mat("car_seat", (0.05, 0.05, 0.055))
 HEAD = mat("car_headliner", (0.30, 0.30, 0.29))
 
@@ -63,7 +63,7 @@ def drop_lining(ob):
     bm.to_mesh(me); bm.free()
     return len(idx)
 
-DOOR_CARD = (0.045, 0.045, 0.05, 1.0)   # linear; the target's dark trim
+DOOR_CARD = (0.045, 0.045, 0.05, 1.0)
 
 def door_cards(ob, leaf=False):
     """the inner skin of the flanks, facing into the cabin, painted charcoal (it was body teal and
@@ -97,8 +97,8 @@ def glass_to_material(ob):
         col = tuple(round(sum(ca.data[li].color[i] for li in p.loop_indices) / p.loop_total, 2) for i in range(3))
         if col == GLASS and (mw @ p.center).z > 0.88:
             p.material_index = gi
-            for li in p.loop_indices:          # white: raea multiplies vertex colour into the
-                ca.data[li].color = (1, 1, 1, 1)  # material, and near-black glass stayed black
+            for li in p.loop_indices:
+                ca.data[li].color = (1, 1, 1, 1)
             n += 1
     return n
 
@@ -106,7 +106,6 @@ print("body lining faces removed", drop_lining(body))
 print("body glass faces", glass_to_material(body))
 print("body door-card faces", door_cards(body))
 
-# the deck over the seats
 bm = bmesh.new(); bm.from_mesh(body.data); mw = body.matrix_world
 kill = []
 for f in bm.faces:
@@ -121,7 +120,7 @@ bm.to_mesh(body.data); bm.free()
 def box(name, x0, x1, y0, y1, z0, z1, m, rot_x=0.0, pivot=None):
     bpy.ops.mesh.primitive_cube_add(size=1.0)
     o = bpy.context.active_object; o.name = name
-    o.scale = (x1 - x0, z1 - z0, y1 - y0)                        # blender (x, -z, y) extents
+    o.scale = (x1 - x0, z1 - z0, y1 - y0)
     o.location = B((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     if rot_x:
@@ -133,9 +132,7 @@ def box(name, x0, x1, y0, y1, z0, z1, m, rot_x=0.0, pivot=None):
     return o
 
 parts = []
-# dashboard and its cowl, across the cabin ahead of the knees
 parts.append(box("car_dash", -0.80, 0.80, 0.60, 0.82, 0.38, 0.62, INT))
-# steering wheel (LHD: the driver at +x), a ring facing him
 bpy.ops.mesh.primitive_torus_add(major_radius=0.17, minor_radius=0.018, major_segments=16, minor_segments=4,
                                  location=B(0.42, 0.78, 0.33))
 w = bpy.context.active_object; w.name = "car_wheel"
@@ -144,11 +141,9 @@ bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
 w.data.materials.append(INT); w.parent = body.parent; parts.append(w)
 for sx, nm in ((-0.42, "p"), (0.42, "d")):
     parts.append(box("car_seat_cush_" + nm, sx - 0.23, sx + 0.23, 0.254, 0.31, -0.30, 0.22, SEAT))
-    # the back: a slab just behind his back, reclined 26 deg about its foot
     parts.append(box("car_seat_back_" + nm, sx - 0.24, sx + 0.24, 0.30, 0.98, -0.30, -0.22, SEAT,
-                     rot_x=-26.0, pivot=(sx, 0.30, -0.26)))   # -: leans BACK (+26 tipped it over his chest)
+                     rot_x=-26.0, pivot=(sx, 0.30, -0.26)))
     parts.append(box("car_headrest_" + nm, sx - 0.13, sx + 0.13, 1.00, 1.17, -0.50, -0.41, SEAT))
-# headliner under the roof over the cabin (the roof is one-sided; from inside it showed sky)
 parts.append(box("car_headliner", -0.72, 0.72, 1.195, 1.21, -0.95, 0.12, HEAD))
 
 bpy.ops.object.select_all(action="DESELECT")
@@ -156,7 +151,6 @@ for o in bpy.data.objects: o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=OUT + "/car_body.glb", export_format="GLB", use_selection=True,
                           export_vertex_color="ACTIVE", export_apply=True)
 
-# the door leaf: its side glass too
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=DOOR)
 leaf = [o for o in bpy.data.objects if o.type == "MESH"][0]

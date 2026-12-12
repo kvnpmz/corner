@@ -823,7 +823,6 @@ def main():
                     if n_in == 0:
                         continue
                     r = [int(i) for i in f3]
-                    # rotate so r[0] is the odd one out
                     for rot in range(3):
                         q = [r[(rot + j) % 3] for j in range(3)]
                         if (fv[q[0]] > 0) != (fv[q[1]] > 0) and (fv[q[0]] > 0) != (fv[q[2]] > 0):
@@ -831,7 +830,6 @@ def main():
                     q0, q1, q2 = q
                     c01 = cut(q0, q1) if fv[q0] * fv[q1] < 0 else None
                     c02 = cut(q0, q2) if fv[q0] * fv[q2] < 0 else None
-                    # odd vertex q0 inside only
                     if fv[q0] > 0:
                         nf.append([q0, c01, c02])
                     else:

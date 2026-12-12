@@ -212,8 +212,6 @@ def main():
             ix0, iy0 = max(0, x0), max(0, y0)
             ix1, iy1 = min(W, x1), min(H, y1)
             inside = max(0, ix1 - ix0) * max(0, iy1 - iy0) / max(1, (x1 - x0) * (y1 - y0))
-        # driver's head: his drawn seat position (blocking driver_pos), head centre at car-local
-        # y 1.02 (cabin_rays: crown 1.19 under the 1.219 roof)
         dp = data["driver_pos"][f]
         hb = box(data, f, (dp[0], cp[1] + 0.92, dp[2]), 0.16, 0.20, 0.16)
         skin = 0.0
@@ -287,7 +285,6 @@ def main():
         for (_, b, _, _) in r["people"]:
             bands.add(b)
     sats = [r["sat"] for r in rows if r["shot"] != "black"]
-    # shot 4 is graded brighter to taste (owner, 2026-12-08): exposure checks cover shots 1-3
     p50s = [r["p50"] for r in rows if r["shot"] not in ("dialogue", "black")]
     flats = [r["flat"] for r in rows if r["shot"] not in ("dialogue", "black")]
     checks = {
@@ -305,7 +302,6 @@ def main():
                                             for r in first10),
         "subject_90pct_shot2": len(subj2) / max(1, len(s2)) >= 0.90,
         "subject_travel_ge_12pct": travel >= 0.12,
-        # (the departure shot was dropped, owner 2026-12-09: no shot-3 checks)
         "both_men_90pct_shot4": (len(s4) > 0 and len(drv_s4) / len(s4) >= 0.90
                                  and len(hero_s4) / len(s4) >= 0.90),
         "five_figures_60pct_wides": len(fig5) / max(1, len(wide)) >= 0.60,

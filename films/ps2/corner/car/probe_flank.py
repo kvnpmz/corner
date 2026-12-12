@@ -1,4 +1,3 @@
-# blender -b -P car/probe_flank.py -- media/car_closed.glb : wall crossings through the west door area
 import bpy, sys, mathutils
 from mathutils.bvhtree import BVHTree
 src = sys.argv[sys.argv.index("--") + 1]
@@ -13,7 +12,7 @@ bvh = BVHTree.FromPolygons(verts, [p.vertices for p in me.polygons])
 print("color attrs", [a.name for a in me.color_attributes], "scale", tuple(ob.scale))
 for y in (0.5, 0.7, 0.9, 1.1):
     for z in (-0.4, 0.0, 0.3):
-        o = mathutils.Vector((-1.5, -z, y)); d = mathutils.Vector((1, 0, 0)); xs = []  # glTF (x,y,z) -> blender (x,-z,y)
+        o = mathutils.Vector((-1.5, -z, y)); d = mathutils.Vector((1, 0, 0)); xs = []
         while True:
             hit = bvh.ray_cast(o, d, 3.0)
             if hit[0] is None: break

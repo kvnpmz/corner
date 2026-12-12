@@ -22,79 +22,26 @@ import os
 
 import numpy as np
 
-# ------------------------------------------------------------------ parameters (edit here)
 BASE_OBJ = "/workspace/tools/makehuman/makehuman/data/3dobjs/base.obj"
 BASE_MD5 = "89848fdd9706aa0c9d33b12361a9e407"
 
-CUT_Y = 5.80             # MH y: quad kept if its centroid y >= CUT_Y.  MEASURED: 8,608 tris
-TARGET_DECIMATED = 1456  # + 44 cap = 1,500 exactly
-AGG = 5                  # fixed by the spec; agg=10 is measured to destroy the mesh
-PRESERVE_BORDER = True   # measured: all 46 border verts move 0.000000
+CUT_Y = 5.80
+TARGET_DECIMATED = 1456
+AGG = 5
+PRESERVE_BORDER = True
 
-# MakeHuman's own head band, measured (spec §2.4).  ASSET constants, not tuned values.
-MH_CROWN = 8.4967        # max y over the whole asset
-MH_CHIN = 6.1535         # lowest z>1.2 face centroid above y 5.5
-MH_HEAD_H = MH_CROWN - MH_CHIN          # 2.3432 units
+MH_CROWN = 8.4967
+MH_CHIN = 6.1535
+MH_HEAD_H = MH_CROWN - MH_CHIN
 
-# Repack: one uniform k for all 5 islands (spec §4.2), into the skin area cast.py already allocates.
-#
-# THE SPEC'S k=1.80 DOES NOT FIT AS WRITTEN, AND ROTATION IS THE FIX - not a smaller k.
-# The spec derives k as sqrt(0.70 / 0.2162): "the islands' UV triangle area should become 70 % of
-# the atlas".  That is area arithmetic and it ignores the islands' SHAPE.  Island 0 is 0.352 u x
-# 0.669 v, so in its native orientation 0.669 * 1.80 = 1.204 > 1.0 - it cannot be placed in a unit
-# square at any k > 1.495.  Rotating it 90 degrees swaps the sides (0.669 x 0.352) and the binding
-# dimension becomes the 0.352 one, which fits.  A rotation is a rigid transform of a UV rectangle:
-# it does not change the unwrap, does not change any triangle's shape, and does not stretch
-# anything.  It is the packing change §4.2 asks for.
-#
-# The destination is the skin area cast.py's own REG already gives carl's head:
-#     face   (0.000, 0.000) - (0.640, 0.640)     0.640 x 0.640
-#     nhalf  (0.640, 0.000) - (0.800, 0.640)     0.160 x 0.640   (the back half + throat)
-#     ear    (0.640, 0.660) - (0.780, 0.800)     0.140 x 0.140   (kept clear: the shell's own ears)
-# i.e. u 0..0.80, v 0..0.64.  Island 0 is placed ROTATED, filling 0.80 x 0.42 of it.
-#
-# k = 1.19: island 0 rotated is 0.796 x 0.419, which fits u 0..0.80 / v 0..0.64 with 1 % margin.
-# At 512 that is 48 texels per delivered face pixel (measured by audit/v6/uvcheck.py), against the
-# spec's floor of 20.  The spec's own 22.7 at k=1.80 is not reachable, because 1.80 does not fit;
-# this is HIGHER than 22.7 anyway, because the rotation buys more than the impossible k cost.
 REPACK_K = 1.19
-ISLAND_ROT = (True, False, False, False, False)   # island 0 rotated 90 deg, the rest as they are
+ISLAND_ROT = (True, False, False, False, False)
 
-# island placement (u0, v0) AFTER scaling and rotation, inside u 0..0.80 / v 0..0.64:
-#   0  head+neck+ears   0.796 x 0.419  at (0.000, 0.000)
-#   1  under-chin       0.198 x 0.148  at (0.600, 0.450)
-#   2  eye rim, -x      0.077 x 0.102  at (0.600, 0.520)
-#   3  eye rim, +x      0.077 x 0.102  at (0.700, 0.520)
-#   4  neck interior    0.284 x 0.105  at (0.000, 0.450)
-ISLAND_PLACE = [(0.000, 0.000),   # 0  rotated
-                (0.600, 0.450),   # 1
-                (0.600, 0.520),   # 2
-                (0.700, 0.520),   # 3
-                (0.000, 0.450)]   # 4
-
-
-# ------------------------------------------------------------------ the transform
-# y_cast = crown - (MH_CROWN - y_mh) * s,  x_cast = x_mh * s,  z_cast = +z_mh * s
-# with s = head_h_cast / MH_HEAD_H, ONE uniform s in all three axes.
-#
-# TWO SPEC ARITHMETIC CORRECTIONS, both measured, both recorded in v6-FINAL.md and MERGE.md:
-#
-# 1. s IS UNIFORM.  The spec prints x_cast = x_mh * 0.03030, which would make the head 53 mm wide
-#    and cannot be right.  The three numbers the spec measured off the real mesh only come out at
-#    uniform s = 0.1109 (for head_h = 0.26 m): neck halfwidth 83.7 mm (0.756 u), ear tip 96.8 mm
-#    (0.872 u), temporal skull 81.8 mm (0.737 u).  All three reproduce exactly with one uniform s.
-#
-# 2. z IS NOT NEGATED.  The spec states z_cast = -z_mh, reasoning that MakeHuman's face is at +z
-#    and "cast.py is Y up, facing -z".  That is wrong about cast.py, and the spec's own paragraph
-#    records the contradiction: cast.py's summary line reads "Y up, facing +z" after a v2 fix, and
-#    cast.py's OWN nose measure confirms it - gcast() computes nose_proj as head[band, 2].max()
-#    minus the cheek and returns a POSITIVE number, which is only possible if larger z is more
-#    forward.  Rendered both ways through filmcam.tsx: with -z the delivered 3/4 camera sees the
-#    BACK of the skull; with +z it sees the face at the yaw that solves Marlon's pose.
-#    So z_cast = +z_mh.  The mapping is then a pure scale+translate (determinant +1), so the
-#    winding is NOT reversed either - `part()` keeps the triangles as they are.
-#    The face on the back of the skull is exactly the fault the spec warns about, and this is
-#    where it was actually hiding.
+ISLAND_PLACE = [(0.000, 0.000),
+                (0.600, 0.450),
+                (0.600, 0.520),
+                (0.700, 0.520),
+                (0.000, 0.450)]
 
 
 def mh_scale(head_h):
@@ -111,7 +58,6 @@ def mh_to_cast(V, crown, head_h):
     return out
 
 
-# ------------------------------------------------------------------ load + cut
 def load_base(path=BASE_OBJ):
     """Parse base.obj into (verts, uv, {group: [quad of (vi, vti)]}).  Quads only in `body`."""
     V, VT = [], []
@@ -168,7 +114,7 @@ def build_cut(Vb, VTb, quads):
         Tc.append((va, vc, vd))
         UVc.append((ua, uc, ud))
     Tc = np.array(Tc, np.int64)
-    UVc = np.array(UVc, np.float64)          # (n, 3, 2)
+    UVc = np.array(UVc, np.float64)
     isl = uv_islands_of(Tc, UVc)
     return Vc, Tc, UVc, isl
 
@@ -236,7 +182,6 @@ def border_loop(tris):
     return loop, bnd, degs
 
 
-# ------------------------------------------------------------------ decimate + cap
 def decimate(V, T, target=TARGET_DECIMATED, agg=AGG, preserve=PRESERVE_BORDER):
     import fast_simplification as fs
     Vo, To = fs.simplify(V, T, target_count=target, agg=agg, preserve_border=preserve)
@@ -257,13 +202,12 @@ def ear_clip(loop, tris=None):
         for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
             body_edges.add((int(a), int(b)))
     agree = sum(1 for a, b in [(loop[i], loop[(i + 1) % len(loop)]) for i in range(len(loop))]
-                if (b, a) in body_edges)      # cap edge (a,b) is correct when body has (b,a)
+                if (b, a) in body_edges)
     if agree * 2 < len(loop):
         fan = [f[::-1] for f in fan]
     return fan
 
 
-# ------------------------------------------------------------------ UV transfer
 def _closest_on_tri(p, A, B, C):
     """Closest point on triangle (A,B,C) to p, and its barycentric coordinates (Ericson, RTCD 5.1.5).
 
@@ -370,9 +314,8 @@ def transfer_uv(Vd, Td, Vb, Tb, UVc, isl, kcand=64, relax_iters=60, relax_tol=1e
         U[vi] = w * UV0[tj, 0] + u * UV0[tj, 1] + v * UV0[tj, 2]
         dist[vi] = np.sqrt(d2)
 
-    # ---- 2. relax the interior vertices; the ones on the outer surface are held
-    on_surface = dist < 0.02            # 0.02 MH units = 2.2 mm, well inside the collapse's own
-                                        # 0-3 mm surface offset measured above
+    on_surface = dist < 0.02
+
     nbr = collections.defaultdict(set)
     for f in Td:
         a, b, c = int(f[0]), int(f[1]), int(f[2])
@@ -412,14 +355,13 @@ def repack(U, isl, k=REPACK_K, place=ISLAND_PLACE, rot=ISLAND_ROT):
         rel = U[m] - lo
         if i < len(rot) and rot[i]:
             hi = rel.max(axis=0)
-            # (u,v) -> (v, w - u) where w is the island's U extent: a proper 90-degree rotation,
-            # so the new v range is 0..w (the old u extent), not 0..h.
+
+
             rel = np.stack([rel[:, 1], hi[0] - rel[:, 0]], axis=1)
         out[m] = rel * k + np.array(place[i])
     return out
 
 
-# ------------------------------------------------------------------ the part
 def build(want_meta=False):
     """The whole derivation.  Returns (V, F, UV, meta) in MH space + the transform applied.
 
@@ -434,7 +376,6 @@ def build(want_meta=False):
     loop, bnd, degs = border_loop(Td)
     cap = ear_clip(loop)
 
-    # UV transfer in MH space (same metric as the base), then transform
     U, island, miss = transfer_uv(Vd, Td, Vc, Tc, UVc, isl)
     Ur = repack(U, island)
 
@@ -454,8 +395,4 @@ def part(crown, head_h):
     """cast.py's entry point: (V, F, UV) in cast coordinates, metres, 1,500 tris / 752 verts."""
     V, F, UV = build()
     Vt = mh_to_cast(V, crown, head_h)
-    # NO WINDING REVERSAL.  The mapping is x*s, y*s, z*s plus a translation - determinant +1 - so a
-    # mesh that is outward-wound in MH space is outward-wound in cast space.  Reversing it here (as
-    # a z negation would have required) turns the head inside out.  tricount.py checks the closed
-    # shell and gcast()'s hair/nose measures check the winding on every build.
     return Vt, F, UV

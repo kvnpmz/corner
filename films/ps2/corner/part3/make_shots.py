@@ -16,7 +16,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
 PI = math.pi
 
-# where people are (metres, y up, booth opens toward +z)
 MARV = {"who": "marv", "pose": "sit_booth", "pos": [-0.45, 0.44, -0.15], "yaw": 0.0}
 GUS = {"who": "gus", "pose": "sit_booth", "pos": [0.45, 0.44, -0.15], "yaw": 0.0}
 DESTINY = {"who": "destiny", "pose": "stand_booth", "pos": [0.2, 0.826, 1.45], "yaw": PI}
@@ -25,7 +24,7 @@ EXTRAS = [
     {"who": "extra2", "pose": "sit_booth", "pos": [-2.75, 0.44, -0.6], "yaw": -PI / 2},
     {"who": "dancer", "pose": "stand_booth", "pos": [0.35, 1.226, -3.7], "yaw": 0.0},
 ]
-MH, GH, DH = [-0.45, 1.22, -0.05], [0.45, 1.22, -0.05], [0.2, 1.52, 1.45]   # head targets
+MH, GH, DH = [-0.45, 1.22, -0.05], [0.45, 1.22, -0.05], [0.2, 1.52, 1.45]
 
 BUNDLE = {"name": "cash_bundle", "pos": [0.5, 0.78, 0.52], "yaw": 0.3}
 DRINK = {"name": "drink", "pos": [-0.78, 0.78, 0.55]}
@@ -35,8 +34,6 @@ WALLET20 = {"name": "wallet_twenty", "pos": [-0.38, 0.78, 0.6], "yaw": 0.15}
 WALLET0 = {"name": "wallet_empty", "pos": [-0.38, 0.78, 0.6], "yaw": 0.15}
 TWENTY = {"name": "twenty_table", "pos": [-0.08, 0.781, 0.95]}
 
-# id, name, seconds, height, lens, cam, tgt, people in frame, props, what is in frame, speaker, line, sfx
-# poses: M = Marv, G = Gus, D = Destiny ("sit" = sit_booth, "stand" = stand_booth)
 SHOTS = [
     ("01", "love", 2.8, "EYE", 40, [-0.2, 1.18, 1.15], MH, "MG-", [DRINK, BUNDLE],
      "Marv in booth, red booth back and purple club wall behind", "MARV", "I think I just found the love of my life.", []),

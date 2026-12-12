@@ -375,9 +375,6 @@ class Figure:
             hw.update({"cheek": 0.88, "jaw": 0.88, "socket": 1.12, "hollow": 1.12})
         self.feat = hw
 
-        # every actor's head is MakeHuman's base mesh, decimated (head_mh.py), with its own unwrap
-        # into face+nhalf (u 0..0.80, v 0..0.64).  The ears are inside the one shell, so the old
-        # ear parts are gone.  Hair colour, skin ramp, height and build stay each actor's own.
         V, F, UV = head_mh.part(crown, head_h)
         self.parts.append((V, F, UV, "skin"))
         self.head_verts = len(V)
@@ -485,7 +482,7 @@ class Figure:
         D = hv - C
         Rv = np.linalg.norm(D, axis=1)
         U = D / np.maximum(Rv[:, None], 1e-9)
-        STANDOFF = 0.004                       # m: a buzz cut lies on the scalp
+        STANDOFF = 0.004
         CONE = math.radians(18.0)
 
         def hairline(theta):
@@ -495,12 +492,12 @@ class Figure:
             if d < 38:
                 return 0.215
             if d < 50:
-                return 0.215 + (0.370 - 0.215) * (d - 38) / 12.0     # the hard temple corner
+                return 0.215 + (0.370 - 0.215) * (d - 38) / 12.0
             if d < 105:
-                return 0.370 + (0.400 - 0.370) * (d - 50) / 55.0     # over the ear
+                return 0.370 + (0.400 - 0.370) * (d - 50) / 55.0
             if d < 150:
-                return 0.400 + (0.600 - 0.400) * (d - 105) / 45.0    # behind the ear
-            return 0.600 + (0.640 - 0.600) * (d - 150) / 30.0        # nape
+                return 0.400 + (0.600 - 0.400) * (d - 105) / 45.0
+            return 0.600 + (0.640 - 0.600) * (d - 150) / 30.0
 
         def direction(alpha, theta):
             return np.array([math.sin(alpha) * math.sin(theta), math.cos(alpha),
@@ -552,9 +549,6 @@ class Figure:
         for j in range(sides):
             F.append((top, (j + 1) % sides, j))
         V, F = np.array(V, np.float64), np.array(F, np.int64)
-        # closing pass: a skull vertex the flat facets still cut under (ray from C, the same test
-        # evidence/hair_clearance.py makes) pushes that facet's three vertices out along their own
-        # directions from C until it clears by 1 mm.  Repeats until nothing is inside.
         for _ in range(20):
             moved = False
             A, B, Cc = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
@@ -802,7 +796,6 @@ class Figure:
         img[y0:y0 + 3, x0:x1] = np.clip(shoe * 0.7, 0, 1)
 
         img = np.clip(img, 0, 1)
-        # the MakeHuman head has its own unwrap: paint it positionally, in this actor's skin
         hv, hf, huv, _ = self.parts[0]
         head_paint.paint(img, hv, hf, huv, S, self.crown, self.head_height, ramp=skin)
         img = np.clip(img, 0, 1)
@@ -828,15 +821,7 @@ class Figure:
         self.FM = np.concatenate(MAT)
         self.N = face_normals(self.V, self.F)
         self.W, self.J = self.weights(self.V)
-        # the shoes ride their own foot bone, rigidly.  weights()'s docstring always said so, but
-        # by distance half of each shoe went to `root` (measured: 8 of 16 verts) - harmless while
-        # root never moved, and it sank the shoes 0.475 m through the floor once the seated rig
-        # lowered root to put the hips on the seat.
         names = [bb[0] for bb in BONES]
-        # `root` carries no geometry: its segment runs the centreline floor->hips and caught 79
-        # crotch/hem verts, which the seated rig (root lowered 0.475 m) dragged below the seat.
-        # Below the knee that weight belongs to the shin on its side (6 hem verts went to hips
-        # first and swung 0.26 m below the floor when seated); above the knee, to the hips.
         ri, hi = names.index("root"), names.index("hips")
         knee_y = self.bone_pos[names.index("shin.L")][1]
         for vi in np.where(self.W[:, ri] > 0)[0]:
@@ -847,9 +832,6 @@ class Figure:
             self.W[vi, tgt] += self.W[vi, ri]
             self.W[vi, ri] = 0.0
             self.J[vi][self.J[vi] == ri] = tgt
-        # the trouser crotch hangs 0.275 m below the hip joint (the era's cut) and rode the hips
-        # rigidly: seated, it stayed hanging under the level thighs.  Below the hip it blends into
-        # the thigh on its own side (both at the midline), fully so 0.20 m down.
         hip_y = self.bone_pos[hi][1]
         trou = np.zeros(len(self.V), bool)
         trou[np.unique(self.F[self.FM == MATIDX["trousers"]])] = True
@@ -905,7 +887,6 @@ class Figure:
         cheek = head[band_ & (np.abs(np.abs(head[:, 0]) - 0.046) < 0.012), 2]
         nose_proj = float(nose - cheek.max()) if len(cheek) else 0.0
         skull_w = float(head[:, 0].max())
-        # the ears are inside the MakeHuman shell: measure them in the ear band of the head itself
         eb = (head[:, 1] > self.crown - 0.68 * self.head_h) & (head[:, 1] < self.crown - 0.38 * self.head_h)
         tb = (head[:, 1] > self.crown - 0.38 * self.head_h) & (head[:, 1] < self.crown - 0.26 * self.head_h)
         ear_w = float(np.abs(head[eb, 0]).max())
