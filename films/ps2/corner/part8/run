@@ -1,0 +1,8 @@
+#!/bin/sh
+cd "$(dirname "$0")/.." || exit 1
+export PATH=/workspace/venv/bin:$PATH
+export OPENBLAS_NUM_THREADS=1 PYTHONPATH=part8/core:part8:part5/lib:part8/core/lib
+unset LIGHT PALE OLD_CAST LABEL
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B part8/storage.py || exit 1
+exec python3 "$@"
