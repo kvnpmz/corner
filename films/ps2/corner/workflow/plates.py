@@ -100,14 +100,14 @@ def cast():
         "06   /   THE CUT     •     refstyle6 hair only     /     no beard transfer",
         [
             [
-                ("05   •   neutral", turn("old", 1)),
+                ("05 cut   •   neutral", turn("old", 1)),
                 ("Ref 6   •   6.0 s", cut(Image.open(refs / "h6.png"), 17, 95, 177)),
                 ("06   •   neutral", turn("neutral", 1)),
-                ("06   •   diner", cut(film(350), 115, 162, 540)),
+                ("06   •   diner", cut(film(350), 94, 216, 580)),
             ],
             [
                 ("05   •   original profile", turn("old", 2)),
-                ("Ref 6   •   10.9 s", cut(Image.open(refs / "h10.9.png"), 31, 66, 183)),
+                ("Ref 6   •   10.9 s", cut(Image.open(refs / "h10.9.png"), 23, 138, 190)),
                 ("06   •   profile", turn("neutral", 2)),
                 ("06   •   reverse", turn("neutral", 4)),
             ],
@@ -115,7 +115,7 @@ def cast():
                 ("05   •   Gus neutral", turn("old", 0, 1)),
                 ("06   •   same light", turn("neutral", 0, 1)),
                 ("05   •   in car", cut(p5(1549), 43, 119, 630)),
-                ("06   •   at counter", cut(film(1260), 59, 224, 610)),
+                ("06   •   in booth", cut(film(1260), 59, 224, 610)),
             ],
         ],
         268,
@@ -126,14 +126,14 @@ def cast():
         "06   /   WARDROBE     •     original rigs, SitBooth and new lighting",
         [
             [
-                ("05   •   dinner jacket", p5(792)),
+                ("05   •   dinner jacket", p5(730)),
                 ("06   •   workprint", draft(143)),
                 ("06   •   jacket", film(143)),
                 ("06   •   shirt", film(402)),
             ],
             [
                 ("Ref 6   •   4.2 s", Image.open(refs / "h4.2.png")),
-                ("05   •   shirt", p5(1216)),
+                ("05   •   shirt", p5(818)),
                 ("06   •   shirt & fork", film(62)),
                 ("06   •   lean", film(1411)),
             ],
@@ -162,7 +162,7 @@ def comparison():
                 (k, v)
                 for k, v in [
                     ("Venezuela   •   8.6 s", ref("Dg3MiB", 8.6)),
-                    ("05   •   two-shot", p5(933)),
+                    ("05   •   two-shot", p5(1410)),
                     ("06   •   workprint", draft(63)),
                     ("06   •   final", film(63)),
                 ]
@@ -175,7 +175,7 @@ def comparison():
             ],
             [
                 ("Brazil   •   5.6 s", ref("Dg2Y", 5.6)),
-                ("05   •   street", p5(1184)),
+                ("05   •   street", p5(1214)),
                 ("06   •   workprint", draft(991)),
                 ("06   •   final", film(991)),
             ],
@@ -191,7 +191,7 @@ def comparison():
             *[
                 [(k + "    " + str(f), fn(f)) for f in frames]
                 for k, fn, frames in [
-                    ("05", p5, [1211, 1217, 1226, 1234, 1246]),
+                    ("05", p5, [1282, 1302, 1326, 1351, 1376]),
                     ("06 WP", draft, [1248, 1274, 1288, 1305, 1333]),
                     ("06 final", film, [1248, 1274, 1288, 1305, 1333]),
                     ("06 final", film, [1497, 1509, 1519, 1537, 1562]),
