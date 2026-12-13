@@ -238,3 +238,106 @@ deferred, corrupt complete lines are skipped with one stderr warning, and
 duplicate transcripts for one session are ignored. If the Claude index is
 missing, `claude-search`, `claude-thinking` and `claude-recent` exit 2 with a
 `build_claude_index.py` hint; `claude-live` and `claude-pid` still work.
+
+## Codex ACP transcripts
+
+A third, separate index. Every command above still uses Goose's
+`~/.local/share/goose/recall-index.db` and its `sessions.db` source; Claude
+Code commands use `recall-claude-index.db`. Codex commands use
+`~/.local/share/goose/recall-codex-index.db` and the rollout JSONL files under
+`/root/.codex/sessions/<yyyy>/<mm>/<dd>/rollout-*.jsonl`. No index reads
+another source.
+
+`codex-pid` accepts a rollout UUID, a unique UUID prefix, a filename fragment,
+or a thread-name substring. If a prefix matches multiple sessions, provide
+more characters. For a Goose session id such as `20261212_25`, it compares
+Goose's UTC `created_at` with local rollout filenames and picks the nearest
+timestamp within 120 seconds.
+
+Build the Codex index once; later refreshes are incremental:
+
+```bash
+python3 build_codex_index.py
+python3 build_codex_index.py --full   # rebuild from byte 0
+python3 build_codex_index.py --db /tmp/codex-index.db
+```
+
+`--db` writes the index elsewhere. A refresh stats each rollout and reads
+only complete lines after a stored byte offset; a half-written final line is
+deferred to the next refresh. Codex indexed commands auto-refresh at most
+once every five minutes.
+
+### Session id to rollout
+
+```bash
+python3 recall.py codex-pid 20261212_25
+python3 recall.py codex-pid 01a26ca4
+```
+
+Prints rollout session UUID, Goose `cx:` id, thread name, model, cwd,
+originator, transcript path, file size and mtime, and the indexed block
+tally.
+
+### Live rollout tail (no index required)
+
+```bash
+python3 recall.py codex-live 20261212_25 -n 6
+python3 recall.py codex-live 01a26ca4 -n 6 --width 300
+```
+
+Reads metadata from the rollout header and displays complete lines from
+the last 1 MiB with the newest blocks last. It renders user and assistant
+messages (including commentary and final answers) as `text`, `custom_tool_call`/
+`function_call` + outputs as `tool`, and reasoning summaries as `thinking`.
+Works while a rollout is still being written. Accepts a Goose session id,
+rollout UUID/prefix, filename fragment, or thread-name substring.
+
+### Thinking blocks
+
+```bash
+python3 recall.py codex-thinking -n 10
+python3 recall.py codex-thinking -n 5 --session 20261212_25
+```
+
+Newest thinking blocks across Codex sessions, or one session. Most Codex
+reasoning blocks are encrypted (`encrypted_content`) with empty summaries and
+are **not** indexed — only blocks with readable summary text appear. An empty
+result here is normal for Codex; use `codex-live` for the observable trail.
+
+### Codex search
+
+```bash
+python3 recall.py codex-search "bunker film"
+python3 recall.py codex-search renderer --kind all -l 5
+```
+
+Searches only the Codex index. `--kind` defaults to all kinds
+(`text`, `thinking`, `tool`); repeat or comma-separate to narrow.
+`--since` and `--per-session` work as in Goose search.
+
+### Codex sessions
+
+```bash
+python3 recall.py codex-recent -l 10
+python3 recall.py codex-recent -l 5 --within 30
+```
+
+Lists indexed Codex sessions with thread name, rollout age, message count,
+cwd, model and originator. `--within` filters on rollout mtime. Raw
+(`codex_exec`) and TUI (`codex-tui`) rollouts appear here too, not just
+Goose-hosted ACP ones.
+
+All five Codex commands accept `--budget` before or after the subcommand.
+
+### Codex safety
+
+Indexed Codex commands open the Goose `sessions.db` only to resolve a Goose
+session id to its `created_at` (read-only, `mode=ro`); they never write it.
+Rollouts and the session index are opened `"rb"` only; the only writes are
+the Codex index, its temp DB during an atomic swap, and the refresh stamp.
+The builder defers unfinished final lines and warns on corrupt complete lines.
+When multiple files share a session UUID, live lookups and the builder both
+use the most recently modified copy.
+If the Codex index is missing, `codex-search`, `codex-thinking` and
+`codex-recent` exit 2 with a `build_codex_index.py` hint; `codex-live` and
+`codex-pid` still work.

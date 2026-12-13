@@ -31,6 +31,10 @@ CLAUDE_STAMP = os.path.expanduser("~/.local/share/goose/recall-claude-refresh.st
 CLAUDE_PROJECTS = os.path.expanduser("~/.claude/projects")
 CLAUDE_SESSIONS = os.path.expanduser("~/.claude/sessions")
 CLAUDE_TAIL_BYTES = 256 * 1024
+CODEX_INDEX = os.path.expanduser("~/.local/share/goose/recall-codex-index.db")
+CODEX_STAMP = os.path.expanduser("~/.local/share/goose/recall-codex-refresh.stamp")
+CODEX_SESSIONS = os.path.expanduser("~/.codex/sessions")
+CODEX_TAIL_BYTES = 1024 * 1024
 
 DEFAULT_BUDGET = 4000
 TRUNC_NOTE = "\n... truncated. Narrow the query or raise --budget."
@@ -38,6 +42,7 @@ REFRESH_COOLDOWN = 300  # seconds between automatic rebuilds
 
 _refreshed = False
 _claude_refreshed = False
+_codex_refreshed = False
 
 
 SCHEMA_VERSION = "2"  # v2 adds the `kind` column (thinking + tool blocks)
@@ -548,6 +553,547 @@ def claude_short(sid):
 def claude_when(ts, fmt):
     return time.strftime(fmt, time.localtime(ts)) if ts else "??-??-?? ??:??:??"
 
+
+# ---------------------------------------------------------------------------
+# Codex ACP (rollout transcripts under ~/.codex/sessions)
+# Mirrors the Claude surface: codex-recent / codex-live / codex-thinking /
+# codex-search / codex-pid, backed by a separate FTS5 index that
+# build_codex_index.py maintains incrementally. Goose-native sessions
+# (API models such as OpenCode Go / Command Code) stay on recent/search/show.
+# ---------------------------------------------------------------------------
+
+def codex_index_error(message):
+    print(message, file=sys.stderr)
+    sys.exit(2)
+
+
+def codex_builder_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_codex_index.py")
+
+
+def codex_reader():
+    # Keep the Goose and Claude commands independent of the Codex builder.
+    if __package__:
+        from . import build_codex_index
+    else:
+        import build_codex_index
+    return build_codex_index
+
+
+def auto_refresh_codex():
+    """Refresh the Codex index when a rollout has grown, at most every 5 min."""
+    global _codex_refreshed
+    if _codex_refreshed:
+        return
+    _codex_refreshed = True
+
+    try:
+        if (os.path.exists(CODEX_STAMP)
+                and time.time() - os.path.getmtime(CODEX_STAMP) < REFRESH_COOLDOWN):
+            return
+    except OSError:
+        pass
+
+    try:
+        idx = sqlite3.connect(f"file:{CODEX_INDEX}?mode=ro", uri=True)
+        indexed_names = idx.execute("SELECT session_id,name FROM cx_session").fetchall()
+        rows = idx.execute(
+            "SELECT path,dev,ino,size,mtime_ns,offset FROM ingest_state"
+        ).fetchall()
+        idx.close()
+    except Exception:
+        return
+    known = {r[0]: tuple(r[1:]) for r in rows}
+
+    try:
+        paths = glob.glob(os.path.join(CODEX_SESSIONS, "**", "rollout-*.jsonl"), recursive=True)
+    except OSError:
+        paths = []
+
+    changed = False
+    for path in paths:
+        try:
+            st = os.stat(path)
+        except OSError:
+            continue
+        old = known.get(os.path.abspath(path))
+        if not old or (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns) != old[:4] or st.st_size < old[4]:
+            changed = True
+            break
+    if not changed:
+        changed = any(not os.path.exists(p) for p in known)
+    if not changed:
+        names = codex_reader().load_names()
+        changed = any(names.get(codex_short(sid), "") != name for sid, name in indexed_names)
+    if not changed:
+        return
+
+    print("[recall] Codex rollouts changed, refreshing index...", file=sys.stderr)
+    try:
+        subprocess.run(
+            [sys.executable, codex_builder_path()],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=600,
+        )
+        try:
+            open(CODEX_STAMP, "w").close()
+        except OSError:
+            pass
+    except Exception as e:
+        print(f"[recall] Codex refresh failed ({e}); using stale index", file=sys.stderr)
+
+
+def open_codex_index():
+    if not os.path.exists(CODEX_INDEX):
+        codex_index_error(
+            f"no Codex index at {CODEX_INDEX}\n"
+            f"run: python3 {codex_builder_path()}"
+        )
+    auto_refresh_codex()
+    try:
+        c = sqlite3.connect(f"file:{CODEX_INDEX}?mode=ro", uri=True)
+        c.execute("PRAGMA query_only=1")
+    except sqlite3.Error:
+        codex_index_error(
+            f"cannot read Codex index at {CODEX_INDEX}\n"
+            f"run: python3 {codex_builder_path()}"
+        )
+    c.row_factory = sqlite3.Row
+    try:
+        row = c.execute("SELECT v FROM build_meta WHERE k='schema_version'").fetchone()
+        tables = {r[0] for r in c.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+    except sqlite3.Error:
+        row, tables = None, set()
+    if not row or row[0] != "1" or not {"msg", "ingest_state", "cx_session"} <= tables:
+        c.close()
+        codex_index_error(
+            f"Codex index at {CODEX_INDEX} is missing or out of date.\n"
+            f"run: python3 {codex_builder_path()}"
+        )
+    return c
+
+
+def codex_names(db):
+    names = {}
+    try:
+        for r in db.execute("SELECT session_id,name FROM cx_session"):
+            names[r[0]] = r[1] or "(untitled)"
+    except sqlite3.Error:
+        pass
+    return names
+
+
+def codex_short(sid):
+    return sid[3:] if sid.startswith("cx:") else sid
+
+
+def codex_session_meta(key):
+    """Resolve a rollout without needing an index, using the builder's choice of copy."""
+    bare = codex_short(str(key).strip())
+    if not bare:
+        return None
+
+    reader = codex_reader()
+    files = {sid: entries[0] for sid, entries in reader.rollout_groups()}
+    if not files:
+        return None
+    names = reader.load_names()
+
+    def meta_for(sid):
+        path = files[sid][0]
+        cwd, model, originator = reader.read_head_meta(path)
+        return {
+            "sid": sid, "name": names.get(sid) or "(untitled)",
+            "cwd": cwd, "model": model, "originator": originator,
+            "transcript": path,
+        }
+
+    if bare in files:
+        return meta_for(bare)
+    matches = [sid for sid in files if sid.startswith(bare)]
+    if len(matches) > 1:
+        sys.exit(f"ambiguous Codex session prefix: {bare} (use a longer prefix)")
+    if matches:
+        return meta_for(matches[0])
+
+    # Goose stores UTC, rollout filenames use local time. Compare epoch seconds.
+    if re.fullmatch(r"\d{8}_\d+", bare) and os.path.exists(SRC):
+        try:
+            db = open_src()
+            try:
+                row = db.execute("SELECT created_at FROM sessions WHERE id=?", (bare,)).fetchone()
+            finally:
+                db.close()
+            started = _goose_ts_seconds(row[0]) if row else None
+            if started is not None:
+                candidates = []
+                for sid, (path, _) in files.items():
+                    ts = _rollout_file_ts_seconds(path)
+                    if ts is not None:
+                        candidates.append((abs(ts - started), sid))
+                if candidates:
+                    delta, sid = min(candidates)
+                    if delta <= 120:
+                        return meta_for(sid)
+        except (sqlite3.Error, OSError):
+            pass
+
+    newest = sorted(files, key=lambda sid: files[sid][1].st_mtime_ns, reverse=True)
+    for sid in newest:
+        if bare in os.path.basename(files[sid][0]):
+            return meta_for(sid)
+    for sid in newest:
+        if bare.lower() in names.get(sid, "").lower():
+            return meta_for(sid)
+    return None
+
+
+def _goose_ts_seconds(created_at):
+    """'2026-12-12 23:43:51' (UTC, as stored by Goose) -> epoch seconds."""
+    if not isinstance(created_at, str) or not created_at:
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(created_at.replace(" ", "T"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt.timestamp()
+
+
+def _rollout_file_ts_seconds(path):
+    """Rollout filename stamp '2026-12-12T17-43-51' (local time) -> epoch."""
+    m = re.search(r"rollout-(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})-", path)
+    if not m:
+        return None
+    try:
+        dt = datetime.datetime.strptime(m.group(1), "%Y-%m-%dT%H-%M-%S")
+    except ValueError:
+        return None
+    # Filenames are local wall-clock; timestamp() on a naive dt interprets
+    # it as local time, which is exactly right here.
+    return dt.timestamp()
+
+
+def codex_read_tail(path, size=CODEX_TAIL_BYTES):
+    """Parse only newline-terminated lines in the last bytes of a rollout."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            end = f.tell()
+            start = max(0, end - size)
+            # Check the preceding byte so a line beginning exactly at the
+            # window boundary survives. Read only up to the observed EOF.
+            f.seek(max(0, start - 1))
+            partial = start and f.read(1) != b"\n"
+            data = f.read(end - start)
+    except OSError as e:
+        sys.exit(f"cannot read rollout {path}: {e}")
+    # The final split element is either empty or an unfinished line.
+    parts = data.split(b"\n")[:-1]
+    if partial:
+        parts = parts[1:]
+    records = []
+    for raw in parts:
+        if not raw.strip():
+            continue
+        try:
+            r = json.loads(raw.decode("utf-8", "replace"))
+        except (ValueError, UnicodeError):
+            continue
+        if isinstance(r, dict):
+            records.append(r)
+    return records, len(parts)
+
+
+def codex_noise(body):
+    stripped = body.lstrip()
+    return (
+        stripped.startswith("<turn-context>")
+        or stripped.startswith("<environment_context>")
+        or stripped.startswith("<system-reminder>")
+    )
+
+
+def render_codex_blocks(record, width=200):
+    """Yield (role, kind, ts, body) for visible Codex blocks."""
+    if record.get("type") != "response_item":
+        return []
+    payload = record.get("payload") or {}
+    if not isinstance(payload, dict):
+        return []
+    ts = claude_ts(record.get("timestamp"))
+    ptype = payload.get("type")
+    out = []
+
+    def add(kind, role, body):
+        if not isinstance(body, str):
+            return
+        flat = " ".join(body.split())
+        if flat and not codex_noise(flat):
+            out.append((role, kind, ts, _clip(flat, width)))
+
+    if ptype == "message":
+        role = payload.get("role")
+        if role not in ("user", "assistant"):
+            return []
+        content = payload.get("content")
+        texts = []
+        if isinstance(content, str):
+            texts = [content]
+        elif isinstance(content, list):
+            for c in content:
+                if isinstance(c, dict) and isinstance(c.get("text"), str):
+                    texts.append(c["text"])
+        for t in texts:
+            add("text", role, t)
+    elif ptype == "reasoning":
+        bits = []
+        for c in payload.get("summary") or []:
+            if isinstance(c, dict) and isinstance(c.get("text"), str):
+                bits.append(c["text"])
+            elif isinstance(c, str):
+                bits.append(c)
+        if bits:
+            add("thinking", "assistant", "\n".join(bits))
+    elif ptype in ("custom_tool_call", "function_call"):
+        name = payload.get("name") or ""
+        ns = payload.get("namespace")
+        if ns:
+            name = f"{ns}__{name}"
+        raw = payload.get("input")
+        if raw is None:
+            raw = payload.get("arguments")
+        if isinstance(raw, str):
+            args = raw
+        else:
+            try:
+                args = json.dumps(raw, ensure_ascii=False)
+            except (TypeError, ValueError):
+                args = str(raw)
+        add("tool", "assistant", f"{name} {args}".strip())
+    elif ptype in ("custom_tool_call_output", "function_call_output"):
+        outv = payload.get("output")
+        if isinstance(outv, str):
+            add("tool", "user", outv)
+        elif isinstance(outv, list):
+            bits = []
+            for c in outv:
+                if isinstance(c, dict) and isinstance(c.get("text"), str):
+                    bits.append(c["text"])
+            if bits:
+                add("tool", "user", "\n".join(bits))
+    return out
+
+
+def cmd_codex_pid(a):
+    meta = codex_session_meta(a.target)
+    if not meta:
+        sys.exit(f"no Codex session for: {a.target}")
+    sid = "cx:" + meta["sid"]
+    counts = {"text": 0, "thinking": 0, "tool": 0}
+    indexed = "-"
+    if os.path.exists(CODEX_INDEX):
+        try:
+            db = sqlite3.connect(f"file:{CODEX_INDEX}?mode=ro", uri=True)
+            for r in db.execute(
+                    "SELECT kind,count(*) FROM msg WHERE session_id=? GROUP BY kind", (sid,)):
+                if r[0] in counts:
+                    counts[r[0]] = r[1]
+            row = db.execute("SELECT v FROM build_meta WHERE k='built_at'").fetchone()
+            if row:
+                indexed = str(row[0])[11:19]
+            db.close()
+        except sqlite3.Error:
+            pass
+    try:
+        st = os.stat(meta["transcript"])
+    except OSError as e:
+        sys.exit(f"cannot stat rollout {meta['transcript']}: {e}")
+    updated = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(st.st_mtime))
+    out = "\n".join([
+        f"{'session':<10}{meta['sid']}",
+        f"{'goose':<10}{('cx:' + meta['sid'])}",
+        f"{'name':<10}{meta['name'][:52]}",
+        f"{'model':<10}{meta['model'] or '-'}",
+        f"{'cwd':<10}{meta['cwd']}",
+        f"originator {meta['originator'] or '-'}",
+        f"{'transcript':<11}{meta['transcript']}",
+        f"{'file':<10}{st.st_size/1e6:.1f} MB  updated {updated}",
+        f"{'blocks':<10}{claude_tally(counts)} indexed {indexed}",
+    ])
+    emit(out, a.budget)
+
+
+def cmd_codex_live(a):
+    meta = codex_session_meta(a.target)
+    if not meta:
+        sys.exit(f"no Codex session for: {a.target}")
+    records, nlines = codex_read_tail(meta["transcript"])
+    blocks = []
+    for rec in records:
+        blocks.extend(render_codex_blocks(rec, a.width))
+    shown = blocks[-a.lines:]
+    counts = {}
+    for role, kind, ts, body in shown:
+        counts[kind] = counts.get(kind, 0) + 1
+    first = f"{meta['sid']}  {meta['name'][:52]}"
+    try:
+        st = os.stat(meta["transcript"])
+        updated = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(st.st_mtime))
+    except OSError:
+        updated = "??-??-?? ??:??:??"
+    unit = "line" if nlines == 1 else "lines"
+    out = [first, f"{updated}  {meta['cwd']}  {claude_tally(counts)} over last {nlines} {unit}"]
+    if shown:
+        for role, kind, ts, body in shown:
+            out.append(f"  {claude_when(ts, '%H:%M:%S')} [{label(role, kind)}] {body}")
+    else:
+        out.append("(no conversational blocks in the last 1 MiB)")
+    emit("\n".join(out), a.budget)
+
+
+def cmd_codex_thinking(a):
+    db = open_codex_index()
+    names = codex_names(db)
+    where = "kind='thinking'"
+    params = []
+    if a.session:
+        target = a.session
+        meta = codex_session_meta(target)
+        sid = meta["sid"] if meta else (
+            target[3:] if target.startswith("cx:") else target)
+        where += " AND session_id=?"
+        params.append("cx:" + sid)
+    rows = db.execute(
+        f"SELECT session_id,msg_id,ts,body FROM msg WHERE {where} "
+        "ORDER BY ts DESC,rowid DESC LIMIT ?",
+        params + [a.lines],
+    ).fetchall()
+
+    out = [f"[Codex ACP — last {len(rows)} thinking blocks across "
+           f"{len({r['session_id'] for r in rows})} sessions]"]
+    if not rows:
+        out.append("(no thinking blocks indexed; try codex-live <id> or --session <id>)")
+        emit("\n".join(out), a.budget)
+        return
+
+    order, grouped = [], {}
+    for r in rows:
+        sid = r["session_id"]
+        if sid not in grouped:
+            grouped[sid] = []
+            order.append(sid)
+        grouped[sid].append(r)
+    for sid in order:
+        hits = grouped[sid]
+        tally = claude_tally({"thinking": len(hits)})
+        out.append(f"{codex_short(sid)}  {names.get(sid, '(untitled)')[:52]}  "
+                   f"{claude_when(hits[0]['ts'], '%Y-%m-%d %H:%M:%S')}  {tally}")
+        for r in hits:
+            body = " ".join((r["body"] or "").split())
+            out.append(f"  {claude_when(r['ts'], '%H:%M:%S')}  {_clip(body, a.width)}")
+    emit("\n".join(out), a.budget)
+
+
+def cmd_codex_search(a):
+    match = fts_terms(a.query)
+    if not match:
+        sys.exit("empty query (nothing left after stripping operators)")
+    kinds = kind_set(a.kind) if a.kind else {"text", "thinking", "tool"}
+    db = open_codex_index()
+    names = codex_names(db)
+    tail = "AND ts >= ?" if a.since else ""
+    if kinds is not None:
+        tail += " AND kind IN ({})".format(",".join("?" * len(kinds)))
+    sql = """
+        SELECT session_id,msg_id,role,kind,ts,
+               snippet(msg, 0, '[', ']', '...', 18) AS sn
+        FROM msg
+        WHERE msg MATCH ?
+        {tail}
+        ORDER BY ts DESC, rowid DESC
+        LIMIT ?
+    """.format(tail=tail)
+    params = [match]
+    if a.since:
+        params.append(a.since)
+    if kinds is not None:
+        params.extend(sorted(kinds))
+    params.append(a.limit)
+    try:
+        rows = db.execute(sql, params).fetchall()
+    except sqlite3.OperationalError as e:
+        sys.exit(f"query error: {e}")
+    if not rows:
+        emit(f"no Codex matches for: {a.query}", a.budget)
+        return
+
+    order, grouped = [], {}
+    for r in rows:
+        sid = r["session_id"]
+        if sid not in grouped:
+            grouped[sid] = []
+            order.append(sid)
+        grouped[sid].append(r)
+    out = [f'[Codex ACP search: "{a.query}" — {len(rows)} hits in '
+           f'{len(order)} sessions]']
+    for sid in order:
+        hits = grouped[sid]
+        shown = hits[: a.per_session]
+        counts = {}
+        for r in shown:
+            counts[r["kind"]] = counts.get(r["kind"], 0) + 1
+        out.append(f"{codex_short(sid)}  {names.get(sid, '(untitled)')[:52]}  "
+                   f"{claude_tally(counts)}  ({len(hits)} hits)")
+        for r in shown:
+            sn = " ".join((r["sn"] or "").split())[:220]
+            out.append(f"  [{label(r['role'], r['kind'])}] {sn}")
+        if len(hits) > a.per_session:
+            out.append(f"  ... {len(hits) - a.per_session} more in this session")
+    emit("\n".join(out), a.budget)
+
+
+def cmd_codex_recent(a):
+    db = open_codex_index()
+    sql = """
+        SELECT c.session_id,c.name,c.cwd,c.model,c.originator,c.transcript,
+               i.mtime_ns,
+               (SELECT count(DISTINCT msg_id) FROM msg m
+                 WHERE m.session_id=c.session_id) n
+        FROM cx_session c JOIN ingest_state i ON i.path=c.transcript
+        WHERE i.session_id=c.session_id
+    """
+    params = []
+    if a.within is not None:
+        sql += " AND i.mtime_ns >= ?"
+        params.append(int((time.time() - a.within * 60) * 1e9))
+    sql += " ORDER BY i.mtime_ns DESC LIMIT ?"
+    params.append(a.limit)
+    rows = db.execute(sql, params).fetchall()
+    if not rows:
+        emit("(no Codex sessions indexed)", a.budget)
+        return
+
+    now = time.time()
+    out = []
+    for r in rows:
+        minutes = max(0, int((now - r["mtime_ns"] / 1e9) / 60))
+        if minutes < 1:
+            age = "now"
+        elif minutes < 120:
+            age = f"{minutes}m ago"
+        else:
+            age = f"{minutes // 60}h ago"
+        out.append(f"{codex_short(r['session_id'])}  {(r['name'] or '(untitled)')[:52]}\n"
+                   f"    {age:<8} {r['n']} msgs  {r['cwd']}\n"
+                   f"    {r['model'] or ''}  {r['originator'] or ''}")
+    emit("\n".join(out), a.budget)
+
+
 def cmd_recent(a):
     db = open_src()
     sql = """
@@ -1050,6 +1596,43 @@ def main():
     cr.add_argument("--within", type=int, default=None,
                     help="only transcripts modified in the last N minutes")
     cr.set_defaults(fn=cmd_claude_recent)
+
+    cp2 = sub.add_parser("codex-pid", parents=[common], help="Codex session for an id, Goose session id, or name fragment")
+    cp2.add_argument("target")
+    cp2.set_defaults(fn=cmd_codex_pid)
+
+    cl2 = sub.add_parser("codex-live", parents=[common],
+                         help="tail a live Codex rollout without an index")
+    cl2.add_argument("target", help="rollout session id, Goose session id (e.g. 20261212_25), or name fragment")
+    cl2.add_argument("-n", "--lines", type=positive_int, default=6)
+    cl2.add_argument("--width", type=positive_int, default=200)
+    cl2.set_defaults(fn=cmd_codex_live)
+
+    ct2 = sub.add_parser("codex-thinking", parents=[common],
+                         help="newest Codex thinking blocks from the index")
+    ct2.add_argument("-n", "--lines", type=positive_int, default=10)
+    ct2.add_argument("--session", default=None, help="restrict to a session id")
+    ct2.add_argument("--width", type=positive_int, default=200)
+    ct2.set_defaults(fn=cmd_codex_thinking)
+
+    cs2 = sub.add_parser("codex-search", parents=[common],
+                         help="keyword search in Codex rollouts (text, thinking, tool)")
+    cs2.add_argument("query")
+    cs2.add_argument("-l", "--limit", type=positive_int, default=8)
+    cs2.add_argument("--kind", action="append", default=None, metavar="K",
+                     help="block kind: text (default all) | thinking | tool | all")
+    cs2.add_argument("--since", type=int, default=None,
+                     help="only blocks after this unix timestamp")
+    cs2.add_argument("--per-session", type=positive_int, default=4,
+                     help="max hits shown per session (default 4)")
+    cs2.set_defaults(fn=cmd_codex_search)
+
+    cr2 = sub.add_parser("codex-recent", parents=[common],
+                         help="list indexed Codex sessions with name and model")
+    cr2.add_argument("-l", "--limit", type=positive_int, default=10)
+    cr2.add_argument("--within", type=int, default=None,
+                     help="only rollouts modified in the last N minutes")
+    cr2.set_defaults(fn=cmd_codex_recent)
 
     a = p.parse_args()
     if not hasattr(a, "budget"):
