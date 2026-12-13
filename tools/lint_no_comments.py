@@ -31,6 +31,7 @@ PRUNE_PREFIXES = (
     "ACE-Step-1.5",
     "style-audit",
     "silent_hill_2_reference",
+    "films/ps2/corner/part5/lib",
     "tools/anthropic-skills",
     "tools/blender",
     "tools/skill-distill",

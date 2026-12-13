@@ -48,3 +48,19 @@ __pycache__/
 # local logs and test artefacts
 *.log
 /tmp/
+
+# Retain present and future episode mixers. Earlier local mixes stay private.
+!/audio/
+/audio/*
+!/audio/mix_part[5-9].py
+!/audio/mix_part[1-9][0-9]*.py
+
+# The Part 5 restoration archive holds dependency binaries and historic plates.
+/part5/lib/
+/part5/evidence/
+/part5/animation.json
+/part5/articulation.json
+/part5/cameras.json
+/part5/storyboard/storyboard.json
+/part5/storyboard/storyboard-locked.jpg
+/part5/storyboard/storyboard-part5.png
