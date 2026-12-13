@@ -1,0 +1,16 @@
+{
+ "smack": {
+  "id": "0",
+  "speaker": "G",
+  "text": "Mwah!",
+  "direction": "foley",
+  "voice": "javert",
+  "engine": "0.1.14",
+  "take": "main",
+  "path": "audio/vo/cache/javert-87352b1bef0c03943d691db8.wav",
+  "sha256": "51b9509f1e84d48c38e60d16111cb3b7c259bcc8732ec711257027a2484fbe72",
+  "start": 8,
+  "end": 21,
+  "samples": 19680
+ }
+}
