@@ -140,3 +140,6 @@ kphone.txt
 /tools/textures-cc0/
 # reference dump, not source (779 MB)
 /silent_hill_2_reference/
+
+# Part 6 implementation prompt (local only)
+/prompt.txt
