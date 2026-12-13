@@ -1,0 +1,6 @@
+#!/bin/sh
+cd "$(dirname "$0")/.." || exit 1
+export OPENBLAS_NUM_THREADS=1 PYTHONPATH=part7/core:part7:part5/lib
+unset LIGHT PALE OLD_CAST LABEL
+export PYTHONDONTWRITEBYTECODE=1
+exec python3 "$@"
