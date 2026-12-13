@@ -18,6 +18,7 @@ scene3d/test_full/
 pilot/
 Applications
 __pycache__/
+.hypothesis/
 *.pyc
 tank3d/frames/
 tank3d/stills/
