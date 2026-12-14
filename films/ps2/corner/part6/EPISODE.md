@@ -1,0 +1,13 @@
+# Part 6 • Bed and Breakfast
+- **Master** `out/part6.mp4`
+- **SHA-256** 552610ab6a729e1f52bf5afe270e4c3ccd22c055e6ea70cd43d90a1711e3fa2e
+- **Frames** 1566
+- **Duration** 52.200000 s
+- **Script** `part6/SCRIPT.md`
+- **Package** `out/legacy-deliveries/Part-6-production.zip`
+- **Delivery** Legacy files and checksum list in `out/legacy-deliveries/`.
+- **Cast** Marv, Gus, Destiny on speaker and the diner cook.
+- **Wardrobe** Marv still wears the borrowed navy jacket over his shirt. Gus wears his light slogan shirt.
+- **Objects** Marv keeps his phone on Gus’s pancakes so Destiny can sleep on the call until her eight o’clock wake-up.
+- **Ending** Destiny offers Gus a seat beside her ex. Gus kisses Marv’s temple and Marv reveals he knows who kissed him.
+- **Continuation** Part 7 resumes at eight in Marv’s room with Destiny still on the line for her fitting.

@@ -1,0 +1,13 @@
+# Part 4 • The Lift
+- **Master** `out/part4.mp4`
+- **SHA-256** 3b7f7a1601c91fdc0bcb47757da2eab762842833075e7c9dd262c91884fbceab
+- **Frames** 1746
+- **Duration** 58.200000 s
+- **Script** `part4/storyboard/STORYBOARD.md`
+- **Package** None
+- **Delivery** None
+- **Cast** Marv, Gus and Destiny.
+- **Wardrobe** The men keep their slogan shirts. The board puts Destiny in her coat after work.
+- **Objects** Gus owns the coupe. Destiny takes the front passenger seat and changes the radio. Marv rides behind them.
+- **Ending** Destiny gets out at her sister’s and tells Marv to wear a jacket on Saturday. Marv says date, Gus says prop.
+- **Continuation** Part 5 opens as Destiny calls the departing car back at first light.

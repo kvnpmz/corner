@@ -1,0 +1,13 @@
+# Part 9 • Like You Always Do
+- **Master** `out/part9.mp4`
+- **SHA-256** 172398039a25baa5296a5e92fd0718f263747edf73628d134f34b92c8c74b03d
+- **Frames** 1711
+- **Duration** 57.033333 s
+- **Script** `part9/SCRIPT.md`
+- **Package** `out/part9/Part-9-production.zip`
+- **Delivery** `out/part9/delivery/`
+- **Cast** Marv, Gus, Destiny, her sister the bride, their wedding party, the shared ex, his girlfriend, the priest and guests.
+- **Wardrobe** Marv wears petrol pinstripes, Gus plum check, both with slogan ties. Destiny wears teal, the bride white, the ex ivory and his girlfriend blue.
+- **Objects** Marv has the two remaining singles and receipt. Destiny has her single and bouquet. Gus holds the double. The borrowed jacket and ring stay locked in the coupe’s trunk.
+- **Ending** Across Villa Rosa’s terrace the ex meets Gus’s gaze. Gus starts to smile and a red heart rises from his lapel. Neither has spoken to the other.
+- **Continuation** Resume at the first mutual look (frames 1696–1710). The girlfriend is at the guest book. The promised seat and the ceremony are still unseen.

@@ -1,0 +1,14 @@
+# Part 8 • The Fourth Burger
+- **Master** `out/part8.mp4`
+- **SHA-256** 8b8cb1d834cbad6f190da18dce3c4405903edbe3645c0c96c0469af3c66e6c33
+- **Frames** 1729
+- **Duration** 57.633333 s
+- **Script** `part8/SCRIPT.md`
+- **Package** `out/part8/Part-8-production.zip`
+- **Delivery** `out/part8/delivery/`
+- **Cast** Marv, Gus and the Sunbird window worker.
+- **Wardrobe** Marv wears petrol pinstripes and Gus plum check, both with white shirts and slogan ties.
+- **Objects** Marv holds three singles and pockets the receipt. Gus holds the separate extra-pickle double with two bottom buns for his ex. The jacket and ring stay in the trunk.
+- **Ending** Gus plans to win his ex back and offers to get the girlfriend a cab. The window closes. No ride is booked.
+- **Continuation** Part 9 opens as the pink coupe stops at Villa Rosa with all four burgers.
+- **Opening** Marv calls “Wait, mister!”

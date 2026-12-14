@@ -1,0 +1,13 @@
+# Part 1 • The Corner (pilot)
+- **Master** `out/master_sound.mp4`
+- **SHA-256** 60341014f911459d73eafba0c2e34bcacae1e49c14c351ba710bd8e5912b67aa
+- **Frames** 1710
+- **Duration** 57.000000 s
+- **Script** No standalone screenplay. `kit/blocking.py` generates `blocking.json`. Voice timing is in `audio/mix.py`.
+- **Package** None
+- **Delivery** None
+- **Cast** Passenger (rig `carl`), driver (rig `driver`) and street pedestrians.
+- **Wardrobe** The passenger wears a slate shirt and dark trousers. The driver wears grey.
+- **Objects** The driver controls the coupe. The walker takes the passenger seat.
+- **Ending** The pair drive away together before the cut to black.
+- **Continuation** Part 2 names the friends Marv and Gus on their drive from work to the club.

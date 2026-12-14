@@ -1,0 +1,644 @@
+{
+ "title": "Taken?",
+ "fps": 30,
+ "rate": 48000,
+ "frames": 1702,
+ "shots": [
+  {
+   "id": "lift",
+   "start": 0,
+   "end": 18,
+   "duration": 18,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [
+    "D"
+   ],
+   "lines": [
+    "places"
+   ],
+   "action": "Continue the smile and heart"
+  },
+  {
+   "id": "traffic",
+   "start": 18,
+   "end": 46,
+   "duration": 28,
+   "visible": [
+    "G",
+    "X",
+    "S",
+    "L",
+    "V"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [
+    "D"
+   ],
+   "lines": [
+    "places"
+   ],
+   "action": "A stream of guests cuts the axis"
+  },
+  {
+   "id": "left",
+   "start": 46,
+   "end": 73,
+   "duration": 27,
+   "visible": [
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Late to move. The double stays level"
+  },
+  {
+   "id": "stride",
+   "start": 73,
+   "end": 159,
+   "duration": 86,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "dance"
+   ],
+   "action": "Track both men towards us"
+  },
+  {
+   "id": "answer",
+   "start": 159,
+   "end": 220,
+   "duration": 61,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "answer"
+   ],
+   "action": "Check the book over Marv"
+  },
+  {
+   "id": "study",
+   "start": 220,
+   "end": 320,
+   "duration": 100,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "names"
+   ],
+   "action": "Track the confession"
+  },
+  {
+   "id": "and",
+   "start": 320,
+   "end": 345,
+   "duration": 25,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "and"
+   ],
+   "action": "One brow, no judgement"
+  },
+  {
+   "id": "notes",
+   "start": 345,
+   "end": 403,
+   "duration": 58,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "notes"
+   ],
+   "action": "A little emphasis with the free hand"
+  },
+  {
+   "id": "ache",
+   "start": 403,
+   "end": 431,
+   "duration": 28,
+   "visible": [
+    "D",
+    "B"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Shift off a heel, find Marv"
+  },
+  {
+   "id": "heel",
+   "start": 431,
+   "end": 453,
+   "duration": 22,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "read"
+   ],
+   "action": "She lets one shoe dangle"
+  },
+  {
+   "id": "read",
+   "start": 453,
+   "end": 509,
+   "duration": 56,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "read"
+   ],
+   "action": "The terrible price of her smile"
+  },
+  {
+   "id": "advice",
+   "start": 509,
+   "end": 596,
+   "duration": 87,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "class"
+   ],
+   "action": "A moment of recognition"
+  },
+  {
+   "id": "uniform",
+   "start": 596,
+   "end": 613,
+   "duration": 17,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "The dress code"
+  },
+  {
+   "id": "school",
+   "start": 613,
+   "end": 658,
+   "duration": 45,
+   "visible": [
+    "T"
+   ],
+   "speakers": [
+    "T"
+   ],
+   "offscreen": [],
+   "lines": [
+    "school"
+   ],
+   "action": "An unsolicited recommendation"
+  },
+  {
+   "id": "saturday",
+   "start": 658,
+   "end": 709,
+   "duration": 51,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "saturday"
+   ],
+   "action": "Inspect him downwards"
+  },
+  {
+   "id": "denim",
+   "start": 709,
+   "end": 744,
+   "duration": 35,
+   "visible": [
+    "T"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Wide jeans and flip-flops"
+  },
+  {
+   "id": "rules",
+   "start": 744,
+   "end": 842,
+   "duration": 98,
+   "visible": [
+    "T"
+   ],
+   "speakers": [
+    "T"
+   ],
+   "offscreen": [],
+   "lines": [
+    "rules"
+   ],
+   "action": "Shoulders go up. Grin breaks through"
+  },
+  {
+   "id": "row",
+   "start": 842,
+   "end": 896,
+   "duration": 54,
+   "visible": [
+    "M",
+    "G",
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Places in the front row"
+  },
+  {
+   "id": "almost",
+   "start": 896,
+   "end": 936,
+   "duration": 40,
+   "visible": [
+    "G",
+    "X"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "A lift of the double"
+  },
+  {
+   "id": "reply",
+   "start": 936,
+   "end": 962,
+   "duration": 26,
+   "visible": [
+    "X"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "His turn"
+  },
+  {
+   "id": "rise",
+   "start": 962,
+   "end": 989,
+   "duration": 27,
+   "visible": [
+    "P"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "The priest calls them up"
+  },
+  {
+   "id": "stand",
+   "start": 989,
+   "end": 1023,
+   "duration": 34,
+   "visible": [
+    "M",
+    "G",
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Up together"
+  },
+  {
+   "id": "rehearse",
+   "start": 1023,
+   "end": 1045,
+   "duration": 22,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "rehearse"
+   ],
+   "action": "Practice under his breath"
+  },
+  {
+   "id": "bride",
+   "start": 1045,
+   "end": 1069,
+   "duration": 24,
+   "visible": [
+    "B"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "rehearse"
+   ],
+   "action": "The bride steps out into the light"
+  },
+  {
+   "id": "procession",
+   "start": 1069,
+   "end": 1095,
+   "duration": 26,
+   "visible": [
+    "B",
+    "D"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "The sisters make the entrance"
+  },
+  {
+   "id": "notice",
+   "start": 1095,
+   "end": 1120,
+   "duration": 25,
+   "visible": [
+    "M"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "A glance down"
+  },
+  {
+   "id": "sit",
+   "start": 1120,
+   "end": 1162,
+   "duration": 42,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "sit"
+   ],
+   "action": "Formal bow"
+  },
+  {
+   "id": "what",
+   "start": 1162,
+   "end": 1204,
+   "duration": 42,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "what"
+   ],
+   "action": "Test what she heard"
+  },
+  {
+   "id": "chair",
+   "start": 1204,
+   "end": 1236,
+   "duration": 32,
+   "visible": [
+    "M"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Palm opens over spare chair"
+  },
+  {
+   "id": "offer",
+   "start": 1236,
+   "end": 1266,
+   "duration": 30,
+   "visible": [
+    "M",
+    "D"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "was"
+   ],
+   "action": "The two of them with the chair between"
+  },
+  {
+   "id": "was",
+   "start": 1266,
+   "end": 1310,
+   "duration": 44,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "was",
+    "feet"
+   ],
+   "action": "His explanation"
+  },
+  {
+   "id": "eyes",
+   "start": 1310,
+   "end": 1366,
+   "duration": 56,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "feet"
+   ],
+   "action": "She follows his gaze, then smiles"
+  },
+  {
+   "id": "sister",
+   "start": 1366,
+   "end": 1401,
+   "duration": 35,
+   "visible": [
+    "B",
+    "D"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Her sister reaches for her"
+  },
+  {
+   "id": "save",
+   "start": 1401,
+   "end": 1462,
+   "duration": 61,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "save"
+   ],
+   "action": "A parting request"
+  },
+  {
+   "id": "return",
+   "start": 1462,
+   "end": 1488,
+   "duration": 26,
+   "visible": [
+    "M",
+    "T"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Back to the vacant chair"
+  },
+  {
+   "id": "taken",
+   "start": 1488,
+   "end": 1516,
+   "duration": 28,
+   "visible": [
+    "T"
+   ],
+   "speakers": [
+    "T"
+   ],
+   "offscreen": [],
+   "lines": [
+    "taken"
+   ],
+   "action": "Bent over, eyes wide"
+  },
+  {
+   "id": "yeah",
+   "start": 1516,
+   "end": 1546,
+   "duration": 30,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "yeah"
+   ],
+   "action": "Instant answer"
+  },
+  {
+   "id": "question",
+   "start": 1546,
+   "end": 1594,
+   "duration": 48,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "are"
+   ],
+   "action": "This one is about you"
+  },
+  {
+   "id": "hope",
+   "start": 1594,
+   "end": 1702,
+   "duration": 108,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "hope"
+   ],
+   "action": "Eyes lead. Let the smile arrive"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# Part 3 • Destiny
+- **Master** `out/part3/part3.mp4`
+- **SHA-256** ee67db95d61a4d2a8ef5b2f57092b7ed445da2577667ac7651d9f545517477db
+- **Frames** 1638
+- **Duration** 54.600000 s
+- **Script** `part3/storyboard/STORYBOARD.md`
+- **Package** None
+- **Delivery** None
+- **Cast** Marv, Gus, Destiny, a dancer and two patrons.
+- **Wardrobe** Marv and Gus wear dark and light slogan shirts. Destiny wears burgundy.
+- **Objects** Marv gives Destiny $20 for a song. Gus claims the $20 wager. Marv’s wallet is empty.
+- **Ending** Destiny has left the booth. Marv asks about next week and Gus agrees.
+- **Continuation** Part 4 stays with the friends in the club at closing time.

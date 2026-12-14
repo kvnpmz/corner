@@ -144,3 +144,7 @@ kphone.txt
 
 # Part 6 implementation prompt (local only)
 /prompt.txt
+
+# source snapshot tarballs and the stale parakeet pidfile, both local only
+/backups/
+/server.pid

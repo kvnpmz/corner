@@ -1,0 +1,13 @@
+# Part 2 • You're All Jackets
+- **Master** `out/part2/master_sound.mp4`
+- **SHA-256** 6c16feb8d589efff0285d76c5354d23329bdb5b708df06a9992fa30546ebb4cb
+- **Frames** 1680
+- **Duration** 56.000000 s
+- **Script** `storyboard/STORYBOARD.md` (dialogue) and `part2/blocking.json` (action).
+- **Package** None
+- **Delivery** None
+- **Cast** Marv in the passenger seat and Gus driving.
+- **Wardrobe** Marv wears the dark NO PLANS TODAY shirt and Gus the light one.
+- **Objects** Gus owns the coupe and switches off its radio. Marv bets Gus $20 he will spend nothing inside.
+- **Ending** They enter the strip club with the wager open. The picture cuts to black.
+- **Continuation** Part 3 opens at their booth with Marv looking for love and Gus ready to collect.

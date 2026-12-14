@@ -1,0 +1,13 @@
+# Part 7 • Dress Code (clock-first)
+- **Master** `out/part7-clock-first/part7.mp4`
+- **SHA-256** 216062fce8f69ce5e11660ed84a63c461ea6deaeb338a2594b94b628d81f1219
+- **Frames** 1798
+- **Duration** 59.933333 s
+- **Script** `out/part7-clock-first/part7/SCRIPT.md`
+- **Package** `out/part7-clock-first/output/Part-7-production.zip`
+- **Delivery** `out/part7-clock-first/output/delivery/`
+- **Cast** Marv, Gus, Destiny by phone and the ginger cat, who arrives after the clock reaches noon.
+- **Wardrobe** Marv wears deep petrol pinstripes and Gus plum check. Both wear white shirts and NO PLANS TODAY ties.
+- **Objects** Marv has his phone. The ex’s navy jacket and the ring inside it are locked in the trunk of Gus’s coupe.
+- **Ending** At Felix Fine Menswear the two friends admire their suits and nod. Lunch is still ahead.
+- **Continuation** Part 8 opens in the coupe at the Sunbird order post on the way to the four o’clock wedding.

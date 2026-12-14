@@ -1,0 +1,13 @@
+# Part 5 • Something Borrowed
+- **Master** `out/part5.mp4`
+- **SHA-256** 292084e4d90765b7b008e4184a676db2ce28a019c2f79456ba5a86102ca89cf1
+- **Frames** 1613
+- **Duration** 53.766667 s
+- **Script** `part5/SCRIPT.md`
+- **Package** `out/legacy-deliveries/Part-5-production.zip`
+- **Delivery** No separate delivery folder remains.
+- **Cast** Marv, Gus and Destiny.
+- **Wardrobe** Marv adds the navy dinner jacket over his slogan shirt. Gus wears his light shirt and Destiny wears plum and gold.
+- **Objects** Destiny lends Marv her ex’s jacket. Marv finds the diamond ring engraved “Forever yours... Gus” in its pocket.
+- **Ending** Gus tells Marv he proposed to Destiny’s ex and decides to go to the wedding.
+- **Continuation** Part 6 opens at Sunny Side at 6:17 a.m. with Marv still wearing the jacket.
