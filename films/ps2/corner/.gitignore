@@ -45,6 +45,9 @@ __pycache__/
 *.pyc
 *.orig-*
 
+# quarantined junk awaiting deletion; contents listed in to_be_deleted/MANIFEST.md
+/to_be_deleted/
+
 # local logs and test artefacts
 *.log
 /tmp/

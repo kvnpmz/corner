@@ -1,0 +1,529 @@
+{
+ "title": "Like You Always Do",
+ "fps": 30,
+ "rate": 48000,
+ "frames": 1711,
+ "shots": [
+  {
+   "id": "arrival",
+   "start": 0,
+   "end": 40,
+   "duration": 40,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Crane up from the pink coupe toward the garden entrance"
+  },
+  {
+   "id": "stride",
+   "start": 40,
+   "end": 85,
+   "duration": 45,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Low retreat, the two gifts and two suits"
+  },
+  {
+   "id": "guest",
+   "start": 85,
+   "end": 125,
+   "duration": 40,
+   "visible": [
+    "C",
+    "J"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Coral turns. Her date ducks under her arm"
+  },
+  {
+   "id": "survey",
+   "start": 125,
+   "end": 169,
+   "duration": 44,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "hot"
+   ],
+   "action": "One quick glance across the walk"
+  },
+  {
+   "id": "count",
+   "start": 169,
+   "end": 206,
+   "duration": 37,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "far"
+   ],
+   "action": "Sideways confirmation"
+  },
+  {
+   "id": "book",
+   "start": 206,
+   "end": 240,
+   "duration": 34,
+   "visible": [
+    "P"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Lift from flowers to the white collar"
+  },
+  {
+   "id": "priest",
+   "start": 240,
+   "end": 290,
+   "duration": 50,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "priest"
+   ],
+   "action": "Follow his eyes back up the path"
+  },
+  {
+   "id": "sisters",
+   "start": 290,
+   "end": 357,
+   "duration": 67,
+   "visible": [
+    "B",
+    "D"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Push through a spray of roses to the veil"
+  },
+  {
+   "id": "look",
+   "start": 357,
+   "end": 415,
+   "duration": 58,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "look"
+   ],
+   "action": "A different look"
+  },
+  {
+   "id": "talk",
+   "start": 415,
+   "end": 502,
+   "duration": 87,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "talk"
+   ],
+   "action": "Search Marv\u2019s face"
+  },
+  {
+   "id": "hear",
+   "start": 502,
+   "end": 537,
+   "duration": 35,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "hear"
+   ],
+   "action": "A small nod"
+  },
+  {
+   "id": "hurt",
+   "start": 537,
+   "end": 587,
+   "duration": 50,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "hurt"
+   ],
+   "action": "The real question"
+  },
+  {
+   "id": "consider",
+   "start": 587,
+   "end": 679,
+   "duration": 92,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "what",
+    "means"
+   ],
+   "action": "Ease toward him"
+  },
+  {
+   "id": "listen",
+   "start": 679,
+   "end": 727,
+   "duration": 48,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "means"
+   ],
+   "action": "A sincere effort to follow"
+  },
+  {
+   "id": "straighten",
+   "start": 727,
+   "end": 790,
+   "duration": 63,
+   "visible": [
+    "B",
+    "D"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "once"
+   ],
+   "action": "A final fuss with the veil"
+  },
+  {
+   "id": "heart",
+   "start": 790,
+   "end": 890,
+   "duration": 100,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "forever"
+   ],
+   "action": "Come in close for the promise"
+  },
+  {
+   "id": "notice",
+   "start": 890,
+   "end": 928,
+   "duration": 38,
+   "visible": [
+    "D"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "The maid of honour sees him"
+  },
+  {
+   "id": "eat",
+   "start": 928,
+   "end": 978,
+   "duration": 50,
+   "visible": [
+    "M",
+    "D"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "eat"
+   ],
+   "action": "The offer"
+  },
+  {
+   "id": "mint",
+   "start": 978,
+   "end": 1023,
+   "duration": 45,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "mint"
+   ],
+   "action": "Counting back to breakfast"
+  },
+  {
+   "id": "give",
+   "start": 1023,
+   "end": 1077,
+   "duration": 54,
+   "visible": [
+    "M",
+    "D"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Shared weight. Watch fingers release"
+  },
+  {
+   "id": "remember",
+   "start": 1077,
+   "end": 1116,
+   "duration": 39,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "remember"
+   ],
+   "action": "Rise to the surprise"
+  },
+  {
+   "id": "answer",
+   "start": 1116,
+   "end": 1138,
+   "duration": 22,
+   "visible": [
+    "M"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "He has no idea what to say"
+  },
+  {
+   "id": "seat",
+   "start": 1138,
+   "end": 1222,
+   "duration": 84,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "seat"
+   ],
+   "action": "She looks beyond his shoulder"
+  },
+  {
+   "id": "ours",
+   "start": 1222,
+   "end": 1267,
+   "duration": 45,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "ours"
+   ],
+   "action": "A small correction"
+  },
+  {
+   "id": "here",
+   "start": 1267,
+   "end": 1324,
+   "duration": 57,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "here"
+   ],
+   "action": "She points with her eyes"
+  },
+  {
+   "id": "weight",
+   "start": 1324,
+   "end": 1367,
+   "duration": 43,
+   "visible": [
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Seedless heels. Plum check"
+  },
+  {
+   "id": "how",
+   "start": 1367,
+   "end": 1427,
+   "duration": 60,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "how"
+   ],
+   "action": "He needs a second opinion"
+  },
+  {
+   "id": "always",
+   "start": 1427,
+   "end": 1489,
+   "duration": 62,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "always"
+   ],
+   "action": "Let him know"
+  },
+  {
+   "id": "axis",
+   "start": 1489,
+   "end": 1541,
+   "duration": 52,
+   "visible": [
+    "G",
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Across his shoulder to the book"
+  },
+  {
+   "id": "find",
+   "start": 1541,
+   "end": 1593,
+   "duration": 52,
+   "visible": [
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "A gap opens. He is there"
+  },
+  {
+   "id": "held",
+   "start": 1593,
+   "end": 1649,
+   "duration": 56,
+   "visible": [
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Gus stops breathing"
+  },
+  {
+   "id": "meet",
+   "start": 1649,
+   "end": 1696,
+   "duration": 47,
+   "visible": [
+    "X"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "His eyes lift from the book"
+  },
+  {
+   "id": "lift",
+   "start": 1696,
+   "end": 1711,
+   "duration": 15,
+   "visible": [
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "A small smile. A heart rises as their eyes meet"
+  }
+ ]
+}

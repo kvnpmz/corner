@@ -1,0 +1,97 @@
+{
+ "hot": [
+  "p9-hot-0",
+  "audio/vo/cache/jean-20d4e85267e5307a7b4dc3b9.wav",
+  "9c33b793abfe9d49c02e3c34fb752c82e1b4f9be13e9fbbea2c6af9712e42e8e"
+ ],
+ "far": [
+  "p9-far-0",
+  "audio/vo/cache/javert-d35476fe278a2d3cf7e3d5d6.wav",
+  "7840d6426f7a4b77e5f50b992b976f7e2f1a5b6d156afbbc83115ee99b5cda45"
+ ],
+ "priest": [
+  "p9-priest-0",
+  "audio/vo/cache/javert-302dd5410c0cc1c85450542f.wav",
+  "da239fec15fa80689aeaa37106d857da4263529dd5de1497c346394276da76c8"
+ ],
+ "look": [
+  "p9-look-0",
+  "audio/vo/cache/jean-297bb519e39b5564953bfe6c.wav",
+  "4f2a8985aa0ecc4f887a13c4c7d6f46a3766c5adc35e0d1ac00af78b90657533"
+ ],
+ "talk": [
+  "p9-talk-0",
+  "audio/vo/cache/javert-ac39ffd1597b74c4c11daab2.wav",
+  "7119fed4c7ee5fde63b88a22a52d31bc21b7053caf645e5f469626aeb48928e5"
+ ],
+ "hear": [
+  "p9-hear-0",
+  "audio/vo/cache/jean-dfb49cf580eb94577272da1d.wav",
+  "e6e0c7c8bfd7493a3ff4c7f39a5c8dcef23b02ccbea3869eb2b49d6173b95ee0"
+ ],
+ "hurt": [
+  "p9-hurt-0",
+  "audio/vo/cache/javert-1851c9f84cafdc61125217cf.wav",
+  "d6ab2c65d025618bb030cb70dfc80ef32bb29ed2c17541f7dd7791a3de3cd25d"
+ ],
+ "what": [
+  "p9-what-4",
+  "audio/vo/cache/jean-350e65bc4de53b917cfb380d.wav",
+  "d339c0fd5b70328de2e2ec4fc66a6eb817efeb6dc2166cf77cc44efaa8b590cb"
+ ],
+ "means": [
+  "p9-means-5",
+  "audio/vo/cache/jean-8f6228effab750dd3a62e718.wav",
+  "4f216945b9eee99014142f84962dd56435c56a4979de6ce1c532a2d930e7a978"
+ ],
+ "once": [
+  "p9-once-1",
+  "audio/vo/cache/jean-8cdcdd6eda238afbd268b5cf.wav",
+  "fdb54d0e3278195d19541178ecfbe975ccace2ac6de2930f8288058dc05f7f54"
+ ],
+ "forever": [
+  "p9-forever-2",
+  "audio/vo/cache/jean-009d90738cba4d47a3b3d317.wav",
+  "7c96628eee929ace3f04683e3501fcfd8dfd7f3454e727887309b95b306d6b7d"
+ ],
+ "eat": [
+  "p9-eat-1",
+  "audio/vo/cache/jean-23c6afbe4ab63f2909b7b154.wav",
+  "f789db6db7c0ba51fa68ffb5f5692509dd6b0af9f654f1b2c480ada934de8877"
+ ],
+ "mint": [
+  "p9-mint-0",
+  "audio/vo/cache/eponine-2e76ac2e470d54dcb4b098b2.wav",
+  "796765957630a3982464f6fd9ac4da91a255b37c047b0c5b687dd2305fef82ba"
+ ],
+ "remember": [
+  "p9-remember-0",
+  "audio/vo/cache/eponine-d92b3999b4fded33038a321e.wav",
+  "0af574f63e758eccfec46ab32ad1b6500612b054669b805f3919bf1852823c81"
+ ],
+ "seat": [
+  "p9-seat-0",
+  "audio/vo/cache/eponine-ddef30ec908cee41f4dff3ba.wav",
+  "a806169aab8926da31d57f17c4ad43c1310e8950011454c027fc52777c5053e9"
+ ],
+ "ours": [
+  "p9-ours-1",
+  "audio/vo/cache/javert-740e9781b183ca268c1d0e47.wav",
+  "4c039dd1bf164c7cd9f1664aeaf200d5dff81ea1735ce572138f8c729b28b5d9"
+ ],
+ "here": [
+  "p9-here-0",
+  "audio/vo/cache/eponine-99422ed688da2e1404c6b95a.wav",
+  "175197bd360d56f808da0d524ce211c1e1523322ef985d9028bb251eea0cee18"
+ ],
+ "how": [
+  "p9-how-0",
+  "audio/vo/cache/javert-d01f2aa1a0c68a1f7f125113.wav",
+  "73703879018a040c7612788396c6f6cae7db3111cfadc9acc12855ee6eeed7fb"
+ ],
+ "always": [
+  "p9-always-2",
+  "audio/vo/cache/jean-738429b36a000ac994f65c9c.wav",
+  "ce5ddc4cc1705fcbeb43e17e2421d4ea374df27ece624389fc67b750f94a62a7"
+ ]
+}
