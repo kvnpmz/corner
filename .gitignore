@@ -148,3 +148,7 @@ kphone.txt
 # source snapshot tarballs and the stale parakeet pidfile, both local only
 /backups/
 /server.pid
+
+# per-part runtime trees (vendored python/scipy): keep local, never track
+part*/runtime/
+**/part*/runtime/
