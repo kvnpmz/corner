@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+font=data/DejaVuSans-Bold.ttf
+# Same frame clock and full vertical composition for the two takes.
+ffmpeg -v error -y -i "${V3_FILM:-../Stella_v3.mp4}" -i proof/Stella_v4.mp4 -filter_complex "
+    [0:v][1:v]hstack=inputs=2,pad=1440:1344:0:64:color=0x17212a,
+    drawtext=fontfile=$font:text='STELLA   /   V3':x=28:y=23:fontsize=20:fontcolor=0xf2bc82,
+    drawtext=fontfile=$font:text='WAIST UP     7,500':x=692-tw:y=23:fontsize=19:fontcolor=0xfff3dd,
+    drawtext=fontfile=$font:text='STELLA   /   V4':x=748:y=23:fontsize=20:fontcolor=0xf2bc82,
+    drawtext=fontfile=$font:text='FULL BODY     7,500':x=1412-tw:y=23:fontsize=19:fontcolor=0xfff3dd[v]
+    " -map '[v]' -map 0:a -c:a copy -c:v libx264 -crf 13 -preset medium -threads 4 \
+  -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -movflags +faststart Stella_v4_comparison.mp4

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MESA_SHADER_CACHE_DISABLE=true
+py=${PYTHON:-/workspace/venv/bin/python}
+if [ "${1:-}" = all ]; then
+    unset TEST CLOSE DETAIL
+    "$py" -B src/render.py
+    sh compare
+    TEST=1 "$py" -B src/render.py
+    "$py" -B src/details.py
+    exec "$py" -B src/check.py
+fi
+exec "$py" -B src/render.py "$@"
