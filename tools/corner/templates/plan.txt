@@ -1,0 +1,1 @@
+Plan The Corner Part {N}, following {ROOT}/PLAN_NEXT.md to the letter.

@@ -1,0 +1,197 @@
+# corner — The Corner production CLI
+
+Python standard library only. Entry point `/workspace/tools/corner/corner`; it runs with `/workspace/venv/bin/python3 -B`.
+Config is `/workspace/tools/corner/corner.toml` (override with `CORNER_CONFIG` or `--project DIR`).
+
+Install on PATH for every new shell or session:
+
+    ln -s /workspace/tools/corner/corner /workspace/venv/bin/corner
+
+## Commands
+
+    corner doctor                              environment, tools, disk, live-production guard
+    corner status [N] [--watch SECS] [--brief] stage, candidate SHA, master check, agent digest
+    corner metrics --episodes A-B [--write]    KPIs versus baseline; --discover N finds sessions
+    corner prompt plan|produce|iterate|release N ...   paste-ready kickoffs (release checks SHA)
+    corner fork N --from M [--dry-run]         copy M's build/test/release wiring only, renumbered
+    corner build N MODE [ARGS...]              run build_partN.sh MODE in the log-safe runner
+    corner check N [--deep]                    run video_check partN --force as a job
+    corner inspect FILE.py [--symbol NAME]     bounded static source, outline, calls or diff
+    corner verify N [--full | --changed]       fresh by default, --only GROUPS for a subset
+    corner review N [--shot ID] [--sheet]      find existing pages or extract selected frames
+    corner evidence N [--check-audio]          measured results and optional snapshots
+    corner gate N --sha SHA                    verify named SHA, sidecar and candidate bytes
+    corner release N --preflight [--sha SHA]   read-only: predict every corner-release refusal
+    corner release N --sha SHA ...             pass-through to release/corner-release
+    corner explain ERROR|KEY [--episode N]     known cause and the exact repair commands
+    corner lint [N]                            report-only fitness functions and doc budgets
+    corner help [COMMAND] [--json]             catalogue (JSON <= 2 KB); COMMAND shows examples
+
+Every command accepts `--json`, `--quiet` and `--project DIR` anywhere; mutating commands accept `--dry-run`.
+`corner help COMMAND` prints the usage and worked examples of one command.
+
+## Output contract
+
+Default output is at most 15 lines (status 20, metrics 25). The last line is always:
+`RESULT <ok|fail|refused|error> cmd=<name> ep=<N> secs=<t> [log=<path>] [key=value...]`.
+`--json` prints one object: `{ok, result, cmd, episode, secs, summary[<=15], artifacts, errors, next, log}` plus command data.
+Exit codes: 0 ok, 1 build/check failed, 2 usage, 3 refused by a guard, 4 environment error.
+
+## Five-minute tool timeout (Goose execute_javascript)
+
+`corner build`, `corner check` and `corner verify` run the work in a detached job (new session, inherited
+flock on `/dev/shm/corner-locks/partN.lock`) and wait at most `--wait SECS`. Default is 240 s; maximum is
+280 s, enforced so a call always returns before the 300 s tool timeout. If the job is still running the CLI
+prints `state=running` and a log path, exit 0. Rerun the same command to attach and keep waiting, or run
+`corner status N --brief`; use `--detach` to return immediately. If the tool kills the waiting CLI, the job
+keeps running and the next call collects its result once instead of starting it again. Logs are in
+`out/partN/cli/` (or `/dev/shm/corner-logs/`), and one event per command is appended to `events.jsonl`.
+Only the digest and, on failure, a short excerpt are printed; full logs stay on disk.
+`corner release` is a thin pass-through: for long tier-2 steps use the `--detach` and `--status` flags
+from `release/README.md`; if a call is cut, rerun the same command to resume from unfinished state.
+
+## verify: every check in one call
+
+`corner verify N` runs three groups in order in one detached job and stops at the first failure:
+
+* standard: forced `video_check` normal and deep (the exact `[verify]` commands and PASS prefix
+  corner-release uses for this episode), then `partN/{test_preflight,smoke,gates,exhaustive}.py`
+  ([verify] standard_tests in `corner.toml`).
+* episode: the episode's other `partN/test_*.py`, then the reviews its release config declares, run on
+  `out/partN/candidate.mp4`.
+* release: the release preflight below, then the release engine check on the candidate.
+
+Absent scripts are skipped, so the episode decides its own tests and reviews. A step passes on exit 0,
+and the video checks also need their PASS line in the first 4 KB, as corner-release requires. Output is
+one line when everything passes; on failure it shows the step, the command, the `file:line` and error, a
+short excerpt, the catalogue's repair commands and the step log. `--only standard,episode` suits
+mid-iteration work before a candidate exists; `--dry-run` prints the plan. The JSON report sits next to
+the job log, and `corner status N --brief` shows the last verdict.
+
+### Short development passes
+
+`corner verify N --changed` runs the standard and episode groups. Preview with `--dry-run`.
+For the shared checker’s standard invocation it validates separate normal and deep passes
+using the checker's own dependency, environment and GPU checks. Custom checker invocations,
+undeclared scripts, candidate reviews and release checks stay fresh. `--changed` refuses
+release groups and frozen episodes. Run `corner verify N --only standard,episode` before an
+expensive render and after relevant changes, then `corner verify N` (equivalently `--full`)
+on the checked candidate. These commands force both probes even after a development pass.
+
+An episode may opt deterministic scripts into reuse in `partN/verify-inputs.toml`. Use the
+group and name from `corner verify N --dry-run --json`. For example, a test reading an
+external asset tree and writing a report could declare
+
+    [checks."episode/test_props"]
+    inputs = ["media/props_part{n}"]
+    outputs = ["out/part{n}/verification/props.json"]
+    gpu = true
+
+Use project-relative files or directories, one or more inputs, and `outputs = []` for a
+test without outputs. Include every external dependency. The CLI adds `partN/`, `engine/`,
+`build_partN.sh`, command, interpreter and environment, plus EGL identity when requested.
+Missing or linked inputs, changed reports and unknown declarations cause a rerun. Receipts
+in the configured cache are written only after a stable pass. Revisit declarations when
+changing dependencies and omit tests with live or untracked inputs. `corner fork` leaves
+these choices to each new episode.
+
+### Read source in small pieces
+
+    corner inspect engine/wardrobe.py --outline
+    corner inspect engine/wardrobe.py --symbol hand
+    corner inspect engine/wardrobe.py --callers hand
+    corner inspect engine/wardrobe.py --changed
+
+Paths are project-relative. Inspection parses Python without importing it. Use `--summary`,
+`--imports`, qualified names, `--page 2` or `--budget 400` as needed. Budgets approximate
+three characters per token, with up to 12 source lines per text page. For longer functions
+`--json` puts the entire budgeted page in `content` without the line limit. Calls are syntactic
+matches in this file. Diffs use Git HEAD or `--base FILE.py`. Supply a previously seen
+`--if-sha PREFIX` (12–64 hex digits) to suppress unchanged source.
+
+### Review and preserve evidence
+
+    corner evidence N --check-audio
+    corner review N --shot ID --sheet
+    corner review N --frames 0,1,2 --crop 60,120,240,240
+    corner evidence N --archive-iteration first
+    corner review N --changes --compare previous --sheet
+    corner evidence N --snapshot second
+
+The default movie is `out/partN/candidate.mp4`. Candidate bytes must match its sidecar.
+Both commands accept `--movie` under the same episode output, `--board` instead of
+`partN/shots.json`, and `--checks` for a different engine report. Use the board for that
+edit, with contiguous zero-based `[start,end)` frames and unique shot IDs. Evidence
+requires a passing full decode for the movie SHA, shot count and frame count. Only review
+of an explicit preview can work without checks. A report describes recorded measurements.
+`--check-audio` evaluates loudness, peak and all three sync windows. `--check-delivery`
+checks approval, master and listed delivery checksums after release.
+
+Review lists matching pages beside `checks.json`. `--overview` samples shot midpoints,
+`--motion` uses recorded extrema and neighbors, and `--contacts --events FILE` accepts
+an array such as `[{"id":"touch","frame":12}]` or a JSON object with an `events` array.
+Add `--sheet` or `--crop X,Y,W,H` for a numbered PNG in `comparisons/`, 12 frames per
+`--page`. Extraction and comparison require FFmpeg, with ffprobe for crops.
+`--compare previous` selects the most recent distinct archived candidate by file time.
+Specify an explicit movie for another baseline. Comparison uses decoded frame hashes
+and timestamps at each index, with a separate audio difference flag. The CLI caches
+hash lists under `limits.cache_dir/review` by movie bytes, FFmpeg binary and options.
+It recomputes shot membership from the selected board. A retimed cut can change every
+later frame. `--json` includes ranges and shot IDs. Always inspect
+the whole movie and listen through the encode.
+
+Reports are read-only by default. `--snapshot LABEL` stores report text, JSON, board
+and checks in `verification/evidence/LABEL/`. `--archive-iteration LABEL` stores the
+same set plus candidate and sidecar in `iterations/LABEL/`. Both refuse existing labels.
+Preserve production inputs, creative notes and other evidence separately. Use `--dry-run`
+to preview paths without writes or decoding. These tools never approve or release.
+
+## release --preflight and explain: diagnose before the approval gate
+
+`corner release N --preflight [--sha SHA]` is read-only. It imports corner-release's own library and
+predicts its refusals for the current bytes: candidate and sidecar format, named or approved SHA, the
+live engine against `out/partN/verification/candidate-engine.json` (real source edits fail; bytecode
+in `engine/` is only a warning, because corner-release leaves `__pycache__` out of the record check and
+the seal), the sealed engine after promote, `source_hashes.json` written before promote (which flips
+`partN/run` to frozen mode), the source inventory, checker copies and arguments, review and rebuild
+scripts, pack and delivery leftovers, and earlier masters. Each finding prints the exact repair command
+with the real paths filled in, then `NEXT fix, then corner release N --preflight`.
+
+`corner explain` maps an error text, a `RESULT` line or a catalogue key to its cause and repair commands.
+With `--episode N` (or an episode found in the text) it checks the live project and prints only what is
+wrong now. `corner explain` alone lists every key; `-` reads the text from stdin.
+
+## status --brief and fork
+
+`corner status N --brief` is the three-line digest: stage and SHA, the running job or last verify and
+agent activity, and NEXT. `--brief --json` stays under 1.5 KB.
+
+`corner fork N --from M` starts a new episode with M's build, test and release wiring: `build_partN.sh`,
+`partN/run`, the storage and preserve guards, pinned requirements, the vendored runtime and the wiring
+keys of `partM/release.toml`, with `partM` and `Part M` identifiers rewritten to N. It never copies the
+story, script, storyboard, blocking, cameras, choreography, cast, references, tests, frozen trees or
+M's assertions about frames, takes, captions and words, and it never overwrites an existing file. Lines
+that name M's cast registry are listed as edit points. The file list is `[fork]` in `corner.toml`;
+story paths there are refused.
+
+## Examples
+
+    corner fork 14 --from 13 --dry-run
+    corner prompt produce 12
+    corner build 12 candidate --wait 240
+    corner build 12 candidate --detach
+    corner check 12 --deep
+    corner verify 12 --only standard,episode
+    corner verify 12
+    corner release 12 --preflight
+    corner explain "the live engine changed after the candidate was reviewed" --episode 12
+    corner gate 12 --sha "$(cut -d' ' -f1 out/part12/candidate.sha256)"
+    corner status 12 --brief
+    corner prompt release 12 --sha <approved SHA-256>
+    corner release 12 --sha <approved SHA-256> --from rebuild --until rebuild --detach
+    corner release 12 --status
+    corner metrics --episodes 5-10 --json
+
+Tabular data stays in `corner.toml`; command code lives in `cornerctl/commands/<name>.py`.
+The repair catalogue is `cornerctl/repairs.py`; the preflight probes are `cornerctl/preflight.py`.
+Tests: `/workspace/venv/bin/python3 -B -m unittest discover -s tests` (from this directory).

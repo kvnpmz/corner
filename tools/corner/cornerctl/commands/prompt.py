@@ -1,0 +1,121 @@
+"""prompt commands for planning, production, iteration and release."""
+
+import re
+from pathlib import Path
+
+from ..config import TOOL_ROOT
+from ..contract import Result
+from ..errors import RefusedError, UsageError
+from ..util import SHA_RE, sidecar_parts
+
+NAME = 'prompt'
+HELP = 'templates: plan | produce | iterate | release N'
+EXAMPLES = [
+    ('corner prompt plan 14', 'planning kickoff'),
+    ('corner prompt produce 14', 'production kickoff'),
+    ('corner prompt iterate 14 --notes @notes.txt', 'one more Tier 1 iteration'),
+    ('corner prompt release 14 --sha <sha>', 'release approval (checks the sidecar)'),
+]
+
+TEMPLATES = {
+    'plan': 'Plan The Corner Part {N}, following {ROOT}/PLAN_NEXT.md to the letter.',
+    'produce': (
+        'Make The Corner Part {N} by following {ROOT}/part{N}/PROMPT.md to the '
+        'letter, working autonomously until the checked full-resolution review '
+        'candidate is ready, then stop for my explicit SHA-256 approval.'),
+    'iterate': (
+        'Continue Part {N} as one more Tier 1 iteration only. Apply these notes: '
+        '{NOTES} Then re-render the candidate, refresh candidate.sha256, record '
+        'findings in out/part{N}/verification/review-notes.txt and stop at the '
+        'gate. Do not promote, pack, deliver or edit FILMMAKING.md or '
+        'PLAN_NEXT.md.'),
+    'release': (
+        'I approve Part {N} for release, SHA-256 {SHA}. Verify it, then complete '
+        'Tier 2 exactly as part{N}/PROMPT.md specifies.'),
+}
+
+
+def _template(name):
+    path = TOOL_ROOT / 'templates' / f'{name}.txt'
+    try:
+        return path.read_text().strip()
+    except OSError:
+        return TEMPLATES[name]
+
+
+def add_arguments(parser):
+    sub = parser.add_subparsers(dest='kind', required=True)
+
+    plan = sub.add_parser('plan', help='planning prompt')
+    plan.add_argument('episode', type=int)
+    plan.add_argument('--decision', action='append', default=[],
+                      help='fixed decision paragraph')
+
+    produce = sub.add_parser('produce', help='production kickoff prompt')
+    produce.add_argument('episode', type=int)
+
+    iterate = sub.add_parser('iterate', help='one more Tier 1 iteration prompt')
+    iterate.add_argument('episode', type=int)
+    iterate.add_argument('--notes', required=True,
+                         help='notes text or @file')
+
+    release = sub.add_parser('release', help='release approval prompt')
+    release.add_argument('episode', type=int)
+    release.add_argument('--sha', required=True, help='approved 64 hex SHA-256')
+    return parser
+
+
+def _notes_text(raw):
+    if raw.startswith('@'):
+        path = Path(raw[1:]).expanduser()
+        try:
+            return path.read_text().strip()
+        except OSError as exc:
+            raise UsageError(f'cannot read notes file {path}: {exc}')
+    return raw.strip()
+
+
+def run(args, ctx):
+    n = args.episode
+    kind = args.kind
+    root = str(ctx.project_root)
+    notes = ''
+    sha = ''
+    if kind == 'plan':
+        text = _template('plan').format(N=n, ROOT=root)
+        if args.decision:
+            text = text + '\n\n' + '\n\n'.join(args.decision)
+    elif kind == 'produce':
+        text = _template('produce').format(N=n, ROOT=root)
+    elif kind == 'iterate':
+        notes = _notes_text(args.notes)
+        text = _template('iterate').format(N=n, NOTES=notes)
+    elif kind == 'release':
+        sha = (args.sha or '').strip().lower()
+        if not SHA_RE.match(sha):
+            raise RefusedError('--sha must be exactly 64 hex characters',
+                               next_hint=f"corner prompt release {n} --sha <sha>")
+        sidecar = ctx.project_root / 'out' / f'part{n}' / 'candidate.sha256'
+        if not sidecar.is_file():
+            raise RefusedError(f'candidate sidecar is missing: out/part{n}/candidate.sha256',
+                               next_hint=f"corner build {n} candidate")
+        recorded, _rel = sidecar_parts(sidecar)
+        if sha != recorded:
+            raise RefusedError(
+                f'--sha {sha[:12]}… does not match out/part{n}/candidate.sha256 '
+                f'({(recorded or "missing")[:12]}…)')
+        text = _template('release').format(N=n, SHA=sha)
+    else:
+        raise UsageError(f'unknown prompt kind: {kind}')
+
+    summary = [text]
+    extra_fields = []
+    brief = ctx.project_root / f'part{n}' / 'PROMPT.md'
+    if kind in ('produce', 'iterate') and not brief.is_file():
+        summary.append(f"WARNING brief missing: part{n}/PROMPT.md does not exist yet")
+        extra_fields.append(('brief', 'missing'))
+    data = {'kind': kind, 'prompt': text}
+    if kind == 'release':
+        data['sha'] = sha
+    return Result(cmd=NAME, episode=n, summary=summary,
+                  extra_fields=extra_fields, data=data)

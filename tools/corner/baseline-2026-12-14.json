@@ -1,0 +1,1086 @@
+{
+ "measured_at": "2026-12-14T19:30Z",
+ "method": "/workspace/tools/corner/PLAN.md section 8 (metric definitions). Windows: P5 2026-12-12 22:30, P6 12-13 02:05, P7 12-13 15:25, P8 12-13 20:00, P9 12-13 23:10, P10 12-14 07:50, P11 12-14 11:30 (UTC); busy = union of message intervals with gaps < 300 s; human = typed user text excluding <turn-context> and Goose replays.",
+ "episodes": {
+  "P5": {
+   "ep": "P5",
+   "plan_active_min": 0,
+   "plan_input_M": 0.0,
+   "prod_active_min": 45,
+   "prod_turns": 2,
+   "prod_calls": 182,
+   "prod_input_M": 26.9,
+   "prod_output_k": 92,
+   "images": 148,
+   "compactions": 2,
+   "astra_usd": 4.0,
+   "busy_h": 1.4,
+   "human_msgs": 39,
+   "prod_turn_minutes": [
+    44,
+    1
+   ],
+   "prod_human_wait_min": 10,
+   "prod_model_gap_min": 36,
+   "prod_tool_wall_min": 4,
+   "prod_cached_M": 26.3,
+   "prod_peak_ctx_k": 297,
+   "prod_tool_calls_by_category": {
+    "media": 53,
+    "voice": 9,
+    "read": 27,
+    "other": 35,
+    "write": 19,
+    "render": 30,
+    "check": 4,
+    "wait": 1
+   },
+   "window": {
+    "wall_h": 3.58,
+    "busy_h": 1.38,
+    "human": 39,
+    "tokM": 15.49,
+    "cost": 3.98,
+    "by_category": {
+     "prod": {
+      "busy_h": 0.71,
+      "human": 2,
+      "sessions": [
+       "20261212_25"
+      ]
+     },
+     "plan": {
+      "busy_h": 0.26,
+      "human": 11,
+      "sessions": [
+       "20261212_22",
+       "20261212_23"
+      ]
+     },
+     "helper": {
+      "busy_h": 0.46,
+      "human": 18,
+      "sessions": [
+       "20261212_24"
+      ]
+     },
+     "tooling": {
+      "busy_h": 0.2,
+      "human": 8,
+      "sessions": [
+       "20261213_1",
+       "20261213_2"
+      ]
+     }
+    }
+   },
+   "sessions": {
+    "goose": {
+     "plan": [
+      "20261212_22",
+      "20261212_23"
+     ],
+     "prod": [
+      "20261212_25"
+     ],
+     "helper": [
+      "20261212_24"
+     ]
+    },
+    "codex": {
+     "prod": "01a26ca4-39e6-7eb3-9893-c5c3b4526fd0",
+     "other": [
+      "01a26c69-8adc-77c3-b430-21e38b508d55",
+      "01a26c88-da91-7fb3-b6ef-cd9da30de023"
+     ]
+    }
+   }
+  },
+  "P6": {
+   "ep": "P6",
+   "plan_active_min": 13,
+   "plan_input_M": 2.0,
+   "prod_active_min": 40,
+   "prod_turns": 1,
+   "prod_calls": 175,
+   "prod_input_M": 23.1,
+   "prod_output_k": 75,
+   "images": 59,
+   "compactions": 1,
+   "astra_usd": 11.9,
+   "busy_h": 1.8,
+   "human_msgs": 73,
+   "prod_turn_minutes": [
+    40
+   ],
+   "prod_human_wait_min": 0,
+   "prod_model_gap_min": 34,
+   "prod_tool_wall_min": 3,
+   "prod_cached_M": 22.8,
+   "prod_peak_ctx_k": 245,
+   "prod_tool_calls_by_category": {
+    "read": 37,
+    "media": 53,
+    "fn:spawn_agent": 3,
+    "check": 12,
+    "voice": 8,
+    "fn:send_message": 3,
+    "render": 17,
+    "write": 9,
+    "other": 15,
+    "release": 7,
+    "wait": 6
+   },
+   "window": {
+    "wall_h": 13.33,
+    "busy_h": 1.81,
+    "human": 73,
+    "tokM": 85.66,
+    "cost": 11.94,
+    "by_category": {
+     "prod": {
+      "busy_h": 0.66,
+      "human": 1,
+      "sessions": [
+       "20261213_6"
+      ]
+     },
+     "plan": {
+      "busy_h": 0.2,
+      "human": 13,
+      "sessions": [
+       "20261213_3",
+       "20261213_4"
+      ]
+     },
+     "helper": {
+      "busy_h": 1.48,
+      "human": 59,
+      "sessions": [
+       "20261213_5"
+      ]
+     }
+    }
+   },
+   "sessions": {
+    "goose": {
+     "plan": [
+      "20261213_3",
+      "20261213_4"
+     ],
+     "prod": [
+      "20261213_6"
+     ],
+     "helper": [
+      "20261213_5"
+     ]
+    },
+    "codex": {
+     "plan": [
+      "01a26d2a-3b6e-7b32-a9f9-246c37bae9d4",
+      "01a26d49-7c90-7393-a585-76dd1825ffe0"
+     ],
+     "prod": "01a26fa2-567c-7472-9ea5-43982daa8472"
+    }
+   }
+  },
+  "P7": {
+   "ep": "P7",
+   "plan_active_min": 6,
+   "plan_input_M": 0.8,
+   "prod_active_min": 107,
+   "prod_turns": 7,
+   "prod_calls": 508,
+   "prod_input_M": 72.8,
+   "prod_output_k": 204,
+   "images": 226,
+   "compactions": 4,
+   "astra_usd": 19.2,
+   "busy_h": 3.9,
+   "human_msgs": 193,
+   "prod_turn_minutes": [
+    40,
+    30,
+    23,
+    10,
+    0,
+    2,
+    2
+   ],
+   "prod_human_wait_min": 133,
+   "prod_model_gap_min": 86,
+   "prod_tool_wall_min": 13,
+   "prod_cached_M": 71.9,
+   "prod_peak_ctx_k": 245,
+   "prod_tool_calls_by_category": {
+    "read": 108,
+    "voice": 40,
+    "media": 54,
+    "render": 97,
+    "check": 86,
+    "write": 25,
+    "release": 32,
+    "other": 55
+   },
+   "window": {
+    "wall_h": 4.58,
+    "busy_h": 3.88,
+    "human": 193,
+    "tokM": 160.72,
+    "cost": 23.61,
+    "by_category": {
+     "prod": {
+      "busy_h": 1.85,
+      "human": 7,
+      "sessions": [
+       "20261213_8"
+      ]
+     },
+     "plan": {
+      "busy_h": 0.2,
+      "human": 8,
+      "sessions": [
+       "20261213_7"
+      ]
+     },
+     "helper": {
+      "busy_h": 2.91,
+      "human": 172,
+      "sessions": [
+       "20261213_5",
+       "20261213_9",
+       "20261213_11",
+       "20261213_13"
+      ]
+     },
+     "tooling": {
+      "busy_h": 0.64,
+      "human": 6,
+      "sessions": [
+       "20261213_10",
+       "20261213_12",
+       "20261213_14"
+      ]
+     }
+    }
+   },
+   "sessions": {
+    "goose": {
+     "plan": [
+      "20261213_7"
+     ],
+     "prod": [
+      "20261213_8"
+     ],
+     "helper": [
+      "20261213_5",
+      "20261213_9",
+      "20261213_11",
+      "20261213_13"
+     ]
+    },
+    "codex": {
+     "plan": [
+      "01a27006-365f-7e10-bc48-8e69944eddef"
+     ],
+     "prod": "01a2701d-615e-7b33-a510-9bb60da703c8"
+    }
+   }
+  },
+  "P8": {
+   "ep": "P8",
+   "plan_active_min": 12,
+   "plan_input_M": 1.0,
+   "prod_active_min": 105,
+   "prod_turns": 6,
+   "prod_calls": 539,
+   "prod_input_M": 78.7,
+   "prod_output_k": 193,
+   "images": 128,
+   "compactions": 3,
+   "astra_usd": 16.1,
+   "busy_h": 2.8,
+   "human_msgs": 146,
+   "prod_turn_minutes": [
+    39,
+    11,
+    12,
+    0,
+    22,
+    21
+   ],
+   "prod_human_wait_min": 10,
+   "prod_model_gap_min": 79,
+   "prod_tool_wall_min": 19,
+   "prod_cached_M": 78.1,
+   "prod_peak_ctx_k": 246,
+   "prod_tool_calls_by_category": {
+    "check": 90,
+    "voice": 32,
+    "render": 59,
+    "media": 63,
+    "write": 33,
+    "read": 133,
+    "other": 72,
+    "release": 42,
+    "wait": 6
+   },
+   "window": {
+    "wall_h": 3.17,
+    "busy_h": 2.79,
+    "human": 146,
+    "tokM": 163.31,
+    "cost": 16.08,
+    "by_category": {
+     "prod": {
+      "busy_h": 1.38,
+      "human": 4,
+      "sessions": [
+       "20261213_17"
+      ]
+     },
+     "plan": {
+      "busy_h": 0.4,
+      "human": 5,
+      "sessions": [
+       "20261213_16",
+       "20261213_20"
+      ]
+     },
+     "helper": {
+      "busy_h": 2.16,
+      "human": 136,
+      "sessions": [
+       "20261213_5",
+       "20261213_15",
+       "20261213_18"
+      ]
+     },
+     "meta": {
+      "busy_h": 0.09,
+      "human": 1,
+      "sessions": [
+       "20261213_19"
+      ]
+     }
+    }
+   },
+   "sessions": {
+    "goose": {
+     "plan": [
+      "20261213_16"
+     ],
+     "prod": [
+      "20261213_17"
+     ],
+     "helper": [
+      "20261213_15",
+      "20261213_18"
+     ]
+    },
+    "codex": {
+     "plan": [
+      "01a27105-e0d1-7720-bba6-86752cadd4b5"
+     ],
+     "prod": "01a27124-eb35-75f3-8ef7-46a2c4510ebb"
+    }
+   }
+  },
+  "P9": {
+   "ep": "P9",
+   "plan_active_min": 5,
+   "plan_input_M": 1.0,
+   "prod_active_min": 121,
+   "prod_turns": 8,
+   "prod_calls": 544,
+   "prod_input_M": 76.6,
+   "prod_output_k": 217,
+   "images": 153,
+   "compactions": 4,
+   "astra_usd": 23.9,
+   "busy_h": 7.5,
+   "human_msgs": 390,
+   "prod_turn_minutes": [
+    1,
+    1,
+    60,
+    21,
+    5,
+    8,
+    0,
+    24
+   ],
+   "prod_human_wait_min": 121,
+   "prod_model_gap_min": 88,
+   "prod_tool_wall_min": 25,
+   "prod_cached_M": 75.5,
+   "prod_peak_ctx_k": 246,
+   "prod_tool_calls_by_category": {
+    "read": 105,
+    "check": 149,
+    "media": 67,
+    "write": 21,
+    "other": 75,
+    "voice": 45,
+    "render": 53,
+    "release": 17
+   },
+   "window": {
+    "wall_h": 8.67,
+    "busy_h": 7.52,
+    "human": 390,
+    "tokM": 325.77,
+    "cost": 23.87,
+    "by_category": {
+     "prod": {
+      "busy_h": 2.06,
+      "human": 8,
+      "sessions": [
+       "20261213_24"
+      ]
+     },
+     "plan": {
+      "busy_h": 0.11,
+      "human": 9,
+      "sessions": [
+       "20261213_20",
+       "20261213_22",
+       "20261213_23"
+      ]
+     },
+     "helper": {
+      "busy_h": 5.87,
+      "human": 336,
+      "sessions": [
+       "20261213_15",
+       "20261213_21",
+       "20261214_12",
+       "20261214_15"
+      ]
+     },
+     "fix": {
+      "busy_h": 0.99,
+      "human": 8,
+      "sessions": [
+       "20261214_4",
+       "20261214_9",
+       "20261214_10",
+       "20261214_11"
+      ]
+     },
+     "meta": {
+      "busy_h": 0.94,
+      "human": 10,
+      "sessions": [
+       "20261214_2",
+       "20261214_3",
+       "20261214_5",
+       "20261214_6",
+       "20261214_7",
+       "20261214_8",
+       "20261214_16"
+      ]
+     },
+     "tooling": {
+      "busy_h": 0.47,
+      "human": 7,
+      "sessions": [
+       "20261214_1"
+      ]
+     },
+     "other": {
+      "busy_h": 0.14,
+      "human": 12,
+      "sessions": [
+       "20261214_13",
+       "20261214_14"
+      ]
+     }
+    }
+   },
+   "sessions": {
+    "goose": {
+     "plan": [
+      "20261213_23"
+     ],
+     "prod": [
+      "20261213_24"
+     ],
+     "helper": [
+      "20261213_21",
+      "20261214_15"
+     ],
+     "fix": [
+      "20261214_4",
+      "20261214_9",
+      "20261214_10",
+      "20261214_11"
+     ]
+    },
+    "codex": {
+     "plan": [
+      "01a271b6-a989-71b1-906a-c462842cb47c"
+     ],
+     "prod": "01a271c2-b743-7042-bf68-63189f6db6d1"
+    }
+   }
+  },
+  "P10": {
+   "ep": "P10",
+   "plan_active_min": 30,
+   "plan_input_M": 3.2,
+   "prod_active_min": 110,
+   "prod_turns": 3,
+   "prod_calls": 605,
+   "prod_input_M": 93.3,
+   "prod_output_k": 181,
+   "images": 111,
+   "compactions": 3,
+   "astra_usd": 24.3,
+   "busy_h": 3.0,
+   "human_msgs": 123,
+   "prod_turn_minutes": [
+    63,
+    18,
+    29
+   ],
+   "prod_human_wait_min": 27,
+   "prod_model_gap_min": 85,
+   "prod_tool_wall_min": 12,
+   "prod_cached_M": 92.4,
+   "prod_peak_ctx_k": 245,
+   "prod_tool_calls_by_category": {
+    "other": 88,
+    "voice": 31,
+    "render": 58,
+    "read": 95,
+    "media": 66,
+    "check": 108,
+    "write": 25,
+    "fn:send_message_to_user_async": 1,
+    "wait": 106,
+    "release": 14,
+    "fn:sleep": 7
+   },
+   "window": {
+    "wall_h": 3.67,
+    "busy_h": 3.0,
+    "human": 123,
+    "tokM": 174.83,
+    "cost": 25.81,
+    "by_category": {
+     "prod": {
+      "busy_h": 1.82,
+      "human": 3,
+      "sessions": [
+       "20261214_21"
+      ]
+     },
+     "plan": {
+      "busy_h": 0.47,
+      "human": 12,
+      "sessions": [
+       "20261214_18",
+       "20261214_19",
+       "20261214_20",
+       "20261214_22"
+      ]
+     },
+     "helper": {
+      "busy_h": 2.26,
+      "human": 106,
+      "sessions": [
+       "20261214_15"
+      ]
+     },
+     "meta": {
+      "busy_h": 0.16,
+      "human": 2,
+      "sessions": [
+       "20261214_17",
+       "20261214_23"
+      ]
+     }
+    }
+   },
+   "sessions": {
+    "goose": {
+     "plan": [
+      "20261214_18",
+      "20261214_19",
+      "20261214_20"
+     ],
+     "prod": [
+      "20261214_21"
+     ],
+     "helper": [
+      "20261214_15"
+     ]
+    },
+    "codex": {
+     "plan": [
+      "01a27390-8139-7f52-9dcf-7c971c0a1700",
+      "01a273b9-a419-7330-94c6-caf2740bb0d7",
+      "01a273bc-f8ca-7fe3-a016-86aa000a1062"
+     ],
+     "prod": "01a273ce-3379-7722-a0e8-fa979a4be6fa"
+    }
+   }
+  },
+  "P11": {
+   "ep": "P11",
+   "plan_active_min": 6,
+   "plan_input_M": 1.9,
+   "prod_active_min": 44,
+   "prod_turns": 1,
+   "prod_calls": 262,
+   "prod_input_M": 37.6,
+   "prod_output_k": 77,
+   "images": 70,
+   "compactions": 1,
+   "astra_usd": 0.2,
+   "busy_h": 1.7,
+   "human_msgs": 87,
+   "prod_turn_minutes": [
+    44
+   ],
+   "prod_human_wait_min": 0,
+   "prod_model_gap_min": 35,
+   "prod_tool_wall_min": 6,
+   "prod_cached_M": 37.1,
+   "prod_peak_ctx_k": 245,
+   "prod_tool_calls_by_category": {
+    "read": 48,
+    "other": 22,
+    "check": 58,
+    "render": 46,
+    "voice": 22,
+    "media": 34,
+    "write": 11,
+    "wait": 20
+   },
+   "window": {
+    "wall_h": 7.85,
+    "busy_h": 1.65,
+    "human": 87,
+    "tokM": 90.9,
+    "cost": 0.19,
+    "by_category": {
+     "prod": {
+      "busy_h": 0.3,
+      "human": 2,
+      "sessions": [
+       "20261214_24",
+       "20261214_34"
+      ]
+     },
+     "plan": {
+      "busy_h": 0.16,
+      "human": 8,
+      "sessions": [
+       "20261214_30",
+       "20261214_31"
+      ]
+     },
+     "helper": {
+      "busy_h": 1.15,
+      "human": 58,
+      "sessions": [
+       "20261214_15",
+       "20261214_26",
+       "20261214_27"
+      ]
+     },
+     "meta": {
+      "busy_h": 0.55,
+      "human": 10,
+      "sessions": [
+       "20261214_29",
+       "20261214_32",
+       "20261214_33"
+      ]
+     },
+     "tooling": {
+      "busy_h": 0.3,
+      "human": 9,
+      "sessions": [
+       "20261214_25",
+       "20261214_28"
+      ]
+     }
+    }
+   },
+   "sessions": {
+    "goose": {
+     "plan": [
+      "20261214_31"
+     ],
+     "prod": [
+      "20261214_34"
+     ],
+     "helper": [
+      "20261214_25",
+      "20261214_26",
+      "20261214_27"
+     ],
+     "preplan": [
+      "20261214_22"
+     ]
+    },
+    "codex": {
+     "plan": [
+      "01a275d3-13dc-7ab2-9211-c63d699cc841"
+     ],
+     "prod": "01a275dc-212c-7b72-9a5b-867fa58e204b",
+     "preplan": [
+      "01a273e2-9fdf-7fa1-9197-38e0c5425439"
+     ]
+    }
+   },
+   "partial": "Part 11 production was still running at 2026-12-14 19:30 UTC; its numbers are a lower bound."
+  }
+ },
+ "token_attribution_input_by_trigger": {
+  "P8": {
+   "poll_wait": {
+    "model_calls": 187,
+    "input_M": 30.65,
+    "share": 0.389
+   },
+   "read": {
+    "model_calls": 72,
+    "input_M": 10.02,
+    "share": 0.127
+   },
+   "other": {
+    "model_calls": 56,
+    "input_M": 7.3,
+    "share": 0.093
+   },
+   "render": {
+    "model_calls": 49,
+    "input_M": 7.19,
+    "share": 0.091
+   },
+   "media": {
+    "model_calls": 44,
+    "input_M": 6.49,
+    "share": 0.082
+   },
+   "check": {
+    "model_calls": 49,
+    "input_M": 6.16,
+    "share": 0.078
+   },
+   "release": {
+    "model_calls": 29,
+    "input_M": 4.52,
+    "share": 0.057
+   },
+   "voice": {
+    "model_calls": 24,
+    "input_M": 3.27,
+    "share": 0.042
+   },
+   "write": {
+    "model_calls": 23,
+    "input_M": 2.51,
+    "share": 0.032
+   },
+   "prompt": {
+    "model_calls": 6,
+    "input_M": 0.63,
+    "share": 0.008
+   }
+  },
+  "P9": {
+   "poll_wait": {
+    "model_calls": 229,
+    "input_M": 35.21,
+    "share": 0.46
+   },
+   "check": {
+    "model_calls": 83,
+    "input_M": 10.74,
+    "share": 0.14
+   },
+   "media": {
+    "model_calls": 50,
+    "input_M": 7.26,
+    "share": 0.095
+   },
+   "read": {
+    "model_calls": 50,
+    "input_M": 6.06,
+    "share": 0.079
+   },
+   "voice": {
+    "model_calls": 37,
+    "input_M": 4.97,
+    "share": 0.065
+   },
+   "other": {
+    "model_calls": 31,
+    "input_M": 4.2,
+    "share": 0.055
+   },
+   "render": {
+    "model_calls": 29,
+    "input_M": 3.77,
+    "share": 0.049
+   },
+   "release": {
+    "model_calls": 16,
+    "input_M": 2.13,
+    "share": 0.028
+   },
+   "write": {
+    "model_calls": 11,
+    "input_M": 1.48,
+    "share": 0.019
+   },
+   "prompt": {
+    "model_calls": 8,
+    "input_M": 0.8,
+    "share": 0.01
+   }
+  },
+  "P10": {
+   "poll_wait": {
+    "model_calls": 283,
+    "input_M": 44.73,
+    "share": 0.479
+   },
+   "check": {
+    "model_calls": 80,
+    "input_M": 12.43,
+    "share": 0.133
+   },
+   "read": {
+    "model_calls": 53,
+    "input_M": 8.09,
+    "share": 0.087
+   },
+   "other": {
+    "model_calls": 42,
+    "input_M": 6.37,
+    "share": 0.068
+   },
+   "media": {
+    "model_calls": 45,
+    "input_M": 6.08,
+    "share": 0.065
+   },
+   "render": {
+    "model_calls": 37,
+    "input_M": 5.02,
+    "share": 0.054
+   },
+   "voice": {
+    "model_calls": 24,
+    "input_M": 3.54,
+    "share": 0.038
+   },
+   "write": {
+    "model_calls": 17,
+    "input_M": 2.73,
+    "share": 0.029
+   },
+   "release": {
+    "model_calls": 13,
+    "input_M": 2.4,
+    "share": 0.026
+   },
+   "fn_sleep": {
+    "model_calls": 7,
+    "input_M": 1.47,
+    "share": 0.016
+   },
+   "prompt": {
+    "model_calls": 3,
+    "input_M": 0.28,
+    "share": 0.003
+   },
+   "fn_send_message_to_user_async": {
+    "model_calls": 1,
+    "input_M": 0.15,
+    "share": 0.002
+   }
+  },
+  "P11": {
+   "poll_wait": {
+    "model_calls": 84,
+    "input_M": 12.83,
+    "share": 0.289
+   },
+   "render": {
+    "model_calls": 41,
+    "input_M": 7.3,
+    "share": 0.165
+   },
+   "check": {
+    "model_calls": 55,
+    "input_M": 7.28,
+    "share": 0.164
+   },
+   "read": {
+    "model_calls": 46,
+    "input_M": 6.45,
+    "share": 0.145
+   },
+   "media": {
+    "model_calls": 40,
+    "input_M": 6.33,
+    "share": 0.143
+   },
+   "voice": {
+    "model_calls": 17,
+    "input_M": 2.15,
+    "share": 0.048
+   },
+   "write": {
+    "model_calls": 11,
+    "input_M": 1.66,
+    "share": 0.037
+   },
+   "other": {
+    "model_calls": 3,
+    "input_M": 0.34,
+    "share": 0.008
+   },
+   "prompt": {
+    "model_calls": 1,
+    "input_M": 0.01,
+    "share": 0.0
+   }
+  }
+ },
+ "render": {
+  "part10_full_render_s": 183.64,
+  "frames": 1702,
+  "resolution": "720x1280 MSAA4",
+  "preflight_normal_s": 26.5,
+  "preflight_deep_s": 31.7,
+  "candidate_build_total_min_approx": 10,
+  "source": "out/part10/verification/build.log + verification log mtimes"
+ },
+ "context_curve_P10": {
+  "median_ctx": 168375,
+  "mean_ctx": 154215,
+  "compactions_at_call": [
+   122,
+   264,
+   441
+  ],
+  "first_25_calls_ctx_k": [
+   21,
+   119
+  ]
+ },
+ "codex_tool_limits": {
+  "exec_command_yield_ms_max": 30000,
+  "write_stdin_empty_poll_ms": "5000-300000",
+  "exec_cell_default_yield_ms": 30000,
+  "default_max_output_tokens": 10000
+ },
+ "copy_forward": {
+  "part10_to_part11": {
+   "common_files": 37,
+   "identical": 6,
+   "similar_lines": 3219,
+   "lines_in_common_files": 3930,
+   "part11_loc": 3942
+  },
+  "part9_to_part10": {
+   "common_files": 34,
+   "similar_lines": 2782,
+   "of": 3976
+  },
+  "part8_to_part9": {
+   "common_files": 54,
+   "similar_lines": 5668,
+   "of": 7699
+  },
+  "identical_10_to_11": [
+   "characters/skip.py",
+   "coupe.py",
+   "district.py",
+   "tailor.py",
+   "transcribe.py",
+   "villa.py"
+  ],
+  "near_identical_ge_0_9": [
+   "company.py",
+   "food.py",
+   "eye_review.py",
+   "words.py",
+   "audition.py",
+   "inspect_edit.py",
+   "print.py",
+   "performance_review.py",
+   "study.py",
+   "plates.py",
+   "smoke.py"
+  ],
+  "episode_specific_lt_0_5": [
+   "acting.py",
+   "board.py",
+   "cut.py",
+   "readings.py",
+   "foley.py",
+   "exhaustive.py",
+   "characters/ex.py(new)",
+   "attack.py(new)",
+   "contact.py(new)",
+   "review_cut.py(new)"
+  ],
+  "loc": {
+   "part7": 5348,
+   "part8": 8012,
+   "part9": 9181,
+   "part10": 4409,
+   "part11": 3942,
+   "engine": 2383,
+   "frozen_engine_part10": 2383
+  }
+ },
+ "docs": {
+  "FILMMAKING.md_bytes": 33506,
+  "PROMPT_TEMPLATE.md_bytes": 8767,
+  "part11_PROMPT.md_bytes": 18515,
+  "P10_prod_prompt_chars": 44174,
+  "P9": 39814,
+  "P8": 46428,
+  "P7": 30151,
+  "P5": 60145,
+  "FILMMAKING_reads_in_P7_to_P11_prod": 21
+ },
+ "human_intents_all_sessions": {
+  "total": 926,
+  "prompt_draft": 162,
+  "story_qa": 102,
+  "progress": 101,
+  "recall_tooling": 71,
+  "release_git": 59,
+  "verify": 12,
+  "other": 419
+ },
+ "astra_cost_usd_total": 105.5,
+ "P10_per_turn": {
+  "T0_first_candidate": {
+   "minutes": 63,
+   "model_calls": 361,
+   "input_M": 52.0
+  },
+  "T1_one_audio_note": {
+   "minutes": 18,
+   "model_calls": 132,
+   "input_M": 20.4
+  },
+  "T2_release": {
+   "minutes": 29,
+   "model_calls": 112,
+   "input_M": 20.9
+  }
+ }
+}

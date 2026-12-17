@@ -1,0 +1,169 @@
+"""Index existing review pages and optionally extract a small numbered frame sheet."""
+
+import hashlib
+import json
+import os
+import subprocess
+import tempfile
+
+from .. import movie
+from ..contract import Result
+from ..errors import RefusedError, UsageError
+
+NAME = 'review'
+HELP = 'shot sheets, motion, changed frames and crops'
+EXAMPLES = [
+    ('corner review 15 --overview', 'shot samples and existing pages'),
+    ('corner review 15 --changes --compare previous', 'changed ranges and shots against an archive'),
+    ('corner review 15 --shot table --sheet', 'start, middle and last frame'),
+    ('corner review 15 --frames 2,10,20 --crop 60,120,240,240', 'numbered crop sheet'),
+    ('corner review 15 --motion --sheet', 'motion extrema with adjacent frames'),
+    ('corner review 15 --contacts --events part15/contacts.json', 'episode-defined events'),
+    ('corner review 15 --movie out/part15/workprint.mp4 --page 2', 'next 12 samples'),
+]
+
+
+def add_arguments(parser):
+    movie.arguments(parser)
+    modes = parser.add_mutually_exclusive_group()
+    for flag in ('overview', 'motion', 'changes', 'contacts'):
+        modes.add_argument('--' + flag, action='store_true')
+    modes.add_argument('--shot', metavar='ID')
+    modes.add_argument('--frames', metavar='F,...')
+    parser.add_argument('--events', help='contact/event JSON with frame numbers')
+    parser.add_argument('--sheet', action='store_true', help='write numbered PNG under comparisons/')
+    parser.add_argument('--crop', metavar='X,Y,W,H', help='pixel region, implies --sheet')
+    parser.add_argument('--page', type=int, default=1)
+    return parser
+
+
+def _numbers(value):
+    try:
+        return [int(s) for s in value.split(',')]
+    except ValueError:
+        raise UsageError('expected comma-separated integers') from None
+
+
+def _samples(args, clip):
+    if args.events and not args.contacts:
+        raise UsageError('--events requires --contacts')
+    if args.frames is not None:
+        return _numbers(args.frames)
+    if args.shot is not None:
+        shot = clip.shots.get(args.shot)
+        if not shot:
+            raise UsageError('unknown shot, choose from ' + ', '.join(clip.shots)[:160])
+        a, b = shot['start'], shot['end']
+        return [a, (a + b) // 2, b - 1]
+    if args.motion:
+        extrema = clip.metrics.get('noncut_extrema_frame_value', {}).get('motion')
+        if not extrema:
+            raise RefusedError('need recorded motion extrema for this movie')
+        clip.data['motion'] = extrema
+        clip.lines.append(f'Motion min/max (frame, value) {extrema}')
+        return [i for frame, _ in extrema for i in range(max(0, frame - 1), min(clip.count, frame + 2))]
+    if args.contacts:
+        path = clip.root / args.events if args.events else clip.part / 'contacts.json'
+        events = movie.read(movie.inside(clip.root, path))
+        if isinstance(events, dict):
+            events = events.get('events')
+        if not isinstance(events, list) or not events or not all(isinstance(e, dict) for e in events):
+            raise UsageError('expected an array of events with integer frame fields')
+        clip.files['events'] = clip.rel(path)
+        return [e.get('frame') for e in events]
+    if args.changes:
+        ranges = clip.data.get('comparison', {}).get('ranges', [])
+        return [i for shot in clip.shots.values() for start, end in ranges
+                for a, b in [(max(start, shot['start']), min(end, shot['end']))]
+                if a < b for i in (a, (a + b) // 2, b - 1)]
+    return [(s['start'] + s['end']) // 2 for s in clip.shots.values()]
+
+
+def _pages(clip, frames):
+    if clip.checks is None:
+        return
+    index = clip.checks.parent / 'pages.json'
+    if not index.is_file():
+        return
+    pages = movie.read(movie.inside(clip.out, index))
+    if not isinstance(pages, dict):
+        return
+    found = {}
+    for name, numbers in pages.items():
+        path = index.parent / name
+        if (path.parent == index.parent and path.is_file() and not path.is_symlink()
+                and isinstance(numbers, list) and any(f in numbers for f in frames)):
+            found[name] = [f for f in frames if f in numbers]
+    if found:
+        clip.files['index'] = clip.rel(index)
+        clip.data['pages_for_frames'] = found
+        clip.lines.append('Pages beside checks • ' + ', '.join(list(found)[:6])[:180])
+
+
+def _sheet(clip, frames, region, dry_run):
+    if not frames:
+        clip.lines.append('No selected frames to extract')
+        return
+    filters = ['select=' + '+'.join(f'eq(n\\,{f})' for f in frames)]
+    if region is not None:
+        crop = _numbers(region)
+        if len(crop) != 4 or min(crop) < 0 or min(crop[2:]) < 1:
+            raise UsageError('expected a positive crop within the video, X,Y,W,H')
+        x, y, w, h = crop
+        if not dry_run:
+            probe = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
+                                             '-show_entries', 'stream=width,height', '-of', 'json',
+                                             str(clip.path)], timeout=15)
+            size = json.loads(probe)['streams'][0]
+            if x + w > size['width'] or y + h > size['height']:
+                raise UsageError('crop falls outside the video')
+        filters.append(f'crop={w}:{h}:{x}:{y}:exact=1')
+        clip.data['crop'] = crop
+    filters.append('scale=360:360:force_original_aspect_ratio=decrease')
+    filters += [f"drawtext=text={f}:x=4:y=4:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.8:"
+                f"enable='eq(n,{i})'" for i, f in enumerate(frames)]
+    columns = min(4, len(frames))
+    filters.append(f'tile={columns}x{(len(frames) + columns - 1) // columns}:nb_frames={len(frames)}:padding=2')
+    vf = ','.join(filters)
+    key = hashlib.sha256(vf.encode()).hexdigest()[:12]
+    dest = clip.destination('comparisons', f'review-{clip.sha[:12]}-{key}.png')
+    clip.files['sheet'] = clip.rel(dest)
+    clip.lines.append(('Planned sheet ' if dry_run else 'Sheet ') + clip.rel(dest))
+    if dry_run:
+        return
+    png = movie.ffmpeg(clip.path, ['-vf', vf, '-frames:v', '1', '-threads:v', '1', '-c:v', 'png',
+                                   '-f', 'image2pipe', '-'])
+    if not png.startswith(b'\x89PNG'):
+        raise RefusedError('could not extract selected frames')
+    clip.unchanged()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=dest.parent) as tmp:
+        tmp.write(png)
+        tmp.flush()
+        try:
+            os.link(tmp.name, dest)
+        except FileExistsError:
+            if dest.read_bytes() != png:
+                raise RefusedError('a different sheet exists at the target, preserving it')
+
+
+def run(args, ctx):
+    if args.changes and not args.compare:
+        args.compare = 'previous'
+    clip = movie.Movie(args, ctx)
+    selected = _samples(args, clip)
+    if any(type(f) is not int or not 0 <= f < clip.count for f in selected):
+        raise UsageError(f'frame outside 0..{clip.count - 1}')
+    selected = sorted(set(selected))
+    pages = max(1, (len(selected) + 11) // 12)
+    if not 1 <= args.page <= pages:
+        raise UsageError(f'expected --page 1..{pages}')
+    frames = selected[(args.page - 1) * 12:args.page * 12]
+    ids = {f: name for name, s in clip.shots.items() for f in frames if s['start'] <= f < s['end']}
+    clip.data.update(selected=frames, shot_ids=ids, page=args.page, pages=pages)
+    if frames:
+        clip.lines.append(f'Samples {args.page}/{pages} • ' + ', '.join(f'{f} {ids[f]}' for f in frames)[:240])
+        _pages(clip, frames)
+    if args.sheet or args.crop is not None:
+        _sheet(clip, frames, args.crop, args.dry_run)
+    return Result(NAME, args.episode, summary=clip.lines, data=clip.data, artifacts=clip.files)

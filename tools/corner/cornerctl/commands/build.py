@@ -1,0 +1,38 @@
+"""build command: run build_partN.sh MODE with log capture and digest."""
+
+from ..contract import Result
+from ..errors import EnvError
+from ..runner import run_job_command
+
+NAME = 'build'
+HELP = 'run build_partN.sh MODE; detached log + digest'
+EXAMPLES = [
+    ('corner build 14 candidate', 'render and check the candidate; waits up to 240 s'),
+    ('corner build 14 prep --wait 120', 'one wrapper mode; rerun to attach while running'),
+    ('corner build 14 candidate --detach', 'start and return at once'),
+    ('corner build 14 workprint --dry-run', 'show the command only'),
+]
+
+
+def add_arguments(parser):
+    parser.add_argument('episode', type=int, help='episode number')
+    parser.add_argument('mode', help='build_partN.sh mode, for example candidate')
+    parser.add_argument('args', nargs='*', help='arguments passed to the mode')
+    parser.add_argument('--wait', type=int, default=None,
+                        help='seconds to wait before returning running (default 240)')
+    parser.add_argument('--detach', action='store_true', help='start and return at once')
+    parser.add_argument('--dry-run', action='store_true', help='plan only')
+    return parser
+
+
+def run(args, ctx):
+    n = args.episode
+    wrapper = ctx.cfg['project']['wrapper'].format(n=n)
+    wrapper_path = ctx.project_root / wrapper
+    if not wrapper_path.is_file():
+        raise EnvError(f'wrapper not found: {wrapper_path}',
+                       next_hint=f"write {wrapper} in {ctx.project_root}")
+    command = ['bash', wrapper, args.mode, *args.args]
+    return run_job_command(
+        ctx, n, 'build', args.mode, command, args.wait,
+        detach=args.detach, dry_run=args.dry_run)

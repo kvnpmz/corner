@@ -1,0 +1,54 @@
+[project]
+root = "/workspace/films/ps2/corner"
+venv_python = "/workspace/venv/bin/python3"
+checker = "/workspace/tools/video_check.py"
+release_tool = "/workspace/tools/corner/release/corner-release"
+wrapper = "build_part{n}.sh"
+repo_map = "repo_map.py"
+
+[limits]
+output_lines = 15
+status_lines = 20
+metrics_lines = 25
+error_excerpt_lines = 20
+error_excerpt_bytes = 2048
+build_wait_seconds = 240
+max_wait_seconds = 280
+lock_dir = "/dev/shm/corner-locks"
+log_dir = "/dev/shm/corner-logs"
+cache_dir = "/dev/shm/corner-cache"
+
+[metrics]
+baseline = "/workspace/tools/corner/baseline-2026-12-14.json"
+sessions = "/workspace/tools/corner/metrics/sessions.toml"
+episodes_jsonl = "/workspace/tools/corner/metrics/episodes.jsonl"
+goose_db = "/root/.local/share/goose/sessions/sessions.db"
+codex_dir = "/root/.codex/sessions"
+codex_index = "/root/.codex/session_index.jsonl"
+goose_cutoff = "2026-12-12 22:00"
+
+[doctor]
+blender = "/workspace/tools/blender/current/blender"
+raea = "/workspace/tools/raea-dist/raea/bin/raea"
+
+[targets]
+poll_share = 0.10
+production_calls = 350
+production_input_M = 45.0
+human_msgs = 40
+prod_active_min = 50
+
+[verify]
+# corner verify N: standard group = forced video checks + these part{n}/<name>.py scripts
+# when present; the episode group adds part{n}/test_*.py and the release config's reviews.
+standard_tests = ["test_preflight", "smoke", "gates", "exhaustive"]
+script_command = ["sh", "part{n}/run", "{script}"]
+step_timeout_seconds = 1800
+excerpt_lines = 8
+
+[fork]
+# corner fork N --from M copies build/test/release wiring only, renaming partM -> partN.
+# Story, storyboard, blocking, cameras, choreography, cast and tests are never copied.
+files = ["build_part{n}.sh", "part{n}/run", "part{n}/storage.py", "part{n}/preserve.sh", "part{n}/requirements.txt"]
+dirs = ["part{n}/runtime"]
+release_config = "part{n}/release.toml"

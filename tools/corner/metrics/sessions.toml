@@ -1,0 +1,86 @@
+# Session map and window starts, seeded from baseline-2026-12-14.json
+# (episodes.PN.sessions and the window starts recorded in its method text).
+
+[windows]
+P5 = "2026-12-12 22:30"
+P6 = "2026-12-13 02:05"
+P7 = "2026-12-13 15:25"
+P8 = "2026-12-13 20:00"
+P9 = "2026-12-13 23:10"
+P10 = "2026-12-14 07:50"
+P11 = "2026-12-14 11:30"
+P12 = "2026-12-14 22:38"
+
+[episodes.P5.sessions.codex]
+prod = "01a26ca4-39e6-7eb3-9893-c5c3b4526fd0"
+other = ["01a26c69-8adc-77c3-b430-21e38b508d55", "01a26c88-da91-7fb3-b6ef-cd9da30de023"]
+
+[episodes.P5.sessions.goose]
+plan = ["20261212_22", "20261212_23"]
+prod = ["20261212_25"]
+helper = ["20261212_24"]
+
+[episodes.P6.sessions.codex]
+prod = "01a26fa2-567c-7472-9ea5-43982daa8472"
+plan = ["01a26d2a-3b6e-7b32-a9f9-246c37bae9d4", "01a26d49-7c90-7393-a585-76dd1825ffe0"]
+
+[episodes.P6.sessions.goose]
+plan = ["20261213_3", "20261213_4"]
+prod = ["20261213_6"]
+helper = ["20261213_5"]
+
+[episodes.P7.sessions.codex]
+prod = "01a2701d-615e-7b33-a510-9bb60da703c8"
+plan = ["01a27006-365f-7e10-bc48-8e69944eddef"]
+
+[episodes.P7.sessions.goose]
+plan = ["20261213_7"]
+prod = ["20261213_8"]
+helper = ["20261213_5", "20261213_9", "20261213_11", "20261213_13"]
+
+[episodes.P8.sessions.codex]
+prod = "01a27124-eb35-75f3-8ef7-46a2c4510ebb"
+plan = ["01a27105-e0d1-7720-bba6-86752cadd4b5"]
+
+[episodes.P8.sessions.goose]
+plan = ["20261213_16"]
+prod = ["20261213_17"]
+helper = ["20261213_15", "20261213_18"]
+
+[episodes.P9.sessions.codex]
+prod = "01a271c2-b743-7042-bf68-63189f6db6d1"
+plan = ["01a271b6-a989-71b1-906a-c462842cb47c"]
+
+[episodes.P9.sessions.goose]
+plan = ["20261213_23"]
+prod = ["20261213_24"]
+helper = ["20261213_21", "20261214_15"]
+fix = ["20261214_4", "20261214_9", "20261214_10", "20261214_11"]
+
+[episodes.P10.sessions.codex]
+prod = "01a273ce-3379-7722-a0e8-fa979a4be6fa"
+plan = ["01a27390-8139-7f52-9dcf-7c971c0a1700", "01a273b9-a419-7330-94c6-caf2740bb0d7", "01a273bc-f8ca-7fe3-a016-86aa000a1062"]
+
+[episodes.P10.sessions.goose]
+plan = ["20261214_18", "20261214_19", "20261214_20"]
+prod = ["20261214_21"]
+helper = ["20261214_15"]
+
+[episodes.P11.sessions.codex]
+prod = "01a275dc-212c-7b72-9a5b-867fa58e204b"
+plan = ["01a275d3-13dc-7ab2-9211-c63d699cc841"]
+preplan = ["01a273e2-9fdf-7fa1-9197-38e0c5425439"]
+
+[episodes.P11.sessions.goose]
+plan = ["20261214_31"]
+prod = ["20261214_34"]
+helper = ["20261214_25", "20261214_26", "20261214_27"]
+preplan = ["20261214_22"]
+
+[episodes.P12.sessions.codex]
+prod = "01a276c5-609f-7c71-9e02-5b1e6248dee6"
+plan = ["01a276b5-93aa-7be0-be4d-9f53e8e239bb"]
+
+[episodes.P12.sessions.goose]
+plan = ["20261214_41"]
+prod = ["20261214_42"]
