@@ -1,0 +1,60 @@
+# Forked from part14/release.toml by corner fork on 2026-12-16: release wiring only.
+# Not copied: the title, Part 14 assertions (frames, takes, captions, words),
+# clip ranges and iteration stamps. Add Part 15 checks once its story exists.
+
+[verify]
+checker_shared = "/workspace/tools/video_check.py"
+video_check = ["sh", "part15/run", "{checker}", "part15", "--root", "{root}", "--force"]
+video_check_deep = ["sh", "part15/run", "{checker}", "part15", "--root", "{root}", "--force", "--deep"]
+
+[[verify.reviews]]
+name = "gates"
+script = "part15/gates.py"
+required = true
+command = ["sh", "part15/run", "part15/gates.py"]
+
+[[verify.reviews]]
+name = "captions"
+script = "part15/captions_check.py"
+required = true
+command = ["sh", "part15/run", "part15/captions_check.py"]
+
+[[verify.reviews]]
+name = "opening"
+script = "part15/opening.py"
+required = true
+command = ["sh", "part15/run", "part15/opening.py", "{master}"]
+
+[[verify.reviews]]
+name = "performance"
+script = "part15/performance_review.py"
+required = true
+command = ["sh", "part15/run", "part15/performance_review.py", "{master}"]
+
+[[verify.reviews]]
+name = "eyes"
+script = "part15/eye_review.py"
+required = true
+command = ["sh", "part15/run", "part15/eye_review.py", "{master}"]
+
+[[verify.reviews]]
+name = "sightlines"
+script = "part15/sightlines.py"
+required = true
+command = ["sh", "part15/run", "part15/sightlines.py", "{master}"]
+
+[pack]
+extra_sources = ["out/part15/compare.json", "out/part15/ensemble.json", "out/part15/trials.json"]
+
+[rebuild]
+commands = [
+  ["sh", "-ec", "test -f input-manifest.json && test ! -e engine && test ! -e out/part15.mp4 && test ! -e out/part15/candidate.mp4"],
+  ["bash", "build_part15.sh", "prep"],
+  ["sh", "part15/run", "out/part15/checker/tools/video_check.py", "part15", "--root", ".", "--force"],
+  ["sh", "part15/run", "out/part15/checker/tools/video_check.py", "part15", "--root", ".", "--deep", "--force"],
+  ["sh", "part15/run", "part15/test_preflight.py", "-v"],
+  ["sh", "part15/run", "part15/smoke.py"],
+  ["sh", "part15/run", "part15/exhaustive.py"],
+  ["sh", "part15/run", "part15/print.py", "out/part15/candidate.mp4", "720", "4"],
+  ["sha256sum", "-c", "out/part15/candidate.sha256"],
+]

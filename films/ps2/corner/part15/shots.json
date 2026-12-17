@@ -1,0 +1,114 @@
+{
+ "fps": 30,
+ "rate": 48000,
+ "frames": 309,
+ "shots": [
+  {
+   "id": "table",
+   "start": 0,
+   "end": 26,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "action": "Two cups. Gus turns first, Marv is still looking down.",
+   "lines": [
+    "ask"
+   ],
+   "speakers": [
+    "G"
+   ]
+  },
+  {
+   "id": "ask",
+   "start": 26,
+   "end": 67,
+   "visible": [
+    "G"
+   ],
+   "action": "Lift a brow under the crown, look across.",
+   "lines": [
+    "ask"
+   ],
+   "speakers": [
+    "G"
+   ]
+  },
+  {
+   "id": "price",
+   "start": 67,
+   "end": 114,
+   "visible": [
+    "M"
+   ],
+   "action": "A late survey from the suit to the crown.",
+   "lines": [
+    "price"
+   ],
+   "speakers": [
+    "M"
+   ]
+  },
+  {
+   "id": "light",
+   "start": 114,
+   "end": 156,
+   "visible": [
+    "G"
+   ],
+   "action": "A modest shrug, then check the light.",
+   "lines": [
+    "light"
+   ],
+   "speakers": [
+    "G"
+   ]
+  },
+  {
+   "id": "cake",
+   "start": 156,
+   "end": 208,
+   "visible": [
+    "M"
+   ],
+   "action": "Offer the icing for inspection.",
+   "lines": [
+    "cake"
+   ],
+   "speakers": [
+    "M"
+   ]
+  },
+  {
+   "id": "pattern",
+   "start": 208,
+   "end": 268,
+   "visible": [
+    "G"
+   ],
+   "action": "Track the lapel and look up.",
+   "lines": [
+    "pattern"
+   ],
+   "speakers": [
+    "G"
+   ]
+  },
+  {
+   "id": "button",
+   "start": 268,
+   "end": 309,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "action": "Marv inspects the pattern. Hold on the pair.",
+   "lines": [
+    "pattern"
+   ],
+   "speakers": [
+    "G"
+   ]
+  }
+ ]
+}

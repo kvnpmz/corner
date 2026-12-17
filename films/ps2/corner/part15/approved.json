@@ -1,0 +1,27 @@
+{
+ "ask": [
+  "main",
+  "audio/vo/cache/javert-e1cba7d93e07698221dff746.wav",
+  "77f4356409407b49f9413af44763ef880f48e2e8cf1b523a7ca6a899cb61613d"
+ ],
+ "price": [
+  "other",
+  "audio/vo/cache/jean-5150a3aeae65cb135f51cf81.wav",
+  "2da49a4be633cf80f8357fc3e64ace419a92aa098a82dfd50d093e3dc4e797ed"
+ ],
+ "light": [
+  "main",
+  "audio/vo/cache/javert-26339495050ccf27c87b819f.wav",
+  "e385ec4c98cbf7e3fa728ef04d3e6aff1b8b8c71ed43294b44d3ca31438f8bbb"
+ ],
+ "cake": [
+  "other",
+  "audio/vo/cache/jean-70fd2bc22769b1966c1cf8df.wav",
+  "08bd0e5b970af3131dfb3c63e373e0dd8e2054e1f78e3ef261115c54bdc30026"
+ ],
+ "pattern": [
+  "main",
+  "audio/vo/cache/javert-a87ca57718b390ea5759999b.wav",
+  "0934e32c45685fabf03bcad72fdce09ac0af1fde775d79b4681a41386cbcc88f"
+ ]
+}
