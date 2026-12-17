@@ -44,6 +44,7 @@ PRUNE_PREFIXES = (
     "test/inkwell",
     "test/opus55_style",
     "test/sunbreak",
+    "test/v5_direct_720p",
     "test/afterrain/v2",
     "test/afterrain/v3",
     "test/afterrain/src",

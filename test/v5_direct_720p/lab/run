@@ -1,0 +1,41 @@
+#!/bin/sh
+# lab/run COPY NAME script [args...]   run one gated measurement inside v4/, v5/, v6/ or stage/.
+# An argument written as @ becomes NAME.  If a render from another session overlaps, the gate
+# stops this run only and it is repeated as NAME_r2, NAME_r3 and so on; the stopped attempts
+# keep their logs.  With LAB_REPEAT_REST=SECONDS a repeat waits that long first, so that it
+# starts as rested as the attempt it replaces.  The copy's own part15/run wrapper sets the
+# production environment.
+# Standard output goes to results/gate/NAME.log with the gate record beside it.
+set -eu
+lab=$(cd "$(dirname "$0")/.." && pwd -P)
+copy=$1; base=$2; shift 2
+case "$copy" in v4|v5|v6|stage) ;; *) echo "copy must be v4, v5, v6 or stage" >&2; exit 2 ;; esac
+mkdir -p "$lab/results/gate"
+cd "$lab/$copy"
+# A bytecode cache in one copy would shorten that copy's imports. Both copies run without one.
+test -z "$(find . -name __pycache__ -print -quit)" || { echo "$copy holds a __pycache__; remove it first" >&2; exit 2; }
+attempt=1
+while :; do
+  name=$base; test "$attempt" -eq 1 || name="${base}_r$attempt"
+  log="$lab/results/gate/$name.log"
+  test ! -e "$log" || { echo "$name already used" >&2; exit 2; }
+  set --  "$@" "#end#"
+  while :; do
+    arg=$1; shift
+    test "$arg" != "#end#" || break
+    test "$arg" != "@" || arg=$name
+    test "$attempt" -eq 1 || case "$arg" in "$base"|"${base}_r$((attempt-1))") arg=$name ;; esac
+    set -- "$@" "$arg"
+  done
+  set +e
+  python3 -B "$lab/lab/gate.py" "$lab/results/gate/$name.json" -- sh part15/run "$@" >"$log" 2>&1
+  code=$?
+  set -e
+  if [ "$code" -ne 75 ]; then
+    echo "[$name] exit $code"; tail -n 2 "$log" | cut -c1-900
+    exit $code
+  fi
+  echo "[$name] overlapped another session's render; repeating" >&2
+  attempt=$((attempt+1))
+  test -z "${LAB_REPEAT_REST:-}" || sleep "$LAB_REPEAT_REST"
+done

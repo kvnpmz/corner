@@ -1,0 +1,162 @@
+--- v4/part15/play.py
++++ v5/part15/play.py
+@@ -24,8 +24,13 @@
+ GL_SAMPLE_SHADING = 0x8C36
+ 
+ 
++def internal(width, samples):
++    """V5 lights the frame at delivery size. CORNER_SUPERSAMPLE=1 restores V4's 3:2 lit frame."""
++    return width * 3 // 2 if samples and os.getenv("CORNER_SUPERSAMPLE") else width
++
++
+ def setup(width=720, samples=4):
+-    """Internal width, delivered width and multisampling of the light step."""
++    """Delivered width and multisampling of the light step."""
+     make_cast()
+     return open_stage(width, samples)
+ 
+@@ -62,7 +67,7 @@
+ def open_stage(width, samples):
+     global scope, fixed
+     assert ENGINE == HERE.parent / "engine"
+-    scope = look.Look(width*3//2 if samples else width, deliver=width, samples=samples,
++    scope = look.Look(internal(width, samples), deliver=width, samples=samples,
+                       episode=EPISODE, samplers=men.SAMPLERS, tiled=not os.getenv("CORNER_UNTILED"))
+     if samples:
+         ctx = scope.ctx
+--- v4/part15/table_render.py
++++ v5/part15/table_render.py
+@@ -192,7 +192,7 @@
+             scenes = map(scene, range(count))
+         scope = play.open_stage(width, samples)
+         scope.reused_maps = reused
+-        assert scope.samples == samples and scope.w == (width * 3 // 2 if samples else width)
++        assert scope.samples == samples and scope.w == play.internal(width, samples)
+         if observe:
+             scenes = map(observe, scenes)
+         frames = images(scope, scenes, depth, packed_rgb=packed_rgb or encoder is encode.encode)
+--- v4/engine/look.py
++++ v5/engine/look.py
+@@ -26,6 +26,9 @@
+ HERE = Path(__file__).resolve().parent
+ CELLS = (144, 256)
+ CLEAR = (0.21, 0.24, 0.35)
++# Iris Xe fast path by lit size: the rows one workgroup writes and the rows each invocation
++# takes. A workgroup is 40 pixels wide with a border as wide as that size's soft-focus radius.
++TILES = {(1080, 1920): (30, 10), (720, 1280): (32, 8)}
+ GL_RENDERBUFFER = 0x8D41
+ GL_DEPTH24_STENCIL8 = 0x88F0
+ GL_FRAMEBUFFER = 0x8D40
+@@ -102,8 +105,9 @@
+     samples  multisampling of the light step.  0 is the study's own configuration.
+     episode  GLSL for the episode's own materials (see `light.glsl`), with the names of any
+              samplers it declares in `samplers`.
+-    tiled    use the Iris Xe fast path at 1080 x 1920 with four samples. One workgroup
+-             grades 40 x 30 pixels plus the five-pixel border needed for both blur passes.
++    tiled    use the Iris Xe fast path with four samples at a size listed in TILES. One
++             workgroup grades 40 x 30 pixels plus a five-pixel border at 1080 x 1920, or
++             40 x 32 plus a four-pixel border at 720 x 1280, enough for both blur passes.
+     """
+ 
+     def __init__(self, width, deliver=None, samples=0, episode=None, samplers=(), ctx=None, *, tiled=False):
+@@ -115,7 +119,7 @@
+             assert light.count("// EPISODE\n") == 1
+             light = light.replace("// EPISODE\n", "#define EPISODE\n" + episode + "\n")
+         self.shader = ctx.program(vertex_shader=VERTEX, fragment_shader=light)
+-        self.tiled = (tiled and (w, h, samples) == (1080, 1920, 4)
++        self.tiled = (tiled and samples == 4 and (w, h) in TILES
+                       and ctx.version_code >= 430 and "Iris" in ctx.info["GL_RENDERER"]
+                       and "Xe" in ctx.info["GL_RENDERER"])
+         self.shaders = [self.shader]
+@@ -248,11 +252,16 @@
+         self.stage[2][0]["other"] = 3
+         focus = gaussian(w / 720 * 0.82)
+         if self.tiled:
+-            assert focus[1] == 5 and w % 40 == h % 30 == 0
+-            self.tile = ctx.compute_shader("#version 430\n#define STAGE 3\n#define TILE\n" + source)
++            rows, local = TILES[w, h]
++            reach = focus[1]
++            assert w % 40 == h % rows == rows % local == (rows + 2 * reach) % local == 0
++            assert (rows + 2 * reach) * (40 + 2 * reach) * 16 <= 32768
++            sizes = f"#define ROWS {rows}\n#define LOCAL {local}\n#define REACH {reach}\n"
++            self.tile = ctx.compute_shader("#version 430\n#define STAGE 3\n#define TILE\n" + sizes + source)
+             self.tile["src"], self.tile["glow"], self.tile["full"] = 2, 3, (w, h)
+-            self.tile["kernel"].write(focus[0][:6])
+-            self.tile["radius"] = focus[1]
++            self.tile["kernel"].write(focus[0][: reach + 1])
++            self.tile["radius"] = reach
++            self.groups = w // 40, h // rows
+         else:
+             self.stage[3][0]["glow"] = 3
+             for k in (4, 5):
+@@ -273,7 +282,7 @@
+             self.lit.use(2)
+             self.glow[1][0].use(3)
+             self.final[1][0].bind_to_image(0, read=False, write=True)
+-            self.tile.run(self.w // 40, self.h // 30)
++            self.tile.run(*self.groups)
+             self.ctx.memory_barrier(gl.TEXTURE_FETCH_BARRIER_BIT | gl.FRAMEBUFFER_BARRIER_BIT
+                                     | gl.TEXTURE_UPDATE_BARRIER_BIT)
+         else:
+--- v4/engine/finish.glsl
++++ v5/engine/finish.glsl
+@@ -98,37 +98,40 @@
+     return c*.957+vec3(.012,.008,.015);
+ }
+ #ifdef TILE
+-layout(local_size_x=40,local_size_y=10) in;
++// look.py defines ROWS (rows one workgroup writes), LOCAL (rows each invocation takes) and
++// REACH (the soft-focus radius, kept as a border on every side): 30, 10 and 5 at 1080 x 1920
++// as in V4, 32, 8 and 4 at 720 x 1280.
++layout(local_size_x=40,local_size_y=LOCAL) in;
+ layout(binding=0,rgba8) writeonly uniform image2D dest;
+-uniform float kernel[6];
++uniform float kernel[REACH+1];
+ uniform int radius;
+-shared vec3 tile[40][50];
++shared vec3 tile[ROWS+2*REACH][40+2*REACH];
+ void main(){
+     int x=int(gl_LocalInvocationID.x), row=int(gl_LocalInvocationID.y);
+-    ivec2 origin=ivec2(gl_WorkGroupID.xy)*ivec2(40,30);
+-    for(int y=row;y<40;y+=10){
+-        int py=mirror(origin.y+y-5,full.y);
+-        tile[y][x+5]=graded(ivec2(origin.x+x,py));
+-        if(x<10){
+-            int i=x<5?x:x+40;
+-            tile[y][i]=graded(ivec2(mirror(origin.x+i-5,full.x),py));
++    ivec2 origin=ivec2(gl_WorkGroupID.xy)*ivec2(40,ROWS);
++    for(int y=row;y<ROWS+2*REACH;y+=LOCAL){
++        int py=mirror(origin.y+y-REACH,full.y);
++        tile[y][x+REACH]=graded(ivec2(origin.x+x,py));
++        if(x<2*REACH){
++            int i=x<REACH?x:x+40;
++            tile[y][i]=graded(ivec2(mirror(origin.x+i-REACH,full.x),py));
+         }
+     }
+     barrier();
+-    vec3 across[4];
+-    for(int y=row;y<40;y+=10){
+-        vec3 a=kernel[0]*tile[y][x+5];
++    vec3 across[(ROWS+2*REACH)/LOCAL];
++    for(int y=row;y<ROWS+2*REACH;y+=LOCAL){
++        vec3 a=kernel[0]*tile[y][x+REACH];
+         for(int k=1;k<=radius;k++)
+-            a+=kernel[k]*(tile[y][x+5-k]+tile[y][x+5+k]);
+-        across[y/10]=a;
++            a+=kernel[k]*(tile[y][x+REACH-k]+tile[y][x+REACH+k]);
++        across[y/LOCAL]=a;
+     }
+     barrier();
+-    for(int y=row;y<40;y+=10)tile[y][x]=across[y/10];
++    for(int y=row;y<ROWS+2*REACH;y+=LOCAL)tile[y][x]=across[y/LOCAL];
+     barrier();
+-    for(int y=row;y<30;y+=10){
+-        vec3 a=kernel[0]*tile[y+5][x];
++    for(int y=row;y<ROWS;y+=LOCAL){
++        vec3 a=kernel[0]*tile[y+REACH][x];
+         for(int k=1;k<=radius;k++)
+-            a+=kernel[k]*(tile[y+5-k][x]+tile[y+5+k][x]);
++            a+=kernel[k]*(tile[y+REACH-k][x]+tile[y+REACH+k][x]);
+         imageStore(dest,origin+ivec2(x,y),shoulder(a));
+     }
+ }
