@@ -14,23 +14,11 @@ For implementation, give that saved prompt to a fresh session. Apply the workspa
 
 Review and release are two tiers; the gate is the exact candidate SHA-256. Tier 1 may re-render `out/partN/candidate.mp4` at the master resolution as often as needed. Every render rewrites `out/partN/candidate.sha256` after both forced preflights and the full check. Present the candidate path, sidecar path and full SHA-256, then stop. Leave both guides untouched and keep findings in `out/partN/verification/review-notes.txt`. Release stays locked until the user names that exact SHA-256 in chat. Silence, praise, approvals of earlier candidates or comments never authorize release. A comment starts another iteration, which re-renders, rewrites the hash and stops again.
 
-Before Tier 2 set `N` to the episode number and `sha` to the approved SHA-256, then run `corner gate "$N" --sha "$sha"` and `sha256sum "out/partN/candidate.mp4"`. Stop on any mismatch. Never re-encode the approved candidate or overwrite a master, archive or delivery. From the project root run:
+For Tier 2 follow `PRODUCTION_RULES.md` from the project root. With episode number `N` and approved SHA-256 `sha`, repeat `corner gate "$N" --sha "$sha"` and `sha256sum "out/part${N}/candidate.mp4"`. Stop on any mismatch. Run `corner release "$N" --sha "$sha"` to copy the approved bytes, seal the engine and release tool and verify the master. Never re-encode or overwrite a master, archive or delivery.
 
-```bash
-corner release "$N" --sha "$sha"
-```
+**Exit 10 pauses for the guides.** Complete `partN/EPISODE.md` (at most 15 lines, one fact per line) with title, paths, hash, frames, duration, cast, wardrobe, objects and owners, ending and continuation. Update the Continuity facts block below and `episodes/series-state.md` with the new master, SHA-256, script path, ending ranges, story state and restore pointers. Verify only the episode number in the first sentence of `PLAN_NEXT.md` advanced.
 
-The tool checks the approval, copies the approved bytes to `out/partN.mp4`, seals the engine and release tool, and verifies the master; state and logs are under `out/partN/release/`.
-
-**Exit 10 pauses for the guides.** Complete `partN/EPISODE.md` (at most 15 lines, one fact per line) with title, paths, hash, frames, duration, cast, wardrobe, objects and owners, ending and continuation. Update the Continuity facts block below and `episodes/series-state.md` with the new master, SHA-256, script path, ending ranges, story state and restore pointers. Verify only the episode number in the first sentence of `PLAN_NEXT.md` advanced. Then:
-
-```bash
-corner release "$N" --sha "$sha" --from pack --until pack
-corner release "$N" --sha "$sha" --from rebuild --until rebuild --detach
-corner release "$N" --status
-```
-
-Wait for packing before starting the isolated rebuild. Start it once; while status is `running`, leave it running; on error inspect the log and stop. When the rebuild succeeds with `NEXT deliver`, run `corner release "$N" --sha "$sha"` once to deliver. An explicit `--from` repeats a step. Require byte-identical reproduction, checked links, matching packed guides and `sha256sum --check --quiet SHA256SUMS` inside `out/partN/delivery/`. Use `partN/release.toml` for episode differences; keep release logic in `corner-release` (see `/workspace/tools/corner/release/README.md`). Full gate details, storage rules and tool behavior are in `PRODUCTION_RULES.md`.
+Resume with the exact pack, rebuild, status and delivery commands in Tier 2 of `PRODUCTION_RULES.md`. Wait for packing, start one isolated rebuild and stop on error. An explicit `--from` repeats a step. Require byte-identical reproduction, checked links, matching packed guides and `sha256sum --check --quiet SHA256SUMS` inside `out/partN/delivery/`. Keep episode differences in `partN/release.toml` and release logic in `corner-release`.
 
 ## Permanent opening rule
 
@@ -47,8 +35,11 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
 5. Keep each character to roughly 7,500 triangles. Keep poly counts low for all props, models and other assets.
 6. Aim for a runtime of 50–60 seconds, with a hard limit of 60 seconds.
 
-After prep run `corner check N` and repeat with `corner check N --deep` before either expensive render (N is the episode number). Require exit zero and explicit PASS. Repeat after relevant changes. Each `corner build` or `corner check` call waits at most 240 s (`--wait`, hard cap 280 s) and returns `state=running` before the five-minute tool timeout; rerun the same command to attach, or use `--detach` and `corner status N`. Never poll logs with `sleep` or `tail`.
-See `/workspace/tools/video_check.md` for fresh runs, caching and failure replay.
+### Iteration
+
+* After the repo map, start with `corner inspect FILE.py --outline` and request `--symbol NAME` or `--changed` as needed.
+* Use `corner verify N --changed` during development. Follow `PRODUCTION_RULES.md` for fresh `--only standard,episode` before expensive renders and after relevant changes. This includes both forced probes. Require exit zero and explicit PASS. Run full `corner verify N` on the candidate.
+* Use `corner review N --shot ID --sheet` or `--changes` for fixes. Read measurements with `corner evidence N --check-audio`. Before replacing a checked cut, `corner evidence N --archive-iteration LABEL` saves a comparison copy. Keep the required sources and notes separately. Still watch and listen through the entire encode.
 
 ## Executable map
 
@@ -58,7 +49,7 @@ N = 14 for the released film. Import modules by their flat names. For developmen
 
 | Need | Source |
 |---|---|
-| Run and restore | For a new episode use `corner build N` and `corner check N` through review, then `corner release N --sha <approved SHA-256>` after approval. See `part14/{run,prepare.py,storage.py,release.toml}` and the packaged `part14/frozen/release/corner-release`. Keep earlier releases on their original tools. |
+| Run and restore | See `part14/{run,prepare.py,storage.py,release.toml}` and packaged `part14/frozen/release/corner-release`. Keep earlier releases on their original tools. |
 | Cast | `media/cast_sh2/{marv,gus,destiny}.glb` with original clips, `kit/glb.py` and `engine/{rig,players,paint,wardrobe,registry}.py`. Use the rigs for edits. Posed GLBs are inspection snapshots. |
 | Editorial | `part14/{board,cut,edit,readings,prepare}.py`, `engine/{sound,motion}.py`, `audio/mix_part14.py` and `part14/foley.py`. Takes are keyed by version, voice, delivery and alternate. |
 | Stage | `engine/stage.py` creates EGL, shadows and textures. `part14/{company,tailor,acting,business,bay,play}.py` handle cast adaptation, clothing, performance, inventory, set, cameras, focus, lighting and the handoff. |
