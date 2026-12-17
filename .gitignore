@@ -152,3 +152,67 @@ kphone.txt
 # per-part runtime trees (vendored python/scipy): keep local, never track
 part*/runtime/
 **/part*/runtime/
+
+# Machine-local stores, credentials and run state
+/.pnpm-store/
+.env
+.env.*
+/tools/corner/metrics/episodes.jsonl
+/tools/session-monitor/spike/control.json
+
+# Local car references, scratch renders and exported boards
+/films/ps2/corner/car/2026-12-16_22-15-28.png
+/films/ps2/corner/part15-scratch/out/
+/films/ps2/corner/part15-scratch/car/ref/
+/films/ps2/corner/part15-scratch/car/*.png
+/films/ps2/corner/part1[1-4]/storyboard/*.png
+/films/ps2/corner/part1[1-4]/storyboard/*.pdf
+
+# Style studies retain scripts, shaders, notes and viewer templates.
+/test/**/.cache/
+/test/**/.tmp/
+/test/**/.watch-skill/
+/test/**/*.png
+/test/**/*.jpg
+/test/**/*.exr
+/test/**/*.glb
+/test/**/*.npz
+/test/**/*.npy
+/test/**/*.ttf
+/test/**/*.m4a
+/test/**/*.zip
+/test/**/*.blend
+/test/**/*.blend1
+/test/**/*.oso
+/test/**/data/LICENSE
+/test/**/Stella_Review.html
+/test/afterrain/study/unpacked/
+/test/copperline/study/baked.sha256
+/test/copperline/study/before.txt
+/test/gpt_amberlift/low7500/proofs/test/
+/test/gpt_amberlift/research/unpacked/
+/test/gpt_amberlift/research/**/*.json
+/test/gpt_amberlift/review_1300/old/
+/test/gpt_amberlift/review_1300/ziptest/
+/test/gpt_amberlift/review_1300/*-geometry.json
+/test/gpt_amberlift/review_1300/paired/*.json
+/test/gpt_amberlift/review_1300/probe/spot.json
+/test/gpt_amberlift/review_1300/pair_summary.txt
+/test/gpt_amberlift/review_1300/timing.jsonl
+/test/inkwell/assets/
+/test/inkwell/build/
+/test/inkwell/scratch/ar/front_ar.json
+/test/inkwell/scratch/exptest/*log.txt
+/test/inkwell/study/**/metrics.txt
+/test/inkwell/study/measure*.json
+/test/opus55_style/assets/
+/test/opus55_style/analysis/rea/
+/test/opus55_style/analysis/watch/
+/test/opus55_style/analysis/look_refs.jsonl
+/test/opus55_style/analysis/motion_primary.json
+
+# Render lab copies, local runtimes, timings and exported review bundles
+/test/v5_direct_720p/stage/
+/test/v5_direct_720p/v[456]/
+/test/v5_direct_720p/results/
+/test/v5_direct_720p/review/
