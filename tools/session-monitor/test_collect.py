@@ -1,0 +1,498 @@
+"""Collector checks with a small Goose DB and fake Claude/Codex transcripts.
+
+Run with: python3 -m unittest test_collect
+"""
+import json
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+import time
+import unittest
+
+import collect
+import recall
+
+
+SID = "11111111-aaaa-7000-9999-000000000000"
+SID2 = "22222222-bbbb-7000-9999-000000000000"
+CX = "33333333-cccc-7000-9999-000000000000"
+
+
+def now_utc():
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
+
+
+def ago_utc(seconds):
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(time.time() - seconds))
+
+
+def iso_now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def text_block(text):
+    return {"type": "text", "text": text}
+
+
+def think_block(text):
+    return {"type": "thinking", "thinking": text}
+
+
+def tool_request(name, args):
+    return {"type": "toolRequest",
+            "toolCall": {"value": {"name": name, "arguments": args}}}
+
+
+def tool_response(text):
+    return {"type": "toolResponse",
+            "toolResult": {"value": {"content": [{"type": "text", "text": text}]}}}
+
+
+class CollectorTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        self.db_path = self.home / ".local/share/goose/sessions/sessions.db"
+        self.db_path.parent.mkdir(parents=True)
+        self.projects = self.home / ".claude/projects/-work"
+        self.projects.mkdir(parents=True)
+        self.claude_sessions = self.home / ".claude/sessions"
+        self.claude_sessions.mkdir(parents=True)
+        self.codex_root = self.home / ".codex"
+        self.rollouts = self.codex_root / "sessions/2026/12/14"
+        self.rollouts.mkdir(parents=True)
+
+        self._saved = {
+            "HOME": collect.HOME, "STATE_DIR": collect.STATE_DIR,
+            "STATE_PATH": collect.STATE_PATH, "SETTINGS_PATH": collect.SETTINGS_PATH,
+            "SRC": recall.SRC, "CLAUDE_PROJECTS": recall.CLAUDE_PROJECTS,
+            "CLAUDE_SESSIONS": recall.CLAUDE_SESSIONS,
+        }
+        collect.HOME = str(self.home)
+        collect.STATE_DIR = str(self.home / ".local/share/goose/session-monitor")
+        collect.STATE_PATH = os.path.join(collect.STATE_DIR, "state.json")
+        collect.SETTINGS_PATH = os.path.join(collect.STATE_DIR, "settings.json")
+        recall.SRC = str(self.db_path)
+        recall.CLAUDE_PROJECTS = str(self.home / ".claude/projects")
+        recall.CLAUDE_SESSIONS = str(self.home / ".claude/sessions")
+        self.addCleanup(self._restore)
+        collect._SECRET_CACHE["mtime"] = None
+        collect._SECRET_CACHE["values"] = []
+
+        reader = recall.codex_reader()
+        self._saved["CODEX_DIR"] = reader.CODEX_DIR
+        reader.CODEX_DIR = str(self.codex_root)
+        self.codex_reader = reader
+
+        with sqlite3.connect(self.db_path) as db:
+            db.executescript("""
+                CREATE TABLE sessions(
+                    id TEXT PRIMARY KEY, name TEXT, session_type TEXT,
+                    parent_session_id TEXT, provider_name TEXT, working_dir TEXT,
+                    created_at TEXT, updated_at TEXT, recipe_json TEXT,
+                    archived_at TEXT);
+                CREATE TABLE messages(
+                    id INTEGER PRIMARY KEY, session_id TEXT, role TEXT,
+                    content_json TEXT, metadata_json TEXT, timestamp TEXT,
+                    created_timestamp REAL);
+            """)
+
+    def _restore(self):
+        for key in ("HOME", "STATE_DIR", "STATE_PATH", "SETTINGS_PATH"):
+            setattr(collect, key, self._saved[key])
+        for key in ("SRC", "CLAUDE_PROJECTS", "CLAUDE_SESSIONS"):
+            setattr(recall, key, self._saved[key])
+        self.codex_reader.CODEX_DIR = self._saved["CODEX_DIR"]
+
+
+    def add_session(self, sid, name="Test session", kind="user", provider="opencode_go",
+                    parent=None, recipe=None, updated=None, created=None):
+        with sqlite3.connect(self.db_path) as db:
+            db.execute("INSERT INTO sessions VALUES (?,?,?,?,?,?,?,?,?,?)", (
+                sid, name, kind, parent, provider, "/work",
+                created or ago_utc(600), updated or now_utc(),
+                json.dumps(recipe) if recipe else None, None))
+
+    def add_message(self, sid, mid, role, blocks, ts=None, created=None):
+        ts = ts or time.time()
+        with sqlite3.connect(self.db_path) as db:
+            if db.execute("SELECT 1 FROM messages WHERE id=?", (mid,)).fetchone():
+                mid = db.execute(
+                    "SELECT COALESCE(MAX(id),0)+1 FROM messages").fetchone()[0]
+            db.execute("INSERT INTO messages VALUES (?,?,?,?,?,?,?)", (
+                mid, sid, role, json.dumps(blocks), "{}",
+                time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(ts)), created or ts))
+
+    def add_claude(self, sid, status="busy", name="Claude demo", started=None,
+                   lines=()):
+        started = started or time.time() - 60
+        (self.claude_sessions / f"{started:.0f}.json").write_text(json.dumps({
+            "sessionId": sid, "pid": int(started), "cwd": "/work",
+            "name": name, "status": status,
+            "startedAt": int(started * 1000),
+            "statusUpdatedAt": int(time.time() * 1000),
+        }))
+        path = self.projects / f"{sid}.jsonl"
+        with path.open("a") as f:
+            for block in lines:
+                f.write(json.dumps({
+                    "type": "assistant", "uuid": f"m-{time.time()}",
+                    "timestamp": iso_now(),
+                    "message": {"content": [block]},
+                }) + "\n")
+        return path
+
+    def add_codex(self, sid, name="Codex demo", events=(), started=None):
+        started = started or time.time() - 60
+        stamp = time.strftime("%Y-%m-%dT%H-%M-%S", time.localtime(started))
+        path = self.rollouts / f"rollout-{stamp}-{sid}.jsonl"
+        with path.open("w") as f:
+            f.write(json.dumps({"type": "session_meta",
+                                "payload": {"cwd": "/work", "originator": "acp"}}) + "\n")
+            f.write(json.dumps({"type": "turn_context",
+                                "payload": {"model": "test-model"}}) + "\n")
+            for event in events:
+                if "timestamp" not in event:
+                    event = dict(event, timestamp=iso_now())
+                f.write(json.dumps(event) + "\n")
+        index = self.codex_root / "session_index.jsonl"
+        with index.open("a") as f:
+            f.write(json.dumps({"id": sid, "thread_name": name}) + "\n")
+        return path
+
+    def poll(self):
+        return collect.poll()
+
+    def digest(self):
+        return collect.digest()
+
+    def state(self):
+        with open(collect.STATE_PATH) as f:
+            return json.load(f)
+
+    def row(self, result, key):
+        for row in result["sessions"]:
+            if row["key"] == key or row["id"] == key:
+                return row
+        return None
+
+
+    def test_status_transitions_finished_once(self):
+        self.add_session("20261214_100", name="Builder")
+        self.add_message("20261214_100", 1, "user", [text_block("go")])
+        self.add_message("20261214_100", 2, "assistant",
+                         [tool_request("developer__shell", {"command": "make"})])
+        result = self.poll()
+        row = self.row(result, "20261214_100")
+        self.assertEqual(row["status"], "running")
+        self.assertTrue(result["changed"])
+        self.digest()
+
+        self.add_message("20261214_100", 3, "assistant",
+                         [text_block("All checks passed. PASS seam check")])
+        result = self.poll()
+        row = self.row(result, "20261214_100")
+        self.assertEqual(row["status"], "finished")
+        self.assertIn("finished", self.state()["sessions"]["20261214_100"]["report"])
+        self.assertTrue(result["material"])
+        digest = self.digest()
+        self.assertIn("finished", digest)
+        self.assertIn("final:", digest)
+        self.assertIn("PASS seam check", digest)
+        self.assertEqual(self.state()["sessions"]["20261214_100"]["report"], [])
+
+        result = self.poll()
+        self.assertFalse(result["changed"])
+        self.assertFalse(result["material"])
+        self.assertFalse(result["pending_digest"])
+        self.assertEqual(self.digest(), "No change.")
+
+        later = collect.collect(now=time.time() + 400)
+        self.assertIsNone(self.row({"sessions": later["visible"]}, "20261214_100"))
+
+    def test_needs_user_reports_once_and_stays_visible(self):
+        self.add_session("20261214_110", name="Asker")
+        self.add_message("20261214_110", 1, "assistant",
+                         [text_block("Should I also update FILMMAKING.md?")])
+        result = self.poll()
+        row = self.row(result, "20261214_110")
+        self.assertEqual(row["status"], "needs")
+        self.assertIn("FILMMAKING", row["question"])
+        self.assertTrue(result["material"])
+        self.assertIn("NEEDS YOU", self.digest())
+        result = self.poll()
+        self.assertFalse(result["material"])
+        self.assertFalse(result["pending_digest"])
+        self.assertEqual(self.row(result, "20261214_110")["status"], "needs")
+
+    def test_self_exclusion_and_hidden(self):
+        self.add_session("20261214_120", name="Monitor", recipe={"title": "Session Monitor"})
+        self.add_session("20261214_121", name="Hidden", kind="hidden")
+        self.add_session("20261214_122", name="Visible")
+        self.add_message("20261214_122", 1, "assistant",
+                         [tool_request("developer__shell", {"command": "ls"})])
+        result = self.poll()
+        self.assertIsNone(self.row(result, "20261214_120"))
+        self.assertIsNone(self.row(result, "20261214_121"))
+        self.assertIsNotNone(self.row(result, "20261214_122"))
+
+    def test_subagent_is_folded_into_parent(self):
+        self.add_session("20261214_130", name="Parent")
+        self.add_session("20261214_131", name="Child", kind="sub_agent",
+                         parent="20261214_130")
+        self.add_message("20261214_130", 1, "assistant",
+                         [tool_request("developer__shell", {"command": "ls"})])
+        self.add_message("20261214_131", 1, "assistant",
+                         [tool_response("FAIL sub check")])
+        result = self.poll()
+        self.assertIsNone(self.row(result, "20261214_131"))
+        parent = self.row(result, "20261214_130")
+        self.assertEqual(len(parent["subs"]), 1)
+        self.assertEqual(parent["subs"][0]["id"], "20261214_131")
+        self.assertTrue(any("FAIL" in v for v in parent["subs"][0]["verdicts"]))
+
+    def test_claude_merges_into_goose_row_and_standalone(self):
+        started = time.time() - 120
+        self.add_session("20261214_140", name="Claude row", provider="claude-acp",
+                         created=time.strftime("%Y-%m-%d %H:%M:%S",
+                                               time.gmtime(started)))
+        self.add_claude(SID, started=started + 1.5,
+                        lines=[tool_response("claude marker")])
+        self.add_claude(SID2, started=started - 600,
+                        lines=[text_block("terminal claude")])
+        result = self.poll()
+        merged = self.row(result, "20261214_140")
+        self.assertIsNotNone(merged)
+        self.assertEqual(merged["provider"], "claude-acp")
+        self.assertIsNone(self.row(result, SID))
+        standalone = self.row(result, SID2)
+        self.assertIsNotNone(standalone)
+        self.assertEqual(standalone["provider"], "claude-acp")
+
+    def test_touched_old_claude_transcript_does_not_resurface(self):
+        sid = "55555555-eeee-7000-9999-000000000000"
+        old_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ",
+                                time.gmtime(time.time() - 18 * 3600))
+        path = self.projects / f"{sid}.jsonl"
+        with path.open("w") as f:
+            f.write(json.dumps({
+                "type": "assistant", "uuid": "m-old", "timestamp": old_iso,
+                "message": {"content": [text_block("Should I go on?")]},
+            }) + "\n")
+        os.utime(path, None)
+        result = self.poll()
+        self.assertIsNone(self.row(result, sid))
+        self.assertFalse(result["material"])
+
+    def test_codex_running_then_finished(self):
+        self.add_session("20261214_150", name="Codex row", provider="codex-acp",
+                         created=now_utc())
+        path = self.add_codex(CX, events=[
+            {"type": "event_msg", "payload": {"type": "task_started"}},
+            {"type": "response_item",
+             "payload": {"type": "custom_tool_call", "name": "exec",
+                         "input": "render"}},
+        ])
+        result = self.poll()
+        row = self.row(result, "20261214_150")
+        self.assertEqual(row["status"], "running")
+        self.digest()
+        with path.open("a") as f:
+            f.write(json.dumps({"type": "event_msg",
+                                "payload": {"type": "task_complete"}}) + "\n")
+        result = self.poll()
+        row = self.row(result, "20261214_150")
+        self.assertEqual(row["status"], "finished")
+        self.assertTrue(result["material"])
+        self.assertIn("finished", self.digest())
+
+    def test_codex_big_line_does_not_stall_cursor(self):
+        self.add_session("20261214_160", name="Codex big", provider="codex-acp",
+                         created=now_utc())
+        path = self.add_codex(CX, events=[
+            {"type": "event_msg", "payload": {"type": "task_started"}},
+        ])
+        self.poll()
+        self.digest()
+        with path.open("a") as f:
+            f.write(json.dumps({
+                "type": "response_item",
+                "payload": {"type": "custom_tool_call_output",
+                            "output": "x" * (1100 * 1024)}}) + "\n")
+            f.write(json.dumps({
+                "type": "response_item",
+                "payload": {"type": "message", "role": "assistant",
+                            "content": [{"type": "output_text",
+                                         "text": "after the big line"}]}}) + "\n")
+        result = collect.collect()
+        row = [r for r in result["rows"] if r["key"] == "20261214_160"][0]
+        texts = " ".join(b.get("text") or "" for b in row["blocks"])
+        self.assertIn("after the big line", texts)
+        self.assertTrue(result["changed"])
+        self.assertGreater(row["new_cursor"], path.stat().st_size - 200)
+
+    def test_codex_task_started_outside_tail_stays_running(self):
+        self.add_session("20261214_180", name="Long Codex", provider="codex-acp",
+                         created=now_utc())
+        big = "x" * (1100 * 1024)
+        self.add_codex(CX, events=[
+            {"type": "event_msg", "payload": {"type": "task_started"}},
+            {"type": "response_item",
+             "payload": {"type": "custom_tool_call_output", "output": big}},
+            {"type": "response_item",
+             "payload": {"type": "custom_tool_call", "name": "exec",
+                         "input": "build"}},
+        ])
+        later = time.time() + 200
+        res = collect.collect(now=later)
+        row = [r for r in res["rows"] if r["key"] == "20261214_180"][0]
+        self.assertEqual(row["codex_task"], "started")
+        self.assertEqual(row["status"], "running")
+
+    def test_old_acp_session_with_touched_updated_at_is_not_a_candidate(self):
+        self.add_session("20261214_170", name="Old ACP", provider="codex-acp",
+                         created=ago_utc(13 * 3600), updated=now_utc())
+        state = collect.load_state()
+        state["sessions"]["20261214_170"] = {
+            "status": "needs", "last_text": "Should I go on?",
+            "last_activity": time.time() - 3600, "last_seen": time.time(),
+        }
+        collect.save_state(state)
+        result = collect.collect()
+        self.assertNotIn("20261214_170", [r["key"] for r in result["rows"]])
+        self.assertNotIn("20261214_170", [r["key"] for r in result["visible"]])
+        polled = collect.poll()
+        self.assertIsNone(self.row(polled, "20261214_170"))
+
+    def test_approved_candidate_is_not_a_question(self):
+        self.assertFalse(collect.needs_user("The approved candidate was promoted."))
+        self.assertTrue(collect.needs_user("Please approve the plan."))
+        self.assertTrue(collect.needs_user("Should I go on?"))
+        self.add_session("20261214_171", name="Delivery")
+        self.add_message("20261214_171", 1, "assistant", [text_block(
+            "Part 10 is released. The approved candidate was promoted "
+            "without re-encoding.")])
+        result = collect.collect()
+        row = [r for r in result["rows"] if r["key"] == "20261214_171"][0]
+        self.assertEqual(row["status"], "idle")
+        self.assertEqual(row["question"], "")
+
+    def test_old_question_ages_out_of_needs(self):
+        old = time.time() - 18 * 3600
+        self.add_session("20261214_172", name="Old ask", updated=now_utc())
+        self.add_message("20261214_172", 1, "assistant",
+                         [text_block("Should I go on?")], ts=old)
+        result = collect.collect()
+        row = [r for r in result["rows"] if r["key"] == "20261214_172"][0]
+        self.assertEqual(row["status"], "idle")
+        self.assertEqual(row["question"], "")
+        self.assertFalse(row["material"])
+
+    def test_seeded_stale_needs_is_not_reported_again(self):
+        old = time.time() - 18 * 3600
+        self.add_session("20261214_174", name="Old flagged", updated=now_utc())
+        self.add_message("20261214_174", 1, "assistant",
+                         [text_block("Should I go on?")], ts=old)
+        state = collect.load_state()
+        state["cursors"]["20261214_174"] = {"kind": "goose", "id": 1}
+        state["sessions"]["20261214_174"] = {
+            "status": "needs", "last_text": "Should I go on?",
+            "last_activity": time.time(), "last_real_ts": old,
+            "last_seen": time.time(), "codex_task": None,
+        }
+        collect.save_state(state)
+        result = collect.collect()
+        row = [r for r in result["rows"] if r["key"] == "20261214_174"][0]
+        self.assertEqual(row["status"], "idle")
+        self.assertFalse(row["changed"])
+        self.assertFalse(row["material"])
+
+    def test_touched_old_codex_rollout_does_not_resurface(self):
+        old_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ",
+                                time.gmtime(time.time() - 18 * 3600))
+        sid = "66666666-ffff-7000-9999-000000000000"
+        self.add_session("20261214_173", name="Old Codex", provider="codex-acp",
+                         created=ago_utc(13 * 3600), updated=now_utc())
+        path = self.add_codex(sid, events=[
+            {"type": "response_item", "timestamp": old_iso,
+             "payload": {"type": "message", "role": "assistant",
+                         "content": [{"type": "output_text",
+                                      "text": "The approved candidate was promoted."}]}},
+            {"type": "event_msg", "timestamp": old_iso,
+             "payload": {"type": "task_complete"}},
+        ])
+        with path.open("a") as f:
+            f.write(json.dumps({
+                "type": "event_msg", "timestamp": iso_now(),
+                "payload": {"type": "thread_settings_applied"}}) + "\n")
+        os.utime(path, None)
+        result = collect.collect()
+        self.assertNotIn("20261214_173", [r["key"] for r in result["rows"]])
+        self.assertFalse(result["material"])
+
+    def test_redaction_keeps_hashes(self):
+        sha = "a" * 64
+        (self.home / ".opencode-key").write_text("LITERALKEY123456\n")
+        self.add_session("20261214_160", name="Secrets")
+        self.add_message("20261214_160", 1, "user", [
+            tool_response("api_key=LITERALKEY123456 sk-ABCDEFGH12345678 "
+                          "Bearer TOPSECRETVALUE token=SECRET123"),
+        ])
+        self.add_message("20261214_160", 2, "assistant",
+                         [text_block(f"verdict PASS sha {sha}")])
+        text = self.digest()
+        for secret in ("LITERALKEY123456", "sk-ABCDEFGH12345678",
+                       "TOPSECRETVALUE", "SECRET123"):
+            self.assertNotIn(secret, text)
+        self.assertIn(sha, text)
+
+    def test_verdict_priority_and_budget(self):
+        self.add_session("20261214_170", name="Noisy")
+        self.add_message("20261214_170", 1, "user", [
+            tool_response("misc verdict mention"),
+            tool_response("Error: boom"),
+            tool_response("FAIL seam check"),
+            tool_response("Traceback (most recent call last):"),
+            tool_response("Encoded part11 183.6"),
+        ])
+        text = self.digest()
+        verdict_line = [l for l in text.splitlines() if l.startswith("  verdicts:")][0]
+        self.assertIn("FAIL seam check", verdict_line)
+        self.assertLess(verdict_line.index("FAIL seam check"),
+                        verdict_line.index("Error: boom"))
+        self.assertIn("Encoded part11 183.6", verdict_line)
+
+        self.add_session("20261214_171", name="Verbose")
+        self.add_message("20261214_171", 1, "assistant",
+                         [text_block("word " * 900)])
+        for i in range(8):
+            sid = f"20261214_18{i}"
+            self.add_session(sid, name=f"Filler {i}")
+            self.add_message(sid, 1, "assistant", [text_block("filler " * 200)])
+        text = self.digest()
+        self.assertLessEqual(len(text), collect.DIGEST_CHARS + 40)
+        blocks = text.split("\n- ")
+        verbose = next(b for b in blocks if "20261214_171" in b)
+        self.assertLessEqual(len(verbose), collect.PER_SESSION_CHARS + 80)
+
+    def test_poll_keeps_cursors_until_digest(self):
+        self.add_session("20261214_190", name="Cursor")
+        self.add_message("20261214_190", 1, "assistant",
+                         [tool_request("developer__shell", {"command": "ls"})])
+        self.poll()
+        self.assertEqual(self.state()["cursors"], {})
+        self.digest()
+        self.assertIn("20261214_190", self.state()["cursors"])
+        self.assertFalse(self.state()["pending_digest"])
+        self.add_message("20261214_190", 2, "assistant", [text_block("done")])
+        result = self.poll()
+        self.assertTrue(result["changed"])
+        self.assertEqual(self.state()["cursors"]["20261214_190"]["id"], 1)
+        self.digest()
+        self.assertEqual(self.state()["cursors"]["20261214_190"]["id"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

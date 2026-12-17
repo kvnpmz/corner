@@ -1,4 +1,5 @@
 """Black-box recall checks. Run with python3 -m unittest discover -s tools/recall."""
+import datetime
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,7 @@ SID = "01234567-aaaa-7000-9999-000000000000"
 OTHER = "01234567-bbbb-7000-9999-000000000000"
 GOOSE = "20261213_1"
 STAMP = "2026-12-13T00:25:29Z"
+GOOSE_START = datetime.datetime(2026, 12, 13, 0, 25, 28, tzinfo=datetime.timezone.utc)
 
 
 def line(**payload):
@@ -79,7 +81,8 @@ class RecallTests(unittest.TestCase):
         projects.mkdir(parents=True)
         sessions.mkdir(parents=True)
         (sessions / "123.json").write_text(json.dumps(dict(
-            sessionId=OTHER, pid=123, cwd="/work", name="Claude demo", status="active")))
+            sessionId=OTHER, pid=123, cwd="/work", name="Claude demo", status="active",
+            startedAt=int(GOOSE_START.timestamp() * 1000) + 1800)))
         blocks = [dict(type="text", text="claudemarker"), dict(type="thinking", thinking="ccsummary")]
         (projects / f"{OTHER}.jsonl").write_text(json.dumps(dict(
             type="assistant", uuid="msg", timestamp=STAMP, message=dict(content=blocks))) + "\n")
@@ -226,6 +229,133 @@ class RecallTests(unittest.TestCase):
                 out = self.cli("--budget", "10", *args)
                 self.assertLessEqual(len(out), 10)
                 self.assertEqual(out, self.cli(*args, "--budget", "10"))
+
+
+    def test_json_shapes(self):
+        self.legacy_sources()
+        self.cli(script="build_index.py")
+        self.cli(script="build_claude_index.py")
+        self.build()
+        recent = json.loads(self.cli("recent", "-l", "1", "--json"))
+        self.assertEqual(set(recent["sessions"][0]),
+                         {"id", "name", "age_minutes", "messages", "working_dir"})
+        show = json.loads(self.cli("show", GOOSE, "--json"))
+        self.assertEqual(show["session"]["id"], GOOSE)
+        self.assertGreaterEqual(show["cursor"], 1)
+        self.assertEqual(show["blocks"][-1]["text"], "goosemarker")
+        live = json.loads(self.cli("claude-live", "123", "--json"))
+        self.assertEqual(live["session"]["session_id"], OTHER)
+        self.assertEqual(live["session"]["status"], "active")
+        self.assertIn("claudemarker", [b["text"] for b in live["blocks"]])
+        crecent = json.loads(self.cli("claude-recent", "--json"))
+        self.assertEqual(crecent["sessions"][0]["session_id"], OTHER)
+        clive = json.loads(self.cli("codex-live", SID, "--json"))
+        self.assertEqual(clive["session"]["session_id"], SID)
+        self.assertIn("codexmarker", clive["blocks"][0]["text"])
+        xrecent = json.loads(self.cli("codex-recent", "--json"))
+        self.assertEqual(xrecent["sessions"][0]["session_id"], SID)
+
+    def test_after_cursors(self):
+        self.legacy_sources()
+        self.cli(script="build_index.py")
+        first = json.loads(self.cli("show", GOOSE, "--json"))
+        cursor = first["cursor"]
+        with sqlite3.connect(self.share / "sessions/sessions.db") as db:
+            db.execute("INSERT INTO messages VALUES (2, ?, 'assistant', ?, '{}', "
+                       "datetime('now'), 2)",
+                       (GOOSE, json.dumps([dict(type="text", text="gooseafter")])))
+        later = json.loads(self.cli("show", GOOSE, "--after", str(cursor), "--json"))
+        self.assertEqual([b["text"] for b in later["blocks"]], ["gooseafter"])
+        self.assertEqual(later["cursor"], 2)
+        empty = json.loads(self.cli("show", GOOSE, "--after", "2", "--json"))
+        self.assertEqual(empty["blocks"], [])
+        self.assertEqual(empty["cursor"], 2)
+        self.assertIn("cursor: 2", self.cli("show", GOOSE, "--after", "1",
+                                            "--kind", "text"))
+
+        live = json.loads(self.cli("claude-live", "123", "--json"))
+        with (self.home / ".claude/projects/-work" / f"{OTHER}.jsonl").open("a") as f:
+            f.write(json.dumps(dict(type="assistant", uuid="m2", timestamp=STAMP,
+                                    message=dict(content=[dict(type="text",
+                                                               text="claudeafter")]))) + "\n")
+        later = json.loads(self.cli("claude-live", "123", "--after",
+                                    str(live["cursor"]), "--json"))
+        self.assertEqual([b["text"] for b in later["blocks"]], ["claudeafter"])
+        self.assertGreater(later["cursor"], live["cursor"])
+        again = json.loads(self.cli("claude-live", "123", "--after",
+                                    str(later["cursor"]), "--json"))
+        self.assertEqual(again["blocks"], [])
+        self.assertEqual(again["cursor"], later["cursor"])
+
+        codex = json.loads(self.cli("codex-live", SID, "--json"))
+        with self.path.open("a") as f:
+            f.write(message("codexafter"))
+        later = json.loads(self.cli("codex-live", SID, "--after",
+                                    str(codex["cursor"]), "--json"))
+        self.assertEqual([b["text"] for b in later["blocks"]], ["codexafter"])
+        self.assertGreater(later["cursor"], codex["cursor"])
+
+        # A half-written last line stays unread until its newline arrives.
+        with self.path.open("a") as f:
+            f.write(message("codexpartial")[:-1])
+        mid = json.loads(self.cli("codex-live", SID, "--after",
+                                  str(later["cursor"]), "--json"))
+        self.assertEqual(mid["blocks"], [])
+        self.assertEqual(mid["cursor"], later["cursor"])
+        with self.path.open("a") as f:
+            f.write("\n")
+        fin = json.loads(self.cli("codex-live", SID, "--after",
+                                  str(later["cursor"]), "--json"))
+        self.assertEqual([b["text"] for b in fin["blocks"]], ["codexpartial"])
+
+    def test_read_after_long_line(self):
+        sys.path.insert(0, str(HERE))
+        import recall
+        path = self.home / "big.jsonl"
+        rec1 = json.dumps({"type": "response_item",
+                           "payload": {"type": "custom_tool_call_output",
+                                       "output": "x" * 5000}})
+        rec2 = json.dumps({"type": "response_item",
+                           "payload": {"type": "message", "role": "user",
+                                       "content": [{"type": "input_text",
+                                                    "text": "after"}]}})
+        path.write_text(rec1 + "\n" + rec2 + "\n")
+        records, lines, cursor, reset = recall.read_after(str(path), 0, size=64)
+        self.assertGreaterEqual(len(records), 1)
+        self.assertEqual(records[0]["payload"]["output"], "x" * 5000)
+        self.assertGreater(cursor, len(rec1))
+        self.assertFalse(reset)
+        rest, lines, cursor2, reset2 = recall.read_after(str(path), cursor, size=64)
+        self.assertEqual(len(rest), 1)
+        self.assertIn("after", json.dumps(rest[0]))
+        self.assertEqual(cursor2, path.stat().st_size)
+        self.assertFalse(reset2)
+
+    def test_claude_accepts_goose_id(self):
+        self.legacy_sources()
+        self.assertIn("claudemarker", self.cli("claude-live", GOOSE))
+        self.assertIn(OTHER, self.cli("claude-pid", GOOSE))
+        self.assertIn("no Claude session", self.cli("claude-live", "20261213_999",
+                                                    status=1))
+
+        # The nearest start time wins; a farther record never shadows it.
+        far = "01234567-cccc-7000-9999-000000000000"
+        (self.home / ".claude/sessions/124.json").write_text(json.dumps(dict(
+            sessionId=far, pid=124, cwd="/work", name="far", status="idle",
+            startedAt=int(GOOSE_START.timestamp() * 1000) + 100000)))
+        (self.home / ".claude/projects/-work" / f"{far}.jsonl").write_text(
+            json.dumps(dict(type="assistant", uuid="m9", timestamp=STAMP,
+                            message=dict(content=[dict(type="text",
+                                                       text="farmarker")]))) + "\n")
+        self.assertIn("claudemarker", self.cli("claude-live", GOOSE))
+        self.assertNotIn("farmarker", self.cli("claude-live", GOOSE))
+
+        # More than 120 s away is not a match.
+        with sqlite3.connect(self.share / "sessions/sessions.db") as db:
+            db.execute("INSERT INTO sessions VALUES (?, 'Orphan', 'user', '/work', "
+                       "?, datetime('now'))", ("20261213_2", "2026-12-13 01:00:00"))
+        self.assertIn("no Claude session", self.cli("claude-live", "20261213_2",
+                                                    status=1))
 
 
 if __name__ == "__main__":

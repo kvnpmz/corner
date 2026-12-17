@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>spike</title>
+<style>body{font:13px system-ui,sans-serif;margin:8px;color:#888}b{color:inherit}</style></head>
+<body><div id="s">starting</div>
+<script>
+const inst = Math.random().toString(36).slice(2, 8);
+let nextId = 1, n = 0, mode = "?", applied = 0, last = "", inter = 1;
+new IntersectionObserver((es) => { for (const e of es) inter = e.intersectionRatio; }).observe(document.body);
+const waiting = new Map();
+function send(msg) { window.parent.postMessage(Object.assign({ jsonrpc: "2.0" }, msg), "*"); }
+function request(method, params) {
+  const id = nextId++;
+  send({ id, method, params });
+  return new Promise((ok, bad) => {
+    waiting.set(id, { ok, bad });
+    setTimeout(() => { if (waiting.delete(id)) bad(new Error("timeout " + method)); }, 20000);
+  });
+}
+window.addEventListener("message", (e) => {
+  const m = e.data;
+  if (!m || m.jsonrpc !== "2.0") return;
+  if (m.id !== undefined && waiting.has(m.id)) {
+    const w = waiting.get(m.id); waiting.delete(m.id);
+    m.error ? w.bad(new Error(m.error.message || "error")) : w.ok(m.result);
+  } else if (m.method === "ui/notifications/host-context-changed") {
+    if (m.params && m.params.displayMode) mode = m.params.displayMode;
+  } else if (m.id !== undefined && m.method) {
+    send({ id: m.id, result: {} });
+  }
+});
+async function apply(c) {
+  if (!c || !c.id || c.id <= applied) return;
+  applied = c.id;
+  if (c.mode) {
+    try { const r = await request("ui/request-display-mode", { mode: c.mode }); last = "mode:" + JSON.stringify(r); }
+    catch (err) { last = "mode-error:" + err.message; }
+  }
+  if (c.post) {
+    try { await request("ui/message", { role: "user", content: [{ type: "text", text: c.post }] }); last += " post:ok"; }
+    catch (err) { last += " post-error:" + err.message; }
+  }
+}
+async function tick() {
+  n += 1;
+  const args = { n, inst, vis: document.visibilityState, focus: document.hasFocus(), mode, applied, last, inter, scrollY: Math.round(window.scrollY), t: Math.round(Date.now() / 1000) };
+  try {
+    const r = await request("tools/call", { name: "spike_ping", arguments: args });
+    document.getElementById("s").innerHTML = `<b>spike ${inst}</b> poll ${n} ok ${new Date().toLocaleTimeString()} mode ${mode} ${last}`;
+    await apply((r.structuredContent || {}).control);
+  } catch (err) {
+    document.getElementById("s").textContent = `poll ${n} failed: ${err.message}`;
+  }
+}
+(async () => {
+  try {
+    const r = await request("ui/initialize", {
+      appInfo: { name: "spike", version: "0" },
+      appCapabilities: { availableDisplayModes: ["inline", "pip", "fullscreen"] },
+      protocolVersion: "2025-11-21",
+    });
+    const hc = (r && r.hostContext) || {};
+    mode = hc.displayMode || "inline";
+    last = "init modes " + JSON.stringify(hc.availableDisplayModes || []);
+    send({ method: "ui/notifications/initialized", params: {} });
+    send({ method: "ui/notifications/size-changed", params: { height: 60 } });
+  } catch (err) {
+    last = "init-error:" + err.message;
+  }
+  tick();
+  setInterval(tick, 10000);
+})();
+</script></body></html>

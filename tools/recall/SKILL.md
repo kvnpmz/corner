@@ -78,6 +78,43 @@ a glance that an agent is working rather than stuck.
 | `--within MIN` | `recent`, `*-recent` | off | updated (Goose) or transcript modified in the last MIN minutes |
 | `--since TS` | `search`, `*-search` | off | only hits at or after Unix time TS, in seconds |
 | `--per-session N` | `search`, `*-search` | 4 | hits shown per session |
+| `--after CURSOR` | `show`, `claude-live`, `codex-live` | off | only blocks newer than this cursor, plus the next cursor |
+| `--json` | `recent`, `show`, `claude-recent`, `claude-live`, `codex-recent`, `codex-live` | off | structured output (schema below) |
+
+## JSON output and cursors
+
+Add `--json` to `recent`, `show`, `claude-recent`, `claude-live`,
+`codex-recent` or `codex-live`. Without it, text output is unchanged.
+
+Each command prints one JSON object:
+
+| Command | Object |
+|---|---|
+| `recent` | `{"sessions": [{"id", "name", "age_minutes", "messages", "working_dir"}]}` |
+| `claude-recent` | `{"sessions": [{"session_id", "name", "pid", "status", "waiting_for", "cwd", "transcript", "mtime_ns", "age_minutes", "messages"}]}` |
+| `codex-recent` | `{"sessions": [{"session_id", "name", "cwd", "model", "originator", "transcript", "mtime_ns", "age_minutes", "messages"}]}` |
+| `show` | `{"session": {"id", "name", "updated", "working_dir"}, "blocks", "tally", "scanned", "cursor", "last"}` |
+| `claude-live` | `{"session": {"session_id", "pid", "name", "status", "waiting_for", "cwd", "transcript"}, "blocks", "tally", "lines", "cursor", "reset"}` |
+| `codex-live` | `{"session": {"session_id", "name", "model", "originator", "cwd", "transcript"}, "blocks", "tally", "lines", "cursor", "reset"}` |
+
+Every `blocks` entry is `{"at": "HH:MM:SS", "ts": epoch, "role", "kind", "label", "text"}`
+where `kind` is `text`, `thinking` or `tool` and `label` is the bracketed
+role used by text output. `tally` counts kinds over the blocks returned.
+`show` also returns `last`: `{"role", "kinds", "ts"}` for the newest message
+in the whole session, which is how a caller tells whether a turn is still open.
+
+`cursor` is what `--after` takes next: a Goose message rowid for `show`, a
+byte offset in the transcript for `claude-live` and `codex-live`. With
+`--after`, only newer blocks are returned and the `-n` clip is not applied;
+`scanned` (Goose) or `lines` (Claude, Codex) counts what was read. A cursor
+past a truncated transcript restarts at byte 0 and sets `"reset": true`.
+
+```bash
+python3 recall.py show 20261214_40 --json
+python3 recall.py show 20261214_40 --after 412 --json      # newer messages only
+python3 recall.py claude-live 20261214_35 --after 81920 --json
+python3 recall.py codex-live 20261214_34 --after 1048576 --json
+```
 
 ## Claude Code and Codex ACP
 
@@ -89,9 +126,11 @@ python3 recall.py codex-live 20261212_25 -n 6        # by Goose session id
 python3 recall.py codex-thinking -n 5 --session 01a26ca4
 ```
 
-- Claude targets (`T` above, or `--session T` on `*-thinking`) are a PID or a
-  full session UUID (`cc:` optional). Partial UUIDs and Goose session ids
-  don't resolve; find the session with `claude-recent`.
+- Claude targets (`T` above, or `--session T` on `*-thinking`) are a PID, a
+  full session UUID (`cc:` optional), or a Goose session id such as
+  `20261214_35`. A Goose id resolves through the same start-time rule as
+  Codex: the `~/.claude/sessions/*.json` record whose `startedAt` is nearest
+  Goose's `created_at`, within 120 s. Partial UUIDs don't resolve.
 - Codex targets are a rollout UUID or unique prefix (`cx:` optional; lengthen
   it if ambiguous), a Goose session id (the rollout whose local filename stamp
   is nearest Goose's UTC `created_at`, within 120 s), a rollout filename

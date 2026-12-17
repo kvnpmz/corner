@@ -428,6 +428,56 @@ def claude_session_meta(key):
                 "sid": want, "pid": "", "name": "(untitled)", "status": "",
                 "waiting_for": "", "cwd": "", "transcript": path,
             }
+
+    # A Goose session id resolves through the same start-time rule Codex uses:
+    # the record whose startedAt is nearest Goose's created_at, within 120 s.
+    if re.fullmatch(r"\d{8}_\d+", want) and os.path.exists(SRC):
+        started = None
+        try:
+            db = open_src()
+            try:
+                row = db.execute(
+                    "SELECT created_at FROM sessions WHERE id=?", (want,)).fetchone()
+            finally:
+                db.close()
+            started = _goose_ts_seconds(row[0]) if row else None
+        except sqlite3.Error:
+            started = None
+        if started is not None:
+            best = None
+            for path in files:
+                try:
+                    with open(path, "rb") as f:
+                        meta = json.load(f)
+                except (OSError, ValueError):
+                    continue
+                if not isinstance(meta, dict):
+                    continue
+                ms = meta.get("startedAt")
+                if not isinstance(ms, (int, float)):
+                    continue
+                delta = abs(ms / 1000.0 - started)
+                if delta <= 120 and (best is None or delta < best[0]):
+                    best = (delta, meta)
+            if best:
+                meta = best[1]
+                sid = meta.get("sessionId")
+                if isinstance(sid, str) and sid:
+                    cwd = meta.get("cwd") or ""
+                    transcript = os.path.join(
+                        CLAUDE_PROJECTS, cwd.replace("/", "-"), sid + ".jsonl")
+                    if not os.path.exists(transcript):
+                        candidates = glob.glob(
+                            os.path.join(CLAUDE_PROJECTS, "*", sid + ".jsonl"))
+                        if candidates:
+                            transcript = max(candidates, key=os.path.getmtime)
+                    return {
+                        "sid": sid, "pid": str(meta.get("pid") or ""),
+                        "name": meta.get("name") or "(untitled)",
+                        "status": meta.get("status") or "",
+                        "waiting_for": meta.get("waitingFor") or "",
+                        "cwd": cwd, "transcript": transcript,
+                    }
     return None
 
 
@@ -465,6 +515,92 @@ def read_transcript_tail(path, size=CLAUDE_TAIL_BYTES):
         if isinstance(r, dict):
             records.append(r)
     return records, len(parts)
+
+
+READ_AFTER_MAX = 1024 * 1024
+READ_AFTER_HARD_MAX = 32 * 1024 * 1024  # longest single JSONL line we will parse
+
+
+def read_after(path, offset, size=READ_AFTER_MAX):
+    """Parse complete lines from byte `offset`. Returns (records, lines, cursor, reset).
+
+    The cursor is the offset just past the last complete line read, so a
+    half-written last line is read again next time and no line is lost.
+    """
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            end = f.tell()
+            reset = offset > end or offset < 0
+            start = 0 if reset else offset
+            f.seek(start)
+            data = f.read(min(size, end - start))
+            # One JSONL record can be far larger than `size` (a big tool
+            # output). Keep reading until the line ends, so a long line cannot
+            # stall the cursor with an empty chunk forever.
+            while (data and data.rfind(b"\n") == -1
+                   and len(data) < READ_AFTER_HARD_MAX
+                   and start + len(data) < end):
+                more = f.read(min(size, end - (start + len(data)),
+                                  READ_AFTER_HARD_MAX - len(data)))
+                if not more:
+                    break
+                data += more
+            if (data and data.rfind(b"\n") == -1
+                    and len(data) >= READ_AFTER_HARD_MAX):
+                # Absurdly long single line: skip past it rather than stall.
+                pos = start + len(data)
+                while pos < end:
+                    f.seek(pos)
+                    chunk = f.read(size)
+                    if not chunk:
+                        break
+                    cut = chunk.find(b"\n")
+                    if cut != -1:
+                        pos += cut + 1
+                        break
+                    pos += len(chunk)
+                return [], 0, pos, reset
+    except OSError as e:
+        sys.exit(f"cannot read transcript {path}: {e}")
+    consumed = data.rfind(b"\n") + 1
+    parts = data[:consumed].split(b"\n")[:-1] if consumed else []
+    records = []
+    for raw in parts:
+        if not raw.strip():
+            continue
+        try:
+            r = json.loads(raw.decode("utf-8", "replace"))
+        except (ValueError, UnicodeError):
+            continue
+        if isinstance(r, dict):
+            records.append(r)
+    return records, len(parts), start + consumed, reset
+
+
+def end_cursor(path):
+    """Offset just past the last complete line, for a first --after call."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            if not size:
+                return 0
+            f.seek(size - 1)
+            if f.read(1) == b"\n":
+                return size
+            pos = size
+            while pos > 0:
+                start = max(0, pos - 65536)
+                f.seek(start)
+                chunk = f.read(pos - start)
+                i = chunk.rfind(b"\n")
+                if i >= 0:
+                    return start + i + 1
+                pos = start
+    except OSError:
+        return 0
+    return 0
 
 
 def claude_ts(value):
@@ -928,29 +1064,77 @@ def cmd_codex_pid(a):
     emit(out, a.budget)
 
 
-def cmd_codex_live(a):
-    meta = codex_session_meta(a.target)
+def codex_live_data(target, lines=6, width=200, after=None):
+    """Visible Codex blocks with a byte cursor for the next delta."""
+    meta = codex_session_meta(target)
     if not meta:
-        sys.exit(f"no Codex session for: {a.target}")
-    records, nlines = codex_read_tail(meta["transcript"])
-    blocks = []
-    for rec in records:
-        blocks.extend(render_codex_blocks(rec, a.width))
-    shown = blocks[-a.lines:]
+        sys.exit(f"no Codex session for: {target}")
+    reset = False
+    if after is not None:
+        records, nlines, cursor, reset = read_after(meta["transcript"], after, CODEX_TAIL_BYTES)
+        shown = []
+        for rec in records:
+            shown.extend(render_codex_blocks(rec, width))
+    else:
+        records, nlines = codex_read_tail(meta["transcript"])
+        blocks = []
+        for rec in records:
+            blocks.extend(render_codex_blocks(rec, width))
+        shown = blocks[-lines:]
+        cursor = end_cursor(meta["transcript"])
+
     counts = {}
     for role, kind, ts, body in shown:
         counts[kind] = counts.get(kind, 0) + 1
-    first = f"{meta['sid']}  {meta['name'][:52]}"
+    session = {
+        "session_id": meta["sid"], "name": meta["name"], "model": meta["model"],
+        "originator": meta["originator"], "cwd": meta["cwd"],
+        "transcript": meta["transcript"],
+    }
+    return {
+        "session": session,
+        "blocks": [{"at": claude_when(ts, "%H:%M:%S"), "ts": ts, "role": role,
+                    "kind": kind, "label": label(role, kind), "text": body}
+                   for role, kind, ts, body in shown],
+        "tally": counts, "lines": nlines, "cursor": cursor, "reset": reset,
+        "after": after,
+    }
+
+
+def cmd_codex_live(a):
+    data = codex_live_data(a.target, a.lines, a.width, a.after)
+    if getattr(a, "json", False):
+        print(json.dumps(data, ensure_ascii=False))
+        return
+
+    meta = data["session"]
+    counts = data["tally"]
+    first = f"{meta['session_id']}  {meta['name'][:52]}"
     try:
         st = os.stat(meta["transcript"])
         updated = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(st.st_mtime))
     except OSError:
         updated = "??-??-?? ??:??:??"
-    unit = "line" if nlines == 1 else "lines"
-    out = [first, f"{updated}  {meta['cwd']}  {claude_tally(counts)} over last {nlines} {unit}"]
-    if shown:
-        for role, kind, ts, body in shown:
-            out.append(f"  {claude_when(ts, '%H:%M:%S')} [{label(role, kind)}] {body}")
+    unit = "line" if data["lines"] == 1 else "lines"
+
+    if a.after is not None:
+        out = [first,
+               f"{updated}  {meta['cwd']}  {claude_tally(counts)} "
+               f"over {data['lines']} new {unit} since {a.after}"]
+        for b in data["blocks"]:
+            out.append(f"  {b['at']} [{b['label']}] {b['text']}")
+        if not data["blocks"]:
+            out.append(f"(no new blocks since cursor {a.after})")
+        if data["reset"]:
+            out.append("(rollout shrank; restarted from byte 0)")
+        out.append(f"cursor: {data['cursor']}")
+        emit("\n".join(out), a.budget)
+        return
+
+    out = [first, f"{updated}  {meta['cwd']}  {claude_tally(counts)} over last {data['lines']} {unit}"]
+    if data["blocks"]:
+        for b in data["blocks"]:
+            out.append(f"  {b['at']} [{b['label']}] {b['text']}")
     else:
         out.append("(no conversational blocks in the last 1 MiB)")
     emit("\n".join(out), a.budget)
@@ -1057,7 +1241,8 @@ def cmd_codex_search(a):
     emit("\n".join(out), a.budget)
 
 
-def cmd_codex_recent(a):
+def codex_recent_data(limit=10, within=None):
+    """Indexed Codex rollouts, newest transcript first."""
     db = open_codex_index()
     sql = """
         SELECT c.session_id,c.name,c.cwd,c.model,c.originator,c.transcript,
@@ -1068,33 +1253,54 @@ def cmd_codex_recent(a):
         WHERE i.session_id=c.session_id
     """
     params = []
-    if a.within is not None:
+    if within is not None:
         sql += " AND i.mtime_ns >= ?"
-        params.append(int((time.time() - a.within * 60) * 1e9))
+        params.append(int((time.time() - within * 60) * 1e9))
     sql += " ORDER BY i.mtime_ns DESC LIMIT ?"
-    params.append(a.limit)
+    params.append(limit)
     rows = db.execute(sql, params).fetchall()
-    if not rows:
+    db.close()
+
+    now = time.time()
+    return [{
+        "session_id": codex_short(r["session_id"]),
+        "name": r["name"] or "(untitled)",
+        "cwd": r["cwd"],
+        "model": r["model"] or "",
+        "originator": r["originator"] or "",
+        "transcript": r["transcript"],
+        "mtime_ns": r["mtime_ns"],
+        "age_minutes": max(0, int((now - r["mtime_ns"] / 1e9) / 60)),
+        "messages": r["n"],
+    } for r in rows]
+
+
+def cmd_codex_recent(a):
+    sessions = codex_recent_data(a.limit, a.within)
+    if getattr(a, "json", False):
+        print(json.dumps({"sessions": sessions}, ensure_ascii=False))
+        return
+    if not sessions:
         emit("(no Codex sessions indexed)", a.budget)
         return
 
-    now = time.time()
     out = []
-    for r in rows:
-        minutes = max(0, int((now - r["mtime_ns"] / 1e9) / 60))
+    for r in sessions:
+        minutes = r["age_minutes"]
         if minutes < 1:
             age = "now"
         elif minutes < 120:
             age = f"{minutes}m ago"
         else:
             age = f"{minutes // 60}h ago"
-        out.append(f"{codex_short(r['session_id'])}  {(r['name'] or '(untitled)')[:52]}\n"
-                   f"    {age:<8} {r['n']} msgs  {r['cwd']}\n"
-                   f"    {r['model'] or ''}  {r['originator'] or ''}")
+        out.append(f"{r['session_id']}  {r['name'][:52]}\n"
+                   f"    {age:<8} {r['messages']} msgs  {r['cwd']}\n"
+                   f"    {r['model']}  {r['originator']}")
     emit("\n".join(out), a.budget)
 
 
-def cmd_recent(a):
+def recent_data(limit=10, within=None, exclude=None):
+    """Recently touched Goose sessions, newest first."""
     db = open_src()
     sql = """
         SELECT s.id, s.name, s.working_dir,
@@ -1104,23 +1310,38 @@ def cmd_recent(a):
         WHERE s.session_type = 'user'
     """
     params = []
-    if a.within is not None:
+    if within is not None:
         sql += " AND s.updated_at >= datetime('now', ?)"
-        params.append(f"-{int(a.within)} minutes")
-    for sid in a.exclude or []:
+        params.append(f"-{int(within)} minutes")
+    for sid in exclude or []:
         sql += " AND s.id != ?"
         params.append(sid)
     sql += " ORDER BY s.updated_at DESC LIMIT ?"
-    params.append(a.limit)
+    params.append(limit)
 
     rows = db.execute(sql, params).fetchall()
-    if not rows:
+    db.close()
+    return [{
+        "id": r["id"],
+        "name": r["name"] or "(untitled)",
+        "age_minutes": r["mins"] or 0,
+        "messages": r["n"],
+        "working_dir": r["working_dir"],
+    } for r in rows]
+
+
+def cmd_recent(a):
+    sessions = recent_data(a.limit, a.within, a.exclude)
+    if getattr(a, "json", False):
+        print(json.dumps({"sessions": sessions}, ensure_ascii=False))
+        return
+    if not sessions:
         print("no sessions matched (try raising --within or dropping --exclude)")
         return
 
     out = []
-    for r in rows:
-        m = r["mins"] or 0
+    for r in sessions:
+        m = r["age_minutes"]
         if m < 1:
             age = "now"
         elif m < 120:
@@ -1128,7 +1349,7 @@ def cmd_recent(a):
         else:
             age = f"{m // 60}h ago"
         out.append(f"{r['id']}  {r['name'][:52] or '(untitled)'}\n"
-                   f"    {age:<8} {r['n']} msgs  {r['working_dir']}")
+                   f"    {age:<8} {r['messages']} msgs  {r['working_dir']}")
     emit("\n".join(out), a.budget)
 
 
@@ -1249,18 +1470,71 @@ def cmd_search(a):
     emit("\n".join(out), a.budget)
 
 
-def cmd_show(a):
+def _row_ts(row):
+    return int(row["epoch"]) if row is not None and row["epoch"] is not None else 0
+
+
+def _row_summary(row):
+    """Role, block kinds and epoch of one message row, for status decisions."""
+    kinds = []
+    for kind, _ in text_blocks(row["content_json"], row["metadata_json"]):
+        kinds.append(kind)
+    return {"role": row["role"], "kinds": kinds, "ts": _row_ts(row)}
+
+
+def show_data(session_id, lines=12, scan=5000, width=200, kinds=None, after=None):
+    """Blocks for one Goose session, plus the rowid cursor for the next delta."""
     db = open_src()
     meta = db.execute(
         "SELECT name, datetime(updated_at,'localtime') u, working_dir FROM sessions WHERE id=?",
-        (a.session_id,),
+        (session_id,),
     ).fetchone()
     if not meta:
-        sys.exit(f"no such session: {a.session_id}")
+        sys.exit(f"no such session: {session_id}")
+    session = {
+        "id": session_id,
+        "name": meta["name"] or "(untitled)",
+        "updated": meta["u"],
+        "working_dir": meta["working_dir"],
+    }
+    last_row = db.execute("""
+        SELECT role, content_json, metadata_json,
+               CAST(strftime('%s', timestamp) AS INTEGER) epoch
+        FROM messages WHERE session_id = ?
+        ORDER BY created_timestamp DESC, id DESC LIMIT 1
+    """, (session_id,)).fetchone()
+    last = _row_summary(last_row) if last_row else None
 
-    kinds = kind_set(a.kind)
-    want = a.lines
-    cap = a.scan
+    def collect(row):
+        out = []
+        for kind, txt in text_blocks(row["content_json"], row["metadata_json"], kinds):
+            flat = " ".join(txt.split())
+            if flat:
+                out.append((row["t"][11:16], label(row["role"], kind), flat[:width],
+                            kind, _row_ts(row)))
+        return out
+
+    if after is not None:
+        rows = db.execute("""
+            SELECT id, role, content_json, metadata_json,
+                   datetime(timestamp,'localtime') t,
+                   CAST(strftime('%s', timestamp) AS INTEGER) epoch
+            FROM messages WHERE session_id = ? AND id > ?
+            ORDER BY id ASC LIMIT ?
+        """, (session_id, after, scan)).fetchall()
+        blocks, per_kind = [], {}
+        for r in rows:
+            for at, who, txt, kind, ts in collect(r):
+                per_kind[kind] = per_kind.get(kind, 0) + 1
+                blocks.append({"at": at, "ts": ts, "label": who, "kind": kind, "text": txt})
+        cursor = max((r["id"] for r in rows), default=after)
+        db.close()
+        return {"session": session, "blocks": blocks, "tally": per_kind,
+                "scanned": len(rows), "cursor": cursor, "last": last,
+                "after": after, "reset": False}
+
+    want = lines
+    cap = scan
     page = 400
     offset = 0
     collected = []  # newest-first
@@ -1268,33 +1542,64 @@ def cmd_show(a):
 
     while len(collected) < want and offset < cap:
         rows = db.execute("""
-            SELECT role, content_json, metadata_json, datetime(timestamp,'localtime') t
+            SELECT role, content_json, metadata_json,
+                   datetime(timestamp,'localtime') t,
+                   CAST(strftime('%s', timestamp) AS INTEGER) epoch
             FROM messages WHERE session_id = ?
             ORDER BY created_timestamp DESC, id DESC LIMIT ? OFFSET ?
-        """, (a.session_id, min(page, cap - offset), offset)).fetchall()
+        """, (session_id, min(page, cap - offset), offset)).fetchall()
         if not rows:
             break
         offset += len(rows)
         for r in rows:
-            for kind, txt in text_blocks(r["content_json"], r["metadata_json"], kinds):
-                flat = " ".join(txt.split())
-                if not flat:
-                    continue
+            for at, who, txt, kind, ts in collect(r):
                 per_kind[kind] = per_kind.get(kind, 0) + 1
-                collected.append((r["t"][11:16], label(r["role"], kind), flat[: a.width]))
+                collected.append({"at": at, "ts": ts, "label": who,
+                                  "kind": kind, "text": txt})
 
-    lines = list(reversed(collected))[-want:]
+    blocks = list(reversed(collected))[-want:]
+    cursor = db.execute(
+        "SELECT COALESCE(MAX(id),0) FROM messages WHERE session_id=?",
+        (session_id,)).fetchone()[0] or 0
+    db.close()
+    return {"session": session, "blocks": blocks, "tally": per_kind,
+            "scanned": offset, "cursor": int(cursor), "last": last,
+            "after": None, "reset": False}
 
-    tally = "  ".join(f"{k}:{per_kind[k]}" for k in ("text", "thinking", "tool") if k in per_kind)
-    header = (f"{a.session_id}  {(meta['name'] or '(untitled)')[:52]}\n"
-              f"{meta['u']}  {meta['working_dir']}"
-              + (f"  [{tally}] over last {offset} msgs\n" if tally else "\n"))
-    if not lines:
-        print(header)
-        print(f"(no matching blocks in the first {offset} rows scanned)")
+
+def cmd_show(a):
+    data = show_data(a.session_id, a.lines, a.scan, a.width, kind_set(a.kind), a.after)
+    if getattr(a, "json", False):
+        print(json.dumps(data, ensure_ascii=False))
         return
-    body = "\n".join(f"{t} [{who}] {txt}" for t, who, txt in lines)
-    emit(header + "\n" + body, a.budget)
+
+    s = data["session"]
+    per_kind = data["tally"]
+    tally = "  ".join(f"{k}:{per_kind[k]}" for k in ("text", "thinking", "tool") if k in per_kind)
+    if a.after is not None:
+        header = (f"{s['id']}  {s['name'][:52]}\n"
+                  f"{s['updated']}  {s['working_dir']}"
+                  + (f"  [{tally}] over {data['scanned']} new msgs since {a.after}\n" if tally
+                     else f"  over {data['scanned']} new msgs since {a.after}\n"))
+    else:
+        header = (f"{s['id']}  {s['name'][:52]}\n"
+                  f"{s['updated']}  {s['working_dir']}"
+                  + (f"  [{tally}] over last {data['scanned']} msgs\n" if tally else "\n"))
+
+    if not data["blocks"]:
+        print(header)
+        if a.after is not None:
+            print(f"(no new blocks since cursor {a.after})")
+            print(f"cursor: {data['cursor']}")
+        else:
+            print(f"(no matching blocks in the first {data['scanned']} rows scanned)")
+        return
+
+    body = "\n".join(f"{b['at']} [{b['label']}] {b['text']}" for b in data["blocks"])
+    text = header + "\n" + body
+    if a.after is not None:
+        text += f"\ncursor: {data['cursor']}"
+    emit(text, a.budget)
 
 
 
@@ -1336,20 +1641,53 @@ def cmd_claude_pid(a):
     emit(out, a.budget)
 
 
-def cmd_claude_live(a):
-    meta = resolve_session(a.target)
-    records, nlines = read_transcript_tail(meta["transcript"])
-    blocks = []
-    for rec in records:
-        blocks.extend(render_claude_blocks(rec, a.width))
-    shown = blocks[-a.lines:]
+def claude_live_data(target, lines=6, width=200, after=None):
+    """Visible Claude blocks with a byte cursor for the next delta."""
+    meta = resolve_session(target)
+    reset = False
+    if after is not None:
+        records, nlines, cursor, reset = read_after(meta["transcript"], after, CLAUDE_TAIL_BYTES)
+        shown = []
+        for rec in records:
+            shown.extend(render_claude_blocks(rec, width))
+    else:
+        records, nlines = read_transcript_tail(meta["transcript"])
+        blocks = []
+        for rec in records:
+            blocks.extend(render_claude_blocks(rec, width))
+        shown = blocks[-lines:]
+        cursor = end_cursor(meta["transcript"])
+
     counts = {}
     for role, kind, ts, body in shown:
         counts[kind] = counts.get(kind, 0) + 1
+    session = {
+        "session_id": meta["sid"], "pid": meta["pid"], "name": meta["name"],
+        "status": meta["status"], "waiting_for": meta["waiting_for"],
+        "cwd": meta["cwd"], "transcript": meta["transcript"],
+    }
+    return {
+        "session": session,
+        "blocks": [{"at": claude_when(ts, "%H:%M:%S"), "ts": ts, "role": role,
+                    "kind": kind, "label": label(role, kind), "text": body}
+                   for role, kind, ts, body in shown],
+        "tally": counts, "lines": nlines, "cursor": cursor, "reset": reset,
+        "after": after,
+    }
+
+
+def cmd_claude_live(a):
+    data = claude_live_data(a.target, a.lines, a.width, a.after)
+    if getattr(a, "json", False):
+        print(json.dumps(data, ensure_ascii=False))
+        return
+
+    meta = data["session"]
+    counts = data["tally"]
     status = meta["status"] or "(unknown)"
     if meta["waiting_for"]:
         status += f"  ({meta['waiting_for']})"
-    first = f"{meta['sid']}  {meta['name'][:52]}"
+    first = f"{meta['session_id']}  {meta['name'][:52]}"
     if meta["pid"]:
         first += f"  pid={meta['pid']}"
     first += f"  {status}"
@@ -1358,10 +1696,25 @@ def cmd_claude_live(a):
         updated = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(st.st_mtime))
     except OSError:
         updated = "??-??-?? ??:??:??"
-    out = [first, f"{updated}  {meta['cwd']}  {claude_tally(counts)} over last {nlines} lines"]
-    if shown:
-        for role, kind, ts, body in shown:
-            out.append(f"  {claude_when(ts, '%H:%M:%S')} [{label(role, kind)}] {body}")
+
+    if a.after is not None:
+        out = [first,
+               f"{updated}  {meta['cwd']}  {claude_tally(counts)} "
+               f"over {data['lines']} new lines since {a.after}"]
+        for b in data["blocks"]:
+            out.append(f"  {b['at']} [{b['label']}] {b['text']}")
+        if not data["blocks"]:
+            out.append(f"(no new blocks since cursor {a.after})")
+        if data["reset"]:
+            out.append("(transcript shrank; restarted from byte 0)")
+        out.append(f"cursor: {data['cursor']}")
+        emit("\n".join(out), a.budget)
+        return
+
+    out = [first, f"{updated}  {meta['cwd']}  {claude_tally(counts)} over last {data['lines']} lines"]
+    if data["blocks"]:
+        for b in data["blocks"]:
+            out.append(f"  {b['at']} [{b['label']}] {b['text']}")
     else:
         out.append("(no conversational blocks in the last 256 KiB)")
     emit("\n".join(out), a.budget)
@@ -1467,7 +1820,8 @@ def cmd_claude_search(a):
     emit("\n".join(out), a.budget)
 
 
-def cmd_claude_recent(a):
+def claude_recent_data(limit=10, within=None):
+    """Indexed Claude sessions, newest transcript first."""
     db = open_claude_index()
     sql = """
         SELECT c.session_id,c.name,c.pid,c.status,c.waiting_for,c.cwd,c.transcript,
@@ -1478,20 +1832,41 @@ def cmd_claude_recent(a):
         WHERE i.skipped=0
     """
     params = []
-    if a.within is not None:
+    if within is not None:
         sql += " AND i.mtime_ns >= ?"
-        params.append(int((time.time() - a.within * 60) * 1e9))
+        params.append(int((time.time() - within * 60) * 1e9))
     sql += " ORDER BY i.mtime_ns DESC LIMIT ?"
-    params.append(a.limit)
+    params.append(limit)
     rows = db.execute(sql, params).fetchall()
-    if not rows:
+    db.close()
+
+    now = time.time()
+    return [{
+        "session_id": claude_short(r["session_id"]),
+        "name": r["name"] or "(untitled)",
+        "pid": r["pid"],
+        "status": r["status"] or "",
+        "waiting_for": r["waiting_for"] or "",
+        "cwd": r["cwd"],
+        "transcript": r["transcript"],
+        "mtime_ns": r["mtime_ns"],
+        "age_minutes": max(0, int((now - r["mtime_ns"] / 1e9) / 60)),
+        "messages": r["n"],
+    } for r in rows]
+
+
+def cmd_claude_recent(a):
+    sessions = claude_recent_data(a.limit, a.within)
+    if getattr(a, "json", False):
+        print(json.dumps({"sessions": sessions}, ensure_ascii=False))
+        return
+    if not sessions:
         print("(no Claude sessions indexed)")
         return
 
-    now = time.time()
     out = []
-    for r in rows:
-        minutes = max(0, int((now - r["mtime_ns"] / 1e9) / 60))
+    for r in sessions:
+        minutes = r["age_minutes"]
         if minutes < 1:
             age = "now"
         elif minutes < 120:
@@ -1501,8 +1876,8 @@ def cmd_claude_recent(a):
         status = r["status"] or "(unknown)"
         if r["waiting_for"]:
             status += f"  ({r['waiting_for']})"
-        out.append(f"{claude_short(r['session_id'])}  {(r['name'] or '(untitled)')[:52]}\n"
-                   f"    {age:<8} {r['n']} msgs  {r['cwd']}\n"
+        out.append(f"{r['session_id']}  {r['name'][:52]}\n"
+                   f"    {age:<8} {r['messages']} msgs  {r['cwd']}\n"
                    f"    pid={r['pid']}  {status}")
     emit("\n".join(out), a.budget)
 
@@ -1514,6 +1889,16 @@ def positive_int(s):
         raise argparse.ArgumentTypeError(f"not an integer: {s!r}")
     if v < 1:
         raise argparse.ArgumentTypeError(f"must be >= 1, got {v}")
+    return v
+
+
+def nonneg_int(s):
+    try:
+        v = int(s)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not an integer: {s!r}")
+    if v < 0:
+        raise argparse.ArgumentTypeError(f"must be >= 0, got {v}")
     return v
 
 
@@ -1534,6 +1919,8 @@ def main():
                    help="only sessions updated in the last N minutes")
     r.add_argument("--exclude", action="append", default=[],
                    help="skip a session id (repeatable, e.g. this session)")
+    r.add_argument("--json", action="store_true",
+                   help="print the session list as JSON")
     r.set_defaults(fn=cmd_recent)
 
     s = sub.add_parser("search", parents=[common], help="keyword search across history")
@@ -1557,6 +1944,10 @@ def main():
     w.add_argument("--kind", action="append", default=None, metavar="K",
                    help="only one kind of block: text | thinking | tool | all "
                         "(repeatable or comma-separated; default all)")
+    w.add_argument("--after", type=nonneg_int, default=None, metavar="CURSOR",
+                   help="only messages newer than this message rowid")
+    w.add_argument("--json", action="store_true",
+                   help="print blocks and the next cursor as JSON")
     w.set_defaults(fn=cmd_show)
 
 
@@ -1569,6 +1960,10 @@ def main():
     cl.add_argument("target", help="pid or session id")
     cl.add_argument("-n", "--lines", type=positive_int, default=6)
     cl.add_argument("--width", type=positive_int, default=200)
+    cl.add_argument("--after", type=nonneg_int, default=None, metavar="CURSOR",
+                    help="only bytes newer than this transcript offset")
+    cl.add_argument("--json", action="store_true",
+                    help="print blocks and the next cursor as JSON")
     cl.set_defaults(fn=cmd_claude_live)
 
     ct = sub.add_parser("claude-thinking", parents=[common],
@@ -1595,6 +1990,8 @@ def main():
     cr.add_argument("-l", "--limit", type=positive_int, default=10)
     cr.add_argument("--within", type=int, default=None,
                     help="only transcripts modified in the last N minutes")
+    cr.add_argument("--json", action="store_true",
+                    help="print the session list as JSON")
     cr.set_defaults(fn=cmd_claude_recent)
 
     cp2 = sub.add_parser("codex-pid", parents=[common], help="Codex session for an id, Goose session id, or name fragment")
@@ -1606,6 +2003,10 @@ def main():
     cl2.add_argument("target", help="rollout session id, Goose session id (e.g. 20261212_25), or name fragment")
     cl2.add_argument("-n", "--lines", type=positive_int, default=6)
     cl2.add_argument("--width", type=positive_int, default=200)
+    cl2.add_argument("--after", type=nonneg_int, default=None, metavar="CURSOR",
+                     help="only bytes newer than this rollout offset")
+    cl2.add_argument("--json", action="store_true",
+                     help="print blocks and the next cursor as JSON")
     cl2.set_defaults(fn=cmd_codex_live)
 
     ct2 = sub.add_parser("codex-thinking", parents=[common],
@@ -1632,6 +2033,8 @@ def main():
     cr2.add_argument("-l", "--limit", type=positive_int, default=10)
     cr2.add_argument("--within", type=int, default=None,
                      help="only rollouts modified in the last N minutes")
+    cr2.add_argument("--json", action="store_true",
+                     help="print the session list as JSON")
     cr2.set_defaults(fn=cmd_codex_recent)
 
     a = p.parse_args()

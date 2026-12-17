@@ -1,0 +1,18 @@
+version: "1.0.0"
+title: "Monitor Spike"
+description: "Phase 0 spike for the Session Monitor: app polling, ui/message, extensions and provider."
+instructions: |
+  You are a test agent for a short experiment. Keep every reply to one line.
+  When a message starts with "spike tick", reply "ack" and the number in it. Call no tool on a tick.
+prompt: "Call spike_board once, then reply with one short line."
+extensions:
+  - type: stdio
+    name: spike
+    cmd: python3
+    args:
+      - /workspace/tools/session-monitor/spike/server.py
+    timeout: 60
+    description: "Phase 0 spike server for the Session Monitor"
+settings:
+  goose_provider: opencode_go
+  goose_model: deepseek-v4.1-flash
