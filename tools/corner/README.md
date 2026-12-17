@@ -16,6 +16,7 @@ Install on PATH for every new shell or session:
     corner fork N --from M [--dry-run]         copy M's build/test/release wiring only, renumbered
     corner build N MODE [ARGS...]              run build_partN.sh MODE in the log-safe runner
     corner check N [--deep]                    run video_check partN --force as a job
+    corner check N --replay                    diagnose saved check cases without certifying
     corner inspect FILE.py [--symbol NAME]     bounded static source, outline, calls or diff
     corner verify N [--full | --changed]       fresh by default, --only GROUPS for a subset
     corner review N [--shot ID] [--sheet]      find existing pages or extract selected frames
@@ -67,6 +68,23 @@ one line when everything passes; on failure it shows the step, the command, the 
 short excerpt, the catalogue's repair commands and the step log. `--only standard,episode` suits
 mid-iteration work before a candidate exists; `--dry-run` prints the plan. The JSON report sits next to
 the job log, and `corner status N --brief` shows the last verdict.
+
+### Optional episode constraints
+
+Both forced probes run the episode's `preflight.constraints(play, c)` hook automatically
+when present. See [the checker contract](../video_check.md#optional-production-constraints)
+for contact, Foley, ownership, clearance, dialogue retiming, eyelines and cut continuity.
+Keep existing properties and frame checks. Look for `constraints=N` on the checker PASS
+line and `property=...` with a case on failure. The checker remains self-contained.
+Use the same checker bytes for the episode snapshot as for live verification.
+
+After a failed `corner check N` or `corner check N --deep`, run `corner check N --replay`
+with the same project and cache to diagnose saved cases. A replay neither generates
+fresh cases nor certifies a pass. It can fail if there are no saved cases. The
+episode wrapper and `verify --changed` can use different cache directories. For
+a verification failure, repeat its printed command using `--replay` in place of
+`--force` in that same environment, or reproduce it with `corner check` first.
+Always rerun fresh verification after fixing a problem.
 
 ### Short development passes
 

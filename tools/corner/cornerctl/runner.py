@@ -248,6 +248,12 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
     return result
 
 
+def _resume_command(kind, episode, mode):
+    if kind == 'check' and mode == 'replay':
+        return f'corner check {episode} --replay'
+    return f'corner {kind} {episode}' + (f' {mode}' if kind == 'build' and mode else '')
+
+
 def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                     detach=False, dry_run=False, max_lines=None, render=None):
     """Run command as the episode's detached job; render(ctx, episode, kind, job,
@@ -288,6 +294,10 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
     job_file = lock_dir / f'part{episode}.job.json'
 
     def require_compatible(job):
+        replay = ('check', 'replay')
+        if replay in ((kind, mode), (job.get('kind'), job.get('mode'))) and job.get('command') != command:
+            raise RefusedError('diagnostic replay requires the same check command',
+                               next_hint=f'corner status {episode} --brief')
         if (kind == 'verify' or job.get('kind') == 'verify') and (
                 job.get('kind') != kind or job.get('mode') != mode or job.get('cwd') != str(project)):
             raise RefusedError('different job, verify requires the same groups and mode',
@@ -408,16 +418,12 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
         summary = [
             f"{cmd_text} running pid={pid} elapsed={elapsed:.0f}s",
             f"log {log_path}",
-            f"rerun corner {kind} {episode}"
-            + (f" {mode}" if kind == 'build' and mode else '')
-            + f" to keep waiting, or corner status {episode}",
+            f"rerun {_resume_command(kind, episode, mode)} to keep waiting, or corner status {episode}",
         ]
         result = Result(cmd=kind, episode=episode, summary=summary[:budget],
                         code=0, token='ok', log=str(log_path),
                         extra_fields=[('state', 'running'), ('pid', pid)],
-                        next=[f"corner {kind} {episode}"
-                              + (f" {mode}" if kind == 'build' and mode else ''),
-                              f"corner status {episode}"])
+                        next=[_resume_command(kind, episode, mode), f"corner status {episode}"])
         return result
     finally:
         if fd is not None:
@@ -457,14 +463,10 @@ def _wait_attached(job, job_file, lock_path, wait_seconds, budget, episode,
     summary = [
         f"{cmd_text} attached to running {running_kind} {running_mode} pid={holder} elapsed={elapsed:.0f}s",
         f"log {log_path}",
-        f"rerun corner {kind} {episode}"
-        + (f" {mode}" if kind == 'build' and mode else '')
-        + f" to keep waiting, or corner status {episode}",
+        f"rerun {_resume_command(kind, episode, mode)} to keep waiting, or corner status {episode}",
     ]
     result = Result(cmd=kind, episode=episode, summary=summary[:budget],
                     code=0, token='ok', log=str(log_path) if log_path else None,
                     extra_fields=[('state', 'running')],
-                    next=[f"corner {kind} {episode}"
-                          + (f" {mode}" if kind == 'build' and mode else ''),
-                          f"corner status {episode}"])
+                    next=[_resume_command(kind, episode, mode), f"corner status {episode}"])
     return {'_still_running': True, '_result': result}

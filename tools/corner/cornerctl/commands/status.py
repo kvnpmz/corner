@@ -433,7 +433,7 @@ def _job_hint(n, job):
     elif kind == 'build':
         command = shlex.join(['corner', 'build', str(n), *(job.get('args') or [mode])]).rstrip()
     elif kind == 'check':
-        command = f'corner check {n}' + (' --deep' if mode == 'deep' else '')
+        command = f'corner check {n}' + (f' --{mode}' if mode in ('deep', 'replay') else '')
     else:
         return f'wait: corner release {n} --status'
     return f'wait: rerun {command} to attach, or corner status {n} --brief'

@@ -7,6 +7,7 @@ import importlib
 import importlib.metadata
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -196,14 +197,18 @@ class Checks:
         self.saved[name] = value
         store(self.path, self.saved)
 
-    def property(self, name, strategy, test, budget=32):
+    def property(self, name, strategy, test, budget=32, *, required=()):
+        """Generate and shrink with the full budget, then fill unvisited mandatory cases."""
         from hypothesis import Phase, given, settings
 
         require(name not in self.ran and name != "render", f"duplicate or reserved property={name}")
         self.ran.add(name)
+        pending = {} if self.args.replay else {compact(v): v for v in required}
 
         def check(value):
             self.count += 1
+            if pending:
+                pending.pop(compact(value), None)
             try:
                 result = test(value)
                 require(result is None or bool(result), "returned False")
@@ -229,6 +234,8 @@ class Checks:
 
         try:
             generated()
+            for value in list(pending.values()):
+                check(value)
         except FailedCase as exc:
             self.save(name, exc.value)
             raise
@@ -307,6 +314,231 @@ def edit_properties(ep, checks):
         st.fixed_dictionaries({"index": st.integers(1, len(events) - 1), "delay": st.integers(0, 5)}),
         gap,
     )
+
+
+def _number(value, label):
+    from numbers import Real
+
+    require(
+        isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value),
+        f"invalid {label}={value!r}",
+    )
+    return float(value)
+
+
+def _point(value):
+    point = tuple(_number(x, "coordinate") for x in value)
+    require(len(point) == 3, f"expected XYZ, got {point}")
+    return point
+
+
+class Constraints:
+    """Optional episode rules. Keep these in the checker so a sealed copy works offline."""
+
+    def __init__(self, checks, play, clock):
+        from hypothesis import strategies as st
+
+        self.st = st
+        self.checks = checks
+        self.n = clock["frames"]
+        self.fps = clock.get("fps", 30)
+        self.rate = clock.get("rate", 48000)
+        self.cuts = {s["start"]: s["id"] for s in play.shots[1:]}
+        self.events = getattr(play, "events", None)
+
+    def _rule(self, kind, name, strategy, test, required=()):
+        require(
+            isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", name),
+            f"invalid {kind} name={name!r}",
+        )
+        self.checks.property(f"{kind}.{name}", strategy, test, required=required)
+
+    def _span(self, start, end):
+        require(
+            type(start) is type(end) is int and 0 <= start < end <= self.n,
+            f"invalid span=[{start},{end}) frames={self.n}",
+        )
+
+    def _window(self, kind, name, span, test, *, every=False):
+        start, end = span
+        self._span(start, end)
+
+        def probe(f):
+            require(type(f) is int and start <= f < end, f"frame={f} outside {span}")
+            test(f)
+
+        require(type(every) is bool, "every must be a boolean")
+        if every:
+            required = range(start, end)
+        else:
+            required = [start, (start + end) // 2, end - 1]
+            for cut in self.cuts:
+                if start < cut < end:
+                    required.extend((cut - 1, cut))
+        self._rule(kind, name, self.st.integers(start, end - 1), probe, required)
+
+    def contact(self, name, span, points, *, tolerance, every=False):
+        """Two world-space landmarks that must meet."""
+        limit = _number(tolerance, "tolerance")
+        require(limit >= 0, "negative contact tolerance")
+
+        def probe(f):
+            a, b = points(f)
+            gap = math.dist(_point(a), _point(b))
+            require(gap <= limit, f"frame={f} distance={gap:g} max={limit:g}")
+
+        self._window("contact", name, span, probe, every=every)
+
+    def clearance(self, name, span, gap, *, minimum, every=False):
+        """Episode geometry supplies a signed surface distance, negative inside."""
+        limit = _number(minimum, "minimum")
+
+        def probe(f):
+            actual = _number(gap(f), "clearance")
+            require(actual >= limit, f"frame={f} clearance={actual:g} min={limit:g}")
+
+        self._window("clearance", name, span, probe, every=every)
+
+    def foley(self, name, frame, onset, *, tolerance_samples, offset_samples=0):
+        """Measured onset relative to the first sample of the visual frame."""
+        require(type(frame) is int and 0 <= frame < self.n, f"invalid Foley frame={frame}")
+        require(
+            type(tolerance_samples) is type(offset_samples) is int and tolerance_samples >= 0,
+            "expected integer sample offset and nonnegative tolerance",
+        )
+        target = sample_window(frame, self.fps, self.rate, True)[0] + offset_samples
+        stop = self.n * self.rate // self.fps
+        require(0 <= target < stop, f"Foley target={target} outside edit")
+
+        def probe(f):
+            require(f == frame, f"cue moved to frame={frame}")
+            sample = onset()
+            require(type(sample) is int and 0 <= sample < stop, f"frame={f} invalid onset={sample}")
+            require(
+                abs(sample - target) <= tolerance_samples,
+                f"frame={f} onset={sample} target={target} delta={sample - target} max={tolerance_samples} samples",
+            )
+
+        self._rule("foley", name, self.st.just(frame), probe)
+
+    def ownership(self, name, spans, owner):
+        """A contiguous schedule of exclusive owners. Check every frame, including handoffs."""
+        schedule = {}
+        previous = None
+        for start, end, expected in spans:
+            self._span(start, end)
+            require(previous is None or start == previous, f"{name} ownership gap or overlap at {start}")
+            require(isinstance(expected, str) and expected, f"invalid owner={expected!r}")
+            schedule.update(dict.fromkeys(range(start, end), expected))
+            previous = end
+        require(schedule, f"empty ownership schedule for {name}")
+
+        def probe(f):
+            actual = owner(f)
+            require(
+                isinstance(actual, str) and actual == schedule[f],
+                f"frame={f} owner={actual!r} expected={schedule[f]!r}",
+            )
+
+        self._window("ownership", name, (min(schedule), previous), probe, every=True)
+
+    def eyeline(self, name, span, sight, *, degrees, every=False):
+        """World-space eye centre, gaze direction and intended target point."""
+        limit = _number(degrees, "degrees")
+        require(0 <= limit <= 180, "eyeline degrees outside [0,180]")
+
+        def unit(v):
+            length = math.hypot(*v)
+            require(math.isfinite(length) and length > 0, "degenerate gaze ray or target")
+            return [x / length for x in v]
+
+        def probe(f):
+            eye, ray, target = map(_point, sight(f))
+            aim = unit([t - o for t, o in zip(target, eye)])
+            direction = unit(ray)
+            chord = math.dist(direction, aim)
+            angle = math.degrees(2 * math.asin(min(1, chord / 2)))
+            require(angle <= limit + 1e-12, f"frame={f} angle={angle:g} max={limit:g} degrees")
+
+        self._window("eyeline", name, span, probe, every=every)
+
+    def continuity(self, name, state, *, cuts=None, max_jump=None):
+        """Match exact JSON state or bound a world-space jump across selected cuts."""
+        frames = list(self.cuts if cuts is None else cuts)
+        require(
+            frames and all(type(f) is int and f in self.cuts for f in frames),
+            f"expected nonempty cut starts, got {frames}",
+        )
+        if max_jump is not None:
+            max_jump = _number(max_jump, "max_jump")
+            require(max_jump >= 0, "negative max_jump")
+
+        def probe(f):
+            require(f in frames, f"unknown cut={f}")
+            where = f"cut={self.cuts[f]} frames={f - 1},{f}"
+            if max_jump is None:
+                before, after = compact(state(f - 1)), compact(state(f))
+                require(before == after, f"{where} state={before} -> {after}")
+            else:
+                jump = math.dist(_point(state(f - 1)), _point(state(f)))
+                require(jump <= max_jump, f"{where} jump={jump:g} max={max_jump:g}")
+
+        self._rule("continuity", name, self.st.sampled_from(frames), probe, frames)
+
+    def dialogue(self, name, compose, *, duration_frames, lines=None, check=None):
+        """Vary a line's duration, preserve the gaps and recompose on private events."""
+        from copy import deepcopy
+
+        events = self.events
+        require(events, "dialogue needs play.events")
+        indices = {e["id"]: i for i, e in enumerate(events)}
+        ids = list(indices if lines is None else lines)
+        require(
+            ids and len(ids) == len(set(ids)) and all(k in indices for k in ids),
+            f"invalid dialogue lines={ids}",
+        )
+        lo, hi = duration_frames
+        require(type(lo) is type(hi) is int and lo <= hi and (lo or hi), "invalid duration_frames")
+        for key in ids:
+            row = events[indices[key]]
+            require(row["end"] + lo > row["start"], f"nonpositive duration for {key}")
+
+        def probe(case):
+            key, delta = case["line"], case["delta"]
+            require(key in ids and lo <= delta <= hi, "retiming case outside contract")
+            shifted = deepcopy(events)
+            i = indices[key]
+            line = shifted[i]
+            line["end"] += delta
+            if "samples" in line:
+                begin = line.get("startSample", sample_window(line["start"], self.fps, self.rate, True)[0])
+                low, high = sample_window(line["end"], self.fps, self.rate, False)
+                proposed = begin + line["samples"] + delta * self.rate // self.fps
+                finish = min(max(proposed, low, begin + 1), high)
+                line["samples"] = finish - begin
+                if "endSample" in line:
+                    line["endSample"] = finish
+            for event in shifted[i + 1 :]:
+                retime(event, delta, self.fps, self.rate)
+            board = compose(deepcopy(shifted))
+            require(
+                (board.get("fps", 30), board.get("rate", 48000)) == (self.fps, self.rate),
+                "retimed edit changed fps or rate",
+            )
+            validate_edit(board["shots"], board["frames"], shifted)
+            check_clock(board, shifted)
+            if check is not None:
+                return check(board, shifted)
+            require(
+                board["frames"] == self.n + delta,
+                f"retimed frames={board['frames']} expected={self.n + delta}",
+            )
+
+        strategy = self.st.fixed_dictionaries(
+            {"line": self.st.sampled_from(ids), "delta": self.st.integers(lo, hi)}
+        )
+        required = [{"line": key, "delta": d} for key in ids for d in (lo, hi)]
+        self._rule("dialogue", name, strategy, probe, required)
 
 
 def scene_properties(play, rules, checks, n):
@@ -528,11 +760,19 @@ def run_scene(args, ep, rules, checks):
 
             require(timings(events) == timings(read(perf)), "renderer disagrees with prepared performances")
     scene_properties(play, rules, checks, n)
+    added = 0
+    if hasattr(rules, "constraints"):
+        count = len(checks.ran)
+        result = rules.constraints(play, Constraints(checks, play, clock))
+        require(result is None, "constraints must register checks and return None")
+        added = len(checks.ran) - count
     frames = render_probes(play, rules, checks, ctx, n)
     if args.replay:
         missing = checks.saved.keys() - checks.ran - {"render"}
         require(not missing, f"unknown replay properties={sorted(missing)}")
     summary = f"{'replay ' if args.replay else ''}shots={len(play.shots)} examples={checks.count} {frames}"
+    if added:
+        summary += f" constraints={added}"
     return summary, gpu(ctx)
 
 
