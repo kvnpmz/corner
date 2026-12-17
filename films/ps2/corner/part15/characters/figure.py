@@ -29,13 +29,12 @@ ANGLE = np.r_[PHI, -PHI[-2:0:-1]]
 sn, cs = np.sin(ANGLE), np.cos(ANGLE)
 N = len(ANGLE)
 
-# The study's man.  Tags are material classes of `light.glsl`.
 STUDY = dict(
     head="renzo.npz",
-    rest=None,                      # rest coordinates the face paint is fitted to (None: own)
+    rest=None,
     face=1, coat=7, eyes="domes", ring=True,
     maps=dict(head="head", hair="locks", skin="flesh", band="rib", coat="shell", legs="twill", shoes="elm"),
-    hair=None,                      # None: the study's cut
+    hair=None,
     hand="bb774b",
     band=dict(colour="312d39", tile=(2.82, 0.57)),
     seat="353544", legs="424454", seat_tile=(2.6, 0.65), legs_tile=(1.9, 3.8),
@@ -58,7 +57,6 @@ def neckband(i):
 
 @lru_cache(maxsize=5)
 def _neckband(i):
-    # The band rises behind the neck and curves down across the sternum.
     w, drop, depth = [(72, 0, 0), (76, -1.5, 3), (79, 2, 6), (82, 26, 8), (84, 40, 10)][i]
     opening = np.maximum(cs, 0.0) ** 3.4
     x = -5 + w * sn + 1.8 * np.sin(3 * ANGLE)
@@ -75,8 +73,6 @@ def join(u, v):
 
 @lru_cache(maxsize=16)
 def _globe(z, radii, sides, angles):
-    # Concentric rings on the exposed part of the ellipsoid, with analytic
-    # normals. The iris, pupil and catchlight turn with the original gaze.
     theta = 2 * pi * np.arange(sides) / sides
     phi = np.radians(angles)[:, None]
     x = np.cos(theta) * np.sin(phi)
@@ -105,32 +101,25 @@ def dome(m, z, radii, color, sides, angles, tag=5, tex="flat", uv=None):
     )
 
 
-# Each half section of the coat is specified in mm in the moving shoulder frame.
-# Extra points in front allow the fold rising from the arm to taper off
-# before reaching the top of the shoulder.
 LANDMARKS = [
-    # Clavicle and trapezius
     [
         (0, 12, 144), (24, 14, 142), (46, 19, 137), (66, 25, 127), (85, 31, 116), (99, 36, 107),
         (111, 40, 96), (123, 44, 84), (136, 47, 68), (146, 49, 52), (153, 50, 35), (155, 50, 16),
         (154, 49, -4), (148, 50, -23), (137, 53, -40), (123, 57, -52), (106, 61, -61), (88, 65, -67),
         (68, 68, -71), (46, 71, -74), (23, 73, -76), (0, 74, -77),
     ],
-    # Across the top of the arm
     [
         (0, -6, 150), (29, -4, 148), (56, -1, 143), (81, 5, 134), (104, 10, 123), (123, 14, 113),
         (140, 17, 103), (157, 21, 94), (175, 25, 82), (192, 27, 67), (206, 29, 47), (214, 29, 21),
         (213, 28, -7), (204, 25, -32), (185, 24, -57), (167, 26, -75), (143, 30, -89), (116, 34, -100),
         (87, 38, -107), (58, 40, -111), (29, 42, -114), (0, 43, -115),
     ],
-    # Deltoid
     [
         (0, -34, 153), (31, -34, 150), (62, -31, 146), (90, -27, 140), (115, -23, 131), (132, -20, 122),
         (146, -18, 114), (166, -14, 111), (189, -10, 109), (214, -6, 98), (236, -3, 75), (248, -4, 44),
         (248, -8, 11), (237, -12, -28), (213, -16, -56), (186, -17, -81), (161, -16, -103), (131, -14, -116),
         (98, -12, -125), (65, -10, -130), (32, -9, -132), (0, -9, -134),
     ],
-    # Pinch where the upper arm leaves the chest
     [
         (0, -81, 143), (29, -82, 143), (58, -84, 142), (87, -85, 138), (113, -84, 131), (129, -82, 119),
         (141, -78, 98), (168, -62, 129), (207, -56, 129), (243, -53, 111), (261, -61, 82), (261, -84, 43),
@@ -140,7 +129,6 @@ LANDMARKS = [
 ]
 
 FRONT = [
-    # Chest print, with the roll of the lapel just outside the band.
     [0, 0.035, 0.074, 0.113, 0.149, 0.181, 0.2, 0.219, 0.238, 0.264, 0.306, 0.35],
     [0, 0.068, 0.127, 0.183, 0.235, 0.274, 0.316, 0.36, 0.404, 0.45, 0.487, 0.49],
     [0, 0.076, 0.15, 0.22, 0.285, 0.34, 0.387, 0.43, 0.46, 0.482, 0.49, 0.49],
@@ -158,15 +146,12 @@ HEIGHT = [
 
 
 def quarter(p):
-    # Face-varying artwork stays on the cloth through the armhole.
     middle = 0.5 * (p + np.roll(p, -1, axis=1))
     centre = np.broadcast_to(p.mean(axis=1, keepdims=True), p.shape)
     return np.stack([p, middle, centre, np.roll(middle, 1, axis=1)], axis=2).reshape(-1, 4, p.shape[2])
 
 
 def lamp(row, j, side, turn):
-    # Two painted light patterns in the coordinates of the moving coat.
-    # The turn carries the jaw shadow from the far lapel into the bib.
     u = j * side
     away = [0.25, 0.186, 0.072, 0.016, 0.0][row] * np.exp(-(((u - 5.8 + row * 0.53) / 3.5) ** 2))
     front = [0.174, 0.142, 0.062, 0.018, 0.0][row] * np.exp(-(((u - 2.6 + row * 0.28) / 4.7) ** 2))
@@ -207,9 +192,6 @@ class Coat:
         self.faces.extend(faces if flip else faces[:, ::-1])
 
     def shape(self, p, faces):
-        # A single Catmull-Clark pass rounding the caps. The neckline, cuff
-        # openings and hem keep their exact boundaries. Fade the smoothing
-        # before the elbows to retain the established angular silhouette.
         facepoints = p[faces].mean(axis=1)
         edges, inv, count, degree = _adjacency(faces.astype(np.int64, copy=False).tobytes())
         mid = p[edges].mean(axis=1)
@@ -224,12 +206,9 @@ class Coat:
         amount = ease((p[:, 1] + 169.0) / 114.0)
         pos = mix(p, rounded, amount[:, None])
         edgepoints = mix(mid, edgepoints, amount[edges].mean(axis=1)[:, None])
-        # Keep one fixed set of samples from the smoothed control mesh.
-        # Both sleeves and the chest use the same topology in every pose.
         return np.concatenate([pos, edgepoints, facepoints])[self.pattern["ids"]]
 
     def draw(self, m, action, arms, S, R, turn, t):
-        # Pose a fresh copy. The rest pattern never receives any displacement or table contacts.
         f = self.faces
         p = self.geometry.copy()
         weave = self.weave.copy() if self.chart is None else None
@@ -238,13 +217,11 @@ class Coat:
             cloth, tones, _ = arms[s]
             order = (-(np.arange(10) - 1) * s) % 10
             arm = (cloth[:, order] - S) @ R * 1000
-            # Elbows are planted. Protract the shoulder with the turn.
             trace = arm[0, :9] - A(LANDMARKS[-1][6:15]) * [s, 1, 1]
             for row, ring in enumerate(self.shoulders, 1):
                 zone = ring[np.arange(6, 15) * s]
                 p[zone] += trace * fade[:, None] * (row / 4) ** 2 * 0.83
                 p[zone, 1] += s * (2.4 * sin(pi * turn) + 1.05 * sin(t * 2.1)) * (row / 4)
-            # Ease the cloth and its shading from the armpit to the first sleeve ring.
             p[opening[-1]] = mix([134 * s, -113, 41], arm[0, -1], 0.29)
             bend = mix(p[opening], arm[1], 0.41)
             bend[0:3, 2] += [2, 1, 0]
@@ -265,34 +242,24 @@ class Coat:
 
         chart = self.chart
         if weave is not None:
-            # The sleeve chart closes on the inside of the bent elbow.
-            # Unwrap by face so the seam doesn't streak across a whole quad.
             uv = weave[f]
             u = uv[:, :, 0]
             u -= np.round(u - u[:, 0:1])
             uv = quarter(uv)
             corner = np.concatenate([uv[:, [0, 1, 2]], uv[:, [0, 2, 3]]])
             chart = corner.reshape(-1, 3)[self.pattern["weave"]]
-            # At the rail the tones depend on sleeve height. Otherwise they're fixed for this cut.
             if not action["rail"]:
                 self.chart = chart
-        # Keep the printed artwork aligned to the chest on the same
-        # smoothed surface. Store the two charts as corner and vertex data.
         packed = np.column_stack([p, self.print_uv, self.blend])
         xyz = self.shape(packed, f)
         if action.get("press"):
-            # Compress the bent sleeve onto the table before calculating
-            # normals. One displacement per shared vertex keeps the cuff closed.
             world = xyz[:, :3] * 0.001 @ m.rot.T + m.pos
             if "press_coat" in action:
                 action["press_coat"](world, self.pattern["faces"])
             else:
                 action["press"](world)
             xyz[:, :3] = 1000 * (world - m.pos) @ m.rot
-        # The posed cloth in the chest frame, for whatever is worn on top of it.
         faces = self.pattern["faces"]
-        # A turned forearm can be in front of the shirt. Only project the
-        # blade onto the chest chart, never onto a passing sleeve.
         action["coat"] = (xyz[:, :3] * 0.001, faces)
         action["chest_faces"] = faces[xyz[faces, 5].max(1) < self.tag + .2]
         m.mesh(
@@ -310,7 +277,6 @@ class Coat:
 def _sleeve_sections():
     """Cut the thirteen rings once. The four moving directions are solved in sleeve()."""
     sections = [
-        # direction, interpolation along the bone, width, depth, chart height, value
         (0, u, r, d, 0.907 - 0.436 * u, val)
         for u, r, d, val in [
             (0.326, 0.078, 0.079, 1.01),
@@ -349,7 +315,6 @@ def sleeve(s, sh, e, w, C, rail):
     if rail:
         x = A([norm(cross3(axis, Z)) for axis in axes])
     else:
-        # Parallel transport prevents a twisting cuff when the forearm points straight ahead.
         base = rot_between(-C[:, 1], upper)
         x = A([rot_between(upper, axis) @ base @ -C[:, 0] for axis in axes])
     z = A([cross3(i, axis) for i, axis in zip(x, axes)])
@@ -362,7 +327,6 @@ def sleeve(s, sh, e, w, C, rail):
     return cloth, val * tone, vs
 
 
-# The study's cut: temple line, crown rings and nine waved locks, in mm of head space.
 STUDY_HAIR = dict(
     line=[
         (0, 60, 98), (18, 64, 94), (37, 61, 83), (46, 56, 73), (53, 41, 60), (59, 38, 50), (68, 8, 32),
@@ -418,7 +382,6 @@ class Figure:
         self.pattern = dict(np.load(folder / "coat.npz"))
         self.style = d["hair"] or STUDY_HAIR
 
-    # Body -------------------------------------------------------------------------------
 
     def build(self, m, a):
         with m.at(a["H"], a["R"]["head"] * 1.055):
@@ -442,8 +405,6 @@ class Figure:
         self.fit(p, x, y, z, brow)
         if not a["rail"]:
             shapes = rig.mouth
-            # Pose the mouth on its original vertices. A small mix of
-            # independent lip motion lets the corners close before the jaw.
             p += (
                 0.364 * a["talk"] * shapes["open"]
                 + 0.38 * a["round"] * shapes["pursing"]
@@ -478,9 +439,6 @@ class Figure:
         tag = self.design["face"]
         count = len(d["base"])
         bottom = neckband(0)
-        # Separate the turn of the skull from the turn at the collarbones.
-        # A little of the arc stays in the throat. Most of the lateral flare
-        # occurs near the clavicles. Both ends are constrained in 3D.
         offset = np.stack([-3 * sn, -21 + 5 * cs, -13 - 2 * cs], 1)
         end = bottom + np.stack([-18 * sn, 13 + 6 * cs * cs, 15 - 7 * cs], 1)
         bands = (0.18, 0.43, 0.72, 1.0)
@@ -514,8 +472,6 @@ class Figure:
 
     @cached_property
     def _mouth(self):
-        # Recessed mouth backing, upper dental arch, and tongue. The upper
-        # arch stays in skull space and the tongue follows the hinge of the jaw.
         shift = A(self.design.get("mouth", (0, 0, 0)), dtype=float)
 
         def strip(m, xs, depth, rows):
@@ -544,7 +500,6 @@ class Figure:
         m = Rigid()
         st, cap = self.style, self.cap
         tex = self.design["maps"]["hair"]
-        # The first row follows the temple and wraps up and over the ear.
         line = A(st["line"])
         root = np.r_[line[:0:-1] * [-1, 1, 1], line] * 1.0
         a = np.unwrap(np.arctan2(root[:, 0], root[:, 2]))
@@ -581,7 +536,6 @@ class Figure:
     def hair(self, m, t):
         self._scalp.draw(m)
         st, tex = self.style, self.design["maps"]["hair"]
-        # Waved locks in broad wedges. A slight lift in the breeze at the tips.
         if not hasattr(self, "locks"):
             self.locks = prepare_locks(st)
         tubes, base, tips = self.locks
@@ -629,7 +583,6 @@ class Figure:
                 0.0108, "dfb469", "metal", 11, 0.6, 5, tile=(0.16, 0.08), cap=False,
             )
 
-    # Clothes ----------------------------------------------------------------------------
 
     def dress(self, m, a):
         P, C = a["P"], a["C"]
@@ -659,7 +612,6 @@ class Figure:
     def jacket(self, m, S, R, arms, turn, t, action):
         with m.at(S, R):
             self._band.draw(m)
-            # Keep just one cut per costume. Rail and seat change the chart, turn changes its lighting.
             key = (turn, action["rail"], action.get("sit"))
             if key != getattr(self, "_cut_key", None):
                 self._coat = self._cut_coat(*key)
@@ -689,7 +641,6 @@ class Figure:
                 p[:, 1] += lift * (0.25 + 0.75 * ease((j - 2.0) / 6.0))
                 p[:, 0] -= side * ease((j - 4) / 5.0) * [0, 1, 7, 6, 3][row]
                 p[:, 0] -= [0, 0, 0, 3, 6][row] * side * np.exp(-(((j - 10.0) / 2.6) ** 2))
-                # Shallow ridge of the deltoid and the pull into the armpit.
                 p[:, 2] += [0.0, 3.0, 5.0, 7.0, 4.0][row] * np.exp(-(((j - 8.0) / 2.0) ** 2))
                 p[:, 2] -= [0.0, 0.0, 1.0, 6.0, 7.0][row] * np.exp(-(((j - 6.1) / 1.0) ** 2))
                 p[:, 2] += [0.0, 0.0, 2.0, 7.0, 11.0][row] * np.exp(-(((j - 7.32) / 1.41) ** 2))
@@ -711,8 +662,6 @@ class Figure:
                 coat.link(last, ring)
             last = ring
             if row == 0:
-                # The folded coat edge rises around the band at the sides
-                # and falls open at the front, just outside the placket.
                 lapel = ease((j - 1.85) / 3.0) * (1.0 - 0.45 * ease((j - 10.0) / 8.0))
                 for width, lift, shift, value in [(3.0, 6.0, 0.003, 0.95), (10.0, 8.5, 0.019, 1.14)]:
                     q = p + np.stack([sn * width, lapel * lift, cs * width], 1) * lapel[:, None]
@@ -727,11 +676,8 @@ class Figure:
                     coat.link(last, fold)
                     last = fold
 
-        # Split the wide yoke into two arms and the trunk. All three live
-        # in one indexed mesh and share both edges of each armpit.
         inner = {}
         for s in [-1, 1]:
-            # Reserve the moving vertices. Fit them to the live arms in Coat.draw().
             inner[s] = coat.add([O], [0.5 + s * 0.483], [0.42], [0.5 + s * 0.2], [0.752], [0.45], 1.0)
             opening = np.r_[last[s * np.arange(6, 15)], inner[s]]
             a = 0.5 - s * (np.arange(10) - 1) * 0.1
@@ -745,7 +691,6 @@ class Figure:
                 loop = new
             coat.sleeves[s] = opening, A(rings)
 
-        # Trunk beneath the arms.
         loop = np.r_[last[:7], inner[1], last[14:29], inner[-1], last[36:]]
         k = np.arange(len(loop))
         j = np.minimum(k, len(loop) - k)
@@ -758,8 +703,6 @@ class Figure:
             (-460, 180, 132, -190, 0.01, 0.43),
         ]:
             p = np.stack([w * side * np.sin(angle), y + np.sin(5 * angle) * 2, z + d * np.cos(angle)], axis=1)
-            # Fit the bottom of the coat around the animated hip line. The
-            # front bunches above the thigh on sitting while the tails hang.
             if not rail:
                 khem = ease((-y - 91) / 369)
                 front = ease((np.cos(angle) + 0.48) / 1.21)
@@ -801,7 +744,6 @@ class Figure:
         for _, side in SIDES:
             transforms.extend(P[bone + "." + side] for bone in ("upperleg01", "lowerleg01", "foot"))
             transforms.append(R["foot." + side])
-        # The cast and costume live together. A new cast starts with an empty cache.
         key = (a["seat_key"], *(v.tobytes() for v in transforms))
         if key != getattr(self, "_seat", None):
             batch = Mesh()
@@ -816,8 +758,6 @@ class Figure:
         P, R = a["P"], a["R"]
         d = self.design
         tex = d["maps"]["legs"]
-        # Seat panel reaches across both hips. The upper edge is tucked under
-        # the coat in both standing and sitting poses.
         with m.at(P["root"], R["root"]):
             m.lathe(
                 [0, 0, 0.056],
@@ -854,8 +794,6 @@ class Figure:
                 self.shoe(m, theta, s)
 
     def shoe(self, m, theta, s):
-        # The lower two rows form a slab sole. Offset the toe box in front
-        # of the ankle and darken the welt below the leather upper.
         x, z = np.sin(theta), np.cos(theta)
         z = np.sign(z) * abs(z) ** 0.68
         x = np.sign(x) * abs(x) ** 0.76

@@ -8,14 +8,14 @@ import numpy as np
 
 from model import A, O, ease, pi
 
-TOP = 0.766          # table top
-EDGE = 0.318          # the edge of the table nearest the men
+TOP = 0.766
+EDGE = 0.318
 DEPTH = 1.01 - EDGE
-HALF = 0.98          # half the table's width
+HALF = 0.98
 TABLE_Z = EDGE + DEPTH / 2
 BENCH_Z = -0.07
-APRON = 0.678        # low edge, above the seated knee envelope
-PAD = 0.457          # loaded cushion under both seats
+APRON = 0.678
+PAD = 0.457
 WALL_Z = -0.50
 SEATS = dict(M=-0.355, G=0.355)
 MUGS = dict(M=A([-0.07, TOP, 0.745]), G=A([0.11, TOP, 0.688]))
@@ -45,7 +45,6 @@ def make(m):
             wood(m, [x, 1.63, 0.012], [0.045, 1.44, 0.05], "694131", scale=0.35)
         for y,h,c in [(1.86,.014,"cc9451"),(1.92,.102,"5a332a"),(1.99,.032,"8a5038")]:
             wood(m, [0, y, .018], [12,h,.071], c, scale=.8)
-    # Bench: seat, cushion and a railed back.
     for x in (-HALF + 0.06, 0.0, HALF - 0.06):
         wood(m, [x, 0.4785, BENCH_Z - 0.205], [0.05, 0.957, 0.05], "543028", scale=0.32)
         wood(m, [x, 0.2175, BENCH_Z + 0.19], [0.05, 0.435, 0.05], "543028", scale=0.32)
@@ -53,7 +52,6 @@ def make(m):
     wood(m, [0, PAD - 0.018, BENCH_Z], [2 * HALF - 0.01, 0.036, 0.458], "5a3033", "cloth", 2.4)
     for y in (0.63, 0.805, 0.914):
         wood(m, [0, y, BENCH_Z - 0.205], [2 * HALF - 0.05, 0.082, 0.043], "733a28")
-    # Table: four legs, an apron and a slatted top with a brass edge.
     for sx in (-1, 1):
         for sz in (-1, 1):
             wood(m, [sx * (HALF - 0.075), 0.347, TABLE_Z + sz * (DEPTH / 2 - 0.07)], [0.063, 0.698, 0.064], "51352d", scale=0.32)
@@ -83,16 +81,11 @@ def hooks(pose):
     """Keep sleeves, cuffs and hands on top of the table."""
 
     def press(world):
-        # Support a full span of the sleeve before the lip. A vertex just
-        # behind the lip may share a long triangle with the resting wrist.
         on = ease((world[:, 2] - EDGE + 0.110) / 0.035) * ease((HALF + 0.012 - np.abs(world[:, 0])) / 0.024)
         world[:, 1] += on * np.maximum(0, TOP + 0.002 - world[:, 1])
 
     def press_coat(world, faces):
         press(world)
-        # Sparse forearm triangles can span 16 cm. Extrapolate from the
-        # lower vertex through the table lip to the required height at its
-        # opposite endpoint, and keep the largest lift at each shared point.
         i = faces.ravel()
         j = np.roll(faces, 1, axis=1).ravel()
         lip = EDGE - .0015
@@ -110,7 +103,6 @@ def hooks(pose):
         q[over, 1] = np.maximum(q[over, 1], TOP + 0.0005)
 
     def seat(q):
-        # Ease the back of each thigh onto the already compressed pad.
         inside = (q[:, 2] < .25) & (q[:, 1] > .30)
         q[inside, 1] = np.maximum(q[inside, 1], PAD)
 

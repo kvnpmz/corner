@@ -87,7 +87,6 @@ def pack_files():
     names.update([S,O/'Picture-notes.pdf',O/'production_report.md',O/'ending.mp4',O/'contact_sheet.jpg',O/'blender.log'])
     for sub in ['detail','checker','early','comparisons','candidate','verification']:
         names.update(files(O/sub))
-    # Keep the working comparisons and edit history. Superseded full movies stay in the local vault.
     for j in ('01','02'):
         folder=O/'iterations'/j
         for p in files(folder):

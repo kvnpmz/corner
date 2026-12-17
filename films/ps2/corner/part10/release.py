@@ -61,7 +61,6 @@ def artifacts():
 def identity():
     from prepare import inputs
     require(Path(os.environ['CORNER_ENGINE'])==ROOT/F/'engine','Production must use the sealed snapshot')
-    # Distribution scripts, guides and evidence are covered by the final ZIP inventory.
     files=set(p for p in inputs() if p.name not in {'package.py','rebuild.py','deliver.py','publication.py'})
     files.update(artifacts())
     files.update(Path('part10/storyboard').glob('initial.*'))
@@ -82,7 +81,6 @@ def promote():
         require(not local(F).exists(),'A snapshot already exists')
         require(tree(Path('engine'))==engine_manifest(),'Live engine changed after review')
         require(read(R/'live.json')['paths']['registry']=='engine/registry.py','Missing live proof')
-        # Preserve the reviewed versions of the five adapters updated for the master.
         for k,h in read(R/'before-promotion.json').items():
             q=R/'review-tools'/Path(k).name
             require(sha(q if q.exists() else local(k))==h,k)

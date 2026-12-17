@@ -84,7 +84,6 @@ class Rig:
         self.tail = dict(zip(self.order, d["tails"]))
         self.offset = {b: self.head[b] - self.head[p] for b, p in zip(self.order, d["parent"].tolist()) if p}
         self.bind = A([self.head[b] for b in self.names])
-        # Only hips and shoulders and their ancestors enter the first IK solve.
         roots = set()
         for side in ("L", "R"):
             for name in ("upperleg01", "upperarm01"):
@@ -136,7 +135,6 @@ class Rig:
         out = np.einsum("nij,nj->ni", blend[:, :, :3], rest) + blend[:, :, 3]
         return out, blend[:, :, :3]
 
-    # Limbs ------------------------------------------------------------------------------
 
     def plant(self, world, P, side, ankle, toe):
         """Two-bone leg IK with the knee pole in front of the hip."""
@@ -177,7 +175,6 @@ class Rig:
         mid = h[f"finger3-1.{side}"]
         fwd = (mid - wr) / np.linalg.norm(mid - wr)
         across = h[f"finger5-1.{side}"] - h[f"finger2-1.{side}"]
-        # The thumb pad lies on the palmar side of the metacarpal plane.
         palm = s * cross3(across, fwd)
         palm -= (palm @ fwd) * fwd
         palm /= np.linalg.norm(palm)
@@ -193,7 +190,6 @@ class Rig:
         palm -= (palm @ fwd) * fwd
         palm /= np.linalg.norm(palm)
         Rh = frame(palm, fwd) @ frame(palm0, fwd0).T
-        # Let the forearm carry the twist so the wrist only bends.
         lo1, lo2 = f"lowerarm01.{side}", f"lowerarm02.{side}"
         Rf = world[lo1]
         f = Rf @ ((self.head[f"wrist.{side}"] - self.head[lo1]))
@@ -214,7 +210,6 @@ class Rig:
             flex = spec["curl"][i]
             lift = 0.0
             if ripple:
-                # Afterrain's finger ripple (little finger first) and index tap.
                 k = 3 - i
                 lift = 7 * gauss((t - 2.44 - k * 0.105) / 0.28) + 1.7 * sin(t * 3 + k * 0.8)
                 lift += 10 * (k / 3) ** 4 * gauss((t - 4.08) / 0.15)

@@ -59,7 +59,6 @@ def plant(world, P, side, ankle, toe):
 
 
 def stride(t, side):
-    # The foot stays still between heel strike and the following toe-off.
     phase = t / STEP
     s = 1 if side == "L" else -1
     step = int(np.floor((phase - (s < 0)) / 2)) * 2 + (s < 0)
@@ -79,8 +78,6 @@ def ferry(t):
     p = pose.performance(t)
     R, P, world, origin = pose.solve(rig, p)
     C = R["spine01"] @ rx(-pose.LEAN - pose.CHEST_LEAN)
-    # The flat rail fixes the garment landmarks at the V3 marks. Distribute
-    # the small fit offsets down each arm, retaining the posed wrist twist.
     u = p["turn"]
     S = A([-0.037 + 0.011 * u, 0.278 + p["breathe"], -0.167 + 0.021 * u])
     for s, side in SIDES:
@@ -106,7 +103,6 @@ def ferry(t):
         P[up], P[lo] = sh, elbow
         hip = P["upperleg01." + side]
         plant(world, P, side, hip + [0, -0.875, -0.17], ry(s * 8))
-    # Solve the legs out of the pitched pelvis without inheriting the lean.
     r, q = rig.solve(world=world, origin=origin)
     for name in rig.order:
         if name.startswith(("upperleg", "lowerleg", "foot", "toe")):
@@ -133,7 +129,6 @@ def arm(world, local, P, s, side, t, walking, phase, reach, gesture):
     l2 = np.linalg.norm(rig.head[wr] - rig.head[lo])
     wave = s * cos(pi * phase) if walking else 0
     swing = 0.292 * wave
-    # Relaxed arm, with a little independent lag below the elbow.
     u = norm(A([0.206 * s, -1, swing - 0.104 + 0.042 * sin(t * 3)]))
     f = norm(A([-0.043 * s, -1, swing + 0.21 + 0.085 * wave]))
     E = sh + l1 * u
@@ -142,8 +137,6 @@ def arm(world, local, P, s, side, t, walking, phase, reach, gesture):
     palm = norm(A([-0.94 * s, -0.05, -0.27]))
     curl = 0.46 + 0.08 * sin(t * 3 + s)
     if not walking:
-        # Draw the elbow back before sitting and let the hands settle on
-        # the near knee and the edge of the table.
         prep = smooth(t, 5.81, 6.69)
         settle = smooth(t, 6.63, 7.63)
         if s > 0:
@@ -179,7 +172,6 @@ def arm(world, local, P, s, side, t, walking, phase, reach, gesture):
             finger = norm(mix(finger, [0.35, -0.32, 0.93], prep))
             palm = norm(mix(palm, [0.33, -0.91, -0.17], prep))
             curl = mix(curl, 0.16, prep)
-        # Exact two-link IK, elbows trailing the hand at the table.
         axis = norm(W - sh)
         dist = np.clip(np.linalg.norm(W - sh), abs(l1 - l2) + 0.001, l1 + l2 - 0.001)
         x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)

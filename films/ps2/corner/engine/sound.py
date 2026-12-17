@@ -32,7 +32,6 @@ def wav(path):
     e = np.sqrt(np.mean(x[: len(x) // 480 * 480].reshape(-1, 480) ** 2, axis=1))
     ix = np.where(e > e.max() * 0.036)[0]
     x = x[max(0, ix[0] - 2) * 480 : (ix[-1] + 5) * 480]
-    # These edits remove only the measured interior rests of the selected reads.
     for a, b in reversed(rest_edits.get(Path(path).name, [])):
         i, j = a * 480, b * 480
         assert 0 < i < j < len(x) and np.abs(x[i:j]).max() < 0.013 * abs(x).max()
@@ -43,7 +42,6 @@ def wav(path):
     return x
 
 
-# Intervals in hundredths of a second after the common trim.
 rest_edits = {}
 
 

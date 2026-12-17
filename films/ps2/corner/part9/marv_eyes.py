@@ -29,7 +29,6 @@ def main():
     stage.keycolor = (0.538, 0.479, 0.39)
     head = Batch()
     anchor = A([0, 1, 0])
-    # Level the two globe centres and place the glints just below the upper lids.
     Actor("M").head(head, anchor + [0, 0.027, 0], rot(0, 0, 2.6), blink=0, brow=0.15, gaze=(-1.3, -7))
     shadow.cast(head, anchor)
     at = A([-0.00035, 1.07165, 0])
@@ -42,7 +41,6 @@ def main():
 
     still = read_eyes()
     if compare:
-        # Both controls are pixel-identical to the M2 and M3 maps in the historical GLBs.
         gap = 8
         panel = Image.new("RGB", (width, height * 3 + 2 * gap), "#171617")
         panel.paste(still, (0, 2 * (height + gap)))

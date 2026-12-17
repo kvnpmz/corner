@@ -11,9 +11,6 @@ HERE = Path(__file__).resolve().parent
 assert Path(sound.__file__).resolve() == HERE.parent / "engine/sound.py"
 OUT = HERE.parent / "out/part15"
 V = OUT / "verification"
-# Camera starts on both men. Go to Gus as he checks for a reaction. Reverse
-# to Marv, back for the excuse, down to the stained lapel with Marv's hand,
-# then hold on Gus long enough to let Marv's silence land in the wide.
 LINES = [
     ("ask", "G", "Do I look different to you?", "Trying to sound casual. Turn from the cup."),
     ("price", "M", "You look expensive.", "Size him up first. No smile."),

@@ -71,7 +71,6 @@ def routes():
                 to(1.33,7.35)
                 to(1.23,9.98)
             if w=='C':
-                # Round the cane row before crossing. Keep Marv's gesture clear.
                 to(.894,10.223)
                 to(.752,11.44)
                 to(-.795,11.48)
@@ -104,7 +103,6 @@ def seated(w,f):
     return ease(f,down,down+28)-ease(f,rise-3+j,rise+22+j)+ease(f,back-6+j,back+24+j)
 
 def gesture(w,f):
-    # Independent head and body tracks. (frame, body yaw, head yaw, pitch, smile, brow, roll)
     if w=='M':return [
         (0,22,20,1,.31,0,2),(50,4,0,3,.18,.1,1),(a['stride']+8,15,37,5,.23,.17,3),
         (a['stride']+31,23,56,-2,.14,.56,6),(a['answer'],15,46,2,.07,.29,3),
@@ -251,7 +249,6 @@ def movement(w,f):
         if bend>.001:
             sample=clip("M","StandUp" if rise-6<=f<rise+40 else "SitDown",int(30*seat))
             lean+=bend*abs(sample[0,2]-sample[1,2])*32
-    # Collar follows the forward arc of the spine above the seated hip.
     F=rot(0,by)
     x,y,z=A([x,y,z])+F@[shift+.023*sin(pi*ph)*v, -.612*(1-cos(radians(lean)))-.029*sin(ph*pi)**2*v,.612*sin(radians(lean))]
     jaw,fr,rnd,wide=art[w][f] if w in art else [0]*4

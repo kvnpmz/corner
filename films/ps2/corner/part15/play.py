@@ -21,6 +21,7 @@ ENGINE = Path(os.environ["CORNER_ENGINE"]).resolve()
 for module in (look, model, registry):
     assert Path(module.__file__).resolve().parent == ENGINE == HERE.parent / "engine", module
 EPISODE = room.DEFINES + (HERE / "characters/episode.glsl").read_text()
+GL_SAMPLE_SHADING = 0x8C36
 
 
 def setup(width=720, samples=4):
@@ -40,7 +41,6 @@ def make_cast():
         module = registry.lookup(key)
         return module.cast(key, module.paint(key))
 
-    # The two painters have separate seeds and install disjoint sets of maps.
     with ThreadPoolExecutor(len(roster.order)) as pool:
         cast = dict(zip(roster.order, pool.map(build, roster.order), strict=True))
     men.maps.read.cache_clear()
@@ -52,16 +52,12 @@ def open_stage(width, samples):
     assert ENGINE == HERE.parent / "engine"
     scope = look.Look(width*3//2 if samples else width, deliver=width, samples=samples, episode=EPISODE, samplers=men.SAMPLERS)
     if samples:
-        # Force the light shader to evaluate at the covered sample positions.
-        # At a grazing angle the pixel centre can lie outside a throat triangle
-        # and extrapolate its material tag into another class. ModernGL exposes
-        # glEnable, but glMinSampleShading needs the local GL dispatch library.
         ctx = scope.ctx
         assert ctx.version_code >= 400 or "GL_ARB_sample_shading" in ctx.extensions
         gl = ctypes.CDLL("libGL.so.1")
         gl.glMinSampleShading.argtypes = (ctypes.c_float,)
         gl.glMinSampleShading.restype = None
-        ctx.enable_direct(0x8C36)  # GL_SAMPLE_SHADING
+        ctx.enable_direct(GL_SAMPLE_SHADING)
         gl.glMinSampleShading(1.0)
         assert ctx.error == "GL_NO_ERROR"
     men.upload(scope)

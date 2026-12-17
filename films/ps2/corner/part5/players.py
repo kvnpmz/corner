@@ -47,7 +47,6 @@ def hair(w,p):
   q[:,:,2]+=.0023*np.sin(20*a+v*4)*bell(a/.98)*v
   q[:,:,1]+=.002*np.cos(21*a+3*v)*bell(a/.92)*v
   q[:,:,1]-=.007*bell((u-1.13)/.1)*v**4
- # Lower the sweep, narrow the temples and graduate the hairline
  if not d:
   q[:,:,1]-=(.012 if g else .014)*smooth((q[:,:,1]-.872)/.06)
   q[:,:,0]=.009+(q[:,:,0]-.009)*(1-.058*smooth((q[:,:,1]-.798)/.073))

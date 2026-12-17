@@ -96,7 +96,6 @@ def movement(w, f):
                     (start["axis"], 22),
                 ],
             )[0]
-            # The look to Destiny and the return to her on 'heart' have different speeds.
             yaw, pitch, sm, br, gx, gy, roll = keys(
                 f,
                 [
@@ -216,7 +215,6 @@ def movement(w, f):
                     (N, 15, 0, 0.035, 0.22, 3, -7, 2),
                 ],
             )
-            # The hint of a smile builds across the last fraction of the eyeline match.
             soften = ease(f, start["lift"] - 1, N - 2)
             sm += 0.59 * soften
             br -= 0.094 * soften
@@ -342,7 +340,6 @@ def movement(w, f):
             sm = 0.21 + 0.43 * ease(f, 214, 241)
             bl = blink(f, [215])
         elif w == "L":
-            # Cross in front of the couple, then clear X.
             q = np.clip((f - start["axis"] - 2) / 98, 0, 1)
             x += -1.93 * q
             z += 1.37 * q
@@ -396,7 +393,6 @@ def motion(w, f):
         if w == "G":
             weight = ease(f, start["held"] + 9, start["held"] + 16)
         else:
-            # Across the cut, finish the last few centimetres from cheek to pupil.
             fixation = fixation - [0, 0.064 * (1 - ease(f, start["lift"] - 1, N - 7)), 0]
             weight = ease(f, start["lift"] - 10, start["lift"] - 1)
         r[16:18] = mix(r[16:18], target(r, fixation), weight)

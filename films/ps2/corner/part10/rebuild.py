@@ -45,7 +45,6 @@ def run():
     for k,h in orig.items():
         require(k==str(M) or record[k]==h,'Package disagrees with original '+k)
         (work/k).unlink(missing_ok=True)
-    # Discard earlier proof outputs so all render, editorial, mix and asset products must be built.
     for folder in (O/'candidate',O/'detail',Path('media/cast_part10'),Path('media/part10'),Path('audio/part10')):
         shutil.rmtree(work/folder)
     for k in (V/'checks.json',V/'streams.json',V/'normal.log',V/'deep.log',V/'unit.log',V/'exhaustive.log',

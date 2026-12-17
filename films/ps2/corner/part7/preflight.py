@@ -41,9 +41,6 @@ def properties(play, st):
             xyz, uv = vertices[:, :3], vertices[:, 6:8]
             assert np.isfinite(vertices).all()
             assert np.ptp(uv, axis=0).min() > 0.98, (actor, frame, "cropped tie")
-            # The 12 rings run from knot to tip, with five vertices across
-            # each row. Only the bottom row slopes up toward both corners.
-            # A range or correlation alone misses translation and wrapping.
             assert uv.shape == (60, 2), (actor, frame, "blade topology")
             assert uv.min() >= -1e-6 and uv.max() <= 1 + 1e-6, (actor, frame, "shifted tie")
             grid = uv.reshape(12, 5, 2)
@@ -53,8 +50,6 @@ def properties(play, st):
                 "horizontal registration",
             )
             assert np.corrcoef(-xyz[:, 1], uv[:, 1])[0, 1] > 0.99, (actor, frame, "upside down tie")
-            # Recover depth down the moving shirt in torso space. Its set
-            # distance from the collar is independent of the transverse sway.
             row = play.curves[actor][frame]
             local = (xyz - np.asarray(row[:3])) @ play.rot(*row[3:6])
             expected_v = (-local[:, 1] - 0.108) / 0.328
@@ -63,7 +58,6 @@ def properties(play, st):
                 frame,
                 "vertical registration",
             )
-            # Left-to-right across the visible silk must preserve the texture orientation.
             assert np.corrcoef(xyz[:, 0], uv[:, 0])[0, 1] > 0.86, (actor, frame, "mirrored or twisted")
 
     return {"wardrobe.wedding": (st.integers(play.start["straight"], play.N - 1), wedding)}

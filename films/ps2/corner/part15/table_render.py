@@ -8,10 +8,8 @@ import encode, play
 from preflight import inputs
 from gates import verify
 
-# Measured on the full 309-frame Iris Xe cut. Size each queue independently.
 WORKERS = 3
 READBACKS = 3
-# Two costumes of about 7500 triangles each. Larger frames use ordinary process results.
 SLOT_VERTICES = 48000
 
 
@@ -71,7 +69,6 @@ def _scenes(stack, workers, count):
     pool = stack.enter_context(ProcessPoolExecutor(
         workers, mp_context=ctx, initializer=_init_meshes, initargs=(raw,)
     ))
-    # Submit here, outside the generator. Forking on the first next() would inherit EGL.
     jobs = deque(pool.submit(_prepare, i) for i in range(min(count, capacity)))
 
     def ordered():
@@ -112,10 +109,9 @@ def images(scope, scenes, depth):
         for expected, (frame, layers, common) in enumerate(scenes):
             assert frame == expected
             buf = buffers[frame % depth]
-            # Both figures are opaque. Reject covered room samples in the depth test.
             layers.append(dict(draws=play.fixed))
             scope.render(layers, play.lenses[frame], common, readback=buf)
-            flush()  # Let Mesa start the readback while the CPU handles the previous frame.
+            flush()
             pending.append((frame, buf))
             if len(pending) == depth:
                 yield receive()
@@ -152,13 +148,12 @@ def _encode(frames, encoder, movie, width, count):
             if received != count:
                 raise RuntimeError("Encoder stopped before the last frame")
         finally:
-            # Wake the producer on encoder startup failure or a broken pipe.
             queue.shutdown(immediate=True)
             ready.set()
 
     with ThreadPoolExecutor(1) as pool:
         result = pool.submit(consume)
-        ready.wait()  # The benchmark clock and encoder must start before frame submission.
+        ready.wait()
         try:
             for frame, image in frames:
                 minima.append(image.convert("L").getextrema()[0])
@@ -167,7 +162,7 @@ def _encode(frames, encoder, movie, width, count):
             result.result()
             raise RuntimeError("Encoder stopped before the last frame")
         finally:
-            queue.shutdown()  # Drain on success, unblock receive() on a failed mesh or draw.
+            queue.shutdown()
         result.result()
     return minima
 
@@ -182,8 +177,6 @@ def render_movie(
     play.make_cast()
     with ExitStack() as stack:
         if workers and not hasattr(play, "scope") and len(list(Path("/proc/self/task").iterdir())) == 1:
-            # This Linux runner is single threaded before Mesa starts. Fork only here,
-            # so the workers inherit the painted cast but no GPU or encoder state.
             scenes = _scenes(stack, workers, play.N)
         else:
             workers = 0

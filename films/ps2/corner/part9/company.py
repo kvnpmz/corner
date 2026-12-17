@@ -4,7 +4,6 @@ from tailor import *
 import paint, copy
 from motion import ease, pulse, mix, keys
 
-# role: topology, face tint, hair dye, height at collar, suit/dress, jaw, nose, head scale
 roles = {
     "E": ("G", [1.14, 1.18, 1.15], [0.13, 0.14, 0.157], 1.61, [0.127, 0.207, 0.178], 0.12, -0.001, 1.08),
     "I": ("D", [1.04, 1.09, 1.1], [2.66, 2.51, 2.04], 1.54, [0.518, 0.139, 0.338], -0.18, -0.004, 0.96),
@@ -57,7 +56,6 @@ def loadcast():
         z += 0.005 * bell((y - 0.708) / 0.022) * bell(u / 0.031) * smooth((z - 0.094) / 0.035)
         obj.r.geo[0] = (p, *geo[1:])
         face = readtex(base + "0") * tint
-        # Distinct cheekbone, temple and eye spacing. Keep the eye meshes on the same transform.
         if k in "BJCPXK":
             dx = {"B": 0.0019, "J": -0.0012, "P": 0.0011, "X": 0.0015, "C": -0.0015, "K": 0.0014}[k]
             x += np.sign(u) * dx * bell((y - 0.815) / 0.026) * smooth((abs(u) - 0.009) / 0.011)
@@ -76,7 +74,6 @@ def loadcast():
             atlas = face.transpose(1, 0, 2)[:, ::-1]
             Y, X = np.mgrid[:1024, :1024]
             r = abs(X - 495)
-            # Taper the beard down from the sideburn, preserve lips and nostrils.
             line = 948 - 0.0073 * r * r + 4 * np.sin(0.093 * r)
             beard = smooth((Y - line + 6) / 13) + 0.65 * bell((Y - 916 - 0.32 * r) / 5) * smooth(
                 (32 - r) / 10
@@ -98,7 +95,6 @@ def coiffure(b, w, H, R):
         return H + A(p) @ R.T
 
     if w in "AL":
-        # Narrow gold wire frames and dark tortoiseshell arms.
         a = np.linspace(0, 2 * pi, 17)
         for side in (-1, 1):
             q = np.stack(
@@ -116,7 +112,6 @@ def coiffure(b, w, H, R):
             b, at([[-0.009, 0.046, 0.096], [0, 0.05, 0.101], [0.009, 0.046, 0.096]]), 0.0018, gold, m=7, res=5
         )
     if w == "P":
-        # Side-swept crest above the priest's forehead.
         for j in range(6):
             x = 0.013 * j - 0.052
             tube(
@@ -160,7 +155,6 @@ def coiffure(b, w, H, R):
                         res=6,
                     )
     if w == "X":
-        # Asymmetric bank of rolls with swept tips over a clipped temple.
         for i in range(15):
             theta = i * 2.4
             x = 0.067 * sin(theta) * (0.49 + 0.51 * i / 15)
@@ -251,7 +245,6 @@ def coiffure(b, w, H, R):
         tube(b, band, 0.005, gold, m=7, res=6)
         for i, p in enumerate(band[1:-1]):
             ball(b, p, [0.012, 0.016, 0.011], [1.14, 0.95, 0.82], m=7, res=7)
-        # Rosettes fasten the veil at the temple on the camera side.
         for i in range(3):
             ball(b, at([0.081 - i * 0.009, 0.093 + i * 0.014, 0.083]), 0.016, [1, 0.947, 0.852], m=10, res=7)
     if w in "EC":
@@ -303,7 +296,6 @@ def dress(b, w, H, R, step=0):
         "hide",
         A(skin[w]) * 0.97,
     )
-    # Gathered strapless neckline, bias-cut waist and folded skirt.
     lo = heights[w] - 0.044
     q = lathe(
         [
@@ -523,7 +515,6 @@ def legs(b, w, H, R, feet):
 
 @lru_cache(None)
 def clip(w, name, idx):
-    # Sample the original clip at its own time. Remove root travel before locking a shoe.
     b, _ = rigs[w].pose(name, idx / 30)
     return np.stack([b[k][:3, 3] for k in ("head", "spine01", "foot.R", "foot.L", "wrist.R", "wrist.L")])
 
@@ -536,14 +527,12 @@ def bind(actors):
 
 
 def cycle(w, f):
-    # The 24-frame source walk is stretched to match the step length.
     u = (f % 32) * 0.75
     i = int(u)
     return mix(clip(w, "Walk", i), clip(w, "Walk", i + 1), u - i)
 
 
 def step_pose(w, f):
-    # The ground advances only under a lifted foot. Each plant retains its world coordinate.
     a = 25 if w == "M" else 31
     length = 9
     u = np.clip((f - a) / 16, 0, length)
@@ -559,7 +548,6 @@ def step_pose(w, f):
             p = 0
         z = start + stride * d
         poses.append(A([s * 0.112, 0.092 * sin(p * pi) ** 1.4, z]))
-    # Bring the trailing foot level over the last half-step.
     z = start + stride * u
     if u == length:
         q = ease(f, a + 16 * length, a + 16 * length + 15)

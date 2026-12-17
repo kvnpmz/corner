@@ -199,7 +199,6 @@ def arms(b, w, f, row, rows):
                 for dy, dx, dy2 in [(0.003, 0.004, 0.041), (0.015, 0.024, 0.004)]:
                     box(b, book + Q @ [0, dy, 0.02], [dx, dy2, 0.0013], brass, m=7, R=Q)
         if w == "X" and s == -1:
-            # Smooth a cuff while waiting, motion ends as his eyes come up.
             q = ease(f, start["axis"] - 10, start["axis"] + 43) - ease(
                 f, start["meet"] - 20, start["meet"] + 23
             )

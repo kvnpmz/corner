@@ -4,8 +4,6 @@ import numpy as np
 from sound import add, filt, rate
 
 
-# The pitches selected for the original terrace glasses are independent of
-# the random sequence for cloth, leather and paper.
 GLASS = [
     (2.48, 1592.8387335885645), (8.85, 1214.0651777692287),
     (14.70, 1438.8344458702643), (23.82, 1396.195595153624),
@@ -14,10 +12,7 @@ GLASS = [
     (55.74, 1250.2332898683642),
 ]
 
-# Each move has a first contact and sometimes a small release. The veil is
-# lighter than the suiting. Times follow the movement inside the original cue.
 CLOTH = [
-    # cue, first contact, release offset, level, pan, upper band
     (2.82, .080, .071, -43, .24, 3900),
     (4.02, .038, .000, -45, .24, 2400),
     (9.77, .104, .095, -43, .24, 5200),
@@ -37,8 +32,6 @@ CLOTH = [
     (55.14, .083, .000, -47, .24, 2450),
 ]
 
-# Local buckles of the wrapper under the fingers, in milliseconds. Each
-# change of grip has its own rhythm and pressure.
 PAPER = [
     (1.62, -41, (12, 37, 87, 95)),
     (6.98, -43, (4, 19, 134)),
@@ -58,7 +51,6 @@ def render(samples):
     rng = np.random.default_rng(900917)
 
     def strike(at, hz, level, pan, duration):
-        # Preserve both door bodies and latches, heel impacts and glass tones.
         t = np.arange(round(duration * rate)) / rate
         hit = sum(
             np.sin(np.pi * 2 * hz * scale * t) * np.exp(-t / duration * damping)
@@ -67,7 +59,6 @@ def render(samples):
         add(fx, hit, at, level, pan, .0015)
 
     def contact(at, level, pan, band, decay, attack):
-        # A small local impulse excites the material. Decay and attack are in ms.
         length = round((attack + 6 * decay) * rate / 1000)
         t = np.arange(length) * 1000 / rate
         surface = filt(rng.standard_normal(length), band)
@@ -85,14 +76,12 @@ def render(samples):
         for offset, pan in [(0, -.32), (.17, .24)]:
             at = .86 + .52 * j + offset
             strike(at, 164 + pan * 110, -31 - j % 2 * 3, pan, .105)
-            # Leather heel on stone, followed by the ball of the foot settling.
             weight = rng.uniform(-1.6, 1.4) - (j % 2) * 1.3
             contact(at - .003, -37 + weight, pan, [700, 4250], rng.uniform(3, 5), .30)
             contact(at + rng.uniform(.067, .097), -42 + weight, pan,
                     [325, 1660], rng.uniform(4, 7), .65)
 
     for at, first, release, level, pan, high in CLOTH:
-        # Brief folds catching against another surface, with a softer let-go.
         contact(at + first, level, pan, [680, high], rng.uniform(6, 11), rng.uniform(2, 4))
         if release:
             contact(at + first + release, level - rng.uniform(3, 6), pan,

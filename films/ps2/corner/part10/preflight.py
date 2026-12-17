@@ -95,7 +95,6 @@ def costume(p, w, f):
         uv = blade[:, 6:8]
         assert np.allclose(uv[:, 0].reshape(12, 5), np.linspace(0, 1, 5), atol=1e-6)
         assert np.allclose(uv[:, 1], (-local[:, 1] - 0.108) / 0.328, atol=3e-6)
-        # The tie tapers. Each individual row must agree with the blade profile.
         xx = local[:, 0].reshape(12, 5)
         widths = np.array(
             [0.016, 0.023, 0.033, 0.041, 0.047, 0.058, 0.061, 0.063, 0.064, 0.064, 0.064, 0.064]

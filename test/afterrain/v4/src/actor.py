@@ -24,7 +24,6 @@ def surface(m, p, uv, c, tex, tag=0, smooth=0.48):
 
 
 def hair(m, t):
-    # The first row follows the temple and wraps up and over the ear.
     line = A(
         [
             (0, 60, 98),
@@ -85,7 +84,6 @@ def hair(m, t):
         0.16,
         3,
     )
-    # Waved locks in broad wedges. A slight lift in the breeze at the tips.
     for j, (pts, rs) in enumerate(
         [
             (
@@ -161,8 +159,6 @@ def hair(m, t):
 
 
 def dome(m, z, radii, color, sides, angles, tag=5):
-    # Concentric rings on the exposed part of the ellipsoid, with analytic
-    # normals. The iris, pupil and catchlight turn with the original gaze.
     theta = 2 * pi * np.arange(sides) / sides
     phi = np.radians(angles)[:, None]
     x = np.cos(theta) * np.sin(phi)
@@ -186,8 +182,6 @@ def dome(m, z, radii, color, sides, angles, tag=5):
 
 
 def mouth(m, a):
-    # Recessed mouth backing, upper dental arch, and tongue. The upper
-    # arch stays in skull space and the tongue follows the hinge of the jaw.
     def strip(xs, depth, rows):
         x = np.linspace(-xs, xs, len(depth))
         p = np.array(
@@ -236,8 +230,6 @@ def face(m, t, blink, smile, brow, gaze, look, S, R, a):
     p[:, 0] *= 1 + 0.066 * ease((abs(x) - 0.066) / 0.015)
     if not a["rail"]:
         shapes = motion.rig.mouth
-        # Pose the V3 mouth on its original vertices. A small mix of
-        # independent lip motion lets the corners close before the jaw.
         p += (
             0.364 * a["talk"] * shapes["open"]
             + 0.38 * a["round"] * shapes["pursing"]
@@ -289,8 +281,6 @@ def sleeve(s, sh, e, w, C, rail):
         if rail:
             x = norm(np.cross(dir, Z))
         else:
-            # Parallel transport prevents a twisting cuff when the forearm
-            # points straight ahead or crosses the old projection axis.
             x = rot_between(upper, dir) @ rot_between(-C[:, 1], upper) @ -C[:, 0]
         z = np.cross(x, dir)
         f = 1 + 0.044 * np.sin(5 * a + 14 * v) + 0.026 * np.cos(3 * a - 22 * v)
@@ -344,7 +334,6 @@ def hands(m, a):
         q, _ = b.skin(R, P, d[side + "xyz"], d[side + "weight"])
         q = mix(P["wrist." + side], q, 0.84)
         if not a["rail"] and side == "L":
-            # Keep the pads in contact with the enamel while pushing.
             cup = motion.mug(a["t"])
             radial = q[:, [0, 2]] - cup[[0, 2]]
             radius = np.linalg.norm(radial, axis=1)

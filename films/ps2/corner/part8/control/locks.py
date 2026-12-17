@@ -3,7 +3,6 @@ from PIL import Image, ImageDraw, ImageFilter
 
 
 def sable():
-    # Plan view, front at bottom. Bundles of curved drybrush marks
     rng = np.random.default_rng(157)
     im = Image.new("RGB", (1024, 1024), (52, 34, 28))
     draw = ImageDraw.Draw(im, "RGBA")

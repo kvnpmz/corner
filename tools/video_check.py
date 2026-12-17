@@ -431,9 +431,6 @@ def worker(args):
     folder = Path(os.environ["HYPOTHESIS_STORAGE_DIRECTORY"]).parent / root_id / ep
     folder.mkdir(parents=True, exist_ok=True)
     passed = folder / "pass.json"
-    # Discover current dependency membership on hits too. A glob may have grown.
-    # Guard hook imports as well as setup and drawing. A failed run cannot
-    # leave an older certificate behind, even if setup raised before rendering.
     try:
         with preview_guard(args.legacy):
             return preflight(args, ep, folder, passed)
@@ -445,8 +442,6 @@ def worker(args):
 def preflight(args, ep, folder, passed):
     sys.path.append(str(ep.resolve()))
     sys.path.append(str(Path.cwd()))
-    # Use the installed packages’ normal bytecode caches. Episode imports below
-    # must read source even when a same-size edit preserves the old timestamp.
     for package in ("hypothesis", "numpy", "scipy.io", "scipy.spatial", "scipy.ndimage"):
         importlib.import_module(package)
     sys.pycache_prefix = os.devnull
@@ -504,8 +499,6 @@ def run_scene(args, ep, rules, checks):
             n == prepared["frames"] and spans(play.shots) == spans(prepared["shots"]),
             "renderer disagrees with prepared edit",
         )
-    # The presentation clock exists independently of a dialogue track.
-    # Validate each declaration before merging so a valid one cannot mask a bad one.
     check_clock(runtime, ())
     clock = {**runtime, **prepared, "frames": n}
     if prepared and runtime:

@@ -146,7 +146,6 @@ def sheet(path, ours, theirs, gain=64):
 
 def main():
     result = dict(engine=str(ENGINE.relative_to(ROOT)), study=reference["study"])
-    # Texture processing.
     maps = library()
     assert list(maps) == list(reference["maps"])
     checks = {}
@@ -200,7 +199,6 @@ def main():
         processor_reduce=round(1000 * reference["seconds_per_frame"]["reduce"], 2),
     )
 
-    # The finishing pass alone, on the study's own lit frames.
     alone = {}
     for f in reference["kept"]:
         scope.load(np.load(REF / f"raw-{f:03d}.npy").astype("f"))
@@ -214,7 +212,6 @@ def main():
         Image.fromarray(np.load(REF / f"small-{f:03d}.npy")).save(ROOT / f"out/part15/comparisons/ferry-v4-{f:03d}.png")
     result["finish_alone"] = alone
 
-    # Multisampling of the light step, for delivery: what it changes against the study's setting.
     smooth = look.Look(1080, deliver=720, samples=4, ctx=scope.ctx)
     smooth.maps(maps)
     fixed4 = smooth.upload({k: still[k] for k in still.files})

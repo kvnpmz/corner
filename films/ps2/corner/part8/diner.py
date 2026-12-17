@@ -19,7 +19,6 @@ def font(n, serif=False):
 
 
 def burger(b, P, double=True, wrapped=True, openby=1):
-    # Build from the bottom up. Toast darkens along each contact ring.
     a = np.linspace(-pi, pi, 17)
 
     def rings(rows, texture, seed=0):
@@ -202,7 +201,6 @@ def paper_art():
         x, y = rng.integers(0, [384, 456])
         d.line((x, y, x + 4, y + 1), fill="#bf9e7c")
     register("grille", noise(im, 0.13))
-    # Photograph the actual models against painted menu stock.
     im = Image.new("RGB", (640, 864), "#ffdf97")
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, 640, 146), fill="#ae301c")
@@ -246,7 +244,6 @@ def location():
         wall(x, 0.034, z, 0.078, 0.003, 0.48, cream)
         for s in [-1, 1]:
             box(b, [x + s * 0.16, 0.035, z + 0.31], [0.065, 0.003, 0.28], cream, R=rot(0, -s * 40))
-    # curb island and order station
     wall(0.46, 0.065, 0.16, 0.56, 0.063, 1.28, [0.77, 0.64, 0.56], "sidewalk")
     wall(0.38, 1.21, 0.63, 0.082, 0.733, 0.523, green)
     panel(b, [0.29, 1.22, 0.63], 0.489, 0.688, R, "menu", m=10)
@@ -259,7 +256,6 @@ def location():
     for z in [-1.1, 1.4]:
         tube(b, [[-0.11, 0.12, z], [-0.11, 0.75, z]], 0.071, buff)
         ball(b, [-0.11, 0.75, z], 0.071, buff, res=8)
-    # counter, canopy, fluted tiles and dining room
     for z, dz in [(6.49, 2.54), (12.71, 2.44)]:
         wall(1.55, 1.77, z, 0.222, 1.77, dz, buff)
         wall(1.31, 0.43, z, 0.064, 0.424, dz, green, "st_brick")
@@ -285,7 +281,6 @@ def location():
         wall(3.0, 1.23, Z + 0.4 * j, 0.064, 0.036, 0.135, [1, 0.53, 0.14], "", 6)
         wall(2.93, 1.84, Z + 0.4 * j, 0.28, 0.17, 0.198, black)
         panel(b, [2.64, 1.84, Z + 0.4 * j], 0.19, 0.155, R, "menu", m=10)
-    # Payment reader within reach.
     wall(1.125, 0.934, Z + 0.23, 0.039, 0.078, 0.067, black, "")
     panel(b, [1.082, 0.94, Z + 0.23], 0.058, 0.05, R, "tap", m=10)
     return b

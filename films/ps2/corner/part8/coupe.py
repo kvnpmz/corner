@@ -255,7 +255,6 @@ def liner():
 
 
 def driving_hand(b, side, steer=0, release=0):
-    # Fingers follow the rim in wheel space. Keep the wrist attached to the forearm.
     psi = radians(36 if side == -1 else 23)
     a = pi - psi if side == -1 else psi
     a += radians(steer)

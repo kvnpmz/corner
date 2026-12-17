@@ -50,7 +50,6 @@ def check(movie):
             mouth=im.crop((x-w,y-h,x+w,y+h))
             if len(shot["visible"])==1:
                 panels.append(mouth)
-                # Dark interior pixels, omitting the brightest teeth.
                 dark=int(np.sum(np.asarray(mouth.convert("L"))<39))
                 traces[e["id"]].append([f,p["talk"],float(rms[f]),dark])
     comparison.save(OUT/"comparisons/workprint-look.jpg",quality=94)

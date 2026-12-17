@@ -258,7 +258,6 @@ class Preflight(unittest.TestCase):
         self.assertIn("disagrees", self.call(fail=True))
 
     def test_silent_clock(self):
-        # A silent edit has neither a performance manifest nor play.events.
         original = json.loads(self.board.read_text())
         self.board.write_text(json.dumps(dict(original, fps=24, rate=44100)))
         live = {"frames": 64, "fps": 24, "rate": 44100}
@@ -273,8 +272,6 @@ class Preflight(unittest.TestCase):
                 render_clock(dict(live, **{key: value}))
                 result = self.call("--force", fail=True)
                 self.assertIn(key if key != "frames" else "totals", result)
-        # Keep the live N and B consistent, but give the prepared edit
-        # a different total. This exercises the independent span check.
         with self.subTest(key="prepared total"):
             render_clock(live)
             p = self.ep / "play.py"

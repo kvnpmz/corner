@@ -32,11 +32,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MAP = ROOT / "REPO_MAP.txt"
-BUDGET = 4000  # tokens, as counted by estimate_tokens()
+BUDGET = 4000
 WIDTH = 100
-UNSCANNED = {"out", "to_be_deleted", "__pycache__"}  # generated, quarantined, cache
-SEALED = {"frozen", "runtime"}  # release snapshots and vendored packages
-EXTRA = ("kit/glb.py",)  # engine/rig.py puts kit/ on sys.path and imports glb
+UNSCANNED = {"out", "to_be_deleted", "__pycache__"}
+SEALED = {"frozen", "runtime"}
+EXTRA = ("kit/glb.py",)
 DEFS = (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
 
 

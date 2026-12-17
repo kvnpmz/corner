@@ -41,7 +41,6 @@ def mix():
     for start, line in zip((3.42, 4.67, 10.73), np.load(root / "build/lines.npz").values()):
         place(start, line * 0.72 / np.max(abs(line)))
 
-    # Follow the voiced syllables slightly ahead of their acoustic peaks.
     def envelope(low, high):
         q = signal.sosfilt(signal.butter(3, [low, high], btype="bandpass", fs=sr, output="sos"), a)
         power = np.sqrt(np.mean(q.reshape(frames, -1) ** 2, axis=1))
@@ -61,7 +60,6 @@ def mix():
     d = np.column_stack([np.maximum(amp, 0.25 * q), rounding, wide + 0.21 * q])
     np.save(data / "speech.npy", d)
 
-    # Damped room tail and a low bed of water against the ship.
     def noise(n, lo, hi):
         v = signal.sosfilt(
             signal.butter(2, [lo, hi], btype="bandpass", fs=sr, output="sos"), rng.normal(size=n)

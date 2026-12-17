@@ -42,13 +42,11 @@ for p in sorted(Path("media/cast_part8").glob("*.glb")) + [Path('media/part8/com
 def frame(n):
     return Image.open(R/'detail'/('%04d.png'%n))
 
-# Eye bands in the 720-pixel encoded master. Test both sides independently.
 areas={5:(209,432,357,372,493,544),431:(242,410,448,475,603,533),1691:(248,536,397,493,595,657)}
 for f,(x,y,end,second,right,bottom) in areas.items():
     counts=[]
     for l,r in ((x,end),(second,right)):
         a=np.array(frame(f).crop((l,y,r,bottom)),float)
-        # The illuminated sclera has a strong red signal with visible green and blue.
         pure=(a[:,:,0]>162)&(a[:,:,0]-a[:,:,1]>105)&(a[:,:,0]-a[:,:,2]>92)&(a[:,:,1]>29)&(a[:,:,1]<104)&(a[:,:,2]>28)
         counts.append(int(pure.sum()))
     print('Decoded', f, counts,flush=True)

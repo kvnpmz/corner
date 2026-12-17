@@ -45,7 +45,6 @@ def contract():
     import runpy
     import paint
 
-    # Resolve pinned paint against the same local Part 7 control, including after restore.
     ref = runpy.run_path("part9/reference/paint_approved.py")
     assert ref["SCLERA_RETURN"] == 0.28
     return np.asarray(ref["eyes"]("M")), json.load(open("part9/reference/irises.json"))
@@ -122,7 +121,6 @@ def sight(p, f):
     assert p.unit(b - a) @ va > 0.99999 and p.unit(a - b) @ vb > 0.99999
     last_x = p.start["lift"] - 1
     prev, look = dir("X", last_x)
-    # The ex is looking up to within one degree of Gus on the outgoing frame.
     assert p.unit(dir("G", last_x)[0] - prev) @ look > np.cos(np.deg2rad(1))
     assert p.cut[last_x]["visible"] == ["X"] and p.cut[f]["visible"] == ["G"]
     for sign, i, v in [(1, p.start["held"] + 30, dir("G", p.start["held"] + 30)[1]),
@@ -144,7 +142,6 @@ def lift(p, f):
     mesh = p.Batch()
     p.heart_mesh(mesh, pose)
     v = np.concatenate(mesh.parts["", 7][0])[:, :3]
-    # Closed bevel. Each edge joins exactly two facets.
     tri = v.reshape(-1, 3, 3)
     from collections import Counter
     edges = Counter(tuple(sorted((tuple(a), tuple(b)))) for face in tri
@@ -206,7 +203,6 @@ def blocking(p, f):
         assert rows["B"][0] < rows["D"][0] < rows["M"][0] and rows["M"][2] > 3.31
     if s["id"] == "axis":
         assert {"X", "G", "S"} <= set(shown)
-        # The passing guest walks into the shot from the right, then clears the second camera.
         if f >= s["start"] + 18:
             assert "L" in shown
         if f == s["start"]:
@@ -220,7 +216,6 @@ def blocking(p, f):
         packages = p.Batch()
         p.single(packages, parcel)
         p.burger(packages, double, True, True, .44)
-        # Both graphics live on the wrapper UVs. Reject detached label planes.
         assert {("doublePaper", 0), ("singlePaper", 0)} <= set(packages.parts)
         assert not any(t in ("logo", "special") for t, m in packages.parts)
     if f >= p.start["lift"]:
@@ -247,7 +242,6 @@ def costume(p, w, f):
         uv = blade[:, 6:8]
         assert np.allclose(uv[:, 0].reshape(12, 5), np.linspace(0, 1, 5), atol=1e-6)
         assert np.allclose(uv[:, 1], (-local[:, 1] - 0.108) / 0.328, atol=3e-6)
-        # The tie tapers. Each individual row must agree with the blade profile.
         xx = local[:, 0].reshape(12, 5)
         widths = np.array(
             [0.016, 0.023, 0.033, 0.041, 0.047, 0.058, 0.061, 0.063, 0.064, 0.064, 0.064, 0.064]

@@ -58,7 +58,6 @@ def phone(b, P, R, f, top, mid, bottom, live=0, enabled=True):
         for sx in (-1, 1):
             for sy in (-1, 1):
                 tube(b, [tr([0.081 * sx, 0.039 * sy, z + i]) for i in [-0.0024, 0.0024]], 0.005, c, res=9)
-    # Rear camera, metal ring and flash, visible when the handset is at his ear.
     for radius, z, col in [
         (0.011, -0.007, [0.45, 0.46, 0.51]),
         (0.008, -0.009, [0.036, 0.04, 0.07]),
@@ -104,7 +103,6 @@ def paintroom():
         d.text((218, 106), time, "#fff486", font=font(139), anchor="mm")
         d.text((460, 148), "PM" if key == "twelve" else "AM", "#ffda81", font=font(49), anchor="mm")
         register(key, im)
-    # Cherry with brushed grain
     rng = np.random.default_rng(715)
     v, u = np.mgrid[:512, :512]
     i = u + 0.27 * v + 8 * np.sin(0.013 * v + 0.03 * u) + 5 * np.cos(0.042 * u + 0.008 * v)
@@ -124,19 +122,16 @@ def bedroom():
     box(b, [0, 1.043, -0.513], [1.88, 0.71, 0.064], [0.62, 0.333, 0.239], "oak", scale=2)
     box(b, [0.449, 0.679, 0.005], [0.244, 0.049, 0.29], [0.86, 0.635, 0.438], "oak")
     box(b, [0.449, 0.589, 0.005], [0.213, 0.09, 0.27], [0.65, 0.394, 0.244], "oak")
-    # Far wall and ceiling from his view up past the receiver.
     box(b, [0, 1.81, 2.53], [4.6, 2.65, 0.05], [0.55, 0.65, 0.599], "tee", scale=3.5)
     box(b, [0, 2.673, 1.21], [4.6, 0.05, 2.8], [0.812, 0.768, 0.652], "tee", scale=3)
     box(b, [0, 2.57, 2.459], [4.6, 0.05, 0.036], [0.58, 0.407, 0.287], "oak", scale=4)
     for x in [-1.8, -0.6, 0.6, 1.8]:
         box(b, [x, 2.582, 1.27], [0.036, 0.046, 1.22], [0.67, 0.425, 0.317], "oak", scale=5)
-    # Painted plaster behind the headboard and a rubbed oak top rail.
     box(b, [0, 1.95, -0.627], [4.6, 2.65, 0.046], [0.506, 0.63, 0.608], "tee", scale=4)
     box(b, [0, 1.75, -0.49], [1.89, 0.026, 0.072], [0.78, 0.504, 0.317], "oak", scale=3)
     box(b, [0, 1.68, -0.452], [1.88, 0.012, 0.018], [0.59, 0.394, 0.261], "oak", scale=3)
     for x in [-1.02, -0.52, 0, 0.52, 1.02]:
         box(b, [x, 1.36, -0.452], [0.011, 0.298, 0.008], [0.68, 0.411, 0.31], "oak", scale=3)
-    # Folded edge of a quilt over the legs. Keep the hip covered at full extension.
     ball(b, [-0.038, 0.783, 0.558], [0.17, 0.122, 0.182], [0.191, 0.258, 0.329], "twill", res=18)
     for x in [-0.128, 0.05]:
         ball(b, [x, 0.777, 1.01], [0.095, 0.121, 0.492], [0.191, 0.258, 0.329], "twill", res=16)
@@ -158,7 +153,6 @@ def bedroom():
         q.append(np.stack((x, y, z + 0.021 * np.sin(x * 18)), 1))
     b.grid(A(q), [0.387, 0.613, 0.616], "tee", flip=True)
     tube(b, q[2], 0.005, [0.88, 0.844, 0.66], "tee", axis=[0, 0, 1], res=6)
-    # reeded lamp foot, paperback, water
     for r, h in [(0.099, 0.014), (0.067, 0.02), (0.03, 0.056), (0.017, 0.16)]:
         tube(b, [[0.505, 0.726, -0.158], [0.505, 0.73 + h, -0.158]], [r, 0.85 * r], gold, "twill", 7, res=18)
         ball(b, [0.505, 0.73 + h, -0.158], [r, 0.008, r], gold, m=7)
@@ -214,7 +208,6 @@ def coat(b, P, R, c, t="check", front=True):
     def tr(x):
         return A(x) @ R.T + P
 
-    # wooden hanger yoke; hook crown goes over the bar
     tube(
         b,
         tr(
@@ -350,7 +343,6 @@ def shoproom():
         box(b, [s * 2.81, 1.867, 0], [0.03, 1.023, 2.17], [1, 0.913, 0.721], m=6)
     tube(b, [[-0.95, 2.135, -1.295], [0.95, 2.135, -1.295]], 0.018, gold, m=7)
     panel(b, [0, 2.353, -1.358], 0.444, 0.208, rot(), "tailors", m=10)
-    # till and lettering service
     box(b, [-1.215, 0.518, 0.545], [0.64, 0.511, 0.61], wood, "cherry", scale=2)
     box(b, [-1.215, 1.025, 0.545], [0.672, 0.041, 0.64], [1.1] * 3, "cherry")
     box(b, [-1.153, 1.265, 0.763], [0.294, 0.204, 0.027], gold, m=7)
@@ -360,7 +352,6 @@ def shoproom():
         box(b, [x, 1.221, 0.895], [0.038, 0.151, 0.028], c, "silk", R=rot(-9))
         box(b, [x, 1.352, 0.894], [0.04, 0.038, 0.043], c, "silk")
         panel(b, [x, 1.21, 0.933], 0.035, 0.057, rot(), "initial", m=10)
-    # Rolled silk, brass thread spools and a yardstick on the glass
     for j, c in enumerate(([0.077, 0.154, 0.158], [0.456, 0.175, 0.122], [0.638, 0.405, 0.133])):
         center = A([-1.531, 1.071, 0.842 - j * 0.116])
         for y, r, color in [(0.016, 0.049, dark), (0.065, 0.039, c), (0.123, 0.049, dark)]:
@@ -370,7 +361,6 @@ def shoproom():
     box(b, [-1.16, 1.076, 1.112], [0.525, 0.008, 0.026], [0.995, 0.733, 0.39], "twill")
     for j in range(75):
         box(b, [-1.66 + j * 0.0134, 1.085, 1.126], [0.00093, 0.001, 0.018 if j % 5 == 0 else 0.008], dark)
-    # Walnut valance, finials, light on fitted shirt boxes
     for s in [-1, 1]:
         box(b, [s * 1.813, 2.614, -1.286], [0.876, 0.055, 0.081], wood, "cherry")
         for j in range(4):
@@ -381,7 +371,6 @@ def shoproom():
             box(b, [s * 2.695, 1.964, -1.1 + 0.96 * j], [0.036, 0.019, 0.485], dark)
         for y in [0.832, 0.946, 2.446]:
             box(b, [s * 2.705, y, 0.229], [0.037, 0.025, 2.036], wood, "cherry")
-    # floor rail
     for z in [-0.784, 0.612]:
         tube(b, [[0.845, 0, z], [0.845, 1.506, z]], 0.016, gold, m=7)
         ball(b, [0.845, 0.024, z], [0.254, 0.03, 0.108], dark, res=10)
@@ -398,7 +387,6 @@ def shoproom():
 
 
 def cradle(b, P, R, W, tap=0, release=0):
-    # Fingers curl from beneath the case, thumb on the opposite short edge.
     def tr(p):
         return A(p) @ R.T + P
 
@@ -455,7 +443,6 @@ def cradle(b, P, R, W, tap=0, release=0):
 
 
 def drape(b, P, R):
-    # Grip over the left shoulder of the coat, thumb behind the collar
     def tr(p):
         return A(p) @ R.T + P
 

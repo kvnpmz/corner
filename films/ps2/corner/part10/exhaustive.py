@@ -21,7 +21,6 @@ for f in range(p.N):
             feet,wr=last[w]
             delta=np.max(np.linalg.norm(wr-arms[:,2],axis=1))
             if delta>st["max_wrist"]:st.update(max_wrist=float(delta),frame=f)
-            # Check the locked phase of each alternating gait, away from turns.
             if r[19] and p.curves[w][f-1,19] and r[20]>p.curves[w][f-1,20]:
                 for j in [0,1]:
                     if ft[j,1]==feet[j,1]==0:

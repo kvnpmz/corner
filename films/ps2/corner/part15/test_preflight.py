@@ -21,7 +21,6 @@ class Readback(unittest.TestCase):
             return buf
 
         def render(layers, f, common, readback):
-            # Two rows of RGBA in GL order. Verify both flip and alpha removal.
             readback.value = bytes((255, 0, 0, 42, f, 1, 2, 99))
 
         scope = SimpleNamespace(ctx=SimpleNamespace(buffer=allocate), small=None,
@@ -51,7 +50,6 @@ class Pipeline(unittest.TestCase):
             return f, [dict(mesh={"x": v, "y": v + 1})], {"f": f}
 
         with patch.object(table, "scene", fake), patch.object(table, "SLOT_VERTICES", 4), ExitStack() as stack:
-            # Exercise wraparound and the oversized-frame fallback in the same pool.
             for f, (actual, layers, common) in enumerate(table._scenes(stack, 2, 15)):
                 self.assertEqual((actual, common), (f, {"f": f}))
                 expected = fake(f)[1][0]["mesh"]
@@ -101,8 +99,6 @@ class Rules(unittest.TestCase):
         self.assertIsNone(registry.lookup("?"))
 
     def test_table_edge(self):
-        # The near vertex is below the top, but behind the edge. The
-        # far vertices are high enough. Both edges still cut the table.
         tri=np.array([[[0.,-.04,-.01],[1.,.002,.03],[0.,.002,.03]]])
         self.assertAlmostEqual(clipped_y(tri,0).min(),-.0295)
         self.assertTrue(np.all(clipped_y(tri,.04).size==0))

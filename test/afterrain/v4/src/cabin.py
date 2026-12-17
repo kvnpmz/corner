@@ -10,7 +10,6 @@ def camera(t, a, close=False, angle=0):
         aim = H + [0, -0.116, -0.032]
         return aim + ry(angle) @ A([-0.08, 0.067, 1.20]), aim, (51 if close == "wide" else 36)
     if t < CUT:
-        # Track the body's forward travel without inheriting footfalls.
         z = 0.515 * (t / 0.55 - 5)
         return A([-1.81 + 0.24 * t, 1.06, 2.38 + z]), A([0, 0.93, z + 0.055]), 43.8 + 1.6 * t
     if t < 5.94:
@@ -36,7 +35,6 @@ def wood(m, p, size, c="75412b", tex="elm", scale=1.5, **kwargs):
 
 
 def window(m, x, y, z, centre=0.52):
-    # The view out of each brass-framed port is taken from Stella's gulf.
     with m.at([x, y, z]):
         a = np.arange(36) * pi / 18
         q = np.stack([np.sin(a), np.cos(a), a * 0], 1)
@@ -64,7 +62,6 @@ def window(m, x, y, z, centre=0.52):
 
 
 def make(m, walking):
-    # One plank floor; a wainscot below limewashed plaster.
     wood(m, [0, 2.52, 0], [12, 0.09, 12], "72503e", "panel", 0.68)
     for i in range(-23, 32):
         wood(m, [0, -0.023, i * 0.189], [8, 0.046, 0.188], "8c553b", scale=1.24, ofs=(0, i * 0.353))
@@ -100,7 +97,6 @@ def make(m, walking):
                 window(m, -1.33, 1.52, 0.012, 0.27)
     if walking:
         return
-    # Teak chair with a faded blue-green cushion.
     for sx in (-1, 1):
         for sz in (-1, 1):
             h = 0.95 if sz < 0 else 0.435
@@ -134,7 +130,6 @@ def make(m, walking):
 
 
 def move(m, t):
-    # Cream enamel mug with a cobalt lip, handle and a dark coffee surface.
     with m.at(mug(t)):
         m.lathe(
             O,

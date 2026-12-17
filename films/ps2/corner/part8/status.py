@@ -15,8 +15,6 @@ hashes.update(
         "out/part7/Part-7-production.zip": "002a7de746dd3575d4f8b201ca4b311a9935d6bb0fd6eb802a0da7779e90d184",
     }
 )
-# The original Part 7 proof records the former export path verbatim.
-# Resolve the signed Part 6 ZIP at its verified permanent location.
 old = "/mnt/data/Part-6-production.zip"
 if old in hashes:
     hashes["out/legacy-deliveries/Part-6-production.zip"] = hashes.pop(old)

@@ -104,7 +104,6 @@ def examine(k,f):
     p=triangles(packed)
     u,v,w=p.transpose(1,0,2)
     double=np.linalg.norm(np.cross(v-u,w-u),axis=1)
-    # Sort each face by vertex identity to catch reverse-wound duplicates too.
     keys=np.sort(records(p.reshape(-1,3)).reshape(-1,3),axis=1)
     duplicate=len(p)-len(np.unique(records(keys)))
     maps=play.cast[k].design["maps"]
@@ -117,10 +116,7 @@ def examine(k,f):
     hair=triangles(mesh[maps["hair"]])
     hands=triangles(mesh["flesh"])
     paper=triangles(mesh["paper"])
-    # Inside edges of cuffs and knot are intentionally inset into the shirt.
     visible=cuffs.reshape(2,32,3,3)[:,np.r_[8:16,24:32]].reshape(-1,3,3)
-    # Wrist roots must pass through the sleeve. Test the distal hand against
-    # the entire coat, and the whole hand separately against the chest.
     wrists=np.array([a["P"]["wrist."+s] for s in "LR"])
     distal=np.linalg.norm(hands.reshape(2,-1,3,3)-wrists[:,None,None],axis=3).min(2)>.066
     chest=a["coat"][0][a["chest_faces"]]@a["C"].T+a["S"]
@@ -132,7 +128,6 @@ def examine(k,f):
         q=q.reshape(-1,3)
         gap=np.maximum(q[:,1]-room.TOP,room.EDGE-q[:,2])
         gaps[name+"Table"]=float(gap.min())
-        # The brass edge extends 1.5 mm towards the seated men.
         y=clipped_y(q.reshape(-1,3,3),room.EDGE-.0015)
         if y.size:
             gaps[name+"Table"]=min(gaps[name+"Table"],float(y.min()-room.TOP))
@@ -141,11 +136,9 @@ def examine(k,f):
     gaps["kneeTop"]=float(.701-clipped_y(legs,room.EDGE).max())
     seat=clipped_y(legs,room.BENCH_Z+.229,front=False)
     foot=mesh["elm"][:,1]
-    # Both are points of intended contact, measured to float32 tolerance.
     assert abs(seat.min()-room.PAD)<1e-6 and abs(foot.min())<1e-6
     for name,q in dict(hands=hands,cuffs=cuffs).items():
         q=q.reshape(-1,3)
-        # Conservative radial allowance for each handle.
         gaps[name+"Cups"]=float(min(np.linalg.norm(q[:,[0,2]]-c[[0,2]],axis=1).min()-.093 for c in room.MUGS.values()))
     return dict(counts={name:len(v)//3 for name,v in mesh.items()}, triangles=len(p),
                 zero=int((double<1e-12).sum()), duplicates=duplicate, loops=loops,
@@ -179,7 +172,7 @@ def audit(frames,strict=True):
         for k,info in result.items():
             assert not info["issues"] and not info["duplicates"] and not info["zero"]
             assert info["join"]<1e-9 and min(v[0] for v in info["worst"].values())>=0
-            assert abs(info["percentFrom7500"])<5 # sanity check, not a target to hit
+            assert abs(info["percentFrom7500"])<5
         print("PASS both dressed figures",len(frames),"frames")
 
 if __name__=="__main__":

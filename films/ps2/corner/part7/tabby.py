@@ -19,7 +19,6 @@ def cat(b, origin, heading=0, look=0, sit=1, lift=0, eyes=0, pace=0):
     def lump(p, r, c=ginger, n=8, ang=0):
         ball(b, tr(p), r, c, "tee", res=n, R=body @ rot(0, ang))
 
-    # Hocks, socks and two little paws tucked under the chin.
     for s in (-1, 1):
         for k in (-1, 1):
             y = 0.011 + (1 - sit) * 0.018 * max(0, s * k * np.sin(pace))
@@ -38,7 +37,6 @@ def cat(b, origin, heading=0, look=0, sit=1, lift=0, eyes=0, pace=0):
     lump([-0.015 * sit, c, -0.019], [0.069 + 0.018 * sit, 0.065, 0.119 - 0.022 * sit], ginger, 12)
     lump([-0.015 * sit, c - 0.013, 0.057], [0.056, 0.054, 0.049], sock)
     lump([-0.02 * sit, c - 0.013, -0.071], [0.071, 0.068, 0.07], ginger * 0.93, 8)
-    # Tapering saddle stripes, following the expanding rib cage.
     for z in [-0.064, -0.03, 0.003, 0.029]:
         a = np.linspace(-1.33, 1.3, 9)
         r = np.sqrt(1 - ((z + 0.019 + 0.009 * np.cos(2 * a)) / (0.119 - 0.022 * sit)) ** 2) * 0.98
@@ -51,7 +49,6 @@ def cat(b, origin, heading=0, look=0, sit=1, lift=0, eyes=0, pace=0):
             1,
         )
         tube(b, tr(path), 0.001 + 0.0065 * np.cos(a), rust, "tee", res=4, axis=body[:, 2])
-    # Tail settles in a loop around the back and comes to rest near the paws.
     tail = mix(
         [
             [0, 0.092, -0.12],
@@ -73,7 +70,6 @@ def cat(b, origin, heading=0, look=0, sit=1, lift=0, eyes=0, pace=0):
         ],
         sit,
     )
-    # Transport one profile down the curve. Adjacent bands share a ring.
     tangent = unit(np.gradient(tail, axis=0))
     normal = []
     axis = np.array([1.0, 0.0, 0.0])
@@ -165,7 +161,6 @@ def cat(b, origin, heading=0, look=0, sit=1, lift=0, eyes=0, pace=0):
 
 
 def pose(f, noon):
-    # Paws cover the distance across the quilt, tuck, then spring to the far side.
     d = f - noon
     stride = ease(d, -5, 17)
     sit = ease(d, 11, 24)

@@ -59,7 +59,6 @@ def suit(b, w, H, R, sw=0):
         shirt,
         "twill",
     )
-    # Chest cross sections and lapel roll
     rows = A(
         [
             [0.091, 0.079, 0.089, -0.022, 0.066],
@@ -97,7 +96,6 @@ def suit(b, w, H, R, sw=0):
             grid.append(np.stack([s * rx * np.sin(a0), a0 * 0 - y, z + rz * np.cos(a0)], 1))
         Q = A(grid)
         b.grid(tr(Q), wool, pattern, flip=s == 1)
-        # rolling notch and silk facing
         l = Q[:11, 0].copy()
         l[:, 2] += 0.006
         x = np.minimum(
@@ -121,7 +119,6 @@ def suit(b, w, H, R, sw=0):
             )
 
         patch([(0.009, 0.095), (0.057, 0.074), (0.085, 0.119), (0.064, 0.191)], shirt, 0.014)
-        # Welt and flap follow the curved waist, including the rolled outer edge.
         u = np.linspace(0, 1, 7)[None, :]
         v = A([0, 0.15, 0.9, 1])[:, None]
         px = 0.044 + 0.108 * u + 0.002 * np.cos(u * pi) * v**5
@@ -142,7 +139,6 @@ def suit(b, w, H, R, sw=0):
         ball(
             b, tr([0, -y, depth(0, y) + 0.005]), [0.010, 0.010, 0.005], [0.15, 0.106, 0.084], m=7, res=6, R=R
         )
-    # Four-in-hand. V in the texture is measured down the shirt.
     y = A([0.108, 0.13, 0.153, 0.182, 0.206, 0.244, 0.29, 0.33, 0.36, 0.39, 0.405, 0.436])
     u = np.linspace(-1, 1, 5)[None, :]
     X = A([0.016, 0.023, 0.033, 0.041, 0.047, 0.058, 0.061, 0.063, 0.064, 0.064, 0.064, 0.064])[:, None] * u

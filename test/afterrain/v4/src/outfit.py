@@ -6,8 +6,6 @@ from motion import SIDES
 
 def lower(m, a):
     P, R = a["P"], a["R"]
-    # Seat panel reaches across both hips. The upper edge is tucked under
-    # the coat in both standing and sitting poses.
     with m.at(P["root"], R["root"]):
         m.lathe(
             [0, 0, 0.056],
@@ -56,8 +54,6 @@ def lower(m, a):
 
 
 def boot(m, theta, s):
-    # The lower two rows form a slab sole. Offset the toe box in front
-    # of the ankle and darken the welt below the russet leather upper.
     x, z = np.sin(theta), np.cos(theta)
     z = np.sign(z) * abs(z) ** 0.68
     x = np.sign(x) * abs(x) ** 0.76

@@ -40,7 +40,6 @@ def repaint(a, w):
         shade = G((y - 316) / 36) * G((r - 48) / 62)
         blend([50, 37, 36], shade * (0.16 if g else 0.1))
     blend([188, 131, 97], (0.29 if d else 0.17) * G((r - 44) / 32) * G((y - 179) / 15))
-    # cheek ridge, rubbed blush and reflected light at the lower lid
     if not d:
         blend([168, 75, 54], 0.153 * G((r - 62) / 27) * G((y - 221 - 0.16 * r) / 19))
         blend([240, 177, 122], (0.105 if g else 0.14) * G((r - 59) / 22) * G((y - 221 + 0.14 * r) / 7))

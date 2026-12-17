@@ -19,7 +19,6 @@ def font(n, serif=False):
 
 
 def burger(b, P, double=True, wrapped=True, openby=1):
-    # Build from the bottom up. Toast darkens along each contact ring.
     a = np.linspace(-pi, pi, 17)
 
     def rings(rows, texture, seed=0):
@@ -163,7 +162,6 @@ def paper_art():
     sign("special", "DOUBLE", "#a62714", "#fff4af", "S P E C I A L")
     sign("logo", "SUNBIRD", "#aa311a", "#ffdf8b", "D R I V E - I N    •    1 9 6 2")
 
-    # Ink is part of the folded paper. The UV seam crosses the word at the near side.
     for t, label, width, height, mid in [
         ("singlePaper", "logo", 370, 54, 221),
         ("doublePaper", "special", 300, 67, 224),
@@ -212,7 +210,6 @@ def sack(b, P, t):
         panel(b, P + [0, -0.002, 0.064 * s], 0.073, 0.029, rot(0, 90 - 90 * s), "logo", m=10)
         for y in [-0.09, -0.081]:
             box(b, P + [0, y, 0.063 * s], [0.083, 0.002, 0.001], red)
-    # Closed pack keeps the two wrapped singles stacked on its base.
     for i in range(2):
         box(b, P + [0, -0.089 + i * 0.067, 0], [0.069, 0.032, 0.054], cream, "paper")
 
@@ -225,7 +222,6 @@ def fingers(b, paths, c, axis=None):
 
 
 def grip(b, P, s, c, width=0.082, d=0.061, loose=0, below=0):
-    # Local frame, four fingers around far edge and opposed thumb.
     def tr(x, y, z):
         return P + [s * x, y, z]
 
@@ -286,8 +282,6 @@ def support(b, P, c, loose=0):
 
 
 def parcel_hand(b, P, s, c, loose):
-    # Four fingers fold round the face of the package toward camera. The thumb
-    # presses on the opposite side. Lower fingertips carry the load as it shifts.
     def v(x, y, z):
         return P + [x * s, y, z]
 

@@ -23,13 +23,11 @@ def make(m):
 
 
 def rail(m):
-    # Layered cross section of the teak cap and its brass edge.
     m.box([0, -0.033, 0.05], [2, 0.066, 0.258], "894729", "elm", scale=1.45)
     m.box([0, -0.058, 0.052], [2, 0.012, 0.263], "432119", "elm", scale=1.19)
     m.box([0, -0.066, 0.053], [2, 0.008, 0.241], "b77b36", "metal", scale=1.75)
     m.box([0, -0.088, 0.054], [2, 0.036, 0.23], "462d23", "elm", scale=1.35)
     m.box([0, -0.32, 0.02], [2, 0.515, 0.241], "214650", "elm", scale=0.98)
-    # continuous sign with reveals in the siding
     for k in range(5):
         y = 0.940 - k * 0.202
         x = -0.489
@@ -54,7 +52,6 @@ def rail(m):
 
 
 def buoy(m):
-    # Four canvas straps, a braided safety line, suspended on the starboard side.
     ctr = A([0.413, -0.343, 0.235])
 
     def arc(a):
@@ -89,7 +86,6 @@ def buoy(m):
         m.tube(pts, 0.009, "b09260", "rope", 7, 0.38, tile=(1, 4.5))
         with m.at(pts[0], rz(-a)):
             m.box(O, [0.041, 0.029, 0.028], "b39f71", "cloth", scale=4)
-    # leather back straps over the rail
     for x in [0.307, 0.495]:
         m.box([x, -0.102, 0.194], [0.039, 0.214, 0.014], "59311d", "elm", scale=2)
         m.box([x, 0.005, 0.09], [0.039, 0.01, 0.222], "65422b", "metal")
@@ -97,7 +93,6 @@ def buoy(m):
 
 
 def wheelhouse(m):
-    # Receding planks and corner post
     with m.at([-0.407, 0, -0.70], ry(25)):
         for i in range(12):
             y = -0.29 + i * 0.145
@@ -123,7 +118,6 @@ def wheelhouse(m):
     with m.at([-0.305, 0.721, -0.457]):
         m.tube([[0, 0.163, 0], [0, 0.376, 0]], 0.009, "34221a", "metal")
         lamp(m)
-    # dark standing rigging
     m.tube([[-0.288, 0.182, -0.85], [-0.113, 1.65, -1.25]], 0.009, "453128", "rope", 8, tile=(1, 9))
 
 

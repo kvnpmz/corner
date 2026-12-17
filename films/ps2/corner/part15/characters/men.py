@@ -13,8 +13,8 @@ import numpy as np
 import art
 from characters import figure, maps, perform, suit
 
-LIBRARY = {}    # name -> processed float map, for `look.Look.map`
-PLAIN = {}      # name -> eight-bit image stored as painted, for `look.Look.plain`
+LIBRARY = {}
+PLAIN = {}
 SAMPLERS = ("key",)
 SEED = dict(M=1501, G=1502)
 
@@ -47,8 +47,6 @@ def wear(key, look):
 
 def cut(key, materials, design, crown, lean):
     man = figure.Figure(dict(design, eyes=suit.eyeball(materials["eye"])))
-    # Cover the occiput between the swept locks. The original cap cut through
-    # the skull behind both ears, only visible from behind the table.
     original = man.style.get("sweep")
     def fit_back(p, a):
         if original:

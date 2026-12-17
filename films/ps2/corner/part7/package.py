@@ -48,7 +48,6 @@ reads = P("out/part7/yeah-reads.json")
 if reads.exists():
     files.extend(P(entry["path"]) for entry in json.loads(reads.read_text()))
     files.append(P("out/part7/yeah-auditions.wav"))
-# The cut in the archived workprint can contain different approved recordings.
 draft = P("out/part7/wp_source/part7/approved.json")
 if draft.exists():
     files.extend(P(path) for _, path, _ in json.loads(draft.read_text()).values())

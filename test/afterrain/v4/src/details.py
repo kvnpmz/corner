@@ -5,8 +5,6 @@ from PIL import Image, ImageDraw, ImageFont
 from model import data, root
 from render import build
 
-# Film, frame, extra azimuth, label. Keep the whole shoulder line
-# in alternate views to check the silhouette of the raised sleeve.
 rows = [
     ("Ferry", 37, 98),
     ("Walk", 9, 52),

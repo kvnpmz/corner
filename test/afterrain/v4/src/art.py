@@ -49,7 +49,6 @@ def library():
         "twill": read("twill"),
         "paint": size(co[:627, :627], 122) * wash(122, l=0.047),
     }
-    # Carved and weather-beaten lettering runs continuously over the planks.
     n = 1200
     base = Image.new("RGB", (n, 600), "#1d404a")
     d = ImageDraw.Draw(base)

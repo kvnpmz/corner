@@ -19,7 +19,7 @@ import mh
 from model import data, root
 
 CACHE = root / "build" / "body_rest.npz"
-SCALE = 1.055  # Afterrain draws the head at 1.055; the body keeps that ratio.
+SCALE = 1.055
 
 SCULPT = {
     "macrodetails/caucasian-male-young": 0.82,
@@ -40,7 +40,6 @@ SCULPT = {
 for _s in "lr":
     SCULPT.update({f"cheek/{_s}-cheek-bones-incr": 0.4, f"eyes/{_s}-eye-bag-incr": 0.23})
 
-# Body-only adjustments, faded out above the collar so the head is untouched.
 BODY = {
     "macrodetails/universal-male-young-averagemuscle-heavy": 0.0,
 }
@@ -156,7 +155,6 @@ class Body:
         self.W = W
         self.used = np.unique(self.faces)
 
-    # Forward kinematics -------------------------------------------------
     def solve(self, world=None, local=None, origin=None):
         """World rotations relative to rest. `world` overrides a bone's absolute
         rotation; `local` composes with the parent's. Returns rotations and heads."""

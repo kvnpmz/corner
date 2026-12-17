@@ -10,11 +10,7 @@ from tailoring import N, cs, join, knit, neckband, sn
 
 pattern = dict(np.load(data / "coat.npz"))
 
-# Each half section is specified in mm in the moving shoulder frame.
-# Extra points in front allow the fold rising from the arm to taper off
-# before reaching the top of the shoulder.
 LANDMARKS = [
-    # Clavicle and trapezius
     [
         (0, 12, 144),
         (24, 14, 142),
@@ -39,7 +35,6 @@ LANDMARKS = [
         (23, 73, -76),
         (0, 74, -77),
     ],
-    # Across the top of the arm
     [
         (0, -6, 150),
         (29, -4, 148),
@@ -64,7 +59,6 @@ LANDMARKS = [
         (29, 42, -114),
         (0, 43, -115),
     ],
-    # Deltoid
     [
         (0, -34, 153),
         (31, -34, 150),
@@ -89,7 +83,6 @@ LANDMARKS = [
         (32, -9, -132),
         (0, -9, -134),
     ],
-    # Pinch where the upper arm leaves the chest
     [
         (0, -81, 143),
         (29, -82, 143),
@@ -117,7 +110,6 @@ LANDMARKS = [
 ]
 
 FRONT = [
-    # Chest print, with the roll of the lapel just outside the knit.
     [0, 0.035, 0.074, 0.113, 0.149, 0.181, 0.2, 0.219, 0.238, 0.264, 0.306, 0.35],
     [0, 0.068, 0.127, 0.183, 0.235, 0.274, 0.316, 0.36, 0.404, 0.45, 0.487, 0.49],
     [0, 0.076, 0.15, 0.22, 0.285, 0.34, 0.387, 0.43, 0.46, 0.482, 0.49, 0.49],
@@ -135,9 +127,6 @@ HEIGHT = [
 
 
 def shape(p, faces):
-    # A single Catmull-Clark pass rounding the caps. The neckline, cuff
-    # openings and hem keep their exact boundaries. Fade the smoothing
-    # before the elbows to retain the established angular silhouette.
     facepoints = p[faces].mean(axis=1)
     pairs = np.stack([faces, np.roll(faces, -1, axis=1)], axis=2).reshape(-1, 2)
     edges, inv, count = np.unique(
@@ -156,13 +145,10 @@ def shape(p, faces):
     amount = ease((p[:, 1] + 169.0) / 114.0)
     pos = mix(p, rounded, amount[:, None])
     edgepoints = mix(mid, edgepoints, amount[edges].mean(axis=1)[:, None])
-    # Keep one fixed set of samples from the smoothed control mesh.
-    # Both sleeves and the chest use the same topology in every pose.
     return np.concatenate([pos, edgepoints, facepoints])[pattern["ids"]]
 
 
 def quarter(p):
-    # Face-varying artwork stays on the cloth through the armhole.
     middle = 0.5 * (p + np.roll(p, -1, axis=1))
     centre = np.broadcast_to(p.mean(axis=1, keepdims=True), p.shape)
     return np.stack([p, middle, centre, np.roll(middle, 1, axis=1)], axis=2).reshape(
@@ -193,20 +179,14 @@ class Coat:
     def draw(self, m, action):
         f = A(self.faces)
         p = A(self.geometry)
-        # The sleeve chart closes on the inside of the bent elbow.
-        # Unwrap by face so the seam doesn't streak across a whole quad.
         uv = A(self.weave)[f].copy()
         u = uv[:, :, 0]
         u -= np.round(u - u[:, 0:1])
         uv = quarter(uv)
         corner = np.concatenate([uv[:, [0, 1, 2]], uv[:, [0, 2, 3]]])
-        # Keep the printed artwork aligned to the chest on the same
-        # smoothed surface. Store the two charts as corner and vertex data.
         packed = np.column_stack([p, self.print_uv, self.blend])
         xyz = shape(packed, f)
         if not action["rail"]:
-            # Compress the bent sleeve onto the table before calculating
-            # normals. One displacement per shared vertex keeps the cuff closed.
             world = xyz[:, :3] * 0.001 @ m.rot.T + m.pos
             on = ease((world[:, 0] - 0.261) / 0.027) * ease((world[:, 2] + 0.32) / 0.024)
             world[:, 1] += on * np.maximum(0, 0.768 - world[:, 1])
@@ -223,8 +203,6 @@ class Coat:
 
 
 def lamp(row, j, side, turn):
-    # Two painted light patterns in the coordinates of the moving coat.
-    # The turn carries the jaw shadow from the far lapel into the bib.
     u = j * side
     away = [0.25, 0.186, 0.072, 0.016, 0.0][row] * np.exp(-(((u - 5.8 + row * 0.53) / 3.5) ** 2))
     front = [0.174, 0.142, 0.062, 0.018, 0.0][row] * np.exp(-(((u - 2.6 + row * 0.28) / 4.7) ** 2))
@@ -239,8 +217,6 @@ def jacket(m, S, R, arms, turn, t, action):
         idx = np.arange(N)
         j = np.minimum(idx, N - idx)
         side = np.where(idx < N // 2, 1, -1)
-        # Establish the sleeve coordinates before fitting the shoulders.
-        # Their first sections provide a moving target for the armholes.
         sections = {}
         for s in [-1, 1]:
             cloth, tones, vs = arms[s]
@@ -263,15 +239,12 @@ def jacket(m, S, R, arms, turn, t, action):
                 p[:, 1] += lift * (0.25 + 0.75 * ease((j - 2.0) / 6.0))
                 p[:, 0] -= side * ease((j - 4) / 5.0) * [0, 1, 7, 6, 3][row]
                 p[:, 0] -= [0, 0, 0, 3, 6][row] * side * np.exp(-(((j - 10.0) / 2.6) ** 2))
-                # Shallow ridge of the deltoid and the pull into the armpit.
                 p[:, 2] += [0.0, 3.0, 5.0, 7.0, 4.0][row] * np.exp(-(((j - 8.0) / 2.0) ** 2))
                 p[:, 2] -= [0.0, 0.0, 1.0, 6.0, 7.0][row] * np.exp(-(((j - 6.1) / 1.0) ** 2))
                 p[:, 2] += [0.0, 0.0, 2.0, 7.0, 11.0][row] * np.exp(-(((j - 7.32) / 1.41) ** 2))
                 p[:, 1] += [0.0, 0.0, 0.0, 2.0, 6.0][row] * np.exp(-(((j - 7.5) / 1.37) ** 2))
                 for s in [-1, 1]:
                     zone = np.arange(6, 15) * s
-                    # Elbows are planted on the rail. Lean forward into the
-                    # near sleeve and protract the far shoulder during the turn.
                     trace = sections[s][0][0, :9] - A(LANDMARKS[-1][6:15]) * [s, 1, 1]
                     fade = A([0.03, 0.16, 0.44, 0.72, 0.9, 1.0, 0.89, 0.58, 0.17])
                     p[zone] += trace * fade[:, None] * (row / 4) ** 2 * 0.83
@@ -294,8 +267,6 @@ def jacket(m, S, R, arms, turn, t, action):
                 coat.link(last, ring)
             last = ring
             if row == 0:
-                # The folded coat edge rises around the knit at the sides
-                # and falls open at the front, just outside the placket.
                 lapel = ease((j - 1.85) / 3.0) * (1.0 - 0.45 * ease((j - 10.0) / 8.0))
                 for width, lift, shift, value in [
                     (3.0, 6.0, 0.003, 0.95),
@@ -319,8 +290,6 @@ def jacket(m, S, R, arms, turn, t, action):
                     coat.link(last, fold)
                     last = fold
 
-        # Split the wide yoke into two arms and the trunk. All three live
-        # in one indexed mesh and share both edges of each armpit.
         inner = {}
         for s in [-1, 1]:
             arm, tones, vs = sections[s]
@@ -330,8 +299,6 @@ def jacket(m, S, R, arms, turn, t, action):
             )
             loop = np.r_[last[s * np.arange(6, 15)], inner[s]]
             a = 0.5 - s * (np.arange(10) - 1) * 0.1
-            # Ease from the forward fall of the coat into the original
-            # bends of the elbow and cuff.
             top = A(coat.geometry)[loop]
             for k in range(1, len(arm)):
                 xyz, tint, v = arm[k], tones[k], vs[k]
@@ -349,7 +316,6 @@ def jacket(m, S, R, arms, turn, t, action):
                 coat.link(loop, new, s < 0)
                 loop = new
 
-        # Trunk beneath the arms.
         loop = np.r_[last[:7], inner[1], last[14:29], inner[-1], last[36:]]
         k = np.arange(len(loop))
         j = np.minimum(k, len(loop) - k)
@@ -366,8 +332,6 @@ def jacket(m, S, R, arms, turn, t, action):
             p = np.stack(
                 [w * side * np.sin(angle), y + np.sin(5 * angle) * 2, z + d * np.cos(angle)], axis=1
             )
-            # Fit the bottom of the coat around the animated hip line. The
-            # front bunches above the thigh on sitting while the tails hang.
             if not action["rail"]:
                 H = action["P"]["root"]
                 pelvis = action["R"]["root"]

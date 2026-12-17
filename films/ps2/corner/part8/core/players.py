@@ -56,7 +56,6 @@ def brush(p):
     z -= 0.006 * bell((x - 0.005) / 0.083) * smooth((y - 0.847) / 0.031) * smooth((z - 0.042) / 0.068)
     y -= 0.006 * smooth((y - 0.847) / 0.031) + 0.008 * smooth((y - 0.875) / 0.05)
     planes = ConvexHull(hull).equations
-    # Use most of the rings at the fringe and the square temple corners.
     a = fringe_angles[None, :]
     u = np.abs(a)
     v = np.linspace(0, 1, 10)[:, None]
@@ -105,7 +104,6 @@ def brush(p):
     q[:, :, 1] += (1 - v**3) * (0.004 + 0.014 * crest) + 0.000615 * np.sin(a * 18 + v * 5) * v
     q[:, :, 0] += 0.008 * top * (1 - v**2)
     q[:, :, 2] += 0.004 * crest * (1 - v**3)
-    # Roll the leading edge back towards skin, step at temples and part.
     h = smooth((v - 0.84) / 0.16)
     q -= ray * ((0.001 + 0.006 * crest) * h)[:, :, None]
     q[:, :, 1] += h * (
@@ -307,7 +305,6 @@ class Actor:
             ct = pp.mean(0)
             pos = pp - ct
             uu = (pos[:, [0, 1]] - [gaze[0] * 0.00034, gaze[1] * 0.000224 - 0.0002]) * [28, -28] + 0.5
-            # Rounded lid aperture narrows into a short, bowed crease.
             lid_curve = 1.0 - 0.21 * np.minimum(1.0, (pos[:, 0] / 0.014) ** 2)
             pos[:, 1] *= (1 - 0.98 * blink) * lid_curve
             pos[:, 1] -= 0.0011 * blink * lid_curve

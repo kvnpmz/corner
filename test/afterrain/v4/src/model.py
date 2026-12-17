@@ -104,8 +104,6 @@ class Mesh:
             f = tri(f)
             if uv.ndim == 3:
                 uv = np.concatenate([uv[:, [0, 1, 2]], uv[:, [0, 2, 3]]])
-            # A row converging to a pole has one real face per wedge.
-            # Keep the split UVs there without submitting zero-area faces.
             a, b, d = p[f].transpose(1, 0, 2)
             valid = np.linalg.norm(np.cross(b - a, d - a), axis=1) > 1e-12
             f = f[valid]

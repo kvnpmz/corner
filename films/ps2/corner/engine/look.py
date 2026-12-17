@@ -26,6 +26,18 @@ from model import A, Y, norm, rad
 HERE = Path(__file__).resolve().parent
 CELLS = (144, 256)
 CLEAR = (0.21, 0.24, 0.35)
+GL_RENDERBUFFER = 0x8D41
+GL_DEPTH24_STENCIL8 = 0x88F0
+GL_FRAMEBUFFER = 0x8D40
+GL_DEPTH_STENCIL_ATTACHMENT = 0x821A
+GL_FRAMEBUFFER_COMPLETE = 0x8CD5
+GL_STENCIL_TEST = 0x0B90
+GL_STENCIL_BUFFER_BIT = 0x400
+GL_ALWAYS = 0x0207
+GL_KEEP = 0x1E00
+GL_REPLACE = 0x1E01
+GL_EQUAL = 0x0202
+GL_ZERO = 0
 
 VERTEX = """#version 330
 in vec3 P,N,C;in vec2 T;in float S;
@@ -33,7 +45,6 @@ out vec3 pos,nor,col;out vec2 uv;out float tag;
 uniform mat4 vp;
 void main(){pos=P;nor=N;col=C;uv=T;tag=S;gl_Position=vp*vec4(P,1);}
 """
-# Depth first: the same vertex stage with nothing to shade, so both passes rasterize alike.
 NOTHING = "#version 330\nvoid main(){}\n"
 LAYOUT = "3f 3f 2f 3f 1f"
 PLANE = """#version 330
@@ -118,8 +129,6 @@ class Look:
         self.contact["geo"] = 3
         self.plane = ctx.vertex_array(self.contact, [])
         self.paint = ctx.texture((w, h), 4, dtype="f2")
-        # Only the centre needs the normal. In MSAA mode it is already
-        # available at sample zero, so resolve just R32F for the 36 neighbours.
         self.depth = ctx.texture((w, h), 1 if samples else 4, dtype="f4")
         self.depth.filter = gl.NEAREST, gl.NEAREST
         self.depth.repeat_x = self.depth.repeat_y = False
@@ -137,7 +146,6 @@ class Look:
             self.resolve["surface"] = 3
             self.resolve["samples"] = samples
             self.merge = ctx.vertex_array(self.resolve, [])
-            # The reach of the contact step's 36 taps, worked out once a frame (see contact.glsl).
             self.reach = ctx.program(vertex_shader=PLANE, fragment_shader="#version 330\n#define STEPS\n" + source)
             self.reach["taps"] = 36
             self.steps = ctx.texture((36, 1), 4, dtype="f4")
@@ -148,21 +156,18 @@ class Look:
         self._finishing(deliver)
         self.clock = None
 
-    # Depth first --------------------------------------------------------------------------
 
     def _stencil(self, samples):
         """Give the multisampled target 24-bit depth with a stencil plane. ModernGL has no call for it."""
         g = self.gl = ctypes.CDLL("libGL.so.1")
         store = ctypes.c_uint()
         g.glGenRenderbuffers(1, ctypes.byref(store))
-        g.glBindRenderbuffer(0x8D41, store)
-        g.glRenderbufferStorageMultisample(0x8D41, samples, 0x88F0, self.w, self.h)  # DEPTH24_STENCIL8
+        g.glBindRenderbuffer(GL_RENDERBUFFER, store)
+        g.glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH24_STENCIL8, self.w, self.h)
         self.many.use()
-        g.glFramebufferRenderbuffer(0x8D40, 0x821A, 0x8D41, store)  # DEPTH_STENCIL_ATTACHMENT
-        assert g.glCheckFramebufferStatus(0x8D40) == 0x8CD5 and self.ctx.error == "GL_NO_ERROR"
+        g.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, store)
+        assert g.glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE and self.ctx.error == "GL_NO_ERROR"
         self.many.depth_mask = True
-        # The attachment owns the storage until the framebuffer is released. Unbind
-        # the framebuffer before deleting the name so GL keeps the attachment.
         self.fbo.use()
         g.glDeleteRenderbuffers(1, ctypes.byref(store))
 
@@ -174,12 +179,12 @@ class Look:
         original draw order on depth ties, including ties within one batch.
         """
         g, many = self.gl, self.many
-        self.ctx.enable_direct(0x0B90)  # STENCIL_TEST
+        self.ctx.enable_direct(GL_STENCIL_TEST)
         g.glStencilMask(0xFF)
         g.glClearStencil(0)
-        g.glClear(0x400)  # STENCIL_BUFFER_BIT
-        g.glStencilFunc(0x0207, 1, 0xFF)  # ALWAYS
-        g.glStencilOp(0x1E00, 0x1E00, 0x1E01)  # KEEP, KEEP, REPLACE
+        g.glClear(GL_STENCIL_BUFFER_BIT)
+        g.glStencilFunc(GL_ALWAYS, 1, 0xFF)
+        g.glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE)
         many.color_mask = ((False,) * 4,) * 2
         self.first["vp"].write(vp)
         for layer, draws in batches:
@@ -188,15 +193,14 @@ class Look:
         many.color_mask = ((True,) * 4,) * 2
         many.depth_mask = False
         self.ctx.depth_func = "=="
-        g.glStencilFunc(0x0202, 1, 0xFF)  # EQUAL
-        g.glStencilOp(0x1E00, 0x1E00, 0)  # KEEP, KEEP, ZERO
+        g.glStencilFunc(GL_EQUAL, 1, 0xFF)
+        g.glStencilOp(GL_KEEP, GL_KEEP, GL_ZERO)
 
     def _settled(self):
-        self.ctx.disable_direct(0x0B90)
+        self.ctx.disable_direct(GL_STENCIL_TEST)
         self.ctx.depth_func = "<"
         self.many.depth_mask = True
 
-    # Finishing ----------------------------------------------------------------------------
 
     def _finishing(self, deliver):
         ctx, (w, h) = self.ctx, (self.w, self.h)
@@ -258,7 +262,6 @@ class Look:
                 texture.use(unit)
             plane.render(vertices=3)
 
-    # Maps and meshes ----------------------------------------------------------------------
 
     def map(self, name, image):
         """Store a processed map (float, top row first) the way the study uploaded its own."""
@@ -290,7 +293,6 @@ class Look:
             buf = self.ctx.buffer(np.ascontiguousarray(v, dtype="f"))
             vao = self.ctx.vertex_array(self.shader, [(buf, LAYOUT, "P", "N", "T", "C", "S")])
             if self.first:
-                # The same buffer for the depth-only program, which reads positions alone.
                 vao.extra = self.ctx.vertex_array(self.first, [(buf, "3f 36x", "P")])
             result.append((name, vao, buf))
         return result
@@ -308,7 +310,6 @@ class Look:
             if name in self.shader:
                 self.shader[name] = tuple(value) if np.ndim(value) else value
 
-    # Frames -------------------------------------------------------------------------------
 
     def render(self, layers, camera, common=None, clear=CLEAR, *, readback=None):
         """Draw one finished frame.

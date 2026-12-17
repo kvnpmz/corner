@@ -15,8 +15,6 @@ from model import Mesh, data, norm, tri
 
 
 def reduce(poses, f, corners, importance, goal):
-    # 'corners' indexes the source UV or weave per corner. This also keeps
-    # both sides of split charts intact at the back of the head and sleeves.
     n = poses.shape[1]
     source = np.arange(f.size).reshape(f.shape)
     chart = np.zeros(n, int)
@@ -28,7 +26,6 @@ def reduce(poses, f, corners, importance, goal):
     edges, count = np.unique(np.sort(pairs, axis=1), axis=0, return_counts=True)
     locked[edges[count != 2]] = True
 
-    # Sum squared distances to incident planes across expressions in mm.
     Q = np.zeros((len(poses), n, 4, 4))
     for k, p in enumerate(poses):
         a, b, c = p[f].transpose(1, 0, 2)
@@ -111,8 +108,6 @@ def skeleton(b):
 
 
 def hands(b, goal):
-    # Keep one ring of wrist inside the cuff. Preserve every finger chain,
-    # balancing the reduction over the relaxed and folded shapes.
     xf = []
     for t in (0, 2.54, 4.1):
         R, P, _, _ = pose.solve(b, pose.performance(t))
@@ -157,8 +152,6 @@ def hands(b, goal):
 
 
 def wardrobe():
-    # Sample V3's original shell and hair. Reapply the same retained
-    # vertex and corner indices to the posed control mesh in V4.
     import importlib.util
 
     src = here.parent / "v3/src"

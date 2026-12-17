@@ -40,7 +40,6 @@ def repaint(a, w):
         shade = G((y - 316) / 36) * G((r - 48) / 62)
         blend([50, 37, 36], shade * (0.16 if g else 0.1))
     blend([188, 131, 97], (0.29 if d else 0.17) * G((r - 44) / 32) * G((y - 179) / 15))
-    # cheek ridge, rubbed blush and reflected light at the lower lid
     if not d:
         blend([168, 75, 54], 0.153 * G((r - 62) / 27) * G((y - 221 - 0.16 * r) / 19))
         blend([240, 177, 122], (0.105 if g else 0.14) * G((r - 59) / 22) * G((y - 221 + 0.14 * r) / 7))
@@ -59,12 +58,10 @@ def saturated_eye():
     y, x = (np.mgrid[:384, :384] - 192) / 192
     r = np.hypot(x, y)
     a = np.arctan2(y, x)
-    # Deepen the outer corners and upper lid. Keep the curved globe bright at the iris.
     t = np.clip((r - 0.37) * 1.68, 0, 1)
     v = np.clip(0.51 - y, 0, 1)
     branch = np.exp(-((np.sin(12*a + 1.1*np.sin(9*r+2*a)+0.4*np.sin(29*r)) / .095)**2)) * t
     sclera = np.stack((255 - 51*t*t - 12*v - 39*branch, 32 - 19*t - 9*v, 40 - 19*t - 8*v), 2)
-    # Dark limbal ring, ruby radial fibres and a near-black pupil anchor the eyeline.
     ring = (0.80 + 0.17*np.sin(41*a + 0.5*np.cos(13*a)) + 0.11*np.cos(97*a)
             - 0.55*np.clip((r - 0.29)/0.046, 0, 1) + 0.24*y)
     iris = np.array([138, 13, 19]) * np.maximum(ring, 0.12)[:, :, None]
@@ -97,12 +94,10 @@ def midpoint_texture():
     return np.rint((control_texture() + np.asarray(saturated_eye())) * 0.5).astype(np.uint8)
 
 
-# Move the sclera 28% of the way from the original midpoint back to Part 7.
 SCLERA_RETURN = 0.28
 
 
 def eyes(w):
-    # The sclera is shared by the whole cast; the iris is that character's own normal colour.
     y, x = (np.mgrid[:384, :384] - 192) / 192
     r = np.hypot(x, y)
     catch = (((x + 0.115) ** 2 + (y + 0.14) ** 2 < 0.062**2)

@@ -44,7 +44,6 @@ def meal(t):
 
 def ticket(t, H, R):
     P = bagpos(t) + [0, 0.016, -0.066]
-    # Affixed to the inward face. The gripping corner travels behind the lapel.
     inside = H + R @ [-0.106, -0.313, 0.047]
     target = H + R @ [-0.115, -0.192, 0.153]
     pos = mix(P, [-0.399, 0.922, 0.084], ease(t, -112, -92))
@@ -102,7 +101,6 @@ def sack(b, P, t):
         panel(b, P + [0, -0.002, 0.064 * s], 0.073, 0.029, rot(0, 90 - 90 * s), "logo", m=10)
         for y in [-0.09, -0.081]:
             box(b, P + [0, y, 0.063 * s], [0.083, 0.002, 0.001], red)
-    # Closed pack keeps the three wrapped singles stacked on its base.
     for i in range(3):
         box(b, P + [0, -0.089 + i * 0.067, 0], [0.069, 0.032, 0.054], cream, "paper")
 
@@ -115,7 +113,6 @@ def fingers(b, paths, c, axis=None):
 
 
 def grip(b, P, s, c, width=0.082, d=0.061, loose=0, below=0):
-    # Local frame, four fingers around far edge and opposed thumb.
     def tr(x, y, z):
         return P + [s * x, y, z]
 
@@ -330,7 +327,6 @@ def armature(b, w, s, t, H, R, steer, fantasy):
                         q = mix(q, meal(t) + [0, -0.053, 0], ease(t, -37, -26))
                         W = support(b, q, c, 1 - ease(t, -34, -21))
             else:
-                # Take the base, lower his palm, then withdraw behind Marv's fingers.
                 q = mix([0.332, 0.909, 0.194], P + [0, -0.129, 0], ease(t, -171, -158))
                 q = mix(q, [0.192, 0.632, 0.089], ease(t, -138, -123))
                 q[1] -= 0.05 * pulse(t, -133, 3) * ease(t, -138, -133)
@@ -365,7 +361,6 @@ def armature(b, w, s, t, H, R, steer, fantasy):
             if s == -1:
                 q[2] += 0.055 * pulse(t, -66, 5)
             W = pinch(b, q, s, c, 0.012 * pulse(t, -113, 4) + 0.018 * pulse(t, -48, 4))
-    # Elbow pole vector points down and slightly outward. Blend into high sill contact.
     delta = W - S
     length = np.linalg.norm(delta)
     d = unit(delta)
@@ -379,7 +374,6 @@ def armature(b, w, s, t, H, R, steer, fantasy):
 
 
 def owners(t):
-    # Before the window the food and printed slip are inside the kitchen.
     bag = (
         "kitchen"
         if t < -198

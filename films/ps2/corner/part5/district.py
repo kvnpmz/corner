@@ -70,7 +70,6 @@ def neighborhood(b):
      for k in range(32):ball(b,q+rng.uniform([-.276,.46,-.32],[.279,.75,.33]),.05,[1,.168,.196],res=6)
  for z in np.arange(-130,3,7.6):
   box(b,[0,.007,z],[3.956,.006,3.8],[.497,.447,.429],'road',5,scale=3)
- # Street furniture casts painted patches on the sidewalk. Utility lines sag between poles.
  for side in [-1,1]:
   for z in range(-138,-6,16):
    if side==-1 and z==-122:continue
@@ -92,14 +91,12 @@ def neighborhood(b):
   for i in range(10):box(b,[(i-4.5)*.768,.017,z],[.23,.004,1.203],[.83,.79,.683],'road',5)
   for s in [-1,1]:
    box(b,[1.97*s,.019,z+1.935],[1.73,.004,.1],[.816,.788,.68],'road',5)
- # silhouettes at the end of the avenue
  for j in range(19):
   h=7.5+8.4*(1+sin(j*31.772));x=-52+5.8*j
   for z in [-166,28]:
    box(b,[x,h*.5,z],[2.63,h/2,3],[.36,.422,.527],'st_window_upper',11,scale=[5,h])
    box(b,[x,h+.31,z],[1.39,.42,1.3],[.28,.27,.32],'stucco',5)
    tube(b,[[x,h,z],[x,h+3.6,z]],.056,[.25,.25,.24],res=5)
- # Traffic lights over the intersection
  for z in [-24,-69,-106,-144]:
   cable=A([[4.31*s,5.57+.63*s*s,z] for s in np.linspace(-1,1,11)])
   tube(b,cable,.023,[.144,.134,.12],res=5,axis=[0,0,1])
@@ -110,7 +107,6 @@ def neighborhood(b):
     for i in range(3):
      y=5.433-i*.35
      ball(b,[x,y,z+.19*k],[.126,.126,.048],([1,.205,.092] if z==-24 else [.142,.268,.166]) if i==0 else [.094,.134,.126] if i==1 or z==-24 else [.32,.969,.68],m=6,res=8)
- # Before opening. Delivery wagons and taxis occupy the curb lanes.
  sign('cab','TAXI','#ffc243','#29252a')
  for index,(x,z) in enumerate([(3.04,-111),(3.02,-84),(3.05,-47),(-3.02,-17),(3.08,-129),(-3.05,-146),(3.01,-75)]):
   cab=index%2==1

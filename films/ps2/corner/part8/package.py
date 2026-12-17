@@ -65,7 +65,6 @@ with ZipFile(temp, "x", ZIP_DEFLATED, compresslevel=3) as z:
     z.writestr("input-manifest.json", json.dumps(manifest, indent=1))
 with ZipFile(temp) as z:
     assert z.testzip() is None
-# Do not replace another completed archive in a concurrent run.
 import os
 os.link(temp, archive)
 temp.unlink()

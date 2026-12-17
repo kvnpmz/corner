@@ -71,7 +71,6 @@ def materials():
 
 
 def centre(b, name, f):
-    # Interpolate the world-space point at the pupil in the eye submesh.
     vertices, faces, _ = b.parts[name, 2]
     a = np.concatenate(vertices)
     pos, aim, fov = p.lenses[f]

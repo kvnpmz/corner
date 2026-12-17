@@ -40,7 +40,6 @@ def captions():
         return f"00:{m // 60000:02}:{m // 1000 % 60:02},{m % 1000:03}"
 
     lines = json.load(open("part8/performance.json"))
-    # Keep the sense of each phrase intact on the portrait player.
     breaks = {
         "eight": "She's been running around since eight.",
         "double": "And a double. Extra pickles.",
@@ -124,7 +123,6 @@ for j in range(0, len(thumb), 10):
         )
     imgs.append(panel)
 imgs[0].save(story / "Illustrated.pdf", save_all=True, append_images=imgs[1:], quality=95, resolution=144)
-# All editorial excerpts come directly from the full-size current cut.
 for title,a,z in [("clip",0,150),("response",418,508),("idea",673,777),
                   ("lunch",1108,1232),("pocket",1268,1341),("confidence",1501,1729)]:
     sp.run(["ffmpeg","-v","error","-y","-ss",str(a/30),"-i",src,

@@ -76,7 +76,6 @@ for shot in edit["shots"][-5:]:
         pcm_vs_encoded=corr(pcm[a:b], audio[a:b]),
     )
     assert last[key]["pcm_vs_encoded"] > 0.98
-# This cut uses the approved non-ducked stereo recording through the final frame.
 music_hash = digest(Path("audio/part9/music.wav"))
 assert music_hash == "a1356264438e9dbd1e6b7cd05f4d527ac75803f5d971526efce640c3873e8ef1"
 assert rms(audio[-1600:]) > -70

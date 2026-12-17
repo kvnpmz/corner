@@ -18,11 +18,11 @@ from characters.men import build, dress, pose  # noqa: F401  (registry operation
 
 KEY = "G"
 LUMA = np.array([0.299, 0.587, 0.114])
-TAN = np.array([0.47, 0.50, 0.55])      # the same tone as TAN in episode.glsl
-BROW = np.array([0.145, 0.118, 0.100])     # before the tan
+TAN = np.array([0.47, 0.50, 0.55])
+BROW = np.array([0.145, 0.118, 0.100])
 
 RINGS = [(87, 60, 104, 0), (87, 86, 103, 0), (75, 116, 94, -2), (53, 135, 70, -3), (14, 143, 22, -3), (0, 145, 0, -3)]
-SWEEP = {2: (5, 6), 3: (9, 11), 4: (6, 8)}      # ring: lift and push of the pompadour, mm
+SWEEP = {2: (5, 6), 3: (9, 11), 4: (6, 8)}
 
 
 def swept(p, a):
@@ -43,7 +43,6 @@ def combed(phi, radii, drift=0.0, inset=5.0):
         front = max(np.cos(a), 0.0)
         x, y, z = w * np.sin(a) + off, h + 9 * np.cos(a) - 6 * np.sin(3 * a) + lift * front, d * np.cos(a) - 7 + push * front
         if ring == 0:
-            # Bury the open ends above the highest part of the undulating hairline.
             x, y, z = x * 0.91, y + 12, z * 0.91
         reach = np.hypot(x, z)
         k = max(0.0, 1 - inset / max(reach, 1.0)) if ring < 4 else 1.0
@@ -79,7 +78,6 @@ DESIGN = dict(
     head="gus.npz", rest="renzo.npz", face=11, coat=17, ring=False,
     maps=dict(head="Ghead", hair="Glocks", skin="flesh", band="cloth", coat="Gfront", legs="Gweave", shoes="elm"),
     hair=HAIR,
-    # A warm bounce off the table compensates for the study's hand shadow.
     hand="%02x%02x%02x" % tuple(np.rint(col("bb774b") * TAN * [1.50,1.29,1.03] * 255).astype(int)),
     mouth=tuple(np.load(CAST / "gus.npz")["mouth"]),
     band=dict(colour="d9ccb0", tile=(2.82, 0.57), tones=[0.70, 0.97, 1.04, 0.94, 0.84]),
@@ -95,7 +93,6 @@ def fill(image, keep, sigma):
 
     out = np.ones_like(image) * image[keep].mean(0)
     planes = [keep.astype(float), *np.moveaxis(image * keep[:, :, None], -1, 0)]
-    # Each filter is independent. Composite from broad to narrow in the original order.
     with ThreadPoolExecutor(5) as pool:
         scales = [
             [pool.submit(gaussian_filter, plane, reach, mode="constant") for plane in planes]
@@ -129,11 +126,9 @@ def portrait(paint):
     gone = (beard & ~lips) | hair | brows
     skin = ~gone & ~lips & ~eyes & (lum > 0.44) & (y > 96) & (y < 348) & (np.abs(dx) < 150)
     flat = fill(src, skin, 34.0)
-    # Brush marks from the clean forehead, laid across the new skin.
     patch = np.clip(lum / gaussian_filter(lum, 4.0), 0.9, 1.1)[116:170, 262:392]
     tile = np.vstack([np.hstack([patch, patch[:, ::-1]]), np.hstack([patch[::-1], patch[::-1, ::-1]])])
     marks = np.tile(tile, (6, 3))[:627, :627]
-    # The planes a beard used to hide.
     form = 1 - 0.09 * np.exp(-(((y - 372) / 14) ** 2) - (dx / 62) ** 2)
     form *= 1 - 0.17 * np.exp(-(((y - 456) / 11) ** 2) - (dx / 50) ** 2)
     form *= 1 + 0.07 * np.exp(-(((y - 498) / 26) ** 2) - (dx / 44) ** 2)
@@ -147,14 +142,11 @@ def portrait(paint):
     soft = np.clip(gaussian_filter(gone.astype(float), 4.0) * 1.7, 0, 1)
     soft = np.maximum(soft, gaussian_filter((beard & ~lips).astype(float), 2.0))
     out = src * (1 - soft[:, :, None]) + new * soft[:, :, None]
-    # Lips a little fuller in colour now the moustache does not sit on them.
     edge = np.clip(gaussian_filter(lips.astype(float), 3.0) * 2 - 1, 0, 1)
     out = out * (1 - 0.12 * (1 - edge) * gaussian_filter(lips.astype(float), 6.0))[:, :, None]
     mark = np.clip(gaussian_filter(brows.astype(float), 2.5) * 1.5, 0, 1)
     tint = BROW / [1.045, 1.176, 1.16]
     out = out * (1 - 0.9 * mark[:, :, None]) + 0.9 * mark[:, :, None] * tint * (0.6 + 0.4 * marks)[:, :, None]
-    # Break up the old beard without turning the chin into a field of dark dots.
-    # Keep the painted planes, lid and lip edges. The wash follows the brush.
     reduced = art.size(out.astype("f"), 122)
     marks = paint.wash(122, l=0.047)
     return gaussian_filter(reduced, (.58, .58, 0)) * (1 + .52 * (marks - 1))
@@ -188,7 +180,6 @@ def headmap(rng):
     base = art.size(maps.read("base"), n).astype(float)
     pos = chart(n)
     on = np.isfinite(pos[:, :, 0])
-    # Carry positions a few texels past the edge of the chart, where filtering still reads.
     near = fill(np.nan_to_num(pos), on, 2.0)
     wide = gaussian_filter(on.astype(float), 2.0) > 0.02
     x, y, z = np.where(on[:, :, None], np.nan_to_num(pos), near).transpose(2, 0, 1)
@@ -201,7 +192,6 @@ def headmap(rng):
     brows = (y > 2) & (y < 29) & (np.abs(x) < 64) & (z > 44)
     gone = dark & (jaw | temple | brows)
     flat = fill(base, on & ~dark, 9.0)
-    # Soft, broad strokes over the filled regions. Keep the source ear shading.
     mottle = 1 + .18 * gaussian_filter(rng.standard_normal((n, n)), (2.6, 4.1))
     soft = np.clip(gaussian_filter(gone.astype(float), 2.4) * 1.9, 0, 1) * wide
     out = base * (1 - soft[:, :, None]) + flat * mottle[:, :, None] * soft[:, :, None]
@@ -215,8 +205,6 @@ def locks(paint):
     swatch = art.size(maps.read("oil")[:619, 632:1249], 66).astype(float)
     lum = swatch @ LUMA
     t = np.clip((lum - np.percentile(lum, 2)) / (np.percentile(lum, 98) - np.percentile(lum, 2)), 0, 1)
-    # Follow the sweep of the locks instead of stretching the dark pits of the
-    # brown swatch over the pale cap. Cool the metal-like orange highlights.
     strokes = gaussian_filter(t, (1.85, .47), mode="wrap")
     blond = mix(col("855a20"), col("e5c86d"), (strokes ** .83)[:, :, None])
     return (blond * (1 + .51 * (paint.wash(66, l=.13) - 1))).astype("f")

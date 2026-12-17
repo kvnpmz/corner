@@ -21,7 +21,6 @@ def landmarks(k, f, row):
 
 def holds(rows):
     measures = {}
-    # Other beats include deliberate looks at cups, crown, lamp and icing.
     for k, other, spans in [("M","G",[(80,110),(198,208),(268,272)]),
                              ("G","M",[(33,65),(155,166),(247,277)])]:
         samples = []

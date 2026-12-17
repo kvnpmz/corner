@@ -164,7 +164,6 @@ def footprints(w,f,r):
     for i,s in enumerate((-1,1)):
         F=A([x,0,z],float)
         if v:
-            # One planted shoe per stride. Interpolate the other between fixed landing sites.
             for (t,X,Z),(u,U,V) in zip(paths[w],paths[w][1:]):
                 if t<=f<u:break
             n=max(1,round(np.hypot(U-X,V-Z)/.49))

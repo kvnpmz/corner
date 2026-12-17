@@ -177,7 +177,6 @@ def neighborhood(b):
                         )
     for z in np.arange(-130, 3, 7.6):
         box(b, [0, 0.007, z], [3.956, 0.006, 3.8], [0.497, 0.447, 0.429], "road", 5, scale=3)
-    # Street furniture casts painted patches on the sidewalk. Utility lines sag between poles.
     for side in [-1, 1]:
         for z in range(-138, -6, 16):
             if side == -1 and z == -122:
@@ -222,7 +221,6 @@ def neighborhood(b):
             box(b, [(i - 4.5) * 0.768, 0.017, z], [0.23, 0.004, 1.203], [0.83, 0.79, 0.683], "road", 5)
         for s in [-1, 1]:
             box(b, [1.97 * s, 0.019, z + 1.935], [1.73, 0.004, 0.1], [0.816, 0.788, 0.68], "road", 5)
-    # silhouettes at the end of the avenue
     for j in range(19):
         h = 7.5 + 8.4 * (1 + sin(j * 31.772))
         x = -52 + 5.8 * j
@@ -238,7 +236,6 @@ def neighborhood(b):
             )
             box(b, [x, h + 0.31, z], [1.39, 0.42, 1.3], [0.28, 0.27, 0.32], "stucco", 5)
             tube(b, [[x, h, z], [x, h + 3.6, z]], 0.056, [0.25, 0.25, 0.24], res=5)
-    # Traffic lights over the intersection
     for z in [-24, -69, -106, -144]:
         cable = A([[4.31 * s, 5.57 + 0.63 * s * s, z] for s in np.linspace(-1, 1, 11)])
         tube(b, cable, 0.023, [0.144, 0.134, 0.12], res=5, axis=[0, 0, 1])
@@ -260,7 +257,6 @@ def neighborhood(b):
                         m=6,
                         res=8,
                     )
-    # Before opening. Delivery wagons and taxis occupy the curb lanes.
     sign("cab", "TAXI", "#ffc243", "#29252a")
     for index, (x, z) in enumerate(
         [(3.04, -111), (3.02, -84), (3.05, -47), (-3.02, -17), (3.08, -129), (-3.05, -146), (3.01, -75)]

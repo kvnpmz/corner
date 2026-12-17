@@ -90,7 +90,6 @@ def torso(b,actor,H,R,jacket=False):
  return tr
 
 def driving_hand(b,side):
- # Fingers follow the rim in wheel space. Keep the wrist attached to the forearm.
  psi=radians(36 if side==-1 else 23)
  a=pi-psi if side==-1 else psi
  norm=unit(A([0,-.41,.91]))
@@ -121,7 +120,6 @@ def denim(b,actor,w,tr):
  hip=tr([0,-.554,-.028])
  boots=[]
  if w=='D':
-  # plant the shoes in curb space. Belt and upper hip follow the leaning torso
   R=rot(0,33 if hip[1]>.86 else 104)
   p[:,0]*=1-.21*smooth((p[:,1]+.04)/.20)
   p[:,2]*=.86
@@ -137,7 +135,6 @@ def denim(b,actor,w,tr):
   anchor=hip-[0,.114,.053]
   p[:,1]-=(.11 if s else .01)*smooth((p[:,2]-.082)/.23)
   p[:,2]*=.83 if s else .9
-  # legs turn down from the knees into the footwell
   k=smooth((p[:,2]-.305)/.307)
   p[:,1]-=k*(.126 if s else .046)
   ankle=A([-.043,.278,-.925] if s else [.421,.266,-.219])

@@ -105,7 +105,6 @@ def normals(p, f, raw=None):
     face = norm(raw)
     n = np.zeros_like(p, dtype=float)
     try:
-        # Each vertex sums its faces in the order np.add.at takes them: first corners, second, third.
         corner = f.T.ravel()
         spread = np.concatenate((face, face, face))
         for k in range(3):
@@ -170,8 +169,6 @@ class Mesh:
             f = tri(f)
             if uv.ndim == 3:
                 uv = np.concatenate([uv[:, [0, 1, 2]], uv[:, [0, 2, 3]]])
-            # A row converging to a pole has one real face per wedge.
-            # Keep the split UVs there without submitting zero-area faces.
             a, b, d = p[f].transpose(1, 0, 2)
             raw = cross(b - a, d - a)
             valid = length(raw)[:, 0] > 1e-12
@@ -183,7 +180,6 @@ class Mesh:
         if uv.ndim == 2:
             uv = uv[f]
         if n is None:
-            # The cross products that found the real faces are the ones their normals start from.
             nv, nf = normals(p, f, raw)
             n = mix(nf[:, None, :], nv[f], soft)
         elif n.ndim == 2:
@@ -197,7 +193,6 @@ class Mesh:
         v = np.empty((*f.shape, 12), np.float32)
         v[:, :, :3] = (p @ self.rot.T + self.pos)[f]
         if n.shape[1:] == (3, 3):
-            # One product for all corners. Three rows or more take the same route as each face's three.
             v[:, :, 3:6] = (n.reshape(-1, 3) @ self.rot.T).reshape(n.shape)
         else:
             v[:, :, 3:6] = n @ self.rot.T
@@ -300,7 +295,6 @@ class Rigid(Mesh):
         self.parts = []
 
     def _place(self, *part):
-        # A part that bends or has its own moving joint needs its own local frame.
         assert np.array_equal(self.rot, np.eye(3)) and np.array_equal(self.pos, O)
         self.parts.append(part)
 
@@ -315,13 +309,10 @@ class Tubes:
     def __init__(self, specs):
         self.count = len(specs)
         width = max(len(r) for r, _, _ in specs)
-        # Carry the final tangent up to the last point of each line. Extra
-        # columns on shorter lines never contribute a vertex.
         self.prev = np.maximum(np.arange(width) - 1, 0)
         self.next = np.minimum(np.arange(width), np.array([len(r) - 2 for r, _, _ in specs])[:, None])
         self.rows = np.arange(self.count)[:, None]
         points, radius, angles, colours, faces, cells = [], [], [], [], [], []
-        # Store chart corners in the same two-triangle order as the tube faces.
         charts = []
         offset = 0
         for i, (r, sides, colour) in enumerate(specs):
@@ -357,7 +348,6 @@ class Tubes:
         tangent[:, 0] = unit[:, 0]
         indices = np.arange(self.count)
         tangent[indices, self.tips] = unit[indices, self.tips - 1]
-        # Retain both normalizations from Mesh.tube and align. Each uses an epsilon.
         y = norm(norm(tangent))
         x, z = np.empty_like(y), np.empty_like(y)
         ref = np.broadcast_to(Z, y[:, 0].shape)
@@ -369,7 +359,6 @@ class Tubes:
         rings = pts + self.radius * (
             self.sn * x.reshape(-1, 3)[self.points] + self.cs * z.reshape(-1, 3)[self.points]
         )
-        # The longitudinal coordinate follows the arc length, including the moving tip.
         arcs = np.zeros(lines.shape[:2])
         arcs[:, 1:] = np.cumsum(np.linalg.norm(delta, axis=2), axis=1)
         v = arcs / np.maximum(1e-7, arcs[indices, self.tips, None])

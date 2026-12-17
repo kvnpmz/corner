@@ -47,7 +47,6 @@ def study():
         "twill": read("twill"),
         "paint": size(co[:627, :627], 122) * wash(122, l=0.047),
     }
-    # The ferry's nameplate, rope and lamp drew from the same generator here.
     wash(246, l=0.05)
     wash(246, l=0.05)
     wash(40, 32, l=0.12)

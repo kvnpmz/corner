@@ -15,13 +15,10 @@ T = anchored(events)
 cut = [s for s in shots for _ in range(s["duration"])]
 start = {s["id"]: s["start"] for s in shots}
 cat_in = start["hours"] - 34
-# The wake and reach share a performance clock with the dial insert.
 wake_origin = T("food", -81)
 
 
 def cat_pose(f):
-    # Hold the tucked pose through the cutaway. Resume the existing ear,
-    # eye and departure keys on the very same frames as the phone pickup.
     elapsed = min(f - cat_in, 30) + max(0, f - start["noon"])
     return tabby.pose(elapsed, 0)
 
@@ -41,7 +38,6 @@ def setup(w, aa):
 
 
 def poses(w):
-    # eye lead, pitch, yaw, roll, smile, brow, target, shift
     track = []
 
     def beat(k, o, y, p=0, r=0, s=0.05, b=0, g=0, v=0, l=0):
@@ -215,8 +211,6 @@ def motion(w, f):
     bx, by, bz = 0.0, 0.0, 0.0
     side = -1 if m else 1
     if f < start["curb"]:
-        # Rotate the spine about the upholstered hip. The head lags the first lift,
-        # overshoots and sinks into the pillow on the return.
         u = ease(f, T("shout", -16), T("shout", -3)) - ease(f, start["drop"] + 1, start["drop"] + 11)
         hit = pulse(f, start["drop"] + 11, 2.4)
         noon = f >= wake_origin
@@ -453,7 +447,6 @@ def person(b, w, f):
 def receiver(row):
     Q = rot(*row[6:9])
     pivot = A(row[:3]) + rot(*row[3:6]) @ [0, 0.016, 0]
-    # Long axis slopes from the mouth toward the ear.
     return pivot + Q @ [0.099, -0.019, 0.044], Q @ A([[0, 0, -1], [0.84, -0.543, 0], [-0.543, -0.84, 0]])
 
 
@@ -463,8 +456,6 @@ def orient(a, b, t):
 
 
 def handset(f, row):
-    # One physical prop, from ear to hand to table, then back. During
-    # the time lapse the wrist is free and the case rests on its bezel.
     h = start["hangup"]
     d = start["drop"]
     call = T("food")
@@ -506,8 +497,6 @@ def handset(f, row):
 def bedside_call(b, f, row, tr):
     P, L, screen = handset(f, row)
     phone(b, P, L, f, *screen)
-    # Fingers relax beside the handset and close back around its edge
-    # before it leaves the nightstand.
     relax = ease(f, start["drop"] + 14, start["drop"] + 23) - ease(f, T("food", -44), T("food", -34))
     rest = ease(f, start["drop"] - 2, start["drop"] + 11) - ease(f, T("food", -34), T("food", -21))
     grip = P + relax * A([-0.020, -0.058, 0.34]) + [0, 0.18 * np.sin(np.pi * relax), 0]
@@ -529,7 +518,6 @@ def bedside_call(b, f, row, tr):
         ease(f, T("food", -33), T("food", -21)) - ease(f, T("food", -8), T("food", 1)),
     )
     arm(b, "M", S, E, W, rot(), "custom", 1)
-    # Round the creases where the forearm and palm change direction.
     ball(b, W, 0.029, skin["M"], "hide", res=9)
     ball(b, E, 0.039, skin["M"], "hide", res=9)
 
@@ -542,7 +530,6 @@ def clock_face(f):
 
 
 def bedside(b, f):
-    # Separate prop from the telephone. Remains on the table through both calls.
     R = rot(-25, 6)
     P = A([0.312, 0.811, -0.04])
     box(b, P, [0.108, 0.055, 0.047], [0.185, 0.176, 0.21], "twill", R=R)
@@ -568,7 +555,6 @@ def lens(f, s):
         u = (f - wake_origin) / (start["dial"] - wake_origin)
         aim[2] += 0.132 * (1 - ease(u, 0, 0.37))
         aim[0] += 0.040 * ease(u, 0.18, 0.47) + 0.052 * ease(u, 0.68, 0.99)
-        # Let the audience check the bedside clock and the phone in the same shot.
         pos = mix(pos, aim, -0.31 + 0.064 * np.sin(np.pi * u))
         aim += [0.049, -0.029, 0.004]
     elif k == "wake":
@@ -584,7 +570,6 @@ def lens(f, s):
         t = ease(f, start["drop"] + 1, start["drop"] + 12)
         aim = mix([-0.035, 1.255, 0.41], [0.102, 0.90, 0.079], t)
         pos[1] += 0.022 * pulse(f, start["drop"] + 11, 1.9)
-        # Keep the whole curled tail in the same frame as the eight on the clock.
         follow = ease(f, cat_in, cat_in + 17)
         aim += A([-0.046, 0.018, 0.026]) * follow
         pos += A([0.017, 0.116, -0.054]) * follow

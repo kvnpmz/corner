@@ -36,7 +36,6 @@ GUS = dict(
 )
 
 
-# Paint -------------------------------------------------------------------------------------
 
 def cloth_tone(n):
     """Fold and brush tone of the study's painted cloth at n texels, around 1."""
@@ -116,7 +115,6 @@ def front(look, paint, rng):
     b = Board()
     u, v = b.u, b.v
     cloth, shirt, wing = col(look["cloth"]), col(look["shirt"]), col(look["wing"])
-    # Shirt in the opening, deeper in tone toward the button and under the lapels.
     opening = [(0.15, 1.0), (0.08, 0.6), (0.0, 0.215), (-0.08, 0.6), (-0.15, 1.0)]
     b.lay(b.shape(opening), shirt * (0.86 + 0.14 * np.clip((v - 0.2) / 0.6, 0, 1))[:, :, None])
     b.line([(0.012, 0.84), (0.012, 0.22)], 0.004, 0.10, cloth=False)
@@ -125,7 +123,6 @@ def front(look, paint, rng):
         dot = np.exp(-(((u) / 0.008) ** 2 + ((v - height) / 0.010) ** 2))
         b.colour *= (1 - 0.32 * dot)[:, :, None]
     for side in (1, -1):
-        # Lapel and collar leaf, cut from the suit cloth with the stripe running along the edge.
         lapel = [
             (0.15, 1.0), (0.08, 0.6), (0.0, 0.215), (0.012, 0.19), (0.10, 0.30), (0.20, 0.45), (0.285, 0.58),
             (0.345, 0.665), (0.275, 0.715), (0.335, 0.775), (0.33, 0.90), (0.36, 1.0),
@@ -146,13 +143,11 @@ def front(look, paint, rng):
         b.lay(a, paint_, shadow=0.42, reach=0.014, soft=6.0)
         b.line(mirror([(0.115, 0.80), (0.275, 0.715)], side), 0.006, 0.38, cloth=False)
         b.line(mirror([(0.012, 0.19), (0.10, 0.30), (0.20, 0.45), (0.285, 0.58), (0.345, 0.665), (0.275, 0.715), (0.335, 0.775), (0.33, 0.90)], side), 0.004, 0.25)
-        # The big shirt collar lies open over the lapel.
         point = [(0.016, 0.835), (0.205, 0.615), (0.19, 1.0), (0.016, 1.0)]
         a = b.shape(mirror(point, side))
         fold = np.exp(-(((side * u - 0.19) / 0.03) ** 2))
         b.lay(a, wing * (1 - 0.10 * fold - 0.07 * np.clip((0.8 - v) / 0.2, 0, 1))[:, :, None], shadow=0.5, reach=0.016, soft=5.0)
         b.line(mirror([(0.016, 0.835), (0.205, 0.615), (0.19, 0.99)], side), 0.004, 0.16, cloth=False)
-    # Breast pocket on the wearer's left with the gold square, and the one fastened button.
     b.line([(0.275, 0.535), (0.385, 0.552)], 0.007, 0.4)
     square = [(0.283, 0.538), (0.288, 0.605), (0.312, 0.568), (0.33, 0.622), (0.35, 0.574), (0.372, 0.607), (0.378, 0.552)]
     a = b.shape(square)
@@ -164,7 +159,6 @@ def front(look, paint, rng):
     glint = np.exp(-(((u + 0.011) / 0.008) ** 2 + ((v - 0.196) / 0.009) ** 2))
     b.lay(button, col(look["button"]) * (1 + 1.6 * glint)[:, :, None])
     if look["icing"]:
-        # Dried icing from the wedding cake: a cracked smear on his right lapel and stray chips.
         cream = A([0.95, 0.90, 0.76])
         grain = gaussian_filter(rng.standard_normal(u.shape), 2.2)
         grain /= grain.std()
@@ -228,7 +222,6 @@ def paper(paint):
     return art.size(np.asarray(im, dtype="f") / 255, 64) * paint.wash(64, l=0.07)
 
 
-# Cut ---------------------------------------------------------------------------------------
 
 def eyeball(tex, scale=28.0):
     """One painted globe per eye.  The texture is the series eye, laid flat across the gaze
@@ -253,7 +246,6 @@ def cast_on(points, surface, faces):
     det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]
     ok = np.abs(det) > 1e-12
     out = np.full(len(points), -np.inf)
-    # Intersect the whole blade in one batch, keeping all hits and the same closest depth.
     dx = points[:, 0:1] - a[:, 0]
     dy = points[:, 1:2] - a[:, 1]
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -268,14 +260,12 @@ def cast_on(points, surface, faces):
 class Tie:
     """Knot under the collar and a rumpled blade lying on the posed coat."""
 
-    # distance below the knot, half width, sideways drift, twist (all mm and degrees)
     BLADE = [(0, 12, 0, 0), (40, 22, 3, 7), (88, 33, 9, -11), (140, 44, 17, 13), (194, 51, 25, -9), (244, 51, 31, 8), (274, 30, 34, 0)]
     LENGTH, WIDTH = 330.0, 105.0
 
     def __init__(self, lean=1.0, tex="tie"):
         self.lean, self.tex = lean, tex
 
-        # The knot covers the front of the collar from its top edge to below its dip.
         ring = {i: neckband(i)[0] for i in (0, 1, 4)}
         top, low = ring[0][1] + 1.0, ring[4][1] - 8.0
         back, face = ring[1][2] - 5.0, ring[4][2] + 14.0
@@ -309,7 +299,6 @@ class Tie:
             [-5 - 22, top, back], [-5 + 22, top, back], [-5 + 14, low, back + 4], [-5 - 14, low, back + 4],
         ]) * 0.001
         uv = A([[0.28, 0.995], [0.72, 0.995], [0.64, 0.93], [0.36, 0.93], [0.2, 0.995], [0.8, 0.995], [0.72, 0.93], [0.28, 0.93]])
-        # Give the knot its own fold and a shadow where the blade tucks in.
         tones = np.array([1.36,1.17,.84,.98,.64,.59,.53,.52])
         self.knot = Rigid()
         self.knot.mesh(k, [[3, 2, 1, 0], [0, 4, 7, 3], [2, 6, 5, 1], [7, 6, 2, 3], [0, 1, 5, 4]], uv, tones[:,None]*np.ones(3), self.tex, 0.3, 18)
@@ -319,7 +308,7 @@ class Tie:
         depth = cast_on(self.flat, surface, a["chest_faces"])
         assert np.isfinite(depth).all(), "the tie has left the coat"
         p = np.column_stack([self.flat, depth + self.offset])
-        p[:3, 2] = np.maximum(p[:3, 2], self.front)  # The blade leaves from inside the knot.
+        p[:3, 2] = np.maximum(p[:3, 2], self.front)
         with m.at(a["S"], a["C"]):
             m.mesh(p, self.faces, self.chart, "ffffff", self.tex, 0.55, 18)
             self.knot.draw(m)
@@ -337,8 +326,6 @@ class Crown:
         figure.hair(scratch, 0.0)
         under = [np.concatenate(v)[:, :3] for v in scratch.batches.values()] + [figure.d["base"]]
         q = (np.concatenate(under) * 1000 - self.centre) @ tilt
-        # A lock can cross the bottom edge even with all its vertices
-        # outside the strip. Include every hair edge cut by the brim plane.
         hair = (np.concatenate(under[:-1]) * 1000 - self.centre) @ tilt
         other = np.roll(hair.reshape(-1,3,3),1,axis=1).reshape(-1,3)
         hit = hair[:,1]*other[:,1]<0
@@ -352,7 +339,6 @@ class Crown:
         for k in range(n):
             near = inside & (np.abs((angle - theta[k] + pi) % (2 * pi) - pi) < 1.2 * 2 * pi / n)
             need[k] = (radius[near] / slope[near]).max() + margin
-        # A strip of paper bends smoothly: the lowest harmonics that still clear everything.
         basis = np.stack([np.ones(n), np.cos(theta), np.sin(theta), np.cos(2 * theta), np.sin(2 * theta)], 1)
         fit = basis @ np.linalg.lstsq(basis, need, rcond=None)[0]
         self.radius = fit + (need - fit).max()
@@ -381,7 +367,6 @@ class Crown:
         uv = np.stack([np.stack([u, 0 * u], 1), np.stack([u + 3 / n, 0 * u], 1), np.stack([u + 3 / n, top[j] / tip], 1), np.stack([u, top / tip], 1)], 1)
         shade = np.r_[np.full(n, 0.9), np.where(np.arange(n) % 2, 1.08, 0.97)]
         m.mesh(np.vstack([low, high]), faces, uv, shade[:, None] * np.ones(3), self.tex, 0.2, 19)
-        # A small gold lozenge on every tip.
         lozenge, corners = [], []
         for i in np.arange(1, n, 2):
             c = high[i]
@@ -391,7 +376,6 @@ class Crown:
             lozenge.extend([c + up * 0.012, c + side * 0.0055 + up * 0.0045, c - up * 0.002, c - side * 0.0055 + up * 0.0045])
             corners.append(len(lozenge) - 4 + np.arange(4))
         m.mesh(A(lozenge), A(corners), np.full((len(lozenge), 2), [0.5, 0.62]), "ffe08a", self.tex, 0.0, 19.3)
-        # Stones on the band: jade in front, red either side.
         for turn, stone in [(0.0, "1c8f77"), (2 * pi / 7 * 1.0, "c3202e"), (-2 * pi / 7 * 1.0, "c3202e")]:
             r = np.interp(turn % (2 * pi), np.r_[self.theta, 2 * pi], np.r_[self.radius, self.radius[0]]) * (1 + self.flare * band / tip)
             out = A([np.sin(turn), 0, np.cos(turn)])

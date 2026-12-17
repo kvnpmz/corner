@@ -28,7 +28,6 @@ p.log()
 def look(actor, i):
     row = p.curves[actor][i]
     yaw, elevation = row[16:18] + [1.3, 7]
-    # Positive elevation rotates about negative X in this coordinate system.
     direction = p.rot(*row[6:9]) @ p.rot(-elevation, yaw, 0)[:, 2]
     a = p.eye(row)
     b = p.eye(p.curves["X" if actor == "G" else "G"][i])

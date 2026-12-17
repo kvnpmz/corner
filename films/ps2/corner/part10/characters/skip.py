@@ -35,7 +35,6 @@ def paint(key):
 def cast(key,materials):
     from company import Actor,bell,smooth
     import copy
-    # Actor builds the original maps, so keep the existing hero untouched by adapting a shallow clone.
     from company import originals
     a=copy.copy(originals["M"])
     a.role=key
@@ -80,7 +79,6 @@ def build(b,a,p):
     at=p.at
     fc=p.face
     dark=[.12,.085,.081]
-    # Dense cap, scalloped edge and loose corkscrews
     ball(b,fc([0,.097,-.024]),[.101,.079,.108],[1]*3,"curls",3,res=12,R=p.Q)
     for i in range(24):
         ang=i*2*pi/24
@@ -95,7 +93,6 @@ def build(b,a,p):
         tube(b,fc([[x,y+.018,.081],[x+.009,y+.002,.097],[x+.004,y-.011,.098],[x-.005,y-.012,.096],[x-.008,y-.006,.096]]),[.009,.008,.006,.004,.001],[.194,.127,.097],"hide",3,res=5)
     for s in (-1,1):
         up=br*(.011 if s<0 else .004)-.003
-        # Locate the brow along the moving face itself, including its asymmetric lift.
         data,idx,_=h.parts["T0",1]
         face=(np.concatenate(data)[:,:3]-p.head)@p.Q
         v=face[np.concatenate(idx).reshape(-1,3)]
@@ -114,7 +111,6 @@ def build(b,a,p):
             chain.append([x,y,depth+.0033])
         tube(b,fc(chain),[.0057,.007,.007,.0065,.005,.003,.001],dark,"hide",res=7)
     tube(b,at([[0,.024,-.024],[0,-.074,-.021],[0,-.182,-.022],[0,-.27,-.015]]),[.069,.082,.123,.119],c,'hide',res=12)
-    # Shared seams along ribs and sternum. Contours are offsets of one skin.
     v,y=np.meshgrid(np.r_[-pi,-2.5,-1.98,np.linspace(-1.57,1.57,21),1.98,2.5,pi],
         [.077,.103,.139,.174,.203,.241,.263,.276,.289,.306,.333,.352,.369,.393,.424,.439,.456,.483,.514,.544,.589,.67])
     radius=np.interp(y,[.077,.14,.196,.269,.352,.46,.54,.67],[.082,.218,.256,.238,.201,.166,.151,.166])
@@ -143,7 +139,6 @@ def build(b,a,p):
             E=mix(E,(W+S)/2+p.baseR@[.038,0,-.088],brace)
         ball(b,S,[.113,.111,.121],c,'hide',res=8,R=p.R)
         tube(b,[S,.48*S+.52*E,E,.75*E+.25*W,.27*E+.73*W,W],[.099,.093,.061,.071,.047,.034],c,'hide',res=11,axis=p.R[:,0])
-        # Fingers fold into the slit. In the bend the right hand spreads on the thigh.
         spread=brace if s==1 else 0
         hand(b,W,p.baseR@rot(213-96*arm-39*spread,-s*9,-11*s*(1-spread)),c,"wave" if arm>.4 or spread>.6 else "loose",s)
     ball(b,at([0,-.538,.107]),[.009,.012,.004],c*.51,res=5,R=p.R)

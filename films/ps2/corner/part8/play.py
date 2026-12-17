@@ -54,7 +54,6 @@ def fantasy(f):
 
 
 def posekeys(w):
-    # Look, pitch, tilt, smile, brow, lean. Pupils lead the head.
     if w == "M":
         return [
             (0, 13, 2, 0, 0, 0.33, 0),

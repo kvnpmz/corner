@@ -40,7 +40,6 @@ def materials():
         "wood",
         0.8 + 0.064 * grit + 0.08 * np.sin(u * 61 + np.sin(v * 14) + cloud * 2) + 0.026 * np.sin(u * 188),
     )
-    # A cluster of leaves painted into an alpha-tested branch.
     im = Image.new("RGBA", (384, 384))
     draw = ImageDraw.Draw(im)
     for j in range(24):
@@ -103,7 +102,6 @@ def materials():
 
 
 def blossom(b, p, r, c, seed=2, detail=0):
-    # Folded rosette with an inner corolla, centres staggered in depth.
     a = np.linspace(0, 2 * pi, 9) + seed
     R = rot(46 * sin(seed * 6), seed * 200, 35 * cos(seed * 11))
     rows = []
@@ -255,7 +253,6 @@ def build():
         for p in q:
             tube(b, [p, p - [0, 0.099, 0]], 0.013, oak, res=4)
             ball(b, p - [0, 0.124, 0], 0.046, [1.5, 1.163, 0.707], m=10, res=6)
-    # West arcade, operable French doors and shaded salmon plaster.
     for s in (-1, 1):
         for i in range(7):
             z = -5 + i * 3.3
@@ -274,7 +271,6 @@ def build():
                 box(b, [x, y, z + 1.65], [0.254, 0.151, 0.252], ivory, "stone", 5)
             ball(b, [x - 0.279 * s, 3.22, z + 1.65], [0.094, 0.159, 0.094], [1.2, 1.044, 0.664], m=10, res=7)
             vine(b, [x, 3.68, z - 1.58], [x, 3.68, z + 1.61], i + 2)
-    # A vine-clad fence behind the coupe and the approach to the terrace.
     for x in range(-6, 7, 2):
         box(b, [x, 1.16, -7.93], [0.152, 1.2, 0.152], stone, "stone", 5)
         box(b, [x, 2.39, -7.93], [0.225, 0.068, 0.215], ivory, "stone")
@@ -285,7 +281,6 @@ def build():
             for j in range(12):
                 box(b, [x + j / 6.0, 1.11, -7.93], [0.018, 0.97, 0.019], [0.144, 0.174, 0.146], m=5)
             vine(b, [x, 0.756, -7.74], [x + 2, 0.756, -7.74], x + 22)
-    # Rose petals, a scattering of leaves, low banks framing the vows.
     rng=np.random.default_rng(108)
     for i in range(135):
         x=rng.choice([-1,1])*rng.uniform(.53,1.05)
@@ -296,13 +291,11 @@ def build():
     for s in [-1,1]:
         urn(b,A([s*1.1,0,16.69]),.37)
         spray(b,A([s*1.1,.74,16.69]),.25,947+s)
-    # Garden rows, cane and ivory with ribbons.
     for s in [-1, 1]:
         for z in [10.66, 11.66, 12.66, 13.66, 14.66]:
             for i in range(-1 if s==1 and z==14.66 else 0,4):
                 p = A([s * (1.45 + i * 0.637), 0, z])
                 chair(b,p,i)
-    # Table, velvet runner, signing pages, folded programmes.
     p = A([2.745, 0, 9.093])
     box(b, p + [0, 0.443, 0], [0.682, 0.445, 0.328], ivory, "silk", 23)
     box(b, p + [0, 0.892, 0], [0.424, 0.006, 0.331], [0.16, 0.376, 0.283], "twill")
@@ -354,7 +347,6 @@ def chair(b,p,i):
         box(b, p + [x, 0.827, -0.167], [0.016, 0.136, 0.021], brass)
     box(b, p + [0, 0.721, -0.209], [0.229, 0.061, 0.014], ivory, "silk")
     if i == -1:
-        # Corsage tied just below the rail of the attendant's chair.
         for j in [-1,0,1]:
             blossom(b,p+[j*.067,.89+.031*j,-.124],.046,rose if j else ivory,3+j)
         tube(b,[p+[.02,.87,-.135],p+[.087,.815,-.123],p+[.068,.667,-.106]],.011,rose,"silk",res=5)

@@ -20,7 +20,6 @@ gaps = dict(
 def compose(events):
     t = {e["id"]: e["start"] for e in events}
     end = events[-1]["end"]
-    # Shot id, inclusive start, intended cast and camera action.
     cuts = [
         ("arrival", 0, "MG", "Crane up from the pink coupe toward the garden entrance"),
         ("stride", 40, "MG", "Low retreat, the two gifts and two suits"),

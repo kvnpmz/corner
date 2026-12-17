@@ -7,7 +7,6 @@ p.setup(288,4);p.data()
 root=Path("out/part10/comparisons")
 sheet=Image.new("RGB",(4*576,3*550),"#13242e")
 d=ImageDraw.Draw(sheet)
-# Source frame, performed frame, target distance, collar offset, camera rise, yaw wrt body, source crop
 cases=[('Approach',22,616,2.77,-.724,.11,-8,None),
 ('Pocket',74,687,1.79,-.373,.18,-9,None),
 ('Shrug',107,747,1.62,-.321,.14,-12,None),

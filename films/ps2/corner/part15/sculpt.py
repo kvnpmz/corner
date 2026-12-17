@@ -24,7 +24,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CAST = ROOT / "media/cast_part15"
 MH = Path("/workspace/tools/makehuman/makehuman/data")
 
-# The study's man (Afterrain `body.SCULPT`).
 STUDY = {
     "macrodetails/caucasian-male-young": 0.82,
     "macrodetails/caucasian-male-old": 0.10,
@@ -44,8 +43,6 @@ STUDY = {
     "eyes/l-eye-bag-incr": 0.23, "eyes/r-eye-bag-incr": 0.23,
 }
 
-# Gus: a broader, rounder, heavier head with a strong brow, a wide short nose, a full mouth
-# and a deep cleft chin.  The eyes keep the study's proportions so the lids close as fitted.
 GUS = {
     "macrodetails/caucasian-male-young": 0.60,
     "macrodetails/caucasian-male-old": 0.22,
@@ -118,7 +115,6 @@ def main():
     assert abs(eye - study["eye"][0]) < 1e-9 and study["eye"][1] == 0 and abs(study["eye"][2] - 0.07) < 1e-12
     ours, eye = head_space(v, groups, GUS)
     base = ours[vertex]
-    # The mouth interior of the study sits behind its lips; carry it to where his lips are.
     x, y, z = study["base"].T
     lips = (abs(x) < 0.022) & (abs(y + 0.0695) < 0.008) & (z > 0.083)
     assert 20 < lips.sum() < 200, lips.sum()

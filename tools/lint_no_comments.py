@@ -25,6 +25,7 @@ PRUNE_DIRS = {
     "site-packages", "dist", "build", ".next",
     "tmp", "archive", "logs", "scratch", "raw",
     "frames", "stills", "media", "evidence", "workprint", "audio",
+    "runtime", "out",
 }
 
 PRUNE_PREFIXES = (
@@ -32,6 +33,22 @@ PRUNE_PREFIXES = (
     "style-audit",
     "silent_hill_2_reference",
     "films/ps2/corner/part5/lib",
+    "films/ps2/corner/part15-scratch",
+    "panda-src",
+    "panda-deploy",
+    "test/amber_atelier",
+    "test/compare",
+    "test/copperline",
+    "test/gouache",
+    "test/gpt_amberlift",
+    "test/inkwell",
+    "test/opus55_style",
+    "test/sunbreak",
+    "test/afterrain/v2",
+    "test/afterrain/v3",
+    "test/afterrain/src",
+    "test/afterrain/study",
+    "test/afterrain/Stella_Review.html",
     "tools/anthropic-skills",
     "tools/blender",
     "tools/skill-distill",
@@ -103,7 +120,8 @@ def targets() -> list[Path]:
                     continue
                 stack.append(entry)
             elif entry.suffix in SOURCE_SUFFIXES and entry.is_file():
-                found.append(entry)
+                if not is_pruned_dir(entry):
+                    found.append(entry)
     return sorted(found)
 
 

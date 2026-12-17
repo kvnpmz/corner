@@ -27,7 +27,7 @@ COLUMNS = (
     "lx ly lz rx ry rz lopen ropen lcurl rcurl"
 ).split()
 INDEX = {name: i for i, name in enumerate(COLUMNS)}
-ROOT = 0.554        # pelvis root above the floor on a 0.463 m seat, as the study sits
+ROOT = 0.554
 ANKLE = 0.092
 
 

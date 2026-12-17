@@ -2,7 +2,6 @@
 
 from model import A, col, data, mix, np, pi, tri
 
-# Renumbered loop below the jaw, behind each ear and across the nape.
 with np.load(data / "renzo.npz") as portrait:
     EDGE = portrait["edge"]
 N = len(EDGE)
@@ -37,7 +36,6 @@ sn, cs = np.sin(ANGLE), np.cos(ANGLE)
 
 
 def neckband(i):
-    # The knit rises behind the neck and curves down across the sternum.
     w, drop, depth = [(72, 0, 0), (76, -1.5, 3), (79, 2, 6), (82, 26, 8), (84, 40, 10)][i]
     opening = np.maximum(cs, 0.0) ** 3.4
     x = -5 + w * sn + 1.8 * np.sin(3 * ANGLE)
@@ -55,9 +53,6 @@ def join(u, v):
 def throat(m, d, p, S, R):
     a = (p[EDGE] @ m.rot.T + (m.pos - S)) @ R * 1000
     bottom = neckband(0)
-    # Separate the turn of the skull from the turn at the collarbones.
-    # A little of the arc stays in the throat. Most of the lateral flare
-    # occurs near the clavicles. Both ends are constrained in 3D.
     start = a + np.stack([-3 * sn, -21 + 5 * cs, -13 - 2 * cs], 1)
     end = bottom + np.stack([-18 * sn, 13 + 6 * cs * cs, 15 - 7 * cs], 1)
     bands = (0.18, 0.43, 0.72, 1.0)

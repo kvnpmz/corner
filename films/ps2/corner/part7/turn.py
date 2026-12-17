@@ -19,7 +19,6 @@ for j, w in enumerate("MG"):
         b.release()
 out.save("out/part7/comparisons/" + sys.argv[1] + ".jpg", quality=97)
 
-# Comparable head angles for the three seated reference moments.
 out = Image.new("RGB", (720, 360))
 actor = Actor("M")
 for i, (pitch, yaw, roll) in enumerate([(-12, 41, 8), (-3, 52, 2), (-13, 47, 13)]):

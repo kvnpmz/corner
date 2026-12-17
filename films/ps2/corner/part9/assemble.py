@@ -30,8 +30,6 @@ def render_part(mode, movie):
     p.data()
     assert p.N == COUNT and p.start["meet"] == SPLIT
     if mode == "first":
-        # The pre-cut poses and cameras are shared with the approved timeline.
-        # This temporary timeline is never written to the editorial logs.
         handles = json.loads(local("part9/reference/encoder_lookahead.json").read_text())
         shot = handles["shot"]
         assert (shot["start"], shot["end"]) == (SPLIT, COUNT)
@@ -70,8 +68,6 @@ def join(folder, first, ending, result):
     ff("-f", "concat", "-auto_convert", "0", "-i", plan, "-i", MIX,
        "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
        "-ar", "48000", "-movflags", "+faststart", joined)
-    # The approved file went through a separate audio remux after the video join.
-    # Match that muxer's sample table and metadata, always copying the H.264.
     ff("-i", joined, "-i", MIX, "-map", "0:v:0", "-map", "1:a:0",
        "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
        "-movflags", "+faststart", result)

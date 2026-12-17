@@ -16,8 +16,6 @@ import cabin
 import deck
 from model import Mesh, norm, root, sat
 
-# One tile per triangle. The diagonal is mirrored into the unused half
-# so filtering along the edge stays on the same patch of paint.
 TILE, COLUMNS = 28, 88
 SIZE = TILE * COLUMNS
 
@@ -63,11 +61,9 @@ def bake(parts, frame, pose):
     assert len(points) == 7500 * 3
     k = np.arange(len(points) // 3)
     origin = np.stack([k % COLUMNS, k // COLUMNS], axis=1) * TILE
-    # Leave a small margin around each triangle against subpixel rounding.
     corners = np.array([[0, 0], [1, 0], [0, 1]])
     coords = origin[:, None, :] + 1.5 + (TILE - 3) * corners
     coords = (coords.reshape(-1, 2) / SIZE).astype("f")
-    # Render one extra pixel past each edge with the same affine interpolant.
     tri = points.reshape(-1, 3, 12)
     expanded = tri + (tri - tri.mean(axis=1, keepdims=True)) * (4 / (TILE - 3))
     st = (origin[:, None, :] + 1.5 - 4 / 3 + (TILE + 1) * corners) / SIZE
@@ -78,7 +74,6 @@ def bake(parts, frame, pose):
         textures[name].use(0)
         vao.render(first=start, vertices=len(v))
         start += len(v)
-    # Row zero on the texture matches v=0 in glTF.
     pixels = np.frombuffer(target.read(components=3, alignment=1), np.uint8).copy()
     tiles = pixels.reshape(COLUMNS, TILE, COLUMNS, TILE, 3)
     i, j = np.triu_indices(TILE, 1)

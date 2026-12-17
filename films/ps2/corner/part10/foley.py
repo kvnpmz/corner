@@ -3,7 +3,6 @@ def effects(samples,a):
     fx=np.zeros((samples,2))
     rng=np.random.default_rng(108)
     def strike(at, hz, level, pan, duration):
-        # Preserve both door bodies and latches, heel impacts and glass tones.
         t = np.arange(round(duration * rate)) / rate
         hit = sum(
             np.sin(np.pi * 2 * hz * scale * t) * np.exp(-t / duration * damping)
@@ -12,7 +11,6 @@ def effects(samples,a):
         add(fx, hit, at, level, pan, .0015)
 
     def contact(at, level, pan, band, decay, attack):
-        # A small local impulse excites the material. Decay and attack are in ms.
         length = round((attack + 6 * decay) * rate / 1000)
         t = np.arange(length) * 1000 / rate
         surface = filt(rng.standard_normal(length), band)

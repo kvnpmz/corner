@@ -61,7 +61,6 @@ def measure(name, workers, depth, audit):
     movie = dest / "table.mp4"
     shutil.copyfile(MOVIE.with_suffix(".srt"), movie.with_suffix(".srt"))
 
-    # Observe images at the encoder boundary, after all asynchronous work.
     def timed(render, *args):
         def checked(f):
             t0 = now()
@@ -91,11 +90,13 @@ def measure(name, workers, depth, audit):
     assert [tex.samples for tex in scope.spread] == [4, 4]
     import ctypes
 
+    GL_SAMPLE_SHADING = 0x8C36
+    GL_MIN_SAMPLE_SHADING_VALUE = 0x8C37
     gl = ctypes.CDLL("libGL.so.1")
     minimum = ctypes.c_float()
-    gl.glGetFloatv(0x8C37, ctypes.byref(minimum))  # GL_MIN_SAMPLE_SHADING_VALUE
+    gl.glGetFloatv(GL_MIN_SAMPLE_SHADING_VALUE, ctypes.byref(minimum))
     gl.glIsEnabled.restype = ctypes.c_ubyte
-    assert gl.glIsEnabled(0x8C36) and minimum.value == 1.0
+    assert gl.glIsEnabled(GL_SAMPLE_SHADING) and minimum.value == 1.0
     record["min_sample_shading"] = minimum.value
     assert original == sources()
     for row, value in zip(rows, minima, strict=True):

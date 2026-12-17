@@ -51,7 +51,6 @@ def locate(name):
             spec = (BuiltinImporter.find_spec(name) or FrozenImporter.find_spec(name)
                     or PathFinder.find_spec(name, search))
         except KeyError:
-            # Namespace package whose parent hasn't been executed.
             dirs = tuple(verify(name, d) for root in search
                          if (d := Path(root) / name.split(".")[-1]).is_dir())
             return dirs, dirs
@@ -65,7 +64,6 @@ def locate(name):
 
 @cache
 def blender_paths():
-    # Asset validation uses Blender's own interpreter.
     expr = ('import bpy, glob, os, json; print("PATHS="+json.dumps('
             '{m.__name__:m.__file__ for m in (bpy, glob, os, json)}))')
     out = subprocess.check_output(["/workspace/tools/blender/current/blender", "-b",
@@ -113,8 +111,6 @@ def main():
         sys.exit("Runner does not use the project engine/")
     if (EP / "core").exists() or (EP / "core").is_symlink():
         sys.exit(f"Unexpected episode core at {EP}/core")
-    # Exercise the live flat imports, including rig's kit/ insertion, without
-    # executing preparation, mixer, render or delivery entry points.
     importlib.import_module("play")
     for file in sorted(ENGINE.glob("*.py")):
         loaded = importlib.import_module(file.stem)

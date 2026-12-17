@@ -40,11 +40,10 @@ def performance(t):
     )
 
 
-# Pose constants (metres, degrees). Rail cap top is y = 0, spanning z -0.079..0.179.
-LEAN = 18.0          # forward lean of the trunk over the rail
-CHEST_LEAN = 7.0     # extra curl of the upper spine
-CLAV_UP = 2.0        # shoulder elevation from leaning on the elbows
-CLAV_FWD = 9.0       # shoulders roll forward with the arms
+LEAN = 18.0
+CHEST_LEAN = 7.0
+CLAV_UP = 2.0
+CLAV_FWD = 9.0
 ELBOW = {+1: A([0.205, 0.042, 0.035]), -1: A([-0.235, 0.064, 0.050])}
 WRIST = {+1: A([-0.040, 0.150, 0.095]), -1: A([0.060, 0.058, 0.070])}
 
@@ -61,35 +60,28 @@ def solve(body, p, overrides=None):
     chest_lean = o.get("chest_lean", CHEST_LEAN)
     base = chest_rotation(p)
     world = {}
-    # Trunk: most of the lean happens at the hips, the rest curls the upper back.
     hips = base @ rx(lean)
     world["root"] = hips
     spine = ["spine05", "spine04", "spine03", "spine02", "spine01"]
     for i, b in enumerate(spine):
         world[b] = base @ rx(lean + chest_lean * (i + 1) / len(spine))
     chest = world["spine01"]
-    # Head: Afterrain's absolute orientation; the neck shares the difference.
     head = ry(p["yaw"]) @ rz(p["roll"]) @ rx(p["pitch"])
     for b, u in [("neck01", 0.30), ("neck02", 0.55), ("neck03", 0.80), ("head", 1.0)]:
         world[b] = slerp(chest, head, u)
-    # Shoulder girdle.
     for s, side in [(+1, "L"), (-1, "R")]:
         c = chest @ rz(s * o.get("clav_up", CLAV_UP)) @ ry(-s * o.get("clav_fwd", CLAV_FWD))
         world[f"clavicle.{side}"] = c
         world[f"shoulder01.{side}"] = c
     R, P = body.solve(world=world)
-    # Place the eye centre on Afterrain's head path.
     eye = P["head"] + R["head"] @ (-body.head["head"])
     shift = p["H"] - eye
     origin = body.head["root"] + shift
     R, P = body.solve(world=world, origin=origin)
-    # Arms: two-bone IK onto the rail, then hands.
     local = {}
     for s, side in [(+1, "L"), (-1, "R")]:
         wrist = o.get("wrist", WRIST)[s]
         if s > 0:
-            # Afterrain's draped hand drifts with the turn and lifts a little
-            # before the reaction.
             wrist = wrist + A([-0.007 * p["turn"], 0.005 * gauss((p["t"] - 2.38) / 0.28), 0.0])
         arm(body, world, R, P, side, o.get("elbow", ELBOW)[s], wrist, s)
         spec = o.get("hands", HANDS)[s]
@@ -98,9 +90,6 @@ def solve(body, p, overrides=None):
     return R, P, world, origin
 
 
-# Hand placement: finger direction, palm normal (world) and curls (deg) for
-# MCP, PIP and DIP joints, index to little. The left hand drapes over the
-# right forearm; the right one tucks behind the left elbow.
 HANDS = {
     +1: dict(fwd=(-0.76, -0.39, 0.54), palm=(0.22, -0.51, -0.83),
              curl=[(25, 27, 16), (22, 29, 17), (25, 30, 19), (27, 32, 19)],
@@ -126,7 +115,6 @@ def hand_frame(body, side, s):
     mid = h[f"finger3-1.{side}"]
     fwd = (mid - wr) / np.linalg.norm(mid - wr)
     across = h[f"finger5-1.{side}"] - h[f"finger2-1.{side}"]
-    # The thumb pad lies on the palmar side of the metacarpal plane.
     palm = s * np.cross(across, fwd)
     palm -= (palm @ fwd) * fwd
     palm /= np.linalg.norm(palm)
@@ -141,7 +129,6 @@ def hand(body, world, local, side, s, spec, p):
     palm -= (palm @ fwd) * fwd
     palm /= np.linalg.norm(palm)
     Rh = frame(palm, fwd) @ frame(palm0, fwd0).T
-    # Let the forearm carry the twist so the wrist only bends.
     lo1, lo2 = f"lowerarm01.{side}", f"lowerarm02.{side}"
     Rf = world[lo1]
     f = Rf @ ((body.head[f"wrist.{side}"] - body.head[lo1]))
@@ -161,7 +148,6 @@ def hand(body, world, local, side, s, spec, p):
         flex = spec["curl"][i]
         lift = 0.0
         if s > 0:
-            # Afterrain's finger ripple (little finger first) and index tap.
             k = 3 - i
             t = p["t"]
             lift = 7 * gauss((t - 2.44 - k * 0.105) / 0.28) + 1.7 * sin(t * 3 + k * 0.8)
@@ -189,8 +175,6 @@ def arm(body, world, R, P, side, elbow, wrist, s):
     f0 = (h[f"wrist.{side}"] - h[lo1]) / L2
     hinge0 = np.cross(u0, f0)
     hinge0 /= np.linalg.norm(hinge0)
-    # The elbow sits at the target's height (on the rail) and as close to
-    # the target as the upper arm allows, whatever the trunk lean.
     drop = min(S[1] - elbow[1], L1 * 0.999)
     flat = np.array([elbow[0] - S[0], 0.0, elbow[2] - S[2]])
     flat /= np.linalg.norm(flat)

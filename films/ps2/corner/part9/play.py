@@ -149,7 +149,6 @@ def drawlist(f, cam):
 def heart_pose(f):
     if cut[f]["id"] != "lift":
         return None
-    # Metres, in front of the plum lapel. Rising fast at first, still moving at the cut.
     t = (f - start["lift"]) / (N - start["lift"] - 1)
     rise = t * (1.52 - 0.52 * t)
     centre = curves["G"][f, :3] + [-0.078 - 0.004 * rise + 0.004 * sin(pi * t), -0.108 + 0.113 * rise, 0.152 + 0.009 * t]
@@ -214,7 +213,6 @@ def render(f, custom=None, hide=""):
     else:
         pr["gardenVP"].write(mat([4.0, 0, 0], np.zeros((3, 3))).astype("f").tobytes())
         terrace.depth.use(2)
-    # At a mid-film entry, match the depth state normally left by the previous screen pass.
     if f:
         stage.ctx.enable(stage.gl.DEPTH_TEST)
     shadow.cast([b, bg], aim)

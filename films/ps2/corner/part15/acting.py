@@ -11,7 +11,6 @@ def camera(f, shot):
     if k in ("table","button"):
         return A([-.05+.05*t,1.68,3.20-.055*t]), A([0,1.09,.16]), 40.
     s = 1 if k in ("price","cake") else -1
-    # The singles cross the table from the same side of the eyeline.
     wide = k in ("cake","light")
     angle = {"ask":42,"price":45,"light":17,"cake":16,"pattern":44}[k]
     target = A([(-.333 if wide else -.219)*s,1.15 if wide else 1.253,.16])
@@ -23,7 +22,6 @@ def performance(k, f, events, mouth):
     z = events[-1]["end"]
     x = room.SEATS[k]
     s = 1 if k=="M" else -1
-    # Pitch, yaw toward the other man, roll, brow, smile, gaze in head space.
     if k == "G":
         beats = [
             (0,16,19,1,0,.08,2,-15), (a-9,13,23,0,.14,.06,18,-4),
@@ -54,16 +52,12 @@ def performance(k, f, events, mouth):
         lean = 7 + 2*pulse(f,a+32,17) - 4*lift
     pitch,yaw,roll,brow,smile,gx,gy = keys(f,beats)
     blink = max(ease(f,t-2,t)-ease(f,t,t+3) for t in blink)
-    # Complete the look across the bench with the neck, leaving enough
-    # of the iris inside the lid when the camera comes round for a single.
     across = ease(yaw, 28, 54)
     yaw += 10.5*across
     gy += across*(pitch*.28 - s*roll)
     if k == "G":
-        # Follow Marv down to the flecks on the outside lapel.
         yaw += 8*pulse(f, e, 17)
     else:
-        # Register the answer, then look back at the stain.
         gy -= 6*ease(f, z+6, z+19)
     turn = 8 + .18*yaw
     lean += .55*np.sin(f*.071+s)

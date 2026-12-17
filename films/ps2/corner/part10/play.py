@@ -70,7 +70,6 @@ def lens(f, s):
         return A([1.267+.042*u,1.275,15.697-.07*u]),A([.851,.749,14.77]),57
     if k=='return':
         return A([.78-.12*u,1.66,15.941-.13*u]),A([.72,1.05,14.667]),86
-    # azimuth, distance, field, vertical offset, eye height, arc, push, pan
     shotspec={
      "answer":("G",-8,1.16,39,-.068,.022,12,.14,-.024),
      "study":("M",9,1.31,39,-.105,.043,18,.268,.014),
@@ -111,7 +110,6 @@ def drawlist(f, cam):
     for w, r in rows_at(f).items():
         if w=="T" and f<start["school"]:continue
         if w in cut[f]["visible"] or incamera(pos, aim, fov, r[:3]):
-            # Keep camera-side extras outside the near plane and reserve the clear aisle.
             if w not in cut[f]["visible"] and np.linalg.norm(r[:3]-pos)<.49:continue
             active.append(w)
     return active
@@ -179,7 +177,6 @@ def render(f, custom=None, hide=""):
     else:
         pr["gardenVP"].write(mat([4.0, 0, 0], np.zeros((3, 3))).astype("f").tobytes())
         terrace.depth.use(2)
-    # At a mid-film entry, match the depth state normally left by the previous screen pass.
     if f>=0:
         stage.ctx.enable(stage.gl.DEPTH_TEST)
     shadow.cast([b, bg], aim)
