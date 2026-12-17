@@ -1,0 +1,14 @@
+# Workspace moves · 2026-12-17
+
+All paths are relative to `/workspace/`. Each move used a vacant destination. Restore only if the original path is still free.
+
+## Phase 2 · Silent tactical intermediates
+
+Both files date to December 4. Each contains one video stream and no audio. The project notes identify the separate `final.mp4` files as the deliveries. Neither intermediate is in Git, a live input list or an open file handle. The originals' parent directories and all release records stay put.
+
+| Old path | New path | Reason | Bytes | SHA-256 before and after |
+|---|---|---|---:|---|
+| `films/tactical/clear-a-corner/frames/video_only.mp4` | `archive/pre-part-16/films/tactical/clear-a-corner/frames/video_only.mp4` | The final mix replaced this temporary picture encode. | 37289858 | `033225d789074da1d4b6a8d368ca7094c6993e17ca0be6599e789947aca87e8e` |
+| `films/tactical/explainer/frames/video_only.mp4` | `archive/pre-part-16/films/tactical/explainer/frames/video_only.mp4` | The explainer used this silent pass before adding the master audio. | 5875186 | `522dd842dfb3108adb2b1a5ca8f2f07b07e5eb88fa23c6abd683b9a927836ad0` |
+
+To undo either move, check the archived digest, then run `mv -nT -- NEW OLD` from the workspace with the two paths from its row. Confirm the restored hash. Reverting the log alone cannot move untracked bytes.
