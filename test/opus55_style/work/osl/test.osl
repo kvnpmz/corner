@@ -1,0 +1,1 @@
+shader t(float T = 0, output color C = 0) { C = color(noise("perlin", P * 10 + T), 0.2, 0.1); }

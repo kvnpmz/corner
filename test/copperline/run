@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/engine:$PWD/kit:$PWD"
+export XDG_CACHE_HOME="$PWD/.cache" TMPDIR="$PWD/.tmp"
+unset LIGHT ROUGH PALE OLD_CAST SILENT LABEL
+mkdir -p proof assets .tmp
+PY=${PYTHON:-/workspace/venv/bin/python}
+if [ "${1-}" = model ]; then shift; exec "$PY" -B sculpture.py "$@"; fi
+if [ "${1-}" = paint ]; then exec "$PY" -B fresco.py; fi
+if [ "${1-}" = audio ]; then exec "$PY" -B serenade.py; fi
+exec "$PY" -B film.py "$@"

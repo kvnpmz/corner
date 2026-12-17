@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MESA_SHADER_CACHE_DISABLE=true
+py=${PYTHON:-/workspace/venv/bin/python}
+case "${1-}" in
+  all)
+    unset MODE CLOSE
+    "$py" -B src/render.py
+    CLOSE=1 "$py" -B src/render.py
+    "$py" -B src/compare.py
+    "$py" -B src/verify.py
+    exec "$py" -B src/viewer.py ;;
+  controls) exec "$py" -B src/compare.py ;;
+  verify) exec "$py" -B src/verify.py ;;
+  viewer) exec "$py" -B src/viewer.py ;;
+  *) exec "$py" -B src/render.py "$@" ;;
+esac

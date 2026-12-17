@@ -1,0 +1,7 @@
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+moderngl==5.13.0
+glcontext==3.2.0
+# Only required for the optional texture rebuild
+opencv-python-headless==4.14.0.94

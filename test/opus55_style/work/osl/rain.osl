@@ -1,0 +1,27 @@
+// Falling rain streaks on a vertical card (object space: x along card, z up).
+shader rain(
+    float T = 0,
+    float Speed = 8.0,
+    float Density = 0.18,
+    float Len = 0.30,
+    float ColW = 0.02,
+    float Seed = 0,
+    output float Alpha = 0)
+{
+    point p = transform("object", P);
+    float ci = floor(p[0] / ColW);
+    float r1 = cellnoise(point(ci, Seed, 1.3));
+    float r2 = cellnoise(point(ci, Seed, 7.9));
+    float sp = Speed * (0.8 + 0.4 * r2);
+    float seg = 0.6 + 0.9 * r1;
+    float zz = p[2] + T * sp + r1 * 37.0;
+    float k = floor(zz / seg);
+    float f = zz / seg - k;
+    float present = cellnoise(point(ci, k, Seed)) < Density ? 1.0 : 0.0;
+    float lf = Len / seg;
+    float streak = f < lf ? (1.0 - f / lf) : 0.0;
+    float off = (cellnoise(point(ci, k, Seed + 3.0)) - 0.5) * 0.5;
+    float xin = abs(p[0] / ColW - ci - 0.5 - off * 0.5) * 2.0;
+    float thin = 1.0 - smoothstep(0.2, 0.55, xin);
+    Alpha = present * streak * thin;
+}

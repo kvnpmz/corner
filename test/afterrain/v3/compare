@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+font=v3/data/DejaVuSans-Bold.ttf
+# Both panes use the same native pixels from the same 30 fps clock.
+ffmpeg -v error -y -i Stella_v2.mp4 -i Stella_v3.mp4 -filter_complex "
+    [0:v]crop=720:756:0:182[a];
+    [1:v]crop=720:756:0:182[b];
+    [a][b]hstack=inputs=2,pad=1440:810:0:54:color=0x17212a,
+    drawbox=x=719:y=0:w=2:h=810:color=0x17212a:t=fill,
+    drawtext=fontfile=$font:text='STELLA':x=26:y=20:fontsize=18:fontcolor=0xe5b47e,
+    drawtext=fontfile=$font:text='V2   /   17,908 TRIANGLES':x=695-tw:y=20:fontsize=18:fontcolor=0xfff3dd,
+    drawtext=fontfile=$font:text='STELLA':x=746:y=20:fontsize=18:fontcolor=0xe5b47e,
+    drawtext=fontfile=$font:text='V3   /   7,500 TRIANGLES':x=1415-tw:y=20:fontsize=18:fontcolor=0xfff3dd[v]
+    " -map '[v]' -map 0:a -c:a copy -c:v libx264 -crf 14 -preset medium -threads 4 \
+  -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -movflags +faststart Stella_v3_comparison.mp4
+ffmpeg -v error -y -i Stella_v3_comparison.mp4 -vf "select='eq(n,37)+eq(n,98)',tile=1x2:padding=8:color=0x17212a" -frames:v 1 v3/Stella_v3_comparison.png

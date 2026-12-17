@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export PATH=/workspace/venv/bin:$PATH OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export TMPDIR="$PWD/part15-scratch/out/tmp/${LANE:-main}"
+export XDG_CACHE_HOME="$PWD/part15-scratch/out/tmp/${LANE:-main}/cache"
+unset LIGHT PALE OLD_CAST LABEL ROUGH SILENT PYTHONOPTIMIZE
+mkdir -p "$TMPDIR" "$XDG_CACHE_HOME"
+export CORNER_ENGINE="$PWD/engine"
+export PYTHONPATH="$PWD/engine:$PWD/part15:$PWD/part5/lib:$PWD/part15/runtime:$PWD/part15-scratch"
+exec python3 -B -S -P "$@"

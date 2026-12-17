@@ -1,0 +1,3 @@
+RUFF=/root/.cache/uv/archive-v0/jQSlURO1VxlyroQK/bin/ruff
+$RUFF check --no-cache --fix --select F,I,E401 src prepare.py
+$RUFF format --no-cache --line-length 106 src prepare.py

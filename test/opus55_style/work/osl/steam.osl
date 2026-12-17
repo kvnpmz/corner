@@ -1,0 +1,38 @@
+// Rising steam wisp on a vertical card (object space: x across, z up).
+// Px > 0 snaps the lookup to a coarse grid so the wisp reads like a
+// low-res sprite, the way the reference steam does.
+shader steam(
+    float T = 0,
+    float Px = 110,
+    float Height = 0.24,
+    float Width = 0.012,
+    float Spread = 0.045,
+    float Speed = 0.09,
+    float Seed = 0,
+    output float Alpha = 0)
+{
+    point p = transform("object", P);
+    float x = p[0];
+    float z = p[2];
+    if (Px > 0) {
+        x = (floor(x * Px) + 0.5) / Px;
+        z = (floor(z * Px) + 0.5) / Px;
+    }
+    float h = z / Height;
+    if (h <= 0 || h >= 1) { Alpha = 0; return; }
+    // the column drifts sideways more as it rises
+    float drift = Spread * h * (noise("perlin", point(h * 2.2 - T * 0.35, Seed, T * 0.11)));
+    float sway = 0.35 * Spread * h * sin(6.0 * h - T * 1.3 + Seed);
+    float w = Width + Spread * 0.55 * h;
+    float d = (x - drift - sway) / w;
+    float base = exp(-d * d);
+    // wispy filaments that travel upward
+    point q = point(x * 18 + Seed, z * 9 - T * Speed * 9, T * 0.25);
+    float n1 = noise("perlin", q);
+    float n2 = noise("perlin", q * 2.1 + point(3.1, 1.7, 0));
+    float ridge = 1 - abs(n1 * 0.7 + n2 * 0.3);
+    ridge = pow(ridge, 3.0);
+    float fadein = smoothstep(0.0, 0.10, h);
+    float fadeout = 1 - smoothstep(0.35, 1.0, h);
+    Alpha = clamp(base * ridge * fadein * fadeout * 1.6, 0, 1);
+}

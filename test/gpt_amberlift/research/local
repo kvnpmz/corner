@@ -1,0 +1,2 @@
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 MESA_SHADER_CACHE_DISABLE=true
+/workspace/venv/bin/python -B "$@"

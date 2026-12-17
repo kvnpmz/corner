@@ -1,0 +1,39 @@
+import sys
+import time
+
+import numpy as np
+
+sys.path.insert(0, "/workspace/test/gpt_amberlift/low7500_opt/src")
+import cv2 as cv
+import fx
+
+D = np.load("/workspace/test/gpt_amberlift/low7500_opt/experiments/grade_input.npz")
+a0 = D["a"]
+t = float(D["t"])
+m = D["m"]
+info = dict(cup=D["cup"], cr=D["cr"], up=float(D["up"]))
+A = np.asarray
+
+
+def project(m, p):
+    a = p @ m[:, :3].T + m[:, 3]
+    return a[..., :2] / a[..., 3:] * [0.5, -0.5] + 0.5
+
+
+proj = lambda p: project(m, A(p))
+orig_linear = fx._linear
+
+
+def timed(a):
+    t0 = time.perf_counter()
+    orig_linear(a)
+    print("  _linear", (time.perf_counter() - t0) * 1000)
+
+
+fx._linear = timed
+for th in [1, 6]:
+    cv.setNumThreads(th)
+    for i in range(3):
+        t0 = time.perf_counter()
+        out = fx.grade(a0.copy(), t, proj, info)
+        print("grade th", th, (time.perf_counter() - t0) * 1000)

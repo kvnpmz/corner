@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stella • A study of light and paint</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101b22;color:#f8e8cf}
+body{margin:0}
+main{display:grid;grid-template-columns:minmax(280px,52vh) minmax(340px,422px);gap:clamp(28px,5vw,90px);align-items:center;justify-content:center;min-height:100svh;padding:3vh 4vw}
+figure{margin:0;width:100%;min-width:0;background:#0b1016;aspect-ratio:9/16;position:relative;overflow:hidden}
+img,video{width:100%;height:100%;display:block;object-fit:contain}
+[hidden]{display:none!important}
+figure.zoom img{width:166%;height:166%;position:absolute;top:-29%;left:-21%}
+section{padding:12px 0}
+header,legend{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:620;color:#edb578}
+h1{font:italic 76px/1.06 Georgia,serif;letter-spacing:-.035em;margin:10px 0 19px}
+p{margin:10px 0 20px;font-size:15px;line-height:1.55;color:#becbd3}
+fieldset{border:0;padding:0;margin:23px 0 0}
+legend{margin-bottom:9px;padding:0}
+nav,fieldset div{display:flex;gap:6px}
+button{flex:1;background:transparent;border:1px solid #4e6067;color:inherit;font:inherit;font-size:14px;line-height:1.4;font-weight:550;padding:11px 3px;border-radius:4px;cursor:pointer}
+button:hover{border-color:#efbf8c}
+button[aria-pressed=true]{background:#f2d7af;color:#14212b;border-color:#f2d7af}
+nav{border-bottom:1px solid #48606b;margin-bottom:20px}
+nav button{border:0;border-radius:0;padding:12px 2px;font-size:15px}
+nav button[aria-pressed=true]{color:#f3c892;background:transparent;box-shadow:inset 0 -3px #ebb472}
+aside{margin-top:22px;padding-top:15px;border-top:1px solid #34454d;color:#a6b7bf;font-size:13px;line-height:1.55}
+@media(max-width:760px){
+main{display:flex;flex-direction:column;gap:0;padding:12px 16px 28px;justify-content:flex-start}
+figure{height:min(49svh,150vw);width:auto;flex:none}
+section{width:100%;max-width:450px}
+h1{font-size:38px;margin:0}
+header{float:right;margin-top:15px;font-size:10px}
+nav{margin:6px 0 12px}
+button{font-size:13px;padding:7px}
+p{font-size:14px;margin:5px 0 10px}
+fieldset{margin:12px 0 0}
+legend{font-size:10px;margin-bottom:5px}
+aside{margin-top:16px}
+}
+</style>
+<main>
+<figure id="stage">
+<video id="deck" playsinline loop muted controls preload="metadata" poster="{{37_0}}" src="{{wide}}"></video>
+<video id="close" playsinline loop muted controls preload="metadata" poster="{{portrait}}" src="{{tight}}" hidden></video>
+<img id="still" alt="A skipper leaning on a wooden rail against a painted harbour" hidden>
+</figure>
+<section>
+<header>Light and paint &nbsp; / &nbsp; 01</header>
+<h1>Stella</h1>
+<nav aria-label="Review mode" data-key="view">
+<button data-value="deck" aria-pressed="true">Deck</button>
+<button data-value="close" aria-pressed="false">Portrait</button>
+<button data-value="still" aria-pressed="false">Compare</button>
+</nav>
+<div id="film">
+<p id="cue">Watch the lantern and lighthouse move apart as the camera approaches. Then look at how little the light moves across the jacket.</p>
+<aside>6 seconds &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; 720 × 1280<br>Both cameras follow the same performance. Sound starts muted. Select Compare to try four treatments of the character.</aside>
+</div>
+<div id="controls" hidden>
+<fieldset data-key="pose"><legend>Pose</legend><div><button data-value="37">Looking away</button><button data-value="98">Turning back</button></div></fieldset>
+<fieldset data-key="maps"><legend>Character artwork</legend><div><button data-value="old">Vespro swatches</button><button data-value="art">Stella</button></div></fieldset>
+<fieldset data-key="light"><legend>Character lighting</legend><div><button data-value="key">Directional</button><button data-value="broad">Broad</button></div></fieldset>
+<fieldset data-key="scale"><legend>Framing</legend><div><button data-value="full">Full frame</button><button data-value="zoom">Detail</button></div></fieldset>
+<aside>Switch the artwork to compare the brow, jaw and lapels. Then switch the lighting and watch the shoulders. Both columns use Stella’s geometry. Vespro supplies the comparison face, hair and twill maps.</aside>
+</div>
+</section>
+</main>
+<script>
+const pictures={"37_0":"{{37_0}}","37_1":"{{37_1}}","37_2":"{{37_2}}","37_3":"{{37_3}}","98_0":"{{98_0}}","98_1":"{{98_1}}","98_2":"{{98_2}}","98_3":"{{98_3}}"};
+const state={view:"deck",pose:"98",maps:"art",light:"broad",scale:"full"};
+const el=id=>document.getElementById(id);
+function refresh(){
+ const inspect=state.view==="still";
+ for(const id of ["deck","close","still"])el(id).hidden=state.view!==id;
+ el("film").hidden=inspect;
+ el("controls").hidden=!inspect;
+ el("stage").classList.toggle("zoom",inspect&&state.scale==="zoom");
+ el("cue").textContent=state.view==="deck"?"Watch the lantern and lighthouse move apart as the camera approaches. Then look at how little the light moves across the jacket.":"Look at the outline of the hair, the glance before the head turn and the way the painted mouth corners rise with the smile.";
+ if(inspect){
+  const id=state.maps==="art"?(state.light==="broad"?0:2):(state.light==="broad"?3:1);
+  el("still").src=pictures[state.pose+"_"+id];
+ }
+ for(const b of document.querySelectorAll("button")){
+   b.setAttribute("aria-pressed",String(state[b.closest("[data-key]").dataset.key]===b.dataset.value));
+ }
+}
+let mark=0;
+for(const b of document.querySelectorAll("button")){
+ b.onclick=()=>{
+  const key=b.closest("[data-key]").dataset.key;
+  if(state[key]===b.dataset.value)return;
+  const old=el(state.view);
+  const playing=state.view!=="still"&&!old.paused;
+  if(key==="view"&&state.view!=="still"){mark=old.currentTime;old.pause()}
+  state[key]=b.dataset.value;
+  refresh();
+  if(key==="view"&&state.view!=="still"){
+    const next=el(state.view);
+    next.currentTime=mark;
+    if(playing)next.play().catch(()=>{});
+  }
+ };
+}
+refresh();
+</script>
+</html>
