@@ -14,8 +14,9 @@ engine/, the newest partN/ (without its frozen/ snapshot or vendored
 runtime/), audio/mix_partN.py and kit/glb.py, which engine/rig.py imports.
 Each file gets one wrapped line of "lineno name(params)" entries for its
 classes, functions and methods (as Class.name). Defs inside function bodies
-are only counted. The directories holding every other Python file are named
-at the end.
+are only counted. When the map with parameter lists would exceed the budget
+they are left out and the entries are "lineno name". The directories holding
+every other Python file are named at the end.
 """
 import argparse
 import ast
@@ -116,8 +117,8 @@ def parameters(args):
     return ", ".join(out)
 
 
-def entry(name, node):
-    """'lineno [@decorator] [class|async] name(params)'."""
+def entry(name, node, brief=False):
+    """'lineno [@decorator] [class|async] name(params)', or name alone when brief."""
     words = [str(node.lineno)]
     for d in node.decorator_list:
         d = d.func if isinstance(d, ast.Call) else d
@@ -127,7 +128,7 @@ def entry(name, node):
         return " ".join(words + ["class", name + (f"({bases})" if bases else "")])
     if isinstance(node, ast.AsyncFunctionDef):
         words.append("async")
-    return " ".join(words + [f"{name}({parameters(node.args)})"])
+    return " ".join(words + [name if brief else f"{name}({parameters(node.args)})"])
 
 
 def wrap(head, entries):
@@ -142,8 +143,8 @@ def wrap(head, entries):
     return lines
 
 
-def render():
-    """The full text of REPO_MAP.txt."""
+def render(brief=False):
+    """The full text of REPO_MAP.txt, without parameter lists when brief."""
     paths = python_files()
     episode = newest_episode(paths)
     body, count = [], collections.Counter()
@@ -161,7 +162,7 @@ def render():
         for _, node in listed:
             count["classes" if isinstance(node, ast.ClassDef) else "functions"] += 1
         count["inner"] += sum(isinstance(n, DEFS) for n in ast.walk(tree)) - len(listed)
-        body += wrap(path, [entry(name, node) for name, node in listed])
+        body += wrap(path, [entry(name, node, brief) for name, node in listed])
     others = sorted({group(p) for p in paths if not is_live(p, episode)}, key=natural)
     part = f"part{episode}"
     head = [
@@ -170,8 +171,10 @@ def render():
         f"# Scope: root *.py, engine/, {part}/ minus frozen/ and runtime/, audio/mix_{part}.py, "
         + ", ".join(EXTRA),
         f"# {count['files']} files, {count['classes']} classes, {count['functions']} functions."
-        " Entries: lineno name(params); methods as Class.name.",
+        f" Entries: lineno name{'' if brief else '(params)'}; methods as Class.name.",
         f"# The {count['inner']} defs nested inside function bodies are not listed.",
+        *(["# Parameter lists are left out: with them the map would exceed its token budget."]
+          if brief else []),
         "",
     ]
     foot = ["", *textwrap.wrap(
@@ -196,6 +199,8 @@ def main(argv=None):
                         help="exit 1 if REPO_MAP.txt differs from a fresh render or is over budget")
     check = parser.parse_args(argv).check
     text = render()
+    if estimate_tokens(text) > BUDGET:
+        text = render(brief=True)
     data, tokens = text.encode(), estimate_tokens(text)
     if tokens > BUDGET:
         sys.exit(f"repo map would be ~{tokens} tokens, over the {BUDGET} budget; narrow the scope")
