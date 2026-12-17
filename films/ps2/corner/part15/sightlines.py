@@ -38,7 +38,8 @@ def holds(rows):
 
 def check(movie):
     play.data()
-    before = holds(json.loads((OUT/"early/inputs/part15/animation.json").read_text())["actors"])
+    study = movie.resolve().parents[1] if movie.parent.name == "look" else OUT
+    before = holds(json.loads((study/"early/inputs/part15/animation.json").read_text())["actors"])
     current = holds(play.curves)
     for k in "MG":
         print(k,"angular deviation (degrees), workprint to look",before[k]["median"],

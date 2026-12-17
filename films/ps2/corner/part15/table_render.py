@@ -1,13 +1,19 @@
-"""Two review sizes. Keep engine and performance fingerprints with each movie."""
+"""Two review sizes. Keep engine and performance fingerprints with each movie.
+
+The build mode chooses the x264 preset through the engine's `presets`: superfast for the workprint,
+the delivery encode for everything else.
+"""
 
 from collections import deque
+from functools import partial
 from pathlib import Path
 import shutil
 import sys
 from readings import OUT, HERE, sound
-import encode, packed, play
+import encode, packed, play, presets
 from preflight import inputs
 from gates import verify
+from storage import output
 
 WORKERS = 3
 READBACKS = 3
@@ -23,6 +29,7 @@ def sources():
             for p in folder.rglob("*")
             if p.is_file()
             and "runtime" not in p.parts
+            and "frozen" not in p.relative_to(folder).parts
             and (p.suffix in (".py", ".c", ".glsl", ".json", ".toml", ".txt") or p.name == "run")
         )
     paths.append(Path("build_part15.sh"))
@@ -171,7 +178,7 @@ def _encode(frames, encoder, movie, width, count):
 
 
 def render_movie(
-    movie, width, samples, workers=WORKERS, depth=READBACKS, *, encoder=encode.encode, observe=None,
+    movie, width, samples, workers=WORKERS, depth=READBACKS, *, mode=None, encoder=None, observe=None,
     packed_rgb=False, count=None,
 ):
     """The parent owns the only EGL context. Submit CPU work before opening it."""
@@ -192,10 +199,13 @@ def render_movie(
             scenes = map(scene, range(count))
         scope = play.open_stage(width, samples)
         scope.reused_maps = reused
-        assert scope.samples == samples and scope.w == (width * 3 // 2 if samples else width)
+        assert scope.samples == samples and scope.w == width and scope.once == (samples == 4)
         if observe:
             scenes = map(observe, scenes)
-        frames = images(scope, scenes, depth, packed_rgb=packed_rgb or encoder is encode.encode)
+        if encoder is None:
+            encoder = partial(presets.encode, mode=mode)
+            packed_rgb = True
+        frames = images(scope, scenes, depth, packed_rgb=packed_rgb)
         stack.callback(frames.close)
 
         minima = _encode(frames, encoder, movie, width, count)
@@ -204,14 +214,27 @@ def render_movie(
         return scope, minima, workers
 
 
-def main(mode):
+def main(mode, label=None):
     draft = mode == "workprint"
-    assert draft or mode == "look"
-    dest = OUT / ("early" if draft else "look")
-    dest.mkdir(exist_ok=True)
-    movie = dest / ("workprint.mp4" if draft else "table.mp4")
-    assert not movie.exists()
-    assert Path(encode.__file__).resolve() == HERE.parent / "engine/encode.py"
+    if mode == "rebuild":
+        if label or not presets.SEALED or not Path("input-manifest.json").is_file() or Path("engine").exists():
+            raise ValueError("Rebuild requires the isolated restore and its sealed engine")
+        dest = OUT
+        movie = dest / "candidate.mp4"
+    elif mode in ("look", "workprint"):
+        # A named study gets both sizes under verification without replacing prior outputs.
+        if label is not None and not label.isidentifier():
+            raise ValueError("Invalid study name")
+        base = OUT / "verification" / label if label else OUT
+        dest = output(base / ("early" if draft else "look"))
+        movie = dest / ("workprint.mp4" if draft else "table.mp4")
+    else:
+        raise ValueError(f"Unknown table render mode: {mode}")
+    if movie.exists():
+        raise FileExistsError(movie)
+    dest.mkdir(parents=True, exist_ok=True)
+    for module in (encode, packed, presets):
+        assert Path(module.__file__).resolve().parent == play.ENGINE
     verify()
     width, samples = (360, 0) if draft else (720, 4)
     original = sources()
@@ -220,10 +243,13 @@ def main(mode):
             target = dest / "inputs" / p
             target.parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(p, target)
+    if movie != OUT / "look/table.mp4":
         shutil.copyfile(OUT / "look/table.srt", movie.with_suffix(".srt"))
-    ctx, minima, workers = render_movie(movie, width, samples)
+    ctx, minima, workers = render_movie(movie, width, samples, mode=mode)
     device = ctx.ctx.info["GL_RENDERER"]
     assert original == sources()
+    if presets.preset(mode) == "fast":
+        presets.delivery(movie)
     sound.dump(
         dest / "render.json",
         dict(
@@ -232,7 +258,9 @@ def main(mode):
             readbacks=READBACKS,
             msaa=samples,
             internalWidth=ctx.w,
-            perSampleShading=bool(samples),
+            perSampleShading=bool(samples) and not ctx.once,
+            mapTaps=ctx.taps,
+            preset=presets.preset(mode),
             minimumLuma=minima,
             width=width,
             frames=play.N,
@@ -244,4 +272,4 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

@@ -1,4 +1,4 @@
-"""The V4 look: painted light, contact shading and the finishing pass, all on the graphics card.
+"""The painted look: painted light, contact shading and the finishing pass, all on the graphics card.
 
 Moved from the Afterrain V4 study.  A frame is drawn in three steps:
 
@@ -6,7 +6,7 @@ Moved from the Afterrain V4 study.  A frame is drawn in three steps:
            light of its material class.  It also records the normal and distance of each pixel.
   contact  `contact.glsl` darkens where nearby surfaces close in on each other.
   finish   `finish.glsl` adds the glow, edge falloff, desaturation, lift, soft focus and the
-           highlight shoulder, then reduces the frame to delivery size.
+           highlight shoulder, with optional reduction to delivery size.
 
 The study ran the finishing pass on the processor.  Here it is a chain of small shader stages,
 so a frame never leaves the card until it is eight bits and finished.
@@ -26,6 +26,7 @@ from model import A, Y, norm, rad
 HERE = Path(__file__).resolve().parent
 CELLS = (144, 256)
 CLEAR = (0.21, 0.24, 0.35)
+TILES = {(1080, 1920): (30, 10), (720, 1280): (32, 8)}
 GL_RENDERBUFFER = 0x8D41
 GL_DEPTH24_STENCIL8 = 0x88F0
 GL_FRAMEBUFFER = 0x8D40
@@ -38,6 +39,8 @@ GL_KEEP = 0x1E00
 GL_REPLACE = 0x1E01
 GL_EQUAL = 0x0202
 GL_ZERO = 0
+GL_SAMPLE_POSITION = 0x8E50
+GL_SAMPLE_SHADING = 0x8C36
 
 VERTEX = """#version 330
 in vec3 P,N,C;in vec2 T;in float S;
@@ -45,6 +48,7 @@ out vec3 pos,nor,col;out vec2 uv;out float tag;
 uniform mat4 vp;
 void main(){pos=P;nor=N;col=C;uv=T;tag=S;gl_Position=vp*vec4(P,1);}
 """
+CENTROID = VERTEX.replace("out ", "centroid out ")
 NOTHING = "#version 330\nvoid main(){}\n"
 LAYOUT = "3f 3f 2f 3f 1f"
 PLANE = """#version 330
@@ -102,26 +106,58 @@ class Look:
     samples  multisampling of the light step.  0 is the study's own configuration.
     episode  GLSL for the episode's own materials (see `light.glsl`), with the names of any
              samplers it declares in `samplers`.
-    tiled    use the Iris Xe fast path at 1080 x 1920 with four samples. One workgroup
-             grades 40 x 30 pixels plus the five-pixel border needed for both blur passes.
+    tiled    use the Iris Xe fast path with four samples at a size listed in TILES. One
+             workgroup grades 40 x 30 pixels plus a five-pixel border at 1080 x 1920, or
+             40 x 32 plus a four-pixel border at 720 x 1280, enough for both blur passes.
+             TILES holds, per lit size, the rows a workgroup writes and the rows each
+             invocation takes.
+    once     V6 lighting for 4x MSAA. Interpolate at a covered point (centroid) so thin
+             triangles can shade the pixel even when they miss its centre. Average painted
+             maps at the four sample offsets using UV derivatives. Coverage, depth and
+             stencil stay per sample. Leave off for the original study and draft paths.
     """
 
-    def __init__(self, width, deliver=None, samples=0, episode=None, samplers=(), ctx=None, *, tiled=False):
+    def __init__(self, width, deliver=None, samples=0, episode=None, samplers=(), ctx=None, *,
+                 tiled=False, once=False):
         self.w, self.h = w, h = width, width * 16 // 9
         self.ctx = ctx = ctx or gl.create_standalone_context(backend="egl")
         self.samples = samples
+        if once and samples != 4:
+            raise ValueError("V6 lighting requires four MSAA samples")
+        self.once = once
+        self.taps = 4 if once else 1
+        if once and (ctx.version_code >= 400 or "GL_ARB_sample_shading" in ctx.extensions):
+            ctx.disable_direct(GL_SAMPLE_SHADING)
+        self.paint = ctx.texture((w, h), 4, dtype="f2")
+        self.depth = ctx.texture((w, h), 1 if samples else 4, dtype="f4")
+        self.depth.filter = gl.NEAREST, gl.NEAREST
+        self.depth.repeat_x = self.depth.repeat_y = False
+        self.fbo = ctx.framebuffer([self.paint, self.depth], None if samples else ctx.depth_renderbuffer((w, h)))
+        self.lit = ctx.texture((w, h), 4, dtype="f2")
+        self.out = ctx.framebuffer(self.lit)
+        self.many = self.first = None
+        if samples:
+            self.spread = [ctx.texture((w, h), 4, samples=samples, dtype=d) for d in ("f2", "f4")]
+            self.many = ctx.framebuffer(self.spread)
+            self._stencil(samples)
+        vertex = CENTROID if self.once else VERTEX
         light = (HERE / "light.glsl").read_text()
+        if self.once:
+            # Keep these constants at shader compile time for repeatable map filtering.
+            spots = ",".join(f"vec2({x},{y})" for x, y in self.offsets)
+            light = light.replace("#version 330", f"#version 330\n#define ONCE\n#define SPOTS {spots}", 1)
         if episode:
             assert light.count("// EPISODE\n") == 1
             light = light.replace("// EPISODE\n", "#define EPISODE\n" + episode + "\n")
-        self.shader = ctx.program(vertex_shader=VERTEX, fragment_shader=light)
-        self.tiled = (tiled and (w, h, samples) == (1080, 1920, 4)
+        self.shader = ctx.program(vertex_shader=vertex, fragment_shader=light)
+        self.tiled = (tiled and samples == 4 and (w, h) in TILES
                       and ctx.version_code >= 430 and "Iris" in ctx.info["GL_RENDERER"]
                       and "Xe" in ctx.info["GL_RENDERER"])
         self.shaders = [self.shader]
-        if self.tiled:
+        # The compact variant uses gl_SampleID, which forces sample shading.
+        if self.tiled and not once:
             compact = light.replace("#version 330", "#version 430\n#define COMPACT_SURFACE", 1)
-            self.shaders.append(ctx.program(vertex_shader=VERTEX, fragment_shader=compact))
+            self.shaders.append(ctx.program(vertex_shader=vertex, fragment_shader=compact))
         self.units = dict(tex=0, portrait=1, cloth=4, skin=5)
         for i, name in enumerate(samplers):
             self.units[name] = 6 + i
@@ -138,19 +174,8 @@ class Look:
         self.contact["src"] = 2
         self.contact["geo"] = 3
         self.plane = ctx.vertex_array(self.contact, [])
-        self.paint = ctx.texture((w, h), 4, dtype="f2")
-        self.depth = ctx.texture((w, h), 1 if samples else 4, dtype="f4")
-        self.depth.filter = gl.NEAREST, gl.NEAREST
-        self.depth.repeat_x = self.depth.repeat_y = False
-        self.fbo = ctx.framebuffer([self.paint, self.depth], None if samples else ctx.depth_renderbuffer((w, h)))
-        self.lit = ctx.texture((w, h), 4, dtype="f2")
-        self.out = ctx.framebuffer(self.lit)
-        self.many = self.first = None
         if samples:
-            self.spread = [ctx.texture((w, h), 4, samples=samples, dtype=d) for d in ("f2", "f4")]
-            self.many = ctx.framebuffer(self.spread)
-            self._stencil(samples)
-            self.first = ctx.program(vertex_shader=VERTEX, fragment_shader=NOTHING)
+            self.first = ctx.program(vertex_shader=vertex, fragment_shader=NOTHING)
             self.resolve = ctx.program(vertex_shader=PLANE, fragment_shader=RESOLVE)
             self.resolve["colour"] = 2
             self.resolve["surface"] = 3
@@ -178,6 +203,14 @@ class Look:
         g.glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, store)
         assert g.glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE and self.ctx.error == "GL_NO_ERROR"
         self.many.depth_mask = True
+        if self.once:
+            # Query the bound MSAA framebuffer. Sample positions can vary across drivers.
+            spot = (ctypes.c_float * 2)()
+            offsets = []
+            for i in range(samples):
+                g.glGetMultisamplefv(GL_SAMPLE_POSITION, i, spot)
+                offsets.append((spot[0] - 0.5, spot[1] - 0.5))
+            self.offsets = offsets
         self.fbo.use()
         g.glDeleteRenderbuffers(1, ctypes.byref(store))
 
@@ -248,11 +281,16 @@ class Look:
         self.stage[2][0]["other"] = 3
         focus = gaussian(w / 720 * 0.82)
         if self.tiled:
-            assert focus[1] == 5 and w % 40 == h % 30 == 0
-            self.tile = ctx.compute_shader("#version 430\n#define STAGE 3\n#define TILE\n" + source)
+            rows, local = TILES[w, h]
+            reach = focus[1]
+            assert w % 40 == h % rows == rows % local == (rows + 2 * reach) % local == 0
+            assert (rows + 2 * reach) * (40 + 2 * reach) * 16 <= 32768
+            sizes = f"#define ROWS {rows}\n#define LOCAL {local}\n#define REACH {reach}\n"
+            self.tile = ctx.compute_shader("#version 430\n#define STAGE 3\n#define TILE\n" + sizes + source)
             self.tile["src"], self.tile["glow"], self.tile["full"] = 2, 3, (w, h)
-            self.tile["kernel"].write(focus[0][:6])
-            self.tile["radius"] = focus[1]
+            self.tile["kernel"].write(focus[0][: reach + 1])
+            self.tile["radius"] = reach
+            self.groups = w // 40, h // rows
         else:
             self.stage[3][0]["glow"] = 3
             for k in (4, 5):
@@ -273,7 +311,7 @@ class Look:
             self.lit.use(2)
             self.glow[1][0].use(3)
             self.final[1][0].bind_to_image(0, read=False, write=True)
-            self.tile.run(self.w // 40, self.h // 30)
+            self.tile.run(*self.groups)
             self.ctx.memory_barrier(gl.TEXTURE_FETCH_BARRIER_BIT | gl.FRAMEBUFFER_BARRIER_BIT
                                     | gl.TEXTURE_UPDATE_BARRIER_BIT)
         else:

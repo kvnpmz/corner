@@ -1,5 +1,7 @@
 """Independently check the SRT packet clock against trimmed take boundaries."""
 import json
+from pathlib import Path
+import sys
 import subprocess as sp
 from readings import OUT, V, sound
 import play
@@ -26,6 +28,8 @@ def check(path):
 
 
 if __name__ == "__main__":
-    report = check(OUT/"look/table.srt")
-    sound.dump(V/"captions.json", report)
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT/"look/table.srt"
+    report = check(path)
+    dest = path.parent/"checks" if len(sys.argv) > 1 else V
+    sound.dump(dest/"captions.json", report)
     print("PASS captions", report)

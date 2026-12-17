@@ -28,7 +28,8 @@ def smoke():
             assert Path(sys.modules[f.stem].__file__).resolve()==f
             paths[f.stem]=str(f)
     assert not any(k.startswith("engine.") for k in sys.modules)
-    assert not any("/frozen/" in str(getattr(m,"__file__","")) for m in list(sys.modules.values()))
+    if play.ENGINE == play.HERE.parent / "engine":
+        assert not any("/frozen/" in str(getattr(m,"__file__","")) for m in list(sys.modules.values()))
     sound.dump(V/"live-imports.json",paths)
     print("PASS MG",paths.keys())
 

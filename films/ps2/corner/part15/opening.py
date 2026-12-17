@@ -27,7 +27,12 @@ def check(movie):
     digest=sound.digest(movie)
     manifest=json.loads((movie.parent/"render.json").read_text())
     assert digest==manifest["movie"]==json.loads((dest/"checks.json").read_text())["sha256"]
-    assert manifest["msaa"]==4 and manifest["internalWidth"]==1080
+    assert manifest["msaa"]==4 and manifest["width"]==720
+    if manifest["internalWidth"]==720:
+        assert manifest["perSampleShading"] is False and manifest["mapTaps"]==4 and manifest["preset"]=="fast"
+    else:
+        # The retained original table study used 1080-wide lighting.
+        assert manifest["internalWidth"]==1080 and movie.resolve()==OUT/"look/table.mp4"
     assert play.shots[0]["visible"]==play.shots[-1]["visible"]==list("MG")
     refs={int(p.stem.split("-")[1]):p for p in (OUT/"detail/final").glob("stage-*.png")}
     assert 0 in refs and {play.cut[f]["id"] for f in refs}=={s["id"] for s in play.shots}

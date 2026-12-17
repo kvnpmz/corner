@@ -20,7 +20,8 @@ def check(movie):
     traces={e["id"]:[] for e in play.events}
     panels=[]
     page=None
-    before=dict((f,im) for f,im in decode(OUT/"early/workprint.mp4",360)
+    study=movie.resolve().parents[1] if movie.parent.name=="look" else OUT
+    before=dict((f,im) for f,im in decode(study/"early/workprint.mp4",360)
                 if f in (0,50,92,129,180,216,254,291))
     comparison=Image.new("RGB",(1080,1920))
     for f,im in decode(movie):
@@ -52,7 +53,8 @@ def check(movie):
                 panels.append(mouth)
                 dark=int(np.sum(np.asarray(mouth.convert("L"))<39))
                 traces[e["id"]].append([f,p["talk"],float(rms[f]),dark])
-    comparison.save(OUT/"comparisons/workprint-look.jpg",quality=94)
+    (study/"comparisons").mkdir(exist_ok=True)
+    comparison.save(study/"comparisons/workprint-look.jpg",quality=94)
     grid=Image.new("RGB",(10*132,68*((len(panels)+9)//10)))
     for i,im in enumerate(panels):
         grid.paste(im,(i%10*132,i//10*68))

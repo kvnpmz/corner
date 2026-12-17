@@ -5,18 +5,40 @@ uniform float time;
 uniform int mode,cabin;
 uniform vec3 anchor,leftBoot,rightBoot,cup;
 uniform float speech;
-in vec3 pos,nor,col;
-in vec2 uv;
-in float tag;
+#ifdef ONCE
+#define AT centroid
+#else
+#define AT
+#endif
+AT in vec3 pos,nor,col;
+AT in vec2 uv;
+AT in float tag;
 layout(location=0)out vec3 result;
 layout(location=1)out vec4 geom;
 
+#ifdef ONCE
+// Shaded once per pixel, a map is still read at the pixel's four sample points, as it was
+// when the shader ran per sample.  One snapped read per pixel moves in steps under a slow drift.
+const vec2 spots[4]=vec2[4](SPOTS);
+vec3 mapAt(sampler2D t,vec2 coord) {
+    vec2 res=vec2(textureSize(t,0));
+    vec2 dx=dFdx(coord),dy=dFdy(coord);
+    vec3 sum=vec3(0.);
+    for(int i=0;i<4;i++){
+        vec2 a=(coord+dx*spots[i].x+dy*spots[i].y)*res-.5;
+        vec2 at=(floor(a)+smoothstep(.105,.895,fract(a))+.5)/res;
+        sum+=textureGrad(t,at,dx,dy).rgb;
+    }
+    return sum*.5; // mean of four reads with the same 2x gain as the single read below
+}
+#else
 vec3 mapAt(sampler2D t,vec2 coord) {
     vec2 res=vec2(textureSize(t,0));
     vec2 a=coord*res-.5;
     vec2 at=(floor(a)+smoothstep(.105,.895,fract(a))+.5)/res;
     return textureGrad(t,at,dFdx(coord),dFdy(coord)).rgb*2.;
 }
+#endif
 float zone(vec2 a,vec2 b,vec2 w) {
     vec2 d=(a-b)/w;
     return exp(-dot(d,d));

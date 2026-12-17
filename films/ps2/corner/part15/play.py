@@ -1,10 +1,9 @@
-"""Stage and draw the Part 15 look test: Marv and Gus at a table, in the V4 look.
+"""Stage and draw the Part 15 look test: Marv and Gus at a table, in the V6 look.
 
 `setup` paints and casts the registered men, builds the room and opens the engine's `look.Look`
 with the episode's materials.  `draw` poses both men from their rows and returns one finished
 frame.  The performance itself is in `acting.py`.
 """
-import ctypes
 import os
 from pathlib import Path
 
@@ -17,15 +16,14 @@ from characters import men
 from model import Mesh
 
 HERE = Path(__file__).resolve().parent
-ENGINE = Path(os.environ["CORNER_ENGINE"]).resolve()
+ENGINE = roster.ENGINE
 for module in (look, model, registry):
-    assert Path(module.__file__).resolve().parent == ENGINE == HERE.parent / "engine", module
+    assert Path(module.__file__).resolve().parent == ENGINE, module
 EPISODE = room.DEFINES + (HERE / "characters/episode.glsl").read_text()
-GL_SAMPLE_SHADING = 0x8C36
 
 
 def setup(width=720, samples=4):
-    """Internal width, delivered width and multisampling of the light step."""
+    """Delivered width and multisampling of the light step. The frame is lit at the delivered size."""
     make_cast()
     return open_stage(width, samples)
 
@@ -60,19 +58,10 @@ def make_cast(*, reuse_maps=False):
 
 
 def open_stage(width, samples):
+    """With four samples each pixel is shaded once and reads its painted maps at the four sample points."""
     global scope, fixed
-    assert ENGINE == HERE.parent / "engine"
-    scope = look.Look(width*3//2 if samples else width, deliver=width, samples=samples,
-                      episode=EPISODE, samplers=men.SAMPLERS, tiled=not os.getenv("CORNER_UNTILED"))
-    if samples:
-        ctx = scope.ctx
-        assert ctx.version_code >= 400 or "GL_ARB_sample_shading" in ctx.extensions
-        gl = ctypes.CDLL("libGL.so.1")
-        gl.glMinSampleShading.argtypes = (ctypes.c_float,)
-        gl.glMinSampleShading.restype = None
-        ctx.enable_direct(GL_SAMPLE_SHADING)
-        gl.glMinSampleShading(1.0)
-        assert ctx.error == "GL_NO_ERROR"
+    scope = look.Look(width, deliver=width, samples=samples, episode=EPISODE, samplers=men.SAMPLERS,
+                      tiled=not os.getenv("CORNER_UNTILED"), once=samples == 4)
     men.upload(scope)
     still = Mesh()
     room.make(still)

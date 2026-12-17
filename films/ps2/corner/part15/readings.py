@@ -8,7 +8,7 @@ import roster
 import sound
 
 HERE = Path(__file__).resolve().parent
-assert Path(sound.__file__).resolve() == HERE.parent / "engine/sound.py"
+assert Path(sound.__file__).resolve() == roster.ENGINE / "sound.py"
 OUT = HERE.parent / "out/part15"
 V = OUT / "verification"
 LINES = [

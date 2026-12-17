@@ -8,6 +8,11 @@ video_check = ["sh", "part15/run", "{checker}", "part15", "--root", "{root}", "-
 video_check_deep = ["sh", "part15/run", "{checker}", "part15", "--root", "{root}", "--force", "--deep"]
 
 [[verify.reviews]]
+name = "delivery-encode"
+required = true
+command = ["sh", "part15/run", "-m", "presets", "{master}"]
+
+[[verify.reviews]]
 name = "gates"
 script = "part15/gates.py"
 required = true
@@ -55,6 +60,7 @@ commands = [
   ["sh", "part15/run", "part15/test_preflight.py", "-v"],
   ["sh", "part15/run", "part15/smoke.py"],
   ["sh", "part15/run", "part15/exhaustive.py"],
-  ["sh", "part15/run", "part15/print.py", "out/part15/candidate.mp4", "720", "4"],
+  ["sh", "part15/run", "part15/table_render.py", "rebuild"],
+  ["sh", "part15/run", "-m", "presets", "out/part15/candidate.mp4"],
   ["sha256sum", "-c", "out/part15/candidate.sha256"],
 ]

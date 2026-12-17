@@ -38,6 +38,14 @@ and silence in stems and decoded edit. Disclose monitoring limits.
 Deliver vertical 720 × 1280, 4× MSAA, 30 fps, BT.709 H.264 High, yuv420p faststart, stereo AAC-LC
 48 kHz and separate timed UTF-8 captions. No overlays or watermarks.
 
+Choose the x264 preset by build mode through `engine/presets.py`. Never read a preset or build mode
+from the environment. Only live `turn`, `fit`, `clip` and `workprint` movies may use `superfast`.
+Use `libx264 -preset fast -crf 15` for the review candidate, look tests, benchmarks, every sealed
+engine render and the isolated rebuild. Default to the same settings for any other mode. Check the
+encoded settings with `sh "$p/run" -m presets MOVIE` on the candidate, master and rebuilt file.
+Release copies the exact approved candidate bytes. Never re-encode an approved candidate, even to
+fix an incorrect preset. Stop on a mismatch. A replacement needs a new review and approval.
+
 ## Production order and commands
 
 Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned dependencies. Use the

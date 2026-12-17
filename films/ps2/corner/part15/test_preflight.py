@@ -148,6 +148,61 @@ class Acceleration(unittest.TestCase):
                 self.assertIsNone(map_cache.load("first"))
 
 
+class Encoder(unittest.TestCase):
+    def test_build_modes(self):
+        import os
+        import presets
+
+        self.assertEqual(presets.SEALED, play.ENGINE.parent.name == "frozen")
+        with patch.dict(os.environ, {"CORNER_PRESET": "superfast", "CORNER_MODE": "workprint"}):
+            for mode in ("look", "benchmark", "candidate", "release", "rebuild", "", None, "unknown"):
+                self.assertEqual(presets.preset(mode), "fast")
+        for mode in ("turn", "fit", "clip", "workprint"):
+            with patch.object(presets, "SEALED", False), patch.dict(os.environ, {"CORNER_PRESET": "fast"}):
+                self.assertEqual(presets.preset(mode), "superfast")
+            with patch.object(presets, "SEALED", True):
+                self.assertEqual(presets.preset(mode), "fast")
+            with self.assertRaisesRegex(ValueError, "iteration mode"):
+                presets.encode(None, "candidate.mp4", 72, 0, 3, None, mode=mode)
+        for mode, name in (("release", "copy.mp4"), ("workprint", "part15.mp4"), (None, "part15.mp4")):
+            with self.assertRaisesRegex(ValueError, "without encoding"):
+                presets.encode(None, name, 72, 0, 3, None, mode=mode)
+
+    def test_delivery_settings(self):
+        import tempfile
+        from pathlib import Path
+        from PIL import Image
+        import presets
+
+        frame = Image.new("RGB", (72, 128), (90, 60, 40))
+        with tempfile.TemporaryDirectory(dir="out/part15/tmp") as tmp:
+            root = Path(tmp)
+            def movie(name, mode):
+                path = root / (name + ".mp4")
+                presets.encode(lambda f: frame, path, 72, 0, 3, "audio/part15/mix.wav", mode=mode)
+                return path
+
+            candidate = movie("candidate", "candidate")
+            presets.delivery(candidate)
+            original = candidate.read_bytes()
+            with patch.object(presets, "SEALED", True):
+                for mode in ("workprint", "rebuild"):
+                    self.assertEqual(movie(mode, mode).read_bytes(), original)
+                with self.assertRaisesRegex(ValueError, "approved"):
+                    movie("candidate", "rebuild")
+            (root / "release").mkdir()
+            (root / "release/approval.json").touch()
+            with self.assertRaisesRegex(ValueError, "approved"):
+                movie("candidate", "candidate")
+            self.assertEqual(candidate.read_bytes(), original)
+            with patch.object(presets, "SEALED", False):
+                draft = movie("draft", "workprint")
+            found = presets.settings(draft)
+            self.assertEqual((found["me"], found["subme"], found["rc"], found["crf"]), ("dia", "1", "crf", "15.0"))
+            with self.assertRaisesRegex(ValueError, "not the delivery encode"):
+                presets.delivery(draft)
+
+
 class Rules(unittest.TestCase):
     def test_cast(self):
         self.assertEqual(set(registry._registered),set("MG"))

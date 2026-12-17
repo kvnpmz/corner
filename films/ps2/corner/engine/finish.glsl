@@ -98,37 +98,40 @@ vec3 graded(ivec2 p){
     return c*.957+vec3(.012,.008,.015);
 }
 #ifdef TILE
-layout(local_size_x=40,local_size_y=10) in;
+// look.py defines ROWS (rows one workgroup writes), LOCAL (rows each invocation takes) and
+// REACH (the soft-focus radius, kept as a border on every side): 30, 10 and 5 at 1080 x 1920,
+// 32, 8 and 4 at 720 x 1280.
+layout(local_size_x=40,local_size_y=LOCAL) in;
 layout(binding=0,rgba8) writeonly uniform image2D dest;
-uniform float kernel[6];
+uniform float kernel[REACH+1];
 uniform int radius;
-shared vec3 tile[40][50];
+shared vec3 tile[ROWS+2*REACH][40+2*REACH];
 void main(){
     int x=int(gl_LocalInvocationID.x), row=int(gl_LocalInvocationID.y);
-    ivec2 origin=ivec2(gl_WorkGroupID.xy)*ivec2(40,30);
-    for(int y=row;y<40;y+=10){
-        int py=mirror(origin.y+y-5,full.y);
-        tile[y][x+5]=graded(ivec2(origin.x+x,py));
-        if(x<10){
-            int i=x<5?x:x+40;
-            tile[y][i]=graded(ivec2(mirror(origin.x+i-5,full.x),py));
+    ivec2 origin=ivec2(gl_WorkGroupID.xy)*ivec2(40,ROWS);
+    for(int y=row;y<ROWS+2*REACH;y+=LOCAL){
+        int py=mirror(origin.y+y-REACH,full.y);
+        tile[y][x+REACH]=graded(ivec2(origin.x+x,py));
+        if(x<2*REACH){
+            int i=x<REACH?x:x+40;
+            tile[y][i]=graded(ivec2(mirror(origin.x+i-REACH,full.x),py));
         }
     }
     barrier();
-    vec3 across[4];
-    for(int y=row;y<40;y+=10){
-        vec3 a=kernel[0]*tile[y][x+5];
+    vec3 across[(ROWS+2*REACH)/LOCAL];
+    for(int y=row;y<ROWS+2*REACH;y+=LOCAL){
+        vec3 a=kernel[0]*tile[y][x+REACH];
         for(int k=1;k<=radius;k++)
-            a+=kernel[k]*(tile[y][x+5-k]+tile[y][x+5+k]);
-        across[y/10]=a;
+            a+=kernel[k]*(tile[y][x+REACH-k]+tile[y][x+REACH+k]);
+        across[y/LOCAL]=a;
     }
     barrier();
-    for(int y=row;y<40;y+=10)tile[y][x]=across[y/10];
+    for(int y=row;y<ROWS+2*REACH;y+=LOCAL)tile[y][x]=across[y/LOCAL];
     barrier();
-    for(int y=row;y<30;y+=10){
-        vec3 a=kernel[0]*tile[y+5][x];
+    for(int y=row;y<ROWS;y+=LOCAL){
+        vec3 a=kernel[0]*tile[y+REACH][x];
         for(int k=1;k<=radius;k++)
-            a+=kernel[k]*(tile[y+5-k][x]+tile[y+5+k][x]);
+            a+=kernel[k]*(tile[y+REACH-k][x]+tile[y+REACH+k][x]);
         imageStore(dest,origin+ivec2(x,y),shoulder(a));
     }
 }
