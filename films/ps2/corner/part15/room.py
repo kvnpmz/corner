@@ -8,10 +8,10 @@ import numpy as np
 
 from model import A, O, ease, pi
 
-TOP = 0.766
-EDGE = 0.318
+TOP = 0.7655
+EDGE = 0.2305
 DEPTH = 1.01 - EDGE
-HALF = 0.98
+HALF = 3.68
 TABLE_Z = EDGE + DEPTH / 2
 BENCH_Z = -0.07
 APRON = 0.678

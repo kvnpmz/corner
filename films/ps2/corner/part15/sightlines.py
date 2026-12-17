@@ -9,6 +9,7 @@ from readings import OUT, sound
 from characters.bones import CAST
 
 EYES = {k: np.load(CAST/registry.lookup(k).DESIGN["head"])["eye"] for k in "MG"}
+EYES["O"]=EYES["G"]
 
 
 def landmarks(k, f, row):
@@ -19,35 +20,21 @@ def landmarks(k, f, row):
     return centre, ray, a
 
 
-def holds(rows):
-    measures = {}
-    for k, other, spans in [("M","G",[(80,110),(198,208),(268,272)]),
-                             ("G","M",[(33,65),(155,166),(247,277)])]:
-        samples = []
-        for start, end in spans:
-            for f in range(start, end):
-                pt, ray, pose = landmarks(k, f, rows[k][f])
-                target = landmarks(other, f, rows[other][f])[0]
-                angle = np.degrees(np.arccos(np.clip(ray @ norm(target-pt),-1,1)))
-                if pose["blink"] < .25:
-                    samples.append((f, round(float(angle),3)))
-        measures[k] = dict(median=float(np.median([d for _,d in samples])),
-                           worst=max(samples,key=lambda x:x[1]), samples=samples)
-    return measures
-
-
 def check(movie):
     play.data()
-    study = movie.resolve().parents[1] if movie.parent.name == "look" else OUT
-    before = holds(json.loads((study/"early/inputs/part15/animation.json").read_text())["actors"])
-    current = holds(play.curves)
-    for k in "MG":
-        print(k,"angular deviation (degrees), workprint to look",before[k]["median"],
-              current[k]["median"],"worst",current[k]["worst"])
-        assert current[k]["median"] < 7 and current[k]["worst"][1] < 14
-    sound.dump(movie.parent/"checks/sightlines.json",dict(
-        sha256=sound.digest(movie), workprint=before, look=current, unit="degrees"))
-
-
+    samples={}
+    # The signal travels over radio. Check physical looks at the wet leg, faucet, door and officer.
+    for name,k,f,target in [("trousers","M",530,[-.10,.76,.19]),("sensor","M",1067,[.461,.99,.61]),
+                             ("door","M",780,[-.34,1.52,-1.11]),("officer","G",1657,landmarks("O",1657,play.curves["O"][1657])[0])]:
+        pt,ray,pose=landmarks(k,f,play.curves[k][f])
+        angle=float(np.degrees(np.arccos(np.clip(ray @ norm(target-pt),-1,1))))
+        samples[name]=dict(frame=f,angle=angle,eye=pt.tolist(),ray=ray.tolist())
+    print(samples)
+    sound.dump(OUT/"candidate/sightlines.json",dict(sha256=sound.digest(movie),samples=samples,unit="degrees"))
+    assert samples["trousers"]["ray"][1]<-.65
+    assert samples["sensor"]["ray"][1]<-.55
+    assert samples["door"]["ray"][0]<-.87
+    assert samples["officer"]["angle"]<16
+    print("PASS looks")
 if __name__=="__main__":
     check(Path(sys.argv[1]))

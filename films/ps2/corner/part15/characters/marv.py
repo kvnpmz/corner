@@ -1,9 +1,4 @@
-"""Marv: the rigged man of the Afterrain V4 study, as the study painted and built him.
-
-Head, face paint, hair, skin, hands and skeleton are the study's own and are not touched here.
-What is his from the series: the red eyes with his iris, the petrol pinstripe suit with the
-dried icing, the "NO PLANS TODAY" tie and the gold paper crown.  No ring.
-"""
+"""Marv, in the ivory dinner suit. His face, skeleton and eye maps come from the V6 study."""
 
 from model import rx, rz
 from characters import men, suit
@@ -16,14 +11,15 @@ DESIGN = dict(
     hair=None, hand="bb774b",
     band=dict(colour="d9ccb0", tile=(2.82, 0.57), tones=[0.70, 0.97, 1.04, 0.94, 0.84]),
     seat="c9c9c9", legs="ffffff", seat_tile=(3.0, 0.65), legs_tile=(2.0, 3.8),
-    shoes=["16130f", "17130f", "2b1d16", "4f3020", "44291c", "3a231a", "2b1b17", "241612"],
+    shoes=["060817", "0e0e14", "181617", "252128", "17181c", "12121a", "211c21", "121112"],
 )
 CROWN = dict(centre=(-3.0, 93.0, -6.0), tilt=rz(-9.0) @ rx(-7.0))
 
 
 def paint(key):
     men.shared()
-    men.wear(key, suit.MARV)
+    from characters import formal
+    men.wear(key, formal.DINNER)
     return dict(eye=men.series_eye(key), bind=dict(portrait="paint", cloth=key + "weave", skin="flesh", key=key + "key"))
 
 

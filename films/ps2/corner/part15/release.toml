@@ -1,8 +1,6 @@
-# Forked from part14/release.toml by corner fork on 2026-12-16: release wiring only.
-# Not copied: the title, Part 14 assertions (frames, takes, captions, words),
-# clip ranges and iteration stamps. Add Part 15 checks once its story exists.
-
+# Open Channel • local review and release configuration
 [verify]
+checker = "out/part15/verification/channel/checker/video_check.py"
 checker_shared = "/workspace/tools/video_check.py"
 video_check = ["sh", "part15/run", "{checker}", "part15", "--root", "{root}", "--force"]
 video_check_deep = ["sh", "part15/run", "{checker}", "part15", "--root", "{root}", "--force", "--deep"]
@@ -49,14 +47,61 @@ required = true
 command = ["sh", "part15/run", "part15/sightlines.py", "{master}"]
 
 [pack]
-extra_sources = ["out/part15/compare.json", "out/part15/ensemble.json", "out/part15/trials.json"]
+# The cast uses painted maps, fonts and fitted arrays. Both voice banks
+# are listed in verification/channel/options.json with their SHA-256 values.
+extra_dirs = ["media/cast_part15"]
+extra_sources = [
+  "PRODUCTION_RULES.md", "episodes/series-state.md",
+  "out/part15/render.json", "out/part15/verification/channel/take-decisions.json",
+  "out/part15/channel.srt",
+  "audio/vo/cache/jean-46dca364e7ee138c7f073870.wav",
+  "audio/vo/cache/javert-7e102dd152288fd46b626674.wav",
+  "audio/vo/cache/jean-38fc6331d23577d1581fdb26.wav",
+  "audio/vo/cache/javert-c8d82e3ed17c9aeace4a98c4.wav",
+  "audio/vo/cache/jean-9428212e424e0f53d7a3a472.wav",
+  "audio/vo/cache/jean-6818037b6a9a85984008fea9.wav",
+  "audio/vo/cache/jean-cca871f3e545955379786d76.wav",
+  "audio/vo/cache/jean-845d2aefade840b8f94973b9.wav",
+  "audio/vo/cache/javert-77608a71e9475dda8a9cee28.wav",
+  "audio/vo/cache/jean-b1ef7b858dfc73ce47752d3d.wav",
+  "audio/vo/cache/javert-cc89916818519bd0130580a9.wav",
+  "audio/vo/cache/jean-d245d5460318f4f1696b6ec7.wav",
+  "audio/vo/cache/jean-2f68172be259142cc6496024.wav",
+  "audio/vo/cache/jean-e55e59c485755a4b534230c2.wav",
+  "audio/vo/cache/javert-5221663651a3fbdb73c5f5fe.wav",
+  "audio/vo/cache/jean-55c8b2f853d38d8a7c91a9ec.wav",
+  "audio/vo/cache/javert-5c1c48344144af72eb3f0d60.wav",
+  "audio/vo/cache/jean-87c9745687c8c026a2d21626.wav",
+  "audio/vo/cache/jean-afc58bd640065a5b6ddac29b.wav",
+  "audio/vo/cache/fantine-7490a7aa0cb6c6ccb0350d54.wav",
+  "audio/vo/cache/jean-bbd35f3995925e093b8f3855.wav",
+  "audio/vo/cache/javert-4f6ae2d5d553e2c0e22ffad7.wav",
+  "audio/vo/cache/jean-d1355555b571cf4219ec470e.wav",
+  "audio/vo/cache/javert-a9f496a01702fa7d9c27b23a.wav",
+  "audio/vo/cache/jean-e7605d7995795d24a2bbf455.wav",
+  "audio/vo/cache/jean-f75efd80811a790511d893b5.wav",
+  "audio/vo/cache/jean-93bf4df57d7a19f69d691210.wav",
+  "audio/vo/cache/jean-26c24f310d2db4aac3d69340.wav",
+  "audio/vo/cache/javert-250d8d0626b72bdb7ae2e936.wav",
+  "audio/vo/cache/jean-13864a7a9c39a697db68d228.wav",
+  "audio/vo/cache/javert-7503753805025a7a8bb7fb8b.wav",
+  "audio/vo/cache/jean-a35ce08a3ea680e5c572b04a.wav",
+  "audio/vo/cache/jean-ff18d13e67974896ec0c9a73.wav",
+  "audio/vo/cache/jean-28d94c9bfb56a8fbf5ac61a2.wav",
+  "audio/vo/cache/javert-bac290f73d5507f8b753d8e6.wav",
+  "audio/vo/cache/jean-6f1d9c7523aa9d96980da6ab.wav",
+  "audio/vo/cache/javert-102dd80f21803f355dba7dff.wav",
+  "audio/vo/cache/jean-6dc0aabd84bdc2bac98e5d55.wav",
+  "audio/vo/cache/jean-62ea8db2bea76d2378c8c92d.wav",
+  "audio/vo/cache/cosette-0c940764f40827e65b75ef18.wav",
+]
 
 [rebuild]
 commands = [
   ["sh", "-ec", "test -f input-manifest.json && test ! -e engine && test ! -e out/part15.mp4 && test ! -e out/part15/candidate.mp4"],
   ["bash", "build_part15.sh", "prep"],
-  ["sh", "part15/run", "out/part15/checker/tools/video_check.py", "part15", "--root", ".", "--force"],
-  ["sh", "part15/run", "out/part15/checker/tools/video_check.py", "part15", "--root", ".", "--deep", "--force"],
+  ["sh", "part15/run", "out/part15/verification/channel/checker/video_check.py", "part15", "--root", ".", "--force"],
+  ["sh", "part15/run", "out/part15/verification/channel/checker/video_check.py", "part15", "--root", ".", "--deep", "--force"],
   ["sh", "part15/run", "part15/test_preflight.py", "-v"],
   ["sh", "part15/run", "part15/smoke.py"],
   ["sh", "part15/run", "part15/exhaustive.py"],

@@ -1,15 +1,8 @@
-// Part 15 materials for the V4 light pass (see engine/light.glsl).
-//   11   Gus's face and throat: the study's fit and blend with his own paint
-//   15   the series eye: the Part 14 texture as painted, unlit
-//   17   a suit: weave on the cloth chart, painted front over it by the key map
-//   18   tie      19   paper crown and stones      -10   the room
+// Open Channel. Fixture, glass, tile and cloth response under three light rigs.
 uniform sampler2D key;
-uniform vec3 mugA,mugB;
-uniform vec4 restA,restB,restC,restD;
-
+uniform int place,artist;
+uniform float surge;
 const vec3 TAN=vec3(.47,.50,.55);
-const float TOP=TABLE_TOP;
-
 vec3 gusFace(vec3 base,vec3 rest) {
     // The study's landmark fit, unchanged: his portrait was painted over the study's.
     float x=abs(rest.x),y=rest.y,z=rest.z;
@@ -77,28 +70,85 @@ vec3 gusFace(vec3 base,vec3 rest) {
     return mix(tone,skinTint*vec3(.73,.72,.66),throat)*TAN;
 }
 
-int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
-    if(id==-10){
-        // The study's saloon light: slatted warmth across the walls, soft pools under things.
-        float stripe=smoothstep(-.8,.65,sin(3.82*(pos.x+.28*pos.z-.32*pos.y)+.65));
-        float wall=.77+.12*stripe+.095*n.y-.074*n.x+.095*n.z;
-        c*=mix(vec3(.81,.8,.89),vec3(1.22,1.08,.94),stripe)*wall;
-        if(abs(pos.y)<.002){
-            float shadow=.62*zone(pos.xz,vec2(0.,TABLE_Z),vec2(TABLE_HALF*1.05,.52))
-                        +.46*zone(pos.xz,vec2(0.,BENCH_Z),vec2(TABLE_HALF*.9,.34));
-            c*=max(.22,1.-shadow);
-        }
-        if(abs(pos.y-TOP)<.001){
-            float shadow=.53*zone(pos.xz,mugA.xz+vec2(.026,0.),vec2(.086,.061))
-                        +.53*zone(pos.xz,mugB.xz+vec2(.026,0.),vec2(.086,.061));
-            shadow+=restA.w*zone(pos.xz,restA.xz+vec2(.02,-.01),vec2(.085,.095))*exp(-14.*max(0.,restA.y-TOP-.03));
-            shadow+=restB.w*zone(pos.xz,restB.xz+vec2(.02,-.01),vec2(.085,.095))*exp(-14.*max(0.,restB.y-TOP-.03));
-            shadow+=restC.w*zone(pos.xz,restC.xz+vec2(.02,-.01),vec2(.085,.095))*exp(-14.*max(0.,restC.y-TOP-.03));
-            shadow+=restD.w*zone(pos.xz,restD.xz+vec2(.02,-.01),vec2(.085,.095))*exp(-14.*max(0.,restD.y-TOP-.03));
-            c*=max(.4,1.-shadow);
-        }
-        return -1;
+
+float rand2(vec2 xy){return fract(sin(dot(xy,vec2(12.9898,78.233)))*4375.545);}
+vec3 wetWindow(vec2 q){
+    float h=rand2(vec2(floor(q.x*4.),1.));
+    float low=1.-smoothstep(.15,.16,q.y-1.6-h*1.1);
+    float lane=rand2(floor(q*vec2(18.,12.)));
+    float lamp=step(.73,lane)*step(.4,fract(q.x*18.))*step(.4,fract(q.y*12.));
+    float x=floor(q.x*95.-q.y*11.);
+    float streak=fract(q.y*2.7+time*(1.9+rand2(vec2(x,5.)))+x*.102);
+    vec3 sky=mix(vec3(.045,.126,.26),vec3(.257,.464,.653),smoothstep(.05,3.8,q.y));
+    return mix(sky,vec3(.046,.089,.148)+lamp*vec3(.765,.48,.21),low)+
+         vec3(.54,.82,1.)*(surge*.94+.24*smoothstep(.86,1.,streak)*step(.64,rand2(vec2(x,14.))));
+}
+vec3 world(int id,vec3 c,vec3 n,vec3 v) {
+    vec2 q=vec2(pos.x+pos.z,pos.y);
+    float f=time*30.;
+    if(id==-13) return wetWindow(q);
+    if(id==-12){
+        if(place==0) return c*(mix(1.54,.18+surge*.52,smoothstep(148.,165.,f)));
+        return c*1.5;
     }
+    if(id==-18){
+        vec2 st=vec2(pos.x,pos.y);
+        float bar=floor(31.*st.x);
+        float vu=.04+.103*abs(sin(bar*1.63+time*5.));
+        return c+vec3(.13,.73,.68)*step(.25,fract(31.*st.x))*step(abs(st.y-.88),vu);
+    }
+    if(id==-17){
+        vec2 t=pos.xy;
+        float grid=step(.97,fract(t.x*11.))+step(.97,fract(t.y*13.));
+        float r=length((t-vec2(-.49,2.38))*vec2(.55,1.));
+        float line=step(.95,fract(r*7.));
+        float wave=1.-smoothstep(.006,.018,abs(t.y-2.37-.14*sin(t.x*9.+time)-.024*sin(t.x*143.)));
+        float spot=step(.985,rand2(floor(t*vec2(21.,60.))))*step(.4,fract(t.x*21.));
+        return c*.63+vec3(.087,.68,.71)*(.23*grid+.43*line+.31*wave)+spot*vec3(.97,.28,.13);
+    }
+    if(id==-16)return c;
+    float floorLight=1.;
+    if(id==-15 || (place==1 && pos.y<.003)){
+        float x=pos.x+.345;
+        float reach=pos.z+1.12;
+        float lit=(1.-smoothstep(.45,.5,abs(x)))*exp(-2.2*max(0.,reach));
+        for(int i=0;i<4;i++){
+            float s=float(i);
+            float walk=smoothstep(668.+10.*s,687.+10.*s,f);
+            float a=-.297+.185*s+.064*floor(s*.5)+.028*sin(3.*s);
+            float foot=abs(x-a-(1.-walk)*1.24-.12*reach);
+            lit*=.045+.955*smoothstep(.038,.061+.065*abs(reach),foot);
+        }
+        if(id==-15) return c*(.04+1.65*lit);
+        c+=lit*vec3(1.,.51,.18);
+        floorLight=1.-.77*zone(pos.xz,vec2(0.,.05),vec2(.31,.38))-.65*zone(pos.xz,vec2(.53,.48),vec2(.29,.27));
+    }
+    if(id==-14){
+        vec2 g=(abs(n.y)>.6?pos.xz:q)*vec2(3.2,3.2);
+        vec2 tile=fract(g);
+        c*=.81+.28*rand2(floor(g));
+        c*=.68+.32*smoothstep(.0,.018,min(tile.x,tile.y));
+        c+=.054*sin(q.y*31.+4.*sin(q.x*12.)+3.*sin(q.y*20.+q.x*18.));
+    }
+    float shine=pow(max(0.,dot(normalize(v+vec3(.8,.41,.42)),n)),18.);
+    float up=.77+n.y*.14+n.x*.16;
+    float gold=id==-11?1.:0.;
+    if(place==0){
+        float bright=mix(1.,.24,smoothstep(148.,164.,f));
+        return up*c*(vec3(.41,.36,.48)+vec3(1.03,.82,.59)*bright*(.61+.23*sin(pos.z*4.15)+.25*n.y)+surge*vec3(.31,.52,.78))
+               +shine*.36*gold*bright;
+    }
+    if(place==1){
+        float streak=.5+.5*cos(6.6*pos.x+3.*pos.y+1.83*pos.z);
+        vec3 light=vec3(.28,.45,.69)+vec3(.17,.18,.27)*streak+vec3(.42,.64,.78)*surge;
+        light+=vec3(.38,.17,.041)*smoothstep(.36,1.18,-pos.z);
+        float warm=zone(q,vec2(-1.07,1.01),vec2(.42,.26));
+        light+=vec3(1.1,.55,.13)*warm;
+        return c*light*up*max(.15,floorLight)+(.11+.45*gold)*shine*vec3(.64,.89,1.);
+    }
+    return c*vec3(.63,.83,1.13)*(.53+.33*n.y+.09*sin(pos.x*8.))+.18*shine;
+}
+int fabric(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
     if(id==11){
         c=gusFace(mapAt(tex,uv),col);
         float inside=(1.-smoothstep(95.,97.3,col.z))*(1.-smoothstep(2.4,4.,abs(col.y+69.8)))
@@ -124,13 +174,50 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         c=col.z*mix(mapAt(cloth,col.xy)*shade,mapAt(tex,uv),cover);
         return 2;
     }
-    if(id==18) return 2;
-    if(id==19){
-        // Paper: a soft sheen outside, the shade of its own hollow inside.  Stones keep theirs.
-        vec3 l=normalize(vec3(-.5,.84,.64));
-        c*=.92+.5*pow(max(0.,dot(normalize(l+v),n)),9.);
-        if(tag<19.2 && !gl_FrontFacing) c*=vec3(.58,.5,.44);
-        return 8;
+
+    if(id==21){
+        c=portrait21(mapAt(tex,uv),col);
+        float inside=(1.-smoothstep(95.,97.3,col.z))*(1.-smoothstep(2.4,4.,abs(col.y+69.8)))
+                    *(1.-smoothstep(15.,23.,abs(col.x)))*smoothstep(75.,86.,col.z);
+        c=mix(c,vec3(.155,.056,.046),inside*smoothstep(.03,.24,speech));
+        return 1;
     }
-    return 0;
+    return id>=20?id-20:id;
+}
+int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
+    if(id<=-10){c=world(id,c,n,v);return -1;}
+    int mat=fabric(id,c,n,v,loc);
+    if(artist==2 && id==11){
+        c*=vec3(1.54,1.32,1.29);
+        float high=zone(vec2(abs(col.x),col.y),vec2(31.,8.),vec2(29.,9.))*smoothstep(55.,72.,col.z);
+        c=mix(c,vec3(.31,.143,.204),high*.76);
+        float lips=zone(vec2(col.x,col.y),vec2(0.,-69.4),vec2(27.,8.5))*smoothstep(76.,89.,col.z);
+        c=mix(c,vec3(.54,.054,.084),lips*1.36);
+    }
+    if(place==0 && time<5.16){
+        c*=vec3(.93,.88,.84)+vec3(.25,.13,.05)*cos(pos.z*4.);
+    }else if(place==1 || place==0){
+        if(id==28 && pos.y<.95 && pos.z>.088 && pos.y>.23){
+            vec2 p=pos.xy;
+            float stain=length((p-vec2(-.085,.794))*vec2(8.5,5.1));
+            stain=min(stain,length((p-vec2(.064,.84))*vec2(10.,7.53)));
+            stain=min(stain,length((p-vec2(-.124,.633))*vec2(20.,6.6)));
+            float grain=sin(79.*p.x+sin(28.*p.y)*3.)*.076+sin(144.*p.y-104.*p.x)*.036;
+            float spread=smoothstep(14.86,17.33,time);
+            float mask=(1.-smoothstep(-.05,.05,stain-spread+grain))*spread;
+            mask=max(mask,step(.945,rand2(floor(p*240.)))*spread*(1.-smoothstep(.93,1.65,stain)));
+            c*=mix(vec3(1.),vec3(.32,.43,.485),mask);
+        }
+        float rim=pow(1.-max(0.,dot(n,v)),2.);
+        float window=max(0.,dot(n,normalize(vec3(.95,.44,.38))));
+        vec3 blue=vec3(.26,.401,.645)+window*vec3(.38,.38,.38);
+        blue+=surge*vec3(.265,.33,.41);
+        float back=max(0.,dot(n,normalize(vec3(-.92,.1,-.28))));
+        if(mat==1 || mat==5)blue+=vec3(.194,.086,.013);
+        if(id!=15)c=c*blue+rim*vec3(.13,.21,.34)+vec3(.44,.19,.075)*back;
+    }else{
+        float screen=max(0.,dot(n,normalize(vec3(.37,-.44,.69))));
+        if(id!=15)c=c*(vec3(.72,.81,.997)+vec3(.09,.18,.12)*screen)+vec3(.031,.084,.093)*screen;
+    }
+    return mat;
 }

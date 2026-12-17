@@ -28,7 +28,7 @@ def check(path):
 
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT/"look/table.srt"
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT/"channel.srt"
     report = check(path)
     dest = path.parent/"checks" if len(sys.argv) > 1 else V
     sound.dump(dest/"captions.json", report)

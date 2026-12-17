@@ -205,7 +205,7 @@ class Encoder(unittest.TestCase):
 
 class Rules(unittest.TestCase):
     def test_cast(self):
-        self.assertEqual(set(registry._registered),set("MG"))
+        self.assertEqual(set(registry._registered),set("MGO"))
         self.assertIsNone(registry.lookup("H"))
         with self.assertRaises(ValueError):
             registry.register("M",registry.lookup("M"))

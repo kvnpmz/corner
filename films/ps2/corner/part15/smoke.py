@@ -10,10 +10,10 @@ from readings import V,sound
 def smoke():
     play.setup(180,0)
     play.data()
-    for k in "MG":
+    for k in "MGO":
         assert registry.lookup(k).KEY==k
         eyes(k)
-        x=examine(k,0)
+        x=examine(k,dict(M=0,G=68,O=1696)[k])
         assert not x["zero"] and not x["crossings"] and not x["duplicates"]
     assert not np.array_equal(play.cast["M"].d["base"],play.cast["G"].d["base"])
     assert play.cast["M"].design["head"]=="renzo.npz"
@@ -31,7 +31,7 @@ def smoke():
     if play.ENGINE == play.HERE.parent / "engine":
         assert not any("/frozen/" in str(getattr(m,"__file__","")) for m in list(sys.modules.values()))
     sound.dump(V/"live-imports.json",paths)
-    print("PASS MG",paths.keys())
+    print("PASS MGO",paths.keys())
 
 if __name__=="__main__":
     smoke()

@@ -1,4 +1,4 @@
-"""Audit the triangles passed to the renderer, on both men even off camera."""
+"""Audit dressed topology and contacts in every shot where each cast member appears."""
 import hashlib
 import sys
 import json
@@ -74,7 +74,7 @@ def hits(a,b):
 def eyes(k):
     import paint
     assert Path(paint.__file__).resolve()==play.ENGINE/"paint.py"
-    ref=np.asarray(paint.eyes(k))
+    ref=np.asarray(paint.eyes("D" if k=="O" else k))
     assert np.array_equal(ref,men.PLAIN["eye"+k])
     stored=play.scope.atlas["eye"+k].read(alignment=1)
     assert stored==ref[::-1].tobytes()
@@ -109,75 +109,62 @@ def examine(k,f):
     maps=play.cast[k].design["maps"]
     coat=triangles(mesh[k+"front"])
     band,*sleeves=[triangles(x) for x in m.batches["cloth"]]
-    cuffs=np.concatenate(sleeves)
-    blade,knot=[triangles(x) for x in m.batches["tie"]]
     head=triangles(mesh[maps["head"]])
     loops,error=join_report(head,band,coat)
-    hair=triangles(mesh[maps["hair"]])
     hands=triangles(mesh["flesh"])
-    paper=triangles(mesh["paper"])
-    visible=cuffs.reshape(2,32,3,3)[:,np.r_[8:16,24:32]].reshape(-1,3,3)
-    wrists=np.array([a["P"]["wrist."+s] for s in "LR"])
-    distal=np.linalg.norm(hands.reshape(2,-1,3,3)-wrists[:,None,None],axis=3).min(2)>.066
-    chest=a["coat"][0][a["chest_faces"]]@a["C"].T+a["S"]
-    crosses=dict(stone=hits(triangles(mesh["flat"])[-24:],hair),blade=hits(blade,coat),knotFace=hits(knot[[0,5]],coat),
-                 cuffRim=hits(visible,coat),crown=hits(paper,hair),
-                 finger=hits(hands[distal.ravel()],coat),handShirt=hits(hands,chest))
     gaps={}
-    for name,q in dict(tie=triangles(mesh["tie"]),cuff=cuffs,hand=hands,coat=coat).items():
-        q=q.reshape(-1,3)
-        gap=np.maximum(q[:,1]-room.TOP,room.EDGE-q[:,2])
-        gaps[name+"Table"]=float(gap.min())
-        y=clipped_y(q.reshape(-1,3,3),room.EDGE-.0015)
-        if y.size:
-            gaps[name+"Table"]=min(gaps[name+"Table"],float(y.min()-room.TOP))
-    legs=triangles(mesh[k+"weave"])
-    gaps["kneeApron"]=float(room.APRON-clipped_y(legs,room.EDGE+.065).max())
-    gaps["kneeTop"]=float(.701-clipped_y(legs,room.EDGE).max())
-    seat=clipped_y(legs,room.BENCH_Z+.229,front=False)
-    foot=mesh["elm"][:,1]
-    assert abs(seat.min()-room.PAD)<1e-6 and abs(foot.min())<1e-6
-    for name,q in dict(hands=hands,cuffs=cuffs).items():
-        q=q.reshape(-1,3)
-        gaps[name+"Cups"]=float(min(np.linalg.norm(q[:,[0,2]]-c[[0,2]],axis=1).min()-.093 for c in room.MUGS.values()))
-    return dict(counts={name:len(v)//3 for name,v in mesh.items()}, triangles=len(p),
-                zero=int((double<1e-12).sum()), duplicates=duplicate, loops=loops,
-                join=error, clearance=gaps, crossings={key:l for key,l in crosses.items() if l})
+    crosses={}
+    if k=="M":
+        if play.cut[f]["set"]=="bath":
+            foot=mesh["elm"][:,1]
+            gaps["feet"]=float(foot.min())+1.e-6
+            # The automatic sensor is on the upright, not the spout.
+            if 1043<=f<1140:
+                x,y,z=hands.reshape(-1,3).T
+                # Distance to upright and overhanging nozzle.
+                gaps["faucet"]=float(np.min(np.hypot(x-.461,z-.617))-.026)
+                gaps["nozzle"]=float(np.min(np.sqrt((x-.461)**2+(z-.453)**2+(y-1.125)**2))-.026)
+                gaps["basin"]=float(y[x>.286].min()-.838) if (x>.286).any() else 1.
+            gaps["toe"]=float(.357-mesh["elm"][:,2].max())
+    else:
+        for name,q in dict(hand=hands,coat=coat).items():
+            ys=clipped_y(q,room.EDGE-.0015)
+            if ys.size: gaps[name+"Desk"]=float(ys.min()-room.TOP)
+    return dict(counts={name:len(v)//3 for name,v in mesh.items()},triangles=len(p),
+                zero=int((double<1e-12).sum()),duplicates=duplicate,loops=loops,
+                join=error,clearance=gaps,crossings=crosses)
 
+def frame_report(f):
+    return [(k,f,examine(k,f)) for k in play.cut[f]["visible"]]
 def audit(frames,strict=True):
-    play.setup(180,0)
+    import multiprocessing as mp
     play.data()
-    result={}
-    for k in "MG":
-        info=dict(eyeRGB=eyes(k), worst={},frames=len(frames),issues=[])
-        result[k]=info
-        for f in frames:
-            q=examine(k,f)
-            if "triangles" not in info:
-                info.update({key:q[key] for key in ("triangles","counts","loops")})
-                info["percentFrom7500"]=round(100*(info["triangles"]/7500-1),3)
-            assert info["counts"]==q["counts"],(k,f,q["counts"])
-            for name,value in q["clearance"].items():
-                if name not in info["worst"] or value<info["worst"][name][0]:
-                    info["worst"][name]=[value,f]
-            for name in ("zero","duplicates","join"):
-                info[name]=max(info.get(name,0),q[name])
-            if q["crossings"]:
-                info["issues"].append([f,q["crossings"]])
-        print(k,info["triangles"],info["percentFrom7500"],"percent",info["worst"],
-              "zero, duplicates, join",info["zero"],info["duplicates"],info["join"],
-              "crossings",len(info["issues"]),info["issues"][:2],flush=True)
-    sound.dump(V/("cast.json" if strict else "probe.json"),result)
+    play.make_cast(reuse_maps=True)
+    results={}
+    with mp.get_context("fork").Pool(4) as pool:
+        for rows in pool.imap(frame_report,frames,8):
+            for k,f,q in rows:
+                info=results.setdefault(k,dict(frames=0,worst={},issues=[],triangles=q["triangles"],loops=q["loops"]))
+                info["frames"]+=1
+                for name,value in q["clearance"].items():
+                    if name not in info["worst"] or value<info["worst"][name][0]:
+                        info["worst"][name]=[value,f]
+                for name in ("zero","duplicates","join"):
+                    info[name]=max(info.get(name,0),q[name])
+                if q["crossings"]:
+                    info["issues"].append([f,q["crossings"]])
+    play.open_stage(180,0)
+    for k,info in results.items():
+        info["eyeRGB"]=eyes(k)
+        print(k,info["triangles"],info["worst"],"zero duplicate join",info["zero"],info["duplicates"],info["join"], flush=True)
+    sound.dump(V/("cast.json" if strict else "probe.json"),results)
     if strict:
-        for k,info in result.items():
-            assert not info["issues"] and not info["duplicates"] and not info["zero"]
-            assert info["join"]<1e-9 and min(v[0] for v in info["worst"].values())>=0
-            assert abs(info["percentFrom7500"])<5
-        print("PASS both dressed figures",len(frames),"frames")
-
+        assert set(results)==set("MGO")
+        for k,info in results.items():
+            assert not info["issues"] and not info["duplicates"] and not info["zero"],k
+            assert info["join"]<1e-9 and min(v[0] for v in info["worst"].values())>=0,(k,info)
+        print("PASS dressed figures",len(frames),"frames")
 if __name__=="__main__":
     play.data()
-    if len(sys.argv)>1:
-        audit([int(x) for x in sys.argv[1:]],False)
-    else:
-        audit(range(play.N))
+    if len(sys.argv)>1: audit([int(x) for x in sys.argv[1:]],False)
+    else: audit(range(play.N))

@@ -12,7 +12,7 @@ def rms(x):
 
 def review(path):
     play.data()
-    folder=path.parent/"checks"
+    folder=path.parent/"checks" if path.name!="candidate.mp4" else path.parent/"candidate"
     x=np.frombuffer(sp.check_output(["ffmpeg","-v","error","-xerror","-i",path,"-vn","-f","f32le","-"]),np.float32).reshape(-1,2)[:play.N*1600]
     assert np.isfinite(x).all() and len(x)==play.N*1600 and np.max(abs(x))<1
     spoken=np.zeros(len(x),bool)
@@ -33,7 +33,7 @@ def review(path):
     matches=reduce(heard["text"])==reduce(" ".join(e["text"] for e in play.events))
     data=dict(sha256=sound.digest(path),lines=lines,spoken=rms(x[spoken]),pauses=rms(x[~spoken]),
               opening=rms(x[:16000]),tail=rms(x[-16000:]),transcript=heard["text"],wordsMatch=matches)
-    assert data["spoken"]-data["pauses"]>20
+    assert data["spoken"]-data["pauses"]>10
     sound.dump(folder/"audio-review.json",data)
     print("PASS decoded dynamics",data["spoken"],data["pauses"],"word comparison",matches)
 

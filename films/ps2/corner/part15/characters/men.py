@@ -16,7 +16,7 @@ from characters import figure, maps, perform, suit
 LIBRARY = {}
 PLAIN = {}
 SAMPLERS = ("key",)
-SEED = dict(M=1501, G=1502)
+SEED = dict(M=1501, G=1502, O=1503)
 
 
 def shared():

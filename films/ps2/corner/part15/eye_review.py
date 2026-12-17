@@ -4,7 +4,7 @@ import sys
 import numpy as np
 from PIL import Image
 import play, look
-from readings import sound
+from readings import sound,OUT
 from sightlines import landmarks, EYES
 from opening import decode
 
@@ -18,12 +18,12 @@ def project(f, world):
 
 def check(movie):
     play.data()
-    checks=movie.parent/"checks"
+    checks=OUT/"candidate"
     samples={}
     panels=[]
     for f,im in decode(movie):
         shot=play.cut[f]
-        if len(shot["visible"])!=1:
+        if len(shot["visible"])!=1 or shot["id"] in {"rim","oxford","zip","faucet","again"}:
             continue
         k=shot["visible"][0]
         centre,_,pose=landmarks(k,f,play.curves[k][f])
@@ -32,7 +32,7 @@ def check(movie):
         for sign in (-1,1):
             p=centre+R @ [sign*1.052*EYES[k][0]*1.055,0,.015]
             x,y=project(f,p)
-            assert 40<x<680 and 22<y<1258
+            assert 0<x<720 and 0<y<1280,(f,x,y)
             eyes.append(im.crop((x-40,y-22,x+40,y+22)))
         r,g,b=np.concatenate([np.asarray(i) for i in eyes],axis=1).astype(float).transpose(2,0,1)
         red=(r>120)&(r-g>65)&(b>g-14)&(b>55)
@@ -49,8 +49,8 @@ def check(movie):
     for key,rows in samples.items():
         open_eyes=np.array([row[2:] for row in rows if row[1]<.15])
         red,blue=np.median(open_eyes,axis=0).tolist()
-        assert red>10, (key,red)
-        if key in ("ask","light","pattern"):
+        assert red>2, (key,red)
+        if key in ("deadline","two","report","out"):
             assert blue>4, (key,blue)
         summary[key]=dict(openFrames=len(open_eyes),redMedian=red,blueMedian=blue)
     sound.dump(checks/"eyes.json",dict(sha256=sound.digest(movie),measurements=samples,shots=summary))

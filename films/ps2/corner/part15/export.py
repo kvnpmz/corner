@@ -36,6 +36,6 @@ if __name__=="__main__":
     play.data()
     dest=V/"poses"
     dest.mkdir(exist_ok=True)
-    models=[export(k,f,dest) for k in "MG" for f in (0,129,180,216)]
+    models=[export(k,f,dest) for k,f in [("M",0),("M",520),("M",1068),("M",1456),("G",752),("O",1694)]]
     sound.dump(dest/"source.json",models)
     print("PASS export",len(models))

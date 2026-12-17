@@ -17,7 +17,7 @@ def verify():
     cams=json.loads((HERE/"cameras.json").read_text())["frames"]
     for f,(pos,aim,v) in enumerate(play.lenses):
         assert [play.cut[f]["id"],*pos,*aim,v]==cams[f]
-    srt=(OUT/"look/table.srt").read_text(encoding="utf-8")
+    srt=(OUT/"channel.srt").read_text(encoding="utf-8")
     assert srt==subtitles(e)
     times=[(int(m)*60+int(s))*1000+int(ms) for m,s,ms in re.findall(r'00:(\d\d):(\d\d),(\d\d\d)',srt)]
     exact=[r[k] for r in e for k in ("startSample","endSample")]
@@ -30,7 +30,7 @@ def verify():
         return x
     stems=[stem(k) for k in ("dialogue","atmosphere","foley","music")]
     assert np.array_equal(sum(stems),stem("premix"))
-    assert not stems[-1].any() and stems[1].any() and stems[2].any()
+    assert stems[-1].any() and stems[1].any() and stems[2].any()
     assert sp.check_output(["ffprobe","-v","error","-show_entries","stream=codec_name","-of","csv=p=0",folder/"mix.wav"],text=True).strip()=="pcm_s24le"
     active=np.zeros(len(stems[0]),bool)
     for line in e:

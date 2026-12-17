@@ -1,4 +1,35 @@
-# The Corner • series state after Part 14
+# The Corner • series state after Part 15
+
+**Part 15, “Open Channel”** is a standalone spy comedy. The master is `out/part15.mp4`
+with SHA-256 `bf6ab1b6c06f0b6b7c09b78140a9354c640e18fefff93791f06a28f8ce270e94`.
+See `part15/EPISODE.md`, `part15/SCRIPT.md` and `out/part15/captions.srt`.
+The film runs 58 seconds, with 1,740 frames at 30 fps, 35 shots and 20 dialogue cues.
+
+## The open channel
+
+Marv goes unnamed on screen. He promises Gus ten seconds away from a gala handoff.
+A blackout leaves him with wet ivory trousers and a dead automatic tap. Two people
+are listening at the door. He tries to buy time with tongue clicks at frames 1395 and 1456.
+
+At frames 1620–1668 the camera reveals the operations room. Gus turns toward the
+duty officer. She answers “The second one did” at frames 1680–1706. Hold on her
+through frame 1739. The film ends there. The handoff stays off screen.
+
+Marv wears an ivory dinner suit, black bow tie, red pocket square and earpiece.
+Gus wears plum check and the officer wears navy. Each has a headset.
+The agent, Gus and officer use jean, javert and fantine respectively.
+
+## Part 15 build and restore
+
+See `build_part15.sh`, `part15/run`, `part15/frozen/engine/` and `part15/release.toml`.
+For an isolated restore use the rebuild commands in the packaged release configuration
+inside `out/part15/Part-15-production.zip`. Compare the result with the approved hash
+above. See `out/part15/release/state.json`, `out/part15/verification/reproduction.json`
+and `out/part15/delivery/INDEX.md`.
+
+## Earlier storyline through Part 14
+
+The gala story leaves the wedding, portraits, ring and car threads below unchanged.
 
 **Part 14, “Family Style”** ends on Sunday morning at Golden Bay Asian Buffet, next door
 to the Rooster. See `part14/EPISODE.md` and `part14/SCRIPT.md`. The master is
@@ -8,7 +39,7 @@ It runs 59.067 seconds, with 1,772 frames at 30 fps, 37 shots and 20 dialogue cu
 Picture is 720 × 1280, 4× MSAA, BT.709 H.264 High, yuv420p. Sound is stereo AAC-LC
 at 48 kHz. Separate captions are in `out/part14/captions.srt`.
 
-## Ending and continuation
+### Part 14 ending and continuation
 
 Marv picks out the best piece of duck for Gus. Over brunch he remembers Destiny’s dad
 calling him son at the wedding, just before the fall through the cake. For two seconds
@@ -31,7 +62,7 @@ the club, the earlier act or the rest of the missing hours. Leave Destiny’s ru
 the rest of the car conversation and any commitment open. Tanner was last seen beside
 his girlfriend. The rumour is unconfirmed.
 
-## Objects and wardrobe
+### Part 14 objects and wardrobe
 
 Marv has a clean brow and dried icing on his petrol pinstripes. Gus wears plum check
 and no glasses. Both still wear their rumpled “NO PLANS TODAY” ties and gold paper
@@ -47,7 +78,7 @@ double at his. The borrowed navy jacket and ring engraved “Forever yours... Gu
 in the pink coupe’s trunk. See `part12/EPISODE.md` for the wedding and frames 1597–1769 of
 `out/part12.mp4` for the last exchange.
 
-## Build and restore
+### Part 14 build and restore
 
 Use `part14/animation.json`, `part14/cameras.json` and `part14/shots.json` for blocking,
 and `part14/performance.json` and `part14/approved.json` for timing and voices.

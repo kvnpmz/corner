@@ -67,6 +67,18 @@ Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned d
    encoded film and run episode-specific edit, eye and performance reviews. Run `corner verify N`
    (adds the reviews and the release preflight) and require `RESULT ok`.
 
+## Optional episode preflight rules
+
+Use `constraints(play, c)` in `partN/preflight.py` for any applicable contact, Foley sync, prop
+ownership, collision clearance, dialogue retiming, eyeline or cut continuity checks. Follow
+`/workspace/tools/video_check.md`. Supply episode measurements, windows and tolerances, list
+external dependencies in `inputs()` and keep existing properties and probes. Check that the normal
+and deep PASS lines report the expected `constraints=N`. An episode without this hook needs no edits.
+
+Use `corner check N` or `corner check N --deep` while iterating. After either fails,
+`corner check N --replay` diagnoses saved cases only. Rerun fresh verification after fixes.
+All existing exhaustive checks, reviews, listening, approval and release steps still apply.
+
 ## Waiting, logs and the five-minute tool timeout
 
 For any build, check or render, call `corner build N MODE --wait 240` (or `corner check N --deep`).

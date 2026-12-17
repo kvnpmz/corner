@@ -1,6 +1,6 @@
 # The Corner • start here
 
-Working root is `/workspace/films/ps2/corner`. Episodes use Python, ModernGL and FFmpeg. Part 14, “Family Style”, is the latest released episode. Its card is `part14/EPISODE.md`. The sole live development engine is `engine/`. Parts 10–14 each use their own immutable `partN/frozen/engine/` snapshot; Part 9, 8 and 7 stay pinned under `partN/core/`; Part 5 is a frozen fallback; keep `shared/` unchanged for Part 6.
+Working root is `/workspace/films/ps2/corner`. Episodes use Python, ModernGL and FFmpeg. Part 15, “Open Channel”, is the latest released episode. Its card is `part15/EPISODE.md`. The sole live development engine is `engine/`. Parts 10–15 each use their own immutable `partN/frozen/engine/` snapshot. Parts 9, 8 and 7 stay pinned under `partN/core/`. Part 5 is a frozen fallback. Keep `shared/` unchanged for Part 6.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, restore pointers) as the last edit before packing a locked release; delivery compares packed and live copies. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `out/partN/verification/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `PRODUCTION_RULES.md`.
 
@@ -45,15 +45,15 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
 
 Read `REPO_MAP.txt` before opening any source file, and run `python3 -B repo_map.py` if `python3 -B repo_map.py --check` fails.
 
-N = 14 for the released film. Import modules by their flat names. For development select the single project-root `engine/` explicitly in the runner, wrapper and every tool. All future episodes start there. A released episode resolves its own sealed engine and packaged dependencies. For Part 14 this is `part14/frozen/engine/`. `part14/run` selects it automatically. Follow `part14/release.toml` for the isolated build and checks. Keep the sealed engine read-only and unique to its own release. Stop if its snapshot is missing.
+For Part 15, `part15/run` selects `part15/frozen/engine/` automatically. Keep the sealed engine read-only. For development select the single project-root `engine/` explicitly in the runner, wrapper and every tool. Import modules by their flat names.
 
 | Need | Source |
 |---|---|
-| Run and restore | See `part14/{run,prepare.py,storage.py,release.toml}` and packaged `part14/frozen/release/corner-release`. Keep earlier releases on their original tools. |
-| Cast | `media/cast_sh2/{marv,gus,destiny}.glb` with original clips, `kit/glb.py` and `engine/{rig,players,paint,wardrobe,registry}.py`. Use the rigs for edits. Posed GLBs are inspection snapshots. |
-| Editorial | `part14/{board,cut,edit,readings,prepare}.py`, `engine/{sound,motion}.py`, `audio/mix_part14.py` and `part14/foley.py`. Takes are keyed by version, voice, delivery and alternate. |
-| Stage | `engine/stage.py` creates EGL, shadows and textures. `part14/{company,tailor,acting,business,bay,play}.py` handle cast adaptation, clothing, performance, inventory, set, cameras, focus, lighting and the handoff. |
-| Review | `engine/{encode,review,check,snapshot}.py`, `part14/{preflight,smoke,gates,exhaustive,inspect_edit,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
+| Run and restore | See `part15/{run,prepare.py,storage.py,release.toml}` and packaged `part15/frozen/release/corner-release`. Use the commands in the release configuration for the isolated build. |
+| Cast | See `media/cast_part15/`, `part15/roster.py` and `part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
+| Editorial | `part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `audio/mix_part15.py`. Takes are keyed by version, voice, delivery and alternate. |
+| Stage | `part15/{locations,room,play,table_render}.py`, `part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
+| Review | `engine/{encode,check,presets}.py`, `part15/{preflight,smoke,gates,exhaustive,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
 | Historical | `part5/` and `RESTORE_PART5.md` preserve the original car and curb. Only its graphics bindings in `part5/lib` enter the current build. |
 
 **Adding a character.** Register explicitly in the episode roster before generating voices or rendering. `engine/registry.py` validates every callable and its arity together, names the ID, module and missing operations and rejects duplicates. `part12/roster.py` retains Skip (T) and Tanner (X) and adds Mom (Y), Dad (Q) and the groom (H) from `part12/characters/{mother,father,husband}.py`. M, G, D and the other unregistered actors follow the existing route. Keep episode blocking, cameras, sets and music in the episode.
@@ -70,14 +70,14 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-Latest released episode: Part 14, “Family Style”. See `part14/EPISODE.md` and
-`episodes/series-state.md`. Master `out/part14.mp4`, SHA-256
-`40c8ee6160e5a633233d0332438e27c10754d625d9b6325af718ff2ac492f149`, script `part14/SCRIPT.md`.
-On Sunday at Golden Bay each man invents a birthday for the other. The shutter frames are
-1323 and 1698. In frames 1706–1771 Gus pockets the two-crown print while Marv shields the
-one-crown print from duck sauce. Both still wear crooked crowns. Neither thanks the other.
-The encore, missing hours after the wedding, Destiny’s run and the car conversation stay open.
-The ring and borrowed jacket remain in the locked coupe. Dad has his glasses.
-Build with `build_part14.sh` and `part14/release.toml`. Restore from the instructions in
-`out/part14/Part-14-production.zip`. See `out/part14/release/state.json` and
-`out/part14/delivery/INDEX.md`. Earlier notes are in `episodes/FILMMAKING-ARCHIVE.md`.
+Latest released episode: Part 15, “Open Channel”. See `part15/EPISODE.md` and
+`episodes/series-state.md`. Master `out/part15.mp4`, SHA-256
+`bf6ab1b6c06f0b6b7c09b78140a9354c640e18fefff93791f06a28f8ce270e94`, script `part15/SCRIPT.md`.
+Standalone spy comedy. At a gala, the tuxedoed agent promises Gus he needs ten seconds.
+The blackout strands him in a washroom. The automatic tap fails. The entire operations
+room hears his two tongue clicks. In frames 1620–1668 Gus turns to the duty officer.
+She answers in frames 1680–1706. Cut on her professional expression at 1739.
+Part 14’s wedding, family portraits, ring and car threads are unaffected.
+Build with `build_part15.sh` and `part15/release.toml`. Restore from the instructions in
+`out/part15/Part-15-production.zip`. See `out/part15/release/state.json` and
+`out/part15/delivery/INDEX.md`. Earlier notes are in `episodes/FILMMAKING-ARCHIVE.md`.

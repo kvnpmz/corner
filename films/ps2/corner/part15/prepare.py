@@ -14,9 +14,12 @@ def subtitles(events):
     return "\n".join(f'{i}\n{stamp(e["startSample"])} --> {stamp(e["endSample"])}\n{e["text"]}\n' for i,e in enumerate(events,1))
 
 def tracks(events, n):
-    art = {k:np.zeros((n,4)) for k in "MG"}
+    art = {k:np.zeros((n,4)) for k in "MGO"}
     for e in events:
         art[e["speaker"]][e["start"]:e["end"]] = sound.shapes(sound.wav(e["path"]))
+    from board import CLICKS
+    for f in CLICKS:
+        art["M"][f-4:f+4,2]=[.1,.4,.7,1.,1.,.6,.25,0.]
     actors = {k:[performance(k,f,events,v).tolist() for f,v in enumerate(track)] for k,track in art.items()}
     return {k:v.tolist() for k,v in art.items()}, actors
 
@@ -32,5 +35,5 @@ if __name__=="__main__":
     for name,value in dict(performance=events,shots=board,articulation=art,
                            animation=dict(columns=COLUMNS,actors=actors),cameras=dict(frames=cams)).items():
         sound.dump(HERE/(name+".json"),value)
-    (OUT/"look/table.srt").write_text(subtitles(events),encoding="utf-8")
+    (OUT/"channel.srt").write_text(subtitles(events),encoding="utf-8")
     print("PASS conform", len(cams), "frames")

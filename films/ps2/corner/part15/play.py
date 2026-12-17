@@ -1,16 +1,12 @@
-"""Stage and draw the Part 15 look test: Marv and Gus at a table, in the V6 look.
-
-`setup` paints and casts the registered men, builds the room and opens the engine's `look.Look`
-with the episode's materials.  `draw` poses both men from their rows and returns one finished
-frame.  The performance itself is in `acting.py`.
-"""
+"""Part 15, Open Channel. One render surface, three independently lit sets."""
 import os
 from pathlib import Path
 
 import look
 import model
 import registry
-import room
+import room, locations
+from characters import formal
 import roster
 from characters import men
 from model import Mesh
@@ -19,7 +15,11 @@ HERE = Path(__file__).resolve().parent
 ENGINE = roster.ENGINE
 for module in (look, model, registry):
     assert Path(module.__file__).resolve().parent == ENGINE, module
-EPISODE = room.DEFINES + (HERE / "characters/episode.glsl").read_text()
+# The renderer passes the actual tag into its portrait / throat blend.
+# Reuse the live function with the local face offset so both neck rings still match.
+light=(ENGINE/"light.glsl").read_text()
+face=light[light.index("vec3 face("):light.index("// An episode may paint")].strip()
+EPISODE=face.replace("vec3 face(","vec3 portrait21(").replace("tag-1.","tag-21.")+"\n"+(HERE/"characters/episode.glsl").read_text()
 
 
 def setup(width=720, samples=4):
@@ -41,12 +41,14 @@ def make_cast(*, reuse_maps=False):
         materials = map_cache.load(signature)
         if materials is not None:
             cast = {k: registry.lookup(k).cast(k, materials[k]) for k in roster.order}
+            for k in "MG": formal.fit(cast[k])
             return True
     men.shared()
 
     def build(key):
         module = registry.lookup(key)
-        return module.cast(key, module.paint(key))
+        man=module.cast(key,module.paint(key))
+        return formal.fit(man) if key in "MG" else man
 
     with ThreadPoolExecutor(len(roster.order)) as pool:
         cast = dict(zip(roster.order, pool.map(build, roster.order), strict=True))
@@ -63,10 +65,7 @@ def open_stage(width, samples):
     scope = look.Look(width, deliver=width, samples=samples, episode=EPISODE, samplers=men.SAMPLERS,
                       tiled=not os.getenv("CORNER_UNTILED"), once=samples == 4)
     men.upload(scope)
-    still = Mesh()
-    room.make(still)
-    packed = still.pack()
-    fixed = scope.upload(packed, compact=all((v[:, 11] == -10).all() for v in packed.values()))
+    fixed={k:scope.upload(locations.build(k)) for k in ("hall","bath","desk","room")}
     return scope
 
 
@@ -96,7 +95,8 @@ def render(f):
 def person(key, row, frame, batch_type=Mesh):
     """One man posed and drawn into his own batch."""
     module = registry.lookup(key)
-    p = room.hooks(module.pose(row, frame))
+    p = module.pose(row, frame)
+    if key!="M": p=room.hooks(p)
     batch = batch_type()
     module.build(batch, cast[key], p)
     module.dress(batch, cast[key], p)
@@ -106,17 +106,27 @@ def person(key, row, frame, batch_type=Mesh):
 def draw(rows, frame, camera, only=None, room_visible=True):
     layers, common, poses = prepare(rows, frame, only)
     if room_visible:
-        layers.append(dict(draws=fixed))
+        layers.append(dict(draws=fixed[cut[frame]["set"]]))
     return scope.render(layers, camera, common), poses
 
 
 def prepare(rows, frame, only=None, *, batch_type=Mesh):
-    """CPU side of draw. Both men are always posed for the table shadows."""
+    """Mesh work also runs in forked workers, before any graphics context exists."""
+    from motion import pulse
+    scene=cut[frame]["set"]
     poses, layers = [], []
-    for key in roster.order:
-        p, batch = person(key, rows[key], frame, batch_type)
+    for key in cut[frame]["visible"] if only is None else only:
+        p,batch=person(key,rows[key],frame,batch_type)
         poses.append(p)
-        if only is None or key in only:
-            layers.append(dict(mesh=batch.pack(), bind=cast[key].bind, uniforms=dict(anchor=p["S"], speech=p["talk"])))
-    common = dict(cabin=2, mode=0, time=frame / 30, **room.uniforms(poses))
-    return layers, common, poses
+        mesh=batch.pack()
+        for name,vertices in mesh.items():
+            tags=vertices[:,11]
+            # Hand off standard material classes to the local lighting pass.
+            tags[(tags>=0)&(tags<10)]+=20
+        layers.append(dict(mesh=mesh,bind=cast[key].bind,uniforms=dict(anchor=p["S"],speech=p["talk"],artist="MGO".index(key))))
+    m=Mesh()
+    locations.motion(m,frame,scene)
+    if m.batches: layers.append(dict(mesh=m.pack()))
+    surge=max(pulse(frame,f,w) for f,w in [(151,8),(178,7),(342,8),(511,6),(523,8),(763,5),(1137,7),(1370,4)])
+    common=dict(cabin=2,mode=0,time=frame/30,place={"hall":0,"bath":1,"desk":2,"room":2}[scene],surge=surge)
+    return layers,common,poses

@@ -118,7 +118,7 @@ def images(scope, scenes, depth, *, packed_rgb=False):
         for expected, (frame, layers, common) in enumerate(scenes):
             assert frame == expected
             buf = buffers[frame % depth]
-            layers.append(dict(draws=play.fixed))
+            layers.append(dict(draws=play.fixed[play.cut[frame]["set"]] if isinstance(play.fixed,dict) else play.fixed))
             scope.render(layers, play.lenses[frame], common, readback=buf)
             flush()
             pending.append((frame, buf))
@@ -221,15 +221,14 @@ def main(mode, label=None):
             raise ValueError("Rebuild requires the isolated restore and its sealed engine")
         dest = OUT
         movie = dest / "candidate.mp4"
-    elif mode in ("look", "workprint"):
-        # A named study gets both sizes under verification without replacing prior outputs.
-        if label is not None and not label.isidentifier():
-            raise ValueError("Invalid study name")
-        base = OUT / "verification" / label if label else OUT
-        dest = output(base / ("early" if draft else "look"))
-        movie = dest / ("workprint.mp4" if draft else "table.mp4")
+    elif mode in ("look","workprint"):
+        dest=output(OUT/("early/channel" if draft else "verification/channel/look"))
+        movie=dest/("workprint.mp4" if draft else "channel.mp4")
+    elif mode=="candidate" and not presets.SEALED:
+        dest=output(OUT)
+        movie=dest/"candidate.mp4"
     else:
-        raise ValueError(f"Unknown table render mode: {mode}")
+        raise ValueError(f"Unknown film mode: {mode}")
     if movie.exists():
         raise FileExistsError(movie)
     dest.mkdir(parents=True, exist_ok=True)
@@ -238,16 +237,21 @@ def main(mode, label=None):
     verify()
     width, samples = (360, 0) if draft else (720, 4)
     original = sources()
+    if mode=="candidate":
+        engine_hashes={str(p.relative_to(play.ENGINE)):sound.digest(p) for p in play.ENGINE.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+        sound.dump(OUT/"verification/candidate-engine.json",engine_hashes)
     if draft:
         for p in original:
             target = dest / "inputs" / p
             target.parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(p, target)
-    if movie != OUT / "look/table.mp4":
-        shutil.copyfile(OUT / "look/table.srt", movie.with_suffix(".srt"))
+    shutil.copyfile(OUT / "channel.srt", movie.with_suffix(".srt"))
+    if mode in ("candidate","rebuild"): shutil.copyfile(OUT/"channel.srt",OUT/"captions.srt")
     ctx, minima, workers = render_movie(movie, width, samples, mode=mode)
     device = ctx.ctx.info["GL_RENDERER"]
     assert original == sources()
+    if mode=="candidate":
+        assert engine_hashes=={str(p.relative_to(play.ENGINE)):sound.digest(p) for p in play.ENGINE.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
     if presets.preset(mode) == "fast":
         presets.delivery(movie)
     sound.dump(
@@ -268,7 +272,7 @@ def main(mode, label=None):
             sources=original,
         ),
     )
-    print("PASS table render", device, samples, play.N, sound.digest(movie))
+    print("PASS Open Channel render", device, samples, play.N, sound.digest(movie))
 
 
 if __name__ == "__main__":

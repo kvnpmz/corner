@@ -3,7 +3,7 @@ from pathlib import Path
 import bpy, json, hashlib, math
 import numpy as np
 
-folder=Path(__file__).resolve().parents[1]/"out/part15/verification/poses"
+folder=Path(__file__).resolve().parents[1]/"out/part15/verification/channel/poses"
 checks=[]
 for row in json.loads((folder/"source.json").read_text()):
     bpy.ops.wm.read_factory_settings(use_empty=True)

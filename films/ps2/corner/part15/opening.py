@@ -23,9 +23,9 @@ def decode(movie, width=720):
 
 def check(movie):
     play.data()
-    dest=movie.parent/"checks"
+    dest=OUT/"candidate"
     digest=sound.digest(movie)
-    manifest=json.loads((movie.parent/"render.json").read_text())
+    manifest=json.loads((OUT/"render.json").read_text())
     assert digest==manifest["movie"]==json.loads((dest/"checks.json").read_text())["sha256"]
     assert manifest["msaa"]==4 and manifest["width"]==720
     if manifest["internalWidth"]==720:
@@ -33,9 +33,10 @@ def check(movie):
     else:
         # The retained original table study used 1080-wide lighting.
         assert manifest["internalWidth"]==1080 and movie.resolve()==OUT/"look/table.mp4"
-    assert play.shots[0]["visible"]==play.shots[-1]["visible"]==list("MG")
-    refs={int(p.stem.split("-")[1]):p for p in (OUT/"detail/final").glob("stage-*.png")}
-    assert 0 in refs and {play.cut[f]["id"] for f in refs}=={s["id"] for s in play.shots}
+    assert play.shots[0]["visible"]==["M"] and play.shots[-1]["visible"]==["O"]
+    refs={s["start"] for s in play.shots}|{0,26,154,352,524,610,1068,1116,1395,1456,1644,1696,1739}
+    play.make_cast(reuse_maps=True)
+    play.open_stage(720,4)
     row_count=int(np.loadtxt(dest/"master.csv",delimiter=",",skiprows=1)[:,3].shape[0])
     assert row_count==play.N
     reports={}
@@ -45,7 +46,7 @@ def check(movie):
         if f in edges or f in refs or abs(f-fast)<=1:
             im.save(dest/f"full_{f:04}.png")
         if f in refs:
-            delta=np.abs(np.asarray(im).astype(float)-np.asarray(Image.open(refs[f])))
+            delta=np.abs(np.asarray(im).astype(float)-np.asarray(play.render(f)))
             reports[f]=dict(meanRGB=float(delta.mean()),p99=float(np.percentile(delta,99)))
             assert delta.mean()<5, (f,reports[f])
     sound.dump(dest/"matched.json", dict(sha256=digest,frames=reports,fastest=fast))

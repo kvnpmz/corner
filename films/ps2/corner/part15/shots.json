@@ -1,114 +1,597 @@
 {
+ "title": "Open Channel",
  "fps": 30,
  "rate": 48000,
- "frames": 309,
+ "frames": 1740,
  "shots": [
   {
-   "id": "table",
+   "id": "urgent",
    "start": 0,
-   "end": 26,
+   "end": 40,
+   "duration": 40,
    "visible": [
-    "M",
+    "M"
+   ],
+   "set": "hall",
+   "action": "Track back as he moves through the gala, a finger near his ear.",
+   "lines": [
+    "need"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "deadline",
+   "start": 40,
+   "end": 97,
+   "duration": 57,
+   "visible": [
     "G"
    ],
-   "action": "Two cups. Gus turns first, Marv is still looking down.",
+   "set": "desk",
+   "action": "Eyes on the feed. Keep the rest of the desk out of shot.",
    "lines": [
-    "ask"
+    "handoff"
    ],
    "speakers": [
     "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "promise",
+   "start": 97,
+   "end": 146,
+   "duration": 49,
+   "visible": [
+    "M"
+   ],
+   "set": "hall",
+   "action": "Ten seconds. A small lift of the chin.",
+   "lines": [
+    "ten"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "storm",
+   "start": 146,
+   "end": 182,
+   "duration": 36,
+   "visible": [],
+   "set": "hall",
+   "action": "Lightning through the chandelier. Lose the lights.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "dark",
+   "start": 182,
+   "end": 239,
+   "duration": 57,
+   "visible": [
+    "M"
+   ],
+   "set": "hall",
+   "action": "He slows at the door, looks up and keeps going.",
+   "lines": [
+    "sure"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [
+    "G"
    ]
+  },
+  {
+   "id": "latch",
+   "start": 239,
+   "end": 264,
+   "duration": 25,
+   "visible": [],
+   "set": "bath",
+   "action": "The brass latch slides home.",
+   "lines": [
+    "sure"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [
+    "G"
+   ]
+  },
+  {
+   "id": "confident",
+   "start": 264,
+   "end": 327,
+   "duration": 63,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "A smile in the blue.",
+   "lines": [
+    "life"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "whole",
+   "start": 327,
+   "end": 377,
+   "duration": 50,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Let him see the porcelain just long enough.",
+   "lines": [
+    "life"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "zip",
+   "start": 377,
+   "end": 422,
+   "duration": 45,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Hands fall below the frame as the zipper goes.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "see",
+   "start": 422,
+   "end": 467,
+   "duration": 45,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Enjoy a second of relief.",
+   "lines": [
+    "see"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "warm",
+   "start": 467,
+   "end": 508,
+   "duration": 41,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "The smile dies, eyes drop first.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "rim",
+   "start": 508,
+   "end": 541,
+   "duration": 33,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Lightning catches the spreading dark stain on ivory.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "sake",
+   "start": 541,
+   "end": 591,
+   "duration": 50,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Chin goes down. Hands out to either side.",
+   "lines": [
+    "fuck"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "oxford",
+   "start": 591,
+   "end": 633,
+   "duration": 42,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Tilt to flecks on the polished leather.",
+   "lines": [
+    "shoes"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "shoes",
+   "start": 633,
+   "end": 673,
+   "duration": 40,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Arms out, appalled.",
+   "lines": [
+    "shoes"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "approach",
+   "start": 673,
+   "end": 718,
+   "duration": 45,
+   "visible": [],
+   "set": "bath",
+   "action": "Two shadows break the light at the foot of the door.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "two",
+   "start": 718,
+   "end": 784,
+   "duration": 66,
+   "visible": [
+    "G"
+   ],
+   "set": "desk",
+   "action": "Gus checks a second monitor.",
+   "lines": [
+    "two"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "what",
+   "start": 784,
+   "end": 832,
+   "duration": 48,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Listen over the shoulder.",
+   "lines": [
+    "two",
+    "what"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [
+    "G"
+   ]
+  },
+  {
+   "id": "report",
+   "start": 832,
+   "end": 866,
+   "duration": 34,
+   "visible": [
+    "G"
+   ],
+   "set": "desk",
+   "action": "No change of tone.",
+   "lines": [
+    "listen"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "why",
+   "start": 866,
+   "end": 941,
+   "duration": 75,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "His head snaps back to the earpiece.",
+   "lines": [
+    "why"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "freeze",
+   "start": 941,
+   "end": 984,
+   "duration": 43,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "A knock. Freeze. Glance across.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "alibi",
+   "start": 984,
+   "end": 1043,
+   "duration": 59,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "He starts rehearsing the excuse.",
+   "lines": [
+    "water"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "faucet",
+   "start": 1043,
+   "end": 1107,
+   "duration": 64,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "An open hand sweeps under the spout. Nothing.",
+   "lines": [
+    "water"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "again",
+   "start": 1107,
+   "end": 1140,
+   "duration": 33,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "A second, faster pass.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "auto",
+   "start": 1140,
+   "end": 1203,
+   "duration": 63,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Looks from the sensor to the ceiling.",
+   "lines": [
+    "auto"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "out",
+   "start": 1203,
+   "end": 1250,
+   "duration": 47,
+   "visible": [
+    "G"
+   ],
+   "set": "desk",
+   "action": "Remind him.",
+   "lines": [
+    "out"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "time",
+   "start": 1250,
+   "end": 1310,
+   "duration": 60,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "His hand falls away.",
+   "lines": [
+    "time"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "count",
+   "start": 1310,
+   "end": 1365,
+   "duration": 55,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Eyes back to the door. No movement outside.",
+   "lines": [
+    "clock"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [
+    "G"
+   ]
+  },
+  {
+   "id": "first",
+   "start": 1365,
+   "end": 1417,
+   "duration": 52,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "He makes one entirely unconvincing small click.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "wait",
+   "start": 1417,
+   "end": 1441,
+   "duration": 24,
+   "visible": [],
+   "set": "bath",
+   "action": "The shadows stay.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "second",
+   "start": 1441,
+   "end": 1484,
+   "duration": 43,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "One more try. This one has bass.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "gus",
+   "start": 1484,
+   "end": 1526,
+   "duration": 42,
+   "visible": [
+    "M"
+   ],
+   "set": "bath",
+   "action": "Hesitate over the question, fingers to ear.",
+   "lines": [
+    "gus"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
   },
   {
    "id": "ask",
-   "start": 26,
-   "end": 67,
-   "visible": [
-    "G"
-   ],
-   "action": "Lift a brow under the crown, look across.",
-   "lines": [
-    "ask"
-   ],
-   "speakers": [
-    "G"
-   ]
-  },
-  {
-   "id": "price",
-   "start": 67,
-   "end": 114,
+   "start": 1526,
+   "end": 1620,
+   "duration": 94,
    "visible": [
     "M"
    ],
-   "action": "A late survey from the suit to the crown.",
+   "set": "bath",
+   "action": "He leans in. Wait for Gus.",
    "lines": [
-    "price"
+    "shit"
    ],
    "speakers": [
     "M"
-   ]
+   ],
+   "offscreen": []
   },
   {
-   "id": "light",
-   "start": 114,
-   "end": 156,
+   "id": "channel",
+   "start": 1620,
+   "end": 1669,
+   "duration": 49,
    "visible": [
-    "G"
+    "G",
+    "O"
    ],
-   "action": "A modest shrug, then check the light.",
-   "lines": [
-    "light"
-   ],
-   "speakers": [
-    "G"
-   ]
+   "set": "room",
+   "action": "Pull back across the other listeners. Everyone is patched in.",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
   },
   {
-   "id": "cake",
-   "start": 156,
-   "end": 208,
+   "id": "answer",
+   "start": 1669,
+   "end": 1740,
+   "duration": 71,
    "visible": [
-    "M"
+    "O"
    ],
-   "action": "Offer the icing for inspection.",
+   "set": "room",
+   "action": "The duty officer inclines her head to the mic. Hard cut.",
    "lines": [
-    "cake"
+    "second"
    ],
    "speakers": [
-    "M"
-   ]
-  },
-  {
-   "id": "pattern",
-   "start": 208,
-   "end": 268,
-   "visible": [
-    "G"
+    "O"
    ],
-   "action": "Track the lapel and look up.",
-   "lines": [
-    "pattern"
-   ],
-   "speakers": [
-    "G"
-   ]
-  },
-  {
-   "id": "button",
-   "start": 268,
-   "end": 309,
-   "visible": [
-    "M",
-    "G"
-   ],
-   "action": "Marv inspects the pattern. Hold on the pair.",
-   "lines": [
-    "pattern"
-   ],
-   "speakers": [
-    "G"
-   ]
+   "offscreen": []
   }
  ]
 }

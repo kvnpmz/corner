@@ -1,4 +1,4 @@
-"""A seated performance for the Corner men: one animation row in, one figure pose out.
+"""A standing or seated performance for the Corner cast: one animation row in, one figure pose out.
 
 Rows follow the series layout and then carry what these bodies add.  All of it is world space:
 
@@ -11,6 +11,7 @@ Rows follow the series layout and then carry what these bodies add.  All of it i
     lx ly lz, rx ry rz       wrist targets
     lopen ropen      0 hand resting palm down, 1 hand opened toward the other man
     lcurl rcurl      finger curl, 0 flat to 1 closed
+    walk step        shoe lift phase and stride offset
 
 The solve is the study's seated pose (`motion.cabin`): spine eased from pelvis to chest, neck
 eased from chest to head, planted feet and exact two-link arms.
@@ -24,7 +25,7 @@ from characters.figure import rig
 
 COLUMNS = (
     "x y z bx by bz pitch yaw roll jaw fric round wide smile blink brow gazeX gazeY seat hips "
-    "lx ly lz rx ry rz lopen ropen lcurl rcurl"
+    "lx ly lz rx ry rz lopen ropen lcurl rcurl walk step"
 ).split()
 INDEX = {name: i for i, name in enumerate(COLUMNS)}
 ROOT = 0.554
@@ -63,13 +64,27 @@ def pose(r, frame):
     _, P = rig.solve(world=world, origin=origin, roots_only=True)
     for s, side in SIDES:
         ankle = origin + seat @ [s * 0.139, 0, 0.45 - 0.035 * s]
-        ankle[1] = ANKLE
+        if not c["seat"]:
+            # The planted ankle is stationary through the weight transfer.
+            ankle = A([s * .139, 0, .057 - .035*s])
+            if "walk" in INDEX:
+                ankle[1] = max(0., s*c["walk"])*.08
+                ankle[2] += c["z"] + s*c["step"]
+        ankle[1] = ANKLE + (ankle[1] if not c["seat"] else 0)
         rig.plant(world, P, side, ankle, seat @ ry(s * 9))
         wrist = A([c[side.lower() + axis] for axis in "xyz"])
-        rig.reach(world, P, side, wrist, chest @ [0.55 * s, -1, -0.6])
+        guide=mix([.55*s,-1.,-.6],[.48*s,-1.,.18],c[side.lower()+"open"]*(1-c["seat"]))
+        rig.reach(world,P,side,wrist,chest @ guide)
         opened, curl = c[side.lower() + "open"], c[side.lower() + "curl"]
         finger = norm(mix(chest @ [-0.30 * s, -0.10, 0.95], chest @ [-0.42 * s, 0.50, 0.76], opened))
         palm = norm(mix(chest @ [0.08 * s, -1.0, -0.08], chest @ [-0.80 * s, 0.42, -0.30], opened))
+        if not c["seat"]:
+            reach = min(1.,max(0.,(wrist[2]-origin[2]-.125)*4.5))
+            finger = norm(mix([-.08*s,-1,.18],[-.25*s,-.25,1.],reach))
+            palm = norm(mix([-s,0,.03],[-.17*s,-1.,-.12],reach))
+            if opened:
+                finger = norm(mix(finger, [-.23*s,.92,-.22], opened))
+                palm = norm(mix(palm, [-s,0,-.12], opened))
         spec = {
             "fwd": finger,
             "palm": palm,
@@ -79,6 +94,9 @@ def pose(r, frame):
         }
         rig.hand(world, local, side, s, spec, t, ripple=False)
     talk = c["jaw"] * (1 - 0.35 * c["fric"])
+    if c["jaw"]==0 and not c["seat"] and c["round"]>0:
+        talk=.82*c["round"]
+        c["round"]*=2.0
     world["jaw"] = head @ rx(10 * talk)
     R, P = rig.solve(world=world, local=local, origin=origin)
     return {

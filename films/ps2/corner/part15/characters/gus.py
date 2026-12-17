@@ -212,7 +212,7 @@ def locks(paint):
 
 def paint(key):
     men.shared()
-    painter = men.wear(key, suit.GUS)
+    painter = men.wear(key, dict(suit.GUS,icing=False))
     rng = np.random.default_rng(men.SEED[key] + 100)
     men.LIBRARY[key + "paint"] = portrait(painter)
     men.LIBRARY[key + "head"] = headmap(rng)
