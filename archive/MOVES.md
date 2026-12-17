@@ -12,3 +12,11 @@ Both files date to December 4. Each contains one video stream and no audio. The 
 | `films/tactical/explainer/frames/video_only.mp4` | `archive/pre-part-16/films/tactical/explainer/frames/video_only.mp4` | The explainer used this silent pass before adding the master audio. | 5875186 | `522dd842dfb3108adb2b1a5ca8f2f07b07e5eb88fa23c6abd683b9a927836ad0` |
 
 To undo either move, check the archived digest, then run `mv -nT -- NEW OLD` from the workspace with the two paths from its row. Confirm the restored hash. Reverting the log alone cannot move untracked bytes.
+
+## Phase 3 · Corner tooling
+
+| Old path | New path | Reason |
+|---|---|---|
+| `tools/corner/RELEASE-BRIEF.md` | `tools/corner/proposals/RELEASE-BRIEF.md` | Group the original implementation brief with the design proposals. Live release instructions remain in `tools/corner/release/README.md`. |
+
+Git tracks this rename. The two references in `tools/corner/PLAN.md` now point here. Reverting the tooling reorganization commit restores the old name and references together.
