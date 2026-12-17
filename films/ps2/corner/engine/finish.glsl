@@ -67,16 +67,24 @@ void main(){
 }
 #endif
 
+#if STAGE==5 || defined(TILE)
+vec4 shoulder(vec3 a){
+    a=min(a,.87)+.13*(1.-exp(-7.7*max(vec3(0.),a-.87)));
+    return vec4(floor(clamp(a,0.,1.)*255.+.5)/255.,1.);
+}
+#endif
+
 #if STAGE==3
 // Grade: add the glow, darken toward the edges, pull a sixth of the colour out, lift.
 uniform sampler2D glow;
+#ifndef TILE
 out vec4 rgba;
+#endif
 float edge(int x,int y){
     float u=float(x)/144.-.489,w=float(CELLS.y-1-y)/256.-.48;
     return 1.-.176*(u*u+w*w)*2.22;
 }
-void main(){
-    ivec2 p=ivec2(gl_FragCoord.xy);
+vec3 graded(ivec2 p){
     // Cell centres line up with pixel centres; the position is kept exact in integers.
     ivec2 num=(2*p+1)*CELLS-full,den=2*full;
     ivec2 s=ivec2(num.x<0?-((den.x-1-num.x)/den.x):num.x/den.x,num.y<0?-((den.y-1-num.y)/den.y):num.y/den.y);
@@ -87,8 +95,48 @@ void main(){
     float e=mix(mix(edge(a.x,a.y),edge(b.x,a.y),t.x),mix(edge(a.x,b.y),edge(b.x,b.y),t.x),t.y);
     vec3 c=(texelFetch(src,p,0).rgb+g)*e;
     c=.836*c+.164*dot(c,vec3(.299,.587,.114));
-    rgba=vec4(c*.957+vec3(.012,.008,.015),1.);
+    return c*.957+vec3(.012,.008,.015);
 }
+#ifdef TILE
+layout(local_size_x=40,local_size_y=10) in;
+layout(binding=0,rgba8) writeonly uniform image2D dest;
+uniform float kernel[6];
+uniform int radius;
+shared vec3 tile[40][50];
+void main(){
+    int x=int(gl_LocalInvocationID.x), row=int(gl_LocalInvocationID.y);
+    ivec2 origin=ivec2(gl_WorkGroupID.xy)*ivec2(40,30);
+    for(int y=row;y<40;y+=10){
+        int py=mirror(origin.y+y-5,full.y);
+        tile[y][x+5]=graded(ivec2(origin.x+x,py));
+        if(x<10){
+            int i=x<5?x:x+40;
+            tile[y][i]=graded(ivec2(mirror(origin.x+i-5,full.x),py));
+        }
+    }
+    barrier();
+    vec3 across[4];
+    for(int y=row;y<40;y+=10){
+        vec3 a=kernel[0]*tile[y][x+5];
+        for(int k=1;k<=radius;k++)
+            a+=kernel[k]*(tile[y][x+5-k]+tile[y][x+5+k]);
+        across[y/10]=a;
+    }
+    barrier();
+    for(int y=row;y<40;y+=10)tile[y][x]=across[y/10];
+    barrier();
+    for(int y=row;y<30;y+=10){
+        vec3 a=kernel[0]*tile[y+5][x];
+        for(int k=1;k<=radius;k++)
+            a+=kernel[k]*(tile[y+5-k][x]+tile[y+5+k][x]);
+        imageStore(dest,origin+ivec2(x,y),shoulder(a));
+    }
+}
+#else
+void main(){
+    rgba=vec4(graded(ivec2(gl_FragCoord.xy)),1.);
+}
+#endif
 #endif
 
 #if STAGE==4
@@ -117,8 +165,7 @@ void main(){
     for(int k=1;k<=radius;k++)
         a+=kernel[k]*(texelFetch(src,ivec2(d.x,mirror(d.y-k,full.y)),0).rgb
                      +texelFetch(src,ivec2(d.x,mirror(d.y+k,full.y)),0).rgb);
-    a=min(a,.87)+.13*(1.-exp(-7.7*max(vec3(0.),a-.87)));
-    rgba=vec4(floor(clamp(a,0.,1.)*255.+.5)/255.,1.);
+    rgba=shoulder(a);
 }
 #endif
 

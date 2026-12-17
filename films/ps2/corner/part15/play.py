@@ -30,11 +30,20 @@ def setup(width=720, samples=4):
     return open_stage(width, samples)
 
 
-def make_cast():
+def make_cast(*, reuse_maps=False):
     """Prepare both men before the movie workers start. No GL calls here."""
     from concurrent.futures import ThreadPoolExecutor
 
     global cast
+    signature = None
+    if reuse_maps and not men.LIBRARY and not men.PLAIN and not os.getenv("CORNER_REPAINT"):
+        from characters import map_cache
+
+        signature = map_cache.signature(ENGINE, roster.order)
+        materials = map_cache.load(signature)
+        if materials is not None:
+            cast = {k: registry.lookup(k).cast(k, materials[k]) for k in roster.order}
+            return True
     men.shared()
 
     def build(key):
@@ -45,12 +54,16 @@ def make_cast():
         cast = dict(zip(roster.order, pool.map(build, roster.order), strict=True))
     men.maps.read.cache_clear()
     men.suit.brush.cache_clear()
+    if signature:
+        map_cache.save(signature, cast)
+    return False
 
 
 def open_stage(width, samples):
     global scope, fixed
     assert ENGINE == HERE.parent / "engine"
-    scope = look.Look(width*3//2 if samples else width, deliver=width, samples=samples, episode=EPISODE, samplers=men.SAMPLERS)
+    scope = look.Look(width*3//2 if samples else width, deliver=width, samples=samples,
+                      episode=EPISODE, samplers=men.SAMPLERS, tiled=not os.getenv("CORNER_UNTILED"))
     if samples:
         ctx = scope.ctx
         assert ctx.version_code >= 400 or "GL_ARB_sample_shading" in ctx.extensions
@@ -63,7 +76,8 @@ def open_stage(width, samples):
     men.upload(scope)
     still = Mesh()
     room.make(still)
-    fixed = scope.upload(still.pack())
+    packed = still.pack()
+    fixed = scope.upload(packed, compact=all((v[:, 11] == -10).all() for v in packed.values()))
     return scope
 
 
@@ -90,11 +104,11 @@ def render(f):
     return Image.fromarray(draw(rows(f),f,lenses[f])[0])
 
 
-def person(key, row, frame):
+def person(key, row, frame, batch_type=Mesh):
     """One man posed and drawn into his own batch."""
     module = registry.lookup(key)
     p = room.hooks(module.pose(row, frame))
-    batch = Mesh()
+    batch = batch_type()
     module.build(batch, cast[key], p)
     module.dress(batch, cast[key], p)
     return p, batch
@@ -107,11 +121,11 @@ def draw(rows, frame, camera, only=None, room_visible=True):
     return scope.render(layers, camera, common), poses
 
 
-def prepare(rows, frame, only=None):
+def prepare(rows, frame, only=None, *, batch_type=Mesh):
     """CPU side of draw. Both men are always posed for the table shadows."""
     poses, layers = [], []
     for key in roster.order:
-        p, batch = person(key, rows[key], frame)
+        p, batch = person(key, rows[key], frame, batch_type)
         poses.append(p)
         if only is None or key in only:
             layers.append(dict(mesh=batch.pack(), bind=cast[key].bind, uniforms=dict(anchor=p["S"], speech=p["talk"])))

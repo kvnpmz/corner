@@ -195,12 +195,12 @@ class Coat:
         facepoints = p[faces].mean(axis=1)
         edges, inv, count, degree = _adjacency(faces.astype(np.int64, copy=False).tobytes())
         mid = p[edges].mean(axis=1)
-        adj = np.zeros_like(mid)
-        np.add.at(adj, inv, facepoints.repeat(4, axis=0))
+        corners = facepoints.repeat(4, axis=0)
+        adj = np.stack([np.bincount(inv, c, len(mid)) for c in corners.T], axis=1)
         edgepoints = mix(mid, adj / count[:, None], 0.5)
         edgepoints[count == 1] = mid[count == 1]
-        avg = np.zeros_like(p)
-        np.add.at(avg, faces.ravel(), facepoints.repeat(4, axis=0) + 2 * mid[inv])
+        weighted = corners + 2 * mid[inv]
+        avg = np.stack([np.bincount(faces.ravel(), c, len(p)) for c in weighted.T], axis=1)
         rounded = p + (avg / degree - 3 * p) / degree
         rounded[edges[count == 1]] = p[edges[count == 1]]
         amount = ease((p[:, 1] + 169.0) / 114.0)

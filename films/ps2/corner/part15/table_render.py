@@ -3,8 +3,9 @@
 from collections import deque
 from pathlib import Path
 import shutil
+import sys
 from readings import OUT, HERE, sound
-import encode, play
+import encode, packed, play
 from preflight import inputs
 from gates import verify
 
@@ -22,7 +23,7 @@ def sources():
             for p in folder.rglob("*")
             if p.is_file()
             and "runtime" not in p.parts
-            and (p.suffix in (".py", ".glsl", ".json", ".toml", ".txt") or p.name == "run")
+            and (p.suffix in (".py", ".c", ".glsl", ".json", ".toml", ".txt") or p.name == "run")
         )
     paths.append(Path("build_part15.sh"))
     return {str(p.resolve().relative_to(root)): sound.digest(p) for p in paths}
@@ -30,7 +31,7 @@ def sources():
 
 def scene(frame):
     """Only ordinary arrays and uniforms cross the process boundary."""
-    layers, common, _ = play.prepare(play.rows(frame), frame)
+    layers, common, _ = play.prepare(play.rows(frame), frame, batch_type=packed.mesh_type())
     return frame, layers, common
 
 
@@ -87,7 +88,7 @@ def _scenes(stack, workers, count):
     return ordered()
 
 
-def images(scope, scenes, depth):
+def images(scope, scenes, depth, *, packed_rgb=False):
     """Keep at most depth readbacks in flight. Each buffer is consumed before reuse."""
     import ctypes
     from PIL import Image
@@ -97,12 +98,13 @@ def images(scope, scenes, depth):
     flush.restype = None
     target = scope.small or scope.final
     size = target[0].size
+    read = packed.reader(scope.ctx, size) if packed_rgb else None
     buffers = [scope.ctx.buffer(reserve=4 * size[0] * size[1]) for _ in range(depth)]
     pending = deque()
 
     def receive():
         frame, buf = pending.popleft()
-        image = Image.frombytes("RGB", size, buf.read(), "raw", "RGBX", 0, -1)
+        image = read(buf) if read else Image.frombytes("RGB", size, buf.read(), "raw", "RGBX", 0, -1)
         return frame, image
 
     try:
@@ -156,7 +158,8 @@ def _encode(frames, encoder, movie, width, count):
         ready.wait()
         try:
             for frame, image in frames:
-                minima.append(image.convert("L").getextrema()[0])
+                minima.append(image.minimum if isinstance(image, packed.RGBFrame)
+                              else image.convert("L").getextrema()[0])
                 queue.put((frame, image))
         except ShutDown:
             result.result()
@@ -168,29 +171,36 @@ def _encode(frames, encoder, movie, width, count):
 
 
 def render_movie(
-    movie, width, samples, workers=WORKERS, depth=READBACKS, *, encoder=encode.encode, observe=None
+    movie, width, samples, workers=WORKERS, depth=READBACKS, *, encoder=encode.encode, observe=None,
+    packed_rgb=False, count=None,
 ):
     """The parent owns the only EGL context. Submit CPU work before opening it."""
     from contextlib import ExitStack
 
     play.data()
-    play.make_cast()
+    if count is None:
+        count = play.N
+    if not 0 < count <= play.N:
+        raise ValueError("Frame count outside the prepared performance")
+    packed.mesh_type()
+    reused = play.make_cast(reuse_maps=True)
     with ExitStack() as stack:
         if workers and not hasattr(play, "scope") and len(list(Path("/proc/self/task").iterdir())) == 1:
-            scenes = _scenes(stack, workers, play.N)
+            scenes = _scenes(stack, workers, count)
         else:
             workers = 0
-            scenes = map(scene, range(play.N))
+            scenes = map(scene, range(count))
         scope = play.open_stage(width, samples)
+        scope.reused_maps = reused
         assert scope.samples == samples and scope.w == (width * 3 // 2 if samples else width)
         if observe:
             scenes = map(observe, scenes)
-        frames = images(scope, scenes, depth)
+        frames = images(scope, scenes, depth, packed_rgb=packed_rgb or encoder is encode.encode)
         stack.callback(frames.close)
 
-        minima = _encode(frames, encoder, movie, width, play.N)
+        minima = _encode(frames, encoder, movie, width, count)
         assert scope.ctx.error == "GL_NO_ERROR"
-        assert len(minima) == play.N
+        assert len(minima) == count
         return scope, minima, workers
 
 

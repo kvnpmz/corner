@@ -17,18 +17,20 @@ from storage import output
 ROOT = V / "speed"
 MOVIE = OUT / "look/table.mp4"
 MASTER = json.loads(MOVIE.with_name("render.json").read_text())
+TEN_MOVIE = "ececa6c6e7a159cad9ad472fc99bd37cfa658264c52362ca6036d2cd7c61db3e"
+TEN_DECODED = "88a01933f9b5638f41842430c7e964311babd5d8d66e4af7bc020131634a2de1"
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def decode(movie):
+def decode(movie, count=309):
     args = ["ffmpeg", "-v", "error", "-i", movie, "-map", "0:v", "-f", "framehash", "-hash", "sha256", "-"]
     frames = [
         line for line in subprocess.check_output(args, text=True).splitlines() if not line.startswith("#")
     ]
-    assert len(frames) == 309
+    assert len(frames) == count
     return frames
 
 
@@ -36,7 +38,7 @@ def meshes(packed):
     return [[name, len(v) // 3, sha(np.ascontiguousarray(v))] for name, v in packed.items()]
 
 
-def measure(name, workers, depth, audit):
+def measure(name, workers, depth, audit, *, ten=False):
     """Exercise the same render_movie and encode.encode as the live look build."""
     from inspect import getfile
     import shutil
@@ -51,13 +53,15 @@ def measure(name, workers, depth, audit):
     for p in play.ENGINE.glob("*.py"):
         if p.stem in sys.modules:
             assert Path(getfile(sys.modules[p.stem])).resolve() == p
-    record = dict(sources=original, original=base["movie"], workers=workers, depth=depth, audit=audit)
+    expected = TEN_MOVIE if ten else base["movie"]
+    record = dict(sources=original, original=expected, workers=workers, depth=depth, audit=audit)
     times = record["seconds"] = dict(imports=now() - start)
     t = now()
     table.verify()
     assert play.N == len(base["frames"]) == 309
     times["gates"] = now() - t
-    rows = record["frames"] = [dict(f=i) for i in range(play.N)]
+    count = 300 if ten else play.N
+    rows = record["frames"] = [dict(f=i) for i in range(count)]
     movie = dest / "table.mp4"
     shutil.copyfile(MOVIE.with_suffix(".srt"), movie.with_suffix(".srt"))
 
@@ -80,10 +84,14 @@ def measure(name, workers, depth, audit):
         return scene
 
     scope, minima, actual = table.render_movie(
-        movie, 720, 4, workers, depth, encoder=timed, observe=inspect_scene if audit else None
+        movie, 720, 4, workers, depth, encoder=timed, observe=inspect_scene if audit else None,
+        packed_rgb=True, count=count,
     )
     times["total"] = now() - start
     record["workers"] = actual
+    record.update(reused_maps=scope.reused_maps, tiled=scope.tiled,
+                  mesh=table.packed.mesh_type().__name__,
+                  packed_rgb=table.packed.library() is not None and scope.ctx.version_code >= 450)
     record.update(device=scope.ctx.info["GL_RENDERER"], driver=scope.ctx.info["GL_VERSION"])
     assert "Iris" in record["device"] and "Xe" in record["device"]
     assert (scope.w, scope.h, scope.samples) == (1080, 1920, 4)
@@ -103,7 +111,7 @@ def measure(name, workers, depth, audit):
         row["luma"] = value
     record["movie"] = sound.digest(movie)
     assert decode(MOVIE) == base["decoded"]
-    record["decoded"] = decode(movie)
+    record["decoded"] = decode(movie, count)
     diffs = record["differences"] = {}
     if audit:
         record["room"] = [[k, vao.vertices // 3, sha(buf.read())] for k, vao, buf in play.fixed]
@@ -111,17 +119,21 @@ def measure(name, workers, depth, audit):
         assert record["room"] == base["room"] and record["textures"] == base["textures"]
     for field in ("rgb", "mesh", "luma") if audit else ("rgb", "luma"):
         diffs[field] = [
-            i for i, (x, y) in enumerate(zip(rows, base["frames"], strict=True)) if x[field] != y[field]
+            i for i, (x, y) in enumerate(zip(rows, base["frames"][:count], strict=True)) if x[field] != y[field]
         ]
-    diffs["decoded"] = [
-        i for i, (x, y) in enumerate(zip(record["decoded"], base["decoded"], strict=True)) if x != y
-    ]
+    if ten:
+        decoded = sha("\n".join(record["decoded"]).encode())
+        diffs["decoded"] = [] if decoded == TEN_DECODED else [decoded]
+    else:
+        diffs["decoded"] = [
+            i for i, (x, y) in enumerate(zip(record["decoded"], base["decoded"], strict=True)) if x != y
+        ]
     sound.dump(dest / "result.json", record)
     assert scope.ctx.error == "GL_NO_ERROR"
     assert actual == workers, f"Requested {workers} workers, ran with {actual}"
     assert not any(diffs.values()), diffs
-    assert minima == MASTER["minimumLuma"]
-    assert record["movie"] == MASTER["movie"]
+    assert minima == MASTER["minimumLuma"][:count]
+    assert record["movie"] == expected
     sound.dump(
         dest / "render.json",
         dict(
@@ -133,7 +145,7 @@ def measure(name, workers, depth, audit):
             perSampleShading=True,
             minimumLuma=minima,
             width=720,
-            frames=play.N,
+            frames=count,
             movie=record["movie"],
             sources=original,
         ),
@@ -148,6 +160,6 @@ if __name__ == "__main__":
     parser.add_argument("name")
     parser.add_argument("workers", type=int, nargs="?", default=table.WORKERS)
     parser.add_argument("depth", type=int, nargs="?", default=table.READBACKS)
-    parser.add_argument("mode", choices=("timed", "audit"), nargs="?", default="timed")
+    parser.add_argument("mode", choices=("timed", "audit", "ten", "ten_audit"), nargs="?", default="timed")
     args = parser.parse_args()
-    measure(args.name, args.workers, args.depth, args.mode == "audit")
+    measure(args.name, args.workers, args.depth, args.mode.endswith("audit"), ten=args.mode.startswith("ten"))

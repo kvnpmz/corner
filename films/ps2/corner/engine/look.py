@@ -102,9 +102,11 @@ class Look:
     samples  multisampling of the light step.  0 is the study's own configuration.
     episode  GLSL for the episode's own materials (see `light.glsl`), with the names of any
              samplers it declares in `samplers`.
+    tiled    use the Iris Xe fast path at 1080 x 1920 with four samples. One workgroup
+             grades 40 x 30 pixels plus the five-pixel border needed for both blur passes.
     """
 
-    def __init__(self, width, deliver=None, samples=0, episode=None, samplers=(), ctx=None):
+    def __init__(self, width, deliver=None, samples=0, episode=None, samplers=(), ctx=None, *, tiled=False):
         self.w, self.h = w, h = width, width * 16 // 9
         self.ctx = ctx = ctx or gl.create_standalone_context(backend="egl")
         self.samples = samples
@@ -113,12 +115,20 @@ class Look:
             assert light.count("// EPISODE\n") == 1
             light = light.replace("// EPISODE\n", "#define EPISODE\n" + episode + "\n")
         self.shader = ctx.program(vertex_shader=VERTEX, fragment_shader=light)
+        self.tiled = (tiled and (w, h, samples) == (1080, 1920, 4)
+                      and ctx.version_code >= 430 and "Iris" in ctx.info["GL_RENDERER"]
+                      and "Xe" in ctx.info["GL_RENDERER"])
+        self.shaders = [self.shader]
+        if self.tiled:
+            compact = light.replace("#version 330", "#version 430\n#define COMPACT_SURFACE", 1)
+            self.shaders.append(ctx.program(vertex_shader=VERTEX, fragment_shader=compact))
         self.units = dict(tex=0, portrait=1, cloth=4, skin=5)
         for i, name in enumerate(samplers):
             self.units[name] = 6 + i
-        for name, unit in self.units.items():
-            if name in self.shader:
-                self.shader[name] = unit
+        for shader in self.shaders:
+            for name, unit in self.units.items():
+                if name in shader:
+                    shader[name] = unit
         self.atlas = {}
         source = (HERE / "contact.glsl").read_text()
         defines = "#define MSAA\n" if samples else ""
@@ -207,6 +217,9 @@ class Look:
         source = (HERE / "finish.glsl").read_text()
         self.stage = []
         for k in range(7):
+            if self.tiled and k in (3, 4, 5):
+                self.stage.append(None)
+                continue
             program = ctx.program(vertex_shader=PLANE, fragment_shader=f"#version 330\n#define STAGE {k}\n" + source)
             program["src"] = 2
             if "full" in program:
@@ -223,8 +236,8 @@ class Look:
         self.bright = target(CELLS, "f4")
         self.across = target(CELLS, "f4", 2)
         self.glow = target(CELLS, "f4")
-        self.grade = target((w, h), "f4")
-        self.soft = target((w, h), "f4")
+        self.grade = None if self.tiled else target((w, h), "f4")
+        self.soft = None if self.tiled else target((w, h), "f4")
         self.final = target((w, h), "f1")
         narrow, wide = gaussian(3), gaussian(11)
         for k in (1, 2):
@@ -233,11 +246,18 @@ class Look:
             program["wide"].write(wide[0].tobytes())
             program["reach"] = (narrow[1], wide[1])
         self.stage[2][0]["other"] = 3
-        self.stage[3][0]["glow"] = 3
         focus = gaussian(w / 720 * 0.82)
-        for k in (4, 5):
-            self.stage[k][0]["kernel"].write(focus[0].tobytes())
-            self.stage[k][0]["radius"] = focus[1]
+        if self.tiled:
+            assert focus[1] == 5 and w % 40 == h % 30 == 0
+            self.tile = ctx.compute_shader("#version 430\n#define STAGE 3\n#define TILE\n" + source)
+            self.tile["src"], self.tile["glow"], self.tile["full"] = 2, 3, (w, h)
+            self.tile["kernel"].write(focus[0][:6])
+            self.tile["radius"] = focus[1]
+        else:
+            self.stage[3][0]["glow"] = 3
+            for k in (4, 5):
+                self.stage[k][0]["kernel"].write(focus[0].tobytes())
+                self.stage[k][0]["radius"] = focus[1]
         self.small = None
         if deliver and deliver != w:
             self.small = target((deliver, deliver * 16 // 9), "f1")
@@ -246,21 +266,28 @@ class Look:
     def finish(self):
         """Run the finishing stages on the lit frame."""
         self.ctx.disable(gl.DEPTH_TEST)
-        steps = [
-            (self.bright, [self.lit]),
-            (self.across, self.bright[1]),
-            (self.glow, self.across[1]),
-            (self.grade, [self.lit, self.glow[1][0]]),
-            (self.soft, self.grade[1]),
-            (self.final, self.soft[1]),
-        ]
+        self._pass(0, self.bright, [self.lit])
+        self._pass(1, self.across, self.bright[1])
+        self._pass(2, self.glow, self.across[1])
+        if self.tiled:
+            self.lit.use(2)
+            self.glow[1][0].use(3)
+            self.final[1][0].bind_to_image(0, read=False, write=True)
+            self.tile.run(self.w // 40, self.h // 30)
+            self.ctx.memory_barrier(gl.TEXTURE_FETCH_BARRIER_BIT | gl.FRAMEBUFFER_BARRIER_BIT
+                                    | gl.TEXTURE_UPDATE_BARRIER_BIT)
+        else:
+            self._pass(3, self.grade, [self.lit, self.glow[1][0]])
+            self._pass(4, self.soft, self.grade[1])
+            self._pass(5, self.final, self.soft[1])
         if self.small:
-            steps.append((self.small, self.final[1]))
-        for (program, plane), ((fbo, _), inputs) in zip(self.stage, steps):
-            fbo.use()
-            for unit, texture in enumerate(inputs, 2):
-                texture.use(unit)
-            plane.render(vertices=3)
+            self._pass(6, self.small, self.final[1])
+
+    def _pass(self, index, target, inputs):
+        target[0].use()
+        for unit, texture in enumerate(inputs, 2):
+            texture.use(unit)
+        self.stage[index][1].render(vertices=3)
 
 
     def map(self, name, image):
@@ -286,12 +313,13 @@ class Look:
         for name, image in library.items():
             self.map(name, image)
 
-    def upload(self, packed):
-        """Vertex arrays for a packed mesh (`model.Mesh.pack()`): one draw per map."""
+    def upload(self, packed, *, compact=False):
+        """Only opt in for materials verified with the sample-zero surface shader."""
+        shader = self.shaders[-1] if compact else self.shader
         result = []
         for name, v in packed.items():
             buf = self.ctx.buffer(np.ascontiguousarray(v, dtype="f"))
-            vao = self.ctx.vertex_array(self.shader, [(buf, LAYOUT, "P", "N", "T", "C", "S")])
+            vao = self.ctx.vertex_array(shader, [(buf, LAYOUT, "P", "N", "T", "C", "S")])
             if self.first:
                 vao.extra = self.ctx.vertex_array(self.first, [(buf, "3f 36x", "P")])
             result.append((name, vao, buf))
@@ -307,8 +335,9 @@ class Look:
 
     def set(self, values):
         for name, value in (values or {}).items():
-            if name in self.shader:
-                self.shader[name] = tuple(value) if np.ndim(value) else value
+            for shader in self.shaders:
+                if name in shader:
+                    shader[name] = tuple(value) if np.ndim(value) else value
 
 
     def render(self, layers, camera, common=None, clear=CLEAR, *, readback=None):
@@ -322,7 +351,7 @@ class Look:
         Returns eight-bit RGB, top row first, at delivery size. With a readback buffer,
         enqueue native RGBA bottom row first instead. The caller owns the buffer.
         """
-        ctx, shader = self.ctx, self.shader
+        ctx = self.ctx
         tick = self._tick()
         eye, aim = A(camera[0], dtype=float), A(camera[1], dtype=float)
         m, rays = view(eye, aim, *camera[2:], self.w / self.h)
@@ -339,8 +368,9 @@ class Look:
         try:
             if self.first:
                 self._settle(batches, vp)
-            shader["vp"].write(vp)
-            shader["eye"] = tuple(eye)
+            for shader in self.shaders:
+                shader["vp"].write(vp)
+                shader["eye"] = tuple(eye)
             self.set(common)
             for layer, draws in batches:
                 self.set(layer.get("uniforms"))

@@ -6,6 +6,7 @@ and is the study's own: 163 bones of the MakeHuman default skeleton, 139 of them
 Metres, Y up, +Z in front of the face.
 """
 
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -36,11 +37,18 @@ def rot_between(a, b):
     return np.eye(3) + k + k @ k / (1 + c)
 
 
-def axis_angle(axis, ang):
+def _skew(axis):
     axis = np.asarray(axis, float)
     axis = axis / np.linalg.norm(axis)
-    k = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+    return np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+
+
+def _rotations(k, ang):
     return np.eye(3) + np.sin(ang) * k + (1 - np.cos(ang)) * k @ k
+
+
+def axis_angle(axis, ang):
+    return _rotations(_skew(axis), ang)
 
 
 def frame(x, y):
@@ -53,13 +61,13 @@ def frame(x, y):
 
 
 def slerp(r0, r1, u):
-    """Interpolate two rotation matrices."""
+    """Interpolate two rotation matrices at one fraction or a vector of fractions."""
     r = r0.T @ r1
     ang = np.arccos(np.clip((np.trace(r) - 1) / 2, -1, 1))
     if ang < 1e-6:
-        return r0.copy()
+        return np.broadcast_to(r0, (*np.shape(u), 3, 3)).copy()
     axis = np.array([r[2, 1] - r[1, 2], r[0, 2] - r[2, 0], r[1, 0] - r[0, 1]]) / (2 * np.sin(ang))
-    return r0 @ axis_angle(axis, ang * u)
+    return r0 @ axis_angle(axis, (ang * u)[..., None, None])
 
 
 def twist_about(Q, axis):
@@ -180,16 +188,32 @@ class Rig:
         palm /= np.linalg.norm(palm)
         return fwd, palm
 
+    @lru_cache(maxsize=8)
+    def _fingers(self, side, s, spread):
+        """Bind-space hand frame, curl axes and knuckle spread for this skeleton."""
+        fwd, palm = self.hand_frame(side, s)
+        names, axes = [], []
+        for finger in (2, 3, 4, 5, 1):
+            bones = [f"finger{finger}-{j}.{side}" for j in (1, 2, 3)]
+            d = self.head[bones[1]] - self.head[bones[0]]
+            d /= np.linalg.norm(d)
+            axis = cross3(d, palm)
+            axis /= np.linalg.norm(axis)
+            axes.extend([_skew(axis)] * 3)
+            names.extend(bones)
+        fans = A([axis_angle(palm, np.radians(value * s)) for value in spread])
+        return frame(palm, fwd).T, names, A(axes), fans
+
     def hand(self, world, local, side, s, spec, t, ripple=None):
         """Orient the hand and curl the fingers.  `ripple` adds the idle finger motion of the
         study's left hand; by default only the left hand has it, as there."""
-        fwd0, palm0 = self.hand_frame(side, s)
+        rest, names, axes, fans = self._fingers(side, s, tuple(spec["spread"]))
         fwd = np.array(spec["fwd"], float)
         fwd /= np.linalg.norm(fwd)
         palm = np.array(spec["palm"], float)
         palm -= (palm @ fwd) * fwd
         palm /= np.linalg.norm(palm)
-        Rh = frame(palm, fwd) @ frame(palm0, fwd0).T
+        Rh = frame(palm, fwd) @ rest
         lo1, lo2 = f"lowerarm01.{side}", f"lowerarm02.{side}"
         Rf = world[lo1]
         f = Rf @ ((self.head[f"wrist.{side}"] - self.head[lo1]))
@@ -198,28 +222,16 @@ class Rig:
         world[lo1] = axis_angle(f, 0.45 * tw) @ Rf
         world[lo2] = axis_angle(f, 0.9 * tw) @ Rf
         world[f"wrist.{side}"] = Rh
-        h = self.head
         ripple = (s > 0) if ripple is None else ripple
-        for i, fing in enumerate(range(2, 6)):
-            bones = [f"finger{fing}-{j}.{side}" for j in (1, 2, 3)]
-            d = h[bones[0].replace("-1.", "-2.")] - h[bones[0]]
-            d /= np.linalg.norm(d)
-            axis = cross3(d, palm0)
-            axis /= np.linalg.norm(axis)
-            spread = axis_angle(palm0, np.radians(spec["spread"][i] * s))
-            flex = spec["curl"][i]
-            lift = 0.0
-            if ripple:
+        flex = np.empty((5, 3))
+        flex[:4], flex[4] = spec["curl"], spec["thumb"]
+        if ripple:
+            for i in range(4):
                 k = 3 - i
                 lift = 7 * gauss((t - 2.44 - k * 0.105) / 0.28) + 1.7 * sin(t * 3 + k * 0.8)
                 lift += 10 * (k / 3) ** 4 * gauss((t - 4.08) / 0.15)
-            local[bones[0]] = spread @ axis_angle(axis, np.radians(flex[0] - lift))
-            local[bones[1]] = axis_angle(axis, np.radians(flex[1] - 0.4 * lift))
-            local[bones[2]] = axis_angle(axis, np.radians(flex[2]))
-        t1 = [f"finger1-{j}.{side}" for j in (1, 2, 3)]
-        d = h[t1[1]] - h[t1[0]]
-        d /= np.linalg.norm(d)
-        axis = cross3(d, palm0)
-        axis /= np.linalg.norm(axis)
-        for b, ang in zip(t1, spec["thumb"]):
-            local[b] = axis_angle(axis, np.radians(ang))
+                flex[i, 0] -= lift
+                flex[i, 1] -= 0.4 * lift
+        rotations = _rotations(axes, np.radians(flex.reshape(-1, 1, 1)))
+        rotations[:12:3] = fans @ rotations[:12:3]
+        local.update(zip(names, rotations, strict=True))

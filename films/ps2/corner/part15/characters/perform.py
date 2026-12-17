@@ -29,6 +29,8 @@ COLUMNS = (
 INDEX = {name: i for i, name in enumerate(COLUMNS)}
 ROOT = 0.554
 ANKLE = 0.092
+SPINE = A([.2, .4, .6, .8, 1.])
+NECK = A([.3, .58, .84, 1.])
 
 
 def rot(x=0.0, y=0.0, z=0.0):
@@ -54,10 +56,8 @@ def pose(r, frame):
     chest = rot(c["bx"], c["by"], c["bz"])
     head = rot(c["pitch"], c["yaw"], c["roll"])
     world, local = {"root": seat}, {}
-    for j in range(5):
-        world["spine0" + str(5 - j)] = slerp(seat, chest, (j + 1) / 5)
-    for bone, k in [("neck01", 0.3), ("neck02", 0.58), ("neck03", 0.84), ("head", 1)]:
-        world[bone] = slerp(chest, head, k)
+    world.update(zip(("spine05", "spine04", "spine03", "spine02", "spine01"), slerp(seat, chest, SPINE), strict=True))
+    world.update(zip(("neck01", "neck02", "neck03", "head"), slerp(chest, head, NECK), strict=True))
     for s, side in SIDES:
         world["clavicle." + side] = world["shoulder01." + side] = chest
     _, P = rig.solve(world=world, origin=origin, roots_only=True)

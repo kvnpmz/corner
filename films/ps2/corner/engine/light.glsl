@@ -102,7 +102,11 @@ void main() {
     vec3 c=mapAt(tex,st)*col;
     vec3 v=normalize(eye-pos),n=normalize(nor);
     if(dot(n,v)<0.) n=-n;
+#ifdef COMPACT_SURFACE
+    geom=gl_SampleID==0 ? vec4(n,length(eye-pos)) : vec4(0.);
+#else
     geom=vec4(n,length(eye-pos));
+#endif
     if(id==-2) {
         float sea=1.-smoothstep(.251,.263,uv.y);
         float beacon=pow(.5+.5*cos(time*1.8-2.2),12.);
