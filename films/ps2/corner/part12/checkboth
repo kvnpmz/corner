@@ -1,0 +1,11 @@
+set -eu
+export PATH=/workspace/venv/bin:$PATH OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+p=part12
+export XDG_CACHE_HOME="$PWD/out/$p/tmp/cache" TMPDIR="$PWD/out/$p/tmp"
+for level in normal deep; do
+    log=out/part12/verification/$level.log
+    set --
+    if test "$level" = deep; then set -- --deep; fi
+    python3 /workspace/tools/video_check.py "$p" --root "$PWD" "$@" --force >"$log" 2>&1 || { tail -30 "$log";exit 1; }
+    grep '^PASS part12 ' "$log"
+done

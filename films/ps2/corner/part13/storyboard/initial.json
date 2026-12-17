@@ -1,0 +1,701 @@
+{
+ "title": "Muscle Memory",
+ "fps": 30,
+ "rate": 48000,
+ "frames": 1761,
+ "shots": [
+  {
+   "id": "alarm",
+   "start": 0,
+   "end": 61,
+   "duration": 61,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "gus"
+   ],
+   "action": "Seize lapel, flinch, roll Gus",
+   "expression": "stricken",
+   "eyeline": "M to G",
+   "camera": "high close, widen left"
+  },
+  {
+   "id": "hair",
+   "start": 61,
+   "end": 116,
+   "duration": 55,
+   "visible": [
+    "G",
+    "M"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "hair"
+   ],
+   "action": "Squint over crooked glasses",
+   "expression": "tender skull",
+   "eyeline": "G up",
+   "camera": "low across pillows"
+  },
+  {
+   "id": "spins",
+   "start": 116,
+   "end": 157,
+   "duration": 41,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "hair",
+    "spin"
+   ],
+   "action": "Feel the movement",
+   "expression": "nauseous",
+   "eyeline": "M up then G",
+   "camera": "drift to the right"
+  },
+  {
+   "id": "brass",
+   "start": 157,
+   "end": 218,
+   "duration": 61,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "spin",
+    "no",
+    "us"
+   ],
+   "action": "Follow a single pole",
+   "expression": "calculating",
+   "eyeline": "G across rims",
+   "camera": "low past passing brass"
+  },
+  {
+   "id": "round",
+   "start": 218,
+   "end": 272,
+   "duration": 54,
+   "visible": [
+    "M",
+    "G",
+    "W",
+    "I",
+    "C",
+    "R",
+    "F"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "us"
+   ],
+   "action": "Bed sweeps into spot",
+   "expression": "delighted",
+   "eyeline": "women to bed",
+   "camera": "fixed past mimosa"
+  },
+  {
+   "id": "night",
+   "start": 272,
+   "end": 329,
+   "duration": 57,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "night"
+   ],
+   "action": "Brace on elbows",
+   "expression": "appalled",
+   "eyeline": "M to G",
+   "camera": "rise with him"
+  },
+  {
+   "id": "blank",
+   "start": 329,
+   "end": 393,
+   "duration": 64,
+   "visible": [
+    "G",
+    "M"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "night",
+    "thing"
+   ],
+   "action": "Look for an answer",
+   "expression": "vacant",
+   "eyeline": "G to M",
+   "camera": "across sheets"
+  },
+  {
+   "id": "bid",
+   "start": 393,
+   "end": 440,
+   "duration": 47,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M",
+    "Y"
+   ],
+   "offscreen": [
+    "Y"
+   ],
+   "lines": [
+    "empty",
+    "off"
+   ],
+   "action": "A call from the floor",
+   "expression": "alert",
+   "eyeline": "M out",
+   "camera": "front pair"
+  },
+  {
+   "id": "tip",
+   "start": 440,
+   "end": 505,
+   "duration": 65,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "Y"
+   ],
+   "offscreen": [
+    "Y"
+   ],
+   "lines": [
+    "off",
+    "correction"
+   ],
+   "action": "Read fifty, go for knot",
+   "expression": "resigned",
+   "eyeline": "M down",
+   "camera": "tilt to bill"
+  },
+  {
+   "id": "breakfast",
+   "start": 505,
+   "end": 541,
+   "duration": 36,
+   "visible": [
+    "Y"
+   ],
+   "speakers": [
+    "Y"
+   ],
+   "offscreen": [],
+   "lines": [
+    "correction"
+   ],
+   "action": "Fork suspended",
+   "expression": "kind",
+   "eyeline": "Y up then aside",
+   "camera": "tight reveal"
+  },
+  {
+   "id": "polite",
+   "start": 541,
+   "end": 585,
+   "duration": 44,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M",
+    "Y"
+   ],
+   "offscreen": [
+    "Y"
+   ],
+   "lines": [
+    "correction",
+    "morning"
+   ],
+   "action": "Fix the tie",
+   "expression": "civil",
+   "eyeline": "M downstage",
+   "camera": "push in"
+  },
+  {
+   "id": "secret",
+   "start": 585,
+   "end": 639,
+   "duration": 54,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "morning",
+    "mom"
+   ],
+   "action": "Turn to Gus",
+   "expression": "horror",
+   "eyeline": "M to G",
+   "camera": "profile pair"
+  },
+  {
+   "id": "order",
+   "start": 639,
+   "end": 763,
+   "duration": 124,
+   "visible": [
+    "Y"
+   ],
+   "speakers": [
+    "M",
+    "Y"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "mom",
+    "four",
+    "encore"
+   ],
+   "action": "Identify the regulars",
+   "expression": "pleased",
+   "eyeline": "Y aside",
+   "camera": "draw back to plate"
+  },
+  {
+   "id": "point",
+   "start": 763,
+   "end": 791,
+   "duration": 28,
+   "visible": [
+    "Y"
+   ],
+   "speakers": [
+    "Y"
+   ],
+   "offscreen": [],
+   "lines": [
+    "encore",
+    "fold"
+   ],
+   "action": "Give order with fork",
+   "expression": "firm",
+   "eyeline": "Y to bed",
+   "camera": "close"
+  },
+  {
+   "id": "brake",
+   "start": 791,
+   "end": 850,
+   "duration": 59,
+   "visible": [
+    "M",
+    "G",
+    "W"
+   ],
+   "speakers": [
+    "Y"
+   ],
+   "offscreen": [
+    "Y"
+   ],
+   "lines": [
+    "fold"
+   ],
+   "action": "Brake and dismount",
+   "expression": "unsteady",
+   "eyeline": "boys to corners",
+   "camera": "high wide"
+  },
+  {
+   "id": "elastic",
+   "start": 850,
+   "end": 898,
+   "duration": 48,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "fitted"
+   ],
+   "action": "Show her the elastic",
+   "expression": "hopeful",
+   "eyeline": "G to Y",
+   "camera": "down to piping"
+  },
+  {
+   "id": "purr",
+   "start": 898,
+   "end": 924,
+   "duration": 26,
+   "visible": [
+    "Y"
+   ],
+   "speakers": [
+    "G",
+    "Y"
+   ],
+   "offscreen": [
+    "G"
+   ],
+   "lines": [
+    "fitted",
+    "know"
+   ],
+   "action": "Lower fork",
+   "expression": "knowing",
+   "eyeline": "Y to G",
+   "camera": "close"
+  },
+  {
+   "id": "peel",
+   "start": 924,
+   "end": 958,
+   "duration": 34,
+   "visible": [
+    "G",
+    "M"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "cant"
+   ],
+   "action": "Pull both ends clear",
+   "expression": "instinct",
+   "eyeline": "down",
+   "camera": "across end"
+  },
+  {
+   "id": "cant",
+   "start": 958,
+   "end": 1004,
+   "duration": 46,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "cant"
+   ],
+   "action": "Already has two pockets",
+   "expression": "anxious",
+   "eyeline": "G to M",
+   "camera": "single"
+  },
+  {
+   "id": "why",
+   "start": 1004,
+   "end": 1052,
+   "duration": 48,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [
+    "G"
+   ],
+   "lines": [
+    "cant",
+    "hands"
+   ],
+   "action": "Spot the perfect grip",
+   "expression": "surprised",
+   "eyeline": "M across",
+   "camera": "over linen"
+  },
+  {
+   "id": "discovery",
+   "start": 1052,
+   "end": 1113,
+   "duration": 61,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "hands"
+   ],
+   "action": "Check each hand",
+   "expression": "astonished",
+   "eyeline": "G left then right",
+   "camera": "open to hands"
+  },
+  {
+   "id": "inside",
+   "start": 1113,
+   "end": 1172,
+   "duration": 59,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "inside"
+   ],
+   "action": "Invite him in",
+   "expression": "earnest",
+   "eyeline": "M to G",
+   "camera": "reverse"
+  },
+  {
+   "id": "promise",
+   "start": 1172,
+   "end": 1218,
+   "duration": 46,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "inside",
+    "look"
+   ],
+   "action": "Make eye contact",
+   "expression": "solemn",
+   "eyeline": "G to M",
+   "camera": "lift"
+  },
+  {
+   "id": "approach",
+   "start": 1218,
+   "end": 1256,
+   "duration": 38,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "look"
+   ],
+   "action": "Round mattress in step",
+   "expression": "fluent",
+   "eyeline": "each other",
+   "camera": "rise and follow"
+  },
+  {
+   "id": "nest",
+   "start": 1256,
+   "end": 1339,
+   "duration": 83,
+   "visible": [
+    "G",
+    "M"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Two pairs, one pocket inside each",
+   "expression": "rapt",
+   "eyeline": "locked",
+   "camera": "waist up, hold four hands"
+  },
+  {
+   "id": "study",
+   "start": 1339,
+   "end": 1360,
+   "duration": 21,
+   "visible": [
+    "W"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Hips stop mid swivel",
+   "expression": "intent",
+   "eyeline": "W to fold",
+   "camera": "low up"
+  },
+  {
+   "id": "thirds",
+   "start": 1360,
+   "end": 1416,
+   "duration": 56,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Turn under and fold twice, slap",
+   "expression": "precise",
+   "eyeline": "hands",
+   "camera": "pitch down to mattress"
+  },
+  {
+   "id": "cheer",
+   "start": 1416,
+   "end": 1442,
+   "duration": 26,
+   "visible": [
+    "I",
+    "C",
+    "R",
+    "F"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Cash and hands go up",
+   "expression": "wild",
+   "eyeline": "to stage",
+   "camera": "at tables"
+  },
+  {
+   "id": "voice",
+   "start": 1442,
+   "end": 1470,
+   "duration": 28,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "Q"
+   ],
+   "offscreen": [
+    "Q"
+   ],
+   "lines": [
+    "call",
+    "specs"
+   ],
+   "action": "Locate the voice",
+   "expression": "caught",
+   "eyeline": "G down",
+   "camera": "follow chin"
+  },
+  {
+   "id": "reach",
+   "start": 1470,
+   "end": 1506,
+   "duration": 36,
+   "visible": [
+    "G",
+    "Q",
+    "Y"
+   ],
+   "speakers": [
+    "Q"
+   ],
+   "offscreen": [],
+   "lines": [
+    "specs"
+   ],
+   "action": "A palm comes up past the lip",
+   "expression": "waiting",
+   "eyeline": "Q up",
+   "camera": "over stage"
+  },
+  {
+   "id": "return",
+   "start": 1506,
+   "end": 1574,
+   "duration": 68,
+   "visible": [
+    "G",
+    "Q"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Crouch, transfer, fit frames",
+   "expression": "careful",
+   "eyeline": "both to frames",
+   "camera": "side pair"
+  },
+  {
+   "id": "check",
+   "start": 1574,
+   "end": 1761,
+   "duration": 187,
+   "visible": [
+    "Q",
+    "Y"
+   ],
+   "speakers": [
+    "Q"
+   ],
+   "offscreen": [],
+   "lines": [
+    "twice",
+    "once"
+   ],
+   "action": "Focus and wait for service",
+   "expression": "expectant",
+   "eyeline": "Q above fold",
+   "camera": "through fold, Mom eats"
+  }
+ ]
+}

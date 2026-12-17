@@ -1,0 +1,142 @@
+{
+ "kiss": [
+  "p12-kiss-jean-2",
+  "audio/vo/cache/jean-f03b2d4c94f4516137ad8a06.wav",
+  "fa47cd40b17eeefaaa92e670894c92a1886978742134fe75b20487dc48b4608f"
+ ],
+ "patience": [
+  "p12-patience-javert-1",
+  "audio/vo/cache/javert-780d7a30d22bbb38324e2a0e.wav",
+  "634c8bf78b2d8aa68a77d37bf905b99f560333b4194f32257ae3c54e8b6ccbac"
+ ],
+ "stop": [
+  "p12-stop-eponine-1",
+  "audio/vo/cache/eponine-4f335b19465f126f968673c0.wav",
+  "214c8dc3904a04a3f5ddb54a42897d11557ce5d90fad20b1cd3ee042759af1b0"
+ ],
+ "toast": [
+  "p12-toast-azelma-1",
+  "audio/vo/cache/azelma-67de733671dc235485fb6629.wav",
+  "df7c4909faae7ecc40f5aff6001302d2a01eab0ecdb02b7f9638c35181eb4d37"
+ ],
+ "sit": [
+  "p12-sit-azelma-0",
+  "audio/vo/cache/azelma-6570a8b14548f3e7ad7893e4.wav",
+  "a06acf195575c67f1fdc9ad61ebd867c5f7425ede306e97b34d91b42bbc31b42"
+ ],
+ "dance": [
+  "p12-dance-jean-1",
+  "audio/vo/cache/jean-3b3df9c80a6c7c4b0d1f386a.wav",
+  "12f80eea1061bdc4e1be215b702231c7905956d43e3d0d438f28092540fabd17"
+ ],
+ "mentioned": [
+  "p12-mentioned-azelma-1",
+  "audio/vo/cache/azelma-1d15db6a779a012cd96eeafe.wav",
+  "252b2f429581e587b193f0f304b739a1aeb3822912df2f1f9f2598b439fd865c"
+ ],
+ "what": [
+  "p12-what-jean-1",
+  "audio/vo/cache/jean-fc483b3ea0d6c0a435adf3a5.wav",
+  "547c9e4138d77b74b04686e65bc77125d03f7eebcc993cb02bcb19cb2b044150"
+ ],
+ "marry": [
+  "p12-marry-azelma-2",
+  "audio/vo/cache/azelma-e1b4db2f0cd88e98736d1d74.wav",
+  "8f83128088084f30a9b5fa73843a35cff4f52ade35c72a40f489efa417171f46"
+ ],
+ "first": [
+  "p12-first-jean-0",
+  "audio/vo/cache/jean-c1177a6ccc8fd8aef0ff68d0.wav",
+  "a4a6dc617fe69608618ac5fb07e0c83290e51623d0f4f1e4445575bee736a582"
+ ],
+ "grinding": [
+  "p12-grinding-javert-0",
+  "audio/vo/cache/javert-a19cdc240bf31bf02fd9f68c.wav",
+  "0870659d8190b626913434a166008e2836f93241e6b05edcabcfc11f6da7fa3e"
+ ],
+ "info": [
+  "p12-info-jean-0",
+  "audio/vo/cache/jean-f279ef1ad3a07856535d8ad7.wav",
+  "2d892dfd20ca4ea22bbe680b3e7131fc7a1bbc545ea0c43bafff03e126dd24dd"
+ ],
+ "father": [
+  "p12-father-javert-1",
+  "audio/vo/cache/javert-6efd79ce84a276d1c6351c5a.wav",
+  "63a2bf7c718bca4c28ac43722e650cf7382a363a94829b3adbf8f7418abcae73"
+ ],
+ "know": [
+  "p12-know-jean-1",
+  "audio/vo/cache/jean-8ff36d64774174a20a806530.wav",
+  "b2cc57af7f5f5624e3d19f5bf54e2ad73feee2cc79f38618c1531cfe08640084"
+ ],
+ "driving": [
+  "p12-driving-aldo-1-6703eb9e5ba057405b5b",
+  "audio/vo/cache/aldo-02e3e544151455d095880262.wav",
+  "383192b5f247f9d27cb7a35e7e00e4b70e8d4e2be9ef5ee94c34c6e60db5071a"
+ ],
+ "wish": [
+  "p12-wish-aldo-1-46a03e10175f21d03e06",
+  "audio/vo/cache/aldo-d5d18d07a740517a00853f9f.wav",
+  "f4649e388b48fe316182ac64aa8cf28d0f279e7dfe9632d0fe7e60e6e18a6d97"
+ ],
+ "trade": [
+  "p12-trade-jean-3",
+  "audio/vo/cache/jean-79cf34812fe85448fd9d13fa.wav",
+  "bf491bb197e8d84ebab340c0446cf33614d01add1825fd380350c0f84ac47bb7"
+ ],
+ "weigh": [
+  "p12-weigh-jean-1",
+  "audio/vo/cache/jean-3eea1a02a5594e4f074a85a3.wav",
+  "d1cfdd757b3a945ab27f3fe1b5afef44172666b8f9836375996b5a9f308e2280"
+ ],
+ "knees": [
+  "p12-knees-aldo-1-1f5157e5b272d5b38460",
+  "audio/vo/cache/aldo-9222a69892082fe3d0edd4c2.wav",
+  "b54b7a4f9362176032e6b72c821fdc65767068ccb2995b5edc85df54c37b70ab"
+ ],
+ "toes": [
+  "p12-toes-eponine-0",
+  "audio/vo/cache/eponine-4a5377477d536901969e8c44.wav",
+  "853918dbe230666aca2a1510e70485e5c3670bb31cc6c8e7430c94d152be99a9"
+ ],
+ "got": [
+  "p12-got-jean-1",
+  "audio/vo/cache/jean-9ea352f2127cf514c550ae14.wav",
+  "fbf3b515fb24e53fbba68f15b174387b2590d29160cb857ef5b04e749fad56e1"
+ ],
+ "son": [
+  "p12-son-aldo-1-7974ba5d47147409b8fc",
+  "audio/vo/cache/aldo-63ffae261f20401a51fd7bf1.wav",
+  "0d62dad3e992f1f760b8a83ff2db3944f6d1b39d0dd3d1a68d5a48539eecbf6b"
+ ],
+ "called": [
+  "p12-called-jean-0",
+  "audio/vo/cache/jean-1a348b99808f2f62f5796bb3.wav",
+  "87b29ffc723c98ee4074245cf473071ec2102d11710168d0a9d5c32e6fbed703"
+ ],
+ "cake": [
+  "p12-cake-javert-0",
+  "audio/vo/cache/javert-347b74ae63ad40c9e0ea473f.wav",
+  "6f1fa78420038fdf4717428ed0f55ea7e443ddf82a34a2389d9cb9a7dc25d043"
+ ],
+ "quote": [
+  "p12-quote-aldo-1-566695cd5869c065034c",
+  "audio/vo/cache/aldo-628966f33d7e70d9e92bf760.wav",
+  "8a1c67d76e574a3e93244d8b76fc6184f0bb1c4a70b0aa6d507f847b5826beb6"
+ ],
+ "short": [
+  "p12-short-eponine-0",
+  "audio/vo/cache/eponine-f3e4fa1375c73c53c0d66d5b.wav",
+  "d739a3fde23aa746fea1f1ba043821566a3c2475a34de3f586eac70888c7e229"
+ ],
+ "smiling": [
+  "p12-smiling-javert-0",
+  "audio/vo/cache/javert-664958b945f9903d24c0eb0e.wav",
+  "c9e2af56e1c3e4610fba952328e1b9912359338b549335176b3a78fb5851a5a7"
+ ],
+ "car": [
+  "p12-car-jean-5",
+  "audio/vo/cache/jean-86c16527b8704d6732c496f9.wav",
+  "de71b2eb9c0db712c89e297745f9c5cfdd7bae9962302ebc19739c659cb525ed"
+ ]
+}

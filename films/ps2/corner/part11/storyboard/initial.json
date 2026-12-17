@@ -1,0 +1,486 @@
+{
+ "title": "Seduction",
+ "fps": 30,
+ "rate": 48000,
+ "frames": 1500,
+ "shots": [
+  {
+   "id": "attack",
+   "start": 0,
+   "end": 90,
+   "duration": 90,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "seduction"
+   ],
+   "action": "One word to the lens",
+   "expression": "solemn",
+   "eyeline": "lens",
+   "camera": "extreme close"
+  },
+  {
+   "id": "reveal",
+   "start": 90,
+   "end": 143,
+   "duration": 53,
+   "visible": [
+    "G",
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "A double on his lap",
+   "expression": "resolute",
+   "eyeline": "G to X",
+   "camera": "snap to the row"
+  },
+  {
+   "id": "lapel",
+   "start": 143,
+   "end": 196,
+   "duration": 53,
+   "visible": [
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Check the suit. Change his mind.",
+   "expression": "gather courage",
+   "eyeline": "collar to X",
+   "camera": "follow the hand"
+  },
+  {
+   "id": "offer",
+   "start": 196,
+   "end": 213,
+   "duration": 17,
+   "visible": [
+    "G",
+    "X"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Lunch rises between them",
+   "expression": "surprised",
+   "eyeline": "double to G",
+   "camera": "front pair"
+  },
+  {
+   "id": "lunch",
+   "start": 213,
+   "end": 277,
+   "duration": 64,
+   "visible": [
+    "X"
+   ],
+   "speakers": [
+    "X"
+   ],
+   "offscreen": [],
+   "lines": [
+    "lunch"
+   ],
+   "action": "For me?",
+   "expression": "disarmed",
+   "eyeline": "G",
+   "camera": "near reverse"
+  },
+  {
+   "id": "order",
+   "start": 277,
+   "end": 343,
+   "duration": 66,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "pickles"
+   ],
+   "action": "Give him the order",
+   "expression": "matter of fact",
+   "eyeline": "X",
+   "camera": "close"
+  },
+  {
+   "id": "double",
+   "start": 343,
+   "end": 377,
+   "duration": 34,
+   "visible": [
+    "G",
+    "X"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "pickles"
+   ],
+   "action": "He knows what Tanner likes",
+   "expression": "careful",
+   "eyeline": "parcel",
+   "camera": "look down"
+  },
+  {
+   "id": "duck",
+   "start": 377,
+   "end": 413,
+   "duration": 36,
+   "visible": [
+    "G",
+    "X"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Check under the second heel",
+   "expression": "pleased",
+   "eyeline": "X to burger",
+   "camera": "from below"
+  },
+  {
+   "id": "lean",
+   "start": 413,
+   "end": 449,
+   "duration": 36,
+   "visible": [
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "She notices the double",
+   "expression": "friendly",
+   "eyeline": "G via lunch",
+   "camera": "uncover her smile"
+  },
+  {
+   "id": "sharing",
+   "start": 449,
+   "end": 514,
+   "duration": 65,
+   "visible": [
+    "S"
+   ],
+   "speakers": [
+    "S"
+   ],
+   "offscreen": [],
+   "lines": [
+    "sharing"
+   ],
+   "action": "Make the offer",
+   "expression": "generous",
+   "eyeline": "G",
+   "camera": "near reverse"
+  },
+  {
+   "id": "freeze",
+   "start": 514,
+   "end": 560,
+   "duration": 46,
+   "visible": [
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Stop in mid offer",
+   "expression": "taken aback",
+   "eyeline": "S",
+   "camera": "push toward G"
+  },
+  {
+   "id": "sizing",
+   "start": 560,
+   "end": 617,
+   "duration": 57,
+   "visible": [
+    "G",
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Look from her to him and back",
+   "expression": "calculating",
+   "eyeline": "G to S via X",
+   "camera": "three across"
+  },
+  {
+   "id": "terms",
+   "start": 617,
+   "end": 697,
+   "duration": 80,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "weekends"
+   ],
+   "action": "Name his terms",
+   "expression": "decisive",
+   "eyeline": "S",
+   "camera": "close from her side"
+  },
+  {
+   "id": "couple",
+   "start": 697,
+   "end": 741,
+   "duration": 44,
+   "visible": [
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "They check with each other",
+   "expression": "puzzled",
+   "eyeline": "S and X",
+   "camera": "tight pair"
+  },
+  {
+   "id": "counsel",
+   "start": 741,
+   "end": 773,
+   "duration": 32,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Marv leans in with advice",
+   "expression": "urgent",
+   "eyeline": "M to G",
+   "camera": "slide to Marv"
+  },
+  {
+   "id": "christmas",
+   "start": 773,
+   "end": 832,
+   "duration": 59,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "christmas"
+   ],
+   "action": "Ask for Christmas",
+   "expression": "certain",
+   "eyeline": "G",
+   "camera": "quiet close"
+  },
+  {
+   "id": "why",
+   "start": 832,
+   "end": 882,
+   "duration": 50,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "why"
+   ],
+   "action": "Check with Marv",
+   "expression": "worried",
+   "eyeline": "M",
+   "camera": "reverse"
+  },
+  {
+   "id": "sidepieces",
+   "start": 882,
+   "end": 978,
+   "duration": 96,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "sidepieces"
+   ],
+   "action": "Explain the rule",
+   "expression": "expert",
+   "eyeline": "G",
+   "camera": "deliberate push"
+  },
+  {
+   "id": "verdict",
+   "start": 978,
+   "end": 1028,
+   "duration": 50,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Gus takes this in",
+   "expression": "alarmed",
+   "eyeline": "M to G",
+   "camera": "two friends"
+  },
+  {
+   "id": "beat",
+   "start": 1028,
+   "end": 1069,
+   "duration": 41,
+   "visible": [
+    "G",
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "An awkward silence",
+   "expression": "trying to follow",
+   "eyeline": "across X",
+   "camera": "return down the row"
+  },
+  {
+   "id": "burger",
+   "start": 1069,
+   "end": 1130,
+   "duration": 61,
+   "visible": [
+    "S"
+   ],
+   "speakers": [
+    "S"
+   ],
+   "offscreen": [],
+   "lines": [
+    "burger"
+   ],
+   "action": "Explain what she meant",
+   "expression": "patient",
+   "eyeline": "burger to G",
+   "camera": "close"
+  },
+  {
+   "id": "withdraw",
+   "start": 1130,
+   "end": 1177,
+   "duration": 47,
+   "visible": [
+    "G",
+    "X"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Draw lunch back",
+   "expression": "protective",
+   "eyeline": "G to parcel",
+   "camera": "track the paper"
+  },
+  {
+   "id": "his",
+   "start": 1177,
+   "end": 1255,
+   "duration": 78,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "his"
+   ],
+   "action": "Set her straight",
+   "expression": "gentle",
+   "eyeline": "S then X",
+   "camera": "close"
+  },
+  {
+   "id": "weight",
+   "start": 1255,
+   "end": 1367,
+   "duration": 112,
+   "visible": [
+    "G",
+    "X"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Offer it only to Tanner. Let go.",
+   "expression": "tender",
+   "eyeline": "G and X",
+   "camera": "faces and hands"
+  },
+  {
+   "id": "release",
+   "start": 1367,
+   "end": 1413,
+   "duration": 46,
+   "visible": [
+    "X"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Tanner settles the double",
+   "expression": "touched",
+   "eyeline": "burger then G",
+   "camera": "stay on X"
+  },
+  {
+   "id": "rest",
+   "start": 1413,
+   "end": 1500,
+   "duration": 87,
+   "visible": [
+    "M",
+    "G",
+    "X",
+    "S"
+   ],
+   "speakers": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "The empty hand comes to rest",
+   "expression": "satisfied",
+   "eyeline": "G to ceremony",
+   "camera": "end on Gus"
+  }
+ ]
+}

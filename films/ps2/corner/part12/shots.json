@@ -1,0 +1,693 @@
+{
+ "title": "The Last Two Words",
+ "fps": 30,
+ "rate": 48000,
+ "frames": 1770,
+ "shots": [
+  {
+   "id": "surge",
+   "start": 0,
+   "end": 21,
+   "duration": 21,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "kiss"
+   ],
+   "action": "Spring up by the saved seat",
+   "expression": "ecstatic",
+   "eyeline": "M to D then B",
+   "camera": "ride his rise"
+  },
+  {
+   "id": "profiles",
+   "start": 21,
+   "end": 78,
+   "duration": 57,
+   "visible": [
+    "B",
+    "H",
+    "P"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [
+    "G"
+   ],
+   "lines": [
+    "patience"
+   ],
+   "action": "Grab both lapels, kiss and part",
+   "expression": "delighted",
+   "eyeline": "B and H",
+   "camera": "past the raised palm"
+  },
+  {
+   "id": "ribbon",
+   "start": 78,
+   "end": 116,
+   "duration": 38,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "patience"
+   ],
+   "action": "Lift the saved chair",
+   "expression": "dry",
+   "eyeline": "G to M",
+   "camera": "pan to pink silk"
+  },
+  {
+   "id": "firstsit",
+   "start": 116,
+   "end": 156,
+   "duration": 40,
+   "visible": [
+    "M",
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "stop"
+   ],
+   "action": "Plant the seat under her",
+   "expression": "relieved",
+   "eyeline": "D to Y",
+   "camera": "match ribbon then pull back"
+  },
+  {
+   "id": "alarm",
+   "start": 156,
+   "end": 182,
+   "duration": 26,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "stop"
+   ],
+   "action": "Spot the mic",
+   "expression": "horrified",
+   "eyeline": "D to M then Y",
+   "camera": "rush in"
+  },
+  {
+   "id": "glass",
+   "start": 182,
+   "end": 247,
+   "duration": 65,
+   "visible": [
+    "Y",
+    "H",
+    "B",
+    "P"
+   ],
+   "speakers": [
+    "D",
+    "Y"
+   ],
+   "offscreen": [
+    "D"
+   ],
+   "lines": [
+    "stop",
+    "toast"
+   ],
+   "action": "Toast. Groom stands with glass",
+   "expression": "proud",
+   "eyeline": "Y to H",
+   "camera": "sweep past cake"
+  },
+  {
+   "id": "down",
+   "start": 247,
+   "end": 320,
+   "duration": 73,
+   "visible": [
+    "Y",
+    "H",
+    "B"
+   ],
+   "speakers": [
+    "Y"
+   ],
+   "offscreen": [],
+   "lines": [
+    "toast",
+    "sit"
+   ],
+   "action": "Wave him down, confiscate glass",
+   "expression": "fond",
+   "eyeline": "Y to H to M",
+   "camera": "follow the glass"
+  },
+  {
+   "id": "rescue",
+   "start": 320,
+   "end": 364,
+   "duration": 44,
+   "visible": [
+    "M",
+    "Y"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "dance"
+   ],
+   "action": "Accept the rescue",
+   "expression": "polite",
+   "eyeline": "M to Y",
+   "camera": "dip to the hands"
+  },
+  {
+   "id": "spin",
+   "start": 364,
+   "end": 433,
+   "duration": 69,
+   "visible": [
+    "M",
+    "Y"
+   ],
+   "speakers": [
+    "Y"
+   ],
+   "offscreen": [],
+   "lines": [
+    "mentioned"
+   ],
+   "action": "Spin Marv away from the mic",
+   "expression": "conspiratorial",
+   "eyeline": "M to D",
+   "camera": "follow the turn"
+  },
+  {
+   "id": "bait",
+   "start": 433,
+   "end": 496,
+   "duration": 63,
+   "visible": [
+    "Y",
+    "M"
+   ],
+   "speakers": [
+    "M",
+    "Y"
+   ],
+   "offscreen": [],
+   "lines": [
+    "mentioned",
+    "what",
+    "marry"
+   ],
+   "action": "Stop the wave to listen",
+   "expression": "curious",
+   "eyeline": "M and Y",
+   "camera": "travel in a pair"
+  },
+  {
+   "id": "misstep",
+   "start": 496,
+   "end": 597,
+   "duration": 101,
+   "visible": [
+    "M",
+    "Y"
+   ],
+   "speakers": [
+    "M",
+    "Y"
+   ],
+   "offscreen": [],
+   "lines": [
+    "marry",
+    "first"
+   ],
+   "action": "Miss the step. Hips lead",
+   "expression": "eager",
+   "eyeline": "M to Y",
+   "camera": "widen down"
+  },
+  {
+   "id": "duck",
+   "start": 597,
+   "end": 677,
+   "duration": 80,
+   "visible": [
+    "G",
+    "M",
+    "Y"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "grinding"
+   ],
+   "action": "Slip under the arch of arms",
+   "expression": "appalled",
+   "eyeline": "G to M",
+   "camera": "rise with Gus"
+  },
+  {
+   "id": "info",
+   "start": 677,
+   "end": 725,
+   "duration": 48,
+   "visible": [
+    "M",
+    "G",
+    "Y"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "grinding",
+    "info"
+   ],
+   "action": "Explain over her shoulder",
+   "expression": "earnest",
+   "eyeline": "M to G",
+   "camera": "over berry satin"
+  },
+  {
+   "id": "tap",
+   "start": 725,
+   "end": 776,
+   "duration": 51,
+   "visible": [
+    "G",
+    "Q",
+    "Y",
+    "M"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "father",
+    "know"
+   ],
+   "action": "Dad presents his palm",
+   "expression": "hopeful",
+   "eyeline": "G to Q, M to Q",
+   "camera": "open the floor"
+  },
+  {
+   "id": "switch",
+   "start": 776,
+   "end": 829,
+   "duration": 53,
+   "visible": [
+    "Y",
+    "Q",
+    "M"
+   ],
+   "speakers": [
+    "M",
+    "Q"
+   ],
+   "offscreen": [],
+   "lines": [
+    "know",
+    "driving"
+   ],
+   "action": "Dad takes Marv into tango",
+   "expression": "assured",
+   "eyeline": "Q to M",
+   "camera": "arc with new lead"
+  },
+  {
+   "id": "scoop",
+   "start": 829,
+   "end": 874,
+   "duration": 45,
+   "visible": [
+    "H",
+    "B"
+   ],
+   "speakers": [
+    "Q"
+   ],
+   "offscreen": [
+    "Q"
+   ],
+   "lines": [
+    "driving",
+    "wish"
+   ],
+   "action": "Scoop up the bride",
+   "expression": "enchanted",
+   "eyeline": "Q to B shoes",
+   "camera": "past Dad"
+  },
+  {
+   "id": "wish",
+   "start": 874,
+   "end": 915,
+   "duration": 41,
+   "visible": [
+    "Q",
+    "M"
+   ],
+   "speakers": [
+    "Q"
+   ],
+   "offscreen": [],
+   "lines": [
+    "wish"
+   ],
+   "action": "Follow the satin shoes",
+   "expression": "wistful",
+   "eyeline": "Q to B",
+   "camera": "tight pair"
+  },
+  {
+   "id": "hop",
+   "start": 915,
+   "end": 980,
+   "duration": 65,
+   "visible": [
+    "M",
+    "Q"
+   ],
+   "speakers": [
+    "M",
+    "Q"
+   ],
+   "offscreen": [],
+   "lines": [
+    "wish",
+    "trade"
+   ],
+   "action": "Volunteer, try a hop",
+   "expression": "certain",
+   "eyeline": "M to Q",
+   "camera": "open to feet"
+  },
+  {
+   "id": "frames",
+   "start": 980,
+   "end": 1023,
+   "duration": 43,
+   "visible": [
+    "Q",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ],
+   "lines": [
+    "trade"
+   ],
+   "action": "Hand off glasses, back away",
+   "expression": "grave",
+   "eyeline": "Q to G",
+   "camera": "follow the frames"
+  },
+  {
+   "id": "lane",
+   "start": 1023,
+   "end": 1071,
+   "duration": 48,
+   "visible": [
+    "Q",
+    "M",
+    "G",
+    "D"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "weigh"
+   ],
+   "action": "Reveal the lane and the cake",
+   "expression": "alarmed",
+   "eyeline": "M to Q",
+   "camera": "rise down lane"
+  },
+  {
+   "id": "appeal",
+   "start": 1071,
+   "end": 1107,
+   "duration": 36,
+   "visible": [
+    "M",
+    "D"
+   ],
+   "speakers": [
+    "Q"
+   ],
+   "offscreen": [
+    "Q"
+   ],
+   "lines": [
+    "knees"
+   ],
+   "action": "Stand up, take chair clear",
+   "expression": "betrayed",
+   "eyeline": "M to D",
+   "camera": "chase teal"
+  },
+  {
+   "id": "coach",
+   "start": 1107,
+   "end": 1160,
+   "duration": 53,
+   "visible": [
+    "D"
+   ],
+   "speakers": [
+    "D"
+   ],
+   "offscreen": [],
+   "lines": [
+    "toes"
+   ],
+   "action": "Coach Dad instead",
+   "expression": "wicked",
+   "eyeline": "D to Q",
+   "camera": "lean in"
+  },
+  {
+   "id": "run",
+   "start": 1160,
+   "end": 1254,
+   "duration": 94,
+   "visible": [
+    "M",
+    "Q"
+   ],
+   "speakers": [
+    "D",
+    "M"
+   ],
+   "offscreen": [
+    "D"
+   ],
+   "lines": [
+    "toes",
+    "got"
+   ],
+   "action": "Run, launch and catch on two arms",
+   "expression": "triumphant",
+   "eyeline": "M and Q",
+   "camera": "track into catch"
+  },
+  {
+   "id": "melt",
+   "start": 1254,
+   "end": 1331,
+   "duration": 77,
+   "visible": [
+    "M",
+    "Q"
+   ],
+   "speakers": [
+    "M",
+    "Q"
+   ],
+   "offscreen": [],
+   "lines": [
+    "son",
+    "called"
+   ],
+   "action": "Look up on son. Miss the step",
+   "expression": "struck",
+   "eyeline": "M to Q",
+   "camera": "push close"
+  },
+  {
+   "id": "pivot",
+   "start": 1331,
+   "end": 1472,
+   "duration": 141,
+   "visible": [
+    "M",
+    "Q",
+    "P",
+    "B"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [
+    "G"
+   ],
+   "lines": [
+    "called",
+    "cake"
+   ],
+   "action": "Pivot through cake. Plate saves top",
+   "expression": "desperate",
+   "eyeline": "M to Q, P to cake",
+   "camera": "keep the whole fall"
+  },
+  {
+   "id": "payment",
+   "start": 1472,
+   "end": 1572,
+   "duration": 100,
+   "visible": [
+    "Q",
+    "M"
+   ],
+   "speakers": [
+    "Q"
+   ],
+   "offscreen": [],
+   "lines": [
+    "quote"
+   ],
+   "action": "Pay up from the sponge",
+   "expression": "amused",
+   "eyeline": "Q to Y",
+   "camera": "low across icing"
+  },
+  {
+   "id": "wave",
+   "start": 1572,
+   "end": 1597,
+   "duration": 25,
+   "visible": [
+    "Y"
+   ],
+   "speakers": [
+    "Q"
+   ],
+   "offscreen": [
+    "Q"
+   ],
+   "lines": [
+    "quote"
+   ],
+   "action": "Mom waves like a bride",
+   "expression": "coy",
+   "eyeline": "Y to M",
+   "camera": "reverse past Marv"
+  },
+  {
+   "id": "wipe",
+   "start": 1597,
+   "end": 1658,
+   "duration": 61,
+   "visible": [
+    "D",
+    "M"
+   ],
+   "speakers": [
+    "D",
+    "Q"
+   ],
+   "offscreen": [
+    "Q"
+   ],
+   "lines": [
+    "quote",
+    "short"
+   ],
+   "action": "Wipe the eyebrow",
+   "expression": "unreadable",
+   "eyeline": "D to M",
+   "camera": "eyes before smile"
+  },
+  {
+   "id": "peer",
+   "start": 1658,
+   "end": 1703,
+   "duration": 45,
+   "visible": [
+    "G",
+    "M"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [],
+   "lines": [
+    "smiling"
+   ],
+   "action": "Peer over Dad\u2019s glasses",
+   "expression": "puzzled",
+   "eyeline": "G to M",
+   "camera": "follow the eyes"
+  },
+  {
+   "id": "echo",
+   "start": 1703,
+   "end": 1770,
+   "duration": 67,
+   "visible": [
+    "M",
+    "G",
+    "D"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "offscreen": [],
+   "lines": [
+    "smiling",
+    "car"
+   ],
+   "action": "Back up. Bend on instinct",
+   "expression": "awed",
+   "eyeline": "M to G then D",
+   "camera": "uncover Destiny"
+  }
+ ]
+}

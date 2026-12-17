@@ -1,0 +1,1006 @@
+{
+ "title": "Family Style",
+ "fps": 30,
+ "rate": 48000,
+ "frames": 1772,
+ "shots": [
+  {
+   "id": "door",
+   "start": 0,
+   "end": 14,
+   "duration": 14,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [],
+   "offscreen": [],
+   "lines": [
+    "duck"
+   ],
+   "action": "Shoulder door, cover, sweep to duck",
+   "expression": "delight / shock",
+   "eyeline": "right",
+   "camera": "follow finger to glass"
+  },
+  {
+   "id": "nextdoor",
+   "start": 14,
+   "end": 37,
+   "duration": 23,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "background": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Point across two windows",
+   "expression": "delighted",
+   "eyeline": "right",
+   "camera": "track from Rooster to Golden Bay"
+  },
+  {
+   "id": "bird",
+   "start": 37,
+   "end": 49,
+   "duration": 12,
+   "visible": [],
+   "speakers": [],
+   "background": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Reveal roast duck on hook",
+   "expression": "glossy",
+   "eyeline": "bird",
+   "camera": "tight in window"
+  },
+  {
+   "id": "sweep",
+   "start": 49,
+   "end": 118,
+   "duration": 69,
+   "visible": [
+    "G",
+    "M"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "background": [],
+   "offscreen": [],
+   "lines": [
+    "christ"
+   ],
+   "action": "Peek under the sleeve",
+   "expression": "agony",
+   "eyeline": "up left",
+   "camera": "low under arm"
+  },
+  {
+   "id": "thumb",
+   "start": 118,
+   "end": 197,
+   "duration": 79,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "background": [],
+   "offscreen": [],
+   "lines": [
+    "eat",
+    "brunch",
+    "act"
+   ],
+   "action": "Rise, thumb over shoulder",
+   "expression": "resigned",
+   "eyeline": "back at club",
+   "camera": "track two"
+  },
+  {
+   "id": "enter",
+   "start": 197,
+   "end": 266,
+   "duration": 69,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [],
+   "offscreen": [],
+   "lines": [
+    "act"
+   ],
+   "action": "Walk through doors",
+   "expression": "adamant",
+   "eyeline": "buffet",
+   "camera": "pull through entrance"
+  },
+  {
+   "id": "snap",
+   "start": 266,
+   "end": 295,
+   "duration": 29,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "movie"
+   ],
+   "action": "Two clicks above steam",
+   "expression": "one eye shut",
+   "eyeline": "G to steel",
+   "camera": "foreground tongs"
+  },
+  {
+   "id": "movie",
+   "start": 295,
+   "end": 342,
+   "duration": 47,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "movie"
+   ],
+   "action": "Flash a grin",
+   "expression": "boastful",
+   "eyeline": "M to G",
+   "camera": "across food"
+  },
+  {
+   "id": "hang",
+   "start": 342,
+   "end": 403,
+   "duration": 61,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "hang"
+   ],
+   "action": "Flinch dies away",
+   "expression": "dry",
+   "eyeline": "G to M",
+   "camera": "tight"
+  },
+  {
+   "id": "serve",
+   "start": 403,
+   "end": 488,
+   "duration": 85,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "pics"
+   ],
+   "action": "Find the best piece and serve",
+   "expression": "generous",
+   "eyeline": "duck to G",
+   "camera": "tilt with transfer"
+  },
+  {
+   "id": "bite",
+   "start": 488,
+   "end": 554,
+   "duration": 66,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "remember"
+   ],
+   "action": "Put down fork",
+   "expression": "curious",
+   "eyeline": "M to G",
+   "camera": "push over dishes"
+  },
+  {
+   "id": "son",
+   "start": 554,
+   "end": 614,
+   "duration": 60,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "son"
+   ],
+   "action": "Catch the memory",
+   "expression": "proud",
+   "eyeline": "M to G",
+   "camera": "three quarter"
+  },
+  {
+   "id": "cake",
+   "start": 614,
+   "end": 677,
+   "duration": 63,
+   "visible": [
+    "G"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "cake"
+   ],
+   "action": "Correct him",
+   "expression": "bone dry",
+   "eyeline": "G to M",
+   "camera": "reverse"
+  },
+  {
+   "id": "family",
+   "start": 677,
+   "end": 794,
+   "duration": 117,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "G",
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [
+    "G"
+   ],
+   "lines": [
+    "cake",
+    "seconds"
+   ],
+   "action": "Laugh then go quiet",
+   "expression": "wistful",
+   "eyeline": "G then down",
+   "camera": "ease closer"
+  },
+  {
+   "id": "offer",
+   "start": 794,
+   "end": 854,
+   "duration": 60,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "seconds"
+   ],
+   "action": "Watch him eat, find offer",
+   "expression": "intent",
+   "eyeline": "G to M then tent",
+   "camera": "tilt to tent"
+  },
+  {
+   "id": "signal",
+   "start": 854,
+   "end": 889,
+   "duration": 35,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "Tap card, point to Marv",
+   "expression": "conspirator",
+   "eyeline": "G to host",
+   "camera": "both over tent"
+  },
+  {
+   "id": "conduct",
+   "start": 889,
+   "end": 922,
+   "duration": 33,
+   "visible": [
+    "H"
+   ],
+   "speakers": [],
+   "background": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Nod, lift steel and click",
+   "expression": "on duty",
+   "eyeline": "to booth",
+   "camera": "head and hands"
+  },
+  {
+   "id": "wince",
+   "start": 922,
+   "end": 931,
+   "duration": 9,
+   "visible": [
+    "G"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "Recognize sound",
+   "expression": "pain",
+   "eyeline": "to host",
+   "camera": "tight"
+  },
+  {
+   "id": "wave",
+   "start": 931,
+   "end": 972,
+   "duration": 41,
+   "visible": [
+    "T",
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "speakers": [],
+   "background": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Rise and clap in pairs, cart rolls",
+   "expression": "glee",
+   "eyeline": "along aisle",
+   "camera": "down the room"
+  },
+  {
+   "id": "gold",
+   "start": 972,
+   "end": 1009,
+   "duration": 37,
+   "visible": [
+    "M",
+    "T"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "birthday"
+   ],
+   "action": "Settle crown",
+   "expression": "chewing",
+   "eyeline": "M to G",
+   "camera": "match on face"
+  },
+  {
+   "id": "birthday",
+   "start": 1009,
+   "end": 1061,
+   "duration": 52,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "birthday"
+   ],
+   "action": "Call Gus on it",
+   "expression": "aghast",
+   "eyeline": "M to G",
+   "camera": "wide two"
+  },
+  {
+   "id": "squeeze",
+   "start": 1061,
+   "end": 1107,
+   "duration": 46,
+   "visible": [
+    "H"
+   ],
+   "speakers": [
+    "H"
+   ],
+   "background": [],
+   "offscreen": [],
+   "lines": [
+    "squeeze"
+   ],
+   "action": "Lift camera",
+   "expression": "big welcome",
+   "eyeline": "to friends",
+   "camera": "low up"
+  },
+  {
+   "id": "exit",
+   "start": 1107,
+   "end": 1142,
+   "duration": 35,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "G slides out, M grabs",
+   "expression": "helpful",
+   "eyeline": "G away",
+   "camera": "stay with M"
+  },
+  {
+   "id": "catch",
+   "start": 1142,
+   "end": 1186,
+   "duration": 44,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "where"
+   ],
+   "action": "Hold the lapel",
+   "expression": "urgent",
+   "eyeline": "M to G",
+   "camera": "across grip"
+  },
+  {
+   "id": "said",
+   "start": 1186,
+   "end": 1235,
+   "duration": 49,
+   "visible": [
+    "G",
+    "M"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "said"
+   ],
+   "action": "Explain",
+   "expression": "puzzled",
+   "eyeline": "G to M",
+   "camera": "tight over grip"
+  },
+  {
+   "id": "heard",
+   "start": 1235,
+   "end": 1267,
+   "duration": 32,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "heard"
+   ],
+   "action": "Keep hold",
+   "expression": "steady",
+   "eyeline": "M to G",
+   "camera": "reverse"
+  },
+  {
+   "id": "one",
+   "start": 1267,
+   "end": 1330,
+   "duration": 63,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "Pull left and take photo",
+   "expression": "smile",
+   "eyeline": "to lens",
+   "camera": "tighten on both"
+  },
+  {
+   "id": "feed",
+   "start": 1330,
+   "end": 1364,
+   "duration": 34,
+   "visible": [
+    "G"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "Print emerges, hand comes in",
+   "expression": "careful",
+   "eyeline": "to print",
+   "camera": "cart macro"
+  },
+  {
+   "id": "give",
+   "start": 1364,
+   "end": 1432,
+   "duration": 68,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "Admire and slide left",
+   "expression": "reluctance",
+   "eyeline": "G down",
+   "camera": "follow hand"
+  },
+  {
+   "id": "another",
+   "start": 1432,
+   "end": 1478,
+   "duration": 46,
+   "visible": [
+    "M"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "another"
+   ],
+   "action": "Ask",
+   "expression": "hopeful",
+   "eyeline": "M to H",
+   "camera": "lift to eyes"
+  },
+  {
+   "id": "policy",
+   "start": 1478,
+   "end": 1518,
+   "duration": 40,
+   "visible": [
+    "H"
+   ],
+   "speakers": [
+    "H"
+   ],
+   "background": [],
+   "offscreen": [],
+   "lines": [
+    "policy"
+   ],
+   "action": "Lower camera",
+   "expression": "blank",
+   "eyeline": "H to M",
+   "camera": "still"
+  },
+  {
+   "id": "look",
+   "start": 1518,
+   "end": 1585,
+   "duration": 67,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "Look both ways, point",
+   "expression": "idea",
+   "eyeline": "M to G then H",
+   "camera": "hold two"
+  },
+  {
+   "id": "again",
+   "start": 1585,
+   "end": 1608,
+   "duration": 23,
+   "visible": [
+    "G",
+    "T"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "Crown Gus",
+   "expression": "stunned",
+   "eyeline": "G to M",
+   "camera": "match on face"
+  },
+  {
+   "id": "encore",
+   "start": 1608,
+   "end": 1623,
+   "duration": 15,
+   "visible": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "speakers": [],
+   "background": [],
+   "offscreen": [],
+   "lines": [],
+   "action": "Stand again",
+   "expression": "delight",
+   "eyeline": "to booth",
+   "camera": "aisle"
+  },
+  {
+   "id": "ear",
+   "start": 1623,
+   "end": 1664,
+   "duration": 41,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "happy"
+   ],
+   "action": "Whisper",
+   "expression": "affection",
+   "eyeline": "M to G",
+   "camera": "profile"
+  },
+  {
+   "id": "two",
+   "start": 1664,
+   "end": 1706,
+   "duration": 42,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [
+    "happy"
+   ],
+   "action": "Pull right, second shutter",
+   "expression": "grins",
+   "eyeline": "to lens",
+   "camera": "two crowns"
+  },
+  {
+   "id": "keep",
+   "start": 1706,
+   "end": 1772,
+   "duration": 66,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "speakers": [],
+   "background": [
+    "I",
+    "C",
+    "R",
+    "F",
+    "V",
+    "S",
+    "K",
+    "W"
+   ],
+   "offscreen": [],
+   "lines": [],
+   "action": "Pocket print and shield first",
+   "expression": "protective",
+   "eyeline": "both down",
+   "camera": "tilt to hands"
+  }
+ ]
+}

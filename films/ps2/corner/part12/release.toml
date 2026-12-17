@@ -1,0 +1,111 @@
+# The two headings of SCRIPT.md give the series and episode titles.
+[episode]
+title = "The Last Two Words"
+
+[verify]
+# The preflight expects the directory name. Use the packaged checker on restore.
+checker_shared = ""
+video_check = ["sh", "part12/run", "{checker}", "part12", "--root", "{root}", "--force"]
+video_check_deep = ["sh", "part12/run", "{checker}", "part12", "--root", "{root}", "--force", "--deep"]
+
+# Convert the native status spelling to the release tool's uppercase convention
+# only after the actual command and the saved report both succeed.
+engine_check = ["sh", "part12/run", "-c", '''
+import hashlib, json, subprocess, sys
+movie = sys.argv[1]
+subprocess.run(["sh", "part12/run", "part12/frozen/engine/check.py", "part12", movie], check=True)
+with open("out/part12/verification/checks.json") as f:
+    c = json.load(f)
+with open(movie, "rb") as f:
+    assert c["sha256"] == hashlib.file_digest(f, "sha256").hexdigest()
+assert c["status"] == c["full_decode"] == "pass" and not c["failures"]
+assert 1500 <= c["frames"] == 1770 <= 1800 and len(c["sync_windows"]) == 3
+print(c["status"].upper(), "master", c["sha256"])
+''', "{master}"]
+
+[[verify.reviews]]
+name = "gates"
+script = "part12/gates.py"
+required = true
+command = ["sh", "part12/run", "-c", '''
+import json, subprocess
+subprocess.run(["sh", "part12/run", "part12/gates.py"], check=True)
+with open("out/part12/mixcheck.json") as f:
+    m = json.load(f)
+assert m["paths_and_lengths"] == "pass" and m["max_unity_error"] == 0
+assert (m["samples"], m["rate"], m["channels"], m["bits"], m["takes"]) == (2832000, 48000, 2, 24, 28)
+print(m["paths_and_lengths"].upper(), "mix, takes and stems")
+''']
+
+[[verify.reviews]]
+name = "captions"
+script = "part12/captions_check.py"
+required = true
+command = ["sh", "part12/run", "-c", '''
+import json, subprocess
+subprocess.run(["sh", "part12/run", "part12/captions_check.py"], check=True)
+with open("out/part12/verification/captions.json") as f:
+    cues = json.load(f)
+assert len(cues) == 28 and max(cue["max_ms_error"] for cue in cues.values()) <= 0.501
+print("pass".upper(), len(cues), "timed captions")
+''']
+
+[[verify.reviews]]
+name = "opening"
+script = "part12/opening.py"
+required = true
+command = ["sh", "part12/run", "-c", '''
+import hashlib, json, subprocess, sys
+movie = sys.argv[1]
+subprocess.run(["sh", "part12/run", "part12/opening.py", movie], check=True)
+with open("out/part12/verification/opening.json") as f:
+    o = json.load(f)
+with open(movie, "rb") as f:
+    assert o["movie"] == hashlib.file_digest(f, "sha256").hexdigest()
+assert o["event"]["text"] == "KISS!" and o["silent_samples_after_word"] + o["event"]["endSample"] == 96000
+assert o["boundary_frame"] == 60 and o["aac"]["boundary_peak"] < -120
+print("pass".upper(), "opening", o["silent_samples_after_word"], "silent samples")
+''', "{master}"]
+
+[[verify.reviews]]
+name = "performance"
+script = "part12/performance_review.py"
+required = true
+command = ["sh", "part12/run", "part12/performance_review.py", "{master}"]
+
+[[verify.reviews]]
+name = "eyes"
+script = "part12/eye_review.py"
+required = true
+command = ["sh", "part12/run", "part12/eye_review.py"]
+
+[[verify.reviews]]
+name = "sightlines"
+script = "part12/sightlines.py"
+required = true
+command = ["sh", "part12/run", "part12/sightlines.py"]
+
+[pack]
+iterations = ["01", "02", "03"]
+extra_sources = [
+  "out/part12/compare.json", "out/part12/ensemble.json", "out/part12/trials.json",
+  "out/part12/clip-0-182.mp4", "out/part12/clip-320-597.mp4", "out/part12/clip-597-874.mp4",
+  "out/part12/clip-915-1160.mp4", "out/part12/clip-1160-1472.mp4", "out/part12/clip-1597-1770.mp4",
+]
+
+# The live candidate target calls engine/check.py and rewrites the PDF.
+# In the empty restore tree use the same prep and renderer, preserve the
+# illustrated board, and let corner-release promote and check the frozen result.
+[rebuild]
+commands = [
+  ["sh", "-ec", "test -f input-manifest.json && test ! -e engine && test ! -e out/part12.mp4 && test ! -e out/part12/candidate.mp4"],
+  ["bash", "build_part12.sh", "prep"],
+  ["sh", "part12/run", "out/part12/checker/tools/video_check.py", "part12", "--root", ".", "--force"],
+  ["sh", "part12/run", "out/part12/checker/tools/video_check.py", "part12", "--root", ".", "--deep", "--force"],
+  ["sh", "part12/run", "part12/test_preflight.py", "-v"],
+  ["sh", "part12/run", "part12/smoke.py"],
+  ["sh", "part12/run", "part12/exhaustive.py"],
+  ["sh", "part12/run", "part12/print.py", "out/part12/candidate.mp4", "720", "4"],
+  ["sha256sum", "-c", "out/part12/candidate.sha256"],
+]
+
