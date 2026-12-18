@@ -7,14 +7,14 @@
   "direction": "Wounded exclamation",
   "voice": "jean",
   "engine": "pocket-tts 3.3.0",
-  "take": "p17-four-1",
-  "path": "library/vo/cache/pocket-jean-ca683ca9e8011953833fd047.wav",
-  "sha256": "03d72dff4b7a523ea99d80cff8766e3615e34a8bbca92e00f8d6094eddd87bd3",
+  "take": "p17-four-1-attack-03d72dff4b7a523e",
+  "path": "library/vo/cache/pocket-jean-63d4c50e8ed96d07ddf47c1d.wav",
+  "sha256": "abf386f59e66d7a4e8872ec4d9323efbdbcd8e21cdc46040813fd8b9a981a694",
   "start": 0,
-  "end": 13,
-  "samples": 20640,
+  "end": 16,
+  "samples": 24960,
   "startSample": 0,
-  "endSample": 20640
+  "endSample": 24960
  },
  {
   "id": "what",

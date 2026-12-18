@@ -2,6 +2,8 @@
 import json,re,sys
 from pathlib import Path
 import sound,roster
+import numpy as np
+from scipy.io import wavfile
 HERE=OUT=Path(__file__).resolve().parent
 V=HERE/"checks/night"
 BANK=sound.cast
@@ -11,10 +13,32 @@ DIRECTIONS=['Wounded exclamation','Check for danger','Brisk case','Personal affr
 assert len(LINES)==len(ALT)==len(DIRECTIONS)
 PICKS=dict(four=1,stars=1,rating=1,print=1,gas=1,control=1,mints=1,text=1,stop=1)
 GAPS=[0,0,9,10,15,19,17,42,26,18,98,19,44,21,28,21,17,15,25]
+def onset(voice,text,alt,key,generate):
+    """Preserve the quiet /f/ from the uncut Jean recording when applying the shared trim."""
+    raw=sound.takepath(voice,text,alt)
+    variant=alt+'-attack-'+sound.digest(raw)[:16]
+    path=sound.takepath(voice,text,variant)
+    if generate:
+        x=sound.raw(raw)
+        ms=np.arange(len(x))/48
+        ramp=np.interp(ms,[0,88,107,185,197,208,210],[0,0,1,1,.62,0,0])
+        y=(x+17*ramp*sound.filt(x,1500,'highpass')).astype('f')
+        if not path.exists():wavfile.write(path,48000,y)
+        sr,stored=wavfile.read(path)
+        assert sr==48000 and np.array_equal(y,stored)
+        sound.dump(V/'onset.json',dict(source=str(raw),sourceSHA=sound.digest(raw),result=str(path),
+            sha256=sound.digest(path),restoredSamples=len(sound.wav(path))-len(sound.wav(raw))))
+    return variant
+
 def take(i,alt,generate=False):
     w,k,t=LINES[i]
     read=ALT[i] if alt else t.replace('“','').replace('”','')
-    return sound.schedule("stars",[(k,w,t,DIRECTIONS[i])],{k:0},{k:f"p17-{k}-{alt}"},generate,voices=BANK,deliveries={k:read})[0]
+    tag=f"p17-{k}-{alt}"
+    if k=='four' and alt==1:
+        if generate:
+            sound.schedule("stars",[(k,w,t,DIRECTIONS[i])],{k:0},{k:tag},True,voices=BANK,deliveries={k:read})
+        tag=onset(BANK[w][1],read,tag,k,generate)
+    return sound.schedule("stars",[(k,w,t,DIRECTIONS[i])],{k:0},{k:tag},generate,voices=BANK,deliveries={k:read})[0]
 def conform(approve=False):
     opts=json.loads((V/'options.json').read_text())
     events=[]
