@@ -49,12 +49,12 @@ Use `/workspace/venv/bin/python3` and the project engine. Reproduce an old episo
 |---|---|
 | Run | Use the episode runner and release settings with the workspace Python environment. |
 | Cast | See `library/cast/`, `../archive/corner/part15/part15/roster.py` and `../archive/corner/part15/part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
-| Editorial | `../archive/corner/part15/part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `../archive/corner/part15/audio/mix_part15.py`. Takes are keyed by version, voice, delivery and alternate. |
+| Editorial | `../archive/corner/part15/part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `../archive/corner/part15/audio/mix_part15.py`. Takes are named for their engine and keyed by engine version, voice, delivery and alternate. |
 | Stage | `../archive/corner/part15/part15/{locations,room,play,table_render}.py`, `../archive/corner/part15/part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
 | Review | `engine/{encode,check,presets}.py`, `../archive/corner/part15/part15/{preflight,smoke,gates,exhaustive,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
 | Historical | `../archive/corner/part5/` preserves the original car and curb. Use ModernGL from the workspace environment. |
 
-**Adding a character.** Register explicitly in the episode roster before generating voices or rendering. `engine/registry.py` validates every callable and its arity together, names the ID, module and missing operations and rejects duplicates. `part12/roster.py` retains Skip (T) and Tanner (X) and adds Mom (Y), Dad (Q) and the groom (H) from `part12/characters/{mother,father,husband}.py`. M, G, D and the other unregistered actors follow the existing route. Keep episode blocking, cameras, sets and music in the episode.
+**Adding a character.** Register explicitly in the episode roster before generating voices or rendering. `engine/registry.py` validates every callable and its arity together, names the ID, module and missing operations and rejects duplicates. `../archive/corner/part12/part12/roster.py` retains Skip (T) and Tanner (X) and adds Mom (Y), Dad (Q) and the groom (H) from `../archive/corner/part12/part12/characters/{mother,father,husband}.py`. The engine supplies voices for Marv (M) and Gus (G) only. Give every other speaker, including Destiny (D), a Phonon voice in the episode voice bank before generating takes. Keep episode blocking, cameras, sets and music in the episode.
 
 | Operation | Contract |
 |---|---|
@@ -64,7 +64,7 @@ Use `/workspace/venv/bin/python3` and the project engine. Reproduce an old episo
 | `build(batch, adapter, pose)` | Append posed body geometry to a `stage.Batch`. |
 | `dress(batch, adapter, pose)` | Add clothes and accessories in the same space. |
 
-The module owns its material, adapter and pose representations. `engine/control/paint.py` is historical measurement data from the pinned Part 7 control. Resolve it beside the selected paint module. Retain the original rigs and graphics bindings. Start from `Cast.pose` and source clips. Check walk sampling in `part12/company.py`, feet and gaze in `part12/acting.py`, and hand constraints in `part12/business.py`. Earlier standing fit is in Part 7. Part 8 uses SitCar with explicit seated legs. The head builder expects compatible topology, face maps and eye submeshes. New topology needs an adapter. Inspect hidden angles, hip, knee, shoe and prop clearances on actual chairs. The stage has no physics solver. Never import Part 5 scene or character modules in a new build because they write files.
+The module owns its material, adapter and pose representations. `engine/control/paint.py` is historical measurement data from the pinned Part 7 control. Resolve it beside the selected paint module. Retain the original rigs and graphics bindings. Start from `Cast.pose` and source clips. Check walk sampling in `../archive/corner/part12/part12/company.py`, feet and gaze in `../archive/corner/part12/part12/acting.py`, and hand constraints in `../archive/corner/part12/part12/business.py`. Earlier standing fit is in Part 7. Part 8 uses SitCar with explicit seated legs. The head builder expects compatible topology, face maps and eye submeshes. New topology needs an adapter. Inspect hidden angles, hip, knee, shoe and prop clearances on actual chairs. The stage has no physics solver. Never import Part 5 scene or character modules in a new build because they write files.
 
 ## Continuity facts
 

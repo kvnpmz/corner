@@ -8,6 +8,8 @@ Run `corner ratchet` to see the last delivery or compare the current candidate w
 
 [Next episode](next/) holds the prompt, script, code, audio, media, candidate, versions, checks and temporary work. The first line of [its card](next/EPISODE.md) identifies Part 17. [Library](library/) holds the shared cast, set, cars, textures and voice cache.
 
+[Pocket TTS](../tools/pocket-tts/README.md) voices Marv and Gus, [Phonon](../tools/phonon/README.md) voices the rest of the cast and [Parakeet](../tools/parakeet/README.md) transcribes the mix and each line.
+
 [Benchmarks](benchmarks/BENCHMARKS.md) · [Experiments](../archive/corner/experiments/README.md)
 
 ## Use the Part 15 look

@@ -1,0 +1,89 @@
+#!/usr/bin/env -S python3 -I
+import json
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+import uuid
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SERVER = HERE / "parakeet"
+RUNTIME = HERE / "onnxruntime-linux-x64-1.25.1" / "lib"
+MODELS = HERE / "models"
+VERSION = "parakeet v0.12.0 tdt-0.6b-v3 int8"
+DIRECT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def form(audio):
+    boundary = uuid.uuid4().hex
+    fields = (("model", "parakeet-tdt-0.6b-v3"), ("language", "en"), ("response_format", "json"))
+    head = "".join(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in fields)
+    head += f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="audio.wav"\r\n'
+    head += "Content-Type: audio/wav\r\n\r\n"
+    body = head.encode() + audio.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
+    return body, f"multipart/form-data; boundary={boundary}"
+
+
+def started(url, server, deadline):
+    while time.time() < deadline and server.poll() is None:
+        try:
+            with DIRECT.open(url + "/v1/models", timeout=2) as reply:
+                if reply.status == 200:
+                    return True
+        except OSError:
+            time.sleep(0.2)
+    return False
+
+
+def main(args):
+    if args == ["--version"]:
+        print(VERSION)
+        return 0
+    if not args or any(a.startswith("-") for a in args):
+        print("usage: hear FILE.wav...", file=sys.stderr)
+        return 2
+    files = [Path(a) for a in args]
+    missing = [str(f) for f in files if not f.is_file()]
+    if missing:
+        print("hear: missing " + " ".join(missing), file=sys.stderr)
+        return 2
+    port = free_port()
+    url = f"http://127.0.0.1:{port}"
+    env = dict(os.environ, ONNXRUNTIME_LIB=str(RUNTIME / "libonnxruntime.so"), LD_LIBRARY_PATH=str(RUNTIME))
+    command = [SERVER, "-port", str(port), "-models", MODELS, "-workers", "1", "-long-audio", "-log-level", "warn"]
+    with tempfile.TemporaryFile() as log:
+        server = subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+        try:
+            if not started(url, server, time.time() + 120):
+                log.seek(0)
+                sys.stderr.write(log.read().decode(errors="replace")[-2000:])
+                print("hear: the Parakeet server did not start", file=sys.stderr)
+                return 1
+            for f in files:
+                body, kind = form(f)
+                request = urllib.request.Request(url + "/v1/audio/transcriptions", body, {"Content-Type": kind})
+                with DIRECT.open(request, timeout=900) as reply:
+                    text = json.load(reply)["text"].strip()
+                print(json.dumps({"file": str(f), "text": text}, ensure_ascii=False), flush=True)
+        finally:
+            server.terminate()
+            try:
+                server.wait(10)
+            except subprocess.TimeoutExpired:
+                server.kill()
+                server.wait()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -54,6 +54,7 @@ PRUNE_PREFIXES = (
     "tools/textures-cc0",
     "tools/makehuman-assets",
     "tools/raea-dist",
+    "tools/phonon/vendor",
     "tools/cli-anything",
     "tools/archify",
     "tools/makehuman",

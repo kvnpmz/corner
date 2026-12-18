@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+if [ "${1:-}" = --version ]; then exec "$here/bin/pocket-tts" --version; fi
+if [ $# -lt 3 ] || [ $# -gt 4 ]; then echo "usage: say VOICE TEXT OUT.wav [SEED]" >&2; exit 2; fi
+if [ ! -f "$here/voices/$1.safetensors" ]; then echo "say: no Pocket TTS voice $1" >&2; exit 2; fi
+HF_HUB_OFFLINE=1 exec "$here/bin/pocket-tts" generate -q --config "$here/english_2026-04.yaml" \
+  --voice "$here/voices/$1.safetensors" --text="$2" --output-path="$3"

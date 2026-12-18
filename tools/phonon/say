@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+py=/workspace/venv/bin/python3
+export PYTHONPATH="$here/vendor" PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1
+if [ "${1:-}" = --version ]; then exec "$py" -P -s -m ptts --version; fi
+if [ "${1:-}" = --list ]; then exec "$py" -P -s -m ptts --voice-catalog "$here/voices" --list-voices; fi
+if [ $# -lt 3 ] || [ $# -gt 4 ]; then echo "usage: say VOICE TEXT OUT.wav [SEED]" >&2; exit 2; fi
+exec "$py" -P -s -m ptts -m "$here/model" --voice-catalog "$here/voices" -l en -q q8_0 -s "${4:-1}" \
+  -v "$1" -o "$3" -- "$2"

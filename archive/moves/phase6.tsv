@@ -1,0 +1,6 @@
+action	old	new	inode	size
+move	archive/flatten/voices/pocket-tts	tools/pocket-tts	1088706	4087
+move	archive/flatten/voices/phonon	tools/phonon	1088707	23500
+move	archive/flatten/voices/parakeet	tools/parakeet	1088708	8740
+move	archive/flatten/voices/test_voices.py	tools/test_voices.py	1088714	4472
+move	archive/flatten/voices/listen.py	corner/next/listen.py	1088718	2285

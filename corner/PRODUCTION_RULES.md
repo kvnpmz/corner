@@ -26,7 +26,14 @@ attachments, uploads, publishing or pushes. Keep the mixed track in `next/audio/
 
 ## Sound and edit
 
-Retain established voices. Audition alternatives, log decisions and lock takes by content hash. Voice
+Marv speaks with Pocket TTS `jean` and Gus with `javert`. During planning choose an
+[English Phonon voice](../tools/phonon/README.md) for every other speaker, including
+Claire, Nell or Destiny if they return. Their old Pocket voices are unavailable here.
+Set the choices in the episode voice bank as in `BANK` in
+[Part 16 readings](../archive/corner/part16/part16/readings.py). `next/listen.py` uses
+`sound.hear()` to run Parakeet on the full track and individual lines.
+
+Audition alternatives, log decisions and lock takes by content hash. Voice
 approval covers takes only. Derive timing and articulation from trimmed recordings at 48 kHz stereo,
 1,600 samples per frame. Keep text separate from delivery. Sum float32 dialogue, atmosphere, Foley and
 music stems exactly to float premix, then master to 24-bit PCM. Check intelligibility, dynamics, sync

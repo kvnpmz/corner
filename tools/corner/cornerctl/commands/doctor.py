@@ -99,6 +99,9 @@ def run(args, ctx):
         raea = shutil.which('raea') or raea
     summary.append(f"raea {_tool_version(raea)}")
 
+    for tool in ('pocket_tts', 'phonon', 'parakeet'):
+        summary.append(f"{tool.replace('_', '-')} {_tool_version(cfg['doctor'][tool])}")
+
     try:
         usage = shutil.disk_usage(str(root))
         summary.append(

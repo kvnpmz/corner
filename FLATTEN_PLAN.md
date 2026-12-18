@@ -480,7 +480,7 @@ git commit -m "Phase 5: Give the episode in production one folder and the shared
 
 ## Phase 6 · New voices
 
-Status: not started.
+Status: done (2026-12-18).
 
 This phase installs the three speech tools the voice tests chose and wires them into the engine, so Part 17 can record. Marv (`jean`) and Gus (`javert`) keep their voices through the official Pocket TTS program. Everyone else speaks with Phonon. Parakeet does the listening. Raea stays installed until Phase 8.
 

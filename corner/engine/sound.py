@@ -1,4 +1,4 @@
-import json, subprocess as sp, hashlib, os
+import json, subprocess as sp, hashlib, os, re
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
@@ -6,8 +6,12 @@ from scipy.io import wavfile
 fps = 30
 rate = 48000
 spf = rate // fps
-cast = {"M": ("marv", "jean"), "G": ("gus", "javert"), "D": ("destiny", "eponine")}
-engine = Path("/workspace/tools/raea-dist/raea/bin/raea")
+cast = {"M": ("marv", "jean"), "G": ("gus", "javert")}
+speakers = {
+    "pocket": (Path("/workspace/tools/pocket-tts/say"), "pocket-tts 3.3.0"),
+    "phonon": (Path("/workspace/tools/phonon/say"), "ptts 0.9.0"),
+}
+hearer = Path("/workspace/tools/parakeet/hear")
 
 
 def dump(path, obj):
@@ -45,12 +49,25 @@ def wav(path):
 rest_edits = {}
 
 
-def takepath(voice, text, alt, version):
-    key = hashlib.sha256(json.dumps([version, "voice say", voice, text, alt]).encode()).hexdigest()
-    return Path("library/vo/cache") / (voice + "-" + key[:24] + ".wav")
+def speaker(voice):
+    return "pocket" if voice in ("jean", "javert") else "phonon"
 
 
-def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, version="0.1.14", deliveries=None):
+def takekey(voice, text, alt):
+    return hashlib.sha256(json.dumps([speakers[speaker(voice)][1], voice, text, alt]).encode()).hexdigest()
+
+
+def takepath(voice, text, alt):
+    slug = re.sub("[^a-z0-9]+", "-", voice.lower()).strip("-")
+    return Path("library/vo/cache") / f"{speaker(voice)}-{slug}-{takekey(voice, text, alt)[:24]}.wav"
+
+
+def hear(*paths):
+    out = sp.check_output([hearer, *paths], text=True)
+    return [json.loads(line)["text"] for line in out.splitlines()]
+
+
+def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, deliveries=None):
     t = 0
     events = []
     alts = alts or {}
@@ -59,14 +76,15 @@ def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, versi
         voice = voices[w][1]
         alt = alts.get(k, "main")
         read = (deliveries or {}).get(k, text)
-        path = takepath(voice, read, alt, version)
+        path = takepath(voice, read, alt)
+        tool, version = speakers[speaker(voice)]
         if not path.exists():
             if not generate:
                 raise FileNotFoundError(f"{k} missing {path}. Restore approved take or run voices.")
-            assert sp.check_output([engine, "--version"], text=True).strip() == version
+            assert sp.check_output([tool, "--version"], text=True).strip() == version
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(f".{os.getpid()}.tmp.wav")
-            sp.run([engine, "voice", "say", read, "--voice", voice, "-o", tmp], check=True)
+            sp.run([tool, voice, read, tmp, str(int(takekey(voice, read, alt)[:8], 16))], check=True)
             wav(tmp)
             os.link(tmp, path)
             tmp.unlink()

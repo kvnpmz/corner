@@ -40,6 +40,15 @@ vidkit/projects/*/stills/
 # large vendored binaries and distributions
 /tools/raea-dist/
 
+# speech tools: launchers, settings and notes in git, programs and models on disk only
+/tools/pocket-tts/bin/
+/tools/pocket-tts/model/
+/tools/phonon/vendor/
+/tools/phonon/model/
+/tools/parakeet/parakeet
+/tools/parakeet/onnxruntime-linux-x64-1.25.1/
+/tools/parakeet/models/
+
 # locally installed tools/skills: never commit
 /tools/llmfit/llmfit
 /tools/llmfit/UPSTREAM-README.md
