@@ -30,8 +30,8 @@ PRUNE_DIRS = {
 
 PRUNE_PREFIXES = (
     "ACE-Step-1.5",
-    "style-audit",
-    "silent_hill_2_reference",
+    "ref/style-audit",
+    "ref/silent_hill_2_reference",
     "films/ps2/corner/part5/lib",
     "films/ps2/corner/experiments/part15",
     "panda-src",

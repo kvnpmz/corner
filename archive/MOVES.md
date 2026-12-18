@@ -48,3 +48,15 @@ The newly added directory shortcuts `Corner/Engine`, `Corner/Episodes`, `Corner/
 | `node_modules/` | `archive/pre-part-16/node_modules/` | This workspace package declared no dependencies. Its only child was an empty `.raea/` directory. npm may recreate a fresh directory later. |
 
 These three items stay local. The original prompt name still appears in `films/ps2/corner/out/legacy-deliveries/Part-6-audit.md` lines 11, 15 and 87. The audit is historical and remains unchanged. No executable references were found. To undo, from `/workspace` move each NEW back to OLD with `mv -nT -- NEW OLD` after confirming OLD is vacant, then revert the corresponding log and index commit. Leave any newly created dependency directory intact.
+
+## Workspace root · Reference material
+
+| Old path | New path | Reason |
+|---|---|---|
+| `assets/` | `ref/assets/` | Keep the film kit, usage notes and 67 GLBs with the other creative inputs. The old path supports tactical recipes and archived asset scripts. |
+| `style-audit/` | `ref/style-audit/` | Keep the lighting and character studies together. Saved Blender data and Python study tools contain absolute paths. |
+| `silent_hill_2_reference/` | `ref/silent_hill_2_reference/` | Group the rig comparisons and reference data with the other studies. The two existing rig links work at the same paths. |
+
+The prefix changes cover every descendant. All 3,151 regular files kept their inode, length, mode, ownership, modification time and path within their folder. This includes the original walk study. No asset, model or footage entered Git. Only `assets/USAGE.md` was already tracked and follows the rename. The other bytes and the compatibility links stay local.
+
+**Undo a directory with a compatibility link.** Check the OLD link with `readlink OLD` from `/workspace`, omitting trailing slashes. It must name the exact NEW path. Confirm neither directory is in use. Park just the link in a fresh, empty directory under `archive/` with `mv -nT -- OLD PARKED`. Move NEW to the vacant OLD with `mv -nT -- NEW OLD`. Preserve the parked link. For `assets/`, first move the untracked `ref/assets/film-kit/` to a vacant holding path. Park the alias, revert the document move and then return the kit to `assets/film-kit/`. Do not move a whole folder onto a restored tracked file. Undo dependent commits newest first.

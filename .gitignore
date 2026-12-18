@@ -65,6 +65,8 @@ vidkit/projects/*/stills/
 # vendored clones, tool builds, media, generated outputs (not source)
 /.local/
 /.archify/
+/assets
+!/assets/
 /assets/film-kit/
 /ref/
 /tools/sculta/
@@ -135,12 +137,12 @@ kphone.txt
 /films/ps2/corner/dynamic/out/
 /films/ps2/corner/characters/*/out/
 /ACE-Step-1.5/
-/style-audit/
+/style-audit
 /tools/blender/
 /tools/makehuman-assets/
 /tools/textures-cc0/
 # reference dump, not source (779 MB)
-/silent_hill_2_reference/
+/silent_hill_2_reference
 
 # Part 6 implementation prompt (local only)
 /prompt.txt
