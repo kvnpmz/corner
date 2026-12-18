@@ -143,7 +143,6 @@ class Look:
         vertex = CENTROID if self.once else VERTEX
         light = (HERE / "light.glsl").read_text()
         if self.once:
-            # Keep these constants at shader compile time for repeatable map filtering.
             spots = ",".join(f"vec2({x},{y})" for x, y in self.offsets)
             light = light.replace("#version 330", f"#version 330\n#define ONCE\n#define SPOTS {spots}", 1)
         if episode:
@@ -154,7 +153,6 @@ class Look:
                       and ctx.version_code >= 430 and "Iris" in ctx.info["GL_RENDERER"]
                       and "Xe" in ctx.info["GL_RENDERER"])
         self.shaders = [self.shader]
-        # The compact variant uses gl_SampleID, which forces sample shading.
         if self.tiled and not once:
             compact = light.replace("#version 330", "#version 430\n#define COMPACT_SURFACE", 1)
             self.shaders.append(ctx.program(vertex_shader=vertex, fragment_shader=compact))
@@ -204,7 +202,6 @@ class Look:
         assert g.glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE and self.ctx.error == "GL_NO_ERROR"
         self.many.depth_mask = True
         if self.once:
-            # Query the bound MSAA framebuffer. Sample positions can vary across drivers.
             spot = (ctypes.c_float * 2)()
             offsets = []
             for i in range(samples):

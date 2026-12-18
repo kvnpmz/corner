@@ -30,8 +30,6 @@ def encode(render, out, w, first, end, mix, *, mode=None):
     if preset(mode) == "fast":
         return delivery_encoder.encode(render, movie, w, first, end, mix)
 
-    # Keep the protected delivery encoder untouched. Stream the same RGB and audio
-    # to a private work file and publish only after FFmpeg and the count check pass.
     h = w * 16 // 9
     with tempfile.TemporaryDirectory(dir=movie.parent) as tmp:
         path = Path(tmp) / "iteration.mp4"
