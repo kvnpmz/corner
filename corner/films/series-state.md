@@ -1,4 +1,42 @@
-# The Corner • series state after Part 16
+# The Corner • series state after Part 17
+
+**Part 17, “Four Stars”** is a standalone comedy. Marv is a secret agent who
+drives rideshare to pay for gas. On the way home from the airport he asks Gus
+why yesterday’s ride earned only four stars. Gus thought the review was
+anonymous. When he asks how many rides Marv gave yesterday, Marv admits it
+was just the one.
+
+## The quiet ride
+
+Marv tells Control to pull the decoys, then asks Gus if it was the mints.
+Gus tells him he selected “quiet ride.” Marv wonders if the man in the
+trunk cost him a star. That man texted Gus during yesterday’s trip.
+
+At frames 1474–1532 Gus quotes the message, “Does this guy ever shut up?”
+The camera cuts to both men through the windshield at 1530. Marv opens his
+mouth to answer, blinks and shuts it. Gus settles back. Cut after frame 1576
+with only road sound. These viewing ranges include both endpoints.
+
+Marv wears a midnight-blue suit, a white shirt and an earpiece. Gus wears
+plum check over cream. Both are belted into the agency’s pink coupe. Only
+Marv (jean) and Gus (javert) are in the car today. The trunk stays shut.
+Yesterday’s fare belongs to this sketch alone. The earlier spy, campus,
+wedding, portrait, ring and car stories are unchanged.
+
+## Part 17 master and sources
+
+The master `films/part17.mp4` runs 52.567 seconds, with 1,577 frames at
+30 fps, 26 shots and 19 timed cues. Its SHA-256 is
+`269195cabdd03ee5f142dbde0fbca6a372daab1c1dff68b73d70ca1e379abfcf`.
+See `films/part17.md` and `films/part17.checks.json`.
+
+The script is `../archive/corner/part17/SCRIPT.md`. The captions are in
+`../archive/corner/part17/candidate.srt`. The original score, “Meter Running”,
+is in `../archive/corner/part17/mix.py`. For a rebuild, use a separate checkout
+of source commit `176757b587327be64a3d3386686f0d179612b965` with the archived local
+inputs, `build.sh` and `release.toml`.
+
+## Part 16
 
 **Part 16, “Half a Mile”** follows four friends on their way back from a formal.
 The master is `out/part16.mp4` with SHA-256

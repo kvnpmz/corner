@@ -1,6 +1,6 @@
 # The Corner • start here
 
-Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 16, “Half a Mile”, is the latest released episode. Its card is `films/part16.md`. The sole live development engine is `engine/`. Work in `next/` and use `library/` for shared assets. Read the episode number from the heading of `next/EPISODE.md`.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 17, “Four Stars”, is the latest released episode. Its card is `films/part17.md`. The sole live development engine is `engine/`. Work in `next/` and use `library/` for shared assets. Read the episode number from the heading of `next/EPISODE.md`.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `next/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `PRODUCTION_RULES.md`.
 
@@ -68,9 +68,8 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-Latest released episode: Part 16, “Half a Mile”. See `films/part16.md` and
-`films/series-state.md`. Master `films/part16.mp4`, SHA-256
-`b30ceb25d219a039100949eab08886147ed829e88288dd84f5381e5f1dd08bf8`, script `../archive/corner/part16/part16/SCRIPT.md`.
-Standalone after a formal. Marv carries Claire across the quad in one continuous direction while Gus and Nell walk with them. Claire and Marv flirt, with Gus taking their conversation literally. At the dorm she names the fourth floor. Gus points out the elevator. Marv nods and Claire says “We'll take the stairs.” Cut with her still in his arms. No stair ascent, date or further relationship is shown. No change to the wedding, car or spy threads.
-“Every Light Is Green” is the original instrumental. Source `../archive/corner/part16/part16/green_lights.py`.
-Part 16 source commit `616a478`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
+Latest released episode: Part 17, “Four Stars”. See `films/part17.md` and `films/series-state.md`.
+Master `films/part17.mp4`, SHA-256 `269195cabdd03ee5f142dbde0fbca6a372daab1c1dff68b73d70ca1e379abfcf`, script `../archive/corner/part17/SCRIPT.md`.
+Marv, a secret agent moonlighting as a rideshare driver, questions Gus about a four-star airport fare. Gus had selected quiet ride. He quotes a text from the man in the trunk on yesterday’s trip asking if Marv ever shuts up. In the last windshield two-shot Marv starts to reply, shuts his mouth and drives on as Gus settles back. The two are alone today. Standalone comedy. The earlier stories are unchanged.
+“Meter Running” is the original instrumental in `../archive/corner/part17/mix.py`.
+Part 17 source commit `176757b587327be64a3d3386686f0d179612b965`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
