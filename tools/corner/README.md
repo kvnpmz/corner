@@ -174,6 +174,9 @@ once the next checked candidate exists. Add `--json` for metrics and deltas. Com
 iterations with `corner ratchet 15 --before chandelier --frame 158`. These commands
 read existing evidence. Only `--record` writes, after a completed release, and it
 refuses to replace a benchmark. Preview it with `corner ratchet 16 --record --dry-run`.
+From Part 16 onward, production and iteration kickoffs point to the comparison
+workflow when the project has a current guide and the previous benchmark. The
+planning interview and release prompt stay separate.
 See the [benchmark protocol](../../films/ps2/corner/benchmarks/BENCHMARKS.md)
 for limits, matched comparisons and review. Keep the normal approval and release steps.
 

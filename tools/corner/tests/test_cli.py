@@ -67,6 +67,24 @@ class PromptTests(CornerTestCase):
         self.assertIn('WARNING brief missing', proc.stdout)
         self.assertIn('brief=missing', proc.stdout.splitlines()[-1])
 
+    def test_ratchet_in_production_and_iteration_only(self):
+        current = self.project / 'production/CURRENT.md'
+        current.parent.mkdir()
+        current.write_text('Active production')
+        self.assertNotIn('ratchet', self.run_cli('prompt', 'produce', 16).stdout)
+        pin = self.project / 'benchmarks/part15.json'
+        pin.parent.mkdir()
+        pin.write_text('{}')
+        for args in [('produce', 16), ('iterate', 16, '--notes', 'Review a grip')]:
+            proc, data = self.run_json('prompt', *args)
+            self.assertEqual(0, proc.returncode)
+            self.assertIn(str(current), data['prompt'])
+            self.assertIn('corner ratchet 16', data['prompt'])
+            self.assertNotIn('--record', data['prompt'])
+            self.assertIn('explicit approval of the exact SHA-256', data['prompt'])
+        self.assertNotIn('CURRENT.md', self.run_cli('prompt', 'plan', 16).stdout)
+        self.assertNotIn('ratchet', self.run_cli('prompt', 'produce', 15).stdout)
+
     def test_plan_iterate_and_release_validation(self):
         proc = self.run_cli('prompt', 'plan', '12', '--decision', 'Choose option A.')
         self.assertEqual(proc.returncode, 0)

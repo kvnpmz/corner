@@ -4,6 +4,16 @@
 
 **Production** starts in a separate session with that prompt, [FILMMAKING.md](FILMMAKING.md), the [source map](REPO_MAP.txt) and [production rules](PRODUCTION_RULES.md). Work from `/workspace/films/ps2/corner`. Wait for explicit approval of the exact candidate SHA-256 before release.
 
+## Working areas
+
+| Area | Start here |
+|---|---|
+| Production | [Current stage and next step](production/CURRENT.md) · [Improvements to test](production/IMPROVEMENTS.md) |
+| Engine | [Reusable code](engine/) · [Source map](REPO_MAP.txt) |
+| Benchmarks | [Part 15 baseline](benchmarks/BASELINE.md) · [Compare two versions](benchmarks/BENCHMARKS.md) |
+| Experiments | [Study list and form](experiments/README.md) · [Hand contact study](experiments/part16/hand-contact/STUDY.md) |
+| History | [Decisions and trade-offs](history/DECISIONS.md) · [Episode cards](episodes/README.md) |
+
 ## Use the Part 15 look
 
 [Open Channel](part15/README.md) is the style reference. Use [engine/](engine/) for new work. The Part 15 runner automatically selects its sealed engine. Leave the released episode and [output tree](out/) intact.
@@ -23,6 +33,7 @@
 cd /workspace/films/ps2/corner
 export PATH=/workspace/venv/bin:$PATH OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 MESA_SHADER_CACHE_DISABLE=true
 python3 -B repo_map.py --check
+corner ratchet
 corner doctor
 corner fork 16 --from 15 --dry-run
 ```
