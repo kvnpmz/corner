@@ -138,6 +138,8 @@ def latest_release(root):
 
 def baseline(root, n):
     directory = root / f'out/part{n}'
+    if n == 15 and not directory.exists() and (root / 'films/part15.mp4').is_file():
+        directory = root.parents[2] / 'archive/corner/part15/out/part15'
     current, failures = measure(directory, n)
     require(not failures, f'Part {n} failed checks: {", ".join(failures)}')
     record = released(directory, current)

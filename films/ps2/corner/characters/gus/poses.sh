@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-cd "$(dirname "$0")"
-source ./look.env
-for p in ${POSES_TO_BUILD:-sit_booth stand_booth}; do
-  (cd kit && HAIRMESH=../blend/hair.npz python3 hero.py "$p" real)
-done
-

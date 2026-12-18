@@ -57,7 +57,7 @@ command = ["sh", "part16/run", "part16/boundary.py", "{master}"]
 # are listed in verification/night/options.json with their SHA-256 values.
 extra_dirs = ["media/cast_part16"]
 extra_sources = [
-  "PRODUCTION_RULES.md", "episodes/series-state.md",
+  "PRODUCTION_RULES.md", "films/series-state.md",
   "out/part16/render.json", "out/part16/verification/night/take-decisions.json",
   "out/part16/night.srt",
   "audio/vo/cache/cosette-14cb8fd480aa56578fdfdf6d.wav",

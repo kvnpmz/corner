@@ -269,7 +269,7 @@ Checks:
 
 ## Phase 2 · Clear out
 
-Status: not started.
+Status: done (2026-12-18).
 
 Paths here are inside `films/ps2/corner/` unless they start with another top folder. Move and delete lists use paths relative to `/workspace`, so they start with `films/ps2/corner/`. The project gets its own `films/` folder in this phase. It becomes `corner/films/` in Phase 3.
 

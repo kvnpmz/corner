@@ -1,12 +1,12 @@
 # The Corner • start here
 
-Working root is `/workspace/films/ps2/corner`. Episodes use Python, ModernGL and FFmpeg. Part 15, “Open Channel”, is the latest released episode. Its card is `part15/EPISODE.md`. The sole live development engine is `engine/`. Parts 10–15 each use their own immutable `partN/frozen/engine/` snapshot. Parts 9, 8 and 7 stay pinned under `partN/core/`. Part 5 is a frozen fallback. Keep `shared/` unchanged for Part 6.
+Working root is `/workspace/films/ps2/corner`. Episodes use Python, ModernGL and FFmpeg. Part 16, “Half a Mile”, is the latest released episode. Its card is `films/part16.md`. The sole live development engine is `engine/`. Parts 10–15 each use their own immutable `partN/frozen/engine/` snapshot. Parts 9, 8 and 7 stay pinned under `partN/core/`. Part 5 is a frozen fallback. Keep `shared/` unchanged for Part 6.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, restore pointers) as the last edit before packing a locked release; delivery compares packed and live copies. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `out/partN/verification/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `PRODUCTION_RULES.md`.
 
 ## Two separate sessions
 
-For planning, use `PLAN_NEXT.md` as written. Before the first question read only the latest released episode card (`partP/EPISODE.md` or `episodes/partP/EPISODE.md`), not this whole guide. Ask one necessary creative question in ordinary chat and end the turn. No widgets or background investigation during the interview. Silence grants no permission. After the interview read `PROMPT_TEMPLATE.md`, follow the planning instructions, and save the prompt. Preserve the separation between planning and production.
+For planning, use `PLAN_NEXT.md` as written. Before the first question read only the latest released episode card (`films/partP.md`), not this whole guide. Ask one necessary creative question in ordinary chat and end the turn. No widgets or background investigation during the interview. Silence grants no permission. After the interview read `PROMPT_TEMPLATE.md`, follow the planning instructions, and save the prompt. Preserve the separation between planning and production.
 
 For implementation, give that saved prompt to a fresh session. Apply the workspace make-the-film skill through the checked review candidate in steps 1–4. Step 5 follows explicit approval of the exact full candidate SHA-256. No chat history is required. Check the actual moving references and ending. Keep the approved master, production archive and delivery immutable. Keep all work local. No uploads, attachments, publication or remote pushes.
 
@@ -16,7 +16,7 @@ Review and release are two tiers; the gate is the exact candidate SHA-256. Tier 
 
 For Tier 2 follow `PRODUCTION_RULES.md` from the project root. With episode number `N` and approved SHA-256 `sha`, repeat `corner gate "$N" --sha "$sha"` and `sha256sum "out/part${N}/candidate.mp4"`. Stop on any mismatch. Run `corner release "$N" --sha "$sha"` to copy the approved bytes, seal the engine and release tool and verify the master. Never re-encode or overwrite a master, archive or delivery.
 
-**Exit 10 pauses for the guides.** Complete `partN/EPISODE.md` (at most 15 lines, one fact per line) with title, paths, hash, frames, duration, cast, wardrobe, objects and owners, ending and continuation. Update the Continuity facts block below and `episodes/series-state.md` with the new master, SHA-256, script path, ending ranges, story state and restore pointers. Verify only the episode number in the first sentence of `PLAN_NEXT.md` advanced.
+**Exit 10 pauses for the guides.** Complete `partN/EPISODE.md` (at most 15 lines, one fact per line) with title, paths, hash, frames, duration, cast, wardrobe, objects and owners, ending and continuation. Update the Continuity facts block below and `films/series-state.md` with the new master, SHA-256, script path, ending ranges, story state and restore pointers. Verify only the episode number in the first sentence of `PLAN_NEXT.md` advanced.
 
 Resume with the exact pack, rebuild, status and delivery commands in Tier 2 of `PRODUCTION_RULES.md`. Wait for packing, start one isolated rebuild and stop on error. An explicit `--from` repeats a step. Require byte-identical reproduction, checked links, matching packed guides and `sha256sum --check --quiet SHA256SUMS` inside `out/partN/delivery/`. Keep episode differences in `partN/release.toml` and release logic in `corner-release`.
 
@@ -45,16 +45,16 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
 
 Read `REPO_MAP.txt` before opening any source file, and run `python3 -B repo_map.py` if `python3 -B repo_map.py --check` fails.
 
-For Part 15, `part15/run` selects `part15/frozen/engine/` automatically. Keep the sealed engine read-only. For development select the single project-root `engine/` explicitly in the runner, wrapper and every tool. Import modules by their flat names.
+For Part 15, `../../../archive/corner/part15/part15/run` selects `../../../archive/corner/part15/part15/frozen/engine/` automatically. Keep the sealed engine read-only. For development select the single project-root `engine/` explicitly in the runner, wrapper and every tool. Import modules by their flat names.
 
 | Need | Source |
 |---|---|
-| Run and restore | See `part15/{run,prepare.py,storage.py,release.toml}` and packaged `part15/frozen/release/corner-release`. Use the commands in the release configuration for the isolated build. |
-| Cast | See `media/cast_part15/`, `part15/roster.py` and `part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
-| Editorial | `part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `audio/mix_part15.py`. Takes are keyed by version, voice, delivery and alternate. |
-| Stage | `part15/{locations,room,play,table_render}.py`, `part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
-| Review | `engine/{encode,check,presets}.py`, `part15/{preflight,smoke,gates,exhaustive,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
-| Historical | `part5/` and `RESTORE_PART5.md` preserve the original car and curb. Only its graphics bindings in `part5/lib` enter the current build. |
+| Run and restore | See `../../../archive/corner/part15/part15/{run,prepare.py,storage.py,release.toml}` and packaged `../../../archive/corner/part15/part15/frozen/release/corner-release`. Use the commands in the release configuration for the isolated build. |
+| Cast | See `../../../archive/corner/part15/media/cast_part15/`, `../../../archive/corner/part15/part15/roster.py` and `../../../archive/corner/part15/part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
+| Editorial | `../../../archive/corner/part15/part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `../../../archive/corner/part15/audio/mix_part15.py`. Takes are keyed by version, voice, delivery and alternate. |
+| Stage | `../../../archive/corner/part15/part15/{locations,room,play,table_render}.py`, `../../../archive/corner/part15/part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
+| Review | `engine/{encode,check,presets}.py`, `../../../archive/corner/part15/part15/{preflight,smoke,gates,exhaustive,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
+| Historical | `../../../archive/corner/part5/` preserves the original car and curb. Only its graphics bindings in `part5/lib` enter the current build. |
 
 **Adding a character.** Register explicitly in the episode roster before generating voices or rendering. `engine/registry.py` validates every callable and its arity together, names the ID, module and missing operations and rejects duplicates. `part12/roster.py` retains Skip (T) and Tanner (X) and adds Mom (Y), Dad (Q) and the groom (H) from `part12/characters/{mother,father,husband}.py`. M, G, D and the other unregistered actors follow the existing route. Keep episode blocking, cameras, sets and music in the episode.
 
@@ -70,11 +70,11 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-Latest released episode: Part 16, “Half a Mile”. See `part16/EPISODE.md` and
-`episodes/series-state.md`. Master `out/part16.mp4`, SHA-256
+Latest released episode: Part 16, “Half a Mile”. See `films/part16.md` and
+`films/series-state.md`. Master `films/part16.mp4`, SHA-256
 `b30ceb25d219a039100949eab08886147ed829e88288dd84f5381e5f1dd08bf8`, script `part16/SCRIPT.md`.
 Standalone after a formal. Marv carries Claire across the quad in one continuous direction while Gus and Nell walk with them. Claire and Marv flirt, with Gus taking their conversation literally. At the dorm she names the fourth floor. Gus points out the elevator. Marv nods and Claire says “We'll take the stairs.” Cut with her still in his arms. No stair ascent, date or further relationship is shown. No change to the wedding, car or spy threads.
 “Every Light Is Green” is the original instrumental. Source `part16/green_lights.py`.
 Build with `build_part16.sh` and `part16/release.toml`. Restore from
 `out/part16/Part-16-production.zip`. See `out/part16/release/state.json` and
-`out/part16/delivery/INDEX.md`. Earlier notes are in `episodes/FILMMAKING-ARCHIVE.md`.
+`out/part16/delivery/INDEX.md`. Earlier notes are in `../../../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.

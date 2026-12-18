@@ -135,6 +135,8 @@ def compare(project, cfg, rep, path):
 
 
 def run_release(project, cfg, rep, args):
+    if project.local(f"films/part{project.n}.mp4").exists():
+        raise GuardError("already released")
     if not args.sha:
         raise UsageError("--sha is required")
     state = State(project, write=not args.dry_run)

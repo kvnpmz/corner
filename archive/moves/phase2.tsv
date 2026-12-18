@@ -1,0 +1,302 @@
+action	old	new	inode	size
+mkdir		films/ps2/corner/films		
+move	films/ps2/corner/out/master_sound.mp4	films/ps2/corner/films/part1.mp4	2522313	13636537
+move	films/ps2/corner/out/part2/master_sound.mp4	films/ps2/corner/films/part2.mp4	3698113	11798857
+move	films/ps2/corner/out/part3/part3.mp4	films/ps2/corner/films/part3.mp4	3571997	14756749
+move	films/ps2/corner/out/part4.mp4	films/ps2/corner/films/part4.mp4	2490393	21221236
+move	films/ps2/corner/out/part5.mp4	films/ps2/corner/films/part5.mp4	2490522	35586256
+move	films/ps2/corner/out/part6.mp4	films/ps2/corner/films/part6.mp4	3030157	40504659
+move	films/ps2/corner/out/part7.mp4	films/ps2/corner/films/part7.mp4	3034627	42503017
+move	films/ps2/corner/out/part8.mp4	films/ps2/corner/films/part8.mp4	3035756	40616293
+move	films/ps2/corner/out/part9.mp4	films/ps2/corner/films/part9.mp4	3036554	45888583
+move	films/ps2/corner/out/part10.mp4	films/ps2/corner/films/part10.mp4	3161842	46734948
+move	films/ps2/corner/out/part11.mp4	films/ps2/corner/films/part11.mp4	4086672	36006876
+move	films/ps2/corner/out/part12.mp4	films/ps2/corner/films/part12.mp4	3840147	60215091
+move	films/ps2/corner/out/part13.mp4	films/ps2/corner/films/part13.mp4	3809577	42437829
+move	films/ps2/corner/out/part14.mp4	films/ps2/corner/films/part14.mp4	4475077	49534950
+move	films/ps2/corner/out/part15.mp4	films/ps2/corner/films/part15.mp4	4609414	28679036
+move	films/ps2/corner/episodes/series-state.md	films/ps2/corner/films/series-state.md	3148880	7234
+move	films/tactical	archive/tactical	2522356	139708209
+mkdir		archive/ref		
+move	ref/assets	archive/ref/assets	2398511	24861417
+move	assets	archive/assets	1088683	10
+mkdir		archive/corner/early		
+move	films/ps2/_refs	archive/corner/early/_refs	2504376	236985762
+move	films/ps2/_coupe	archive/corner/early/_coupe	2507009	1122975
+mkdir		archive/corner/part1		
+move	films/ps2/corner/part1	archive/corner/part1/part1	3160049	766
+mkdir		archive/corner/part2		
+move	films/ps2/corner/part2	archive/corner/part2/part2	3028693	626316
+move	films/ps2/corner/build_part2.sh	archive/corner/part2/build_part2.sh	2497559	2139
+mkdir		archive/corner/part2/audio		
+move	films/ps2/corner/audio/mix_part2.py	archive/corner/part2/audio/mix_part2.py	2530540	8473
+move	films/ps2/corner/audio/part2	archive/corner/part2/audio/part2	3408540	145156640
+mkdir		archive/corner/part2/media		
+move	films/ps2/corner/media/part2	archive/corner/part2/media/part2	2530530	14068604
+mkdir		archive/corner/part2/out		
+move	films/ps2/corner/out/part2	archive/corner/part2/out/part2	3681628	10130355
+mkdir		archive/corner/part2/kit		
+move	films/ps2/corner/kit/part2_blocking.py	archive/corner/part2/kit/part2_blocking.py	2490515	8859
+move	films/ps2/corner/kit/part2_camcheck.py	archive/corner/part2/kit/part2_camcheck.py	2490516	1018
+move	films/ps2/corner/kit/part2_lines.py	archive/corner/part2/kit/part2_lines.py	2490517	468
+move	films/ps2/corner/kit/part2_verify.py	archive/corner/part2/kit/part2_verify.py	2490518	4851
+move	films/ps2/corner/kit/part2_vo_trim.py	archive/corner/part2/kit/part2_vo_trim.py	2490519	2828
+mkdir		archive/corner/part3		
+move	films/ps2/corner/part3	archive/corner/part3/part3	3569879	31809474
+mkdir		archive/corner/part3/audio		
+move	films/ps2/corner/audio/mix_part3.py	archive/corner/part3/audio/mix_part3.py	2532304	6900
+move	films/ps2/corner/audio/part3	archive/corner/part3/audio/part3	3571290	78629490
+mkdir		archive/corner/part3/media		
+move	films/ps2/corner/media/part3	archive/corner/part3/media/part3	3569860	46044424
+mkdir		archive/corner/part3/out		
+move	films/ps2/corner/out/part3	archive/corner/part3/out/part3	3570084	13021541
+mkdir		archive/corner/part4		
+move	films/ps2/corner/part4	archive/corner/part4/part4	3572150	300850
+move	films/ps2/corner/build_part4.sh	archive/corner/part4/build_part4.sh	2497560	2104
+mkdir		archive/corner/part4/audio		
+move	films/ps2/corner/audio/mix_part4.py	archive/corner/part4/audio/mix_part4.py	2490385	10110
+move	films/ps2/corner/audio/part4	archive/corner/part4/audio/part4	3572273	83814033
+mkdir		archive/corner/part4/media		
+mkdir		archive/corner/part4/media/part4		
+move	films/ps2/corner/media/part4/club_set_uv.glb	archive/corner/part4/media/part4/club_set_uv.glb	3572173	738384
+move	films/ps2/corner/media/part4/destiny_hand.glb	archive/corner/part4/media/part4/destiny_hand.glb	3572225	840952
+move	films/ps2/corner/media/part4/destiny_hand_raw.glb	archive/corner/part4/media/part4/destiny_hand_raw.glb	3572343	980336
+move	films/ps2/corner/media/part4/destiny_hand_raw.json	archive/corner/part4/media/part4/destiny_hand_raw.json	3572344	337
+move	films/ps2/corner/media/part4/mop_bucket.glb	archive/corner/part4/media/part4/mop_bucket.glb	3572226	56152
+move	films/ps2/corner/media/part4/passenger_seat_tipped.glb	archive/corner/part4/media/part4/passenger_seat_tipped.glb	3572223	4772
+move	films/ps2/corner/media/part4/radio_dial.glb	archive/corner/part4/media/part4/radio_dial.glb	3572224	10836
+move	films/ps2/corner/media/part4/rear_bench.glb	archive/corner/part4/media/part4/rear_bench.glb	3572222	5604
+mkdir		archive/corner/part4/out		
+move	films/ps2/corner/out/part4	archive/corner/part4/out/part4	3572228	109256
+mkdir		archive/corner/part5		
+mkdir		archive/corner/part5/part5		
+move	films/ps2/corner/part5/CHECKPOINT.md	archive/corner/part5/part5/CHECKPOINT.md	3029652	1575
+move	films/ps2/corner/part5/EPISODE.md	archive/corner/part5/part5/EPISODE.md	3055183	810
+move	films/ps2/corner/part5/README.md	archive/corner/part5/part5/README.md	3029984	3951
+move	films/ps2/corner/part5/SCRIPT.md	archive/corner/part5/part5/SCRIPT.md	3029703	2402
+move	films/ps2/corner/part5/animation.json	archive/corner/part5/part5/animation.json	3029841	1075348
+move	films/ps2/corner/part5/articulation.json	archive/corner/part5/part5/articulation.json	3029697	122322
+move	films/ps2/corner/part5/block.py	archive/corner/part5/part5/block.py	3029815	6203
+move	films/ps2/corner/part5/brakes.py	archive/corner/part5/part5/brakes.py	3029757	382
+move	films/ps2/corner/part5/cameras.json	archive/corner/part5/part5/cameras.json	3029842	95958
+move	films/ps2/corner/part5/compare.py	archive/corner/part5/part5/compare.py	3029978	5094
+move	films/ps2/corner/part5/cut.py	archive/corner/part5/part5/cut.py	3029829	10986
+move	films/ps2/corner/part5/district.py	archive/corner/part5/part5/district.py	3029939	7902
+move	films/ps2/corner/part5/dossier.py	archive/corner/part5/part5/dossier.py	3029943	4663
+move	films/ps2/corner/part5/evidence	archive/corner/part5/part5/evidence	3029571	28690911
+move	films/ps2/corner/part5/export.py	archive/corner/part5/part5/export.py	3029834	1955
+move	films/ps2/corner/part5/fitting.py	archive/corner/part5/part5/fitting.py	3029928	464
+move	films/ps2/corner/part5/handoffs.py	archive/corner/part5/part5/handoffs.py	3029956	2538
+move	films/ps2/corner/part5/ots.py	archive/corner/part5/part5/ots.py	3029827	696
+move	films/ps2/corner/part5/package.py	archive/corner/part5/part5/package.py	3029987	1250
+move	films/ps2/corner/part5/paint.py	archive/corner/part5/part5/paint.py	3029801	1671
+move	films/ps2/corner/part5/performance.json	archive/corner/part5/part5/performance.json	3029656	14419
+move	films/ps2/corner/part5/plates.py	archive/corner/part5/part5/plates.py	3029954	652
+move	films/ps2/corner/part5/play.py	archive/corner/part5/part5/play.py	3029807	10602
+move	films/ps2/corner/part5/players.py	archive/corner/part5/part5/players.py	3029749	9513
+move	films/ps2/corner/part5/print.py	archive/corner/part5/part5/print.py	3029830	1209
+move	films/ps2/corner/part5/proof.py	archive/corner/part5/part5/proof.py	3029790	183
+move	films/ps2/corner/part5/requirements.txt	archive/corner/part5/part5/requirements.txt	3029927	76
+move	films/ps2/corner/part5/review.py	archive/corner/part5/part5/review.py	3029782	1628
+move	films/ps2/corner/part5/rig.py	archive/corner/part5/part5/rig.py	3029716	2673
+move	films/ps2/corner/part5/roadtest.py	archive/corner/part5/part5/roadtest.py	3029805	536
+move	films/ps2/corner/part5/run	archive/corner/part5/part5/run	3029736	91
+move	films/ps2/corner/part5/shots.json	archive/corner/part5/part5/shots.json	3029655	43126
+move	films/ps2/corner/part5/show.py	archive/corner/part5/part5/show.py	3029822	551
+move	films/ps2/corner/part5/spin.py	archive/corner/part5/part5/spin.py	3029804	566
+move	films/ps2/corner/part5/stage.py	archive/corner/part5/part5/stage.py	3029876	8578
+move	films/ps2/corner/part5/storyboard	archive/corner/part5/part5/storyboard	3029572	1730769
+move	films/ps2/corner/part5/study.py	archive/corner/part5/part5/study.py	3029581	770
+move	films/ps2/corner/part5/validate_assets.py	archive/corner/part5/part5/validate_assets.py	3029955	858
+move	films/ps2/corner/part5/verify.py	archive/corner/part5/part5/verify.py	3029919	4765
+move	films/ps2/corner/part5/wardrobe.py	archive/corner/part5/part5/wardrobe.py	3029932	7225
+move	films/ps2/corner/build_part5.sh	archive/corner/part5/build_part5.sh	2490511	956
+mkdir		archive/corner/part5/audio		
+move	films/ps2/corner/audio/mix_part5.py	archive/corner/part5/audio/mix_part5.py	2490520	3923
+move	films/ps2/corner/audio/part5	archive/corner/part5/audio/part5	3029580	118717192
+mkdir		archive/corner/part5/media		
+move	films/ps2/corner/media/cast_part5	archive/corner/part5/media/cast_part5	3029576	20986738
+mkdir		archive/corner/part5/out		
+move	films/ps2/corner/out/part5	archive/corner/part5/out/part5	3029573	89887751
+mkdir		archive/corner/part6		
+move	films/ps2/corner/part6	archive/corner/part6/part6	3029993	1553190
+move	films/ps2/corner/build_part6.sh	archive/corner/part6/build_part6.sh	2490528	2262
+mkdir		archive/corner/part6/audio		
+move	films/ps2/corner/audio/mix_part6.py	archive/corner/part6/audio/mix_part6.py	2490534	5600
+move	films/ps2/corner/audio/part6	archive/corner/part6/audio/part6	3030028	115257992
+mkdir		archive/corner/part6/media		
+move	films/ps2/corner/media/cast_part6	archive/corner/part6/media/cast_part6	3030027	10096725
+mkdir		archive/corner/part6/out		
+move	films/ps2/corner/out/part6	archive/corner/part6/out/part6	3030025	80211169
+mkdir		archive/corner/part7		
+move	films/ps2/corner/part7	archive/corner/part7/part7	3030599	2149384
+move	films/ps2/corner/build_part7.sh	archive/corner/part7/build_part7.sh	2490532	2568
+mkdir		archive/corner/part7/audio		
+move	films/ps2/corner/audio/mix_part7.py	archive/corner/part7/audio/mix_part7.py	2490535	8923
+move	films/ps2/corner/audio/part7	archive/corner/part7/audio/part7	3030610	132333192
+mkdir		archive/corner/part7/media		
+move	films/ps2/corner/media/part7	archive/corner/part7/media/part7	3030612	814
+move	films/ps2/corner/media/cast_part7	archive/corner/part7/media/cast_part7	3030611	20869476
+mkdir		archive/corner/part7/out		
+move	films/ps2/corner/out/part7	archive/corner/part7/out/part7	3034578	129297029
+mkdir		archive/corner/part8		
+move	films/ps2/corner/part8	archive/corner/part8/part8	3038123	3633073
+move	films/ps2/corner/build_part8.sh	archive/corner/part8/build_part8.sh	3037679	3177
+mkdir		archive/corner/part8/audio		
+move	films/ps2/corner/audio/mix_part8.py	archive/corner/part8/audio/mix_part8.py	3037609	6639
+move	films/ps2/corner/audio/part8	archive/corner/part8/audio/part8	3037612	127254792
+mkdir		archive/corner/part8/media		
+move	films/ps2/corner/media/part8	archive/corner/part8/media/part8	3037726	9916200
+move	films/ps2/corner/media/cast_part8	archive/corner/part8/media/cast_part8	3038195	30830993
+mkdir		archive/corner/part8/out		
+move	films/ps2/corner/out/part8	archive/corner/part8/out/part8	3037997	303502783
+mkdir		archive/corner/part9		
+move	films/ps2/corner/part9	archive/corner/part9/part9	3035558	246413021
+move	films/ps2/corner/build_part9.sh	archive/corner/part9/build_part9.sh	2490523	3613
+mkdir		archive/corner/part9/audio		
+move	films/ps2/corner/audio/mix_part9.py	archive/corner/part9/audio/mix_part9.py	2490541	3943
+move	films/ps2/corner/audio/part9	archive/corner/part9/audio/part9	3036458	125929992
+mkdir		archive/corner/part9/media		
+move	films/ps2/corner/media/part9	archive/corner/part9/media/part9	3036460	21129165
+move	films/ps2/corner/media/cast_part9	archive/corner/part9/media/cast_part9	3036459	67585519
+mkdir		archive/corner/part9/out		
+move	films/ps2/corner/out/part9	archive/corner/part9/out/part9	3036450	1344611488
+mkdir		archive/corner/part10		
+move	films/ps2/corner/part10	archive/corner/part10/part10	3051272	226252901
+move	films/ps2/corner/build_part10.sh	archive/corner/part10/build_part10.sh	2490462	3684
+mkdir		archive/corner/part10/audio		
+move	films/ps2/corner/audio/mix_part10.py	archive/corner/part10/audio/mix_part10.py	2490531	3475
+move	films/ps2/corner/audio/part10	archive/corner/part10/audio/part10	3051276	125270313
+mkdir		archive/corner/part10/media		
+move	films/ps2/corner/media/part10	archive/corner/part10/media/part10	3051278	34485314
+move	films/ps2/corner/media/cast_part10	archive/corner/part10/media/cast_part10	3051277	77966323
+mkdir		archive/corner/part10/out		
+move	films/ps2/corner/out/part10	archive/corner/part10/out/part10	3048214	765949845
+mkdir		archive/corner/part11		
+move	films/ps2/corner/part11	archive/corner/part11/part11	2490379	224282512
+move	films/ps2/corner/build_part11.sh	archive/corner/part11/build_part11.sh	2497634	2839
+mkdir		archive/corner/part11/audio		
+move	films/ps2/corner/audio/mix_part11.py	archive/corner/part11/audio/mix_part11.py	2497622	3528
+move	films/ps2/corner/audio/part11	archive/corner/part11/audio/part11	3050100	110401976
+mkdir		archive/corner/part11/media		
+move	films/ps2/corner/media/part11	archive/corner/part11/media/part11	3050102	35279832
+move	films/ps2/corner/media/cast_part11	archive/corner/part11/media/cast_part11	3050101	70203585
+mkdir		archive/corner/part11/out		
+move	films/ps2/corner/out/part11	archive/corner/part11/out/part11	3029565	1199911458
+mkdir		archive/corner/part12		
+move	films/ps2/corner/part12	archive/corner/part12/part12	2490508	228168168
+move	films/ps2/corner/build_part12.sh	archive/corner/part12/build_part12.sh	2504925	3553
+mkdir		archive/corner/part12/audio		
+move	films/ps2/corner/audio/mix_part12.py	archive/corner/part12/audio/mix_part12.py	2504885	3815
+move	films/ps2/corner/audio/part12	archive/corner/part12/audio/part12	2497694	243552682
+mkdir		archive/corner/part12/media		
+move	films/ps2/corner/media/part12	archive/corner/part12/media/part12	3439177	102653744
+move	films/ps2/corner/media/cast_part12	archive/corner/part12/media/cast_part12	3439176	76627007
+mkdir		archive/corner/part12/out		
+move	films/ps2/corner/out/part12	archive/corner/part12/out/part12	3408554	904397953
+mkdir		archive/corner/part13		
+move	films/ps2/corner/part13	archive/corner/part13/part13	2504966	199314155
+move	films/ps2/corner/build_part13.sh	archive/corner/part13/build_part13.sh	2524245	3525
+mkdir		archive/corner/part13/audio		
+move	films/ps2/corner/audio/mix_part13.py	archive/corner/part13/audio/mix_part13.py	2496345	3192
+move	films/ps2/corner/audio/part13	archive/corner/part13/audio/part13	3051128	223891824
+mkdir		archive/corner/part13/media		
+move	films/ps2/corner/media/part13	archive/corner/part13/media/part13	4723733	4924338
+move	films/ps2/corner/media/cast_part13	archive/corner/part13/media/cast_part13	4723732	29299031
+mkdir		archive/corner/part13/out		
+move	films/ps2/corner/out/part13	archive/corner/part13/out/part13	3809411	1440350619
+mkdir		archive/corner/part14		
+move	films/ps2/corner/part14	archive/corner/part14/part14	2496622	198913976
+move	films/ps2/corner/build_part14.sh	archive/corner/part14/build_part14.sh	2506319	3471
+mkdir		archive/corner/part14/audio		
+move	films/ps2/corner/audio/mix_part14.py	archive/corner/part14/audio/mix_part14.py	2506310	3057
+move	films/ps2/corner/audio/part14	archive/corner/part14/audio/part14	2506311	198464566
+mkdir		archive/corner/part14/media		
+move	films/ps2/corner/media/part14	archive/corner/part14/media/part14	5263574	43854747
+move	films/ps2/corner/media/cast_part14	archive/corner/part14/media/cast_part14	5263573	33199587
+mkdir		archive/corner/part14/out		
+move	films/ps2/corner/out/part14	archive/corner/part14/out/part14	4231958	5021411732
+mkdir		archive/corner/part15		
+move	films/ps2/corner/part15	archive/corner/part15/part15	2506842	190292765
+move	films/ps2/corner/build_part15.sh	archive/corner/part15/build_part15.sh	2520846	1927
+mkdir		archive/corner/part15/audio		
+move	films/ps2/corner/audio/mix_part15.py	archive/corner/part15/audio/mix_part15.py	2520825	5907
+move	films/ps2/corner/audio/part15	archive/corner/part15/audio/part15	2520814	128064392
+mkdir		archive/corner/part15/media		
+move	films/ps2/corner/media/part15	archive/corner/part15/media/part15	5257787	0
+move	films/ps2/corner/media/cast_part15	archive/corner/part15/media/cast_part15	5253771	5648451
+mkdir		archive/corner/part15/out		
+move	films/ps2/corner/out/part15	archive/corner/part15/out/part15	4607983	3437621130
+mkdir		archive/corner/part5/episodes		
+move	films/ps2/corner/episodes/part5-v1	archive/corner/part5/episodes/part5-v1	3160062	873
+move	films/ps2/corner/episodes/part5-v2	archive/corner/part5/episodes/part5-v2	3160064	873
+mkdir		archive/corner/part6/episodes		
+move	films/ps2/corner/episodes/part6-v1	archive/corner/part6/episodes/part6-v1	3160066	905
+mkdir		archive/corner/part9/episodes		
+move	films/ps2/corner/episodes/part9	archive/corner/part9/episodes/part9	3160056	1097
+mkdir		archive/corner/alternates		
+mkdir		archive/corner/alternates/out		
+move	films/ps2/corner/out/part7-1931	archive/corner/alternates/out/part7-1931	3034292	384743070
+mkdir		archive/corner/alternates/episodes		
+move	films/ps2/corner/episodes/part7-1931	archive/corner/alternates/episodes/part7-1931	3160058	892
+move	films/ps2/corner/out/part7-clock-first	archive/corner/alternates/out/part7-clock-first	3034420	327664082
+move	films/ps2/corner/episodes/part7-clock-first	archive/corner/alternates/episodes/part7-clock-first	3160052	940
+move	films/ps2/corner/out/part7-original	archive/corner/alternates/out/part7-original	3030974	297442363
+move	films/ps2/corner/episodes/part7-original	archive/corner/alternates/episodes/part7-original	3160054	948
+move	films/ps2/corner/out/part8-knitter	archive/corner/alternates/out/part8-knitter	3038557	303085960
+move	films/ps2/corner/episodes/part8-knitter	archive/corner/alternates/episodes/part8-knitter	3160060	949
+move	films/ps2/corner/out/part8-knitter.mp4	archive/corner/alternates/out/part8-knitter.mp4	3035759	40613299
+move	films/ps2/corner/out/part8-versions.md	archive/corner/alternates/out/part8-versions.md	3035564	1617
+move	films/ps2/corner/club.tsx	archive/corner/early/club.tsx	2504666	3786
+move	films/ps2/corner/edit.tsx	archive/corner/early/edit.tsx	2496598	5645
+move	films/ps2/corner/edit_part2.tsx	archive/corner/early/edit_part2.tsx	2504674	11617
+move	films/ps2/corner/lift.tsx	archive/corner/early/lift.tsx	2504697	16668
+move	films/ps2/corner/cards.sculta	archive/corner/early/cards.sculta	2497397	94448
+move	films/ps2/corner/set.sculta	archive/corner/early/set.sculta	2497426	479687
+move	films/ps2/corner/blocking.json	archive/corner/early/blocking.json	2497438	1672115
+move	films/ps2/corner/build.sh	archive/corner/early/build.sh	2493003	3150
+move	films/ps2/corner/audit_imports.py	archive/corner/early/audit_imports.py	2490533	6131
+move	films/ps2/corner/assets	archive/corner/early/assets	2522444	15134786
+move	films/ps2/corner/cast	archive/corner/early/cast	2510500	0
+move	films/ps2/corner/characters	archive/corner/early/characters	2496910	132376861
+move	films/ps2/corner/club	archive/corner/early/club	3569848	613029
+move	films/ps2/corner/dynamic	archive/corner/early/dynamic	2524329	58757583
+move	films/ps2/corner/storyboard	archive/corner/early/storyboard	3809402	918329
+move	films/ps2/corner/tex	archive/corner/early/tex	2505442	3246607
+move	films/ps2/corner/workflow	archive/corner/early/workflow	3030327	14887
+move	films/ps2/corner/to_be_deleted	archive/corner/early/to_be_deleted	3051170	2933607
+move	films/ps2/corner/PLAN-character-animation.md	archive/corner/early/PLAN-character-animation.md	2497355	17869
+move	films/ps2/corner/SPEC-overcast-rebuild.md	archive/corner/early/SPEC-overcast-rebuild.md	2497499	8243
+move	films/ps2/corner/SERIES-ORGANISATION-PLAN.md	archive/corner/early/SERIES-ORGANISATION-PLAN.md	2490540	37752
+move	films/ps2/corner/RESTORE_PART5.md	archive/corner/early/RESTORE_PART5.md	2490397	2218
+mkdir		archive/corner/early/audio		
+move	films/ps2/corner/audio/mix.py	archive/corner/early/audio/mix.py	2497467	5068
+move	films/ps2/corner/audio/mix.sh	archive/corner/early/audio/mix.sh	2497498	1288
+move	films/ps2/corner/audio/mix.wav	archive/corner/early/audio/mix.wav	2522311	16416102
+move	films/ps2/corner/audio/premix.wav	archive/corner/early/audio/premix.wav	2524008	16416102
+move	films/ps2/corner/audio/music	archive/corner/early/audio/music	2522315	18710828
+move	films/ps2/corner/audio/sfx	archive/corner/early/audio/sfx	2522442	13187779
+move	films/ps2/corner/audio/stems	archive/corner/early/audio/stems	2524002	82080510
+move	films/ps2/corner/audio/synth	archive/corner/early/audio/synth	2522443	8644040
+mkdir		archive/corner/early/media		
+move	films/ps2/corner/media/cards.glb	archive/corner/early/media/cards.glb	2504700	1167424
+move	films/ps2/corner/media/driver_Drive0.glb	archive/corner/early/media/driver_Drive0.glb	2504702	147468
+mkdir		archive/corner/early/episodes		
+move	films/ps2/corner/episodes/README.md	archive/corner/early/episodes/README.md	3146715	1193
+move	films/ps2/corner/episodes/FILMMAKING-ARCHIVE.md	archive/corner/early/episodes/FILMMAKING-ARCHIVE.md	3148588	50298
+mkdir		archive/corner/early/out		
+move	films/ps2/corner/out/master.mp4	archive/corner/early/out/master.mp4	2497366	11853650
+move	films/ps2/corner/out/master_silent.mp4	archive/corner/early/out/master_silent.mp4	2522312	11855718
+move	films/ps2/corner/out/walk-workprint.mp4	archive/corner/early/out/walk-workprint.mp4	2517199	1012329
+move	films/ps2/corner/out/walk-workprint.render.json	archive/corner/early/out/walk-workprint.render.json	2517200	3758
+move	films/ps2/corner/out/eng	archive/corner/early/out/eng	2497662	102547
+move	films/ps2/corner/out/eng2	archive/corner/early/out/eng2	2502433	37620
+move	films/ps2/corner/out/graded	archive/corner/early/out/graded	2507159	0
+move	films/ps2/corner/out/up	archive/corner/early/out/up	2641121	0
+move	films/ps2/corner/out/legacy-deliveries	archive/corner/early/out/legacy-deliveries	3038613	16503063
+move	films/ps2/corner/out/build.log	archive/corner/early/out/build.log	2507601	4795
+move	films/ps2/corner/out/raea-render.txt	archive/corner/early/out/raea-render.txt	2497502	6536
+move	films/ps2/corner/out/sculta-car.txt	archive/corner/early/out/sculta-car.txt	2504743	1591
+move	films/ps2/corner/out/sculta-cards.txt	archive/corner/early/out/sculta-cards.txt	2504744	119797
+move	films/ps2/corner/out/sculta-set.txt	archive/corner/early/out/sculta-set.txt	2504745	319493
+move	films/ps2/corner/experiments	archive/corner/experiments	2641391	25690306
