@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+export PATH=/workspace/venv/bin:$PATH OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/engine:$PWD/media/part17:$PWD"
+case "${1:-check}" in
+    bake) PYTHONPATH="$PWD/engine:$PWD/media/part17:$PWD/part16:$PWD" python -B -P media/part17/bake.py ;;
+    check) python -B -P media/part17/verify.py ;;
+    motion) python -B -P media/part17/motion_test.py ;;
+    sheets) python -B -P media/part17/studio.py ;;
+    *) echo 'Usage: sh media/part17/run [bake|check|sheets|motion]' >&2; exit 2 ;;
+esac
