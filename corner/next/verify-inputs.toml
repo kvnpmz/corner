@@ -1,0 +1,9 @@
+[checks."standard/smoke"]
+inputs = ["library/cast", "kit/glb.py"]
+outputs = ["next/checks/night/live-imports.json"]
+gpu = true
+
+[checks."standard/exhaustive"]
+inputs = ["library/cast", "kit/glb.py"]
+outputs = ["next/checks/night/cast.json"]
+gpu = true

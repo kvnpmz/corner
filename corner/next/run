@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export PATH=/workspace/venv/bin:$PATH OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export TMPDIR="$PWD/next/work/tmp" XDG_CACHE_HOME="$PWD/next/work/tmp/cache"
+unset LIGHT PALE OLD_CAST LABEL ROUGH SILENT PYTHONOPTIMIZE
+/workspace/venv/bin/python3 -B next/storage.py
+mkdir -p "$TMPDIR"
+export CORNER_ENGINE="$PWD/engine"
+export PYTHONPATH="$CORNER_ENGINE:$PWD/next:$PWD/next/media:$PWD"
+exec /workspace/venv/bin/python3 -B -P "$@"

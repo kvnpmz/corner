@@ -1,0 +1,476 @@
+{
+ "title": "Four Stars",
+ "fps": 30,
+ "rate": 48000,
+ "frames": 1577,
+ "shots": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 60,
+   "duration": 60,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A01 Close on Marv. Pull back to reveal the passenger.",
+   "lines": [
+    "four"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "alarm",
+   "start": 60,
+   "end": 103,
+   "duration": 43,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A02 Gus looks down the road and back",
+   "lines": [
+    "what"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "claim",
+   "start": 103,
+   "end": 137,
+   "duration": 34,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "Counting the minutes",
+   "lines": [
+    "stars"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "rush",
+   "start": 137,
+   "end": 209,
+   "duration": 72,
+   "visible": [],
+   "set": "expressway",
+   "action": "The coupe on the elevated airport road",
+   "lines": [
+    "stars"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ]
+  },
+  {
+   "id": "injury",
+   "start": 209,
+   "end": 257,
+   "duration": 48,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "He cannot believe that number",
+   "lines": [
+    "rating"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "private",
+   "start": 257,
+   "end": 338,
+   "duration": 81,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A03 Sideways look. Surely this is private",
+   "lines": [
+    "anonymous"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "brag",
+   "start": 338,
+   "end": 426,
+   "duration": 88,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "A04 Marv enjoys his credentials",
+   "lines": [
+    "print"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "count",
+   "start": 426,
+   "end": 520,
+   "duration": 94,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A05 Tip the chin and ask",
+   "lines": [
+    "rides"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "beat",
+   "start": 520,
+   "end": 574,
+   "duration": 54,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "A06 Hold through the collapse",
+   "lines": [
+    "one"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "sidejob",
+   "start": 574,
+   "end": 645,
+   "duration": 71,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A07 From the receiver down to the upholstery",
+   "lines": [
+    "spy"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "rim",
+   "start": 645,
+   "end": 682,
+   "duration": 37,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "A glance down to a perfect two-handed grip",
+   "lines": [
+    "spy"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": [
+    "G"
+   ]
+  },
+  {
+   "id": "follow",
+   "start": 682,
+   "end": 741,
+   "duration": 59,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "Gus completes the question",
+   "lines": [
+    "spy"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "offer",
+   "start": 741,
+   "end": 769,
+   "duration": 28,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A08 See them together over the hood",
+   "lines": [
+    "car"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "apex",
+   "start": 769,
+   "end": 849,
+   "duration": 80,
+   "visible": [],
+   "set": "expressway",
+   "action": "Follow the front wheel through the curve",
+   "lines": [
+    "car"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": [
+    "M"
+   ]
+  },
+  {
+   "id": "fly",
+   "start": 849,
+   "end": 883,
+   "duration": 34,
+   "visible": [],
+   "set": "expressway",
+   "action": "The coupe escapes into the light",
+   "lines": [],
+   "speakers": [],
+   "offscreen": []
+  },
+  {
+   "id": "petrol",
+   "start": 883,
+   "end": 925,
+   "duration": 42,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "He pays at the pump",
+   "lines": [
+    "gas"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "mercy",
+   "start": 925,
+   "end": 998,
+   "duration": 73,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A09 Pity",
+   "lines": [
+    "why"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "signal",
+   "start": 998,
+   "end": 1055,
+   "duration": 57,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "A10 Double chirp. The professional takes over",
+   "lines": [
+    "control"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "decoy",
+   "start": 1055,
+   "end": 1125,
+   "duration": 70,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "set": "expressway",
+   "action": "The passenger watches in disbelief",
+   "lines": [
+    "control"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "candy",
+   "start": 1125,
+   "end": 1171,
+   "duration": 46,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "A11 Marv pleads",
+   "lines": [
+    "mints"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "truth",
+   "start": 1171,
+   "end": 1282,
+   "duration": 111,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A12 Gus makes a choice",
+   "lines": [
+    "quiet"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "theory",
+   "start": 1282,
+   "end": 1358,
+   "duration": 76,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "A13 A dark suspicion",
+   "lines": [
+    "trunk"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "phone",
+   "start": 1358,
+   "end": 1430,
+   "duration": 72,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A14 Look through the windshield",
+   "lines": [
+    "text"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "ask",
+   "start": 1430,
+   "end": 1465,
+   "duration": 35,
+   "visible": [
+    "M"
+   ],
+   "set": "expressway",
+   "action": "He has to know",
+   "lines": [
+    "say"
+   ],
+   "speakers": [
+    "M"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "quote",
+   "start": 1465,
+   "end": 1530,
+   "duration": 65,
+   "visible": [
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A15 Eyes move first. Repeat the text",
+   "lines": [
+    "stop"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  },
+  {
+   "id": "peace",
+   "start": 1530,
+   "end": 1577,
+   "duration": 47,
+   "visible": [
+    "M",
+    "G"
+   ],
+   "set": "expressway",
+   "action": "A16 He very nearly speaks. Gus settles.",
+   "lines": [
+    "stop"
+   ],
+   "speakers": [
+    "G"
+   ],
+   "offscreen": []
+  }
+ ]
+}
