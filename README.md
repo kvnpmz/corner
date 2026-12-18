@@ -11,3 +11,7 @@ Open [The Corner](corner/README.md) in `/workspace/corner`. Put `/workspace/venv
 | Earlier work | [Episode sources and studies](archive/corner/) · [Tactical films](archive/tactical/) · [Archive](archive/) |
 
 Git keeps finished episodes on this disk. Keep a separate backup of the workspace, including local media and the archive.
+
+## How the workspace was flattened
+
+The [plan](FLATTEN_PLAN.md) records each phase and the [report](archive/FLATTEN_REPORT.md) lists the moves, checks, disk savings and undo steps. The [archive guide](archive/README.md) maps the earlier projects. Phase 8 waits for Part 17 to pass verification.

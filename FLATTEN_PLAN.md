@@ -1,6 +1,6 @@
 # Flatten the workspace
 
-Written 2026-12-18 with Claude, and extended the same day with the voice change. Nothing in it has been done yet.
+Written 2026-12-18 with Claude, and extended the same day with the voice change. The dated status under each phase records progress.
 
 ## How to run this file
 
@@ -629,7 +629,7 @@ git commit -m "Phase 6: Speak with Pocket TTS and Phonon and listen with Parakee
 
 ## Phase 7 · Wrap up
 
-Status: not started.
+Status: done (2026-12-18).
 
 1. Run every check one last time, the voice tests included, and do a final search for the old paths `films/ps2/corner`, `Corner/`, `out/part`, `media/cast_part` and `build_part` in the live files. Explain any that remain in the report, such as the fork reading Part 16's old layout. Raea is still named in a few live files until Phase 8.
 2. Write `archive/README.md`, with one line for each top-level folder in the archive saying what it holds.
@@ -668,7 +668,7 @@ Status: not started.
 
 ## Phase 8 · Retire Raea
 
-Status: not started. Phase 7 sets this to "waiting for Part 17".
+Status: waiting for Part 17 (2026-12-18).
 
 Run this phase only after Part 17 has passed verification, which means `corner/films/part17.mp4` is committed or the last line of `corner verify 17` starts with `RESULT ok`. If neither is true, leave the status as it is, say so in one line and stop.
 
