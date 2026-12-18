@@ -371,7 +371,7 @@ git commit -m "Phase 3: Move The Corner to /workspace/corner and keep the finish
 
 ## Phase 4 · Simplify the rules
 
-Status: not started.
+Status: done (2026-12-18).
 
 For each rule you drop, remove its code, its tests and the doc lines about it. Doing this before Phase 5 means less code to move to the new layout.
 

@@ -1,107 +1,19 @@
-"""The seven release steps, generalised from Part 10."""
+"""Approve, verify and deliver the reviewed film."""
 
 import json
 import os
 import re
 import shutil
-import stat
 import subprocess
 import tempfile
-import time
-import zipfile
 from pathlib import Path
 
 from . import selection
-from .checks import Commands, Result, base_env, excerpt, read_tail
+from .checks import Commands, Result
 from .config import fill, fill_command
 from .errors import CheckFailed, EnvironmentError_, GuardError, GuidesStop, UsageError
-from .paths import (
-    Project,
-    copy_tree,
-    exclusive_link,
-    is_cache,
-    is_sha,
-    safe_rel,
-    seal,
-    sha_bytes,
-    sha_file,
-    tree_hashes,
-    walk_files,
-)
+from .paths import exclusive_link, is_cache, is_sha, sha_file, tree_hashes
 from .state import now
-
-MANIFEST = "input-manifest.json"
-GENERATED = {MANIFEST, "RESTORE.md"}
-
-
-def _unique_pairs(pairs):
-    keys = [key for key, _ in pairs]
-    if len(keys) != len(set(keys)):
-        raise CheckFailed("duplicate entries in the input manifest")
-    return dict(pairs)
-
-
-def inventory(archive):
-    with zipfile.ZipFile(archive) as bundle:
-        names = bundle.namelist()
-        if len(set(names)) != len(names):
-            raise CheckFailed("duplicate names in the package")
-        if MANIFEST not in names:
-            raise CheckFailed("the package has no input manifest")
-        for info in bundle.infolist():
-            safe_rel(info.filename)
-            if info.is_dir():
-                raise CheckFailed(f"directory entry in the package: {info.filename}")
-            if stat.S_IFMT(info.external_attr >> 16) not in (0, stat.S_IFREG):
-                raise CheckFailed(f"not a regular file: {info.filename}")
-            if info.orig_filename != info.filename:
-                raise CheckFailed(f"unstable member name: {info.filename}")
-            if info.flag_bits & 1:
-                raise CheckFailed(f"encrypted member: {info.filename}")
-        data = bundle.read(MANIFEST)
-        record = json.loads(data, object_pairs_hook=_unique_pairs)
-        if not isinstance(record, dict):
-            raise CheckFailed("the input manifest is not an object")
-        if not set(record) <= set(names) <= set(record) | GENERATED:
-            raise CheckFailed("the package file list does not match its manifest")
-        if any(not re.fullmatch(r"[0-9a-f]{64}", value) for value in record.values()):
-            raise CheckFailed("bad SHA-256 in the input manifest")
-        if any(name.startswith(("engine/", "shared/")) for name in names):
-            raise CheckFailed("the package carries an unpinned tree")
-    return data, record, names
-
-
-def verify_archive(archive, root=None):
-    data, record, names = inventory(archive)
-    with zipfile.ZipFile(archive) as bundle:
-        for name, digest in record.items():
-            with bundle.open(name) as stream:
-                hasher = __import__("hashlib").sha256()
-                for block in iter(lambda: stream.read(1 << 20), b""):
-                    hasher.update(block)
-            if hasher.hexdigest() != digest:
-                raise CheckFailed(f"packed file does not match its manifest: {name}")
-            if root is not None:
-                live = Path(root) / name
-                if not live.is_file() or sha_file(live) != digest:
-                    raise CheckFailed(f"packed file differs from the live one: {name}")
-    return data, record
-
-
-def restore_text(project, archive_name):
-    n = project.n
-    return (
-        f"# Restore Part {n}\n\n"
-        f"1. Extract {archive_name} into an empty directory.\n"
-        f"2. Check every file against input-manifest.json.\n"
-        f"3. Run the packaged build with the packaged engine:\n"
-        f"   bash build_part{n}.sh\n"
-        f"4. Require out/part{n}/candidate.mp4 to hash to the approved SHA-256.\n"
-        f"5. Promote and verify with the sealed tool:\n"
-        f"   python3 part{n}/frozen/release/corner-release {n} --sha <sha> --from promote\n"
-        f"6. The master bytes must equal the approved master exactly.\n"
-        f"The frozen engine and the frozen release tool are read-only. Do not edit them.\n"
-    )
 
 
 class Steps:
@@ -115,8 +27,6 @@ class Steps:
         sha,
         dry_run=False,
         scratch=None,
-        package=None,
-        restored=False,
         tool_home=None,
         state=None,
         write_state=True,
@@ -128,8 +38,6 @@ class Steps:
         self.sha = sha
         self.dry_run = dry_run
         self.scratch = scratch
-        self.package_arg = package
-        self.restored = restored
         self.tool_home = Path(tool_home) if tool_home else None
         self.state = state
         self.write_state = write_state and not dry_run
@@ -176,8 +84,7 @@ class Steps:
         chosen = None
         if local_path is not None and local_path.is_file():
             chosen = local_path
-        restore = (self.p.root / "input-manifest.json").is_file()
-        if shared_path is not None and shared_path.is_file() and not restore:
+        if shared_path is not None and shared_path.is_file():
             if local_path is not None and local_path.is_file():
                 if sha_file(local_path) != sha_file(shared_path):
                     raise CheckFailed(f"two different video_check copies: {local} and {shared}")
@@ -282,16 +189,9 @@ class Steps:
     def readiness(self):
         p = self.p
         lines = []
-        frozen = p.frozen / "engine"
-        lines.append(f"READY frozen engine: {'sealed' if frozen.is_dir() else 'absent'}")
-        lines.append(
-            f"READY source hashes: {'recorded' if p.exists(f'{p.out_rel}/source_hashes.json') else 'absent'}"
-        )
         lines.append(
             "READY release.toml: " + ("yes" if p.exists(f"{p.part_rel}/release.toml") else "no (optional)")
         )
-        proof = self.fill(self.cfg["verify"]["proof_script"])
-        lines.append(f"READY render proof: {proof if p.local(proof).is_file() else proof + ' absent (optional)'}")
         present = 0
         names = []
         for review in self.cfg["verify"]["reviews"]:
@@ -326,43 +226,26 @@ class Steps:
         for text in self.readiness():
             self.line("  " + text)
         if self.dry_run:
-            self.line("PLAN record the approval and the earlier-release baseline")
+            self.line("PLAN record the approval")
             return
-        baseline = self.baseline()
-        existing = self.p.local(f"{self.p.out_rel}/release/baseline.json")
-        if existing.is_file():
-            if json.loads(existing.read_text()) != baseline:
-                raise GuardError("an earlier master or package changed since approval")
-        else:
-            self.p.write_json_new(f"{self.p.out_rel}/release/baseline.json", baseline)
-        self.line(f"APPROVE recorded {len(baseline)} earlier release file(s)")
         self.mark("approve", approved_sha256=self.sha, **facts)
 
-    def baseline(self):
-        p = self.p
-        data = {}
-        for episode in range(1, p.n):
-            rel = f"out/part{episode}.mp4"
-            if p.exists(rel):
-                data[rel] = sha_file(p.local(rel))
-            folder = p.root / f"out/part{episode}"
-            if folder.is_dir():
-                for path in sorted(folder.glob("*.zip")) + sorted(folder.glob("*.zip.sha256")):
-                    if path.is_file() and not path.is_symlink():
-                        data[path.relative_to(p.root).as_posix()] = sha_file(path)
-        legacy = p.root / "out/legacy-deliveries"
-        if legacy.is_dir():
-            for path in sorted(legacy.glob("*.zip*")):
-                if path.is_file() and not path.is_symlink():
-                    data[path.relative_to(p.root).as_posix()] = sha_file(path)
-        return data
-
+    def check_approval(self):
+        if self.state.get("approve").get("approved_sha256") != self.sha:
+            raise GuardError("approve this exact SHA before promotion")
 
     def promote(self):
         p = self.p
         problems, _ = self.approve_problems()
         if problems:
             raise GuardError("promote needs the approved candidate", detail=problems)
+        if not self.dry_run:
+            self.check_approval()
+        engine = p.verification / "candidate-engine.json"
+        if engine.is_file():
+            recorded = json.loads(engine.read_text())
+            if tree_hashes(p.root / "engine") != {k: v for k, v in recorded.items() if not is_cache(k)}:
+                raise GuardError("engine sources changed after the candidate")
         master_exists = p.master.exists()
         if master_exists:
             actual = sha_file(p.master)
@@ -376,18 +259,18 @@ class Steps:
         else:
             self.copy_master()
             self.line(f"PROMOTE master {p.master_rel} {self.sha[:12]}")
-        self.seal_engine()
-        self.seal_tool()
         if self.dry_run:
-            self.line("PLAN record out/partN/source_hashes.json and release/approval.json")
             return
-        self.record()
-        self.mark(
-            "promote",
-            master_sha256=self.sha,
-            engine_manifest_sha256=sha_file(p.frozen / "manifest.json"),
-            release_tool_manifest_sha256=sha_file(p.frozen / "release/manifest.json"),
-        )
+        approval = dict(episode=p.n, approved_sha256=self.sha, candidate_sha256=self.sha,
+                        candidate_sidecar_sha256=sha_file(p.out / "candidate.sha256"),
+                        commit=selection.revision(p))
+        name = f"{p.out_rel}/release/approval.json"
+        if p.exists(name):
+            if json.loads(p.local(name).read_text()) != approval:
+                raise GuardError("existing approval differs from the release")
+        else:
+            p.write_json_new(name, approval)
+        self.mark("promote", master_sha256=self.sha)
 
     def copy_master(self):
         p = self.p
@@ -402,141 +285,6 @@ class Steps:
         if sha_file(p.master) != self.sha:
             raise CheckFailed("the promoted master does not match the approval")
 
-    def seal_engine(self):
-        p = self.p
-        frozen = p.frozen / "engine"
-        if p.frozen.exists() and not frozen.is_dir():
-            raise GuardError(f"{p.part_rel}/frozen exists without an engine snapshot")
-        candidate = p.local(f"{p.out_rel}/verification/candidate-engine.json")
-        expected = json.loads(candidate.read_text()) if candidate.is_file() else None
-        if expected is not None:
-            cached = [rel for rel in expected if is_cache(rel)]
-            if cached:
-                expected = {rel: digest for rel, digest in expected.items() if not is_cache(rel)}
-                self.line(f"PROMOTE ignoring {len(cached)} bytecode entries in candidate-engine.json")
-        if frozen.is_dir():
-            manifest = p.frozen / "manifest.json"
-            if not manifest.is_file():
-                raise GuardError(f"{p.part_rel}/frozen/manifest.json is missing")
-            recorded = json.loads(manifest.read_text())
-            if tree_hashes(frozen) != recorded:
-                raise CheckFailed("the sealed engine no longer matches its manifest")
-            if expected is not None and recorded != expected:
-                raise CheckFailed("the sealed engine differs from the reviewed candidate engine")
-            if any(path.stat().st_mode & 0o222 for path in [p.frozen, *p.frozen.rglob("*")]):
-                raise GuardError("the sealed engine is writable")
-            self.line(f"PROMOTE engine already sealed, {len(recorded)} files")
-            return
-        if self.dry_run:
-            self.line(f"PLAN seal engine/ into {p.part_rel}/frozen/engine/ with a manifest")
-            return
-        live = p.root / "engine"
-        if not live.is_dir():
-            raise GuardError("promote needs the live engine/ directory to seal")
-        live_tree = tree_hashes(live)
-        if expected is not None and live_tree != expected:
-            raise GuardError("the live engine changed after the candidate was reviewed")
-        if expected is None:
-            expected = live_tree
-        if not expected:
-            raise CheckFailed("refusing to seal an empty engine")
-        with tempfile.TemporaryDirectory(dir=p.part, prefix=".seal-") as job:
-            snapshot = Path(job) / "snapshot"
-            copy_tree(live, snapshot / "engine", skip=is_cache)
-            manifest = snapshot / "manifest.json"
-            manifest.write_text(json.dumps(expected, indent=2, sort_keys=True) + "\n")
-            if tree_hashes(snapshot / "engine") != expected:
-                raise CheckFailed("the engine snapshot changed while copying")
-            seal(snapshot)
-            snapshot.rename(p.frozen)
-        self.line(f"PROMOTE sealed engine {len(expected)} files")
-
-    def seal_tool(self):
-        p = self.p
-        target = p.frozen / "release"
-        if target.is_dir():
-            manifest = target / "manifest.json"
-            if not manifest.is_file():
-                raise GuardError(f"{p.part_rel}/frozen/release/manifest.json is missing")
-            recorded = json.loads(manifest.read_text())
-            actual = {
-                rel: sha_file(target / rel)
-                for rel in walk_files(target)
-                if rel != "manifest.json"
-            }
-            if actual != recorded:
-                raise CheckFailed("the sealed release tool no longer matches its manifest")
-            self.line(f"PROMOTE release tool already sealed, {len(recorded)} files")
-            return
-        if self.dry_run:
-            self.line(f"PLAN seal this tool into {p.part_rel}/frozen/release/ with a manifest")
-            return
-        home = self.tool_home
-        if home is None or not (home / "corner-release").is_file():
-            raise GuardError("cannot find this tool to seal")
-        files = ["corner-release"] + [
-            rel for rel in walk_files(home, "cornerrelease") if rel.endswith(".py")
-        ]
-        with tempfile.TemporaryDirectory(dir=p.part, prefix=".release-") as job:
-            snapshot = Path(job) / "snapshot"
-            snapshot.mkdir()
-            hashes = {}
-            for rel in files:
-                destination = snapshot / rel
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(home / rel, destination)
-                hashes[rel] = sha_file(destination)
-            (snapshot / "manifest.json").write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n")
-            seal(snapshot)
-            snapshot.rename(target)
-        self.line(f"PROMOTE sealed release tool {len(files)} files")
-
-    def record(self):
-        p = self.p
-        current = selection.identity(p)
-        recorded = selection.recorded_sources(p)
-        source = p.local(f"{p.out_rel}/source_hashes.json")
-        if source.is_file():
-            if self.restored:
-                changed = sorted(
-                    rel
-                    for rel, digest in (recorded or {}).items()
-                    if not p.local(rel).is_file() or sha_file(p.local(rel)) != digest
-                )
-                if changed:
-                    raise GuardError(
-                        "the restored sources did not rebuild the recorded inventory",
-                        detail=changed[:4],
-                    )
-            elif recorded != current:
-                missing = sorted(set(recorded) - set(current))[:4]
-                changed = sorted(k for k in recorded if k in current and recorded[k] != current[k])[:4]
-                raise GuardError(
-                    "the source inventory changed since the candidate was reviewed",
-                    detail=[f"missing={missing}", f"changed={changed}"],
-                )
-        else:
-            p.write_json_new(f"{p.out_rel}/source_hashes.json", current)
-        approval = p.local(f"{p.out_rel}/release/approval.json")
-        data = {
-            "episode": p.n,
-            "approved_sha256": self.sha,
-            "candidate_sha256": sha_file(p.local(f"{p.out_rel}/candidate.mp4")),
-            "candidate_sidecar_sha256": sha_file(p.local(f"{p.out_rel}/candidate.sha256")),
-            "engine_manifest_sha256": sha_file(p.frozen / "manifest.json"),
-            "release_tool_manifest_sha256": sha_file(p.frozen / "release/manifest.json"),
-            "source_hashes_sha256": sha_file(source),
-            "approved_at": now(),
-        }
-        if approval.is_file():
-            old = json.loads(approval.read_text())
-            if old.get("approved_sha256") != self.sha:
-                raise GuardError("a different approval is already recorded")
-        else:
-            p.write_json_new(f"{p.out_rel}/release/approval.json", data)
-        self.line(f"PROMOTE recorded {len(current)} source hashes")
-
-
     def verify(self):
         p = self.p
         if self.dry_run and not p.master.exists():
@@ -545,19 +293,13 @@ class Steps:
             self.require_master()
         checks = [
             ("approval", self.v_approval),
-            ("frozen-engine", self.v_frozen_engine),
-            ("frozen-release", self.v_frozen_release),
-            ("frozen-imports", self.v_frozen_imports),
             ("checker", self.v_checker),
             ("preflight-normal", lambda: self.v_video("normal")),
             ("preflight-deep", lambda: self.v_video("deep")),
             ("engine-check", self.v_engine),
-            ("render-proof", self.v_proof),
         ]
         for review in self.cfg["verify"]["reviews"]:
             checks.append((f"review-{review['name']}", lambda r=review: self.v_review(r)))
-        if self.cfg["verify"].get("history"):
-            checks.append(("history", self.v_history))
         if self.dry_run:
             for name, _ in checks:
                 self.line(f"PLAN verify {name}")
@@ -584,8 +326,6 @@ class Steps:
             "file": p.master_rel,
             "sha256": self.sha,
             "status": "pass",
-            "source_hashes_sha256": sha_file(p.local(f"{p.out_rel}/source_hashes.json")),
-            "engine_manifest_sha256": sha_file(p.frozen / "manifest.json"),
             "checks": [{"name": r.name, "status": r.status, "detail": r.detail} for r in self.results],
             "at": now(),
         }
@@ -596,17 +336,11 @@ class Steps:
     def summary_lines(self):
         by_name = {result.name: result for result in self.results}
         lines = [f"VERIFY approval {self.sha[:12]} matches sidecar and master"]
-        engine = by_name.get("frozen-engine")
-        tool = by_name.get("frozen-release")
-        if engine and tool:
-            lines.append(f"VERIFY frozen   engine {engine.detail}, tool {tool.detail}")
         for name, label in (
-            ("frozen-imports", "imports"),
             ("checker", "checker"),
             ("preflight-normal", "normal"),
             ("preflight-deep", "deep"),
             ("engine-check", "engine"),
-            ("render-proof", "proof"),
         ):
             result = by_name.get(name)
             if result is not None:
@@ -617,9 +351,6 @@ class Steps:
         skipped = [r.name[7:] for r in reviews if r.status == "SKIP"]
         tail = f", skipped {', '.join(skipped)}" if skipped else ""
         lines.append(f"VERIFY reviews  {passed}/{len(reviews)} pass{tail}")
-        history = by_name.get("history")
-        if history is not None:
-            lines.append(f"VERIFY history  {history.detail or history.status}")
         facts = self.probe()
         if facts.get("frames"):
             lines.append(
@@ -644,77 +375,16 @@ class Steps:
             side = p.local(f"{p.out_rel}/candidate.sha256").read_text().strip()
             if side != f"{self.sha}  {p.out_rel}/candidate.mp4":
                 return Result("approval", "FAIL", "candidate.sha256 no longer names the approved candidate")
-            sources = selection.recorded_sources(p)
-            if sources is None or sources.get(p.master_rel) != self.sha:
-                return Result("approval", "FAIL", "source_hashes.json does not record the approved master")
-            if any(sha_file(p.local(rel)) != digest for rel, digest in sources.items()):
-                return Result("approval", "FAIL", "a recorded source file changed")
+            self.check_approval()
+            approval = json.loads(p.local(f"{p.out_rel}/release/approval.json").read_text())
+            if (approval["episode"] != p.n or approval["approved_sha256"] != self.sha
+                    or approval["candidate_sha256"] != self.sha
+                    or approval["candidate_sidecar_sha256"] != sha_file(p.out / "candidate.sha256")
+                    or sha_file(p.out / "candidate.mp4") != self.sha):
+                return Result("approval", "FAIL", "approval or candidate changed")
             return Result("approval", "PASS", f"{self.sha[:12]} matches")
-        except (OSError, CheckFailed) as exc:
+        except (OSError, ValueError, KeyError, CheckFailed) as exc:
             return Result("approval", "FAIL", str(exc))
-
-    def v_frozen_engine(self):
-        p = self.p
-        try:
-            manifest = p.frozen / "manifest.json"
-            if not manifest.is_file():
-                return Result("frozen-engine", "FAIL", "no sealed engine")
-            recorded = json.loads(manifest.read_text())
-            if tree_hashes(p.frozen / "engine") != recorded:
-                return Result("frozen-engine", "FAIL", "sealed engine does not match its manifest")
-            approval = p.local(f"{p.out_rel}/release/approval.json")
-            if approval.is_file():
-                if sha_file(manifest) != json.loads(approval.read_text())["engine_manifest_sha256"]:
-                    return Result("frozen-engine", "FAIL", "engine manifest is not the approved one")
-            writable = [str(path) for path in [p.frozen, *p.frozen.rglob("*")] if path.stat().st_mode & 0o222]
-            if writable:
-                return Result("frozen-engine", "FAIL", f"writable sealed files: {writable[:2]}")
-            return Result("frozen-engine", "PASS", f"{len(recorded)} files")
-        except (OSError, ValueError, KeyError) as exc:
-            return Result("frozen-engine", "FAIL", str(exc))
-
-    def v_frozen_release(self):
-        p = self.p
-        try:
-            target = p.frozen / "release"
-            manifest = target / "manifest.json"
-            if not manifest.is_file():
-                return Result("frozen-release", "FAIL", "no sealed release tool")
-            recorded = json.loads(manifest.read_text())
-            actual = {
-                rel: sha_file(target / rel) for rel in walk_files(target) if rel != "manifest.json"
-            }
-            if actual != recorded:
-                return Result("frozen-release", "FAIL", "sealed tool does not match its manifest")
-            if not (target / "corner-release").is_file():
-                return Result("frozen-release", "FAIL", "sealed tool has no corner-release entry")
-            writable = [str(path) for path in target.rglob("*") if path.stat().st_mode & 0o222]
-            if writable:
-                return Result("frozen-release", "FAIL", f"writable sealed files: {writable[:2]}")
-            return Result("frozen-release", "PASS", f"{len(recorded)} files")
-        except (OSError, ValueError) as exc:
-            return Result("frozen-release", "FAIL", str(exc))
-
-    def v_frozen_imports(self):
-        code = (
-            "import importlib, os, pathlib, sys\n"
-            "base = pathlib.Path(os.environ['CORNER_ENGINE']).resolve()\n"
-            "want = pathlib.Path(sys.argv[1]).resolve()\n"
-            "assert base == want, (base, want)\n"
-            "names = []\n"
-            "for src in sorted(base.glob('*.py')):\n"
-            "    module = importlib.import_module(src.stem)\n"
-            "    assert pathlib.Path(module.__file__).resolve() == src.resolve(), (src, module.__file__)\n"
-            "    names.append(src.stem)\n"
-            "assert 'engine.registry' not in sys.modules\n"
-            "print('PASS frozen imports', len(names), base)\n"
-        )
-        return self.cmds.check(
-            "frozen-imports",
-            ["sh", f"{self.p.part_rel}/run", "-c", code, f"{self.p.part_rel}/frozen/engine"],
-            self.sublog("verify", "frozen-imports"),
-            prefix="PASS frozen imports",
-        )
 
     def v_checker(self):
         try:
@@ -739,42 +409,6 @@ class Steps:
         command = self.command(self.cfg["verify"]["engine_check"])
         return self.cmds.check("engine-check", command, self.sublog("verify", "engine-check"))
 
-    def v_proof(self):
-        p = self.p
-        script = self.fill(self.cfg["verify"]["proof_script"])
-        if not p.local(script).is_file():
-            if self.cfg["verify"].get("proof_required"):
-                return Result("render-proof", "FAIL", f"missing {script}")
-            return Result("render-proof", "SKIP", f"{script} absent")
-        outputs = {
-            mode: p.local(self.fill(template, mode=mode))
-            for mode, template in (("live", self.cfg["verify"]["proof_outputs"][0]), ("frozen", self.cfg["verify"]["proof_outputs"][-1]))
-        }
-        log = self.sublog("verify", "render-proof")
-        for mode in ("frozen",):
-            command = self.command(self.cfg["verify"]["render_proof"])
-            command = [token.replace("{mode}", mode) for token in command]
-            code = self.cmds.run(command, log)
-            if code != 0:
-                return Result("render-proof", "FAIL", excerpt(log) or f"{mode} run exited {code}")
-        try:
-            live = json.loads(outputs["live"].read_text())
-            frozen = json.loads(outputs["frozen"].read_text())
-        except (OSError, ValueError) as exc:
-            return Result("render-proof", "FAIL", f"missing proof output: {exc}")
-        compared = []
-        for key in self.cfg["verify"]["proof_keys"]:
-            if key in live and key in frozen:
-                if live[key] != frozen[key]:
-                    return Result("render-proof", "FAIL", f"raw {key} differs between live and frozen")
-                compared.append(key)
-        if "rgb" not in compared:
-            return Result("render-proof", "FAIL", "the proof has no raw RGB comparison")
-        frames = len(live.get("rgb") or {})
-        if not frames:
-            return Result("render-proof", "FAIL", "the proof compared no frames")
-        return Result("render-proof", "PASS", f"{frames} raw frames match {live.get('renderer', '')}")
-
     def v_review(self, review):
         p = self.p
         name = f"review-{review['name']}"
@@ -784,24 +418,6 @@ class Steps:
             return Result(name, status, f"missing {self.fill(script)}")
         command = self.command(review["command"])
         return self.cmds.check(name, command, self.sublog("verify", name))
-
-    def v_history(self):
-        p = self.p
-        baseline = p.local(f"{p.out_rel}/release/baseline.json")
-        if not baseline.is_file():
-            return Result("history", "SKIP", "no baseline recorded")
-        try:
-            recorded = json.loads(baseline.read_text())
-            changed = []
-            for rel, digest in recorded.items():
-                if not p.local(rel).is_file() or sha_file(p.local(rel)) != digest:
-                    changed.append(rel)
-            if changed:
-                return Result("history", "FAIL", f"earlier releases changed: {', '.join(changed[:3])}")
-            return Result("history", "PASS", f"{len(recorded)} earlier files unchanged")
-        except (OSError, ValueError) as exc:
-            return Result("history", "FAIL", str(exc))
-
 
     def title(self):
         script = self.p.local(f"{self.p.part_rel}/SCRIPT.md")
@@ -825,13 +441,13 @@ class Steps:
             return f"{int(hours)}:{int(minutes):02d}:{rest:06.3f}"
         return f"{int(minutes)}:{rest:06.3f}"
 
+    def commit(self):
+        return json.loads((self.p.release / "approval.json").read_text())["commit"]
+
     def card_lines(self):
         p = self.p
         facts = self.probe()
-        if self.package_arg:
-            package = f"{p.out_rel}/{Path(self.package_arg).name}"
-        else:
-            package = f"{p.out_rel}/Part-{p.n}-production.zip"
+        commit = "pending" if self.dry_run else self.commit()
         lines = [
             f"# The Corner • Part {p.n}: {self.cfg['episode'].get('title') or self.title()}",
             f"Master: {p.master_rel}",
@@ -839,8 +455,7 @@ class Steps:
             f"Frames: {facts.get('frames') or 'unknown'}",
             f"Duration: {self.duration()}",
             f"Script: {p.part_rel}/SCRIPT.md",
-            f"Package: {package}",
-            f"Delivery: {p.out_rel}/delivery",
+            f"Git commit: {commit}",
             "Cast: TODO",
             "Wardrobe: TODO",
             "Objects and owners: TODO",
@@ -870,18 +485,18 @@ class Steps:
         status, detail = self.bump_plan_next()
         self.line(f"GUIDES {plan_rel}: {detail}")
         film_rel = self.cfg["guides"]["filmmaking"]
-        self.line(f"GUIDES {film_rel}: Continuity facts need the SHA {self.sha[:12]}, script {p.part_rel}/SCRIPT.md, ending, state, build/restore pointers")
-        self.line("GUIDES card must stay at most 15 lines, one fact per line, covering title, master, SHA-256, frames, duration, script, package, delivery, cast, wardrobe, objects and owners, ending, continuation")
+        self.line(f"GUIDES {film_rel}: Continuity facts need the SHA {self.sha[:12]}, script {p.part_rel}/SCRIPT.md, ending, state, source commit")
+        self.line("GUIDES card must stay at most 15 lines, one fact per line, covering title, master, SHA-256, frames, duration, script, commit, cast, wardrobe, objects and owners, ending, continuation")
         card_name = self.cfg["guides"]["card"]
         self.line(
-            f"next: edit {card_rel}, {film_rel} and {plan_rel}, then corner-release {p.n} --sha {self.sha} --from pack"
+            f"next: edit {card_rel}, {film_rel} and {plan_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"
         )
         if self.dry_run:
             return
         self.state.mark("guides", "awaiting")
         raise GuidesStop(
             "guides are the deliberate stop",
-            next=[f"edit {card_rel}, {film_rel} and {plan_rel}, then corner-release {p.n} --sha {self.sha} --from pack"],
+            next=[f"edit {card_rel}, {film_rel} and {plan_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"],
         )
 
     def first_sentence(self, text):
@@ -939,6 +554,8 @@ class Steps:
             text = card.read_text(errors="replace")
             if len(text.splitlines()) > maximum:
                 problems.append(f"{card_rel} has {len(text.splitlines())} lines, at most {maximum} allowed")
+            if self.commit() not in text:
+                problems.append(f"{card_rel} does not contain the source commit")
             if self.sha not in text:
                 problems.append(f"{card_rel} does not contain the approved SHA")
         film = p.local(cfg["guides"]["filmmaking"])
@@ -959,408 +576,26 @@ class Steps:
                 problems.append(f"{cfg['guides']['plan_next']} first sentence is not Part {p.n + 1}")
         if problems:
             raise CheckFailed(
-                "the guides are not ready to pack",
+                "the guides are not ready to deliver",
                 detail=problems,
-                next=[f"edit the guides, then corner-release {p.n} --sha {self.sha} --from pack"],
+                next=[f"edit the guides, then corner-release {p.n} --sha {self.sha} --from deliver"],
             )
         if not self.dry_run:
             self.state.mark("guides")
 
 
-    def archive_path(self):
-        p = self.p
-        name = Path(self.package_arg).name if self.package_arg else f"Part-{p.n}-production.zip"
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.zip", name):
-            raise UsageError(f"bad package name {name!r}")
-        rel = f"{p.out_rel}/{name}"
-        archive = p.output(rel)
-        if self.package_arg:
-            given = Path(self.package_arg)
-            if given.is_absolute() and given.resolve().parent != p.out:
-                raise GuardError(f"packages must live in {p.out}")
-        return archive
-
-    def require_verified(self, soft=False):
-        p = self.p
-        record = p.local(f"{p.out_rel}/verification/master.json")
-        if not record.is_file():
-            if soft:
-                self.line("PLAN verify has not run yet; its checks are listed above")
-                return
-            raise GuardError("no verification record; run verify first")
-        data = json.loads(record.read_text())
-        if data.get("status") != "pass" or data.get("sha256") != self.sha:
-            raise GuardError("the verification record is not for the approved master")
-        self.require_master()
-
-    def pack(self):
-        p = self.p
-        self.require_verified(soft=self.dry_run)
-        if self.dry_run:
-            self.line("PLAN the guides are validated on the real pack")
-        else:
-            self.validate_guides()
-        archive = self.archive_path()
-        sidecar = Path(str(archive) + ".sha256")
-        if archive.exists() or sidecar.exists():
-            raise GuardError(f"a package already exists at {archive}; choose a fresh name")
-        try:
-            files = selection.pack_files(p, self.cfg)
-            mapping, missing = selection.delivery_map(p, archive.name, self.cfg)
-        except CheckFailed as exc:
-            if not self.dry_run:
-                raise
-            self.line(f"PLAN pack details wait for promote and the guides: {exc}")
-            self.line(f"PLAN write {archive.name} with input-manifest.json and a RESTORE.md")
-            return
-        if self.cfg["pack"].get("strict_links", True):
-            found = selection.links(p, mapping)
-        else:
-            found = []
-        recorded_sources = selection.recorded_sources(p)
-        if recorded_sources is not None and selection.identity(p) != recorded_sources:
-            raise CheckFailed("the source inventory changed since promote")
-        if missing:
-            self.line(f"PACK warning: {len(missing)} optional delivery source(s) absent")
-        self.line(f"PACK selected {len(files)} files, {len(mapping)} delivery destinations")
-        if self.dry_run:
-            for rel in files[:5]:
-                self.line("  " + rel)
-            self.line(f"PLAN write {archive.name} with input-manifest.json and a RESTORE.md")
-            return
-        manifest = {rel: sha_file(p.local(rel)) for rel in files}
-        with tempfile.TemporaryDirectory(dir=p.out, prefix=".pack-") as job:
-            temporary = Path(job) / "production.zip"
-            with zipfile.ZipFile(temporary, "x", zipfile.ZIP_DEFLATED, compresslevel=3, allowZip64=True) as bundle:
-                for rel in files:
-                    stored = Path(rel).suffix.lower() in (".png", ".jpg", ".mp4", ".pdf", ".gz")
-                    bundle.write(
-                        p.local(rel),
-                        rel,
-                        compress_type=zipfile.ZIP_STORED if stored else zipfile.ZIP_DEFLATED,
-                    )
-                bundle.writestr(MANIFEST, json.dumps(manifest, indent=1, sort_keys=True) + "\n")
-                bundle.writestr("RESTORE.md", restore_text(p, archive.name))
-            data, record = verify_archive(temporary, root=p.root)
-            if record != manifest:
-                raise CheckFailed("the input manifest changed while packing")
-            digest = sha_file(temporary)
-            temporary.chmod(0o444)
-            exclusive_link(temporary, archive)
-            with open(sidecar, "x") as stream:
-                stream.write(f"{digest}  {archive.name}\n")
-            sidecar.chmod(0o444)
-        p.replace(f"{p.out_rel}/verification/input-manifest.json", data)
-        p.write_json_new(
-            f"{p.out_rel}/release/package.json",
-            {
-                "archive": archive.relative_to(p.root).as_posix(),
-                "sha256": digest,
-                "sidecar": sidecar.relative_to(p.root).as_posix(),
-                "manifest_sha256": sha_bytes(data),
-                "files": len(record),
-                "destinations": len(mapping),
-                "created": now(),
-            },
-        )
-        p.write_json_new(
-            f"{p.out_rel}/release/delivery-map.json",
-            {
-                "files": mapping,
-                "links": found,
-                "optional_found": [name for name in selection.OPTIONAL if p.exists(name)],
-            },
-        )
-        self.line(f"PACKED {len(record)} files {archive.name} {archive.stat().st_size} bytes {digest[:12]}")
-        self.mark("pack", archive=archive.relative_to(p.root).as_posix(), archive_sha256=digest, files=len(record))
-
-
-    def rebuild(self):
-        p = self.p
-        recorded = p.local(f"{p.out_rel}/release/package.json")
-        external = not recorded.is_file() and bool(self.package_arg)
-        if not recorded.is_file() and not external:
-            if self.dry_run:
-                self.line("PLAN pack has not run yet; the restore plan follows")
-                self.line("PLAN restore into an empty root, verify every hash, rebuild with the frozen engine")
-                return
-            raise GuardError("no package record; run pack first")
-        if external:
-            package = {}
-            self.line("REBUILD external package, no pack record in this tree")
-        else:
-            package = json.loads(recorded.read_text())
-        self.require_verified(soft=self.dry_run)
-        archive = Path(self.package_arg).resolve() if self.package_arg else p.local(package["archive"])
-        sidecar = Path(str(archive) + ".sha256")
-        if not archive.is_file():
-            raise CheckFailed(f"missing package {archive}")
-        if not sidecar.is_file():
-            raise CheckFailed(f"missing package checksum {sidecar}")
-        digest = sha_file(archive)
-        expected = sidecar.read_text().strip()
-        if expected != f"{digest}  {archive.name}":
-            raise GuardError("the package does not match its .sha256 sidecar")
-        if not external and digest != package["sha256"]:
-            raise GuardError("the package is not the one that was packed")
-        self.line(f"REBUILD package {archive.name} {digest[:12]}")
-        if self.dry_run:
-            self.line("PLAN restore into an empty root, verify every hash, rebuild with the frozen engine")
-            self.line(f"PLAN commands: {self.cfg['rebuild'].get('commands')}")
-            return
-        root = self.scratch_root()
-        started = time.monotonic()
-        data, record = self.unpack(archive, root)
-        self.line(f"REBUILD restored {len(record)} files into {root}")
-        env = base_env(root)
-        commands = self.rebuild_commands()
-        for tokens in commands:
-            command = fill_command(tokens, n=p.n, ep=p.n, root=".", master=p.master_rel)
-            log = self.log
-            code = self.cmds.run(command, log, cwd=root, env=env)
-            if code != 0:
-                raise CheckFailed(
-                    "the packaged build failed",
-                    detail=[excerpt(log)],
-                    next=[f"fix the packaged inputs and choose a fresh archive"],
-                )
-        candidate = root / f"out/part{p.n}/candidate.mp4"
-        if not candidate.is_file():
-            raise CheckFailed("the packaged build produced no candidate.mp4")
-        quiet = type(self.rep)(json_mode=False, quiet=True)
-        quiet.log = str(self.sublog("rebuild", "inner"))
-        inner = Steps(
-            Project(root, p.n),
-            self.cfg,
-            quiet,
-            log=quiet.log,
-            sha=self.sha,
-            dry_run=False,
-            restored=True,
-            tool_home=self.tool_home,
-            write_state=False,
-        )
-        if self.cfg["rebuild"].get("promote", True) and not (root / f"out/part{p.n}.mp4").exists():
-            inner.promote()
-        if self.cfg["rebuild"].get("verify", True):
-            inner.verify()
-        rebuilt = sha_file(root / f"out/part{p.n}.mp4")
-        if rebuilt != self.sha:
-            raise CheckFailed(f"the rebuilt master is {rebuilt[:12]}, not the approved {self.sha[:12]}")
-        changed = [
-            rel
-            for rel, value in record.items()
-            if not rel.startswith("out/") and sha_file(root / rel) != value
-        ]
-        if changed:
-            raise CheckFailed(
-                "the rebuild changed packaged inputs",
-                detail=changed[:5],
-            )
-        seconds = round(time.monotonic() - started, 2)
-        result = {
-            "status": "identical",
-            "approved_sha256": self.sha,
-            "candidate_sha256": sha_file(candidate),
-            "rebuilt_sha256": rebuilt,
-            "archive": archive.name,
-            "archive_sha256": digest,
-            "input_manifest_sha256": sha_bytes(data),
-            "inputs_verified": len(record),
-            "workdir": str(root),
-            "commands": commands,
-            "changed_inputs": changed,
-            "seconds": seconds,
-            "created": now(),
-        }
-        payload = (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
-        if external:
-            evidence = root / "verification"
-            evidence.mkdir(exist_ok=True)
-            (evidence / "reproduction.json").write_bytes(payload)
-            (evidence / "restore.log").write_bytes(Path(self.log).read_bytes())
-            self.line(f"REBUILD evidence {evidence}")
-        else:
-            p.replace(f"{p.out_rel}/verification/reproduction.json", payload)
-            p.replace(f"{p.out_rel}/verification/restore.log", Path(self.log).read_bytes())
-        self.line(f"REBUILD identical {rebuilt[:12]} {len(record)} inputs {seconds} s")
-        if not external:
-            self.mark("rebuild", rebuilt_sha256=rebuilt, seconds=seconds)
-
-    def scratch_root(self):
-        p = self.p
-        if self.scratch:
-            root = Path(self.scratch).resolve()
-            if root.exists() and any(root.iterdir()):
-                raise GuardError(f"scratch directory is not empty: {root}")
-            root.mkdir(parents=True, exist_ok=True)
-            return root
-        p.out.mkdir(parents=True, exist_ok=True)
-        return Path(tempfile.mkdtemp(dir=p.out, prefix=f"corner-{p.n}-restore-"))
-
-    def rebuild_commands(self):
-        raw = self.cfg["rebuild"].get("commands") or []
-        if raw and isinstance(raw[0], str):
-            return [raw]
-        return [list(item) for item in raw]
-
-    def unpack(self, archive, root):
-        p = self.p
-        root.mkdir(parents=True, exist_ok=True)
-        if any(root.iterdir()):
-            raise GuardError("the restore root is not empty")
-        data, record, names = inventory(archive)
-        if f"{p.part_rel}/frozen/manifest.json" not in record:
-            raise CheckFailed(f"the package is missing {p.part_rel}/frozen/manifest.json")
-        if not any(rel.startswith(f"{p.part_rel}/frozen/engine/") for rel in record):
-            raise CheckFailed("the package is missing the frozen engine")
-        (root / MANIFEST).write_bytes(data)
-        with zipfile.ZipFile(archive) as bundle:
-            for rel in sorted(record):
-                destination = root / safe_rel(rel)
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                with bundle.open(rel) as source, open(destination, "xb") as writer:
-                    shutil.copyfileobj(source, writer, 1 << 20)
-                if sha_file(destination) != record[rel]:
-                    raise CheckFailed(f"extraction changed {rel}")
-            for rel in sorted(set(names) - set(record) - {MANIFEST}):
-                destination = root / safe_rel(rel)
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_bytes(bundle.read(rel))
-        present = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
-        if present != set(record) | GENERATED:
-            extra = sorted(present - (set(record) | GENERATED))
-            missing = sorted((set(record) | GENERATED) - present)
-            raise CheckFailed(
-                "the restore is incomplete or has extra files",
-                detail=[f"extra={extra[:3]}", f"missing={missing[:3]}"],
-            )
-        for forbidden in ("engine", "shared", f"{p.part_rel}/core", p.master_rel):
-            if (root / forbidden).exists():
-                raise CheckFailed(f"the package carries {forbidden}")
-        seal(root / f"{p.part_rel}/frozen")
-        return data, record
-
-
     def deliver(self):
         p = self.p
-        self.require_verified(soft=self.dry_run)
-        reproduction = p.local(f"{p.out_rel}/verification/reproduction.json")
-        if not reproduction.is_file():
-            if self.dry_run:
-                self.line("PLAN rebuild has not run yet; delivery would copy the map and check SHA256SUMS")
-                return
-            raise GuardError("no reproduction record; run rebuild first")
-        rebuild = json.loads(reproduction.read_text())
-        if rebuild.get("status") != "identical" or rebuild.get("rebuilt_sha256") != self.sha:
-            raise GuardError("the isolated rebuild did not reproduce the approved master")
-        package = json.loads(p.local(f"{p.out_rel}/release/package.json").read_text())
-        archive = p.local(package["archive"])
-        if sha_file(archive) != package["sha256"]:
-            raise GuardError("the package changed after packing")
-        sidecar = Path(str(archive) + ".sha256")
-        digest = sha_file(archive)
-        if not sidecar.is_file() or sidecar.read_text().strip() != f"{digest}  {archive.name}":
-            raise GuardError("the package checksum sidecar is missing or stale")
-        if rebuild.get("archive_sha256") != digest or rebuild.get("archive") != archive.name:
-            raise GuardError("the reproduction record is for a different package")
-        dest = p.local(f"{p.out_rel}/delivery")
-        if dest.exists():
-            raise GuardError("a delivery already exists")
-        mapping, _ = selection.delivery_map(p, archive.name, self.cfg)
-        recorded = json.loads(p.local(f"{p.out_rel}/release/delivery-map.json").read_text())
-        if mapping != recorded["files"]:
-            raise CheckFailed("the delivery map is not deterministic; re-run pack")
-        found = selection.links(p, mapping)
-        self.line(f"DELIVER {len(mapping)} destinations from {archive.name}")
         if self.dry_run:
-            self.line("PLAN copy the map, write SHA256SUMS and INDEX.md, check every link")
+            self.line("PLAN deliver the approved film after guide edits")
             return
-        with tempfile.TemporaryDirectory(dir=p.out, prefix=".delivery-") as job:
-            folder = Path(job) / "delivery"
-            folder.mkdir()
-            hashes = {}
-            for name, source in sorted(mapping.items()):
-                origin = p.local(source)
-                if origin.is_dir():
-                    entries = [
-                        (Path(rel).relative_to(source), p.local(rel))
-                        for rel in walk_files(p.root, source)
-                    ]
-                else:
-                    entries = [(Path("."), origin)]
-                for inner, path in entries:
-                    rel = Path(name) / inner if str(inner) != "." else Path(name)
-                    key = rel.as_posix()
-                    safe_rel(key)
-                    target = folder / key
-                    if target.exists():
-                        raise CheckFailed(f"duplicate delivery file {key}")
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(path, target)
-                    digest = sha_file(target)
-                    if digest != sha_file(path):
-                        raise CheckFailed(f"delivery copy changed {key}")
-                    hashes[key] = digest
-            if "INDEX.md" not in mapping:
-                index = self.index_text(archive.name)
-                (folder / "INDEX.md").write_text(index)
-                hashes["INDEX.md"] = sha_bytes(index.encode())
-                for url in re.findall(r"\]\(([^)]+)\)", index):
-                    if not (folder / safe_rel(url)).is_file():
-                        raise CheckFailed(f"generated INDEX.md link goes nowhere: {url}")
-            lines = [f"{digest}  {name}" for name, digest in sorted(hashes.items())]
-            (folder / "SHA256SUMS").write_text("\n".join(lines) + "\n")
-            for name, url in recorded["links"]:
-                target = folder / safe_rel(url)
-                if not target.is_file():
-                    raise CheckFailed(f"broken link {url} from {name}")
-            present = {
-                path.relative_to(folder).as_posix()
-                for path in folder.rglob("*")
-                if path.is_file()
-            }
-            if present != set(hashes) | {"SHA256SUMS"}:
-                raise CheckFailed("the delivery has unlisted files")
-            checked = subprocess.run(
-                ["sha256sum", "--check", "--quiet", "SHA256SUMS"],
-                cwd=folder,
-                capture_output=True,
-                text=True,
-            )
-            if checked.returncode != 0:
-                raise CheckFailed("sha256sum --check failed: " + (checked.stderr or checked.stdout).strip()[:200])
-            with zipfile.ZipFile(archive) as bundle:
-                data = bundle.read(MANIFEST)
-                record = json.loads(data)
-                if sha_bytes(data) != rebuild.get("input_manifest_sha256"):
-                    raise CheckFailed("the package manifest is not the reproduced one")
-                if len(record) != rebuild.get("inputs_verified"):
-                    raise CheckFailed("the package file count is not the reproduced one")
-                for guide in selection.GUIDES:
-                    if guide not in record:
-                        raise CheckFailed(f"the package does not carry {guide}")
-                    if bundle.read(guide) != p.local(guide).read_bytes():
-                        raise CheckFailed(f"the packed {guide} differs from the live one")
-            seal(folder)
-            if dest.exists():
-                raise GuardError("a delivery appeared while assembling")
-            folder.rename(dest)
-        self.line(f"DELIVERED {len(hashes)} files and {len(recorded['links'])} checked links")
-        self.mark("deliver", delivery=dest.relative_to(p.root).as_posix(), files=len(hashes))
-
-    def index_text(self, archive_name):
-        p = self.p
-        lines = [
-            f"# The Corner • Part {p.n} delivery",
-            "",
-            f"Master: [{Path(p.master_rel).name}]({Path(p.master_rel).name}) SHA-256 {self.sha}",
-            f"Package: [{archive_name}]({archive_name})",
-            f"Card: [{self.cfg['guides']['card']}]({self.cfg['guides']['card']})",
-            f"Script: [SCRIPT.md](SCRIPT.md)",
-            "",
-            "Every file is listed in SHA256SUMS. Check it with:",
-            "",
-            "    sha256sum --check --quiet SHA256SUMS",
-        ]
-        return "\n".join(lines) + "\n"
+        if self.state.get("verify").get("master_sha256") != self.sha or self.v_approval().failed:
+            raise GuardError("delivery needs the verified approval")
+        self.validate_guides()
+        destination = p.local(f"{p.out_rel}/delivery")
+        if destination.exists():
+            raise GuardError("a delivery already exists")
+        destination.mkdir()
+        (destination / "SHA256SUMS").write_text(f"{self.sha}  {p.master_rel}\n")
+        self.mark("deliver", master_sha256=self.sha)
+        self.line(f"DELIVERED {p.master_rel} {self.sha}")

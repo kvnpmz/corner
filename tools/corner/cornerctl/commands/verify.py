@@ -205,11 +205,9 @@ def run(args, ctx):
     if args.changed and 'release' in groups:
         raise UsageError('--changed is development only, release requires fresh checks')
     _guard(ctx, n)
-    if args.changed and any(p.exists() or p.is_symlink() for p in (
-            ctx.path(f'part{n}', 'frozen'), ctx.path('input-manifest.json'),
-            ctx.path('out', f'part{n}', 'source_hashes.json'),
-            ctx.path('out', f'part{n}', 'release', 'state.json'))):
-        raise RefusedError('development reuse is disabled for frozen or release inputs')
+    state = ctx.path('out', f'part{n}', 'release', 'state.json')
+    if args.changed and (state.exists() or state.is_symlink()):
+        raise RefusedError('development reuse is disabled for release inputs')
     if args.dry_run:
         return _dry_run(ctx, n, groups, args.changed)
     command = [sys.executable, '-B', '-m', 'cornerctl.verifyrun', '--project',

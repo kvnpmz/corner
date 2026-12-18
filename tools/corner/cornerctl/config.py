@@ -59,10 +59,7 @@ DEFAULTS = {
             'build_part{n}.sh',
             'part{n}/run',
             'part{n}/storage.py',
-            'part{n}/preserve.sh',
-            'part{n}/requirements.txt',
         ],
-        'dirs': ['part{n}/runtime'],
         'release_config': 'part{n}/release.toml',
     },
 }

@@ -4,7 +4,6 @@ import hashlib
 import os
 import re
 import stat
-import tempfile
 from pathlib import Path
 
 from .errors import EnvironmentError_, GuardError, UsageError
@@ -70,39 +69,6 @@ def tree_hashes(root):
     return {rel: sha_file(Path(root) / rel) for rel in walk_files(root)}
 
 
-def seal(root):
-    root = Path(root)
-    for path in [root, *root.rglob("*")]:
-        path.chmod(0o555 if path.is_dir() else 0o444)
-
-
-def copy_tree(src, dest, skip=None):
-    """Copy a directory tree with new regular files, never following symlinks.
-
-    skip(rel) may leave out paths relative to src, for example is_cache.
-    """
-    src, dest = Path(src), Path(dest)
-    dest.mkdir(parents=True)
-    for path in sorted(src.rglob("*")):
-        if path.is_symlink():
-            raise GuardError(f"refusing symlink {path}")
-        if skip is not None and skip(path.relative_to(src)):
-            continue
-        target = dest / path.relative_to(src)
-        if path.is_dir():
-            target.mkdir()
-        elif path.is_file():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with open(path, "rb") as reader, open(target, "xb") as writer:
-                while True:
-                    block = reader.read(1 << 20)
-                    if not block:
-                        break
-                    writer.write(block)
-        else:
-            raise GuardError(f"refusing special file {path}")
-
-
 def exclusive_link(source, target):
     """Publish a finished temporary file, refusing any existing target."""
     try:
@@ -127,7 +93,6 @@ class Project:
         self.part = self.root / self.part_rel
         self.out = self.root / self.out_rel
         self.master = self.root / self.master_rel
-        self.frozen = self.part / "frozen"
         self.release = self.out / "release"
         self.verification = self.out / "verification"
         self.logs = self.release / "logs"

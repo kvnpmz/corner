@@ -27,7 +27,7 @@ TEMPLATES = {
         'Continue Part {N} as one more Tier 1 iteration only. Apply these notes: '
         '{NOTES} Then re-render the candidate, refresh candidate.sha256, record '
         'findings in out/part{N}/verification/review-notes.txt and stop at the '
-        'gate. Do not promote, pack, deliver or edit FILMMAKING.md or '
+        'gate. Do not promote, deliver or edit FILMMAKING.md or '
         'PLAN_NEXT.md.'),
     'release': (
         'I approve Part {N} for release, SHA-256 {SHA}. Verify it, then complete '

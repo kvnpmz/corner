@@ -164,18 +164,6 @@ class RatchetTests(CornerTestCase):
         self.check(2, 15, '--before', '../other')
         self.check(2, 15, '--frame', 0)
 
-    def test_standard_archive_supports_frame_comparison(self):
-        sample(self.next, 16, b'first', released=False)
-        put(self.project / 'part16/shots.json',
-            dict(frames=3, shots=[dict(id='turn', start=0, end=3)]))
-        proc = self.run_cli('evidence', 16, '--archive-iteration', 'turn')
-        self.assertEqual(0, proc.returncode, proc.stdout)
-        sample(self.next, 16, b'second', released=False)
-        args = (16, '--before', 'turn', '--frame', 2)
-        self.assertEqual(12, self.check(0, *args)['comparison']['before_motion'])
-        (self.next / 'iterations/turn/master.csv').write_text('stale')
-        self.check(3, *args)
-
     def test_links_refused(self):
         self.next.symlink_to(self.base)
         self.check(3, 16)

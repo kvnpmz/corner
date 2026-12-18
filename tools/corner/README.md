@@ -50,7 +50,7 @@ keeps running and the next call collects its result once instead of starting it 
 `out/partN/cli/` (or `/dev/shm/corner-logs/`), and one event per command is appended to `events.jsonl`.
 Only the digest and, on failure, a short excerpt are printed; full logs stay on disk.
 `corner release` is a thin pass-through: for long tier-2 steps use the `--detach` and `--status` flags
-from `release/README.md`; if a call is cut, rerun the same command to resume from unfinished state.
+to monitor progress. If a call is cut, rerun the same command to resume from unfinished state.
 
 ## verify: every check in one call
 
@@ -77,7 +77,7 @@ when present. See [the checker contract](../video_check.md#optional-production-c
 for contact, Foley, ownership, clearance, dialogue retiming, eyelines and cut continuity.
 Keep existing properties and frame checks. Look for `constraints=N` on the checker PASS
 line and `property=...` with a case on failure. The checker remains self-contained.
-Use the same checker bytes for the episode snapshot as for live verification.
+Use the workspace checker.
 
 After a failed `corner check N` or `corner check N --deep`, run `corner check N --replay`
 with the same project and cache to diagnose saved cases. A replay neither generates
@@ -93,7 +93,7 @@ Always rerun fresh verification after fixing a problem.
 For the shared checker’s standard invocation it validates separate normal and deep passes
 using the checker's own dependency, environment and GPU checks. Custom checker invocations,
 undeclared scripts, candidate reviews and release checks stay fresh. `--changed` refuses
-release groups and frozen episodes. Run `corner verify N --only standard,episode` before an
+release groups and episodes in release. Run `corner verify N --only standard,episode` before an
 expensive render and after relevant changes, then `corner verify N` (equivalently `--full`)
 on the checked candidate. These commands force both probes even after a development pass.
 
@@ -160,9 +160,8 @@ later frame. `--json` includes ranges and shot IDs. Always inspect
 the whole movie and listen through the encode.
 
 Reports are read-only by default. `--snapshot LABEL` stores report text, JSON, board
-and checks in `verification/evidence/LABEL/`. `--archive-iteration LABEL` stores the
-same set plus candidate and sidecar in `iterations/LABEL/`. If the render record matches
-and the motion CSV is available, both accompany the archive with hashes in its report.
+and checks in `verification/evidence/LABEL/`. Use `--archive-iteration LABEL` for a
+single comparison movie at `versions/LABEL.mp4`.
 Both commands refuse existing labels.
 Preserve production inputs, creative notes and other evidence separately. Use `--dry-run`
 to preview paths without writes or decoding. These tools never approve or release.
@@ -174,9 +173,7 @@ delivery and compares the next candidate if one exists. With no candidate it poi
 to planning or production. Add `--json` for the measurements. Production and iteration
 prompts use `corner ratchet N` and the usual review notes. No extra ledger is required.
 
-For an optional replay, try `corner ratchet 15 --before chandelier --frame 158`.
-`--record` can save a separate snapshot after delivery, and refuses to replace one.
-Existing snapshots are checked against the release evidence. Only `--record` writes.
+Use `corner review N --changes` for a comparison with the previous saved version.
 See the [comparison reference](../../corner/benchmarks/BENCHMARKS.md).
 Review and release approval remain separate.
 
@@ -185,10 +182,8 @@ Review and release approval remain separate.
 `corner release N --preflight [--sha SHA]` is read-only. It imports corner-release's own library and
 predicts its refusals for the current bytes: candidate and sidecar format, named or approved SHA, the
 live engine against `out/partN/verification/candidate-engine.json` (real source edits fail; bytecode
-in `engine/` is only a warning, because corner-release leaves `__pycache__` out of the record check and
-the seal), the sealed engine after promote, `source_hashes.json` written before promote (which flips
-`partN/run` to frozen mode), the source inventory, checker copies and arguments, review and rebuild
-scripts, pack and delivery leftovers, and earlier masters. Each finding prints the exact repair command
+in `engine/` is only a warning), checker arguments, required scripts and delivery conflicts.
+Each finding prints the repair command
 with the real paths filled in, then `NEXT fix, then corner release N --preflight`.
 
 `corner explain` maps an error text, a `RESULT` line or a catalogue key to its cause and repair commands.
@@ -201,14 +196,16 @@ wrong now. `corner explain` alone lists every key; `-` reads the text from stdin
 agent activity, and NEXT. `--brief --json` stays under 1.5 KB.
 
 `corner fork N --from M` starts a new episode with M's build, test and release wiring: `build_partN.sh`,
-`partN/run`, the storage and preserve guards, pinned requirements, the vendored runtime and the wiring
-keys of `partM/release.toml`, with `partM` and `Part M` identifiers rewritten to N. It never copies the
-story, script, storyboard, blocking, cameras, choreography, cast, references, tests, frozen trees or
-M's assertions about frames, takes, captions and words, and it never overwrites an existing file. Lines
-that name M's cast registry and inherited checker, take-decision and subtitle paths are listed as
-edit points. The new pack list leaves out prior voice WAV paths under `audio/vo/cache/`. Populate
-it from the new take decisions. Existing cached recordings stay untouched. The file list is
-`[fork]` in `corner.toml`. The CLI refuses story paths there.
+`partN/run`, the storage guard and the review wiring of `release.toml`. The runner
+uses `/workspace/venv/bin/python3`. Review the cast IDs and write the new episode scripts.
+The fork skips existing files and leaves the story, shots, cast and performances alone.
+
+## Shipping
+
+Commit the episode sources before promotion. After explicit approval of the full SHA, use
+`corner release N --sha SHA`. Exit 10 is the guide edit stop. Include the source commit
+from the approval in the card. Resume with the same command after updating the guides.
+To reproduce a release, use a separate checkout of the recorded commit with local assets.
 
 ## Examples
 
@@ -224,7 +221,6 @@ it from the new take decisions. Existing cached recordings stay untouched. The f
     corner gate 12 --sha "$(cut -d' ' -f1 out/part12/candidate.sha256)"
     corner status 12 --brief
     corner prompt release 12 --sha <approved SHA-256>
-    corner release 12 --sha <approved SHA-256> --from rebuild --until rebuild --detach
     corner release 12 --status
     corner metrics --episodes 5-10 --json
 

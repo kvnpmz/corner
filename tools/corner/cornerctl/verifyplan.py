@@ -114,10 +114,8 @@ def build(cfg, root, n, groups):
     if 'release' in groups:
         steps.append(_step('release', 'preflight', kind='preflight'))
         tokens = list((rcfg or {}).get('verify', {}).get('engine_check') or
-                      ['sh', 'part{n}/run', 'part{n}/frozen/engine/check.py', 'part{n}', '{master}'])
+                      ['sh', 'part{n}/run', 'engine/check.py', 'part{n}', '{master}'])
         argv = [_fill(t, values) for t in tokens]
-        if not (root / part / 'frozen').exists():
-            argv = [t.replace(f'{part}/frozen/engine/', 'engine/') for t in argv]
         skip = None if have_candidate else f'needs {candidate}'
         steps.append(_step('release', 'engine-check', argv, skip=skip))
 

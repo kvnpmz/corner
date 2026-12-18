@@ -10,7 +10,7 @@ Run `corner ratchet` to see the last delivery or compare the current candidate w
 
 ## Use the Part 15 look
 
-[Open Channel](../archive/corner/part15/part15/README.md) is the style reference. Use [engine/](engine/) for new work. The Part 15 runner automatically selects its sealed engine. Leave the released episode and [films](films/) intact.
+[Open Channel](../archive/corner/part15/part15/README.md) is the style reference. Use [engine/](engine/) for new work. Leave the released episode and [films](films/) intact.
 
 | Task | Where to look |
 |---|---|
@@ -32,6 +32,4 @@ corner doctor
 corner fork 17 --from 16 --dry-run
 ```
 
-The fork prepares seven items covering the wrapper, runner, storage and preservation checks, pins, runtime and release configuration. It identifies 19 referenced scripts to adapt. It leaves the episode scripts, tests, mixer and artwork to production. Review the inherited `MGCF` cast assertion and `night` workprint, look, checker, caption and take-decision paths. Keep the checker path in the rebuild commands consistent with the packaged copy. The fork now omits 34 Part 16 WAV paths from `[pack].extra_sources`. Add the new episode’s selected takes and any required alternates.
-
-Keep the new script, shot data and tests under `part17/`. Give the mixer, cast, media, stems and output their own paths in `audio/mix_part17.py`, `media/cast_part17/`, `media/part17/`, `audio/part17/` and `out/part17/`. The car experiment in [experiments/part15/](../archive/corner/experiments/part15/) and the earlier [table handoff](../archive/corner/part15/part15/HANDOFF.md) describe studies.
+The fork prepares the wrapper, runner, storage guard and release settings. Check the inherited cast IDs and adapt the episode scripts. The runner uses the workspace Python environment. Commit sources before release and record that commit on the episode card.

@@ -49,6 +49,5 @@ excerpt_lines = 8
 [fork]
 # corner fork N --from M copies build/test/release wiring only, renaming partM -> partN.
 # Story, storyboard, blocking, cameras, choreography, cast and tests are never copied.
-files = ["build_part{n}.sh", "part{n}/run", "part{n}/storage.py", "part{n}/preserve.sh", "part{n}/requirements.txt"]
-dirs = ["part{n}/runtime"]
+files = ["build_part{n}.sh", "part{n}/run", "part{n}/storage.py"]
 release_config = "part{n}/release.toml"

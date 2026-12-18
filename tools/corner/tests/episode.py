@@ -142,7 +142,7 @@ def mark_released(root, n, digest):
     master = root / 'out' / f'part{n}.mp4'
     shutil.copy(out / 'candidate.mp4', master)
     steps = {name: {'status': 'ok'} for name in
-             ('approve', 'promote', 'verify', 'guides', 'pack', 'rebuild', 'deliver')}
+             ('approve', 'promote', 'verify', 'guides', 'deliver')}
     steps['approve']['approved_sha256'] = digest
     (out / 'release' / 'state.json').write_text(json.dumps({'steps': steps}))
     return master

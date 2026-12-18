@@ -56,7 +56,7 @@ class PreflightTests(CornerTestCase):
         proc = self.preflight()
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn('preflight part 14 ok: 0 problems, 1 warnings', proc.stdout)
-        self.assertIn('WARN engine-cache: 2 bytecode files under engine/ (left out of the seal',
+        self.assertIn('WARN engine-cache: 2 bytecode files under engine/ (ignored for engine comparison',
                       proc.stdout)
         self.assertNotIn('engine-record-bytecode', proc.stdout)
         self.assertIn(f'NEXT corner gate 14 --sha {self.sha}', proc.stdout)
@@ -93,13 +93,6 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertIn('FAIL sidecar-format', proc.stdout)
 
-    def test_source_hashes_before_promote(self):
-        (self.project / 'out/part14/source_hashes.json').write_text('{}')
-        proc = self.preflight()
-        self.assertEqual(proc.returncode, 1)
-        self.assertIn('FAIL sources-premature', proc.stdout)
-        self.assertIn('part14/run now switches to the frozen engine', proc.stdout)
-
     def test_named_sha_must_match(self):
         proc = self.preflight('--sha', 'a' * 64)
         self.assertEqual(proc.returncode, 1)
@@ -130,7 +123,7 @@ class PreflightTests(CornerTestCase):
         episode.mark_released(self.project, 14, self.sha)
         proc = self.preflight()
         self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertIn('preflight part 14: already released (all 7 steps recorded)', proc.stdout)
+        self.assertIn('preflight part 14: already released (all 5 steps recorded)', proc.stdout)
         self.assertIn('preflight=released', proc.stdout)
 
     def test_missing_episode(self):
@@ -140,7 +133,7 @@ class PreflightTests(CornerTestCase):
         self.assertIn('corner fork 15 --from 14', proc.stdout)
 
     def test_preflight_rejects_release_flags(self):
-        proc = self.run_cli('release', '14', '--preflight', '--from', 'rebuild')
+        proc = self.run_cli('release', '14', '--preflight', '--from', 'verify')
         self.assertEqual(proc.returncode, 2)
         self.assertIn('--preflight takes only N and an optional --sha', proc.stdout)
 

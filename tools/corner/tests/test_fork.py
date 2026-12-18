@@ -22,8 +22,7 @@ esac
 RUN = '''#!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-test -e part13/frozen && export CORNER_ENGINE="$PWD/part13/frozen/engine"
-export PYTHONPATH="$PWD/engine:$PWD/part13:$PWD/part13/runtime"
+export PYTHONPATH="$PWD/engine:$PWD/part13"
 exec /workspace/venv/bin/python3 -B "$@"
 '''
 
@@ -80,10 +79,6 @@ class ForkTests(CornerTestCase):
         episode.write_script(root / 'build_part13.sh', WRAPPER, 0o755)
         episode.write_script(root / 'part13/run', RUN, 0o755)
         episode.write_script(root / 'part13/storage.py', 'ROOT = "part13"\n')
-        episode.write_script(root / 'part13/preserve.sh', 'cp -a out/part13 /tmp/keep\n', 0o755)
-        episode.write_script(root / 'part13/requirements.txt', 'numpy==2.5.5\n')
-        episode.write_script(root / 'part13/runtime/vendored/mod.py', 'X = 1\n')
-        episode.write_script(root / 'part13/runtime/vendored/__pycache__/mod.cpython-314.pyc', 'x')
         episode.write_script(root / 'part13/release.toml', RELEASE)
         for rel, text in CONTENT.items():
             episode.write_script(root / rel, text)
@@ -97,7 +92,7 @@ class ForkTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 15)
-        self.assertIn('fork 14 from 13 (dry-run): would copy 7 of 7 wiring items', lines[0])
+        self.assertIn('fork 14 from 13 (dry-run): would copy 4 of 4 wiring items', lines[0])
         self.assertIn('story, board, blocking, cameras and choreography stay in part13', lines[0])
         self.assertIn('NEXT corner fork 14 --from 13', proc.stdout)
         self.assertFalse((self.project / 'part14').exists())
@@ -107,7 +102,7 @@ class ForkTests(CornerTestCase):
         proc = self.run_cli('fork', '14', '--from', '13')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertLessEqual(len(proc.stdout.strip().splitlines()), 15)
-        self.assertIn('copied 7 of 7 wiring items', proc.stdout)
+        self.assertIn('copied 4 of 4 wiring items', proc.stdout)
         self.assertIn('NEXT corner verify 14 --dry-run', proc.stdout)
         wrapper = (self.project / 'build_part14.sh').read_text()
         self.assertIn('o=out/part14', wrapper)
@@ -116,9 +111,6 @@ class ForkTests(CornerTestCase):
         self.assertNotIn('part13', wrapper)
         self.assertTrue(os.access(self.project / 'build_part14.sh', os.X_OK))
         self.assertTrue(os.access(self.project / 'part14/run', os.X_OK))
-        self.assertIn('part14/runtime', (self.project / 'part14/run').read_text())
-        self.assertEqual((self.project / 'part14/requirements.txt').read_text(), 'numpy==2.5.5\n')
-        self.assertEqual(self.tree('part14/runtime'), ['vendored', 'vendored/mod.py'])
         self.assertIn('edit   build_part14.sh:6 carries Part 13 cast registry IDs', proc.stdout)
         self.assertIn('todo   4 scripts the wiring runs are Part 14 work: cut.py, play.py, '
                       'gates.py, opening.py', proc.stdout)
@@ -126,9 +118,7 @@ class ForkTests(CornerTestCase):
     def test_never_copies_content(self):
         self.run_cli('fork', '14', '--from', '13')
         copied = set(self.tree('part14'))
-        self.assertEqual(copied, {'run', 'storage.py', 'preserve.sh', 'requirements.txt',
-                                  'release.toml', 'runtime', 'runtime/vendored',
-                                  'runtime/vendored/mod.py'})
+        self.assertEqual(copied, {'run', 'storage.py', 'release.toml'})
         for rel in CONTENT:
             self.assertFalse((self.project / rel.replace('part13', 'part14')).exists(), rel)
         self.assertEqual((self.project / 'part13/release.toml').read_text(), RELEASE)
@@ -149,35 +139,11 @@ class ForkTests(CornerTestCase):
         self.assertEqual(reviews['gates']['command'], ['sh', 'part14/run', 'part14/gates.py'])
         self.assertEqual(reviews['opening']['command'],
                          ['sh', 'part14/run', 'part14/opening.py', '{master}'])
-        self.assertEqual(data['pack']['extra_sources'], ['out/part14/compare.json'])
-        self.assertNotIn('iterations', data['pack'])
-        self.assertEqual(data['rebuild']['commands'],
-                         [['bash', 'build_part14.sh'], ['bash', 'build_part14.sh', 'deep']])
+        self.assertNotIn('pack', data)
+        self.assertNotIn('rebuild', data)
         self.assertNotIn('Some Title', text)
         self.assertNotIn("['takes'] == 25", text)
         self.assertIn('dropped: ', proc.stdout)
-
-    def test_fork_leaves_prior_takes_behind_and_names_inherited_paths(self):
-        source = self.project / 'part13/release.toml'
-        original = RELEASE.replace('[verify]', '[verify]\nchecker = "out/part13/checker/check.py"')
-        original = original.replace('extra_sources = [', 'extra_sources = ["audio/vo/cache/one.wav", '
-                                    '"out/part13/old.srt", "audio/ambience.wav", ')
-        source.write_text(original)
-        runner = self.project / 'part13/run'
-        runner.write_text(RUN + 'test -f part13/frozen/manifest.json\npython3 part13/storage.py\n')
-        proc, preview = self.run_json('fork', 14, '--from', 13, '--dry-run')
-        self.assertEqual(0, proc.returncode, proc.stdout)
-        self.assertIn('1 prior voice WAV', proc.stdout)
-        self.assertNotIn('part14/storage.py', preview['todo'])
-        self.assertNotIn('part14/frozen/manifest.json', preview['todo'])
-        self.assertIn('out/part14/old.srt', preview['edit_points'][-1])
-        self.assertIn('out/part14/checker/check.py', preview['edit_points'][-1])
-        self.assertFalse((self.project / 'part14').exists())
-        self.assertEqual(0, self.run_cli('fork', 14, '--from', 13).returncode)
-        new = tomllib.loads((self.project / 'part14/release.toml').read_text())
-        self.assertEqual(['out/part14/old.srt', 'audio/ambience.wav', 'out/part14/compare.json'],
-                         new['pack']['extra_sources'])
-        self.assertEqual(original, source.read_text())
 
     def test_existing_files_are_kept(self):
         episode.write_script(self.project / 'part14/run', 'mine\n', 0o755)
@@ -185,10 +151,10 @@ class ForkTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertEqual((self.project / 'part14/run').read_text(), 'mine\n')
         self.assertIn('kept   part14/run', proc.stdout)
-        self.assertIn('copied 6 of 7', proc.stdout)
+        self.assertIn('copied 3 of 4', proc.stdout)
         again = self.run_cli('fork', '14', '--from', '13')
         self.assertEqual(again.returncode, 0)
-        self.assertIn('copied 0 of 7', again.stdout)
+        self.assertIn('copied 0 of 4', again.stdout)
 
     def test_forked_episode_has_a_verify_plan(self):
         self.run_cli('fork', '14', '--from', '13')

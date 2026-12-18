@@ -6,15 +6,11 @@ points here for the shared process.
 
 ## One live engine
 
-Baseline protected source, assets, audio, manifests, masters, packages and deliveries are read-only.
-Use Python `-B` and `PYTHONDONTWRITEBYTECODE=1`. Save evidence under `out/partN/verification/` and
-recheck after changes, candidate and release.
-
-Use root `engine/` alone for live work. Verify resolved imports in all tools. Never fall back to
-`shared/`, an episode core or a frozen copy. Keep character modules, sets, staging, cameras and sound
-episode-local. Validate registry IDs and build, paint, dress, pose and cast before expensive work.
-Test failures and compare unaffected performances on matched frames. Track the exact candidate engine
-for an immutable, self-contained release snapshot.
+Use the workspace virtual environment and the root `engine/`. Verify resolved imports.
+Keep character modules, sets, staging, cameras and sound episode-local. Validate registry
+IDs, build, paint, dress, pose and cast before expensive work. Test failures and compare
+unaffected performances on matched frames. Run Python with `-B` and `PYTHONDONTWRITEBYTECODE=1`.
+Review Git changes and commit episode sources before promotion. Leave earlier films intact.
 
 ## Assets and workspace
 
@@ -40,9 +36,8 @@ Deliver vertical 720 × 1280, 4× MSAA, 30 fps, BT.709 H.264 High, yuv420p fasts
 
 Choose the x264 preset by build mode through `engine/presets.py`. Never read a preset or build mode
 from the environment. Only live `turn`, `fit`, `clip` and `workprint` movies may use `superfast`.
-Use `libx264 -preset fast -crf 15` for the review candidate, look tests, benchmarks, every sealed
-engine render and the isolated rebuild. Default to the same settings for any other mode. Check the
-encoded settings with `sh "$p/run" -m presets MOVIE` on the candidate, master and rebuilt file.
+Use `libx264 -preset fast -crf 15` for the review candidate, look tests, benchmarks and delivery. Default to the same settings for any other mode. Check the
+encoded settings with `sh "$p/run" -m presets MOVIE` on the candidate and master.
 Release copies the exact approved candidate bytes. Never re-encode an approved candidate, even to
 fix an incorrect preset. Stop on a mismatch. A replacement needs a new review and approval.
 
@@ -51,7 +46,7 @@ fix an incorrect preset. Stop on a mismatch. A replacement needs a new review an
 Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned dependencies. Use the
 `corner` CLI for shared steps; inspect its last `RESULT` line and the short digest, never the full log.
 
-1. After preservation and reference study, complete the screenplay and provisional board. Test risky
+1. After checking Git status and studying the references, complete the screenplay and provisional board. Test risky
    staging early in moving multi-angle renders.
 2. Run `corner build N voices` (or `bash "$b" voices`), audition, then `corner build N approve`.
    Conform, mix and run `corner build N prep`.
@@ -91,7 +86,7 @@ if the digest is not enough, read a targeted slice with `rg -n` or `sed -n`, not
 ## Required evidence and quality gates
 
 Tie `verification/`, `comparisons/` and `detail/` under `$o` to the current hash. Preserve earlier
-iterations separately. Fully decode, count frames and samples, verify clocks, metadata, opening and
+iterations as single MP4s with `corner evidence N --archive-iteration LABEL`. Fully decode, count frames and samples, verify clocks, metadata, opening and
 captions. Require −16.5 to −13.8 LUFS, ≤ −1 dBTP and three PCM/AAC windows with ≤1 sample lag and
 correlation ≥0.90.
 
@@ -116,48 +111,16 @@ At each candidate, also write `out/partN/verification/guide-draft.md` containing
 “Continuity facts” text and the 15-line `EPISODE.md` card. Do not edit `FILMMAKING.md`,
 `PLAN_NEXT.md` or `EPISODE.md` during Tier 1.
 
-Until then no promotion, freeze, release hashes, guide or card edits, packing, isolated rebuild or
-delivery.
-
 ## Tier 2 • after approval
 
-Repeat both hash commands. Stop on any mismatch with the approved digest, sidecar or movie. Then run
-from the project root:
+Repeat `corner gate N --sha SHA` and compare the digest against the explicit approval.
+Run `corner release N --sha SHA`. The tool confirms the exact bytes, promotes them
+without re-encoding and runs the normal and deep video checks, engine checks and episode
+reviews including captions. Never skip failed checks. Use `corner release N --status` to
+follow progress.
 
-    corner release N --sha <approved SHA-256>
-
-It passes through to `corner-release` and runs approve, promote, verify, guides, pack, rebuild and
-deliver in order. It writes state to `$o/release/state.json` and logs to `$o/release/logs/`. It refuses
-a wrong hash, an existing different master and an existing package name.
-
-At the guides step it stops with exit 10. Prefill `$p/EPISODE.md` from `guide-draft.md` (at most 15
-lines, one fact per line), update “Continuity facts” in `FILMMAKING.md`, and verify only the episode
-number in the first sentence of `PLAN_NEXT.md` advanced. Then resume:
-
-    corner release N --sha <approved SHA-256> --from pack --until pack
-    corner release N --sha <approved SHA-256> --from rebuild --until rebuild --detach
-    corner release N --status
-
-Start the isolated rebuild once; while status is `running`, leave it running. On error, run
-`corner explain "<error line>" --episode N`, inspect the log and stop. When the rebuild succeeds with
-`NEXT deliver`, run `corner release N --sha <approved SHA-256>` once; it resumes at the first
-unfinished step. Use `partN/release.toml` only for episode differences.
-Do not create release.py, package.py, rebuild.py, deliver.py, publication.py or render_proof.py.
-
-Report local paths, the digest, runtime, checks, reproduction and limits.
-
-## Storage, delivery and release records
-
-Keep all releases, delivery folders, historical versions and archives in this project under `out/`.
-Never create backups, delivery mirrors, chat attachments or temporary copies in `/mnt`, including
-`/mnt/data`. Give the user actual workspace paths. Use the checked-in delivery tool and carry its path
-validation forward to new episodes; do not run scratch export scripts from previous sessions.
-
-The original Part 5 and 6 production ZIPs are `out/legacy-deliveries/Part-5-production.zip` and
-`out/legacy-deliveries/Part-6-production.zip`; use those paths for old docs or manifests. Original
-hashes still apply; see `out/legacy-deliveries/reconciliation.json` for the inventory.
-
-The release tool checks the approval, copies the approved bytes to `out/partN.mp4`, seals the engine
-and release tool under `partN/frozen/`, packs a fresh archive, restores it offline into an empty root,
-requires byte-identical rebuild output and builds `out/partN/delivery/` with `SHA256SUMS`. Never
-overwrite the master, archive or delivery; a failed rebuild needs a fresh archive.
+At exit 10, finish the card from the draft with the Git revision recorded in the approval.
+Update the continuity facts, series state and next planning number. Resume with the same
+release command. Report paths, digest, duration, checks and limitations. Keep work on
+the workspace disk. To reproduce a film use its recorded source commit in a separate
+checkout and supply the archived local inputs.

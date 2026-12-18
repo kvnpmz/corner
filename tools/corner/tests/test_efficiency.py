@@ -100,14 +100,14 @@ class ReuseTests(CornerTestCase):
         script.write_bytes(original)
         self.assertEqual(self._verify('--changed')['reused'], 0)
 
-    def test_release_and_frozen_guards(self):
+    def test_release_guards(self):
         for flags in [('--changed', '--only', 'release'), ('--changed', '--full'),
                       ('--full', '--only', 'standard')]:
             self.assertEqual(self.run_cli('verify', 14, *flags).returncode, 2)
         proc, data = self.run_json('verify', 14, '--full', '--dry-run')
         self.assertEqual(data['groups'], ['standard', 'episode', 'release'])
         self.assertIn('--force', data['plan'][0]['argv'])
-        (self.part / 'frozen').mkdir()
+        episode.write_script(self.project / 'out/part14/release/state.json', '{}')
         self.assertEqual(self.run_cli('verify', 14, '--changed').returncode, 3)
 
     def test_development_job_cannot_satisfy_fresh_request(self):
@@ -189,18 +189,15 @@ class MovieTests(CornerTestCase):
     def test_archives_and_guards(self):
         proc = self.run_cli('evidence', 14, '--archive-iteration', 'A')
         self.assertEqual(proc.returncode, 0, proc.stdout)
-        dest = self.out / 'iterations/A'
-        self.assertEqual((dest / 'candidate.mp4').read_bytes(), self.video.read_bytes())
-        self.assertEqual((dest / 'checks.json').read_bytes(), self.checks.read_bytes())
+        dest = self.out / 'versions/A.mp4'
+        self.assertEqual(dest.read_bytes(), self.video.read_bytes())
+        self.assertEqual(list(dest.parent.iterdir()), [dest])
         self.assertEqual(self.run_cli('evidence', 14, '--archive-iteration', 'A').returncode, 3)
         self.assertEqual(self.run_cli('evidence', 14, '--snapshot', '../bad').returncode, 2)
         self.assertEqual(self.run_cli('evidence', 14, '--snapshot', 'first').returncode, 0)
         self.assertTrue((self.out / 'verification/evidence/first/report.json').is_file())
-        saved = self.board.read_bytes()
-        self.board.write_text('{}')
-        archived = self.run_cli('review', 14, '--movie', 'out/part14/iterations/A/candidate.mp4')
+        archived = self.run_cli('review', 14, '--movie', 'out/part14/versions/A.mp4')
         self.assertEqual(archived.returncode, 0, archived.stdout)
-        self.board.write_bytes(saved)
         (self.out / 'comparisons').symlink_to(self.tmp, target_is_directory=True)
         self.assertEqual(self.run_cli('review', 14, '--sheet', '--dry-run').returncode, 3)
         (self.project / 'out/part14.mp4').write_bytes(self.video.read_bytes())
@@ -250,7 +247,7 @@ class MovieTests(CornerTestCase):
         generate('yellow')
         _, changed = self.run_json('review', 14, '--changes')
         self.assertEqual(changed['comparison']['hash_lists_reused'], 1)
-        other = self.out / 'iterations/initial/candidate.mp4'
+        other = self.out / 'versions/initial.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=green:s=64x64:r=6:d=1',
                         '-threads', '1', '-y', str(other)], check=True)
         _, changed = self.run_json('review', 14, '--changes')

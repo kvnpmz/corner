@@ -1,6 +1,6 @@
 """Read-only release preflight: predict corner-release refusals before the approval gate.
 
-Every probe mirrors a guard of corner-release (approve, promote, verify, pack, deliver)
+Every probe mirrors a guard of corner-release (approve, promote, verify, deliver)
 using the release tool's own library, so a clean preflight means those guards pass for
 the current bytes.  Nothing here writes to the project.
 """
@@ -15,8 +15,8 @@ from .util import SHA_RE, sha256_file, sidecar_parts
 
 SIDECAR_RE = re.compile(r'([0-9a-f]{64})  (.+)')
 SCRIPT_TOKEN = re.compile(r'(?<![\w/.-])((?:part\d+/[\w./-]+\.(?:py|sh))|(?:part\d+/run)|(?:build_part\d+\.sh))(?![\w/.-])')
-PROBES = ('state', 'lock', 'candidate', 'master', 'config', 'wrapper', 'engine', 'sources',
-          'checker', 'reviews', 'pack', 'delivery', 'history', 'guide-draft')
+PROBES = ('state', 'lock', 'candidate', 'master', 'config', 'wrapper', 'engine',
+          'checker', 'reviews', 'delivery', 'guide-draft')
 
 
 class Finding:
@@ -81,7 +81,7 @@ class Preflight:
 
     @property
     def promoted(self):
-        return self.done('promote') or (self.root / self.part_rel / 'frozen').exists()
+        return self.done('promote')
 
     def approved_sha(self):
         record = (self.state.get('steps') or {}).get('approve') or {}
@@ -199,10 +199,7 @@ class Preflight:
         except self.lib.errors.ReleaseError as exc:
             self.fail('config-toml', str(exc).splitlines()[0][:200])
             return
-        if self.rcfg.get('_carried'):
-            self.notes.append('release config carried ' + ', '.join(self.rcfg['_carried'])
-                              + ' from ' + (self.rcfg.get('_carried_from') or 'an earlier episode'))
-        elif self.rcfg.get('_sources'):
+        if self.rcfg.get('_sources'):
             self.notes.append('release config ' + ', '.join(
                 Path(s).relative_to(self.root).as_posix() if Path(s).is_relative_to(self.root) else s
                 for s in self.rcfg['_sources']))
@@ -220,23 +217,11 @@ class Preflight:
         for rel, key in ((f'build_part{self.n}.sh', 'wrapper-missing'), (f'{self.part_rel}/run', 'run-missing')):
             if not self.exists(rel):
                 self.fail(key, f'{rel} is missing')
-        if self.rcfg is None:
-            return
-        commands = [[self.fill(t) for t in cmd] for cmd in self.rcfg['rebuild'].get('commands', [])]
-        missing = [rel for rel in self._missing_scripts(commands)
-                   if rel not in (f'build_part{self.n}.sh', f'{self.part_rel}/run')]
-        if missing:
-            self.fail('rebuild-missing', f'rebuild command names missing {", ".join(missing[:4])}',
-                      detail=missing[4:8])
 
     def p_engine(self):
-        frozen = self.root / self.part_rel / 'frozen'
-        if frozen.exists():
-            self._frozen_engine(frozen)
-            return
         live = self.root / 'engine'
         if not live.is_dir():
-            self.fail('engine-stale', 'the live engine/ directory is missing; promote seals it',
+            self.fail('engine-stale', 'the live engine/ directory is missing',
                       fixes=[], note='restore engine/ before the release')
             return
         cache = getattr(self.lib.paths, 'is_cache', is_bytecode)
@@ -244,7 +229,7 @@ class Preflight:
                           if p.is_file() and cache(p.relative_to(live)))
         if bytecode:
             self.warn('engine-cache',
-                      f'{len(bytecode)} bytecode files under engine/ (left out of the seal; something '
+                      f'{len(bytecode)} bytecode files under engine/ (ignored for engine comparison; something '
                       'ran python without -B): ' + ', '.join(bytecode[:2])
                       + (' …' if len(bytecode) > 2 else ''))
         try:
@@ -258,7 +243,7 @@ class Preflight:
             if (self.root / self.out_rel / 'candidate.mp4').is_file():
                 self.warn('engine-unrecorded',
                           f'{self.out_rel}/verification/candidate-engine.json is missing; '
-                          'promote would seal engine/ unchecked')
+                          'cannot compare the reviewed engine')
             return
         try:
             record = json.loads(record_path.read_text())
@@ -285,64 +270,6 @@ class Preflight:
                              repairs.fill('corner build {n} candidate', self.values())],
                       note='revert an accidental edit; an intended one needs a new candidate and approval')
 
-    def _frozen_engine(self, frozen):
-        manifest_path = frozen / 'manifest.json'
-        engine = frozen / 'engine'
-        if not engine.is_dir() or not manifest_path.is_file():
-            self.fail('frozen-drift', f'{self.part_rel}/frozen exists without engine/ and manifest.json',
-                      note='an interrupted or manual seal; stop and report')
-            return
-        try:
-            recorded = json.loads(manifest_path.read_text())
-            tree = self.lib.paths.tree_hashes(engine)
-        except (OSError, ValueError, self.lib.errors.ReleaseError) as exc:
-            self.fail('frozen-drift', f'cannot read the sealed engine: {exc}')
-            return
-        if tree != recorded:
-            changed = sorted(k for k in set(tree) | set(recorded) if tree.get(k) != recorded.get(k))
-            self.fail('frozen-drift', f'sealed engine does not match its manifest: {", ".join(changed[:3])}')
-        every = {p.relative_to(engine).as_posix() for p in engine.rglob('*') if p.is_file()}
-        extra = sorted(every - set(recorded))
-        if extra:
-            self.fail('frozen-extra',
-                      f'{self.part_rel}/frozen/engine has {len(extra)} files outside manifest.json: '
-                      + ', '.join(extra[:2]))
-        writable = [p for p in [frozen, *frozen.rglob('*')] if p.stat().st_mode & 0o222]
-        if writable:
-            self.fail('frozen-writable', f'writable sealed files: {writable[0].relative_to(self.root)}'
-                      + (f' and {len(writable) - 1} more' if len(writable) > 1 else ''))
-
-    def p_sources(self):
-        record_path = self.root / self.out_rel / 'source_hashes.json'
-        if record_path.is_file() and not self.promoted:
-            self.fail('sources-premature',
-                      f'{self.out_rel}/source_hashes.json exists before promote; '
-                      f'{self.part_rel}/run now switches to the frozen engine')
-            return
-        if record_path.is_file():
-            try:
-                recorded = self.lib.selection.recorded_sources(self.project) or {}
-            except (OSError, ValueError, self.lib.errors.ReleaseError) as exc:
-                self.fail('sources-drift', f'cannot read {self.out_rel}/source_hashes.json: {exc}')
-                return
-            changed = []
-            for rel, digest in sorted(recorded.items()):
-                path = self.root / rel
-                if not path.is_file() or sha256_file(path) != digest:
-                    changed.append(rel)
-            self.facts['sources'] = len(recorded)
-            if changed:
-                self.fail('sources-drift',
-                          f'{len(changed)} recorded source files changed since promote: '
-                          + ', '.join(changed[:3]) + (' …' if len(changed) > 3 else ''))
-            return
-        try:
-            identity = self.lib.selection.identity(self.project)
-        except (OSError, ValueError, self.lib.errors.ReleaseError) as exc:
-            self.fail('sources-unreadable', f'source inventory cannot be hashed: {exc}')
-            return
-        self.facts['sources'] = len(identity)
-
     def resolve_checker(self):
         """(path, None) or (None, Finding) exactly as Steps.checker() decides."""
         verify = self.rcfg['verify']
@@ -351,8 +278,7 @@ class Preflight:
         local_path = (self.root / local) if local else None
         shared_path = Path(shared) if shared else None
         chosen = local_path if local_path is not None and local_path.is_file() else None
-        restore = (self.root / 'input-manifest.json').is_file()
-        if shared_path is not None and shared_path.is_file() and not restore:
+        if shared_path is not None and shared_path.is_file():
             if chosen is not None and sha256_file(chosen) != sha256_file(shared_path):
                 fixes = repairs.fixes('checker-copies', self.values())
                 note = repairs.BY_KEY['checker-copies'].notes
@@ -394,53 +320,10 @@ class Preflight:
             self.fail('review-missing', 'required review scripts are missing: ' + ', '.join(missing[:4]),
                       detail=missing[4:8])
 
-    def p_pack(self):
-        if self.rcfg is None:
-            return
-        pack = self.rcfg.get('pack') or {}
-        for rel in [*pack.get('extra_sources', []), *pack.get('extra_dirs', [])]:
-            rel = str(rel)
-            try:
-                self.lib.paths.safe_rel(rel)
-            except self.lib.errors.ReleaseError:
-                self.fail('pack-unpinned', f'unsafe [pack] path {rel!r}')
-                continue
-            if Path(rel).parts[0] in ('engine', 'shared'):
-                self.fail('pack-unpinned', f'package would carry an unpinned tree: {rel}')
-        missing = [str(rel) for rel in pack.get('extra_sources', []) if not self.exists(str(rel))]
-        if missing and not self.done('pack'):
-            self.fail('pack-missing', f'extra source {missing[0]} is missing'
-                      + (f' (+{len(missing) - 1} more)' if len(missing) > 1 else ''),
-                      detail=missing[1:4])
-        archive = self.root / self.out_rel / f'Part-{self.n}-production.zip'
-        if archive.exists() and not self.done('pack'):
-            self.fail('package-exists', f'a package already exists at {archive.relative_to(self.root)}')
-
     def p_delivery(self):
         delivery = self.root / self.out_rel / 'delivery'
         if delivery.exists() and not self.done('deliver'):
             self.fail('delivery-exists', f'{self.out_rel}/delivery exists before deliver')
-
-    def p_history(self):
-        from .commands.status import expected_master_sha
-        changed = []
-        checked = 0
-        for k in range(1, self.n):
-            master = self.root / f'out/part{k}.mp4'
-            if not master.is_file():
-                continue
-            expected, _source = expected_master_sha(self.root, k)
-            if not expected or _source == 'candidate sidecar':
-                continue
-            checked += 1
-            if sha256_file(master) != expected:
-                changed.append(k)
-        self.facts['history_checked'] = checked
-        if changed:
-            first = changed[0]
-            self.fail('history-changed', f'earlier master out/part{first}.mp4 changed since its release'
-                      + (f' (+{len(changed) - 1} more)' if len(changed) > 1 else ''),
-                      fixes=[f'corner status {first}'])
 
     def p_guide_draft(self):
         if self.done('guides') or self.done('approve'):
@@ -462,7 +345,7 @@ class Preflight:
         if not (self.root / self.part_rel).is_dir():
             self.fail('episode-missing', f'{self.part_rel}/ does not exist')
             return self
-        if 'config' not in wanted and any(p in wanted for p in ('wrapper', 'checker', 'reviews', 'pack')):
+        if 'config' not in wanted and any(p in wanted for p in ('wrapper', 'checker', 'reviews')):
             wanted.insert(0, 'config')
         if 'candidate' not in wanted:
             self._quiet_candidate()

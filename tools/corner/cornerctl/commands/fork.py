@@ -1,30 +1,23 @@
 """fork command: start part N with part M's build/test/release wiring, never its content.
 
-Copied: the files and directories in [fork] (wrapper, run, storage and preserve guards,
-pinned requirements, vendored runtime) and the wiring keys of part M's release.toml,
-with partM identifiers rewritten to partN.  Never copied, whatever [fork] says: story,
-script, storyboard, blocking, cameras, choreography, cast, references, tests, frozen
-trees, iterations and assertions about M's frames, takes, captions or words.
+Copy only the build and verification wiring.
 Existing files are never overwritten.
 """
 
-import datetime
 import json
 import os
 import re
-import shutil
 import tempfile
 import tomllib
 from pathlib import Path
 
 from ..contract import Result
 from ..errors import EnvError, RefusedError, UsageError
-from ..util import human_bytes
 
 NAME = 'fork'
 HELP = 'copy build/test/release wiring only'
 EXAMPLES = [
-    ('corner fork 14 --from 13', 'wrapper, run, guards, pins, runtime, release.toml wiring'),
+    ('corner fork 14 --from 13', 'wrapper, run, storage, release.toml wiring'),
     ('corner fork 14 --from 13 --dry-run', 'list the copies and edit points; write nothing'),
 ]
 
@@ -35,10 +28,7 @@ FORBIDDEN = re.compile(
 SCRIPT_REF = re.compile(r'(?<![\w/.-])(part\d+/[\w./-]+\.(?:py|sh|json))(?![\w/.-])')
 REGISTRY_LINE = re.compile(r'registry\._registered|registry\.register\(')
 VERIFY_KEYS = ('checker', 'checker_shared', 'video_check', 'video_check_deep', 'pass_prefix',
-               'history', 'proof_required')
-PACK_KEYS = ('docs', 'docs_required', 'strict_links', 'extra_docs', 'extra_dirs', 'extra_sources')
-REBUILD_KEYS = ('commands', 'promote', 'verify')
-CACHE_IGNORE = shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo')
+               )
 
 
 def add_arguments(parser):
@@ -125,40 +115,17 @@ def sanitise_release(data, m, n):
         reviews.append({k: v for k, v in entry.items() if v is not None})
     if asserted:
         dropped.append(f'{asserted} review assertions (plain script commands kept)')
-    pack_in = data.get('pack') or {}
-    pack = {k: pack_in[k] for k in PACK_KEYS if k in pack_in}
-    if 'extra_sources' in pack:
-        clips = [s for s in pack['extra_sources'] if re.search(r'/clip-[\d-]+\.mp4$', str(s))]
-        pack['extra_sources'] = [s for s in pack['extra_sources'] if s not in clips]
-        if clips:
-            dropped.append(f'{len(clips)} clip ranges from [pack] extra_sources')
-        takes = [path for path in pack['extra_sources']
-                 if re.fullmatch(r'audio/vo/cache/[^/]+\.wav', str(path))]
-        if takes:
-            pack['extra_sources'] = [path for path in pack['extra_sources'] if path not in takes]
-            dropped.append(f'{len(takes)} prior voice WAV paths, add the new take list to [pack]')
-    if pack_in.get('iterations'):
-        dropped.append('[pack] iterations')
-    rebuild_in = data.get('rebuild') or {}
-    rebuild = {k: rebuild_in[k] for k in REBUILD_KEYS if k in rebuild_in}
     if data.get('episode'):
         dropped.append('[episode] title')
     for name in sorted(set(data) - {'verify', 'pack', 'rebuild', 'guides', 'episode'}):
         dropped.append(f'[{name}]')
-    stamp = datetime.date.today().isoformat()
-    lines = [f'# Forked from part{m}/release.toml by corner fork on {stamp}: release wiring only.',
-             f'# Not copied: the title, Part {m} assertions (frames, takes, captions, words),',
-             f'# clip ranges and iteration stamps. Add Part {n} checks once its story exists.', '']
+    lines = []
     if verify:
         _toml_table(lines, 'verify', verify)
     for review in reviews:
         lines.append('[[verify.reviews]]')
         lines.extend(f'{key} = {_toml_value(value)}' for key, value in review.items())
         lines.append('')
-    if pack:
-        _toml_table(lines, 'pack', pack)
-    if rebuild:
-        _toml_table(lines, 'rebuild', rebuild)
     if data.get('guides'):
         _toml_table(lines, 'guides', data['guides'])
     text = '\n'.join(lines).rstrip() + '\n'
@@ -178,22 +145,12 @@ def _write_new(path, data, mode):
         os.unlink(tmp)
 
 
-def _tree_size(path):
-    total = 0
-    for item in path.rglob('*'):
-        if item.is_file() and '__pycache__' not in item.parts and item.suffix not in ('.pyc', '.pyo'):
-            total += item.stat().st_size
-    return total
-
-
 def _plan(ctx, n, m):
     root = ctx.project_root
     spec = ctx.cfg['fork']
     items = []
     for template in spec.get('files', []):
         items.append(('file', template.format(n=m), template.format(n=n)))
-    for template in spec.get('dirs', []):
-        items.append(('dir', template.format(n=m), template.format(n=n)))
     if spec.get('release_config'):
         items.append(('toml', spec['release_config'].format(n=m), spec['release_config'].format(n=n)))
     for _kind, src, dst in items:
@@ -224,19 +181,8 @@ def _edit_points(root, n, m, written):
         for number, line in enumerate(text.splitlines(), 1):
             if REGISTRY_LINE.search(line):
                 points.append(f'{rel}:{number} carries Part {m} cast registry IDs; set Part {n} cast')
-        if rel == f'part{n}/release.toml':
-            config = tomllib.loads(text)
-            checker = config.get('verify', {}).get('checker')
-            sources = config.get('pack', {}).get('extra_sources', [])
-            inherited = [path for path in sources
-                         if str(path).endswith(('.srt', '/take-decisions.json'))]
-            if checker and str(checker).startswith(f'out/part{n}/'):
-                inherited.insert(0, checker)
-            if inherited:
-                points.append(f'{rel} review episode paths in verify, pack and rebuild: '
-                              + ', '.join(inherited))
         for ref in SCRIPT_REF.findall(text):
-            if ref in supplied or ref.startswith(f'part{n}/frozen/'):
+            if ref in supplied:
                 continue
             if ref.startswith(f'part{n}/') and not (root / ref).exists() and ref not in wanted:
                 wanted.append(ref)
@@ -263,19 +209,6 @@ def run(args, ctx):
             lines.append(f"{item['action']:6s} {item['dst']}"
                          + (f" (Part {m} has no {item['src']})" if item['action'] == 'absent' else ''))
             continue
-        if item['kind'] == 'dir':
-            size = _tree_size(src)
-            if not args.dry_run:
-                tmp = Path(tempfile.mkdtemp(dir=dst.parent if dst.parent.exists() else root,
-                                            prefix=f'.{dst.name}.fork-'))
-                try:
-                    shutil.copytree(src, tmp / 'tree', symlinks=True, ignore=CACHE_IGNORE)
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    os.rename(tmp / 'tree', dst)
-                finally:
-                    shutil.rmtree(tmp, ignore_errors=True)
-            lines.append(f"copy   {item['dst']}/ ({human_bytes(size)}, bytes as-is, no caches)")
-            continue
         raw = src.read_bytes()
         if item['kind'] == 'toml':
             try:
@@ -287,8 +220,13 @@ def run(args, ctx):
         else:
             try:
                 text, count = renumber(raw.decode(), m, n)
+                if dst.name == 'run' and 'CORNER_ENGINE=' in text:
+                    text = (text.split('if test -e ', 1)[0] +
+                            'export CORNER_ENGINE="$PWD/engine"\n'
+                            f'export PYTHONPATH="$CORNER_ENGINE:$PWD/part{n}"\n'
+                            'exec /workspace/venv/bin/python3 -B -P "$@"\n')
             except UnicodeDecodeError:
-                raise RefusedError(f"{item['src']} is not text; list binary trees under [fork] dirs")
+                raise RefusedError(f"{item['src']} is not text")
             lines.append(f"copy   {item['dst']} ({count} identifiers part{m} -> part{n})")
         if not args.dry_run:
             try:

@@ -1,0 +1,13 @@
+action	old	new	inode	size
+move	corner/part5/lib	archive/corner/part5/part5/lib	3029607	1219946
+mkdir		archive/corner/early/docs		
+mkdir		archive/corner/early/docs/tools		
+mkdir		archive/corner/early/docs/tools/corner		
+move	tools/corner/proposals	archive/corner/early/docs/tools/corner/proposals	2238913	45969
+mkdir		archive/corner/early/docs/tools/corner/release		
+move	tools/corner/release/README.md	archive/corner/early/docs/tools/corner/release/README.md	2238912	6797
+mkdir		archive/corner/early/docs/tools/corner/release/episodes		
+move	tools/corner/release/episodes/README.md	archive/corner/early/docs/tools/corner/release/episodes/README.md	2238917	168
+mkdir		archive/corner/early/docs/corner		
+mkdir		archive/corner/early/docs/corner/evidence		
+move	corner/evidence/PROPOSED-gate-deltas.md	archive/corner/early/docs/corner/evidence/PROPOSED-gate-deltas.md	2500257	6157

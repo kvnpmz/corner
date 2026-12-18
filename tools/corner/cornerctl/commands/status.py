@@ -209,7 +209,6 @@ def _detect(n, ctx):
     part_dir = project / f'part{n}'
     master = project / 'out' / f'part{n}.mp4'
     delivery = out_part / 'delivery'
-    frozen = part_dir / 'frozen'
     candidate = out_part / 'candidate.mp4'
     sidecar = out_part / 'candidate.sha256'
 
@@ -226,7 +225,7 @@ def _detect(n, ctx):
 
     if master.exists() and delivery.is_dir():
         stage = 'released'
-    elif frozen.is_dir() and not master.exists():
+    elif (out_part / 'release/state.json').exists():
         stage = 'releasing'
     elif candidate_ok and (agent is None or agent.get('complete')):
         stage = 'candidate-ready'
@@ -244,7 +243,7 @@ def _detect(n, ctx):
         'procs': procs, 'master': master, 'delivery': delivery,
         'candidate': candidate, 'candidate_ok': candidate_ok,
         'candidate_sha': candidate_sha, 'sidecar_sha': sidecar_sha,
-        'frozen': frozen, 'out_part': out_part, 'part_dir': part_dir,
+        'out_part': out_part, 'part_dir': part_dir,
     }
 
 
@@ -308,15 +307,6 @@ def _render(n, ctx, state):
             ("; SHA256SUMS present" if sums.is_file() else "; SHA256SUMS MISSING"))
         details['delivery'] = {'path': str(delivery), 'present': True,
                                'sha256sums': sums.is_file()}
-        package = None
-        for pattern in (f'Part-{n}-production.zip', f'Part-{n:02d}-production.zip'):
-            p = state['out_part'] / pattern
-            if p.is_file():
-                package = p
-                break
-        if package:
-            summary.append(f"Package out/part{n}/{package.name} {human_bytes(package.stat().st_size)}")
-            details['package'] = {'path': str(package), 'bytes': package.stat().st_size}
         if candidate.is_file():
             summary.append(
                 f"Candidate out/part{n}/candidate.mp4 SHA {str(state['candidate_sha'])[:16]}… sidecar {'ok' if state['candidate_ok'] else 'missing/mismatch'}")
@@ -324,9 +314,7 @@ def _render(n, ctx, state):
                                     'sidecar_ok': state['candidate_ok'],
                                     'sha256': state['candidate_sha']}
     elif stage == 'releasing':
-        frozen_count = sum(1 for _ in state['frozen'].rglob('*')) if state['frozen'].is_dir() else 0
-        summary.append(f"Release in progress: part{n}/frozen present ({frozen_count} entries); out/part{n}.mp4 missing")
-        details['frozen'] = {'path': str(state['frozen'])}
+        summary.append(f"Release in progress for Part {n}")
     elif stage == 'candidate-ready':
         size = candidate.stat().st_size
         sha = state['candidate_sha']
@@ -490,7 +478,7 @@ def _brief(n, ctx, state):
         try:
             steps = (json.loads((state['out_part'] / 'release' / 'state.json').read_text())
                      .get('steps') or {})
-            order = ('approve', 'promote', 'verify', 'guides', 'pack', 'rebuild', 'deliver')
+            order = ('approve', 'promote', 'verify', 'guides', 'deliver')
             pending = next((s for s in order if (steps.get(s) or {}).get('status') != 'ok'), None)
             if pending:
                 head.append(f"next step {pending}")

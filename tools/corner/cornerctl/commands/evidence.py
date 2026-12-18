@@ -2,6 +2,7 @@
 
 import json
 import math
+import os
 import re
 import shutil
 import tempfile
@@ -100,7 +101,8 @@ def _save(clip, args):
         raise UsageError('expected a short filename label')
     if archive and clip.path != clip.candidate:
         raise UsageError('archive the candidate, use --snapshot for another edit')
-    dest = clip.destination('iterations' if archive else 'verification/evidence', label)
+    dest = (clip.destination('versions', label + '.mp4') if archive else
+            clip.destination('verification/evidence', label))
     if dest.exists():
         raise RefusedError('preserving existing iteration, use a new label')
     clip.files['archive' if archive else 'snapshot'] = clip.rel(dest)
@@ -113,18 +115,17 @@ def _save(clip, args):
         inputs = [(clip.board, 'shots.json', clip.data['board_sha256']),
                   (clip.checks, 'checks.json', clip.data['checks_sha256'])]
         if archive:
-            inputs.append((clip.path, 'candidate.mp4', clip.sha))
-            render = clip.out / 'render.json'
-            motion = clip.checks.with_name('master.csv')
-            if render.is_file() and motion.is_file():
-                info = movie.read(movie.inside(clip.out, render))
-                if info.get('movie') == clip.sha and info.get('frames') == clip.count:
-                    for src, key in ((render, 'render_json_sha256'),
-                                     (movie.inside(clip.out, motion), 'motion_csv_sha256')):
-                        digest = sha256_file(src)
-                        inputs.append((src, src.name, digest))
-                        clip.data[key] = digest
-            (stage / 'candidate.sha256').write_text(f'{clip.sha}  candidate.mp4\n')
+            version = stage / dest.name
+            shutil.copyfile(clip.path, version)
+            clip.unchanged()
+            if sha256_file(version) != clip.sha:
+                raise FailError('version differs from candidate')
+            try:
+                os.link(version, dest)
+            except FileExistsError as exc:
+                raise RefusedError('version already exists') from exc
+            clip.lines.append('Saved ' + clip.rel(dest))
+            return
         for src, name, sha in inputs:
             shutil.copyfile(src, stage / name)
             if sha256_file(stage / name) != sha:

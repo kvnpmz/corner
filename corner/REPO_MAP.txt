@@ -33,7 +33,7 @@ engine/paint.py: 4 repaint; 79 saturated_eye; 103 iris; 118 control_texture; 126
   134 eyes
 engine/players.py: 7 clamp; 11 smooth; 16 bell; 51 brush; 128 hair; 213 class Actor;
   214 Actor.__init__; 247 Actor.head
-engine/presets.py: 16 preset; 21 encode; 64 settings; 76 delivery
+engine/presets.py: 15 preset; 20 encode; 63 settings; 75 delivery
 engine/registry.py: 15 register; 31 lookup
 engine/review.py: 12 read; 16 write; 20 arguments; 44 native; 75 scan; 122 extrema; 134 review
 engine/rig.py: 11 rot; 15 unit; 19 mat; 26 trans; 30 class Cast; 31 Cast.__init__; 56 Cast.pose;
@@ -121,4 +121,4 @@ repo_map.py: 43 natural; 48 python_files; 60 newest_episode; 67 is_live; 77 grou
   97 default; 105 parameters; 120 entry; 134 wrap; 146 render; 187 estimate_tokens; 196 main
 
 # Other Python, not mapped (historical, frozen or vendored), is in: car/, evidence/, kit/, media/,
-# part5/, part16/frozen/, part16/runtime/, shared/, src/. Not scanned: out/, to_be_deleted/.
+# part16/frozen/, part16/runtime/, shared/, src/. Not scanned: out/, to_be_deleted/.

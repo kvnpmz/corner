@@ -144,8 +144,7 @@ class Movie:
             digest, name = sidecar_parts(inside(self.out, self.sidecar))
             if digest != self.sha or name not in (None, 'candidate.mp4', self.rel(self.path)):
                 raise RefusedError('candidate sidecar does not match movie')
-        archived = self.path.is_relative_to(self.out / 'iterations')
-        base = (self.path.parent if archived else self.part) / 'shots.json'
+        base = self.part / 'shots.json'
         if args.board:
             base = self.root / args.board
         self.board = inside(self.root, base)
@@ -190,10 +189,9 @@ class Movie:
         return str(path.relative_to(self.root))
 
     def destination(self, directory, name):
-        guards = [self.out.with_suffix('.mp4'), self.part / 'frozen', self.out / 'source_hashes.json',
-                  self.root / 'input-manifest.json', self.out / 'release' / 'state.json']
+        guards = [self.out.with_suffix('.mp4'), self.out / 'release' / 'state.json']
         if any(p.exists() or p.is_symlink() for p in guards):
-            raise RefusedError('release or frozen inputs present, read-only review only')
+            raise RefusedError('release inputs present, read-only review only')
         return inside(self.out, self.out / directory / name, output=True)
 
     def unchanged(self):
@@ -204,7 +202,7 @@ class Movie:
 
     def _compare(self, target, dry_run, cache):
         if target == 'previous':
-            choices = [p for p in (self.out / 'iterations').glob('*/candidate.mp4') if p != self.path]
+            choices = [p for p in (self.out / 'versions').glob('*.mp4') if p != self.path]
             choices.sort(key=lambda p: (p.stat().st_mtime_ns, str(p)), reverse=True)
             previous = next((p for p in choices if sha256_file(inside(self.out, p)) != self.sha), None)
             if previous is None:

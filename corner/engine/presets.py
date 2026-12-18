@@ -9,13 +9,12 @@ import encode as delivery_encoder
 
 HERE = Path(__file__).resolve().parent
 assert Path(delivery_encoder.__file__).resolve().parent == HERE
-SEALED = HERE.parent.name == "frozen"
 ITERATION = frozenset({"turn", "fit", "clip", "workprint"})
 
 
 def preset(mode):
-    """Unknown modes, ordinary review renders and all frozen builds stay on fast."""
-    return "superfast" if mode in ITERATION and not SEALED else "fast"
+    """Unknown modes and ordinary review renders stay on fast."""
+    return "superfast" if mode in ITERATION else "fast"
 
 
 def encode(render, out, w, first, end, mix, *, mode=None):
@@ -26,7 +25,7 @@ def encode(render, out, w, first, end, mix, *, mode=None):
     if movie.name == "candidate.mp4":
         if mode in ITERATION:
             raise ValueError("An iteration mode cannot write the candidate")
-        if (movie.parent / "release/approval.json").exists() or (SEALED and movie.exists()):
+        if (movie.parent / "release/approval.json").exists():
             raise ValueError("Cannot replace an approved candidate")
     if preset(mode) == "fast":
         return delivery_encoder.encode(render, movie, w, first, end, mix)

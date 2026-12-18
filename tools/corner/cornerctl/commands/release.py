@@ -15,7 +15,6 @@ EXAMPLES = [
     ('corner release 14 --preflight', 'read-only: predict every corner-release refusal now'),
     ('corner release 14 --preflight --sha <sha>', 'also check the SHA you are about to approve'),
     ('corner release 14 --sha <sha>', 'run Tier 2 (approve ... deliver), resumable'),
-    ('corner release 14 --sha <sha> --from rebuild --until rebuild --detach', 'long rebuild'),
     ('corner release 14 --status', 'running pid, every step, next step'),
 ]
 
@@ -75,8 +74,6 @@ def preflight_result(ctx, n, sha=None):
     bits = []
     if facts.get('candidate_sha256'):
         bits.append(f"candidate {facts['candidate_sha256'][:12]}")
-    if facts.get('sources'):
-        bits.append(f"{facts['sources']} sources")
     if report.get('next_step') and report['stage'] == 'releasing':
         bits.append(f"next step {report['next_step']}")
     verdict = 'ok' if not failures else 'FAIL'

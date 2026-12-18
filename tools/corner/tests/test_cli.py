@@ -250,12 +250,12 @@ class ReleasePassthroughTests(CornerTestCase):
         self.cfg.write_text(self.cfg.read_text().replace(
             '/workspace/tools/corner/release/corner-release', str(tool)))
         proc = self.run_cli('release', '12', '--sha', 'a' * 64,
-                            '--from', 'rebuild', '--until', 'rebuild',
+                            '--from', 'verify', '--until', 'verify',
                             '--detach', '--json')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn('DETACHED', proc.stdout)
         captured = args_file.read_text().split()
-        for flag in ('--sha', '--from', 'rebuild', '--until', '--detach',
+        for flag in ('--sha', '--from', 'verify', '--until', '--detach',
                      '--json'):
             self.assertIn(flag, captured)
 

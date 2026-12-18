@@ -32,7 +32,6 @@ PRUNE_PREFIXES = (
     "tools/ACE-Step-1.5",
     "ref/style-audit",
     "ref/silent_hill_2_reference",
-    "corner/part5/lib",
     "panda-src",
     "panda-deploy",
     "test/amber_atelier",
