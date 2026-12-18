@@ -15,6 +15,7 @@ SPECS = {
     'lint': 'report-only fitness functions F1-F7',
     'metrics': 'baseline KPIs, discovery and --write',
     'prompt': 'templates: plan | produce | iterate | release N',
+    'ratchet': 'check the baseline or compare a candidate',
     'release': 'corner-release pass-through; --preflight',
     'review': 'shot sheets, motion, changed frames and crops',
     'status': 'stage, SHA and agent digest; --brief',

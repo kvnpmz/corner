@@ -15,7 +15,7 @@ VALUE_FLAGS = {
     '--wait', '--watch', '--only', '--episode',
     '--symbol', '--callers', '--budget', '--page', '--if-sha', '--base',
     '--movie', '--compare', '--shot', '--frames', '--crop', '--board',
-    '--checks', '--events', '--snapshot', '--archive-iteration',
+    '--before', '--frame', '--checks', '--events', '--snapshot', '--archive-iteration',
 }
 
 

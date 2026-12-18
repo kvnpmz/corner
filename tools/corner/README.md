@@ -21,6 +21,7 @@ Install on PATH for every new shell or session:
     corner verify N [--full | --changed]       fresh by default, --only GROUPS for a subset
     corner review N [--shot ID] [--sheet]      find existing pages or extract selected frames
     corner evidence N [--check-audio]          measured results and optional snapshots
+    corner ratchet [N]                         check the baseline or compare the next candidate
     corner gate N --sha SHA                    verify named SHA, sidecar and candidate bytes
     corner release N --preflight [--sha SHA]   read-only: predict every corner-release refusal
     corner release N --sha SHA ...             pass-through to release/corner-release
@@ -160,9 +161,21 @@ the whole movie and listen through the encode.
 
 Reports are read-only by default. `--snapshot LABEL` stores report text, JSON, board
 and checks in `verification/evidence/LABEL/`. `--archive-iteration LABEL` stores the
-same set plus candidate and sidecar in `iterations/LABEL/`. Both refuse existing labels.
+same set plus candidate and sidecar in `iterations/LABEL/`. If the render record matches
+and the motion CSV is available, both accompany the archive with hashes in its report.
+Both commands refuse existing labels.
 Preserve production inputs, creative notes and other evidence separately. Use `--dry-run`
 to preview paths without writes or decoding. These tools never approve or release.
+
+### Compare with the last delivered episode
+
+Run `corner ratchet` to verify the latest recorded benchmark, or `corner ratchet 16`
+once the next checked candidate exists. Add `--json` for metrics and deltas. Compare
+iterations with `corner ratchet 15 --before chandelier --frame 158`. These commands
+read existing evidence. Only `--record` writes, after a completed release, and it
+refuses to replace a benchmark. Preview it with `corner ratchet 16 --record --dry-run`.
+See the [benchmark protocol](../../films/ps2/corner/benchmarks/BENCHMARKS.md)
+for limits, matched comparisons and review. Keep the normal approval and release steps.
 
 ## release --preflight and explain: diagnose before the approval gate
 

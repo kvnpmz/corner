@@ -114,6 +114,16 @@ def _save(clip, args):
                   (clip.checks, 'checks.json', clip.data['checks_sha256'])]
         if archive:
             inputs.append((clip.path, 'candidate.mp4', clip.sha))
+            render = clip.out / 'render.json'
+            motion = clip.checks.with_name('master.csv')
+            if render.is_file() and motion.is_file():
+                info = movie.read(movie.inside(clip.out, render))
+                if info.get('movie') == clip.sha and info.get('frames') == clip.count:
+                    for src, key in ((render, 'render_json_sha256'),
+                                     (movie.inside(clip.out, motion), 'motion_csv_sha256')):
+                        digest = sha256_file(src)
+                        inputs.append((src, src.name, digest))
+                        clip.data[key] = digest
             (stage / 'candidate.sha256').write_text(f'{clip.sha}  candidate.mp4\n')
         for src, name, sha in inputs:
             shutil.copyfile(src, stage / name)

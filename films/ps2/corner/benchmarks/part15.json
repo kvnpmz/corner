@@ -1,0 +1,25 @@
+{
+  "LUFS": -15.3,
+  "dBTP": -2.0,
+  "delivery_files": 1962,
+  "episode": 15,
+  "flags": {
+    "large_changes": 0,
+    "near_freeze_ranges": 0,
+    "suspect_exposure": 0,
+    "unexpected_duplicates": 0
+  },
+  "frames": 1740,
+  "internal_width": 720,
+  "lines": 20,
+  "map_taps": 4,
+  "max_lag_samples": 0,
+  "min_correlation": 0.9997921302832481,
+  "msaa": 4,
+  "preset": "fast",
+  "rebuild_seconds": 218.23,
+  "seconds": 58.0,
+  "sha256": "bf6ab1b6c06f0b6b7c09b78140a9354c640e18fefff93791f06a28f8ce270e94",
+  "shots": 35,
+  "zero_motion_noncut_frames": 0
+}
