@@ -202,8 +202,10 @@ agent activity, and NEXT. `--brief --json` stays under 1.5 KB.
 keys of `partM/release.toml`, with `partM` and `Part M` identifiers rewritten to N. It never copies the
 story, script, storyboard, blocking, cameras, choreography, cast, references, tests, frozen trees or
 M's assertions about frames, takes, captions and words, and it never overwrites an existing file. Lines
-that name M's cast registry are listed as edit points. The file list is `[fork]` in `corner.toml`;
-story paths there are refused.
+that name M's cast registry and inherited checker, take-decision and subtitle paths are listed as
+edit points. The new pack list leaves out prior voice WAV paths under `audio/vo/cache/`. Populate
+it from the new take decisions. Existing cached recordings stay untouched. The file list is
+`[fork]` in `corner.toml`. The CLI refuses story paths there.
 
 ## Examples
 

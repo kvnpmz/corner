@@ -27,6 +27,6 @@ corner doctor
 corner fork 16 --from 15 --dry-run
 ```
 
-The fork prepares the wrapper, runner, storage and preservation checks, pins, runtime and release configuration. It leaves the episode scripts, tests, mixer and artwork to production. Review the inherited `MGO` cast assertion, the `channel` checker and caption paths, and the 40 Part 15 voice paths in `[pack].extra_sources`. Replace episode-specific assumptions before use.
+The fork prepares the wrapper, runner, storage and preservation checks, pins, runtime and release configuration. It leaves the episode scripts, tests, mixer and artwork to production. Review the inherited `MGO` cast assertion and `channel` checker, caption and take-decision paths. The fork now omits 40 Part 15 WAV paths from `[pack].extra_sources`. Add the new episode’s selected takes and any required alternates.
 
 Keep the new script, shot data and tests under `part16/`. Give the mixer, cast, media, stems and output their own paths in `audio/mix_part16.py`, `media/cast_part16/`, `media/part16/`, `audio/part16/` and `out/part16/`. The car experiment in [experiments/part15/](experiments/part15/) and the earlier [table handoff](part15/HANDOFF.md) describe studies.

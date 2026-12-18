@@ -157,6 +157,28 @@ class ForkTests(CornerTestCase):
         self.assertNotIn("['takes'] == 25", text)
         self.assertIn('dropped: ', proc.stdout)
 
+    def test_fork_leaves_prior_takes_behind_and_names_inherited_paths(self):
+        source = self.project / 'part13/release.toml'
+        original = RELEASE.replace('[verify]', '[verify]\nchecker = "out/part13/checker/check.py"')
+        original = original.replace('extra_sources = [', 'extra_sources = ["audio/vo/cache/one.wav", '
+                                    '"out/part13/old.srt", "audio/ambience.wav", ')
+        source.write_text(original)
+        runner = self.project / 'part13/run'
+        runner.write_text(RUN + 'test -f part13/frozen/manifest.json\npython3 part13/storage.py\n')
+        proc, preview = self.run_json('fork', 14, '--from', 13, '--dry-run')
+        self.assertEqual(0, proc.returncode, proc.stdout)
+        self.assertIn('1 prior voice WAV', proc.stdout)
+        self.assertNotIn('part14/storage.py', preview['todo'])
+        self.assertNotIn('part14/frozen/manifest.json', preview['todo'])
+        self.assertIn('out/part14/old.srt', preview['edit_points'][-1])
+        self.assertIn('out/part14/checker/check.py', preview['edit_points'][-1])
+        self.assertFalse((self.project / 'part14').exists())
+        self.assertEqual(0, self.run_cli('fork', 14, '--from', 13).returncode)
+        new = tomllib.loads((self.project / 'part14/release.toml').read_text())
+        self.assertEqual(['out/part14/old.srt', 'audio/ambience.wav', 'out/part14/compare.json'],
+                         new['pack']['extra_sources'])
+        self.assertEqual(original, source.read_text())
+
     def test_existing_files_are_kept(self):
         episode.write_script(self.project / 'part14/run', 'mine\n', 0o755)
         proc = self.run_cli('fork', '14', '--from', '13')

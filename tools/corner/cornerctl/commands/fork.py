@@ -132,6 +132,11 @@ def sanitise_release(data, m, n):
         pack['extra_sources'] = [s for s in pack['extra_sources'] if s not in clips]
         if clips:
             dropped.append(f'{len(clips)} clip ranges from [pack] extra_sources')
+        takes = [path for path in pack['extra_sources']
+                 if re.fullmatch(r'audio/vo/cache/[^/]+\.wav', str(path))]
+        if takes:
+            pack['extra_sources'] = [path for path in pack['extra_sources'] if path not in takes]
+            dropped.append(f'{len(takes)} prior voice WAV paths, add the new take list to [pack]')
     if pack_in.get('iterations'):
         dropped.append('[pack] iterations')
     rebuild_in = data.get('rebuild') or {}
@@ -214,11 +219,25 @@ def _plan(ctx, n, m):
 def _edit_points(root, n, m, written):
     points = []
     wanted = []
+    supplied = {rel for rel, text in written}
     for rel, text in written:
         for number, line in enumerate(text.splitlines(), 1):
             if REGISTRY_LINE.search(line):
                 points.append(f'{rel}:{number} carries Part {m} cast registry IDs; set Part {n} cast')
+        if rel == f'part{n}/release.toml':
+            config = tomllib.loads(text)
+            checker = config.get('verify', {}).get('checker')
+            sources = config.get('pack', {}).get('extra_sources', [])
+            inherited = [path for path in sources
+                         if str(path).endswith(('.srt', '/take-decisions.json'))]
+            if checker and str(checker).startswith(f'out/part{n}/'):
+                inherited.insert(0, checker)
+            if inherited:
+                points.append(f'{rel} review episode paths in verify, pack and rebuild: '
+                              + ', '.join(inherited))
         for ref in SCRIPT_REF.findall(text):
+            if ref in supplied or ref.startswith(f'part{n}/frozen/'):
+                continue
             if ref.startswith(f'part{n}/') and not (root / ref).exists() and ref not in wanted:
                 wanted.append(ref)
     return points, wanted
