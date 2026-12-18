@@ -70,14 +70,11 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-Latest released episode: Part 15, “Open Channel”. See `part15/EPISODE.md` and
-`episodes/series-state.md`. Master `out/part15.mp4`, SHA-256
-`bf6ab1b6c06f0b6b7c09b78140a9354c640e18fefff93791f06a28f8ce270e94`, script `part15/SCRIPT.md`.
-Standalone spy comedy. At a gala, the tuxedoed agent promises Gus he needs ten seconds.
-The blackout strands him in a washroom. The automatic tap fails. The entire operations
-room hears his two tongue clicks. In frames 1620–1668 Gus turns to the duty officer.
-She answers in frames 1680–1706. Cut on her professional expression at 1739.
-Part 14’s wedding, family portraits, ring and car threads are unaffected.
-Build with `build_part15.sh` and `part15/release.toml`. Restore from the instructions in
-`out/part15/Part-15-production.zip`. See `out/part15/release/state.json` and
-`out/part15/delivery/INDEX.md`. Earlier notes are in `episodes/FILMMAKING-ARCHIVE.md`.
+Latest released episode: Part 16, “Half a Mile”. See `part16/EPISODE.md` and
+`episodes/series-state.md`. Master `out/part16.mp4`, SHA-256
+`b30ceb25d219a039100949eab08886147ed829e88288dd84f5381e5f1dd08bf8`, script `part16/SCRIPT.md`.
+Standalone after a formal. Marv carries Claire across the quad in one continuous direction while Gus and Nell walk with them. Claire and Marv flirt, with Gus taking their conversation literally. At the dorm she names the fourth floor. Gus points out the elevator. Marv nods and Claire says “We'll take the stairs.” Cut with her still in his arms. No stair ascent, date or further relationship is shown. No change to the wedding, car or spy threads.
+“Every Light Is Green” is the original instrumental. Source `part16/green_lights.py`.
+Build with `build_part16.sh` and `part16/release.toml`. Restore from
+`out/part16/Part-16-production.zip`. See `out/part16/release/state.json` and
+`out/part16/delivery/INDEX.md`. Earlier notes are in `episodes/FILMMAKING-ARCHIVE.md`.

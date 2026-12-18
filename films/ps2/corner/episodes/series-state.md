@@ -1,4 +1,38 @@
-# The Corner • series state after Part 15
+# The Corner • series state after Part 16
+
+**Part 16, “Half a Mile”** follows four friends on their way back from a formal.
+The master is `out/part16.mp4` with SHA-256
+`b30ceb25d219a039100949eab08886147ed829e88288dd84f5381e5f1dd08bf8`.
+See `part16/EPISODE.md`, `part16/SCRIPT.md` and `out/part16/captions.srt`.
+The film runs 51.6 seconds, with 1,548 frames at 30 fps, 25 shots and 17 timed cues.
+
+## The walk to the dorm
+
+Marv carries Claire across campus with Gus and Nell alongside. Marv tells Gus
+he thinks Claire is hitting on him. She can hear every word. When Gus offers a
+hand, Claire says she wants to see how long Marv can last. Marv tells her
+they will run out of campus.
+
+At the dorm Claire mentions the fourth floor in frames 1288–1323. Gus suggests
+the elevator in frames 1358–1404. Marv and Claire exchange a look and he nods
+in frames 1414–1479. Still in his arms, Claire says “We'll take the stairs”
+in frames 1493–1528. Hold her smile through frame 1547. The stairs and any
+later date remain off screen. This standalone story leaves the spy, wedding,
+family portrait, ring and car stories unchanged.
+
+Marv wears an ivory dinner jacket, black bow tie and red pocket square. Gus
+wears plum check, Claire wears garnet and Nell wears teal. Their voices are
+jean, javert, cosette and eponine respectively. The original instrumental
+“Every Light Is Green” comes from `part16/green_lights.py`.
+
+## Part 16 build and restore
+
+See `build_part16.sh`, `part16/run`, `part16/frozen/engine/` and `part16/release.toml`.
+The archive `out/part16/Part-16-production.zip` includes `RESTORE.md`. Compare
+the offline rebuild with the approved SHA-256 above. See `out/part16/release/state.json`,
+`out/part16/verification/reproduction.json` and `out/part16/delivery/INDEX.md`.
+
+## Part 15
 
 **Part 15, “Open Channel”** is a standalone spy comedy. The master is `out/part15.mp4`
 with SHA-256 `bf6ab1b6c06f0b6b7c09b78140a9354c640e18fefff93791f06a28f8ce270e94`.

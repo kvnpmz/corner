@@ -1,0 +1,11 @@
+# Opt in only deterministic development checks. Revisit these declarations when
+# changing scene dependencies. The CLI always hashes engine/, partN/ and the wrapper.
+[checks."standard/smoke"]
+inputs = ["media/cast_part{n}", "part5/lib", "kit/glb.py"]
+outputs = ["out/part{n}/verification/night/live-imports.json"]
+gpu = true
+
+[checks."standard/exhaustive"]
+inputs = ["media/cast_part{n}", "part5/lib", "kit/glb.py"]
+outputs = ["out/part{n}/verification/night/cast.json"]
+gpu = true

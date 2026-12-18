@@ -1,0 +1,111 @@
+# Half a Mile • local review and release configuration
+[verify]
+checker = "out/part16/verification/night/checker/video_check.py"
+checker_shared = "/workspace/tools/video_check.py"
+video_check = ["sh", "part16/run", "{checker}", "part16", "--root", "{root}", "--force"]
+video_check_deep = ["sh", "part16/run", "{checker}", "part16", "--root", "{root}", "--force", "--deep"]
+
+[[verify.reviews]]
+name = "delivery-encode"
+required = true
+command = ["sh", "part16/run", "-m", "presets", "{master}"]
+
+[[verify.reviews]]
+name = "gates"
+script = "part16/gates.py"
+required = true
+command = ["sh", "part16/run", "part16/gates.py"]
+
+[[verify.reviews]]
+name = "captions"
+script = "part16/captions_check.py"
+required = true
+command = ["sh", "part16/run", "part16/captions_check.py"]
+
+[[verify.reviews]]
+name = "opening"
+script = "part16/opening.py"
+required = true
+command = ["sh", "part16/run", "part16/opening.py", "{master}"]
+
+[[verify.reviews]]
+name = "performance"
+script = "part16/performance_review.py"
+required = true
+command = ["sh", "part16/run", "part16/performance_review.py", "{master}"]
+
+[[verify.reviews]]
+name = "eyes"
+script = "part16/eye_review.py"
+required = true
+command = ["sh", "part16/run", "part16/eye_review.py", "{master}"]
+
+[[verify.reviews]]
+name = "sightlines"
+script = "part16/sightlines.py"
+required = true
+command = ["sh", "part16/run", "part16/sightlines.py", "{master}"]
+
+[[verify.reviews]]
+name = "boundary"
+required = true
+script = "part16/boundary.py"
+command = ["sh", "part16/run", "part16/boundary.py", "{master}"]
+
+[pack]
+# The cast uses painted maps, fonts and fitted arrays. Both voice banks
+# are listed in verification/night/options.json with their SHA-256 values.
+extra_dirs = ["media/cast_part16"]
+extra_sources = [
+  "PRODUCTION_RULES.md", "episodes/series-state.md",
+  "out/part16/render.json", "out/part16/verification/night/take-decisions.json",
+  "out/part16/night.srt",
+  "audio/vo/cache/cosette-14cb8fd480aa56578fdfdf6d.wav",
+  "audio/vo/cache/cosette-3eabaa8aa59b20ab2432ecfb.wav",
+  "audio/vo/cache/cosette-4da16abbaa2000fe2ba2e4bb.wav",
+  "audio/vo/cache/cosette-59e95966ee1eb6307110b394.wav",
+  "audio/vo/cache/cosette-5fb99bef4ba74f8d5b803cfc.wav",
+  "audio/vo/cache/cosette-833834e96661d7115e1faa74.wav",
+  "audio/vo/cache/cosette-a6d36092fd5d61eca4192274.wav",
+  "audio/vo/cache/cosette-bac60ed95bf60b7b4a671bb3.wav",
+  "audio/vo/cache/cosette-dcde7f14c54fb76805f47b21.wav",
+  "audio/vo/cache/cosette-f6c18fb433f5c2d86d9be96a.wav",
+  "audio/vo/cache/eponine-a6d1f0e3085620624dc6dd11.wav",
+  "audio/vo/cache/fantine-232304edc16ba0e6f65a191d.wav",
+  "audio/vo/cache/javert-23f01a9d940a354e208216ef.wav",
+  "audio/vo/cache/javert-7bf136b13290222a1355075a.wav",
+  "audio/vo/cache/javert-9a34b747041d8f26ea4e6095.wav",
+  "audio/vo/cache/javert-a9fec6b48e06e6fd85f238dc.wav",
+  "audio/vo/cache/javert-c81700504eeeb9c9d32f4898.wav",
+  "audio/vo/cache/javert-ebe6a65b7225ae79618a56dd.wav",
+  "audio/vo/cache/jean-0d09822f6d4be2bceed8334c.wav",
+  "audio/vo/cache/jean-30393723bfc58b04f2042f01.wav",
+  "audio/vo/cache/jean-36c3c4f71e243cffa4492a2e.wav",
+  "audio/vo/cache/jean-48fe75eb0bf05527f5f78b7c.wav",
+  "audio/vo/cache/jean-50a19cdbd9b74694b477caec.wav",
+  "audio/vo/cache/jean-58449d4ba014c58944050118.wav",
+  "audio/vo/cache/jean-6da47d5595a1ffc6ff921a89.wav",
+  "audio/vo/cache/jean-758fcd0fea9f6b24ccb9d61f.wav",
+  "audio/vo/cache/jean-75b2f3b9104814cc539dc440.wav",
+  "audio/vo/cache/jean-aafce88c836392d628d427df.wav",
+  "audio/vo/cache/jean-aca2be91baef26bbfa564d4d.wav",
+  "audio/vo/cache/jean-ae4e64f99124ffcc3536765a.wav",
+  "audio/vo/cache/jean-bb9a3fb4f597d0ef0a82c1d4.wav",
+  "audio/vo/cache/jean-c2b56a36201be17e99f9c4c6.wav",
+  "audio/vo/cache/jean-d4e41420b8698f859618067c.wav",
+  "audio/vo/cache/jean-dcffb48fa14ba3fc6e61447b.wav",
+]
+
+[rebuild]
+commands = [
+  ["sh", "-ec", "test -f input-manifest.json && test ! -e engine && test ! -e out/part16.mp4 && test ! -e out/part16/candidate.mp4"],
+  ["bash", "build_part16.sh", "prep"],
+  ["sh", "part16/run", "out/part16/verification/night/checker/video_check.py", "part16", "--root", ".", "--force"],
+  ["sh", "part16/run", "out/part16/verification/night/checker/video_check.py", "part16", "--root", ".", "--deep", "--force"],
+  ["sh", "part16/run", "part16/test_preflight.py", "-v"],
+  ["sh", "part16/run", "part16/smoke.py"],
+  ["sh", "part16/run", "part16/exhaustive.py"],
+  ["sh", "part16/run", "part16/table_render.py", "rebuild"],
+  ["sh", "part16/run", "-m", "presets", "out/part16/candidate.mp4"],
+  ["sha256sum", "-c", "out/part16/candidate.sha256"],
+]

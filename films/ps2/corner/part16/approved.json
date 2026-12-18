@@ -1,0 +1,87 @@
+{
+ "okay": [
+  "p16-okay-0",
+  "audio/vo/cache/jean-58449d4ba014c58944050118.wav",
+  "12fc8e8c667168a7517002d9643e13631a1dd7d588ee3d85ea8bf277eaf311ba"
+ ],
+ "look": [
+  "p16-stairs-look-0",
+  "audio/vo/cache/jean-bb9a3fb4f597d0ef0a82c1d4.wav",
+  "1ebbc640ae12175da707e17ec520c5e1b29c777372bc9bfb084cb1dc64a86373"
+ ],
+ "think": [
+  "p16-stairs-think-1",
+  "audio/vo/cache/jean-dcffb48fa14ba3fc6e61447b.wav",
+  "30197bfce1f55a9ddce6daa763d448fc49dcd79a19ad9d8d794d9b5bfb2c8072"
+ ],
+ "mile": [
+  "p16-stairs-mile-0",
+  "audio/vo/cache/javert-7bf136b13290222a1355075a.wav",
+  "bf7de8ef6af94ffcfae493b2da4d0ac932ad476d21c9062fc5f41c10b31011dd"
+ ],
+ "know": [
+  "p16-stairs-know-0",
+  "audio/vo/cache/jean-6da47d5595a1ffc6ff921a89.wav",
+  "c8ce8109a073b9f2907b5a3d6a227aedcd57397b933f00761b94e91e76cdece5"
+ ],
+ "good": [
+  "p16-stairs-good-0",
+  "audio/vo/cache/jean-758fcd0fea9f6b24ccb9d61f.wav",
+  "e7316ee4d63a470ae3a695daca6e7f4e652c431c72c7cb572df94bdb44759ecf"
+ ],
+ "hear": [
+  "p16-stairs-hear-0",
+  "audio/vo/cache/cosette-833834e96661d7115e1faa74.wav",
+  "8a483ccaed8c13245e060b856c210f19263ebca67145c8bd775d74148a157730"
+ ],
+ "count": [
+  "p16-stairs-count-0",
+  "audio/vo/cache/jean-30393723bfc58b04f2042f01.wav",
+  "16cb35624f2bfc2abe445c8868ff3ed8f2c1193c70ac89a62ec416299b8f6cec"
+ ],
+ "tired": [
+  "p16-stairs-tired-0",
+  "audio/vo/cache/cosette-5fb99bef4ba74f8d5b803cfc.wav",
+  "c5d16a403253aa2b5d507e43f33e201c84fa6df5ea2ac8b8ea793331e17c1942"
+ ],
+ "date": [
+  "p16-stairs-date-1",
+  "audio/vo/cache/jean-50a19cdbd9b74694b477caec.wav",
+  "b5e6daafa1640bc1e82abd2fed5b3ba66464c8a5ab17675505e3d6303e427518"
+ ],
+ "laugh": [
+  "p16-laugh-1",
+  "audio/vo/cache/eponine-a6d1f0e3085620624dc6dd11.wav",
+  "b20c39d0007ef88f3950f9c0fc0b949179292db9cd0e53fc551d6b38d8d92300"
+ ],
+ "hand": [
+  "p16-hand-0",
+  "audio/vo/cache/javert-a9fec6b48e06e6fd85f238dc.wav",
+  "cf91bf64e294dd3b9025939aa791f1233a0fa6972cda1fa975b38891b7f04b28"
+ ],
+ "last": [
+  "p16-stairs-last-1",
+  "audio/vo/cache/cosette-59e95966ee1eb6307110b394.wav",
+  "b2eaf5b6753addea331bf4ba0a837053d916889a7df7739c128c6fac49c02808"
+ ],
+ "campus": [
+  "p16-stairs-campus-1",
+  "audio/vo/cache/jean-48fe75eb0bf05527f5f78b7c.wav",
+  "c9c156cfdd0e55a4a5c59617e29d320d1d4586637299c214b8bd77974f6fbdc6"
+ ],
+ "fourth": [
+  "p16-stairs-fourth-0",
+  "audio/vo/cache/cosette-a6d36092fd5d61eca4192274.wav",
+  "885e395d477c982f09d8f3060b8ed809be06350cd67bd37ebb7f8191abb3a65a"
+ ],
+ "elevator": [
+  "p16-stairs-elevator-0",
+  "audio/vo/cache/javert-23f01a9d940a354e208216ef.wav",
+  "e32addabad947ca3c09751c0a787c514ed92cb44cf5db589847d7f652915fbc5"
+ ],
+ "stairs": [
+  "p16-stairs-stairs-0",
+  "audio/vo/cache/cosette-dcde7f14c54fb76805f47b21.wav",
+  "274c18ab19e6a7121cfb8c328ffd9aba64312dc10e1552190336139a80363ba8"
+ ]
+}
