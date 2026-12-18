@@ -59,3 +59,24 @@ These are gaps in historical inventories, separate from the [moves](MOVES.md). E
 | `part8/EPISODE.md:7` | `out/part8/Part-8-production.zip` |
 
 The two legacy production ZIPs also appear in `PRODUCTION_RULES.md:156–157` and `out/legacy-deliveries/README.md:3`. The older delivery indexes under `out/<folder>/delivery/INDEX.md` refer to missing ZIPs at `part8:27`, `part8-knitter:27`, `part9:26`, `part10:27`, `part11:4`, `part12:4`, `part13:17` and `part14:4`. See also `out/part{11,12,13}/release/package.json:2`. The main Part 14 ZIP still exists outside its delivery folder.
+
+## Follow-up · Part 16 production workflow
+
+This section updates the initial checks above. The [current production page](../films/ps2/corner/production/CURRENT.md) is the entry point. The [move log](MOVES.md) records the study directory rename. Git can display the old prompt as a deletion and the new one as an addition because nearly every line contains a path. All 27 tracked files matched after accounting for the four path substitutions. All 216 ignored files matched byte for byte by relative path and SHA-256. The study wrapper passed shell syntax checks. The lab found the live engine, episode shader and font. No current link or import broke.
+
+| Check | Follow-up result |
+|---|---|
+| Navigation and setup | All 195 local links across 13 indexes and guides resolved. The map check and doctor passed. All eight production destinations remained vacant. The plan prompt still starts the interview. The production prompt warns that the brief is absent. |
+| Fork and checks | The fork preview found 7/7 wiring items and 18 referenced scripts to adapt. It now excludes 40 old voice paths and flags the cast and inherited checker, caption and take-decision paths. The old count of 20 included a supplied storage script and a generated frozen manifest. Normal and deep Part 16 check previews passed. Neither ran film checks. |
+| Part 15 | All 18 live engine imports, the sealed engine manifest, all 42 preflight inputs and 2,803 non-video source hashes passed. The board, cameras, dialogue, four stems, 1,740-frame clock, audio evidence and 20 captions passed. The maximum caption error was 16 samples. The separate candidate matched the approved digest. |
+| Comparisons | `corner ratchet` verified the recorded Part 15 benchmark. The chandelier replay reproduced the change at frame 158 from 25.243889 to 17.848437. All 12 hand study events matched the intended shot and candidate. The review preview listed existing pages. |
+| Automated tests | 159 passed in this round. Python unittest discovery passed 104 CLI and 22 release tests. `tools.test_video_check` and `tools.test_video_constraints` passed 33 tests. Fixtures were isolated from production. |
+| Limits | `npm run lint:comments` still failed on the same 28 comments across 13 files listed above. `corner lint 15` still reported 4,539 lines against 3,000. The historical Part 10 audit was not repeated. No Part 16 candidate exists, so its comparison refused as expected. The archive preview also correctly refused a write against released Part 15. No film was rendered, rebuilt or promoted. |
+
+### Earlier authorized removals
+
+The five previously approved folders were already absent at the start of the follow-up. This pass removed nothing. Their untracked data cannot be restored by a Git revert. Existing release records were left as found. The following line ranges are additional to the earlier missing-path inventory.
+
+- Part 14 has 1,827 absent Part 13 restore detail entries in `verification/baseline.sha256` lines 10907–12733 and `verification/protected.sha256` lines 10906–12732. Both files occur under each of `out/part14/`, `out/part14/delivery/`, `out/part14/iterations/90ecba123eb5/`, `out/part14/iterations/92bd4d8d38ad/` and `out/part14/corner-14-restore-1669excu/out/part14/`.
+- Part 15 has 7,261 absent detail entries in each `verification/baseline.sha256` under `out/part15/`, `out/part15/delivery/`, `out/part15/previous/07a5d1b4/` and `out/part15/corner-15-restore-tcdvjdls/out/part15/`. Part 13 restore lines are 10997–12823. Part 14 restore lines are 34952–36763. Part 14 iteration lines are 58526–60335 for `90ecba123eb5` and 63323–65134 for `92bd4d8d38ad`.
+- Part 15's old `tmp/speed2/` path is scratch space. The lab names it on lines 7 and 22 and creates it on line 79 of `verification/speed2/tools/lab.py` under `out/part15/`, `out/part15/delivery/` and `out/part15/corner-15-restore-tcdvjdls/out/part15/`. No need to rerun the benchmark.
