@@ -1,0 +1,66 @@
+{
+  "episode": 15,
+  "sha256": "bf6ab1b6c06f0b6b7c09b78140a9354c640e18fefff93791f06a28f8ce270e94",
+  "events": [
+    {
+      "id": "ear-open",
+      "shot": "urgent",
+      "frame": 0
+    },
+    {
+      "id": "ear-lift",
+      "shot": "urgent",
+      "frame": 29
+    },
+    {
+      "id": "ear-cut",
+      "shot": "urgent",
+      "frame": 39
+    },
+    {
+      "id": "first-pass",
+      "shot": "faucet",
+      "frame": 1068
+    },
+    {
+      "id": "withdraw",
+      "shot": "faucet",
+      "frame": 1094
+    },
+    {
+      "id": "second-pass",
+      "shot": "again",
+      "frame": 1116
+    },
+    {
+      "id": "reach-start",
+      "shot": "second",
+      "frame": 1472
+    },
+    {
+      "id": "reach-cut",
+      "shot": "gus",
+      "frame": 1484
+    },
+    {
+      "id": "hold-start",
+      "shot": "gus",
+      "frame": 1494
+    },
+    {
+      "id": "lean",
+      "shot": "ask",
+      "frame": 1549
+    },
+    {
+      "id": "release-start",
+      "shot": "ask",
+      "frame": 1592
+    },
+    {
+      "id": "release-cut",
+      "shot": "ask",
+      "frame": 1619
+    }
+  ]
+}
