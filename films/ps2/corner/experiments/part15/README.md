@@ -4,14 +4,14 @@ This folder is a small supervised trial of five agents working separately on Par
 
 ## Ground rules
 
-- Work only inside `part15-scratch/`. Never edit `engine/`, `part15/`, `out/part15/`, `media/`, `audio/`, `build_part*.sh`, `FILMMAKING.md`, `PLAN_NEXT.md`, `PROMPT_TEMPLATE.md`, or the shared files `part15-scratch/lab.py`, `run`, `README.md` and `PROMPT.md`. A lane may copy what it needs into its own lane folder and edit the copy.
+- Work only inside `experiments/part15/`. Never edit `engine/`, `part15/`, `out/part15/`, `media/`, `audio/`, `build_part*.sh`, `FILMMAKING.md`, `PLAN_NEXT.md`, `PROMPT_TEMPLATE.md`, or the shared files `experiments/part15/lab.py`, `run`, `README.md` and `PROMPT.md`. A lane may copy what it needs into its own lane folder and edit the copy.
 - No `corner build`, `corner check` or `corner release`. No git commit, checkout or clean. No uploads, network or `/mnt` writes. Do not pass `tool_graph`.
 - Read only sources allowed: the live `engine/`, `part15/room.py`, `part15/play.py`, `part15/characters/*`, `media/cast_part15/*`, the car reference `car/2026-12-16_22-15-28.png`, the Part 15 look test `out/part15/look/table.mp4` and the look proof stills `out/part15/comparisons/ferry-match-000.png` and `out/part15/comparisons/cast.png`. Use root `engine/` only.
 - Each lane owns one folder: `car/`, `environment/`, `props/`, `cast/` or `script/`. Its files, stills and `REPORT.md` stay there. The `LANE` value matches the folder name so per lane temp files and cache do not collide.
 
 ## Layout
 
-- `run` is the environment wrapper. From `/workspace/films/ps2/corner` run `LANE=car sh part15-scratch/run part15-scratch/car/render.py`. Paths are relative to the corner root, like `part15/run`.
+- `run` is the environment wrapper. From `/workspace/films/ps2/corner` run `LANE=car sh experiments/part15/run experiments/part15/car/render.py`. Paths are relative to the corner root, like `part15/run`.
 - `lab.py` holds the shared render helpers: `open_look()`, `render()`, `save()`, `triangles()`, `bounds()`. Its `smoke()` already renders `out/smoke.png` on the Iris Xe.
 - `car/preview.py`, `car/preview.glsl` and `car/recipe.py` are the fast shape loop. `preview.py` renders a 2x2 grey clay sheet of the parametric car in about a second. The shape knobs all live in `PARAMS` at the top of `recipe.py`; the loft and part code below stay fixed.
 - `car/`, `environment/`, `props/`, `cast/` and `script/` each hold a brief, lane code, stills and `REPORT.md`. The script lane writes text only.

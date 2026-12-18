@@ -1,6 +1,6 @@
 # Environment lane brief
 
-You are one of five agents in the Part 15 parallel asset scratch trial. Read `part15-scratch/README.md` first. Write only inside `part15-scratch/environment/`. Everything else is read only.
+You are one of five agents in the Part 15 parallel asset scratch trial. Read `experiments/part15/README.md` first. Write only inside `experiments/part15/environment/`. Everything else is read only.
 
 ## Goal
 
@@ -9,7 +9,7 @@ Build a small fortified compound set for the Part 15 Bond style episode in the l
 ## Deliverables
 
 - `environment/environment.py` with `make_set()` and `make_vault()` returning `model.Mesh` values. The compound set and the small vault interior are one file. Metres, Y up. State the axes and origin in your report. The compound sits on a flat ground plane.
-- `environment/render.py` that opens the look with `lab.open_look()`, builds the set and vault and renders the stills. Run it with `LANE=environment sh part15-scratch/run part15-scratch/environment/render.py` from `/workspace/films/ps2/corner`.
+- `environment/render.py` that opens the look with `lab.open_look()`, builds the set and vault and renders the stills. Run it with `LANE=environment sh experiments/part15/run experiments/part15/environment/render.py` from `/workspace/films/ps2/corner`.
 - `environment/stills/compound.png`: vertical 720 x 1280 night establishing view of the compound, human height or just above, looking through the open gate or across the courtyard so the gate, wall, guard tower, searchlight and main block all read in one frame.
 - `environment/stills/vault.png`: vertical 720 x 1280 interior of the holding room, with a heavy round steel vault door, concrete walls, one hanging lamp and a simple cot or chair. This can be a second small mesh in the same file.
 - `environment/REPORT.md` with files, run command, triangle count and bounds from `lab` for each mesh, renderer name from `scope.ctx.info`, what reads, what is weak or missing, and your start and finish time.
@@ -27,4 +27,4 @@ Build a small fortified compound set for the Part 15 Bond style episode in the l
 - Keep the folder clean: lane code, stills and report only.
 - Get one rough still early, view it with `read_image`, name the biggest read problem and fix only the cause. Two or three correction passes are enough.
 - Aim to finish inside about 25 minutes of work. If a detail cannot be reached, stop, report it honestly and keep what reads.
-- Check you wrote nothing outside `part15-scratch/environment/` when done.
+- Check you wrote nothing outside `experiments/part15/environment/` when done.

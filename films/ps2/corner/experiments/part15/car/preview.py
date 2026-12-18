@@ -1,7 +1,7 @@
 """Fast form preview for the car lane: one clay contact sheet, four views, low res.
 
 Run from /workspace/films/ps2/corner:
-    LANE=car sh part15-scratch/run part15-scratch/car/preview.py
+    LANE=car sh experiments/part15/run experiments/part15/car/preview.py
 
 It loads the current recipe.make() and ignores all lane materials, maps, shaders and
 environment. The car is drawn as grey clay through the live V4 light, contact and
@@ -20,7 +20,7 @@ import lab
 
 HERE = Path(__file__).resolve().parent
 TILE = 360
-FONT = HERE.parents[1] / "media/cast_part15/DejaVuSans-Bold.ttf"
+FONT = HERE.parents[2] / "media/cast_part15/DejaVuSans-Bold.ttf"
 
 VIEWS = [
     ("side", ((-8.9, 0.98, 0.00), (0.0, 0.64, 0.0), 58.0)),

@@ -1,6 +1,6 @@
 # Props lane brief
 
-You are one of five agents in the Part 15 parallel asset scratch trial. Read `part15-scratch/README.md` first. Write only inside `part15-scratch/props/`. Everything else is read only.
+You are one of five agents in the Part 15 parallel asset scratch trial. Read `experiments/part15/README.md` first. Write only inside `experiments/part15/props/`. Everything else is read only.
 
 ## Goal
 
@@ -9,7 +9,7 @@ Build the hero props for the Part 15 Bond style episode in the live V4 painted l
 ## Deliverables
 
 - `props/props.py` with `make()` returning one `model.Mesh` that holds all the props laid out in a row, and separate `case()`, `pistol()` and `crate()` builders if you prefer. Metres, Y up, ground at y 0. State the axes and sizes in your report.
-- `props/render.py` that opens the look with `lab.open_look()`, builds the props and renders the stills. Run it with `LANE=props sh part15-scratch/run part15-scratch/props/render.py` from `/workspace/films/ps2/corner`.
+- `props/render.py` that opens the look with `lab.open_look()`, builds the props and renders the stills. Run it with `LANE=props sh experiments/part15/run experiments/part15/props/render.py` from `/workspace/films/ps2/corner`.
 - `props/stills/props.png`: vertical 720 x 1280 group view of all props on a simple dark studio table or floor with a plain wall behind. Two or three close up stills are welcome if time allows, for example `case.png`, `pistol.png` and `crate.png`.
 - `props/REPORT.md` with files, run command, triangle count and bounds from `lab` for the whole mesh and for each prop, renderer name from `scope.ctx.info`, what reads, what is weak or missing, and your start and finish time.
 
@@ -29,4 +29,4 @@ Build the hero props for the Part 15 Bond style episode in the live V4 painted l
 - Keep the folder clean: lane code, stills and report only.
 - Get one rough still early, view it with `read_image`, name the biggest read problem and fix only the cause. Two or three correction passes are enough.
 - Aim to finish inside about 20 minutes of work. If a detail cannot be reached, stop, report it honestly and keep what reads.
-- Check you wrote nothing outside `part15-scratch/props/` when done.
+- Check you wrote nothing outside `experiments/part15/props/` when done.

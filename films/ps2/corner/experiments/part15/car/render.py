@@ -1,7 +1,7 @@
 """Render the car lane stills through the live Part 15 V4 look.
 
 Run from the corner root:
-    LANE=car sh part15-scratch/run part15-scratch/car/render.py
+    LANE=car sh experiments/part15/run experiments/part15/car/render.py
 
 The car sits at the origin; the night courtyard in env.py is built in a local
 frame and yawed per still so the wall, lanterns, doors and plants always sit

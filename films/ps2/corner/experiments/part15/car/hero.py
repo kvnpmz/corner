@@ -1,7 +1,7 @@
 """Look tests for the hand-built GT3 RS, inside a small Part 15 dusk stage.
 
-    LANE=car sh part15-scratch/run part15-scratch/car/hero.py fast hero
-    LANE=car sh part15-scratch/run part15-scratch/car/hero.py still hero
+    LANE=car sh experiments/part15/run experiments/part15/car/hero.py fast hero
+    LANE=car sh experiments/part15/run experiments/part15/car/hero.py still hero
 
 Modes: fast 360x640 no AA (about 1 s); mid 720x1280 no AA; still 1080x1920 4x MSAA
 reduced to 720x1280 through the live Part 15 Look and stock painted maps.

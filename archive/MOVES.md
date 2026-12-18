@@ -20,3 +20,11 @@ To undo either move, check the archived digest, then run `mv -nT -- NEW OLD` fro
 | `tools/corner/RELEASE-BRIEF.md` | `tools/corner/proposals/RELEASE-BRIEF.md` | Group the original implementation brief with the design proposals. Live release instructions remain in `tools/corner/release/README.md`. |
 
 Git tracks this rename. The two references in `tools/corner/PLAN.md` now point here. Reverting the tooling reorganization commit restores the old name and references together.
+
+## Part 16 · Unreleased studies
+
+| Old path | New path | Reason |
+|---|---|---|
+| `films/ps2/corner/part15-scratch/` | `films/ps2/corner/experiments/part15/` | Separate the five asset and script lanes from episode production. The wrapper, lab, font lookup, study instructions, indexes and ignore paths follow the move. |
+
+The directory move preserves every relative suffix, including the 216 ignored local files. The 27 tracked sources follow Git. To undo, revert this step after later dependent steps, then move the remaining local children back with their relative paths intact. Check each destination is vacant first. Keep the generated previews, references and caches local. The sealed episode and its release paths never move.

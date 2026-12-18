@@ -1,7 +1,7 @@
 """One 360 x 640 style test: painted tag 20 on the stock Part 15 maps, dark studio floor.
 
 Run from /workspace/films/ps2/corner:
-    LANE=car sh part15-scratch/run part15-scratch/car/style_test.py
+    LANE=car sh experiments/part15/run experiments/part15/car/style_test.py
 """
 
 import importlib.util

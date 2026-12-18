@@ -129,8 +129,8 @@ repo_map.py: 43 natural; 48 python_files; 60 newest_episode; 67 is_live; 77 grou
   97 default; 105 parameters; 120 entry; 134 wrap; 146 render; 187 estimate_tokens; 196 main
 
 # Other Python, not mapped (historical, frozen or vendored), is in: audio/, car/, characters/,
-# club/, dynamic/, evidence/, kit/, part3/, part4/, part5/, part6/, part7/, part8/, part9/,
-# part9/runtime/, part10/, part10/frozen/, part10/runtime/, part11/, part11/frozen/,
+# club/, dynamic/, evidence/, experiments/, kit/, part3/, part4/, part5/, part6/, part7/, part8/,
+# part9/, part9/runtime/, part10/, part10/frozen/, part10/runtime/, part11/, part11/frozen/,
 # part11/runtime/, part12/, part12/frozen/, part12/runtime/, part13/, part13/frozen/,
-# part13/runtime/, part14/, part14/frozen/, part14/runtime/, part15-scratch/, part15/frozen/,
-# part15/runtime/, shared/, src/, storyboard/, workflow/. Not scanned: out/, to_be_deleted/.
+# part13/runtime/, part14/, part14/frozen/, part14/runtime/, part15/frozen/, part15/runtime/,
+# shared/, src/, storyboard/, workflow/. Not scanned: out/, to_be_deleted/.

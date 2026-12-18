@@ -4,7 +4,7 @@
 
 - [Stella](afterrain/README.md) → [Sunbreak](sunbreak/README.md) → [Stella V4](afterrain/v4/README.md). The Part 15 figure and ferry comparisons read V4 directly. Keep its path and data intact.
 - [Direct 720p tests](v5_direct_720p/README.md) compare lighting and sampling in the table study. See the [V5 findings](v5_direct_720p/REPORT.md) and [V6 findings](v5_direct_720p/REPORT_V6.md).
-- [The Corner](../films/ps2/corner/README.md) uses its own live engine. The [car study](../films/ps2/corner/part15-scratch/README.md) is separate from the released episode.
+- [The Corner](../films/ps2/corner/README.md) uses its own live engine. The [car study](../films/ps2/corner/experiments/part15/README.md) is separate from the released episode.
 
 ## Other studies
 

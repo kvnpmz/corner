@@ -1,6 +1,6 @@
 # Cast lane brief
 
-You are one of five agents in the Part 15 parallel asset scratch trial. Read `part15-scratch/README.md` first. Write only inside `part15-scratch/cast/`. Everything else is read only.
+You are one of five agents in the Part 15 parallel asset scratch trial. Read `experiments/part15/README.md` first. Write only inside `experiments/part15/cast/`. Everything else is read only.
 
 ## Goal
 
@@ -14,7 +14,7 @@ The Part 15 look test stills are in `out/part15/detail/final` and `out/part15/co
 
 ## Deliverables
 
-- `cast/cast.py` with your pose builder and mesh builder for Marv. Run through `LANE=cast sh part15-scratch/run part15-scratch/cast/render.py` from `/workspace/films/ps2/corner`.
+- `cast/cast.py` with your pose builder and mesh builder for Marv. Run through `LANE=cast sh experiments/part15/run experiments/part15/cast/render.py` from `/workspace/films/ps2/corner`.
 - `cast/stills/marv_stand.png`: vertical 720 x 1280 full body, shoes to hair, standing at ease or in slight contrapposto on a simple dark studio floor and wall. One hand can hold a simple pistol or briefcase prop if cheap; otherwise a strong relaxed hand. Head turned about 15 degrees, confident half smile, eyes visible.
 - `cast/stills/marv_close.png`: vertical 720 x 1280 head and shoulders close up, to show the V4 paint, the neck and the collar are intact.
 - Optional `cast/stills/marv_stand_side.png` from another side if time allows.
@@ -32,4 +32,4 @@ The Part 15 look test stills are in `out/part15/detail/final` and `out/part15/co
 - Keep the folder clean: lane code, stills and report only. Do not write GLB exports unless tiny.
 - Get the first full body still early, view it with `read_image`, fix the largest problem first and repeat. Two or three correction passes are enough.
 - Aim to finish inside about 30 minutes of work. Report holes, missing parts or collisions honestly.
-- Check you wrote nothing outside `part15-scratch/cast/` when done.
+- Check you wrote nothing outside `experiments/part15/cast/` when done.

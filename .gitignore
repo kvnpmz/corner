@@ -162,9 +162,9 @@ part*/runtime/
 
 # Local car references, scratch renders and exported boards
 /films/ps2/corner/car/2026-12-16_22-15-28.png
-/films/ps2/corner/part15-scratch/out/
-/films/ps2/corner/part15-scratch/car/ref/
-/films/ps2/corner/part15-scratch/car/*.png
+/films/ps2/corner/experiments/**/out/
+/films/ps2/corner/experiments/part15/car/ref/
+/films/ps2/corner/experiments/part15/car/*.png
 /films/ps2/corner/part1[1-4]/storyboard/*.png
 /films/ps2/corner/part1[1-4]/storyboard/*.pdf
 

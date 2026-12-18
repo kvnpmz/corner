@@ -33,7 +33,7 @@ PRUNE_PREFIXES = (
     "style-audit",
     "silent_hill_2_reference",
     "films/ps2/corner/part5/lib",
-    "films/ps2/corner/part15-scratch",
+    "films/ps2/corner/experiments/part15",
     "panda-src",
     "panda-deploy",
     "test/amber_atelier",

@@ -1,6 +1,6 @@
 # Car lane brief
 
-You are one of five agents in the Part 15 parallel asset scratch trial. Read `part15-scratch/README.md` first. Write only inside `part15-scratch/car/`. Everything else is read only.
+You are one of five agents in the Part 15 parallel asset scratch trial. Read `experiments/part15/README.md` first. Write only inside `experiments/part15/car/`. Everything else is read only.
 
 ## Goal
 
@@ -13,7 +13,7 @@ View `/workspace/films/ps2/corner/car/2026-12-16_22-15-28.png` with `read_image`
 ## Deliverables
 
 - `car/car.py` with `make()` returning a `model.Mesh`. Ground is y 0, car centred near the origin, +Z is the front. Real proportions around 4.5 m long, 1.9 m wide without mirrors, 1.3 m tall. State the axes you used in your report.
-- `car/render.py` that opens the look with `lab.open_look()`, builds the car and renders the stills. Run it with `LANE=car sh part15-scratch/run part15-scratch/car/render.py` from `/workspace/films/ps2/corner`.
+- `car/render.py` that opens the look with `lab.open_look()`, builds the car and renders the stills. Run it with `LANE=car sh experiments/part15/run experiments/part15/car/render.py` from `/workspace/films/ps2/corner`.
 - `car/stills/front34.png` and `car/stills/rear34.png`, each vertical 720 x 1280. The front view should echo the reference three quarter angle. Add a simple ground plane and a dark garage wall or doors if it helps the read. A third side or profile still is welcome if time allows.
 - `car/REPORT.md` with files, run command, triangle count and bounds from `lab`, renderer name from `scope.ctx.info`, what matches the reference, what is weak or missing, and your start and finish time.
 
@@ -29,4 +29,4 @@ View `/workspace/films/ps2/corner/car/2026-12-16_22-15-28.png` with `read_image`
 - Keep the folder clean: lane code, stills and report only. No reference image copies.
 - First render should arrive early. Then look at it with `read_image`, name the biggest read problem and fix only the cause. Two or three correction passes are enough.
 - Aim to finish inside about 25 minutes of work. If a detail cannot be reached, stop, report it honestly and keep what reads.
-- Check you wrote nothing outside `part15-scratch/car/` when done.
+- Check you wrote nothing outside `experiments/part15/car/` when done.

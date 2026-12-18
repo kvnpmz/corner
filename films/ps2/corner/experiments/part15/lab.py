@@ -1,7 +1,7 @@
 """Shared render helpers for the Part 15 parallel asset scratch test.
 
 Everything here reads the live engine and Part 15 look code. Nothing writes
-outside part15-scratch. Run lanes through `LANE=<lane> sh part15-scratch/run`.
+outside experiments/part15. Run lanes through `LANE=<lane> sh experiments/part15/run`.
 
 A lane can use the shared Part 15 episode shader as it is, or copy
 part15/characters/episode.glsl into its own folder, add materials inside
@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 
 SCRATCH = Path(__file__).resolve().parent
-ROOT = SCRATCH.parent
+ROOT = SCRATCH.parent.parent
 PART15 = ROOT / "part15"
 ENGINE = ROOT / "engine"
 

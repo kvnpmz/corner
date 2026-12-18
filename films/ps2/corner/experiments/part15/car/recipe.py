@@ -5,7 +5,7 @@ here by our own code; no reference mesh, vertex array or texture is read.
 
 Units: metres, Y up, +Z is the front of the car, +X is the car's left.
 Run the fast clay sheet with:
-    LANE=car sh part15-scratch/run part15-scratch/car/preview.py
+    LANE=car sh experiments/part15/run experiments/part15/car/preview.py
 """
 
 from math import pi

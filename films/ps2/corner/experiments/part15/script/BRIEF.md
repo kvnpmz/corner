@@ -1,6 +1,6 @@
 # Script and board lane brief
 
-You are one of five agents in the Part 15 parallel asset scratch trial. Read `part15-scratch/README.md` first. Write only inside `part15-scratch/script/`. Everything else is read only. This lane does not render and does not import the engine.
+You are one of five agents in the Part 15 parallel asset scratch trial. Read `experiments/part15/README.md` first. Write only inside `experiments/part15/script/`. Everything else is read only. This lane does not render and does not import the engine.
 
 ## Goal
 
@@ -34,4 +34,4 @@ Write the complete standalone story pack for Part 15, a fifty to sixty second Bo
 - Be concrete and shootable. Every action must be visible on screen in vertical framing, with simple geometry and clear staging. Avoid stunts that need crowd simulation, water or fire simulation, or dozens of moving actors. Limit visible henchmen to a manageable number.
 - Keep the story causally connected: each beat causes the next, and the climax resolves the rescue and the escape.
 - Aim to finish inside about 25 minutes of work.
-- Check you wrote nothing outside `part15-scratch/script/` when done.
+- Check you wrote nothing outside `experiments/part15/script/` when done.

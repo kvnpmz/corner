@@ -11,11 +11,11 @@ behind a Cloudflare Turnstile iframe and was not fetched).
 
 ```
 cd /workspace/films/ps2/corner
-LANE=car sh part15-scratch/run part15-scratch/car/preview.py              # 720x1280 clay 2x2 sheet
-LANE=car sh part15-scratch/run part15-scratch/car/probe.py side           # 720 clay single view
-LANE=car sh part15-scratch/run part15-scratch/car/hero.py fast hero       # 360x640 look
-LANE=car sh part15-scratch/run part15-scratch/car/hero.py mid  hero       # 720x1280 look, no AA
-LANE=car sh part15-scratch/run part15-scratch/car/hero.py still hero      # 1080x1920 internal 4x MSAA -> 720x1280
+LANE=car sh experiments/part15/run experiments/part15/car/preview.py              # 720x1280 clay 2x2 sheet
+LANE=car sh experiments/part15/run experiments/part15/car/probe.py side           # 720 clay single view
+LANE=car sh experiments/part15/run experiments/part15/car/hero.py fast hero       # 360x640 look
+LANE=car sh experiments/part15/run experiments/part15/car/hero.py mid  hero       # 720x1280 look, no AA
+LANE=car sh experiments/part15/run experiments/part15/car/hero.py still hero      # 1080x1920 internal 4x MSAA -> 720x1280
 ```
 
 Probe views: `side`, `front34`, `rear34`, `front`, `top`. Hero views: `hero`, `side`, `rear`, `front`.

@@ -1,9 +1,9 @@
 """Larger single-view clay inspections for the car build.
 
-    LANE=car sh part15-scratch/run part15-scratch/car/probe.py side
-    LANE=car sh part15-scratch/run part15-scratch/car/probe.py front34
-    LANE=car sh part15-scratch/run part15-scratch/car/probe.py rear34
-    LANE=car sh part15-scratch/run part15-scratch/car/probe.py top
+    LANE=car sh experiments/part15/run experiments/part15/car/probe.py side
+    LANE=car sh experiments/part15/run experiments/part15/car/probe.py front34
+    LANE=car sh experiments/part15/run experiments/part15/car/probe.py rear34
+    LANE=car sh experiments/part15/run experiments/part15/car/probe.py top
 """
 
 import sys
