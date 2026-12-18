@@ -38,3 +38,13 @@ The directory move preserves every relative suffix, including the 216 ignored lo
 | `films/ps2/corner/history/DECISIONS.md` | `Corner/Reference/DECISIONS.md` | Group the earlier decisions with the ideas they informed. |
 
 The newly added directory shortcuts `Corner/Engine`, `Corner/Episodes`, `Corner/Experiments` and `Corner/Reference/Benchmarks` point to the existing `engine/`, `episodes/`, `experiments/` and `benchmarks/` under `films/ps2/corner/`. They contain no copies. Reverting this layout commit restores all three document paths, the tracked indexes and the original layout. Update the corresponding local report links when undoing outside Git. Never operate on a shortcut's target to undo the shortcut.
+
+## Workspace root · Local archive
+
+| Old path | New path | Reason |
+|---|---|---|
+| `backups/` | `archive/backups/` | Keep the December 14 Corner source snapshot beside the other archives. Both files moved together and the SHA-256 sidecar passed before and after. |
+| `prompt.txt` | `archive/pre-part-16/films/ps2/corner/part6/prompt.txt` | The historical Part 6 brief predates the active planning workflow. SHA-256 `73d42658666dc3801312859057b72ec1045691509bfffc1a5aba2ae8eb055b1e` matches the audit prefix. |
+| `node_modules/` | `archive/pre-part-16/node_modules/` | This workspace package declared no dependencies. Its only child was an empty `.raea/` directory. npm may recreate a fresh directory later. |
+
+These three items stay local. The original prompt name still appears in `films/ps2/corner/out/legacy-deliveries/Part-6-audit.md` lines 11, 15 and 87. The audit is historical and remains unchanged. No executable references were found. To undo, from `/workspace` move each NEW back to OLD with `mv -nT -- NEW OLD` after confirming OLD is vacant, then revert the corresponding log and index commit. Leave any newly created dependency directory intact.

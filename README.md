@@ -9,6 +9,6 @@
 | Visual references | [Profile clips](ref/profiles/cornfake_ai/) · [Six refstyle clips](ref/) · [Style studies](test/README.md) |
 | Tools | [Corner CLI](tools/corner/README.md) · [Video checks](tools/video_check.md) · [Release runner](tools/corner/release/README.md) · [Skills](.agents/skills/) |
 | Other work | [Tactical films](films/tactical/) · [Asset notes](assets/USAGE.md) · [Session tools](tools/session-monitor/SKILL.md) |
-| Local storage | [Source backups](backups/) · [Archive](archive/) · [Moves and reversals](archive/MOVES.md) |
+| Local storage | [Source backups](archive/backups/) · [Archive](archive/) · [Moves and reversals](archive/MOVES.md) |
 
 Use `/workspace/venv/bin` first on `PATH`. Media, voice takes, runtimes and installed tools live locally. A Git checkout alone cannot reproduce a release.
