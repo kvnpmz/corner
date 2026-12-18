@@ -1,7 +1,9 @@
 # rebuildable or large: do not track
 node_modules/
 venv/
+/venv
 voices/
+/voices
 apps/
 
 # generated media
@@ -136,7 +138,8 @@ kphone.txt
 /films/ps2/corner/part2/out/
 /films/ps2/corner/dynamic/out/
 /films/ps2/corner/characters/*/out/
-/ACE-Step-1.5/
+/ACE-Step-1.5
+/tools/ACE-Step-1.5/
 /style-audit
 /tools/blender/
 /tools/makehuman-assets/

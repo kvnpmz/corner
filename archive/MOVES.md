@@ -60,3 +60,13 @@ These three items stay local. The original prompt name still appears in `films/p
 The prefix changes cover every descendant. All 3,151 regular files kept their inode, length, mode, ownership, modification time and path within their folder. This includes the original walk study. No asset, model or footage entered Git. Only `assets/USAGE.md` was already tracked and follows the rename. The other bytes and the compatibility links stay local.
 
 **Undo a directory with a compatibility link.** Check the OLD link with `readlink OLD` from `/workspace`, omitting trailing slashes. It must name the exact NEW path. Confirm neither directory is in use. Park just the link in a fresh, empty directory under `archive/` with `mv -nT -- OLD PARKED`. Move NEW to the vacant OLD with `mv -nT -- NEW OLD`. Preserve the parked link. For `assets/`, first move the untracked `ref/assets/film-kit/` to a vacant holding path. Park the alias, revert the document move and then return the kit to `assets/film-kit/`. Do not move a whole folder onto a restored tracked file. Undo dependent commits newest first.
+
+## Workspace root · Installations
+
+| Old path | New path | Reason |
+|---|---|---|
+| `venv/` | `tools/venv/` | Group the main Python installation with its CLI tools. Its old location remains available for launcher shebangs, activation scripts and sealed workflows. |
+| `ACE-Step-1.5/` | `tools/ACE-Step-1.5/` | Keep the entire audio tool together, including the nested checkout, private configuration, weights and environment. Its launchers and editable install still resolve at the original path. |
+| `voices/` | `tools/voices/` | Keep both voice model families with the audio tools. The V4 control and historical speech workflows still load the same files. |
+
+The three directory moves kept 51,336 files, including all nested changes and the original internal links. The six old directory names in this section and the one above are local relative links to their new locations. The login environment and scripts can continue using them. Nothing inside these installations is staged. Use the link rollback procedure above to reverse the local moves before reverting the layout commits. The existing `Applications` link and hidden package stores stayed in place.
