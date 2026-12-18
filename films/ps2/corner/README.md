@@ -1,18 +1,12 @@
-# The Corner · Part 16
+# Part 16 setup and Part 15 style reference
+
+[Open the working folder](../../../Corner/) · [Daily instructions](../../../Corner/CURRENT.md)
 
 **Planning** starts with [PLAN_NEXT.md](PLAN_NEXT.md) and the [Part 15 card](part15/EPISODE.md). Read only that card before the first creative question. After the interview, use the [template](PROMPT_TEMPLATE.md) to write `part16/PROMPT.md`.
 
 **Production** starts in a separate session with that prompt, [FILMMAKING.md](FILMMAKING.md), the [source map](REPO_MAP.txt) and [production rules](PRODUCTION_RULES.md). Work from `/workspace/films/ps2/corner`. Wait for explicit approval of the exact candidate SHA-256 before release.
 
-## Working areas
-
-| Area | Start here |
-|---|---|
-| Production | [Current stage and next step](production/CURRENT.md) · [Improvements to test](production/IMPROVEMENTS.md) |
-| Engine | [Reusable code](engine/) · [Source map](REPO_MAP.txt) |
-| Benchmarks | [Part 15 baseline](benchmarks/BASELINE.md) · [Compare two versions](benchmarks/BENCHMARKS.md) |
-| Experiments | [Study list and form](experiments/README.md) · [Hand contact study](experiments/part16/hand-contact/STUDY.md) |
-| History | [Decisions and trade-offs](history/DECISIONS.md) · [Episode cards](episodes/README.md) |
+[Part 16 ideas](../../../Corner/Reference/IMPROVEMENTS.md) · [Part 15 decisions](../../../Corner/Reference/DECISIONS.md) · [Benchmarks](benchmarks/BENCHMARKS.md) · [Experiments](experiments/README.md)
 
 ## Use the Part 15 look
 
@@ -38,6 +32,6 @@ corner doctor
 corner fork 16 --from 15 --dry-run
 ```
 
-The fork prepares the wrapper, runner, storage and preservation checks, pins, runtime and release configuration. It leaves the episode scripts, tests, mixer and artwork to production. Review the inherited `MGO` cast assertion and `channel` checker, caption and take-decision paths. The fork now omits 40 Part 15 WAV paths from `[pack].extra_sources`. Add the new episode’s selected takes and any required alternates.
+The fork prepares seven items covering the wrapper, runner, storage and preservation checks, pins, runtime and release configuration. It identifies 18 referenced scripts to adapt. It leaves the episode scripts, tests, mixer and artwork to production. Review the inherited `MGO` cast assertion and `channel` workprint, look, checker, caption and take-decision paths. Keep the checker path in the rebuild commands consistent with the packaged copy. The fork now omits 40 Part 15 WAV paths from `[pack].extra_sources`. Add the new episode’s selected takes and any required alternates.
 
 Keep the new script, shot data and tests under `part16/`. Give the mixer, cast, media, stems and output their own paths in `audio/mix_part16.py`, `media/cast_part16/`, `media/part16/`, `audio/part16/` and `out/part16/`. The car experiment in [experiments/part15/](experiments/part15/) and the earlier [table handoff](part15/HANDOFF.md) describe studies.

@@ -28,3 +28,13 @@ Git tracks this rename. The two references in `tools/corner/PLAN.md` now point h
 | `films/ps2/corner/part15-scratch/` | `films/ps2/corner/experiments/part15/` | Separate the five asset and script lanes from episode production. The wrapper, lab, font lookup, study instructions, indexes and ignore paths follow the move. |
 
 The directory move preserves every relative suffix, including the 216 ignored local files. The 27 tracked sources follow Git. To undo, revert this step after later dependent steps, then move the remaining local children back with their relative paths intact. Check each destination is vacant first. Keep the generated previews, references and caches local. The sealed episode and its release paths never move.
+
+## One working folder
+
+| Old path | New path | Reason |
+|---|---|---|
+| `films/ps2/corner/production/CURRENT.md` | `Corner/CURRENT.md` | Give the user a single short starting page that does not need to advance with every episode. |
+| `films/ps2/corner/production/IMPROVEMENTS.md` | `Corner/Reference/IMPROVEMENTS.md` | Keep Part 16 ideas available as optional background. This file travelled through `Corner/IMPROVEMENTS.md` with its parent directory. |
+| `films/ps2/corner/history/DECISIONS.md` | `Corner/Reference/DECISIONS.md` | Group the earlier decisions with the ideas they informed. |
+
+The newly added directory shortcuts `Corner/Engine`, `Corner/Episodes`, `Corner/Experiments` and `Corner/Reference/Benchmarks` point to the existing `engine/`, `episodes/`, `experiments/` and `benchmarks/` under `films/ps2/corner/`. They contain no copies. Reverting this layout commit restores all three document paths, the tracked indexes and the original layout. Update the corresponding local report links when undoing outside Git. Never operate on a shortcut's target to undo the shortcut.

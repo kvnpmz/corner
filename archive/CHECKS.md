@@ -62,7 +62,7 @@ The two legacy production ZIPs also appear in `PRODUCTION_RULES.md:156–157` an
 
 ## Follow-up · Part 16 production workflow
 
-This section updates the initial checks above. The [current production page](../films/ps2/corner/production/CURRENT.md) is the entry point. The [move log](MOVES.md) records the study directory rename. Git can display the old prompt as a deletion and the new one as an addition because nearly every line contains a path. All 27 tracked files matched after accounting for the four path substitutions. All 216 ignored files matched byte for byte by relative path and SHA-256. The study wrapper passed shell syntax checks. The lab found the live engine, episode shader and font. No current link or import broke.
+This section updates the initial checks above. The [current production page](../Corner/CURRENT.md) is the entry point. The [move log](MOVES.md) records the study directory rename. Git can display the old prompt as a deletion and the new one as an addition because nearly every line contains a path. All 27 tracked files matched after accounting for the four path substitutions. All 216 ignored files matched byte for byte by relative path and SHA-256. The study wrapper passed shell syntax checks. The lab found the live engine, episode shader and font. No current link or import broke.
 
 | Check | Follow-up result |
 |---|---|

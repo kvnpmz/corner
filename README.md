@@ -1,8 +1,6 @@
 # Film workspace
 
-**[The Corner · Part 16](films/ps2/corner/production/CURRENT.md)** is next. Start a creative interview with [PLAN_NEXT.md](films/ps2/corner/PLAN_NEXT.md) and the [Open Channel card](films/ps2/corner/part15/EPISODE.md). For production, use the [project map](films/ps2/corner/README.md).
-
-Run `corner ratchet` for the last verified baseline. [Improvement queue](films/ps2/corner/production/IMPROVEMENTS.md) · [Benchmarks](films/ps2/corner/benchmarks/BENCHMARKS.md) · [Experiments](films/ps2/corner/experiments/README.md) · [Decisions](films/ps2/corner/history/DECISIONS.md)
+**[Open The Corner](Corner/CURRENT.md)** · Run `corner ratchet` for the next step or a comparison with the last delivery. [Part 16 setup](films/ps2/corner/README.md)
 
 | Find | Open |
 |---|---|
