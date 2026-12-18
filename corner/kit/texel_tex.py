@@ -1,4 +1,4 @@
-"""texel_tex.py - Part 4's chunky PS2 tiling textures, written to media/tex/p4/ with a tile table (tiles.json).
+"""texel_tex.py - Part 4's chunky PS2 tiling textures, written to library/tex/p4/ with a tile table (tiles.json).
 
 The look is style-audit/marv-s2's: small textures (40-128 texels), crisp, readable, blocky. One texel density for
 every surface: TEXEL metres per texel, so a texture of N texels tiles every N * TEXEL metres. Each file is stored
@@ -20,7 +20,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-OUT = os.path.join(ROOT, "media", "tex", "p4")
+OUT = os.path.join(ROOT, "library", "tex", "p4")
 TEXEL = 0.025
 rng = np.random.default_rng(4)
 TILES = {}
@@ -259,7 +259,7 @@ CARDS = {"palm_frond": 3.2, "shrub": 1.4, "grass": 1.2}
 
 def street():
     for name, m in {**STREET, **CARDS}.items():
-        src = Image.open(os.path.join(ROOT, "media", "tex", name + ".png"))
+        src = Image.open(os.path.join(ROOT, "library", "tex", name + ".png"))
         card = name in CARDS
         src = src.convert("RGBA" if card else "RGB")
         w, h = src.size

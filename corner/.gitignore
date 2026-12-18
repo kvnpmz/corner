@@ -1,6 +1,12 @@
-# generated output: frames, graded stills, encodes, engine renders
-/out/*
-!/out/*.txt
+/next/candidate.*
+/next/versions/
+/next/checks/
+/next/work/
+/next/audio/
+/next/media/
+/library/*
+!/library/cast/
+!/library/cast_sh2/
 
 # iteration renders and probes; keep the code that made them
 /scratch/*
@@ -23,53 +29,11 @@
 /evidence/**/*.glb
 /evidence/**/*.mp4
 
-# build products of build.sh (regenerated every run)
-/media/*_raw.glb
-/media/car.glb
-/media/car_old.glb
-/media/car_v3.glb
-/media/car_closed.glb
-/media/car_open.glb
-/media/car_sculta_cmp.glb
-/media/car_wedge_cmp.glb
-/media/cards.glb
-/media/set.glb
-
-# per-pose cast glbs, written by cast_export.py every build
-/media/cast/*_*.glb
-/media/cast/_marker_*.glb
-/media/cast/_orig.glb
-
 # python cruft and editor leftovers
 __pycache__/
 *.pyc
 *.orig-*
 
-# quarantined junk awaiting deletion; contents listed in to_be_deleted/MANIFEST.md
-/to_be_deleted/
-
 # local logs and test artefacts
 *.log
 /tmp/
-
-# Retain present and future episode mixers. Earlier local mixes stay private.
-!/audio/
-/audio/*
-!/audio/mix_part[5-9].py
-!/audio/mix_part[1-9][0-9]*.py
-
-# The Part 5 restoration archive holds dependency binaries and historic plates.
-/part5/lib/
-/part5/evidence/
-/part5/animation.json
-/part5/articulation.json
-/part5/cameras.json
-/part5/storyboard/storyboard.json
-/part5/storyboard/storyboard-locked.jpg
-/part5/storyboard/storyboard-part5.png
-/part6/animation.json
-/part6/articulation.json
-/part6/cameras.json
-/part6/storyboard/*.png
-/part6/storyboard/STORYBOARD.json
-/media/cast_part6/

@@ -8,6 +8,10 @@ from common import CornerTestCase
 
 
 class CheckReplay(CornerTestCase):
+    def setUp(self):
+        super().setUp()
+        self.install_fake_build()
+
     def test_explicit_replay_only(self):
         plan = self.run_cli('check', 12, '--replay', '--dry-run')
         self.assertEqual(plan.returncode, 0)
@@ -19,7 +23,7 @@ class CheckReplay(CornerTestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn('check 12 replay ok', result.stdout)
         self.assertIn('--replay', result.stdout)
-        (self.project / 'out/part12.mp4').touch()
+        (self.project / 'films/part12.mp4').touch()
         self.assertEqual(self.run_cli('check', 12, '--replay').returncode, 3)
 
     def test_replay_does_not_attach_to_a_gate_or_vice_versa(self):

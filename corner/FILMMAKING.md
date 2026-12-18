@@ -1,8 +1,8 @@
 # The Corner • start here
 
-Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 16, “Half a Mile”, is the latest released episode. Its card is `films/part16.md`. The sole live development engine is `engine/`.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 16, “Half a Mile”, is the latest released episode. Its card is `films/part16.md`. The sole live development engine is `engine/`. Work in `next/` and use `library/` for shared assets. Read the episode number from the heading of `next/EPISODE.md`.
 
-**Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `out/partN/verification/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `PRODUCTION_RULES.md`.
+**Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `next/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `PRODUCTION_RULES.md`.
 
 ## Two separate sessions
 
@@ -12,11 +12,11 @@ For implementation, give that saved prompt to a fresh session. Apply the workspa
 
 ## Release gate
 
-Review and release are two tiers; the gate is the exact candidate SHA-256. Tier 1 may re-render `out/partN/candidate.mp4` at the master resolution as often as needed. Every render rewrites `out/partN/candidate.sha256` after both forced preflights and the full check. Present the candidate path, sidecar path and full SHA-256, then stop. Leave both guides untouched and keep findings in `out/partN/verification/review-notes.txt`. Release stays locked until the user names that exact SHA-256 in chat. Silence, praise, approvals of earlier candidates or comments never authorize release. A comment starts another iteration, which re-renders, rewrites the hash and stops again.
+Review and release are two tiers; the gate is the exact candidate SHA-256. Tier 1 may re-render `next/candidate.mp4` at the master resolution as often as needed. Every render rewrites `next/candidate.sha256` after both forced preflights and the full check. Present the candidate path, sidecar path and full SHA-256, then stop. Leave both guides untouched and keep findings in `next/checks/review-notes.txt`. Release stays locked until the user names that exact SHA-256 in chat. Silence, praise, approvals of earlier candidates or comments never authorize release. A comment starts another iteration, which re-renders, rewrites the hash and stops again.
 
 Commit the source before promotion. Follow Tier 2 in `PRODUCTION_RULES.md`. Repeat the read-only gate after approval and stop on any mismatch. Verification runs on the approved bytes.
 
-**Exit 10 pauses for the guides.** Complete the card (at most 15 lines) with title, source commit, paths, hash, frames, duration, cast, wardrobe, objects and owners, ending and continuation. Update Continuity facts below and `films/series-state.md`. Verify that only the episode number in the first sentence of `PLAN_NEXT.md` advanced. Resume with the same release command.
+**Exit 10 pauses for the guides.** Complete `next/EPISODE.md` (at most 15 lines) with title, source commit, paths, hash, frames, duration, cast, wardrobe, objects and owners, ending and continuation. Update Continuity facts below and `films/series-state.md`. Verify that only the episode number in the first sentence of `PLAN_NEXT.md` advanced. Resume with the same release command. It commits the movie, card and checks under `films/`, removes work and generated stills, then archives the sources in `../archive/corner/partN/`.
 
 ## Permanent opening rule
 
@@ -48,7 +48,7 @@ Use `/workspace/venv/bin/python3` and the project engine. Reproduce an old episo
 | Need | Source |
 |---|---|
 | Run | Use the episode runner and release settings with the workspace Python environment. |
-| Cast | See `../archive/corner/part15/media/cast_part15/`, `../archive/corner/part15/part15/roster.py` and `../archive/corner/part15/part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
+| Cast | See `library/cast/`, `../archive/corner/part15/part15/roster.py` and `../archive/corner/part15/part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
 | Editorial | `../archive/corner/part15/part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `../archive/corner/part15/audio/mix_part15.py`. Takes are keyed by version, voice, delivery and alternate. |
 | Stage | `../archive/corner/part15/part15/{locations,room,play,table_render}.py`, `../archive/corner/part15/part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
 | Review | `engine/{encode,check,presets}.py`, `../archive/corner/part15/part15/{preflight,smoke,gates,exhaustive,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
@@ -70,7 +70,7 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 Latest released episode: Part 16, “Half a Mile”. See `films/part16.md` and
 `films/series-state.md`. Master `films/part16.mp4`, SHA-256
-`b30ceb25d219a039100949eab08886147ed829e88288dd84f5381e5f1dd08bf8`, script `part16/SCRIPT.md`.
+`b30ceb25d219a039100949eab08886147ed829e88288dd84f5381e5f1dd08bf8`, script `../archive/corner/part16/part16/SCRIPT.md`.
 Standalone after a formal. Marv carries Claire across the quad in one continuous direction while Gus and Nell walk with them. Claire and Marv flirt, with Gus taking their conversation literally. At the dorm she names the fourth floor. Gus points out the elevator. Marv nods and Claire says “We'll take the stairs.” Cut with her still in his arms. No stair ascent, date or further relationship is shown. No change to the wedding, car or spy threads.
-“Every Light Is Green” is the original instrumental. Source `part16/green_lights.py`.
+“Every Light Is Green” is the original instrumental. Source `../archive/corner/part16/part16/green_lights.py`.
 Part 16 source commit `616a478`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.

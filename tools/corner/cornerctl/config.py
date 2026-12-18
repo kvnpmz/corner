@@ -2,6 +2,7 @@
 
 import copy
 import os
+import re
 import tomllib
 from pathlib import Path
 
@@ -13,7 +14,7 @@ DEFAULTS = {
         'venv_python': '/workspace/venv/bin/python3',
         'checker': '/workspace/tools/video_check.py',
         'release_tool': '/workspace/tools/corner/release/corner-release',
-        'wrapper': 'build_part{n}.sh',
+        'wrapper': 'next/build.sh',
         'repo_map': 'repo_map.py',
     },
     'limits': {
@@ -50,17 +51,18 @@ DEFAULTS = {
     },
     'verify': {
         'standard_tests': ['test_preflight', 'smoke', 'gates', 'exhaustive'],
-        'script_command': ['sh', 'part{n}/run', '{script}'],
+        'script_command': ['sh', 'next/run', '{script}'],
         'step_timeout_seconds': 1800,
         'excerpt_lines': 8,
     },
     'fork': {
         'files': [
-            'build_part{n}.sh',
-            'part{n}/run',
-            'part{n}/storage.py',
+            'next/build.sh',
+            'next/run',
+            'next/storage.py',
+            'next/verify-inputs.toml',
         ],
-        'release_config': 'part{n}/release.toml',
+        'release_config': 'next/release.toml',
     },
 }
 
@@ -105,3 +107,54 @@ def load_config(project_override=None):
 def project_root(cfg, override=None):
     raw = override or cfg['project']['root']
     return Path(raw).resolve()
+
+
+class Layout:
+    """Production, finished films and source archives for a single project."""
+
+    def __init__(self, root):
+        self.root = Path(root).resolve()
+        self.next = self.root / 'next'
+        self.card = self.next / 'EPISODE.md'
+        self.build = self.next / 'build.sh'
+        self.mix = self.next / 'mix.py'
+        self.candidate = self.next / 'candidate.mp4'
+        self.sidecar = self.next / 'candidate.sha256'
+        self.checks = self.next / 'checks'
+        self.work = self.next / 'work'
+        self.versions = self.next / 'versions'
+        self.release = self.checks / 'release'
+        self.films = self.root / 'films'
+        self.library = self.root / 'library'
+        self.archive = self.root.parent / 'archive' / 'corner'
+
+    def number(self):
+        if not self.card.exists():
+            return None
+        if self.next.is_symlink() or self.card.is_symlink():
+            raise ValueError('refusing a linked episode or card')
+        with self.card.open() as stream:
+            heading = stream.readline().strip()
+        match = re.match(r'^# Part ([1-9][0-9]*)\b', heading)
+        if not match:
+            raise ValueError('next/EPISODE.md must start with # Part N')
+        return int(match[1])
+
+    def film(self, n):
+        return self.films / f'part{int(n)}.mp4'
+
+    def released_card(self, n):
+        return self.film(n).with_suffix('.md')
+
+    def record(self, n):
+        return self.film(n).with_suffix('.checks.json')
+
+    def archived(self, n):
+        return self.archive / f'part{int(n)}'
+
+    def benchmark(self, n):
+        return self.root / 'benchmarks' / f'part{int(n)}.json'
+
+    def latest(self):
+        return max((int(p.stem[4:]) for p in self.films.glob('part*.mp4')
+                    if re.fullmatch(r'part[1-9][0-9]*', p.stem)), default=0)

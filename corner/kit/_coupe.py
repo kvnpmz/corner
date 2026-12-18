@@ -13,7 +13,7 @@ R6/R7  no head above the roof, ever, and both men inside.
        with the number of pixels far darker than that band's own median.  A band is expected to
        hold the street or the car's lit surfaces; a crown that breaks the roof line makes a
        head-sized dark region there instead.
-       A second, geometric check: the delivered occupant pose meshes (media/cast/*_Drive0.glb,
+       A second, geometric check: the delivered occupant pose meshes (library/cast_old/*_Drive0.glb,
        the ones raea actually draws) are projected vertex by vertex and every vertex must sit
        inside the car's own projected cabin rectangle for its seat, with both seats checked.
 
@@ -201,7 +201,7 @@ def cabin_check(data, car_glb, shot=None, every=15):
     out = {"gap_px": GAP,
            "shot": shot if shot is not None else "shots with the car in frame",
            "how": "crown pixel vs car_roof projected at the same column, delivered camera"}
-    car_path = os.path.join(ROOT, "media", "car.glb")
+    car_path = os.path.join(ROOT, "library", "car.glb")
     roof = glbmesh.part_triangles(car_path, "car_roof").reshape(-1, 3)
     seat = data["car_box"].get("seat", {})
     men = {}
@@ -216,7 +216,7 @@ def cabin_check(data, car_glb, shot=None, every=15):
                             else "edit.tsx placement (SEAT for CAR_PARK)"))
     dry = [i for i, c in enumerate(cams) if c.get("car_visible")]
     for name, m in men.items():
-        glb = os.path.join(ROOT, "media", "cast", "%s.glb" % m["glb"])
+        glb = os.path.join(ROOT, "library", "cast_old", "%s.glb" % m["glb"])
         if not os.path.exists(glb):
             out[name] = dict(ok=False, verdict="cannot measure", why="no pose glb %s" % m["glb"])
             continue
@@ -284,7 +284,7 @@ def main():
     data = json.load(open(os.path.join(ROOT, "blocking.json")))
     car_box = data["car_box"]
     roof = car_box.get("roof_y", car_box["height"])
-    car_glb = Car(os.path.join(ROOT, "media", "car.glb"))
+    car_glb = Car(os.path.join(ROOT, "library", "car.glb"))
     out_dir = None
     if "--crops" in sys.argv:
         out_dir = sys.argv[sys.argv.index("--crops") + 1]
@@ -372,20 +372,20 @@ def main():
           "delivered master draws)%s"
           % ("PASS" if geo["ok"] else "FAIL", car_glb.roof_under,
              "" if car_glb.roof_under >= 1.35 else
-             " - roof re-spec 1.40/1.35 is NOT in media/car.glb yet; C2 is blocked on the car side"))
+             " - roof re-spec 1.40/1.35 is NOT in library/car.glb yet; C2 is blocked on the car side"))
     print("C2 in shot: %s (roof refined 1.40 / underside 1.35 by PLAN-hero-coupe 4.1, 02:00; the "
           "export's roof part still measures %.3f m underside, so that is the roofline the "
           "delivered master draws)%s"
           % ("PASS" if geo["ok"] else "FAIL", car_glb.roof_under,
              "" if car_glb.roof_under >= 1.35 else
-             " - roof re-spec 1.40/1.35 is NOT in media/car.glb yet; C2 is blocked on the car side"))
+             " - roof re-spec 1.40/1.35 is NOT in library/car.glb yet; C2 is blocked on the car side"))
     print("C2 in shot: %s (roof refined 1.40 / underside 1.35 by PLAN-hero-coupe 4.1, 02:00; the "
           "exports' roof part still measures %.3f m underside, so this is the roofline the "
           "delivered master draws)%s"
           % ("PASS" if geo["ok"] else "FAIL",
              car_glb.roof_under,
              "" if car_glb.roof_under >= 1.35 else
-             " - roof re-spec 1.40/1.35 is NOT in media/car.glb yet; C2 is blocked on the car side"))
+             " - roof re-spec 1.40/1.35 is NOT in library/car.glb yet; C2 is blocked on the car side"))
 
     last_man = data["man"][659]["pos"]
     cp = data["car"][659]

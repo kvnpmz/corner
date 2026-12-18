@@ -18,7 +18,7 @@ EXAMPLES = [
     ('corner doctor', 'tools, disk, git and the live-production guard'),
 ]
 
-GUARD_RE = re.compile(r'build_part\d+\b|/play\.py|/print\.py|video_check|blender -b')
+GUARD_RE = re.compile(r'next/build\.sh|/play\.py|/print\.py|video_check|blender -b')
 
 
 def add_arguments(parser):

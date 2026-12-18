@@ -28,7 +28,7 @@ class StatusBriefTests(CornerTestCase):
     def setUp(self):
         super().setUp()
         self.part = episode.make_episode(self.project, 14)
-        self.sha = episode.sha(self.project / 'out/part14/candidate.mp4')
+        self.sha = episode.sha(self.project / 'next/candidate.mp4')
 
     def test_candidate_digest_is_three_lines(self):
         proc = self.run_cli('status', '14', '--brief')
@@ -48,10 +48,10 @@ class StatusBriefTests(CornerTestCase):
         self.assertTrue(data['next_hint'])
 
     def test_stale_sidecar_and_no_candidate(self):
-        (self.project / 'out/part14/candidate.mp4').write_bytes(b'rebuilt')
+        (self.project / 'next/candidate.mp4').write_bytes(b'rebuilt')
         proc = self.run_cli('status', '14', '--brief')
         self.assertIn('sidecar mismatch', proc.stdout.splitlines()[0])
-        (self.project / 'out/part14/candidate.mp4').unlink()
+        (self.project / 'next/candidate.mp4').unlink()
         proc = self.run_cli('status', '14', '--brief')
         self.assertIn('Part 14 • in-production • no candidate', proc.stdout)
         self.assertIn('NEXT render the candidate: corner build 14 candidate', proc.stdout)
@@ -88,7 +88,7 @@ class StatusBriefTests(CornerTestCase):
             ({'kind': 'verify', 'mode': 'standard+episode+release'},
              'wait: rerun corner verify 14 to attach'),
             ({'kind': 'build', 'mode': 'clip',
-              'command': ['bash', 'build_part14.sh', 'clip', '1267', '1432']},
+              'command': ['bash', 'next/build.sh', 'clip', '1267', '1432']},
              'wait: rerun corner build 14 clip 1267 1432 to attach'),
             ({'kind': 'check', 'mode': 'deep'}, 'wait: rerun corner check 14 --deep to attach'),
             (None, 'wait: corner release 14 --status'),

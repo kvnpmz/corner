@@ -314,7 +314,7 @@ def picture(o, data, hashes):
 
 
 def sync(o):
-    rate, pcm = wavfile.read(o.root / "audio" / o.ep / "mix.wav")
+    rate, pcm = wavfile.read(o.episode / "audio" / "mix.wav")
     n = o.count * STEP
     require(rate == RATE and pcm.shape == (n, 2) and np.isfinite(pcm).all(), "Invalid PCM mix")
     reference = pcm.mean(1, dtype=float)

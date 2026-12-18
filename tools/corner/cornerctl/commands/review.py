@@ -18,8 +18,8 @@ EXAMPLES = [
     ('corner review 15 --shot table --sheet', 'start, middle and last frame'),
     ('corner review 15 --frames 2,10,20 --crop 60,120,240,240', 'numbered crop sheet'),
     ('corner review 15 --motion --sheet', 'motion extrema with adjacent frames'),
-    ('corner review 15 --contacts --events part15/contacts.json', 'episode-defined events'),
-    ('corner review 15 --movie out/part15/workprint.mp4 --page 2', 'next 12 samples'),
+    ('corner review 15 --contacts --events next/contacts.json', 'episode-defined events'),
+    ('corner review 15 --movie next/workprint.mp4 --page 2', 'next 12 samples'),
 ]
 
 
@@ -126,7 +126,7 @@ def _sheet(clip, frames, region, dry_run):
     filters.append(f'tile={columns}x{(len(frames) + columns - 1) // columns}:nb_frames={len(frames)}:padding=2')
     vf = ','.join(filters)
     key = hashlib.sha256(vf.encode()).hexdigest()[:12]
-    dest = clip.destination('comparisons', f'review-{clip.sha[:12]}-{key}.png')
+    dest = clip.destination('work/comparisons', f'review-{clip.sha[:12]}-{key}.png')
     clip.files['sheet'] = clip.rel(dest)
     clip.lines.append(('Planned sheet ' if dry_run else 'Sheet ') + clip.rel(dest))
     if dry_run:

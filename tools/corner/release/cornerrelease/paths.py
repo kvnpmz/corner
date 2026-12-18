@@ -6,6 +6,8 @@ import re
 import stat
 from pathlib import Path
 
+from cornerctl.config import Layout
+
 from .errors import EnvironmentError_, GuardError, UsageError
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -87,14 +89,13 @@ class Project:
         self.n = int(episode)
         if self.n < 1:
             raise UsageError(f"bad episode number {episode}")
-        self.part_rel = f"part{self.n}"
-        self.out_rel = f"out/part{self.n}"
-        self.master_rel = f"out/part{self.n}.mp4"
-        self.part = self.root / self.part_rel
-        self.out = self.root / self.out_rel
-        self.master = self.root / self.master_rel
-        self.release = self.out / "release"
-        self.verification = self.out / "verification"
+        self.layout = Layout(self.root)
+        self.part_rel = self.out_rel = self.layout.next.name
+        self.part = self.out = self.layout.next
+        self.master = self.local(self.layout.candidate.relative_to(self.root))
+        self.master_rel = self.rel(self.master)
+        self.release = self.layout.release
+        self.verification = self.layout.checks
         self.logs = self.release / "logs"
         self.state_file = self.release / "state.json"
 
@@ -113,12 +114,12 @@ class Project:
 
     def output(self, rel):
         resolved = self.local(rel)
-        if not resolved.is_relative_to(self.root / "out") or resolved == self.root / "out":
-            raise GuardError(f"not inside the project out directory: {rel}")
+        if not resolved.is_relative_to(self.layout.next) or resolved == self.layout.next:
+            raise GuardError(f"not inside the episode directory: {rel}")
         return resolved
 
     def rel(self, path):
-        return Path(path).resolve().relative_to(self.root).as_posix()
+        return Path(path).relative_to(self.root).as_posix()
 
     def exists(self, rel):
         return self.local(rel).exists()

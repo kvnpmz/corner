@@ -13,7 +13,7 @@ from common import CORNER, TOOLS, VENV_PY, CornerTestCase
 class BuildRunnerTests(CornerTestCase):
     def setUp(self):
         super().setUp()
-        (self.project / 'out' / 'part12').mkdir(parents=True)
+        (self.project / 'next').mkdir(parents=True)
         self.wrapper = self.install_fake_build(12)
 
     def _log_from_result(self, text):
@@ -32,7 +32,7 @@ class BuildRunnerTests(CornerTestCase):
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=build ep=12'))
         log = self._log_from_result(proc.stdout)
         self.assertTrue(log and os.path.isfile(log))
-        events = self.project / 'out' / 'part12' / 'cli' / 'events.jsonl'
+        events = self.project / 'next' / 'checks/cli' / 'events.jsonl'
         self.assertTrue(events.is_file())
         payload = json.loads(events.read_text().splitlines()[0])
         self.assertEqual(payload['cmd'], 'build')
@@ -117,10 +117,10 @@ class BuildRunnerTests(CornerTestCase):
         proc = self.run_cli('build', '12', 'pass', '--dry-run')
         self.assertEqual(proc.returncode, 0)
         self.assertIn('dry-run', proc.stdout)
-        self.assertIn('bash build_part12.sh pass', proc.stdout)
-        self.assertFalse((self.project / 'out' / 'part12' / 'cli').exists())
+        self.assertIn('bash next/build.sh pass', proc.stdout)
+        self.assertFalse((self.project / 'next' / 'checks/cli').exists())
 
-        (self.project / 'out' / 'part12.mp4').write_bytes(b'released')
+        (self.project / 'films/part12.mp4').write_bytes(b'released')
         proc = self.run_cli('build', '12', 'pass')
         self.assertEqual(proc.returncode, 3)
         self.assertIn('RESULT refused', proc.stdout)
@@ -131,7 +131,7 @@ class BuildRunnerTests(CornerTestCase):
         proc = self.run_cli('check', '12', '--wait', '10')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn('PASS video_check normal', proc.stdout)
-        self.assertIn('part12', proc.stdout)
+        self.assertIn('next', proc.stdout)
         self.assertIn('--force', proc.stdout)
         self.assertLessEqual(len(proc.stdout.strip().splitlines()), 15)
 

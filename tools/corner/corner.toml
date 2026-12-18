@@ -3,7 +3,7 @@ root = "/workspace/corner"
 venv_python = "/workspace/venv/bin/python3"
 checker = "/workspace/tools/video_check.py"
 release_tool = "/workspace/tools/corner/release/corner-release"
-wrapper = "build_part{n}.sh"
+wrapper = "next/build.sh"
 repo_map = "repo_map.py"
 
 [limits]
@@ -39,15 +39,12 @@ human_msgs = 40
 prod_active_min = 50
 
 [verify]
-# corner verify N: standard group = forced video checks + these part{n}/<name>.py scripts
-# when present; the episode group adds part{n}/test_*.py and the release config's reviews.
 standard_tests = ["test_preflight", "smoke", "gates", "exhaustive"]
-script_command = ["sh", "part{n}/run", "{script}"]
+script_command = ["sh", "next/run", "{script}"]
 step_timeout_seconds = 1800
 excerpt_lines = 8
 
 [fork]
-# corner fork N --from M copies build/test/release wiring only, renaming partM -> partN.
 # Story, storyboard, blocking, cameras, choreography, cast and tests are never copied.
-files = ["build_part{n}.sh", "part{n}/run", "part{n}/storage.py"]
-release_config = "part{n}/release.toml"
+files = ["next/build.sh", "next/run", "next/storage.py", "next/verify-inputs.toml"]
+release_config = "next/release.toml"

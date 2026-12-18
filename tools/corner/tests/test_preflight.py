@@ -16,7 +16,7 @@ class PreflightTests(CornerTestCase):
     def setUp(self):
         super().setUp()
         self.part = episode.make_episode(self.project, 14)
-        self.sha = episode.sha(self.project / 'out/part14/candidate.mp4')
+        self.sha = episode.sha(self.project / 'next/candidate.mp4')
 
     def release_lib(self):
         import sys
@@ -72,7 +72,7 @@ class PreflightTests(CornerTestCase):
         episode.add_bytecode(self.project, record=True)
         lib = self.release_lib()
         project = lib.paths.Project(self.project, 14)
-        record = json.loads((self.project / 'out/part14/verification/candidate-engine.json')
+        record = json.loads((self.project / 'next/checks/candidate-engine.json')
                             .read_text())
         sources = {k: v for k, v in record.items() if not lib.paths.is_cache(k)}
         self.assertEqual(lib.paths.tree_hashes(project.root / 'engine'), sources)
@@ -88,7 +88,7 @@ class PreflightTests(CornerTestCase):
         self.assertNotIn('engine-record-bytecode', proc.stdout)
 
     def test_sidecar_format_is_caught(self):
-        (self.project / 'out/part14/candidate.sha256').write_text(f'{self.sha} candidate.mp4\n')
+        (self.project / 'next/candidate.sha256').write_text(f'{self.sha} candidate.mp4\n')
         proc = self.preflight()
         self.assertEqual(proc.returncode, 1)
         self.assertIn('FAIL sidecar-format', proc.stdout)
@@ -101,15 +101,15 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(ok.returncode, 0, ok.stdout)
 
     def test_missing_guide_draft_is_a_warning(self):
-        (self.project / 'out/part14/verification/guide-draft.md').unlink()
+        (self.project / 'next/checks/guide-draft.md').unlink()
         proc = self.preflight()
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn('ok: 0 problems, 1 warnings', proc.stdout)
         self.assertIn('WARN guide-draft-missing', proc.stdout)
 
     def test_no_candidate_is_one_finding_and_notes_are_filled(self):
-        (self.project / 'out/part14/candidate.mp4').unlink()
-        (self.project / 'out/part14/candidate.sha256').unlink()
+        (self.project / 'next/candidate.mp4').unlink()
+        (self.project / 'next/candidate.sha256').unlink()
         (self.part / 'opening.py').unlink()
         proc, data = self.run_json('release', '14', '--preflight')
         self.assertEqual(proc.returncode, 1)
@@ -117,19 +117,19 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(keys, ['candidate-missing', 'review-missing'])
         review = data['preflight']['findings'][1]
         self.assertNotIn('fixes', review)
-        self.assertIn('part14/release.toml', review['note'])
+        self.assertIn('next/release.toml', review['note'])
 
     def test_released_episode(self):
         episode.mark_released(self.project, 14, self.sha)
         proc = self.preflight()
         self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertIn('preflight part 14: already released (all 5 steps recorded)', proc.stdout)
+        self.assertIn('preflight part 14: already released', proc.stdout)
         self.assertIn('preflight=released', proc.stdout)
 
     def test_missing_episode(self):
         proc = self.run_cli('release', '15', '--preflight')
         self.assertEqual(proc.returncode, 1)
-        self.assertIn('FAIL episode-missing: part15/ does not exist', proc.stdout)
+        self.assertIn('FAIL episode-missing: next/EPISODE.md does not identify Part 15', proc.stdout)
         self.assertIn('corner fork 15 --from 14', proc.stdout)
 
     def test_preflight_rejects_release_flags(self):

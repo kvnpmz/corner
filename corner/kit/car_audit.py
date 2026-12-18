@@ -18,7 +18,7 @@ R4  the body carries real cut faces: an arch cut through the sill, a bumper volu
         beyond the body's own x/y/z hull in the end's direction.
 
 usage:
-    python3 kit/car_audit.py [media/car.glb] [--json evidence/car_audit.json]
+    python3 kit/car_audit.py [library/car.glb] [--json evidence/car_audit.json]
 """
 import json
 import os
@@ -116,7 +116,7 @@ def ray_hit(T, p0, d):
     return bool(hit.any())
 
 def main():
-    path = os.path.join(ROOT, "media", "car.glb")
+    path = os.path.join(ROOT, "library", "car.glb")
     argv = [a for a in sys.argv[1:] if not a.startswith("--")]
     if argv:
         path = argv[0]

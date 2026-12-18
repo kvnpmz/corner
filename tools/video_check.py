@@ -56,17 +56,20 @@ def fingerprint(args, extra):
     ep = Path(args.episode)
     files = {HERE, HERE.with_suffix(".requirements.txt"), ep / "run", ep / "play.py"}
     files.update(p for p in Path().iterdir() if p.is_file() and p.suffix.lower() in SOURCE)
-    files.update(Path().glob(f"build_{ep}.sh"))
+    files.update(ep.glob("build.sh"))
     files.update(Path("/usr/share/fonts/TTF").glob("DejaVu*-Bold.ttf"))
     files.update(map(Path, extra))
-    roots = {ep, Path("kit"), Path("shared"), Path("shaders"), Path("scene"), Path("src")}
+    roots = {ep, Path("kit"), Path("engine"), Path("shaders"), Path("library/cast")}
     for entry in os.environ.get("PYTHONPATH", "").split(os.pathsep):
         path = Path(entry).resolve()
         if path != Path.cwd() and path.is_relative_to(Path.cwd()):
             roots.add(path.relative_to(Path.cwd()))
     for root in roots:
         for p in root.rglob("*"):
-            if p.is_file() and (p.suffix.lower() in SOURCE or root == ep or root == Path("shaders")):
+            if p.is_file() and (p.suffix.lower() in SOURCE or root in (ep, Path("shaders"), Path("library/cast"))):
+                if ep == Path("next") and ({"work", "checks", "versions", "release"}.intersection(p.parts)
+                                         or p.name.startswith("candidate.")):
+                    continue
                 if not {"__pycache__", ".hypothesis", "out", "evidence"}.intersection(p.parts):
                     files.add(p)
     packages = ("hypothesis", "sortedcontainers", "moderngl", "glcontext", "numpy", "scipy", "pillow")

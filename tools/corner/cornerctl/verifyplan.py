@@ -2,14 +2,16 @@
 
 standard  forced video_check normal and deep, exactly as corner-release runs them for
           this episode, then the standard scripts ([verify] standard_tests) that exist.
-episode   the episode's other part{n}/test_*.py files, then the reviews its release
-          config declares, run on out/part{n}/candidate.mp4.
+episode   the episode's other next/test_*.py files, then the reviews its release
+          config declares, run on next/candidate.mp4.
 release   the read-only release preflight, then the release engine check on the
           candidate with the live engine.
 
 Nothing here restricts what an episode contains: absent scripts are skipped, and the
 episode decides its own tests and reviews.
 """
+
+from .config import Layout
 
 from pathlib import Path
 
@@ -45,8 +47,9 @@ def _fill(template, values):
 def build(cfg, root, n, groups):
     """Return {'steps': [...], 'notes': [...], 'candidate': rel, 'have_candidate': bool}."""
     root = Path(root).resolve()
-    part = f'part{n}'
-    candidate = f'out/part{n}/candidate.mp4'
+    layout = Layout(root)
+    part = layout.next.name
+    candidate = str(layout.candidate.relative_to(root))
     have_candidate = (root / candidate).is_file()
     vcfg = cfg['verify']
     notes = []
@@ -114,7 +117,7 @@ def build(cfg, root, n, groups):
     if 'release' in groups:
         steps.append(_step('release', 'preflight', kind='preflight'))
         tokens = list((rcfg or {}).get('verify', {}).get('engine_check') or
-                      ['sh', 'part{n}/run', 'engine/check.py', 'part{n}', '{master}'])
+                      ['sh', 'next/run', 'engine/check.py', 'next', '{master}'])
         argv = [_fill(t, values) for t in tokens]
         skip = None if have_candidate else f'needs {candidate}'
         steps.append(_step('release', 'engine-check', argv, skip=skip))

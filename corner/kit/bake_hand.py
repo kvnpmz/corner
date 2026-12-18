@@ -2,7 +2,7 @@
 the fingers curl as on a grip), for Part 4's dial insert. Keeps faces weighted to the forearm/wrist/finger bones,
 with her own skin material. Writes OUT.glb in the model's frame (y up) plus OUT.json with the wrist, elbow and
 fingertip points; club/make_set.py places it on the knob.
-usage: blender -b --factory-startup --python kit/bake_hand.py -- media/cast_sh2/destiny.glb CLIP OUT.glb"""
+usage: blender -b --factory-startup --python kit/bake_hand.py -- library/cast_sh2/destiny.glb CLIP OUT.glb"""
 import bpy, bmesh, json, sys
 a = sys.argv[sys.argv.index("--") + 1:]
 src, clip, out = a

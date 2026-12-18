@@ -1,1 +1,1 @@
-I approve Part {N} for release, SHA-256 {SHA}. Verify it, then complete Tier 2 exactly as part{N}/PROMPT.md specifies.
+I approve Part {N} for release, SHA-256 {SHA}. Verify it, then complete Tier 2 exactly as next/PROMPT.md specifies.

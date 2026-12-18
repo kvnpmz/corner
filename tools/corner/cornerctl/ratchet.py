@@ -1,16 +1,14 @@
 """Read candidate evidence. Only an explicit record operation can add a benchmark."""
 
-import csv
+from .config import Layout
 import json
 import math
-import re
 
 from .errors import RefusedError, UsageError
 from .util import sha256_file
 
 
 FLAGS = ('suspect_exposure', 'unexpected_duplicates', 'near_freeze_ranges', 'large_changes')
-STEPS = ('approve', 'promote', 'verify', 'guides', 'pack', 'rebuild', 'deliver')
 
 
 def require(ok, message):
@@ -40,25 +38,20 @@ def count(value):
     return value
 
 
-def candidate(directory, n, archived=False):
-    video = local(directory / 'candidate.mp4')
-    checks = directory / 'candidate/checks.json'
-    if archived and not checks.exists():
-        checks = directory / 'checks.json'
-    c = read(checks)
-    sha = sha256_file(video)
-    require(c['sha256'] == sha and c['bytes'] == video.stat().st_size and c['bytes'] > 0,
-            f'{checks} does not describe these candidate bytes')
-    if not archived:
-        name = f'out/part{n}/candidate.mp4'
-        line = local(directory / 'candidate.sha256').read_text().split()
-        require(line == [sha, name] and c['file'] == name, 'candidate path or sidecar mismatch')
-    return c
+def candidate_record(layout, n):
+    require(layout.number() == n, f'expected Part {n} in next/EPISODE.md')
+    checks = read(layout.checks / 'checks.json')
+    render = read(layout.checks / 'render.json')
+    sha = sha256_file(local(layout.candidate))
+    name = str(layout.candidate.relative_to(layout.root))
+    require(checks['sha256'] == sha and checks['bytes'] == layout.candidate.stat().st_size > 0,
+            'checks do not describe the current candidate')
+    require(local(layout.sidecar).read_text().split() == [sha, name] and checks['file'] == name,
+            'candidate path or sidecar mismatch')
+    return checks, render
 
 
-def measure(directory, n):
-    c = candidate(directory, n)
-    r = read(directory / 'render.json')
+def measure(c, r, n):
     frames = count(c['frames'])
     require(frames > 0 and r['movie'] == c['sha256'] and r['frames'] == frames,
             'render.json does not match the candidate')
@@ -96,61 +89,48 @@ def measure(directory, n):
     return metrics, failures
 
 
-def released(directory, metrics):
-    state = read(directory / 'release/state.json')
-    approval = read(directory / 'release/approval.json')
-    steps = state['steps']
-    require(state['episode'] == approval['episode'] == metrics['episode'] and
-            all(steps.get(key, {}).get('status') == 'ok' for key in STEPS),
-            'a benchmark requires a completed release through delivery')
-    sha = metrics['sha256']
-    require(approval['candidate_sidecar_sha256'] == sha256_file(directory / 'candidate.sha256')
-            and all(record[field] == sha for record, field in (
-                (approval, 'approved_sha256'), (approval, 'candidate_sha256'),
-                (steps['approve'], 'approved_sha256'), (steps['approve'], 'candidate_sha256'),
-                (steps['approve'], 'sidecar_sha256'), (steps['promote'], 'master_sha256'),
-                (steps['verify'], 'master_sha256'), (steps['rebuild'], 'rebuilt_sha256'))),
-            'release, approval and candidate hashes disagree')
-    return dict(metrics, rebuild_seconds=number(steps['rebuild']['seconds']),
-                delivery_files=count(steps['deliver']['files']))
-
-
-def latest_release(root):
-    """Find consecutive deliveries without requiring a separate snapshot per episode."""
-    found = set()
-    for folder, pattern, suffix in (('benchmarks', 'part*.json', '.json'),
-                                    ('out', 'part*', '')):
-        for path in (root / folder).glob(pattern):
-            name = path.name.removesuffix(suffix)
-            if not re.fullmatch(r'part[1-9][0-9]*', name) or int(name[4:]) < 15:
-                continue
-            if folder == 'out':
-                state = path / 'release/state.json'
-                if not state.exists():
-                    continue
-                if read(state)['steps'].get('deliver', {}).get('status') != 'ok':
-                    continue
-            found.add(int(name[4:]))
-    require(sorted(found) == list(range(15, 15 + len(found))),
-            'need consecutive deliveries starting at Part 15')
-    return max(found, default=14)
-
-
-def baseline(root, n):
-    directory = root / f'out/part{n}'
-    if n == 15 and not directory.exists() and (root / 'films/part15.mp4').is_file():
-        directory = root.parent / 'archive/corner/part15/out/part15'
-    current, failures = measure(directory, n)
-    require(not failures, f'Part {n} failed checks: {", ".join(failures)}')
-    record = released(directory, current)
-    pin = root / f'benchmarks/part{n}.json'
-    if pin.exists() or pin.is_symlink():
-        require(read(pin) == record, f'Part {n} evidence differs from its recorded benchmark')
+def release_record(layout, n, verified):
+    checks, render = candidate_record(layout, n)
+    approval = read(layout.release / 'approval.json')
+    require(approval['candidate_sidecar_sha256'] == sha256_file(local(layout.sidecar)),
+            'approval does not match candidate sidecar')
+    summary = {k: render[k] for k in ('movie', 'frames', 'internalWidth', 'mapTaps', 'msaa', 'preset')}
+    checks['file'] = str(layout.film(n).relative_to(layout.root))
+    record = dict(episode=n, approval=approval, verified=verified, checks=checks, render=summary)
+    validate(record, n, layout.candidate, checks['file'])
     return record
 
 
+def validate(record, n, path, name):
+    sha = sha256_file(local(path))
+    checks, approval, verified = record['checks'], record['approval'], record['verified']
+    require(record['episode'] == approval['episode'] == n and verified['status'] == 'ok'
+            and checks['bytes'] == path.stat().st_size > 0 and checks['file'] == name
+            and sha == checks['sha256'] == verified['master_sha256']
+            == approval['approved_sha256'] == approval['candidate_sha256'],
+            f'Part {n} approval, film and checks disagree')
+    current, failures = measure(checks, record['render'], n)
+    require(not failures, f'Part {n} failed checks: {", ".join(failures)}')
+    return current
+
+
+def baseline(root, n):
+    layout = Layout(root)
+    film = layout.film(n)
+    pin = layout.benchmark(n)
+    if n == 15 and not layout.record(n).exists():
+        record = read(pin)
+        require(record['episode'] == n and record['sha256'] == sha256_file(local(film)),
+                'Part 15 differs from its recorded benchmark')
+        return record
+    current = validate(read(layout.record(n)), n, film, str(film.relative_to(layout.root)))
+    if pin.exists() or pin.is_symlink():
+        require(read(pin) == current, f'Part {n} evidence differs from its recorded benchmark')
+    return current
+
+
 def save(root, n, record, dry_run):
-    dest = root / f'benchmarks/part{n}.json'
+    dest = Layout(root).benchmark(n)
     require(dest.resolve() == dest.absolute() and not dest.is_symlink() and not dest.exists(),
             f'preserving existing benchmark or linked path at {dest}')
     if not dry_run:
@@ -158,47 +138,3 @@ def save(root, n, record, dry_run):
         with dest.open('x') as stream:
             stream.write(json.dumps(record, indent=2, sort_keys=True) + '\n')
     return str(dest.relative_to(root))
-
-
-def motion(directory, frame, total, sha):
-    path = directory / 'candidate/master.csv'
-    if not path.exists() and directory.parent.name == 'iterations':
-        path = directory / 'master.csv'
-        report = read(directory / 'report.json')
-        require(report['motion_csv_sha256'] == sha256_file(local(path)) and
-                report['render_json_sha256'] == sha256_file(local(directory / 'render.json')) and
-                report['sha256'] == sha,
-                'iteration measurements differ from the archived report')
-    path = local(path)
-    with path.open(newline='') as stream:
-        rows = csv.DictReader(stream)
-        found = None
-        index = -1
-        for index, row in enumerate(rows):
-            require(int(row['# frame']) == index < total, f'frame order mismatch in {path}')
-            if index == frame:
-                found = number(float(row['motion']))
-                require(found >= 0, f'invalid motion in {path}')
-        require(found is not None and index + 1 == total, f'incomplete series in {path}')
-        return found
-
-
-def comparison(directory, current, label, frame):
-    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,62}', label):
-        raise UsageError('use an iteration name under iterations/')
-    before = directory / 'iterations' / label
-    old = candidate(before, current['episode'], archived=True)
-    require(old['sha256'] != current['sha256'], 'comparison needs distinct candidates')
-    result = dict(sha256=old['sha256'], label=label, failures=old['failures'],
-                  prior_flags={k: len(old[k]) for k in FLAGS})
-    if frame is not None:
-        render = read(before / 'render.json')
-        require(0 <= frame < current['frames'] == old['frames'] == render['frames']
-                and render['movie'] == old['sha256'] and render['preset'] == current['preset']
-                and render['msaa'] == current['msaa'] and render['internalWidth'] == current['internal_width']
-                and render['mapTaps'] == current['map_taps'] and
-                old['video'] == '720x1280 30/1 H.264 High yuv420p BT.709',
-                'need the same frame range, format and render settings')
-        result.update(frame=frame, before_motion=motion(before, frame, old['frames'], old['sha256']),
-                      after_motion=motion(directory, frame, current['frames'], current['sha256']))
-    return result

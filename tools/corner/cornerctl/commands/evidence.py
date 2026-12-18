@@ -1,5 +1,7 @@
 """Report hash-matched measurements and preserve review inputs without changing a candidate."""
 
+from ..config import Layout
+
 import json
 import math
 import os
@@ -21,8 +23,8 @@ EXAMPLES = [
     ('corner evidence 15 --snapshot first', 'save report, checks and board once'),
     ('corner evidence 15 --archive-iteration cut1', 'also keep candidate bytes for comparison'),
     ('corner evidence 15 --compare previous', 'compare to latest distinct archived candidate'),
-    ('corner evidence 15 --check-delivery', 'verify approved master and delivery sums'),
-    ('corner evidence 15 --movie out/part15/workprint.mp4 --checks out/part15/checks.json',
+    ('corner evidence 15 --check-delivery', 'verify the approved master against its release record'),
+    ('corner evidence 15 --movie next/workprint.mp4 --checks next/checks.json',
      'report on another measured edit'),
 ]
 
@@ -65,33 +67,12 @@ def _audio(clip, required):
     clip.lines.append(('Recorded audio • ' if passed else 'Outside audio limits • ') + line)
 
 
-def _delivery(clip):
-    if clip.path != clip.candidate:
-        raise UsageError('--check-delivery requires the candidate')
-    state = movie.read(movie.inside(clip.out, clip.out / 'release/state.json'))
-    steps = state.get('steps', {})
-    approved = steps.get('approve', {})
-    master = movie.inside(clip.root / 'out', clip.out.with_suffix('.mp4'))
-    if (state.get('episode') != clip.n or approved.get('approved_sha256') != clip.sha
-            or approved.get('status') != 'ok' or steps.get('deliver', {}).get('status') != 'ok'
-            or sha256_file(master) != clip.sha):
-        raise RefusedError('approval, master and completed delivery must match this candidate')
-    delivery = clip.out / 'delivery'
-    manifest = movie.inside(delivery, delivery / 'SHA256SUMS')
-    entries = {}
-    for line in manifest.read_text().splitlines():
-        sha, _, name = line.partition('  ')
-        if (not SHA_RE.fullmatch(sha) or not name or Path(name).is_absolute() or name in entries
-                or Path(name).as_posix() != name):
-            raise RefusedError('malformed delivery manifest')
-        if sha256_file(movie.inside(delivery, delivery / name)) != sha:
-            raise FailError('delivery checksum mismatch for ' + name)
-        entries[name] = sha
-    if entries.get(master.name) != clip.sha:
-        raise FailError('manifest must include the approved movie')
-    clip.data['delivery_files'] = len(entries)
-    clip.files['manifest'] = clip.rel(manifest)
-    clip.lines.append(f'Master, approval and {len(entries)} delivery checksums match')
+def _delivery(layout, n):
+    from ..ratchet import baseline
+
+    record = baseline(layout.root, n)
+    return Result(NAME, n, summary=[f"Part {n} verified {record['sha256']}"],
+                  data=record, artifacts={'movie': str(layout.film(n))})
 
 
 def _save(clip, args):
@@ -102,7 +83,7 @@ def _save(clip, args):
     if archive and clip.path != clip.candidate:
         raise UsageError('archive the candidate, use --snapshot for another edit')
     dest = (clip.destination('versions', label + '.mp4') if archive else
-            clip.destination('verification/evidence', label))
+            clip.destination('checks/evidence', label))
     if dest.exists():
         raise RefusedError('preserving existing iteration, use a new label')
     clip.files['archive' if archive else 'snapshot'] = clip.rel(dest)
@@ -139,11 +120,11 @@ def _save(clip, args):
 
 
 def run(args, ctx):
+    if args.check_delivery:
+        return _delivery(Layout(ctx.project_root), args.episode)
     clip = movie.Movie(args, ctx)
     clip.lines.append('SHA-256 ' + clip.sha)
     _audio(clip, args.check_audio)
-    if args.check_delivery:
-        _delivery(clip)
     clip.lines.append('Review evidence only • still inspect motion and listen to the encode')
     if args.snapshot is not None or args.archive_iteration is not None:
         _save(clip, args)

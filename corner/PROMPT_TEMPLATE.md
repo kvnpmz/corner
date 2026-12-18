@@ -24,7 +24,7 @@ Tell a complete story in 50–60 seconds. Hard cap 1,800 frames at 30 fps. Let p
 
 {{last_image_payoff_and_what_must_stay_open}}
 
-Write part{{N}}/SCRIPT.md before final blocking. Give lines and actions stable IDs. Board provisionally, audition, then conform once from samples. Track speaker, visible cast, action, expression, eyeline and camera independently.
+Write next/SCRIPT.md before final blocking. Give lines and actions stable IDs. Board provisionally, audition, then conform once from samples. Track speaker, visible cast, action, expression, eyeline and camera independently.
 
 ### Continuity to inspect and honour
 
@@ -50,4 +50,4 @@ Study the moving sources and complete audio locally. Build original models and p
 
 ## Reusable production instructions
 
-Follow `/workspace/corner/PRODUCTION_RULES.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.
+Use `next/` for this episode and `library/` for shared assets. Check `next/EPISODE.md` for the episode number. Follow `/workspace/corner/PRODUCTION_RULES.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.

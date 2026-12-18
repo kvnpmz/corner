@@ -75,7 +75,6 @@ vidkit/projects/*/stills/
 /tools/polyfork/
 /corner/frames/
 /corner/workprint/
-/corner/media/
 /corner/stills/
 /corner/audio/
 colab_faq.txt
@@ -143,10 +142,6 @@ kphone.txt
 # source snapshot tarballs and the stale parakeet pidfile, both local only
 /backups/
 /server.pid
-
-# per-part runtime trees (vendored python/scipy): keep local, never track
-part*/runtime/
-**/part*/runtime/
 
 # Machine-local stores, credentials and run state
 /.pnpm-store/

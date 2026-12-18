@@ -6,7 +6,7 @@ pan and no 0.27 m hip-over-pan to aim at.  The seat height is the RIG's: measure
 a seated body puts the hip joint 0.45 m above its soles and the crown 0.892 m above the hip
 (1.82 m man).  That is what this file measures, on the very pose the film bakes
 (kit/animate.py `sit_key` / `drive_key`), skinned by the exporter's own `cast_export.skin_world`
-- and also read back from media/cast/<name>_Sit0.glb.
+- and also read back from library/cast_old/<name>_Sit0.glb.
 
 C2 (amended) is an IN-SHOT check, not a world-height comparison: the cabin is silhouette only,
 so there is no ceiling to compare against, and `car_glb.hi[1]` is the whole car's bounding box.
@@ -82,7 +82,7 @@ def measure_glb(who):
     """the baked Sit0.glb, by parts: the exporter names each primitive's material (skin, shirt,
     trousers, hair, shoe); a build that wrote them all as one skin is read as a whole instead"""
     import glbmesh
-    p = os.path.join(ROOT, "media", "cast", "%s_Sit0.glb" % who)
+    p = os.path.join(ROOT, "library", "cast_old", "%s_Sit0.glb" % who)
     tris = glbmesh.triangles(p)
     parts = {}
     for t in tris:
@@ -102,7 +102,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default=None)
     ap.add_argument("--roof", type=float, default=None)
-    ap.add_argument("--glb", action="store_true", help="also read media/cast/*_Sit0.glb")
+    ap.add_argument("--glb", action="store_true", help="also read library/cast_old/*_Sit0.glb")
     a = ap.parse_args()
 
     roof_b, box = roof_from_blocking(os.path.join(ROOT, "blocking.json"))

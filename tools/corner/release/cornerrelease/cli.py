@@ -12,7 +12,7 @@ from . import STEPS
 from .config import load
 from .errors import CheckFailed, EnvironmentError_, GuardError, GuidesStop, ReleaseError, UsageError
 from .lockfile import EpisodeLock
-from .paths import Project, sha_file
+from .paths import Project
 from .report import Reporter
 from .state import State
 from .steps import Steps
@@ -41,18 +41,12 @@ def parser():
 
 
 def run_release(project, cfg, rep, args):
-    if project.local(f"films/part{project.n}.mp4").exists():
+    if project.local(project.rel(project.layout.film(project.n))).exists():
         raise GuardError("already released")
     if not args.sha:
         raise UsageError("--sha is required")
     state = State(project, write=not args.dry_run)
     start = args.from_step or state.first_incomplete(STEPS)
-    if project.master.exists():
-        actual = sha_file(project.master)
-        if actual != args.sha:
-            raise GuardError(
-                f"{project.master_rel} already exists with {actual[:12]}, not the approved {args.sha[:12]}"
-            )
     if start is not None:
         rep.step = start
     if start is None:
@@ -79,12 +73,6 @@ def run_release(project, cfg, rep, args):
             start = "deliver"
         except ReleaseError:
             start = "guides"
-    if start in ("approve", "promote") and project.master.exists() and (project.out / "delivery").exists():
-        raise GuardError(
-            "already released",
-            detail=[f"{project.master_rel} matches the named SHA and the delivery exists"],
-            next=["nothing to do"],
-        )
     index = STEPS.index(start)
     for step in STEPS[index:]:
         if args.until_step and STEPS.index(step) > STEPS.index(args.until_step):
@@ -257,11 +245,21 @@ def main(argv=None):
             raise UsageError("--detach needs --sha")
         root = Path(args.project or os.environ.get("CORNER_ROOT") or Path.cwd())
         project = Project(root, args.episode)
+        film = project.local(project.rel(project.layout.film(project.n)))
+        if film.exists():
+            if args.status:
+                rep.line(f"STATUS part {project.n} released")
+                rep.emit(result="released", code=0, episode=project.n,
+                         extra={"film": project.rel(film), "next_step": None, "running": None})
+                return 0
+            raise GuardError("already released")
+        if project.layout.number() != project.n:
+            raise GuardError(f"expected Part {project.n} in next/EPISODE.md")
+        project.local(project.rel(project.state_file))
+        project.local(project.rel(project.logs))
         if args.status:
             status_report(project, rep, args)
             return 0
-        if project.local(f"films/part{project.n}.mp4").exists():
-            raise GuardError("already released")
         if args.detach:
             detach(project, rep, args, raw)
             return 0
@@ -276,6 +274,10 @@ def main(argv=None):
                 run_release(project, cfg, rep, args)
         rep.emit(result="ok", code=0, episode=args.episode)
         return 0
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        rep.line(f"ERROR {exc}")
+        rep.emit(result="refused", code=3, episode=args.episode, error=str(exc))
+        return 3
     except GuidesStop as exc:
         for text in exc.detail[:3]:
             rep.line(str(text)[:200])

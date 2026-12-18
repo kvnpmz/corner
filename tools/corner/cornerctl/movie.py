@@ -1,5 +1,7 @@
 """Read existing movie measurements. Neither inspection nor comparison can approve a cut."""
 
+from .config import Layout
+
 import hashlib
 import json
 import os
@@ -15,7 +17,7 @@ from .util import sha256_file, sidecar_parts
 def arguments(parser):
     parser.add_argument('episode', type=int)
     parser.add_argument('--movie', type=Path, help='episode output movie (default candidate.mp4)')
-    parser.add_argument('--board', type=Path, help='shot manifest (default partN/shots.json)')
+    parser.add_argument('--board', type=Path, help='shot manifest (default next/shots.json)')
     parser.add_argument('--checks', type=Path, help='engine checks.json matching the movie')
     parser.add_argument('--compare', metavar='MOVIE|previous', help='compare decoded frames and audio')
     parser.add_argument('--dry-run', action='store_true', help='read metadata only, no FFmpeg or writes')
@@ -134,9 +136,9 @@ def compare(current_hashes, previous_hashes, table, count):
 class Movie:
     def __init__(self, args, ctx):
         self.root, self.n = ctx.project_root, args.episode
-        self.out = self.root / 'out' / f'part{self.n}'
-        self.part = self.root / f'part{self.n}'
-        self.candidate = self.out / 'candidate.mp4'
+        self.layout = Layout(self.root)
+        self.out = self.part = self.layout.next
+        self.candidate = self.layout.candidate
         self.path = inside(self.out, self.root / args.movie if args.movie else self.candidate)
         self.sha = sha256_file(self.path)
         self.sidecar = self.out / 'candidate.sha256'
@@ -155,7 +157,7 @@ class Movie:
                  [self.path.with_suffix('') / 'checks.json',
                   self.path.parent / 'checks' / 'checks.json',
                   self.path.parent / 'checks.json',
-                  self.path.parent / 'verification' / 'checks.json'])
+                  self.layout.checks / 'checks.json' if self.path == self.candidate else self.path.parent / 'checks.json'])
         self.checks = None
         self.metrics = {}
         for path in paths:
@@ -189,7 +191,7 @@ class Movie:
         return str(path.relative_to(self.root))
 
     def destination(self, directory, name):
-        guards = [self.out.with_suffix('.mp4'), self.out / 'release' / 'state.json']
+        guards = [self.layout.film(self.n), self.layout.release / 'state.json']
         if any(p.exists() or p.is_symlink() for p in guards):
             raise RefusedError('release inputs present, read-only review only')
         return inside(self.out, self.out / directory / name, output=True)

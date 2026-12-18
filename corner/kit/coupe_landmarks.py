@@ -24,7 +24,7 @@ Measured twice, from different sources, because both of them are wrong on their 
 pass (R1): |s2h_ref - s2h_glb| <= 0.02 and |s2h_roof_ref - s2h_roof_glb| <= 0.02
 
 usage:
-    python3 kit/coupe_landmarks.py [--glb media/car.glb] [--ref /workspace/ref/coupe.jpg]
+    python3 kit/coupe_landmarks.py [--glb library/car.glb] [--ref /workspace/ref/coupe.jpg]
                                    [--overlay evidence/V5-landmarks.png] [--json evidence/car_landmarks.json]
 """
 import json
@@ -269,7 +269,7 @@ def overlay(ref, glb, out):
     return out
 
 def main():
-    glb = os.path.join(ROOT, "media", "car.glb")
+    glb = os.path.join(ROOT, "library", "car.glb")
     if "--glb" in sys.argv:
         glb = sys.argv[sys.argv.index("--glb") + 1]
     refp = REF

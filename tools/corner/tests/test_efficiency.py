@@ -51,10 +51,10 @@ class ReuseTests(CornerTestCase):
         self.part = episode.make_episode(self.project)
         self.input = self.project / 'cast.asset'
         self.input.write_text('first')
-        self.output = self.project / 'out/part14/extra-ran'
+        self.output = self.project / 'next/checks/extra-ran'
         self.rule = self.part / 'verify-inputs.toml'
         self.rule.write_text('[checks."episode/test_extra"]\ninputs = ["cast.asset"]\n'
-                             'outputs = ["out/part{n}/extra-ran"]\ngpu = false\n')
+                             'outputs = ["next/checks/extra-ran"]\ngpu = false\n')
 
     def _verify(self, *args):
         p, data = self.run_json('verify', 14, '--only', 'episode', *args)
@@ -107,7 +107,7 @@ class ReuseTests(CornerTestCase):
         proc, data = self.run_json('verify', 14, '--full', '--dry-run')
         self.assertEqual(data['groups'], ['standard', 'episode', 'release'])
         self.assertIn('--force', data['plan'][0]['argv'])
-        episode.write_script(self.project / 'out/part14/release/state.json', '{}')
+        episode.write_script(self.project / 'next/checks/release/state.json', '{}')
         self.assertEqual(self.run_cli('verify', 14, '--changed').returncode, 3)
 
     def test_development_job_cannot_satisfy_fresh_request(self):
@@ -141,13 +141,13 @@ class MovieTests(CornerTestCase):
     def setUp(self):
         super().setUp()
         self.part = episode.make_episode(self.project)
-        self.out = self.project / 'out/part14'
+        self.out = self.project / 'next'
         self.video = self.out / 'candidate.mp4'
         self.board = self.part / 'shots.json'
         self.board.write_text(json.dumps(dict(frames=6, shots=[
             dict(id='arrival', start=0, end=2), dict(id='turn', start=2, end=6)])))
-        self.checks = self.out / 'candidate/checks.json'
-        self.checks.parent.mkdir()
+        self.checks = self.out / 'checks/checks.json'
+        self.checks.parent.mkdir(exist_ok=True)
         self.info = dict(shots=2, frames=6, status='pass', failures=[], full_decode='pass',
                          integrated_LUFS=-15, true_peak_dBTP=-3,
                          sync_windows=[dict(delay_samples=1, correlation=.99)] * 3,
@@ -156,14 +156,14 @@ class MovieTests(CornerTestCase):
 
     def _bind(self):
         self.info['sha256'] = episode.sha(self.video)
-        (self.out / 'candidate.sha256').write_text(self.info['sha256'] + '  out/part14/candidate.mp4\n')
+        (self.out / 'candidate.sha256').write_text(self.info['sha256'] + '  next/candidate.mp4\n')
         self.checks.write_text(json.dumps(self.info))
 
     def test_selection_uses_episode_data(self):
         (self.part / 'events.json').write_text('{"events":[{"frame":1},{"frame":4}]}')
         for flags, expected in [(('--shot', 'turn'), [2, 4, 5]), (('--overview',), [1, 4]),
                                 (('--motion',), [0, 1, 3, 4, 5]), (('--frames', '2,5,0'), [0, 2, 5]),
-                                (('--contacts', '--events', 'part14/events.json'), [1, 4])]:
+                                (('--contacts', '--events', 'next/events.json'), [1, 4])]:
             with self.subTest(flags=flags):
                 proc, data = self.run_json('review', 14, *flags, '--sheet', '--dry-run')
                 self.assertEqual(proc.returncode, 0, proc.stdout)
@@ -184,7 +184,7 @@ class MovieTests(CornerTestCase):
         self.info['status'] = 'fail'
         self._bind()
         self.assertEqual(self.run_cli('evidence', 14).returncode, 3)
-        self.assertFalse((self.out / 'verification/evidence').exists())
+        self.assertFalse((self.out / 'checks/evidence').exists())
 
     def test_archives_and_guards(self):
         proc = self.run_cli('evidence', 14, '--archive-iteration', 'A')
@@ -195,33 +195,15 @@ class MovieTests(CornerTestCase):
         self.assertEqual(self.run_cli('evidence', 14, '--archive-iteration', 'A').returncode, 3)
         self.assertEqual(self.run_cli('evidence', 14, '--snapshot', '../bad').returncode, 2)
         self.assertEqual(self.run_cli('evidence', 14, '--snapshot', 'first').returncode, 0)
-        self.assertTrue((self.out / 'verification/evidence/first/report.json').is_file())
-        archived = self.run_cli('review', 14, '--movie', 'out/part14/versions/A.mp4')
+        self.assertTrue((self.out / 'checks/evidence/first/report.json').is_file())
+        archived = self.run_cli('review', 14, '--movie', 'next/versions/A.mp4')
         self.assertEqual(archived.returncode, 0, archived.stdout)
-        (self.out / 'comparisons').symlink_to(self.tmp, target_is_directory=True)
+        (self.out / 'work').mkdir(exist_ok=True)
+        (self.out / 'work/comparisons').symlink_to(self.tmp, target_is_directory=True)
         self.assertEqual(self.run_cli('review', 14, '--sheet', '--dry-run').returncode, 3)
-        (self.project / 'out/part14.mp4').write_bytes(self.video.read_bytes())
+        (self.project / 'films/part14.mp4').write_bytes(self.video.read_bytes())
         self.assertEqual(self.run_cli('evidence', 14, '--snapshot', 'post').returncode, 3)
-        self.assertEqual(self.run_cli('evidence', 14, '--report').returncode, 0)
-
-    def test_delivery_matches_the_checked_candidate(self):
-        delivery = self.out / 'delivery'
-        delivery.mkdir()
-        (self.out / 'release').mkdir()
-        approved = dict(status='ok', approved_sha256=episode.sha(self.video))
-        steps = dict(approve=approved, deliver=dict(status='ok'))
-        (self.out / 'release/state.json').write_text(json.dumps(dict(episode=14, steps=steps)))
-        master = self.out.with_suffix('.mp4')
-        master.write_bytes(self.video.read_bytes())
-        copy = delivery / master.name
-        copy.write_bytes(self.video.read_bytes())
-        (delivery / 'SHA256SUMS').write_text(episode.sha(copy) + '  part14.mp4\n')
-        args = ('evidence', 14, '--check-delivery')
-        self.assertEqual(self.run_cli(*args).returncode, 0)
-        copy.write_bytes(b'changed')
-        self.assertEqual(self.run_cli(*args).returncode, 1)
-        master.write_bytes(b'changed')
-        self.assertEqual(self.run_cli(*args).returncode, 3)
+        self.assertEqual(self.run_cli('evidence', 14, '--report').returncode, 3)
 
     @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'needs ffmpeg and ffprobe')
     def test_decode_compare_and_crop(self):

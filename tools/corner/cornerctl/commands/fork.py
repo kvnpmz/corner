@@ -11,6 +11,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+from ..config import Layout
 from ..contract import Result
 from ..errors import EnvError, RefusedError, UsageError
 
@@ -21,11 +22,7 @@ EXAMPLES = [
     ('corner fork 14 --from 13 --dry-run', 'list the copies and edit points; write nothing'),
 ]
 
-FORBIDDEN = re.compile(
-    r'storyboard|board|blocking|camera|choreograph|acting|animation|articulation|performance'
-    r'|shots|staging|script|episode|prompt|characters|reference|frozen|iterations|approved'
-    r'|audition|mix_part', re.I)
-SCRIPT_REF = re.compile(r'(?<![\w/.-])(part\d+/[\w./-]+\.(?:py|sh|json))(?![\w/.-])')
+SCRIPT_REF = re.compile(r'(?<![\w/.-])(next/[\w./-]+\.(?:py|sh))(?![\w/.-])')
 REGISTRY_LINE = re.compile(r'registry\._registered|registry\.register\(')
 VERIFY_KEYS = ('checker', 'checker_shared', 'video_check', 'video_check_deep', 'pass_prefix',
                )
@@ -33,14 +30,14 @@ VERIFY_KEYS = ('checker', 'checker_shared', 'video_check', 'video_check_deep', '
 
 def add_arguments(parser):
     parser.add_argument('episode', type=int, help='new episode number N')
-    parser.add_argument('--from', dest='source', type=int, required=True, metavar='M',
+    parser.add_argument('--from', dest='source', type=int, metavar='M',
                         help='episode whose wiring to copy')
     parser.add_argument('--dry-run', action='store_true', help='list the copies only')
     return parser
 
 
 def renumber(text, m, n):
-    """Rewrite partM, build_partM, out/partM, Part M and Part-M identifiers to N."""
+    """Renumber the archived episode identifiers."""
     text, a = re.subn(rf'(?<![A-Za-z0-9])part{m}(?!\d)', f'part{n}', text)
     text, b = re.subn(rf'(?<![A-Za-z0-9])Part([ -]){m}(?!\d)', rf'Part\g<1>{n}', text)
     return text, a + b
@@ -108,7 +105,7 @@ def sanitise_release(data, m, n):
         command = list(review.get('command') or [])
         if _inline_code(command):
             asserted += 1
-            command = ['sh', f'part{n}/run', script] + (
+            command = ['sh', 'next/run', script] + (
                 ['{master}'] if any('{master}' in str(t) for t in command) else [])
         entry = {'name': review.get('name'), 'script': script,
                  'required': bool(review.get('required', False)), 'command': command}
@@ -146,108 +143,129 @@ def _write_new(path, data, mode):
 
 
 def _plan(ctx, n, m):
-    root = ctx.project_root
+    layout = Layout(ctx.project_root)
+    folder = layout.archived(m)
+    if not folder.is_dir() or folder.resolve() != folder:
+        raise EnvError(f'archive for Part {m} not found')
     spec = ctx.cfg['fork']
-    items = []
-    for template in spec.get('files', []):
-        items.append(('file', template.format(n=m), template.format(n=n)))
-    if spec.get('release_config'):
-        items.append(('toml', spec['release_config'].format(n=m), spec['release_config'].format(n=n)))
-    for _kind, src, dst in items:
-        for rel in (src, dst):
-            parts = Path(rel).parts
-            if Path(rel).is_absolute() or '..' in parts:
-                raise UsageError(f'[fork] path must stay inside the project: {rel}')
-            if any(FORBIDDEN.search(part) for part in parts):
-                raise RefusedError(f'[fork] names {rel}; story, board, blocking, camera and '
-                                   'choreography files are never forked')
+    items = list(spec.get('files', [])) + [spec['release_config']]
     plan = []
-    for kind, src, dst in items:
-        source, dest = root / src, root / dst
-        if not source.exists():
-            plan.append({'kind': kind, 'src': src, 'dst': dst, 'action': 'absent'})
-        elif dest.exists() or dest.is_symlink():
-            plan.append({'kind': kind, 'src': src, 'dst': dst, 'action': 'kept'})
+    for dst in items:
+        target = layout.root / dst
+        name = target.name
+        if (Path(dst).parent != Path('next') or name not in
+                ('build.sh', 'run', 'storage.py', 'verify-inputs.toml', 'release.toml')):
+            raise RefusedError(f'unsafe wiring path {dst}, story files are never forked')
+        src = folder / name
+        if m <= 16:
+            src = (folder / f'build_part{m}.sh' if name == 'build.sh'
+                   else folder / f'part{m}' / name)
+        if target.exists() or target.is_symlink():
+            action = 'kept'
+        elif src.is_file() and src.resolve() == src:
+            action = 'copy'
         else:
-            plan.append({'kind': kind, 'src': src, 'dst': dst, 'action': 'copy'})
+            raise EnvError(f'missing or linked source: {src}')
+        plan.append(dict(src=str(src), dst=dst, action=action))
     return plan
 
 
-def _edit_points(root, n, m, written):
-    points = []
-    wanted = []
-    supplied = {rel for rel, text in written}
-    for rel, text in written:
-        for number, line in enumerate(text.splitlines(), 1):
-            if REGISTRY_LINE.search(line):
-                points.append(f'{rel}:{number} carries Part {m} cast registry IDs; set Part {n} cast')
-        for ref in SCRIPT_REF.findall(text):
-            if ref in supplied:
-                continue
-            if ref.startswith(f'part{n}/') and not (root / ref).exists() and ref not in wanted:
-                wanted.append(ref)
-    return points, wanted
+def _legacy(text, name, m):
+    part = f'part{m}'
+    if name == 'run':
+        return """#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export PATH=/workspace/venv/bin:$PATH OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export TMPDIR="$PWD/next/work/tmp" XDG_CACHE_HOME="$PWD/next/work/tmp/cache"
+unset LIGHT PALE OLD_CAST LABEL ROUGH SILENT PYTHONOPTIMIZE
+/workspace/venv/bin/python3 -B next/storage.py
+mkdir -p "$TMPDIR"
+export CORNER_ENGINE="$PWD/engine"
+export PYTHONPATH="$CORNER_ENGINE:$PWD/next"
+exec /workspace/venv/bin/python3 -B -P "$@"
+"""
+    if name == 'storage.py':
+        text = text.split('if __name__', 1)[0]
+        text = text.replace('root.resolve() / "out"', 'root.resolve() / "next"')
+        text = text.replace("project's out directory", "episode directory")
+        return text + """if __name__ == "__main__":
+    for name in ("next", "library/vo/cache", "library/cast"):
+        local(name)
+    for child in local("next").rglob("*"):
+        if child.is_symlink():
+            raise ValueError(f"Refusing symlink {child}")
+    if len(sys.argv) > 1:
+        output(sys.argv[1])
+"""
+    if name == 'verify-inputs.toml':
+        text = '\n'.join(line for line in text.splitlines() if not line.startswith('#')) + '\n'
+        return (text.replace('"media/cast_part{n}", "part5/lib"', '"library/cast"')
+                .replace('out/part{n}/verification/', 'next/checks/'))
+    if name == 'build.sh':
+        text = text.replace('cd "$(dirname "$0")"', 'cd "$(dirname "$0")/.."')
+        text = text.replace(f'out/{part}.mp4', f'films/{part}.mp4').replace(f'out/{part}', 'next')
+        text = text.replace('v=$o/verification', 'v=$o/checks').replace('$o/tmp', '$o/work/tmp')
+        text = text.replace(f'audio/mix_{part}.py', 'next/mix.py')
+        text = text.replace(f'audio/{part} media/{{cast_{part},{part}}}', 'next/audio next/media')
+        text = text.replace('"$o"/{comparisons,early,detail}', '"$o/work"/{comparisons,early,detail}')
+        text = text.replace('$o/early/', '$o/work/early/').replace('$v/night/look', '$o/work/look')
+        text = text.replace('--dest "$o/candidate"', '--dest "$v"')
+        return re.sub(rf'(?<![/\w]){part}\b', 'next', text)
+    return text
+
+
+def _wiring(src, name, m, n):
+    text = src.read_text()
+    if name == 'release.toml':
+        data = tomllib.loads(text)
+        if m <= 16:
+            verify = data.get('verify', {})
+            verify.pop('checker', None)
+            text = sanitise_release(data, m, n)[0]
+            return re.sub(rf'\bpart{n}\b', 'next', text)
+        return sanitise_release(data, m, n)[0]
+    if m <= 16:
+        text = _legacy(text, name, m)
+    return renumber(text, m, n)[0]
 
 
 def run(args, ctx):
-    n, m = args.episode, args.source
+    layout = Layout(ctx.project_root)
+    n, m = args.episode, args.source or layout.latest()
     if n < 1 or m < 1 or n == m:
-        raise UsageError('fork needs two different episode numbers: corner fork N --from M')
-    root = ctx.project_root
-    if not (root / f'part{m}').is_dir():
-        raise EnvError(f'part{m}/ not found in {root}', next_hint=f'corner status {m}')
-    if (root / 'out' / f'part{n}.mp4').exists():
-        raise RefusedError(f'part {n} is released (out/part{n}.mp4 exists); refusing to fork into it',
-                           next_hint=f'corner status {n}')
+        raise UsageError('fork needs two different episode numbers')
+    if layout.film(n).exists() or layout.archived(n).exists():
+        raise RefusedError(f'part {n} is released')
+    if layout.next.is_symlink() or layout.number() not in (None, n):
+        raise RefusedError('another episode is in production or next is linked')
     plan = _plan(ctx, n, m)
-    copies = [item for item in plan if item['action'] == 'copy']
-    written = []
-    lines = []
+    files = []
+    if not layout.card.exists():
+        files.append((layout.card, f'# Part {n}\n', 0o644))
     for item in plan:
-        src, dst = root / item['src'], root / item['dst']
-        if item['action'] != 'copy':
-            lines.append(f"{item['action']:6s} {item['dst']}"
-                         + (f" (Part {m} has no {item['src']})" if item['action'] == 'absent' else ''))
-            continue
-        raw = src.read_bytes()
-        if item['kind'] == 'toml':
+        if item['action'] == 'copy':
+            src = Path(item['src'])
+            dst = layout.root / item['dst']
+            files.append((dst, _wiring(src, dst.name, m, n), src.stat().st_mode & 0o777))
+    if not args.dry_run:
+        for dst, text, mode in files:
             try:
-                data = tomllib.loads(raw.decode())
-            except (UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
-                raise EnvError(f"cannot read {item['src']}: {exc}")
-            text, dropped = sanitise_release(data, m, n)
-            lines.append(f"wiring {item['dst']} (dropped: {'; '.join(dropped) or 'nothing'})")
-        else:
-            try:
-                text, count = renumber(raw.decode(), m, n)
-                if dst.name == 'run' and 'CORNER_ENGINE=' in text:
-                    text = (text.split('if test -e ', 1)[0] +
-                            'export CORNER_ENGINE="$PWD/engine"\n'
-                            f'export PYTHONPATH="$CORNER_ENGINE:$PWD/part{n}"\n'
-                            'exec /workspace/venv/bin/python3 -B -P "$@"\n')
-            except UnicodeDecodeError:
-                raise RefusedError(f"{item['src']} is not text")
-            lines.append(f"copy   {item['dst']} ({count} identifiers part{m} -> part{n})")
-        if not args.dry_run:
-            try:
-                _write_new(dst, text.encode(), src.stat().st_mode & 0o777)
-            except FileExistsError:
-                lines[-1] = f"kept   {item['dst']} (appeared while forking)"
-                item['action'] = 'kept'
-                continue
-        written.append((item['dst'], text))
-    points, wanted = _edit_points(root, n, m, written)
-    lines += [f'edit   {point}' for point in points[:3]]
+                _write_new(dst, text.encode(), mode)
+            except FileExistsError as exc:
+                raise RefusedError(f'{dst} appeared during fork, preserving it') from exc
+    points = [f'{dst.relative_to(layout.root)} carries Part {m} cast IDs'
+              for dst, text, _ in files if REGISTRY_LINE.search(text)]
+    wanted = sorted({name for _, text, _ in files for name in SCRIPT_REF.findall(text)
+                     if not (layout.root / name).exists() and name not in {i['dst'] for i in plan}})
+    lines = [f"fork {n} from {m}" + (" (dry-run)" if args.dry_run else "")]
+    lines.extend(f"{item['action']:5} {item['dst']}" for item in plan)
+    lines.extend(f'edit  {s}' for s in points)
     if wanted:
-        lines.append(f'todo   {len(wanted)} scripts the wiring runs are Part {n} work: '
-                     + ', '.join(Path(w).name for w in wanted[:6]) + (' …' if len(wanted) > 6 else ''))
-    verb = 'would copy' if args.dry_run else 'copied'
-    head = (f"fork {n} from {m}{' (dry-run)' if args.dry_run else ''}: {verb} {len(copies)} of "
-            f"{len(plan)} wiring items; story, board, blocking, cameras and choreography stay in part{m}")
+        lines.append(f'Write {len(wanted)} episode scripts including ' +
+                     ', '.join(Path(w).name for w in wanted[:5]))
     nxt = f'corner fork {n} --from {m}' if args.dry_run else f'corner verify {n} --dry-run'
-    budget = int(ctx.cfg['limits']['output_lines']) - 2
-    summary = [head] + lines[:budget - 1] + ['NEXT ' + nxt]
-    data = {'plan': plan, 'edit_points': points, 'todo': wanted, 'dry_run': args.dry_run}
-    return Result(cmd=NAME, episode=n, summary=summary, next=[nxt], data=data,
-                  extra_fields=[('copied' if not args.dry_run else 'planned', len(copies)),
-                                ('from', m)])
+    lines.append('NEXT ' + nxt)
+    data = dict(plan=plan, edit_points=points, todo=wanted, dry_run=args.dry_run)
+    return Result(cmd=NAME, episode=n, summary=lines, next=[nxt], data=data,
+                  extra_fields=[('planned' if args.dry_run else 'copied', len(files)), ('from', m)])

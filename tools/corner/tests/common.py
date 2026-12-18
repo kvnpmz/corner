@@ -21,7 +21,7 @@ class CornerTestCase(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp(prefix='corner-test-'))
         self.project = self.tmp / 'project'
         self.project.mkdir()
-        (self.project / 'out').mkdir()
+        (self.project / 'films').mkdir()
         shutil.copy(FIXTURES / 'fake_check.py', self.tmp / 'fake_check.py')
         self.cfg = self.tmp / 'corner.toml'
         self._write_config()
@@ -35,7 +35,7 @@ root = "{self.project}"
 venv_python = "{VENV_PY}"
 checker = "{self.tmp / 'fake_check.py'}"
 release_tool = "/workspace/tools/corner/release/corner-release"
-wrapper = "build_part{{n}}.sh"
+wrapper = "next/build.sh"
 repo_map = "repo_map.py"
 
 [limits]
@@ -85,8 +85,10 @@ raea = "{self.tmp / 'missing-raea'}"
         return proc, data
 
     def install_fake_build(self, episode=12):
-        dest = self.project / f'build_part{episode}.sh'
-        shutil.copy(FIXTURES / 'fake_build.sh', dest)
+        dest = self.project / f'next/build.sh'
+        dest.parent.mkdir(exist_ok=True)
+        (dest.parent / 'EPISODE.md').write_text(f'# Part {episode}\n')
+        shutil.copy(FIXTURES / 'fake_build.sh' , dest)
         return dest
 
     def make_goose_db(self, sessions, messages):

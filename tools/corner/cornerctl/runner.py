@@ -1,5 +1,7 @@
 """Background job runner for corner build and check."""
 
+from .config import Layout
+
 import fcntl
 import json
 import os
@@ -110,8 +112,8 @@ def _build_env(cfg):
 
 
 def _log_location(project, episode, kind, cfg):
-    out_part = project / 'out' / f'part{episode}'
-    cli_dir = out_part / 'cli'
+    out_part = Layout(project).next
+    cli_dir = Layout(project).checks / 'cli'
     try:
         if out_part.is_dir():
             cli_dir.mkdir(parents=True, exist_ok=True)
@@ -143,15 +145,15 @@ def _scan_log(path):
 
 
 def _artifacts(project, episode):
-    out_part = project / 'out' / f'part{episode}'
+    out_part = Layout(project).next
     found = {}
     for name in ('candidate.mp4', 'candidate.sha256', 'contact_sheet.jpg'):
         path = out_part / name
         if path.is_file():
             try:
-                found[f'out/part{episode}/{name}'] = path.stat().st_size
+                found[f'next/{name}'] = path.stat().st_size
             except OSError:
-                found[f'out/part{episode}/{name}'] = 0
+                found[f'next/{name}'] = 0
     return found
 
 
@@ -241,9 +243,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
 
     summary = summary[:budget]
     result = Result(cmd=kind, episode=episode, summary=summary, code=code,
-                    token=token, artifacts={k: str(project / 'out' /
-                                                  f'part{episode}' /
-                                                  Path(k).name) for k in artifacts},
+                    token=token, artifacts={k: str(project / k) for k in artifacts},
                     errors=errors, next=next_hints, log=str(log_path))
     return result
 
@@ -261,10 +261,10 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
     cfg = ctx.cfg
     project = ctx.project_root
     budget = int(max_lines or cfg['limits']['output_lines']) - 1
-    master = project / 'out' / f'part{episode}.mp4'
+    master = Layout(project).film(episode)
     if master.exists():
         raise RefusedError(
-            f"part {episode} is released (out/part{episode}.mp4 exists); refusing to run {kind}",
+            f"part {episode} is released (films/part{episode}.mp4 exists); refusing to run {kind}",
             next_hint=f"corner status {episode}")
     if dry_run:
         summary = [

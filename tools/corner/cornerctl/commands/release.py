@@ -66,7 +66,7 @@ def preflight_result(ctx, n, sha=None):
     if report['stage'] == 'released':
         nxt = f'corner status {n} --brief'
         return Result(cmd=NAME, episode=n, summary=[
-            f'preflight part {n}: already released (all {len(facts["release_steps_ok"])} steps recorded)',
+            f'preflight part {n}: already released',
             'NEXT ' + nxt], next=[nxt], data={'preflight': report},
             extra_fields=[('preflight', 'released')])
     failures = [f for f in report['findings'] if f['level'] == 'fail']

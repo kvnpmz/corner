@@ -1,5 +1,7 @@
 """prompt commands for planning, production, iteration and release."""
 
+from ..config import Layout
+
 import re
 from pathlib import Path
 
@@ -20,18 +22,18 @@ EXAMPLES = [
 TEMPLATES = {
     'plan': 'Plan The Corner Part {N}, following {ROOT}/PLAN_NEXT.md to the letter.',
     'produce': (
-        'Make The Corner Part {N} by following {ROOT}/part{N}/PROMPT.md to the '
+        'Make The Corner Part {N} by following {ROOT}/next/PROMPT.md to the '
         'letter, working autonomously until the checked full-resolution review '
         'candidate is ready, then stop for my explicit SHA-256 approval.'),
     'iterate': (
         'Continue Part {N} as one more Tier 1 iteration only. Apply these notes: '
         '{NOTES} Then re-render the candidate, refresh candidate.sha256, record '
-        'findings in out/part{N}/verification/review-notes.txt and stop at the '
+        'findings in next/checks/review-notes.txt and stop at the '
         'gate. Do not promote, deliver or edit FILMMAKING.md or '
         'PLAN_NEXT.md.'),
     'release': (
         'I approve Part {N} for release, SHA-256 {SHA}. Verify it, then complete '
-        'Tier 2 exactly as part{N}/PROMPT.md specifies.'),
+        'Tier 2 exactly as next/PROMPT.md specifies.'),
 }
 
 
@@ -95,30 +97,30 @@ def run(args, ctx):
         if not SHA_RE.match(sha):
             raise RefusedError('--sha must be exactly 64 hex characters',
                                next_hint=f"corner prompt release {n} --sha <sha>")
-        sidecar = ctx.project_root / 'out' / f'part{n}' / 'candidate.sha256'
+        sidecar = Layout(ctx.project_root).sidecar
         if not sidecar.is_file():
-            raise RefusedError(f'candidate sidecar is missing: out/part{n}/candidate.sha256',
+            raise RefusedError(f'candidate sidecar is missing: next/candidate.sha256',
                                next_hint=f"corner build {n} candidate")
         recorded, _rel = sidecar_parts(sidecar)
         if sha != recorded:
             raise RefusedError(
-                f'--sha {sha[:12]}… does not match out/part{n}/candidate.sha256 '
+                f'--sha {sha[:12]}… does not match next/candidate.sha256 '
                 f'({(recorded or "missing")[:12]}…)')
         text = _template('release').format(N=n, SHA=sha)
     else:
         raise UsageError(f'unknown prompt kind: {kind}')
 
     if kind in ('produce', 'iterate') and n >= 16:
-        previous = ctx.project_root / f'out/part{n - 1}/release/state.json'
+        previous = Layout(ctx.project_root).film(n - 1)
         if previous.is_file():
             text += (f' Run corner ratchet {n} on the checked candidate. Include any useful '
                      'comparison in the existing review notes. Stop for explicit approval '
                      'of the exact SHA-256.')
     summary = [text]
     extra_fields = []
-    brief = ctx.project_root / f'part{n}' / 'PROMPT.md'
+    brief = Layout(ctx.project_root).next / 'PROMPT.md'
     if kind in ('produce', 'iterate') and not brief.is_file():
-        summary.append(f"WARNING brief missing: part{n}/PROMPT.md does not exist yet")
+        summary.append(f"WARNING brief missing: next/PROMPT.md does not exist yet")
         extra_fields.append(('brief', 'missing'))
     data = {'kind': kind, 'prompt': text}
     if kind == 'release':

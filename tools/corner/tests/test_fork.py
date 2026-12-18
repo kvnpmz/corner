@@ -75,7 +75,10 @@ CONTENT = {
 class ForkTests(CornerTestCase):
     def setUp(self):
         super().setUp()
-        root = self.project
+        root = self.tmp / 'archive/corner/part13'
+        self.original = root
+        episode.write_script(root / 'part13/verify-inputs.toml', '')
+        (self.project / 'films/part13.mp4').touch()
         episode.write_script(root / 'build_part13.sh', WRAPPER, 0o755)
         episode.write_script(root / 'part13/run', RUN, 0o755)
         episode.write_script(root / 'part13/storage.py', 'ROOT = "part13"\n')
@@ -92,41 +95,56 @@ class ForkTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 15)
-        self.assertIn('fork 14 from 13 (dry-run): would copy 4 of 4 wiring items', lines[0])
-        self.assertIn('story, board, blocking, cameras and choreography stay in part13', lines[0])
+        self.assertIn('fork 14 from 13 (dry-run)', lines[0])
         self.assertIn('NEXT corner fork 14 --from 13', proc.stdout)
-        self.assertFalse((self.project / 'part14').exists())
-        self.assertFalse((self.project / 'build_part14.sh').exists())
+        self.assertFalse((self.project / 'next').exists())
+        self.assertFalse((self.project / 'next/build.sh').exists())
 
     def test_fork_copies_wiring_and_renumbers(self):
         proc = self.run_cli('fork', '14', '--from', '13')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertLessEqual(len(proc.stdout.strip().splitlines()), 15)
-        self.assertIn('copied 4 of 4 wiring items', proc.stdout)
         self.assertIn('NEXT corner verify 14 --dry-run', proc.stdout)
-        wrapper = (self.project / 'build_part14.sh').read_text()
-        self.assertIn('o=out/part14', wrapper)
-        self.assertIn('run(){ sh part14/run "$@"; }', wrapper)
+        wrapper = (self.project / 'next/build.sh').read_text()
+        self.assertIn('o=next', wrapper)
+        self.assertIn('run(){ sh next/run "$@"; }', wrapper)
         self.assertIn('Part 14 wrapper', wrapper)
         self.assertNotIn('part13', wrapper)
-        self.assertTrue(os.access(self.project / 'build_part14.sh', os.X_OK))
-        self.assertTrue(os.access(self.project / 'part14/run', os.X_OK))
-        self.assertIn('edit   build_part14.sh:6 carries Part 13 cast registry IDs', proc.stdout)
-        self.assertIn('todo   4 scripts the wiring runs are Part 14 work: cut.py, play.py, '
-                      'gates.py, opening.py', proc.stdout)
+        self.assertTrue(os.access(self.project / 'next/build.sh', os.X_OK))
+        self.assertTrue(os.access(self.project / 'next/run', os.X_OK))
+        self.assertIn('next/build.sh carries Part 13 cast IDs', proc.stdout)
+        self.assertIn('Write 4 episode scripts', proc.stdout)
+        self.assertEqual('# Part 14', (self.project / 'next/EPISODE.md').read_text().strip())
+
+    def test_new_layout_uses_latest_archive(self):
+        self.run_cli('fork', 14)
+        src = self.tmp / 'archive/corner/part17'
+        (self.project / 'next').rename(src)
+        (self.project / 'films/part17.mp4').touch()
+        (src / 'storage.py').write_text('TITLE = "Part 17"')
+        proc = self.run_cli('fork', 18)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn('Part 18', (self.project / 'next/storage.py').read_text())
+        self.assertIn('Part 17', (src / 'storage.py').read_text())
+        self.assertEqual(self.run_cli('fork', 19).returncode, 3)
+
+    def test_missing_wiring_writes_nothing(self):
+        (self.original / 'part13/run').unlink()
+        self.assertEqual(self.run_cli('fork', 14).returncode, 4)
+        self.assertFalse((self.project / 'next').exists())
 
     def test_never_copies_content(self):
         self.run_cli('fork', '14', '--from', '13')
-        copied = set(self.tree('part14'))
-        self.assertEqual(copied, {'run', 'storage.py', 'release.toml'})
+        copied = set(self.tree('next'))
+        self.assertEqual(copied, {'run', 'storage.py', 'release.toml', 'verify-inputs.toml', 'build.sh', 'EPISODE.md'})
         for rel in CONTENT:
-            self.assertFalse((self.project / rel.replace('part13', 'part14')).exists(), rel)
-        self.assertEqual((self.project / 'part13/release.toml').read_text(), RELEASE)
-        self.assertEqual((self.project / 'build_part13.sh').read_text(), WRAPPER)
+            self.assertFalse((self.project / rel.replace('part13', 'next')).exists(), rel)
+        self.assertEqual((self.original / 'part13/release.toml').read_text(), RELEASE)
+        self.assertEqual((self.original / 'build_part13.sh').read_text(), WRAPPER)
 
     def test_release_toml_keeps_wiring_drops_assertions(self):
         proc = self.run_cli('fork', '14', '--from', '13')
-        text = (self.project / 'part14/release.toml').read_text()
+        text = (self.project / 'next/release.toml').read_text()
         data = tomllib.loads(text)
         self.assertNotIn('episode', data)
         self.assertNotIn('notes', data)
@@ -134,27 +152,26 @@ class ForkTests(CornerTestCase):
         self.assertNotIn('engine_check', data['verify'])
         self.assertEqual(data['verify']['checker_shared'], '')
         self.assertEqual(data['verify']['video_check'],
-                         ['sh', 'part14/run', '{checker}', 'part14', '--root', '{root}', '--force'])
+                         ['sh', 'next/run', '{checker}', 'next', '--root', '{root}', '--force'])
         reviews = {r['name']: r for r in data['verify']['reviews']}
-        self.assertEqual(reviews['gates']['command'], ['sh', 'part14/run', 'part14/gates.py'])
+        self.assertEqual(reviews['gates']['command'], ['sh', 'next/run', 'next/gates.py'])
         self.assertEqual(reviews['opening']['command'],
-                         ['sh', 'part14/run', 'part14/opening.py', '{master}'])
+                         ['sh', 'next/run', 'next/opening.py', '{master}'])
         self.assertNotIn('pack', data)
         self.assertNotIn('rebuild', data)
         self.assertNotIn('Some Title', text)
         self.assertNotIn("['takes'] == 25", text)
-        self.assertIn('dropped: ', proc.stdout)
 
     def test_existing_files_are_kept(self):
-        episode.write_script(self.project / 'part14/run', 'mine\n', 0o755)
+        episode.write_script(self.project / 'next/run', 'mine\n', 0o755)
         proc = self.run_cli('fork', '14', '--from', '13')
         self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertEqual((self.project / 'part14/run').read_text(), 'mine\n')
-        self.assertIn('kept   part14/run', proc.stdout)
-        self.assertIn('copied 3 of 4', proc.stdout)
+        self.assertEqual((self.project / 'next/run').read_text(), 'mine\n')
+        self.assertIn('kept  next/run', proc.stdout)
+        self.assertIn('copy  next/build.sh', proc.stdout)
         again = self.run_cli('fork', '14', '--from', '13')
         self.assertEqual(again.returncode, 0)
-        self.assertIn('copied 0 of 4', again.stdout)
+        self.assertNotIn('copy  next/', again.stdout)
 
     def test_forked_episode_has_a_verify_plan(self):
         self.run_cli('fork', '14', '--from', '13')
@@ -164,19 +181,19 @@ class ForkTests(CornerTestCase):
         self.assertIn('test_preflight', absent)
 
     def test_refuses_story_paths_in_config(self):
-        self.cfg.write_text(self.cfg.read_text() + '\n[fork]\nfiles = ["part{n}/storyboard/STORYBOARD.md"]\n')
+        self.cfg.write_text(self.cfg.read_text() + '\n[fork]\nfiles = ["next/storyboard/STORYBOARD.md"]\n')
         proc = self.run_cli('fork', '14', '--from', '13')
         self.assertEqual(proc.returncode, 3)
         self.assertIn('never forked', proc.stdout)
-        self.assertFalse((self.project / 'part14').exists())
+        self.assertFalse((self.project / 'next').exists())
 
     def test_usage_and_guards(self):
         same = self.run_cli('fork', '13', '--from', '13')
         self.assertEqual(same.returncode, 2)
         missing = self.run_cli('fork', '15', '--from', '9')
         self.assertEqual(missing.returncode, 4)
-        self.assertIn('part9/ not found', missing.stdout)
-        episode.write_script(self.project / 'out/part14.mp4', 'master')
+        self.assertIn('Part 9 not found', missing.stdout)
+        episode.write_script(self.project / 'films/part14.mp4', 'master')
         released = self.run_cli('fork', '14', '--from', '13')
         self.assertEqual(released.returncode, 3)
         self.assertIn('part 14 is released', released.stdout)

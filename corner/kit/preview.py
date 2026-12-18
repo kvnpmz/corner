@@ -9,7 +9,7 @@ Flat per-face shading, ambient 0.86 + one key + a weak fill, NO specular anywher
 texture sampling: the same rendering model the era used, which is why a preview from here and a
 frame from raea agree about the face.
 
-usage: python3 kit/preview.py --glb media/cast/carl.glb --shot bust --out stills/carl.png
+usage: python3 kit/preview.py --glb library/cast_old/carl.glb --shot bust --out stills/carl.png
 """
 import argparse
 import math

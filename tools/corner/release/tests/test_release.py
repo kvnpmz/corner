@@ -17,6 +17,8 @@ PY = sys.executable
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cornerrelease.config import DEFAULTS, load
 from cornerrelease.paths import Project
+sys.path.insert(0, str(TOOL.parents[1] / "tests"))
+from measurements import evidence
 
 WRAPPER = """#!/bin/sh
 set -eu
@@ -24,36 +26,36 @@ cd "$(dirname "$0")/.."
 export PATH=/workspace/venv/bin:$PATH
 export PYTHONDONTWRITEBYTECODE=1
 export CORNER_ENGINE="$PWD/engine"
-export PYTHONPATH="$CORNER_ENGINE:$PWD/part12"
+export PYTHONPATH="$CORNER_ENGINE:$PWD/next"
 exec python3 -B -P "$@"
 """
 
 BUILD = """#!/bin/bash
 set -euo pipefail
-cd "$(dirname "$0")"
-mkdir -p out/part12
-cp part12/source.bin out/part12/candidate.mp4
-sha256sum out/part12/candidate.mp4 > out/part12/candidate.sha256
+cd "$(dirname "$0")/.."
+mkdir -p next
+cp next/source.bin next/candidate.mp4
+sha256sum next/candidate.mp4 > next/candidate.sha256
 """
 
 CONFIG = """[verify]
-checker = "part12/fake_check.py"
+checker = "next/fake_check.py"
 checker_shared = ""
-video_check = ["sh", "part12/run", "{checker}", "{ep}", "--root", ".", "--force"]
-video_check_deep = ["sh", "part12/run", "{checker}", "{ep}", "--root", ".", "--force", "--deep"]
-engine_check = ["sh", "part12/run", "engine/check.py", "part12", "{master}"]
-pass_prefix = "PASS part12 "
+video_check = ["sh", "next/run", "{checker}", "next", "--root", ".", "--force"]
+video_check_deep = ["sh", "next/run", "{checker}", "next", "--root", ".", "--force", "--deep"]
+engine_check = ["sh", "next/run", "engine/check.py", "next", "{master}"]
+pass_prefix = "PASS next "
 
 [[verify.reviews]]
 name = "gates"
-script = "part12/gates.py"
-command = ["sh", "part12/run", "part12/gates.py"]
+script = "next/gates.py"
+command = ["sh", "next/run", "next/gates.py"]
 required = true
 
 [[verify.reviews]]
 name = "master"
-script = "part12/review.py"
-command = ["sh", "part12/run", "part12/review.py", "{master}"]
+script = "next/review.py"
+command = ["sh", "next/run", "next/review.py", "{master}"]
 required = true
 """
 
@@ -67,7 +69,10 @@ def sha_file(path):
 
 
 def make_root():
-    root = Path(tempfile.mkdtemp(dir="/var/tmp", prefix="corner-release-test-"))
+    root = Path(tempfile.mkdtemp(dir="/var/tmp", prefix="corner-release-test-")) / "corner"
+    root.mkdir()
+    (root / "films").mkdir()
+    (root / ".gitignore").write_text("next/candidate.*\nnext/checks/\nnext/work/\nnext/media/\n")
     engine = root / "engine"
     engine.mkdir()
     (engine / "registry.py").write_text("def lookup(key):\n    return key\n")
@@ -75,14 +80,14 @@ def make_root():
         "import sys\n\ndef main():\n    print('PASS', sys.argv[1], 'fake engine check')\n\n"
         "if __name__ == '__main__':\n    main()\n"
     )
-    part = root / "part12"
+    part = root / "next"
     part.mkdir()
     (part / "SCRIPT.md").write_text("# The Test Room\n\nA small synthetic episode.\n")
     (part / "approved.json").write_text("{}\n")
     (part / "requirements.txt").write_text("")
     (part / "source.bin").write_bytes(b"THE APPROVED MASTER BYTES\n")
     (part / "gates.py").write_text("print('PASS gates')\n")
-    (part / "fake_check.py").write_text("print('PASS part12 fake video check')\n")
+    (part / "fake_check.py").write_text("print('PASS next fake video check')\n")
     (part / "review.py").write_text(
         "import sys\nfrom pathlib import Path\nassert Path(sys.argv[1]).is_file(), sys.argv[1]\n"
         "print('PASS review', sys.argv[1])\n"
@@ -90,19 +95,19 @@ def make_root():
     (part / "run").write_text(WRAPPER)
     (part / "run").chmod(0o755)
     (part / "release.toml").write_text(CONFIG)
-    build = root / "build_part12.sh"
+    build = root / "next/build.sh"
     build.write_text(BUILD)
     build.chmod(0o755)
 
-    out = root / "out" / "part12"
-    out.mkdir(parents=True)
+    out = root / "next"
+    (part / "EPISODE.md").write_text("# Part 12\n")
     master = b"THE APPROVED MASTER BYTES\n"
     (out / "candidate.mp4").write_bytes(master)
     digest = sha_bytes(master)
-    (out / "candidate.sha256").write_text(f"{digest}  out/part12/candidate.mp4\n")
+    (out / "candidate.sha256").write_text(f"{digest}  next/candidate.mp4\n")
     (out / "captions.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nTest\n")
-    verification = out / "verification"
-    verification.mkdir()
+    verification = out / "checks"
+    evidence(out, digest, master)
     manifest = {
         path.relative_to(engine).as_posix(): sha_file(path)
         for path in sorted(engine.rglob("*"))
@@ -113,7 +118,9 @@ def make_root():
     (root / "PLAN_NEXT.md").write_text("Plan The Test Room Part 12. Then continue.\n")
     (root / "PROMPT_TEMPLATE.md").write_text("template\n")
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-    subprocess.run(["git", "add", "engine", "part12", "build_part12.sh"], cwd=root, check=True)
+    subprocess.run(["git", "config", "user.name", "test"], cwd=root, check=True)
+    subprocess.run(["git", "config", "user.email", "test@localhost"], cwd=root, check=True)
+    subprocess.run(["git", "add", ".gitignore", "engine", "next"], cwd=root, check=True)
     subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@localhost",
                     "commit", "-qm", "episode"], cwd=root, check=True)
     return root, digest
@@ -131,7 +138,7 @@ def cleanup(root):
                 os.chmod(Path(base) / name, 0o644)
             except OSError:
                 pass
-    shutil.rmtree(root, ignore_errors=True)
+    shutil.rmtree(root.parent, ignore_errors=True)
 
 
 class ReleaseTest(unittest.TestCase):
@@ -157,19 +164,72 @@ class ReleaseTest(unittest.TestCase):
         self.run_step("verify", "--sha", self.sha)
         output = self.run_step("guides", "--sha", self.sha, expect=10)
         self.assertIn("next: edit", output)
+        self.finish_card()
+
+    def finish_card(self):
+        card = self.root / "next/EPISODE.md"
+        card.write_text(card.read_text().replace("TODO", "fact"))
         film = self.root / "FILMMAKING.md"
         film.write_text(
             film.read_text()
-            + f"\nMaster SHA-256 {self.sha}.\nScript part12/SCRIPT.md, ending on frame 7.\n"
+            + f"\nMaster SHA-256 {self.sha}.\nScript ../archive/corner/part12/SCRIPT.md, ending on frame 7.\n"
         )
 
     def test_full_release(self):
         self.release_to_guides()
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
-        self.assertIn(commit, (self.root / "part12/EPISODE.md").read_text())
+        self.assertIn(commit, (self.root / "next/EPISODE.md").read_text())
+        subprocess.run(["git", "add", "PROMPT_TEMPLATE.md"], cwd=self.root, check=True)
+        for path in ("work/temp", "checks/still.jpg", "media/texture.png"):
+            item = self.root / "next" / path
+            item.parent.mkdir(exist_ok=True)
+            item.touch()
         self.assertIn("DELIVERED", self.run_tool("--sha", self.sha))
-        self.assertEqual(sha_file(self.root / "out/part12.mp4"), self.sha)
+        self.assertEqual(sha_file(self.root / "films/part12.mp4"), self.sha)
+        archive = self.root.parent / "archive/corner/part12"
+        self.assertFalse((self.root / "next").exists())
+        self.assertTrue((archive / "media/texture.png").exists())
+        for name in ("work", "checks/still.jpg", "candidate.mp4", "EPISODE.md"):
+            self.assertFalse((archive / name).exists())
+        self.assertIn("released", self.run_tool("--status"))
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
+        self.assertEqual("PROMPT_TEMPLATE.md", git("diff", "--cached", "--name-only"))
+        self.assertEqual("", git("status", "--porcelain", "--", "next", "films"))
+        self.assertEqual(3, len(git("ls-files", "films").splitlines()))
+        self.assertIn(commit, git("show", "HEAD:films/part12.md"))
+        from cornerctl.ratchet import baseline
+        self.assertEqual(self.sha, baseline(self.root, 12)["sha256"])
         self.run_tool("--sha", self.sha, expect=3)
+
+    def test_ship_preserves_existing_files_and_episode(self):
+        self.release_to_guides()
+        card = self.root / "films/part12.md"
+        card.write_text("mine")
+        self.run_tool("--sha", self.sha, expect=3)
+        self.assertEqual(card.read_text(), "mine")
+        self.assertTrue((self.root / "next/candidate.mp4").is_file())
+        self.assertFalse((self.root / "films/part12.mp4").exists())
+
+    def test_commit_failure_keeps_inputs(self):
+        self.release_to_guides()
+        hook = self.root / ".git/hooks/pre-commit"
+        hook.write_text("#!/bin/sh\nexit 1\n")
+        hook.chmod(0o755)
+        self.run_tool("--sha", self.sha, expect=3)
+        self.assertEqual([], list((self.root / "films").iterdir()))
+        self.assertTrue((self.root / "next/candidate.mp4").is_file())
+
+    def test_ship_checks_episode_number_and_measurements(self):
+        self.release_to_guides()
+        card = self.root / "next/EPISODE.md"
+        text = card.read_text()
+        card.write_text("# Part 13")
+        self.run_tool("--sha", self.sha, expect=3)
+        card.write_text(text)
+        (self.root / "next/checks/checks.json").write_text("{}")
+        self.run_tool("--sha", self.sha, expect=3)
+        self.assertEqual([], list((self.root / "films").iterdir()))
 
     def test_promote_needs_approval(self):
         self.run_step("promote", "--sha", self.sha, expect=3)
@@ -181,11 +241,11 @@ class ReleaseTest(unittest.TestCase):
 
     def test_modified_candidate_blocks_delivery(self):
         self.release_to_guides()
-        (self.root / "out/part12/candidate.mp4").write_bytes(b"changed")
+        (self.root / "next/candidate.mp4").write_bytes(b"changed")
         self.run_tool("--sha", self.sha, expect=3)
 
     def test_detach_start_failure_is_an_environment_error(self):
-        logs = self.root / "out" / "part12" / "release" / "logs"
+        logs = self.root / "next/checks/release" / "logs"
         logs.parent.mkdir(parents=True)
         logs.write_text("not a directory\n")
         output = self.run_tool("--sha", self.sha, "--detach", expect=4)
@@ -198,9 +258,9 @@ class ReleaseTest(unittest.TestCase):
         self.assertIn("refused", output.lower())
 
     def test_existing_different_master_refuses(self):
-        (self.root / "out" / "part12.mp4").write_bytes(b"A DIFFERENT MASTER\n")
+        (self.root / "films/part12.mp4").write_bytes(b"A DIFFERENT MASTER\n")
         output = self.run_step("promote", "--sha", self.sha, expect=3)
-        self.assertIn("already exists", output)
+        self.assertIn("already released", output)
 
     def test_second_release_refuses_while_locked(self):
         import fcntl
@@ -296,9 +356,9 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(payload["steps"], {})
 
     def test_defaults_use_the_episode_directory(self):
-        self.assertIn("part{n}", DEFAULTS["verify"]["video_check"])
+        self.assertIn("next", DEFAULTS["verify"]["video_check"])
         self.assertNotIn("{ep}", DEFAULTS["verify"]["video_check"])
-        self.assertIn("part{n}", DEFAULTS["verify"]["video_check_deep"])
+        self.assertIn("next", DEFAULTS["verify"]["video_check_deep"])
 
     def test_resume_after_guides_requires_the_edits(self):
         self.run_step("approve", "--sha", self.sha)
@@ -308,7 +368,8 @@ class ReleaseTest(unittest.TestCase):
         output = self.run_tool("--from", "deliver", "--until", "deliver", "--sha", self.sha, expect=1)
         self.assertIn("FILMMAKING.md does not mention", output)
         film = self.root / "FILMMAKING.md"
-        film.write_text(film.read_text() + f"\n{self.sha}\npart12/SCRIPT.md\n")
+        film.write_text(film.read_text() + f"\n{self.sha}\n../archive/corner/part12/SCRIPT.md\n")
+        self.finish_card()
         output = self.run_tool("--from", "deliver", "--until", "deliver", "--sha", self.sha)
         self.assertIn("DELIVERED", output)
 
@@ -316,9 +377,9 @@ class ReleaseTest(unittest.TestCase):
         output = self.run_tool("--dry-run", "--sha", self.sha)
         self.assertIn("PLAN", output)
         self.assertIn("RESULT ok", output)
-        self.assertFalse((self.root / "out" / "part12.mp4").exists())
-        self.assertFalse((self.root / "part12" / "EPISODE.md").exists())
-        self.assertFalse((self.root / "out" / "part12" / "release" / "state.json").exists())
+        self.assertFalse((self.root / "films/part12.mp4").exists())
+        self.assertEqual("# Part 12\n", (self.root / "next/EPISODE.md").read_text())
+        self.assertFalse((self.root / "next/checks/release" / "state.json").exists())
 
     def test_json_output_is_one_object(self):
         output = self.run_step("approve", "--sha", self.sha, "--json")

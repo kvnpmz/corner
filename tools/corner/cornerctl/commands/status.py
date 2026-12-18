@@ -1,5 +1,7 @@
 """status command: read-only episode stage and live agent digest."""
 
+from ..config import Layout
+
 import json
 import os
 import re
@@ -23,7 +25,7 @@ EXAMPLES = [
 ]
 
 SHA_IN_CARD = re.compile(r'SHA-256[^0-9a-fA-F]{0,20}([0-9a-fA-F]{64})')
-BUILD_RE = re.compile(r'build_part(\d+)\b|part(\d+)/(?:run|play\.py|print\.py|tmp/iterate)|out/part(\d+)/')
+BUILD_RE = re.compile(r'next/(?:build[.]sh|run|play[.]py|print[.]py|work/iterate)')
 
 
 def add_arguments(parser):
@@ -39,32 +41,13 @@ def add_arguments(parser):
 def episode_to_analyse(project, requested):
     if requested is not None:
         return int(requested)
-    candidates = []
-    for entry in project.glob('part*'):
-        m = re.fullmatch(r'part(\d+)', entry.name)
-        if m and entry.is_dir():
-            candidates.append(int(m.group(1)))
-    for entry in (project / 'out').glob('part*'):
-        m = re.fullmatch(r'part(\d+)', entry.name)
-        if m and entry.is_dir():
-            candidates.append(int(m.group(1)))
-    return max(candidates) if candidates else 1
+    layout = Layout(project)
+    return layout.number() or layout.latest() or 1
 
 
 def expected_master_sha(project, n):
-    state = project / 'out' / f'part{n}' / 'release' / 'state.json'
-    if state.is_file():
-        try:
-            data = json.loads(state.read_text())
-            steps = data.get('steps') or {}
-            for key in ('approve', 'promote'):
-                value = (steps.get(key) or {}).get('approved_sha256') or \
-                        (steps.get(key) or {}).get('master_sha256')
-                if value and SHA_RE.match(value):
-                    return value.lower(), 'release state'
-        except (OSError, ValueError):
-            pass
-    card = project / f'part{n}' / 'EPISODE.md'
+    layout = Layout(project)
+    card = layout.released_card(n)
     if card.is_file():
         try:
             match = SHA_IN_CARD.search(card.read_text(errors='replace'))
@@ -72,11 +55,6 @@ def expected_master_sha(project, n):
                 return match.group(1).lower(), 'EPISODE card'
         except OSError:
             pass
-    sidecar = project / 'out' / f'part{n}' / 'candidate.sha256'
-    if sidecar.is_file():
-        sha, _rel = sidecar_parts(sidecar)
-        if sha and SHA_RE.match(sha):
-            return sha, 'candidate sidecar'
     return None, None
 
 
@@ -141,8 +119,7 @@ def _processes_for(n, project):
         match = BUILD_RE.search(cmd)
         if not match:
             continue
-        num = next((g for g in match.groups() if g), None)
-        if num != str(n) or 'corner status' in cmd:
+        if Layout(project).number() != n or 'corner status' in cmd:
             continue
         try:
             cwd = os.readlink(entry / 'cwd')
@@ -205,10 +182,11 @@ def _agent_for(n, cfg):
 
 def _detect(n, ctx):
     project = ctx.project_root
-    out_part = project / 'out' / f'part{n}'
-    part_dir = project / f'part{n}'
-    master = project / 'out' / f'part{n}.mp4'
-    delivery = out_part / 'delivery'
+    layout = Layout(project)
+    active = layout.number() == n
+    out_part = part_dir = layout.next if active else layout.archived(n)
+    master = layout.film(n)
+    delivery = layout.record(n)
     candidate = out_part / 'candidate.mp4'
     sidecar = out_part / 'candidate.sha256'
 
@@ -223,9 +201,9 @@ def _detect(n, ctx):
         candidate_sha = real
         candidate_ok = bool(sidecar_sha and sidecar_sha == real)
 
-    if master.exists() and delivery.is_dir():
+    if master.exists():
         stage = 'released'
-    elif (out_part / 'release/state.json').exists():
+    elif active and (layout.release / 'state.json').exists():
         stage = 'releasing'
     elif candidate_ok and (agent is None or agent.get('complete')):
         stage = 'candidate-ready'
@@ -257,7 +235,7 @@ def _next_hint(n, project, stage, verify=None):
             return f'before rendering: corner verify {n} --only standard,episode'
     hints = {
         'releasing': f"watch the release: corner status {n}; or corner release {n} --sha <sha>",
-        'candidate-ready': f"review out/part{n}/candidate.mp4, then corner prompt release {n} --sha <sha>",
+        'candidate-ready': f"review next/candidate.mp4, then corner prompt release {n} --sha <sha>",
         'building': f"wait: rerun the build command or corner status {n}",
         'in-production': f"render the candidate: corner build {n} candidate",
         'planned': f"start production: corner prompt produce {n}",
@@ -266,8 +244,7 @@ def _next_hint(n, project, stage, verify=None):
     next_hint = hints.get(stage, f"corner status {n}")
     if stage == 'released':
         next_n = n + 1
-        next_exists = ((project / f'part{next_n}').is_dir()
-                       or (project / 'out' / f'part{next_n}').is_dir())
+        next_exists = Layout(project).number() == next_n
         if next_exists:
             next_hint = f"already released; next: corner status {next_n}"
         else:
@@ -293,33 +270,22 @@ def _render(n, ctx, state):
         actual = sha256_file(master)
         if expected:
             verdict = 'verified' if actual == expected else 'MISMATCH'
-            line = (f"Master out/part{n}.mp4 {size} bytes SHA-256 {actual} {verdict}"
+            line = (f"Master films/part{n}.mp4 {size} bytes SHA-256 {actual} {verdict}"
                     f" ({source})")
         else:
-            line = f"Master out/part{n}.mp4 {size} bytes SHA-256 {actual} unverified"
+            line = f"Master films/part{n}.mp4 {size} bytes SHA-256 {actual} unverified"
         summary.append(line)
         details['master'] = {'path': str(master), 'bytes': size, 'sha256': actual,
                              'expected': expected, 'verified': expected == actual if expected else None,
                              'source': source}
-        sums = delivery / 'SHA256SUMS'
-        summary.append(
-            f"Delivery out/part{n}/delivery present" +
-            ("; SHA256SUMS present" if sums.is_file() else "; SHA256SUMS MISSING"))
-        details['delivery'] = {'path': str(delivery), 'present': True,
-                               'sha256sums': sums.is_file()}
-        if candidate.is_file():
-            summary.append(
-                f"Candidate out/part{n}/candidate.mp4 SHA {str(state['candidate_sha'])[:16]}… sidecar {'ok' if state['candidate_ok'] else 'missing/mismatch'}")
-            details['candidate'] = {'path': str(candidate),
-                                    'sidecar_ok': state['candidate_ok'],
-                                    'sha256': state['candidate_sha']}
+        details['checks'] = {'path': str(delivery), 'present': delivery.is_file()}
     elif stage == 'releasing':
         summary.append(f"Release in progress for Part {n}")
     elif stage == 'candidate-ready':
         size = candidate.stat().st_size
         sha = state['candidate_sha']
-        summary.append(f"Candidate out/part{n}/candidate.mp4 {size} bytes SHA-256 {sha}")
-        summary.append(f"Sidecar out/part{n}/candidate.sha256 verifies; waiting for SHA approval")
+        summary.append(f"Candidate next/candidate.mp4 {size} bytes SHA-256 {sha}")
+        summary.append(f"Sidecar next/candidate.sha256 verifies; waiting for SHA approval")
         details['candidate'] = {'path': str(candidate), 'bytes': size, 'sha256': sha,
                                 'sidecar_ok': True}
     elif stage == 'building':
@@ -329,18 +295,18 @@ def _render(n, ctx, state):
     elif stage == 'in-production':
         count = sum(1 for _ in state['part_dir'].glob('**/*.py'))
         tail = 'candidate exists; checks or iteration in progress' if candidate.is_file() else 'no candidate yet'
-        summary.append(f"part{n}/ has code ({count} Python files); {tail}")
+        summary.append(f"next/ has code ({count} Python files); {tail}")
         details['part'] = {'path': str(state['part_dir'])}
     elif stage == 'planned':
-        summary.append(f"part{n}/PROMPT.md present; no code yet")
+        summary.append(f"next/PROMPT.md present; no code yet")
     else:
-        summary.append(f"no part{n}/ code or PROMPT.md yet")
+        summary.append(f"no next/ code or PROMPT.md yet")
 
     if candidate.is_file() and stage not in ('released', 'candidate-ready', 'releasing'):
         size = candidate.stat().st_size
         sha = state['candidate_sha']
         summary.append(
-            f"Candidate out/part{n}/candidate.mp4 {size} bytes SHA-256 {sha}"
+            f"Candidate next/candidate.mp4 {size} bytes SHA-256 {sha}"
             f" sidecar {'ok' if state['candidate_ok'] else 'missing/mismatch'}")
         details['candidate'] = {'path': str(candidate), 'bytes': size,
                                 'sha256': sha, 'sidecar_ok': state['candidate_ok']}
@@ -428,7 +394,7 @@ def _job_hint(n, job):
 
 
 def _last_verify(n, ctx):
-    places = [ctx.project_root / 'out' / f'part{n}' / 'cli',
+    places = [Layout(ctx.project_root).checks / 'cli',
               Path(ctx.cfg['limits']['log_dir'])]
     found = []
     for place in places:
@@ -476,7 +442,7 @@ def _brief(n, ctx, state):
         head.append('no candidate')
     if stage == 'releasing':
         try:
-            steps = (json.loads((state['out_part'] / 'release' / 'state.json').read_text())
+            steps = (json.loads((state['out_part'] / 'checks/release' / 'state.json').read_text())
                      .get('steps') or {})
             order = ('approve', 'promote', 'verify', 'guides', 'deliver')
             pending = next((s for s in order if (steps.get(s) or {}).get('status') != 'ok'), None)

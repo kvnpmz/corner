@@ -1,5 +1,7 @@
 """Argparse entry point and global flag handling for corner."""
 
+from .config import Layout
+
 import argparse
 import os
 import sys
@@ -11,7 +13,7 @@ from .commands import COMMANDS, SPECS, get as get_command
 
 VALUE_FLAGS = {
     '--notes', '--decision', '--sha', '--episodes', '--discover',
-    '--compare-package', '--package', '--scratch', '--from', '--until',
+    '--scratch', '--from', '--until',
     '--wait', '--watch', '--only', '--episode',
     '--symbol', '--callers', '--budget', '--page', '--if-sha', '--base',
     '--movie', '--compare', '--shot', '--frames', '--crop', '--board',
@@ -124,6 +126,21 @@ def main(argv=None):
     episode = getattr(args, 'episode', None)
     ep_num = episode if isinstance(episode, int) else None
     try:
+        if name in ('build', 'check', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
+            layout = Layout(root)
+            if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):
+                if name != 'evidence' or not args.check_delivery:
+                    from .errors import RefusedError
+                    raise RefusedError(f'part {ep_num} is released', next_hint=f'corner status {ep_num}')
+            if ep_num and not layout.film(ep_num).exists():
+                try:
+                    current = layout.number()
+                except ValueError as exc:
+                    raise UsageError(str(exc)) from exc
+                if current is not None and current != ep_num:
+                    raise UsageError(f'next/EPISODE.md is Part {current}, not Part {ep_num}')
+                if current is None and name in ('build', 'check', 'gate', 'review', 'evidence', 'verify'):
+                    raise UsageError(f'missing next/EPISODE.md, run corner fork {ep_num}')
         result = module.run(args, ctx)
         if isinstance(result, int):
             return result

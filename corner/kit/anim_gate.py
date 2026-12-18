@@ -105,7 +105,7 @@ def v2_ground():
 
 def v3_speed():
     """B3: the film's walker travels at the speed his DRAWN feet step, so a planted foot does
-    not slide.  Measured on what the film draws: media/cast/carl_Walk0..3 (the exporter's Walk
+    not slide.  Measured on what the film draws: library/cast_old/carl_Walk0..3 (the exporter's Walk
     clip, four keys at a quarter-cycle each).  Step = feet apart along z at the double-support
     keys (Walk0, Walk2); clip speed = 2 steps per cycle.  Travel = the walker's own speed in
     blocking.json over his Walk frames.  PASS: they agree within 5 %, the pose cadence in the
@@ -121,7 +121,7 @@ def v3_speed():
     keys = CE.POSE_SPECS["Walk"]
     steps = []
     for k in (0, 2):
-        P = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", "carl_Walk%d.glb" % k))
+        P = glbmesh.part_triangles(os.path.join(ROOT, "library", "cast_old", "carl_Walk%d.glb" % k))
         P = P.reshape(-1, 3)
         z = [float(P[(np.sign(P[:, 0]) == sg) & (P[:, 1] < 0.10), 2].mean()) for sg in (1, -1)]
         steps.append(abs(z[0] - z[1]))
@@ -243,12 +243,12 @@ def c2_roof():
     a seated man is drawn.  World geometry, from the glbs the render draws: for each seated man
     and frame, his crown point (the highest vertex of his drawn pose glb, yawed and placed as
     blocking.json places it) is taken into the car's frame, and a vertical ray through
-    media/car.glb at that point gives the roof underside above it.  PASS: crown below it on
+    library/car.glb at that point gives the roof underside above it.  PASS: crown below it on
     every frame.  (The old version read a `car_roof` part the wedge does not have.)"""
     import glbmesh
     with open(os.path.join(ROOT, "blocking.json")) as f:
         b = json.load(f)
-    T = np.concatenate([t["V"][t["I"]] for t in glbmesh.triangles(os.path.join(ROOT, "media", "car.glb"))
+    T = np.concatenate([t["V"][t["I"]] for t in glbmesh.triangles(os.path.join(ROOT, "library", "car.glb"))
                         if t["name"] == "car_body"])
     A_, B_, C_ = T[:, 0], T[:, 1], T[:, 2]
     def roof_over(x, z, above):
@@ -259,7 +259,7 @@ def c2_roof():
         t = (e2 * q).sum(1) * inv; h = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)
         return float(o[1] + t[h].min()) if h.any() else None
     def crown_of(glb):
-        P = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", glb)).reshape(-1, 3)
+        P = glbmesh.part_triangles(os.path.join(ROOT, "library", "cast_old", glb)).reshape(-1, 3)
         return P[np.argmax(P[:, 1])]
     out = {}
     for who in ("carl", "driver"):

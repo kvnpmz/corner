@@ -28,9 +28,9 @@ def arguments(description, extracts=False):
     o = parser.parse_args()
     o.root = o.episode.resolve().parent
     o.ep = o.episode.resolve().name
-    folder = o.root / "out" / o.ep
-    o.out = o.dest or folder / ("draft" if o.draft else "verification")
-    o.contact = (o.out if o.dest or o.draft else folder) / "contact_sheet.jpg"
+    folder = o.episode
+    o.out = o.dest or folder / ("work/draft" if o.draft else "checks")
+    o.contact = o.out / "contact_sheet.jpg"
     o.board = read(o.episode / "shots.json")
     if not all({"lines", "speakers", "visible"} <= s.keys() for s in o.board["shots"]):
         raise ValueError("Expected shared shot schema. Use the original episode tools for legacy films.")

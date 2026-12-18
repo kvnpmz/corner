@@ -30,7 +30,7 @@ def trans(p, m):
 class Cast:
     def __init__(s, w):
         s.w = w
-        j, b = glb.read("media/cast_sh2/" + {"G": "gus", "M": "marv", "D": "destiny"}[w] + ".glb")
+        j, b = glb.read("library/cast_sh2/" + {"G": "gus", "M": "marv", "D": "destiny"}[w] + ".glb")
         s.j = j
         s.acc = lambda i: glb.accessor(j, b, i)
         s.geo = {}

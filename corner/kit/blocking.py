@@ -53,7 +53,7 @@ def _walk_step():
     import glbmesh
     st = []
     for k in (0, 2):
-        P = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", "carl_Walk%d.glb" % k))
+        P = glbmesh.part_triangles(os.path.join(ROOT, "library", "cast_old", "carl_Walk%d.glb" % k))
         P = P.reshape(-1, 3)
         z = [float(P[(np.sign(P[:, 0]) == sg) & (P[:, 1] < 0.10), 2].mean()) for sg in (1, -1)]
         st.append(abs(z[0] - z[1]))
@@ -98,12 +98,12 @@ SEAT = car_local_to_sculta(*SEAT_LOCAL) + (0.30,)
 _MIN_Y = {}
 
 def pose_min_y(glb, pose):
-    """lowest vertex y of the drawn pose glb (media/cast/<glb>_<pose>.glb), in its own frame.
+    """lowest vertex y of the drawn pose glb (library/cast_old/<glb>_<pose>.glb), in its own frame.
     A Y rotation cannot change it, so it holds for any yaw."""
     key = (glb, pose)
     if key not in _MIN_Y:
         import glbmesh
-        T = glbmesh.part_triangles(os.path.join(ROOT, "media", "cast", "%s_%s.glb" % (glb, pose)))
+        T = glbmesh.part_triangles(os.path.join(ROOT, "library", "cast_old", "%s_%s.glb" % (glb, pose)))
         _MIN_Y[key] = float(T.reshape(-1, 3)[:, 1].min())
     return _MIN_Y[key]
 

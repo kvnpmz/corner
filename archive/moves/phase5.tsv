@@ -1,0 +1,28 @@
+action	old	new	inode	size
+mkdir		corner/next		
+move	corner/media/part17	corner/next/media	5259451	16820826
+mkdir		corner/library		
+move	corner/media/cast_part16	corner/library/cast	5278515	5648451
+move	corner/media/cast_sh2	corner/library/cast_sh2	3572158	18758209
+move	corner/media/set.glb	corner/library/set.glb	2504703	10110408
+move	corner/media/tex	corner/library/tex	2505559	4079018
+move	corner/media/part5/textures	corner/library/textures	3029933	2973554
+move	corner/media/part4/car_cut_uv.glb	corner/library/car_cut_uv.glb	3572174	786332
+move	corner/media/part4/car_door_w_uv.glb	corner/library/car_door_w_uv.glb	3572175	242468
+move	corner/media/cast	corner/library/cast_old	2505508	41439978
+move	corner/media/car.glb	corner/library/car.glb	2504698	554560
+move	corner/media/car_door_w.glb	corner/library/car_door_w.glb	2504699	111316
+move	corner/audio/vo	corner/library/vo	2522434	161852946
+mkdir		archive/corner/part16		
+move	corner/part16	archive/corner/part16/part16	2641453	191887400
+move	corner/build_part16.sh	archive/corner/part16/build_part16.sh	2532392	1931
+mkdir		archive/corner/part16/audio		
+move	corner/audio/mix_part16.py	archive/corner/part16/audio/mix_part16.py	2496620	3413
+move	corner/audio/part16	archive/corner/part16/audio/part16	4619448	113933192
+mkdir		archive/corner/part16/media		
+move	corner/media/part16	archive/corner/part16/media/part16	5277002	0
+mkdir		archive/corner/part16/out		
+move	corner/out/part16	archive/corner/part16/out/part16	4619371	4734830860
+move	corner/scene	archive/corner/early/scene	2505490	12769
+move	corner/shared	archive/corner/early/shared	3029990	77490
+move	corner/src	archive/corner/early/src	2505440	20667

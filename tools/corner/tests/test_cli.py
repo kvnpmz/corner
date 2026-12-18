@@ -48,13 +48,13 @@ class CoreCliTests(CornerTestCase):
 
 class PromptTests(CornerTestCase):
     def test_produce_exact_text_and_brief_missing(self):
-        part = self.project / 'part11'
+        part = self.project / 'next'
         part.mkdir()
         (part / 'PROMPT.md').write_text('brief\n')
         proc = self.run_cli('prompt', 'produce', '11')
         self.assertEqual(proc.returncode, 0)
         expected = (
-            f'Make The Corner Part 11 by following {self.project}/part11/PROMPT.md '
+            f'Make The Corner Part 11 by following {self.project}/next/PROMPT.md '
             'to the letter, working autonomously until the checked full-resolution '
             'review candidate is ready, then stop for my explicit SHA-256 approval.')
         lines = proc.stdout.strip().splitlines()
@@ -62,6 +62,7 @@ class PromptTests(CornerTestCase):
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=prompt ep=11'))
         self.assertNotIn('brief=missing', proc.stdout)
 
+        (part / 'PROMPT.md').unlink()
         proc = self.run_cli('prompt', 'produce', '13')
         self.assertEqual(proc.returncode, 0)
         self.assertIn('WARNING brief missing', proc.stdout)
@@ -69,9 +70,7 @@ class PromptTests(CornerTestCase):
 
     def test_ratchet_in_production_and_iteration_only(self):
         self.assertNotIn('ratchet', self.run_cli('prompt', 'produce', 16).stdout)
-        state = self.project / 'out/part15/release/state.json'
-        state.parent.mkdir(parents=True)
-        state.write_text('{}')
+        (self.project / 'films/part15.mp4').touch()
         for args in [('produce', 16), ('iterate', 16, '--notes', 'Review a grip')]:
             proc, data = self.run_json('prompt', *args)
             self.assertEqual(0, proc.returncode)
@@ -96,9 +95,10 @@ class PromptTests(CornerTestCase):
         self.assertIn('one more Tier 1 iteration only', proc.stdout)
 
         sha = 'b' * 64
-        out = self.project / 'out' / 'part11'
+        out = self.project / 'next'
         out.mkdir(parents=True)
-        (out / 'candidate.sha256').write_text(f'{sha}  out/part11/candidate.mp4\n')
+        (out / 'EPISODE.md').write_text('# Part 11')
+        (out / 'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
         proc = self.run_cli('prompt', 'release', '11', '--sha', sha)
         self.assertEqual(proc.returncode, 0)
         self.assertTrue(proc.stdout.splitlines()[0].startswith(
@@ -108,18 +108,19 @@ class PromptTests(CornerTestCase):
         proc = self.run_cli('prompt', 'release', '11', '--sha', 'not-a-sha')
         self.assertEqual(proc.returncode, 3)
         proc = self.run_cli('prompt', 'release', '99', '--sha', sha)
-        self.assertEqual(proc.returncode, 3)
+        self.assertEqual(proc.returncode, 2)
 
 
 class GateTests(CornerTestCase):
     def test_gate_pass_and_refusals(self):
-        out = self.project / 'out' / 'part9'
+        out = self.project / 'next'
         out.mkdir(parents=True)
+        (out / 'EPISODE.md').write_text('# Part 9')
         movie = out / 'candidate.mp4'
         movie.write_bytes(b'candidate bytes for gate')
         sha = sha_of(movie.read_bytes())
         sidecar = out / 'candidate.sha256'
-        sidecar.write_text(f'{sha}  out/part9/candidate.mp4\n')
+        sidecar.write_text(f'{sha}  next/candidate.mp4\n')
 
         proc = self.run_cli('gate', '9', '--sha', sha)
         self.assertEqual(proc.returncode, 0)
@@ -136,20 +137,15 @@ class GateTests(CornerTestCase):
         movie.write_bytes(b'tampered')
         proc = self.run_cli('gate', '9', '--sha', sha)
         self.assertEqual(proc.returncode, 3)
-        self.assertEqual(sidecar.read_text(), f'{sha}  out/part9/candidate.mp4\n')
+        self.assertEqual(sidecar.read_text(), f'{sha}  next/candidate.mp4\n')
 
 
 class StatusTests(CornerTestCase):
     def test_released_stage_and_json(self):
-        part = self.project / 'part7'
-        part.mkdir()
-        out = self.project / 'out' / 'part7'
-        (out / 'delivery').mkdir(parents=True)
-        (out / 'delivery' / 'SHA256SUMS').write_text('x\n')
-        master = self.project / 'out' / 'part7.mp4'
+        master = self.project / 'films/part7.mp4'
         master.write_bytes(b'master bytes')
         sha = sha_of(master.read_bytes())
-        (part / 'EPISODE.md').write_text(f'# Part 7\nIts SHA-256 is `{sha}`.\n')
+        master.with_suffix('.md').write_text(f'# Part 7\nIts SHA-256 is `{sha}`.\n')
 
         proc = self.run_cli('status', '7')
         self.assertEqual(proc.returncode, 0)
@@ -158,32 +154,33 @@ class StatusTests(CornerTestCase):
         self.assertTrue(lines[0].startswith('Part 7'))
         self.assertIn('released', lines[0])
         self.assertIn('verified', proc.stdout)
-        self.assertIn('Delivery', proc.stdout)
-        self.assertIn('present', proc.stdout)
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=status ep=7'))
 
         proc, data = self.run_json('status', '7')
         self.assertEqual(proc.returncode, 0)
         self.assertEqual(data['stage'], 'released')
         self.assertTrue(data['master']['verified'])
-        self.assertTrue(data['delivery']['present'])
+        self.assertFalse(data['checks']['present'])
 
     def test_candidate_ready_planned_and_not_started(self):
-        out = self.project / 'out' / 'part8'
+        out = self.project / 'next'
         out.mkdir(parents=True)
         movie = out / 'candidate.mp4'
         movie.write_bytes(b'candidate 8')
         sha = sha_of(movie.read_bytes())
-        (out / 'candidate.sha256').write_text(f'{sha}  out/part8/candidate.mp4\n')
-        (self.project / 'part8').mkdir()
-        (self.project / 'part8' / 'x.py').write_text('print(1)\n')
+        (out / 'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
+        (out / 'EPISODE.md').write_text('# Part 8')
+        (self.project / 'next' / 'x.py').write_text('print(1)\n')
         proc = self.run_cli('status', '8')
         self.assertEqual(proc.returncode, 0)
         self.assertIn('candidate-ready', proc.stdout)
         self.assertIn(sha, proc.stdout)
 
-        (self.project / 'part9').mkdir()
-        (self.project / 'part9' / 'PROMPT.md').write_text('brief\n')
+        movie.unlink()
+        (out / 'candidate.sha256').unlink()
+        (out / 'x.py').unlink()
+        (out / 'EPISODE.md').write_text('# Part 9')
+        (self.project / 'next' / 'PROMPT.md').write_text('brief\n')
         proc = self.run_cli('status', '9')
         self.assertEqual(proc.returncode, 0)
         self.assertIn('planned', proc.stdout.splitlines()[0])
@@ -195,7 +192,7 @@ class StatusTests(CornerTestCase):
 
 class LintDoctorTests(CornerTestCase):
     def test_lint_report_and_doc_budgets(self):
-        part = self.project / 'part12'
+        part = self.project / 'next'
         part.mkdir()
         (part / 'PROMPT.md').write_text('short brief\n')
         (part / 'x.py').write_text("print('x')\n\n# line\n")

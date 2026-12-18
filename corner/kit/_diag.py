@@ -2,7 +2,7 @@ import sys, os, json, numpy as np
 sys.path.insert(0, 'kit')
 import glb
 
-for p in ['media/set.glb', 'media/car.glb']:
+for p in ['library/set.glb', 'library/car.glb']:
     js, b = glb.read(p)
     bad = []
     for mi, m in enumerate(js['meshes']):

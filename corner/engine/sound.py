@@ -47,7 +47,7 @@ rest_edits = {}
 
 def takepath(voice, text, alt, version):
     key = hashlib.sha256(json.dumps([version, "voice say", voice, text, alt]).encode()).hexdigest()
-    return Path("audio/vo/cache") / (voice + "-" + key[:24] + ".wav")
+    return Path("library/vo/cache") / (voice + "-" + key[:24] + ".wav")
 
 
 def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, version="0.1.14", deliveries=None):

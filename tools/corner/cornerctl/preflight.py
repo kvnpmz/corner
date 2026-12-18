@@ -5,6 +5,8 @@ using the release tool's own library, so a clean preflight means those guards pa
 the current bytes.  Nothing here writes to the project.
 """
 
+from .config import Layout
+
 import json
 import re
 from pathlib import Path
@@ -14,7 +16,6 @@ from .errors import CornerError
 from .util import SHA_RE, sha256_file, sidecar_parts
 
 SIDECAR_RE = re.compile(r'([0-9a-f]{64})  (.+)')
-SCRIPT_TOKEN = re.compile(r'(?<![\w/.-])((?:part\d+/[\w./-]+\.(?:py|sh))|(?:part\d+/run)|(?:build_part\d+\.sh))(?![\w/.-])')
 PROBES = ('state', 'lock', 'candidate', 'master', 'config', 'wrapper', 'engine',
           'checker', 'reviews', 'delivery', 'guide-draft')
 
@@ -54,8 +55,8 @@ class Preflight:
         self.named_sha = (sha or '').strip().lower() or None
         self.lib = releaselib.load(cfg)
         self.project = self.lib.project(self.root, self.n)
-        self.part_rel = f'part{self.n}'
-        self.out_rel = f'out/part{self.n}'
+        self.layout = Layout(self.root)
+        self.part_rel = self.out_rel = self.layout.next.name
         self.findings = []
         self.checked = []
         self.notes = []
@@ -69,7 +70,7 @@ class Preflight:
 
 
     def _read_state(self):
-        path = self.root / self.out_rel / 'release' / 'state.json'
+        path = self.layout.release / 'state.json'
         try:
             data = json.loads(path.read_text())
             return data if isinstance(data, dict) else {}
@@ -175,23 +176,23 @@ class Preflight:
                 self.fail('sha-format', '--sha must be exactly 64 hex characters')
             elif current and self.named_sha != current:
                 self.fail('sha-mismatch',
-                          f'named SHA {self.named_sha[:12]}… does not match out/part{self.n}/candidate.sha256 ({current[:12]}…)')
+                          f'named SHA {self.named_sha[:12]}… does not match next/candidate.sha256 ({current[:12]}…)')
         approved = self.approved_sha()
         if approved and current and approved != current:
             self.fail('approval-stale',
                       f'release state approved {approved[:12]} but the candidate is now {current[:12]}')
 
     def p_master(self):
-        master = self.root / f'out/part{self.n}.mp4'
+        master = self.layout.film(self.n)
         if not master.exists():
             return
         actual = sha256_file(master)
         expected = self.approved_sha() if self.done('promote') else self.sha()
         if expected and actual != expected:
             self.fail('master-conflict',
-                      f'out/part{self.n}.mp4 already exists with {actual[:12]}, not the approved {expected[:12]}')
+                      f'films/part{self.n}.mp4 already exists with {actual[:12]}, not the approved {expected[:12]}')
         else:
-            self.notes.append(f'master out/part{self.n}.mp4 present ({actual[:12]})')
+            self.notes.append(f'master films/part{self.n}.mp4 present ({actual[:12]})')
 
     def p_config(self):
         try:
@@ -204,17 +205,8 @@ class Preflight:
                 Path(s).relative_to(self.root).as_posix() if Path(s).is_relative_to(self.root) else s
                 for s in self.rcfg['_sources']))
 
-    def _missing_scripts(self, commands):
-        missing = []
-        for command in commands:
-            for token in command:
-                for rel in SCRIPT_TOKEN.findall(str(token)):
-                    if rel not in missing and not self.exists(rel):
-                        missing.append(rel)
-        return missing
-
     def p_wrapper(self):
-        for rel, key in ((f'build_part{self.n}.sh', 'wrapper-missing'), (f'{self.part_rel}/run', 'run-missing')):
+        for rel, key in (('next/build.sh', 'wrapper-missing'), (f'{self.part_rel}/run', 'run-missing')):
             if not self.exists(rel):
                 self.fail(key, f'{rel} is missing')
 
@@ -238,11 +230,11 @@ class Preflight:
             self.fail('engine-symlink', str(exc)[:200])
             return
         self.facts['engine_files'] = len(tree)
-        record_path = self.root / self.out_rel / 'verification' / 'candidate-engine.json'
+        record_path = self.root / self.out_rel / 'checks' / 'candidate-engine.json'
         if not record_path.is_file():
             if (self.root / self.out_rel / 'candidate.mp4').is_file():
                 self.warn('engine-unrecorded',
-                          f'{self.out_rel}/verification/candidate-engine.json is missing; '
+                          f'{self.out_rel}/checks/candidate-engine.json is missing; '
                           'cannot compare the reviewed engine')
             return
         try:
@@ -283,7 +275,7 @@ class Preflight:
                 fixes = repairs.fixes('checker-copies', self.values())
                 note = repairs.BY_KEY['checker-copies'].notes
                 if self.promoted:
-                    fixes, note = [], 'set checker_shared = "" under [verify] in partN/release.toml'
+                    fixes, note = [], 'set checker_shared = "" under [verify] in next/release.toml'
                 return None, Finding('checker-copies', 'fail',
                                      f'two different video_check copies: {local} and {shared}',
                                      fixes=fixes, note=note)
@@ -321,23 +313,30 @@ class Preflight:
                       detail=missing[4:8])
 
     def p_delivery(self):
-        delivery = self.root / self.out_rel / 'delivery'
-        if delivery.exists() and not self.done('deliver'):
-            self.fail('delivery-exists', f'{self.out_rel}/delivery exists before deliver')
+        for target in (self.layout.archived(self.n), self.layout.released_card(self.n),
+                       self.layout.record(self.n)):
+            if target.exists() or target.is_symlink():
+                self.fail('delivery-exists', f'delivery target already exists: {target}')
 
     def p_guide_draft(self):
         if self.done('guides') or self.done('approve'):
             return
         if not (self.root / self.out_rel / 'candidate.mp4').is_file():
             return
-        draft = self.root / self.out_rel / 'verification' / 'guide-draft.md'
+        draft = self.root / self.out_rel / 'checks' / 'guide-draft.md'
         if not draft.is_file():
-            self.warn('guide-draft-missing', f'{self.out_rel}/verification/guide-draft.md is missing '
+            self.warn('guide-draft-missing', f'{self.out_rel}/checks/guide-draft.md is missing '
                       '(Tier 1 writes it at each candidate)', fixes=[])
 
 
     def run(self, probes=None, skip=()):
         wanted = [p for p in (probes or PROBES) if p not in skip]
+        if self.layout.film(self.n).is_file():
+            self.facts.update(stage='released', release_steps_ok=[])
+            return self
+        if self.layout.number() != self.n:
+            self.fail('episode-missing', f'next/EPISODE.md does not identify Part {self.n}')
+            return self
         self.p_state()
         self.checked.append('state')
         if self.facts.get('stage') == 'released':

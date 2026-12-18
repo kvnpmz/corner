@@ -8,9 +8,9 @@ from _coupe import Car, project
 import blocking
 
 d = json.load(open(os.path.join(ROOT, "blocking.json")))
-car = Car(os.path.join(ROOT, "media", "car.glb"))
+car = Car(os.path.join(ROOT, "library", "car.glb"))
 print("roof_under", car.roof_under, car.roof_src, "lo", car.lo, "hi", car.hi)
-roof = glbmesh.part_triangles(os.path.join(ROOT, "media", "car.glb"), "car_roof").reshape(-1, 3)
+roof = glbmesh.part_triangles(os.path.join(ROOT, "library", "car.glb"), "car_roof").reshape(-1, 3)
 print("roof pts", len(roof), "x", roof[:, 0].min(), roof[:, 0].max(), "z", roof[:, 2].min(), roof[:, 2].max())
 print("glass_x", car.glass_x)
 import animate as A, cast_rig as R, cast_export as E

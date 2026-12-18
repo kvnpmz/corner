@@ -6,6 +6,8 @@ then records the exit code and timings in the job file.  It lives in its own
 session, so the five minute tool timeout cannot kill a running build.
 """
 
+from .config import Layout
+
 import argparse
 import json
 import os
@@ -85,7 +87,7 @@ def run(argv):
 
     sha = None
     try:
-        sidecar = Path(args.cwd) / 'out' / f'part{args.episode}' / 'candidate.sha256'
+        sidecar = Layout(args.cwd).sidecar
         if sidecar.is_file():
             sha, _ = sidecar_parts(sidecar)
     except OSError:

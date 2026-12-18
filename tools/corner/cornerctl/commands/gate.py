@@ -1,5 +1,7 @@
 """gate command: verify a candidate sidecar, bytes and named SHA read-only."""
 
+from ..config import Layout
+
 import re
 import subprocess
 
@@ -10,7 +12,7 @@ from ..util import SHA_RE, sha256_file, sidecar_parts
 NAME = 'gate'
 HELP = 'sidecar + candidate bytes + named SHA (read-only)'
 EXAMPLES = [
-    ("corner gate 14 --sha \"$(cut -d' ' -f1 out/part14/candidate.sha256)\"", 'Tier 1 SHA gate'),
+    ("corner gate 14 --sha \"$(cut -d' ' -f1 next/candidate.sha256)\"", 'Tier 1 SHA gate'),
 ]
 
 
@@ -26,14 +28,16 @@ def run(args, ctx):
     if not SHA_RE.match(named):
         raise RefusedError('--sha must be exactly 64 hex characters',
                            next_hint=f"corner prompt release {n} --sha <approved sha>")
-    sidecar = ctx.project_root / 'out' / f'part{n}' / 'candidate.sha256'
+    sidecar = Layout(ctx.project_root).sidecar
     if not sidecar.is_file():
-        raise RefusedError(f'candidate sidecar is missing: out/part{n}/candidate.sha256',
+        raise RefusedError(f'candidate sidecar is missing: next/candidate.sha256',
                            next_hint=f"corner build {n} candidate")
     recorded, rel = sidecar_parts(sidecar)
     if not recorded or not SHA_RE.match(recorded):
-        raise RefusedError(f'candidate sidecar is malformed: out/part{n}/candidate.sha256')
-    candidate = ctx.project_root / (rel or f'out/part{n}/candidate.mp4')
+        raise RefusedError(f'candidate sidecar is malformed: next/candidate.sha256')
+    candidate = Layout(ctx.project_root).candidate
+    if rel and rel != 'next/candidate.mp4':
+        raise RefusedError('sidecar must name next/candidate.mp4')
     if not candidate.is_file():
         raise RefusedError(f'candidate file is missing: {rel or candidate}')
     if named != recorded:
@@ -46,7 +50,7 @@ def run(args, ctx):
     size = candidate.stat().st_size
     summary = [
         f"PASS {named}",
-        f"sidecar out/part{n}/candidate.sha256 matches named SHA",
+        f"sidecar next/candidate.sha256 matches named SHA",
         f"candidate {candidate.relative_to(ctx.project_root)} {size} bytes matches bytes",
     ]
     return Result(cmd=NAME, episode=n, summary=summary,

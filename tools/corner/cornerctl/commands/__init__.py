@@ -3,7 +3,7 @@
 import importlib
 
 SPECS = {
-    'build': 'run build_partN.sh MODE; detached log + digest',
+    'build': 'run next/build.sh MODE; detached log + digest',
     'check': 'run video_check --force [--deep]; log + digest',
     'doctor': 'environment and live-production guard (read-only)',
     'evidence': 'movie evidence, shot comparisons and snapshots',

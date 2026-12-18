@@ -1,1 +1,1 @@
-Make The Corner Part {N} by following {ROOT}/part{N}/PROMPT.md to the letter, working autonomously until the checked full-resolution review candidate is ready, then stop for my explicit SHA-256 approval.
+Make The Corner Part {N} by following {ROOT}/next/PROMPT.md to the letter, working autonomously until the checked full-resolution review candidate is ready, then stop for my explicit SHA-256 approval.

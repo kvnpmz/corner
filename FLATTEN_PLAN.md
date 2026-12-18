@@ -407,7 +407,7 @@ git commit -m "Phase 4: Drop the production zip, frozen copies, per-episode runt
 
 ## Phase 5 · One folder for the episode, one for shared assets
 
-Status: not started.
+Status: done (2026-12-18).
 
 1. **Make `corner/next/`.** While an episode is in production, it holds:
 

@@ -3,16 +3,14 @@
 import json
 import os
 import re
-import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 
 from . import selection
 from .checks import Commands, Result
 from .config import fill, fill_command
 from .errors import CheckFailed, EnvironmentError_, GuardError, GuidesStop, UsageError
-from .paths import exclusive_link, is_cache, is_sha, sha_file, tree_hashes
+from .paths import is_cache, is_sha, sha_file, tree_hashes
 from .state import now
 
 
@@ -246,25 +244,13 @@ class Steps:
             recorded = json.loads(engine.read_text())
             if tree_hashes(p.root / "engine") != {k: v for k, v in recorded.items() if not is_cache(k)}:
                 raise GuardError("engine sources changed after the candidate")
-        master_exists = p.master.exists()
-        if master_exists:
-            actual = sha_file(p.master)
-            if actual != self.sha:
-                raise GuardError(
-                    f"{p.master_rel} already exists with {actual[:12]}, not the approved {self.sha[:12]}"
-                )
-            self.line(f"PROMOTE master already present, bytes identical")
-        elif self.dry_run:
-            self.line(f"PLAN copy candidate to {p.master_rel} (exclusive, byte copy)")
-        else:
-            self.copy_master()
-            self.line(f"PROMOTE master {p.master_rel} {self.sha[:12]}")
+        self.line(f"PROMOTE {p.master_rel} {self.sha[:12]}")
         if self.dry_run:
             return
         approval = dict(episode=p.n, approved_sha256=self.sha, candidate_sha256=self.sha,
                         candidate_sidecar_sha256=sha_file(p.out / "candidate.sha256"),
                         commit=selection.revision(p))
-        name = f"{p.out_rel}/release/approval.json"
+        name = p.rel(p.release / "approval.json")
         if p.exists(name):
             if json.loads(p.local(name).read_text()) != approval:
                 raise GuardError("existing approval differs from the release")
@@ -272,25 +258,9 @@ class Steps:
             p.write_json_new(name, approval)
         self.mark("promote", master_sha256=self.sha)
 
-    def copy_master(self):
-        p = self.p
-        source = p.local(f"{p.out_rel}/candidate.mp4")
-        with tempfile.TemporaryDirectory(dir=p.out, prefix=".promote-") as job:
-            temporary = Path(job) / "movie.mp4"
-            shutil.copyfile(source, temporary)
-            if sha_file(temporary) != self.sha:
-                raise CheckFailed("the copied master changed bytes")
-            temporary.chmod(0o444)
-            exclusive_link(temporary, p.master)
-        if sha_file(p.master) != self.sha:
-            raise CheckFailed("the promoted master does not match the approval")
-
     def verify(self):
         p = self.p
-        if self.dry_run and not p.master.exists():
-            self.line("PLAN promote has not run; the checks that follow run on the promoted bytes")
-        else:
-            self.require_master()
+        self.require_master()
         checks = [
             ("approval", self.v_approval),
             ("checker", self.v_checker),
@@ -330,7 +300,7 @@ class Steps:
             "at": now(),
         }
         data.update({key: value for key, value in self.probe().items() if value is not None})
-        p.replace(f"{p.out_rel}/verification/master.json", (json.dumps(data, indent=2, sort_keys=True) + "\n").encode())
+        p.replace(p.rel(p.verification / "master.json"), (json.dumps(data, indent=2, sort_keys=True) + "\n").encode())
         self.mark("verify", master_sha256=self.sha, checks=len(self.results))
 
     def summary_lines(self):
@@ -376,7 +346,7 @@ class Steps:
             if side != f"{self.sha}  {p.out_rel}/candidate.mp4":
                 return Result("approval", "FAIL", "candidate.sha256 no longer names the approved candidate")
             self.check_approval()
-            approval = json.loads(p.local(f"{p.out_rel}/release/approval.json").read_text())
+            approval = json.loads(p.local(p.rel(p.release / "approval.json")).read_text())
             if (approval["episode"] != p.n or approval["approved_sha256"] != self.sha
                     or approval["candidate_sha256"] != self.sha
                     or approval["candidate_sidecar_sha256"] != sha_file(p.out / "candidate.sha256")
@@ -444,17 +414,20 @@ class Steps:
     def commit(self):
         return json.loads((self.p.release / "approval.json").read_text())["commit"]
 
+    def script_name(self):
+        return os.path.relpath(self.p.layout.archived(self.p.n) / "SCRIPT.md", self.p.root)
+
     def card_lines(self):
         p = self.p
         facts = self.probe()
         commit = "pending" if self.dry_run else self.commit()
         lines = [
-            f"# The Corner • Part {p.n}: {self.cfg['episode'].get('title') or self.title()}",
-            f"Master: {p.master_rel}",
+            f"# Part {p.n} — {self.cfg['episode'].get('title') or self.title()}",
+            f"Master: {p.rel(p.layout.film(p.n))}",
             f"SHA-256: {self.sha}",
             f"Frames: {facts.get('frames') or 'unknown'}",
             f"Duration: {self.duration()}",
-            f"Script: {p.part_rel}/SCRIPT.md",
+            f"Script: {self.script_name()}",
             f"Git commit: {commit}",
             "Cast: TODO",
             "Wardrobe: TODO",
@@ -470,7 +443,7 @@ class Steps:
         card_rel = f"{p.part_rel}/{self.cfg['guides']['card']}"
         card = p.local(card_rel)
         lines = self.card_lines()
-        if card.is_file():
+        if card.is_file() and card.read_text().strip() != f"# Part {p.n}":
             count = len(card.read_text(errors="replace").splitlines())
             if count > int(self.cfg["guides"].get("max_lines", 15)) or self.sha not in card.read_text(errors="replace"):
                 self.line(f"GUIDES {card_rel}: {count} lines; needs the SHA and at most {self.cfg['guides']['max_lines']}")
@@ -479,13 +452,13 @@ class Steps:
         elif self.dry_run:
             self.line(f"PLAN write {card_rel} with {len(lines)} factual lines")
         else:
-            p.write_new(card_rel, ("\n".join(lines) + "\n").encode(), mode=0o644)
+            p.replace(card_rel, ("\n".join(lines) + "\n").encode(), mode=0o644)
             self.line(f"GUIDES {card_rel}: created {len(lines)} factual lines")
         plan_rel = self.cfg["guides"]["plan_next"]
         status, detail = self.bump_plan_next()
         self.line(f"GUIDES {plan_rel}: {detail}")
         film_rel = self.cfg["guides"]["filmmaking"]
-        self.line(f"GUIDES {film_rel}: Continuity facts need the SHA {self.sha[:12]}, script {p.part_rel}/SCRIPT.md, ending, state, source commit")
+        self.line(f"GUIDES {film_rel}: Continuity facts need the SHA {self.sha[:12]}, script {self.script_name()}, ending, state, source commit")
         self.line("GUIDES card must stay at most 15 lines, one fact per line, covering title, master, SHA-256, frames, duration, script, commit, cast, wardrobe, objects and owners, ending, continuation")
         card_name = self.cfg["guides"]["card"]
         self.line(
@@ -554,6 +527,10 @@ class Steps:
             text = card.read_text(errors="replace")
             if len(text.splitlines()) > maximum:
                 problems.append(f"{card_rel} has {len(text.splitlines())} lines, at most {maximum} allowed")
+            if p.layout.number() != p.n:
+                problems.append(f"{card_rel} must begin with # Part {p.n}")
+            if "TODO" in text:
+                problems.append(f"{card_rel} still has unfinished facts")
             if self.commit() not in text:
                 problems.append(f"{card_rel} does not contain the source commit")
             if self.sha not in text:
@@ -565,8 +542,8 @@ class Steps:
             text = film.read_text(errors="replace")
             if self.sha not in text:
                 problems.append(f"{cfg['guides']['filmmaking']} does not mention {self.sha[:12]}")
-            if f"{p.part_rel}/SCRIPT.md" not in text:
-                problems.append(f"{cfg['guides']['filmmaking']} does not mention {p.part_rel}/SCRIPT.md")
+            if f"{self.script_name()}" not in text:
+                problems.append(f"{cfg['guides']['filmmaking']} does not mention {self.script_name()}")
         plan = p.local(cfg["guides"]["plan_next"])
         if not plan.is_file():
             problems.append(f"missing {cfg['guides']['plan_next']}")
@@ -592,10 +569,7 @@ class Steps:
         if self.state.get("verify").get("master_sha256") != self.sha or self.v_approval().failed:
             raise GuardError("delivery needs the verified approval")
         self.validate_guides()
-        destination = p.local(f"{p.out_rel}/delivery")
-        if destination.exists():
-            raise GuardError("a delivery already exists")
-        destination.mkdir()
-        (destination / "SHA256SUMS").write_text(f"{self.sha}  {p.master_rel}\n")
+        destination = selection.ship(p, self.state.get("verify"))
         self.mark("deliver", master_sha256=self.sha)
-        self.line(f"DELIVERED {p.master_rel} {self.sha}")
+        selection.archive(p, destination)
+        self.line(f"DELIVERED {p.rel(p.layout.film(p.n))} {self.sha}")

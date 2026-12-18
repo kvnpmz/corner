@@ -1,8 +1,8 @@
 # The Corner • reusable production rules
 
-Reference this file by path from every `partN/PROMPT.md`. `N` is the episode number; from the project
-root use `p=partN`, `b=build_part$N.sh`, `o=out/partN`. The brief keeps only episode specifics and
-points here for the shared process.
+Reference this file from `next/PROMPT.md`. Use the episode number N from the first line of
+`next/EPISODE.md` (`# Part N`). From the project root use `p=next`, `b=next/build.sh`, `o=next`.
+Keep episode specifics in the brief.
 
 ## One live engine
 
@@ -19,9 +19,10 @@ and clips in memory, use posed exports for inspection and solve clearances expli
 release's episode tools, tests, IDs, paths and dependencies. Avoid imports with historical write side
 effects.
 
-Keep work local to `engine/`, `partN/`, `build_partN.sh`, `audio/mix_partN.py`, `audio/partN/`,
-`media/cast_partN/`, `media/partN/`, `out/partN/` and new content-addressed takes. Keep originals
-intact. No `/mnt` writes, attachments, uploads, publishing or pushes.
+Keep code in `engine/` and `next/`. Use `next/mix.py`, `next/audio/` and `next/media/` for
+episode assets. Read shared cast, set, cars and textures from `library/` and add new
+content-addressed takes to `library/vo/cache/`. Keep originals intact. No `/mnt` writes,
+attachments, uploads, publishing or pushes. Keep the mixed track in `next/audio/mix.wav`.
 
 ## Sound and edit
 
@@ -38,7 +39,7 @@ Choose the x264 preset by build mode through `engine/presets.py`. Never read a p
 from the environment. Only live `turn`, `fit`, `clip` and `workprint` movies may use `superfast`.
 Use `libx264 -preset fast -crf 15` for the review candidate, look tests, benchmarks and delivery. Default to the same settings for any other mode. Check the
 encoded settings with `sh "$p/run" -m presets MOVIE` on the candidate and master.
-Release copies the exact approved candidate bytes. Never re-encode an approved candidate, even to
+Release keeps the exact approved candidate bytes. Never re-encode an approved candidate, even to
 fix an incorrect preset. Stop on a mismatch. A replacement needs a new review and approval.
 
 ## Production order and commands
@@ -55,16 +56,16 @@ Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned d
    `test_preflight`, `smoke`, `gates`, `exhaustive` and the episode tests, and stops at the first
    failure with its fix. Fix and rerun until `RESULT ok`.
 4. Use wrapper `turn`, `fit`, `clip` and `workprint` modes through `corner build`. Review the whole
-   early audiovisual cut, retain it with inputs under `$o/early/`, fix causes and compare matched moments.
+   early audiovisual cut, retain it with inputs under `$o/work/early/`, fix causes and compare matched moments.
 5. Run `corner build N candidate` (or `bash "$b"`) to render `$o/candidate.mp4` and refresh
-   `$o/candidate.sha256` on every iteration. Never overwrite an approved master. Run
-   `sh "$p/run" engine/check.py "$p" "$o/candidate.mp4" --dest "$o/candidate"`, then inspect the
+   `$o/candidate.sha256` on every iteration. Save captions as `next/candidate.srt` and the render summary as `next/checks/render.json`. Record the engine hashes in `next/checks/candidate-engine.json`. Never overwrite an approved master. Run
+   `sh "$p/run" engine/check.py "$p" "$o/candidate.mp4" --dest "$o/checks"`, then inspect the
    encoded film and run episode-specific edit, eye and performance reviews. Run `corner verify N`
    (adds the reviews and the release preflight) and require `RESULT ok`.
 
 ## Optional episode preflight rules
 
-Use `constraints(play, c)` in `partN/preflight.py` for any applicable contact, Foley sync, prop
+Use `constraints(play, c)` in `next/preflight.py` for any applicable contact, Foley sync, prop
 ownership, collision clearance, dialogue retiming, eyeline or cut continuity checks. Follow
 `/workspace/tools/video_check.md`. Supply episode measurements, windows and tolerances, list
 external dependencies in `inputs()` and keep existing properties and probes. Check that the normal
@@ -85,21 +86,21 @@ if the digest is not enough, read a targeted slice with `rg -n` or `sed -n`, not
 
 ## Required evidence and quality gates
 
-Tie `verification/`, `comparisons/` and `detail/` under `$o` to the current hash. Preserve earlier
-iterations as single MP4s with `corner evidence N --archive-iteration LABEL`. Fully decode, count frames and samples, verify clocks, metadata, opening and
+Tie `checks/`, `work/comparisons/` and `work/detail/` under `$o` to the current hash. Preserve earlier
+iterations as single MP4s under `next/versions/` with `corner evidence N --archive-iteration LABEL`. Fully decode, count frames and samples, verify clocks, metadata, opening and
 captions. Require −16.5 to −13.8 LUFS, ≤ −1 dBTP and three PCM/AAC windows with ≤1 sample lag and
 correlation ≥0.90.
 
 Check every shot in motion, both sides of each cut, first and last frames, mouths, reactions, gaze,
 lighting, contacts, inventory and clearance. Compare live calculations with manifests. Export posed
 GLBs and independently import in Blender. Keep the script, boards, performances, manifests, stems,
-comparisons, checks and limitations. Keep findings in `out/partN/verification/review-notes.txt`.
+comparisons, checks and limitations. Keep findings in `next/checks/review-notes.txt`.
 
 Ignore Goose code-mode hints (code-mode tools are not available inside the production agent).
 
 ## Tier 1 • sole release approval gate
 
-Record findings in `$o/verification/review-notes.txt`. Run `corner release N --preflight` and fix every
+Record findings in `$o/checks/review-notes.txt`. Run `corner release N --preflight` and fix every
 finding with its printed command; it catches engine and source drift and other problems that would stop
 the release. Run `corner gate N --sha "$(cut -d' ' -f1 "$o/candidate.sha256")"` (read-only; it
 verifies the sidecar, named SHA and bytes) and `sha256sum "$o/candidate.mp4"`. Show both paths, full
@@ -107,9 +108,9 @@ digest, runtime, checks, improvements and limitations. Stop. Only explicit user 
 that exact full SHA-256 unlocks release. Feedback starts another iteration and a fresh hash. Silence,
 general praise, earlier approvals and voice locks never qualify.
 
-At each candidate, also write `out/partN/verification/guide-draft.md` containing the exact replacement
+At each candidate, also write `next/checks/guide-draft.md` containing the exact replacement
 “Continuity facts” text and the 15-line `EPISODE.md` card. Do not edit `FILMMAKING.md`,
-`PLAN_NEXT.md` or `EPISODE.md` during Tier 1.
+`PLAN_NEXT.md` or the `next/EPISODE.md` stub during Tier 1.
 
 ## Tier 2 • after approval
 
@@ -120,7 +121,11 @@ reviews including captions. Never skip failed checks. Use `corner release N --st
 follow progress.
 
 At exit 10, finish the card from the draft with the Git revision recorded in the approval.
-Update the continuity facts, series state and next planning number. Resume with the same
-release command. Report paths, digest, duration, checks and limitations. Keep work on
+Keep `# Part N` at the start of the card. Update the continuity facts with the SHA and
+`../archive/corner/partN/SCRIPT.md`, the series state and the next planning number.
+Commit the guide edits separately. Resume with the same release command. It commits
+`films/partN.mp4`, `films/partN.md` and `films/partN.checks.json` and retires the tracked
+sources from `next/`. It removes `next/work/` and generated stills, then moves the rest
+of the episode into `../archive/corner/partN/`. Report paths, digest, duration, checks and limitations. Keep work on
 the workspace disk. To reproduce a film use its recorded source commit in a separate
 checkout and supply the archived local inputs.

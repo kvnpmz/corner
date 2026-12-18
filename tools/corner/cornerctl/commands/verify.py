@@ -1,5 +1,7 @@
 """verify command: standard, episode and release-preflight checks in one detached job."""
 
+from ..config import Layout
+
 import json
 import sys
 from pathlib import Path
@@ -38,12 +40,12 @@ def add_arguments(parser):
 
 
 def _guard(ctx, n):
-    if (ctx.project_root / 'out' / f'part{n}.mp4').exists():
+    if (Layout(ctx.project_root).film(n)).exists():
         raise RefusedError(
-            f'part {n} is released (out/part{n}.mp4 exists); verify is for review candidates',
+            f'part {n} is released (films/part{n}.mp4 exists); verify is for review candidates',
             next_hint=f'corner release {n} --preflight')
-    if not (ctx.project_root / f'part{n}').is_dir():
-        raise EnvError(f'part{n}/ not found in {ctx.project_root}',
+    if not (Layout(ctx.project_root).next).is_dir():
+        raise EnvError(f'next/ not found in {ctx.project_root}',
                        next_hint=f'corner fork {n} --from {n - 1}' if n > 1 else f'corner prompt plan {n}')
 
 
@@ -136,7 +138,7 @@ def render_job(ctx, n, kind, job, log_path, attached):
         warnings = [f for s in steps for f in s.get('findings', []) if f.get('level') == 'warn']
         summary += preflight.render(warnings, max(0, budget - len(summary) - 1))
         sha = report.get('sha')
-        candidate = ctx.project_root / 'out' / f'part{n}' / 'candidate.mp4'
+        candidate = Layout(ctx.project_root).candidate
         if report.get('changed'):
             nxt = f'corner verify {n}' + ('' if candidate.is_file() else ' --only standard,episode')
         elif 'release' in report.get('groups', []) and sha and candidate.is_file():
@@ -205,7 +207,7 @@ def run(args, ctx):
     if args.changed and 'release' in groups:
         raise UsageError('--changed is development only, release requires fresh checks')
     _guard(ctx, n)
-    state = ctx.path('out', f'part{n}', 'release', 'state.json')
+    state = Layout(ctx.project_root).release / 'state.json'
     if args.changed and (state.exists() or state.is_symlink()):
         raise RefusedError('development reuse is disabled for release inputs')
     if args.dry_run:

@@ -24,7 +24,7 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(ROOT, "kit"))
 import glb
 from cast import BONES, Figure, face_normals
-OUT = os.path.join(ROOT, "media", "cast")
+OUT = os.path.join(ROOT, "library", "cast_old")
 
 
 def rot(axis, deg):

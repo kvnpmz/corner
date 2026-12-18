@@ -26,7 +26,7 @@ from cast import BONES, Figure
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-OUT = os.path.join(ROOT, "media", "cast")
+OUT = os.path.join(ROOT, "library", "cast_old")
 
 def rot(axis, deg):
     a = math.radians(deg)

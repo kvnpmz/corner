@@ -7,7 +7,7 @@ case "$mode" in
     echo "status pass"
     echo "Encoded candidate in 183.64"
     sha=$(printf 'a%.0s' $(seq 1 64))
-    echo "$sha  out/part12/candidate.mp4"
+    echo "$sha  next/candidate.mp4"
     exit 0
     ;;
   fail)

@@ -24,14 +24,14 @@ checker_shared = ""
 
 [[verify.reviews]]
 name = "gates"
-script = "part{n}/gates.py"
-command = ["sh", "part{n}/run", "part{n}/gates.py"]
+script = "next/gates.py"
+command = ["sh", "next/run", "next/gates.py"]
 required = false
 
 [[verify.reviews]]
 name = "opening"
-script = "part{n}/opening.py"
-command = ["sh", "part{n}/run", "part{n}/opening.py", "{master}"]
+script = "next/opening.py"
+command = ["sh", "next/run", "next/opening.py", "{master}"]
 required = true
 '''
 
@@ -39,7 +39,7 @@ SCRIPTS = {
     'test_preflight.py': "print('PASS preflight')\n",
     'smoke.py': "print('smoke ok')\n",
     'test_extra.py': ("from pathlib import Path\n"
-                      "Path('out/part{n}/extra-ran').write_text('yes')\n"
+                      "Path('next/checks/extra-ran').write_text('yes')\n"
                       "print('extra ok')\n"),
     'opening.py': ("import sys\nfrom pathlib import Path\n"
                    "assert Path(sys.argv[1]).is_file(), sys.argv[1]\n"
@@ -48,7 +48,7 @@ SCRIPTS = {
 
 ENGINE = {
     'check.py': ("import sys\nfrom pathlib import Path\n"
-                 "assert sys.argv[1].startswith('part') and Path(sys.argv[2]).is_file()\n"
+                 "assert sys.argv[1] == 'next' and Path(sys.argv[2]).is_file()\n"
                  "print('PASS engine check')\n"),
     'rig.py': "SPINE = 3\n",
     'motion/ease.py': "def ease(t):\n    return t * t\n",
@@ -76,12 +76,12 @@ def engine_hashes(root):
 
 
 def make_episode(root, n=14, candidate=True, draft=True):
-    """Create part{n}/ wiring and scripts, engine/, and (optionally) a candidate."""
+    """Create next/ wiring and scripts, engine/, and (optionally) a candidate."""
     root = Path(root)
-    part = root / f'part{n}'
+    part = root / 'next'
     part.mkdir(parents=True, exist_ok=True)
-    (root / 'out' / f'part{n}').mkdir(parents=True, exist_ok=True)
-    wrapper = root / f'build_part{n}.sh'
+    (part / 'EPISODE.md').write_text(f'# Part {n}\n')
+    wrapper = root / f'next/build.sh'
     shutil.copy(FIXTURES / 'fake_build.sh', wrapper)
     run = part / 'run'
     run.write_text(RUN)
@@ -103,16 +103,16 @@ def make_episode(root, n=14, candidate=True, draft=True):
 
 def make_candidate(root, n=14, payload=b'fake candidate', draft=True):
     root = Path(root)
-    out = root / 'out' / f'part{n}'
-    (out / 'verification').mkdir(parents=True, exist_ok=True)
+    out = root / 'next'
+    (out / 'checks').mkdir(parents=True, exist_ok=True)
     video = out / 'candidate.mp4'
     video.write_bytes(payload + str(n).encode())
     digest = sha(video)
-    (out / 'candidate.sha256').write_text(f'{digest}  out/part{n}/candidate.mp4\n')
-    (out / 'verification' / 'candidate-engine.json').write_text(
+    (out / 'candidate.sha256').write_text(f'{digest}  next/candidate.mp4\n')
+    (out / 'checks' / 'candidate-engine.json').write_text(
         json.dumps(engine_hashes(root), indent=1, sort_keys=True))
     if draft:
-        (out / 'verification' / 'guide-draft.md').write_text('draft\n')
+        (out / 'checks' / 'guide-draft.md').write_text('draft\n')
     return digest
 
 
@@ -125,7 +125,7 @@ def add_bytecode(root, record=True, n=14):
     for name in names:
         (cache / name).write_bytes(b'\x00bytecode')
     if record:
-        path = root / 'out' / f'part{n}' / 'verification' / 'candidate-engine.json'
+        path = root / 'next' / 'checks' / 'candidate-engine.json'
         data = json.loads(path.read_text())
         for name in names:
             data[f'__pycache__/{name}'] = sha(cache / name)
@@ -134,17 +134,10 @@ def add_bytecode(root, record=True, n=14):
 
 
 def mark_released(root, n, digest):
-    """A finished release: master, delivery and every release step recorded ok."""
     root = Path(root)
-    out = root / 'out' / f'part{n}'
-    (out / 'delivery').mkdir(parents=True, exist_ok=True)
-    (out / 'release').mkdir(parents=True, exist_ok=True)
-    master = root / 'out' / f'part{n}.mp4'
-    shutil.copy(out / 'candidate.mp4', master)
-    steps = {name: {'status': 'ok'} for name in
-             ('approve', 'promote', 'verify', 'guides', 'deliver')}
-    steps['approve']['approved_sha256'] = digest
-    (out / 'release' / 'state.json').write_text(json.dumps({'steps': steps}))
+    master = root / f'films/part{n}.mp4'
+    shutil.copy(root / 'next/candidate.mp4', master)
+    master.with_suffix('.md').write_text(f'# Part {n}\nSHA-256: {digest}\n')
     return master
 
 

@@ -6,6 +6,8 @@ report next to the job log is rewritten after every step, so a caller can attach
 show progress and, at the end, print only the failure and its repair hints.
 """
 
+from .config import Layout
+
 import argparse
 import json
 import os
@@ -135,7 +137,7 @@ def main(argv=None):
     if job_log:
         report_path = Path(job_log).with_suffix('.json')
     else:
-        report_path = root / 'out' / f'part{n}' / 'cli' / f'verify-{utc_stamp()}.json'
+        report_path = Layout(root).checks / 'cli' / f'verify-{utc_stamp()}.json'
     step_dir = report_path.with_suffix('')
     step_dir.mkdir(parents=True, exist_ok=True)
     limit = int(cfg['verify'].get('excerpt_lines', 8))
@@ -230,7 +232,7 @@ def main(argv=None):
         elif step['prefix'] and step['prefix'] not in text.encode()[:HEAD_BYTES].decode(errors='replace'):
             reason = f"exit 0 without the PASS line {step['prefix'].strip()!r} in its first 4 KB"
         if reason is None:
-            if native and f'PASS part{n} cached shots=' in text:
+            if native and 'PASS next cached shots=' in text:
                 record['reused'] = True
                 report['reused'] += 1
             if key:

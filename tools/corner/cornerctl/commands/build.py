@@ -1,11 +1,11 @@
-"""build command: run build_partN.sh MODE with log capture and digest."""
+"""build command: run next/build.sh MODE with log capture and digest."""
 
 from ..contract import Result
 from ..errors import EnvError
 from ..runner import run_job_command
 
 NAME = 'build'
-HELP = 'run build_partN.sh MODE; detached log + digest'
+HELP = 'run next/build.sh MODE; detached log + digest'
 EXAMPLES = [
     ('corner build 14 candidate', 'render and check the candidate; waits up to 240 s'),
     ('corner build 14 prep --wait 120', 'one wrapper mode; rerun to attach while running'),
@@ -16,7 +16,7 @@ EXAMPLES = [
 
 def add_arguments(parser):
     parser.add_argument('episode', type=int, help='episode number')
-    parser.add_argument('mode', help='build_partN.sh mode, for example candidate')
+    parser.add_argument('mode', help='next/build.sh mode, for example candidate')
     parser.add_argument('args', nargs='*', help='arguments passed to the mode')
     parser.add_argument('--wait', type=int, default=None,
                         help='seconds to wait before returning running (default 240)')
