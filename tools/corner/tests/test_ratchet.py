@@ -72,6 +72,33 @@ class RatchetTests(CornerTestCase):
         self.assertFalse((self.project / 'part16').exists())
         self.assertFalse((self.base / 'release/master.mp4').exists())
 
+    def test_automatically_compare_and_follow_new_deliveries_without_writes(self):
+        self.assertEqual('corner prompt plan 16', self.check(0)['next_step'])
+        brief = self.project / 'part16/PROMPT.md'
+        brief.parent.mkdir()
+        brief.write_text('Brief')
+        self.assertEqual('corner prompt produce 16', self.check(0)['next_step'])
+        sample(self.next, 16, b'new', released=False)
+        self.assertEqual(15, self.check(0)['baseline']['episode'])
+        change(self.checks, large_changes=[1])
+        self.assertEqual(['large_changes'], self.check(1)['errors'])
+        sample(self.next, 16, b'new')
+        self.assertEqual('corner prompt plan 17', self.check(0)['next_step'])
+        sample(self.project / 'out/part17', 17, b'next', released=False)
+        self.assertEqual(16, self.check(0)['baseline']['episode'])
+        self.assertEqual([self.pins / 'part15.json'], list(self.pins.iterdir()))
+
+    def test_incomplete_or_untrusted_delivery_cannot_become_baseline(self):
+        sample(self.next, 16)
+        change(self.next / 'release/approval.json', approved_sha256='bad')
+        self.check(3)
+        self.check(3, 16)
+        self.check(3, 17)
+        sample(self.next, 16)
+        change(self.next / 'release/state.json', steps={})
+        self.assertEqual(15, self.check(0)['baseline']['episode'])
+        self.check(3, 17)
+
     def test_drift_and_bad_sidecar(self):
         sample(self.next, 16)
         (self.next / 'candidate.sha256').write_text((self.base / 'candidate.sha256').read_text())

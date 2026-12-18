@@ -22,15 +22,15 @@ Frame numbers are zero-based and ranges below include both endpoints. Find equiv
 | Sound and timing | Opening 0–59, [clicks](../part15/preflight.py) 1395 and 1456, [reply](../out/part15/candidate/sequence-answer.jpg) 1669–1739 | Check isolated and continuous playback, sample offsets, three sync windows, captions and monitoring limits. One raised word opens the film. Keep all other stems at zero for samples 0–95,999. |
 | Cost | [Table study](../../../../test/v5_direct_720p/REPORT_V6.md), first 300 frames | Hold machine, frames, resolution, AA, encoder and warm-up fixed. Alternate A/B order and report median and range over repeated runs. Keep image, motion and audio comparisons beside timings. |
 
-## Compare during production
+## Optional comparison for a specific change
 
-1. Write one hypothesis and a rejection condition before changing anything. Keep camera, timing, assets and settings identical except for the variable under test. Use `fast` CRF 15 for benchmarks. Save inputs and the study notes under the active episode's verification directory.
+1. Choose one change and what would count as a regression. Keep camera, timing, assets and settings identical except for the variable under test. Use `fast` CRF 15 for benchmarks. Save inputs and the study notes under the active episode's verification directory.
 2. Once a checked candidate exists, use `corner evidence 16 --archive-iteration before-contact` **before** changing it. Pick a fresh label. Keep failed attempts separately with their checks and settings. The archive command accepts passing checks only.
 3. With the revised candidate checked, run `corner ratchet 16 --json` for changes against the last release. Use `corner ratchet 16 --before before-contact --frame F` with the actual frame number for a paired measurement. The frame option needs both render records and motion CSVs. Confirm shot ID, blocking and camera alignment manually, especially after a recut.
-4. Check the complete edit, motion and sound. Record the decision, both SHAs, costs and limitations in `out/part16/verification/review-notes.txt`. Keep uncertain changes in the study. Send only a demonstrated, reusable fix with its regression test to the live engine.
+4. Check the complete edit, motion and sound. Include useful results in the normal review notes. Keep uncertain changes in the study. Send a reusable fix to the live engine with its regression test.
 
 The command refuses inconsistent hashes, settings or clocks. Picture flags, failed checks, loudness outside −16.5 to −13.8 LUFS, peak above −1 dBTP, lag above one sample or correlation below 0.90 signal a failed comparison. Smaller changes inside the limits still deserve review. Run the normal verification and approval process separately.
 
-## Carry the result forward
+## What happens after delivery
 
-After approved delivery, preview `corner ratchet 16 --record --dry-run`. Run `corner ratchet 16 --record` only after reviewing the result. It creates `benchmarks/part16.json` once. It checks all seven release stages and the approval, candidate, master and rebuilt digests recorded by the release tools. It never opens a master. Retain prior benchmarks and their local evidence. Update the current project, decisions and unresolved items for Part 17. Running `corner ratchet` now checks the newest record.
+`corner ratchet` reads the latest complete release on demand. It checks all seven stages and the candidate, approval, master and rebuild digests recorded by the release tools. It never opens a master. Keep the usual episode review notes. No new checklist, benchmark file or decision log is required. For an optional extra snapshot, `corner ratchet 16 --record --dry-run` previews a one-time write. Omit `--dry-run` only when that snapshot is wanted.

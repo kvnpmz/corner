@@ -1,7 +1,6 @@
 """Compare the next episode with the last delivered benchmark."""
 
 import csv
-import re
 
 from .. import ratchet as evidence
 from ..contract import Result
@@ -11,7 +10,7 @@ from ..errors import RefusedError, UsageError
 NAME = 'ratchet'
 HELP = 'check the baseline or compare a candidate'
 EXAMPLES = [
-    ('corner ratchet', 'check the latest recorded benchmark'),
+    ('corner ratchet', 'compare the active cut or show the next step'),
     ('corner ratchet 16', 'compare a checked candidate to Part 15'),
     ('corner ratchet 15 --before chandelier --frame 158', 'replay a lighting fix'),
     ('corner ratchet 16 --record --dry-run', 'preview a new benchmark after delivery'),
@@ -39,33 +38,35 @@ def _summary(m):
     ]
 
 
-def _run(args, root):
+def _run(args, root, ctx_json):
     if (args.record and args.episode is None) or (args.dry_run and not args.record):
         raise UsageError('use corner ratchet N --record [--dry-run]')
     if args.frame is not None and args.before is None:
         raise UsageError('--frame requires --before LABEL')
-    versions = sorted(int(match[1]) for p in (root / 'benchmarks').glob('part*.json')
-                      if (match := re.fullmatch(r'part([1-9][0-9]*)\.json', p.name)))
-    if not versions and not args.record:
-        raise RefusedError('no recorded benchmark in benchmarks/')
-    if versions and versions != list(range(15, 15 + len(versions))):
-        raise RefusedError('need consecutive benchmarks starting at Part 15')
-    latest = versions[-1] if versions else 14
-    n = args.episode if args.episode is not None else latest
-    pinned = n in versions
-    if args.record and pinned:
-        raise RefusedError(f'preserving the existing Part {n} benchmark')
-    if not pinned and n != latest + 1:
+    latest = evidence.latest_release(root)
+    n = args.episode
+    if n is None:
+        active = root / f'out/part{latest + 1}/candidate.mp4'
+        n = latest + 1 if active.exists() or active.is_symlink() else latest
+    if latest < 15 and not args.record:
+        raise RefusedError('need a completed Part 15 release or recorded benchmark')
+    if not 15 <= n <= latest + 1:
         raise RefusedError(f'next benchmark is Part {latest + 1}')
+    pin = root / f'benchmarks/part{n}.json'
+    if args.record and (pin.exists() or pin.is_symlink()):
+        raise RefusedError(f'preserving the existing Part {n} benchmark')
     directory = root / f'out/part{n}'
     failures, data = [], {}
-    if pinned:
+    delivered = n <= latest and not args.record and (args.episode is None or pin.is_file())
+    if delivered:
         current = evidence.baseline(root, n)
-        lines = [f'Verified benchmarks/part{n}.json against candidate and release records']
+        lines = [f'Part {n} delivery verified against candidate and release records']
     else:
-        base = evidence.baseline(root, latest) if versions else None
+        base = evidence.baseline(root, n - 1) if n > 15 else None
         current, failures = evidence.measure(directory, n)
-        lines = [f'Candidate vs Part {latest}'] if base else ['First benchmark']
+        if n <= latest and not failures and not args.record:
+            evidence.released(directory, current)
+        lines = [f'Candidate vs Part {n - 1}'] if base else ['First benchmark']
         if base:
             delta = {k: round(current[k] - base[k], 8) for k in (
                 'LUFS', 'dBTP', 'max_lag_samples', 'min_correlation',
@@ -90,14 +91,23 @@ def _run(args, root):
         path = evidence.save(root, n, record, args.dry_run)
         data['record'] = record
         lines.append(('Would create ' if args.dry_run else 'Created ') + path)
-    elif pinned and not args.before:
-        lines.append(f'Next Part {latest + 1}  production/CURRENT.md')
-    lines.append('Evidence only. Review motion and sound. Release requires separate approval.')
+    elif delivered and not args.before:
+        next_n = latest + 1
+        brief = root / f'part{next_n}/PROMPT.md'
+        action = 'produce' if brief.is_file() else 'plan'
+        hint = f'corner prompt {action} {next_n}'
+        data.update(next_step=hint, review_notes=f'out/part{n}/verification/review-notes.txt')
+        if args.episode is None and not ctx_json:
+            lines = [f'Part {n} verified  ·  {current["seconds"]:g}s  ·  '
+                     f'{current["shots"]} shots  ·  {current["LUFS"]:g} LUFS']
+        lines.append(f'Next  {hint}')
+    if not delivered or args.before:
+        lines.append('Evidence only. Review motion and sound. Release requires separate approval.')
     return Result(NAME, n, summary=lines, code=int(bool(failures)), data=data, errors=failures)
 
 
 def run(args, ctx):
     try:
-        return _run(args, ctx.project_root)
+        return _run(args, ctx.project_root, ctx.json_mode)
     except (KeyError, TypeError, ValueError, AttributeError, OverflowError, OSError, csv.Error) as exc:
         raise RefusedError(f'incomplete or invalid ratchet evidence ({exc})') from exc

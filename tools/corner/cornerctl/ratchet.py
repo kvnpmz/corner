@@ -115,13 +115,36 @@ def released(directory, metrics):
                 delivery_files=count(steps['deliver']['files']))
 
 
+def latest_release(root):
+    """Find consecutive deliveries without requiring a separate snapshot per episode."""
+    found = set()
+    for folder, pattern, suffix in (('benchmarks', 'part*.json', '.json'),
+                                    ('out', 'part*', '')):
+        for path in (root / folder).glob(pattern):
+            name = path.name.removesuffix(suffix)
+            if not re.fullmatch(r'part[1-9][0-9]*', name) or int(name[4:]) < 15:
+                continue
+            if folder == 'out':
+                state = path / 'release/state.json'
+                if not state.exists():
+                    continue
+                if read(state)['steps'].get('deliver', {}).get('status') != 'ok':
+                    continue
+            found.add(int(name[4:]))
+    require(sorted(found) == list(range(15, 15 + len(found))),
+            'need consecutive deliveries starting at Part 15')
+    return max(found, default=14)
+
+
 def baseline(root, n):
-    pin = read(root / f'benchmarks/part{n}.json')
     directory = root / f'out/part{n}'
     current, failures = measure(directory, n)
-    require(not failures and released(directory, current) == pin,
-            f'Part {n} evidence differs from its recorded benchmark')
-    return pin
+    require(not failures, f'Part {n} failed checks: {", ".join(failures)}')
+    record = released(directory, current)
+    pin = root / f'benchmarks/part{n}.json'
+    if pin.exists() or pin.is_symlink():
+        require(read(pin) == record, f'Part {n} evidence differs from its recorded benchmark')
+    return record
 
 
 def save(root, n, record, dry_run):

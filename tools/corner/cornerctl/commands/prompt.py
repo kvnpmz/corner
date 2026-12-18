@@ -109,13 +109,11 @@ def run(args, ctx):
         raise UsageError(f'unknown prompt kind: {kind}')
 
     if kind in ('produce', 'iterate') and n >= 16:
-        current = ctx.project_root / 'production/CURRENT.md'
-        previous = ctx.project_root / f'benchmarks/part{n - 1}.json'
-        if current.is_file() and previous.is_file():
-            text += (f' After the brief’s required opening reads, use {current} for the '
-                     f'comparison workflow. Run corner ratchet {n} on the checked candidate '
-                     'and record the result and any trade-offs in the review notes. '
-                     'Stop for explicit approval of the exact SHA-256.')
+        previous = ctx.project_root / f'out/part{n - 1}/release/state.json'
+        if previous.is_file():
+            text += (f' Run corner ratchet {n} on the checked candidate. Include any useful '
+                     'comparison in the existing review notes. Stop for explicit approval '
+                     'of the exact SHA-256.')
     summary = [text]
     extra_fields = []
     brief = ctx.project_root / f'part{n}' / 'PROMPT.md'

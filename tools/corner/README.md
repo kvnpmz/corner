@@ -169,16 +169,16 @@ to preview paths without writes or decoding. These tools never approve or releas
 
 ### Compare with the last delivered episode
 
-Run `corner ratchet` to verify the latest recorded benchmark, or `corner ratchet 16`
-once the next checked candidate exists. Add `--json` for metrics and deltas. Compare
-iterations with `corner ratchet 15 --before chandelier --frame 158`. These commands
-read existing evidence. Only `--record` writes, after a completed release, and it
-refuses to replace a benchmark. Preview it with `corner ratchet 16 --record --dry-run`.
-From Part 16 onward, production and iteration kickoffs point to the comparison
-workflow when the project has a current guide and the previous benchmark. The
-planning interview and release prompt stay separate.
-See the [benchmark protocol](../../films/ps2/corner/benchmarks/BENCHMARKS.md)
-for limits, matched comparisons and review. Keep the normal approval and release steps.
+Run `corner ratchet` from anywhere in the workspace. It verifies the latest completed
+delivery and compares the next candidate if one exists. With no candidate it points
+to planning or production. Add `--json` for the measurements. Production and iteration
+prompts use `corner ratchet N` and the usual review notes. No extra ledger is required.
+
+For an optional replay, try `corner ratchet 15 --before chandelier --frame 158`.
+`--record` can save a separate snapshot after delivery, and refuses to replace one.
+Existing snapshots are checked against the release evidence. Only `--record` writes.
+See the [comparison reference](../../films/ps2/corner/benchmarks/BENCHMARKS.md).
+Review and release approval remain separate.
 
 ## release --preflight and explain: diagnose before the approval gate
 
