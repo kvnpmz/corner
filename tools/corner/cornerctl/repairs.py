@@ -296,7 +296,7 @@ def values(n=None, sha=None, root=None, python=None):
         'm': str(n - 1) if isinstance(n, int) and n > 1 else 'M',
         'next': str(n + 1) if isinstance(n, int) else 'N+1',
         'sha': sha or SHA_PLACEHOLDER,
-        'root': str(root) if root else '/workspace/films/ps2/corner',
+        'root': str(root) if root else '/workspace/corner',
         'python': python or '/workspace/venv/bin/python3',
     }
 

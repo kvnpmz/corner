@@ -9,7 +9,7 @@ TOOL_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULTS = {
     'project': {
-        'root': '/workspace/films/ps2/corner',
+        'root': '/workspace/corner',
         'venv_python': '/workspace/venv/bin/python3',
         'checker': '/workspace/tools/video_check.py',
         'release_tool': '/workspace/tools/corner/release/corner-release',

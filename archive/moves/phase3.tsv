@@ -1,0 +1,6 @@
+action	old	new	inode	size
+mkdir		archive/corner/early/Corner		
+mkdir		archive/corner/early/Corner/Reference		
+move	Corner/Reference/DECISIONS.md	archive/corner/early/Corner/Reference/DECISIONS.md	2641413	2159
+move	Corner/Reference/IMPROVEMENTS.md	archive/corner/early/Corner/Reference/IMPROVEMENTS.md	2641424	1682
+move	films/ps2/corner	corner	2505439	13235609107

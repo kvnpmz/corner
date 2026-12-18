@@ -1,6 +1,6 @@
 # The Corner • start here
 
-Working root is `/workspace/films/ps2/corner`. Episodes use Python, ModernGL and FFmpeg. Part 16, “Half a Mile”, is the latest released episode. Its card is `films/part16.md`. The sole live development engine is `engine/`. Parts 10–15 each use their own immutable `partN/frozen/engine/` snapshot. Parts 9, 8 and 7 stay pinned under `partN/core/`. Part 5 is a frozen fallback. Keep `shared/` unchanged for Part 6.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 16, “Half a Mile”, is the latest released episode. Its card is `films/part16.md`. The sole live development engine is `engine/`. Parts 10–15 each use their own immutable `partN/frozen/engine/` snapshot. Parts 9, 8 and 7 stay pinned under `partN/core/`. Part 5 is a frozen fallback. Keep `shared/` unchanged for Part 6.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, restore pointers) as the last edit before packing a locked release; delivery compares packed and live copies. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `out/partN/verification/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `PRODUCTION_RULES.md`.
 
@@ -45,16 +45,16 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
 
 Read `REPO_MAP.txt` before opening any source file, and run `python3 -B repo_map.py` if `python3 -B repo_map.py --check` fails.
 
-For Part 15, `../../../archive/corner/part15/part15/run` selects `../../../archive/corner/part15/part15/frozen/engine/` automatically. Keep the sealed engine read-only. For development select the single project-root `engine/` explicitly in the runner, wrapper and every tool. Import modules by their flat names.
+For Part 15, `../archive/corner/part15/part15/run` selects `../archive/corner/part15/part15/frozen/engine/` automatically. Keep the sealed engine read-only. For development select the single project-root `engine/` explicitly in the runner, wrapper and every tool. Import modules by their flat names.
 
 | Need | Source |
 |---|---|
-| Run and restore | See `../../../archive/corner/part15/part15/{run,prepare.py,storage.py,release.toml}` and packaged `../../../archive/corner/part15/part15/frozen/release/corner-release`. Use the commands in the release configuration for the isolated build. |
-| Cast | See `../../../archive/corner/part15/media/cast_part15/`, `../../../archive/corner/part15/part15/roster.py` and `../../../archive/corner/part15/part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
-| Editorial | `../../../archive/corner/part15/part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `../../../archive/corner/part15/audio/mix_part15.py`. Takes are keyed by version, voice, delivery and alternate. |
-| Stage | `../../../archive/corner/part15/part15/{locations,room,play,table_render}.py`, `../../../archive/corner/part15/part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
-| Review | `engine/{encode,check,presets}.py`, `../../../archive/corner/part15/part15/{preflight,smoke,gates,exhaustive,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
-| Historical | `../../../archive/corner/part5/` preserves the original car and curb. Only its graphics bindings in `part5/lib` enter the current build. |
+| Run and restore | See `../archive/corner/part15/part15/{run,prepare.py,storage.py,release.toml}` and packaged `../archive/corner/part15/part15/frozen/release/corner-release`. Use the commands in the release configuration for the isolated build. |
+| Cast | See `../archive/corner/part15/media/cast_part15/`, `../archive/corner/part15/part15/roster.py` and `../archive/corner/part15/part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
+| Editorial | `../archive/corner/part15/part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `../archive/corner/part15/audio/mix_part15.py`. Takes are keyed by version, voice, delivery and alternate. |
+| Stage | `../archive/corner/part15/part15/{locations,room,play,table_render}.py`, `../archive/corner/part15/part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
+| Review | `engine/{encode,check,presets}.py`, `../archive/corner/part15/part15/{preflight,smoke,gates,exhaustive,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
+| Historical | `../archive/corner/part5/` preserves the original car and curb. Only its graphics bindings in `part5/lib` enter the current build. |
 
 **Adding a character.** Register explicitly in the episode roster before generating voices or rendering. `engine/registry.py` validates every callable and its arity together, names the ID, module and missing operations and rejects duplicates. `part12/roster.py` retains Skip (T) and Tanner (X) and adds Mom (Y), Dad (Q) and the groom (H) from `part12/characters/{mother,father,husband}.py`. M, G, D and the other unregistered actors follow the existing route. Keep episode blocking, cameras, sets and music in the episode.
 
@@ -77,4 +77,4 @@ Standalone after a formal. Marv carries Claire across the quad in one continuous
 “Every Light Is Green” is the original instrumental. Source `part16/green_lights.py`.
 Build with `build_part16.sh` and `part16/release.toml`. Restore from
 `out/part16/Part-16-production.zip`. See `out/part16/release/state.json` and
-`out/part16/delivery/INDEX.md`. Earlier notes are in `../../../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
+`out/part16/delivery/INDEX.md`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.

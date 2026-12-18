@@ -177,7 +177,7 @@ prompts use `corner ratchet N` and the usual review notes. No extra ledger is re
 For an optional replay, try `corner ratchet 15 --before chandelier --frame 158`.
 `--record` can save a separate snapshot after delivery, and refuses to replace one.
 Existing snapshots are checked against the release evidence. Only `--record` writes.
-See the [comparison reference](../../films/ps2/corner/benchmarks/BENCHMARKS.md).
+See the [comparison reference](../../corner/benchmarks/BENCHMARKS.md).
 Review and release approval remain separate.
 
 ## release --preflight and explain: diagnose before the approval gate

@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 HERE = Path(__file__).resolve()
 WORKSPACE = HERE.parents[1]
-DEFAULT_ROOT = WORKSPACE / "films/ps2/corner"
+DEFAULT_ROOT = WORKSPACE / "corner"
 WIDTH = 180
 SIZE = (WIDTH, WIDTH * 16 // 9)
 SOURCE = {".py", ".so", ".glsl", ".vert", ".frag", ".geom", ".comp", ".tesc", ".tese", ".inc", ".vs", ".fs"}

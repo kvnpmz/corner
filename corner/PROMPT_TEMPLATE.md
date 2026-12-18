@@ -1,4 +1,4 @@
-Make The Corner Part {{N}} in /workspace/films/ps2/corner. Read this brief and FILMMAKING.md first. Before any other file read, read REPO_MAP.txt at the project root and use it to choose which file to open. The interview is complete. Use the workspace make-the-film skill autonomously through steps 1–4 and stop at a checked full-resolution review candidate. Reserve step 5 for the single release gate below. No intermediate approvals or chat retrieval.
+Make The Corner Part {{N}} in /workspace/corner. Read this brief and FILMMAKING.md first. Before any other file read, read REPO_MAP.txt at the project root and use it to choose which file to open. The interview is complete. Use the workspace make-the-film skill autonomously through steps 1–4 and stop at a checked full-resolution review candidate. Reserve step 5 for the single release gate below. No intermediate approvals or chat retrieval.
 
 # The Corner • Part {{N}}
 
@@ -50,4 +50,4 @@ Study the moving sources and complete audio locally. Build original models and p
 
 ## Reusable production instructions
 
-Follow `/workspace/films/ps2/corner/PRODUCTION_RULES.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.
+Follow `/workspace/corner/PRODUCTION_RULES.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.

@@ -32,6 +32,7 @@ vidkit/projects/*/stills/
 
 # oversized generated media: keep local, do not commit
 *.mp4
+!/corner/films/*.mp4
 *.webm
 *.mkv
 *.mov
@@ -67,19 +68,16 @@ vidkit/projects/*/stills/
 # vendored clones, tool builds, media, generated outputs (not source)
 /.local/
 /.archify/
-/assets
-!/assets/
-/assets/film-kit/
 /ref/
 /tools/sculta/
 /tools/watch-skill/
 /tools/rea-video/
 /tools/polyfork/
-/films/**/frames/
-/films/**/workprint/
-/films/**/media/
-/films/**/stills/
-/films/**/audio/
+/corner/frames/
+/corner/workprint/
+/corner/media/
+/corner/stills/
+/corner/audio/
 colab_faq.txt
 compare.txt
 kphone.txt
@@ -87,10 +85,6 @@ kphone.txt
 # cloned skill repos keep their own history; uncomment to track as a submodule
 /.agents/skills/reverse-engineer-video/
 
-# restored reference analysis: keep the text, not the extracted frames/SFX
-/films/**/reference/**/*.jpg
-/films/**/reference/**/*.png
-/films/**/reference/**/*.wav
 
 # binary tool trees moved under tools/ (previously ignored at root)
 /tools/obscura/
@@ -134,10 +128,6 @@ kphone.txt
 /.agents/skills/watch-skill/
 /.agents/skills/skill-distill
 
-# part 2 renders and local scratch: generated, not source
-/films/ps2/corner/part2/out/
-/films/ps2/corner/dynamic/out/
-/films/ps2/corner/characters/*/out/
 /ACE-Step-1.5
 /tools/ACE-Step-1.5/
 /style-audit
@@ -166,12 +156,7 @@ part*/runtime/
 /tools/session-monitor/spike/control.json
 
 # Local car references, scratch renders and exported boards
-/films/ps2/corner/car/2026-12-16_22-15-28.png
-/films/ps2/corner/experiments/**/out/
-/films/ps2/corner/experiments/part15/car/ref/
-/films/ps2/corner/experiments/part15/car/*.png
-/films/ps2/corner/part1[1-4]/storyboard/*.png
-/films/ps2/corner/part1[1-4]/storyboard/*.pdf
+/corner/car/2026-12-16_22-15-28.png
 
 # Style studies retain scripts, shaders, notes and viewer templates.
 /test/**/.cache/

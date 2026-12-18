@@ -331,7 +331,7 @@ Add `README.md` and `.hidden` to the `git add` if you changed them.
 
 ## Phase 3 · Move The Corner up
 
-Status: not started.
+Status: done (2026-12-18).
 
 1. Save the before state: `git status --porcelain --ignored > /tmp/flatten-ignored-before.txt` and `git ls-files -z -- films/ps2/corner Corner > /tmp/flatten-tracked.z`.
 2. Retire the `Corner/` shortcut folder. It holds `CURRENT.md`, the links `Engine`, `Episodes`, `Experiments` and `Reference/Benchmarks`, and two docs in `Reference/`.

@@ -18,7 +18,7 @@ The input was `car/decimation_tests/no_spoiler/white_mesh_no_spoiler_2500_vertic
 
 ## Draw it
 
-Run Python from `/workspace/films/ps2/corner` with `PYTHONPATH=engine:media/part17:.` and `/workspace/venv/bin/python -B`.
+Run Python from `/workspace/corner` with `PYTHONPATH=engine:media/part17:.` and `/workspace/venv/bin/python -B`.
 
 ```python
 import coupe

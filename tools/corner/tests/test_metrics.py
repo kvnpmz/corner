@@ -125,7 +125,7 @@ prod = ["S_PROD"]
         from cornerctl.commands.metrics import _discover_match
         self.assertTrue(_discover_match('Plan The Corner Part 12', 12))
         self.assertTrue(_discover_match(
-            'Read /workspace/films/ps2/corner/part12/PROMPT.md and implement Part 12', 12))
+            'Read /workspace/corner/part12/PROMPT.md and implement Part 12', 12))
         self.assertTrue(_discover_match(
             'Read the PLAN_NEXT.md file before the planning session for Part 12', 12))
         self.assertFalse(_discover_match('Make Another Show Part 12', 12))
