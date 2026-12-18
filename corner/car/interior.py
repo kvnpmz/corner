@@ -8,8 +8,8 @@ the nose at +z).  Every placement is measured, not guessed:
     and rendered in scratch/swap/probe_sheet.png: windscreen, rear and side glass) -> material
     `carglass`, made see-through in edit.tsx.
   * the lining: faces coloured (0.0, 0.0, 0.01) above y 0.92 inside |x| < 0.83 - an opaque black
-    skin behind every window (raea reported both seated men "behind something" through clear
-    glass).  Removed; the headliner below replaces it under the roof.
+    skin behind every window. The renderer reported both seated men "behind something" through
+    clear glass. The headliner below replaces the skin under the roof.
   * the deck: evidence/cabin_rays.txt crosses horizontal surfaces at y 0.80/0.87/0.90 over the
     seats - a lid on the lower tub at chest height.  Removed for z < +0.50 (over the seats);
     ahead of that it stays as the dashboard top.

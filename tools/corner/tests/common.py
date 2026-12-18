@@ -61,7 +61,6 @@ goose_cutoff = "2026-12-12 22:00"
 
 [doctor]
 blender = "{self.tmp / 'missing-blender'}"
-raea = "{self.tmp / 'missing-raea'}"
 pocket_tts = "{self.tmp / 'missing-pocket_tts'}"
 phonon = "{self.tmp / 'missing-phonon'}"
 parakeet = "{self.tmp / 'missing-parakeet'}"

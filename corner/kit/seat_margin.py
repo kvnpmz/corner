@@ -10,7 +10,7 @@ a seated body puts the hip joint 0.45 m above its soles and the crown 0.892 m ab
 
 C2 (amended) is an IN-SHOT check, not a world-height comparison: the cabin is silhouette only,
 so there is no ceiling to compare against, and `car_glb.hi[1]` is the whole car's bounding box.
-The in-shot check is kit/_coupe.py `cabin_check`, whose roof reference is now the roof part's
+The in-shot check is ../archive/corner/early/kit/_coupe.py `cabin_check`, whose roof reference is now the roof part's
 underside.  `--roof` here is only the car session's published figure, for a cross-check.
 
 usage: python3 kit/seat_margin.py [--json evidence/seat-margin.json] [--roof 0.72] [--glb]
@@ -130,7 +130,7 @@ def main():
         rows.append(m)
 
     print("seat_margin: seat = animate.sit_key, skinned by cast_export.skin_world")
-    print("  roof %.3f (%s) - the car session's figure; C2 is checked in shot by kit/_coupe.py"
+    print("  roof %.3f (%s) - the car session's figure; C2 is checked in shot by ../archive/corner/early/kit/_coupe.py"
           "  margin_min %.4f" % (roof, src, MARGIN_MIN))
     for m in rows:
         print("  %-6s h %.2f  hip %.3f  crown %.3f (crown-hip %.3f)  soles %.3f  head back "

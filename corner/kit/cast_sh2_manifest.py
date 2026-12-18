@@ -1,4 +1,4 @@
-"""cast_sh2_manifest.py - measure each held/animated clip of an SH2 cast GLB, in the GLB's own (raea, y-up)
+"""cast_sh2_manifest.py - measure each held/animated clip of an SH2 cast GLB, in the GLB's own (glTF, y-up)
 frame at model origin, yaw 0 (the character faces +z). Prints JSON: per clip the hip joint, the head joint,
 the crown (highest vertex), the sole (lowest vertex), and the clip length.
 usage: blender -b --factory-startup --python kit/cast_sh2_manifest.py -- <glb> <out.json>"""

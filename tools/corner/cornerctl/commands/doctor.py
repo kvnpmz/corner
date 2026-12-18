@@ -94,11 +94,6 @@ def run(args, ctx):
         blender = shutil.which('blender') or blender
     summary.append(f"blender {_tool_version(blender)}")
 
-    raea = cfg['doctor']['raea']
-    if not Path(raea).exists():
-        raea = shutil.which('raea') or raea
-    summary.append(f"raea {_tool_version(raea)}")
-
     for tool in ('pocket_tts', 'phonon', 'parakeet'):
         summary.append(f"{tool.replace('_', '-')} {_tool_version(cfg['doctor'][tool])}")
 

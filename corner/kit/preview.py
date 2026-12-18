@@ -1,13 +1,10 @@
-"""preview.py - a small software renderer, so a face can be looked at in a second instead of
-in a minute of raea.
+"""preview.py - a small software renderer for quick face checks.
 
-It is not the film's renderer and never becomes one: raea draws the film.  This exists so the
-cast can be iterated on (turnaround, close-up, 200 % crop) without waiting for a 900-frame
-render, and so a claim about a face is checked against a picture before it reaches the engine.
+Use turnarounds, close-ups and 200 % crops to check the cast in seconds before committing
+to a full 900-frame render. The film uses its own renderer.
 
-Flat per-face shading, ambient 0.86 + one key + a weak fill, NO specular anywhere, nearest
-texture sampling: the same rendering model the era used, which is why a preview from here and a
-frame from raea agree about the face.
+Flat shading per face, ambient light at 0.86, one key, a weak fill, no specular highlights
+and nearest texture sampling match the original film's rendering model.
 
 usage: python3 kit/preview.py --glb library/cast_old/carl.glb --shot bust --out stills/carl.png
 """

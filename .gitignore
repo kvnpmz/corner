@@ -37,9 +37,6 @@ vidkit/projects/*/stills/
 *.mkv
 *.mov
 
-# large vendored binaries and distributions
-/tools/raea-dist/
-
 # speech tools: launchers, settings and notes in git, programs and models on disk only
 /tools/pocket-tts/bin/
 /tools/pocket-tts/model/

@@ -668,7 +668,7 @@ Status: done (2026-12-18).
 
 ## Phase 8 · Retire Raea
 
-Status: waiting for Part 17 (2026-12-18).
+Status: done (2026-12-18).
 
 Run this phase only after Part 17 has passed verification, which means `corner/films/part17.mp4` is committed or the last line of `corner verify 17` starts with `RESULT ok`. If neither is true, leave the status as it is, say so in one line and stop.
 

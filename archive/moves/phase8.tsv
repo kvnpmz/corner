@@ -1,0 +1,11 @@
+action	old	new	inode	size
+move	tools/raea-dist	archive/tools-unused/raea-dist	2513812	1328179842
+move	raea.lock	archive/tools-unused/raea.lock	1086449	84
+mkdir		archive/corner/early/kit		
+move	corner/kit/probe.py	archive/corner/early/kit/probe.py	2497464	3121
+move	corner/kit/blocking.py	archive/corner/early/kit/blocking.py	2496906	17312
+move	corner/kit/blocking_trace.py	archive/corner/early/kit/blocking_trace.py	2494510	8988
+move	corner/kit/_coupe.py	archive/corner/early/kit/_coupe.py	2508597	21350
+move	corner/kit/_probe_cabin.py	archive/corner/early/kit/_probe_cabin.py	2517659	1337
+move	corner/kit/anim_gate.py	archive/corner/early/kit/anim_gate.py	2492664	16448
+move	FLATTEN_PLAN.md	archive/FLATTEN_PLAN.md	1088721	64238

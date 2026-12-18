@@ -6,7 +6,7 @@ so once they are undone a joint turns about the body's x (forward pitch), y (up)
 The body is put together in the rider's frame (x left, y up, z toward the viewer; FORWARD is -z),
 the exporter writes R = Rz(y) Rx(x) Ry(z) for the angles a key gives a joint, and a walk is
 written in that frame.  This file is the one place a key becomes joint angles, and the one place
-`kit/anim_gate.py` and `kit/cast_export.py` read the kinematics back from - so the gate measures
+`../archive/corner/early/kit/anim_gate.py` and `kit/cast_export.py` read the kinematics back from - so the gate measures
 the clip the exporter hands the engine, not a second opinion about it.
 
 usage: python3 kit/cast_rig.py       (the rig's constants, and where a straight leg lands)

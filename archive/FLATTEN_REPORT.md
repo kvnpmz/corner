@@ -1,8 +1,8 @@
 # Workspace flattening, 18 December 2026
 
-[The Corner](../corner/README.md) is now in `/workspace/corner`. Open sessions there. The [archive guide](README.md) describes the previous projects. [The plan](../FLATTEN_PLAN.md) stays at the workspace root until Part 17 passes verification.
+[The Corner](../corner/README.md) is now in `/workspace/corner`. Open sessions there. The [archive guide](README.md) describes the previous projects. [The completed plan](FLATTEN_PLAN.md) is archived here.
 
-**Phases 1–7 are complete.** The workspace uses 36.13 GB less disk space. All 16 released films are in Git and match their episode cards. The final run passed 177 tests. The Part 17 production check is a separate condition for Phase 8 and remains unmet.
+**All eight phases are complete.** Phases 1–7 freed 36.13 GB net. After Part 17 shipped, Phase 8 archived the old speech engine and six legacy scripts. The [17 finished films](../corner/films/) are in Git. For restoration, see Phase 8 below and [Undo](#undo).
 
 ## Phase 1
 
@@ -171,10 +171,10 @@ test/v5_direct_720p/v6/part15/README.md
 
 - Only changes from this run and the named car, test and Zonos work were present. Neither a Part 17 film nor its production scripts were present at the start of this phase.
 - Repeated the full suite. All 105 CLI, 21 release, 33 video, 14 file tool and four voice tests passed. Doctor, the Part 16 ratchet, the five-file fork preview and the 3,812-token code map passed. Checked all 16 movies against their cards and Git blobs again. Their total size is 565,589,281 bytes.
-- The final path search found no obsolete project paths in the ten live manuals. The fork reader translates old `build_part`, `media/cast_part` and `out/part` strings for archived episodes. Its tests model the old layout. The synthetic session fixture and `tools/corner/baseline-2026-12-14.json` quote historical log paths. The two benchmark Markdown notes, cards and historical guides retain their original paths by design. Raea remains in the doctor, kit, car and installation settings pending Phase 8.
+- The final path search found no obsolete project paths in the ten live manuals. The fork reader translates old `build_part`, `media/cast_part` and `out/part` strings for archived episodes. Its tests model the old layout. The synthetic session fixture and `tools/corner/baseline-2026-12-14.json` quote historical log paths. The two benchmark Markdown notes, cards and historical guides retain their original paths by design. At that point Raea remained in the doctor, kit, car and installation settings pending Phase 8.
 - Indexed all archive folders, including the tactical assets link, and added the plan, report and archive guide to the root README. All 66 links in the live manuals resolve. With the archive guide the count is 95.
 - Prepared two optional lists. Each name is relative to `/workspace`. Checked every entry against the disk and confirmed the lists contain only untracked files. Neither list has been run.
-- The Part 17 gate is closed. No `corner/films/part17.mp4` is committed. `corner verify 17` returned `RESULT fail` at the first video check because `next/run` has not been forked yet. Its logs are ignored under `next/checks/cli/`. The production scripts belong to the Part 17 session. Left the plan at the workspace root and marked Phase 8 waiting.
+- At the end of Phase 7 the Part 17 gate was still closed. The Part 17 MP4 had yet to be committed. `corner verify 17` returned `RESULT fail` at the first video check because `next/run` has not been forked yet. Its logs are ignored under `next/checks/cli/`. The production scripts belong to the Part 17 session. Left the plan at the workspace root and marked Phase 8 waiting.
 - Verified that `main` contains `cleanup-before-part-16` and removed that branch with Git's merged-branch check. Its former tip `616a478` remains in history. Left all other branches in place.
 - The car study and white mesh, the edits in `test/README.md`, the three voice study folders and `tools/zonos3-mini/` are still outside these commits. The third-party skill checkout and symlinks are unchanged.
 
@@ -203,17 +203,44 @@ The [move logs](moves/) record the full paths. Files that left Git for the archi
 
 Together these account for 10.62 GB. The video estimate is lower than the original plan because the list excludes delivery masters, alternate masters and source references. It includes the working reviews of alternate cuts. The WAV list excludes final mixes, original reference sounds, runtime fixtures and the shared voice cache. Both lists exclude frozen copies. Deleting these files later would remove some evidence and source material for reproducing earlier cuts.
 
-## Part 17 and Raea
+## Phase 8 · Retire Raea
 
-Begin with [PLAN_NEXT.md](../corner/PLAN_NEXT.md). Its first read is the [Part 16 card](../corner/films/part16.md). After the interview the prompt goes to `corner/next/PROMPT.md`. The active engine uses Pocket TTS for Marv and Gus, Phonon for every other speaker and Parakeet for listening. Claire, Nell and Destiny will need new Phonon voices if they return.
+- Resumed after Part 17, *Four Stars*, shipped in commit `1005eef`. Git holds the MP4, card and checks. The release ratchet verified 1,577 frames, 26 shots, 19 lines, −15 LUFS and zero samples of lag. The production directory is now in the Part 17 archive. No active episode or concurrent changes were found. The earlier uncommitted car and speech studies are untouched.
+- Searched all listed active paths, including ignored and hidden files. After shipment there is no live next directory to search. Parsed imports and checked dynamic references in all 124 remaining Python files. No live module imports the six old kit scripts. The only other references to their filenames are documentation and one printed diagnostic. Workspace Blender reports 5.3.1.
+- Saved the tracking and ignore inventories. The distribution had no tracked files. Previewed and moved the distribution and lock into `archive/tools-unused/` and all six scripts into `archive/corner/early/kit/`. Verified all 2,377 ordinary files in the distribution by SHA-256 and checked the seven archived tracked files against their Git blobs. The two internal links still resolve within the distribution.
+- Removed the old doctor entry, config and fixture keys, ignore and lint entries, and the 66 bundled skills from the directory of tools. Its count now matches the remaining 174 skills across seven tools. Updated references to the retired kit scripts. Compared the affected Python syntax trees to confirm that only documentation and the diagnostic path changed.
+- Set `corner/car/build_car.sh` to use `/workspace/tools/blender/current/blender` by default, keeping the `BLENDER_EXE` override. Ran the build in a temporary project. Blender 5.3.1 produced all four GLBs with the same node and mesh counts as the originals. Its warning about `Material.use_nodes` concerns Blender 6.0. No car models in the project changed.
+- Kept the archive, old voice recordings, frozen builds, research, films and history intact. No files were deleted in this phase. The distribution still uses 1,335,353,344 allocated bytes on the same disk.
+- Left both external directories intact. The old Blender install in `/root/.raea/` uses 1,271,508,992 bytes and the model downloads in `/root/.cache/raea-feed/` use 883,679,232 bytes. Both are safe to delete for this workspace. A future legacy run may need to download the assets again.
+- Previewed and moved the plan to `archive/FLATTEN_PLAN.md` and updated the root README. Shipping Part 17 had left the generated code map stale and two links pointing into the retired production directory. Regenerated the map, changed the temporary paths in the project README to plain text and checked the Part 18 setup preview against the Part 17 archive. It found all five source files. No new episode was created.
+- After the moves, the live search and workspace root listing contained no Raea references. Doctor reported Blender 5.3.1, Pocket TTS 3.3.0, Phonon via ptts 0.9.0 and Parakeet v0.12.0. All 177 tests passed (105 CLI, 21 release, 33 video, 14 tool and four voice tests). The ratchet verified Part 17 again, the code map passed and all 103 links across the live guides and archive documentation resolved.
+- A temporary limit on concurrent threads interrupted a Git status check. Repeated it with a single Git index thread and ran the suites in sequence. The seven archived tracked originals, the plan move and the edits are isolated from the existing unrelated work. Previewed the engine-only restoration without moving anything back.
 
-Once Part 17 verifies or is committed as a finished film, repeat the original request. Phase 8 will archive the Raea distribution at `archive/tools-unused/raea-dist/`, retire the six legacy scripts, point the car build at workspace Blender and remove Raea from live settings. Older episode sources retain their historical references.
+### Restoring legacy voices
+
+Earlier episodes require the old engine to generate new takes and run their listening checks. To restore that engine alone, move `archive/tools-unused/raea-dist/` back to `tools/raea-dist/`. From `/workspace` use the following preview, then repeat the last command without `--dry-run` to restore. Keep the distribution out of Git.
+
+~~~sh
+printf 'archive/tools-unused/raea-dist\ttools/raea-dist\n' > /tmp/restore-raea.tsv
+python3 -B tools/move.py /tmp/restore-raea.tsv --log restore-raea --dry-run
+~~~
+
+Use the full Phase 8 undo below instead if you also want the original scripts, lock, settings, documentation and plan location. A partial restore would occupy a destination needed for a full undo.
+
+### Planning the next episode
+
+Begin with [PLAN_NEXT.md](../corner/PLAN_NEXT.md) and the [Part 17 card](../corner/films/part17.md). After the interview the prompt goes to `corner/next/PROMPT.md`. The active engine uses Pocket TTS for Marv and Gus, Phonon for every other speaker and Parakeet for listening. Claire, Nell and Destiny will need new Phonon voices if they return.
 
 ## Commits
 
-The following is `git log --oneline flatten-start..` immediately before committing this report. The report itself is in the Phase 7 commit tagged `flatten-7`. Run the same command to include it.
+This is `git log --oneline flatten-start..` immediately before the final commit. The final commit is tagged `flatten-8`. The four commits between `flatten-7` and Phase 8 are the Part 17 production and release history.
 
 ~~~
+1005eef Release The Corner Part 17
+33de4e7 Record Four Stars in the episode and series guides and advance planning to Part 18
+176757b Keep the unvoiced onset of Four and match the opening mouth shapes
+ee1d062 Stage Four Stars, The Corner Part 17, for candidate review
+90d7c64 Phase 7: Check the flattened workspace and write its report
 85b6953 Phase 6: Speak with Pocket TTS and Phonon and listen with Parakeet, from tools in the workspace
 eeafb17 Phase 5: Give the episode in production one folder and the shared assets another
 e65095f Phase 4: Drop the production zip, frozen copies, per-episode runtime and project hash lists
@@ -226,7 +253,11 @@ a71a7cb Add the Part 17 pink coupe groundwork
 
 ## Undo
 
-Work from `/workspace`. Follow the [Undo section](../FLATTEN_PLAN.md#undo) in reverse phase order. Save any new work first. Phase 7 uses `git revert flatten-7`. To recreate the old branch name if needed, use `git branch cleanup-before-part-16 616a478`. Before reversing Phase 6, use the exact list in the plan to remove the copied programs and models. Keep the original local sources.
+Work from `/workspace`. Follow the [Undo section](FLATTEN_PLAN.md#undo) in reverse phase order. Save any new work first.
+
+To undo Phase 8, preview `python3 -B tools/move.py --undo archive/moves/phase8.tsv --commit flatten-8 --dry-run`. Check the listed paths, repeat without `--dry-run`, then review and commit the staged undo. This restores the plan at the workspace root. The final report remains accessible with `git show flatten-8:archive/FLATTEN_REPORT.md`.
+
+Phase 7 uses `git revert flatten-7`. To recreate the old branch name if needed, use `git branch cleanup-before-part-16 616a478`. Before reversing Phase 6, use the exact list in the plan to remove the copied programs and models. Keep the original local sources.
 
 For each phase from 6 down to 2, substitute its number for N. Preview `python3 -B tools/move.py --undo archive/moves/phaseN.tsv --commit flatten-N --dry-run`, check the paths, run the same command without `--dry-run`, and commit the undo. Phase 1 saved existing work. No undo can restore the deleted untracked files. The report remains accessible with `git show flatten-7:archive/FLATTEN_REPORT.md`.
 

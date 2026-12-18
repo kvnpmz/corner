@@ -1,6 +1,6 @@
 """glbmesh.py - read a delivered .glb back as welded triangles, grouped like the film groups it.
 
-The three coupé instruments (kit/car_audit.py, kit/coupe_landmarks.py, kit/_coupe.py) all need
+The three coupé instruments (kit/car_audit.py, kit/coupe_landmarks.py, ../archive/corner/early/kit/_coupe.py) all need
 the same thing: the triangles of a built .glb, in glTF's Y-up space, each one attributed to the
 mesh name it came from and the material it was drawn with.  Doing that by hand in three places
 is how two instruments end up disagreeing about what "the car" is.

@@ -4,7 +4,7 @@ texture covers 2.4 m of wall whatever the face's size.
 Why this and not sculta's `unwrap()`: unwrap packs each part's charts into [0,1] to fit one
 image.  That is right for a character's atlas and wrong for a street, where a brick course has
 to be 6.5 cm on a 30 m facade and on a 1 m wall alike.  So each triangle is projected onto its
-dominant axis and its UVs are written in METRES; the material's `uv_transform` in raea then
+dominant axis and its UVs are written in metres. The material's `uv_transform` then
 scales by 1 / the texture's declared size (tex/manifest.json).
 
 Triangles are split to unshared corners with the face's own normal.  That is not a shortcut: a

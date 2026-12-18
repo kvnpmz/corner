@@ -4,13 +4,12 @@ These skills belong to the tool they ship with. They are **not** copied into thi
 folder, because they track that tool's version and would go stale. Look for them
 inside the tool repos listed below.
 
-Total: **240** skills across **8** tools.
+Total: **174** skills across **7** tools.
 
 | Tool | Skills | Location |
 |---|---:|---|
 | blender-skills (arjun988) | 94 | `tools/blender-skills-arjun988/.claude/skills` |
 | cli-anything | 70 | `tools/cli-anything/skills` |
-| raea | 66 | `tools/raea-dist/raea/share/raea/skills` |
 | archify | 6 | `tools/archify` |
 | rea-video | 1 | `tools/rea-video/src/skills` |
 | sculta | 1 | `tools` |
@@ -191,77 +190,6 @@ CLI wrappers for desktop/app tools; the ~80 nested agent-harness copies are dupl
 - `cli-anything-zoom` — `tools/cli-anything/skills/cli-anything-zoom`
 - `cli-anything-zotero` — `tools/cli-anything/skills/cli-anything-zotero`
 - `cli-hub-meta-skill` — `tools/cli-anything/skills/cli-hub-meta-skill`
-
-## raea (66)
-
-Shipped with the raea render engine (raea, bevy, blender, threejs, video-decompiler packs).
-
-- `bevy` — `tools/raea-dist/raea/share/raea/skills/bevy` — version 0.1.14; raea-tested-against 0.1.0-rc1 (same name also at `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy`)
-- `bevy-a11y` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-a11y`
-- `bevy-animation` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-animation`
-- `bevy-assets` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-assets`
-- `bevy-audio` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-audio`
-- `bevy-cameras` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-cameras`
-- `bevy-capture` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-capture`
-- `bevy-cargo-features` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-cargo-features`
-- `bevy-core-concepts` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-core-concepts`
-- `bevy-custom-assets` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-custom-assets`
-- `bevy-diagnostics-profiling` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-diagnostics-profiling`
-- `bevy-ecs-components` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-ecs-components`
-- `bevy-ecs-queries` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-ecs-queries`
-- `bevy-ecs-systems` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-ecs-systems`
-- `bevy-fluent` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-fluent`
-- `bevy-input-actions` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-input-actions`
-- `bevy-migration-0-17-to-0-18` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-migration-0-17-to-0-18`
-- `bevy-migration-0-18-to-0-19` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-migration-0-18-to-0-19`
-- `bevy-migration-0-19-to-0-20` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-migration-0-19-to-0-20`
-- `bevy-pbr-materials` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-pbr-materials`
-- `bevy-physics` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-physics`
-- `bevy-porting` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-porting`
-- `bevy-rendering` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-rendering`
-- `bevy-save-load` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-save-load`
-- `bevy-testing` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-testing`
-- `bevy-ui` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-ui`
-- `bevy-vfx` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-vfx`
-- `bevy-voxel-data` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-voxel-data`
-- `bevy-voxel-pipeline` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-voxel-pipeline`
-- `bevy-voxel-runtime` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-voxel-runtime`
-- `bevy-wasm-webgpu` — `tools/raea-dist/raea/share/raea/skills/bevy/pack/bevy-wasm-webgpu`
-- `blender` — `tools/raea-dist/raea/share/raea/skills/blender` — version 0.1.14; raea-tested-against 0.1.0-rc1
-- `blender-addon-development` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-addon-development` — version 1.2.0
-- `blender-animation` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-animation` — version 1.2.0
-- `blender-asset-qa` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-asset-qa` — version 1.2.0
-- `blender-character-rigging` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-character-rigging` — version 1.2.0
-- `blender-clothing` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-clothing` — version 1.2.0
-- `blender-core` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-core` — version 1.2.0
-- `blender-environment-kits` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-environment-kits` — version 1.2.0
-- `blender-export-pipelines` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-export-pipelines` — version 1.2.0
-- `blender-facial-shapekeys` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-facial-shapekeys` — version 1.2.0
-- `blender-game-optimization` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-game-optimization` — version 1.2.0
-- `blender-geometry-nodes` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-geometry-nodes` — version 1.2.0
-- `blender-hair-grooming` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-hair-grooming` — version 1.2.0
-- `blender-hardsurface-modeling` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-hardsurface-modeling` — version 1.2.0
-- `blender-lighting-lookdev` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-lighting-lookdev` — version 1.2.0
-- `blender-pbr-materials` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-pbr-materials` — version 1.2.0
-- `blender-pipeline-automation` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-pipeline-automation` — version 1.2.0
-- `blender-rendering` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-rendering` — version 1.2.0
-- `blender-retopology-uv` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-retopology-uv` — version 1.2.0
-- `blender-scene-setup` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-scene-setup` — version 1.2.0
-- `blender-sculpting` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-sculpting` — version 1.2.0
-- `blender-simulation` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-simulation` — version 1.2.0
-- `blender-stylized-npr` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-stylized-npr` — version 1.2.0
-- `blender-texture-baking` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-texture-baking` — version 1.2.0
-- `blender-texturing` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-texturing` — version 1.2.0
-- `blender-time-of-day` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-time-of-day` — version 1.2.0
-- `blender-video-editing` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-video-editing` — version 1.2.0
-- `blender-weather-fx` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-weather-fx` — version 1.2.0
-- `blender-workflow-recipes` — `tools/raea-dist/raea/share/raea/skills/blender/pack/blender-workflow-recipes` — version 1.2.0
-- `raea` — `tools/raea-dist/raea/share/raea/skills/raea` — version 0.1.14; raea-tested-against 0.1.0-rc1
-- `threejs` — `tools/raea-dist/raea/share/raea/skills/threejs` — version 0.1.14; raea-tested-against 0.1.0-rc1
-- `threejs-gltf-loading` — `tools/raea-dist/raea/share/raea/skills/threejs/pack/threejs-gltf-loading`
-- `threejs-materials-lighting` — `tools/raea-dist/raea/share/raea/skills/threejs/pack/threejs-materials-lighting`
-- `threejs-scene-setup` — `tools/raea-dist/raea/share/raea/skills/threejs/pack/threejs-scene-setup`
-- `video-decompiler` — `tools/raea-dist/raea/share/raea/skills/video-decompiler` — version 0.1.14; raea-tested-against 0.1.7
 
 ## archify (6)
 

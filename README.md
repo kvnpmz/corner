@@ -14,4 +14,4 @@ Git keeps finished episodes on this disk. Keep a separate backup of the workspac
 
 ## How the workspace was flattened
 
-The [plan](FLATTEN_PLAN.md) records each phase and the [report](archive/FLATTEN_REPORT.md) lists the moves, checks, disk savings and undo steps. The [archive guide](archive/README.md) maps the earlier projects. Phase 8 waits for Part 17 to pass verification.
+The [plan](archive/FLATTEN_PLAN.md) records each phase and the [report](archive/FLATTEN_REPORT.md) lists the moves, checks, disk savings and undo steps. The [archive guide](archive/README.md) maps the earlier projects. All eight phases are complete.

@@ -40,7 +40,6 @@ DEFAULTS = {
     },
     'doctor': {
         'blender': '/workspace/tools/blender/current/blender',
-        'raea': '/workspace/tools/raea-dist/raea',
         'pocket_tts': '/workspace/tools/pocket-tts/say',
         'phonon': '/workspace/tools/phonon/say',
         'parakeet': '/workspace/tools/parakeet/hear',
