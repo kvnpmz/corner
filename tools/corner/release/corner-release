@@ -4,6 +4,19 @@
 import sys
 from pathlib import Path
 
+import json
+import os
+
+if os.path.lexists(Path(__file__).resolve().parents[3]/'archive/lock-in/INCOMPLETE'):
+    reason = 'Migration incomplete. Verify the journal and use lock_in.py --resume from the workspace.'
+    if '--json' in sys.argv:
+        print(json.dumps(dict(ok=False,result='refused',cmd='corner',episode=None,secs=0,
+                              summary=[reason],errors=[reason],artifacts={},next=[],log=None)))
+    else:
+        print(reason)
+        print('RESULT refused cmd=corner ep=- secs=0')
+    raise SystemExit(3)
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from cornerrelease.cli import main
