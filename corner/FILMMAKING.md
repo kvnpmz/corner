@@ -29,16 +29,16 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
 1. Study the local profile meals first, especially Venezuela at 7.7–9.3, Spain at 7.3–8.8 and Brazil at 5–6 under `/workspace/ref/profiles/cornfake_ai/`. Use actual moving footage. Then study the six refstyle clips in `/workspace/ref`, especially 5 at 38–40 (4:3 reaction) and 6 at 4.2, 6 and 10.9 (whole treatment, especially the hairline, locks, light and cloth). No reference figures or footage in the picture. Preserve the ambition of a 100× leap. Prove progress with matched renders, observed performances and honest limits.
 2. Write a complete script, then a provisional board with real blocking. Stable IDs connect text, gaps, action and cameras. Audition recordings. Conform from samples once. Track 30 fps, 48 kHz, 1,600 samples/frame, exclusive ends. Speaker and visible cast are independent. Do not key a reaction to a line number.
 3. Prove physical contact, eyelines, expressions, wardrobe, light and camera cuts in small multi-angle tests. Inspect a whole early audiovisual workprint. Keep it with its source. Name what failed, change the cause and compare the same moment. Render a fresh candidate, review every cut and handoff, listen through the encoded audio and inspect motion.
-4. Protect earlier edits. Use a new episode folder, wrapper, mixer, manifests, cache mapping and output paths. Commit shared changes with the episode sources. Keep novel performance, environment geometry, lighting and sound design in the episode. Vary the shot count, location and cast to suit the episode.
+4. Protect earlier edits. Use the forked wrapper, mixer hooks, local manifests and output paths. Commit shared changes with the episode sources. Keep novel performance, environment geometry, lighting and sound design in the episode. Vary the shot count, location and cast to suit the episode.
 5. Keep each character to roughly 7,500 triangles. Keep poly counts low for all props, models and other assets.
 6. Aim for a runtime of 50–60 seconds, with a hard limit of 60 seconds.
 
 ### Iteration
 
-* From Part 18, after the map and Git check, run `corner fork N` and follow [DIRECTING.md](DIRECTING.md). Start the provisional board in `next/cues.json`. Let prep resolve the edit, cameras and acting from the locked readings. Preview one beat with `corner direct N preview ID`. Keep the generated player and use its live rows and lenses in episode staging.
+* From Part 18, after the map and Git check, run `corner fork N` and follow [DIRECTING.md](DIRECTING.md) and [PRODUCTION.md](PRODUCTION.md). Start the provisional board in `next/cues.json`. Let prep resolve the edit, cameras and acting from the locked readings. Preview one beat with `corner direct N preview ID`. Keep the generated player and use its live rows and lenses in episode staging.
 
 * After the repo map, start with `corner inspect FILE.py --outline` and request `--symbol NAME` or `--changed` as needed.
-* Use `corner verify N --changed` during development. Follow `PRODUCTION_RULES.md` for fresh `--only standard,episode` before expensive renders and after relevant changes. This includes both forced probes. Require exit zero and explicit PASS. Run full `corner verify N` on the candidate.
+* Use `corner verify N --changed` during development. Follow `PRODUCTION_RULES.md` for fresh `--only standard,episode` before expensive renders and after relevant changes. This includes both forced probes. Require exit zero and explicit PASS. The candidate build runs full verification. `corner verify N` repeats it.
 * Use `corner review N --shot ID --sheet` or `--changes` for fixes. Read measurements with `corner evidence N --check-audio`. Before replacing a checked cut, `corner evidence N --archive-iteration LABEL` saves a comparison copy. Keep the required sources and notes separately. Still watch and listen through the entire encode.
 
 ## Executable map
@@ -50,13 +50,13 @@ Use `/workspace/venv/bin/python3` and the project engine. Reproduce an old episo
 | Need | Source |
 |---|---|
 | Run | Use the episode runner and release settings with the workspace Python environment. |
-| Cast | See `library/cast/`, `../archive/corner/part15/part15/roster.py` and `../archive/corner/part15/part15/characters/` for the rigs and wardrobe. Posed GLBs are inspection snapshots. |
-| Editorial | `../archive/corner/part15/part15/{board,acting,readings,prepare}.py`, `engine/{sound,motion}.py` and `../archive/corner/part15/audio/mix_part15.py`. Takes are named for their engine and keyed by engine version, voice, delivery and alternate. |
+| Cast | `engine/ensemble/`, `library/cast/` and `next/craft.py` for adapter overrides. Posed GLBs are inspection snapshots. |
+| Editorial | `engine/{voicebank,directed,soundstage}.py`, `next/{voices,cues}.json` and `next/mix.py`. Takes are keyed by engine version, voice, delivery and alternate. |
 | Stage | `../archive/corner/part15/part15/{locations,room,play,table_render}.py`, `../archive/corner/part15/part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
-| Review | `engine/{encode,check,presets}.py`, `../archive/corner/part15/part15/{preflight,smoke,gates,exhaustive,eye_review,sightlines,performance_review,opening}.py`. Check the actual module paths and never import a second identity such as `engine.paint` alongside `paint`. |
+| Review | `engine/{production,pose_checks,screening,check,presets}.py`. Verify live imports and avoid loading any engine module twice. |
 | Historical | `../archive/corner/part5/` preserves the original car and curb. Use ModernGL from the workspace environment. |
 
-**Adding a character.** Register explicitly in the episode roster before generating voices or rendering. `engine/registry.py` validates every callable and its arity together, names the ID, module and missing operations and rejects duplicates. `../archive/corner/part12/part12/roster.py` retains Skip (T) and Tanner (X) and adds Mom (Y), Dad (Q) and the groom (H) from `../archive/corner/part12/part12/characters/{mother,father,husband}.py`. The engine supplies voices for Marv (M) and Gus (G) only. Give every other speaker, including Destiny (D), a Phonon voice in the episode voice bank before generating takes. Keep episode blocking, cameras, sets and music in the episode.
+**Adding a character.** Name actors in cues.json and register new adapters in craft.CAST before generating voices. `engine/registry.py` validates every callable and its arity together, names the ID, module and missing operations and rejects duplicates. `../archive/corner/part12/part12/roster.py` retains Skip (T) and Tanner (X) and adds Mom (Y), Dad (Q) and the groom (H) from `../archive/corner/part12/part12/characters/{mother,father,husband}.py`. The engine supplies voices for Marv (M) and Gus (G) only. Give every other speaker, including Destiny (D), a Phonon voice in the episode voice bank before generating takes. Keep episode blocking, cameras, sets and music in the episode.
 
 | Operation | Contract |
 |---|---|

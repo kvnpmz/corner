@@ -7,7 +7,7 @@ Keep episode specifics in the brief.
 ## One live engine
 
 Use the workspace virtual environment and the root `engine/`. Verify resolved imports.
-Keep character modules, sets, staging, cameras and sound episode-local. Validate registry
+Use the shared ensemble. Keep new character modules, sets, staging, cameras and sound episode-local. Validate registry
 IDs, build, paint, dress, pose and cast before expensive work. Test failures and compare
 unaffected performances on matched frames. Run Python with `-B` and `PYTHONDONTWRITEBYTECODE=1`.
 Review Git changes and commit episode sources before promotion. Leave earlier films intact.
@@ -15,8 +15,7 @@ Review Git changes and commit episode sources before promotion. Leave earlier fi
 ## Assets and workspace
 
 Use Python, ModernGL, EGL and FFmpeg. Follow the executable map in `FILMMAKING.md`. Edit original rigs
-and clips in memory, use posed exports for inspection and solve clearances explicitly. Adapt the last
-release's episode tools, tests, IDs, paths and dependencies. Avoid imports with historical write side
+and clips in memory, use posed exports for inspection and solve clearances explicitly. Use the fork and the hooks in [PRODUCTION.md](PRODUCTION.md). Avoid imports with historical write side
 effects.
 
 Keep code in `engine/` and `next/`. Use `next/mix.py`, `next/audio/` and `next/media/` for
@@ -29,9 +28,7 @@ attachments, uploads, publishing or pushes. Keep the mixed track in `next/audio/
 Marv speaks with Pocket TTS `jean` and Gus with `javert`. During planning choose an
 [English Phonon voice](../tools/phonon/README.md) for every other speaker, including
 Claire, Nell or Destiny if they return. Their old Pocket voices are unavailable here.
-Set the choices in the episode voice bank as in `BANK` in
-[Part 16 readings](../archive/corner/part16/part16/readings.py). `next/listen.py` uses
-`sound.hear()` to run Parakeet on the full track and individual lines.
+Set the choices in `next/voices.json`. The CLI uses Parakeet on the mix and each line, then checks mismatches with padded clips.
 
 Audition alternatives, log decisions and lock takes by content hash. Voice
 approval covers takes only. Derive timing and articulation from trimmed recordings at 48 kHz stereo,
@@ -54,23 +51,18 @@ fix an incorrect preset. Stop on a mismatch. A replacement needs a new review an
 Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned dependencies. Use the
 `corner` CLI for shared steps; inspect its last `RESULT` line and the short digest, never the full log.
 
-1. After checking Git status, run `corner fork N` once in production. It preserves the planning prompt and creates the episode heading. From Part 18 follow [DIRECTING.md](DIRECTING.md) from the first shot. Keep the generated prep, board, playback, renderer entry point and both direction reviews. Adapt the cast guard and supply the local readings, staging, sound, tests and reviews. After studying the references, complete the screenplay and provisional board. Test risky
+1. After checking Git status, run `corner fork N` once in production. It preserves the planning prompt and creates the episode heading. From Part 18 follow [DIRECTING.md](DIRECTING.md) from the first shot. Keep the generated prep, board, playback, renderer entry point and both direction reviews. Use the generated roster and readings, then supply staging, sound, tests and review targets in the production hooks. After studying the references, complete the screenplay and provisional board. Test risky
    staging early in moving multi-angle renders.
-2. Run `corner build N voices` (or `bash "$b" voices`), audition, then `corner build N approve`.
+2. Run `corner build N voices` (or `bash "$b" voices`), inspect `corner direct N takes`, audition, then `corner build N approve`.
    Run `corner build N prep` to compile `next/cues.json` from those locks, mix and verify. For a change, edit a cue and use `corner direct N preview ID`. Inspect the actual render. Keep every episode check and the fresh preflights below.
 3. Read `/workspace/tools/video_check.md`. Before expensive renders and after relevant changes run
-   `corner verify N --only standard,episode`: one job runs the forced normal and deep checks,
-   `test_preflight`, `smoke`, `gates`, `exhaustive` and the episode tests, and stops at the first
-   failure with its fix. Fix and rerun until `RESULT ok`.
+   `corner verify N --only standard,episode`: one job runs both forced probes, the shared gates, import and random access checks, Blender pose validation and all supplied standard and episode tests. The renderer runs these automatically if verification is missing or stale. Fix and rerun until `RESULT ok`.
 4. Use wrapper `turn`, `fit`, `clip` and `workprint` modes through `corner build`. Review the whole
    early audiovisual cut, retain it with inputs under `$o/work/early/`, fix causes and compare matched moments.
    From Part 18 the CLI invokes the shared parallel renderer automatically. Follow the staging hooks
    in DIRECTING.md. Check native batches and readbacks in the workprint and candidate reports.
 5. Run `corner build N candidate` (or `bash "$b"`) to render `$o/candidate.mp4` and refresh
-   `$o/candidate.sha256` on every iteration. Save captions as `next/candidate.srt` and the render summary as `next/checks/render.json`. Record the engine hashes in `next/checks/candidate-engine.json`. Never overwrite an approved master. Run
-   `sh "$p/run" engine/check.py "$p" "$o/candidate.mp4" --dest "$o/checks"`, then inspect the
-   encoded film and run episode-specific edit, eye and performance reviews. Run `corner verify N`
-   (adds the reviews and the release preflight) and require `RESULT ok`.
+   `$o/candidate.sha256` on every iteration. Prep writes captions. The candidate job runs a fresh full verification including delivery settings, engine decode, listening, performance, eye, sightline and episode checks, the sidecar and release preflight. Require a finished `RESULT ok`. Check `corner evidence N --check-audio`. Inspect the encode and the full hash-bound evidence, and run `corner verify N` for a fresh repeat after fixes. Never overwrite an approved master.
 
 ## Optional episode preflight rules
 

@@ -16,8 +16,9 @@ Install on PATH for every new shell or session:
     corner fork N [--from M] [--dry-run]         copy M's build/test/release wiring only, renumbered
     corner direct actions                        list reusable gestures and camera options
     corner direct N check|actor ID|shot ID         inspect a resolved scene without writing
+    corner direct N takes|take ID               audition digest or one line's alternate takes
     corner direct N compile|preview ID             compile, or prep and render a beat
-    corner build N MODE [ARGS...]              run next/build.sh MODE in the log-safe runner
+    corner build N MODE [ARGS...]              voices, approve, prep, models, workprint, candidate
     corner check N [--deep]                    run video_check next --force as a job
     corner check N --replay                    diagnose saved check cases without certifying
     corner inspect FILE.py [--symbol NAME]     bounded static source, outline, calls or diff
@@ -55,9 +56,25 @@ Only the digest and, on failure, a short excerpt are printed; full logs stay on 
 `corner release` is a thin pass-through: for long tier-2 steps use the `--detach` and `--status` flags
 to monitor progress. If a call is cut, rerun the same command to resume from unfinished state.
 
-## verify: every check in one call
+## Production defaults from Part 18
 
-`corner verify N` runs three groups in order in one detached job and stops at the first failure:
+Start with [the production guide](../../corner/PRODUCTION.md). The CLI checks the shared
+entry points, forced probes and required reviews. `corner status N --brief` suggests the
+next step from the actual receipts. Set the cast, readings and timing in the scene and voice
+bank. Audition the takes and record picks and reasons before locking. Write the episode's
+blocking, staging, sound design, test cases and special review targets in the hooks.
+
+A workprint, look or candidate runs missing or stale forced checks under the existing job
+lock. The candidate requires a checked early edit and preserves previous encodes by SHA.
+A successful candidate includes full verification and an evidence index. Check job completion,
+then run `corner evidence N --check-audio`. The index binds the source, takes, assets, stems,
+Blender imports, review reports, comparison sheets and decoded frames. Evidence, gate,
+release prompt and preflight refuse missing or stale proof. Approval remains a separate
+human decision. See [the production benchmark](PRODUCTION_TESTS.md).
+
+## Verify in one call
+
+`corner verify N` runs three groups in one detached job and stops at the first failure.
 
 * standard: forced `video_check` normal and deep (the exact `[verify]` commands and PASS prefix
   corner-release uses for this episode), then `next/{test_preflight,smoke,gates,exhaustive}.py`
@@ -66,7 +83,10 @@ to monitor progress. If a call is cut, rerun the same command to resume from unf
   `next/candidate.mp4`.
 * release: the release preflight below, then the release engine check on the candidate.
 
-Absent scripts are skipped, so the episode decides its own tests and reviews. A step passes on exit 0,
+Directed episodes check readiness first. Full verification runs the engine decode before the
+movie reviews and the release preflight last. The pre-render subset excludes movie-dependent
+reviews even with an old candidate on disk. Optional absent scripts are skipped. Required
+shared checks and supplied tests run automatically. A step passes on exit 0,
 and the video checks also need their PASS line in the first 4 KB, as corner-release requires. Output is
 one line when everything passes; on failure it shows the step, the command, the `file:line` and error, a
 short excerpt, the catalogue's repair commands and the step log. `--only standard,episode` suits
@@ -100,7 +120,7 @@ Always rerun fresh verification after fixing a problem.
 `corner verify N --changed` runs the standard and episode groups. Preview with `--dry-run`.
 For the shared checker’s standard invocation it validates separate normal and deep passes
 using the checker's own dependency, environment and GPU checks. Custom checker invocations,
-undeclared scripts, candidate reviews and release checks stay fresh. `--changed` refuses
+and undeclared scripts run fresh. Directed development passes omit movie reviews and never certify a render. `--changed` refuses
 release groups and episodes in release. Run `corner verify N --only standard,episode` before an
 expensive render and after relevant changes, then `corner verify N` (equivalently `--full`)
 on the checked candidate. These commands force both probes even after a development pass.
@@ -204,13 +224,11 @@ agent activity, and NEXT. `--brief --json` stays under 1.5 KB.
 
 `corner fork N` defaults to the latest released film. Use `--from M` to pick the source archive.
 The first line of `next/EPISODE.md` must start with `# Part N`. The fork creates the stub when absent.
-`corner fork N --from M` adapts M's `next/build.sh`, storage guard, `next/verify-inputs.toml`
-and release reviews. From Part 18, `next/run` comes from the [shared runner](templates/direct/run).
-Earlier forks use M's runner. Review the cast IDs and write the new episode scripts.
-The fork skips existing files and leaves the story, shots, cast and performances alone.
-
-From Part 18, the fork also creates the directed player, board, prep and render entry points,
-blank `cues.json` and `blocking.py`. See [Directing](../../corner/DIRECTING.md) for the format,
+Earlier forks adapt the previous wrapper and runner. Directed forks preserve the storage
+guard, install the shared wrapper, runner, verification defaults and release reviews, and
+retain additional episode reviews for inspection. They never overwrite existing files.
+The fork supplies the directed player, board, prep, render, voice and roster entry points,
+plus starters for cues, blocking, voice settings, mix and special checks. See [Directing](../../corner/DIRECTING.md) for the format,
 worked example and episode hooks. Use `corner build N prep` after locking takes. For one change,
 edit a cue and run `corner direct N preview ID`. Compile and preview share the job lock, waiting,
 dry run and JSON contracts. Fresh verification checks the direction receipts. Prep saves

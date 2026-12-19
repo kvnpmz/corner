@@ -1,6 +1,6 @@
 # Direct a scene
 
-From Part 18, run `corner fork N` after planning, the required reads and the Git check. Keep the generated `run`, `board.py`, `prepare.py` and `play.py` unchanged. The CLI checks them against `../tools/corner/templates/direct/`. If the fork preserved older code, move episode-specific work into the hooks below and restore those shared entry points. Keep the build guard and the final verify and mixed steps. Adapt the roster assertion, verification inputs and episode checks. Write the screenplay before final blocking. Edit **next/cues.json** for the entire scene.
+From Part 18, run `corner fork N` after planning, the required reads and the Git check. Keep the generated `run`, `build.sh`, `roster.py`, `readings.py`, `board.py`, `prepare.py` and `play.py` unchanged. The CLI checks them against `../tools/corner/templates/direct/`. If the fork preserved older code, move episode-specific work into the hooks below and restore those shared entry points. Follow [Production](PRODUCTION.md) for cast overrides, takes, mixer hooks, required reviews and evidence. Write the screenplay before final blocking. Edit **next/cues.json** for the entire scene.
 
 ```sh
 corner direct actions
@@ -47,8 +47,8 @@ A two-shot scene with a locked line called `stop` from G. Swap in the real cast,
 
 ## Episode hooks
 
-* Supply `roster.py` with registered `order`, `readings.conform()` and `approved.json` per the live sound contract. Return ordered locked events with IDs, text, speaker, take, project-relative path, SHA-256, samples, start/end and startSample/endSample. The compiler checks the files and derives four mouth channels and captions at 48 kHz, 1,600 samples per frame. Keep the original voice auditions, approval and mixer. Use `board.compose(events)` in the mix and retiming properties.
-* Optional `blocking.base(actor, frame, events, speech)` returns one numeric row in `blocking.COLUMNS` order for breath, movement and custom controls. Default is zero. Speech always comes from sound. For custom cameras supply `blocking.camera(frame, shot)` returning eye, aim and FOV. Keep hooks deterministic and free of writes. Declare extra files in `blocking.inputs()` or `readings.inputs()` as project-relative paths, including option manifests and sources for repaired takes. Prep saves selected recordings and declared files by hash under `next/checks/direction-inputs/`.
+* Set the cast in actors. The fork supplies registry and readings adapters. Use `voices.json` and stable `**ID / line** Caption` lines in SCRIPT.md. The compiler checks locked recordings and derives four mouth channels and captions at 48 kHz, 1,600 samples per frame.
+* Optional `blocking.base(actor, frame, events, speech)` returns one numeric row in `blocking.COLUMNS` order for breath, movement and custom controls. Default is zero. Speech always comes from sound. For custom cameras supply `blocking.camera(frame, shot)` returning eye, aim and FOV. Keep hooks deterministic and free of writes. Declare extra files in `blocking.inputs()` or `craft.inputs()` as project-relative paths, including option manifests and sources for repaired takes. Prep saves selected recordings and declared files by hash under `next/checks/direction-inputs/`.
 * Import `play` in `next/staging.py`. Use `play.cut[f]` for visibility and staging, `play.lenses[f]` for camera and `play.pose(k,f)` for the registered pose. A custom `staging.pose(k,f)` must feed **play.row(k,f)** to the rig so the silent mouth reaches the jaw. `play.curves` preserves recorded speech for checks. Adapt the episode's set, costume, proof, gates, reviews and tests. Never recompose shots or lenses in staging.
 * Keep independent gates, including recomputation from takes. `prepare.tracks(events,n)` returns articulation and the complete animation object with `columns`, `actors` and `silent`. Verify contacts, actual eyelines and matched frames. Keep custom staging and motion episode-local. For a reusable gesture add its deltas, rise, fall and optional width to `engine/gestures.py` ACTIONS, declare adjustable CONTROLS if needed and add a test for its peak, recovery, conflicts and unaffected controls in `tools/corner/tests/test_direct.py`. Run the suite and regenerate the repo map.
 * Commit the engine, episode sources, cue file, manifests and receipts. For a rebuild use a separate checkout of that commit, the same workspace Python and isolated config, logs, locks and caches. Restore archived media. For each path in `direction.json` → `saved`, restore the archived `checks/direction-inputs/<inputs[path]>` to that relative path and verify its SHA-256. Never overwrite a conflicting file. Run prep and forced verification before rendering. Regenerate the workprint for the performance review, build the candidate and run full verification. Compare manifests and picture. Never promote a rebuild. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) exercises this path.
@@ -59,7 +59,7 @@ Beat previews, workprints, looks and candidates go directly to `engine/render_cu
 
 ```py
 import look, play
-from characters import men
+from ensemble import men
 palette = men
 
 def stage(width, samples):
