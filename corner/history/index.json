@@ -1,0 +1,2322 @@
+{
+  "parts": [
+    {
+      "archive": "archive/corner/part1",
+      "benchmark": null,
+      "captions": null,
+      "card": {
+        "path": "corner/films/part1.md",
+        "sha256": "69ad52bf4b0e85ddd7d37cf4890e6780d2b61ed1a9d12b7ba31230b1f2bf4eb1"
+      },
+      "checks": null,
+      "delivery_index": null,
+      "frozen": null,
+      "layout": "early-shared",
+      "master": {
+        "path": "corner/films/part1.mp4",
+        "sha256": "60341014f911459d73eafba0c2e34bcacae1e49c14c351ba710bd8e5912b67aa"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "captions": "not found in the historical inventory",
+        "checks": "no tracked delivery record",
+        "delivery_index": "not found in the historical inventory",
+        "frozen": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "runtime": "not found in the historical inventory",
+        "script": "shared blocking and dialogue without standalone screenplay",
+        "source": "no proven source revision",
+        "wrapper": "not found in the historical inventory"
+      },
+      "mixer": {
+        "path": "archive/corner/early/audio/mix.py",
+        "sha256": "8662022c17354e8e4c7bba9f57440da7abbd6fe985e7ed9790abd378b6b70633"
+      },
+      "package": null,
+      "part": 1,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#273"
+          ],
+          "old": "audio/mix.py",
+          "origin": "card",
+          "path": "archive/corner/early/audio/mix.py",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase8.tsv#6"
+          ],
+          "old": "kit/blocking.py",
+          "origin": "card",
+          "path": "archive/corner/early/kit/blocking.py",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#3",
+            "phase3.tsv#6"
+          ],
+          "old": "out/master_sound.mp4",
+          "origin": "card",
+          "path": "corner/films/part1.mp4",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": null,
+      "source": null,
+      "workshop": "archive/corner/early",
+      "wrapper": null
+    },
+    {
+      "archive": "archive/corner/part2",
+      "benchmark": null,
+      "captions": null,
+      "card": {
+        "path": "corner/films/part2.md",
+        "sha256": "86d4314fe5ff000e9856eb55113b8a496adc28793eddf9fd101b1d79bc173704"
+      },
+      "checks": null,
+      "delivery_index": null,
+      "frozen": null,
+      "layout": "early-shared",
+      "master": {
+        "path": "corner/films/part2.mp4",
+        "sha256": "6c16feb8d589efff0285d76c5354d23329bdb5b708df06a9992fa30546ebb4cb"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "captions": "not found in the historical inventory",
+        "checks": "no tracked delivery record",
+        "delivery_index": "not found in the historical inventory",
+        "frozen": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "runtime": "not found in the historical inventory",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part2/audio/mix_part2.py",
+        "sha256": "84e3019835bb5ee8a05073b4670c476fd78032d097bf8e1517fffe838db99007"
+      },
+      "package": null,
+      "part": 2,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#4",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part2/master_sound.mp4",
+          "origin": "card",
+          "path": "corner/films/part2.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#29"
+          ],
+          "old": "part2/blocking.json",
+          "origin": "card",
+          "path": "archive/corner/part2/part2/blocking.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#264"
+          ],
+          "old": "storyboard/STORYBOARD.md",
+          "origin": "card",
+          "path": "archive/corner/early/storyboard/STORYBOARD.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/early/storyboard/STORYBOARD.md",
+        "sha256": "6718212445bacf40a7c0bf704363331e927b9c142f4ccb724a14e594469b2ec8"
+      },
+      "source": null,
+      "workshop": "archive/corner/early",
+      "wrapper": {
+        "path": "archive/corner/part2/build_part2.sh",
+        "sha256": "5bce0d34439f5dfe0eb6dde51911b64d7a90148fdf0fa290a32ef55585504baf"
+      }
+    },
+    {
+      "archive": "archive/corner/part3",
+      "benchmark": null,
+      "captions": null,
+      "card": {
+        "path": "corner/films/part3.md",
+        "sha256": "560ddc72365205bd56683f925254c6889e1b6491c2e6b4f798c1b59571b70058"
+      },
+      "checks": null,
+      "delivery_index": null,
+      "frozen": null,
+      "layout": "early-shared",
+      "master": {
+        "path": "corner/films/part3.mp4",
+        "sha256": "ee67db95d61a4d2a8ef5b2f57092b7ed445da2577667ac7651d9f545517477db"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "captions": "not found in the historical inventory",
+        "checks": "no tracked delivery record",
+        "delivery_index": "not found in the historical inventory",
+        "frozen": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "runtime": "not found in the historical inventory",
+        "source": "no proven source revision",
+        "wrapper": "not found in the historical inventory"
+      },
+      "mixer": {
+        "path": "archive/corner/part3/audio/mix_part3.py",
+        "sha256": "2b9a8cf147a9c9e5b7975a0171b293170cb75a75bec0ee76ba862e236ca7c1ce"
+      },
+      "package": null,
+      "part": 3,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#5",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part3/part3.mp4",
+          "origin": "card",
+          "path": "corner/films/part3.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#45"
+          ],
+          "old": "part3/storyboard/STORYBOARD.md",
+          "origin": "card",
+          "path": "archive/corner/part3/part3/storyboard/STORYBOARD.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/part3/part3/storyboard/STORYBOARD.md",
+        "sha256": "b1b61079012e5d1de750d16f7631f60e65a18afdd3cead5afec1d717a6f5c613"
+      },
+      "source": null,
+      "workshop": "archive/corner/early",
+      "wrapper": null
+    },
+    {
+      "archive": "archive/corner/part4",
+      "benchmark": null,
+      "captions": null,
+      "card": {
+        "path": "corner/films/part4.md",
+        "sha256": "e6b9de9fcf0bb7c6be5ef81ccbb9e5188d32ad64dc6c6943d4633e3ac5a3c561"
+      },
+      "checks": null,
+      "delivery_index": null,
+      "frozen": null,
+      "layout": "early-shared",
+      "master": {
+        "path": "corner/films/part4.mp4",
+        "sha256": "3b7f7a1601c91fdc0bcb47757da2eab762842833075e7c9dd262c91884fbceab"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "captions": "not found in the historical inventory",
+        "checks": "no tracked delivery record",
+        "delivery_index": "not found in the historical inventory",
+        "frozen": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "runtime": "not found in the historical inventory",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part4/audio/mix_part4.py",
+        "sha256": "ea14103df66f40952f8a81f675ab77e62713cd0bf60ab9b2498c783a396156ef"
+      },
+      "package": null,
+      "part": 4,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#6",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part4.mp4",
+          "origin": "card",
+          "path": "corner/films/part4.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#54"
+          ],
+          "old": "part4/storyboard/STORYBOARD.md",
+          "origin": "card",
+          "path": "archive/corner/part4/part4/storyboard/STORYBOARD.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/part4/part4/storyboard/STORYBOARD.md",
+        "sha256": "f3407365a2fd9dcbf6637ddbb9bbab879441980b4b15e70ba1c89deb7ce29754"
+      },
+      "source": null,
+      "workshop": "archive/corner/early",
+      "wrapper": {
+        "path": "archive/corner/part4/build_part4.sh",
+        "sha256": "4ad11799fdd8180c53e60f238a53e9d85d3be2c46e3ccf755c3410a5d3489d9d"
+      }
+    },
+    {
+      "archive": "archive/corner/part5",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part5/out/part5/captions.srt",
+        "sha256": "6d3bebae60f6120e0b7d3460e6f218f05640e521df9f0ddba9fabeed03eb2442"
+      },
+      "card": {
+        "path": "corner/films/part5.md",
+        "sha256": "a379826a0617835e3158a688ea5a1ac7b6f387cfe7275f7da0d5de123ffceab8"
+      },
+      "checks": null,
+      "delivery_index": null,
+      "frozen": null,
+      "layout": "nested-wrapper",
+      "master": {
+        "path": "corner/films/part5.mp4",
+        "sha256": "292084e4d90765b7b008e4184a676db2ce28a019c2f79456ba5a86102ca89cf1"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "delivery_index": "not found in the historical inventory",
+        "frozen": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "runtime": "not found in the historical inventory",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part5/audio/mix_part5.py",
+        "sha256": "e0ccfaff366fe5430140ca21225c659d65bcfc2736703e2db5fe9a687fa6f5cc"
+      },
+      "package": null,
+      "part": 5,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#296"
+          ],
+          "old": "out/legacy-deliveries/Part-5-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#7",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part5.mp4",
+          "origin": "card",
+          "path": "corner/films/part5.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#76"
+          ],
+          "old": "part5/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part5/part5/SCRIPT.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/part5/part5/SCRIPT.md",
+        "sha256": "f0339cc55f11a741e5664ab48d196cdf35547fc25be938bfa6e21a9586d0321f"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part5/build_part5.sh",
+        "sha256": "d4192a7ca12a8d049824b5e6e75e0f697822adebce2de209b2f74b6e2a11b158"
+      }
+    },
+    {
+      "archive": "archive/corner/part6",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part6/out/part6/captions.srt",
+        "sha256": "c39e9b195f19649b3463c950ca2a32d7eb07644ad79194cac66eb4e86aa82453"
+      },
+      "card": {
+        "path": "corner/films/part6.md",
+        "sha256": "f0e3ab4670bb8ac42d736c42e8e5aa20325c6371e0b1aaf6b5166a9ac6b31b73"
+      },
+      "checks": null,
+      "delivery_index": null,
+      "frozen": null,
+      "layout": "nested-wrapper",
+      "master": {
+        "path": "corner/films/part6.mp4",
+        "sha256": "552610ab6a729e1f52bf5afe270e4c3ccd22c055e6ea70cd43d90a1711e3fa2e"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "delivery_index": "not found in the historical inventory",
+        "frozen": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "runtime": "not found in the historical inventory",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part6/audio/mix_part6.py",
+        "sha256": "239eb147161407aa39b31ed4888291e1e9cb18700986e7b9552476f6e0fe627c"
+      },
+      "package": null,
+      "part": 6,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#296"
+          ],
+          "old": "out/legacy-deliveries",
+          "origin": "card",
+          "path": "archive/corner/early/out/legacy-deliveries",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#296"
+          ],
+          "old": "out/legacy-deliveries/Part-6-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#8",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part6.mp4",
+          "origin": "card",
+          "path": "corner/films/part6.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#122"
+          ],
+          "old": "part6/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part6/part6/SCRIPT.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/part6/part6/SCRIPT.md",
+        "sha256": "5b3be284cd36d22f4fa4fad50c6dbae02776d0116e8ccddc35c5280f62705ce3"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part6/build_part6.sh",
+        "sha256": "61071f16e9e503bb455c04269c66c71458da8c013fa8372c234e655f4deee542"
+      }
+    },
+    {
+      "archive": "archive/corner/part7",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part7/out/part7/captions.srt",
+        "sha256": "13d7760611b8c072b229ebea6fb91f5cfe59653169f66b37589e468198f6e67e"
+      },
+      "card": {
+        "path": "corner/films/part7.md",
+        "sha256": "24196e669d821ad47a64b8cd9a9d12905cd9b7c576f6626e36fb4d7a687761db"
+      },
+      "checks": null,
+      "delivery_index": null,
+      "frozen": {
+        "path": "archive/corner/part7/part7/core"
+      },
+      "layout": "copied-core",
+      "master": {
+        "path": "corner/films/part7.mp4",
+        "sha256": "32545cf27573300e705ccb67ae7333eba7ead745d264c91d2bf08be1b0b35320"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "delivery_index": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "runtime": "not found in the historical inventory",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part7/audio/mix_part7.py",
+        "sha256": "d117e945b44a15ac00e273476b796e49fc305a5725baec98d8f82285f1e5658b"
+      },
+      "package": null,
+      "part": 7,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#9",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part7.mp4",
+          "origin": "card",
+          "path": "corner/films/part7.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#141"
+          ],
+          "old": "out/part7/Part-7-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#141"
+          ],
+          "old": "out/part7/delivery",
+          "origin": "card",
+          "path": "archive/corner/part7/out/part7/delivery",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#132"
+          ],
+          "old": "part7/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part7/part7/SCRIPT.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/part7/part7/SCRIPT.md",
+        "sha256": "6a8d489e3ee57ef50297eed902c72e275e84ba318c13d9f0c4c73e948d7c3890"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part7/build_part7.sh",
+        "sha256": "1485b7d8893b2c6a17354b85a68a3cf78acc67104583d84524fd9fc658168b17"
+      }
+    },
+    {
+      "archive": "archive/corner/part8",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part8/out/part8/captions.srt",
+        "sha256": "562d6ea82fed12e3be637a7f19c59f7b1932c717d6b8e7b7fefb60f52f43bc2a"
+      },
+      "card": {
+        "path": "corner/films/part8.md",
+        "sha256": "2da18116484a7d2c0c3cc8e32de8d5c792a2080e569cd681c28c2f1da3c15406"
+      },
+      "checks": null,
+      "delivery_index": {
+        "path": "archive/corner/part8/out/part8/delivery/INDEX.md",
+        "sha256": "5025a44850e4b988cea0ae38760aed3544b6a0a85844accbe21b892bd9f40974"
+      },
+      "frozen": {
+        "path": "archive/corner/part8/part8/core"
+      },
+      "layout": "copied-core",
+      "master": {
+        "path": "corner/films/part8.mp4",
+        "sha256": "8b8cb1d834cbad6f190da18dce3c4405903edbe3645c0c96c0469af3c66e6c33"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "runtime": "not found in the historical inventory",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part8/audio/mix_part8.py",
+        "sha256": "56415fdaf6c42d313da56b71f6b3e3afb740547b7fa26959fec93505a0cfa527"
+      },
+      "package": null,
+      "part": 8,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#10",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part8.mp4",
+          "origin": "card",
+          "path": "corner/films/part8.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#152"
+          ],
+          "old": "out/part8/Part-8-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#152"
+          ],
+          "old": "out/part8/delivery",
+          "origin": "card",
+          "path": "archive/corner/part8/out/part8/delivery",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#143"
+          ],
+          "old": "part8/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part8/part8/SCRIPT.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/part8/part8/SCRIPT.md",
+        "sha256": "48cadab052961b84e02dd5359dc17c40334ca981429abcee9e9e38ec815e864d"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part8/build_part8.sh",
+        "sha256": "f410e8a077c76a7968641d6ef036fc247e053c31167238026e930046f8c26c76"
+      }
+    },
+    {
+      "archive": "archive/corner/part9",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part9/out/part9/captions.srt",
+        "sha256": "7b2c05a478b79a3509100acb76d2c6ec1c48d6f14c6a415a0514bcc12ee783d7"
+      },
+      "card": {
+        "path": "corner/films/part9.md",
+        "sha256": "dd590b636c14955cf90df57d0c1505e551d9703b200785ea7eb577e4ab325525"
+      },
+      "checks": null,
+      "delivery_index": {
+        "path": "archive/corner/part9/out/part9/delivery/INDEX.md",
+        "sha256": "bd6306c02cc9d5bdd00cf5d0f6ff5dccacd84853904040fbc35adc1b1b7dc0a6"
+      },
+      "frozen": {
+        "path": "archive/corner/part9/part9/core"
+      },
+      "layout": "copied-core",
+      "master": {
+        "path": "corner/films/part9.mp4",
+        "sha256": "172398039a25baa5296a5e92fd0718f263747edf73628d134f34b92c8c74b03d"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part9/audio/mix_part9.py",
+        "sha256": "577d78efc7f81d9b5528b1dd092870ccdd44807c4c1128d5e37716b7398f7f8c"
+      },
+      "package": null,
+      "part": 9,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#11",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part9.mp4",
+          "origin": "card",
+          "path": "corner/films/part9.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#163"
+          ],
+          "old": "out/part9/Part-9-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#163"
+          ],
+          "old": "out/part9/delivery",
+          "origin": "card",
+          "path": "archive/corner/part9/out/part9/delivery",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#154"
+          ],
+          "old": "part9/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part9/part9/SCRIPT.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": {
+        "path": "archive/corner/part9/part9/runtime"
+      },
+      "script": {
+        "path": "archive/corner/part9/part9/SCRIPT.md",
+        "sha256": "436559a40f2bdf81daac89206c4d2b61eb6d936727f6f2ee257eb3155e4f559f"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part9/build_part9.sh",
+        "sha256": "fae106e08f5991772c42587ceb8991f63178e570fde370cee6d2aaee62df9bb5"
+      }
+    },
+    {
+      "archive": "archive/corner/part10",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part10/out/part10/captions.srt",
+        "sha256": "44bb9e9eba5529b2a69c7e4eaf80bb1156a3a5b6ab810c248411e8c844c1821e"
+      },
+      "card": {
+        "path": "corner/films/part10.md",
+        "sha256": "d290234b0a27b44674929f7e2f1d34dec26696cd6c4860cd3f26f14d4b944115"
+      },
+      "checks": null,
+      "delivery_index": {
+        "path": "archive/corner/part10/out/part10/delivery/INDEX.md",
+        "sha256": "69458ed167ebe081ebe6af2331029216a9601ebe02342e57325ee8de83dbad55"
+      },
+      "frozen": {
+        "path": "archive/corner/part10/part10/frozen"
+      },
+      "layout": "frozen-runtime",
+      "master": {
+        "path": "corner/films/part10.mp4",
+        "sha256": "95df0b345d82a5a6d42dc4ee152ba9c6a6c66299fc0c571b4ef33b92933f1dac"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part10/audio/mix_part10.py",
+        "sha256": "e6eb58b76b99fbfa5cb6a571e170fbea388a99f6e70086300b40c6f7f56ef6e0"
+      },
+      "package": null,
+      "part": 10,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#12",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part10.mp4",
+          "origin": "card",
+          "path": "corner/films/part10.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#174"
+          ],
+          "old": "out/part10/Part-10-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#174"
+          ],
+          "old": "out/part10/captions.srt",
+          "origin": "card",
+          "path": "archive/corner/part10/out/part10/captions.srt",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#174"
+          ],
+          "old": "out/part10/delivery/INDEX.md",
+          "origin": "card",
+          "path": "archive/corner/part10/out/part10/delivery/INDEX.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#174"
+          ],
+          "old": "out/part10/ending.mp4",
+          "origin": "card",
+          "path": "archive/corner/part10/out/part10/ending.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#174"
+          ],
+          "old": "out/part10/production_report.md",
+          "origin": "card",
+          "path": "archive/corner/part10/out/part10/production_report.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#174"
+          ],
+          "old": "out/part10/verification/reproduction.json",
+          "origin": "card",
+          "path": "archive/corner/part10/out/part10/verification/reproduction.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#174"
+          ],
+          "old": "out/part10/verification/review-notes.txt",
+          "origin": "card",
+          "path": "archive/corner/part10/out/part10/verification/review-notes.txt",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#165"
+          ],
+          "old": "part10/README.md",
+          "origin": "card",
+          "path": "archive/corner/part10/part10/README.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#165"
+          ],
+          "old": "part10/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part10/part10/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#165"
+          ],
+          "old": "part10/acting.py",
+          "origin": "card",
+          "path": "archive/corner/part10/part10/acting.py",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#165"
+          ],
+          "old": "part10/animation.json",
+          "origin": "card",
+          "path": "archive/corner/part10/part10/animation.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#165"
+          ],
+          "old": "part10/cameras.json",
+          "origin": "card",
+          "path": "archive/corner/part10/part10/cameras.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#165"
+          ],
+          "old": "part10/frozen/engine",
+          "origin": "card",
+          "path": "archive/corner/part10/part10/frozen/engine",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#165"
+          ],
+          "old": "part10/sightlines.py",
+          "origin": "card",
+          "path": "archive/corner/part10/part10/sightlines.py",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#165"
+          ],
+          "old": "part10/storyboard/Illustrated.pdf",
+          "origin": "card",
+          "path": "archive/corner/part10/part10/storyboard/Illustrated.pdf",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": {
+        "path": "archive/corner/part10/part10/runtime"
+      },
+      "script": {
+        "path": "archive/corner/part10/part10/SCRIPT.md",
+        "sha256": "aeacfbf4c66c7a587eeb65d768ef73d0d3e4ebff0736f8facaba49ec4f5ed399"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part10/build_part10.sh",
+        "sha256": "51755ac4daac25050644747c9e34cd765f0611f52f00302bfe0a5bf26a54924a"
+      }
+    },
+    {
+      "archive": "archive/corner/part11",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part11/out/part11/captions.srt",
+        "sha256": "53e895f8099691aa9e0530a7b10056994bc74ddb0476d9f60123247926b14cac"
+      },
+      "card": {
+        "path": "corner/films/part11.md",
+        "sha256": "f4085fde03ab9c0ad5737e0be22993a6779d6f19eff88742d2f64f9c56342c78"
+      },
+      "checks": null,
+      "delivery_index": {
+        "path": "archive/corner/part11/out/part11/delivery/INDEX.md",
+        "sha256": "9674d2146b77dbac348019a4bb7f30f2125107c0917fbf2162b1467ef84a489e"
+      },
+      "frozen": {
+        "path": "archive/corner/part11/part11/frozen"
+      },
+      "layout": "frozen-runtime",
+      "master": {
+        "path": "corner/films/part11.mp4",
+        "sha256": "b6a899559c0ba8560b09b2365e6b896d9003e914ac82885154b243febd7b4544"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part11/audio/mix_part11.py",
+        "sha256": "00b6e78c800c3283cfde11f138356cb811baf8f5105e40996cc1e7e460cedad0"
+      },
+      "package": null,
+      "part": 11,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#13",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part11.mp4",
+          "origin": "card",
+          "path": "corner/films/part11.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#185"
+          ],
+          "old": "out/part11/Part-11-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#185"
+          ],
+          "old": "out/part11/delivery",
+          "origin": "card",
+          "path": "archive/corner/part11/out/part11/delivery",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#176"
+          ],
+          "old": "part11/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part11/part11/SCRIPT.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": {
+        "path": "archive/corner/part11/part11/runtime"
+      },
+      "script": {
+        "path": "archive/corner/part11/part11/SCRIPT.md",
+        "sha256": "cd0e2ca4317f8724faf6c4ef174667defe3db95ec4038e36ddb43f0e90d527af"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part11/build_part11.sh",
+        "sha256": "8866377ffe9cfc0cce07de75674171181515bca629b19fa64ab5889914a58409"
+      }
+    },
+    {
+      "archive": "archive/corner/part12",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part12/out/part12/captions.srt",
+        "sha256": "f0d18aaf5cfe710e7f017585a9432c130a5ce5cc1587574fb2a80a362023b90a"
+      },
+      "card": {
+        "path": "corner/films/part12.md",
+        "sha256": "c6cfd4db90133c7fd5c273fdaf90e9eceafadfbfcfd41726a77665f098e6904d"
+      },
+      "checks": null,
+      "delivery_index": {
+        "path": "archive/corner/part12/out/part12/delivery/INDEX.md",
+        "sha256": "e580246a28dcccce30681784ef39e111de766af64bc36b3ae2221832f597f1ca"
+      },
+      "frozen": {
+        "path": "archive/corner/part12/part12/frozen"
+      },
+      "layout": "frozen-runtime",
+      "master": {
+        "path": "corner/films/part12.mp4",
+        "sha256": "e31d30daf2544c8ad260aed9b358e2cad8ff5b9135c7fd5c9400fecd895cf8c9"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part12/audio/mix_part12.py",
+        "sha256": "0af935231df10019a0105c1e1e75a53c3ee19a17b653d03aad2b145ba94da3fd"
+      },
+      "package": null,
+      "part": 12,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#14",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part12.mp4",
+          "origin": "card",
+          "path": "corner/films/part12.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#196"
+          ],
+          "old": "out/part12/Part-12-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#196"
+          ],
+          "old": "out/part12/delivery",
+          "origin": "card",
+          "path": "archive/corner/part12/out/part12/delivery",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#187"
+          ],
+          "old": "part12/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part12/part12/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#14",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part12.mp4",
+          "origin": "series-state",
+          "path": "corner/films/part12.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#187"
+          ],
+          "old": "part12/EPISODE.md",
+          "origin": "series-state",
+          "path": "archive/corner/part12/part12/EPISODE.md",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": {
+        "path": "archive/corner/part12/part12/runtime"
+      },
+      "script": {
+        "path": "archive/corner/part12/part12/SCRIPT.md",
+        "sha256": "ca5c3a757506dd90dd781fdf167b1db8c0872fd724b846d11f44a20bd54c4576"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part12/build_part12.sh",
+        "sha256": "92b55e2f1b77ec7f3060a1c5a7d749c382a5e216546b4fa8fdca1b69b9ca462b"
+      }
+    },
+    {
+      "archive": "archive/corner/part13",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part13/out/part13/captions.srt",
+        "sha256": "5e71b4ce4c5da770bf2e6b7a9b250709cd373879a46ad213013ad1b21087c2dc"
+      },
+      "card": {
+        "path": "corner/films/part13.md",
+        "sha256": "de9c8d36396defaeb052d1a0ee5e21e8cd2a3570ec0d67ee4363f34eb355381a"
+      },
+      "checks": null,
+      "delivery_index": {
+        "path": "archive/corner/part13/out/part13/delivery/INDEX.md",
+        "sha256": "1791b701b328a5e35b52b3d4eb139b2ea8bef155bc62f8ffa93d90d4b5464abe"
+      },
+      "frozen": {
+        "path": "archive/corner/part13/part13/frozen"
+      },
+      "layout": "frozen-local",
+      "master": {
+        "path": "corner/films/part13.mp4",
+        "sha256": "c8b03ebc92ab7f68deb7f26a6911584f43d2b3e3686f6ea6b94a97656e362e84"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part13/audio/mix_part13.py",
+        "sha256": "c5276a2e84c4759d3002a0a77ae5c0a094b5c8e0e06358a704b8bd2db0170ccf"
+      },
+      "package": null,
+      "part": 13,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#199"
+          ],
+          "old": "build_part13.sh",
+          "origin": "card",
+          "path": "archive/corner/part13/build_part13.sh",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#15",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part13.mp4",
+          "origin": "card",
+          "path": "corner/films/part13.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#207"
+          ],
+          "old": "out/part13/Part-13-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#207"
+          ],
+          "old": "out/part13/delivery",
+          "origin": "card",
+          "path": "archive/corner/part13/out/part13/delivery",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#198"
+          ],
+          "old": "part13/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part13/part13/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#198"
+          ],
+          "old": "part13/release.toml",
+          "origin": "card",
+          "path": "archive/corner/part13/part13/release.toml",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": {
+        "path": "archive/corner/part13/part13/runtime"
+      },
+      "script": {
+        "path": "archive/corner/part13/part13/SCRIPT.md",
+        "sha256": "dc8e0c0fa91c668e17d1146e0188b38cc133d0faf5cc5b72f0d1095c4893b080"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part13/build_part13.sh",
+        "sha256": "030248b277b077e21b77d4a011aaded3414f33c4cdfe754895e2075227bc7d5a"
+      }
+    },
+    {
+      "archive": "archive/corner/part14",
+      "benchmark": null,
+      "captions": {
+        "path": "archive/corner/part14/out/part14/captions.srt",
+        "sha256": "25fb73edd82830e1ab13335a04f170df3f23073c20c97e0ba31143ad0e4f9378"
+      },
+      "card": {
+        "path": "corner/films/part14.md",
+        "sha256": "9303875aa476bd53e0f5496cd44bc90b75c2b33236a0630fab3c2dd81ba60637"
+      },
+      "checks": null,
+      "delivery_index": {
+        "path": "archive/corner/part14/out/part14/delivery/INDEX.md",
+        "sha256": "f7d3db7025b9852961b7a6292b7dcb6a337ddd56a5b7510e2c7c722e6fdc3d68"
+      },
+      "frozen": {
+        "path": "archive/corner/part14/part14/frozen"
+      },
+      "layout": "frozen-local",
+      "master": {
+        "path": "corner/films/part14.mp4",
+        "sha256": "40c8ee6160e5a633233d0332438e27c10754d625d9b6325af718ff2ac492f149"
+      },
+      "missing": {
+        "benchmark": "no comparable release measurements",
+        "checks": "no tracked delivery record",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part14/audio/mix_part14.py",
+        "sha256": "ac710294f8f25ec9ed1e3abd18e45372637d91bff6713f091c49217f8a500b61"
+      },
+      "package": null,
+      "part": 14,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#210"
+          ],
+          "old": "build_part14.sh",
+          "origin": "card",
+          "path": "archive/corner/part14/build_part14.sh",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#16",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part14.mp4",
+          "origin": "card",
+          "path": "corner/films/part14.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#218"
+          ],
+          "old": "out/part14/Part-14-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#218"
+          ],
+          "old": "out/part14/delivery/INDEX.md",
+          "origin": "card",
+          "path": "archive/corner/part14/out/part14/delivery/INDEX.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part14/part14/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/release.toml",
+          "origin": "card",
+          "path": "archive/corner/part14/part14/release.toml",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#210"
+          ],
+          "old": "build_part14.sh",
+          "origin": "series-state",
+          "path": "archive/corner/part14/build_part14.sh",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#16",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part14.mp4",
+          "origin": "series-state",
+          "path": "corner/films/part14.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#218"
+          ],
+          "old": "out/part14/Part-14-production.zip",
+          "origin": "series-state",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#218"
+          ],
+          "old": "out/part14/captions.srt",
+          "origin": "series-state",
+          "path": "archive/corner/part14/out/part14/captions.srt",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#218"
+          ],
+          "old": "out/part14/delivery/INDEX.md",
+          "origin": "series-state",
+          "path": "archive/corner/part14/out/part14/delivery/INDEX.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#218"
+          ],
+          "old": "out/part14/release/state.json",
+          "origin": "series-state",
+          "path": "archive/corner/part14/out/part14/release/state.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#218"
+          ],
+          "old": "out/part14/verification/reproduction.json",
+          "origin": "series-state",
+          "path": "archive/corner/part14/out/part14/verification/reproduction.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/EPISODE.md",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/EPISODE.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/SCRIPT.md",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/animation.json",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/animation.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/approved.json",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/approved.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/cameras.json",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/cameras.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/frozen/engine",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/frozen/engine",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/performance.json",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/performance.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/release.toml",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/release.toml",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/run",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/run",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#209"
+          ],
+          "old": "part14/shots.json",
+          "origin": "series-state",
+          "path": "archive/corner/part14/part14/shots.json",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": {
+        "path": "archive/corner/part14/part14/runtime"
+      },
+      "script": {
+        "path": "archive/corner/part14/part14/SCRIPT.md",
+        "sha256": "d23a12f33c5c2355d4d8ed305df4bd6c1653a6a3b10239b41f46cfb24ca12167"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part14/build_part14.sh",
+        "sha256": "7c23dc22f63409f7edeca50d98f51854705b2b2ca6f8dcdfee966e9ceee18794"
+      }
+    },
+    {
+      "archive": "archive/corner/part15",
+      "benchmark": {
+        "path": "corner/benchmarks/part15.json",
+        "sha256": "10bcf875b501b2ed629877e2a2edcfabcd33d612d9ecddfd79cecbfef4958aeb"
+      },
+      "captions": {
+        "path": "archive/corner/part15/out/part15/captions.srt",
+        "sha256": "8255d2c6d86e3e760a429f337a8586d27f1e121bc3b0253aa738a345a362e9b7"
+      },
+      "card": {
+        "path": "corner/films/part15.md",
+        "sha256": "4c69070a57f5bbae9d3d40469d42356ccd6b9a2175c8890f7d93ba989983b8a6"
+      },
+      "checks": null,
+      "delivery_index": {
+        "path": "archive/corner/part15/out/part15/delivery/INDEX.md",
+        "sha256": "17fc29acc867de36f32392f1368f61a3f6733d900bf029acc9bce45b3ed43cc3"
+      },
+      "frozen": {
+        "path": "archive/corner/part15/part15/frozen"
+      },
+      "layout": "frozen-local",
+      "master": {
+        "path": "corner/films/part15.mp4",
+        "sha256": "bf6ab1b6c06f0b6b7c09b78140a9354c640e18fefff93791f06a28f8ce270e94"
+      },
+      "missing": {
+        "checks": "no tracked delivery record",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part15/audio/mix_part15.py",
+        "sha256": "eaeae084da44b9086b3ef4e7cc4db98977e932efb85b2c6f6f7f1c27851a3048"
+      },
+      "package": null,
+      "part": 15,
+      "references": [
+        {
+          "moves": [
+            "phase2.tsv#221"
+          ],
+          "old": "build_part15.sh",
+          "origin": "card",
+          "path": "archive/corner/part15/build_part15.sh",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#17",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part15.mp4",
+          "origin": "card",
+          "path": "corner/films/part15.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#229"
+          ],
+          "old": "out/part15/Part-15-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#229"
+          ],
+          "old": "out/part15/delivery/INDEX.md",
+          "origin": "card",
+          "path": "archive/corner/part15/out/part15/delivery/INDEX.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#220"
+          ],
+          "old": "part15/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part15/part15/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#220"
+          ],
+          "old": "part15/release.toml",
+          "origin": "card",
+          "path": "archive/corner/part15/part15/release.toml",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#221"
+          ],
+          "old": "build_part15.sh",
+          "origin": "series-state",
+          "path": "archive/corner/part15/build_part15.sh",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#17",
+            "phase3.tsv#6"
+          ],
+          "old": "out/part15.mp4",
+          "origin": "series-state",
+          "path": "corner/films/part15.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#229"
+          ],
+          "old": "out/part15/Part-15-production.zip",
+          "origin": "series-state",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase2.tsv#229"
+          ],
+          "old": "out/part15/captions.srt",
+          "origin": "series-state",
+          "path": "archive/corner/part15/out/part15/captions.srt",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#229"
+          ],
+          "old": "out/part15/delivery/INDEX.md",
+          "origin": "series-state",
+          "path": "archive/corner/part15/out/part15/delivery/INDEX.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#229"
+          ],
+          "old": "out/part15/release/state.json",
+          "origin": "series-state",
+          "path": "archive/corner/part15/out/part15/release/state.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#229"
+          ],
+          "old": "out/part15/verification/reproduction.json",
+          "origin": "series-state",
+          "path": "archive/corner/part15/out/part15/verification/reproduction.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#220"
+          ],
+          "old": "part15/EPISODE.md",
+          "origin": "series-state",
+          "path": "archive/corner/part15/part15/EPISODE.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#220"
+          ],
+          "old": "part15/SCRIPT.md",
+          "origin": "series-state",
+          "path": "archive/corner/part15/part15/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#220"
+          ],
+          "old": "part15/frozen/engine",
+          "origin": "series-state",
+          "path": "archive/corner/part15/part15/frozen/engine",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#220"
+          ],
+          "old": "part15/release.toml",
+          "origin": "series-state",
+          "path": "archive/corner/part15/part15/release.toml",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase2.tsv#220"
+          ],
+          "old": "part15/run",
+          "origin": "series-state",
+          "path": "archive/corner/part15/part15/run",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": {
+        "path": "archive/corner/part15/part15/runtime"
+      },
+      "script": {
+        "path": "archive/corner/part15/part15/SCRIPT.md",
+        "sha256": "8f9a170cc9182dc303c31d1012558c784512e29df48d48cd0ce85b0e1809f282"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part15/build_part15.sh",
+        "sha256": "7c4f31f2fc04fd158a001bfd29fd2471a5daf79e6a69bf35b0ce79c701247ef3"
+      }
+    },
+    {
+      "archive": "archive/corner/part16",
+      "benchmark": {
+        "path": "corner/films/part16.checks.json",
+        "sha256": "d339b230e499fcc685fa0e577ed054eb2d782c15c1000a8cf6941435526737c5"
+      },
+      "captions": {
+        "path": "archive/corner/part16/out/part16/captions.srt",
+        "sha256": "ddc7d463f9b7331e6783fc6e046998fa77963b7c0d7e3363b7db35180214e330"
+      },
+      "card": {
+        "path": "corner/films/part16.md",
+        "sha256": "7ecc9fa362589bd37b19158a80e4d7637469e517a2b3a45847f56fb17ee0aa81"
+      },
+      "checks": {
+        "path": "corner/films/part16.checks.json",
+        "sha256": "d339b230e499fcc685fa0e577ed054eb2d782c15c1000a8cf6941435526737c5"
+      },
+      "delivery_index": null,
+      "frozen": {
+        "path": "archive/corner/part16/part16/frozen"
+      },
+      "layout": "frozen-local",
+      "master": {
+        "path": "corner/films/part16.mp4",
+        "sha256": "b30ceb25d219a039100949eab08886147ed829e88288dd84f5381e5f1dd08bf8"
+      },
+      "missing": {
+        "delivery_index": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "release": "introduction of the current path alone does not prove release",
+        "source": "no proven source revision"
+      },
+      "mixer": {
+        "path": "archive/corner/part16/audio/mix_part16.py",
+        "sha256": "8b2b4f77a692bdf6e3b09975fc36e31e8fb03cb79746f82275843d02296241fb"
+      },
+      "package": null,
+      "part": 16,
+      "references": [
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#18"
+          ],
+          "old": "build_part16.sh",
+          "origin": "card",
+          "path": "archive/corner/part16/build_part16.sh",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "out/part16.mp4",
+          "origin": "card",
+          "path": "corner/films/part16.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#25"
+          ],
+          "old": "out/part16/Part-16-production.zip",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#25"
+          ],
+          "old": "out/part16/delivery/INDEX.md",
+          "origin": "card",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#17"
+          ],
+          "old": "part16/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part16/part16/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#17"
+          ],
+          "old": "part16/release.toml",
+          "origin": "card",
+          "path": "archive/corner/part16/part16/release.toml",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#18"
+          ],
+          "old": "build_part16.sh",
+          "origin": "series-state",
+          "path": "archive/corner/part16/build_part16.sh",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "out/part16.mp4",
+          "origin": "series-state",
+          "path": "corner/films/part16.mp4",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#25"
+          ],
+          "old": "out/part16/Part-16-production.zip",
+          "origin": "series-state",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#25"
+          ],
+          "old": "out/part16/captions.srt",
+          "origin": "series-state",
+          "path": "archive/corner/part16/out/part16/captions.srt",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#25"
+          ],
+          "old": "out/part16/delivery/INDEX.md",
+          "origin": "series-state",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#25"
+          ],
+          "old": "out/part16/release/state.json",
+          "origin": "series-state",
+          "path": "archive/corner/part16/out/part16/release/state.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#25"
+          ],
+          "old": "out/part16/verification/reproduction.json",
+          "origin": "series-state",
+          "path": null,
+          "reason": "missing"
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#17"
+          ],
+          "old": "part16/EPISODE.md",
+          "origin": "series-state",
+          "path": "archive/corner/part16/part16/EPISODE.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#17"
+          ],
+          "old": "part16/SCRIPT.md",
+          "origin": "series-state",
+          "path": "archive/corner/part16/part16/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#17"
+          ],
+          "old": "part16/frozen/engine",
+          "origin": "series-state",
+          "path": "archive/corner/part16/part16/frozen/engine",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#17"
+          ],
+          "old": "part16/green_lights.py",
+          "origin": "series-state",
+          "path": "archive/corner/part16/part16/green_lights.py",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#17"
+          ],
+          "old": "part16/release.toml",
+          "origin": "series-state",
+          "path": "archive/corner/part16/part16/release.toml",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6",
+            "phase5.tsv#17"
+          ],
+          "old": "part16/run",
+          "origin": "series-state",
+          "path": "archive/corner/part16/part16/run",
+          "reason": null
+        }
+      ],
+      "release": null,
+      "restore": {
+        "confidence": "partial history",
+        "inputs_located": false,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": {
+        "path": "archive/corner/part16/part16/runtime"
+      },
+      "script": {
+        "path": "archive/corner/part16/part16/SCRIPT.md",
+        "sha256": "827ec7014c9945be8ae664f4fb4a5f8f4e0dd4e632ddd0465a38174a9d8742a8"
+      },
+      "source": null,
+      "wrapper": {
+        "path": "archive/corner/part16/build_part16.sh",
+        "sha256": "ed9240d74438d8308d05d465033176d26fffbee532e1dc49dda8e536054fecf2"
+      }
+    },
+    {
+      "archive": "archive/corner/part17",
+      "benchmark": {
+        "path": "corner/films/part17.checks.json",
+        "sha256": "51c1b7e5e8e09e5e7b364dd0a9e9088a1d6b7926da3bedcc99ab3b3aed4b5576"
+      },
+      "captions": {
+        "path": "archive/corner/part17/candidate.srt",
+        "sha256": "20a13c424b5642428e4e3350994c53da890d201c41f8c11caef1abb70b331319"
+      },
+      "card": {
+        "path": "corner/films/part17.md",
+        "sha256": "581922375d7cc944ecf07715ce063ef036d7206197f523e7c7550bda48a9d75d"
+      },
+      "checks": {
+        "path": "corner/films/part17.checks.json",
+        "sha256": "51c1b7e5e8e09e5e7b364dd0a9e9088a1d6b7926da3bedcc99ab3b3aed4b5576"
+      },
+      "delivery_index": null,
+      "frozen": null,
+      "layout": "flat-local",
+      "master": {
+        "path": "corner/films/part17.mp4",
+        "sha256": "269195cabdd03ee5f142dbde0fbca6a372daab1c1dff68b73d70ca1e379abfcf"
+      },
+      "missing": {
+        "delivery_index": "not found in the historical inventory",
+        "frozen": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "runtime": "not found in the historical inventory"
+      },
+      "mixer": {
+        "path": "archive/corner/part17/mix.py",
+        "sha256": "62172607b56e2ba4cb0181fef34c03ebeec601379b997f190be837d9d8dcca71"
+      },
+      "package": null,
+      "part": 17,
+      "references": [
+        {
+          "moves": [],
+          "old": "../archive/corner/part17/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part17/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part17/build.sh",
+          "origin": "card",
+          "path": "archive/corner/part17/build.sh",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part17/release.toml",
+          "origin": "card",
+          "path": "archive/corner/part17/release.toml",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "films/part17.mp4",
+          "origin": "card",
+          "path": "corner/films/part17.mp4",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part17/SCRIPT.md",
+          "origin": "series-state",
+          "path": "archive/corner/part17/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part17/candidate.srt",
+          "origin": "series-state",
+          "path": "archive/corner/part17/candidate.srt",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part17/mix.py",
+          "origin": "series-state",
+          "path": "archive/corner/part17/mix.py",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "films/part17.checks.json",
+          "origin": "series-state",
+          "path": "corner/films/part17.checks.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "films/part17.md",
+          "origin": "series-state",
+          "path": "corner/films/part17.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "films/part17.mp4",
+          "origin": "series-state",
+          "path": "corner/films/part17.mp4",
+          "reason": null
+        }
+      ],
+      "release": "1005eeff3cdc8ac8255913dde11f08434435e1d5",
+      "restore": {
+        "confidence": "source plus local files",
+        "inputs_located": true,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/part17/SCRIPT.md",
+        "sha256": "e8f6cfaabc4f49784b2d6cdf1d875eaeaff0a4f1dc20bb1d80c560566c4810b9"
+      },
+      "source": "176757b587327be64a3d3386686f0d179612b965",
+      "stale_validation": [
+        "README.md",
+        "bake.py",
+        "run"
+      ],
+      "wrapper": {
+        "path": "archive/corner/part17/build.sh",
+        "sha256": "d7ea34c38298414de626f64202713d89822578fec2a13b11dd7cebe445dd1970"
+      }
+    },
+    {
+      "archive": "archive/corner/part18",
+      "benchmark": {
+        "path": "corner/films/part18.checks.json",
+        "sha256": "1ab88a3eb1bf883e4f3cd8874e0560f8d4171dfb5cc721853ec8df7d81417392"
+      },
+      "captions": {
+        "path": "archive/corner/part18/candidate.srt",
+        "sha256": "8ce5f93b77ce248f9b28a230f7a6b4e1aafc50c670f5ff4c902ffce3e7e79b15"
+      },
+      "card": {
+        "path": "corner/films/part18.md",
+        "sha256": "61fb27d5ab78d7d80d817ba34899f8ba5e0eaf2a80535dcc10b04905d079ac2d"
+      },
+      "checks": {
+        "path": "corner/films/part18.checks.json",
+        "sha256": "1ab88a3eb1bf883e4f3cd8874e0560f8d4171dfb5cc721853ec8df7d81417392"
+      },
+      "delivery_index": null,
+      "frozen": null,
+      "layout": "directed-unstamped",
+      "master": {
+        "path": "corner/films/part18.mp4",
+        "sha256": "40ccc192822edff24d5926ed3a064a5f2addb1c5882992f848ece7a514c9f40d"
+      },
+      "missing": {
+        "delivery_index": "not found in the historical inventory",
+        "frozen": "not found in the historical inventory",
+        "package": "no retained production ZIP",
+        "runtime": "not found in the historical inventory"
+      },
+      "mixer": {
+        "path": "archive/corner/part18/mix.py",
+        "sha256": "1e0152f3931c0fc65cce51f13b0525d2ed5587d3baf685dbf071e291499c4ee0"
+      },
+      "package": null,
+      "part": 18,
+      "references": [
+        {
+          "moves": [],
+          "old": "../archive/corner/part18/SCRIPT.md",
+          "origin": "card",
+          "path": "archive/corner/part18/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part18/build.sh",
+          "origin": "card",
+          "path": "archive/corner/part18/build.sh",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part18/mix.py",
+          "origin": "card",
+          "path": "archive/corner/part18/mix.py",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part18/release.toml",
+          "origin": "card",
+          "path": "archive/corner/part18/release.toml",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "films/part18.mp4",
+          "origin": "card",
+          "path": "corner/films/part18.mp4",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part18/SCRIPT.md",
+          "origin": "series-state",
+          "path": "archive/corner/part18/SCRIPT.md",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part18/candidate.srt",
+          "origin": "series-state",
+          "path": "archive/corner/part18/candidate.srt",
+          "reason": null
+        },
+        {
+          "moves": [],
+          "old": "../archive/corner/part18/mix.py",
+          "origin": "series-state",
+          "path": "archive/corner/part18/mix.py",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "films/part18.checks.json",
+          "origin": "series-state",
+          "path": "corner/films/part18.checks.json",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "films/part18.md",
+          "origin": "series-state",
+          "path": "corner/films/part18.md",
+          "reason": null
+        },
+        {
+          "moves": [
+            "phase3.tsv#6"
+          ],
+          "old": "films/part18.mp4",
+          "origin": "series-state",
+          "path": "corner/films/part18.mp4",
+          "reason": null
+        }
+      ],
+      "release": "4829c5150833d7fe971b250e53246188d52a78b5",
+      "restore": {
+        "confidence": "source plus local files",
+        "inputs_located": true,
+        "master_verified": true,
+        "rebuild_tested": false
+      },
+      "runtime": null,
+      "script": {
+        "path": "archive/corner/part18/SCRIPT.md",
+        "sha256": "d4a43e1a6352cbe052f0133b9359e36b4c4fabebf889600325d4ca1a41308aaa"
+      },
+      "source": "9cf93d9f53e609bda08713f9efaacaace819f3bd",
+      "wrapper": {
+        "path": "archive/corner/part18/build.sh",
+        "sha256": "2914234a34a560dc043d6d177329655103458ffc7c4223657aa92c6ef32833eb"
+      }
+    }
+  ],
+  "schema": 1
+}

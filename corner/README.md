@@ -1,5 +1,7 @@
 # Part 18 setup and Part 15 style reference
 
+See [release history](history/README.md) for archived paths and gaps.
+
 Run `corner ratchet` to see the last delivery or compare the current candidate with it. This reads local evidence without rendering or approving anything. Record improvements, remaining problems and where to see them once in `next/checks/review-notes.txt`.
 
 **Planning** starts with [PLAN_NEXT.md](PLAN_NEXT.md) and the [Part 17 card](films/part17.md). Read only that card before the first creative question. After the interview, use the [template](PROMPT_TEMPLATE.md) to write `next/PROMPT.md`.
