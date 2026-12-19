@@ -386,6 +386,8 @@ def _job_hint(n, job):
         command = f'corner verify {n}{changed}{only}'
     elif kind == 'build':
         command = shlex.join(['corner', 'build', str(n), *(job.get('args') or [mode])]).rstrip()
+    elif kind == 'direct':
+        command = f'corner direct {n} {mode}'
     elif kind == 'check':
         command = f'corner check {n}' + (f' --{mode}' if mode in ('deep', 'replay') else '')
     else:

@@ -110,6 +110,13 @@ def run(args, ctx):
     else:
         raise UsageError(f'unknown prompt kind: {kind}')
 
+    if kind in ('produce', 'iterate') and n >= 18:
+        setup = f'run corner fork {n} and ' if kind == 'produce' else ''
+        text += (f' After the required reads and Git check, {setup}follow DIRECTING.md. '
+                 f'Use next/cues.json from the first shot, corner build {n} prep after '
+                 f'take lock and corner direct {n} preview ID for changes.')
+        if kind == 'iterate':
+            text += ' Stop for my explicit approval naming the exact full candidate SHA-256.'
     if kind in ('produce', 'iterate') and n >= 16:
         previous = Layout(ctx.project_root).film(n - 1)
         if previous.is_file():

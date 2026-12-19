@@ -14,6 +14,9 @@ Install on PATH for every new shell or session:
     corner metrics --episodes A-B [--write]    KPIs versus baseline; --discover N finds sessions
     corner prompt plan|produce|iterate|release N ...   paste-ready kickoffs (release checks SHA)
     corner fork N [--from M] [--dry-run]         copy M's build/test/release wiring only, renumbered
+    corner direct actions                        list reusable gestures and camera options
+    corner direct N check|actor ID|shot ID         inspect a resolved scene without writing
+    corner direct N compile|preview ID             compile, or prep and render a beat
     corner build N MODE [ARGS...]              run next/build.sh MODE in the log-safe runner
     corner check N [--deep]                    run video_check next --force as a job
     corner check N --replay                    diagnose saved check cases without certifying
@@ -200,6 +203,14 @@ The first line of `next/EPISODE.md` must start with `# Part N`. The fork creates
 `next/run`, the storage guard, `next/verify-inputs.toml` and the review wiring of `release.toml`. The runner
 uses `/workspace/venv/bin/python3`. Review the cast IDs and write the new episode scripts.
 The fork skips existing files and leaves the story, shots, cast and performances alone.
+
+From Part 18, the fork also creates the directed player, board, prep and render entry points,
+blank `cues.json` and `blocking.py`. See [Directing](../../corner/DIRECTING.md) for the format,
+worked example and episode hooks. Use `corner build N prep` after locking takes. For one change,
+edit a cue and run `corner direct N preview ID`. Compile and preview share the job lock, waiting,
+dry run and JSON contracts. Fresh verification checks the direction receipts. Prep saves
+declared dependencies and approved recordings in the episode for isolated rebuilds.
+See the [Four Stars rehearsal](DIRECTING_TESTS.md) for tests, limits and reproduction steps.
 
 ## Shipping
 

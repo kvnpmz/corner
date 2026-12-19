@@ -73,6 +73,9 @@ def build(cfg, root, n, groups):
     values = {'n': n, 'ep': n, 'root': '.', 'master': candidate, 'checker': checker or '',
               'frames': frames}
     steps = []
+    directed = n >= 18 and ((layout.next / 'cues.json').exists() or (layout.next / 'direction.json').exists())
+    if directed:
+        steps.append(_step(groups[0], 'direction-ready', ['sh', 'next/run', 'next/prepare.py', 'ready']))
 
     if 'standard' in groups:
         for name, key, deep in (('video-normal', 'video_check', False),
@@ -104,6 +107,11 @@ def build(cfg, root, n, groups):
             steps.append(_step('episode', path.stem, argv))
         for review in (rcfg or {}).get('verify', {}).get('reviews', []):
             name = f"review-{review.get('name', 'unnamed')}"
+            # An earlier candidate can still be on disk while checking new directions for a re-render.
+            # Bind the movie during the full check and Tier 2, never waive a pre-existing review.
+            if (directed and name == 'review-direction-candidate' and 'release' not in groups
+                    and review.get('command') == ['sh', 'next/run', 'next/prepare.py', 'candidate', '{master}']):
+                continue
             script = _fill(review.get('script') or '', values)
             tokens = list(review.get('command') or [])
             argv = [_fill(t, values) for t in tokens]
@@ -115,6 +123,9 @@ def build(cfg, root, n, groups):
             steps.append(_step('episode', name, argv, skip=skip))
 
     if 'release' in groups:
+        if directed and have_candidate:
+            steps.append(_step('release', 'direction-candidate',
+                               ['sh', 'next/run', 'next/prepare.py', 'candidate', candidate]))
         steps.append(_step('release', 'preflight', kind='preflight'))
         tokens = list((rcfg or {}).get('verify', {}).get('engine_check') or
                       ['sh', 'next/run', 'engine/check.py', 'next', '{master}'])

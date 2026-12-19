@@ -36,4 +36,4 @@ corner doctor
 corner fork 18 --from 17 --dry-run
 ```
 
-The fork reads the archived episode. It fills in the wrapper, runner, storage guard and verification and release settings, preserving existing files. Check the inherited cast IDs and adapt the episode scripts. The runner uses the workspace Python environment. Commit sources before release and record that commit on the episode card. Shipping commits the film, card and checks to `films/`, clears generated work and stills, then archives the rest of `next/` under `../archive/corner/partN/`.
+The fork reads the archived episode. It fills in the wrapper, runner, storage guard and verification and release settings, preserving existing files. From Part 18 it installs the [directed workflow](DIRECTING.md) with a blank `next/cues.json`. Check inherited cast IDs and adapt the episode scripts. The runner uses the workspace Python environment. Commit sources before release and record that commit on the episode card. Shipping commits the film, card and checks to `films/`, clears generated work and stills, then archives the rest of `next/` under `../archive/corner/partN/`.

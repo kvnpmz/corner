@@ -1,0 +1,355 @@
+"""Isolated tests of the scene graph, real take conform, CLI jobs, forks and rollback."""
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import struct
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import wave
+
+from common import CornerTestCase, FIXTURES, TOOLS
+
+ENGINE = TOOLS.parents[1] / 'corner/engine'
+sys.path.insert(0, str(ENGINE))
+import numpy as np
+import directed
+from directions import COLUMNS, animate, camera_frames, read, resolve
+
+
+class GraphTests(unittest.TestCase):
+    def setUp(self):
+        self.scene = read(FIXTURES / 'short.json')
+        self.events = [dict(id='four', speaker='M', start=0, end=16),
+                       dict(id='what', speaker='G', start=66, end=96)]
+
+    def compile(self):
+        plan = resolve(self.scene, self.events)
+        board = plan[0]
+        art = {k: np.zeros((board['frames'], 4)) for k in 'MG'}
+        art['M'][:16] = [.5, .4, .3, .2]
+        camera_frames(self.scene, board)
+        return animate(self.scene, self.events, plan, art)
+
+    def test_real_ending_graph(self):
+        scene = dict(version=1, end='line.stop.end+44', actors={'M': {}, 'G': {}},
+                     cameras={'car':'python'}, actions=read(FIXTURES/'ending.json'),
+                     shots=[dict(id='quote', at=0, camera='car', visible=['G']),
+                            dict(id='peace', at='line.stop.end-3', camera='car', visible=['M','G'])])
+        for delay in (0, 6):
+            e = [dict(id='stop', start=1460+delay, end=1533+delay, speaker='G')]
+            plan = resolve(scene, e)
+            board, beats, _ = plan
+            self.assertEqual(board['shots'][1]['start'], 1530+delay)
+            art = {k: np.zeros((board['frames'], 4)) for k in 'MG'}
+            a = animate(scene, e, plan, art)
+            self.assertEqual(np.argmax(a['silent']['M']), 1542+delay)
+            self.assertEqual(np.argmax(np.array(a['actors']['M'])[:, COLUMNS.index('blink')]), 1550+delay)
+            self.assertEqual(a['actors']['G'][-1][COLUMNS.index('bx')], -3)
+
+    def test_camera_and_speech_independent(self):
+        self.scene['shots'][0]['visible'] = ['G']
+        board, _, _ = resolve(self.scene, self.events)
+        self.assertEqual(board['shots'][0]['offscreen'], ['M'])
+        cams = camera_frames(self.scene, board)
+        self.assertEqual(cams[61][1:], self.scene['cameras']['glass']['to'])
+        self.assertEqual(cams[62][1:], self.scene['cameras']['second'])
+        a = self.compile()
+        self.assertEqual(a['actors']['M'][2][9:13], [.5,.4,.3,.2])
+        self.assertEqual(a['actors']['M'][106][9], 0)
+        self.assertGreater(a['silent']['M'][106], 1)
+        g = np.array(a['actors']['G'])
+        self.assertEqual(g[13, 16], 11)
+        self.assertLess(g[13, 7], g[17, 7])
+        self.assertEqual(g[17, 7], 18)
+        self.assertEqual(self.compile(), a)
+
+    def test_profiles_recovery_and_custom_rig(self):
+        self.scene['actors']['M'].update(tempo=2, strength=.5, rest={'roll':2})
+        self.scene['actions'] = [['yes','M','nod',30], ['recover','M','settle',60,{'fall':4}],
+                                 ['eye','M','phrase','cue.yes.end+10',
+                                  {'channels':'gazeX', 'keys':[[-4,0],[0,6],[4,0]]}]]
+        rows = np.array(self.compile()['actors']['M'])
+        self.assertEqual(rows[30,6], 3)
+        self.assertTrue((rows[:,8] == 2).all())
+        self.assertEqual(rows[34,6], 0)
+        self.assertEqual(rows[45,16], 3)
+        self.assertEqual(rows[60,3], -1.5)
+        self.assertEqual(rows[64,3], 0)
+        plan = resolve(self.scene, self.events)
+        art = {k:np.zeros((132,4)) for k in 'MG'}
+        with self.assertRaisesRegex(ValueError, 'M.*rig column'):
+            animate(self.scene, self.events, plan, art, base=lambda *args: 0.)
+
+    def test_fail_closed(self):
+        for target, change, label in [
+            (0, dict(at='line.unknown.end'), 'notice'),
+            (0, dict(lead=2.5), 'notice'),
+            (0, dict(actor='X'), 'notice'),
+            (0, dict(do='magic'), 'notice'),
+            (0, dict(at='cue.dip.end', values={'jaw':.7}), 'notice'),
+            (1, dict(at='cue.glimpse.start'), 'circular'),
+            (2, dict(at=-2), 'dip'),
+            (2, dict(id='notice'), 'unique'),
+            (2, dict(hold=900), 'dip'),
+            (2, dict(at=True), 'dip'),
+            (3, dict(at='shot.missing.start+1'), 'forward'),
+            (4, dict(strength=float('nan')), 'hint'),
+            (5, dict(at=12), 'speech'),
+            (6, dict(width=0), 'swallow'),
+        ]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, label):
+                self.setUp()
+                self.scene['actions'][target].update(change)
+                self.compile()
+
+    def test_cut_cycle_and_camera(self):
+        shot = self.scene['shots'][0]
+        for change, label in [(dict(at='shot.hook.end'), 'hook'),
+                              (dict(at=1), 'hook'), (dict(at=0, camera='bad'), 'camera')]:
+            shot.update(change)
+            with self.assertRaisesRegex(ValueError, label):
+                self.compile()
+        shot.update(camera='glass')
+        self.scene['shots'][1]['at'] = 'shot.hook.end'
+        with self.assertRaisesRegex(ValueError, 'circular'):
+            self.compile()
+        self.scene['shots'][1]['at'] = 62
+        self.scene['cameras']['glass']['from'][6] = 0
+        with self.assertRaisesRegex(ValueError, 'lens'):
+            self.compile()
+
+    def test_overlap_and_explicit_blend(self):
+        cue = dict(id='another', actor='M', do='nod', at='cue.dip.peak')
+        self.scene['actions'].append(cue)
+        with self.assertRaisesRegex(ValueError, 'another.*pitch.*dip'):
+            self.compile()
+        cue['blend'] = 'add'
+        self.assertEqual(self.compile()['actors']['M'][32][6], 9)
+
+    def test_compact_and_named_are_equivalent(self):
+        expected = self.compile()
+        self.scene['actions'][2] = ['dip', 'M', 'nod', 32, {'strength':.5}]
+        self.scene['actions'][5] = ['answer', 'M', 'almost', 'line.what.end+10']
+        self.assertEqual(expected, self.compile())
+        self.scene['actions'][2][4] = {'at': 53}
+        with self.assertRaisesRegex(ValueError, 'dip'):
+            self.compile()
+
+    def test_failed_publication_rolls_back(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            (path/'b').write_bytes(b'previous')
+            (path/'direction.json').write_bytes(b'good')
+            replace = os.replace
+            def fail(src, dest):
+                if dest.name == 'direction.json':
+                    raise OSError('interrupted')
+                replace(src, dest)
+            with patch.object(os, 'replace', fail), self.assertRaises(OSError):
+                directed.publish(path, {'a': b'new', 'b': b'new', 'direction.json': b'new'})
+            self.assertEqual({p.name:p.read_bytes() for p in path.iterdir()},
+                             {'b':b'previous', 'direction.json':b'good'})
+
+
+class DirectCLI(CornerTestCase):
+    def setUp(self):
+        super().setUp()
+        self.ep = self.project/'next'
+        src = self.tmp/'archive/corner/part17'
+        src.mkdir(parents=True)
+        archive = TOOLS.parents[1]/'archive/corner/part17'
+        for name in ('build.sh', 'run', 'storage.py', 'verify-inputs.toml', 'release.toml'):
+            shutil.copy2(archive/name, src/name)
+        shutil.copytree(ENGINE, self.project/'engine')
+        self.assertEqual(self.run_cli('fork',18,'--from',17,'--dry-run').returncode,0)
+        self.assertFalse(self.ep.exists())
+        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode,0)
+        self.assertEqual(read(self.ep/'cues.json')['shots'], [])
+        self.assertFalse((self.ep/'SCRIPT.md').exists())
+        self.assertFalse((self.ep/'approved.json').exists())
+
+    def snapshot(self):
+        return {p.relative_to(self.project): p.read_bytes() if p.is_file() else None
+                for p in self.project.rglob('*') if 'checks' not in p.parts}
+
+    def fixture(self):
+        path = 'library/vo/cache/test.wav'
+        self.wav = self.project/path
+        self.wav.parent.mkdir(parents=True)
+        samples = 7744
+        with wave.open(str(self.wav),'wb') as stream:
+            stream.setparams((1,2,48000,0,'NONE',''))
+            stream.writeframes(b''.join(struct.pack('<h', int(9000*math.sin(i*.06))) for i in range(samples)))
+        sha = hashlib.sha256(self.wav.read_bytes()).hexdigest()
+        lock = {'one':['a',path,sha]}
+        (self.ep/'approved.json').write_text(json.dumps(lock))
+        event = dict(id='one', speaker='G', text='One.', start=0, end=6, startSample=500,
+                     endSample=500+samples, samples=samples, take='a', path=path, sha256=sha)
+        (self.ep/'readings.py').write_text(f'def conform(): return [{event!r}]\n')
+        (self.ep/'roster.py').write_text('import registry\norder="MG"\nregistry._registered.update(M=None,G=None)\n')
+        scene = dict(version=1, actors={'M':{},'G':{}}, end='line.one.end+44',
+                     cameras={'c':[0,1,2,0,1,0,45]}, shots=[dict(id='a',at=0,visible=['M'],camera='c')],
+                     actions=[dict(id='try',actor='M',do='almost',at='line.one.end+9')])
+        (self.ep/'cues.json').write_text(json.dumps(scene))
+
+    def test_preservation_and_read_only(self):
+        self.fixture()
+        (self.ep/'blocking.py').write_text('CUSTOM=1\n')
+        before = self.snapshot()
+        for args in [('fork',18,'--from',17), ('direct',18,'check'), ('direct',18,'actor','M'),
+                     ('direct',18,'shot','a'), ('direct',18,'compile','--dry-run'),
+                     ('direct',18,'preview','try','--dry-run')]:
+            proc, data = self.run_json(*args)
+            self.assertEqual(proc.returncode,0,proc.stdout)
+            self.assertTrue(data['ok'])
+            self.assertEqual(self.snapshot(),before)
+        self.assertFalse((self.ep/'checks').exists())
+        self.assertFalse((self.tmp/'locks').exists())
+        self.assertEqual(self.run_cli('direct',19,'compile').returncode,2)
+
+    def test_compile_and_stale(self):
+        self.fixture()
+        for i in range(2):
+            proc = self.run_cli('direct',18,'compile')
+            self.assertEqual(proc.returncode,0,proc.stdout)
+            now = {k:(self.ep/k).read_bytes() for k in (*directed.OUTPUT,directed.RECEIPT)}
+            if i:
+                self.assertEqual(now, original)
+            original = now
+        self.assertIn(b'00:00:00,010 --> 00:00:00,172',now['candidate.srt'])
+        for path in [self.ep/'cues.json',self.ep/'readings.py',self.project/'engine/gestures.py',
+                     self.wav,self.ep/'approved.json',self.ep/'animation.json']:
+            raw = path.read_bytes()
+            path.write_bytes(raw+b' ')
+            proc = self.run_cli('build',18,'candidate')
+            self.assertNotEqual(proc.returncode,0)
+            self.assertIn('stale',proc.stdout)
+            path.write_bytes(raw)
+        self.wav.write_bytes(b'changed')
+        self.assertEqual(self.run_cli('direct',18,'compile').returncode,1)
+        (self.ep/'cues.json').write_text('{"version":1,"version":2}')
+        self.assertIn('duplicate',self.run_cli('direct',18,'compile').stdout)
+        self.assertEqual({k:(self.ep/k).read_bytes() for k in original},original)
+
+    def test_prep_capture_and_release_drift(self):
+        self.fixture()
+        extra = self.ep/'checks/options.json'
+        extra.parent.mkdir()
+        extra.write_text('[]')
+        (self.ep/'blocking.py').write_text('def inputs(): return ["next/checks/options.json"]\n')
+        (self.ep/'mix.py').write_text('from pathlib import Path\nPath("next/audio/mix.wav").write_bytes(b"mix")\n')
+        (self.ep/'gates.py').write_text('import play\nplay.data()\nassert play.N==50\n')
+        done = self.run_cli('build',18,'prep','--wait',30)
+        self.assertEqual(done.returncode,0,done.stdout)
+        receipt = read(self.ep/'direction.json')
+        self.assertEqual(receipt['saved'], ['library/vo/cache/test.wav', 'next/checks/options.json'])
+        for name in receipt['saved']:
+            copy = self.ep/'checks/direction-inputs'/receipt['inputs'][name]
+            self.assertEqual(copy.read_bytes(), (self.project/name).read_bytes())
+            self.assertFalse(copy.samefile(self.project/name))
+        movie = self.ep/'candidate.mp4'
+        movie.write_bytes(b'candidate')
+        sha = hashlib.sha256(movie.read_bytes()).hexdigest()
+        (self.ep/'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
+        stamp = read(self.ep/'prepared.json')
+        (self.ep/'checks/render.json').write_text(json.dumps(
+            dict(movie=sha, direction=stamp['direction'], audio=stamp['mix'])))
+        def stale():
+            _, data = self.run_json('release',18,'--preflight')
+            return any(item['key']=='direction-stale' for item in data['preflight']['findings'])
+        self.assertFalse(stale())
+        for path in [extra, self.ep/'cues.json', self.ep/'audio/mix.wav', copy]:
+            raw = path.read_bytes()
+            path.write_bytes(raw+b' ')
+            self.assertTrue(stale(), path)
+            attempt = self.run_cli('verify',18,'--changed')
+            self.assertNotEqual(attempt.returncode,0)
+            self.assertIn('direction-ready', attempt.stdout)
+            path.write_bytes(raw)
+        self.assertFalse(stale())
+
+    def test_reject_links_and_approved(self):
+        (self.ep/'checks').symlink_to(self.tmp)
+        self.assertEqual(self.run_cli('direct',18,'compile').returncode,3)
+        (self.ep/'checks').unlink()
+        release = self.ep/'checks/release'
+        release.mkdir(parents=True)
+        (release/'approval.json').write_text('{}')
+        self.assertEqual(self.run_cli('direct',18,'compile').returncode,3)
+        (self.project/'films/part18.mp4').touch()
+        self.assertEqual(self.run_cli('direct',18,'preview','a').returncode,3)
+
+    def test_preserved_legacy_entry_cannot_silently_drive_a_scene(self):
+        self.fixture()
+        player = self.ep/'play.py'
+        legacy = 'def data(): pass\n'
+        player.write_text(legacy)
+        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode,0)
+        self.assertEqual(player.read_text(),legacy)
+        for args in [('build',18,'prep'), ('direct',18,'preview','try'), ('verify',18)]:
+            proc = self.run_cli(*args)
+            self.assertEqual(proc.returncode,3,proc.stdout)
+            self.assertIn('play.py',proc.stdout)
+        self.assertFalse((self.ep/'checks').exists())
+
+    def test_replacement_take_and_job_result(self):
+        self.fixture()
+        command = ('direct',18,'compile')
+        proc, job = self.run_json(*command,'--detach')
+        self.assertEqual(proc.returncode,0,proc.stdout)
+        self.assertIn('running',job['summary'][0])
+        self.assertIn('corner direct 18 compile',job['next'])
+        proc, done = self.run_json(*command)
+        self.assertEqual(proc.returncode,0,proc.stdout)
+        self.assertEqual(job['log'],done['log'])
+        receipt = Path(done['artifacts']['compile'])
+        original = receipt.read_bytes()
+        prev = read(self.ep/'performance.json')[0]
+        with wave.open(str(self.wav), 'rb') as stream:
+            audio = stream.readframes(stream.getnframes())
+        with wave.open(str(self.wav), 'wb') as stream:
+            stream.setparams((1,2,48000,0,'NONE',''))
+            stream.writeframes(audio * 2)
+        sha = hashlib.sha256(self.wav.read_bytes()).hexdigest()
+        prev.update(take='b',sha256=sha,samples=15488,endSample=15988,end=10)
+        (self.ep/'approved.json').write_text(json.dumps({'one':['b',prev['path'],sha]}))
+        (self.ep/'readings.py').write_text(f'def conform(): return [{prev!r}]\n')
+        proc, info = self.run_json(*command)
+        self.assertEqual(proc.returncode,0,proc.stdout)
+        self.assertNotEqual(receipt.read_bytes(),original)
+        self.assertEqual(read(receipt)['beats']['try']['peak'],19)
+        self.assertEqual(read(self.ep/'performance.json'),[prev])
+        self.assertEqual(read(self.ep/'shots.json')['frames'],54)
+        self.assertIn('00:00:00,333', (self.ep/'candidate.srt').read_text())
+
+    def test_new_episode_has_both_checks_and_kickoff(self):
+        for name in ('produce','iterate'):
+            proc, data = self.run_json('prompt',name,18,*(['--notes','look'] if name=='iterate' else []))
+            self.assertEqual(proc.returncode,0,proc.stdout)
+            self.assertIn('next/cues.json',data['prompt'])
+            self.assertIn('SHA-256',data['prompt'])
+        proc, plan = self.run_json('verify',18,'--dry-run')
+        self.assertEqual(proc.returncode,0,proc.stdout)
+        names = {s['name'] for s in plan['plan']}
+        self.assertTrue({'video-normal','video-deep','direction-ready','review-direction-verify',
+                         'review-direction-candidate','engine-check','preflight'} <= names)
+        self.assertFalse((self.ep/'checks').exists())
+
+    def test_next_fork_preserves_wiring_without_duplicating_or_inheriting_story(self):
+        self.fixture()
+        (self.ep/'blocking.py').write_text('OLD_STORY = True\n')
+        self.ep.rename(self.tmp/'archive/corner/part18')
+        (self.project/'films/part18.mp4').touch()
+        proc = self.run_cli('fork',19)
+        self.assertEqual(proc.returncode,0,proc.stdout)
+        self.assertEqual(read(self.ep/'cues.json')['actions'],[])
+        self.assertNotIn('OLD_STORY',(self.ep/'blocking.py').read_text())
+        self.assertEqual((self.ep/'build.sh').read_text().count('# Directed scene v1'),1)
+        self.assertIn('films/part19.mp4',(self.ep/'build.sh').read_text())
+        self.assertEqual((self.ep/'release.toml').read_text().count('name = "direction-verify"'),1)
+        self.assertFalse((self.ep/'approved.json').exists())

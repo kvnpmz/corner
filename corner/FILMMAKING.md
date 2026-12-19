@@ -35,6 +35,8 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
 
 ### Iteration
 
+* From Part 18, after the map and Git check, run `corner fork N` and follow [DIRECTING.md](DIRECTING.md). Start the provisional board in `next/cues.json`. Let prep resolve the edit, cameras and acting from the locked readings. Preview one beat with `corner direct N preview ID`. Keep the generated player and use its live rows and lenses in episode staging.
+
 * After the repo map, start with `corner inspect FILE.py --outline` and request `--symbol NAME` or `--changed` as needed.
 * Use `corner verify N --changed` during development. Follow `PRODUCTION_RULES.md` for fresh `--only standard,episode` before expensive renders and after relevant changes. This includes both forced probes. Require exit zero and explicit PASS. Run full `corner verify N` on the candidate.
 * Use `corner review N --shot ID --sheet` or `--changes` for fixes. Read measurements with `corner evidence N --check-audio`. Before replacing a checked cut, `corner evidence N --archive-iteration LABEL` saves a comparison copy. Keep the required sources and notes separately. Still watch and listen through the entire encode.

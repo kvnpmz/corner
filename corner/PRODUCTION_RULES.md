@@ -54,10 +54,10 @@ fix an incorrect preset. Stop on a mismatch. A replacement needs a new review an
 Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned dependencies. Use the
 `corner` CLI for shared steps; inspect its last `RESULT` line and the short digest, never the full log.
 
-1. After checking Git status and studying the references, complete the screenplay and provisional board. Test risky
+1. After checking Git status, run `corner fork N` once in production. It preserves the planning prompt and creates the episode heading. From Part 18 follow [DIRECTING.md](DIRECTING.md) from the first shot. Keep the generated prep, board, playback, renderer entry point and both direction reviews. Adapt the cast guard and supply the local readings, staging, sound, tests and reviews. After studying the references, complete the screenplay and provisional board. Test risky
    staging early in moving multi-angle renders.
 2. Run `corner build N voices` (or `bash "$b" voices`), audition, then `corner build N approve`.
-   Conform, mix and run `corner build N prep`.
+   Run `corner build N prep` to compile `next/cues.json` from those locks, mix and verify. For a change, edit a cue and use `corner direct N preview ID`. Inspect the actual render. Keep every episode check and the fresh preflights below.
 3. Read `/workspace/tools/video_check.md`. Before expensive renders and after relevant changes run
    `corner verify N --only standard,episode`: one job runs the forced normal and deep checks,
    `test_preflight`, `smoke`, `gates`, `exhaustive` and the episode tests, and stops at the first

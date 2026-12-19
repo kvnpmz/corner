@@ -1,0 +1,337 @@
+"""Production adapter for directed scenes. No writing or episode imports on import."""
+import contextlib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+
+from directions import COLUMNS, animate, camera_frames, index, read, require, resolve
+import sound
+
+
+HERE = Path("next")
+OUTPUT = ("performance.json", "shots.json", "cameras.json", "articulation.json", "animation.json", "candidate.srt")
+RECEIPT = "direction.json"
+SAVED = HERE / "checks/direction-inputs"
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def publish(folder, bundle):
+    """Stage everything on the same volume. Keep the original inodes until the receipt lands."""
+    done = []
+    with tempfile.TemporaryDirectory(dir=folder, prefix=".conform-") as tmp:
+        stage = Path(tmp)
+        for name, data in bundle.items():
+            dest = folder / name
+            require(dest.resolve() == folder.resolve() / name and not dest.is_symlink(), name, "unlink unsafe output")
+            (stage / name).write_bytes(data)
+            if dest.exists():
+                os.link(dest, stage / ("old-" + name))
+        try:
+            for name in bundle:
+                os.replace(stage / name, folder / name)
+                done.append(name)
+        except BaseException:
+            for name in reversed(done):
+                saved = stage / ("old-" + name)
+                if saved.exists():
+                    os.rename(saved, folder / name)
+                else:
+                    (folder / name).unlink()
+            raise
+
+
+def local(path):
+    root = Path.cwd()
+    path = Path(path)
+    require(not path.is_absolute() and ".." not in path.parts and path.resolve() == root / path,
+            path, "use an unlinked project-relative file")
+    return path
+
+
+def dependencies():
+    """Include the selected audio and all files declared by episode hooks."""
+    import blocking
+    import readings
+    paths = set()
+    approved = read(HERE / "approved.json")
+    require(isinstance(approved, dict), "approved.json", "lock the takes before prep")
+    for key, take in approved.items():
+        require(isinstance(take, list) and len(take) == 3 and isinstance(take[1], str),
+                key, "restore the [take, path, sha256] lock")
+        paths.add(local(take[1]))
+    for module in (blocking, readings):
+        if hasattr(module, "inputs"):
+            paths.update(local(p) for p in module.inputs())
+    for path in paths:
+        require(path.is_file() and not path.is_relative_to(SAVED) and ".git" not in path.parts,
+                path, "restore the source file or fix inputs()")
+    return paths
+
+
+def inputs():
+    """Extra dependencies for the independent video checker and workprint capture."""
+    paths = dependencies() | {HERE / "approved.json", HERE / "cues.json", HERE / "candidate.srt"}
+    return sorted(map(str, paths))
+
+
+def fingerprint():
+    paths = set(map(Path, inputs())) - {HERE / "candidate.srt"}
+    for tree in (Path("engine"), HERE):
+        for p in tree.rglob("*"):
+            if (p.is_file() and not {"work", "checks", "versions", "release", "__pycache__"}.intersection(p.parts)
+                    and (tree.name == "engine" or p.suffix in (".py", ".glsl") or
+                         p.name in ("SCRIPT.md", "build.sh", "run"))):
+                paths.add(p)
+    return {str(p): sound.digest(local(p)) for p in sorted(paths)}
+
+
+def saved_inputs(receipt, *, capture=False):
+    """Keep immutable copies of declared inputs through shipping, including ignored files."""
+    folder = local(SAVED)
+    if capture:
+        folder.mkdir(parents=True, exist_ok=True)
+    for name in receipt["saved"]:
+        path = local(name)
+        sha = receipt["inputs"][name]
+        target = local(folder / sha)
+        require(target.parent == folder and len(sha) == 64, path, "refresh the direction receipt")
+        if capture and not target.exists():
+            with tempfile.TemporaryDirectory(dir=folder) as tmp:
+                copy = Path(tmp) / "input"
+                shutil.copyfile(path, copy)
+                require(sound.digest(copy) == sha, path, "changed during capture, retry prep")
+                os.link(copy, target)
+        require(target.is_file() and sound.digest(target) == sha, path,
+                f"missing or damaged rebuild copy {target}, restore or rerun prep")
+
+
+def stamp(sample):
+    sec, ms = divmod(round(sample/48), 1000)
+    return f"00:{sec//60:02d}:{sec%60:02d},{ms:03d}"
+
+
+def subtitles(events):
+    return "\n".join(f'{i}\n{stamp(e["startSample"])} --> {stamp(e["endSample"])}\n{e["text"]}\n'
+                     for i, e in enumerate(events, 1))
+
+
+def locked():
+    import readings
+    with contextlib.redirect_stdout(io.StringIO()):
+        events = readings.conform()
+    lines = index(events, "line")
+    approved = read(HERE / "approved.json")
+    require(lines.keys() == approved.keys(), "approved.json", "restore the locked line IDs")
+    last = 0
+    previous = {}
+    for key, e in lines.items():
+        path = local(e["path"])
+        require(approved[key] == [e["take"], e["path"], e["sha256"]] and sound.digest(path) == e["sha256"],
+                key, "restore the approved recording")
+        a, b = e["startSample"], e["endSample"]
+        require(isinstance(e.get("text"), str) and e["text"].strip(), key, "supply caption text")
+        require(all(type(x) is int for x in (a, b, e["samples"], e["start"], e["end"]))
+                and last <= a < b and a // 1600 == e["start"] and (b+1599)//1600 == e["end"]
+                and b-a == e["samples"] and e["start"] >= previous.get(e["speaker"], 0),
+                key, "reconform sample boundaries and avoid same-speaker overlap")
+        previous[e["speaker"]] = e["end"]
+        last = a
+    return events
+
+
+def speech(events, actors, n):
+    art = {k: np.zeros((n, 4)) for k in actors}
+    for e in events:
+        x = sound.wav(e["path"])
+        require(len(x) == e["samples"], e["id"], "reconform trimmed samples")
+        first = e["startSample"] % sound.spf
+        art[e["speaker"]][e["start"]:e["end"]] = sound.shapes(np.pad(x, (first, 0)) if first else x)
+    return art
+
+
+def compose(events):
+    import blocking
+    return resolve(read(HERE / "cues.json"), events, getattr(blocking, "COLUMNS", COLUMNS))[0]
+
+
+def tracks(events, n, *, scene=None, plan=None):
+    import blocking
+    if scene is None:
+        scene = read(HERE / "cues.json")
+    columns = getattr(blocking, "COLUMNS", COLUMNS)
+    if plan is None:
+        plan = resolve(scene, events, columns)
+    require(n == plan[0]["frames"], "tracks", "refresh the edit")
+    art = speech(events, scene["actors"], n)
+    animation = animate(scene, events, plan, art, columns, getattr(blocking, "base", None))
+    return {k: v.tolist() for k, v in art.items()}, animation
+
+
+def compile_scene():
+    import blocking
+    import registry
+    import roster
+    before = fingerprint()
+    scene = read(HERE / "cues.json")
+    events = locked()
+    columns = getattr(blocking, "COLUMNS", COLUMNS)
+    plan = resolve(scene, events, columns)
+    board, beats, _ = plan
+    require(set(scene["actors"]) == set(registry._registered) == set(roster.order), "actors",
+            "match registered roster IDs, including offscreen actors")
+    cameras = camera_frames(scene, board, getattr(blocking, "camera", None))
+    art, anim = tracks(events, board["frames"], scene=scene, plan=plan)
+    bundle = {"performance.json": encode(events), "shots.json": encode(board),
+              "cameras.json": encode(dict(frames=cameras)), "animation.json": encode(anim),
+              "articulation.json": encode(art),
+              "candidate.srt": subtitles(events).encode()}
+    require(fingerprint() == before, "inputs", "changed during compile, retry")
+    receipt = dict(version=1, inputs=before, saved=sorted(map(str, dependencies())),
+                   outputs={k: digest(v) for k, v in bundle.items()}, beats=beats)
+    bundle[RECEIPT] = encode(receipt)
+    return bundle, board, beats
+
+
+def load():
+    """Read exactly the bytes checked. A missing, stale or partial bundle cannot play."""
+    hint = "stale direction, run corner build N prep"
+    require((HERE / RECEIPT).is_file(), RECEIPT, hint)
+    receipt = read(HERE / RECEIPT)
+    current = fingerprint()
+    if receipt.get("inputs") != current:
+        changed = next(p for p in sorted(set(receipt["inputs"]) | current.keys())
+                       if receipt["inputs"].get(p) != current.get(p))
+        raise ValueError(f"{changed}: {hint}")
+    data = {}
+    for name in OUTPUT:
+        path = local(HERE / name)
+        require(path.is_file(), name, hint)
+        raw = path.read_bytes()
+        require(receipt["outputs"].get(name) == digest(raw), name, hint)
+        if name.endswith(".json"):
+            data[path.stem] = json.loads(raw)
+    data["beats"] = receipt["beats"]
+    return data
+
+
+def verify():
+    bundle, board, beats = compile_scene()
+    for name, payload in bundle.items():
+        require((HERE / name).read_bytes() == payload, name, "stale, rerun prep")
+    import play
+    play.data()
+    require(play.B == board and play.events == json.loads(bundle["performance.json"]), "play", "use the compiled edit")
+    frames = json.loads(bundle["cameras.json"])["frames"]
+    require(len(play.lenses) == len(play.cut) == len(frames), "play", "check frame count")
+    for f, (eye, aim, fov) in enumerate(play.lenses):
+        require(frames[f] == [play.cut[f]["id"], *eye, *aim, fov], f, "use compiled camera")
+    animation = json.loads(bundle["animation.json"])
+    require(animation["columns"] == play.columns, "play", "use compiled rig columns")
+    for k, rows in animation["actors"].items():
+        require(np.array_equal(rows, play.curves[k]) and np.array_equal(animation["silent"][k], play.silent[k]),
+                k, "use compiled performance")
+        posed = np.array(rows)
+        mouth = np.array(animation["silent"][k])
+        moving = mouth != 0
+        posed[moving, play.columns.index("jaw")] = mouth[moving]
+        require(np.array_equal(posed, [play.row(k, f) for f in range(len(rows))]),
+                k, "pass the compiled row and silent jaw to the rig")
+    print("PASS direction", board["frames"], "frames", len(beats), "actions")
+
+
+def binding():
+    return dict(direction=sound.digest(HERE / RECEIPT), mix=sound.digest(HERE / "audio/mix.wav"))
+
+
+def prepared():
+    data = load()
+    require(locked() == data["performance"], "takes", "timing changed, rerun prep")
+    stamp = HERE / "prepared.json"
+    require(stamp.is_file() and read(stamp) == binding(), "mix", "stale, rerun prep")
+    saved_inputs(read(HERE / RECEIPT))
+
+
+def preview(key):
+    import play
+    import presets
+    source = binding()
+    play.data()
+    beat = play.beats.get(key)
+    shot = next((s for s in play.shots if s["id"] == key), None)
+    require(beat or shot, key, "choose a cue or shot ID")
+    span = beat or shot
+    first, end = max(0, span["start"]-3), min(play.N, span["end"]+3)
+    out = HERE / "work" / "detail" / f"{key}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    play.setup(360, 0)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        movie = Path(tmp) / "preview.mp4"
+        presets.encode(play.render, movie, 360, first, end, HERE / "audio/mix.wav", mode="clip")
+        load()
+        require(source == binding(), key, "changed during preview, retry")
+        movie.replace(out)
+    print(f"PASS {out} [{first},{end})")
+
+
+def inspect(mode, key=None):
+    bundle, board, beats = compile_scene()
+    if mode == "shot":
+        shot = next((s for s in board["shots"] if s["id"] == key), None)
+        require(shot, key, "choose a shot ID")
+        beats = {k: v for k, v in beats.items() if v["start"] < shot["end"] and v["end"] > shot["start"]}
+        return dict(shot=shot, beats=beats)
+    if mode == "actor":
+        require(key in json.loads(bundle["animation.json"])["actors"], key, "choose a cast ID")
+        return dict(actor=key, beats={k: v for k, v in beats.items() if v["actor"] == key},
+                    shots=[s["id"] for s in board["shots"] if key in s["visible"]],
+                    lines=[e["id"] for e in json.loads(bundle["performance.json"]) if e["speaker"] == key])
+    return dict(frames=board["frames"], cuts={s["id"]: s["start"] for s in board["shots"]}, beats=beats)
+
+
+def main(mode="compile", *args):
+    try:
+        if mode in ("check", "shot", "actor"):
+            print(json.dumps(inspect(mode, *args)))
+        elif mode == "compile":
+            require(not (HERE / "checks/release/approval.json").exists()
+                    and not (HERE / "release/approval.json").exists(), "episode", "already approved")
+            bundle, board, beats = compile_scene()
+            publish(HERE, bundle)
+            print("PASS conform", board["frames"], "frames", len(beats), "actions")
+        elif mode == "verify":
+            verify()
+        elif mode == "mixed":
+            load()
+            saved_inputs(read(HERE / RECEIPT), capture=True)
+            publish(HERE, {"prepared.json": encode(binding())})
+        elif mode == "ready":
+            prepared()
+        elif mode == "candidate":
+            prepared()
+            report = read(HERE / "checks/render.json")
+            require(report.get("direction") == binding()["direction"] and report.get("audio") == binding()["mix"]
+                    and report["movie"] == sound.digest(HERE / "candidate.mp4"), "candidate", "render again")
+        elif mode == "preview":
+            prepared()
+            preview(*args)
+        else:
+            raise ValueError(f"unknown direction mode {mode}")
+    except (ValueError, KeyError, OSError, AssertionError, ImportError, TypeError, IndexError,
+            ArithmeticError, subprocess.SubprocessError) as exc:
+        print(f"FAIL direction: {exc or 'check the take lock and episode assertions'}", file=sys.stderr)
+        raise SystemExit(1)

@@ -126,7 +126,7 @@ def main(argv=None):
     episode = getattr(args, 'episode', None)
     ep_num = episode if isinstance(episode, int) else None
     try:
-        if name in ('build', 'check', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
+        if name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
             layout = Layout(root)
             if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):
                 if name != 'evidence' or not args.check_delivery:
@@ -139,8 +139,12 @@ def main(argv=None):
                     raise UsageError(str(exc)) from exc
                 if current is not None and current != ep_num:
                     raise UsageError(f'next/EPISODE.md is Part {current}, not Part {ep_num}')
-                if current is None and name in ('build', 'check', 'gate', 'review', 'evidence', 'verify'):
+                if current is None and name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify'):
                     raise UsageError(f'missing next/EPISODE.md, run corner fork {ep_num}')
+                if (ep_num >= 18 and name in ('build', 'check', 'verify')
+                        and any((layout.next / p).exists() for p in ('cues.json', 'direction.json'))):
+                    from .commands.direct import wiring
+                    wiring(layout)
         result = module.run(args, ctx)
         if isinstance(result, int):
             return result

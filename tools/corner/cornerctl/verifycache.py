@@ -111,7 +111,7 @@ class Reuse:
     def inputs(self, step, *, preview=False):
         name = step['group'] + '/' + step['name']
         if (name not in self.rules or step['group'] == 'release' or step['blocked']
-                or step['skip'] or step['kind'] != 'command' or step['name'].startswith(('video-', 'review-'))
+                or step['skip'] or step['kind'] != 'command' or step['name'].startswith(('video-', 'review-', 'direction-'))
                 or any('candidate.mp4' in a for a in step['argv'])):
             return None
         try:
@@ -128,11 +128,17 @@ class Reuse:
                 self.gpu = _gpu(self.python, self.env)
             paths = [s.replace('{n}', str(self.n)) for s in rule['inputs']]
             paths.extend([self.part, 'engine'])
+            receipt = self.root / self.part / 'direction.json'
+            if receipt.is_file():
+                sources = json.loads(receipt.read_bytes())['inputs']
+                if not isinstance(sources, dict):
+                    return None
+                paths.extend(sources)
             key = _hash([1, str(self.root), name, step['argv'], step['prefix'], self.env,
                          self.gpu if rule['gpu'] else None, sys.version, sha256_file(Path(self.python)),
                          _files(self.root, paths)])
             return key
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError):
             return None
 
     def _outputs(self, step):

@@ -5,6 +5,7 @@ import importlib
 SPECS = {
     'build': 'run next/build.sh MODE; detached log + digest',
     'check': 'run video_check --force [--deep]; log + digest',
+    'direct': 'check, compile or preview cues',
     'doctor': 'environment and live-production guard (read-only)',
     'evidence': 'movie evidence, shot comparisons and snapshots',
     'explain': 'error text or key: cause and exact fixes',

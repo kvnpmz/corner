@@ -172,7 +172,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
     secs = float(job.get('secs', 0.0))
     mode = job.get('mode') or ''
     cmd_text = f"{kind} {episode}" + (f" {mode}" if mode else '')
-    artifacts = _artifacts(project, episode)
+    artifacts = {} if kind == 'direct' else _artifacts(project, episode)
     scan = _scan_log(log_path)
     summary = []
     errors = []
@@ -235,9 +235,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
             added += 1
         if not added:
             summary.append('no output captured')
-        next_hints = [f"inspect {log_path}",
-                      f"corner build {episode} {mode}" if kind == 'build'
-                      else f"corner check {episode}"]
+        next_hints = [f"inspect {log_path}", _resume_command(kind, episode, mode)]
         if len(summary) < budget:
             summary.append('NEXT ' + next_hints[0])
 
@@ -251,7 +249,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
 def _resume_command(kind, episode, mode):
     if kind == 'check' and mode == 'replay':
         return f'corner check {episode} --replay'
-    return f'corner {kind} {episode}' + (f' {mode}' if kind == 'build' and mode else '')
+    return f'corner {kind} {episode}' + (f' {mode}' if kind in ('build', 'direct') and mode else '')
 
 
 def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
@@ -294,6 +292,10 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
     job_file = lock_dir / f'part{episode}.job.json'
 
     def require_compatible(job):
+        if 'direct' in (kind, job.get('kind')) and (
+                job.get('kind') != kind or job.get('command') != command or job.get('cwd') != str(project)):
+            raise RefusedError('different job, attach to the same command',
+                               next_hint=f'corner status {episode} --brief')
         replay = ('check', 'replay')
         if replay in ((kind, mode), (job.get('kind'), job.get('mode'))) and job.get('command') != command:
             raise RefusedError('diagnostic replay requires the same check command',
@@ -363,7 +365,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
 
         cli_dir, log_name, event_file = _log_location(project, episode, kind, cfg)
         log_path = cli_dir / log_name
-        if kind == 'verify' and log_path.exists():
+        if kind in ('verify', 'direct') and log_path.exists():
             log_path = cli_dir / f'{log_path.stem}-{time.time_ns()}.log'
         started = time.time()
         meta = {

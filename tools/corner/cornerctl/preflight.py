@@ -181,6 +181,42 @@ class Preflight:
         if approved and current and approved != current:
             self.fail('approval-stale',
                       f'release state approved {approved[:12]} but the candidate is now {current[:12]}')
+        if self.n >= 18 and any((self.layout.next / name).exists() for name in ('cues.json', 'direction.json')):
+            self._direction()
+
+    def _direction(self):
+        """Check the existing receipts without executing episode code or writing files."""
+        def checked(name):
+            path = self.root / name
+            if (not path.is_relative_to(self.root) or path.resolve() != path
+                    or not path.is_file() or Path(name).is_absolute()):
+                raise ValueError(f'restore {name}')
+            return path
+
+        def match(name, expected):
+            if sha256_file(checked(name)) != expected:
+                raise ValueError(f'{name} changed')
+
+        try:
+            receipt = json.loads(checked('next/direction.json').read_bytes())
+            prepared = json.loads(checked('next/prepared.json').read_bytes())
+            report = json.loads(checked('next/checks/render.json').read_bytes())
+            match('next/direction.json', prepared['direction'])
+            match('next/audio/mix.wav', prepared['mix'])
+            if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
+                    or report['audio'] != prepared['mix']):
+                raise ValueError('render predates the current edit or mix')
+            for name, sha in receipt['inputs'].items():
+                match(name, sha)
+            for name in receipt['saved']:
+                sha = receipt['inputs'][name]
+                match(f'next/checks/direction-inputs/{sha}', sha)
+            for name, sha in receipt['outputs'].items():
+                match('next/' + name, sha)
+        except (ValueError, OSError, KeyError, AttributeError, TypeError) as exc:
+            self.fail('direction-stale', f'candidate directions need attention: {exc}',
+                      fixes=[f'corner build {self.n} prep', f'corner verify {self.n} --only standard,episode',
+                             f'corner build {self.n} candidate', f'corner verify {self.n}'])
 
     def p_master(self):
         master = self.layout.film(self.n)

@@ -11,7 +11,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-from ..config import Layout
+from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import EnvError, RefusedError, UsageError
 
@@ -26,6 +26,8 @@ SCRIPT_REF = re.compile(r'(?<![\w/.-])(next/[\w./-]+\.(?:py|sh))(?![\w/.-])')
 REGISTRY_LINE = re.compile(r'registry\._registered|registry\.register\(')
 VERIFY_KEYS = ('checker', 'checker_shared', 'video_check', 'video_check_deep', 'pass_prefix',
                )
+DIRECT = TOOL_ROOT / 'templates/direct'
+STARTERS = ('cues.json', 'blocking.py', 'board.py', 'prepare.py', 'play.py', 'table_render.py')
 
 
 def add_arguments(parser):
@@ -240,14 +242,45 @@ def run(args, ctx):
     if layout.next.is_symlink() or layout.number() not in (None, n):
         raise RefusedError('another episode is in production or next is linked')
     plan = _plan(ctx, n, m)
+    if n >= 18:
+        for name in STARTERS:
+            path = layout.next / name
+            plan.append(dict(src=str(DIRECT / name), dst=f'next/{name}',
+                             action='kept' if path.exists() or path.is_symlink() else 'new'))
     files = []
     if not layout.card.exists():
         files.append((layout.card, f'# Part {n}\n', 0o644))
     for item in plan:
-        if item['action'] == 'copy':
+        if item['action'] != 'kept':
             src = Path(item['src'])
             dst = layout.root / item['dst']
-            files.append((dst, _wiring(src, dst.name, m, n), src.stat().st_mode & 0o777))
+            text = src.read_text() if item['action'] == 'new' else _wiring(src, dst.name, m, n)
+            if n >= 18 and dst.name == 'run' and 'export PYTHONHASHSEED=' not in text:
+                text = text.replace('export CORNER_ENGINE=', 'export PYTHONHASHSEED=0\nexport CORNER_ENGINE=', 1)
+            if n >= 18 and dst.name == 'build.sh' and '# Directed scene v1' not in text:
+                marker = 'case ${1:-candidate} in'
+                if marker not in text:
+                    raise RefusedError('unrecognized build wrapper, use --from 17')
+                text = text.replace(marker, (DIRECT / 'guard.sh').read_text() + '\n' + marker, 1)
+                text += """
+if [[ ${1:-candidate} == prep ]]; then
+  run next/prepare.py verify
+  run next/prepare.py mixed
+fi
+"""
+            if n >= 18 and dst.name == 'release.toml':
+                existing = tomllib.loads(text).get('verify', {}).get('reviews', [])
+                for mode, suffix in [('verify', ''), ('candidate', ', "{master}"')]:
+                    name = f'direction-{mode}'
+                    if not any(r['name'] == name for r in existing):
+                        text += f"""
+[[verify.reviews]]
+name = "{name}"
+script = "next/prepare.py"
+required = true
+command = ["sh", "next/run", "next/prepare.py", "{mode}"{suffix}]
+"""
+            files.append((dst, text, src.stat().st_mode & 0o777))
     if not args.dry_run:
         for dst, text, mode in files:
             try:
@@ -258,8 +291,13 @@ def run(args, ctx):
               for dst, text, _ in files if REGISTRY_LINE.search(text)]
     wanted = sorted({name for _, text, _ in files for name in SCRIPT_REF.findall(text)
                      if not (layout.root / name).exists() and name not in {i['dst'] for i in plan}})
+    if n >= 18:
+        wanted.extend(p for p in ('next/staging.py', 'next/roster.py')
+                      if p not in wanted and not (layout.root / p).exists())
     lines = [f"fork {n} from {m}" + (" (dry-run)" if args.dry_run else "")]
-    lines.extend(f"{item['action']:5} {item['dst']}" for item in plan)
+    lines.extend(f"{item['action']:5} {item['dst']}" for item in plan if item['action'] != 'new')
+    if any(i['action'] == 'new' for i in plan):
+        lines.append('new   scene wiring • edit next/cues.json, see corner help direct')
     lines.extend(f'edit  {s}' for s in points)
     if wanted:
         lines.append(f'Write {len(wanted)} episode scripts including ' +
