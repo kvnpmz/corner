@@ -1,0 +1,317 @@
+"""One full RGB pass for edit, performance, eye, live-reference and workprint evidence."""
+
+from functools import lru_cache
+from pathlib import Path
+import subprocess as sp
+
+import numpy as np
+from PIL import Image
+
+import directed
+from directions import read, require
+import sound
+
+CHECKS = Path("next/checks")
+EARLY = Path("next/work/early/night")
+
+
+def decode(movie, width, count):
+    height = width * 16 // 9
+    size = width * height * 3
+    args = [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-xerror",
+        "-threads",
+        "3",
+        "-filter_threads",
+        "2",
+        "-i",
+        movie,
+        "-map",
+        "0:v:0",
+        "-vf",
+        f"scale={width}:{height}",
+        "-fps_mode",
+        "passthrough",
+        "-pix_fmt",
+        "rgb24",
+        "-threads",
+        "1",
+        "-f",
+        "rawvideo",
+        "-",
+    ]
+    with sp.Popen(args, stdout=sp.PIPE) as proc:
+        try:
+            for f in range(count):
+                data = proc.stdout.read(size)
+                require(len(data) == size, f, "short RGB decode")
+                yield f, Image.frombytes("RGB", (width, height), data)
+            require(not proc.stdout.read(1) and proc.wait() == 0, movie, "extra frames or decode error")
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+
+
+def project(lens, point):
+    import look
+
+    x, y, z, w = look.view(*lens, 9 / 16)[0] @ np.r_[point, 1.0]
+    require(w > 0 and abs(z / w) < 1 and abs(x / w) < 1 and abs(y / w) < 1, point, "face outside view")
+    return np.rint([(1 + x / w) * 360, (1 - y / w) * 640]).astype(int)
+
+
+@lru_cache
+def eye(key):
+    import registry
+    from ensemble.bones import CAST
+
+    head = getattr(registry.lookup(key), "DESIGN", {}).get("head")
+    require(head, key, "supply craft.landmarks for custom faces")
+    with np.load(CAST / head) as rig:
+        return rig["eye"]
+
+
+def landmarks(k, f, pose):
+    from model import rx, ry
+
+    e = eye(k)
+    head = pose["R"]["head"]
+    centre = pose["H"] + head @ (1.055 * (e * [0, 1, 1] + [0, -0.0014, 0.0001]))
+    return dict(
+        centre=centre,
+        ray=head @ ry(pose["gaze"]) @ rx(-pose["look"])[:, 2],
+        eyes=[centre + head @ [s * 1.052 * e[0] * 1.055, 0, 0.015] for s in (-1, 1)],
+        mouth=pose["H"] + head @ [0, -0.076, 0.101],
+        talk=pose["talk"],
+        blink=pose["blink"],
+    )
+
+
+def sightline(face, target):
+    v = target - face["centre"]
+    ray = face["ray"]
+    cosine = ray @ v / (np.linalg.norm(v) * np.linalg.norm(ray))
+    require(np.isfinite(cosine), "sightline", "invalid target or ray")
+    return float(np.degrees(np.arccos(np.clip(cosine, -1, 1))))
+
+
+def eyes(im, lens, face):
+    patch = Image.new("RGB", (160, 44))
+    for i, point in enumerate(face["eyes"]):
+        x, y = project(lens, point)
+        patch.paste(im.crop((x - 40, y - 22, x + 40, y + 22)), (80 * i, 0))
+    r, g, b = np.asarray(patch, float).transpose(2, 0, 1)
+    red = (r > 120) & (r - g > 65) & (b > g - 14) & (b > 55)
+    vivid = red & (r - np.maximum(g, b) > 90)
+    blue = (b > 85) & (b > r + 12) & (b > g + 5)
+    return patch, [
+        face["blink"],
+        int(red.sum()),
+        int(blue.sum()),
+        float(np.std(g)),
+        *(int(side.sum()) for side in np.hsplit(vivid, 2)),
+    ]
+
+
+def eye_stats(samples, craft):
+    summary = {}
+    for key, rows in samples.items():
+        opened = np.array([r[2:] for r in rows if r[1] < 0.15])
+        minimum = 1 if hasattr(craft, "check_eyes") else 6
+        require(len(opened) >= minimum and np.isfinite(opened).all(), key, "insufficient open-eye coverage")
+        red, blue, contrast, left, right = np.median(opened, axis=0).tolist()
+        if key in getattr(craft, "CONTRAST", ()):
+            require(contrast > 20 and np.percentile(opened[:, 2], 10) > 16, key, "low eye contrast")
+        if key in getattr(craft, "BLUE", ()):
+            require(blue > 4, key, "lost iris colour")
+        if hasattr(craft, "check_eyes"):
+            craft.check_eyes(key, opened)
+        else:
+            require(red > 2 and min(left, right) > 15, key, "check series colour in each eye")
+        summary[key] = dict(
+            openFrames=len(opened),
+            redMedian=red,
+            blueMedian=blue,
+            greenContrast=contrast,
+            redPerEye=[left, right],
+        )
+    require(
+        set(getattr(craft, "CONTRAST", ())) | set(getattr(craft, "BLUE", ())) <= summary.keys(),
+        "eyes",
+        "missing required shots",
+    )
+    return summary
+
+
+def panel(images, path, width, height, cols=10):
+    if images:
+        grid = Image.new("RGB", (cols * width, height * ((len(images) + cols - 1) // cols)))
+        for i, im in enumerate(images):
+            grid.paste(im, (i % cols * width, i // cols * height))
+        grid.save(path, quality=96)
+
+
+def workprint(play):
+    path = EARLY / "workprint.mp4"
+    data = read(EARLY / "checks/checks.json")
+    require(
+        data["sha256"] == sound.digest(path) and data["status"] == "pass" and data["full_decode"] == "pass",
+        path,
+        "restore checked early cut",
+    )
+    n = min(play.N, data["frames"])
+    frames = {int(i) for i in np.linspace(0, n - 1, 8)}
+    return {f: im for f, im in decode(path, 360, data["frames"]) if f in frames}
+
+
+def review(play, movie, audio):
+    import craft
+
+    sha = sound.digest(movie)
+    render, checks = (read(CHECKS / name) for name in ("render.json", "checks.json"))
+    require(
+        sha == render["movie"] == checks["sha256"]
+        and checks["status"] == "pass"
+        and checks["full_decode"] == "pass"
+        and checks["frames"] == play.N
+        and render["msaa"] == 4
+        and render["width"] == render["internalWidth"] == 720
+        and render["preset"] == "fast",
+        movie,
+        "restore a checked full-size render",
+    )
+    before = workprint(play)
+    fast = checks["noncut_extrema_frame_value"]["motion"][1][0]
+    edges = {f for s in play.shots for f in (s["start"], s["end"] - 1)}
+    refs = {0, play.N - 1, fast, *(s["start"] for s in play.shots), *getattr(craft, "MATCH", ())}
+    hidden = getattr(craft, "HIDDEN", {})
+    principals = getattr(craft, "PRINCIPAL", {})
+    ids = {s["id"] for s in play.shots}
+    require(
+        hidden.keys() | principals.keys() <= ids and all(str(v).strip() for v in hidden.values()),
+        "shots",
+        "identify hidden faces and give reasons",
+    )
+    visible = set()
+    for s in play.shots:
+        if s["id"] not in hidden:
+            visible.update(
+                e["id"]
+                for e in play.events
+                if e["speaker"] in s["visible"] and s["start"] < e["end"] and e["start"] < s["end"]
+            )
+    traces = {e["id"]: [] for e in play.events}
+    matched, samples, sights = {}, {}, []
+    mouths, pairs, comparison = [], [], []
+    rms = np.sqrt((audio.mean(1).astype(float).reshape(-1, 1600) ** 2).mean(1))
+    detail = Path("next/work/detail")
+    detail.mkdir(parents=True, exist_ok=True)
+    play.setup(720, 4)
+
+    @lru_cache(24)
+    def face(k, f):
+        return getattr(craft, "landmarks", landmarks)(k, f, play.pose(k, f))
+
+    for actor, target, frames, limit in getattr(craft, "SIGHTS", ()):
+        require(len(frames), actor, "missing gaze frames")
+        for f in frames:
+            require(0 <= f < play.N, f, "sightline outside film")
+            a = face(actor, f)
+            b = face(target, f)["centre"] if isinstance(target, str) else np.asarray(target)
+            angle = sightline(a, b)
+            require(angle < limit, (actor, f), f"sightline error {angle:.2f} degrees")
+            sights.append(
+                dict(frame=f, actor=actor, angle=angle, eye=a["centre"].tolist(), target=b.tolist())
+            )
+    for f, im in decode(movie, 720, play.N):
+        s, lens = play.cut[f], play.lenses[f]
+        key = s["id"]
+        if f == s["start"]:
+            sequence = []
+        sequence.append(im.resize((144, 256)))
+        if f == s["end"] - 1:
+            panel(sequence, CHECKS / f"sequence-{key}.jpg", 144, 256)
+        if f in before:
+            comparison.extend(frame.resize((270, 480)) for frame in (before[f], im))
+        if f in refs or f in edges or abs(f - fast) <= 1:
+            im.save(detail / f"full_{f:04}.png")
+        if f in refs:
+            delta = np.abs(np.asarray(im, float) - np.asarray(play.render(f)))
+            matched[f] = dict(meanRGB=float(delta.mean()), p99=float(np.percentile(delta, 99)))
+            require(delta.mean() < 5, f, "live reference differs from encode")
+        if key in hidden:
+            continue
+        cast = s["visible"]
+        k = principals.get(key, cast[0] if len(cast) == 1 else None)
+        if k:
+            require(k in cast, key, "principal not visible")
+            patch, row = eyes(im, lens, face(k, f))
+            samples.setdefault(key, []).append([f, *row])
+            if f % 4 == 0 or f in refs:
+                pairs.append(patch)
+        for e in play.events:
+            k = e["speaker"]
+            if k in cast and e["start"] <= f < e["end"]:
+                a = face(k, f)
+                x, y = project(lens, a["mouth"])
+                w = 62 if len(cast) == 2 else 66
+                crop = im.crop((x - w, y - w // 2, x + w, y + w // 2))
+                mouths.append(crop)
+                dark = int(np.sum(np.asarray(crop.convert("L")) < 39))
+                traces[e["id"]].append([f, a["talk"], float(rms[f]), dark])
+    require(matched.keys() == refs, "matched", "missing reference frames")
+    panel(comparison, CHECKS / "workprint-look.jpg", 270, 480, 4)
+    panel(mouths, CHECKS / "mouths.jpg", 132, 68)
+    panel(pairs, CHECKS / "eye-pairs.png", 160, 46, 6)
+    def correlation(a, b):
+        if len(a) < 2 or not np.ptp(a) or not np.ptp(b):
+            return None
+        return float(np.corrcoef(a, b)[0, 1])
+
+    stats = {}
+    for key in sorted(visible):
+        frames, opening, volume, area = np.array(traces[key]).T
+        if hasattr(craft, "check_mouth"):
+            craft.check_mouth(key, frames, opening, volume, area)
+        else:
+            require(
+                len(frames) >= 8 and np.ptp(opening) > 0.1 and np.ptp(area) > 5,
+                key,
+                "check visible jaw and mouth pixels",
+            )
+        stats[key] = dict(
+            samples=len(frames),
+            jawVsDarkPixels=correlation(opening, area),
+            jawVsAudio=correlation(opening, volume),
+        )
+    reports = dict(
+        performance=dict(
+            lines=stats,
+            measurements=traces,
+            hidden=hidden,
+            columns=["frame", "talk", "decodedRMS", "darkPixels"],
+        ),
+        eyes=dict(shots=eye_stats(samples, craft), measurements=samples),
+        matched=dict(frames=matched, fastest=fast, edges=sorted(edges)),
+        sightlines=dict(samples=sights, unit="degrees"),
+    )
+    if hasattr(craft, "review"):
+        craft.review(play, movie, reports)
+    require(sound.digest(movie) == sha, movie, "movie changed during review")
+    directed.publish(
+        CHECKS, {k + ".json": directed.encode(dict(v, sha256=sha)) for k, v in reports.items()}
+    )
+    print(
+        "PASS screening",
+        len(stats),
+        "lines",
+        len(samples),
+        "eye shots",
+        len(sights),
+        "sights",
+        len(matched),
+        "live matches",
+    )

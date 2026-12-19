@@ -1,0 +1,253 @@
+"""Screenplay -> measured local alternatives -> explicit selections -> sample-clock edit."""
+
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+import numpy as np
+from scipy.io import wavfile
+from scipy.signal import correlate
+
+import directed
+from directions import ID, read, require
+import sound
+
+HERE = OUT = Path("next")
+V = HERE / "checks/night"
+SPEC = HERE / "voices.json"
+OPTIONS = V / "options.json"
+LOCK = HERE / "approved.json"
+DECISIONS = HERE / "take-decisions.json"
+
+
+def lines():
+    config = read(SPEC)
+    require(config.keys() <= {"voices", "lines", "silent"}, SPEC, "unknown voice bank field")
+    script = (HERE / "SCRIPT.md").read_text().splitlines()
+    dialogue = {}
+    for line in script:
+        if re.match(r"^\s*\*\*[^*]*/", line):
+            m = re.fullmatch(rf"\*\*({ID}) / ({ID})\*\* (.+)", line.strip())
+            require(m and m[2] not in dialogue, line, "expected unique **actor / id** Caption")
+            dialogue[m[2]] = (m[1], m[3])
+    require(
+        bool(dialogue) == (not config.get("silent", False)),
+        SPEC,
+        "supply dialogue or explicitly set silent for a speechless scene",
+    )
+    actors = read(HERE / "cues.json")["actors"]
+    require(set(config["lines"]) == dialogue.keys(), SPEC, "match SCRIPT.md line IDs exactly")
+    bank = config.get("voices", {})
+    require(bank.keys() <= actors.keys() - sound.cast.keys(), SPEC, "only add other cast voices")
+    phonon = set()
+    if bank:
+        menu = subprocess.check_output([sound.speakers["phonon"][0], "--list"], text=True)
+        phonon = {r.split("\t")[0] for r in menu.splitlines()}
+    result = {}
+    for key, (actor, caption) in dialogue.items():
+        require(actor in actors, key, "add the speaker to cues.json")
+        voice = sound.cast[actor][1] if actor in sound.cast else bank.get(actor)
+        require(actor in sound.cast or voice in phonon, actor, "choose a listed Phonon voice")
+        row = config["lines"][key]
+        require(
+            row.keys() <= {"direction", "reads", "gap", "at", "sample", "pick", "why", "overlap"}
+            and isinstance(row.get("direction"), str)
+            and row["direction"].strip(),
+            key,
+            "supply a direction and valid timing/selection fields",
+        )
+        reads = row.get("reads", [caption, caption])
+        require(isinstance(reads, list) and len(reads) >= 2, key, "supply at least two audition reads")
+        variants = []
+        for i, item in enumerate(reads):
+            item = {"delivery": item} if isinstance(item, str) else item
+            require(item.keys() <= {"delivery", "tag", "repair", "voice"}, key, "unknown read option")
+            v = item.get("voice", voice)
+            require(v == voice or (actor not in sound.cast and v in phonon), key, "invalid alternate voice")
+            delivery = item.get("delivery", caption)
+            tag = item.get("tag", f"{key}-{i}")
+            require(all(isinstance(x, str) and x.strip() for x in (delivery, tag)), key, "empty read")
+            variants.append(
+                dict(
+                    id=key,
+                    speaker=actor,
+                    text=caption,
+                    voice=v,
+                    direction=row["direction"],
+                    delivery=delivery,
+                    tag=tag,
+                    repair=item.get("repair"),
+                )
+            )
+        result[key] = row, variants
+    return result
+
+
+def take(spec, generate=False):
+    key, voice, text, tag = (spec[k] for k in ("id", "voice", "delivery", "tag"))
+    line = key, spec["speaker"], spec["text"], spec["direction"]
+
+    def fetch(name):
+        directed.local(sound.takepath(voice, text, name))
+        return sound.schedule(
+            "audition", [line], {key: 0}, {key: name}, generate, {line[1]: (line[1], voice)}, {key: text}
+        )[0]
+
+    event = fetch(tag)
+    if spec["repair"]:
+        import craft
+
+        raw = event["path"]
+        tag += "-" + spec["repair"] + "-" + event["sha256"][:16]
+        dest = directed.local(sound.takepath(voice, text, tag))
+        y = np.asarray(craft.repair(key, spec["repair"], sound.raw(raw)), dtype="f")
+        require(y.ndim == 1 and np.isfinite(y).all(), key, "bad repaired signal")
+        if generate and not dest.exists():
+            with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+                p = Path(tmp) / "repair.wav"
+                wavfile.write(p, sound.rate, y)
+                sound.wav(p)
+                os.link(p, dest)
+        rate, stored = wavfile.read(dest)
+        require(
+            rate == sound.rate and np.array_equal(y, stored),
+            key,
+            "use a new repair name for new processing",
+        )
+        event = fetch(tag)
+    x = sound.wav(event["path"])
+    require(x.std() > 0.004, key, "near-silent take, audition a replacement")
+    return event
+
+
+def audition():
+    V.mkdir(parents=True, exist_ok=True)
+    bank, clips, pending = {}, [], []
+    old = read(OPTIONS) if OPTIONS.is_file() else {}
+    reused = 0
+    for key, (_, variants) in lines().items():
+        bank[key] = []
+        for i, spec in enumerate(variants):
+            e = take(spec, True)
+            path = directed.local(V / f"{i}-{key}.wav")
+            previous = old.get(key, [])
+            if i < len(previous):
+                item = previous[i]
+                if (
+                    item.get("event") == e
+                    and path.is_file()
+                    and item.get("clipSHA") == sound.digest(path)
+                    and "heard" in item
+                ):
+                    bank[key].append(item)
+                    reused += 1
+                    continue
+            x = sound.wav(e["path"])
+            wavfile.write(path, sound.rate, (np.pad(np.clip(x, -1, 1), 9600) * 32000).astype("<i2"))
+            pitch = []
+            for j in range(0, len(x) - 2400, 480):
+                y = x[j : j + 2400]
+                if y.std() > 0.025:
+                    z = correlate(y, y)[2399:]
+                    lag = 145 + z[145:650].argmax()
+                    if z[lag] > 0.38 * z[0]:
+                        pitch.append(sound.rate / lag)
+            item = dict(
+                event=e,
+                clipSHA=sound.digest(path),
+                clip=str(path),
+                pitch=np.round(np.percentile(pitch or [0], [10, 50, 90])).tolist(),
+                db=round(float(20 * np.log10(x.std())), 1),
+            )
+            clips.append(path)
+            pending.append(item)
+            bank[key].append(item)
+        require(
+            len({o["event"]["path"] for o in bank[key]}) == len(variants), key, "duplicate audition keys"
+        )
+    if clips:
+        for item, text in zip(pending, sound.hear(*clips), strict=True):
+            item["heard"] = text
+    directed.publish(V, {OPTIONS.name: directed.encode(bank)})
+    print(
+        f"PASS {len(bank)} lines, {len(clips)} measured, {reused} reused. Inspect {OPTIONS}, set pick and why."
+    )
+
+
+def conform(approve=False):
+    choices = lines()
+    options = read(OPTIONS)
+    require(choices.keys() == options.keys(), SPEC, "rerun voices")
+    events, lock, reasons, voices = [], {}, {}, {}
+    for key, (row, variants) in choices.items():
+        i = row.get("pick")
+        require(
+            type(i) is int
+            and 0 <= i < len(variants)
+            and isinstance(row.get("why"), str)
+            and row["why"].strip(),
+            key,
+            "audition, set pick and explain why",
+        )
+        if approve:
+            require(len(options[key]) == len(variants), key, "rerun voices")
+            for spec, item in zip(variants, options[key], strict=True):
+                require(
+                    item["event"] == take(spec)
+                    and "heard" in item
+                    and sound.digest(directed.local(item["clip"])) == item["clipSHA"],
+                    key,
+                    "rerun voices",
+                )
+        e = take(variants[i])
+        require(e == options[key][i]["event"], key, "take changed, rerun voices and approve")
+        require(voices.setdefault(e["speaker"], e["voice"]) == e["voice"], key, "inconsistent voice")
+        timing = row.keys() & {"gap", "at", "sample"}
+        require(len(timing) <= 1 and all(type(row[k]) is int for k in timing), key, "use gap, at or sample")
+        prev = events[-1] if events else {"end": 0, "endSample": 0, "startSample": 0}
+        start = row.get("sample", row.get("at", prev["end"] + row.get("gap", 0)) * sound.spf)
+        require(
+            start >= prev["startSample"]
+            and (all(start >= p["endSample"] for p in events) or row.get("overlap") is True),
+            key,
+            "reversed cue or undeclared interruption",
+        )
+        require(
+            all(p["speaker"] != e["speaker"] or p["end"] <= start // sound.spf for p in events),
+            key,
+            "same-speaker overlap",
+        )
+        if row.get("overlap"):
+            e["overlap"] = True
+        end = start + e["samples"]
+        e.update(start=start // sound.spf, end=(end + 1599) // 1600, startSample=start, endSample=end)
+        events.append(e)
+        lock[key] = [e["take"], e["path"], e["sha256"]]
+        reasons[key] = [i, row["why"]]
+    decisions = dict(
+        choices=reasons,
+        options=sound.digest(OPTIONS),
+        variants=directed.digest(directed.encode([v for _, v in choices.values()])),
+    )
+    if approve:
+        directed.publish(
+            HERE, {DECISIONS.name: directed.encode(decisions), LOCK.name: directed.encode(lock)}
+        )
+        print("PASS take lock only", len(lock))
+    require(
+        read(LOCK) == lock and read(DECISIONS) == decisions, LOCK, "stale lock, audition and approve again"
+    )
+    return events
+
+
+def inputs():
+    import craft
+
+    paths = [SPEC, OPTIONS, DECISIONS, *getattr(craft, "inputs", lambda: [])()]
+    for row, variants in lines().values():
+        s = variants[row["pick"]]
+        if s["repair"]:
+            paths.append(sound.takepath(s["voice"], s["delivery"], s["tag"]))
+    return paths

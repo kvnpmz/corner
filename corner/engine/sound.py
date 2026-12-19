@@ -1,3 +1,4 @@
+from functools import lru_cache
 import json, subprocess as sp, hashlib, os, re
 from pathlib import Path
 import numpy as np
@@ -25,18 +26,28 @@ def digest(path):
 def raw(path):
     return np.frombuffer(
         sp.check_output(
-            ["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"]
+            ["ffmpeg", "-v", "error", "-xerror", "-threads", "1", "-filter_threads", "1", "-i", path, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"]
         ),
         np.float32,
     )
 
 
 def wav(path):
+    # Verify bytes even on a hit. Callers can safely edit their own buffer.
+    return _trim(str(path), digest(path), tuple(map(tuple, rest_edits.get(Path(path).name, ())))).copy()
+
+
+@lru_cache(maxsize=96)
+def _trim(path, sha, edits):
     x = raw(path)
+    if len(x) < 480 or not np.isfinite(x).all() or digest(path) != sha:
+        raise ValueError(f"{path}: invalid or changing recording")
     e = np.sqrt(np.mean(x[: len(x) // 480 * 480].reshape(-1, 480) ** 2, axis=1))
     ix = np.where(e > e.max() * 0.036)[0]
+    if not ix.size:
+        raise ValueError(f"{path}: silent recording")
     x = x[max(0, ix[0] - 2) * 480 : (ix[-1] + 5) * 480]
-    for a, b in reversed(rest_edits.get(Path(path).name, [])):
+    for a, b in reversed(edits):
         i, j = a * 480, b * 480
         assert 0 < i < j < len(x) and np.abs(x[i:j]).max() < 0.013 * abs(x).max()
         x = np.r_[x[:i], x[j:]]
@@ -81,13 +92,16 @@ def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, deliv
         if not path.exists():
             if not generate:
                 raise FileNotFoundError(f"{k} missing {path}. Restore approved take or run voices.")
-            assert sp.check_output([tool, "--version"], text=True).strip() == version
+            if sp.check_output([tool, "--version"], text=True).strip() != version:
+                raise ValueError(f"{tool}: restore pinned {version}")
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(f".{os.getpid()}.tmp.wav")
-            sp.run([tool, voice, read, tmp, str(int(takekey(voice, read, alt)[:8], 16))], check=True)
-            wav(tmp)
-            os.link(tmp, path)
-            tmp.unlink()
+            try:
+                sp.run([tool, voice, read, tmp, str(int(takekey(voice, read, alt)[:8], 16))], check=True)
+                wav(tmp)
+                os.link(tmp, path)
+            finally:
+                tmp.unlink(missing_ok=True)
         else:
             hits += 1
         n = len(wav(path))
