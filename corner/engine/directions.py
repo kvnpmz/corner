@@ -54,6 +54,10 @@ def action_rows(items):
     return rows
 
 
+class EditBoundsError(ValueError):
+    """A timing change crossed a fixed cut or the limits of the scene."""
+
+
 def resolve(scene, events, columns=COLUMNS):
     fields(scene, "version title end actors cameras shots actions", "scene")
     require(type(scene.get("version")) is int and scene["version"] == 1, "scene", "use version 1")
@@ -124,14 +128,18 @@ def resolve(scene, events, columns=COLUMNS):
     for name in graph:
         frame(name)
     n = marks["end"]
-    require(0 < n <= 1800, "end", "finish within 1..1800 frames")
+    if not 0 < n <= 1800:
+        raise EditBoundsError("end: finish within 1..1800 frames")
     for k, e in lines.items():
-        require(e["end"] <= n and identifier(e.get("speaker")) and e["speaker"] in actors, k,
+        if e["end"] > n:
+            raise EditBoundsError(f"{k}: include the speaker and cover the whole take")
+        require(identifier(e.get("speaker")) and e["speaker"] in actors, k,
                 "include the speaker and cover the whole take")
     board = dict(title=scene.get("title", ""), fps=30, rate=48000, frames=n, shots=[])
     for k, shot in shots.items():
         a, b = marks[f"shot.{k}.start"], marks[f"shot.{k}.end"]
-        require(0 <= a < b <= n and (board["shots"] or a == 0), k, "order cuts from frame zero with positive durations")
+        if not (0 <= a < b <= n and (board["shots"] or a == 0)):
+            raise EditBoundsError(f"{k}: order cuts from frame zero with positive durations")
         present = [e for e in events if a < e["end"] and e["start"] < b]
         who = sorted({e["speaker"] for e in present})
         board["shots"].append(dict(id=k, start=a, end=b, duration=b-a, camera=shot["camera"],
@@ -140,7 +148,8 @@ def resolve(scene, events, columns=COLUMNS):
     beats = {}
     for k, cue in cues.items():
         a, t, b = (marks[f"cue.{k}.{x}"] for x in ("start", "peak", "end"))
-        require(0 <= a <= t < b <= n, k, f"fit [{a},{b}) inside [0,{n}) by adjusting timing")
+        if not 0 <= a <= t < b <= n:
+            raise EditBoundsError(f"{k}: fit [{a},{b}) inside [0,{n}) by adjusting timing")
         beats[k] = dict(actor=cue["actor"], action=cue["do"], start=a, peak=t, end=b,
                         controls=list(specs[k]["controls"]))
     return board, beats, specs
@@ -178,7 +187,7 @@ def camera_frames(scene, board, custom=None):
     return frames
 
 
-def animate(scene, events, resolved, art, columns=COLUMNS, base=None):
+def animate(scene, events, resolved, art, columns=COLUMNS, base=None, *, arrays=False):
     board, beats, specs = resolved
     n = board["frames"]
     slots = {c: i for i, c in enumerate(columns)}
@@ -214,5 +223,7 @@ def animate(scene, events, resolved, art, columns=COLUMNS, base=None):
         require(np.isfinite(track).all() and np.isfinite(silent[k]).all(), k, "fix nonfinite motion")
         if "blink" in slots:
             np.clip(track[:, slots["blink"]], 0, 1, out=track[:, slots["blink"]])
+    if arrays:
+        return dict(columns=list(columns), actors=actors, silent=silent)
     return dict(columns=list(columns), actors={k: v.tolist() for k, v in actors.items()},
                 silent={k: v.tolist() for k, v in silent.items()})

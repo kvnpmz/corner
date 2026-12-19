@@ -279,7 +279,32 @@ def retime(event, delta, fps, rate):
         event["endSample"] = finish
 
 
-def edit_properties(ep, checks):
+def resize_line(events, i, delta, fps, rate):
+    """Return a private performance with one take resized and later starts shifted."""
+    from copy import deepcopy
+
+    shifted = deepcopy(events)
+    line = shifted[i]
+    line["end"] += delta
+    if "samples" in line:
+        begin = line.get("startSample", sample_window(line["start"], fps, rate, True)[0])
+        low, high = sample_window(line["end"], fps, rate, False)
+        proposed = begin + line["samples"] + delta * rate // fps
+        finish = min(max(proposed, low, begin + 1), high)
+        line["samples"] = finish - begin
+        if "endSample" in line:
+            line["endSample"] = finish
+    for event in shifted[i + 1 :]:
+        retime(event, delta, fps, rate)
+    return shifted
+
+
+def validate_board(board, events):
+    validate_edit(board["shots"], board["frames"], events)
+    check_clock(board, events)
+
+
+def edit_properties(ep, checks, timeline=None):
     from hypothesis import strategies as st
 
     path = ep / "shots.json"
@@ -309,8 +334,9 @@ def edit_properties(ep, checks):
         for e in shifted[i:]:
             retime(e, delta, fps, rate)
         new = compose(shifted)
-        validate_edit(new["shots"], new["frames"], shifted)
-        check_clock(new, shifted)
+        validate_board(new, shifted)
+        if timeline is not None:
+            timeline.variation(shifted, new)
 
     checks.property(
         "edit.gap",
@@ -509,27 +535,13 @@ class Constraints:
         def probe(case):
             key, delta = case["line"], case["delta"]
             require(key in ids and lo <= delta <= hi, "retiming case outside contract")
-            shifted = deepcopy(events)
-            i = indices[key]
-            line = shifted[i]
-            line["end"] += delta
-            if "samples" in line:
-                begin = line.get("startSample", sample_window(line["start"], self.fps, self.rate, True)[0])
-                low, high = sample_window(line["end"], self.fps, self.rate, False)
-                proposed = begin + line["samples"] + delta * self.rate // self.fps
-                finish = min(max(proposed, low, begin + 1), high)
-                line["samples"] = finish - begin
-                if "endSample" in line:
-                    line["endSample"] = finish
-            for event in shifted[i + 1 :]:
-                retime(event, delta, self.fps, self.rate)
+            shifted = resize_line(events, indices[key], delta, self.fps, self.rate)
             board = compose(deepcopy(shifted))
             require(
                 (board.get("fps", 30), board.get("rate", 48000)) == (self.fps, self.rate),
                 "retimed edit changed fps or rate",
             )
-            validate_edit(board["shots"], board["frames"], shifted)
-            check_clock(board, shifted)
+            validate_board(board, shifted)
             if check is not None:
                 return check(board, shifted)
             require(
@@ -659,11 +671,21 @@ def preview_guard(legacy):
         Image.Image.save = original
 
 
+def cache_key(ep):
+    """Keep saved examples local to one episode even when the next directory is reused."""
+    project = os.fsencode(Path.cwd())
+    card = ep / "EPISODE.md"
+    if ep == Path("next") and card.is_file():
+        part = re.match(rb"^# Part ([1-9][0-9]*)\b", card.read_bytes())
+        if part:
+            project += b"\0" + part[1]
+    return hashlib.sha256(project).hexdigest()[:16]
+
+
 def worker(args):
     require(__debug__, "Python optimization disables episode assertions")
     ep = Path(args.episode)
-    root_id = hashlib.sha256(os.fsencode(Path.cwd())).hexdigest()[:16]
-    folder = Path(os.environ["HYPOTHESIS_STORAGE_DIRECTORY"]).parent / root_id / ep
+    folder = Path(os.environ["HYPOTHESIS_STORAGE_DIRECTORY"]).parent / cache_key(ep) / ep
     folder.mkdir(parents=True, exist_ok=True)
     passed = folder / "pass.json"
     try:
@@ -696,18 +718,26 @@ def preflight(args, ep, folder, passed):
         return f"cached {hit}"
     passed.unlink(missing_ok=True)
     checks = Checks(args, folder / "failures.json")
-    edit_properties(ep, checks)
-    summary, device = run_scene(args, ep, rules, checks)
+    timeline = None
+    if ep == Path("next") and any((ep / name).is_file() for name in ("direction.json", "cues.json")):
+        import scene_checks
+
+        require(Path(scene_checks.__file__).resolve() == Path("engine/scene_checks.py").resolve(),
+                "restore live engine/scene_checks.py")
+        timeline = scene_checks.Timeline(ep, validate_board)
+        timeline.generated(checks, resize_line)
+    edit_properties(ep, checks, timeline)
+    summary, device = run_scene(args, ep, rules, checks, timeline)
     if not args.replay:
         require(fingerprint(args, dependencies()) == key, "inputs changed during preflight, retry")
         store(passed, {"key": key, "extra": extra, "gpu": device, "summary": summary})
     return summary
 
 
-def run_scene(args, ep, rules, checks):
+def run_scene(args, ep, rules, checks, timeline=None):
     play = importlib.import_module("play")
     require(Path(play.__file__).resolve() == (ep / "play.py").resolve(), "run imported the wrong play module")
-    play.setup(WIDTH, 0)
+    scope = play.setup(WIDTH, 0)
     if not args.legacy or hasattr(play, "data"):
         play.data()
     import moderngl
@@ -770,12 +800,16 @@ def run_scene(args, ep, rules, checks):
         require(result is None, "constraints must register checks and return None")
         added = len(checks.ran) - count
     frames = render_probes(play, rules, checks, ctx, n)
+    if timeline is not None:
+        timeline.playback(checks, play, scope)
     if args.replay:
         missing = checks.saved.keys() - checks.ran - {"render"}
         require(not missing, f"unknown replay properties={sorted(missing)}")
     summary = f"{'replay ' if args.replay else ''}shots={len(play.shots)} examples={checks.count} {frames}"
     if added:
         summary += f" constraints={added}"
+    if timeline is not None:
+        summary += timeline.summary()
     return summary, gpu(ctx)
 
 

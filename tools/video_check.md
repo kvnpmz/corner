@@ -1,12 +1,34 @@
 # Episode preflight
 
-From the workspace root, after preparing an episode's inputs, run
+After prep, run these from `/workspace/corner`, replacing N with the episode number.
 
 ```sh
-python3 tools/video_check.py partN
+corner check N
+corner check N --deep
+corner verify N --only standard,episode
 ```
 
-Replace `partN` with the directory name. The default project is `films/ps2/corner`. To use another project, add `--root /path/to/project`. The checker launches the episode's own `sh partN/run` from that project with the workspace virtual environment first on PATH. A successful run exits 0. Treat a nonzero exit or a missing PASS as a stop before the next expensive render.
+Use either check while editing. Verification runs both. The underlying command from the workspace root is `python3 tools/video_check.py next --force`. The project defaults to `/workspace/corner`. For another project use `--root /path/to/project` and its episode directory name. The checker launches the episode's own runner. A successful run exits 0. Treat a nonzero exit or a missing PASS as a stop before the next expensive render.
+
+## Automatic checks for directed episodes
+
+From Part 18, prep supplies the inputs to the shared [scene checks](../corner/engine/scene_checks.py). They run even when `next/preflight.py` is absent. `corner direct N check` only resolves directions. Use `corner check N` for Hypothesis.
+
+| PASS field | What it counts |
+| --- | --- |
+| `scenes` | Up to 64 [generated scenes](../corner/engine/scene_trials.py) in a normal check and 256 in deep. These test silent and spoken cuts, offscreen speakers, camera moves, eye leads, gestures, mouth shapes and recovery. |
+| `retimed` | Successful timing trials on copies of this episode's takes. Gap cases also run the gesture sampler. Duration cases try one extra frame for each line and sample changes from two frames shorter to four longer where the line stays positive. |
+| `unfit` | Extra duration trials that would exceed the scene, reverse a cut or put a cue out of bounds. The actual edit, original gap tests and any explicit dialogue rules must still pass. Use a dialogue rule for a required range. |
+| `readback_runs` | Deep checks compare up to four adjacent frames per run through the movie buffers and in reverse order through single-frame playback. Deep also sends generated frame numbers through the geometry workers and encoder queue before opening graphics. |
+| `constraints` | Additional rules supplied by the episode. This field appears only when there are such rules. |
+
+Both modes check the actual cut, cue offsets, rig inputs at gesture and shot boundaries, camera samples, speech channels, silent jaw, and the length, rate, stereo format and sample values of the prepared mix. An existing mix receipt must match. A silent scene needs no speech events. Hypothetical edits move mouth tracks, trimming or holding the final row as needed. They exercise the shared animation code without running custom blocking, generating new voices or remixing the audio.
+
+Deep checks frame order exactly and rejects nonfinite mesh values. Repeated low-resolution GPU draws can vary at individual pixels. On a 0–255 scale, both the largest channel difference (at most 8) and the mean absolute difference (at most 0.001) must pass.
+
+To run generated scenes before an episode exists, use `/workspace/venv/bin/python3 -B -m unittest discover -s tests -p test_scene_checks.py` from `/workspace/tools/corner`. For a generated failure use `corner check N --replay` in the same environment, then rerun fresh verification.
+
+## Direct checker options
 
 | Option | Effect |
 | --- | --- |
@@ -37,7 +59,7 @@ python3 -B -m unittest tools.test_video_check tools.test_video_constraints
 
 ## Add rules without changing the checker
 
-Every hook in `partN/preflight.py` is optional. The episode's own board, preparation and rule files take precedence over shared modules with those names. Use the episode's actual geometry, assets and timing. For example, an episode with a `pocket_centers(f)` helper returning two local X coordinates could define
+Every hook in `next/preflight.py` is optional. The episode's own board, preparation and rule files take precedence over shared modules with those names. Use the episode's actual geometry, assets and timing. For example, an episode with a `pocket_centers(f)` helper returning two local X coordinates could define
 
 ```python
 def properties(play, st):
@@ -143,6 +165,8 @@ frame use `(f, f + 1)`. These checks validate supplied measurements. They cannot
 certify the final sound, picture or performance.
 
 ## Cache
+
+For `next`, the project hash includes the part number on the episode card so saved failures stay with their episode.
 
 The cache lives at `${XDG_CACHE_HOME:-~/.cache}/video-check/<project-hash>/<episode>/`. Only a complete pass with matching before and after SHA-256 fingerprints publishes `pass.json`. A cache hit rediscovers the current input list and verifies the EGL device and driver without building the scene. Keep both input hooks deterministic and inexpensive. The checker discards a damaged pass record or a previous certificate after a failed check. Replay never certifies a pass. `failures.json` is independent of pass caching.
 

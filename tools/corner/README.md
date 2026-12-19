@@ -73,7 +73,12 @@ short excerpt, the catalogue's repair commands and the step log. `--only standar
 mid-iteration work before a candidate exists; `--dry-run` prints the plan. The JSON report sits next to
 the job log, and `corner status N --brief` shows the last verdict.
 
-### Optional episode constraints
+### Shared scene checks and optional episode constraints
+
+From Part 18, both checks automatically exercise generated scenes, the episode's
+timing and gestures, cameras, mouth shapes and mix. Deep adds movie worker and
+pixel comparisons. Look for `scenes` and `retimed` on the PASS line even without
+an episode preflight file. See [the field guide](../video_check.md#automatic-checks-for-directed-episodes).
 
 Both forced probes run the episode's `preflight.constraints(play, c)` hook automatically
 when present. See [the checker contract](../video_check.md#optional-production-constraints)
