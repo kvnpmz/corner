@@ -155,7 +155,8 @@ def main(argv=None):
                 if planning:
                     contracts.read(layout.next/'PROMPT.md')
                 elif not (name=='prompt' and args.kind in ('plan','produce') and not layout.card.exists()):
-                    identity = contracts.validate(root, ep_num)['contract']
+                    from .fitness import structural
+                    identity = structural(root, ep_num)['contract']
         if name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
             layout = Layout(root)
             if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):

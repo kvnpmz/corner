@@ -53,6 +53,9 @@ def run(argv):
     parser.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
 
+    from .contracts import select, validate
+    select(args.cwd,args.episode)
+    validate(Path(args.cwd).resolve(),args.episode)
     command = list(args.command)
     if command and command[0] == '--':
         command = command[1:]

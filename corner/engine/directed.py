@@ -207,6 +207,8 @@ def compile_scene():
     board, beats, _ = plan
     require(set(scene["actors"]) == set(registry._registered) == set(roster.order), "actors",
             "match registered roster IDs, including offscreen actors")
+    from cornerctl.inputs import check_imports
+    check_imports(Path.cwd(), HERE.resolve(), sys.modules.copy())
     cameras = camera_frames(scene, board, getattr(blocking, "camera", None))
     art, anim = tracks(events, board["frames"], scene=scene, plan=plan)
     bundle = {"performance.json": encode(events), "shots.json": encode(board),

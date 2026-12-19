@@ -59,8 +59,8 @@ def release_config(data, legacy):
 
 
 def wiring(layout):
-    from .contracts import validate
-    validate(layout.root,layout.number())
+    from .fitness import structural
+    structural(layout.root,layout.number())
     for name in (
         "render_cut",
         "movie",

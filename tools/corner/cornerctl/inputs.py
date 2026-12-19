@@ -49,3 +49,15 @@ def verify(root,base,receipt):
     insist(copies==set(receipt['saved']),'missing recovery entries')
     for name in ('contract.toml','run','build.sh','release.toml','verify-inputs.toml'):
         insist(str((base/name).relative_to(root)) in inputs,'unbound '+name)
+
+def check_imports(root,base,modules):
+    for key,module in modules.items():
+        file=getattr(module,'__file__',None)
+        if not file:
+            continue
+        path=Path(file).resolve()
+        if path.is_relative_to(root/'episodes'):
+            insist(path.is_relative_to(base) and not path.is_relative_to(base/'media'),
+                   f'{key} imported outside slot {path}')
+        insist(not path.is_relative_to(root.parent/'archive') and not path.is_relative_to(root/'next'),
+               f'archived module {key} {path}')
