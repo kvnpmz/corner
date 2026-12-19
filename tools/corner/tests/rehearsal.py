@@ -60,7 +60,8 @@ def fresh(folder, name):
     for item in ("engine", "library", "kit"):
         shutil.copytree(safe(WORKSPACE / "corner" / item), root / item)
     shutil.copy2(WORKSPACE / "corner/.gitignore", root)
-    src = folder / "archive/corner/part17"
+    src = (folder / "control-source" if name in ("original", "legacy-delay")
+           else folder / "archive/corner/part17")
     if not src.exists():
         shutil.copytree(safe(WORKSPACE / "archive/corner/part17"), src)
     os.chdir(safe(root))
@@ -70,6 +71,8 @@ def fresh(folder, name):
         (ep / "checks/night").mkdir(parents=True)
         shutil.copy2(src / "checks/night/options.json", ep / "checks/night")
         (ep / "EPISODE.md").write_text("# Part 17\n")
+        if name == "original":
+            cli("build", "17", "prep")
         if name == "legacy-delay":
             # Old control. Move the same gap plus all twelve absolute reaction marks.
             delay_line(ep)
@@ -80,23 +83,30 @@ def fresh(folder, name):
             path.write_text(shifted)
             cli("build", "17", "prep")
         return
-    cli("fork", "18", "--from", "17", "--dry-run")
+    cli("fork", "917", "--from", "17", "--dry-run")
     assert not ep.exists()
     if name == "preserved":
         # A session put the previous serial renderer in place before the fork.
         ep.mkdir()
         shutil.copy2(src / "table_render.py", ep / "table_render.py")
-    cli("fork", "18", "--from", "17")
+    cli("fork", "917", "--from", "17")
     populate(root, short=name == "short")
+    cli("build", "917", "voices")
+    cli("build", "917", "approve")
     if name == "delay":
         delay_line(ep)
     before = {p:p.read_bytes() for p in ep.iterdir() if p.is_file()}
-    cli("fork", "18", "--from", "17")
+    cli("fork", "917", "--from", "17")
     assert before == {p:p.read_bytes() for p in ep.iterdir() if p.is_file()}
-    cli("build", "18", "prep")
+    cli("build", "917", "prep")
 
 
 def delay_line(ep):
+    if (ep/"voices.json").exists():
+        spec = json.loads((ep/"voices.json").read_text())
+        spec["lines"]["stop"]["gap"] += 6
+        (ep/"voices.json").write_text(json.dumps(spec))
+        return
     path = ep / "readings.py"
     text = path.read_text()
     assert text.count(",15,25]") == 1
@@ -136,7 +146,7 @@ def rebuild(folder):
             dst.parent.mkdir(parents=True, exist_ok=True)
             with dst.open("xb") as stream:
                 stream.write(data)
-    cli("build", "18", "prep")
+    cli("build", "917", "prep")
     for name in [*receipt["outputs"], "direction.json", "prepared.json", "audio/mix.wav"]:
         assert (ep / name).read_bytes() == Path("next", name).read_bytes(), name
     print("PASS checkout, restored inputs, exact manifests, receipts, captions and mix", flush=True)
@@ -157,13 +167,13 @@ def main():
     else:
         fresh(safe(folder), args.name)
     legacy = args.name in ("original", "legacy-delay")
-    cli("verify", "17" if legacy else "18", "--only", "standard,episode")
+    cli("verify", "17" if legacy else "917", "--only", "standard,episode")
     if args.name == "short":
         subprocess.run(["python3", "-B", TOOLS / "tests/beat_edit.py"], check=True)
     elif args.name == "preserved":
         old = (folder / "archive/corner/part17/table_render.py").read_bytes()
         assert b"presets.encode(play.render" in old and Path("next/table_render.py").read_bytes() == old
-        cli("build", "18", "look")
+        cli("build", "917", "look")
         report = json.loads(Path("next/work/look/render.json").read_bytes())
         pipeline = report["pipeline"]
         assert pipeline["encodedFrames"] == report["frames"] == 1577

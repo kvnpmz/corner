@@ -98,7 +98,9 @@ The new setup supplies the equivalent of 4,291 characters of old prep, edit, pla
 
 ## Repeat locally
 
-Use the workspace Python. The optional rehearsal creates private projects with separate configs, caches and logs. It uses 18 solely as a test number. Only the disposable fixture gets a test commit. Never release these projects.
+The current fixture also uses the [shared production workflow](PRODUCTION_TESTS.md). The measurements above describe earlier revisions.
+
+Use the workspace Python. The optional rehearsal creates private projects with separate configs, caches and logs. It uses 917 solely as a test number. Only the disposable fixture gets a test commit. Never release these projects.
 
 ```sh
 set -e
@@ -119,17 +121,17 @@ For full movie checks, use the two test roots and their matching configurations.
 
 ```sh
 cd "$d/full" && export CORNER_CONFIG="$d/full.toml"
-corner build 18 workprint
-corner build 18 candidate
-corner verify 18
+corner build 917 workprint
+corner build 917 candidate
+corner verify 917
 bench=/workspace/tools/corner/tests/pipeline_bench.py
 sh next/run "$bench" --inputs
 sh next/run "$bench"
 sh next/run "$bench" --full
 cd "$d/rebuild" && export CORNER_CONFIG="$d/rebuild.toml"
-corner build 18 workprint
-corner build 18 candidate
-corner verify 18
+corner build 917 workprint
+corner build 917 candidate
+corner verify 917
 ffmpeg -nostats -i "$d/full/next/candidate.mp4" -i next/candidate.mp4 -filter_complex "psnr=stats_file=$d/rebuild.psnr" -an -f null -
 ```
 

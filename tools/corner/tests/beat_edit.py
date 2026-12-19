@@ -24,9 +24,9 @@ for mode in ('before','answer','camera'):
         scene['cameras']['second'][0] = .18
     if mode != 'before':
         (ep/'cues.json').write_text(json.dumps(scene, indent=1))
-        refusal = subprocess.run(['corner','build','18','candidate'], capture_output=True, text=True)
+        refusal = subprocess.run(['corner','build','917','candidate'], capture_output=True, text=True)
         assert refusal.returncode == 1 and 'stale' in refusal.stdout
-    subprocess.run(['corner','direct','18','preview','answer'], check=True)
+    subprocess.run(['corner','direct','917','preview','answer'], check=True)
     movie = (ep/'work/detail/answer.mp4').read_bytes()
     assert movie and movie not in movies
     movies.append(movie)
