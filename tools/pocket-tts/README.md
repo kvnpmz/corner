@@ -19,4 +19,4 @@ tools/pocket-tts/say jean "Gus, don't look now." out.wav
 
 A missing model file can be downloaded again from `https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/<revision>/<path>`, with the revision and path from the table. `sha256sum -c SHA256SUMS` checks every downloaded file. The settings file holds absolute paths, so moving this folder means editing its two `_path` lines.
 
-On 2026-12-18 this binary matched Part 16's takes of both voices closely. The comparison is in [test/pocket_tts](../../test/pocket_tts/README.md).
+On 2026-12-18 this binary matched Part 16's takes of both voices closely.

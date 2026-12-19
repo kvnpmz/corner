@@ -10,7 +10,7 @@ tools/phonon/say Harper "You know I can hear you, right?" out.wav 7
 
 | Piece | Source | In git |
 |---|---|---|
-| `vendor/` | `ptts` 0.9.0 from PyPI (MIT or Apache-2.0), the same wheel `uvx ptts` used in `test/phonon_tts/` | no |
+| `vendor/` | `ptts` 0.9.0 from PyPI (MIT or Apache-2.0) | no |
 | `model/` | `gradium/phonon-31m-en` at `92741c5b07d085ff840e26fea8ce43110b87852f`: `config.json`, `model.q8.gguf`, `tokenizer.json` and `default-voice.safetensors` (Apache 2.0) | no |
 | `voices/` | the 42 English voices of `gradium/phonon-voices` at `48cc4f312168a83651a71485b58640f09ad4bc36`, with their lines of `voices.jsonl` unchanged | no |
 | `say`, `README.md`, `SHA256SUMS` | written for this workspace | yes |
@@ -27,4 +27,4 @@ Pass the name to `say`.
 - British men: Alfie, Edwin, Hugh, Reuben, Spencer, Teddy, Toby
 - Character voices: Azgorath, Captain Silas Blackwater, Fairy Godmother, Fennick the Young Elf, Grub the Ogre, Master Aldric, Morwenna of the Deep, Old Mortlake, Sir Bramwell, The Snow Queen, The Thing Under the Stairs, Vyrmathrax the Ancient
 
-`voices/voices.jsonl` describes each one. Listening samples are in [test/phonon_tts](../../test/phonon_tts/README.md). Spell out shell commands and similar text in full, because Phonon misreads them.
+`voices/voices.jsonl` describes each one. Spell out shell commands and similar text in full, because Phonon misreads them.
