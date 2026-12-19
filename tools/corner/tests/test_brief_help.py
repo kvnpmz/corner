@@ -28,14 +28,14 @@ class StatusBriefTests(CornerTestCase):
     def setUp(self):
         super().setUp()
         self.part = episode.make_episode(self.project, 14)
-        self.sha = episode.sha(self.project / 'next/candidate.mp4')
+        self.sha = episode.sha(self.project / 'episodes/part14/candidate.mp4')
 
     def test_candidate_digest_is_three_lines(self):
         proc = self.run_cli('status', '14', '--brief')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 4)
-        self.assertEqual(lines[0], f'Part 14 • candidate-ready • candidate {self.sha[:12]} sidecar ok')
+        self.assertEqual(lines[0], f'Part 14 • candidate-ready • candidate {self.sha[:12]} sidecar ok • directed-v1')
         self.assertTrue(lines[-2].startswith('NEXT '))
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=status ep=14'))
 
@@ -48,13 +48,13 @@ class StatusBriefTests(CornerTestCase):
         self.assertTrue(data['next_hint'])
 
     def test_stale_sidecar_and_no_candidate(self):
-        (self.project / 'next/candidate.mp4').write_bytes(b'rebuilt')
+        (self.project / 'episodes/part14/candidate.mp4').write_bytes(b'rebuilt')
         proc = self.run_cli('status', '14', '--brief')
         self.assertIn('sidecar mismatch', proc.stdout.splitlines()[0])
-        (self.project / 'next/candidate.mp4').unlink()
+        (self.project / 'episodes/part14/candidate.mp4').unlink()
         proc = self.run_cli('status', '14', '--brief')
         self.assertIn('Part 14 • in-production • no candidate', proc.stdout)
-        self.assertIn('NEXT render the candidate: corner build 14 candidate', proc.stdout)
+        self.assertIn('corner build 14 candidate',proc.stdout)
 
     def test_failed_verify_shows_and_steers_next(self):
         (self.part / 'smoke.py').write_text(episode.FAILING_SMOKE)
@@ -88,10 +88,10 @@ class StatusBriefTests(CornerTestCase):
             ({'kind': 'verify', 'mode': 'standard+episode+release'},
              'wait: rerun corner verify 14 to attach'),
             ({'kind': 'build', 'mode': 'clip',
-              'command': ['bash', 'next/build.sh', 'clip', '1267', '1432']},
+              'command': ['bash', 'episodes/part14/build.sh', 'clip', '1267', '1432']},
              'wait: rerun corner build 14 clip 1267 1432 to attach'),
             ({'kind': 'build', 'mode': 'look',
-              'command': ['sh', 'next/run', 'engine/render_cut.py', 'look']},
+              'command': ['sh', 'episodes/part14/run', 'engine/render_cut.py', 'look']},
              'wait: rerun corner build 14 look to attach'),
             ({'kind': 'check', 'mode': 'deep'}, 'wait: rerun corner check 14 --deep to attach'),
             (None, 'wait: corner release 14 --status'),

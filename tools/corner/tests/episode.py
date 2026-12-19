@@ -11,6 +11,7 @@ import shutil
 from pathlib import Path
 
 from common import FIXTURES, VENV_PY
+from fixture_slot import prepare, install_cli, bind_cli
 
 RUN = f'''#!/bin/sh
 set -eu
@@ -78,24 +79,19 @@ def engine_hashes(root):
 def make_episode(root, n=14, candidate=True, draft=True):
     """Create next/ wiring and scripts, engine/, and (optionally) a candidate."""
     root = Path(root)
-    part = root / 'next'
-    part.mkdir(parents=True, exist_ok=True)
-    (part / 'EPISODE.md').write_text(f'# Part {n}\n')
-    wrapper = root / f'next/build.sh'
-    shutil.copy(FIXTURES / 'fake_build.sh', wrapper)
-    run = part / 'run'
-    run.write_text(RUN)
-    run.chmod(0o755)
-    (part / 'release.toml').write_text(RELEASE_TOML)
+    part=prepare(root,n)
+    install_cli(root)
+    with (part/'release.toml').open('a') as f:
+        f.write(("\n[[verify.reviews]]\n"+RELEASE_TOML.split('[[verify.reviews]]')[-1]).replace('next/',f'episodes/part{n}/'))
     for name, text in SCRIPTS.items():
-        (part / name).write_text(text.replace('{n}', str(n)))
+        (part / name).write_text(text.replace('{n}', str(n)).replace('next/',f'episodes/part{n}/'))
     tools = root / 'tools'
     tools.mkdir(exist_ok=True)
     shutil.copy(FIXTURES / 'fake_video_check.py', tools / 'video_check.py')
     for rel, text in ENGINE.items():
         path = root / 'engine' / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text)
+        path.write_text(text.replace("'next'",repr(f'episodes/part{n}')))
     if candidate:
         make_candidate(root, n, draft=draft)
     return part
@@ -103,16 +99,17 @@ def make_episode(root, n=14, candidate=True, draft=True):
 
 def make_candidate(root, n=14, payload=b'fake candidate', draft=True):
     root = Path(root)
-    out = root / 'next'
+    out = root / f'episodes/part{n}'
     (out / 'checks').mkdir(parents=True, exist_ok=True)
     video = out / 'candidate.mp4'
     video.write_bytes(payload + str(n).encode())
     digest = sha(video)
-    (out / 'candidate.sha256').write_text(f'{digest}  next/candidate.mp4\n')
+    (out / 'candidate.sha256').write_text(f'{digest}  episodes/part{n}/candidate.mp4\n')
     (out / 'checks' / 'candidate-engine.json').write_text(
         json.dumps(engine_hashes(root), indent=1, sort_keys=True))
     if draft:
         (out / 'checks' / 'guide-draft.md').write_text('draft\n')
+    bind_cli(root,n)
     return digest
 
 
@@ -125,7 +122,7 @@ def add_bytecode(root, record=True, n=14):
     for name in names:
         (cache / name).write_bytes(b'\x00bytecode')
     if record:
-        path = root / 'next' / 'checks' / 'candidate-engine.json'
+        path = root / f'episodes/part{n}' / 'checks' / 'candidate-engine.json'
         data = json.loads(path.read_text())
         for name in names:
             data[f'__pycache__/{name}'] = sha(cache / name)
@@ -136,8 +133,21 @@ def add_bytecode(root, record=True, n=14):
 def mark_released(root, n, digest):
     root = Path(root)
     master = root / f'films/part{n}.mp4'
-    shutil.copy(root / 'next/candidate.mp4', master)
+    shutil.copy(root / f'episodes/part{n}/candidate.mp4', master)
     master.with_suffix('.md').write_text(f'# Part {n}\nSHA-256: {digest}\n')
+    from common import contracts
+    from measurements import put
+    base=root/f'episodes/part{n}'
+    data=json.loads((base/'checks/checks.json').read_text())
+    data['file']=str(master.relative_to(root))
+    import tomllib
+    put(master.with_suffix('.checks.json'),dict(episode=n,schema=2,contract=tomllib.loads((base/'contract.toml').read_text()),checks=data,
+        manifest_sha256='0'*64,render=json.loads((base/'checks/render.json').read_bytes()),
+        approval=dict(episode=n,approved_sha256=digest,candidate_sha256=digest),
+        verified=dict(status='ok',master_sha256=digest)))
+    archive=root.parent/'archive/corner'/f'part{n}'
+    archive.parent.mkdir(parents=True,exist_ok=True)
+    base.rename(archive)
     return master
 
 

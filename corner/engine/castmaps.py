@@ -1,4 +1,5 @@
 """Movie-only reuse of deterministic character paint. Never cache poses, meshes or frames."""
+from cornerctl.slot_guard import current
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -15,7 +16,7 @@ import scipy
 import directed
 import registry
 
-CACHE = Path("next/work/tmp/cache/painted_maps.npz")
+CACHE = (current() / "work/tmp/cache/painted_maps.npz")
 
 
 def signature(order, palette):
@@ -23,7 +24,7 @@ def signature(order, palette):
     inputs = directed.read(directed.HERE / directed.RECEIPT)["inputs"]
     # Include declared external inputs and code, even when paint uses a custom helper.
     h = hashlib.sha256(directed.encode([versions, order, palette.SEED, sorted(inputs.items())]))
-    for tree in (Path("library/cast"), Path("next/media"), Path("next/characters")):
+    for tree in (Path("library/cast"), (current() / "media"), (current() / "characters")):
         for path in sorted(tree.rglob("*")):
             if path.is_file() and "__pycache__" not in path.parts and str(path) not in inputs:
                 h.update(directed.encode([str(path), directed.sound.digest(directed.local(path))]))

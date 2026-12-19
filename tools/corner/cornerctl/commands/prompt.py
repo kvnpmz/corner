@@ -106,14 +106,13 @@ def run(args, ctx):
             raise RefusedError(
                 f'--sha {sha[:12]}… does not match next/candidate.sha256 '
                 f'({(recorded or "missing")[:12]}…)')
-        if n >= 18:
-            from ..production import proof
-            proof(ctx.project_root)
+        from ..production import proof
+        proof(ctx.project_root)
         text = _template('release').format(N=n, SHA=sha)
     else:
         raise UsageError(f'unknown prompt kind: {kind}')
 
-    if kind in ('produce', 'iterate') and n >= 18:
+    if kind in ('produce', 'iterate') :
         setup = f'run corner fork {n} and ' if kind == 'produce' else ''
         text += (f' After the required reads and Git check, {setup}follow DIRECTING.md. '
                  f'Use next/cues.json from the first shot, corner build {n} prep after '
@@ -124,12 +123,13 @@ def run(args, ctx):
                  'Use episode hooks for custom staging, sound and tests.')
         if kind == 'iterate':
             text += ' Stop for my explicit approval naming the exact full candidate SHA-256.'
-    if kind in ('produce', 'iterate') and n >= 16:
+    if kind in ('produce', 'iterate'):
         previous = Layout(ctx.project_root).film(n - 1)
         if previous.is_file():
             text += (f' Run corner ratchet {n} on the checked candidate. Include any useful '
                      'comparison in the existing review notes. Stop for explicit approval '
                      'of the exact SHA-256.')
+    text = text.replace('next/', f'episodes/part{n}/')
     summary = [text]
     extra_fields = []
     brief = Layout(ctx.project_root).next / 'PROMPT.md'

@@ -1,5 +1,6 @@
 """Sample-accurate dialogue, editable sound design and independent stem and AAC tests."""
 
+from cornerctl.slot_guard import current
 from pathlib import Path
 import re
 import subprocess as sp
@@ -14,7 +15,7 @@ import sound
 
 STEMS = ("dialogue", "atmosphere", "foley", "music")
 FILES = (*STEMS, "premix", "mix")
-AUDIO = Path("next/audio")
+AUDIO = (current() / "audio")
 
 
 class Session:

@@ -3,7 +3,9 @@
 import hashlib
 import json
 
-from common import CornerTestCase
+from common import CornerTestCase, contracts
+from fixture_slot import prepare, bound_reports
+from cornerctl.ratchet import measure
 
 
 from measurements import evidence, put
@@ -14,12 +16,17 @@ def change(path, **fields):
 
 
 def sample(folder, n, payload=b'candidate'):
+    if folder.parent.name=='episodes':
+        prepare(folder.parents[1],n)
     folder.mkdir(parents=True, exist_ok=True)
     sha = hashlib.sha256(payload).hexdigest()
     (folder / 'EPISODE.md').write_text(f'# Part {n}\n')
     (folder / 'candidate.mp4').write_bytes(payload)
-    (folder / 'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
+    (folder / 'candidate.sha256').write_text(f'{sha}  episodes/part{n}/candidate.mp4\n')
     evidence(folder, sha, payload)
+    if folder.parent.name=="episodes":
+        put(folder/"checks/candidate-engine.json",{})
+        bound_reports(folder.parents[1],n)
 
 
 def deliver(root, n, payload=b'candidate'):
@@ -34,7 +41,7 @@ def deliver(root, n, payload=b'candidate'):
     (root / checks['file']).write_bytes(payload)
     sha = checks['sha256']
     put(root / f'films/part{n}.checks.json', dict(
-        episode=n, checks=checks, render=render,
+        episode=n,checks=checks,render=render,schema=2,contract=contracts.identity(n),manifest_sha256='0'*64,
         approval=dict(episode=n, approved_sha256=sha, candidate_sha256=sha),
         verified=dict(status='ok', master_sha256=sha)))
 
@@ -45,7 +52,8 @@ class RatchetTests(CornerTestCase):
         self.pins = self.project / 'benchmarks'
         self.pins.mkdir()
         self.base = self.project / 'films'
-        self.next = self.project / 'next'
+        self.next = self.project / 'episodes/part16'
+        self.next.parent.mkdir()
         self.checks = self.next / 'checks/checks.json'
         deliver(self.project, 15)
         self.check(0, 15, '--record')
@@ -69,10 +77,12 @@ class RatchetTests(CornerTestCase):
         sample(self.next, 16, b'new')
         self.assertEqual(15, self.check(0)['baseline']['episode'])
         change(self.checks, large_changes=[1])
-        self.assertEqual(['large_changes'], self.check(1)['errors'])
+        self.check(3)
+        self.assertIn('large_changes',self.metrics()[1])
         deliver(self.project, 16, b'new')
         self.next.rename(self.tmp / 'retired')
         self.assertEqual('corner prompt plan 17', self.check(0)['next_step'])
+        self.next=self.project/'episodes/part17'
         sample(self.next, 17, b'next')
         self.assertEqual(16, self.check(0)['baseline']['episode'])
         self.assertEqual([self.pins / 'part15.json'], list(self.pins.iterdir()))
@@ -116,9 +126,10 @@ class RatchetTests(CornerTestCase):
         windows = json.loads(self.checks.read_text())['sync_windows']
         windows[2]['delay_samples'] = -2
         change(self.checks, large_changes=[2], true_peak_dBTP=-0.9, sync_windows=windows)
-        result = self.check(1, 16)
-        self.assertEqual(['large_changes', 'loudness or peak', 'sync'], result['errors'])
-        self.assertEqual(2, result['delta']['max_lag_samples'])
+        self.check(3,16)
+        values,errors=self.metrics()
+        self.assertEqual(['large_changes','loudness or peak','sync'],errors)
+        self.assertEqual(2,values['max_lag_samples'])
         self.assertFalse((self.pins / 'part16.json').exists())
 
     def test_approval_delivery_and_existing_files(self):
@@ -133,7 +144,8 @@ class RatchetTests(CornerTestCase):
     def test_dry_run_review_and_new_baseline(self):
         sample(self.next, 16)
         change(self.checks, true_peak_dBTP=-1.5)
-        self.assertEqual(.5, self.check(0, 16)['delta']['dBTP'])
+        self.check(3,16)
+        self.assertEqual(.5,self.metrics()[0]['dBTP']-self.check(0,15)['measurements']['dBTP'])
         deliver(self.project, 16)
         self.next.rename(self.tmp / 'retired')
         preview = self.check(0, 16, '--record', '--dry-run')
@@ -147,3 +159,21 @@ class RatchetTests(CornerTestCase):
         self.next.symlink_to(self.base)
         self.check(3, 16)
         self.check(3, 16, '--record')
+
+    def metrics(self):
+        return measure(json.loads(self.checks.read_bytes()),json.loads((self.checks.parent/'render.json').read_bytes()),16)
+
+    def test_exact_limits_and_just_outside(self):
+        sample(self.next,16)
+        data=json.loads(self.checks.read_bytes())
+        for level in [-16.501,-16.5,-13.8,-13.799]:
+            change(self.checks,integrated_LUFS=level)
+            self.assertEqual(bool(self.metrics()[1]),level<-16.5 or level>-13.8)
+        for value in (-1.0,-.999):
+            change(self.checks,integrated_LUFS=-15,true_peak_dBTP=value)
+            self.assertEqual(bool(self.metrics()[1]),value>-1)
+        for lag in (-2,-1,1,2):
+            for r in (.8999,.90):
+                data['sync_windows'][1].update(delay_samples=lag,correlation=r)
+                put(self.checks,data)
+                self.assertEqual(bool(self.metrics()[1]),abs(lag)>1 or r<.9)

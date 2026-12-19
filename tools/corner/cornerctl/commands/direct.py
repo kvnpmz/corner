@@ -37,8 +37,8 @@ def add_arguments(parser):
 
 def query(ctx, cmd, engine):
     root = ctx.project_root
-    paths = [engine, root / 'next', root / 'next/media', root]
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)), CORNER_ENGINE=str(engine),
+    paths = [TOOL_ROOT, engine, Layout(root).next, root]
+    env = dict(os.environ, CORNER_SLOT=Layout(root).relative, PYTHONPATH=os.pathsep.join(map(str, paths)), CORNER_ENGINE=str(engine),
                OPENBLAS_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1', MESA_SHADER_CACHE_DISABLE='true',
                PYTHONHASHSEED='0')
     for name in ('PYTHONOPTIMIZE', 'ROUGH', 'SILENT', 'LIGHT', 'PALE', 'OLD_CAST', 'LABEL'):
@@ -68,8 +68,8 @@ def run(args, ctx):
         lines = [f'{k}: {",".join(values)} rise={a} fall={b}' for k, (values, a, b, _) in catalog.items()]
         return Result(cmd=NAME, summary=lines + ['phrase: custom keys', 'camera: cut, ease, linear, python'],
                       data=dict(actions=catalog, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
-    if not n or n < 18:
-        raise UsageError('use corner direct N with a directed episode (18+)')
+    if not n:
+        raise UsageError('use corner direct N with a directed episode')
     layout = Layout(ctx.project_root)
     if (layout.next.resolve() != layout.next or layout.archived(n).exists()
             or any(p.is_symlink() for p in layout.next.rglob('*'))):

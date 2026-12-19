@@ -1,4 +1,5 @@
 """Shared production entry point for directed movies and beat previews."""
+from cornerctl.slot_guard import current
 from pathlib import Path
 import os
 import re
@@ -12,7 +13,7 @@ import movie
 import presets
 import sound
 
-HERE = Path("next")
+HERE = current()
 ENGINE = Path("engine")
 
 
@@ -21,7 +22,7 @@ def writable():
         raise ValueError("release already started")
     heading = (HERE / "EPISODE.md").read_text().splitlines()[0]
     match = re.match(r"^# Part ([1-9][0-9]*)\b", heading)
-    if not match or int(match[1]) < 18:
+    if not match or HERE != current() or HERE.name != "part" + match[1]:
         raise ValueError("use the active directed episode card")
     if ((Path("films") / f"part{match[1]}.mp4").exists()
             or (Path("../archive/corner") / f"part{match[1]}").exists()):
@@ -58,7 +59,7 @@ def capture(root, engine):
 
 def verification(full=False):
     """Share the parent job lock. A nested corner verify job would deadlock."""
-    env = dict(os.environ, PYTHONPATH="/workspace/tools/corner")
+    env = dict(os.environ, PYTHONPATH=str(Path.cwd().parent / "tools/corner"))
     root = Path.cwd()
     episode = re.match(r"^# Part ([1-9][0-9]*)\b", (HERE/"EPISODE.md").read_text())[1]
     if not full:
@@ -119,9 +120,9 @@ def render(mode):
         # Publish the SHA only after those pass and before the read-only preflight.
         verification(full=True)
     else:
-        subprocess.run(["sh", "next/run", "engine/check.py", "next", path,
+        subprocess.run(["sh", HERE / "run", "engine/check.py", HERE, path,
                         *(["--draft"] if draft else []), "--dest", dest / "checks"], check=True)
-        subprocess.run(["sh", "next/run", "engine/production.py", "listen", path], check=True)
+        subprocess.run(["sh", HERE / "run", "engine/production.py", "listen", path], check=True)
 
 
 def main(mode, *args):
@@ -133,13 +134,13 @@ def main(mode, *args):
     writable()
     # Preserve the inherited storage, roster and episode-specific setup checks.
     # The wrapper never selects or performs a movie encode for this command.
-    subprocess.run(["bash", "next/build.sh", "movie-setup"], check=True)
+    subprocess.run(["bash", HERE / "build.sh", "movie-setup"], check=True)
     if mode == "beat":
         if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9-]*", args[0]):
             raise ValueError("choose a cue or shot ID")
-        if subprocess.run(["sh", "next/run", "next/prepare.py", "ready"],
+        if subprocess.run(["sh", HERE / "run", HERE / "prepare.py", "ready"],
                           stderr=subprocess.DEVNULL).returncode:
-            subprocess.run(["bash", "next/build.sh", "prep"], check=True)
+            subprocess.run(["bash", HERE / "build.sh", "prep"], check=True)
     writable()
     directed.main("ready")
     if mode == "beat":

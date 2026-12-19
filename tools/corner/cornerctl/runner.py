@@ -153,9 +153,9 @@ def _artifacts(project, episode):
         path = out_part / name
         if path.is_file():
             try:
-                found[f'next/{name}'] = path.stat().st_size
+                found[str(path.relative_to(project))] = path.stat().st_size
             except OSError:
-                found[f'next/{name}'] = 0
+                found[str(path.relative_to(project))] = 0
     return found
 
 
@@ -188,7 +188,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
             head += ' (attached)'
         summary.append(head)
         digest = scan['digest']
-        if episode >= 18 and kind == 'build':
+        if kind == 'build':
             # Nested verification already emits one roll-up per pass.
             digest = [(i, line) for i, line in digest if not re.match(r'^PASS \d+/\d+ ', line)]
         lines_left = budget - 1 - (1 if artifacts else 0)
@@ -202,13 +202,10 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
         if artifacts:
             parts = [f"{name} ({human_bytes(size)})" for name, size in artifacts.items()]
             summary.append('artifacts: ' + ', '.join(parts))
-        if kind == 'build' and episode >= 18:
+        if kind == 'build':
             from .production import next_step
             next_hints = [next_step(project, episode)]
             summary = summary[:budget-1] + ['NEXT ' + next_hints[0]]
-        elif kind == 'build':
-            next_hints = [f"corner prompt release {episode} --sha <sha>",
-                          f"corner status {episode}"]
         else:
             next_hints = [f"corner status {episode}"]
     else:
@@ -273,6 +270,8 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
         raise RefusedError(
             f"part {episode} is released (films/part{episode}.mp4 exists); refusing to run {kind}",
             next_hint=f"corner status {episode}")
+    from .contracts import paths
+    command = paths(episode, command)
     if dry_run:
         summary = [
             f"dry-run: would run {' '.join(command)}",
@@ -300,21 +299,10 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
     lock_path = lock_dir / f'part{episode}.lock'
     job_file = lock_dir / f'part{episode}.job.json'
 
-    def movie(cmd):
-        return (cmd or [])[:len(MOVIE_ENTRY)] == MOVIE_ENTRY
-
     def require_compatible(job):
-        if (episode >= 18 or 'direct' in (kind, job.get('kind')) or movie(command) or movie(job.get('command'))) and (
-                job.get('kind') != kind or job.get('command') != command or job.get('cwd') != str(project)):
+        if (job.get('kind') != kind or job.get('command') != command or job.get('cwd') != str(project)
+                or job.get('mode') != mode or job.get('episode') != episode):
             raise RefusedError('different job, attach to the same command',
-                               next_hint=f'corner status {episode} --brief')
-        replay = ('check', 'replay')
-        if replay in ((kind, mode), (job.get('kind'), job.get('mode'))) and job.get('command') != command:
-            raise RefusedError('diagnostic replay requires the same check command',
-                               next_hint=f'corner status {episode} --brief')
-        if (kind == 'verify' or job.get('kind') == 'verify') and (
-                job.get('kind') != kind or job.get('mode') != mode or job.get('cwd') != str(project)):
-            raise RefusedError('different job, verify requires the same groups and mode',
                                next_hint=f'corner status {episode} --brief')
 
     def finish(job, log_path, attached):
@@ -367,7 +355,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                 and int(prior.get('episode', -1)) == episode
                 and prior.get('kind') == kind
                 and (prior.get('mode') or '') == (mode or '')
-                and ((episode < 18 and not movie(command)) or (prior.get('command') == command and prior.get('cwd') == str(project)))
+                and prior.get('command') == command and prior.get('cwd') == str(project)
                 and not prior.get('reported')):
             log_path = prior.get('log') or ''
             return finish(prior, log_path, True)

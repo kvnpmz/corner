@@ -67,7 +67,7 @@ def fingerprint(args, extra):
     for root in roots:
         for p in root.rglob("*"):
             if p.is_file() and (p.suffix.lower() in SOURCE or root in (ep, Path("shaders"), Path("library/cast"))):
-                if ep == Path("next") and ({"work", "checks", "versions", "release"}.intersection(p.parts)
+                if (ep == Path("next") or ep.parent == Path("episodes")) and ({"work", "checks", "versions", "release"}.intersection(p.parts)
                                          or p.name.startswith("candidate.")):
                     continue
                 if not {"__pycache__", ".hypothesis", "out", "evidence"}.intersection(p.parts):
@@ -675,7 +675,7 @@ def cache_key(ep):
     """Keep saved examples local to one episode even when the next directory is reused."""
     project = os.fsencode(Path.cwd())
     card = ep / "EPISODE.md"
-    if ep == Path("next") and card.is_file():
+    if (ep == Path("next") or ep.parent == Path("episodes")) and card.is_file():
         part = re.match(rb"^# Part ([1-9][0-9]*)\b", card.read_bytes())
         if part:
             project += b"\0" + part[1]
@@ -719,7 +719,7 @@ def preflight(args, ep, folder, passed):
     passed.unlink(missing_ok=True)
     checks = Checks(args, folder / "failures.json")
     timeline = None
-    if ep == Path("next") and any((ep / name).is_file() for name in ("direction.json", "cues.json")):
+    if (ep == Path("next") or ep.parent == Path("episodes")) and any((ep / name).is_file() for name in ("direction.json", "cues.json")):
         import scene_checks
 
         require(Path(scene_checks.__file__).resolve() == Path("engine/scene_checks.py").resolve(),
@@ -815,8 +815,12 @@ def run_scene(args, ep, rules, checks, timeline=None):
 
 def launch(args):
     ep = args.episode
-    require(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", ep), "expected episode name")
+    require(re.fullmatch(r"(?:[A-Za-z0-9_][A-Za-z0-9_.-]*|episodes/part[1-9][0-9]*)", ep), "expected episode name")
     root = args.root.resolve()
+    if ep.startswith("episodes/"):
+        sys.path.insert(0,str(HERE.parent/"corner"))
+        from cornerctl.contracts import validate
+        validate(root,int(ep.split("part")[1]))
     for name in ("run", "play.py"):
         require((root / ep / name).is_file(), f"missing {root / ep / name}")
     env = os.environ.copy()

@@ -6,6 +6,8 @@ import os
 import shutil
 import subprocess
 import unittest
+import episode
+from common import stamped
 from pathlib import Path
 
 from common import CornerTestCase, FIXTURES, TOOLS, VENV_PY
@@ -48,17 +50,18 @@ class CoreCliTests(CornerTestCase):
 
 class PromptTests(CornerTestCase):
     def test_produce_exact_text_and_brief_missing(self):
-        part = self.project / 'next'
-        part.mkdir()
+        part = self.project/'episodes/part11'
+        part.mkdir(parents=True)
         (part / 'PROMPT.md').write_text('brief\n')
         proc = self.run_cli('prompt', 'produce', '11')
         self.assertEqual(proc.returncode, 0)
         expected = (
-            f'Make The Corner Part 11 by following {self.project}/next/PROMPT.md '
+            f'Make The Corner Part 11 by following {self.project}/episodes/part11/PROMPT.md '
             'to the letter, working autonomously until the checked full-resolution '
             'review candidate is ready, then stop for my explicit SHA-256 approval.')
         lines = proc.stdout.strip().splitlines()
-        self.assertEqual(lines[0], expected)
+        self.assertTrue(lines[0].startswith(expected),lines[0])
+        self.assertIn("corner fork 11",lines[0])
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=prompt ep=11'))
         self.assertNotIn('brief=missing', proc.stdout)
 
@@ -94,11 +97,8 @@ class PromptTests(CornerTestCase):
         self.assertIn('Tighten the opening.', proc.stdout)
         self.assertIn('one more Tier 1 iteration only', proc.stdout)
 
-        sha = 'b' * 64
-        out = self.project / 'next'
-        out.mkdir(parents=True)
-        (out / 'EPISODE.md').write_text('# Part 11')
-        (out / 'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
+        out=episode.make_episode(self.project,11)
+        sha=episode.sha(out/'candidate.mp4')
         proc = self.run_cli('prompt', 'release', '11', '--sha', sha)
         self.assertEqual(proc.returncode, 0)
         self.assertTrue(proc.stdout.splitlines()[0].startswith(
@@ -108,20 +108,15 @@ class PromptTests(CornerTestCase):
         proc = self.run_cli('prompt', 'release', '11', '--sha', 'not-a-sha')
         self.assertEqual(proc.returncode, 3)
         proc = self.run_cli('prompt', 'release', '99', '--sha', sha)
-        self.assertEqual(proc.returncode, 2)
+        self.assertEqual(proc.returncode, 3)
 
 
 class GateTests(CornerTestCase):
     def test_gate_pass_and_refusals(self):
-        out = self.project / 'next'
-        out.mkdir(parents=True)
-        (out / 'EPISODE.md').write_text('# Part 9')
-        movie = out / 'candidate.mp4'
-        movie.write_bytes(b'candidate bytes for gate')
-        sha = sha_of(movie.read_bytes())
-        sidecar = out / 'candidate.sha256'
-        sidecar.write_text(f'{sha}  next/candidate.mp4\n')
-
+        out=episode.make_episode(self.project,9)
+        movie=out/'candidate.mp4'
+        sidecar=out/'candidate.sha256'
+        sha=episode.sha(movie)
         proc = self.run_cli('gate', '9', '--sha', sha)
         self.assertEqual(proc.returncode, 0)
         self.assertIn(f'PASS {sha}', proc.stdout)
@@ -137,7 +132,7 @@ class GateTests(CornerTestCase):
         movie.write_bytes(b'tampered')
         proc = self.run_cli('gate', '9', '--sha', sha)
         self.assertEqual(proc.returncode, 3)
-        self.assertEqual(sidecar.read_text(), f'{sha}  next/candidate.mp4\n')
+        self.assertEqual(sidecar.read_text(), f'{sha}  episodes/part9/candidate.mp4\n')
 
 
 class StatusTests(CornerTestCase):
@@ -147,6 +142,9 @@ class StatusTests(CornerTestCase):
         sha = sha_of(master.read_bytes())
         master.with_suffix('.md').write_text(f'# Part 7\nIts SHA-256 is `{sha}`.\n')
 
+        from measurements import put
+        put(self.project/'history/index.json',dict(parts=[dict(part=7,master=dict(sha256=sha),
+            card=dict(sha256=episode.sha(master.with_suffix('.md'))),checks=None,layout='copied-core')]))
         proc = self.run_cli('status', '7')
         self.assertEqual(proc.returncode, 0)
         lines = proc.stdout.strip().splitlines()
@@ -163,14 +161,9 @@ class StatusTests(CornerTestCase):
         self.assertFalse(data['checks']['present'])
 
     def test_candidate_ready_planned_and_not_started(self):
-        out = self.project / 'next'
-        out.mkdir(parents=True)
-        movie = out / 'candidate.mp4'
-        movie.write_bytes(b'candidate 8')
-        sha = sha_of(movie.read_bytes())
-        (out / 'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
-        (out / 'EPISODE.md').write_text('# Part 8')
-        (self.project / 'next' / 'x.py').write_text('print(1)\n')
+        out=episode.make_episode(self.project,8)
+        movie=out/'candidate.mp4'
+        sha=episode.sha(movie)
         proc = self.run_cli('status', '8')
         self.assertEqual(proc.returncode, 0)
         self.assertIn('candidate-ready', proc.stdout)
@@ -178,9 +171,9 @@ class StatusTests(CornerTestCase):
 
         movie.unlink()
         (out / 'candidate.sha256').unlink()
-        (out / 'x.py').unlink()
-        (out / 'EPISODE.md').write_text('# Part 9')
-        (self.project / 'next' / 'PROMPT.md').write_text('brief\n')
+        planning=self.project/'episodes/part9'
+        planning.mkdir()
+        (planning/'PROMPT.md').write_text('brief')
         proc = self.run_cli('status', '9')
         self.assertEqual(proc.returncode, 0)
         self.assertIn('planned', proc.stdout.splitlines()[0])
@@ -192,8 +185,8 @@ class StatusTests(CornerTestCase):
 
 class LintDoctorTests(CornerTestCase):
     def test_lint_report_and_doc_budgets(self):
-        part = self.project / 'next'
-        part.mkdir()
+        part=self.project/'episodes/part12'
+        part.mkdir(parents=True)
         (part / 'PROMPT.md').write_text('short brief\n')
         (part / 'x.py').write_text("print('x')\n\n# line\n")
         (self.project / 'FILMMAKING.md').write_text('short\n')
@@ -203,13 +196,13 @@ class LintDoctorTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 15)
-        self.assertIn('F3 episode-local Python OK: 2', proc.stdout)
-        self.assertIn('F4 docs OK', proc.stdout)
+        self.assertIn('2 authored', proc.stdout)
+        self.assertIn('F4 pass', proc.stdout)
 
         (part / 'big.py').write_text('\n'.join(f'x{i} = {i}' for i in range(1600)) + '\n')
         proc = self.run_cli('lint', '12')
         self.assertEqual(proc.returncode, 0)
-        self.assertIn('WARN', proc.stdout)
+        self.assertIn('F3 warning',proc.stdout)
 
     def test_doctor_read_only(self):
         proc = self.run_cli('doctor')
@@ -237,6 +230,7 @@ class ReleasePassthroughTests(CornerTestCase):
         self.assertIn('RESULT refused', proc.stdout)
 
     def test_release_detach_and_status_flags_pass_through(self):
+        slot=episode.make_episode(self.project,12)
         args_file = self.tmp / 'release-args.txt'
         tool = self.tmp / 'fake-release.sh'
         tool.write_text(
@@ -245,8 +239,8 @@ class ReleasePassthroughTests(CornerTestCase):
             'echo DETACHED\n')
         tool.chmod(0o755)
         self.cfg.write_text(self.cfg.read_text().replace(
-            '/workspace/tools/corner/release/corner-release', str(tool)))
-        proc = self.run_cli('release', '12', '--sha', 'a' * 64,
+            str(self.tmp/'tools/corner/release/corner-release'), str(tool)))
+        proc = self.run_cli('release', '12', '--sha', episode.sha(slot/'candidate.mp4'),
                             '--from', 'verify', '--until', 'verify',
                             '--detach', '--json')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)

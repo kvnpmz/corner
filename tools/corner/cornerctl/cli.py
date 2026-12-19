@@ -1,6 +1,7 @@
 """Argparse entry point and global flag handling for corner."""
 
 from .config import Layout
+from . import contracts
 
 import argparse
 import os
@@ -97,6 +98,10 @@ def main(argv=None):
     if cmd_name == 'release':
         from .commands import release as release_cmd
         try:
+            n = release_cmd._guess_episode(cleaned[1:])
+            contracts.select(root, n)
+            if n and not Layout(root).film(n).exists() and '--status' not in cleaned:
+                contracts.validate(root, n)
             return release_cmd.run_raw(cleaned[1:], ctx, json_mode, quiet,
                                        project_override)
         except CornerError as exc:
@@ -126,6 +131,31 @@ def main(argv=None):
     episode = getattr(args, 'episode', None)
     ep_num = episode if isinstance(episode, int) else None
     try:
+        if name=='status' and ep_num is None:
+            active=[p for p in (root/'episodes').glob('part*') if p.name[4:].isdigit()]
+            if len(active)>1:
+                raise UsageError('several episodes in progress, use corner status N')
+            if active:
+                args.episode=ep_num=int(active[0].name[4:])
+            elif Layout(root).latest():
+                args.episode=ep_num=Layout(root).latest()
+        contracts.select(root, ep_num)
+        identity = None
+        if ep_num:
+            layout = Layout(root)
+            cfg['project']['wrapper'] = layout.relative + '/build.sh'
+            cfg['verify']['script_command'] = ['sh', layout.relative + '/run', '{script}']
+            if name in ('status', 'ratchet') and layout.film(ep_num).exists():
+                identity = contracts.released(root, ep_num)
+            elif (name in ('build','direct','gate','check','review','verify','evidence','ratchet','status','prompt')
+                  and not layout.film(ep_num).exists() and (layout.next.exists()
+                  or name not in ('status','prompt')) and name != 'fork'):
+                planning=(name=='status' and layout.next.is_dir() and not layout.card.exists()
+                          and {x.name for x in layout.next.iterdir()}=={'PROMPT.md'})
+                if planning:
+                    contracts.read(layout.next/'PROMPT.md')
+                elif not (name=='prompt' and args.kind in ('plan','produce') and not layout.card.exists()):
+                    identity = contracts.validate(root, ep_num)['contract']
         if name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
             layout = Layout(root)
             if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):
@@ -141,7 +171,7 @@ def main(argv=None):
                     raise UsageError(f'next/EPISODE.md is Part {current}, not Part {ep_num}')
                 if current is None and name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify'):
                     raise UsageError(f'missing next/EPISODE.md, run corner fork {ep_num}')
-                if ep_num >= 18 and name in ('build', 'check', 'verify'):
+                if name in ('build', 'check', 'verify'):
                     from .commands.direct import wiring
                     if (layout.archived(ep_num).exists() or any(p.is_symlink() for p in layout.next.rglob('*'))
                             or any((layout.next/p).exists() for p in ('checks/release/approval.json',
@@ -156,6 +186,10 @@ def main(argv=None):
             result = Result(cmd=name, episode=ep_num)
         if result.episode is None and ep_num is not None:
             result.episode = ep_num
+        if identity:
+            result.data = {**(result.data or {}), 'contract': identity}
+            if name=='status':
+                result.summary[0] += ' • ' + identity
         return emit(ctx, result)
     except CornerError as exc:
         return emit(ctx, error_result(name, ep_num, exc))

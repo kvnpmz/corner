@@ -36,7 +36,7 @@ def run(args, ctx):
     if not ctx.project_root.joinpath(checker).is_file() and not os.path.isfile(checker):
         raise EnvError(f'video_check.py not found: {checker}')
     python = ctx.cfg['project']['venv_python']
-    command = [python, str(checker), Layout(ctx.project_root).next.name, '--root', str(ctx.project_root)]
+    command = [python, str(checker), Layout(ctx.project_root).relative, '--root', str(ctx.project_root)]
     if args.deep:
         command.append('--deep')
     command.append('--replay' if args.replay else '--force')

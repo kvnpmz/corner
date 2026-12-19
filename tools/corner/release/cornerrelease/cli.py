@@ -4,6 +4,7 @@ import argparse
 import datetime
 import json
 import os
+from cornerctl.errors import CornerError
 import subprocess
 import sys
 from pathlib import Path
@@ -247,12 +248,30 @@ def main(argv=None):
         project = Project(root, args.episode)
         film = project.local(project.rel(project.layout.film(project.n)))
         if film.exists():
+            journal=project.root.parent/f'archive/corner-releases/part{project.n}.jsonl'
+            if journal.exists() and json.loads(journal.read_text().splitlines()[-1])['step']!='verified':
+                if args.dry_run or args.status or not args.sha:
+                    raise GuardError('delivery incomplete, resume with the same SHA')
+                from cornerctl.contracts import lock
+                from .selection import resume
+                with EpisodeLock(args.episode),lock('/dev/shm/corner-locks','release'):
+                    resume(project,args.sha)
+                rep.emit(result='ok',code=0,episode=args.episode)
+                return 0
             if args.status:
                 rep.line(f"STATUS part {project.n} released")
                 rep.emit(result="released", code=0, episode=project.n,
                          extra={"film": project.rel(film), "next_step": None, "running": None})
                 return 0
             raise GuardError("already released")
+        from cornerctl import contracts
+        try:
+            contracts.validate(project.root,project.n)
+            if args.sha and not project.state_file.exists():
+                from cornerctl.production import proof
+                proof(project.root)
+        except Exception as exc:
+            raise GuardError(str(exc)) from exc
         if project.layout.number() != project.n:
             raise GuardError(f"expected Part {project.n} in next/EPISODE.md")
         project.local(project.rel(project.state_file))
@@ -274,7 +293,7 @@ def main(argv=None):
                 run_release(project, cfg, rep, args)
         rep.emit(result="ok", code=0, episode=args.episode)
         return 0
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, CornerError) as exc:
         rep.line(f"ERROR {exc}")
         rep.emit(result="refused", code=3, episode=args.episode, error=str(exc))
         return 3

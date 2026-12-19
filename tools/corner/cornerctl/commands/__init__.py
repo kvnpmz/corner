@@ -3,17 +3,18 @@
 import importlib
 
 SPECS = {
+    'new': 'claim the next free episode and install the current contract',
     'build': 'run a build mode with a detached log and digest',
     'check': 'run video_check --force [--deep]; log + digest',
     'direct': 'check, compile or preview cues',
     'doctor': 'environment and live-production guard (read-only)',
     'evidence': 'movie evidence, shot comparisons and snapshots',
     'explain': 'error text or key: cause and exact fixes',
-    'fork': 'copy build/test/release wiring only',
+    'fork': 'claim exactly one episode and install directed-v1',
     'gate': 'sidecar + candidate bytes + named SHA (read-only)',
     'help': 'catalogue; help COMMAND shows examples',
     'inspect': 'bounded Python definitions, outlines and diffs',
-    'lint': 'report-only fitness functions F1-F7',
+    'lint': 'report fitness or enforce --strict',
     'metrics': 'baseline KPIs, discovery and --write',
     'prompt': 'templates: plan | produce | iterate | release N',
     'ratchet': 'check the baseline or compare a candidate',

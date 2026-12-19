@@ -131,6 +131,10 @@ def main(argv=None):
     cfg = load_config(args.project)
     root = Path(args.project).resolve()
     n = args.episode
+    from .contracts import select, validate
+    select(root,n)
+    validate(root,n)
+    cfg['verify']['script_command'] = ['sh', Layout(root).relative+'/run','{script}']
     groups = verifyplan.parse_groups(args.groups)
     if args.changed and 'release' in groups:
         parser.error('release checks require fresh verification')
@@ -144,7 +148,7 @@ def main(argv=None):
     limit = int(cfg['verify'].get('excerpt_lines', 8))
     timeout = int(cfg['verify'].get('step_timeout_seconds', 1800))
     started = time.time()
-    if args.candidate_build and (n < 18 or groups != list(verifyplan.GROUPS) or args.changed):
+    if args.candidate_build and (groups != list(verifyplan.GROUPS) or args.changed):
         parser.error('candidate builds require all groups and fresh checks')
     plan = verifyplan.build(cfg, root, n, groups, candidate_build=args.candidate_build)
     steps = plan['steps']
@@ -158,7 +162,7 @@ def main(argv=None):
     for step in steps:
         report['steps'].append({k: step[k] for k in ('index', 'group', 'name', 'kind', 'argv', 'skip')}
                                | {'status': 'pending'})
-    certify = n >= 18 and not args.changed and {'standard','episode'} <= set(groups)
+    certify = not args.changed and {'standard','episode'} <= set(groups)
     full = 'release' in groups
     if certify:
         production.receipt(root, False).unlink(missing_ok=True)
@@ -248,7 +252,7 @@ def main(argv=None):
         elif step['prefix'] and step['prefix'] not in text.encode()[:HEAD_BYTES].decode(errors='replace'):
             reason = f"exit 0 without the PASS line {step['prefix'].strip()!r} in its first 4 KB"
         if reason is None:
-            if native and 'PASS next cached shots=' in text:
+            if native and f'PASS {Layout(root).relative} cached shots=' in text:
                 record['reused'] = True
                 report['reused'] += 1
             if key:
@@ -273,7 +277,7 @@ def main(argv=None):
         try:
             if not initial or initial != production.sources(root):
                 raise ValueError('inputs changed during verification, rerun prep')
-            movie = production.file_hash(root, 'next/candidate.mp4') if full else None
+            movie = production.file_hash(root, Layout(root).relative+'/candidate.mp4') if full else None
             if full and report.get('sha') != movie:
                 raise ValueError('candidate changed during verification')
             index = dict(episode=n, sha256=movie, sources=initial, verified=iso_utc(),

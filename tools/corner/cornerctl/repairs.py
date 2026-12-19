@@ -149,7 +149,7 @@ CATALOGUE = [
     Entry('review-missing', 'a required release review script is missing',
           [r'missing next/\w+\.py', r'required review'],
           'corner-release verify fails required reviews whose script does not exist',
-          [], 'write the script, or declare the reviews in next/release.toml with required = false',
+          [], 'restore the required review declared in episodes/part{n}/release.toml',
           probe='reviews'),
     Entry('pass-prefix', 'a check exited 0 without its PASS line',
           [r"exit 0 without 'PASS", r'without the PASS line'],

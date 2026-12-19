@@ -1,5 +1,6 @@
 """One full RGB pass for edit, performance, eye, live-reference and workprint evidence."""
 
+from cornerctl.slot_guard import current
 from functools import lru_cache
 from pathlib import Path
 import subprocess as sp
@@ -11,8 +12,8 @@ import directed
 from directions import read, require
 import sound
 
-CHECKS = Path("next/checks")
-EARLY = Path("next/work/early/night")
+CHECKS = (current() / "checks")
+EARLY = (current() / "work/early/night")
 
 
 def decode(movie, width, count):
@@ -207,7 +208,7 @@ def review(play, movie, audio):
     matched, samples, sights = {}, {}, []
     mouths, pairs, comparison = [], [], []
     rms = np.sqrt((audio.mean(1).astype(float).reshape(-1, 1600) ** 2).mean(1))
-    detail = Path("next/work/detail")
+    detail = (current() / "work/detail")
     detail.mkdir(parents=True, exist_ok=True)
     play.setup(720, 4)
 

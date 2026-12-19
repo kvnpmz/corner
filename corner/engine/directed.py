@@ -1,4 +1,5 @@
 """Production adapter for directed scenes. No writing or episode imports on import."""
+from cornerctl.slot_guard import current
 import contextlib
 import hashlib
 import io
@@ -16,7 +17,7 @@ from directions import COLUMNS, animate, camera_frames, index, read, require, re
 import sound
 
 
-HERE = Path("next")
+HERE = current()
 OUTPUT = ("performance.json", "shots.json", "cameras.json", "articulation.json", "animation.json", "candidate.srt")
 RECEIPT = "direction.json"
 SAVED = HERE / "checks/direction-inputs"
@@ -103,6 +104,12 @@ def fingerprint():
                     and (tree.name == "engine" or p.suffix in (".py", ".glsl") or
                          p.name in ("SCRIPT.md", "build.sh", "run"))):
                 paths.add(p)
+    paths.add(HERE / "contract.toml")
+    if "pink_coupe" in sys.modules or (HERE / "assets.json").exists():
+        assets = read(HERE / "assets.json")
+        require(assets == {"pink_coupe": "v1"}, "assets", "declare pink_coupe v1")
+        paths.add(HERE / "assets.json")
+        paths.update(p for p in Path("library/vehicles/pink_coupe/v1").rglob("*") if p.is_file())
     return {str(p): sound.digest(local(p)) for p in sorted(paths)}
 
 
@@ -207,7 +214,10 @@ def compile_scene():
               "articulation.json": encode(art),
               "candidate.srt": subtitles(events).encode()}
     require(fingerprint() == before, "inputs", "changed during compile, retry")
-    receipt = dict(version=1, inputs=before, saved=sorted(map(str, dependencies())),
+    from cornerctl.inputs import recovery, tooling
+    copies, manifest = recovery(Path.cwd(), before)
+    receipt = dict(version=2, inputs=before, saved=copies, recovery=manifest, tooling=tooling(),
+                   actors=sorted(registry._registered), operations=registry.operations,
                    outputs={k: digest(v) for k, v in bundle.items()}, beats=beats)
     bundle[RECEIPT] = encode(receipt)
     return bundle, board, beats
@@ -218,6 +228,8 @@ def load():
     hint = "stale direction, run corner build N prep"
     require((HERE / RECEIPT).is_file(), RECEIPT, hint)
     receipt = read(HERE / RECEIPT)
+    from cornerctl.inputs import tooling
+    require(receipt["tooling"] == tooling(), RECEIPT, "tool inputs changed, rerun prep")
     current = fingerprint()
     if receipt.get("inputs") != current:
         changed = next(p for p in sorted(set(receipt["inputs"]) | current.keys())

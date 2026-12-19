@@ -184,7 +184,7 @@ def _detect(n, ctx):
     project = ctx.project_root
     layout = Layout(project)
     active = layout.number() == n
-    out_part = part_dir = layout.next if active else layout.archived(n)
+    out_part = part_dir = layout.next if active or layout.next.is_dir() else layout.archived(n)
     master = layout.film(n)
     delivery = layout.record(n)
     candidate = out_part / 'candidate.mp4'
@@ -207,7 +207,7 @@ def _detect(n, ctx):
         stage = 'releasing'
     elif candidate_ok and (agent is None or agent.get('complete')):
         stage = 'candidate-ready'
-        if n >= 18:
+        if layout.card.is_file():
             from ..production import proof, RefusedError
             try:
                 proof(project)
@@ -232,7 +232,12 @@ def _detect(n, ctx):
 
 
 def _next_hint(n, project, stage, verify=None):
-    if n >= 18 and stage in ('candidate-ready', 'in-production'):
+    if verify and verify.get('development') and stage not in ('released','releasing'):
+        if verify.get('result')=='fail':
+            return f'fix the verify failure: corner verify {n} --changed'
+        if Layout(project).candidate.is_file():
+            return f'run fresh candidate checks: corner verify {n}'
+    if stage in ('candidate-ready', 'in-production'):
         from ..production import next_step
         return next_step(project, n)
     if verify and verify.get('development') and stage not in ('released', 'releasing'):
@@ -381,7 +386,7 @@ def _job_state(n, ctx):
                     secs=int(time.time() - started), log=job.get('log'))
         if job.get('kind') == 'build':
             command = job.get('command') or []
-            offset = len(MOVIE_ENTRY) if command[:len(MOVIE_ENTRY)] == MOVIE_ENTRY else 2
+            offset = 3 if len(command)>2 and command[2]=='engine/render_cut.py' else 2
             info['args'] = [str(a) for a in command[offset:]]
     return info
 
@@ -493,7 +498,7 @@ def _brief(n, ctx, state):
     next_hint = _next_hint(n, project, stage, verify)
     if job:
         next_hint = _job_hint(n, job)
-    elif verify and not verify['development'] and verify.get('result') == 'fail' and stage != 'released' and n < 18:
+    elif verify and not verify['development'] and verify.get('result') == 'fail' and stage != 'released' :
         next_hint = f"fix the verify failure: corner verify {n}"
     data['next_hint'] = next_hint
     summary = [' • '.join(head)]

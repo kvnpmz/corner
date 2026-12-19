@@ -1,5 +1,6 @@
 """Screenplay -> measured local alternatives -> explicit selections -> sample-clock edit."""
 
+from cornerctl.slot_guard import current
 import os
 from pathlib import Path
 import re
@@ -14,7 +15,7 @@ import directed
 from directions import ID, read, require
 import sound
 
-HERE = OUT = Path("next")
+HERE = OUT = current()
 V = HERE / "checks/night"
 SPEC = HERE / "voices.json"
 OPTIONS = V / "options.json"

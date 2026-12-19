@@ -1,0 +1,51 @@
+"""Describe and verify the recovery source of each consumed input."""
+from pathlib import Path
+import json
+import os
+import subprocess
+from .contracts import TOOL, TEMPLATES, DEFINITION, read, sha, local, insist
+
+
+def tooling():
+    files=[DEFINITION, TOOL.parents[1]/'video_check.py',TOOL.parents[1]/'video_check.requirements.txt']
+    files.extend(p for p in TEMPLATES.rglob('*') if p.is_file())
+    for base in (TOOL,TOOL.parent/'release/cornerrelease'):
+        files.extend(base.rglob('*.py'))
+    return {str(p.relative_to(TOOL.parents[1])):sha(read(p)) for p in sorted(files)}
+
+
+def recovery(root, inputs):
+    tracked=subprocess.check_output(['git','--no-optional-locks','ls-files','-z'],cwd=root)
+    tracked=set(os.fsdecode(tracked).split('\0'))
+    copies=[]
+    manifest={}
+    for name,value in sorted(inputs.items()):
+        p=local(root,name)
+        data=read(p)
+        insist(sha(data)==value,f'changed input {name}')
+        stored=name not in tracked
+        if stored:
+            copies.append(name)
+        manifest[name]=dict(size=len(data),sha256=value,storage='input-store' if stored else 'git')
+    return copies,manifest
+
+
+def verify(root,base,receipt):
+    insist(receipt['version']==2 and receipt['tooling']==tooling(),'stale tool or receipt')
+    inputs=receipt['inputs']
+    manifest=receipt['recovery']
+    insist(manifest.keys()==inputs.keys(),'incomplete recovery manifest')
+    copies=set()
+    for name,item in manifest.items():
+        path=local(root,name)
+        insist(any(path.is_relative_to(d) for d in (base,root/'engine',root/'kit',root/'library')),
+               f'input outside episode or shared roots {name}')
+        insist(item['sha256']==inputs[name] and item['size']==path.stat().st_size,'stale '+name)
+        if item['storage']=='input-store':
+            copies.add(name)
+            insist(sha(read(base/'checks/direction-inputs'/inputs[name]))==inputs[name], 'lost '+name)
+        else:
+            insist(item['storage']=='git','unknown recovery class')
+    insist(copies==set(receipt['saved']),'missing recovery entries')
+    for name in ('contract.toml','run','build.sh','release.toml','verify-inputs.toml'):
+        insist(str((base/name).relative_to(root)) in inputs,'unbound '+name)

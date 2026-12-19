@@ -56,7 +56,7 @@ class Preflight:
         self.lib = releaselib.load(cfg)
         self.project = self.lib.project(self.root, self.n)
         self.layout = Layout(self.root)
-        self.part_rel = self.out_rel = self.layout.next.name
+        self.part_rel = self.out_rel = self.layout.relative
         self.findings = []
         self.checked = []
         self.notes = []
@@ -181,7 +181,7 @@ class Preflight:
         if approved and current and approved != current:
             self.fail('approval-stale',
                       f'release state approved {approved[:12]} but the candidate is now {current[:12]}')
-        if self.n >= 18:
+        if self.layout.card.exists():
             self._direction()
 
     def _direction(self):
@@ -198,18 +198,18 @@ class Preflight:
                 raise ValueError(f'{name} changed')
 
         try:
-            receipt = json.loads(checked('next/direction.json').read_bytes())
-            prepared = json.loads(checked('next/prepared.json').read_bytes())
-            report = json.loads(checked('next/checks/render.json').read_bytes())
-            match('next/direction.json', prepared['direction'])
-            match('next/audio/mix.wav', prepared['mix'])
+            receipt = json.loads(checked(f'{self.part_rel}/direction.json').read_bytes())
+            prepared = json.loads(checked(f'{self.part_rel}/prepared.json').read_bytes())
+            report = json.loads(checked(f'{self.part_rel}/checks/render.json').read_bytes())
+            match(f'{self.part_rel}/direction.json', prepared['direction'])
+            match(f'{self.part_rel}/audio/mix.wav', prepared['mix'])
             for stem in ('dialogue','atmosphere','foley','music','premix'):
-                match(f'next/audio/{stem}.wav', prepared['stems'][stem])
+                match(f'{self.part_rel}/audio/{stem}.wav', prepared['stems'][stem])
             if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
                     or report['audio'] != prepared['mix']):
                 raise ValueError('render predates the current edit or mix')
             # Inspect the recorded facts without importing code from the episode.
-            count = json.loads(checked('next/shots.json').read_bytes())['frames']
+            count = json.loads(checked(f'{self.part_rel}/shots.json').read_bytes())['frames']
             pipeline = report.get('pipeline')
             if (not isinstance(pipeline, dict) or pipeline.get('renderer') != 'engine/movie.py@1'
                     or pipeline.get('encodedFrames') != count
@@ -221,16 +221,16 @@ class Preflight:
                 match(name, sha)
             for name in receipt['saved']:
                 sha = receipt['inputs'][name]
-                match(f'next/checks/direction-inputs/{sha}', sha)
+                match(f'{self.part_rel}/checks/direction-inputs/{sha}', sha)
             for name, sha in receipt['outputs'].items():
-                match('next/' + name, sha)
+                match(f'{self.part_rel}/' + name, sha)
         except (ValueError, OSError, KeyError, AttributeError, TypeError) as exc:
             self.fail('direction-stale', f'candidate directions need attention: {exc}',
                       fixes=[f'corner build {self.n} prep', f'corner verify {self.n} --only standard,episode',
                              f'corner build {self.n} candidate', f'corner verify {self.n}'])
 
     def p_production(self):
-        if self.n >= 18 and self.candidate_sha:
+        if self.candidate_sha:
             from .production import proof
             try:
                 proof(self.root)
@@ -261,7 +261,7 @@ class Preflight:
                 for s in self.rcfg['_sources']))
 
     def p_wrapper(self):
-        for rel, key in (('next/build.sh', 'wrapper-missing'), (f'{self.part_rel}/run', 'run-missing')):
+        for rel, key in ((f'{self.part_rel}/build.sh', 'wrapper-missing'), (f'{self.part_rel}/run', 'run-missing')):
             if not self.exists(rel):
                 self.fail(key, f'{rel} is missing')
 
@@ -378,19 +378,27 @@ class Preflight:
             return
         if not (self.root / self.out_rel / 'candidate.mp4').is_file():
             return
-        draft = self.root / self.out_rel / 'checks' / 'guide-draft.md'
-        if not draft.is_file():
-            self.warn('guide-draft-missing', f'{self.out_rel}/checks/guide-draft.md is missing '
-                      '(Tier 1 writes it at each candidate)', fixes=[])
+        from .durable import editorial
+        try:
+            editorial(self.layout)
+        except (ValueError, OSError, CornerError) as exc:
+            self.fail('guide-draft-missing', str(exc), fixes=[])
 
 
     def run(self, probes=None, skip=()):
         wanted = [p for p in (probes or PROBES) if p not in skip]
         if self.layout.film(self.n).is_file():
+            from .durable import complete
+            try:
+                complete(self.layout,self.n)
+            except (OSError,ValueError,KeyError,CornerError) as exc:
+                self.facts.update(stage='releasing',release_steps_ok=[])
+                self.fail('delivery-incomplete',str(exc))
+                return self
             self.facts.update(stage='released', release_steps_ok=[])
             return self
         if self.layout.number() != self.n:
-            self.fail('episode-missing', f'next/EPISODE.md does not identify Part {self.n}')
+            self.fail('episode-missing', f'{self.part_rel}/EPISODE.md does not identify Part {self.n}')
             return self
         self.p_state()
         self.checked.append('state')

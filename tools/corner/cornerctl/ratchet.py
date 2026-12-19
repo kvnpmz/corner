@@ -102,6 +102,12 @@ def release_record(layout, n, verified):
 
 
 def validate(record, n, path, name):
+    if 'schema' in record or 'contract' in record:
+        from .contracts import identity
+        import re
+        require(record.get('schema')==2 and record.get('contract')==identity(n)
+                and re.fullmatch(r'[0-9a-f]{64}',record.get('manifest_sha256','')),
+                'unsupported release evidence, use source checkout')
     sha = sha256_file(local(path))
     checks, approval, verified = record['checks'], record['approval'], record['verified']
     require(record['episode'] == approval['episode'] == n and verified['status'] == 'ok'

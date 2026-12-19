@@ -1,5 +1,6 @@
 """Shared production stages invoked through next/run. Episode hooks can add checks."""
 
+from cornerctl.slot_guard import current
 import json
 from pathlib import Path
 import subprocess
@@ -11,7 +12,7 @@ import sound
 import soundstage
 import voicebank
 
-HERE = Path("next")
+HERE = current()
 CHECKS = HERE / "checks"
 
 
@@ -92,7 +93,7 @@ def main(mode, *args):
         soundstage.Session(play.events, play.N).render(mix)
         gates(play)
         if (HERE / "gates.py").exists():
-            subprocess.run(["sh", "next/run", "next/gates.py"], check=True)
+            subprocess.run(["sh", HERE / "run", HERE / "gates.py"], check=True)
         directed.verify()
         directed.main("mixed")
         return
@@ -123,7 +124,7 @@ def main(mode, *args):
         movie = Path(args[0])
         directed.main("candidate", movie)
         # Keep recognition and episode hooks in a separate interpreter from the live EGL scene.
-        cmd = ["sh", "next/run", "engine/production.py", "dialogue", movie]
+        cmd = ["sh", HERE / "run", "engine/production.py", "dialogue", movie]
         with subprocess.Popen(cmd) as listener:
             screening.review(play, movie, soundstage.decode(movie, play.N * 1600))
         require(listener.returncode == 0, movie, "decoded speech review failed")

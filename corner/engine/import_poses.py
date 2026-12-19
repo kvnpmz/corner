@@ -1,11 +1,13 @@
 """Blender independent GLB reader, including the Y-up conversion and bounding boxes."""
 
 from pathlib import Path
+import os, re
 import bpy, json, hashlib, sys
 import numpy as np
 
 folder = Path(sys.argv[sys.argv.index("--") + 1])
-if not __debug__ or folder.resolve().parent != (Path.cwd() / "next/checks").resolve():
+slot=os.environ["CORNER_SLOT"]
+if not re.fullmatch(r"episodes/part[1-9][0-9]*",slot) or not __debug__ or folder.resolve().parent != (Path.cwd() / slot / Path("checks")).resolve():
     raise ValueError("check Blender assertions and output directory")
 checks = []
 for row in json.loads((folder / "source.json").read_text()):

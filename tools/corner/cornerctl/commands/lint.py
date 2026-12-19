@@ -1,109 +1,28 @@
-"""lint command: report-only fitness functions."""
-
+"""Report production fitness, including checks which are not due yet."""
 from ..config import Layout
-
-import re
-import subprocess
-from pathlib import Path
-
 from ..contract import Result
+from ..fitness import inspect
 
-NAME = 'lint'
-HELP = 'report-only fitness functions F1-F7'
-EXAMPLES = [
-    ('corner lint 14', 'report-only fitness functions and doc budgets'),
-]
-
-IMPORT_OTHER = re.compile(r'^\s*(?:from|import)\s+part(\d+)\b', re.M)
+NAME='lint'
+HELP='report fitness or enforce --strict'
+EXAMPLES=[('corner lint','compact report'),('corner lint 19 --strict --json','enforce active rules')]
 
 
 def add_arguments(parser):
-    parser.add_argument('episode', nargs='?', type=int, default=None)
+    parser.add_argument('episode',type=int,nargs='?')
+    parser.add_argument('--strict',action='store_true')
     return parser
 
 
-def _latest_episode(project):
-    layout = Layout(project)
-    return layout.number() or layout.latest() + 1
-
-
-def run(args, ctx):
-    n = args.episode if args.episode is not None else _latest_episode(ctx.project_root)
-    project = ctx.project_root
-    part_dir = Layout(project).next
-    summary = [f"lint part {n} (report-only v1)"]
-    warnings = 0
-
-    f1 = []
-    if part_dir.is_dir():
-        for path in part_dir.glob('**/*.py'):
-            if 'work' in path.parts:
-                continue
-            try:
-                text = path.read_text(errors='replace')
-            except OSError:
-                continue
-            for m in IMPORT_OTHER.finditer(text):
-                other = int(m.group(1))
-                if other != n:
-                    f1.append(f'{path.relative_to(project)} imports part{other}')
-    if f1:
-        warnings += 1
-        summary.append(f"F1 other-episode imports WARN: {len(f1)} ({f1[0][:80]})")
-    else:
-        summary.append('F1 other-episode imports OK: 0')
-
-    summary.append('F2 near-duplicate files: skipped in v1 (no library/ yet)')
-
-    loc = 0
-    if part_dir.is_dir():
-        for path in part_dir.glob('**/*.py'):
-            if 'work' in path.parts:
-                continue
-            try:
-                loc += sum(1 for line in path.read_text(errors='replace').splitlines()
-                           if line.strip())
-            except OSError:
-                pass
-    if loc > 3000:
-        warnings += 1
-        summary.append(f'F3 episode-local Python FAIL: {loc} lines (>3000)')
-    elif loc > 1500:
-        warnings += 1
-        summary.append(f'F3 episode-local Python WARN: {loc} lines (>1500)')
-    else:
-        summary.append(f'F3 episode-local Python OK: {loc} lines (limit 1500)')
-
-    over = []
-    checks = [
-        (project / 'FILMMAKING.md', 12 * 1024, 'FILMMAKING'),
-        (part_dir / 'PROMPT.md', 10 * 1024, 'PROMPT'),
-        (project / 'PLAN_NEXT.md', 4 * 1024, 'PLAN_NEXT'),
-    ]
-    for path, limit, label in checks:
-        try:
-            size = path.stat().st_size
-        except OSError:
-            continue
-        if size > limit:
-            over.append(f'{label} {size}>{limit}')
-    map_result = 'repo_map missing'
-    repo_map = project / ctx.cfg['project']['repo_map']
-    if repo_map.is_file():
-        try:
-            proc = subprocess.run([ctx.cfg['project']['venv_python'], str(repo_map), '--check'],
-                                  cwd=str(project), capture_output=True, text=True, timeout=20)
-            map_result = 'repo_map pass' if proc.returncode == 0 else 'repo_map FAIL'
-        except (OSError, subprocess.SubprocessError):
-            map_result = 'repo_map error'
-    if over or map_result in ('repo_map FAIL', 'repo_map error'):
-        warnings += 1
-        summary.append('F4 docs WARN: ' + ', '.join(over + [map_result]))
-    else:
-        summary.append('F4 docs OK: ' + map_result)
-
-    summary.append('F5 registry IDs: not checked (needs live engine import)')
-    summary.append('F6 CLI budgets: checked by unit tests')
-    summary.append('F7 protected manifests: not checked in v1')
-    return Result(cmd=NAME, episode=n, summary=summary,
-                  data={'warnings': warnings, 'loc': loc})
+def run(args,ctx):
+    layout=Layout(ctx.project_root)
+    n=args.episode or layout.latest()+1
+    data=inspect(ctx.project_root,n)
+    lines=[f'Part {n} • {data["loc"]} authored, {data["lines"]["raw"]} total Python lines']
+    errors=[]
+    for key,row in data['checks'].items():
+        first=(row['reasons'] or [{}])[0].get('message','')
+        lines.append(f'{key} {row["state"]} {first}'[:180])
+        errors.extend(key+' '+r['message'] for r in row['reasons'] if r['level']=='failure')
+    return Result(NAME,n,summary=lines,data=data,errors=errors if args.strict else [],
+                  code=int(args.strict and bool(errors)))

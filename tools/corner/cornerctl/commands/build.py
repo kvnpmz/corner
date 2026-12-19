@@ -36,12 +36,12 @@ def run(args, ctx):
     if not wrapper_path.is_file():
         raise EnvError(f'wrapper not found: {wrapper_path}',
                        next_hint=f"write {wrapper} in {ctx.project_root}")
-    if n >= 18 and args.mode in ('beat', 'workprint', 'look', 'candidate'):
+    if args.mode in ('beat', 'workprint', 'look', 'candidate'):
         from .direct import movie_command
         command = movie_command(args.mode, *args.args)
     else:
         command = ['bash', wrapper, args.mode, *args.args]
-    mode = ' '.join([args.mode, *args.args]) if n >= 18 and args.mode == 'beat' else args.mode
+    mode = ' '.join([args.mode, *args.args]) if args.mode == 'beat' else args.mode
     return run_job_command(
         ctx, n, 'build', mode, command, args.wait,
         detach=args.detach, dry_run=args.dry_run)

@@ -104,7 +104,7 @@ def run_raw(raw_args, ctx, json_mode=False, quiet=False, project_override=None):
         args = _preflight_args(raw_args)
         return emit(ctx, preflight_result(ctx, args.episode, args.sha))
     n = _guess_episode(raw_args)
-    if n and n >= 18 and '--status' not in raw_args and '--dry-run' not in raw_args and (
+    if n and '--status' not in raw_args and '--dry-run' not in raw_args and (
             '--sha' in raw_args or any(t.startswith('--sha=') for t in raw_args)):
         from ..production import Layout, proof
         layout = Layout(ctx.project_root)

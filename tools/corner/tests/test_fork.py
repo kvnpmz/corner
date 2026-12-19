@@ -72,150 +72,142 @@ CONTENT = {
 }
 
 
+from common import prior, stamped, contracts
+from concurrent.futures import ThreadPoolExecutor
+import json
+import shutil
+
+
 class ForkTests(CornerTestCase):
     def setUp(self):
         super().setUp()
-        root = self.tmp / 'archive/corner/part13'
-        self.original = root
-        episode.write_script(root / 'part13/verify-inputs.toml', '')
-        (self.project / 'films/part13.mp4').touch()
-        episode.write_script(root / 'build_part13.sh', WRAPPER, 0o755)
-        episode.write_script(root / 'part13/run', RUN, 0o755)
-        episode.write_script(root / 'part13/storage.py', 'ROOT = "part13"\n')
-        episode.write_script(root / 'part13/release.toml', RELEASE)
-        for rel, text in CONTENT.items():
-            episode.write_script(root / rel, text)
+        self.archive=prior(self.project,17)
+        self.slot=self.project/'episodes/part18'
+        shutil.copytree(TOOLS.parents[1]/'corner/engine',self.project/'engine')
 
-    def tree(self, rel):
-        base = self.project / rel
-        return sorted(p.relative_to(base).as_posix() for p in base.rglob('*')) if base.exists() else []
+    def fork(self,*args,code=0):
+        result,data=self.run_json('fork',18,'--from',17,*args)
+        self.assertEqual(result.returncode,code,data)
+        return data
 
     def test_dry_run_writes_nothing(self):
-        proc = self.run_cli('fork', '14', '--from', '13', '--dry-run')
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        lines = proc.stdout.strip().splitlines()
-        self.assertLessEqual(len(lines), 15)
-        self.assertIn('fork 14 from 13 (dry-run)', lines[0])
-        self.assertIn('NEXT corner fork 14 --from 13', proc.stdout)
-        self.assertFalse((self.project / 'next').exists())
-        self.assertFalse((self.project / 'next/build.sh').exists())
+        preview=self.fork('--dry-run')
+        self.assertFalse(self.slot.exists())
+        self.assertFalse((self.tmp/'locks').exists())
+        self.assertEqual(preview['files'],self.fork()['files'])
 
     def test_fork_copies_wiring_and_renumbers(self):
-        proc = self.run_cli('fork', '14', '--from', '13')
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertLessEqual(len(proc.stdout.strip().splitlines()), 15)
-        self.assertIn('NEXT corner verify 14 --dry-run', proc.stdout)
-        wrapper = (self.project / 'next/build.sh').read_text()
-        self.assertIn('o=next', wrapper)
-        self.assertIn('run(){ sh next/run "$@"; }', wrapper)
-        self.assertIn('Part 14 wrapper', wrapper)
-        self.assertNotIn('part13', wrapper)
-        self.assertTrue(os.access(self.project / 'next/build.sh', os.X_OK))
-        self.assertTrue(os.access(self.project / 'next/run', os.X_OK))
-        self.assertIn('next/build.sh carries Part 13 cast IDs', proc.stdout)
-        self.assertIn('Write 4 episode scripts', proc.stdout)
-        self.assertEqual('# Part 14', (self.project / 'next/EPISODE.md').read_text().strip())
+        self.fork()
+        identity=contracts.validate(self.project,18)
+        self.assertEqual(identity['contract'],'directed-v1')
+        for name,_,ex in contracts.template_rows():
+            path=self.slot/name
+            self.assertEqual(path.read_bytes(),contracts.install(name,18))
+            self.assertEqual(bool(path.stat().st_mode&0o111),ex)
 
     def test_new_layout_uses_latest_archive(self):
-        self.run_cli('fork', 14)
-        src = self.tmp / 'archive/corner/part17'
-        (self.project / 'next').rename(src)
-        (self.project / 'films/part17.mp4').touch()
-        (src / 'storage.py').write_text('TITLE = "Part 17"')
-        proc = self.run_cli('fork', 18)
-        self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertIn('Part 18', (self.project / 'next/storage.py').read_text())
-        self.assertIn('Part 17', (src / 'storage.py').read_text())
-        self.assertEqual(self.run_cli('fork', 19).returncode, 3)
+        proc,data=self.run_json('new')
+        self.assertEqual(proc.returncode,0,data)
+        self.assertEqual((data['episode'],data['source']),(18,17))
+        contracts.validate(self.project,18)
 
     def test_direct_runner_matches_preview_without_archived_runner(self):
-        template = TOOLS / 'templates/direct/run'
-        preview, plan = self.run_json('fork', 18, '--from', 13, '--dry-run')
-        self.assertEqual(preview.returncode, 0, preview.stdout)
-        runner = next(item for item in plan['plan'] if item['dst'] == 'next/run')
-        self.assertEqual(runner['src'], str(template))
-        self.assertIn('copy  next/run from templates/direct/run', plan['summary'])
-        self.assertFalse((self.project / 'next').exists())
-        (self.original / 'part13/run').unlink()
-        proc, result = self.run_json('fork', 18, '--from', 13)
-        self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertEqual(result['plan'], plan['plan'])
-        installed = self.project / 'next/run'
-        self.assertEqual(installed.read_bytes(), template.read_bytes())
-        self.assertTrue(os.access(installed, os.X_OK))
+        (self.archive/'run').unlink()
+        self.assertEqual(self.fork('--dry-run')['files'],self.fork()['files'])
+        self.assertIn('cornerctl.slot_guard',(self.slot/'run').read_text())
 
     def test_missing_wiring_writes_nothing(self):
-        (self.original / 'part13/run').unlink()
-        self.assertEqual(self.run_cli('fork', 14).returncode, 4)
-        self.assertFalse((self.project / 'next').exists())
+        (self.archive/'contract.toml').write_text('contract="retired"')
+        self.fork(code=3)
+        self.assertFalse(self.slot.exists())
 
     def test_never_copies_content(self):
-        self.run_cli('fork', '14', '--from', '13')
-        copied = set(self.tree('next'))
-        self.assertEqual(copied, {'run', 'storage.py', 'release.toml', 'verify-inputs.toml', 'build.sh', 'EPISODE.md'})
-        for rel in CONTENT:
-            self.assertFalse((self.project / rel.replace('part13', 'next')).exists(), rel)
-        self.assertEqual((self.original / 'part13/release.toml').read_text(), RELEASE)
-        self.assertEqual((self.original / 'build_part13.sh').read_text(), WRAPPER)
+        for name,payload in CONTENT.items():
+            episode.write_script(self.archive/name,payload)
+        self.fork()
+        self.assertFalse(any((self.slot/name).exists() for name in CONTENT))
+        self.assertFalse((self.slot/'SCRIPT.md').exists())
+        self.assertFalse((self.slot/'approved.json').exists())
+        self.assertEqual(json.loads((self.slot/'cues.json').read_text())['shots'],[])
 
     def test_release_toml_keeps_wiring_drops_assertions(self):
-        proc = self.run_cli('fork', '14', '--from', '13')
-        text = (self.project / 'next/release.toml').read_text()
-        data = tomllib.loads(text)
-        self.assertNotIn('episode', data)
-        self.assertNotIn('notes', data)
-        self.assertNotIn('frames', data['verify'])
-        self.assertNotIn('engine_check', data['verify'])
-        self.assertEqual(data['verify']['checker_shared'], '')
-        self.assertEqual(data['verify']['video_check'],
-                         ['sh', 'next/run', '{checker}', 'next', '--root', '{root}', '--force'])
-        reviews = {r['name']: r for r in data['verify']['reviews']}
-        self.assertEqual(reviews['gates']['command'], ['sh', 'next/run', 'next/gates.py'])
-        self.assertEqual(reviews['opening']['command'],
-                         ['sh', 'next/run', 'next/opening.py', '{master}'])
-        self.assertNotIn('pack', data)
-        self.assertNotIn('rebuild', data)
-        self.assertNotIn('Some Title', text)
-        self.assertNotIn("['takes'] == 25", text)
+        (self.archive/'release.toml').write_text(RELEASE)
+        self.assertEqual(set(self.fork('--dry-run')['reviews']),{'gates','opening'})
+        self.fork(code=3)
+        self.assertFalse(self.slot.exists())
 
     def test_existing_files_are_kept(self):
-        episode.write_script(self.project / 'next/run', 'mine\n', 0o755)
-        proc = self.run_cli('fork', '14', '--from', '13')
-        self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertEqual((self.project / 'next/run').read_text(), 'mine\n')
-        self.assertIn('kept  next/run', proc.stdout)
-        self.assertIn('copy  next/build.sh', proc.stdout)
-        again = self.run_cli('fork', '14', '--from', '13')
-        self.assertEqual(again.returncode, 0)
-        self.assertNotIn('copy  next/', again.stdout)
+        self.slot.mkdir(parents=True)
+        prompt=self.slot/'PROMPT.md'
+        prompt.write_bytes(b'one\r\ntwo\n')
+        self.fork()
+        self.assertEqual(prompt.read_bytes(),b'one\r\ntwo\n')
+        (self.slot/'staging.py').write_bytes(b'# keep this\n')
+        before={p:p.read_bytes() for p in self.slot.iterdir()}
+        self.fork(code=3)
+        self.assertEqual(before,{p:p.read_bytes() for p in self.slot.iterdir()})
+        self.assertFalse((self.project/'episodes/part19').exists())
 
     def test_forked_episode_has_a_verify_plan(self):
-        self.run_cli('fork', '14', '--from', '13')
-        proc, data = self.run_json('verify', '14', '--dry-run')
-        self.assertEqual(proc.returncode, 0, proc.stdout)
-        absent = {s['name'] for s in data['plan'] if s['skip'] == 'absent'}
-        self.assertIn('test_preflight', absent)
+        self.fork()
+        proc,data=self.run_json('verify',18,'--dry-run')
+        self.assertEqual(proc.returncode,0,data)
+        self.assertEqual(len([s for s in data['plan'] if s['name'].startswith('review-')]),6)
 
     def test_refuses_story_paths_in_config(self):
-        self.cfg.write_text(self.cfg.read_text() + '\n[fork]\nfiles = ["next/storyboard/STORYBOARD.md"]\n')
-        proc = self.run_cli('fork', '14', '--from', '13')
-        self.assertEqual(proc.returncode, 3)
-        self.assertIn('never forked', proc.stdout)
-        self.assertFalse((self.project / 'next').exists())
+        self.fork()
+        (self.slot/'release.toml').write_text(RELEASE)
+        self.assertEqual(self.run_cli('verify',18,'--dry-run').returncode,3)
 
     def test_usage_and_guards(self):
-        same = self.run_cli('fork', '13', '--from', '13')
-        self.assertEqual(same.returncode, 2)
-        missing = self.run_cli('fork', '15', '--from', '9')
-        self.assertEqual(missing.returncode, 4)
-        self.assertIn('Part 9 not found', missing.stdout)
-        episode.write_script(self.project / 'films/part14.mp4', 'master')
-        released = self.run_cli('fork', '14', '--from', '13')
-        self.assertEqual(released.returncode, 3)
-        self.assertIn('part 14 is released', released.stdout)
-        no_from = self.run_cli('fork', '14')
-        self.assertEqual(no_from.returncode, 2)
+        self.assertEqual(self.run_cli('fork').returncode,2)
+        for args in [(17,'--from',17),(18,'--from',18),(18,'--from',99)]:
+            self.assertEqual(self.run_cli('fork',*args).returncode,3)
+        self.assertFalse(self.slot.exists())
 
+    def test_two_claims_and_unavailable_numbers(self):
+        old=self.project/'next/EPISODE.md'
+        old.parent.mkdir()
+        old.write_text('# Part 18\n')
+        (self.project/'films/part19.md').touch()
+        (self.archive.parent/'part20').mkdir()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results=list(pool.map(lambda _:self.run_json('new','--from',17),range(2)))
+        self.assertEqual([p.returncode for p,d in results],[0,0],results)
+        self.assertEqual({d['episode'] for p,d in results},{21,22})
+        for n in (21,22):
+            contracts.validate(self.project,n)
+        self.assertEqual(old.read_text(),'# Part 18\n')
+        self.fork(code=3)
 
-if __name__ == '__main__':
-    unittest.main()
+    def test_concurrent_explicit_claim(self):
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results=list(pool.map(lambda _:self.run_cli('fork',18,'--from',17),range(2)))
+        self.assertEqual(sorted(p.returncode for p in results),[0,3])
+        contracts.validate(self.project,18)
+        self.assertFalse((self.slot.parent/'part19').exists())
+
+    def test_identity_types_and_downgrade(self):
+        for number in [1,812]:
+            base=stamped(self.project,number)
+            stamp=base/'contract.toml'
+            original=stamp.read_text()
+            for text in [original.replace('schema = 1','schema = true'),original+'new_key = 1\n',
+                         original+'schema = 1\n',original.replace('directed-v1','directed-unstamped'),
+                         original.split('templates_sha256')[0],original.replace('style-1','style-2')]:
+                stamp.write_text(text)
+                self.assertEqual(self.run_cli('build',number,'prep','--dry-run').returncode,3)
+            stamp.write_text(original)
+            self.assertEqual(self.run_cli('build',number,'prep','--dry-run').returncode,0)
+        self.assertFalse(contracts.slot(self.project,19).is_relative_to(contracts.slot(self.project,1)))
+
+    def test_linked_destinations_and_marker(self):
+        self.slot.parent.mkdir()
+        self.slot.symlink_to(self.archive)
+        self.fork(code=3)
+        self.slot.unlink()
+        marker=self.tmp/'archive/lock-in/INCOMPLETE'
+        marker.parent.mkdir()
+        marker.write_text('interrupted')
+        self.fork(code=3)
+        self.assertFalse(self.slot.exists())

@@ -207,6 +207,10 @@ class Steps:
         return lines
 
     def approve(self):
+        from cornerctl.production import proof
+        from cornerctl.durable import editorial
+        proof(self.p.root)
+        editorial(self.p.layout)
         log = self.sublog("approve", "checks")
         problems, facts = self.approve_problems()
         if problems:
@@ -239,6 +243,11 @@ class Steps:
             raise GuardError("promote needs the approved candidate", detail=problems)
         if not self.dry_run:
             self.check_approval()
+            from cornerctl.production import proof
+            proof(p.root)
+            for name in ('guide-draft.md','review-notes.txt'):
+                if not p.local(p.rel(p.layout.checks/name)).read_text().strip():
+                    raise GuardError(f'missing {name}')
         engine = p.verification / "candidate-engine.json"
         if engine.is_file():
             recorded = json.loads(engine.read_text())
@@ -454,65 +463,20 @@ class Steps:
         else:
             p.replace(card_rel, ("\n".join(lines) + "\n").encode(), mode=0o644)
             self.line(f"GUIDES {card_rel}: created {len(lines)} factual lines")
-        plan_rel = self.cfg["guides"]["plan_next"]
-        status, detail = self.bump_plan_next()
-        self.line(f"GUIDES {plan_rel}: {detail}")
         film_rel = self.cfg["guides"]["filmmaking"]
         self.line(f"GUIDES {film_rel}: Continuity facts need the SHA {self.sha[:12]}, script {self.script_name()}, ending, state, source commit")
         self.line("GUIDES card must stay at most 15 lines, one fact per line, covering title, master, SHA-256, frames, duration, script, commit, cast, wardrobe, objects and owners, ending, continuation")
         card_name = self.cfg["guides"]["card"]
         self.line(
-            f"next: edit {card_rel}, {film_rel} and {plan_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"
+            f"next: edit {card_rel}, {film_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"
         )
         if self.dry_run:
             return
         self.state.mark("guides", "awaiting")
         raise GuidesStop(
             "guides are the deliberate stop",
-            next=[f"edit {card_rel}, {film_rel} and {plan_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"],
+            next=[f"edit {card_rel}, {film_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"],
         )
-
-    def first_sentence(self, text):
-        match = re.search(r"\.(?=\s|$)", text)
-        return text[: match.end()] if match else text
-
-    def bump_plan_next(self):
-        p = self.p
-        rel = self.cfg["guides"]["plan_next"]
-        path = p.local(rel)
-        if not path.is_file():
-            return "missing", "file is missing; create it with Part " + str(p.n + 1) + " in the first sentence"
-        text = path.read_text()
-        head = self.first_sentence(text)
-        if re.search(rf"\bPart\s+{p.n + 1}\b", head):
-            return "ok", f"first sentence already says Part {p.n + 1}"
-        match = re.search(rf"\bPart\s+{p.n}\b", head)
-        if not match:
-            return "manual", f"change Part {p.n} to Part {p.n + 1} in the first sentence yourself"
-        start, end = match.span()
-        replacement = f"Part {p.n + 1}"
-        new = text[:start] + replacement + text[end:]
-        if new != text[:start] + replacement + text[end:]:
-            raise CheckFailed("refusing an unsafe PLAN_NEXT edit")
-        import difflib
-        changes = [
-            op
-            for op in difflib.SequenceMatcher(None, text, new, autojunk=False).get_opcodes()
-            if op[0] != "equal"
-        ]
-        if not changes or any(op[1] < start or op[2] > end for op in changes):
-            raise CheckFailed("refusing an unsafe PLAN_NEXT edit: text outside the number changed")
-        if not self.dry_run:
-            mode = path.stat().st_mode
-            temporary = path.with_name(path.name + ".bump")
-            temporary.write_text(new)
-            os.chmod(temporary, mode)
-            os.replace(temporary, path)
-            if path.read_text() != new:
-                raise CheckFailed("PLAN_NEXT did not keep the edit")
-        if self.dry_run:
-            return "ok", f"first sentence would become Part {p.n + 1} (only that number changes)"
-        return "ok", f"first sentence now Part {p.n + 1} (only that number changed)"
 
     def validate_guides(self):
         p = self.p
@@ -544,13 +508,8 @@ class Steps:
                 problems.append(f"{cfg['guides']['filmmaking']} does not mention {self.sha[:12]}")
             if f"{self.script_name()}" not in text:
                 problems.append(f"{cfg['guides']['filmmaking']} does not mention {self.script_name()}")
-        plan = p.local(cfg["guides"]["plan_next"])
-        if not plan.is_file():
-            problems.append(f"missing {cfg['guides']['plan_next']}")
-        else:
-            head = self.first_sentence(plan.read_text(errors="replace"))
-            if not re.search(rf"\bPart\s+{p.n + 1}\b", head):
-                problems.append(f"{cfg['guides']['plan_next']} first sentence is not Part {p.n + 1}")
+            if '## Continuity facts' not in text:
+                problems.append('missing Continuity facts')
         if problems:
             raise CheckFailed(
                 "the guides are not ready to deliver",
@@ -569,7 +528,9 @@ class Steps:
         if self.state.get("verify").get("master_sha256") != self.sha or self.v_approval().failed:
             raise GuardError("delivery needs the verified approval")
         self.validate_guides()
-        destination = selection.ship(p, self.state.get("verify"))
-        self.mark("deliver", master_sha256=self.sha)
-        selection.archive(p, destination)
+        from cornerctl.contracts import lock
+        with lock('/dev/shm/corner-locks','release'):
+            destination = selection.ship(p,self.state.get('verify'))
+            self.mark("deliver", master_sha256=self.sha)
+            selection.archive(p,destination)
         self.line(f"DELIVERED {p.rel(p.layout.film(p.n))} {self.sha}")

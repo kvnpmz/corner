@@ -20,9 +20,11 @@ from common import CornerTestCase, FIXTURES, TOOLS
 ENGINE = TOOLS.parents[1] / 'corner/engine'
 sys.path.insert(0, str(ENGINE))
 import numpy as np
-import directed
-import sound
-import voicebank
+from common import engine_context, prior
+with engine_context():
+    import directed
+    import sound
+    import voicebank
 from directions import COLUMNS, animate, camera_frames, read, resolve
 
 
@@ -164,12 +166,17 @@ class GraphTests(unittest.TestCase):
 class DirectCLI(CornerTestCase):
     def setUp(self):
         super().setUp()
-        self.ep = self.project/'next'
-        src = self.tmp/'archive/corner/part17'
-        src.mkdir(parents=True)
-        archive = TOOLS.parents[1]/'archive/corner/part17'
-        for name in ('build.sh', 'run', 'storage.py', 'verify-inputs.toml', 'release.toml'):
-            shutil.copy2(archive/name, src/name)
+        self.ep = self.project/'episodes/part18'
+        prior(self.project,17)
+        shutil.copytree(TOOLS/'cornerctl',self.tmp/'tools/corner/cornerctl')
+        shutil.copytree(TOOLS/'templates',self.tmp/'tools/corner/templates')
+        shutil.copytree(TOOLS/'release/cornerrelease',self.tmp/'tools/corner/release/cornerrelease')
+        for name in ('video_check.py','video_check.requirements.txt'):
+            shutil.copy2(TOOLS.parent/name,self.tmp/'tools'/name)
+        subprocess.run(['git','init','-q'],cwd=self.tmp,check=True)
+        for key,value in [('user.name','fixture'),('user.email','fixture@localhost')]:
+            subprocess.run(['git','config','--local',key,value],cwd=self.tmp,check=True)
+        subprocess.run(['git','commit','--allow-empty','-qm','scratch start'],cwd=self.tmp,check=True)
         shutil.copytree(ENGINE, self.project/'engine')
         self.assertEqual(self.run_cli('fork',18,'--from',17,'--dry-run').returncode,0)
         self.assertFalse(self.ep.exists())
@@ -211,7 +218,8 @@ class DirectCLI(CornerTestCase):
         self.fixture()
         (self.ep/'blocking.py').write_text('CUSTOM=1\n')
         before = self.snapshot()
-        for args in [('fork',18,'--from',17), ('direct',18,'check'), ('direct',18,'actor','M'),
+        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode,3)
+        for args in [('direct',18,'check'), ('direct',18,'actor','M'),
                      ('direct',18,'shot','a'), ('direct',18,'compile','--dry-run'),
                      ('direct',18,'preview','try','--dry-run')]:
             proc, data = self.run_json(*args)
@@ -219,8 +227,8 @@ class DirectCLI(CornerTestCase):
             self.assertTrue(data['ok'])
             self.assertEqual(self.snapshot(),before)
         self.assertFalse((self.ep/'checks/cli').exists())
-        self.assertFalse((self.tmp/'locks').exists())
-        self.assertEqual(self.run_cli('direct',19,'compile').returncode,2)
+        self.assertEqual([f.name for f in (self.tmp/'locks').iterdir()],['new.lock'])
+        self.assertEqual(self.run_cli('direct',19,'compile').returncode,3)
 
     def test_compile_and_stale(self):
         self.fixture()
@@ -261,14 +269,16 @@ class DirectCLI(CornerTestCase):
         extra = self.ep/'checks/options.json'
         extra.parent.mkdir(exist_ok=True)
         extra.write_text('[]')
-        (self.ep/'blocking.py').write_text('def inputs(): return ["next/checks/options.json"]\n')
+        (self.ep/'blocking.py').write_text('def inputs(): return ["episodes/part18/checks/options.json"]\n')
         (self.ep/'mix.py').write_text('def design(session): pass\n')
         (self.ep/'gates.py').write_text('import play\nplay.data()\nassert play.N==50\n')
         done = self.run_cli('build',18,'prep','--wait',30)
         self.assertEqual(done.returncode,0,done.stdout)
         receipt = read(self.ep/'direction.json')
-        self.assertEqual(receipt['saved'], [str(self.wav.relative_to(self.project)), 'next/checks/night/options.json',
-                                            'next/checks/options.json','next/take-decisions.json','next/voices.json'])
+        self.assertEqual(set(receipt['saved']),set(receipt['inputs']))
+        self.assertTrue({str(self.wav.relative_to(self.project)), 'episodes/part18/checks/night/options.json',
+                         'episodes/part18/checks/options.json','episodes/part18/take-decisions.json',
+                         'episodes/part18/voices.json'}<=set(receipt['saved']))
         for name in receipt['saved']:
             copy = self.ep/'checks/direction-inputs'/receipt['inputs'][name]
             self.assertEqual(copy.read_bytes(), (self.project/name).read_bytes())
@@ -276,7 +286,7 @@ class DirectCLI(CornerTestCase):
         movie = self.ep/'candidate.mp4'
         movie.write_bytes(b'candidate')
         sha = hashlib.sha256(movie.read_bytes()).hexdigest()
-        (self.ep/'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
+        (self.ep/'candidate.sha256').write_text(f'{sha}  episodes/part18/candidate.mp4\n')
         stamp = read(self.ep/'prepared.json')
         report = self.ep/'checks/render.json'
         record = dict(movie=sha, direction=stamp['direction'], audio=stamp['mix'])
@@ -292,7 +302,7 @@ class DirectCLI(CornerTestCase):
                              ('workerFallback', 'early GL'), ('encoderThread', False), ('renderer', 'old')]:
             report.write_text(json.dumps(dict(record, pipeline=dict(record['pipeline'], **{field:value}))))
             self.assertTrue(stale(), field)
-            result = subprocess.run(['sh','next/run','next/prepare.py','candidate'], cwd=self.project,
+            result = subprocess.run(['sh','episodes/part18/run','episodes/part18/prepare.py','candidate'], cwd=self.project,
                                     capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('pipeline evidence', result.stderr)
@@ -324,7 +334,7 @@ class DirectCLI(CornerTestCase):
         player = self.ep/'play.py'
         legacy = 'def data(): pass\n'
         player.write_text(legacy)
-        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode,0)
+        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode,3)
         self.assertEqual(player.read_text(),legacy)
         for args in [('build',18,'prep'), ('direct',18,'preview','try'), ('verify',18)]:
             proc = self.run_cli(*args)
@@ -371,7 +381,7 @@ class DirectCLI(CornerTestCase):
         for name in ('produce','iterate'):
             proc, data = self.run_json('prompt',name,18,*(['--notes','look'] if name=='iterate' else []))
             self.assertEqual(proc.returncode,0,proc.stdout)
-            self.assertIn('next/cues.json',data['prompt'])
+            self.assertIn('episodes/part18/cues.json',data['prompt'])
             self.assertIn('movie pipeline',data['prompt'])
             self.assertIn('SHA-256',data['prompt'])
         proc, plan = self.run_json('verify',18,'--dry-run')
@@ -384,18 +394,18 @@ class DirectCLI(CornerTestCase):
     def test_movie_dispatch_bypasses_even_a_misleading_episode_renderer(self):
         table = self.ep/'table_render.py'
         self.assertIn('from render_cut import main', table.read_text())
-        self.assertNotIn('next/table_render.py', (self.ep/'build.sh').read_text())
+        self.assertNotIn('episodes/part18/table_render.py', (self.ep/'build.sh').read_text())
         self.assertIn('batch_type', (self.ep/'play.py').read_text())
         old = '# directed movie.encode(play,\nraise SystemExit("legacy renderer ran")\n'
         table.write_text(old)
-        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode, 0)
+        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode, 3)
         self.assertEqual(table.read_text(), old)
         for args in [('build',18,'candidate'), ('build',18,'workprint'), ('build',18,'look'),
                      ('build',18,'beat','answer'), ('direct',18,'preview','answer')]:
             proc = self.run_cli(*args,'--dry-run')
             self.assertEqual(proc.returncode, 0, proc.stdout)
-            self.assertIn('sh next/run engine/render_cut.py', proc.stdout)
-            self.assertNotIn('next/table_render.py', proc.stdout)
+            self.assertIn('sh episodes/part18/run engine/render_cut.py', proc.stdout)
+            self.assertNotIn('episodes/part18/table_render.py', proc.stdout)
         self.assertFalse((self.ep/'checks').exists())
 
     def test_wiring_does_not_depend_on_cue_markers_or_comments(self):
@@ -415,7 +425,7 @@ class DirectCLI(CornerTestCase):
         folder = self.tmp/'locks'
         folder.mkdir(exist_ok=True)
         old = dict(status='running', episode=18, kind='build', mode='candidate', cwd=str(self.project),
-                   command=['bash','next/build.sh','candidate'])
+                   command=['bash','episodes/part18/build.sh','candidate'])
         record = folder/'part18.job.json'
         record.write_text(json.dumps(old))
         with (folder/'part18.lock').open('w') as stream:
@@ -427,14 +437,15 @@ class DirectCLI(CornerTestCase):
         # With no roster present the real entry point must fail instead of returning old success.
         proc = self.run_cli('build',18,'candidate','--wait',20)
         self.assertEqual(proc.returncode,1,proc.stdout)
-        self.assertEqual(read(record)['command'], ['sh','next/run','engine/render_cut.py','candidate'])
+        self.assertEqual(read(record)['command'], ['sh','episodes/part18/run','engine/render_cut.py','candidate'])
         self.assertFalse((self.ep/'candidate.sha256').exists())
 
     def test_next_fork_preserves_wiring_without_duplicating_or_inheriting_story(self):
         self.fixture()
         (self.ep/'blocking.py').write_text('OLD_STORY = True\n')
         self.ep.rename(self.tmp/'archive/corner/part18')
-        (self.project/'films/part18.mp4').touch()
+        prior(self.project,18)
+        self.ep=self.project/'episodes/part19'
         proc = self.run_cli('fork',19)
         self.assertEqual(proc.returncode,0,proc.stdout)
         self.assertEqual(read(self.ep/'cues.json')['actions'],[])
@@ -442,6 +453,6 @@ class DirectCLI(CornerTestCase):
         self.assertEqual((self.ep/'build.sh').read_text().count('# Directed scene v1'),1)
         self.assertIn('films/part19.mp4',(self.ep/'build.sh').read_text())
         self.assertIn('from render_cut import main', (self.ep/'table_render.py').read_text())
-        self.assertIn('exec sh next/run engine/render_cut.py', (self.ep/'build.sh').read_text())
+        self.assertIn('exec sh episodes/part19/run engine/render_cut.py', (self.ep/'build.sh').read_text())
         self.assertEqual((self.ep/'release.toml').read_text().count('name = "direction-verify"'),1)
         self.assertFalse((self.ep/'approved.json').exists())

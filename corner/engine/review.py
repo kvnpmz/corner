@@ -27,6 +27,13 @@ def arguments(description, extracts=False):
         parser.add_argument("--frames", nargs="+", type=int, help="only extract these full-resolution PNGs")
     o = parser.parse_args()
     o.root = o.episode.resolve().parent
+    if o.root.name == "episodes":
+        from cornerctl.slot_guard import current
+        if current().resolve()!=o.episode.resolve():
+            raise ValueError("wrong episode")
+        o.root=o.root.parent
+        if o.dest and not o.dest.resolve().is_relative_to(o.episode.resolve()):
+            raise ValueError("review destination outside episode")
     o.ep = o.episode.resolve().name
     folder = o.episode
     o.out = o.dest or folder / ("work/draft" if o.draft else "checks")

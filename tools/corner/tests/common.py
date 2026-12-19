@@ -16,6 +16,63 @@ FIXTURES = TOOLS / 'tests' / 'fixtures'
 VENV_PY = '/workspace/venv/bin/python3'
 
 
+sys.path.insert(0,str(TOOLS))
+from cornerctl import contracts
+from contextlib import contextmanager, chdir
+from unittest.mock import patch
+
+
+def stamped(root,n):
+    base=contracts.slot(root,n)
+    base.mkdir(exist_ok=True,parents=True)
+    for name,_,executable in contracts.template_rows():
+        p=base/name
+        p.write_bytes(contracts.install(name,n))
+        p.chmod(0o755 if executable else 0o644)
+    (base/'EPISODE.md').write_text(f'# Part {n}\n')
+    (base/'contract.toml').write_text(''.join(f'{k} = {json.dumps(v)}\n'
+                                    for k,v in contracts.identity(n).items()))
+    contracts.validate(root,n)
+    return base
+
+
+def prior(root,n):
+    """Tiny stamped release record. Never call approval or promotion."""
+    from measurements import evidence
+    import hashlib
+    base=root.parent/'archive/corner'/f'part{n}'
+    base.mkdir(exist_ok=True,parents=True)
+    for name in ('release.toml','storage.py','build.sh','run','verify-inputs.toml'):
+        (base/name).write_bytes(contracts.install(name,n))
+    stamp=contracts.identity(n)
+    (base/'contract.toml').write_text(''.join(f'{k} = {json.dumps(v)}\n' for k,v in stamp.items()))
+    payload=b'synthetic movie'
+    sha=contracts.sha(payload)
+    evidence(base,sha,payload)
+    movie=root/f'films/part{n}.mp4'
+    movie.write_bytes(payload)
+    movie.with_suffix('.md').write_text(f'# Part {n} test\n')
+    checks=json.loads((base/'checks/checks.json').read_bytes())
+    checks['file']=str(movie.relative_to(root))
+    render=json.loads((base/'checks/render.json').read_bytes())
+    manifest=base/'checks/manifest.json'
+    manifest.write_bytes(b'{}')
+    record=dict(schema=2,contract=stamp,episode=n,checks=checks,render=render,
+                manifest_sha256=contracts.sha(manifest.read_bytes()),
+                approval=dict(episode=n,approved_sha256=sha,candidate_sha256=sha),
+                verified=dict(status='ok',master_sha256=sha))
+    movie.with_suffix('.checks.json').write_text(json.dumps(record))
+    return base
+
+
+@contextmanager
+def engine_context():
+    with tempfile.TemporaryDirectory() as tmp:
+        stamped(Path(tmp),18)
+        with chdir(tmp),patch.dict(os.environ,CORNER_SLOT='episodes/part18'):
+            yield
+
+
 class CornerTestCase(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix='corner-test-'))
@@ -68,13 +125,16 @@ parakeet = "{self.tmp / 'missing-parakeet'}"
         self.cfg.write_text(text)
 
     def run_cli(self, *args, timeout=30, env=None, input=None):
+        runner=self.tmp/'tools/corner/corner'
+        if not runner.exists():
+            runner=CORNER
         full_env = dict(os.environ)
         full_env['CORNER_CONFIG'] = str(self.cfg)
         full_env['PYTHONDONTWRITEBYTECODE'] = '1'
         if env:
             full_env.update(env)
         return subprocess.run(
-            [VENV_PY, '-B', str(CORNER), *[str(a) for a in args]],
+            [VENV_PY, '-B', str(runner), *[str(a) for a in args]],
             cwd=str(TOOLS), env=full_env, capture_output=True, text=True,
             timeout=timeout, input=input)
 
@@ -87,11 +147,14 @@ parakeet = "{self.tmp / 'missing-parakeet'}"
         return proc, data
 
     def install_fake_build(self, episode=12):
-        dest = self.project / f'next/build.sh'
-        dest.parent.mkdir(exist_ok=True)
-        (dest.parent / 'EPISODE.md').write_text(f'# Part {episode}\n')
-        shutil.copy(FIXTURES / 'fake_build.sh' , dest)
-        return dest
+        slot=stamped(self.project,episode)
+        shutil.copytree(TOOLS.parents[1]/'corner/engine',self.project/'engine')
+        shutil.copytree(TOOLS/'cornerctl',self.tmp/'tools/corner/cornerctl')
+        shutil.copytree(TOOLS/'templates',self.tmp/'tools/corner/templates')
+        (self.project/'engine/production.py').write_text(
+            'import os,sys\nmode={"voices":"pass","models":"fail","review":"slow","screen":"slow"}[sys.argv[1]]\n'
+            f'os.execl("/bin/bash","bash",{str(FIXTURES/"fake_build.sh")!r},mode)\n')
+        return slot/'build.sh'
 
     def make_goose_db(self, sessions, messages):
         """sessions: list of (id, name, created_at, updated_at);

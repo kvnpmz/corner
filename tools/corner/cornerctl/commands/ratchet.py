@@ -42,14 +42,20 @@ def _run(args, root, ctx_json):
     latest = layout.latest()
     n = args.episode
     if n is None:
-        n = latest + 1 if layout.candidate.exists() or layout.candidate.is_symlink() else latest
-    if not 15 <= n <= latest + 1:
-        raise RefusedError(f'next benchmark is Part {latest + 1}')
+        from ..contracts import select
+        candidates = list((root/'episodes').glob('part*/candidate.mp4'))
+        if len(candidates)>1:
+            raise RefusedError('several candidates, use corner ratchet N')
+        n = int(candidates[0].parent.name[4:]) if candidates else latest
+        select(root,n)
+        layout=Layout(root)
+    if n < 15:
+        raise RefusedError('comparable baseline unavailable for Parts 1–14')
     pin = layout.benchmark(n)
     if args.record and (pin.exists() or pin.is_symlink()):
         raise RefusedError(f'preserving the existing Part {n} benchmark')
     failures, data = [], {}
-    delivered = n <= latest
+    delivered = layout.film(n).is_file()
     if delivered:
         current = evidence.baseline(root, n)
         lines = [f'Part {n} verified against release evidence']
@@ -57,6 +63,8 @@ def _run(args, root, ctx_json):
         if args.record:
             raise RefusedError('a benchmark requires a released film')
         base = evidence.baseline(root, n - 1) if n > 15 else None
+        from ..production import proof
+        proof(root)
         current, failures = evidence.measure(*evidence.candidate_record(layout, n), n)
         lines = [f'Candidate vs Part {n - 1}'] if base else ['First benchmark']
         if base:
@@ -77,10 +85,10 @@ def _run(args, root, ctx_json):
         lines.append(('Would create ' if args.dry_run else 'Created ') + path)
     elif delivered:
         next_n = latest + 1
-        brief = layout.next / 'PROMPT.md'
+        brief = root / f'episodes/part{next_n}/PROMPT.md'
         action = 'produce' if brief.is_file() else 'plan'
         hint = f'corner prompt {action} {next_n}'
-        data.update(next_step=hint, review_notes='next/checks/review-notes.txt')
+        data.update(next_step=hint, review_notes=f'episodes/part{next_n}/checks/review-notes.txt')
         if args.episode is None and not ctx_json:
             lines = [f'Part {n} verified  ·  {current["seconds"]:g}s  ·  '
                      f'{current["shots"]} shots  ·  {current["LUFS"]:g} LUFS']

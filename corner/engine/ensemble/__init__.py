@@ -1,5 +1,6 @@
 """Series adapters from Four Stars and Half a Mile. A scene selects its own cast."""
 
+from cornerctl.slot_guard import current
 from importlib import import_module
 from pathlib import Path
 
@@ -15,7 +16,7 @@ def register(actors, custom):
         module = custom[k] if k in custom else import_module(f"ensemble.{defaults[k]}")
         path = Path(module.__file__).resolve()
         require(
-            any(path.is_relative_to(Path.cwd() / d) for d in ("engine", "next")),
+            any(path.is_relative_to(Path.cwd() / d) for d in ("engine", current())),
             k,
             "use a live engine or episode module",
         )

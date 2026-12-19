@@ -13,7 +13,6 @@ from common import CORNER, TOOLS, VENV_PY, CornerTestCase
 class BuildRunnerTests(CornerTestCase):
     def setUp(self):
         super().setUp()
-        (self.project / 'next').mkdir(parents=True)
         self.wrapper = self.install_fake_build(12)
 
     def _log_from_result(self, text):
@@ -23,7 +22,7 @@ class BuildRunnerTests(CornerTestCase):
         return None
 
     def test_build_pass_digest_and_events(self):
-        proc = self.run_cli('build', '12', 'pass', '--wait', '10')
+        proc = self.run_cli('build', '12', 'voices', '--wait', '10')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 15)
@@ -32,7 +31,7 @@ class BuildRunnerTests(CornerTestCase):
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=build ep=12'))
         log = self._log_from_result(proc.stdout)
         self.assertTrue(log and os.path.isfile(log))
-        events = self.project / 'next' / 'checks/cli' / 'events.jsonl'
+        events = self.project / 'episodes/part12' / 'checks/cli' / 'events.jsonl'
         self.assertTrue(events.is_file())
         payload = json.loads(events.read_text().splitlines()[0])
         self.assertEqual(payload['cmd'], 'build')
@@ -40,7 +39,7 @@ class BuildRunnerTests(CornerTestCase):
         self.assertEqual(payload['result'], 'ok')
 
     def test_build_fail_excerpt_and_json(self):
-        proc, data = self.run_json('build', '12', 'fail', '--wait', '10')
+        proc, data = self.run_json('build', '12', 'models', '--wait', '10')
         self.assertEqual(proc.returncode, 1)
         self.assertFalse(data['ok'])
         self.assertEqual(data['result'], 'fail')
@@ -53,7 +52,7 @@ class BuildRunnerTests(CornerTestCase):
 
     def test_wait_zero_detaches_then_attach_waits(self):
         started = time.monotonic()
-        proc = self.run_cli('build', '12', 'slow', '--detach')
+        proc = self.run_cli('build', '12', 'review', '--detach')
         elapsed = time.monotonic() - started
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertLess(elapsed, 1.5)
@@ -62,14 +61,16 @@ class BuildRunnerTests(CornerTestCase):
         self.assertIn('state=running', lines[-1])
         self.assertIn('running', proc.stdout)
 
-        proc = self.run_cli('build', '12', 'pass', '--wait', '10')
+        other = self.run_cli('build', '12', 'voices', '--wait', '10')
+        self.assertEqual(other.returncode,3,other.stdout)
+        proc = self.run_cli('build', '12', 'review', '--wait', '10')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn('PASS slow build finished', proc.stdout)
         self.assertNotIn('PASS preflight normal', proc.stdout)
         self.assertIn('RESULT ok cmd=build ep=12', proc.stdout)
 
     def test_wait_cap_fits_five_minute_tool_timeout(self):
-        proc = self.run_cli('build', '12', 'pass', '--wait', '999')
+        proc = self.run_cli('build', '12', 'voices', '--wait', '999')
         self.assertEqual(proc.returncode, 2)
         self.assertIn('five minute', proc.stdout)
         self.assertIn('RESULT error', proc.stdout)
@@ -77,7 +78,7 @@ class BuildRunnerTests(CornerTestCase):
     def test_hard_wait_cap_ignores_higher_config(self):
         self.cfg.write_text(self.cfg.read_text().replace(
             'max_wait_seconds = 280', 'max_wait_seconds = 999'))
-        proc = self.run_cli('build', '12', 'pass', '--wait', '281')
+        proc = self.run_cli('build', '12', 'voices', '--wait', '281')
         self.assertEqual(proc.returncode, 2)
         self.assertIn('five minute', proc.stdout)
 
@@ -86,7 +87,7 @@ class BuildRunnerTests(CornerTestCase):
         env['CORNER_CONFIG'] = str(self.cfg)
         env['PYTHONDONTWRITEBYTECODE'] = '1'
         proc = subprocess.Popen(
-            [VENV_PY, '-B', str(CORNER), 'build', '12', 'slow', '--wait', '10'],
+            [VENV_PY, '-B', str(CORNER), 'build', '12', 'review', '--wait', '10'],
             cwd=str(TOOLS), env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         lock = self.tmp / 'locks' / 'part12.lock'
         deadline = time.monotonic() + 5
@@ -104,24 +105,24 @@ class BuildRunnerTests(CornerTestCase):
         proc.communicate(timeout=5)
         self.assertTrue(child_started, 'detached job did not take the lock')
 
-        proc2 = self.run_cli('build', '12', 'pass', '--wait', '10')
+        proc2 = self.run_cli('build', '12', 'review', '--wait', '10')
         self.assertEqual(proc2.returncode, 0, proc2.stdout + proc2.stderr)
         self.assertIn('PASS slow build finished', proc2.stdout)
         self.assertNotIn('PASS preflight normal', proc2.stdout)
 
-        proc3 = self.run_cli('build', '12', 'pass', '--wait', '10')
+        proc3 = self.run_cli('build', '12', 'voices', '--wait', '10')
         self.assertEqual(proc3.returncode, 0, proc3.stdout + proc3.stderr)
         self.assertIn('PASS preflight normal', proc3.stdout)
 
     def test_dry_run_has_no_side_effects_and_released_is_refused(self):
-        proc = self.run_cli('build', '12', 'pass', '--dry-run')
+        proc = self.run_cli('build', '12', 'voices', '--dry-run')
         self.assertEqual(proc.returncode, 0)
         self.assertIn('dry-run', proc.stdout)
-        self.assertIn('bash next/build.sh pass', proc.stdout)
-        self.assertFalse((self.project / 'next' / 'checks/cli').exists())
+        self.assertIn('bash episodes/part12/build.sh voices', proc.stdout)
+        self.assertFalse((self.project / 'episodes/part12' / 'checks/cli').exists())
 
         (self.project / 'films/part12.mp4').write_bytes(b'released')
-        proc = self.run_cli('build', '12', 'pass')
+        proc = self.run_cli('build', '12', 'voices')
         self.assertEqual(proc.returncode, 3)
         self.assertIn('RESULT refused', proc.stdout)
         proc = self.run_cli('check', '12')
@@ -131,7 +132,7 @@ class BuildRunnerTests(CornerTestCase):
         proc = self.run_cli('check', '12', '--wait', '10')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn('PASS video_check normal', proc.stdout)
-        self.assertIn('next', proc.stdout)
+        self.assertIn('episodes/part12', proc.stdout)
         self.assertIn('--force', proc.stdout)
         self.assertLessEqual(len(proc.stdout.strip().splitlines()), 15)
 
@@ -149,7 +150,7 @@ class BuildRunnerTests(CornerTestCase):
         holder.write(str(os.getpid()))
         holder.flush()
         try:
-            proc = self.run_cli('build', '12', 'pass', '--wait', '1')
+            proc = self.run_cli('build', '12', 'voices', '--wait', '1')
             self.assertEqual(proc.returncode, 3)
             self.assertIn('RESULT refused', proc.stdout)
             self.assertIn('another corner job or release is running', proc.stdout)

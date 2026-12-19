@@ -1,5 +1,6 @@
 """Build live dressed meshes, select poses, and independently import them in Blender."""
 
+from cornerctl.slot_guard import current
 from pathlib import Path
 import hashlib
 import pickle
@@ -13,7 +14,7 @@ import directed
 from directions import read, require
 import sound
 
-DEST = Path("next/checks/poses")
+DEST = (current() / "checks/poses")
 BLENDER = "/workspace/tools/blender/current/blender"
 
 
@@ -151,7 +152,7 @@ def models(play):
                 r["name"],
                 "Blender mismatch",
             )
-        info.update(direction=sound.digest("next/direction.json"), poses=len(rows))
+        info.update(direction=sound.digest(current() / "direction.json"), poses=len(rows))
         directed.publish(
             DEST,
             {p.name: p.read_bytes() for p in sorted(folder.iterdir())}

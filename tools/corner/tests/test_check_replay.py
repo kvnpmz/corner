@@ -38,5 +38,5 @@ class CheckReplay(CornerTestCase):
                 (locks / 'part12.job.json').write_text(json.dumps(job))
                 result = self.run_cli('check', 12, '--wait', '0', *flags)
                 self.assertEqual(result.returncode, 3, result.stdout)
-                self.assertIn('diagnostic replay', result.stdout)
+                self.assertIn('different job', result.stdout)
             self.assertIn('corner check 12 --replay', self.run_cli('status', 12, '--brief').stdout)

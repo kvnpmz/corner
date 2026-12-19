@@ -89,8 +89,10 @@ class Project:
         self.n = int(episode)
         if self.n < 1:
             raise UsageError(f"bad episode number {episode}")
+        from cornerctl.contracts import select
+        select(self.root,self.n)
         self.layout = Layout(self.root)
-        self.part_rel = self.out_rel = self.layout.next.name
+        self.part_rel = self.out_rel = self.layout.relative
         self.part = self.out = self.layout.next
         self.master = self.local(self.layout.candidate.relative_to(self.root))
         self.master_rel = self.rel(self.master)

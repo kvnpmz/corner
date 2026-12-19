@@ -116,7 +116,9 @@ class Layout:
 
     def __init__(self, root):
         self.root = Path(root).resolve()
-        self.next = self.root / 'next'
+        from .contracts import selected
+        self.next = selected(self.root)
+        self.relative = self.next.relative_to(self.root).as_posix()
         self.card = self.next / 'EPISODE.md'
         self.build = self.next / 'build.sh'
         self.mix = self.next / 'mix.py'

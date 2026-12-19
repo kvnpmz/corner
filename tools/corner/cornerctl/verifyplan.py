@@ -48,7 +48,7 @@ def build(cfg, root, n, groups, *, candidate_build=False):
     """Return {'steps': [...], 'notes': [...], 'candidate': rel, 'have_candidate': bool}."""
     root = Path(root).resolve()
     layout = Layout(root)
-    part = layout.next.name
+    part = layout.relative
     candidate = str(layout.candidate.relative_to(root))
     have_candidate = (root / candidate).is_file()
     vcfg = cfg['verify']
@@ -73,7 +73,8 @@ def build(cfg, root, n, groups, *, candidate_build=False):
     values = {'n': n, 'ep': n, 'root': '.', 'master': candidate, 'checker': checker or '',
               'frames': frames}
     steps = []
-    directed = n >= 18
+    from .contracts import paths, validate
+    directed = validate(root,n)
     if directed:
         steps.append(_step(groups[0], 'direction-ready', ['sh', 'next/run', 'next/prepare.py', 'ready']))
 
@@ -165,6 +166,7 @@ def build(cfg, root, n, groups, *, candidate_build=False):
         unique.append(step)
     for index, step in enumerate(unique, 1):
         step['index'] = index
+        step['argv'] = paths(n,step['argv'])
     return {'steps': unique, 'notes': notes, 'candidate': candidate,
             'have_candidate': have_candidate, 'groups': list(groups)}
 

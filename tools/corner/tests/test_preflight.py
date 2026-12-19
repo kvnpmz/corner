@@ -16,7 +16,7 @@ class PreflightTests(CornerTestCase):
     def setUp(self):
         super().setUp()
         self.part = episode.make_episode(self.project, 14)
-        self.sha = episode.sha(self.project / 'next/candidate.mp4')
+        self.sha = episode.sha(self.project / 'episodes/part14/candidate.mp4')
 
     def release_lib(self):
         import sys
@@ -52,7 +52,7 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(before, self.snapshot())
 
     def test_engine_bytecode_is_a_warning_and_its_fix_works(self):
-        episode.add_bytecode(self.project, record=True)
+        episode.add_bytecode(self.project, record=False)
         proc = self.preflight()
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn('preflight part 14 ok: 0 problems, 1 warnings', proc.stdout)
@@ -72,7 +72,7 @@ class PreflightTests(CornerTestCase):
         episode.add_bytecode(self.project, record=True)
         lib = self.release_lib()
         project = lib.paths.Project(self.project, 14)
-        record = json.loads((self.project / 'next/checks/candidate-engine.json')
+        record = json.loads((self.project / 'episodes/part14/checks/candidate-engine.json')
                             .read_text())
         sources = {k: v for k, v in record.items() if not lib.paths.is_cache(k)}
         self.assertEqual(lib.paths.tree_hashes(project.root / 'engine'), sources)
@@ -88,7 +88,7 @@ class PreflightTests(CornerTestCase):
         self.assertNotIn('engine-record-bytecode', proc.stdout)
 
     def test_sidecar_format_is_caught(self):
-        (self.project / 'next/candidate.sha256').write_text(f'{self.sha} candidate.mp4\n')
+        (self.project / 'episodes/part14/candidate.sha256').write_text(f'{self.sha} candidate.mp4\n')
         proc = self.preflight()
         self.assertEqual(proc.returncode, 1)
         self.assertIn('FAIL sidecar-format', proc.stdout)
@@ -100,16 +100,16 @@ class PreflightTests(CornerTestCase):
         ok = self.preflight('--sha', self.sha)
         self.assertEqual(ok.returncode, 0, ok.stdout)
 
-    def test_missing_guide_draft_is_a_warning(self):
-        (self.project / 'next/checks/guide-draft.md').unlink()
+    def test_missing_guide_draft_blocks_the_gate(self):
+        (self.project / 'episodes/part14/checks/guide-draft.md').unlink()
         proc = self.preflight()
-        self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertIn('ok: 0 problems, 1 warnings', proc.stdout)
-        self.assertIn('WARN guide-draft-missing', proc.stdout)
+        self.assertEqual(proc.returncode, 1, proc.stdout)
+        self.assertIn('FAIL guide-draft-missing', proc.stdout)
+        self.assertEqual(self.run_cli('gate',14,'--sha',self.sha).returncode,3)
 
     def test_no_candidate_is_one_finding_and_notes_are_filled(self):
-        (self.project / 'next/candidate.mp4').unlink()
-        (self.project / 'next/candidate.sha256').unlink()
+        (self.project / 'episodes/part14/candidate.mp4').unlink()
+        (self.project / 'episodes/part14/candidate.sha256').unlink()
         (self.part / 'opening.py').unlink()
         proc, data = self.run_json('release', '14', '--preflight')
         self.assertEqual(proc.returncode, 1)
@@ -117,7 +117,7 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(keys, ['candidate-missing', 'review-missing'])
         review = data['preflight']['findings'][1]
         self.assertNotIn('fixes', review)
-        self.assertIn('next/release.toml', review['note'])
+        self.assertIn('episodes/part14/release.toml', review['note'])
 
     def test_released_episode(self):
         episode.mark_released(self.project, 14, self.sha)
@@ -128,9 +128,9 @@ class PreflightTests(CornerTestCase):
 
     def test_missing_episode(self):
         proc = self.run_cli('release', '15', '--preflight')
-        self.assertEqual(proc.returncode, 1)
-        self.assertIn('FAIL episode-missing: next/EPISODE.md does not identify Part 15', proc.stdout)
-        self.assertIn('corner fork 15 --from 14', proc.stdout)
+        self.assertEqual(proc.returncode, 3)
+        self.assertIn('episodes/part15/contract.toml',proc.stdout)
+        self.assertIn('repair',proc.stdout)
 
     def test_preflight_rejects_release_flags(self):
         proc = self.run_cli('release', '14', '--preflight', '--from', 'verify')
@@ -144,7 +144,8 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertFalse(data['ok'])
         found = [(f['key'], f['level']) for f in data['preflight']['findings']]
-        self.assertEqual(found, [('engine-cache', 'warn'), ('engine-stale', 'fail')])
+        self.assertEqual(found, [('direction-stale','fail'),('engine-cache','warn'),
+                                 ('engine-stale','fail'),('production-stale','fail')])
         self.assertTrue(all(f['fixes'] for f in data['preflight']['findings']))
 
 

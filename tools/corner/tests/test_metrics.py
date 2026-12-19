@@ -131,9 +131,8 @@ prod = ["S_PROD"]
         self.assertFalse(_discover_match('Make Another Show Part 12', 12))
 
     def test_status_finds_agent_from_synthetic_rollout(self):
-        (self.project / 'next').mkdir()
-        (self.project / 'next/EPISODE.md').write_text('# Part 12')
-        (self.project / 'next' / 'x.py').write_text('print(1)\n')
+        from common import stamped
+        (stamped(self.project,12) / 'x.py').write_text('print(1)\n')
         proc, data = self.run_json('status', '12')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(data['stage'], 'in-production')

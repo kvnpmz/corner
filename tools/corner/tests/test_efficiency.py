@@ -51,10 +51,10 @@ class ReuseTests(CornerTestCase):
         self.part = episode.make_episode(self.project)
         self.input = self.project / 'cast.asset'
         self.input.write_text('first')
-        self.output = self.project / 'next/checks/extra-ran'
+        self.output = self.project / 'episodes/part14/checks/extra-ran'
         self.rule = self.part / 'verify-inputs.toml'
         self.rule.write_text('[checks."episode/test_extra"]\ninputs = ["cast.asset"]\n'
-                             'outputs = ["next/checks/extra-ran"]\ngpu = false\n')
+                             'outputs = ["episodes/part14/checks/extra-ran"]\ngpu = false\n')
 
     def _verify(self, *args):
         p, data = self.run_json('verify', 14, '--only', 'episode', *args)
@@ -86,9 +86,9 @@ class ReuseTests(CornerTestCase):
         self.input.unlink()
         self.assertEqual(self._verify('--changed')['reused'], 0)
         self.rule.write_text('not a toml document')
-        report = self._verify('--changed')
-        self.assertEqual(report['reused'], 0)
-        self.assertIn('invalid verify-inputs', str(report['notes']))
+        failure=self.run_cli('verify',14,'--only','episode','--changed')
+        self.assertEqual(failure.returncode,3,failure.stdout)
+        self.assertIn('wiring',failure.stdout)
 
     def test_failed_attempt_clears_previous_pass(self):
         script = self.part / 'test_extra.py'
@@ -106,8 +106,9 @@ class ReuseTests(CornerTestCase):
             self.assertEqual(self.run_cli('verify', 14, *flags).returncode, 2)
         proc, data = self.run_json('verify', 14, '--full', '--dry-run')
         self.assertEqual(data['groups'], ['standard', 'episode', 'release'])
-        self.assertIn('--force', data['plan'][0]['argv'])
-        episode.write_script(self.project / 'next/checks/release/state.json', '{}')
+        self.assertIn('--force',data['plan'][1]['argv'])
+        self.assertIn('--force',data['plan'][2]['argv'])
+        episode.write_script(self.project / 'episodes/part14/checks/release/state.json', '{}')
         self.assertEqual(self.run_cli('verify', 14, '--changed').returncode, 3)
 
     def test_development_job_cannot_satisfy_fresh_request(self):
@@ -130,6 +131,7 @@ class ReuseTests(CornerTestCase):
         self.assertIn('run fresh candidate checks: corner verify 14', self.run_cli('status', 14).stdout)
 
     def test_fresh_results_have_no_reuse(self):
+        episode.bind_cli(self.project,14)
         self._verify('--changed')
         proc, result = self.run_json('verify', 14, '--full')
         self.assertEqual(proc.returncode, 0, proc.stdout)
@@ -141,7 +143,7 @@ class MovieTests(CornerTestCase):
     def setUp(self):
         super().setUp()
         self.part = episode.make_episode(self.project)
-        self.out = self.project / 'next'
+        self.out = self.project / 'episodes/part14'
         self.video = self.out / 'candidate.mp4'
         self.board = self.part / 'shots.json'
         self.board.write_text(json.dumps(dict(frames=6, shots=[
@@ -156,14 +158,14 @@ class MovieTests(CornerTestCase):
 
     def _bind(self):
         self.info['sha256'] = episode.sha(self.video)
-        (self.out / 'candidate.sha256').write_text(self.info['sha256'] + '  next/candidate.mp4\n')
+        (self.out / 'candidate.sha256').write_text(self.info['sha256'] + '  episodes/part14/candidate.mp4\n')
         self.checks.write_text(json.dumps(self.info))
 
     def test_selection_uses_episode_data(self):
         (self.part / 'events.json').write_text('{"events":[{"frame":1},{"frame":4}]}')
         for flags, expected in [(('--shot', 'turn'), [2, 4, 5]), (('--overview',), [1, 4]),
                                 (('--motion',), [0, 1, 3, 4, 5]), (('--frames', '2,5,0'), [0, 2, 5]),
-                                (('--contacts', '--events', 'next/events.json'), [1, 4])]:
+                                (('--contacts', '--events', 'episodes/part14/events.json'), [1, 4])]:
             with self.subTest(flags=flags):
                 proc, data = self.run_json('review', 14, *flags, '--sheet', '--dry-run')
                 self.assertEqual(proc.returncode, 0, proc.stdout)
@@ -173,7 +175,7 @@ class MovieTests(CornerTestCase):
         self.assertEqual(self.run_cli('review', 14, '--shot', 'unknown').returncode, 2)
 
     def test_evidence_stale_or_failed(self):
-        self.assertEqual(self.run_cli('evidence', 14, '--check-audio').returncode, 0)
+        self.assertEqual(self.run_cli('evidence', 14, '--check-audio').returncode, 3)
         self.info['sync_windows'][0]['correlation'] = .6
         self._bind()
         self.assertEqual(self.run_cli('evidence', 14, '--check-audio').returncode, 1)
@@ -193,10 +195,11 @@ class MovieTests(CornerTestCase):
         self.assertEqual(dest.read_bytes(), self.video.read_bytes())
         self.assertEqual(list(dest.parent.iterdir()), [dest])
         self.assertEqual(self.run_cli('evidence', 14, '--archive-iteration', 'A').returncode, 3)
+        episode.bind_cli(self.project,14)
         self.assertEqual(self.run_cli('evidence', 14, '--snapshot', '../bad').returncode, 2)
         self.assertEqual(self.run_cli('evidence', 14, '--snapshot', 'first').returncode, 0)
         self.assertTrue((self.out / 'checks/evidence/first/report.json').is_file())
-        archived = self.run_cli('review', 14, '--movie', 'next/versions/A.mp4')
+        archived = self.run_cli('review', 14, '--movie', 'episodes/part14/versions/A.mp4')
         self.assertEqual(archived.returncode, 0, archived.stdout)
         (self.out / 'work').mkdir(exist_ok=True)
         (self.out / 'work/comparisons').symlink_to(self.tmp, target_is_directory=True)

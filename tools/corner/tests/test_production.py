@@ -19,22 +19,21 @@ from common import CornerTestCase, TOOLS
 
 ENGINE = TOOLS.parents[1] / "corner/engine"
 sys.path.insert(0, str(ENGINE))
-import pose_checks
-import screening
-import sound
-import soundstage
-import voicebank
+from common import engine_context, prior
+with engine_context():
+    import pose_checks
+    import screening
+    import sound
+    import soundstage
+    import voicebank
 
 
 class Wiring(CornerTestCase):
     def setUp(self):
         super().setUp()
-        src = self.tmp / "archive/corner/part17"
-        src.mkdir(parents=True)
-        for name in ("storage.py", "release.toml"):
-            shutil.copy2(TOOLS.parents[1] / "archive/corner/part17" / name, src / name)
+        prior(self.project,17)
         shutil.copytree(ENGINE, self.project / "engine")
-        self.ep = self.project / "next"
+        self.ep = self.project / "episodes/part917"
         self.assertEqual(self.run_cli("fork", 917, "--from", 17).returncode, 0)
 
     def test_forced_reviews_and_probes(self):
@@ -80,8 +79,8 @@ class Wiring(CornerTestCase):
 [[verify.reviews]]
 name = "clearance"
 required = true
-script = "next/clearance.py"
-command = ["sh", "next/run", "next/clearance.py", "{master}"]
+script = "episodes/part917/clearance.py"
+command = ["sh", "episodes/part917/run", "episodes/part917/clearance.py", "{master}"]
 """)
         def plan(*args):
             proc, data = self.run_json("verify", 917, *args, "--dry-run")
@@ -101,14 +100,16 @@ command = ["sh", "next/run", "next/clearance.py", "{master}"]
             for expected in ["PRODUCTION.md","DIRECTING.md","voices.json","craft.py","corner status 917"]:
                 self.assertIn(expected, result.stdout)
 
-    def test_fork_16_uses_same_checks(self):
+    def test_unstamped_16_is_historical_only(self):
         src = self.tmp / "archive/corner/part16/part16"
         src.mkdir(parents=True)
         for name in ("storage.py", "release.toml"):
             shutil.copy2(TOOLS.parents[1]/"archive/corner/part16/part16"/name,src/name)
         self.ep.rename(self.project/"previous")
         result = self.run_cli("fork", 916, "--from", 16)
-        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(result.returncode, 3, result.stdout)
+        self.assertFalse((self.project/"episodes/part916").exists())
+        self.assertEqual(self.run_cli("fork",916,"--from",17).returncode,0)
         proc, data = self.run_json("verify", 916, "--dry-run")
         self.assertEqual(proc.returncode, 0, proc.stdout)
         reviews = [r["name"] for r in data["plan"] if r["name"].startswith("review-")]
@@ -123,7 +124,7 @@ command = ["sh", "next/run", "next/clearance.py", "{master}"]
             path = self.ep / name
             original = path.read_bytes()
             path.write_text("exit 0\n")
-            self.assertEqual(self.run_cli("fork", 917, "--from", 17).returncode, 0)
+            self.assertEqual(self.run_cli("fork", 917, "--from", 17).returncode, 3)
             self.assertEqual(path.read_text(), "exit 0\n")
             self.assertEqual(self.run_cli("verify", 917, "--dry-run").returncode, 3)
             path.write_bytes(original)
@@ -132,7 +133,7 @@ command = ["sh", "next/run", "next/clearance.py", "{master}"]
         path = self.ep / "candidate.mp4"
         path.write_bytes(b"fake")
         sha = sound.digest(path)
-        (self.ep / "candidate.sha256").write_text(f"{sha}  next/candidate.mp4\n")
+        (self.ep / "candidate.sha256").write_text(f"{sha}  episodes/part917/candidate.mp4\n")
         self.assertEqual(self.run_cli("gate", 917, "--sha", sha).returncode, 3)
         self.assertEqual(self.run_cli("prompt", "release", 917, "--sha", sha).returncode, 3)
         self.assertFalse((self.ep / "checks").exists())
@@ -142,7 +143,7 @@ command = ["sh", "next/run", "next/clearance.py", "{master}"]
         for mode in ("voices", "approve", "prep", "workprint", "candidate", "models"):
             self.assertEqual(self.run_cli("build", 917, mode).returncode, 3)
         self.assertEqual(sound.digest(path), sha)
-        self.assertFalse((self.tmp / "locks").exists())
+        self.assertEqual([f.name for f in (self.tmp/"locks").iterdir()],["new.lock"])
 
     def test_status_is_read_only(self):
         self.assertIn("SCRIPT.md", self.run_cli("status", 917, "--brief").stdout)
@@ -173,7 +174,14 @@ for k in keys:
     assert triangles and all(np.isfinite(v).all() for v in triangles)
     assert sum(v.size for v in triangles) // 36 > 7000
 """
-        subprocess.run([sys.executable, "-B", "-P", "-c", check], cwd=ENGINE.parent, check=True)
+        import os
+        with engine_context():
+            shutil.copytree(ENGINE, "engine")
+            Path("kit").mkdir()
+            shutil.copy2(ENGINE.parent/"kit/glb.py","kit/glb.py")
+            shutil.copytree(ENGINE.parent/"library/cast","library/cast")
+            subprocess.run([sys.executable, "-B", "-P", "-c", check],
+                env=dict(os.environ,PYTHONPATH=str(TOOLS)), check=True)
 
 
 class Studio(unittest.TestCase):
@@ -184,10 +192,10 @@ class Studio(unittest.TestCase):
         stack.enter_context(contextlib.chdir(stack.enter_context(tempfile.TemporaryDirectory())))
         self.craft = types.SimpleNamespace()
         stack.enter_context(patch.dict(sys.modules, craft=self.craft))
-        Path("next").mkdir()
-        self.script = Path("next/SCRIPT.md")
+        Path("episodes/part18").mkdir(parents=True)
+        self.script = Path("episodes/part18/SCRIPT.md")
         self.script.write_text("**G / hello** Hello!\n")
-        Path("next/cues.json").write_text('{"actors":{"G":{},"X":{}}}')
+        Path("episodes/part18/cues.json").write_text('{"actors":{"G":{},"X":{}}}')
         self.row = dict(direction="bright", pick=1, why="soft tail", sample=31, reads=["Hello.", "Hello!"])
         self.spec()
         self.tones = []
@@ -260,10 +268,10 @@ class Studio(unittest.TestCase):
             soundstage.verify(events, s.samples)
         self.craft.SILENCE = []
         s.stems["music"][0, 0] = 0.001
-        wavfile.write("next/audio/music.wav", 48000, s.stems["music"])
+        wavfile.write("episodes/part18/audio/music.wav", 48000, s.stems["music"])
         with self.assertRaisesRegex(ValueError, "sum differs"):
             soundstage.verify(events, s.samples)
-        wavfile.write("next/audio/music.wav", 44100, s.stems["music"])
+        wavfile.write("episodes/part18/audio/music.wav", 44100, s.stems["music"])
         with self.assertRaisesRegex(ValueError, "invalid rate"):
             soundstage.verify(events, s.samples)
         with self.assertRaisesRegex(ValueError, "one word"):

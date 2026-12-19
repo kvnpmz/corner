@@ -125,7 +125,7 @@ def run(args, ctx):
     clip = movie.Movie(args, ctx)
     clip.lines.append('SHA-256 ' + clip.sha)
     _audio(clip, args.check_audio)
-    if args.episode >= 18 and clip.path == clip.candidate and args.archive_iteration is None:
+    if clip.path == clip.candidate and args.archive_iteration is None:
         from ..production import proof
         index = proof(ctx.project_root)
         folder = clip.layout.checks

@@ -15,9 +15,11 @@ from common import TOOLS
 
 sys.path.insert(0, str(TOOLS.parents[1] / "corner/engine"))
 import numpy as np
-import castmaps
-import movie
-import packed
+from common import engine_context
+with engine_context():
+    import castmaps
+    import movie
+    import packed
 from model import Mesh
 
 
@@ -177,8 +179,10 @@ class Movies(unittest.TestCase):
 class PaintedMaps(unittest.TestCase):
     def test_cache_integrity_inputs_and_bypass(self):
         with tempfile.TemporaryDirectory() as folder, chdir(folder), ExitStack() as stack:
-            Path("next").mkdir()
-            Path("next/direction.json").write_text(json.dumps({"inputs": {"engine/art.py": "one"}}))
+            from common import stamped
+            stamped(Path.cwd(),18)
+            stack.enter_context(patch.dict(os.environ,CORNER_SLOT="episodes/part18"))
+            Path("episodes/part18/direction.json").write_text(json.dumps({"inputs": {"engine/art.py": "one"}}))
             Path("library/cast").mkdir(parents=True)
             asset = Path("library/cast/source.png")
             asset.write_bytes(b"paint")
@@ -206,7 +210,7 @@ class PaintedMaps(unittest.TestCase):
             self.assertFalse(actors())
             asset.write_bytes(b"new")
             self.assertFalse(actors())
-            Path("next/direction.json").write_text(json.dumps({"inputs": {"engine/art.py": "two"}}))
+            Path("episodes/part18/direction.json").write_text(json.dumps({"inputs": {"engine/art.py": "two"}}))
             self.assertFalse(actors())
             self.assertTrue(actors())
             path = castmaps.CACHE

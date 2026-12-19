@@ -22,7 +22,7 @@ def native_probe(step, cfg, n):
     if step['group'] != 'standard' or step['name'] not in ('video-normal', 'video-deep'):
         return None
     checker = str(SHARED_CHECKER)
-    part = 'next'
+    part = f'episodes/part{n}'
     argv = step['argv']
     expected = ['sh', part + '/run', checker, part, '--root', '.', '--force']
     if step['name'] == 'video-deep':
@@ -48,7 +48,7 @@ def _files(root, names):
         if path.is_dir():
             files[str(path.relative_to(root)) + '/'] = None
             for child in path.iterdir():
-                if path == root / 'next' and (child.name in ('checks', 'work', 'versions')
+                if path == Layout(root).next and (child.name in ('checks', 'work', 'versions')
                                                or child.name.startswith('candidate.')):
                     continue
                 if child.name != '__pycache__':
@@ -78,7 +78,7 @@ class Reuse:
 
     def __init__(self, cfg, root, n, env):
         self.root, self.n, self.env = root, n, env
-        self.part = Layout(root).next.name
+        self.part = Layout(root).relative
         self.python = cfg['project']['venv_python']
         self.folder = Path(cfg['limits']['cache_dir']) / 'verify' / _hash([str(root), n])
         self.rules = {}
