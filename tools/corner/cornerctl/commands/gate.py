@@ -47,6 +47,9 @@ def run(args, ctx):
     if actual != named:
         raise RefusedError(
             f'candidate bytes hash to {actual[:12]}…, not the named SHA {named[:12]}…')
+    if n >= 18:
+        from ..production import proof
+        proof(ctx.project_root)
     size = candidate.stat().st_size
     summary = [
         f"PASS {named}",

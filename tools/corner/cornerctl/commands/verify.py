@@ -141,6 +141,9 @@ def render_job(ctx, n, kind, job, log_path, attached):
         candidate = Layout(ctx.project_root).candidate
         if report.get('changed'):
             nxt = f'corner verify {n}' + ('' if candidate.is_file() else ' --only standard,episode')
+        elif n >= 18:
+            from ..production import next_step
+            nxt = next_step(ctx.project_root, n)
         elif 'release' in report.get('groups', []) and sha and candidate.is_file():
             nxt = f'corner gate {n} --sha {sha}'
         elif not candidate.is_file():

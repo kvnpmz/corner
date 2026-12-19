@@ -143,6 +143,11 @@ def main(argv=None):
                     raise UsageError(f'missing next/EPISODE.md, run corner fork {ep_num}')
                 if ep_num >= 18 and name in ('build', 'check', 'verify'):
                     from .commands.direct import wiring
+                    if (layout.archived(ep_num).exists() or any(p.is_symlink() for p in layout.next.rglob('*'))
+                            or any((layout.next/p).exists() for p in ('checks/release/approval.json',
+                                    'checks/release/state.json', 'release/approval.json'))):
+                        from .errors import RefusedError
+                        raise RefusedError('use an unlinked active episode outside release')
                     wiring(layout)
         result = module.run(args, ctx)
         if isinstance(result, int):

@@ -1,5 +1,7 @@
 """Isolated tests of the scene graph, real take conform, CLI jobs, forks and rollback."""
+import contextlib
 import hashlib
+import io
 import json
 import math
 import os
@@ -19,6 +21,8 @@ ENGINE = TOOLS.parents[1] / 'corner/engine'
 sys.path.insert(0, str(ENGINE))
 import numpy as np
 import directed
+import sound
+import voicebank
 from directions import COLUMNS, animate, camera_frames, read, resolve
 
 
@@ -176,27 +180,32 @@ class DirectCLI(CornerTestCase):
 
     def snapshot(self):
         return {p.relative_to(self.project): p.read_bytes() if p.is_file() else None
-                for p in self.project.rglob('*') if 'checks' not in p.parts}
+                for p in self.project.rglob('*')}
 
     def fixture(self):
-        path = 'library/vo/cache/test.wav'
-        self.wav = self.project/path
+        shutil.copytree(ENGINE.parent/'library/cast', self.project/'library/cast')
+        self.wav = self.project/sound.takepath('javert', 'One.', 'a')
         self.wav.parent.mkdir(parents=True)
         samples = 7744
         with wave.open(str(self.wav),'wb') as stream:
             stream.setparams((1,2,48000,0,'NONE',''))
             stream.writeframes(b''.join(struct.pack('<h', int(9000*math.sin(i*.06))) for i in range(samples)))
-        sha = hashlib.sha256(self.wav.read_bytes()).hexdigest()
-        lock = {'one':['a',path,sha]}
-        (self.ep/'approved.json').write_text(json.dumps(lock))
-        event = dict(id='one', speaker='G', text='One.', start=0, end=6, startSample=500,
-                     endSample=500+samples, samples=samples, take='a', path=path, sha256=sha)
-        (self.ep/'readings.py').write_text(f'def conform(): return [{event!r}]\n')
-        (self.ep/'roster.py').write_text('import registry\norder="MG"\nregistry._registered.update(M=None,G=None)\n')
+        shutil.copy(self.wav, self.project/sound.takepath('javert', 'One.', 'b'))
+        (self.ep/'SCRIPT.md').write_text('**G / one** One.\n')
+        spec = dict(lines=dict(one=dict(direction='quiet', sample=500, pick=0, why='clean attack',
+                                        reads=[dict(tag='a'),dict(tag='b')])))
+        (self.ep/'voices.json').write_text(json.dumps(spec))
         scene = dict(version=1, actors={'M':{},'G':{}}, end='line.one.end+44',
                      cameras={'c':[0,1,2,0,1,0,45]}, shots=[dict(id='a',at=0,visible=['M'],camera='c')],
                      actions=[dict(id='try',actor='M',do='almost',at='line.one.end+9')])
         (self.ep/'cues.json').write_text(json.dumps(scene))
+        self.lock()
+
+    def lock(self):
+        with contextlib.chdir(self.project), contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(sound, "hear", side_effect=lambda *paths:["One."]*len(paths)):
+            voicebank.audition()
+            voicebank.conform(True)
 
     def test_preservation_and_read_only(self):
         self.fixture()
@@ -209,46 +218,57 @@ class DirectCLI(CornerTestCase):
             self.assertEqual(proc.returncode,0,proc.stdout)
             self.assertTrue(data['ok'])
             self.assertEqual(self.snapshot(),before)
-        self.assertFalse((self.ep/'checks').exists())
+        self.assertFalse((self.ep/'checks/cli').exists())
         self.assertFalse((self.tmp/'locks').exists())
         self.assertEqual(self.run_cli('direct',19,'compile').returncode,2)
 
     def test_compile_and_stale(self):
         self.fixture()
+
+        def finished(*cmd):
+            # The test config yields after five seconds. Running is not success.
+            for _ in range(6):
+                result = self.run_cli(*cmd)
+                if 'state=running' not in result.stdout:
+                    return result
+            self.fail(result.stdout)
+
+        original = None
         for i in range(2):
-            proc = self.run_cli('direct',18,'compile')
+            proc = finished('direct',18,'compile')
             self.assertEqual(proc.returncode,0,proc.stdout)
             now = {k:(self.ep/k).read_bytes() for k in (*directed.OUTPUT,directed.RECEIPT)}
             if i:
                 self.assertEqual(now, original)
             original = now
         self.assertIn(b'00:00:00,010 --> 00:00:00,172',now['candidate.srt'])
-        for path in [self.ep/'cues.json',self.ep/'readings.py',self.project/'engine/gestures.py',
+        for path in [self.ep/'cues.json',self.ep/'craft.py',self.project/'engine/gestures.py',
                      self.wav,self.ep/'approved.json',self.ep/'animation.json']:
             raw = path.read_bytes()
             path.write_bytes(raw+b' ')
-            proc = self.run_cli('build',18,'candidate')
-            self.assertNotEqual(proc.returncode,0)
+            proc = finished('build',18,'candidate')
+            self.assertEqual(proc.returncode,1,proc.stdout)
             self.assertIn('stale',proc.stdout)
             path.write_bytes(raw)
         self.wav.write_bytes(b'changed')
-        self.assertEqual(self.run_cli('direct',18,'compile').returncode,1)
+        self.assertEqual(finished('direct',18,'compile').returncode,1)
         (self.ep/'cues.json').write_text('{"version":1,"version":2}')
-        self.assertIn('duplicate',self.run_cli('direct',18,'compile').stdout)
+        self.assertIn('duplicate',finished('direct',18,'compile').stdout)
         self.assertEqual({k:(self.ep/k).read_bytes() for k in original},original)
 
     def test_prep_capture_and_release_drift(self):
         self.fixture()
         extra = self.ep/'checks/options.json'
-        extra.parent.mkdir()
+        extra.parent.mkdir(exist_ok=True)
         extra.write_text('[]')
         (self.ep/'blocking.py').write_text('def inputs(): return ["next/checks/options.json"]\n')
-        (self.ep/'mix.py').write_text('from pathlib import Path\nPath("next/audio/mix.wav").write_bytes(b"mix")\n')
+        (self.ep/'mix.py').write_text('def design(session): pass\n')
         (self.ep/'gates.py').write_text('import play\nplay.data()\nassert play.N==50\n')
         done = self.run_cli('build',18,'prep','--wait',30)
         self.assertEqual(done.returncode,0,done.stdout)
         receipt = read(self.ep/'direction.json')
-        self.assertEqual(receipt['saved'], ['library/vo/cache/test.wav', 'next/checks/options.json'])
+        self.assertEqual(receipt['saved'], [str(self.wav.relative_to(self.project)), 'next/checks/night/options.json',
+                                            'next/checks/options.json','next/take-decisions.json','next/voices.json'])
         for name in receipt['saved']:
             copy = self.ep/'checks/direction-inputs'/receipt['inputs'][name]
             self.assertEqual(copy.read_bytes(), (self.project/name).read_bytes())
@@ -278,7 +298,7 @@ class DirectCLI(CornerTestCase):
             self.assertIn('pipeline evidence', result.stderr)
         report.write_text(json.dumps(record))
         self.assertFalse(stale())
-        for path in [extra, self.ep/'cues.json', self.ep/'audio/mix.wav', copy]:
+        for path in [extra, self.ep/'cues.json', self.ep/'audio/mix.wav', self.ep/'audio/foley.wav', copy]:
             raw = path.read_bytes()
             path.write_bytes(raw+b' ')
             self.assertTrue(stale(), path)
@@ -310,7 +330,7 @@ class DirectCLI(CornerTestCase):
             proc = self.run_cli(*args)
             self.assertEqual(proc.returncode,3,proc.stdout)
             self.assertIn('play.py',proc.stdout)
-        self.assertFalse((self.ep/'checks').exists())
+        self.assertFalse((self.ep/'checks/cli').exists())
 
     def test_replacement_take_and_job_result(self):
         self.fixture()
@@ -325,19 +345,24 @@ class DirectCLI(CornerTestCase):
         receipt = Path(done['artifacts']['compile'])
         original = receipt.read_bytes()
         prev = read(self.ep/'performance.json')[0]
+        self.assertEqual(prev['take'], 'a')
         with wave.open(str(self.wav), 'rb') as stream:
             audio = stream.readframes(stream.getnframes())
-        with wave.open(str(self.wav), 'wb') as stream:
+        other = self.project/sound.takepath('javert','One.','b')
+        with wave.open(str(other), 'wb') as stream:
             stream.setparams((1,2,48000,0,'NONE',''))
             stream.writeframes(audio * 2)
-        sha = hashlib.sha256(self.wav.read_bytes()).hexdigest()
-        prev.update(take='b',sha256=sha,samples=15488,endSample=15988,end=10)
-        (self.ep/'approved.json').write_text(json.dumps({'one':['b',prev['path'],sha]}))
-        (self.ep/'readings.py').write_text(f'def conform(): return [{prev!r}]\n')
+        spec = read(self.ep/'voices.json')
+        spec['lines']['one']['pick'] = 1
+        (self.ep/'voices.json').write_text(json.dumps(spec))
+        self.assertEqual(self.run_cli(*command).returncode, 1)
+        self.lock()
         proc, info = self.run_json(*command)
         self.assertEqual(proc.returncode,0,proc.stdout)
         self.assertNotEqual(receipt.read_bytes(),original)
         self.assertEqual(read(receipt)['beats']['try']['peak'],19)
+        prev.update(take='b',path=str(other.relative_to(self.project)),sha256=sound.digest(other),
+                    samples=15488,endSample=15988,end=10)
         self.assertEqual(read(self.ep/'performance.json'),[prev])
         self.assertEqual(read(self.ep/'shots.json')['frames'],54)
         self.assertIn('00:00:00,333', (self.ep/'candidate.srt').read_text())

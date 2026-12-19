@@ -106,6 +106,9 @@ def run(args, ctx):
             raise RefusedError(
                 f'--sha {sha[:12]}… does not match next/candidate.sha256 '
                 f'({(recorded or "missing")[:12]}…)')
+        if n >= 18:
+            from ..production import proof
+            proof(ctx.project_root)
         text = _template('release').format(N=n, SHA=sha)
     else:
         raise UsageError(f'unknown prompt kind: {kind}')
@@ -115,7 +118,10 @@ def run(args, ctx):
         text += (f' After the required reads and Git check, {setup}follow DIRECTING.md. '
                  f'Use next/cues.json from the first shot, corner build {n} prep after '
                  f'take lock and corner direct {n} preview ID for changes. '
-                 'The CLI runs the parallel movie pipeline. Use the staging hooks in DIRECTING.md.')
+                 'Follow PRODUCTION.md for the shared cast, voices.json, mix.py and craft.py. '
+                 f'Run corner status {n} --brief for the next step. Keep the shared checks and '
+                 'parallel movie pipeline. Inspect the workprint and the candidate evidence. '
+                 'Use episode hooks for custom staging, sound and tests.')
         if kind == 'iterate':
             text += ' Stop for my explicit approval naming the exact full candidate SHA-256.'
     if kind in ('produce', 'iterate') and n >= 16:

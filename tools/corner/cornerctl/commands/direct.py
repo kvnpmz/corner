@@ -8,11 +8,14 @@ from textwrap import shorten
 from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import FailError, RefusedError, UsageError
+from ..production import wiring
 from ..runner import MOVIE_ENTRY, run_job_command
 
 NAME = 'direct'
 HELP = 'check, compile or preview cues'
 EXAMPLES = [
+    ('corner direct 19 takes', 'compact audition measurements and transcript flags'),
+    ('corner direct 19 take hook', 'inspect individual alternatives and clip paths'),
     ('corner direct actions', 'controls and default timing'),
     ('corner direct 18 check --json', 'resolve the scene without writing'),
     ('corner direct 18 shot wide', 'cast, lines and actions'),
@@ -24,7 +27,7 @@ EXAMPLES = [
 
 def add_arguments(parser):
     parser.add_argument('episode', nargs='?', type=int)
-    parser.add_argument('verb', choices=('actions', 'check', 'shot', 'actor', 'compile', 'preview'))
+    parser.add_argument('verb', choices=('actions', 'takes', 'take', 'check', 'shot', 'actor', 'compile', 'preview'))
     parser.add_argument('target', nargs='?', metavar='ID')
     parser.add_argument('--wait', type=int)
     parser.add_argument('--detach', action='store_true')
@@ -48,25 +51,6 @@ def query(ctx, cmd, engine):
     return json.loads(proc.stdout.strip().splitlines()[-1])
 
 
-def wiring(layout):
-    """A fork preserves local files, including any incompatible pre-director entry points."""
-    templates = TOOL_ROOT / 'templates/direct'
-    for name in ('build.sh', 'run', 'prepare.py', 'board.py', 'play.py'):
-        path = layout.next / name
-        source = path.read_bytes() if path.resolve() == path and path.is_file() else b''
-        if name == 'build.sh':
-            valid = (templates / 'guard.sh').read_bytes() in source
-        else:
-            valid = source == (templates / name).read_bytes()
-        if not valid:
-            raise RefusedError(f'next/{name} is missing or lacks the directed movie wiring',
-                               next_hint='merge the fork entry points from tools/corner/templates/direct, see DIRECTING.md')
-    for name in ('render_cut.py', 'movie.py', 'packed.py'):
-        path = layout.root / 'engine' / name
-        if not path.is_file() or path.resolve() != path:
-            raise RefusedError(f'restore the live engine/{name} before using this episode')
-
-
 def movie_command(mode, *args):
     """Movie selection belongs to Corner, independent of the episode's render script."""
     return [*MOVIE_ENTRY, mode, *args]
@@ -74,8 +58,8 @@ def movie_command(mode, *args):
 
 def run(args, ctx):
     n, mode, key = args.episode, args.verb, args.target
-    if bool(key) != (mode in ('actor', 'shot', 'preview')) or (key and not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9-]*', key)):
-        raise UsageError('supply one ID for shot, actor or preview only')
+    if bool(key) != (mode in ('actor', 'shot', 'preview', 'take')) or (key and not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9-]*', key)):
+        raise UsageError('supply one ID for shot, actor, take or preview only')
     if mode == 'actions':
         engine = ctx.project_root / 'engine'
         if not (engine / 'gestures.py').is_file():
@@ -92,8 +76,10 @@ def run(args, ctx):
         raise RefusedError('use an active unlinked episode')
     if not (layout.next / 'cues.json').is_file():
         raise RefusedError('missing next/cues.json', next_hint=f'corner fork {n}')
+    wiring(layout)
+    if mode in ('take', 'takes'):
+        return takes(layout, n, key)
     if mode in ('compile', 'preview'):
-        wiring(layout)
         if (layout.release / 'approval.json').exists() or (layout.next/'release/approval.json').exists():
             raise RefusedError('episode already approved')
         command = (['sh', 'next/run', 'next/prepare.py'] if mode == 'compile'
@@ -122,3 +108,34 @@ def run(args, ctx):
     lines.extend(f"{k} {v['actor']} {v['action']} [{v['start']},{v['end']}) peak={v['peak']}"
                  for k, v in data['beats'].items())
     return Result(cmd=NAME, summary=[shorten(line, 190, placeholder=' … (--json)') for line in lines], data=data)
+
+
+def takes(layout, n, key):
+    path = layout.checks/'night/options.json'
+    if not path.is_file():
+        raise RefusedError('missing audition', next_hint=f'corner build {n} voices')
+    bank = json.loads(path.read_bytes())
+    if key and key not in bank:
+        raise UsageError(f'unknown line {key}')
+    lines, items = [], {}
+    for name, options in bank.items():
+        if key and name != key:
+            continue
+        items[name] = []
+        for i, item in enumerate(options):
+            e = item['event']
+            words = lambda t: re.sub(r'[\W_]', '', t.casefold())
+            flag = words(item['heard']) != words(e['text'])
+            items[name].append(dict(index=i, frames=e['end'], db=item['db'], pitch=item['pitch'],
+                                    heard=item['heard'], inspect=flag, clip=item['clip'], sha256=e['sha256']))
+            if key:
+                lines.append(f"{i} {e['end']}f {item['db']}dB pitch {item['pitch']} Hz "
+                             + shorten(item['heard'], 80) + ' • ' + item['clip'])
+        if not key:
+            lines.append(name+' '+ ' / '.join(f"{r['index']}={r['frames']}f {r['db']}dB"
+                         + ('*' if r['inspect'] else '') for r in items[name]))
+    if not key:
+        pairs = ['  |  '.join(lines[i:i+2]) for i in range(0, len(lines), 2)]
+        lines = ['* transcript differs • corner direct %s take ID' % n] + pairs[:12] + (
+            ['All lines in --json'] if len(pairs)>12 else [])
+    return Result(cmd=NAME, episode=n, summary=[shorten(line,180) for line in lines], data=dict(takes=items))

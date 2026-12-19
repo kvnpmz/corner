@@ -91,6 +91,12 @@ def inputs():
 
 def fingerprint():
     paths = set(map(Path, inputs())) - {HERE / "candidate.srt"}
+    # Non-code media, rig assets and release wiring affect what a pass proves.
+    for tree in (Path("library/cast"), HERE / "media", HERE / "characters"):
+        paths.update(p for p in tree.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+    for p in (HERE / "release.toml", HERE / "verify-inputs.toml", Path("kit/glb.py")):
+        if p.is_file():
+            paths.add(p)
     for tree in (Path("engine"), HERE):
         for p in tree.rglob("*"):
             if (p.is_file() and not {"work", "checks", "versions", "release", "__pycache__"}.intersection(p.parts)
@@ -255,7 +261,9 @@ def verify():
 
 
 def binding():
-    return dict(direction=sound.digest(HERE / RECEIPT), mix=sound.digest(HERE / "audio/mix.wav"))
+    from soundstage import FILES
+    return dict(direction=sound.digest(HERE / RECEIPT), mix=sound.digest(HERE / "audio/mix.wav"),
+                stems={k: sound.digest(HERE / f"audio/{k}.wav") for k in FILES if k != "mix"})
 
 
 def prepared():
@@ -326,7 +334,8 @@ def main(mode="compile", *args):
             report = read(HERE / "checks/render.json")
             check_pipeline(report.get("pipeline"), read(HERE / "shots.json")["frames"])
             require(report.get("direction") == binding()["direction"] and report.get("audio") == binding()["mix"]
-                    and report["movie"] == sound.digest(HERE / "candidate.mp4"), "candidate", "render again")
+                    and report["movie"] == sound.digest(HERE / "candidate.mp4")
+                    and (not args or report["movie"] == sound.digest(args[0])), "candidate", "render again")
         elif mode == "preview":
             prepared()
             preview(*args)

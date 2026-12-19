@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import preflight, releaselib, repairs, verifycache, verifyplan
+from . import production, preflight, releaselib, repairs, verifycache, verifyplan
 from .config import load_config
 from .errors import CornerError
 from .util import iso_utc, utc_stamp
@@ -124,6 +124,7 @@ def main(argv=None):
     parser.add_argument('--project', required=True)
     parser.add_argument('--episode', type=int, required=True)
     parser.add_argument('--groups', default='all')
+    parser.add_argument('--candidate-build', action='store_true')
     parser.add_argument('--changed', action='store_true')
     args = parser.parse_args(argv)
 
@@ -143,7 +144,9 @@ def main(argv=None):
     limit = int(cfg['verify'].get('excerpt_lines', 8))
     timeout = int(cfg['verify'].get('step_timeout_seconds', 1800))
     started = time.time()
-    plan = verifyplan.build(cfg, root, n, groups)
+    if args.candidate_build and (n < 18 or groups != list(verifyplan.GROUPS) or args.changed):
+        parser.error('candidate builds require all groups and fresh checks')
+    plan = verifyplan.build(cfg, root, n, groups, candidate_build=args.candidate_build)
     steps = plan['steps']
     vals = repairs.values(n, None, root, cfg['project']['venv_python'])
     report = {
@@ -155,12 +158,25 @@ def main(argv=None):
     for step in steps:
         report['steps'].append({k: step[k] for k in ('index', 'group', 'name', 'kind', 'argv', 'skip')}
                                | {'status': 'pending'})
+    certify = n >= 18 and not args.changed and {'standard','episode'} <= set(groups)
+    full = 'release' in groups
+    if certify:
+        production.receipt(root, False).unlink(missing_ok=True)
+        if full:
+            production.receipt(root, True).unlink(missing_ok=True)
     write_json(report_path, report)
     env = step_env(cfg)
     cache = verifycache.Reuse(cfg, root, n, env)
     if cache.warning:
         report['notes'].append(cache.warning)
 
+    initial = None
+    if certify:
+        try:
+            production.wiring(Layout(root))
+            initial = production.sources(root)
+        except (CornerError, OSError, ValueError, TypeError, KeyError):
+            pass  # Let direction-ready give the specific diagnosis.
     for step, record in zip(steps, report['steps']):
         label = f"{step['index']}/{len(steps)} {step['group']} {step['name']}"
         if step['skip']:
@@ -182,7 +198,7 @@ def main(argv=None):
         if step['kind'] == 'preflight':
             t0 = time.monotonic()
             try:
-                result = preflight.run(cfg, root, n, skip=('lock',))
+                result = preflight.run(cfg, root, n, skip=('lock','production'))
             except CornerError as exc:
                 result = {'ok': False, 'findings': [{'key': 'preflight-error', 'level': 'fail',
                                                      'message': str(exc)}], 'sha': None}
@@ -253,6 +269,30 @@ def main(argv=None):
         report['failed'] = {k: step[k] for k in ('index', 'group', 'name')}
         break
 
+    if certify and not report['failed']:
+        try:
+            if not initial or initial != production.sources(root):
+                raise ValueError('inputs changed during verification, rerun prep')
+            movie = production.file_hash(root, 'next/candidate.mp4') if full else None
+            if full and report.get('sha') != movie:
+                raise ValueError('candidate changed during verification')
+            index = dict(episode=n, sha256=movie, sources=initial, verified=iso_utc(),
+                         passed=[s['name'] for s in report['steps'] if s['status']=='pass'],
+                         evidence=production.evidence(root, movie))
+            write_json(production.receipt(root, full), index)
+            production.proof(root, full)
+            if full:
+                write_json(production.receipt(root, False), dict(index, sha256=None,
+                           evidence=production.evidence(root, None)))
+        except (CornerError, OSError, ValueError, KeyError, TypeError) as exc:
+            production.receipt(root, full).unlink(missing_ok=True)
+            report['total'] += 1
+            report['failed'] = dict(index=report['total'], group=groups[-1], name='evidence')
+            report['steps'].append(dict(report['failed'], status='fail', reason=str(exc)))
+            print(f'FAIL evidence {exc}', flush=True)
+    if certify and report['failed']:
+        # An older successful cut cannot outrank a newer failed verification.
+        production.receipt(root, True).unlink(missing_ok=True)
     report['state'] = 'done'
     report['result'] = 'fail' if report['failed'] else 'ok'
     report['ended'] = iso_utc()

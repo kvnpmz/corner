@@ -17,7 +17,7 @@ from .util import SHA_RE, sha256_file, sidecar_parts
 
 SIDECAR_RE = re.compile(r'([0-9a-f]{64})  (.+)')
 PROBES = ('state', 'lock', 'candidate', 'master', 'config', 'wrapper', 'engine',
-          'checker', 'reviews', 'delivery', 'guide-draft')
+          'checker', 'reviews', 'delivery', 'guide-draft', 'production')
 
 
 class Finding:
@@ -203,6 +203,8 @@ class Preflight:
             report = json.loads(checked('next/checks/render.json').read_bytes())
             match('next/direction.json', prepared['direction'])
             match('next/audio/mix.wav', prepared['mix'])
+            for stem in ('dialogue','atmosphere','foley','music','premix'):
+                match(f'next/audio/{stem}.wav', prepared['stems'][stem])
             if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
                     or report['audio'] != prepared['mix']):
                 raise ValueError('render predates the current edit or mix')
@@ -226,6 +228,14 @@ class Preflight:
             self.fail('direction-stale', f'candidate directions need attention: {exc}',
                       fixes=[f'corner build {self.n} prep', f'corner verify {self.n} --only standard,episode',
                              f'corner build {self.n} candidate', f'corner verify {self.n}'])
+
+    def p_production(self):
+        if self.n >= 18 and self.candidate_sha:
+            from .production import proof
+            try:
+                proof(self.root)
+            except CornerError as exc:
+                self.fail('production-stale', str(exc), fixes=[f'corner verify {self.n}'])
 
     def p_master(self):
         master = self.layout.film(self.n)

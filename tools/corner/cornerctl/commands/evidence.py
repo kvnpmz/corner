@@ -125,6 +125,19 @@ def run(args, ctx):
     clip = movie.Movie(args, ctx)
     clip.lines.append('SHA-256 ' + clip.sha)
     _audio(clip, args.check_audio)
+    if args.episode >= 18 and clip.path == clip.candidate and args.archive_iteration is None:
+        from ..production import proof
+        index = proof(ctx.project_root)
+        folder = clip.layout.checks
+        audio = movie.read(folder/'audio-review.json')
+        shots = movie.read(folder/'matched.json')
+        poses = movie.read(folder/'poses/validation.json')
+        clip.files['index'] = 'next/checks/evidence-index.json'
+        clip.data['production'] = dict(passed=index['passed'], inspect=audio['inspect'],
+                                       poses=poses['poses'], matched=len(shots['frames']))
+        clip.lines.extend([f"{len(index['passed'])} checks, {poses['poses']} posed imports, "
+                           f"{len(shots['frames'])} matched frames • {clip.files['index']}",
+                           'Listen again • ' + (', '.join(audio['inspect'])[:170] or 'no flagged lines')])
     clip.lines.append('Review evidence only • still inspect motion and listen to the encode')
     if args.snapshot is not None or args.archive_iteration is not None:
         _save(clip, args)

@@ -207,6 +207,12 @@ def _detect(n, ctx):
         stage = 'releasing'
     elif candidate_ok and (agent is None or agent.get('complete')):
         stage = 'candidate-ready'
+        if n >= 18:
+            from ..production import proof, RefusedError
+            try:
+                proof(project)
+            except RefusedError:
+                stage = 'in-production'
     elif procs:
         stage = 'building'
     elif part_dir.is_dir() and any(part_dir.glob('*.py')):
@@ -226,6 +232,9 @@ def _detect(n, ctx):
 
 
 def _next_hint(n, project, stage, verify=None):
+    if n >= 18 and stage in ('candidate-ready', 'in-production'):
+        from ..production import next_step
+        return next_step(project, n)
     if verify and verify.get('development') and stage not in ('released', 'releasing'):
         if verify.get('result') == 'fail':
             return f'fix the verify failure: corner verify {n} --changed'
@@ -484,7 +493,7 @@ def _brief(n, ctx, state):
     next_hint = _next_hint(n, project, stage, verify)
     if job:
         next_hint = _job_hint(n, job)
-    elif verify and not verify['development'] and verify.get('result') == 'fail' and stage != 'released':
+    elif verify and not verify['development'] and verify.get('result') == 'fail' and stage != 'released' and n < 18:
         next_hint = f"fix the verify failure: corner verify {n}"
     data['next_hint'] = next_hint
     summary = [' • '.join(head)]

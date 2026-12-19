@@ -11,6 +11,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+from .. import production
 from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import EnvError, RefusedError, UsageError
@@ -27,7 +28,8 @@ REGISTRY_LINE = re.compile(r'registry\._registered|registry\.register\(')
 VERIFY_KEYS = ('checker', 'checker_shared', 'video_check', 'video_check_deep', 'pass_prefix',
                )
 DIRECT = TOOL_ROOT / 'templates/direct'
-STARTERS = ('cues.json', 'blocking.py', 'board.py', 'prepare.py', 'play.py', 'table_render.py')
+STARTERS = ('cues.json', 'blocking.py', 'board.py', 'prepare.py', 'play.py', 'table_render.py',
+            'readings.py', 'roster.py', 'mix.py', 'craft.py', 'voices.json', 'proof.py')
 
 
 def add_arguments(parser):
@@ -158,7 +160,7 @@ def _plan(ctx, n, m):
         if (Path(dst).parent != Path('next') or name not in
                 ('build.sh', 'run', 'storage.py', 'verify-inputs.toml', 'release.toml')):
             raise RefusedError(f'unsafe wiring path {dst}, story files are never forked')
-        if n >= 18 and name == 'run':
+        if n >= 18 and name in ('run', 'build.sh', 'verify-inputs.toml'):
             src = DIRECT / name
         elif m <= 16:
             src = (folder / f'build_part{m}.sh' if name == 'build.sh'
@@ -258,39 +260,11 @@ def run(args, ctx):
             src = Path(item['src'])
             dst = layout.root / item['dst']
             text = src.read_text() if src.parent == DIRECT else _wiring(src, dst.name, m, n)
-            if n >= 18 and dst.name == 'build.sh' and '# Directed scene v1' not in text:
-                marker = 'case ${1:-candidate} in'
-                if marker not in text:
-                    raise RefusedError('unrecognized build wrapper, use --from 17')
-                guard = (DIRECT / 'guard.sh').read_text()
-                # The shared entry point owns the old Part 17 movie cases, including
-                # checks, listening and the sidecar. Leave no serial example in a fresh fork.
-                if m == 17:
-                    before, start, rest = text.partition('\nworkprint|look)\n')
-                    block, end, after = rest.partition('  sha256sum -c "$o/candidate.sha256" ;;\n')
-                    if start and end and block.count('run next/table_render.py') == 2:
-                        text = before + '\n' + after
-                        guard = (f'if [[ ${{1:-candidate}} == candidate ]]; then test ! -f films/part{n}.mp4; fi\n'
-                                 + guard)
-                text = text.replace(marker, guard + '\n' + marker, 1)
-                text += """
-if [[ ${1:-candidate} == prep ]]; then
-  run next/prepare.py verify
-  run next/prepare.py mixed
-fi
-"""
+            if n >= 18 and dst.name == 'build.sh':
+                text = text.replace('@N@', str(n))
             if n >= 18 and dst.name == 'release.toml':
-                existing = tomllib.loads(text).get('verify', {}).get('reviews', [])
-                for mode, suffix in [('verify', ''), ('candidate', ', "{master}"')]:
-                    name = f'direction-{mode}'
-                    if not any(r['name'] == name for r in existing):
-                        text += f"""
-[[verify.reviews]]
-name = "{name}"
-script = "next/prepare.py"
-required = true
-command = ["sh", "next/run", "next/prepare.py", "{mode}"{suffix}]
-"""
+                data = production.release_config(tomllib.loads(text), m <= 17)
+                text = sanitise_release(data, m, n)[0]
             files.append((dst, text, src.stat().st_mode & 0o777))
     if not args.dry_run:
         for dst, text, mode in files:
@@ -303,24 +277,24 @@ command = ["sh", "next/run", "next/prepare.py", "{mode}"{suffix}]
     wanted = sorted({name for _, text, _ in files for name in SCRIPT_REF.findall(text)
                      if not (layout.root / name).exists() and name not in {i['dst'] for i in plan}})
     if n >= 18:
-        wanted.extend(p for p in ('next/staging.py', 'next/roster.py')
+        wanted.extend(p for p in ('next/staging.py',)
                       if p not in wanted and not (layout.root / p).exists())
     lines = [f"fork {n} from {m}" + (" (dry-run)" if args.dry_run else "")]
     for item in plan:
-        if item['action'] == 'new':
+        if item['action'] == 'new' or (n >= 18 and item['dst'][5:] in STARTERS):
             continue
         line = f"{item['action']:5} {item['dst']}"
         src = Path(item['src'])
         if item['action'] == 'copy' and src.parent == DIRECT:
             line += f" from {src.relative_to(TOOL_ROOT)}"
         lines.append(line)
-    if any(i['action'] == 'new' for i in plan):
-        lines.append('new   scene wiring • engine movie pipeline • edit next/cues.json, see corner help direct')
+    if n >= 18:
+        lines.append('new   directed production • edit SCRIPT.md, voices.json, cues.json, mix.py and craft.py • see PRODUCTION.md')
     lines.extend(f'edit  {s}' for s in points)
     if wanted:
-        lines.append(f'Write {len(wanted)} episode scripts including ' +
+        lines.append(f'Write {len(wanted)} episode script' + ('s' if len(wanted) != 1 else '') + ' including ' +
                      ', '.join(Path(w).name for w in wanted[:5]))
-    nxt = f'corner fork {n} --from {m}' if args.dry_run else f'corner verify {n} --dry-run'
+    nxt = f'corner fork {n} --from {m}' if args.dry_run else (f'corner status {n} --brief' if n >= 18 else f'corner verify {n} --dry-run')
     lines.append('NEXT ' + nxt)
     data = dict(plan=plan, edit_points=points, todo=wanted, dry_run=args.dry_run)
     return Result(cmd=NAME, episode=n, summary=lines, next=[nxt], data=data,

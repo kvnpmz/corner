@@ -7,8 +7,8 @@ episode   the episode's other next/test_*.py files, then the reviews its release
 release   the read-only release preflight, then the release engine check on the
           candidate with the live engine.
 
-Nothing here restricts what an episode contains: absent scripts are skipped, and the
-episode decides its own tests and reviews.
+Directed builds run the engine decode before screening and the preflight last.
+Episodes can extend the required shared checks with tests and additional reviews.
 """
 
 from .config import Layout
@@ -44,7 +44,7 @@ def _fill(template, values):
     return text
 
 
-def build(cfg, root, n, groups):
+def build(cfg, root, n, groups, *, candidate_build=False):
     """Return {'steps': [...], 'notes': [...], 'candidate': rel, 'have_candidate': bool}."""
     root = Path(root).resolve()
     layout = Layout(root)
@@ -94,7 +94,8 @@ def build(cfg, root, n, groups):
             script = f'{part}/{test}.py'
             argv = [_fill(t, {'n': n, 'script': script}) for t in vcfg['script_command']]
             skip = None if (root / script).is_file() else 'absent'
-            steps.append(_step('standard', test, argv, skip=skip))
+            if not (directed and skip):
+                steps.append(_step('standard', test, argv, skip=skip))
 
     if 'episode' in groups:
         standard = set(vcfg.get('standard_tests', []))
@@ -107,20 +108,32 @@ def build(cfg, root, n, groups):
             steps.append(_step('episode', path.stem, argv))
         for review in (rcfg or {}).get('verify', {}).get('reviews', []):
             name = f"review-{review.get('name', 'unnamed')}"
-            # An earlier candidate can still be on disk while checking new directions for a re-render.
-            # Bind the movie during the full check and Tier 2, never waive a pre-existing review.
-            if (directed and name == 'review-direction-candidate' and 'release' not in groups
-                    and review.get('command') == ['sh', 'next/run', 'next/prepare.py', 'candidate', '{master}']):
-                continue
             script = _fill(review.get('script') or '', values)
             tokens = list(review.get('command') or [])
+            missing = bool(script and not (root / script).is_file())
+            required = directed and review.get('required')
+            # An older edit may still be on disk. Validate required files now,
+            # and run the movie-dependent reviews on the new cut only.
+            if (directed and 'release' not in groups and any('{master}' in t for t in tokens)
+                    and not (missing and required)):
+                continue
             argv = [_fill(t, values) for t in tokens]
             skip = None
-            if script and not (root / script).is_file():
-                skip = 'absent'
+            blocked = None
+            if missing:
+                if required:
+                    blocked = dict(key='review-missing', level='fail',
+                                   message=f'restore required review {script}')
+                else:
+                    skip = 'absent'
             elif any('{master}' in t for t in tokens) and not have_candidate:
                 skip = f'needs {candidate}'
-            steps.append(_step('episode', name, argv, skip=skip))
+            steps.append(_step('episode', name, argv, skip=skip, blocked=blocked))
+
+    if directed and 'episode' not in groups and 'standard' in groups:
+        from .production import REVIEWS
+        for name in ('direction-verify', 'production-gates', 'production-models'):
+            steps.append(_step('standard', 'review-'+name, REVIEWS[name]))
 
     if 'release' in groups:
         if directed and have_candidate:
@@ -133,11 +146,18 @@ def build(cfg, root, n, groups):
         skip = None if have_candidate else f'needs {candidate}'
         steps.append(_step('release', 'engine-check', argv, skip=skip))
 
+    if directed and 'release' in groups and 'episode' in groups:
+        # Use fresh decode results for the reviews, even on a standalone retry.
+        engine = steps.pop()
+        steps.insert(next((i for i,s in enumerate(steps) if s['name']=='review-delivery-encode'), 1), engine)
+        if candidate_build:
+            steps.insert(-1, _step('release','candidate-sidecar',
+                                  ['sh','next/run','engine/production.py','sidecar']))
     seen = {}
     unique = []
     for step in steps:
         key = tuple(step['argv']) if step['kind'] == 'command' else None
-        if key and key in seen:
+        if key and key in seen and not step['blocked']:
             notes.append(f"{step['group']}/{step['name']} runs the same command as {seen[key]}")
             continue
         if key:

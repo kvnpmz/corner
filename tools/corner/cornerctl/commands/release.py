@@ -103,6 +103,13 @@ def run_raw(raw_args, ctx, json_mode=False, quiet=False, project_override=None):
     if '--preflight' in raw_args:
         args = _preflight_args(raw_args)
         return emit(ctx, preflight_result(ctx, args.episode, args.sha))
+    n = _guess_episode(raw_args)
+    if n and n >= 18 and '--status' not in raw_args and '--dry-run' not in raw_args and (
+            '--sha' in raw_args or any(t.startswith('--sha=') for t in raw_args)):
+        from ..production import Layout, proof
+        layout = Layout(ctx.project_root)
+        if not layout.film(n).exists() and not (layout.release/'approval.json').exists():
+            proof(ctx.project_root)
     tool = Path(ctx.cfg['project']['release_tool'])
     if not tool.is_file():
         raise EnvError(f'corner-release tool not found: {tool}')

@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,7 @@ from unittest.mock import patch
 import numpy as np
 from scipy.io import wavfile
 
-from common import TOOLS
+from common import CornerTestCase, TOOLS
 
 ENGINE = TOOLS.parents[1] / "corner/engine"
 sys.path.insert(0, str(ENGINE))
@@ -23,6 +24,131 @@ import screening
 import sound
 import soundstage
 import voicebank
+
+
+class Wiring(CornerTestCase):
+    def setUp(self):
+        super().setUp()
+        src = self.tmp / "archive/corner/part17"
+        src.mkdir(parents=True)
+        for name in ("storage.py", "release.toml"):
+            shutil.copy2(TOOLS.parents[1] / "archive/corner/part17" / name, src / name)
+        shutil.copytree(ENGINE, self.project / "engine")
+        self.ep = self.project / "next"
+        self.assertEqual(self.run_cli("fork", 917, "--from", 17).returncode, 0)
+
+    def test_forced_reviews_and_probes(self):
+        proc, plan = self.run_json("verify", 917, "--dry-run")
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        steps = {s["name"]: s for s in plan["plan"]}
+        for name in (
+            "review-production-gates",
+            "review-production-models",
+            "review-production-screen",
+            "review-direction-verify",
+            "review-direction-candidate",
+            "review-delivery-encode",
+        ):
+            self.assertIn(name, steps)
+        for name in ("video-normal", "video-deep"):
+            self.assertIn("--force", steps[name]["argv"])
+        self.assertIn("--deep", steps["video-deep"]["argv"])
+        self.assertFalse((self.ep / "checks").exists())
+        path = self.ep / "release.toml"
+        original = path.read_text()
+        for edit in (
+            "--force",
+            "production-screen",
+            "production-models",
+            "production-gates",
+            "direction-verify",
+            "delivery-encode",
+            "required = true",
+        ):
+            path.write_text(
+                original.replace(edit, "disabled" if edit != "required = true" else "required = false")
+            )
+            proc = self.run_cli("build", 917, "candidate", "--dry-run")
+            self.assertEqual(proc.returncode, 3, proc.stdout)
+            self.assertIn("release.toml", proc.stdout)
+
+    def test_additional_review_is_required_even_if_a_previous_movie_exists(self):
+        (self.ep / "candidate.mp4").touch()
+        path = self.ep / "release.toml"
+        with path.open("a") as out:
+            out.write("""
+[[verify.reviews]]
+name = "clearance"
+required = true
+script = "next/clearance.py"
+command = ["sh", "next/run", "next/clearance.py", "{master}"]
+""")
+        def plan(*args):
+            proc, data = self.run_json("verify", 917, *args, "--dry-run")
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+            return {row["name"]: row for row in data["plan"]}
+
+        self.assertEqual(plan("--changed")["review-clearance"]["blocked"]["key"], "review-missing")
+        (self.ep / "clearance.py").touch()
+        self.assertNotIn("review-clearance", plan("--only", "standard,episode"))
+        self.assertIn("review-clearance", plan())
+        self.assertIn("review-production-screen", plan())
+
+    def test_production_and_iteration_kickoffs(self):
+        for args in [("produce",917), ("iterate",917,"--notes","change the timing")]:
+            result = self.run_cli("prompt", *args)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            for expected in ["PRODUCTION.md","DIRECTING.md","voices.json","craft.py","corner status 917"]:
+                self.assertIn(expected, result.stdout)
+
+    def test_fork_16_uses_same_checks(self):
+        src = self.tmp / "archive/corner/part16/part16"
+        src.mkdir(parents=True)
+        for name in ("storage.py", "release.toml"):
+            shutil.copy2(TOOLS.parents[1]/"archive/corner/part16/part16"/name,src/name)
+        self.ep.rename(self.project/"previous")
+        result = self.run_cli("fork", 916, "--from", 16)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        proc, data = self.run_json("verify", 916, "--dry-run")
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        reviews = [r["name"] for r in data["plan"] if r["name"].startswith("review-")]
+        self.assertIn("review-production-models",reviews)
+        self.assertIn("review-production-screen",reviews)
+        self.assertNotIn("review-eyes",reviews)
+        self.assertEqual(len(reviews),6)
+        self.assertFalse((self.ep/"SCRIPT.md").exists())
+
+    def test_preserve_and_refuse(self):
+        for name in ("roster.py", "readings.py", "build.sh"):
+            path = self.ep / name
+            original = path.read_bytes()
+            path.write_text("exit 0\n")
+            self.assertEqual(self.run_cli("fork", 917, "--from", 17).returncode, 0)
+            self.assertEqual(path.read_text(), "exit 0\n")
+            self.assertEqual(self.run_cli("verify", 917, "--dry-run").returncode, 3)
+            path.write_bytes(original)
+
+    def test_no_approval_from_sidecar_and_no_release_writes(self):
+        path = self.ep / "candidate.mp4"
+        path.write_bytes(b"fake")
+        sha = sound.digest(path)
+        (self.ep / "candidate.sha256").write_text(f"{sha}  next/candidate.mp4\n")
+        self.assertEqual(self.run_cli("gate", 917, "--sha", sha).returncode, 3)
+        self.assertEqual(self.run_cli("prompt", "release", 917, "--sha", sha).returncode, 3)
+        self.assertFalse((self.ep / "checks").exists())
+        lock = self.ep / "checks/release/approval.json"
+        lock.parent.mkdir(parents=True)
+        lock.write_text("{}")
+        for mode in ("voices", "approve", "prep", "workprint", "candidate", "models"):
+            self.assertEqual(self.run_cli("build", 917, mode).returncode, 3)
+        self.assertEqual(sound.digest(path), sha)
+        self.assertFalse((self.tmp / "locks").exists())
+
+    def test_status_is_read_only(self):
+        self.assertIn("SCRIPT.md", self.run_cli("status", 917, "--brief").stdout)
+        (self.ep / "SCRIPT.md").write_text("**G / line** Hello!")
+        self.assertIn("build 917 voices", self.run_cli("status", 917, "--brief").stdout)
+        self.assertFalse((self.ep / "checks").exists())
 
 
 class Cast(unittest.TestCase):

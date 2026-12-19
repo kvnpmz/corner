@@ -19,7 +19,7 @@ from .util import human_bytes, sidecar_parts, utc_stamp
 MOVIE_ENTRY = ['sh', 'next/run', 'engine/render_cut.py']
 
 DIGEST_PATTERNS = [
-    re.compile(r'^(PASS|FAIL)\b'),
+    re.compile(r'^(PASS|FAIL|VERIFY)\b'),
     re.compile(r'Traceback'),
     re.compile(r'Error|AssertionError'),
     re.compile(r'^Encoded .* [0-9.]+$'),
@@ -188,6 +188,9 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
             head += ' (attached)'
         summary.append(head)
         digest = scan['digest']
+        if episode >= 18 and kind == 'build':
+            # Nested verification already emits one roll-up per pass.
+            digest = [(i, line) for i, line in digest if not re.match(r'^PASS \d+/\d+ ', line)]
         lines_left = budget - 1 - (1 if artifacts else 0)
         if digest:
             for _idx, text in digest[:max(0, lines_left)]:
@@ -199,7 +202,11 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
         if artifacts:
             parts = [f"{name} ({human_bytes(size)})" for name, size in artifacts.items()]
             summary.append('artifacts: ' + ', '.join(parts))
-        if kind == 'build':
+        if kind == 'build' and episode >= 18:
+            from .production import next_step
+            next_hints = [next_step(project, episode)]
+            summary = summary[:budget-1] + ['NEXT ' + next_hints[0]]
+        elif kind == 'build':
             next_hints = [f"corner prompt release {episode} --sha <sha>",
                           f"corner status {episode}"]
         else:
@@ -297,7 +304,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
         return (cmd or [])[:len(MOVIE_ENTRY)] == MOVIE_ENTRY
 
     def require_compatible(job):
-        if ('direct' in (kind, job.get('kind')) or movie(command) or movie(job.get('command'))) and (
+        if (episode >= 18 or 'direct' in (kind, job.get('kind')) or movie(command) or movie(job.get('command'))) and (
                 job.get('kind') != kind or job.get('command') != command or job.get('cwd') != str(project)):
             raise RefusedError('different job, attach to the same command',
                                next_hint=f'corner status {episode} --brief')
@@ -360,7 +367,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                 and int(prior.get('episode', -1)) == episode
                 and prior.get('kind') == kind
                 and (prior.get('mode') or '') == (mode or '')
-                and (not movie(command) or (prior.get('command') == command and prior.get('cwd') == str(project)))
+                and ((episode < 18 and not movie(command)) or (prior.get('command') == command and prior.get('cwd') == str(project)))
                 and not prior.get('reported')):
             log_path = prior.get('log') or ''
             return finish(prior, log_path, True)
