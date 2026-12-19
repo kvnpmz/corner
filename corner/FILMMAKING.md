@@ -1,8 +1,8 @@
 # The Corner • start here
 
-Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 18, “Hard Boiled”, is the latest released episode. Its card is `films/part18.md`. The sole live development engine is `engine/`. Work in `next/` and use `library/` for shared assets. Read the episode number from the heading of `next/EPISODE.md`.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 18, “Hard Boiled”, is the latest released episode. Its card is `films/part18.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
 
-**Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `next/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `PRODUCTION_RULES.md`.
+**Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `episodes/partN/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `CONTRACT.md`.
 
 ## Two separate sessions
 
@@ -12,11 +12,11 @@ For implementation, give that saved prompt to a fresh session. Apply the workspa
 
 ## Release gate
 
-Review and release are two tiers; the gate is the exact candidate SHA-256. Tier 1 may re-render `next/candidate.mp4` at the master resolution as often as needed. Every render rewrites `next/candidate.sha256` after both forced preflights and the full check. Present the candidate path, sidecar path and full SHA-256, then stop. Leave both guides untouched and keep findings in `next/checks/review-notes.txt`. Release stays locked until the user names that exact SHA-256 in chat. Silence, praise, approvals of earlier candidates or comments never authorize release. A comment starts another iteration, which re-renders, rewrites the hash and stops again.
+Review and release are two tiers; the gate is the exact candidate SHA-256. Tier 1 may re-render `episodes/partN/candidate.mp4` at the master resolution as often as needed. Every render rewrites `episodes/partN/candidate.sha256` after both forced preflights and the full check. Present the candidate path, sidecar path and full SHA-256, then stop. Leave both guides untouched and keep findings in `episodes/partN/checks/review-notes.txt`. Release stays locked until the user names that exact SHA-256 in chat. Silence, praise, approvals of earlier candidates or comments never authorize release. A comment starts another iteration, which re-renders, rewrites the hash and stops again.
 
-Commit the source before promotion. Follow Tier 2 in `PRODUCTION_RULES.md`. Repeat the read-only gate after approval and stop on any mismatch. Verification runs on the approved bytes.
+Commit the source before promotion. Follow Tier 2 in `CONTRACT.md`. Repeat the read-only gate after approval and stop on any mismatch. Verification runs on the approved bytes.
 
-**Exit 10 pauses for the guides.** Complete `next/EPISODE.md` (at most 15 lines) with title, source commit, paths, hash, frames, duration, cast, wardrobe, objects and owners, ending and continuation. Update Continuity facts below and `films/series-state.md`. Verify that only the episode number in the first sentence of `PLAN_NEXT.md` advanced. Resume with the same release command. It commits the movie, card and checks under `films/`, removes work and generated stills, then archives the sources in `../archive/corner/partN/`.
+**Exit 10 pauses for the guides.** Complete `episodes/partN/EPISODE.md` (at most 15 lines) with title, source commit, paths, hash, frames, duration, cast, wardrobe, objects and owners, ending and continuation. Update Continuity facts below. The series index and planning number are optional and independent of delivery. Resume with the same release command. It commits the movie, card and checks under `films/`, removes work and generated stills, then archives the sources in `../archive/corner/partN/`.
 
 ## Permanent opening rule
 
@@ -35,10 +35,10 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
 
 ### Iteration
 
-* From Part 18, after the map and Git check, run `corner fork N` and follow [DIRECTING.md](DIRECTING.md) and [PRODUCTION.md](PRODUCTION.md). Start the provisional board in `next/cues.json`. Let prep resolve the edit, cameras and acting from the locked readings. Preview one beat with `corner direct N preview ID`. Keep the generated player and use its live rows and lenses in episode staging.
+* Under directed-v1, after the map and Git check, run `corner fork N` and follow [DIRECTING.md](DIRECTING.md) and [CONTRACT.md](CONTRACT.md). Start the provisional board in `episodes/partN/cues.json`. Let prep resolve the edit, cameras and acting from the locked readings. Preview one beat with `corner direct N preview ID`. Keep the generated player and use its live rows and lenses in episode staging.
 
 * After the repo map, start with `corner inspect FILE.py --outline` and request `--symbol NAME` or `--changed` as needed.
-* Use `corner verify N --changed` during development. Follow `PRODUCTION_RULES.md` for fresh `--only standard,episode` before expensive renders and after relevant changes. This includes both forced probes. Require exit zero and explicit PASS. The candidate build runs full verification. `corner verify N` repeats it.
+* Use `corner verify N --changed` during development. Follow `CONTRACT.md` for fresh `--only standard,episode` before expensive renders and after relevant changes. This includes both forced probes. Require exit zero and explicit PASS. The candidate build runs full verification. `corner verify N` repeats it.
 * Use `corner review N --shot ID --sheet` or `--changes` for fixes. Read measurements with `corner evidence N --check-audio`. Before replacing a checked cut, `corner evidence N --archive-iteration LABEL` saves a comparison copy. Keep the required sources and notes separately. Still watch and listen through the entire encode.
 
 ## Executable map
@@ -50,8 +50,8 @@ Use `/workspace/venv/bin/python3` and the project engine. Reproduce an old episo
 | Need | Source |
 |---|---|
 | Run | Use the episode runner and release settings with the workspace Python environment. |
-| Cast | `engine/ensemble/`, `library/cast/` and `next/craft.py` for adapter overrides. Posed GLBs are inspection snapshots. |
-| Editorial | `engine/{voicebank,directed,soundstage}.py`, `next/{voices,cues}.json` and `next/mix.py`. Takes are keyed by engine version, voice, delivery and alternate. |
+| Cast | `engine/ensemble/`, `library/cast/` and `episodes/partN/craft.py` for adapter overrides. Posed GLBs are inspection snapshots. |
+| Editorial | `engine/{voicebank,directed,soundstage}.py`, `episodes/partN/{voices,cues}.json` and `episodes/partN/mix.py`. Takes are keyed by engine version, voice, delivery and alternate. |
 | Stage | `../archive/corner/part15/part15/{locations,room,play,table_render}.py`, `../archive/corner/part15/part15/characters/episode.glsl` and `engine/look.py` handle sets, contact, cameras, lighting and rendering. |
 | Review | `engine/{production,pose_checks,screening,check,presets}.py`. Verify live imports and avoid loading any engine module twice. |
 | Historical | `../archive/corner/part5/` preserves the original car and curb. Use ModernGL from the workspace environment. |

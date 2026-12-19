@@ -24,7 +24,7 @@ Tell a complete story in 50–60 seconds. Hard cap 1,800 frames at 30 fps. Let p
 
 {{last_image_payoff_and_what_must_stay_open}}
 
-Write next/SCRIPT.md before final blocking. Give lines and actions stable IDs. Board provisionally, audition, then conform once from samples. Track speaker, visible cast, action, expression, eyeline and camera independently.
+Write episodes/part{{N}}/SCRIPT.md before final blocking. Give lines and actions stable IDs. Board provisionally, audition, then conform once from samples. Track speaker, visible cast, action, expression, eyeline and camera independently.
 
 ### Continuity to inspect and honour
 
@@ -50,6 +50,6 @@ Study the moving sources and complete audio locally. Build original models and p
 
 ## Reusable production instructions
 
-Use the directed workflow from shot one. After the required reads and Git check, run `corner fork {{N}}` and read `DIRECTING.md` and `PRODUCTION.md`. Write `next/cues.json`, keep custom blocking in `next/blocking.py` and draw the compiled performance in `next/staging.py`. The CLI runs the parallel movie pipeline automatically. Open the graphics context in `stage` and pass `readback` through `draw`. Use `**actor / id** Caption` in SCRIPT.md, voices.json, the shared cast and the mix.py and craft.py hooks. Run `corner build {{N}} voices`, audition with `corner direct {{N}} take ID` and lock with `corner build {{N}} approve`. After locking takes use `corner build {{N}} prep` and `corner direct {{N}} preview ID`. Keep all independent checks. Review the workprint before the automatic candidate verification. Inspect `corner evidence {{N}} --check-audio` and the full movie.
+Use the directed workflow from shot one. After the required reads and Git check, run `corner fork {{N}}` and read `DIRECTING.md` and `CONTRACT.md`. Write `episodes/part{{N}}/cues.json`, keep custom blocking in `episodes/part{{N}}/blocking.py` and draw the compiled performance in `episodes/part{{N}}/staging.py`. The CLI runs the parallel movie pipeline automatically. Open the graphics context in `stage` and pass `readback` through `draw`. Use `**actor / id** Caption` in SCRIPT.md, voices.json, the shared cast and the mix.py and craft.py hooks. Run `corner build {{N}} voices`, audition with `corner direct {{N}} take ID` and lock with `corner build {{N}} approve`. After locking takes use `corner build {{N}} prep` and `corner direct {{N}} preview ID`. Keep all independent checks. Review the workprint before the automatic candidate verification. Inspect `corner evidence {{N}} --check-audio`, `corner ratchet {{N}}` and the full movie.
 
-Use `next/` for this episode and `library/` for shared assets. Check `next/EPISODE.md` for the episode number. Follow `/workspace/corner/PRODUCTION_RULES.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.
+Use `episodes/part{{N}}/` for this episode and `library/` for shared assets. Check `episodes/part{{N}}/EPISODE.md` for the episode number. Follow `/workspace/corner/CONTRACT.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.

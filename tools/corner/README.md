@@ -19,7 +19,7 @@ Install on PATH for every new shell or session:
     corner direct N takes|take ID               audition digest or one line's alternate takes
     corner direct N compile|preview ID             compile, or prep and render a beat
     corner build N MODE [ARGS...]              voices, approve, prep, models, workprint, candidate
-    corner check N [--deep]                    run video_check next --force as a job
+    corner check N [--deep]                    run video_check on the selected slot --force as a job
     corner check N --replay                    diagnose saved check cases without certifying
     corner inspect FILE.py [--symbol NAME]     bounded static source, outline, calls or diff
     corner verify N [--full | --changed]       fresh by default, --only GROUPS for a subset
@@ -51,14 +51,14 @@ flock on `/dev/shm/corner-locks/partN.lock`) and wait at most `--wait SECS`. Def
 prints `state=running` and a log path, exit 0. Rerun the same command to attach and keep waiting, or run
 `corner status N --brief`; use `--detach` to return immediately. If the tool kills the waiting CLI, the job
 keeps running and the next call collects its result once instead of starting it again. Logs are in
-`next/checks/cli/` (or `/dev/shm/corner-logs/`), and one event per command is appended to `events.jsonl`.
+`episodes/partN/checks/cli/` (or `/dev/shm/corner-logs/`), and one event per command is appended to `events.jsonl`.
 Only the digest and, on failure, a short excerpt are printed; full logs stay on disk.
 `corner release` is a thin pass-through: for long tier-2 steps use the `--detach` and `--status` flags
 to monitor progress. If a call is cut, rerun the same command to resume from unfinished state.
 
-## Production defaults from Part 18
+## Production defaults under directed-v1
 
-Start with [the production guide](../../corner/PRODUCTION.md). The CLI checks the shared
+Start with [the production guide](../../corner/CONTRACT.md). The CLI checks the shared
 entry points, forced probes and required reviews. `corner status N --brief` suggests the
 next step from the actual receipts. Set the cast, readings and timing in the scene and voice
 bank. Audition the takes and record picks and reasons before locking. Write the episode's
@@ -77,10 +77,10 @@ human decision. See [the production benchmark](PRODUCTION_TESTS.md).
 `corner verify N` runs three groups in one detached job and stops at the first failure.
 
 * standard: forced `video_check` normal and deep (the exact `[verify]` commands and PASS prefix
-  corner-release uses for this episode), then `next/{test_preflight,smoke,gates,exhaustive}.py`
+  corner-release uses for this episode), then `episodes/partN/{test_preflight,smoke,gates,exhaustive}.py`
   ([verify] standard_tests in `corner.toml`).
-* episode: the episode's other `next/test_*.py`, then the reviews its release config declares, run on
-  `next/candidate.mp4`.
+* episode: the episode's other `episodes/partN/test_*.py`, then the reviews its release config declares, run on
+  `episodes/partN/candidate.mp4`.
 * release: the release preflight below, then the release engine check on the candidate.
 
 Directed episodes check readiness first. Full verification runs the engine decode before the
@@ -95,7 +95,7 @@ the job log, and `corner status N --brief` shows the last verdict.
 
 ### Shared scene checks and optional episode constraints
 
-From Part 18, both checks automatically exercise generated scenes, the episode's
+Under directed-v1, both checks automatically exercise generated scenes, the episode's
 timing and gestures, cameras, mouth shapes and mix. Deep adds movie worker and
 pixel comparisons. Look for `scenes` and `retimed` on the PASS line even without
 an episode preflight file. See [the field guide](../video_check.md#automatic-checks-for-directed-episodes).
@@ -125,18 +125,18 @@ release groups and episodes in release. Run `corner verify N --only standard,epi
 expensive render and after relevant changes, then `corner verify N` (equivalently `--full`)
 on the checked candidate. These commands force both probes even after a development pass.
 
-An episode may opt deterministic scripts into reuse in `next/verify-inputs.toml`. Use the
+An episode may opt deterministic scripts into reuse in `episodes/partN/verify-inputs.toml`. Use the
 group and name from `corner verify N --dry-run --json`. For example, a test reading an
 external asset tree and writing a report could declare
 
     [checks."episode/test_props"]
-    inputs = ["next/media/props"]
-    outputs = ["next/checks/props.json"]
+    inputs = ["episodes/partN/media/props"]
+    outputs = ["episodes/partN/checks/props.json"]
     gpu = true
 
 Use project-relative files or directories, one or more inputs, and `outputs = []` for a
-test without outputs. Include every external dependency. The CLI adds `next/`, `engine/`,
-`next/build.sh`, command, interpreter and environment, plus EGL identity when requested.
+test without outputs. Include every external dependency. The CLI adds `episodes/partN/`, `engine/`,
+`episodes/partN/build.sh`, command, interpreter and environment, plus EGL identity when requested.
 Missing or linked inputs, changed reports and unknown declarations cause a rerun. Receipts
 in the configured cache are written only after a stable pass. Revisit declarations when
 changing dependencies and omit tests with live or untracked inputs. Review the inherited `verify-inputs.toml` after each fork.
@@ -164,9 +164,9 @@ matches in this file. Diffs use Git HEAD or `--base FILE.py`. Supply a previousl
     corner review N --changes --compare previous --sheet
     corner evidence N --snapshot second
 
-The default movie is `next/candidate.mp4`. Candidate bytes must match its sidecar.
+The default movie is `episodes/partN/candidate.mp4`. Candidate bytes must match its sidecar.
 Both commands accept `--movie` under the same episode output, `--board` instead of
-`next/shots.json`, and `--checks` for a different engine report. Use the board for that
+`episodes/partN/shots.json`, and `--checks` for a different engine report. Use the board for that
 edit, with contiguous zero-based `[start,end)` frames and unique shot IDs. Evidence
 requires a passing full decode for the movie SHA, shot count and frame count. Only review
 of an explicit preview can work without checks. A report describes recorded measurements.
@@ -187,8 +187,8 @@ later frame. `--json` includes ranges and shot IDs. Always inspect
 the whole movie and listen through the encode.
 
 Reports are read-only by default. `--snapshot LABEL` stores report text, JSON, board
-and checks in `next/checks/evidence/LABEL/`. Use `--archive-iteration LABEL` for a
-single comparison movie at `next/versions/LABEL.mp4`.
+and checks in `episodes/partN/checks/evidence/LABEL/`. Use `--archive-iteration LABEL` for a
+single comparison movie at `episodes/partN/versions/LABEL.mp4`.
 Both commands refuse existing labels.
 Preserve production inputs, creative notes and other evidence separately. Use `--dry-run`
 to preview paths without writes or decoding. These tools never approve or release.
@@ -208,7 +208,7 @@ Review and release approval remain separate.
 
 `corner release N --preflight [--sha SHA]` is read-only. It imports corner-release's own library and
 predicts its refusals for the current bytes: candidate and sidecar format, named or approved SHA, the
-live engine against `next/checks/candidate-engine.json` (real source edits fail; bytecode
+live engine against `episodes/partN/checks/candidate-engine.json` (real source edits fail; bytecode
 in `engine/` is only a warning), checker arguments, required scripts and delivery conflicts.
 Each finding prints the repair command
 with the real paths filled in, then `NEXT fix, then corner release N --preflight`.
@@ -223,7 +223,7 @@ wrong now. `corner explain` alone lists every key; `-` reads the text from stdin
 agent activity, and NEXT. `--brief --json` stays under 1.5 KB.
 
 `corner fork N` defaults to the latest released film. Use `--from M` to pick the source archive.
-The first line of `next/EPISODE.md` must start with `# Part N`. The fork creates the stub when absent.
+The first line of `episodes/partN/EPISODE.md` must start with `# Part N`. The fork creates the stub when absent.
 Earlier forks adapt the previous wrapper and runner. Directed forks preserve the storage
 guard, install the shared wrapper, runner, verification defaults and release reviews, and
 retain additional episode reviews for inspection. They never overwrite existing files.
@@ -233,7 +233,7 @@ worked example and episode hooks. Use `corner build N prep` after locking takes.
 edit a cue and run `corner direct N preview ID`. Compile and preview share the job lock, waiting,
 dry run and JSON contracts. Fresh verification checks the direction receipts. Prep saves
 declared dependencies and approved recordings in the episode for isolated rebuilds.
-For Part 18 onward, the CLI routes beat previews, workprints, looks and candidates directly
+Under directed-v1, the CLI routes beat previews, workprints, looks and candidates directly
 to `engine/render_cut.py`. It runs the wrapper's setup checks and calls `engine/movie.py`.
 The generated wrapper uses that same command. An episode's `table_render.py` cannot select
 another renderer. Keep custom work in the staging hooks described in Directing. Production
@@ -262,7 +262,7 @@ To reproduce a release, use a separate checkout of the recorded commit with loca
     corner verify 12
     corner release 12 --preflight
     corner explain "the live engine changed after the candidate was reviewed" --episode 12
-    corner gate 12 --sha "$(cut -d' ' -f1 next/candidate.sha256)"
+    corner gate 12 --sha "$(cut -d' ' -f1 episodes/partN/candidate.sha256)"
     corner status 12 --brief
     corner prompt release 12 --sha <approved SHA-256>
     corner release 12 --status
@@ -271,3 +271,9 @@ To reproduce a release, use a separate checkout of the recorded commit with loca
 Tabular data stays in `corner.toml`; command code lives in `cornerctl/commands/<name>.py`.
 The repair catalogue is `cornerctl/repairs.py`; the preflight probes are `cornerctl/preflight.py`.
 Tests: `/workspace/venv/bin/python3 -B -m unittest discover -s tests` (from this directory).
+
+## Parallel production
+
+Use `corner new` to claim the next free slot. `corner fork N --from M` claims exactly N. A conflicting claim fails. Each running job uses a separate per-episode lock. Rejoin with the exact arguments in the hint, including depth and subsets. Use `corner lint N --strict --json` for structural failures. Use `corner evidence N --check-archive` to check retained local bytes and `--check-delivery` for the tracked delivery. Milestone saves and reference comparisons have no approval authority.
+
+Use `corner prompt keep N` after delivery, `corner reference render` in isolation and `corner reference compare` to inspect the same shots. See the [contract](../../corner/CONTRACT.md), [style](../../corner/STYLE.md) and [history](../../corner/history/README.md).
