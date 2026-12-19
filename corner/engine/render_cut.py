@@ -63,7 +63,7 @@ def verification(full=False):
     root = Path.cwd()
     episode = re.match(r"^# Part ([1-9][0-9]*)\b", (HERE/"EPISODE.md").read_text())[1]
     if not full:
-        check = "from pathlib import Path; from cornerctl.production import proof; proof(Path.cwd(),False)"
+        check = "from pathlib import Path; from cornerctl.slot_guard import current; current(); from cornerctl.production import proof; proof(Path.cwd(),False)"
         if not subprocess.run([sys.executable, "-B", "-P", "-c", check], env=env,
                               stderr=subprocess.DEVNULL).returncode:
             print("PASS current forced pre-render checks", flush=True)

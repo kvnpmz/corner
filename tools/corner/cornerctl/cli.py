@@ -160,7 +160,7 @@ def main(argv=None):
         if name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
             layout = Layout(root)
             if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):
-                if name != 'evidence' or not args.check_delivery:
+                if name != 'evidence' or not (args.check_delivery or args.check_archive):
                     from .errors import RefusedError
                     raise RefusedError(f'part {ep_num} is released', next_hint=f'corner status {ep_num}')
             if ep_num and not layout.film(ep_num).exists():

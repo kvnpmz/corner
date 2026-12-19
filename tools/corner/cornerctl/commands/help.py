@@ -51,10 +51,7 @@ def run(args, ctx):
     entries = ctx.registry
     summary = [f"corner {VERSION} — {len(entries)} commands; corner help COMMAND for examples"]
     if not ctx.json_mode:
-        pairs = {'build': 'check', 'evidence': 'review', 'help': 'lint', 'metrics': 'ratchet', 'fork': 'direct'}
-        pairs.update({'status':'doctor', 'gate':'inspect', 'prompt':'new'})
-        if 'reference' in entries:
-            pairs['release']='reference'
+        pairs = {'build': 'check', 'evidence': 'review', 'help': 'lint', 'metrics': 'ratchet', 'fork': 'direct', 'new':'save', 'prompt':'inspect'}
         for name in sorted(entries):
             if name in pairs.values():
                 continue
@@ -65,7 +62,7 @@ def run(args, ctx):
             summary.append(line)
     data = {
         'version': VERSION,
-        'commands': [{'name': name, 'help': entries[name].HELP[:38]}
+        'commands': [{'name': name, 'help': entries[name].HELP}
                      for name in sorted(entries)],
         'output_contract': (
             'default <=15 lines (status <=20, metrics <=25), last line '

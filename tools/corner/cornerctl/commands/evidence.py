@@ -36,6 +36,7 @@ def add_arguments(parser):
     modes.add_argument('--snapshot', metavar='LABEL')
     modes.add_argument('--archive-iteration', metavar='LABEL')
     parser.add_argument('--check-audio', action='store_true')
+    parser.add_argument('--check-archive',action='store_true')
     parser.add_argument('--check-delivery', action='store_true')
     return parser
 
@@ -120,6 +121,15 @@ def _save(clip, args):
 
 
 def run(args, ctx):
+    if args.check_archive:
+        from ..durable import verify
+        from ..ratchet import read
+        layout=Layout(ctx.project_root)
+        result=_delivery(layout,args.episode)
+        archive=verify(layout,args.episode,read(layout.record(args.episode)))
+        result.summary.append(f"Local archive verified, {len(archive['files'])} durable entries")
+        result.data['archive_verified']=True
+        return result
     if args.check_delivery:
         return _delivery(Layout(ctx.project_root), args.episode)
     clip = movie.Movie(args, ctx)
@@ -132,7 +142,7 @@ def run(args, ctx):
         audio = movie.read(folder/'audio-review.json')
         shots = movie.read(folder/'matched.json')
         poses = movie.read(folder/'poses/validation.json')
-        clip.files['index'] = 'next/checks/evidence-index.json'
+        clip.files['index'] = clip.layout.relative+'/checks/evidence-index.json'
         clip.data['production'] = dict(passed=index['passed'], inspect=audio['inspect'],
                                        poses=poses['poses'], matched=len(shots['frames']))
         clip.lines.extend([f"{len(index['passed'])} checks, {poses['poses']} posed imports, "

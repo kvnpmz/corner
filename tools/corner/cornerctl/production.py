@@ -218,6 +218,18 @@ def proof(root, full=True):
                     "review-production-screen",
                 }
             )
+        from .config import load_config
+        from .verifyplan import build, GROUPS
+        from .ratchet import candidate_record, measure
+        n=layout.number()
+        cfg=load_config(root)
+        cfg['verify']['script_command']=['sh',layout.relative+'/run','{script}']
+        plan=build(cfg,root,n,list(GROUPS) if full else ['standard','episode'])
+        required.update(step['name'] for step in plan['steps'] if not step['skip'])
+        if full:
+            metrics, failures=measure(*candidate_record(layout,n),n)
+            if failures or metrics['sha256']!=movie:
+                raise ValueError(f'quality gate failed {failures}')
         if (
             index["episode"] != layout.number()
             or index["sha256"] != movie

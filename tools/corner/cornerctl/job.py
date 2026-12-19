@@ -110,6 +110,12 @@ def run(argv):
         'ended': ended,
         'secs': secs,
     }
+    if rc==0 and args.kind=='build' and args.mode in ('approve','prep','workprint','candidate'):
+        try:
+            from .saves import save
+            payload['milestone']=save(Path(args.cwd),args.episode,args.mode)
+        except Exception as exc:
+            payload['save_error']=str(exc)
     if error:
         payload['error'] = error
     try:

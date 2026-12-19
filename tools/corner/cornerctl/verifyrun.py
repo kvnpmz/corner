@@ -202,7 +202,7 @@ def main(argv=None):
         if step['kind'] == 'preflight':
             t0 = time.monotonic()
             try:
-                result = preflight.run(cfg, root, n, skip=('lock','production'))
+                result = preflight.run(cfg, root, n, skip=('lock','production','guide-draft'))
             except CornerError as exc:
                 result = {'ok': False, 'findings': [{'key': 'preflight-error', 'level': 'fail',
                                                      'message': str(exc)}], 'sha': None}

@@ -245,6 +245,13 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
         if len(summary) < budget:
             summary.append('NEXT ' + next_hints[0])
 
+    if job.get('save_error'):
+        retry = f'corner save {episode} {mode}'
+        summary = [f"Local save failed: {job['save_error']}", 'NEXT '+retry] + summary
+        next_hints.insert(0,retry)
+        code, token = 1, 'fail'
+    if job.get('milestone'):
+        summary.insert(1,'Local milestone '+job['milestone'])
     summary = summary[:budget]
     result = Result(cmd=kind, episode=episode, summary=summary, code=code,
                     token=token, artifacts={k: str(project / k) for k in artifacts},
