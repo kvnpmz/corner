@@ -1,0 +1,38 @@
+{
+  "actors.glsl": {
+    "sha256": "275397b3cde09e111d0d5f9b267a78c64912a47321d21fe7b6459d50da53203d",
+    "source": "archive/corner/part18/media/actors.glsl"
+  },
+  "cabin.npz": {
+    "sha256": "ff9cb5d3958ab3fd677cc62020cf056d9c25b885d1e74159aaa5448da382a1d7",
+    "source": "archive/corner/part18/media/cabin.npz"
+  },
+  "cast.npz": {
+    "sha256": "5847b0ad92c75e7151ef3a89fc272557763fefe135e0eec6d0f8375edb8f886d",
+    "source": "archive/corner/part18/media/cast.npz"
+  },
+  "coupe.glsl": {
+    "sha256": "38dc7b68386e6b5e96785156f3707714adc29575a50d1db03a4a25fe698c54b7",
+    "source": "archive/corner/part18/media/coupe.glsl"
+  },
+  "exterior.npz": {
+    "sha256": "e1e1bcb5e46fb979b9b718da693dfcb9e811c688b412466a508b7fe5d31ee05c",
+    "source": "archive/corner/part18/media/exterior.npz"
+  },
+  "maps.npz": {
+    "sha256": "24cb01a3ba2df510bf9b3cf99461d82344a59fb2701b2dd3ca08dc7bb4023023",
+    "source": "archive/corner/part18/media/maps.npz"
+  },
+  "pink_coupe.glb": {
+    "sha256": "e4a2f066241ad5d65e7cca4839b5d55c56c2445fe9635e5b376baf82684e2745",
+    "source": "archive/corner/part18/media/pink_coupe.glb"
+  },
+  "rig.json": {
+    "sha256": "0ed0e783eb823317e5791b56ef6699e1782acb2b285849a0210a88e7cde1fcab",
+    "source": "archive/corner/part18/media/rig.json"
+  },
+  "studio.glsl": {
+    "sha256": "92bce2b105d0eb91fe0a186c61a5078d10b1c67cdc224645c7b1ac69bd98d613",
+    "source": "archive/corner/part18/media/studio.glsl"
+  }
+}

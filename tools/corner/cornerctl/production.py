@@ -95,6 +95,8 @@ def sources(root):
     receipt, prepared = map(load, files)
     if result[files[0]] != prepared["direction"]:
         raise ValueError("stale direction")
+    from .inputs import verify
+    verify(root, Layout(root).next, receipt)
     inputs = dict(receipt["inputs"])
     for tree in (f"{Layout(root).relative}/media", f"{Layout(root).relative}/characters", "library/cast", "engine", Layout(root).relative):
         for path in (root / tree).rglob("*"):
@@ -257,7 +259,7 @@ def next_step(root, n):
         if not (here / "direction.json").is_file():
             return f"finish the scene and mix, then corner build {n} prep"
         sources(root)
-    except (ValueError, OSError, KeyError, AttributeError, TypeError):
+    except (ValueError, OSError, KeyError, AttributeError, TypeError, RefusedError):
         return f"corner build {n} prep • after any new takes, audition and lock them first"
     if not (here / "staging.py").is_file():
         return "write next/staging.py using DIRECTING.md, then preview one shot"

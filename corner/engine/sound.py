@@ -99,7 +99,13 @@ def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, deliv
             try:
                 sp.run([tool, voice, read, tmp, str(int(takekey(voice, read, alt)[:8], 16))], check=True)
                 wav(tmp)
-                os.link(tmp, path)
+                try:
+                    os.link(tmp, path)
+                except FileExistsError:
+                    if path.is_symlink() or not path.is_file():
+                        raise ValueError(f"invalid voice cache entry {path}")
+                    wav(path)
+                    hits += 1
             finally:
                 tmp.unlink(missing_ok=True)
         else:
