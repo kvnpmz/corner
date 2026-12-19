@@ -99,7 +99,8 @@ class Writer:
         return total
 
 def read(path):
-    raw = open(path, "rb").read()
+    with open(path, "rb") as stream:
+        raw = stream.read()
     assert raw[:4] == b"glTF"
     jlen, = struct.unpack("<I", raw[12:16])
     js = json.loads(raw[20:20 + jlen])

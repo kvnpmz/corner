@@ -20,6 +20,7 @@ During production, `next/` holds the prompt, script, code, audio, media, candida
 |---|---|
 | Follow the story | [Episode cards](films/), [series state](films/series-state.md), [last script](../archive/corner/part17/SCRIPT.md) |
 | Match the painted light | [Look pipeline](engine/look.py), [light](engine/light.glsl), [contact](engine/contact.glsl), [finish](engine/finish.glsl), [episode shader](../archive/corner/part15/part15/characters/episode.glsl) |
+| Stage Marv’s pistol in Part 18 | [Painted prop, hand animation, flash and sound](library/props/marv_pistol/README.md) · [Renderer adapter](engine/marv_pistol.py) |
 | Fit and dress the cast | [Roster](../archive/corner/part15/part15/roster.py), [characters](../archive/corner/part15/part15/characters/), [source rigs and maps](library/cast/), [Afterrain V4 control](../test/afterrain/v4/) |
 | Block and cut | [Locations](../archive/corner/part15/part15/locations.py), [board](../archive/corner/part15/part15/board.py), [acting](../archive/corner/part15/part15/acting.py), [playback](../archive/corner/part15/part15/play.py) |
 | Time dialogue and effects | [Readings](../archive/corner/part15/part15/readings.py), [conform](../archive/corner/part15/part15/prepare.py), [mixer](../archive/corner/part15/audio/mix_part15.py), [voice cache](library/vo/cache/) |

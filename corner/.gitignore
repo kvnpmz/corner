@@ -7,6 +7,10 @@
 /library/*
 !/library/cast/
 !/library/cast_sh2/
+!/library/props/
+/library/props/*
+!/library/props/marv_pistol/
+!/library/props/marv_pistol/sync.wav
 
 # iteration renders and probes; keep the code that made them
 /scratch/*
