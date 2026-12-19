@@ -1,4 +1,47 @@
-# The Corner • series state after Part 17
+# The Corner • series state after Part 18
+
+**Part 18, “Hard Boiled”** is a standalone comedy. Marv has mislaid the
+agency’s pink coupe. Forty minutes into a bus ride, the only other passenger
+left with Marv and Gus is a stranger eating boiled eggs. Marv calls Control
+for extraction. Gus accepts an egg and tucks it into his breast pocket.
+
+## The recount
+
+The driver orders everyone off. At the curb the stranger holds up his last
+egg. Gus counts “Twelve.” The stranger tosses it high above his open mouth.
+Marv fires once into open sky and the egg bursts. Nobody is hurt. The
+stranger waits, a few crumbs land on his shoulder and Gus revises the count
+to “Eleven.” Marv spots the pink NO PLNS coupe parked just ahead of the bus
+with a ticket under a wiper.
+
+At frame 1510 Gus cracks his own egg on the dashboard. The music stops.
+Marv says “Gus.” Gus replies “He was sharing.” In the final windshield
+two-shot, frames 1558–1671, Gus starts peeling on the left. On the right,
+Marv looks ahead, keeps his left hand on the wheel and touches his right
+earpiece with two fingers. His closing “Control.” at frames 1627–1641
+goes unanswered. A second of road sound, then a hard cut. These ranges
+include both endpoints.
+
+Both men are belted. Marv (Pocket jean) wears a midnight-blue rental
+tuxedo with a white shirt, black bow and red pocket square. Gus (Pocket
+javert) wears plum check over cream. The silent stranger in yolk yellow
+is never named. The driver (Phonon Delia) is heard only over the PA.
+The bus incident ends here. Earlier stories are unchanged.
+
+## Part 18 master and sources
+
+The master `films/part18.mp4` runs 55.733 seconds with 1,672 frames at
+30 fps, 28 shots and 18 timed cues. Its SHA-256 is
+`40ccc192822edff24d5926ed3a064a5f2addb1c5882992f848ece7a514c9f40d`.
+See `films/part18.md` and `films/part18.checks.json`.
+
+The script is `../archive/corner/part18/SCRIPT.md`. The captions are in
+`../archive/corner/part18/candidate.srt`. The original score, “Transfer”,
+is in `../archive/corner/part18/mix.py`. For a rebuild, use a separate
+checkout of source commit `9cf93d9f53e609bda08713f9efaacaace819f3bd`
+with the archived local inputs, `build.sh` and `release.toml`.
+
+## Part 17
 
 **Part 17, “Four Stars”** is a standalone comedy. Marv is a secret agent who
 drives rideshare to pay for gas. On the way home from the airport he asks Gus
