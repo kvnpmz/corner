@@ -268,7 +268,7 @@ def prepared():
 
 def preview(key):
     import play
-    import presets
+    from movie import encode as render_movie
     source = binding()
     play.data()
     beat = play.beats.get(key)
@@ -278,10 +278,9 @@ def preview(key):
     first, end = max(0, span["start"]-3), min(play.N, span["end"]+3)
     out = HERE / "work" / "detail" / f"{key}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
-    play.setup(360, 0)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         movie = Path(tmp) / "preview.mp4"
-        presets.encode(play.render, movie, 360, first, end, HERE / "audio/mix.wav", mode="clip")
+        render_movie(play, movie, 360, 0, first, end, HERE / "audio/mix.wav", mode="clip")
         load()
         require(source == binding(), key, "changed during preview, retry")
         movie.replace(out)

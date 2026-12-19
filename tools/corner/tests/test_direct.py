@@ -332,12 +332,27 @@ class DirectCLI(CornerTestCase):
             proc, data = self.run_json('prompt',name,18,*(['--notes','look'] if name=='iterate' else []))
             self.assertEqual(proc.returncode,0,proc.stdout)
             self.assertIn('next/cues.json',data['prompt'])
+            self.assertIn('movie pipeline',data['prompt'])
             self.assertIn('SHA-256',data['prompt'])
         proc, plan = self.run_json('verify',18,'--dry-run')
         self.assertEqual(proc.returncode,0,proc.stdout)
         names = {s['name'] for s in plan['plan']}
         self.assertTrue({'video-normal','video-deep','direction-ready','review-direction-verify',
                          'review-direction-candidate','engine-check','preflight'} <= names)
+        self.assertFalse((self.ep/'checks').exists())
+
+    def test_serial_movie_entry_stays_preserved_and_flagged(self):
+        table = self.ep/'table_render.py'
+        self.assertIn('movie.encode(play,', table.read_text())
+        self.assertIn('batch_type', (self.ep/'play.py').read_text())
+        old = 'import directed, presets\npresets.encode(play.render)\n'
+        table.write_text(old)
+        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode, 0)
+        self.assertEqual(table.read_text(), old)
+        for args in [('build',18,'candidate'), ('direct',18,'preview','answer')]:
+            proc = self.run_cli(*args)
+            self.assertEqual(proc.returncode, 3, proc.stdout)
+            self.assertIn('next/table_render.py', proc.stdout)
         self.assertFalse((self.ep/'checks').exists())
 
     def test_next_fork_preserves_wiring_without_duplicating_or_inheriting_story(self):
@@ -351,5 +366,6 @@ class DirectCLI(CornerTestCase):
         self.assertNotIn('OLD_STORY',(self.ep/'blocking.py').read_text())
         self.assertEqual((self.ep/'build.sh').read_text().count('# Directed scene v1'),1)
         self.assertIn('films/part19.mp4',(self.ep/'build.sh').read_text())
+        self.assertIn('movie.encode(play,', (self.ep/'table_render.py').read_text())
         self.assertEqual((self.ep/'release.toml').read_text().count('name = "direction-verify"'),1)
         self.assertFalse((self.ep/'approved.json').exists())

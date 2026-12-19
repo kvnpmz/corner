@@ -1,7 +1,7 @@
 """Render the complete cut directly from animated 3D meshes, with the tested build preset."""
 from pathlib import Path
 import time,sys,shutil
-import play,presets,sound,directed
+import play,presets,sound,directed,movie
 from play import HERE
 def hashes(root):
     return {str(p.relative_to(root)):sound.digest(p) for p in sorted(root.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc'}
@@ -32,8 +32,7 @@ def render(mode):
         shutil.copytree(play.ENGINE,root/'engine')
         sound.dump(root/'engine.json',engine)
     t=time.monotonic()
-    scope=play.setup(w,aa)
-    presets.encode(play.render,file,w,0,play.N,HERE/'audio/mix.wav',mode=mode)
+    scope,pipeline=movie.encode(play,file,w,aa,0,play.N,HERE/'audio/mix.wav',mode=mode)
     assert hashes(play.ENGINE)==engine
     directed.prepared()
     assert directed.binding()==source
@@ -41,6 +40,6 @@ def render(mode):
     sound.dump(dst/'candidate-engine.json',engine)
     sound.dump(dst/'render.json',dict(movie=sound.digest(file),width=w,internalWidth=w,height=w*16//9,
        direction=source["direction"],frames=play.N,msaa=aa,mode=mode,preset=presets.preset(mode),gpu=scope.ctx.info['GL_RENDERER'],
-       mapTaps=scope.taps,seconds=time.monotonic()-t,engine=engine,audio=sound.digest(HERE/'audio/mix.wav')))
+       mapTaps=scope.taps,seconds=time.monotonic()-t,engine=engine,audio=sound.digest(HERE/'audio/mix.wav'),pipeline=pipeline))
     print('PASS',mode,file,play.N)
 if __name__=='__main__':render(sys.argv[1])

@@ -1,0 +1,210 @@
+"""Pipeline ordering, native/portable equivalence, cache safety and failure propagation."""
+from contextlib import ExitStack, chdir
+import importlib.util
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import threading
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from common import TOOLS
+
+sys.path.insert(0, str(TOOLS.parents[1] / "corner/engine"))
+import numpy as np
+import castmaps
+import movie
+import packed
+from model import Mesh
+
+
+def geometry(f, batch):
+    a = np.full((2, 12), f, dtype=np.float32)
+    return [dict(mesh={"skin": a, "coat": -a}, uniforms={"pid": os.getpid()}), dict(mesh={"tie": a + 1})]
+
+
+def broken(f, batch):
+    if f == 4:
+        raise ValueError("rig failed")
+    return geometry(f, batch)
+
+
+class Movies(unittest.TestCase):
+    def test_default_player_builds_only_visible_actors_with_requested_batch(self):
+        source = TOOLS / "templates/direct/play.py"
+        spec = importlib.util.spec_from_file_location("episode_play", source)
+        player = importlib.util.module_from_spec(spec)
+        calls = []
+        actor = SimpleNamespace(
+            paint=lambda k: {"key": k}, cast=lambda k, m: SimpleNamespace(bind=m),
+            pose=lambda row, f: (row[0], f),
+            build=lambda b, man, p: calls.append((type(b), man.bind["key"], p)),
+            dress=lambda b, man, p: calls.append("dress"))
+        with patch.dict(sys.modules, roster=SimpleNamespace(order="MG"), staging=SimpleNamespace()), \
+                patch.object(castmaps.registry, "lookup", return_value=actor), \
+                patch.object(castmaps.directed, "__file__", str(source.parent.parent / "engine/directed.py")):
+            spec.loader.exec_module(player)
+            player.cut = [{"visible": ["G"]}, {"visible": []}]
+            player.curves = {"G": np.array([[0.], [0.]])}
+            player.columns, player.silent = ["jaw"], {"G": [1.25, 0.]}
+            self.assertFalse(player.make_cast(reuse_maps=True))
+            self.assertEqual(player.prepare(0, movie.NativeMesh)[0]["bind"], {"key": "G"})
+            self.assertEqual(player.prepare(1), [])
+            self.assertEqual(calls, [(movie.NativeMesh, "G", (1.25, 0)), "dress"])
+
+    def test_order_and_slot_reuse(self):
+        for workers in (0, 3):
+            if workers and movie._fallback():
+                continue
+            stats = dict(peakVertices=0, sharedFrames=0, nativeBatches=0)
+            with ExitStack() as stack:
+                seq = movie._scenes(stack, geometry, Mesh, 11, 33, workers, stats)
+                for expected, (f, layers) in zip(range(11, 33), seq, strict=True):
+                    self.assertEqual(f, expected)
+                    self.assertEqual(layers[0]["uniforms"]["pid"] != os.getpid(), bool(workers))
+                    np.testing.assert_array_equal(layers[0]["mesh"]["skin"], f)
+                    np.testing.assert_array_equal(layers[0]["mesh"]["coat"], -f)
+                    np.testing.assert_array_equal(layers[1]["mesh"]["tie"], f + 1)
+            self.assertEqual(stats["sharedFrames"], 22 if workers else 0)
+            self.assertEqual(stats["peakVertices"], 6)
+
+    def test_mesh_failure_propagates(self):
+        stats = dict(peakVertices=0, sharedFrames=0, nativeBatches=0)
+        with ExitStack() as stack, self.assertRaisesRegex(ValueError, "rig failed"):
+            list(movie._scenes(stack, broken, Mesh, 1, 15, 0 if movie._fallback() else 3, stats))
+
+    def test_oversize_or_nonstandard_mesh_keeps_precision(self):
+        for count, dtype in ((6, "f"), (2, "d")):
+            array = np.full((count, 12), np.pi, dtype=dtype)
+            _, layers, n, shared, _ = movie._build(
+                lambda *_: [dict(mesh=dict(t=array))], Mesh, 8, np.empty((5, 12), "f"))
+            self.assertFalse(shared)
+            self.assertEqual(n, count)
+            self.assertIs(layers[0]["mesh"]["t"], array)
+
+    def test_no_fork_with_live_threads(self):
+        with patch.object(movie.os, "listdir", return_value=["101", "102"]):
+            self.assertTrue(movie._fallback())
+        with patch.object(movie.os, "listdir", side_effect=OSError):
+            self.assertTrue(movie._fallback())
+
+    def test_native_geometry_matches_numpy(self):
+        if packed.mesh_type() is not packed.StreamMesh:
+            self.skipTest("native accelerator unavailable or BLAS order differs")
+        rng = np.random.default_rng(16)
+        p = rng.random((300, 3))
+        f = rng.integers(0, len(p), (500, 3))
+        uv, rgb = rng.random((len(p), 2)), rng.random((len(p), 3))
+        def prepare(frame, batch):
+            b = batch()
+            b.mesh(p, f, uv, rgb, soft=.6)
+            return [dict(mesh=b.pack())]
+        _, native, _, _, uses = movie._build(prepare, movie.NativeMesh, 0)
+        self.assertEqual(uses, 1)
+        np.testing.assert_array_equal(native[0]["mesh"]["grain"], prepare(0, Mesh)[0]["mesh"]["grain"])
+
+    def test_encoder_order_and_failures(self):
+        main = threading.get_ident()
+        def supply():
+            for f in range(7, 42):
+                self.assertEqual(threading.get_ident(), main)
+                yield f, f
+        def consume(get):
+            self.assertNotEqual(threading.get_ident(), main)
+            for f in range(7, 42):
+                self.assertEqual(get(f), f)
+        movie._encode(supply(), consume, 7, 42)
+        with self.assertRaisesRegex(RuntimeError, "expected"):
+            movie._encode([(10, 10)], consume, 7, 42)
+        with self.assertRaisesRegex(RuntimeError, "before the last"):
+            movie._encode(supply(), lambda get: get(7), 7, 42)
+        def fail(get):
+            raise OSError("pipe failed")
+        with self.assertRaisesRegex(OSError, "pipe failed"):
+            movie._encode(supply(), fail, 7, 42)
+        def bad_frames():
+            yield 7, 7
+            raise ValueError("bad frame")
+        with self.assertRaisesRegex(ValueError, "bad frame"):
+            movie._encode(bad_frames(), consume, 7, 42)
+
+    def test_portable_readback_order_flip_and_cleanup(self):
+        buffers = []
+        class Buffer:
+            def __init__(self, *, reserve):
+                self.live = True
+                buffers.append(self)
+            def read(self):
+                return self.payload
+            def release(self):
+                self.live = False
+        scope = SimpleNamespace(small=None, final=[SimpleNamespace(size=(1, 2))],
+                                ctx=SimpleNamespace(buffer=Buffer))
+        def draw(f, layers, *, readback):
+            readback.payload = bytes([f, 4, 5, 0, f + 1, 6, 7, 0])
+        stats = dict(readbacks=3)
+        with patch.object(packed, "reader", return_value=None), patch.object(movie.ctypes, "CDLL"):
+            items = list(movie._images(scope, ((i, []) for i in range(8, 24)), draw, stats))
+            with self.assertRaisesRegex(RuntimeError, "readback"):
+                list(movie._images(scope, [(1, [])], lambda *a, **k: 1, stats))
+        self.assertEqual(len(buffers), 6)
+        self.assertTrue(all(not b.live for b in buffers))
+        self.assertFalse(stats["nativeRGB"])
+        self.assertEqual([f for f, _ in items], list(range(8, 24)))
+        for f, image in items:
+            self.assertEqual(image.tobytes(), bytes([f + 1, 6, 7, f, 4, 5]))
+
+
+class PaintedMaps(unittest.TestCase):
+    def test_cache_integrity_inputs_and_bypass(self):
+        with tempfile.TemporaryDirectory() as folder, chdir(folder), ExitStack() as stack:
+            Path("next").mkdir()
+            Path("next/direction.json").write_text(json.dumps({"inputs": {"engine/art.py": "one"}}))
+            Path("library/cast").mkdir(parents=True)
+            asset = Path("library/cast/source.png")
+            asset.write_bytes(b"paint")
+            paints = []
+            def paint(k):
+                paints.append(k)
+                palette.PLAIN[k] = np.full((2, 2, 3), 8, "B")
+                return dict(key=k)
+            def actors():
+                palette.LIBRARY.clear()
+                palette.PLAIN.clear()
+                data, hit = castmaps.build("MG", palette, reuse_maps=True)
+                self.assertEqual(data, {k: k for k in "MG"})
+                self.assertEqual(set(palette.PLAIN), set("MG"))
+                return hit
+            palette = SimpleNamespace(SEED={"M": 16}, LIBRARY={}, PLAIN={},
+                                      shared=lambda: palette.LIBRARY.update(base=np.ones((4, 4, 3))))
+            actor = SimpleNamespace(paint=paint, cast=lambda k, m: m["key"])
+            stack.enter_context(patch.object(castmaps.registry, "lookup", return_value=actor))
+            stack.enter_context(patch.dict(os.environ, CORNER_REPAINT=""))
+            self.assertFalse(actors())
+            self.assertTrue(actors())
+            self.assertEqual(len(paints), 2)
+            palette.SEED["M"] += 1
+            self.assertFalse(actors())
+            asset.write_bytes(b"new")
+            self.assertFalse(actors())
+            Path("next/direction.json").write_text(json.dumps({"inputs": {"engine/art.py": "two"}}))
+            self.assertFalse(actors())
+            self.assertTrue(actors())
+            path = castmaps.CACHE
+            with np.load(path, allow_pickle=False) as archive:
+                arrays = dict(archive)
+            arrays["plain_M"] *= 0
+            np.savez(path, **arrays)
+            self.assertFalse(actors())
+            path.write_bytes(b"truncated")
+            self.assertFalse(actors())
+            with patch.dict(os.environ, CORNER_REPAINT="1"):
+                self.assertFalse(actors())
+            self.assertTrue(actors())
+            path.rename("outside")
+            path.symlink_to(Path("outside").resolve())
+            with self.assertRaisesRegex(ValueError, "unlinked"):
+                actors()

@@ -210,6 +210,9 @@ worked example and episode hooks. Use `corner build N prep` after locking takes.
 edit a cue and run `corner direct N preview ID`. Compile and preview share the job lock, waiting,
 dry run and JSON contracts. Fresh verification checks the direction receipts. Prep saves
 declared dependencies and approved recordings in the episode for isolated rebuilds.
+The fork routes beat previews, workprints, looks and candidates through `engine/movie.py`.
+Use the staging hooks in Directing to let the player build actor geometry in parallel.
+The build summary and `render.json` report actual acceleration and any worker fallback.
 See the [Four Stars rehearsal](DIRECTING_TESTS.md) for tests, limits and reproduction steps.
 
 ## Shipping

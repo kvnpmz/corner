@@ -2,7 +2,10 @@
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
+import castmaps
 import directed
+from model import Mesh
 import registry
 import roster
 
@@ -41,14 +44,48 @@ def pose(k, f):
     return registry.lookup(k).pose(row(k, f), f)
 
 
+def make_cast(*, reuse_maps=False):
+    import staging
+    global cast
+    cast, reused = castmaps.build(roster.order, getattr(staging, "palette", None), reuse_maps=reuse_maps)
+    if hasattr(staging, "fit"):
+        for key, man in cast.items():
+            staging.fit(key, man)
+    return reused
+
+
+def person(k, f, batch_type=Mesh):
+    import staging
+    p, batch = pose(k, f), batch_type()
+    module = registry.lookup(k)
+    module.build(batch, cast[k], p)
+    module.dress(batch, cast[k], p)
+    if hasattr(staging, "details"):
+        staging.details(k, batch, p)
+    return p, batch
+
+
+def prepare(f, batch_type=Mesh):
+    """CPU only. Custom blocking may return extra layers and per-frame uniforms."""
+    import staging
+    if hasattr(staging, "prepare"):
+        return staging.prepare(f, batch_type)
+    layers = []
+    for k in cut[f]["visible"]:
+        _, batch = person(k, f, batch_type)
+        layers.append(dict(mesh=batch.pack(), bind=getattr(cast[k], "bind", {})))
+    return layers
+
+
 def setup(width=720, samples=4):
     import staging
-    return staging.setup(width, samples)
+    make_cast()
+    return staging.stage(width, samples)
 
 
 def render(f):
     import staging
-    return staging.render(f)
+    return Image.fromarray(staging.draw(f, prepare(f), readback=None))
 
 
 def __getattr__(name):

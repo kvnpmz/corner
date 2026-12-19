@@ -23,9 +23,31 @@ def populate(root, short=False):
     old = (src/"play.py").read_text()
     stage = (old[:old.index("def data")] + old[old.index("def make_cast"):])
     stage = stage.replace("from acting import camera\nfrom board import compose", "import play")
-    stage = stage[:stage.index("def rows")] + stage[stage.index("def pose"):]
+    stage = stage[:stage.index("def make_cast")] + """
+palette=men
+details=riders.details
+def fit(k,man):
+    man.design.update(crown=None,tie=None)
+""" + stage[stage.index("def stage"):stage.index("def rows")] + stage[stage.index("def pose"):stage.index("def person")]
+    stage += """
+def prepare(f,batch_type):
+    layers=[]
+    for k in cut[f]['visible'] or roster.order:
+        p,b=play.person(k,f,batch_type)
+        layers.append(riders.layer(k,b,play.cast[k].bind,p))
+    return layers
+""" + old[old.index("def draw"):old.index("def render")]
+    stage = (stage.replace("actors,lens=None):", "actors,lens=None,*,readback=None):")
+             .replace("transmission=.945)", "transmission=.945,readback=readback)")
+             .replace("scene,lens,common)", "scene,lens,common,readback=readback)"))
     stage = stage.replace("curves[k][f]", "play.row(k,f)").replace("cut[f]", "play.cut[f]").replace("lenses[f]", "play.lenses[f]")
     (ep/"staging.py").write_text(stage)
+    # Keep both glass passes. Queue the final pixels in the same buffer after the cabin copy.
+    coupe = ep/"media/coupe.py"
+    glass = coupe.read_text().replace("common=None, **options):", "common=None, readback=None, **options):")
+    glass = glass.replace(", camera, common)", ", camera, common, readback=readback)")
+    assert glass.count("readback=readback") == 2
+    coupe.write_text(glass)
     (ep/"checks/night").mkdir(parents=True, exist_ok=True)
     if short:
         shutil.copy2(FIX/"short.json", ep/"cues.json")

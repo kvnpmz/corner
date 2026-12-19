@@ -50,13 +50,14 @@ def query(ctx, cmd, engine):
 
 def wiring(layout):
     """A fork preserves local files, including any incompatible pre-director entry points."""
-    markers = {'build.sh': 'next/prepare.py ready', 'prepare.py': 'directed',
-               'board.py': 'directed', 'play.py': 'directed', 'table_render.py': 'directed'}
-    for name, marker in markers.items():
+    markers = {'build.sh': ('next/prepare.py ready',), 'prepare.py': ('directed',),
+               'board.py': ('directed',), 'play.py': ('directed', 'def prepare('),
+               'table_render.py': ('directed', 'movie.encode(')}
+    for name, required in markers.items():
         path = layout.next / name
-        if (path.resolve() != path or not path.is_file()
-                or marker not in path.read_text(encoding='utf-8')):
-            raise RefusedError(f'next/{name} is missing or lacks the directed wiring',
+        source = path.read_text(encoding='utf-8') if path.resolve() == path and path.is_file() else ''
+        if any(marker not in source for marker in required):
+            raise RefusedError(f'next/{name} is missing or lacks the directed movie wiring',
                                next_hint='merge the fork entry points from tools/corner/templates/direct, see DIRECTING.md')
 
 

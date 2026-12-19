@@ -50,6 +50,6 @@ Study the moving sources and complete audio locally. Build original models and p
 
 ## Reusable production instructions
 
-Use the directed workflow from shot one. After the required reads and Git check, run `corner fork {{N}}` and read `DIRECTING.md`. Write `next/cues.json`, keep custom blocking in `next/blocking.py` and draw the compiled performance in `next/staging.py`. After locking takes use `corner build {{N}} prep` and `corner direct {{N}} preview ID`. Keep all independent checks.
+Use the directed workflow from shot one. After the required reads and Git check, run `corner fork {{N}}` and read `DIRECTING.md`. Write `next/cues.json`, keep custom blocking in `next/blocking.py` and draw the compiled performance in `next/staging.py`. Keep the generated movie pipeline. Use background geometry preparation, open the graphics context in `stage` and pass `readback` through `draw`. After locking takes use `corner build {{N}} prep` and `corner direct {{N}} preview ID`. Check the worker and native counts. Keep all independent checks.
 
 Use `next/` for this episode and `library/` for shared assets. Check `next/EPISODE.md` for the episode number. Follow `/workspace/corner/PRODUCTION_RULES.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.

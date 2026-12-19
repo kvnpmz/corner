@@ -49,6 +49,29 @@ A two-shot scene with a locked line called `stop` from G. Swap in the real cast,
 
 * Supply `roster.py` with registered `order`, `readings.conform()` and `approved.json` per the live sound contract. Return ordered locked events with IDs, text, speaker, take, project-relative path, SHA-256, samples, start/end and startSample/endSample. The compiler checks the files and derives four mouth channels and captions at 48 kHz, 1,600 samples per frame. Keep the original voice auditions, approval and mixer. Use `board.compose(events)` in the mix and retiming properties.
 * Optional `blocking.base(actor, frame, events, speech)` returns one numeric row in `blocking.COLUMNS` order for breath, movement and custom controls. Default is zero. Speech always comes from sound. For custom cameras supply `blocking.camera(frame, shot)` returning eye, aim and FOV. Keep hooks deterministic and free of writes. Declare extra files in `blocking.inputs()` or `readings.inputs()` as project-relative paths, including option manifests and sources for repaired takes. Prep saves selected recordings and declared files by hash under `next/checks/direction-inputs/`.
-* Implement `staging.setup(width,samples)` returning the live Look and `staging.render(f)` returning the finished Pillow frame. Import `play` there. Use `play.cut[f]` for visibility and staging, `play.lenses[f]` for camera, `play.pose(k,f)` for the registered pose. A custom `staging.pose(k,f)` must feed **play.row(k,f)** to the rig so the silent mouth reaches the jaw. `play.curves` preserves recorded speech for checks. Keep setup safe before data loads. Adapt the previous episode's local set, costume, proof, gates, reviews and tests. Never recompose shots or lenses in staging.
+* Import `play` in `next/staging.py`. Use `play.cut[f]` for visibility and staging, `play.lenses[f]` for camera and `play.pose(k,f)` for the registered pose. A custom `staging.pose(k,f)` must feed **play.row(k,f)** to the rig so the silent mouth reaches the jaw. `play.curves` preserves recorded speech for checks. Adapt the episode's set, costume, proof, gates, reviews and tests. Never recompose shots or lenses in staging.
 * Keep independent gates, including recomputation from takes. `prepare.tracks(events,n)` returns articulation and the complete animation object with `columns`, `actors` and `silent`. Verify contacts, actual eyelines and matched frames. Keep custom staging and motion episode-local. For a reusable gesture add its deltas, rise, fall and optional width to `engine/gestures.py` ACTIONS, declare adjustable CONTROLS if needed and add a test for its peak, recovery, conflicts and unaffected controls in `tools/corner/tests/test_direct.py`. Run the suite and regenerate the repo map.
 * Commit the engine, episode sources, cue file, manifests and receipts. For a rebuild use a separate checkout of that commit, the same workspace Python and isolated config, logs, locks and caches. Restore archived media. For each path in `direction.json` → `saved`, restore the archived `checks/direction-inputs/<inputs[path]>` to that relative path and verify its SHA-256. Never overwrite a conflicting file. Run prep and forced verification before rendering. Regenerate the workprint for the performance review, build the candidate and run full verification. Compare manifests and picture. Never promote a rebuild. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) exercises this path.
+
+## Movie rendering
+
+Keep the fork's `play.py` and `table_render.py`. Beat previews, workprints, looks and candidates call `engine/movie.py` automatically. For a standard cast, staging only needs the following two functions plus the episode's uploads and set. Create the graphics context inside `stage`, after workers start. Do no drawing on import.
+
+```py
+import look, play
+from characters import men
+palette = men
+
+def stage(width, samples):
+    global scope
+    scope = look.Look(width, samples=samples, samplers=men.SAMPLERS)  # supply episode shaders as needed
+    men.upload(scope)
+    return scope
+
+def draw(f, layers, *, readback=None):
+    return scope.render(layers, play.lenses[f], readback=readback)
+```
+
+* The player builds visible actors on background processes. For custom layers implement `prepare(f, batch_type)` in staging. Call `pose, batch = play.person(k, f, batch_type)` and return a list of layer dictionaries with `mesh=batch.pack()`, bindings and uniforms. Use serializable data and absolute frame numbers. Keep the rig deterministic across independent workers. Optional `fit(k, man)` adjusts each cast member and `details(k, batch, pose)` adds geometry. Add uploaded static draws in `draw` on the main process. Forward `readback` through custom passes to the final Look render. Keep the right lighting for the scene, including transparent surfaces.
+* `palette = men` uses the series' seeded, independent per-character painters, shared maps and the checked cache under `next/work/tmp/cache/`. Omit it for painters with shared mutable state or custom formats. Never depend on cached paint for a rebuild. The independent single-frame API remains `play.data()`, `play.setup(width, samples)`, `play.render(f)`.
+* Check the `PASS pipeline` line and `pipeline` in each movie's `render.json`. On this host expect three workers and readbacks for three or more frames, shared frames and native RGB. `nativeBatches` counts actual C triangle expansions on eligible meshes. If workers drop to zero, check for early GL or thread creation and use the forked runner with one BLAS thread. If the C library is unavailable the player uses NumPy and Pillow. For diagnosis use `CORNER_NUMPY=1` or `CORNER_REPAINT=1`. Recheck matched frames and the normal gates after changes.
