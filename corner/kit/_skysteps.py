@@ -15,8 +15,12 @@ import sys
 import numpy as np
 from PIL import Image
 
+if __package__:
+    from .palette import REF_GLOB
+else:
+    from palette import REF_GLOB
+
 W = 960
-REF = "/workspace/films/ps2/_refs/ref/frames/*.png"
 
 def load(p, w=W):
     im = Image.open(p).convert("RGB")
@@ -58,7 +62,7 @@ def steps(rgb, sky_only):
     return float(d.max()) if len(d) else 0.0, [None if x != x else round(x, 1) for x in v]
 
 def main():
-    paths = sys.argv[1:] or sorted(glob.glob(REF))
+    paths = sys.argv[1:] or sorted(glob.glob(REF_GLOB))
     print("%-34s %8s %8s   %s" % ("frame", "all", "sky-only", "slices (sky-only)"))
     for p in paths:
         rgb = load(p)

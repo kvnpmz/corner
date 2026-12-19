@@ -18,8 +18,8 @@ from ..errors import EnvError, RefusedError, UsageError
 NAME = 'fork'
 HELP = 'copy build/test/release wiring only'
 EXAMPLES = [
-    ('corner fork 14 --from 13', 'wrapper, run, storage, release.toml wiring'),
-    ('corner fork 14 --from 13 --dry-run', 'list the copies and edit points; write nothing'),
+    ('corner fork 18 --from 17', 'install the shared runner and adapt archived wiring'),
+    ('corner fork 18 --from 17 --dry-run', 'preview the files and edit points'),
 ]
 
 SCRIPT_REF = re.compile(r'(?<![\w/.-])(next/[\w./-]+\.(?:py|sh))(?![\w/.-])')
@@ -158,10 +158,13 @@ def _plan(ctx, n, m):
         if (Path(dst).parent != Path('next') or name not in
                 ('build.sh', 'run', 'storage.py', 'verify-inputs.toml', 'release.toml')):
             raise RefusedError(f'unsafe wiring path {dst}, story files are never forked')
-        src = folder / name
-        if m <= 16:
+        if n >= 18 and name == 'run':
+            src = DIRECT / name
+        elif m <= 16:
             src = (folder / f'build_part{m}.sh' if name == 'build.sh'
                    else folder / f'part{m}' / name)
+        else:
+            src = folder / name
         if target.exists() or target.is_symlink():
             action = 'kept'
         elif src.is_file() and src.resolve() == src:
@@ -254,9 +257,7 @@ def run(args, ctx):
         if item['action'] != 'kept':
             src = Path(item['src'])
             dst = layout.root / item['dst']
-            text = src.read_text() if item['action'] == 'new' else _wiring(src, dst.name, m, n)
-            if n >= 18 and dst.name == 'run':
-                text = (DIRECT / 'run').read_text()
+            text = src.read_text() if src.parent == DIRECT else _wiring(src, dst.name, m, n)
             if n >= 18 and dst.name == 'build.sh' and '# Directed scene v1' not in text:
                 marker = 'case ${1:-candidate} in'
                 if marker not in text:
@@ -305,7 +306,14 @@ command = ["sh", "next/run", "next/prepare.py", "{mode}"{suffix}]
         wanted.extend(p for p in ('next/staging.py', 'next/roster.py')
                       if p not in wanted and not (layout.root / p).exists())
     lines = [f"fork {n} from {m}" + (" (dry-run)" if args.dry_run else "")]
-    lines.extend(f"{item['action']:5} {item['dst']}" for item in plan if item['action'] != 'new')
+    for item in plan:
+        if item['action'] == 'new':
+            continue
+        line = f"{item['action']:5} {item['dst']}"
+        src = Path(item['src'])
+        if item['action'] == 'copy' and src.parent == DIRECT:
+            line += f" from {src.relative_to(TOOL_ROOT)}"
+        lines.append(line)
     if any(i['action'] == 'new' for i in plan):
         lines.append('new   scene wiring • engine movie pipeline • edit next/cues.json, see corner help direct')
     lines.extend(f'edit  {s}' for s in points)

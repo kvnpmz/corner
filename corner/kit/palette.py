@@ -18,7 +18,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-REFDIR = "/workspace/films/ps2/_refs/ref/frames"
+REFDIR = os.path.normpath(os.path.join(ROOT, "../archive/corner/early/_refs/ref/frames"))
+REF_GLOB = os.path.join(REFDIR, "*.png")
 
 REF = {
     "sky_day_top":   ("#4FAAF6", "03-street-dialogue-day, top of frame"),

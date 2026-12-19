@@ -24,8 +24,12 @@ import sys
 import numpy as np
 from PIL import Image
 
+if __package__:
+    from .palette import REF_GLOB
+else:
+    from palette import REF_GLOB
+
 W = 960
-REF = "/workspace/films/ps2/_refs/ref/frames/*.png"
 
 
 def load(p, w=W):
@@ -74,7 +78,7 @@ def skyline(m):
 
 
 def main():
-    paths = sys.argv[1:] or sorted(glob.glob(REF))
+    paths = sys.argv[1:] or sorted(glob.glob(REF_GLOB))
     print("%-34s %6s %6s %6s %7s" % ("frame", "full", "band", "skyline", "sky%"))
     for p in paths:
         rgb = load(p)

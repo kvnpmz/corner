@@ -11,6 +11,11 @@ import sys
 import numpy as np
 from PIL import Image
 
+if __package__:
+    from .palette import REF_GLOB
+else:
+    from palette import REF_GLOB
+
 W = 960
 
 
@@ -29,8 +34,7 @@ def sky_mask(rgb):
     return (b > r + 0.02) & (grey(rgb) > 0.35)
 
 
-for p in sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else
-                          "/workspace/films/ps2/_refs/ref/frames/*.png")):
+for p in sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else REF_GLOB)):
     rgb = load(p)
     m = sky_mask(rgb)
     h = rgb.shape[0]

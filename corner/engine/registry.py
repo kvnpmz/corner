@@ -6,7 +6,7 @@ pose(row, frame) reads one world-space animation row, returns pose data.
 build(batch, adapter, pose) appends posed body geometry in metres.
 dress(batch, adapter, pose) appends clothing/accessories in the same space.
 Rows begin with anchor xyz, body and head XYZ Euler degrees and face channels.
-Modules own adapter, material and pose representations. Batch is stage.Batch.
+Modules own adapter, material and pose representations. The player supplies a model.Mesh or subclass.
 """
 from inspect import signature
 operations = dict(paint=1, cast=2, pose=2, build=3, dress=3)

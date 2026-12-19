@@ -63,7 +63,7 @@ Use `/workspace/venv/bin/python3` and the project engine. Reproduce an old episo
 | `paint(id)` | Install named textures and return materials. |
 | `cast(id, materials)` | Return a rig adapter with head and texture handles. |
 | `pose(row, frame)` | Read the world-space row and return the character’s pose. Rows start with anchor XYZ in metres, body and head rotations in degrees, then facial channels. |
-| `build(batch, adapter, pose)` | Append posed body geometry to a `stage.Batch`. |
+| `build(batch, adapter, pose)` | Append posed body geometry to the supplied `model.Mesh` or its subclass. The player packs the mesh after dressing and detail work. |
 | `dress(batch, adapter, pose)` | Add clothes and accessories in the same space. |
 
 The module owns its material, adapter and pose representations. `engine/control/paint.py` is historical measurement data from the pinned Part 7 control. Resolve it beside the selected paint module. Retain the original rigs and graphics bindings. Start from `Cast.pose` and source clips. Check walk sampling in `../archive/corner/part12/part12/company.py`, feet and gaze in `../archive/corner/part12/part12/acting.py`, and hand constraints in `../archive/corner/part12/part12/business.py`. Earlier standing fit is in Part 7. Part 8 uses SitCar with explicit seated legs. The head builder expects compatible topology, face maps and eye submeshes. New topology needs an adapter. Inspect hidden angles, hip, knee, shoe and prop clearances on actual chairs. The stage has no physics solver. Never import Part 5 scene or character modules in a new build because they write files.

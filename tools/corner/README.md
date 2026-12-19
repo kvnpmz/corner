@@ -204,9 +204,9 @@ agent activity, and NEXT. `--brief --json` stays under 1.5 KB.
 
 `corner fork N` defaults to the latest released film. Use `--from M` to pick the source archive.
 The first line of `next/EPISODE.md` must start with `# Part N`. The fork creates the stub when absent.
-`corner fork N --from M` starts a new episode with M's build, test and release wiring: `next/build.sh`,
-`next/run`, the storage guard, `next/verify-inputs.toml` and the review wiring of `release.toml`. The runner
-uses `/workspace/venv/bin/python3`. Review the cast IDs and write the new episode scripts.
+`corner fork N --from M` adapts M's `next/build.sh`, storage guard, `next/verify-inputs.toml`
+and release reviews. From Part 18, `next/run` comes from the [shared runner](templates/direct/run).
+Earlier forks use M's runner. Review the cast IDs and write the new episode scripts.
 The fork skips existing files and leaves the story, shots, cast and performances alone.
 
 From Part 18, the fork also creates the directed player, board, prep and render entry points,

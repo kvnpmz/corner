@@ -4,7 +4,7 @@ import os
 import tomllib
 import unittest
 
-from common import CornerTestCase
+from common import CornerTestCase, TOOLS
 import episode
 
 WRAPPER = '''#!/bin/bash
@@ -127,6 +127,22 @@ class ForkTests(CornerTestCase):
         self.assertIn('Part 18', (self.project / 'next/storage.py').read_text())
         self.assertIn('Part 17', (src / 'storage.py').read_text())
         self.assertEqual(self.run_cli('fork', 19).returncode, 3)
+
+    def test_direct_runner_matches_preview_without_archived_runner(self):
+        template = TOOLS / 'templates/direct/run'
+        preview, plan = self.run_json('fork', 18, '--from', 13, '--dry-run')
+        self.assertEqual(preview.returncode, 0, preview.stdout)
+        runner = next(item for item in plan['plan'] if item['dst'] == 'next/run')
+        self.assertEqual(runner['src'], str(template))
+        self.assertIn('copy  next/run from templates/direct/run', plan['summary'])
+        self.assertFalse((self.project / 'next').exists())
+        (self.original / 'part13/run').unlink()
+        proc, result = self.run_json('fork', 18, '--from', 13)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual(result['plan'], plan['plan'])
+        installed = self.project / 'next/run'
+        self.assertEqual(installed.read_bytes(), template.read_bytes())
+        self.assertTrue(os.access(installed, os.X_OK))
 
     def test_missing_wiring_writes_nothing(self):
         (self.original / 'part13/run').unlink()

@@ -18,14 +18,14 @@ from ..util import SHA_RE, sha256_file
 NAME = 'evidence'
 HELP = 'movie evidence, shot comparisons and snapshots'
 EXAMPLES = [
-    ('corner evidence 15 --report', 'compact report from the current engine checks'),
-    ('corner evidence 15 --check-audio', 'evaluate recorded loudness, peak and sync'),
-    ('corner evidence 15 --snapshot first', 'save report, checks and board once'),
-    ('corner evidence 15 --archive-iteration cut1', 'also keep candidate bytes for comparison'),
-    ('corner evidence 15 --compare previous', 'compare to latest distinct archived candidate'),
-    ('corner evidence 15 --check-delivery', 'verify the approved master against its release record'),
-    ('corner evidence 15 --movie next/workprint.mp4 --checks next/checks.json',
-     'report on another measured edit'),
+    ('corner evidence 18 --report', 'compact report from the current engine checks'),
+    ('corner evidence 18 --check-audio', 'evaluate recorded loudness, peak and sync'),
+    ('corner evidence 18 --snapshot first', 'save report, checks and board once'),
+    ('corner evidence 18 --archive-iteration cut1', 'also keep candidate bytes for comparison'),
+    ('corner evidence 18 --compare previous', 'compare to latest distinct archived candidate'),
+    ('corner evidence 17 --check-delivery', 'verify the approved master against its release record'),
+    ('corner evidence 18 --movie next/work/early/night/workprint.mp4 '
+     '--checks next/work/early/night/checks/checks.json', 'report on the workprint'),
 ]
 
 

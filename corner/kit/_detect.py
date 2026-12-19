@@ -34,8 +34,12 @@ import sys
 import numpy as np
 from PIL import Image
 
+if __package__:
+    from .palette import REF_GLOB
+else:
+    from palette import REF_GLOB
+
 W = 960
-REF = "/workspace/films/ps2/_refs/ref/frames/*.png"
 
 def load(p, w=W):
     im = Image.open(p).convert("RGB")
@@ -101,7 +105,7 @@ def horizon(rgb, min_vote=0.25):
     return float(np.median(ends))
 
 def main():
-    paths = sys.argv[1:] or sorted(glob.glob(REF))
+    paths = sys.argv[1:] or sorted(glob.glob(REF_GLOB))
     print("%-34s %6s %6s %8s %8s" % ("frame", "subj_h", "subj_x", "horizon", "sky%"))
     for p in paths:
         rgb = load(p)
