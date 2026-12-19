@@ -1,0 +1,909 @@
+diff --git a/corner/DIRECTING.md b/corner/DIRECTING.md
+index 60cf68f8308ac4bcd9e83876585b98b3ac201c51..221d13f2c5c60f16c18a89f564554b3ed5079a42 100644
+--- a/corner/DIRECTING.md
++++ b/corner/DIRECTING.md
+@@ -1,6 +1,6 @@
+ # Direct a scene
+ 
+-From Part 18, run `corner fork N` after planning, the required reads and the Git check. Keep the generated board, prepare, play and table_render modules. If the fork kept older files, merge the missing entry points from `../tools/corner/templates/direct/`. Keep the build guard and the final verify and mixed steps. Adapt the roster assertion, verification inputs and episode checks. Write the screenplay before final blocking. Edit **next/cues.json** for the entire scene.
++From Part 18, run `corner fork N` after planning, the required reads and the Git check. Keep the generated `run`, `board.py`, `prepare.py` and `play.py` unchanged. The CLI checks them against `../tools/corner/templates/direct/`. If the fork preserved older code, move episode-specific work into the hooks below and restore those shared entry points. Keep the build guard and the final verify and mixed steps. Adapt the roster assertion, verification inputs and episode checks. Write the screenplay before final blocking. Edit **next/cues.json** for the entire scene.
+ 
+ ```sh
+ corner direct actions
+@@ -55,7 +55,7 @@ A two-shot scene with a locked line called `stop` from G. Swap in the real cast,
+ 
+ ## Movie rendering
+ 
+-Keep the fork's `play.py` and `table_render.py`. Beat previews, workprints, looks and candidates call `engine/movie.py` automatically. For a standard cast, staging only needs the following two functions plus the episode's uploads and set. Create the graphics context inside `stage`, after workers start. Do no drawing on import.
++Beat previews, workprints, looks and candidates go directly to `engine/render_cut.py` and its shared `engine/movie.py` pipeline. The CLI ignores any episode-local `table_render.py`. The fork supplies one only for compatibility with old commands. Put creative work in `next/staging.py`. For a standard cast use these two functions plus the episode's uploads and set. Create the graphics context inside `stage`, after workers start. Do no drawing on import.
+ 
+ ```py
+ import look, play
+@@ -74,4 +74,4 @@ def draw(f, layers, *, readback=None):
+ 
+ * The player builds visible actors on background processes. For custom layers implement `prepare(f, batch_type)` in staging. Call `pose, batch = play.person(k, f, batch_type)` and return a list of layer dictionaries with `mesh=batch.pack()`, bindings and uniforms. Use serializable data and absolute frame numbers. Keep the rig deterministic across independent workers. Optional `fit(k, man)` adjusts each cast member and `details(k, batch, pose)` adds geometry. Add uploaded static draws in `draw` on the main process. Forward `readback` through custom passes to the final Look render. Keep the right lighting for the scene, including transparent surfaces.
+ * `palette = men` uses the series' seeded, independent per-character painters, shared maps and the checked cache under `next/work/tmp/cache/`. Omit it for painters with shared mutable state or custom formats. Never depend on cached paint for a rebuild. The independent single-frame API remains `play.data()`, `play.setup(width, samples)`, `play.render(f)`.
+-* Check the `PASS pipeline` line and `pipeline` in each movie's `render.json`. On this host expect three workers and readbacks for three or more frames, shared frames and native RGB. `nativeBatches` counts actual C triangle expansions on eligible meshes. If workers drop to zero, check for early GL or thread creation and use the forked runner with one BLAS thread. If the C library is unavailable the player uses NumPy and Pillow. For diagnosis use `CORNER_NUMPY=1` or `CORNER_REPAINT=1`. Recheck matched frames and the normal gates after changes.
++* Production requires three workers and three readbacks, capped at the frame count. If startup fails, move any GL or thread creation out of imports. Full verification and release preflight check the pipeline evidence in `next/checks/render.json`. The `PASS pipeline` line reports C triangle expansions and RGB conversion. Ineligible meshes and unsupported systems retain the NumPy and Pillow paths. For diagnosis use `CORNER_NUMPY=1` or `CORNER_REPAINT=1`. Recheck matched frames and the normal gates after changes.
+diff --git a/corner/PRODUCTION_RULES.md b/corner/PRODUCTION_RULES.md
+index bdd396115e32256a0120e3091a63d8b2bdade943..6cda3561984b6e09a8ff089f2c9246ddbf6f05e7 100644
+--- a/corner/PRODUCTION_RULES.md
++++ b/corner/PRODUCTION_RULES.md
+@@ -64,9 +64,8 @@ Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned d
+    failure with its fix. Fix and rerun until `RESULT ok`.
+ 4. Use wrapper `turn`, `fit`, `clip` and `workprint` modes through `corner build`. Review the whole
+    early audiovisual cut, retain it with inputs under `$o/work/early/`, fix causes and compare matched moments.
+-   From Part 18 keep the fork's parallel movie renderer. Follow the staging hooks in DIRECTING.md.
+-   Check the pipeline in the workprint and candidate render reports for active workers, native batches
+-   and readbacks. Investigate unexpected fallbacks before repeating a long render.
++   From Part 18 the CLI invokes the shared parallel renderer automatically. Follow the staging hooks
++   in DIRECTING.md. Check native batches and readbacks in the workprint and candidate reports.
+ 5. Run `corner build N candidate` (or `bash "$b"`) to render `$o/candidate.mp4` and refresh
+    `$o/candidate.sha256` on every iteration. Save captions as `next/candidate.srt` and the render summary as `next/checks/render.json`. Record the engine hashes in `next/checks/candidate-engine.json`. Never overwrite an approved master. Run
+    `sh "$p/run" engine/check.py "$p" "$o/candidate.mp4" --dest "$o/checks"`, then inspect the
+diff --git a/corner/PROMPT_TEMPLATE.md b/corner/PROMPT_TEMPLATE.md
+index 9e5eb453efb0c4b778fc1f81b6ddc8c23a129f0b..d842fae0794da899f9d77263126b619e0b9dbb60 100644
+--- a/corner/PROMPT_TEMPLATE.md
++++ b/corner/PROMPT_TEMPLATE.md
+@@ -50,6 +50,6 @@ Study the moving sources and complete audio locally. Build original models and p
+ 
+ ## Reusable production instructions
+ 
+-Use the directed workflow from shot one. After the required reads and Git check, run `corner fork {{N}}` and read `DIRECTING.md`. Write `next/cues.json`, keep custom blocking in `next/blocking.py` and draw the compiled performance in `next/staging.py`. Keep the generated movie pipeline. Use background geometry preparation, open the graphics context in `stage` and pass `readback` through `draw`. After locking takes use `corner build {{N}} prep` and `corner direct {{N}} preview ID`. Check the worker and native counts. Keep all independent checks.
++Use the directed workflow from shot one. After the required reads and Git check, run `corner fork {{N}}` and read `DIRECTING.md`. Write `next/cues.json`, keep custom blocking in `next/blocking.py` and draw the compiled performance in `next/staging.py`. The CLI runs the parallel movie pipeline automatically. Open the graphics context in `stage` and pass `readback` through `draw`. After locking takes use `corner build {{N}} prep` and `corner direct {{N}} preview ID`. Keep all independent checks.
+ 
+ Use `next/` for this episode and `library/` for shared assets. Check `next/EPISODE.md` for the episode number. Follow `/workspace/corner/PRODUCTION_RULES.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.
+diff --git a/corner/REPO_MAP.txt b/corner/REPO_MAP.txt
+index 2268db422dacbdfbbe85cb70b6ccf8b7ae67aef8..d35650e9fa75942cb8ab3c0857650dbc7ce80e7c 100644
+--- a/corner/REPO_MAP.txt
++++ b/corner/REPO_MAP.txt
+@@ -1,7 +1,7 @@
+ # REPO_MAP.txt: index of the Corner's live Python, generated by repo_map.py. Do not edit.
+ # Update: python3 -B repo_map.py   Check (exit 1 when stale): python3 -B repo_map.py --check
+ # Scope: root *.py, engine/, next/ except next/work/, kit/glb.py
+-# 26 files, 16 classes, 242 functions. Entries: lineno name(params); methods as Class.name.
++# 27 files, 16 classes, 248 functions. Entries: lineno name(params); methods as Class.name.
+ # The 33 defs nested inside function bodies are not listed.
+ 
+ engine/art.py: 20 read(path); 25 _cover(source, target); 51 _gather(rows, index, share);
+@@ -65,7 +65,8 @@ engine/movie.py: 24 class NativeMesh(packed.StreamMesh); 28 NativeMesh._expand(s
+   35 _init_worker(prepare, batch, raw, capacity); 41 _build(prepare, batch, frame, slot=None);
+   66 _worker(frame); 70 _fallback(); 83 _scenes(stack, prepare, batch, first, end, workers, stats);
+   117 _images(scope, scenes, draw, stats); 150 _encode(frames, encoder, first, end);
+-  184 encode(play, path, width, samples, first, end, mix, *, mode, observe=None)
++  184 check_pipeline(stats, count);
++  194 encode(play, path, width, samples, first, end, mix, *, mode, observe=None, production=False)
+ engine/packed.py: 19 @lru_cache library(); 41 @lru_cache mesh_type(); 51 class RGBFrame;
+   54 RGBFrame.__init__(self, size, pixels, minimum); 59 RGBFrame.tobytes(self); 63 reader(ctx, size);
+   92 class StreamMesh(Mesh);
+@@ -79,6 +80,8 @@ engine/players.py: 7 clamp(x); 11 smooth(x); 16 bell(x); 51 brush(p); 128 hair(w
+ engine/presets.py: 15 preset(mode); 20 encode(render, out, w, first, end, mix, *, mode=None);
+   61 settings(movie); 73 delivery(movie)
+ engine/registry.py: 15 register(key, module); 31 lookup(key)
++engine/render_cut.py: 18 writable(); 29 hashes(); 35 capture(root, engine); 53 render(mode);
++  99 main(mode, *args)
+ engine/review.py: 12 read(path); 16 write(path, data); 20 arguments(description, extracts=False);
+   44 native(o); 75 scan(o); 122 extrema(values, cuts); 134 review(o)
+ engine/rig.py: 11 rot(x=0, y=0, z=0); 15 unit(v); 19 mat(p=(0, 0, 0), r=np.eye(3)); 26 trans(p, m);
+diff --git a/corner/engine/directed.py b/corner/engine/directed.py
+index 5ceee5d895843628d42b56a2a2ca783dff9cf383..aaa7cd12899f9f089b50d97ebeea479137013b54 100644
+--- a/corner/engine/directed.py
++++ b/corner/engine/directed.py
+@@ -280,7 +280,7 @@ def preview(key):
+     out.parent.mkdir(parents=True, exist_ok=True)
+     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+         movie = Path(tmp) / "preview.mp4"
+-        render_movie(play, movie, 360, 0, first, end, HERE / "audio/mix.wav", mode="clip")
++        render_movie(play, movie, 360, 0, first, end, HERE / "audio/mix.wav", mode="clip", production=True)
+         load()
+         require(source == binding(), key, "changed during preview, retry")
+         movie.replace(out)
+@@ -321,8 +321,10 @@ def main(mode="compile", *args):
+         elif mode == "ready":
+             prepared()
+         elif mode == "candidate":
++            from movie import check_pipeline
+             prepared()
+             report = read(HERE / "checks/render.json")
++            check_pipeline(report.get("pipeline"), read(HERE / "shots.json")["frames"])
+             require(report.get("direction") == binding()["direction"] and report.get("audio") == binding()["mix"]
+                     and report["movie"] == sound.digest(HERE / "candidate.mp4"), "candidate", "render again")
+         elif mode == "preview":
+diff --git a/corner/engine/movie.py b/corner/engine/movie.py
+index 198c7f72b7e20cba3b61789f647f74d84ab9238f..4b4adf60ee5777893eafbe78f82366ea3cc47168 100644
+--- a/corner/engine/movie.py
++++ b/corner/engine/movie.py
+@@ -181,16 +181,29 @@ def _encode(frames, encoder, first, end):
+         future.result()
+ 
+ 
+-def encode(play, path, width, samples, first, end, mix, *, mode, observe=None):
++def check_pipeline(stats, count):
++    """Production movies must actually have run the ordered worker pipeline."""
++    if (not isinstance(stats, dict) or stats.get("renderer") != "engine/movie.py@1"
++            or stats.get("meshWorkers") != min(WORKERS, count)
++            or stats.get("readbacks") != min(READBACKS, count)
++            or stats.get("encoderThread") is not True or stats.get("workerFallback") is not None
++            or stats.get("encodedFrames") != count):
++        raise ValueError("missing or incomplete movie pipeline evidence, rebuild through corner build")
++
++
++def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, production=False):
+     """Use loaded play data and absolute frame numbers. Keep the existing encoder and presets."""
+     if not 0 <= first < end <= play.N:
+         raise ValueError(f"invalid movie range [{first},{end})")
+     started = time.monotonic()
+     batch = NativeMesh if packed.mesh_type() is packed.StreamMesh else Mesh
+     reused = play.make_cast(reuse_maps=True)
+-    reason = "stage already open" if hasattr(play, "scope") else _fallback()
++    reason = "stage already open" if getattr(play, "scope", None) is not None else _fallback()
++    if production and reason:
++        raise ValueError(f"cannot start movie workers ({reason}). Open GL only in staging.stage, "
++                         "leave imports single-threaded and use the forked runner")
+     workers = 0 if reason else min(WORKERS, end-first)
+-    stats = dict(meshWorkers=workers, readbacks=min(READBACKS, end-first),
++    stats = dict(renderer="engine/movie.py@1", meshWorkers=workers, readbacks=min(READBACKS, end-first),
+                  nativeMesh=batch is NativeMesh, nativeBatches=0, sharedFrames=0, peakVertices=0,
+                  encoderThread=True, reusedMaps=bool(reused), workerFallback=reason)
+     with ExitStack() as stack:
+@@ -214,6 +227,9 @@ def encode(play, path, width, samples, first, end, mix, *, mode, observe=None):
+             presets.encode(take, path, width, first, end, mix, mode=mode)
+ 
+         _encode(checked(), run, first, end)
++    stats["encodedFrames"] = end - first  # _encode checked every absolute frame in order
++    if production:
++        check_pipeline(stats, end - first)
+     stats["movieSeconds"] = time.monotonic() - started
+     print(f"PASS pipeline workers={workers} readbacks={stats['readbacks']} "
+           f"nativeBatches={stats['nativeBatches']} nativeRGB={stats['nativeRGB']} "
+diff --git a/corner/engine/render_cut.py b/corner/engine/render_cut.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..212c58195a7021ae3a2da54699b96c83a885544a
+--- /dev/null
++++ b/corner/engine/render_cut.py
+@@ -0,0 +1,127 @@
++"""Shared production entry point for directed movies and beat previews."""
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import sys
++import time
++
++import directed
++import movie
++import presets
++import sound
++
++HERE = Path("next")
++ENGINE = Path("engine")
++
++
++def writable():
++    heading = (HERE / "EPISODE.md").read_text().splitlines()[0]
++    match = re.match(r"^# Part ([1-9][0-9]*)\b", heading)
++    if not match or int(match[1]) < 18:
++        raise ValueError("use the active directed episode card")
++    if (Path("films") / f"part{match[1]}.mp4").exists():
++        raise ValueError("episode already released")
++    if any((HERE / folder / "release/approval.json").exists() for folder in ("checks", ".")):
++        raise ValueError("episode already approved")
++
++
++def hashes():
++    return {str(p.relative_to(ENGINE)): sound.digest(directed.local(p))
++            for p in sorted(ENGINE.rglob("*")) if p.is_file()
++            and "__pycache__" not in p.parts and p.suffix != ".pyc"}
++
++
++def capture(root, engine):
++    root.mkdir()
++    for path in HERE.iterdir():
++        if path.is_file():
++            shutil.copy2(path, root)
++    for name in ("characters", "media", "audio"):
++        if (HERE / name).is_dir():
++            shutil.copytree(HERE / name, root / name)
++    for name in directed.inputs():
++        path = Path(name)
++        target = root / path.relative_to(HERE) if path.is_relative_to(HERE) else root / "external" / path
++        target.parent.mkdir(parents=True, exist_ok=True)
++        if not target.exists():
++            shutil.copy2(path, target)
++    shutil.copytree(ENGINE, root / "engine")
++    sound.dump(root / "engine.json", engine)
++
++
++def render(mode):
++    import play
++    source = directed.binding()
++    play.data()
++    draft = mode == "workprint"
++    width, samples = (360, 0) if draft else (720, 4)
++    dest, path = {
++        "workprint": (HERE / "work/early/night", HERE / "work/early/night/workprint.mp4"),
++        "look": (HERE / "work/look", HERE / "work/look/night.mp4"),
++        "candidate": (HERE / "checks", HERE / "candidate.mp4"),
++    }[mode]
++    if mode != "candidate" and path.exists():
++        raise ValueError(f"preserve the existing {path}")
++    dest.mkdir(parents=True, exist_ok=True)
++    engine = hashes()
++    if draft:
++        capture(dest / "inputs", engine)
++    start = time.monotonic()
++    mix = HERE / "audio/mix.wav"
++    scope, pipeline = movie.encode(play, path, width, samples, 0, play.N, mix, mode=mode, production=True)
++    movie.check_pipeline(pipeline, play.N)
++    directed.prepared()
++    if hashes() != engine or directed.binding() != source:
++        raise ValueError("inputs changed during rendering, rerun prep")
++    if mode == "candidate":
++        presets.delivery(path)
++    sound.dump(dest / "candidate-engine.json", engine)
++    sound.dump(dest / "render.json", dict(
++        movie=sound.digest(path), width=width, internalWidth=width, height=width * 16 // 9,
++        direction=source["direction"], frames=play.N, msaa=samples, mode=mode,
++        preset=presets.preset(mode), gpu=scope.ctx.info["GL_RENDERER"], mapTaps=scope.taps,
++        seconds=time.monotonic() - start, engine=engine, audio=sound.digest(mix), pipeline=pipeline))
++    print("PASS", mode, path, play.N, flush=True)
++
++    checks = dest if mode == "candidate" else dest / "checks"
++    subprocess.run(["sh", "next/run", "engine/check.py", "next", path,
++                    *(["--draft"] if draft else []), "--dest", checks], check=True)
++    subprocess.run(["sh", "next/run", "next/listen.py", path], check=True)
++    if mode == "candidate":
++        writable()
++        directed.main("candidate")
++        sidecar = HERE / "candidate.sha256"
++        directed.publish(HERE, {sidecar.name: subprocess.check_output(["sha256sum", path])})
++        subprocess.run(["sha256sum", "-c", sidecar], check=True)
++
++
++def main(mode, *args):
++    if mode not in ("beat", "workprint", "look", "candidate") or len(args) != int(mode == "beat"):
++        raise ValueError("use workprint, look, candidate or beat ID")
++    for module in (directed, movie, presets, sound):
++        if Path(module.__file__).resolve().parent != Path.cwd() / ENGINE:
++            raise ValueError(f"restore live engine import for {module.__name__}")
++    writable()
++    # Preserve the inherited storage, roster and episode-specific setup checks.
++    # The wrapper never selects or performs a movie encode for this command.
++    subprocess.run(["bash", "next/build.sh", "movie-setup"], check=True)
++    if mode == "beat":
++        if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9-]*", args[0]):
++            raise ValueError("choose a cue or shot ID")
++        if subprocess.run(["sh", "next/run", "next/prepare.py", "ready"],
++                          stderr=subprocess.DEVNULL).returncode:
++            subprocess.run(["bash", "next/build.sh", "prep"], check=True)
++    writable()
++    directed.main("ready")
++    if mode == "beat":
++        directed.main("preview", args[0])
++    else:
++        render(mode)
++
++
++if __name__ == "__main__":
++    try:
++        main(*sys.argv[1:])
++    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
++        sys.exit(f"FAIL movie: {exc}")
+diff --git a/tools/corner/DIRECTING_TESTS.md b/tools/corner/DIRECTING_TESTS.md
+index 62f5e24636f148d4f8be97c477ee6b6f0a86744b..1299e2e496561a6efa7f626b4edc1c371724be4c 100644
+--- a/tools/corner/DIRECTING_TESTS.md
++++ b/tools/corner/DIRECTING_TESTS.md
+@@ -69,6 +69,20 @@ The clean checkout restored the 21 saved inputs and reproduced the manifests, re
+ 
+ The CLI suite now has 131 passing tests. All 33 independent video and constraint tests passed. The added coverage exercises a fresh fork, preserved older render scripts, the default visible cast, shared-memory reuse, precision and oversize fallback, native mesh equivalence, encoder and worker errors, buffer cleanup, cache corruption and invalidation.
+ 
++## Enforcing the default renderer
++
++The CLI and the forked shell wrapper send `beat`, `workprint`, `look` and `candidate` to `engine/render_cut.py`. The engine runs the inherited storage and cast checks, calls the shared movie pipeline, keeps the full decode and listening checks and writes the candidate sidecar only after the checks pass. The episode can supply staging, poses and drawing hooks. A changed episode-local `table_render.py` has no role in selecting a renderer.
++
++The `preserved` exercise puts the actual Part 17 serial renderer in a disposable project before the fork. Both forks kept it byte for byte. The full-resolution look render still completed 1,577 frames with three workers, three readbacks, 9,840 native batches and native RGB. It reattached after the normal job timeout and passed the picture and listening checks. A separate direct shell preview rendered 24 frames with three workers and 240 native batches.
++
++The new workprint and candidate each reported 1,577 encoded frames and the same acceleration counts as the look render. All 105 source files were captured by digest. The edit, cameras, actor channels, articulation, captions, mix, delivery settings and encoded audio matched the previous accelerated rehearsal. Concurrent test runs shared the GPU, so the performance comparison above remains the isolated benchmark.
++
++Production fails before opening the graphics context if workers cannot start safely. The full candidate review and read-only preflight reject missing, serial or incomplete pipeline reports. These checks protect against accidental workflow changes. Anyone able to change the engine or fabricate its reports can still change this behavior.
++
++All 134 CLI tests and 33 independent video and constraint tests passed. The CLI tests include altered and missing reports, an early graphics context, a comment masquerading as wiring, stale job collection, preserved scripts, job attachment and status hints.
++
++The isolated candidate passed all 19 verification steps. Release preflight found only the missing rehearsal guide draft. The SHA gate accepted the matching digest and refused the wrong one. A clean checkout reproduced the compiled files, captions and mix exactly. Its 50 raw reference frames differed by a single level on four pixels in total. The checkout rendered the 30-frame answer preview using three workers, three buffers and 300 native batches.
++
+ ## Authoring cost
+ 
+ These are character counts and edit sites. No model token meter was available. The measurement excludes generated tracks. It counts the old shot, ending keys, blink marks and mouth expression against the compact JSON shot and all six cues.
+@@ -94,7 +108,7 @@ python3 -B -m unittest discover -s tests
+ python3 -B tests/authoring_cost.py
+ (cd /workspace && python3 -B -m unittest tools.test_video_check tools.test_video_constraints)
+ d=$(mktemp -d /tmp/corner-rehearsal-XXXXXXXX)
+-for case_name in original short full delay legacy-delay rebuild
++for case_name in original short full delay legacy-delay rebuild preserved
+ do
+     python3 -B tests/rehearsal.py "$case_name" --folder "$d"
+ done
+diff --git a/tools/corner/README.md b/tools/corner/README.md
+index 952a4cab81936e40e1e9af001d3bf031212ed22f..2b1314d592d2cb97116e47e8444a0ece7ac03cef 100644
+--- a/tools/corner/README.md
++++ b/tools/corner/README.md
+@@ -210,9 +210,12 @@ worked example and episode hooks. Use `corner build N prep` after locking takes.
+ edit a cue and run `corner direct N preview ID`. Compile and preview share the job lock, waiting,
+ dry run and JSON contracts. Fresh verification checks the direction receipts. Prep saves
+ declared dependencies and approved recordings in the episode for isolated rebuilds.
+-The fork routes beat previews, workprints, looks and candidates through `engine/movie.py`.
+-Use the staging hooks in Directing to let the player build actor geometry in parallel.
+-The build summary and `render.json` report actual acceleration and any worker fallback.
++For Part 18 onward, the CLI routes beat previews, workprints, looks and candidates directly
++to `engine/render_cut.py`. It runs the wrapper's setup checks and calls `engine/movie.py`.
++The generated wrapper uses that same command. An episode's `table_render.py` cannot select
++another renderer. Keep custom work in the staging hooks described in Directing. Production
++stops if it cannot start the workers safely. Verification and read-only release preflight
++require the pipeline evidence in the candidate report.
+ See the [Four Stars rehearsal](DIRECTING_TESTS.md) for tests, limits and reproduction steps.
+ 
+ ## Shipping
+diff --git a/tools/corner/cornerctl/cli.py b/tools/corner/cornerctl/cli.py
+index eec7fb1b34d14af098bd9e8eea0d19242cc06f5d..fa2bca5aa1125f1bd87064b4625c245a5b2c6ec0 100644
+--- a/tools/corner/cornerctl/cli.py
++++ b/tools/corner/cornerctl/cli.py
+@@ -141,8 +141,7 @@ def main(argv=None):
+                     raise UsageError(f'next/EPISODE.md is Part {current}, not Part {ep_num}')
+                 if current is None and name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify'):
+                     raise UsageError(f'missing next/EPISODE.md, run corner fork {ep_num}')
+-                if (ep_num >= 18 and name in ('build', 'check', 'verify')
+-                        and any((layout.next / p).exists() for p in ('cues.json', 'direction.json'))):
++                if ep_num >= 18 and name in ('build', 'check', 'verify'):
+                     from .commands.direct import wiring
+                     wiring(layout)
+         result = module.run(args, ctx)
+diff --git a/tools/corner/cornerctl/commands/__init__.py b/tools/corner/cornerctl/commands/__init__.py
+index 729b08c02c1c95b3c68032c69b6026b4213631f1..935f009baa1abe4189e26596e2e8317c2984801e 100644
+--- a/tools/corner/cornerctl/commands/__init__.py
++++ b/tools/corner/cornerctl/commands/__init__.py
+@@ -3,7 +3,7 @@
+ import importlib
+ 
+ SPECS = {
+-    'build': 'run next/build.sh MODE; detached log + digest',
++    'build': 'run a build mode with a detached log and digest',
+     'check': 'run video_check --force [--deep]; log + digest',
+     'direct': 'check, compile or preview cues',
+     'doctor': 'environment and live-production guard (read-only)',
+diff --git a/tools/corner/cornerctl/commands/build.py b/tools/corner/cornerctl/commands/build.py
+index 2713faca0cc2c6a1f8785805b268e71cacddfea6..b890cfee7baeb39752bdf7dc344381a4e36345b7 100644
+--- a/tools/corner/cornerctl/commands/build.py
++++ b/tools/corner/cornerctl/commands/build.py
+@@ -1,11 +1,11 @@
+-"""build command: run next/build.sh MODE with log capture and digest."""
++"""Build a movie or run an episode mode with log capture and digest."""
+ 
+ from ..contract import Result
+ from ..errors import EnvError
+ from ..runner import run_job_command
+ 
+ NAME = 'build'
+-HELP = 'run next/build.sh MODE; detached log + digest'
++HELP = 'run a build mode with a detached log and digest'
+ EXAMPLES = [
+     ('corner build 14 candidate', 'render and check the candidate; waits up to 240 s'),
+     ('corner build 14 prep --wait 120', 'one wrapper mode; rerun to attach while running'),
+@@ -16,7 +16,7 @@ EXAMPLES = [
+ 
+ def add_arguments(parser):
+     parser.add_argument('episode', type=int, help='episode number')
+-    parser.add_argument('mode', help='next/build.sh mode, for example candidate')
++    parser.add_argument('mode', help='build mode, for example candidate')
+     parser.add_argument('args', nargs='*', help='arguments passed to the mode')
+     parser.add_argument('--wait', type=int, default=None,
+                         help='seconds to wait before returning running (default 240)')
+@@ -32,7 +32,12 @@ def run(args, ctx):
+     if not wrapper_path.is_file():
+         raise EnvError(f'wrapper not found: {wrapper_path}',
+                        next_hint=f"write {wrapper} in {ctx.project_root}")
+-    command = ['bash', wrapper, args.mode, *args.args]
++    if n >= 18 and args.mode in ('beat', 'workprint', 'look', 'candidate'):
++        from .direct import movie_command
++        command = movie_command(args.mode, *args.args)
++    else:
++        command = ['bash', wrapper, args.mode, *args.args]
++    mode = ' '.join([args.mode, *args.args]) if n >= 18 and args.mode == 'beat' else args.mode
+     return run_job_command(
+-        ctx, n, 'build', args.mode, command, args.wait,
++        ctx, n, 'build', mode, command, args.wait,
+         detach=args.detach, dry_run=args.dry_run)
+diff --git a/tools/corner/cornerctl/commands/direct.py b/tools/corner/cornerctl/commands/direct.py
+index ca06e83fca832369dcb32b1f6de38ea006c0c1c3..e9f060fd5ba41f0bd1bda88b7719fb38420dc3dc 100644
+--- a/tools/corner/cornerctl/commands/direct.py
++++ b/tools/corner/cornerctl/commands/direct.py
+@@ -8,7 +8,7 @@ from textwrap import shorten
+ from ..config import Layout, TOOL_ROOT
+ from ..contract import Result
+ from ..errors import FailError, RefusedError, UsageError
+-from ..runner import run_job_command
++from ..runner import MOVIE_ENTRY, run_job_command
+ 
+ NAME = 'direct'
+ HELP = 'check, compile or preview cues'
+@@ -50,15 +50,26 @@ def query(ctx, cmd, engine):
+ 
+ def wiring(layout):
+     """A fork preserves local files, including any incompatible pre-director entry points."""
+-    markers = {'build.sh': ('next/prepare.py ready',), 'prepare.py': ('directed',),
+-               'board.py': ('directed',), 'play.py': ('directed', 'def prepare('),
+-               'table_render.py': ('directed', 'movie.encode(')}
+-    for name, required in markers.items():
++    templates = TOOL_ROOT / 'templates/direct'
++    for name in ('build.sh', 'run', 'prepare.py', 'board.py', 'play.py'):
+         path = layout.next / name
+-        source = path.read_text(encoding='utf-8') if path.resolve() == path and path.is_file() else ''
+-        if any(marker not in source for marker in required):
++        source = path.read_bytes() if path.resolve() == path and path.is_file() else b''
++        if name == 'build.sh':
++            valid = (templates / 'guard.sh').read_bytes() in source
++        else:
++            valid = source == (templates / name).read_bytes()
++        if not valid:
+             raise RefusedError(f'next/{name} is missing or lacks the directed movie wiring',
+                                next_hint='merge the fork entry points from tools/corner/templates/direct, see DIRECTING.md')
++    for name in ('render_cut.py', 'movie.py', 'packed.py'):
++        path = layout.root / 'engine' / name
++        if not path.is_file() or path.resolve() != path:
++            raise RefusedError(f'restore the live engine/{name} before using this episode')
++
++
++def movie_command(mode, *args):
++    """Movie selection belongs to Corner, independent of the episode's render script."""
++    return [*MOVIE_ENTRY, mode, *args]
+ 
+ 
+ def run(args, ctx):
+@@ -86,7 +97,7 @@ def run(args, ctx):
+         if (layout.release / 'approval.json').exists() or (layout.next/'release/approval.json').exists():
+             raise RefusedError('episode already approved')
+         command = (['sh', 'next/run', 'next/prepare.py'] if mode == 'compile'
+-                   else ['bash', 'next/build.sh', 'beat', key])
++                   else movie_command('beat', key))
+         label = mode if not key else f'{mode} {key}'
+         result = run_job_command(ctx, n, NAME, label, command, args.wait,
+                                  detach=args.detach, dry_run=args.dry_run)
+diff --git a/tools/corner/cornerctl/commands/fork.py b/tools/corner/cornerctl/commands/fork.py
+index 5214537a5fe33a640b3b5cf66eb638b861912998..70076d8a12013f0e8dd00bec6f7a362a8dbba0f0 100644
+--- a/tools/corner/cornerctl/commands/fork.py
++++ b/tools/corner/cornerctl/commands/fork.py
+@@ -255,13 +255,23 @@ def run(args, ctx):
+             src = Path(item['src'])
+             dst = layout.root / item['dst']
+             text = src.read_text() if item['action'] == 'new' else _wiring(src, dst.name, m, n)
+-            if n >= 18 and dst.name == 'run' and 'export PYTHONHASHSEED=' not in text:
+-                text = text.replace('export CORNER_ENGINE=', 'export PYTHONHASHSEED=0\nexport CORNER_ENGINE=', 1)
++            if n >= 18 and dst.name == 'run':
++                text = (DIRECT / 'run').read_text()
+             if n >= 18 and dst.name == 'build.sh' and '# Directed scene v1' not in text:
+                 marker = 'case ${1:-candidate} in'
+                 if marker not in text:
+                     raise RefusedError('unrecognized build wrapper, use --from 17')
+-                text = text.replace(marker, (DIRECT / 'guard.sh').read_text() + '\n' + marker, 1)
++                guard = (DIRECT / 'guard.sh').read_text()
++                # The shared entry point owns the old Part 17 movie cases, including
++                # checks, listening and the sidecar. Leave no serial example in a fresh fork.
++                if m == 17:
++                    before, start, rest = text.partition('\nworkprint|look)\n')
++                    block, end, after = rest.partition('  sha256sum -c "$o/candidate.sha256" ;;\n')
++                    if start and end and block.count('run next/table_render.py') == 2:
++                        text = before + '\n' + after
++                        guard = (f'if [[ ${{1:-candidate}} == candidate ]]; then test ! -f films/part{n}.mp4; fi\n'
++                                 + guard)
++                text = text.replace(marker, guard + '\n' + marker, 1)
+                 text += """
+ if [[ ${1:-candidate} == prep ]]; then
+   run next/prepare.py verify
+@@ -297,7 +307,7 @@ command = ["sh", "next/run", "next/prepare.py", "{mode}"{suffix}]
+     lines = [f"fork {n} from {m}" + (" (dry-run)" if args.dry_run else "")]
+     lines.extend(f"{item['action']:5} {item['dst']}" for item in plan if item['action'] != 'new')
+     if any(i['action'] == 'new' for i in plan):
+-        lines.append('new   scene wiring • edit next/cues.json, see corner help direct')
++        lines.append('new   scene wiring • engine movie pipeline • edit next/cues.json, see corner help direct')
+     lines.extend(f'edit  {s}' for s in points)
+     if wanted:
+         lines.append(f'Write {len(wanted)} episode scripts including ' +
+diff --git a/tools/corner/cornerctl/commands/prompt.py b/tools/corner/cornerctl/commands/prompt.py
+index 47d6d6d63715aee7980e913b68a12822cd827267..a81425bd9eb07be95d1f8c455ce44d7e66348c53 100644
+--- a/tools/corner/cornerctl/commands/prompt.py
++++ b/tools/corner/cornerctl/commands/prompt.py
+@@ -115,7 +115,7 @@ def run(args, ctx):
+         text += (f' After the required reads and Git check, {setup}follow DIRECTING.md. '
+                  f'Use next/cues.json from the first shot, corner build {n} prep after '
+                  f'take lock and corner direct {n} preview ID for changes. '
+-                 'Keep the generated movie pipeline. Build geometry before drawing and check the worker count.')
++                 'The CLI runs the parallel movie pipeline. Use the staging hooks in DIRECTING.md.')
+         if kind == 'iterate':
+             text += ' Stop for my explicit approval naming the exact full candidate SHA-256.'
+     if kind in ('produce', 'iterate') and n >= 16:
+diff --git a/tools/corner/cornerctl/commands/status.py b/tools/corner/cornerctl/commands/status.py
+index 8027efb7f9ae20c3cb1b9d512635b05afb711b1b..4d9121744310b22118188cb850b2c75132a3581e 100644
+--- a/tools/corner/cornerctl/commands/status.py
++++ b/tools/corner/cornerctl/commands/status.py
+@@ -359,7 +359,7 @@ def _render(n, ctx, state):
+ 
+ def _job_state(n, ctx):
+     """The corner job or release holding the episode lock, if any."""
+-    from ..runner import _holder_pid, _lock_held, _read_json
++    from ..runner import MOVIE_ENTRY, _holder_pid, _lock_held, _read_json
+     lock_dir = Path(ctx.cfg['limits']['lock_dir'])
+     lock = lock_dir / f'part{n}.lock'
+     if not (lock.is_file() and _lock_held(lock)):
+@@ -371,7 +371,9 @@ def _job_state(n, ctx):
+         info.update(kind=job.get('kind'), mode=job.get('mode') or '',
+                     secs=int(time.time() - started), log=job.get('log'))
+         if job.get('kind') == 'build':
+-            info['args'] = [str(a) for a in (job.get('command') or [])[2:]]
++            command = job.get('command') or []
++            offset = len(MOVIE_ENTRY) if command[:len(MOVIE_ENTRY)] == MOVIE_ENTRY else 2
++            info['args'] = [str(a) for a in command[offset:]]
+     return info
+ 
+ 
+diff --git a/tools/corner/cornerctl/preflight.py b/tools/corner/cornerctl/preflight.py
+index 435571a587f0841589b89ca7ec2d86fec8756b40..bb7be45faf233c2f27069e122eadebc154863801 100644
+--- a/tools/corner/cornerctl/preflight.py
++++ b/tools/corner/cornerctl/preflight.py
+@@ -181,7 +181,7 @@ class Preflight:
+         if approved and current and approved != current:
+             self.fail('approval-stale',
+                       f'release state approved {approved[:12]} but the candidate is now {current[:12]}')
+-        if self.n >= 18 and any((self.layout.next / name).exists() for name in ('cues.json', 'direction.json')):
++        if self.n >= 18:
+             self._direction()
+ 
+     def _direction(self):
+@@ -206,6 +206,15 @@ class Preflight:
+             if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
+                     or report['audio'] != prepared['mix']):
+                 raise ValueError('render predates the current edit or mix')
++            # Inspect the recorded facts without importing code from the episode.
++            count = json.loads(checked('next/shots.json').read_bytes())['frames']
++            pipeline = report.get('pipeline')
++            if (not isinstance(pipeline, dict) or pipeline.get('renderer') != 'engine/movie.py@1'
++                    or pipeline.get('encodedFrames') != count
++                    or pipeline.get('meshWorkers') != min(3, count)
++                    or pipeline.get('readbacks') != min(3, count)
++                    or pipeline.get('encoderThread') is not True or pipeline.get('workerFallback') is not None):
++                raise ValueError('missing or incomplete movie pipeline evidence')
+             for name, sha in receipt['inputs'].items():
+                 match(name, sha)
+             for name in receipt['saved']:
+diff --git a/tools/corner/cornerctl/runner.py b/tools/corner/cornerctl/runner.py
+index a029f3d9e0ed03d7ddbc0f11d5ae580ef515ad09..69916147f9a25c79b044fca5dde0058e9ff1e8e6 100644
+--- a/tools/corner/cornerctl/runner.py
++++ b/tools/corner/cornerctl/runner.py
+@@ -16,6 +16,8 @@ from .contract import Result
+ from .errors import EnvError, RefusedError, UsageError
+ from .util import human_bytes, sidecar_parts, utc_stamp
+ 
++MOVIE_ENTRY = ['sh', 'next/run', 'engine/render_cut.py']
++
+ DIGEST_PATTERNS = [
+     re.compile(r'^(PASS|FAIL)\b'),
+     re.compile(r'Traceback'),
+@@ -291,8 +293,11 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
+     lock_path = lock_dir / f'part{episode}.lock'
+     job_file = lock_dir / f'part{episode}.job.json'
+ 
++    def movie(cmd):
++        return (cmd or [])[:len(MOVIE_ENTRY)] == MOVIE_ENTRY
++
+     def require_compatible(job):
+-        if 'direct' in (kind, job.get('kind')) and (
++        if ('direct' in (kind, job.get('kind')) or movie(command) or movie(job.get('command'))) and (
+                 job.get('kind') != kind or job.get('command') != command or job.get('cwd') != str(project)):
+             raise RefusedError('different job, attach to the same command',
+                                next_hint=f'corner status {episode} --brief')
+@@ -355,6 +360,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
+                 and int(prior.get('episode', -1)) == episode
+                 and prior.get('kind') == kind
+                 and (prior.get('mode') or '') == (mode or '')
++                and (not movie(command) or (prior.get('command') == command and prior.get('cwd') == str(project)))
+                 and not prior.get('reported')):
+             log_path = prior.get('log') or ''
+             return finish(prior, log_path, True)
+diff --git a/tools/corner/cornerctl/verifyplan.py b/tools/corner/cornerctl/verifyplan.py
+index 95bb08603a816d1d2192d635fa449f3e0730d650..4c9269fcd9265227f1d2bcae73017a08052cfde0 100644
+--- a/tools/corner/cornerctl/verifyplan.py
++++ b/tools/corner/cornerctl/verifyplan.py
+@@ -73,7 +73,7 @@ def build(cfg, root, n, groups):
+     values = {'n': n, 'ep': n, 'root': '.', 'master': candidate, 'checker': checker or '',
+               'frames': frames}
+     steps = []
+-    directed = n >= 18 and ((layout.next / 'cues.json').exists() or (layout.next / 'direction.json').exists())
++    directed = n >= 18
+     if directed:
+         steps.append(_step(groups[0], 'direction-ready', ['sh', 'next/run', 'next/prepare.py', 'ready']))
+ 
+diff --git a/tools/corner/templates/direct/guard.sh b/tools/corner/templates/direct/guard.sh
+index 934c37e2229ecc42f9ebd4d37074079cac4b73e5..7e21ece56fb4039fa0042447c70d454eac082874 100644
+--- a/tools/corner/templates/direct/guard.sh
++++ b/tools/corner/templates/direct/guard.sh
+@@ -7,11 +7,8 @@ case ${1:-candidate} in
+     fi ;;
+ esac
+ case ${1:-candidate} in
+-  beat)
+-    if ! run next/prepare.py ready 2>/dev/null; then
+-      bash next/build.sh prep
+-    fi
+-    run next/prepare.py preview "$2"
+-    exit 0 ;;
+-  fit|turn|clip|workprint|look|candidate|review) run next/prepare.py ready ;;
++  movie-setup) exit 0 ;;  # The shared entry point has run this wrapper's storage and roster checks.
++  beat|workprint|look|candidate)
++    exec sh next/run engine/render_cut.py "${1:-candidate}" "${@:2}" ;;
++  fit|turn|clip|review) run next/prepare.py ready ;;
+ esac
+diff --git a/tools/corner/templates/direct/run b/tools/corner/templates/direct/run
+new file mode 100755
+index 0000000000000000000000000000000000000000..ad4be68804bad9aa2c6b24ec60a0d25f1030607b
+--- /dev/null
++++ b/tools/corner/templates/direct/run
+@@ -0,0 +1,12 @@
++#!/bin/sh
++set -eu
++cd "$(dirname "$0")/.."
++export PATH=/workspace/venv/bin:$PATH OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
++export TMPDIR="$PWD/next/work/tmp" XDG_CACHE_HOME="$PWD/next/work/tmp/cache"
++unset LIGHT PALE OLD_CAST LABEL ROUGH SILENT PYTHONOPTIMIZE
++/workspace/venv/bin/python3 -B next/storage.py
++mkdir -p "$TMPDIR"
++export PYTHONHASHSEED=0
++export CORNER_ENGINE="$PWD/engine"
++export PYTHONPATH="$CORNER_ENGINE:$PWD/next:$PWD/next/media:$PWD"
++exec /workspace/venv/bin/python3 -B -P "$@"
+diff --git a/tools/corner/templates/direct/table_render.py b/tools/corner/templates/direct/table_render.py
+index a6221d26dd461681ec9c12419231108fb2c5cea0..5e70a2a21dcbfff45cd78f294dcd013b65a6422e 100644
+--- a/tools/corner/templates/direct/table_render.py
++++ b/tools/corner/templates/direct/table_render.py
+@@ -1,45 +1,6 @@
+-"""Render the complete cut directly from animated 3D meshes, with the tested build preset."""
+-from pathlib import Path
+-import time,sys,shutil
+-import play,presets,sound,directed,movie
+-from play import HERE
+-def hashes(root):
+-    return {str(p.relative_to(root)):sound.digest(p) for p in sorted(root.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc'}
+-def render(mode):
+-    directed.prepared()
+-    source=directed.binding()
+-    play.data()
+-    draft=mode=='workprint'
+-    w,aa=(360,0) if draft else (720,4)
+-    dst=HERE/'work/early/night' if draft else HERE/'work/look' if mode=='look' else HERE/'checks'
+-    dst.mkdir(parents=True,exist_ok=True)
+-    file=dst/'workprint.mp4' if draft else dst/'night.mp4' if mode=='look' else HERE/'candidate.mp4'
+-    engine=hashes(play.ENGINE)
+-    if draft:
+-        root=dst/'inputs'
+-        root.mkdir()
+-        for p in HERE.iterdir():
+-            if p.is_file():shutil.copy2(p,root)
+-        for tag in ('characters','media','audio'):
+-            if (HERE/tag).is_dir():
+-                shutil.copytree(HERE/tag,root/tag)
+-        for name in directed.inputs():
+-            path = Path(name)
+-            target = root/path.relative_to('next') if path.is_relative_to('next') else root/'external'/path
+-            target.parent.mkdir(parents=True,exist_ok=True)
+-            if not target.exists():
+-                shutil.copy2(path,target)
+-        shutil.copytree(play.ENGINE,root/'engine')
+-        sound.dump(root/'engine.json',engine)
+-    t=time.monotonic()
+-    scope,pipeline=movie.encode(play,file,w,aa,0,play.N,HERE/'audio/mix.wav',mode=mode)
+-    assert hashes(play.ENGINE)==engine
+-    directed.prepared()
+-    assert directed.binding()==source
+-    if mode=='candidate':presets.delivery(file)
+-    sound.dump(dst/'candidate-engine.json',engine)
+-    sound.dump(dst/'render.json',dict(movie=sound.digest(file),width=w,internalWidth=w,height=w*16//9,
+-       direction=source["direction"],frames=play.N,msaa=aa,mode=mode,preset=presets.preset(mode),gpu=scope.ctx.info['GL_RENDERER'],
+-       mapTaps=scope.taps,seconds=time.monotonic()-t,engine=engine,audio=sound.digest(HERE/'audio/mix.wav'),pipeline=pipeline))
+-    print('PASS',mode,file,play.N)
+-if __name__=='__main__':render(sys.argv[1])
++"""Compatibility for direct calls. Corner production invokes engine/render_cut.py itself."""
++import sys
++from render_cut import main
++
++if __name__ == "__main__":
++    main(*sys.argv[1:])
+diff --git a/tools/corner/tests/rehearsal.py b/tools/corner/tests/rehearsal.py
+index 3e18f594cda517a1761b2d419925e9ad174ffffc..40207c165cfcaaf82d4a146152a5f39630a1d19b 100644
+--- a/tools/corner/tests/rehearsal.py
++++ b/tools/corner/tests/rehearsal.py
+@@ -82,6 +82,10 @@ def fresh(folder, name):
+         return
+     cli("fork", "18", "--from", "17", "--dry-run")
+     assert not ep.exists()
++    if name == "preserved":
++        # A session put the previous serial renderer in place before the fork.
++        ep.mkdir()
++        shutil.copy2(src / "table_render.py", ep / "table_render.py")
+     cli("fork", "18", "--from", "17")
+     populate(root, short=name == "short")
+     if name == "delay":
+@@ -140,7 +144,7 @@ def rebuild(folder):
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("name", choices=["original", "short", "full", "delay", "legacy-delay", "rebuild"])
++    parser.add_argument("name", choices=["original", "short", "full", "delay", "legacy-delay", "rebuild", "preserved"])
+     parser.add_argument("--folder", type=Path)
+     args = parser.parse_args()
+     folder = args.folder or Path(tempfile.mkdtemp(dir="/tmp", prefix="corner-rehearsal-"))
+@@ -156,6 +160,16 @@ def main():
+     cli("verify", "17" if legacy else "18", "--only", "standard,episode")
+     if args.name == "short":
+         subprocess.run(["python3", "-B", TOOLS / "tests/beat_edit.py"], check=True)
++    elif args.name == "preserved":
++        old = (folder / "archive/corner/part17/table_render.py").read_bytes()
++        assert b"presets.encode(play.render" in old and Path("next/table_render.py").read_bytes() == old
++        cli("build", "18", "look")
++        report = json.loads(Path("next/work/look/render.json").read_bytes())
++        pipeline = report["pipeline"]
++        assert pipeline["encodedFrames"] == report["frames"] == 1577
++        assert pipeline["meshWorkers"] == pipeline["readbacks"] == 3 and pipeline["nativeBatches"] > 0
++        assert Path("next/table_render.py").read_bytes() == old and not Path("next/candidate.mp4").exists()
++        print("PASS preserved serial renderer skipped", pipeline)
+     else:
+         subprocess.run(["sh", "next/run", TOOLS / "tests/windshield.py", "frames",
+                         "6" if args.name.endswith("delay") else "0"], check=True)
+diff --git a/tools/corner/tests/test_brief_help.py b/tools/corner/tests/test_brief_help.py
+index 0ef686f026f4bf1d0d7511491f0f0ca5536b37f6..ddb97ef6ddc3e86d8300a527aebbba2782a6e60e 100644
+--- a/tools/corner/tests/test_brief_help.py
++++ b/tools/corner/tests/test_brief_help.py
+@@ -90,6 +90,9 @@ class StatusBriefTests(CornerTestCase):
+             ({'kind': 'build', 'mode': 'clip',
+               'command': ['bash', 'next/build.sh', 'clip', '1267', '1432']},
+              'wait: rerun corner build 14 clip 1267 1432 to attach'),
++            ({'kind': 'build', 'mode': 'look',
++              'command': ['sh', 'next/run', 'engine/render_cut.py', 'look']},
++             'wait: rerun corner build 14 look to attach'),
+             ({'kind': 'check', 'mode': 'deep'}, 'wait: rerun corner check 14 --deep to attach'),
+             (None, 'wait: corner release 14 --status'),
+         ]
+diff --git a/tools/corner/tests/test_direct.py b/tools/corner/tests/test_direct.py
+index 8abecefd32839b501f0c271af619d73d1b06d24b..a26fcffb53fc11d0696c40f0df39aee1e12be33d 100644
+--- a/tools/corner/tests/test_direct.py
++++ b/tools/corner/tests/test_direct.py
+@@ -6,6 +6,7 @@ import os
+ from pathlib import Path
+ import shutil
+ import struct
++import subprocess
+ import sys
+ import tempfile
+ import unittest
+@@ -257,11 +258,25 @@ class DirectCLI(CornerTestCase):
+         sha = hashlib.sha256(movie.read_bytes()).hexdigest()
+         (self.ep/'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
+         stamp = read(self.ep/'prepared.json')
+-        (self.ep/'checks/render.json').write_text(json.dumps(
+-            dict(movie=sha, direction=stamp['direction'], audio=stamp['mix'])))
++        report = self.ep/'checks/render.json'
++        record = dict(movie=sha, direction=stamp['direction'], audio=stamp['mix'])
++        report.write_text(json.dumps(record))
+         def stale():
+             _, data = self.run_json('release',18,'--preflight')
+             return any(item['key']=='direction-stale' for item in data['preflight']['findings'])
++        self.assertTrue(stale())
++        record['pipeline'] = dict(renderer='engine/movie.py@1', meshWorkers=3, readbacks=3,
++                                  encodedFrames=50, encoderThread=True, workerFallback=None)
++        report.write_text(json.dumps(record))
++        for field, value in [('meshWorkers', 0), ('encodedFrames', 49), ('readbacks', 0),
++                             ('workerFallback', 'early GL'), ('encoderThread', False), ('renderer', 'old')]:
++            report.write_text(json.dumps(dict(record, pipeline=dict(record['pipeline'], **{field:value}))))
++            self.assertTrue(stale(), field)
++            result = subprocess.run(['sh','next/run','next/prepare.py','candidate'], cwd=self.project,
++                                    capture_output=True, text=True)
++            self.assertNotEqual(result.returncode, 0)
++            self.assertIn('pipeline evidence', result.stderr)
++        report.write_text(json.dumps(record))
+         self.assertFalse(stale())
+         for path in [extra, self.ep/'cues.json', self.ep/'audio/mix.wav', copy]:
+             raw = path.read_bytes()
+@@ -341,20 +356,55 @@ class DirectCLI(CornerTestCase):
+                          'review-direction-candidate','engine-check','preflight'} <= names)
+         self.assertFalse((self.ep/'checks').exists())
+ 
+-    def test_serial_movie_entry_stays_preserved_and_flagged(self):
++    def test_movie_dispatch_bypasses_even_a_misleading_episode_renderer(self):
+         table = self.ep/'table_render.py'
+-        self.assertIn('movie.encode(play,', table.read_text())
++        self.assertIn('from render_cut import main', table.read_text())
++        self.assertNotIn('next/table_render.py', (self.ep/'build.sh').read_text())
+         self.assertIn('batch_type', (self.ep/'play.py').read_text())
+-        old = 'import directed, presets\npresets.encode(play.render)\n'
++        old = '# directed movie.encode(play,\nraise SystemExit("legacy renderer ran")\n'
+         table.write_text(old)
+         self.assertEqual(self.run_cli('fork',18,'--from',17).returncode, 0)
+         self.assertEqual(table.read_text(), old)
+-        for args in [('build',18,'candidate'), ('direct',18,'preview','answer')]:
+-            proc = self.run_cli(*args)
++        for args in [('build',18,'candidate'), ('build',18,'workprint'), ('build',18,'look'),
++                     ('build',18,'beat','answer'), ('direct',18,'preview','answer')]:
++            proc = self.run_cli(*args,'--dry-run')
++            self.assertEqual(proc.returncode, 0, proc.stdout)
++            self.assertIn('sh next/run engine/render_cut.py', proc.stdout)
++            self.assertNotIn('next/table_render.py', proc.stdout)
++        self.assertFalse((self.ep/'checks').exists())
++
++    def test_wiring_does_not_depend_on_cue_markers_or_comments(self):
++        (self.ep/'cues.json').unlink()
++        for name in ('play.py', 'run', 'prepare.py'):
++            path = self.ep/name
++            raw = path.read_bytes()
++            path.write_text('# directed def prepare( movie.encode(\n')
++            proc = self.run_cli('build',18,'candidate','--dry-run')
+             self.assertEqual(proc.returncode, 3, proc.stdout)
+-            self.assertIn('next/table_render.py', proc.stdout)
++            self.assertIn(name, proc.stdout)
++            path.write_bytes(raw)
+         self.assertFalse((self.ep/'checks').exists())
+ 
++    def test_candidate_cannot_collect_a_different_render_job(self):
++        import fcntl
++        folder = self.tmp/'locks'
++        folder.mkdir(exist_ok=True)
++        old = dict(status='running', episode=18, kind='build', mode='candidate', cwd=str(self.project),
++                   command=['bash','next/build.sh','candidate'])
++        record = folder/'part18.job.json'
++        record.write_text(json.dumps(old))
++        with (folder/'part18.lock').open('w') as stream:
++            fcntl.flock(stream, fcntl.LOCK_EX)
++            proc = self.run_cli('build',18,'candidate','--detach')
++            self.assertEqual(proc.returncode,3,proc.stdout)
++            self.assertIn('different job',proc.stdout)
++        record.write_text(json.dumps(dict(old, status='done', exit_code=0, reported=False)))
++        # With no roster present the real entry point must fail instead of returning old success.
++        proc = self.run_cli('build',18,'candidate','--wait',20)
++        self.assertEqual(proc.returncode,1,proc.stdout)
++        self.assertEqual(read(record)['command'], ['sh','next/run','engine/render_cut.py','candidate'])
++        self.assertFalse((self.ep/'candidate.sha256').exists())
++
+     def test_next_fork_preserves_wiring_without_duplicating_or_inheriting_story(self):
+         self.fixture()
+         (self.ep/'blocking.py').write_text('OLD_STORY = True\n')
+@@ -366,6 +416,7 @@ class DirectCLI(CornerTestCase):
+         self.assertNotIn('OLD_STORY',(self.ep/'blocking.py').read_text())
+         self.assertEqual((self.ep/'build.sh').read_text().count('# Directed scene v1'),1)
+         self.assertIn('films/part19.mp4',(self.ep/'build.sh').read_text())
+-        self.assertIn('movie.encode(play,', (self.ep/'table_render.py').read_text())
++        self.assertIn('from render_cut import main', (self.ep/'table_render.py').read_text())
++        self.assertIn('exec sh next/run engine/render_cut.py', (self.ep/'build.sh').read_text())
+         self.assertEqual((self.ep/'release.toml').read_text().count('name = "direction-verify"'),1)
+         self.assertFalse((self.ep/'approved.json').exists())
+diff --git a/tools/corner/tests/test_movie.py b/tools/corner/tests/test_movie.py
+index cf179a9c660650acad512e872e2cfdbf891fd6ec..1cfbc766387cea1158c0ea6dc4d93ed8113bc8bf 100644
+--- a/tools/corner/tests/test_movie.py
++++ b/tools/corner/tests/test_movie.py
+@@ -33,6 +33,22 @@ def broken(f, batch):
+ 
+ 
+ class Movies(unittest.TestCase):
++    def test_production_cannot_silently_render_sequentially(self):
++        play = SimpleNamespace(N=10, make_cast=lambda **kw: False, scope=None)
++        with patch.object(packed, "mesh_type", return_value=Mesh), \
++                patch.object(movie, "_fallback", return_value="multiple live threads"):
++            with self.assertRaisesRegex(ValueError, "multiple live threads"):
++                movie.encode(play, "test", 720, 4, 0, 10, "mix", mode="candidate", production=True)
++            play.scope = object()
++            with self.assertRaisesRegex(ValueError, "stage already open"):
++                movie.encode(play, "test", 720, 4, 0, 10, "mix", mode="candidate", production=True)
++        for count in (1, 2, 3, 10):
++            report = dict(renderer="engine/movie.py@1", encodedFrames=count,
++                          meshWorkers=min(count, 3), readbacks=min(count, 3), encoderThread=True)
++            movie.check_pipeline(report, count)
++            with self.assertRaisesRegex(ValueError, "pipeline evidence"):
++                movie.check_pipeline(dict(report, meshWorkers=0), count)
++
+     def test_default_player_builds_only_visible_actors_with_requested_batch(self):
+         source = TOOLS / "templates/direct/play.py"
+         spec = importlib.util.spec_from_file_location("episode_play", source)

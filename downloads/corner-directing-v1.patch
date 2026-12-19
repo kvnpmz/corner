@@ -1,0 +1,2576 @@
+diff --git a/corner/DIRECTING.md b/corner/DIRECTING.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..34ec7c63c26060c255aa72bdef5d1d393b4b9295
+--- /dev/null
++++ b/corner/DIRECTING.md
+@@ -0,0 +1,54 @@
++# Direct a scene
++
++From Part 18, run `corner fork N` after planning, the required reads and the Git check. Keep the generated board, prepare, play and table_render modules. If the fork kept older files, merge the missing entry points from `../tools/corner/templates/direct/`. Keep the build guard and the final verify and mixed steps. Adapt the roster assertion, verification inputs and episode checks. Write the screenplay before final blocking. Edit **next/cues.json** for the entire scene.
++
++```sh
++corner direct actions
++corner build N prep                   # after voices, audition and take lock
++corner direct N check                 # --json for all cuts and beats
++corner direct N shot peace            # or actor M
++corner direct N preview answer        # after an edit, automatic prep if stale
++corner verify N --only standard,episode
++```
++
++Replace N with the number on the card. `check` resolves everything without writing. `compile` writes only the edit and tracks. Prep also mixes, checks and binds the audio. Preview takes a shot or cue ID, adds three handles each side where possible and writes `next/work/detail/ID.mp4`. Use `--dry-run`, `--json`, `--detach` or repeat a running job to attach. Keep the full workprint, candidate, review, listening and exact SHA approval process in PRODUCTION_RULES.md.
++
++## Example
++
++A two-shot scene with a locked line called `stop` from G. Swap in the real cast, anchors and calibrated cameras. For a car, use the episode's seat positions, grip solve and glass pass.
++
++```json
++{
++  "version": 1, "end": "line.stop.end+44",
++  "actors": {"M": {}, "G": {"tempo": 0.9}},
++  "cameras": {
++    "single": [0,1.1,0.4,-0.31,1.1,-0.18,49],
++    "glass": {"from":[0.07,1.28,1.68,0,1.046,-0.16,55],
++              "to":[-0.02,1.35,1.85,0,1.046,-0.16,51]}
++  },
++  "shots": [
++    {"id":"quote","at":0,"visible":["G"],"camera":"single"},
++    {"id":"peace","at":"line.stop.end-3","visible":["M","G"],"camera":"glass"}
++  ],
++  "actions": [
++    ["answer","M","almost","shot.peace.start+12"],
++    ["swallow","M","blink","cue.answer.peak+8"],
++    ["rest","G","settle","shot.peace.end-1",{"rise":27}]
++  ]
++}
++```
++
++* Action rows are `[id, actor, action, peak, settings?]`. Named objects also work, for example `{"id":"check","actor":"M","do":"turn","at":40,"eyes":[8,-2],"lead":3,"values":{"yaw":12}}`. IDs start with a letter or underscore and allow digits and hyphens. Keep shot and action IDs distinct.
++* Times are integer frames or `line.ID.start`, `line.ID.end`, `shot.ID.start`, `shot.ID.end`, `cue.ID.start`, `cue.ID.peak`, `cue.ID.end` with optional signed frame offsets. Ends are exclusive. The next cut ends the previous shot. The scene end can follow a line. Keep the complete gesture in range.
++* A camera is seven numbers for eye XYZ, aim XYZ and vertical FOV in degrees, or a move with `from`, `to` and optional `curve` (`ease` or `linear`). Move position for a dolly, aim for a pan or FOV for a zoom. Use `"python"` for a custom setup. Optional shot `set` and `action` describe staging. Speakers and offscreen lines come from the recordings.
++* Tune `rise`, `hold`, `fall` in frames and `strength` as a multiplier. `hold:"end"` stays through the edit. Settle holds by default. Blink and almost use Gaussian `width`. Almost requires silence for that actor. Actor `tempo` scales default speed and `strength` sets default gain. `rest` adds named rig offsets.
++* `values` replaces gesture defaults. Use gazeX/Y for glance (keys `gazeX`, `gazeY`), pitch/yaw/roll for turn, brow/smile for expression and bx/by/bz for lean. Angles are degrees. Add deltas to the baseline. For overlapping gestures specify `"blend":"add"` on the later entry and check the resulting pose.
++* For unique timing use `["nodTwice","G","phrase",90,{"channels":"pitch brow","keys":[[-8,0,0],[0,6,0.2],[5,0,0],[10,3,0],[17,0,0]]}]`. Each key starts with an offset from the anchor. Smooth interpolation stops at the last offset, exclusive. Finish at zero to recover.
++
++## Episode hooks
++
++* Supply `roster.py` with registered `order`, `readings.conform()` and `approved.json` per the live sound contract. Return ordered locked events with IDs, text, speaker, take, project-relative path, SHA-256, samples, start/end and startSample/endSample. The compiler checks the files and derives four mouth channels and captions at 48 kHz, 1,600 samples per frame. Keep the original voice auditions, approval and mixer. Use `board.compose(events)` in the mix and retiming properties.
++* Optional `blocking.base(actor, frame, events, speech)` returns one numeric row in `blocking.COLUMNS` order for breath, movement and custom controls. Default is zero. Speech always comes from sound. For custom cameras supply `blocking.camera(frame, shot)` returning eye, aim and FOV. Keep hooks deterministic and free of writes. Declare extra files in `blocking.inputs()` or `readings.inputs()` as project-relative paths, including option manifests and sources for repaired takes. Prep saves selected recordings and declared files by hash under `next/checks/direction-inputs/`.
++* Implement `staging.setup(width,samples)` returning the live Look and `staging.render(f)` returning the finished Pillow frame. Import `play` there. Use `play.cut[f]` for visibility and staging, `play.lenses[f]` for camera, `play.pose(k,f)` for the registered pose. A custom `staging.pose(k,f)` must feed **play.row(k,f)** to the rig so the silent mouth reaches the jaw. `play.curves` preserves recorded speech for checks. Keep setup safe before data loads. Adapt the previous episode's local set, costume, proof, gates, reviews and tests. Never recompose shots or lenses in staging.
++* Keep independent gates, including recomputation from takes. `prepare.tracks(events,n)` returns articulation and the complete animation object with `columns`, `actors` and `silent`. Verify contacts, actual eyelines and matched frames. Keep custom staging and motion episode-local. For a reusable gesture add its deltas, rise, fall and optional width to `engine/gestures.py` ACTIONS, declare adjustable CONTROLS if needed and add a test for its peak, recovery, conflicts and unaffected controls in `tools/corner/tests/test_direct.py`. Run the suite and regenerate the repo map.
++* Commit the engine, episode sources, cue file, manifests and receipts. For a rebuild use a separate checkout of that commit, the same workspace Python and isolated config, logs, locks and caches. Restore archived media. For each path in `direction.json` → `saved`, restore the archived `checks/direction-inputs/<inputs[path]>` to that relative path and verify its SHA-256. Never overwrite a conflicting file. Run prep and forced verification before rendering. Regenerate the workprint for the performance review, build the candidate and run full verification. Compare manifests and picture. Never promote a rebuild. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) exercises this path.
+diff --git a/corner/FILMMAKING.md b/corner/FILMMAKING.md
+index fcb4087a89a99b6e697661f8df861e085e41f291..5d81a18f80afea53c0d61371a389011087488bd3 100644
+--- a/corner/FILMMAKING.md
++++ b/corner/FILMMAKING.md
+@@ -35,6 +35,8 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
+ 
+ ### Iteration
+ 
++* From Part 18, after the map and Git check, run `corner fork N` and follow [DIRECTING.md](DIRECTING.md). Start the provisional board in `next/cues.json`. Let prep resolve the edit, cameras and acting from the locked readings. Preview one beat with `corner direct N preview ID`. Keep the generated player and use its live rows and lenses in episode staging.
++
+ * After the repo map, start with `corner inspect FILE.py --outline` and request `--symbol NAME` or `--changed` as needed.
+ * Use `corner verify N --changed` during development. Follow `PRODUCTION_RULES.md` for fresh `--only standard,episode` before expensive renders and after relevant changes. This includes both forced probes. Require exit zero and explicit PASS. Run full `corner verify N` on the candidate.
+ * Use `corner review N --shot ID --sheet` or `--changes` for fixes. Read measurements with `corner evidence N --check-audio`. Before replacing a checked cut, `corner evidence N --archive-iteration LABEL` saves a comparison copy. Keep the required sources and notes separately. Still watch and listen through the entire encode.
+diff --git a/corner/PRODUCTION_RULES.md b/corner/PRODUCTION_RULES.md
+index 809b4b1a219e4dc6ef25f491ab758e857a6c3aca..2b3ec8621c8947d9d070c6da13ee2ff09c4df85f 100644
+--- a/corner/PRODUCTION_RULES.md
++++ b/corner/PRODUCTION_RULES.md
+@@ -54,10 +54,10 @@ fix an incorrect preset. Stop on a mismatch. A replacement needs a new review an
+ Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned dependencies. Use the
+ `corner` CLI for shared steps; inspect its last `RESULT` line and the short digest, never the full log.
+ 
+-1. After checking Git status and studying the references, complete the screenplay and provisional board. Test risky
++1. After checking Git status, run `corner fork N` once in production. It preserves the planning prompt and creates the episode heading. From Part 18 follow [DIRECTING.md](DIRECTING.md) from the first shot. Keep the generated prep, board, playback, renderer entry point and both direction reviews. Adapt the cast guard and supply the local readings, staging, sound, tests and reviews. After studying the references, complete the screenplay and provisional board. Test risky
+    staging early in moving multi-angle renders.
+ 2. Run `corner build N voices` (or `bash "$b" voices`), audition, then `corner build N approve`.
+-   Conform, mix and run `corner build N prep`.
++   Run `corner build N prep` to compile `next/cues.json` from those locks, mix and verify. For a change, edit a cue and use `corner direct N preview ID`. Inspect the actual render. Keep every episode check and the fresh preflights below.
+ 3. Read `/workspace/tools/video_check.md`. Before expensive renders and after relevant changes run
+    `corner verify N --only standard,episode`: one job runs the forced normal and deep checks,
+    `test_preflight`, `smoke`, `gates`, `exhaustive` and the episode tests, and stops at the first
+diff --git a/corner/PROMPT_TEMPLATE.md b/corner/PROMPT_TEMPLATE.md
+index cdbd796dd8abc3132837a09916eede3c578c778d..20b79d40e00fc410a3d7dc62b341d88477fe60b6 100644
+--- a/corner/PROMPT_TEMPLATE.md
++++ b/corner/PROMPT_TEMPLATE.md
+@@ -50,4 +50,6 @@ Study the moving sources and complete audio locally. Build original models and p
+ 
+ ## Reusable production instructions
+ 
++Use the directed workflow from shot one. After the required reads and Git check, run `corner fork {{N}}` and read `DIRECTING.md`. Write `next/cues.json`, keep custom blocking in `next/blocking.py` and draw the compiled performance in `next/staging.py`. After locking takes use `corner build {{N}} prep` and `corner direct {{N}} preview ID`. Keep all independent checks.
++
+ Use `next/` for this episode and `library/` for shared assets. Check `next/EPISODE.md` for the episode number. Follow `/workspace/corner/PRODUCTION_RULES.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.
+diff --git a/corner/README.md b/corner/README.md
+index bd58b325cf7d3d8c77ca82b222a828dfed0b3f1d..700d079820a39dc8bfbe26eacb8ff3767912fc0d 100644
+--- a/corner/README.md
++++ b/corner/README.md
+@@ -36,4 +36,4 @@ corner doctor
+ corner fork 18 --from 17 --dry-run
+ ```
+ 
+-The fork reads the archived episode. It fills in the wrapper, runner, storage guard and verification and release settings, preserving existing files. Check the inherited cast IDs and adapt the episode scripts. The runner uses the workspace Python environment. Commit sources before release and record that commit on the episode card. Shipping commits the film, card and checks to `films/`, clears generated work and stills, then archives the rest of `next/` under `../archive/corner/partN/`.
++The fork reads the archived episode. It fills in the wrapper, runner, storage guard and verification and release settings, preserving existing files. From Part 18 it installs the [directed workflow](DIRECTING.md) with a blank `next/cues.json`. Check inherited cast IDs and adapt the episode scripts. The runner uses the workspace Python environment. Commit sources before release and record that commit on the episode card. Shipping commits the film, card and checks to `films/`, clears generated work and stills, then archives the rest of `next/` under `../archive/corner/partN/`.
+diff --git a/corner/REPO_MAP.txt b/corner/REPO_MAP.txt
+index 143875dbbeb50846dfea2064526d4a85163d8180..703cb3cd7cd6e2e2215ec605161ad2637cac4065 100644
+--- a/corner/REPO_MAP.txt
++++ b/corner/REPO_MAP.txt
+@@ -1,8 +1,8 @@
+ # REPO_MAP.txt: index of the Corner's live Python, generated by repo_map.py. Do not edit.
+ # Update: python3 -B repo_map.py   Check (exit 1 when stale): python3 -B repo_map.py --check
+ # Scope: root *.py, engine/, next/ except next/work/, kit/glb.py
+-# 21 files, 15 classes, 193 functions. Entries: lineno name(params); methods as Class.name.
+-# The 23 defs nested inside function bodies are not listed.
++# 24 files, 15 classes, 228 functions. Entries: lineno name(params); methods as Class.name.
++# The 25 defs nested inside function bodies are not listed.
+ 
+ engine/art.py: 20 read(path); 25 _cover(source, target); 51 _gather(rows, index, share);
+   68 _blocks(im, fy, fx); 84 _enlarge(im, w, h); 112 size(im, w, h=None); 133 _fused(a, b, c);
+@@ -13,20 +13,33 @@ engine/check.py: 25 require(ok, detail); 30 spans(mask); 35 matrix(data, count,
+   44 editorial(o); 170 faststart(path); 188 streams(o); 255 decode(o); 290 picture(o, data, hashes);
+   316 sync(o); 353 verify(o)
+ engine/control/paint.py: 4 repaint(a, w); 53 eyes(w)
++engine/directed.py: 25 encode(value); 29 digest(data); 33 publish(folder, bundle); 58 local(path);
++  66 dependencies(); 86 inputs(); 92 fingerprint(); 103 saved_inputs(receipt, *, capture=False);
++  123 stamp(sample); 128 subtitles(events); 133 locked(); 157 speech(events, actors, n);
++  167 compose(events); 172 tracks(events, n, *, scene=None, plan=None); 185 compile_scene();
++  210 load(); 232 verify(); 257 binding(); 261 prepared(); 269 preview(key);
++  291 inspect(mode, key=None); 306 main(mode='compile', *args)
++engine/directions.py: 17 read(path); 27 identifier(key); 31 index(items, label);
++  41 action_rows(items); 57 resolve(scene, events, columns=COLUMNS);
++  149 camera_frames(scene, board, custom=None);
++  181 animate(scene, events, resolved, art, columns=COLUMNS, base=None)
+ engine/encode.py: 6 encode(render, out, w, first, end, mix)
++engine/gestures.py: 28 require(ok, where, fix); 33 number(v); 37 fields(item, allowed, where);
++  43 channels(values, available, where); 49 timing(cue, profile, columns);
++  111 samples(spec, start, peak, end)
+ engine/locks.py: 5 sable()
+ engine/look.py: 72 view(eye, aim, fovy, ratio, up=Y, near=0.06, far=110); 92 gaussian(sigma);
+   101 class Look;
+   120 Look.__init__(self, width, deliver=None, samples=0, episode=None, samplers=(), ctx=None, *, tiled=False, once=False);
+-  195 Look._stencil(self, samples); 217 Look._settle(self, batches, vp); 242 Look._settled(self);
+-  248 Look._finishing(self, deliver); 304 Look.finish(self);
+-  324 Look._pass(self, index, target, inputs); 331 Look.map(self, name, image);
+-  336 Look.plain(self, name, image, smooth=True); 342 Look._store(self, name, texture, kind);
+-  350 Look.maps(self, library); 354 Look.upload(self, packed, *, compact=False);
+-  367 @staticmethod Look.release(draws); 374 Look.set(self, values);
+-  381 Look.render(self, layers, camera, common=None, clear=CLEAR, *, readback=None);
+-  455 Look.read(self, target); 460 Look.full(self); 464 Look.raw(self); 469 Look.load(self, raw);
+-  475 Look.time(self, on=True); 479 Look._tick(self)
++  193 Look._stencil(self, samples); 214 Look._settle(self, batches, vp); 239 Look._settled(self);
++  245 Look._finishing(self, deliver); 301 Look.finish(self);
++  321 Look._pass(self, index, target, inputs); 328 Look.map(self, name, image);
++  333 Look.plain(self, name, image, smooth=True); 339 Look._store(self, name, texture, kind);
++  347 Look.maps(self, library); 351 Look.upload(self, packed, *, compact=False);
++  364 @staticmethod Look.release(draws); 371 Look.set(self, values);
++  378 Look.render(self, layers, camera, common=None, clear=CLEAR, *, readback=None);
++  452 Look.read(self, target); 457 Look.full(self); 461 Look.raw(self); 466 Look.load(self, raw);
++  472 Look.time(self, on=True); 476 Look._tick(self)
+ engine/model.py: 21 length(v); 29 norm(v); 36 rx(a); 41 ry(a); 46 rz(a); 51 cross3(a, b);
+   58 cross(u, v); 69 align(y, ref=Z); 77 sat(x); 81 ease(x); 86 mix(a, b, x); 90 col(c);
+   96 lit(c, v); 100 normals(p, f, raw=None); 119 tri(q); 123 uvquad(u=1, v=1);
+@@ -56,7 +69,7 @@ engine/players.py: 7 clamp(x); 11 smooth(x); 16 bell(x); 51 brush(p); 128 hair(w
+   213 class Actor; 214 Actor.__init__(s, w, repair=True, deepen=True);
+   247 Actor.head(s, b, H, R, jaw=0, smile=0, blink=0, brow=0, gaze=(0, 0), hiss=0, sway=0, rounding=0, wide=0)
+ engine/presets.py: 15 preset(mode); 20 encode(render, out, w, first, end, mix, *, mode=None);
+-  63 settings(movie); 75 delivery(movie)
++  61 settings(movie); 73 delivery(movie)
+ engine/registry.py: 15 register(key, module); 31 lookup(key)
+ engine/review.py: 12 read(path); 16 write(path, data); 20 arguments(description, extracts=False);
+   44 native(o); 75 scan(o); 122 extrema(values, cuts); 134 review(o)
+diff --git a/corner/engine/directed.py b/corner/engine/directed.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4f6de86b3a2412e1f65468e5e1ce2d810a93cfbe
+--- /dev/null
++++ b/corner/engine/directed.py
+@@ -0,0 +1,337 @@
++"""Production adapter for directed scenes. No writing or episode imports on import."""
++import contextlib
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++
++import numpy as np
++
++from directions import COLUMNS, animate, camera_frames, index, read, require, resolve
++import sound
++
++
++HERE = Path("next")
++OUTPUT = ("performance.json", "shots.json", "cameras.json", "articulation.json", "animation.json", "candidate.srt")
++RECEIPT = "direction.json"
++SAVED = HERE / "checks/direction-inputs"
++
++
++def encode(value):
++    return (json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
++
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def publish(folder, bundle):
++    """Stage everything on the same volume. Keep the original inodes until the receipt lands."""
++    done = []
++    with tempfile.TemporaryDirectory(dir=folder, prefix=".conform-") as tmp:
++        stage = Path(tmp)
++        for name, data in bundle.items():
++            dest = folder / name
++            require(dest.resolve() == folder.resolve() / name and not dest.is_symlink(), name, "unlink unsafe output")
++            (stage / name).write_bytes(data)
++            if dest.exists():
++                os.link(dest, stage / ("old-" + name))
++        try:
++            for name in bundle:
++                os.replace(stage / name, folder / name)
++                done.append(name)
++        except BaseException:
++            for name in reversed(done):
++                saved = stage / ("old-" + name)
++                if saved.exists():
++                    os.rename(saved, folder / name)
++                else:
++                    (folder / name).unlink()
++            raise
++
++
++def local(path):
++    root = Path.cwd()
++    path = Path(path)
++    require(not path.is_absolute() and ".." not in path.parts and path.resolve() == root / path,
++            path, "use an unlinked project-relative file")
++    return path
++
++
++def dependencies():
++    """Include the selected audio and all files declared by episode hooks."""
++    import blocking
++    import readings
++    paths = set()
++    approved = read(HERE / "approved.json")
++    require(isinstance(approved, dict), "approved.json", "lock the takes before prep")
++    for key, take in approved.items():
++        require(isinstance(take, list) and len(take) == 3 and isinstance(take[1], str),
++                key, "restore the [take, path, sha256] lock")
++        paths.add(local(take[1]))
++    for module in (blocking, readings):
++        if hasattr(module, "inputs"):
++            paths.update(local(p) for p in module.inputs())
++    for path in paths:
++        require(path.is_file() and not path.is_relative_to(SAVED) and ".git" not in path.parts,
++                path, "restore the source file or fix inputs()")
++    return paths
++
++
++def inputs():
++    """Extra dependencies for the independent video checker and workprint capture."""
++    paths = dependencies() | {HERE / "approved.json", HERE / "cues.json", HERE / "candidate.srt"}
++    return sorted(map(str, paths))
++
++
++def fingerprint():
++    paths = set(map(Path, inputs())) - {HERE / "candidate.srt"}
++    for tree in (Path("engine"), HERE):
++        for p in tree.rglob("*"):
++            if (p.is_file() and not {"work", "checks", "versions", "release", "__pycache__"}.intersection(p.parts)
++                    and (tree.name == "engine" or p.suffix in (".py", ".glsl") or
++                         p.name in ("SCRIPT.md", "build.sh", "run"))):
++                paths.add(p)
++    return {str(p): sound.digest(local(p)) for p in sorted(paths)}
++
++
++def saved_inputs(receipt, *, capture=False):
++    """Keep immutable copies of declared inputs through shipping, including ignored files."""
++    folder = local(SAVED)
++    if capture:
++        folder.mkdir(parents=True, exist_ok=True)
++    for name in receipt["saved"]:
++        path = local(name)
++        sha = receipt["inputs"][name]
++        target = local(folder / sha)
++        require(target.parent == folder and len(sha) == 64, path, "refresh the direction receipt")
++        if capture and not target.exists():
++            with tempfile.TemporaryDirectory(dir=folder) as tmp:
++                copy = Path(tmp) / "input"
++                shutil.copyfile(path, copy)
++                require(sound.digest(copy) == sha, path, "changed during capture, retry prep")
++                os.link(copy, target)
++        require(target.is_file() and sound.digest(target) == sha, path,
++                f"missing or damaged rebuild copy {target}, restore or rerun prep")
++
++
++def stamp(sample):
++    sec, ms = divmod(round(sample/48), 1000)
++    return f"00:{sec//60:02d}:{sec%60:02d},{ms:03d}"
++
++
++def subtitles(events):
++    return "\n".join(f'{i}\n{stamp(e["startSample"])} --> {stamp(e["endSample"])}\n{e["text"]}\n'
++                     for i, e in enumerate(events, 1))
++
++
++def locked():
++    import readings
++    with contextlib.redirect_stdout(io.StringIO()):
++        events = readings.conform()
++    lines = index(events, "line")
++    approved = read(HERE / "approved.json")
++    require(lines.keys() == approved.keys(), "approved.json", "restore the locked line IDs")
++    last = 0
++    previous = {}
++    for key, e in lines.items():
++        path = local(e["path"])
++        require(approved[key] == [e["take"], e["path"], e["sha256"]] and sound.digest(path) == e["sha256"],
++                key, "restore the approved recording")
++        a, b = e["startSample"], e["endSample"]
++        require(isinstance(e.get("text"), str) and e["text"].strip(), key, "supply caption text")
++        require(all(type(x) is int for x in (a, b, e["samples"], e["start"], e["end"]))
++                and last <= a < b and a // 1600 == e["start"] and (b+1599)//1600 == e["end"]
++                and b-a == e["samples"] and e["start"] >= previous.get(e["speaker"], 0),
++                key, "reconform sample boundaries and avoid same-speaker overlap")
++        previous[e["speaker"]] = e["end"]
++        last = a
++    return events
++
++
++def speech(events, actors, n):
++    art = {k: np.zeros((n, 4)) for k in actors}
++    for e in events:
++        x = sound.wav(e["path"])
++        require(len(x) == e["samples"], e["id"], "reconform trimmed samples")
++        first = e["startSample"] % sound.spf
++        art[e["speaker"]][e["start"]:e["end"]] = sound.shapes(np.pad(x, (first, 0)) if first else x)
++    return art
++
++
++def compose(events):
++    import blocking
++    return resolve(read(HERE / "cues.json"), events, getattr(blocking, "COLUMNS", COLUMNS))[0]
++
++
++def tracks(events, n, *, scene=None, plan=None):
++    import blocking
++    if scene is None:
++        scene = read(HERE / "cues.json")
++    columns = getattr(blocking, "COLUMNS", COLUMNS)
++    if plan is None:
++        plan = resolve(scene, events, columns)
++    require(n == plan[0]["frames"], "tracks", "refresh the edit")
++    art = speech(events, scene["actors"], n)
++    animation = animate(scene, events, plan, art, columns, getattr(blocking, "base", None))
++    return {k: v.tolist() for k, v in art.items()}, animation
++
++
++def compile_scene():
++    import blocking
++    import registry
++    import roster
++    before = fingerprint()
++    scene = read(HERE / "cues.json")
++    events = locked()
++    columns = getattr(blocking, "COLUMNS", COLUMNS)
++    plan = resolve(scene, events, columns)
++    board, beats, _ = plan
++    require(set(scene["actors"]) == set(registry._registered) == set(roster.order), "actors",
++            "match registered roster IDs, including offscreen actors")
++    cameras = camera_frames(scene, board, getattr(blocking, "camera", None))
++    art, anim = tracks(events, board["frames"], scene=scene, plan=plan)
++    bundle = {"performance.json": encode(events), "shots.json": encode(board),
++              "cameras.json": encode(dict(frames=cameras)), "animation.json": encode(anim),
++              "articulation.json": encode(art),
++              "candidate.srt": subtitles(events).encode()}
++    require(fingerprint() == before, "inputs", "changed during compile, retry")
++    receipt = dict(version=1, inputs=before, saved=sorted(map(str, dependencies())),
++                   outputs={k: digest(v) for k, v in bundle.items()}, beats=beats)
++    bundle[RECEIPT] = encode(receipt)
++    return bundle, board, beats
++
++
++def load():
++    """Read exactly the bytes checked. A missing, stale or partial bundle cannot play."""
++    hint = "stale direction, run corner build N prep"
++    require((HERE / RECEIPT).is_file(), RECEIPT, hint)
++    receipt = read(HERE / RECEIPT)
++    current = fingerprint()
++    if receipt.get("inputs") != current:
++        changed = next(p for p in sorted(set(receipt["inputs"]) | current.keys())
++                       if receipt["inputs"].get(p) != current.get(p))
++        raise ValueError(f"{changed}: {hint}")
++    data = {}
++    for name in OUTPUT:
++        path = local(HERE / name)
++        require(path.is_file(), name, hint)
++        raw = path.read_bytes()
++        require(receipt["outputs"].get(name) == digest(raw), name, hint)
++        if name.endswith(".json"):
++            data[path.stem] = json.loads(raw)
++    data["beats"] = receipt["beats"]
++    return data
++
++
++def verify():
++    bundle, board, beats = compile_scene()
++    for name, payload in bundle.items():
++        require((HERE / name).read_bytes() == payload, name, "stale, rerun prep")
++    import play
++    play.data()
++    require(play.B == board and play.events == json.loads(bundle["performance.json"]), "play", "use the compiled edit")
++    frames = json.loads(bundle["cameras.json"])["frames"]
++    require(len(play.lenses) == len(play.cut) == len(frames), "play", "check frame count")
++    for f, (eye, aim, fov) in enumerate(play.lenses):
++        require(frames[f] == [play.cut[f]["id"], *eye, *aim, fov], f, "use compiled camera")
++    animation = json.loads(bundle["animation.json"])
++    require(animation["columns"] == play.columns, "play", "use compiled rig columns")
++    for k, rows in animation["actors"].items():
++        require(np.array_equal(rows, play.curves[k]) and np.array_equal(animation["silent"][k], play.silent[k]),
++                k, "use compiled performance")
++        posed = np.array(rows)
++        mouth = np.array(animation["silent"][k])
++        moving = mouth != 0
++        posed[moving, play.columns.index("jaw")] = mouth[moving]
++        require(np.array_equal(posed, [play.row(k, f) for f in range(len(rows))]),
++                k, "pass the compiled row and silent jaw to the rig")
++    print("PASS direction", board["frames"], "frames", len(beats), "actions")
++
++
++def binding():
++    return dict(direction=sound.digest(HERE / RECEIPT), mix=sound.digest(HERE / "audio/mix.wav"))
++
++
++def prepared():
++    data = load()
++    require(locked() == data["performance"], "takes", "timing changed, rerun prep")
++    stamp = HERE / "prepared.json"
++    require(stamp.is_file() and read(stamp) == binding(), "mix", "stale, rerun prep")
++    saved_inputs(read(HERE / RECEIPT))
++
++
++def preview(key):
++    import play
++    import presets
++    source = binding()
++    play.data()
++    beat = play.beats.get(key)
++    shot = next((s for s in play.shots if s["id"] == key), None)
++    require(beat or shot, key, "choose a cue or shot ID")
++    span = beat or shot
++    first, end = max(0, span["start"]-3), min(play.N, span["end"]+3)
++    out = HERE / "work" / "detail" / f"{key}.mp4"
++    out.parent.mkdir(parents=True, exist_ok=True)
++    play.setup(360, 0)
++    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
++        movie = Path(tmp) / "preview.mp4"
++        presets.encode(play.render, movie, 360, first, end, HERE / "audio/mix.wav", mode="clip")
++        load()
++        require(source == binding(), key, "changed during preview, retry")
++        movie.replace(out)
++    print(f"PASS {out} [{first},{end})")
++
++
++def inspect(mode, key=None):
++    bundle, board, beats = compile_scene()
++    if mode == "shot":
++        shot = next((s for s in board["shots"] if s["id"] == key), None)
++        require(shot, key, "choose a shot ID")
++        beats = {k: v for k, v in beats.items() if v["start"] < shot["end"] and v["end"] > shot["start"]}
++        return dict(shot=shot, beats=beats)
++    if mode == "actor":
++        require(key in json.loads(bundle["animation.json"])["actors"], key, "choose a cast ID")
++        return dict(actor=key, beats={k: v for k, v in beats.items() if v["actor"] == key},
++                    shots=[s["id"] for s in board["shots"] if key in s["visible"]],
++                    lines=[e["id"] for e in json.loads(bundle["performance.json"]) if e["speaker"] == key])
++    return dict(frames=board["frames"], cuts={s["id"]: s["start"] for s in board["shots"]}, beats=beats)
++
++
++def main(mode="compile", *args):
++    try:
++        if mode in ("check", "shot", "actor"):
++            print(json.dumps(inspect(mode, *args)))
++        elif mode == "compile":
++            require(not (HERE / "checks/release/approval.json").exists()
++                    and not (HERE / "release/approval.json").exists(), "episode", "already approved")
++            bundle, board, beats = compile_scene()
++            publish(HERE, bundle)
++            print("PASS conform", board["frames"], "frames", len(beats), "actions")
++        elif mode == "verify":
++            verify()
++        elif mode == "mixed":
++            load()
++            saved_inputs(read(HERE / RECEIPT), capture=True)
++            publish(HERE, {"prepared.json": encode(binding())})
++        elif mode == "ready":
++            prepared()
++        elif mode == "candidate":
++            prepared()
++            report = read(HERE / "checks/render.json")
++            require(report.get("direction") == binding()["direction"] and report.get("audio") == binding()["mix"]
++                    and report["movie"] == sound.digest(HERE / "candidate.mp4"), "candidate", "render again")
++        elif mode == "preview":
++            prepared()
++            preview(*args)
++        else:
++            raise ValueError(f"unknown direction mode {mode}")
++    except (ValueError, KeyError, OSError, AssertionError, ImportError, TypeError, IndexError,
++            ArithmeticError, subprocess.SubprocessError) as exc:
++        print(f"FAIL direction: {exc or 'check the take lock and episode assertions'}", file=sys.stderr)
++        raise SystemExit(1)
+diff --git a/corner/engine/directions.py b/corner/engine/directions.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..05f0862ab71bbc82c72e03df3a5d21511720259d
+--- /dev/null
++++ b/corner/engine/directions.py
+@@ -0,0 +1,218 @@
++"""Scene v1. Resolve the edit and gesture graph once, then sample the live rig."""
++import json
++import re
++from pathlib import Path
++
++import numpy as np
++import motion
++from gestures import SPEECH, channels, fields, number, require, samples, timing
++
++
++ID = r"[A-Za-z_][A-Za-z_0-9-]*"
++REF = re.compile(rf"(line|shot|cue)\.({ID}?)\.(start|end|peak)([+-]\d+)?")
++COLUMNS = ("x y z bx by bz pitch yaw roll jaw fric round wide smile blink brow gazeX gazeY seat hips "
++           "lx ly lz rx ry rz lopen ropen lcurl rcurl walk step cradle load").split()
++
++
++def read(path):
++    def unique(pairs):
++        obj = {}
++        for key, value in pairs:
++            require(key not in obj, path, f"remove duplicate field {key}")
++            obj[key] = value
++        return obj
++    return json.loads(Path(path).read_text(), object_pairs_hook=unique)
++
++
++def identifier(key):
++    return isinstance(key, str) and re.fullmatch(ID, key)
++
++
++def index(items, label):
++    require(isinstance(items, list), label, "use an array")
++    result = {}
++    for i, item in enumerate(items):
++        key = item.get("id") if isinstance(item, dict) else None
++        require(identifier(key) and key not in result, f"{label}[{i}]", f"give {key!r} a unique stable ID")
++        result[key] = item
++    return result
++
++
++def action_rows(items):
++    """Compact [id, actor, action, at, optional settings] expands before validation."""
++    require(isinstance(items, list), "actions", "use an array")
++    rows = []
++    for i, row in enumerate(items):
++        if isinstance(row, list):
++            require(len(row) in (4, 5), f"cue[{i}]", "use [id, actor, action, at, optional settings]")
++            settings = row[4] if len(row) == 5 else {}
++            names = ("id", "actor", "do", "at")
++            require(isinstance(settings, dict) and settings.keys().isdisjoint(names), row[0],
++                    "use a settings object without duplicate fields")
++            row = dict(zip(names, row[:4], strict=True)) | settings
++        rows.append(row)
++    return rows
++
++
++def resolve(scene, events, columns=COLUMNS):
++    fields(scene, "version title end actors cameras shots actions", "scene")
++    require(type(scene.get("version")) is int and scene["version"] == 1, "scene", "use version 1")
++    actors, cameras = scene.get("actors"), scene.get("cameras")
++    require(isinstance(actors, dict) and actors and all(map(identifier, actors)), "actors", "name the cast")
++    require(isinstance(cameras, dict) and all(map(identifier, cameras)), "cameras", "name the setups")
++    require(len(set(columns)) == len(columns) and set(SPEECH) <= set(columns) and "silent" not in columns,
++            "rig", "supply distinct columns including jaw, fric, round and wide")
++    for k, profile in actors.items():
++        fields(profile, "rest strength tempo", k)
++        if "rest" in profile:
++            channels(profile["rest"], set(columns).difference(SPEECH), k)
++        for field in ("strength", "tempo"):
++            v = profile.get(field, 1)
++            require(number(v) and .05 <= v <= 10, k, f"set {field} between .05 and 10")
++    lines = index(events, "line")
++    shots = index(scene.get("shots"), "shot")
++    cues = index(action_rows(scene.get("actions", [])), "cue")
++    duplicate = shots.keys() & cues.keys()
++    require(not duplicate, sorted(duplicate), "give shots and actions distinct IDs")
++    require(shots, "shots", "add a shot starting at frame 0")
++    graph = {"end": (scene.get("end"), 0)}
++    for k, event in lines.items():
++        for edge in ("start", "end"):
++            graph[f"line.{k}.{edge}"] = (event.get(edge), 0)
++        require(type(event.get("start")) is int and type(event.get("end")) is int
++                and 0 <= event["start"] < event["end"], k, "reconform the locked take")
++    following = [f"shot.{key}.start" for key in list(shots)[1:]] + ["end"]
++    for (k, shot), after in zip(shots.items(), following, strict=True):
++        fields(shot, "id at camera visible action set", k)
++        visible = shot.get("visible")
++        require(isinstance(visible, list) and all(identifier(a) and a in actors for a in visible)
++                and len(set(visible)) == len(visible), k, "list visible actor IDs once each")
++        require(identifier(shot.get("camera")) and shot["camera"] in cameras, k, "choose a named camera")
++        graph[f"shot.{k}.start"] = (shot.get("at"), 0)
++        graph[f"shot.{k}.end"] = (after, 0)
++    specs = {}
++    for k, cue in cues.items():
++        actor = cue.get("actor")
++        require(identifier(actor) and actor in actors, k, "choose a known actor")
++        spec = specs[k] = timing(cue, actors[actor], columns)
++        spec["blend"] = cue.get("blend")
++        peak = f"cue.{k}.peak"
++        graph[peak] = (cue.get("at"), 0)
++        graph[f"cue.{k}.start"] = (peak, spec["begin"])
++        graph[f"cue.{k}.end"] = ("end", 0) if spec["finish"] is None else (peak, spec["finish"])
++
++    marks = {}
++    def frame(name, path=()):
++        if name in marks:
++            return marks[name]
++        require(name not in path, name, "circular timing via " + " > ".join(path[-3:]) + ", anchor one to a frame")
++        ref, delta = graph[name]
++        if type(ref) is int:
++            value = ref
++        elif ref == "end":
++            value = frame("end", path+(name,))
++        else:
++            match = REF.fullmatch(ref) if isinstance(ref, str) else None
++            require(match, name, "use a frame or line.id.end-3, shot.id.start+2 or cue.id.peak")
++            kind, key, edge, offset = match.groups()
++            target = f"{kind}.{key}.{edge}"
++            require(target in graph, name, f"fix missing target {target}")
++            value = frame(target, path+(name,)) + int(offset or 0)
++        marks[name] = value + delta
++        return marks[name]
++
++    for name in graph:
++        frame(name)
++    n = marks["end"]
++    require(0 < n <= 1800, "end", "finish within 1..1800 frames")
++    for k, e in lines.items():
++        require(e["end"] <= n and identifier(e.get("speaker")) and e["speaker"] in actors, k,
++                "include the speaker and cover the whole take")
++    board = dict(title=scene.get("title", ""), fps=30, rate=48000, frames=n, shots=[])
++    for k, shot in shots.items():
++        a, b = marks[f"shot.{k}.start"], marks[f"shot.{k}.end"]
++        require(0 <= a < b <= n and (board["shots"] or a == 0), k, "order cuts from frame zero with positive durations")
++        present = [e for e in events if a < e["end"] and e["start"] < b]
++        who = sorted({e["speaker"] for e in present})
++        board["shots"].append(dict(id=k, start=a, end=b, duration=b-a, camera=shot["camera"],
++            visible=shot["visible"], action=shot.get("action", ""), set=shot.get("set", ""),
++            lines=[e["id"] for e in present], speakers=who, offscreen=sorted(set(who)-set(shot["visible"]))))
++    beats = {}
++    for k, cue in cues.items():
++        a, t, b = (marks[f"cue.{k}.{x}"] for x in ("start", "peak", "end"))
++        require(0 <= a <= t < b <= n, k, f"fit [{a},{b}) inside [0,{n}) by adjusting timing")
++        beats[k] = dict(actor=cue["actor"], action=cue["do"], start=a, peak=t, end=b,
++                        controls=list(specs[k]["controls"]))
++    return board, beats, specs
++
++
++def camera_frames(scene, board, custom=None):
++    """Position, target and vertical FOV. Move endpoints are sampled on first and last pictures."""
++    frames = []
++    for shot in board["shots"]:
++        key = shot["camera"]
++        move = scene["cameras"][key]
++        label = f"{shot['id']} camera {key}"
++        if move == "python":
++            require(callable(custom), label, "define blocking.camera(frame, shot)")
++        else:
++            if isinstance(move, list):
++                move = {"from": move}
++            fields(move, "from to curve", label)
++            start, end = move.get("from"), move.get("to", move.get("from"))
++            for point in (start, end):
++                require(isinstance(point, list) and len(point) == 7 and all(map(number, point)), label,
++                        "supply [x,y,z, aimX,aimY,aimZ, fov]")
++            require(move.get("curve", "ease") in ("ease", "linear"), label, "choose linear or ease")
++        for f in range(shot["start"], shot["end"]):
++            if move == "python":
++                eye, aim, fov = custom(f, shot)
++                row = np.array([*eye, *aim, fov], float)
++            else:
++                t = (f-shot["start"]) / max(1, shot["duration"]-1)
++                row = motion.mix(start, end, t if move.get("curve") == "linear" else motion.ease(t, 0, 1))
++            require(row.shape == (7,) and np.isfinite(row).all() and 0 < row[6] < 180
++                    and np.linalg.norm(row[:3]-row[3:6]) > 1e-6
++                    and (row[0] != row[3] or row[2] != row[5]), label, f"fix position, aim or lens at {f}")
++            frames.append([shot["id"], *row.tolist()])
++    return frames
++
++
++def animate(scene, events, resolved, art, columns=COLUMNS, base=None):
++    board, beats, specs = resolved
++    n = board["frames"]
++    slots = {c: i for i, c in enumerate(columns)}
++    speech = [slots[c] for c in SPEECH]
++    actors, silent, owners = {}, {}, {}
++    for k, profile in scene["actors"].items():
++        track = actors[k] = np.zeros((n, len(columns)))
++        silent[k] = np.zeros(n)
++        if base:
++            for f in range(n):
++                row = base(k, f, events, art[k][f].copy())
++                require(np.shape(row) == (len(columns),), k, f"return one value per rig column at frame {f}")
++                track[f] = row
++        for name, v in profile.get("rest", {}).items():
++            track[:, slots[name]] += v
++        track[:, speech] = art[k]
++    for key, beat in beats.items():
++        k = beat["actor"]
++        for f, c, value in samples(specs[key], beat["start"], beat["peak"], beat["end"]):
++            if value == 0:
++                continue
++            prev = owners.get((k, c, f))
++            require(not prev or specs[key]["blend"] == "add", key,
++                    f'{k}.{c} overlaps {prev} at {f}, move it or specify blend "add"')
++            owners[k, c, f] = key
++            if c == "silent":
++                require(not any(e["speaker"] == k and e["start"] <= f < e["end"] for e in events), key,
++                        f"move silent mouth outside {k}'s speech at {f}")
++                silent[k][f] += value
++            else:
++                actors[k][f, slots[c]] += value
++    for k, track in actors.items():
++        require(np.isfinite(track).all() and np.isfinite(silent[k]).all(), k, "fix nonfinite motion")
++        if "blink" in slots:
++            np.clip(track[:, slots["blink"]], 0, 1, out=track[:, slots["blink"]])
++    return dict(columns=list(columns), actors={k: v.tolist() for k, v in actors.items()},
++                silent={k: v.tolist() for k, v in silent.items()})
+diff --git a/corner/engine/gestures.py b/corner/engine/gestures.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..12ccf9c88b0103f5d75b8b8568ca3799d6a93f8f
+--- /dev/null
++++ b/corner/engine/gestures.py
+@@ -0,0 +1,130 @@
++"""Reusable rig-space gestures. Degrees for head, eyes and spine. Unit face channels."""
++from math import isfinite
++
++import motion
++
++
++# Peak deltas, frames to peak, frames back, optional Gaussian width.
++ACTIONS = {
++    "glance": ({"gazeX": 12, "gazeY": 0}, 3, 5, None),
++    "blink": ({"blink": 1}, 8, 9, 2.1),
++    "turn": ({"yaw": 18}, 10, 13, None),
++    "nod": ({"pitch": 6}, 5, 8, None),
++    "expression": ({"brow": .4, "smile": .15}, 6, 10, None),
++    "lean": ({"bx": 4}, 11, 14, None),
++    "settle": ({"bx": -3}, 16, 0, None),
++    "almost": ({"silent": 1.02}, 9, 14, 6.1),
++}
++CONTROLS = {
++    "glance": {"gazeX", "gazeY"},
++    "turn": {"yaw", "pitch", "roll"},
++    "expression": {"brow", "smile"},
++    "lean": {"bx", "by", "bz"},
++    "settle": {"bx", "by", "bz", "yaw", "pitch", "roll", "smile", "brow", "gazeX", "gazeY"},
++}
++SPEECH = ("jaw", "fric", "round", "wide")
++
++
++def require(ok, where, fix):
++    if not ok:
++        raise ValueError(f"{where}: {fix}")
++
++
++def number(v):
++    return type(v) in (float, int) and isfinite(v)
++
++
++def fields(item, allowed, where):
++    require(isinstance(item, dict), where, "use an object")
++    extra = item.keys() - set(allowed.split())
++    require(not extra, where, f"remove unknown fields {sorted(extra)}")
++
++
++def channels(values, available, where):
++    require(isinstance(values, dict) and values, where, "supply named controls")
++    for k, v in values.items():
++        require(k in available and number(v), where, f"check control {k} and supply a finite number")
++
++
++def timing(cue, profile, columns):
++    """Normalize a gesture before resolving anchor dependencies."""
++    key = cue["id"]
++    kind = cue.get("do")
++    common = "id do actor at blend strength"
++    require(isinstance(kind, str) and (kind in ACTIONS or kind == "phrase"), key,
++            "choose a known action with corner direct actions")
++    gain = cue.get("strength", profile.get("strength", 1))
++    require(number(gain), key, "use numeric strength")
++    require(cue.get("blend", "reject") in ("reject", "add"), key, 'use blend "add" for intentional overlap')
++    if kind == "phrase":
++        fields(cue, common + " channels keys", key)
++        names = cue.get("channels")
++        require(isinstance(names, str) and names.split(), key, "list space-separated channels")
++        names = names.split()
++        require(len(names) == len(set(names)) and set(names) <= set(columns).difference(SPEECH), key,
++                "choose distinct non-speech columns")
++        rows = cue.get("keys")
++        require(isinstance(rows, list) and len(rows) >= 2, key, "supply two or more [offset, ...] keys")
++        last = None
++        for row in rows:
++            require(isinstance(row, list) and len(row) == len(names) + 1 and type(row[0]) is int
++                    and (last is None or row[0] > last) and all(map(number, row[1:])), key,
++                    "use increasing integer offsets and one value per channel")
++            last = row[0]
++        require(rows[0][0] <= 0 < last, key, "include the anchor in the key range")
++        return dict(begin=rows[0][0], finish=last, controls=names, gain=gain, keys=rows)
++    defaults, rise, fall, width = ACTIONS[kind]
++    allowed = common + " rise hold fall"
++    if width:
++        allowed += " width"
++    if kind == "turn":
++        allowed += " eyes lead"
++    if kind in CONTROLS:
++        allowed += " values"
++    fields(cue, allowed, key)
++    values = dict(cue.get("values", defaults)) if isinstance(cue.get("values", defaults), dict) else {}
++    channels(values, CONTROLS.get(kind, defaults), key)
++    lead = 0
++    if "eyes" in cue or "lead" in cue:
++        eyes = cue.get("eyes")
++        require(isinstance(eyes, list) and len(eyes) == 2 and all(map(number, eyes)), key,
++                "give eyes [horizontal, vertical] in degrees")
++        values.update(gazeX=eyes[0], gazeY=eyes[1])
++        lead = cue.get("lead", 3)
++    tempo = profile.get("tempo", 1)
++    rise = cue.get("rise", max(1, round(rise / tempo)))
++    fall = cue.get("fall", max(1, round(fall / tempo)) if fall else 0)
++    hold = cue.get("hold", "end" if kind == "settle" and not fall else 0)
++    require(all(type(x) is int and 0 <= x <= 1800 for x in (rise, fall, lead))
++            and (hold == "end" or type(hold) is int and 0 <= hold <= 1800), key,
++            'use nonnegative frame counts for rise, fall, lead and hold (or hold "end")')
++    if hold == "end":
++        require("fall" not in cue or fall == 0, key, "remove fall for a held pose")
++    if width:
++        width = cue.get("width", width / tempo)
++        require(number(width) and width > 0, key, "set a positive width")
++    require(set(values) <= set(columns) | {"silent"}, key, "check rig columns for this action")
++    return dict(begin=-rise-lead, finish=None if hold == "end" else hold+fall+1,
++                controls=values, gain=gain, lead=lead, rise=rise, fall=fall, hold=hold, width=width)
++
++
++def samples(spec, start, peak, end):
++    """Yield sparse (frame, control, delta) values. End is always exclusive."""
++    for f in range(start, end):
++        t = f - peak
++        if "keys" in spec:
++            for name, v in zip(spec["controls"], motion.keys(t, spec["keys"]), strict=True):
++                yield f, name, v * spec["gain"]
++            continue
++        for name, v in spec["controls"].items():
++            lead = spec["lead"] if name in ("gazeX", "gazeY") else 0
++            if t < -spec["rise"]-lead:
++                continue
++            if t < -lead:
++                x, length = -lead-t, spec["rise"]
++            elif spec["hold"] == "end" or t <= spec["hold"]:
++                x, length = 0, 1
++            else:
++                x, length = t-spec["hold"], spec["fall"]
++            weight = motion.pulse(x, 0, spec["width"]) if spec["width"] else 1-motion.ease(x, 0, length)
++            yield f, name, v * spec["gain"] * weight
+diff --git a/tools/corner/DIRECTING_TESTS.md b/tools/corner/DIRECTING_TESTS.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..96488a37d327f3b37e5375f717947b03cfd080ee
+--- /dev/null
++++ b/tools/corner/DIRECTING_TESTS.md
+@@ -0,0 +1,85 @@
++# Directed playback decision and Four Stars rehearsal
++
++## Decision
++
++A scene is authored in episode-local JSON. The engine expands compact actions and named objects into one validated timeline. Prep samples that timeline and writes the existing manifests, an additional silent-jaw track and a content receipt. Playback reads those exact bytes. The board API still resolves hypothetical event lists for retiming tests. An independent fresh conform during verification compares the outputs, cameras and loaded rows. This avoids the previous split between recorded cameras and a second live camera calculation.
++
++A staged multi-file write rolls back on exceptions. The receipt is installed last. A process or power failure can still interrupt a set of filesystem renames. A partial set fails the content check and needs a new prep. A successful prep separately binds the mix to the direction receipt. The candidate render report ties both to the movie. The existing SHA approval and shipping code is unchanged.
++
++The fork installs these entry points from Part 18. The adapter remains editable Python. Acting deltas and clocks are reusable. Novel body solves, interaction, voices, music, lens choices, sets, materials and frame checks belong in the episode. See [Directing](../../corner/DIRECTING.md).
++
++## What was exercised
++
++* The original 105 CLI tests passed before the change. All 121 CLI tests passed after the upgrade, along with 33 video checker and constraint tests. The original Part 17 player passed all eight applicable pre-candidate checks in isolation.
++* A new empty project used the real CLI, the Part 17 archive and a copy of the default configuration with project, locks, caches and logs redirected. Dry run created no episode. Repeating setup kept edits. The tests supply creative inputs separately. The generated entry points are used as forked.
++* A 132-frame test uses the first two locked lines and all eight gestures. A 25% stronger silent reply altered the picture on frames 97–120. All 108 other frames had identical rig, camera and cut inputs. In separate GPU passes one pixel differed by one level at each of frames 3, 12 and 30 outside the edit. A camera-only edit affected all 70 frames of its shot and left the other 62 unchanged. All three encoded previews differed. Both stale candidate attempts stopped before rendering.
++* The complete test used the original 19 recordings and 26 setups, the Part 17 rigs, art, seat and wheel solves, lens function, mix, checks and lead-in. The fixture removes the original ending actions. Its six new cues include two hand-tuned pose sequences. Shot `peace` starts at `line.stop.end-3`. Marv's near-answer follows the cut and the blink follows the answer.
++
++| Frame or measurement | Four Stars | Only the gap before stop increased by 6 |
++|---|---:|---:|
++| Exclusive line end | 1533 | 1539 |
++| Windshield cut | 1530 | 1536 |
++| Marv mouth peak | 1542 | 1548 |
++| Marv blink peak | 1550 | 1556 |
++| Gus blink peak | 1558 | 1564 |
++| Exclusive film end | 1577 | 1583 |
++| Worst grip error, sampled sequence | 0.807 mm | 0.778 mm |
++| Largest road gaze angle, sampled sequence | 1.58° | 1.81° |
++
++The checks cover frame 801, both pictures before the cut and every picture through the windshield. The original and directed versions matched in 47 of 50 raw RGB frames. At 1528, 1529 and 1560 a single pixel differed by one level. The manually delayed control and the automatic retime differed by one level at one pixel on 1534 and four on 1535. All 47 windshield frames matched for that pair. Articulation, camera and caption data agreed exactly for both pairs. The largest rig channel difference was below 2 × 10⁻¹⁵. Gus looks across at Marv, turns forward and leans back. The delayed head and jaw beats follow the new dialogue. Passing lights, road scenery, steering and breathing stay on the film clock, so they differ when comparing the shifted picture with the unshifted one.
++
++The workprint captured all 102 recorded source dependencies. The rebuild used a separate Git checkout of the fixture sources, archived media and 21 inputs recovered by hash, including the take options and raw opening recording. No live voice cache was available in that checkout. Prep reproduced every manifest, receipt, caption and mixed sample byte for byte. On independently rendered samples the rebuilt version differed from the directed version by one level at four pixels across three frames.
++
++The unshifted 48 kHz mix matched the archive exactly. Both candidates were 720 × 1280 at 30 fps with 4× MSAA. Full decode passed, with −15.0 LUFS, −3.2 dBTP and zero-sample lag in all three windows. The AAC streams matched the released audio byte for byte. Local transcription had the same four wording mismatches as the archive (`what`, `stars`, `mints`, `say`). This was an automated audio comparison without a human listening pass.
++
++The MP4 files have different SHA-256 hashes. FFmpeg compared the decoded YUV samples across 1,577 frames. All 47 frames of the windshield ending matched both the release and the rebuild exactly. Earlier, 485 frames differed from the release (whole-film PSNR 59.04 dB) and 534 differed from the second render (58.62 dB). No visible change to the matched performance was apparent. Separate GPU runs of the archived player also show small pixel variations. The measurements cannot guarantee identical encodes. Each new render still requires its own review and exact hash approval.
++
++All 19 full verification steps passed, including the normal and deep probes, contact and eyeline constraints, exhaustive checks, reviews and read-only release preflight. The disposable test has no guide draft. The SHA gate accepted its exact digest and refused a different one. No real approval, promotion, publication or delivery was attempted.
++
++## Authoring cost
++
++These are character counts and edit sites. No model token meter was available. The measurement excludes generated tracks. It counts the old shot, ending keys, blink marks and mouth expression against the compact JSON shot and all six cues.
++
++| Task | Legacy Python | Directed scene |
++|---|---:|---:|
++| Hand-matched ending | 347 characters | 865 characters |
++| Extra bridge to the historical lead-in | — | 231 Python characters |
++| Timing literals replaced to delay the line | 13 | 1 |
++| Digits in those replacements | 50 | 2 |
++
++The new setup supplies the equivalent of 4,291 characters of old prep, edit, player and render wiring at fork. The near-answer, blink and settle alone use 166 characters. Matching all of the original performance required additional custom poses. The measured savings are in setup and revision. A whole-episode token reduction remains unmeasured.
++
++## Repeat locally
++
++Use the workspace Python. The optional rehearsal creates private projects with separate configs, caches and logs. It uses 18 solely as a test number. Only the disposable fixture gets a test commit. Never release these projects.
++
++```sh
++set -e
++export PATH=/workspace/venv/bin:$PATH PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
++cd /workspace/tools/corner
++python3 -B -m unittest discover -s tests
++python3 -B tests/authoring_cost.py
++(cd /workspace && python3 -B -m unittest tools.test_video_check tools.test_video_constraints)
++d=$(mktemp -d /tmp/corner-rehearsal-XXXXXXXX)
++for case_name in original short full delay legacy-delay rebuild
++do
++    python3 -B tests/rehearsal.py "$case_name" --folder "$d"
++done
++python3 -B tests/match.py "$d"
++```
++
++For full movie checks, use the two test roots and their matching configurations. Run one command at a time and reattach to any running job until it finishes. Check the final RESULT each time.
++
++```sh
++cd "$d/full" && export CORNER_CONFIG="$d/full.toml"
++corner build 18 workprint
++corner build 18 candidate
++corner verify 18
++cd "$d/rebuild" && export CORNER_CONFIG="$d/rebuild.toml"
++corner build 18 workprint
++corner build 18 candidate
++corner verify 18
++ffmpeg -nostats -i "$d/full/next/candidate.mp4" -i next/candidate.mp4 -filter_complex "psnr=stats_file=$d/rebuild.psnr" -an -f null -
++```
++
++The performance review reads the early workprint for side-by-side comparisons. A clean checkout has no work tree. In the rehearsal that review correctly stopped at the missing workprint. Regenerate it locally before full verification.
+diff --git a/tools/corner/README.md b/tools/corner/README.md
+index 688ad3adce333d5f7e948f9532da808bc06d0e4e..1453f0d064ca36626f3cc3e7f63304af7ee1ce80 100644
+--- a/tools/corner/README.md
++++ b/tools/corner/README.md
+@@ -14,6 +14,9 @@ Install on PATH for every new shell or session:
+     corner metrics --episodes A-B [--write]    KPIs versus baseline; --discover N finds sessions
+     corner prompt plan|produce|iterate|release N ...   paste-ready kickoffs (release checks SHA)
+     corner fork N [--from M] [--dry-run]         copy M's build/test/release wiring only, renumbered
++    corner direct actions                        list reusable gestures and camera options
++    corner direct N check|actor ID|shot ID         inspect a resolved scene without writing
++    corner direct N compile|preview ID             compile, or prep and render a beat
+     corner build N MODE [ARGS...]              run next/build.sh MODE in the log-safe runner
+     corner check N [--deep]                    run video_check next --force as a job
+     corner check N --replay                    diagnose saved check cases without certifying
+@@ -201,6 +204,14 @@ The first line of `next/EPISODE.md` must start with `# Part N`. The fork creates
+ uses `/workspace/venv/bin/python3`. Review the cast IDs and write the new episode scripts.
+ The fork skips existing files and leaves the story, shots, cast and performances alone.
+ 
++From Part 18, the fork also creates the directed player, board, prep and render entry points,
++blank `cues.json` and `blocking.py`. See [Directing](../../corner/DIRECTING.md) for the format,
++worked example and episode hooks. Use `corner build N prep` after locking takes. For one change,
++edit a cue and run `corner direct N preview ID`. Compile and preview share the job lock, waiting,
++dry run and JSON contracts. Fresh verification checks the direction receipts. Prep saves
++declared dependencies and approved recordings in the episode for isolated rebuilds.
++See the [Four Stars rehearsal](DIRECTING_TESTS.md) for tests, limits and reproduction steps.
++
+ ## Shipping
+ 
+ Commit the episode sources before promotion. After explicit approval of the full SHA, use
+diff --git a/tools/corner/cornerctl/cli.py b/tools/corner/cornerctl/cli.py
+index f428bffa1c7a6674083a77a84bb0e84870bf05df..eec7fb1b34d14af098bd9e8eea0d19242cc06f5d 100644
+--- a/tools/corner/cornerctl/cli.py
++++ b/tools/corner/cornerctl/cli.py
+@@ -126,7 +126,7 @@ def main(argv=None):
+     episode = getattr(args, 'episode', None)
+     ep_num = episode if isinstance(episode, int) else None
+     try:
+-        if name in ('build', 'check', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
++        if name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
+             layout = Layout(root)
+             if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):
+                 if name != 'evidence' or not args.check_delivery:
+@@ -139,8 +139,12 @@ def main(argv=None):
+                     raise UsageError(str(exc)) from exc
+                 if current is not None and current != ep_num:
+                     raise UsageError(f'next/EPISODE.md is Part {current}, not Part {ep_num}')
+-                if current is None and name in ('build', 'check', 'gate', 'review', 'evidence', 'verify'):
++                if current is None and name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify'):
+                     raise UsageError(f'missing next/EPISODE.md, run corner fork {ep_num}')
++                if (ep_num >= 18 and name in ('build', 'check', 'verify')
++                        and any((layout.next / p).exists() for p in ('cues.json', 'direction.json'))):
++                    from .commands.direct import wiring
++                    wiring(layout)
+         result = module.run(args, ctx)
+         if isinstance(result, int):
+             return result
+diff --git a/tools/corner/cornerctl/commands/__init__.py b/tools/corner/cornerctl/commands/__init__.py
+index 629831b6cd8233771e151e8314eb2ad4b4df9805..729b08c02c1c95b3c68032c69b6026b4213631f1 100644
+--- a/tools/corner/cornerctl/commands/__init__.py
++++ b/tools/corner/cornerctl/commands/__init__.py
+@@ -5,6 +5,7 @@ import importlib
+ SPECS = {
+     'build': 'run next/build.sh MODE; detached log + digest',
+     'check': 'run video_check --force [--deep]; log + digest',
++    'direct': 'check, compile or preview cues',
+     'doctor': 'environment and live-production guard (read-only)',
+     'evidence': 'movie evidence, shot comparisons and snapshots',
+     'explain': 'error text or key: cause and exact fixes',
+diff --git a/tools/corner/cornerctl/commands/direct.py b/tools/corner/cornerctl/commands/direct.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f8e386f885cf1dbeef265ec6044675ba3ecf5dd
+--- /dev/null
++++ b/tools/corner/cornerctl/commands/direct.py
+@@ -0,0 +1,112 @@
++"""Bounded queries run read-only. Writers and renders use the episode job lock."""
++import json
++import os
++import re
++import subprocess
++from textwrap import shorten
++
++from ..config import Layout, TOOL_ROOT
++from ..contract import Result
++from ..errors import FailError, RefusedError, UsageError
++from ..runner import run_job_command
++
++NAME = 'direct'
++HELP = 'check, compile or preview cues'
++EXAMPLES = [
++    ('corner direct actions', 'controls and default timing'),
++    ('corner direct 18 check --json', 'resolve the scene without writing'),
++    ('corner direct 18 shot wide', 'cast, lines and actions'),
++    ('corner direct 18 actor M', 'shots, speech and beats'),
++    ('corner direct 18 compile', 'write performance and edit from locked takes'),
++    ('corner direct 18 preview reply', 'prep if needed and render an action or shot'),
++]
++
++
++def add_arguments(parser):
++    parser.add_argument('episode', nargs='?', type=int)
++    parser.add_argument('verb', choices=('actions', 'check', 'shot', 'actor', 'compile', 'preview'))
++    parser.add_argument('target', nargs='?', metavar='ID')
++    parser.add_argument('--wait', type=int)
++    parser.add_argument('--detach', action='store_true')
++    parser.add_argument('--dry-run', action='store_true')
++    return parser
++
++
++def query(ctx, cmd, engine):
++    root = ctx.project_root
++    paths = [engine, root / 'next', root / 'next/media', root]
++    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)), CORNER_ENGINE=str(engine),
++               OPENBLAS_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1', MESA_SHADER_CACHE_DISABLE='true',
++               PYTHONHASHSEED='0')
++    for name in ('PYTHONOPTIMIZE', 'ROUGH', 'SILENT', 'LIGHT', 'PALE', 'OLD_CAST', 'LABEL'):
++        env.pop(name, None)
++    proc = subprocess.run([ctx.cfg['project']['venv_python'], '-B', '-P', *cmd],
++                          cwd=root, env=env, capture_output=True, text=True, timeout=120)
++    if proc.returncode:
++        error = (proc.stderr or proc.stdout or 'check next/cues.json').strip().splitlines()
++        raise FailError(error[-1][:300], next_hint='corner help direct')
++    return json.loads(proc.stdout.strip().splitlines()[-1])
++
++
++def wiring(layout):
++    """A fork preserves local files, including any incompatible pre-director entry points."""
++    markers = {'build.sh': 'next/prepare.py ready', 'prepare.py': 'directed',
++               'board.py': 'directed', 'play.py': 'directed', 'table_render.py': 'directed'}
++    for name, marker in markers.items():
++        path = layout.next / name
++        if (path.resolve() != path or not path.is_file()
++                or marker not in path.read_text(encoding='utf-8')):
++            raise RefusedError(f'next/{name} is missing or lacks the directed wiring',
++                               next_hint='merge the fork entry points from tools/corner/templates/direct, see DIRECTING.md')
++
++
++def run(args, ctx):
++    n, mode, key = args.episode, args.verb, args.target
++    if bool(key) != (mode in ('actor', 'shot', 'preview')) or (key and not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9-]*', key)):
++        raise UsageError('supply one ID for shot, actor or preview only')
++    if mode == 'actions':
++        engine = ctx.project_root / 'engine'
++        if not (engine / 'gestures.py').is_file():
++            engine = TOOL_ROOT.parents[1] / 'corner/engine'
++        catalog = query(ctx, ['-c', 'import gestures,json; print(json.dumps(gestures.ACTIONS))'], engine)
++        lines = [f'{k}: {",".join(values)} rise={a} fall={b}' for k, (values, a, b, _) in catalog.items()]
++        return Result(cmd=NAME, summary=lines + ['phrase: custom keys', 'camera: cut, ease, linear, python'],
++                      data=dict(actions=catalog, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
++    if not n or n < 18:
++        raise UsageError('use corner direct N with a directed episode (18+)')
++    layout = Layout(ctx.project_root)
++    if (layout.next.resolve() != layout.next or layout.archived(n).exists()
++            or any(p.is_symlink() for p in layout.next.rglob('*'))):
++        raise RefusedError('use an active unlinked episode')
++    if not (layout.next / 'cues.json').is_file():
++        raise RefusedError('missing next/cues.json', next_hint=f'corner fork {n}')
++    if mode in ('compile', 'preview'):
++        wiring(layout)
++        if (layout.release / 'approval.json').exists() or (layout.next/'release/approval.json').exists():
++            raise RefusedError('episode already approved')
++        command = (['sh', 'next/run', 'next/prepare.py'] if mode == 'compile'
++                   else ['bash', 'next/build.sh', 'beat', key])
++        label = mode if not key else f'{mode} {key}'
++        result = run_job_command(ctx, n, NAME, label, command, args.wait,
++                                 detach=args.detach, dry_run=args.dry_run)
++        if result.code == 0 and not args.dry_run and ('state', 'running') not in result.extra_fields:
++            artifact = layout.next / (f'work/detail/{key}.mp4' if key else 'direction.json')
++            if not artifact.is_file():
++                raise FailError(f'missing {artifact.name}, check the fork wiring')
++            result.artifacts[mode] = str(artifact)
++        return result
++    data = query(ctx, ['-c', 'import directed,sys; directed.main(*sys.argv[1:])', mode] +
++                 ([key] if key else []), ctx.project_root / 'engine')
++    if mode == 'check':
++        cuts = [f'{k}@{f}' for k, f in data['cuts'].items()]
++        lines = [f"{data['frames']} frames, {len(cuts)} shots, {len(data['beats'])} actions",
++                 'cuts ' + shorten(' '.join(cuts), 160, placeholder=' … (--json)')]
++    elif mode == 'shot':
++        shot = data['shot']
++        lines = [f"{key} [{shot['start']},{shot['end']}) camera={shot['camera']} visible={shot['visible']}",
++                 f"lines={shot['lines']} offscreen={shot['offscreen']} {shot['action']}"[:180]]
++    else:
++        lines = [f"{key} shots={data['shots']}"[:180], f"lines={data['lines']}"[:180]]
++    lines.extend(f"{k} {v['actor']} {v['action']} [{v['start']},{v['end']}) peak={v['peak']}"
++                 for k, v in data['beats'].items())
++    return Result(cmd=NAME, summary=[shorten(line, 190, placeholder=' … (--json)') for line in lines], data=data)
+diff --git a/tools/corner/cornerctl/commands/fork.py b/tools/corner/cornerctl/commands/fork.py
+index a351165da0a9191205a36d048ccd5c34966ffc0f..5214537a5fe33a640b3b5cf66eb638b861912998 100644
+--- a/tools/corner/cornerctl/commands/fork.py
++++ b/tools/corner/cornerctl/commands/fork.py
+@@ -11,7 +11,7 @@ import tempfile
+ import tomllib
+ from pathlib import Path
+ 
+-from ..config import Layout
++from ..config import Layout, TOOL_ROOT
+ from ..contract import Result
+ from ..errors import EnvError, RefusedError, UsageError
+ 
+@@ -26,6 +26,8 @@ SCRIPT_REF = re.compile(r'(?<![\w/.-])(next/[\w./-]+\.(?:py|sh))(?![\w/.-])')
+ REGISTRY_LINE = re.compile(r'registry\._registered|registry\.register\(')
+ VERIFY_KEYS = ('checker', 'checker_shared', 'video_check', 'video_check_deep', 'pass_prefix',
+                )
++DIRECT = TOOL_ROOT / 'templates/direct'
++STARTERS = ('cues.json', 'blocking.py', 'board.py', 'prepare.py', 'play.py', 'table_render.py')
+ 
+ 
+ def add_arguments(parser):
+@@ -240,14 +242,45 @@ def run(args, ctx):
+     if layout.next.is_symlink() or layout.number() not in (None, n):
+         raise RefusedError('another episode is in production or next is linked')
+     plan = _plan(ctx, n, m)
++    if n >= 18:
++        for name in STARTERS:
++            path = layout.next / name
++            plan.append(dict(src=str(DIRECT / name), dst=f'next/{name}',
++                             action='kept' if path.exists() or path.is_symlink() else 'new'))
+     files = []
+     if not layout.card.exists():
+         files.append((layout.card, f'# Part {n}\n', 0o644))
+     for item in plan:
+-        if item['action'] == 'copy':
++        if item['action'] != 'kept':
+             src = Path(item['src'])
+             dst = layout.root / item['dst']
+-            files.append((dst, _wiring(src, dst.name, m, n), src.stat().st_mode & 0o777))
++            text = src.read_text() if item['action'] == 'new' else _wiring(src, dst.name, m, n)
++            if n >= 18 and dst.name == 'run' and 'export PYTHONHASHSEED=' not in text:
++                text = text.replace('export CORNER_ENGINE=', 'export PYTHONHASHSEED=0\nexport CORNER_ENGINE=', 1)
++            if n >= 18 and dst.name == 'build.sh' and '# Directed scene v1' not in text:
++                marker = 'case ${1:-candidate} in'
++                if marker not in text:
++                    raise RefusedError('unrecognized build wrapper, use --from 17')
++                text = text.replace(marker, (DIRECT / 'guard.sh').read_text() + '\n' + marker, 1)
++                text += """
++if [[ ${1:-candidate} == prep ]]; then
++  run next/prepare.py verify
++  run next/prepare.py mixed
++fi
++"""
++            if n >= 18 and dst.name == 'release.toml':
++                existing = tomllib.loads(text).get('verify', {}).get('reviews', [])
++                for mode, suffix in [('verify', ''), ('candidate', ', "{master}"')]:
++                    name = f'direction-{mode}'
++                    if not any(r['name'] == name for r in existing):
++                        text += f"""
++[[verify.reviews]]
++name = "{name}"
++script = "next/prepare.py"
++required = true
++command = ["sh", "next/run", "next/prepare.py", "{mode}"{suffix}]
++"""
++            files.append((dst, text, src.stat().st_mode & 0o777))
+     if not args.dry_run:
+         for dst, text, mode in files:
+             try:
+@@ -258,8 +291,13 @@ def run(args, ctx):
+               for dst, text, _ in files if REGISTRY_LINE.search(text)]
+     wanted = sorted({name for _, text, _ in files for name in SCRIPT_REF.findall(text)
+                      if not (layout.root / name).exists() and name not in {i['dst'] for i in plan}})
++    if n >= 18:
++        wanted.extend(p for p in ('next/staging.py', 'next/roster.py')
++                      if p not in wanted and not (layout.root / p).exists())
+     lines = [f"fork {n} from {m}" + (" (dry-run)" if args.dry_run else "")]
+-    lines.extend(f"{item['action']:5} {item['dst']}" for item in plan)
++    lines.extend(f"{item['action']:5} {item['dst']}" for item in plan if item['action'] != 'new')
++    if any(i['action'] == 'new' for i in plan):
++        lines.append('new   scene wiring • edit next/cues.json, see corner help direct')
+     lines.extend(f'edit  {s}' for s in points)
+     if wanted:
+         lines.append(f'Write {len(wanted)} episode scripts including ' +
+diff --git a/tools/corner/cornerctl/commands/help.py b/tools/corner/cornerctl/commands/help.py
+index 03bba949db826466e433ab029ef930bced0b75ef..0b07beb065fb6d7d233e9169f888858476ac8f0e 100644
+--- a/tools/corner/cornerctl/commands/help.py
++++ b/tools/corner/cornerctl/commands/help.py
+@@ -51,7 +51,7 @@ def run(args, ctx):
+     entries = ctx.registry
+     summary = [f"corner {VERSION} — {len(entries)} commands; corner help COMMAND for examples"]
+     if not ctx.json_mode:
+-        pairs = {'build': 'check', 'evidence': 'review', 'help': 'lint', 'metrics': 'ratchet'}
++        pairs = {'build': 'check', 'evidence': 'review', 'help': 'lint', 'metrics': 'ratchet', 'fork': 'direct'}
+         for name in sorted(entries):
+             if name in pairs.values():
+                 continue
+diff --git a/tools/corner/cornerctl/commands/prompt.py b/tools/corner/cornerctl/commands/prompt.py
+index 3a1a9daf569ce827f670c70528615f86ecd1d81a..6c95f61fef75edec285bab218e0c51df83fb2af8 100644
+--- a/tools/corner/cornerctl/commands/prompt.py
++++ b/tools/corner/cornerctl/commands/prompt.py
+@@ -110,6 +110,13 @@ def run(args, ctx):
+     else:
+         raise UsageError(f'unknown prompt kind: {kind}')
+ 
++    if kind in ('produce', 'iterate') and n >= 18:
++        setup = f'run corner fork {n} and ' if kind == 'produce' else ''
++        text += (f' After the required reads and Git check, {setup}follow DIRECTING.md. '
++                 f'Use next/cues.json from the first shot, corner build {n} prep after '
++                 f'take lock and corner direct {n} preview ID for changes.')
++        if kind == 'iterate':
++            text += ' Stop for my explicit approval naming the exact full candidate SHA-256.'
+     if kind in ('produce', 'iterate') and n >= 16:
+         previous = Layout(ctx.project_root).film(n - 1)
+         if previous.is_file():
+diff --git a/tools/corner/cornerctl/commands/status.py b/tools/corner/cornerctl/commands/status.py
+index 145cd249bcbf10c7358dd648a156712e9e6c88b2..8027efb7f9ae20c3cb1b9d512635b05afb711b1b 100644
+--- a/tools/corner/cornerctl/commands/status.py
++++ b/tools/corner/cornerctl/commands/status.py
+@@ -386,6 +386,8 @@ def _job_hint(n, job):
+         command = f'corner verify {n}{changed}{only}'
+     elif kind == 'build':
+         command = shlex.join(['corner', 'build', str(n), *(job.get('args') or [mode])]).rstrip()
++    elif kind == 'direct':
++        command = f'corner direct {n} {mode}'
+     elif kind == 'check':
+         command = f'corner check {n}' + (f' --{mode}' if mode in ('deep', 'replay') else '')
+     else:
+diff --git a/tools/corner/cornerctl/preflight.py b/tools/corner/cornerctl/preflight.py
+index 4863133fd84456965426749df8f55a91c0acd73e..435571a587f0841589b89ca7ec2d86fec8756b40 100644
+--- a/tools/corner/cornerctl/preflight.py
++++ b/tools/corner/cornerctl/preflight.py
+@@ -181,6 +181,42 @@ class Preflight:
+         if approved and current and approved != current:
+             self.fail('approval-stale',
+                       f'release state approved {approved[:12]} but the candidate is now {current[:12]}')
++        if self.n >= 18 and any((self.layout.next / name).exists() for name in ('cues.json', 'direction.json')):
++            self._direction()
++
++    def _direction(self):
++        """Check the existing receipts without executing episode code or writing files."""
++        def checked(name):
++            path = self.root / name
++            if (not path.is_relative_to(self.root) or path.resolve() != path
++                    or not path.is_file() or Path(name).is_absolute()):
++                raise ValueError(f'restore {name}')
++            return path
++
++        def match(name, expected):
++            if sha256_file(checked(name)) != expected:
++                raise ValueError(f'{name} changed')
++
++        try:
++            receipt = json.loads(checked('next/direction.json').read_bytes())
++            prepared = json.loads(checked('next/prepared.json').read_bytes())
++            report = json.loads(checked('next/checks/render.json').read_bytes())
++            match('next/direction.json', prepared['direction'])
++            match('next/audio/mix.wav', prepared['mix'])
++            if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
++                    or report['audio'] != prepared['mix']):
++                raise ValueError('render predates the current edit or mix')
++            for name, sha in receipt['inputs'].items():
++                match(name, sha)
++            for name in receipt['saved']:
++                sha = receipt['inputs'][name]
++                match(f'next/checks/direction-inputs/{sha}', sha)
++            for name, sha in receipt['outputs'].items():
++                match('next/' + name, sha)
++        except (ValueError, OSError, KeyError, AttributeError, TypeError) as exc:
++            self.fail('direction-stale', f'candidate directions need attention: {exc}',
++                      fixes=[f'corner build {self.n} prep', f'corner verify {self.n} --only standard,episode',
++                             f'corner build {self.n} candidate', f'corner verify {self.n}'])
+ 
+     def p_master(self):
+         master = self.layout.film(self.n)
+diff --git a/tools/corner/cornerctl/runner.py b/tools/corner/cornerctl/runner.py
+index b237d5ebb49874374f9f77c4c825ec9789367bd1..a029f3d9e0ed03d7ddbc0f11d5ae580ef515ad09 100644
+--- a/tools/corner/cornerctl/runner.py
++++ b/tools/corner/cornerctl/runner.py
+@@ -172,7 +172,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
+     secs = float(job.get('secs', 0.0))
+     mode = job.get('mode') or ''
+     cmd_text = f"{kind} {episode}" + (f" {mode}" if mode else '')
+-    artifacts = _artifacts(project, episode)
++    artifacts = {} if kind == 'direct' else _artifacts(project, episode)
+     scan = _scan_log(log_path)
+     summary = []
+     errors = []
+@@ -235,9 +235,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
+             added += 1
+         if not added:
+             summary.append('no output captured')
+-        next_hints = [f"inspect {log_path}",
+-                      f"corner build {episode} {mode}" if kind == 'build'
+-                      else f"corner check {episode}"]
++        next_hints = [f"inspect {log_path}", _resume_command(kind, episode, mode)]
+         if len(summary) < budget:
+             summary.append('NEXT ' + next_hints[0])
+ 
+@@ -251,7 +249,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
+ def _resume_command(kind, episode, mode):
+     if kind == 'check' and mode == 'replay':
+         return f'corner check {episode} --replay'
+-    return f'corner {kind} {episode}' + (f' {mode}' if kind == 'build' and mode else '')
++    return f'corner {kind} {episode}' + (f' {mode}' if kind in ('build', 'direct') and mode else '')
+ 
+ 
+ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
+@@ -294,6 +292,10 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
+     job_file = lock_dir / f'part{episode}.job.json'
+ 
+     def require_compatible(job):
++        if 'direct' in (kind, job.get('kind')) and (
++                job.get('kind') != kind or job.get('command') != command or job.get('cwd') != str(project)):
++            raise RefusedError('different job, attach to the same command',
++                               next_hint=f'corner status {episode} --brief')
+         replay = ('check', 'replay')
+         if replay in ((kind, mode), (job.get('kind'), job.get('mode'))) and job.get('command') != command:
+             raise RefusedError('diagnostic replay requires the same check command',
+@@ -363,7 +365,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
+ 
+         cli_dir, log_name, event_file = _log_location(project, episode, kind, cfg)
+         log_path = cli_dir / log_name
+-        if kind == 'verify' and log_path.exists():
++        if kind in ('verify', 'direct') and log_path.exists():
+             log_path = cli_dir / f'{log_path.stem}-{time.time_ns()}.log'
+         started = time.time()
+         meta = {
+diff --git a/tools/corner/cornerctl/verifycache.py b/tools/corner/cornerctl/verifycache.py
+index 3dde3df23b20af2f2a2ea4556e8a170d637fd5d9..836361d6cbde4f26bb5bf4614bff63ee4c055fcd 100644
+--- a/tools/corner/cornerctl/verifycache.py
++++ b/tools/corner/cornerctl/verifycache.py
+@@ -111,7 +111,7 @@ class Reuse:
+     def inputs(self, step, *, preview=False):
+         name = step['group'] + '/' + step['name']
+         if (name not in self.rules or step['group'] == 'release' or step['blocked']
+-                or step['skip'] or step['kind'] != 'command' or step['name'].startswith(('video-', 'review-'))
++                or step['skip'] or step['kind'] != 'command' or step['name'].startswith(('video-', 'review-', 'direction-'))
+                 or any('candidate.mp4' in a for a in step['argv'])):
+             return None
+         try:
+@@ -128,11 +128,17 @@ class Reuse:
+                 self.gpu = _gpu(self.python, self.env)
+             paths = [s.replace('{n}', str(self.n)) for s in rule['inputs']]
+             paths.extend([self.part, 'engine'])
++            receipt = self.root / self.part / 'direction.json'
++            if receipt.is_file():
++                sources = json.loads(receipt.read_bytes())['inputs']
++                if not isinstance(sources, dict):
++                    return None
++                paths.extend(sources)
+             key = _hash([1, str(self.root), name, step['argv'], step['prefix'], self.env,
+                          self.gpu if rule['gpu'] else None, sys.version, sha256_file(Path(self.python)),
+                          _files(self.root, paths)])
+             return key
+-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
++        except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError):
+             return None
+ 
+     def _outputs(self, step):
+diff --git a/tools/corner/cornerctl/verifyplan.py b/tools/corner/cornerctl/verifyplan.py
+index 08822c7064687ca8e007eb9ea9a6f99fe1b01518..95bb08603a816d1d2192d635fa449f3e0730d650 100644
+--- a/tools/corner/cornerctl/verifyplan.py
++++ b/tools/corner/cornerctl/verifyplan.py
+@@ -73,6 +73,9 @@ def build(cfg, root, n, groups):
+     values = {'n': n, 'ep': n, 'root': '.', 'master': candidate, 'checker': checker or '',
+               'frames': frames}
+     steps = []
++    directed = n >= 18 and ((layout.next / 'cues.json').exists() or (layout.next / 'direction.json').exists())
++    if directed:
++        steps.append(_step(groups[0], 'direction-ready', ['sh', 'next/run', 'next/prepare.py', 'ready']))
+ 
+     if 'standard' in groups:
+         for name, key, deep in (('video-normal', 'video_check', False),
+@@ -104,6 +107,11 @@ def build(cfg, root, n, groups):
+             steps.append(_step('episode', path.stem, argv))
+         for review in (rcfg or {}).get('verify', {}).get('reviews', []):
+             name = f"review-{review.get('name', 'unnamed')}"
++            # An earlier candidate can still be on disk while checking new directions for a re-render.
++            # Bind the movie during the full check and Tier 2, never waive a pre-existing review.
++            if (directed and name == 'review-direction-candidate' and 'release' not in groups
++                    and review.get('command') == ['sh', 'next/run', 'next/prepare.py', 'candidate', '{master}']):
++                continue
+             script = _fill(review.get('script') or '', values)
+             tokens = list(review.get('command') or [])
+             argv = [_fill(t, values) for t in tokens]
+@@ -115,6 +123,9 @@ def build(cfg, root, n, groups):
+             steps.append(_step('episode', name, argv, skip=skip))
+ 
+     if 'release' in groups:
++        if directed and have_candidate:
++            steps.append(_step('release', 'direction-candidate',
++                               ['sh', 'next/run', 'next/prepare.py', 'candidate', candidate]))
+         steps.append(_step('release', 'preflight', kind='preflight'))
+         tokens = list((rcfg or {}).get('verify', {}).get('engine_check') or
+                       ['sh', 'next/run', 'engine/check.py', 'next', '{master}'])
+diff --git a/tools/corner/templates/direct/blocking.py b/tools/corner/templates/direct/blocking.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..57080595e7c0f75acf9eed4d8fb98c37d56d13b5
+--- /dev/null
++++ b/tools/corner/templates/direct/blocking.py
+@@ -0,0 +1,2 @@
++"""Optional episode hooks: base(actor, frame, events, speech), camera(frame, shot), inputs()."""
++from directions import COLUMNS
+diff --git a/tools/corner/templates/direct/board.py b/tools/corner/templates/direct/board.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a72997515bc477b2427c1b65f3cbe95bee7f7c92
+--- /dev/null
++++ b/tools/corner/templates/direct/board.py
+@@ -0,0 +1,2 @@
++"""Use the same edit graph for mixing and independent retiming probes."""
++from directed import compose
+diff --git a/tools/corner/templates/direct/cues.json b/tools/corner/templates/direct/cues.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..96f1d3d5d71f52e403a43716d13ef7f477a95c26
+--- /dev/null
++++ b/tools/corner/templates/direct/cues.json
+@@ -0,0 +1,8 @@
++{
++  "version": 1,
++  "end": null,
++  "actors": {},
++  "cameras": {},
++  "shots": [],
++  "actions": []
++}
+diff --git a/tools/corner/templates/direct/guard.sh b/tools/corner/templates/direct/guard.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..934c37e2229ecc42f9ebd4d37074079cac4b73e5
+--- /dev/null
++++ b/tools/corner/templates/direct/guard.sh
+@@ -0,0 +1,17 @@
++# Directed scene v1
++case ${1:-candidate} in
++  prep|candidate|beat)
++    if [[ -e "$o/checks/release/approval.json" || -e "$o/release/approval.json" ]]; then
++      echo "Refusing to change an approved episode" >&2
++      exit 3
++    fi ;;
++esac
++case ${1:-candidate} in
++  beat)
++    if ! run next/prepare.py ready 2>/dev/null; then
++      bash next/build.sh prep
++    fi
++    run next/prepare.py preview "$2"
++    exit 0 ;;
++  fit|turn|clip|workprint|look|candidate|review) run next/prepare.py ready ;;
++esac
+diff --git a/tools/corner/templates/direct/play.py b/tools/corner/templates/direct/play.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..787b750d7ccce2c40cc203f6999ed1c9d09a7eb5
+--- /dev/null
++++ b/tools/corner/templates/direct/play.py
+@@ -0,0 +1,58 @@
++"""Compiled playback. Episode staging owns setup and drawing. Never re-time here."""
++from pathlib import Path
++
++import numpy as np
++import directed
++import registry
++import roster
++
++HERE = Path(__file__).resolve().parent
++ENGINE = HERE.parent / "engine"
++assert Path(directed.__file__).resolve().parent == ENGINE
++
++
++def data():
++    global B, N, shots, cut, lenses, curves, columns, events, beats, silent
++    scene = directed.load()
++    B, events, beats = scene["shots"], scene["performance"], scene["beats"]
++    N, shots = B["frames"], B["shots"]
++    cut = [s for s in shots for _ in range(s["duration"])]
++    lenses = [(np.array(r[1:4]), np.array(r[4:7]), r[7]) for r in scene["cameras"]["frames"]]
++    animation = scene["animation"]
++    columns, silent = animation["columns"], animation["silent"]
++    curves = {k: np.array(v) for k, v in animation["actors"].items()}
++
++
++def row(k, f):
++    values = curves[k][f].copy()
++    if silent[k][f]:
++        values[columns.index("jaw")] = silent[k][f]
++    return values
++
++
++def rows(f):
++    return {k: row(k, f) for k in curves}
++
++
++def pose(k, f):
++    import staging
++    if hasattr(staging, "pose"):
++        return staging.pose(k, f)
++    return registry.lookup(k).pose(row(k, f), f)
++
++
++def setup(width=720, samples=4):
++    import staging
++    return staging.setup(width, samples)
++
++
++def render(f):
++    import staging
++    return staging.render(f)
++
++
++def __getattr__(name):
++    if name.startswith("__"):
++        raise AttributeError(name)
++    import staging
++    return getattr(staging, name)
+diff --git a/tools/corner/templates/direct/prepare.py b/tools/corner/templates/direct/prepare.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9b3c9e2bb1b07d261da58fbe501e2fa6d73a0f98
+--- /dev/null
++++ b/tools/corner/templates/direct/prepare.py
+@@ -0,0 +1,6 @@
++"""Shared conform. Keep take selection in readings.py and custom motion in blocking.py."""
++import sys
++from directed import inputs, main, subtitles, tracks
++
++if __name__ == "__main__":
++    main(*sys.argv[1:])
+diff --git a/tools/corner/templates/direct/table_render.py b/tools/corner/templates/direct/table_render.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3753b04c65dc7c2e667482133822aba8edea669b
+--- /dev/null
++++ b/tools/corner/templates/direct/table_render.py
+@@ -0,0 +1,46 @@
++"""Render the complete cut directly from animated 3D meshes, with the tested build preset."""
++from pathlib import Path
++import time,sys,shutil
++import play,presets,sound,directed
++from play import HERE
++def hashes(root):
++    return {str(p.relative_to(root)):sound.digest(p) for p in sorted(root.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc'}
++def render(mode):
++    directed.prepared()
++    source=directed.binding()
++    play.data()
++    draft=mode=='workprint'
++    w,aa=(360,0) if draft else (720,4)
++    dst=HERE/'work/early/night' if draft else HERE/'work/look' if mode=='look' else HERE/'checks'
++    dst.mkdir(parents=True,exist_ok=True)
++    file=dst/'workprint.mp4' if draft else dst/'night.mp4' if mode=='look' else HERE/'candidate.mp4'
++    engine=hashes(play.ENGINE)
++    if draft:
++        root=dst/'inputs'
++        root.mkdir()
++        for p in HERE.iterdir():
++            if p.is_file():shutil.copy2(p,root)
++        for tag in ('characters','media','audio'):
++            if (HERE/tag).is_dir():
++                shutil.copytree(HERE/tag,root/tag)
++        for name in directed.inputs():
++            path = Path(name)
++            target = root/path.relative_to('next') if path.is_relative_to('next') else root/'external'/path
++            target.parent.mkdir(parents=True,exist_ok=True)
++            if not target.exists():
++                shutil.copy2(path,target)
++        shutil.copytree(play.ENGINE,root/'engine')
++        sound.dump(root/'engine.json',engine)
++    t=time.monotonic()
++    scope=play.setup(w,aa)
++    presets.encode(play.render,file,w,0,play.N,HERE/'audio/mix.wav',mode=mode)
++    assert hashes(play.ENGINE)==engine
++    directed.prepared()
++    assert directed.binding()==source
++    if mode=='candidate':presets.delivery(file)
++    sound.dump(dst/'candidate-engine.json',engine)
++    sound.dump(dst/'render.json',dict(movie=sound.digest(file),width=w,internalWidth=w,height=w*16//9,
++       direction=source["direction"],frames=play.N,msaa=aa,mode=mode,preset=presets.preset(mode),gpu=scope.ctx.info['GL_RENDERER'],
++       mapTaps=scope.taps,seconds=time.monotonic()-t,engine=engine,audio=sound.digest(HERE/'audio/mix.wav')))
++    print('PASS',mode,file,play.N)
++if __name__=='__main__':render(sys.argv[1])
+diff --git a/tools/corner/tests/authoring_cost.py b/tools/corner/tests/authoring_cost.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..730360d29cd09aca6e3a51b0651b3f81818fe124
+--- /dev/null
++++ b/tools/corner/tests/authoring_cost.py
+@@ -0,0 +1,36 @@
++"""Reproducible text proxies for the matched Four Stars beat. No generated curves."""
++import json
++import re
++from pathlib import Path
++
++src = Path(__file__).resolve().parents[3] / 'archive/corner/part17'
++acting = (src/'acting.py').read_text()
++board = (src/'board.py').read_text()
++first = [line for line in board.splitlines() if line.startswith("('peace',")][0].rstrip(']')
++keys = re.findall(r'\((?:1525|1542|1556|1577|1533|1549|1576),[^()]+\)', acting)
++assert len(keys) == 7
++step = acting.split('step=', 1)[1].split(')\n', 1)[0]
++blinks = re.findall(r',(?:1550|1558)(?=\])', acting)
++legacy = first + ','.join(keys) + ''.join(blinks) + ',step=' + step
++shot = dict(id='peace', at='line.stop.end-3', camera='car', visible=['M','G'],
++            action='A16 He very nearly speaks. Gus settles.', set='expressway')
++actions = json.loads(Path(__file__).with_name('fixtures').joinpath('ending.json').read_text())
++compact = lambda value: json.dumps(value, separators=(',', ':'))
++directed = compact(shot) + compact(actions)
++changes = re.findall(r'\b15\d\d\b', legacy)
++assert len(changes) == 12
++print('Characters, excluding shared scaffolding and generated data')
++print('Old ending:', len(legacy), 'matched cues:', len(directed))
++print('Of the matched cues, the answer, blink and settle alone:',
++      len(compact([actions[i] for i in (0,1,4)])), 'characters')
++fixture = Path(__file__).with_name('four_stars.py').read_text()
++bridge = 'def lead_in' + fixture.split('def lead_in', 1)[1].split('"""', 1)[0]
++print('Extra Python bridging the archived lead-in to these cues:', len(bridge), 'characters')
++print('Revision sites including the one gap:', len(changes)+1, 'vs', 1)
++print('Revised timing digits written:', sum(map(len, changes))+2, 'vs', 2)
++print('Changed reactions:', changes)
++print('Common edit: 25 -> 31 in the gap before stop.')
++play = (src/'play.py').read_text()
++glue = ((src/'prepare.py').read_text() + board[board.index('def compose'):] +
++        play[play.index('def data'):play.index('def make_cast')] + (src/'table_render.py').read_text())
++print('Legacy setup now supplied at fork:',len(glue),'characters of source')
+diff --git a/tools/corner/tests/beat_edit.py b/tools/corner/tests/beat_edit.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..74be45bfe5531c11cef5bee209296c7874f0968c
+--- /dev/null
++++ b/tools/corner/tests/beat_edit.py
+@@ -0,0 +1,33 @@
++"""Opt-in short scene edit exercise. Requires the disposable four_stars.py short fixture."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import tomllib
++
++root = Path.cwd()
++ep = root / 'next'
++cfg = tomllib.loads(Path(os.environ['CORNER_CONFIG']).read_text())
++assert root.is_relative_to('/tmp') and Path(cfg['project']['root']).resolve() == root
++assert all(Path(cfg['limits'][f'{d}_dir']).resolve().is_relative_to(root.parent)
++           for d in ('lock','cache','log'))
++assert ep.resolve() == ep and not any(p.is_symlink() for p in ep.rglob('*'))
++fixtures = Path(__file__).resolve().parent
++scene = json.loads((fixtures/'fixtures/short.json').read_text())
++assert json.loads((ep/'cues.json').read_text()) == scene
++assert not (ep/'checks/release').exists()
++movies = []
++for mode in ('before','answer','camera'):
++    if mode == 'answer':
++        scene['actions'][5]['strength'] = 1.25
++    if mode == 'camera':
++        scene['cameras']['second'][0] = .18
++    if mode != 'before':
++        (ep/'cues.json').write_text(json.dumps(scene, indent=1))
++        refusal = subprocess.run(['corner','build','18','candidate'], capture_output=True, text=True)
++        assert refusal.returncode == 1 and 'stale' in refusal.stdout
++    subprocess.run(['corner','direct','18','preview','answer'], check=True)
++    movie = (ep/'work/detail/answer.mp4').read_bytes()
++    assert movie and movie not in movies
++    movies.append(movie)
++    subprocess.run(['sh','next/run',fixtures/'picture_delta.py',mode], check=True)
+diff --git a/tools/corner/tests/fixtures/ending.json b/tools/corner/tests/fixtures/ending.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7ef9ef9daaab6a557127175ff504f02caadb7f63
+--- /dev/null
++++ b/tools/corner/tests/fixtures/ending.json
+@@ -0,0 +1,14 @@
++[
++  ["answer","M","almost","shot.peace.start+12"],
++  ["swallow","M","blink","cue.answer.peak+8",{"rise":18,"fall":18}],
++  {"id":"rethink","actor":"M","do":"phrase","at":"cue.answer.peak",
++   "channels":"yaw pitch roll gazeX gazeY brow smile bx",
++   "keys":[[-17,0,-2,0,0,-2,0.49,0.09,-12],[0,0,-5,2,0,-3,0.97,0,-11],
++           [14,1,2,0,-1,1,-0.33,-0.14,-14],[35,0,1,0,0,1,-0.1,0,-14]]},
++  {"id":"release","actor":"G","do":"phrase","at":"line.stop.end",
++   "channels":"yaw pitch roll gazeX gazeY brow smile by",
++   "keys":[[0,52,0,0,29,0,-0.27,0.01,4.68],[16,51,0,0,26,0,0,0.07,4.59],
++           [43,4,-3,1,0,-2,0,0.38,0.36],[44,4,-3,1,0,-2,0,0.38,0.36]]},
++  ["rest","G","settle","shot.peace.end-1",{"rise":27}],
++  ["close","G","blink","cue.swallow.peak+8",{"rise":18,"fall":18}]
++]
+diff --git a/tools/corner/tests/fixtures/short.json b/tools/corner/tests/fixtures/short.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..9a6d89cf9c81135405c60f7d94c7b887cc6e0cc6
+--- /dev/null
++++ b/tools/corner/tests/fixtures/short.json
+@@ -0,0 +1,19 @@
++{
++  "version":1, "end":"line.what.end+36",
++  "actors":{"M":{"rest":{"x":0.37,"y":0.378,"z":-0.239,"seat":1,"bx":-13}},
++            "G":{"tempo":0.85,"rest":{"x":-0.37,"y":0.378,"z":-0.239,"seat":1,"bx":-12}}},
++  "cameras":{"glass":{"from":[0.07,1.28,1.68,0,1.046,-0.16,55],"to":[0,1.32,1.85,0,1.046,-0.16,51]},
++             "second":[0.1,1.28,1.75,0,1.046,-0.16,54]},
++  "shots":[{"id":"hook","at":0,"visible":["M","G"],"camera":"glass"},
++           {"id":"peace","at":"line.what.start-4","visible":["M","G"],"camera":"second"}],
++  "actions":[
++    {"id":"notice","actor":"G","do":"turn","at":"line.four.end+1","eyes":[11,0],"lead":4},
++    {"id":"glimpse","actor":"G","do":"glance","at":42},
++    {"id":"dip","actor":"M","do":"nod","at":32,"strength":0.5},
++    {"id":"forward","actor":"G","do":"lean","at":40},
++    {"id":"hint","actor":"G","do":"expression","at":"line.what.start","hold":8},
++    {"id":"answer","actor":"M","do":"almost","at":"line.what.end+10"},
++    {"id":"swallow","actor":"M","do":"blink","at":"cue.answer.peak+8"},
++    {"id":"rest","actor":"G","do":"settle","at":"shot.peace.end-1"}
++  ]
++}
+diff --git a/tools/corner/tests/four_stars.py b/tools/corner/tests/four_stars.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bcb2240b7843a38bb36b522dd5efd985ad3858f0
+--- /dev/null
++++ b/tools/corner/tests/four_stars.py
+@@ -0,0 +1,100 @@
++"""Opt-in benchmark fixture. Supply episode-local inputs to a fresh disposable fork only."""
++import ast
++import json
++from pathlib import Path
++import shutil
++import sys
++
++FIX = Path(__file__).resolve().parent / "fixtures"
++
++
++def populate(root, short=False):
++    src = root.parent / "archive/corner/part17"
++    ep = root / "next"
++    assert root.is_relative_to("/tmp") and root.resolve() == root and src.resolve() == src
++    assert not any(p.is_symlink() for p in root.rglob("*"))
++    assert not (ep/"staging.py").exists() and not json.loads((ep/"cues.json").read_text())["shots"]
++    for d in ("media", "characters"):
++        shutil.copytree(src/d, ep/d)
++    for file in ("roster.py", "riders.py", "daylight.glsl", "grove.py", "road.py", "proof.py",
++                 "captions_check.py", "test_coupe.py"):
++        shutil.copy2(src/file, ep/file)
++    # Retain exact scene geometry, shaders and rig. No board or camera import in staging.
++    old = (src/"play.py").read_text()
++    stage = (old[:old.index("def data")] + old[old.index("def make_cast"):])
++    stage = stage.replace("from acting import camera\nfrom board import compose", "import play")
++    stage = stage[:stage.index("def rows")] + stage[stage.index("def pose"):]
++    stage = stage.replace("curves[k][f]", "play.row(k,f)").replace("cut[f]", "play.cut[f]").replace("lenses[f]", "play.lenses[f]")
++    (ep/"staging.py").write_text(stage)
++    (ep/"checks/night").mkdir(parents=True, exist_ok=True)
++    if short:
++        shutil.copy2(FIX/"short.json", ep/"cues.json")
++        events = json.loads((src/"performance.json").read_text())[:2]
++        lock = {e["id"]: [e["take"], e["path"], e["sha256"]] for e in events}
++        (ep/"approved.json").write_text(json.dumps(lock))
++        (ep/"readings.py").write_text('from pathlib import Path\nimport sound\nHERE=OUT=Path("next")\n'
++                                     'V=HERE/"checks/night"\ndef conform():\n    return ' + repr(events) + '\n')
++        (ep/"mix.py").write_text("""from readings import *
++from board import compose
++import numpy as np
++from scipy.io import wavfile
++x=np.zeros((compose(conform())['frames']*1600,2),'f')
++for e in conform():
++    x[e['startSample']:e['endSample']]=sound.wav(e['path'])[:,None]
++wavfile.write(HERE/'audio/mix.wav',48000,x)
++""")
++        (ep/"gates.py").write_text("""import play
++from scipy.io import wavfile
++play.data()
++rate,x=wavfile.read("next/audio/mix.wav")
++assert rate==48000 and x.shape==(play.N*1600,2)
++assert play.pose("M",play.beats["answer"]["peak"])["talk"]>1
++assert play.pose("M",play.beats["swallow"]["peak"])["blink"]>.99
++print("PASS clocks and silent reply")
++""")
++        return
++    for file in ("SCRIPT.md", "approved.json", "checks/night/options.json", "readings.py", "mix.py",
++                 "smoke.py", "exhaustive.py", "preflight.py", "boundary.py", "opening.py", "listen.py",
++                 "performance_review.py", "eye_review.py", "sightlines.py"):
++        shutil.copy2(src/file, ep/file)
++    gates = (src/"gates.py").read_text().replace("art,actors=tracks(e,play.N)",
++        'art,animation=tracks(e,play.N)\n    actors=animation["actors"]\n    assert animation["columns"]==COLUMNS')
++    (ep/"gates.py").write_text(gates.replace("==dict(actors=actors,columns=COLUMNS)", "==animation"))
++    test = (src/"test_preflight.py").read_text()
++    (ep/"test_preflight.py").write_text(test.replace("except AssertionError:pass\nprint",
++                                                     "except (ValueError,AssertionError):pass\nprint"))
++    marks = ast.literal_eval(ast.parse((src/"board.py").read_text()).body[1].value)
++    shots = [dict(id=k, at=f"line.{line}.start{d:+}" if line!="end" else "line.stop.end-3",
++                  camera="car", visible=list(who), action=text, set="expressway")
++             for k,line,d,who,text in marks]
++    actions = json.loads((FIX/"ending.json").read_text())
++    scene = dict(version=1, title="Four Stars", end="line.stop.end+44", actors={"M":{}, "G":{}},
++                 cameras={"car":"python"}, shots=shots, actions=actions)
++    (ep/"cues.json").write_text(json.dumps(scene, indent=1))
++    # Retain the lead-in, custom lens, road vibration and breathing. Strip the old ending.
++    old = (src/"acting.py").read_text()
++    old = old[:old.index("(1542,")] + "]\n" + old[old.index("G=["):]
++    old = old[:old.index("(1549,")] + "]\n" + old[old.index("def performance"):]
++    old = old.replace(",1550]", "]").replace(",1558]", "]")
++    old = old[:old.index("step=1.02")] + "step=0)\n\n" + old[old.index("def camera"):]
++    old = old.replace("def performance", "def base")
++    old = old.replace("keys(f,M if driver else G)", "lead_in(driver,f,events)")
++    old += """
++def inputs():
++    # The first selected take also uses the original recording to key its attack repair.
++    import readings
++    raw = readings.sound.takepath(readings.BANK["M"][1], readings.ALT[0], "p17-four-1")
++    return ['next/checks/night/options.json', raw]
++
++def lead_in(driver,f,events):
++    track=M if driver else G
++    start=events[-1]['end']-(8 if driver else 0)
++    if f<start:
++        return keys(f,track[:-1]+[(start,*track[-1][1:])])
++    return (0,0,0,0,0,0,0,0 if driver else -12)
++"""
++    (ep/"blocking.py").write_text(old)
++
++
++if __name__ == "__main__":
++    populate(Path.cwd(), sys.argv[1] == "short")
+diff --git a/tools/corner/tests/match.py b/tools/corner/tests/match.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b727843d587ac354d0384f606ad6413c11cc45da
+--- /dev/null
++++ b/tools/corner/tests/match.py
+@@ -0,0 +1,66 @@
++"""Compare a rehearsal folder, including the manually retimed legacy control. Read only."""
++import json
++from pathlib import Path
++import sys
++
++import numpy as np
++
++
++def read(root, name):
++    return json.loads((root / name).read_bytes())
++
++
++def compare(folder, old, new):
++    a, b = (folder / name / "next" for name in (old, new))
++    for name in ("cameras.json", "performance.json", "articulation.json"):
++        assert read(a, name) == read(b, name), name
++    for name in ("audio/mix.wav", "candidate.srt"):
++        assert (a / name).read_bytes() == (b / name).read_bytes(), name
++    l, r = (read(root, "animation.json") for root in (a, b))
++    assert l["columns"] == r["columns"]
++    largest = 0.
++    for k in "MG":
++        expected, actual = (np.array(o["actors"][k]) for o in (l, r))
++        if "silent" not in l:
++            # Four Stars used the stride channel for the silent jaw in its car rig.
++            col = r["columns"].index("step")
++            assert np.all(actual[:, col] == 0.)
++            actual[:, col] = r["silent"][k]
++        largest = max(largest, float(np.abs(expected - actual).max()))
++        assert largest < 1e-12
++    print(old, "vs", new, "exact speech, camera, mix and captions, max channel delta", largest)
++    a, b = (root / "work/frames" for root in (a, b))
++    changed = []
++    for left, right in zip(read(a, "metrics.json"), read(b, "metrics.json"), strict=True):
++        for key in left.keys() - {"sha"}:
++            np.testing.assert_allclose(left[key], right[key], rtol=0, atol=1e-12)
++        f = left["f"]
++        if left["sha"] != right["sha"]:
++            x, y = (np.fromfile(root / f"{f}.rgb", dtype=np.uint8).reshape(1280,720,3) for root in (a,b))
++            delta = np.abs(x.astype(int) - y)
++            count = int(np.any(delta, axis=2).sum())
++            changed.append((f, count, int(delta.max())))
++            assert count <= 10 and delta.max() <= 1, changed
++    print("Raw RGB differences (frame, pixels, max level)", changed)
++
++
++def main(folder):
++    compare(folder, "original", "full")
++    compare(folder, "legacy-delay", "delay")
++    compare(folder, "full", "rebuild")
++    original, shifted = (folder / name / "next" for name in ("full", "delay"))
++    assert (original / "cues.json").read_bytes() == (shifted / "cues.json").read_bytes()
++    for root, delay in [(original, 0), (shifted, 6)]:
++        timeline = read(root, "direction.json")["beats"]
++        assert read(root, "shots.json")["shots"][-1]["start"] == 1530 + delay
++        assert timeline["answer"]["peak"] == 1542 + delay
++        assert timeline["swallow"]["peak"] == 1550 + delay
++        frames = read(root, "work/frames/metrics.json")
++        assert len(frames) == 50
++        assert frames[3]["gusEye"][0] > .95 and frames[-1]["gusEye"][2] > .98
++        assert frames[-1]["gusChest"][1][2] - frames[3]["gusChest"][1][2] > .04
++        print("PASS", root.parent.name, "Gus turns forward and settles, timing", 1530 + delay)
++
++
++if __name__ == "__main__":
++    main(Path(sys.argv[1]))
+diff --git a/tools/corner/tests/picture_delta.py b/tools/corner/tests/picture_delta.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9f7b79add3eb5ee4deee1b0394292b2c5b88426b
+--- /dev/null
++++ b/tools/corner/tests/picture_delta.py
+@@ -0,0 +1,45 @@
++"""Compare compiled inputs exactly and measure raw picture changes across isolated GPU runs."""
++import hashlib
++import json
++from pathlib import Path
++import sys
++
++import numpy as np
++import play
++
++assert Path.cwd().is_relative_to("/tmp") and sys.argv[1] in ("before", "answer", "camera")
++play.data()
++play.setup(360, 4)
++mode = sys.argv[1]
++dest = Path("next/work") / f"{mode}.rgb"
++def input_hash(f):
++    eye, aim, lens = play.lenses[f]
++    channels = [*eye, *aim, lens]
++    for row in play.rows(f).values():
++        channels.extend(row)
++    return hashlib.sha256(json.dumps([play.cut[f], channels]).encode()).hexdigest()
++
++inputs = [input_hash(f) for f in range(play.N)]
++dest.with_suffix(".json").write_text(json.dumps(inputs))
++with dest.open("wb") as stream:
++    for f in range(play.N):
++        stream.write(play.render(f).tobytes())
++if mode != "before":
++    before = dest.with_name(("before" if mode == "answer" else "answer") + ".rgb")
++    baseline = json.loads(before.with_suffix(".json").read_text())
++    edited = {i for i,pair in enumerate(zip(inputs,baseline,strict=True)) if pair[0] != pair[1]}
++    def pixels(path):
++        return np.memmap(path, mode='r', dtype='uint8', shape=(play.N,640,360,3))
++    a, b = pixels(before), pixels(dest)
++    counts = [int(np.any(x != y, axis=2).sum()) for x,y in zip(a,b,strict=True)]
++    changed = {i for i,c in enumerate(counts) if c}
++    span = play.beats["answer"] if mode == "answer" else play.shots[-1]
++    expected = set(range(span["start"], span["end"]))
++    assert edited == expected and expected <= changed
++    # Report even single-level roundoff. Require exact inputs and bound independent GPU noise.
++    for i in sorted(changed-expected):
++        peak = int(np.abs(a[i].astype(int)-b[i]).max())
++        print("outside edit", i, counts[i], "pixels, max code difference", peak)
++        assert counts[i] <= 2 and peak <= 1
++    print("PASS", mode, len(edited), "changed inside", min(edited), max(edited),
++          "unchanged inputs outside", play.N-len(expected))
+diff --git a/tools/corner/tests/rehearsal.py b/tools/corner/tests/rehearsal.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3e18f594cda517a1761b2d419925e9ad174ffffc
+--- /dev/null
++++ b/tools/corner/tests/rehearsal.py
+@@ -0,0 +1,165 @@
++"""Opt-in real wrapper rehearsal. Only create fresh projects below a private /tmp directory."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import tempfile
++import tomllib
++
++from four_stars import populate
++
++TOOLS = Path(__file__).resolve().parents[1]
++WORKSPACE = TOOLS.parents[1]
++
++
++def safe(path):
++    if path.resolve() != path or any(p.is_symlink() for p in path.rglob("*")):
++        raise ValueError(f"refusing linked tree {path}")
++    return path
++
++
++def configure(folder, name):
++    root = folder / name
++    config = folder / f"{name}.toml"
++    text = (TOOLS / "corner.toml").read_text()
++    text = text.replace('root = "/workspace/corner"', f'root = "{root}"')
++    text = text.replace('/dev/shm/corner-', f'{folder}/{name}-')
++    text = text.replace('/workspace/tools/corner/metrics/', f'{folder}/metrics/').replace('/root/', f'{folder}/empty/')
++    cfg = tomllib.loads(text)
++    if cfg["project"]["root"] != str(root) or any(
++            not Path(cfg["limits"][key+"_dir"]).resolve().is_relative_to(folder)
++            for key in ("lock", "log", "cache")):
++        raise ValueError("check project and job paths")
++    with config.open("x") as stream:
++        stream.write(text)
++    os.environ.update(CORNER_CONFIG=str(config), OPENBLAS_NUM_THREADS="1", TMPDIR=str(folder),
++                      XDG_CACHE_HOME=str(folder / f"{name}-cache"), PYTHONDONTWRITEBYTECODE="1",
++                      HYPOTHESIS_STORAGE_DIRECTORY=str(folder / f"{name}-hypothesis"),
++                      PATH="/workspace/venv/bin:" + os.environ["PATH"])
++    return root
++
++
++def cli(*args):
++    while True:
++        proc = subprocess.run([TOOLS / "corner", *args, "--json"], text=True, stdout=subprocess.PIPE)
++        info = json.loads(proc.stdout)
++        print(*info["summary"], sep="\n", flush=True)
++        proc.check_returncode()
++        if " running " not in info["summary"][0]:
++            return info
++
++
++def fresh(folder, name):
++    root = configure(folder, name)
++    root.mkdir()
++    (root / "films").mkdir()
++    for item in ("engine", "library", "kit"):
++        shutil.copytree(safe(WORKSPACE / "corner" / item), root / item)
++    shutil.copy2(WORKSPACE / "corner/.gitignore", root)
++    src = folder / "archive/corner/part17"
++    if not src.exists():
++        shutil.copytree(safe(WORKSPACE / "archive/corner/part17"), src)
++    os.chdir(safe(root))
++    ep = root / "next"
++    if name in ("original", "legacy-delay"):
++        shutil.copytree(safe(src), ep, ignore=shutil.ignore_patterns("checks", "versions", "work"))
++        (ep / "checks/night").mkdir(parents=True)
++        shutil.copy2(src / "checks/night/options.json", ep / "checks/night")
++        (ep / "EPISODE.md").write_text("# Part 17\n")
++        if name == "legacy-delay":
++            # Old control. Move the same gap plus all twelve absolute reaction marks.
++            delay_line(ep)
++            path = ep / "acting.py"
++            shifted, count = re.subn(r"\b15(?:25|33|42|49|50|56|57|58|76|77)\b",
++                                     lambda m: str(int(m[0]) + 6), path.read_text())
++            assert count == 12
++            path.write_text(shifted)
++            cli("build", "17", "prep")
++        return
++    cli("fork", "18", "--from", "17", "--dry-run")
++    assert not ep.exists()
++    cli("fork", "18", "--from", "17")
++    populate(root, short=name == "short")
++    if name == "delay":
++        delay_line(ep)
++    before = {p:p.read_bytes() for p in ep.iterdir() if p.is_file()}
++    cli("fork", "18", "--from", "17")
++    assert before == {p:p.read_bytes() for p in ep.iterdir() if p.is_file()}
++    cli("build", "18", "prep")
++
++
++def delay_line(ep):
++    path = ep / "readings.py"
++    text = path.read_text()
++    assert text.count(",15,25]") == 1
++    path.write_text(text.replace(",15,25]", ",15,31]"))
++
++
++def rebuild(folder):
++    """Replay a local source revision using only recorded files and archived inputs."""
++    root = configure(folder, "rebuild")
++    source = safe(folder / "full")
++    ep = source / "next"
++    receipt = json.loads((ep / "direction.json").read_text())
++    assert not root.exists() and not (source / ".git").exists()
++    assert ep.joinpath("prepared.json").is_file() and not (ep / "checks/release").exists()
++    env = {k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
++    git = ["git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgSign=false"]
++    for args in (["init", "-q"], ["add", ".gitignore", "engine", "kit", "next", "library/cast"],
++                 ["-c", "user.name=Fixture", "-c", "user.email=fixture@localhost",
++                  "commit", "-qm", "Isolated Four Stars rehearsal"],
++                 ["clone", "--no-local", "-q", str(source), str(root)]):
++        subprocess.run([*git, *args], cwd=source, env=env, check=True)
++    os.chdir(safe(root))
++    Path("films").mkdir()
++    shutil.copytree(ep / "media", "next/media")
++    # No voice cache or check tree is copied. Recover the approved inputs from prep.
++    assert not Path("library/vo").exists() and not Path("next/checks").exists()
++    for name in receipt["saved"]:
++        sha = receipt["inputs"][name]
++        dst = root / name
++        assert dst.resolve() == dst and dst.is_relative_to(root) and ".git" not in dst.parts
++        assert len(sha) == 64 and all(c in "0123456789abcdef" for c in sha)
++        data = (ep / "checks/direction-inputs" / sha).read_bytes()
++        assert hashlib.sha256(data).hexdigest() == sha
++        if dst.exists():
++            assert dst.read_bytes() == data
++        else:
++            dst.parent.mkdir(parents=True, exist_ok=True)
++            with dst.open("xb") as stream:
++                stream.write(data)
++    cli("build", "18", "prep")
++    for name in [*receipt["outputs"], "direction.json", "prepared.json", "audio/mix.wav"]:
++        assert (ep / name).read_bytes() == Path("next", name).read_bytes(), name
++    print("PASS checkout, restored inputs, exact manifests, receipts, captions and mix", flush=True)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("name", choices=["original", "short", "full", "delay", "legacy-delay", "rebuild"])
++    parser.add_argument("--folder", type=Path)
++    args = parser.parse_args()
++    folder = args.folder or Path(tempfile.mkdtemp(dir="/tmp", prefix="corner-rehearsal-"))
++    if (not __debug__ or folder.parent != Path("/tmp") or not folder.name.startswith("corner-")
++            or folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077):
++        raise ValueError("use a private /tmp/corner-* directory with Python assertions enabled")
++    print("Sandbox", folder, flush=True)
++    if args.name == "rebuild":
++        rebuild(safe(folder))
++    else:
++        fresh(safe(folder), args.name)
++    legacy = args.name in ("original", "legacy-delay")
++    cli("verify", "17" if legacy else "18", "--only", "standard,episode")
++    if args.name == "short":
++        subprocess.run(["python3", "-B", TOOLS / "tests/beat_edit.py"], check=True)
++    else:
++        subprocess.run(["sh", "next/run", TOOLS / "tests/windshield.py", "frames",
++                        "6" if args.name.endswith("delay") else "0"], check=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tools/corner/tests/test_direct.py b/tools/corner/tests/test_direct.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a4d201024c2aadd6cdf52c84ecafd6cbd6dc589e
+--- /dev/null
++++ b/tools/corner/tests/test_direct.py
+@@ -0,0 +1,355 @@
++"""Isolated tests of the scene graph, real take conform, CLI jobs, forks and rollback."""
++import hashlib
++import json
++import math
++import os
++from pathlib import Path
++import shutil
++import struct
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++import wave
++
++from common import CornerTestCase, FIXTURES, TOOLS
++
++ENGINE = TOOLS.parents[1] / 'corner/engine'
++sys.path.insert(0, str(ENGINE))
++import numpy as np
++import directed
++from directions import COLUMNS, animate, camera_frames, read, resolve
++
++
++class GraphTests(unittest.TestCase):
++    def setUp(self):
++        self.scene = read(FIXTURES / 'short.json')
++        self.events = [dict(id='four', speaker='M', start=0, end=16),
++                       dict(id='what', speaker='G', start=66, end=96)]
++
++    def compile(self):
++        plan = resolve(self.scene, self.events)
++        board = plan[0]
++        art = {k: np.zeros((board['frames'], 4)) for k in 'MG'}
++        art['M'][:16] = [.5, .4, .3, .2]
++        camera_frames(self.scene, board)
++        return animate(self.scene, self.events, plan, art)
++
++    def test_real_ending_graph(self):
++        scene = dict(version=1, end='line.stop.end+44', actors={'M': {}, 'G': {}},
++                     cameras={'car':'python'}, actions=read(FIXTURES/'ending.json'),
++                     shots=[dict(id='quote', at=0, camera='car', visible=['G']),
++                            dict(id='peace', at='line.stop.end-3', camera='car', visible=['M','G'])])
++        for delay in (0, 6):
++            e = [dict(id='stop', start=1460+delay, end=1533+delay, speaker='G')]
++            plan = resolve(scene, e)
++            board, beats, _ = plan
++            self.assertEqual(board['shots'][1]['start'], 1530+delay)
++            art = {k: np.zeros((board['frames'], 4)) for k in 'MG'}
++            a = animate(scene, e, plan, art)
++            self.assertEqual(np.argmax(a['silent']['M']), 1542+delay)
++            self.assertEqual(np.argmax(np.array(a['actors']['M'])[:, COLUMNS.index('blink')]), 1550+delay)
++            self.assertEqual(a['actors']['G'][-1][COLUMNS.index('bx')], -3)
++
++    def test_camera_and_speech_independent(self):
++        self.scene['shots'][0]['visible'] = ['G']
++        board, _, _ = resolve(self.scene, self.events)
++        self.assertEqual(board['shots'][0]['offscreen'], ['M'])
++        cams = camera_frames(self.scene, board)
++        self.assertEqual(cams[61][1:], self.scene['cameras']['glass']['to'])
++        self.assertEqual(cams[62][1:], self.scene['cameras']['second'])
++        a = self.compile()
++        self.assertEqual(a['actors']['M'][2][9:13], [.5,.4,.3,.2])
++        self.assertEqual(a['actors']['M'][106][9], 0)
++        self.assertGreater(a['silent']['M'][106], 1)
++        g = np.array(a['actors']['G'])
++        self.assertEqual(g[13, 16], 11)
++        self.assertLess(g[13, 7], g[17, 7])
++        self.assertEqual(g[17, 7], 18)
++        self.assertEqual(self.compile(), a)
++
++    def test_profiles_recovery_and_custom_rig(self):
++        self.scene['actors']['M'].update(tempo=2, strength=.5, rest={'roll':2})
++        self.scene['actions'] = [['yes','M','nod',30], ['recover','M','settle',60,{'fall':4}],
++                                 ['eye','M','phrase','cue.yes.end+10',
++                                  {'channels':'gazeX', 'keys':[[-4,0],[0,6],[4,0]]}]]
++        rows = np.array(self.compile()['actors']['M'])
++        self.assertEqual(rows[30,6], 3)
++        self.assertTrue((rows[:,8] == 2).all())
++        self.assertEqual(rows[34,6], 0)
++        self.assertEqual(rows[45,16], 3)
++        self.assertEqual(rows[60,3], -1.5)
++        self.assertEqual(rows[64,3], 0)
++        plan = resolve(self.scene, self.events)
++        art = {k:np.zeros((132,4)) for k in 'MG'}
++        with self.assertRaisesRegex(ValueError, 'M.*rig column'):
++            animate(self.scene, self.events, plan, art, base=lambda *args: 0.)
++
++    def test_fail_closed(self):
++        for target, change, label in [
++            (0, dict(at='line.unknown.end'), 'notice'),
++            (0, dict(lead=2.5), 'notice'),
++            (0, dict(actor='X'), 'notice'),
++            (0, dict(do='magic'), 'notice'),
++            (0, dict(at='cue.dip.end', values={'jaw':.7}), 'notice'),
++            (1, dict(at='cue.glimpse.start'), 'circular'),
++            (2, dict(at=-2), 'dip'),
++            (2, dict(id='notice'), 'unique'),
++            (2, dict(hold=900), 'dip'),
++            (2, dict(at=True), 'dip'),
++            (3, dict(at='shot.missing.start+1'), 'forward'),
++            (4, dict(strength=float('nan')), 'hint'),
++            (5, dict(at=12), 'speech'),
++            (6, dict(width=0), 'swallow'),
++        ]:
++            with self.subTest(change=change), self.assertRaisesRegex(ValueError, label):
++                self.setUp()
++                self.scene['actions'][target].update(change)
++                self.compile()
++
++    def test_cut_cycle_and_camera(self):
++        shot = self.scene['shots'][0]
++        for change, label in [(dict(at='shot.hook.end'), 'hook'),
++                              (dict(at=1), 'hook'), (dict(at=0, camera='bad'), 'camera')]:
++            shot.update(change)
++            with self.assertRaisesRegex(ValueError, label):
++                self.compile()
++        shot.update(camera='glass')
++        self.scene['shots'][1]['at'] = 'shot.hook.end'
++        with self.assertRaisesRegex(ValueError, 'circular'):
++            self.compile()
++        self.scene['shots'][1]['at'] = 62
++        self.scene['cameras']['glass']['from'][6] = 0
++        with self.assertRaisesRegex(ValueError, 'lens'):
++            self.compile()
++
++    def test_overlap_and_explicit_blend(self):
++        cue = dict(id='another', actor='M', do='nod', at='cue.dip.peak')
++        self.scene['actions'].append(cue)
++        with self.assertRaisesRegex(ValueError, 'another.*pitch.*dip'):
++            self.compile()
++        cue['blend'] = 'add'
++        self.assertEqual(self.compile()['actors']['M'][32][6], 9)
++
++    def test_compact_and_named_are_equivalent(self):
++        expected = self.compile()
++        self.scene['actions'][2] = ['dip', 'M', 'nod', 32, {'strength':.5}]
++        self.scene['actions'][5] = ['answer', 'M', 'almost', 'line.what.end+10']
++        self.assertEqual(expected, self.compile())
++        self.scene['actions'][2][4] = {'at': 53}
++        with self.assertRaisesRegex(ValueError, 'dip'):
++            self.compile()
++
++    def test_failed_publication_rolls_back(self):
++        with tempfile.TemporaryDirectory() as folder:
++            path = Path(folder)
++            (path/'b').write_bytes(b'previous')
++            (path/'direction.json').write_bytes(b'good')
++            replace = os.replace
++            def fail(src, dest):
++                if dest.name == 'direction.json':
++                    raise OSError('interrupted')
++                replace(src, dest)
++            with patch.object(os, 'replace', fail), self.assertRaises(OSError):
++                directed.publish(path, {'a': b'new', 'b': b'new', 'direction.json': b'new'})
++            self.assertEqual({p.name:p.read_bytes() for p in path.iterdir()},
++                             {'b':b'previous', 'direction.json':b'good'})
++
++
++class DirectCLI(CornerTestCase):
++    def setUp(self):
++        super().setUp()
++        self.ep = self.project/'next'
++        src = self.tmp/'archive/corner/part17'
++        src.mkdir(parents=True)
++        archive = TOOLS.parents[1]/'archive/corner/part17'
++        for name in ('build.sh', 'run', 'storage.py', 'verify-inputs.toml', 'release.toml'):
++            shutil.copy2(archive/name, src/name)
++        shutil.copytree(ENGINE, self.project/'engine')
++        self.assertEqual(self.run_cli('fork',18,'--from',17,'--dry-run').returncode,0)
++        self.assertFalse(self.ep.exists())
++        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode,0)
++        self.assertEqual(read(self.ep/'cues.json')['shots'], [])
++        self.assertFalse((self.ep/'SCRIPT.md').exists())
++        self.assertFalse((self.ep/'approved.json').exists())
++
++    def snapshot(self):
++        return {p.relative_to(self.project): p.read_bytes() if p.is_file() else None
++                for p in self.project.rglob('*') if 'checks' not in p.parts}
++
++    def fixture(self):
++        path = 'library/vo/cache/test.wav'
++        self.wav = self.project/path
++        self.wav.parent.mkdir(parents=True)
++        samples = 7744
++        with wave.open(str(self.wav),'wb') as stream:
++            stream.setparams((1,2,48000,0,'NONE',''))
++            stream.writeframes(b''.join(struct.pack('<h', int(9000*math.sin(i*.06))) for i in range(samples)))
++        sha = hashlib.sha256(self.wav.read_bytes()).hexdigest()
++        lock = {'one':['a',path,sha]}
++        (self.ep/'approved.json').write_text(json.dumps(lock))
++        event = dict(id='one', speaker='G', text='One.', start=0, end=6, startSample=500,
++                     endSample=500+samples, samples=samples, take='a', path=path, sha256=sha)
++        (self.ep/'readings.py').write_text(f'def conform(): return [{event!r}]\n')
++        (self.ep/'roster.py').write_text('import registry\norder="MG"\nregistry._registered.update(M=None,G=None)\n')
++        scene = dict(version=1, actors={'M':{},'G':{}}, end='line.one.end+44',
++                     cameras={'c':[0,1,2,0,1,0,45]}, shots=[dict(id='a',at=0,visible=['M'],camera='c')],
++                     actions=[dict(id='try',actor='M',do='almost',at='line.one.end+9')])
++        (self.ep/'cues.json').write_text(json.dumps(scene))
++
++    def test_preservation_and_read_only(self):
++        self.fixture()
++        (self.ep/'blocking.py').write_text('CUSTOM=1\n')
++        before = self.snapshot()
++        for args in [('fork',18,'--from',17), ('direct',18,'check'), ('direct',18,'actor','M'),
++                     ('direct',18,'shot','a'), ('direct',18,'compile','--dry-run'),
++                     ('direct',18,'preview','try','--dry-run')]:
++            proc, data = self.run_json(*args)
++            self.assertEqual(proc.returncode,0,proc.stdout)
++            self.assertTrue(data['ok'])
++            self.assertEqual(self.snapshot(),before)
++        self.assertFalse((self.ep/'checks').exists())
++        self.assertFalse((self.tmp/'locks').exists())
++        self.assertEqual(self.run_cli('direct',19,'compile').returncode,2)
++
++    def test_compile_and_stale(self):
++        self.fixture()
++        for i in range(2):
++            proc = self.run_cli('direct',18,'compile')
++            self.assertEqual(proc.returncode,0,proc.stdout)
++            now = {k:(self.ep/k).read_bytes() for k in (*directed.OUTPUT,directed.RECEIPT)}
++            if i:
++                self.assertEqual(now, original)
++            original = now
++        self.assertIn(b'00:00:00,010 --> 00:00:00,172',now['candidate.srt'])
++        for path in [self.ep/'cues.json',self.ep/'readings.py',self.project/'engine/gestures.py',
++                     self.wav,self.ep/'approved.json',self.ep/'animation.json']:
++            raw = path.read_bytes()
++            path.write_bytes(raw+b' ')
++            proc = self.run_cli('build',18,'candidate')
++            self.assertNotEqual(proc.returncode,0)
++            self.assertIn('stale',proc.stdout)
++            path.write_bytes(raw)
++        self.wav.write_bytes(b'changed')
++        self.assertEqual(self.run_cli('direct',18,'compile').returncode,1)
++        (self.ep/'cues.json').write_text('{"version":1,"version":2}')
++        self.assertIn('duplicate',self.run_cli('direct',18,'compile').stdout)
++        self.assertEqual({k:(self.ep/k).read_bytes() for k in original},original)
++
++    def test_prep_capture_and_release_drift(self):
++        self.fixture()
++        extra = self.ep/'checks/options.json'
++        extra.parent.mkdir()
++        extra.write_text('[]')
++        (self.ep/'blocking.py').write_text('def inputs(): return ["next/checks/options.json"]\n')
++        (self.ep/'mix.py').write_text('from pathlib import Path\nPath("next/audio/mix.wav").write_bytes(b"mix")\n')
++        (self.ep/'gates.py').write_text('import play\nplay.data()\nassert play.N==50\n')
++        done = self.run_cli('build',18,'prep','--wait',30)
++        self.assertEqual(done.returncode,0,done.stdout)
++        receipt = read(self.ep/'direction.json')
++        self.assertEqual(receipt['saved'], ['library/vo/cache/test.wav', 'next/checks/options.json'])
++        for name in receipt['saved']:
++            copy = self.ep/'checks/direction-inputs'/receipt['inputs'][name]
++            self.assertEqual(copy.read_bytes(), (self.project/name).read_bytes())
++            self.assertFalse(copy.samefile(self.project/name))
++        movie = self.ep/'candidate.mp4'
++        movie.write_bytes(b'candidate')
++        sha = hashlib.sha256(movie.read_bytes()).hexdigest()
++        (self.ep/'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
++        stamp = read(self.ep/'prepared.json')
++        (self.ep/'checks/render.json').write_text(json.dumps(
++            dict(movie=sha, direction=stamp['direction'], audio=stamp['mix'])))
++        def stale():
++            _, data = self.run_json('release',18,'--preflight')
++            return any(item['key']=='direction-stale' for item in data['preflight']['findings'])
++        self.assertFalse(stale())
++        for path in [extra, self.ep/'cues.json', self.ep/'audio/mix.wav', copy]:
++            raw = path.read_bytes()
++            path.write_bytes(raw+b' ')
++            self.assertTrue(stale(), path)
++            attempt = self.run_cli('verify',18,'--changed')
++            self.assertNotEqual(attempt.returncode,0)
++            self.assertIn('direction-ready', attempt.stdout)
++            path.write_bytes(raw)
++        self.assertFalse(stale())
++
++    def test_reject_links_and_approved(self):
++        (self.ep/'checks').symlink_to(self.tmp)
++        self.assertEqual(self.run_cli('direct',18,'compile').returncode,3)
++        (self.ep/'checks').unlink()
++        release = self.ep/'checks/release'
++        release.mkdir(parents=True)
++        (release/'approval.json').write_text('{}')
++        self.assertEqual(self.run_cli('direct',18,'compile').returncode,3)
++        (self.project/'films/part18.mp4').touch()
++        self.assertEqual(self.run_cli('direct',18,'preview','a').returncode,3)
++
++    def test_preserved_legacy_entry_cannot_silently_drive_a_scene(self):
++        self.fixture()
++        player = self.ep/'play.py'
++        legacy = 'def data(): pass\n'
++        player.write_text(legacy)
++        self.assertEqual(self.run_cli('fork',18,'--from',17).returncode,0)
++        self.assertEqual(player.read_text(),legacy)
++        for args in [('build',18,'prep'), ('direct',18,'preview','try'), ('verify',18)]:
++            proc = self.run_cli(*args)
++            self.assertEqual(proc.returncode,3,proc.stdout)
++            self.assertIn('play.py',proc.stdout)
++        self.assertFalse((self.ep/'checks').exists())
++
++    def test_replacement_take_and_job_result(self):
++        self.fixture()
++        command = ('direct',18,'compile')
++        proc, job = self.run_json(*command,'--detach')
++        self.assertEqual(proc.returncode,0,proc.stdout)
++        self.assertIn('running',job['summary'][0])
++        self.assertIn('corner direct 18 compile',job['next'])
++        proc, done = self.run_json(*command)
++        self.assertEqual(proc.returncode,0,proc.stdout)
++        self.assertEqual(job['log'],done['log'])
++        receipt = Path(done['artifacts']['compile'])
++        original = receipt.read_bytes()
++        prev = read(self.ep/'performance.json')[0]
++        with wave.open(str(self.wav), 'rb') as stream:
++            audio = stream.readframes(stream.getnframes())
++        with wave.open(str(self.wav), 'wb') as stream:
++            stream.setparams((1,2,48000,0,'NONE',''))
++            stream.writeframes(audio * 2)
++        sha = hashlib.sha256(self.wav.read_bytes()).hexdigest()
++        prev.update(take='b',sha256=sha,samples=15488,endSample=15988,end=10)
++        (self.ep/'approved.json').write_text(json.dumps({'one':['b',prev['path'],sha]}))
++        (self.ep/'readings.py').write_text(f'def conform(): return [{prev!r}]\n')
++        proc, info = self.run_json(*command)
++        self.assertEqual(proc.returncode,0,proc.stdout)
++        self.assertNotEqual(receipt.read_bytes(),original)
++        self.assertEqual(read(receipt)['beats']['try']['peak'],19)
++        self.assertEqual(read(self.ep/'performance.json'),[prev])
++        self.assertEqual(read(self.ep/'shots.json')['frames'],54)
++        self.assertIn('00:00:00,333', (self.ep/'candidate.srt').read_text())
++
++    def test_new_episode_has_both_checks_and_kickoff(self):
++        for name in ('produce','iterate'):
++            proc, data = self.run_json('prompt',name,18,*(['--notes','look'] if name=='iterate' else []))
++            self.assertEqual(proc.returncode,0,proc.stdout)
++            self.assertIn('next/cues.json',data['prompt'])
++            self.assertIn('SHA-256',data['prompt'])
++        proc, plan = self.run_json('verify',18,'--dry-run')
++        self.assertEqual(proc.returncode,0,proc.stdout)
++        names = {s['name'] for s in plan['plan']}
++        self.assertTrue({'video-normal','video-deep','direction-ready','review-direction-verify',
++                         'review-direction-candidate','engine-check','preflight'} <= names)
++        self.assertFalse((self.ep/'checks').exists())
++
++    def test_next_fork_preserves_wiring_without_duplicating_or_inheriting_story(self):
++        self.fixture()
++        (self.ep/'blocking.py').write_text('OLD_STORY = True\n')
++        self.ep.rename(self.tmp/'archive/corner/part18')
++        (self.project/'films/part18.mp4').touch()
++        proc = self.run_cli('fork',19)
++        self.assertEqual(proc.returncode,0,proc.stdout)
++        self.assertEqual(read(self.ep/'cues.json')['actions'],[])
++        self.assertNotIn('OLD_STORY',(self.ep/'blocking.py').read_text())
++        self.assertEqual((self.ep/'build.sh').read_text().count('# Directed scene v1'),1)
++        self.assertIn('films/part19.mp4',(self.ep/'build.sh').read_text())
++        self.assertEqual((self.ep/'release.toml').read_text().count('name = "direction-verify"'),1)
++        self.assertFalse((self.ep/'approved.json').exists())
+diff --git a/tools/corner/tests/windshield.py b/tools/corner/tests/windshield.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..7322b4ff9ae0965fdda6c02e7693f2e8e4d32774
+--- /dev/null
++++ b/tools/corner/tests/windshield.py
+@@ -0,0 +1,47 @@
++"""Run via the isolated project's next/run. Measure the rendered ending and both rigs."""
++import hashlib
++import json
++from pathlib import Path
++import sys
++
++import numpy as np
++import play
++import preflight
++import sound
++
++assert Path.cwd().is_relative_to("/tmp") and sys.argv[1].isidentifier()
++play.data()
++dest = Path("next/work") / sys.argv[1]
++dest.mkdir(exist_ok=False)
++offset = int(sys.argv[2])
++stop = next(e for e in play.events if e["id"] == "stop")
++a = 1530 + offset
++assert stop["end"] == a + 3 and play.N == a + 47
++assert play.cut[a - 1]["id"] == "quote" and play.cut[a]["id"] == "peace"
++assert "peace" in play.GLASS
++speech = sound.shapes(sound.wav(stop["path"]))
++assert len(speech) == stop["end"] - stop["start"]
++play.setup(720, 4)
++stats = []
++for f in [801, *range(a - 2, play.N)]:
++    m, g = (play.pose(k, f) for k in "MG")
++    hands = preflight.hand_points(m)
++    error = max(float(np.linalg.norm(np.subtract(*preflight.grip(hands, f, s)))) for s in (-1, 1))
++    gaze = float(np.degrees(np.arccos(preflight.sight(m)[2])))
++    assert error < .004 and gaze < 6
++    if stop["start"] <= f < stop["end"]:
++        jaw, fric, rnd, wide = speech[f - stop["start"]]
++        assert np.allclose([g["talk"], g["round"], g["wide"]], [jaw*(1-.35*fric), rnd, wide])
++    elif f >= stop["end"]:
++        assert not g["talk"]
++    image = play.render(f)
++    (dest / f"{f}.rgb").write_bytes(image.tobytes())
++    if f - offset in (1528,1529,1530,1532,1542,1548,1550,1552,1558,1560,1570,1576):
++        image.save(dest / f"{f}.png")
++    stats.append(dict(f=f, sha=hashlib.sha256(image.tobytes()).hexdigest(), grip=error, gaze=gaze,
++                      gusEye=preflight.sight(g).tolist(), gusChest=g["C"].tolist(), gusTalk=float(g["talk"]),
++                      marvTalk=float(m["talk"]), marvBlink=float(m["blink"]), gusBlink=float(g["blink"])))
++for field, peak in [("marvTalk", 1542), ("marvBlink", 1550), ("gusBlink", 1558)]:
++    assert max(stats[1:], key=lambda row: row[field])["f"] == peak + offset
++(dest / "metrics.json").write_text(json.dumps(stats))
++print("PASS", a, len(stats), "RGB frames, max grip and gaze", max(r["grip"] for r in stats), max(r["gaze"] for r in stats))
