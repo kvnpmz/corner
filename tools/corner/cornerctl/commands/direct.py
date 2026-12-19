@@ -8,7 +8,7 @@ from textwrap import shorten
 from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import FailError, RefusedError, UsageError
-from ..runner import run_job_command
+from ..runner import MOVIE_ENTRY, run_job_command
 
 NAME = 'direct'
 HELP = 'check, compile or preview cues'
@@ -50,15 +50,26 @@ def query(ctx, cmd, engine):
 
 def wiring(layout):
     """A fork preserves local files, including any incompatible pre-director entry points."""
-    markers = {'build.sh': ('next/prepare.py ready',), 'prepare.py': ('directed',),
-               'board.py': ('directed',), 'play.py': ('directed', 'def prepare('),
-               'table_render.py': ('directed', 'movie.encode(')}
-    for name, required in markers.items():
+    templates = TOOL_ROOT / 'templates/direct'
+    for name in ('build.sh', 'run', 'prepare.py', 'board.py', 'play.py'):
         path = layout.next / name
-        source = path.read_text(encoding='utf-8') if path.resolve() == path and path.is_file() else ''
-        if any(marker not in source for marker in required):
+        source = path.read_bytes() if path.resolve() == path and path.is_file() else b''
+        if name == 'build.sh':
+            valid = (templates / 'guard.sh').read_bytes() in source
+        else:
+            valid = source == (templates / name).read_bytes()
+        if not valid:
             raise RefusedError(f'next/{name} is missing or lacks the directed movie wiring',
                                next_hint='merge the fork entry points from tools/corner/templates/direct, see DIRECTING.md')
+    for name in ('render_cut.py', 'movie.py', 'packed.py'):
+        path = layout.root / 'engine' / name
+        if not path.is_file() or path.resolve() != path:
+            raise RefusedError(f'restore the live engine/{name} before using this episode')
+
+
+def movie_command(mode, *args):
+    """Movie selection belongs to Corner, independent of the episode's render script."""
+    return [*MOVIE_ENTRY, mode, *args]
 
 
 def run(args, ctx):
@@ -86,7 +97,7 @@ def run(args, ctx):
         if (layout.release / 'approval.json').exists() or (layout.next/'release/approval.json').exists():
             raise RefusedError('episode already approved')
         command = (['sh', 'next/run', 'next/prepare.py'] if mode == 'compile'
-                   else ['bash', 'next/build.sh', 'beat', key])
+                   else movie_command('beat', key))
         label = mode if not key else f'{mode} {key}'
         result = run_job_command(ctx, n, NAME, label, command, args.wait,
                                  detach=args.detach, dry_run=args.dry_run)

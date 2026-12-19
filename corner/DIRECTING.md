@@ -1,6 +1,6 @@
 # Direct a scene
 
-From Part 18, run `corner fork N` after planning, the required reads and the Git check. Keep the generated board, prepare, play and table_render modules. If the fork kept older files, merge the missing entry points from `../tools/corner/templates/direct/`. Keep the build guard and the final verify and mixed steps. Adapt the roster assertion, verification inputs and episode checks. Write the screenplay before final blocking. Edit **next/cues.json** for the entire scene.
+From Part 18, run `corner fork N` after planning, the required reads and the Git check. Keep the generated `run`, `board.py`, `prepare.py` and `play.py` unchanged. The CLI checks them against `../tools/corner/templates/direct/`. If the fork preserved older code, move episode-specific work into the hooks below and restore those shared entry points. Keep the build guard and the final verify and mixed steps. Adapt the roster assertion, verification inputs and episode checks. Write the screenplay before final blocking. Edit **next/cues.json** for the entire scene.
 
 ```sh
 corner direct actions
@@ -55,7 +55,7 @@ A two-shot scene with a locked line called `stop` from G. Swap in the real cast,
 
 ## Movie rendering
 
-Keep the fork's `play.py` and `table_render.py`. Beat previews, workprints, looks and candidates call `engine/movie.py` automatically. For a standard cast, staging only needs the following two functions plus the episode's uploads and set. Create the graphics context inside `stage`, after workers start. Do no drawing on import.
+Beat previews, workprints, looks and candidates go directly to `engine/render_cut.py` and its shared `engine/movie.py` pipeline. The CLI ignores any episode-local `table_render.py`. The fork supplies one only for compatibility with old commands. Put creative work in `next/staging.py`. For a standard cast use these two functions plus the episode's uploads and set. Create the graphics context inside `stage`, after workers start. Do no drawing on import.
 
 ```py
 import look, play
@@ -74,4 +74,4 @@ def draw(f, layers, *, readback=None):
 
 * The player builds visible actors on background processes. For custom layers implement `prepare(f, batch_type)` in staging. Call `pose, batch = play.person(k, f, batch_type)` and return a list of layer dictionaries with `mesh=batch.pack()`, bindings and uniforms. Use serializable data and absolute frame numbers. Keep the rig deterministic across independent workers. Optional `fit(k, man)` adjusts each cast member and `details(k, batch, pose)` adds geometry. Add uploaded static draws in `draw` on the main process. Forward `readback` through custom passes to the final Look render. Keep the right lighting for the scene, including transparent surfaces.
 * `palette = men` uses the series' seeded, independent per-character painters, shared maps and the checked cache under `next/work/tmp/cache/`. Omit it for painters with shared mutable state or custom formats. Never depend on cached paint for a rebuild. The independent single-frame API remains `play.data()`, `play.setup(width, samples)`, `play.render(f)`.
-* Check the `PASS pipeline` line and `pipeline` in each movie's `render.json`. On this host expect three workers and readbacks for three or more frames, shared frames and native RGB. `nativeBatches` counts actual C triangle expansions on eligible meshes. If workers drop to zero, check for early GL or thread creation and use the forked runner with one BLAS thread. If the C library is unavailable the player uses NumPy and Pillow. For diagnosis use `CORNER_NUMPY=1` or `CORNER_REPAINT=1`. Recheck matched frames and the normal gates after changes.
+* Production requires three workers and three readbacks, capped at the frame count. If startup fails, move any GL or thread creation out of imports. Full verification and release preflight check the pipeline evidence in `next/checks/render.json`. The `PASS pipeline` line reports C triangle expansions and RGB conversion. Ineligible meshes and unsupported systems retain the NumPy and Pillow paths. For diagnosis use `CORNER_NUMPY=1` or `CORNER_REPAINT=1`. Recheck matched frames and the normal gates after changes.

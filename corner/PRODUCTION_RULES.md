@@ -64,9 +64,8 @@ Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned d
    failure with its fix. Fix and rerun until `RESULT ok`.
 4. Use wrapper `turn`, `fit`, `clip` and `workprint` modes through `corner build`. Review the whole
    early audiovisual cut, retain it with inputs under `$o/work/early/`, fix causes and compare matched moments.
-   From Part 18 keep the fork's parallel movie renderer. Follow the staging hooks in DIRECTING.md.
-   Check the pipeline in the workprint and candidate render reports for active workers, native batches
-   and readbacks. Investigate unexpected fallbacks before repeating a long render.
+   From Part 18 the CLI invokes the shared parallel renderer automatically. Follow the staging hooks
+   in DIRECTING.md. Check native batches and readbacks in the workprint and candidate reports.
 5. Run `corner build N candidate` (or `bash "$b"`) to render `$o/candidate.mp4` and refresh
    `$o/candidate.sha256` on every iteration. Save captions as `next/candidate.srt` and the render summary as `next/checks/render.json`. Record the engine hashes in `next/checks/candidate-engine.json`. Never overwrite an approved master. Run
    `sh "$p/run" engine/check.py "$p" "$o/candidate.mp4" --dest "$o/checks"`, then inspect the

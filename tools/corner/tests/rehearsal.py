@@ -82,6 +82,10 @@ def fresh(folder, name):
         return
     cli("fork", "18", "--from", "17", "--dry-run")
     assert not ep.exists()
+    if name == "preserved":
+        # A session put the previous serial renderer in place before the fork.
+        ep.mkdir()
+        shutil.copy2(src / "table_render.py", ep / "table_render.py")
     cli("fork", "18", "--from", "17")
     populate(root, short=name == "short")
     if name == "delay":
@@ -140,7 +144,7 @@ def rebuild(folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name", choices=["original", "short", "full", "delay", "legacy-delay", "rebuild"])
+    parser.add_argument("name", choices=["original", "short", "full", "delay", "legacy-delay", "rebuild", "preserved"])
     parser.add_argument("--folder", type=Path)
     args = parser.parse_args()
     folder = args.folder or Path(tempfile.mkdtemp(dir="/tmp", prefix="corner-rehearsal-"))
@@ -156,6 +160,16 @@ def main():
     cli("verify", "17" if legacy else "18", "--only", "standard,episode")
     if args.name == "short":
         subprocess.run(["python3", "-B", TOOLS / "tests/beat_edit.py"], check=True)
+    elif args.name == "preserved":
+        old = (folder / "archive/corner/part17/table_render.py").read_bytes()
+        assert b"presets.encode(play.render" in old and Path("next/table_render.py").read_bytes() == old
+        cli("build", "18", "look")
+        report = json.loads(Path("next/work/look/render.json").read_bytes())
+        pipeline = report["pipeline"]
+        assert pipeline["encodedFrames"] == report["frames"] == 1577
+        assert pipeline["meshWorkers"] == pipeline["readbacks"] == 3 and pipeline["nativeBatches"] > 0
+        assert Path("next/table_render.py").read_bytes() == old and not Path("next/candidate.mp4").exists()
+        print("PASS preserved serial renderer skipped", pipeline)
     else:
         subprocess.run(["sh", "next/run", TOOLS / "tests/windshield.py", "frames",
                         "6" if args.name.endswith("delay") else "0"], check=True)

@@ -181,7 +181,7 @@ class Preflight:
         if approved and current and approved != current:
             self.fail('approval-stale',
                       f'release state approved {approved[:12]} but the candidate is now {current[:12]}')
-        if self.n >= 18 and any((self.layout.next / name).exists() for name in ('cues.json', 'direction.json')):
+        if self.n >= 18:
             self._direction()
 
     def _direction(self):
@@ -206,6 +206,15 @@ class Preflight:
             if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
                     or report['audio'] != prepared['mix']):
                 raise ValueError('render predates the current edit or mix')
+            # Inspect the recorded facts without importing code from the episode.
+            count = json.loads(checked('next/shots.json').read_bytes())['frames']
+            pipeline = report.get('pipeline')
+            if (not isinstance(pipeline, dict) or pipeline.get('renderer') != 'engine/movie.py@1'
+                    or pipeline.get('encodedFrames') != count
+                    or pipeline.get('meshWorkers') != min(3, count)
+                    or pipeline.get('readbacks') != min(3, count)
+                    or pipeline.get('encoderThread') is not True or pipeline.get('workerFallback') is not None):
+                raise ValueError('missing or incomplete movie pipeline evidence')
             for name, sha in receipt['inputs'].items():
                 match(name, sha)
             for name in receipt['saved']:

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -257,11 +258,25 @@ class DirectCLI(CornerTestCase):
         sha = hashlib.sha256(movie.read_bytes()).hexdigest()
         (self.ep/'candidate.sha256').write_text(f'{sha}  next/candidate.mp4\n')
         stamp = read(self.ep/'prepared.json')
-        (self.ep/'checks/render.json').write_text(json.dumps(
-            dict(movie=sha, direction=stamp['direction'], audio=stamp['mix'])))
+        report = self.ep/'checks/render.json'
+        record = dict(movie=sha, direction=stamp['direction'], audio=stamp['mix'])
+        report.write_text(json.dumps(record))
         def stale():
             _, data = self.run_json('release',18,'--preflight')
             return any(item['key']=='direction-stale' for item in data['preflight']['findings'])
+        self.assertTrue(stale())
+        record['pipeline'] = dict(renderer='engine/movie.py@1', meshWorkers=3, readbacks=3,
+                                  encodedFrames=50, encoderThread=True, workerFallback=None)
+        report.write_text(json.dumps(record))
+        for field, value in [('meshWorkers', 0), ('encodedFrames', 49), ('readbacks', 0),
+                             ('workerFallback', 'early GL'), ('encoderThread', False), ('renderer', 'old')]:
+            report.write_text(json.dumps(dict(record, pipeline=dict(record['pipeline'], **{field:value}))))
+            self.assertTrue(stale(), field)
+            result = subprocess.run(['sh','next/run','next/prepare.py','candidate'], cwd=self.project,
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('pipeline evidence', result.stderr)
+        report.write_text(json.dumps(record))
         self.assertFalse(stale())
         for path in [extra, self.ep/'cues.json', self.ep/'audio/mix.wav', copy]:
             raw = path.read_bytes()
@@ -341,19 +356,54 @@ class DirectCLI(CornerTestCase):
                          'review-direction-candidate','engine-check','preflight'} <= names)
         self.assertFalse((self.ep/'checks').exists())
 
-    def test_serial_movie_entry_stays_preserved_and_flagged(self):
+    def test_movie_dispatch_bypasses_even_a_misleading_episode_renderer(self):
         table = self.ep/'table_render.py'
-        self.assertIn('movie.encode(play,', table.read_text())
+        self.assertIn('from render_cut import main', table.read_text())
+        self.assertNotIn('next/table_render.py', (self.ep/'build.sh').read_text())
         self.assertIn('batch_type', (self.ep/'play.py').read_text())
-        old = 'import directed, presets\npresets.encode(play.render)\n'
+        old = '# directed movie.encode(play,\nraise SystemExit("legacy renderer ran")\n'
         table.write_text(old)
         self.assertEqual(self.run_cli('fork',18,'--from',17).returncode, 0)
         self.assertEqual(table.read_text(), old)
-        for args in [('build',18,'candidate'), ('direct',18,'preview','answer')]:
-            proc = self.run_cli(*args)
-            self.assertEqual(proc.returncode, 3, proc.stdout)
-            self.assertIn('next/table_render.py', proc.stdout)
+        for args in [('build',18,'candidate'), ('build',18,'workprint'), ('build',18,'look'),
+                     ('build',18,'beat','answer'), ('direct',18,'preview','answer')]:
+            proc = self.run_cli(*args,'--dry-run')
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+            self.assertIn('sh next/run engine/render_cut.py', proc.stdout)
+            self.assertNotIn('next/table_render.py', proc.stdout)
         self.assertFalse((self.ep/'checks').exists())
+
+    def test_wiring_does_not_depend_on_cue_markers_or_comments(self):
+        (self.ep/'cues.json').unlink()
+        for name in ('play.py', 'run', 'prepare.py'):
+            path = self.ep/name
+            raw = path.read_bytes()
+            path.write_text('# directed def prepare( movie.encode(\n')
+            proc = self.run_cli('build',18,'candidate','--dry-run')
+            self.assertEqual(proc.returncode, 3, proc.stdout)
+            self.assertIn(name, proc.stdout)
+            path.write_bytes(raw)
+        self.assertFalse((self.ep/'checks').exists())
+
+    def test_candidate_cannot_collect_a_different_render_job(self):
+        import fcntl
+        folder = self.tmp/'locks'
+        folder.mkdir(exist_ok=True)
+        old = dict(status='running', episode=18, kind='build', mode='candidate', cwd=str(self.project),
+                   command=['bash','next/build.sh','candidate'])
+        record = folder/'part18.job.json'
+        record.write_text(json.dumps(old))
+        with (folder/'part18.lock').open('w') as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            proc = self.run_cli('build',18,'candidate','--detach')
+            self.assertEqual(proc.returncode,3,proc.stdout)
+            self.assertIn('different job',proc.stdout)
+        record.write_text(json.dumps(dict(old, status='done', exit_code=0, reported=False)))
+        # With no roster present the real entry point must fail instead of returning old success.
+        proc = self.run_cli('build',18,'candidate','--wait',20)
+        self.assertEqual(proc.returncode,1,proc.stdout)
+        self.assertEqual(read(record)['command'], ['sh','next/run','engine/render_cut.py','candidate'])
+        self.assertFalse((self.ep/'candidate.sha256').exists())
 
     def test_next_fork_preserves_wiring_without_duplicating_or_inheriting_story(self):
         self.fixture()
@@ -366,6 +416,7 @@ class DirectCLI(CornerTestCase):
         self.assertNotIn('OLD_STORY',(self.ep/'blocking.py').read_text())
         self.assertEqual((self.ep/'build.sh').read_text().count('# Directed scene v1'),1)
         self.assertIn('films/part19.mp4',(self.ep/'build.sh').read_text())
-        self.assertIn('movie.encode(play,', (self.ep/'table_render.py').read_text())
+        self.assertIn('from render_cut import main', (self.ep/'table_render.py').read_text())
+        self.assertIn('exec sh next/run engine/render_cut.py', (self.ep/'build.sh').read_text())
         self.assertEqual((self.ep/'release.toml').read_text().count('name = "direction-verify"'),1)
         self.assertFalse((self.ep/'approved.json').exists())

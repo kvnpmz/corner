@@ -280,7 +280,7 @@ def preview(key):
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         movie = Path(tmp) / "preview.mp4"
-        render_movie(play, movie, 360, 0, first, end, HERE / "audio/mix.wav", mode="clip")
+        render_movie(play, movie, 360, 0, first, end, HERE / "audio/mix.wav", mode="clip", production=True)
         load()
         require(source == binding(), key, "changed during preview, retry")
         movie.replace(out)
@@ -321,8 +321,10 @@ def main(mode="compile", *args):
         elif mode == "ready":
             prepared()
         elif mode == "candidate":
+            from movie import check_pipeline
             prepared()
             report = read(HERE / "checks/render.json")
+            check_pipeline(report.get("pipeline"), read(HERE / "shots.json")["frames"])
             require(report.get("direction") == binding()["direction"] and report.get("audio") == binding()["mix"]
                     and report["movie"] == sound.digest(HERE / "candidate.mp4"), "candidate", "render again")
         elif mode == "preview":

@@ -73,7 +73,7 @@ def build(cfg, root, n, groups):
     values = {'n': n, 'ep': n, 'root': '.', 'master': candidate, 'checker': checker or '',
               'frames': frames}
     steps = []
-    directed = n >= 18 and ((layout.next / 'cues.json').exists() or (layout.next / 'direction.json').exists())
+    directed = n >= 18
     if directed:
         steps.append(_step(groups[0], 'direction-ready', ['sh', 'next/run', 'next/prepare.py', 'ready']))
 

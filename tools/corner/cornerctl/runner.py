@@ -16,6 +16,8 @@ from .contract import Result
 from .errors import EnvError, RefusedError, UsageError
 from .util import human_bytes, sidecar_parts, utc_stamp
 
+MOVIE_ENTRY = ['sh', 'next/run', 'engine/render_cut.py']
+
 DIGEST_PATTERNS = [
     re.compile(r'^(PASS|FAIL)\b'),
     re.compile(r'Traceback'),
@@ -291,8 +293,11 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
     lock_path = lock_dir / f'part{episode}.lock'
     job_file = lock_dir / f'part{episode}.job.json'
 
+    def movie(cmd):
+        return (cmd or [])[:len(MOVIE_ENTRY)] == MOVIE_ENTRY
+
     def require_compatible(job):
-        if 'direct' in (kind, job.get('kind')) and (
+        if ('direct' in (kind, job.get('kind')) or movie(command) or movie(job.get('command'))) and (
                 job.get('kind') != kind or job.get('command') != command or job.get('cwd') != str(project)):
             raise RefusedError('different job, attach to the same command',
                                next_hint=f'corner status {episode} --brief')
@@ -355,6 +360,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                 and int(prior.get('episode', -1)) == episode
                 and prior.get('kind') == kind
                 and (prior.get('mode') or '') == (mode or '')
+                and (not movie(command) or (prior.get('command') == command and prior.get('cwd') == str(project)))
                 and not prior.get('reported')):
             log_path = prior.get('log') or ''
             return finish(prior, log_path, True)

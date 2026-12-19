@@ -359,7 +359,7 @@ def _render(n, ctx, state):
 
 def _job_state(n, ctx):
     """The corner job or release holding the episode lock, if any."""
-    from ..runner import _holder_pid, _lock_held, _read_json
+    from ..runner import MOVIE_ENTRY, _holder_pid, _lock_held, _read_json
     lock_dir = Path(ctx.cfg['limits']['lock_dir'])
     lock = lock_dir / f'part{n}.lock'
     if not (lock.is_file() and _lock_held(lock)):
@@ -371,7 +371,9 @@ def _job_state(n, ctx):
         info.update(kind=job.get('kind'), mode=job.get('mode') or '',
                     secs=int(time.time() - started), log=job.get('log'))
         if job.get('kind') == 'build':
-            info['args'] = [str(a) for a in (job.get('command') or [])[2:]]
+            command = job.get('command') or []
+            offset = len(MOVIE_ENTRY) if command[:len(MOVIE_ENTRY)] == MOVIE_ENTRY else 2
+            info['args'] = [str(a) for a in command[offset:]]
     return info
 
 

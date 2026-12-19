@@ -141,8 +141,7 @@ def main(argv=None):
                     raise UsageError(f'next/EPISODE.md is Part {current}, not Part {ep_num}')
                 if current is None and name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify'):
                     raise UsageError(f'missing next/EPISODE.md, run corner fork {ep_num}')
-                if (ep_num >= 18 and name in ('build', 'check', 'verify')
-                        and any((layout.next / p).exists() for p in ('cues.json', 'direction.json'))):
+                if ep_num >= 18 and name in ('build', 'check', 'verify'):
                     from .commands.direct import wiring
                     wiring(layout)
         result = module.run(args, ctx)

@@ -7,11 +7,8 @@ case ${1:-candidate} in
     fi ;;
 esac
 case ${1:-candidate} in
-  beat)
-    if ! run next/prepare.py ready 2>/dev/null; then
-      bash next/build.sh prep
-    fi
-    run next/prepare.py preview "$2"
-    exit 0 ;;
-  fit|turn|clip|workprint|look|candidate|review) run next/prepare.py ready ;;
+  movie-setup) exit 0 ;;  # The shared entry point has run this wrapper's storage and roster checks.
+  beat|workprint|look|candidate)
+    exec sh next/run engine/render_cut.py "${1:-candidate}" "${@:2}" ;;
+  fit|turn|clip|review) run next/prepare.py ready ;;
 esac

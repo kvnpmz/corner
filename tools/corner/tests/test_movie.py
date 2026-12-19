@@ -33,6 +33,22 @@ def broken(f, batch):
 
 
 class Movies(unittest.TestCase):
+    def test_production_cannot_silently_render_sequentially(self):
+        play = SimpleNamespace(N=10, make_cast=lambda **kw: False, scope=None)
+        with patch.object(packed, "mesh_type", return_value=Mesh), \
+                patch.object(movie, "_fallback", return_value="multiple live threads"):
+            with self.assertRaisesRegex(ValueError, "multiple live threads"):
+                movie.encode(play, "test", 720, 4, 0, 10, "mix", mode="candidate", production=True)
+            play.scope = object()
+            with self.assertRaisesRegex(ValueError, "stage already open"):
+                movie.encode(play, "test", 720, 4, 0, 10, "mix", mode="candidate", production=True)
+        for count in (1, 2, 3, 10):
+            report = dict(renderer="engine/movie.py@1", encodedFrames=count,
+                          meshWorkers=min(count, 3), readbacks=min(count, 3), encoderThread=True)
+            movie.check_pipeline(report, count)
+            with self.assertRaisesRegex(ValueError, "pipeline evidence"):
+                movie.check_pipeline(dict(report, meshWorkers=0), count)
+
     def test_default_player_builds_only_visible_actors_with_requested_batch(self):
         source = TOOLS / "templates/direct/play.py"
         spec = importlib.util.spec_from_file_location("episode_play", source)

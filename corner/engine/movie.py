@@ -181,16 +181,29 @@ def _encode(frames, encoder, first, end):
         future.result()
 
 
-def encode(play, path, width, samples, first, end, mix, *, mode, observe=None):
+def check_pipeline(stats, count):
+    """Production movies must actually have run the ordered worker pipeline."""
+    if (not isinstance(stats, dict) or stats.get("renderer") != "engine/movie.py@1"
+            or stats.get("meshWorkers") != min(WORKERS, count)
+            or stats.get("readbacks") != min(READBACKS, count)
+            or stats.get("encoderThread") is not True or stats.get("workerFallback") is not None
+            or stats.get("encodedFrames") != count):
+        raise ValueError("missing or incomplete movie pipeline evidence, rebuild through corner build")
+
+
+def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, production=False):
     """Use loaded play data and absolute frame numbers. Keep the existing encoder and presets."""
     if not 0 <= first < end <= play.N:
         raise ValueError(f"invalid movie range [{first},{end})")
     started = time.monotonic()
     batch = NativeMesh if packed.mesh_type() is packed.StreamMesh else Mesh
     reused = play.make_cast(reuse_maps=True)
-    reason = "stage already open" if hasattr(play, "scope") else _fallback()
+    reason = "stage already open" if getattr(play, "scope", None) is not None else _fallback()
+    if production and reason:
+        raise ValueError(f"cannot start movie workers ({reason}). Open GL only in staging.stage, "
+                         "leave imports single-threaded and use the forked runner")
     workers = 0 if reason else min(WORKERS, end-first)
-    stats = dict(meshWorkers=workers, readbacks=min(READBACKS, end-first),
+    stats = dict(renderer="engine/movie.py@1", meshWorkers=workers, readbacks=min(READBACKS, end-first),
                  nativeMesh=batch is NativeMesh, nativeBatches=0, sharedFrames=0, peakVertices=0,
                  encoderThread=True, reusedMaps=bool(reused), workerFallback=reason)
     with ExitStack() as stack:
@@ -214,6 +227,9 @@ def encode(play, path, width, samples, first, end, mix, *, mode, observe=None):
             presets.encode(take, path, width, first, end, mix, mode=mode)
 
         _encode(checked(), run, first, end)
+    stats["encodedFrames"] = end - first  # _encode checked every absolute frame in order
+    if production:
+        check_pipeline(stats, end - first)
     stats["movieSeconds"] = time.monotonic() - started
     print(f"PASS pipeline workers={workers} readbacks={stats['readbacks']} "
           f"nativeBatches={stats['nativeBatches']} nativeRGB={stats['nativeRGB']} "

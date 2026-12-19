@@ -255,13 +255,23 @@ def run(args, ctx):
             src = Path(item['src'])
             dst = layout.root / item['dst']
             text = src.read_text() if item['action'] == 'new' else _wiring(src, dst.name, m, n)
-            if n >= 18 and dst.name == 'run' and 'export PYTHONHASHSEED=' not in text:
-                text = text.replace('export CORNER_ENGINE=', 'export PYTHONHASHSEED=0\nexport CORNER_ENGINE=', 1)
+            if n >= 18 and dst.name == 'run':
+                text = (DIRECT / 'run').read_text()
             if n >= 18 and dst.name == 'build.sh' and '# Directed scene v1' not in text:
                 marker = 'case ${1:-candidate} in'
                 if marker not in text:
                     raise RefusedError('unrecognized build wrapper, use --from 17')
-                text = text.replace(marker, (DIRECT / 'guard.sh').read_text() + '\n' + marker, 1)
+                guard = (DIRECT / 'guard.sh').read_text()
+                # The shared entry point owns the old Part 17 movie cases, including
+                # checks, listening and the sidecar. Leave no serial example in a fresh fork.
+                if m == 17:
+                    before, start, rest = text.partition('\nworkprint|look)\n')
+                    block, end, after = rest.partition('  sha256sum -c "$o/candidate.sha256" ;;\n')
+                    if start and end and block.count('run next/table_render.py') == 2:
+                        text = before + '\n' + after
+                        guard = (f'if [[ ${{1:-candidate}} == candidate ]]; then test ! -f films/part{n}.mp4; fi\n'
+                                 + guard)
+                text = text.replace(marker, guard + '\n' + marker, 1)
                 text += """
 if [[ ${1:-candidate} == prep ]]; then
   run next/prepare.py verify
@@ -297,7 +307,7 @@ command = ["sh", "next/run", "next/prepare.py", "{mode}"{suffix}]
     lines = [f"fork {n} from {m}" + (" (dry-run)" if args.dry_run else "")]
     lines.extend(f"{item['action']:5} {item['dst']}" for item in plan if item['action'] != 'new')
     if any(i['action'] == 'new' for i in plan):
-        lines.append('new   scene wiring • edit next/cues.json, see corner help direct')
+        lines.append('new   scene wiring • engine movie pipeline • edit next/cues.json, see corner help direct')
     lines.extend(f'edit  {s}' for s in points)
     if wanted:
         lines.append(f'Write {len(wanted)} episode scripts including ' +

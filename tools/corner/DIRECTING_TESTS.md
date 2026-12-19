@@ -69,6 +69,20 @@ The clean checkout restored the 21 saved inputs and reproduced the manifests, re
 
 The CLI suite now has 131 passing tests. All 33 independent video and constraint tests passed. The added coverage exercises a fresh fork, preserved older render scripts, the default visible cast, shared-memory reuse, precision and oversize fallback, native mesh equivalence, encoder and worker errors, buffer cleanup, cache corruption and invalidation.
 
+## Enforcing the default renderer
+
+The CLI and the forked shell wrapper send `beat`, `workprint`, `look` and `candidate` to `engine/render_cut.py`. The engine runs the inherited storage and cast checks, calls the shared movie pipeline, keeps the full decode and listening checks and writes the candidate sidecar only after the checks pass. The episode can supply staging, poses and drawing hooks. A changed episode-local `table_render.py` has no role in selecting a renderer.
+
+The `preserved` exercise puts the actual Part 17 serial renderer in a disposable project before the fork. Both forks kept it byte for byte. The full-resolution look render still completed 1,577 frames with three workers, three readbacks, 9,840 native batches and native RGB. It reattached after the normal job timeout and passed the picture and listening checks. A separate direct shell preview rendered 24 frames with three workers and 240 native batches.
+
+The new workprint and candidate each reported 1,577 encoded frames and the same acceleration counts as the look render. All 105 source files were captured by digest. The edit, cameras, actor channels, articulation, captions, mix, delivery settings and encoded audio matched the previous accelerated rehearsal. Concurrent test runs shared the GPU, so the performance comparison above remains the isolated benchmark.
+
+Production fails before opening the graphics context if workers cannot start safely. The full candidate review and read-only preflight reject missing, serial or incomplete pipeline reports. These checks protect against accidental workflow changes. Anyone able to change the engine or fabricate its reports can still change this behavior.
+
+All 134 CLI tests and 33 independent video and constraint tests passed. The CLI tests include altered and missing reports, an early graphics context, a comment masquerading as wiring, stale job collection, preserved scripts, job attachment and status hints.
+
+The isolated candidate passed all 19 verification steps. Release preflight found only the missing rehearsal guide draft. The SHA gate accepted the matching digest and refused the wrong one. A clean checkout reproduced the compiled files, captions and mix exactly. Its 50 raw reference frames differed by a single level on four pixels in total. The checkout rendered the 30-frame answer preview using three workers, three buffers and 300 native batches.
+
 ## Authoring cost
 
 These are character counts and edit sites. No model token meter was available. The measurement excludes generated tracks. It counts the old shot, ending keys, blink marks and mouth expression against the compact JSON shot and all six cues.
@@ -94,7 +108,7 @@ python3 -B -m unittest discover -s tests
 python3 -B tests/authoring_cost.py
 (cd /workspace && python3 -B -m unittest tools.test_video_check tools.test_video_constraints)
 d=$(mktemp -d /tmp/corner-rehearsal-XXXXXXXX)
-for case_name in original short full delay legacy-delay rebuild
+for case_name in original short full delay legacy-delay rebuild preserved
 do
     python3 -B tests/rehearsal.py "$case_name" --folder "$d"
 done

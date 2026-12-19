@@ -90,6 +90,9 @@ class StatusBriefTests(CornerTestCase):
             ({'kind': 'build', 'mode': 'clip',
               'command': ['bash', 'next/build.sh', 'clip', '1267', '1432']},
              'wait: rerun corner build 14 clip 1267 1432 to attach'),
+            ({'kind': 'build', 'mode': 'look',
+              'command': ['sh', 'next/run', 'engine/render_cut.py', 'look']},
+             'wait: rerun corner build 14 look to attach'),
             ({'kind': 'check', 'mode': 'deep'}, 'wait: rerun corner check 14 --deep to attach'),
             (None, 'wait: corner release 14 --status'),
         ]
