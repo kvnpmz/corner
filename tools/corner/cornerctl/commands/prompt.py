@@ -48,6 +48,8 @@ def _template(name):
 def add_arguments(parser):
     sub = parser.add_subparsers(dest='kind', required=True)
 
+    keep = sub.add_parser('keep', help='review a released film between productions')
+    keep.add_argument('episode', type=int)
     plan = sub.add_parser('plan', help='planning prompt')
     plan.add_argument('episode', type=int)
     plan.add_argument('--decision', action='append', default=[],
@@ -83,7 +85,15 @@ def run(args, ctx):
     root = str(ctx.project_root)
     notes = ''
     sha = ''
-    if kind == 'plan':
+    if kind == 'keep':
+        from ..contracts import released
+        released(ctx.project_root,n)
+        text = (f'Review films/part{n}.md, the archived review notes and corner ratchet {n}. '
+                'Choose one reusable improvement. Test it between films. Use corner reference render '
+                'and corner reference compare on the same shots. Describe differences and monitoring limits. '
+                'Propose a named version or keep the current style. Wait for explicit owner acceptance. '
+                'No film approval or planning in this session.')
+    elif kind == 'plan':
         text = _template('plan').format(N=n, ROOT=root)
         if args.decision:
             text = text + '\n\n' + '\n\n'.join(args.decision)
@@ -108,6 +118,8 @@ def run(args, ctx):
                 f'({(recorded or "missing")[:12]}…)')
         from ..production import proof
         proof(ctx.project_root)
+        from ..durable import editorial
+        editorial(Layout(ctx.project_root))
         text = _template('release').format(N=n, SHA=sha)
     else:
         raise UsageError(f'unknown prompt kind: {kind}')

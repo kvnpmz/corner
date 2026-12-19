@@ -20,6 +20,7 @@ SPECS = {
     'prompt': 'templates: plan | produce | iterate | release N',
     'ratchet': 'check the baseline or compare a candidate',
     'release': 'corner-release pass-through; --preflight',
+    'reference': 'render and compare the accepted shots privately',
     'review': 'shot sheets, motion, changed frames and crops',
     'status': 'stage, SHA and agent digest; --brief',
     'verify': 'all checks in one job; first failure and fixes',

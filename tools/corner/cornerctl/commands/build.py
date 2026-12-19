@@ -41,7 +41,8 @@ def run(args, ctx):
         command = movie_command(args.mode, *args.args)
     else:
         command = ['bash', wrapper, args.mode, *args.args]
-    mode = ' '.join([args.mode, *args.args]) if args.mode == 'beat' else args.mode
+    import shlex
+    mode = shlex.join([args.mode, *args.args])
     return run_job_command(
         ctx, n, 'build', mode, command, args.wait,
         detach=args.detach, dry_run=args.dry_run)

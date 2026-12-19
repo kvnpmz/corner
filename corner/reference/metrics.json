@@ -1,0 +1,80 @@
+{
+  "first": "8713eaff3d8b02451fab2ae6775390907c43e2cbdac646889eb84c3225c7d186",
+  "interpretation": "Flag any change larger than the measured repeat on the same hardware. Zero repeat variation cannot explain a nonzero change. Inspect codec, GPU and source separately. These measurements confer no approval.",
+  "master": "40ccc192822edff24d5926ed3a064a5f2addb1c5882992f848ece7a514c9f40d",
+  "order": [
+    "approved vs first",
+    "approved vs repeat",
+    "first vs repeat"
+  ],
+  "repeat": "63d55db673e40cf980511cab96e2ed403bd150dbc83bd775d70ab435c7596032",
+  "schema": 1,
+  "shots": [
+    {
+      "average_absolute_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "id": "call",
+      "known_perturbation": 8.0,
+      "peak_absolute_pcm": [
+        0,
+        0,
+        0
+      ],
+      "peak_frame_mean_absolute_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "repeat_noise": 0.0,
+      "review": false,
+      "worst_frame": 112
+    },
+    {
+      "average_absolute_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "id": "across",
+      "known_perturbation": 8.0,
+      "peak_absolute_pcm": [
+        0,
+        0,
+        0
+      ],
+      "peak_frame_mean_absolute_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "repeat_noise": 0.0,
+      "review": false,
+      "worst_frame": 410
+    },
+    {
+      "average_absolute_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "id": "ride",
+      "known_perturbation": 8.0,
+      "peak_absolute_pcm": [
+        0,
+        0,
+        0
+      ],
+      "peak_frame_mean_absolute_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "repeat_noise": 0.0,
+      "review": false,
+      "worst_frame": 1351
+    }
+  ]
+}

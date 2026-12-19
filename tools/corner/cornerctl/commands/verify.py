@@ -220,9 +220,5 @@ def run(args, ctx):
     result = run_job_command(ctx, n, NAME, mode, command, args.wait,
                              detach=args.detach, render=render_job)
     if any(key == 'state' and value == 'running' for key, value in result.extra_fields):
-        if args.changed or args.only:
-            retry = f"corner verify {n}" + (' --changed' if args.changed else '') + f" --only {','.join(groups)}"
-            result.next = [retry, f'corner status {n} --brief']
-            result.summary[-1] = 'NEXT ' + retry
         _progress(result)
     return result

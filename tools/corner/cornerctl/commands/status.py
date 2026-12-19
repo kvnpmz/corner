@@ -202,7 +202,13 @@ def _detect(n, ctx):
         candidate_ok = bool(sidecar_sha and sidecar_sha == real)
 
     if master.exists():
-        stage = 'released'
+        from ..durable import complete
+        from ..errors import RefusedError
+        try:
+            complete(layout,n)
+            stage = 'released'
+        except (OSError,ValueError,KeyError,RefusedError):
+            stage = 'releasing'
     elif active and (layout.release / 'state.json').exists():
         stage = 'releasing'
     elif candidate_ok and (agent is None or agent.get('complete')):
@@ -384,10 +390,7 @@ def _job_state(n, ctx):
         started = float(job.get('started') or time.time())
         info.update(kind=job.get('kind'), mode=job.get('mode') or '',
                     secs=int(time.time() - started), log=job.get('log'))
-        if job.get('kind') == 'build':
-            command = job.get('command') or []
-            offset = 3 if len(command)>2 and command[2]=='engine/render_cut.py' else 2
-            info['args'] = [str(a) for a in command[offset:]]
+        info['command']=job.get('command')
     return info
 
 
@@ -395,19 +398,10 @@ def _job_hint(n, job):
     """NEXT while a corner job or corner-release holds the episode lock."""
     kind = job.get('kind') or 'release'
     mode = job.get('mode') or ''
-    if kind == 'verify':
-        changed = ' --changed' if mode.startswith('changed:') else ''
-        groups = [g for g in mode.removeprefix('changed:').split('+') if g]
-        only = f" --only {','.join(groups)}" if groups and len(groups) < 3 else ''
-        command = f'corner verify {n}{changed}{only}'
-    elif kind == 'build':
-        command = shlex.join(['corner', 'build', str(n), *(job.get('args') or [mode])]).rstrip()
-    elif kind == 'direct':
-        command = f'corner direct {n} {mode}'
-    elif kind == 'check':
-        command = f'corner check {n}' + (f' --{mode}' if mode in ('deep', 'replay') else '')
-    else:
+    from ..jobs import resume
+    if kind=='release':
         return f'wait: corner release {n} --status'
+    command=resume(kind,n,mode,job.get('command'))
     return f'wait: rerun {command} to attach, or corner status {n} --brief'
 
 
@@ -519,6 +513,10 @@ def run(args, ctx):
                 break
             time.sleep(min(2.0, max(0.1, args.watch - (time.monotonic() - start))))
             state = _detect(n, ctx)
-    if args.brief:
-        return _brief(n, ctx, state)
-    return _render(n, ctx, state)
+    result = _brief(n, ctx, state) if args.brief else _render(n, ctx, state)
+    proc = subprocess.run(['git','for-each-ref','--format=%(refname:short) %(objectname)',
+                           f'refs/corner/part{n}/'],cwd=ctx.project_root,capture_output=True,text=True)
+    if proc.returncode==0 and proc.stdout.strip():
+        result.data['local_milestones'] = proc.stdout.splitlines()
+        result.summary.insert(1,'Local milestones • '+', '.join(x.split()[0].split('/')[-1] for x in proc.stdout.splitlines()))
+    return result

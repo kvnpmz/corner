@@ -51,7 +51,8 @@ def run(args, ctx):
     entries = ctx.registry
     summary = [f"corner {VERSION} — {len(entries)} commands; corner help COMMAND for examples"]
     if not ctx.json_mode:
-        pairs = {'build': 'check', 'evidence': 'review', 'help': 'lint', 'metrics': 'ratchet', 'fork': 'direct', 'new':'save', 'prompt':'inspect'}
+        pairs = {'build':'check','evidence':'review','help':'lint','metrics':'ratchet','fork':'direct',
+                 'new':'save','reference':'doctor','prompt':'inspect'}
         for name in sorted(entries):
             if name in pairs.values():
                 continue

@@ -259,10 +259,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
     return result
 
 
-def _resume_command(kind, episode, mode):
-    if kind == 'check' and mode == 'replay':
-        return f'corner check {episode} --replay'
-    return f'corner {kind} {episode}' + (f' {mode}' if kind in ('build', 'direct') and mode else '')
+from .jobs import resume as _resume_command, matches, identity
 
 
 def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
@@ -307,8 +304,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
     job_file = lock_dir / f'part{episode}.job.json'
 
     def require_compatible(job):
-        if (job.get('kind') != kind or job.get('command') != command or job.get('cwd') != str(project)
-                or job.get('mode') != mode or job.get('episode') != episode):
+        if not matches(job,kind,episode,mode,command,project):
             raise RefusedError('different job, attach to the same command',
                                next_hint=f'corner status {episode} --brief')
 
@@ -321,7 +317,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
         return _job_result(ctx, episode, kind, job, log_path, attached=attached,
                            max_lines=max_lines, job_file=job_file)
 
-    fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o644)
+    fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o644)
     acquired = False
     try:
         try:
@@ -362,7 +358,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                 and int(prior.get('episode', -1)) == episode
                 and prior.get('kind') == kind
                 and (prior.get('mode') or '') == (mode or '')
-                and prior.get('command') == command and prior.get('cwd') == str(project)
+                and matches(prior,kind,episode,mode,command,project)
                 and not prior.get('reported')):
             log_path = prior.get('log') or ''
             return finish(prior, log_path, True)
@@ -377,6 +373,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
             log_path = cli_dir / f'{log_path.stem}-{time.time_ns()}.log'
         started = time.time()
         meta = {
+            'identity':identity(kind,episode,mode,command,project),
             'status': 'running', 'episode': episode, 'kind': kind,
             'mode': mode, 'command': command, 'cwd': str(project),
             'log': str(log_path), 'started': started, 'pid': None,

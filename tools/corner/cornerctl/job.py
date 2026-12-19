@@ -96,7 +96,9 @@ def run(argv):
     except OSError:
         pass
 
+    from .jobs import identity
     payload = {
+        'identity':identity(args.kind,args.episode,args.mode,command,args.cwd),
         'status': 'done',
         'pid': os.getpid(),
         'episode': args.episode,
