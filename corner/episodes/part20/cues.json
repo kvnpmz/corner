@@ -714,6 +714,62 @@
           "roll": -4
         }
       }
+    ],
+    [
+      "followSky",
+      "G",
+      "turn",
+      "line.again.start-1",
+      {
+        "rise": 19,
+        "hold": 29,
+        "fall": 24,
+        "values": {
+          "yaw": 24
+        }
+      }
+    ],
+    [
+      "skyline",
+      "G",
+      "glance",
+      "line.again.start-1",
+      {
+        "rise": 19,
+        "hold": 29,
+        "fall": 24,
+        "values": {
+          "gazeX": -32,
+          "gazeY": 7
+        }
+      }
+    ],
+    [
+      "offer",
+      "G",
+      "turn",
+      "line.foryou.start",
+      {
+        "rise": 16,
+        "hold": "end",
+        "values": {
+          "yaw": 25
+        }
+      }
+    ],
+    [
+      "offerEyes",
+      "G",
+      "glance",
+      "line.foryou.start",
+      {
+        "rise": 16,
+        "hold": "end",
+        "values": {
+          "gazeX": -26,
+          "gazeY": 4
+        }
+      }
     ]
   ]
 }

@@ -44,6 +44,12 @@ int episode(int id,inout vec3 c, vec3 n,vec3 v,vec3 loc){
     } else if(id>=10 && id<30){
         int kind=seated(id,c,castTurn*n,castTurn*v,loc);
         if(id==15)return kind;
+        // Keep the sunlit cheek bounce out of the cavity behind the lower lip.
+        if(artist==1 && (id==11 || id==21)){
+            float lip=zone(col.xy,vec2(0.,-70.),vec2(23.,5.2));
+            float cavity=smoothstep(74.,84.,col.z)*(1.-smoothstep(96.,101.,col.z));
+            c*=1.-.82*lip*cavity;
+        }
         c*=artist==1?1.17:1.04;
         if(place==1)c*=vec3(.91,.954,1.07)+.19*bar;
         if(artist==0)c+=vec3(.101,.066,.085)*(1.-smoothstep(.18,.5,length(q-phone)));
