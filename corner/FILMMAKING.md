@@ -1,6 +1,6 @@
 # The Corner • start here
 
-Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 18, “Hard Boiled”, is the latest released episode. Its card is `films/part18.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 19, “Cover Me”, is the latest released episode. Its card is `films/part19.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `episodes/partN/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `CONTRACT.md`.
 
@@ -70,9 +70,9 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-The latest released episode is Part 18, “Hard Boiled”. See `films/part18.md` and `films/series-state.md`.
-Master `films/part18.mp4`, SHA-256 `40ccc192822edff24d5926ed3a064a5f2addb1c5882992f848ece7a514c9f40d`, script `../archive/corner/part18/SCRIPT.md`.
-Marv has mislaid the agency’s pink coupe. Forty minutes into a bus ride, only Marv, Gus and a stranger eating boiled eggs are left in the passenger seats. Gus accepts an egg. After the driver clears the bus, the stranger tosses his last egg into the air. Marv shoots it high in open sky. Nobody is hurt. The coupe is parked just ahead with a ticket under the wiper.
-Through the windshield, Gus sits on the left and cracks his gift on the dash. As Gus starts peeling, Marv drives on the right, keeps his left hand on the wheel, touches his right earpiece and says “Control.” No reply. A second of road sound, then a hard cut. Standalone comedy. No plot carries forward.
-“Transfer” is the original instrumental in `../archive/corner/part18/mix.py`.
-Part 18 source commit `9cf93d9f53e609bda08713f9efaacaace819f3bd`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
+The latest released episode is Part 19, “Cover Me”. See `films/part19.md`.
+Master `films/part19.mp4`, SHA-256 `38a316e47e375a3de3f6a989d4da570fdb98879110dc060b1b1456c86ab9fe73`, script `../archive/corner/part19/SCRIPT.md`.
+Later that afternoon, Marv pulls the agency’s pink NO PLNS coupe up to the flower stall. A long black barrel between the geraniums belongs to a photographer. Control changes the drop over Marv’s right earpiece. The florist plays a fan, gets an autograph and keeps her signed pad. Marv slips her red pen containing the microfilm inside his tux. His pistol stays holstered.
+Gus backs up Marv’s claim to be a movie star by introducing himself as his stunt double. Asked what for, he says “Anything over thirty seconds.” Through the long lens, Gus smiles on the left. Marv smiles on the right but cuts his eyes toward Gus. One shutter clack, then a hard cut on live motion. Both are belted and the coupe is stopped. The handoff is complete. The photographer’s identity and the contents of the microfilm are unknown.
+“Carbon Copy” is the original instrumental in `../archive/corner/part19/mix.py`.
+Part 19 source commit `22163376cf8abf43efefb3cbb47ba564cfdf637c`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
