@@ -48,6 +48,7 @@ def room():
         block(m,x,.078,1.796,.076,.156,.084,BR,'metal',-21)
         for y in (.28,1.75):
             bar(m,[x,y,1.74],[x,y+.117,1.74],.027)
+    block(m,2.14,1.35,1.33,.072,2.7,4.2,"dcb888","plaster",-20)
     block(m,.54,1.02,2.68,4,2,.074,'faf0d8','plaster',-24)
     for i in range(2):
         with m.at(b.HINGE+[i*1.1,0,0]):
@@ -111,6 +112,8 @@ def shoe(t,s):
     h=0
     for start,finish,amp in ([(18,35,.07),(39,65,.085),(68,90,.077),(963,973,.018)] if s<0 else [(5,20,.074),(24,50,.088),(53,79,.082),(985,995,.021)]):
         h+=amp*sin(pi*E(t,start,finish))
+    # Settle onto the instep as he reaches to bolt the door.
+    angle+=s*4*b.phase(t,90,104,115,145)
     return A([x,h,z]),ry(angle)
 def neighbour(m,t):
     with m.at([.62,.0,2.52],ry(88*(1-E(t,3,15)))):

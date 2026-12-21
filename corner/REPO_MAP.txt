@@ -157,8 +157,8 @@ episodes/part21/readings.py
 episodes/part21/roster.py
 episodes/part21/staging.py: 11 fit; 33 pose; 36 headset; 60 details; 90 prepare; 111 stage; 131 draw;
   134 expose
-episodes/part21/stalls.py: 10 block; 12 bar; 14 panel; 21 porcelain; 35 room; 68 paper; 82 luggage;
-  105 case_origin; 107 shoe; 115 neighbour; 132 attachment; 137 bug; 146 applicator
+episodes/part21/stalls.py: 10 block; 12 bar; 14 panel; 21 porcelain; 35 room; 69 paper; 83 luggage;
+  106 case_origin; 108 shoe; 118 neighbour; 135 attachment; 140 bug; 149 applicator
 episodes/part21/storage.py: 9 local; 25 output
 episodes/part21/table_render.py
 episodes/part21/test_flush.py: 7 skin; 14 run
