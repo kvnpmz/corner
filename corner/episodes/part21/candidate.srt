@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:00,920
+Incoming!
+
+2
+00:00:02,133 --> 00:00:05,123
+Courier. Tan case. He's going in.
+
+3
+00:00:05,333 --> 00:00:06,113
+I'm in position.
+
+4
+00:00:06,300 --> 00:00:09,330
+Bug the case. If he hears you, he walks.
+
+5
+00:00:09,533 --> 00:00:10,733
+Gus, this thing clicks.
+
+6
+00:00:11,200 --> 00:00:12,610
+Wait for the flush.

@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "title": "Wait for the Flush",
+  "end": "line.flush.end+1320",
+  "actors": {
+    "G": {},
+    "M": {},
+    "B": {},
+    "P": {},
+    "F": {}
+  },
+  "cameras": {
+    "window": {
+      "from": [
+        -0.52,
+        1.402,
+        7.93,
+        -0.361,
+        1.094,
+        -0.04,
+        5.45
+      ],
+      "to": [
+        -0.28,
+        1.385,
+        8.12,
+        -0.04,
+        1.06,
+        -0.09,
+        12.96
+      ]
+    },
+    "hotel": "python",
+    "single": "python",
+    "throne": "python",
+    "relay": "python",
+    "floor": "python",
+    "lean": "python",
+    "trigger": "python",
+    "foot": "python",
+    "profile": "python",
+    "can": "python"
+  },
+  "shots": [
+    {
+      "id": "warning",
+      "at": 0,
+      "visible": [
+        "G",
+        "B"
+      ],
+      "camera": "window",
+      "set": "street",
+      "action": "Track the case across glass"
+    },
+    {
+      "id": "approach",
+      "at": 60,
+      "visible": [
+        "B",
+        "P",
+        "F",
+        "G"
+      ],
+      "camera": "hotel",
+      "set": "street",
+      "action": "Follow him past the pink wing"
+    },
+    {
+      "id": "ready",
+      "at": "line.position.start-4",
+      "visible": [
+        "M"
+      ],
+      "camera": "single",
+      "action": "No hint of strain"
+    },
+    {
+      "id": "perch",
+      "at": "line.position.end-13",
+      "visible": [
+        "M"
+      ],
+      "camera": "throne",
+      "action": "Knees to chest"
+    },
+    {
+      "id": "spring",
+      "at": "line.clicks.start-13",
+      "visible": [
+        "M"
+      ],
+      "camera": "relay",
+      "action": "Show the teeth"
+    },
+    {
+      "id": "advice",
+      "at": "line.flush.start-11",
+      "visible": [
+        "G"
+      ],
+      "camera": "can",
+      "set": "street",
+      "action": "Work it out"
+    },
+    {
+      "id": "entrance",
+      "at": "line.flush.end+6",
+      "visible": [
+        "B"
+      ],
+      "camera": "floor",
+      "action": "Turn and plant"
+    },
+    {
+      "id": "drop",
+      "at": "line.flush.end+139",
+      "visible": [
+        "M"
+      ],
+      "camera": "lean",
+      "action": "Lower the wand"
+    },
+    {
+      "id": "probe",
+      "at": "line.flush.end+202",
+      "visible": [
+        "M",
+        "B"
+      ],
+      "camera": "foot",
+      "action": "Find the ferrule"
+    },
+    {
+      "id": "abort",
+      "at": "line.flush.end+242",
+      "visible": [
+        "M"
+      ],
+      "camera": "trigger",
+      "action": "Freeze thumb"
+    },
+    {
+      "id": "delay",
+      "at": "line.flush.end+282",
+      "visible": [
+        "M"
+      ],
+      "camera": "profile",
+      "action": "First drift, test sniff and pinch"
+    },
+    {
+      "id": "hold",
+      "at": "line.flush.end+495",
+      "visible": [
+        "M"
+      ],
+      "camera": "trigger",
+      "action": "Almost drops it"
+    },
+    {
+      "id": "snap",
+      "at": "line.flush.end+545",
+      "visible": [
+        "M",
+        "B"
+      ],
+      "camera": "foot",
+      "action": "Transfer at full volume"
+    },
+    {
+      "id": "monitor",
+      "at": "line.flush.end+634",
+      "visible": [
+        "G"
+      ],
+      "camera": "can",
+      "set": "street",
+      "action": "New feed"
+    },
+    {
+      "id": "trap",
+      "at": "line.flush.end+743",
+      "visible": [
+        "M"
+      ],
+      "camera": "profile",
+      "action": "Nowhere to move"
+    },
+    {
+      "id": "reprieve",
+      "at": "line.flush.end+946",
+      "visible": [
+        "B"
+      ],
+      "camera": "floor",
+      "action": "Still there"
+    },
+    {
+      "id": "breath",
+      "at": "line.flush.end+1016",
+      "visible": [
+        "M"
+      ],
+      "camera": "profile",
+      "action": "Blow it back and inhale"
+    }
+  ],
+  "actions": [
+    [
+      "consider",
+      "G",
+      "blink",
+      "line.flush.start-5"
+    ],
+    [
+      "gather",
+      "M",
+      "blink",
+      "line.flush.end+355"
+    ],
+    [
+      "still",
+      "M",
+      "glance",
+      "line.flush.end+299",
+      {
+        "values": {
+          "gazeX": 24,
+          "gazeY": 18
+        },
+        "rise": 3,
+        "hold": 20,
+        "fall": 4
+      }
+    ],
+    [
+      "check",
+      "M",
+      "glance",
+      "line.flush.end+330",
+      {
+        "values": {
+          "gazeX": 18,
+          "gazeY": 9
+        },
+        "rise": 2,
+        "hold": 10,
+        "fall": 4
+      }
+    ],
+    [
+      "flinch",
+      "M",
+      "almost",
+      "line.flush.end+504",
+      {
+        "strength": 0.55
+      }
+    ],
+    [
+      "surprise",
+      "G",
+      "almost",
+      "line.flush.end+726",
+      {
+        "strength": 0.68
+      }
+    ],
+    [
+      "gulp",
+      "M",
+      "almost",
+      "line.flush.end+1308",
+      {
+        "strength": 1.44,
+        "rise": 24,
+        "fall": 11,
+        "width": 11
+      }
+    ],
+    [
+      "blanch",
+      "M",
+      "blink",
+      "line.flush.end+939"
+    ],
+    [
+      "resolve",
+      "M",
+      "blink",
+      "line.flush.end+1120"
+    ],
+    [
+      "steady",
+      "M",
+      "blink",
+      "line.job.start+14"
+    ],
+    [
+      "look",
+      "M",
+      "blink",
+      "line.clicks.start-10"
+    ],
+    [
+      "drift",
+      "M",
+      "glance",
+      "line.flush.end+389",
+      {
+        "values": {
+          "gazeX": 22,
+          "gazeY": -12
+        },
+        "rise": 7,
+        "hold": 16,
+        "fall": 7
+      }
+    ],
+    [
+      "recognize",
+      "M",
+      "glance",
+      "line.flush.end+1059",
+      {
+        "values": {
+          "gazeX": 10,
+          "gazeY": -13
+        },
+        "rise": 4,
+        "hold": 84,
+        "fall": 14
+      }
+    ],
+    [
+      "follow",
+      "M",
+      "glance",
+      "line.flush.end+1184",
+      {
+        "values": {
+          "gazeX": 21,
+          "gazeY": -9
+        },
+        "rise": 19,
+        "hold": 82,
+        "fall": 21
+      }
+    ],
+    [
+      "relax",
+      "M",
+      "blink",
+      "line.flush.end+850"
+    ],
+    [
+      "proof",
+      "G",
+      "blink",
+      "line.flush.end+678"
+    ]
+  ]
+}
