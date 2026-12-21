@@ -54,6 +54,11 @@ def run():
             assert np.linalg.norm(nib-end)<.0005
             assert np.linalg.norm(nib-(end+[0,.006,0]))>.005
             assert np.linalg.norm(o-l['P']['wrist.R'])<.24
+    line=next(e for e in play.events if e['id']=='backup')
+    for f in range(line['start'],line['end']):
+        driver=screening.landmarks('M',f,play.pose('M',f))
+        gus=screening.landmarks('G',f,play.pose('G',f))
+        assert screening.sightline(driver,gus['centre'])<12,f
     assert len([e for e in play.events if e['speaker']=='K'])==4
     assert not any(e['speaker']=='P' for e in play.events)
     print('PASS glass sightlines, belt cast, rim contact, holstered pistol, handoff and growing ink')
