@@ -15,7 +15,7 @@ START=FLASH-gun.PEAK
 BANK=A([-2.73,.007,.84])
 RAIL=A([.946,.782,.436])
 HEIGHT=.9432
-PASS=[895,1007,1104,1226,1345,1470]
+PASS=[916,1007,1104,1226,1345,1470]
 def slip(f):
     return sum(pulse(f,t,8)*sin(.33*(f-t+4)) for t in PASS)
 def coupe(f):

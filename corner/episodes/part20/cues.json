@@ -699,6 +699,21 @@
           "gazeY": -16
         }
       }
+    ],
+    [
+      "resigned",
+      "G",
+      "turn",
+      "line.again.start+10",
+      {
+        "rise": 10,
+        "hold": 1,
+        "fall": 13,
+        "values": {
+          "pitch": 5,
+          "roll": -4
+        }
+      }
     ]
   ]
 }
