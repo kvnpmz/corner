@@ -1,0 +1,205 @@
+{
+  "voices": {
+    "S": "Harper"
+  },
+  "lines": {
+    "whatever": {
+      "at": 0,
+      "direction": "Thrown back, incredulous",
+      "reads": [
+        "Whatever?!",
+        "Whatever!",
+        "Whatever?",
+        "Whatever?!"
+      ],
+      "pick": 0,
+      "why": "Exact word, 151 Hz crest above 104 median and strong short attack for disbelief (local waveform, pitch and Parakeet review only)"
+    },
+    "pulled": {
+      "at": 113,
+      "direction": "Flat question",
+      "reads": [
+        "You pulled over for whatever?",
+        "You pulled over for whatever?"
+      ],
+      "pick": 1,
+      "why": "Question inflection registers with ASR and fits sill cut (local waveform, pitch and Parakeet review only)"
+    },
+    "drive": {
+      "at": 167,
+      "direction": "Certain",
+      "reads": [
+        "I don't text and drive, Gus.",
+        "I don't text and drive, Gus.",
+        "I don't text and drive, Gus!",
+        "I don’t text and drive. Gus.",
+        "I don't text and drive, Gus..."
+      ],
+      "pick": 2,
+      "why": "More attack on Gus and clear in the padded mix (waveform and ASR only)"
+    },
+    "van": {
+      "at": 227,
+      "direction": "Reminder",
+      "reads": [
+        "We're following a van.",
+        "We're following a van."
+      ],
+      "pick": 0,
+      "why": "Clear final van, ample turn time (local waveform, pitch and Parakeet review only)"
+    },
+    "call": {
+      "at": 350,
+      "direction": "Dry, perfectly reasonable",
+      "reads": [
+        "Marv, just call me.",
+        "Marv. Just call me.",
+        {
+          "voice": "Juniper",
+          "delivery": "Marv, just call me."
+        }
+      ],
+      "pick": 0,
+      "why": "Harper, 41 frames with room for the name (local waveform, pitch and Parakeet review only)"
+    },
+    "no": {
+      "at": 450,
+      "direction": "Decided",
+      "reads": [
+        "No.",
+        "No."
+      ],
+      "pick": 0,
+      "why": "Ten frames and a low falling range (local waveform, pitch and Parakeet review only)"
+    },
+    "anywhere": {
+      "at": 480,
+      "direction": "Tired observation",
+      "reads": [
+        "Arguing through text will have you standing anywhere.",
+        "Arguing through text will have you standing anywhere."
+      ],
+      "pick": 0,
+      "why": "Low register, intact sentence (local waveform, pitch and Parakeet review only)"
+    },
+    "coming": {
+      "at": 582,
+      "direction": "Quoting, distracted",
+      "reads": [
+        "Fine. Don't bother coming tonight.",
+        "Fine. Don't bother coming tonight."
+      ],
+      "pick": 0,
+      "why": "Very level, preserves the two clauses (local waveform, pitch and Parakeet review only)"
+    },
+    "over": {
+      "at": 685,
+      "direction": "Hasty correction",
+      "reads": [
+        "Over. Coming over.",
+        "Over. Coming over."
+      ],
+      "pick": 0,
+      "why": "Separate correction and clarification (local waveform, pitch and Parakeet review only)"
+    },
+    "shit": {
+      "at": 748,
+      "direction": "Flat denial",
+      "reads": [
+        "I didn't say shit.",
+        "I didn't say shit."
+      ],
+      "pick": 0,
+      "why": "Soft answer, all words (local waveform, pitch and Parakeet review only)"
+    },
+    "again": {
+      "at": 906,
+      "direction": "Count it off",
+      "reads": [
+        "Anywhere.",
+        "Anywhere.",
+        "Anywhere…",
+        "Anywhere",
+        "Anywhere,"
+      ],
+      "pick": 2,
+      "why": "80 Hz median, closer to the first anywhere (local waveform, pitch and Parakeet review only)"
+    },
+    "send": {
+      "at": 944,
+      "direction": "Dictation, clipped",
+      "reads": [
+        "Respectfully, bullshit. Send.",
+        "Respectfully, bullshit. Send.",
+        "Respectfully. Bullshit. Send.",
+        "Respectfully... Bullshit. Send!",
+        "Respectfully, bullshit! Send!",
+        "Respectfully, bullshit. Send…"
+      ],
+      "pick": 5,
+      "why": "The only clear Send in the mixed comparison. Keep his pause. (waveform and ASR only)"
+    },
+    "typing": {
+      "at": 1054,
+      "direction": "Quiet hope",
+      "reads": [
+        "She's typing.",
+        "She's typing.",
+        "She's typing!",
+        "She’s typing.",
+        "She is typing.",
+        "She's typing…",
+        "She is typing…",
+        "She’s typing!"
+      ],
+      "pick": 5,
+      "why": "Contraction retained on second listening pass with reduced road masking (waveform and ASR only)"
+    },
+    "k": {
+      "at": 1198,
+      "direction": "Hollow",
+      "reads": [
+        "K.",
+        "Kay.",
+        "Just K.",
+        "Just K."
+      ],
+      "pick": 2,
+      "why": "Bare reads recognized as okay, Just K disambiguates (local waveform, pitch and Parakeet review only)"
+    },
+    "good": {
+      "at": 1224,
+      "direction": "Trying to help",
+      "reads": [
+        "K's good, right?",
+        "K's good, right?"
+      ],
+      "pick": 0,
+      "why": "Question with clear K (local waveform, pitch and Parakeet review only)"
+    },
+    "threat": {
+      "at": 1460,
+      "direction": "Level report",
+      "reads": [
+        "Threat neutralized.",
+        "Threat neutralized.",
+        "Threat neutralized!",
+        "Threat, neutralized.",
+        "Threat neutralized…",
+        "Threat neutralised."
+      ],
+      "pick": 4,
+      "why": "91 Hz median. Short, unmistakable and level in the padded comparison (waveform and ASR only)"
+    },
+    "foryou": {
+      "at": 1638,
+      "direction": "Matter of fact",
+      "reads": [
+        "It's for you.",
+        "It's for you."
+      ],
+      "pick": 0,
+      "why": "Quiet and clean over the tune (local waveform, pitch and Parakeet review only)"
+    }
+  }
+}
