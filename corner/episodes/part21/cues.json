@@ -226,8 +226,8 @@
       "line.flush.end+299",
       {
         "values": {
-          "gazeX": 24,
-          "gazeY": 18
+          "gazeX": 20,
+          "gazeY": 28
         },
         "rise": 3,
         "hold": 20,
@@ -241,8 +241,8 @@
       "line.flush.end+330",
       {
         "values": {
-          "gazeX": 18,
-          "gazeY": 9
+          "gazeX": 10,
+          "gazeY": 22
         },
         "rise": 2,
         "hold": 10,
@@ -271,12 +271,12 @@
       "gulp",
       "M",
       "almost",
-      "line.flush.end+1308",
+      "line.flush.end+1305",
       {
         "strength": 1.44,
-        "rise": 24,
-        "fall": 11,
-        "width": 11
+        "rise": 30,
+        "fall": 14,
+        "width": 13
       }
     ],
     [
@@ -359,6 +359,54 @@
       "G",
       "blink",
       "line.flush.end+678"
+    ],
+    [
+      "purse",
+      "M",
+      "almost",
+      "line.flush.end+1174",
+      {
+        "strength": 0.18,
+        "rise": 23,
+        "width": 13,
+        "hold": 49,
+        "fall": 21
+      }
+    ],
+    [
+      "relief",
+      "M",
+      "expression",
+      "line.flush.end+1249",
+      {
+        "rise": 16,
+        "hold": 10,
+        "fall": 18,
+        "values": {
+          "smile": 0.32,
+          "brow": 0.32
+        }
+      }
+    ],
+    [
+      "listen",
+      "M",
+      "turn",
+      "line.job.start+43",
+      {
+        "rise": 19,
+        "hold": 11,
+        "fall": 18,
+        "values": {
+          "roll": 5,
+          "yaw": -5
+        },
+        "eyes": [
+          -11,
+          1
+        ],
+        "lead": 6
+      }
     ]
   ]
 }

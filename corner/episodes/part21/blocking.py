@@ -18,29 +18,29 @@ def base(k,f,events,speech):
     r=dict(clock=t,roll=.42*sin(.055*f),brow=.04*air,smile=.04,lcurl=.32,rcurl=.32)
     if k=='M':
         lean=E(t,130,204)
-        point=phase(t,126,197,332,371)
+        point=phase(t,126,197,342,374)
         grip=phase(t,449,471,874,908)
         shake=phase(t,703,749,836,873)*sin(t*1.07)
         away=phase(t,727,762,834,917)
-        puff=phase(t,1135,1180,1253,1280)
+        puff=phase(t,1135,1174,1223,1245)
         buck=E(t,1307,1322)
         swallow=pulse(t,437,6)
         wince=phase(t,411,431,490,517)
         sniff=pulse(t,401,6)
         alert=phase(t,1020,1092,1167,1190)
-        panic=E(t,1272,1302)
+        panic=E(t,1289,1307)
         r.update(x=0,y=.565,z=0,seat=1,bx=32*lean-4*away+.61*shake+.32*air+2*sniff+2*puff-14*buck,
             by=18*lean,bz=-16*lean+5*away+.65*shake+7*buck,
-            pitch=3+3*lean+25*point+1.4*air-6*sniff+5*wince-9*away+3*puff-14*buck,
+            pitch=3+3*lean+16*point+3*phase(t,185,211,257,283)+1.4*air-6*sniff+5*wince-9*away+3*puff-14*buck,
             yaw=4+32*lean+1.1*sin(t*.061)-16*away+8*puff+4*alert-17*buck,
             roll=2*lean+8*away+4*wince-13*buck+.53*air,
             smile=.14*(1-lean)-.62*wince-.29*grip-.5*panic+.24*phase(t,910,950,1009,1064),
             brow=.07*air-.42*point+.64*sniff-1.1*wince-.52*grip+.93*alert-.4*puff+1.36*panic,
             blink=.55*wince+.2*grip+.58*away+.32*puff-.21*panic+.93*buck,
             gazeX=-5+lean*12-10*point+11*alert-6*puff,
-            gazeY=-5-21*point+lean*3+8*sniff-7*grip-4*alert+6*panic,
+            gazeY=-5-24*point+lean*3+8*sniff-7*grip-4*alert+6*panic,
             reach=E(t,122,205),extend=E(t,162,223)-E(t,580,627),
-            press=.38*phase(t,249,263,491,502)+phase(t,524,SNAP,590,617),
+            press=.42*phase(t,249,263,491,502)+phase(t,524,SNAP,590,617),
             pinch=grip,lift=phase(t,-113,-84,129,198),puff=puff,recoil=buck,
             swallow=swallow,water=panic)
         if t<0:
@@ -74,7 +74,7 @@ def camera(f,s):
     if k=='approach':
         return mix([1.05,.68,5.88],[-.22,.92,4.06],u),mix([.63,.81,1.97],[4.36,1,2.30],u),44-4*u
     if k=='ready':return [-.07,1.30,1.13],[0,1.26,.17],30-2*u
-    if k=='perch':return [-.22,1.26,1.72],[0,.81,.17],59-4*u
+    if k=='perch':return [-.18,1.27,1.72],[0,.81,.17],58-5*u
     if k=='spring':return [.07,1.30,1.28],[.066,1.18,.24],39-4*u
     if k in ('advice','monitor'):
         return [-.17,1.109,.65],[-.34+(k=='monitor')*.074,1.074,-.091],42+(k=='monitor')*14-3*u
@@ -82,12 +82,12 @@ def camera(f,s):
         v=E(u,.06,.64)
         return [.105,.094,.30+v*.6],mix([.80,.10,1.76],[.846,.091,.592],v),39
     if k=='reprieve':return [.914,.072,1.71],[1.10,.088,.55],54-3*u
-    if k=='drop':return [-.10,1.11,1.51],[.184+.08*u,1.05-.24*u,.29],58
+    if k=='drop':return [-.04,1.11,1.51],[.184+.08*u,1.05-.22*u,.29],54
     if k in ('probe','snap'):return [.321,.066,.957],[.596,.047,.727],34-5*u
     if k in ('abort','hold'):return [.112,.736,.741],[.396,.622,.57],41-7*u
-    if k=='delay':return [.19+.13*u,1.198,1.32],[.306,1.167,.401],52-6*u
+    if k=='delay':return [.27+.065*u,1.198,1.32],[.289,1.167,.401],46-3*u
     if k=='trap':return [.105,1.176,1.41],[.261,1.115,.326],50+4*u
-    return [.216+.038*u,1.168,1.255],[.298,1.161,.416],51-4*u
+    return [.255+.053*u,1.168,1.26],[.299,1.161,.416],48-4*u+2*E(u,.96,1)
 
 def sheet(t):
     # Travelling curvature with a suspended root. Integrate constant-length links.
@@ -98,8 +98,8 @@ def sheet(t):
         a=keys(h,[(0,0),(361,0),(395,-26),(411,-19),(453,-34),(480,-29),
             (500,-48),(535,-27),(575,-46),(620,-32),(695,-37),(750,-54),(791,-28),
             (830,-43),(862,8),(886,-5),(902,2),(931,0),(1042,0),(1101,-35),
-            (1128,-32),(1150,-34),(1186,21),(1206,13),(1233,18),(1261,15),
-            (1281,4),(1300,-56),(1323,-38)])[0]
+            (1128,-32),(1150,-34),(1186,21),(1206,13),(1233,18),(1259,16),
+            (1277,9),(1299,-56),(1323,-38)])[0]
         a=radians(a*(.73+.56*v)+.055*abs(a)*sin(h*.21-5*v)+v**4*5)
         pts.append(pts[-1]+A([sin(a),-cos(a),0])*.0126)
     return A(pts)
@@ -127,7 +127,7 @@ def solve(k,row,f):
     t=c['clock']
     if k=='M':
         p['arch']=.5*phase(t,298,301,333,360)+.64*phase(t,1021,1100,1116,1150)
-        p['round']+=2.3*c['puff']
+        p['round']+=2.75*c['puff']
     for s,side in [(1,'L'),(-1,'R')]:
         d=A([0,-1,.15]);palm=A([-s,0,0]);curl=.45
         guide=A([s*.64,-.98,-.42]);thumb=(-18,27,22)

@@ -8,6 +8,13 @@ GAIN=2.25
 def levels(e):
     return dict(db=-13.4 if e['id']=='incoming' else -17.8,
                 pan=.07 if e['speaker']=='M' else 0,fade=.001)
+def process(e,x):
+    x=sound.speech(x)
+    t=np.arange(len(x))/SR
+    if e['id']=='position':x*=np.interp(t,[0,.11,.16,.22,.27],[1,1,1.3,1.3,1])
+    if e['id']=='clicks':x*=np.interp(t,[0,.04,.08,.18,.24],[1.6,1.6,1,1,1])
+    return x
+
 def reflection(s,e,x):
     if e['id']=='incoming':return
     for delay,atten in ((.019,-37),(.039,-41),(.069,-46)):
@@ -108,3 +115,10 @@ def design(s):
         fx(f,noise(t,175,1770)*np.sin(10*t),-34)
         fx(f+7,burst(.105,132,1,30),-35)
     reed(1006,.225,257,-31,[(0,.72),(.45,1),(1,1.63)])
+
+    # Leave the near consonants clear of plucked harmonics.
+    t=np.arange(s.samples)/SR
+    for e in s.events:
+        if e['speaker']=='M':
+            q=t-e['startSample']/SR
+            s.stems['music']*=np.interp(q,[-.15,-.045,.32,.51],[1,.45,.45,1])[:,None]

@@ -10,6 +10,23 @@ HERE=Path(__file__).parent
 
 def fit(k,m):
     if k=='G':m.design.update(tie=None,crown=None)
+    if k=='M':
+        # Isolate the lower-lid squeeze and cheek compression from speech animation.
+        expression=m.expression
+        def strain(p):
+            face=expression(p)
+            t=p['c']['clock']
+            pinch=b.phase(t,409,429,473,507)
+            air=p['c']['puff']
+            if pinch or air:
+                x,y,z=m.d['base'].T
+                front=np.clip((z-.035)*20,0,1)
+                cheeks=np.exp(-((abs(x)-.048)/.027)**2-((y+.049)/.027)**2)*front
+                face[:,0]+=.009*air*cheeks*np.sign(x)
+                face[:,2]+=.007*air*cheeks
+                face[:,1]+=.0038*pinch*np.exp(-((abs(x)-.033)/.019)**2-((y+.014)/.011)**2)*front
+            return face
+        m.expression=strain
     if k=='B':
         m.design['shoes']=['241819','331715','5f2920','97381c','802119','512420','683122','381714']
 

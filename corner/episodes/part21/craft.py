@@ -56,3 +56,36 @@ def check(play):
     assert np.ptp(play.curves['G'][:3,3])>0
     assert not play.curves['M'][play.events[-1]['end']:,9:13].any()
     assert max(play.silent['M'][-30:])>1
+
+def check_eyes(shot,opened):
+    """Keep the series bilateral test in singles. At distance also test red support,
+    contrast and colour coverage across the open frames, including through glass."""
+    import numpy as np
+    red,blue,contrast,left,right=np.median(opened,axis=0)
+    assert len(opened)>=6 and red>2,(shot,len(opened),red)
+    if shot in ('warning','perch','drop'):
+        # One iris can occupy fewer than fifteen vivid pixels when the whole
+        # figure is visible. Check both eyes against their projected area below.
+        assert red>15 and contrast>15 and np.percentile(opened[:,0],75)>28,(shot,red,contrast)
+    else:
+        assert min(left,right)>15,(shot,left,right)
+
+def review(play,movie,reports):
+    import numpy as np
+    from screening import landmarks,project
+    # On wide shots the iris occupies a different area as the camera moves.
+    sizes={}
+    for key in ('warning','perch','drop'):
+        k='G' if key=='warning' else 'M'
+        rows=reports['eyes']['measurements'][key]
+        coverage=[]
+        for f,blink,red,blue,contrast,l,r in rows:
+            if blink>.14:continue
+            points=landmarks(k,f,play.pose(k,f))['eyes']
+            span=np.linalg.norm(np.diff([project(play.lenses[f],q) for q in points],axis=0))
+            coverage.append([span,red/(span*.22)**2,l,r])
+        v=np.asarray(coverage)
+        med=np.median(v,axis=0)
+        assert med[0]>30 and med[1]>.24 and min(np.percentile(v[:,2:],85,axis=0))>3,(key,med)
+        sizes[key]=dict(eyeSpacing=float(med[0]),colourAreaRatio=float(med[1]),samples=len(v))
+    reports['eyes']['projected']=sizes
