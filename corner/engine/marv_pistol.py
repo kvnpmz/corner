@@ -116,6 +116,13 @@ def _clip(asset):
     return parts, world.get("Muzzle flash")
 
 
+def muzzle(frame):
+    """The take's local muzzle transform, with the barrel along its first column."""
+    if not 0 <= frame < FRAMES:
+        raise ValueError("frame outside the pistol take")
+    return _clip(TAKE)[1][frame].copy()
+
+
 def draw(batch, frame=0, asset=TAKE):
     """Append a 30 fps local frame under batch.at(). PROP stays visible at any frame."""
     if asset == TAKE and not 0 <= frame < FRAMES:
