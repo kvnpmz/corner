@@ -23,6 +23,7 @@ Work in `episodes/partNN/` under the project root. One writer holds `partN.lock`
 * For the painted pistol insert, call `pistol_aim.place(local, shoulder, target)` under `Mesh.at`. Use the same options for `ray` and `check_insert`, supplying obstacle meshes and lens positions for the checked frames.
 * For live riders use `pink_coupe.fittings.ride(frame, driver=..., controls=..., pos=..., rot=...)` and `cast=""`. Add `belt` after dressing with the same car transform. Draw `wipers` and optional `ticket` in car space.
 * Select `ensemble.tux` for M in `craft.CAST` for Marv’s midnight-blue tuxedo. Add the right earpiece and lead with `tux.earpiece(mesh, pose)` in staging details.
+* Use `footsteps.contacts({actor: walk_values})` for fractional landing frames and `footsteps.shoe(rng, actor)` for a 48 kHz mono step. Set `frequency` in Hz for new actors and mix the steps locally.
 
 ## Delivery
 
