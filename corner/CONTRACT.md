@@ -21,6 +21,7 @@ Work in `episodes/partNN/` under the project root. One writer holds `partN.lock`
 * Use `ensemble.hands` for named shapes, `touching` and `repose`. Verify reachable targets with `grip`. Apply `hand_data` and `wrap` to posed skin in handle coordinates.
 * For a windscreen shot, `pink_coupe.through_glass(..., readback=buffer)` writes the final RGBA pass and returns `None`. Omit the buffer for top-down RGB.
 * For the painted pistol insert, call `pistol_aim.place(local, shoulder, target)` under `Mesh.at`. Use the same options for `ray` and `check_insert`, supplying obstacle meshes and lens positions for the checked frames.
+* For live riders use `pink_coupe.fittings.ride(frame, driver=..., controls=..., pos=..., rot=...)` and `cast=""`. Add `belt` after dressing with the same car transform. Draw `wipers` and optional `ticket` in car space.
 
 ## Delivery
 
