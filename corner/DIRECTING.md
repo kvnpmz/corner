@@ -53,6 +53,19 @@ A two-shot scene with a locked line called `stop` from G. Swap in the real cast,
 * Keep independent gates, including recomputation from takes. `prepare.tracks(events,n)` returns articulation and the complete animation object with `columns`, `actors` and `silent`. Verify contacts, actual eyelines and matched frames. Keep custom staging and motion episode-local. For a reusable gesture add its deltas, rise, fall and optional width to `engine/gestures.py` ACTIONS, declare adjustable CONTROLS if needed and add a test for its peak, recovery, conflicts and unaffected controls in `tools/corner/tests/test_direct.py`. Run the suite and regenerate the repo map.
 * Commit the engine, episode sources, cue file, manifests and receipts. For a rebuild use a separate checkout of that commit, the same workspace Python and isolated config, logs, locks and caches. Restore archived media. For each path in `direction.json` → `saved`, restore the archived `checks/direction-inputs/<inputs[path]>` to that relative path and verify its SHA-256. Never overwrite a conflicting file. Run prep and forced verification before rendering. Regenerate the workprint for the performance review, build the candidate and run full verification. Compare manifests and picture. Never promote a rebuild. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) exercises this path.
 
+## Copy sources for particular scenes
+
+Paths start in `../archive/corner/`. Copy only the parts chosen for the scene into its slot. Adapt the blocking, map names and lighting there. Never import an archive from a live episode.
+
+* **Coupe finish** — Choose `enamel` in `part20/enamel.glsl` or the brushed paint in the material 40 branch of `part19/staging.glsl`.
+* **Old town** — Pair `part19/rue.py` with `part19/staging.glsl`, or `part20/city.py` with `part20/enamel.glsl`. Keep matching texture uploads and set tags.
+* **Soft ground shadows** — `ground` and `under` in `part18/afternoon.glsl` use four person positions and two vehicle footprints. Set them in street coordinates.
+* **Soft focus** — `Camera` in `part16/part16/focus.py` softens both sides of the focus plane. Check silhouettes and reduced previews, which can bypass this pass.
+* **Night street** — Copy `lantern`, posts and slatted benches from `part16/part16/locations.py` with the light pools in `part16/part16/characters/episode.glsl`.
+* **Interiors** — `part15/part15/locations.py` has `chandelier`, framed windows in `panes`, desks in `operations` and background figures in `extra`.
+* **Bus** — `part18/bus.py` has an interior, front and kerb-side exterior. Keep the opposite flank out of shot.
+* **Details and sound** — Find `luggage` in `part21/stalls.py`, `phone` and `display` in `part20/staging.py`, `headset` in `part21/staging.py`, and `telephoto` and `tailoring` in `part19/staging.py`. The florist (L) is in `part19/characters/market.py`, the courier and porter (B and P) in `part21/characters/lobby.py`. For line-by-line music ducking, take the cue envelope from `underscore` in `part16/part16/green_lights.py`.
+
 ## Movie rendering
 
 Beat previews, workprints, looks and candidates go directly to `engine/render_cut.py` and its shared `engine/movie.py` pipeline. The CLI ignores any episode-local `table_render.py`. The fork supplies one only for compatibility with old commands. Put creative work in `episodes/partN/staging.py`. For a standard cast use these two functions plus the episode's uploads and set. Create the graphics context inside `stage`, after workers start. Do no drawing on import.
