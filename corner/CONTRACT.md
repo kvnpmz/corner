@@ -18,6 +18,7 @@ Work in `episodes/partNN/` under the project root. One writer holds `partN.lock`
 * For the recurring vehicle, declare `{"pink_coupe":"v1"}` in assets.json and import pink_coupe. Runtime uses the baked meshes, maps, rig and shaders in library/vehicles/pink_coupe/v1/. The original authoring and diagnostic tools remain in the Part 18 media archive. Re-baking still needs Part 16 authoring modules and the car study. Never import those from a live episode.
 * Use `mesh_checks.audit(play, frames, pairs=...)` for visible costumes, joins and shoe height. Supply world mesh pairs for `separate`, optionally filtering ground with `raised`. Set `include_edges=True` to count crossings at face boundaries.
 * Before build and dress, use `ensemble.furniture.hooks(pose, table, seat)` with two `Surface(x, z, width, depth, height)` rectangles in metres for seated figures facing +Z.
+* Use `ensemble.hands` for named shapes, `touching` and `repose`. Verify reachable targets with `grip`. Apply `hand_data` and `wrap` to posed skin in handle coordinates.
 
 ## Delivery
 
