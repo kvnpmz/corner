@@ -39,12 +39,13 @@ def tests():
     a2.box([.49,.48,0],[.5,.5,.5],'ffffff')
     assert mc.hits(mc.triangles(a),mc.triangles(a2))>0
     def pairs(f,people):
-        if f>=530:
-            h=sofa.sofa(f)
+        if f>=b.edit(530):
+            h=sofa.sofa(b.action(f))
             for k,(p,m) in people.items():
                 yield k,'carry',m,h
     samples=sorted(set([0,6,53,98,163,328,412,423,469,481,519,535,548,559,575,581,594,599,615,634,
         750,896,1023,1115,1147,1186,1204,1253,1292,1314,1345,1422,1490,1587,1596,1636,1640,1643,1661,1685,1705,1721,1739]))
+    samples=sorted(set(map(b.edit,samples))|{143,165,206,215,231,250,313,492,501,522,537,848,1130})
     report=mc.audit(play,samples,pairs=pairs,include_edges=True,floor=lambda k,f,v:b.floor(v[:,2]))
     contacts=[]
     last={}
@@ -54,10 +55,11 @@ def tests():
             m=Mesh()
             play.cast[k].shoe(m,np.arange(10)*np.pi/5,s)
             soles[k,s]=np.unique(mc.triangles(m).reshape(-1,3),axis=0)
-    for f in range(548,play.N):
+    for frame in range(b.edit(548),play.N):
+        f=b.action(frame)
         wrist=ankle=gap=support=slide=0.
         for k in 'MG':
-            p=play.pose(k,f)
+            p=play.pose(k,frame)
             levels=[]
             for s,side in b.SIDES:
                 P=p['P']
@@ -74,7 +76,7 @@ def tests():
                 last[k,s]=(level,pts)
             support=max(support,abs(min(levels)))
         assert max(wrist,ankle,support,slide)<.00001,(f,wrist,ankle,support,slide)
-        contacts.append([f,*b.load(f)[0],*casing(f),wrist,ankle,gap,support,slide])
+        contacts.append([frame,*b.load(f)[0],*casing(f),wrist,ankle,gap,support,slide])
     worst=dict(zip(('wrist','ankle','fingerToRail','support','slide'),np.max(np.array(contacts)[:,-5:],axis=0).tolist()))
     sound.dump(play.HERE/'checks/carry.json',dict(worst=worst,meshes=report,units='m',timeline=sound.digest(play.HERE/'animation.json'),
         columns='frame x y z snagX snagY snagZ wrist ankle fingerToRail support slide',trace=contacts))

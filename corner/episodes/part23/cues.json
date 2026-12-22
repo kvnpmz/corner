@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Keep Your Distance",
-  "end": 1740,
+  "end": 1800,
   "actors": {
     "M": {},
     "G": {},
@@ -73,7 +73,7 @@
     },
     {
       "id": "match",
-      "at": 104,
+      "at": 94,
       "visible": [
         "R"
       ],
@@ -82,36 +82,36 @@
     },
     {
       "id": "orders",
-      "at": 134,
+      "at": 117,
       "visible": [
         "M",
         "G"
       ],
       "camera": "orders",
-      "action": "Put it away"
+      "action": "Keep it between the two of them"
     },
     {
       "id": "cover",
-      "at": 157,
+      "at": 245,
       "visible": [
         "G"
       ],
       "camera": "cover",
-      "action": "Slip the picture under the bill"
+      "action": "The print disappears under the work order on cover"
     },
     {
       "id": "park",
-      "at": 175,
+      "at": 263,
       "visible": [
         "M",
         "G"
       ],
       "camera": "park",
-      "action": "Leave the tools"
+      "action": "Nobody questions a mover"
     },
     {
       "id": "offer",
-      "at": 233,
+      "at": 316,
       "visible": [
         "R"
       ],
@@ -120,7 +120,7 @@
     },
     {
       "id": "confer",
-      "at": "line.sofa.end+3",
+      "at": "line.sofa.end+1",
       "visible": [
         "G"
       ],
@@ -129,7 +129,7 @@
     },
     {
       "id": "estimate",
-      "at": "line.scare.end+5",
+      "at": "line.scare.end-3",
       "visible": [
         "M"
       ],
@@ -147,25 +147,25 @@
     },
     {
       "id": "welcome",
-      "at": "line.done.end+16",
+      "at": "line.done.end+13",
       "visible": [
         "M"
       ],
       "camera": "welcome",
-      "action": "The smile stays put"
+      "action": "The smile dies. His reply lands on Marv."
     },
     {
       "id": "under",
-      "at": 480,
+      "at": 540,
       "visible": [
         "M"
       ],
       "camera": "under",
-      "action": "Smile under load"
+      "action": "The same face under load"
     },
     {
       "id": "heave",
-      "at": 519,
+      "at": 579,
       "visible": [
         "M",
         "G"
@@ -175,7 +175,7 @@
     },
     {
       "id": "tuck",
-      "at": 531,
+      "at": 591,
       "visible": [
         "G"
       ],
@@ -184,7 +184,7 @@
     },
     {
       "id": "lift",
-      "at": 555,
+      "at": 615,
       "visible": [
         "M",
         "G"
@@ -194,7 +194,7 @@
     },
     {
       "id": "foot",
-      "at": 573,
+      "at": 633,
       "visible": [
         "G"
       ],
@@ -203,7 +203,7 @@
     },
     {
       "id": "straight",
-      "at": 599,
+      "at": 659,
       "visible": [
         "M",
         "G"
@@ -213,7 +213,7 @@
     },
     {
       "id": "regret",
-      "at": 638,
+      "at": 698,
       "visible": [
         "G"
       ],
@@ -222,7 +222,7 @@
     },
     {
       "id": "bind",
-      "at": 708,
+      "at": 768,
       "visible": [
         "M",
         "G"
@@ -232,7 +232,7 @@
     },
     {
       "id": "insist",
-      "at": 743,
+      "at": 803,
       "visible": [
         "M"
       ],
@@ -241,38 +241,38 @@
     },
     {
       "id": "gap",
-      "at": 774,
+      "at": 834,
       "visible": [
         "M",
         "G"
       ],
       "camera": "gap",
-      "action": "Light to spare"
+      "action": "Spare daylight. Advice from behind the movers."
     },
     {
       "id": "darn",
-      "at": 801,
+      "at": 861,
       "visible": [],
       "camera": "darn",
       "action": "An inch and a knock"
     },
     {
       "id": "knock",
-      "at": 882,
+      "at": 942,
       "visible": [],
       "camera": "knock",
       "action": "The splayed foot"
     },
     {
       "id": "loss",
-      "at": 909,
+      "at": 969,
       "visible": [],
       "camera": "darn",
       "action": "Give back the inch"
     },
     {
       "id": "diagnosis",
-      "at": 994,
+      "at": 1054,
       "visible": [
         "G"
       ],
@@ -281,16 +281,16 @@
     },
     {
       "id": "betrayal",
-      "at": 1050,
+      "at": 1110,
       "visible": [
         "M"
       ],
       "camera": "betrayal",
-      "action": "Marv considers his options"
+      "action": "Marv absorbs the consolation"
     },
     {
       "id": "square",
-      "at": 1092,
+      "at": 1152,
       "visible": [
         "M",
         "G"
@@ -300,7 +300,7 @@
     },
     {
       "id": "runaway",
-      "at": 1170,
+      "at": 1230,
       "visible": [
         "M",
         "G"
@@ -310,7 +310,7 @@
     },
     {
       "id": "feel",
-      "at": 1296,
+      "at": 1356,
       "visible": [
         "M",
         "G"
@@ -320,7 +320,7 @@
     },
     {
       "id": "treads",
-      "at": 1365,
+      "at": 1425,
       "visible": [
         "G"
       ],
@@ -329,7 +329,7 @@
     },
     {
       "id": "save",
-      "at": 1410,
+      "at": 1470,
       "visible": [
         "M",
         "G"
@@ -339,7 +339,7 @@
     },
     {
       "id": "question",
-      "at": 1490,
+      "at": 1550,
       "visible": [
         "M"
       ],
@@ -348,7 +348,7 @@
     },
     {
       "id": "report",
-      "at": 1550,
+      "at": 1610,
       "visible": [
         "G"
       ],
@@ -357,7 +357,7 @@
     },
     {
       "id": "escort",
-      "at": 1642,
+      "at": 1702,
       "visible": [
         "M",
         "G",
@@ -378,79 +378,79 @@
       "M167",
       "M",
       "blink",
-      167
+      255
     ],
     [
       "M351",
       "M",
       "blink",
-      351
+      414
     ],
     [
       "M455",
       "M",
       "blink",
-      455
+      525
     ],
     [
       "M519",
       "M",
       "blink",
-      519
+      579
     ],
     [
       "M592",
       "M",
       "blink",
-      592
+      652
     ],
     [
       "M814",
       "M",
       "blink",
-      814
+      874
     ],
     [
       "M908",
       "M",
       "blink",
-      908
+      968
     ],
     [
       "M988",
       "M",
       "blink",
-      988
+      1048
     ],
     [
       "M1063",
       "M",
       "blink",
-      1063
+      1123
     ],
     [
       "M1186",
       "M",
       "blink",
-      1186
+      1246
     ],
     [
       "M1342",
       "M",
       "blink",
-      1342
+      1402
     ],
     [
       "M1511",
       "M",
       "blink",
-      1511
+      1571
     ],
     [
       "M1692",
       "M",
       "blink",
-      1692
+      1752
     ],
     [
       "G38",
@@ -462,67 +462,67 @@
       "G106",
       "G",
       "blink",
-      106
+      96
     ],
     [
       "G192",
       "G",
       "blink",
-      192
+      279
     ],
     [
       "G316",
       "G",
       "blink",
-      316
+      389
     ],
     [
       "G546",
       "G",
       "blink",
-      546
+      606
     ],
     [
       "G676",
       "G",
       "blink",
-      676
+      736
     ],
     [
       "G903",
       "G",
       "blink",
-      903
+      963
     ],
     [
       "G1013",
       "G",
       "blink",
-      1013
+      1073
     ],
     [
       "G1190",
       "G",
       "blink",
-      1190
+      1250
     ],
     [
       "G1347",
       "G",
       "blink",
-      1347
+      1407
     ],
     [
       "G1552",
       "G",
       "blink",
-      1552
+      1612
     ],
     [
       "G1680",
       "G",
       "blink",
-      1680
+      1740
     ],
     [
       "R54",
@@ -534,19 +534,19 @@
       "R282",
       "R",
       "blink",
-      282
+      359
     ],
     [
       "R432",
       "R",
       "blink",
-      432
+      485
     ],
     [
       "R1666",
       "R",
       "blink",
-      1666
+      1726
     ],
     [
       "incline",
@@ -579,7 +579,7 @@
       "hold",
       "M",
       "almost",
-      469,
+      "line.wasnt.end+10",
       {
         "strength": 0.24
       }
@@ -588,7 +588,7 @@
       "push",
       "M",
       "almost",
-      878,
+      938,
       {
         "strength": 0.39
       }
@@ -597,7 +597,7 @@
       "pull",
       "G",
       "almost",
-      882,
+      942,
       {
         "strength": 0.34
       }
@@ -606,7 +606,7 @@
       "recover",
       "G",
       "almost",
-      1203,
+      1263,
       {
         "strength": 0.65
       }
@@ -615,7 +615,7 @@
       "gasp",
       "M",
       "almost",
-      1350,
+      1410,
       {
         "strength": 0.74
       }
@@ -624,10 +624,22 @@
       "step",
       "M",
       "almost",
-      1701,
+      1761,
       {
         "strength": 0.44
       }
+    ],
+    [
+      "listen",
+      "M",
+      "blink",
+      186
+    ],
+    [
+      "reminder",
+      "G",
+      "blink",
+      222
     ]
   ]
 }

@@ -9,7 +9,7 @@ palette=men
 HERE=Path(__file__).parent
 fit=tailor.jacket
 def pose(k,f):
-    return b.solve(k,play.row(k,f),f)
+    return b.solve(k,play.row(k,f),b.action(f))
 def person(k,p,m):
     data=m.pack()
     for v in data.values():
@@ -18,6 +18,7 @@ def person(k,p,m):
     return dict(mesh=data,bind=play.cast[k].bind,uniforms=dict(artist='MGR'.index(k),cabin=2,
         anchor=p['S'],speech=float(p['talk'])))
 def prepare(f,batch_type):
+    tick=b.action(f)
     layers=[]
     extra=batch_type()
     for k in play.cut[f]['visible']:
@@ -25,9 +26,9 @@ def prepare(f,batch_type):
         layer=person(k,p,m)
         layer['feet']=[p['P']['foot.'+side] for side in 'LR']
         layers.append(layer)
-        if k=='R':furniture.china(extra,f)
-    layers.append(dict(mesh=furniture.sofa(f),uniforms=dict(cabin=0)))
-    if f<480:furniture.order(extra,f)
+        if k=='R':furniture.china(extra,tick)
+    layers.append(dict(mesh=furniture.sofa(tick),uniforms=dict(cabin=0)))
+    if tick<480:furniture.order(extra,tick)
     if extra.batches:layers.append(dict(mesh=extra.pack(),uniforms=dict(cabin=0)))
     return layers
 def stage(width,samples):
@@ -38,7 +39,7 @@ def stage(width,samples):
     setpiece=dict(draws=scope.upload(landing.room()),uniforms=dict(cabin=0))
     # A surveillance print rendered from this resident at a neutral expression.
     k='R'
-    row=b.base(k,105,None,None)
+    row=b.acting(k,105,105)
     row[6:9]=[0,32,0]
     row[13:18]=0
     p=b.solve(k,row,105)
@@ -54,6 +55,7 @@ def stage(width,samples):
     return scope
 
 def expose(f,layers,lens,readback=None):
+    f=b.action(f)
     vals=dict(endA=b.rail(f,'M',1)[0],endB=b.rail(f,'G',1)[0])
     feet=[x for layer in layers for x in layer.get('feet',[])]
     for i,c in enumerate('ABCDEF'):vals['boot'+c]=feet[i] if i<len(feet) else (0,50,0)

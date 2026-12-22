@@ -18,6 +18,12 @@ orders • Marv, low, checking the coast. Gus slides the print under the top she
 
 **M / follow** We follow him. Keep your distance.
 
+**G / remind** Remind me why we're dressed as movers.
+
+**M / agents** We're secret agents, Gus. It's a cover.
+
+**G / nobody** Nobody questions a mover.
+
 ## The tender
 
 offer • The man tips his head toward the interior.
@@ -36,11 +42,17 @@ sold • Right off the S. The little bass figure stops dead.
 
 **R / done** Done.
 
-welcome • He steps aside. Marv is still smiling.
+welcome • He steps aside. Marv's smile dies. Barely a whisper.
+
+**M / joking** I was only joking.
+
+The man answers over Marv's face.
+
+**R / wasnt** I wasn't.
 
 ## Three seats
 
-under • Same smile. Marv is folding up under it. Wide, Gus between the sofa and the door. They get down on their haunches.
+under • Same face. Marv is folding up under the load. Wide, Gus between the sofa and the door. They get down on their haunches.
 
 heave • Fingers tuck under the end rails. Jackets bunch at the shoulders. The rug keeps the last little foot. Then daylight.
 
@@ -54,6 +66,10 @@ bind • Slightly crabwise. The near roll catches. Daylight to spare on the far 
 
 **M / inch** Just an inch.
 
+From behind them, a helpful observation.
+
+**R / hardest** The first inch is the hardest.
+
 darn • Three quarters, still. The little yellow repair creeps past a scar in the paint. Knuckles blanch. A splayed foot knocks wood.
 
 **M / there** There.
@@ -65,6 +81,10 @@ diagnosis • Gus follows it, thinks about that for a while, then looks lower.
 **G / back** Back in.
 
 betrayal • Marv had given that inch everything he had.
+
+Still behind them, solicitous as ever.
+
+**R / boys** Happens to everybody, boys.
 
 square • Back they go, further still. Straighten, shift to the light. Foot through.
 

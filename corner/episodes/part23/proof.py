@@ -36,7 +36,7 @@ def studies():
     folder=play.HERE/'work/detail'
     faces=[]
     for k in 'MGR':
-        r=b.base(k,120,None,None)
+        r=b.acting(k,120,120)
         r[3:9]=0;r[19]=0;r[13:18]=0;r[9]=.45
         p=b.solve(k,r,120)
         batch=Mesh()
@@ -62,7 +62,7 @@ def studies():
         for f in range(480,1740,3):
             layers=[studio,dict(mesh=furniture.sofa(f))]
             for k in 'MG':
-                p,m=play.person(k,f)
+                p,m=play.person(k,b.edit(f))
                 layers.append(staging.person(k,p,m))
             x,y,z=b.load(f)[0]
             aim=A([0,y-.14,z])

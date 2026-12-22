@@ -24,6 +24,21 @@ FLIGHT=[1320,1364,1409,1451,1493,1541,1584,1628,1673]
 START=-2.06
 REST=1.915
 
+# Frame pairs on the original blocking and the dialogue cut. Only the setup
+# changes pace. From the match on Marv into the lift every interval is 1:1.
+SHIFT=60
+POINTS=((0,0),(69,69),(104,94),(134,117),(138,135),(151,235),(157,245),
+        (175,263),(233,316),(312,386),(361,421),(365,425),(386,439),
+        (415,468),(439,492),(442,495),(480,540))
+MARKS,EDIT=zip(*POINTS)
+def edit(f):
+    return f+SHIFT if f>=480 else int(round(float(np.interp(f,MARKS,EDIT))))
+def action(f):
+    if f>=480+SHIFT:return f-SHIFT
+    if f<=69:return f
+    return float(np.interp(f,EDIT,MARKS))
+
+
 def e(f,a,b):
     t=min(1.,max(0.,(f-a)/(b-a)))
     return t*t*(3-2*t)
@@ -179,7 +194,11 @@ def body(k,f):
         c[1]=min(c[1],ankle[1]-hip[1]+max(.05,.906**2-v[0]**2-v[2]**2)**.5)
     return *c,yaw
 
-def base(k,f,events,speech):
+def base(k,frame,events,speech):
+    f=action(frame)
+    return acting(k,f,frame)
+
+def acting(k,f,frame):
     x,y,z,yaw=body(k,f)
     breath=sin(.103*f+ord(k))
     by=yaw
@@ -233,6 +252,28 @@ def base(k,f,events,speech):
             gazeX=-3*bell(f,1575,32)
             roll=-6*bell(f,1003,16)+3*bell(f,1580,25)
         pitch+=1.4*breath+1.1*sin(f*.72)*strain
+    # Eyes and expressions carry the aside. The feet, hands and route stay put.
+    if 117<=frame<263:
+        listen=e(frame,134,154)*(1-e(frame,224,245))
+        if k=='G':
+            look+=23*listen
+            gazeX+=18*e(frame,129,142)*(1-e(frame,219,234))
+            gazeY+=5.2*listen+3*bell(frame,181,10)
+            brow+=.60*bell(frame,164,13)-.28*bell(frame,211,11)
+            pitch+=4*bell(frame,181,10)-3*bell(frame,192,9)
+            roll-=3.3*bell(frame,196,20)
+        elif k=='M':
+            brow+=.49*bell(frame,209,11)
+            pitch+=3.5*bell(frame,196,11)-2.4*bell(frame,213,6)
+            roll+=2.7*bell(frame,225,14)
+            gazeY-=2*listen
+    if k=='M':
+        if 492<=frame<540:
+            smile=.80-1.08*e(frame,492,500)
+            brow+=.26*bell(frame,502,8)-.49*e(frame,518,529)
+            gazeY-=8*e(frame,512,531)
+        elif 540<=frame<581:
+            smile-=.81*(1-e(f,488,521))
     return perform.row(x=x,y=y,z=z,hips=yaw,bx=bx,by=by,bz=bz,pitch=pitch,yaw=look,roll=roll,
         gazeX=gazeX,gazeY=gazeY,smile=smile,brow=brow,seat=0)
 
@@ -306,6 +347,7 @@ def solve(k,row,f):
 def camera(f,shot):
     id=shot['camera']
     u=(f-shot['start'])/max(1,shot['duration']-1)
+    f=action(f)
     def view(eye,aim,w):
         return eye,aim,w
     def close(k,angle,distance,w,dy=-.10,high=.0):
