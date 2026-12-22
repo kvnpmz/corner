@@ -151,6 +151,8 @@ def routes(f):
         direction=1 if lane in [0,3] else -1
         speed=step(i,f,1)[-1]*(.935+.034*(i%5))
         z=[-3.165,-2.95,-8.9,-29][lane]+(i//4)*(-2.7 if lane==0 else 2.63 if lane==1 else -2.41 if lane==2 else 2.14)+direction*speed*f
+        # Stagger the gaps at the passenger window and behind the low reverse.
+        z+={5:1.42,9:.23,17:-.49}.get(i,0.)
         x=[-.754,.725,13.36,14.14][lane]
         if lane in (0,1):x+=sideways(i,z)
         if z>5 or z< -38:continue

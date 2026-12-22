@@ -109,6 +109,9 @@ def street():
     street=raised(ground.pack(),.04)
     for f in range(326):
         crowd=list(life.routes(f))
+        camera=play.lenses[f][0][[0,2]]
+        for i,x,z,_ in crowd:
+            assert np.linalg.norm(camera-[x,z])>.45,('walker near lens',f,i)
         for (i,x,z,_),(j,u,v,_) in combinations(crowd,2):
             assert abs(x-u)>.59 or abs(z-v)>1.,('walkers',f,i,j)
         if 64<=f<91 or 303<=f<326:
