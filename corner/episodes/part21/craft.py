@@ -89,3 +89,7 @@ def review(play,movie,reports):
         assert med[0]>30 and med[1]>.24 and min(np.percentile(v[:,2:],85,axis=0))>3,(key,med)
         sizes[key]=dict(eyeSpacing=float(med[0]),colourAreaRatio=float(med[1]),samples=len(v))
     reports['eyes']['projected']=sizes
+    from test_clearance import check
+    for k,frames in [('B',[30,76,87]),('F',[81,97]),('G',[1043,1070,1109]),
+                     ('M',[171,304,540,593,642,848,861,884,947,1122,1261,1683,1698])]:
+        for f in frames:check(play,f,k)

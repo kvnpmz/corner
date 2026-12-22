@@ -152,7 +152,7 @@ def set_mesh():
         curb=1.257 if side==1 else -6.51
         for z in range(-50,44):
             if z in range(-26,-19) or z in range(22,29):continue
-            box(m,curb+side*1.823,-.084,z,3.66,.171,1.02,'bc9e83')
+            box(m,curb+side*1.823,0,z,3.66,.171,1.02,'bc9e83')
             box(m,curb+side*.073,.039,z,.148,.093,.984,'e3c6a5')
             if z%4==2 and z!=2:
                 at=A([curb+side*.199,0,z])

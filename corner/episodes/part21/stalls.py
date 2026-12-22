@@ -34,14 +34,13 @@ def porcelain(m,lid):
         block(m,s*.095,.436,-.135,.046,.036,.071,BR,'metal',-21)
 def room():
     m=Mesh()
-    block(m,.51,-.05,.65,4,.10,5,'f4dfbb','grain',-23)
+    block(m,.51,-.05,.65,4,.10,8,'f4dfbb','grain',-23)
     block(m,.51,1.45,-.398,4,3,.043,'efd7b3','plaster',-24)
     for i in range(2):
         x=1.1*i
         with m.at([x,0,0]):porcelain(m,i==0)
         with m.at([x,1.29,-.331]):panel(m,1.045,1.27)
-        with m.at([x,1.05,1.83]):panel(m,1.06,1.714)
-        bar(m,[x+.33,1.07,1.795],[x+.55,1.07,1.795],.012)
+        if not i:stall_door(m,0,0)
     for x in (-.55,.55,1.65):
         with m.at([x,1.05,.723],ry(90)):panel(m,2.18,1.714)
         block(m,x,.976,1.796,.057,1.85,.065,'164238')
@@ -49,7 +48,10 @@ def room():
         for y in (.28,1.75):
             bar(m,[x,y,1.74],[x,y+.117,1.74],.027)
     block(m,2.14,1.35,1.33,.072,2.7,4.2,"dcb888","plaster",-20)
-    block(m,.54,1.02,2.68,4,2,.074,'faf0d8','plaster',-24)
+    # The return and jambs are behind the swing of the open stall door.
+    for x,w in [(-.45,2.04),(1.91,.50)]:
+        block(m,x,1.20,3.12,w,2.4,.074,'faf0d8','plaster',-24)
+    block(m,.54,1.25,4.53,4,2.5,.074,'c4ac90','plaster',-24)
     for i in range(2):
         with m.at(b.HINGE+[i*1.1,0,0]):
             for s in (-1,1):
@@ -71,13 +73,22 @@ def paper(m,t):
     grid=[]
     for i,q in enumerate(spine):
         v=i/16
-        grid.append([q+[.007*v*(u**2-.4)+.011*u*v+.0027*v*sin(4*v+t*.12+u),.004*u*v+.003*v**8*sin(7*u),u*.052] for u in np.linspace(-1,1,7)])
+        # Curl the free edge round the tip of the nose instead of driving
+        # the rear corner through the cheek when the paper is sucked back.
+        curl=b.phase(t,1273,1297,1310,1320)*v**3
+        row=[]
+        for u in np.linspace(-1,1,7):
+            angle=1.17*curl if u<0 else 0
+            dx=E(v,0,.36)*(.007*v*(u**2-.4)+.011*u*v+.0027*v*sin(4*v+t*.12+u))
+            dy=.004*u*v+.003*v**8*sin(7*u)
+            row.append(q+[dx*cos(angle)-.052*u*sin(angle),dy,.052*u*cos(angle)+dx*sin(angle)])
+        grid.append(row)
     a=A(grid)
     for i in range(16):
         for j in range(6):
             quad=a[[i,i+1,i+1,i],[j,j,j+1,j+1]]
             m.quad(quad,'fbfaff','grain',(.17,.12),ofs=(j/6,i/16),spec=-25)
-    for line in (a[:,0],a[:,-1]):m.tube(line,.00133,'fff7df','grain',4,.5,-25,cap=False)
+    for line in (a[:,0],a[:,-1]):m.tube(line[1:],.00133,'fff7df','grain',4,.5,-25,cap=False)
     m.tube(a[-1],.0016,'fff7e2','grain',4,.5,-25,cap=False)
 
 def luggage(m):
@@ -100,25 +111,43 @@ def luggage(m):
             bar(m,[s*.056,.002,z],[s*.056,.048,z],.013)
             bar(m,[s*.056,.0,z],[s*.056,.009,z],.017,'967141')
         block(m,0,.349,s*.141,.081,.012,.056,BR,'metal',-21)
-        bar(m,[0,.35,s*.071],[0,.404,s*.071],.008)
+        bar(m,[0,.35,s*.087],[0,.404,s*.087],.008)
     block(m,-.021,.196,.217,.005,.297,.005,'643220')
-    bar(m,[0,.403,-.071],[0,.403,.071],.014,'472a25')
+    bar(m,[0,.403,-.087],[0,.403,.087],.014,'472a25')
 def case_origin(t):
     return A([.659,.42*(1-E(t,96,117)),.553])
 def shoe(t,s):
-    track=([(5,1.3,2.84,181),(35,1.3,2.18,183),(65,1.29,1.01,191),(90,.932,.512,337),(963,.932,.512,351),(973,.851,.54,335)]
-        if s<0 else [(5,1.0,2.85,182),(20,1,2.57,185),(50,1,1.49,181),(79,1.223,.573,375),(985,1.223,.573,375),(995,1.342,.595,391)])
+    # Keep each sole planted during the other foot's swing. The leading shoe
+    # clears the turn on the deep side before the trailing foot comes round.
+    if s<0:
+        track=[(18,1.30,2.73,181),(35,1.32,1.78,183),(39,1.32,1.78,183),
+               (65,1.35,1.012,191),(68,1.35,1.012,191),(80,.93,.955,278),
+               (90,.945,.512,349),(963,.945,.512,349),(973,.907,.54,346)]
+        steps=[(18,35,.07),(39,65,.085),(68,90,.077),(963,973,.018)]
+    else:
+        track=[(5,1.0,2.64,182),(20,1,2.22,185),(24,1,2.22,185),
+               (50,.987,1.24,181),(53,.987,1.24,181),(67,.976,.623,256),
+               (79,1.223,.573,375),(985,1.223,.573,375),(995,1.425,.595,391)]
+        steps=[(5,20,.074),(24,50,.088),(53,79,.082),(985,995,.021)]
     x,z,angle=keys(t,track)
-    h=0
-    for start,finish,amp in ([(18,35,.07),(39,65,.085),(68,90,.077),(963,973,.018)] if s<0 else [(5,20,.074),(24,50,.088),(53,79,.082),(985,995,.021)]):
-        h+=amp*sin(pi*E(t,start,finish))
-    # Settle onto the instep as he reaches to bolt the door.
+    h=sum(amp*sin(pi*E(t,start,finish)) for start,finish,amp in steps)
     angle+=s*4*b.phase(t,90,104,115,145)
     return A([x,h,z]),ry(angle)
+
+def stall_door(m,x,angle):
+    with m.at([x+.51,1.05,1.83],ry(angle)):
+        with m.at([-.51,0,0]):panel(m,1.02,1.714)
+        bar(m,[-.95,.02,-.035],[-.76,.02,-.035],.012)
+
+def door_angles(t):
+    return -86*(1-E(t,3,15)),90*(1-E(t,68,97))
+
 def neighbour(m,t):
-    with m.at([.62,.0,2.52],ry(88*(1-E(t,3,15)))):
+    outer,inner=door_angles(t)
+    with m.at([.59,.0,3.12],ry(outer)):
         block(m,.53,.96,0,1.06,1.88,.051,'6f412a')
         block(m,.53,.125,-.036,1.04,.194,.026,BR,'metal',-21)
+    stall_door(m,1.1,inner)
     for s in [-1,1]:
         o,R=shoe(t,s)
         with m.at(o,R):
@@ -128,7 +157,7 @@ def neighbour(m,t):
             m.ball([0,.079,-.001],[.055,.071,.08],'63211c','elm',10,.49,-27)
             for j in range(3):
                 bar(m,[-.027,.115-.006*j,.059+.011*j],[.027,.115-.006*j,.061+.011*j],.003,'311812')
-            m.lathe([0,0,0],[(.099,.084,.091),(.131,.086,.092),(.135,.077,.085),(.16,.079,.084),(.20,.09,.084),(.35,.079,.088),(.56,.111,.11)],'986343','Bweave',12,.5,-20)
+            m.lathe([0,0,0],[(.099,.084,.091),(.131,.086,.092),(.135,.077,.085),(.16,.079,.084),(.20,.09,.084),(.35,.079,.088),(.56,.111,.11),(.95,.115,.114)],'986343','Bweave',12,.5,-20)
     if t>95:
         with m.at(case_origin(t)):luggage(m)
 
@@ -140,23 +169,30 @@ def attachment(t,tip):
 def bug(m,t,tip):
     o,_=attachment(t,tip)
     with m.at(o):
-        block(m,-.025,0,0,.025,.025,.037,'222731','metal',-21)
+        block(m,-.026,0,0,.024,.025,.037,'222731','metal',-21)
         for s in [-1,1]:
-            z=s*(.015+.009*(1-E(t,b.SNAP-2,b.SNAP)))
+            z=s*(.0165+.0075*(1-E(t,b.SNAP-2,b.SNAP)))
             m.tube([[-.023,.0,s*.011],[-.007,0,z],[.009,0,z],[.014,0,z*.72]],.0034,HI,'metal',6,.4,-21)
-        for j in range(-2,3):block(m,-.026,j*.0036,.019,.018,.001,.003,'acb8bf','metal',-21)
+        for j in range(-2,3):block(m,-.027,j*.0036,.019,.018,.001,.003,'acb8bf','metal',-21)
         m.ball([-.039,.006,.008],.0036,'51ffaa' if t>=b.SNAP else 'ca2714','flat',6,.4,-28)
 def applicator(m,c):
     hand,bend,tip=b.tool(c)
     t=c['clock']
-    axis=norm(bend-hand)
-    m.tube([hand-.076*axis,hand+.083*axis],.021,'252837','rib',10,.42,-21)
-    for a in (-.065,.061,.076):
-        bar(m,hand+a*axis,hand+(a+.007)*axis,.022)
+    hinge=b.pivot(bend,c['reach'])
+    with m.at(hand,b.handle(c)[1]):
+        bar(m,[0,-.077,0],[0,.037,0],.016,'252837')
+        for y in (-.076,-.064,.035):
+            bar(m,[0,y,0],[0,y+.004,0],.0175)
+        pad=b.contacts.plunger(c)
+        bar(m,[0,.039,0],[0,pad-.004,0],.009,'8a734e')
+        bar(m,[0,pad-.006,0],[0,pad,0],.016,'ec4b25')
     for j in range(3):
         bar(m,mix(hand,bend,j/3),mix(hand,bend,(j+1)/3),.012-j*.0027,'b9b2a3')
-    m.ball(bend,.011,BR,'metal',8,.54,-21)
-    bar(m,bend,tip,.005,'ccd2c7')
-    bar(m,tip-.02*norm(tip-bend),tip,.008,'46475a')
-    block(m,*(hand+[-.016,.064-.022*c['press'],.022]),.023,.014,.031,'ec4b25','metal',-21)
+    if np.linalg.norm(hinge-bend)>.001:
+        bar(m,bend,hinge,.009,'46475a')
+    m.ball(hinge,.011,BR,'metal',8,.54,-21)
+    # The magnetic seat bears against the outside of the receiver.
+    end=tip-[.013,0,0]
+    bar(m,hinge,end,.005,'ccd2c7')
+    bar(m,end-.02*norm(end-hinge),end,.006,'46475a')
     bug(m,t,tip)

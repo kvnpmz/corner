@@ -73,7 +73,7 @@ def details(k,m,p):
         with m.at(p['S'],p['C']):
             m.box([.117,-.066,.139],[.067,.018,.012],"bc112b","cloth",8,8,rot=rz(10))
     if k=='B':
-        with m.at(p['P']['wrist.R']+[-.007,-.474,-.03],ry(90)):
+        with m.at(p['P']['wrist.R']+[-.007,-.489,-.032],ry(90)):
             stalls.luggage(m)
         with m.at(p['H'],p['R']['head']):
             m.ball([0,.075,.005],[.12,.073,.15],'835437','cloth',10,.35,8)
