@@ -1,6 +1,6 @@
 # The Corner • start here
 
-Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 19, “Cover Me”, is the latest released episode. Its card is `films/part19.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 21, “Wait for the Flush”, is the latest released episode. Its card is `films/part21.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `episodes/partN/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `CONTRACT.md`.
 
@@ -70,9 +70,10 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-The latest released episode is Part 19, “Cover Me”. See `films/part19.md`.
-Master `films/part19.mp4`, SHA-256 `38a316e47e375a3de3f6a989d4da570fdb98879110dc060b1b1456c86ab9fe73`, script `../archive/corner/part19/SCRIPT.md`.
-Later that afternoon, Marv pulls the agency’s pink NO PLNS coupe up to the flower stall. A long black barrel between the geraniums belongs to a photographer. Control changes the drop over Marv’s right earpiece. The florist plays a fan, gets an autograph and keeps her signed pad. Marv slips her red pen containing the microfilm inside his tux. His pistol stays holstered.
-Gus backs up Marv’s claim to be a movie star by introducing himself as his stunt double. Asked what for, he says “Anything over thirty seconds.” Through the long lens, Gus smiles on the left. Marv smiles on the right but cuts his eyes toward Gus. One shutter clack, then a hard cut on live motion. Both are belted and the coupe is stopped. The handoff is complete. The photographer’s identity and the contents of the microfilm are unknown.
-“Carbon Copy” is the original instrumental in `../archive/corner/part19/mix.py`.
-Part 19 source commit `22163376cf8abf43efefb3cbb47ba564cfdf637c`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
+The latest released episode is Part 21, “Wait for the Flush”. See `films/part21.md`.
+Master `films/part21.mp4`, SHA-256 `de29c5c6e9281d44d7582e35472ddf745aa0f5787ba8b034d32212c4132b4502`, script `../archive/corner/part21/SCRIPT.md`.
+At the Hôtel Bellevue, Gus monitors from the passenger seat of the parked pink coupe. The driver's seat is empty. Marv waits fully dressed on a closed lid with his right earpiece and telescoping applicator. He uses the noise from the adjoining stall to clip a live bug to a metal foot of the courier's brass-cornered tan case. Gus lifts the headphone cup away.
+After the flush, the courier's oxblood shoes shuffle apart. A tiny squeak. Marv blows the paper away for a beat. He inhales, it swings back into his nose and he clamps a hand over his mouth. Hard cut as his torso bucks. The courier remains seated and unaware. The bug stays on the case. Marv has the empty applicator.
+This hotel assignment is separate from the flower stall. The florist kept the signed pad. Marv pocketed the red microfilm pen and his pistol stayed holstered. The photographer and film contents remain open.
+“Do Not Disturb” is the original instrumental in `../archive/corner/part21/mix.py`.
+Part 21 source commit `8f9b0a2dc6ec31a342ce5362e892fe8d8feb45b9`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
