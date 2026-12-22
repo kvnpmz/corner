@@ -10,6 +10,16 @@ def repair(key,name,raw):
     if name=='downbeat':
         # Keep the aspirated k and lose just the preroll.
         return raw[start+1104:]
+    if name=='tip-pauses':
+        # Tighten only the rests after Marv, tip and her. Keep all spoken samples.
+        assert key=='tip'
+        for a,b in [(270,372),(178,205),(97,125)]:
+            i,j=start+480*a,start+480*b
+            assert np.max(abs(raw[i:j]))<.016*np.max(abs(raw))
+            raw=np.r_[raw[:i],raw[j:]]
+            raw[i-96:i]*=np.linspace(1,0,96)
+            raw[i:i+96]*=np.linspace(0,1,96)
+        return raw
     if name=='cue':
         for a,b in [(64,84),(27,37)]:
             i,j=start+1600*a,start+1600*b

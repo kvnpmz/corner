@@ -20,7 +20,7 @@ house • Over their shoulders. Green bills along the brass. A woman in garnet w
 
 ask • Gus barely opens his mouth. Straight ahead.
 
-**G / vault** Did you get us into the vault?
+**G / vault** You got the vault key?
 
 answer • A small nod towards the rail.
 
@@ -48,7 +48,7 @@ bow • She rises and bows to the room. A beat late Marv finds his hands. This t
 
 tip • Gus leans in.
 
-**G / tip** Marv. Tip her. She just got us into the vault.
+**G / tip** Marv. Tip her. That drop just got us the key card.
 
 confide • Marv turns, brings his voice down to a secret between friends.
 

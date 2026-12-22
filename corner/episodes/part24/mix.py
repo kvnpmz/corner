@@ -64,7 +64,10 @@ def design(session):
     for j in range(82):
         b=j-2
         ch=chords[(b//4)%4]
-        speak=any(ev['start']-9<=64+j*50/3<=ev['end']+1 for ev in session.events)
+        # The shorter vault question leaves six more frames before the answer.
+        # Hold the same music dip across that pause.
+        speak=any(ev['start']-9<=64+j*50/3<=ev['end']+(7 if ev['id']=='vault' else 1)
+                  for ev in session.events)
         level=(-5 if speak else 0)-max(j-73,0)*1.6
         if j in (40,41):continue
         if j<34 or j>=42:
