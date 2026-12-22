@@ -77,3 +77,10 @@ After the flush, the courier's oxblood shoes shuffle apart. A tiny squeak. Marv 
 This hotel assignment is separate from the flower stall. The florist kept the signed pad. Marv pocketed the red microfilm pen and his pistol stayed holstered. The photographer and film contents remain open.
 “Do Not Disturb” is the original instrumental in `../archive/corner/part21/mix.py`.
 Part 21 source commit `8f9b0a2dc6ec31a342ce5362e892fe8d8feb45b9`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
+
+Part 20, “Standing Anywhere”, is a separate assignment. See `films/part20.md`.
+Master `films/part20.mp4`, SHA-256 `c28caebe0f1a4df49884b49c214e54b4e5d6b31cfd0dc808a7a0796d6f5ea5c2`, script `../archive/corner/part20/SCRIPT.md`.
+Marv and Gus are following a grey van in the agency’s pink NO PLNS coupe. Marv refuses to text and drive. Each message from his girlfriend stops him somewhere new, first on an old-town street, then in a back alley and finally on a highway shoulder. She asks him to call. The van gets away. She answers his long message with “K.”
+Marv tosses his phone onto bare gravel, shoots it once and puts the pistol back inside his tux. Nobody is hurt. His right earpiece stays quiet. The coupe is parked with its hazards blinking. Gus takes his own ringing phone from his breast pocket, reads it and holds it out. “It’s for you.” Marv looks at him and leaves the phone in Gus’s hand. Hard cut on the ring.
+Standalone. She is heard once and never named or seen. The argument, whether Marv takes the call and the van’s destination remain open. The original pulse in `../archive/corner/part20/mix.py` ends at the first typing dot.
+Part 20 source commit `8f9b0a2dc6ec31a342ce5362e892fe8d8feb45b9`.
