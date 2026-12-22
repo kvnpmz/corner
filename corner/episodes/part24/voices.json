@@ -1,0 +1,97 @@
+{
+  "voices": {
+    "I": "Preston"
+  },
+  "lines": {
+    "clap": {
+      "at": 0,
+      "direction": "Raised and controlled. One crisp imperative.",
+      "reads": [
+        "Clap!",
+        "Clap!!",
+        "CLAP!",
+        {
+          "delivery": "Clap!!",
+          "tag": "clap-1",
+          "repair": "downbeat"
+        }
+      ],
+      "pick": 3,
+      "why": "Same high onset as 1, first consonant inside the first 10 ms and intact tail."
+    },
+    "cover": {
+      "at": 104,
+      "direction": "Dry, through his teeth. Weight on me.",
+      "pick": 1,
+      "why": "The me survives and there is more space around it."
+    },
+    "vault": {
+      "at": 303,
+      "direction": "Quiet urgency, looking straight ahead.",
+      "pick": 0,
+      "why": "Low median, clean question. Alternatives have the same timing."
+    },
+    "card": {
+      "at": 371,
+      "direction": "Two short pieces of information.",
+      "pick": 1,
+      "why": "Unambiguous drink with a pause before under."
+    },
+    "wait": {
+      "at": 477,
+      "direction": "Cut him off before he touches it.",
+      "pick": 1,
+      "why": "Lower pitch than the first and a clear drop."
+    },
+    "what": {
+      "at": 555,
+      "direction": "Very earnestly confused.",
+      "reads": [
+        "What drop?",
+        "What... drop?",
+        "What DROP?",
+        "What, drop?"
+      ],
+      "pick": 2,
+      "why": "Holds drop, distinct consonants, no long gap."
+    },
+    "tip": {
+      "at": 985,
+      "direction": "Prompt him, quieter on the explanation.",
+      "reads": [
+        "Marv. Tip her. She just got us into the vault.",
+        "Marv, tip her! She just got us into the vault.",
+        "Marv, tip her. She just got us into the vault.",
+        {
+          "delivery": "Marv, tip her! She just got us into the vault.",
+          "tag": "tip-1",
+          "repair": "cue"
+        }
+      ],
+      "pick": 1,
+      "why": "Clear tip her. Keeps both pauses short enough for a look."
+    },
+    "budget": {
+      "at": 1129,
+      "direction": "A confidence, trail down a little on budget.",
+      "reads": [
+        "She's doing a great job, but I'm on a budget.",
+        "She's doing a great job. But I'm on a budget."
+      ],
+      "pick": 1,
+      "why": "Room to wince after job, lower register."
+    },
+    "wow": {
+      "at": 1414,
+      "direction": "Begin to himself then throw awesome up to the stage.",
+      "reads": [
+        "Wow. I mean, that was awesome!",
+        "Wow, I mean... that was awesome.",
+        "Wow! I mean, that was awesome!",
+        "Wow... I mean, that was awesome!"
+      ],
+      "pick": 3,
+      "why": "Wow in isolation with a rise in level across awesome."
+    }
+  }
+}
