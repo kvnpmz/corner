@@ -20,7 +20,18 @@
         "M"
       ],
       "camera": "rig",
-      "action": "Travel left to the command. Two claps."
+      "action": "Track down the rail toward the regular on his command."
+    },
+    {
+      "id": "follow",
+      "at": 22,
+      "visible": [
+        "I",
+        "G",
+        "M"
+      ],
+      "camera": "rig",
+      "action": "Gus first. Marv late. Pull out on two stiff claps."
     },
     {
       "id": "cover",

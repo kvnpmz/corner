@@ -21,7 +21,7 @@ def repair(key,name,raw):
     raise ValueError(name)
 
 SILENCE=[(s,0,102400) for s in ['foley','music','atmosphere']]
-PRINCIPAL=dict(rail='I',cover='I',ask='G',answer='I',stop='M',tip='G',confide='M',encore='G')
+PRINCIPAL=dict(rail='I',follow='M',cover='I',ask='G',answer='I',stop='M',tip='G',confide='M',encore='G')
 HIDDEN=dict(house='Behind the row, facing the stage',stripe='Close insert looking down on fingers and glass',lift='Rail insert on glass, card and jacket')
 POSES=dict(M=[67,1390,1553,1636],D=[678,764,981],G=[783,839],I=[808])
 MATCH=[59,60,64,67,423,727,764,783,819,876,1360,1390,1462,1553,1585,1636,1661]
@@ -59,7 +59,7 @@ def check_eyes(shot,opened):
     if shot in ('orbit','bow'):
         # D has her own make-up and turns completely away. Inspect her lit face and full silhouette.
         assert contrast>20 and np.percentile(opened[:,0],75)>10,(shot,red,contrast)
-    elif shot in ('rail','tip','encore'):
+    elif shot in ('rail','follow','tip','encore'):
         assert min(left,right)>4 and left+right>15 and contrast>14,(shot,left,right,contrast)
     else:
         assert min(left,right)>15,(shot,left,right)
