@@ -1,0 +1,105 @@
+{
+  "voices": {
+    "R": "Preston"
+  },
+  "lines": {
+    "movers": {
+      "direction": "Bright hail across a landing, delighted to catch them.",
+      "at": 0,
+      "reads": [
+        "Movers!",
+        "Movers!!",
+        "MOVERS!",
+        "Movers! ..."
+      ],
+      "pick": 1,
+      "why": "Median 173 Hz rises well above the 113 Hz question, strong single onset and audible-length fricative tail."
+    },
+    "him": {
+      "direction": "Quiet recognition",
+      "at": 109,
+      "pick": 0,
+      "why": "Equal short takes, low signal and clean identification in the padded read."
+    },
+    "follow": {
+      "direction": "Clipped, with a beat between instructions.",
+      "at": 143,
+      "reads": [
+        "We follow him. Keep your distance.",
+        "We follow him, keep your distance."
+      ],
+      "pick": 0,
+      "why": "A longer rest separates the order from the warning."
+    },
+    "sofa": {
+      "direction": "Brisk, perfectly reasonable.",
+      "at": 241,
+      "pick": 0,
+      "why": "The 68 frame reading has a livelier median and keeps the whole question."
+    },
+    "scare": {
+      "direction": "Aside, through the teeth.",
+      "gap": 11,
+      "pick": 0,
+      "why": "Both at 82 Hz median. Clear words with a compact final stress."
+    },
+    "price": {
+      "direction": "Best professional manner, stress thousand.",
+      "gap": 30,
+      "reads": [
+        "Five thousand dollars.",
+        "Five THOUSAND dollars.",
+        "Five thousand dollars."
+      ],
+      "pick": 2,
+      "why": "All words read back verbatim in 29 frames. Sibilant still present at the cut."
+    },
+    "done": {
+      "direction": "Accept without hesitation.",
+      "reads": [
+        "Done.",
+        "Done!",
+        "Done."
+      ],
+      "pick": 0,
+      "why": "Shortest clean Done, flat low pitch, placed exactly against the end sample of price.",
+      "sample": 662720
+    },
+    "ten": {
+      "direction": "Only to himself, with regret.",
+      "at": 651,
+      "pick": 0,
+      "why": "Both recognized as Should have said ten. Two small peaks and enough air around ten."
+    },
+    "inch": {
+      "direction": "Gently, on empty lungs.",
+      "at": 748,
+      "pick": 0,
+      "why": "Matching short reads with one central swell."
+    },
+    "there": {
+      "direction": "Relief.",
+      "at": 912,
+      "pick": 0,
+      "why": "Ten frames and down to 84 Hz, save the rest for breath."
+    },
+    "back": {
+      "direction": "A quiet command, change of plan.",
+      "at": 1021,
+      "pick": 0,
+      "why": "Low median, separate attacks, exactly two words."
+    },
+    "see": {
+      "direction": "Whispered in a hurry.",
+      "at": 1496,
+      "pick": 0,
+      "why": "The 24 frame question leaves time for Gus to search uphill. Reduce voicing in mix."
+    },
+    "following": {
+      "direction": "Level, on us let the voice fall.",
+      "at": 1571,
+      "pick": 0,
+      "why": "Matching alternatives. Low centre and a long falling envelope on the last words."
+    }
+  }
+}

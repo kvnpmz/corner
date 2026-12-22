@@ -1,0 +1,633 @@
+{
+  "version": 1,
+  "title": "Keep Your Distance",
+  "end": 1740,
+  "actors": {
+    "M": {},
+    "G": {},
+    "R": {}
+  },
+  "cameras": {
+    "hail": "python",
+    "partners": "python",
+    "identity": "python",
+    "match": "python",
+    "orders": "python",
+    "offer": "python",
+    "confer": "python",
+    "estimate": "python",
+    "sold": "python",
+    "welcome": "python",
+    "under": "python",
+    "heave": "python",
+    "regret": "python",
+    "bind": "python",
+    "darn": "python",
+    "diagnosis": "python",
+    "betrayal": "python",
+    "square": "python",
+    "runaway": "python",
+    "feel": "python",
+    "save": "python",
+    "question": "python",
+    "report": "python",
+    "escort": "python",
+    "cover": "python",
+    "park": "python",
+    "tuck": "python",
+    "knock": "python",
+    "treads": "python",
+    "foot": "python",
+    "insist": "python",
+    "gap": "python"
+  },
+  "shots": [
+    {
+      "id": "hail",
+      "at": 0,
+      "visible": [
+        "R"
+      ],
+      "camera": "hail",
+      "action": "A cup arrested"
+    },
+    {
+      "id": "partners",
+      "at": 27,
+      "visible": [
+        "R",
+        "M",
+        "G"
+      ],
+      "camera": "partners",
+      "action": "Two heads turn"
+    },
+    {
+      "id": "identity",
+      "at": 69,
+      "visible": [
+        "G"
+      ],
+      "camera": "identity",
+      "action": "The print"
+    },
+    {
+      "id": "match",
+      "at": 104,
+      "visible": [
+        "R"
+      ],
+      "camera": "match",
+      "action": "Look up from the print"
+    },
+    {
+      "id": "orders",
+      "at": 134,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "orders",
+      "action": "Put it away"
+    },
+    {
+      "id": "cover",
+      "at": 157,
+      "visible": [
+        "G"
+      ],
+      "camera": "cover",
+      "action": "Slip the picture under the bill"
+    },
+    {
+      "id": "park",
+      "at": 175,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "park",
+      "action": "Leave the tools"
+    },
+    {
+      "id": "offer",
+      "at": 233,
+      "visible": [
+        "R"
+      ],
+      "camera": "offer",
+      "action": "The resident nods inside"
+    },
+    {
+      "id": "confer",
+      "at": "line.sofa.end+3",
+      "visible": [
+        "G"
+      ],
+      "camera": "confer",
+      "action": "One small suggestion"
+    },
+    {
+      "id": "estimate",
+      "at": "line.scare.end+5",
+      "visible": [
+        "M"
+      ],
+      "camera": "estimate",
+      "action": "A premium rate"
+    },
+    {
+      "id": "sold",
+      "at": "line.price.end",
+      "visible": [
+        "R"
+      ],
+      "camera": "sold",
+      "action": "A prompt reply and a step aside"
+    },
+    {
+      "id": "welcome",
+      "at": "line.done.end+16",
+      "visible": [
+        "M"
+      ],
+      "camera": "welcome",
+      "action": "The smile stays put"
+    },
+    {
+      "id": "under",
+      "at": 480,
+      "visible": [
+        "M"
+      ],
+      "camera": "under",
+      "action": "Smile under load"
+    },
+    {
+      "id": "heave",
+      "at": 519,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "heave",
+      "action": "Hands and feet, the lift"
+    },
+    {
+      "id": "tuck",
+      "at": 531,
+      "visible": [
+        "G"
+      ],
+      "camera": "tuck",
+      "action": "Fingers under mahogany"
+    },
+    {
+      "id": "lift",
+      "at": 555,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "heave",
+      "action": "Break contact with the rug"
+    },
+    {
+      "id": "foot",
+      "at": 573,
+      "visible": [
+        "G"
+      ],
+      "camera": "foot",
+      "action": "One foot holds out"
+    },
+    {
+      "id": "straight",
+      "at": 599,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "heave",
+      "action": "They stand up together"
+    },
+    {
+      "id": "regret",
+      "at": 638,
+      "visible": [
+        "G"
+      ],
+      "camera": "regret",
+      "action": "The first backward steps"
+    },
+    {
+      "id": "bind",
+      "at": 708,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "bind",
+      "action": "The bad angle and spare room"
+    },
+    {
+      "id": "insist",
+      "at": 743,
+      "visible": [
+        "M"
+      ],
+      "camera": "insist",
+      "action": "Just an inch"
+    },
+    {
+      "id": "gap",
+      "at": 774,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "gap",
+      "action": "Light to spare"
+    },
+    {
+      "id": "darn",
+      "at": 801,
+      "visible": [],
+      "camera": "darn",
+      "action": "An inch and a knock"
+    },
+    {
+      "id": "knock",
+      "at": 882,
+      "visible": [],
+      "camera": "knock",
+      "action": "The splayed foot"
+    },
+    {
+      "id": "loss",
+      "at": 909,
+      "visible": [],
+      "camera": "darn",
+      "action": "Give back the inch"
+    },
+    {
+      "id": "diagnosis",
+      "at": 994,
+      "visible": [
+        "G"
+      ],
+      "camera": "diagnosis",
+      "action": "Where did it go?"
+    },
+    {
+      "id": "betrayal",
+      "at": 1050,
+      "visible": [
+        "M"
+      ],
+      "camera": "betrayal",
+      "action": "Marv considers his options"
+    },
+    {
+      "id": "square",
+      "at": 1092,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "square",
+      "action": "Give back a little more and square"
+    },
+    {
+      "id": "runaway",
+      "at": 1170,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "runaway",
+      "action": "Two quick steps, both ends clear"
+    },
+    {
+      "id": "feel",
+      "at": 1296,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "feel",
+      "action": "One foot over the abyss"
+    },
+    {
+      "id": "treads",
+      "at": 1365,
+      "visible": [
+        "G"
+      ],
+      "camera": "treads",
+      "action": "Down another tread"
+    },
+    {
+      "id": "save",
+      "at": 1410,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "save",
+      "action": "Take the weight"
+    },
+    {
+      "id": "question",
+      "at": 1490,
+      "visible": [
+        "M"
+      ],
+      "camera": "question",
+      "action": "No chance to turn around"
+    },
+    {
+      "id": "report",
+      "at": 1550,
+      "visible": [
+        "G"
+      ],
+      "camera": "report",
+      "action": "Look uphill past Marv. Let it register."
+    },
+    {
+      "id": "escort",
+      "at": 1642,
+      "visible": [
+        "M",
+        "G",
+        "R"
+      ],
+      "camera": "escort",
+      "action": "The easiest step of all"
+    }
+  ],
+  "actions": [
+    [
+      "M37",
+      "M",
+      "blink",
+      37
+    ],
+    [
+      "M167",
+      "M",
+      "blink",
+      167
+    ],
+    [
+      "M351",
+      "M",
+      "blink",
+      351
+    ],
+    [
+      "M455",
+      "M",
+      "blink",
+      455
+    ],
+    [
+      "M519",
+      "M",
+      "blink",
+      519
+    ],
+    [
+      "M592",
+      "M",
+      "blink",
+      592
+    ],
+    [
+      "M814",
+      "M",
+      "blink",
+      814
+    ],
+    [
+      "M908",
+      "M",
+      "blink",
+      908
+    ],
+    [
+      "M988",
+      "M",
+      "blink",
+      988
+    ],
+    [
+      "M1063",
+      "M",
+      "blink",
+      1063
+    ],
+    [
+      "M1186",
+      "M",
+      "blink",
+      1186
+    ],
+    [
+      "M1342",
+      "M",
+      "blink",
+      1342
+    ],
+    [
+      "M1511",
+      "M",
+      "blink",
+      1511
+    ],
+    [
+      "M1692",
+      "M",
+      "blink",
+      1692
+    ],
+    [
+      "G38",
+      "G",
+      "blink",
+      38
+    ],
+    [
+      "G106",
+      "G",
+      "blink",
+      106
+    ],
+    [
+      "G192",
+      "G",
+      "blink",
+      192
+    ],
+    [
+      "G316",
+      "G",
+      "blink",
+      316
+    ],
+    [
+      "G546",
+      "G",
+      "blink",
+      546
+    ],
+    [
+      "G676",
+      "G",
+      "blink",
+      676
+    ],
+    [
+      "G903",
+      "G",
+      "blink",
+      903
+    ],
+    [
+      "G1013",
+      "G",
+      "blink",
+      1013
+    ],
+    [
+      "G1190",
+      "G",
+      "blink",
+      1190
+    ],
+    [
+      "G1347",
+      "G",
+      "blink",
+      1347
+    ],
+    [
+      "G1552",
+      "G",
+      "blink",
+      1552
+    ],
+    [
+      "G1680",
+      "G",
+      "blink",
+      1680
+    ],
+    [
+      "R54",
+      "R",
+      "blink",
+      54
+    ],
+    [
+      "R282",
+      "R",
+      "blink",
+      282
+    ],
+    [
+      "R432",
+      "R",
+      "blink",
+      432
+    ],
+    [
+      "R1666",
+      "R",
+      "blink",
+      1666
+    ],
+    [
+      "incline",
+      "R",
+      "nod",
+      "line.sofa.start+29",
+      {
+        "strength": 1.1
+      }
+    ],
+    [
+      "business",
+      "M",
+      "nod",
+      "line.price.start+17",
+      {
+        "strength": 0.64
+      }
+    ],
+    [
+      "accept",
+      "R",
+      "nod",
+      "line.done.start+8",
+      {
+        "strength": 0.78
+      }
+    ],
+    [
+      "hold",
+      "M",
+      "almost",
+      469,
+      {
+        "strength": 0.24
+      }
+    ],
+    [
+      "push",
+      "M",
+      "almost",
+      878,
+      {
+        "strength": 0.39
+      }
+    ],
+    [
+      "pull",
+      "G",
+      "almost",
+      882,
+      {
+        "strength": 0.34
+      }
+    ],
+    [
+      "recover",
+      "G",
+      "almost",
+      1203,
+      {
+        "strength": 0.65
+      }
+    ],
+    [
+      "gasp",
+      "M",
+      "almost",
+      1350,
+      {
+        "strength": 0.74
+      }
+    ],
+    [
+      "step",
+      "M",
+      "almost",
+      1701,
+      {
+        "strength": 0.44
+      }
+    ]
+  ]
+}
