@@ -143,11 +143,14 @@ def upload(scope):
             scope.plain(name, image)
 
 
-def through_glass(scope, camera, controls=Controls(), *, transmission=0.81, scene=(), common=None, **options):
+def through_glass(
+    scope, camera, controls=Controls(), *, transmission=0.81, scene=(), common=None, readback=None, **options
+):
     """Two passes for dialogue. Reuse the lit cabin on the GPU, then shade the glazing.
 
     Supply preceding set layers as scene. The same camera, cast, pose and set are
-    used on both passes. The paint, depth prepass and finish all stay in Look.
+    used on both passes. The paint, depth prepass and finish all stay in Look. Only the final
+    pass writes to the optional caller-owned RGBA readback buffer.
     """
     if not 0 <= transmission <= 1:
         raise ValueError("Transmission must be in [0, 1]")
@@ -164,4 +167,7 @@ def through_glass(scope, camera, controls=Controls(), *, transmission=0.81, scen
     shell = layers(controls, **dict(options, cast=""))[0]
     shell["uniforms"]["coupeTransmission"] = transmission
     shell["bind"] = {"coupeView": "coupe_interior"}
-    return scope.render(scene + [shell] + first[1:], camera, common)
+    final = scene + [shell] + first[1:]
+    if readback is None:
+        return scope.render(final, camera, common)
+    return scope.render(final, camera, common, readback=readback)

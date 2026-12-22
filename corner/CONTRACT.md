@@ -19,6 +19,7 @@ Work in `episodes/partNN/` under the project root. One writer holds `partN.lock`
 * Use `mesh_checks.audit(play, frames, pairs=...)` for visible costumes, joins and shoe height. Supply world mesh pairs for `separate`, optionally filtering ground with `raised`. Set `include_edges=True` to count crossings at face boundaries.
 * Before build and dress, use `ensemble.furniture.hooks(pose, table, seat)` with two `Surface(x, z, width, depth, height)` rectangles in metres for seated figures facing +Z.
 * Use `ensemble.hands` for named shapes, `touching` and `repose`. Verify reachable targets with `grip`. Apply `hand_data` and `wrap` to posed skin in handle coordinates.
+* For a windscreen shot, `pink_coupe.through_glass(..., readback=buffer)` writes the final RGBA pass and returns `None`. Omit the buffer for top-down RGB.
 
 ## Delivery
 
