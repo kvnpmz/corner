@@ -57,7 +57,7 @@ A two-shot scene with a locked line called `stop` from G. Swap in the real cast,
 
 Paths start in `../archive/corner/`. Copy only the parts chosen for the scene into its slot. Adapt the blocking, map names and lighting there. Never import an archive from a live episode.
 
-* **Coupe finish** — Choose `enamel` in `part20/enamel.glsl` or the brushed paint in the material 40 branch of `part19/staging.glsl`.
+* **Coupe finish** — Match Part 21’s brushed pink paint and dark lower reflections. Use the material 40 branch after `coupePaint` in `part21/staging.glsl` (`stock=0`, same as Part 19). Adapt the awning shadow to the set. For a clear view of the tan cabin, `part21/staging.py` uses two passes with `coupeTransmission=0.954`. Part 20’s `enamel` in `part20/enamel.glsl` is an alternate finish.
 * **Old town** — Pair `part19/rue.py` with `part19/staging.glsl`, or `part20/city.py` with `part20/enamel.glsl`. Keep matching texture uploads and set tags.
 * **Soft ground shadows** — `ground` and `under` in `part18/afternoon.glsl` use four person positions and two vehicle footprints. Set them in street coordinates.
 * **Soft focus** — `Camera` in `part16/part16/focus.py` softens both sides of the focus plane. Check silhouettes and reduced previews, which can bypass this pass.
