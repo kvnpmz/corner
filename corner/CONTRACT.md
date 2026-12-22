@@ -16,6 +16,7 @@ Work in `episodes/partNN/` under the project root. One writer holds `partN.lock`
 * Declare local binary data in media/manifest.json. Keep executables in source. Inputs missing from Git have digest-addressed recovery copies under checks/direction-inputs/. Keep auditions in checks/night/, notes and proofs in checks/, previews in work/early/night/, work/detail/ and work/comparisons/. Keep candidate.mp4, candidate.sha256 and versions/ local.
 * Shared cast and cast_sh2 are distinct sets. Preserve the older cast, cars, set and textures. Props include Marv’s pistol. The voice cache is local. kit/glb.py is a live dependency. car/ and evidence/ retain workshop history.
 * For the recurring vehicle, declare `{"pink_coupe":"v1"}` in assets.json and import pink_coupe. Runtime uses the baked meshes, maps, rig and shaders in library/vehicles/pink_coupe/v1/. The original authoring and diagnostic tools remain in the Part 18 media archive. Re-baking still needs Part 16 authoring modules and the car study. Never import those from a live episode.
+* Use `mesh_checks.audit(play, frames, pairs=...)` for visible costumes, joins and shoe height. Supply world mesh pairs for `separate`, optionally filtering ground with `raised`. Set `include_edges=True` to count crossings at face boundaries.
 
 ## Delivery
 
