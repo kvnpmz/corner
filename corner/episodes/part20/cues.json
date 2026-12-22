@@ -695,8 +695,8 @@
         "hold": 28,
         "fall": 11,
         "values": {
-          "gazeX": 11,
-          "gazeY": -16
+          "gazeX": -2,
+          "gazeY": -2.5
         }
       }
     ],

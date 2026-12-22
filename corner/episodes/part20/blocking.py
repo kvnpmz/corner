@@ -20,7 +20,7 @@ def slip(f):
     return sum(pulse(f,t,8)*sin(.33*(f-t+4)) for t in PASS)
 def coupe(f):
     if f<ALLEY:return A([2.33,-.15,-6.75]),np.eye(3)
-    if f<ARRIVE:return A([1.55,0,-2.635]),ry(-5)
+    if f<ARRIVE:return A([1.55,0,-2.833]),ry(-5)
     u=max(0,(842-f)/37)
     return A([1.74+u*u*3.08,0,-3.25-u*u*11]),ry(-16*min(1,u*4))@rz(slip(f)*1.32)
 def door(f):
@@ -48,12 +48,15 @@ def screen(f):
 def owner(f):
     return ('stowed' if ARRIVE<=f<SHOES else 'both' if f<1361 else 'right' if f<=THROW else 'flight' if f<LAND else 'gravel' if f<FLASH else 'shards',
             'pocket' if f<1586 else 'right')
-def pocket(p):return p['S']+p['C']@[.084,-.164,.105]
+def tuck(f):return ease(f,1411,1418)-ease(f,1450,1455)
+def pocket(p):return p['S']+p['C']@[.084,-.167,.183]
 def reply(p,f):
-    lift=ease(f,1586,1599); show=ease(f,1599,1612); offer=ease(f,1622,1644)
+    lift=ease(f,1586,1596); show=ease(f,1595,1612); offer=ease(f,1622,1644)
     C=p['C']
-    centre=pocket(p)+C@A([-.105*lift-.105*show,.175*lift-.036*show,.065*lift+.202*show])
-    return mix(centre,[.47,1.295,.38],offer),ry(-92+25*show+16*offer)@rx(22*show-15*offer)
+    # Draw straight up through the welt before bringing the case towards him.
+    clear=ease(f,1595,1607)
+    centre=pocket(p)+C@A([-.105*clear-.105*show,.114*lift+.028*show,.189*show])
+    return mix(centre,[.47,1.295,.38],offer),ry(-90+23*show+16*offer)@rx(22*show-15*offer)
 def base(actor,f,events,speech):
     c=dict.fromkeys(COLUMNS,0.)
     if actor=='S':return list(c.values())
@@ -79,7 +82,7 @@ def base(actor,f,events,speech):
             (1273,23,5,30,-8,-.23),(1287,8,62,7,-2,-.48),(1345,8,62,7,-2,-.48),
             (1359,23,4,0,-20,-.46),(1381,21,-42,-15,-11,-.41),(1398,22,-68,-6,-10,-.44),
             (1442,22,-68,-6,-10,-.36),(1461,7,-11,-5,-3,-.16),(1518,-3,1,0,-1,.14),
-            (1545,-3,1,0,-1,.17),(1562,13,59,3,-20,-.18),(1598,13,59,3,-20,-.22),
+            (1545,-3,1,0,-1,.17),(1562,13,59,2,-24,-.18),(1598,13,59,2,-24,-.22),
             (1648,18,46,12,-24,-.36),(1673,17,46,12,-24,-.43),(1683,7,61,8,-3,-.49)])
         c.update(y=HEIGHT,by=4,hips=4,bx=.36*breath,pitch=pitch+6*(1-ease(f,653,669)+ease(f,748,773)-ease(f,1266,1273))+.48*breath,yaw=yaw,roll=-3*pulse(f,683,16),
                  gazeX=gx-1,gazeY=gy-(7-4*present(f))*(1-ease(f,653,669)+ease(f,748,773)-ease(f,1266,1273)),brow=brow,smile=-.29+.37*pulse(f,1521,26))

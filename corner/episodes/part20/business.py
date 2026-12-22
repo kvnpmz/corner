@@ -32,11 +32,11 @@ def pad(p,side,n=1):
 
 def thumb(f,s):
     t=b.tapping(f,s)
-    return A([s*(.017+.004*sin(.6*f)*t),-.011+.011*t,-.01-.009*(1-t)])
+    return A([s*(.024+.002*sin(.6*f)*t),-.011+.011*t,-.011-.005*(1-t)])
 def text(p,f,s,side):
     x,R=b.screen(min(f,b.THROW))
     d=thumb(f,s)
-    return touching(side,x+R@d,[s*.09,-1,-.41],R@[-s*.53,.4,.73],R@[-s,0,-.05],'cup','thumb')
+    return touching(side,x+R@d,[s*.09,-1,-.41],R@[-s*.3501,.3901,.8516],R@[-s*.9367,-.1483,-.3172],'type','thumb')
 
 def agent(p,f):
     arms,feet={},{}
@@ -47,18 +47,24 @@ def agent(p,f):
         lift=.205*w if s<0 else .128*sin(np.pi*w)
         foot=plant@[s*(.435-.30*w),.092+lift,.057-.264*w]
         feet[side]=(foot,plant@ry(12*s)@rx(81*lift),plant)
-        rest=hang(p,s)
+        # With the wide plant his thighs slope outwards under the cuffs.
+        rest=spec(p['origin']+plant@[.34*s,-.12,.115],plant@[s*.45,-1,-.58],
+                  plant@[.225*s,-1,.19],plant@[-s,0,.03],'rest')
         hand=text(p,f,s,side)
         if s>0:
-            hand=blend(hand,(ease(f,1360,1376),rest))
+            hand=blend(hand,(ease(f,1360,1376),rest,[.069,.038,.11]))
         else:
             recover=ease(f,1381,1398)
             hand=blend(hand,(recover,rest,[-.12,.08,.12]))
-            inside=spec(p['S']+p['C']@[-.043,-.19,.146],[-.69,-.75,.27],[.95,.22,-.2],[0,0,-1],'flat')
-            hand=blend(hand,(ease(f,1394,1419)-ease(f,1450,1466),inside,[.01,.025,.13]))
+            # Approach the open seam from his right. The wrist follows the fingers in.
+            C=p['C']
+            tuck=b.tuck(f)
+            at=mix([-.207,-.215,.224],[-.043,-.19,.188],tuck)
+            inside=spec(p['S']+C@at,C@[-.69,-.75,.27],C@[.95,.22,-.337],C@[0,0,-1],'flat')
+            hand=blend(hand,(ease(f,1394,1411)-ease(f,1455,1466),inside,[-.028,.015,.095]))
         snap=pulse(f,1502+5*s,4)+.38*pulse(f,1513+5*s,3)
         if snap>.0001:
-            stiff=spec(p['origin']+p['C']@[.279*s,-.122,.186],[s*.43,-1,-.55],[s*.096,-.82,.51],[-s,0,0],'flat')
+            stiff=spec(p['origin']+p['C']@[.344*s,-.122,.211],[s*.43,-1,-.55],[s*.22,-.82,.51],[-s,0,0],'flat')
             hand=blend(hand,(snap,stiff))
         arms[side]=hand
     return repose(p,arms,feet)
@@ -67,17 +73,21 @@ def gus(p,f):
     C=p['C'];S=p['S']
     if f<b.ARRIVE:
         for s,side in SIDES:
-            arms[side]=spec(S+C@[-s*.105,-.223+.053*s,.194+.023*s],C@[s*.44,-1,.04],C@[-s,.12,-.29],C@[0,.18,-1],'rest')
-            feet[side]=(p['origin']+p['seat']@[s*.17,.092-.962,.202],p['seat']@ry(s*12),p['seat'])
+            arms[side]=spec(S+C@[-s*(.083 if s>0 else .069),-.228+.069*s,.299 if s>0 else .314],
+                            C@[s*.54,-1,.16],C@[-s,.12,-.072 if s>0 else .313],C@[0,.18,-1],'loose')
+            feet[side]=(p['origin']+p['seat']@[s*.129,.092-.962,.068]+A([0,0,.247]),p['seat']@ry(s*12),p['seat'])
     else:
         for s,side in SIDES:
-            feet[side]=(p['origin']+p['seat']@[s*.15,.092-b.RAIL[1],.376],p['seat']@ry(s*7),p['seat']@rx(-65))
+            feet[side]=(p['origin']+p['seat']@[s*.125+.042,.092-b.RAIL[1],.347],p['seat']@ry(s*7),p['seat']@rx(-65))
             arms[side]=thigh(p,s,up=.084,fore=.307)
         w=ease(f,1109,1122)-ease(f,1139,1153)
         arms['L']=blend(arms['L'],(w,spec(S+C@[.078,-.212,.344],C@[.58,-1,.06],C@[-1,0,.14],-Y,'loose')))
         x,r=b.reply(p,f)
-        take=touching('R',x+r@[-.016,.031-.051*ease(f,1595,1612),-.009],C@[-.56,-1,.39],r@[.79,.16,.38],r@[.37,0,-1],'pinch','pinch')
-        arms['R']=blend(arms['R'],(ease(f,1565,1586),take,C@[0,.025,.074]))
+        reach=ease(f,1565,1581)
+        grasp=ease(f,1581,1586)
+        take=touching('R',x+r@[-.026-.063*(1-grasp),.038-.055*ease(f,1599,1612),-.015],
+                      C@[-.56,-1,.39],r@[.7995,.5608,.2153],r@[.4809,-.3828,-.7888],'offer','thumb')
+        arms['R']=blend(arms['R'],(reach,take,C@[-.012,.025,.088]))
     return repose(p,arms,feet)
 def pose(k,row,f,columns):
     p=body(dict(zip(columns,row)),f)

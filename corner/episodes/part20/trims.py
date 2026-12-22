@@ -55,6 +55,25 @@ def breast_pocket(m, p, filled):
     """A welt over the bottom half of the phone, following the checked coat."""
     from ensemble.suit import cast_on
 
+    if p['frame']>=880:
+        # Keep a real shell over the lower part of the handset. The mouth relaxes after the draw.
+        from motion import ease
+        width=.059
+        u=np.array([-1.,-.71,-.39,0.,.39,.71,1.])
+        shell=[]
+        for y,dz in ((-.263,0),(-.246,.005),(-.196,.005),(-.162,.006),(-.159,.009),(-.15,.009)):
+            row=[]
+            for t in u:
+                a,b=.084+width*t,y+.002*t
+                at=chest_point(p,a,b,.002)
+                depth=((at-p['S'])@p['C'])[2]
+                fill=(1-ease(p['frame'],1596,1604))*float(abs(t)<1 and y>-.26)
+                row.append(at+p['C'][:,2]*(dz+fill*(.19-depth)))
+            shell.append(row)
+        for low,high,tint in zip(shell,shell[1:],('452021','562928','683b3a','341a1a','90564b')):
+            for i in range(len(u)-1):
+                m.quad([low[i],low[i+1],high[i+1],high[i]],tint,'cloth',tile=(.3,.3),spec=2)
+        return
     x = np.linspace(.050, .118, 9)
     u = (x - .084) / .034
     y = -.133 + .005*u
@@ -73,3 +92,74 @@ def breast_pocket(m, p, filled):
     for low,high,tint in zip(rows,rows[1:],("502f2e","321a1b","603b39","976865")):
         for i in range(len(x)-1):
             m.quad([low[i],low[i+1],high[i+1],high[i]],tint,"cloth",tile=(.2,.2),spec=2)
+
+
+def sill(p):
+    """Keep the elbow inside the cabin until the bottom of the sleeve clears the window rail."""
+    import blocking as b
+    origin,_=b.coupe(p['frame'])
+    def press(v):
+        x,y,z=(v-origin).T
+        sleeve=(x<-.64)&(y>.64)
+        inner=sleeve&(x>-.76)&(y<1.016)
+        edge=sleeve&~inner&(x>-.857)&(y<1.048)
+        v[inner,0]=origin[0]+np.maximum(x[inner],-.65)
+        v[edge,1]=origin[1]+1.048
+    p['press']=press
+
+
+def rail(m,p):
+    """Compress the seat of Gus's trousers against the top flange."""
+    import blocking as b
+    for v in m.batches['Gweave']:
+        seat=(v[:,0]>b.RAIL[0]-.30)&(v[:,1]>.48)
+        v[seat,1]=np.maximum(v[seat,1],.7205)
+
+
+def lining(m,p,f):
+    """Part the two fronts along the jacket opening. Keep both original UVs and woven edges."""
+    from motion import ease
+    amount=ease(f,1407,1412)-ease(f,1455,1460)
+    if amount<=0:return
+    pos,rot=p['S'],p['C']
+    # The dark facing under the raised lapel covers the hollow interior of the coat.
+    with m.at(pos,rot):
+        m.quad([[-.065,-.353,.054],[.139,-.353,.054],[.139,-.042,.054],[-.065,-.042,.054]],
+               '19263e','cloth',spec=2)
+        m.quad([[-.058,-.187,.067],[.095,-.187,.067],[.095,-.052,.067],[-.058,-.052,.067]],
+               'c0bac0','cloth',spec=4)
+    v=m.batches['Mfront'][0]
+    xyz=(v[:,:3]-pos)@rot
+    tri=v.reshape(-1,3,12)
+    edge=xyz[:,0].reshape(-1,3)
+    front=(xyz[:,2]>.04)&(xyz[:,1]>-.437)&(xyz[:,1]<-.008)&(v[:,11]<17.38)
+    part=front.reshape(-1,3).any(1)
+    # The tailored coat already has vertices on the centre line. Snap these to the
+    # cut and duplicate them once per facing, avoiding a second cut at the endpoint.
+    edge[abs(edge)<.0001]=0
+    crosses=part&(edge.min(1)<=0)&(edge.max(1)>=0)
+    pieces=[]
+    for face,x in zip(tri[crosses],edge[crosses]):
+        for side in (-1,1):
+            poly=[]
+            for i in range(3):
+                if x[i]*x[i-1]<0:
+                    r=x[i]/(x[i]-x[i-1])
+                    point=face[i]+r*(face[i-1]-face[i])
+                    # Duplicate seam vertices for the lining and lapel.
+                    point[:3]+=side*.00002*rot[:,0]
+                    poly.append(point)
+                if x[i]==0:
+                    point=face[i].copy()
+                    offset=(point[:3]-pos)@rot[:,0]
+                    point[:3]+=(side*.00002-offset)*rot[:,0]
+                    poly.append(point)
+                elif x[i]*side>0:poly.append(face[i])
+            for j in range(1,len(poly)-1):pieces.extend((poly[0],poly[j],poly[j+1]))
+    batch=np.vstack([tri[part&~crosses].reshape(-1,12),pieces]).astype('f')
+    x,y,z=((batch[:,:3]-pos)@rot).T
+    weight=amount*np.clip((z-.049)/.054,0,1)*np.clip((.176-abs(x))/.125,0,1)
+    weight*=np.clip(np.minimum((-.038-y)/.066,(y+.366)/.086),0,1)
+    batch[:,:3]+=np.outer(weight*np.where(x>=0,.085,-.053),rot[:,2])
+    batch[:,10]*=1.-weight*np.where(x<0,.56,.08)
+    m.batches['Mfront'][0]=np.vstack([tri[~part].reshape(-1,12),batch])

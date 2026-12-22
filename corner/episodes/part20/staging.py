@@ -11,14 +11,20 @@ HERE=Path(__file__).parent
 stock=False
 def fit(k,man):
     if k=='G':man.design.update(crown=None,tie=None)
-def pose(k,f):return business.pose(k,play.row(k,f),f,play.columns)
+def pose(k,f):
+    p=business.pose(k,play.row(k,f),f,play.columns)
+    if k=='G' and f<b.ALLEY:trims.sill(p)
+    return p
 def details(k,m,p):
     f=p['frame']
-    if k=='M':trims.earpiece(m,p)
+    if k=='M':
+        trims.earpiece(m,p)
+        trims.lining(m,p,f)
     if b.seated(k,f):trims.belt(m,p,1 if k=='M' else -1)
     if k=='G':
         trims.breast_pocket(m,p,.29*(f<1586))
         if f>=b.PLANT:
+            trims.rail(m,p)
             with m.at(p['P']['wrist.L'],p['C']):
                 m.box([0,.034,0],[.052,.019,.053],'33211b','grain',spec=42)
                 m.box([0,.047,0],[.042,.009,.042],'e3d3b4','grain',spec=44)
@@ -87,7 +93,7 @@ def prepare(f,batch_type):
         handLayer=retag({'flesh':hands.pack()['flesh']},'M',f,p)
         layers.append(dict(mesh=handLayer,bind=play.cast['M'].bind,uniforms=dict(cabin=2,artist=0,speech=0.,anchor=tuple(p['S']))))
     m=batch_type()
-    if 'G' in s['visible'] and f>=1586:phone(m,f,*b.reply(pose('G',f),f),False)
+    if 'G' in s['visible'] and f>=b.PLANT:phone(m,f,*b.reply(pose('G',f),f),False)
     if b.owner(f)[0]=='shards':debris(m,f)
     elif b.owner(f)[0]!='stowed' and ('M' in s['visible'] or s['id'] in {'thread','letter','barrel','drop'}):
         phone(m,f,*b.screen(f))

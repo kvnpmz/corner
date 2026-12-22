@@ -125,8 +125,14 @@ def cafe(m,x,z):
         m.quad([[x,2.77,z],[x+1.53*cos(a),2.24,z+1.53*sin(a)],[x+1.53*cos(a+.628),2.24,z+1.53*sin(a+.628)],[x,2.77,z]],CREAM if k%2 else 'c15b2f','thread',spec=-18)
 def market(m):
     slab(m,4,-.15,0,24,87,'756d71','tarmac')
-    for x in [-1.4,12.79]:
-        slab(m,x,0,0,5.08,84,'b8a697')
+    for x in [-1.4,14.89]:
+        if x<0:
+            slab(m,x,0,0,5.08,84,'b8a697')
+        else:
+            # Leave the cross street open all the way through the opposite kerb.
+            for a,z in ((-42,11.1),(18.5,42)):
+                slab(m,x,0,(a+z)/2,5.08,z-a,'b8a697')
+            slab(m,19,-.15,14.8,14,7.4,'756d71','tarmac')
         for i in range(-5,5):
             if x>0 and i==2:continue
             place(m,house((i+(3 if x>0 else 9))%8,False),[x+(2.44 if x>0 else -2.44),0,i*7.4],ry(-90 if x>0 else 90))
@@ -135,26 +141,27 @@ def market(m):
     tower(m,9,-40);place(m,house(3,False),[25,0,14.8],ry(-90));tower(m,5,40)
     for i in range(-8,9):
         z=i*4.34
-        for x in (1.03,10.35):
+        for x in (1.03,12.45):
+            if x>2 and i in (3,4):continue
             box(m,x,-.059,z,.245,.18,4.321,'e1cdb2','wall')
             pole(m,[x,0,z+.72],[x,.696,z+.72],.082,IRON)
             pole(m,[x,.514,z+.72],[x,.612,z+.72],.086,'f5d294')
         box(m,5.62,-.137,z,.081,.018,2.46,CREAM)
         if i%2:
-            for x in (6.4,7.62):box(m,x,-.133,z,.053,.024,8.68,'a99a8b','metal')
+            for x in (6.09,7.31):box(m,x,-.133,z,.053,.024,8.68,'a99a8b','metal')
             pole(m,[-3.82,6.565,z],[15.2,6.642,z],.031)
-            if i not in (1,-1):place(m,tree(i),[10.63,0,z-2.26],np.eye(3)*.74)
-        if i in (2,4,-6):place(m,tree(i),[-2.09,0,z+.91],np.eye(3)*.74)
+            if i not in (1,-1,3,5):place(m,tree(i),[12.67,0,z-2.26],np.eye(3)*.74)
+        if i in (2,4,-6):place(m,tree(i),[-2.76,0,z+.91],np.eye(3)*.74)
         if i%3==0:
             cafe(m,-2.82,z-1.66)
-            box(m,-1.86,.449,z-3.14,.515,.92,.59,'29524e','ribs')
-            box(m,-1.86,.937,z-3.14,.543,.104,.61,IRON)
-    for x in (6.4,7.62):pole(m,[x,6.59,-35],[x,6.59,35],.032)
+            box(m,-2.64,.449,z-3.14,.515,.92,.59,'29524e','ribs')
+            box(m,-2.64,.937,z-3.14,.543,.104,.61,IRON)
+    for x in (6.09,7.31):pole(m,[x,6.59,-35],[x,6.59,35],.032)
     for i in range(-6,6):
         if i not in [-2,-1,0,1,2,3]:place(m,vehicle('car',i%6),[2.26,-.15,4.62*i])
-        if i not in [3,4]:place(m,vehicle('car',(3+i)%6),[9.166,-.15,4.62*i],ry(180))
-    pole(m,[2.97,-.15,12.67],[2.97,3.36,12.67],.066)
-    box(m,2.97,3.019,12.67,.54,1.41,.41,IRON)
+        if i not in [3,4]:place(m,vehicle('car',(3+i)%6),[11.266,-.15,4.62*i],ry(180))
+    pole(m,[2.97,-.15,14.82],[2.97,3.36,14.82],.066)
+    box(m,2.97,3.019,14.82,.54,1.41,.41,IRON)
 def alley(m):
     slab(m,0,0,0,12,55,'665959','bricks',.24)
     for s in [-1,1]:
@@ -202,11 +209,11 @@ def road(m):
                 pole(m,[11,9.37,z],[11+2.41*s,9.82,z],.073)
                 box(m,11+2.41*s,9.74,z,1.36,.183,.359,'382e3b')
     for z in (-13,21):
-        for x in (3.3,18.97):pole(m,[x,0,z],[x,6.8,z],.155,'95867b')
-        box(m,11.12,6.35,z,16,.36,.45,'928987')
+        for x in (2.46 if z<0 else 3.3,18.97):pole(m,[x,0,z],[x,6.8,z],.155,'95867b')
+        box(m,10.71,6.35,z,16.86,.36,.45,'928987')
         for i in range(2):
-            box(m,6.08+5.48*i,6.92,z,5.21,2.1,.34,'272c35')
-            panel(m,6.08+5.48*i,6.92,z+.18,5.14,2.05,'sign'+str(6+i))
+            box(m,6.08+5.48*i,6.92,z+.40,5.21,2.1,.34,'272c35')
+            panel(m,6.08+5.48*i,6.92,z+.58,5.14,2.05,'sign'+str(6+i))
     for i in range(-6,7):
         x=31+.4*sin(i)
         box(m,x,2.63,i*9,1.7,5.22,1.21,'aa9583','bricks')
@@ -237,7 +244,37 @@ def bicycle(m):
     place(m,head(2),[0,1.544,.146])
     for s in (-1,1):
         pole(m,[.19*s,1.333,.023],[.255*s,1.109,.314],.051,'c98c24','thread')
-def cycle(f):return 3.33+1.24*(ease(f,60,88)-ease(f,113,137)),-21.18+.141*f
+def cycle(f):
+    door=1.08*(ease(f,60,88)-ease(f,113,137))
+    van=1.55*(ease(f,149,185)-ease(f,247,268))
+    return 3.68+door-van,-21.18+.141*f
+def bike_yaw(f):
+    return np.degrees(np.arctan2(cycle(f+1)[0]-cycle(f-1)[0],.282))
+def rider(m,f):
+    x,z=cycle(f)
+    with m.at([x,-.15,z],ry(bike_yaw(f))):
+        place(m,bicycle(),[0,0,0])
+        for axle in (-.53,.53):
+            roll=rx(np.degrees(z/.36))
+            place(m,spokes(),A([0,.36,axle])-roll@[0,.36,0],roll)
+        for s in (-1,1):
+            pedal=[s*.151,.354+s*.168*sin(.214*f),s*.168*cos(.214*f)]
+            knee=[s*.13,.64+s*.12*sin(.214*f),.201]
+            pole(m,[s*.112,.94,-.15],knee,.088,'313a51','thread')
+            pole(m,knee,pedal,.067,'323451','thread')
+            box(m,*pedal,.102,.091,.203,'412122')
+def junction(f):
+    t=max(0,f-268)
+    # Quarter turn around the block, then straight through the opening in the kerb.
+    u=min(1,max(0,(t-12)/16))
+    a=u*pi/2
+    yield 'van',4,4.24+2.8*(1-cos(a))+.29*max(0,t-28),10+min(2.,t/6)+2.8*sin(a),90*u
+    # Brake into the stop by the far end of the street.
+    d=min(53,max(0,f-244))
+    yield 'tram',1,6.70,-35+.235*(min(244,f)+d-d*d/106),0
+    for j in range(3):
+        z=22-.213*f+j*24
+        if abs(z)<34:yield 'car',j+2,9.18,z,180
 def traffic(f):
     for i,t in enumerate(b.PASS):
         z=(f-t)*.63
@@ -260,28 +297,14 @@ def action(m,f,name):
             if seen(x,.92,z,1.13):walker(m,i,f,x,0,z,angle)
         x,z=cycle(f)
         if seen(x,1,z,1.5):
-            with m.at([x,-.15,z],ry(19*sin((f-58)*.074) if 58<f<141 else 0)):
-                place(m,bicycle(),[0,0,0])
-                for axle in (-.53,.53):
-                    roll=rx(np.degrees(z/.36))
-                    place(m,spokes(),A([0,.36,axle])-roll@[0,.36,0],roll)
-                for s in (-1,1):
-                    pedal=[s*.151,.354+s*.168*sin(.214*f),s*.168*cos(.214*f)]
-                    knee=[s*.13,.64+s*.12*sin(.214*f),.201]
-                    pole(m,[s*.112,.94,-.15],knee,.088,'313a51','thread')
-                    pole(m,knee,pedal,.067,'323451','thread')
-                    box(m,*pedal,.102,.091,.203,'412122')
+            rider(m,f)
         for i,y in enumerate([3.46,2.62]):
             on=(f>=267)==bool(i)
-            pole(m,[2.97,y,12.47],[2.97,y,12.35],.181,('ff3c12' if i==0 else '35ff49') if on else '352934')
-            if on:box(m,2.97,y,12.34,.226,.224,.03,'ff2b03' if i==0 else '67ff32','grain',-32)
-        t=max(0,f-268)
-        place(m,vehicle('van',4),[4.24+5.41*ease(t,14,36),-.15,10+.169*t],ry(89*ease(t,13,29)))
-        z=-35+.235*f
-        if seen(6.88,1.61,z,6.8):place(m,vehicle('tram',1),[6.37,-.15,z])
-        for j in range(3):
-            z=22-.213*f+j*24
-            if (abs(z-(-35+.235*f))>9) and seen(7.93,.78,z,2.3):place(m,vehicle('car',j+2),[7.93,-.15,z],ry(180))
+            pole(m,[2.97,y,14.62],[2.97,y,14.50],.181,('ff3c12' if i==0 else '35ff49') if on else '352934')
+            if on:box(m,2.97,y,14.49,.226,.224,.03,'ff2b03' if i==0 else '67ff32','grain',-32)
+        for k,i,x,z,angle in junction(f):
+            if seen(x,1.5,z,6.8 if k=='tram' else 3):
+                place(m,vehicle(k,i),[x,-.15,z],ry(angle))
     elif name=='alley':
         walker(m,7,f,-.47,0,-3.92,22,True)
         for j in range(5):

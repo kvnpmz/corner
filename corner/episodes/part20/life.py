@@ -59,7 +59,7 @@ def torso(m,i):
     m.lathe([0,0,0],[(-.072,.164,.123),(.13,.142,.106),(.38,.189,.127),(.478,.21,.108),(.528,.075,.071)],c,'thread',sides=8,spec=-18,soft=.09,tile=(2,1.8))
     pole(m,[0,.472,0],[0,.61,.01],.067,SKIN[i%7],'skinwash')
     for s in [-1,1]:box(m,.056*s,.457,.106,.093,.154,.022,CREAM if i%2 else IRON,'thread',rot=rz(-s*32))
-    box(m,0,.032,0,.323,.044,.215,IRON,'elm')
+    box(m,0,.032,0,.332,.044,.248,IRON,'elm')
     if i==7:
         box(m,0,.113,.123,.268,.58,.023,'ece6cd','thread')
         box(m,0,.035,.145,.317,.052,.02,'a33829','thread')
@@ -88,21 +88,28 @@ def leg(m,i,hip,foot):
         d=t-a
         place(m,pants(i,up),a,align(-d)@np.diag([1,np.linalg.norm(d),1]))
     place(m,shoe(i),foot)
+def cadence(i):
+    # A slight spread in walking speed within a stream keeps enough room for the feet.
+    if i in (0,4,8,12,16,20):return 27+(i*5)%9+.23*i
+    speed=(.038 if i<24 else .0285)+.0014*sin(.71*i)
+    if i in (5,9):speed=.041 if i==5 else .042
+    if i==21:speed=.032
+    return (1.14+.097*(i%4))*(.935+.034*(i%5))/speed
 def step(i,f,s):
-    period=27+(i*5)%9+.23*i
+    period=cadence(i)
     u=(f/period+.381*i+(.5 if s<0 else 0))%1
     stride=1.14+.097*(i%4)
     z=stride*(.25-u+ease(u,.5,1))
     return z,.128*max(0,-sin(u*2*pi)),sin(2*pi*u),stride/period
 def sideways(i,z):
-    if i%4==0:return -.29*ease(z,-.41,1.38)
-    return -.43*ease(-z,3.61,5.22)
+    if i%4==0:return -.151*ease(z,-.92,.55)
+    return -.064*ease(-z,3.61,5.22)
 def shoe_offset(i,f,s,z):
     if i>=24 or i%4>1:return 0.
     size=.935+.034*(i%5)
     direction=1 if i%4==0 else -1
     stride=(1.14+.097*(i%4))*size*direction
-    u=(f/(27+(i*5)%9+.23*i)+.381*i+(.5 if s<0 else 0))%1
+    u=(f/cadence(i)+.381*i+(.5 if s<0 else 0))%1
     mid=z+stride*(.25-u)
     shift=sideways(i,mid)*(1-ease(u,.5,1))+sideways(i,mid+stride)*ease(u,.5,1)
     return (shift-sideways(i,z))*direction/size
@@ -110,7 +117,7 @@ def walker(m,i,f,x,y,z,angle,still=False):
     size=.935+.034*(i%5)
     starts={k:len(v) for k,v in m.batches.items()}
     with m.at([x,y,z],ry(angle)*size):
-        hip=.908 if still else .909+.021*cos(4*pi*(f/(27+(i*5)%9+.23*i)+.381*i))
+        hip=.908 if still else .909+.021*cos(4*pi*(f/cadence(i)+.381*i))
         place(m,torso(i),[0,hip,0])
         place(m,head(i),[0,hip+.662,.022],ry(11*sin(.063*f+i) if not still else 12*sin(.03*f))@rx(6 if still else 0))
         for s in [-1,1]:
@@ -143,24 +150,24 @@ def routes(f):
         lane=i%4
         direction=1 if lane in [0,3] else -1
         speed=step(i,f,1)[-1]*(.935+.034*(i%5))
-        z=[-3.165,-2.95,-13,-29][lane]+(i//4)*(-2.7 if lane==0 else 2.63 if lane==1 else -2.41 if lane==2 else 2.14)+direction*speed*f
-        x=[-.659,.828,10.83,11.63][lane]
+        z=[-3.165,-2.95,-8.9,-29][lane]+(i//4)*(-2.7 if lane==0 else 2.63 if lane==1 else -2.41 if lane==2 else 2.14)+direction*speed*f
+        x=[-.754,.725,13.36,14.14][lane]
         if lane in (0,1):x+=sideways(i,z)
         if z>5 or z< -38:continue
         yield i,x,z,0 if direction==1 else 180
     for j in range(7):
         i=51+j
         z=-2.38-1.87*j-step(i,f,1)[-1]*(.935+.034*(i%5))*f
-        yield i,.048,z,180
+        yield i,-.014,z,180
     for j in range(16):
         i=j+32
         speed=step(i,f,1)[-1]*(.935+.034*(i%5))
         if j%2:
             z=-5.-(j//2)*2.02-speed*f
-            yield i,-.395,z,180
+            yield i,-1.453,z,180
         else:
-            z=-9.2-(j//2)*2.13+speed*f
-            yield i,-1.56,z,0
+            z=-8.46-(j//2)*2.13+speed*f
+            yield i,-2.068,z,0
 @cut
 def wheel(m,r):
     pole(m,[-.082,0,0],[.082,0,0],r,'1c1c29','elm',12)
@@ -173,15 +180,15 @@ def vehicle(m,kind,i):
     body=['9e3c2f','2f6975','edb83f','465274','e3d1ac','45625c'][i%6] if not van else '929297'
     top=d*.5;cab=2.06 if long else d*.62
     r=.443 if long else .32
-    box(m,0,.4,0,w*.99,.29,d,IRON,'metal')
+    box(m,0,.4,0,w*.99,.29,d-.052,IRON,'metal')
     box(m,0,h*.354,0,w,h*.328,d,body,'plaster')
     box(m,0,.497,top+.026,w*.99,.123,.089,'433640','metal')
     box(m,0,h-.071,0,w*.974,.148,d-.11,body,'plaster')
     if kind=='truck':
-        box(m,0,h*.59,-1.03,w,h*.818,d-cab,'ccc2a7','ribs')
+        box(m,0,h*.59,-1.03,w+.016,h*.818,d-cab+.014,'ccc2a7','ribs')
         for s in (-1,1):box(m,s*w*.505,h*.623,-1.04,.021,.47,d-cab,body)
     if van:
-        box(m,0,1.59,-.91,w,1.46,d-1.82,body,'metal')
+        box(m,0,1.59,-.91,w+.012,1.46,d-1.808,body,'metal')
         for s in (-1,1):
             box(m,s*.477,1.6,-top-.023,.823,.65,.031,'27293c','metal')
             box(m,s*.9,.79,-top-.064,.134,.52,.075,'dd271b','grain')
@@ -197,11 +204,12 @@ def vehicle(m,kind,i):
         for z in (-top+1,top-.92):place(m,wheel(r),[x,r,z])
         if long:place(m,wheel(r),[x,r,-top+2.13])
         if kind=='tram':
-            box(m,x,glass,-.91,.09,h*.42,d-2.13,'243343','metal')
+            # The passengers stand inside the window posts, against a recessed interior.
+            box(m,x*.73,glass,-.91,.09,h*.42,d-2.13,'243343','metal')
             for j in range(8):
                 box(m,x*1.02,glass,top-2.31-j*1.21,.12,1.36,.092,body)
-                place(m,head(3+j%4),[x*1.067,glass-.17+j%3*.08,top-2.93-j*1.21],ry(90*s))
-                box(m,x*1.064,glass-.485+j%3*.08,top-2.93-j*1.21,.182,.421,.36,COATS[j%7],"thread")
+                place(m,head(3+j%4),[x*.907,glass-.17+j%3*.08,top-2.93-j*1.21],ry(90*s))
+                box(m,x*.904,glass-.485+j%3*.08,top-2.93-j*1.21,.182,.421,.36,COATS[j%7],"thread")
         if kind=='car':box(m,x*.92,h*.68,-1.21,.12,.51,1.39,'253046','metal')
         box(m,x*.96,h*.443,-.1,.039,.068,d-.25,CREAM)
     box(m,0,.741,top+.057,.58,.163,.048,IRON,'metal')

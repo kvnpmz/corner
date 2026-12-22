@@ -147,5 +147,8 @@ def run():
         x,R=b.reply(p,f)
         assert (play.lenses[f][0]-x)@R[:,2]>0
     crowd()
+    import clearance
+    clearance.cast()
+    clearance.street()
     print('PASS 20 • locked feet and thumb targets, seats, wing, pocket, both phones, gaze and ray')
 if __name__=='__main__':run()
