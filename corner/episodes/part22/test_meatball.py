@@ -25,6 +25,22 @@ class TestLane(unittest.TestCase):
             tabby.cat(animal,t)
             self.assertGreater(mesh_checks.triangles(animal)[:,:,1].min(),.009)
 
+    def test_sit_back(self):
+        # The knees keep their order and follow a continuous arc as he sits.
+        # Once his weight is down, neither heel should drift during the offer.
+        start=next(s['start'] for s in play.shots if s['set']=='kitchen')
+        poses=[play.pose('M',f)['P'] for f in range(start,play.N)]
+        for side,sign in [('R',-1),('L',1)]:
+            knee=np.array([p['lowerleg01.'+side] for p in poses])
+            hip=np.array([p['upperleg01.'+side] for p in poses])
+            shoe=np.array([p['foot.'+side] for p in poses])
+            self.assertGreater(np.min(sign*(knee-hip)[:,0]),-.01)
+            self.assertLess(np.abs(knee[:,0]-shoe[:,0]).max(),.14)
+            self.assertLess(np.linalg.norm(np.diff(knee,axis=0),axis=1).max(),.06)
+            self.assertLess(np.ptp(shoe[:,:2],axis=0).max(),1e-6)
+            self.assertGreaterEqual(np.diff(shoe[:,2]).min(),-1e-6)
+            self.assertLess(np.ptp(shoe[self.run_in+26-start:,2]),1e-6)
+
     def test_silhouette(self):
         # Before the pop there is no mesh, even outside the viewing frustum.
         def present(f):

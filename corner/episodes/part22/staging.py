@@ -64,7 +64,8 @@ def lights(f):
         body=(hip+shoulder)/2
         a,bk=feet[0];d,h=feet[1]
     else:hip=body=a=bk=d=h=A([-10.,1.,0.])
-    return dict(place=1+SETS.index(name),cheek=(.004,.09,.001),belly=body,haunch=hip,pawA=a,pawB=bk,pawC=d,pawD=h,
+    shoes=b.shoes(c)
+    return dict(shoeL=shoes["L"],shoeR=shoes["R"],place=1+SETS.index(name),cheek=(.004,.09,.001),belly=body,haunch=hip,pawA=a,pawB=bk,pawC=d,pawD=h,
                 beam=b.GRILLE+[0,.36*(1-c['aim']),-.28*(1-c['aim'])],shine=float(1-c['crouch']))
 
 def draw(f,layers,*,readback=None):

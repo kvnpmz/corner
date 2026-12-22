@@ -1,5 +1,5 @@
 uniform int place;
-uniform vec3 pawA,pawB,pawC,pawD,belly,haunch,cheek,beam;
+uniform vec3 pawA,pawB,pawC,pawD,belly,haunch,cheek,beam,shoeL,shoeR;
 uniform float shine;
 float pad(vec3 q){
     return zone(pos.xz,q.xz,vec2(.046,.031))*exp(-29.*max(0.,q.y-.017));
@@ -46,7 +46,7 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
     if(id==-23){
         float dim=.58*zone(q.xz,vec2(.332,.076),vec2(.106,.099))+.27*zone(q.xz,vec2(.399,.03),vec2(.161,.146));
         dim+=.46*zone(q.xz,vec2(-.065,-.884),vec2(.53,.537));
-        dim+=.56*(zone(q.xz,vec2(-.38,-.49),vec2(.089,.177))+zone(q.xz,vec2(.257,-.49),vec2(.096,.177)));
+        dim+=.56*(zone(q.xz,shoeR.xz+vec2(-.016,.071),vec2(.085,.166))+zone(q.xz,shoeL.xz+vec2(.016,.071),vec2(.085,.166)));
         dim+=.48*(pad(pawA)+pad(pawB)+pad(pawC)+pad(pawD));
         dim+=.53*zone(q.xz,belly.xz+vec2(.058,-.032),vec2(.249,.123))*exp(-4.*max(.0,belly.y-.115));
         dim+=.42*zone(q.xz,haunch.xz,vec2(.14,.108))*exp(-10.*max(0.,haunch.y-.113));

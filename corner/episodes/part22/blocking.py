@@ -101,8 +101,17 @@ def transform(p,R,O):
 def position(p,goal):
     transform(p,np.eye(3),goal-p['H'])
 
+def shoes(c):
+    # Both soles stay on the tile. The heels slip forward together as he
+    # loses his balance, then hold still through the seated reaction.
+    z=-.714+.32*e(c['clock'],5,20)
+    return {s:A([-.065+sign*.18,.092,z-sign*.018]) for s,sign in [('L',1),('R',-1)]}
+
 def tin(c):
-    return A([-.09-.041*c['land']-.036*c['brace']-.053*c['shift']+.056*c['offer'],.608-.159*c['land']+.073*c['recoil']+.021*c['reach']+.013*c['tick']+.038*c['brace']-.081*c['offer']+.034*c['shift'],
+    # Keep his forearm clear of the nearer knee on the way down.
+    t=c['clock']
+    lift=.055*bump(t,14,6)*e(t,4,9)*(1-e(t,22,27))
+    return A([-.09-.041*c['land']-.036*c['brace']-.053*c['shift']+.056*c['offer'],.608-.159*c['land']+.073*c['recoil']+.021*c['reach']+.013*c['tick']+.038*c['brace']+lift-.055*c['offer']+.034*c['shift'],
               -.326-.527*c['land']-.08*c['recoil']])
 
 def metal(c):
@@ -144,14 +153,17 @@ def solve(row,f,setname):
         hands.repose(p,{'R':spec(wrist,[-1,-.85,0],Z,across,'hold'),
                         'L':spec(p['S']+[.132,-.345,-.107],[.3,-1,-.8],[0,-1,.25],[-1,0,0])})
     if setname=='kitchen':
-        land=c['land']
-        ankles={s:([-.065+sign*.248,.092,-.572],ry(sign*24),ry(sign*(44-40*land))) for s,sign in [('L',1),('R',-1)]}
-        right=spec(tin(c)+[-.102,-.025,-.052],[-.77,-1,.08],[.075,.04,1],[1,.13,-.19],'cup')
+        # An upward pole keeps knees on their own side even when the hip
+        # and ankle are at almost the same height after the fall.
+        feet=shoes(c)
+        bend=-8+37*e(c['clock'],7,24)
+        ankles={s:(feet[s],ry(sign*12),rz(-sign*bend)@rx(-90)) for s,sign in [('L',1),('R',-1)]}
+        right=spec(tin(c)+[-.102,-.025,-.052],[-1,-.55,0],[.075,.04,1],[1,.13,-.19],'cup')
         _,_,_,ring,T=metal(c)
         target=ring+T@[.008+.035*(1-e(c['clock'],-54,-39)),-.01685+.0041*c['tab']+.005*c['lid']+.045*(1-c['reach']),0]
         finger=touch('L',target,[1,-.5,-.17],[-.92,-.304,.21],[.24,-.91,-.22],'two','index')
         finger['curl'][1]=[67,80,40]
-        left=hands.blend(spec(tin(c)+[.328,-.082,-.213],[1,-1,0],[.39,-.4,.63],[-.43,-.52,-.1],'loose'),(c['reach'],finger,[0,.082,0]))
+        left=hands.blend(spec(tin(c)+[.278,-.031,-.032],[1,-1,0],[.11,-.74,.6],[-.43,-.52,-.1],'loose'),(c['reach'],finger,[0,.082,0]))
         hands.repose(p,{'R':right,'L':left},ankles)
         floor=furniture.Surface(0,-.846,3,2,0)
         furniture.hooks(p,floor,floor)
