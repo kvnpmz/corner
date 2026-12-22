@@ -1,6 +1,6 @@
 # The Corner • start here
 
-Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 21, “Wait for the Flush”, is the latest released episode. Its card is `films/part21.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 22, “Use the Voice”, is the latest released episode. Its card is `films/part22.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `episodes/partN/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `CONTRACT.md`.
 
@@ -70,7 +70,14 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-The latest released episode is Part 21, “Wait for the Flush”. See `films/part21.md`.
+The latest released episode is Part 22, “Use the Voice”. See `films/part22.md`.
+Master `films/part22.mp4`, SHA-256 `e64249bdc9cbd78a62389835450534a6cbdbd037021a5e6218406c26b53eef1c`, script `../archive/corner/part22/SCRIPT.md`.
+On a separate day at home, Marv calls Gus on the emergency channel about his missing ginger tabby. Marv is in his midnight-blue tux with the right earpiece. Gus is heard only. The cat last slept on Marv's chest for two naps. “Meatball” is a pet name.
+The seal of a fish-labelled tin breaks. The cat races in from screen left and sits by the empty bowl on the right. Marv lands on his backside holding the upright tin. The cat ignores “Kitty?” and turns both ears at the next little tick of the lid. Cut. The cat's hiding place stays unknown.
+The hotel job and earlier assignments remain open. “Nine Lives” is the original instrumental in `../archive/corner/part22/mix.py`.
+Part 22 source commit `676325167f52f930472c4c5ba5746ee9f9c4f075`. Earlier notes are in `../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md`.
+
+Part 21, “Wait for the Flush”. See `films/part21.md`.
 Master `films/part21.mp4`, SHA-256 `de29c5c6e9281d44d7582e35472ddf745aa0f5787ba8b034d32212c4132b4502`, script `../archive/corner/part21/SCRIPT.md`.
 At the Hôtel Bellevue, Gus monitors from the passenger seat of the parked pink coupe. The driver's seat is empty. Marv waits fully dressed on a closed lid with his right earpiece and telescoping applicator. He uses the noise from the adjoining stall to clip a live bug to a metal foot of the courier's brass-cornered tan case. Gus lifts the headphone cup away.
 After the flush, the courier's oxblood shoes shuffle apart. A tiny squeak. Marv blows the paper away for a beat. He inhales, it swings back into his nose and he clamps a hand over his mouth. Hard cut as his torso bucks. The courier remains seated and unaware. The bug stays on the case. Marv has the empty applicator.
