@@ -4,7 +4,7 @@ import os
 import tomllib
 import unittest
 
-from common import CornerTestCase, TOOLS
+from common import CornerTestCase, TOOLS, VENV_PY
 import episode
 
 WRAPPER = '''#!/bin/bash
@@ -76,6 +76,7 @@ from common import prior, stamped, contracts
 from concurrent.futures import ThreadPoolExecutor
 import json
 import shutil
+import subprocess
 
 
 class ForkTests(CornerTestCase):
@@ -104,6 +105,26 @@ class ForkTests(CornerTestCase):
             path=self.slot/name
             self.assertEqual(path.read_bytes(),contracts.install(name,18))
             self.assertEqual(bool(path.stat().st_mode&0o111),ex)
+
+    def test_fork_rebuilds_the_map(self):
+        shutil.copy(TOOLS.parents[1]/'corner/repo_map.py',self.project/'repo_map.py')
+        shutil.copytree(TOOLS/'cornerctl',self.tmp/'tools/corner/cornerctl')
+        shutil.copytree(TOOLS/'templates',self.tmp/'tools/corner/templates')
+        data=self.fork()
+        self.assertTrue(data['repo_map']['ok'],data)
+        self.assertIn('lists episodes/part18/',data['repo_map']['detail'])
+        text=(self.project/'REPO_MAP.txt').read_text()
+        self.assertIn('episodes/part18/',text.split('\n\n')[0])
+        self.assertNotIn('\nepisodes/part18/',text)
+        self.assertIn('unchanged from ../tools/corner/templates/directed-v1/',text)
+        check=subprocess.run([VENV_PY,'-B','repo_map.py','--check'],cwd=self.project,capture_output=True,text=True)
+        self.assertEqual(check.returncode,0,check.stderr)
+
+    def test_map_failure_keeps_the_fork(self):
+        (self.project/'repo_map.py').write_text('import sys\nsys.exit("no map today")\n')
+        data=self.fork()
+        self.assertEqual(data['repo_map'],dict(ok=False,detail='no map today'))
+        contracts.validate(self.project,18)
 
     def test_new_layout_uses_latest_archive(self):
         proc,data=self.run_json('new')

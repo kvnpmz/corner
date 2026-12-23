@@ -37,13 +37,13 @@ At 30 fps and 48 kHz verify frames 0–59 and samples 0–95,999 per channel. Al
 
 * Under directed-v1, after the map and Git check, run `corner fork N` and follow [DIRECTING.md](DIRECTING.md) and [CONTRACT.md](CONTRACT.md). Start the provisional board in `episodes/partN/cues.json`. Let prep resolve the edit, cameras and acting from the locked readings. Preview one beat with `corner direct N preview ID`. Keep the generated player and use its live rows and lenses in episode staging.
 
-* After the repo map, start with `corner inspect FILE.py --outline` and request `--symbol NAME` or `--changed` as needed.
+* After the repo map, start with `corner inspect FILE.py --outline` and request `--symbol NAME`, `--callers NAME` or `--changed` as needed.
 * Use `corner verify N --changed` during development. Follow `CONTRACT.md` for fresh `--only standard,episode` before expensive renders and after relevant changes. This includes both forced probes. Require exit zero and explicit PASS. The candidate build runs full verification. `corner verify N` repeats it.
 * Use `corner review N --shot ID --sheet` or `--changes` for fixes. Read measurements with `corner evidence N --check-audio`. Before replacing a checked cut, `corner evidence N --archive-iteration LABEL` saves a comparison copy. Keep the required sources and notes separately. Still watch and listen through the entire encode.
 
 ## Executable map
 
-Read `REPO_MAP.txt` before opening any source file, and run `python3 -B repo_map.py` if `python3 -B repo_map.py --check` fails.
+Read `REPO_MAP.txt` before opening any source file, and run `python3 -B repo_map.py` if `python3 -B repo_map.py --check` fails. It covers the engine and the newest forked episode, `corner fork` rebuilds it, and its footer lists the links an import search misses.
 
 Use `/workspace/venv/bin/python3` and the project engine. Reproduce an old episode in a separate checkout of its source commit with the local inputs. Leave the working branch in place.
 

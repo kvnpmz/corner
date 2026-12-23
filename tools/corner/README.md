@@ -151,9 +151,19 @@ changing dependencies and omit tests with live or untracked inputs. Review the i
 Paths are project-relative. Inspection parses Python without importing it. Use `--summary`,
 `--imports`, qualified names, `--page 2` or `--budget 400` as needed. Budgets approximate
 three characters per token, with up to 12 source lines per text page. For longer functions
-`--json` puts the entire budgeted page in `content` without the line limit. Calls are syntactic
-matches in this file. Diffs use Git HEAD or `--base FILE.py`. Supply a previously seen
-`--if-sha PREFIX` (12–64 hex digits) to suppress unchanged source.
+`--json` puts the entire budgeted page in `content` without the line limit. Diffs use Git HEAD
+or `--base FILE.py`. Supply a previously seen `--if-sha PREFIX` (12–64 hex digits) to suppress
+unchanged source.
+
+`--callers NAME` lists the calls of a function, class or `Class.method` defined in the file. It
+searches the root scripts, `engine/`, `kit/glb.py`, this folder and the episodes, without their
+output folders, and resolves imports as the episode runner does: tools/corner, engine, episode,
+project root. It follows aliases, from-imports, star imports and `getattr(module, "NAME")`, and
+skips other definitions with the same name. An episode's definition is searched in that episode
+only. `~` marks a call matched by name alone: a method on an object it cannot trace, or an engine
+parameter named after the episode module, such as `mix.design(...)`. For a name the file only
+imports, the search moves to its definition and says so. Other names fall back to call sites in
+this file.
 
 ### Review and preserve evidence
 
@@ -233,6 +243,9 @@ worked example and episode hooks. Use `corner build N prep` after locking takes.
 edit a cue and run `corner direct N preview ID`. Compile and preview share the job lock, waiting,
 dry run and JSON contracts. Fresh verification checks the direction receipts. Prep saves
 declared dependencies and approved recordings in the episode for isolated rebuilds.
+After a fork, `corner fork` and `corner new` rebuild `REPO_MAP.txt` so it lists the new episode,
+and leave that change for the episode's commit. If the rebuild fails, the fork stands and the
+result says how to rerun `python3 -B repo_map.py`.
 Under directed-v1, the CLI routes beat previews, workprints, looks and candidates directly
 to `engine/render_cut.py`. It runs the wrapper's setup checks and calls `engine/movie.py`.
 The generated wrapper uses that same command. An episode's `table_render.py` cannot select

@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import unittest
 
-from common import CornerTestCase
+from common import CornerTestCase, TOOLS
 import episode
 
 
@@ -43,6 +43,80 @@ class InspectTests(CornerTestCase):
         self.assertLessEqual(len(page['summary']), 14)
         self.assertEqual(self.run_cli('inspect', 'scene.py', '--budget', '0').returncode, 2)
         self.assertEqual(self.run_cli('inspect', '../fake_check.py').returncode, 3)
+
+
+CALLS = {
+    'engine/ledger.py': ('def tally(k):\n    return k\n\n\nclass Book:\n    def page(self):\n'
+                         '        return self.tip()\n\n    def tip(self):\n        return 1\n\n\nTOTAL = tally(0)\n'),
+    'engine/stage.py': 'import ledger\nledger.tally(1)\nledger.Book().tip()\n',
+    'engine/alias.py': 'import ledger as books\n\n\ndef count():\n    return books.tally(2)\n',
+    'engine/direct.py': 'from ledger import tally as total\ntotal(3)\n',
+    'engine/hub.py': 'from ledger import *\n',
+    'engine/leaf.py': 'from hub import *\ntally(4)\n',
+    'engine/dyn.py': 'import ledger\ngetattr(ledger, "tally")(5)\n',
+    'engine/other.py': 'import ledger\n\n\ndef tally(k):\n    return k\n\n\ntally(9)\n',
+    'engine/third.py': 'import other\nother.tally(9)\nother.Book().tip()\n',
+    'engine/sound.py': 'def render(mix):\n    return mix.balance(1)\n',
+    'episodes/part18/staging.py': 'import ledger\nledger.tally(6)\n',
+    'episodes/part18/work/snap.py': 'import ledger\nledger.tally(0)\n',
+    'episodes/part18/mix.py': 'def balance(session):\n    return session\n',
+    'episodes/part18/play.py': 'import mix\nmix.balance(2)\n',
+    'episodes/part19/mix.py': 'def balance(session):\n    return session\n',
+    'episodes/part19/play.py': 'import mix\nmix.balance(3)\n',
+}
+TALLY = [
+    '8 calls in 8 files: 6 engine, 1 episodes/part18, 1 tools/corner',
+    'engine/ledger.py:13 <module>: TOTAL = tally(0)',
+    '../tools/corner/tests/test_probe.py:2 <module>: ledger.tally(7)',
+    'engine/alias.py:5 count: return books.tally(2)',
+    'engine/direct.py:2 <module>: total(3)',
+    'engine/dyn.py:2 <module>: getattr(ledger, "tally")(5)',
+    'engine/leaf.py:2 <module>: tally(4)',
+    'engine/stage.py:2 <module>: ledger.tally(1)',
+    'episodes/part18/staging.py:2 <module>: ledger.tally(6)',
+]
+GUESS = '~ marks a call matched by name alone, its receiver unresolved'
+
+
+class CallerTests(CornerTestCase):
+    def setUp(self):
+        super().setUp()
+        tools = self.tmp / 'tools/corner'
+        shutil.copytree(TOOLS / 'cornerctl', tools / 'cornerctl', ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copy(TOOLS / 'corner', tools / 'corner')
+        (tools / 'tests').mkdir()
+        (tools / 'tests/test_probe.py').write_text('import ledger\nledger.tally(7)\n')
+        for name, text in CALLS.items():
+            (self.project / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.project / name).write_text(text)
+
+    def callers(self, file, name):
+        proc, data = self.run_json('inspect', file, '--callers', name, '--budget', '4000')
+        self.assertEqual(proc.returncode, 0, data)
+        return data['content'].splitlines()
+
+    def test_calls_resolve_on_the_runner_path(self):
+        self.assertEqual(self.callers('engine/ledger.py', 'tally'), TALLY)
+        self.assertEqual(self.callers('engine/other.py', 'tally'), [
+            '2 calls in 2 files: 2 engine', 'engine/other.py:8 <module>: tally(9)',
+            'engine/third.py:2 <module>: other.tally(9)'])
+        self.assertEqual(self.callers('engine/ledger.py', 'Book.tip'), [
+            '2 calls in 2 files: 2 engine', GUESS, 'engine/ledger.py:7 Book.page: return self.tip()',
+            '~engine/stage.py:3 <module>: ledger.Book().tip()'])
+
+    def test_episode_definitions_search_their_own_episode(self):
+        self.assertEqual(self.callers('episodes/part18/mix.py', 'balance'), [
+            '2 calls in 2 files: 1 engine, 1 episodes/part18', GUESS,
+            '~engine/sound.py:2 render: return mix.balance(1)', 'episodes/part18/play.py:2 <module>: mix.balance(2)'])
+
+    def test_imported_names_point_at_their_definition(self):
+        for file, name, note in [
+                ('engine/direct.py', 'total', 'total is imported here from engine/ledger.py, where it is named tally'),
+                ('engine/leaf.py', 'tally', 'tally is imported here from engine/ledger.py')]:
+            with self.subTest(file=file):
+                self.assertEqual(self.callers(file, name), [note] + TALLY)
+        self.assertEqual(self.callers('engine/stage.py', 'missing'), [
+            'missing is not defined in engine/stage.py; call sites in this file only', 'No matches'])
 
 
 class ReuseTests(CornerTestCase):

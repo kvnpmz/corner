@@ -2,6 +2,8 @@
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 from ..config import Layout
 from ..contract import Result
@@ -119,9 +121,29 @@ def claim(args,ctx):
                           for k in planned]))
 
 
+def remap(ctx,result):
+    """Rebuild REPO_MAP.txt so it lists the new episode. A failure is reported and never undoes the claim."""
+    root=ctx.project_root
+    script=root/ctx.cfg['project'].get('repo_map','repo_map.py')
+    if not script.is_file():
+        return result
+    try:
+        proc=subprocess.run([sys.executable,'-B',script.name],cwd=script.parent,capture_output=True,
+                            text=True,timeout=120,stdin=subprocess.DEVNULL)
+        ok=proc.returncode==0
+        lines=(proc.stdout if ok else proc.stderr or proc.stdout).strip().splitlines()
+        detail=lines[-1] if lines else f'exit {proc.returncode}'
+    except (OSError,subprocess.SubprocessError) as exc:
+        ok,detail=False,str(exc)
+    result.note(f'Map: {detail}, not committed' if ok else
+                f'Map not rebuilt: {detail[:160]}. Run python3 -B {script.name}')
+    result.data['repo_map']=dict(ok=ok,detail=detail)
+    return result
+
+
 def run(args,ctx):
     # A preview never creates a live lock or directory.
     if args.dry_run:
         return claim(args,ctx)
     with c.lock(ctx.cfg['limits']['lock_dir'],'new'):
-        return claim(args,ctx)
+        return remap(ctx,claim(args,ctx))
