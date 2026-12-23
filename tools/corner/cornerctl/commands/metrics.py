@@ -140,6 +140,7 @@ def _production(cfg, entry):
     gaps = [[iso_utc(a), iso_utc(b)] for _, s in summaries for a, b in s.get('long_gaps', [])
             if b-a-excluded(a, b) >= 900]
     inp = total('input_tokens')
+    poll_supported = all(backend == 'codex' for backend, _ in summaries)
     return dict(prod_session=list(ids.values())[0], prod_sessions=list(ids.values()),
                 backends=sorted({b for b, _ in summaries}),
                 models=sorted({m for _, s in summaries for m in s['models']}),
@@ -156,9 +157,10 @@ def _production(cfg, entry):
                 wall_minus_active_min=round((sum(b-a for a,b,_ in intervals)-sum(durations))/60, 1),
                 background_wait_min=round(total('waiting') / 60, 1),
                 incomplete=any(s['incomplete'] for _, s in summaries), review_gaps=gaps,
-                compactions=total('compactions'), poll_calls=total('poll_calls'),
-                poll_share=round(total('poll_tokens')/inp, 3) if inp else 0,
-                poll_input_M=round(total('poll_tokens') / 1e6, 2),
+                compactions=total('compactions'),
+                poll_calls=total('poll_calls') if poll_supported else None,
+                poll_share=round(total('poll_tokens')/inp, 3) if poll_supported and inp else None,
+                poll_input_M=round(total('poll_tokens') / 1e6, 2) if poll_supported else None,
                 tool_calls=sum(sum(s['tool_calls'].values()) for _, s in summaries),
                 read_calls=total('read_calls'), read_text_bytes=total('read_bytes'),
                 read_input_M=round(total('read_tokens') / 1e6, 2))
@@ -184,7 +186,8 @@ def compute_episode(cfg, cfg_toml, baseline, goose_data, merged, episode, now=No
         data = {sid: goose_data[sid] for sid in prod if sid in goose_data}
         if len(data) != len(prod):
             raise EnvError(f'missing Goose session for {key}')
-        window = goose.window_stats(data, goose.merged_busy_intervals(data), 0, float('inf'))
+        window = (goose.window_stats(data, goose.merged_busy_intervals(data), 0, float('inf'))
+                  if prod else dict(busy_h=None, human=None))
         computed['scope'] = 'production'
     computed.update(busy_h=window['busy_h'], human_msgs=window['human'])
     base = _baseline_for(baseline, episode)
@@ -246,11 +249,13 @@ def compute_all(cfg, episodes):
     if not any(f'P{ep}' in cfg_toml.get('windows', {}) for ep in episodes):
         ids = {sid for ep in episodes for sid in _ids(
             cfg_toml.get('episodes', {}).get(f'P{ep}', {}).get('sessions', {}).get('goose'))}
-    conn = goose.connect(cfg['metrics']['goose_db'])
-    try:
-        data = goose.load_window_data(conn, cfg['metrics'].get('goose_cutoff', '2026-12-12 22:00'), ids)
-    finally:
-        conn.close()
+    data = {}
+    if ids is None or ids:
+        conn = goose.connect(cfg['metrics']['goose_db'])
+        try:
+            data = goose.load_window_data(conn, cfg['metrics'].get('goose_cutoff', '2026-12-12 22:00'), ids)
+        finally:
+            conn.close()
     merged = goose.merged_busy_intervals(data)
     results = [compute_episode(cfg, cfg_toml, baseline, data, merged, ep)
                for ep in episodes]

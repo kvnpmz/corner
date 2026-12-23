@@ -101,6 +101,24 @@ prod = ["S_PROD"]
         self.assertEqual(ep['prod_turn_minutes'], [1.5, 1.5])
         self.assertEqual(ep['backend_timed_turns'], 2)
 
+    def test_wall_clock_fallback_flags_gap_and_needs_no_goose_mapping(self):
+        path = next((self.tmp / 'codex').rglob(ROLLOUT_NAME))
+        path.write_text(path.read_text().replace('T00:10:00', 'T01:10:00'))
+        config = self.tmp / 'sessions.toml'
+        mapping = f'[episodes.P12.sessions]\ncodex.prod = "{SESSION_ID}"\n'
+        config.write_text(mapping)
+        _, data = self.run_json('metrics', '--episodes', '12')
+        ep = data['episodes']['12']['computed']
+        self.assertIsNone(ep['human_msgs'])
+        self.assertEqual(len(ep['review_gaps']), 1)
+        self.assertEqual(ep['prod_active_min'], 70)
+        config.write_text('[episodes.P12]\nsleep = [["2026-12-14T00:06:00Z", "2026-12-14T01:06:00Z"]]\n'
+                          + mapping)
+        _, data = self.run_json('metrics', '--episodes', '12')
+        ep = data['episodes']['12']['computed']
+        self.assertEqual(ep['prod_active_min'], 10)
+        self.assertFalse(ep['review_gaps'])
+
     def test_claude_restarts_blocks_cache_time_and_notification(self):
         folder = self.tmp / 'claude'
         folder.mkdir()
@@ -137,6 +155,7 @@ prod = ["S_PROD"]
         self.assertEqual(ep['prod_output_tokens'], 28)
         self.assertEqual(ep['prod_turn_minutes'], [1, 5.1])
         self.assertEqual(ep['read_text_bytes'], 5)
+        self.assertIsNone(ep['poll_share'])
         self.assertEqual(ep['compactions'], 1)
         self.assertEqual(ep['human_msgs'], 1)
         self.assertFalse(ep['review_gaps'])

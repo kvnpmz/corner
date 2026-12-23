@@ -143,6 +143,7 @@ def parse_rollout(path):
     last_out = None
     token_records = []
     turns = []
+    gaps, turn_gaps = [], []
     cur_start = None
     models = set()
     reads = read_bytes = reasoning = writes = 0
@@ -168,10 +169,13 @@ def parse_rollout(path):
             ts = data.get('timestamp')
             ts_epoch = _dt(ts)
             if ts_epoch is not None:
+                if cur_start is not None and last_activity is not None and ts_epoch-last_activity >= 900:
+                    turn_gaps.append((last_activity, ts_epoch))
                 last_activity = ts_epoch
 
             if typ == 'event_msg' and ptype == 'task_started':
                 cur_start = ts_epoch
+                turn_gaps = []
                 last_out, last_read = None, False
                 last_event = 'task_started'
             elif typ == 'event_msg' and ptype in ('task_complete', 'turn_aborted'):
@@ -179,6 +183,8 @@ def parse_rollout(path):
                     ms = payload.get('duration_ms')
                     seconds = ms / 1000 if isinstance(ms, (int, float)) and ms >= 0 else None
                     turns.append((cur_start, ts_epoch, seconds))
+                    if seconds is None:
+                        gaps.extend(turn_gaps)
                 cur_start = None
                 last_event = ptype
             elif typ == 'event_msg' and ptype == 'item_completed':
@@ -272,7 +278,7 @@ def parse_rollout(path):
 
     return {
         'path': str(path),
-        'intervals': turns, 'models': sorted(models),
+        'intervals': turns, 'models': sorted(models), 'long_gaps': gaps,
         'read_calls': reads, 'read_bytes': read_bytes, 'read_tokens': read_tokens,
         'reasoning_tokens': reasoning, 'cache_write_tokens': writes,
         'incomplete': cur_start is not None,
@@ -309,7 +315,7 @@ def summarize(path, cache_dir=None):
         try:
             st = os.stat(path)
             safe = re.sub(r'[^A-Za-z0-9_.-]', '_', Path(path).name)
-            cache_path = Path(cache_dir) / f'v2.{safe}.{st.st_mtime_ns}.{st.st_size}.json'
+            cache_path = Path(cache_dir) / f'v3.{safe}.{st.st_mtime_ns}.{st.st_size}.json'
             if cache_path.is_file():
                 with open(cache_path, 'r') as fh:
                     return json.load(fh)
