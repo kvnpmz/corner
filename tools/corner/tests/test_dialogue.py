@@ -1,6 +1,7 @@
 """Speech flags are listening aids. Keep the decode, evidence and approvals independent."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import unittest
@@ -60,6 +61,39 @@ class SpeechTests(unittest.TestCase):
 
 
 class ListeningPage(CornerTestCase):
+    def test_part24_flagged_lines_match_decoded_candidates_if_retained(self):
+        archive = ROOT/'archive/corner/part24'
+        part = episode.make_episode(self.project, 24)
+        for label, flags in [('encore', ['card', 'what']), ('diction', ['budget'])]:
+            before = archive/'checks'/label/'before'
+            source = before/'checks/audio-review.json'
+            if not source.exists():
+                self.skipTest('archived speech checks unavailable')
+            report = json.loads(source.read_text())
+            movie = archive/'versions'/(report['sha256']+'.mp4')
+            if not movie.exists():
+                self.skipTest('archived cut unavailable')
+            self.assertEqual(report['inspect'], flags)
+            shutil.copyfile(movie, part/'candidate.mp4')
+            for name in ('candidate.sha256', 'shots.json', 'checks/checks.json'):
+                shutil.copyfile(before/name, part/name)
+            # Supply fields absent from the old report from the same cut's clock.
+            events = {e['id']: e for e in json.loads((before/'performance.json').read_bytes())}
+            for row in report['lines']:
+                for key in ('text', 'direction', 'startSample', 'endSample'):
+                    row[key] = events[row['id']][key]
+            (part/'checks/audio-review.json').write_text(json.dumps(report))
+            proc, data = self.run_json('review', 24, '--speech')
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+            self.assertEqual([r['id'] for r in data['speech']], flags)
+            decoded = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(movie),
+                                               '-map', '0:a:0', '-f', 's16le', '-'])
+            for row in data['speech']:
+                event = events[row['id']]
+                expected = decoded[event['startSample']*4:event['endSample']*4]
+                with wave.open(str(self.project/row['line_clip'])) as audio:
+                    self.assertTrue(audio.readframes(audio.getnframes()) == expected)
+
     def test_checked_audio_clips_and_guards(self):
         part = episode.make_episode(self.project)
         path = part/'candidate.mp4'
