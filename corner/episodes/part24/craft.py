@@ -7,6 +7,14 @@ def repair(key,name,raw):
     import numpy as np
     energy=np.std(raw[:len(raw)//480*480].reshape(-1,480),axis=1)
     start=max(0,np.flatnonzero(energy>energy.max()*.036)[0]-2)*480
+    if name in ('onset-sh','onset-sh-light'):
+        # Jean's initial fricative starts 60 ms before the automatic cut.
+        # Lift only the consonant, tapering back to unity before the vowel.
+        assert key=='budget'
+        t=(np.arange(len(raw))-start)/48000
+        peak=18 if name=='onset-sh' else 14
+        db=np.interp(t,[-.060,-.040,-.026,.003,.013,.020],[0,14.5,peak,peak,12,0])
+        return raw*10**(db/20)
     if name=='release-k':
         # Restore the unvoiced k in the existing Preston recording.
         # Leave every sample in the earlier trim intact.
@@ -49,7 +57,7 @@ SILENCE=[(s,0,102400) for s in ['foley','music','atmosphere']]
 PRINCIPAL=dict(rail='I',follow='M',cover='I',ask='G',answer='I',stop='M',tip='G',confide='M',encore='M')
 HIDDEN=dict(house='Behind the row, facing the stage',stripe='Close insert looking down on fingers and glass',lift='Rail insert on glass, card and jacket')
 POSES=dict(M=[67,569,1390,1542,1555,1585,1636],D=[678,764,981],G=[783,839,1579],I=[808])
-MATCH=[59,60,64,67,423,569,727,764,783,819,876,1360,1390,1462,1530,1542,1556,1566,1585,1600,1626,1636,1661]
+MATCH=[59,60,64,67,423,569,727,764,783,819,876,1127,1128,1129,1130,1190,1360,1390,1462,1530,1542,1556,1566,1585,1600,1626,1636,1661]
 
 SIGHTS=[('M','I',[0,6,13],10),('G','I',[0,5],10),('G','M',[1021,1082],10),('M','G',[1152,1181],10),
         ('M',[.56,1.028,.422],[1390,1414],13),('G',[.666,.96,.203],[1555],14),('M','D',[1453,1527,1636],14),
@@ -62,6 +70,17 @@ def check_stems(events,stems):
     assert not np.any(stems['mix'][events[0]['endSample']:96000])
     assert np.std(stems['dialogue'][:480])>.002
     assert np.array_equal(stems['premix'][:102400],stems['dialogue'][:102400])
+
+    # A truncated sh can pass a transcript check when given extra context.
+    # Check its audible band in the first 60 ms of the actual dialogue stem.
+    from scipy.signal import butter,sosfilt
+    a=next(e['startSample'] for e in events if e['id']=='budget')
+    band=butter(4,[2400,8500],fs=48000,btype='bandpass',output='sos')
+    def rms(x):return np.sqrt(np.mean(x.astype(float)**2))
+    window=slice(a,a+2880)
+    sh=rms(sosfilt(band,stems['dialogue'][window],axis=0))
+    room=rms(sosfilt(band,stems['music'][window]+stems['atmosphere'][window]+stems['foley'][window],axis=0))
+    assert sh>.026 and sh>5*room,(sh,room)
 
     spin=slice(623*1600,764*1600)
     assert np.array_equal(stems['premix'][spin],stems['music'][spin])

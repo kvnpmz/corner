@@ -7,10 +7,13 @@ import sound
 from blocking import HITS,DOWN,DROP
 
 GAIN=4.45
+# Keep the EQ and the music dip on the original vowel as the sh comes in earlier.
+BUDGET_LEAD=2880
 def process(event,x):
     if event['id'] not in ('card','budget'):
         return sound.speech(x)
-    t=np.arange(len(x))/48000
+    lead=BUDGET_LEAD if event['id']=='budget' else 0
+    t=(np.arange(len(x))-lead)/48000
     edge=.28-t if event['id']=='budget' else t-t[-1]+.29
     y=(x+.67*sound.filt(x,[2500,7900]))*(1+1.3*np.clip(edge*9,0,1))
     return sound.speech(y)
@@ -113,6 +116,7 @@ def stage_music(session):
     gain=np.ones((len(bed),1))
     for line in session.events[1:]:
         a,b=line['startSample'],line['endSample']
+        if line['id']=='budget':a+=BUDGET_LEAD
         start=a-11520
         end=min(len(bed),b+18240)
         depth={'what':.26,'card':.14,'budget':.32,'tuition':.52}.get(line['id'],.42)

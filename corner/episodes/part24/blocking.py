@@ -20,7 +20,6 @@ def window(f,a,b,c,d):return e(f,a,b)*(1-e(f,c,d))
 def wave(f,fs,w=6):
     return max((1-e(abs(f-i),0,w) for i in fs),default=0.)
 def base(k,f,events,speech):
-    at={r['id']:f-r['start'] for r in events}
     t=f/30
     breath=np.sin(t*2.83+ord(k))
     v=dict(beat=f,seat=1.,lcurl=.3,rcurl=.3,roll=1.2*breath,bx=2+breath,
@@ -72,7 +71,9 @@ def base(k,f,events,speech):
         joy=window(f,949,993,1061,1124)
         play=window(f,571,584,601,626)
         low=window(f,740,773,947,975)
-        regret=bell(at['budget'],61,10)
+        # Hold the wince on “budget” regardless of the lead-in to “She's”.
+        last=next(r['end'] for r in events if r['id']=='budget')
+        regret=bell(f,last-14,10)
         v.update(yaw=-12-56*start-61*turn+11*look-11*play+4*np.sin(t*2.1)-55*aside,
                  by=-16*start-17*turn-6*look-13*window(f,1557,1575,1607,1630),bx=3+breath+7*look+5*low+3*hit,
                  bz=5*turn+3*aside+3*play-3*joy+1.8*hit,
