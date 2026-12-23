@@ -51,18 +51,23 @@ class BuildRunnerTests(CornerTestCase):
         self.assertTrue(data['errors'])
 
     def test_wait_zero_detaches_then_attach_waits(self):
-        started = time.monotonic()
-        proc = self.run_cli('build', '12', 'review', '--detach')
-        elapsed = time.monotonic() - started
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertLess(elapsed, 1.5)
-        lines = proc.stdout.strip().splitlines()
-        self.assertLessEqual(len(lines), 15)
-        self.assertIn('state=running', lines[-1])
-        self.assertIn('running', proc.stdout)
-
-        other = self.run_cli('build', '12', 'voices', '--wait', '10')
-        self.assertEqual(other.returncode,3,other.stdout)
+        # A detached command must return while its worker is still blocked.
+        # Racing Python startup against the fake renderer's sleep is load dependent.
+        production = self.project/'engine/production.py'
+        hold = self.tmp/'hold'
+        production.write_text('import fcntl\n'
+                              f'with open({str(hold)!r}) as f: fcntl.flock(f, fcntl.LOCK_SH)\n'
+                              + production.read_text())
+        with hold.open('w') as barrier:
+            fcntl.flock(barrier, fcntl.LOCK_EX)
+            proc = self.run_cli('build', '12', 'review', '--detach', timeout=10)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            lines = proc.stdout.strip().splitlines()
+            self.assertLessEqual(len(lines), 15)
+            self.assertIn('state=running', lines[-1])
+            self.assertIn('running', proc.stdout)
+            other = self.run_cli('build', '12', 'voices', '--wait', '10')
+            self.assertEqual(other.returncode,3,other.stdout)
         proc = self.run_cli('build', '12', 'review', '--wait', '10')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn('PASS slow build finished', proc.stdout)

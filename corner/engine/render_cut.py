@@ -1,11 +1,14 @@
 """Shared production entry point for directed movies and beat previews."""
 from cornerctl.slot_guard import current
+from cornerctl.errors import CornerError
+from cornerctl.repository import committed
 from pathlib import Path
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 import directed
@@ -76,23 +79,78 @@ def verification(full=False):
     """Share the parent job lock. A nested corner verify job would deadlock."""
     env = dict(os.environ, PYTHONPATH=str(Path.cwd().parent / "tools/corner"))
     root = Path.cwd()
-    episode = re.match(r"^# Part ([1-9][0-9]*)\b", (HERE/"EPISODE.md").read_text())[1]
     if not full:
-        check = "from pathlib import Path; from cornerctl.slot_guard import current; current(); from cornerctl.production import proof; proof(Path.cwd(),False)"
-        if not subprocess.run([sys.executable, "-B", "-P", "-c", check], env=env,
-                              stderr=subprocess.DEVNULL).returncode:
-            print("PASS current forced pre-render checks", flush=True)
+        # main already ran direction-ready under this slot's lock. A valid
+        # pre-render record leaves no other live steps here.
+        from cornerctl.production import proof
+        try:
+            proof(root, False)
+        except CornerError:
+            pass
+        else:
+            print("PASS reuse pre-render checks", flush=True)
             clearance()
             return
+    episode = re.match(r"^# Part ([1-9][0-9]*)\b", (HERE/"EPISODE.md").read_text())[1]
     env.pop("CORNER_JOB_LOG", None)
     groups = "all" if full else "standard,episode"
-    print("Running fresh verification", groups, flush=True)
+    print("Verifying", groups, flush=True)
     result = subprocess.run([sys.executable, "-B", "-P", "-m", "cornerctl.verifyrun",
                              "--project", root, "--episode", episode, "--groups", groups,
                              *(["--candidate-build"] if full else [])], env=env)
     if result.returncode:
-        raise ValueError(f"review failed, run corner verify {episode} --only {groups}")
+        raise ValueError(f"review failed, fix the finding and resume the build for Part {episode}")
     clearance()
+
+
+def current_render(dest, path, mode, source, engine, frames):
+    """A completed encode can outlive an interrupted review or missing sidecar."""
+    try:
+        report = directed.read(dest / "render.json")
+        movie.check_pipeline(report["pipeline"], frames)
+        return (report["mode"] == mode and report["frames"] == frames
+                and (mode != "workprint" or directed.read(dest / "inputs/engine.json") == engine)
+                and report["direction"] == source["direction"] and report["audio"] == source["mix"]
+                and report["engine"] == engine == directed.read(dest / "candidate-engine.json")
+                and report["preset"] == presets.preset(mode) and report["movie"] == sound.digest(path))
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+
+
+def checked_preview(dest, path):
+    try:
+        sha = sound.digest(path)
+        checks = directed.read(dest / "checks/checks.json")
+        return (checks["status"] == "pass" and checks["full_decode"] == "pass"
+                and checks["sha256"] == sha == directed.read(dest / "checks/audio-review.json")["sha256"]
+                == directed.read(dest / "render.json")["movie"])
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+
+
+def review(mode, dest, path):
+    if mode == "candidate":
+        verification(full=True)
+    elif not checked_preview(dest, path):
+        subprocess.run(["sh", HERE / "run", "engine/check.py", HERE, path,
+                        *(["--draft"] if mode == "workprint" else []), "--dest", dest / "checks"], check=True)
+        subprocess.run(["sh", HERE / "run", "engine/production.py", "listen", path], check=True)
+
+
+def preserve(path):
+    sha = sound.digest(path)
+    target = HERE/"versions"/f"{sha}.mp4"
+    target.parent.mkdir(exist_ok=True)
+    if not target.exists():
+        with tempfile.NamedTemporaryFile(dir=target.parent) as temp:
+            with path.open("rb") as src:
+                shutil.copyfileobj(src, temp)
+            temp.flush()
+            if sound.digest(temp.name) != sha:
+                raise ValueError("movie changed while archiving")
+            os.link(temp.name, target)
+    if target.is_symlink() or sound.digest(target) != sha:
+        raise ValueError("iteration archive conflict")
 
 
 def render(mode):
@@ -106,13 +164,15 @@ def render(mode):
         "look": (HERE / "work/look", HERE / "work/look/night.mp4"),
         "candidate": (HERE / "checks", HERE / "candidate.mp4"),
     }[mode]
-    if mode != "candidate" and path.exists():
-        raise ValueError(f"preserve the existing {path}")
-    if draft and (dest / "inputs").exists():
-        # An interrupted capture without a movie must not block a retry.
-        dest.rename(dest.with_name(f"incomplete-{time.time_ns()}"))
-    dest.mkdir(parents=True, exist_ok=True)
     engine = hashes()
+    if current_render(dest, path, mode, source, engine, play.N):
+        print("PASS reuse", mode, path, flush=True)
+        return review(mode, dest, path)
+    if mode == "candidate" and path.exists():
+        preserve(path)
+    elif mode != "candidate" and (path.exists() or (dest / "inputs").exists()):
+        dest.rename(dest.with_name(f"{dest.name}-previous-{time.time_ns()}"))
+    dest.mkdir(parents=True, exist_ok=True)
     if draft:
         capture(dest / "inputs", engine)
     start = time.monotonic()
@@ -132,14 +192,7 @@ def render(mode):
         seconds=time.monotonic() - start, engine=engine, audio=sound.digest(mix), pipeline=pipeline))
     print("PASS", mode, path, play.N, flush=True)
 
-    if mode == "candidate":
-        # Full verification runs engine/check once, then screening and listening.
-        # Publish the SHA only after those pass and before the read-only preflight.
-        verification(full=True)
-    else:
-        subprocess.run(["sh", HERE / "run", "engine/check.py", HERE, path,
-                        *(["--draft"] if draft else []), "--dest", dest / "checks"], check=True)
-        subprocess.run(["sh", HERE / "run", "engine/production.py", "listen", path], check=True)
+    review(mode, dest, path)
 
 
 def main(mode, *args):
@@ -165,27 +218,16 @@ def main(mode, *args):
     else:
         if mode == "candidate":
             from screening import EARLY
-            if not all((EARLY / name).is_file() for name in (
-                    "workprint.mp4", "checks/checks.json", "checks/audio-review.json")):
+            if not checked_preview(EARLY, EARLY / "workprint.mp4") or not (EARLY / "inputs/engine.json").is_file():
                 raise ValueError("preserve and review a workprint before rendering the candidate")
-            # Preserve the previous encode on every iteration. Never rely on the user to copy it.
-            path = HERE/"candidate.mp4"
-            if path.exists():
-                sha = sound.digest(path)
-                target = HERE/"versions"/f"{sha}.mp4"
-                target.parent.mkdir(exist_ok=True)
-                if not target.exists():
-                    shutil.copyfile(path, target)
-                if sound.digest(target) != sha:
-                    raise ValueError("iteration archive conflict")
+            committed(Path.cwd(), int(HERE.name[4:]))
         verification()
         writable()
-        directed.main("ready")
         render(mode)
 
 
 if __name__ == "__main__":
     try:
         main(*sys.argv[1:])
-    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+    except (CornerError, ValueError, OSError, subprocess.CalledProcessError) as exc:
         sys.exit(f"FAIL movie: {exc}")

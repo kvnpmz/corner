@@ -155,8 +155,12 @@ def main(argv=None):
                 if planning:
                     contracts.read(layout.next/'PROMPT.md')
                 elif not (name=='prompt' and args.kind in ('plan','produce') and not layout.card.exists()):
-                    from .fitness import structural
-                    identity = structural(root, ep_num)['contract']
+                    if name in ('build', 'check', 'verify'):
+                        from .production import wiring
+                        identity = wiring(layout, ep_num)['contract']
+                    else:
+                        from .fitness import structural
+                        identity = structural(root, ep_num)['contract']
         if name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
             layout = Layout(root)
             if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):
@@ -173,13 +177,11 @@ def main(argv=None):
                 if current is None and name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify'):
                     raise UsageError(f'missing {layout.relative}/EPISODE.md, run corner fork {ep_num}')
                 if name in ('build', 'check', 'verify'):
-                    from .commands.direct import wiring
                     if (layout.archived(ep_num).exists() or any(p.is_symlink() for p in layout.next.rglob('*'))
                             or any((layout.next/p).exists() for p in ('checks/release/approval.json',
                                     'checks/release/state.json', 'release/approval.json'))):
                         from .errors import RefusedError
                         raise RefusedError('use an unlinked active episode outside release')
-                    wiring(layout)
         result = module.run(args, ctx)
         if isinstance(result, int):
             return result

@@ -15,7 +15,7 @@ NAME = 'verify'
 HELP = 'all checks in one job; first failure and fixes'
 EXAMPLES = [
     ('corner verify 15 --changed --dry-run', 'plan development checks and reuse'),
-    ('corner verify 15 --full', 'fresh checks, the default'),
+    ('corner verify 15 --full', 'force fresh checks even with matching evidence'),
     ('corner verify 14', 'all three groups in one job; prints only the failure and its fixes'),
     ('corner verify 14 --only standard,episode', 'mid-iteration, before a candidate exists'),
     ('corner verify 14 --only release', 'release preflight and engine check on the candidate'),
@@ -29,7 +29,7 @@ def add_arguments(parser):
     parser.add_argument('episode', type=int, help='episode number')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--changed', action='store_true', help='development only, reuse matching checks')
-    mode.add_argument('--full', action='store_true', help='all groups fresh (default)')
+    mode.add_argument('--full', action='store_true', help='force all groups fresh')
     parser.add_argument('--only', metavar='GROUPS', default=None,
                         help='comma list of standard, episode, release (default: all)')
     parser.add_argument('--wait', type=int, default=None,
@@ -128,6 +128,9 @@ def render_job(ctx, n, kind, job, log_path, attached):
             counts.append(f"{group} {len(ran)}/{len(members)}")
         summary = [f"verify {n} ok: {passed} passed, {len(skipped)} skipped in {secs:.1f}s"
                    f" ({', '.join(counts)}){tail}"]
+        if report.get('reused') and not report.get('changed'):
+            fields.append(('reused', report['reused']))
+            summary.append(f"Reused {report['reused']} verified checks with matching inputs and evidence")
         if report.get('changed'):
             reused = [s['name'] for s in steps if s.get('reused')]
             fields += [('development', 1), ('reused', len(reused))]
@@ -214,6 +217,9 @@ def run(args, ctx):
     command = [sys.executable, '-B', '-m', 'cornerctl.verifyrun', '--project',
                str(ctx.project_root), '--episode', str(n), '--groups', ','.join(groups)]
     mode = '+'.join(groups)
+    if args.full:
+        command.append('--full')
+        mode = 'full'
     if args.changed:
         command.append('--changed')
         mode = 'changed:' + mode

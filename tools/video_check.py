@@ -52,6 +52,18 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def declared_inputs(extra):
+    """Keep local paths portable and preserve absolute external hook inputs."""
+    root = Path.cwd()
+    files = {}
+    for name in extra:
+        path = Path(name).absolute()
+        require(path.resolve() == path and path.is_file(), f"invalid verification input {name}")
+        key = path.relative_to(root) if path.is_relative_to(root) else path
+        files[str(key)] = digest(path)
+    return files
+
+
 def fingerprint(args, extra):
     ep = Path(args.episode)
     files = {HERE, HERE.with_suffix(".requirements.txt"), ep / "run", ep / "play.py"}
@@ -741,6 +753,9 @@ def preflight(args, ep, folder, passed):
     summary, device = run_scene(args, ep, rules, checks, timeline)
     if not args.replay:
         require(fingerprint(args, dependencies()) == key, "inputs changed during preflight, retry")
+        if os.getenv("CORNER_VERIFY_INPUTS") == "1" and (ep / "preflight.py").is_file():
+            kind = "deep" if args.deep else "normal"
+            store(ep / "checks" / f"video-{kind}-inputs.json", declared_inputs(extra))
         store(passed, {"key": key, "extra": extra, "gpu": device, "summary": summary})
     return summary
 

@@ -117,7 +117,7 @@ def eyes(im, lens, face):
     ]
 
 
-def eye_stats(samples, craft):
+def eye_stats(samples, craft, *, complete=True):
     summary = {}
     for key, rows in samples.items():
         opened = np.array([r[2:] for r in rows if r[1] < 0.15])
@@ -140,7 +140,7 @@ def eye_stats(samples, craft):
             redPerEye=[left, right],
         )
     require(
-        set(getattr(craft, "CONTRAST", ())) | set(getattr(craft, "BLUE", ())) <= summary.keys(),
+        not complete or set(getattr(craft, "CONTRAST", ())) | set(getattr(craft, "BLUE", ())) <= summary.keys(),
         "eyes",
         "missing required shots",
     )
@@ -166,6 +166,69 @@ def workprint(play):
     n = min(play.N, data["frames"])
     frames = {int(i) for i in np.linspace(0, n - 1, 8)}
     return {f: im for f, im in decode(path, 360, data["frames"]) if f in frames}
+
+
+def sightlines(play, craft, face):
+    sights = []
+    for actor, target, frames, limit in getattr(craft, "SIGHTS", ()):
+        require(len(frames), actor, "missing gaze frames")
+        for f in frames:
+            require(0 <= f < play.N, f, "sightline outside film")
+            a = face(actor, f)
+            b = face(target, f)["centre"] if isinstance(target, str) else np.asarray(target)
+            angle = sightline(a, b)
+            require(angle < limit, (actor, f), f"sightline error {angle:.2f} degrees, limit {limit}")
+            sights.append(dict(frame=f, actor=actor, angle=angle, eye=a["centre"].tolist(), target=b.tolist()))
+    return sights
+
+
+def early(play, craft):
+    """Exact geometry, plus a small advisory sample at delivery resolution."""
+    @lru_cache(24)
+    def face(k, f):
+        return getattr(craft, "landmarks", landmarks)(k, f, play.pose(k, f))
+
+    sightlines(play, craft, face)
+    warnings = []
+    hidden = getattr(craft, "HIDDEN", {})
+    principals = getattr(craft, "PRINCIPAL", {})
+    for shot in play.shots:
+        key, cast = shot["id"], shot["visible"]
+        if key in hidden:
+            continue
+        principal = principals.get(key, cast[0] if len(cast) == 1 else None)
+        if principal:
+            require(principal in cast, key, "principal not visible")
+        opened = []
+        for f in range(shot["start"], shot["end"]):
+            lens = play.lenses[f]
+            if principal:
+                a = face(principal, f)
+                for point in a["eyes"]:
+                    project(lens, point)
+                if a["blink"] < 0.15:
+                    opened.append(f)
+            for event in play.events:
+                k = event["speaker"]
+                if k in cast and event["start"] <= f < event["end"]:
+                    project(lens, face(k, f)["mouth"])
+        if not principal:
+            continue
+        require(len(opened) >= (1 if hasattr(craft, "check_eyes") else 6), key,
+                "insufficient open-eye coverage")
+        sample = np.linspace(0, len(opened)-1, min(9, len(opened)), dtype=int)
+        rows = []
+        for i in sample:
+            f = opened[i]
+            _, row = eyes(play.render(f), play.lenses[f], face(principal, f))
+            rows.append([f, *row])
+        try:
+            eye_stats({key: rows}, craft, complete=False)
+        except (ValueError, AssertionError) as exc:
+            message = f"{key} sampled eyes: {exc}"
+            print("WARN", message, flush=True)
+            warnings.append(message)
+    return warnings
 
 
 def review(play, movie, audio):
@@ -205,7 +268,7 @@ def review(play, movie, audio):
                 if e["speaker"] in s["visible"] and s["start"] < e["end"] and e["start"] < s["end"]
             )
     traces = {e["id"]: [] for e in play.events}
-    matched, samples, sights = {}, {}, []
+    matched, samples = {}, {}
     mouths, pairs, comparison = [], [], []
     rms = np.sqrt((audio.mean(1).astype(float).reshape(-1, 1600) ** 2).mean(1))
     detail = (current() / "work/detail")
@@ -216,17 +279,7 @@ def review(play, movie, audio):
     def face(k, f):
         return getattr(craft, "landmarks", landmarks)(k, f, play.pose(k, f))
 
-    for actor, target, frames, limit in getattr(craft, "SIGHTS", ()):
-        require(len(frames), actor, "missing gaze frames")
-        for f in frames:
-            require(0 <= f < play.N, f, "sightline outside film")
-            a = face(actor, f)
-            b = face(target, f)["centre"] if isinstance(target, str) else np.asarray(target)
-            angle = sightline(a, b)
-            require(angle < limit, (actor, f), f"sightline error {angle:.2f} degrees")
-            sights.append(
-                dict(frame=f, actor=actor, angle=angle, eye=a["centre"].tolist(), target=b.tolist())
-            )
+    sights = sightlines(play, craft, face)
     for f, im in decode(movie, 720, play.N):
         s, lens = play.cut[f], play.lenses[f]
         key = s["id"]

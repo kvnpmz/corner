@@ -37,11 +37,11 @@ class VerifyTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 15)
-        self.assertIn('verify 14 plan: 16 checks to run, 0 skipped', lines[0])
+        self.assertIn('verify 14 plan: 15 checks to run, 0 skipped', lines[0])
         self.assertIn('standard: direction-ready, video-normal, video-deep, test_preflight, smoke',proc.stdout)
-        self.assertIn('episode: test_extra, review-delivery-encode',proc.stdout)
+        self.assertIn('episode: review-direction-verify, review-direction-candidate',proc.stdout)
         self.assertIn('review-production-models',proc.stdout)
-        self.assertIn('release: engine-check, direction-candidate, preflight',proc.stdout)
+        self.assertIn('release: engine-check, preflight',proc.stdout)
         self.assertTrue(result_line(proc.stdout).startswith('RESULT ok cmd=verify ep=14'))
         self.assertFalse((self.project / 'episodes/part14/checks/cli').exists())
         self.assertFalse((self.project / 'episodes/part14/checks/extra-ran').exists())
@@ -51,9 +51,11 @@ class VerifyTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0)
         names = [(s['group'], s['name']) for s in data['plan']]
         self.assertIn(('episode','review-opening'),names)
-        self.assertEqual(names[:3], [('standard','direction-ready'),('standard','video-normal'),('standard','video-deep')])
-        self.assertEqual(names[-2:], [('release','direction-candidate'),('release','preflight')])
-        deep = data['plan'][2]['argv']
+        self.assertEqual(names[:3], [('standard','direction-ready'),('episode','review-direction-verify'),
+                                    ('episode','review-direction-candidate')])
+        self.assertEqual(names[-1], ('release','preflight'))
+        self.assertEqual(sum("candidate" in s["argv"] for s in data["plan"]), 1)
+        deep = data['plan'][names.index(('standard','video-deep'))]['argv']
         self.assertEqual(deep[:2], ['sh', 'episodes/part14/run'])
         self.assertIn('episodes/part14', deep)
         self.assertIn('--force', deep)
@@ -76,31 +78,67 @@ class VerifyTests(CornerTestCase):
         self.assertIn('RESULT error cmd=verify', proc.stdout)
 
     def test_all_pass_one_job(self):
-        proc = self.run_cli('verify', '14', '--wait', '60', timeout=120)
+        proc = self.run_cli('verify', '14', '--full', '--wait', '60', timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 15)
-        self.assertIn('verify 14 ok: 16 passed, 0 skipped', lines[0])
-        self.assertIn('(standard 5/5, episode 8/8, release 3/3)', lines[0])
+        self.assertIn('verify 14 ok: 15 passed, 0 skipped', lines[0])
+        self.assertIn('(standard 5/5, episode 8/8, release 2/2)', lines[0])
         self.assertNotIn('absent', proc.stdout)
         self.assertIn(f'NEXT corner gate 14 --sha {self.sha}', proc.stdout)
-        self.assertEqual(field(proc.stdout, 'passed'), '16')
+        self.assertEqual(field(proc.stdout, 'passed'), '15')
         report = self.report_for(proc)
         self.assertEqual(report['result'], 'ok')
         self.assertEqual(report['sha'], self.sha)
-        self.assertEqual([s['status'] for s in report['steps']].count('pass'), 16)
+        self.assertEqual([s['status'] for s in report['steps']].count('pass'), 15)
+        self.assertEqual(report['reused'], 0)
         self.assertTrue((self.project / 'episodes/part14/checks/extra-ran').exists())
         again = self.run_cli('verify', '14', '--only', 'release', '--wait', '60', timeout=120)
         self.assertEqual(again.returncode, 0, again.stdout)
         self.assertIn('verify 14 ok: 4 passed, 0 skipped', again.stdout)
 
+    def test_reuses_prechecks_and_full_proof_but_never_skips_preflight(self):
+        index = self.part/'checks/evidence-index.json'
+        index.unlink()
+        def verify(*args):
+            proc = self.run_cli('verify', 14, *args, '--wait', 60, timeout=90)
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+            return self.report_for(proc)
+        pre = verify('--only', 'standard,episode')
+        self.assertEqual(pre['reused'], 0)
+        again = verify('--only', 'standard,episode')
+        self.assertEqual(again['reused'], pre['passed'] - 1)
+        full = verify()
+        self.assertEqual(full['reused'], again['reused'])
+        self.assertFalse(any(s.get('reused') for s in full['steps'] if 'candidate.mp4' in str(s['argv'])))
+        recorded = index.stat().st_mtime_ns
+        repeated = verify()
+        self.assertEqual(index.stat().st_mtime_ns, recorded)
+        self.assertEqual([s['name'] for s in repeated['steps'] if not s.get('reused')],
+                         ['direction-ready','preflight'])
+        (self.part/'checks/eyes.json').write_text('{}')
+        failed = self.run_cli('verify', 14, '--wait', 60)
+        self.assertEqual(failed.returncode, 1, failed.stdout)
+        self.assertFalse(index.exists())
+        self.assertFalse(next(s for s in self.report_for(failed)['steps']
+                              if s['name']=='review-production-screen').get('reused'))
+
+    def test_stale_before_probes(self):
+        (self.part / 'smoke.py').write_text(episode.FAILING_SMOKE)
+        proc = self.run_cli('verify', 14)
+        self.assertIn('direction-stale', proc.stdout)
+        self.assertIn('smoke.py', proc.stdout)
+        self.assertEqual(self.report_for(proc)['passed'], 0)
+        self.assertIn('corner prepare 14', self.run_cli('explain','direction-stale','--episode',14).stdout)
+
     def test_stops_at_first_failure_with_excerpt_and_location(self):
         (self.part / 'smoke.py').write_text(episode.FAILING_SMOKE)
-        proc = self.run_cli('verify', '14', '--wait', '60', timeout=120)
+        episode.bind_cli(self.project,14)
+        proc = self.run_cli('verify', '14', '--full', '--wait', '60', timeout=120)
         self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 15)
-        self.assertIn('verify 14 FAIL at standard/smoke (step 5/16, exit 1) after 4 passed',
+        self.assertIn('verify 14 FAIL at standard/smoke (step 7/15, exit 1) after 6 passed',
                       lines[0])
         self.assertIn('cmd sh episodes/part14/run episodes/part14/smoke.py', proc.stdout)
         self.assertIn('at episodes/part14/smoke.py:2 AssertionError: synthetic smoke failure', proc.stdout)
@@ -112,8 +150,8 @@ class VerifyTests(CornerTestCase):
         self.assertFalse((self.project / 'episodes/part14/checks/extra-ran').exists())
         report = self.report_for(proc)
         statuses = [s['status'] for s in report['steps']]
-        self.assertEqual(statuses[4], 'fail')
-        self.assertEqual(set(statuses[5:]), {'pending'})
+        self.assertEqual(statuses[6], 'fail')
+        self.assertEqual(set(statuses[7:]), {'pending'})
         self.assertNotIn('PASS preflight', proc.stdout)
         self.assertNotIn('video_check normal', proc.stdout)
 
@@ -121,7 +159,7 @@ class VerifyTests(CornerTestCase):
         (self.project / 'episodes/part14/fake-check-mode').write_text('nopass')
         proc = self.run_cli('verify', '14', '--only', 'standard', '--wait', '60', timeout=120)
         self.assertEqual(proc.returncode, 1, proc.stdout)
-        self.assertIn("FAIL at standard/video-normal (step 2/8, exit 0 without the PASS line "
+        self.assertIn("FAIL at standard/video-normal (step 3/8, exit 0 without the PASS line "
                       "'PASS episodes/part14' in its first 4 KB)", proc.stdout)
         self.assertIn('fix: ', proc.stdout)
 
@@ -159,6 +197,7 @@ class VerifyTests(CornerTestCase):
         slow = ("import time\ntime.sleep(1.5)\nprint('PASS preflight')\n")
         (self.part / 'test_preflight.py').write_text(slow)
         episode.bind_cli(self.project,14)
+        (self.part/'checks/evidence-index.json').unlink()
         started = time.monotonic()
         proc = self.run_cli('verify', '14', '--detach')
         self.assertLess(time.monotonic() - started, 5)
@@ -169,7 +208,7 @@ class VerifyTests(CornerTestCase):
         self.assertIn('NEXT wait: rerun corner verify 14 to attach', brief.stdout)
         proc = self.run_cli('verify', '14', '--wait', '60', timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertIn('verify 14 ok: 16 passed', proc.stdout)
+        self.assertIn('verify 14 ok: 15 passed', proc.stdout)
         self.assertIn('(attached)', proc.stdout)
 
     def test_refuses_released_episode(self):

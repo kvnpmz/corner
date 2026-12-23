@@ -307,6 +307,14 @@ def picture(o, data, hashes):
             holds[s["start"] + 1 : s["end"]] = True
     duplicates = np.r_[False, np.equal(hashes[:-1], hashes[1:])]
     static = [r for r in spans((data[:, 3] < 0.1) & body & ~holds) if r[1] - r[0] >= FPS // 3]
+    # Codec and sampling noise can lift draft motion just over the hard
+    # threshold. Flag marginal sustained runs without rejecting the edit.
+    watch = []
+    if o.draft:
+        watch = [r for r in spans((data[:, 3] < 0.15) & body & ~holds)
+                 if r[1] - r[0] >= FPS // 3 and not any(r[0] <= a < r[1] for a, _ in static)]
+        if watch:
+            print("WARN workprint low motion, inspect for candidate near-freeze", watch, flush=True)
     return dict(
         luma_measurement="180x320 RGB downsample, Rec.709 coefficients, every frame",
         duplicate_test="Adjacent Murmur3 hashes of full decoded YUV frames",
@@ -321,6 +329,7 @@ def picture(o, data, hashes):
         unexpected_duplicates=np.flatnonzero(duplicates & ~holds).tolist(),
         zero_motion_noncut_frames=int(((data[:, 3] == 0) & body).sum()),
         near_freeze_ranges=static,
+        low_motion_watch=watch,
     )
 
 

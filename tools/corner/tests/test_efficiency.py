@@ -180,8 +180,9 @@ class ReuseTests(CornerTestCase):
             self.assertEqual(self.run_cli('verify', 14, *flags).returncode, 2)
         proc, data = self.run_json('verify', 14, '--full', '--dry-run')
         self.assertEqual(data['groups'], ['standard', 'episode', 'release'])
-        self.assertIn('--force',data['plan'][1]['argv'])
-        self.assertIn('--force',data['plan'][2]['argv'])
+        probes = [s for s in data['plan'] if s['name'].startswith('video-')]
+        self.assertEqual(len(probes), 2)
+        self.assertTrue(all('--force' in s['argv'] for s in probes))
         episode.write_script(self.project / 'episodes/part14/checks/release/state.json', '{}')
         self.assertEqual(self.run_cli('verify', 14, '--changed').returncode, 3)
 
@@ -207,7 +208,7 @@ class ReuseTests(CornerTestCase):
     def test_fresh_results_have_no_reuse(self):
         episode.bind_cli(self.project,14)
         self._verify('--changed')
-        proc, result = self.run_json('verify', 14, '--full')
+        proc, result = self.run_json('verify', 14, '--full', '--wait', 60, timeout=90)
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertEqual(result['verify']['reused'], 0)
         self.assertIn('preflight', [s['name'] for s in result['verify']['steps']])

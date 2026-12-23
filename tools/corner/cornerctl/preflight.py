@@ -226,8 +226,7 @@ class Preflight:
                 match(f'{self.part_rel}/' + name, sha)
         except (ValueError, OSError, KeyError, AttributeError, TypeError) as exc:
             self.fail('direction-stale', f'candidate directions need attention: {exc}',
-                      fixes=[f'corner build {self.n} prep', f'corner verify {self.n} --only standard,episode',
-                             f'corner build {self.n} candidate', f'corner verify {self.n}'])
+                      fixes=[f'corner prepare {self.n} --candidate'])
 
     def p_production(self):
         if self.candidate_sha:

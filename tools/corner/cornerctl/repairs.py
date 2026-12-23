@@ -31,6 +31,17 @@ class Entry:
 
 
 CATALOGUE = [
+    Entry('direction-stale', 'the prepared episode no longer matches its inputs',
+          [r'stale direction', r'stale recovery manifest', r'candidate directions need attention'],
+          'the sources, tool versions, take locks, mix or tracked inputs changed after preparation',
+          ['corner prepare {n}'],
+          'Review the changes before committing. After workprint review, use corner prepare {n} --candidate.',
+          probe='candidate'),
+    Entry('production-stale', 'the candidate needs current evidence',
+          [r'production evidence missing or stale'],
+          'a required check, report or input differs from the verified movie',
+          ['corner verify {n}'],
+          'For a failed build or missing sidecar resume corner prepare {n} --candidate.', probe='production'),
     Entry('episode-missing', 'check the episode number in next/EPISODE.md',
           [r'next/EPISODE\.md', r'next/ does not exist'],
           'nothing is planned or produced for this episode yet',

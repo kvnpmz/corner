@@ -58,9 +58,9 @@ def release_config(data, legacy):
     return data
 
 
-def wiring(layout):
+def wiring(layout, episode=None):
     from .fitness import structural
-    structural(layout.root,layout.number())
+    contract = structural(layout.root, episode if episode is not None else layout.number())
     for name in (
         "render_cut",
         "movie",
@@ -75,6 +75,7 @@ def wiring(layout):
         path = layout.root / "engine" / f"{name}.py"
         if not path.is_file() or path.resolve() != path:
             raise RefusedError(f"restore the live engine/{name}.py")
+    return contract
 
 
 def file_hash(root, name):
@@ -142,8 +143,12 @@ def evidence(root, movie):
         raise ValueError("incomplete Blender evidence")
     names = [
         f"{Layout(root).relative}/checks/" + k
-        for k in ("poses/source.json", "poses/blender.json", "poses/validation.json", "captions.json")
+        for k in ("poses/source.json", "poses/blender.json", "poses/validation.json", "captions.json",
+                  "clearance.json")
     ]
+    clearance = report("clearance.json")
+    if clearance["findings"] or clearance["direction"] != validation["direction"]:
+        raise ValueError("failed or stale clearance evidence")
     for r, m in zip(rows, models, strict=True):
         name = f"{Layout(root).relative}/checks/poses/" + r["name"]
         if not m["boundsOK"] or r["sha256"] != m["sha256"] or file_hash(root, name) != r["sha256"]:
@@ -187,7 +192,53 @@ def evidence(root, movie):
             names.append(f"{Layout(root).relative}/checks/eye-pairs.png")
         if report("performance.json")["lines"]:
             names.append(f"{Layout(root).relative}/checks/mouths.jpg")
-    return {name: file_hash(root, name) for name in names}
+    fingerprints = {name: file_hash(root, name) for name in names}
+    fingerprints.update(declared_files(root, "outputs"))
+    if (Layout(root).next / "preflight.py").exists():
+        for kind in ("normal", "deep"):
+            path = f"{Layout(root).relative}/checks/video-{kind}-inputs.json"
+            fingerprints[path] = file_hash(root, path)
+            for name, value in json.loads((root / path).read_bytes()).items():
+                # preflight.inputs() also accepts regular external files.
+                source = root / name
+                if (source != source.resolve() or not source.is_file()
+                        or sha256_file(source) != value):
+                    raise ValueError(f"changed video check input {name}")
+    return fingerprints
+
+
+def declared_files(root, field):
+    from .verifycache import _files
+    layout = Layout(root)
+    rules = tomllib.loads((layout.next / "verify-inputs.toml").read_text())["checks"]
+    return {f"{field}/{key}": _files(root, [p.replace("{n}", str(layout.number()))
+                                          for p in rule[field]]) for key, rule in rules.items()}
+
+
+def verification_inputs(root, cfg, steps):
+    """Bind the plan, runtime and probes beyond the direction/mix fingerprint."""
+    import importlib.metadata
+    import subprocess
+    from .durable import environment
+    from .verifycache import _files, _gpu, _hash
+    from .verifyrun import step_env
+    layout = Layout(root)
+    env = step_env(cfg)
+    try:
+        gpu = _gpu(cfg["project"]["venv_python"], env)
+    except subprocess.SubprocessError as exc:
+        raise ValueError(f"cannot identify verification GPU: {exc}") from exc
+    extra = [str(p.relative_to(root)) for p in layout.next.rglob("*")
+             if p.is_file() and p.name not in ("EPISODE.md", "candidate.mp4", "candidate.sha256")
+             and not {"work", "checks", "release", "versions", "__pycache__"}.intersection(p.parts)]
+    extra.extend(name for name in ("kit", "shaders") if (root / name).is_dir())
+    extra.extend(p.name for p in root.glob("*.py") if p.name != cfg["project"]["repo_map"])
+    runtime = environment()
+    runtime["packages"].update({pkg: importlib.metadata.version(pkg) for pkg in ("glcontext", "sortedcontainers")})
+    runtime["fonts"] = {p.name: sha256_file(p) for p in Path("/usr/share/fonts/TTF").glob("DejaVu*-Bold.ttf")}
+    plan = [[s["group"], s["name"], s["argv"], s["prefix"], s["skip"], s["blocked"]]
+            for s in steps if s["name"] != "candidate-sidecar"]
+    return _hash([plan, runtime, gpu, _files(root, extra), declared_files(root, "inputs")])
 
 
 def receipt(root, full):
@@ -197,8 +248,8 @@ def receipt(root, full):
 def proof(root, full=True):
     layout = Layout(root)
     try:
-        wiring(layout)
         index = json.loads(receipt(root, full).read_bytes())
+        wiring(layout)
         movie = file_hash(root, f"{Layout(root).relative}/candidate.mp4") if full else None
         required = {
             "direction-ready",
@@ -225,19 +276,24 @@ def proof(root, full=True):
         cfg=load_config(root)
         cfg['verify']['script_command']=['sh',layout.relative+'/run','{script}']
         plan=build(cfg,root,n,list(GROUPS) if full else ['standard','episode'])
+        if any(s["blocked"] for s in plan["steps"]):
+            raise ValueError("blocked check in current plan")
         required.update(step['name'] for step in plan['steps'] if not step['skip'])
         if full:
             metrics, failures=measure(*candidate_record(layout,n),n)
             if failures or metrics['sha256']!=movie:
                 raise ValueError(f'quality gate failed {failures}')
-        if (
-            index["episode"] != layout.number()
-            or index["sha256"] != movie
-            or index["sources"] != sources(root)
-            or index["evidence"] != evidence(root, movie)
-            or not required <= set(index["passed"])
-        ):
-            raise ValueError("fresh verification required")
+        if index["episode"] != layout.number() or index["sha256"] != movie:
+            raise ValueError("episode or movie SHA changed")
+        if index["sources"] != sources(root):
+            raise ValueError("production sources changed")
+        if index["verification_inputs"] != verification_inputs(root, cfg, plan["steps"]):
+            raise ValueError("verification plan, inputs or runtime changed")
+        if index["evidence"] != evidence(root, movie):
+            raise ValueError("verification evidence changed")
+        missing = required - set(index["passed"])
+        if missing:
+            raise ValueError(f"unverified checks: {sorted(missing)}")
         return index
     except (OSError, KeyError, ValueError, TypeError, AttributeError) as exc:
         raise RefusedError(
@@ -269,24 +325,24 @@ def next_step(root, n):
         if decisions["options"] != sha256_file(options) or decisions["choices"] != choices:
             return audition
         if not (here / "direction.json").is_file():
-            return f"finish the scene and mix, then corner build {n} prep"
+            return f"finish the scene and mix, then corner prepare {n}"
         sources(root)
     except (ValueError, OSError, KeyError, AttributeError, TypeError, RefusedError):
-        return f"corner build {n} prep • after any new takes, audition and lock them first"
+        return f"corner prepare {n} • after any new takes, audition and lock them first"
     if not (here / "staging.py").is_file():
         return f"write episodes/part{n}/staging.py using DIRECTING.md, then preview one shot"
     if not (layout.work / "early/night/workprint.mp4").is_file():
         return f"corner build {n} workprint"
     if not layout.candidate.is_file():
-        return f"inspect workprint, then corner build {n} candidate"
+        return f"inspect workprint, then corner prepare {n} --candidate (already prepared: corner build {n} candidate)"
     try:
         report = json.loads((layout.checks / "render.json").read_bytes())
         prepared = json.loads((here / "prepared.json").read_bytes())
         if report["direction"] != prepared["direction"] or report["audio"] != prepared["mix"]:
-            return f"corner build {n} candidate • previous render predates prep"
+            return f"corner prepare {n} --candidate • previous render predates prep"
         if (not layout.sidecar.is_file() or layout.sidecar.read_text().strip() !=
                 f"{report['movie']}  {layout.relative}/candidate.mp4" or report["movie"] != sha256_file(layout.candidate)):
-            return f"fix any failed reviews and rerun corner build {n} candidate • stale movie or sidecar"
+            return f"fix any failed reviews and resume corner prepare {n} --candidate • stale movie or sidecar"
         proof(root)
     except (ValueError, OSError, KeyError, TypeError, RefusedError):
         return f"corner verify {n} • evidence missing or stale"

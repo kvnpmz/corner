@@ -63,7 +63,7 @@ def random_access(play):
 
 
 def smoke(play):
-    scope = play.setup(360, 4)
+    scope = play.setup(720, 4)
     repeat = random_access(play)
     paths = {
         k: Path(m.__file__).resolve() for k, m in list(sys.modules.items()) if getattr(m, "__file__", None)
@@ -118,8 +118,10 @@ def export(play, k, f, dest):
 
 def models(play):
     import craft
+    import screening
 
     info = smoke(play)
+    info["eyeWarnings"] = screening.early(play, craft)
     selected = samples(play, getattr(craft, "POSES", {}))
     DEST.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=DEST.parent) as tmp:

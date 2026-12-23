@@ -7,6 +7,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+import numpy as np
 from unittest.mock import patch
 
 from common import TOOLS
@@ -18,6 +19,17 @@ from engine import check
 
 
 class Diagnostics(unittest.TestCase):
+    def test_workprint_advisory_distinguishes_holds_and_hard_failures(self):
+        data = np.ones((36, 6))
+        data[:, 3] = 0.12
+        data[24:, 3] = 0.09
+        o = SimpleNamespace(count=36, draft=True, cuts=[0, 12, 24],
+                            board=dict(shots=[dict(start=12, end=24, hold=True)]))
+        with redirect_stdout(StringIO()):
+            result = check.picture(o, data, list(range(36)))
+        self.assertEqual(result["low_motion_watch"], [[1, 12]])
+        self.assertEqual(result["near_freeze_ranges"], [[25, 36]])
+
     def test_ffmpeg_fields_are_required(self):
         summary = "  I:  -15.1 LUFS\n  Peak:  -1.5 dBFS\n"
         self.assertEqual(check.loudness_summary(summary), [-15.1, -1.5])

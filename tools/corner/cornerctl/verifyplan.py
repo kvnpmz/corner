@@ -115,7 +115,8 @@ def build(cfg, root, n, groups, *, candidate_build=False):
             required = directed and review.get('required')
             # An older edit may still be on disk. Validate required files now,
             # and run the movie-dependent reviews on the new cut only.
-            if (directed and 'release' not in groups and any('{master}' in t for t in tokens)
+            movie_review = any('{master}' in t or 'candidate.mp4' in t for t in tokens)
+            if (directed and 'release' not in groups and movie_review
                     and not (missing and required)):
                 continue
             argv = [_fill(t, values) for t in tokens]
@@ -127,9 +128,10 @@ def build(cfg, root, n, groups, *, candidate_build=False):
                                    message=f'restore required review {script}')
                 else:
                     skip = 'absent'
-            elif any('{master}' in t for t in tokens) and not have_candidate:
+            elif movie_review and not have_candidate:
                 skip = f'needs {candidate}'
-            steps.append(_step('episode', name, argv, skip=skip, blocked=blocked))
+            steps.append(dict(_step('episode', name, argv, skip=skip, blocked=blocked),
+                              movie_review=movie_review))
 
     if directed and 'episode' not in groups and 'standard' in groups:
         from .production import REVIEWS
@@ -137,7 +139,7 @@ def build(cfg, root, n, groups, *, candidate_build=False):
             steps.append(_step('standard', 'review-'+name, REVIEWS[name]))
 
     if 'release' in groups:
-        if directed and have_candidate:
+        if directed and have_candidate and 'episode' not in groups:
             steps.append(_step('release', 'direction-candidate',
                                ['sh', 'next/run', 'next/prepare.py', 'candidate', candidate]))
         steps.append(_step('release', 'preflight', kind='preflight'))
@@ -164,6 +166,11 @@ def build(cfg, root, n, groups, *, candidate_build=False):
         if key:
             seen[key] = f"{step['group']}/{step['name']}"
         unique.append(step)
+    # ready checks the existing bundle. Recompile and compare it before the
+    # first GPU or Blender job, including the Git recovery classification.
+    early = ('direction-ready', 'review-direction-verify', 'review-direction-candidate')
+    unique.sort(key=lambda s: -1 if s['blocked'] else
+                early.index(s['name']) if s['name'] in early else len(early))
     for index, step in enumerate(unique, 1):
         step['index'] = index
         step['argv'] = paths(n,step['argv'])

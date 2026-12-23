@@ -12,21 +12,17 @@ from .errors import RefusedError
 from .config import Layout
 
 
-def normalized(path):
-    text=path.read_text()
-    return ast.dump(ast.parse(text,filename=str(path)),include_attributes=False)
+def shape(tree):
+    """Equal normalized modules must have the same top-level statements."""
+    return tuple((type(node), getattr(node, "name", None)) for node in tree.body)
 
 
-def static(root,n):
+def static(root,n, *, warnings=True):
     base=contracts.slot(root,n)
     findings=[]
     raw=authored=0
     exclusions=[]
-    shared={}
-    for directory in [root/'engine',root/'library']:
-        for p in directory.rglob('*.py'):
-            if p.is_file() and not p.is_symlink():
-                shared[p]=normalized(p)
+    modules={}
     seen=set()
     managed=set(json.loads(contracts.read(contracts.DEFINITION))['entries'])|{'storage.py'}
     for p in sorted(base.rglob('*')):
@@ -52,8 +48,8 @@ def static(root,n):
         if rel in managed and p.read_bytes()==contracts.install(rel,n):
             exclusions.append(dict(path=rel,lines=count,reason='managed template'))
             continue
-        if rel.startswith('work/early/night/inputs/'):
-            suffix=rel.removeprefix('work/early/night/inputs/')
+        if re.match(r'^work/early/night(?:-previous-\d+)?/inputs/', rel):
+            suffix=rel.split('/inputs/', 1)[1]
             original=root/suffix if suffix.startswith('engine/') else base/suffix
             if original.is_file() and original.read_bytes()==p.read_bytes():
                 exclusions.append(dict(path=rel,lines=count,reason='verified workprint snapshot'))
@@ -75,8 +71,24 @@ def static(root,n):
             for mod in mods:
                 if re.search(r'(^|\.)(archive|episodes|part\d+|media)(\.|$)',mod):
                     findings.append(('F1','failure',f'{rel} imports {mod}'))
-        source=ast.dump(tree,include_attributes=False)
-        for shared_path,other in shared.items():
+        modules.setdefault(shape(tree), []).append((rel, ast.dump(tree, include_attributes=False)))
+    # Lint also reports approximate copies. The command guard rejects exact
+    # copies only, so it can skip serializing unrelated shared syntax trees.
+    all_modules = [item for group in modules.values() for item in group]
+    for shared_path in (p for d in (root/'engine', root/'library') for p in d.rglob('*.py')):
+        if not shared_path.is_file() or shared_path.is_symlink():
+            continue
+        tree = ast.parse(shared_path.read_text(), filename=str(shared_path))
+        candidates = all_modules if warnings else modules.get(shape(tree))
+        if not candidates:
+            continue
+        other = ast.dump(tree, include_attributes=False)
+        for rel, source in candidates:
+            if source == other:
+                findings.append(('F2', 'failure', f'{rel} resembles {shared_path.relative_to(root)} (1.000)'))
+                continue
+            if not warnings:
+                continue
             if not source or 2*min(len(source),len(other)) < .95*(len(source)+len(other)):
                 continue
             compare=difflib.SequenceMatcher(None,source,other)
@@ -84,7 +96,7 @@ def static(root,n):
                 continue
             ratio=compare.ratio()
             if ratio>=.95:
-                findings.append(('F2','failure' if source==other else 'warning',
+                findings.append(('F2','warning',
                                  f'{rel} resembles {shared_path.relative_to(root)} ({ratio:.3f})'))
     if authored>1500:
         findings.append(('F3','failure' if authored>3000 else 'warning',f'{authored} authored lines'))
@@ -93,7 +105,7 @@ def static(root,n):
 
 def structural(root,n):
     value=contracts.validate(root,n)
-    findings,_=static(root,n)
+    findings,_=static(root,n,warnings=False)
     for key,level,message in findings:
         if key!='F3' and level=='failure':
             raise RefusedError(f'{key} {message}')

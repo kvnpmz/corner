@@ -126,6 +126,7 @@ def main(argv=None):
     parser.add_argument('--groups', default='all')
     parser.add_argument('--candidate-build', action='store_true')
     parser.add_argument('--changed', action='store_true')
+    parser.add_argument('--full', action='store_true')
     args = parser.parse_args(argv)
 
     cfg = load_config(args.project)
@@ -142,7 +143,7 @@ def main(argv=None):
     if job_log:
         report_path = Path(job_log).with_suffix('.json')
     else:
-        report_path = Layout(root).checks / 'cli' / f'verify-{utc_stamp()}.json'
+        report_path = Layout(root).checks / 'cli' / f'verify-{utc_stamp()}-{time.time_ns()}.json'
     step_dir = report_path.with_suffix('')
     step_dir.mkdir(parents=True, exist_ok=True)
     limit = int(cfg['verify'].get('excerpt_lines', 8))
@@ -164,23 +165,45 @@ def main(argv=None):
                                | {'status': 'pending'})
     certify = not args.changed and {'standard','episode'} <= set(groups)
     full = 'release' in groups
-    if certify:
-        production.receipt(root, False).unlink(missing_ok=True)
-        if full:
-            production.receipt(root, True).unlink(missing_ok=True)
     write_json(report_path, report)
     env = step_env(cfg)
     cache = verifycache.Reuse(cfg, root, n, env)
     if cache.warning:
         report['notes'].append(cache.warning)
 
-    initial = None
+    initial = signature = movie_before = prior = None
+    validated = False
+    reuse = set()
     if certify:
         try:
             production.wiring(Layout(root))
             initial = production.sources(root)
-        except (CornerError, OSError, ValueError, TypeError, KeyError):
-            pass  # Let direction-ready give the specific diagnosis.
+            signature = production.verification_inputs(root, cfg, steps)
+            if full:
+                movie_before = production.file_hash(root, Layout(root).relative+'/candidate.mp4')
+        except (CornerError, OSError, ValueError, TypeError, KeyError) as exc:
+            steps[0]['blocked'] = dict(level='fail', key='direction-stale', message=str(exc))
+        if not args.full and not any(s['blocked'] for s in steps):
+            for scope in ([True, False] if full else [False]):
+                try:
+                    prior = production.proof(root, scope)
+                except CornerError:
+                    continue
+                # Only trust the matching plan. A pre-render receipt cannot
+                # authorize any decoded review, even if it lists extra names.
+                allowed = steps if scope else verifyplan.build(cfg, root, n, ['standard', 'episode'])['steps']
+                reuse = {s['name'] for s in allowed if not s['skip']} & set(prior['passed'])
+                reuse -= {'preflight', 'candidate-sidecar', 'direction-ready'}
+                validated = scope == full
+                if scope and args.candidate_build:
+                    # The verified sidecar is itself hashed evidence. Do not
+                    # republish it just because the user rejoined the build.
+                    reuse.add('candidate-sidecar')
+                break
+        if not reuse:
+            production.receipt(root, False).unlink(missing_ok=True)
+        if full and not validated:
+            production.receipt(root, True).unlink(missing_ok=True)
     for step, record in zip(steps, report['steps']):
         label = f"{step['index']}/{len(steps)} {step['group']} {step['name']}"
         if step['skip']:
@@ -192,6 +215,13 @@ def main(argv=None):
         record['status'] = 'running'
         record['started'] = iso_utc()
         write_json(report_path, report)
+        if step['name'] in reuse and not step['blocked']:
+            record.update(status='pass', reused=True, secs=0, verified=prior['verified'])
+            report['passed'] += 1
+            report['reused'] += 1
+            print(f'REUSE {label}', flush=True)
+            write_json(report_path, report)
+            continue
         print(f'RUN  {label}', flush=True)
         if step['blocked']:
             finding = step['blocked']
@@ -228,6 +258,8 @@ def main(argv=None):
             step_environment = dict(env, XDG_CACHE_HOME=str(cache.folder / step['name']))
         elif probe:
             cache.invalidate_native(step)
+        if certify and step['name'] in ('video-normal', 'video-deep'):
+            step_environment = dict(env, CORNER_VERIFY_INPUTS='1')
         key = cache.inputs(step)
         if args.changed and cache.hit(step, key):
             record.update(status='pass', reused=True, fingerprint=key, secs=0)
@@ -252,6 +284,11 @@ def main(argv=None):
         elif step['prefix'] and step['prefix'] not in text.encode()[:HEAD_BYTES].decode(errors='replace'):
             reason = f"exit 0 without the PASS line {step['prefix'].strip()!r} in its first 4 KB"
         if reason is None:
+            warnings = [s for s in text.splitlines() if s.startswith("WARN ")]
+            if warnings:
+                record['findings'] = [dict(key=step['name'], level='warn', message=s[5:]) for s in warnings]
+                for warning in warnings:
+                    print(warning, flush=True)
             if native and f'PASS {Layout(root).relative} cached shots=' in text:
                 record['reused'] = True
                 report['reused'] += 1
@@ -280,15 +317,23 @@ def main(argv=None):
             if not initial or initial != production.sources(root):
                 raise ValueError('inputs changed during verification, rerun prep')
             movie = production.file_hash(root, Layout(root).relative+'/candidate.mp4') if full else None
-            if full and report.get('sha') != movie:
+            if full and (report.get('sha') != movie or movie_before != movie):
                 raise ValueError('candidate changed during verification')
+            evidence = production.evidence(root, movie)
+            if reuse and not prior['evidence'].items() <= evidence.items():
+                raise ValueError('verified evidence changed while reusing checks')
             index = dict(episode=n, sha256=movie, sources=initial, verified=iso_utc(),
+                         verification_inputs=signature,
                          passed=[s['name'] for s in report['steps'] if s['status']=='pass'],
-                         evidence=production.evidence(root, movie))
-            write_json(production.receipt(root, full), index)
+                         evidence=evidence)
+            if not validated:
+                write_json(production.receipt(root, full), index)
             production.proof(root, full)
-            if full:
+            if full and not validated:
+                pre = verifyplan.build(cfg, root, n, ['standard','episode'])['steps']
                 write_json(production.receipt(root, False), dict(index, sha256=None,
+                           passed=[s['name'] for s in pre if not s['skip'] and s['name'] in index['passed']],
+                           verification_inputs=production.verification_inputs(root, cfg, pre),
                            evidence=production.evidence(root, None)))
         except (CornerError, OSError, ValueError, KeyError, TypeError) as exc:
             production.receipt(root, full).unlink(missing_ok=True)
@@ -296,16 +341,19 @@ def main(argv=None):
             report['failed'] = dict(index=report['total'], group=groups[-1], name='evidence')
             report['steps'].append(dict(report['failed'], status='fail', reason=str(exc)))
             print(f'FAIL evidence {exc}', flush=True)
-    if certify and report['failed']:
+    if report['failed']:
         # An older successful cut cannot outrank a newer failed verification.
         production.receipt(root, True).unlink(missing_ok=True)
+        failed = next((s for s in steps if s['name'] == report['failed']['name']), {})
+        if report['failed']['group'] != 'release' and not failed.get('movie_review'):
+            production.receipt(root, False).unlink(missing_ok=True)
     report['state'] = 'done'
     report['result'] = 'fail' if report['failed'] else 'ok'
     report['ended'] = iso_utc()
     report['secs'] = round(time.time() - started, 2)
     write_json(report_path, report)
     print(f"VERIFY {report['result']} passed={report['passed']} skipped={report['skipped']} "
-          f"total={len(steps)} secs={report['secs']:.1f}", flush=True)
+          f"total={len(steps)} reused={report['reused']} secs={report['secs']:.1f}", flush=True)
     return 0 if report['result'] == 'ok' else 1
 
 

@@ -75,6 +75,7 @@ def bound_reports(root,n):
     put(base/'direction.json',dict(version=2,inputs=mapping,tooling=inputs.tooling(),saved=[],
                                     recovery=entries,outputs={'candidate.srt':captions}))
     direction=sha(base/'direction.json')
+    put(checks/'clearance.json',dict(direction=direction,findings=[]))
     stems={name:blob(base/f'audio/{name}.wav') for name in ('dialogue','atmosphere','foley','music','premix')}
     put(base/'prepared.json',dict(direction=direction,stems=stems,mix=blob(base/'audio/mix.wav')))
     put(checks/'render.json',dict(json.loads((checks/'render.json').read_bytes()),
@@ -105,6 +106,7 @@ def bound_reports(root,n):
     plan=verifyplan.build(cfg,root,n,list(verifyplan.GROUPS))
     passed=[s['name'] for s in plan['steps'] if not s['skip']]
     index=dict(episode=n,sha256=digest,passed=passed,verified='synthetic fixture only',
+               verification_inputs=production.verification_inputs(root,cfg,plan['steps']),
                sources=production.sources(root),evidence=production.evidence(root,digest))
     put(checks/'evidence-index.json',index)
     production.proof(root)

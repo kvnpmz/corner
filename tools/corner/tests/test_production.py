@@ -22,6 +22,7 @@ sys.path.insert(0, str(ENGINE))
 from common import engine_context, prior
 with engine_context():
     import pose_checks
+    import render_cut
     import screening
     import sound
     import soundstage
@@ -35,6 +36,22 @@ class Wiring(CornerTestCase):
         shutil.copytree(ENGINE, self.project / "engine")
         self.ep = self.project / "episodes/part917"
         self.assertEqual(self.run_cli("fork", 917, "--from", 17).returncode, 0)
+
+    def test_command_guard_still_rejects_normalized_copies(self):
+        from cornerctl.fitness import static
+        source = self.project/"engine/example.py"
+        source.write_text("def example():\n    return 'a long example value'\n")
+        copy = self.ep/"extra.py"
+        copy.write_text("# reformatted\ndef example(): return 'a long example value'\n")
+        result = self.run_cli("build", 917, "workprint", "--dry-run")
+        self.assertIn("F2 extra.py resembles engine/example.py", result.stdout)
+        self.assertEqual(result.returncode, 3)
+        copy.write_text(source.read_text().replace("value", "value2"))
+        with patch("difflib.SequenceMatcher", side_effect=AssertionError("expensive lint")):
+            findings, _ = static(self.project, 917, warnings=False)
+            self.assertFalse(any(f[0] == "F2" for f in findings))
+        findings, _ = static(self.project, 917)
+        self.assertTrue(any(f[:2] == ("F2", "warning") and "extra.py" in f[2] for f in findings))
 
     def test_forced_reviews_and_probes(self):
         proc, plan = self.run_json("verify", 917, "--dry-run")
@@ -208,6 +225,38 @@ class Studio(unittest.TestCase):
     def spec(self):
         voicebank.SPEC.write_text(json.dumps(dict(lines=dict(hello=self.row))))
 
+    def test_interrupted_candidate_review_reuses_only_an_intact_encode(self):
+        root = self.script.parent
+        path, dest = root/"candidate.mp4", root/"checks"
+        dest.mkdir()
+        path.write_bytes(b"encoded")
+        source = dict(direction="cut", mix="mix")
+        engine = {"renderer":"ok"}
+        pipeline = dict(renderer="engine/movie.py@1", meshWorkers=1, readbacks=1,
+                        encoderThread=True, workerFallback=None, encodedFrames=1)
+        report = dict(pipeline=pipeline, mode="candidate", frames=1, direction="cut", audio="mix",
+                      engine=engine, preset=render_cut.presets.preset("candidate"), movie=sound.digest(path))
+        sound.dump(dest/"render.json", report)
+        sound.dump(dest/"candidate-engine.json", engine)
+        def reusable():
+            return render_cut.current_render(dest, path, "candidate", source, engine, 1)
+        self.assertTrue(reusable())  # No sidecar was written.
+        with patch("cornerctl.production.proof") as proof, patch.object(subprocess, "run") as run:
+            render_cut.verification()
+            proof.assert_called_once_with(Path.cwd(), False)
+            run.assert_not_called()
+        source["mix"] = "new"
+        self.assertFalse(reusable())
+        source["mix"] = "mix"
+        engine["renderer"] = "new"
+        self.assertFalse(reusable())
+        engine["renderer"] = "ok"
+        render_cut.preserve(path)
+        render_cut.preserve(path)
+        path.write_bytes(b"changed")
+        self.assertFalse(reusable())
+        self.assertEqual([p.read_bytes() for p in (root/"versions").iterdir()], [b"encoded"])
+
     def test_measure_reuse_and_hash_lock(self):
         with patch.object(sound, "hear", return_value=["hello", "hello"]) as hear:
             voicebank.audition()
@@ -294,6 +343,23 @@ class Studio(unittest.TestCase):
             seek(iter([a,b*2]),iter([1,1]))
         with self.assertRaisesRegex(ValueError,"changed the image"):
             seek(iter([a,a+1]),iter([1,1]))
+
+    def test_early_sights_and_projections_fail_but_sampled_colour_warns(self):
+        from PIL import Image
+        shot = dict(id="rail", start=0, end=12, visible=["G"])
+        play = types.SimpleNamespace(shots=[shot], N=12, lenses=[None]*12, events=[],
+                                     pose=lambda k, f: {}, render=lambda f: Image.new("RGB", (720,1280)))
+        self.craft.landmarks = lambda k, f, p: dict(centre=np.zeros(3), ray=np.array([0,0,1]),
+                                                    eyes=[0,1], blink=0)
+        self.craft.SIGHTS = [("G", [1,0,0], [1], 13)]
+        with self.assertRaisesRegex(ValueError, "sightline error 90.00"):
+            screening.early(play, self.craft)
+        self.craft.SIGHTS = [("G", [0,0,1], [1], 13)]
+        with patch.object(screening, "project", side_effect=ValueError("face outside view")):
+            with self.assertRaisesRegex(ValueError, "outside view"):
+                screening.early(play, self.craft)
+        with patch.object(screening, "project", return_value=(200,300)):
+            self.assertIn("rail sampled eyes", screening.early(play, self.craft)[0])
 
     def test_eye_and_pose_coverage(self):
         good = [[f, 0, 110, 10, 24, 20, 20] for f in range(8)]

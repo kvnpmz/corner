@@ -45,6 +45,17 @@ class Scenes(unittest.TestCase):
     def checks(self, replay=False, deep=False):
         return vc.Checks(SimpleNamespace(replay=replay, deep=deep), self.path)
 
+    def test_video_hook_inputs_preserve_external_assets(self):
+        project = self.ep / "project"
+        project.mkdir()
+        external = self.ep / "external"
+        external.write_bytes(b"geometry")
+        with chdir(project):
+            local = project / "foley.wav"
+            local.write_bytes(b"foley")
+            self.assertEqual(vc.declared_inputs(["foley.wav", local, external]),
+                             {"foley.wav": vc.digest(local), str(external): vc.digest(external)})
+
     def fixture(self):
         plan = directions.resolve(self.scene, self.events)
         board, beats, _ = plan
