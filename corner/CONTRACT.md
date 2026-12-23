@@ -16,7 +16,7 @@ Work in `episodes/partNN/` under the project root. One writer holds `partN.lock`
 * Declare local binary data in media/manifest.json. Keep executables in source. Inputs missing from Git have digest-addressed recovery copies under checks/direction-inputs/. Keep auditions in checks/night/, notes and proofs in checks/, previews in work/early/night/, work/detail/ and work/comparisons/. Keep candidate.mp4, candidate.sha256 and versions/ local.
 * Shared cast and cast_sh2 are distinct sets. Preserve the older cast, cars, set and textures. Props include Marv’s pistol. The voice cache is local. kit/glb.py is a live dependency. car/ and evidence/ retain workshop history.
 * For the recurring vehicle, declare `{"pink_coupe":"v1"}` in assets.json and import pink_coupe. Runtime uses the baked meshes, maps, rig and shaders in library/vehicles/pink_coupe/v1/. The original authoring and diagnostic tools remain in the Part 18 media archive. Re-baking still needs Part 16 authoring modules and the car study. Never import those from a live episode.
-* Clearance is automatic. `production.py gates` runs it inside `corner verify N --only standard,episode`, so the workprint and candidate run it too. Every visible figure on every frame is checked for open costume joins, shoes below the floor and duplicate or zero area triangles, and every pair `craft.crossings` declares is checked for crossings. A failure names the frames, both meshes, the depth and the deepest point. Cast without the ensemble costume maps is skipped and named in the headline. `checks/clearance.json` keeps the full record and the workprint repeats its headline. List only drawn figures as visible. Declare stairs and raised floors with FLOOR or floor, and give a held prop a grip allowance instead of leaving it out.
+* Clearance is automatic. `production.py gates` runs it inside `corner verify N --only standard,episode`, so the workprint and candidate run it too. Every visible figure on every frame is checked for open costume joins, soles more than 2 mm below the floor and duplicate or zero area triangles, and every pair `craft.crossings` declares is checked for crossings. A failure names the frames, both meshes, the depth and the deepest point. Cast without the ensemble costume maps is skipped and named in the headline. `checks/clearance.json` keeps the full record and the workprint repeats its headline. List only drawn figures as visible. Declare stairs and raised floors with FLOOR or floor, and give a held prop a grip allowance instead of leaving it out.
 * For extra checks in episode tests use `mesh_checks.separate(a, b, frame, label)`, which also reports the depth, `raised` to drop ground and `audit` on chosen frames. Set `include_edges=True` to count crossings at face boundaries.
 * Before build and dress, use `ensemble.furniture.hooks(pose, table, seat)` with two `Surface(x, z, width, depth, height)` rectangles in metres for seated figures facing +Z.
 * Use `ensemble.hands` for named shapes, `touching` and `repose`. Verify reachable targets with `grip`. Apply `hand_data` and `wrap` to posed skin in handle coordinates.
@@ -29,7 +29,7 @@ Work in `episodes/partNN/` under the project root. One writer holds `partN.lock`
 
 ## Delivery
 
-Preserve all required reviews and extra tests. Complete the workprint and fresh verification before the full SHA gate. Wait for explicit owner approval. Keep the guide stop, 15-line card and Continuity facts. Deliver only the master, card and compact checks record in films/. Archive the slot once in ../archive/corner/partN/. The series index is optional.
+Preserve all required reviews and extra tests. Complete the workprint and verification of the current inputs and movie before the full SHA gate. Wait for explicit owner approval. Keep the guide stop, 15-line card and Continuity facts. Deliver only the master, card and compact checks record in films/. Archive the slot once in ../archive/corner/partN/. The series index is optional.
 
 ## Guide migration
 
@@ -49,16 +49,15 @@ corner direct N take ID
 # Audition the WAVs, set pick and why. This only locks voice takes.
 corner build N approve
 # Finish the scene, creative mix and staging. Add episode checks.
-corner build N prep
+corner prepare N
 corner direct N preview ID
-corner verify N --only standard,episode
 corner build N workprint
-# Inspect the whole early edit. After edits, repeat prep and fresh verification.
-corner build N candidate
+# Inspect the whole early edit. Make changes and review the affected beats.
+corner prepare N --candidate
 corner evidence N --check-audio
 ```
 
-A running job needs the same command again. Require a finished successful result. Workprint, look and candidate automatically run missing or stale pre-render verification. Candidate includes a fresh full verification. After fixing a failed review use `corner verify N` on the same bytes if the sidecar is current. A failure before the sidecar requires a fresh candidate. Keep the guide draft, review notes, comparison and exact-SHA stop in the production rules.
+Reissue the same command to attach to a running job or resume an interrupted one. Require a finished successful result. Workprint, look and candidate automatically run missing or stale pre-render checks. A successful candidate includes full verification. Continue to evidence review and the exact-SHA stop. No separate verification pass is needed.
 
 ## Write the choices once
 
@@ -113,7 +112,7 @@ Use the workspace virtual environment and the root `engine/`. Verify resolved im
 Use the shared ensemble. Keep new character modules, sets, staging, cameras and sound episode-local. Validate registry
 IDs, build, paint, dress, pose and cast before expensive work. Test failures and compare
 unaffected performances on matched frames. Run Python with `-B` and `PYTHONDONTWRITEBYTECODE=1`.
-Review Git changes and commit episode sources before promotion. Leave earlier films intact.
+Review changes in your slot before `corner prepare N`. It commits the episode sources before compiling the final direction and commits changed conform outputs separately. Leave earlier films intact.
 
 ## Assets and workspace
 
@@ -157,15 +156,15 @@ Use `/workspace/venv/bin` first on `PATH`, `OPENBLAS_NUM_THREADS=1` and pinned d
 1. After checking Git status, run `corner fork N` once in production. It preserves the planning prompt and creates the episode heading. Under directed-v1 follow [DIRECTING.md](DIRECTING.md) from the first shot. Keep the generated prep, board, playback, renderer entry point and both direction reviews. Use the generated roster and readings, then supply staging, sound, tests and review targets in the production hooks. After studying the references, complete the screenplay and provisional board. Test risky
    staging early in moving multi-angle renders.
 2. Run `corner build N voices` (or `bash "$b" voices`), inspect `corner direct N takes`, audition, then `corner build N approve`.
-   Run `corner build N prep` to compile `episodes/partN/cues.json` from those locks, mix and verify. For a change, edit a cue and use `corner direct N preview ID`. Inspect the actual render. Keep every episode check and the fresh preflights below.
-3. Read `/workspace/tools/video_check.md`. Before expensive renders and after relevant changes run
-   `corner verify N --only standard,episode`: one job runs both forced probes, the shared gates with the clearance sweep, import and random access checks, Blender pose validation and all supplied standard and episode tests. The renderer runs these automatically if verification is missing or stale. Fix and rerun until `RESULT ok`.
+   Use `corner build N prep` for draft work without committing. Before the workprint, run `corner prepare N` to record the sources, compile the locked cues, mix and write captions.
+3. Read `/workspace/tools/video_check.md`. The renderer checks direction freshness first. It requires both video probes, clearance, imports, random access, Blender pose validation and all supplied standard and episode tests. To check these independently use `corner verify N --only standard,episode`. Investigate early warnings about eyes and low motion in the actual footage. Full movie checks still apply.
 4. Use wrapper `turn`, `fit`, `clip` and `workprint` modes through `corner build`. Review the whole
    early audiovisual cut, retain it with inputs under `$o/work/early/`, fix causes and compare matched moments.
    Under directed-v1 the CLI invokes the shared parallel renderer automatically. Follow the staging hooks
    in DIRECTING.md. Check native batches and readbacks in the workprint and candidate reports.
-5. Run `corner build N candidate` (or `bash "$b"`) to render `$o/candidate.mp4` and refresh
-   `$o/candidate.sha256` on every iteration. Prep writes captions. The candidate job runs a fresh full verification including delivery settings, engine decode, listening, performance, eye, sightline and episode checks, the sidecar and release preflight. Require a finished `RESULT ok`. Check `corner evidence N --check-audio`. Inspect the encode and the full hash-bound evidence, and run `corner verify N` for a fresh repeat after fixes. Never overwrite an approved master.
+5. Run `corner prepare N --candidate` after reviewing the workprint. For a local correction, audition and approve any changed takes, inspect the affected beat with `corner direct N preview ID` and use the same command. Keep the early workprint for comparison. An already committed and prepared episode can also use `corner build N candidate`.
+   The job reuses an intact encode when its render inputs match, even if a review failed before the sidecar was written. It verifies delivery settings, decode, listening, performance, eyes, sightlines, episode checks, the sidecar and release preflight. Require `RESULT ok`, then inspect the encode and `corner evidence N --check-audio`. Never overwrite an approved master.
+6. `corner verify N` checks the current movie and reuses valid results tied to the inputs, plan, runtime and evidence. Use `--full` to force a new pass for diagnosis. `--changed` is for development only. Declare extra test dependencies and outputs in `verify-inputs.toml` and pass `{master}` to reviews that need the movie.
 
 ## Optional episode preflight rules
 
@@ -176,7 +175,7 @@ external dependencies in `inputs()` and keep existing properties and probes. Che
 and deep PASS lines report the expected `constraints=N`. An episode without this hook needs no edits.
 
 Use `corner check N` or `corner check N --deep` while iterating. After either fails,
-`corner check N --replay` diagnoses saved cases only. Rerun fresh verification after fixes.
+`corner check N --replay` diagnoses saved cases only. Resume production after fixing the cause.
 All existing exhaustive checks, reviews, listening, approval and release steps still apply.
 
 ## Waiting, logs and the five-minute tool timeout
@@ -190,8 +189,7 @@ if the digest is not enough, read a targeted slice with `rg -n` or `sed -n`, not
 
 ## Required evidence and quality gates
 
-Tie `checks/`, `work/comparisons/` and `work/detail/` under `$o` to the current hash. Preserve earlier
-iterations as single MP4s under `episodes/partN/versions/` with `corner evidence N --archive-iteration LABEL`. Fully decode, count frames and samples, verify clocks, metadata, opening and
+Tie `checks/`, `work/comparisons/` and `work/detail/` under `$o` to the current hash. The renderer saves a replaced candidate under `episodes/partN/versions/` by SHA. Fully decode, count frames and samples, verify clocks, metadata, opening and
 captions. Require −16.5 to −13.8 LUFS, ≤ −1 dBTP and three PCM/AAC windows with ≤1 sample lag and
 correlation ≥0.90.
 
@@ -213,23 +211,17 @@ that exact full SHA-256 unlocks release. Feedback starts another iteration and a
 general praise, earlier approvals and voice locks never qualify.
 
 At each candidate, also write `episodes/partN/checks/guide-draft.md` containing the exact replacement
-“Continuity facts” text and the 15-line `EPISODE.md` card. Do not edit `FILMMAKING.md`,
-`PLAN_NEXT.md` or the `episodes/partN/EPISODE.md` stub during Tier 1.
+“Continuity facts” text and the `EPISODE.md` card of at most 15 lines. Start the card with `# Part N • Title`. Use one field per line separated from its value by ` • `. Include Master, SHA-256, Frames, Duration, Script, Source commit, Cast, Wardrobe, Ending and Continuation. Leave `SOURCE_COMMIT` for release to fill. Do not edit `FILMMAKING.md`, `PLAN_NEXT.md` or the episode stub during Tier 1.
 
 ## Tier 2 • after approval
 
 Repeat `corner gate N --sha SHA` and compare the digest against the explicit approval.
-Run `corner release N --sha SHA`. The tool confirms the exact bytes, promotes them
-without re-encoding and runs the normal and deep video checks, engine checks and episode
-reviews including captions. Never skip failed checks. Use `corner release N --status` to
-follow progress.
+Run `corner release N --sha SHA`. The tool confirms the exact bytes and committed sources, validates the full verification record against the current inputs and evidence, and promotes without re-encoding. Never skip failed checks. Use `corner release N --status` to follow progress.
 
-At exit 10, finish the card from the draft with the Git revision recorded in the approval.
-Keep `# Part N` at the start of the card. Update the continuity facts with the SHA and
-`../archive/corner/partN/SCRIPT.md`. The series index and planning number are independent of delivery.
-Commit the guide edits separately. Resume with the same release command. It commits
+At exit 10, review the card. Release fills the source revision, frames and duration in a matching draft or supplies a factual template to complete manually. Preserve the approved SHA and `# Part N` heading. Update the continuity facts with the SHA and `../archive/corner/partN/SCRIPT.md`. The series index and planning number are independent of delivery.
+Commit only your shared guide edits separately. Resume with the same release command. It commits
 `films/partN.mp4`, `films/partN.md` and `films/partN.checks.json` and retires the tracked
 sources from `episodes/partN/`. It removes `episodes/partN/work/` and generated stills, then moves the rest
-of the episode into `../archive/corner/partN/`. Report paths, digest, duration, checks and limitations. Keep work on
+of the episode into `../archive/corner/partN/` and refreshes the repository map. Retry the same SHA after interruptions. Report paths, digest, duration, checks and limitations. Keep work on
 the workspace disk. To reproduce a film use its recorded source commit in a separate
 checkout and supply the archived local inputs.
