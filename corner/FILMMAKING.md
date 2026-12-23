@@ -1,6 +1,6 @@
 # The Corner • start here
 
-Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 23, “Keep Your Distance”, is the latest released episode. Its card is `films/part23.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 25, “Feel the Burn”, is the latest released episode. Its card is `films/part25.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `episodes/partN/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `CONTRACT.md`.
 
@@ -70,7 +70,15 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-The latest released episode is Part 23, “Keep Your Distance”. See `films/part23.md`.
+The latest released episode is Part 25, “Feel the Burn”. See `films/part25.md`.
+Master `films/part25.mp4`, SHA-256 `a787c7ea1349f59d22b1d614afa2f6327761a4e50055c6e1f80571ebde1c71de`, script `../archive/corner/part25/SCRIPT.md`.
+On Marv's birthday, at home, he does push-ups in his midnight-blue tux and right earpiece to a trainer's video on a laptop on the bedroom floor. The video stays unseen. When the trainer rips the client's clothes off, Marv says “Okay”, takes a small unlabelled white bottle from his trouser pocket and shakes a dollop onto his left palm. Gus, in plum check over cream, walks in singing “Happy birthday to you” with a small iced cake and one lit candle. The song dies on “you”. Marv's lotion hand stays behind his back.
+Gus shows the target on his phone: the trainer, grinning in a lime tank top, thumbs up. “Never seen him before.” The laptop calls “Feel the burn!”, Gus looks down and Marv shuts the lid with the toe of his shoe. The cake stays in the bedroom.
+At blue hour the pink NO PLNS coupe is parked down a narrow old-town street, nose toward the client's house, both men belted, Marv at the wheel. Two silhouettes stretch behind a sheer curtain in the ground-floor window. “Okay.” Marv sets his pistol on the dash, muzzle toward his door. It is never aimed or fired. Then the same bottle, one shake over his palm. Gus, not turning his head: “Put the lotion down, Marv.” Hard cut.
+Nobody says what the lotion is for. The trainer's name, the client and the mission's purpose remain open. The aerobics loop and the spy pulse are original, in `../archive/corner/part25/mix.py`. Gus's sung line is tuned from his own spoken take by `../archive/corner/part25/song.py`.
+Part 25 source commit `b57d1b8456f2cf48a66287c09f62c641b37cb823`.
+
+Part 23, “Keep Your Distance”, is a separate assignment. See `films/part23.md`.
 Master `films/part23.mp4`, SHA-256 `0722d788bd9067825787df4021e55a01990cf24eddd2cf9e0fe6e74483fa6185`, script `../archive/corner/part23/SCRIPT.md`.
 Marv and Gus are secret agents posing as movers on a fresh assignment to follow an older man when he leaves his apartment. They wear matching washed blue work jackets with stitched hand trucks, sturdy trousers and rubber soles. Neither wears a headset. Gus slips the surveillance print under the work order and leaves the clipboard with the quilted hand truck in the recess.
 Gus says, “Nobody questions a mover.” The resident in the mustard cardigan immediately asks about moving his sofa. He accepts Marv’s five-thousand-dollar bid. Marv’s smile dies. “I was only joking.” The man answers, “I wasn’t.” Gus backs out first. A splayed foot catches in the doorway. They lose the inch they gained, back in farther, square the oxblood sofa and get it through. The man offers encouragement from behind them. Only the two movers carry it.
