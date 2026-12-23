@@ -173,7 +173,6 @@ class Transaction:
                        +line.split('\t',1)[1]+'\0' for line in self.git('ls-tree','-rz',tree).split('\0') if line)
 
     def prepare(self,prefix,parent,message,files,tracked):
-        # Derive a reproducible child from its actual parent. Never stage the work tree.
         with tempfile.TemporaryDirectory(dir=self.home) as temp:
             env = dict(GIT_INDEX_FILE=str(Path(temp)/'index'))
             self.git('read-tree',parent,**env)

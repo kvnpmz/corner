@@ -84,7 +84,7 @@ GENERATED_MARKERS = (
 )
 
 ALLOWED = re.compile(
-    r"^(?:#!|#\s*(?:noqa|type:|pragma:|fmt:|isort:|pylint:|ruff:|mypy:|nosec|nosemgrep)\b)",
+    r"^(?:#!|#\s*Directed scene v1$|#\s*(?:noqa|type:|pragma:|fmt:|isort:|pylint:|ruff:|mypy:|nosec|nosemgrep)\b)",
     re.IGNORECASE,
 )
 

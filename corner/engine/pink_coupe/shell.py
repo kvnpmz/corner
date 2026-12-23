@@ -12,7 +12,6 @@ from kit import glb
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1] / "car/decimation_tests/no_spoiler/white_mesh_no_spoiler_2500_vertices.glb"
 PINK = [0.960, 0.571, 0.582]
-# The study's material families shifted by 20 to leave 20..29 for dressed actors.
 MATERIALS = {
     "paint": (40, "plaster", PINK),
     "glass": (41, "flat", "24304a"),
@@ -128,7 +127,6 @@ def stamp(m, polys, name, planes):
 
 
 def outline(u, v, points, inset=0):
-    # Convex drawing in two projections. Inset measured in drawing space.
     center = np.mean(points, axis=0)
     planes = []
     for (x, y), (x1, y1) in zip(points, points[1:] + points[:1]):
@@ -151,7 +149,6 @@ def line(m, pts, r, name):
     m.tube(pts, r, **mat(name), sides=5, cap=False)
 
 
-# Distance from centre, axle station, rolling radius and section width.
 AXLES = {"front": (0.842, 1.170, 0.367, 0.262), "rear": (0.897, -1.255, 0.378, 0.296)}
 
 
@@ -159,7 +156,6 @@ def arch(m, polys, side, axle):
     _, z, r, _ = AXLES[axle]
     depth = 0.546
     s = side * X
-    # Vertical lower legs keep the old, fused tyres completely out of the sill.
     arc = [(Z * k, z * k + r + 0.039) for k in (-1, 1)]
     for a in np.linspace(0.08, np.pi - 0.08, 17):
         d = Z * np.cos(a) + Y * np.sin(a)
@@ -169,7 +165,6 @@ def arch(m, polys, side, axle):
         c = a + (depth - a @ s) * s
         d = b + (depth - b @ s) * s
         m.quad([a, b, d, c], **mat("cavity"))
-    # A flat black wheelhouse and a small rolled edge.
     m.box([side * (depth - 0.006), 0.493, z], [0.013, 0.616, 0.842], **mat("underbody"))
     for a, b in edges(old, arc):
         if min(a @ s, b @ s) > 0.91:
@@ -181,7 +176,6 @@ def wheel(m, brake, side, axle):
     lateral, z, r, w = AXLES[axle]
     C = A([side * lateral, r, z])
     h, lip = w / 2, 0.264 if axle == "front" else 0.272
-    # Local Y is the outboard axis. The caliper lives on the steering knuckle.
     with m.at(C, rz(-90 * side)), brake.at(C, rz(-90 * side)):
 
         def lathe(profile, name, count=24, soft=0.56):
@@ -222,7 +216,6 @@ def wheel(m, brake, side, axle):
                 m.lathe(
                     [0, h + 0.01, 0.055], [(0, 0.008), (0.006, 0.007), (0.006, 0)], **mat("chrome"), sides=6
                 )
-                # Five split, swept spokes, with a warm bevel along the face.
                 for k in (-1, 1):
                     p = A(
                         [
@@ -244,7 +237,6 @@ def wheel(m, brake, side, axle):
 def door(body, panel, glass, polys, side):
     s = side * X
 
-    # Cut through only the outboard surface. The mirror remains attached.
     def border(d):
         return [(-s, -0.641)] + outline(
             Z,
@@ -272,9 +264,7 @@ def door(body, panel, glass, polys, side):
             return p + s * (x - p @ s)
 
         body.quad([a, b, inner(b), inner(a)], **mat("paint"))
-    # A narrow body-coloured return separates the moving skin from the jamb.
     seam, skin = cut(skin, border(0.007))
-    # Roll the edge slightly away from the key, preserving the body colour.
     for poly in seam:
         poly[:, 3:] = norm(poly[:, 3:] - 0.36 * Y)
     emit(panel, seam, "paint")
@@ -300,7 +290,6 @@ def door(body, panel, glass, polys, side):
     skin = stamp(panel, skin, "chrome", [(-s, -0.962), (-Y, -0.955), (Z, 0.331)])
     skin = stamp(panel, skin, "trim", [(-s, -0.919), (-Y, -0.966), (Y, 0.997)])
     emit(panel, skin, "paint")
-    # Handle, recess and a narrow metallic spear.
     panel.ball([side * 0.978, 0.774, -0.315], [0.013, 0.027, 0.099], **mat("trim"), sides=10)
     panel.box([side * 0.992, 0.779, -0.312], [0.019, 0.021, 0.161], **mat("chrome"), rot=rx(2))
     return polys
@@ -387,15 +376,11 @@ def screens(m, glass, polys):
 def fairing(m, panels, centre, basis, circle):
     """Inset the lamp into a cut in the wing, matching the panel at the outer edge."""
     axis = basis[:, 2]
-    # The lip is wider above the lamp, falling away into the hood. Keep the
-    # lower edge close to the bezel to preserve the bumper and indicators.
     offset = 0.040
     border = circle[:, :2] * 0.248 + [0, offset]
     planes = [(n, d + n @ centre) for n, d in outline(*basis.T[:2], border.tolist())]
     panels, socket = cut(panels, [(-axis, 0.224 - axis @ centre)] + planes)
 
-    # Follow all original triangle splits around the opening. Pair each with
-    # the corresponding point on the chrome ring, including splits mid-edge.
     dirs, limits = map(A, zip(*planes))
     loop = {}
     for poly in socket:
@@ -414,7 +399,6 @@ def fairing(m, panels, centre, basis, circle):
     inside = centre + (0.148 * rim) @ basis.T
     outside = edge[:, :3]
     wing = norm(edge[:, 3:])
-    # Smooth Hermite section from the sloping wing to a shallow rolled seat.
     run = inside - outside
     tangent = run - (run * wing).sum(1, keepdims=True) * wing
     length = np.linalg.norm(run, axis=1, keepdims=True)
@@ -427,7 +411,6 @@ def fairing(m, panels, centre, basis, circle):
     i = np.arange((len(rings) - 1) * n)
     j = i + 1 - n * ((i + 1) % n == 0)
     faces = np.stack([i, j, j + n, i + n], 1)
-    # Keep the broad brushed highlight continuous over irregular triangle splits.
     normals_out, _ = normals(p, tri(faces))
     normals_out[:n] = wing
     guide = ((1 - f) * wing + f * axis).reshape(-1, 3)
@@ -456,7 +439,6 @@ def headlight(m, side, panels):
         )
         m.lathe(O, [(0.019, 0.132), (0.021, 0.127), (0.021, 0.121)], sides=count, **mat("disc"))
         m.lathe(O, [(0.021, 0.124), (0.025, 0.121), (0.025, 0.117)], sides=count, **mat("chrome"))
-    # Planar UVs keep the optics centred when the car moves.
     with m.at(centre, 0.92 * basis):
         dome = np.concatenate(
             [
@@ -507,9 +489,7 @@ def fascia(m, polys):
             "disc",
         )
     m.ball([0, 0.682, 2.082], [0.046, 0.016, 0.051], **mat("gold"), sides=8)
-    # Recessed rear strip across the pinched original tail.
     polys, patch = cut(polys, [(Z, -1.845), (Y, 0.943), (-Y, -0.803), (X, 0.913), (-X, 0.913)])
-    # Dark inner housing blocks the back of the lenses in windscreen shots.
     with m.at(Z * 0.024):
         emit(m, patch, "cavity")
     patch = stamp(m, patch, "tail", [(Y, 0.912), (-Y, -0.872), (X, 0.886), (-X, 0.886)])
@@ -538,9 +518,6 @@ def exterior():
     parts = defaultdict(Mesh)
     pivots = {}
     m = parts["body"]
-    # Original triangle IDs on the recessed walls and floor of each scoop.
-    # The two asymmetric lips stay in the paint batch. The source hash pins
-    # this topology, so the mask cannot spill out onto the quarter panels.
     left = {
         2430,
         2431,

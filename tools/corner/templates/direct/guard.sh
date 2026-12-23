@@ -7,7 +7,7 @@ case ${1:-candidate} in
     fi ;;
 esac
 case ${1:-candidate} in
-  movie-setup) exit 0 ;;  # The shared entry point has run this wrapper's storage and roster checks.
+  movie-setup) exit 0 ;;
   beat|workprint|look|candidate)
     exec sh next/run engine/render_cut.py "${1:-candidate}" "${@:2}" ;;
   fit|turn|clip|review) run next/prepare.py ready ;;

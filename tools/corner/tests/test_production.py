@@ -172,7 +172,6 @@ command = ["sh", "episodes/part917/run", "episodes/part917/clearance.py", "{mast
 
 class Cast(unittest.TestCase):
     def test_all_default_dressed_rigs(self):
-        # Run the real adapters with their paintings, outside any episode registry.
         check = """
 import sys
 sys.path.insert(0, 'engine')
@@ -241,7 +240,7 @@ class Studio(unittest.TestCase):
         sound.dump(dest/"candidate-engine.json", engine)
         def reusable():
             return render_cut.current_render(dest, path, "candidate", source, engine, 1)
-        self.assertTrue(reusable())  # No sidecar was written.
+        self.assertTrue(reusable())
         with patch("cornerctl.production.proof") as proof, patch.object(subprocess, "run") as run:
             render_cut.verification()
             proof.assert_called_once_with(Path.cwd(), False)

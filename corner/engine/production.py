@@ -161,7 +161,6 @@ def main(mode, *args):
 
         movie = Path(args[0])
         directed.main("candidate", movie)
-        # Keep recognition and episode hooks in a separate interpreter from the live EGL scene.
         cmd = ["sh", HERE / "run", "engine/production.py", "dialogue", movie]
         with subprocess.Popen(cmd) as listener:
             screening.review(play, movie, soundstage.decode(movie, play.N * 1600))

@@ -277,7 +277,6 @@ def private(folder, full=False, changes=None, revision=START):
                                           for line in lines)+'\n')
             pose=root/'corner/engine/pose_checks.py'
             pose.write_text(pose.read_text().replace('/workspace/tools/blender/current/',str(blender)+'/'))
-    # Only relocate known fixture path literals in disposable copies.
     overrides = {'/workspace/tools/corner/':str(root/'tools/corner')+'/',
                  '/workspace/tools/video_check.py':str(root/'tools/video_check.py'),
                  '/workspace/corner':str(root/'corner'), '/dev/shm/corner-locks':str(folder/'locks'),
@@ -380,9 +379,6 @@ def propose(rows,summary,stage):
             if p.suffix=='.py':
                 compile(p.read_bytes(),name,'exec')
             changes[name]=(p.read_bytes(),mode)
-    # The first stamped fork must be usable from every existing CLI entry
-    # point, including the standalone shipper, before later enforcement lands.
-    # Land their readers, schema helpers and matching fixtures with the resolver.
     prerequisites={
         4:['cornerctl/inputs.py'],
         5:['cornerctl/fitness.py','cornerctl/commands/lint.py','cornerctl/commands/ratchet.py',

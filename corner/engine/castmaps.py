@@ -22,7 +22,6 @@ CACHE = (current() / "work/tmp/cache/painted_maps.npz")
 def signature(order, palette):
     versions = sys.version, np.__version__, scipy.__version__, PIL.__version__
     inputs = directed.read(directed.HERE / directed.RECEIPT)["inputs"]
-    # Include declared external inputs and code, even when paint uses a custom helper.
     h = hashlib.sha256(directed.encode([versions, order, palette.SEED, sorted(inputs.items())]))
     for tree in (Path("library/cast"), (current() / "media"), (current() / "characters")):
         for path in sorted(tree.rglob("*")):
@@ -73,7 +72,6 @@ def _save(path, key, materials, palette):
             np.savez(stage, signature=key, materials=encoded, checksum=checksum, **arrays)
             stage.replace(path)
     except (OSError, TypeError, ValueError):
-        # A non-serializable material or unwritable cache must not change the picture.
         return
 
 

@@ -72,8 +72,6 @@ def static(root,n, *, warnings=True):
                 if re.search(r'(^|\.)(archive|episodes|part\d+|media)(\.|$)',mod):
                     findings.append(('F1','failure',f'{rel} imports {mod}'))
         modules.setdefault(shape(tree), []).append((rel, ast.dump(tree, include_attributes=False)))
-    # Lint also reports approximate copies. The command guard rejects exact
-    # copies only, so it can skip serializing unrelated shared syntax trees.
     all_modules = [item for group in modules.values() for item in group]
     for shared_path in (p for d in (root/'engine', root/'library') for p in d.rglob('*.py')):
         if not shared_path.is_file() or shared_path.is_symlink():

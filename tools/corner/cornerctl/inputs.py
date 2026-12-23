@@ -10,8 +10,6 @@ from .repository import git_command
 def tooling():
     files=[DEFINITION, TOOL.parents[1]/'video_check.py',TOOL.parents[1]/'video_check.requirements.txt']
     files.extend(p for p in TEMPLATES.rglob('*') if p.is_file())
-    # Session metrics and read-only navigation cannot affect a build. They may
-    # change while an episode is rendering or awaiting approval.
     unrelated = {"metrics.py", "inspect.py", "status.py", "doctor.py", "help.py"}
     files.extend(p for p in TOOL.rglob("*.py") if p.parent != TOOL/"sources"
                  and not (p.parent == TOOL/"commands" and p.name in unrelated))

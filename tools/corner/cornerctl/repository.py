@@ -13,8 +13,6 @@ GENERATED = {"performance.json", "shots.json", "cameras.json", "animation.json",
 
 
 def git_command(project, *args):
-    # The host owns the bind mount. Do not trust arbitrary --project paths,
-    # edit global config, or depend on HOME being inherited by a worker.
     options = []
     if os.geteuid() == 0 and Path(project).resolve() == Path("/workspace/corner"):
         options = ["-c", "safe.directory=/workspace"]
@@ -66,7 +64,6 @@ def commit(layout, *, outputs):
             paths.append(path)
     label = "conform" if outputs else "sources"
     if paths:
-        # Intent-to-add lets --only name new files without staging their contents.
         untracked = sorted(new.intersection(paths))
         if untracked:
             git(root, "add", "-N", "--", *untracked)
@@ -85,7 +82,6 @@ def committed(root, n):
 
 def prepare(root, n, candidate):
     layout = active(root, n)
-    # Share only the Git transaction with delivery. Other episodes keep rendering.
     directory = load_config(root)["limits"]["lock_dir"]
     with contracts.lock(directory, "release"):
         commit(layout, outputs=False)

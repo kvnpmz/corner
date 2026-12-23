@@ -13,7 +13,6 @@ from ensemble.men import build, dress, pose  # noqa: F401  (registry operations)
 KEY = "M"
 DESIGN = marv.DESIGN
 CROWN = marv.CROWN
-# The lapel value scales the cloth colour, so a low value reads as black satin on midnight wool.
 TUXEDO = dict(
     formal.DUTY,
     cloth="2e4665",
@@ -65,4 +64,4 @@ def earpiece(m, p):
         )
 
 
-EAR = A([-0.0903, -0.015, 0.001])  # between the two finger pads on the receiver, head space
+EAR = A([-0.0903, -0.015, 0.001])

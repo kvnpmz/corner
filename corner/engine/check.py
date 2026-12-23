@@ -307,8 +307,6 @@ def picture(o, data, hashes):
             holds[s["start"] + 1 : s["end"]] = True
     duplicates = np.r_[False, np.equal(hashes[:-1], hashes[1:])]
     static = [r for r in spans((data[:, 3] < 0.1) & body & ~holds) if r[1] - r[0] >= FPS // 3]
-    # Codec and sampling noise can lift draft motion just over the hard
-    # threshold. Flag marginal sustained runs without rejecting the edit.
     watch = []
     if o.draft:
         watch = [r for r in spans((data[:, 3] < 0.15) & body & ~holds)

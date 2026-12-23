@@ -19,12 +19,12 @@ SAMPLERS = ("key", "coupeView")
 
 @dataclass(frozen=True)
 class Controls:
-    wheel_spin: float = 0.0  # +X rotation for forward travel
-    front_steer: float = 0.0  # + toward car left
-    door_left: float = 0.0  # positive opens outward
+    wheel_spin: float = 0.0
+    front_steer: float = 0.0
+    door_left: float = 0.0
     door_right: float = 0.0
-    boot_angle: float = 0.0  # positive lifts the rear hatch
-    travel: float = 0.0  # optional forward travel in metres, added to spin
+    boot_angle: float = 0.0
+    travel: float = 0.0
 
     def rotation(self, joint):
         if joint.startswith(("wheel_", "brake_")):
@@ -75,8 +75,6 @@ def draw(mesh, controls=Controls(), *, exterior=True, cabin=True, glass=True, om
             for tex, block in batches.items():
                 v = _place(block, origin, basis)
                 if name.startswith("wheel_") and tex == "grain":
-                    # A 32-sided tyre otherwise lifts up to 1.82 mm between spokes.
-                    # Flatten just the contact patch, keeping the hub and rim rigid.
                     up = mesh.rot[:, 1]
                     y = (v[:, :3] - mesh.pos) @ up
                     patch = (v[:, 11] == 43) & (y < 0.006)

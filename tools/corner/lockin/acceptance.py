@@ -74,8 +74,6 @@ def docs(root,env):
     spec=importlib.util.spec_from_file_location('check_links',root/'tools/check_links.py')
     lib=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(lib)
-    # The disposable checkout omits most ignored resources. Verify every additional link
-    # against its source before copying a file or representing an existing directory.
     for doc in paths:
         for _,raw in lib.links((root/doc).read_text()):
             target=lib.target_of(raw)
@@ -94,8 +92,6 @@ def docs(root,env):
                 p.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(src,p)
     checks['links']=invoke(root,env,'.',['tools/check_links.py',*paths])
-    # The metrics command consumes private session data. Use its real CLI fixture
-    # with a synthetic rollout and SQLite database for the budget and result line.
     checks['metrics']=invoke(root,env,'tools/corner/tests',[
         '-m','unittest','-v','test_metrics.MetricsTests.test_metrics_default_output_and_write'])
     for name in ('help','status 18 --brief','ratchet','ratchet 18','doctor','lint'):
@@ -207,8 +203,6 @@ def run_all(d,plan,rows,blobs,parent):
                 print('Rehearsing stage',stage,file=sys.stderr,flush=True)
                 receipt=f'phase-{stage}.json'
                 signed=f'phase-{stage}.complete'
-                # Bind each checkpoint to the entire driver, inputs and cumulative
-                # postimages. Never import a receipt based only on a phase number.
                 key=fingerprint({**plan,'changes':plan['changes'][:max(1,stage)],
                                  'paths':None,'directories':None,'required':None,'phase':stage})
                 cache=safe(parent,'validated-'+key)
@@ -272,7 +266,6 @@ def run_all(d,plan,rows,blobs,parent):
             passed('released evidence',dict(phases=transcripts,compatibility=compatible(baseline,observations)))
             passed('production and refusal cases',refusals(root,env))
             passed('parallel claims',parallel(root,env,True))
-            # The dedicated synthetic delivery suite must prove all recovery boundaries.
             cases=invoke(root,env,'tools/corner/release',
                          ['-m','unittest','discover','-s','tests','-p','test_recovery.py','-v'])
             check((root/'tools/corner/release/tests/test_recovery.py').is_file()

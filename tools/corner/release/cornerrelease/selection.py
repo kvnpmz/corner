@@ -95,9 +95,6 @@ def ship(project, verified):
             validate(record, n, targets[0], names[0])
         except RefusedError as exc:
             raise GuardError(str(exc)) from exc
-        # A temporary view contains the three new files and no episode. Git
-        # commits just those paths, locking the shared index and HEAD together.
-        # Nothing needs to be removed from the live slot until Git succeeds.
         base = project.root.parent
         with tempfile.TemporaryDirectory(dir=layout.archive) as temp:
             paths = [str(p.relative_to(base)) for p in targets]
@@ -178,8 +175,6 @@ def finish(project,record):
     cfg = load_config(project.root)
     script = local(project.root, cfg['project']['repo_map'])
     if script.is_file():
-        # Use the same generator and claim lock as fork. A failed refresh
-        # leaves the tagged delivery resumable, without repeating the commit.
         with lock(cfg['limits']['lock_dir'], 'new'):
             try:
                 subprocess.run([sys.executable, "-B", script.name], cwd=script.parent, check=True,
@@ -200,8 +195,6 @@ def resume(project,sha):
     if entry['sha'] != sha:
         raise GuardError('release SHA mismatch')
     if entry['step'] in ('prepared', 'published') and not git(project, 'ls-tree', 'HEAD', '--', *names):
-        # A kill between the first exclusive link and publication of the
-        # commit. Only undo our own aliases and the exact generated record.
         from .state import State
         record = release_record(layout, n, State(project, write=False).get('verify'))
         from cornerctl.contracts import identity

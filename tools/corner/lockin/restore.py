@@ -62,8 +62,6 @@ def verify_inputs(base,source,root):
 
 
 def cold(root,env):
-    # Keep the same scratch location for config and relative paths. The fresh
-    # checkout never shares working files, an index, a cache or a lock with it.
     slot='corner/episodes/part19'
     revision=git(root,env,'rev-parse','refs/corner/part19/prep')
     check(git(root,env,'rev-parse',revision+'^')==git(root,env,'rev-parse','HEAD'),'wrong source parent')
@@ -77,7 +75,6 @@ def cold(root,env):
     src=old/'repo'
     folder=src/slot
     git(root,env,'init','-q','-b','main')
-    # Fetch from our private object database with no local transport or alternates.
     for key in ('objects','config'):
         obj=src/'.git'/key
         if obj.is_file():

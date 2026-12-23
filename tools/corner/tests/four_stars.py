@@ -18,7 +18,6 @@ def populate(root, short=False):
     shutil.copytree(src/"media", ep/"media")
     for file in ("riders.py", "daylight.glsl", "grove.py", "road.py", "test_coupe.py"):
         (ep/file).write_text((src/file).read_text().replace("from characters", "from ensemble"))
-    # Retain exact scene geometry, shaders and rig. No board or camera import in staging.
     old = (src/"play.py").read_text()
     stage = (old[:old.index("def data")] + old[old.index("def make_cast"):])
     stage = stage.replace("from acting import camera\nfrom board import compose", "import play")
@@ -41,7 +40,6 @@ def prepare(f,batch_type):
              .replace("scene,lens,common)", "scene,lens,common,readback=readback)"))
     stage = stage.replace("curves[k][f]", "play.row(k,f)").replace("cut[f]", "play.cut[f]").replace("lenses[f]", "play.lenses[f]")
     (ep/"staging.py").write_text(stage.replace("from characters", "from ensemble"))
-    # Keep both glass passes. Queue the final pixels in the same buffer after the cabin copy.
     coupe = ep/"media/coupe.py"
     glass = coupe.read_text().replace("common=None, **options):", "common=None, readback=None, **options):")
     glass = glass.replace(", camera, common)", ", camera, common, readback=readback)")
@@ -65,7 +63,6 @@ def prepare(f,batch_type):
     scene = dict(version=1, title="Four Stars", end="line.stop.end+44", actors={"M":{}, "G":{}},
                  cameras={"car":"python"}, shots=shots, actions=actions)
     (ep/"cues.json").write_text(json.dumps(scene, indent=1))
-    # Retain the lead-in, custom lens, road vibration and breathing. Strip the old ending.
     old = (src/"acting.py").read_text()
     old = old[:old.index("(1542,")] + "]\n" + old[old.index("G=["):]
     old = old[:old.index("(1549,")] + "]\n" + old[old.index("def performance"):]

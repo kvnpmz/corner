@@ -101,7 +101,6 @@ def trial(kind, folder):
     presets.delivery(path)
     stats["audio"] = subprocess.check_output(
         ["ffmpeg", "-v", "error", "-i", path, "-map", "0:a", "-c", "copy", "-f", "hash", "-"], text=True).strip()
-    # Keep disk I/O and pixel comparisons outside the timed interval.
     with (folder / "frames.rgb").open("xb") as stream:
         for image in images:
             stream.write(image.tobytes())
@@ -144,8 +143,6 @@ def pairs(folder):
             compare(*runs)
     diffs = [compare(a, b) for a, b in zip(groups["serial"], groups["pipeline"], strict=True)]
     for changed in diffs:
-        # Keep match.py's per-picture limits on its reference set. The longer
-        # run includes moving foliage where repeat serial passes also vary.
         assert all(level <= 1 for _, _, level in changed)
         assert all(n <= 10 for f, n, _ in changed if f == 801 or f >= 1528)
         assert sum(n for _, n, _ in changed) <= 10 * COUNT

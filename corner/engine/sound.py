@@ -33,7 +33,6 @@ def raw(path):
 
 
 def wav(path):
-    # Verify bytes even on a hit. Callers can safely edit their own buffer.
     return _trim(str(path), digest(path), tuple(map(tuple, rest_edits.get(Path(path).name, ())))).copy()
 
 
@@ -61,8 +60,6 @@ def trim_bounds(x, path="take"):
     if not ix.size:
         raise ValueError(f"{path}: silent recording")
     start, end = max(0, int(ix[0]) - 2), int(ix[-1]) + 5
-    # Two adjacent 10 ms blocks within 100 ms before / 200 ms after the
-    # conventional cut. Ignore isolated clicks and distant breaths. Never boost.
     quiet = e > e.max() * 0.005
     pairs = np.flatnonzero(quiet[:-1] & quiet[1:])
     before = pairs[(pairs >= start - 10) & (pairs < start)]

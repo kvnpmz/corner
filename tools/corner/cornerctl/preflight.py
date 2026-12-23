@@ -208,7 +208,6 @@ class Preflight:
             if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
                     or report['audio'] != prepared['mix']):
                 raise ValueError('render predates the current edit or mix')
-            # Inspect the recorded facts without importing code from the episode.
             count = json.loads(checked(f'{self.part_rel}/shots.json').read_bytes())['frames']
             pipeline = report.get('pipeline')
             if (not isinstance(pipeline, dict) or pipeline.get('renderer') != 'engine/movie.py@1'

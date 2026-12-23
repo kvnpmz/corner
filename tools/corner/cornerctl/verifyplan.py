@@ -113,8 +113,6 @@ def build(cfg, root, n, groups, *, candidate_build=False):
             tokens = list(review.get('command') or [])
             missing = bool(script and not (root / script).is_file())
             required = directed and review.get('required')
-            # An older edit may still be on disk. Validate required files now,
-            # and run the movie-dependent reviews on the new cut only.
             movie_review = any('{master}' in t or 'candidate.mp4' in t for t in tokens)
             if (directed and 'release' not in groups and movie_review
                     and not (missing and required)):
@@ -150,7 +148,6 @@ def build(cfg, root, n, groups, *, candidate_build=False):
         steps.append(_step('release', 'engine-check', argv, skip=skip))
 
     if directed and 'release' in groups and 'episode' in groups:
-        # Use fresh decode results for the reviews, even on a standalone retry.
         engine = steps.pop()
         steps.insert(next((i for i,s in enumerate(steps) if s['name']=='review-delivery-encode'), 1), engine)
         if candidate_build:
@@ -166,8 +163,6 @@ def build(cfg, root, n, groups, *, candidate_build=False):
         if key:
             seen[key] = f"{step['group']}/{step['name']}"
         unique.append(step)
-    # ready checks the existing bundle. Recompile and compare it before the
-    # first GPU or Blender job, including the Git recovery classification.
     early = ('direction-ready', 'review-direction-verify', 'review-direction-candidate')
     unique.sort(key=lambda s: -1 if s['blocked'] else
                 early.index(s['name']) if s['name'] in early else len(early))

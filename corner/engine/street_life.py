@@ -70,7 +70,6 @@ def cut(fn):
 def place(m, pack, at, R=None):
     p = m.pos + m.rot @ at
     r = m.rot if R is None else m.rot @ R
-    # The leg segments stretch along Y, so transform normals by the inverse transpose.
     inverse = np.linalg.inv(r)
     for t, v in pack.items():
         out = v.copy()
@@ -106,7 +105,6 @@ def head(m, i):
         spec=-18,
     )
     for s in (-1, 1):
-        # Stepped brow, edge of socket, sclera, iris, cheek and ear.
         for x, y, z, w, h, c, tilt in [
             (0.035, 0.017, 0.097, 0.053, 0.012, hair, 9),
             (0.056, 0.018, 0.089, 0.023, 0.008, hair, -14),
@@ -273,7 +271,6 @@ def walker(m, i, f, at, angle=0.0, *, still=False, period=32.0, sideways=None):
                     dx = ((1 - swing) * sideways(mid) + swing * sideways(mid + period) - shift) / size
             leg(m, i, A([0.091 * s, hip, 0]), A([0.091 * s + dx, 0.0905 + h, dz]))
             place(m, arm(i, s), [0.183 * s, hip + 0.426, 0], rx(51 * dz))
-        # Reserve -81 through -335 for visible people. Exclude their shadows.
         for k, v in m.batches.items():
             for block in v[starts.get(k, 0) :]:
                 block[:, 11] = -81 - int(i)
@@ -330,7 +327,6 @@ def vehicle(m, kind, i):
         if long:
             place(m, wheel(r), [x, r, -top + 2.13])
         if kind == "tram":
-            # The passengers stand inside the window posts, against a recessed interior.
             box(m, x * 0.73, glass, -0.91, 0.09, h * 0.42, d - 2.13, "243343", "metal")
             for j in range(8):
                 box(m, x * 1.02, glass, top - 2.31 - j * 1.21, 0.12, 1.36, 0.092, body)

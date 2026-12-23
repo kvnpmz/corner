@@ -510,7 +510,6 @@ class Figure:
         blink, smile, brow = a["blink"], a["smile"], a["brow"]
         x, y, z = base.T
         asym = 0.8 + 0.25 * ease((-x + 0.015) / 0.035)
-        # Marv's lids rest slightly lower. The lift is on one side of his face.
         if self.key == "M":
             lid = 0.098 + 0.021 * np.cos(1.6 * a["t"])
             blink = blink + (1 - blink) * lid

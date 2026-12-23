@@ -44,7 +44,6 @@ def _build(prepare, batch, frame, slot=None):
     meshes = [layer["mesh"] for layer in layers if "mesh" in layer]
     blocks = [v for mesh in meshes for v in mesh.values()]
     count = sum(map(len, blocks))
-    # Oversize geometry travels with the result. Never truncate or narrow it.
     shared = (slot is not None and count <= len(slot) and
               all(v.dtype == np.float32 and v.shape == (len(v), 12) for v in blocks))
     if shared:
@@ -107,7 +106,6 @@ def _scenes(stack, prepare, batch, first, end, workers, stats):
                     for name, span in layer.get("mesh", {}).items():
                         layer["mesh"][name] = slot[slice(*span)]
             yield frame, layers
-            # draw() has returned and all arrays in this slot have been uploaded.
             if workers and f + capacity < end:
                 jobs.append(pool.submit(_worker, f + capacity))
 
@@ -227,7 +225,7 @@ def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, p
             presets.encode(take, path, width, first, end, mix, mode=mode)
 
         _encode(checked(), run, first, end)
-    stats["encodedFrames"] = end - first  # _encode checked every absolute frame in order
+    stats["encodedFrames"] = end - first
     if production:
         check_pipeline(stats, end - first)
     stats["movieSeconds"] = time.monotonic() - started

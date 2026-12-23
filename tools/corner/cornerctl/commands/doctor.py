@@ -71,7 +71,6 @@ def _guard(cfg):
 
 
 def check_null(path=Path('/dev/null')):
-    # Never open a suspect path, even for redirection or a subprocess probe.
     try:
         info = path.lstat()
     except OSError:

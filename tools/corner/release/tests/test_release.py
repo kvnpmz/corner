@@ -94,7 +94,6 @@ def make_root():
         "import sys\nfrom pathlib import Path\nassert Path(sys.argv[1]).is_file(), sys.argv[1]\n"
         "print('PASS review', sys.argv[1])\n"
     )
-    # Isolate the checker dependency in this synthetic tool copy only.
     destination=root.parent/'tools'
     shutil.copy2(TOOLS/'tests/fixtures/fake_video_check.py',destination/'video_check.py')
     shutil.copy2(TOOLS/'release/corner-release',destination/'corner/release/corner-release')
@@ -229,7 +228,6 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual("", git("status", "--porcelain", "--", "episodes/part12", "films"))
         self.assertEqual(3, len(git("ls-files", "films").splitlines()))
         self.assertIn(commit, git("show", "HEAD:./films/part12.md"))
-        # Verify with the same isolated tool definition that wrote this synthetic delivery.
         check = ('from pathlib import Path; from cornerctl.ratchet import baseline; '
                  'from cornerctl.durable import verify; from cornerctl.config import Layout; import json; '
                  'root=Path.cwd(); layout=Layout(root); '

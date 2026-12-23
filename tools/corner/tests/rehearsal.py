@@ -74,7 +74,6 @@ def fresh(folder, name):
         if name == "original":
             cli("build", "17", "prep")
         if name == "legacy-delay":
-            # Old control. Move the same gap plus all twelve absolute reaction marks.
             delay_line(ep)
             path = ep / "acting.py"
             shifted, count = re.subn(r"\b15(?:25|33|42|49|50|56|57|58|76|77)\b",
@@ -86,7 +85,6 @@ def fresh(folder, name):
     cli("fork", "917", "--from", "17", "--dry-run")
     assert not ep.exists()
     if name == "preserved":
-        # A session put the previous serial renderer in place before the fork.
         ep.mkdir()
         shutil.copy2(src / "table_render.py", ep / "table_render.py")
     cli("fork", "917", "--from", "17")
@@ -131,7 +129,6 @@ def rebuild(folder):
     os.chdir(safe(root))
     Path("films").mkdir()
     shutil.copytree(ep / "media", "next/media")
-    # No voice cache or check tree is copied. Recover the approved inputs from prep.
     assert not Path("library/vo").exists() and not Path("next/checks").exists()
     for name in receipt["saved"]:
         sha = receipt["inputs"][name]

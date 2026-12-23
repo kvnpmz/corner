@@ -110,8 +110,6 @@ def audit_rows(root,rows,changed):
         if name in changed:
             continue
         actual=contents(root,name)
-        # Directories grow when adding a versioned sibling and need not shrink
-        # after rollback. Descendants and modes are inventoried independently.
         if any(row[k]!=v for k,v in actual.items()
                if not (k=='size' and row['type']=='directory' and name=='corner/library')):
             raise ValueError(f'protected drift {name}')
@@ -280,7 +278,6 @@ def play(root,home,plan,git,env,quiet,locks,reverse=None,crash=lambda op:None):
         check(set(dirty)<=set(expected_files),'unrelated edit '+str(dirty[:4]))
     t=Transaction(root,home,env,guard,crash)
     journal=t.log.records
-    # Reconstruct precisely the journal prefix, allowing a pending operation only its two images.
     heads={parent}
     indexes={t.tree_index(parent)}
     by_file={}

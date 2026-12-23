@@ -71,8 +71,6 @@ def summarize(path, seen=None):
         if row['type'] == 'user':
             text = prompt(row)
             if text:
-                # A completion notification for the job just handed off continues
-                # that turn. A later unrelated notification starts a separate one.
                 if (text.startswith('<task-notification>') and intervals and start is None
                         and 0 <= t - intervals[-1][1] < 900
                         and any(f'<task-id>{job}</task-id>' in text for job in background)):
@@ -125,8 +123,6 @@ def summarize(path, seen=None):
             gaps.append((previous, t))
         previous = t
     if start is not None and previous is not None and previous > start:
-        # A rate limit or killed backend can leave a turn open. Account only
-        # through its last observed activity, never until the next session.
         intervals.append((start, previous, None))
     seen.update(usage)
     counts = collections.Counter()

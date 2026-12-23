@@ -80,8 +80,6 @@ def verification(full=False):
     env = dict(os.environ, PYTHONPATH=str(Path.cwd().parent / "tools/corner"))
     root = Path.cwd()
     if not full:
-        # main already ran direction-ready under this slot's lock. A valid
-        # pre-render record leaves no other live steps here.
         from cornerctl.production import proof
         try:
             proof(root, False)
@@ -202,8 +200,6 @@ def main(mode, *args):
         if Path(module.__file__).resolve().parent != Path.cwd() / ENGINE:
             raise ValueError(f"restore live engine import for {module.__name__}")
     writable()
-    # Preserve the inherited storage, roster and episode-specific setup checks.
-    # The wrapper never selects or performs a movie encode for this command.
     subprocess.run(["bash", HERE / "build.sh", "movie-setup"], check=True)
     if mode == "beat":
         if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9-]*", args[0]):

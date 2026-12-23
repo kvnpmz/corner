@@ -42,13 +42,11 @@ def _shot(frames, name, first, end, fps):
         speed = np.linalg.norm(velocity, axis=1)
         prior = np.linalg.norm(last, axis=1)
         speeds.append(float(np.percentile(speed, 90)))
-        # Require a substantial change of direction and displacement on both sides.
         flips = ((velocity*last).sum(axis=1) < -.6*speed*prior) & (np.minimum(speed, prior) >= 2)
         recent.append(flips)
         if len(recent) > window:
             recent.pop(0)
         counts = np.sum(recent, axis=0)
-        # A single flickering edge or lost track must not stand for a figure.
         score = int(np.percentile(counts, 95, method='lower'))
         if score > peak:
             point = int(counts.argmax())

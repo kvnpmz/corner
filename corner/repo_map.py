@@ -500,7 +500,6 @@ def main(argv=None, root=ROOT):
             sys.exit(f"repo map would be ~{tokens} tokens, over the {BUDGET} budget")
         sys.stdout.write(text)
         return
-    # Serialize scan through replace so an older fork/release cannot publish last.
     fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_SH if args.check else fcntl.LOCK_EX)

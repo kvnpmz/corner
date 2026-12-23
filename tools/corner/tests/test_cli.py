@@ -250,8 +250,6 @@ class ReleasePassthroughTests(CornerTestCase):
     def test_release_detach_and_status_flags_pass_through(self):
         slot=episode.make_episode(self.project,12)
         args_file = self.tmp / 'release-args.txt'
-        # Replace just the executable. Moving it outside its library would
-        # also change the verification plan bound to the fixture's SHA.
         tool = self.tmp / 'tools/corner/release/fake-release.sh'
         tool.write_text(
             '#!/bin/sh\n'

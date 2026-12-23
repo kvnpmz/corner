@@ -31,7 +31,6 @@ def contents(root, name):
             row.update(type='file',sha256=hashlib.file_digest(src,'sha256').hexdigest())
     else:
         raise ValueError(f'special file {name}')
-    # Reading may update atime on relatime filesystems.
     t = path.lstat()
     if t[:7] != s[:7] or t.st_mtime_ns != s.st_mtime_ns or t.st_ctime_ns != s.st_ctime_ns:
         raise ValueError(f'changed during inventory {name}')

@@ -192,7 +192,6 @@ def dress(m, man, p):
             m.ball([0, -0.013, -0.013], [0.054, 0.048, 0.064], "301626", "elm", 8, 0.56, 8)
     K = np.mean(knees, 0)
     F = np.mean(feet, 0)
-    # Bias the satin across the lap and gather the fabric under the supporting arm.
     up = norm(hip - K)
     front = R[:, 2]
     side = R[:, 0]
@@ -202,8 +201,6 @@ def dress(m, man, p):
         pleat = 1 + 0.046 * np.cos(8 * a + 0.1 * np.sin(p["t"] * 6))
         return o + (pleat * r * np.sin(a))[:, None] * side + (pleat * h * np.cos(a))[:, None] * z
 
-    # The back shin pushes out the lower satin with each stride. Include both
-    # stockings in the section before pleating. Keep the seated fold untouched.
     flare = p.get("flare", 0.0)
     span = abs((feet[0] - feet[1]) @ front) * flare
     bottom = cloth(mix(K, F, 0.58), K - F, 0.26 + 0.04 * flare, 0.18 + 0.285 * span + 0.039 * flare)

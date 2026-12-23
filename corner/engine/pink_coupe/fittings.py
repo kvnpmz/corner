@@ -88,7 +88,6 @@ def belt(m, p, side, *, pos=O, rot=None):
     y = np.linspace(-0.345, 0.01, 17)
     xy = np.stack((side * (0.106 + 0.708 * y), y), axis=1)
     z = cast_on(xy, surface, p["chest_faces"])
-    # When he leans, the lowest point can fall past the hem: carry the nearest part of the chest down.
     found = np.isfinite(z)
     assert found.sum() > len(z) // 2, z
     z = np.interp(np.arange(len(z)), np.flatnonzero(found), z[found])

@@ -235,9 +235,6 @@ class Checks:
         if self.args.replay:
             return
 
-        # Generate the same full budget for process/IO tests, but exercise them
-        # outside shrinking. A transient OS failure must retain its first error
-        # and replay case, even if a second invocation would succeed.
         cases = []
 
         @settings(

@@ -36,7 +36,6 @@ if mode != "before":
     span = play.beats["answer"] if mode == "answer" else play.shots[-1]
     expected = set(range(span["start"], span["end"]))
     assert edited == expected and expected <= changed
-    # Report even single-level roundoff. Require exact inputs and bound independent GPU noise.
     for i in sorted(changed-expected):
         peak = int(np.abs(a[i].astype(int)-b[i]).max())
         print("outside edit", i, counts[i], "pixels, max code difference", peak)

@@ -41,8 +41,6 @@ def rehearse(folder, n):
                       .replace("/dev/shm/corner-", str(folder/"corner-")))
     env = {k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
     env.update(CORNER_CONFIG=str(config), OPENBLAS_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
-    # Keep historical trim boundaries for the archived takes. A changed
-    # speech trimmer requires re-audition and could change shot timing.
     approval = json.loads((WORKSPACE/f"corner/films/part{n}.checks.json").read_bytes())["approval"]
     trim = subprocess.check_output(["git", "show", approval["commit"] + ":corner/engine/sound.py"],
                                    cwd=WORKSPACE, env=env)

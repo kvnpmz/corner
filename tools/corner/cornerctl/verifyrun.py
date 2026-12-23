@@ -189,15 +189,11 @@ def main(argv=None):
                     prior = production.proof(root, scope)
                 except CornerError:
                     continue
-                # Only trust the matching plan. A pre-render receipt cannot
-                # authorize any decoded review, even if it lists extra names.
                 allowed = steps if scope else verifyplan.build(cfg, root, n, ['standard', 'episode'])['steps']
                 reuse = {s['name'] for s in allowed if not s['skip']} & set(prior['passed'])
                 reuse -= {'preflight', 'candidate-sidecar', 'direction-ready'}
                 validated = scope == full
                 if scope and args.candidate_build:
-                    # The verified sidecar is itself hashed evidence. Do not
-                    # republish it just because the user rejoined the build.
                     reuse.add('candidate-sidecar')
                 break
         if not reuse:
@@ -342,7 +338,6 @@ def main(argv=None):
             report['steps'].append(dict(report['failed'], status='fail', reason=str(exc)))
             print(f'FAIL evidence {exc}', flush=True)
     if report['failed']:
-        # An older successful cut cannot outrank a newer failed verification.
         production.receipt(root, True).unlink(missing_ok=True)
         failed = next((s for s in steps if s['name'] == report['failed']['name']), {})
         if report['failed']['group'] != 'release' and not failed.get('movie_review'):

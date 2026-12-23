@@ -11,7 +11,7 @@ from ensemble.bones import SIDES, axis_angle
 from ensemble.bones import frame as basis
 
 rig = perform.rig
-SCALE = 0.84  # the figure draws its hands this much smaller about the wrist
+SCALE = 0.84
 
 KIDS = {}
 for _bone in rig.order:
@@ -37,12 +37,10 @@ def smooth(x):
     return x * x * (3 - 2 * x)
 
 
-# Finger shapes: three joint angles for index, middle, ring and little finger, then the thumb.
 def _curl(amount):
     return [(k * amount, (k + 15) * amount, 21 * amount) for k in (29, 37, 42, 49)]
 
 
-# Each shape: finger joints, thumb joints, and how far the thumb swings in under the palm (degrees).
 SHAPES = {
     "rest": (_curl(0.3), (-10, 12, 8), 0),
     "loose": (_curl(0.46), (-6, 14, 10), 6),
@@ -51,7 +49,6 @@ SHAPES = {
     "pinch": ([(36, 42, 22), (42, 46, 24), (60, 62, 34), (66, 66, 36)], (4, 22, 18), 34),
     "hold": ([(40, 50, 28), (44, 52, 30), (48, 54, 30), (52, 56, 32)], (-4, 18, 14), 12),
     "cup": ([(24, 30, 18), (27, 32, 19), (30, 34, 20), (34, 36, 22)], (-14, 10, 8), 0),
-    # The thumbs land on the glass, the four pads wrap around to the case back.
     "type": ([(21, 30, 19), (27, 37, 22), (32, 36, 20), (37, 31, 18)], (-19.34, 4.15, 6.07), 24.1),
     "offer": (
         [(-13.73, 38.48, 41.18), (9.98, 50.3, 37.64), (32.72, 44.41, 31), (59.22, 22.64, 12.47)],
@@ -256,8 +253,6 @@ def hand_data(side):
 
 def wrap(q, faces, r):
     """Push a posed skin cross-section q (N x 2) clear of radius r in place."""
-    # Project whole edges, including the chord between knuckles. Clamping
-    # vertices alone leaves triangular bites in a finger against a round prop.
     for _ in range(4):
         tri = q[faces]
         direction = norm(tri.mean(1))

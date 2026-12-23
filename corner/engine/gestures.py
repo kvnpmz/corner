@@ -4,7 +4,6 @@ from math import isfinite
 import motion
 
 
-# Peak deltas, frames to peak, frames back, optional Gaussian width.
 ACTIONS = {
     "glance": ({"gazeX": 12, "gazeY": 0}, 3, 5, None),
     "blink": ({"blink": 1}, 8, 9, 2.1),

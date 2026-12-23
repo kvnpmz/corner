@@ -49,8 +49,6 @@ def hooks(pose, table, seat, *, seat_min=None):
 
     def press_coat(world, faces):
         press(world)
-        # Cut long edges at the table lip. Raise the inside end enough
-        # to clear the whole sloping edge, keeping the outside end in place.
         i = faces.ravel()
         j = np.roll(faces, 1, axis=1).ravel()
         floor = table.height + 0.0007
@@ -63,7 +61,6 @@ def hooks(pose, table, seat, *, seat_min=None):
             u, v = a[low], b[low]
             if not len(u):
                 continue
-            # Parameter from the outside vertex to the last entering plane.
             enter = np.zeros(len(u))
             for axis, centre, half in ((0, table.x, table.width / 2), (2, table.z, table.depth / 2 + 0.0015)):
                 d = world[u, axis] - centre

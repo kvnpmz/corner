@@ -51,8 +51,6 @@ class BuildRunnerTests(CornerTestCase):
         self.assertTrue(data['errors'])
 
     def test_wait_zero_detaches_then_attach_waits(self):
-        # A detached command must return while its worker is still blocked.
-        # Racing Python startup against the fake renderer's sleep is load dependent.
         production = self.project/'engine/production.py'
         hold = self.tmp/'hold'
         production.write_text('import fcntl\n'

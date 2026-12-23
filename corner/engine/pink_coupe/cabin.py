@@ -58,8 +58,6 @@ def pad(m, center, size, color, tilt=0, piping=False, power=0.43):
 
 
 def seat(m, x):
-    # Front of the backrest follows the jacket slope. The central pad ends
-    # just under the thighs. The small head restraint sits behind the hair.
     pad(m, [x, 0.252, -0.067], [0.525, 0.087, 0.541], HIDE, piping=True)
     pad(m, [x, 0.292, -0.072], [0.347, 0.042, 0.5], SADDLE)
     pad(m, [x, 0.635, -0.471], [0.515, 0.702, 0.137], HIDE, -12, True)
@@ -76,7 +74,6 @@ def seat(m, x):
 
 
 def door_card(m, side):
-    # A formed backing, then a wood fillet, padded armrest, pull and latch.
     contour = [(-0.47, 0.944), (-0.414, 0.438), (-0.344, 0.353), (0.514, 0.353), (0.575, 0.42), (0.577, 0.924)]
     inside = A([[side * 0.799, y, z] for z, y in contour])
     back = inside + side * 0.054 * X
@@ -184,7 +181,6 @@ def cabin():
     shelf = parts["shelf"]
     pad(shelf, [0, 0.642, -0.817], [1.37, 0.611, 0.124], HIDE, -9)
     pad(shelf, [0, 0.931, -1.01], [1.453, 0.071, 0.45], SADDLE)
-    # A shallow carpeted luggage well under the opening liftback.
     shelf.box([0, 0.843, -1.608], [1.195, 0.036, 0.856], **hide(DARK))
     for s in (-1, 1):
         shelf.box([s * 0.585, 0.898, -1.595], [0.046, 0.116, 0.875], **hide(BLACK))
@@ -194,7 +190,6 @@ def cabin():
         shelf.box([s * 0.685, 0.88, -1.658], [0.186, 0.181, 0.046], **hide(DARK))
         shelf.box([s * 0.601, 0.912, -1.477], [0.036, 0.145, 0.619], **hide(DARK))
     roof = parts["headliner"]
-    # The short liner follows the crown, leaving clear sight through both screens.
     ribs = [(-0.774, 1.338), (-0.562, 1.387), (-0.2, 1.417), (0.015, 1.409), (0.228, 1.363)]
     for (a, b), (z, h) in itertools.pairwise(ribs):
         for x, x1 in zip([-0.643, -0.46, 0, 0.46], [-0.46, 0, 0.46, 0.643]):

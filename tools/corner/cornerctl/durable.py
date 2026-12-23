@@ -63,7 +63,6 @@ def prepare(layout,n,record):
         if name in {MANIFEST,'candidate.mp4','EPISODE.md','checks/release/state.json'} or (
                 name.startswith(('checks/cli/','checks/release/logs/'))):
             continue
-        # Do not guess input roles from extensions. Keep all declared inputs.
         if name.startswith('work/') and str(p.relative_to(layout.root)) not in source['inputs']:
             discarded.append(entry(p,'discarded',name))
         else:

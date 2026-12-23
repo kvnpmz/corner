@@ -18,7 +18,6 @@ import time
 import numpy as np
 
 JOIN_LIMIT = 1e-9
-# Metres. Allow 2 mm of contact and the previous 1 µm of float roundoff.
 SOLE_LIMIT = -0.002 - 1e-6
 REACH = 0.02
 CANDIDATES = 600
@@ -69,7 +68,6 @@ def raised(mesh, height):
 
 
 def _pairs(a, b):
-    # Sweep short slabs in Y, prune on X/Z, then test only overlapping boxes.
     amin, amax = a.min(1), a.max(1)
     bmin, bmax = b.min(1), b.max(1)
     pick = np.where(((amin <= bmax.max(0)) & (amax >= bmin.min(0))).all(1))[0]
@@ -371,7 +369,6 @@ def examine(pose, mesh, maps, *, floor=0.0):
     suited = "coat" in pose
     head, band = parts("head", 1), parts("band", 1)
     loops, gap = join_report(head, band, parts("coat", 1) if suited else None)
-    # Figure.seated packs both shoes together when the cushion hook is active.
     shoe_batches = 2 if suited else 4
     if suited and "seat_key" in pose:
         shoe_batches = 1

@@ -28,7 +28,6 @@ REVIEWS = {
     "production-models": ENTRY + ["engine/production.py", "models"],
     "production-screen": ENTRY + ["engine/production.py", "screen", "{master}"],
 }
-# These exact historical commands are now implemented together in the shared passes.
 REPLACED = {
     "gates": ENTRY + ["next/gates.py"],
     "captions": ENTRY + ["next/captions_check.py"],
@@ -199,7 +198,6 @@ def evidence(root, movie):
             path = f"{Layout(root).relative}/checks/video-{kind}-inputs.json"
             fingerprints[path] = file_hash(root, path)
             for name, value in json.loads((root / path).read_bytes()).items():
-                # preflight.inputs() also accepts regular external files.
                 source = root / name
                 if (source != source.resolve() or not source.is_file()
                         or sha256_file(source) != value):

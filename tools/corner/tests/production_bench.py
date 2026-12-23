@@ -109,7 +109,6 @@ def faults(source):
                      ep/"release.toml", ep/"candidate.mp4", ep/"candidate.sha256"]
             for path in paths:
                 assert path.is_relative_to(root) and path.resolve() == path and ".." not in path.parts
-                # A single corrupted byte must invalidate the full proof.
                 data = path.read_bytes()
                 path.write_bytes(bytes([data[0]^1])+data[1:])
                 gate(3)

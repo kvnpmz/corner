@@ -33,7 +33,6 @@ def args():
 @contextlib.contextmanager
 def locked(d):
     check(d.LOCKS.resolve()==d.LOCKS,'linked lock folder')
-    # /dev/shm is empty after restart. Only a validated apply/resume may create locks.
     d.LOCKS.mkdir(mode=0o700,exist_ok=True)
     fd=os.open(d.LOCKS,os.O_DIRECTORY|os.O_RDONLY|os.O_NOFOLLOW)
     try:

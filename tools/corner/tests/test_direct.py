@@ -318,7 +318,6 @@ class DirectCLI(CornerTestCase):
         self.fixture()
 
         def finished(*cmd):
-            # The test config yields after five seconds. Running is not success.
             for _ in range(6):
                 result = self.run_cli(*cmd)
                 if 'state=running' not in result.stdout:
@@ -518,7 +517,6 @@ class DirectCLI(CornerTestCase):
             self.assertEqual(proc.returncode,3,proc.stdout)
             self.assertIn('different job',proc.stdout)
         record.write_text(json.dumps(dict(old, status='done', exit_code=0, reported=False)))
-        # With no roster present the real entry point must fail instead of returning old success.
         proc = self.run_cli('build',18,'candidate','--wait',20)
         self.assertEqual(proc.returncode,1,proc.stdout)
         self.assertEqual(read(record)['command'], ['sh','episodes/part18/run','engine/render_cut.py','candidate'])

@@ -42,7 +42,6 @@ def shoe(rng, actor, *, frequency=None):
     pressure = (1 - np.exp(-t / r)) ** 1.6 * np.exp(-t / rng.uniform(0.031, 0.052))
     bottom = band(body * 0.50, body * 1.52)
     upper = band(325, rng.uniform(690, 1100))
-    # A little sand moves with the leather. Its loudness is independent of weight.
     grain = band(rng.uniform(610, 1040), rng.uniform(1750, 3900))
     knots = np.linspace(0, t[-1], int(rng.integers(17, 44)))
     grit = np.interp(t, knots, rng.beta(1.7, 2.5, len(knots)))

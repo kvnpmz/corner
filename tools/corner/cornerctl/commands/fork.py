@@ -142,7 +142,6 @@ def remap(ctx,result):
 
 
 def run(args,ctx):
-    # A preview never creates a live lock or directory.
     if args.dry_run:
         return claim(args,ctx)
     with c.lock(ctx.cfg['limits']['lock_dir'],'new'):

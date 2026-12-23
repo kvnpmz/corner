@@ -67,7 +67,6 @@ def pose(r, frame):
     for s, side in SIDES:
         ankle = origin + seat @ [s * 0.139, 0, 0.45 - 0.035 * s]
         if not c["seat"]:
-            # The planted ankle is stationary through the weight transfer.
             ankle = seat @ [s * 0.126, 0, 0.057 - 0.025 * s] + [c["x"], 0, 0]
             if "walk" in INDEX:
                 ankle[1] = max(0.0, s * c["walk"]) * 0.08

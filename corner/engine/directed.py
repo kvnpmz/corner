@@ -92,7 +92,6 @@ def inputs():
 
 def fingerprint():
     paths = set(map(Path, inputs())) - {HERE / "candidate.srt"}
-    # Non-code media, rig assets and release wiring affect what a pass proves.
     for tree in (Path("library/cast"), HERE / "media", HERE / "characters"):
         paths.update(p for p in tree.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
     for p in (HERE / "release.toml", HERE / "verify-inputs.toml", Path("kit/glb.py")):

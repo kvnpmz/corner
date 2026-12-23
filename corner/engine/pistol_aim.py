@@ -54,10 +54,7 @@ def separation(at, d, mesh):
     t = triangles(mesh) - at
     if not len(t):
         raise ValueError("empty obstacle")
-    # Triangles entirely behind the muzzle.
     gap = -(t @ d).max(axis=1)
-    # Project onto the plane perpendicular to the ray. The closest
-    # point on a projected edge gives a candidate separating normal.
     q = t - (t @ d)[:, :, None] * d
     for i in range(3):
         a = q[:, i]

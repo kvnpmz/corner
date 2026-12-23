@@ -77,7 +77,6 @@ class ListeningPage(CornerTestCase):
             shutil.copyfile(movie, part/'candidate.mp4')
             for name in ('candidate.sha256', 'shots.json', 'checks/checks.json'):
                 shutil.copyfile(before/name, part/name)
-            # Supply fields absent from the old report from the same cut's clock.
             events = {e['id']: e for e in json.loads((before/'performance.json').read_bytes())}
             for row in report['lines']:
                 for key in ('text', 'direction', 'startSample', 'endSample'):

@@ -118,8 +118,6 @@ def _production(cfg, entry):
     if not summaries:
         raise FailError('no production sessions in sessions.toml')
 
-    # Only remove confirmed suspension intervals from wall-clock measurements.
-    # Do not subtract them a second time from backend durations.
     try:
         sleep = sorted((codex._dt(a), codex._dt(b)) for a, b in entry.get('sleep', []))
     except (TypeError, ValueError):
@@ -173,10 +171,8 @@ def compute_episode(cfg, cfg_toml, baseline, goose_data, merged, episode, now=No
         raise FailError(f'no session mapping for part {episode} in sessions.toml')
     computed = dict(ep=key, **_production(cfg, entry))
     if key in cfg_toml.get('windows', {}):
-        # Keep the original all-workspace window method for the Dec 14 baseline only.
         prod_times = [t for sid in _ids(entry['sessions'].get('goose'))
                       for t in goose_data.get(sid, {}).get('times', [])]
-        # Close the last historical window instead of accumulating all future work.
         end = max(prod_times)+1 if prod_times else now
         w0, w1 = _window_bounds(cfg_toml, episode, now=end)
         window = goose.window_stats(goose_data, merged, w0, w1)
@@ -327,8 +323,6 @@ def _discover(n, ctx):
                 codex_groups['prod'].append(sid)
             else:
                 codex_groups['helper'].append(sid)
-    # Replayed Codex threads can start with a large context dump mentioning
-    # several films. Match the first turn to a mapped Goose production message.
     times = [t for sid in goose_groups['prod'] for t, _ in data[sid]['human']]
     claude_groups = {'plan': [], 'prod': [], 'helper': []}
     starts = {}

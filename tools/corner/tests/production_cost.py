@@ -17,8 +17,6 @@ def measure(root):
         raise ValueError("use the private Four Stars rehearsal")
     src = ROOT/"archive/corner/part17"
     ep = root/"next"
-    # Both already have the directed player, camera and edit. Exclude staging and
-    # blocking from both sides, and count the complete new voice bank and hooks.
     common = {"exhaustive.py", "test_preflight.py", "test_coupe.py", "preflight.py",
               "road.py", "grove.py", "riders.py"}
     old = {"audition.py", "readings.py", "roster.py", "mix.py", "listen.py", "export.py",

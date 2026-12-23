@@ -38,7 +38,6 @@ def samples(play, extra):
 def random_access(play):
     """Require identical prepared layers and an exact RGB repeat across a seek."""
     def frame():
-        # Prepared layers already cross process boundaries in the movie renderer.
         layers = play.prepare(0), play.lenses[0], play.cut[0]
         digest = hashlib.sha256(pickle.dumps(layers, protocol=5)).hexdigest()
         return digest, np.asarray(play.render(0)).copy()
@@ -52,8 +51,6 @@ def random_access(play):
         require(image.shape == first.shape, 0, "random access changed the resolution")
         if np.array_equal(first, image):
             return dict(inputSHA=digest, exact=True, retryPixels=jitter)
-        # The same Iris Xe draw can round one or two pixels differently. Report
-        # each occurrence. Larger differences or persistent changes fail.
         delta = abs(first.astype(int) - image)
         count = int(np.any(delta, axis=-1).sum())
         require(delta.max() == 1 and count <= 2, 0, "random access changed the image")

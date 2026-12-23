@@ -22,7 +22,6 @@ def compare(folder, old, new):
     for k in "MG":
         expected, actual = (np.array(o["actors"][k]) for o in (l, r))
         if "silent" not in l:
-            # Four Stars used the stride channel for the silent jaw in its car rig.
             col = r["columns"].index("step")
             assert np.all(actual[:, col] == 0.)
             actual[:, col] = r["silent"][k]

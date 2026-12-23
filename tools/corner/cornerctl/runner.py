@@ -189,7 +189,6 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
         summary.append(head)
         digest = scan['digest']
         if kind in ('build', 'prepare'):
-            # Nested verification already emits one roll-up per pass.
             digest = [(i, line) for i, line in digest if not re.match(r'^PASS \d+/\d+ ', line)]
             digest.sort(key=lambda item: not item[1].startswith('WARN '))
         lines_left = budget - 1 - (1 if artifacts else 0)

@@ -91,8 +91,6 @@ def save_review(path, data):
     """Publish a complete file with normal workspace permissions and no overwrite."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
-        # A NamedTemporaryFile would leave the host's listening page readable
-        # only by the container's root user. Respect the workspace umask.
         stage = Path(tmp) / 'review'
         stage.write_bytes(data)
         try:
