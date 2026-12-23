@@ -35,8 +35,11 @@ def prompt(row):
     return '' if text.startswith(('<local-command-', '<command-name>')) else text
 
 
-def first_user_message(path):
-    return next((s for row in records(path) if (s := prompt(row))), '')
+def first_prompt(path):
+    for row in records(path):
+        if text := prompt(row):
+            return _dt(row.get('timestamp')), text
+    return None, ''
 
 
 def find_transcript(directory, sid):
@@ -121,6 +124,10 @@ def summarize(path, seen=None):
                 intervals and intervals[-1][1] == t)):
             gaps.append((previous, t))
         previous = t
+    if start is not None and previous is not None and previous > start:
+        # A rate limit or killed backend can leave a turn open. Account only
+        # through its last observed activity, never until the next session.
+        intervals.append((start, previous, None))
     seen.update(usage)
     counts = collections.Counter()
     inputs = {}

@@ -162,6 +162,25 @@ prod = ["S_PROD"]
         _, data = self.run_json('metrics', '--discover', '12')
         self.assertEqual(data['claude']['prod'], ['first', 'second'])
 
+    def test_interrupted_claude_and_chronological_restart(self):
+        folder = self.tmp/'claude'
+        folder.mkdir()
+        for sid, at, stop in [('z', 10, 'tool_use'), ('a', 9000, 'end_turn')]:
+            events = [
+                dict(type='user', timestamp=at, message=dict(content='Make The Corner Part 12')),
+                dict(type='assistant', timestamp=at+60, message=dict(
+                    id=sid, model='opus', content=[], stop_reason=stop, usage=dict(input_tokens=42))),
+            ]
+            (folder/(sid+'.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in events))
+        _, found = self.run_json('metrics', '--discover', '12')
+        self.assertEqual(found['claude']['prod'], ['z', 'a'])
+        (self.tmp/'sessions.toml').write_text('[episodes.P12.sessions]\nclaude.prod = ["z", "a"]\n')
+        _, data = self.run_json('metrics', '--episodes', '12')
+        ep = data['episodes']['12']['computed']
+        self.assertTrue(ep['incomplete'])
+        self.assertEqual(ep['prod_turn_minutes'], [1, 1])
+        self.assertEqual(ep['prod_input_tokens'], 84)
+
     def test_metrics_default_output_and_write(self):
         proc = self.run_cli('metrics', '--episodes', '12-12')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)

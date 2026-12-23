@@ -331,9 +331,11 @@ def _discover(n, ctx):
     # several films. Match the first turn to a mapped Goose production message.
     times = [t for sid in goose_groups['prod'] for t, _ in data[sid]['human']]
     claude_groups = {'plan': [], 'prod': [], 'helper': []}
+    starts = {}
     for path in Path(cfg['metrics']['claude_dir']).glob('*.jsonl'):
-        first = claude.first_user_message(path)
+        timestamp, first = claude.first_prompt(path)
         if _discover_match(first, n):
+            starts[path.stem] = timestamp if timestamp is not None else float('inf')
             key = 'plan' if first.lower().startswith('plan ') else (
                 'prod' if re.search(r'make |produce|implement|PROMPT\.md', first, re.I) else 'helper')
             claude_groups[key].append(path.stem)
@@ -368,7 +370,7 @@ def _discover(n, ctx):
     for backend, groups in [('goose', goose_groups), ('codex', codex_groups), ('claude', claude_groups)]:
         toml_lines.append(f'[episodes.P{n}.sessions.{backend}]')
         for key, vals in groups.items():
-            vals[:] = sorted(set(vals))
+            vals[:] = sorted(set(vals), key=lambda sid: (starts.get(sid, 0), sid))
             if vals:
                 value = vals[0] if backend == 'codex' and key == 'prod' and len(vals) == 1 else vals
                 toml_lines.append(f'{key} = ' + json.dumps(value))
