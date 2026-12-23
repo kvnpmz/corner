@@ -21,10 +21,11 @@ Use the installed command from the project directory.
     corner direct N compile|preview ID             compile, or prep and render a beat
     corner direct N rehearse 0,14,55              inspect sparse compiled frames without a mix
     corner build N MODE [ARGS...]              voices, approve, prep, models, workprint, candidate
+    corner prepare N [--candidate]             commit this slot, prepare and optionally build the candidate
     corner check N [--deep]                    run video_check on the selected slot --force as a job
     corner check N --replay                    diagnose saved check cases without certifying
     corner inspect FILE.py [--symbol NAME]     bounded static source, outline, calls or diff
-    corner verify N [--full | --changed]       fresh by default, --only GROUPS for a subset
+    corner verify N [--full | --changed]       validate or refresh checks, --only GROUPS for a subset
     corner review N [--shot ID] [--sheet]      find existing pages or extract selected frames
     corner evidence N [--check-audio]          measured results and optional snapshots
     corner ratchet [N]                         check the baseline or compare the next candidate
@@ -47,7 +48,7 @@ Exit codes: 0 ok, 1 build/check failed, 2 usage, 3 refused by a guard, 4 environ
 
 ## Five-minute tool timeout (Goose execute_javascript)
 
-`corner build`, `corner check` and `corner verify` run the work in a detached job (new session, inherited
+`corner prepare`, `corner build`, `corner check` and `corner verify` run the work in a detached job (new session, inherited
 flock on `/dev/shm/corner-locks/partN.lock`) and wait at most `--wait SECS`. Default is 240 s; maximum is
 280 s, enforced so a call always returns before the 300 s tool timeout. If the job is still running the CLI
 prints `state=running` and a log path, exit 0. Rerun the same command to attach and keep waiting, or run
@@ -66,33 +67,43 @@ next step from the actual receipts. Set the cast, readings and timing in the sce
 bank. Audition the takes and record picks and reasons before locking. Write the episode's
 blocking, staging, sound design, test cases and special review targets in the hooks.
 
+Review the slot changes, then use `corner prepare N` before the workprint. It commits the episode's
+sources before final prep and records changed conform outputs separately. It leaves other slots
+and their staged work alone. Use `corner build N prep` for uncommitted drafts.
+After reviewing the workprint, run `corner prepare N --candidate`. Use the same command after
+local corrections or an interrupted review. Re-audition and lock changed takes first.
+
 A workprint, look or candidate runs missing or stale forced checks under the existing job
 lock. The candidate requires a checked early edit and preserves previous encodes by SHA.
 A successful candidate includes full verification and an evidence index. Check job completion,
 then run `corner evidence N --check-audio`. The index binds the source, takes, assets, stems,
 Blender imports, review reports, comparison sheets and decoded frames. Evidence, gate,
 release prompt and preflight refuse missing or stale proof. Approval remains a separate
-human decision. See [the production benchmark](PRODUCTION_TESTS.md).
+human decision. From the workspace root, `venv/bin/python -B tools/corner/tests/production_cycle.py 22`
+rehearses prep, workprint, candidate and unchanged retries in a disposable checkout. It
+uses the recorded trimmer for the archived takes and checks that retries preserve the movie,
+sidecar and verification record. See [earlier production benchmarks](PRODUCTION_TESTS.md).
 
 ## Verify in one call
 
-`corner verify N` runs three groups in one detached job and stops at the first failure.
+`corner verify N` checks the current movie in one detached job and stops at the first failure.
+It reuses valid results only when the inputs, runtime, commands and evidence still match.
+Readiness and release preflight run again. Use `--full` to force a new pass across all three groups.
 
-* standard: forced `video_check` normal and deep (the exact `[verify]` commands and PASS prefix
-  corner-release uses for this episode), then `episodes/partN/{test_preflight,smoke,gates,exhaustive}.py`
-  ([verify] standard_tests in `corner.toml`).
-* episode: the episode's other `episodes/partN/test_*.py`, then the reviews its release config declares, run on
-  `episodes/partN/candidate.mp4`.
-* release: the release preflight below, then the release engine check on the candidate.
+* `standard` covers the normal and deep `video_check` probes and the episode scripts in
+  `[verify] standard_tests` in `corner.toml`.
+* `episode` covers other `episodes/partN/test_*.py` files and the declared reviews.
+  Use `{master}` as the movie argument for reviews that need the encode.
+* `release` includes the candidate decode and release preflight.
 
 Directed episodes check readiness first. Full verification runs the engine decode before the
 movie reviews and the release preflight last. The pre-render subset excludes movie-dependent
 reviews even with an old candidate on disk. Optional absent scripts are skipped. Required
 shared checks and supplied tests run automatically. A step passes on exit 0,
-and the video checks also need their PASS line in the first 4 KB, as corner-release requires. Output is
-one line when everything passes; on failure it shows the step, the command, the `file:line` and error, a
-short excerpt, the catalogue's repair commands and the step log. `--only standard,episode` suits
-mid-iteration work before a candidate exists; `--dry-run` prints the plan. The JSON report sits next to
+and the video checks also need their PASS line in the first 4 KB. Failures show the step,
+command, `file:line`, error, repair commands and log when available.
+`--only standard,episode` suits mid-iteration work before a candidate exists.
+`--dry-run` prints the plan. The JSON report sits next to
 the job log, and `corner status N --brief` shows the last verdict.
 
 ### Shared scene checks and optional episode constraints
@@ -115,7 +126,7 @@ fresh cases nor certifies a pass. It can fail if there are no saved cases. The
 episode wrapper and `verify --changed` can use different cache directories. For
 a verification failure, repeat its printed command using `--replay` in place of
 `--force` in that same environment, or reproduce it with `corner check` first.
-Always rerun fresh verification after fixing a problem.
+After fixing the cause, resume the build to refresh affected checks.
 
 ### Short development passes
 
@@ -123,9 +134,8 @@ Always rerun fresh verification after fixing a problem.
 For the shared checker’s standard invocation it validates separate normal and deep passes
 using the checker's own dependency, environment and GPU checks. Custom checker invocations,
 and undeclared scripts run fresh. Directed development passes omit movie reviews and never certify a render. `--changed` refuses
-release groups and episodes in release. Run `corner verify N --only standard,episode` before an
-expensive render and after relevant changes, then `corner verify N` (equivalently `--full`)
-on the checked candidate. These commands force both probes even after a development pass.
+release groups and episodes in release. A development pass cannot certify a candidate.
+The renderer obtains production checks automatically. After a successful candidate, continue to evidence review.
 
 An episode may opt deterministic scripts into reuse in `episodes/partN/verify-inputs.toml`. Use the
 group and name from `corner verify N --dry-run --json`. For example, a test reading an
@@ -283,11 +293,13 @@ See the [Four Stars rehearsal](DIRECTING_TESTS.md) for tests, limits and reprodu
 
 ## Shipping
 
-Commit the episode sources before promotion. After explicit approval of the full SHA, use
-`corner release N --sha SHA`. Exit 10 is the guide edit stop. Include the source commit
-from the approval in the card. Resume with the same command after updating the guides.
+After explicit approval of the full SHA, use `corner release N --sha SHA`. Release checks the
+committed sources, approved movie and full verification evidence. At exit 10, review the
+card copied from a matching guide draft or complete the fallback template. Update the shared
+continuity facts, commit only your guide edits and resume with the same command.
 Shipping commits the MP4, card and checks under `films/`, removes work and generated stills
-and moves the remaining episode files to `../archive/corner/partN/`. Git keeps the source
+and moves the remaining episode files to `../archive/corner/partN/`. It then regenerates
+the repository map. Retry the same SHA after interruptions. Git keeps the source
 revision. Shared assets live in `library/`.
 To reproduce a release, use a separate checkout of the recorded commit with local assets.
 
@@ -295,11 +307,10 @@ To reproduce a release, use a separate checkout of the recorded commit with loca
 
     corner fork 14 --from 13 --dry-run
     corner prompt produce 12
-    corner build 12 candidate --wait 240
-    corner build 12 candidate --detach
-    corner check 12 --deep
-    corner verify 12 --only standard,episode
-    corner verify 12
+    corner prepare 12
+    corner build 12 workprint --wait 240
+    corner prepare 12 --candidate --wait 240
+    corner evidence 12 --check-audio
     corner release 12 --preflight
     corner explain "the live engine changed after the candidate was reviewed" --episode 12
     corner gate 12 --sha "$(cut -d' ' -f1 episodes/part12/candidate.sha256)"
