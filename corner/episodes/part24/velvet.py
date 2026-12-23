@@ -80,7 +80,7 @@ def props(m,f):
                 list(map(col,['625251','e8ce97','a49181','6a2f14','b65a16','9c765e','fff2c4','bfa373','6b3818','dd843a'])),'metal',12,.28,42)
         for x in [-.016,.014]:
             m.box([x,.081,0],[.029,.03,.03],'ebc88b','metal',6,42,rot=ry(x*950)@rx(22))
-    if 1240<=f<=1586:
+    if b.wallet_visible(f):
         pos,rot,op=b.wallet(f)
         with m.at(pos,rot):
             # Pivot at the spine, a folded note rides inside both halves.

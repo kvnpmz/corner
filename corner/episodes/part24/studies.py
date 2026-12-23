@@ -16,5 +16,5 @@ if __name__=='__main__':
     play.data();play.make_cast(reuse_maps=True)
     scope=staging.stage(252,0)
     print(scope.ctx.info['GL_RENDERER'])
-    frames=list(map(int,sys.argv[2:])) or [0,64,140,258,325,389,465,566,631,696,764,783,819,873,924,974,1041,1155,1248,1301,1390,1482,1553,1583,1636]
+    frames=list(map(int,sys.argv[2:])) or [0,64,140,258,325,389,465,566,631,696,764,783,819,873,924,974,1041,1155,1248,1301,1390,1482,1530,1542,1556,1583,1616,1636]
     grid(sys.argv[1],[(f,play.render(f)) for f in frames],min(5,len(frames)))

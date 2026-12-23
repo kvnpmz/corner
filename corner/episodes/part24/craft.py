@@ -7,6 +7,13 @@ def repair(key,name,raw):
     import numpy as np
     energy=np.std(raw[:len(raw)//480*480].reshape(-1,480),axis=1)
     start=max(0,np.flatnonzero(energy>energy.max()*.036)[0]-2)*480
+    if name=='release-p':
+        # Jean's unvoiced p sits just below the usual silence trim.
+        # Preserve its attack and decay. No time stretch or added sound.
+        assert key=='what'
+        t=(np.arange(len(raw))-start)/48000
+        db=np.interp(t,[.30,.36,.59,.645,.74,.82],[0,2,2,14,14,0])
+        return raw*10**(db/20)
     if name=='downbeat':
         # Keep the aspirated k and lose just the preroll.
         return raw[start+1104:]
@@ -31,13 +38,14 @@ def repair(key,name,raw):
     raise ValueError(name)
 
 SILENCE=[(s,0,102400) for s in ['foley','music','atmosphere']]
-PRINCIPAL=dict(rail='I',follow='M',cover='I',ask='G',answer='I',stop='M',tip='G',confide='M',encore='G')
+PRINCIPAL=dict(rail='I',follow='M',cover='I',ask='G',answer='I',stop='M',tip='G',confide='M',encore='M')
 HIDDEN=dict(house='Behind the row, facing the stage',stripe='Close insert looking down on fingers and glass',lift='Rail insert on glass, card and jacket')
-POSES=dict(M=[67,1390,1553,1636],D=[678,764,981],G=[783,839],I=[808])
-MATCH=[59,60,64,67,423,727,764,783,819,876,1360,1390,1462,1553,1585,1636,1661]
+POSES=dict(M=[67,569,1390,1542,1555,1585,1636],D=[678,764,981],G=[783,839,1579],I=[808])
+MATCH=[59,60,64,67,423,569,727,764,783,819,876,1360,1390,1462,1530,1542,1556,1566,1585,1600,1626,1636,1661]
 
 SIGHTS=[('M','I',[0,6,13],10),('G','I',[0,5],10),('G','M',[1021,1082],10),('M','G',[1152,1181],10),
-        ('M',[.56,1.028,.422],[1390,1414],13),('G',[.667,.96,.203],[1585],14),('M','D',[1453,1527],14)]
+        ('M',[.56,1.028,.422],[1390,1414],13),('G',[.666,.96,.203],[1555],14),('M','D',[1453,1527,1636],14),
+        ('M','G',[1577,1593,1605],10),('G','M',[1577,1593,1605],10)]
 
 def check_stems(events,stems):
     import numpy as np
@@ -47,10 +55,16 @@ def check_stems(events,stems):
     assert np.std(stems['dialogue'][:480])>.002
     assert np.array_equal(stems['premix'][:102400],stems['dialogue'][:102400])
 
+    spin=slice(623*1600,764*1600)
+    assert np.array_equal(stems['premix'][spin],stems['music'][spin])
+    assert np.std(stems['music'][spin])>.018
+    assert not np.any(stems['foley'][1557*1600:1636*1600])
+    assert events[-1]['id']=='tuition' and events[-1]['endSample']<1636*1600
+
 def check(play):
     import mesh_checks, blocking as b, numpy as np
     play.make_cast()
-    mesh_checks.audit(play,[0,64,258,696,764,783,820,972,1390,1553,1636],floor=lambda k,f,v:b.DECK if k=='D' else 0.)
+    mesh_checks.audit(play,[0,64,258,696,764,783,820,972,1390,1542,1555,1585,1636],floor=lambda k,f,v:b.DECK if k=='D' else 0.)
     assert play.N==1687 and play.cut[-1]['visible']==['G','M']
     for f in [0,53,63,64,67,86,986,1102,1636,1661,1686]:
         for k in (['I','M','G'] if f<96 else ['M']):

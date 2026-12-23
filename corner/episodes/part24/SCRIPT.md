@@ -66,6 +66,10 @@ edge • His thumb catches a bill. He holds it. Still looking down —
 
 smooth • His eyes go to the stage. The praise carries to the back wall. He carefully irons the bill back in.
 
-leather • Fold. Smack the wallet against an open palm. On the return take it back into the same lapel, the hand coming out empty.
+leather • He folds the wallet and draws it straight into the same lapel. Gus follows it home. Marv lets him see both hands empty.
 
-encore • The crowd thins to almost nothing. Gus follows the wallet home with his eyes. Hold both men for two enormous empty claps. Hard cut on the third contact.
+tuition • A small turn to Gus. Dead serious, almost apologetic.
+
+**M / tuition** I’m not paying for anyone’s college tuition tonight.
+
+encore • Back to the stage with a grin. Two big empty-handed claps as the room thins. Hard cut on the third contact.

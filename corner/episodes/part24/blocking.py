@@ -13,7 +13,7 @@ POLE=A([-.255,DECK,2.46])
 TABLE=furniture.Surface(0,.574,6,.47,RAIL)
 HITS={'I':[64,82],'G':[65,84],'M':[67,86,986,1002,1017,1032,1046,1060,1073,1087,1102,1636,1661,1686]}
 DROP=764
-SLAP=1553
+STOW=1556
 DOWN=876
 def inputs():return ['library/vehicles/pink_coupe/v1/actors.glsl']
 def window(f,a,b,c,d):return e(f,a,b)*(1-e(f,c,d))
@@ -53,38 +53,42 @@ def base(k,f,events,speech):
         stretch=window(f,434,478,510,553)
         lift=window(f,763,783,828,872)
         lean=window(f,965,1002,1112,1145)
-        hope=window(f,1192,1255,1563,1615)
-        follow=window(f,1220,1249,1607,1644)
-        v.update(yaw=-63*stare+61*lean+38*hope+32*window(f,1128,1150,1220,1254)+39*follow-6*lift,
-                 by=-19*stare+15*lean+10*hope,bz=-10*lean-3*hope,bx=3+3*stretch+4*lift+breath,
+        hope=window(f,1192,1255,1552,1580)
+        follow=window(f,1220,1249,1555,1577)
+        deadpan=window(f,1556,1577,1624,1655)
+        v.update(yaw=-63*stare+61*lean+38*hope+32*window(f,1128,1150,1220,1254)+39*follow-6*lift+66*deadpan,
+                 by=-19*stare+15*lean+10*hope+13*deadpan,bz=-10*lean-3*hope,bx=3+3*stretch+4*lift+breath,
                  gazeX=-26*(1-e(f,11,18))+26*lean+14*follow+19*window(f,1120,1130,1218,1240),
-                 pitch=-10+10*stare+9*lean+2*breath+17*follow+5*bell(f,1587,16),
-                 gazeY=6-7*stare-6*lean-17*follow-14*lift,brow=-.32*stretch+.66*hope-.5*e(f,1604,1636),
+                 pitch=-10+10*stare+9*lean+2*breath+17*follow+5*bell(f,1557,16)+12*deadpan,
+                 gazeY=6-7*stare-6*lean-17*follow-14*lift,brow=-.32*stretch+.66*hope-.5*e(f,1568,1595),
                  smile=.27*hope,reach=stretch)
     if k=='M':
         start=1-e(f,34,53)
         turn=window(f,1102,1133,1202,1248)
         look=window(f,1227,1265,1418,1441)
         wonder=window(f,676,749,1030,1123)
-        pride=e(f,1436,1460)
+        aside=window(f,1539,1562,1606,1630)
+        pride=e(f,1436,1460)*(1-aside)
         joy=window(f,949,993,1061,1124)
         play=window(f,571,584,601,626)
         low=window(f,740,773,947,975)
         regret=bell(at['budget'],61,10)
-        v.update(yaw=-12-56*start-61*turn+11*look-11*play+4*np.sin(t*2.1),
-                 by=-16*start-17*turn-6*look,bx=3+breath+7*look+5*low+3*hit,
-                 bz=5*turn+3*play-3*joy+1.8*hit,
-                 pitch=-11+12*start+14*turn+43*look+16*low+8*regret+breath*1.8+4*hit-5*pride,
+        v.update(yaw=-12-56*start-61*turn+11*look-11*play+4*np.sin(t*2.1)-55*aside,
+                 by=-16*start-17*turn-6*look-13*window(f,1557,1575,1607,1630),bx=3+breath+7*look+5*low+3*hit,
+                 bz=5*turn+3*aside+3*play-3*joy+1.8*hit,
+                 pitch=-11+12*start+14*turn+43*look+16*low+8*regret+breath*1.8+4*hit-5*pride+14*aside-3*bell(f,1610,8),
                  gazeX=-20*(1-e(f,27,34))-25*turn-7*play-3+4*look,gazeY=6-7*start-7*turn-25*look-6*low,
                  roll=-6*play+4*turn-4*regret+3*pride+breath*1.7,
-                 brow=.57*play+.77*wonder-.32*regret+.38*look+.69*pride,
+                 brow=.57*play+.77*wonder-.32*regret+.38*look+.69*pride+.19*aside-.41*bell(f,1572,8),
                  smile=.16*wonder+.69*joy+.21*turn-.18*regret+.94*pride,
-                 height=up+window(f,650,721,1109,1145)+e(f,1587,1616),
-                 reach=window(f,1207,1243,1587,1613),unfold=window(f,1275,1327,1507,1529))
+                 height=up+window(f,650,721,1109,1145)+e(f,1607,1629),
+                 reach=window(f,1207,1243,1557,1582),unfold=window(f,1275,1327,1507,1529))
     return A([v.get(name,0) for name in COLUMNS])
 
 def camera(f,s):
     u=(f-s['start'])/max(1,s['duration']-1)
+    if s['id']=='hinge':u=(f-1235)/338
+    lean=window(f,1536,1580,1609,1642)
     v=e(f,746,774)
     if s['id']=='rail':
         a=mix([1.125,1.241,1.56,.091,1.156,.161,70],[-.122,1.231,1.24,-.482,1.174,.15,44],e(f,-6,26))
@@ -107,7 +111,7 @@ def camera(f,s):
      'tip':([.54,1.199,1.789],[.346,1.14,.174],57-3*u),
      'confide':([-.115+.103*u,1.295,1.55],[.299,1.15,.17],55),
      'hinge':([.443+.112*u,1.302-.085*u,1.35-.077*u],[.554+.022*e(f,1502,1523),1.119+.03*e(f,1398,1462),.249],45-4*bell(f,1396,97)+6*e(f,1500,1530)),
-     'encore':([.335-.138*u,1.205,1.86],[.309,1.152,.175],56-1.2*u)
+     'encore':([.335-.138*u-.195*lean,1.205+.036*lean,1.86-.105*lean],[.309,1.152+.03*lean,.175],56-1.2*u-3*lean)
     }[s['id']]
 
 def glass(f):
@@ -122,12 +126,12 @@ def wallet(f):
     centre=keys(f,[(0,.666,.96,.203),(1242,.666,.96,.203),(1266,.572,.996,.344),
                 (1303,.552,1.011,.405),(1340,.559,1.044,.412),(1392,.56,1.028,.422),
                 (1455,.566,1.025,.403),(1502,.56,1.04,.402),(1529,.471,1.026,.414),
-                (1541,.405,1.058,.397),(SLAP,.676,1.044,.409),(1563,.51,1.071,.338),
-                (1585,.667,.96,.203)])
+                (1541,.579,1.076,.316),(1550,.657,1.034,.245),
+                (STOW,.666,.96,.203)])
     opened=window(f,1275,1327,1507,1529)
-    return centre,ry(11-19*opened+32*window(f,1512,1531,1541,1553)+21*window(f,1243,1266,1277,1305))@rx(-14*opened)@rz(6*np.sin(f/21)),opened
-def pocket(f):
-    return window(f,1239,1261,1565,1586)
+    return centre,ry(11-19*opened+32*window(f,1512,1531,1541,1554)+21*window(f,1243,1266,1277,1305))@rx(-14*opened)@rz(6*np.sin(f/21)),opened
+def wallet_visible(f):
+    return 1240<=f<STOW
 def money(f):
     return window(f,1357,1388,1450,1489)
 def sit(k,p):
@@ -167,10 +171,11 @@ def sit(k,p):
                 arm=h.blend(arm,(c['reach'],grasp,[0,.034,.097]))
             else:
                 support=h.touching(side,w+r@[.098,-.028,.044],guide,r@[-.6,.46,.66],r@[-.94,.33,-.08],'type','palm')
-                target=keys(f,[(0,.709,.935,.339),(1530,.777,1.047,.425),(SLAP,.703,1.042,.41),(1572,.755,.987,.346),(1627,.721,1.008,.411)])
+                # The free hand settles back on the rail while the other pockets the cash.
+                target=keys(f,[(0,.709,.935,.339),(1530,.777,1.047,.425),(1545,.803,.953,.368)])
                 openhand=h.touching(side,target,guide,[0,.83,.57],[-1,0,0],'flat','palm')
                 support=h.blend(openhand,(window(f,1254,1304,1508,1530),support))
-                arm=h.blend(arm,(window(f,1220,1261,1588,1617),support))
+                arm=h.blend(arm,(window(f,1220,1261,1530,1554),support,[0,.02,.01]))
         arms[side]=arm
     h.repose(p,arms)
     if k=='G' and 783<=f<=846:
@@ -204,14 +209,6 @@ def sit(k,p):
             near=(abs(local[:,0])<.06)&(abs(local[:,2])<.042)
             local[near,1]=np.maximum(.001,local[near,1])
             q[:]=pos+local@r.T
-        if k=='M' and 1528<=f<=1566:
-            pos,r,op=wallet(f)
-            # Keep the right hand on the near side of the leather. Left palm receives the far side.
-            pts=(q-pos)@r
-            weight=window(f,1528,1547,1555,1566)
-            if s<0:pts[:,0]-=weight*np.maximum(pts[:,0]+.012,0)
-            else:pts[:,0]+=weight*np.maximum(.015-pts[:,0],0)
-            q[:]=pos+pts@r.T
         if k=='M' and side=='R' and 1292<=f<=1518:
             pos,r,op=wallet(f)
             weights,_=h.hand_data(side)
@@ -248,7 +245,7 @@ def solve(k,row,f):
     if k=='I' and f>60:
         p['talk']*=.71
     if k=='M':
-        p['arch']=.45*bell(f,569,23)+.38*bell(f,1185,20)+.57*bell(f,1449,30)
+        p['arch']=.45*bell(f,569,23)+.38*bell(f,1185,20)+.57*bell(f,1449,30)+.41*bell(f,1596,20)
     # Eye darts lead turns, then acquire the moving mark.
     if k!='D':
         def fix(t,gain):
@@ -261,10 +258,12 @@ def solve(k,row,f):
         if k=='G':
             fix([-.55,1.305,.216],1-e(f,8,14))
             fix([.54,1.306,.215],window(f,980,1002,1201,1224))
-            fix(wallet(f)[0],window(f,1231,1245,1599,1627))
+            fix(wallet(f)[0],window(f,1231,1245,1560,1573))
+            fix([.407,1.294,.156],window(f,1560,1574,1621,1643))
         if k=='M':
             fix([-.55,1.305,.216],1-e(f,21,30))
             fix([.018,1.304,.222],window(f,1121,1136,1201,1225))
             fix(wallet(f)[0],window(f,1240,1264,1419,1430))
             fix([.07,2.252,2.382],e(f,1438,1445))
+            fix([.126,1.297,.16],window(f,1537,1558,1607,1626))
     return dance(p) if k=='D' else sit(k,p)

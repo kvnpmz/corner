@@ -19,7 +19,7 @@ Key card. Under my drink.
 Wait for the drop.
 
 6
-00:00:18,500 --> 00:00:19,370
+00:00:18,500 --> 00:00:19,320
 What drop?
 
 7
@@ -33,3 +33,7 @@ She’s doing a great job, but I’m on a budget.
 9
 00:00:47,133 --> 00:00:49,023
 Wow, I mean, that was awesome.
+
+10
+00:00:52,067 --> 00:00:54,077
+I’m not paying for anyone’s college tuition tonight.

@@ -13,8 +13,17 @@ def constraints(play,c):
         a=f*1600-300
         hits=np.flatnonzero(np.abs(x[a:a+750]).max(axis=1)>.013)
         return int(a+hits[0]) if len(hits) else None
-    for f in [64,764,876,1553,1636,1661,1686]:
+    for f in [64,764,876,1636,1661,1686]:
         c.foley('impact'+str(f),f,lambda f=f:onset(f),tolerance_samples=160)
+    assert not np.any(x[623*1600:764*1600])
+    assert not np.any(x[1557*1600:1636*1600])
+    def gap(f):
+        pose=play.pose('M',f)
+        return np.linalg.norm(hands.grip(pose,'R')-hands.grip(pose,'L'))
+    c.clearance('hands-apart',(1530,1626),gap,minimum=.08,every=True)
+    c.ownership('folded-wallet',[(1529,1556,'hand'),(1556,1687,'lapel')],
+                lambda f:'hand' if b.wallet_visible(f) else 'lapel')
+    c.contact('same-lapel',(1556,1583),lambda f:(b.wallet(f)[0],b.wallet(1242)[0]),tolerance=.001,every=True)
     c.clearance('glass',(782,814),lambda f: b.glass(f)[0][1]-b.card(f)[0][1]-.004,minimum=.09,every=True)
     c.contact('pass',(783,847),lambda f:(hands.grip(play.pose('G',f),'R',(2,3)),b.card(f)[0]+b.card(f)[1]@[.031,.009,.004]),tolerance=.004,every=True)
     c.clearance('cuff',(828,864),lambda f:play.pose('G',f)['P']['wrist.R'][2]-.225,minimum=.01,every=True)
@@ -30,4 +39,6 @@ def constraints(play,c):
         return sight
     c.eyeline('confide',(1139,1199),marks('M','G'),degrees=10)
     c.eyeline('bill',(1340,1416),marks('M',lambda f:b.wallet(f)[0]),degrees=13)
-    c.eyeline('return',(1570,1590),marks('G',lambda f:b.wallet(f)[0]),degrees=14)
+    c.eyeline('return',(1540,1558),marks('G',lambda f:b.wallet(f)[0]),degrees=14)
+    c.eyeline('tuition',(1575,1606),marks('M','G'),degrees=10,every=True)
+    c.eyeline('reaction',(1577,1606),marks('G','M'),degrees=10,every=True)

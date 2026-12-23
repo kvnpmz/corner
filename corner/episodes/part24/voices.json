@@ -50,15 +50,27 @@
     },
     "what": {
       "at": 555,
-      "direction": "Very earnestly confused.",
+      "direction": "A real question. Keep the vowel in drop open and finish the p.",
       "reads": [
         "What drop?",
         "What... drop?",
-        "What DROP?",
-        "What, drop?"
+        "What, drop?",
+        {
+          "delivery": "What, drop?",
+          "tag": "what-3"
+        },
+        "What drop?!",
+        "What “drop”?",
+        "What — drop?",
+        "What 'drop'?",
+        {
+          "delivery": "What — drop?",
+          "tag": "what-6",
+          "repair": "release-p"
+        }
       ],
-      "pick": 2,
-      "why": "Holds drop, distinct consonants, no long gap."
+      "pick": 8,
+      "why": "Spoken as one word, clear dr and open vowel. The new take preserves the original final p past the automatic trim. It passes the padded transcript."
     },
     "tip": {
       "at": 985,
@@ -112,6 +124,20 @@
       ],
       "pick": 3,
       "why": "Wow in isolation with a rise in level across awesome."
+    },
+    "tuition": {
+      "at": 1562,
+      "direction": "To Gus in confidence, as if this were a matter of policy. Land tonight.",
+      "reads": [
+        "I'm not paying for anyone's college tuition tonight.",
+        "I'm not paying for anyone’s college tuition tonight!",
+        "I’m not paying for anyone’s college tuition tonight.",
+        "I'm not paying for anyone's college tuition, tonight.",
+        "I'm not paying for anyone's college tuition tonight!",
+        "I'm not paying for anyone's college tuition tonight..."
+      ],
+      "pick": 3,
+      "why": "Low, matter-of-fact read with a slight lift in spacing before tonight. All the words survive in the raw and padded clips."
     }
   }
 }

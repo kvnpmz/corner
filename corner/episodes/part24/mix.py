@@ -1,11 +1,14 @@
-"""‘House Money’ • swung sixteenths, clavinet, rim, kick and round bass at 108."""
+"""Stage playback from the two Corner records, in stereo at the rail."""
+from pathlib import Path
+import json
+import subprocess
 import numpy as np
 import sound
-from blocking import HITS,DOWN,SLAP,DROP
+from blocking import HITS,DOWN,DROP
 
-GAIN=4.0
+GAIN=4.45
 def process(event,x):
-    if event['id'] not in ('what','card','budget'):
+    if event['id'] not in ('card','budget'):
         return sound.speech(x)
     t=np.arange(len(x))/48000
     edge=.28-t if event['id']=='budget' else t-t[-1]+.29
@@ -13,7 +16,7 @@ def process(event,x):
     return sound.speech(y)
 
 def levels(event):
-    return dict(db={'clap':-14.3,'budget':-19,'wow':-16.7}.get(event['id'],-18.2),pan={'M':.065,'I':-.07,'G':0}[event['speaker']],fade=.0008)
+    return dict(db={'clap':-14.3,'budget':-19,'wow':-16.7,'what':-17.05,'tuition':-18.0}.get(event['id'],-18.0),pan={'M':.065,'I':-.07,'G':0}[event['speaker']],fade=.0008)
 def reflection(session,event,x):
     if event['id']=='clap':return
     for lag,pan in [(1870,.31),(3235,-.28)]:
@@ -37,64 +40,82 @@ def design(session):
             # Preserve the full transient at the cut.
             x=hit({'I':660,'M':490,'G':610}[k]+i*7,.36)
             fx(f,x,(-23 if f>=1600 else -30 if f>=985 else -28)-rand.random()*1.5,dict(G=0,M=.22,I=-.36)[k])
-    fx(SLAP,hit(252,.92),-22,.24)
     t=clock(.387)
     for f in [DROP,DOWN]:
         fx(f,(sine(t,1472)+.31*sine(t,2760)+.48*sine(t,1990))*np.exp(-t*17)+noise(t,104,780)*np.exp(-t*77)*12,-32 if f==DOWN else -37,-.23)
-    for f,d,lo,hi,db in [(777,.83,900,5100,-35),(825,.62,160,1400,-35),(1209,.92,220,1400,-36),(1253,.39,113,740,-31),(1277,1.26,240,2300,-34),(1361,.58,1870,7630,-32),(1455,.85,1700,5900,-38),(1509,.67,110,1100,-30),(1567,.8,340,2200,-30)]:
+    for f,d,lo,hi,db in [(777,.83,900,5100,-35),(825,.62,160,1400,-35),(1209,.92,220,1400,-36),(1253,.39,113,740,-31),(1277,1.26,240,2300,-34),(1361,.58,1870,7630,-32),(1455,.85,1700,5900,-38),(1509,.67,110,1100,-31),(1533,.78,210,1800,-31)]:
         t=clock(d)
         fx(f,noise(t,lo,hi)*np.sin(np.pi*t/d)**2*(1+.21*sine(t,26)),db,-.17 if f<900 else .17)
     # Small club, diffuse air and asynchronous audience applause.
     for side in [-1,1]:
         t=clock(session.samples/rate-64/30)
         floor=noise(t,160,800)+.24*noise(t,1800,3700)
-        session.add('atmosphere',floor*(1+.23*sine(t,.45))*(1-.79*np.clip((t-46)/6,0,1)),frame=64,db=-44,pan=.68*side)
-    for a,b,n,lvl in [(64,167,28,-42),(DROP,935,284,-40),(935,1105,96,-45),(1105,1613,79,-47)]:
+        session.add('atmosphere',floor*(1+.23*sine(t,.45))*(1-.79*np.clip((t-46)/6,0,1)),frame=64,db=-48,pan=.68*side)
+    # Fade diffuse air out of the spin. Only the record plays through the turn.
+    t=np.arange(587*1600,764*1600)/1600
+    session.stems['atmosphere'][587*1600:764*1600]*=np.clip((618-t)/31,0,1)[:,None]
+    for a,b,n,lvl in [(64,167,28,-42),(DROP,935,241,-42),(935,1105,88,-46),(1105,1533,63,-48)]:
         for f in rand.integers(a,b,n):
-            session.add('atmosphere',hit(rand.integers(310,870)),frame=int(f),db=lvl-rand.uniform(0,4)-9*(f-a)/(b-a),pan=rand.uniform(-.8,.8),offset=int(rand.integers(960)),fade=.001)
+            session.add('atmosphere',sound.filt(hit(rand.integers(310,870)),3700,'lowpass'),frame=int(f),db=lvl-rand.uniform(0,4)-9*(f-a)/(b-a),pan=rand.uniform(-.8,.8),offset=int(rand.integers(960)),fade=.001)
     for i in range(16):
         t=clock(rand.uniform(.4,1.5))
         chant=rand.uniform(221,498)
         session.add('atmosphere',(sine(t,chant+37*np.sin(t*3))+.56*noise(t,251,1532))*np.sin(np.pi*t/t[-1])**2,frame=DROP+int(rand.integers(0,26)),pan=rand.uniform(-.62,.62),db=-43)
-    def note(beat,x,vol,pan=0):
-        start=64*1600+round(rate*beat*5/9)
-        if start>=session.samples:return
-        session.add('music',x,offset=start,db=vol,pan=pan,fade=.002)
-    chords=[[50,57,60,65,69],[48,55,58,62,67],[43,50,57,58,65],[45,52,55,61,65]]
-    for j in range(82):
-        b=j-2
-        ch=chords[(b//4)%4]
-        # The shorter vault question leaves six more frames before the answer.
-        # Hold the same music dip across that pause.
-        speak=any(ev['start']-9<=64+j*50/3<=ev['end']+(7 if ev['id']=='vault' else 1)
-                  for ev in session.events)
-        level=(-5 if speak else 0)-max(j-73,0)*1.6
-        if j in (40,41):continue
-        if j<34 or j>=42:
-            if b%4 in (0,2,3):
-                t=clock(.41)
-                note(j,sine(t,47+92*np.exp(-t*29))*np.exp(-11*t)+.2*noise(t,565,3414)*np.exp(-t*92),-32+level+(5 if j==42 else 0))
-            for step in ([0,.78] if b%4==0 else [.52] if b%4==1 else [0] if b%4==2 else [.27,.77]):
-                root=ch[0]-12+(7 if step==.52 else 12 if step>.6 else 0)
-                t=clock(.235 if step else .37)
-                u=t*440*2**((root-69)/12)
-                note(j+step,(sine(u,1)+.39*sine(u,2)+.19*sine(u,3))*np.exp(-t*5),-34+level)
-            if b%2==1:note(j,hit(230,.86),-36+level,-.11)
-        if b%4 in (0,1,3) and j<78:
-            t=clock(.468)
-            key=sum(sine(t*440*2**((m-69)/12),1+.0017*sine(t,4)) for m in ch[1:])
-            note(j+(.54 if b%4!=3 else .27),np.tanh(key)*np.exp(-t*6),-36+level,.23)
-        for i in [0,.55]:
-            t=clock(.14)
-            note(j+i,noise(t,5308,12700)*np.exp(-t*(25 if i else 55)),-43+level,-.26)
-    t=clock(1.6)
-    note(42,(sine(t,38+43*np.exp(-t*8))+.31*sine(t,76))*np.exp(-t*2),-27)
+    stage_music(session)
 
-    # Carve space at the soft consonants, with a smooth way back into the groove.
-    for line in session.events:
-        if line['id'] not in ('budget','what','card'):continue
+
+def record(name):
+    root=Path(__file__).parent/'media'
+    asset=root/name
+    info=json.loads((root/'manifest.json').read_text())['files'][name]
+    assert sound.digest(asset)==info['sha256']
+    args=['ffmpeg','-v','error','-xerror','-threads','1','-i',asset,
+          '-ac','2','-ar','48000','-f','f32le','-']
+    return np.frombuffer(subprocess.check_output(args),'<f').reshape(-1,2)
+
+
+def stage_music(session):
+    # Stay clear of the hook. The rail lights come on with the first beat.
+    start=64*1600
+    landing=DROP*1600
+    bed=session.stems['music']
+    def curve(frames,points):
+        phase=np.interp(frames,[k[0] for k in points],range(len(points)))
+        i=np.minimum(phase.astype(int),len(points)-2)
+        u=phase-i
+        y=np.array([k[1] for k in points])
+        return (y[i]+(y[i+1]-y[i])*u*u*(3-2*u))[:,None]
+
+    # 118 bpm. Bring the melodic midrange forward on a phone speaker.
+    a=record('neon_drive_bed.wav')[:landing-start]
+    f=(np.arange(len(a))+start)/1600
+    a=a+.93*sound.filt(a,[245,3150])
+    thin=curve(f,[(598,0),(664,.46),(712,1)])
+    turn=sound.filt(a,[175,2390])
+    a=a*(1-thin)+turn*thin*1.36
+    a*=curve(f,[(64,0),(64.22,1),(90,1),(202,.96),(600,1),
+                (670,1.07),(725,1.23),(749,.75),(759,0)])
+    bed[start:landing]=sound.norm(a,-28.35)
+
+    # Cue 19.258 s, the kick that opens the first full 100 bpm phrase.
+    # The two records meet across a brief break, with no overlapping beats.
+    j=round(19.258*48000)
+    b=record('skyline_car_song.mp3')[j:j+len(bed)-landing]
+    f=np.arange(len(b))/1600+DROP
+    b=sound.filt(b,[34,9650])
+    b+=.28*sound.filt(b,[265,2250])
+    b=sound.norm(b,-29.05)
+    b*=curve(f,[(764,0),(764.09,1.4),(823,1.22),(920,1.07),(965,.93),
+                (1211,.92),(1388,.87),(1470,.87),(1540,.71),(1608,.58),(1635,.34),(1686,.17),(1687,0)])
+    bed[landing:]=b
+
+    # Ride both channels together. Let small gaps between lines breathe gently.
+    gain=np.ones((len(bed),1))
+    for line in session.events[1:]:
         a,b=line['startSample'],line['endSample']
-        t=np.arange(a-6720,b+11520)
-        env=np.clip(np.minimum((t-a+6720)/6720,(b+11520-t)/11520),0,1)
-        for name in ['music','atmosphere']:
-            session.stems[name][t]*=(1-.92*env[:,None])
+        start=a-11520
+        end=min(len(bed),b+18240)
+        depth={'what':.26,'card':.14,'budget':.32,'tuition':.52}.get(line['id'],.42)
+        ramp=curve(np.arange(start,end),[(start,1),(a,depth),(b,depth),(end,1)])
+        gain[start:end]=np.minimum(gain[start:end],ramp)
+    bed*=gain

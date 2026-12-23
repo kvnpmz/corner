@@ -152,12 +152,13 @@
     },
     {
       "id": "encore",
-      "at": 1574,
+      "at": 1535,
       "visible": [
         "G",
         "M"
       ],
-      "camera": "rig"
+      "camera": "rig",
+      "action": "Track the wallet into the lapel, hold on the aside, then cut on the third clap."
     }
   ],
   "actions": [
@@ -244,6 +245,18 @@
       "G",
       "blink",
       1620
+    ],
+    [
+      "aside",
+      "M",
+      "blink",
+      1544
+    ],
+    [
+      "resume",
+      "M",
+      "blink",
+      1618
     ]
   ]
 }
