@@ -78,6 +78,14 @@ At blue hour the pink NO PLNS coupe is parked down a narrow old-town street, nos
 Nobody says what the lotion is for. The trainer's name, the client and the mission's purpose remain open. The aerobics loop and the spy pulse are original, in `../archive/corner/part25/mix.py`. Gus's sung line is tuned from his own spoken take by `../archive/corner/part25/song.py`.
 Part 25 source commit `b57d1b8456f2cf48a66287c09f62c641b37cb823`.
 
+Part 24, “The Drop”, is a separate assignment. See `films/part24.md`.
+Master `films/part24.mp4`, SHA-256 `f4d76d969d7a584ce61ff185df0c15b1721f9ab89ec2954af96a73c2233631b6`, script `../archive/corner/part24/SCRIPT.md`.
+At the club rail, a regular in an olive polo orders Gus and Marv to clap. The vault key card is under his drink. The dancer in garnet sequins knows nothing about the handoff. When she lands, the audience erupts in applause. The regular takes a sip and Gus slips the striped card into his jacket. The tumbler comes down on bare wood. Gus leans in. “Marv. Tip her. That drop just got us the key card.”
+Marv tells Gus, “She’s doing a great job, but I’m on a budget.” Marv lifts the edge of a bill, praises her and smooths the bill back into his oxblood bifold. Gus watches him tuck the wallet inside his left lapel. “I’m not paying for anyone’s college tuition tonight.” Marv turns back to the stage, grins and applauds with empty hands. Two full claps, then a hard cut on the third contact.
+Gus keeps the vault key card. Marv keeps every dollar. We never see the vault. The movers’ payment and destination remain open.
+The music starts with `neon_drive_bed.wav` and switches to `skyline_car_song.mp3` on the landing. Both tracks are in `../archive/corner/part24/media/`.
+Part 24 source commit `68d7060b63ae3370dc4bec0077e7150d685e65bd`.
+
 Part 23, “Keep Your Distance”, is a separate assignment. See `films/part23.md`.
 Master `films/part23.mp4`, SHA-256 `0722d788bd9067825787df4021e55a01990cf24eddd2cf9e0fe6e74483fa6185`, script `../archive/corner/part23/SCRIPT.md`.
 Marv and Gus are secret agents posing as movers on a fresh assignment to follow an older man when he leaves his apartment. They wear matching washed blue work jackets with stitched hand trucks, sturdy trousers and rubber soles. Neither wears a headset. Gus slips the surveillance print under the work order and leaves the clipboard with the quilted hand truck in the recess.
