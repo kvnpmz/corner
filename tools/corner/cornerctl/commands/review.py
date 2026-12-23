@@ -18,6 +18,8 @@ EXAMPLES = [
     ('corner review 18 --shot table --sheet', 'start, middle and last frame'),
     ('corner review 18 --frames 2,10,20 --crop 60,120,240,240', 'numbered crop sheet'),
     ('corner review 18 --motion --sheet', 'motion extrema with adjacent frames'),
+    ('corner review 18 --speech', 'dialogue flags and long pauses with local WAV clips'),
+    ('corner review 18 --line hook', 'check even an unflagged performance'),
     ('corner review 18 --contacts --events episodes/part18/contacts.json', 'episode-defined events'),
     ('corner review 18 --movie episodes/part18/work/early/night/workprint.mp4 --page 2', 'next 12 samples'),
 ]
@@ -30,6 +32,8 @@ def add_arguments(parser):
         modes.add_argument('--' + flag, action='store_true')
     modes.add_argument('--shot', metavar='ID')
     modes.add_argument('--frames', metavar='F,...')
+    modes.add_argument('--speech', action='store_true', help='extract flagged dialogue and long pauses')
+    modes.add_argument('--line', metavar='ID', help='extract one dialogue line by ID')
     parser.add_argument('--events', help='contact/event JSON with frame numbers')
     parser.add_argument('--sheet', action='store_true', help='write numbered PNG under comparisons/')
     parser.add_argument('--crop', metavar='X,Y,W,H', help='pixel region, implies --sheet')
@@ -151,6 +155,12 @@ def run(args, ctx):
     if args.changes and not args.compare:
         args.compare = 'previous'
     clip = movie.Movie(args, ctx)
+    if args.speech or args.line is not None:
+        if args.sheet or args.crop is not None or args.page != 1:
+            raise UsageError('speech clips do not use --sheet, --crop or --page')
+        from ..dialogue import inspect
+        inspect(clip, args.line, args.dry_run)
+        return Result(NAME, args.episode, summary=clip.lines, data=clip.data, artifacts=clip.files)
     selected = _samples(args, clip)
     if any(type(f) is not int or not 0 <= f < clip.count for f in selected):
         raise UsageError(f'frame outside 0..{clip.count - 1}')

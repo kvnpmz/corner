@@ -42,11 +42,8 @@ def _trim(path, sha, edits):
     x = raw(path)
     if len(x) < 480 or not np.isfinite(x).all() or digest(path) != sha:
         raise ValueError(f"{path}: invalid or changing recording")
-    e = np.sqrt(np.mean(x[: len(x) // 480 * 480].reshape(-1, 480) ** 2, axis=1))
-    ix = np.where(e > e.max() * 0.036)[0]
-    if not ix.size:
-        raise ValueError(f"{path}: silent recording")
-    x = x[max(0, ix[0] - 2) * 480 : (ix[-1] + 5) * 480]
+    start, end = trim_bounds(x, path)
+    x = x[start:end]
     for a, b in reversed(edits):
         i, j = a * 480, b * 480
         assert 0 < i < j < len(x) and np.abs(x[i:j]).max() < 0.013 * abs(x).max()
@@ -55,6 +52,26 @@ def _trim(path, sha, edits):
         x[i - 96 : i] *= fade
         x[i : i + 96] *= fade[::-1]
     return x
+
+
+def trim_bounds(x, path="take"):
+    """Keep the original core, then look nearby for quiet fricatives and delayed stops."""
+    e = np.sqrt(np.mean(x[: len(x) // 480 * 480].reshape(-1, 480) ** 2, axis=1))
+    ix = np.flatnonzero(e > e.max() * 0.036)
+    if not ix.size:
+        raise ValueError(f"{path}: silent recording")
+    start, end = max(0, int(ix[0]) - 2), int(ix[-1]) + 5
+    # Two adjacent 10 ms blocks within 100 ms before / 200 ms after the
+    # conventional cut. Ignore isolated clicks and distant breaths. Never boost.
+    quiet = e > e.max() * 0.005
+    pairs = np.flatnonzero(quiet[:-1] & quiet[1:])
+    before = pairs[(pairs >= start - 10) & (pairs < start)]
+    after = pairs[(pairs >= end - 1) & (pairs < end + 19)]
+    if before.size:
+        start = max(0, int(before[0]) - 1)
+    if after.size:
+        end = int(after[-1]) + 3
+    return start * 480, min(len(x), end * 480)
 
 
 rest_edits = {}

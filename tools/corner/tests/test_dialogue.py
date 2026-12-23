@@ -1,0 +1,99 @@
+"""Speech flags are listening aids. Keep the decode, evidence and approvals independent."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+import wave
+
+import numpy as np
+from scipy.io import wavfile
+
+from common import CornerTestCase, TOOLS, engine_context
+import episode
+
+ROOT = TOOLS.parents[1]
+sys.path.insert(0, str(ROOT/'corner/engine'))
+with engine_context():
+    import sound
+    import soundstage
+
+
+class SpeechTests(unittest.TestCase):
+    def test_quiet_edges_but_not_distant_noise_or_a_click(self):
+        blocks = np.zeros((100, 480), dtype='f')
+        blocks[30:50] = 1
+        blocks[21:30] = .01
+        blocks[62:65] = .008
+        blocks[3:9] = blocks[72] = .025
+        self.assertEqual(sound.trim_bounds(blocks.flatten()), (20*480, 66*480))
+        with self.assertRaises(ValueError):
+            sound.trim_bounds(np.zeros(480))
+
+    def test_original_part24_consonants_if_cached(self):
+        options = ROOT/'archive/corner/part24/checks/night/options.json'
+        if not options.is_file():
+            self.skipTest('archived auditions unavailable')
+        bank = json.loads(options.read_bytes())
+        for key, index, left, right in [('budget', 1, 60, 0), ('card', 1, 0, 100), ('what', 6, 0, 160)]:
+            event = bank[key][index]['event']
+            path = ROOT/'corner'/event['path']
+            if not path.is_file():
+                self.skipTest('voice cache unavailable')
+            self.assertEqual(sound.digest(path), event['sha256'])
+            x = sound.raw(path)
+            rms = np.sqrt((x[:len(x)//480*480].reshape(-1,480)**2).mean(axis=1))
+            old = np.flatnonzero(rms > rms.max()*.036)
+            a, b = sound.trim_bounds(x)
+            self.assertGreaterEqual(((old[0]-2)*480-a)/48, left)
+            self.assertGreaterEqual((b-(old[-1]+5)*480)/48, right)
+
+    def test_part22_daddy_pause_if_retained(self):
+        for take, expected in [(5, True), (1, False)]:
+            path = ROOT/f'archive/corner/part22/checks/night/{take}-daddy.wav'
+            if not path.exists():
+                self.skipTest('archived audition unavailable')
+            rate, x = wavfile.read(path)
+            self.assertEqual(rate, 48000)
+            energy = (x[:len(x)//480*480].reshape(-1,480).astype(float)**2).mean(1)
+            self.assertEqual(soundstage.internal_quiet_ms(energy) >= 350, expected)
+
+
+class ListeningPage(CornerTestCase):
+    def test_checked_audio_clips_and_guards(self):
+        part = episode.make_episode(self.project)
+        path = part/'candidate.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=s=64x64:r=30:d=1',
+                        '-f', 'lavfi', '-i', 'sine=sample_rate=48000:duration=1', '-ac', '2',
+                        '-threads', '1', '-y', str(path)], check=True)
+        sha = episode.sha(path)
+        (part/'candidate.sha256').write_text(sha + '  episodes/part14/candidate.mp4\n')
+        (part/'shots.json').write_text(json.dumps(dict(frames=30, shots=[dict(id='s', start=0, end=30)])))
+        (part/'checks/checks.json').write_text(json.dumps(dict(sha256=sha, frames=30, shots=1,
+            status='pass', failures=[], full_decode='pass')))
+        report = part/'checks/audio-review.json'
+        row = dict(id='what', text='What <drop>?', startSample=0, endSample=12000, wordsMatch=False)
+        lines = [row, dict(row, id='daddy', internalQuietMs=480, wordsMatch=True),
+                 dict(row, id='song', wordsMatch=True)]
+        data = dict(sha256=sha, lines=lines, inspect=['what'])
+        report.write_text(json.dumps(data))
+        _, plan = self.run_json('review', 14, '--speech', '--dry-run')
+        page = self.project / plan['artifacts']['listening_page']
+        self.assertFalse(page.exists())
+        for _ in range(2):
+            proc, result = self.run_json('review', 14, '--speech')
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+            self.assertEqual([r['id'] for r in result['speech']], ['what', 'daddy'])
+            self.assertIn('What &lt;drop&gt;?', page.read_text())
+            for key, count in [('line_clip', 12000), ('context_clip', 36000)]:
+                with wave.open(str(self.project/result['speech'][0][key])) as audio:
+                    self.assertEqual(audio.getnframes(), count)
+                    self.assertEqual(audio.getnchannels(), 2)
+        self.assertEqual(self.run_cli('review', 14, '--line', 'song').returncode, 0)
+        self.assertEqual(self.run_cli('review', 14, '--line', 'missing').returncode, 2)
+        report.write_text(json.dumps(dict(data, sha256='0'*64)))
+        self.assertEqual(self.run_cli('review', 14, '--speech').returncode, 3)
+        row['id'] = '../escape'
+        report.write_text(json.dumps(data))
+        self.assertEqual(self.run_cli('review', 14, '--speech').returncode, 3)
+        self.assertEqual(episode.sha(path), sha)

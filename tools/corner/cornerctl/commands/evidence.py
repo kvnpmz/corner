@@ -147,7 +147,8 @@ def run(args, ctx):
                                        poses=poses['poses'], matched=len(shots['frames']))
         clip.lines.extend([f"{len(index['passed'])} checks, {poses['poses']} posed imports, "
                            f"{len(shots['frames'])} matched frames • {clip.files['index']}",
-                           'Listen again • ' + (', '.join(audio['inspect'])[:170] or 'no flagged lines')])
+                           'Listen again • ' + (', '.join(audio['inspect'])[:170] or 'no flagged lines'),
+                           f'corner review {args.episode} --speech for clips, transcripts and pauses'])
     clip.lines.append('Review evidence only • still inspect motion and listen to the encode')
     if args.snapshot is not None or args.archive_iteration is not None:
         _save(clip, args)

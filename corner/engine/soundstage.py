@@ -169,6 +169,12 @@ def boundary(events, x, until):
     return result
 
 
+def internal_quiet_ms(energy):
+    """Longest gap between active 10 ms blocks. Includes deliberate rests."""
+    active = np.flatnonzero(energy > energy.max() * .066**2)
+    return int(max(0, np.diff(active).max(initial=1) - 1) * 10)
+
+
 def listen(movie, events, samples, dest, *, candidate=False):
     import craft
 
@@ -197,6 +203,12 @@ def listen(movie, events, samples, dest, *, candidate=False):
             rows.append(
                 dict(
                     id=e["id"],
+                    speaker=e.get("speaker"),
+                    text=e["text"],
+                    direction=e.get("direction", ""),
+                    startSample=a,
+                    endSample=b,
+                    internalQuietMs=internal_quiet_ms(energy),
                     db=db(x[a:b]),
                     correlation=corr,
                     peak=float(abs(x[a:b]).max()),

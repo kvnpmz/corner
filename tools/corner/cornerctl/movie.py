@@ -197,7 +197,7 @@ class Movie:
         return inside(self.out, self.out / directory / name, output=True)
 
     def unchanged(self):
-        for key in ('movie', 'checks', 'board', 'previous'):
+        for key in ('movie', 'checks', 'board', 'previous', 'speech_report'):
             digest = self.data.get('sha256' if key == 'movie' else key + '_sha256')
             if digest and sha256_file(self.root / self.files[key]) != digest:
                 raise RefusedError(f'{key} changed during review, retry')

@@ -1,6 +1,6 @@
 # Parakeet
 
-NVIDIA's Parakeet TDT 0.6B v3 speech-to-text in int8, using the same server build as Goose dictation. The Corner's `listen.py` uses it to check what a finished soundtrack says.
+NVIDIA's Parakeet TDT 0.6B v3 speech-to-text in int8, using the same server build as Goose dictation. The Corner's `engine/soundstage.py` calls it through `engine/sound.py`.
 
 ```
 tools/parakeet/hear decoded.wav okay.wav look.wav
@@ -17,4 +17,4 @@ tools/parakeet/hear decoded.wav okay.wav look.wav
 
 These pieces were copied from Goose's install in `/root/.local/share/goose/parakeet-server`, and the layout is the same. `/root/.config/goose/speech-layer/install-parakeet.sh /workspace/tools/parakeet` fetches whatever is missing (about 1.4 GB). `sha256sum -c SHA256SUMS` checks the result.
 
-On a whole soundtrack Parakeet can skip a quiet line. On Part 16 it dropped "We're gonna run outta campus" from the full track. Sent alone, the line came back as "Baby. No, we're not a campus.", close but not exact. So `listen.py` sends every line by itself as well.
+On a whole soundtrack Parakeet can skip a quiet line. On Part 16 it dropped "We're gonna run outta campus" from the full track. Sent alone, the line came back as "Baby. No, we're not a campus.", close but not exact. Corner also transcribes isolated lines and retries mismatches with silent padding. Use `corner review N --speech` for context and clips. Recognition alone cannot establish pronunciation, emphasis or natural delivery.
