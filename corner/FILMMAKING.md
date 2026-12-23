@@ -1,6 +1,6 @@
 # The Corner • start here
 
-Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 22, “Use the Voice”, is the latest released episode. Its card is `films/part22.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
+Working root is `/workspace/corner`. Episodes use Python, ModernGL and FFmpeg. Part 23, “Keep Your Distance”, is the latest released episode. Its card is `films/part23.md`. The sole live development engine is `engine/`. Work in `episodes/partN/` and use `library/` for shared assets. Read the episode number from the heading of `episodes/partN/EPISODE.md`.
 
 **Keep this file current.** Update the Continuity facts block below (latest episode, script, master SHA-256, source commit) after verification. An unapproved candidate edits neither this file nor `PLAN_NEXT.md`; keep findings in `episodes/partN/checks/review-notes.txt`. If this file disagrees with code or episode files, trust the code. Shared production rules live in `CONTRACT.md`.
 
@@ -70,7 +70,15 @@ The module owns its material, adapter and pose representations. `engine/control/
 
 ## Continuity facts
 
-The latest released episode is Part 22, “Use the Voice”. See `films/part22.md`.
+The latest released episode is Part 23, “Keep Your Distance”. See `films/part23.md`.
+Master `films/part23.mp4`, SHA-256 `0722d788bd9067825787df4021e55a01990cf24eddd2cf9e0fe6e74483fa6185`, script `../archive/corner/part23/SCRIPT.md`.
+Marv and Gus are secret agents posing as movers on a fresh assignment to follow an older man when he leaves his apartment. They wear matching washed blue work jackets with stitched hand trucks, sturdy trousers and rubber soles. Neither wears a headset. Gus slips the surveillance print under the work order and leaves the clipboard with the quilted hand truck in the recess.
+Gus says, “Nobody questions a mover.” The resident in the mustard cardigan immediately asks about moving his sofa. He accepts Marv’s five-thousand-dollar bid. Marv’s smile dies. “I was only joking.” The man answers, “I wasn’t.” Gus backs out first. A splayed foot catches in the doorway. They lose the inch they gained, back in farther, square the oxblood sofa and get it through. The man offers encouragement from behind them. Only the two movers carry it.
+On the stairs Gus looks past Marv and says, “He’s following us.” The resident waits one pace behind Marv with his cup and saucer. Marv tells Gus, “Good. Don’t let us get away.” The movers struggle down one more step. The man takes one light step. Cut on the clink. Their cover holds. Payment and the man’s destination remain open. The Bellevue case is unchanged.
+The original score “At Their Service” in `../archive/corner/part23/mix.py` ends on “Done.”
+Part 23 source commit `cf5d7b79f6ece419ccaf6d7c2eaa76e1642b0170`.
+
+Part 22, “Use the Voice”, is a separate assignment. See `films/part22.md`.
 Master `films/part22.mp4`, SHA-256 `e64249bdc9cbd78a62389835450534a6cbdbd037021a5e6218406c26b53eef1c`, script `../archive/corner/part22/SCRIPT.md`.
 On a separate day at home, Marv calls Gus on the emergency channel about his missing ginger tabby. Marv is in his midnight-blue tux with the right earpiece. Gus is heard only. The cat last slept on Marv's chest for two naps. “Meatball” is a pet name.
 The seal of a fish-labelled tin breaks. The cat races in from screen left and sits by the empty bowl on the right. Marv lands on his backside holding the upright tin. The cat ignores “Kitty?” and turns both ears at the next little tick of the lid. Cut. The cat's hiding place stays unknown.
