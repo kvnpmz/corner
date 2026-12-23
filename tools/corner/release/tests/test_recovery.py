@@ -64,10 +64,33 @@ raise SystemExit(cli.main())
                                       for p in paths),paths)
         self.assertFalse((self.root/'episodes/part12').exists())
         self.assertTrue((self.root.parent/'archive/corner/part12/checks/delivery.json').is_file())
-        self.run_tool('--sha',self.sha,expect=3)
+        self.run_tool('--sha',self.sha)
+        self.assertEqual(self.git('rev-parse','HEAD'),commit)
+
+    def test_interrupted_before_commit(self):
+        self.interrupt('published')
+        self.run_tool('--sha', self.sha)
+        self.assertEqual(self.git('rev-parse','HEAD'), self.git('rev-parse','refs/tags/part12'))
+
+    def test_resume_after_unrelated_commit(self):
+        self.interrupt('commit')
+        self.git('commit', '--allow-empty', '-qm', 'parallel work')
+        self.run_tool('--sha', self.sha)
+        self.assertEqual(self.git('rev-parse','HEAD^'), self.git('rev-parse','refs/tags/part12'))
 
     def test_committed_movie_awaits_archive(self):
         self.restart('commit')
+
+    def test_map_failure_resumes_after_archive(self):
+        script = self.root/"repo_map.py"
+        script.write_text("raise SystemExit(4)\n")
+        self.release_to_guides()
+        self.assertIn("map refresh failed", self.run_tool("--sha", self.sha, expect=3))
+        commit = self.git("rev-parse","HEAD")
+        script.write_text("from pathlib import Path\nPath('REPO_MAP.txt').write_text('after archive')\n")
+        self.run_tool("--sha", self.sha)
+        self.assertEqual(self.git("rev-parse","HEAD"), commit)
+        self.assertEqual((self.root/"REPO_MAP.txt").read_text(), "after archive")
 
     def test_cleanup_recovery(self):
         self.restart('cleanup')

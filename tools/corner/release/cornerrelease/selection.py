@@ -5,6 +5,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+import sys
 from pathlib import Path
 
 from cornerctl.errors import RefusedError
@@ -16,6 +17,8 @@ from .paths import exclusive_link
 
 
 def git(project, *args, env=None):
+    if any(k in os.environ for k in ("GIT_INDEX_FILE", "GIT_DIR", "GIT_WORK_TREE")):
+        raise GuardError("use the normal workspace checkout")
     result = subprocess.run(git_command(project.root,*args), cwd=project.root, env=env,
                             text=True, capture_output=True)
     if result.returncode:
@@ -47,10 +50,13 @@ def revision(project, approved=None):
     files.update({project.root.name+'/'+name:entry['sha256'] for name,entry in receipt['recovery'].items()
                   if entry['storage']=='git'})
     source=approved or head
+    tracked = git(project, '-C', str(base), 'ls-tree', '-rz', '--name-only', source, '--', *files)
+    if set(tracked.rstrip('\0').split('\0')) != set(files):
+        raise GuardError('uncommitted production input in episode or shared tooling')
+    if git(project, '-C', str(base), 'diff', '--name-only', source, '--', *files):
+        raise GuardError('uncommitted production input in episode or shared tooling')
     for name,wanted in files.items():
-        path=local(base,name)
-        if (sha(read(path))!=wanted or git(project,'rev-parse',source+':'+name)!=
-                git(project,'hash-object','--',str(path))):
+        if sha(read(local(base,name))) != wanted:
             raise GuardError('uncommitted production input '+name)
     return approved or head
 
@@ -84,22 +90,33 @@ def ship(project, verified):
             exclusive_link(src, target)
             created.append(target)
         created.append(project.write_json_new(names[2], record, mode=0o644))
-        with tempfile.TemporaryDirectory() as temp:
-            env = dict(os.environ, GIT_INDEX_FILE=str(Path(temp) / "index"))
-            git(project, "read-tree", "HEAD", env=env)
-            git(project, "rm", "-qr", "--cached", "--", project.part_rel, env=env)
-            git(project, "add", "-f", "--", *names, env=env)
-            try:
-                validate(record, n, targets[0], names[0])
-            except RefusedError as exc:
-                raise GuardError(str(exc)) from exc
-            git(project, "commit", "-qm", f"Release The Corner Part {n}", env=env)
+        boundary(project, 'published', record)
+        try:
+            validate(record, n, targets[0], names[0])
+        except RefusedError as exc:
+            raise GuardError(str(exc)) from exc
+        # A temporary view contains the three new files and no episode. Git
+        # commits just those paths, locking the shared index and HEAD together.
+        # Nothing needs to be removed from the live slot until Git succeeds.
+        base = project.root.parent
+        with tempfile.TemporaryDirectory(dir=layout.archive) as temp:
+            paths = [str(p.relative_to(base)) for p in targets]
+            for src, name in zip(targets, paths):
+                dst = Path(temp, name)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+            gitdir = git(project, "rev-parse", "--absolute-git-dir")
+            git(project, "add", "-fN", "--", *names)
+            git(project, "-C", temp, "--git-dir=" + gitdir, "--work-tree=" + temp,
+                "commit", "--only", "-qm", f"Release The Corner Part {n}", "--",
+                str(layout.next.relative_to(base)), *paths)
     except Exception:
+        if not git(project, 'diff', '--cached', '--name-only', 'HEAD', '--', *names):
+            git(project, 'reset', '-q', 'HEAD', '--', *names)
         for target in created:
             target.unlink()
         raise
     boundary(project,'commit',record)
-    git(project,'restore','--staged','--source=HEAD','--',project.part_rel,*names)
     layout.candidate.unlink()
     layout.card.unlink()
     return destination
@@ -156,6 +173,20 @@ def finish(project,record):
     if not prior:
         boundary(project,'tag',record)
         git(project,'update-ref',ref,commit,'0'*40)
+    from cornerctl.config import load_config
+    from cornerctl.contracts import lock, local
+    cfg = load_config(project.root)
+    script = local(project.root, cfg['project']['repo_map'])
+    if script.is_file():
+        # Use the same generator and claim lock as fork. A failed refresh
+        # leaves the tagged delivery resumable, without repeating the commit.
+        with lock(cfg['limits']['lock_dir'], 'new'):
+            try:
+                subprocess.run([sys.executable, "-B", script.name], cwd=script.parent, check=True,
+                               timeout=120, capture_output=True, text=True)
+            except (subprocess.SubprocessError, OSError) as exc:
+                message = getattr(exc, 'stderr', '') or str(exc)
+                raise GuardError(f"map refresh failed, resume with the same SHA: {message}") from exc
     boundary(project,'verified',record)
 
 
@@ -163,30 +194,63 @@ def resume(project,sha):
     from cornerctl import durable
     layout=project.layout
     n=project.n
-    record=json.loads(layout.record(n).read_bytes())
     journal=project.root.parent/f'archive/corner-releases/part{n}.jsonl'
     entry=json.loads(journal.read_text().splitlines()[-1])
+    names=[project.rel(p) for p in (layout.film(n),layout.record(n),layout.released_card(n))]
+    if entry['sha'] != sha:
+        raise GuardError('release SHA mismatch')
+    if entry['step'] in ('prepared', 'published') and not git(project, 'ls-tree', 'HEAD', '--', *names):
+        # A kill between the first exclusive link and publication of the
+        # commit. Only undo our own aliases and the exact generated record.
+        from .state import State
+        record = release_record(layout, n, State(project, write=False).get('verify'))
+        from cornerctl.contracts import identity
+        record.update(schema=2, contract=identity(n), manifest_sha256=entry['manifest'])
+        durable.verify(layout, n, record, layout.next, pre=True)
+        if record['approval']['approved_sha256'] != sha:
+            raise GuardError('wrong approval for interrupted release')
+        for src, dst in ((layout.candidate, layout.film(n)), (layout.card, layout.released_card(n))):
+            if dst.exists() and (dst.is_symlink() or not src.samefile(dst)):
+                raise GuardError('conflicting delivery file')
+        if git(project, 'diff', '--cached', '--name-only', 'HEAD', '--', *names):
+            raise GuardError('conflicting delivery index')
+        git(project, 'reset', '-q', 'HEAD', '--', *names)
+        if layout.record(n).exists():
+            if layout.record(n).is_symlink() or json.loads(layout.record(n).read_bytes()) != record:
+                raise GuardError('conflicting delivery record')
+            layout.record(n).unlink()
+        layout.released_card(n).unlink(missing_ok=True)
+        layout.film(n).unlink()
+        return False
+    record=json.loads(layout.record(n).read_bytes())
     if (entry['sha']!=sha or entry['manifest']!=record['manifest_sha256']
-            or entry['step']=='verified' or record['approval']['approved_sha256']!=sha):
+            or record['approval']['approved_sha256']!=sha):
         raise GuardError('not a matching interrupted release')
     validate(record,n,layout.film(n),project.rel(layout.film(n)))
+    commit=git(project,'log','-1','--format=%H','--diff-filter=A','--',names[0])
+    if not commit or git(project,'ls-tree','HEAD','--',project.part_rel):
+        raise GuardError('incomplete or changed release commit')
+    for name in names:
+        if (git(project,'rev-parse',commit+':./'+name)!=git(project,'hash-object','--',name)
+                or git(project,'diff','--name-only',commit,'HEAD','--',name)):
+            raise GuardError('changed release file '+name)
     destination=layout.archived(n)
     if destination.exists():
         if layout.next.exists():
             raise GuardError('ambiguous release')
-        finish(project,record)
-        return
+        if entry['step']=='verified':
+            durable.verify(layout,n,record)
+            if git(project,'rev-parse',f'refs/tags/part{n}') != commit:
+                raise GuardError('changed release tag')
+        else:
+            finish(project,record)
+        return True
+    if entry['step']=='verified':
+        raise GuardError('missing archive')
     durable.verify(layout,n,record,layout.next)
-    names=[project.rel(p) for p in (layout.film(n),layout.record(n),layout.released_card(n))]
-    commit=git(project,'log','-1','--format=%H','--diff-filter=A','--',names[0])
-    if not commit or commit!=git(project,'rev-parse','HEAD') or git(project,'ls-tree','HEAD','--',project.part_rel):
-        raise GuardError('incomplete or changed release commit')
-    for name in names:
-        if git(project,'rev-parse','HEAD:./'+name)!=git(project,'hash-object','--',name):
-            raise GuardError('changed release file '+name)
     scope=[project.part_rel,*names]
     if git(project,'diff','--cached','--name-only','HEAD','--',*scope):
-        if git(project,'diff','--cached','--name-only','HEAD^','--',*scope):
+        if git(project,'diff','--cached','--name-only',commit+'^','--',*scope):
             raise GuardError('conflicting release index')
         git(project,'restore','--staged','--source=HEAD','--',*scope)
     for old,new in ((layout.candidate,layout.film(n)),(layout.card,layout.released_card(n))):
@@ -195,3 +259,4 @@ def resume(project,sha):
                 raise GuardError('delivery alias changed')
             old.unlink()
     archive(project,destination)
+    return True

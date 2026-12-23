@@ -249,13 +249,22 @@ def main(argv=None):
         film = project.local(project.rel(project.layout.film(project.n)))
         if film.exists():
             journal=project.root.parent/f'archive/corner-releases/part{project.n}.jsonl'
-            if journal.exists() and json.loads(journal.read_text().splitlines()[-1])['step']!='verified':
+            if journal.exists() and (json.loads(journal.read_text().splitlines()[-1])['step']!='verified'
+                                     or args.sha and not args.status and not args.dry_run):
                 if args.dry_run or args.status or not args.sha:
                     raise GuardError('delivery incomplete, resume with the same SHA')
+                from cornerctl.config import load_config
                 from cornerctl.contracts import lock
                 from .selection import resume
-                with EpisodeLock(args.episode),lock('/dev/shm/corner-locks','release'):
-                    resume(project,args.sha)
+                with EpisodeLock(args.episode):
+                    with lock(load_config(project.root)['limits']['lock_dir'], 'release'):
+                        finished = resume(project,args.sha)
+                    if not finished:
+                        from cornerctl.contracts import validate
+                        validate(project.root, project.n)
+                        run_release(project, load(project, TOOL_HOME / "episodes"), rep, args)
+                    else:
+                        rep.line(f"DELIVERED {project.rel(film)} {args.sha}")
                 rep.emit(result='ok',code=0,episode=args.episode)
                 return 0
             if args.status:

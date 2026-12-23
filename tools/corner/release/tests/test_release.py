@@ -99,6 +99,9 @@ def make_root():
     shutil.copy2(TOOLS/'tests/fixtures/fake_video_check.py',destination/'video_check.py')
     shutil.copy2(TOOLS/'release/corner-release',destination/'corner/release/corner-release')
     shutil.copy2(TOOLS/'corner.toml',destination/'corner/corner.toml')
+    config = destination/'corner/corner.toml'
+    config.write_text(config.read_text().replace('/workspace/tools/corner/release/corner-release',
+                                                 str(destination/'corner/release/corner-release')))
     shutil.copytree(TOOLS/'tests',destination/'corner/tests')
     template=destination/'corner/templates/directed-v1/release.toml'
     old=template.read_text()
@@ -196,19 +199,26 @@ class ReleaseTest(unittest.TestCase):
         )
 
     def test_full_release(self):
+        (self.root/"repo_map.py").write_text(
+            "from pathlib import Path\n"
+            "assert not Path('episodes/part12').exists()\n"
+            "assert Path('../archive/corner/part12/checks/delivery.json').exists()\n"
+            "Path('REPO_MAP.txt').write_text('refreshed')\n")
         self.release_to_guides()
+        checks = json.loads((self.root/"episodes/part12/checks/master.json").read_text())["checks"]
+        self.assertIn("candidate verified", next(r["detail"] for r in checks if r["name"]=="engine-check"))
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
         self.assertIn(commit, (self.root / "episodes/part12/EPISODE.md").read_text())
         subprocess.run(["git", "add", "PROMPT_TEMPLATE.md"], cwd=self.root, check=True)
-        for path in ("work/temp", "checks/still.jpg", "media/texture.png"):
+        for path in ("work/temp", "checks/still.jpg"):
             item = self.root / "episodes/part12" / path
             item.parent.mkdir(exist_ok=True)
             item.touch()
         self.assertIn("DELIVERED", self.run_tool("--sha", self.sha))
+        self.assertEqual((self.root/"REPO_MAP.txt").read_text(), "refreshed")
         self.assertEqual(sha_file(self.root / "films/part12.mp4"), self.sha)
         archive = self.root.parent / "archive/corner/part12"
         self.assertFalse((self.root / "episodes/part12").exists())
-        self.assertTrue((archive / "media/texture.png").exists())
         self.assertTrue((archive / 'checks/still.jpg').exists())
         for name in ("work", "candidate.mp4", "EPISODE.md"):
             self.assertFalse((archive / name).exists())
@@ -228,7 +238,33 @@ class ReleaseTest(unittest.TestCase):
         digest=subprocess.check_output([PY,'-B','-P','-c',check],cwd=self.root,text=True,
             env=dict(os.environ,PYTHONPATH=str(self.root.parent/'tools/corner'))).strip()
         self.assertEqual(self.sha,digest)
-        self.run_tool("--sha", self.sha, expect=3)
+        self.assertIn("DELIVERED", self.run_tool("--sha", self.sha))
+        self.run_tool("--sha", "0"*64, expect=3)
+
+    def test_guide_draft_card_is_bound_to_approval_and_never_overwrites_edits(self):
+        base = self.root/"episodes/part12"
+        draft = (f"## Continuity facts\n\nSomething new.\n\n# Part 12 • Title\n"
+                 f"Master • films/part12.mp4\nSHA-256 • {self.sha}\nSource commit • SOURCE_COMMIT\n"
+                 "Script • ../archive/corner/part12/SCRIPT.md\nFrames • 999\nDuration • pending\n"
+                 "Cast • A\nWardrobe • tux\nObjects and owners • none\nEnding • cut\nContinuity • open\n")
+        (base/"checks/guide-draft.md").write_text(draft)
+        self.run_tool("--sha", self.sha, expect=10)
+        card = base/"EPISODE.md"
+        text = card.read_text()
+        self.assertIn("Cast • A", text)
+        self.assertNotIn("999", next(x for x in text.splitlines() if x.startswith("Frames")))
+        self.assertIn(json.loads((base/"checks/release/approval.json").read_text())["commit"], text)
+        card.write_text(text.replace("Cast • A", "Cast • Edited"))
+        self.run_tool("--sha", self.sha, expect=10)
+        self.assertIn("Cast • Edited", card.read_text())
+        self.assertNotIn("Something new", (self.root/"FILMMAKING.md").read_text())
+
+    def test_delivery_refuses_new_unverified_media(self):
+        self.release_to_guides()
+        path = self.root/"episodes/part12/media/texture.png"
+        path.parent.mkdir(exist_ok=True)
+        path.touch()
+        self.assertIn("new input", self.run_tool("--sha", self.sha, expect=3))
 
     def test_ship_preserves_existing_files_and_episode(self):
         self.release_to_guides()

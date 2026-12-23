@@ -256,10 +256,11 @@ class Steps:
         self.line(f"PROMOTE {p.master_rel} {self.sha[:12]}")
         if self.dry_run:
             return
+        name = p.rel(p.release / "approval.json")
+        previous = json.loads(p.local(name).read_text()) if p.exists(name) else None
         approval = dict(episode=p.n, approved_sha256=self.sha, candidate_sha256=self.sha,
                         candidate_sidecar_sha256=sha_file(p.out / "candidate.sha256"),
-                        commit=selection.revision(p))
-        name = p.rel(p.release / "approval.json")
+                        commit=selection.revision(p, previous["commit"] if previous else None))
         if p.exists(name):
             if json.loads(p.local(name).read_text()) != approval:
                 raise GuardError("existing approval differs from the release")
@@ -270,22 +271,25 @@ class Steps:
     def verify(self):
         p = self.p
         self.require_master()
-        checks = [
-            ("approval", self.v_approval),
-            ("checker", self.v_checker),
-            ("preflight-normal", lambda: self.v_video("normal")),
-            ("preflight-deep", lambda: self.v_video("deep")),
-            ("engine-check", self.v_engine),
-        ]
-        for review in self.cfg["verify"]["reviews"]:
-            checks.append((f"review-{review['name']}", lambda r=review: self.v_review(r)))
         if self.dry_run:
-            for name, _ in checks:
-                self.line(f"PLAN verify {name}")
+            self.line("PLAN validate the approved SHA and candidate verification evidence")
             return
-        for name, function in checks:
-            result = function()
-            self.results.append(result)
+        from cornerctl.production import proof
+        index = proof(p.root)
+        if index["sha256"] != self.sha:
+            raise GuardError("verification belongs to another movie")
+        selection.revision(p, self.commit())
+        self.results = [self.v_approval(), self.v_checker()]
+        required = {"preflight-normal": "video-normal", "preflight-deep": "video-deep",
+                    "engine-check": "engine-check"}
+        for review in self.cfg["verify"]["reviews"]:
+            key = "review-" + review["name"]
+            required[key] = key
+        for name, check in required.items():
+            if check not in index["passed"]:
+                raise CheckFailed(f"missing candidate check {check}")
+            self.results.append(Result(name, "PASS", f"candidate verified {index['verified']}"))
+        self.line(f"VERIFY reused {len(required)} checks on approved SHA {self.sha}")
         failures = [result for result in self.results if result.failed]
         if failures:
             for result in failures[:6]:
@@ -372,31 +376,6 @@ class Steps:
         except CheckFailed as exc:
             return Result("checker", "FAIL", str(exc))
 
-    def v_video(self, kind):
-        key = "video_check" if kind == "normal" else "video_check_deep"
-        name = f"preflight-{kind}"
-        try:
-            command = self.command(self.cfg["verify"][key])
-        except CheckFailed as exc:
-            return Result(name, "FAIL", str(exc))
-        prefix = self.fill(self.cfg["verify"]["pass_prefix"])
-        return self.cmds.check(
-            name, command, self.sublog("verify", name), prefix=prefix
-        )
-
-    def v_engine(self):
-        command = self.command(self.cfg["verify"]["engine_check"])
-        return self.cmds.check("engine-check", command, self.sublog("verify", "engine-check"))
-
-    def v_review(self, review):
-        p = self.p
-        name = f"review-{review['name']}"
-        script = review.get("script")
-        if script and not p.local(self.fill(script)).is_file():
-            status = "FAIL" if review.get("required") else "SKIP"
-            return Result(name, status, f"missing {self.fill(script)}")
-        command = self.command(review["command"])
-        return self.cmds.check(name, command, self.sublog("verify", name))
 
     def title(self):
         script = self.p.local(f"{self.p.part_rel}/SCRIPT.md")
@@ -425,6 +404,41 @@ class Steps:
 
     def script_name(self):
         return os.path.relpath(self.p.layout.archived(self.p.n) / "SCRIPT.md", self.p.root)
+
+    def draft_card(self):
+        """Use only the current film's explicitly authored, SHA-bound card."""
+        p = self.p
+        draft = p.local(p.rel(p.layout.checks / "guide-draft.md")).read_text()
+        headings = list(re.finditer(rf"(?m)^# Part {p.n} (?:•|—|-) .+$", draft))
+        if len(headings) != 1:
+            return None
+        lines = []
+        for line in draft[headings[0].start():].splitlines():
+            if not line.strip() or line.strip() in ("---", "```"):
+                break
+            lines.append(line)
+        if len(lines) > self.cfg["guides"]["max_lines"] or "TODO" in "\n".join(lines):
+            return None
+        fields = {}
+        for i, line in enumerate(lines[1:], 1):
+            match = re.fullmatch(r"([^•:]+?)\s*[•:]\s*(.+)", line)
+            if not match or match[1] in fields:
+                return None
+            fields[match[1]] = (i, match[2])
+        commit = fields.get("Source commit") or fields.get("Git commit")
+        required = {"Cast", "Wardrobe", "Ending", "Frames", "Duration"}
+        if not (commit and required <= fields.keys() and fields.keys() & {"Continuity", "Continuation"}):
+            return None
+        if any(
+                fields.get(key, (0, ""))[1] != value for key, value in (
+                    ("SHA-256", self.sha), ("Master", p.rel(p.layout.film(p.n))), ("Script", self.script_name()))):
+            return None
+        lines[commit[0]] = f"Source commit • {self.commit()}"
+        frames = json.loads((p.verification / "checks.json").read_text())["frames"]
+        lines[fields["Frames"][0]] = f"Frames • {frames} at 30 fps"
+        minutes, seconds = divmod(frames / 30, 60)
+        lines[fields["Duration"][0]] = f"Duration • {int(minutes)}:{seconds:06.3f}"
+        return lines
 
     def card_lines(self):
         p = self.p
@@ -461,12 +475,14 @@ class Steps:
         elif self.dry_run:
             self.line(f"PLAN write {card_rel} with {len(lines)} factual lines")
         else:
+            lines = self.draft_card() or lines
             p.replace(card_rel, ("\n".join(lines) + "\n").encode(), mode=0o644)
             self.line(f"GUIDES {card_rel}: created {len(lines)} factual lines")
         film_rel = self.cfg["guides"]["filmmaking"]
-        self.line(f"GUIDES {film_rel}: Continuity facts need the SHA {self.sha[:12]}, script {self.script_name()}, ending, state, source commit")
+        self.line(f"GUIDES {film_rel}: merge Continuity facts from {p.part_rel}/checks/guide-draft.md, "
+                  f"including {self.sha}, {self.script_name()}, ending, state and source commit "
+                  + ("pending" if self.dry_run else self.commit()))
         self.line("GUIDES card must stay at most 15 lines, one fact per line, covering title, master, SHA-256, frames, duration, script, commit, cast, wardrobe, objects and owners, ending, continuation")
-        card_name = self.cfg["guides"]["card"]
         self.line(
             f"next: edit {card_rel}, {film_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"
         )
@@ -528,8 +544,11 @@ class Steps:
         if self.state.get("verify").get("master_sha256") != self.sha or self.v_approval().failed:
             raise GuardError("delivery needs the verified approval")
         self.validate_guides()
+        from cornerctl.production import proof
+        proof(p.root)
+        from cornerctl.config import load_config
         from cornerctl.contracts import lock
-        with lock('/dev/shm/corner-locks','release'):
+        with lock(load_config(p.root)['limits']['lock_dir'], 'release'):
             destination = selection.ship(p,self.state.get('verify'))
             self.mark("deliver", master_sha256=self.sha)
             selection.archive(p,destination)
