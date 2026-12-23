@@ -4,11 +4,13 @@ import os
 import platform
 import re
 import shutil
+import stat
 import subprocess
 import time
 from pathlib import Path
 
 from ..contract import Result
+from ..errors import EnvError
 from ..sources import codex
 from ..util import human_bytes
 
@@ -18,7 +20,7 @@ EXAMPLES = [
     ('corner doctor', 'tools, disk, git and the live-production guard'),
 ]
 
-GUARD_RE = re.compile(r'next/build\.sh|/play\.py|/print\.py|video_check|blender -b')
+GUARD_RE = re.compile(r'(?:next|episodes/part\d+)/build\.sh|/play\.py|/print\.py|video_check|blender -b')
 
 
 def add_arguments(parser):
@@ -68,7 +70,19 @@ def _guard(cfg):
     return mode, procs, recent, ids
 
 
+def check_null(path=Path('/dev/null')):
+    # Never open a suspect path, even for redirection or a subprocess probe.
+    try:
+        info = path.lstat()
+    except OSError:
+        info = None
+    if not (info and stat.S_ISCHR(info.st_mode) and info.st_rdev == os.makedev(1, 3)):
+        raise EnvError(f'{path} must be the 1:3 character device. Stop redirects and have the '
+                       'host restore the device. Do not create a stand-in file.')
+
+
 def run(args, ctx):
+    check_null()
     cfg = ctx.cfg
     root = ctx.project_root
     summary = []

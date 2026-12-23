@@ -204,6 +204,24 @@ class LintDoctorTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0)
         self.assertIn('F3 warning',proc.stdout)
 
+    def test_doctor_rejects_missing_regular_and_linked_null_without_writes(self):
+        import sys
+        from common import TOOLS
+        sys.path.insert(0, str(TOOLS))
+        from cornerctl.commands.doctor import check_null, EnvError
+        path = self.tmp/'null'
+        with self.assertRaises(EnvError):
+            check_null(path)
+        self.assertFalse(path.exists())
+        path.write_text('leave intact')
+        with self.assertRaises(EnvError):
+            check_null(path)
+        self.assertEqual(path.read_text(), 'leave intact')
+        link = self.tmp/'link'
+        link.symlink_to('/dev/null')
+        with self.assertRaises(EnvError):
+            check_null(link)
+
     def test_doctor_read_only(self):
         proc = self.run_cli('doctor')
         self.assertEqual(proc.returncode, 0)
