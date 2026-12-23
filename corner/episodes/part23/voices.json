@@ -189,6 +189,19 @@
       "at": 1631,
       "pick": 0,
       "why": "Matching alternatives. Low centre and a long falling envelope on the last words."
+    },
+    "getaway": {
+      "direction": "Low, utterly serious. A crisp Good, a beat, then a quiet order to Gus. Land on us.",
+      "at": 1705,
+      "reads": [
+        "Good. Don't let us get away.",
+        "Good... Don't let us get away.",
+        "Good. Don't let US get away.",
+        "Good! Don't let us get away.",
+        "Good. Don't let us get away..."
+      ],
+      "pick": 0,
+      "why": "Short, level Good. One breath of thought, then the order at full strength. Leaves the leather step and china clear."
     }
   }
 }

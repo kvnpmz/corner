@@ -10,7 +10,7 @@ def levels(e):
     i=e['id']
     return dict(db=dict(movers=-14,him=-20.2,follow=-18,sofa=-17,scare=-20,price=-16.8,done=-16,
         remind=-19.3,agents=-18.5,nobody=-19.1,joking=-20.4,wasnt=-17.7,hardest=-18.4,boys=-18.9,
-        ten=-20.5,inch=-18.6,there=-18,back=-18.5,see=-18.3,following=-17.7)[i],
+        ten=-20.5,inch=-18.6,there=-18,back=-18.5,see=-18.3,following=-17.7,getaway=-20.2)[i],
         pan=.22 if i in ('hardest','boys') else {'M':-.077,'G':.09,'R':.015}[e['speaker']],fade=.0016)
 
 def process(e,x):
@@ -108,7 +108,7 @@ def design(session):
         (860,.92,'G',-29),(867,.84,'M',-31),(924,.75,'G',-30),(926,.71,'M',-30),(985,.68,'G',-32),
         (1055,.79,'M',-31),(1091,.75,'G',-31),(1127,.81,'M',-31),(1188,.71,'G',-30),(1234,.84,'M',-31),
         (1298,.65,'G',-30),(1341,1.03,'M',-29),(1350,.91,'G',-30),(1418,.73,'G',-31),(1453,.91,'M',-31),
-        (1526,.58,'M',-32),(1616,.83,'G',-31),(1679,.74,'M',-30),(1682,.74,'G',-32)]:
+        (1526,.58,'M',-32),(1616,.83,'G',-31),(1656,.74,'M',-33),(1682,.74,'G',-32)]:
         breath(f,d,k,db)
     for f,d in [(563,.77),(588,.95),(713,.52),(795,1.29),(845,1.52),(953,.88),(1100,.83),(1163,.46),(1335,.81),(1417,.62),(1468,.62),(1534,.55),(1652,.61),(1685,.76)]:
         strain(f,d,-32 if f!=953 else -29)
@@ -134,3 +134,6 @@ def design(session):
     # Pull back the shoe noise for the whispered question.
     a,b=edit(1491)*1600,edit(1525)*1600
     session.stems['foley'][a:b]*=np.interp(np.arange(a,b),[a,a+7200,b-7200,b],[1,.37,.37,1])[:,None]
+    # Marv catches his breath between "Good" and the order. Leave the last step clear.
+    a,b=1735*1600,1773*1600
+    session.stems['foley'][a:b]*=np.interp(np.arange(a,b),[a,a+6000,b-8000,b],[1,.52,.52,1])[:,None]

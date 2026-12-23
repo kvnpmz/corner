@@ -19,7 +19,7 @@ POSES={'M':[366,548,581,896,1345,1698],'G':[88,545,1145,1204,1382,1468,1698],'R'
 SIGHTS=[(k,t,[edit(i) for i in frames],limit) for k,t,frames,limit in SIGHTS]
 SIGHTS.append(('G','M',[165,202],12))
 MATCH=sorted(set(map(edit,MATCH))|{69,93,95,117,145,163,202,216,232,245,260,272,314,317,
-    424,437,467,468,492,495,501,514,522,527,536,539,540,834,862,1114,1130,1158})
+    424,437,467,468,492,495,501,514,522,527,536,539,540,834,862,1114,1130,1158,1705,1710,1722,1743,1751,1763,1779,1799})
 POSES={k:list(map(edit,frames)) for k,frames in POSES.items()}
 
 def check_stems(events,stems):
@@ -28,6 +28,7 @@ def check_stems(events,stems):
     assert a['speaker']=='R' and a['text']=='Movers!' and a['startSample']==0
     lines={e['id']:e for e in events}
     assert lines['price']['endSample']==lines['done']['startSample']
+    assert not stems['dialogue'][lines['getaway']['endSample']:].any()
     assert not stems['music'][lines['done']['startSample']:].any()
     assert all(e['endSample']<=n['startSample'] for e,n in zip(events,events[1:]))
     for k in ('dialogue','premix','mix'):
@@ -40,20 +41,24 @@ def check_stems(events,stems):
 
 def check(play):
     import numpy as np
-    assert play.N==edit(1740) and play.events[-1]['text']=="He's following us."
+    assert play.N==edit(1740) and play.events[-2]['text']=="He's following us."
     for k in 'MG':
         assert not play.curves[k][:60,9:13].any()
     assert np.ptp(play.curves['R'][:22,9])>.55 and not play.curves['R'][22:60,9:13].any()
     assert set(play.cut[0]['visible'])=={'R'} and play.lenses[0][2]!=play.lenses[1][2]
     assert all('R' not in play.cut[f]['visible'] for f in range(edit(480),edit(1622)))
     assert [e['id'] for e in play.events]==('movers him follow remind agents nobody sofa scare price done '
-        'joking wasnt ten inch hardest there back boys see following').split()
+        'joking wasnt ten inch hardest there back boys see following getaway').split()
     line={e['id']:e for e in play.events}
     assert all('R' not in play.cut[f]['visible'] for k in ['wasnt','hardest','boys']
                for f in range(line[k]['start'],line[k]['end']))
     assert not any(play.row('M',f)[9:13].any() for f in range(line['wasnt']['start'],line['wasnt']['end']))
     assert play.curves['M'][492,13]>.65 and play.curves['M'][501,13]<0
     assert line['following']['startSample']==edit(1571)*1600
+    order=line['getaway']
+    assert order['speaker']=='M' and order['text']=="Good. Don't let us get away."
+    assert 1702<=order['start']<order['end']<=1768
+    assert np.ptp(play.curves['M'][order['start']:order['end'],9])>.4
     assert play.cut[-1]['visible']==list('MGR')
 
 def review(play,movie,reports):

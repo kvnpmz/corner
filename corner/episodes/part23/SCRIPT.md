@@ -100,4 +100,8 @@ report • Gus looks uphill, over Marv's shoulder.
 
 **G / following** He's following us.
 
-escort • Up the flight. The man has patiently kept his place in the queue with his cup and saucer. The sofa goes down one more step, by inches. He takes one light step. A tiny clink. Cut.
+escort • Up the flight. The man has patiently kept his place in the queue with his cup and saucer. Marv gives Gus one last order, all business.
+
+**M / getaway** Good. Don't let us get away.
+
+The sofa goes down one more step, by inches. The man takes one light step. A tiny clink. Cut.

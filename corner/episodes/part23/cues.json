@@ -364,7 +364,7 @@
         "R"
       ],
       "camera": "escort",
-      "action": "The easiest step of all"
+      "action": "One last order to Gus, one easy step and a clink"
     }
   ],
   "actions": [
@@ -623,10 +623,60 @@
     [
       "step",
       "M",
-      "almost",
-      1761,
+      "phrase",
+      "line.getaway.start",
       {
-        "strength": 0.44
+        "channels": "pitch yaw brow",
+        "keys": [
+          [
+            -3,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            -5,
+            -4,
+            0.28
+          ],
+          [
+            10,
+            -2,
+            -4,
+            0
+          ],
+          [
+            26,
+            -3,
+            -5,
+            0.03
+          ],
+          [
+            34,
+            -6,
+            -6,
+            0.25
+          ],
+          [
+            46,
+            -7,
+            -7,
+            0.38
+          ],
+          [
+            60,
+            -4,
+            -4,
+            0.08
+          ],
+          [
+            70,
+            0,
+            0,
+            0
+          ]
+        ]
       }
     ],
     [
