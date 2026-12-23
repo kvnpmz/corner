@@ -114,7 +114,8 @@ command = ["sh", "episodes/part917/run", "episodes/part917/clearance.py", "{mast
         for args in [("produce",917), ("iterate",917,"--notes","change the timing")]:
             result = self.run_cli("prompt", *args)
             self.assertEqual(result.returncode, 0, result.stdout)
-            for expected in ["PRODUCTION.md","DIRECTING.md","voices.json","craft.py","corner status 917"]:
+            for expected in ["CONTRACT.md", "DIRECTING.md", "voices.json", "craft.py",
+                             "corner status 917 --resume", "repo_map.py 917", "corner review 917 --speech"]:
                 self.assertIn(expected, result.stdout)
 
     def test_unstamped_16_is_historical_only(self):

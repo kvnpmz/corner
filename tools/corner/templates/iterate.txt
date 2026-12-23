@@ -1,1 +1,1 @@
-Continue Part {N} as one more Tier 1 iteration only. Apply these notes: {NOTES} Then re-render the candidate, refresh candidate.sha256, record findings in next/checks/review-notes.txt and stop at the gate. Do not promote, deliver or edit FILMMAKING.md or PLAN_NEXT.md.
+Continue Part {N} as one more Tier 1 iteration only. Apply these notes: {NOTES} Then re-render the candidate, refresh candidate.sha256, record findings in episodes/part{N}/checks/review-notes.txt and stop at the gate. Do not promote, deliver or edit FILMMAKING.md or PLAN_NEXT.md.

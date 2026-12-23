@@ -22,18 +22,18 @@ EXAMPLES = [
 TEMPLATES = {
     'plan': 'Plan The Corner Part {N}, following {ROOT}/PLAN_NEXT.md to the letter.',
     'produce': (
-        'Make The Corner Part {N} by following {ROOT}/next/PROMPT.md to the '
+        'Make The Corner Part {N} by following {ROOT}/episodes/part{N}/PROMPT.md to the '
         'letter, working autonomously until the checked full-resolution review '
         'candidate is ready, then stop for my explicit SHA-256 approval.'),
     'iterate': (
         'Continue Part {N} as one more Tier 1 iteration only. Apply these notes: '
         '{NOTES} Then re-render the candidate, refresh candidate.sha256, record '
-        'findings in next/checks/review-notes.txt and stop at the '
+        'findings in episodes/part{N}/checks/review-notes.txt and stop at the '
         'gate. Do not promote, deliver or edit FILMMAKING.md or '
         'PLAN_NEXT.md.'),
     'release': (
         'I approve Part {N} for release, SHA-256 {SHA}. Verify it, then complete '
-        'Tier 2 exactly as next/PROMPT.md specifies.'),
+        'Tier 2 exactly as episodes/part{N}/PROMPT.md specifies.'),
 }
 
 
@@ -124,24 +124,19 @@ def run(args, ctx):
     else:
         raise UsageError(f'unknown prompt kind: {kind}')
 
-    if kind in ('produce', 'iterate') :
-        setup = f'run corner fork {n} and ' if kind == 'produce' else ''
-        text += (f' After the required reads and Git check, {setup}follow DIRECTING.md. '
-                 f'Use next/cues.json from the first shot, corner build {n} prep after '
-                 f'take lock and corner direct {n} preview ID for changes. '
-                 'Follow PRODUCTION.md for the shared cast, voices.json, mix.py and craft.py. '
-                 f'Run corner status {n} --brief for the next step. Keep the shared checks and '
-                 'parallel movie pipeline. Inspect the workprint and the candidate evidence. '
-                 'Use episode hooks for custom staging, sound and tests.')
-        if kind == 'iterate':
-            text += ' Stop for my explicit approval naming the exact full candidate SHA-256.'
     if kind in ('produce', 'iterate'):
-        previous = Layout(ctx.project_root).film(n - 1)
-        if previous.is_file():
+        if kind == 'produce':
+            text += f' After the required reads and Git check, run corner fork {n}.'
+        text += (f' Use python3 -B repo_map.py {n} for this slot and corner status {n} --resume '
+                 f'after interruptions. Follow DIRECTING.md and CONTRACT.md for episodes/part{n}/cues.json, '
+                 'voices.json, craft.py and the movie pipeline. Inspect the workprint, candidate evidence and '
+                 f'corner review {n} --speech clips. State any listening limits.')
+        has_previous = Layout(ctx.project_root).film(n - 1).is_file()
+        if has_previous:
             text += (f' Run corner ratchet {n} on the checked candidate. Include any useful '
-                     'comparison in the existing review notes. Stop for explicit approval '
-                     'of the exact SHA-256.')
-    text = text.replace('next/', f'episodes/part{n}/')
+                     'comparison in the existing review notes.')
+        if kind == 'iterate' or has_previous:
+            text += ' Stop for explicit approval of the exact SHA-256.'
     summary = [text]
     extra_fields = []
     brief = Layout(ctx.project_root).next / 'PROMPT.md'

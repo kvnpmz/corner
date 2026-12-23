@@ -1,4 +1,4 @@
-Make The Corner Part {{N}} in /workspace/corner. Read this brief and FILMMAKING.md first. Before any other file read, read REPO_MAP.txt at the project root and use it to choose which file to open. The interview is complete. Use the workspace make-the-film skill autonomously through steps 1–4 and stop at a checked full-resolution review candidate. Reserve step 5 for the single release gate below. No intermediate approvals or chat retrieval.
+Make The Corner Part {{N}} in /workspace/corner. Start with this brief, FILMMAKING.md and REPO_MAP.txt. Use the map to choose relevant source files. After a fork, `python3 -B repo_map.py {{N}}` prints this episode's map. After an interruption, recover the current state with `corner status {{N}} --resume`. The interview is complete. Use the workspace make-the-film skill autonomously through steps 1–4 and stop at a checked full-resolution review candidate. Reserve step 5 for the single release gate below. No intermediate approvals or chat retrieval.
 
 # The Corner • Part {{N}}
 
