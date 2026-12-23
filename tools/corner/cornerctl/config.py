@@ -35,6 +35,7 @@ DEFAULTS = {
         'episodes_jsonl': str(TOOL_ROOT / 'metrics' / 'episodes.jsonl'),
         'goose_db': '~/.local/share/goose/sessions/sessions.db',
         'codex_dir': '~/.codex/sessions',
+        'claude_dir': '~/.claude/projects/-workspace',
         'codex_index': '~/.codex/session_index.jsonl',
         'goose_cutoff': '2026-12-12 22:00',
     },

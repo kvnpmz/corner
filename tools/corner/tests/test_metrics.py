@@ -87,6 +87,62 @@ prod = ["S_PROD"]
         self.assertEqual(deltas['prod_calls'], 0.0)
         self.assertEqual(deltas['poll_share'], 0.0)
 
+    def test_backend_duration_survives_sleep_and_multiple_rollouts(self):
+        path = next((self.tmp / 'codex').rglob(ROLLOUT_NAME))
+        path.write_text(path.read_text().replace('"task_complete"', '"task_complete","duration_ms":90000'))
+        second = SESSION_ID.replace('1', '2')
+        shutil.copy(path, path.with_name(path.name.replace(SESSION_ID, second)))
+        config = self.tmp / 'sessions.toml'
+        config.write_text(config.read_text().replace(f'"{SESSION_ID}"', json.dumps([SESSION_ID, second])))
+        _, data = self.run_json('metrics', '--episodes', '12')
+        ep = data['episodes']['12']['computed']
+        self.assertEqual(ep['prod_calls'], 8)
+        self.assertEqual(ep['prod_active_min'], 3)
+        self.assertEqual(ep['prod_turn_minutes'], [1.5, 1.5])
+        self.assertEqual(ep['backend_timed_turns'], 2)
+
+    def test_claude_restarts_blocks_cache_time_and_notification(self):
+        folder = self.tmp / 'claude'
+        folder.mkdir()
+        def row(at, role, content, **fields):
+            return dict(timestamp=at, type=role, message=dict(content=content, **fields))
+
+        def response(at, mid, stop='end_turn', blocks=None):
+            return row(at, 'assistant', blocks or [], model='opus', id=mid, stop_reason=stop,
+                       usage=dict(input_tokens=2, cache_creation_input_tokens=20,
+                                  cache_read_input_tokens=300, output_tokens=7,
+                                  output_tokens_details=dict(thinking_tokens=4)))
+
+        start = row(10, 'user', 'Make The Corner Part 12')
+        read = response(50, 'a', 'tool_use', [dict(type='tool_use', id='r', name='Read')])
+        result = row(2050, 'user', [dict(type='tool_result', tool_use_id='r', content='hello')])
+        one = [start, read, read, result, dict(timestamp=2051, type='system', subtype='compact_boundary'),
+               dict(row(2051, 'user', 'context'), isCompactSummary=True), response(2070, 'b')]
+        task = row(4100, 'user', [dict(type='tool_result', tool_use_id='j')])
+        task['toolUseResult'] = dict(backgroundTaskId='job')
+        two = [dict(start, timestamp=4000), task, response(4110, 'c'),
+               row(4300, 'user', '<task-notification><task-id>job</task-id>'), response(4306, 'd')]
+        for sid, events in [('first', one), ('second', two)]:
+            (folder / (sid + '.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in events))
+        (self.tmp / 'sessions.toml').write_text(
+            '[episodes.P12]\nsleep = [[50,2050]]\n[episodes.P12.sessions]\n'
+            'claude.prod = ["first", "second"]\ngoose.prod = ["S_PROD"]\n')
+        _, data = self.run_json('metrics', '--episodes', '12')
+        ep = data['episodes']['12']['computed']
+        self.assertEqual(ep['prod_calls'], 4)
+        self.assertEqual(ep['prod_input_tokens'], 1288)
+        self.assertEqual(ep['prod_cached_tokens'], 1200)
+        self.assertEqual(ep['cache_write_tokens'], 80)
+        self.assertEqual(ep['reasoning_tokens'], 16)
+        self.assertEqual(ep['prod_output_tokens'], 28)
+        self.assertEqual(ep['prod_turn_minutes'], [1, 5.1])
+        self.assertEqual(ep['read_text_bytes'], 5)
+        self.assertEqual(ep['compactions'], 1)
+        self.assertEqual(ep['human_msgs'], 1)
+        self.assertFalse(ep['review_gaps'])
+        _, data = self.run_json('metrics', '--discover', '12')
+        self.assertEqual(data['claude']['prod'], ['first', 'second'])
+
     def test_metrics_default_output_and_write(self):
         proc = self.run_cli('metrics', '--episodes', '12-12')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)

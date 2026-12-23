@@ -48,7 +48,7 @@ def load_sessions(conn):
             for r in rows]
 
 
-def load_window_data(conn, cutoff='2026-12-12 22:00'):
+def load_window_data(conn, cutoff='2026-12-12 22:00', session_ids=None):
     """Message timestamps and human-message counts for sessions since cutoff."""
     sessions = conn.execute(
         'select id, name, created_at, updated_at from sessions '
@@ -56,22 +56,27 @@ def load_window_data(conn, cutoff='2026-12-12 22:00'):
     ).fetchall()
     data = {}
     for sid, name, created_at, updated_at in sessions:
+        if session_ids is not None and sid not in session_ids:
+            continue
         rows = conn.execute(
-            'select created_timestamp, role, content_json from messages '
+            "select created_timestamp, role, case when role='user' then content_json end from messages "
             'where session_id=? order by created_timestamp, id', (sid,)
         ).fetchall()
         times = sorted({int(ct) for ct, _, _ in rows if ct is not None})
         human = []
+        kickoff = []
         for ct, role, content_json in rows:
             if role != 'user' or ct is None:
                 continue
             n = len(human_texts(content_json))
             if n:
                 human.append((int(ct), n))
+                if not kickoff:
+                    kickoff.append((ct, role, content_json))
         data[sid] = {
             'id': sid, 'name': name, 'created_at': created_at,
             'updated_at': updated_at, 'times': times, 'human': human,
-            'messages': rows,
+            'messages': kickoff,
         }
     return data
 

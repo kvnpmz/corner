@@ -1,6 +1,5 @@
 """metrics command: reproduce the measured baseline and report fresh numbers."""
 
-import datetime
 import json
 import re
 import time
@@ -9,14 +8,14 @@ from pathlib import Path
 
 from ..contract import Result
 from ..errors import FailError, UsageError, EnvError
-from ..sources import codex, goose
+from ..sources import claude, codex, goose
 from ..util import iso_utc, parse_minute
 
 NAME = 'metrics'
 HELP = 'baseline KPIs, discovery and --write'
 EXAMPLES = [
-    ('corner metrics --episodes 5-13', 'KPIs versus the baseline'),
-    ('corner metrics --episodes 13 --write', 'append the episode to metrics/episodes.jsonl'),
+    ('corner metrics --episodes 5-12', 'KPIs versus the baseline'),
+    ('corner metrics --episodes 25 --write', 'append the episode to metrics/episodes.jsonl'),
     ('corner metrics --discover 14', 'find the sessions of an episode'),
 ]
 
@@ -93,44 +92,101 @@ def _pct(value, base):
     return round((value - base) / float(base) * 100.0, 1)
 
 
+def _ids(section):
+    value = (section or {}).get('prod', [])
+    return [value] if isinstance(value, str) else value
+
+
+def _production(cfg, entry):
+    sessions = entry.get('sessions', {})
+    summaries, ids, seen = [], {}, set()
+    for backend in ('codex', 'claude'):
+        directory = cfg['metrics'][backend + '_dir']
+        for sid in _ids(sessions.get(backend)):
+            path = (codex.find_rollout(directory, sid) if backend == 'codex'
+                    else claude.find_transcript(directory, sid))
+            if not path:
+                raise EnvError(f'{backend} session missing or ambiguous: {sid}')
+            if str(path) in ids:
+                raise FailError(f'duplicate production session {sid}')
+            ids[str(path)] = sid
+            summary = (codex.summarize(path, cache_dir=cfg['limits']['cache_dir'])
+                       if backend == 'codex' else claude.summarize(path, seen))
+            if not summary['calls']:
+                raise FailError(f'no distinct usage records in {sid}')
+            summaries.append((backend, summary))
+    if not summaries:
+        raise FailError('no production sessions in sessions.toml')
+
+    # Only remove confirmed suspension intervals from wall-clock measurements.
+    # Do not subtract them a second time from backend durations.
+    try:
+        sleep = sorted((codex._dt(a), codex._dt(b)) for a, b in entry.get('sleep', []))
+    except (TypeError, ValueError):
+        raise FailError('invalid sleep intervals in sessions.toml') from None
+    if any(a is None or b is None or b <= a or (i and a < sleep[i-1][1])
+           for i, (a, b) in enumerate(sleep)):
+        raise FailError('expected non-overlapping sleep intervals in sessions.toml')
+
+    def excluded(a, b):
+        return sum(goose.overlap(a, b, x, y) for x, y in sleep)
+
+    def total(field):
+        return sum(s.get(field, 0) for _, s in summaries)
+
+    intervals = sorted((i for _, s in summaries for i in s['intervals']), key=lambda i: i[0])
+    durations = [seconds if seconds is not None else b-a-excluded(a, b)
+                 for a, b, seconds in intervals]
+    gaps = [[iso_utc(a), iso_utc(b)] for _, s in summaries for a, b in s.get('long_gaps', [])
+            if b-a-excluded(a, b) >= 900]
+    inp = total('input_tokens')
+    return dict(prod_session=list(ids.values())[0], prod_sessions=list(ids.values()),
+                backends=sorted({b for b, _ in summaries}),
+                models=sorted({m for _, s in summaries for m in s['models']}),
+                prod_calls=total('calls'), prod_input_M=round(inp / 1e6, 2),
+                prod_input_tokens=inp, prod_output_tokens=total('output_tokens'),
+                prod_cached_tokens=total('cached_tokens'), cache_write_tokens=total('cache_write_tokens'),
+                reasoning_tokens=total('reasoning_tokens'),
+                prod_cached_M=round(total('cached_tokens') / 1e6, 2),
+                prod_output_k=round(total('output_tokens') / 1000, 1),
+                prod_peak_ctx_k=round(max(s['peak_context'] for _, s in summaries) / 1000, 1),
+                prod_active_min=round(sum(durations) / 60, 1),
+                prod_turns=len(intervals), prod_turn_minutes=[round(d / 60, 1) for d in durations],
+                backend_timed_turns=sum(s is not None for _, _, s in intervals),
+                wall_minus_active_min=round((sum(b-a for a,b,_ in intervals)-sum(durations))/60, 1),
+                background_wait_min=round(total('waiting') / 60, 1),
+                incomplete=any(s['incomplete'] for _, s in summaries), review_gaps=gaps,
+                compactions=total('compactions'), poll_calls=total('poll_calls'),
+                poll_share=round(total('poll_tokens')/inp, 3) if inp else 0,
+                poll_input_M=round(total('poll_tokens') / 1e6, 2),
+                tool_calls=sum(sum(s['tool_calls'].values()) for _, s in summaries),
+                read_calls=total('read_calls'), read_text_bytes=total('read_bytes'),
+                read_input_M=round(total('read_tokens') / 1e6, 2))
+
+
 def compute_episode(cfg, cfg_toml, baseline, goose_data, merged, episode, now=None):
     key = f'P{episode}'
     entry = (cfg_toml.get('episodes') or {}).get(key)
     if not entry:
         raise FailError(f'no session mapping for part {episode} in sessions.toml')
-    sessions = entry.get('sessions') or {}
-    prod = (sessions.get('codex') or {}).get('prod')
-    if isinstance(prod, list):
-        prod = prod[0] if prod else None
-    if not prod:
-        raise FailError(f'no Codex production session for part {episode}')
-    rollout = codex.find_rollout(cfg['metrics']['codex_dir'], prod)
-    if not rollout:
-        raise EnvError(f'Codex rollout not found for session {prod}')
-    summary = codex.summarize(rollout, cache_dir=cfg['limits']['cache_dir'])
-    w0, w1 = _window_bounds(cfg_toml, episode, now=now)
-    window = goose.window_stats(goose_data, merged, w0, w1)
-
-    computed = {
-        'ep': key,
-        'prod_calls': summary['calls'],
-        'prod_input_M': round(summary['input_tokens'] / 1e6, 2),
-        'prod_active_min': int(round(summary['active_seconds'] / 60.0)),
-        'prod_turns': summary['turns'],
-        'prod_turn_minutes': summary['turn_minutes'],
-        'prod_cached_M': round(summary['cached_tokens'] / 1e6, 2),
-        'prod_output_k': int(round(summary['output_tokens'] / 1000.0)),
-        'prod_peak_ctx_k': int(round(summary['peak_context'] / 1000.0)),
-        'compactions': summary['compactions'],
-        'poll_share': round(summary['poll_share'], 3),
-        'poll_calls': summary['poll_calls'],
-        'poll_input_M': round(summary['poll_tokens'] / 1e6, 2),
-        'busy_h': window['busy_h'],
-        'human_msgs': window['human'],
-        'prod_session': prod,
-        'window_start': iso_utc(w0),
-        'window_end': iso_utc(w1),
-    }
+    computed = dict(ep=key, **_production(cfg, entry))
+    if key in cfg_toml.get('windows', {}):
+        # Keep the original all-workspace window method for the Dec 14 baseline only.
+        prod_times = [t for sid in _ids(entry['sessions'].get('goose'))
+                      for t in goose_data.get(sid, {}).get('times', [])]
+        # Close the last historical window instead of accumulating all future work.
+        end = max(prod_times)+1 if prod_times else now
+        w0, w1 = _window_bounds(cfg_toml, episode, now=end)
+        window = goose.window_stats(goose_data, merged, w0, w1)
+        computed.update(window_start=iso_utc(w0), window_end=iso_utc(w1), scope='workspace')
+    else:
+        prod = _ids(entry['sessions'].get('goose'))
+        data = {sid: goose_data[sid] for sid in prod if sid in goose_data}
+        if len(data) != len(prod):
+            raise EnvError(f'missing Goose session for {key}')
+        window = goose.window_stats(data, goose.merged_busy_intervals(data), 0, float('inf'))
+        computed['scope'] = 'production'
+    computed.update(busy_h=window['busy_h'], human_msgs=window['human'])
     base = _baseline_for(baseline, episode)
     base_poll = _baseline_poll(baseline, episode)
     deltas = {}
@@ -171,12 +227,13 @@ def _fmt_line(item):
     if 'poll_share' in d and d['poll_share'] is not None:
         poll_text += f" ({d['poll_share']:+.1f}%)"
     note = ' (baseline partial)' if item.get('baseline_partial') else ''
-    return (f"P{ep} calls {c['prod_calls']} ({d.get('prod_calls', 0):+.1f}%) "
-            f"input_M {c['prod_input_M']} ({d.get('prod_input_M', 0):+.1f}%) "
-            f"active_min {c['prod_active_min']} ({d.get('prod_active_min', 0):+.1f}%) "
-            f"busy_h {c['busy_h']:.2f} ({d.get('busy_h', 0):+.1f}%) "
-            f"human {c['human_msgs']} ({d.get('human_msgs', 0):+.1f}%) "
-            f"poll {poll_text}{note}")
+    warning = ' (partial)' if c['incomplete'] else ''
+    if c['review_gaps']:
+        warning += ' (review long gaps in --json)'
+    return (f"P{ep} calls {pair('prod_calls', 'd')} input_M {pair('prod_input_M', '.2f')} "
+            f"active_min {pair('prod_active_min', '.1f')} busy_h {pair('busy_h', '.2f')} "
+            f"human {pair('human_msgs', 'd')} poll {poll_text} reads ~{c['read_calls']} "
+            f"{','.join(c['models'] or c['backends'])}{note}{warning}")
 
 
 def compute_all(cfg, episodes):
@@ -185,9 +242,13 @@ def compute_all(cfg, episodes):
     bpath = Path(cfg['metrics']['baseline'])
     if bpath.is_file():
         baseline = json.loads(bpath.read_text())
+    ids = None
+    if not any(f'P{ep}' in cfg_toml.get('windows', {}) for ep in episodes):
+        ids = {sid for ep in episodes for sid in _ids(
+            cfg_toml.get('episodes', {}).get(f'P{ep}', {}).get('sessions', {}).get('goose'))}
     conn = goose.connect(cfg['metrics']['goose_db'])
     try:
-        data = goose.load_window_data(conn, cfg['metrics'].get('goose_cutoff', '2026-12-12 22:00'))
+        data = goose.load_window_data(conn, cfg['metrics'].get('goose_cutoff', '2026-12-12 22:00'), ids)
     finally:
         conn.close()
     merged = goose.merged_busy_intervals(data)
@@ -208,11 +269,11 @@ def _write_episodes(cfg, items):
 
 
 def _discover_match(text, n):
-    if not text:
+    if not text or text.startswith('You are labelling steps of your own earlier work'):
         return False
     if re.search(rf'(plan|make|produce|implement).*corner.*part\s*{n}\b', text, re.I):
         return True
-    if re.search(rf'corner[/\\]+part\s*{n}\b', text, re.I):
+    if re.search(rf'corner[/\\]+(?:episodes[/\\]+)?part\s*{n}\b', text, re.I):
         return True
     if re.search(rf'\bpart\s*{n}\b', text, re.I) and re.search(
             r'(PLAN_NEXT\.md|corner/part|part\s*%d\b.*PROMPT\.md)' % n, text, re.I):
@@ -228,15 +289,13 @@ def _discover(n, ctx):
     finally:
         conn.close()
     goose_groups = {'plan': [], 'prod': [], 'helper': []}
-    earliest = None
     for sid, entry in data.items():
         name = entry.get('name') or ''
         first = goose.first_human_text(entry)
+        if first.startswith('You are labelling steps of your own earlier work'):
+            continue
         if not (_discover_match(name, n) or _discover_match(first, n)):
             continue
-        created = entry.get('created_at') or ''
-        if created and (earliest is None or created < earliest):
-            earliest = created
         hay = (name + ' ' + first).lower()
         if 'plan' in hay or 'plan_next' in hay:
             goose_groups['plan'].append(sid)
@@ -263,58 +322,57 @@ def _discover(n, ctx):
                 codex_groups['prod'].append(sid)
             else:
                 codex_groups['helper'].append(sid)
-    for path in codex.recent_rollout_paths(cfg['metrics']['codex_dir'], hours=48)[:80]:
+    # Replayed Codex threads can start with a large context dump mentioning
+    # several films. Match the first turn to a mapped Goose production message.
+    times = [t for sid in goose_groups['prod'] for t, _ in data[sid]['human']]
+    claude_groups = {'plan': [], 'prod': [], 'helper': []}
+    for path in Path(cfg['metrics']['claude_dir']).glob('*.jsonl'):
+        first = claude.first_user_message(path)
+        if _discover_match(first, n):
+            key = 'plan' if first.lower().startswith('plan ') else (
+                'prod' if re.search(r'make |produce|implement|PROMPT\.md', first, re.I) else 'helper')
+            claude_groups[key].append(path.stem)
+    for path in Path(cfg['metrics']['codex_dir']).glob('**/rollout-*.jsonl'):
         sid = codex.session_id_from_path(path)
-        if sid in matched_ids:
-            continue
         first = codex.first_user_message(path)
-        if first and _discover_match(first, n):
-            matched_ids.add(sid)
+        if first.startswith('Conversation context from goose'):
+            with open(path, errors='replace') as stream:
+                for line in stream:
+                    if 'task_started' not in line:
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except ValueError:
+                        continue
+                    if row.get('payload', {}).get('type') == 'task_started':
+                        start = codex._dt(row.get('timestamp'))
+                        if start and any(abs(start-t) < 5 for t in times):
+                            codex_groups['prod'].append(sid)
+                        break
+        elif first and _discover_match(first, n) and sid not in matched_ids:
             low = first.lower()
             if 'plan_next' in low or 'planning session' in low or low.startswith('plan '):
                 codex_groups['plan'].append(sid)
-            elif ('implement' in low or 'make ' in low or 'produce' in low
-                  or 'prompt.md' in low):
+            elif ('implement' in low or 'make ' in low or 'produce' in low or 'prompt.md' in low):
                 codex_groups['prod'].append(sid)
             else:
                 codex_groups['helper'].append(sid)
 
-    for groups in (goose_groups, codex_groups):
-        for key in groups:
-            seen = []
-            for value in groups[key]:
-                if value not in seen:
-                    seen.append(value)
-            groups[key] = seen
-
-    lines = [f"discover P{n}"]
+    lines = [f'discover P{n} • check session IDs before saving']
     toml_lines = []
-    if earliest:
-        stamp = earliest[:16] if len(earliest) >= 16 else earliest
-        toml_lines.append('[windows]')
-        toml_lines.append(f'P{n} = "{stamp}"')
+    for backend, groups in [('goose', goose_groups), ('codex', codex_groups), ('claude', claude_groups)]:
+        toml_lines.append(f'[episodes.P{n}.sessions.{backend}]')
+        for key, vals in groups.items():
+            vals[:] = sorted(set(vals))
+            if vals:
+                value = vals[0] if backend == 'codex' and key == 'prod' and len(vals) == 1 else vals
+                toml_lines.append(f'{key} = ' + json.dumps(value))
+        if not any(groups.values()):
+            toml_lines.append(f'# no matching {backend} sessions')
         toml_lines.append('')
-    toml_lines.append(f'[episodes.P{n}.sessions.goose]')
-    for key in ('plan', 'prod', 'helper'):
-        vals = goose_groups[key]
-        if vals:
-            toml_lines.append(f'{key} = ' + json.dumps(vals))
-    if not any(goose_groups.values()):
-        toml_lines.append('# no matching Goose sessions')
-    toml_lines.append('')
-    toml_lines.append(f'[episodes.P{n}.sessions.codex]')
-    if codex_groups['prod']:
-        toml_lines.append(f'prod = "{codex_groups["prod"][0]}"')
-    for key in ('plan', 'helper'):
-        vals = codex_groups[key]
-        if vals:
-            toml_lines.append(f'{key} = ' + json.dumps(vals))
-    if not any(codex_groups.values()):
-        toml_lines.append('# no matching Codex sessions')
-
     lines.extend(toml_lines)
     lines.append('paste the TOML block into ' + str(cfg['metrics']['sessions']))
-    data_out = {'episode': n, 'goose': goose_groups, 'codex': codex_groups,
+    data_out = {'episode': n, 'goose': goose_groups, 'codex': codex_groups, 'claude': claude_groups,
                 'toml': '\n'.join(toml_lines)}
     return Result(cmd=NAME, episode=n, summary=lines, data=data_out,
                   max_lines=ctx.cfg['limits']['metrics_lines'])

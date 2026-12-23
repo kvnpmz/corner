@@ -84,3 +84,31 @@ plan = ["01a276b5-93aa-7be0-be4d-9f53e8e239bb"]
 [episodes.P12.sessions.goose]
 plan = ["20261214_41"]
 prod = ["20261214_42"]
+
+# Overlapping productions use mapped Goose sessions, never global windows.
+[episodes.P20.sessions]
+goose.prod = ["20261221_12"]
+codex.prod = ["01a2973f-7b16-7833-91f6-d85f170c3ecf", "01a298ac-212a-76a2-be98-51c2cb4e9b71"]
+
+[episodes.P21.sessions]
+goose.prod = ["20261221_15"]
+codex.prod = ["01a298c4-fae2-7bb2-8499-4afb0bd9bcf7", "01a29b4b-264c-7793-acfa-3613ab9174bc"]
+
+[episodes.P22.sessions]
+goose.prod = ["20261222_12"]
+codex.prod = ["01a29ef7-8d56-7581-b486-5e12e5e90a38"]
+
+[episodes.P23.sessions]
+goose.prod = ["20261222_13"]
+codex.prod = ["01a29ef7-a4f3-78a1-bd90-e9ebd7120f69"]
+
+[episodes.P24.sessions]
+goose.prod = ["20261222_15"]
+codex.prod = ["01a29f09-2513-7e03-95bc-8c6170378014"]
+
+[episodes.P25]
+# Machine-wide silence during the rehearsal tool call. Bounds are transcript timestamps.
+sleep = [["2026-12-22T21:52:53.823Z", "2026-12-23T02:09:06.507Z"]]
+[episodes.P25.sessions]
+goose.prod = ["20261222_20"]
+claude.prod = ["7fcf2582-b5c4-4f10-bc96-3aea81bbb43d", "00312cf5-37f6-46db-a9f7-9a3ad1309065"]

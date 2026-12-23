@@ -113,6 +113,7 @@ sessions = "{self.tmp / 'sessions.toml'}"
 episodes_jsonl = "{self.tmp / 'episodes.jsonl'}"
 goose_db = "{self.tmp / 'goose.db'}"
 codex_dir = "{self.tmp / 'codex'}"
+claude_dir = "{self.tmp / 'claude'}"
 codex_index = "{self.tmp / 'codex_index.jsonl'}"
 goose_cutoff = "2026-12-12 22:00"
 

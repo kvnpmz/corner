@@ -1,1 +1,1 @@
-"""Codex rollout parsing and metric helpers."""
+"""Backend session records and read-only Goose message metadata."""

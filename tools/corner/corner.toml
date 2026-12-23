@@ -24,6 +24,7 @@ sessions = "/workspace/tools/corner/metrics/sessions.toml"
 episodes_jsonl = "/workspace/tools/corner/metrics/episodes.jsonl"
 goose_db = "/root/.local/share/goose/sessions/sessions.db"
 codex_dir = "/root/.codex/sessions"
+claude_dir = "/root/.claude/projects/-workspace"
 codex_index = "/root/.codex/session_index.jsonl"
 goose_cutoff = "2026-12-12 22:00"
 

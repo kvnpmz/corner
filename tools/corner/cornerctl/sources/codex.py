@@ -6,6 +6,7 @@ import glob
 import json
 import os
 import re
+import tempfile
 from pathlib import Path
 
 POLL_RE = re.compile(
@@ -42,8 +43,9 @@ def classify_command(text):
 
 def find_rollout(codex_dir, session_id):
     root = Path(os.path.expanduser(str(codex_dir)))
-    matches = list(root.glob(f'**/*{session_id}*.jsonl'))
-    return str(matches[0]) if matches else None
+    matches = [p for p in root.glob('**/rollout-*.jsonl')
+               if session_id_from_path(p).startswith(session_id)]
+    return str(matches[0]) if len(matches) == 1 else None
 
 
 def session_id_from_path(path):
@@ -128,6 +130,13 @@ def _dt(text):
         return None
 
 
+def read_command(text):
+    """Approximate source reads separately from broad topic classification."""
+    return bool(re.search(r"""(?:^|[;&`'"\n(])\s*(?:rg|grep|cat|sed|head|tail|ls|wc|corner inspect)\b"""
+                          r'|\b(?:read_file|read_text)\b', text or '')) and not re.search(
+                              r'\bcat\s*>|apply_patch|write_text', text or '')
+
+
 def parse_rollout(path):
     """Parse one rollout into the metric summary used by metrics and status."""
     calls = {}
@@ -135,7 +144,10 @@ def parse_rollout(path):
     token_records = []
     turns = []
     cur_start = None
-    start_ts = None
+    models = set()
+    reads = read_bytes = reasoning = writes = 0
+    last_read = False
+    read_tokens = 0
     tool_calls = collections.Counter()
     compactions = 0
     first_user = None
@@ -160,13 +172,15 @@ def parse_rollout(path):
 
             if typ == 'event_msg' and ptype == 'task_started':
                 cur_start = ts_epoch
-                start_ts = cur_start
+                last_out, last_read = None, False
                 last_event = 'task_started'
-            elif typ == 'event_msg' and ptype == 'task_complete':
+            elif typ == 'event_msg' and ptype in ('task_complete', 'turn_aborted'):
                 if cur_start is not None and ts_epoch is not None:
-                    turns.append((cur_start, ts_epoch))
+                    ms = payload.get('duration_ms')
+                    seconds = ms / 1000 if isinstance(ms, (int, float)) and ms >= 0 else None
+                    turns.append((cur_start, ts_epoch, seconds))
                 cur_start = None
-                last_event = 'task_complete'
+                last_event = ptype
             elif typ == 'event_msg' and ptype == 'item_completed':
                 item = payload.get('item') or {}
                 if item.get('type') == 'UserMessage' and first_user is None:
@@ -196,11 +210,25 @@ def parse_rollout(path):
                     poll = is_poll
                 tool_calls[cat] += 1
                 last_out = (cat, poll)
+                last_read = not poll and read_command(text)
+                if last_read:
+                    reads += 1
+                    output = payload.get('output', '')
+                    if isinstance(output, list):
+                        output = ''.join(c.get('text', '') for c in output if isinstance(c, dict))
+                    read_bytes += len(str(output).encode())
             elif typ == 'token_usage_record':
                 usage = payload.get('usage') or {}
                 inp = int(usage.get('input_tokens', 0) or 0)
                 cached = int(usage.get('cached_input_tokens', 0) or 0)
                 out = int(usage.get('output_tokens', 0) or 0)
+                if payload.get('model'):
+                    models.add(payload['model'])
+                reasoning += int(usage.get('reasoning_output_tokens') or 0)
+                writes += int(usage.get('cache_write_input_tokens') or 0)
+                if last_read:
+                    read_tokens += inp
+                last_read = False
                 if last_out is None:
                     attr, poll = 'prompt', False
                 else:
@@ -237,12 +265,17 @@ def parse_rollout(path):
     for inp, _cached, _out, cat, _poll in token_records:
         attr[cat][0] += 1
         attr[cat][1] += inp
-    active = sum(b - a for a, b in turns)
-    turn_minutes = [round((b - a) / 60.0) for a, b in turns]
+    durations = [s if s is not None else b-a for a, b, s in turns]
+    active = sum(durations)
+    turn_minutes = [round(s / 60, 1) for s in durations]
     last_cmd = ' '.join((last_tool_call or '').split())[:120]
 
     return {
         'path': str(path),
+        'intervals': turns, 'models': sorted(models),
+        'read_calls': reads, 'read_bytes': read_bytes, 'read_tokens': read_tokens,
+        'reasoning_tokens': reasoning, 'cache_write_tokens': writes,
+        'incomplete': cur_start is not None,
         'calls': len(token_records),
         'input_tokens': total_in,
         'input_M': round(total_in / 1e6, 2),
@@ -276,7 +309,7 @@ def summarize(path, cache_dir=None):
         try:
             st = os.stat(path)
             safe = re.sub(r'[^A-Za-z0-9_.-]', '_', Path(path).name)
-            cache_path = Path(cache_dir) / f'{safe}.{st.st_mtime_ns}.{st.st_size}.json'
+            cache_path = Path(cache_dir) / f'v2.{safe}.{st.st_mtime_ns}.{st.st_size}.json'
             if cache_path.is_file():
                 with open(cache_path, 'r') as fh:
                     return json.load(fh)
@@ -286,10 +319,9 @@ def summarize(path, cache_dir=None):
     if cache_path is not None:
         try:
             cache_path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = cache_path.with_suffix('.tmp')
-            with open(tmp, 'w') as fh:
+            with tempfile.NamedTemporaryFile('w', dir=cache_path.parent, delete=False) as fh:
                 json.dump(summary, fh)
-            os.replace(tmp, cache_path)
+            os.replace(fh.name, cache_path)
         except OSError:
             pass
     return summary
