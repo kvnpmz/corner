@@ -22,12 +22,13 @@ EXAMPLES = [
     ('corner direct 18 actor M', 'shots, speech and beats'),
     ('corner direct 18 compile', 'write performance and edit from locked takes'),
     ('corner direct 18 preview reply', 'prep if needed and render an action or shot'),
+    ('corner direct 18 rehearse 0,14,55', 'render 1–12 compiled frames without a mix'),
 ]
 
 
 def add_arguments(parser):
     parser.add_argument('episode', nargs='?', type=int)
-    parser.add_argument('verb', choices=('actions', 'takes', 'take', 'check', 'shot', 'actor', 'compile', 'preview'))
+    parser.add_argument('verb', choices=('actions', 'takes', 'take', 'check', 'shot', 'actor', 'compile', 'preview', 'rehearse'))
     parser.add_argument('target', nargs='?', metavar='ID')
     parser.add_argument('--wait', type=int)
     parser.add_argument('--detach', action='store_true')
@@ -58,7 +59,10 @@ def movie_command(mode, *args):
 
 def run(args, ctx):
     n, mode, key = args.episode, args.verb, args.target
-    if bool(key) != (mode in ('actor', 'shot', 'preview', 'take')) or (key and not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9-]*', key)):
+    if mode == 'rehearse':
+        if not re.fullmatch(r'[0-9]{1,6}(?:,[0-9]{1,6}){0,11}', key or ''):
+            raise UsageError('supply 1–12 comma-separated frame numbers')
+    elif bool(key) != (mode in ('actor', 'shot', 'preview', 'take')) or (key and not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9-]*', key)):
         raise UsageError('supply one ID for shot, actor, take or preview only')
     if mode == 'actions':
         engine = ctx.project_root / 'engine'
@@ -79,19 +83,40 @@ def run(args, ctx):
     wiring(layout)
     if mode in ('take', 'takes'):
         return takes(layout, n, key)
-    if mode in ('compile', 'preview'):
+    if mode in ('compile', 'preview', 'rehearse'):
         if (layout.release / 'approval.json').exists() or (layout.next/'release/approval.json').exists():
             raise RefusedError('episode already approved')
-        command = (['sh', 'next/run', 'next/prepare.py'] if mode == 'compile'
-                   else movie_command('beat', key))
+        if mode == 'compile':
+            command = ['sh', 'next/run', 'next/prepare.py']
+            artifact = layout.next / 'direction.json'
+        elif mode == 'rehearse':
+            command = ['sh', 'next/run', '-m', 'cornerctl.previews', key]
+            artifact = layout.next / f'work/detail/rehearse-{key}.png'
+        else:
+            command = movie_command('beat', key)
+            artifact = layout.next / f'work/detail/{key}.mp4'
         label = mode if not key else f'{mode} {key}'
         result = run_job_command(ctx, n, NAME, label, command, args.wait,
                                  detach=args.detach, dry_run=args.dry_run)
         if result.code == 0 and not args.dry_run and ('state', 'running') not in result.extra_fields:
-            artifact = layout.next / (f'work/detail/{key}.mp4' if key else 'direction.json')
             if not artifact.is_file():
                 raise FailError(f'missing {artifact.name}, check the fork wiring')
             result.artifacts[mode] = str(artifact)
+            if mode == 'rehearse':
+                result.summary.insert(0, f'Sheet {artifact}')
+            if mode == 'preview':
+                from .. import motion
+                from ..util import sha256_file
+                sheet = artifact.with_suffix('.preview.png')
+                path = artifact.with_suffix('.preview.json')
+                if not sheet.is_file() or not path.is_file():
+                    raise FailError('missing preview sheet or report, rerun preview')
+                report = json.loads(path.read_bytes())
+                if report['sha256'] != sha256_file(artifact):
+                    raise FailError('preview changed, rerun preview')
+                result.artifacts.update(sheet=str(sheet), motion=str(path))
+                result.data = dict(result.data or {}, preview_report=report)
+                result.summary[:0] = [f'Sheet {sheet}', *[motion.describe(r) for r in report['motion'][:4]]]
         return result
     data = query(ctx, ['-c', 'import directed,sys; directed.main(*sys.argv[1:])', mode] +
                  ([key] if key else []), ctx.project_root / 'engine')

@@ -17,6 +17,9 @@ EXAMPLES = [
     ('corner review 18 --changes --compare previous', 'changed ranges and shots against an archive'),
     ('corner review 18 --shot table --sheet', 'start, middle and last frame'),
     ('corner review 18 --frames 2,10,20 --crop 60,120,240,240', 'numbered crop sheet'),
+    ('corner review 18 --frame 42', 'one native-size PNG, no overlay'),
+    ('corner review 18 --frames 30:55:2 --sheet', 'every other frame, exclusive end'),
+    ('corner review 18 --jitter --sheet', 'inspect rapid reversals across the edit'),
     ('corner review 18 --motion --sheet', 'motion extrema with adjacent frames'),
     ('corner review 18 --speech', 'dialogue flags and long pauses with local WAV clips'),
     ('corner review 18 --line hook', 'check even an unflagged performance'),
@@ -31,7 +34,9 @@ def add_arguments(parser):
     for flag in ('overview', 'motion', 'changes', 'contacts'):
         modes.add_argument('--' + flag, action='store_true')
     modes.add_argument('--shot', metavar='ID')
-    modes.add_argument('--frames', metavar='F,...')
+    modes.add_argument('--frames', metavar='F,...', help='frame numbers or START:END[:STEP]')
+    modes.add_argument('--frame', type=int, help='one native-size PNG')
+    modes.add_argument('--jitter', action='store_true', help='advisory screen motion by shot')
     modes.add_argument('--speech', action='store_true', help='extract flagged dialogue and long pauses')
     modes.add_argument('--line', metavar='ID', help='extract one dialogue line by ID')
     parser.add_argument('--events', help='contact/event JSON with frame numbers')
@@ -51,8 +56,29 @@ def _numbers(value):
 def _samples(args, clip):
     if args.events and not args.contacts:
         raise UsageError('--events requires --contacts')
+    if args.frame is not None:
+        return [args.frame]
     if args.frames is not None:
-        return _numbers(args.frames)
+        if ':' not in args.frames:
+            return _numbers(args.frames)
+        parts = _numbers(args.frames.replace(':', ','))
+        if (len(parts) not in (2, 3) or not 0 <= parts[0] < parts[1] <= clip.count
+                or (len(parts) == 3 and parts[2] <= 0)):
+            raise UsageError('expected START:END[:STEP] within the movie, positive step')
+        return list(range(*parts))
+    if args.jitter:
+        if args.dry_run:
+            clip.lines.append('Planned motion scan • samples require a decode')
+            return []
+        from .. import motion
+        rows = motion.scan(clip.path, clip.shots.values(), 0, clip.count, clip.fps)
+        clip.unchanged()
+        clip.data['jitter'] = rows
+        ranked = sorted(rows, key=lambda row: -row['peak_reversals'])
+        clip.lines.append('Screen motion at 720 px width • rapid reversals may be intentional')
+        clip.lines.extend(motion.describe(r) for r in ranked[:5])
+        return [i for r in ranked if r['inspect']
+                for i in range(max(r['start'], r['peak_frame']-5), min(r['end'], r['peak_frame']+2))]
     if args.shot is not None:
         shot = clip.shots.get(args.shot)
         if not shot:
@@ -104,11 +130,11 @@ def _pages(clip, frames):
         clip.lines.append('Pages beside checks • ' + ', '.join(list(found)[:6])[:180])
 
 
-def _sheet(clip, frames, region, dry_run):
+def _sheet(clip, frames, region, dry_run, full=False):
     if not frames:
         clip.lines.append('No selected frames to extract')
         return
-    filters = ['select=' + '+'.join(f'eq(n\\,{f})' for f in frames)]
+    crop = None
     if region is not None:
         crop = _numbers(region)
         if len(crop) != 4 or min(crop) < 0 or min(crop[2:]) < 1:
@@ -121,24 +147,15 @@ def _sheet(clip, frames, region, dry_run):
             size = json.loads(probe)['streams'][0]
             if x + w > size['width'] or y + h > size['height']:
                 raise UsageError('crop falls outside the video')
-        filters.append(f'crop={w}:{h}:{x}:{y}:exact=1')
         clip.data['crop'] = crop
-    filters.append('scale=360:360:force_original_aspect_ratio=decrease')
-    filters += [f"drawtext=text={f}:x=4:y=4:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.8:"
-                f"enable='eq(n,{i})'" for i, f in enumerate(frames)]
-    columns = min(4, len(frames))
-    filters.append(f'tile={columns}x{(len(frames) + columns - 1) // columns}:nb_frames={len(frames)}:padding=2')
-    vf = ','.join(filters)
+    vf = movie.sheet_filter(frames, crop=crop, full=full)
     key = hashlib.sha256(vf.encode()).hexdigest()[:12]
     dest = clip.destination('work/comparisons', f'review-{clip.sha[:12]}-{key}.png')
-    clip.files['sheet'] = clip.rel(dest)
-    clip.lines.append(('Planned sheet ' if dry_run else 'Sheet ') + clip.rel(dest))
+    clip.files['frame' if full else 'sheet'] = clip.rel(dest)
+    clip.lines.append(('Planned ' if dry_run else '') + ('Frame ' if full else 'Sheet ') + clip.rel(dest))
     if dry_run:
         return
-    png = movie.ffmpeg(clip.path, ['-vf', vf, '-frames:v', '1', '-threads:v', '1', '-c:v', 'png',
-                                   '-f', 'image2pipe', '-'])
-    if not png.startswith(b'\x89PNG'):
-        raise RefusedError('could not extract selected frames')
+    png = movie.extract_png(clip.path, vf)
     clip.unchanged()
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=dest.parent) as tmp:
@@ -174,6 +191,6 @@ def run(args, ctx):
     if frames:
         clip.lines.append(f'Samples {args.page}/{pages} • ' + ', '.join(f'{f} {ids[f]}' for f in frames)[:240])
         _pages(clip, frames)
-    if args.sheet or args.crop is not None:
-        _sheet(clip, frames, args.crop, args.dry_run)
+    if args.sheet or args.crop is not None or args.frame is not None:
+        _sheet(clip, frames, args.crop, args.dry_run, full=args.frame is not None)
     return Result(NAME, args.episode, summary=clip.lines, data=clip.data, artifacts=clip.files)

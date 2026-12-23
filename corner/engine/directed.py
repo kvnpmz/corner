@@ -303,10 +303,14 @@ def preview(key):
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         movie = Path(tmp) / "preview.mp4"
         render_movie(play, movie, 360, 0, first, end, HERE / "audio/mix.wav", mode="clip", production=True)
+        from cornerctl.previews import sidecars
+        sheet, report = sidecars(movie, first, end, play.shots)
         load()
         require(source == binding(), key, "changed during preview, retry")
-        movie.replace(out)
+        publish(out.parent, {f"{key}.preview.png": sheet, f"{key}.preview.json": report,
+                             out.name: movie.read_bytes()})
     print(f"PASS {out} [{first},{end})")
+    print(f"PASS sheet {out.with_suffix('.preview.png')}")
 
 
 def inspect(mode, key=None):

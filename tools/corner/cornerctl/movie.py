@@ -64,6 +64,29 @@ def ffmpeg(movie, options):
     return result.stdout
 
 
+def sheet_filter(frames, *, offset=0, crop=None, full=False):
+    """Use absolute labels even when the file is a short excerpt."""
+    filters = ['select=' + '+'.join(f'eq(n\\,{f-offset})' for f in frames)]
+    if crop:
+        x, y, w, h = crop
+        filters.append(f'crop={w}:{h}:{x}:{y}:exact=1')
+    if not full:
+        filters.append('scale=360:360:force_original_aspect_ratio=decrease')
+        filters += [f"drawtext=text={f}:x=4:y=4:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.8:"
+                    f"enable='eq(n,{i})'" for i, f in enumerate(frames)]
+        columns = min(4, len(frames))
+        filters.append(f'tile={columns}x{(len(frames)+columns-1)//columns}:nb_frames={len(frames)}:padding=2')
+    return ','.join(filters)
+
+
+def extract_png(path, vf):
+    png = ffmpeg(path, ['-vf', vf, '-frames:v', '1', '-threads:v', '1', '-c:v', 'png',
+                        '-f', 'image2pipe', '-'])
+    if not png.startswith(b'\x89PNG'):
+        raise RefusedError('could not extract selected frames')
+    return png
+
+
 def _framehash(path, sha, cache):
     """Cache only FFmpeg's hash list. Recompute shot mapping on each review."""
     options = ['-map', '0:v:0', '-map', '0:a:0?', '-fps_mode:v', 'passthrough',
@@ -153,6 +176,7 @@ class Movie:
         board = read(self.board)
         self.shots = shots(board)
         self.count = board['frames']
+        self.fps = board.get('fps', 30)
         paths = ([self.root / args.checks] if args.checks else
                  [self.path.with_suffix('') / 'checks.json',
                   self.path.parent / 'checks' / 'checks.json',
