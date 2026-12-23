@@ -1,0 +1,331 @@
+{
+ "frames": 1687,
+ "figures": {
+  "I": {
+   "frames": 587,
+   "worst": {
+    "sole": [
+     -0.0,
+     0
+    ],
+    "join": [
+     0.0,
+     0
+    ],
+    "zero": [
+     0.0,
+     0
+    ],
+    "duplicates": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "G": {
+   "frames": 1131,
+   "worst": {
+    "sole": [
+     -0.0,
+     0
+    ],
+    "join": [
+     0.0,
+     0
+    ],
+    "zero": [
+     0.0,
+     0
+    ],
+    "duplicates": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "M": {
+   "frames": 1063,
+   "worst": {
+    "sole": [
+     -0.0,
+     0
+    ],
+    "join": [
+     0.0,
+     0
+    ],
+    "zero": [
+     0.0,
+     0
+    ],
+    "duplicates": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "D": {
+   "frames": 289,
+   "worst": {
+    "sole": [
+     -0.0,
+     213
+    ],
+    "join": [
+     0.0,
+     213
+    ],
+    "zero": [
+     0.0,
+     213
+    ],
+    "duplicates": [
+     0.0,
+     213
+    ]
+   }
+  }
+ },
+ "skipped": {},
+ "pairs": 5287,
+ "problems": [
+  {
+   "kind": "crossing",
+   "frame": 814,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0053137,
+   "hit": {
+    "count": 80,
+    "depth": 0.0053137,
+    "at": [
+     -0.1711,
+     0.8887,
+     0.347
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 815,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0055362,
+   "hit": {
+    "count": 88,
+    "depth": 0.0055362,
+    "at": [
+     -0.1291,
+     0.9074,
+     0.3294
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 816,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0082887,
+   "hit": {
+    "count": 92,
+    "depth": 0.0082887,
+    "at": [
+     -0.1179,
+     0.9174,
+     0.3274
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 817,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0084415,
+   "hit": {
+    "count": 44,
+    "depth": 0.0084415,
+    "at": [
+     -0.1087,
+     0.929,
+     0.3246
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 818,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0071208,
+   "hit": {
+    "count": 48,
+    "depth": 0.0071208,
+    "at": [
+     -0.1075,
+     0.9417,
+     0.3212
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 819,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.009645,
+   "hit": {
+    "count": 48,
+    "depth": 0.009645,
+    "at": [
+     -0.0914,
+     0.9549,
+     0.3171
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 820,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0093173,
+   "hit": {
+    "count": 72,
+    "depth": 0.0093173,
+    "at": [
+     -0.0696,
+     0.9677,
+     0.3122
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 822,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0050768,
+   "hit": {
+    "count": 56,
+    "depth": 0.0050768,
+    "at": [
+     -0.0542,
+     0.9916,
+     0.304
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 823,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0055445,
+   "hit": {
+    "count": 52,
+    "depth": 0.0055445,
+    "at": [
+     -0.0392,
+     1.001,
+     0.2989
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 827,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0225084,
+   "hit": {
+    "count": 54,
+    "depth": 0.0225084,
+    "at": [
+     0.0626,
+     1.0154,
+     0.2905
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 828,
+   "first": "G hands",
+   "second": "card",
+   "value": 0.0056959,
+   "hit": {
+    "count": 44,
+    "depth": 0.0056959,
+    "at": [
+     -0.0434,
+     0.9918,
+     0.292
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   },
+   "allow": 0.005
+  },
+  {
+   "kind": "crossing",
+   "frame": 897,
+   "first": "I hands",
+   "second": "glass rim",
+   "value": 0.0174835,
+   "hit": {
+    "count": 72,
+    "depth": 0.0174835,
+    "at": [
+     -0.2698,
+     0.9044,
+     0.4239
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   },
+   "allow": 0.0
+  }
+ ],
+ "seconds": 28.15,
+ "workers": 6,
+ "findings": [
+  "frames 814-820: G hands and card overlap 9.6 mm, 48 edge crossings, deepest at (-0.091, 0.955, 0.317), over the 5.0 mm allowed, worst at 819",
+  "frames 822-823: G hands and card overlap 5.5 mm, 52 edge crossings, deepest at (-0.039, 1.001, 0.299), over the 5.0 mm allowed, worst at 823",
+  "frames 827-828: G hands and card overlap 22.5 mm, 54 edge crossings, deepest at (0.063, 1.015, 0.290), over the 5.0 mm allowed, worst at 827",
+  "frame 897: I hands and glass rim overlap 17.5 mm, 72 edge crossings, deepest at (-0.270, 0.904, 0.424)"
+ ],
+ "headline": "3070 figure frames over 1687 frames, 5287 declared pair checks, widest join 0.00 mm, lowest sole 0.00 mm above the floor, 28.1 s on 6 workers",
+ "units": "m"
+}

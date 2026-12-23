@@ -1,0 +1,107 @@
+{
+ "frames": 50,
+ "figures": {
+  "M": {
+   "frames": 50,
+   "worst": {
+    "sole": [
+     -0.004,
+     300
+    ],
+    "join": [
+     0.0,
+     280
+    ],
+    "zero": [
+     0.0,
+     280
+    ],
+    "duplicates": [
+     0.0,
+     280
+    ]
+   }
+  }
+ },
+ "skipped": {},
+ "pairs": 0,
+ "problems": [
+  {
+   "kind": "sole",
+   "frame": 300,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 301,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 302,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 303,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 304,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 305,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 306,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 307,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 308,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 309,
+   "first": "M",
+   "second": "",
+   "value": -0.004
+  }
+ ],
+ "seconds": 0.45,
+ "workers": 6,
+ "findings": [
+  "frames 300-309 M shoes and floor: sole 4.0 mm below the floor, worst at 300"
+ ],
+ "headline": "50 figure frames over 50 frames, 0 declared pair checks, widest join 0.00 mm, lowest sole 4.0 mm below the floor, 0.5 s on 6 workers",
+ "units": "m"
+}

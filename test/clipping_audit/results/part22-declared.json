@@ -1,0 +1,58 @@
+{
+ "frames": 1562,
+ "figures": {
+  "M": {
+   "frames": 1562,
+   "worst": {
+    "sole": [
+     -0.0014194,
+     624
+    ],
+    "join": [
+     0.0,
+     0
+    ],
+    "zero": [
+     0.0,
+     0
+    ],
+    "duplicates": [
+     0.0,
+     0
+    ]
+   }
+  }
+ },
+ "skipped": {},
+ "pairs": 876,
+ "problems": [
+  {
+   "kind": "sole",
+   "frame": 623,
+   "first": "M",
+   "second": "",
+   "value": -0.0005891
+  },
+  {
+   "kind": "sole",
+   "frame": 624,
+   "first": "M",
+   "second": "",
+   "value": -0.0014194
+  },
+  {
+   "kind": "sole",
+   "frame": 625,
+   "first": "M",
+   "second": "",
+   "value": -0.0013901
+  }
+ ],
+ "seconds": 15.6,
+ "workers": 6,
+ "findings": [
+  "frames 623-625 M shoes and floor: sole 1.4 mm below the floor, worst at 624"
+ ],
+ "headline": "1562 figure frames over 1562 frames, 876 declared pair checks, widest join 0.00 mm, lowest sole 1.4 mm below the floor, 15.6 s on 6 workers",
+ "units": "m"
+}

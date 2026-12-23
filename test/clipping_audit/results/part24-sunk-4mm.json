@@ -1,0 +1,184 @@
+{
+ "frames": 50,
+ "figures": {
+  "I": {
+   "frames": 11,
+   "worst": {
+    "sole": [
+     -0.0,
+     280
+    ],
+    "join": [
+     0.0,
+     280
+    ],
+    "zero": [
+     0.0,
+     280
+    ],
+    "duplicates": [
+     0.0,
+     280
+    ]
+   }
+  },
+  "G": {
+   "frames": 50,
+   "worst": {
+    "sole": [
+     -0.004,
+     300
+    ],
+    "join": [
+     0.0,
+     280
+    ],
+    "zero": [
+     0.0,
+     280
+    ],
+    "duplicates": [
+     0.0,
+     280
+    ]
+   }
+  },
+  "M": {
+   "frames": 50,
+   "worst": {
+    "sole": [
+     -0.0,
+     280
+    ],
+    "join": [
+     0.0,
+     280
+    ],
+    "zero": [
+     0.0,
+     280
+    ],
+    "duplicates": [
+     0.0,
+     280
+    ]
+   }
+  },
+  "D": {
+   "frames": 11,
+   "worst": {
+    "sole": [
+     -0.0,
+     280
+    ],
+    "join": [
+     0.0,
+     280
+    ],
+    "zero": [
+     0.0,
+     280
+    ],
+    "duplicates": [
+     0.0,
+     280
+    ]
+   }
+  }
+ },
+ "skipped": {},
+ "pairs": 233,
+ "problems": [
+  {
+   "kind": "sole",
+   "frame": 300,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 301,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 302,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 303,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 304,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 305,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 306,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 307,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 308,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 309,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 310,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  },
+  {
+   "kind": "sole",
+   "frame": 311,
+   "first": "G",
+   "second": "",
+   "value": -0.004
+  }
+ ],
+ "seconds": 1.0,
+ "workers": 6,
+ "findings": [
+  "frames 300-311 G shoes and floor: sole 4.0 mm below the floor, worst at 300"
+ ],
+ "headline": "122 figure frames over 50 frames, 233 declared pair checks, widest join 0.00 mm, lowest sole 4.0 mm below the floor, 1.0 s on 6 workers",
+ "units": "m"
+}

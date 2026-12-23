@@ -1,0 +1,76 @@
+{
+ "frames": 1800,
+ "figures": {
+  "R": {
+   "frames": 284,
+   "worst": {
+    "sole": [
+     -0.0,
+     1783
+    ],
+    "join": [
+     0.0,
+     0
+    ],
+    "zero": [
+     0.0,
+     0
+    ],
+    "duplicates": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "M": {
+   "frames": 1072,
+   "worst": {
+    "sole": [
+     -0.0,
+     1752
+    ],
+    "join": [
+     0.0,
+     27
+    ],
+    "zero": [
+     0.0,
+     27
+    ],
+    "duplicates": [
+     0.0,
+     27
+    ]
+   }
+  },
+  "G": {
+   "frames": 1196,
+   "worst": {
+    "sole": [
+     -0.0,
+     1705
+    ],
+    "join": [
+     0.0,
+     27
+    ],
+    "zero": [
+     0.0,
+     27
+    ],
+    "duplicates": [
+     0.0,
+     27
+    ]
+   }
+  }
+ },
+ "skipped": {},
+ "pairs": 3486,
+ "problems": [],
+ "seconds": 28.36,
+ "workers": 6,
+ "findings": [],
+ "headline": "2552 figure frames over 1800 frames, 3486 declared pair checks, widest join 0.00 mm, lowest sole -0.00 mm above the floor, 28.4 s on 6 workers",
+ "units": "m"
+}

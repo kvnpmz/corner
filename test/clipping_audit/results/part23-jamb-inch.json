@@ -1,0 +1,3681 @@
+{
+ "frames": 1800,
+ "figures": {
+  "R": {
+   "frames": 284,
+   "worst": {
+    "sole": [
+     -0.0,
+     1783
+    ],
+    "join": [
+     0.0,
+     0
+    ],
+    "zero": [
+     0.0,
+     0
+    ],
+    "duplicates": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "M": {
+   "frames": 1072,
+   "worst": {
+    "sole": [
+     -0.0,
+     1752
+    ],
+    "join": [
+     0.0,
+     27
+    ],
+    "zero": [
+     0.0,
+     27
+    ],
+    "duplicates": [
+     0.0,
+     27
+    ]
+   }
+  },
+  "G": {
+   "frames": 1196,
+   "worst": {
+    "sole": [
+     -0.0,
+     1705
+    ],
+    "join": [
+     0.0,
+     27
+    ],
+    "zero": [
+     0.0,
+     27
+    ],
+    "duplicates": [
+     0.0,
+     27
+    ]
+   }
+  }
+ },
+ "skipped": {},
+ "pairs": 3486,
+ "problems": [
+  {
+   "kind": "crossing",
+   "frame": 772,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0004771,
+   "hit": {
+    "count": 16,
+    "depth": 0.0004771,
+    "at": [
+     0.47,
+     1.2354,
+     -0.075
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 773,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0069549,
+   "hit": {
+    "count": 36,
+    "depth": 0.0069549,
+    "at": [
+     0.47,
+     1.2349,
+     -0.075
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 774,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0119435,
+   "hit": {
+    "count": 68,
+    "depth": 0.0119435,
+    "at": [
+     0.47,
+     1.234,
+     -0.075
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 775,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0167616,
+   "hit": {
+    "count": 82,
+    "depth": 0.0167616,
+    "at": [
+     0.47,
+     1.2327,
+     -0.075
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 776,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0213995,
+   "hit": {
+    "count": 86,
+    "depth": 0.0213995,
+    "at": [
+     0.47,
+     1.2311,
+     -0.075
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 777,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0242407,
+   "hit": {
+    "count": 118,
+    "depth": 0.0242407,
+    "at": [
+     0.47,
+     1.2292,
+     -0.075
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 778,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0241737,
+   "hit": {
+    "count": 142,
+    "depth": 0.0241737,
+    "at": [
+     0.47,
+     1.2273,
+     -0.075
+    ],
+    "inside": 1,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 779,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 146,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2256,
+     -0.0503
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 780,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 190,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2241,
+     -0.0451
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 781,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 248,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2742,
+     -0.0504
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 782,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 234,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2734,
+     -0.0457
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 783,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 266,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2729,
+     -0.0414
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 784,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 250,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2726,
+     -0.0373
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 785,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 274,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2725,
+     -0.0335
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 786,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 288,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2723,
+     -0.03
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 787,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 328,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2719,
+     -0.0268
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 788,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 360,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.2713,
+     -0.0239
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 789,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 336,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.3139,
+     -0.0503
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 790,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 332,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1233,
+     -0.0481
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 791,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 320,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1221,
+     -0.0462
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 792,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 276,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.121,
+     -0.0446
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 793,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 268,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1203,
+     -0.0434
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 794,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 292,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1201,
+     -0.0425
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 795,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 306,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1205,
+     -0.042
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 796,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 312,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1216,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 797,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 316,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1231,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 798,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 352,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.125,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 799,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 352,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.127,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 800,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 366,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1288,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 801,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 350,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1301,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 802,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 360,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1309,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 803,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 362,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1312,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 804,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 362,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1311,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 805,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 360,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1309,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 806,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 358,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1308,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 807,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 362,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1311,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 808,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 358,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.132,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 809,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 336,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1335,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 810,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 330,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1356,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 811,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 316,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.138,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 812,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 294,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1403,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 813,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 282,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1422,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 814,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 264,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1436,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 815,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 264,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1442,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 816,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 264,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1441,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 817,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 268,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1434,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 818,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 282,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1423,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 819,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 294,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1412,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 820,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 294,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1402,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 821,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 302,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1395,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 822,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 304,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1393,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 823,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 304,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1393,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 824,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 302,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1395,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 825,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 302,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1398,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 826,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 302,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1398,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 827,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 304,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1394,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 828,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 316,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1387,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 829,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 316,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1374,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 830,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 334,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1359,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 831,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 330,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1341,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 832,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 358,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1322,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 833,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 362,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1303,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 834,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 366,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1287,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 835,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 356,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1274,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 836,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 348,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1264,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 837,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 348,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1258,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 838,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 352,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1254,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 839,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 352,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1253,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 840,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 352,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1252,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 841,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 352,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.125,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 842,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 346,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1247,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 843,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 316,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1241,
+     -0.0418
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 844,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 316,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1234,
+     -0.0417
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 845,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 312,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1226,
+     -0.0417
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 846,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 312,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1218,
+     -0.0416
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 847,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 328,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1212,
+     -0.0414
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 848,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 324,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1209,
+     -0.0413
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 849,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 356,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1211,
+     -0.0411
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 850,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 368,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1219,
+     -0.041
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 851,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 380,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1232,
+     -0.0408
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 852,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 402,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1249,
+     -0.0406
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 853,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 402,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1268,
+     -0.0403
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 854,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 420,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1287,
+     -0.0401
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 855,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 428,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1304,
+     -0.0398
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 856,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 412,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1318,
+     -0.0396
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 857,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 414,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1325,
+     -0.0393
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 858,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 430,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1327,
+     -0.039
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 859,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 422,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1324,
+     -0.0387
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 860,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 434,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1321,
+     -0.0384
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 861,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 430,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1323,
+     -0.0381
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 862,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 438,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1333,
+     -0.0378
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 863,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 440,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1348,
+     -0.0376
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 864,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 432,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1364,
+     -0.0373
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 865,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 438,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1379,
+     -0.037
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 866,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 424,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1393,
+     -0.0367
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 867,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 406,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.141,
+     -0.0364
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 868,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 398,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.143,
+     -0.0361
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 869,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 382,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1453,
+     -0.0359
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 870,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 356,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1468,
+     -0.0356
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 871,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 356,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1466,
+     -0.0354
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 872,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 392,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1443,
+     -0.0351
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 873,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 408,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1407,
+     -0.0349
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 874,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 432,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1375,
+     -0.0347
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 875,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 436,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1362,
+     -0.0346
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 876,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 432,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1371,
+     -0.0344
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 877,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 428,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1391,
+     -0.0343
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 878,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 408,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1405,
+     -0.0341
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 879,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 408,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.14,
+     -0.034
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 880,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 430,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.138,
+     -0.034
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 881,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 426,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1362,
+     -0.0339
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 882,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 426,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1361,
+     -0.0339
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 883,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 430,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1379,
+     -0.0339
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 884,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 416,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1397,
+     -0.034
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 885,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 428,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1393,
+     -0.0341
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 886,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 434,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1354,
+     -0.0342
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 887,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 470,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1289,
+     -0.0343
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 888,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 460,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1227,
+     -0.0345
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 889,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 426,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1198,
+     -0.0346
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 890,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 450,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1211,
+     -0.0348
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 891,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 490,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1249,
+     -0.0349
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 892,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 464,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1281,
+     -0.035
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 893,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 468,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1283,
+     -0.0351
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 894,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 486,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1256,
+     -0.0352
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 895,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 462,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1222,
+     -0.0352
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 896,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 448,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1208,
+     -0.0352
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 897,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 462,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1226,
+     -0.0351
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 898,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 476,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1261,
+     -0.035
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 899,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 462,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1284,
+     -0.0348
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 900,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 466,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1274,
+     -0.0346
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 901,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 460,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1229,
+     -0.0343
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 902,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 440,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1176,
+     -0.0341
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 903,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 412,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.115,
+     -0.0338
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 904,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 436,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1169,
+     -0.0334
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 905,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 474,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1226,
+     -0.0331
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 906,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 474,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1289,
+     -0.0327
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 907,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 468,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1325,
+     -0.0323
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 908,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 482,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1322,
+     -0.0319
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 909,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 470,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1296,
+     -0.0314
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 910,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 480,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1278,
+     -0.031
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 911,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 468,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1292,
+     -0.0305
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 912,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 486,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1336,
+     -0.0301
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 913,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 418,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1383,
+     -0.0296
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 914,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 406,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1401,
+     -0.0292
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 915,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 446,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1377,
+     -0.0287
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 916,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 472,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1329,
+     -0.0283
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 917,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 488,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1292,
+     -0.0278
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 918,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 460,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1299,
+     -0.0274
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 919,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 508,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1352,
+     -0.027
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 920,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 454,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1425,
+     -0.0266
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 921,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 422,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1479,
+     -0.0263
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 922,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 404,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1487,
+     -0.0259
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 923,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 436,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1454,
+     -0.0256
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 924,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 476,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.141,
+     -0.0253
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 925,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 492,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1391,
+     -0.0251
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 926,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 480,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1409,
+     -0.0249
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 927,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 450,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1446,
+     -0.0247
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 928,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 438,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1467,
+     -0.0246
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 929,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 458,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1446,
+     -0.0245
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 930,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 500,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1386,
+     -0.0245
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 931,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 478,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1322,
+     -0.0245
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 932,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 480,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1293,
+     -0.0245
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 933,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 470,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1317,
+     -0.0246
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 934,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 508,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1378,
+     -0.0246
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 935,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 464,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1435,
+     -0.0246
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 936,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 454,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1448,
+     -0.0247
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 937,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 484,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1407,
+     -0.0247
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 938,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 516,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1338,
+     -0.0247
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 939,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 484,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1282,
+     -0.0247
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 940,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 482,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1267,
+     -0.0248
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 941,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 478,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1289,
+     -0.0248
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 942,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 466,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1315,
+     -0.0247
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 943,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 462,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1311,
+     -0.0244
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 944,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 484,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1264,
+     -0.0239
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 945,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 452,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1197,
+     -0.0233
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 946,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 402,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1154,
+     -0.0226
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 947,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 402,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1164,
+     -0.0218
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 948,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 502,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1218,
+     -0.021
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 949,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 546,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1281,
+     -0.0202
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 950,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 654,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1311,
+     -0.0193
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 951,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 666,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1294,
+     -0.0186
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 952,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 600,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1247,
+     -0.0179
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 953,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 608,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1204,
+     -0.0173
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 954,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 608,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.119,
+     -0.0168
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 955,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 644,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1207,
+     -0.0165
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 956,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 660,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1237,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 957,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 662,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1256,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 958,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 662,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1256,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 959,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 662,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1243,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 960,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 664,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1234,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 961,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 662,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1246,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 962,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 692,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1277,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 963,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 730,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1311,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 964,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 750,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1332,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 965,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 786,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1341,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 966,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 788,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1346,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 967,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 816,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1352,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 968,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 850,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1357,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 969,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 852,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1361,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 970,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 864,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1367,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  },
+  {
+   "kind": "crossing",
+   "frame": 971,
+   "first": "sofa moved an inch to the jamb",
+   "second": "door jamb",
+   "value": 0.0244,
+   "hit": {
+    "count": 868,
+    "depth": 0.0244,
+    "at": [
+     0.4944,
+     1.1373,
+     -0.0164
+    ],
+    "inside": 0,
+    "measured": "vertex"
+   }
+  }
+ ],
+ "seconds": 42.7,
+ "workers": 6,
+ "findings": [
+  "frames 772-1170: sofa moved an inch to the jamb and door jamb overlap 24.4 mm, 146 edge crossings, deepest at (0.494, 1.226, -0.050), worst at 779",
+  "frames 1240-1246: sofa moved an inch to the jamb and door jamb overlap 10.6 mm, 76 edge crossings, deepest at (0.481, 0.598, -0.038), worst at 1241",
+  "frames 1316-1323: sofa moved an inch to the jamb and door jamb overlap 10.6 mm, 38 edge crossings, deepest at (0.481, 0.588, -0.059), worst at 1316"
+ ],
+ "headline": "2552 figure frames over 1800 frames, 3486 declared pair checks, widest join 0.00 mm, lowest sole -0.00 mm above the floor, 42.7 s on 6 workers",
+ "units": "m"
+}

@@ -1,0 +1,1482 @@
+{
+ "frames": 1800,
+ "figures": {
+  "R": {
+   "frames": 284,
+   "worst": {
+    "sole": [
+     -0.128,
+     1783
+    ],
+    "join": [
+     0.0,
+     0
+    ],
+    "zero": [
+     0.0,
+     0
+    ],
+    "duplicates": [
+     0.0,
+     0
+    ]
+   }
+  },
+  "M": {
+   "frames": 1072,
+   "worst": {
+    "sole": [
+     -0.256,
+     1752
+    ],
+    "join": [
+     0.0,
+     27
+    ],
+    "zero": [
+     0.0,
+     27
+    ],
+    "duplicates": [
+     0.0,
+     27
+    ]
+   }
+  },
+  "G": {
+   "frames": 1196,
+   "worst": {
+    "sole": [
+     -1.152,
+     1750
+    ],
+    "join": [
+     0.0,
+     27
+    ],
+    "zero": [
+     0.0,
+     27
+    ],
+    "duplicates": [
+     0.0,
+     27
+    ]
+   }
+  }
+ },
+ "skipped": {},
+ "pairs": 0,
+ "problems": [
+  {
+   "kind": "sole",
+   "frame": 1394,
+   "first": "G",
+   "second": "",
+   "value": -0.0121828
+  },
+  {
+   "kind": "sole",
+   "frame": 1395,
+   "first": "G",
+   "second": "",
+   "value": -0.0604129
+  },
+  {
+   "kind": "sole",
+   "frame": 1396,
+   "first": "G",
+   "second": "",
+   "value": -0.1038707
+  },
+  {
+   "kind": "sole",
+   "frame": 1397,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1398,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1399,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1400,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1401,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1402,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1403,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1404,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1405,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1406,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1407,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1408,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1409,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1410,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1411,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1412,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1413,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1414,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1415,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1416,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1417,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1418,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1419,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1420,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1421,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1422,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1423,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1424,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1425,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1426,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1427,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1428,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1429,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1430,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1431,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1432,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1433,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1434,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1435,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1436,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1437,
+   "first": "G",
+   "second": "",
+   "value": -0.128
+  },
+  {
+   "kind": "sole",
+   "frame": 1438,
+   "first": "G",
+   "second": "",
+   "value": -0.1401828
+  },
+  {
+   "kind": "sole",
+   "frame": 1439,
+   "first": "G",
+   "second": "",
+   "value": -0.1884129
+  },
+  {
+   "kind": "sole",
+   "frame": 1440,
+   "first": "G",
+   "second": "",
+   "value": -0.2318707
+  },
+  {
+   "kind": "sole",
+   "frame": 1441,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1442,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1443,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1444,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1445,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1446,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1447,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1448,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1449,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1450,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1451,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1452,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1453,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1454,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1455,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1456,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1457,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1458,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1459,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1460,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1461,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1462,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1463,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1464,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1465,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1466,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1467,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1468,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1469,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1470,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1471,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1472,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1473,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1474,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1475,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1476,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1477,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1478,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1479,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1480,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1481,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1482,
+   "first": "G",
+   "second": "",
+   "value": -0.256
+  },
+  {
+   "kind": "sole",
+   "frame": 1483,
+   "first": "G",
+   "second": "",
+   "value": -0.2681828
+  },
+  {
+   "kind": "sole",
+   "frame": 1484,
+   "first": "G",
+   "second": "",
+   "value": -0.3164129
+  },
+  {
+   "kind": "sole",
+   "frame": 1485,
+   "first": "G",
+   "second": "",
+   "value": -0.3598707
+  },
+  {
+   "kind": "sole",
+   "frame": 1486,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1487,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1488,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1489,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1490,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1491,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1492,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1493,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1494,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1495,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1496,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1497,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1498,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1499,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1500,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1501,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1502,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1503,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1504,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1505,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1506,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1507,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1508,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1509,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1510,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1511,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1512,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1513,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1514,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1515,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1516,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1517,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1518,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1519,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1520,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1521,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1522,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1523,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1524,
+   "first": "G",
+   "second": "",
+   "value": -0.384
+  },
+  {
+   "kind": "sole",
+   "frame": 1525,
+   "first": "G",
+   "second": "",
+   "value": -0.3961828
+  },
+  {
+   "kind": "sole",
+   "frame": 1526,
+   "first": "G",
+   "second": "",
+   "value": -0.4444129
+  },
+  {
+   "kind": "sole",
+   "frame": 1527,
+   "first": "G",
+   "second": "",
+   "value": -0.4878707
+  },
+  {
+   "kind": "sole",
+   "frame": 1528,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1529,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1530,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1531,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1532,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1533,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1534,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1535,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1536,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1537,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1538,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1539,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1540,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1541,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1542,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1543,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1544,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1545,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1546,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1547,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1548,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1549,
+   "first": "G",
+   "second": "",
+   "value": -0.512
+  },
+  {
+   "kind": "sole",
+   "frame": 1610,
+   "first": "G",
+   "second": "",
+   "value": -0.64
+  },
+  {
+   "kind": "sole",
+   "frame": 1611,
+   "first": "G",
+   "second": "",
+   "value": -0.64
+  },
+  {
+   "kind": "sole",
+   "frame": 1612,
+   "first": "G",
+   "second": "",
+   "value": -0.64
+  },
+  {
+   "kind": "sole",
+   "frame": 1613,
+   "first": "G",
+   "second": "",
+   "value": -0.64
+  },
+  {
+   "kind": "sole",
+   "frame": 1614,
+   "first": "G",
+   "second": "",
+   "value": -0.64
+  },
+  {
+   "kind": "sole",
+   "frame": 1615,
+   "first": "G",
+   "second": "",
+   "value": -0.6521828
+  },
+  {
+   "kind": "sole",
+   "frame": 1616,
+   "first": "G",
+   "second": "",
+   "value": -0.7004129
+  },
+  {
+   "kind": "sole",
+   "frame": 1617,
+   "first": "G",
+   "second": "",
+   "value": -0.7438707
+  },
+  {
+   "kind": "sole",
+   "frame": 1618,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1619,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1620,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1621,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1622,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1623,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1624,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1625,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1626,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1627,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1628,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1629,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1630,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1631,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1632,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1633,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1634,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1635,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1636,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1637,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1638,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1639,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1640,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1641,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1642,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1643,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1644,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1645,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1646,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1647,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1648,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1649,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1650,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1651,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1652,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  },
+  {
+   "kind": "sole",
+   "frame": 1653,
+   "first": "G",
+   "second": "",
+   "value": -0.768
+  }
+ ],
+ "seconds": 14.15,
+ "workers": 6,
+ "findings": [
+  "frames 1394-1549 G shoes and floor: sole 512.0 mm below the floor, worst at 1528",
+  "frames 1610-1799 G shoes and floor: sole 1152.0 mm below the floor, worst at 1750",
+  "frames 1704-1799 M shoes and floor: sole 256.0 mm below the floor, worst at 1752",
+  "frames 1775-1799 R shoes and floor: sole 128.0 mm below the floor, worst at 1783"
+ ],
+ "headline": "2552 figure frames over 1800 frames, 0 declared pair checks, widest join 0.00 mm, lowest sole -1152.0 mm above the floor, 14.2 s on 6 workers",
+ "units": "m"
+}

@@ -1,0 +1,47 @@
+Part 22 automatic: 1 findings
+    1562 figure frames over 1562 frames, 0 declared pair checks, widest join 0.00 mm, lowest sole 1.4 mm below the floor, 12.3 s on 6 workers
+    FAIL frames 623-625 M shoes and floor: sole 1.4 mm below the floor, worst at 624
+Part 22 declared: 1 findings
+    1562 figure frames over 1562 frames, 876 declared pair checks, widest join 0.00 mm, lowest sole 1.4 mm below the floor, 15.6 s on 6 workers
+    FAIL frames 623-625 M shoes and floor: sole 1.4 mm below the floor, worst at 624
+Part 22 ring-0.75mm: 2 findings
+    1562 figure frames over 1562 frames, 876 declared pair checks, widest join 0.00 mm, lowest sole 1.4 mm below the floor, 14.9 s on 6 workers
+    FAIL frames 623-625 M shoes and floor: sole 1.4 mm below the floor, worst at 624
+    FAIL frames 1344-1561: M hands moved 0.75 mm to the ring and tin overlap 0.45 mm, 24 edge crossings, deepest at (-0.087, 0.729, -0.345), worst at 1390
+Part 22 sunk-4mm: 1 findings
+    50 figure frames over 50 frames, 0 declared pair checks, widest join 0.00 mm, lowest sole 4.0 mm below the floor, 0.5 s on 6 workers
+    FAIL frames 300-309 M shoes and floor: sole 4.0 mm below the floor, worst at 300
+Part 23 automatic: 4 findings
+    2552 figure frames over 1800 frames, 0 declared pair checks, widest join 0.00 mm, lowest sole -1152.0 mm above the floor, 14.2 s on 6 workers
+    FAIL frames 1394-1549 G shoes and floor: sole 512.0 mm below the floor, worst at 1528
+    FAIL frames 1610-1799 G shoes and floor: sole 1152.0 mm below the floor, worst at 1750
+    FAIL frames 1704-1799 M shoes and floor: sole 256.0 mm below the floor, worst at 1752
+    FAIL frames 1775-1799 R shoes and floor: sole 128.0 mm below the floor, worst at 1783
+Part 23 declared: 0 findings
+    2552 figure frames over 1800 frames, 3486 declared pair checks, widest join 0.00 mm, lowest sole -0.00 mm above the floor, 28.4 s on 6 workers
+Part 23 jamb-inch: 3 findings
+    2552 figure frames over 1800 frames, 3486 declared pair checks, widest join 0.00 mm, lowest sole -0.00 mm above the floor, 42.7 s on 6 workers
+    FAIL frames 772-1170: sofa moved an inch to the jamb and door jamb overlap 24.4 mm, 146 edge crossings, deepest at (0.494, 1.226, -0.050), worst at 779
+    FAIL frames 1240-1246: sofa moved an inch to the jamb and door jamb overlap 10.6 mm, 76 edge crossings, deepest at (0.481, 0.598, -0.038), worst at 1241
+    FAIL frames 1316-1323: sofa moved an inch to the jamb and door jamb overlap 10.6 mm, 38 edge crossings, deepest at (0.481, 0.588, -0.059), worst at 1316
+Part 23 sunk-4mm: 1 findings
+    86 figure frames over 50 frames, 50 declared pair checks, widest join 0.00 mm, lowest sole -4.0 mm above the floor, 0.8 s on 6 workers
+    FAIL frames 300-309 M shoes and floor: sole 4.0 mm below the floor, worst at 300
+Part 24 automatic: 0 findings
+    3070 figure frames over 1687 frames, 0 declared pair checks, widest join 0.00 mm, lowest sole 0.00 mm above the floor, 14.8 s on 6 workers
+Part 24 declared: 4 findings
+    3070 figure frames over 1687 frames, 5287 declared pair checks, widest join 0.00 mm, lowest sole 0.00 mm above the floor, 28.1 s on 6 workers
+    FAIL frames 814-820: G hands and card overlap 9.6 mm, 48 edge crossings, deepest at (-0.091, 0.955, 0.317), over the 5.0 mm allowed, worst at 819
+    FAIL frames 822-823: G hands and card overlap 5.5 mm, 52 edge crossings, deepest at (-0.039, 1.001, 0.299), over the 5.0 mm allowed, worst at 823
+    FAIL frames 827-828: G hands and card overlap 22.5 mm, 54 edge crossings, deepest at (0.063, 1.015, 0.290), over the 5.0 mm allowed, worst at 827
+    FAIL frame 897: I hands and glass rim overlap 17.5 mm, 72 edge crossings, deepest at (-0.270, 0.904, 0.424)
+Part 24 rim-3mm-into-hand: 5 findings
+    3070 figure frames over 1687 frames, 5287 declared pair checks, widest join 0.00 mm, lowest sole 0.00 mm above the floor, 22.5 s on 6 workers
+    FAIL frames 807-834: I hands and glass rim overlap 24.2 mm, 74 edge crossings, deepest at (-0.575, 1.312, 0.326), worst at 807
+    FAIL frames 814-820: G hands and card overlap 9.6 mm, 48 edge crossings, deepest at (-0.091, 0.955, 0.317), over the 5.0 mm allowed, worst at 819
+    FAIL frames 822-823: G hands and card overlap 5.5 mm, 52 edge crossings, deepest at (-0.039, 1.001, 0.299), over the 5.0 mm allowed, worst at 823
+    FAIL frames 827-828: G hands and card overlap 22.5 mm, 54 edge crossings, deepest at (0.063, 1.015, 0.290), over the 5.0 mm allowed, worst at 827
+    FAIL frame 897: I hands and glass rim overlap 17.5 mm, 72 edge crossings, deepest at (-0.270, 0.904, 0.424)
+Part 24 sunk-4mm: 1 findings
+    122 figure frames over 50 frames, 233 declared pair checks, widest join 0.00 mm, lowest sole 4.0 mm below the floor, 1.0 s on 6 workers
+    FAIL frames 300-311 G shoes and floor: sole 4.0 mm below the floor, worst at 300
