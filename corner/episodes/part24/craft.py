@@ -7,6 +7,14 @@ def repair(key,name,raw):
     import numpy as np
     energy=np.std(raw[:len(raw)//480*480].reshape(-1,480),axis=1)
     start=max(0,np.flatnonzero(energy>energy.max()*.036)[0]-2)*480
+    if name=='release-k':
+        # Restore the unvoiced k in the existing Preston recording.
+        # Leave every sample in the earlier trim intact.
+        assert key=='card'
+        end=(np.flatnonzero(energy>energy.max()*.036)[-1]+5)*480
+        t=(np.arange(len(raw))-end)/48000
+        db=np.interp(t,[.015,.055,.105,.17],[0,12,12,0])
+        return raw*10**(db/20)
     if name=='release-p':
         # Jean's unvoiced p sits just below the usual silence trim.
         # Preserve its attack and decay. No time stretch or added sound.

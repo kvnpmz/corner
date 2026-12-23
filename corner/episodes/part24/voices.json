@@ -39,8 +39,16 @@
     "card": {
       "at": 371,
       "direction": "Two short pieces of information.",
-      "pick": 1,
-      "why": "Unambiguous drink with a pause before under."
+      "pick": 2,
+      "why": "Keep card-1 intact, including the quiet final k that the silence trim dropped. Same words, timing and original voice.",
+      "reads": [
+        "Key card. Under my drink.",
+        "Key card. Under my drink.",
+        {
+          "tag": "card-1",
+          "repair": "release-k"
+        }
+      ]
     },
     "wait": {
       "at": 477,
