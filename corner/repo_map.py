@@ -68,11 +68,13 @@ def listing(names):
     return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
 
 
-def python_files(root):
-    """Relative paths of every .py file, skipping symlinks, hidden or unscanned dirs and slot output."""
+def python_files(root, current):
+    """Scan only the selected production. Siblings may move to the archive during this walk."""
     found = []
     for top, dirs, files in os.walk(root, onerror=lambda error: sys.exit(f"cannot scan: {error}")):
         dirs[:] = [d for d in dirs if d not in UNSCANNED and not d.startswith(".")]
+        if Path(top) == root / "episodes":
+            dirs[:] = [d for d in dirs if current and d == f"part{current}"]
         if Path(top).is_relative_to(root / "episodes"):
             dirs[:] = [d for d in dirs if d not in OUTPUT]
         for name in files:
@@ -346,11 +348,11 @@ def comment(text, bullet=False):
 
 def scan(root, episode=None):
     """Everything render needs, read once: listed files and trees, counts and footer sentences."""
-    paths = python_files(root)
     numbers = forked(root)
     if episode is not None and episode not in numbers:
         raise ValueError(f"Part {episode} is not a forked episode in episodes/")
     current = episode if episode is not None else (numbers[-1] if numbers else None)
+    paths = python_files(root, current)
     slot = f"episodes/part{current}/" if current else None
     name = contract(root, current)
     tmpl = templates(root, name)
@@ -361,7 +363,7 @@ def scan(root, episode=None):
         if "/" not in path or path.startswith("engine/") or path in EXTRA or (slot and path.startswith(slot)):
             if path not in left:
                 listed.append(path)
-        elif not any(path.startswith(o) for o in others):
+        else:
             groups.add(path.split("/")[0] + "/")
     trees, count = {}, collections.Counter()
     for path in listed:

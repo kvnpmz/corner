@@ -154,6 +154,22 @@ class RepoMapTests(unittest.TestCase):
         self.assertEqual(self.run_map('--check').returncode, 0)
         self.assertEqual(sorted(p.name for p in self.root.glob('.REPO_MAP*')), [])
 
+    def test_selected_map_never_walks_sibling_slots(self):
+        from unittest.mock import patch
+        walk = os.walk
+
+        def guarded_walk(*args, **kwargs):
+            for entry in walk(*args, **kwargs):
+                top = Path(entry[0])
+                self.assertFalse(top.is_relative_to(self.root/'episodes/part8'))
+                self.assertFalse(top.is_relative_to(self.root/'episodes/part9'))
+                yield entry
+
+        with patch.object(os, 'walk', guarded_walk):
+            text, _, _ = self.map.build(self.root, 7)
+        self.assertIn('episodes/part7/staging.py', text)
+        self.assertIn('Also forked, not listed: episodes/part8/.', prose(text))
+
     def test_concurrent_selected_maps_leave_default_alone(self):
         from concurrent.futures import ThreadPoolExecutor
         self.assertEqual(self.run_map().returncode, 0)

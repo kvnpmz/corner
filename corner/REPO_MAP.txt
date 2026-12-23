@@ -124,10 +124,10 @@ engine/voicebank.py: 26 lines 89 take 126 audition 180 conform 246 inputs
 engine/wardrobe.py: 8 ring 31 hand 94 arm 147 torso 239 seated
 kit/glb.py: 18 class Writer 19 Writer.__init__ 27 Writer._acc 46 Writer.add_texture
   59 Writer.material 68 Writer.mesh 89 Writer.save 101 read 111 accessor
-repo_map.py: 60 natural 65 listing 71 python_files 85 forked 96 contract 111 templates 120 copies
-  131 parse 137 located 142 tops 153 bound 168 hooks 191 forwards 203 scoped 213 loaded 228 links
-  279 outline 290 default 298 parameters 313 entry 327 wrap 340 comment 347 scan 401 render
-  438 estimate_tokens 447 build 458 write 483 main 510 shared_map
+repo_map.py: 60 natural 65 listing 71 python_files 87 forked 98 contract 113 templates 122 copies
+  133 parse 139 located 144 tops 155 bound 170 hooks 193 forwards 205 scoped 215 loaded 230 links
+  281 outline 292 default 300 parameters 315 entry 329 wrap 342 comment 349 scan 403 render
+  440 estimate_tokens 449 build 460 write 485 main 512 shared_map
 
 # Links an import search misses:
 # - engine/paint.py:122 control_texture runs engine/control/paint.py by path.
