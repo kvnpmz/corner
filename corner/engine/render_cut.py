@@ -57,6 +57,21 @@ def capture(root, engine):
     sound.dump(root / "engine.json", engine)
 
 
+def clearance():
+    """Repeat the clearance headline when the gates that wrote it saw this direction."""
+    try:
+        report = directed.read(HERE / "checks/clearance.json")
+        direction = directed.digest((HERE / directed.RECEIPT).read_bytes())
+    except (OSError, ValueError):
+        return
+    if not isinstance(report, dict) or report.get("direction") != direction:
+        return
+    if report.get("findings"):
+        count = len(report["findings"])
+        raise ValueError(f"clearance found {count} problem{'s' if count > 1 else ''}, see checks/clearance.json")
+    print("PASS clearance", report.get("headline"), flush=True)
+
+
 def verification(full=False):
     """Share the parent job lock. A nested corner verify job would deadlock."""
     env = dict(os.environ, PYTHONPATH=str(Path.cwd().parent / "tools/corner"))
@@ -67,6 +82,7 @@ def verification(full=False):
         if not subprocess.run([sys.executable, "-B", "-P", "-c", check], env=env,
                               stderr=subprocess.DEVNULL).returncode:
             print("PASS current forced pre-render checks", flush=True)
+            clearance()
             return
     env.pop("CORNER_JOB_LOG", None)
     groups = "all" if full else "standard,episode"
@@ -76,6 +92,7 @@ def verification(full=False):
                              *(["--candidate-build"] if full else [])], env=env)
     if result.returncode:
         raise ValueError(f"review failed, run corner verify {episode} --only {groups}")
+    clearance()
 
 
 def render(mode):

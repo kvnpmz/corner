@@ -3,15 +3,27 @@
 The crossing test checks surfaces, not containment. A coplanar face or an
 edge ending on a face is allowed. Set include_edges to count a piercing
 on the boundary of the opposing face as well as in its interior.
+
+sweep runs the costume audit on every visible figure in every frame, plus the
+crossings an episode declares. findings turns its report into lines naming the
+frames, both meshes and the depth.
 """
 
 from functools import partial
+import multiprocessing
+import os
+import sys
+import time
 
 import numpy as np
 
+JOIN_LIMIT = 1e-9
+SOLE_LIMIT = -1e-6
+REACH = 0.02
+CANDIDATES = 600
 
-def triangles(mesh):
-    """Accept a Mesh, packed texture mapping, batch list, vertex block or XYZ triangles."""
+
+def _block(mesh):
     if hasattr(mesh, "pack"):
         mesh = mesh.pack()
     if hasattr(mesh, "values"):
@@ -20,7 +32,12 @@ def triangles(mesh):
         if not mesh:
             return np.empty((0, 3, 3))
         mesh = np.concatenate(mesh)
-    v = np.asarray(mesh)
+    return np.asarray(mesh)
+
+
+def triangles(mesh):
+    """Accept a Mesh, packed texture mapping, batch list, vertex block or XYZ triangles."""
+    v = _block(mesh)
     if v.ndim == 3 and v.shape[1:] == (3, 3):
         xyz = v
     elif v.ndim == 2 and v.shape[1] >= 3:
@@ -30,6 +47,18 @@ def triangles(mesh):
     if not np.isfinite(xyz).all():
         raise ValueError("non-finite mesh")
     return xyz.astype(float, copy=False)
+
+
+def _facing(mesh):
+    """Triangles with unit normals. Stored vertex normals win over the winding."""
+    v = _block(mesh)
+    xyz = triangles(v)
+    if v.ndim == 2 and v.shape[1] >= 6:
+        n = v[:, 3:6].astype(float).reshape(-1, 3, 3).sum(1)
+    else:
+        n = np.cross(xyz[:, 1] - xyz[:, 0], xyz[:, 2] - xyz[:, 0])
+    size = np.linalg.norm(n, axis=1, keepdims=True)
+    return xyz, np.divide(n, size, out=np.zeros_like(n), where=size > 0)
 
 
 def raised(mesh, height):
@@ -57,7 +86,11 @@ def _pairs(a, b):
 
 
 def _intersect(a, b, include_edges, end_margin):
-    # Segment-plane test followed by barycentric coordinates.
+    """Segment-plane test then barycentric coordinates, for edges of a against faces of b.
+
+    Yields the crossing points, their rows in a, the edge number, the edge parameter
+    and how far each edge reaches past the plane on its shorter side.
+    """
     p, q, r = b.transpose(1, 0, 2)
     u, v = q - p, r - p
     n = np.cross(u, v)
@@ -77,7 +110,8 @@ def _intersect(a, b, include_edges, end_margin):
         inside = (s >= 0) & (h >= 0) & (s + h <= det) if include_edges else (s > 0) & (h > 0) & (s + h < det)
         hits = (d[:, i] * d[:, j] < 0) & (t > end_margin) & (t < 1 - end_margin) & inside
         if hits.any():
-            yield pt[hits]
+            reach = np.minimum(abs(d[hits, i]), abs(d[hits, j])) / np.sqrt(det[hits])
+            yield pt[hits], np.flatnonzero(hits), i, t[hits], reach
 
 
 def _points(a, b, include_edges, end_margin):
@@ -85,8 +119,10 @@ def _points(a, b, include_edges, end_margin):
     if not len(a) or not len(b):
         return
     for i, j in _pairs(a, b):
-        yield from _intersect(a[i], b[j], include_edges, end_margin)
-        yield from _intersect(b[j], a[i], include_edges, end_margin)
+        for hit in _intersect(a[i], b[j], include_edges, end_margin):
+            yield hit[0]
+        for hit in _intersect(b[j], a[i], include_edges, end_margin):
+            yield hit[0]
 
 
 def crossings(a, b, *, include_edges=False, end_margin=0.0):
@@ -100,13 +136,154 @@ def hits(a, b, *, include_edges=False):
     return sum(map(len, _points(a, b, include_edges, 0.0)))
 
 
+def _closest(points, tris):
+    """Nearest point on each paired triangle, after Ericson's Voronoi region tests."""
+    a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
+    ab, ac = b - a, c - a
+
+    def dot(x, y):
+        return np.einsum("ij,ij->i", x, y)
+
+    d1, d2 = dot(ab, points - a), dot(ac, points - a)
+    d3, d4 = dot(ab, points - b), dot(ac, points - b)
+    d5, d6 = dot(ab, points - c), dot(ac, points - c)
+    va, vb, vc = d3 * d6 - d5 * d4, d5 * d2 - d1 * d6, d1 * d4 - d3 * d2
+    with np.errstate(divide="ignore", invalid="ignore"):
+        total = va + vb + vc
+        q = a + ab * (vb / total)[:, None] + ac * (vc / total)[:, None]
+        rules = [
+            ((va <= 0) & (d4 >= d3) & (d5 >= d6), lambda: b + (c - b) * ((d4 - d3) / ((d4 - d3) + (d5 - d6)))[:, None]),
+            ((vb <= 0) & (d2 >= 0) & (d6 <= 0), lambda: a + ac * (d2 / (d2 - d6))[:, None]),
+            ((d6 >= 0) & (d5 <= d6), lambda: c),
+            ((vc <= 0) & (d1 >= 0) & (d3 <= 0), lambda: a + ab * (d1 / (d1 - d3))[:, None]),
+            ((d3 >= 0) & (d4 <= d3), lambda: b),
+            ((d1 <= 0) & (d2 <= 0), lambda: a),
+        ]
+        for mask, point in rules:
+            if mask.any():
+                q = np.where(mask[:, None], point(), q)
+    bad = ~np.isfinite(q).all(1)
+    if bad.any():
+        corners = tris[bad]
+        nearest = np.linalg.norm(corners - points[bad][:, None], axis=2).argmin(1)
+        q[bad] = corners[np.arange(len(corners)), nearest]
+    return q
+
+
+def _signed(points, tris, normals):
+    """Distance from each point to the nearest triangle, negative behind that face."""
+    out = np.full(len(points), np.inf)
+    if not len(tris) or not len(points):
+        return out
+    step = max(1, 200000 // len(tris))
+    for start in range(0, len(points), step):
+        p = points[start : start + step]
+        many = np.repeat(p, len(tris), axis=0)
+        gap = (many - _closest(many, np.tile(tris, (len(p), 1, 1)))).reshape(len(p), len(tris), 3)
+        dist = np.linalg.norm(gap, axis=2)
+        k = dist.argmin(1)
+        rows = np.arange(len(p))
+        behind = np.einsum("ij,ij->i", gap[rows, k], normals[k]) < 0
+        out[start : start + step] = np.where(behind, -dist[rows, k], dist[rows, k])
+    return out
+
+
+def penetration(a, b):
+    """Measure a crossing, counting hits on face boundaries. None when the surfaces are clear.
+
+    Returns the count of edge crossings, depth in metres, the deepest point and its owner,
+    0 for a and 1 for b. Only crossing edges count. An edge crossing once ends behind the
+    face it crosses, and that end's distance to the other mesh is its depth. An edge
+    crossing more than once is sampled between crossings, counting points behind their
+    nearest face. measured is "edge" when no sample lies inside, and depth is then how far
+    crossing edges reach past the planes they cross.
+    """
+    sides = [_facing(a), _facing(b)]
+    (ta, _), (tb, _) = sides
+    if not len(ta) or not len(tb):
+        return None
+    points, reach, found = [], [], ([], [])
+    for i, j in _pairs(ta, tb):
+        for side, (x, y, rows, others) in enumerate(((ta[i], tb[j], i, j), (tb[j], ta[i], j, i))):
+            for pt, hit, edge, t, span in _intersect(x, y, True, 0.0):
+                points.append(pt)
+                reach.append(span)
+                found[side].append((rows[hit], np.full(len(hit), edge), t, others[hit]))
+    if not points:
+        return None
+    points, reach = np.vstack(points), np.concatenate(reach)
+    deepest = (0.0, None, None)
+    for side in (0, 1):
+        if not found[side]:
+            continue
+        mine, _ = sides[side]
+        other, normals = sides[1 - side]
+        rows, number, t, crossed = (np.concatenate(z) for z in zip(*found[side]))
+        order = np.lexsort((t, number, rows))
+        rows, number, t, crossed = rows[order], number[order], t[order], crossed[order]
+        key = rows * 3 + number
+        fresh = np.r_[True, (key[1:] != key[:-1]) | (t[1:] - t[:-1] > 1e-9)]
+        rows, number, t, crossed, key = rows[fresh], number[fresh], t[fresh], crossed[fresh], key[fresh]
+        begin = np.r_[True, key[1:] != key[:-1]]
+        group = np.cumsum(begin) - 1
+        once = np.bincount(group)[group] == 1
+        start, end = mine[rows, number], mine[rows, (number + 1) % 3]
+        face, facing = other[crossed[once]], normals[crossed[once]]
+        lean = [np.einsum("ij,ij->i", q - face[:, 0], facing) for q in (start[once], end[once])]
+        tips = np.where((lean[0] <= lean[1])[:, None], start[once], end[once])
+        bound = np.linalg.norm(tips - _closest(tips, face), axis=1)
+        follow = ~begin[1:]
+        width = end[1:][follow] - start[1:][follow]
+        middle = start[1:][follow] + width * ((t[1:][follow] + t[:-1][follow]) / 2)[:, None]
+        half = np.linalg.norm(width, axis=1) * (t[1:][follow] - t[:-1][follow]) / 2
+        candidates, bounds = np.vstack([tips, middle]), np.r_[bound, half]
+        between = np.r_[np.zeros(len(tips), bool), np.ones(len(middle), bool)]
+        if len(candidates) > CANDIDATES:
+            keep = np.argsort(-bounds, kind="stable")[:CANDIDATES]
+            candidates, bounds, between = candidates[keep], bounds[keep], between[keep]
+        margin = float(bounds.max()) + 1e-9
+        low, high = candidates.min(0) - margin, candidates.max(0) + margin
+        box = ((other.max(1) >= low) & (other.min(1) <= high)).all(1)
+        signed = _signed(candidates, other[box], normals[box])
+        depth = np.where(between, np.maximum(-signed, 0), np.abs(signed))
+        k = int(depth.argmax())
+        if depth[k] > deepest[0]:
+            deepest = (float(depth[k]), candidates[k], side)
+    if deepest[2] is None:
+        k = int(reach.argmax())
+        span = max(REACH, float((points.max(0) - points.min(0)).max()))
+        deepest, measured = (min(float(reach[k]), span), points[k], None), "edge"
+    else:
+        measured = "vertex"
+    return dict(count=len(points), depth=deepest[0], at=[round(float(v), 4) for v in deepest[1]],
+                inside=deepest[2], measured=measured)
+
+
+def _length(value):
+    mm = 1000 * float(value)
+    places = 2 if abs(mm) < 1 else 1
+    return f"{round(mm, places) + 0.0:.{places}f} mm"
+
+
+def crossing_text(hit, first=None, second=None):
+    """Describe a penetration report in one clause, naming both meshes when given."""
+    where = "(" + ", ".join(f"{v:.3f}" for v in hit["at"]) + ")"
+    names = f"{first} and {second} " if first and second else ""
+    if hit["inside"] is None:
+        depth = f"{names}cross with edges {_length(hit['depth'])} past the faces"
+    else:
+        depth = f"{names}overlap {_length(hit['depth'])}"
+    return f"{depth}, {hit['count']} edge crossings, deepest at {where}"
+
+
 def separate(a, b, frame, label, *, include_edges=False):
-    """Require two nonempty meshes and stop on their first crossing."""
-    a, b = triangles(a), triangles(b)
-    if not len(a) or not len(b):
-        raise AssertionError((label, frame, "empty mesh"))
-    if next(_points(a, b, include_edges, 0.0), None) is not None:
-        raise AssertionError((label, frame, "crossing"))
+    """Require two nonempty meshes and stop on their first crossing, reporting its depth."""
+    ta, tb = triangles(a), triangles(b)
+    if not len(ta) or not len(tb):
+        raise AssertionError(f"frame {frame} {label}: empty mesh")
+    if next(_points(ta, tb, include_edges, 0.0), None) is not None:
+        hit = penetration(a, b)
+        raise AssertionError(f"frame {frame} {label}: " + crossing_text(hit))
 
 
 def records(arr):
@@ -183,6 +360,8 @@ def examine(pose, mesh, maps, *, floor=0.0):
     duplicate = len(t) - len(np.unique(records(keys)))
 
     def parts(name, count):
+        if name not in maps:
+            raise ValueError(f"no {name} map")
         batches = g.get(maps[name], ())
         if len(batches) < count:
             raise ValueError(f"missing {name} batches")
@@ -243,14 +422,214 @@ def audit(play, frames=None, *, pairs=None, floor=0.0, strict=True, include_edge
                 except (AssertionError, ValueError) as error:
                     results[k]["issues"].append((f, label, str(error)))
     if strict:
+        lines = []
         for k, info in results.items():
-            w = info["worst"]
-            if (
-                info["issues"]
-                or w["zero"][0]
-                or w["duplicates"][0]
-                or w["join"][0] >= 1e-9
-                or w["sole"][0] < -1e-6
-            ):
-                raise AssertionError((k, w, info["issues"][:5]))
+            problems = [dict(kind=name, frame=info["worst"][name][1], first=k, second="", value=info["worst"][name][0])
+                        for name in ("join", "sole", "duplicates", "zero")
+                        if name in info["worst"] and _fails(name, info["worst"][name][0])]
+            lines += [_describe(dict(p, start=p["frame"], end=p["frame"], frames=1, worst=p)) for p in problems]
+            lines += [f"{k}: {issue[2]}" if len(issue) > 2 else f"frame {issue[0]} {k} costume: {issue[1]}"
+                      for issue in info["issues"][:5]]
+        if lines:
+            raise Clearance("; ".join(lines))
     return results
+
+
+class Clearance(AssertionError):
+    """A visible figure or declared pair fails the shared clearance audit."""
+
+
+def hands(mesh, maps):
+    """Both posed hands of a dressed ensemble figure as vertex blocks, keeping normals.
+
+    maps is the cast design maps or the cast member itself.
+    """
+    if hasattr(maps, "design"):
+        maps = maps.design["maps"]
+    found = [v for v in mesh.batches.get(maps["skin"], ()) if len(v) and np.all(v[:, 11] == 5)]
+    if len(found) != 2:
+        raise ValueError(f"expected two hands in {maps['skin']}, found {len(found)}")
+    return found
+
+
+def _fails(name, value):
+    if name == "join":
+        return value >= JOIN_LIMIT
+    if name == "sole":
+        return value < SOLE_LIMIT
+    return bool(value)
+
+
+def _auditable(member):
+    design = getattr(member, "design", None)
+    maps = design.get("maps") if isinstance(design, dict) else None
+    return isinstance(maps, dict) and {"head", "band", "shoes"} <= set(maps)
+
+
+def _frame(play, f, floor, crossings, include_edges, skip):
+    people = {k: play.person(k, f) for k in play.cut[f]["visible"]}
+    figures, problems = {}, []
+    for k, (pose, mesh) in people.items():
+        if k in skip:
+            continue
+        level = partial(floor, k, f) if callable(floor) else floor
+        try:
+            report = examine(pose, mesh, play.cast[k].design["maps"], floor=level)
+        except ValueError as error:
+            problems.append(dict(kind="costume", frame=f, first=k, second="", value=str(error)))
+            continue
+        figures[k] = {name: float(report[name]) for name in ("sole", "join", "zero", "duplicates")}
+        problems += [dict(kind=name, frame=f, first=k, second="", value=value)
+                     for name, value in figures[k].items() if _fails(name, value)]
+    checked = 0
+    for first, left, second, right, *allow in crossings(f, people) if crossings else ():
+        checked += 1
+        first, second, allow = str(first), str(second), float(allow[0]) if allow else 0.0
+        ta, tb = triangles(left), triangles(right)
+        empty = [name for name, t in ((first, ta), (second, tb)) if not len(t)]
+        if empty:
+            problems.append(dict(kind="empty", frame=f, first=first, second=second, value=empty[0]))
+        elif next(_points(ta, tb, include_edges, 0.0), None) is not None:
+            hit = penetration(left, right)
+            if hit["depth"] > allow:
+                problems.append(dict(kind="crossing", frame=f, first=first, second=second, value=hit["depth"],
+                                     hit=hit, allow=allow))
+    return dict(frame=f, figures=figures, problems=problems, pairs=checked)
+
+
+_JOB = None
+
+
+def _chunk(frames):
+    return [_frame(*_JOB[:1], f, *_JOB[1:]) for f in frames]
+
+
+def workers():
+    """Half the processors, at most six, for the forked frame workers."""
+    return max(1, min(6, (os.cpu_count() or 1) // 2))
+
+
+def sweep(play, frames=None, *, floor=0.0, crossings=None, include_edges=False, skip=None, processes=None):
+    """Audit every visible figure on every frame, plus each crossing the episode declares.
+
+    crossings(frame, people) yields (name, mesh, name, mesh) with people mapping the
+    visible IDs to (pose, Mesh). A fifth item allows a grip that deep in metres, so only
+    deeper crossings fail. floor is a height or floor(actor, frame, xyz). skip maps
+    actor IDs to the reason their costume is checked elsewhere. Cast members without the
+    ensemble maps are skipped and named. Findings never raise here, see require.
+    """
+    global _JOB
+    started = time.monotonic()
+    frames = list(range(play.N) if frames is None else frames)
+    skip = {str(k): str(v) for k, v in dict(skip or {}).items()}
+    for k, member in play.cast.items():
+        if k not in skip and not _auditable(member):
+            skip[k] = "no ensemble costume maps"
+    count = processes or workers()
+    size = max(8, -(-len(frames) // (count * 4)))
+    chunks = [frames[i : i + size] for i in range(0, len(frames), size)]
+    _JOB = (play, floor, crossings, include_edges, skip)
+    try:
+        if count > 1 and len(chunks) > 1:
+            sys.stdout.flush()
+            sys.stderr.flush()
+            with multiprocessing.get_context("fork").Pool(count) as pool:
+                parts = pool.map(_chunk, chunks)
+        else:
+            count, parts = 1, [_chunk(chunk) for chunk in chunks]
+    finally:
+        _JOB = None
+    figures, problems, pairs = {}, [], 0
+    for row in (row for part in parts for row in part):
+        pairs += row["pairs"]
+        problems += row["problems"]
+        for k, values in row["figures"].items():
+            info = figures.setdefault(k, {"frames": 0, "worst": {}})
+            info["frames"] += 1
+            for name, value in values.items():
+                worst = info["worst"].get(name)
+                if worst is None or (value < worst[0] if name == "sole" else value > worst[0]):
+                    info["worst"][name] = [value, row["frame"]]
+    return dict(frames=len(frames), figures=figures, skipped=skip, pairs=pairs, problems=problems,
+                seconds=round(time.monotonic() - started, 2), workers=count)
+
+
+def _describe(run):
+    p, worst = run, run["worst"]
+    span = f"frame {p['start']}" if p["start"] == p["end"] else f"frames {p['start']}-{p['end']}"
+    at = "" if p["start"] == p["end"] else f", worst at {worst['frame']}"
+    kind, who = p["kind"], p["first"]
+    if kind == "crossing":
+        allowed = f", over the {_length(worst['allow'])} allowed" if worst.get("allow") else ""
+        return f"{span}: " + crossing_text(worst["hit"], who, p["second"]) + allowed + at
+    if kind == "join":
+        return f"{span} {who} costume join: head and collar or cuff and hem open {_length(worst['value'])}{at}"
+    if kind == "sole":
+        return f"{span} {who} shoes and floor: sole {_length(-worst['value'])} below the floor{at}"
+    if kind == "duplicates":
+        return f"{span} {who} costume: {int(worst['value'])} duplicate triangles{at}"
+    if kind == "zero":
+        return f"{span} {who} costume: {int(worst['value'])} zero-area triangles{at}"
+    if kind == "empty":
+        return f"{span} {who} and {p['second']}: declared mesh {worst['value']} is empty"
+    return f"{span} {who} costume: {worst['value']}"
+
+
+def findings(report):
+    """One line per problem, merging consecutive frames of the same figure or pair."""
+    runs = []
+    order = sorted(report["problems"], key=lambda p: (p["kind"], p["first"], p["second"], p["frame"]))
+    for p in order:
+        last = runs[-1] if runs else None
+        if last and (last["kind"], last["first"], last["second"]) == (p["kind"], p["first"], p["second"]) \
+                and p["frame"] == last["end"] + 1:
+            last["end"] = p["frame"]
+            last["frames"] += 1
+            if p["kind"] not in ("costume", "empty") and abs(p["value"]) > abs(last["worst"]["value"]):
+                last["worst"] = p
+        else:
+            runs.append(dict(p, start=p["frame"], end=p["frame"], frames=1, worst=p))
+    return [_describe(run) for run in sorted(runs, key=lambda r: (r["start"], r["kind"], r["first"]))]
+
+
+def headline(report):
+    """A one-line summary for PASS lines and the workprint."""
+    worst = [info["worst"] for info in report["figures"].values()]
+    join = max((w["join"][0] for w in worst if "join" in w), default=0.0)
+    sole = min((w["sole"][0] for w in worst if "sole" in w), default=None)
+    figures = sum(info["frames"] for info in report["figures"].values())
+    text = f"{figures} figure frames over {report['frames']} frames, {report['pairs']} declared pair checks"
+    text += f", widest join {_length(join)}"
+    if sole is not None:
+        text += f", lowest sole {_length(abs(sole))} {'below' if sole < SOLE_LIMIT else 'above'} the floor"
+    if report["skipped"]:
+        text += ", skipped " + ", ".join(f"{k} ({why})" for k, why in sorted(report["skipped"].items()))
+    return text + f", {report['seconds']:.1f} s on {report['workers']} workers"
+
+
+def summary(report, limit=200):
+    """A JSON-safe record of the sweep with at most limit problems."""
+    def plain(value):
+        if isinstance(value, dict):
+            return {str(k): plain(v) for k, v in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [plain(v) for v in value]
+        if isinstance(value, (np.floating, float)):
+            return round(float(value), 7)
+        if isinstance(value, (np.integer, int)) and not isinstance(value, bool):
+            return int(value)
+        return value
+
+    lines = findings(report)
+    return plain(dict(report, problems=report["problems"][:limit], findings=lines, headline=headline(report),
+                      units="m"))
+
+
+def require(report, shown=5):
+    """Raise Clearance naming the frames, both meshes and the depth of each problem."""
+    lines = findings(report)
+    if lines:
+        more = f"\n... {len(lines) - shown} more" if len(lines) > shown else ""
+        count = f"{len(lines)} clearance problem" + ("s" if len(lines) > 1 else "")
+        raise Clearance(count + "\n" + "\n".join(lines[:shown]) + more)
+

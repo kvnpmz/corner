@@ -68,6 +68,35 @@ def gates(play):
     print("PASS captions, dialogue, float32 stems, exact premix and PCM24", report["cues"])
 
 
+def clearance(play):
+    """Audit every visible figure on every frame, plus the crossings craft.py declares.
+
+    craft.FLOOR or craft.floor(actor, frame, xyz) sets the ground, crossings(frame, people)
+    yields (name, mesh, name, mesh) with an optional allowed grip depth, and UNAUDITED maps
+    actors to the test covering them.
+    """
+    import craft
+    import mesh_checks
+
+    play.make_cast(reuse_maps=True)
+    hook = getattr(craft, "floor", None)
+    report = mesh_checks.sweep(play, floor=hook if callable(hook) else getattr(craft, "FLOOR", 0.0),
+                               crossings=getattr(craft, "crossings", None),
+                               skip=getattr(craft, "UNAUDITED", None))
+    record = mesh_checks.summary(report)
+    record["direction"] = directed.digest((HERE / directed.RECEIPT).read_bytes())
+    directed.publish(CHECKS, {"clearance.json": directed.encode(record)})
+    lines = record["findings"]
+    if lines:
+        for line in lines[:5]:
+            print("FAIL clearance", line, flush=True)
+        more = f", {len(lines) - 5} more in checks/clearance.json" if len(lines) > 5 else ""
+        count = f"{len(lines)} problem" + ("s" if len(lines) > 1 else "")
+        raise ValueError(f"clearance found {count}{more}. Fix the meshes, or declare "
+                         "FLOOR, floor, crossings or UNAUDITED in craft.py as CONTRACT.md describes")
+    print("PASS clearance", record["headline"], flush=True)
+
+
 def main(mode, *args):
     if mode in ("voices", "approve", "prep", "sidecar"):
         from render_cut import writable
@@ -109,6 +138,7 @@ def main(mode, *args):
         directed.publish(HERE, {"candidate.sha256": subprocess.check_output(["sha256sum", movie])})
         subprocess.run(["sha256sum", "-c", HERE / "candidate.sha256"], check=True)
     elif mode == "gates":
+        clearance(play)
         gates(play)
     elif mode == "models":
         import pose_checks
