@@ -95,6 +95,29 @@ class Scenes(unittest.TestCase):
             card.write_text("# Part 19\n")
             self.assertNotEqual(vc.cache_key(ep), key)
 
+    def test_worker_generation_keeps_original_failure_and_replay(self):
+        def cases(checks, run):
+            with patch.object(scene_trials, "order", run):
+                scene_trials.generated(checks, vc.validate_board)
+
+        calls = []
+        def once(case):
+            calls.append(case)
+            if len(calls) == 1:
+                raise OSError("cannot fork")
+
+        with self.assertRaisesRegex(vc.FailedCase, "direct.order.*cannot fork"):
+            cases(self.checks(deep=True), once)
+        self.assertEqual(len(calls), 1)
+        cases(self.checks(replay=True), calls.append)
+        self.assertEqual(calls, [calls[0]] * 2)
+        run = []
+        cases(self.checks(deep=True), run.append)
+        self.assertIn(dict(first=1633, count=5), run)
+        self.assertIn(dict(first=1598, count=2), run)
+        self.assertIn(dict(first=11, count=17), run)
+        self.assertGreaterEqual(len(run), 5)
+
     def test_wrong_anchor_and_stale_audio_binding(self):
         timeline, play = self.fixture()
         plan = deepcopy(timeline.original)

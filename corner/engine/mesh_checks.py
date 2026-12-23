@@ -18,7 +18,8 @@ import time
 import numpy as np
 
 JOIN_LIMIT = 1e-9
-SOLE_LIMIT = -1e-6
+# Metres. Allow 2 mm of contact and the previous 1 µm of float roundoff.
+SOLE_LIMIT = -0.002 - 1e-6
 REACH = 0.02
 CANDIDATES = 600
 
@@ -601,7 +602,7 @@ def headline(report):
     text = f"{figures} figure frames over {report['frames']} frames, {report['pairs']} declared pair checks"
     text += f", widest join {_length(join)}"
     if sole is not None:
-        text += f", lowest sole {_length(abs(sole))} {'below' if sole < SOLE_LIMIT else 'above'} the floor"
+        text += f", lowest sole {_length(abs(sole))} {'below' if sole < 0 else 'above'} the floor"
     if report["skipped"]:
         text += ", skipped " + ", ".join(f"{k} ({why})" for k, why in sorted(report["skipped"].items()))
     return text + f", {report['seconds']:.1f} s on {report['workers']} workers"

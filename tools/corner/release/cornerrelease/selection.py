@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from cornerctl.errors import RefusedError
+from cornerctl.repository import git_command
 from cornerctl.ratchet import release_record, validate
 
 from .errors import GuardError
@@ -15,7 +16,7 @@ from .paths import exclusive_link
 
 
 def git(project, *args, env=None):
-    result = subprocess.run(["git", *args], cwd=project.root, env=env,
+    result = subprocess.run(git_command(project.root,*args), cwd=project.root, env=env,
                             text=True, capture_output=True)
     if result.returncode:
         raise GuardError(f"git {args[0]} failed: {result.stderr.strip()}")

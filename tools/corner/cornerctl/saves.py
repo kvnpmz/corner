@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 from .contracts import slot, validate, insist, read
+from .repository import git_command
 
 LIMIT=25*1024**2
 STEPS=('approve','prep','workprint','candidate')
@@ -19,7 +20,7 @@ def save(project,n,step):
     with tempfile.TemporaryDirectory() as d:
         env=dict(os.environ,GIT_OPTIONAL_LOCKS='0',GIT_INDEX_FILE=str(Path(d)/'index'))
         def git(*args,data=None):
-            return subprocess.check_output(['git',*args],input=data,cwd=root,env=env).decode().strip()
+            return subprocess.check_output(git_command(project,*args),input=data,cwd=root,env=env).decode().strip()
         git('read-tree','HEAD')
         ref=f'refs/corner/part{n}/{step}'
         prior=git('for-each-ref','--format=%(objectname)',ref)

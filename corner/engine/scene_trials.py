@@ -118,5 +118,6 @@ def generated(checks, validate):
     if checks.args.deep or "direct.order" in checks.saved:
         checks.property("direct.order", st.fixed_dictionaries(dict(
             first=st.integers(0, 1750), count=st.integers(1, 24))), order, budget=1,
-            required=[dict(first=11, count=17)])
+            external=True, required=[dict(first=11, count=17), dict(first=1633, count=5),
+                                     dict(first=1598, count=2)])
     return scenes

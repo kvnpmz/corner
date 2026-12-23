@@ -23,7 +23,8 @@ from .config import load_config
 from .errors import CornerError
 from .util import iso_utc, utc_stamp
 
-ERROR_RE = re.compile(r'Traceback|\w*Error\b|AssertionError|^FAIL\b|^ERROR\b|timed out after', re.M)
+ERROR_RE = re.compile(r'^(?:FAIL\b|ERROR\b|fatal:|timed out after|cannot start:|near_freeze_ranges |'
+                      r'suspect_exposure |unexpected_duplicates |large_changes )')
 FRAME_RE = re.compile(r'File "([^"]+)", line (\d+)')
 RAISED_RE = re.compile(r'^(\w+(?:Error|Exception|Exit)\b.*)$', re.M)
 HEAD_BYTES = 4096
@@ -83,13 +84,13 @@ def _clip(text, width=200):
 
 def diagnose(text, root, limit):
     """(excerpt lines, 'file:line message' or None) for a failed step's output."""
-    lines = text.splitlines()[1:]
-    first = next((i for i, line in enumerate(lines) if ERROR_RE.search(line)), None)
-    if first is None:
-        chosen = lines[-limit:]
-    else:
-        chosen = lines[max(0, first - 2):max(0, first - 2) + limit]
-    excerpt = [_clip(line) for line in chosen if line.strip()][:limit]
+    lines = [s for s in text.splitlines() if s.strip() and not s.startswith('$ ')]
+    findings = [s for s in lines if ERROR_RE.match(s)]
+    raised = RAISED_RE.findall(text)
+    chosen = findings + raised[-1:]
+    if not chosen:
+        chosen = [s for s in lines if not s.startswith(('PASS ', 'verification_seconds '))][-limit:]
+    excerpt = [_clip(line) for line in chosen][:limit]
     where = None
     frames = FRAME_RE.findall(text)
     root_text = str(root) + os.sep
@@ -98,7 +99,6 @@ def diagnose(text, root, limit):
         name, line_no = local[-1]
         if name.startswith(root_text):
             name = name[len(root_text):]
-        raised = RAISED_RE.findall(text)
         where = _clip(f'{name}:{line_no} ' + (raised[-1] if raised else ''), 180).strip()
     return excerpt, where
 
@@ -270,6 +270,8 @@ def main(argv=None):
         record.update(status='fail', reason=reason, excerpt=excerpt, at=where,
                       keys=keys, fixes=fixes, notes=notes)
         print(f'FAIL {label}: {reason} ({secs:.1f}s) log={log_path}', flush=True)
+        for line in excerpt:
+            print(line, flush=True)
         report['failed'] = {k: step[k] for k in ('index', 'group', 'name')}
         break
 

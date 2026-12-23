@@ -200,7 +200,7 @@ class Checks:
         self.saved[name] = value
         store(self.path, self.saved)
 
-    def property(self, name, strategy, test, budget=32, *, required=()):
+    def property(self, name, strategy, test, budget=32, *, required=(), external=False):
         """Generate and shrink with the full budget, then fill unvisited mandatory cases."""
         from hypothesis import Phase, given, settings
 
@@ -223,6 +223,11 @@ class Checks:
         if self.args.replay:
             return
 
+        # Generate the same full budget for process/IO tests, but exercise them
+        # outside shrinking. A transient OS failure must retain its first error
+        # and replay case, even if a second invocation would succeed.
+        cases = []
+
         @settings(
             max_examples=budget * (4 if self.args.deep else 1),
             derandomize=True,
@@ -233,10 +238,16 @@ class Checks:
         )
         @given(strategy)
         def generated(value):
-            check(json.loads(compact(value)))
+            case = json.loads(compact(value))
+            if external:
+                cases.append(case)
+            else:
+                check(case)
 
         try:
             generated()
+            for value in cases:
+                check(value)
             for value in list(pending.values()):
                 check(value)
         except FailedCase as exc:

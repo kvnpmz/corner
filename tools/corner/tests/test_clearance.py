@@ -64,6 +64,18 @@ def poke(f, people):
 
 
 class Depth(unittest.TestCase):
+    def test_shoe_contact_tolerance_in_metres(self):
+        play = studio(frames=1)
+        sole = check.audit(play, strict=False)["F"]["worst"]["sole"][0]
+        for depth in (0.001, 0.002):
+            check.audit(play, floor=sole + depth)
+            result = check.sweep(play, floor=sole + depth, processes=1)
+            summary = check.summary(result)
+            self.assertFalse(summary["findings"])
+            self.assertIn("below the floor", summary["headline"])
+        with self.assertRaisesRegex(check.Clearance, "shoes and floor"):
+            check.audit(play, floor=sole + 0.0021)
+
     def test_depth_follows_the_overlap_not_the_mesh_size(self):
         wall = box([0, 0, 0], [1, 1, 1])
         for depth in (0.0005, 0.003, 0.02, 0.08):

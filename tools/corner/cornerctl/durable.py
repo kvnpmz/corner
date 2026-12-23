@@ -8,6 +8,7 @@ import sys
 import tempfile
 from .contracts import read, sha, local, insist, identity
 from .util import sha256_file
+from .repository import git_command
 
 MANIFEST='checks/delivery.json'
 
@@ -108,7 +109,7 @@ def verify(layout,n,record,base=None,pre=False):
         name,storage=f['path'],f['storage']
         if storage=='git':
             local(layout.root,name)
-            result=subprocess.run(['git','show',data['source']+':./'+name],
+            result=subprocess.run(git_command(layout.root,'show',data['source']+':./'+name),
                                   cwd=layout.root,capture_output=True)
             insist(result.returncode==0,'missing source blob '+name)
             blob=result.stdout

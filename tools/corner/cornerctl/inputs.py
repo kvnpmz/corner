@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 from .contracts import TOOL, TEMPLATES, DEFINITION, read, sha, local, insist
+from .repository import git_command
 
 
 def tooling():
@@ -15,7 +16,7 @@ def tooling():
 
 
 def recovery(root, inputs):
-    tracked=subprocess.check_output(['git','--no-optional-locks','ls-files','-z'],cwd=root)
+    tracked=subprocess.check_output(git_command(root,'--no-optional-locks','ls-files','-z'),cwd=root)
     tracked=set(os.fsdecode(tracked).split('\0'))
     copies=[]
     manifest={}

@@ -252,6 +252,16 @@ def streams(o):
     )
 
 
+def loudness_summary(summary):
+    values = []
+    for key, unit in (("I", "LUFS"), ("Peak", "dBFS")):
+        match = re.search(rf"(?m)^\s*{key}:\s*([+-]?\d+(?:\.\d+)?)\s+{unit}\s*$", summary)
+        if not match or not np.isfinite(value := float(match[1])):
+            raise ValueError(f"Missing or invalid FFmpeg {key} ({unit}), inspect loudness.txt")
+        values.append(value)
+    return values
+
+
 def decode(o):
     cmd = [
         "ffmpeg",
@@ -281,9 +291,10 @@ def decode(o):
     (o.out / "framehash.txt").write_text(res.stdout)
     hashes = [row.split(",")[-1].strip() for row in res.stdout.splitlines() if row and not row.startswith("#")]
     require(len(hashes) == o.count, "Incomplete full-resolution decode")
-    summary = res.stderr.split("Summary:")[-1]
+    summary = res.stderr.rsplit("Summary:", 1)[-1]
     (o.out / "loudness.txt").write_text(summary)
-    loudness, peak = [float(re.search(key + r"\s*(-?[0-9.]+)", summary).group(1)) for key in ("I:", "Peak:")]
+    require("Summary:" in res.stderr, "Missing FFmpeg loudness summary, inspect loudness.txt")
+    loudness, peak = loudness_summary(summary)
     return hashes, dict(full_decode="pass", integrated_LUFS=loudness, true_peak_dBTP=peak)
 
 
@@ -382,9 +393,16 @@ def verify(o):
         "pcm_to_aac_delay_samples",
         "noncut_extrema_frame_value",
         "verification_seconds",
-        *failures,
     ]:
         print(key, results[key])
+    for failure in failures:
+        if failure == "Loudness or peak headroom":
+            detail = f"{results['integrated_LUFS']} LUFS (-16.5 to -13.8), {results['true_peak_dBTP']} dBTP (max -1)"
+        elif failure == "PCM to AAC synchronization":
+            detail = results["sync_windows"]
+        else:
+            detail = results[failure]
+        print("FAIL", failure, detail, flush=True)
     require(not failures, f"Inspect {report} for {failures}")
 
 
