@@ -166,10 +166,10 @@ CATALOGUE = [
     Entry('guides-stop', 'the deliberate Tier 2 guides stop',
           [r'RESULT guides', r'the guides are not ready', r'does not contain the approved SHA',
            r'first sentence is not Part', r'does not mention part\d+/SCRIPT\.md'],
-          'EPISODE.md, the FILMMAKING.md continuity facts and PLAN_NEXT.md need the release edits',
-          ['corner release {n} --sha {sha} --from deliver'],
+          'review the episode card and update the FILMMAKING.md continuity facts for this release',
+          ['corner release {n} --sha {sha}'],
           'edit next/EPISODE.md (<=15 lines with the SHA), FILMMAKING.md (SHA and '
-          '../archive/corner/part{n}/SCRIPT.md) and the PLAN_NEXT.md first sentence, then run the fix'),
+          '../archive/corner/part{n}/SCRIPT.md), then resume the approved release'),
     Entry('wait-cap', '--wait is above the five-minute tool limit',
           [r'--wait must be at most'],
           'calls must return before the 300 s tool timeout',
