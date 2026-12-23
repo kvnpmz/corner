@@ -214,7 +214,7 @@ class DirectCLI(CornerTestCase):
             voicebank.audition()
             voicebank.conform(True)
 
-    def test_prepare_commits_only_the_episode_before_final_prep(self):
+    def production_project(self):
         self.fixture()
         shutil.copy(TOOLS/"corner", self.tmp/"tools/corner")
         shutil.copy(TOOLS/"release/corner-release", self.tmp/"tools/corner/release")
@@ -227,6 +227,48 @@ class DirectCLI(CornerTestCase):
         (self.ep/"mix.py").write_text("def design(session): pass\n")
         git("add", "tools", "project/engine", "project/library", "project/.gitignore")
         git("commit", "-qm", "infrastructure")
+        return git
+
+    def test_parallel_preparations_and_local_cue_correction(self):
+        from concurrent.futures import ThreadPoolExecutor
+        git = self.production_project()
+        def prepare(n):
+            proc = self.run_cli("prepare", n, "--wait", 60, timeout=90)
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+            self.assertNotIn("state=running", proc.stdout)
+        prepare(18)
+        first = read(self.ep/"shots.json")["frames"]
+        early = self.ep/"work/early/night/workprint.mp4"
+        early.parent.mkdir(parents=True, exist_ok=True)
+        early.write_bytes(b"keep for comparison")
+        cues = read(self.ep/"cues.json")
+        cues["end"] = "line.one.end+50"
+        (self.ep/"cues.json").write_text(json.dumps(cues))
+
+        other = self.project/"episodes/part19"
+        self.assertEqual(self.run_cli("fork", 19, "--from", 17).returncode, 0)
+        for name in ("SCRIPT.md", "cues.json", "voices.json", "mix.py"):
+            shutil.copy(self.ep/name, other/name)
+        shutil.copytree(self.ep/"checks/night", other/"checks/night")
+        options = other/"checks/night/options.json"
+        options.write_text(options.read_text().replace("episodes/part18/", "episodes/part19/"))
+        proc = self.run_cli("build", 19, "approve", "--wait", 60, timeout=90)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        before = git("rev-parse", "HEAD")
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(prepare, [18, 19]))
+        revisions = git("rev-list", before + "..HEAD").splitlines()
+        self.assertEqual(len(revisions), 4)
+        for rev in revisions:
+            subject = git("show", "-s", "--format=%s", rev)
+            n = int(subject.split()[2])
+            names = git("diff", "--name-only", rev+"^", rev).splitlines()
+            self.assertTrue(names and all(x.startswith(f"project/episodes/part{n}/") for x in names))
+        self.assertEqual(read(self.ep/"shots.json")["frames"], first + 6)
+        self.assertEqual(early.read_bytes(), b"keep for comparison")
+
+    def test_prepare_commits_only_the_episode_before_final_prep(self):
+        git = self.production_project()
         other = self.project/"episodes/part19"
         other.mkdir()
         (other/"note").write_text("staged")
