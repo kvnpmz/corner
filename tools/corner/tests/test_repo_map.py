@@ -154,6 +154,23 @@ class RepoMapTests(unittest.TestCase):
         self.assertEqual(self.run_map('--check').returncode, 0)
         self.assertEqual(sorted(p.name for p in self.root.glob('.REPO_MAP*')), [])
 
+    def test_concurrent_selected_maps_leave_default_alone(self):
+        from concurrent.futures import ThreadPoolExecutor
+        self.assertEqual(self.run_map().returncode, 0)
+        path = self.root / 'REPO_MAP.txt'
+        before = path.read_bytes()
+        with ThreadPoolExecutor(3) as pool:
+            old, new, check = pool.map(self.run_map, ['7', '8', '--check'])
+        for result in (old, new, check):
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('episodes/part7/staging.py: 1 older', old.stdout)
+        self.assertNotIn('part8/staging', old.stdout)
+        self.assertIn('part8/staging', new.stdout)
+        self.assertNotIn('part7/staging', new.stdout)
+        self.assertIn('Optional episode hooks', prose(old.stdout))
+        self.assertNotEqual(self.run_map('9').returncode, 0)
+        self.assertEqual(path.read_bytes(), before)
+
     def test_without_an_episode_the_map_says_so(self):
         for slot in (self.root / 'episodes').iterdir():
             shutil.rmtree(slot)

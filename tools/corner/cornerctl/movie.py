@@ -17,7 +17,7 @@ from .util import sha256_file, sidecar_parts
 def arguments(parser):
     parser.add_argument('episode', type=int)
     parser.add_argument('--movie', type=Path, help='episode output movie (default candidate.mp4)')
-    parser.add_argument('--board', type=Path, help='shot manifest (default next/shots.json)')
+    parser.add_argument('--board', type=Path, help='shot manifest (default episodes/partN/shots.json)')
     parser.add_argument('--checks', type=Path, help='engine checks.json matching the movie')
     parser.add_argument('--compare', metavar='MOVIE|previous', help='compare decoded frames and audio')
     parser.add_argument('--dry-run', action='store_true', help='read metadata only, no FFmpeg or writes')

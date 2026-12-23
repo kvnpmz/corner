@@ -18,8 +18,8 @@ EXAMPLES = [
     ('corner review 18 --shot table --sheet', 'start, middle and last frame'),
     ('corner review 18 --frames 2,10,20 --crop 60,120,240,240', 'numbered crop sheet'),
     ('corner review 18 --motion --sheet', 'motion extrema with adjacent frames'),
-    ('corner review 18 --contacts --events next/contacts.json', 'episode-defined events'),
-    ('corner review 18 --movie next/work/early/night/workprint.mp4 --page 2', 'next 12 samples'),
+    ('corner review 18 --contacts --events episodes/part18/contacts.json', 'episode-defined events'),
+    ('corner review 18 --movie episodes/part18/work/early/night/workprint.mp4 --page 2', 'next 12 samples'),
 ]
 
 

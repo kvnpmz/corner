@@ -243,9 +243,11 @@ worked example and episode hooks. Use `corner build N prep` after locking takes.
 edit a cue and run `corner direct N preview ID`. Compile and preview share the job lock, waiting,
 dry run and JSON contracts. Fresh verification checks the direction receipts. Prep saves
 declared dependencies and approved recordings in the episode for isolated rebuilds.
-After a fork, `corner fork` and `corner new` rebuild `REPO_MAP.txt` so it lists the new episode,
-and leave that change for the episode's commit. If the rebuild fails, the fork stands and the
-result says how to rerun `python3 -B repo_map.py`.
+`corner fork` and `corner new` rebuild `REPO_MAP.txt` for the highest numbered stamped slot.
+If the rebuild fails the claim stands. From `corner/`, use `python3 -B repo_map.py N`
+to print your live slot's map without changing the shared file, even during another fork.
+For maintenance after a fork or archive, `python3 -B repo_map.py` atomically refreshes
+the default map and `python3 -B repo_map.py --check` checks it.
 Under directed-v1, the CLI routes beat previews, workprints, looks and candidates directly
 to `engine/render_cut.py`. It runs the wrapper's setup checks and calls `engine/movie.py`.
 The generated wrapper uses that same command. An episode's `table_render.py` cannot select

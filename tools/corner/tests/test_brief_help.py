@@ -115,6 +115,12 @@ class StatusBriefTests(CornerTestCase):
 
 
 class HelpTopicTests(CornerTestCase):
+    def test_review_paths_follow_the_episode_layout(self):
+        for name in ('review', 'evidence'):
+            usage = self.run_cli(name, '--help').stdout
+            self.assertIn('episodes/partN/shots.json', usage)
+            self.assertNotIn('next/', self.run_cli('help', name).stdout + usage)
+
     def test_every_command_has_usage_and_examples(self):
         for name in sorted(SPECS):
             with self.subTest(command=name):

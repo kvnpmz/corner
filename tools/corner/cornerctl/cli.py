@@ -169,9 +169,9 @@ def main(argv=None):
                 except ValueError as exc:
                     raise UsageError(str(exc)) from exc
                 if current is not None and current != ep_num:
-                    raise UsageError(f'next/EPISODE.md is Part {current}, not Part {ep_num}')
+                    raise UsageError(f'{layout.relative}/EPISODE.md is Part {current}, not Part {ep_num}')
                 if current is None and name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify'):
-                    raise UsageError(f'missing next/EPISODE.md, run corner fork {ep_num}')
+                    raise UsageError(f'missing {layout.relative}/EPISODE.md, run corner fork {ep_num}')
                 if name in ('build', 'check', 'verify'):
                     from .commands.direct import wiring
                     if (layout.archived(ep_num).exists() or any(p.is_symlink() for p in layout.next.rglob('*'))

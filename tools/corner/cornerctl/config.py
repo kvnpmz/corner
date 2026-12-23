@@ -141,7 +141,7 @@ class Layout:
             heading = stream.readline().strip()
         match = re.match(r'^# Part ([1-9][0-9]*)\b', heading)
         if not match:
-            raise ValueError('next/EPISODE.md must start with # Part N')
+            raise ValueError(f'{self.relative}/EPISODE.md must start with # Part N')
         return int(match[1])
 
     def film(self, n):

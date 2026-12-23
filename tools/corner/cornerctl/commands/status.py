@@ -25,7 +25,7 @@ EXAMPLES = [
 ]
 
 SHA_IN_CARD = re.compile(r'SHA-256[^0-9a-fA-F]{0,20}([0-9a-fA-F]{64})')
-BUILD_RE = re.compile(r'next/(?:build[.]sh|run|play[.]py|print[.]py|work/iterate)')
+BUILD_RE = re.compile(r'(?:next|episodes/part(\d+))/(?:build[.]sh|run|play[.]py|print[.]py|work/iterate)')
 
 
 def add_arguments(parser):
@@ -117,7 +117,7 @@ def _processes_for(n, project):
         if not cmd:
             continue
         match = BUILD_RE.search(cmd)
-        if not match:
+        if not match or match[1] not in (None, str(n)):
             continue
         if Layout(project).number() != n or 'corner status' in cmd:
             continue
@@ -255,7 +255,7 @@ def _next_hint(n, project, stage, verify=None):
             return f'before rendering: corner verify {n} --only standard,episode'
     hints = {
         'releasing': f"watch the release: corner status {n}; or corner release {n} --sha <sha>",
-        'candidate-ready': f"review next/candidate.mp4, then corner prompt release {n} --sha <sha>",
+        'candidate-ready': f"review episodes/part{n}/candidate.mp4, then corner prompt release {n} --sha <sha>",
         'building': f"wait: rerun the build command or corner status {n}",
         'in-production': f"render the candidate: corner build {n} candidate",
         'planned': f"start production: corner prompt produce {n}",
@@ -304,8 +304,8 @@ def _render(n, ctx, state):
     elif stage == 'candidate-ready':
         size = candidate.stat().st_size
         sha = state['candidate_sha']
-        summary.append(f"Candidate next/candidate.mp4 {size} bytes SHA-256 {sha}")
-        summary.append(f"Sidecar next/candidate.sha256 verifies; waiting for SHA approval")
+        summary.append(f"Candidate episodes/part{n}/candidate.mp4 {size} bytes SHA-256 {sha}")
+        summary.append(f"Sidecar episodes/part{n}/candidate.sha256 verifies; waiting for SHA approval")
         details['candidate'] = {'path': str(candidate), 'bytes': size, 'sha256': sha,
                                 'sidecar_ok': True}
     elif stage == 'building':
@@ -315,18 +315,18 @@ def _render(n, ctx, state):
     elif stage == 'in-production':
         count = sum(1 for _ in state['part_dir'].glob('**/*.py'))
         tail = 'candidate exists; checks or iteration in progress' if candidate.is_file() else 'no candidate yet'
-        summary.append(f"next/ has code ({count} Python files); {tail}")
+        summary.append(f"episodes/part{n}/ has code ({count} Python files); {tail}")
         details['part'] = {'path': str(state['part_dir'])}
     elif stage == 'planned':
-        summary.append(f"next/PROMPT.md present; no code yet")
+        summary.append(f"episodes/part{n}/PROMPT.md present; no code yet")
     else:
-        summary.append(f"no next/ code or PROMPT.md yet")
+        summary.append(f"no episodes/part{n}/ code or PROMPT.md yet")
 
     if candidate.is_file() and stage not in ('released', 'candidate-ready', 'releasing'):
         size = candidate.stat().st_size
         sha = state['candidate_sha']
         summary.append(
-            f"Candidate next/candidate.mp4 {size} bytes SHA-256 {sha}"
+            f"Candidate episodes/part{n}/candidate.mp4 {size} bytes SHA-256 {sha}"
             f" sidecar {'ok' if state['candidate_ok'] else 'missing/mismatch'}")
         details['candidate'] = {'path': str(candidate), 'bytes': size,
                                 'sha256': sha, 'sidecar_ok': state['candidate_ok']}

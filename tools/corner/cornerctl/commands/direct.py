@@ -46,7 +46,7 @@ def query(ctx, cmd, engine):
     proc = subprocess.run([ctx.cfg['project']['venv_python'], '-B', '-P', *cmd],
                           cwd=root, env=env, capture_output=True, text=True, timeout=120)
     if proc.returncode:
-        error = (proc.stderr or proc.stdout or 'check next/cues.json').strip().splitlines()
+        error = (proc.stderr or proc.stdout or f'check {Layout(root).relative}/cues.json').strip().splitlines()
         raise FailError(error[-1][:300], next_hint='corner help direct')
     return json.loads(proc.stdout.strip().splitlines()[-1])
 
@@ -75,7 +75,7 @@ def run(args, ctx):
             or any(p.is_symlink() for p in layout.next.rglob('*'))):
         raise RefusedError('use an active unlinked episode')
     if not (layout.next / 'cues.json').is_file():
-        raise RefusedError('missing next/cues.json', next_hint=f'corner fork {n}')
+        raise RefusedError(f'missing episodes/part{n}/cues.json', next_hint=f'corner fork {n}')
     wiring(layout)
     if mode in ('take', 'takes'):
         return takes(layout, n, key)

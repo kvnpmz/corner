@@ -38,7 +38,7 @@ def _catalogue(ctx):
         line = f'{line}, {key}' if line else key
     if line:
         summary.append(line)
-    data = {'catalogue': [{'key': e.key, 'title': e.title} for e in repairs.CATALOGUE]}
+    data = {'catalogue': [{'key': e.key, 'title': repairs.fill(e.title, repairs.values())} for e in repairs.CATALOGUE]}
     return Result(cmd=NAME, summary=summary, data=data, extra_fields=[('known', len(keys))])
 
 
@@ -90,7 +90,7 @@ def run(args, ctx):
     found, reason, sha = _live(ctx, n, sha, entry)
     vals = repairs.values(n, sha, ctx.project_root, python)
     budget = int(ctx.cfg['limits']['output_lines']) - 1
-    summary = [f'{entry.key}: {entry.title}', f'cause: {repairs.fill(entry.cause, vals)}']
+    summary = [f'{entry.key}: {repairs.fill(entry.title, vals)}', f'cause: {repairs.fill(entry.cause, vals)}']
     fixes = []
     if found:
         fails = sum(1 for f in found if f.get('level') == 'fail')
@@ -113,7 +113,7 @@ def run(args, ctx):
         summary.append('also matches: ' + ', '.join(e.key for e in entries[1:5]))
     if n is None:
         summary.append('note: pass --episode N for exact commands and a live check')
-    data = {'match': entry.key, 'title': entry.title, 'cause': entry.cause, 'fixes': fixes,
+    data = {'match': entry.key, 'title': repairs.fill(entry.title, vals), 'cause': repairs.fill(entry.cause, vals), 'fixes': fixes,
             'live': found, 'also': [e.key for e in entries[1:]], 'episode': n}
     extra = [('match', entry.key)]
     if found is not None:

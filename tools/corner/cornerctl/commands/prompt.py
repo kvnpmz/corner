@@ -109,12 +109,12 @@ def run(args, ctx):
                                next_hint=f"corner prompt release {n} --sha <sha>")
         sidecar = Layout(ctx.project_root).sidecar
         if not sidecar.is_file():
-            raise RefusedError(f'candidate sidecar is missing: next/candidate.sha256',
+            raise RefusedError(f'candidate sidecar is missing: episodes/part{n}/candidate.sha256',
                                next_hint=f"corner build {n} candidate")
         recorded, _rel = sidecar_parts(sidecar)
         if sha != recorded:
             raise RefusedError(
-                f'--sha {sha[:12]}… does not match next/candidate.sha256 '
+                f'--sha {sha[:12]}… does not match episodes/part{n}/candidate.sha256 '
                 f'({(recorded or "missing")[:12]}…)')
         from ..production import proof
         proof(ctx.project_root)
@@ -146,7 +146,7 @@ def run(args, ctx):
     extra_fields = []
     brief = Layout(ctx.project_root).next / 'PROMPT.md'
     if kind in ('produce', 'iterate') and not brief.is_file():
-        summary.append(f"WARNING brief missing: next/PROMPT.md does not exist yet")
+        summary.append(f"WARNING brief missing: episodes/part{n}/PROMPT.md does not exist yet")
         extra_fields.append(('brief', 'missing'))
     data = {'kind': kind, 'prompt': text}
     if kind == 'release':

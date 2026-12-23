@@ -37,7 +37,7 @@ def run(args, ctx):
         raise RefusedError(f'candidate sidecar is malformed: episodes/part{n}/candidate.sha256')
     candidate = Layout(ctx.project_root).candidate
     if rel and rel != str(Layout(ctx.project_root).candidate.relative_to(ctx.project_root)):
-        raise RefusedError('sidecar must name next/candidate.mp4')
+        raise RefusedError(f'sidecar must name episodes/part{n}/candidate.mp4')
     if not candidate.is_file():
         raise RefusedError(f'candidate file is missing: {rel or candidate}')
     if named != recorded:

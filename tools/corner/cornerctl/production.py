@@ -255,7 +255,7 @@ def next_step(root, n):
     except (OSError, ValueError, RefusedError) as exc:
         return f"check fork wiring • {str(exc)[:105]}"
     if not (here / "SCRIPT.md").is_file():
-        return "write next/SCRIPT.md, then set actors in cues.json and readings in voices.json"
+        return f"write episodes/part{n}/SCRIPT.md, then set actors in cues.json and readings in voices.json"
     options = layout.checks / "night/options.json"
     if not options.is_file():
         return f"corner build {n} voices"
@@ -274,7 +274,7 @@ def next_step(root, n):
     except (ValueError, OSError, KeyError, AttributeError, TypeError, RefusedError):
         return f"corner build {n} prep • after any new takes, audition and lock them first"
     if not (here / "staging.py").is_file():
-        return "write next/staging.py using DIRECTING.md, then preview one shot"
+        return f"write episodes/part{n}/staging.py using DIRECTING.md, then preview one shot"
     if not (layout.work / "early/night/workprint.mp4").is_file():
         return f"corner build {n} workprint"
     if not layout.candidate.is_file():

@@ -24,8 +24,8 @@ EXAMPLES = [
     ('corner evidence 18 --archive-iteration cut1', 'also keep candidate bytes for comparison'),
     ('corner evidence 18 --compare previous', 'compare to latest distinct archived candidate'),
     ('corner evidence 17 --check-delivery', 'verify the approved master against its release record'),
-    ('corner evidence 18 --movie next/work/early/night/workprint.mp4 '
-     '--checks next/work/early/night/checks/checks.json', 'report on the workprint'),
+    ('corner evidence 18 --movie episodes/part18/work/early/night/workprint.mp4 '
+     '--checks episodes/part18/work/early/night/checks/checks.json', 'report on the workprint'),
 ]
 
 

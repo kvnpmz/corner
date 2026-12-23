@@ -228,6 +228,7 @@ def values(n=None, sha=None, root=None, python=None):
 
 
 def fill(template, vals):
+    template = template.replace('next/', 'episodes/part{n}/')
     try:
         return template.format(**vals)
     except (KeyError, IndexError, ValueError):
@@ -241,7 +242,7 @@ def fixes(key, vals):
 
 def match(text):
     """Entries whose patterns occur in text, most specific first."""
-    text = text or ''
+    text = re.sub(r'episodes/part\d+/', 'next/', text or '')
     return [entry for entry in CATALOGUE if any(p.search(text) for p in entry.patterns)]
 
 
