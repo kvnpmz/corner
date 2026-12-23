@@ -1,16 +1,17 @@
 # corner — The Corner production CLI
 
-Python standard library only. Entry point `/workspace/tools/corner/corner`; it runs with `/workspace/venv/bin/python3 -B`.
+The entry point `/workspace/tools/corner/corner` runs with `/workspace/venv/bin/python3 -B`. Use the workspace venv for NumPy, OpenCV and Pillow in the picture tools.
 Config is `/workspace/tools/corner/corner.toml` (override with `CORNER_CONFIG` or `--project DIR`).
 
-Install on PATH for every new shell or session:
+Use the installed command from the project directory.
 
-    ln -s /workspace/tools/corner/corner /workspace/venv/bin/corner
+    cd /workspace/corner
+    export PATH=/workspace/venv/bin:$PATH
 
 ## Commands
 
     corner doctor                              environment, tools, disk, live-production guard
-    corner status [N] [--watch SECS] [--brief] stage, candidate SHA, master check, agent digest
+    corner status [N] [--brief | --resume]     stage, current SHA and recovery context
     corner metrics --episodes A-B [--write]    KPIs versus baseline; --discover N finds sessions
     corner prompt plan|produce|iterate|release N ...   paste-ready kickoffs (release checks SHA)
     corner fork N [--from M] [--dry-run]         copy M's build/test/release wiring only, renumbered
@@ -18,6 +19,7 @@ Install on PATH for every new shell or session:
     corner direct N check|actor ID|shot ID         inspect a resolved scene without writing
     corner direct N takes|take ID               audition digest or one line's alternate takes
     corner direct N compile|preview ID             compile, or prep and render a beat
+    corner direct N rehearse 0,14,55              inspect sparse compiled frames without a mix
     corner build N MODE [ARGS...]              voices, approve, prep, models, workprint, candidate
     corner check N [--deep]                    run video_check on the selected slot --force as a job
     corner check N --replay                    diagnose saved check cases without certifying
@@ -167,6 +169,11 @@ this file.
 
 ### Review and preserve evidence
 
+    corner review N --speech
+    corner review N --line ID
+    corner review N --frame 105
+    corner review N --frames 90:111:2 --sheet
+    corner review N --jitter --sheet
     corner evidence N --check-audio
     corner review N --shot ID --sheet
     corner review N --frames 0,1,2 --crop 60,120,240,240
@@ -182,6 +189,20 @@ requires a passing full decode for the movie SHA, shot count and frame count. On
 of an explicit preview can work without checks. A report describes recorded measurements.
 `--check-audio` evaluates loudness, peak and all three sync windows. `--check-delivery`
 checks the released MP4 against its recorded approval, measurements and verification.
+
+`--speech` reads the matching `audio-review.json` beside the checks. It builds a local
+HTML listening page and stereo WAVs in `work/comparisons/`. Each clip pairs the exact
+line with a second version including up to half a second on either side. Use `--line ID`
+for a specific delivery, including an unflagged one. The list includes internal
+pauses of 350 ms or more. It never vetoes a take. The [measurement notes](../../corner/benchmarks/TOOLS-BASELINE.md)
+explain what Parakeet, signal measurements and the tested interfaces can establish.
+
+`--frame F` writes an unlabelled native-size PNG. Frame ranges use an exclusive end.
+`--jitter` decodes the movie once for optical flow, restarting at cuts. A shot summary
+includes the mean of per-frame 90th percentile speeds and the peak 95th percentile
+reversal count across grid points over half a second. Coordinates and displacement
+use a 720 px wide picture. The screen includes camera motion, props and effects.
+Review the suggested moments in context. The full breakdown is in `--json`.
 
 Review lists matching pages beside `checks.json`. `--overview` samples shot midpoints,
 `--motion` uses recorded extrema and neighbors, and `--contacts --events FILE` accepts
@@ -228,6 +249,10 @@ With `--episode N` (or an episode found in the text) it checks the live project 
 wrong now. `corner explain` alone lists every key; `-` reads the text from stdin.
 
 ## status --brief and fork
+
+After an interruption, `corner status N --resume` adds paths, shot IDs, any
+SHA-matched dialogue flags and a short tail of the existing review notes.
+Use the current files and owner message to resolve stale notes.
 
 `corner status N --brief` is the three-line digest: stage and SHA, the running job or last verify and
 agent activity, and NEXT. `--brief --json` stays under 1.5 KB.
@@ -277,11 +302,16 @@ To reproduce a release, use a separate checkout of the recorded commit with loca
     corner verify 12
     corner release 12 --preflight
     corner explain "the live engine changed after the candidate was reviewed" --episode 12
-    corner gate 12 --sha "$(cut -d' ' -f1 episodes/partN/candidate.sha256)"
+    corner gate 12 --sha "$(cut -d' ' -f1 episodes/part12/candidate.sha256)"
     corner status 12 --brief
     corner prompt release 12 --sha <approved SHA-256>
     corner release 12 --status
-    corner metrics --episodes 5-10 --json
+    corner metrics --episodes 20-25 --json
+    corner metrics --discover 26
+
+Review the discovery candidates before adding them to `metrics/sessions.toml`.
+Include all production threads, including restarts. See [the baseline](../../corner/benchmarks/TOOLS-BASELINE.md)
+for timing, cache accounting and verified sleep intervals.
 
 Tabular data stays in `corner.toml`; command code lives in `cornerctl/commands/<name>.py`.
 The repair catalogue is `cornerctl/repairs.py`; the preflight probes are `cornerctl/preflight.py`.

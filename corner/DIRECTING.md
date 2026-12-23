@@ -1,17 +1,17 @@
 # Direct a scene
 
-Under directed-v1, run `corner fork N` after planning, the required reads and the Git check. Keep the generated `run`, `build.sh`, `roster.py`, `readings.py`, `board.py`, `prepare.py` and `play.py` unchanged. The CLI checks them against `../tools/corner/templates/direct/`. If the fork preserved older code, move episode-specific work into the hooks below and restore those shared entry points. Follow [Production](CONTRACT.md) for cast overrides, takes, mixer hooks, required reviews and evidence. Write the screenplay before final blocking. Edit **episodes/partN/cues.json** for the entire scene.
+Under directed-v1, run `corner fork N` after planning, the required reads and the Git check. Keep the generated `run`, `build.sh`, `roster.py`, `readings.py`, `board.py`, `prepare.py` and `play.py` unchanged. The CLI checks them against `../tools/corner/templates/directed-v1/`. If the fork preserved older code, move episode-specific work into the hooks below and restore those shared entry points. Follow [Production](CONTRACT.md) for cast overrides, takes, mixer hooks, required reviews and evidence. Write the screenplay before final blocking. Edit **episodes/partN/cues.json** for the entire scene.
 
 ```sh
 corner direct actions
 corner build N prep                   # after voices, audition and take lock
 corner direct N check                 # --json for all cuts and beats
 corner direct N shot peace            # or actor M
+corner direct N rehearse 0,14,55      # after compile or prep, before mixing if needed
 corner direct N preview answer        # after an edit, automatic prep if stale
-corner verify N --only standard,episode
 ```
 
-Replace N with the number on the card. `check` resolves everything without writing. `compile` writes only the edit and tracks. Prep also mixes, checks and binds the audio. Preview takes a shot or cue ID, adds three handles each side where possible and writes `episodes/partN/work/detail/ID.mp4`. Use `--dry-run`, `--json`, `--detach` or repeat a running job to attach. Keep the full workprint, candidate, review, listening and exact SHA approval process in CONTRACT.md.
+Replace N with the number on the card. `check` resolves everything without writing. `compile` writes only the edit and tracks. Prep also mixes, checks and binds the audio. Preview takes a shot or cue ID, adds three handles each side where possible and writes `episodes/partN/work/detail/ID.mp4`, `ID.preview.png` and `ID.preview.json`. The sheet and motion report use absolute frames. For sparse stills, `rehearse` draws up to 12 selected frames from the compiled player at 360 px width. It needs a current compile and staging, and skips the mix. Use `--dry-run`, `--json`, `--detach` or repeat a running job to attach. Keep the full workprint, candidate, review, listening and exact SHA approval process in CONTRACT.md.
 
 ## Example
 
@@ -51,7 +51,13 @@ A two-shot scene with a locked line called `stop` from G. Swap in the real cast,
 * Optional `blocking.base(actor, frame, events, speech)` returns one numeric row in `blocking.COLUMNS` order for breath, movement and custom controls. Default is zero. Speech always comes from sound. For custom cameras supply `blocking.camera(frame, shot)` returning eye, aim and FOV. Keep hooks deterministic and free of writes. Declare extra files in `blocking.inputs()` or `craft.inputs()` as project-relative paths, including option manifests and sources for repaired takes. Prep saves selected recordings and declared files by hash under `episodes/partN/checks/direction-inputs/`.
 * Import `play` in `episodes/partN/staging.py`. Use `play.cut[f]` for visibility and staging, `play.lenses[f]` for camera and `play.pose(k,f)` for the registered pose. A custom `staging.pose(k,f)` must feed **play.row(k,f)** to the rig so the silent mouth reaches the jaw. `play.curves` preserves recorded speech for checks. Adapt the episode's set, costume, proof, gates, reviews and tests. Never recompose shots or lenses in staging.
 * Keep independent gates, including recomputation from takes. `prepare.tracks(events,n)` returns articulation and the complete animation object with `columns`, `actors` and `silent`. Verify contacts, actual eyelines and matched frames. Keep custom staging and motion episode-local. For a reusable gesture add its deltas, rise, fall and optional width to `engine/gestures.py` ACTIONS, declare adjustable CONTROLS if needed and add a test for its peak, recovery, conflicts and unaffected controls in `tools/corner/tests/test_direct.py`. Run the suite and regenerate the repo map.
-* Commit the engine, episode sources, cue file, manifests and receipts. For a rebuild use a separate checkout of that commit, the same workspace Python and isolated config, logs, locks and caches. Restore archived media. For each path in `direction.json` → `saved`, restore the archived `checks/direction-inputs/<inputs[path]>` to that relative path and verify its SHA-256. Never overwrite a conflicting file. Run prep and forced verification before rendering. Regenerate the workprint for the performance review, build the candidate and run full verification. Compare manifests and picture. Never promote a rebuild. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) exercises this path.
+* Commit the episode sources, cue file, manifests and receipts. For a rebuild use a separate checkout of that commit, the same workspace Python and isolated config, logs, locks and caches. Restore archived media. For each path in `direction.json` → `saved`, restore the archived `checks/direction-inputs/<inputs[path]>` to that relative path and verify its SHA-256. Never overwrite a conflicting file. Run prep and forced verification before rendering. Regenerate the workprint for the performance review, build the candidate and run full verification. Compare manifests and picture. Never promote a rebuild. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) exercises this path.
+
+## Adding a character
+
+Register new adapters in `craft.CAST` before generating voices. [The registry](engine/registry.py) lists the signatures for paint, cast, pose, build and dress. Keep original rigs and graphics bindings. Rows begin with anchor XYZ in metres, then body and head rotations in degrees and facial channels. Start from the rig pose and source clips. Posed GLBs are inspection snapshots. The head builder needs compatible topology, face maps and eye submeshes. New topology needs an adapter.
+
+In `../archive/corner/part12/part12/`, see `roster.py` and `characters/{mother,father,husband}.py` for new roles, `company.py` for walk sampling, `acting.py` for feet and gaze and `business.py` for hands. Part 7 shows standing fit and Part 8 uses SitCar with explicit seated legs. Part 5 preserves the original car and curb. Its scene and character modules write files at import. Keep them out of live builds.
 
 ## Copy sources for particular scenes
 
