@@ -116,7 +116,15 @@ def main(mode, *args):
 
     if mode == "prep":
         import mix
-
+        try:
+            directed.prepared()
+            require(directed.read(CHECKS / "captions.json")["sha256"] == sound.digest(HERE / "candidate.srt"),
+                    "captions", "refresh caption evidence")
+        except (ValueError, KeyError, TypeError, OSError):
+            pass
+        else:
+            print("PASS current preparation")
+            return
         directed.main("compile")
         play.data()
         soundstage.Session(play.events, play.N).render(mix)

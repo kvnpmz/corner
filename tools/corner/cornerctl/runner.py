@@ -19,7 +19,7 @@ from .util import human_bytes, sidecar_parts, utc_stamp
 MOVIE_ENTRY = ['sh', 'next/run', 'engine/render_cut.py']
 
 DIGEST_PATTERNS = [
-    re.compile(r'^(PASS|FAIL|VERIFY)\b'),
+    re.compile(r'^(PASS|FAIL|VERIFY|WARN)\b'),
     re.compile(r'Traceback'),
     re.compile(r'Error|AssertionError'),
     re.compile(r'^Encoded .* [0-9.]+$'),
@@ -188,9 +188,10 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
             head += ' (attached)'
         summary.append(head)
         digest = scan['digest']
-        if kind == 'build':
+        if kind in ('build', 'prepare'):
             # Nested verification already emits one roll-up per pass.
             digest = [(i, line) for i, line in digest if not re.match(r'^PASS \d+/\d+ ', line)]
+            digest.sort(key=lambda item: not item[1].startswith('WARN '))
         lines_left = budget - 1 - (1 if artifacts else 0)
         if digest:
             for _idx, text in digest[:max(0, lines_left)]:
@@ -202,7 +203,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
         if artifacts:
             parts = [f"{name} ({human_bytes(size)})" for name, size in artifacts.items()]
             summary.append('artifacts: ' + ', '.join(parts))
-        if kind == 'build':
+        if kind in ('build', 'prepare'):
             from .production import next_step
             next_hints = [next_step(project, episode)]
             summary = summary[:budget-1] + ['NEXT ' + next_hints[0]]
@@ -369,7 +370,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
 
         cli_dir, log_name, event_file = _log_location(project, episode, kind, cfg)
         log_path = cli_dir / log_name
-        if kind in ('verify', 'direct') and log_path.exists():
+        if log_path.exists():
             log_path = cli_dir / f'{log_path.stem}-{time.time_ns()}.log'
         started = time.time()
         meta = {
@@ -385,7 +386,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
             '--lock-fd', str(fd), '--lock-path', str(lock_path),
             '--job-file', str(job_file), '--event-file', str(event_file),
             '--log', str(log_path), '--cwd', str(project),
-            '--episode', str(episode), '--kind', kind, '--mode', mode,
+            '--episode', str(episode), '--kind', kind, '--mode=' + mode,
             '--', *command,
         ]
         env = _build_env(cfg)

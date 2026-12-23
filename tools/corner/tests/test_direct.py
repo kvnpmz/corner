@@ -214,6 +214,48 @@ class DirectCLI(CornerTestCase):
             voicebank.audition()
             voicebank.conform(True)
 
+    def test_prepare_commits_only_the_episode_before_final_prep(self):
+        self.fixture()
+        shutil.copy(TOOLS/"corner", self.tmp/"tools/corner")
+        shutil.copy(TOOLS/"release/corner-release", self.tmp/"tools/corner/release")
+        self.cfg.write_text(self.cfg.read_text().replace("/workspace/tools/corner/release/corner-release",
+                           str(self.tmp/"tools/corner/release/corner-release")))
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=self.tmp, text=True).strip()
+
+        shutil.copy(ENGINE.parent/".gitignore", self.project)
+        (self.ep/"mix.py").write_text("def design(session): pass\n")
+        git("add", "tools", "project/engine", "project/library", "project/.gitignore")
+        git("commit", "-qm", "infrastructure")
+        other = self.project/"episodes/part19"
+        other.mkdir()
+        (other/"note").write_text("staged")
+        git("add", "project/episodes/part19")
+        (other/"note").write_text("unstaged")
+        before = git("rev-parse", "HEAD")
+        self.assertEqual(self.run_cli("prepare", 18, "--dry-run").returncode, 0)
+        self.assertEqual(git("rev-parse", "HEAD"), before)
+        for i in range(2):
+            result = self.run_cli("prepare", 18, "--wait", 60, timeout=70)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            if not i:
+                head = git("rev-parse", "HEAD")
+                self.assertIn("cues.json", git("ls-tree", "HEAD^:project/episodes/part18"))
+                self.assertNotIn("direction.json", git("ls-tree", "HEAD^:project/episodes/part18"))
+                self.assertNotIn("episodes/part18/cues.json", read(self.ep/"direction.json")["saved"])
+            else:
+                self.assertIn("current preparation", result.stdout)
+                self.assertEqual(git("rev-parse", "HEAD"), head)
+        self.assertEqual(git("diff", "--cached", "--name-only"), "project/episodes/part19/note")
+        self.assertEqual(git("show", ":project/episodes/part19/note"), "staged")
+        self.assertEqual((other/"note").read_text(), "unstaged")
+        names = git("diff", "--name-only", before, "HEAD").splitlines()
+        self.assertTrue(names and all(x.startswith("project/episodes/part18/") for x in names))
+        (self.ep/"mix.py").write_text("# staged\n")
+        git("add", "project/episodes/part18/mix.py")
+        self.assertIn("resolve staged", self.run_cli("prepare", 18).stdout)
+        self.assertEqual(git("rev-parse", "HEAD"), head)
+
     def test_preservation_and_read_only(self):
         self.fixture()
         (self.ep/'blocking.py').write_text('CUSTOM=1\n')

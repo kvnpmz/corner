@@ -11,6 +11,8 @@ def build(mode,argv):
 
 
 def verify(mode,argv):
+    if mode == 'full':
+        return ['--full']
     changed=mode.startswith('changed:')
     groups=mode.removeprefix('changed:').split('+')
     return (['--changed'] if changed else [])+(['--only',','.join(groups)] if groups!=['standard','episode','release'] else [])
@@ -24,7 +26,7 @@ def direct(mode,argv):
     return mode.split()
 
 
-KINDS=dict(build=build,check=check,verify=verify,direct=direct)
+KINDS=dict(build=build,check=check,verify=verify,direct=direct,prepare=direct)
 
 
 def resume(kind,n,mode,argv=None):

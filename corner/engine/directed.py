@@ -285,7 +285,11 @@ def prepared():
     require(locked() == data["performance"], "takes", "timing changed, rerun prep")
     stamp = HERE / "prepared.json"
     require(stamp.is_file() and read(stamp) == binding(), "mix", "stale, rerun prep")
-    saved_inputs(read(HERE / RECEIPT))
+    receipt = read(HERE / RECEIPT)
+    from cornerctl.inputs import recovery
+    require(recovery(Path.cwd(), receipt["inputs"]) == (receipt["saved"], receipt["recovery"]),
+            RECEIPT, "stale recovery manifest, rerun prep")
+    saved_inputs(receipt)
 
 
 def preview(key):

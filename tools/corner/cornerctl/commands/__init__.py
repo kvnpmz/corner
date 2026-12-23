@@ -4,6 +4,7 @@ import importlib
 
 SPECS = {
     'new': 'claim the next free episode and install the current contract',
+    'prepare': 'commit episode sources and prepare the cut',
     'save': 'retry a failed local source milestone',
     'build': 'run a build mode with a detached log and digest',
     'check': 'run video_check --force [--deep]; log + digest',

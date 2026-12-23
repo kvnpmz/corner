@@ -52,7 +52,7 @@ def run(args, ctx):
     summary = [f"corner {VERSION} — {len(entries)} commands; corner help COMMAND for examples"]
     if not ctx.json_mode:
         pairs = {'build':'check','evidence':'review','help':'lint','metrics':'ratchet','fork':'direct',
-                 'new':'save','reference':'doctor','prompt':'inspect'}
+                 'new':'save','reference':'doctor','prompt':'inspect','gate':'release','prepare':'status'}
         for name in sorted(entries):
             if name in pairs.values():
                 continue
@@ -66,9 +66,8 @@ def run(args, ctx):
         'commands': [{'name': name, 'help': entries[name].HELP}
                      for name in sorted(entries)],
         'output_contract': (
-            'default <=15 lines (status <=20, metrics <=25), last line '
-            'RESULT <ok|fail|refused|error> cmd=<name> ep=<N> secs=<t> '
-            '[log=<path>] [key=value...]; --json prints one object'),
+            'Last line RESULT <ok|fail|refused|error> cmd=<name> ep=<N> secs=<t> '
+            '[log=<path>] [key=value...]'),
         'exit_codes': {'0': 'ok', '1': 'check or build failed', '2': 'usage',
                        '3': 'refused by guard', '4': 'environment'},
     }

@@ -10,13 +10,17 @@ from .repository import git_command
 def tooling():
     files=[DEFINITION, TOOL.parents[1]/'video_check.py',TOOL.parents[1]/'video_check.requirements.txt']
     files.extend(p for p in TEMPLATES.rglob('*') if p.is_file())
-    for base in (TOOL,TOOL.parent/'release/cornerrelease'):
-        files.extend(base.rglob('*.py'))
+    # Session metrics and read-only navigation cannot affect a build. They may
+    # change while an episode is rendering or awaiting approval.
+    unrelated = {"metrics.py", "inspect.py", "status.py", "doctor.py", "help.py"}
+    files.extend(p for p in TOOL.rglob("*.py") if p.parent != TOOL/"sources"
+                 and not (p.parent == TOOL/"commands" and p.name in unrelated))
+    files.extend((TOOL.parent/'release/cornerrelease').rglob('*.py'))
     return {str(p.relative_to(TOOL.parents[1])):sha(read(p)) for p in sorted(files)}
 
 
 def recovery(root, inputs):
-    tracked=subprocess.check_output(git_command(root,'--no-optional-locks','ls-files','-z'),cwd=root)
+    tracked=subprocess.check_output(git_command(root,'ls-tree','-r','--name-only','-z','HEAD'),cwd=root)
     tracked=set(os.fsdecode(tracked).split('\0'))
     copies=[]
     manifest={}
