@@ -85,11 +85,15 @@ class ListeningPage(CornerTestCase):
             self.assertEqual(proc.returncode, 0, proc.stdout)
             self.assertEqual([r['id'] for r in result['speech']], ['what', 'daddy'])
             self.assertIn('What &lt;drop&gt;?', page.read_text())
+            self.assertEqual(page.stat().st_mode & 0o777, report.stat().st_mode & 0o777)
             for key, count in [('line_clip', 12000), ('context_clip', 36000)]:
                 with wave.open(str(self.project/result['speech'][0][key])) as audio:
                     self.assertEqual(audio.getnframes(), count)
                     self.assertEqual(audio.getnchannels(), 2)
         self.assertEqual(self.run_cli('review', 14, '--line', 'song').returncode, 0)
+        page.write_text('reviewer notes')
+        self.assertEqual(self.run_cli('review', 14, '--speech').returncode, 3)
+        self.assertEqual(page.read_text(), 'reviewer notes')
         self.assertEqual(self.run_cli('review', 14, '--line', 'missing').returncode, 2)
         report.write_text(json.dumps(dict(data, sha256='0'*64)))
         self.assertEqual(self.run_cli('review', 14, '--speech').returncode, 3)

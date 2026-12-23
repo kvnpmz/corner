@@ -2,9 +2,7 @@
 
 import hashlib
 import json
-import os
 import subprocess
-import tempfile
 
 from .. import movie
 from ..contract import Result
@@ -157,15 +155,7 @@ def _sheet(clip, frames, region, dry_run, full=False):
         return
     png = movie.extract_png(clip.path, vf)
     clip.unchanged()
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=dest.parent) as tmp:
-        tmp.write(png)
-        tmp.flush()
-        try:
-            os.link(tmp.name, dest)
-        except FileExistsError:
-            if dest.read_bytes() != png:
-                raise RefusedError('a different sheet exists at the target, preserving it')
+    movie.save_review(dest, png)
 
 
 def run(args, ctx):

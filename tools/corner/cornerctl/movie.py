@@ -87,6 +87,21 @@ def extract_png(path, vf):
     return png
 
 
+def save_review(path, data):
+    """Publish a complete file with normal workspace permissions and no overwrite."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        # A NamedTemporaryFile would leave the host's listening page readable
+        # only by the container's root user. Respect the workspace umask.
+        stage = Path(tmp) / 'review'
+        stage.write_bytes(data)
+        try:
+            os.link(stage, path)
+        except FileExistsError:
+            if path.is_symlink() or path.read_bytes() != data:
+                raise RefusedError(f'different file at {path}, preserving it')
+
+
 def _framehash(path, sha, cache):
     """Cache only FFmpeg's hash list. Recompute shot mapping on each review."""
     options = ['-map', '0:v:0', '-map', '0:a:0?', '-fps_mode:v', 'passthrough',

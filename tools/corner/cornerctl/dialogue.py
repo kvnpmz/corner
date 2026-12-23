@@ -1,9 +1,7 @@
 """Make a local listening page from the exact encode reviewed by soundstage.listen."""
 from html import escape
 import io
-import os
 import re
-import tempfile
 import wave
 
 from . import movie
@@ -11,18 +9,6 @@ from .errors import RefusedError, UsageError
 from .util import sha256_file
 
 RATE = 48000
-
-
-def _write(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent) as tmp:
-        tmp.write(data)
-        tmp.flush()
-        try:
-            os.link(tmp.name, path)
-        except FileExistsError:
-            if path.is_symlink() or path.read_bytes() != data:
-                raise RefusedError(f'different file at {path}, preserving it')
 
 
 def _wav(pcm):
@@ -111,10 +97,10 @@ def inspect(clip, key, dry_run):
             html.append(f'<a href="{wav.name}">{tag} WAV</a>'
                         f'<audio controls preload="none" aria-label="{name} {tag}" src="{wav.name}"></audio>')
             if not dry_run:
-                _write(wav, _wav(pcm[max(0,a-pad)*4:min(clip.count*1600,b+pad)*4]))
+                movie.save_review(wav, _wav(pcm[max(0,a-pad)*4:min(clip.count*1600,b+pad)*4]))
         clip.lines.append(f"{label} • {row['text']} • {row['context_clip']}")
         html.append(f"<details><summary>Parakeet</summary>Isolated · {escape(row.get('heard', ''))}"
                     f"<br>Padded · {escape(row.get('padded', 'no retry'))}</details></section>")
     if not dry_run:
         clip.unchanged()
-        _write(page, ('\n'.join(html) + '</html>').encode())
+        movie.save_review(page, ('\n'.join(html) + '</html>').encode())
