@@ -1,0 +1,188 @@
+{
+ "voices": {
+  "T": "Russell",
+  "C": "Zoey"
+ },
+ "lines": {
+  "one": {
+   "at": 0,
+   "direction": "One clear raised word at the top of the push-up. Strained and proud, announced like a personal best.",
+   "reads": [
+    "One!",
+    "One!!",
+    "ONE!",
+    "One!"
+   ],
+   "pick": 1,
+   "why": "Raised and strained: the loudest read (-12.4 dB) with the widest climb (to 181 Hz), 0.49 s so the decay fits well inside two seconds. Heard as One."
+  },
+  "agent": {
+   "at": 70,
+   "direction": "Inner voice. Close and dry. A sincere briefing to himself, lips still.",
+   "reads": [
+    "I'm a special agent. I need to stay in shape. So I'm working out.",
+    "I'm a special agent. I need to stay in shape. So I'm working out.",
+    "I'm a special agent. I need to stay in shape. So... I'm working out.",
+    {
+     "delivery": "I'm a special agent. I need to stay in shape. So... I'm working out.",
+     "tag": "agent-2",
+     "repair": "beat1"
+    }
+   ],
+   "pick": 3,
+   "why": "The So... read with its two long silences tightened to half a second by beat1: a dry beat before the punchline, 3.97 s across the slow descent. All words exact."
+  },
+  "burn": {
+   "gap": 12,
+   "direction": "Pushy, high-energy coaching through a small laptop speaker.",
+   "reads": [
+    "Feel the burn!",
+    "Feel the burn!",
+    "Feel the BURN!"
+   ],
+   "pick": 2,
+   "why": "Most push in the voice (-17.8 dB, median 131 Hz). Exact words for a small-speaker read."
+  },
+  "layers": {
+   "gap": 18,
+   "direction": "Same coaching voice, cheeky and keen.",
+   "reads": [
+    "Now let's lose the layers!",
+    "Now let's lose the layers!",
+    "Now, let's lose the layers!"
+   ],
+   "pick": 0,
+   "why": "Bright, keen and quick (1.39 s, median 133 Hz). Exact words."
+  },
+  "ooh": {
+   "gap": 38,
+   "direction": "Delighted. One short syllable.",
+   "reads": [
+    "Ooh!",
+    "Ooh!",
+    "Oooh!"
+   ],
+   "pick": 0,
+   "why": "Highest and most delighted of the three (median 255 Hz), one syllable."
+  },
+  "okay": {
+   "gap": 40,
+   "direction": "He has considered the screen. Quiet, level, decided.",
+   "reads": [
+    "Okay.",
+    "Okay.",
+    "Okay..."
+   ],
+   "pick": 0,
+   "why": "Low and level (median 89 Hz), quiet and decided. Same read as the car callback."
+  },
+  "song": {
+   "gap": 200,
+   "direction": "Sung, slow and deadpan, the first line only. It dies on you.",
+   "reads": [
+    {
+     "delivery": "Happy... birthday... to... you.",
+     "tag": "song-2",
+     "repair": "tune1"
+    },
+    {
+     "delivery": "Happy... birthday... to... you.",
+     "tag": "song-2",
+     "repair": "flat1"
+    },
+    {
+     "delivery": "Happy birthday to you.",
+     "tag": "song-0"
+    },
+    {
+     "delivery": "Happy... birthday... to... you.",
+     "tag": "song-2"
+    },
+    {
+     "delivery": "Happy... birthday... to... you.",
+     "tag": "song-2",
+     "repair": "tune2"
+    }
+   ],
+   "pick": 4,
+   "why": "tune2 from Gus's own slow take: the same melody and dying sag as tune1, but the last note glides out of the y in 0.18 s and holds the steady oo from the end of his own to (F2 about 830 Hz, where tune1 held an ee near 2,300 Hz). The owner heard tune1's last word as me; alone, the recogniser hears tune1's last word as Yeah and tune2's as You. Not auditioned by ear."
+  },
+  "mission": {
+   "gap": 95,
+   "direction": "As if nothing happened. Flat and businesslike.",
+   "reads": [
+    "We've got a mission. Right now.",
+    "We've got a mission. Right now.",
+    "We've got a mission... Right now."
+   ],
+   "pick": 0,
+   "why": "Flat and businesslike, both sentences clear. Exact."
+  },
+  "target": {
+   "gap": 30,
+   "direction": "Flat, showing the photo.",
+   "reads": [
+    "This is the target.",
+    "This is the target.",
+    "This... is the target."
+   ],
+   "pick": 0,
+   "why": "Flat, no lift at the end, 1.53 s. Exact."
+  },
+  "never": {
+   "gap": 45,
+   "direction": "Total earnest denial.",
+   "reads": [
+    "Never seen him before.",
+    "Never seen him before.",
+    "Never seen him before..."
+   ],
+   "pick": 0,
+   "why": "Earnest and even, 0.99 s. Exact."
+  },
+  "floor": {
+   "gap": 10,
+   "direction": "The same pushy coaching from the laptop on the floor.",
+   "reads": [
+    "Feel the burn!",
+    "Feel the burn!",
+    "Feel the BURN!"
+   ],
+   "pick": 1,
+   "why": "A different Russell take from the first burn so the repeat is not a copy. Exact."
+  },
+  "move": {
+   "gap": 150,
+   "direction": "Inner voice. Close and dry, a field observation. Lips still.",
+   "reads": [
+    "He's doing the same move from that video.",
+    "He's doing the same move from that video.",
+    "He's doing... the same move from that video."
+   ],
+   "pick": 0,
+   "why": "Level observational read, 1.56 s, no pause. Exact."
+  },
+  "again": {
+   "gap": 60,
+   "direction": "He has considered the window. Quiet, level, decided.",
+   "reads": [
+    "Okay.",
+    "Okay.",
+    "Okay..."
+   ],
+   "pick": 0,
+   "why": "The same quiet decided Okay as the bedroom, so the callback lands as a repeat."
+  },
+  "lotion": {
+   "gap": 130,
+   "direction": "Flat and unshockable, eyes on the window. No emphasis.",
+   "reads": [
+    "Put the lotion down, Marv.",
+    "Put the lotion down, Marv.",
+    "Put the lotion down. Marv."
+   ],
+   "pick": 0,
+   "why": "Flat, no emphasis, ends cleanly on Marv for the hard cut. Exact."
+  }
+ }
+}

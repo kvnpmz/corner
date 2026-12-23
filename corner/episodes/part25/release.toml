@@ -1,0 +1,37 @@
+[verify]
+checker = ""
+checker_shared = "/workspace/tools/video_check.py"
+video_check = ["sh", "episodes/part25/run", "{checker}", "episodes/part25", "--root", "{root}", "--force"]
+video_check_deep = ["sh", "episodes/part25/run", "{checker}", "episodes/part25", "--root", "{root}", "--force", "--deep"]
+pass_prefix = "PASS episodes/part25 "
+engine_check = ["sh", "episodes/part25/run", "engine/check.py", "episodes/part25", "{master}"]
+
+[[verify.reviews]]
+name = "delivery-encode"
+required = true
+command = ["sh", "episodes/part25/run", "-m", "presets", "{master}"]
+
+[[verify.reviews]]
+name = "direction-verify"
+required = true
+command = ["sh", "episodes/part25/run", "episodes/part25/prepare.py", "verify"]
+
+[[verify.reviews]]
+name = "direction-candidate"
+required = true
+command = ["sh", "episodes/part25/run", "episodes/part25/prepare.py", "candidate", "{master}"]
+
+[[verify.reviews]]
+name = "production-gates"
+required = true
+command = ["sh", "episodes/part25/run", "engine/production.py", "gates"]
+
+[[verify.reviews]]
+name = "production-models"
+required = true
+command = ["sh", "episodes/part25/run", "engine/production.py", "models"]
+
+[[verify.reviews]]
+name = "production-screen"
+required = true
+command = ["sh", "episodes/part25/run", "engine/production.py", "screen", "{master}"]
