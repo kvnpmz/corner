@@ -20,6 +20,7 @@ HELP = 'stage, SHA and agent digest; --brief'
 EXAMPLES = [
     ('corner status 14', 'stage, candidate SHA, master check, agent digest'),
     ('corner status 14 --brief', 'three lines: stage and SHA, job/verify/agent, NEXT'),
+    ('corner status 14 --resume', 'slot files, shot IDs, dialogue flags and recent review notes'),
     ('corner status --brief --json', 'latest episode as one small JSON object'),
     ('corner status 14 --brief --watch 120', 'wait in-process until the stage changes'),
 ]
@@ -35,6 +36,8 @@ def add_arguments(parser):
                         help='poll in-process for at most SECS until stage changes')
     parser.add_argument('--brief', action='store_true',
                         help='three-line digest: stage and SHA, job/verify/agent, NEXT')
+    parser.add_argument('--resume', action='store_true',
+                        help='extend the digest with local context after a restart')
     return parser
 
 
@@ -502,6 +505,42 @@ def _brief(n, ctx, state):
     return Result(cmd=NAME, episode=n, summary=summary, next=[next_hint], data=data)
 
 
+def _resume(result, state, root, n):
+    part = state['part_dir']
+    if not part.is_dir() or part.resolve() != part:
+        return
+    names = ('PROMPT.md', 'SCRIPT.md', 'voices.json', 'approved.json', 'cues.json', 'staging.py',
+             'blocking.py', 'mix.py', 'craft.py', 'prepared.json', 'work/early/night/workprint.mp4',
+             'checks/review-notes.txt')
+    files = [s for s in names if (part/s).is_file() and (part/s).resolve() == part/s]
+    info = dict(folder=str(part), files=files)
+    lines = [str(part) + ' • ' + ', '.join(files)]
+    if (part/'contract.toml').is_file() and part.parent == root/'episodes':
+        lines.append(f'Live map • python3 -B repo_map.py {n}')
+    for path in (part/'shots.json', part/'checks/audio-review.json'):
+        if not path.is_file() or path.resolve() != path:
+            continue
+        try:
+            data = json.loads(path.read_bytes())
+            if path.name == 'shots.json':
+                info['shots'] = [s['id'] for s in data['shots']]
+                lines.append('Shots • ' + ', '.join(info['shots'])[:240])
+            elif state['candidate_sha'] and data['sha256'] == state['candidate_sha']:
+                info['inspect'] = data['inspect']
+                if data['inspect']:
+                    lines.append(f'corner review {n} --speech • ' + ', '.join(data['inspect'])[:200])
+        except (ValueError, KeyError, TypeError, OSError):
+            lines.append(f'Unreadable {path.name}')
+    if 'checks/review-notes.txt' in files:
+        with (part/'checks/review-notes.txt').open('rb') as stream:
+            stream.seek(max(0, stream.seek(0, os.SEEK_END)-1200))
+            notes = stream.read().decode(errors='replace')
+        info['notes_tail'] = ' '.join(notes.split())
+        lines.append('Recent notes (historical) • ' + info['notes_tail'])
+    result.summary[-1:-1] = lines
+    result.data['resume'] = info
+
+
 def run(args, ctx):
     n = episode_to_analyse(ctx.project_root, args.episode)
     state = _detect(n, ctx)
@@ -513,7 +552,9 @@ def run(args, ctx):
                 break
             time.sleep(min(2.0, max(0.1, args.watch - (time.monotonic() - start))))
             state = _detect(n, ctx)
-    result = _brief(n, ctx, state) if args.brief else _render(n, ctx, state)
+    result = _brief(n, ctx, state) if args.brief or args.resume else _render(n, ctx, state)
+    if args.resume:
+        _resume(result, state, ctx.project_root, n)
     proc = subprocess.run(['git','for-each-ref','--format=%(refname:short) %(objectname)',
                            f'refs/corner/part{n}/'],cwd=ctx.project_root,capture_output=True,text=True)
     if proc.returncode==0 and proc.stdout.strip():

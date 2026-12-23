@@ -39,6 +39,18 @@ class StatusBriefTests(CornerTestCase):
         self.assertTrue(lines[-2].startswith('NEXT '))
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=status ep=14'))
 
+    def test_resume_scopes_recent_notes_to_the_selected_episode(self):
+        notes = self.project/'episodes/part14/checks/review-notes.txt'
+        notes.write_text('old material' + 'x'*1500 + ' revisit the cut')
+        other = self.project/'episodes/part15/checks'
+        other.mkdir(parents=True)
+        (other/'review-notes.txt').write_text('unrelated')
+        proc, data = self.run_json('status', '14', '--resume')
+        self.assertIn('revisit the cut', data['resume']['notes_tail'])
+        self.assertNotIn('old material', proc.stdout)
+        self.assertNotIn('unrelated', proc.stdout)
+        self.assertIn('repo_map.py 14', proc.stdout)
+
     def test_brief_json_is_small(self):
         proc, data = self.run_json('status', '14', '--brief')
         self.assertEqual(proc.returncode, 0)
