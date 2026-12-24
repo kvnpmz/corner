@@ -15,6 +15,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 * **Original material.** The filmmaking agent may study reference films, faces, recordings and songs for technique but must keep them out of the movie. Music is an original score or a track the owner supplied.
 * **Safe to post.** It can go on YouTube and TikTok without trouble.
 * **Ready to upload.** The delivered MP4 is upright, 720 × 1280, and every spoken line can be read in the picture.
+* **No dashes in subtitles.** If a speaker pauses, [start a new subtitle](DIRECTING.md#the-scene-file) or use ordinary sentence punctuation. Delivery cues belong in the voice readings.
 
 ## The filmmaking agent's workspace
 
