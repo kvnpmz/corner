@@ -1,6 +1,6 @@
 # The Corner
 
-The Corner is a series of comic shorts about two men, Marv and Gus. Each film tells one complete story in 50 to 60 seconds and ends up as a single upright video, ready to upload.
+The Corner is a series of comic shorts about two men, Marv and Gus. Each film tells one complete story in 50 to 60 seconds and ends up as a single upright video with subtitles, ready to upload.
 
 You choose the idea and approve the finished movie. AI agents plan, voice, animate, mix and check it on this computer. A program called `corner` does the repeatable parts: rendering, checking, keeping records and releasing.
 
@@ -49,6 +49,7 @@ When a film is ready to watch, you get a message like this one.
 * Two episodes never share a number or overwrite each other's files.
 * The review movie was made from the current script, voices, scene and sound.
 * The picture has the right shape and format, the file plays from start to finish, and sound and picture line up.
+* Every spoken line is there as a subtitle, in the exact words of the script.
 * Loudness is within the range Corner uses, and figures don't pass through things the agent told it to watch.
 * The released file is byte for byte the one you approved.
 * A finished film is never overwritten.

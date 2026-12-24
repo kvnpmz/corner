@@ -133,7 +133,7 @@ For a change to the picture, compare the same shot moving, frame by frame. Still
 
 * The owner reads these documents. Write for them first, in plain words, and explain a term before you use it.
 * Give each fact one home and link to it. The [README](README.md#which-document-to-read) says what each document is for.
-* Describe what the software does today. If it falls short of the rules, add it to [current limits](CONTRACT.md#current-limits) and take it out when it's fixed.
+* Describe what the software does today. If it ever falls short of [the rules](CONTRACT.md), say so there under a heading of its own, and take that out when it's fixed.
 * A choice that worked in one film is an example. It becomes a rule only when the owner says so.
 * Don't make an agent memorise what the software already guarantees. Name the command and what it promises.
 * `corner prompt save` copies the "How to work" part of [PROMPT_TEMPLATE.md](PROMPT_TEMPLATE.md) into every brief, so keep it short.

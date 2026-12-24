@@ -11,7 +11,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 * **Marv and Gus stay themselves.** They keep their faces, their personalities and their voices. Marv's voice is Pocket TTS `jean` and Gus's is `javert`. Every other speaker has an English Phonon voice picked for that film.
 * **Everything in it is ours.** Reference films, faces, recordings and songs can teach a technique, but they never appear in the movie. Music is an original score or a track the owner supplied.
 * **Safe to post.** It can go on YouTube and TikTok without trouble.
-* **Ready to upload.** The delivered MP4 is upright, 720 × 1280, with its subtitles visible in the picture.
+* **Ready to upload.** The delivered MP4 is upright, 720 × 1280, and every spoken line can be read in the picture.
 
 ## Your workspace
 
@@ -55,6 +55,7 @@ A finished release has copied the approved movie to `films/partN.mp4` without ch
 * **Run the same command again.** It rejoins a job that is still running, and it reuses finished work that is still valid.
 * **If you lost your place**, `corner status N --resume` shows where the episode stands. `corner status N` always names the next step.
 * **If you don't understand an error**, `corner explain "the message"` gives the cause and the repair for a known failure.
+* **If shared files have uncommitted changes**, somebody else is probably working on them. Don't commit them and don't undo them. Wait, or tell the owner.
 * **Fix the cause.** Don't hand-edit anything Corner wrote as proof, such as a SHA-256 file, the review packet, an approval or a release record. Don't skip or loosen a check to get past it.
 * **Don't make the film worse to please a check.** Some checks have a setting that says "this is on purpose", listed under [extra checks](DIRECTING.md#extra-checks). If there isn't one, tell the owner what the check wants and what it would cost the film.
 * **Stop and tell the owner** if the approved SHA-256 doesn't match, if something the brief names is missing, or if the film is blocked by something you aren't allowed to change.
@@ -68,13 +69,8 @@ A finished release has copied the approved movie to `films/partN.mp4` without ch
 | the file plays from the first frame to the last, and its length, size, loudness and sync are within limits | whether the mix works on a phone speaker |
 | a shot may stay still, and a movie that froze by mistake is caught | whether the stillness is worth it |
 | costumes and shoes are checked on every frame, along with every pair of things you asked it to keep apart | whether a hand really holds a prop you never told it about |
+| every spoken line has its subtitle in the picture, in the script's exact words and in time with the voice | whether the text hides a hand or a prop that matters |
 | every line is transcribed, and suspicious ones are listed | whether a line sounds human or well acted |
 | the released file is the approved file, byte for byte | whether the owner likes it |
 
 Passing every check means the movie is sound. It doesn't mean the movie is good.
-
-## Current limits
-
-These are gaps in today's tools, not rules about filmmaking. Each one leaves this page when it is fixed.
-
-* **Subtitles.** The movie doesn't have them in the picture yet. They come out as a separate file, `candidate.srt`. Tell the owner that when you show the review movie.

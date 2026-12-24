@@ -175,6 +175,13 @@ A film without speech sets `"silent": true` with empty `lines`. It still needs `
 
 **Holding still.** A shot may stay completely still, and a blink or a breath already counts as movement. If nothing visibly changes for a second or more, Corner warns you and names the frames to look at. When you mean it, say why on the shot: `"hold": "Nobody dares to answer"`. For part of a shot, write `"hold": {"why": "Nobody dares to answer", "from": "line.minutes.end+10", "to": "shot.reply.end"}`. That quiets the warning and puts your reason in the review packet. It never hides a fault: if the scene moves and the movie doesn't, the review movie fails.
 
+**Subtitles.** Every spoken line is drawn into the picture for you, in previews and stills as well as in the movie. The words come from `SCRIPT.md` and the timing from the recording. You can change two things here.
+
+* **Where they sit.** The lower edge of the text is 1,000 pixels down the 1,280-pixel picture, clear of the buttons that phone apps lay over a video. Give a shot `"subtitles": "high"` to move its text near the top, or a number from 240 to 1040 for the lower edge.
+* **Where they break.** Corner starts a new subtitle when the voice pauses after a sentence, or when the words need more than two lines. To choose for yourself, add `"subtitles": {"moved": ["Stop's moved,", "gentlemen."]}` beside `"shots"`. The parts must add up to the exact words.
+
+`corner direct N shot ID` lists the subtitles of a shot with their frames. Before a render, Corner warns you if one covers a face from the eyes to the lips, and names a height that is free. It doesn't look at hands or props, so you have to. `candidate.srt` holds the same words and times. Corner writes it, and it stays in the archive for a translation or a platform that wants its own file.
+
 **Gestures.** Each row is a name, an actor, an action, the frame where it peaks and optional settings.
 
 | Action | What it does | Frames in, out | Settings of its own |

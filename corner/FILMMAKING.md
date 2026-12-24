@@ -172,13 +172,14 @@ Problems that a better camera position has solved:
 
 ## Subtitles
 
-The finished film shows its spoken lines on screen, because many people watch without sound. They are part of the picture, so plan for them from the first board.
+Many people watch without sound, so the film shows every spoken line. Corner draws them for you: white letters with a dark edge, one or two short lines in the middle, about three quarters of the way down. That keeps them clear of the buttons that phone apps lay over a video. They are part of the picture, and every preview shows them, so compose with them from the first still.
 
-* Leave room for them, and keep faces, hands and the important prop out of that area.
-* Keep each one short enough to read at a glance. Break a long line where a person would pause.
-* Never let a subtitle give away a payoff before it is spoken.
-* Show the words that are said, spelled the way a reader expects.
-* Check them at phone size over the brightest shot and the darkest one.
+* **Keep that band free.** Faces, hands and the important prop belong somewhere else. If one shot needs the space, move its subtitles to the top.
+* **Don't let the text get ahead of the voice.** When the voice pauses between two sentences, the second one waits too, and long lines break where a reader would. If the text still gives a joke away, choose the breaks yourself.
+* **Write lines that can be read.** A long speech fills the screen and pulls the eye off the acting. Spell words the way a reader expects, whatever the voice needed to say them well.
+* **Look at them at phone size**, over the brightest shot and the darkest one.
+
+[Directing](DIRECTING.md#the-scene-file) shows how to move them and how to choose the breaks.
 
 ## The look
 
