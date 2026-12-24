@@ -10,17 +10,21 @@ HIDDEN={
     'lift':'Bottle and the recess under it.',
     'seat':'Insert of the bottle going home.',
     'snap':'Lid and hands.',
-    'drive':'Behind the coupe, hearing Gus inside.'
+    'drive':'The coupe accelerates from the plate close-up.',
+    'gear':'Driver side rear wheel seen from the curb.',
+    'away':'The coupe in a wide rear view down the street.'
 }
+PRINCIPAL={'grin':'G'}
+SIGHTS=[('M','G',range(1480,1501),10)]
 def floor(k,f,xyz):
     return FOOTWELL if f>=1247 else 0.
 
 MATCH=[0,13,32,55,95,157,192,253,275,323,420,441,447,470,484,551,601,631,
-       728,820,900,933,973,974,1001,1015,1032,1062,1117,1158,1174,1176,1207,1216,1246,1247,1281,1282,1314,1403,1445,1446,1515,1532]
+       728,820,900,933,973,974,1001,1015,1032,1062,1117,1158,1174,1176,1207,1216,1246,1247,1268,1281,1282,1298,1314,1378,1379,1403,1430,1431,1445,1465,1484,1499,1505,1506,1515,1532]
 
 def repair(key,name,raw):
     # Cut only the centres of the two silent intervals, preserving the consonants
-    # of the original Javert take and leaving space for the ignition to turn over.
+    # of the original Javert take and leaving room for the shift.
     import numpy as np
     assert (key,name)==('hours','meter')
     x=raw.copy()
@@ -90,12 +94,25 @@ def check(play):
     assert c.raised(1116)==1 and c.raised(1207)==0
     assert c.SNAP==shots['wheel'] and 150<=b.PLATE-line['reply']['end']<=240
     assert shots['drive']==b.PLATE and line['hours']['start']-b.PLATE>=30
-    assert captions[-2]['start']==b.AWAY and captions[-3]['start']<b.IGNITION<b.AWAY
-    assert all(b.travel(f)==0 for f in range(b.PLATE,b.AWAY+1))
-    # In this close-up even a camera retreat reads as the car rolling.
-    assert all(all(np.array_equal(a,z) for a,z in zip(play.lenses[f],play.lenses[b.PLATE]))
-               for f in range(b.PLATE,b.AWAY+1))
-    assert b.travel(b.AWAY+1)>0 and b.travel(play.N-1)>7
+    assert shots['drive']==b.AWAY and b.DRIVER<b.IGNITION<b.AWAY
+    assert shots['gear']==captions[-3]['start']==b.GEAR<b.DIME<shots['grin']==b.GRIN
+    assert b.GRIN<captions[-2]['start']<captions[-1]['start']<shots['away']==b.WIDE
+    # The same trajectory drives the cameras, both riders and the wheels.
+    z=np.array([b.travel(f) for f in range(b.AWAY,play.N)])
+    assert z[0]==0 and np.all(np.diff(z)>0) and 32<z[-1]<35
+    assert np.max(np.diff(z)*30)<5 and z[33]>1.4
+    for f in range(b.GRIN,b.WIDE):
+        for k in 'MG':
+            p=play.pose(k,f)
+            assert abs(p['P']['root'][2]+.239-b.travel(f))<.001
+            if f in range(1480,1501):
+                assert p['smile']>.9 if k=='G' else p['arch']>.85
+    # Keep the plate in frame, centred and large as it starts moving.
+    for f in range(b.AWAY,line['hours']['start']):
+        vp=look.view(*play.lenses[f],9/16)[0]
+        ends=np.array([vp@np.r_[x,.594,b.travel(f)-2.324,1.] for x in [-.235,.235]])
+        xy=ends[:,:2]/ends[:,3,None]
+        assert np.max(abs(xy))<.95 and np.ptp(xy[:,0])*360>132,(f,xy)
     packed=line['wellness']
     assert [e['id'] for e in play.events if e['start']>=line['reply']['end'] and e['end']<=line['hours']['start']]==['wellness']
     assert shots['seat']<=packed['start']<packed['end']<=shots['snap']<c.SNAP
@@ -107,7 +124,7 @@ def check_stems(events,stems):
     import blocking as b
     import numpy as np
     fx=stems['foley']
-    for f in [13,32,*TICKS,447,BACK,*CLICKS,SNAP,b.IGNITION]:
+    for f in [13,32,*TICKS,447,BACK,*CLICKS,SNAP,b.IGNITION,b.DIME]:
         assert np.std(fx[f*1600:(f+1)*1600])>.001,f
     line={ev['id']:ev for ev in events}
     voice=stems['dialogue']
@@ -117,6 +134,7 @@ def check_stems(events,stems):
     pull=b.AWAY*1600
     assert not music[:pull].any() and np.std(music[pull:pull+1600])>.001
     # Keep the rhyme well above the only music cue, including the very last word.
-    for a,z in [(b.AWAY,b.AWAY+33),(b.AWAY+33,line['hours']['end'])]:
+    assert np.std(music[pull:line['hours']['startSample']])>.01
+    for a,z in [(line['hours']['start'],b.GEAR),(b.GEAR,1445),(1445,1478),(1478,line['hours']['end'])]:
         window=slice(a*1600,z*1600)
         assert .001<np.std(music[window])<np.std(voice[window])*.24

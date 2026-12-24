@@ -64,8 +64,8 @@ Marv sinks behind the wheel.
 
 EXT. STREET
 
-NOPLNS. Foot on the brake. From inside, Gus is still explaining.
+The brake lights go out. NOPLNS pulls away from us. A little music comes up as they go. From inside, Gus is still explaining.
 
 **G / hours** Boss makes a dollar, I make a dime. That’s why I crank it on company time.
 
-The starter catches with “dime.” On “That’s why” the brake lights die and the coupe draws away into the city. The music comes in as the car moves.
+Down by the spinning wheel, the motor picks up on “dime.” Inside the moving coupe, Gus breaks into a smile. Marv turns to him, one eyebrow up. Back on the street, the coupe heads away.

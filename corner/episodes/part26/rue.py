@@ -137,9 +137,10 @@ def car(m,pos,paint,van=False):
                 for z in (-1.315,-.38,.856):box(m,s*.75,1.208,z,.095,.453,.09,paint)
         box(m,0,.021,0,1.84,.015,l,'443432')
 
-def set_mesh():
+def set_mesh(drive=False):
     m=Mesh(); rng=np.random.default_rng(88)
-    m.quad([[-19,0,-62],[9,0,-62],[9,0,52],[-19,0,52]],'ffffff','setts',(7,28.5),spec=-12)
+    end=84 if drive else 52
+    m.quad([[-19,0,-62],[9,0,-62],[9,0,end],[-19,0,end]],'ffffff','setts',(7,(end+62)/4),spec=-12)
     for side,x in [(-1,-6.65),(1,5.25)]:
         for i in range(-3,5):
             if i in (-3,):continue
@@ -147,7 +148,7 @@ def set_mesh():
             with m.at([x+side*rng.uniform(-.12,.23),0,z],ry(-90*side)):
                 building(m,0 if i==0 and side==1 else 1+((i+side*2)%8),rng,abs(i)>3)
         curb=2.09 if side==1 else -3.73
-        for z in range(-50,44):
+        for z in range(-50,76 if drive else 44):
             if z in range(-26,-19) or z in range(22,29):continue
             box(m,curb+side*1.823,-.084,z,3.66,.189,1.02,'bc9e83')
             box(m,curb+side*.073,.039,z,.148,.093,.984,'e3c6a5')
@@ -160,7 +161,16 @@ def set_mesh():
                     box(m,0,2,0,.089,4,.089,'2f3739')
                     box(m,-side*.33,3.97,0,.725,.09,.155,'372d26')
                     box(m,-side*.68,3.89,0,.302,.19,.473,'edcb99')
-    for angle,z in [(10,-22),(170,38)]:
+    if drive:
+        far=np.random.default_rng(686)
+        for side,x in [(-1,-6.65),(1,5.25)]:
+            for i in range(5,10):
+                with m.at([x+side*far.uniform(-.1,.15),0,i*8+1.5],ry(-90*side)):
+                    building(m,(i+2*side)%9,far,i>6)
+        for z,shade in [(32,'5d3731'),(43,'435e67'),(53,'baa892')]:
+            with m.at([-2.53,0,z],ry(180)):
+                car(m,[0,0,0],shade,z==43)
+    for angle,z in [(10,-22),(170,80 if drive else 38)]:
         for j in range(-2,3):
             with m.at([j*7.84-2,0,z+j*1.12],ry(angle)):
                 building(m,(j+3)%8,rng,True)

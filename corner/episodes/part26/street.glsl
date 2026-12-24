@@ -1,11 +1,19 @@
 uniform float brake;
 uniform float distanceZ;
 uniform float casesOn;
+// Patches of sun pass through the windows over both men and the upholstery.
+float streetLight(){
+    if(distanceZ<.01)return 1.;
+    float p=pos.z+.74*pos.x-.41*pos.y;
+    float open=.57*sin(p*1.13)+.31*cos(p*2.68)+.16*sin(p*.38);
+    return .864+.193*smoothstep(-.39,.52,open);
+}
 int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
     if(id>=10 && id<30){
         int mat=seated(id,c,n,v,loc);
         if(id==21)c*=vec3(.846,.879,.911);
         if(id==11 && artist==1)c*=vec3(1.39,1.33,1.24);
+        c*=streetLight();
         return mat;
     }
     if(id==-11 || id==-12 || id==-18 || id<=-81){
@@ -26,7 +34,7 @@ int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         float weave=mapAt(cloth,col.xy*2.3).r;
         float folds=.976+.042*cos(uv.y*36.+cos(uv.x*4.)*4.)+.016*sin(uv.y*115.+uv.x*12.);
         c=mix(base,ink,patch)*(.64+.36*weave)*folds*clamp(col.z,.46,1.15);
-        c*=artist==0?1.16:1.13;
+        c*=(artist==0?1.16:1.13)*streetLight();
         return 2;
     }
     float sun=clamp(.53+dot(n,normalize(vec3(-.6,.87,.31)))*.51,.0,1.);
@@ -49,6 +57,7 @@ int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         }
         if(id==46 && pos.z>1.7)c*=1.-.55*casesOn;
         if(id==53)c*=.93;
+        if(id>=56)c*=streetLight();
         return -1;
     }
     if(id==-31){ c*=col.g<.8?vec3(1.4,1.25,1.2):vec3(.486,.475,.45);return -1; }

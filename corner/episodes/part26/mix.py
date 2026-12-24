@@ -4,7 +4,7 @@ import numpy as np
 import sound
 from sound import filt, norm, rate, spf
 from cases import TICKS, BACK, CLICKS, SNAP
-from blocking import IGNITION, AWAY, EXIT_TRACK
+from blocking import IGNITION, AWAY, DIME, GRIN, WIDE, EXIT_TRACK
 TAU = 2*np.pi
 GAIN = 1.55
 
@@ -115,20 +115,28 @@ def design(session):
         hit(IGNITION-3+2*i,102+i*13,.026,-39+2*i)
     t=clock(session.samples/rate-IGNITION/30)
     f=IGNITION+30*t
-    hz=np.interp(f,[IGNITION,IGNITION+5,IGNITION+12,IGNITION+25,AWAY-1,AWAY+15,AWAY+45,AWAY+49,AWAY+88],
-                 [19,41,69,37,34,54,93,66,105])
+    # Fire as Marv takes the wheel. Launch at the plate cut. On "dime"
+    # the revs dip and catch again as we track alongside the rear wheel.
+    hz=np.interp(f,[IGNITION,IGNITION+5,AWAY-3,AWAY,AWAY+18,AWAY+64,DIME-11,DIME-2,
+                    DIME+5,DIME+17,GRIN,GRIN+40,WIDE,1533],
+                   [19,47,65,45,62,90,104,68,61,72,78,81,86,91])
     phase=TAU*np.cumsum(hz+.59*wave(t,1.53)+.36*wave(t,4.3))/rate
     motor=sum(a*np.sin(phase*k+.16*wave(t,k*.45)) for a,k in zip(
          [.32,.81,.47,.42,.3,.16,.13,.09],[1,2,3,4,6,9,11,15]))
     grit=.22*noise(rng,t,78,360)+.076*noise(rng,t,530,2300)
-    gain=np.interp(f,[IGNITION,IGNITION+8,IGNITION+12,IGNITION+28,AWAY-2,AWAY+14,AWAY+48,AWAY+83],
-                    [.18,.59,1.57,.41,.4,.62,.51,.17])
-    # Keep the first churn under the vowel, then let the motor bloom after the m.
-    gain*=np.interp(f,[1403,1407,1411,1413,1418,1488,1497,1503,1510,1521],
-                     [1.,.78,.35,.31,1.,1.,.46,.34,.95,1.])
-    session.add('foley',(motor+grit)*gain,frame=IGNITION,db=-31.2,pan=.02,fade=.041)
+    gain=np.interp(f,[IGNITION,IGNITION+7,IGNITION+10,AWAY,AWAY+15,AWAY+32,AWAY+61,
+                      DIME-17,DIME-4,DIME,DIME+5,DIME+9,DIME+14,DIME+18,GRIN,GRIN+4,
+                      1487,1495,1503,WIDE+2,1532],
+                     [.19,.74,1.10,.57,.94,.34,.32,.41,.18,.65,.59,.28,.41,.91,
+                      .61,.25,.25,.13,.12,.47,.13])
+    session.add('foley',(motor+grit)*gain,frame=IGNITION,db=-31.8,pan=.02,fade=.041)
     brush(AWAY,2.65,-42,1880)
     pull_off(session)
+    # Let the street and motor recede with the coupe, past the last beat.
+    tail=12*spf
+    fade=np.cos(np.linspace(0,np.pi/2,tail))[:,None]**2
+    for stem in ('foley','atmosphere'):
+        session.stems[stem][-tail:]*=fade
 
 
 def pull_off(session):
@@ -143,7 +151,7 @@ def pull_off(session):
     excerpt=filt(excerpt,135,'highpass')
     # Preserve the first attack, leave space under the last word, then let
     # the last beat through only when Gus has finished.
-    t=np.arange(size)/rate
-    gain=np.interp(t,[0,.11,1.18,1.52,2.,2.26,2.64,t[-1]],
-                     [.96,.78,.73,.49,.46,1.22,1.22,0])
-    session.add('music',excerpt*gain[:,None],frame=AWAY,db=-29.6,fade=.009)
+    f=AWAY+np.arange(size)/spf
+    gain=np.interp(f,[AWAY,AWAY+14,1312,1360,1377,DIME-13,DIME+13,GRIN,1445,1486,1496,1503,1511,1516,1520,1525,1533],
+                     [1.16,1.12,.54,.52,.40,.36,.31,.53,.56,.6,.35,.35,1.06,.82,.63,.112,0])
+    session.add('music',excerpt*gain[:,None],frame=AWAY,db=-30.9,fade=.009)
