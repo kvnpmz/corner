@@ -49,7 +49,6 @@ Worth a look when you wonder how something was worked out.
 | [gta-sa-system-spec](gta-sa-system-spec/), [superseded-specs](superseded-specs/) | specifications from early December 2026. The nine `GTA-SA-SYSTEM/` plans are in Git at `384c2a3` |
 | [films-early](films-early/), [films-tactical-old](films-tactical-old/), [tactical](tactical/), [ref](ref/), [assets-unused](assets-unused/) | the first 3D film, the tactical films, and models that were made for them or never used |
 | [shorts](shorts/) | short-film projects from late November and early December 2026 |
-| [legacy/keep-warm](legacy/keep-warm/) | the earlier Keep Warm film generator |
 | [disabled-skills](disabled-skills/), [goose-recipes](goose-recipes/), [tools-unused](tools-unused/) | retired skills, workflows and tools |
 
 ## What waits to be deleted
@@ -71,3 +70,4 @@ rg "tools-unused" archive/moves/*.tsv
 | 19 December | every episode got a folder of its own | [plan](LOCK_IN_PLAN.md), and `lock-in/` with the record and what is needed to undo it |
 | 24 December | leftovers went to `discard/`. The owner later approved removing the disposable items, duplicate Agentcraft harness, loose scratch files and Git-backed GTA plans | [move list](moves/discard-archive.tsv) and [what remains](../discard/README.md). The full move can no longer be undone |
 | 24 December | the owner retired Agentcraft, the container's `/agt` workflow and Raea | The Agentcraft projects, nested Git history, architecture reviews, archived agent-pair recipes and Raea package were deleted. The [thinking proxy source](tools-unused/goose-thinking-proxy/) remains |
+| 24 December | the owner approved deleting Keep Warm, its `/kwm` recipe and the Lemo Opuscar styleboard | The [first 3D film](films-early/001-first-3d-film/) remains. Older project notes refer to the removed tools and styleboard |

@@ -67,24 +67,6 @@ COMMANDS = {
             True,
         ),
     ),
-    7881: (
-        CommandSpec(
-            ("python3", "/workspace/tools/thirdparty/keep-warm/probe_plain_fast_eevee.py"),
-            "keepwarm probe",
-        ),
-        CommandSpec(
-            ("python3", "/workspace/tools/thirdparty/keep-warm/probe_plain_fast_cycles.py"),
-            "keepwarm probe",
-        ),
-        CommandSpec(
-            ("python3", "/workspace/tools/thirdparty/keep-warm/src/stylegate.py"),
-            "keepwarm style check",
-        ),
-        CommandSpec(
-            ("python3", "/workspace/tools/thirdparty/keep-warm/tools/kwm30_driver.py"),
-            "keepwarm driver",
-        ),
-    ),
     7882: (
         CommandSpec(
             ("python3", "/workspace/shorts/scripts/rebuild_preflight.py"),
