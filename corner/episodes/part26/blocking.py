@@ -9,7 +9,7 @@ DRIVER=1247
 PLATE=1281
 IGNITION=1403
 AWAY=1445
-EXIT_TRACK='audio/music/neon_drive_bed.wav'
+EXIT_TRACK='episodes/part26/media/neon-drive-exit.wav'
 
 def inputs():
     return [EXIT_TRACK,'library/tex/corrugated.png']+['library/vehicles/pink_coupe/v1/'+n+'.glsl' for n in ('actors','coupe')]

@@ -137,8 +137,7 @@ def pull_off(session):
     hz,stereo=wavfile.read(EXIT_TRACK,mmap=True)
     assert hz==rate and stereo.shape[1]==2 and stereo.dtype==np.int16
     size=session.samples-AWAY*spf
-    start=round(8.88*rate)
-    excerpt=stereo[start:start+size].astype(float)/32768.
+    excerpt=stereo.astype(float)/32768.
     assert len(excerpt)==size
     # Keep the motor's low register clear.
     excerpt=filt(excerpt,135,'highpass')

@@ -1,0 +1,13 @@
+{
+  "neon-drive-exit.wav": {
+    "source": "audio/music/neon_drive_bed.wav",
+    "sourceSHA256": "766ebdf952400ba958bc871decde7583506319670d83f7b45091ac38c8903bd5",
+    "credit": "Owner-supplied music",
+    "rate": 48000,
+    "channels": 2,
+    "firstSample": 426240,
+    "endSampleExclusive": 567040,
+    "movieFrame": 1445,
+    "sha256": "f94a373c9f8029526ac06ee14b529bc8fd1f9de4373fb72e6abba5f3cf2c9d29"
+  }
+}
