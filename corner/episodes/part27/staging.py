@@ -39,7 +39,17 @@ def details(k, batch, p):
         t=np.clip((points[:,1]+.115)/.14,0,1)[:,None]
         points-=t*(points-[0.,0.,.055])*[.21,0.,.32]
         section[:,:3]=points@rot.T+root
-    if k == "M":
+    if k=="M":
+        # Draw the cuff in at the wrist where it meets the left hand.
+        w=p["P"]["wrist.L"]
+        axis=w-p["P"]["lowerarm01.L"]
+        axis/=np.linalg.norm(axis)
+        for section in batch.batches["Mfront"]:
+            d=section[:,:3]-w
+            along=(d@axis)[:,None]
+            radial=d-along*axis
+            weight=np.clip((along+.104)/.095,0,1)*np.clip((.091-np.linalg.norm(d,axis=1)[:,None])/.017,0,1)*np.clip((.026-along)/.014,0,1)
+            section[:,:3]-=.35*weight*radial
         tux.earpiece(batch, p)
     if k == "G":
         with batch.at(p["H"],p["R"]["head"]):
@@ -50,21 +60,7 @@ def details(k, batch, p):
 
 
 def pose(k, f):
-    neighbour = pose("M", f) if k=="G" and 1075 < f < 1166 else None
-    return b.solve(k, play.row(k, f), f, neighbour)
-
-
-def holster(m):
-    # Stitched oxblood leather at the right hip. Mouth just below the guard.
-    with m.at([-.562,.806,.065],ry(-21)):
-        m.box([.074,.027,-.021],[.079,.091,.079],"30202a","elm",3,-15)
-        m.box([0.,-.006,.037],[.065,.132,.011],"482725","panel",3,-15)
-        m.box([0.,-.015,-.038],[.064,.11,.009],"3e2122","panel",3,-15)
-        for s in [-1,1]:
-            m.box([s*.031,-.006,0],[.008,.132,.072],"442624","elm",3,-15)
-            m.box([s*.022,-.005,.043],[.002,.118,.002],"bc8e57","cloth",3,-15)
-        m.box([0.,.054,.038],[.072,.012,.014],"854232","elm",3,-15)
-        m.ball([0.,.033,.043],[.007,.007,.004],"c5924a","metal",8,spec=-12)
+    return b.solve(k, play.row(k, f), f)
 
 
 def glass(m):
@@ -99,8 +95,6 @@ def prepare(f, batch_type=Mesh):
                                    anchor=tuple(p["S"]), speech=float(p["talk"]))))
         if "phone" in p:
             handset(other, *p["phone"])
-        if k=="M" and shot["set"]=="hall":
-            holster(other)
         if "gun" in p:
             with other.at(*p["gun"]):
                 marv_pistol.draw(other, asset=marv_pistol.PROP)

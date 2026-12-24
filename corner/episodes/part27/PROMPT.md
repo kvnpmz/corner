@@ -1,51 +1,41 @@
-# The Corner • Part 27 • When I Nod
+# The Corner • Part 27 • Sunday Dinner
 
 ## This film
 
 ### Story
 
-Marv nods into the phone, Gus nearly kicks in a door, and their whispered argument brings someone to the other side. Marv tells Bob he won’t accept his gay son, and only Bob’s last line reveals that he’s Marv’s husband.
+Marv and Gus are poised at a closed door when Bob calls with family news. Bob is already planning Sunday dinner for Marv’s son and his boyfriend, but even reminding Marv of their own marriage can’t make him accept his son.
 
-1. The agents hurry past the pink coupe’s rear plate. At the door, Gus tells Marv he’ll kick on Marv’s nod. Marv draws his pistol. His phone buzzes.
-2. Gus signals him to silence it. Marv answers instead. He brushes off Gus’s whispered warning and tells Bob his son came out to him and wants to bring his boyfriend to dinner.
-3. Gus insists on eye contact. He gets it just as Bob asks about Sunday. Marv nods straight at Gus.
-4. Gus starts his kick. Marv gives a frantic head shake. Gus stops short with a squeak of his shoe. The agents argue in furious whispers over who the nod was for.
-5. The noise brings footsteps to the door. Gus grabs Marv’s sleeve. Marv pulls away, stunned that Bob’s only concern is what the boyfriend likes to eat.
-6. As the handle starts to turn, Marv says he won’t accept his son and appeals to Bob. Cut to Bob for his answer. Cut on “husband.”
+1. The rear plate of the pink coupe leads us to the agents at the door. Each man already has his pistol upright beside his ear in a two-handed grip. Gus wants absolute quiet.
+2. Marv’s phone buzzes. He frees one hand and takes the call. Gus keeps both hands on his raised pistol, trying to keep Marv quiet with a look and a whisper.
+3. Bob tells Marv his son is gay. Marv is stunned. Learning that his son is bringing his boyfriend to dinner makes him raise his voice.
+4. Bob wants to know what the boyfriend eats. Gus hears footsteps, sees the shadow at the door and realizes someone inside heard them. His hands are still occupied.
+5. Marv says he won’t accept his son. Bob plainly tells him they’re husbands. Let Marv take that in and give him the last word about the “thought daughter.”
 
 ### Fixed
 
-- “Marv and Gus are secret agents still.” “Marv wears a black shirt, Gus wears the white shirt.” Both shirts say “NO PLANS TODAY.” The pink coupe should have a license plate that also says something like “noplns.”
-- Gus speaks the opening signal line to Marv. Marv has his gun drawn and Gus is waiting for the signal to kick in a door, but Marv’s busy talking to Bob on the phone.
-- Gus is visibly annoyed and quietly freaking out that the call will blow the operation. His hushed attempts to get Marv back on mission turn into panic at the accidental nod and near-kick. Marv pushes back.
-- Keep the son offscreen. We only hear about it when Marv tells Bob. Bob accepts the son, but Marv doesn't.
-- Bob has similar facial features to Gus and Marv, that painted visual identity/look, and similar skin color to Marv. Give him blond hair and hazel irises. Keep the whites of his eyes the familiar Corner red. His shirt also says “NO PLANS TODAY.”
-- The humor comes from Marv being gay but not accepting his gay son. Gus is Marv’s fellow agent. Reveal the marriage only in Bob’s deadpan last line, “Marv, I’m your husband.” Cut on “husband.”
+- Keep the two secret agents and their painted Corner look. Marv wears black, Gus wears white. Both agents wear earpieces. Keep the pink coupe and its “NO PLNS” plate.
+- Each agent holds his own pistol with BOTH hands raised beside his ear until the phone call. Show Marv’s torso, hands and stance clearly. Marv then uses one hand for the phone and keeps the pistol in the other. Gus stays poised in his two-handed stance while reacting. Remove the kick, the nod signal, Marv’s head shake and all dialogue about nodding.
+- Bob calls Marv and tells him “Your son is gay.” The son is neither seen nor heard. Bob asks “Find out what his boyfriend likes to eat.” Marv is genuinely shocked and upset and says clearly that he won’t accept his son.
+- Bob says “I thought you would understand — you’re my husband.” The marriage is stated openly before the final retort.
+- Marv closes with “I know, but I wish I had the ‘thought daughter’ instead.” The phrase “thought daughter” is intentional and must be heard and captioned exactly.
+- Keep Bob’s fair complexion, blond side part, hazel irises, Corner red sclera and deep teal shirt. All three shirts read “NO PLANS TODAY.”
+- Use one of the owner’s tracks from /workspace/corner/audio/music quietly behind the action. The finished movie must be 1,500–1,800 frames at 30 fps. Aim for 52–55 seconds.
+- Make a new checked review movie. Stop for owner review without releasing it.
 
 ### Flexible
 
-Suggested lines and staging before Bob’s fixed last line.
-
-- Gus opens in a steady whisper, “Marv, you nod, I kick.” At the buzz, Gus puts a finger to his lips. Marv answers. Gus’s jaw tightens. “Hang up. They’ll hear you.” Marv mouths “One second” and turns away. Keep the pistol low, away from Gus, and the phone in Marv’s free hand.
-- “Listen, Bob. My son just told me he’s gay.” Bob softens. “I’m glad he told you.” Marv adds, “He wants to bring his boyfriend to dinner.”
-- Gus leans into Marv’s sightline. “Look at me.” Their eyes meet. Bob asks, “Sunday?” Marv nods. Gus’s knee comes up. Marv shakes his head at Gus while whispering “Yes, Sunday” to Bob.
-- Gus plants his foot with a squeak. “You nodded.” Marv hisses, “I was nodding at Bob.” Gus stares at the phone. “You were looking right at me.”
-- Bob says, “Find out what he likes to eat.” Footsteps stop just behind the door. Gus pinches Marv’s sleeve on the phone side, eyes wide. “They heard us, Marv.” Each warning gets quieter and harder to get out.
-- Marv shakes him off. “You’re okay with this?” Bob says, “Of course I am.” The handle dips. Gus holds his breath. Let the door go quiet for Marv’s appeal. “I won’t accept him, Bob. I thought you of all people would understand.”
-- Try Phonon Preston for Bob, warm about the son and matter-of-fact with Marv. Frame him against a plain wall so his matching shirt suggests a third agent.
+Try keeping the brass lever and the light under the door as Gus’s way of tracking the person inside. Let Gus’s eyes do the work as the dinner conversation gets louder. Keep Preston as Bob, patient about the son and direct with Marv. Leave a beat for the marriage line before Marv replies.
 
 ### References
 
-- `/workspace/corner/engine/stage.py` has both shirt prints. The coupe’s plate in `/workspace/corner/library/vehicles/pink_coupe/v1/maps.npz` already reads “NO PLNS” with a space.
-- `/workspace/corner/library/props/marv_pistol/pistol_400_painted.glb` is the pistol alone. See `phone` in `/workspace/archive/corner/part20/staging.py` for the handset.
+Keep the existing Corner shirts, the coupe from library/vehicles/pink_coupe/v1/maps.npz and the painted pistol from library/props/marv_pistol/pistol_400_painted.glb. Try the opening of audio/music/neon_drive_bed.wav as the quiet music bed.
 
 ### Unresolved
 
-1. Does the reveal land? Pause before Bob answers and check for clues in the room or captions. Try splitting the last subtitle after “Marv” so the text keeps pace with his voice.
-2. Is Gus justified in starting the kick? Watch muted at phone size. Hold both faces through eye contact and the nod, then cut to the knee. Check that the head shake stops the kick before contact.
-3. Does Gus’s panic build without stealing Bob’s line? Compare the handle turning under Gus’s warning with a turn just before Marv’s appeal. Keep the last exchange clear of door noise. Parakeet heard “They hurt us” once for “Marv. They heard us.” It caught “They heard us, Marv” correctly. Check the whisper against the footsteps.
-4. Are both names clear? Parakeet transcribed Marv’s opening “Bob” as “Wow” once but caught “Listen, Bob” and “I won’t accept him, Bob” correctly. It heard “At Bob” as “A Bob” but caught “I was nodding at Bob.” Try two readings in Bob’s chosen voice and listen for “Marv” and the last consonant of “husband.”
-5. Check the plate and all three shirts at phone size. Give each a clear moment before an arm or subtitle covers the lettering.
+1. Check both grips in the full stance and from another angle. Measure gun, hand, head and ear clearance, the handoff to the phone, and the separation of phone and pistol.
+2. Compare readings of “thought daughter” and check the listener’s unprompted transcription of that phrase, “your son is gay” and “boyfriend” in the finished mix.
+3. Check the plate, all shirt prints and captions at phone size. Check that the music stays low through the final line, run the complete picture and sound checks and confirm the running time.
 
 ## How to work
 

@@ -1,59 +1,47 @@
-# The Corner • Part 27 • When I Nod
+# The Corner • Part 27 • Sunday Dinner
 
-Past the pink coupe, up to a closed door. Gus checks that Marv has the drill.
+The pink coupe outside. At the door the agents already have their pistols raised, each in a two-handed grip.
 
-**G / signal** Marv, you nod, I kick.
+**G / door** This is it.
+**M / count** How many in there?
+**G / quiet** One. Nice and quiet.
 
-Marv draws his pistol. A buzz. Gus puts a finger to his lips. Marv takes the call.
+A phone vibrates. Gus looks from the door to Marv. Marv peels his left hand off his pistol.
 
-**G / hang** Hang up. They'll hear you.
+**G / ring** Marv. Let it ring.
+**M / caller** It's Bob.
 
-Marv all but mouths it, turning his back.
+Marv takes the call.
 
-**M / second** One second.
+**M / work** Bob? I'm working.
+**B / call** Marv, your son just called.
+**M / wrong** What's wrong?
+**B / news** Nothing's wrong. Your son is gay.
 
-**M / son** Listen, Bob. My son just told me he's gay.
+Marv goes still. His pistol sinks a little farther in his right hand.
 
-**B / glad** I'm glad he told you.
+**M / shock** He's what?
+**B / dinner** He's bringing his boyfriend to dinner on Sunday.
+**M / repeat** His boyfriend?
+**G / lower** Keep your voice down!
 
-**M / dinner** He wants to bring his boyfriend to dinner.
+Gus listens at the door. Bob is already planning the meal.
 
-Gus crowds into his field of view. Marv finally looks him in the eye.
+**B / menu** Find out what his boyfriend likes to eat.
+**M / food** That's what you're worried about?
 
-**G / look** Look at me.
-
-**B / sunday** Sunday?
-
-One precise nod. Up comes the knee. Marv shakes his head violently. A sole squeals on the tile.
-
-**M / yes** Yes, Sunday.
-
-**G / nod** You nodded.
-
-**M / bob** I was nodding at Bob.
-
-**G / eyes** You were looking right at me.
-
-The sound of shoes approaches from inside.
-
-**B / eat** Find out what he likes to eat.
-
-A fistful of black sleeve. Marv pulls away.
+A pair of shadows interrupts the light under the door.
 
 **G / heard** They heard us, Marv.
-
+**B / welcome** I want him to feel welcome.
 **M / okay** You're okay with this?
-
 **B / course** Of course I am.
 
-The handle turns. Gus holds his breath.
+The lever dips. Gus looks helplessly at Marv.
 
 **M / accept** I won't accept him, Bob.
+**B / married** I thought you would understand — you're my husband.
 
-**M / people** I thought you of all people would understand.
+Back to Marv. He thinks for a moment.
 
-Cut to Bob in the same shirt. Hold him for a beat.
-
-**B / answer** Marv, I'm your husband.
-
-Cut on husband.
+**M / wish** I know, but I wish I had the ‘thought daughter’ instead.

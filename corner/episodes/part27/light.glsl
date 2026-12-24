@@ -6,11 +6,11 @@ float footShadow(vec3 a) {
     return exp(-8.*max(0.,a.y-.092))*zone(pos.xz,a.xz,vec2(.147,.151));
 }
 float visitor(float z){
-    float near=smoothstep(33.8,35.45,time);
-    float stop=smoothstep(35.6,36.07,time);
+    float near=smoothstep(33.4,35.05,time);
+    float stop=smoothstep(35.2,35.61,time);
     float l=.51-.64*near;
     float r=.71-.30*near-.27*stop;
-    float k=smoothstep(33.9,34.6,time);
+    float k=smoothstep(33.5,34.2,time);
     return 1.-.93*k*max(exp(-pow(abs(z-l)/(.17-.049*near),4.)),exp(-pow(abs(z-r)/(.19-.083*stop),4.)));
 }
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
@@ -47,7 +47,7 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         float fall=zone(pos.xz,(shoeA.xz+shoeB.xz)*.5+vec2(.127,-.152),vec2(.47,.26))+
                    zone(pos.xz,(shoeC.xz+shoeD.xz)*.5+vec2(.127,-.152),vec2(.47,.26));
         c*=vec3(.81,.74,.78)*max(.19,1.-.61*dark-.47*fall);
-        if(time<1.8)c*=1.-.71*smoothstep(.35,.82,-pos.z);
+        if(time<1.26)c*=1.-.71*smoothstep(.35,.82,-pos.z);
         else {
             c*=.69+.36*smoothstep(-.35,.55,pos.x+pos.z);
             c+=vec3(.71,.38,.13)*smoothstep(.56,1.10,pos.x)*visitor(pos.z);
@@ -67,8 +67,8 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         float beam=pos.x-.521*pos.y+.5*pos.z;
         float wash=smoothstep(-.15,.2,sin(3.76*beam+.3));
         vec3 incident=mix(vec3(.37,.394,.525),vec3(1.14,.91,.67),wash);
-        if(time<1.8)incident=mix(vec3(.46,.49,.67),vec3(1.,.89,.69),smoothstep(1.7,4.8,pos.y-.23*pos.x));
-        if(pos.x>.93 && time>=1.8) {
+        if(time<1.26)incident=mix(vec3(.46,.49,.67),vec3(1.,.89,.69),smoothstep(1.7,4.8,pos.y-.23*pos.x));
+        if(pos.x>.93 && time>=1.26) {
             float streak=smoothstep(-.32,.43,pos.y-.78*pos.z-.76);
             incident=vec3(.59,.58,.67)+vec3(.46,.33,.16)*streak;
             incident+=vec3(.21,.13,.06)*zone(pos.yz,vec2(1.13,.29),vec2(.53,.35));

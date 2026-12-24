@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "title": "When I Nod",
-  "end": "line.answer.end",
+  "title": "Sunday Dinner",
+  "end": 1584,
   "actors": {
     "M": {},
     "G": {},
@@ -13,263 +13,323 @@
       "to": [-0.33, 0.81, 3, 0.16, 0.885, -0.49, 39],
       "curve": "linear"
     },
-    "door": [-3.38, 1.615, 1.92, 0.54, 1.346, 0, 21.2],
-    "gus": [-0.54, 1.53, 1.68, 0.323, 1.468, 0.125, 32],
-    "hip": [-0.558, 1.02, 1.706, -0.693, 0.983, 0.148, 32],
-    "hand": [-0.351, 1.653, 1.186, 0.317, 1.607, 0.149, 28],
-    "black": [0.04, 1.47, 1.53, -0.3, 1.47, 0.13, 34],
-    "tight": [0.185, 1.648, 1.48, -0.31, 1.61, 0.125, 26],
-    "wait": [-0.305, 1.76, 1.02, 0.3, 1.671, 0.15, 23.8],
-    "pair": [0, 1.693, 2.04, 0.01, 1.435, 0.099, 40.5],
-    "lift": [0.853, 0.784, 2.38, 0.63, 0.655, 0.124, 36.3],
-    "abort": [0.944, 0.427, 1.998, 0.661, 0.52, 0.165, 41.5],
+    "door": [-1.034, 1.605, 1.885, 0.556, 1.38, 0.328, 30.1],
+    "black": [0.082, 1.47, 1.18, -0.258, 1.47, -0.22, 34],
+    "tight": [0.227, 1.648, 1.13, -0.268, 1.61, -0.225, 26],
     "bob": [-0.16, 1.54, 1.5, 0, 1.445, 0.11, 35],
     "bobHead": [-0.22, 1.73, 1.135, 0.007, 1.653, 0.13, 26],
+    "alarm": [-0.342, 1.73, 1.27, 0.248, 1.665, 0.4, 24],
     "turn": [0.17, 1.18, 0.666, 1.03, 1.02, 0.257, 26],
-    "pull": [0.82, 1.65, 1.53, 0.04, 1.435, 0.17, 44],
-    "alarm": [-0.28, 1.73, 1.02, 0.31, 1.665, 0.15, 24],
-    "appeal": {
-      "from": [0.36, 1.61, 1.46, -0.295, 1.59, 0.12, 26],
-      "to": [0.22, 1.664, 1.14, -0.32, 1.651, 0.14, 24]
-    },
-    "shake": [0.52, 1.664, 1.42, -0.188, 1.664, 0.165, 27],
     "crack": [0.28, 0.152, 0.25, 1.06, -0.028, 0.035, 49],
-    "catch": [0.065, 1.409, 2.28, 0.045, 1.394, 0.118, 39.5],
-    "arm": [-0.028, 1.376, 1.52, -0.047, 1.36, 0.31, 26.5]
+    "lineUp": [0.901, 1.69, 2.09, 0.056, 1.425, 0.136, 42.9],
+    "marvReady": {
+      "from": [0.122, 1.55, 1.49, -0.323, 1.407, -0.24, 39],
+      "to": [0.147, 1.55, 1.26, -0.323, 1.453, -0.24, 39]
+    },
+    "gusReady": [-0.172, 1.54, 1.93, 0.32, 1.44, 0.36, 39],
+    "pocket": {
+      "from": [0.082, 1.375, 1.528, -0.274, 1.275, -0.22, 43],
+      "to": [0.022, 1.54, 1.201, -0.273, 1.468, -0.22, 35]
+    },
+    "fear": {
+      "from": [0.122, 1.58, 1.05, -0.261, 1.594, -0.217, 28],
+      "to": [0.267, 1.651, 0.884, -0.274, 1.64, -0.21, 26]
+    },
+    "warning": [-0.424, 1.63, 1.7, 0.248, 1.6, 0.377, 30],
+    "man": [-0.19, 1.639, 1.35, 0.005, 1.591, 0.13, 30],
+    "last": {
+      "from": [0.105, 1.58, 1.04, -0.268, 1.603, -0.216, 28.9],
+      "to": [0.047, 1.661, 0.83, -0.273, 1.648, -0.212, 24.6]
+    },
+    "closer": [0.93, 1.627, 1.94, 0.05, 1.465, 0.142, 45.3]
   },
   "shots": [
-    { "id": "rush", "at": 0, "visible": [ "M", "G" ], "camera": "plate", "set": "street" },
-    { "id": "landing", "at": 54, "visible": [ "M", "G" ], "camera": "door", "set": "hall", "subtitles": 1040 },
-    { "id": "plan", "at": 84, "visible": [ "G" ], "camera": "gus", "set": "hall" },
-    { "id": "draw", "at": 165, "visible": [ "M" ], "camera": "hip", "set": "hall" },
-    { "id": "quiet", "at": 209, "visible": [ "G" ], "camera": "hand", "set": "hall" },
-    { "id": "answering", "at": 241, "visible": [ "M" ], "camera": "black", "set": "hall" },
-    { "id": "warning", "at": 281, "visible": [ "G" ], "camera": "wait", "set": "hall" },
-    { "id": "brush", "at": 346, "visible": [ "M" ], "camera": "black", "set": "hall" },
-    { "id": "confide", "at": 399, "visible": [ "M" ], "camera": "tight", "set": "hall" },
-    { "id": "welcome", "at": 488, "visible": [ "B" ], "camera": "bob", "set": "room" },
-    { "id": "invitation", "at": 550, "visible": [ "M" ], "camera": "black", "set": "hall" },
-    { "id": "insist", "at": 629, "visible": [ "G" ], "camera": "alarm", "set": "hall" },
-    { "id": "signal", "at": 666, "visible": [ "M", "G" ], "camera": "pair", "set": "hall" },
-    { "id": "knee", "at": 745, "visible": [ "G" ], "camera": "lift", "set": "hall" },
-    { "id": "shake", "at": 766, "visible": [ "M" ], "camera": "shake", "set": "hall" },
-    { "id": "catch", "visible": [ "M", "G" ], "camera": "catch", "at": 786, "set": "hall" },
-    { "id": "brake", "at": 811, "visible": [ "G" ], "camera": "abort", "set": "hall", "subtitles": "high" },
-    { "id": "blame", "at": 844, "visible": [ "G" ], "camera": "gus", "set": "hall" },
-    { "id": "excuse", "at": 881, "visible": [ "M" ], "camera": "tight", "set": "hall" },
-    { "id": "stare", "at": 920, "visible": [ "G" ], "camera": "wait", "set": "hall" },
-    { "id": "menu", "at": 995, "visible": [ "B" ], "camera": "bob", "set": "room" },
-    { "id": "approach", "at": 1046, "visible": [], "camera": "crack", "set": "hall" },
-    { "id": "grab", "at": 1083, "visible": [ "M", "G" ], "camera": "arm", "set": "hall" },
-    { "id": "panic", "at": 1104, "visible": [ "G" ], "camera": "alarm", "set": "hall" },
-    { "id": "slip", "at": 1140, "visible": [ "M", "G" ], "camera": "pull", "set": "hall" },
-    { "id": "really", "at": 1169, "visible": [ "M" ], "camera": "tight", "set": "hall" },
-    { "id": "course", "at": 1216, "visible": [ "B" ], "camera": "bobHead", "set": "room" },
-    { "id": "latch", "at": 1250, "visible": [], "camera": "turn", "set": "hall" },
-    { "id": "frozen", "at": 1282, "visible": [ "G" ], "camera": "alarm", "set": "hall" },
-    { "id": "plea", "at": 1303, "visible": [ "M" ], "camera": "appeal", "set": "hall" },
-    { "id": "husband", "at": 1436, "visible": [ "B" ], "camera": "bobHead", "set": "room" }
+    { "id": "coupe", "at": 0, "visible": [], "camera": "plate", "set": "street" },
+    { "id": "target", "at": 38, "visible": [ "G" ], "camera": "door", "set": "hall" },
+    { "id": "landing", "at": 54, "visible": [ "M", "G" ], "camera": "lineUp", "set": "hall", "subtitles": 1040 },
+    { "id": "ready", "at": 93, "visible": [ "M" ], "camera": "marvReady", "set": "hall", "subtitles": 1040 },
+    { "id": "whisper", "at": 133, "visible": [ "G" ], "camera": "gusReady", "set": "hall", "subtitles": 1040 },
+    { "id": "buzz", "at": 215, "visible": [ "M", "G" ], "camera": "closer", "set": "hall", "subtitles": 1040 },
+    { "id": "release", "at": 265, "visible": [ "M" ], "camera": "marvReady", "set": "hall", "subtitles": 1040 },
+    { "id": "warning", "at": 306, "visible": [ "G" ], "camera": "warning", "set": "hall", "subtitles": 922 },
+    { "id": "pocket", "at": 361, "visible": [ "M" ], "camera": "pocket", "set": "hall", "subtitles": 1040 },
+    { "id": "telephone", "at": 479, "visible": [ "B" ], "camera": "bob", "set": "room", "subtitles": 1040 },
+    { "id": "worry", "at": 546, "visible": [ "M" ], "camera": "tight", "set": "hall" },
+    { "id": "news", "at": 584, "visible": [ "B" ], "camera": "man", "set": "room" },
+    { "id": "listen", "at": 642, "visible": [ "M" ], "camera": "fear", "set": "hall", "subtitles": 922 },
+    { "id": "dinner", "at": 743, "visible": [ "B" ], "camera": "bob", "set": "room", "subtitles": 1040 },
+    { "id": "disbelief", "at": 813, "visible": [ "M" ], "camera": "black", "set": "hall" },
+    { "id": "hush", "at": 860, "visible": [ "G" ], "camera": "warning", "set": "hall", "subtitles": 922 },
+    { "id": "menu", "at": 923, "visible": [ "B" ], "camera": "man", "set": "room" },
+    { "id": "food", "at": 994, "visible": [ "M" ], "camera": "tight", "set": "hall" },
+    { "id": "approach", "at": 1034, "visible": [], "camera": "crack", "set": "hall" },
+    { "id": "heard", "at": 1070, "visible": [ "G" ], "camera": "alarm", "set": "hall" },
+    { "id": "welcome", "at": 1126, "visible": [ "B" ], "camera": "man", "set": "room" },
+    { "id": "okay", "at": 1178, "visible": [ "M" ], "camera": "tight", "set": "hall" },
+    { "id": "course", "at": 1218, "visible": [ "B" ], "camera": "bobHead", "set": "room" },
+    { "id": "latch", "at": 1255, "visible": [], "camera": "turn", "set": "hall" },
+    { "id": "frozen", "at": 1287, "visible": [ "G" ], "camera": "alarm", "set": "hall" },
+    { "id": "refusal", "at": 1306, "visible": [ "M" ], "camera": "tight", "set": "hall" },
+    { "id": "marriage", "at": 1356, "visible": [ "B" ], "camera": "bobHead", "set": "room" },
+    { "id": "wish", "at": 1445, "visible": [ "M" ], "camera": "last", "set": "hall", "subtitles": 922 }
   ],
   "actions": [
     [
-      "lidG118",
+      "blinkG89",
       "G",
       "blink",
-      118
+      89
     ],
     [
-      "lidG240",
+      "blinkG162",
       "G",
       "blink",
-      240
+      162
     ],
     [
-      "lidG312",
+      "blinkG246",
       "G",
       "blink",
-      312
+      246
     ],
     [
-      "lidG634",
+      "blinkG327",
       "G",
       "blink",
-      634
+      327
     ],
     [
-      "lidG821",
+      "blinkG441",
       "G",
       "blink",
-      821
+      441
     ],
     [
-      "lidG874",
+      "blinkG681",
       "G",
       "blink",
-      874
+      681
     ],
     [
-      "lidG963",
+      "blinkG878",
       "G",
       "blink",
-      963
+      878
     ],
     [
-      "lidG1145",
+      "blinkG1102",
       "G",
       "blink",
-      1145
+      1102
     ],
     [
-      "lidG1270",
+      "blinkG1291",
       "G",
       "blink",
-      1270
+      1291
     ],
     [
-      "lidM155",
+      "blinkM68",
       "M",
       "blink",
-      155
+      68
     ],
     [
-      "lidM268",
+      "blinkM126",
       "M",
       "blink",
-      268
+      126
     ],
     [
-      "lidM386",
+      "blinkM202",
       "M",
       "blink",
-      386
+      202
     ],
     [
-      "lidM436",
+      "blinkM248",
       "M",
       "blink",
-      436
+      248
     ],
     [
-      "lidM580",
+      "blinkM369",
       "M",
       "blink",
-      580
+      369
     ],
     [
-      "lidM660",
+      "blinkM443",
       "M",
       "blink",
-      660
+      443
     ],
     [
-      "lidM805",
+      "blinkM551",
       "M",
       "blink",
-      805
+      551
     ],
     [
-      "lidM889",
+      "blinkM641",
       "M",
       "blink",
-      889
+      641
     ],
     [
-      "lidM1156",
+      "blinkM722",
       "M",
       "blink",
-      1156
+      722
     ],
     [
-      "lidM1217",
+      "blinkM850",
       "M",
       "blink",
-      1217
+      850
     ],
     [
-      "lidM1329",
+      "blinkM1015",
       "M",
       "blink",
-      1329
+      1015
     ],
     [
-      "lidM1390",
+      "blinkM1202",
       "M",
       "blink",
-      1390
+      1202
     ],
     [
-      "lidB500",
+      "blinkM1299",
+      "M",
+      "blink",
+      1299
+    ],
+    [
+      "blinkM1333",
+      "M",
+      "blink",
+      1333
+    ],
+    [
+      "blinkM1452",
+      "M",
+      "blink",
+      1452
+    ],
+    [
+      "blinkM1508",
+      "M",
+      "blink",
+      1508
+    ],
+    [
+      "blinkB501",
       "B",
       "blink",
-      500
+      501
     ],
     [
-      "lidB1023",
+      "blinkB602",
       "B",
       "blink",
-      1023
+      602
     ],
     [
-      "lidB1221",
+      "blinkB780",
       "B",
       "blink",
-      1221
+      780
     ],
     [
-      "lidB1444",
+      "blinkB961",
       "B",
       "blink",
-      1444
+      961
     ],
     [
-      "wind",
-      "G",
+      "blinkB1147",
+      "B",
+      "blink",
+      1147
+    ],
+    [
+      "blinkB1239",
+      "B",
+      "blink",
+      1239
+    ],
+    [
+      "blinkB1375",
+      "B",
+      "blink",
+      1375
+    ],
+    [
+      "blinkB1424",
+      "B",
+      "blink",
+      1424
+    ],
+    [
+      "stung",
+      "M",
       "almost",
-      794,
+      677,
       {
-        "strength": 0.68
-      }
-    ],
-    [
-      "gasp",
-      "G",
-      "almost",
-      1288,
-      {
-        "strength": 0.44
+        "strength": 0.83
       }
     ],
     [
       "bristle",
       "G",
       "almost",
-      251,
+      253,
       {
-        "strength": 0.26
+        "strength": 0.47
+      }
+    ],
+    [
+      "gasp",
+      "G",
+      "almost",
+      1297,
+      {
+        "strength": 0.72
+      }
+    ],
+    [
+      "breathe",
+      "M",
+      "almost",
+      1456,
+      {
+        "strength": 0.31
       }
     ]
   ],
   "subtitles": {
-    "answer": [
-      "Marv,",
-      "I'm your husband."
+    "news": [
+      "Nothing's wrong.",
+      "Your son is gay."
     ],
-    "signal": [
-      "Marv,",
-      "you nod,",
-      "I kick."
+    "dinner": [
+      "He's bringing his boyfriend",
+      "to dinner on Sunday."
     ],
-    "son": [
-      "Listen, Bob.",
-      "My son just told me he's gay."
+    "menu": [
+      "Find out what his boyfriend",
+      "likes to eat."
     ],
-    "yes": [
-      "Yes,",
-      "Sunday."
+    "married": [
+      "I thought you would understand —",
+      "you're my husband."
     ],
-    "people": [
-      "I thought you of all people",
-      "would understand."
+    "wish": [
+      "I know, but I wish I had the",
+      "‘thought daughter’",
+      "instead."
     ]
   }
 }
