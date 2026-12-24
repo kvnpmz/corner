@@ -6,14 +6,16 @@ Usage:
   python3 tools/ensure_craft.py --name soundcraft
   python3 tools/ensure_craft.py --all soundcraft effectcraft designcraft
 
-Source  : ~/Applications/<name>-<ver>-x86_64.AppImage
-Target  : ~/Applications/_extracted/<name>/   (host bind mount, survives rebuild)
+Source  : $CRAFT_APPS/<name>-<ver>-x86_64.AppImage
+Target  : $CRAFT_APPS/_extracted/<name>/   (host bind mount, survives rebuild)
+          CRAFT_APPS defaults to the workspace's Applications folder.
 Result  : prints the path to the unpacked cli on success.
 """
 import os, shutil, stat, subprocess, sys
 from pathlib import Path
 
-APPS = Path("~/Applications")
+APPS = Path(os.environ.get("CRAFT_APPS") or
+            Path(__file__).resolve().parent.parent / "Applications").expanduser()
 DEST = APPS / "_extracted"
 
 
