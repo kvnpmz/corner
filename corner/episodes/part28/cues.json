@@ -10,15 +10,26 @@
     "D": {}
   },
   "cameras": {
-    "offer": [
-      -0.26,
-      1.53,
-      -1.27,
-      -0.404,
-      1.048,
-      0.428,
-      35
-    ],
+    "offer": {
+      "from": [
+        -0.413,
+        1.53,
+        -1.129,
+        -0.432,
+        1.04,
+        0.448,
+        36
+      ],
+      "to": [
+        -0.392,
+        1.402,
+        -1.08,
+        -0.419,
+        1.055,
+        0.438,
+        34.5
+      ]
+    },
     "thanks": [
       0.21,
       1.54,
@@ -47,31 +58,31 @@
       33
     ],
     "pair": [
-      -0.38,
-      1.44,
-      1.54,
-      0.042,
-      0.965,
-      -0.55,
-      46
+      0.84,
+      1.28,
+      0.86,
+      0.097,
+      1.162,
+      -0.504,
+      47.2
     ],
     "marv": [
-      0.08,
-      1.345,
-      0.9,
-      0.3,
-      1.106,
-      -0.54,
+      0.09,
+      1.373,
+      0.974,
+      0.298,
+      1.093,
+      -0.549,
       33.5
     ],
     "gus": [
-      -0.675,
-      1.31,
-      -0.23,
-      0.96,
-      1.103,
-      -0.014,
-      32
+      -0.636,
+      1.309,
+      -0.32,
+      0.952,
+      1.097,
+      -0.052,
+      31.2
     ],
     "claire": [
       -0.14,
@@ -83,40 +94,31 @@
       31
     ],
     "spud": [
-      -0.69,
-      1.45,
-      -0.59,
-      -0.51,
-      0.812,
-      -0.055,
-      23
+      -0.722,
+      1.416,
+      -0.549,
+      -0.554,
+      0.818,
+      -0.167,
+      29
     ],
     "close": [
-      0.035,
-      1.285,
-      0.663,
-      0.31,
-      1.235,
-      -0.548,
-      26
+      0.064,
+      1.273,
+      0.611,
+      0.315,
+      1.246,
+      -0.55,
+      24.25
     ],
     "uncle": [
-      0.04,
-      1.31,
-      -0.7,
-      0.322,
-      1.227,
+      0.134,
+      1.324,
+      -0.713,
+      0.293,
+      1.232,
       0.56,
-      24
-    ],
-    "jury": [
-      0.124,
-      1.453,
-      -1.68,
-      0,
-      1.04,
-      0.58,
-      43.5
+      25.6
     ],
     "plea": {
       "from": [
@@ -139,35 +141,73 @@
       ]
     },
     "plate": [
-      0.065,
-      1.44,
-      0.845,
-      0.275,
-      0.91,
+      0.364,
+      1.382,
+      0.67,
+      0.33,
+      0.946,
       -0.303,
-      27
+      33.5
     ],
     "idea": {
       "from": [
-        0.164,
-        1.318,
-        0.713,
-        0.309,
-        1.102,
-        -0.518,
+        -0.067,
+        1.359,
+        0.736,
+        0.3,
+        1.075,
+        -0.502,
         35
       ],
       "to": [
         0.19,
         1.3,
-        0.62,
-        0.328,
-        1.214,
+        0.625,
+        0.309,
+        1.103,
         -0.508,
-        29
+        32
       ]
     },
-    "reveal": "python"
+    "reveal": "python",
+    "warm": {
+      "from": [
+        -0.419,
+        1.475,
+        0.997,
+        -0.432,
+        1.042,
+        -0.425,
+        37.5
+      ],
+      "to": [
+        -0.339,
+        1.399,
+        0.848,
+        -0.389,
+        1.149,
+        -0.444,
+        33.2
+      ]
+    },
+    "reverse": [
+      -0.616,
+      1.3,
+      -0.908,
+      -0.056,
+      1.174,
+      0.511,
+      47.4
+    ],
+    "nell": [
+      0.219,
+      1.316,
+      0.625,
+      -0.304,
+      1.218,
+      -0.524,
+      25.8
+    ]
   },
   "shots": [
     {
@@ -181,17 +221,25 @@
     },
     {
       "id": "thanks",
-      "at": 44,
+      "at": 37,
       "visible": [
-        "F",
-        "M"
+        "F"
       ],
-      "camera": "thanks",
+      "camera": "warm",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "welcome",
+      "at": 75,
+      "visible": [
+        "D"
+      ],
+      "camera": "uncle",
       "set": "Christmas supper"
     },
     {
       "id": "snap",
-      "at": 92,
+      "at": 100,
       "visible": [
         "C"
       ],
@@ -209,7 +257,7 @@
     },
     {
       "id": "pair",
-      "at": 244,
+      "at": 237,
       "visible": [
         "F",
         "M"
@@ -219,7 +267,7 @@
     },
     {
       "id": "marv",
-      "at": 280,
+      "at": 266,
       "visible": [
         "M"
       ],
@@ -228,7 +276,7 @@
     },
     {
       "id": "dread",
-      "at": 316,
+      "at": 321,
       "visible": [
         "G"
       ],
@@ -237,7 +285,7 @@
     },
     {
       "id": "like",
-      "at": 356,
+      "at": 361,
       "visible": [
         "M"
       ],
@@ -246,17 +294,17 @@
     },
     {
       "id": "evidence",
-      "at": 406,
+      "at": 409,
       "visible": [
         "F"
       ],
       "camera": "spud",
       "set": "Christmas supper",
-      "subtitles": "high"
+      "subtitles": 255
     },
     {
       "id": "caught",
-      "at": 464,
+      "at": 471,
       "visible": [
         "C"
       ],
@@ -265,7 +313,7 @@
     },
     {
       "id": "asked",
-      "at": 496,
+      "at": 495,
       "visible": [
         "M"
       ],
@@ -274,7 +322,7 @@
     },
     {
       "id": "soften",
-      "at": 575,
+      "at": 573,
       "visible": [
         "D"
       ],
@@ -283,7 +331,7 @@
     },
     {
       "id": "too",
-      "at": 648,
+      "at": 634,
       "visible": [
         "M"
       ],
@@ -292,26 +340,26 @@
     },
     {
       "id": "all",
-      "at": 691,
+      "at": 683,
       "visible": [
-        "D",
-        "C"
+        "F"
       ],
-      "camera": "jury",
+      "camera": "nell",
       "set": "Christmas supper"
     },
     {
       "id": "case",
-      "at": 742,
+      "at": 741,
       "visible": [
         "M"
       ],
       "camera": "close",
-      "set": "Christmas supper"
+      "set": "Christmas supper",
+      "subtitles": 961
     },
     {
       "id": "offended",
-      "at": 815,
+      "at": 825,
       "visible": [
         "C"
       ],
@@ -320,7 +368,7 @@
     },
     {
       "id": "done",
-      "at": 869,
+      "at": 882,
       "visible": [
         "G"
       ],
@@ -330,7 +378,7 @@
     },
     {
       "id": "yield",
-      "at": 1022,
+      "at": 1027,
       "visible": [
         "M"
       ],
@@ -339,7 +387,7 @@
     },
     {
       "id": "nearly",
-      "at": 1081,
+      "at": 1070,
       "visible": [
         "M"
       ],
@@ -349,16 +397,17 @@
     },
     {
       "id": "hang",
-      "at": 1122,
+      "at": 1121,
       "visible": [
         "M"
       ],
       "camera": "idea",
-      "set": "Christmas supper"
+      "set": "Christmas supper",
+      "subtitles": 1035
     },
     {
       "id": "no",
-      "at": 1261,
+      "at": 1258,
       "visible": [
         "G"
       ],
@@ -367,26 +416,27 @@
     },
     {
       "id": "guy",
-      "at": 1298,
+      "at": 1302,
       "visible": [
         "M"
       ],
       "camera": "close",
-      "set": "Christmas supper"
+      "set": "Christmas supper",
+      "subtitles": 950
     },
     {
       "id": "hush",
-      "at": 1349,
+      "at": 1358,
       "visible": [
         "D",
         "C"
       ],
-      "camera": "jury",
+      "camera": "reverse",
       "set": "Christmas supper"
     },
     {
       "id": "proud",
-      "at": 1382,
+      "at": 1389,
       "visible": [
         "M"
       ],
@@ -401,17 +451,491 @@
         "M"
       ],
       "camera": "reveal",
-      "set": "Christmas supper"
+      "set": "Christmas supper",
+      "subtitles": 1035
     },
     {
       "id": "gift",
-      "at": 1461,
+      "at": 1465,
       "visible": [],
       "camera": "reveal",
-      "set": "Christmas supper"
+      "set": "Christmas supper",
+      "subtitles": 1035
     }
   ],
-  "actions": [],
+  "actions": [
+    [
+      "mblink0",
+      "M",
+      "blink",
+      249,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink1",
+      "M",
+      "blink",
+      346,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink2",
+      "M",
+      "blink",
+      409,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink3",
+      "M",
+      "blink",
+      532,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink4",
+      "M",
+      "blink",
+      699,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink5",
+      "M",
+      "blink",
+      788,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink6",
+      "M",
+      "blink",
+      1051,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink7",
+      "M",
+      "blink",
+      1158,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink8",
+      "M",
+      "blink",
+      1310,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "mblink9",
+      "M",
+      "blink",
+      1386,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "cblink0",
+      "C",
+      "blink",
+      28,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "cblink1",
+      "C",
+      "blink",
+      114,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "cblink2",
+      "C",
+      "blink",
+      189,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "cblink3",
+      "C",
+      "blink",
+      482,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "cblink4",
+      "C",
+      "blink",
+      730,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "cblink5",
+      "C",
+      "blink",
+      853,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "cblink6",
+      "C",
+      "blink",
+      1369,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "fblink0",
+      "F",
+      "blink",
+      43,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "fblink1",
+      "F",
+      "blink",
+      252,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "dblink0",
+      "D",
+      "blink",
+      98,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "dblink1",
+      "D",
+      "blink",
+      225,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "dblink2",
+      "D",
+      "blink",
+      601,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "dblink3",
+      "D",
+      "blink",
+      677,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "dblink4",
+      "D",
+      "blink",
+      1354,
+      {
+        "width": 1.79
+      }
+    ],
+    [
+      "cnod22",
+      "C",
+      "nod",
+      22,
+      {
+        "strength": 0.65
+      }
+    ],
+    [
+      "fnod64",
+      "F",
+      "nod",
+      64,
+      {
+        "strength": 0.64
+      }
+    ],
+    [
+      "dnod87",
+      "D",
+      "nod",
+      87,
+      {
+        "strength": 1.53
+      }
+    ],
+    [
+      "cnod133",
+      "C",
+      "nod",
+      133,
+      {
+        "strength": 0.6
+      }
+    ],
+    [
+      "clean178",
+      "C",
+      "lean",
+      178,
+      {
+        "strength": 0.73,
+        "hold": 10
+      }
+    ],
+    [
+      "cnod184",
+      "C",
+      "nod",
+      184,
+      {
+        "strength": 1.19
+      }
+    ],
+    [
+      "malmost270",
+      "M",
+      "almost",
+      255,
+      {
+        "strength": 0.52,
+        "fall": 10
+      }
+    ],
+    [
+      "mnod310",
+      "M",
+      "nod",
+      310,
+      {
+        "strength": 0.93
+      }
+    ],
+    [
+      "galmost352",
+      "G",
+      "almost",
+      352,
+      {
+        "strength": 0.28
+      }
+    ],
+    [
+      "mlean375",
+      "M",
+      "lean",
+      375,
+      {
+        "strength": 0.68,
+        "hold": 26
+      }
+    ],
+    [
+      "mnod378",
+      "M",
+      "nod",
+      378,
+      {
+        "strength": 0.72
+      }
+    ],
+    [
+      "cnod487",
+      "C",
+      "nod",
+      487,
+      {
+        "strength": 0.49
+      }
+    ],
+    [
+      "mnod515",
+      "M",
+      "nod",
+      515,
+      {
+        "strength": 0.63
+      }
+    ],
+    [
+      "mlean552",
+      "M",
+      "lean",
+      552,
+      {
+        "strength": 0.74
+      }
+    ],
+    [
+      "dnod609",
+      "D",
+      "nod",
+      609,
+      {
+        "strength": 1.27
+      }
+    ],
+    [
+      "mnod656",
+      "M",
+      "nod",
+      656,
+      {
+        "strength": 0.92
+      }
+    ],
+    [
+      "mlean768",
+      "M",
+      "lean",
+      768,
+      {
+        "strength": 0.96,
+        "hold": 15
+      }
+    ],
+    [
+      "mnod792",
+      "M",
+      "nod",
+      792,
+      {
+        "strength": 0.8
+      }
+    ],
+    [
+      "calmost862",
+      "C",
+      "almost",
+      862,
+      {
+        "strength": 0.42
+      }
+    ],
+    [
+      "gnod937",
+      "G",
+      "nod",
+      937,
+      {
+        "strength": 0.48
+      }
+    ],
+    [
+      "gnod1012",
+      "G",
+      "nod",
+      1012,
+      {
+        "strength": 0.8
+      }
+    ],
+    [
+      "mnod1152",
+      "M",
+      "nod",
+      1152,
+      {
+        "strength": 0.47
+      }
+    ],
+    [
+      "mlean1229",
+      "M",
+      "lean",
+      1229,
+      {
+        "strength": 0.75,
+        "hold": 5
+      }
+    ],
+    [
+      "mnod1244",
+      "M",
+      "nod",
+      1244,
+      {
+        "strength": 0.7
+      }
+    ],
+    [
+      "galmost1272",
+      "G",
+      "almost",
+      1272,
+      {
+        "strength": 0.34
+      }
+    ],
+    [
+      "mnod1330",
+      "M",
+      "nod",
+      1330,
+      {
+        "strength": 0.76
+      }
+    ],
+    [
+      "mlean1425",
+      "M",
+      "lean",
+      1425,
+      {
+        "strength": 1.23,
+        "hold": 10
+      }
+    ],
+    [
+      "sidelong",
+      "F",
+      "blink",
+      711
+    ]
+  ],
   "subtitles": {
     "dinner": [
       "You brought a hooker",
@@ -424,6 +948,10 @@
     "tonight": [
       "Don't do this tonight, Marv.",
       "Eat your dinner."
+    ],
+    "too": [
+      "Look at you.",
+      "You like her too."
     ]
   }
 }

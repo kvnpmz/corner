@@ -18,24 +18,35 @@
       "why": "Delia lands the name cleanly. Both orders of the listening test picked this attack on Christmas dinner over take zero."
     },
     "wait": {
-      "gap": 79,
+      "gap": 65,
       "direction": "Quiet, checking he got that right.",
       "reads": [
         "Wait a minute.",
         "Wait... a minute."
       ],
+      "pick": 0,
+      "why": "Across both orders the listener hears a stray sound after minute in the slower reading. This one ends cleanly."
+    },
+    "follow": {
+      "gap": 13,
+      "direction": "Still squinting at the table. Talking to himself, not building up to a speech yet.",
+      "reads": [
+        "I'm trying to work this out.",
+        "I'm trying to work this out...",
+        "I'm trying to work this out."
+      ],
       "pick": 1,
-      "why": "Low and tentative, with time for his eyes to go back to Claire."
+      "why": "The five extra frames suit a thought in progress. The mono listener split on this comparison."
     },
     "like": {
-      "gap": 52,
+      "gap": 36,
       "direction": "Looking at Claire. A fact, not a question.",
       "reads": [
         "You like her.",
         "You... like her."
       ],
       "pick": 0,
-      "why": "One quick observation, no break in the middle of three words."
+      "why": "One quick observation, no break in the middle of three words. Listener preferred this in both orders."
     },
     "potato": {
       "gap": 25,
@@ -68,14 +79,15 @@
       "why": "Less force on the denial. This is Marv putting the pieces together."
     },
     "too": {
-      "gap": 66,
-      "direction": "Catching the other guest in the act.",
+      "gap": 33,
+      "direction": "Caught him smiling at Nell. Warm, then triumph creeps in.",
       "reads": [
-        "You like her too.",
-        "You like her, too!"
+        "Look at you. You like her too.",
+        "Look at you! You like her, too.",
+        "Look at you, you like her too."
       ],
       "pick": 1,
-      "why": "The higher lift on the second guest gives him away."
+      "why": "A playful lift caught in both orders of the comparison. Check the end of too in the mix as one reply mentioned a faint blip."
     },
     "all": {
       "gap": 36,
@@ -140,7 +152,7 @@
         "Everybody... loves that guy."
       ],
       "pick": 0,
-      "why": "Calm and level, as if that's settled it. Keep everybody together."
+      "why": "Calm and level, as if that's settled it. Keep everybody together. Listener heard a smoother self-satisfied inflection here in both orders."
     },
     "stocking": {
       "gap": 60,

@@ -9,6 +9,7 @@ smile shuts off as her eyes move one seat over.
 The other guest puts his fork down hard, glaring at Marv. Gus knows that look on Marv's face.
 
 **M / wait** Wait a minute.
+**M / follow** I'm trying to work this out.
 **M / like** You like her.
 **M / potato** You gave her the last roast potato.
 
@@ -19,7 +20,7 @@ Marv checks the dish, then looks back at Claire.
 
 The other guest softens for Nell. Marv catches it.
 
-**M / too** You like her too.
+**M / too** Look at you. You like her too.
 **M / all** You all like her.
 **M / case** So why's everybody on my case for bringing my hooker?
 
