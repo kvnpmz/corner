@@ -40,7 +40,7 @@ A pair of shadows interrupts the light under the door.
 The lever dips. Gus looks helplessly at Marv.
 
 **M / accept** I won't accept him, Bob.
-**B / married** I thought you would understand — you're my husband.
+**B / married** I thought you would understand you're my husband.
 
 Back to Marv. He thinks for a moment.
 

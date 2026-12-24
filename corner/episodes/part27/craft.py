@@ -76,6 +76,7 @@ def crossings(f,people):
 
 def check(play):
     import numpy as np
+    import re
     import subtitles
     import blocking as b
     lines={e["id"]:e for e in play.events}
@@ -83,12 +84,15 @@ def check(play):
     assert lines["news"]["speaker"]=="B" and lines["news"]["text"].endswith("Your son is gay.")
     assert lines["menu"]["text"]=="Find out what his boyfriend likes to eat."
     assert lines["accept"]["text"]=="I won't accept him, Bob."
-    assert lines["married"]["text"]=="I thought you would understand — you're my husband."
+    assert lines["married"]["text"]=="I thought you would understand you're my husband."
     assert lines["wish"]["text"]=="I know, but I wish I had the ‘thought daughter’ instead."
     assert lines["wish"]["speaker"]=="M" and lines["married"]["speaker"]=="B"
     assert 1500<=play.N==lines["wish"]["end"]+12<=1800
     assert play.shots[-1]["visible"]==["M"] and play.shots[-1]["start"]>lines["married"]["end"]
     captions=subtitles.read((play.HERE/"candidate.srt").read_text())
+    for caption in captions:
+        assert not re.search(r"[‒–—―]|(?<!\w)-|-(?!\w)",caption["text"]), (
+            "No dashes in subtitles. Split the caption at the pause.",caption)
     assert "‘thought daughter’ instead." in " ".join(" ".join(c["text"].split()) for c in captions[-2:])
     assert lines["course"]["end"]<b.TURN<b.TURN+22<lines["accept"]["start"]
     assert lines["quiet"]["end"]<b.BUZZ<b.PEEL<b.PHONE<lines["caller"]["start"]

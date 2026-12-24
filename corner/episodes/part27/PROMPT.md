@@ -17,7 +17,7 @@ Marv and Gus are poised at a closed door when Bob calls with family news. Bob is
 - Keep the two secret agents and their painted Corner look. Marv wears black, Gus wears white. Both agents wear earpieces. Keep the pink coupe and its “NO PLNS” plate.
 - Each agent holds his own pistol with BOTH hands raised beside his ear until the phone call. Show Marv’s torso, hands and stance clearly. Marv then uses one hand for the phone and keeps the pistol in the other. Gus stays poised in his two-handed stance while reacting. Remove the kick, the nod signal, Marv’s head shake and all dialogue about nodding.
 - Bob calls Marv and tells him “Your son is gay.” The son is neither seen nor heard. Bob asks “Find out what his boyfriend likes to eat.” Marv is genuinely shocked and upset and says clearly that he won’t accept his son.
-- Bob says “I thought you would understand — you’re my husband.” The marriage is stated openly before the final retort.
+- Bob says “I thought you would understand” and then “you’re my husband.” The marriage is stated openly before the final retort. Keep the two clauses in separate subtitles. Use no dashes in subtitles.
 - Marv closes with “I know, but I wish I had the ‘thought daughter’ instead.” The phrase “thought daughter” is intentional and must be heard and captioned exactly.
 - Keep Bob’s fair complexion, blond side part, hazel irises, Corner red sclera and deep teal shirt. All three shirts read “NO PLANS TODAY.”
 - Use one of the owner’s tracks from /workspace/corner/audio/music quietly behind the action. The finished movie must be 1,500–1,800 frames at 30 fps. Aim for 52–55 seconds.
