@@ -28,11 +28,13 @@ cd /workspace && venv/bin/python3 -B -m unittest tools.test_video_check tools.te
 
 Leave out `-p` for the whole Corner suite. Run at most four test processes at once. The computer went down during a nine-way run on 23 December 2026 and nobody found out why. `test_direct` has one test that only waits five seconds, so it can fail on a busy machine. Run it alone before you suspect your change.
 
-Then rehearse on a real film. This copies a released episode to a private folder, builds its early cut and review movie there and checks that a repeat changes nothing. It never touches the archive or a live episode.
+Then rehearse on a real film. This copies a released episode to a private folder, builds its early cut and review movie there and checks that a repeat changes nothing. It never touches the archive or a live episode, and Part 22 takes about five minutes.
 
 ```sh
 cd /workspace && venv/bin/python3 -B tools/corner/tests/production_cycle.py 22
 ```
+
+If a film stops at a check that was added after its release, that says nothing about your change. Part 25 does: nobody told the check of feet and seams about its push-ups and its two extras.
 
 ## The shared engine
 
@@ -91,7 +93,7 @@ A rebuild is for study. It can come out slightly different, because the graphics
 4. Render the early cut, then the review movie, and run the full verification.
 5. Compare the records and the picture with the original.
 
-`production_cycle.py`, shown above, does most of this for you. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) records how it was first proved.
+`production_cycle.py`, shown above, does most of this for you, with today's engine. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) records how it was first proved.
 
 **Earlier films** used older tools. [Release history](history/README.md) says what survives of each and what is missing.
 
