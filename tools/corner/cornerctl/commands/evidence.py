@@ -10,15 +10,17 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from .. import movie
+from .. import movie, packet
 from ..contract import Result
 from ..errors import FailError, RefusedError, UsageError
+from ..production import next_step, proof
 from ..util import SHA_RE, sha256_file
 
 NAME = 'evidence'
 HELP = 'movie evidence, shot comparisons and snapshots'
 EXAMPLES = [
     ('corner evidence 18 --report', 'compact report from the current engine checks'),
+    ('corner evidence 18 --packet', 'write the review packet for the current candidate'),
     ('corner evidence 18 --check-audio', 'evaluate recorded loudness, peak and sync'),
     ('corner evidence 18 --snapshot first', 'save report, checks and board once'),
     ('corner evidence 18 --archive-iteration cut1', 'also keep candidate bytes for comparison'),
@@ -33,6 +35,7 @@ def add_arguments(parser):
     movie.arguments(parser)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--report', action='store_true', help='print a report (default)')
+    modes.add_argument('--packet', action='store_true', help='write checks/review-packet.md and .json')
     modes.add_argument('--snapshot', metavar='LABEL')
     modes.add_argument('--archive-iteration', metavar='LABEL')
     parser.add_argument('--check-audio', action='store_true')
@@ -120,7 +123,25 @@ def _save(clip, args):
     clip.lines.append('Saved ' + clip.rel(dest))
 
 
+def _packet(args, ctx):
+    """Generate the packet again, for example after a listening pass. It changes no evidence."""
+    root, n = ctx.project_root, args.episode
+    layout = Layout(root)
+    if (layout.release/'state.json').exists():
+        raise RefusedError('the release has started, the packet stays as it was approved',
+                           next_hint=f'corner release {n} --status')
+    if args.dry_run or args.movie or args.checks or args.board or args.compare or args.check_audio:
+        raise UsageError('--packet describes the current candidate and takes no other option')
+    index = proof(root)
+    data = packet.write(root, n, ctx.cfg, index)
+    hint = next_step(root, n)
+    return Result(NAME, n, summary=[*packet.brief(layout, data), 'NEXT ' + hint], next=[hint], data=dict(packet=data),
+                  artifacts=dict(packet=str(layout.checks/packet.PAGE), notes=str(layout.checks/packet.NOTES)))
+
+
 def run(args, ctx):
+    if args.packet:
+        return _packet(args, ctx)
     if args.check_archive:
         from ..durable import verify
         from ..ratchet import read
@@ -136,7 +157,6 @@ def run(args, ctx):
     clip.lines.append('SHA-256 ' + clip.sha)
     _audio(clip, args.check_audio)
     if clip.path == clip.candidate and args.archive_iteration is None:
-        from ..production import proof
         index = proof(ctx.project_root)
         folder = clip.layout.checks
         audio = movie.read(folder/'audio-review.json')

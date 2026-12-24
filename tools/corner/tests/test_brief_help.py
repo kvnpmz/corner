@@ -127,11 +127,11 @@ class StatusBriefTests(CornerTestCase):
 
 
 class HelpTopicTests(CornerTestCase):
-    def test_guide_help_uses_current_card_and_leaves_planning_alone(self):
-        text = self.run_cli('explain', 'guides-stop', '--episode', 14).stdout
+    def test_card_help_names_the_live_card_and_no_shared_guide(self):
+        text = self.run_cli('explain', 'card-unfinished', '--episode', 14).stdout
         self.assertIn('episodes/part14/EPISODE.md', text)
-        self.assertIn('../archive/corner/part14/SCRIPT.md', text)
-        self.assertNotIn('PLAN_NEXT.md', text)
+        for guide in ('PLAN_NEXT.md', 'FILMMAKING.md', 'guide-draft'):
+            self.assertNotIn(guide, text)
 
     def test_review_paths_follow_the_episode_layout(self):
         for name in ('review', 'evidence'):

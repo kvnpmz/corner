@@ -13,14 +13,13 @@ class Recovery(unittest.TestCase):
     tearDown=fixture.ReleaseTest.tearDown
     run_tool=fixture.ReleaseTest.run_tool
     run_step=fixture.ReleaseTest.run_step
-    finish_card=fixture.ReleaseTest.finish_card
-    release_to_guides=fixture.ReleaseTest.release_to_guides
+    release_to_card=fixture.ReleaseTest.release_to_card
 
     def git(self,*args):
         return subprocess.check_output(['git',*args],cwd=self.root,text=True).strip()
 
     def interrupt(self,step):
-        self.release_to_guides()
+        self.release_to_card()
         tool=self.root.parent/'tools/corner'
         self.assertTrue(self.root.parent.name.startswith('corner-release-test-'))
         code="""
@@ -84,7 +83,7 @@ raise SystemExit(cli.main())
     def test_map_failure_resumes_after_archive(self):
         script = self.root/"repo_map.py"
         script.write_text("raise SystemExit(4)\n")
-        self.release_to_guides()
+        self.release_to_card()
         self.assertIn("map refresh failed", self.run_tool("--sha", self.sha, expect=3))
         commit = self.git("rev-parse","HEAD")
         script.write_text("from pathlib import Path\nPath('REPO_MAP.txt').write_text('after archive')\n")

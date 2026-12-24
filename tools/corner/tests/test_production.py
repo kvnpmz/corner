@@ -110,13 +110,14 @@ command = ["sh", "episodes/part917/run", "episodes/part917/clearance.py", "{mast
         self.assertIn("review-clearance", plan())
         self.assertIn("review-production-screen", plan())
 
-    def test_production_and_iteration_kickoffs(self):
-        for args in [("produce",917), ("iterate",917,"--notes","change the timing")]:
-            result = self.run_cli("prompt", *args)
-            self.assertEqual(result.returncode, 0, result.stdout)
-            for expected in ["CONTRACT.md", "DIRECTING.md", "voices.json", "craft.py",
-                             "corner status 917 --resume", "repo_map.py 917", "corner review 917 --speech"]:
-                self.assertIn(expected, result.stdout)
+    def test_iteration_kickoff_carries_the_owners_notes(self):
+        result = self.run_cli("prompt", "iterate", 917, "--notes", "change the {timing}")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        for expected in ("change the {timing}", "Part 917", "episodes/part917"):
+            self.assertIn(expected, result.stdout)
+        refused = self.run_cli("prompt", "produce", 917)
+        self.assertEqual(refused.returncode, 3, refused.stdout)
+        self.assertIn("restore episodes/part917/PROMPT.md", refused.stdout)
 
     def test_unstamped_16_is_historical_only(self):
         src = self.tmp / "archive/corner/part16/part16"

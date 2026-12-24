@@ -35,7 +35,7 @@ def prepare(root,n):
 
 def bound_reports(root,n):
     """Exercise the proof reader using tiny files. Full film proof is tested separately in the lab."""
-    from cornerctl import inputs,production,verifyplan
+    from cornerctl import card,inputs,packet,production,verifyplan
     from cornerctl.config import load_config,Layout
     assert root.parent.name.startswith(('corner-test-','corner-release-test-'))
     base=contracts.select(root,n)
@@ -66,7 +66,7 @@ def bound_reports(root,n):
     captions=blob(base/'candidate.srt')
     put(base/'shots.json',dict(frames=3,shots=[dict(id='fixture',start=0,end=3)]))
     put(checks/'captions.json',dict(sha256=captions))
-    blob(checks/'review-notes.txt')
+    (base/'EPISODE.md').write_text(card.starter(n,'Test Room').replace('TODO','a fact'))
     paths=[p for d in (base,root/'engine') for p in d.rglob('*') if p.is_file() and
            ('checks' not in p.parts and 'work' not in p.parts and 'audio' not in p.parts
             and p.name not in ('candidate.mp4','candidate.sha256','EPISODE.md','direction.json','prepared.json'))]
@@ -109,7 +109,9 @@ def bound_reports(root,n):
                verification_inputs=production.verification_inputs(root,cfg,plan['steps']),
                sources=production.sources(root),evidence=production.evidence(root,digest))
     put(checks/'evidence-index.json',index)
-    production.proof(root)
+    packet.write(root,n,cfg,production.proof(root))
+    with (checks/packet.NOTES).open('a') as notes:
+        notes.write('Watched and listened to twice.\n')
 
 
 def install_cli(root):

@@ -5,7 +5,7 @@ import os
 import unittest
 
 from common import CornerTestCase, TOOLS, contracts, prior, stamped
-from cornerctl import briefs, series
+from cornerctl import briefs, card, series
 
 TEMPLATE = '''# The Corner • Part {{N}} • {{title}}
 
@@ -65,6 +65,7 @@ class PlanningTests(CornerTestCase):
         self.assertEqual(self.prompt(0, 'check', 26)['state'], 'planned')
         self.assertEqual(self.prompt(0, 'produce', 26)['brief_sha256'], data['sha256'])
         self.assertEqual(self.run_cli('fork', 26).returncode, 0)
+        self.assertEqual((self.project/'episodes/part26/EPISODE.md').read_text(), card.starter(26, 'Late Bus'))
         self.assertEqual(self.prompt(0, 'check', 26)['state'], 'production')
         self.assertEqual(self.brief.read_text(), text)
 

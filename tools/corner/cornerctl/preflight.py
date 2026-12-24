@@ -17,7 +17,7 @@ from .util import SHA_RE, sha256_file, sidecar_parts
 
 SIDECAR_RE = re.compile(r'([0-9a-f]{64})  (.+)')
 PROBES = ('state', 'lock', 'candidate', 'master', 'config', 'wrapper', 'engine',
-          'checker', 'reviews', 'delivery', 'guide-draft', 'production')
+          'checker', 'reviews', 'delivery', 'production', 'review')
 
 
 class Finding:
@@ -371,16 +371,15 @@ class Preflight:
             if target.exists() or target.is_symlink():
                 self.fail('delivery-exists', f'delivery target already exists: {target}')
 
-    def p_guide_draft(self):
-        if self.done('guides') or self.done('approve'):
+    def p_review(self):
+        """The packet, the notes and the card. They only make sense for a movie whose evidence is current."""
+        if self.done('approve') or not self.candidate_sha or any(
+                f.level == 'fail' and f.key in ('production-stale', 'sidecar-stale', 'sidecar-missing')
+                for f in self.findings):
             return
-        if not (self.root / self.out_rel / 'candidate.mp4').is_file():
-            return
-        from .durable import editorial
-        try:
-            editorial(self.layout)
-        except (ValueError, OSError, CornerError) as exc:
-            self.fail('guide-draft-missing', str(exc), fixes=[])
+        from . import packet
+        for key, message in packet.problems(self.layout, self.n, self.candidate_sha):
+            self.fail(key, message)
 
 
     def run(self, probes=None, skip=()):

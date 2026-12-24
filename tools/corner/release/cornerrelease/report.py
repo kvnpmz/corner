@@ -73,6 +73,8 @@ class Reporter:
         for _, lines in sections:
             for text in lines:
                 sys.stdout.write(text + "\n")
+        for text in self.next[:2]:
+            sys.stdout.write(f"NEXT {text}\n")
         log_part = f" log={self.log}" if self.log else ""
         sys.stdout.write(
             f"RESULT {result} cmd=corner-release ep={episode} step={self.step} secs={secs}{log_part}\n"

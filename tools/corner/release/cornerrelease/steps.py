@@ -1,15 +1,20 @@
 """Approve, verify and deliver the reviewed film."""
 
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
 
+from cornerctl import card, contracts, packet
+from cornerctl.config import load_config
+from cornerctl.errors import RefusedError
+from cornerctl.production import proof
+from cornerctl.util import place
+
 from . import selection
-from .checks import Commands, Result
-from .config import fill, fill_command
-from .errors import CheckFailed, EnvironmentError_, GuardError, GuidesStop, UsageError
+from .checks import Result
+from .config import fill
+from .errors import CheckFailed, EnvironmentError_, GuardError
 from .paths import is_cache, is_sha, sha_file, tree_hashes
 from .state import now
 
@@ -39,7 +44,6 @@ class Steps:
         self.tool_home = Path(tool_home) if tool_home else None
         self.state = state
         self.write_state = write_state and not dry_run
-        self.cmds = Commands(project.root, self.log.parent)
         self.results = []
         self._probe = None
         self._cmds_cache = {}
@@ -48,25 +52,10 @@ class Steps:
     def line(self, text):
         self.rep.line(text)
 
-    def sublog(self, step, name):
-        return self.cmds.sublog(step, name)
-
     def fill(self, template, **extra):
         values = {"n": self.p.n, "ep": self.p.n, "root": ".", "master": self.p.master_rel}
         values.update(extra)
         return fill(template, **values)
-
-    def command(self, tokens):
-        needs_checker = any("{checker}" in str(token) for token in tokens)
-        return fill_command(
-            tokens,
-            n=self.p.n,
-            ep=self.p.n,
-            root=".",
-            master=self.p.master_rel,
-            checker=self.checker() if needs_checker else "",
-            frames=",".join(str(frame) for frame in self.cfg["verify"].get("frames", [])),
-        )
 
     def mark(self, step, **facts):
         if self.write_state and self.state is not None:
@@ -184,49 +173,21 @@ class Steps:
                 problems.append("sha256sum -c failed: " + (first[0][:160] if first else "see log"))
         return problems, facts
 
-    def readiness(self):
-        p = self.p
-        lines = []
-        lines.append(
-            "READY release.toml: " + ("yes" if p.exists(f"{p.part_rel}/release.toml") else "no (optional)")
-        )
-        present = 0
-        names = []
-        for review in self.cfg["verify"]["reviews"]:
-            script = review.get("script")
-            if script and p.local(self.fill(script)).is_file():
-                present += 1
-                names.append(review["name"])
-        lines.append(f"READY review scripts: {present}/{len(self.cfg['verify']['reviews'])} present")
-        card = f"{p.part_rel}/{self.cfg['guides']['card']}"
-        if p.local(card).is_file():
-            count = len(p.local(card).read_text(errors="replace").splitlines())
-            lines.append(f"READY card: {card} {count} lines")
-        else:
-            lines.append(f"READY card: {card} absent (guides creates it)")
-        return lines
-
     def approve(self):
-        from cornerctl.production import proof
-        from cornerctl.durable import editorial
         proof(self.p.root)
-        editorial(self.p.layout)
-        log = self.sublog("approve", "checks")
         problems, facts = self.approve_problems()
         if problems:
             self.line(f"APPROVE refused: {len(problems)} problem(s)")
             for text in problems[:8]:
                 self.line("  " + text)
-            for text in self.readiness()[:6]:
-                self.line("  " + text)
             raise GuardError(
                 "the candidate is not the approved one",
                 detail=problems,
-                next=[f"show the exact candidate SHA, then re-run corner-release {self.p.n} --sha <sha>"],
+                next=[f"corner gate {self.p.n} --sha <the SHA the owner approved>"],
             )
-        self.line(f"APPROVE candidate {self.sha[:12]} matches its sidecar and bytes")
-        for text in self.readiness():
-            self.line("  " + text)
+        packet.insist(self.p.layout, self.p.n, self.sha)
+        self.line(f"APPROVE candidate {self.sha[:12]} matches its sidecar and bytes, "
+                  "its card, notes and review packet are complete")
         if self.dry_run:
             self.line("PLAN record the approval")
             return
@@ -243,11 +204,7 @@ class Steps:
             raise GuardError("promote needs the approved candidate", detail=problems)
         if not self.dry_run:
             self.check_approval()
-            from cornerctl.production import proof
             proof(p.root)
-            for name in ('guide-draft.md','review-notes.txt'):
-                if not p.local(p.rel(p.layout.checks/name)).read_text().strip():
-                    raise GuardError(f'missing {name}')
         engine = p.verification / "candidate-engine.json"
         if engine.is_file():
             recorded = json.loads(engine.read_text())
@@ -274,7 +231,6 @@ class Steps:
         if self.dry_run:
             self.line("PLAN validate the approved SHA and candidate verification evidence")
             return
-        from cornerctl.production import proof
         index = proof(p.root)
         if index["sha256"] != self.sha:
             raise GuardError("verification belongs to another movie")
@@ -300,7 +256,7 @@ class Steps:
             raise CheckFailed(
                 "verification failed",
                 detail=[f"{item.name}: {item.detail}" for item in failures],
-                next=[f"fix the failing check, then corner-release {p.n} --sha {self.sha} --from verify"],
+                next=[f"corner verify {p.n}, then corner release {p.n} --sha {self.sha}"],
             )
         facts = self.summary_lines()
         for text in facts:
@@ -377,179 +333,45 @@ class Steps:
             return Result("checker", "FAIL", str(exc))
 
 
-    def title(self):
-        script = self.p.local(f"{self.p.part_rel}/SCRIPT.md")
-        if script.is_file():
-            for line in script.read_text(errors="replace").splitlines():
-                text = line.strip()
-                if text.startswith("# "):
-                    return text[2:].strip()
-            for line in script.read_text(errors="replace").splitlines():
-                if line.strip():
-                    return line.strip()[:80]
-        return f"Episode {self.p.n}"
-
-    def duration(self):
-        seconds = self.probe().get("duration_seconds")
-        if not seconds:
-            return "unknown"
-        hours, rest = divmod(seconds, 3600)
-        minutes, rest = divmod(rest, 60)
-        if hours:
-            return f"{int(hours)}:{int(minutes):02d}:{rest:06.3f}"
-        return f"{int(minutes)}:{rest:06.3f}"
-
     def commit(self):
         return json.loads((self.p.release / "approval.json").read_text())["commit"]
 
-    def script_name(self):
-        return os.path.relpath(self.p.layout.archived(self.p.n) / "SCRIPT.md", self.p.root)
-
-    def draft_card(self):
-        """Use only the current film's explicitly authored, SHA-bound card."""
+    def final_card(self, commit):
+        """The filmmaker's facts under the ones this approval settles. Nobody edits a guide for a release."""
         p = self.p
-        draft = p.local(p.rel(p.layout.checks / "guide-draft.md")).read_text()
-        headings = list(re.finditer(rf"(?m)^# Part {p.n} (?:•|—|-) .+$", draft))
-        if len(headings) != 1:
-            return None
-        lines = []
-        for line in draft[headings[0].start():].splitlines():
-            if not line.strip() or line.strip() in ("---", "```"):
-                break
-            lines.append(line)
-        if len(lines) > self.cfg["guides"]["max_lines"] or "TODO" in "\n".join(lines):
-            return None
-        fields = {}
-        for i, line in enumerate(lines[1:], 1):
-            match = re.fullmatch(r"([^•:]+?)\s*[•:]\s*(.+)", line)
-            if not match or match[1] in fields:
-                return None
-            fields[match[1]] = (i, match[2])
-        commit = fields.get("Source commit") or fields.get("Git commit")
-        required = {"Cast", "Wardrobe", "Ending", "Frames", "Duration"}
-        if not (commit and required <= fields.keys() and fields.keys() & {"Continuity", "Continuation"}):
-            return None
-        if any(
-                fields.get(key, (0, ""))[1] != value for key, value in (
-                    ("SHA-256", self.sha), ("Master", p.rel(p.layout.film(p.n))), ("Script", self.script_name()))):
-            return None
-        lines[commit[0]] = f"Source commit • {self.commit()}"
-        frames = json.loads((p.verification / "checks.json").read_text())["frames"]
-        lines[fields["Frames"][0]] = f"Frames • {frames} at 30 fps"
-        minutes, seconds = divmod(frames / 30, 60)
-        lines[fields["Duration"][0]] = f"Duration • {int(minutes)}:{seconds:06.3f}"
-        return lines
+        try:
+            text = contracts.read(p.layout.card).decode()
+            return card.final(text, p.n, card.movie_facts(p.layout, p.n, self.sha, commit))
+        except (RefusedError, UnicodeDecodeError) as exc:
+            raise CheckFailed(str(exc), next=[f"finish the card, then corner release {p.n} --sha {self.sha}"]) from exc
 
-    def card_lines(self):
+    def fill_card(self):
         p = self.p
-        facts = self.probe()
-        commit = "pending" if self.dry_run else self.commit()
-        lines = [
-            f"# Part {p.n} — {self.cfg['episode'].get('title') or self.title()}",
-            f"Master: {p.rel(p.layout.film(p.n))}",
-            f"SHA-256: {self.sha}",
-            f"Frames: {facts.get('frames') or 'unknown'}",
-            f"Duration: {self.duration()}",
-            f"Script: {self.script_name()}",
-            f"Git commit: {commit}",
-            "Cast: TODO",
-            "Wardrobe: TODO",
-            "Objects and owners: TODO",
-            "Ending: TODO",
-            "Continuation: TODO",
-        ]
-        maximum = int(self.cfg["guides"].get("max_lines", 15))
-        return lines[:maximum]
+        text = self.final_card(self.commit())
+        if contracts.read(p.layout.card).decode() != text:
+            place(p.layout.next, p.layout.card.name, text.encode(), replace=True)
+        return len(text.splitlines())
 
-    def guides(self):
-        p = self.p
-        card_rel = f"{p.part_rel}/{self.cfg['guides']['card']}"
-        card = p.local(card_rel)
-        lines = self.card_lines()
-        if card.is_file() and card.read_text().strip() != f"# Part {p.n}":
-            count = len(card.read_text(errors="replace").splitlines())
-            if count > int(self.cfg["guides"].get("max_lines", 15)) or self.sha not in card.read_text(errors="replace"):
-                self.line(f"GUIDES {card_rel}: {count} lines; needs the SHA and at most {self.cfg['guides']['max_lines']}")
-            else:
-                self.line(f"GUIDES {card_rel}: {count} lines, SHA present")
-        elif self.dry_run:
-            self.line(f"PLAN write {card_rel} with {len(lines)} factual lines")
-        else:
-            lines = self.draft_card() or lines
-            p.replace(card_rel, ("\n".join(lines) + "\n").encode(), mode=0o644)
-            self.line(f"GUIDES {card_rel}: created {len(lines)} factual lines")
-        film_rel = self.cfg["guides"]["filmmaking"]
-        self.line(f"GUIDES {film_rel}: merge Continuity facts from {p.part_rel}/checks/guide-draft.md, "
-                  f"including {self.sha}, {self.script_name()}, ending, state and source commit "
-                  + ("pending" if self.dry_run else self.commit()))
-        self.line("GUIDES card must stay at most 15 lines, one fact per line, covering title, master, SHA-256, frames, duration, script, commit, cast, wardrobe, objects and owners, ending, continuation")
-        self.line(
-            f"next: edit {card_rel}, {film_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"
-        )
+    def card(self):
+        name = self.p.rel(self.p.layout.card)
         if self.dry_run:
+            self.final_card("the approved commit")
+            self.line(f"PLAN add {', '.join(card.GENERATED)} to {name}")
             return
-        self.state.mark("guides", "awaiting")
-        raise GuidesStop(
-            "guides are the deliberate stop",
-            next=[f"edit {card_rel}, {film_rel}, then corner-release {p.n} --sha {self.sha} --from deliver"],
-        )
-
-    def validate_guides(self):
-        p = self.p
-        cfg = self.cfg
-        problems = []
-        card_rel = f"{p.part_rel}/{cfg['guides']['card']}"
-        card = p.local(card_rel)
-        maximum = int(cfg["guides"].get("max_lines", 15))
-        if not card.is_file():
-            problems.append(f"missing {card_rel}")
-        else:
-            text = card.read_text(errors="replace")
-            if len(text.splitlines()) > maximum:
-                problems.append(f"{card_rel} has {len(text.splitlines())} lines, at most {maximum} allowed")
-            if p.layout.number() != p.n:
-                problems.append(f"{card_rel} must begin with # Part {p.n}")
-            if "TODO" in text:
-                problems.append(f"{card_rel} still has unfinished facts")
-            if self.commit() not in text:
-                problems.append(f"{card_rel} does not contain the source commit")
-            if self.sha not in text:
-                problems.append(f"{card_rel} does not contain the approved SHA")
-        film = p.local(cfg["guides"]["filmmaking"])
-        if not film.is_file():
-            problems.append(f"missing {cfg['guides']['filmmaking']}")
-        else:
-            text = film.read_text(errors="replace")
-            if self.sha not in text:
-                problems.append(f"{cfg['guides']['filmmaking']} does not mention {self.sha[:12]}")
-            if f"{self.script_name()}" not in text:
-                problems.append(f"{cfg['guides']['filmmaking']} does not mention {self.script_name()}")
-            if '## Continuity facts' not in text:
-                problems.append('missing Continuity facts')
-        if problems:
-            raise CheckFailed(
-                "the guides are not ready to deliver",
-                detail=problems,
-                next=[f"edit the guides, then corner-release {p.n} --sha {self.sha} --from deliver"],
-            )
-        if not self.dry_run:
-            self.state.mark("guides")
-
+        self.line(f"CARD {name} {self.fill_card()} lines, movie facts filled in")
+        self.mark("card")
 
     def deliver(self):
         p = self.p
         if self.dry_run:
-            self.line("PLAN deliver the approved film after guide edits")
+            self.line("PLAN deliver the approved film with its card and checks")
             return
-        if self.state.get("verify").get("master_sha256") != self.sha or self.v_approval().failed:
-            raise GuardError("delivery needs the verified approval")
-        self.validate_guides()
-        from cornerctl.production import proof
-        proof(p.root)
-        from cornerctl.config import load_config
-        from cornerctl.contracts import lock
-        with lock(load_config(p.root)['limits']['lock_dir'], 'release'):
-            destination = selection.ship(p,self.state.get('verify'))
+        with contracts.lock(load_config(p.root)["limits"]["lock_dir"], "release"):
+            if self.state.get("verify").get("master_sha256") != self.sha or self.v_approval().failed:
+                raise GuardError("delivery needs the verified approval")
+            self.fill_card()
+            proof(p.root)
+            destination = selection.ship(p, self.state.get("verify"))
             self.mark("deliver", master_sha256=self.sha)
-            selection.archive(p,destination)
+            selection.archive(p, destination)
         self.line(f"DELIVERED {p.rel(p.layout.film(p.n))} {self.sha}")

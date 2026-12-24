@@ -13,7 +13,7 @@ SPECS = {
     'evidence': 'movie evidence, shot comparisons and snapshots',
     'explain': 'error text or key: cause and exact fixes',
     'fork': 'claim the episode number you name and install directed-v1',
-    'gate': 'sidecar + candidate bytes + named SHA (read-only)',
+    'gate': 'is this movie ready for the owner (read-only)',
     'help': 'catalogue; help COMMAND shows examples',
     'inspect': 'bounded Python definitions, outlines and diffs',
     'lint': 'report fitness or enforce --strict',

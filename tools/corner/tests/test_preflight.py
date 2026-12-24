@@ -100,12 +100,58 @@ class PreflightTests(CornerTestCase):
         ok = self.preflight('--sha', self.sha)
         self.assertEqual(ok.returncode, 0, ok.stdout)
 
-    def test_missing_guide_draft_blocks_the_gate(self):
-        (self.project / 'episodes/part14/checks/guide-draft.md').unlink()
-        proc = self.preflight()
-        self.assertEqual(proc.returncode, 1, proc.stdout)
-        self.assertIn('FAIL guide-draft-missing', proc.stdout)
-        self.assertEqual(self.run_cli('gate',14,'--sha',self.sha).returncode,3)
+    def gate(self):
+        return self.run_cli('gate', 14, '--sha', self.sha)
+
+    def test_gate_names_the_movie_and_leaves_the_decision_to_the_owner(self):
+        before = self.snapshot()
+        proc = self.gate()
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn(f'PASS {self.sha}', proc.stdout)
+        self.assertIn('Only their clear yes to this SHA-256 allows a release', proc.stdout)
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse((self.part/'checks/release').exists())
+
+    def test_card_notes_and_packet_must_describe_this_movie(self):
+        cases = [('EPISODE.md', 'Ending • a fact', 'Ending • TODO', 'card-unfinished', 'Ending is unfinished'),
+                 ('checks/review-notes.txt', self.sha, 'b'*64, 'notes-missing', f'under "## Candidate {self.sha}"'),
+                 ('checks/review-packet.md', '3 frames', '4 frames', 'packet-stale', 'corner evidence 14 --packet')]
+        for name, old, new, key, says in cases:
+            with self.subTest(name):
+                path = self.part/name
+                text = path.read_text()
+                self.assertIn(old, text)
+                path.write_text(text.replace(old, new))
+                proc = self.preflight()
+                self.assertEqual(proc.returncode, 1, proc.stdout)
+                self.assertIn('FAIL ' + key, proc.stdout)
+                self.assertIn(says, proc.stdout)
+                refused = self.gate()
+                self.assertEqual(refused.returncode, 3, refused.stdout)
+                self.assertIn(key, refused.stdout)
+                path.write_text(text)
+        self.assertEqual(self.gate().returncode, 0)
+
+    def test_packet_command_repairs_the_page_and_keeps_older_notes(self):
+        notes = self.part/'checks/review-notes.txt'
+        notes.write_text(f'## Candidate {"c"*64}\nThe old cut dragged.\n')
+        (self.part/'checks/review-packet.md').unlink()
+        proc, data = self.run_json('evidence', 14, '--packet')
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual(data['packet']['candidate']['sha256'], self.sha)
+        self.assertIn('The old cut dragged.', notes.read_text())
+        self.assertTrue(notes.read_text().endswith(f'\n## Candidate {self.sha}\n'))
+        self.assertIn('notes-missing', self.gate().stdout)
+        with notes.open('a') as out:
+            out.write('Reads well now.\n')
+        self.assertEqual(self.gate().returncode, 0)
+
+    def test_edited_evidence_makes_the_packet_and_the_gate_stale(self):
+        path = self.part/'checks/checks.json'
+        path.write_text(path.read_text() + ' ')
+        proc = self.gate()
+        self.assertEqual(proc.returncode, 3)
+        self.assertIn('production-stale', proc.stdout)
 
     def test_no_candidate_is_one_finding_and_notes_are_filled(self):
         (self.project / 'episodes/part14/candidate.mp4').unlink()

@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 from .. import contracts as c
-from .. import series
+from .. import briefs, card, series
 from ..contract import Result
 from ..errors import RefusedError, UsageError
 from ..util import owned, place
@@ -24,12 +24,12 @@ def add_arguments(parser):
     return parser
 
 
-def plan(n):
+def plan(n,title=None):
     bundle={name:(c.install(name,n),0o755 if executable else 0o644)
             for name,_,executable in c.template_rows()}
     stamp=''.join(f'{k} = {json.dumps(v)}\n' for k,v in c.identity(n).items())
     bundle['contract.toml']=(stamp.encode(),0o644)
-    bundle['EPISODE.md']=(f'# Part {n}\n'.encode(),0o644)
+    bundle['EPISODE.md']=(card.starter(n,title).encode(),0o644)
     return bundle
 
 
@@ -69,7 +69,7 @@ def claim(args,ctx):
     if (base/'PROMPT.md').exists():
         c.read(base/'PROMPT.md')
     extras=[] if args.source is None else c.source_reviews(root,args.source)
-    bundle=plan(n)
+    bundle=plan(n,briefs.title(root,n))
     manifest=json.dumps(dict(files={k:c.sha(data) for k,(data,_) in bundle.items()}),sort_keys=True).encode()
     if pending.exists():
         c.insist(c.read(pending)==manifest,'interrupted fork differs, inspect its files')
@@ -93,12 +93,12 @@ def claim(args,ctx):
         c.validate(root,n)
         pending.unlink()
     summary=[f'{"Preview of" if args.dry_run else "Installed"} the {c.CURRENT} starter files in {rel}',
-             f'Write {rel}/SCRIPT.md, staging.py and episode tests.']
+             f'Write {rel}/SCRIPT.md, staging.py and episode tests. Keep the story facts in {rel}/EPISODE.md.']
     if args.source is not None:
         summary.append(f'Extra checks in Part {args.source}, not copied: '+(', '.join(extras) or 'none'))
     return Result(args.command,n,summary=summary,next=[f'corner fork {n}'] if args.dry_run else [],
                   data=dict(contract=c.CURRENT,source=args.source,files=[rel+'/'+k for k in planned],reviews=extras,
-                    dry_run=args.dry_run,resumed=word=='interrupted',todo=[rel+'/staging.py'],edit_points=[],
+                    dry_run=args.dry_run,resumed=word=='interrupted',todo=[rel+'/staging.py',rel+'/EPISODE.md'],edit_points=[],
                     plan=[dict(src=str(c.TEMPLATES/k) if (c.TEMPLATES/k).is_file() else None,
                                dst=rel+'/'+k,action='copy' if (c.TEMPLATES/k).is_file() else 'generate')
                           for k in planned]))

@@ -342,6 +342,15 @@ def next_step(root, n):
                 f"{report['movie']}  {layout.relative}/candidate.mp4" or report["movie"] != sha256_file(layout.candidate)):
             return f"fix any failed reviews and resume corner prepare {n} --candidate • stale movie or sidecar"
         proof(root)
+        from . import packet
+        missing = [key for key, _ in packet.problems(layout, n, report["movie"])]
     except (ValueError, OSError, KeyError, TypeError, RefusedError):
         return f"corner verify {n} • evidence missing or stale"
-    return f"corner evidence {n} --check-audio • review motion and sound, then stop for exact SHA approval"
+    if "packet-stale" in missing:
+        return f"corner evidence {n} --packet • it writes the review packet for this movie"
+    steps = [text for key, text in (
+        ("notes-missing", f"watch {layout.relative}/candidate.mp4 and write what you saw and heard under its heading "
+                          f"in {layout.relative}/checks/{packet.NOTES}"),
+        ("card-unfinished", f"finish {layout.relative}/EPISODE.md")) if key in missing]
+    gate = f"corner gate {n} --sha {report['movie']}"
+    return ", ".join([*steps, f"then {gate}"]) if steps else f"{gate} • then show the owner the movie and wait"

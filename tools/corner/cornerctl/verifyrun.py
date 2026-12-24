@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import production, preflight, releaselib, repairs, verifycache, verifyplan
+from . import packet, production, preflight, releaselib, repairs, verifycache, verifyplan
 from .config import load_config
 from .errors import CornerError
 from .util import iso_utc, utc_stamp
@@ -117,6 +117,14 @@ def hints(text, vals, group):
         if entry.notes:
             notes.append(repairs.fill(entry.notes, vals))
     return keys, fixes[:3], notes[:1]
+
+
+def concerns(report, prior):
+    """Warnings behind the passes. A reused check keeps the ones it gave when it ran."""
+    reused = {s['name'] for s in report['steps'] if s.get('reused')}
+    return [w for w in (prior or {}).get('warnings', []) if w['check'] in reused] + [
+        dict(check=s['name'], message=f['message']) for s in report['steps'] if s['name'] not in reused
+        for f in s.get('findings') or [] if f['level'] == 'warn']
 
 
 def main(argv=None):
@@ -228,7 +236,7 @@ def main(argv=None):
         if step['kind'] == 'preflight':
             t0 = time.monotonic()
             try:
-                result = preflight.run(cfg, root, n, skip=('lock','production','guide-draft'))
+                result = preflight.run(cfg, root, n, skip=('lock','production','review'))
             except CornerError as exc:
                 result = {'ok': False, 'findings': [{'key': 'preflight-error', 'level': 'fail',
                                                      'message': str(exc)}], 'sha': None}
@@ -321,14 +329,15 @@ def main(argv=None):
             index = dict(episode=n, sha256=movie, sources=initial, verified=iso_utc(),
                          verification_inputs=signature,
                          passed=[s['name'] for s in report['steps'] if s['status']=='pass'],
-                         evidence=evidence)
+                         evidence=evidence, warnings=concerns(report, prior))
             if not validated:
                 write_json(production.receipt(root, full), index)
-            production.proof(root, full)
+            current = production.proof(root, full)
             if full and not validated:
                 pre = verifyplan.build(cfg, root, n, ['standard','episode'])['steps']
-                write_json(production.receipt(root, False), dict(index, sha256=None,
-                           passed=[s['name'] for s in pre if not s['skip'] and s['name'] in index['passed']],
+                passed = [s['name'] for s in pre if not s['skip'] and s['name'] in index['passed']]
+                write_json(production.receipt(root, False), dict(index, sha256=None, passed=passed,
+                           warnings=[w for w in index['warnings'] if w['check'] in passed],
                            verification_inputs=production.verification_inputs(root, cfg, pre),
                            evidence=production.evidence(root, None)))
         except (CornerError, OSError, ValueError, KeyError, TypeError) as exc:
@@ -337,6 +346,12 @@ def main(argv=None):
             report['failed'] = dict(index=report['total'], group=groups[-1], name='evidence')
             report['steps'].append(dict(report['failed'], status='fail', reason=str(exc)))
             print(f'FAIL evidence {exc}', flush=True)
+    if certify and full and not report['failed']:
+        try:
+            packet.write(root, n, cfg, current)
+            print(f"PASS review packet {Layout(root).relative}/checks/{packet.PAGE}", flush=True)
+        except (CornerError, OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            print(f'WARN review packet not written, corner evidence {n} --packet retries: {exc}', flush=True)
     if report['failed']:
         production.receipt(root, True).unlink(missing_ok=True)
         failed = next((s for s in steps if s['name'] == report['failed']['name']), {})

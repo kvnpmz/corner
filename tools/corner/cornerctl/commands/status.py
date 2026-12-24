@@ -11,8 +11,9 @@ import subprocess
 import time
 from pathlib import Path
 
-from .. import series
+from .. import releaselib, series
 from ..contract import Result
+from ..errors import CornerError
 from ..sources import codex
 from ..util import SHA_RE, human_bytes, sha256_file, sidecar_parts
 
@@ -456,12 +457,12 @@ def _brief(n, ctx, state):
         try:
             steps = (json.loads((state['out_part'] / 'checks/release' / 'state.json').read_text())
                      .get('steps') or {})
-            order = ('approve', 'promote', 'verify', 'guides', 'deliver')
+            order = releaselib.load(ctx.cfg).steps_order
             pending = next((s for s in order if (steps.get(s) or {}).get('status') != 'ok'), None)
             if pending:
                 head.append(f"next step {pending}")
                 data['next_step'] = pending
-        except (OSError, ValueError):
+        except (OSError, ValueError, CornerError):
             pass
     activity = []
     job = _job_state(n, ctx)

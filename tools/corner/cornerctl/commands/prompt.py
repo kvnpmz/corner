@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from .. import briefs, contracts, series
+from .. import briefs, contracts, packet, series
 from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import RefusedError, UsageError
@@ -144,8 +144,7 @@ def _approval(root, n, raw):
             f'({(recorded or "missing")[:12]}…)')
     from ..production import proof
     proof(root)
-    from ..durable import editorial
-    editorial(Layout(root))
+    packet.insist(Layout(root), n, sha)
     return sha
 
 

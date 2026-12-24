@@ -13,12 +13,6 @@ from .repository import git_command
 MANIFEST='checks/delivery.json'
 
 
-def editorial(layout):
-    for name in ('guide-draft.md','review-notes.txt'):
-        path=local(layout.checks,name)
-        insist(path.is_file() and read(path).strip(),f'write {name} before the approval gate')
-
-
 def complete(layout,n):
     from .contracts import released, CURRENT
     kind=released(layout.root,n)

@@ -8,7 +8,7 @@ from .errors import EnvironmentError_, GuardError
 
 
 class EpisodeLock:
-    def __init__(self, episode, folder="/dev/shm/corner-locks"):
+    def __init__(self, episode, folder):
         self.episode = int(episode)
         self.path = Path(folder) / f"part{self.episode}.lock"
         self.fd = None
@@ -21,7 +21,7 @@ class EpisodeLock:
             raise EnvironmentError_(
                 f"cannot open the release lock {self.path}",
                 detail=[str(exc)],
-                next=["make /dev/shm writable or rerun with --dry-run"],
+                next=[f"make {self.path.parent} writable, or rerun with --dry-run"],
             ) from exc
         try:
             fcntl.flock(self.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)

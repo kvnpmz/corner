@@ -221,7 +221,8 @@ class VerifyTests(CornerTestCase):
     def test_refuses_other_episode(self):
         proc = self.run_cli('verify', '15')
         self.assertEqual(proc.returncode, 3)
-        self.assertIn('episodes/part15/contract.toml', proc.stdout)
+        self.assertIn('Part 15 is free', proc.stdout)
+        self.assertFalse((self.project/'episodes/part15').exists())
 
     def test_missing_card_points_to_fork(self):
         (self.part / 'EPISODE.md').unlink()

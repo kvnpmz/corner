@@ -169,6 +169,20 @@ def compare(current_hashes, previous_hashes, table, count):
                 audio_changed=audio != old_audio)
 
 
+def earlier(out, sha, skip=None):
+    """The newest archived cut with different bytes, or None."""
+    choices = [p for p in (out / 'versions').glob('*.mp4') if p != skip]
+    choices.sort(key=lambda p: (p.stat().st_mtime_ns, str(p)), reverse=True)
+    return next((p for p in choices if sha256_file(inside(out, p)) != sha), None)
+
+
+def changes(path, sha, previous, previous_sha, table, count, cache):
+    """What differs between two decoded movies, by frame, shot and sound."""
+    old, old_hit = _framehash(previous, previous_sha, cache)
+    now, now_hit = _framehash(path, sha, cache)
+    return dict(compare(now, old, table, count), hash_lists_reused=int(old_hit) + int(now_hit))
+
+
 class Movie:
     def __init__(self, args, ctx):
         self.root, self.n = ctx.project_root, args.episode
@@ -241,9 +255,7 @@ class Movie:
 
     def _compare(self, target, dry_run, cache):
         if target == 'previous':
-            choices = [p for p in (self.out / 'versions').glob('*.mp4') if p != self.path]
-            choices.sort(key=lambda p: (p.stat().st_mtime_ns, str(p)), reverse=True)
-            previous = next((p for p in choices if sha256_file(inside(self.out, p)) != self.sha), None)
+            previous = earlier(self.out, self.sha, self.path)
             if previous is None:
                 raise UsageError('no distinct archived movie, specify --compare MOVIE')
         else:
@@ -253,10 +265,7 @@ class Movie:
         self.lines.append('Compare ' + self.rel(previous))
         if dry_run:
             return
-        old, old_hit = _framehash(previous, self.data['previous_sha256'], cache)
-        now, now_hit = _framehash(self.path, self.sha, cache)
-        delta = compare(now, old, self.shots, self.count)
-        delta['hash_lists_reused'] = int(old_hit) + int(now_hit)
+        delta = changes(self.path, self.sha, previous, self.data['previous_sha256'], self.shots, self.count, cache)
         self.unchanged()
         self.data['comparison'] = delta
         ids = ', '.join(delta['changed_shots']) or 'none'

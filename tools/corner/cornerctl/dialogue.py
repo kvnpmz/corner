@@ -23,7 +23,7 @@ def _wav(pcm):
     return buf.getvalue()
 
 
-def _rows(report, frames, key):
+def flagged(report, frames, key=None):
     rows = report.get('lines')
     flags = report.get('inspect')
     if not isinstance(rows, list) or not isinstance(flags, list):
@@ -150,7 +150,7 @@ def inspect(clip, key, dry_run, ears=None):
         raise RefusedError('audio review does not match the movie SHA')
     clip.files['speech_report'] = clip.rel(path)
     clip.data['speech_report_sha256'] = digest
-    rows = _rows(report, clip.count, key)
+    rows = flagged(report, clip.count, key)
     clip.data['speech'] = rows
     if not rows:
         clip.lines.append('No flags or long internal pauses. Use --line ID for delivery checks.')

@@ -147,6 +147,12 @@ def saved(root, n):
     return data.decode(), contracts.sha(data)
 
 
+def title(root, n):
+    """The film's title from its saved brief, or None."""
+    head = HEAD.search(saved(root, n)[0] or '')
+    return head['title'] if head else None
+
+
 def repair(n, digest):
     """The command that regenerates a saved brief around its own film section."""
     return f'corner prompt save {n} episodes/part{n}/PROMPT.md --replace {digest}'

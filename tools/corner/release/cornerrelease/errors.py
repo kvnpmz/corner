@@ -29,11 +29,3 @@ class GuardError(ReleaseError):
 class EnvironmentError_(ReleaseError):
     code = 4
     result = "error"
-
-
-class GuidesStop(ReleaseError):
-    code = 10
-    result = "guides"
-
-    def __init__(self, message, *, detail=None, next=None):
-        super().__init__(message, detail=detail, next=next)

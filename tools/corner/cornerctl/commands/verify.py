@@ -140,12 +140,9 @@ def render_job(ctx, n, kind, job, log_path, attached):
             summary.append('skipped: ' + text + (' …' if len(skipped) > 4 else ''))
         warnings = [f for s in steps for f in s.get('findings', []) if f.get('level') == 'warn']
         summary += preflight.render(warnings, max(0, budget - len(summary) - 1))
-        sha = report.get('sha')
-        candidate = Layout(ctx.project_root).candidate
         if report.get('changed'):
-            nxt = f'corner verify {n}' + ('' if candidate.is_file() else ' --only standard,episode')
-        elif sha and candidate.is_file() and set(report['groups'])=={'standard','episode','release'}:
-            nxt = f'corner gate {n} --sha {sha}'
+            rendered = Layout(ctx.project_root).candidate.is_file()
+            nxt = f'corner verify {n}' + ('' if rendered else ' --only standard,episode')
         else:
             from ..production import next_step
             nxt = next_step(ctx.project_root, n)

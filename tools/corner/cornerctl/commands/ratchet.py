@@ -42,9 +42,7 @@ def _beside(current, base, facts, data):
     """Lines comparing two sets of measurements, naming the film and the reason."""
     if base is None:
         return [f'Nothing to compare with, {facts["why"]}']
-    delta = {k: round(current[k] - base[k], 8) for k in (
-        'LUFS', 'dBTP', 'max_lag_samples', 'min_correlation',
-        'zero_motion_noncut_frames', 'internal_width', 'map_taps')}
+    delta = evidence.difference(current, base)
     data.update(baseline=base, delta=delta)
     return [f'Compared with Part {facts["part"]}, {facts["why"]}',
             'Differences to look at  ' + (', '.join(f'{k} {v:+g}' for k, v in delta.items() if v)

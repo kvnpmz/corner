@@ -1,4 +1,4 @@
-"""Episode configuration: verification and guide defaults."""
+"""Episode configuration. Every check comes from the managed release.toml in the slot."""
 
 import copy
 import tomllib
@@ -6,89 +6,7 @@ from pathlib import Path
 
 from .errors import UsageError
 
-DEFAULTS = {
-    "verify": {
-        "checker": "",
-        "checker_shared": "/workspace/tools/video_check.py",
-        "video_check": [
-            "sh",
-            "next/run",
-            "{checker}",
-            "next",
-            "--root",
-            "{root}",
-            "--force",
-        ],
-        "video_check_deep": [
-            "sh",
-            "next/run",
-            "{checker}",
-            "next",
-            "--root",
-            "{root}",
-            "--force",
-            "--deep",
-        ],
-        "engine_check": [
-            "sh",
-            "next/run",
-            "engine/check.py",
-            "next",
-            "{master}",
-        ],
-        "pass_prefix": "PASS next ",
-        "reviews": [
-            {
-                "name": "gates",
-                "script": "next/gates.py",
-                "command": ["sh", "next/run", "next/gates.py"],
-                "required": True,
-            },
-            {
-                "name": "captions",
-                "script": "next/captions_check.py",
-                "command": ["sh", "next/run", "next/captions_check.py"],
-                "required": True,
-            },
-            {
-                "name": "opening",
-                "script": "next/opening.py",
-                "command": ["sh", "next/run", "next/opening.py", "{master}"],
-                "required": True,
-            },
-            {
-                "name": "performance",
-                "script": "next/performance_review.py",
-                "command": [
-                    "sh",
-                    "next/run",
-                    "next/performance_review.py",
-                    "{master}",
-                ],
-                "required": True,
-            },
-            {
-                "name": "eyes",
-                "script": "next/eye_review.py",
-                "command": ["sh", "next/run", "next/eye_review.py"],
-                "required": True,
-            },
-            {
-                "name": "sightlines",
-                "script": "next/sightlines.py",
-                "command": ["sh", "next/run", "next/sightlines.py"],
-                "required": True,
-            },
-        ],
-    },
-    "guides": {
-        "card": "EPISODE.md",
-        "plan_next": "PLAN_NEXT.md",
-        "filmmaking": "FILMMAKING.md",
-        "max_lines": 15,
-    },
-    "episode": {"title": ""},
-}
+DEFAULTS = {"verify": {"checker": "", "checker_shared": "", "reviews": []}}
 
 
 def fill(template, **values):
@@ -96,10 +14,6 @@ def fill(template, **values):
     for key, value in values.items():
         text = text.replace("{" + key + "}", str(value))
     return text
-
-
-def fill_command(command, **values):
-    return [fill(token, **values) for token in command]
 
 
 def _merge(base, extra):

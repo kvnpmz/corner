@@ -4,14 +4,16 @@ import argparse
 import datetime
 import json
 import os
-from cornerctl.errors import CornerError
 import subprocess
 import sys
 from pathlib import Path
 
+from cornerctl.config import load_config
+from cornerctl.errors import CornerError
+
 from . import STEPS
 from .config import load
-from .errors import CheckFailed, EnvironmentError_, GuardError, GuidesStop, ReleaseError, UsageError
+from .errors import CheckFailed, EnvironmentError_, GuardError, ReleaseError, UsageError
 from .lockfile import EpisodeLock
 from .paths import Project
 from .report import Reporter
@@ -19,6 +21,11 @@ from .state import State
 from .steps import Steps
 
 TOOL_HOME = Path(__file__).resolve().parents[1]
+
+
+def episode_lock(project):
+    """The lock corner's own jobs take, in the configured folder."""
+    return EpisodeLock(project.n, load_config(project.root)["limits"]["lock_dir"])
 
 
 def parser():
@@ -56,24 +63,6 @@ def run_release(project, cfg, rep, args):
             detail=["all steps are recorded as complete"],
             next=["nothing to do"],
         )
-    if start == "guides" and state.status("guides") == "awaiting":
-        probe_log = project.log_path("deliver", scratch=args.scratch, dry_run=True)
-        probe = Steps(
-            project,
-            cfg,
-            rep,
-            log=probe_log,
-            sha=args.sha,
-            dry_run=True,
-            scratch=args.scratch,
-            tool_home=TOOL_HOME,
-            state=state,
-        )
-        try:
-            probe.validate_guides()
-            start = "deliver"
-        except ReleaseError:
-            start = "guides"
     index = STEPS.index(start)
     for step in STEPS[index:]:
         if args.until_step and STEPS.index(step) > STEPS.index(args.until_step):
@@ -113,14 +102,12 @@ def read_state(project):
 
 def status_report(project, rep, args):
     state = read_state(project)
-    holder = EpisodeLock(args.episode).holder()
+    holder = episode_lock(project).holder()
     next_step = state.first_incomplete(STEPS)
     if holder:
         result = "running"
     elif next_step is None:
         result = "released"
-    elif state.status("guides") == "awaiting":
-        result = "guides"
     else:
         result = "incomplete"
     logs = sorted(project.logs.glob("detached-*.log"))
@@ -181,7 +168,7 @@ def detach(project, rep, args, raw):
             detail=["all steps are recorded as complete"],
             next=["nothing to do"],
         )
-    lock = EpisodeLock(args.episode).acquire()
+    lock = episode_lock(project).acquire()
     try:
         project.logs.mkdir(parents=True, exist_ok=True)
         stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -216,7 +203,7 @@ def detach(project, rep, args, raw):
         raise EnvironmentError_(f"cannot start a detached release: {exc}") from exc
     rep.line(f"DETACHED part {project.n} pid {proc.pid}")
     rep.line(f"LOG {log}")
-    rep.line(f"CHECK corner-release {project.n} --status")
+    rep.line(f"CHECK corner release {project.n} --status")
     rep.step = start
     rep.log = str(log)
     rep.emit(
@@ -253,10 +240,9 @@ def main(argv=None):
                                      or args.sha and not args.status and not args.dry_run):
                 if args.dry_run or args.status or not args.sha:
                     raise GuardError('delivery incomplete, resume with the same SHA')
-                from cornerctl.config import load_config
                 from cornerctl.contracts import lock
                 from .selection import resume
-                with EpisodeLock(args.episode):
+                with episode_lock(project):
                     with lock(load_config(project.root)['limits']['lock_dir'], 'release'):
                         finished = resume(project,args.sha)
                     if not finished:
@@ -282,7 +268,7 @@ def main(argv=None):
         except Exception as exc:
             raise GuardError(str(exc)) from exc
         if project.layout.number() != project.n:
-            raise GuardError(f"expected Part {project.n} in next/EPISODE.md")
+            raise GuardError(f"{project.part_rel}/EPISODE.md does not begin with # Part {project.n}")
         project.local(project.rel(project.state_file))
         project.local(project.rel(project.logs))
         if args.status:
@@ -295,10 +281,10 @@ def main(argv=None):
         if args.dry_run:
             run_release(project, cfg, rep, args)
         elif args.lock_fd is not None:
-            with EpisodeLock(args.episode).adopt(args.lock_fd):
+            with episode_lock(project).adopt(args.lock_fd):
                 run_release(project, cfg, rep, args)
         else:
-            with EpisodeLock(args.episode):
+            with episode_lock(project):
                 run_release(project, cfg, rep, args)
         rep.emit(result="ok", code=0, episode=args.episode)
         return 0
@@ -306,13 +292,6 @@ def main(argv=None):
         rep.line(f"ERROR {exc}")
         rep.emit(result="refused", code=3, episode=args.episode, error=str(exc))
         return 3
-    except GuidesStop as exc:
-        for text in exc.detail[:3]:
-            rep.line(str(text)[:200])
-        for text in exc.next[:2]:
-            rep.add_next(text)
-        rep.emit(result="guides", code=10, episode=args.episode, error=str(exc))
-        return 10
     except ReleaseError as exc:
         rep.line("ERROR " + str(exc))
         for text in exc.detail[:5]:

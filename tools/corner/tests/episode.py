@@ -76,7 +76,7 @@ def engine_hashes(root):
     return out
 
 
-def make_episode(root, n=14, candidate=True, draft=True):
+def make_episode(root, n=14, candidate=True):
     """Create next/ wiring and scripts, engine/, and (optionally) a candidate."""
     root = Path(root)
     part=prepare(root,n)
@@ -93,11 +93,11 @@ def make_episode(root, n=14, candidate=True, draft=True):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text.replace("'next'",repr(f'episodes/part{n}')))
     if candidate:
-        make_candidate(root, n, draft=draft)
+        make_candidate(root, n)
     return part
 
 
-def make_candidate(root, n=14, payload=b'fake candidate', draft=True):
+def make_candidate(root, n=14, payload=b'fake candidate'):
     root = Path(root)
     out = root / f'episodes/part{n}'
     (out / 'checks').mkdir(parents=True, exist_ok=True)
@@ -107,8 +107,6 @@ def make_candidate(root, n=14, payload=b'fake candidate', draft=True):
     (out / 'candidate.sha256').write_text(f'{digest}  episodes/part{n}/candidate.mp4\n')
     (out / 'checks' / 'candidate-engine.json').write_text(
         json.dumps(engine_hashes(root), indent=1, sort_keys=True))
-    if draft:
-        (out / 'checks' / 'guide-draft.md').write_text('draft\n')
     bind_cli(root,n)
     return digest
 

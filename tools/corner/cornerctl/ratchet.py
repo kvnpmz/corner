@@ -135,6 +135,13 @@ def baseline(root, n):
     return current
 
 
+def difference(current, base):
+    """Signed changes in the measurements two films share."""
+    return {k: round(current[k] - base[k], 8) for k in (
+        'LUFS', 'dBTP', 'max_lag_samples', 'min_correlation',
+        'zero_motion_noncut_frames', 'internal_width', 'map_taps')}
+
+
 def save(root, n, record, dry_run):
     dest = Layout(root).benchmark(n)
     require(dest.resolve() == dest.absolute() and not dest.is_symlink() and not dest.exists(),

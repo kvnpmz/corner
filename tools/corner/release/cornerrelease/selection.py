@@ -11,6 +11,7 @@ from pathlib import Path
 from cornerctl.errors import RefusedError
 from cornerctl.repository import git_command
 from cornerctl.ratchet import release_record, validate
+from cornerctl.util import owned
 
 from .errors import GuardError
 from .paths import exclusive_link
@@ -90,6 +91,8 @@ def ship(project, verified):
             exclusive_link(src, target)
             created.append(target)
         created.append(project.write_json_new(names[2], record, mode=0o644))
+        for target in created:
+            owned(target, layout.films)
         boundary(project, 'published', record)
         try:
             validate(record, n, targets[0], names[0])
