@@ -33,7 +33,7 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 
 | Command | What it does |
 |---|---|
-| `corner prompt plan N` | prints the message that starts a planning chat |
+| `corner prompt plan N` | prints the message that starts a planning chat. `--decision "..."` adds something the owner has already decided |
 | `corner prompt save N FILE --title "Late Bus"` | builds `episodes/partN/PROMPT.md` from the planner's file, which holds only the "This film" part. It adds the shared instructions, claims the number and refuses unfinished placeholders, empty parts and paths of other episodes. The title can also come from a first line `# The Corner • Part N • Late Bus` |
 | `corner prompt save N FILE --replace SHA` | revises a brief. SHA is the current brief's fingerprint, which `save` and `check` print, so a newer version is never lost by accident |
 | `corner prompt check N` | says whether a number is free, planned, in production or released, and lists every problem in its brief |
