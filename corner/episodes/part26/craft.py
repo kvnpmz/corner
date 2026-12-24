@@ -2,7 +2,7 @@
 from pink_coupe.cabin import FLOOR as FOOTWELL
 
 HIDDEN={
-    'twins':'Only forearms and luggage on the hood.',
+    'twins':'The emphasis is on the cases beneath Marv’s face, with the back of Gus’s head entering.',
     'spin':'Hands and lock.',
     'miss':'Macro of the dial and catch.',
     'last':'Both latches, with his hands.',

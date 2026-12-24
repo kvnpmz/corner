@@ -5,14 +5,14 @@ import numpy as np
 import pink_coupe as coupe
 from PIL import Image, ImageDraw, ImageFont
 
-B = 'd09853'
+B = '995132'
 COFFEE = '67371f'
 BR = 'dbaa52'
 HI = 'ffe39b'
 BLACK = '21182a'
-TILT = rx(9)
-CASE = A([.703,.827,1.804])
-OTHER = A([.668,.902,1.348])
+TILT = rx(11)
+CASE = A([.695,.835,1.792])
+OTHER = A([.668,.927,1.348])
 TICKS = [196,205,216,224,230,242,250,258,326,333,340,348,354,361,371,379,387,395,403,412,420]
 BACK = 470
 CLICKS = [479,484]
@@ -26,7 +26,7 @@ def bump(f,a,b,c):
 
 def drop(f,second=False):
     end = 13 if second else 32
-    return (.188 if second else .253)*(1-e(f,end-22,end))+.006*bump(f,end,end+2,end+5)
+    return (.17 if second else .236)*(1-e(f,end-22,end))+.006*bump(f,end,end+2,end+5)
 
 def at(f,p,second=False):
     return (OTHER if second else CASE)+TILT@A(p)+Y*drop(f,second)
@@ -35,7 +35,7 @@ def lid(f):
     return 96*(e(f,575,625)-e(f,1136,SNAP))+2*bump(f,619,626,634)+2*bump(f,SNAP,SNAP+2,SNAP+4)
 
 def raised(f):
-    return e(f,996,1022)-e(f,1092,1115)
+    return e(f,1000,1021)-e(f,1093,1115)
 
 def vial(f,press=False):
     h=raised(f)
@@ -105,7 +105,7 @@ def well(m):
                 m.tube([p,q],.00125,'8c8591','grain',5,spec=-34,ref=Y)
 
 def dial(m,f):
-    m.box([0,.06,.154],[.103,.079,.012],COFFEE,'elm',7)
+    m.box([0,.06,.154],[.103,.079,.012],BLACK,'elm',7)
     with m.at([0,.061,.159],rx(90)):
         m.lathe(O,[(0,.04),(.005,.04),(.007,.038),(.007,0)],BR,'metal',32,.2,-33)
         with m.at(O,ry((step(f)-len(TICKS)+1)*22.5)):
@@ -137,23 +137,31 @@ def luggage(m,f,other=False,label=True,press=False):
         with m.at([.22,.046,0],ry(90)):
             m.box(O,[.16,.062,.006],COFFEE,'elm',5)
             m.quad([[-.076,-.026,.0031],[.076,-.026,.0031],[.076,.026,.0031],[-.076,.026,.0031]],'ffffff','brass' if not other else 'metal',spec=-31)
+        for s in (-1,1):
+            for z in (-.122,.122):
+                m.box([s*.13,-.008,z],[.035,.018,.023],COFFEE,'elm',6,spec=-30)
+            m.box([s*.153,.046,.153],[.054,.075,.002],COFFEE,'elm',7,spec=-30)
         dial(m,t)
         if lid(t)>0:
             well(m)
             bottle(m,t,label,press)
         with m.at([0,.093,-.15],rx(-lid(t))):
             m.box([0,.044,.15],[.432,.02,.30],B,'elm',5,spec=-30)
+            m.box([0,.054,.15],[.414,.004,.279],'ba774a','cloth',9,spec=-30)
+            for s in (-1,1):
+                m.box([0,.056,.15+s*.13],[.394,.001,.003],'673922','grain',6,spec=-30)
+                m.box([s*.199,.056,.15],[.003,.001,.258],'673922','grain',6,spec=-30)
             m.box([0,.033,.15],[.418,.005,.28],'31283d','cloth',8,spec=-34)
             for s in (-1,1):
                 m.box([s*.211,.017,.15],[.01,.034,.3],B,'elm',5,spec=-30)
                 m.box([0,.017,.15+s*.144],[.42,.034,.012],B,'elm',5,spec=-30)
-                m.box([s*.164,.054,.15],[.02,.004,.3],COFFEE,'elm',8)
+                m.box([s*.164,.054,.15],[.021,.007,.3],COFFEE,'elm',8)
                 for z in (.015,.285):
                     m.box([s*.19,.04,z],[.061,.034,.037],BR,'metal',9,spec=-33)
                     m.ball([s*.2,.057,z],[.004]*3,HI,'metal',6,spec=-33)
                 m.box([s*.153,.022,.302],[.048,.036,.009],BR,'metal',9,spec=-33)
                 with m.at([s*.153,.02,.312],rx(-catch(t,int(s>0)))):
                     m.tube([[-.026,0,0],[.026,0,0]],.006,HI,'metal',8,spec=-33)
-                    m.box([0,-.036,0],[.039,.07,.008],BR,'metal',12,spec=-33)
-                    m.box([0,-.037,.004],[.024,.033,.002],COFFEE,'elm',8)
+                    m.box([0,-.036,0],[.039,.07,.008],'ffc14d','metal',12,spec=-33)
+                    m.box([0,-.037,.004],[.024,.033,.002],BLACK,'elm',8)
                     m.box([0,-.072,0],[.043,.009,.015],HI,'metal',8,spec=-33)

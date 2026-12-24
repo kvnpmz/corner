@@ -36,7 +36,7 @@ int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         if(id==47)c=c*(.43+brake*.57)+brake*vec3(.56,.095,.022);
         if(id==40) {
             vec2 p=abs(pos.xz-vec2(.69,1.58));
-            c*=1.-.53*casesOn*(1.-smoothstep(.2,.27,p.x))*(1.-smoothstep(.39,.46,p.y));
+            c*=1.-.64*casesOn*(1.-smoothstep(.2,.27,p.x))*(1.-smoothstep(.39,.46,p.y));
             vec2 u=uv*vec2(30.,104.);
             float brush=mapAt(tex,uv*6.7).r;
             vec2 cell=floor(u+vec2(.67,.94)*brush);
@@ -47,6 +47,7 @@ int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
             c*=mix(vec3(1.02,.794,.975),vec3(1.28,1.28,1.145),k)*(.765+.235*brush);
             c+=.065*smoothstep(.73,.94,a)*smoothstep(.5,.88,n.y);
         }
+        if(id==46 && pos.z>1.7)c*=1.-.55*casesOn;
         if(id==53)c*=.93;
         return -1;
     }

@@ -6,7 +6,7 @@ from sound import filt, norm, rate, spf
 from cases import TICKS, BACK, CLICKS, SNAP
 from blocking import IGNITION, AWAY
 TAU = 2*np.pi
-GAIN = 3.4
+GAIN = 1.55
 
 
 def levels(event):
