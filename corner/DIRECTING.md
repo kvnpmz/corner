@@ -173,6 +173,8 @@ A film without speech sets `"silent": true` with empty `lines`.
 
 **Shots.** Each shot lasts until the next one begins. `visible` lists who is drawn, and the checks expect to see them. `set` and `action` are notes for you and your staging code.
 
+**Holding still.** A shot may stay completely still, and a blink or a breath already counts as movement. If nothing visibly changes for a second or more, Corner warns you and names the frames to look at. When you mean it, say why on the shot: `"hold": "Nobody dares to answer"`. For part of a shot, write `"hold": {"why": "Nobody dares to answer", "from": "line.minutes.end+10", "to": "shot.reply.end"}`. That quiets the warning and puts your reason in the review packet. It never hides a fault: if the scene moves and the movie doesn't, the review movie fails.
+
 **Gestures.** Each row is a name, an actor, an action, the frame where it peaks and optional settings.
 
 | Action | What it does | Frames in, out | Settings of its own |
@@ -420,6 +422,7 @@ The standard checks run by themselves in the early cut and the review movie. The
 | `FLOOR` or `floor(k, f, xyz)` | the height of the ground, for stairs, decks and raised floors |
 | `UNAUDITED` | actors whose costume another test covers, with the name of the test |
 | `SILENCE` | stretches that must be silent: `(stem, first sample, end sample)` |
+| `ISOLATED_UNTIL` | for a film that opens on voices alone: the sample number before which nothing else may be heard. A second is 48,000 samples |
 | `MIN_SPEECH`, `MIN_SEPARATION_DB` | how loud a line must be, and how far speech sits above everything else. Lower them for a whisper or a loud finish, and check the result by ear |
 | `MATCH`, `POSES` | extra frames to compare at full size, and extra poses to test in Blender |
 | `CONTRAST`, `BLUE` | shots that also need eye contrast or a blue iris |

@@ -66,6 +66,7 @@ A finished release has copied the approved movie to `films/partN.mp4` without ch
 | each job works only in the episode you name, and two jobs never write to the same episode at once | whether the film is funny, moving or clear |
 | the review movie was built from your current sources, voices and sound, and an outdated one is refused | whether a movement looks natural or a pause feels right |
 | the file plays from the first frame to the last, and its length, size, loudness and sync are within limits | whether the mix works on a phone speaker |
+| a shot may stay still, and a movie that froze by mistake is caught | whether the stillness is worth it |
 | costumes and shoes are checked on every frame, along with every pair of things you asked it to keep apart | whether a hand really holds a prop you never told it about |
 | every line is transcribed, and suspicious ones are listed | whether a line sounds human or well acted |
 | the released file is the approved file, byte for byte | whether the owner likes it |
@@ -76,6 +77,4 @@ Passing every check means the movie is sound. It doesn't mean the movie is good.
 
 These are gaps in today's tools, not rules about filmmaking. Each one leaves this page when it is fixed.
 
-* **The opening.** The final check still demands a formula the owner has dropped. The first line must be a single word that starts on the first frame, nothing else may be heard for the first two seconds, and the film needs at least two lines. Choose the opening your story needs. If the check refuses it, tell the owner instead of bending the film.
-* **Stillness.** The early cut and the review movie both fail if almost nothing in the picture changes for ten frames in a row. Breathing alone can be too small to count in a wide shot. Something small and true will satisfy it, such as changing light, a curtain or a passer-by. Don't add a camera move only for this.
 * **Subtitles.** The movie doesn't have them in the picture yet. They come out as a separate file, `candidate.srt`. Tell the owner that when you show the review movie.
