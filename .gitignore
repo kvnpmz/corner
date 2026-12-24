@@ -154,6 +154,7 @@ kphone.txt
 .env
 .env.*
 /tools/corner/metrics/episodes.jsonl
+/tools/corner/.listening/
 /tools/session-monitor/spike/control.json
 
 # Local car references, scratch renders and exported boards

@@ -1,14 +1,18 @@
 """Make a local listening page from the exact encode reviewed by soundstage.listen."""
+from difflib import SequenceMatcher
 from html import escape
 import io
 import re
 import wave
 
-from . import movie
-from .errors import RefusedError, UsageError
+from . import listening, movie
+from .errors import CornerError, RefusedError, UsageError
 from .util import sha256_file
 
 RATE = 48000
+LINE = 'This is one line from a film: "{}" '
+BROKEN = LINE + 'Is a word broken by a dropout, a stutter or a click?'
+PAUSED = LINE + 'Is there a pause that breaks a phrase where a speaker would not normally pause?'
 
 
 def _wav(pcm):
@@ -54,7 +58,89 @@ def _rows(report, frames, key):
     return selected
 
 
-def inspect(clip, key, dry_run):
+def differing(caption, heard):
+    """The part of a line where the caption and the transcript disagree, or None without two phrases to compare."""
+    a, b = (re.findall(r"[\w']+", text.replace('\u2019', "'")) for text in (caption, heard))
+    edits = [e for e in SequenceMatcher(None, [w.casefold() for w in a], [w.casefold() for w in b],
+                                        autojunk=False).get_opcodes() if e[0] != 'equal']
+    if not edits:
+        return None
+    i, j, k, m = edits[0][1], edits[-1][2], edits[0][3], edits[-1][4]
+    if i == j or k == m:
+        before, after = int(min(i, k) > 0), int(min(i, k) == 0)
+        i, j, k, m = i - before, j + after, k - before, m + after
+    phrases = ' '.join(a[i:j]), ' '.join(b[k:m])
+    return phrases if all(phrases) else None
+
+
+def _locked(clip, row):
+    """The voice take behind a line, when the slot still holds the exact edit under review."""
+    try:
+        event = next(e for e in movie.read(movie.inside(clip.out, clip.out/'performance.json')) if e['id'] == row['id'])
+        path = movie.inside(clip.root, clip.root/event['path'])
+        if all(event[k] == row[k] for k in ('startSample', 'endSample')) and sha256_file(path) == event['sha256']:
+            return listening.Clip(str(path))
+    except (CornerError, StopIteration, KeyError, TypeError):
+        pass
+    return None
+
+
+def _questions(clip, row, asked_for):
+    """A lone line hides a damaged sound behind its context, so wording is also compared with the locked take."""
+    where = f"{clip.path}@{row['startSample']/RATE:.5f}:{row['endSample']/RATE:.5f}"
+    out = {}
+    differs = not row.get('wordsMatch', True)
+    words = differing(row['text'], row.get('heard', '')) if differs else None
+    if words:
+        line, take = listening.Clip(where), _locked(clip, row)
+        row['words'] = words
+        out['wording'] = listening.Enquiry('Which does the speaker say?', [line], list(words))
+        if take:
+            out['versus'] = listening.Enquiry('Which recording sounds more like it says "{}" than "{}"?'.format(*words),
+                                              [line, take])
+    for name, ask, wanted in (('glitch', BROKEN, row.get('correlation', 1) < .90 or differs and not words),
+                              ('pause', PAUSED, row.get('internalQuietMs', 0) >= 350)):
+        if wanted or asked_for:
+            out[name] = listening.Enquiry(ask.format(row['text']), [listening.Clip(where, room=.25)], ['yes', 'no'])
+    return out
+
+
+def _findings(row, reports):
+    found = []
+    if 'wording' in reports:
+        caption, heard = row['words']
+        verdict = reports['wording']['verdict']
+        if reports.get('versus', {}).get('verdict') == 'B':
+            found.append(f'"{caption}" is clearer in the locked take, check the trim and mix')
+        elif verdict in (caption, heard):
+            found.append(f'sounds like "{verdict}"')
+        else:
+            found.append(f'unsure between "{caption}" and "{heard}"')
+    for name, clear in (('glitch', 'no glitch heard'), ('pause', 'pauses sound natural')):
+        if name in reports:
+            report = reports[name]
+            found.append(dict(yes=report['answers'][0]['heard'], no=clear).get(report['verdict'], f'unsure about a {name}'))
+    return found
+
+
+def listen(clip, rows, asked_for, ears):
+    """Attach advice to each row. The page, the flags and the exit code stay the same without it."""
+    try:
+        plans = [_questions(clip, row, asked_for) for row in rows]
+        reports = iter(ears.ask(*[e for plan in plans for e in plan.values()]))
+    except (CornerError, OSError) as exc:
+        clip.data['listening'] = f'unavailable: {exc}'
+        clip.lines.append(' • '.join(filter(None, ['Listening unavailable', str(exc), getattr(exc, 'next_hint', None)])))
+        return
+    for row, plan in zip(rows, plans):
+        answers = {name: next(reports) for name in plan}
+        row['findings'] = _findings(row, answers)
+        row['listening'] = [dict(question=r['question'], verdict=r['verdict'], heard=[a['heard'] for a in r['answers']])
+                            for r in answers.values()]
+    clip.data['listening'] = 'advice'
+
+
+def inspect(clip, key, dry_run, ears=None):
     if not clip.checks:
         raise RefusedError('speech review needs matching checks for this movie')
     path = movie.inside(clip.out, clip.checks.parent/'audio-review.json')
@@ -73,7 +159,8 @@ def inspect(clip, key, dry_run):
     page = clip.destination(folder, 'index.html' if key is None else f'line-{key}.html')
     clip.files['listening_page'] = clip.rel(page)
     clip.lines.append(('Planned ' if dry_run else 'Open ') + clip.rel(page))
-    clip.lines.append('Compare pronunciation, timing, stress and delivery. ASR cannot judge these.')
+    clip.lines.append('Compare pronunciation, timing, stress and delivery. ASR cannot judge these'
+                      + ('.' if ears else ', --listen adds a second opinion.'))
     html = ['<!doctype html><html lang="en"><meta charset="utf-8"><title>Dialogue review</title>',
             '<style>body{font:18px/1.5 system-ui;max-width:48rem;margin:auto;padding:2rem}'
             'audio{display:block;width:100%}section{border-top:1px solid #999}code{overflow-wrap:anywhere}</style>',
@@ -85,6 +172,7 @@ def inspect(clip, key, dry_run):
         if not clip.count*1600 <= len(pcm)//4 <= clip.count*1600 + 1024:
             raise RefusedError('decoded sample count differs from the checked frame clock')
         clip.unchanged()
+    labels = []
     for row in rows:
         name = row['id']
         a, b = row['startSample'], row['endSample']
@@ -98,9 +186,13 @@ def inspect(clip, key, dry_run):
                         f'<audio controls preload="none" aria-label="{name} {tag}" src="{wav.name}"></audio>')
             if not dry_run:
                 movie.save_review(wav, _wav(pcm[max(0,a-pad)*4:min(clip.count*1600,b+pad)*4]))
-        clip.lines.append(f"{label} • {row['text']} • {row['context_clip']}")
+        labels.append(label)
         html.append(f"<details><summary>Parakeet</summary>Isolated · {escape(row.get('heard', ''))}"
                     f"<br>Padded · {escape(row.get('padded', 'no retry'))}</details></section>")
     if not dry_run:
         clip.unchanged()
         movie.save_review(page, ('\n'.join(html) + '</html>').encode())
+        if ears:
+            listen(clip, rows, key is not None, ears)
+    clip.lines += [f"{label} • {' • '.join(row.get('findings') or [row['text']])} • {row['context_clip']}"
+                   for label, row in zip(labels, rows)]

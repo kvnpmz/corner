@@ -19,6 +19,7 @@ VALUE_FLAGS = {
     '--symbol', '--callers', '--budget', '--page', '--if-sha', '--base',
     '--movie', '--compare', '--shot', '--frames', '--crop', '--board',
     '--before', '--frame', '--checks', '--events', '--snapshot', '--archive-iteration',
+    '--ask', '--choices', '--effort',
 }
 
 

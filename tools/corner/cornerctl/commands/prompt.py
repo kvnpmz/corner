@@ -130,7 +130,8 @@ def run(args, ctx):
         text += (f' Use python3 -B repo_map.py {n} for this slot and corner status {n} --resume '
                  f'after interruptions. Follow DIRECTING.md and CONTRACT.md for episodes/part{n}/cues.json, '
                  'voices.json, craft.py and the movie pipeline. Inspect the workprint, candidate evidence and '
-                 f'corner review {n} --speech clips. State any listening limits.')
+                 f'corner review {n} --speech --listen clips. Treat its findings as advice and state '
+                 'which lines still need a listener.')
         has_previous = Layout(ctx.project_root).film(n - 1).is_file()
         if has_previous:
             text += (f' Run corner ratchet {n} on the checked candidate. Include any useful '

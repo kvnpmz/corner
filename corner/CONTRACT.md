@@ -123,7 +123,8 @@ effects.
 Keep code in `engine/` and `episodes/partN/`. Use `episodes/partN/mix.py`, `episodes/partN/audio/` and `episodes/partN/media/` for
 episode assets. Read shared cast, set, cars and textures from `library/` and add new
 content-addressed takes to `library/vo/cache/`. Keep originals intact. No `/mnt` writes,
-attachments, uploads, publishing or pushes. Keep the mixed track in `episodes/partN/audio/mix.wav`.
+attachments, uploads, publishing or pushes. Only `corner listen` and `corner review --listen` may send
+clips out, to OpenAI for advice. Keep the mixed track in `episodes/partN/audio/mix.wav`.
 
 ## Sound and edit
 

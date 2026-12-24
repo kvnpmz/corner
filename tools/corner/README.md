@@ -27,6 +27,7 @@ Use the installed command from the project directory.
     corner inspect FILE.py [--symbol NAME]     bounded static source, outline, calls or diff
     corner verify N [--full | --changed]       validate or refresh checks, --only GROUPS for a subset
     corner review N [--shot ID] [--sheet]      find existing pages or extract selected frames
+    corner listen FILE... --ask QUESTION       hear a clip, compare takes or judge a whole mix
     corner evidence N [--check-audio]          measured results and optional snapshots
     corner ratchet [N]                         check the baseline or compare the next candidate
     corner gate N --sha SHA                    verify named SHA, sidecar and candidate bytes
@@ -179,7 +180,7 @@ this file.
 
 ### Review and preserve evidence
 
-    corner review N --speech
+    corner review N --speech --listen
     corner review N --line ID
     corner review N --frame 105
     corner review N --frames 90:111:2 --sheet
@@ -204,8 +205,11 @@ checks the released MP4 against its recorded approval, measurements and verifica
 HTML listening page and stereo WAVs in `work/comparisons/`. Each clip pairs the exact
 line with a second version including up to half a second on either side. Use `--line ID`
 for a specific delivery, including an unflagged one. The list includes internal
-pauses of 350 ms or more. It never vetoes a take. The [measurement notes](../../corner/benchmarks/TOOLS-BASELINE.md)
-explain what Parakeet, signal measurements and the tested interfaces can establish.
+pauses of 350 ms or more. It never vetoes a take. `--listen` adds advice to each line. A transcript
+difference is judged alone and against the locked take, low correlation is checked for a broken
+word and a long pause for a broken phrase. Without a backend the review still finishes and says so.
+The [measurement notes](../../corner/benchmarks/TOOLS-BASELINE.md) explain what Parakeet, signal
+measurements and listening can establish.
 
 `--frame F` writes an unlabelled native-size PNG. Frame ranges use an exclusive end.
 `--jitter` decodes the movie once for optical flow, restarting at cuts. A shot summary
@@ -233,6 +237,31 @@ single comparison movie at `episodes/partN/versions/LABEL.mp4`.
 Both commands refuse existing labels.
 Preserve production inputs, creative notes and other evidence separately. Use `--dry-run`
 to preview paths without writes or decoding. These tools never approve or release.
+
+### Ask what something sounds like
+
+    corner listen take.wav --ask "Is there a long pause? After which word?"
+    corner listen old.wav new.wav --ask "Which recording ends more like ee than oo?"
+    corner listen line.wav --ask "Is this sung or spoken?" --choices sung,spoken
+    corner listen old.mp4@12:14.5 new.mp4@12:14.5 --ask "Which has a dropout?"
+    corner listen films/part25.mp4 --ask "List each spoken line with its start time."
+
+Any file FFmpeg can decode works, up to six takes and three minutes in total. `@START:END` is in
+seconds. Leave a quarter second around a word, since a hard cut can sound like a fault.
+
+Takes are A, B, C in the order listed and a question can name them that way. The model never sees file
+names, so “the old one” means nothing to it. A question containing “which” gets a verdict. Every take is
+heard in every position and all the answers must match. The result can also be `no audible difference`
+or `inconclusive`, and both exit 0. Other questions return one description per order. `--choices` asks
+about one recording with the options both ways round.
+
+The command starts `codex app-server` with the existing ChatGPT sign-in and no API key. Its throwaway
+home links to the login, which this code never opens. The clips go to OpenAI, each question in a new
+thread without tools. All agents together share three places. Codex waits out rate limits itself,
+often for half a minute. `week=` shows how much of the weekly Codex allowance is used. Finished
+answers stay in `.listening/`, so the same question about the same samples is free and a rerun
+continues after a timeout. `--fresh` asks again. If Codex, the sign-in or the allowance is missing
+the command exits 4. No build, gate or release step calls it.
 
 ### Compare with the last delivered episode
 

@@ -50,9 +50,30 @@ The Parts 22–25 records give 2, 7, 3 and 5 marked IDs respectively. The audit 
 
 ### Can the agent hear the clip?
 
-Run `python3 -B ../tools/corner/tests/probe_acp_audio.py` after adapter updates. The probe uses disposable homes, dummy credentials and a loopback provider. It sends a 400 ms, 770 Hz PCM WAV as an ACP audio block. Both Codex ACP 2.14.1 (Astra selected) and Claude Agent ACP 0.115.1 advertised image and embedded context, then returned JSON-RPC −32602 rejecting audio before model inference. A Part 23 Codex rollout also recorded an omitted audio tool result. The Claude rejection precedes model selection for this test.
+Yes, with `corner listen`. GPT-6.3 Astra accepts audio through `codex app-server` on the owner's ChatGPT sign-in, so any agent with a shell can ask it. The [first experiment](../../test/astra_audio/README.md) used blind tones, edits and controls. The finished command was then measured on 23 December 2026 with the historical faults, lines from Parts 20, 21 and 23 that had never been sent, and re-encoded copies with no real difference. All of it is this project's synthetic voices.
 
-These routes cannot demonstrate native listening. The underlying models' ability remains untested. No production audio was sent to an external evaluator. A future route should first pass randomized blind controls with identical text and metadata, such as ranking tone pitches and distinguishing versions of the same words with different stress, before relying on it for dialogue. Until then, a listener is needed for subjective judgments. ASR and signal measurements can narrow the list.
+| Question | Right | Inconclusive | Wrong |
+|---|---:|---:|---:|
+| Compare a historical fault with a good take (“she's”, drink or dream, drop or D R O, sung “ee”, Daddy's pause), three rounds | 15 | 0 | 0 |
+| Compare a new edit with its original (pause, dropout, clipped first word, pitch, speed) | 10 | 1 | 0 |
+| Pick from three takes, or from two readings with different measured pitch | 5 | 1 | 0 |
+| Compare a take with its own copy, including “which sounds more natural?” | 15 | 5 | 0 |
+| Ask about a named take (“is B smoother than A?”), files listed both ways round | 11 | 0 | 0 |
+| Judge one recording alone | 10 | 0 | 2 |
+| Review question, is a word broken (four flagged laptop lines, five clean lines, five planted dropouts) | 14 | 0 | 0 |
+| Review question, does a pause break the phrase | 13 | 1 | 0 |
+
+* **Compare.** The two wrong answers were the clipped “she's” and the sung “ee” judged alone. Both times the model confidently reported the expected word. Next to a good take it never missed either. An open comparison is weaker too. In the first experiment it called the clipped “she's” identical six times out of six.
+* **Agreement matters.** Asked only to pick a take, the model gave the same false answer in both orders for 3 of 10 copies. Describing what it hears first and allowing `no audible difference` removed those without losing a real fault.
+* **Speech review.** `--listen` caught the three Part 24 lines that were later repaired (`card`, `what`, `budget`) in all three rounds. Of six mismatches in released films it cleared four, left Part 22 `meat` undecided and found Part 23 `there` clearer in the locked take. Today's trimmer keeps 60 ms more of that ending. Neither line has been confirmed by ear. With a dropout and a broken pause planted in released films, the review named the right word both times and cleared an untouched line.
+* **Pauses.** It judges whether a pause breaks a phrase, not its length. An extra 450 ms between two sentences passed as natural three times out of three.
+* **Words Parakeet gets wrong.** It writes Marv's “Mayday!” as “Maybe” and a bare “K.” as “Okay”. Listening told each pair apart in both orders, so the voice says them properly and the transcript is at fault.
+* **Complete soundtracks.** Parts 21 and 23 came back with all 108 words right and 24 of 27 line starts within 0.1 s. Three neighbouring starts were 0.9 s early. Given two whole 56 s mixes and a pointed question, it found the clipped “she's” in both orders.
+* **Cost.** The median question about two short takes took 3.8 s and 432 tokens. Audio costs about 22 to 24 input tokens per second. Under a sustained load of about a question per second, 20 of 382 waited for a rate limit, typically 29 s. The weekly meter read 24% before and after roughly 520 questions and 210,000 tokens.
+
+It names an emphasised word correctly only about half the time (7 of 12 in the first experiment). Nothing here measures taste. The controls show that it does not invent a preference between identical performances, and that is all. Treat views on naturalness or acting as one opinion. The isolation fields in app-server are experimental, so repeat the “she's” comparison after a Codex update.
+
+The ACP adapters still reject audio blocks with JSON-RPC −32602 before inference (`probe_acp_audio.py`, Codex ACP 2.17.0 and Claude ACP 0.119.2). That is why listening is a shell command.
 
 ## Motion and workspace safety
 

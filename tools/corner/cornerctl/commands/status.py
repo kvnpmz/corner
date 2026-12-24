@@ -528,7 +528,7 @@ def _resume(result, state, root, n):
             elif state['candidate_sha'] and data['sha256'] == state['candidate_sha']:
                 info['inspect'] = data['inspect']
                 if data['inspect']:
-                    lines.append(f'corner review {n} --speech • ' + ', '.join(data['inspect'])[:200])
+                    lines.append(f'corner review {n} --speech --listen • ' + ', '.join(data['inspect'])[:200])
         except (ValueError, KeyError, TypeError, OSError):
             lines.append(f'Unreadable {path.name}')
     if 'checks/review-notes.txt' in files:

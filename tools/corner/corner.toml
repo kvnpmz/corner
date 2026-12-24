@@ -34,6 +34,11 @@ pocket_tts = "/workspace/tools/pocket-tts/say"
 phonon = "/workspace/tools/phonon/say"
 parakeet = "/workspace/tools/parakeet/hear"
 
+[listen]
+codex = "codex"
+login = "/root/.codex/auth.json"
+store = "/workspace/tools/corner/.listening"
+
 [targets]
 poll_share = 0.10
 production_calls = 350

@@ -45,6 +45,11 @@ DEFAULTS = {
         'phonon': '/workspace/tools/phonon/say',
         'parakeet': '/workspace/tools/parakeet/hear',
     },
+    'listen': {
+        'codex': 'codex',
+        'login': '~/.codex/auth.json',
+        'store': str(TOOL_ROOT / '.listening'),
+    },
     'targets': {
         'poll_share': 0.10,
         'production_calls': 350,

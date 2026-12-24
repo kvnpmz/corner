@@ -17,6 +17,7 @@ SPECS = {
     'help': 'catalogue; help COMMAND shows examples',
     'inspect': 'bounded Python definitions, outlines and diffs',
     'lint': 'report fitness or enforce --strict',
+    'listen': 'ask about audio',
     'metrics': 'baseline KPIs, discovery and --write',
     'prompt': 'templates: plan | produce | iterate | release N',
     'ratchet': 'check the baseline or compare a candidate',

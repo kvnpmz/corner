@@ -122,6 +122,11 @@ blender = "{self.tmp / 'missing-blender'}"
 pocket_tts = "{self.tmp / 'missing-pocket_tts'}"
 phonon = "{self.tmp / 'missing-phonon'}"
 parakeet = "{self.tmp / 'missing-parakeet'}"
+
+[listen]
+codex = "{self.tmp / 'codex/codex'}"
+login = "{self.tmp / 'login/auth.json'}"
+store = "{self.tmp / 'listening'}"
 '''
         self.cfg.write_text(text)
 
@@ -146,6 +151,22 @@ parakeet = "{self.tmp / 'missing-parakeet'}"
         except ValueError:
             self.fail(f'not one JSON object: {proc.stdout!r} stderr={proc.stderr!r}')
         return proc, data
+
+    def fake_codex(self, **plan):
+        """Install or replan the app-server double, signed in with a login that must stay untouched."""
+        (self.tmp/'codex').mkdir(exist_ok=True)
+        shutil.copy(FIXTURES/'fake_codex.py', self.tmp/'codex/codex')
+        (self.tmp/'codex/plan.json').write_text(json.dumps(plan))
+        login = self.tmp/'login/auth.json'
+        if not login.exists():
+            login.parent.mkdir()
+            login.write_text('{"tokens": {"access_token": "test-secret"}}')
+            login.chmod(0o600)
+
+    def codex_log(self, event):
+        path = self.tmp/'codex/log.jsonl'
+        rows = [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+        return [row for row in rows if row['event'] == event]
 
     def install_fake_build(self, episode=12):
         slot=stamped(self.project,episode)

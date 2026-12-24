@@ -11,6 +11,7 @@ from pathlib import Path
 
 from ..contract import Result
 from ..errors import EnvError
+from ..listening import signed_in
 from ..sources import codex
 from ..util import human_bytes
 
@@ -109,6 +110,7 @@ def run(args, ctx):
 
     for tool in ('pocket_tts', 'phonon', 'parakeet'):
         summary.append(f"{tool.replace('_', '-')} {_tool_version(cfg['doctor'][tool])}")
+    summary.append(f"listen {signed_in(cfg)} (through {cfg['listen']['codex']})")
 
     try:
         usage = shutil.disk_usage(str(root))

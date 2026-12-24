@@ -93,6 +93,57 @@ class ListeningPage(CornerTestCase):
                 with wave.open(str(self.project/row['line_clip'])) as audio:
                     self.assertTrue(audio.readframes(audio.getnframes()) == expected)
 
+    def advice(self, part, row, page):
+        """Listening adds findings, and its absence changes neither the page nor the exit code."""
+        plain = page.read_bytes()
+        report = part/'checks/audio-review.json'
+        original = report.read_bytes()
+        data = json.loads(original)
+        self.assertEqual(self.run_cli('review', 14, '--overview', '--listen').returncode, 2)
+        proc = self.run_cli('review', 14, '--speech', '--listen')
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn('Listening unavailable', proc.stdout)
+        self.assertIn('what-context.wav', proc.stdout)
+
+        path = part/'performance.json'
+        take = self.project/'library/vo/cache/take.wav'
+        take.parent.mkdir(parents=True)
+        wavfile.write(take, 48000, (np.sin(np.arange(24000)/20)*30000).astype('<i2'))
+        event = dict(row, path='library/vo/cache/take.wav', sha256=episode.sha(take))
+        path.write_text(json.dumps([event]))
+        data['lines'][0]['heard'] = 'What <dread>?'
+        report.write_text(json.dumps(data))
+        self.fake_codex(follow='no')
+        proc, result = self.run_json('review', 14, '--speech', '--listen')
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual(result['listening'], 'advice')
+        what, daddy = result['speech']
+        self.assertEqual(what['findings'], ['"drop" is clearer in the locked take, check the trim and mix'])
+        self.assertEqual(daddy['findings'], ['pauses sound natural'])
+
+        path.write_text(json.dumps([dict(event, startSample=1600)]))
+        self.fake_codex(follow='dread')
+        _, result = self.run_json('review', 14, '--speech', '--listen')
+        self.assertEqual(result['speech'][0]['findings'], ['sounds like "dread"'])
+        self.assertEqual(len(result['speech'][0]['listening']), 1, 'a take from another edit is not compared')
+        self.fake_codex(follow='yes', text='A break after little.')
+        proc = self.run_cli('review', 14, '--line', 'song', '--listen')
+        self.assertIn('requested • A break after little. • pauses sound natural • episodes/part14', proc.stdout)
+        self.assertIn('asked=2 reused=2', proc.stdout, 'the same words and samples already had a pause answer')
+        self.assertLessEqual(len(proc.stdout.splitlines()), 15)
+
+        data['lines'][0].update(heard='', endSample=14000)
+        report.write_text(json.dumps(data))
+        self.fake_codex(drop='thread')
+        proc = self.run_cli('review', 14, '--speech', '--listen')
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn('Listening unavailable • Codex answered in an unexpected form', proc.stdout)
+        self.fake_codex(follow='no')
+        _, result = self.run_json('review', 14, '--speech', '--listen')
+        self.assertEqual(result['speech'][0]['findings'], ['no glitch heard'], 'an empty transcript still gets a listen')
+        report.write_bytes(original)
+        self.assertEqual(page.read_bytes(), plain)
+
     def test_checked_audio_clips_and_guards(self):
         part = episode.make_episode(self.project)
         path = part/'candidate.mp4'
@@ -124,6 +175,7 @@ class ListeningPage(CornerTestCase):
                     self.assertEqual(audio.getnframes(), count)
                     self.assertEqual(audio.getnchannels(), 2)
         self.assertEqual(self.run_cli('review', 14, '--line', 'song').returncode, 0)
+        self.advice(part, row, page)
         page.write_text('reviewer notes')
         self.assertEqual(self.run_cli('review', 14, '--speech').returncode, 3)
         self.assertEqual(page.read_text(), 'reviewer notes')

@@ -231,6 +231,9 @@ class LintDoctorTests(CornerTestCase):
         self.assertIn('ffmpeg', proc.stdout)
         self.assertIn('egl', proc.stdout)
         self.assertIn('live guard', proc.stdout)
+        self.assertIn('listen needs the Codex CLI', proc.stdout)
+        self.fake_codex()
+        self.assertIn('Logged in using ChatGPT', self.run_cli('doctor').stdout)
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=doctor'))
 
 

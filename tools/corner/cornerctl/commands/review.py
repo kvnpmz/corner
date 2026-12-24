@@ -19,7 +19,7 @@ EXAMPLES = [
     ('corner review 18 --frames 30:55:2 --sheet', 'every other frame, exclusive end'),
     ('corner review 18 --jitter --sheet', 'inspect rapid reversals across the edit'),
     ('corner review 18 --motion --sheet', 'motion extrema with adjacent frames'),
-    ('corner review 18 --speech', 'dialogue flags and long pauses with local WAV clips'),
+    ('corner review 18 --speech --listen', 'flags and long pauses as WAV clips, with advice on each'),
     ('corner review 18 --line hook', 'check even an unflagged performance'),
     ('corner review 18 --contacts --events episodes/part18/contacts.json', 'episode-defined events'),
     ('corner review 18 --movie episodes/part18/work/early/night/workprint.mp4 --page 2', 'next 12 samples'),
@@ -37,6 +37,7 @@ def add_arguments(parser):
     modes.add_argument('--jitter', action='store_true', help='advisory screen motion by shot')
     modes.add_argument('--speech', action='store_true', help='extract flagged dialogue and long pauses')
     modes.add_argument('--line', metavar='ID', help='extract one dialogue line by ID')
+    parser.add_argument('--listen', action='store_true', help='add advice from corner listen to the speech clips')
     parser.add_argument('--events', help='contact/event JSON with frame numbers')
     parser.add_argument('--sheet', action='store_true', help='write numbered PNG under comparisons/')
     parser.add_argument('--crop', metavar='X,Y,W,H', help='pixel region, implies --sheet')
@@ -166,8 +167,13 @@ def run(args, ctx):
         if args.sheet or args.crop is not None or args.page != 1:
             raise UsageError('speech clips do not use --sheet, --crop or --page')
         from ..dialogue import inspect
-        inspect(clip, args.line, args.dry_run)
-        return Result(NAME, args.episode, summary=clip.lines, data=clip.data, artifacts=clip.files)
+        from ..listening import Listener
+        ears = Listener(ctx.cfg) if args.listen and not args.dry_run else None
+        inspect(clip, args.line, args.dry_run, ears)
+        return Result(NAME, args.episode, summary=clip.lines, data=clip.data, artifacts=clip.files,
+                      extra_fields=ears.fields() if ears else [])
+    if args.listen:
+        raise UsageError('--listen goes with --speech or --line ID')
     selected = _samples(args, clip)
     if any(type(f) is not int or not 0 <= f < clip.count for f in selected):
         raise UsageError(f'frame outside 0..{clip.count - 1}')
