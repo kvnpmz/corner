@@ -10,6 +10,7 @@ import play
 from model import A, Mesh, col, rx, ry, rz
 from ensemble import men, tux
 import blocking as b
+import hall
 
 palette = men
 HERE = Path(__file__).parent
@@ -31,6 +32,13 @@ def fit(k, man):
 
 
 def details(k, batch, p):
+    # Taper the tops of the trousers inside the ribbed hem.
+    root,rot=p["P"]["root"],p["R"]["root"]
+    for section in batch.batches[k+"weave"]:
+        points=(section[:,:3]-root)@rot
+        t=np.clip((points[:,1]+.115)/.14,0,1)[:,None]
+        points-=t*(points-[0.,0.,.055])*[.21,0.,.32]
+        section[:,:3]=points@rot.T+root
     if k == "M":
         tux.earpiece(batch, p)
 
@@ -51,11 +59,13 @@ def handset(m, at, R):
 
 
 def prepare(f, batch_type=Mesh):
-    layers = []
+    layers, shoes = [], []
     other = batch_type()
     shot = play.cut[f]
     for k in shot["visible"]:
         p, m = play.person(k, f, batch_type)
+        for side in ("L","R"):
+            shoes.append(tuple(p["P"]["foot."+side]+p["R"]["foot."+side]@[0,0,.065]))
         pack = m.pack()
         for vertices in pack.values():
             tags = vertices[:,11]
@@ -69,38 +79,13 @@ def prepare(f, batch_type=Mesh):
             with other.at(*p["gun"]):
                 marv_pistol.draw(other, asset=marv_pistol.PROP)
     if shot["set"]=="hall":
-        handle(other, f)
+        hall.handle(other, f)
     if other.batches:
         layers.append(dict(mesh=other.pack(), uniforms=dict(cabin=0, artist=-1)))
+    if layers:
+        shoes += [(8.,2.,0.)]*(4-len(shoes))
+        layers[0]['uniforms'].update(dict(zip(['shoeA','shoeB','shoeC','shoeD'],shoes)))
     return layers
-
-
-def handle(m, f, start=1260):
-    with m.at([1.066,1.04,.31], rx(-26*b.ease(f,start,start+21))):
-        m.tube([[0,0,0],[-.067,0,0],[-.074,0,-.024],[-.074,0,-.155]],
-               [.018,.016,.012,.016],"d9a75c","metal",10,.52,-12)
-
-
-def landing():
-    m = Mesh()
-    m.box([0,1.65,-1.02],[7,3.3,.08],"a57452","plaster",1.5,-11)
-    m.box([0,.52,-.95],[7,1.04,.07],"265357","panel",1,-11)
-    m.box([0,1.055,-.93],[7,.042,.09],"723c28","elm",1,-11)
-    m.box([1.13,1.25,0],[.08,2.5,1.15],"652e26","elm",1,-11)
-    for y,h in [(.48,.72),(1.62,1.23)]:
-        m.box([1.078,y,0],[.03,h,.72],"803a29","elm",1.6,-11)
-    m.box([1.067,1.01,.31],[.021,.24,.067],"b47c40","metal",1,-12)
-    m.box([0,-.04,0],[6,.08,4],"c3a779","plaster",1.7,-11)
-    return m
-
-
-def outside():
-    m = Mesh()
-    with m.at([0,0,-3.0],ry(180)):
-        car.draw(m,cabin=False)
-    m.box([0,-.04,0],[8,.08,9],"665c61","plaster",1.6,-11)
-    m.box([0,4,-6],[20,8,.1],"ad775b","plaster",1,-11)
-    return m
 
 
 def stage(width, samples):
@@ -113,11 +98,14 @@ def stage(width, samples):
     plain = Mesh()
     plain.box([0,1.5,-.76],[6,4,.1],"ac8665","plaster",2,-13)
     fixed = {name:dict(draws=scope.upload(m.pack()),uniforms=dict(cabin=0,artist=-1))
-             for name,m in [("hall",landing()),("street",outside()),("room",plain)]}
+             for name,m in [("hall",hall.landing()),("street",hall.outside()),("room",plain)]}
     return scope
 
 
 def draw(f, layers, *, readback=None):
     shot = play.cut[f]
+    shoes={k:(8.,2.,0.) for k in ("shoeA","shoeB","shoeC","shoeD")}
+    if layers:
+        shoes.update({k:v for k,v in layers[0]["uniforms"].items() if k in shoes})
     return scope.render([fixed[shot["set"]],*layers],play.lenses[f],
-                        dict(time=f/30.),readback=readback)
+                        dict(time=f/30.,**shoes),readback=readback)

@@ -32,12 +32,12 @@ def pulse(f,a,b,c,d):
 
 
 def stride(k,f):
-    return (f-(21 if k=="G" else 36))/10.
+    return (f-(24 if k=="G" else 40))/10.
 
 
 def street(k,f):
     u = stride(k,f)
-    return .652*u, -.14 if k=="G" else .21
+    return .565*u, -.14 if k=="G" else .21
 
 
 def base(k,f,events,speech):
@@ -51,7 +51,7 @@ def base(k,f,events,speech):
         return pulse(f,a,b,c,d)
     if f<STREET and k!="B":
         x,z = street(k,f)
-        d.update(x=x,y=.906-.033*cos(2*pi*stride(k,f)),z=z,hips=90,by=90+7*sin(pi*stride(k,f)),
+        d.update(x=x,y=.92-.028*cos(2*pi*stride(k,f)),z=z,hips=90,by=90+7*sin(pi*stride(k,f)),
                  yaw=82,bz=-10,pitch=7,walk=sin(pi*stride(k,f)))
     elif k=="M":
         nod = q((723,0),(729,-5),(737,25),(744,-2),(750,0))
@@ -141,7 +141,7 @@ def hurry(p,k,f):
     for s,side in [(1,"L"),(-1,"R")]:
         n = (u+(s<0))%2
         h = max(0., n-1)
-        reach = .652*(.5-n+2*hands.smooth(h))
+        reach = .565*(.5-n+2*hands.smooth(h))
         ankle = A([x+reach, .092+.146*sin(pi*h), z-.115*s])
         ankles[side] = ankle,ry(90+s*5)@rx(9*sin(pi*h)),ry(90)
         swing = -.27*cos(pi*u)*s
@@ -156,7 +156,7 @@ def pistol(p,f):
     at = p["origin"]+[-.249-.045*show, .007+.067*t+.058*show, -.037+.297*t]
     R = ry(-111-42*t) @ rz(-85+40*t+17*show)
     gun = hands.spec(at,[-.72,-1.,-.5],R[:,0],-R[:,2],"wheel")
-    gun["curl"][0]=[14,9,4]
+    gun["curl"][0]=[11,13,5]
     return gun,R
 
 
@@ -187,7 +187,7 @@ def solve(k,row,f):
     if k=="G":
         lift = pulse(f,744,766,810,PLANT)
         extend = pulse(f,758,773,807,828)
-        ankle = A([.45+.301*extend,.092+.503*lift+.14*extend,.02+.088*lift])
+        ankle = A([.45+.265*extend,.092+.435*lift+.105*extend,.02+.088*lift])
         ankles = {"L":(ankle,ry(27+51*lift)@rx(-21*lift),ry(16+52*lift)),
                   "R":([.213,.092,.114],ry(17),None)}
         shush = pulse(f,209,228,258,283)
@@ -202,7 +202,7 @@ def solve(k,row,f):
     hands.repose(p, arms, ankles)
     if k=="M":
         if f>=165:
-            p["gun"]=(p["P"]["wrist.R"]+R@[.135,-.06,-.027],R)
+            p["gun"]=(p["P"]["wrist.R"]+R@[.144,-.062,-.008],R)
         if 224<=f<273:
             w = p["P"]["wrist.L"]
             R = p["R"]["head"] @ ry(87) @ rx(163*(1-amount)) @ rz(-23*amount)

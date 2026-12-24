@@ -1,3 +1,18 @@
+uniform vec3 shoeA;
+uniform vec3 shoeB;
+uniform vec3 shoeC;
+uniform vec3 shoeD;
+float footShadow(vec3 a) {
+    return exp(-8.*max(0.,a.y-.092))*zone(pos.xz,a.xz,vec2(.147,.151));
+}
+float visitor(float z){
+    float near=smoothstep(33.8,35.45,time);
+    float stop=smoothstep(35.6,36.07,time);
+    float l=.51-.64*near;
+    float r=.71-.30*near-.27*stop;
+    float k=smoothstep(33.9,34.6,time);
+    return 1.-.93*k*max(exp(-pow(abs(z-l)/(.17-.049*near),4.)),exp(-pow(abs(z-r)/(.19-.083*stop),4.)));
+}
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     if(id>=40 && id<=59 && cabin==0)return coupePaint(id,c,n,v);
     float keyLight=max(0.,dot(n,normalize(vec3(-.79,.48,.5))));
@@ -18,9 +33,49 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         if(artist==2 && id==11)c*=vec3(1.87,1.82,1.74);
         return surface;
     }
-    if(id==-11 || id==-13){
-        float wash=smoothstep(-.25,.53,sin(3.3*pos.x-1.64*pos.y+.9));
-        c*=mix(vec3(.46,.45,.56),vec3(.99,.86,.69),wash)*(.95+.11*n.y);
+    if(id==-14){
+        float tile=.274;
+        vec2 cell=pos.xz/tile;
+        vec2 q=abs(fract(cell)-.5);
+        float grout=smoothstep(.488,.499,max(q.x,q.y));
+        float lozenge=smoothstep(.791,.823,q.x+q.y);
+        float check=mod(floor(cell.x)+floor(cell.y),2.);
+        vec3 stone=mix(vec3(.54,.54,.55),vec3(.92,.83,.75),check);
+        stone=mix(stone,vec3(.27,.38,.43),lozenge);
+        c*=mix(stone,vec3(.17,.13,.16),grout);
+        float dark=footShadow(shoeA)+footShadow(shoeB)+footShadow(shoeC)+footShadow(shoeD);
+        float fall=zone(pos.xz,(shoeA.xz+shoeB.xz)*.5+vec2(.127,-.152),vec2(.47,.26))+
+                   zone(pos.xz,(shoeC.xz+shoeD.xz)*.5+vec2(.127,-.152),vec2(.47,.26));
+        c*=vec3(.81,.74,.78)*max(.19,1.-.61*dark-.47*fall);
+        if(time<1.8)c*=1.-.71*smoothstep(.35,.82,-pos.z);
+        else {
+            c*=.69+.36*smoothstep(-.35,.55,pos.x+pos.z);
+            c+=vec3(.71,.38,.13)*smoothstep(.56,1.10,pos.x)*visitor(pos.z);
+        }
+        return -1;
+    }
+    if(id==-17){
+        c*=vec3(1.72,1.6,1.36)*visitor(pos.z);
+        return -1;
+    }
+    if(id==-13){
+        float block=pos.x-.51*pos.y;
+        c*=mix(vec3(.36,.46,.53),vec3(.93,.79,.62),smoothstep(-.92,-.59,block));
+        return -1;
+    }
+    if(id==-11){
+        float beam=pos.x-.521*pos.y+.5*pos.z;
+        float wash=smoothstep(-.15,.2,sin(3.76*beam+.3));
+        vec3 incident=mix(vec3(.37,.394,.525),vec3(1.14,.91,.67),wash);
+        if(time<1.8)incident=mix(vec3(.46,.49,.67),vec3(1.,.89,.69),smoothstep(1.7,4.8,pos.y-.23*pos.x));
+        if(pos.x>.93 && time>=1.8) {
+            float streak=smoothstep(-.32,.43,pos.y-.78*pos.z-.76);
+            incident=vec3(.59,.58,.67)+vec3(.46,.33,.16)*streak;
+            incident+=vec3(.21,.13,.06)*zone(pos.yz,vec2(1.13,.29),vec2(.53,.35));
+            float occlusion=zone(pos.yz,vec2(.973,.24),vec2(.032,.098));
+            c*=1.-.59*occlusion;
+        }
+        c*=incident*(.91+.18*n.y-.045*n.x);
         return -1;
     }
     if(id==-12){

@@ -23,7 +23,7 @@ MEDIA = Path(__file__).parent / "media"
 
 def levels(e):
     level = dict(signal=-18.6, hang=-19.4, second=-21., look=-19., nod=-18.4,
-                 bob=-19., eyes=-18.7, heard=-20.6, yes=-19.4, answer=-17.6)
+                 bob=-18.35, eyes=-18.7, heard=-20.6, yes=-19.4, answer=-17.6)
     return dict(db=level.get(e["id"],-18.25),pan={"M":-.047,"G":.062,"B":0}[e["speaker"]])
 
 
@@ -31,7 +31,7 @@ def process(e,x):
     y = sound.speech(x)
     if e["id"]=="sunday":
         return sound.filt(y,[295,4350])
-    if e["id"] in ("yes","bob","second"):
+    if e["id"] in ("yes","second"):
         # Pull the chest out as Marv tries to match the whisper.
         return .41*y + .61*sound.filt(y,[430,6800])
     return y
@@ -55,7 +55,7 @@ def design(s):
     s.add("atmosphere",bed,db=-49,pan=.14,fade=.2)
     s.add("atmosphere",bed[::-1],db=-53,pan=-.39,fade=.2)
     s.add("atmosphere",clip("road"),db=-32,pan=-.22,fade=.18)
-    for j,f in enumerate(range(1,54,5)):
+    for j,f in enumerate([0,4,10,14,20,24,30,34,40,44,50]):
         start = [1,11,19,29][j%4]
         fx(f,clip("tile",start,start+6,[115,87,122,94][j%4]),-32+3*(12<f<47),.42*np.sin((f-21)*.17))
     for f,db,pan,speed in [(6,-35,-.25,72),(25,-35,.26,64),(49,-39,-.19,85),
@@ -67,8 +67,8 @@ def design(s):
     fx(174,clip("slide",34,39,118),-31,-.11)
     for f,speed in [(203,104),(218,99)]:
         fx(f,clip("motor",speed=speed),-26,-.09,.009)
-    fx(b.PLANT,clip("tile",11,18),-29,.21,.0007)
-    fx(b.PLANT, sound.filt(clip("rubber",speed=121),[440,4200]),-27,.2,.008)
+    fx(b.PLANT,clip("tile",11,18),-35,.21,.0007)
+    fx(b.PLANT, sound.filt(clip("rubber",speed=98),[590,3300]),-24,.2,.008)
     # Increasing proximity through the wood. Stop short of the whispered warning.
     for j,(f,db) in enumerate([(1003,-38),(1023,-35),(1042,-32),(1060,-29),(1080,-27)]):
         a = 1 if j%2 else 11
