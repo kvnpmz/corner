@@ -15,7 +15,9 @@ from pathlib import Path
 TOOL = Path(__file__).resolve().parents[1] / "corner-release"
 PY = sys.executable
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from cornerrelease import selection
 from cornerrelease.config import DEFAULTS, load
+from cornerrelease.errors import GuardError
 from cornerrelease.paths import Project
 sys.path.insert(0, str(TOOL.parents[1] / "tests"))
 from measurements import evidence
@@ -274,6 +276,19 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(card.read_text(), "mine")
         self.assertTrue((self.root / "episodes/part12/candidate.mp4").is_file())
         self.assertFalse((self.root / "films/part12.mp4").exists())
+
+    def test_sources_changed_after_the_approval_stop_the_release(self):
+        self.release_to_card()
+        script = self.root / "episodes/part12/SCRIPT.md"
+        script.write_text(script.read_text() + "One more line.\n")
+        project = Project(self.root, 12)
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
+        with self.assertRaisesRegex(GuardError, "changed since the approval: episodes/part12/SCRIPT.md. Stop and report"):
+            selection.revision(project, head)
+        with self.assertRaisesRegex(GuardError, "run corner prepare 12, which commits episodes/part12/SCRIPT.md"):
+            selection.revision(project)
+        self.run_tool("--sha", self.sha, expect=3)
+        self.assertEqual([], list((self.root / "films").iterdir()))
 
     def test_commit_failure_keeps_inputs(self):
         self.release_to_card()

@@ -77,7 +77,7 @@ def committed(root, n):
     try:
         return lib.selection.revision(lib.project(root, n))
     except lib.errors.ReleaseError as exc:
-        raise RefusedError(f"{exc}. Run corner prepare {n}") from exc
+        raise RefusedError(str(exc)) from exc
 
 
 def prepare(root, n, candidate):

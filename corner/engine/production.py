@@ -1,4 +1,4 @@
-"""Shared production stages invoked through next/run. Episode hooks can add checks."""
+"""Shared production stages run from the episode's own run script. Episode hooks can add checks."""
 
 from cornerctl.slot_guard import current
 import json
@@ -61,7 +61,7 @@ def gates(play):
     require(play.events == voicebank.conform(), "events", "reconform locked takes")
     require(len(play.cut) == play.N <= 1800, "edit", "duration or cut count")
     report = captions(play.events, play.N)
-    soundstage.verify(play.events, play.N * 1600)
+    soundstage.isolated(play.events, soundstage.verify(play.events, play.N * 1600))
     if hasattr(craft, "check"):
         craft.check(play)
     directed.publish(CHECKS, {"captions.json": directed.encode(report)})
@@ -93,7 +93,7 @@ def clearance(play):
         more = f", {len(lines) - 5} more in checks/clearance.json" if len(lines) > 5 else ""
         count = f"{len(lines)} problem" + ("s" if len(lines) > 1 else "")
         raise ValueError(f"clearance found {count}{more}. Fix the meshes, or declare "
-                         "FLOOR, floor, crossings or UNAUDITED in craft.py as CONTRACT.md describes")
+                         "FLOOR, floor, crossings or UNAUDITED in craft.py as DIRECTING.md describes")
     print("PASS clearance", record["headline"], flush=True)
 
 
@@ -155,7 +155,7 @@ def main(mode, *args):
     elif mode in ("listen", "dialogue"):
         movie = Path(args[0])
         dest = CHECKS if mode == "dialogue" else movie.parent / "checks"
-        soundstage.listen(movie, play.events, play.N * 1600, dest, candidate=mode == "dialogue")
+        soundstage.listen(movie, play.events, play.N * 1600, dest)
     elif mode == "screen":
         import screening
 
@@ -174,4 +174,4 @@ if __name__ == "__main__":
     try:
         main(*sys.argv[1:])
     except (ValueError, KeyError, OSError, ImportError, subprocess.CalledProcessError) as exc:
-        sys.exit(f"FAIL production: {exc}")
+        sys.exit(f"FAIL production: {directed.explain(exc)}")

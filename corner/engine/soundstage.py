@@ -128,44 +128,41 @@ def decode(movie, samples):
     return x[:samples]
 
 
-def boundary(events, x, until):
-    """Optional isolated opening, checked on the untrimmed stereo decode too."""
-    require(len(events) >= 2, "opening", "supply the hook and normal dialogue for comparison")
-    a, b = events[:2]
-    require(len(a["text"].split()) == 1, a["id"], "open on exactly one word")
-    n = a["endSample"]
-    require(a["startSample"] == 0 and n + 2048 < until <= b["startSample"], a["id"], "opening clock")
-    stems = verify(events, len(x))
-    require(
-        np.array_equal(stems["dialogue"][:until], stems["premix"][:until])
-        and all(not stems[k][:until].any() for k in STEMS[1:]),
-        "opening",
-        "other stems must be silent",
-    )
-    require(not stems["dialogue"][n:until].any(), "opening", "unexpected dialogue tail")
-    result = dict(takeSamples=n, rawRMS=db(sound.wav(a["path"])))
-    for name, track in (
-        ("float", stems["premix"]),
-        ("pcm", stems["mix"].astype(float) / 2**31),
-        ("aac", x),
-    ):
-        guard = track[n + 2048 : until]
-        hook, normal = db(track[:n]), db(track[b["startSample"] : b["endSample"]])
-        require(
-            not guard.any() and db(track[:2400]) > -55 and abs(track).max() < 1 and hook > normal,
-            name,
-            "check opening attack, loudness, silence and headroom",
-        )
-        result[name] = dict(
-            hook=hook,
-            normal=normal,
-            peak=float(abs(track).max()),
-            zeroSamples=len(guard),
-            attack=db(track[:480]),
-            tail=db(track[max(0, n - 1920) : n]),
-            before=db(track[max(0, until - 1600) : until]),
-            after=db(track[until : until + 1600]),
-        )
+GUARD = 2048
+
+
+def isolated(events, stems, decoded=None):
+    """Voices alone at the start of the film, for an episode that sets craft.ISOLATED_UNTIL.
+
+    Until that sample only dialogue may be heard, with silence between the lines. How many lines,
+    how loud and what they say belong to the film, so levels are reported and never judged. The
+    encoder may ring for GUARD samples around a line, which is not counted as sound.
+    """
+    import craft
+
+    until = getattr(craft, "ISOLATED_UNTIL", None)
+    if until is None:
+        return None
+    samples = len(stems["mix"])
+    require(type(until) is int and 0 < until <= samples, "ISOLATED_UNTIL", f"use a sample number up to {samples}")
+    alone = [e for e in events if e["startSample"] < until]
+    require(alone, "ISOLATED_UNTIL", "no line starts before that sample, so there is no voice to isolate")
+    for name in STEMS[1:]:
+        early = np.flatnonzero(stems[name][:until].any(axis=1))
+        require(not early.size, name, f"starts at sample {early[0] if early.size else 0}, "
+                f"but this film asks for voices alone until {until}")
+    silent = np.ones(until, bool)
+    silent[max(0, until - GUARD) :] = False
+    for e in alone:
+        silent[max(0, e["startSample"] - GUARD) : e["endSample"] + GUARD] = False
+    result = dict(until=until, lines=[e["id"] for e in alone], silentSamples=int(silent.sum()))
+    first, later = alone[0], next((e for e in events if e["startSample"] >= until), None)
+    for name, track in (("pcm", stems["mix"].astype(float) / 2**31), ("aac", decoded)):
+        if track is None:
+            continue
+        require(not track[:until][silent].any(), name, f"something besides the voices sounds before sample {until}")
+        result[name] = dict(first=db(track[first["startSample"] : first["endSample"]]),
+                            later=db(track[later["startSample"] : later["endSample"]]) if later else None)
     return result
 
 
@@ -175,7 +172,7 @@ def internal_quiet_ms(energy):
     return int(max(0, np.diff(active).max(initial=1) - 1) * 10)
 
 
-def listen(movie, events, samples, dest, *, candidate=False):
+def listen(movie, events, samples, dest):
     import craft
 
     x = decode(movie, samples)
@@ -245,8 +242,8 @@ def listen(movie, events, samples, dest, *, candidate=False):
         wordsMatch=words(heard[0]) == words(" ".join(e["text"] for e in events)),
         inspect=[r["id"] for r in rows if not r["wordsMatch"] or r["correlation"] < 0.90],
     )
-    if candidate or hasattr(craft, "ISOLATED_UNTIL"):
-        report["boundary"] = boundary(events, x, 96000 if candidate else craft.ISOLATED_UNTIL)
+    if hasattr(craft, "ISOLATED_UNTIL"):
+        report["isolated"] = isolated(events, verify(events, samples), x)
     if spoken is not None and pauses is not None:
         require(
             spoken - pauses > getattr(craft, "MIN_SEPARATION_DB", 10), movie, "speech versus pause level"

@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import traceback
 
 import numpy as np
 
@@ -69,6 +70,8 @@ def dependencies():
     import blocking
     import readings
     paths = set()
+    require((HERE / "approved.json").is_file(), "approved.json",
+            f"lock the takes first with corner build {HERE.name.removeprefix('part')} approve")
     approved = read(HERE / "approved.json")
     require(isinstance(approved, dict), "approved.json", "lock the takes before prep")
     for key, take in approved.items():
@@ -331,6 +334,18 @@ def inspect(mode, key=None):
     return dict(frames=board["frames"], cuts={s["id"]: s["start"] for s in board["shots"]}, beats=beats)
 
 
+def explain(exc):
+    """Name the episode file and line behind an error whose own text says too little."""
+    text = str(exc) or "check the take lock and episode assertions"
+    frames = traceback.extract_tb(exc.__traceback__)
+    if frames and frames[-1].name == "require":
+        return text
+    own = [f for f in frames if Path(f.filename).resolve().is_relative_to(HERE.resolve())]
+    if own:
+        return f"{Path(own[-1].filename).name}:{own[-1].lineno} in {own[-1].name}: {type(exc).__name__} {text}"
+    return f"{type(exc).__name__} {text}" if isinstance(exc, (KeyError, IndexError, AssertionError)) else text
+
+
 def main(mode="compile", *args):
     try:
         if mode in ("check", "shot", "actor"):
@@ -364,5 +379,5 @@ def main(mode="compile", *args):
             raise ValueError(f"unknown direction mode {mode}")
     except (ValueError, KeyError, OSError, AssertionError, ImportError, TypeError, IndexError,
             ArithmeticError, subprocess.SubprocessError) as exc:
-        print(f"FAIL direction: {exc or 'check the take lock and episode assertions'}", file=sys.stderr)
+        print(f"FAIL direction: {explain(exc)}", file=sys.stderr)
         raise SystemExit(1)

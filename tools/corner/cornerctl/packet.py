@@ -126,11 +126,12 @@ def _coverage(layout):
     figures = clearance.get('figures') or {}
     return dict(
         matched=sorted(map(int, matched['frames'])),
+        held=checks.get('intentional_holds') or [], still=matched.get('still') or [],
         poses=report('poses/validation.json')['poses'],
         eyes={shot: len(rows) for shot, rows in (eyes.get('measurements') or {}).items()},
         lips={line: row['samples'] for line, row in lips.items()},
         unseen_faces=acting.get('hidden') or {},
-        offscreen_lines=checks.get('offscreen_lines') or [],
+        offscreen_lines=[line for line in checks.get('offscreen_lines') or [] if line not in lips],
         sight_targets=len(report('sightlines.json').get('samples') or []),
         clearance=dict(frames=clearance.get('frames', 0), pairs=clearance.get('pairs', 0),
                        figures={name: row['frames'] for name, row in figures.items()},
@@ -188,6 +189,11 @@ def _since(old, total):
 def _covered(facts):
     clear = facts['clearance']
     lines = [f'{len(facts["matched"])} frames of the movie matched a fresh render: {_numbers(facts["matched"])}.',
+             *(f'{row["shot"]} holds still on purpose from frame {row["start"]} to {row["end"]}: '
+               f'{str(row["why"]).rstrip(".")}.' for row in facts['held']),
+             *([f'Still stretches compared with fresh renders, which are just as still: '
+                + ', '.join(f'{row["shot"]} {row["start"]} to {row["end"]}' for row in facts['still']) + '.']
+               if facts['still'] else []),
              f'{facts["poses"]} poses were opened in Blender.',
              'Eyes were measured in ' + (', '.join(f'{k} ({v} frames)' for k, v in facts['eyes'].items()) or 'no shot') + '.',
              'Lips were compared with the sound for ' + (', '.join(facts['lips']) or 'no line') + '.',
@@ -220,7 +226,7 @@ def render(data):
     def bullets(rows, empty):
         return [f'- {row}' for row in rows] or [empty]
 
-    lines = [f'# Part {data["episode"]} • {data["title"]} • review packet', '',
+    lines = [f'# Part {data["episode"]} • {data["title"] or "no title yet"} • review packet', '',
              'Corner wrote this page from the checked movie. Do not edit it.',
              f'The filmmaker\'s own view is in {NOTES}, under the same SHA-256.', '',
              '## The movie', f'`{film["path"]}`', f'SHA-256 `{film["sha256"]}`',

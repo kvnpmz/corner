@@ -27,18 +27,38 @@ def git(project, *args, env=None):
     return result.stdout.strip()
 
 
+def settled(project, names, approved):
+    """Refuse files that differ from the commit, and say which step settles each kind."""
+    def listed(group):
+        return ", ".join(group[:3]) + (f" and {len(group) - 3} more" if len(group) > 3 else "")
+
+    names = sorted(set(names))
+    if not names:
+        return
+    if approved:
+        raise GuardError(f"changed since the approval: {listed(names)}. Stop and report it, "
+                         "the approval covers only the sources of the approved movie")
+    own = [name for name in names if name.startswith(project.part_rel + "/")]
+    shared = [name for name in names if name not in own]
+    steps = [f"commit these shared files yourself, corner prepare never does: {listed(shared)}"] if shared else []
+    if own:
+        steps.append(f"run corner prepare {project.n}, which commits {listed(own)}")
+    raise GuardError(". ".join(steps))
+
+
 def revision(project, approved=None):
     head = git(project, "rev-parse", "--verify", "HEAD")
     sources = ["engine", "kit", project.part_rel, "library", f":!{project.part_rel}/EPISODE.md"]
-    if (git(project, "diff", "--name-only", approved or head, "--", *sources)
-            or git(project, "ls-files", "--others", "--exclude-standard", "--", *sources)
-            or git(project, "diff", "--cached", "--name-only", "--", project.part_rel)
-            or not git(project, "ls-files", "--", project.part_rel)):
-        raise GuardError("commit the episode sources before release")
+    required = [f"{project.part_rel}/{name}" for name in
+                ("candidate.srt", "contract.toml", "direction.json", "prepared.json", "SCRIPT.md")]
+    known = git(project, "ls-files", "--", *required).splitlines()
+    settled(project, [
+        *git(project, "diff", "--relative", "--name-only", approved or head, "--", *sources).splitlines(),
+        *git(project, "ls-files", "--others", "--exclude-standard", "--", *sources).splitlines(),
+        *git(project, "diff", "--relative", "--cached", "--name-only", "--", project.part_rel).splitlines(),
+        *(name for name in required if name not in known)], approved)
     if approved:
         git(project,'merge-base','--is-ancestor',approved,head)
-    for name in ('candidate.srt','contract.toml','direction.json','prepared.json','SCRIPT.md'):
-        git(project,'ls-files','--error-unmatch','--',project.part_rel+'/'+name)
     from cornerctl.inputs import tooling
     from cornerctl.contracts import local, read, sha
     base=project.root.parent
@@ -46,19 +66,17 @@ def revision(project, approved=None):
         raise GuardError('source checkout must include shared tooling')
     receipt=json.loads(read(project.layout.next/'direction.json'))
     if receipt['tooling']!=tooling():
-        raise GuardError('changed tools since prep')
+        raise GuardError("Corner's own tools changed since the approval, stop and report it" if approved else
+                         f"Corner's own tools changed since the last preparation, run corner prepare {project.n}")
     files={'tools/'+name:value for name,value in receipt['tooling'].items()}
     files.update({project.root.name+'/'+name:entry['sha256'] for name,entry in receipt['recovery'].items()
                   if entry['storage']=='git'})
     source=approved or head
-    tracked = git(project, '-C', str(base), 'ls-tree', '-rz', '--name-only', source, '--', *files)
-    if set(tracked.rstrip('\0').split('\0')) != set(files):
-        raise GuardError('uncommitted production input in episode or shared tooling')
-    if git(project, '-C', str(base), 'diff', '--name-only', source, '--', *files):
-        raise GuardError('uncommitted production input in episode or shared tooling')
-    for name,wanted in files.items():
-        if sha(read(local(base,name))) != wanted:
-            raise GuardError('uncommitted production input '+name)
+    tracked = set(git(project, '-C', str(base), 'ls-tree', '-rz', '--name-only', source, '--', *files).split('\0'))
+    settled(project, [name.removeprefix(project.root.name+'/') for name in (
+        *(name for name in files if name not in tracked),
+        *git(project, '-C', str(base), 'diff', '--name-only', source, '--', *files).splitlines(),
+        *(name for name,wanted in files.items() if sha(read(local(base,name))) != wanted))], approved)
     return approved or head
 
 

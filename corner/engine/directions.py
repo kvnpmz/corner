@@ -54,6 +54,16 @@ def action_rows(items):
     return rows
 
 
+def declared_hold(key, shot):
+    """A picture kept still on purpose, with the reason. It covers the shot or a named part of it."""
+    hold = shot["hold"]
+    if isinstance(hold, str):
+        hold = {"why": hold}
+    fields(hold, "why from to", f"{key} hold")
+    require(isinstance(hold.get("why"), str) and hold["why"].strip(), f"{key} hold", "say why the picture stays still")
+    return hold["why"].strip(), hold.get("from", f"shot.{key}.start"), hold.get("to", f"shot.{key}.end")
+
+
 class EditBoundsError(ValueError):
     """A timing change crossed a fixed cut or the limits of the scene."""
 
@@ -87,13 +97,16 @@ def resolve(scene, events, columns=COLUMNS):
                 and 0 <= event["start"] < event["end"], k, "reconform the locked take")
     following = [f"shot.{key}.start" for key in list(shots)[1:]] + ["end"]
     for (k, shot), after in zip(shots.items(), following, strict=True):
-        fields(shot, "id at camera visible action set", k)
+        fields(shot, "id at camera visible action set hold", k)
         visible = shot.get("visible")
         require(isinstance(visible, list) and all(identifier(a) and a in actors for a in visible)
                 and len(set(visible)) == len(visible), k, "list visible actor IDs once each")
         require(identifier(shot.get("camera")) and shot["camera"] in cameras, k, "choose a named camera")
         graph[f"shot.{k}.start"] = (shot.get("at"), 0)
         graph[f"shot.{k}.end"] = (after, 0)
+        if "hold" in shot:
+            _, begin, finish = declared_hold(k, shot)
+            graph[f"shot.{k}.hold.start"], graph[f"shot.{k}.hold.end"] = (begin, 0), (finish, 0)
     specs = {}
     for k, cue in cues.items():
         actor = cue.get("actor")
@@ -145,6 +158,11 @@ def resolve(scene, events, columns=COLUMNS):
         board["shots"].append(dict(id=k, start=a, end=b, duration=b-a, camera=shot["camera"],
             visible=shot["visible"], action=shot.get("action", ""), set=shot.get("set", ""),
             lines=[e["id"] for e in present], speakers=who, offscreen=sorted(set(who)-set(shot["visible"]))))
+        if "hold" in shot:
+            first, last = marks[f"shot.{k}.hold.start"], marks[f"shot.{k}.hold.end"]
+            if not a <= first < last <= b:
+                raise EditBoundsError(f"{k} hold: keep [{first},{last}) inside its shot [{a},{b})")
+            board["shots"][-1]["hold"] = dict(start=first, end=last, why=declared_hold(k, shot)[0])
     beats = {}
     for k, cue in cues.items():
         a, t, b = (marks[f"cue.{k}.{x}"] for x in ("start", "peak", "end"))

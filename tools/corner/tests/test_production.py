@@ -324,8 +324,54 @@ class Studio(unittest.TestCase):
         wavfile.write("episodes/part18/audio/music.wav", 44100, s.stems["music"])
         with self.assertRaisesRegex(ValueError, "invalid rate"):
             soundstage.verify(events, s.samples)
-        with self.assertRaisesRegex(ValueError, "one word"):
-            soundstage.boundary([dict(id="bad", text="Two words"), {}], None, 96000)
+
+    def mixed(self, design):
+        """One late line of dialogue in a second of sound, rendered through the real session."""
+        with patch.object(sound, "hear", return_value=["hello", "hello"]):
+            voicebank.audition()
+        self.row["sample"] = 9000
+        self.spec()
+        events = voicebank.conform(True)
+        session = soundstage.Session(events, 30)
+        session.render(types.SimpleNamespace(design=design))
+        return events, soundstage.verify(events, session.samples)
+
+    def test_films_open_however_they_like(self):
+        rumble = 0.01 * np.sin(np.arange(48000) / 40).astype("f")
+        events, stems = self.mixed(lambda s: s.add("music", rumble, db=-45))
+        decoded = stems["mix"].astype(float) / 2**31
+        self.assertIsNone(soundstage.isolated(events, stems, decoded))
+        movie = Path("movie.mp4")
+        movie.write_bytes(b"movie")
+        with (patch.object(soundstage, "decode", return_value=decoded),
+              patch.object(sound, "hear", return_value=["hello", "hello"])):
+            report, _ = soundstage.listen(movie, events, 48000, Path("checks"))
+            self.assertNotIn("isolated", report)
+            self.craft.ISOLATED_UNTIL = 30000
+            with self.assertRaisesRegex(ValueError, "music: starts at sample .*voices alone until 30000"):
+                soundstage.listen(movie, events, 48000, Path("checks"))
+        del self.craft.ISOLATED_UNTIL
+        with patch.object(soundstage, "decode", return_value=decoded):
+            report, _ = soundstage.listen(movie, [], 48000, Path("checks"))
+        self.assertEqual((report["lines"], report["spoken"], report["inspect"]), ([], None, []))
+
+    def test_an_isolated_opening_is_checked_when_asked(self):
+        events, stems = self.mixed(lambda s: s.add("music", np.full(12000, 0.01, "f"), frame=20, db=-30))
+        decoded = stems["mix"].astype(float) / 2**31
+        self.craft.ISOLATED_UNTIL = 32000
+        result = soundstage.isolated(events, stems, decoded)
+        self.assertEqual((result["lines"], result["until"]), (["hello"], 32000))
+        self.assertGreater(result["silentSamples"], 15000)
+        self.assertIsNone(result["aac"]["later"])
+        dirty = decoded.copy()
+        dirty[25000] = 0.01
+        with self.assertRaisesRegex(ValueError, "aac: something besides the voices"):
+            soundstage.isolated(events, stems, dirty)
+        for until, message in ((40000, "music: starts at sample 3200"), (5000, "no line starts"),
+                               (2.5, "sample number"), (99999, "sample number")):
+            self.craft.ISOLATED_UNTIL = until
+            with self.subTest(until=until), self.assertRaisesRegex(ValueError, message):
+                soundstage.isolated(events, stems)
 
     def test_seek_requires_exact_repeat_and_input_stability(self):
         a = np.zeros((2, 3, 3), "u1")

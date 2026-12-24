@@ -179,6 +179,8 @@ def audition():
 
 def conform(approve=False):
     choices = lines()
+    part = HERE.name.removeprefix("part")
+    require(OPTIONS.is_file(), OPTIONS, f"nothing has been auditioned, run corner build {part} voices first")
     options = read(OPTIONS)
     require(choices.keys() == options.keys(), SPEC, "rerun voices")
     events, lock, reasons, voices = [], {}, {}, {}

@@ -20,7 +20,8 @@ DATA = dict(
                     difference=dict(LUFS=-.7, dBTP=0, max_lag_samples=0, min_correlation=.0001)),
     previous=dict(path='episodes/part26/versions/x.mp4', sha256=OLD, changed_frames=12, changed_shots=['wide'],
                   removed_tail=0, ranges=[[3, 15]], previous_frames=1530, audio_changed=True),
-    coverage=dict(matched=[0, 15, 1529], poses=8, eyes={'wide': 40}, lips={'burn': 9}, unseen_faces={'street': 'Too far.'},
+    coverage=dict(matched=[0, 15, 1529], held=[dict(shot='wide', start=40, end=90, why='nobody answers.')],
+                  still=[dict(shot='wide', start=42, end=88, compared=[42, 87], sceneChange=.2)], poses=8, eyes={'wide': 40}, lips={'burn': 9}, unseen_faces={'street': 'Too far.'},
                   offscreen_lines=['ooh'], sight_targets=0,
                   clearance=dict(frames=1530, pairs=60, figures={'M': 1500}, not_measured={'cat': 'test_cat.py'})))
 
@@ -37,6 +38,9 @@ class PageTests(unittest.TestCase):
         self.assertIn('12 frames differ in shots wide, the sound changed', parts['Beside other cuts'])
         self.assertIn('engine-check: shot wide holds still', parts['Still open'])
         self.assertIn('heard as "Feel the bird." (transcript differs)', parts['Lines to listen to'])
+        looked = parts['What the checks looked at']
+        self.assertIn('wide holds still on purpose from frame 40 to 90: nobody answers.\n', looked)
+        self.assertIn('Still stretches compared with fresh renders, which are just as still: wide 42 to 88.', looked)
         gaps = parts['What they did not']
         for says in ('street: Too far.', 'ooh', 'cat was left out of the clipping check: test_cat.py', 'No sight targets',
                      'judgments. No check makes them'):

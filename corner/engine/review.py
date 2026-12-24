@@ -8,6 +8,11 @@ import subprocess as sp
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+if __package__:
+    from . import stillness
+else:
+    import stillness
+
 
 def read(path):
     return json.loads(path.read_text())
@@ -80,7 +85,7 @@ def native(o):
 
 
 def scan(o):
-    w, h = 180, 320
+    w, h = stillness.SIZE
     cmd = [
         "ffmpeg",
         "-v",
@@ -102,6 +107,7 @@ def scan(o):
     ]
     images = []
     values = np.empty((o.count, 6))
+    still = stillness.Runs(o.cuts)
     with sp.Popen(cmd, stdout=sp.PIPE) as proc:
         previous = None
         for f in range(o.count):
@@ -110,12 +116,14 @@ def scan(o):
                 raise ValueError(f"Incomplete picture at frame {f}")
             im = Image.frombytes("RGB", (w, h), block)
             images.append(im)
-            y = np.asarray(im.convert("L", (0.2126, 0.7152, 0.0722, 0)), dtype=np.int16)
+            y = stillness.luma(im)
+            still.add(f, y)
             motion = 0 if previous is None else np.abs(y - previous).mean()
             values[f] = f, y.mean(), y.std(), motion, (y < 8).mean(), (y > 245).mean()
             previous = y
         if proc.stdout.read(1) or proc.wait():
             raise ValueError("Extra frame or failed video decode")
+    still.close(o.count)
     np.savetxt(
         o.out / "master.csv",
         values,
@@ -123,7 +131,7 @@ def scan(o):
         fmt=["%d"] + ["%.6f"] * 5,
         header="frame,mean,contrast,motion,near_black,near_white",
     )
-    return images, values
+    return images, values, still.found
 
 
 def extrema(values, cuts):
@@ -139,7 +147,8 @@ def extrema(values, cuts):
 
 
 def review(o):
-    images, values = scan(o)
+    """Write the review pages. Return the frame measurements, the still runs and the small frames."""
+    images, values, still = scan(o)
     shots = o.board["shots"]
     book = {}
     bold = "/usr/share/fonts/TTF/DejaVuSansCondensed-Bold.ttf"
@@ -261,7 +270,7 @@ def review(o):
     grid("acting", "VISIBLE PERFORMANCE EXTREMES", moments, 5, 5, 153)
     write(o.out / "pages.json", book)
     print(f"{o.count} frames sampled for exposure, {len(book)} review pages at {o.out} and {o.contact}")
-    return values
+    return values, still, images
 
 
 if __name__ == "__main__":

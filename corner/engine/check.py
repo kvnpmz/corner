@@ -13,13 +13,20 @@ from scipy.io import wavfile
 from scipy.signal import correlate
 
 if __package__:
+    from . import stillness
     from .review import arguments, extrema, read, review, write
 else:
+    import stillness
     from review import arguments, extrema, read, review, write
 
 
 FPS, RATE = 30, 48000
 STEP = RATE // FPS
+FROZEN = 3 * stillness.VISIBLE
+MEANING = dict(
+    near_freeze_ranges="the camera is directed to move but the picture never changes in frames",
+    unexpected_duplicates="the camera is directed to move but these frames repeat the one before",
+)
 
 
 def require(ok, detail):
@@ -298,21 +305,52 @@ def decode(o):
     return hashes, dict(full_decode="pass", integrated_LUFS=loudness, true_peak_dBTP=peak)
 
 
-def picture(o, data, hashes):
+def held(shot, a, b):
+    """Parts of [a, b) that the shot's declared hold does not explain."""
+    hold = shot.get("hold")
+    if not hold:
+        return [(a, b)]
+    return [(x, y) for x, y in ((a, min(b, hold["start"])), (max(a, hold["end"]), b)) if x < y]
+
+
+def quiet(o, runs, images, duplicates):
+    """Sort still stretches into declared, undeclared and frozen while the camera was directed to move."""
+    cameras = [row[1:] for row in read(o.episode / "cameras.json")["frames"]]
+    frozen, repeats, unexplained = [], [], []
+    for start, end in runs:
+        shot = next(s for s in o.board["shots"] if s["start"] <= start < s["end"])
+        for a, b in held(shot, start, end):
+            if b - a < stillness.SHORTEST:
+                continue
+            if stillness.camera_change(stillness.luma(images[a]), cameras[a], cameras[b - 1]) >= FROZEN:
+                frozen.append([a, b])
+            elif b - a >= stillness.NOTICEABLE:
+                unexplained.append(dict(shot=str(shot["id"]), start=a, end=b))
+    for f in np.flatnonzero(duplicates).tolist():
+        shot = next(s for s in o.board["shots"] if s["start"] <= f < s["end"])
+        if (f > shot["start"] and held(shot, f, f + 1) and stillness.camera_change(
+                stillness.luma(images[f - 1]), cameras[f - 1], cameras[f]) >= FROZEN):
+            repeats.append(f)
+    return frozen, repeats, unexplained
+
+
+def notice(o, row):
+    """One warning a filmmaker can act on: what, where, and how to look at it."""
+    a, b = row["start"], row["end"]
+    movie = f" --movie {o.movie.resolve().relative_to(o.root.resolve())}" if o.draft else ""
+    return (f"WARN {row['shot']} stands still for {(b - a) / FPS:.1f} s, frames {a} to {b}. "
+            'If that is meant, give the shot a "hold" reason. '
+            f"See corner review {o.ep.removeprefix('part')} --frames {a}:{b}:{max(1, -(-(b - a) // 12))} --sheet{movie}")
+
+
+def picture(o, seen, hashes):
+    data, runs, images = seen
     body = np.ones(o.count, dtype=bool)
     body[o.cuts] = False
-    holds = np.zeros(o.count, dtype=bool)
-    for s in o.board["shots"]:
-        if s.get("hold"):
-            holds[s["start"] + 1 : s["end"]] = True
     duplicates = np.r_[False, np.equal(hashes[:-1], hashes[1:])]
-    static = [r for r in spans((data[:, 3] < 0.1) & body & ~holds) if r[1] - r[0] >= FPS // 3]
-    watch = []
-    if o.draft:
-        watch = [r for r in spans((data[:, 3] < 0.15) & body & ~holds)
-                 if r[1] - r[0] >= FPS // 3 and not any(r[0] <= a < r[1] for a, _ in static)]
-        if watch:
-            print("WARN workprint low motion, inspect for candidate near-freeze", watch, flush=True)
+    frozen, repeats, unexplained = quiet(o, runs, images, duplicates)
+    for row in unexplained:
+        print(notice(o, row), flush=True)
     return dict(
         luma_measurement="180x320 RGB downsample, Rec.709 coefficients, every frame",
         duplicate_test="Adjacent Murmur3 hashes of full decoded YUV frames",
@@ -322,12 +360,13 @@ def picture(o, data, hashes):
         brightest=int(data[:, 1].argmax()),
         suspect_exposure=np.flatnonzero((data[:, 2] <= 12) | (data[:, 4:6].max(1) > 0.6)).tolist(),
         large_changes=np.flatnonzero(body & (data[:, 3] > 25)).tolist(),
-        intentional_holds=spans(holds),
+        intentional_holds=[dict(s["hold"], shot=str(s["id"])) for s in o.board["shots"] if s.get("hold")],
         duplicate_frames=np.flatnonzero(duplicates).tolist(),
-        unexpected_duplicates=np.flatnonzero(duplicates & ~holds).tolist(),
+        unexpected_duplicates=repeats,
         zero_motion_noncut_frames=int(((data[:, 3] == 0) & body).sum()),
-        near_freeze_ranges=static,
-        low_motion_watch=watch,
+        still_ranges=[list(r) for r in runs],
+        undeclared_stills=unexplained,
+        near_freeze_ranges=frozen,
     )
 
 
@@ -408,7 +447,7 @@ def verify(o):
         elif failure == "PCM to AAC synchronization":
             detail = results["sync_windows"]
         else:
-            detail = results[failure]
+            detail = " ".join(filter(None, (MEANING.get(failure), str(results[failure]))))
         print("FAIL", failure, detail, flush=True)
     require(not failures, f"Inspect {report} for {failures}")
 

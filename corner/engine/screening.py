@@ -11,6 +11,7 @@ from PIL import Image
 import directed
 from directions import read, require
 import sound
+import stillness
 
 CHECKS = (current() / "checks")
 EARLY = (current() / "work/early/night")
@@ -231,6 +232,26 @@ def early(play, craft):
     return warnings
 
 
+def repeated(checks, most=24):
+    """Exact repeats outside the still runs, thinned evenly when there are many."""
+    loose = [f for f in checks["duplicate_frames"] if not any(a < f < b for a, b in checks["still_ranges"])]
+    return loose if len(loose) <= most else [loose[int(i)] for i in np.linspace(0, len(loose) - 1, most)]
+
+
+def moving(play, still, seen, fresh):
+    """Fail where fresh renders move and the finished movie does not. A declared hold excuses nothing here."""
+    rows = []
+    for a, b in still:
+        frames = stillness.moments(a, b)
+        for f in frames[1:]:
+            missed = stillness.lost((fresh[a], fresh[f]), (seen[a], seen[f]))
+            require(missed is None, f"frames {a} to {f}",
+                    f"the scene moves in shot {play.cut[a]['id']} and the movie stands still, render it again")
+        scene = max(float(stillness.change(fresh[a], fresh[f]).max()) for f in frames)
+        rows.append(dict(shot=play.cut[a]["id"], start=a, end=b, compared=frames, sceneChange=round(scene, 2)))
+    return rows
+
+
 def review(play, movie, audio):
     import craft
 
@@ -250,7 +271,9 @@ def review(play, movie, audio):
     before = workprint(play)
     fast = checks["noncut_extrema_frame_value"]["motion"][1][0]
     edges = {f for s in play.shots for f in (s["start"], s["end"] - 1)}
-    refs = {0, play.N - 1, fast, *(s["start"] for s in play.shots), *getattr(craft, "MATCH", ())}
+    still = [*checks["still_ranges"], *([f - 1, f + 1] for f in repeated(checks))]
+    probes = {f for a, b in still for f in stillness.moments(a, b)}
+    refs = {0, play.N - 1, fast, *(s["start"] for s in play.shots), *getattr(craft, "MATCH", ()), *probes}
     hidden = getattr(craft, "HIDDEN", {})
     principals = getattr(craft, "PRINCIPAL", {})
     ids = {s["id"] for s in play.shots}
@@ -268,7 +291,7 @@ def review(play, movie, audio):
                 if e["speaker"] in s["visible"] and s["start"] < e["end"] and e["start"] < s["end"]
             )
     traces = {e["id"]: [] for e in play.events}
-    matched, samples = {}, {}
+    matched, samples, seen, fresh = {}, {}, {}, {}
     mouths, pairs, comparison = [], [], []
     rms = np.sqrt((audio.mean(1).astype(float).reshape(-1, 1600) ** 2).mean(1))
     detail = (current() / "work/detail")
@@ -293,7 +316,10 @@ def review(play, movie, audio):
         if f in refs or f in edges or abs(f - fast) <= 1:
             im.save(detail / f"full_{f:04}.png")
         if f in refs:
-            delta = np.abs(np.asarray(im, float) - np.asarray(play.render(f)))
+            live = play.render(f)
+            if f in probes:
+                seen[f], fresh[f] = stillness.luma(im), stillness.luma(live)
+            delta = np.abs(np.asarray(im, float) - np.asarray(live))
             matched[f] = dict(meanRGB=float(delta.mean()), p99=float(np.percentile(delta, 99)))
             require(delta.mean() < 5, f, "live reference differs from encode")
         if key in hidden:
@@ -317,6 +343,7 @@ def review(play, movie, audio):
                 dark = int(np.sum(np.asarray(crop.convert("L")) < 39))
                 traces[e["id"]].append([f, a["talk"], float(rms[f]), dark])
     require(matched.keys() == refs, "matched", "missing reference frames")
+    stood = moving(play, still, seen, fresh)
     panel(comparison, CHECKS / "workprint-look.jpg", 270, 480, 4)
     panel(mouths, CHECKS / "mouths.jpg", 132, 68)
     panel(pairs, CHECKS / "eye-pairs.png", 160, 46, 6)
@@ -349,7 +376,7 @@ def review(play, movie, audio):
             columns=["frame", "talk", "decodedRMS", "darkPixels"],
         ),
         eyes=dict(shots=eye_stats(samples, craft), measurements=samples),
-        matched=dict(frames=matched, fastest=fast, edges=sorted(edges)),
+        matched=dict(frames=matched, fastest=fast, edges=sorted(edges), still=stood),
         sightlines=dict(samples=sights, unit="degrees"),
     )
     if hasattr(craft, "review"):

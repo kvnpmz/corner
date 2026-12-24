@@ -293,6 +293,13 @@ class DirectCLI(CornerTestCase):
         self.assertEqual((other/"note").read_text(), "unstaged")
         names = git("diff", "--name-only", before, "HEAD").splitlines()
         self.assertTrue(names and all(x.startswith("project/episodes/part18/") for x in names))
+        shared = self.project/"engine/gestures.py"
+        shared.write_text(shared.read_text() + "\n")
+        result = self.run_cli("prepare", 18, "--wait", 60, timeout=70)
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("commit these shared files yourself, corner prepare never does: engine/gestures.py", result.stdout)
+        git("checkout", "--", "project/engine/gestures.py")
+        head = git("rev-parse", "HEAD")
         (self.ep/"mix.py").write_text("# staged\n")
         git("add", "project/episodes/part18/mix.py")
         self.assertIn("resolve staged", self.run_cli("prepare", 18).stdout)
@@ -346,6 +353,17 @@ class DirectCLI(CornerTestCase):
         (self.ep/'cues.json').write_text('{"version":1,"version":2}')
         self.assertIn('duplicate',finished('direct',18,'compile').stdout)
         self.assertEqual({k:(self.ep/k).read_bytes() for k in original},original)
+
+    def test_errors_name_the_missing_step_or_the_episode_file(self):
+        self.fixture()
+        lock = (self.ep/'approved.json').read_bytes()
+        (self.ep/'approved.json').unlink()
+        proc = self.run_cli('direct', 18, 'check')
+        self.assertEqual(proc.returncode, 1, proc.stdout)
+        self.assertIn('lock the takes first with corner build 18 approve', proc.stdout)
+        (self.ep/'approved.json').write_bytes(lock)
+        (self.ep/'blocking.py').write_text('def base(actor, frame, events, speech):\n    return {"m": 1}[actor]\n')
+        self.assertIn("blocking.py:2 in base: KeyError 'M'", self.run_cli('direct', 18, 'check').stdout)
 
     def test_prep_capture_and_release_drift(self):
         self.fixture()
@@ -460,13 +478,14 @@ class DirectCLI(CornerTestCase):
         self.assertEqual(read(self.ep/'shots.json')['frames'],54)
         self.assertIn('00:00:00,333', (self.ep/'candidate.srt').read_text())
 
-    def test_new_episode_has_both_checks_and_kickoff(self):
-        for name in ('produce','iterate'):
-            proc, data = self.run_json('prompt',name,18,*(['--notes','look'] if name=='iterate' else []))
-            self.assertEqual(proc.returncode,0,proc.stdout)
-            self.assertIn('episodes/part18/cues.json',data['prompt'])
-            self.assertIn('movie pipeline',data['prompt'])
-            self.assertIn('SHA-256',data['prompt'])
+    def test_new_episode_has_both_checks_and_waits_for_its_brief(self):
+        proc, data = self.run_json('prompt','iterate',18,'--notes','look')
+        self.assertEqual(proc.returncode,0,proc.stdout)
+        self.assertIn('episodes/part18',data['prompt'])
+        self.assertIn('SHA-256',data['prompt'])
+        proc, data = self.run_json('prompt','produce',18)
+        self.assertEqual(proc.returncode,3,proc.stdout)
+        self.assertIn('restore episodes/part18/PROMPT.md',data['errors'][0])
         proc, plan = self.run_json('verify',18,'--dry-run')
         self.assertEqual(proc.returncode,0,proc.stdout)
         names = {s['name'] for s in plan['plan']}
