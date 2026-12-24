@@ -55,7 +55,7 @@ A finished release has copied the approved movie to `films/partN.mp4` without ch
 * **Run the same command again.** It rejoins a job that is still running, and it reuses finished work that is still valid.
 * **If you lost your place**, `corner status N --resume` shows where the episode stands. `corner status N` always names the next step.
 * **If you don't understand an error**, `corner explain "the message"` gives the cause and the repair for a known failure.
-* **Fix the cause.** Don't hand-edit anything Corner wrote as proof, such as a SHA-256 file, the review packet, an approval or a release record, and don't skip or loosen a check to get past it.
+* **Fix the cause.** Don't hand-edit anything Corner wrote as proof, such as a SHA-256 file, the review packet, an approval or a release record. Don't skip or loosen a check to get past it.
 * **Don't make the film worse to please a check.** Some checks have a setting that says "this is on purpose", listed under [extra checks](DIRECTING.md#extra-checks). If there isn't one, tell the owner what the check wants and what it would cost the film.
 * **Stop and tell the owner** if the approved SHA-256 doesn't match, if something the brief names is missing, or if the film is blocked by something you aren't allowed to change.
 
@@ -65,7 +65,7 @@ A finished release has copied the approved movie to `films/partN.mp4` without ch
 |---|---|
 | each job works only in the episode you name, and two jobs never write to the same episode at once | whether the film is funny, moving or clear |
 | the review movie was built from your current sources, voices and sound, and an outdated one is refused | whether a movement looks natural or a pause feels right |
-| every frame decodes, and the length, size, loudness and sync are within limits | whether the mix works on a phone speaker |
+| the file plays from the first frame to the last, and its length, size, loudness and sync are within limits | whether the mix works on a phone speaker |
 | costumes and shoes are checked on every frame, along with every pair of things you asked it to keep apart | whether a hand really holds a prop you never told it about |
 | every line is transcribed, and suspicious ones are listed | whether a line sounds human or well acted |
 | the released file is the approved file, byte for byte | whether the owner likes it |
