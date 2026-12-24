@@ -1,18 +1,17 @@
-# Waiting to be deleted
+# Waiting for review
 
-Nothing here is needed to make, check, look up or restore a film. No film, command or check depends on it, and nothing empties it. Deleting it, or any part of it, is up to the owner.
+The owner decides what to delete. Nothing empties this folder automatically.
 
-**Finding a file.** What was `archive/X` is at `discard/X`. Anything from elsewhere in the workspace keeps its whole path. Each move is listed in [archive/moves](../archive/moves/), in the files that start with `discard-`.
+## What remains
 
-**Putting everything from one list back.** Run `/workspace/venv/bin/python3 tools/move.py --undo archive/moves/discard-archive.tsv` from `/workspace`. Add `--dry-run` to see it first.
+The December 5, 7 and 9 folders contain early head and character models, scene tests, voice samples and measurement scripts. Some are the only known copies. Keep these experiments until the owner decides whether to give them up.
 
-| Folder | What it was |
-|---|---|
-| `corner/partN` | What a release sets aside: `work/`, pose meshes, Python caches and further copies of the finished film. `checks/delivery.json` in that film's archive lists each file with its SHA-256 |
-| `corner/early/to_be_deleted` | Caches and leftovers from the first Corner folder, with their own list |
-| `tmp-2026-12-05`, `tmp-2026-12-07-dead`, `tmp-2026-12-09` | Dated scratch: attempts at a character head and a dinner scene, render tests, measuring scripts |
-| `tools-unused` | Copies of public tools that can be downloaded again |
-| `pre-part-16` | Two silent picture passes, whose finished films are in [archive/tactical](../archive/tactical/), and an empty package folder |
-| `tools/corner` | Starter files and benchmarks from before each film had its own folder. Git has them too |
+From Part 26 on, a release may create `corner/partN/` here for temporary work, pose meshes, Python caches and extra copies of the movie. The episode's archived `checks/delivery.json` lists those files and their SHA-256 hashes. The delivered MP4 lives in [corner/films](../corner/films/) and has a separate backup.
 
-Before deleting something, `tools/unique_files.py discard/X` lists what exists nowhere else.
+## December 24 cleanup
+
+The owner approved removing the old Corner caches, two silent video passes, an empty package folder, six public tools, and retired Corner templates and benchmarks. The mixed [tactical films](../archive/tactical/) remain. Git commit `dfc3c36` contains the templates and benchmarks under `tools/corner/`.
+
+The [archive moves](../archive/moves/discard-archive.tsv) and [tool moves](../archive/moves/discard-tools.tsv) record the original paths. Some destinations have since been deleted, so a complete undo is no longer possible.
+
+The six retired downloads were AgentSkills (`83021e2`), Archify (`3dccf81`), arjun988 Blender Skills (upstream `904f095`), CLI-Anything (`34f5195`), Fast Anything (`029942b`) and llmfit for Linux x86-64 (`1.1.22`, musl).

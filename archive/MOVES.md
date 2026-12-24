@@ -2,7 +2,7 @@
 
 All paths are relative to `/workspace/`. Each move used a vacant destination. Restore only if the original path is still free.
 
-On 24 December 2026 the two silent intermediates and `node_modules/` below moved on, from `archive/pre-part-16/` to the same paths in `discard/pre-part-16/`. The list is [discard-archive.tsv](moves/discard-archive.tsv).
+On 24 December 2026 the two silent intermediates and empty `node_modules/` below moved to `discard/pre-part-16/` and were then deleted with the owner's approval. The [move list](moves/discard-archive.tsv) and hashes below are historical. The two finished movies remain in [tactical](tactical/).
 
 ## Phase 2 · Silent tactical intermediates
 
@@ -13,7 +13,7 @@ Both files date to December 4. Each contains one video stream and no audio. The 
 | `films/tactical/clear-a-corner/frames/video_only.mp4` | `archive/pre-part-16/films/tactical/clear-a-corner/frames/video_only.mp4` | The final mix replaced this temporary picture encode. | 37289858 | `033225d789074da1d4b6a8d368ca7094c6993e17ca0be6599e789947aca87e8e` |
 | `films/tactical/explainer/frames/video_only.mp4` | `archive/pre-part-16/films/tactical/explainer/frames/video_only.mp4` | The explainer used this silent pass before adding the master audio. | 5875186 | `522dd842dfb3108adb2b1a5ca8f2f07b07e5eb88fa23c6abd683b9a927836ad0` |
 
-To undo either move, check the archived digest, then run `mv -nT -- NEW OLD` from the workspace with the two paths from its row. Confirm the restored hash. Reverting the log alone cannot move untracked bytes.
+The silent intermediates can no longer be restored from these paths.
 
 ## Phase 3 · Corner tooling
 

@@ -1,6 +1,6 @@
 # Directed playback decision and Four Stars rehearsal
 
-> **A record of tests from December 2026.** How to make a scene today is in [Directing](../../corner/DIRECTING.md). `authoring_cost.py`, `rehearsal.py`, `match.py`, `pipeline_bench.py` and the Four Stars fixture were retired on 24 December 2026. They are in `discard/tools/corner/tests/` and in Git's history, so the commands below no longer run as written.
+> **A record of tests from December 2026.** How to make a scene today is in [Directing](../../corner/DIRECTING.md). The retired scripts and Four Stars fixture are in Git at `dfc3c36` under `tools/corner/tests/`. The commands below no longer run as written.
 
 ## Decision
 
