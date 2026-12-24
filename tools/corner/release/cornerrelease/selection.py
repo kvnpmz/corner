@@ -1,4 +1,4 @@
-"""Commit the approved release, archive its folder and set aside what history does not need. Nothing is deleted."""
+"""Publish the movie locally, commit its card and checks, then archive the episode."""
 
 import itertools
 import os
@@ -94,8 +94,10 @@ def ship(project, verified):
     except RefusedError as exc:
         raise GuardError(str(exc)) from exc
     revision(project, record["approval"]["commit"])
-    targets = layout.film(n), layout.released_card(n), layout.record(n)
+    metadata = layout.released_card(n), layout.record(n)
+    targets = layout.film(n), *metadata
     names = [project.rel(path) for path in targets]
+    tracked = [project.rel(path) for path in metadata]
     if any(project.local(name).exists() for name in names) or git(project, "ls-files", "--", *names):
         raise GuardError("refusing to overwrite a released file")
     destination = layout.archived(n)
@@ -126,19 +128,19 @@ def ship(project, verified):
             raise GuardError(str(exc)) from exc
         base = project.root.parent
         with tempfile.TemporaryDirectory(dir=layout.archive) as temp:
-            paths = [str(p.relative_to(base)) for p in targets]
-            for src, name in zip(targets, paths):
+            paths = [str(p.relative_to(base)) for p in metadata]
+            for src, name in zip(metadata, paths):
                 dst = Path(temp, name)
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
             gitdir = git(project, "rev-parse", "--absolute-git-dir")
-            git(project, "add", "-fN", "--", *names)
+            git(project, "add", "-N", "--", *tracked)
             git(project, "-C", temp, "--git-dir=" + gitdir, "--work-tree=" + temp,
                 "commit", "--only", "-qm", f"Release The Corner Part {n}", "--",
                 str(layout.next.relative_to(base)), *paths)
     except Exception:
-        if not git(project, 'diff', '--cached', '--name-only', 'HEAD', '--', *names):
-            git(project, 'reset', '-q', 'HEAD', '--', *names)
+        if not git(project, 'diff', '--cached', '--name-only', 'HEAD', '--', *tracked):
+            git(project, 'reset', '-q', 'HEAD', '--', *tracked)
         for target in created:
             target.unlink()
         raise
@@ -214,12 +216,18 @@ def boundary(project,step,record):
         os.fsync(f.fileno())
 
 
+def release_commit(project):
+    """The check record binds the release commit to the SHA-256 of the local movie."""
+    return git(project, 'log', '-1', '--format=%H', '--diff-filter=A', '--',
+               project.rel(project.layout.record(project.n)))
+
+
 def finish(project,record):
     from cornerctl import durable
     layout=project.layout
     n=project.n
     durable.verify(layout,n,record)
-    commit=git(project,'log','-1','--format=%H','--diff-filter=A','--',project.rel(layout.film(n)))
+    commit=release_commit(project)
     ref=f'refs/tags/part{n}'
     prior=git(project,'for-each-ref','--format=%(objectname)',ref)
     if not commit or prior and prior!=commit:
@@ -262,7 +270,7 @@ def resume(project,sha):
     n=project.n
     journal=project.root.parent/f'archive/corner-releases/part{n}.jsonl'
     entry=json.loads(journal.read_text().splitlines()[-1])
-    names=[project.rel(p) for p in (layout.film(n),layout.record(n),layout.released_card(n))]
+    names=[project.rel(p) for p in (layout.record(n),layout.released_card(n))]
     if entry['sha'] != sha:
         raise GuardError('release SHA mismatch')
     if entry['step'] in ('prepared', 'published') and not git(project, 'ls-tree', 'HEAD', '--', *names):
@@ -291,7 +299,7 @@ def resume(project,sha):
             or record['approval']['approved_sha256']!=sha):
         raise GuardError('not a matching interrupted release')
     validate(record,n,layout.film(n),project.rel(layout.film(n)))
-    commit=git(project,'log','-1','--format=%H','--diff-filter=A','--',names[0])
+    commit=release_commit(project)
     if not commit or git(project,'ls-tree','HEAD','--',project.part_rel):
         raise GuardError('incomplete or changed release commit')
     for name in names:

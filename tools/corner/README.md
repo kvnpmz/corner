@@ -122,6 +122,8 @@ List everything it reads outside the episode's own code, and use `outputs = []` 
 
 The steps, and who may approve, are in [the rules](../../corner/CONTRACT.md#release).
 
+The approved MP4 stays in `corner/films/` and is backed up separately. The release tag points to the commit with the card and check record. Corner verifies the local movie against the recorded SHA-256 when resuming a delivery.
+
 | Command | What it does |
 |---|---|
 | `corner gate N --sha SHA` | the last check before the owner sees the movie. It confirms the SHA-256, packet, notes and card, and that a release would work. It also names a folder in `checks/` that would put more than 50 MB into the archive. It changes nothing |

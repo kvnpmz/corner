@@ -53,7 +53,7 @@ Only the owner can take an approval back, and only before the film is in `films/
 2. If the release is interrupted, the filmmaking agent runs the same command again. Corner carries on from where it stopped.
 3. The filmmaking agent tells the owner where the film is, its SHA-256 and running time, and what the agent still can't verify.
 
-Corner copies the approved movie to `films/partN.mp4` without changing a byte, adds the movie's facts to its card, commits both with the check record, and moves the episode's folder to `archive/corner/partN/`. Corner sets scratch files aside in `discard/corner/partN/` and deletes nothing. The filmmaking agent has no guide to edit and nothing to commit by hand.
+Corner delivers the approved movie to `films/partN.mp4` without changing a byte. The MP4 stays out of Git and is backed up separately. Corner commits the film card and check record, which include the movie's SHA-256. It moves the episode's folder to `archive/corner/partN/` and sets scratch files aside in `discard/corner/partN/`. The filmmaking agent has no guide to edit and nothing to commit by hand.
 
 ## When something goes wrong
 

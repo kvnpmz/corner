@@ -14,7 +14,7 @@ Where to look things up about finished films. Nothing here tells you how to make
 | where a path on an old card went | [index.json](index.json), which follows every move of Parts 1 to 18 |
 | something else that isn't where it was | [the lists of what was moved](../../archive/README.md#finding-something-that-moved) |
 
-Git keeps the movie, card and measurements. The archive is only on this computer, so it needs its own backup. From Part 26 on, a release also sets its scratch files aside in `discard/corner/partN/`, and no film needs them. A card proves which movie was delivered. It doesn't prove that the movie can be built again.
+Git keeps the film cards and measurements. The MP4s stay out of Git. To recover a movie, restore it from the separate film backup and compare its SHA-256 with the card. The archive needs its own backup. From Part 26 on, a release also sets its scratch files aside in `discard/corner/partN/`. A card identifies the delivered movie but cannot guarantee a rebuild.
 
 ## What survives of each film
 

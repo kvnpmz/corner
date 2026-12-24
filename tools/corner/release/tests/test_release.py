@@ -37,7 +37,7 @@ def make_root():
     root = Path(tempfile.mkdtemp(dir="/var/tmp", prefix="corner-release-test-")) / "corner"
     root.mkdir()
     (root / "films").mkdir()
-    (root / ".gitignore").write_text("".join(f"episodes/part*/{name}\n" for name in (
+    (root / ".gitignore").write_text("*.mp4\n" + "".join(f"episodes/part*/{name}\n" for name in (
         "candidate.mp4", "candidate.sha256", "audio/", "checks/", "work/", "media/", "versions/")) + "__pycache__/\n")
     engine = root / "engine"
     engine.mkdir()
@@ -180,7 +180,10 @@ class ReleaseTest(unittest.TestCase):
             return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
         self.assertEqual("PROMPT_TEMPLATE.md", git("diff", "--cached", "--relative", "--name-only"))
         self.assertEqual("", git("status", "--porcelain", "--", "episodes/part12", "films"))
-        self.assertEqual(3, len(git("ls-files", "films").splitlines()))
+        expected = ["films/part12.checks.json", "films/part12.md"]
+        self.assertEqual(expected, git("ls-files", "films").splitlines())
+        self.assertEqual(expected, git("ls-tree", "-r", "--name-only", "part12", "--", "films").splitlines())
+        self.assertEqual("films/part12.mp4", git("check-ignore", "films/part12.mp4"))
         self.assertIn(commit, git("show", "HEAD:./films/part12.md"))
         check = ('from pathlib import Path; from cornerctl.ratchet import baseline; '
                  'from cornerctl.durable import verify; from cornerctl.config import Layout; import json; '

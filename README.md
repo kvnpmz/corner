@@ -10,6 +10,6 @@ Start with [The Corner](corner/README.md), the animated series in `/workspace/co
 | Research | [References](ref/) · [Style studies](test/README.md) |
 | Earlier work | [Archive](archive/README.md) · [Tactical films](archive/tactical/) · [Waiting to be deleted](discard/README.md) |
 
-Everything here exists on this computer only, even the finished films in Git. Keep a separate backup of the whole workspace.
+Finished movies live in `corner/films/` and are backed up separately. Keep the MP4s out of Git. Git tracks the film cards and check records. The archive and local production assets need their own backup.
 
 The workspace was reorganised in December 2026. The [plan](archive/FLATTEN_PLAN.md), the [report](archive/FLATTEN_REPORT.md) and its undo steps are in the archive.

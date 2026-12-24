@@ -61,6 +61,7 @@ raise SystemExit(cli.main())
         self.assertEqual((self.root/'REPO_MAP.txt').read_text(),'local edits')
         self.assertTrue((self.root/'LOCK_IN_PLAN.md').exists())
         paths=self.git('diff-tree','--no-commit-id','--name-only','--no-renames','-r',commit).splitlines()
+        self.assertNotIn('corner/films/part12.mp4',paths)
         self.assertTrue(paths and all(p.startswith(('corner/episodes/part12/','corner/films/part12.'))
                                       for p in paths),paths)
         self.assertFalse((self.root/'episodes/part12').exists())
@@ -79,8 +80,19 @@ raise SystemExit(cli.main())
         self.run_tool('--sha', self.sha)
         self.assertEqual(self.git('rev-parse','HEAD^'), self.git('rev-parse','refs/tags/part12'))
 
-    def test_committed_movie_awaits_archive(self):
+    def test_committed_records_await_archive(self):
         self.restart('commit')
+
+    def test_resume_checks_the_local_movie_against_the_committed_record(self):
+        self.interrupt('commit')
+        movie=self.root/'films/part12.mp4'
+        original=movie.read_bytes()
+        movie.write_bytes(b'changed after commit')
+        self.assertIn('approval, film and checks disagree',self.run_tool('--sha',self.sha,expect=3))
+        self.assertEqual('',self.git('tag','-l','part12'))
+        movie.write_bytes(original)
+        self.run_tool('--sha',self.sha)
+        self.assertEqual('',self.git('ls-files','films/part12.mp4'))
 
     def steps(self):
         rows=(self.root.parent/'archive/corner-releases/part12.jsonl').read_text().splitlines()
