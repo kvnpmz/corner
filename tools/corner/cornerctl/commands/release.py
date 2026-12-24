@@ -1,21 +1,22 @@
-"""release command: corner-release pass-through, plus a read-only --preflight."""
+"""release command: the release tool, plus a read-only --preflight."""
 
 import argparse
 import os
 import subprocess
 from pathlib import Path
 
-from .. import preflight
+from .. import preflight, recovery
 from ..contract import Result, emit
 from ..errors import EnvError, UsageError
 
 NAME = 'release'
-HELP = 'corner-release pass-through; --preflight'
+HELP = 'preflight, release, status or withdraw'
 EXAMPLES = [
     ('corner release 14 --preflight', 'read-only: predict every corner-release refusal now'),
     ('corner release 14 --preflight --sha <sha>', 'also check the SHA you are about to approve'),
     ('corner release 14 --sha <sha>', 'run Tier 2 (approve ... deliver), resumable'),
     ('corner release 14 --status', 'running pid, every step, next step'),
+    ('corner release 14 --withdraw --sha <sha>', 'only at the owner\'s word: take back an approval not yet published'),
 ]
 
 
@@ -23,17 +24,18 @@ def add_arguments(parser):
     parser.add_argument('episode', type=int)
     parser.add_argument('--sha')
     parser.add_argument('--preflight', action='store_true',
-                        help='read-only: predict corner-release refusals and print fixes')
+                        help='read-only: predict every refusal and say what is safe')
+    parser.add_argument('--status', action='store_true', help='read-only: every step, and what is running')
+    parser.add_argument('--dry-run', action='store_true', help='plan and check, write nothing')
+    parser.add_argument('--detach', action='store_true', help='start the release and return')
+    parser.add_argument('--withdraw', action='store_true', help='take back an approval, only at the owner\'s word')
     return parser
 
 
 def run(args, ctx):
-    raw = [str(args.episode)]
-    if args.preflight:
-        raw.append('--preflight')
-    if args.sha:
-        raw += ['--sha', args.sha]
-    return run_raw(raw, ctx, ctx.json_mode, ctx.quiet, None)
+    raw = [str(args.episode), *(f'--{name.replace("_", "-")}' for name in ('preflight', 'status', 'dry_run', 'detach', 'withdraw')
+                                if getattr(args, name))]
+    return run_raw([*raw, '--sha', args.sha] if args.sha else raw, ctx, ctx.json_mode, ctx.quiet, None)
 
 
 def _guess_episode(raw):
@@ -71,6 +73,7 @@ def preflight_result(ctx, n, sha=None):
             extra_fields=[('preflight', 'released')])
     failures = [f for f in report['findings'] if f['level'] == 'fail']
     warnings = [f for f in report['findings'] if f['level'] == 'warn']
+    now = recovery.situation(ctx.cfg, ctx.project_root, n)
     bits = []
     if facts.get('candidate_sha256'):
         bits.append(f"candidate {facts['candidate_sha256'][:12]}")
@@ -81,20 +84,25 @@ def preflight_result(ctx, n, sha=None):
             f"{len(report['checked'])} probes" + (f" ({', '.join(bits)})" if bits else ''))
     summary = [head] + preflight.render(failures + warnings, budget - 2)
     sha_now = report.get('sha')
-    if failures:
-        first = failures[0]
-        nxt = (first.get('fixes') or [f"corner explain {first['key']} --episode {n}"])[0]
-        summary.append(f"NEXT fix, then corner release {n} --preflight")
-    elif report['stage'] == 'releasing':
-        nxt = f'corner release {n} --sha {sha_now}'
-        summary.append('NEXT ' + nxt)
+    if recovery.running(now):
+        nxt = now['job']['command']
+        summary.append(f'NEXT {nxt} • {recovery.jobs.describe(now["job"])}')
+    elif now['state'] == 'releasing':
+        command, why = recovery.carry_on(now)
+        blocked = (preflight.leading(failures).get('stop') if failures else None) or ('' if command else why)
+        nxt = '' if blocked else command
+        summary.append('NEXT ' + (nxt or 'stop, ' + blocked))
+    elif failures:
+        first = preflight.leading(failures)
+        nxt = '' if first.get('stop') else (first.get('fixes') or [f"corner explain {first['key']} --episode {n}"])[0]
+        summary.append(f"NEXT {nxt}, then corner release {n} --preflight" if nxt else 'NEXT stop, ' + first['stop'])
     else:
-        nxt = f'corner gate {n} --sha {sha_now}' if sha_now else f'corner build {n} candidate'
+        nxt = f'corner gate {n} --sha {sha_now}' if sha_now else f'corner prepare {n} --candidate'
         summary.append('NEXT ' + nxt)
     fields = [('preflight', 'ok' if not failures else 'fail'), ('failures', len(failures)),
               ('warnings', len(warnings))]
     return Result(cmd=NAME, episode=n, summary=summary[:budget], code=1 if failures else 0,
-                  token='fail' if failures else 'ok', next=[nxt], data={'preflight': report},
+                  token='fail' if failures else 'ok', next=[nxt] if nxt else [], data={'preflight': report},
                   errors=[f"{f['key']}: {f['message']}" for f in failures],
                   extra_fields=fields)
 
@@ -104,7 +112,7 @@ def run_raw(raw_args, ctx, json_mode=False, quiet=False, project_override=None):
         args = _preflight_args(raw_args)
         return emit(ctx, preflight_result(ctx, args.episode, args.sha))
     n = _guess_episode(raw_args)
-    if n and '--status' not in raw_args and '--dry-run' not in raw_args and (
+    if n and not {'--status', '--dry-run', '--withdraw'}.intersection(raw_args) and (
             '--sha' in raw_args or any(t.startswith('--sha=') for t in raw_args)):
         from ..production import Layout, proof
         layout = Layout(ctx.project_root)

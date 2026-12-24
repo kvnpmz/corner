@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from . import contracts
+from . import contracts, series
 from .config import Layout, load_config
 from .errors import CornerError, RefusedError
 
@@ -16,18 +16,18 @@ def git_command(project, *args):
     options = []
     if os.geteuid() == 0 and Path(project).resolve() == Path("/workspace/corner"):
         options = ["-c", "safe.directory=/workspace"]
-    return ["git", *options, *args]
+    return ["git", "--no-optional-locks", *options, *args]
 
 
 def active(root, n):
     from .production import wiring
     contracts.select(root, n)
     layout = Layout(root)
+    if os.path.lexists(layout.film(n)) or os.path.lexists(layout.archived(n)):
+        _, why, hint = series.state(root, n)
+        raise RefusedError(why, next_hint=hint)
     contracts.validate(root, n)
-    contracts.insist(not any(os.path.lexists(p) for p in (
-        layout.film(n), layout.archived(n), layout.release / "state.json",
-        layout.release / "approval.json", layout.next / "release/approval.json")),
-        "prepare requires an active episode outside release")
+    series.insist_unapproved(layout, n)
     wiring(layout)
     return layout
 

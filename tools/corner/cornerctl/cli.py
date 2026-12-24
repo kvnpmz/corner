@@ -83,6 +83,13 @@ def _extract_globals(argv):
     return out, json_mode, quiet, project
 
 
+def explanation(n, text):
+    """The command that explains a refusal which names no next step itself, or None when nothing is known about it."""
+    from . import repairs
+    entry = next((e for e in repairs.match(text) if e.key != 'traceback'), None)
+    return entry and f'corner explain {entry.key} --episode {n}'
+
+
 def main(argv=None):
     raw = list(sys.argv[1:] if argv is None else argv)
     try:
@@ -103,13 +110,19 @@ def main(argv=None):
         try:
             n = release_cmd._guess_episode(cleaned[1:])
             contracts.select(root, n)
-            if n and not Layout(root).film(n).exists() and '--status' not in cleaned:
-                contracts.validate(root, n)
+            if n and not Layout(root).film(n).exists():
+                word, why, hint = series.state(root, n)
+                if word not in ('production', 'releasing'):
+                    raise RefusedError(f'{why}, so there is nothing to release', next_hint=hint)
+                if not {'--status', '--preflight'}.intersection(cleaned):
+                    contracts.validate(root, n)
             return release_cmd.run_raw(cleaned[1:], ctx, json_mode, quiet,
                                        project_override)
         except CornerError as exc:
-            return emit(ctx, error_result('release',
-                                          release_cmd._guess_episode(cleaned[1:]), exc))
+            n = release_cmd._guess_episode(cleaned[1:])
+            if n and isinstance(exc, RefusedError) and not exc.next_hint and '--preflight' not in cleaned:
+                exc.next_hint = f'corner release {n} --preflight'
+            return emit(ctx, error_result('release', n, exc))
         except BrokenPipeError:
             return 0
         except Exception as exc:
@@ -147,10 +160,9 @@ def main(argv=None):
         identity = None
         if ep_num:
             layout = Layout(root)
-            cfg['project']['wrapper'] = layout.relative + '/build.sh'
             cfg['verify']['script_command'] = ['sh', layout.relative + '/run', '{script}']
             word, why, hint = series.state(root, ep_num)
-            if name in ACTIVE and word in series.OPEN:
+            if name in (*ACTIVE, 'prepare', 'save') and word in (*series.OPEN, 'taken'):
                 raise RefusedError(why, next_hint=f'corner fork {ep_num}' if word == 'planned' else hint)
             if name in ('status', 'ratchet') and layout.film(ep_num).exists():
                 identity = contracts.released(root, ep_num)
@@ -159,7 +171,7 @@ def main(argv=None):
                 if name=='status' and word in series.OPEN:
                     if (layout.next/'PROMPT.md').exists():
                         contracts.read(layout.next/'PROMPT.md')
-                elif not (name=='prompt' and args.kind in module.PLANNING):
+                elif name!='status' and not (name=='prompt' and args.kind in module.PLANNING):
                     if name in ('build', 'check', 'verify'):
                         from .production import wiring
                         identity = wiring(layout, ep_num)['contract']
@@ -181,10 +193,7 @@ def main(argv=None):
                 if current is None and name in ACTIVE:
                     raise UsageError(f'missing {layout.relative}/EPISODE.md. {why}', next_hint=hint)
                 if name in ('build', 'check', 'verify'):
-                    if (layout.archived(ep_num).exists() or any(p.is_symlink() for p in layout.next.rglob('*'))
-                            or any((layout.next/p).exists() for p in ('checks/release/approval.json',
-                                    'checks/release/state.json', 'release/approval.json'))):
-                        raise RefusedError('use an unlinked active episode outside release')
+                    series.insist_unapproved(layout, ep_num)
         result = module.run(args, ctx)
         if isinstance(result, int):
             return result
@@ -192,12 +201,15 @@ def main(argv=None):
             result = Result(cmd=name, episode=ep_num)
         if result.episode is None and ep_num is not None:
             result.episode = ep_num
+        identity = identity or (result.data or {}).get('contract')
         if identity:
             result.data = {**(result.data or {}), 'contract': identity}
             if name=='status':
                 result.summary[0] += ' • ' + identity
         return emit(ctx, result)
     except CornerError as exc:
+        if ep_num and not exc.next_hint and name != 'explain':
+            exc.next_hint = explanation(ep_num, str(exc))
         return emit(ctx, error_result(name, ep_num, exc))
     except BrokenPipeError:
         return 0

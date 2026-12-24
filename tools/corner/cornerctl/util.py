@@ -99,6 +99,25 @@ def owned(path, folder):
         os.chown(path, info.st_uid, info.st_gid)
 
 
+def hand_back(*folders):
+    """Give what a root session wrote below these folders to the owner of the folder it lies in. Links stay as they are."""
+    if os.geteuid():
+        return
+    for folder in folders:
+        for top, dirs, files in os.walk(folder):
+            try:
+                owner = os.stat(top)
+            except OSError:
+                continue
+            for name in (*dirs, *files) if owner.st_uid else ():
+                path = os.path.join(top, name)
+                try:
+                    if not os.lstat(path).st_uid:
+                        os.lchown(path, owner.st_uid, owner.st_gid)
+                except OSError:
+                    continue
+
+
 def records(path):
     """Every complete line of a JSON-lines record, oldest first. A line cut short by a crash is left out."""
     rows = []

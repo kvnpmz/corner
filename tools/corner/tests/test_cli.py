@@ -193,14 +193,20 @@ class LintDoctorTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0)
         lines = proc.stdout.strip().splitlines()
         self.assertLessEqual(len(lines), 15)
-        self.assertIn('python', proc.stdout)
-        self.assertIn('ffmpeg', proc.stdout)
-        self.assertIn('egl', proc.stdout)
-        self.assertIn('live guard', proc.stdout)
-        self.assertIn('listen needs the Codex CLI', proc.stdout)
+        for line in ('python ok • Python 3', 'render ok • ', 'movies ok • ffmpeg version', 'disk ok • ',
+                     'commits no • git does not work here', 'voices no • ', 'listening no • needs the Codex CLI',
+                     'jobs none running'):
+            self.assertIn(line, proc.stdout)
         self.fake_codex()
-        self.assertIn('Logged in using ChatGPT', self.run_cli('doctor').stdout)
+        self.assertIn('listening ok • Logged in using ChatGPT', self.run_cli('doctor').stdout)
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=doctor'))
+
+    def test_doctor_fails_only_without_something_every_film_needs(self):
+        self.cfg.write_text(self.cfg.read_text().replace(f'venv_python = "{VENV_PY}"', 'venv_python = "/missing/python3"'))
+        proc, data = self.run_json('doctor')
+        self.assertEqual(proc.returncode, 4)
+        self.assertEqual({row['name'] for row in data['capabilities'] if row['needed'] and not row['ok']}, {'python', 'render'})
+        self.assertEqual(len(data['errors']), 2, data['errors'])
 
 
 class ReleasePassthroughTests(CornerTestCase):

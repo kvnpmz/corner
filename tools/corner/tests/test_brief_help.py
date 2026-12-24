@@ -66,7 +66,9 @@ class StatusBriefTests(CornerTestCase):
         (self.project / 'episodes/part14/candidate.mp4').unlink()
         proc = self.run_cli('status', '14', '--brief')
         self.assertIn('Part 14 • in-production • no candidate', proc.stdout)
-        self.assertIn('corner build 14 candidate',proc.stdout)
+        self.assertIn('planned stop, waiting for the filmmaker', proc.stdout)
+        self.assertIn('NEXT review the early cut episodes/part14/work/early/night/workprint.mp4', proc.stdout)
+        self.assertIn('corner prepare 14 --candidate', proc.stdout)
 
     def test_failed_verify_shows_and_steers_next(self):
         (self.part / 'smoke.py').write_text(episode.FAILING_SMOKE)
@@ -128,7 +130,10 @@ class StatusBriefTests(CornerTestCase):
 
 class HelpTopicTests(CornerTestCase):
     def test_card_help_names_the_live_card_and_no_shared_guide(self):
+        card = episode.make_episode(self.project, 14)/'EPISODE.md'
+        card.write_text(card.read_text().replace('Ending • a fact', 'Ending • TODO'))
         text = self.run_cli('explain', 'card-unfinished', '--episode', 14).stdout
+        self.assertIn('live: ', text)
         self.assertIn('episodes/part14/EPISODE.md', text)
         for guide in ('PLAN_NEXT.md', 'FILMMAKING.md', 'guide-draft'):
             self.assertNotIn(guide, text)

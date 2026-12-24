@@ -151,11 +151,8 @@ class ReleaseTest(unittest.TestCase):
             self.run_step(step, "--sha", self.sha)
 
     def test_full_release(self):
-        (self.root/"repo_map.py").write_text(
-            "from pathlib import Path\n"
-            "assert not Path('episodes/part12').exists()\n"
-            "assert Path('../archive/corner/part12/checks/delivery.json').exists()\n"
-            "Path('REPO_MAP.txt').write_text('refreshed')\n")
+        (self.root/"repo_map.py").write_text("raise SystemExit('a release never needs the map')\n")
+        (self.root/"REPO_MAP.txt").write_text("the map of the shared code")
         guides = {name: (self.root/name).read_bytes() for name in GUIDES}
         self.release_to_card()
         checks = json.loads((self.root/"episodes/part12/checks/master.json").read_text())["checks"]
@@ -167,8 +164,10 @@ class ReleaseTest(unittest.TestCase):
             item = self.root / "episodes/part12" / path
             item.parent.mkdir(exist_ok=True)
             item.touch()
-        self.assertIn("DELIVERED", self.run_tool("--sha", self.sha))
-        self.assertEqual((self.root/"REPO_MAP.txt").read_text(), "refreshed")
+        output = self.run_tool("--sha", self.sha)
+        self.assertIn("DELIVERED", output)
+        self.assertTrue(Path(re.search(r" log=(\S+)", output)[1]).is_file(), output)
+        self.assertEqual((self.root/"REPO_MAP.txt").read_text(), "the map of the shared code")
         self.assertEqual(guides, {name: (self.root/name).read_bytes() for name in GUIDES})
         self.assertEqual(sha_file(self.root / "films/part12.mp4"), self.sha)
         archive = self.root.parent / "archive/corner/part12"

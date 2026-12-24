@@ -1,8 +1,6 @@
 """Install the starter files for one episode under the global claim lock, without copying a story."""
 import json
 import os
-import subprocess
-import sys
 from .. import contracts as c
 from .. import briefs, card, series
 from ..contract import Result
@@ -33,10 +31,14 @@ def plan(n,title=None):
     return bundle
 
 
+def managed():
+    """The starter files that stay as they are. Everything else belongs to the episode."""
+    return (*json.loads(c.read(c.DEFINITION))['entries'],'storage.py')
+
+
 def missing(base):
-    """Managed files a live production has lost. Everything else belongs to the episode."""
-    names=(*json.loads(c.read(c.DEFINITION))['entries'],'storage.py')
-    return [name for name in names if not os.path.lexists(c.local(base,name))]
+    """Managed files a live production has lost."""
+    return [name for name in managed() if not os.path.lexists(c.local(base,name))]
 
 
 def restore(args,ctx,base):
@@ -64,6 +66,10 @@ def claim(args,ctx):
     word,why,hint=series.state(root,n)
     if word=='production' and missing(base):
         return restore(args,ctx,base)
+    changed=[name for name in managed() if word=='production' and c.read(c.local(base,name))!=c.install(name,n)]
+    if changed:
+        raise RefusedError(f'Part {n} is in production and its {", ".join(changed)} differs from the starter files. '
+                           f'Move your changed copy out of episodes/part{n}, then the same command puts the original back')
     if word not in series.OPEN:
         raise RefusedError(why,next_hint=hint)
     if (base/'PROMPT.md').exists():
@@ -104,28 +110,8 @@ def claim(args,ctx):
                           for k in planned]))
 
 
-def remap(ctx,result):
-    """Rebuild REPO_MAP.txt so it lists the new episode. A failure is reported and never undoes the claim."""
-    root=ctx.project_root
-    script=root/ctx.cfg['project'].get('repo_map','repo_map.py')
-    if not script.is_file():
-        return result
-    try:
-        proc=subprocess.run([sys.executable,'-B',script.name],cwd=script.parent,capture_output=True,
-                            text=True,timeout=120,stdin=subprocess.DEVNULL)
-        ok=proc.returncode==0
-        lines=(proc.stdout if ok else proc.stderr or proc.stdout).strip().splitlines()
-        detail=lines[-1] if lines else f'exit {proc.returncode}'
-    except (OSError,subprocess.SubprocessError) as exc:
-        ok,detail=False,str(exc)
-    result.note(f'Map: {detail}, not committed' if ok else
-                f'Map not rebuilt: {detail[:160]}. Run python3 -B {script.name}')
-    result.data['repo_map']=dict(ok=ok,detail=detail)
-    return result
-
-
 def run(args,ctx):
     if args.dry_run:
         return claim(args,ctx)
     with c.lock(ctx.cfg['limits']['lock_dir'],'new'):
-        return remap(ctx,claim(args,ctx))
+        return claim(args,ctx)

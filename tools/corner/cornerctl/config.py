@@ -14,7 +14,6 @@ DEFAULTS = {
         'venv_python': '/workspace/venv/bin/python3',
         'checker': '/workspace/tools/video_check.py',
         'release_tool': '/workspace/tools/corner/release/corner-release',
-        'wrapper': 'next/build.sh',
         'repo_map': 'repo_map.py',
     },
     'limits': {
@@ -62,15 +61,6 @@ DEFAULTS = {
         'script_command': ['sh', 'next/run', '{script}'],
         'step_timeout_seconds': 1800,
         'excerpt_lines': 8,
-    },
-    'fork': {
-        'files': [
-            'next/build.sh',
-            'next/run',
-            'next/storage.py',
-            'next/verify-inputs.toml',
-        ],
-        'release_config': 'next/release.toml',
     },
 }
 

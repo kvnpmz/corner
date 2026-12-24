@@ -182,7 +182,7 @@ def conform(approve=False):
     part = HERE.name.removeprefix("part")
     require(OPTIONS.is_file(), OPTIONS, f"nothing has been auditioned, run corner build {part} voices first")
     options = read(OPTIONS)
-    require(choices.keys() == options.keys(), SPEC, "rerun voices")
+    require(choices.keys() == options.keys(), SPEC, f"the lines changed, run corner build {part} voices")
     events, lock, reasons, voices = [], {}, {}, {}
     for key, (row, variants) in choices.items():
         i = row.get("pick")
@@ -195,17 +195,17 @@ def conform(approve=False):
             "audition, set pick and explain why",
         )
         if approve:
-            require(len(options[key]) == len(variants), key, "rerun voices")
+            require(len(options[key]) == len(variants), key, f"the readings changed, run corner build {part} voices")
             for spec, item in zip(variants, options[key], strict=True):
                 require(
                     item["event"] == take(spec)
                     and "heard" in item
                     and sound.digest(directed.local(item["clip"])) == item["clipSHA"],
                     key,
-                    "rerun voices",
+                    f"this take changed, run corner build {part} voices",
                 )
         e = take(variants[i])
-        require(e == options[key][i]["event"], key, "take changed, rerun voices and approve")
+        require(e == options[key][i]["event"], key, f"this take changed, run corner build {part} voices, then approve")
         require(voices.setdefault(e["speaker"], e["voice"]) == e["voice"], key, "inconsistent voice")
         timing = row.keys() & {"gap", "at", "sample"}
         require(len(timing) <= 1 and all(type(row[k]) is int for k in timing), key, "use gap, at or sample")

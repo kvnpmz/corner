@@ -71,4 +71,4 @@ class Diagnostics(unittest.TestCase):
     def test_ownership_exception_is_scoped(self):
         with patch("os.geteuid", return_value=0):
             self.assertIn("safe.directory=/workspace", git_command("/workspace/corner", "status"))
-            self.assertEqual(git_command("/tmp/corner", "status"), ["git", "status"])
+            self.assertEqual(git_command("/tmp/corner", "status"), ["git", "--no-optional-locks", "status"])

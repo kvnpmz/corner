@@ -1,5 +1,5 @@
-"""repo_map.py lists the engine and the newest forked episode with names inside the budget, names the
-links an import search misses, and writes the same bytes for the same tree."""
+"""repo_map.py lists the shared code, or one film's too on request, inside the budget, names the links an
+import search misses, and writes the same bytes for the same tree."""
 
 import importlib.util
 import os
@@ -89,12 +89,24 @@ class RepoMapTests(unittest.TestCase):
         return subprocess.run([VENV_PY, '-B', 'repo_map.py', *args], cwd=root or self.root,
                               capture_output=True, text=True, timeout=60)
 
-    def test_scope_is_the_engine_and_the_newest_forked_episode(self):
+    def test_the_shared_map_names_no_film_and_no_line(self):
         text, tokens, slot = self.map.build(self.root)
+        self.assertIsNone(slot)
+        body = text.split('\n\n')[1].splitlines()
+        self.assertIn('engine/rig.py: rot(a)', body)
+        self.assertIn('kit/glb.py: read(path)', body)
+        self.assertNotIn('episodes/', text)
+        self.assertNotRegex(text, r'\.py:\d')
+        self.assertIn('For one film too: python3 -B repo_map.py N.', ' '.join(text.splitlines()))
+        self.assertLessEqual(tokens, self.map.BUDGET)
+
+    def test_a_films_map_adds_its_own_files_with_line_numbers(self):
+        text, tokens, slot = self.map.build(self.root, 8)
         body = text.split('\n\n')[1].splitlines()
         heads = [line.split(':')[0] for line in body if not line.startswith(' ')]
         self.assertEqual(slot, 'episodes/part8/')
         self.assertIn('episodes/part8/', ' '.join(text.splitlines()[2:4]))
+        self.assertIn('engine/rig.py: 6 rot(a)', body)
         self.assertIn('episodes/part8/staging.py: 1 stage(width, samples); 5 draw(f)', body)
         self.assertIn('episodes/part8/proof.py', heads)
         self.assertIn('kit/glb.py', heads)
@@ -113,7 +125,10 @@ class RepoMapTests(unittest.TestCase):
         self.assertLessEqual(tokens, self.map.BUDGET)
 
     def test_footer_names_links_an_import_search_misses(self):
-        words = prose(self.map.build(self.root)[0])
+        shared = prose(self.map.build(self.root)[0])
+        self.assertIn('engine/paint.py control_texture runs engine/control/paint.py by path.', shared)
+        self.assertIn('engine/rig.py puts kit on sys.path for import glb.', shared)
+        words = prose(self.map.build(self.root, 8)[0])
         for sentence in (
                 'engine/paint.py:7 control_texture runs engine/control/paint.py by path.',
                 'Star imports: from rig into engine/control/paint.py and engine/paint.py;'
@@ -138,7 +153,7 @@ class RepoMapTests(unittest.TestCase):
     def test_same_tree_same_bytes_and_check(self):
         first = self.run_map()
         self.assertEqual(first.returncode, 0, first.stderr)
-        self.assertIn('lists episodes/part8/', first.stdout)
+        self.assertIn('wrote REPO_MAP.txt: ', first.stdout)
         data = (self.root / 'REPO_MAP.txt').read_bytes()
         again = self.run_map()
         self.assertIn('unchanged REPO_MAP.txt', again.stdout)
@@ -147,9 +162,13 @@ class RepoMapTests(unittest.TestCase):
         self.assertEqual(self.run_map(root=other).returncode, 0)
         self.assertEqual((other / 'REPO_MAP.txt').read_bytes(), data)
         self.write(self.root / 'episodes/part8/staging.py', 'def stage(width, samples):\n    return width\n')
+        shutil.rmtree(self.root / 'episodes/part7')
+        self.write(self.root / 'engine/soundstage.py', '\n\n' + ENGINE['soundstage.py'].replace('0.0', '1.0'))
+        self.assertEqual(self.run_map('--check').returncode, 0)
+        self.write(self.root / 'engine/soundstage.py', ENGINE['soundstage.py'].replace('render', 'mixdown'))
         stale = self.run_map('--check')
         self.assertEqual(stale.returncode, 1)
-        self.assertIn('REPO_MAP.txt is out of date', stale.stderr)
+        self.assertIn('REPO_MAP.txt is out of date; run: python3 -B repo_map.py', stale.stderr)
         self.assertEqual(self.run_map().returncode, 0)
         self.assertEqual(self.run_map('--check').returncode, 0)
         self.assertEqual(sorted(p.name for p in self.root.glob('.REPO_MAP*')), [])
@@ -187,31 +206,29 @@ class RepoMapTests(unittest.TestCase):
         self.assertNotEqual(self.run_map('9').returncode, 0)
         self.assertEqual(path.read_bytes(), before)
 
-    def test_without_an_episode_the_map_says_so(self):
-        for slot in (self.root / 'episodes').iterdir():
-            shutil.rmtree(slot)
+    def test_starting_and_releasing_films_never_changes_the_shared_map(self):
+        before = self.map.build(self.root)[0]
+        shutil.rmtree(self.root / 'episodes')
+        self.assertEqual(self.map.build(self.root)[0], before)
+        self.assertIn('Optional episode hooks', prose(before))
+        self.assertIn('Other Python: kit/.', prose(before))
         (self.root / 'kit/old.py').unlink()
-        text, _, slot = self.map.build(self.root)
-        self.assertIsNone(slot)
-        self.assertNotIn('Other Python', text)
-        self.assertIn('No episode is forked; corner fork adds the new one.', text)
-        self.assertNotIn('episodes/', text.split('\n\n')[1])
-        self.assertIn('Optional episode hooks', prose(text))
+        self.assertNotIn('Other Python', self.map.build(self.root)[0])
 
     def test_budget_drops_the_episode_entries_before_the_engine_names(self):
         self.write(self.root / 'episodes/part8/proof.py',
                    ''.join(f'def shot{i}(take, frame):\n    return take\n\n\n' for i in range(40)))
-        info = self.map.scan(self.root)
+        info = self.map.scan(self.root, 8)
         sizes = {level: self.map.estimate_tokens(self.map.render(info, level)) for level in self.map.LEVELS}
         self.assertLess(sizes['names'], sizes['params'])
         self.assertLess(sizes['episode files'], sizes['names'])
         self.map.BUDGET = sizes['names'] - 1
-        text = self.map.build(self.root)[0]
+        text = self.map.build(self.root, 8)[0]
         self.assertIn('Only file names are listed for episodes/part8/', text)
         self.assertIn('engine/rig.py: 6 rot', text)
         self.assertIn('\nepisodes/part8/staging.py\n', text)
         self.map.BUDGET = sizes['episode files'] - 1
-        text = self.map.build(self.root)[0]
+        text = self.map.build(self.root, 8)[0]
         self.assertIn('Only filenames fit the budget', text)
         self.assertIn('\nengine/rig.py\n', text)
 

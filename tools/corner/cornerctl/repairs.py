@@ -1,223 +1,230 @@
-"""Known Corner failures: one catalogue shared by preflight, verify and explain.
+"""Known failures: the text that identifies each one, its usual cause, and the way out.
 
-Each entry names a failure, the error text that identifies it, its usual cause and
-the exact repair commands.  Templates use {n} (episode), {sha}, {root} (project root)
-and {python} (venv python).  Probes name the preflight checks that diagnose the live
-project when an episode is known.
+fixes are public corner commands that are safe to repeat. stop is what to say to the owner when no
+command is safe. Nothing here deletes an approval, writes a fingerprint by hand, relaxes a check or
+edits a file that every film shares. recovery.advise decides which of it applies to a film right now,
+because a repair that helps a film in production can harm one whose release has begun.
+
+stop reads on after "stop:". {n} is the episode number and {slot} its folder. anytime marks advice that only looks, so it stays
+right after an approval. probe names the preflight check that tests the live film for this failure.
 """
-
+from dataclasses import dataclass
 import re
 
-CLEAN_BYTECODE = ("cd {root} && find engine -name '*.py[co]' -delete && "
-                  "find engine -type d -name __pycache__ -empty -delete")
-STRIP_RECORD = (
-    "cd {root} && {python} -B -c 'import json;f=\"next/checks/candidate-engine.json\";"
-    "d=json.load(open(f));json.dump({{k:v for k,v in d.items() if \"__pycache__\" not in k "
-    "and not k.endswith((\".pyc\",\".pyo\"))}},open(f,\"w\"),indent=1,sort_keys=True)'")
-SHA_PLACEHOLDER = '<approved SHA-256>'
+REBUILD = ('corner prepare {n} --candidate',)
+REUSE = 'Finished work whose inputs still match is reused. A movie with other bytes needs a new approval.'
+UNTOUCHED = 'Leave the film, its folder and its records exactly as they are.'
 
 
+@dataclass(frozen=True)
 class Entry:
-    __slots__ = ('key', 'title', 'patterns', 'cause', 'fixes', 'notes', 'probe')
-
-    def __init__(self, key, title, patterns, cause, fixes=(), notes='', probe=None):
-        self.key = key
-        self.title = title
-        self.patterns = [re.compile(p, re.I | re.M) for p in patterns]
-        self.cause = cause
-        self.fixes = list(fixes)
-        self.notes = notes
-        self.probe = probe
+    key: str
+    title: str
+    patterns: tuple
+    cause: str
+    fixes: tuple = ()
+    note: str = ''
+    stop: str = ''
+    probe: str | None = None
+    anytime: bool = False
 
 
 CATALOGUE = [
-    Entry('direction-stale', 'the prepared episode no longer matches its inputs',
-          [r'stale direction', r'stale recovery manifest', r'candidate directions need attention'],
-          'the sources, tool versions, take locks, mix or tracked inputs changed after preparation',
-          ['corner prepare {n}'],
-          'Review the changes before committing. After workprint review, use corner prepare {n} --candidate.',
+    Entry('approval-stale', 'the approved movie is not the current one',
+          (r'release state approved \w+', r'the candidate is not the approved one',
+           r'candidate hashes to \w+, not the approved', r'existing approval differs from the release'),
+          'an approval covers one exact file, and {slot}/candidate.mp4 holds other bytes now',
+          stop='tell the owner which movie was approved and which one is there now. ' + UNTOUCHED,
           probe='candidate'),
-    Entry('production-stale', 'the candidate needs current evidence',
-          [r'production evidence missing or stale'],
-          'a required check, report or input differs from the verified movie',
-          ['corner verify {n}'],
-          'For a failed build or missing sidecar resume corner prepare {n} --candidate.', probe='production'),
-    Entry('episode-missing', 'no live production has this episode number',
-          [r'next/EPISODE\.md', r'next/ does not exist', r'Part \d+ is free'],
-          'the number is unused, only planned, or belongs to another state',
-          ['corner prompt check {n}'], 'it names the state of the number and the next command'),
-    Entry('engine-record-bytecode', 'the candidate engine record lists bytecode',
-          [r'candidate-engine\.json lists \d+ bytecode'],
-          'engine_files() hashed engine/__pycache__ that a run without -B wrote; corner-release '
-          'before 2026-12-15 refused it at promote, the current one ignores bytecode entries',
-          [CLEAN_BYTECODE, STRIP_RECORD],
-          'only needed with an older corner-release, and only while the recorded sources match engine/',
-          probe='engine'),
-    Entry('engine-cache', 'bytecode under the live engine/',
-          [r'bytecode files? under engine/', r'engine/(?:\S+/)?__pycache__', r'engine/\S+\.py[co]\b'],
-          'a python run without -B wrote bytecode into the shared engine/ (often another '
-          'session); engine comparison ignores it, so it is a warning, not a blocker',
-          [CLEAN_BYTECODE], probe='engine'),
-    Entry('engine-stale', 'engine/ changed after the candidate was built',
-          [r'the live engine changed after the candidate was reviewed',
-           r'sealed engine differs from the reviewed candidate engine',
-           r'engine sources? changed after the candidate'],
-          'an engine source file differs from next/checks/candidate-engine.json, so '
-          'engine/ was edited after the render (before 2026-12-15, bytecode in the record also did this)',
-          ['corner release {n} --preflight', 'cd {root} && git status --short -- engine',
-           'corner build {n} candidate'],
-          'a source edit needs a new candidate and a fresh approval of its SHA',
-          probe='engine'),
-    Entry('engine-unrecorded', 'no record of the reviewed candidate engine',
-          [r'candidate-engine\.json is missing'],
-          'the candidate build did not write next/checks/candidate-engine.json, '
-          'so the engine cannot be compared',
-          ['corner build {n} candidate'], probe='engine'),
-    Entry('engine-symlink', 'a symlink inside engine/',
-          [r'refusing symlink \S*engine'],
-          'corner-release refuses symlinks when it checks the engine',
-          ['cd {root} && find engine -type l'], 'replace each link with the real file',
-          probe='engine'),
-    Entry('approval-stale', 'the release state approved an older candidate',
-          [r'release state approved \w+'],
-          'next/checks/release records an approval for different candidate bytes',
-          ['cd {root} && mv next/checks/release next/checks/release-stale-$(date -u +%Y%m%dT%H%M%SZ)'],
-          'then ask for approval of the current SHA; only an exact approval unlocks release',
-          probe='candidate'),
-    Entry('candidate-missing', 'no review candidate',
-          [r'missing next/candidate\.mp4', r'candidate file is missing',
-           r'next/candidate\.mp4 is missing'],
-          'the candidate build has not finished', ['corner build {n} candidate'],
-          probe='candidate'),
-    Entry('sidecar-missing', 'no candidate.sha256 sidecar',
-          [r'missing next/candidate\.sha256', r'candidate sidecar is missing'],
-          'the candidate build writes the sidecar last; it failed or is still running',
-          ['corner status {n} --brief', 'corner build {n} candidate'], probe='candidate'),
-    Entry('sidecar-format', 'candidate.sha256 is not in corner-release format',
-          [r'candidate\.sha256 is not', r'sidecar names', r'candidate sidecar is malformed'],
-          'corner-release needs exactly "<64 lowercase hex>  next/candidate.mp4"',
-          ['cd {root} && sha256sum next/candidate.mp4 > next/candidate.sha256'],
-          'only when the bytes are the reviewed ones; otherwise corner build N candidate',
-          probe='candidate'),
-    Entry('sidecar-stale', 'the candidate bytes no longer match the sidecar',
-          [r'candidate hashes to \w+, sidecar says', r'sha256sum -c failed',
-           r'candidate bytes hash to'],
-          'the candidate changed after its sidecar was written, or a render is still running',
-          ['corner status {n} --brief', 'corner build {n} candidate'], probe='candidate'),
-    Entry('sha-mismatch', 'the named SHA is not the current candidate',
-          [r'sidecar says \w+, --sha says', r'named SHA \w+\S* does not match',
-           r'does not match next/candidate\.sha256', r'the candidate is not the approved one',
-           r'candidate hashes to \w+, not the approved'],
-          'the approval or command names different bytes than next/candidate.sha256',
-          ["corner gate {n} --sha \"$(cut -d' ' -f1 {root}/next/candidate.sha256)\""],
-          'only an explicit approval of the exact current SHA unlocks release',
-          probe='candidate'),
-    Entry('sha-format', '--sha is not 64 hex characters', [r'--sha must be'],
-          'the SHA argument is truncated or malformed',
-          ["cut -d' ' -f1 {root}/next/candidate.sha256"]),
-    Entry('master-conflict', 'films/partN.mp4 holds different bytes',
-          [r'already exists with \w+, not the approved', r'films/part\d+\.mp4 is \w+, not the approved'],
-          'masters are never overwritten; the approval names other bytes',
-          ['corner status {n}'], 'stop and report; never delete or replace a master',
-          probe='master'),
-    Entry('already-released', 'the episode is already released',
-          [r'already released', r'all steps are recorded as complete'],
-          'the released film exists and nothing is waiting for it',
-          ['corner status {n} --brief'], 'the owner names the next part'),
-    Entry('release-locked', 'another job or release holds the episode lock',
-          [r'another corner-release is running', r'another corner job or release is running',
-           r'episode lock is held'],
-          'one build, check, verify or release runs per episode at a time',
-          ['corner status {n} --brief', 'corner release {n} --status'],
-          'wait for the holder; never start a second run', probe='lock'),
-    Entry('checker-copies', 'two different video_check.py copies',
-          [r'two different video_check copies'],
-          'the episode snapshot next/checker/tools/video_check.py differs from the shared '
-          '/workspace/tools/video_check.py',
-          ['cd {root} && cp /workspace/tools/video_check.py next/checker/tools/video_check.py',
-           'corner verify {n} --only standard'],
-          'after promote, set checker_shared = "" under [verify] in next/release.toml instead',
-          probe='checker'),
-    Entry('checker-missing', 'no video_check.py for the release',
-          [r'no video_check\.py found'],
-          'neither the episode snapshot nor the shared checker exists',
-          ['cd {root} && mkdir -p next/checker/tools && cp /workspace/tools/video_check.py '
-           'next/checker/tools/video_check.py'], probe='checker'),
-    Entry('checker-args', 'the release passes video_check a bare episode number',
-          [r'FAIL \d+ ValueError missing \S*/\d+/run', r'video_check gets'],
-          'video_check expects the episode directory "next"',
-          ['corner release {n} --preflight'],
-          'use "next" in [verify] video_check and video_check_deep in next/release.toml',
-          probe='checker'),
-    Entry('wrapper-missing', 'next/build.sh is missing',
-          [r'wrapper not found', r'next/build\.sh is missing'],
-          'corner build runs next/build.sh, a managed starter file',
-          ['corner fork {n}'], 'it puts back lost managed files and never overwrites one', probe='wrapper'),
-    Entry('run-missing', 'next/run is missing',
-          [r'next/run is missing', r"can't open file \S*next/run", r'cannot open next/run'],
-          'every episode check and release step runs through next/run, a managed starter file',
-          ['corner fork {n}'], 'it puts back lost managed files and never overwrites one', probe='wrapper'),
-    Entry('review-missing', 'a required release review script is missing',
-          [r'missing next/\w+\.py', r'required review'],
-          'corner-release verify fails required reviews whose script does not exist',
-          [], 'restore the required review declared in episodes/part{n}/release.toml',
-          probe='reviews'),
-    Entry('pass-prefix', 'a check exited 0 without its PASS line',
-          [r"exit 0 without 'PASS", r'without the PASS line'],
-          'corner-release requires the PASS line within the first 4 KB of the check output',
-          ['corner verify {n} --only standard']),
-    Entry('config-toml', 'next/release.toml does not parse', [r'bad TOML in'],
-          'a TOML syntax error stops every release step',
-          ['corner release {n} --preflight'], 'fix the syntax in next/release.toml',
+    Entry('changed-after-approval', 'sources changed after the approval',
+          (r'changed since the approval', r"tools changed since the approval"),
+          'the approval covers the movie and the sources it was made from',
+          stop='tell the owner what changed. ' + UNTOUCHED, probe='sources'),
+    Entry('release-started', 'the release of this film has begun',
+          (r'release already started',),
+          'an approved film is never rebuilt, prepared again or edited',
+          ('corner release {n} --status',), 'It names the approved movie and the next step.', anytime=True),
+    Entry('delivery-incomplete', 'the delivery was interrupted',
+          (r'delivery incomplete', r'release archive is incomplete', r'the episode slot still exists',
+           r'missing release archive'),
+          'the film is published and the last steps have not finished',
+          ('corner release {n} --status',),
+          'The same release command with the same SHA-256 carries on where it stopped. Never start again, delete the '
+          'film or encode it anew.', anytime=True),
+    Entry('uncommitted-shared', 'files that all films share have uncommitted changes',
+          (r'shared files have uncommitted changes',),
+          'somebody may still be working on them',
+          ('git -C {root} status --short -- engine kit library ../tools/corner',),
+          'Commit or revert only what is yours. Otherwise wait, or tell the owner.', probe='sources', anytime=True),
+    Entry('uncommitted-own', 'the film is not prepared from what Git holds now',
+          (r'run corner prepare \d+, which commits', r'changed since the last preparation'),
+          'a release needs the film exactly as Git holds it, made by the tools that are here now',
+          ('corner prepare {n} --candidate',), REUSE, probe='sources'),
+    Entry('direction-stale', 'the prepared film no longer matches its sources',
+          (r'corner build (?:N|\d+) prep\b', r'stale recovery manifest', r'candidate directions need attention'),
+          'the scene, the takes, the mix or a shared file changed after the film was last put together',
+          ('corner build {n} prep',),
+          'For the review movie use corner prepare {n} --candidate, which also commits the film, builds it and checks it.',
+          probe='direction'),
+    Entry('takes-unlocked', 'the voice takes are not locked, or changed since',
+          (r'nothing has been auditioned', r'corner build (?:N|\d+) voices', r'lock the takes first',
+           r'stale lock, audition and approve again'),
+          'the scene is timed from approved takes, and these are missing or different',
+          ('corner build {n} voices', 'corner direct {n} takes', 'corner build {n} approve'),
+          'Voices reuses every reading that has not changed. Choosing the takes is up to the filmmaker.'),
+    Entry('production-stale', 'the movie needs its checks again',
+          (r'production evidence missing or stale', r'verified evidence changed'),
+          'a check, a report or something a check read differs from when this movie was verified',
+          ('corner verify {n}',), 'Checks whose inputs still match are reused.', probe='production'),
+    Entry('contract-unknown', 'this film was started under another version of the production rules',
+          (r'unsupported, stale or downgraded production contract', r'unsupported release, use its source checkout',
+           r'archived stamp mismatch'),
+          '{slot}/contract.toml does not match the rules this copy of Corner enforces',
+          stop='tell the owner. Never edit contract.toml. The commit the film was made from still reads it.',
+          probe='wrapper'),
+    Entry('managed-changed', 'a starter file that every film shares was changed',
+          (r'restore managed ', r'differs from the starter files'),
+          'run, build.sh, play.py and the other starter files must keep their original bytes',
+          ('corner fork {n}',),
+          'It puts back a file that is missing and never overwrites one, so first move your changed copy out of {slot}. '
+          'Your own work belongs in staging.py, blocking.py, mix.py and craft.py.', probe='wrapper'),
+    Entry('wiring-changed', 'the film no longer asks for all of its checks',
+          (r'restore release\.toml forced checks', r'extra reviews must use an explicit local script',
+           r'review script outside this episode', r'invalid verification defaults',
+           r'contract and card disagree', r'invalid episode heading', r'repair Part \d+ wiring',
+           r'SLOT/(?:(?:contract|release|verify-inputs)\.toml|EPISODE\.md) is missing',
+           r'put back its last version from Git'),
+          'a settings file or the first line of the card is gone, or says something Corner refuses',
+          ('git -C {root} diff -- {slot}/contract.toml {slot}/release.toml {slot}/verify-inputs.toml {slot}/EPISODE.md',),
+          'The last good version is in Git. In release.toml keep the reviews that came with it and add your own after them. '
+          'Never edit contract.toml.', probe='wrapper'),
+    Entry('linked-file', 'the slot holds a link',
+          (r'is a link, put the real file there',),
+          'what a link points at can change unseen, so checks and releases only take real files',
+          note='Replace the link that the message names with the file itself.', probe='wrapper'),
+    Entry('starter-missing', 'a starter file that every film shares is missing',
+          (r'wrapper not found', r'SLOT/\S+ is missing or is not a plain file', r"can't open file \S*/run",
+           r'cannot open \S*/run'),
+          'something removed it after corner fork installed it',
+          ('corner fork {n}',), 'It puts back lost starter files and never overwrites one.', probe='wrapper'),
+    Entry('source-refused', 'a script of this film breaks a rule for its sources',
+          (r'^(?:ERROR:? )?F[12] ',),
+          'it does not read as Python, repeats an engine file, or imports another film, an archive or media',
+          ('corner lint {n}',), 'It names each file. Correct it, then run the command that failed again.', probe='wrapper'),
+    Entry('install-interrupted', 'the starter files were not all installed',
+          (r'interrupted installation', r'interrupted fork differs'),
+          'corner fork was cut off before it finished',
+          ('corner fork {n}',), 'The same command finishes the job and never overwrites a file.'),
+    Entry('episode-missing', 'no film in production has this number',
+          (r'EPISODE\.md does not identify', r'SLOT/ does not exist', r'Part \d+ is free', r'nothing to verify'),
+          'the number is unused, only planned, already released, or a slip',
+          ('corner prompt check {n}',), 'It says what the number means and what comes next.'),
+    Entry('engine-stale', 'the shared engine changed after this movie was made',
+          (r'the live engine changed after the candidate was reviewed', r'engine sources? changed after the candidate',
+           r'engine source files changed after the candidate', r'sealed engine differs'),
+          'a file under engine/ differs from checks/candidate-engine.json',
+          ('git -C {root} status --short -- engine', *REBUILD),
+          'Another film or session may own that change, so never revert it. ' + REUSE, probe='engine'),
+    Entry('engine-unrecorded', 'there is no record of the engine that made this movie',
+          (r'candidate-engine\.json is missing', r'candidate-engine\.json is unreadable'),
+          'the build stopped before it wrote checks/candidate-engine.json', REBUILD, REUSE, probe='engine'),
+    Entry('engine-symlink', 'engine/ holds a link or misses a file',
+          (r'refusing symlink \S*engine', r'restore the live engine/'),
+          'the engine must hold all of its files as real files, so their contents can be recorded',
+          stop='tell the owner, or whoever changed it. Every film shares engine/.', probe='engine'),
+    Entry('candidate-missing', 'there is no review movie yet',
+          (r'missing SLOT/candidate\.mp4', r'candidate file is missing', r'SLOT/candidate\.mp4 is missing',
+           r'SLOT/candidate\.mp4 and candidate\.sha256 are missing'),
+          'the review movie has not been built, or its build has not finished', REBUILD,
+          'Review the early cut first.', probe='candidate'),
+    Entry('sidecar-missing', 'the movie has no recorded SHA-256',
+          (r'missing SLOT/candidate\.sha256', r'candidate sidecar is missing'),
+          'a build writes candidate.sha256 last, once every check has passed. It failed, or is still running',
+          REBUILD, REUSE + ' Never write that file by hand.', probe='candidate'),
+    Entry('sidecar-format', 'candidate.sha256 is not what a build writes',
+          (r'candidate\.sha256 is not', r'sidecar names', r'sidecar must name', r'candidate sidecar is malformed'),
+          'it was edited or written by something else', REBUILD,
+          REUSE + ' Never write that file by hand.', probe='candidate'),
+    Entry('sidecar-stale', 'the movie is not the one its SHA-256 was recorded for',
+          (r'candidate hashes to \w+, sidecar says', r'sha256sum -c failed', r'candidate bytes hash to',
+           r'candidate sidecar does not match movie'),
+          'the movie changed after its checks passed', REBUILD, REUSE, probe='candidate'),
+    Entry('sha-mismatch', 'the SHA-256 you named is not the current movie',
+          (r'sidecar says \w+, --sha says', r'named SHA \w+\S* does not match', r'--sha \w+\S* does not match'),
+          'the number was copied from another cut, or the movie changed since',
+          ('corner status {n}',),
+          'Never swap in another number to get past this. An approval covers one exact file, so show the owner the current '
+          'movie and wait for a new answer.', probe='candidate', anytime=True),
+    Entry('sha-format', 'the SHA-256 is incomplete', (r'--sha must be',),
+          'a full SHA-256 has 64 characters, 0 to 9 and a to f',
+          ('corner status {n}',), 'It prints the whole number.', anytime=True),
+    Entry('master-conflict', 'films/part{n}.mp4 already holds another movie',
+          (r'already exists with \w+, not the approved', r'films/part\d+\.mp4 is \w+, not the approved'),
+          'a released film is never overwritten, and this approval names other bytes',
+          stop='tell the owner. Never delete or replace a released film.', probe='master'),
+    Entry('delivery-exists', 'part of this film is already in films/ or the archive',
+          (r'delivery target already exists', r'refusing to overwrite a released file',
+           r'refusing an existing or linked archive'),
+          'a release only adds files and never replaces one',
+          ('corner status {n}',), stop='if the film is not released, tell the owner what is there. ' + UNTOUCHED,
+          probe='delivery', anytime=True),
+    Entry('already-released', 'the film is already released',
+          (r'already released', r'all steps are recorded as complete', r'part \d+ is released'),
+          'the film, its card and its archive are in place', ('corner status {n}',),
+          'Nothing is waiting for it.', anytime=True),
+    Entry('job-running', 'a job for this film is still running',
+          (r'state=running', r'attached to running', r'another corner job or release is running',
+           r'another corner-release is running', r'episode lock is held', r'different job, attach'),
+          'one job at a time may write to a film',
+          ('corner status {n}',), 'It names the job and the command that joins it. Never start a second one.',
+          probe='lock', anytime=True),
+    Entry('review-missing', 'a review this film asks for has no script',
+          (r'required review',),
+          'release.toml names a review script that does not exist',
+          note='Write the script that {slot}/release.toml names, or put back its last version from Git.', probe='reviews'),
+    Entry('config-toml', '{slot}/release.toml has a mistake in it', (r'bad TOML in',),
+          'nothing can be checked or released until it reads as TOML',
+          ('corner release {n} --preflight',), 'The message names the line. Change only your own reviews in it.',
           probe='config'),
-    Entry('delivery-exists', 'the film, card, checks or archive already exist',
-          [r'delivery target already exists', r'refusing to overwrite a released file'],
-          'delivery preserves existing files and directories',
-          ['corner status {n}'], 'check the existing release before continuing', probe='delivery'),
+    Entry('checker-missing', 'the scene checker is missing', (r'no video_check\.py found', r'video_check\.py not found'),
+          '/workspace/tools/video_check.py is shared by every film',
+          stop='tell the owner, or whoever changed /workspace/tools.', probe='checker'),
     Entry('card-unfinished', 'the episode card still needs its story facts',
-          [r'EPISODE\.md needs its story facts', r'EPISODE\.md is not finished'],
+          (r'EPISODE\.md needs its story facts', r'EPISODE\.md is not finished'),
           'the filmmaker writes the title, Story, Cast, Wardrobe and Ending. Corner adds the movie facts at release',
-          [], 'edit next/EPISODE.md, one "Label • fact" per line, at most 15 lines once released', probe='review'),
+          note='Edit {slot}/EPISODE.md, one "Label • fact" per line.', probe='review'),
     Entry('notes-missing', 'nobody has written about this exact movie',
-          [r'review-notes\.txt has nothing under'],
-          'notes on an earlier candidate do not describe this one',
-          [], 'watch and listen to next/candidate.mp4, then write under its heading in next/checks/review-notes.txt',
+          (r'review-notes\.txt has nothing under',),
+          'notes on an earlier cut do not describe this one',
+          note='Watch and listen to {slot}/candidate.mp4, then write under its heading in {slot}/checks/review-notes.txt.',
           probe='review'),
-    Entry('packet-stale', 'the review packet describes another movie or older evidence',
-          [r'review-packet\.md does not describe', r'review packet not written'],
-          'the packet is generated after a full verify, and its page is not meant to be edited',
-          ['corner evidence {n} --packet'], probe='review'),
-    Entry('wait-cap', '--wait is above the five-minute tool limit',
-          [r'--wait must be at most'],
-          'calls must return before the 300 s tool timeout',
-          ['corner verify {n} --detach'], 'or pass --wait 240'),
-    Entry('job-running', 'the job is still running',
-          [r'state=running', r'attached to running'],
-          'not an error: the detached job keeps running after the call returns',
-          ['corner status {n} --brief'], 'rerun the same command to keep waiting'),
-    Entry('step-timeout', 'a verify step timed out',
-          [r'timed out after \d+'],
-          'the check ran longer than [verify] step_timeout_seconds',
-          ['corner verify {n} --dry-run'], 'run the step on its own to see where it stalls'),
-    Entry('video-check-fail', 'video_check reported a failure',
-          [r'^FAIL next '],
-          'video_check found a failing property, frame or input',
-          ['corner check {n}'],
-          'the FAIL line names the property and frame; see /workspace/tools/video_check.md'),
-    Entry('egl', 'no EGL/OpenGL context',
-          [r'\bEGL\b', r'create_standalone_context', r'moderngl\.Error'],
-          'the GPU context could not be created', ['corner doctor']),
-    Entry('disk', 'the disk is full', [r'No space left on device'],
-          'a write failed for lack of space', ['corner doctor']),
-    Entry('module-missing', 'an import failed',
-          [r"ModuleNotFoundError: No module named"],
-          'next/run uses the project engine and workspace virtual environment',
-          ['corner verify {n} --dry-run'],
-          'check /workspace/venv/bin/python3 or fix the import path'),
-    Entry('traceback', 'a check raised an exception',
-          [r'Traceback \(most recent call last\)', r'AssertionError'],
-          'a check failed an assertion or crashed',
-          ['corner verify {n}'], 'fix the file:line named by the last traceback frame, then rerun'),
+    Entry('packet-stale', 'the review packet describes another movie or older results',
+          (r'review-packet\.md does not describe', r'review packet not written'),
+          'the packet is written after a full verify, and its page is not meant to be edited',
+          ('corner evidence {n} --packet',), probe='review'),
+    Entry('pass-line', 'a check ended without its PASS line', (r'without the PASS line',),
+          'a check that says nothing cannot show that it tested anything',
+          ('corner verify {n}',), 'Print one PASS line in the first 4 KB when it succeeds.'),
+    Entry('step-timeout', 'a check took too long', (r'timed out after \d+',),
+          'it ran longer than step_timeout_seconds in corner.toml, or it hangs',
+          ('corner verify {n} --dry-run --json',), 'It prints the command of every check. Run that one alone to see where '
+          'it stops.', anytime=True),
+    Entry('scene-check', 'the scene checker found a fault',
+          (r'^FAIL (?:next|SLOT|episodes/part\d+)\b.* time=',),
+          'an invented change of timing or a real frame broke a rule of the scene',
+          ('corner check {n}',), 'Its message names the rule and the frame. /workspace/tools/video_check.md explains them.'),
+    Entry('egl', 'the graphics card is not reachable',
+          (r'\bEGL\b', r'create_standalone_context', r'moderngl\.Error'),
+          'no drawing context could be opened, so nothing can be rendered here', ('corner doctor',), anytime=True),
+    Entry('disk', 'the disk is full', (r'No space left on device',), 'a write failed', ('corner doctor',),
+          'It shows the free space. The same command carries on once there is room.', anytime=True),
+    Entry('module-missing', 'an import failed', (r"ModuleNotFoundError: No module named",),
+          'a module name is wrong, or it belongs to another film', ('corner verify {n}',),
+          'Import from the shared engine or from {slot}, never from another film or an archive.'),
+    Entry('traceback', 'a check failed or crashed',
+          (r'Traceback \(most recent call last\)', r'AssertionError'),
+          'the last line of the message says what was wrong', ('corner verify {n}',),
+          'Fix the file and line it names, then run it again.'),
 ]
 
 BY_KEY = {entry.key: entry for entry in CATALOGUE}
@@ -232,41 +239,26 @@ EP_PATTERNS = [
 SHA_IN_TEXT = re.compile(r'(?<![0-9a-f])([0-9a-f]{64})(?![0-9a-f])')
 
 
-def values(n=None, sha=None, root=None, python=None):
-    n_text = str(n) if n is not None else 'N'
-    return {
-        'n': n_text,
-        'sha': sha or SHA_PLACEHOLDER,
-        'root': str(root) if root else '/workspace/corner',
-        'python': python or '/workspace/venv/bin/python3',
-    }
+def values(n=None, root='/workspace/corner'):
+    name = 'N' if n is None else str(n)
+    return dict(n=name, slot=f'episodes/part{name}', root=str(root))
 
 
 def fill(template, vals):
-    template = template.replace('next/', 'episodes/part{n}/')
-    try:
-        return template.format(**vals)
-    except (KeyError, IndexError, ValueError):
-        return template
-
-
-def fixes(key, vals):
-    entry = BY_KEY.get(key)
-    return [fill(t, vals) for t in entry.fixes] if entry else []
+    """Fill {n}, {slot} and {root}. Any other brace is text."""
+    return re.sub(r'\{(n|slot|root)\}', lambda m: vals[m[1]], template)
 
 
 def match(text):
     """Entries whose patterns occur in text, most specific first."""
-    text = re.sub(r'episodes/part\d+/', 'next/', text or '')
-    return [entry for entry in CATALOGUE if any(p.search(text) for p in entry.patterns)]
+    text = re.sub(r'(?:[\w./-]*/)?(?:episodes/part\d+|\bnext)/', 'SLOT/', text or '')
+    return [entry for entry in CATALOGUE if any(re.search(p, text, re.I | re.M) for p in entry.patterns)]
 
 
 def lookup(query):
     """An exact key, or the entries matching the error text."""
     key = (query or '').strip()
-    if key in BY_KEY:
-        return [BY_KEY[key]]
-    return match(query)
+    return [BY_KEY[key]] if key in BY_KEY else match(query)
 
 
 def infer_episode(text):

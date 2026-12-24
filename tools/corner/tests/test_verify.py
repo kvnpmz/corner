@@ -194,18 +194,17 @@ class VerifyTests(CornerTestCase):
         self.assertIn('verify 14 FAIL at release/preflight', proc.stdout)
         self.assertIn('FAIL engine-stale: 1 engine source files changed after the candidate',
                       proc.stdout)
-        self.assertIn(f'fix: cd {self.project} && git status --short -- engine', proc.stdout)
+        self.assertIn(f'fix: git -C {self.project} status --short -- engine', proc.stdout)
         self.assertIn('NEXT corner explain direction-stale --episode 14', proc.stdout)
         self.assertLessEqual(len(proc.stdout.strip().splitlines()), 15)
 
-    def test_engine_bytecode_warns_but_passes(self):
+    def test_engine_bytecode_passes_without_a_repair(self):
         episode.add_bytecode(self.project, record=True)
         proc = self.run_cli('verify', '14', '--only', 'release', '--wait', '60', timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn('verify 14 ok: 4 passed', proc.stdout)
-        self.assertIn('WARN engine-cache', proc.stdout)
-        self.assertIn("fix: cd " + str(self.project) + " && find engine -name '*.py[co]' -delete",
-                      proc.stdout)
+        self.assertNotIn('WARN', proc.stdout)
+        self.assertNotIn('fix: ', proc.stdout)
 
     def test_json_result_carries_report(self):
         (self.part / 'smoke.py').write_text(episode.FAILING_SMOKE)
@@ -248,11 +247,11 @@ class VerifyTests(CornerTestCase):
         self.assertIn('Part 15 is free', proc.stdout)
         self.assertFalse((self.project/'episodes/part15').exists())
 
-    def test_missing_card_points_to_fork(self):
+    def test_missing_card_is_named(self):
         (self.part / 'EPISODE.md').unlink()
         proc = self.run_cli('verify', '14')
         self.assertEqual(proc.returncode, 3)
-        self.assertIn('EPISODE.md', proc.stdout)
+        self.assertIn('episodes/part14/EPISODE.md is missing', proc.stdout)
 
 
 if __name__ == '__main__':

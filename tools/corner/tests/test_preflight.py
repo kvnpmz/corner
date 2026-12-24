@@ -5,6 +5,7 @@ import subprocess
 import unittest
 
 from common import CornerTestCase
+from cornerctl.repairs import CATALOGUE
 import episode
 
 
@@ -51,22 +52,14 @@ class PreflightTests(CornerTestCase):
         self.run_cli('explain', 'engine-stale', '--episode', '14')
         self.assertEqual(before, self.snapshot())
 
-    def test_engine_bytecode_is_a_warning_and_its_fix_works(self):
-        episode.add_bytecode(self.project, record=False)
-        proc = self.preflight()
+    def test_engine_bytecode_needs_no_repair(self):
+        files = episode.add_bytecode(self.project, record=False)
+        proc, data = self.run_json('release', '14', '--preflight')
         self.assertEqual(proc.returncode, 0, proc.stdout)
-        self.assertIn('preflight part 14 ok: 0 problems, 1 warnings', proc.stdout)
-        self.assertIn('WARN engine-cache: 2 bytecode files under engine/ (ignored for engine comparison',
-                      proc.stdout)
-        self.assertNotIn('engine-record-bytecode', proc.stdout)
-        self.assertIn(f'NEXT corner gate 14 --sha {self.sha}', proc.stdout)
-        fixes = fixes_in(proc.stdout)
-        self.assertEqual(len(fixes), 1, proc.stdout)
-        done = subprocess.run(['sh', '-c', fixes[0]], capture_output=True, text=True)
-        self.assertEqual(done.returncode, 0, fixes[0] + done.stderr)
-        self.assertFalse((self.project / 'engine/__pycache__').exists())
-        again = self.preflight()
-        self.assertIn('preflight part 14 ok: 0 problems, 0 warnings', again.stdout)
+        self.assertEqual(data['preflight']['findings'], [])
+        self.assertIn('2 bytecode files under engine/, which no check or release counts', data['preflight']['notes'])
+        self.assertEqual(data['next'], [f'corner gate 14 --sha {self.sha}'])
+        self.assertTrue(all(path.is_file() for path in files))
 
     def test_release_tool_accepts_what_preflight_passes(self):
         episode.add_bytecode(self.project, record=True)
@@ -77,15 +70,26 @@ class PreflightTests(CornerTestCase):
         sources = {k: v for k, v in record.items() if not lib.paths.is_cache(k)}
         self.assertEqual(lib.paths.tree_hashes(project.root / 'engine'), sources)
 
-    def test_engine_source_edit_is_stale_not_bytecode(self):
+    def test_an_engine_edit_names_its_owner_first_and_then_the_rebuild(self):
         (self.project / 'engine/rig.py').write_text('SPINE = 4\n')
         proc = self.preflight()
         self.assertEqual(proc.returncode, 1)
         self.assertIn('FAIL engine-stale: 1 engine source files changed after the candidate: '
                       'engine/rig.py changed', proc.stdout)
-        self.assertIn('git status --short -- engine', proc.stdout)
-        self.assertIn('corner build 14 candidate', proc.stdout)
-        self.assertNotIn('engine-record-bytecode', proc.stdout)
+        look = f'git -C {self.project} status --short -- engine kit library ../tools/corner'
+        self.assertIn('FAIL uncommitted-shared: shared files have uncommitted changes: engine/rig.py', proc.stdout)
+        self.assertIn('fix: corner prepare 14 --candidate', proc.stdout)
+        self.assertIn(f'NEXT {look}, then corner release 14 --preflight', proc.stdout)
+        shown = subprocess.run(look.split(), capture_output=True, text=True)
+        self.assertEqual(shown.stdout.split(), ['M', 'engine/rig.py'], shown.stderr)
+        self.assertIn('NEXT ' + look, self.gate().stdout)
+        episode.commit(self.project, 'engine')
+        proc, data = self.run_json('release', '14', '--preflight')
+        found = {f['key']: f for f in data['preflight']['findings']}
+        self.assertEqual(set(found), {'direction-stale', 'engine-stale', 'uncommitted-own', 'production-stale'})
+        self.assertEqual(found['uncommitted-own']['message'],
+                         'engine/rig.py changed since the last preparation, run corner prepare 14')
+        self.assertEqual(data['next'], ['corner prepare 14 --candidate'])
 
     def test_sidecar_format_is_caught(self):
         (self.project / 'episodes/part14/candidate.sha256').write_text(f'{self.sha} candidate.mp4\n')
@@ -180,11 +184,12 @@ class PreflightTests(CornerTestCase):
         self.assertIn('preflight part 14: already released', proc.stdout)
         self.assertIn('preflight=released', proc.stdout)
 
-    def test_missing_episode(self):
-        proc = self.run_cli('release', '15', '--preflight')
-        self.assertEqual(proc.returncode, 3)
-        self.assertIn('episodes/part15/contract.toml',proc.stdout)
-        self.assertIn('repair',proc.stdout)
+    def test_a_number_without_a_film_has_nothing_to_release(self):
+        for extra in (['--preflight'], ['--status'], ['--sha', self.sha]):
+            proc = self.run_cli('release', '15', *extra)
+            self.assertEqual(proc.returncode, 3)
+            self.assertIn('Part 15 is free, so there is nothing to release', proc.stdout)
+            self.assertIn('NEXT corner prompt plan 15', proc.stdout)
 
     def test_preflight_rejects_release_flags(self):
         proc = self.run_cli('release', '14', '--preflight', '--from', 'verify')
@@ -198,8 +203,8 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertFalse(data['ok'])
         found = [(f['key'], f['level']) for f in data['preflight']['findings']]
-        self.assertEqual(found, [('direction-stale','fail'),('engine-cache','warn'),
-                                 ('engine-stale','fail'),('production-stale','fail')])
+        self.assertEqual(found, [('direction-stale','fail'),('engine-stale','fail'),
+                                 ('uncommitted-shared','fail'),('production-stale','fail')])
         self.assertTrue(all(f['fixes'] for f in data['preflight']['findings']))
 
 
@@ -212,18 +217,20 @@ class ExplainTests(CornerTestCase):
         proc = self.run_cli('explain')
         self.assertEqual(proc.returncode, 0)
         self.assertIn('known failures; corner explain KEY --episode N', proc.stdout)
-        self.assertIn('engine-record-bytecode', proc.stdout)
+        for entry in CATALOGUE:
+            self.assertIn(entry.key, proc.stdout)
         self.assertLessEqual(len(proc.stdout.strip().splitlines()), 15)
-        self.assertIsNotNone(field(proc.stdout, 'known'))
+        self.assertEqual(field(proc.stdout, 'known'), str(len(CATALOGUE)))
 
     def test_key_without_episode_gives_templates(self):
-        proc = self.run_cli('explain', 'engine-cache')
+        proc = self.run_cli('explain', 'engine-stale')
         self.assertEqual(proc.returncode, 0)
-        self.assertIn('engine-cache: bytecode under the live engine/', proc.stdout)
+        self.assertIn('engine-stale: the shared engine changed after this movie was made', proc.stdout)
         self.assertIn('cause: ', proc.stdout)
-        self.assertIn("fix: cd ", proc.stdout)
-        self.assertIn('note: pass --episode N', proc.stdout)
-        self.assertIn('match=engine-cache', proc.stdout)
+        self.assertIn('fix: corner prepare N --candidate', proc.stdout)
+        self.assertIn('note: --episode N checks the film', proc.stdout)
+        self.assertIn('match=engine-stale', proc.stdout)
+        self.assertIsNone(field(proc.stdout, 'live'))
 
     def test_error_text_with_episode_checks_live(self):
         (self.project / 'engine/rig.py').write_text('SPINE = 4\n')
@@ -232,29 +239,26 @@ class ExplainTests(CornerTestCase):
         proc = self.run_cli('explain', text)
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn('engine-stale: ', proc.stdout)
-        self.assertIn('live part 14: 1 problem(s)', proc.stdout)
-        self.assertIn('FAIL engine-stale: 1 engine source files changed after the candidate: '
-                      'engine/rig.py changed', proc.stdout)
-        self.assertIn(f'fix: cd {self.project} && git status --short -- engine', proc.stdout)
-        self.assertIn('live=1', proc.stdout)
+        self.assertIn('now: Part 14 is in production • rules directed-v1 • movie ', proc.stdout)
+        self.assertIn('live: 1 engine source files changed after the candidate: engine/rig.py changed', proc.stdout)
+        self.assertIn(f'fix: git -C {self.project} status --short -- engine', proc.stdout)
+        self.assertIn('so never revert it', proc.stdout)
+        self.assertIn('live=yes', proc.stdout)
 
-    def test_old_part13_error_with_only_bytecode_is_a_warning_now(self):
+    def test_nothing_is_repaired_when_the_live_check_passes(self):
         episode.add_bytecode(self.project, record=True)
         proc = self.run_cli('explain', 'ERROR the live engine changed after the candidate '
                             'was reviewed', '--episode', '14')
-        self.assertIn('live part 14: 1 warning(s)', proc.stdout)
-        self.assertIn('WARN engine-cache', proc.stdout)
-        self.assertNotIn('FAIL', proc.stdout)
-
-    def test_live_check_reports_clean_episode(self):
-        proc = self.run_cli('explain', 'engine-cache', '--episode', '14')
         self.assertEqual(proc.returncode, 0)
-        self.assertIn('live: part 14: the engine checks pass now', proc.stdout)
+        self.assertIn('live: not the case now, that check passes', proc.stdout)
+        self.assertEqual(fixes_in(proc.stdout), ['corner status 14'])
+        self.assertIn('note: Nothing to repair here. Run the command that failed again.', proc.stdout)
+        self.assertIn('live=no', proc.stdout)
 
     def test_stdin(self):
-        proc = self.run_cli('explain', '-', input='Error: two different video_check copies\n')
+        proc = self.run_cli('explain', '-', input='FAIL prepare: shared files have uncommitted changes: engine/a.py\n')
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn('match=checker-copies', proc.stdout)
+        self.assertIn('match=uncommitted-shared', proc.stdout)
 
     def test_no_match(self):
         proc, data = self.run_json('explain', 'the quick brown fox')

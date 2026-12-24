@@ -4,22 +4,13 @@ import json
 from pathlib import Path
 import tomllib
 
-from .config import Layout, TOOL_ROOT
+from .config import Layout
 from .errors import RefusedError
 from .util import sha256_file
 
-TEMPLATES = TOOL_ROOT / "templates/direct"
 ENTRY = ["sh", "next/run"]
-PROBE = ENTRY + ["{checker}", "next", "--root", "{root}", "--force"]
 CHECKER = "/workspace/tools/video_check.py"
-VERIFY = dict(
-    video_check=PROBE,
-    video_check_deep=PROBE + ["--deep"],
-    pass_prefix="PASS next ",
-    checker_shared=CHECKER,
-    checker="",
-    engine_check=ENTRY + ["engine/check.py", "next", "{master}"],
-)
+FILMMAKER, OWNER = "filmmaker", "owner"
 REVIEWS = {
     "delivery-encode": ENTRY + ["-m", "presets", "{master}"],
     "direction-verify": ENTRY + ["next/prepare.py", "verify"],
@@ -28,33 +19,6 @@ REVIEWS = {
     "production-models": ENTRY + ["engine/production.py", "models"],
     "production-screen": ENTRY + ["engine/production.py", "screen", "{master}"],
 }
-REPLACED = {
-    "gates": ENTRY + ["next/gates.py"],
-    "captions": ENTRY + ["next/captions_check.py"],
-    **{
-        name: ENTRY + [f"next/{script}.py", "{master}"]
-        for name, script in [
-            ("opening", "opening"),
-            ("performance", "performance_review"),
-            ("eyes", "eye_review"),
-            ("sightlines", "sightlines"),
-            ("boundary", "boundary"),
-        ]
-    },
-}
-
-
-def release_config(data, legacy):
-    verify = data.setdefault("verify", {})
-    verify.update(VERIFY)
-    extras = [
-        r
-        for r in verify.get("reviews", [])
-        if r["name"] not in REVIEWS
-        and not (legacy and r["name"] in REPLACED and r["command"] == REPLACED[r["name"]])
-    ]
-    verify["reviews"] = [dict(name=k, required=True, command=v) for k, v in REVIEWS.items()] + extras
-    return data
 
 
 def wiring(layout, episode=None):
@@ -109,7 +73,7 @@ def sources(root):
             ):
                 continue
             if str(p) not in inputs:
-                raise ValueError(f"new input {p}, rerun prep")
+                raise ValueError(f"new input {p}, run corner build {Layout(root).number()} prep")
     outputs = {f"{Layout(root).relative}/" + k: v for k, v in receipt["outputs"].items()}
     saved = {f"{Layout(root).relative}/checks/direction-inputs/{inputs[k]}": inputs[k] for k in receipt["saved"]}
     if set(prepared["stems"]) != {"dialogue", "atmosphere", "foley", "music", "premix"}:
@@ -117,7 +81,7 @@ def sources(root):
     audio = {f"{Layout(root).relative}/audio/{k}.wav": v for k, v in dict(prepared["stems"], mix=prepared["mix"]).items()}
     for name, sha in (inputs | outputs | saved | audio).items():
         if file_hash(root, name) != sha:
-            raise ValueError(f"{name} changed, rerun prep")
+            raise ValueError(f"{name} changed, run corner build {Layout(root).number()} prep")
     result["checker"] = sha256_file(CHECKER)
     return result
 
@@ -302,18 +266,26 @@ def proof(root, full=True):
 
 def next_step(root, n):
     """A hint only. Never imports an episode, authorizes a release or changes a file."""
+    return upcoming(root, n)[1]
+
+
+def upcoming(root, n):
+    """(who decides, what comes next). None means a command is all it takes. The filmmaker or the owner means a
+    planned stop, where Corner waits for somebody's judgment on purpose."""
     layout = Layout(root)
     here = layout.next
     try:
         wiring(layout)
     except (OSError, ValueError, RefusedError) as exc:
-        return f"check fork wiring • {str(exc)[:105]}"
+        from .recovery import trouble
+        broken = trouble(dict(wiring=str(exc), known=True, delivery=None))
+        return None, f"corner explain {broken.key} --episode {n} • {str(exc)[:105]}"
     if not (here / "SCRIPT.md").is_file():
-        return f"write episodes/part{n}/SCRIPT.md, then set actors in cues.json and readings in voices.json"
+        return FILMMAKER, f"write episodes/part{n}/SCRIPT.md, then set actors in cues.json and readings in voices.json"
     options = layout.checks / "night/options.json"
     if not options.is_file():
-        return f"corner build {n} voices"
-    audition = f"corner direct {n} takes • audition, set pick and why, then corner build {n} approve"
+        return None, f"corner build {n} voices"
+    audition = FILMMAKER, f"corner direct {n} takes • audition, set pick and why, then corner build {n} approve"
     if not (here / "approved.json").is_file() or not (here / "take-decisions.json").is_file():
         return audition
     try:
@@ -323,34 +295,37 @@ def next_step(root, n):
         if decisions["options"] != sha256_file(options) or decisions["choices"] != choices:
             return audition
         if not (here / "direction.json").is_file():
-            return f"finish the scene and mix, then corner prepare {n}"
+            return FILMMAKER, f"finish the scene and mix, then corner prepare {n}"
         sources(root)
     except (ValueError, OSError, KeyError, AttributeError, TypeError, RefusedError):
-        return f"corner prepare {n} • after any new takes, audition and lock them first"
+        return None, f"corner prepare {n} • after any new takes, audition and lock them first"
     if not (here / "staging.py").is_file():
-        return f"write episodes/part{n}/staging.py using DIRECTING.md, then preview one shot"
-    if not (layout.work / "early/night/workprint.mp4").is_file():
-        return f"corner build {n} workprint"
+        return FILMMAKER, f"write episodes/part{n}/staging.py using DIRECTING.md, then preview one shot"
+    early = layout.work / "early/night/workprint.mp4"
+    if not early.is_file():
+        return None, f"corner build {n} workprint"
     if not layout.candidate.is_file():
-        return f"inspect workprint, then corner prepare {n} --candidate (already prepared: corner build {n} candidate)"
+        return FILMMAKER, f"review the early cut {early.relative_to(root)}, then corner prepare {n} --candidate"
     try:
         report = json.loads((layout.checks / "render.json").read_bytes())
         prepared = json.loads((here / "prepared.json").read_bytes())
         if report["direction"] != prepared["direction"] or report["audio"] != prepared["mix"]:
-            return f"corner prepare {n} --candidate • previous render predates prep"
+            return None, f"corner prepare {n} --candidate • the movie is older than the prepared film"
         if (not layout.sidecar.is_file() or layout.sidecar.read_text().strip() !=
                 f"{report['movie']}  {layout.relative}/candidate.mp4" or report["movie"] != sha256_file(layout.candidate)):
-            return f"fix any failed reviews and resume corner prepare {n} --candidate • stale movie or sidecar"
+            return None, f"corner prepare {n} --candidate • the movie has not passed every check, fix what failed first"
         proof(root)
         from . import packet
         missing = [key for key, _ in packet.problems(layout, n, report["movie"])]
     except (ValueError, OSError, KeyError, TypeError, RefusedError):
-        return f"corner verify {n} • evidence missing or stale"
+        return None, f"corner verify {n} • evidence missing or stale"
     if "packet-stale" in missing:
-        return f"corner evidence {n} --packet • it writes the review packet for this movie"
+        return None, f"corner evidence {n} --packet • it writes the review packet for this movie"
     steps = [text for key, text in (
         ("notes-missing", f"watch {layout.relative}/candidate.mp4 and write what you saw and heard under its heading "
                           f"in {layout.relative}/checks/{packet.NOTES}"),
         ("card-unfinished", f"finish {layout.relative}/EPISODE.md")) if key in missing]
     gate = f"corner gate {n} --sha {report['movie']}"
-    return ", ".join([*steps, f"then {gate}"]) if steps else f"{gate} • then show the owner the movie and wait"
+    if steps:
+        return FILMMAKER, ", ".join([*steps, f"then {gate}"])
+    return OWNER, f"{gate} • then show the owner the movie and wait"

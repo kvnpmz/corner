@@ -11,25 +11,26 @@ import json
 import re
 from pathlib import Path
 
-from . import releaselib, repairs
+from . import jobs, recovery, releaselib, repairs
 from .errors import CornerError
 from .util import SHA_RE, sha256_file, sidecar_parts
 
 SIDECAR_RE = re.compile(r'([0-9a-f]{64})  (.+)')
-PROBES = ('state', 'lock', 'candidate', 'master', 'config', 'wrapper', 'engine',
-          'checker', 'reviews', 'delivery', 'production', 'review')
+PROBES = ('state', 'lock', 'wrapper', 'candidate', 'direction', 'master', 'config', 'engine',
+          'checker', 'reviews', 'delivery', 'sources', 'production', 'review')
 
 
 class Finding:
-    __slots__ = ('key', 'level', 'message', 'detail', 'fixes', 'note')
+    __slots__ = ('key', 'level', 'message', 'detail', 'fixes', 'note', 'stop')
 
-    def __init__(self, key, level, message, detail=None, fixes=None, note=None):
+    def __init__(self, key, level, message, detail=None, fixes=None, note=None, stop=None):
         self.key = key
         self.level = level
         self.message = message
         self.detail = [str(d) for d in (detail or [])]
         self.fixes = list(fixes or [])
         self.note = note
+        self.stop = stop
 
     def as_dict(self):
         out = {'key': self.key, 'level': self.level, 'message': self.message}
@@ -39,12 +40,9 @@ class Finding:
             out['fixes'] = self.fixes
         if self.note:
             out['note'] = self.note
+        if self.stop:
+            out['stop'] = self.stop
         return out
-
-
-def is_bytecode(rel):
-    parts = Path(str(rel)).parts
-    return '__pycache__' in parts or str(rel).endswith(('.pyc', '.pyo'))
 
 
 class Preflight:
@@ -67,7 +65,7 @@ class Preflight:
                          if isinstance(record, dict) and record.get('status') == 'ok'}
         self.candidate_sha = None
         self.sidecar_sha = None
-
+        self._now = None
 
     def _read_state(self):
         path = self.layout.release / 'state.json'
@@ -80,10 +78,6 @@ class Preflight:
     def done(self, step):
         return step in self.ok_steps
 
-    @property
-    def promoted(self):
-        return self.done('promote')
-
     def approved_sha(self):
         record = (self.state.get('steps') or {}).get('approve') or {}
         value = str(record.get('approved_sha256') or '').lower()
@@ -92,15 +86,20 @@ class Preflight:
     def sha(self):
         return self.named_sha or self.approved_sha() or self.sidecar_sha or self.candidate_sha
 
-    def values(self):
-        return repairs.values(self.n, self.sha(), self.root, self.cfg['project']['venv_python'])
+    @property
+    def now(self):
+        """What state the film is in, read once and only when something needs advice."""
+        if self._now is None:
+            self._now = recovery.situation(self.cfg, self.root, self.n)
+        return self._now
 
     def add(self, key, level, message, detail=None, fixes=None, note=None):
-        if fixes is None:
-            fixes = repairs.fixes(key, self.values())
-        if note is None and key in repairs.BY_KEY:
-            note = repairs.fill(repairs.BY_KEY[key].notes, self.values()) or None
-        self.findings.append(Finding(key, level, message, detail, fixes, note))
+        """One finding, with the advice for the state this film is in. fixes replaces the usual commands."""
+        stop = None
+        if key in repairs.BY_KEY:
+            fixes, usual, stop = recovery.advise(repairs.BY_KEY[key], self.now, self.root, fixes, True)
+            note = note or usual
+        self.findings.append(Finding(key, level, message, detail, fixes, note or None, stop or None))
 
     def fail(self, key, message, detail=None, fixes=None, note=None):
         self.add(key, 'fail', message, detail, fixes, note)
@@ -129,12 +128,8 @@ class Preflight:
             self.facts['stage'] = 'pre-approval'
 
     def p_lock(self):
-        from .runner import _holder_pid, _lock_held
-        lock = Path(self.cfg['limits']['lock_dir']) / f'part{self.n}.lock'
-        if lock.is_file() and _lock_held(lock):
-            holder = _holder_pid(lock)
-            self.warn('release-locked',
-                      f'episode lock is held by pid {holder or "?"} (a job or release is running)')
+        if recovery.running(self.now):
+            self.warn('job-running', jobs.describe(self.now['job']))
 
     def p_candidate(self):
         cand = self.root / self.out_rel / 'candidate.mp4'
@@ -161,9 +156,7 @@ class Preflight:
             shown = text.splitlines()[0][:90] if text else '(empty)'
             same = self.candidate_sha and self.sidecar_sha == self.candidate_sha
             self.fail('sidecar-format',
-                      f'candidate.sha256 is not "<64 hex>  {expected_name}": {shown}',
-                      fixes=None if same else repairs.fixes('sidecar-stale', self.values()),
-                      note=None if same else 'the recorded hash is not these bytes; rebuild the candidate')
+                      f'candidate.sha256 is not "<64 hex>  {expected_name}": {shown}')
             if not same:
                 return
         if self.candidate_sha and self.sidecar_sha and self.candidate_sha != self.sidecar_sha:
@@ -176,16 +169,21 @@ class Preflight:
                 self.fail('sha-format', '--sha must be exactly 64 hex characters')
             elif current and self.named_sha != current:
                 self.fail('sha-mismatch',
-                          f'named SHA {self.named_sha[:12]}… does not match next/candidate.sha256 ({current[:12]}…)')
+                          f'named SHA {self.named_sha[:12]}… does not match {self.out_rel}/candidate.sha256 '
+                          f'({current[:12]}…)')
         approved = self.approved_sha()
         if approved and current and approved != current:
             self.fail('approval-stale',
                       f'release state approved {approved[:12]} but the candidate is now {current[:12]}')
-        if self.layout.card.exists():
-            self._direction()
 
-    def _direction(self):
+    def p_direction(self):
         """Check the existing receipts without executing episode code or writing files."""
+        movie = self.candidate_sha
+        if 'candidate' in self.checked and (not movie or movie != self.sidecar_sha) or self.refused():
+            return
+        if not self.exists(f'{self.part_rel}/direction.json') and not movie:
+            return
+
         def checked(name):
             path = self.root / name
             if (not path.is_relative_to(self.root) or path.resolve() != path
@@ -200,22 +198,13 @@ class Preflight:
         try:
             receipt = json.loads(checked(f'{self.part_rel}/direction.json').read_bytes())
             prepared = json.loads(checked(f'{self.part_rel}/prepared.json').read_bytes())
-            report = json.loads(checked(f'{self.part_rel}/checks/render.json').read_bytes())
             match(f'{self.part_rel}/direction.json', prepared['direction'])
             match(f'{self.part_rel}/audio/mix.wav', prepared['mix'])
             for stem in ('dialogue','atmosphere','foley','music','premix'):
                 match(f'{self.part_rel}/audio/{stem}.wav', prepared['stems'][stem])
-            if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
-                    or report['audio'] != prepared['mix']):
-                raise ValueError('render predates the current edit or mix')
-            count = json.loads(checked(f'{self.part_rel}/shots.json').read_bytes())['frames']
-            pipeline = report.get('pipeline')
-            if (not isinstance(pipeline, dict) or pipeline.get('renderer') != 'engine/movie.py@1'
-                    or pipeline.get('encodedFrames') != count
-                    or pipeline.get('meshWorkers') != min(3, count)
-                    or pipeline.get('readbacks') != min(3, count)
-                    or pipeline.get('encoderThread') is not True or pipeline.get('workerFallback') is not None):
-                raise ValueError('missing or incomplete movie pipeline evidence')
+            if movie:
+                self._rendered(json.loads(checked(f'{self.part_rel}/checks/render.json').read_bytes()), prepared,
+                               json.loads(checked(f'{self.part_rel}/shots.json').read_bytes())['frames'])
             for name, sha in receipt['inputs'].items():
                 match(name, sha)
             for name in receipt['saved']:
@@ -225,15 +214,40 @@ class Preflight:
                 match(f'{self.part_rel}/' + name, sha)
         except (ValueError, OSError, KeyError, AttributeError, TypeError) as exc:
             self.fail('direction-stale', f'candidate directions need attention: {exc}',
-                      fixes=[f'corner prepare {self.n} --candidate'])
+                      fixes=['corner prepare {n} --candidate'] if movie else None)
+
+    def _rendered(self, report, prepared, count):
+        """The movie was rendered from this preparation, by the whole pipeline."""
+        if (report['movie'] != self.candidate_sha or report['direction'] != prepared['direction']
+                or report['audio'] != prepared['mix']):
+            raise ValueError('render predates the current edit or mix')
+        pipeline = report.get('pipeline')
+        if (not isinstance(pipeline, dict) or pipeline.get('renderer') != 'engine/movie.py@1'
+                or pipeline.get('encodedFrames') != count
+                or pipeline.get('meshWorkers') != min(3, count)
+                or pipeline.get('readbacks') != min(3, count)
+                or pipeline.get('encoderThread') is not True or pipeline.get('workerFallback') is not None):
+            raise ValueError('missing or incomplete movie pipeline evidence')
+
+    def p_sources(self):
+        """The release refuses files Git does not hold, and tools other than the ones that made the film."""
+        if 'candidate' in self.checked and not self.candidate_sha or self.refused():
+            return
+        approval = self.layout.release/'approval.json'
+        try:
+            commit = json.loads(approval.read_bytes())['commit'] if approval.is_file() else None
+            self.lib.selection.revision(self.project, commit)
+        except (self.lib.errors.ReleaseError, CornerError, OSError, ValueError, KeyError) as exc:
+            entry = next((e for e in repairs.match(str(exc)) if e.probe == 'sources'), None)
+            self.fail(entry.key if entry else 'uncommitted-own', str(exc))
 
     def p_production(self):
-        if self.candidate_sha:
+        if self.candidate_sha and not self.refused():
             from .production import proof
             try:
                 proof(self.root)
             except CornerError as exc:
-                self.fail('production-stale', str(exc), fixes=[f'corner verify {self.n}'])
+                self.fail('production-stale', str(exc))
 
     def p_master(self):
         master = self.layout.film(self.n)
@@ -259,24 +273,22 @@ class Preflight:
                 for s in self.rcfg['_sources']))
 
     def p_wrapper(self):
-        for rel, key in ((f'{self.part_rel}/build.sh', 'wrapper-missing'), (f'{self.part_rel}/run', 'run-missing')):
-            if not self.exists(rel):
-                self.fail(key, f'{rel} is missing')
+        """The contract, the starter files, the wiring and the sources, as every command that works on the film checks them."""
+        broken = recovery.trouble(self.now)
+        if broken and broken.probe == 'wrapper':
+            self.fail(broken.key, self.now['wiring'])
 
     def p_engine(self):
         live = self.root / 'engine'
         if not live.is_dir():
-            self.fail('engine-stale', 'the live engine/ directory is missing',
-                      fixes=[], note='restore engine/ before the release')
+            self.fail('engine-stale', 'the live engine/ directory is missing', fixes=[],
+                      note='Every film shares it. Stop and tell the owner.')
             return
-        cache = getattr(self.lib.paths, 'is_cache', is_bytecode)
+        cache = self.lib.paths.is_cache
         bytecode = sorted(p.relative_to(self.root).as_posix() for p in live.rglob('*')
                           if p.is_file() and cache(p.relative_to(live)))
         if bytecode:
-            self.warn('engine-cache',
-                      f'{len(bytecode)} bytecode files under engine/ (ignored for engine comparison; something '
-                      'ran python without -B): ' + ', '.join(bytecode[:2])
-                      + (' …' if len(bytecode) > 2 else ''))
+            self.notes.append(f'{len(bytecode)} bytecode files under engine/, which no check or release counts')
         try:
             tree = self.lib.paths.tree_hashes(live)
         except self.lib.errors.ReleaseError as exc:
@@ -295,8 +307,7 @@ class Preflight:
             if not isinstance(record, dict):
                 raise ValueError('not an object')
         except (OSError, ValueError) as exc:
-            self.fail('engine-stale', f'candidate-engine.json is unreadable: {exc}',
-                      fixes=repairs.fixes('engine-unrecorded', self.values()))
+            self.fail('engine-unrecorded', f'candidate-engine.json is unreadable: {exc}')
             return
         recorded_bytecode = sorted(k for k in record if cache(k))
         sources = {k: v for k, v in record.items() if not cache(k)}
@@ -310,48 +321,19 @@ class Preflight:
                 state = 'added' if rel not in sources else ('removed' if rel not in tree else 'changed')
                 labels.append(f'engine/{rel} {state}')
             self.fail('engine-stale',
-                      f'{len(changed)} engine source files changed after the candidate: ' + ', '.join(labels),
-                      fixes=[repairs.fill('cd {root} && git status --short -- engine', self.values()),
-                             repairs.fill('corner build {n} candidate', self.values())],
-                      note='revert an accidental edit; an intended one needs a new candidate and approval')
+                      f'{len(changed)} engine source files changed after the candidate: ' + ', '.join(labels))
 
-    def resolve_checker(self):
-        """(path, None) or (None, Finding) exactly as Steps.checker() decides."""
-        verify = self.rcfg['verify']
-        local = self.fill(verify.get('checker') or '')
-        shared = verify.get('checker_shared') or ''
-        local_path = (self.root / local) if local else None
-        shared_path = Path(shared) if shared else None
-        chosen = local_path if local_path is not None and local_path.is_file() else None
-        if shared_path is not None and shared_path.is_file():
-            if chosen is not None and sha256_file(chosen) != sha256_file(shared_path):
-                fixes = repairs.fixes('checker-copies', self.values())
-                note = repairs.BY_KEY['checker-copies'].notes
-                if self.promoted:
-                    fixes, note = [], 'set checker_shared = "" under [verify] in next/release.toml'
-                return None, Finding('checker-copies', 'fail',
-                                     f'two different video_check copies: {local} and {shared}',
-                                     fixes=fixes, note=note)
-            chosen = shared_path
-        if chosen is None:
-            return None, Finding('checker-missing', 'fail', 'no video_check.py found for the release',
-                                 fixes=repairs.fixes('checker-missing', self.values()))
-        return str(chosen), None
+    def checker(self):
+        """The scene checker the release will use. A stamped film can only name the shared one."""
+        shared = Path(self.rcfg['verify'].get('checker_shared') or self.cfg['project']['checker'])
+        return str(shared) if shared.is_file() else None
 
     def p_checker(self):
         if self.rcfg is None:
             return
-        path, finding = self.resolve_checker()
-        if finding is not None:
-            self.findings.append(finding)
-        else:
-            self.facts['checker'] = path
-        for key in ('video_check', 'video_check_deep'):
-            tokens = [self.fill(t, checker='{checker}') for t in self.rcfg['verify'].get(key, [])]
-            if tokens and self.part_rel not in tokens:
-                self.fail('checker-args', f'[verify] {key} gives video_check no "{self.part_rel}" argument',
-                          detail=[' '.join(tokens)[:160]])
-                break
+        self.facts['checker'] = self.checker()
+        if not self.facts['checker']:
+            self.fail('checker-missing', 'no video_check.py found for the release')
 
     def p_reviews(self):
         if self.rcfg is None:
@@ -370,10 +352,17 @@ class Preflight:
                        self.layout.record(self.n)):
             if target.exists() or target.is_symlink():
                 self.fail('delivery-exists', f'delivery target already exists: {target}')
+                break
+
+    def refused(self):
+        """Whether Corner refuses the files of this film. Preparing and verifying it stop there, so nothing about them
+        can be said before that is repaired."""
+        return any(f.level == 'fail' and repairs.BY_KEY.get(f.key) and repairs.BY_KEY[f.key].probe == 'wrapper'
+                   for f in self.findings)
 
     def p_review(self):
         """The packet, the notes and the card. They only make sense for a movie whose evidence is current."""
-        if self.done('approve') or not self.candidate_sha or any(
+        if self.done('approve') or not self.candidate_sha or self.refused() or any(
                 f.level == 'fail' and f.key in ('production-stale', 'sidecar-stale', 'sidecar-missing')
                 for f in self.findings):
             return
@@ -395,7 +384,9 @@ class Preflight:
             self.facts.update(stage='released', release_steps_ok=[])
             return self
         if self.layout.number() != self.n:
-            self.fail('episode-missing', f'{self.part_rel}/EPISODE.md does not identify Part {self.n}')
+            self.p_wrapper()
+            if not self.findings:
+                self.fail('episode-missing', f'{self.part_rel}/EPISODE.md does not identify Part {self.n}')
             return self
         self.p_state()
         self.checked.append('state')
@@ -404,7 +395,7 @@ class Preflight:
         if not (self.root / self.part_rel).is_dir():
             self.fail('episode-missing', f'{self.part_rel}/ does not exist')
             return self
-        if 'config' not in wanted and any(p in wanted for p in ('wrapper', 'checker', 'reviews')):
+        if 'config' not in wanted and any(p in wanted for p in ('checker', 'reviews')):
             wanted.insert(0, 'config')
         if 'candidate' not in wanted:
             self._quiet_candidate()
@@ -418,7 +409,7 @@ class Preflight:
                 raise
             except Exception as exc:
                 self.fail('preflight-error', f'{name} probe crashed: {exc.__class__.__name__}: {exc}',
-                          fixes=[], note='rerun with CORNER_DEBUG=1 for the traceback')
+                          fixes=[], note='Run it again with CORNER_DEBUG=1 for the traceback.')
             self.checked.append(name)
         return self
 
@@ -451,8 +442,19 @@ def run(cfg, root, n, sha=None, probes=None, skip=()):
     return Preflight(cfg, root, n, sha).run(probes, skip).report()
 
 
+def leading(failures):
+    """The failure behind the others. Nothing works while Corner refuses the film's own files. Nothing can be prepared
+    while files that all films share are uncommitted, and after an approval it matters most what changed."""
+    for known in ([e.key for e in repairs.CATALOGUE if e.probe == 'wrapper'], ('uncommitted-shared', 'changed-after-approval')):
+        found = next((f for f in failures if f['key'] in known), None)
+        if found:
+            return found
+    return failures[0]
+
+
 def render(findings, budget):
-    """Failure and warning lines with deduplicated fixes, at most budget lines."""
+    """Failure and warning lines with deduplicated fixes, at most budget lines. Of a stop only what to say first:
+    the rest is the same for every failure of an approved film, and the caller says it once."""
     lines = []
     seen = set()
     for item in findings:
@@ -468,7 +470,8 @@ def render(findings, budget):
                 continue
             seen.add(fix)
             lines.append(f'  fix: {fix}')
-        note = item.get('note')
-        if note and not item.get('fixes') and len(lines) < budget:
-            lines.append(f'  note: {note}')
+        for word in ('stop', 'note'):
+            if item.get(word) and not item.get('fixes') and len(lines) < budget:
+                said = item[word].split('. ')[0].rstrip('.') if word == 'stop' else item[word]
+                lines.append(f'  {word}: {said}')
     return lines[:budget]

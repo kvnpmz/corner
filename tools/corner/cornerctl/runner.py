@@ -13,10 +13,11 @@ from pathlib import Path
 
 from .config import TOOL_ROOT
 from .contract import Result
-from .errors import EnvError, RefusedError, UsageError
-from .util import human_bytes, sidecar_parts, utc_stamp
+from .errors import RefusedError, UsageError
+from .util import human_bytes, utc_stamp
 
 MOVIE_ENTRY = ['sh', 'next/run', 'engine/render_cut.py']
+RECORD = 'job.json'
 
 DIGEST_PATTERNS = [
     re.compile(r'^(PASS|FAIL|VERIFY|WARN)\b'),
@@ -241,9 +242,12 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
             added += 1
         if not added:
             summary.append('no output captured')
-        next_hints = [f"inspect {log_path}", _resume_command(kind, episode, mode)]
-        if len(summary) < budget:
-            summary.append('NEXT ' + next_hints[0])
+        again = _resume_command(kind, episode, mode)
+        command, note = recovery.hint(cfg, project, episode, '\n'.join(summary[1:]))
+        next_hints = [command, again] if command else [f"inspect {log_path}", again]
+        tail = [note] if note else []
+        tail.append(f'NEXT {command}, then {again}' if command and command != again else f'NEXT {next_hints[0]}')
+        summary = summary[:budget - len(tail)] + tail
 
     if job.get('save_error'):
         retry = f'corner save {episode} {mode}'
@@ -260,6 +264,7 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
 
 
 from .jobs import resume as _resume_command, matches, identity
+from . import recovery
 
 
 def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
@@ -286,7 +291,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                       next=[command[-1] if command else ''],
                       code=0)
 
-    max_wait = min(int(cfg['limits']['max_wait_seconds']), 280)
+    max_wait = int(cfg['limits']['max_wait_seconds'])
     if wait_seconds is None:
         wait_seconds = int(cfg['limits']['build_wait_seconds'])
     if detach:
@@ -294,9 +299,8 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
     if wait_seconds < 0:
         raise UsageError('--wait must be zero or positive')
     if wait_seconds > max_wait:
-        raise UsageError(
-            f'--wait must be at most {max_wait} seconds so the command returns '
-            'within the five minute tool timeout')
+        raise UsageError(f'--wait takes at most {max_wait} seconds. The job goes on by itself, and the same command '
+                         'joins it again')
 
     lock_dir = Path(cfg['limits']['lock_dir'])
     lock_dir.mkdir(parents=True, exist_ok=True)
@@ -379,11 +383,14 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
             'log': str(log_path), 'started': started, 'pid': None,
         }
         _write_json(job_file, meta)
+        record = Layout(project).checks / 'cli' / RECORD
+        if record.parent.is_dir():
+            _write_json(record, meta)
 
         child_argv = [
             sys.executable, '-B', '-m', 'cornerctl.job',
             '--lock-fd', str(fd), '--lock-path', str(lock_path),
-            '--job-file', str(job_file), '--event-file', str(event_file),
+            '--job-file', str(job_file), '--record', str(record), '--event-file', str(event_file),
             '--log', str(log_path), '--cwd', str(project),
             '--episode', str(episode), '--kind', kind, '--mode=' + mode,
             '--', *command,

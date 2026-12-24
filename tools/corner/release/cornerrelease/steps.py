@@ -77,7 +77,7 @@ class Steps:
                     raise CheckFailed(f"two different video_check copies: {local} and {shared}")
             chosen = shared_path
         if chosen is None:
-            raise CheckFailed("no video_check.py found; set verify.checker in release.toml")
+            raise CheckFailed(f"no video_check.py found at {shared or local}")
         self._cmds_cache["checker"] = str(chosen)
         return str(chosen)
 
@@ -186,7 +186,8 @@ class Steps:
                 next=[f"corner gate {self.p.n} --sha <the SHA the owner approved>"],
             )
         packet.insist(self.p.layout, self.p.n, self.sha)
-        self.line(f"APPROVE candidate {self.sha[:12]} matches its sidecar and bytes, "
+        selection.revision(self.p)
+        self.line(f"APPROVE candidate {self.sha[:12]} matches its sidecar and bytes, its sources are committed, "
                   "its card, notes and review packet are complete")
         if self.dry_run:
             self.line("PLAN record the approval")
@@ -256,7 +257,6 @@ class Steps:
             raise CheckFailed(
                 "verification failed",
                 detail=[f"{item.name}: {item.detail}" for item in failures],
-                next=[f"corner verify {p.n}, then corner release {p.n} --sha {self.sha}"],
             )
         facts = self.summary_lines()
         for text in facts:
@@ -374,4 +374,5 @@ class Steps:
             destination = selection.ship(p, self.state.get("verify"))
             self.mark("deliver", master_sha256=self.sha)
             selection.archive(p, destination)
+        self.rep.log = str(destination / Path(self.log).relative_to(p.part))
         self.line(f"DELIVERED {p.rel(p.layout.film(p.n))} {self.sha}")

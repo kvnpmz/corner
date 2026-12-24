@@ -93,9 +93,10 @@ def build(cfg, root, n, groups, *, candidate_build=False):
         if rcfg is None:
             notes.append('release config does not parse; the release preflight reports it')
         else:
-            checker, finding = pf.resolve_checker()
-            if finding is not None:
-                checker_block = finding.as_dict()
+            checker = pf.checker()
+            if not checker:
+                pf.p_checker()
+                checker_block = pf.findings[-1].as_dict()
     except CornerError as exc:
         notes.append(f'release library unavailable ({exc}); using corner check commands')
 

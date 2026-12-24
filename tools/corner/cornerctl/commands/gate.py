@@ -1,6 +1,6 @@
 """gate command: verify a candidate sidecar, bytes and named SHA read-only."""
 
-from .. import packet, preflight
+from .. import packet, preflight, recovery
 from ..config import Layout
 from ..contract import Result
 from ..errors import RefusedError
@@ -25,29 +25,36 @@ def run(args, ctx):
     sidecar, candidate = layout.sidecar, layout.candidate
     name = candidate.relative_to(ctx.project_root).as_posix()
     named = (args.sha or '').strip().lower()
+
+    def refuse(message):
+        """Refuse with the advice for the state this film is in."""
+        command, stop = recovery.hint(ctx.cfg, ctx.project_root, n, message)
+        raise RefusedError(f'{message}. {stop}' if stop else message, next_hint=command or f'corner status {n}')
+
     if not SHA_RE.match(named):
-        raise RefusedError('--sha must be exactly 64 hex characters', next_hint=f'corner evidence {n} --packet')
+        refuse('--sha must be exactly 64 hex characters')
     if not sidecar.is_file():
-        raise RefusedError(f'candidate sidecar is missing: episodes/part{n}/candidate.sha256',
-                           next_hint=f'corner build {n} candidate')
+        refuse(f'candidate sidecar is missing: episodes/part{n}/candidate.sha256')
     recorded, rel = sidecar_parts(sidecar)
     if not recorded or not SHA_RE.match(recorded):
-        raise RefusedError(f'candidate sidecar is malformed: episodes/part{n}/candidate.sha256')
+        refuse(f'candidate sidecar is malformed: episodes/part{n}/candidate.sha256')
     if rel and rel != name:
-        raise RefusedError(f'sidecar must name {name}')
+        refuse(f'sidecar must name {name}')
     if not candidate.is_file():
-        raise RefusedError(f'candidate file is missing: {name}')
+        refuse(f'candidate file is missing: {name}')
     if named != recorded:
-        raise RefusedError(f'named SHA {named[:12]}… does not match sidecar {recorded[:12]}…')
+        refuse(f'named SHA {named[:12]}… does not match sidecar {recorded[:12]}…')
     actual = sha256_file(candidate)
     if actual != named:
-        raise RefusedError(f'candidate bytes hash to {actual[:12]}…, not the named SHA {named[:12]}…')
+        refuse(f'candidate bytes hash to {actual[:12]}…, not the named SHA {named[:12]}…')
     report = preflight.run(ctx.cfg, ctx.project_root, n, named)
     failures = [f for f in report['findings'] if f['level'] == 'fail']
     if failures:
-        fixes = [fix for f in failures for fix in f.get('fixes', [])]
-        raise RefusedError('. '.join(f"{f['key']}: {f['message']}" for f in failures[:4]),
-                           next_hint=(fixes or [f'corner release {n} --preflight'])[0])
+        fixes = [fix for f in (preflight.leading(failures), *failures) for fix in f.get('fixes', [])]
+        stop = next((f'Stop, {f["stop"]}' for f in failures if f.get('stop')), None)
+        said = [f"{f['key']}: {f['message']}" for f in failures[:4]] + ([stop] if stop else [])
+        raise RefusedError('. '.join(line.rstrip('.') for line in said),
+                           next_hint=f'corner release {n} --preflight' if stop or not fixes else fixes[0])
     packet.insist(layout, n, named)
     facts = packet.saved(layout, named)
     summary = [f'PASS {named}',

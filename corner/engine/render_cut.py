@@ -181,7 +181,7 @@ def render(mode):
     movie.check_pipeline(pipeline, play.N)
     directed.prepared()
     if hashes() != engine or directed.binding() != source:
-        raise ValueError("inputs changed during rendering, rerun prep")
+        raise ValueError("inputs changed during rendering, run corner build N prep")
     if mode == "candidate":
         presets.delivery(path)
     sound.dump(dest / "candidate-engine.json", engine)

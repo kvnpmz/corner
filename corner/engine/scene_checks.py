@@ -178,7 +178,7 @@ class Timeline:
         receipt = self.ep / "prepared.json"
         if receipt.is_file():
             require(directions.read(receipt) == play.directed.binding(), receipt,
-                    "mix or direction changed, rerun prep")
+                    "mix or direction changed, run corner build N prep")
 
         def frame(f):
             eye, aim, fov = play.lenses[f]

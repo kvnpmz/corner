@@ -125,15 +125,15 @@ def saved_inputs(receipt, *, capture=False):
         path = local(name)
         sha = receipt["inputs"][name]
         target = local(folder / sha)
-        require(target.parent == folder and len(sha) == 64, path, "refresh the direction receipt")
+        require(target.parent == folder and len(sha) == 64, path, "run corner build N prep")
         if capture and not target.exists():
             with tempfile.TemporaryDirectory(dir=folder) as tmp:
                 copy = Path(tmp) / "input"
                 shutil.copyfile(path, copy)
-                require(sound.digest(copy) == sha, path, "changed during capture, retry prep")
+                require(sound.digest(copy) == sha, path, "changed during capture, run corner build N prep")
                 os.link(copy, target)
         require(target.is_file() and sound.digest(target) == sha, path,
-                f"missing or damaged rebuild copy {target}, restore or rerun prep")
+                f"missing or damaged rebuild copy {target}, restore it or run corner build N prep")
 
 
 def locked():
@@ -225,7 +225,7 @@ def load():
     require((HERE / RECEIPT).is_file(), RECEIPT, hint)
     receipt = read(HERE / RECEIPT)
     from cornerctl.inputs import tooling
-    require(receipt["tooling"] == tooling(), RECEIPT, "tool inputs changed, rerun prep")
+    require(receipt["tooling"] == tooling(), RECEIPT, "tool inputs changed, run corner build N prep")
     current = fingerprint()
     if receipt.get("inputs") != current:
         changed = next(p for p in sorted(set(receipt["inputs"]) | current.keys())
@@ -246,7 +246,7 @@ def load():
 def verify():
     bundle, board, beats = compile_scene()
     for name, payload in bundle.items():
-        require((HERE / name).read_bytes() == payload, name, "stale, rerun prep")
+        require((HERE / name).read_bytes() == payload, name, "stale, run corner build N prep")
     import play
     play.data()
     require(play.B == board and play.events == json.loads(bundle["performance.json"]), "play", "use the compiled edit")
@@ -276,13 +276,13 @@ def binding():
 
 def prepared():
     data = load()
-    require(locked() == data["performance"], "takes", "timing changed, rerun prep")
+    require(locked() == data["performance"], "takes", "timing changed, run corner build N prep")
     stamp = HERE / "prepared.json"
-    require(stamp.is_file() and read(stamp) == binding(), "mix", "stale, rerun prep")
+    require(stamp.is_file() and read(stamp) == binding(), "mix", "stale, run corner build N prep")
     receipt = read(HERE / RECEIPT)
     from cornerctl.inputs import recovery
     require(recovery(Path.cwd(), receipt["inputs"]) == (receipt["saved"], receipt["recovery"]),
-            RECEIPT, "stale recovery manifest, rerun prep")
+            RECEIPT, "stale recovery manifest, run corner build N prep")
     saved_inputs(receipt)
 
 

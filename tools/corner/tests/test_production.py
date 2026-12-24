@@ -276,7 +276,7 @@ class Studio(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "stale lock"):
             voicebank.conform()
         self.tones[0].write_bytes(self.tones[0].read_bytes() + b" ")
-        with self.assertRaisesRegex(ValueError, "rerun voices"):
+        with self.assertRaisesRegex(ValueError, r"run corner build \d+ voices"):
             voicebank.conform(True)
         with patch.object(sound, "hear", return_value=["hello"]) as hear:
             voicebank.audition()

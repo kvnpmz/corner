@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Index of the live Python for agent sessions: run bare to write REPO_MAP.txt, --check to fail when it is stale, covers root scripts, engine/, kit/glb.py and the newest forked episode, capped at 4,000 tokens.
+"""Index of the Corner's Python for agent sessions. REPO_MAP.txt covers the code every film shares.
 
-    python3 -B repo_map.py           regenerate REPO_MAP.txt
+    python3 -B repo_map.py           write REPO_MAP.txt
     python3 -B repo_map.py --check   exit 1 if REPO_MAP.txt is stale or over budget
-    python3 -B repo_map.py 26        print Part 26's map without touching the shared file
+    python3 -B repo_map.py 26        print Part 26's own files too, with line numbers, and write nothing
 
 The map is built from source with ast alone: no project imports, clocks or
 absolute paths, and every list is sorted, so the same tree always yields the
-same bytes. Never edit REPO_MAP.txt by hand. corner fork rebuilds it.
+same bytes. Never edit REPO_MAP.txt by hand.
 
-All of the project's Python is several times the token budget, so the map
-lists only the live code named in FILMMAKING.md: root scripts, engine/,
-kit/glb.py, which engine/rig.py imports, and the newest episode corner fork
-stamped with contract.toml. That episode's slot output directories and its
-files still byte-identical to the fork templates are left out. Each file gets
-one wrapped line of "lineno name(params)" entries for its classes, functions
-and methods (as Class.name). Defs inside function bodies are only counted.
-When the map would exceed the budget, parameter lists go first, then the
-episode's entries, then every entry but the file name.
+The shared map lists root scripts, engine/ and kit/glb.py, which engine/rig.py
+imports. It names no film and no line numbers, so starting, editing or
+releasing a film never makes it stale, and neither does a change inside a
+function. Whoever adds, renames or removes a shared function writes it again.
+
+The map of one film adds its slot without output folders and without files
+still byte-identical to the fork templates. Each file gets one wrapped line of
+"name(params)" entries for its classes, functions and methods (as Class.name).
+Defs inside function bodies are only counted. When a map would exceed the
+budget, parameter lists go first, then the episode's entries, then every entry
+but the file name.
 
 The footer names what the body leaves out and the links a search for an
 import cannot follow: files run by path, star imports, imports of computed
@@ -230,6 +232,10 @@ def loaded(root, path, arg):
 def links(root, trees, shared, slot, tmpl, names):
     """Footer sentences for the links a search for an import misses, every list sorted."""
     runs, computed, added, stars = [], [], [], collections.defaultdict(set)
+
+    def at(path, line):
+        return f"{path}:{line}" if slot else path
+
     for path, tree in trees.items():
         for node, scope in scoped(tree):
             if isinstance(node, ast.ImportFrom) and any(a.name == "*" for a in node.names):
@@ -244,16 +250,16 @@ def links(root, trees, shared, slot, tmpl, names):
                 computed.append((path, node.lineno, scope, textwrap.shorten(ast.unparse(node), 60)))
             elif func in PATHS and isinstance(node.args[-1], ast.Constant) and isinstance(node.args[-1].value, str):
                 added.append((path, node.lineno, node.args[-1].value))
-    out = [f"{p}:{n} {s} runs {t} by path." for p, n, s, t in sorted(runs)]
+    out = [f"{at(p, n)} {s} runs {t} by path." for p, n, s, t in sorted(runs)]
     if stars:
         out.append("Star imports: " + "; ".join(
             f"from {m} into {listing(sorted(stars[m], key=natural))}" for m in sorted(stars)) + ".")
-    out += [f"{p}:{n} {s} imports from a string: {c}." for p, n, s, c in sorted(computed)]
+    out += [f"{at(p, n)} {s} imports from a string: {c}." for p, n, s, c in sorted(computed)]
     known = shared + ([slot] if slot else [])
     for path, line, folder in sorted(added):
         found = sorted({m for tree in trees.values() for m in tops(tree)
                         if m not in names and not located(known, m) and located([root / folder], m)})
-        out.append(f"{path}:{line} puts {folder} on sys.path" + (f" for import {listing(found)}." if found else "."))
+        out.append(f"{at(path, line)} puts {folder} on sys.path" + (f" for import {listing(found)}." if found else "."))
     common = {p: t for p, t in trees.items() if not p.startswith("episodes/")}
     imported = sorted({m for tree in common.values() for m in tops(tree) if m in names})
     if imported:
@@ -312,9 +318,9 @@ def parameters(args):
     return ", ".join(out)
 
 
-def entry(name, node, brief=False):
-    """'lineno [@decorator] [class|async] name(params)', or name alone when brief."""
-    words = [str(node.lineno)]
+def entry(name, node, brief=False, lines=False):
+    """'[lineno] [@decorator] [class|async] name(params)', or name alone when brief."""
+    words = [str(node.lineno)] if lines else []
     for d in node.decorator_list:
         d = d.func if isinstance(d, ast.Call) else d
         words.append("@" + (d.attr if isinstance(d, ast.Attribute) else getattr(d, "id", "...")))
@@ -351,13 +357,13 @@ def scan(root, episode=None):
     numbers = forked(root)
     if episode is not None and episode not in numbers:
         raise ValueError(f"Part {episode} is not a forked episode in episodes/")
-    current = episode if episode is not None else (numbers[-1] if numbers else None)
+    current = episode
     paths = python_files(root, current)
     slot = f"episodes/part{current}/" if current else None
     name = contract(root, current)
     tmpl = templates(root, name)
     left = copies(root, current, tmpl) if current else set()
-    others = {f"episodes/part{n}/" for n in numbers if n != current}
+    others = {f"episodes/part{n}/" for n in numbers if current and n != current}
     listed, groups = [], set()
     for path in paths:
         if "/" not in path or path.startswith("engine/") or path in EXTRA or (slot and path.startswith(slot)):
@@ -411,20 +417,19 @@ def render(info, level="params"):
         elif level == "files" or (level == "episode files" and slot and path.startswith(slot)):
             body.append(path)
         else:
-            body += wrap(path, [entry(name, node, brief) for name, node in outline(tree)], " " if brief else "; ")
+            body += wrap(path, [entry(name, node, brief, bool(slot)) for name, node in outline(tree)],
+                         " " if brief else "; ")
     episode = info["episode"]
-    label = "the selected episode" if episode else "the newest forked episode"
-    scope = ("root *.py, engine/, kit/glb.py and " + slot + f", {label}, less its"
-             " slot output and unchanged templates" if slot else
-             "root *.py, engine/ and kit/glb.py. No episode is forked; corner fork adds the new one")
+    first = "lineno " if slot else ""
     head = [
-        "# REPO_MAP.txt: index of the Corner's live Python, generated by repo_map.py. Do not edit.",
-        (f"# View again: python3 -B repo_map.py {episode}" if episode else
-         "# Update: python3 -B repo_map.py   Check (exit 1 when stale): python3 -B repo_map.py --check"),
-        *comment(f"Scope: {scope}."),
+        *(["# Map of one film, printed by repo_map.py and saved nowhere.",
+           f"# View again: python3 -B repo_map.py {episode}"] if episode else
+          ["# REPO_MAP.txt: index of the Corner's shared Python, generated by repo_map.py. Do not edit.",
+           "# Update: python3 -B repo_map.py   Check (exit 1 when stale): python3 -B repo_map.py --check"]),
+        *comment("Scope: root *.py, engine/, kit/glb.py and " + slot + ", less its slot output and unchanged templates."
+                 if slot else "Scope: root *.py, engine/ and kit/glb.py. For one film too: python3 -B repo_map.py N."),
         f"# {len(info['listed'])} files, {count['classes']} classes, {count['functions']} functions."
-        f" Entries: {'lineno name, space separated' if brief else 'lineno name(params)'};"
-        " methods as Class.name.",
+        f" Entries: {first}{'name, space separated' if brief else 'name(params)'}; methods as Class.name.",
     ]
     if level == "files":
         head.append("# Only filenames fit the budget. Use corner inspect for definitions.")
@@ -487,7 +492,7 @@ def main(argv=None, root=ROOT):
     parser.add_argument("--check", action="store_true",
                         help="exit 1 if REPO_MAP.txt differs from a fresh render or is over budget")
     parser.add_argument("episode", type=int, nargs="?", metavar="N",
-                        help="print a forked episode's map to stdout only (default file uses newest)")
+                        help="print the map with this live film's own files, and write nothing")
     args = parser.parse_args(argv)
     if args.episode is not None:
         if args.check:
@@ -509,12 +514,12 @@ def main(argv=None, root=ROOT):
 
 
 def shared_map(root, check):
-    text, tokens, slot = build(root)
+    text, tokens, _ = build(root)
     data, path = text.encode(), root / NAME
     if tokens > BUDGET:
         sys.exit(f"repo map would be ~{tokens} tokens, over the {BUDGET} budget; narrow the scope")
     old = path.read_bytes() if path.is_file() else b""
-    detail = f"{len(data)} bytes, ~{tokens} tokens, " + (f"lists {slot}" if slot else "no episode forked")
+    detail = f"{len(data)} bytes, ~{tokens} tokens"
     if not check:
         if old != data:
             write(path, data)

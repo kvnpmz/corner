@@ -25,16 +25,22 @@ LIMITS = ('Performance, humour, pacing, music and story are judgments. No check 
           'Contact and clipping are measured for figures and declared pairs only, not for every prop.')
 
 
+def sections(text):
+    """(SHA-256, words) for every heading of a notes file, in order. Words above the first heading name no movie."""
+    rows = [('', [])]
+    for line in text.splitlines():
+        if line.startswith(HEADING):
+            rows.append((line.removeprefix(HEADING).strip(), []))
+        else:
+            rows[-1][1].append(line)
+    return [(sha, '\n'.join(words).strip()) for sha, words in rows]
+
+
 def notes(layout, sha):
     """The filmmaker's words about this movie, without notes on any other one."""
     path = contracts.local(layout.checks, NOTES)
-    kept, ours = [], False
-    for line in path.read_text(errors='replace').splitlines() if path.is_file() else []:
-        if line.startswith(HEADING):
-            ours = line.removeprefix(HEADING).strip() == sha
-        elif ours:
-            kept.append(line)
-    return '\n'.join(kept).strip()
+    text = path.read_text(errors='replace') if path.is_file() else ''
+    return '\n'.join(words for name, words in sections(text) if name == sha and words)
 
 
 def open_notes(layout, sha):

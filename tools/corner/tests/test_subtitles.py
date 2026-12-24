@@ -154,7 +154,7 @@ class File(unittest.TestCase):
         self.assertEqual(subtitles.read(text), [{k: c[k] for k in ("start", "end", "text")} for c in cues])
         self.assertEqual((subtitles.read(""), subtitles.write([])), ([], ""))
         for old, new in (("1\n00", "7\n00"), (",233", ",234"), (" --> ", " to "), ("Done.", "")):
-            with self.assertRaisesRegex(ValueError, "rerun prep"):
+            with self.assertRaisesRegex(ValueError, "run corner build N prep"):
                 subtitles.read(text.replace(old, new, 1))
 
     def test_the_gate_reads_it_against_the_approved_lines(self):

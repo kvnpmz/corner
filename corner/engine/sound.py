@@ -105,7 +105,7 @@ def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, deliv
         tool, version = speakers[speaker(voice)]
         if not path.exists():
             if not generate:
-                raise FileNotFoundError(f"{k} missing {path}. Restore approved take or run voices.")
+                raise FileNotFoundError(f"{k} has no recording at {path}, restore it or run corner build N voices")
             if sp.check_output([tool, "--version"], text=True).strip() != version:
                 raise ValueError(f"{tool}: restore pinned {version}")
             path.parent.mkdir(parents=True, exist_ok=True)

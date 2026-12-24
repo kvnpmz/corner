@@ -243,9 +243,9 @@ def read(text):
         rows = block.split("\n")
         times = rows[1] if len(rows) > 2 else ""
         found = [re.fullmatch(r"00:(\d\d):(\d\d),(\d\d\d)", part) for part in times.split(" --> ")]
-        require(rows[0] == str(i) and len(found) == 2 and all(found) and all(rows), f"subtitle {i}", "rerun prep")
+        require(rows[0] == str(i) and len(found) == 2 and all(found) and all(rows), f"subtitle {i}", "run corner build N prep")
         start, end = (round((60000 * int(m[1]) + 1000 * int(m[2]) + int(m[3])) * 30 / 1000) for m in found)
-        require(f"{stamp(start)} --> {stamp(end)}" == times and start < end, f"subtitle {i}", "rerun prep")
+        require(f"{stamp(start)} --> {stamp(end)}" == times and start < end, f"subtitle {i}", "run corner build N prep")
         cues.append(dict(start=start, end=end, text="\n".join(rows[2:])))
     return cues
 
@@ -304,7 +304,7 @@ class Track:
         self.cues = []
         for cue in sorted(cues, key=lambda c: (c["start"], c["end"])):
             shot = next((s for s in shots if s["start"] <= cue["start"] < s["end"]), None)
-            require(shot, repr(cue["text"]), "this subtitle starts after the film, rerun prep")
+            require(shot, repr(cue["text"]), "this subtitle starts after the film, run corner build N prep")
             box = settled(cue["text"], shot.get("subtitles", PLACES["low"]))
             for other in sorted((c["box"] for c in self.cues if c["end"] > cue["start"]), key=lambda b: -b[3]):
                 if touches(box, other):

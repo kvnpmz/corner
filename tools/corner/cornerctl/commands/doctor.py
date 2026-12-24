@@ -1,74 +1,48 @@
-"""doctor command: read-only environment and live-production check."""
+"""doctor command: what this computer can do for a film right now (read-only)."""
 
 import os
-import platform
-import re
 import shutil
 import stat
 import subprocess
-import time
 from pathlib import Path
 
+from .. import jobs, series
 from ..contract import Result
 from ..errors import EnvError
 from ..listening import signed_in
-from ..sources import codex
+from ..repository import git_command
 from ..util import human_bytes
 
 NAME = 'doctor'
-HELP = 'environment and live-production guard (read-only)'
+HELP = 'what this computer can do now (read-only)'
 EXAMPLES = [
-    ('corner doctor', 'tools, disk, git and the live-production guard'),
+    ('corner doctor', 'rendering, voices, listening, checks, disk, git and running jobs'),
 ]
-
-GUARD_RE = re.compile(r'(?:next|episodes/part\d+)/build\.sh|/play\.py|/print\.py|video_check|blender -b')
+LOW = 5 * 1024 ** 3
+GPU = 'import moderngl; print(moderngl.create_standalone_context(backend="egl").info["GL_RENDERER"])'
 
 
 def add_arguments(parser):
     return parser
 
 
-def _run(cmd, timeout=15):
+def _run(cmd, cwd=None, timeout=20):
+    """(exit code or None, first line of output)."""
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True,
-                              timeout=timeout, stdin=subprocess.DEVNULL)
-        return proc.returncode, (proc.stdout or '') + (proc.stderr or '')
+        proc = subprocess.run([str(part) for part in cmd], cwd=cwd, capture_output=True, text=True, timeout=timeout,
+                              stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as exc:
         return None, str(exc)
+    lines = [line.strip() for line in (proc.stdout + '\n' + proc.stderr).splitlines() if line.strip()]
+    return proc.returncode, lines[0] if lines else ''
 
 
-def _first_line(text):
-    for line in (text or '').splitlines():
-        if line.strip():
-            return line.strip()
-    return ''
-
-
-def _tool_version(path, args=('--version',)):
+def _version(tool, *args):
+    path = shutil.which(str(tool))
     if not path:
-        return 'not found'
-    code, out = _run([str(path), *args], timeout=10)
-    if code is None:
-        return f'{path} (failed: {_first_line(out)[:60]})'
-    return f'{path} ({_first_line(out)[:80] or "no version output"})'
-
-
-def _guard(cfg):
-    procs = []
-    for entry in Path('/proc').iterdir():
-        if not entry.name.isdigit() or int(entry.name) == os.getpid():
-            continue
-        try:
-            raw = (entry / 'cmdline').read_bytes()
-        except OSError:
-            continue
-        cmd = raw.replace(b'\x00', b' ').decode('utf-8', 'replace').strip()
-        if cmd and GUARD_RE.search(cmd):
-            procs.append((int(entry.name), cmd))
-    recent = codex.recent_rollout_paths(cfg['metrics']['codex_dir'], hours=0.5)
-    ids = [codex.session_id_from_path(p)[:8] for p in recent[:3]]
-    mode = 'additive-only' if (procs or recent) else 'clear'
-    return mode, procs, recent, ids
+        return None
+    code, line = _run([path, *(args or ('--version',))])
+    return line[:60] or path if code == 0 else None
 
 
 def check_null(path=Path('/dev/null')):
@@ -81,60 +55,49 @@ def check_null(path=Path('/dev/null')):
                        'host restore the device. Do not create a stand-in file.')
 
 
+def _jobs(cfg, root):
+    """Films with something running, or with a job that was cut off."""
+    rows = []
+    for n in series.live(root):
+        job = jobs.last(cfg, root, n)
+        if job and job['state'] in ('running', 'cut off'):
+            rows.append(dict(job, episode=n))
+    return rows
+
+
 def run(args, ctx):
     check_null()
-    cfg = ctx.cfg
-    root = ctx.project_root
-    summary = []
-    venv = cfg['project']['venv_python']
-    summary.append(
-        f"python {platform.python_version()} venv={'yes' if os.path.exists(venv) else 'missing'} ({venv})")
+    cfg, root, tools = ctx.cfg, ctx.project_root, ctx.cfg['doctor']
+    rows = []
 
-    ffmpeg = shutil.which('ffmpeg')
-    ffprobe = shutil.which('ffprobe')
-    summary.append(f"ffmpeg {_tool_version(ffmpeg, ('-version',))}")
-    summary.append(f"ffprobe {_tool_version(ffprobe, ('-version',))}")
+    def row(name, found, missing, needed=False):
+        rows.append(dict(name=name, ok=bool(found), needed=needed, detail=found or missing))
 
-    egl_code, egl_out = _run([
-        venv, '-c',
-        'import moderngl; c=moderngl.create_standalone_context(backend="egl"); '
-        'print(c.info["GL_RENDERER"])'
-    ], timeout=20)
-    egl_line = _first_line(egl_out) if egl_code == 0 else _first_line(egl_out)[:100]
-    summary.append(f"egl {egl_line or 'unavailable'}")
+    python = cfg['project']['venv_python']
+    row('python', _version(python), f'{python} does not run', True)
+    code, line = _run([python, '-B', '-c', GPU])
+    row('render', line if code == 0 else None, f'no drawing context: {line[:100]}', True)
+    ffmpeg, ffprobe = _version('ffmpeg', '-version'), _version('ffprobe', '-version')
+    row('movies', ffmpeg and ffprobe and ffmpeg.partition(' Copyright')[0], 'ffmpeg or ffprobe is missing', True)
+    code, line = _run(git_command(root, 'rev-parse', '--short', 'HEAD'), root)
+    row('commits', code == 0 and f'git at {line}', f'git does not work here: {line[:100]}')
+    voices = [name for name in ('pocket_tts', 'phonon') if os.access(tools[name], os.X_OK)]
+    row('voices', ', '.join(voices).replace('_', '-'), 'no voice tool is installed, so new lines cannot be recorded')
+    row('transcripts', os.access(tools['parakeet'], os.X_OK) and 'parakeet', 'parakeet is missing, so takes cannot be checked')
+    row('poses', _version(tools['blender']) or _version('blender'), 'Blender is missing, so the pose check cannot run')
+    login = signed_in(cfg)
+    row('listening', login.startswith('Logged in') and login, f'{login}. It is optional')
+    usage = shutil.disk_usage(root)
+    row('disk', usage.free > LOW and f'{human_bytes(usage.free)} free',
+        f'only {human_bytes(usage.free)} free, a film needs several GiB')
 
-    blender = cfg['doctor']['blender']
-    if not Path(blender).exists():
-        blender = shutil.which('blender') or blender
-    summary.append(f"blender {_tool_version(blender)}")
-
-    for tool in ('pocket_tts', 'phonon', 'parakeet'):
-        summary.append(f"{tool.replace('_', '-')} {_tool_version(cfg['doctor'][tool])}")
-    summary.append(f"listen {signed_in(cfg)} (through {cfg['listen']['codex']})")
-
-    try:
-        usage = shutil.disk_usage(str(root))
-        summary.append(
-            f"disk {human_bytes(usage.free)} free of {human_bytes(usage.total)} ({root})")
-    except OSError as exc:
-        summary.append(f"disk unavailable: {exc}")
-
-    code, out = _run(['git', '-C', str(root), 'status', '--short'], timeout=10)
-    if code is None or code != 0:
-        summary.append('git n/a')
-    else:
-        changed = [line for line in out.splitlines() if line.strip()]
-        summary.append(f"git {len(changed)} changed/untracked entries")
-
-    mode, procs, recent, ids = _guard(cfg)
-    detail = []
-    if procs:
-        detail.append(f"{len(procs)} process(es): " + ', '.join(
-            f"{pid}" for pid, _ in procs[:3]))
-    if recent:
-        detail.append(f"{len(recent)} recent Codex rollout(s): " + ', '.join(ids))
-    summary.append(f"live guard {mode}" + ('; ' + '; '.join(detail) if detail else ''))
-
-    data = {'mode': mode, 'processes': [{'pid': p, 'cmd': c[:160]} for p, c in procs],
-            'recent_codex': ids}
-    return Result(cmd=NAME, summary=summary, data=data)
+    lost = [item for item in rows if not item['ok'] and item['needed']]
+    active = _jobs(cfg, root)
+    summary = [f'{item["name"]} {"ok" if item["ok"] else "MISSING" if item["needed"] else "no"} • {item["detail"]}'
+               for item in rows]
+    summary += [f'Part {job["episode"]} • {jobs.describe(job)} • {job["command"]}' for job in active[:4]]
+    if not active:
+        summary.append('jobs none running')
+    return Result(cmd=NAME, summary=summary, code=4 if lost else 0,
+                  errors=[f'{item["name"]}: {item["detail"]}' for item in lost],
+                  data=dict(capabilities=rows, jobs=active))

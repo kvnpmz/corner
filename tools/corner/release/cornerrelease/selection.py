@@ -5,7 +5,6 @@ import json
 import shutil
 import subprocess
 import tempfile
-import sys
 from pathlib import Path
 
 from cornerctl.errors import RefusedError
@@ -27,11 +26,12 @@ def git(project, *args, env=None):
     return result.stdout.strip()
 
 
+def listed(group):
+    return ", ".join(group[:3]) + (f" and {len(group) - 3} more" if len(group) > 3 else "")
+
+
 def settled(project, names, approved):
     """Refuse files that differ from the commit, and say which step settles each kind."""
-    def listed(group):
-        return ", ".join(group[:3]) + (f" and {len(group) - 3} more" if len(group) > 3 else "")
-
     names = sorted(set(names))
     if not names:
         return
@@ -74,10 +74,15 @@ def revision(project, approved=None):
                   if entry['storage']=='git'})
     source=approved or head
     tracked = set(git(project, '-C', str(base), 'ls-tree', '-rz', '--name-only', source, '--', *files).split('\0'))
-    settled(project, [name.removeprefix(project.root.name+'/') for name in (
-        *(name for name in files if name not in tracked),
-        *git(project, '-C', str(base), 'diff', '--name-only', source, '--', *files).splitlines(),
-        *(name for name,wanted in files.items() if sha(read(local(base,name))) != wanted))], approved)
+
+    def short(names):
+        return sorted({name.removeprefix(project.root.name+'/') for name in names})
+    settled(project, short([*(name for name in files if name not in tracked),
+                            *git(project, '-C', str(base), 'diff', '--name-only', source, '--', *files).splitlines()]), approved)
+    newer = short(name for name,wanted in files.items() if sha(read(local(base,name))) != wanted)
+    if newer and not approved:
+        raise GuardError(f"{listed(newer)} changed since the last preparation, run corner prepare {project.n}")
+    settled(project, newer, approved)
     return approved or head
 
 
@@ -192,19 +197,33 @@ def finish(project,record):
     if not prior:
         boundary(project,'tag',record)
         git(project,'update-ref',ref,commit,'0'*40)
-    from cornerctl.config import load_config
-    from cornerctl.contracts import lock, local
-    cfg = load_config(project.root)
-    script = local(project.root, cfg['project']['repo_map'])
-    if script.is_file():
-        with lock(cfg['limits']['lock_dir'], 'new'):
-            try:
-                subprocess.run([sys.executable, "-B", script.name], cwd=script.parent, check=True,
-                               timeout=120, capture_output=True, text=True)
-            except (subprocess.SubprocessError, OSError) as exc:
-                message = getattr(exc, 'stderr', '') or str(exc)
-                raise GuardError(f"map refresh failed, resume with the same SHA: {message}") from exc
     boundary(project,'verified',record)
+
+
+def withdraw(project, sha):
+    """Reopen an approved film that nobody has started to deliver, at the owner's word. The record moves aside whole
+    and nothing is deleted. Returns the folder that keeps it."""
+    from .state import State, now
+    layout, n = project.layout, project.n
+    names = [project.rel(path) for path in (layout.film(n), layout.released_card(n), layout.record(n))]
+    if layout.archived(n).exists() or any(project.exists(name) for name in names) or git(project, "ls-files", "--", *names):
+        raise GuardError("the film is already published, so its approval stands", next=[f"corner release {n} --status"])
+    approved = State(project, write=False).get("approve").get("approved_sha256")
+    if not approved:
+        raise GuardError("no movie of this part is approved", next=[f"corner status {n}"])
+    if sha != approved:
+        raise GuardError(f"the approved movie is {approved}, name exactly that one", next=[f"corner release {n} --status"])
+    folder = layout.checks/"withdrawn"/f"{now().replace("-", "").replace(":", "")}-{sha[:12]}"
+    folder.mkdir(parents=True)
+    journal = project.root.parent/f"archive/corner-releases/part{n}.jsonl"
+    last = json.loads(journal.read_text().splitlines()[-1]) if journal.exists() else None
+    if last and last["step"] != "withdrawn":
+        boundary(project, "withdrawn", dict(verified=dict(master_sha256=sha), manifest_sha256=last["manifest"]))
+    manifest = layout.checks/"delivery.json"
+    if manifest.exists():
+        manifest.rename(folder/manifest.name)
+    project.release.rename(folder/"release")
+    return folder
 
 
 def resume(project,sha):

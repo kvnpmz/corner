@@ -77,5 +77,5 @@ class Reporter:
             sys.stdout.write(f"NEXT {text}\n")
         log_part = f" log={self.log}" if self.log else ""
         sys.stdout.write(
-            f"RESULT {result} cmd=corner-release ep={episode} step={self.step} secs={secs}{log_part}\n"
+            f"RESULT {result} cmd=corner-release ep={episode} step={self.step or '-'} secs={secs}{log_part}\n"
         )

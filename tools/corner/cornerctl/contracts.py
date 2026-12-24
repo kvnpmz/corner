@@ -30,8 +30,15 @@ def local(base, name):
     return path
 
 
+def shown(path):
+    """A path as messages name it, from the project the command works in."""
+    root=(SELECTED.get() or [None])[0]
+    return path.relative_to(root) if root and path.is_relative_to(root) else path
+
+
 def read(path):
-    insist(path.resolve()==path and path.is_file() and path.stat().st_nlink==1, f'restore regular {path}')
+    insist(path.resolve()==path and path.is_file() and path.stat().st_nlink==1,
+           f'{shown(path)} is missing or is not a plain file')
     return path.read_bytes()
 
 
@@ -98,7 +105,7 @@ def validate(root,n):
     base=slot(root,n)
     stamp=local(base,'contract.toml')
     if not stamp.exists():
-        raise RefusedError(f'missing {stamp}, restore the original stamp or repair the partial fork')
+        raise RefusedError(f'{stamp.relative_to(root)} is missing, put back its last version from Git')
     try:
         value=tomllib.loads(read(stamp).decode())
         expected=identity(n)
@@ -106,11 +113,11 @@ def validate(root,n):
                for k,v in expected.items()),'unsupported, stale or downgraded production contract')
         insist(heading(base/'EPISODE.md')==n,'contract and card disagree')
         for p in base.rglob('*'):
-            insist(not p.is_symlink(),f'linked episode input {p}')
+            insist(not p.is_symlink(),f'{p.relative_to(root)} is a link, put the real file there')
         for name in (*json.loads(read(DEFINITION))['entries'],'storage.py'):
             p=local(base,name)
             insist(read(p)==install(name,n) and bool(p.stat().st_mode&0o111)==bool(
-                   (TEMPLATES/name).stat().st_mode&0o111),f'restore managed {p}')
+                   (TEMPLATES/name).stat().st_mode&0o111),f'restore managed {p.relative_to(root)}')
         settings=tomllib.loads(read(base/'verify-inputs.toml').decode())
         insist(set(settings)=={'checks'} and type(settings['checks']) is dict,'invalid verification defaults')
         verify=tomllib.loads(read(base/'release.toml').decode())['verify']

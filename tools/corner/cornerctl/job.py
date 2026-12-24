@@ -2,13 +2,14 @@
 
 The parent CLI holds the episode lock and passes the descriptor to this
 process.  This process runs one command with its output redirected to a log,
-then records the exit code and timings in the job file.  It lives in its own
-session, so the five minute tool timeout cannot kill a running build.
+then records the exit code and timings in the job file and beside the film's
+logs.  It lives in its own session, so it survives the command that started it.
 """
 
 from .config import Layout
 
 import argparse
+import contextlib
 import json
 import os
 import subprocess
@@ -16,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-from .util import iso_utc, same_inode, sidecar_parts
+from .util import hand_back, iso_utc, same_inode, sidecar_parts
 
 
 def _write_json_atomic(path, payload):
@@ -44,6 +45,7 @@ def run(argv):
     parser.add_argument('--lock-fd', type=int, required=True)
     parser.add_argument('--lock-path', required=True)
     parser.add_argument('--job-file', required=True)
+    parser.add_argument('--record', default='')
     parser.add_argument('--event-file', default='')
     parser.add_argument('--log', required=True)
     parser.add_argument('--cwd', required=True)
@@ -89,8 +91,9 @@ def run(argv):
     secs = round(time.monotonic() - started_mono, 2)
 
     sha = None
+    layout = Layout(args.cwd)
     try:
-        sidecar = Layout(args.cwd).sidecar
+        sidecar = layout.sidecar
         if sidecar.is_file():
             sha, _ = sidecar_parts(sidecar)
     except OSError:
@@ -120,10 +123,6 @@ def run(argv):
             payload['save_error']=str(exc)
     if error:
         payload['error'] = error
-    try:
-        _write_json_atomic(args.job_file, payload)
-    except OSError:
-        pass
     event = {
         'ts': iso_utc(ended), 'cmd': args.kind, 'ep': args.episode,
         'mode': args.mode, 'secs': secs,
@@ -134,6 +133,12 @@ def run(argv):
     if error:
         event['error'] = error
     _append_event(args.event_file, event)
+    if args.record and Path(args.record).parent.is_dir():
+        with contextlib.suppress(OSError):
+            _write_json_atomic(args.record, payload)
+    hand_back(layout.next, layout.library/'vo', layout.root.parent/'.git')
+    with contextlib.suppress(OSError):
+        _write_json_atomic(args.job_file, payload)
     return 0
 
 

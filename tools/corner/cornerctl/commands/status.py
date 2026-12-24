@@ -5,29 +5,29 @@ from ..config import Layout
 import json
 import os
 import re
-import shlex
 import shutil
 import subprocess
 import time
 from pathlib import Path
 
-from .. import releaselib, series
+from .. import attempts, jobs, packet, recovery, releaselib, series
 from ..contract import Result
 from ..dialogue import because, flagged
 from ..errors import CornerError
 from ..sources import codex
-from ..util import SHA_RE, human_bytes, sha256_file, sidecar_parts
+from ..util import sha256_file, sidecar_parts
 
 NAME = 'status'
 HELP = 'stage, SHA and agent digest; --brief'
 EXAMPLES = [
     ('corner status 14', 'stage, candidate SHA, master check, agent digest'),
     ('corner status 14 --brief', 'three lines: stage and SHA, job/verify/agent, NEXT'),
-    ('corner status 14 --resume', 'slot files, shot IDs, dialogue flags and recent review notes'),
+    ('corner status 14 --resume', 'after a restart: files, shots, flagged lines and the notes on this movie'),
     ('corner status --brief --json', 'the only slot, or the newest film, as one small JSON object'),
     ('corner status 14 --brief --watch 120', 'wait in-process until the stage changes'),
 ]
 
+STAGES = dict(production='in-production', free='not-started')
 SHA_IN_CARD = re.compile(r'SHA-256[^0-9a-fA-F]{0,20}([0-9a-fA-F]{64})')
 BUILD_RE = re.compile(r'(?:next|episodes/part(\d+))/(?:build[.]sh|run|play[.]py|print[.]py|work/iterate)')
 
@@ -138,14 +138,7 @@ def _processes_for(n, project):
 
 
 def _age_text(ts):
-    if ts is None:
-        return 'unknown'
-    delta = max(0, time.time() - float(ts))
-    if delta < 120:
-        return f'{int(delta)}s ago'
-    if delta < 7200:
-        return f'{int(delta // 60)}m ago'
-    return f'{int(delta // 3600)}h ago'
+    return 'unknown' if ts is None else jobs.age(ts)
 
 
 def _agent_for(n, cfg):
@@ -199,43 +192,24 @@ def _detect(n, ctx):
     agent, agent_label = _agent_for(n, ctx.cfg)
     procs = _processes_for(n, project)
 
+    now = recovery.situation(ctx.cfg, project, n)
     sidecar_sha, _rel = sidecar_parts(sidecar) if sidecar.is_file() else (None, None)
-    candidate_ok = False
-    candidate_sha = None
-    if candidate.is_file():
-        real = sha256_file(candidate)
-        candidate_sha = real
-        candidate_ok = bool(sidecar_sha and sidecar_sha == real)
+    candidate_sha = now['candidate'] or (sha256_file(candidate) if candidate.is_file() else None)
+    candidate_ok = bool(sidecar_sha and sidecar_sha == candidate_sha)
 
-    if master.exists():
-        from ..durable import complete
-        from ..errors import RefusedError
+    stage = STAGES.get(now['state'], now['state'])
+    if stage == 'in-production' and candidate_ok and (agent is None or agent.get('complete')):
+        from ..production import proof, RefusedError
         try:
-            complete(layout,n)
-            stage = 'released'
-        except (OSError,ValueError,KeyError,RefusedError):
-            stage = 'releasing'
-    elif active and (layout.release / 'state.json').exists():
-        stage = 'releasing'
-    elif candidate_ok and (agent is None or agent.get('complete')):
-        stage = 'candidate-ready'
-        if layout.card.is_file():
-            from ..production import proof, RefusedError
-            try:
-                proof(project)
-            except RefusedError:
-                stage = 'in-production'
-    elif procs:
+            proof(project)
+            stage = 'candidate-ready'
+        except RefusedError:
+            pass
+    elif stage == 'in-production' and procs:
         stage = 'building'
-    elif part_dir.is_dir() and any(part_dir.glob('*.py')):
-        stage = 'in-production'
-    elif (part_dir / 'PROMPT.md').is_file():
-        stage = 'planned'
-    else:
-        stage = 'not-started'
 
     return {
-        'stage': stage, 'agent': agent, 'agent_label': agent_label,
+        'stage': stage, 'now': now, 'agent': agent, 'agent_label': agent_label,
         'procs': procs, 'master': master, 'delivery': delivery,
         'candidate': candidate, 'candidate_ok': candidate_ok,
         'candidate_sha': candidate_sha, 'sidecar_sha': sidecar_sha,
@@ -243,35 +217,42 @@ def _detect(n, ctx):
     }
 
 
-def _next_hint(n, project, stage, verify=None):
-    if verify and verify.get('development') and stage not in ('released','releasing'):
-        if verify.get('result')=='fail':
-            return f'fix the verify failure: corner verify {n} --changed'
-        if Layout(project).candidate.is_file():
-            return f'run fresh candidate checks: corner verify {n}'
-    if stage in ('candidate-ready', 'in-production'):
-        from ..production import next_step
-        return next_step(project, n)
-    if verify and verify.get('development') and stage not in ('released', 'releasing'):
-        if verify.get('result') == 'fail':
-            return f'fix the verify failure: corner verify {n} --changed'
-        if stage == 'candidate-ready':
-            return f'run fresh candidate checks: corner verify {n}'
-        if stage == 'in-production':
-            return f'before rendering: corner verify {n} --only standard,episode'
-    hints = {
-        'releasing': f"watch the release: corner status {n}; or corner release {n} --sha <sha>",
-        'candidate-ready': f"review episodes/part{n}/candidate.mp4, then corner prompt release {n} --sha <sha>",
-        'building': f"wait: rerun the build command or corner status {n}",
-        'in-production': f"render the candidate: corner build {n} candidate",
-        'planned': f"start production: corner prompt produce {n}",
-        'not-started': f"plan the episode: corner prompt plan {n}",
-    }
+def _next(n, project, state, verify):
+    """(who decides, what comes next). None means a command is all it takes."""
+    stage, now = state['stage'], state['now']
+    job = now['job']
+    if recovery.running(now):
+        return None, _job_hint(n, job)
     if stage == 'released':
         others = [k for k in series.live(project) if k != n]
-        return ('already released; in progress: ' + ', '.join(f'corner status {k}' for k in others[:4]) if others else
-                'already released; nothing is waiting. The owner names the next part')
-    return hints.get(stage, f"corner status {n}")
+        return None, ('already released; in progress: ' + ', '.join(f'corner status {k}' for k in others[:4]) if others
+                      else 'already released; nothing is waiting. The owner names the next part')
+    broken = recovery.trouble(now)
+    if broken:
+        _, _, stop = recovery.advise(broken, now, project, live=True)
+        return ('owner', f'stop, {stop}') if stop else (None, f'corner explain {broken.key} --episode {n} • {now["wiring"][:105]}')
+    if stage == 'releasing':
+        command, why = recovery.carry_on(now)
+        return (None, f'{command} • {why}') if command else ('owner', f'stop, {why}')
+    if now['state'] == 'taken':
+        return 'owner', f'stop, {now["why"]}'
+    if now['state'] != 'production':
+        return None, now['next']
+    if job and job['state'] == 'cut off' and stage != 'candidate-ready':
+        return None, f'{job["command"]} • it was cut off, the same command carries on'
+    if stage == 'building':
+        return None, f'wait, a process of this film is still running: corner status {n}'
+    if verify and verify['kind'] == 'verify' and verify['result'] == 'fail':
+        return None, f'fix the verify failure: corner verify {n}' + (' --changed' if verify['development'] else '')
+    if verify and verify['development'] and Layout(project).candidate.is_file():
+        return None, f'run fresh candidate checks: corner verify {n}'
+    from ..production import upcoming
+    return upcoming(project, n)
+
+
+def _pause(waiting, next_hint):
+    """A planned stop belongs to the work. An approval that no longer fits its movie does not."""
+    return 'stopped, the owner has to decide' if next_hint.startswith('stop, ') else f'planned stop, waiting for the {waiting}'
 
 
 def _render(n, ctx, state):
@@ -302,7 +283,7 @@ def _render(n, ctx, state):
                              'source': source}
         details['checks'] = {'path': str(delivery), 'present': delivery.is_file()}
     elif stage == 'releasing':
-        summary.append(f"Release in progress for Part {n}")
+        summary.append(recovery.sentence(state['now']))
     elif stage == 'candidate-ready':
         size = candidate.stat().st_size
         sha = state['candidate_sha']
@@ -319,10 +300,8 @@ def _render(n, ctx, state):
         tail = 'candidate exists; checks or iteration in progress' if candidate.is_file() else 'no candidate yet'
         summary.append(f"episodes/part{n}/ has code ({count} Python files); {tail}")
         details['part'] = {'path': str(state['part_dir'])}
-    elif stage == 'planned':
-        summary.append(f"episodes/part{n}/PROMPT.md present; no code yet")
     else:
-        summary.append(f"no episodes/part{n}/ code or PROMPT.md yet")
+        summary.append(state['now']['why'])
 
     if candidate.is_file() and stage not in ('released', 'candidate-ready', 'releasing'):
         size = candidate.stat().st_size
@@ -369,60 +348,44 @@ def _render(n, ctx, state):
     else:
         summary.append('Agent none found')
 
-    job = _job_state(n, ctx)
-    next_hint = _job_hint(n, job) if job else _next_hint(n, project, stage, _last_verify(n, ctx))
+    job = state['now']['job']
+    if job and stage != 'released':
+        summary.append('Last job • ' + jobs.describe(job) + (f" • log {job['log']}" if job['log'] else ''))
+        details['job'] = job
+    waiting, next_hint = _next(n, project, state, _last_verify(n, ctx, job))
+    if waiting:
+        summary.append(_pause(waiting, next_hint).capitalize())
     summary.append('NEXT ' + next_hint)
-    details['next_hint'] = next_hint
+    details.update(next_hint=next_hint, waiting=waiting, contract=state['now']['contract'])
     summary = summary[:int(ctx.cfg['limits']['status_lines']) - 1]
     result = Result(cmd=NAME, episode=n, summary=summary, next=[next_hint],
                     data={'stage': stage, **details}, max_lines=ctx.cfg['limits']['status_lines'])
     return result
 
 
-def _job_state(n, ctx):
-    """The corner job or release holding the episode lock, if any."""
-    from ..runner import MOVIE_ENTRY, _holder_pid, _lock_held, _read_json
-    lock_dir = Path(ctx.cfg['limits']['lock_dir'])
-    lock = lock_dir / f'part{n}.lock'
-    if not (lock.is_file() and _lock_held(lock)):
-        return None
-    info = {'state': 'running', 'pid': _holder_pid(lock), 'kind': 'release'}
-    job = _read_json(lock_dir / f'part{n}.job.json')
-    if job and int(job.get('episode', -1)) == n and job.get('status') == 'running':
-        started = float(job.get('started') or time.time())
-        info.update(kind=job.get('kind'), mode=job.get('mode') or '',
-                    secs=int(time.time() - started), log=job.get('log'))
-        info['command']=job.get('command')
-    return info
-
-
 def _job_hint(n, job):
     """NEXT while a corner job or corner-release holds the episode lock."""
-    kind = job.get('kind') or 'release'
-    mode = job.get('mode') or ''
-    from ..jobs import resume
-    if kind=='release':
-        return f'wait: corner release {n} --status'
-    command=resume(kind,n,mode,job.get('command'))
-    return f'wait: rerun {command} to attach, or corner status {n} --brief'
+    if job['kind'] == 'release':
+        return f'wait: {job["command"]}'
+    return f'wait: rerun {job["command"]} to attach, or corner status {n} --brief'
 
 
-def _last_verify(n, ctx):
-    places = [Layout(ctx.project_root).checks / 'cli',
-              Path(ctx.cfg['limits']['log_dir'])]
-    found = []
-    for place in places:
-        pattern = 'verify-*.json' if place.name == 'cli' else f'part{n}-verify-*.json'
-        found += [p for p in place.glob(pattern) if p.is_file()] if place.is_dir() else []
+def _last_verify(n, ctx, job):
+    """The newest round of checks, from corner verify or from a build that checks its movie. One that never finished
+    and that nothing is running any more was cut off."""
+    found = [(p, kind) for folder, name in ((Layout(ctx.project_root).checks/'cli', ''),
+                                            (Path(ctx.cfg['limits']['log_dir']), f'part{n}-'))
+             for kind in ('verify', 'build', 'prepare') for p in folder.glob(f'{name}{kind}-*.json')]
     if not found:
         return None
-    newest = max(found, key=lambda p: p.stat().st_mtime)
+    newest, kind = max(found, key=lambda row: row[0].stat().st_mtime)
     try:
         report = json.loads(newest.read_text())
     except (OSError, ValueError):
         return None
     steps = report.get('steps', [])
-    out = {'result': report.get('result') or 'running', 'state': report.get('state'),
+    live = bool(job and job['state'] == 'running' and job['kind'] == kind)
+    out = {'kind': kind, 'result': report.get('result') or ('running' if live else 'cut off'), 'state': report.get('state'),
            'development': bool(report.get('changed')), 'reused': report.get('reused', 0),
            'passed': report.get('passed'), 'total': report.get('total'),
            'age': _age_text(newest.stat().st_mtime), 'report': str(newest)}
@@ -466,22 +429,26 @@ def _brief(n, ctx, state):
         except (OSError, ValueError, CornerError):
             pass
     activity = []
-    job = _job_state(n, ctx)
-    verify = _last_verify(n, ctx)
-    if job:
+    job = state['now']['job']
+    running = recovery.running(state['now'])
+    verify = _last_verify(n, ctx, job)
+    if job and stage != 'released':
+        data['job'] = job
+    if running:
         text = f"job {job['kind']}{(' ' + job['mode']) if job.get('mode') else ''} running"
         if job.get('secs') is not None:
             text += f" {job['secs']}s"
-        if job['kind'] == 'verify' and verify and verify.get('progress'):
+        if verify and verify['kind'] == job['kind'] and verify['result'] == 'running' and verify.get('progress'):
             text += f" ({verify['progress']})"
         activity.append(text)
-        data['job'] = job
-    if verify and not (job and job['kind'] == 'verify'):
-        text = f"verify {verify['result']}"
+    elif job and stage != 'released' and job['state'] in ('failed', 'cut off') and job['kind'] != 'verify':
+        activity.append(f"{jobs.describe(job)}, log {job['log']}")
+    if verify and verify['result'] != 'running':
+        text = f"{'verify' if verify['kind'] == 'verify' else verify['kind'] + ' checks'} {verify['result']}"
         if verify['development']:
             text += f" (development, {verify['reused']} reused)"
-        if verify.get('failed'):
-            text += f" at {verify['failed']}"
+        if verify.get('failed') or verify['result'] == 'cut off' and verify.get('progress'):
+            text += f" at {verify.get('failed') or verify['progress']}"
         activity.append(text + f" {verify['age']}")
     if verify:
         data['verify'] = verify
@@ -491,17 +458,25 @@ def _brief(n, ctx, state):
                         f"last activity {agent['age']}, {agent['calls']} calls")
         data['agent'] = {'session': agent['sid'], 'waiting': agent['complete'],
                          'age': agent['age'], 'calls': agent['calls']}
-    next_hint = _next_hint(n, project, stage, verify)
-    if job:
-        next_hint = _job_hint(n, job)
-    elif verify and not verify['development'] and verify.get('result') == 'fail' and stage != 'released' :
-        next_hint = f"fix the verify failure: corner verify {n}"
-    data['next_hint'] = next_hint
+    waiting, next_hint = _next(n, project, state, verify)
+    data.update(next_hint=next_hint, waiting=waiting, contract=state['now']['contract'])
+    if waiting:
+        activity.insert(0, _pause(waiting, next_hint))
     summary = [' • '.join(head)]
     if activity:
         summary.append(' • '.join(activity))
     summary.append('NEXT ' + next_hint)
     return Result(cmd=NAME, episode=n, summary=summary, next=[next_hint], data=data)
+
+
+def _notes(text, sha):
+    """(what the notes are about, the notes): those on this movie, or the latest and which movie they meant."""
+    rows = [(name, words) for name, words in packet.sections(text) if words]
+    ours = '\n'.join(words for name, words in rows if sha and name == sha)
+    if ours:
+        return 'Notes on this movie', ours
+    name, words = rows[-1] if rows else ('', 'nobody has written anything yet')
+    return f'No notes on this movie yet. The latest are about {name[:12]}' if name else 'Notes that name no movie', words
 
 
 def _resume(result, state, root, n):
@@ -533,12 +508,18 @@ def _resume(result, state, root, n):
                     lines.append(f'corner review {n} --speech --listen • ' + ', '.join(map(because, rows))[:200])
         except (ValueError, KeyError, TypeError, OSError, CornerError):
             lines.append(f'Unreadable {path.name}')
+    now = state['now']
+    if now['approved']:
+        info['approved'] = now['approved']
+        lines.append(f'Approved by the owner • {now["approved"]}')
+    rounds = attempts.rounds(Layout(root)) if part == Layout(root).next else []
+    if rounds:
+        info['rounds'] = len(rounds)
+        lines.append(f'On record • {attempts.count(len(rounds))}, corner evidence {n} --history lists them')
     if 'checks/review-notes.txt' in files:
-        with (part/'checks/review-notes.txt').open('rb') as stream:
-            stream.seek(max(0, stream.seek(0, os.SEEK_END)-1200))
-            notes = stream.read().decode(errors='replace')
-        info['notes_tail'] = ' '.join(notes.split())
-        lines.append('Recent notes (historical) • ' + info['notes_tail'])
+        about, text = _notes((part/'checks/review-notes.txt').read_text(errors='replace'), state['candidate_sha'])
+        info['notes_tail'] = ' '.join(text[-1200:].split())
+        lines.append(f'{about} • {info["notes_tail"]}')
     result.summary[-1:-1] = lines
     result.data['resume'] = info
 

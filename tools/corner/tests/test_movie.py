@@ -55,7 +55,7 @@ class Movies(unittest.TestCase):
                 movie.check_pipeline(dict(report, meshWorkers=0), count)
 
     def test_default_player_builds_only_visible_actors_with_requested_batch(self):
-        source = TOOLS / "templates/direct/play.py"
+        source = TOOLS / "templates/directed-v1/play.py"
         spec = importlib.util.spec_from_file_location("episode_play", source)
         player = importlib.util.module_from_spec(spec)
         calls = []
@@ -66,7 +66,7 @@ class Movies(unittest.TestCase):
             dress=lambda b, man, p: calls.append("dress"))
         with patch.dict(sys.modules, roster=SimpleNamespace(order="MG"), staging=SimpleNamespace()), \
                 patch.object(castmaps.registry, "lookup", return_value=actor), \
-                patch.object(castmaps.directed, "__file__", str(source.parent.parent / "engine/directed.py")):
+                patch.object(castmaps.directed, "__file__", str(source.parents[2] / "engine/directed.py")):
             spec.loader.exec_module(player)
             player.cut = [{"visible": ["G"]}, {"visible": []}]
             player.curves = {"G": np.array([[0.], [0.]])}

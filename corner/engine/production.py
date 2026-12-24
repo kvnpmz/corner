@@ -28,13 +28,13 @@ def captions(events, frames):
         words = cue["text"].split()
         line = next((e for e in events if e["start"] <= cue["start"] < e["end"]
                      and left[e["id"]][: len(words)] == words), None)
-        require(line, repr(cue["text"]), "this subtitle matches no approved line at its time, rerun prep")
-        require(line["id"] in shown or cue["start"] == line["start"], line["id"], "the subtitle starts late, rerun prep")
+        require(line, repr(cue["text"]), "this subtitle matches no approved line at its time, run corner build N prep")
+        require(line["id"] in shown or cue["start"] == line["start"], line["id"], "the subtitle starts late, run corner build N prep")
         del left[line["id"]][: len(words)]
         shown[line["id"]] = cue["end"]
     for e in events:
         require(not left[e["id"]] and e["end"] - 1 <= shown[e["id"]] <= frames, e["id"],
-                "incomplete subtitle, rerun prep")
+                "incomplete subtitle, run corner build N prep")
     probe = ["ffprobe", "-v", "error", "-show_packets", "-show_entries", "packet=pts_time,duration_time", "-of", "json"]
     packets = json.loads(subprocess.check_output([*probe, path]))["packets"] if cues else []
     errors = [0]

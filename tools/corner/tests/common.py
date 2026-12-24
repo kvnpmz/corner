@@ -92,7 +92,6 @@ root = "{self.project}"
 venv_python = "{VENV_PY}"
 checker = "{self.tmp / 'fake_check.py'}"
 release_tool = "/workspace/tools/corner/release/corner-release"
-wrapper = "next/build.sh"
 repo_map = "repo_map.py"
 
 [limits]

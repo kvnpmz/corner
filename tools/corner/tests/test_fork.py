@@ -106,25 +106,21 @@ class ForkTests(CornerTestCase):
             self.assertEqual(path.read_bytes(),contracts.install(name,18))
             self.assertEqual(bool(path.stat().st_mode&0o111),ex)
 
-    def test_fork_rebuilds_the_map(self):
+    def test_starting_a_film_leaves_the_shared_map_alone(self):
         shutil.copy(TOOLS.parents[1]/'corner/repo_map.py',self.project/'repo_map.py')
         shutil.copytree(TOOLS/'cornerctl',self.tmp/'tools/corner/cornerctl')
         shutil.copytree(TOOLS/'templates',self.tmp/'tools/corner/templates')
-        data=self.fork()
-        self.assertTrue(data['repo_map']['ok'],data)
-        self.assertIn('lists episodes/part18/',data['repo_map']['detail'])
-        text=(self.project/'REPO_MAP.txt').read_text()
-        self.assertIn('episodes/part18/',text.split('\n\n')[0])
-        self.assertNotIn('\nepisodes/part18/',text)
-        self.assertIn('unchanged from ../tools/corner/templates/directed-v1/',text)
-        check=subprocess.run([VENV_PY,'-B','repo_map.py','--check'],cwd=self.project,capture_output=True,text=True)
-        self.assertEqual(check.returncode,0,check.stderr)
-
-    def test_map_failure_keeps_the_fork(self):
-        (self.project/'repo_map.py').write_text('import sys\nsys.exit("no map today")\n')
-        data=self.fork()
-        self.assertEqual(data['repo_map'],dict(ok=False,detail='no map today'))
-        contracts.validate(self.project,18)
+        def run_map(*args):
+            return subprocess.run([VENV_PY,'-B','repo_map.py',*args],cwd=self.project,capture_output=True,text=True)
+        self.assertEqual(run_map().returncode,0)
+        before=(self.project/'REPO_MAP.txt').stat()
+        self.fork()
+        self.assertEqual((self.project/'REPO_MAP.txt').stat().st_mtime_ns,before.st_mtime_ns)
+        self.assertEqual(run_map('--check').returncode,0)
+        film=run_map('18').stdout
+        self.assertIn('episodes/part18/',film.split('\n\n')[0])
+        self.assertNotIn('\nepisodes/part18/',film)
+        self.assertIn('unchanged from ../tools/corner/templates/directed-v1/',film)
 
     def test_the_number_is_always_the_owners(self):
         for command in ('new','fork'):

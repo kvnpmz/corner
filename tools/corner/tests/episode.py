@@ -1,4 +1,4 @@
-"""A small fake episode inside a test project: wiring, scripts, engine and candidate.
+"""A small fake episode inside a test project: wiring, scripts, engine, candidate and its commit.
 
 Nothing here resembles film content; the files only exercise the corner CLI's
 verify, release preflight, explain, status --brief and fork paths.
@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 from pathlib import Path
 
 from common import FIXTURES, VENV_PY
@@ -94,7 +95,27 @@ def make_episode(root, n=14, candidate=True):
         path.write_text(text.replace("'next'",repr(f'episodes/part{n}')))
     if candidate:
         make_candidate(root, n)
+    else:
+        commit(root)
     return part
+
+
+def commit(root, message='fixture'):
+    """Put the project and its tools under Git beside it, because a release reads the film from a commit."""
+    root = Path(root)
+    base = root.parent
+
+    def git(*args):
+        subprocess.run(['git', *args], cwd=base, check=True, capture_output=True)
+
+    if not (base / '.git').exists():
+        (root / '.gitignore').write_text(''.join(f'episodes/part*/{name}\n' for name in (
+            'candidate.mp4', 'candidate.sha256', 'audio/', 'checks/', 'work/', 'media/')) + '__pycache__/\n')
+        git('init', '-q')
+        git('config', 'user.name', 'test')
+        git('config', 'user.email', 'test@localhost')
+    git('add', '--', root.name, 'tools')
+    git('commit', '-q', '--allow-empty', '-m', message)
 
 
 def make_candidate(root, n=14, payload=b'fake candidate'):
@@ -108,6 +129,7 @@ def make_candidate(root, n=14, payload=b'fake candidate'):
     (out / 'checks' / 'candidate-engine.json').write_text(
         json.dumps(engine_hashes(root), indent=1, sort_keys=True))
     bind_cli(root,n)
+    commit(root)
     return digest
 
 

@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import attempts, packet, production, preflight, releaselib, repairs, verifycache, verifyplan
+from . import attempts, packet, production, preflight, recovery, releaselib, repairs, verifycache, verifyplan
 from .config import load_config
 from .errors import CornerError
 from .util import iso_utc, utc_stamp
@@ -120,19 +120,15 @@ def diagnose(text, root, limit):
     return excerpt, where
 
 
-def hints(text, vals, group):
-    entries = [e for e in repairs.match(text[:65536] + '\n' + text[-65536:])]
-    specific = [e for e in entries if e.key != 'traceback']
-    chosen = (specific or entries)[:2]
-    fixes, notes, keys = [], [], []
-    for entry in chosen:
+def hints(text, now, root):
+    """(keys, commands, notes) for the known failures in this text, as they apply to the film right now."""
+    entries = repairs.match(text[:65536] + '\n' + text[-65536:])
+    keys, fixes, notes = [], [], []
+    for entry in ([e for e in entries if e.key != 'traceback'] or entries)[:2]:
+        commands, note, stop = recovery.advise(entry, now, root)
         keys.append(entry.key)
-        for template in entry.fixes[:2]:
-            fix = repairs.fill(template, vals)
-            if fix not in fixes:
-                fixes.append(fix)
-        if entry.notes:
-            notes.append(repairs.fill(entry.notes, vals))
+        fixes += [command for command in commands if command not in fixes]
+        notes += ['stop, ' + stop] if stop else [note] if note else []
     return keys, fixes[:3], notes[:1]
 
 
@@ -178,7 +174,6 @@ def main(argv=None):
         parser.error('candidate builds require all groups and fresh checks')
     plan = verifyplan.build(cfg, root, n, groups, candidate_build=args.candidate_build)
     steps = plan['steps']
-    vals = repairs.values(n, None, root, cfg['project']['venv_python'])
     report = {
         'episode': n, 'groups': groups, 'state': 'running', 'result': None,
         'changed': args.changed, 'reused': 0,
@@ -253,7 +248,7 @@ def main(argv=None):
         if step['kind'] == 'preflight':
             t0 = time.monotonic()
             try:
-                result = preflight.run(cfg, root, n, skip=('lock','production','review'))
+                result = preflight.run(cfg, root, n, skip=('lock','sources','production','review'))
             except CornerError as exc:
                 result = {'ok': False, 'findings': [{'key': 'preflight-error', 'level': 'fail',
                                                      'message': str(exc)}], 'sha': None}
@@ -329,7 +324,7 @@ def main(argv=None):
         if native:
             cache.invalidate_native(step)
         excerpt, where = diagnose(text, root, limit)
-        keys, fixes, notes = hints(text + '\n' + reason, vals, step['group'])
+        keys, fixes, notes = hints(text + '\n' + reason, recovery.situation(cfg, root, n), root)
         view = look(text, n, any('candidate.mp4' in token for token in step['argv']))
         record.update(status='fail', reason=reason, excerpt=excerpt, at=where, look=view,
                       keys=keys, fixes=fixes, notes=notes)
@@ -344,7 +339,7 @@ def main(argv=None):
     if certify and not report['failed']:
         try:
             if not initial or initial != production.sources(root):
-                raise ValueError('inputs changed during verification, rerun prep')
+                raise ValueError(f'inputs changed during verification, run corner build {n} prep')
             movie = production.file_hash(root, Layout(root).relative+'/candidate.mp4') if full else None
             if full and (report.get('sha') != movie or movie_before != movie):
                 raise ValueError('candidate changed during verification')

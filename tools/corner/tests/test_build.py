@@ -72,18 +72,16 @@ class BuildRunnerTests(CornerTestCase):
         self.assertNotIn('PASS preflight normal', proc.stdout)
         self.assertIn('RESULT ok cmd=build ep=12', proc.stdout)
 
-    def test_wait_cap_fits_five_minute_tool_timeout(self):
-        proc = self.run_cli('build', '12', 'voices', '--wait', '999')
-        self.assertEqual(proc.returncode, 2)
-        self.assertIn('five minute', proc.stdout)
-        self.assertIn('RESULT error', proc.stdout)
-
-    def test_hard_wait_cap_ignores_higher_config(self):
-        self.cfg.write_text(self.cfg.read_text().replace(
-            'max_wait_seconds = 280', 'max_wait_seconds = 999'))
+    def test_the_longest_wait_is_a_setting_and_the_message_names_no_tool(self):
         proc = self.run_cli('build', '12', 'voices', '--wait', '281')
         self.assertEqual(proc.returncode, 2)
-        self.assertIn('five minute', proc.stdout)
+        self.assertIn('--wait takes at most 280 seconds. The job goes on by itself, and the same command joins it again',
+                      proc.stdout)
+        self.assertIn('RESULT error', proc.stdout)
+        self.cfg.write_text(self.cfg.read_text().replace(
+            'max_wait_seconds = 280', 'max_wait_seconds = 999'))
+        self.assertEqual(self.run_cli('build', '12', 'voices', '--wait', '281').returncode, 0)
+        self.assertIn('at most 999 seconds', self.run_cli('build', '12', 'voices', '--wait', '1000').stdout)
 
     def test_killed_waiting_cli_leaves_job_alive_and_result_collected_once(self):
         env = dict(os.environ)

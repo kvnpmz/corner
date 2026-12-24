@@ -53,16 +53,25 @@ def state(root, n):
         return 'taken', f'Part {n} is a linked destination, inspect {slot}', look
     if not names:
         return 'free', f'Part {n} is free', f'corner prompt plan {n}'
-    if any(p.is_symlink() for p in slot.iterdir()):
+    ours = ('EPISODE.md' in names or 'contract.toml' in names) and '.fork.json' not in names
+    if not ours and any(p.is_symlink() for p in slot.iterdir()):
         return 'taken', f'Part {n} holds a linked destination, inspect {slot}', look
     if '.fork.json' in names:
         return ('interrupted', f'Part {n} has an interrupted installation, the same command finishes it',
                 f'corner fork {n}')
     if names == ['PROMPT.md']:
         return 'planned', f'Part {n} has a saved brief and no production', f'corner prompt produce {n}'
-    if 'EPISODE.md' in names:
+    if ours:
         return 'production', f'Part {n} is already in production', f'corner status {n} --resume'
     return ('taken', f'Part {n} is already taken, corner did not create {", ".join(names[:4])} in {slot}', look)
+
+
+def insist_unapproved(layout, n):
+    """An approved film is never rebuilt, so refuse and name the command that shows where its release stands."""
+    if any(os.path.lexists(p) for p in (layout.release/'state.json', layout.release/'approval.json',
+                                        layout.next/'release/approval.json')):
+        raise RefusedError(f'release already started for Part {n}, so its movie and sources stay as they are',
+                           next_hint=f'corner release {n} --status')
 
 
 def comparison(root, n, chosen=None):

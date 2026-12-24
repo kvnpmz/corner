@@ -20,6 +20,9 @@ class Recovery(unittest.TestCase):
 
     def interrupt(self,step):
         self.release_to_card()
+        self.finish_until(step)
+
+    def finish_until(self,step):
         tool=self.root.parent/'tools/corner'
         self.assertTrue(self.root.parent.name.startswith('corner-release-test-'))
         code="""
@@ -80,16 +83,56 @@ raise SystemExit(cli.main())
     def test_committed_movie_awaits_archive(self):
         self.restart('commit')
 
-    def test_map_failure_resumes_after_archive(self):
-        script = self.root/"repo_map.py"
-        script.write_text("raise SystemExit(4)\n")
+    def steps(self):
+        rows=(self.root.parent/'archive/corner-releases/part12.jsonl').read_text().splitlines()
+        return [json.loads(row)['step'] for row in rows]
+
+    def test_only_the_approved_movie_can_be_withdrawn_and_its_record_is_kept(self):
+        base=self.root/'episodes/part12'
+        self.assertIn('no movie of this part is approved',self.run_tool('--withdraw','--sha',self.sha,expect=3))
         self.release_to_card()
-        self.assertIn("map refresh failed", self.run_tool("--sha", self.sha, expect=3))
-        commit = self.git("rev-parse","HEAD")
-        script.write_text("from pathlib import Path\nPath('REPO_MAP.txt').write_text('after archive')\n")
-        self.run_tool("--sha", self.sha)
-        self.assertEqual(self.git("rev-parse","HEAD"), commit)
-        self.assertEqual((self.root/"REPO_MAP.txt").read_text(), "after archive")
+        record={p.name:p.read_bytes() for p in (base/'checks/release').glob('*.json')}
+        self.assertEqual({'state.json','approval.json'},set(record))
+        self.assertIn(f'the approved movie is {self.sha}',self.run_tool('--withdraw','--sha','a'*64,expect=3))
+        self.run_tool('--withdraw',expect=2)
+        self.run_tool('--withdraw','--sha',self.sha,'--dry-run',expect=2)
+        self.assertEqual(record,{p.name:p.read_bytes() for p in (base/'checks/release').glob('*.json')})
+        self.assertIn('needs a new yes from the owner',self.run_tool('--withdraw','--sha',self.sha))
+        kept,=(base/'checks/withdrawn').iterdir()
+        self.assertEqual(record,{p.name:p.read_bytes() for p in (kept/'release').glob('*.json')})
+        self.assertFalse((base/'checks/release/state.json').exists())
+        self.assertFalse((self.root.parent/'archive/corner-releases').exists())
+        self.assertEqual(self.sha,fixture.sha_file(base/'candidate.mp4'))
+        self.assertIn('no movie of this part is approved',self.run_tool('--withdraw','--sha',self.sha,expect=3))
+        self.assertIn('DELIVERED',self.run_tool('--sha',self.sha))
+        self.assertEqual(self.steps()[-1],'verified')
+
+    def test_withdrawal_after_an_undone_delivery_closes_its_journal(self):
+        base=self.root/'episodes/part12'
+        self.interrupt('prepared')
+        self.assertTrue((base/'checks/delivery.json').is_file())
+        self.run_tool('--withdraw','--sha',self.sha)
+        kept,=(base/'checks/withdrawn').iterdir()
+        self.assertTrue((kept/'delivery.json').is_file() and not (base/'checks/delivery.json').exists())
+        self.assertEqual(self.steps(),['prepared','withdrawn'])
+        self.assertIn('DELIVERED',self.run_tool('--sha',self.sha))
+        self.assertEqual(self.steps()[-1],'verified')
+
+    def test_a_published_film_keeps_its_approval(self):
+        for step in ('published','commit'):
+            with self.subTest(step):
+                if step=='published':
+                    self.interrupt(step)
+                else:
+                    self.finish_until(step)
+                before=self.steps()
+                output=self.run_tool('--withdraw','--sha',self.sha,expect=3)
+                self.assertIn('already published, so its approval stands',output)
+                self.assertNotIn('DELIVERED',output)
+                self.assertEqual(self.steps(),before)
+        self.run_tool('--sha',self.sha)
+        self.assertIn('already published',self.run_tool('--withdraw','--sha',self.sha,expect=3))
+        self.assertEqual(self.steps()[-1],'verified')
 
     def test_cleanup_recovery(self):
         self.restart('cleanup')

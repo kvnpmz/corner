@@ -137,7 +137,7 @@ class Scenes(unittest.TestCase):
             timeline.anchors(self.events, plan)
         (self.ep / "prepared.json").write_text('{"mix":"old"}')
         play.directed = SimpleNamespace(binding=lambda: {"mix": "new"})
-        with self.assertRaisesRegex(ValueError, "rerun prep"):
+        with self.assertRaisesRegex(ValueError, "run corner build N prep"):
             timeline.playback(self.checks(), play, None)
 
     def test_array_probe_matches_production_animation(self):

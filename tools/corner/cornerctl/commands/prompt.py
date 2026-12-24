@@ -136,7 +136,7 @@ def _approval(root, n, raw):
     sidecar = Layout(root).sidecar
     if not sidecar.is_file():
         raise RefusedError(f'candidate sidecar is missing: episodes/part{n}/candidate.sha256',
-                           next_hint=f"corner build {n} candidate")
+                           next_hint=f"corner prepare {n} --candidate")
     recorded, _rel = sidecar_parts(sidecar)
     if sha != recorded:
         raise RefusedError(
@@ -161,10 +161,10 @@ def run(args, ctx):
     if kind == 'keep':
         contracts.released(root, n)
         text = (f'Review films/part{n}.md, the archived review notes and corner ratchet {n}. '
-                'Choose one reusable improvement. Test it between films. Use corner reference render '
-                'and corner reference compare on the same shots. Describe differences and monitoring limits. '
-                'Propose a named version or keep the current style. Wait for explicit owner acceptance. '
-                'No film approval or planning in this session.')
+                'Choose one reusable improvement and test it between films, on the same shots before and after. '
+                'Describe the differences and what nobody could judge. Propose a named version or keep the current '
+                'style, then wait for the owner to accept it in so many words. No film approval or planning in this '
+                'session.')
     elif kind == 'plan':
         word, why, hint = series.state(root, n)
         if word not in ('free', 'planned'):

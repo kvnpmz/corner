@@ -172,13 +172,13 @@ def render_job(ctx, n, kind, job, log_path, attached):
             summary.append('at ' + failed['at'])
         fixes = failed.get('fixes') or []
         view = failed.get('look')
-        room = budget - len(summary) - len(fixes[:2]) - bool(view) - 2
+        notes = [] if fixes else failed.get('notes') or []
+        room = budget - len(summary) - len(fixes[:2]) - len(notes) - bool(view) - 2
         for line in (failed.get('excerpt') or [])[:max(0, room)]:
             summary.append('| ' + line)
         if view:
             summary.append('look: ' + view)
-        for fix in fixes[:2]:
-            summary.append('fix: ' + fix)
+        summary += ['fix: ' + fix for fix in fixes[:2]] + ['note: ' + note for note in notes]
         if failed.get('log'):
             summary.append('log ' + _rel(ctx, failed['log']))
         more = f'corner verify {n}'

@@ -10,6 +10,7 @@ from ..contract import Result
 from ..errors import FailError, RefusedError, UsageError
 from ..production import wiring
 from ..runner import MOVIE_ENTRY, run_job_command
+from ..series import insist_unapproved
 
 NAME = 'direct'
 HELP = 'check, compile or preview cues'
@@ -73,19 +74,18 @@ def run(args, ctx):
         return Result(cmd=NAME, summary=lines + ['phrase: custom keys', 'camera: cut, ease, linear, python'],
                       data=dict(actions=catalog, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
     if not n:
-        raise UsageError('use corner direct N with a directed episode')
+        raise UsageError(f'name the episode, for example corner direct 26 {mode}')
     layout = Layout(ctx.project_root)
     if (layout.next.resolve() != layout.next or layout.archived(n).exists()
             or any(p.is_symlink() for p in layout.next.rglob('*'))):
         raise RefusedError('use an active unlinked episode')
     if not (layout.next / 'cues.json').is_file():
-        raise RefusedError(f'missing episodes/part{n}/cues.json', next_hint=f'corner fork {n}')
+        raise RefusedError(f'episodes/part{n}/cues.json is missing, put back its last version from Git')
     wiring(layout)
     if mode in ('take', 'takes'):
         return takes(layout, n, key)
     if mode in ('compile', 'preview', 'rehearse'):
-        if (layout.release / 'approval.json').exists() or (layout.next/'release/approval.json').exists():
-            raise RefusedError('episode already approved')
+        insist_unapproved(layout, n)
         if mode == 'compile':
             command = ['sh', 'next/run', 'next/prepare.py']
             artifact = layout.next / 'direction.json'

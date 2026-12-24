@@ -56,7 +56,7 @@ def static(root,n, *, warnings=True):
                 continue
         authored+=count
         try:
-            tree=ast.parse(src)
+            tree=ast.parse(src,filename=rel)
         except SyntaxError as exc:
             findings.append(('F1','failure',f'{rel} {exc}'))
             continue
@@ -128,7 +128,7 @@ def inspect(root,n):
             findings.append(('F4','failure',f'missing {path.name}'))
     if not (root/'repo_map.py').is_file() or subprocess.run(
             [sys.executable,'-B','repo_map.py','--check'],cwd=root,capture_output=True,timeout=30).returncode:
-        findings.append(('F4','failure','regenerate REPO_MAP.txt'))
+        findings.append(('F4','failure','REPO_MAP.txt is out of date, run python3 -B repo_map.py'))
     if base.is_dir():
         try:
             contracts.validate(root,n)
