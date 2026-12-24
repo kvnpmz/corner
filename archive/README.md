@@ -10,7 +10,7 @@ Open [The Corner](../corner/README.md) for current work. The [flattening report]
 | [assets-unused](assets-unused/) | Retired props, environment models and Blender files |
 | [backups](backups/) | December 14 Corner source tarball and checksum |
 | [characters-pre-s2-2026-12-10](characters-pre-s2-2026-12-10/) | Marv and Gus character sources before the season change |
-| [corner](corner/) | Episode sources, audio, renders and evidence for Parts 1–16, alternate cuts, early systems, experiments and unique restore files |
+| [corner](corner/) | The working material of Parts 1 to 25, alternate cuts, early systems, experiments and unique restore files |
 | [corner-scratch](corner-scratch/) | Earlier car and scene tests |
 | [disabled-skills](disabled-skills/) | Retired film and video skills |
 | [films-early](films-early/) | First 3D film project |
@@ -32,4 +32,4 @@ Open [The Corner](../corner/README.md) for current work. The [flattening report]
 | [tools-unused](tools-unused/) | Retired tools, integrations and skill packages |
 | [work-old](work-old/) | Early visual development, cast studies and audits |
 
-The optional WAV and MP4 lists in [corner](corner/) are inventories. They have not been run.
+**Don't delete from the two `optional-delete` lists in [corner](corner/).** They are old inventories. On 18 December 2026 the owner approved one cleanup of duplicates, which removed 1,293 of the 1,592 files they name. The 299 that are left include the last copies of many recordings. The record of that cleanup, and the way to undo it, is in [moves](moves/).

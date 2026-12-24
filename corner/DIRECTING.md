@@ -417,7 +417,7 @@ Everything is sent in mono, so it can't judge left and right, and one good answe
 
 ## Extra checks
 
-The standard checks run by themselves in the early cut and the review movie. They cover decoding, loudness, sync, eyes and mouths in frame, costume seams, shoes on the floor and a match between the movie and a fresh render. Add your own for the moments your story depends on, and use these names in `craft.py` to say that something is intentional.
+The standard checks run by themselves in the early cut and the review movie. They cover decoding, loudness, sync, subtitles, eyes and mouths in frame, costume seams, shoes on the floor and a match between the movie and a fresh render. Add your own for the moments your story depends on, and use these names in `craft.py` to say that something is intentional.
 
 | In `craft.py` | What it does |
 |---|---|
