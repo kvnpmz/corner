@@ -1,8 +1,8 @@
 # Directing
 
-This is the reference for the agent making a film: the commands, the files you write and the pieces you can reuse. Read [the order of work](#the-order-of-work) first, then look things up as you need them. [The rules](CONTRACT.md) say what must be true of every film, and [Making a good Corner film](FILMMAKING.md) is about making it good.
+In this reference, "you" means the filmmaking agent. It covers the Corner commands you run, the files you write and the pieces you can reuse. Read [the order of work](#the-order-of-work) first, then look things up as you need them. [The rules](CONTRACT.md) say what must be true of every film, and [Making a good Corner film](FILMMAKING.md) is about making it good.
 
-N stands for the episode number. Run every command from the project folder, with the workspace tools first on your path.
+N stands for the episode number the owner chose. Run every command from the project folder, with the workspace tools first on your path.
 
 ```sh
 cd /workspace/corner
@@ -35,9 +35,9 @@ corner prepare N --candidate    # the review movie, with every check
 corner gate N --sha SHA         # is it ready for the owner?
 ```
 
-This is the usual order, not a one-way street. Test a risky moment before the script is finished if that's the question that matters. `build N approve` locks voice takes only. It is your decision, and it has nothing to do with the owner's approval of the film.
+This is the usual order, not a one-way street. Test a risky moment before the script is finished if that's the question that matters. You choose the voice takes. `build N approve` locks only those takes. Only the owner can approve the movie for release.
 
-After a change to a line, record and lock it again with `voices`, `takes` and `approve`. After a change to the scene, set or sound, preview the shot you touched. Then use `corner prepare N --candidate` for the next review movie. It commits only your episode's own files, and it needs an early cut to exist first. What to do between the review movie and `gate` is in [the rules](CONTRACT.md#before-the-owner-sees-a-movie).
+After a change to a line, record and lock it again with `voices`, `takes` and `approve`. After a change to the scene, set or sound, preview the shot you touched. Then use `corner prepare N --candidate` for the next review movie. This command commits only your episode's own files and needs an early cut to exist first. Between Corner's automatic checks and `gate`, review the movie yourself, record your findings and finish the card as described in [the rules](CONTRACT.md#before-the-owner-sees-a-movie). After `gate` passes, show the owner the movie and stop. Follow [the release steps](CONTRACT.md#release) only after the owner explicitly approves that movie in chat, naming its full SHA-256.
 
 **Long jobs.** A command waits up to four minutes and then reports `state=running`. Run exactly the same command again to keep waiting. The work carries on in between and never starts twice. If your own tools stop a command sooner than that, add `--wait 120` or `--detach`. There's no need to poll with `sleep` or read the logs.
 
@@ -67,7 +67,7 @@ You may also add extra reviews to `release.toml`, declare reusable tests in `ver
 
 Everything else in the folder is generated, so leave it alone. A changed starter file is refused, and the rest is overwritten. That means `contract.toml`, `run`, `build.sh`, `board.py`, `play.py`, `prepare.py`, `readings.py`, `roster.py`, `storage.py`, `table_render.py`, `approved.json`, `take-decisions.json`, the compiled scene (`performance.json`, `shots.json`, `cameras.json`, `animation.json`, `articulation.json`, `direction.json`, `prepared.json`), `candidate.mp4`, `candidate.sha256`, `candidate.srt` and most of `audio/`, `checks/` and `work/`. If one of the starter files goes missing, `corner fork N` puts it back. If you changed one by mistake, move it out of the folder first.
 
-If your session runs as root, a file you write belongs to root until a Corner job finishes after it and gives it to the owner. Before you stop, run `chown -R 1000:1000 episodes/partN`, so the owner can change everything in it.
+If your session runs as root, files you write belong to root until the next Corner job finishes and transfers them to the owner's account. Before you stop, run `chown -R 1000:1000 episodes/partN`, so the owner can change everything in the folder.
 
 | To find | Look in |
 |---|---|
@@ -79,7 +79,7 @@ If your session runs as root, a file you write belongs to root until a Corner jo
 | every earlier review movie | `versions/`, named by SHA-256 |
 | comparison sheets and listening clips | `work/comparisons/` |
 
-A release moves the folder to the archive and sets the scratch files aside in `discard/corner/partN/`: everything in `work/`, the posed models in `checks/poses/`, Python's caches and extra copies of the finished movie. If something in `work/` is worth keeping, such as the first early cut, copy it into `checks/` before the release. If a folder in `checks/` is over 50 MB, `gate` says so. Move trials nobody needs later to `work/`.
+At release, Corner moves the folder to the archive and sets the scratch files aside in `discard/corner/partN/`. These include everything in `work/`, the posed models in `checks/poses/`, Python's caches and extra copies of the finished movie. If something in `work/` is worth keeping, such as the first early cut, copy it into `checks/` before the release. If a folder in `checks/` is over 50 MB, `gate` says so. Move trials nobody needs later to `work/`.
 
 `REPO_MAP.txt` in the project folder lists the functions all films share. `python3 -B repo_map.py N` prints that list with your own film's functions and line numbers added, and `corner inspect engine/FILE.py --symbol NAME` prints one function. Use them to look something up, not as reading.
 
@@ -176,12 +176,12 @@ A film without speech sets `"silent": true` with empty `lines`. It still needs `
 
 **Holding still.** A shot may stay completely still, and a blink or a breath already counts as movement. If nothing visibly changes for a second or more, Corner warns you and names the frames to look at. When you mean it, say why on the shot: `"hold": "Nobody dares to answer"`. For part of a shot, write `"hold": {"why": "Nobody dares to answer", "from": "line.minutes.end+10", "to": "shot.reply.end"}`. That quiets the warning and puts your reason in the review packet. It never hides a fault: if the scene moves and the movie doesn't, the review movie fails.
 
-**Subtitles.** Every spoken line is drawn into the picture for you, in previews and stills as well as in the movie. The words come from `SCRIPT.md` and the timing from the recording. You can change two things here.
+**Subtitles.** Corner draws every spoken line into the picture, in previews and stills as well as in the movie. The words come from `SCRIPT.md` and the timing from the recording. You can change two things here.
 
 * **Where they sit.** The lower edge of the text is 1,000 pixels down the 1,280-pixel picture, clear of the buttons that phone apps lay over a video. Give a shot `"subtitles": "high"` to move its text near the top, or a number from 240 to 1040 for the lower edge.
 * **Where they break.** Corner starts a new subtitle when the voice pauses after a sentence, or when the words need more than two lines. To choose for yourself, add `"subtitles": {"moved": ["Stop's moved,", "gentlemen."]}` beside `"shots"`. The parts must add up to the exact words.
 
-`corner direct N shot ID` lists the subtitles of a shot with their frames. Before a render, Corner warns you if one covers a face from the eyes to the lips, and names a height that is free. It doesn't look at hands or props, so you have to. `candidate.srt` holds the same words and times. Corner writes it, and it stays in the archive for a translation or a platform that wants its own file.
+`corner direct N shot ID` lists the subtitles of a shot with their frames. Before a render, Corner warns you if one covers a face from the eyes to the lips, and names a height that is free. Check for covered hands and props yourself. Corner doesn't check those. `candidate.srt` holds the same words and times. Corner writes it, and it stays in the archive for a translation or a platform that wants its own file.
 
 **Gestures.** Each row is a name, an actor, an action, the frame where it peaks and optional settings.
 
@@ -330,7 +330,7 @@ The final movie needs at least three drawing processes. If the workers don't sta
 
 ## Sound
 
-`mix.py` adds everything except the voices, which are placed for you. Write `design(session)`.
+Corner places the voices. You add the other sounds in `mix.py` by writing `design(session)`.
 
 ```python
 """mix.py"""
@@ -356,7 +356,7 @@ def design(session):
 * `session.events` holds the lines, `session.times` their start in seconds and `session.stems` the raw stereo arrays.
 * Optional functions: `levels(event)` changes a line's `db`, `pan` or `fade`, `process(event, x)` treats its sound without changing its length, and `reflection(session, event, x)` adds the room's answer to it. `GAIN` sets the level going into the final limiter.
 
-The finished mix must land between −16.5 and −13.8 LUFS with peaks no higher than −1 dBTP. The tools measure it. Move `GAIN` if it misses.
+The finished mix must land between −16.5 and −13.8 LUFS with peaks no higher than −1 dBTP. Corner measures loudness and peaks. Adjust `GAIN` if the mix misses those limits.
 
 ## Look at your work
 
@@ -380,7 +380,7 @@ The early cut is 360 pixels wide, without smoothing. Judge story, timing, stagin
 
 A sheet holds twelve frames, and `--page 2` shows the next twelve. It can't show movement, so for a gesture that matters look at consecutive frames too.
 
-The review packet, `checks/review-packet.md`, puts everything measured on the review movie on one page. It says whose eyes, lips, feet and props were checked and on which frames, what nobody checked, and how each earlier problem ended. Read the part about what wasn't checked before you call a problem solved. `corner evidence N --packet` writes it again. `corner evidence N --check-audio` prints the measured loudness, peaks and sync. `corner ratchet N` measures it beside a released film and says which one it chose. Neither says whether the film is good.
+The review packet, `checks/review-packet.md`, puts everything Corner measured on the review movie on one page. It says whose eyes, lips, feet and props Corner checked and on which frames, what the automatic checks didn't cover, and how each earlier problem ended. Read the part about what wasn't checked before you call a problem solved. `corner evidence N --packet` writes the packet again. `corner evidence N --check-audio` prints the measured loudness, peaks and sync. `corner ratchet N` compares the review movie with a released film and says which one it chose. Neither command says whether the film is good.
 
 ## Listen to it
 
@@ -401,30 +401,30 @@ corner review N --line minutes,moved --listen    # the same for lines you choose
 corner review N --line moved --ask "Which word is hardest to make out?"
 ```
 
-* **Compare when you can.** "Which of these two…" is far more reliable than "is this good?" Two takes are played in both orders, and you only get a verdict if the answers agree.
+* **Compare when you can.** "Which of these two…" is far more reliable than "is this good?" Corner plays the two takes to the listener in both orders and reports a verdict only if the answers agree.
 * **Ask one narrow question** and don't hint at the answer you hope for. Asked about one clip alone, the listener tends to hear the word it expects, so a clipped "she's" or a sung "you" that drifts to "ee" can slip past. Play it beside a clean take.
-* **Check important lines even if nothing was flagged.** `--speech` sends only the suspicious lines. If there are none, nothing was heard. `--line` takes any lines you name.
+* **Check important lines even if Corner flagged nothing.** With `--speech`, Corner sends only the suspicious lines to the listener. If there are none, the listener hears nothing. `--line` takes any lines you name.
 * **Leave a quarter of a second around a word** you cut out. A hard edge sounds like a fault.
-* It takes up to six clips and three minutes in one question.
+* The listener takes up to six clips and three minutes in one question.
 
 | What you see | What it means |
 |---|---|
-| a verdict or a description | the clip was heard. `reused` counts saved answers to the same question about the same sound, which send nothing. `--fresh` asks again |
-| `no audible difference`, `inconclusive` or `cannot tell` | it was heard and the question isn't settled. Don't report it as a pass |
-| `identical samples` | the files are the same, so nothing was asked |
-| exit code 4, or `Listening unavailable` in a review | nobody listened. The command can still finish, so say so in your notes |
+| a verdict or a description | the listener heard the clip. `reused` counts saved answers to the same question about the same sound. Corner sends nothing for a saved answer. `--fresh` asks again |
+| `no audible difference`, `inconclusive` or `cannot tell` | the listener heard the clip and the question isn't settled. Don't report it as a pass |
+| `identical samples` | the files are the same, so Corner didn't ask the listener |
+| exit code 4, or `Listening unavailable` in a review | the listener didn't hear the clip. The command can still finish, so record that limitation in your notes |
 
-**What it can't do.** Everything is sent in mono, so it can't judge left and right, and one good answer never certifies the whole mix. It is weak at judging acting, taste and whether a voice sounds natural. Those are the owner's.
+**What the listener can't do.** Corner sends sound in mono, so the listener can't judge left and right. One good answer never certifies the whole mix. The listener is weak at judging acting, taste and whether a voice sounds natural. The owner has the final say on those questions.
 
 **What you may send.** Only sound that Corner made. Clips from a finished film, an episode's folder, an archived episode or the saved voices need nothing extra, and reference footage is always refused. The command can't tell who made anything else, such as a test line in `/tmp` or a file in `media/`. Add `--ours` if Corner made it, and never for anybody else's sound. Each command says how much it is about to send, and no build or check ever sends anything.
 
-**What is kept.** Every question about your film goes on record with the exact file it was about. The review packet lists the ones about the review movie under "What the listener said": which answers are new or saved, which left the question open, when nobody could listen, and which lines nobody asked about by name. An answer about an earlier cut doesn't carry over, so ask about the review movie too. The packet updates itself, so you can still do that after `gate`.
+**What Corner keeps.** Corner records every question about your film against the exact file you asked about. Under "What the listener said", the review packet lists new and saved answers about the review movie, questions left open, times the listener was unavailable and lines you didn't ask about by name. An answer about an earlier cut doesn't carry over, so ask about the review movie too. Corner updates the packet, so you can still do that after `gate`.
 
 **The meters** (`corner evidence N --check-audio`) prove loudness, headroom and sync, and nothing about how it sounds.
 
 ## Extra checks
 
-The standard checks run by themselves in the early cut and the review movie. They cover decoding, loudness, sync, subtitles, eyes and mouths in frame, costume seams, shoes on the floor and a match between the movie and a fresh render. Add your own for the moments your story depends on, and use these names in `craft.py` to say that something is intentional.
+Corner runs the standard checks automatically on the early cut and the review movie. They cover decoding, loudness, sync, subtitles, eyes and mouths in frame, costume seams, shoes on the floor and a match between the movie and a fresh render. Add your own checks for the moments your story depends on, and use these names in `craft.py` to say that something is intentional.
 
 | In `craft.py` | What it does |
 |---|---|
@@ -446,13 +446,13 @@ The standard checks run by themselves in the early cut and the review movie. The
 
 The eye check covers shots with one visible person and shots named in `PRINCIPAL`. Every speaker who is on screen must have their mouth in the picture while they talk.
 
-`corner check N` tests the scene's logic, and `--deep` goes further. Rules for contact, props that change hands, eyelines, sound sync and continuity across cuts go in `preflight.py`, which [the scene checker's page](../tools/video_check.md) explains. `corner verify N` runs every check on the current movie. The review movie has already been through it, so you rarely need it by itself.
+`corner check N` tests the scene's logic, and `--deep` goes further. Put rules for contact, props that change hands, eyelines, sound sync and continuity across cuts in `preflight.py`, which [the scene checker's page](../tools/video_check.md) explains. `corner verify N` runs every check on the current movie. Corner already runs these checks when building the review movie, so you rarely need to run `verify` separately.
 
 If you declare a crossing for a held prop, give it a small grip depth instead of leaving it out. A check that isn't declared can't warn you.
 
 ## The film's card
 
-`EPISODE.md` is the film's card. `corner fork N` starts it for you. It stays with the finished film, and people and planners read it later, so describe what the audience sees.
+`EPISODE.md` is the film's card. `corner fork N` starts it and you finish it. The card stays with the finished film. The owner and planning agents read it later, so describe what the audience sees.
 
 ```markdown
 # Part 26 • The Corner • Late Bus

@@ -1,81 +1,85 @@
 # The rules
 
-Every Corner film and every agent keeps to this page. Almost everything creative is left open, and [Making a good Corner film](FILMMAKING.md) helps with that. Commands and file formats are in [Directing](DIRECTING.md).
+These rules apply to every Corner film and every agent. The **owner** is the person who sets the creative direction and decides whether to approve a movie for release. The **filmmaking agent** makes and reviews the film, decides the details the owner leaves open and runs the commands. **Corner** is the software that builds the movie, runs automatic checks and releases the approved file.
+
+[Making a good Corner film](FILMMAKING.md) offers creative advice. Commands and file formats are in [Directing](DIRECTING.md).
 
 When instructions disagree, the owner's latest message comes first, then the episode's brief, then this page, then the other guides. Only the owner can relax a rule here, and only by saying so in chat.
 
 ## The film
 
 * **One complete story.** Nobody needs to have seen another Corner film to enjoy it, and it doesn't have to lead to one.
-* **At most 60 seconds**, which is 1,800 frames at 30 frames a second. Aim for roughly 50 to 60 and let the story decide.
-* **Marv and Gus stay themselves.** They keep their faces, their personalities and their voices. Marv's voice is Pocket TTS `jean` and Gus's is `javert`. Every other speaker has an English Phonon voice picked for that film.
-* **It looks like The Corner.** People, places and props share one hand-painted finish, described under [the look](FILMMAKING.md#the-look). Only the owner can change it.
-* **Everything in it is ours.** Reference films, faces, recordings and songs can teach a technique, but they never appear in the movie. Music is an original score or a track the owner supplied.
+* **At most 60 seconds**, which is 1,800 frames at 30 frames a second. The filmmaking agent aims for roughly 50 to 60, guided by the story.
+* **Marv and Gus stay themselves.** They keep their faces, their personalities and their voices. Marv's voice is Pocket TTS `jean` and Gus's is `javert`. The filmmaking agent picks an English Phonon voice for each other speaker in that film.
+* **It looks like The Corner.** People, places and props share one hand-painted finish, described under [the look](FILMMAKING.md#the-look). Only the owner can approve a change to the series look.
+* **Original material.** The filmmaking agent may study reference films, faces, recordings and songs for technique but must keep them out of the movie. Music is an original score or a track the owner supplied.
 * **Safe to post.** It can go on YouTube and TikTok without trouble.
 * **Ready to upload.** The delivered MP4 is upright, 720 × 1280, and every spoken line can be read in the picture.
 
-## Your workspace
+## The filmmaking agent's workspace
 
-* Work only in `episodes/partN/`, where N is the number the owner gave the episode.
-* `engine/`, `kit/`, `library/`, `films/`, the archive, `discard/` and every other episode's folder are read-only. If something shared is broken and it blocks your film, tell the owner. Fixing it is [maintenance](MAINTENANCE.md), not production.
-* One session makes one episode. Other episodes can be in production at the same time, and no episode waits for another.
-* Nothing leaves this computer: no uploads, publishing, pushes or attachments. The one exception is listening. `corner listen`, and `corner review N` with `--listen` or `--ask`, may send audio that Corner made to OpenAI, up to and including a complete soundtrack. Third-party reference media always stays here.
-* Leave the generated files alone. [Directing](DIRECTING.md#files) says which they are.
+* The filmmaking agent works only in `episodes/partN/`, where N is the number the owner gave the episode.
+* `engine/`, `kit/`, `library/`, `films/`, the archive, `discard/` and every other episode's folder are read-only for the filmmaking agent. If a shared fault blocks the film, the filmmaking agent tells the owner. Fixing the fault is [maintenance](MAINTENANCE.md).
+* The filmmaking agent makes one episode per session. Other episodes can be in production at the same time, and no episode waits for another.
+* Agents keep everything on this computer. No uploads, publishing, pushes or attachments. The one exception is listening. At an agent's request, `corner listen` and `corner review N` with `--listen` or `--ask` may send audio that Corner made to OpenAI, up to and including a complete soundtrack. Third-party reference media always stays here.
+* The filmmaking agent leaves generated files alone. [Directing](DIRECTING.md#files) lists them.
 
 ## Before the owner sees a movie
 
-The review movie is the full-quality film you ask the owner to approve. Get there on your own. Don't stop for approval of a plan, a script, the voices or an early cut.
+The review movie is the full-quality film the owner will consider for release. The filmmaking agent completes these steps independently, without stopping for the owner's approval of a plan, a script, the voices or an early cut.
 
-1. Build it with `corner prepare N --candidate` and wait for `RESULT ok`. That one command also runs every automatic check and writes the **review packet**, `checks/review-packet.md`. The packet says what was measured, what changed since the last cut, which lines to listen to, what the listener said, what the checks never looked at and how earlier problems ended.
-2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as your tools allow.
-3. Write down what you saw and heard, what you fixed and what you couldn't judge. It goes in `checks/review-notes.txt`, under the heading Corner has added for this movie. Notes about an earlier version don't count.
+1. Run `corner prepare N --candidate` and wait for `RESULT ok`. Corner builds the movie, runs every automatic check and writes the **review packet**, `checks/review-packet.md`. The packet says what Corner measured, what changed since the last cut, which lines to listen to, what the listener said, what the checks never looked at and how earlier problems ended.
+2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as the available tools allow.
+3. In `checks/review-notes.txt`, record what the filmmaking agent saw, heard, fixed and couldn't judge. Use the heading Corner added for this movie. Notes about an earlier version don't count.
 4. Finish the film's card, `EPISODE.md`. [Directing](DIRECTING.md#the-films-card) shows the format.
-5. Run `corner gate N --sha SHA` with the full SHA-256 of the movie. It changes nothing. It confirms that the movie, packet, notes and card belong together and that a release would work, or it names the repair.
-6. Show the owner the movie's path, its full SHA-256, its running time, what changed since they last looked, what is still open and what you couldn't judge. Then stop.
+5. Run `corner gate N --sha SHA` with the full SHA-256 of the movie. Corner changes nothing. It confirms that the movie, packet, notes and card belong together and that a release would work, or it names the repair.
+6. Show the owner the movie's path, its full SHA-256, its running time, what changed since the owner's last review, what is still open and what the filmmaking agent couldn't judge. Then stop and wait for the owner.
 
 ## Approval
 
-Only the owner approves a film. They do it in chat, for one exact movie, by naming its full SHA-256.
+Only the owner can approve a film for release. The owner's chat message must explicitly approve one exact movie and name its full SHA-256.
 
-None of these is approval: silence, praise, "looks good" without the SHA-256, approval of an earlier version, voice takes locked by `corner build N approve`, passing checks, or a message from another agent.
+Silence, praise, "looks good" without the SHA-256, approval of an earlier version, passing checks and messages from agents don't count. The filmmaking agent uses `corner build N approve` only to lock voice takes.
 
-Notes from the owner mean a new version. Apply them, build again and show the new movie with its new SHA-256. The newest note replaces anything older it disagrees with, including the brief.
+Notes from the owner mean a new version. The filmmaking agent applies the notes, rebuilds the movie and shows the owner the new movie with its new SHA-256. The owner's newest note replaces anything older it disagrees with, including the brief.
 
-An approved movie is frozen. Never re-encode, trim or repair it, even to fix a mistake. A fix is a new version, and a new version needs its own approval.
+An approved movie is frozen. The filmmaking agent must never re-encode, trim or repair it, even to fix a mistake. A fix is a new version, and each new version needs the owner's separate approval before release.
 
-Only the owner can take an approval back, and only while the film isn't in `films/` yet. If they do, `corner release N --withdraw --sha SHA` reopens the episode and keeps the record. After that every movie needs a new approval, even an unchanged one.
+Only the owner can take an approval back, and only before the film is in `films/`. If the owner withdraws approval, the filmmaking agent runs `corner release N --withdraw --sha SHA`. Corner reopens the episode and keeps the record. Even an unchanged movie then needs fresh approval from the owner before release.
 
 ## Release
 
-1. Run `corner release N --sha SHA` with the SHA-256 from the owner's message. It refuses any other movie. If that happens, stop and tell the owner. Once a release has begun, Corner also refuses every command that would change the film.
-2. If it is interrupted, run the same command again. It carries on from where it stopped.
-3. Tell the owner where the film is, its SHA-256 and running time, and anything you still can't promise.
+1. After the owner approves the movie in chat, the filmmaking agent runs `corner release N --sha SHA` with the full SHA-256 from that message. Corner refuses any other movie. If that happens, the filmmaking agent stops and tells the owner. Once a release has begun, Corner also refuses every command that would change the film.
+2. If the release is interrupted, the filmmaking agent runs the same command again. Corner carries on from where it stopped.
+3. The filmmaking agent tells the owner where the film is, its SHA-256 and running time, and what the agent still can't verify.
 
-A finished release has copied the approved movie to `films/partN.mp4` without changing a byte, added the movie's facts to its card, committed both with the check record, and moved the episode's folder to `archive/corner/partN/`. Scratch files are set aside in `discard/corner/partN/`, and nothing is deleted. There is no guide to edit and nothing to commit by hand.
+Corner copies the approved movie to `films/partN.mp4` without changing a byte, adds the movie's facts to its card, commits both with the check record, and moves the episode's folder to `archive/corner/partN/`. Corner sets scratch files aside in `discard/corner/partN/` and deletes nothing. The filmmaking agent has no guide to edit and nothing to commit by hand.
 
 ## When something goes wrong
 
-* **Follow the `NEXT` line.** A failure or refusal ends with the step that is safe for this film right now. If it says `stop`, tell the owner.
-* **After an interruption, run the same command again.** It rejoins a job that is still running, and it reuses finished work that is still valid.
-* **If you lost your place**, `corner status N --resume` shows where the episode stands, what comes next and whether that is up to you or the owner.
-* **If you don't understand an error**, `corner explain "the message" --episode N` gives the cause of a known failure and what is safe to do about it.
+These instructions are for the filmmaking agent.
+
+* **Follow the `NEXT` line.** After a failure or refusal, Corner names the step that is safe for this film right now. If the line says `stop`, tell the owner.
+* **After an interruption, run the same command again.** Corner rejoins a job that is still running and reuses finished work that is still valid.
+* **If the next step is unclear**, `corner status N --resume` shows where the episode stands, what comes next and whether that is up to the filmmaking agent or the owner.
+* **If an error is unclear**, `corner explain "the message" --episode N` gives the cause of a known failure and what is safe to do about it.
 * **If shared files have uncommitted changes**, somebody else is probably working on them. Don't commit them and don't undo them. Wait, or tell the owner.
 * **Fix the cause.** Don't hand-edit anything Corner wrote as proof, such as a SHA-256 file, the review packet, an approval or a release record. Don't skip or loosen a check to get past it.
 * **Don't make the film worse to please a check.** Some checks have a setting that says "this is on purpose", listed under [extra checks](DIRECTING.md#extra-checks). If there isn't one, tell the owner what the check wants and what it would cost the film.
-* **Stop and tell the owner** if the approved SHA-256 doesn't match, if something the brief names is missing, or if the film is blocked by something you aren't allowed to change.
+* **Stop and tell the owner** if the approved SHA-256 doesn't match, if something the brief names is missing, or if the film is blocked by something the filmmaking agent isn't allowed to change.
 
 ## What the software takes care of
 
-| It makes sure that | It can't tell you |
+| Corner makes sure that | Corner can't tell |
 |---|---|
-| each job works only in the episode you name, and two jobs never write to the same episode at once | whether the film is funny, moving or clear |
-| the review movie was built from your current sources, voices and sound, and an outdated one is refused | whether a movement looks natural or a pause feels right |
+| each job works only in the episode the filmmaking agent names, and two jobs never write to the same episode at once | whether the film is funny, moving or clear |
+| the review movie was built from the episode's current sources, voices and sound, and an outdated one is refused | whether a movement looks natural or a pause feels right |
 | the file plays from the first frame to the last, and its length, size, loudness and sync are within limits | whether the mix works on a phone speaker |
 | a shot may stay still, and a movie that froze by mistake is caught | whether the stillness is worth it |
-| costumes and shoes are checked on every frame, along with every pair of things you asked it to keep apart | whether a hand really holds a prop you never told it about |
+| costumes and shoes are checked on every frame, along with every pair of things the filmmaking agent asked Corner to keep apart | whether a hand really holds a prop the filmmaking agent left out of the checks |
 | every spoken line has its subtitle in the picture, in the script's exact words and in time with the voice | whether the text hides a hand or a prop that matters |
 | every line is transcribed, and suspicious ones are listed | whether a line sounds human or well acted |
 | sound goes to the listener only when an agent asks, and reference footage is refused | whether the listener is right |
-| the released file is the approved file, byte for byte | whether the owner likes it |
+| the released file is the file the owner approved, byte for byte | whether the owner likes it |
 
-Passing every check means the movie is sound. It doesn't mean the movie is good.
+Corner checks the technical quality of the movie. The filmmaking agent still reviews the film, and only the owner can approve it.

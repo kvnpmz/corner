@@ -1,6 +1,6 @@
 # Making a good Corner film
 
-This guide is about the film itself: the story, the acting, the camera, the sound, and how to judge your own work. It is for the agent making an episode, and for the owner who wants to see what the agents are aiming for.
+In this guide, "you" means the filmmaking agent. The owner sets the creative direction. You make the choices the owner leaves open. This guide covers the story, the acting, the camera, the sound and how to judge your own work.
 
 Almost everything here is advice. The few things that must always hold are in [the rules](CONTRACT.md). Commands and file formats are in [the technical reference](DIRECTING.md).
 
@@ -29,11 +29,11 @@ Keep it safe for YouTube and TikTok. Suggest things and let the audience finish 
 
 **Say it in two sentences.** What happens, and what is different at the end. Each event should cause the next. If two scenes could swap places, you have a list and not yet a story.
 
-**Give every action a cause we can see.** When the owner asks "why would he say that?", a better line rarely helps. Something is missing just before it.
+**Give every action a cause the audience can see.** When the owner asks "why would he say that?", a better line rarely helps. Something is missing just before it.
 
-**Choose what the audience knows, and when.** If we know more than a character, we wait for him to find out. If we know less, we are surprised with him. In "Use the Voice" the owner wanted us as baffled as Marv until the cat comes running, so nothing earlier hints at where it is.
+**Choose what the audience knows, and when.** Viewers who know more than a character wait for him to find out. Those who know less are surprised with him. In "Use the Voice" the owner wanted viewers as baffled as Marv until the cat comes running, so nothing earlier hints at where it is.
 
-**Make it readable without an explanation.** If the idea needs a sentence of explaining, look for an object, an action or a reaction that says the same thing. If there isn't one, choose a simpler idea. Settle this in planning, where it costs nothing.
+**Make it readable without an explanation.** If the idea needs a sentence of explaining, look for an object, an action or a reaction that says the same thing. If there isn't one and the owner left the choice open, choose a simpler idea. Settle this while planning the scene, where it costs nothing.
 
 **Build one joke properly.** Set it up, make it worse, then turn it. "Standing Anywhere" repeats one situation, Marv stopping to text, on a pavement, in an alley and beside a motorway. He stands the same way each time while the place gets worse.
 
@@ -43,20 +43,20 @@ Keep it safe for YouTube and TikTok. Suggest things and let the audience finish 
 
 There is no opening formula. The first second or two should give a stranger a reason to stay: trouble already under way, a face that wants something, an image that needs explaining, a line, a sound or a silence. Music can start on the first frame. So can a wide shot in which almost nothing moves. Most earlier episodes opened on one raised word followed by two seconds of silence. That is now one choice among many.
 
-Look at the first two seconds on their own, at phone size, with and without sound. If you would scroll past, change them.
+Look at the first two seconds on their own, at phone size, with and without sound. If you think a viewer would scroll past, change them.
 
 ### Endings
 
-The ending is the last thing that changes. It can turn the meaning of what we have seen, or rest on a look, a sound, or something a character decides not to do. Cut when it has landed.
+The ending is the last thing that changes. It can turn the meaning of what the audience has seen, or rest on a look, a sound, or something a character decides not to do. Cut when it has landed.
 
 * "Good. Don't let us get away." turns a failed surveillance job into a plan. The first version of "Keep Your Distance" ended on a quiet step, and the owner found it weird. One line fixed it.
 * Marv opens his mouth to answer, thinks better of it and shuts it ("Four Stars").
 * The cat ignores Marv completely. Then both its ears turn to the tin ("Use the Voice").
-* A phone rings. "It's for you." Nobody moves, and we cut on the ring ("Standing Anywhere").
+* A phone rings. "It's for you." Nobody moves, and the film cuts on the ring ("Standing Anywhere").
 
 If the last seconds feel empty, louder music or a longer hold won't help. Either the story ended earlier, or its last turn is missing.
 
-Something left unexplained can be part of the fun, as long as you chose it. Nobody ever says what the lotion is for.
+Leaving something unexplained on purpose can be part of the fun. Nobody ever says what the lotion is for.
 
 ## Decide what the audience looks at
 
@@ -66,9 +66,9 @@ Something left unexplained can be part of the fun, as long as you chose it. Nobo
 
 **Make the place clear early.** Show who is where before it matters. Keep left and right consistent across cuts, so a look to the left meets the person on the left.
 
-**Follow every object.** Know whose hand it is in and where it goes when it leaves the picture. The last joke of "The Drop" works because we see the bill go back in the wallet, the wallet go back in the jacket, and both hands come up empty before Marv claps.
+**Follow every object.** Know whose hand it is in and where it goes when it leaves the picture. The last joke of "The Drop" works because viewers see the bill go back in the wallet, the wallet go back in the jacket, and both hands come up empty before Marv claps.
 
-**Hide things on purpose.** In "Feel the Burn" we never see the laptop screen. We see its light change on Marv's face, which is funnier and keeps the film safe to post.
+**Hide things on purpose.** In "Feel the Burn" viewers never see the laptop screen. They see its light change on Marv's face, which is funnier and keeps the film safe to post.
 
 **Place every contact.** The engine has no physics. A foot rests on the floor because you put it there. Look at each contact through the film's camera and from a second angle. When a pose looks wrong, try a simpler pose before you correct a complicated one.
 
@@ -78,11 +78,11 @@ Pick the height, distance and lens that make the shot's one thing easy to read. 
 
 **Stillness is a real choice.** A fixed frame gives an actor room, makes a pause uncomfortable and lets a tiny movement count. "Use the Voice" ends on one low, wide, locked shot. Because the frame stays put, the cat's run has a stage, and two turning ears are enough to finish the film.
 
-**Move when the move says something.** It can reveal, follow, close in on a decision or change whose side we are on. A slow drift added to keep a shot alive makes every shot feel the same.
+**Move when the move says something.** It can reveal, follow, close in on a decision or change whose side the audience is on. A slow drift added to keep a shot alive makes every shot feel the same.
 
 **If a picture feels dead, look at the acting first.** Try a breath, a blink, weight shifting to the other foot, light passing over a wall, or someone going about their day in the background.
 
-**Light the faces first.** A face should stand out from what is behind it, and we need the eyes when a thought matters. Marv and Gus have different skin and often need different light. In the night scene of "Feel the Burn" Gus has a soft light of his own.
+**Light the faces first.** A face should stand out from what is behind it, and viewers need to see the eyes when a thought matters. Marv and Gus have different skin and often need different light. In the night scene of "Feel the Burn" Gus has a soft light of his own.
 
 Problems that a better camera position has solved:
 
@@ -90,7 +90,7 @@ Problems that a better camera position has solved:
 |---|---|
 | A low angle hid Gus's face behind the birthday cake | Raising the camera to waist height |
 | A case crossing close to the lens was too much to take in | Moving the camera back and using a longer lens |
-| We couldn't see the lotion Marv was hiding behind his back | Shooting over his shoulder |
+| Viewers couldn't see the lotion Marv was hiding behind his back | Shooting over his shoulder |
 | A wide opening made everyone's eyes too small to read | Cutting to a closer reaction |
 | The joke was that only the place had changed | The same height and lens at all three stops |
 
@@ -120,7 +120,7 @@ Problems that a better camera position has solved:
 
 **Think of an animal in phases.** Push off, stretch, land, gather, stop, settle. The cat's whole run takes less than a second. What sells it is air under the paws, the front feet catching first and the belly arriving late.
 
-**Stage a physical gag like a plan that fails.** We need to know what he is trying to do, see it nearly work, and then see exactly what goes wrong. In "Keep Your Distance" a yellow thread on the sofa passes a chip in the paint, so we can see one inch gained and then lost. Keep the key action in one shot when you can, because a cut in the middle can hide the joke.
+**Stage a physical gag like a plan that fails.** Viewers need to know what the character is trying to do, see it nearly work, and then see exactly what goes wrong. In "Keep Your Distance" a yellow thread on the sofa passes a chip in the paint, so viewers can see one inch gained and then lost. Keep the key action in one shot when you can, because a cut in the middle can hide the joke.
 
 ## Lines and voices
 
@@ -140,17 +140,17 @@ Problems that a better camera position has solved:
 
 ## Music, effects and silence
 
-**Give every sound a job.** It can tell us where we are, what just happened, how to feel, or what is coming. If it only fills space, leave it out.
+**Give every sound a job.** It can tell viewers where the scene takes place, what just happened, how to feel, or what is coming. If it only fills space, leave it out.
 
 **Decide where the music stops.** That is often the strongest cue in the film. In "Standing Anywhere" the pulse dies with the first typing dot. In "Keep Your Distance" it stops on "Done." In "The Drop" the song changes as the dancer lands.
 
-**Ask what "music" means.** The owner may want a new score or tracks they already have. For "The Drop" they meant two songs they had supplied.
+**Check what the owner means by "music".** The owner may want a new score or may already have tracks to use. For "The Drop" the owner supplied two songs.
 
 **Keep the words on top.** Lower music and busy effects under speech. Be careful with harsh, artificial high sounds. The owner heard a "weird crackling noise" in "The Drop", and the likely cause was the score's own percussion.
 
 **Put something inside a silence.** A quiet room, a breath or a distant car makes it feel chosen. Complete silence can sound like a fault, so save it for a moment the picture explains.
 
-**Use sound to place us.** The same noise can be thin in a headset and deep in the room. In "Wait for the Flush" that change carries us across a cut.
+**Use sound to place the audience.** The same noise can be thin in a headset and deep in the room. In "Wait for the Flush" that change carries viewers across a cut.
 
 **Land on the moment of contact.** One well-chosen sound on the right frame beats three sounds near it.
 
@@ -158,21 +158,21 @@ Problems that a better camera position has solved:
 
 **Cut when the shot has done its job**, or when a character's attention moves. There is no target number of shots. Recent episodes used anywhere from 13 to 35.
 
-**Move quickly through what we already understand**, and slow down where someone is deciding something. Walking, reaching and explaining can usually lose frames. Reactions often need a few more.
+**Move quickly through what viewers already understand**, and slow down where a character is deciding something. Walking, reaching and explaining can usually lose frames. Reactions often need a few more.
 
 **A few frames matter.** In "Cover Me", cutting five frames earlier stopped Marv's cuff from crossing the florist's face.
 
 **Check both sides of every cut.** Where is the viewer looking at the end of one shot, and where do they need to look in the next? Watch for a movement that repeats or skips.
 
-**Link two places with something we recognise.** "Standing Anywhere" cuts from Marv's shoes on the pavement to the same shoes in the alley. A sound can carry us across too, or a voice that starts before we see who is speaking.
+**Link two places with something viewers recognise.** "Standing Anywhere" cuts from Marv's shoes on the pavement to the same shoes in the alley. A sound can bridge the cut too, or a voice that starts before the speaker comes into view.
 
-**Tell boring from confusing.** If attention drops because we already know, shorten it. If it drops because we are lost, show the cause. The two need opposite fixes.
+**Tell boring from confusing.** If viewers lose interest because they already know what's happening, shorten the shot. If they're lost, show the cause. The two need opposite fixes.
 
 **Don't pad.** Sixty seconds is the limit and 50 to 60 is the aim. A finished story doesn't need stretching to reach a number.
 
 ## Subtitles
 
-Many people watch without sound, so the film shows every spoken line. Corner draws them for you: white letters with a dark edge, one or two short lines in the middle, about three quarters of the way down. That keeps them clear of the buttons that phone apps lay over a video. They are part of the picture, and every preview shows them, so compose with them from the first still.
+Many people watch without sound, so Corner draws every spoken line into the picture. The subtitles use white letters with a dark edge, one or two short lines in the middle, about three quarters of the way down. That keeps them clear of the buttons that phone apps lay over a video. Every preview shows them, so compose with them from the first still.
 
 * **Keep that band free.** Faces, hands and the important prop belong somewhere else. If one shot needs the space, move its subtitles to the top.
 * **Don't let the text get ahead of the voice.** When the voice pauses between two sentences, the second one waits too, and long lines break where a reader would. If the text still gives a joke away, choose the breaks yourself.
@@ -183,7 +183,7 @@ Many people watch without sound, so the film shows every spoken line. Corner dra
 
 ## The look
 
-Everyone and everything belongs to the same hand-painted world: simple low-poly shapes, visible brushwork, grain and a slightly pixelated texture. The approved reference is "Hard Boiled" (Part 18), recorded as **style-1**. Invent places, light and clothes freely inside it. If you want to change the overall look, ask the owner first.
+Everyone and everything belongs to the same hand-painted world: simple low-poly shapes, visible brushwork, grain and a slightly pixelated texture. The owner approved "Hard Boiled" (Part 18) as the reference, recorded as **style-1**. Invent places, light and clothes freely inside it. Ask the owner for approval before changing the overall look.
 
 The owner has asked for these things:
 
@@ -210,13 +210,13 @@ The workspace has a general skill called [make-the-film](../tools/make-the-film/
 
 | In the skill | In a Corner episode |
 |---|---|
-| 1. Find what happens | The brief has already chosen the subject. Say the film in two sentences and get one real picture from it early. |
+| 1. Find what happens | The brief gives you the subject the owner chose. Say the film in two sentences and get one real picture from it early. |
 | 2. Proof your biggest doubt | Start with the brief's list of unresolved questions. |
 | 3. Build to a workprint | This is the early cut. |
 | 4. Look, name, change | This is where most of the work happens. |
-| 5. Deliver what you saw | Corner splits this in two. Make the checked review movie and stop. Release follows only after the owner approves that exact file. |
+| 5. Deliver what you saw | Make and check the review movie, show it to the owner and stop. Start the release only after the owner explicitly approves that exact movie in chat, naming its full SHA-256. |
 
-The skill leaves subject, cast, look and sound open. Here the brief and the series settle most of that. Skip its advice on renderers, encoding and cloud machines, because Corner supplies them. Its page on sound assumes nobody can listen, and here you can ask.
+The skill leaves subject, cast, look and sound open. Here the brief and the series settle most of that. Skip its advice on renderers, encoding and cloud machines, because Corner supplies them. Its page on sound assumes nobody can listen. Here you can ask the listener for advice with `corner listen`.
 
 ## Judge your own film
 
@@ -231,13 +231,13 @@ The skill leaves subject, cast, look and sound open. Here the brief and the seri
 
 Single frames show poses and contacts well and timing poorly. If you could only step through frames, look at runs of consecutive ones and say so in your report. [The review commands](DIRECTING.md#look-at-your-work) find each of these moments for you.
 
-**Ask about sound.** `corner listen` plays a clip to GPT-6.3 Astra, a model that can hear, and prints its answer. It is good at a pointed comparison between two recordings and unreliable on open questions such as "does this sound natural?" Use it on takes, songs, effects and the whole soundtrack, whether or not anything was flagged. It is one listener's advice. See [how to ask well](DIRECTING.md#listen-to-it).
+**Ask about sound.** `corner listen` plays a clip to GPT-6.3 Astra, a model that can hear, and prints its answer. The model is good at a pointed comparison between two recordings and unreliable on open questions such as "does this sound natural?" Ask about takes, songs, effects and the whole soundtrack, whether or not Corner flagged anything. Treat the answers as one listener's advice. See [how to ask well](DIRECTING.md#listen-to-it).
 
-Whether it is funny, whether a performance feels right and whether the film is finished are the owner's calls. Say plainly what you could not judge.
+Tell the owner plainly what you could not judge. The owner has the final say on whether the film is funny, whether a performance feels right and whether the film is finished.
 
 ## Work from the owner's notes
 
-The owner describes what they noticed. Your job is to find what caused it, which may sit earlier than the moment they named.
+The owner's notes describe the problem. Your job is to find the cause, which may come earlier than the moment the owner named.
 
 | The owner said | The cause, and what changed |
 |---|---|
@@ -247,7 +247,7 @@ The owner describes what they noticed. Your job is to find what caused it, which
 | "why would he say that though?" | Nothing before the line gave him a reason. |
 | "That also looks bizarre. Can you just simplify that?" | A complicated squat. A narrower, plainer one replaced it. |
 
-* Change what they asked for and keep what already worked. Then check the shots on either side.
-* The newest note wins, even over something the brief fixed. Update the script so the files agree with the film.
-* If a note can't be done, or would break something else, say so and offer the closest thing that works.
-* Show the same moment before and after.
+* Change what the owner asked for and keep what already worked. Then check the shots on either side.
+* The owner's newest note wins, even over something the brief fixed. Update the script so the files agree with the film.
+* If you can't carry out a note, or it would break something else, tell the owner and offer the closest thing that works.
+* Show the owner the same moment before and after.
