@@ -1,9 +1,9 @@
 """Known Corner failures: one catalogue shared by preflight, verify and explain.
 
 Each entry names a failure, the error text that identifies it, its usual cause and
-the exact repair commands.  Templates use {n} (episode), {m} (previous episode),
-{next}, {sha}, {root} (project root) and {python} (venv python).  Probes name the
-preflight checks that diagnose the live project when an episode is known.
+the exact repair commands.  Templates use {n} (episode), {sha}, {root} (project root)
+and {python} (venv python).  Probes name the preflight checks that diagnose the live
+project when an episode is known.
 """
 
 import re
@@ -42,10 +42,10 @@ CATALOGUE = [
           'a required check, report or input differs from the verified movie',
           ['corner verify {n}'],
           'For a failed build or missing sidecar resume corner prepare {n} --candidate.', probe='production'),
-    Entry('episode-missing', 'check the episode number in next/EPISODE.md',
-          [r'next/EPISODE\.md', r'next/ does not exist'],
-          'nothing is planned or produced for this episode yet',
-          ['corner prompt plan {n}', 'corner fork {n} --from {m}']),
+    Entry('episode-missing', 'no live production has this episode number',
+          [r'next/EPISODE\.md', r'next/ does not exist', r'Part \d+ is free'],
+          'the number is unused, only planned, or belongs to another state',
+          ['corner prompt check {n}'], 'it names the state of the number and the next command'),
     Entry('engine-record-bytecode', 'the candidate engine record lists bytecode',
           [r'candidate-engine\.json lists \d+ bytecode'],
           'engine_files() hashed engine/__pycache__ that a run without -B wrote; corner-release '
@@ -122,8 +122,8 @@ CATALOGUE = [
           probe='master'),
     Entry('already-released', 'the episode is already released',
           [r'already released', r'all steps are recorded as complete'],
-          'the released film exists',
-          ['corner status {n} --brief', 'corner prompt plan {next}']),
+          'the released film exists and nothing is waiting for it',
+          ['corner status {n} --brief'], 'the owner names the next part'),
     Entry('release-locked', 'another job or release holds the episode lock',
           [r'another corner-release is running', r'another corner job or release is running',
            r'episode lock is held'],
@@ -151,12 +151,12 @@ CATALOGUE = [
           probe='checker'),
     Entry('wrapper-missing', 'next/build.sh is missing',
           [r'wrapper not found', r'next/build\.sh is missing'],
-          'corner build runs next/build.sh',
-          ['corner fork {n} --from {m}'], probe='wrapper'),
+          'corner build runs next/build.sh, a managed starter file',
+          ['corner fork {n}'], 'it puts back lost managed files and never overwrites one', probe='wrapper'),
     Entry('run-missing', 'next/run is missing',
           [r'next/run is missing', r"can't open file \S*next/run", r'cannot open next/run'],
-          'every episode check and release step runs through next/run',
-          ['corner fork {n} --from {m}'], probe='wrapper'),
+          'every episode check and release step runs through next/run, a managed starter file',
+          ['corner fork {n}'], 'it puts back lost managed files and never overwrites one', probe='wrapper'),
     Entry('review-missing', 'a required release review script is missing',
           [r'missing next/\w+\.py', r'required review'],
           'corner-release verify fails required reviews whose script does not exist',
@@ -230,8 +230,6 @@ def values(n=None, sha=None, root=None, python=None):
     n_text = str(n) if n is not None else 'N'
     return {
         'n': n_text,
-        'm': str(n - 1) if isinstance(n, int) and n > 1 else 'M',
-        'next': str(n + 1) if isinstance(n, int) else 'N+1',
         'sha': sha or SHA_PLACEHOLDER,
         'root': str(root) if root else '/workspace/corner',
         'python': python or '/workspace/venv/bin/python3',

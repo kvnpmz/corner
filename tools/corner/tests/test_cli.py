@@ -49,66 +49,32 @@ class CoreCliTests(CornerTestCase):
 
 
 class PromptTests(CornerTestCase):
-    def test_produce_exact_text_and_brief_missing(self):
-        part = self.project/'episodes/part11'
-        part.mkdir(parents=True)
-        (part / 'PROMPT.md').write_text('brief\n')
-        proc = self.run_cli('prompt', 'produce', '11')
-        self.assertEqual(proc.returncode, 0)
-        expected = (
-            f'Make The Corner Part 11 by following {self.project}/episodes/part11/PROMPT.md '
-            'to the letter, working autonomously until the checked full-resolution '
-            'review candidate is ready, then stop for my explicit SHA-256 approval.')
-        lines = proc.stdout.strip().splitlines()
-        self.assertTrue(lines[0].startswith(expected),lines[0])
-        self.assertIn("corner fork 11",lines[0])
-        self.assertTrue(lines[-1].startswith('RESULT ok cmd=prompt ep=11'))
-        self.assertNotIn('brief=missing', proc.stdout)
-
-        (part / 'PROMPT.md').unlink()
-        proc = self.run_cli('prompt', 'produce', '13')
-        self.assertEqual(proc.returncode, 0)
-        self.assertIn('WARNING brief missing', proc.stdout)
-        self.assertIn('brief=missing', proc.stdout.splitlines()[-1])
-
-    def test_ratchet_in_production_and_iteration_only(self):
-        self.assertNotIn('ratchet', self.run_cli('prompt', 'produce', 16).stdout)
-        (self.project / 'films/part15.mp4').touch()
-        for args in [('produce', 16), ('iterate', 16, '--notes', 'Review a grip')]:
-            proc, data = self.run_json('prompt', *args)
-            self.assertEqual(0, proc.returncode)
-            self.assertNotIn('CURRENT.md', data['prompt'])
-            self.assertIn('corner ratchet 16', data['prompt'])
-            self.assertNotIn('--record', data['prompt'])
-            self.assertIn('explicit approval of the exact SHA-256', data['prompt'])
-        self.assertNotIn('CURRENT.md', self.run_cli('prompt', 'plan', 16).stdout)
-        self.assertNotIn('ratchet', self.run_cli('prompt', 'produce', 15).stdout)
-
     def test_plan_iterate_and_release_validation(self):
         proc = self.run_cli('prompt', 'plan', '12', '--decision', 'Choose option A.')
         self.assertEqual(proc.returncode, 0)
         self.assertIn(f'Plan The Corner Part 12, following {self.project}/PLAN_NEXT.md to the letter.', proc.stdout)
         self.assertIn('Choose option A.', proc.stdout)
-
-        notes = self.tmp / 'notes.txt'
-        notes.write_text('Tighten the opening.\n')
-        proc = self.run_cli('prompt', 'iterate', '12', '--notes', f'@{notes}')
-        self.assertEqual(proc.returncode, 0)
-        self.assertIn('Tighten the opening.', proc.stdout)
-        self.assertIn('one more Tier 1 iteration only', proc.stdout)
+        self.assertEqual(self.run_cli('prompt', 'iterate', '12', '--notes', 'Tighten it').returncode, 3)
 
         out=episode.make_episode(self.project,11)
+        notes = self.tmp / 'notes.txt'
+        notes.write_text('Tighten the {opening} in next/early.\n')
+        proc, data = self.run_json('prompt', 'iterate', '11', '--notes', f'@{notes}')
+        self.assertEqual(proc.returncode, 0)
+        self.assertEqual(data['prompt'], (
+            'Continue The Corner Part 11 with these notes. Tighten the {opening} in next/early. They replace anything '
+            'earlier that conflicts with them. Make a new checked review movie, record what changed in '
+            'episodes/part11/checks/review-notes.txt, then stop and show me its full SHA-256. Do not release it.'))
+
         sha=episode.sha(out/'candidate.mp4')
         proc = self.run_cli('prompt', 'release', '11', '--sha', sha)
         self.assertEqual(proc.returncode, 0)
         self.assertTrue(proc.stdout.splitlines()[0].startswith(
-            f'I approve Part 11 for release, SHA-256 {sha}.'))
-        proc = self.run_cli('prompt', 'release', '11', '--sha', 'c' * 64)
-        self.assertEqual(proc.returncode, 3)
-        proc = self.run_cli('prompt', 'release', '11', '--sha', 'not-a-sha')
-        self.assertEqual(proc.returncode, 3)
-        proc = self.run_cli('prompt', 'release', '99', '--sha', sha)
-        self.assertEqual(proc.returncode, 3)
+            f'I approve The Corner Part 11 for release, SHA-256 {sha}.'))
+        self.assertIn('Printing it approves nothing', proc.stdout)
+        self.assertFalse((out/'checks/release').exists())
+        for args in (('11', '--sha', 'c' * 64), ('11', '--sha', 'not-a-sha'), ('99', '--sha', sha)):
+            self.assertEqual(self.run_cli('prompt', 'release', *args).returncode, 3)
 
 
 class GateTests(CornerTestCase):

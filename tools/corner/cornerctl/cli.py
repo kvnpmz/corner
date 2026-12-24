@@ -1,7 +1,7 @@
 """Argparse entry point and global flag handling for corner."""
 
 from .config import Layout
-from . import contracts
+from . import contracts, series
 
 import argparse
 import os
@@ -9,7 +9,7 @@ import sys
 
 from .config import load_config, project_root
 from .contract import Context, Result, emit, error_result
-from .errors import CornerError, UsageError
+from .errors import CornerError, RefusedError, UsageError
 from .commands import COMMANDS, SPECS, get as get_command
 
 VALUE_FLAGS = {
@@ -19,8 +19,10 @@ VALUE_FLAGS = {
     '--symbol', '--callers', '--budget', '--page', '--if-sha', '--base',
     '--movie', '--compare', '--shot', '--frames', '--crop', '--board',
     '--before', '--frame', '--checks', '--events', '--snapshot', '--archive-iteration',
-    '--ask', '--choices', '--effort',
+    '--ask', '--choices', '--effort', '--against', '--title', '--replace',
 }
+
+ACTIVE = ('build', 'check', 'direct', 'evidence', 'gate', 'ratchet', 'review', 'verify')
 
 
 class Parser(argparse.ArgumentParser):
@@ -135,7 +137,8 @@ def main(argv=None):
         if name=='status' and ep_num is None:
             active=[p for p in (root/'episodes').glob('part*') if p.name[4:].isdigit()]
             if len(active)>1:
-                raise UsageError('several episodes in progress, use corner status N')
+                raise UsageError('several episodes in progress, use corner status N for '
+                                 + ', '.join(map(str,series.live(root))))
             if active:
                 args.episode=ep_num=int(active[0].name[4:])
             elif Layout(root).latest():
@@ -146,16 +149,17 @@ def main(argv=None):
             layout = Layout(root)
             cfg['project']['wrapper'] = layout.relative + '/build.sh'
             cfg['verify']['script_command'] = ['sh', layout.relative + '/run', '{script}']
+            word, why, hint = series.state(root, ep_num)
+            if name in ACTIVE and word in series.OPEN:
+                raise RefusedError(why, next_hint=f'corner fork {ep_num}' if word == 'planned' else hint)
             if name in ('status', 'ratchet') and layout.film(ep_num).exists():
                 identity = contracts.released(root, ep_num)
-            elif (name in ('build','direct','gate','check','review','verify','evidence','ratchet','status','prompt')
-                  and not layout.film(ep_num).exists() and (layout.next.exists()
-                  or name not in ('status','prompt')) and name != 'fork'):
-                planning=(name=='status' and layout.next.is_dir() and not layout.card.exists()
-                          and {x.name for x in layout.next.iterdir()}=={'PROMPT.md'})
-                if planning:
-                    contracts.read(layout.next/'PROMPT.md')
-                elif not (name=='prompt' and args.kind in ('plan','produce') and not layout.card.exists()):
+            elif ((name in ACTIVE or name in ('status', 'prompt')) and not layout.film(ep_num).exists()
+                  and (layout.next.exists() or name in ACTIVE)):
+                if name=='status' and word in series.OPEN:
+                    if (layout.next/'PROMPT.md').exists():
+                        contracts.read(layout.next/'PROMPT.md')
+                elif not (name=='prompt' and args.kind in module.PLANNING):
                     if name in ('build', 'check', 'verify'):
                         from .production import wiring
                         identity = wiring(layout, ep_num)['contract']
@@ -166,7 +170,6 @@ def main(argv=None):
             layout = Layout(root)
             if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):
                 if name != 'evidence' or not (args.check_delivery or args.check_archive):
-                    from .errors import RefusedError
                     raise RefusedError(f'part {ep_num} is released', next_hint=f'corner status {ep_num}')
             if ep_num and not layout.film(ep_num).exists():
                 try:
@@ -175,13 +178,12 @@ def main(argv=None):
                     raise UsageError(str(exc)) from exc
                 if current is not None and current != ep_num:
                     raise UsageError(f'{layout.relative}/EPISODE.md is Part {current}, not Part {ep_num}')
-                if current is None and name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify'):
-                    raise UsageError(f'missing {layout.relative}/EPISODE.md, run corner fork {ep_num}')
+                if current is None and name in ACTIVE:
+                    raise UsageError(f'missing {layout.relative}/EPISODE.md. {why}', next_hint=hint)
                 if name in ('build', 'check', 'verify'):
                     if (layout.archived(ep_num).exists() or any(p.is_symlink() for p in layout.next.rglob('*'))
                             or any((layout.next/p).exists() for p in ('checks/release/approval.json',
                                     'checks/release/state.json', 'release/approval.json'))):
-                        from .errors import RefusedError
                         raise RefusedError('use an unlinked active episode outside release')
         result = module.run(args, ctx)
         if isinstance(result, int):

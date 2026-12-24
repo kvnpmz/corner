@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from .. import preflight, verifycache, verifyplan
+from .. import preflight, series, verifycache, verifyplan
 from ..contract import Result
 from ..errors import EnvError, RefusedError, UsageError
 from ..runner import _job_result, run_job_command
@@ -45,8 +45,8 @@ def _guard(ctx, n):
             f'part {n} is released (films/part{n}.mp4 exists); verify is for review candidates',
             next_hint=f'corner release {n} --preflight')
     if not (Layout(ctx.project_root).next).is_dir():
-        raise EnvError(f'next/ not found in {ctx.project_root}',
-                       next_hint=f'corner fork {n} --from {n - 1}' if n > 1 else f'corner prompt plan {n}')
+        _word, why, hint = series.state(ctx.project_root, n)
+        raise EnvError(f'nothing to verify, {why[0].lower()}{why[1:]}', next_hint=hint)
 
 
 def _dry_run(ctx, n, groups, changed):

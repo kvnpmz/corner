@@ -127,11 +127,6 @@ class StatusBriefTests(CornerTestCase):
 
 
 class HelpTopicTests(CornerTestCase):
-    def test_prompts_leave_owner_notes_verbatim(self):
-        text = self.run_cli('prompt', 'iterate', 14, '--notes', 'keep next/early intact').stdout
-        self.assertIn('keep next/early intact', text)
-        self.assertIn('episodes/part14/checks/review-notes.txt', text)
-
     def test_guide_help_uses_current_card_and_leaves_planning_alone(self):
         text = self.run_cli('explain', 'guides-stop', '--episode', 14).stdout
         self.assertIn('episodes/part14/EPISODE.md', text)

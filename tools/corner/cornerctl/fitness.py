@@ -111,11 +111,15 @@ def structural(root,n):
 
 
 def inspect(root,n):
-    base=contracts.slot(root,n)
-    findings,counts=static(root,n)
+    """Fitness of Part n, or of the shared guides and map alone when n is None."""
+    base=contracts.slot(root,n) if n else root/'episodes/none'
+    findings,counts=static(root,n) if n else ([],dict(raw=0,authored=0,exclusions=[]))
     pending=set()
     sizes={}
-    for path,limit in ((root/'FILMMAKING.md',12288),(base/'PROMPT.md',10240),(root/'PLAN_NEXT.md',4096)):
+    guides=[(root/'FILMMAKING.md',28000),(root/'PLAN_NEXT.md',4096)]
+    if n:
+        guides.insert(1,(base/'PROMPT.md',10240))
+    for path,limit in guides:
         if path.is_file():
             sizes[path.name]=path.stat().st_size
             if sizes[path.name]>limit:

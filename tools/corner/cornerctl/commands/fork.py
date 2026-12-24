@@ -1,33 +1,27 @@
-"""Install trusted wiring under the global claim lock, without copying a story."""
+"""Install the starter files for one episode under the global claim lock, without copying a story."""
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
-import tempfile
-from ..config import Layout
-from ..contract import Result
 from .. import contracts as c
-from ..errors import RefusedError
+from .. import series
+from ..contract import Result
+from ..errors import RefusedError, UsageError
+from ..util import owned, place
 
 NAME='fork'
-HELP='claim exactly one episode and install directed-v1'
-EXAMPLES=[('corner fork 19 --from 18 --dry-run','preview managed files and author tasks')]
+HELP='claim the episode number you name and install directed-v1'
+EXAMPLES=[('corner fork 26 --dry-run','preview the managed files and author tasks'),
+          ('corner fork 26','claim Part 26 and install its starter files'),
+          ('corner fork 26 --from 24','also list the extra checks Part 24 used')]
 
 
 def add_arguments(parser):
-    parser.add_argument('episode',type=int)
-    parser.add_argument('--from',dest='source',type=int)
+    parser.add_argument('episode',type=int,nargs='?',help='the number the owner assigned')
+    parser.add_argument('--from',dest='source',type=int,metavar='M',
+                        help='list the extra checks of released Part M, nothing is copied from it')
     parser.add_argument('--dry-run',action='store_true')
     return parser
-
-
-def occupied(root,n):
-    path=c.slot(root,n)
-    old=c.local(root,'next/EPISODE.md')
-    taken=any(os.path.lexists(c.local(root,f'films/part{n}'+ext)) for ext in ('.mp4','.md','.checks.json'))
-    return taken or os.path.lexists(c.local(root.parent,f'archive/corner/part{n}')) or (
-        old.exists() and c.heading(old)==n) or path.exists()
 
 
 def plan(n):
@@ -39,49 +33,44 @@ def plan(n):
     return bundle
 
 
+def missing(base):
+    """Managed files a live production has lost. Everything else belongs to the episode."""
+    names=(*json.loads(c.read(c.DEFINITION))['entries'],'storage.py')
+    return [name for name in names if not os.path.lexists(c.local(base,name))]
+
+
+def restore(args,ctx,base):
+    """Put lost managed files back into a live production. An existing file is never touched."""
+    n=args.episode
+    lost=missing(base)
+    if not args.dry_run:
+        for name in lost:
+            place(base,name,c.install(name,n),0o755 if (c.TEMPLATES/name).stat().st_mode&0o111 else 0o644)
+        c.validate(ctx.project_root,n)
+    return Result(args.command,n,summary=[f'{"Would restore" if args.dry_run else "Restored"} '+', '.join(lost)],
+                  next=[f'corner status {n} --resume'],
+                  data=dict(contract=c.CURRENT,source=None,files=[f'episodes/part{n}/{k}' for k in lost],
+                            restored=True,dry_run=args.dry_run))
+
+
 def claim(args,ctx):
     root=ctx.project_root
-    c.between(root)
-    latest=Layout(root).latest()
     n=args.episode
     if n is None:
-        n=latest+1
-        while occupied(root,n):
-            n+=1
+        raise UsageError(f'name the episode number the owner assigned, corner {args.command} N')
+    c.between(root)
     base=c.slot(root,n)
-    prompt=base/'PROMPT.md'
     pending=base/'.fork.json'
-    if occupied(root,n):
-        if not base.is_dir():
-            raise RefusedError(f'Part {n} already taken')
-        existing=list(base.iterdir())
-        c.insist(not any(p.is_symlink() for p in existing),'linked destination')
-        if existing!=[prompt] and not pending.is_file():
-            raise RefusedError(f'Part {n} already claimed, inspect corner status {n}')
-        c.insist(not any(os.path.lexists(root/f'films/part{n}{ext}') for ext in ('.md','.mp4','.checks.json'))
-                 and not os.path.lexists(root.parent/f'archive/corner/part{n}'),'released target')
-        old=c.local(root,'next/EPISODE.md')
-        c.insist(not old.exists() or c.heading(old)!=n,'legacy slot already taken')
-        if prompt.exists():
-            c.read(prompt)
-    src=latest if args.source is None else args.source
-    c.insist(src and src<n,'choose an earlier compatible source')
-    extras=c.source_reviews(root,src)
-    if not args.dry_run:
-        c.insist(not extras,'inspect and port additional source reviews before forking: '+', '.join(extras))
-    created=False
-    if not args.dry_run and not base.exists():
-        base.parent.mkdir(exist_ok=True)
-        base.mkdir()
-        created=True
-    try:
-        bundle=plan(n)
-    except Exception:
-        if created and not any(base.iterdir()):
-            base.rmdir()
-        raise
-    manifest=json.dumps(dict(source=src,files={k:c.sha(data) for k,(data,_) in bundle.items()}),
-                        sort_keys=True).encode()
+    word,why,hint=series.state(root,n)
+    if word=='production' and missing(base):
+        return restore(args,ctx,base)
+    if word not in series.OPEN:
+        raise RefusedError(why,next_hint=hint)
+    if (base/'PROMPT.md').exists():
+        c.read(base/'PROMPT.md')
+    extras=[] if args.source is None else c.source_reviews(root,args.source)
+    bundle=plan(n)
+    manifest=json.dumps(dict(files={k:c.sha(data) for k,(data,_) in bundle.items()}),sort_keys=True).encode()
     if pending.exists():
         c.insist(c.read(pending)==manifest,'interrupted fork differs, inspect its files')
     planned=[]
@@ -93,29 +82,23 @@ def claim(args,ctx):
             planned.append(name)
     rel=str(base.relative_to(root))
     if not args.dry_run:
+        for folder in (base.parent,base):
+            if not folder.exists():
+                folder.mkdir()
+                owned(folder,folder.parent)
         if not pending.exists():
-            with pending.open('xb') as out:
-                out.write(manifest)
-                out.flush()
-                os.fsync(out.fileno())
+            place(base,pending.name,manifest)
         for name in planned:
-            data,mode=bundle[name]
-            p=c.local(base,name)
-            with tempfile.NamedTemporaryFile(dir=base) as tmp:
-                tmp.write(data)
-                tmp.flush()
-                os.fchmod(tmp.fileno(),mode)
-                os.fsync(tmp.fileno())
-                os.link(tmp.name,p)
+            place(base,name,*bundle[name])
         c.validate(root,n)
         pending.unlink()
-    msg='Preview' if args.dry_run else 'Installed'
-    return Result(args.command,n,summary=[f'{msg} {c.CURRENT} in {rel} from Part {src}',
-                  f'Write {rel}/SCRIPT.md, staging.py and episode tests.',
-                  'Review additional checks: '+(', '.join(extras) or 'none')],
-                  next=[f'corner fork {n} --from {src}'] if args.dry_run else [],
-                  data=dict(contract=c.CURRENT,source=src,files=[rel+'/'+k for k in planned],reviews=extras,
-                    dry_run=args.dry_run,todo=[rel+'/staging.py'],edit_points=[],
+    summary=[f'{"Preview of" if args.dry_run else "Installed"} the {c.CURRENT} starter files in {rel}',
+             f'Write {rel}/SCRIPT.md, staging.py and episode tests.']
+    if args.source is not None:
+        summary.append(f'Extra checks in Part {args.source}, not copied: '+(', '.join(extras) or 'none'))
+    return Result(args.command,n,summary=summary,next=[f'corner fork {n}'] if args.dry_run else [],
+                  data=dict(contract=c.CURRENT,source=args.source,files=[rel+'/'+k for k in planned],reviews=extras,
+                    dry_run=args.dry_run,resumed=word=='interrupted',todo=[rel+'/staging.py'],edit_points=[],
                     plan=[dict(src=str(c.TEMPLATES/k) if (c.TEMPLATES/k).is_file() else None,
                                dst=rel+'/'+k,action='copy' if (c.TEMPLATES/k).is_file() else 'generate')
                           for k in planned]))

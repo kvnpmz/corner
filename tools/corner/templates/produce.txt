@@ -1,1 +1,1 @@
-Make The Corner Part {N} by following {ROOT}/episodes/part{N}/PROMPT.md to the letter, working autonomously until the checked full-resolution review candidate is ready, then stop for my explicit SHA-256 approval.
+Make The Corner Part {N} from the brief in {ROOT}/episodes/part{N}/PROMPT.md. Work on your own until the checked review movie is ready, then stop and show me its full SHA-256. Do not release it until I approve that exact SHA-256.

@@ -4,6 +4,7 @@ import datetime
 import hashlib
 import os
 import re
+import tempfile
 from pathlib import Path
 
 SHA_RE = re.compile(r'^[0-9a-fA-F]{64}$')
@@ -88,3 +89,30 @@ def same_inode(fd, path):
     except OSError:
         return False
     return a.st_dev == b.st_dev and a.st_ino == b.st_ino
+
+
+def owned(path, folder):
+    """Sessions often run as root. Give a new file to whoever owns the folder it lands in."""
+    info = os.stat(folder)
+    if os.geteuid() == 0 and (info.st_uid, info.st_gid) != (0, 0):
+        os.chown(path, info.st_uid, info.st_gid)
+
+
+def place(folder, name, data, mode=0o644, replace=False):
+    """Write one complete file or nothing. Without replace an existing file is never touched."""
+    folder = Path(folder)
+    handle, temp = tempfile.mkstemp(dir=folder)
+    try:
+        with os.fdopen(handle, 'wb') as out:
+            out.write(data)
+            out.flush()
+            os.fchmod(out.fileno(), mode)
+            owned(temp, folder)
+            os.fsync(out.fileno())
+        if replace:
+            os.replace(temp, folder/name)
+        else:
+            os.link(temp, folder/name)
+    finally:
+        if os.path.lexists(temp):
+            os.unlink(temp)

@@ -1,4 +1,4 @@
-"""corner fork N --from M: wiring and identifiers only, never story or staging."""
+"""corner fork N: starter files and identifiers only, never a story, a guess at the number or a needed predecessor."""
 
 import os
 import tomllib
@@ -126,11 +126,41 @@ class ForkTests(CornerTestCase):
         self.assertEqual(data['repo_map'],dict(ok=False,detail='no map today'))
         contracts.validate(self.project,18)
 
-    def test_new_layout_uses_latest_archive(self):
-        proc,data=self.run_json('new')
+    def test_the_number_is_always_the_owners(self):
+        for command in ('new','fork'):
+            proc=self.run_cli(command)
+            self.assertEqual(proc.returncode,2)
+            self.assertIn('the owner assigned',proc.stdout)
+        self.assertFalse(self.slot.parent.exists())
+        proc,data=self.run_json('new',40)
+        self.assertEqual((proc.returncode,data['episode'],data['source']),(0,40,None),data)
+        contracts.validate(self.project,40)
+
+    def test_starter_files_need_no_released_film(self):
+        shutil.rmtree(self.archive)
+        for path in (self.project/'films').iterdir():
+            path.unlink()
+        proc,data=self.run_json('fork',18)
         self.assertEqual(proc.returncode,0,data)
-        self.assertEqual((data['episode'],data['source']),(18,17))
         contracts.validate(self.project,18)
+        proc,data=self.run_json('fork',3)
+        self.assertEqual(proc.returncode,0,data)
+
+    def test_interrupted_installation_is_named_and_finished(self):
+        self.fork()
+        (self.slot/'run').unlink()
+        bundle=json.dumps(dict(files={}),sort_keys=True)
+        (self.slot/'.fork.json').write_text(bundle)
+        proc,data=self.run_json('prompt','check',18)
+        self.assertEqual((data['state'],data['next']),('interrupted',['corner fork 18']))
+        self.assertEqual(self.run_cli('build',18,'voices').returncode,3)
+        self.fork(code=3)
+        from cornerctl.commands.fork import plan
+        manifest=dict(files={k:contracts.sha(v[0]) for k,v in plan(18).items()})
+        (self.slot/'.fork.json').write_text(json.dumps(manifest,sort_keys=True))
+        data=self.fork()
+        self.assertEqual((data['resumed'],data['files']),(True,['episodes/part18/run']))
+        self.assertFalse((self.slot/'.fork.json').exists())
 
     def test_direct_runner_matches_preview_without_archived_runner(self):
         (self.archive/'run').unlink()
@@ -154,8 +184,9 @@ class ForkTests(CornerTestCase):
     def test_release_toml_keeps_wiring_drops_assertions(self):
         (self.archive/'release.toml').write_text(RELEASE)
         self.assertEqual(set(self.fork('--dry-run')['reviews']),{'gates','opening'})
-        self.fork(code=3)
-        self.assertFalse(self.slot.exists())
+        data=self.fork()
+        self.assertIn('Extra checks in Part 17, not copied: gates, opening',data['summary'])
+        self.assertEqual((self.slot/'release.toml').read_bytes(),contracts.install('release.toml',18))
 
     def test_existing_files_are_kept(self):
         self.slot.mkdir(parents=True)
@@ -192,14 +223,35 @@ class ForkTests(CornerTestCase):
         old.write_text('# Part 18\n')
         (self.project/'films/part19.md').touch()
         (self.archive.parent/'part20').mkdir()
+        for n,reason in ((17,'already released'),(18,'retired layout'),(19,'part19.md'),(20,'archive/corner/part20')):
+            proc,data=self.run_json('new',n)
+            self.assertEqual(proc.returncode,3,data)
+            self.assertIn(reason,data['errors'][0])
         with ThreadPoolExecutor(max_workers=2) as pool:
-            results=list(pool.map(lambda _:self.run_json('new','--from',17),range(2)))
+            results=list(pool.map(lambda n:self.run_json('new',n),(31,24)))
         self.assertEqual([p.returncode for p,d in results],[0,0],results)
-        self.assertEqual({d['episode'] for p,d in results},{21,22})
-        for n in (21,22):
+        for n in (24,31):
             contracts.validate(self.project,n)
         self.assertEqual(old.read_text(),'# Part 18\n')
         self.fork(code=3)
+
+    def test_lost_managed_file_is_restored_and_nothing_else_changes(self):
+        self.fork()
+        (self.slot/'mix.py').write_text('GAIN = 1.0\n')
+        (self.slot/'cues.json').unlink()
+        (self.slot/'run').unlink()
+        self.assertEqual(self.run_cli('build',18,'voices').returncode,3)
+        before={p:p.read_bytes() for p in self.slot.iterdir()}
+        self.assertEqual(self.fork('--dry-run')['files'],['episodes/part18/run'])
+        self.assertEqual(before,{p:p.read_bytes() for p in self.slot.iterdir()})
+        self.assertEqual(self.fork()['files'],['episodes/part18/run'])
+        self.assertEqual(before,{p:p.read_bytes() for p in self.slot.iterdir() if p.name!='run'})
+        self.assertTrue((self.slot/'run').stat().st_mode&0o111)
+        self.fork(code=3)
+        (self.slot/'run').unlink()
+        (self.slot/'play.py').write_text('changed = 1\n')
+        self.fork(code=3)
+        self.assertEqual((self.slot/'play.py').read_text(),'changed = 1\n')
 
     def test_concurrent_explicit_claim(self):
         with ThreadPoolExecutor(max_workers=2) as pool:

@@ -3,7 +3,7 @@
 import importlib
 
 SPECS = {
-    'new': 'claim the next free episode and install the current contract',
+    'new': 'same as fork, needs the number the owner assigned',
     'prepare': 'commit episode sources and prepare the cut',
     'save': 'retry a failed local source milestone',
     'build': 'run a build mode with a detached log and digest',
@@ -12,15 +12,15 @@ SPECS = {
     'doctor': 'environment and live-production guard (read-only)',
     'evidence': 'movie evidence, shot comparisons and snapshots',
     'explain': 'error text or key: cause and exact fixes',
-    'fork': 'claim exactly one episode and install directed-v1',
+    'fork': 'claim the episode number you name and install directed-v1',
     'gate': 'sidecar + candidate bytes + named SHA (read-only)',
     'help': 'catalogue; help COMMAND shows examples',
     'inspect': 'bounded Python definitions, outlines and diffs',
     'lint': 'report fitness or enforce --strict',
     'listen': 'ask about audio',
     'metrics': 'baseline KPIs, discovery and --write',
-    'prompt': 'templates: plan | produce | iterate | release N',
-    'ratchet': 'check the baseline or compare a candidate',
+    'prompt': 'plan | save | check | produce | iterate | release N',
+    'ratchet': 'measure a cut beside a released film',
     'release': 'corner-release pass-through; --preflight',
     'reference': 'render and compare the accepted shots privately',
     'review': 'shot sheets, motion, changed frames and crops',

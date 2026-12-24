@@ -1,1 +1,1 @@
-Continue Part {N} as one more Tier 1 iteration only. Apply these notes: {NOTES} Then re-render the candidate, refresh candidate.sha256, record findings in episodes/part{N}/checks/review-notes.txt and stop at the gate. Do not promote, deliver or edit FILMMAKING.md or PLAN_NEXT.md.
+Continue The Corner Part {N} with these notes. {NOTES} They replace anything earlier that conflicts with them. Make a new checked review movie, record what changed in episodes/part{N}/checks/review-notes.txt, then stop and show me its full SHA-256. Do not release it.

@@ -1,1 +1,1 @@
-I approve Part {N} for release, SHA-256 {SHA}. Verify it, then complete Tier 2 exactly as episodes/part{N}/PROMPT.md specifies.
+I approve The Corner Part {N} for release, SHA-256 {SHA}. Release exactly that file by following the release steps in {ROOT}/CONTRACT.md.

@@ -1,48 +1,39 @@
-"""prompt commands for planning, production, iteration and release."""
-
-from ..config import Layout
+"""prompt command: check and save briefs, and print the kickoff text for each kind of session."""
 
 import re
 from pathlib import Path
 
-from ..config import TOOL_ROOT
+from .. import briefs, contracts, series
+from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import RefusedError, UsageError
 from ..util import SHA_RE, sidecar_parts
 
 NAME = 'prompt'
-HELP = 'templates: plan | produce | iterate | release N'
+HELP = 'plan | save | check | produce | iterate | release N'
+PLANNING = ('plan', 'save', 'check', 'produce')
 EXAMPLES = [
-    ('corner prompt plan 14', 'planning kickoff'),
-    ('corner prompt produce 14', 'production kickoff'),
-    ('corner prompt iterate 14 --notes @notes.txt', 'one more Tier 1 iteration'),
-    ('corner prompt release 14 --sha <sha>', 'release approval (checks the sidecar)'),
+    ('corner prompt plan 14', 'planning kickoff for the number the owner gave'),
+    ('corner prompt save 14 film.md --title "Late Bus"', 'build PROMPT.md from the film section alone'),
+    ('corner prompt save 14 film.md --replace <sha>', 'revise the brief that has this SHA-256'),
+    ('corner prompt check 14', 'state of the number and every problem in its brief'),
+    ('corner prompt produce 14', 'production kickoff, refused until the brief is finished'),
+    ('corner prompt iterate 14 --notes @notes.txt', 'one more round with the owner\'s notes'),
+    ('corner prompt release 14 --sha <sha>', 'approval text for the owner to send'),
 ]
-
-TEMPLATES = {
-    'plan': 'Plan The Corner Part {N}, following {ROOT}/PLAN_NEXT.md to the letter.',
-    'produce': (
-        'Make The Corner Part {N} by following {ROOT}/episodes/part{N}/PROMPT.md to the '
-        'letter, working autonomously until the checked full-resolution review '
-        'candidate is ready, then stop for my explicit SHA-256 approval.'),
-    'iterate': (
-        'Continue Part {N} as one more Tier 1 iteration only. Apply these notes: '
-        '{NOTES} Then re-render the candidate, refresh candidate.sha256, record '
-        'findings in episodes/part{N}/checks/review-notes.txt and stop at the '
-        'gate. Do not promote, deliver or edit FILMMAKING.md or '
-        'PLAN_NEXT.md.'),
-    'release': (
-        'I approve Part {N} for release, SHA-256 {SHA}. Verify it, then complete '
-        'Tier 2 exactly as episodes/part{N}/PROMPT.md specifies.'),
-}
 
 
 def _template(name):
     path = TOOL_ROOT / 'templates' / f'{name}.txt'
     try:
         return path.read_text().strip()
-    except OSError:
-        return TEMPLATES[name]
+    except OSError as exc:
+        raise RefusedError(f'restore {path}: {exc.strerror}') from exc
+
+
+def _fill(name, **values):
+    """Fill {N}, {ROOT}, {SHA} and {NOTES} once, so the owner's own braces and paths stay as written."""
+    return re.sub(r'\{([A-Z]+)\}', lambda m: str(values[m[1]]), _template(name))
 
 
 def add_arguments(parser):
@@ -55,97 +46,153 @@ def add_arguments(parser):
     plan.add_argument('--decision', action='append', default=[],
                       help='fixed decision paragraph')
 
+    save = sub.add_parser('save', help='write episodes/partN/PROMPT.md from the film section')
+    save.add_argument('episode', type=int)
+    save.add_argument('file', help='text file with the title heading and the film section')
+    save.add_argument('--title', help='film title, when the file has no title heading')
+    save.add_argument('--replace', metavar='SHA', help='SHA-256 of the saved brief this revises')
+    save.add_argument('--dry-run', action='store_true', help='check the file without writing')
+
+    check = sub.add_parser('check', help='state of the number and problems in its brief')
+    check.add_argument('episode', type=int)
+
     produce = sub.add_parser('produce', help='production kickoff prompt')
     produce.add_argument('episode', type=int)
 
-    iterate = sub.add_parser('iterate', help='one more Tier 1 iteration prompt')
+    iterate = sub.add_parser('iterate', help='prompt for another round with notes')
     iterate.add_argument('episode', type=int)
     iterate.add_argument('--notes', required=True,
                          help='notes text or @file')
 
-    release = sub.add_parser('release', help='release approval prompt')
+    release = sub.add_parser('release', help='approval text for the owner to send')
     release.add_argument('episode', type=int)
     release.add_argument('--sha', required=True, help='approved 64 hex SHA-256')
     return parser
 
 
-def _notes_text(raw):
-    if raw.startswith('@'):
-        path = Path(raw[1:]).expanduser()
-        try:
-            return path.read_text().strip()
-        except OSError as exc:
-            raise UsageError(f'cannot read notes file {path}: {exc}')
-    return raw.strip()
+def _text(path):
+    try:
+        return Path(path).expanduser().read_text().strip()
+    except (OSError, UnicodeDecodeError) as exc:
+        raise UsageError(f'cannot read {path}: {exc}') from exc
+
+
+def _save(args, ctx):
+    n, root = args.episode, ctx.project_root
+    text = _text(args.file)
+    if args.dry_run:
+        word, why, hint = series.state(root, n)
+        if word not in ('free', 'planned'):
+            raise RefusedError(why, next_hint=hint)
+        brief = briefs.draft(root, n, text, args.title)
+        kind, path, digest = 'checked, not written', contracts.slot(root, n)/'PROMPT.md', contracts.sha(brief.encode())
+    else:
+        path, digest, kind = briefs.save(root, ctx.cfg['limits']['lock_dir'], n, text, args.title, args.replace)
+        brief = path.read_text()
+    summary = [f'Part {n} • {kind} • {path}', f'Brief SHA-256 {digest}']
+    notes = briefs.cautions(root, n, brief)
+    summary += ['Look at ' + note for note in notes]
+    hint = f'corner prompt produce {n}'
+    return Result(NAME, n, summary=[*summary, 'NEXT ' + hint], next=[hint], artifacts={'brief': str(path)},
+                  data=dict(kind='save', state=kind, sha256=digest, cautions=notes, written=not args.dry_run))
+
+
+def _check(args, ctx):
+    n, root = args.episode, ctx.project_root
+    word, why, hint = series.state(root, n)
+    summary, wrong, notes = [why], [], []
+    text, digest = briefs.saved(root, n) if word in ('planned', 'interrupted', 'production') else (None, None)
+    if text is not None:
+        wrong, notes = briefs.problems(text, n), briefs.cautions(root, n, text)
+        summary.append(f'Brief SHA-256 {digest}')
+        summary += ['FIX ' + line for line in wrong] + ['Look at ' + line for line in notes]
+        if wrong and word == 'planned':
+            hint = briefs.repair(n, digest)
+    summary.append('NEXT ' + hint)
+    return Result(NAME, n, summary=summary, next=[hint], code=int(bool(wrong)), errors=wrong,
+                  data=dict(kind='check', state=word, sha256=digest, problems=wrong, cautions=notes))
+
+
+def _ready(root, n):
+    """Refuse a production kickoff until the saved brief is complete."""
+    word, why, hint = series.state(root, n)
+    if word not in ('planned', 'interrupted', 'production'):
+        raise RefusedError(why if word != 'free' else f'Part {n} has no brief yet, episodes/part{n}/PROMPT.md',
+                           next_hint=hint)
+    text, digest = briefs.saved(root, n)
+    if text is None:
+        raise RefusedError(f'Part {n} has no brief, restore episodes/part{n}/PROMPT.md', next_hint=hint)
+    wrong = briefs.problems(text, n)
+    if wrong:
+        raise RefusedError('the brief is not finished: ' + '. '.join(wrong), next_hint=f'corner prompt check {n}')
+    return word, digest
+
+
+def _approval(root, n, raw):
+    sha = (raw or '').strip().lower()
+    if not SHA_RE.match(sha):
+        raise RefusedError('--sha must be exactly 64 hex characters',
+                           next_hint=f"corner prompt release {n} --sha <sha>")
+    sidecar = Layout(root).sidecar
+    if not sidecar.is_file():
+        raise RefusedError(f'candidate sidecar is missing: episodes/part{n}/candidate.sha256',
+                           next_hint=f"corner build {n} candidate")
+    recorded, _rel = sidecar_parts(sidecar)
+    if sha != recorded:
+        raise RefusedError(
+            f'--sha {sha[:12]}… does not match episodes/part{n}/candidate.sha256 '
+            f'({(recorded or "missing")[:12]}…)')
+    from ..production import proof
+    proof(root)
+    from ..durable import editorial
+    editorial(Layout(root))
+    return sha
 
 
 def run(args, ctx):
     n = args.episode
     kind = args.kind
-    root = str(ctx.project_root)
-    notes = ''
-    sha = ''
+    root = ctx.project_root
+    if kind == 'save':
+        return _save(args, ctx)
+    if kind == 'check':
+        return _check(args, ctx)
+    data = {'kind': kind}
+    extra = []
     if kind == 'keep':
-        from ..contracts import released
-        released(ctx.project_root,n)
+        contracts.released(root, n)
         text = (f'Review films/part{n}.md, the archived review notes and corner ratchet {n}. '
                 'Choose one reusable improvement. Test it between films. Use corner reference render '
                 'and corner reference compare on the same shots. Describe differences and monitoring limits. '
                 'Propose a named version or keep the current style. Wait for explicit owner acceptance. '
                 'No film approval or planning in this session.')
     elif kind == 'plan':
-        text = _template('plan').format(N=n, ROOT=root)
-        if args.decision:
-            text = text + '\n\n' + '\n\n'.join(args.decision)
+        word, why, hint = series.state(root, n)
+        if word not in ('free', 'planned'):
+            raise RefusedError(why, next_hint=hint)
+        text = '\n\n'.join([_fill('plan', N=n, ROOT=root), *args.decision])
+        if word == 'planned':
+            digest = briefs.saved(root, n)[1]
+            extra = [f'This revises a saved brief. Read episodes/part{n}/PROMPT.md first, then save with '
+                     f'--replace {digest}']
+        data['state'] = word
     elif kind == 'produce':
-        text = _template('produce').format(N=n, ROOT=root)
+        word, data['brief_sha256'] = _ready(root, n)
+        text = _fill('produce', N=n, ROOT=root)
+        if word == 'production':
+            extra = [f'Production already started. An interrupted session recovers with corner status {n} --resume']
+        data['state'] = word
     elif kind == 'iterate':
-        notes = _notes_text(args.notes)
-        text = _template('iterate').format(N=n, NOTES=notes)
+        word, why, hint = series.state(root, n)
+        if word != 'production':
+            raise RefusedError(f'{why}, there is no cut to continue', next_hint=hint)
+        notes = _text(args.notes[1:]) if args.notes.startswith('@') else args.notes.strip()
+        text = _fill('iterate', N=n, NOTES=notes, ROOT=root)
     elif kind == 'release':
-        sha = (args.sha or '').strip().lower()
-        if not SHA_RE.match(sha):
-            raise RefusedError('--sha must be exactly 64 hex characters',
-                               next_hint=f"corner prompt release {n} --sha <sha>")
-        sidecar = Layout(ctx.project_root).sidecar
-        if not sidecar.is_file():
-            raise RefusedError(f'candidate sidecar is missing: episodes/part{n}/candidate.sha256',
-                               next_hint=f"corner build {n} candidate")
-        recorded, _rel = sidecar_parts(sidecar)
-        if sha != recorded:
-            raise RefusedError(
-                f'--sha {sha[:12]}… does not match episodes/part{n}/candidate.sha256 '
-                f'({(recorded or "missing")[:12]}…)')
-        from ..production import proof
-        proof(ctx.project_root)
-        from ..durable import editorial
-        editorial(Layout(ctx.project_root))
-        text = _template('release').format(N=n, SHA=sha)
+        data['sha'] = _approval(root, n, args.sha)
+        text = _fill('release', N=n, SHA=data['sha'], ROOT=root)
+        extra = ['Text for the owner to send. Printing it approves nothing.']
     else:
         raise UsageError(f'unknown prompt kind: {kind}')
-
-    if kind in ('produce', 'iterate'):
-        if kind == 'produce':
-            text += f' After the required reads and Git check, run corner fork {n}.'
-        text += (f' Use python3 -B repo_map.py {n} for this slot and corner status {n} --resume '
-                 f'after interruptions. Follow DIRECTING.md and CONTRACT.md for episodes/part{n}/cues.json, '
-                 'voices.json, craft.py and the movie pipeline. Inspect the workprint, candidate evidence and '
-                 f'corner review {n} --speech --listen clips. Treat its findings as advice and state '
-                 'which lines still need a listener.')
-        has_previous = Layout(ctx.project_root).film(n - 1).is_file()
-        if has_previous:
-            text += (f' Run corner ratchet {n} on the checked candidate. Include any useful '
-                     'comparison in the existing review notes.')
-        if kind == 'iterate' or has_previous:
-            text += ' Stop for explicit approval of the exact SHA-256.'
-    summary = [text]
-    extra_fields = []
-    brief = Layout(ctx.project_root).next / 'PROMPT.md'
-    if kind in ('produce', 'iterate') and not brief.is_file():
-        summary.append(f"WARNING brief missing: episodes/part{n}/PROMPT.md does not exist yet")
-        extra_fields.append(('brief', 'missing'))
-    data = {'kind': kind, 'prompt': text}
-    if kind == 'release':
-        data['sha'] = sha
-    return Result(cmd=NAME, episode=n, summary=summary,
-                  extra_fields=extra_fields, data=data)
+    data['prompt'] = text
+    return Result(cmd=NAME, episode=n, summary=[text, *extra], data=data)

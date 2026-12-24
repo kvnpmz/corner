@@ -11,6 +11,7 @@ import subprocess
 import time
 from pathlib import Path
 
+from .. import series
 from ..contract import Result
 from ..sources import codex
 from ..util import SHA_RE, human_bytes, sha256_file, sidecar_parts
@@ -21,7 +22,7 @@ EXAMPLES = [
     ('corner status 14', 'stage, candidate SHA, master check, agent digest'),
     ('corner status 14 --brief', 'three lines: stage and SHA, job/verify/agent, NEXT'),
     ('corner status 14 --resume', 'slot files, shot IDs, dialogue flags and recent review notes'),
-    ('corner status --brief --json', 'latest episode as one small JSON object'),
+    ('corner status --brief --json', 'the only slot, or the newest film, as one small JSON object'),
     ('corner status 14 --brief --watch 120', 'wait in-process until the stage changes'),
 ]
 
@@ -31,7 +32,7 @@ BUILD_RE = re.compile(r'(?:next|episodes/part(\d+))/(?:build[.]sh|run|play[.]py|
 
 def add_arguments(parser):
     parser.add_argument('episode', nargs='?', type=int, default=None,
-                        help='episode number (default: latest)')
+                        help='episode number (default: the only slot, or the newest film)')
     parser.add_argument('--watch', type=float, default=0,
                         help='poll in-process for at most SECS until stage changes')
     parser.add_argument('--brief', action='store_true',
@@ -264,15 +265,11 @@ def _next_hint(n, project, stage, verify=None):
         'planned': f"start production: corner prompt produce {n}",
         'not-started': f"plan the episode: corner prompt plan {n}",
     }
-    next_hint = hints.get(stage, f"corner status {n}")
     if stage == 'released':
-        next_n = n + 1
-        next_exists = Layout(project).number() == next_n
-        if next_exists:
-            next_hint = f"already released; next: corner status {next_n}"
-        else:
-            next_hint = f"already released; next episode: corner prompt plan {next_n}"
-    return next_hint
+        others = [k for k in series.live(project) if k != n]
+        return ('already released; in progress: ' + ', '.join(f'corner status {k}' for k in others[:4]) if others else
+                'already released; nothing is waiting. The owner names the next part')
+    return hints.get(stage, f"corner status {n}")
 
 
 def _render(n, ctx, state):

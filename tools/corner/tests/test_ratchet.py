@@ -68,36 +68,59 @@ class RatchetTests(CornerTestCase):
         self.check(3, 16)
         self.assertFalse(self.next.exists())
 
-    def test_automatically_compare_and_follow_new_deliveries_without_writes(self):
-        self.assertEqual('corner prompt plan 16', self.check(0)['next_step'])
-        brief = self.next / 'PROMPT.md'
-        brief.parent.mkdir()
-        brief.write_text('Brief')
-        self.assertEqual('corner prompt produce 16', self.check(0)['next_step'])
+    def test_compares_with_the_nearest_release_and_says_so(self):
+        self.assertNotIn('next_step', self.check(0))
         sample(self.next, 16, b'new')
-        self.assertEqual(15, self.check(0)['baseline']['episode'])
+        data = self.check(0)
+        self.assertEqual(15, data['baseline']['episode'])
+        self.assertEqual(dict(part=15, why='the nearest earlier release', passed_over=[]), data['comparison'])
+        self.assertIn('Compared with Part 15, the nearest earlier release', data['summary'])
         change(self.checks, large_changes=[1])
         self.check(3)
         self.assertIn('large_changes',self.metrics()[1])
         deliver(self.project, 16, b'new')
         self.next.rename(self.tmp / 'retired')
-        self.assertEqual('corner prompt plan 17', self.check(0)['next_step'])
         self.next=self.project/'episodes/part17'
         sample(self.next, 17, b'next')
         self.assertEqual(16, self.check(0)['baseline']['episode'])
+        self.assertEqual(15, self.check(0, 17, '--against', 15)['baseline']['episode'])
         self.assertEqual([self.pins / 'part15.json'], list(self.pins.iterdir()))
 
-    def test_incomplete_or_untrusted_delivery_cannot_become_baseline(self):
+    def test_out_of_order_numbers_never_wait_for_a_missing_film(self):
+        self.next = self.project/'episodes/part22'
+        sample(self.next, 22, b'early number, late film')
+        deliver(self.project, 24)
+        data = self.check(0, 22)
+        self.assertEqual((15, 'the nearest earlier release'), (data['comparison']['part'], data['comparison']['why']))
+        for path in self.base.glob('part15.*'):
+            path.unlink()
+        data = self.check(0, 22)
+        self.assertEqual(24, data['comparison']['part'])
+        self.assertIn('nothing earlier is comparable', data['comparison']['why'])
+        for path in self.base.glob('part24.*'):
+            path.unlink()
+        data = self.check(0, 22)
+        self.assertEqual((None, []), (data['comparison']['part'], data['comparison']['passed_over']))
+        self.assertIn('Nothing to compare with, no released film has comparable measurements', data['summary'])
+        self.check(3, 22, '--against', 23)
+        self.assertNotIn('23', ' '.join(data['summary']))
+
+    def test_unverifiable_release_is_passed_over_by_name(self):
         deliver(self.project, 16)
         record = self.base / 'part16.checks.json'
         change(record, approval={})
         self.check(3)
         self.check(3, 16)
-        self.check(3, 17)
+        self.next = self.project/'episodes/part17'
+        sample(self.next, 17, b'next')
+        data = self.check(0, 17)
+        self.assertEqual(15, data['baseline']['episode'])
+        self.assertEqual([16], [row['part'] for row in data['comparison']['passed_over']])
+        self.check(3, 17, '--against', 16)
         deliver(self.project, 16)
         change(record, verified=dict(status='failed'))
         self.check(3, 16, '--record')
-        self.check(3, 17)
+        self.assertEqual(15, self.check(0, 17)['baseline']['episode'])
 
     def test_drift_and_bad_sidecar(self):
         sample(self.next, 16)
