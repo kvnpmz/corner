@@ -11,9 +11,11 @@ import unittest
 import numpy as np
 from scipy.io import wavfile
 
-from common import CORNER, CornerTestCase, TOOLS, VENV_PY
+from common import CORNER, CornerTestCase, stamped, TOOLS, VENV_PY
+from cornerctl import hearing
 from cornerctl.dialogue import differing
 from cornerctl.listening import Clip, RATE
+from cornerctl.util import sha256_file
 
 WHICH = 'Which is louder?'
 
@@ -24,10 +26,12 @@ class ListenCase(CornerTestCase):
         self.scratch = self.tmp/'scratch'
         self.scratch.mkdir()
         self.fake_codex()
+        self.takes = self.project/'library/vo'
+        self.takes.mkdir(parents=True)
         self.quiet, self.loud = self.tone('quiet', .2), self.tone('loud', .8)
 
     def tone(self, name, level, seconds=.5):
-        path = self.project/f'{name}.wav'
+        path = self.takes/f'{name}.wav'
         t = np.arange(int(48000*seconds))/48000
         wavfile.write(path, 48000, (np.sin(t*2765)*level*32767).astype('<i2'))
         return path
@@ -47,7 +51,8 @@ class ComparisonTests(ListenCase):
         lines = proc.stdout.splitlines()
         self.assertLessEqual(len(lines), 15)
         self.assertIn('Verdict B • same answer every time', lines)
-        self.assertRegex(lines[-1], r'^RESULT ok cmd=listen ep=- secs=\S+ verdict=B asked=2 reused=0 tokens=240 week=24%$')
+        self.assertRegex(lines[-1], r'^RESULT ok cmd=listen ep=- secs=\S+ verdict=B asked=2 reused=0 sent=1.0s '
+                                    r'tokens=240 week=24%$')
         self.assertNotIn('Audio #', proc.stdout)
         middle = self.tone('middle', .5)
         report = self.listen(self.quiet, self.loud, middle, '--ask', 'which is loudest')
@@ -68,7 +73,7 @@ class ComparisonTests(ListenCase):
         self.assertEqual(report['verdict'], 'no audible difference')
 
     def test_identical_samples_need_no_question(self):
-        copy = self.project/'renamed.flac'
+        copy = self.takes/'renamed.flac'
         subprocess.run(['ffmpeg', '-v', 'error', '-i', str(self.loud), str(copy)], check=True)
         report = self.listen(self.loud, copy, '--ask', WHICH)
         self.assertEqual((report['verdict'], report['answers']), ('identical samples', []))
@@ -109,7 +114,7 @@ class ComparisonTests(ListenCase):
 class ReuseTests(ListenCase):
     def test_unchanged_questions_reuse_answers_whatever_the_names_or_order(self):
         self.listen(self.quiet, self.loud, '--ask', WHICH)
-        copy = self.tmp/'copy.wav'
+        copy = self.takes/'copy.wav'
         copy.write_bytes(self.loud.read_bytes())
         report = self.listen(copy, self.quiet, '--ask', f'  {WHICH} ')
         self.assertEqual(report['verdict'], 'A')
@@ -135,10 +140,10 @@ class ReuseTests(ListenCase):
 
 class RecordingTests(ListenCase):
     def test_windows_movies_and_project_paths(self):
-        movie = self.project/'cut.mp4'
+        movie = self.project/'films/cut.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=s=64x64:r=30:d=2', '-f', 'lavfi', '-i',
                         'sine=duration=2', str(movie)], check=True)
-        report = self.listen('cut.mp4@0.5:1.25', 'quiet.wav', '--ask', WHICH)
+        report = self.listen('films/cut.mp4@0.5:1.25', 'library/vo/quiet.wav', '--ask', WHICH)
         self.assertEqual([t['seconds'] for t in report['takes']], [.75, .5])
 
     def test_room_softens_the_cut_but_never_the_first_word(self):
@@ -165,6 +170,94 @@ class RecordingTests(ListenCase):
         self.listen(self.loud, '--ask', ' ', code=2)
         self.listen(self.loud, '--ask', 'What?', '--wait', 900, code=2)
         self.assertEqual(self.codex_log('boot'), [])
+
+
+class OriginTests(ListenCase):
+    """Corner's own sound may be sent. Somebody else's stays here, and every sending is announced first."""
+
+    def test_only_sound_corner_made_leaves_this_computer(self):
+        def put(name):
+            path = self.tmp/name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.loud.read_bytes())
+            return path
+
+        for name in ('ref/song.wav', 'project/reference/song.wav', 'downloads/x/song.wav', 'Silent_Hill_Reference/a.wav'):
+            for extra in ([], ['--ours']):
+                refused = self.listen(put(name), '--ask', 'What?', *extra, code=3)
+                self.assertIn('stays on this computer', refused['errors'][0])
+        for name in ('line.wav', 'project/episodes/part26/media/song.wav', 'project/episodes/part26/work/ref-cut.wav',
+                     'archive/corner/early/part2.wav'):
+            path = put(name)
+            self.assertIn('Add --ours', self.listen(path, self.loud, '--ask', WHICH, code=3)['errors'][0])
+        self.assertEqual(self.codex_log('boot'), [])
+        self.assertEqual(self.listen(put('line.wav'), '--ask', 'What?', '--ours')['usage']['asked'], 1)
+        for name in ('project/episodes/part26/candidate.wav', 'archive/corner/part24/versions/old.wav'):
+            self.listen(put(name), '--ask', 'What?')
+
+    def test_each_sending_is_announced_and_a_saved_answer_sends_nothing(self):
+        first = self.run_cli('listen', self.loud, '--ask', 'What?')
+        self.assertEqual(first.stderr, 'Sending 0.5 s of sound and 1 question to OpenAI (gpt-6.3-astra)\n')
+        again = self.run_cli('listen', self.loud, '--ask', 'What?')
+        self.assertEqual(again.stderr, '')
+        self.assertIn('asked=0 reused=1 sent=0.0s', again.stdout)
+
+    def test_nothing_but_an_explicit_command_asks(self):
+        callers = {path.name for folder in ('cornerctl', 'release/cornerrelease') for path in (TOOLS/folder).rglob('*.py')
+                   if 'Listener(' in path.read_text() and path.name != 'listening.py'}
+        self.assertEqual(callers, {'listen.py', 'review.py'})
+        engine = [path.name for path in (TOOLS.parents[1]/'corner/engine').rglob('*.py') if 'Listener' in path.read_text()]
+        self.assertEqual(engine, [])
+
+
+class RecordTests(ListenCase):
+    def setUp(self):
+        super().setUp()
+        stamped(self.project, 26)
+        self.slot = self.project/'episodes/part26'
+        (self.slot/'checks').mkdir()
+        self.movie = self.slot/'candidate.wav'
+        self.movie.write_bytes(self.loud.read_bytes())
+        self.sha = sha256_file(self.movie)
+
+    def about(self, *lines):
+        found = hearing.about(self.slot, self.sha, lines)
+        return [hearing.describe(row, self.sha) for row in found['rows']], found['never']
+
+    def test_answers_are_kept_for_the_exact_file_they_were_about(self):
+        self.listen(f'{self.movie}@0.1:0.4', '--ask', 'What is this?')
+        self.assertRegex(self.about('hook')[0][0], r'^this movie 0.1 to 0.4 s: "What is this\?" .+ \(new answer\)\.$')
+        self.listen(f'{self.movie}@0.1:0.4', '--ask', 'What is this?')
+        self.listen(self.movie, self.quiet, '--ask', WHICH)
+        self.fake_codex(follow='position')
+        self.listen(self.movie, self.quiet, '--ask', 'Which is brighter?')
+        said, never = self.about('hook')
+        self.assertEqual([re.search(r'\((.+)\)\.$', text)[1] for text in said],
+                         ['saved answer to the same question and sound', 'new answer',
+                          'new answer, it left the question open'])
+        self.assertIn('this movie beside quiet.wav: "Which is louder?" A', said[1])
+        self.assertEqual(never, ['hook'])
+        self.movie.write_bytes(self.tone('another', .5).read_bytes())
+        self.sha = sha256_file(self.movie)
+        self.assertEqual(self.about('hook'), ([], ['hook']))
+
+    def test_a_failed_attempt_is_shown_until_somebody_hears_it(self):
+        self.fake_codex(trouble='usageLimitExceeded')
+        self.listen(self.movie, '--ask', 'What?', code=4)
+        said, = self.about()[0]
+        self.assertTrue(said.startswith('this movie: nobody could listen, the ChatGPT usage limit is reached'), said)
+        self.fake_codex()
+        self.listen(self.movie, '--ask', 'What?')
+        self.fake_codex(trouble='usageLimitExceeded')
+        self.listen(self.movie, '--ask', 'Anything else?', code=4)
+        said, = self.about()[0]
+        self.assertIn('"What?"', said)
+
+    def test_a_started_release_is_left_alone(self):
+        (self.slot/'checks/release').mkdir()
+        (self.slot/'checks/release/state.json').write_text('{}')
+        self.listen(self.movie, '--ask', 'What?')
+        self.assertFalse((self.slot/'checks'/hearing.NAME).exists())
 
 
 class SignInTests(ListenCase):

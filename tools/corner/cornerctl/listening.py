@@ -2,6 +2,9 @@
 
 Codex signs in with the owner's ChatGPT login. A throwaway home links to that login,
 and nothing here opens it. Every question gets its own short-lived thread without tools.
+
+Asking sends sound to OpenAI, so only Corner's own recordings may go, each request says so
+before anything leaves, and nothing but an explicit command asks.
 """
 
 import fcntl
@@ -16,6 +19,7 @@ import secrets
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -25,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from pathlib import Path
 
-from .errors import EnvError, UsageError
+from .errors import EnvError, RefusedError, UsageError
 from .util import iso_utc
 
 MODEL = 'gpt-6.3-astra'
@@ -38,7 +42,7 @@ STARTUP = 45
 KEPT = ('at', 'seconds', 'waits', 'input_tokens', 'output_tokens')
 PREFIX = 'corner-listen-'
 AGAIN = 'rerun the same command, finished answers are kept'
-ADVICE = 'Advice from a model, not a check. '
+ADVICE = 'Advice from a model that hears one mono channel, not a check. '
 ALONE = ADVICE + 'Context can hide a damaged sound in a single recording, so compare it with a good take.'
 COMPARED = ADVICE + 'It can miss a subtle fault the question does not name.'
 SAME, UNSURE = 'no audible difference', 'cannot tell'
@@ -62,6 +66,24 @@ plugins = false
 '''
 
 
+def origin(path, root):
+    """'corner' for sound Corner is known to have made, 'elsewhere' for reference media, None when a path cannot say."""
+    path, root = Path(path).resolve(), Path(root).resolve()
+    parts = path.relative_to(root.parent).parts if path.is_relative_to(root.parent) else path.parts
+    if any('reference' in part.lower() or part.lower() in ('ref', 'refs', 'downloads') for part in parts[:-1]):
+        return 'elsewhere'
+    if 'reference' in path.stem.lower() or 'ref' in re.split(r'[\W_]+', path.stem.lower()):
+        return None
+    if path.is_relative_to(root):
+        made = path.relative_to(root).parts
+        known = (made[:1] == ('films',) or made[:2] == ('library', 'vo')
+                 or made[:1] == ('episodes',) and len(made) > 2 and made[2] != 'media')
+    else:
+        known = (parts[:2] == ('archive', 'corner') and len(parts) > 3 and re.fullmatch(r'part\d+', parts[2])
+                 and parts[3] != 'media')
+    return 'corner' if known else None
+
+
 class Clip:
     """Decoded samples of one recording. A renamed or rewrapped copy has the same digest.
 
@@ -78,6 +100,7 @@ class Clip:
         path, start, end = found[0].resolve(), float(start), float(end)
         if end <= start:
             raise UsageError(f'{source} needs @START:END in seconds')
+        self.path, self.start, self.end = path, start, end if window else None
         lead = min(start, room)
         start, end = start - lead, min(end, start + LONGEST + 1) + room
         trim = f'atrim=start={start}:end={end},asetpts=PTS-STARTPTS'
@@ -474,18 +497,18 @@ class Enquiry:
 class Listener:
     """Answer enquiries, reusing saved answers when the samples and settings are unchanged."""
 
-    def __init__(self, cfg, fresh=False, wait=240):
-        self.cfg = cfg
+    def __init__(self, cfg, fresh=False, wait=240, ours=False):
+        self.cfg, self.ours = cfg, ours
         self.locks = Path(cfg['limits']['lock_dir'])
         self.store = Path(cfg['listen']['store'])
         self.fresh = fresh
         self.until = time.monotonic() + wait
         self.week = None
-        self.asked = self.reused = self.tokens = 0
+        self.asked = self.reused = self.tokens = self.sent = 0
 
     def fields(self):
-        """Extra RESULT fields: what this command used and how full the shared allowance is."""
-        used = [('asked', self.asked), ('reused', self.reused), ('tokens', self.tokens)]
+        """Extra RESULT fields: what this command sent and used and how full the shared allowance is."""
+        used = [('asked', self.asked), ('reused', self.reused), ('sent', f'{self.sent:.1f}s'), ('tokens', self.tokens)]
         return used + ([('week', f'{self.week}%')] if self.week is not None else [])
 
     def _saved(self, question):
@@ -506,8 +529,19 @@ class Listener:
         except OSError:
             pass
 
+    def _permit(self, clips):
+        """Only Corner's own sound may leave this computer. A path that cannot say needs somebody's word."""
+        for clip in clips:
+            made = origin(clip.path, self.cfg['project']['root'])
+            if made == 'elsewhere':
+                raise RefusedError(f'{clip.path} is reference media from elsewhere, and that stays on this computer')
+            if made is None and not self.ours:
+                raise RefusedError(f'nothing shows that Corner made {clip.path}, and listening sends it to OpenAI. '
+                                   'Add --ours if Corner made it. Anybody else\'s sound stays on this computer')
+
     def ask(self, *enquiries):
         """One report per enquiry. A failure still keeps every answer that had arrived."""
+        self._permit([clip for e in enquiries for clip in e.clips])
         questions = {q.key: q for e in enquiries for q in e.questions}
         records = {} if self.fresh else {k: r for k, q in questions.items() if (r := self._saved(q))}
         self.reused += len(records)
@@ -523,6 +557,9 @@ class Listener:
 
     def _run(self, todo):
         stop = threading.Event()
+        self.sent = sum({c.sha256: c.seconds for q in todo for c in q.clips}.values())
+        count = f'{len(todo)} question' + 's' * (len(todo) > 1)
+        print(f'Sending {self.sent:.1f} s of sound and {count} to OpenAI ({MODEL})', file=sys.stderr, flush=True)
 
         def one(question):
             with seat(self.locks, self.until, stop):

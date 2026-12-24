@@ -146,6 +146,14 @@ class PreflightTests(CornerTestCase):
             out.write('Reads well now.\n')
         self.assertEqual(self.gate().returncode, 0)
 
+    def test_a_line_with_only_a_long_pause_is_named_everywhere(self):
+        for command in (('status', 14, '--resume'), ('evidence', 14), ('review', 14, '--speech', '--dry-run')):
+            proc = self.run_cli(*command)
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+            self.assertRegex(proc.stdout, r'quiet .*400 ms internal pause')
+        page = (self.part/'checks/review-packet.md').read_text()
+        self.assertIn('- quiet: "Well. No." (400 ms internal pause)', page)
+
     def test_edited_evidence_makes_the_packet_and_the_gate_stale(self):
         path = self.part/'checks/checks.json'
         path.write_text(path.read_text() + ' ')

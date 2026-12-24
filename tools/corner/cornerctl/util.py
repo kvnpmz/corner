@@ -2,6 +2,7 @@
 
 import datetime
 import hashlib
+import json
 import os
 import re
 import tempfile
@@ -96,6 +97,27 @@ def owned(path, folder):
     info = os.stat(folder)
     if os.geteuid() == 0 and (info.st_uid, info.st_gid) != (0, 0):
         os.chown(path, info.st_uid, info.st_gid)
+
+
+def records(path):
+    """Every complete line of a JSON-lines record, oldest first. A line cut short by a crash is left out."""
+    rows = []
+    for line in path.read_text(errors='replace').splitlines() if path.is_file() else []:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(row, dict):
+            rows.append(row)
+    return rows
+
+
+def append(path, row):
+    """Add one line to a record in a single write, so two commands at once never mix theirs."""
+    torn = path.is_file() and path.stat().st_size and not path.read_bytes().endswith(b'\n')
+    with path.open('ab', buffering=0) as out:
+        out.write((('\n' if torn else '') + json.dumps(row, sort_keys=True) + '\n').encode())
+    owned(path, path.parent)
 
 
 def place(folder, name, data, mode=0o644, replace=False):

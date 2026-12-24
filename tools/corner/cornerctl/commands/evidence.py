@@ -12,9 +12,10 @@ from pathlib import Path
 
 from .. import attempts, movie, packet
 from ..contract import Result
+from ..dialogue import because, flagged
 from ..errors import FailError, RefusedError, UsageError
 from ..production import next_step, proof
-from ..util import SHA_RE, sha256_file
+from ..util import SHA_RE, records, sha256_file
 
 NAME = 'evidence'
 HELP = 'movie evidence, shot comparisons and snapshots'
@@ -146,7 +147,7 @@ def _history(args, ctx):
     n, layout = args.episode, Layout(ctx.project_root)
     folder = layout.checks if layout.next.is_dir() else layout.archived(n)/'checks'
     path = folder/attempts.NAME
-    rows = attempts.read(path)
+    rows = records(path)
     if not rows:
         raise RefusedError(f'no rounds of checks are on record for Part {n}', next_hint=f'corner status {n}')
     room = ctx.cfg['limits']['output_lines'] - 4
@@ -182,12 +183,13 @@ def run(args, ctx):
         audio = movie.read(folder/'audio-review.json')
         shots = movie.read(folder/'matched.json')
         poses = movie.read(folder/'poses/validation.json')
+        rows = flagged(audio, clip.count)
         clip.files['index'] = clip.layout.relative+'/checks/evidence-index.json'
-        clip.data['production'] = dict(passed=index['passed'], inspect=audio['inspect'],
+        clip.data['production'] = dict(passed=index['passed'], inspect=[row['id'] for row in rows],
                                        poses=poses['poses'], matched=len(shots['frames']))
         clip.lines.extend([f"{len(index['passed'])} checks, {poses['poses']} posed imports, "
                            f"{len(shots['frames'])} matched frames • {clip.files['index']}",
-                           'Listen again • ' + (', '.join(audio['inspect'])[:170] or 'no flagged lines'),
+                           'Lines to hear • ' + (', '.join(map(because, rows))[:170] or 'none flagged'),
                            f'corner review {args.episode} --speech --listen for clips, transcripts and advice'])
     clip.lines.append('Review evidence only • still inspect motion and listen to the encode')
     if args.snapshot is not None or args.archive_iteration is not None:

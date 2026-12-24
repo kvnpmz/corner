@@ -1,10 +1,12 @@
 """The review packet states facts about one movie. Opinions stay in the notes, and warnings are never lost."""
+import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 from common import TOOLS, stamped  # noqa: F401
-from cornerctl import contracts, packet, verifyrun
+from cornerctl import contracts, hearing, packet, verifyrun
 from cornerctl.config import Layout
 
 SHA, OLD = 'a'*64, 'b'*64
@@ -17,6 +19,7 @@ DATA = dict(
     measurements=dict(LUFS=-15.6, dBTP=-2.0, max_lag_samples=0, min_correlation=.9999),
     warnings=[dict(check='engine-check', message='shot wide holds still for 40 frames')],
     speech=[dict(id='burn', text='Feel the burn!', heard='Feel the bird.', reasons=['transcript differs'])],
+    listening=dict(answers=['burn: sounds like "burn" (new answer).'], never=['okay', 'song']),
     comparison=dict(part=24, why='the nearest earlier release', passed_over=[],
                     difference=dict(LUFS=-.7, dBTP=0, max_lag_samples=0, min_correlation=.0001)),
     previous=dict(path='episodes/part26/versions/x.mp4', sha256=OLD, changed_frames=12, changed_shots=['wide'],
@@ -50,6 +53,9 @@ class PageTests(unittest.TestCase):
         self.assertIn('12 frames differ in shots wide, the sound changed', parts['Beside other cuts'])
         self.assertIn('engine-check: shot wide holds still', parts['Still open'])
         self.assertIn('heard as "Feel the bird." (transcript differs)', parts['Lines to listen to'])
+        self.assertIn('- burn: sounds like "burn" (new answer).\n', parts['What the listener said'])
+        self.assertIn('Never asked about by name: okay, song.', parts['What the listener said'])
+        self.assertIn('cannot judge stereo, acting or taste', parts['What the listener said'])
         looked = parts['What the checks looked at']
         self.assertIn('wide holds still on purpose from frame 40 to 90: nobody answers.\n', looked)
         self.assertIn('Still stretches compared with fresh renders, which are just as still: wide 42 to 88.', looked)
@@ -74,11 +80,13 @@ class PageTests(unittest.TestCase):
 
     def test_page_says_so_when_there_is_nothing_to_compare(self):
         bare = dict(DATA['coverage'], sights=[], clearance=dict(DATA['coverage']['clearance'], pairs=[], floor=0.0))
-        page = packet.render(DATA | dict(previous=None, warnings=[], speech=[], coverage=bare, comparison=dict(
+        page = packet.render(DATA | dict(previous=None, warnings=[], speech=[], coverage=bare,
+                                         listening=dict(answers=[], never=[]), comparison=dict(
             part=None, why='no released film has comparable measurements', passed_over=[]),
             history=dict(rounds=1, settled=[]), evidence=dict(DATA['evidence'], own=dict(tests=[], rules=[], hooks=[]))))
         for says in ('No released film to compare with', 'No earlier candidate was kept', 'left no warnings',
                      'nothing to question', 'No sight targets were declared', 'No pairs were declared',
+                     'Nobody asked it about this movie.',
                      'ground at 0 m', 'adds no checks of its own', 'found anything that is gone now'):
             self.assertIn(says, page)
 
@@ -109,6 +117,48 @@ class NotesTests(unittest.TestCase):
             out.write('Better.\n')
         self.assertEqual('Better.', packet.notes(self.layout, SHA))
         self.assertTrue(self.path.read_text().startswith('Loose thoughts from the workprint\n\n## Candidate '))
+
+
+class ListenerTests(NotesTests):
+    test_notes_belong_to_the_movie_named_above_them = None
+
+    def test_answers_reach_a_finished_packet_until_a_release_starts(self):
+        movie = self.layout.candidate
+        movie.write_bytes(b'movie')
+        sha = contracts.sha(b'movie')
+        lines = dict(sha256=sha, inspect=[], lines=[dict(id='hook'), dict(id='song')])
+        (self.layout.checks/'audio-review.json').write_text(json.dumps(lines))
+        packet.refresh(self.layout)
+        self.assertFalse((self.layout.checks/packet.PAGE).exists(), 'no packet is invented before the checks have passed')
+        (self.layout.checks/'evidence-index.json').write_text('{}')
+        kept = DATA | dict(candidate=dict(DATA['candidate'], sha256=sha),
+                           evidence=dict(DATA['evidence'], sha256=contracts.sha(b'{}')))
+        for name, text in ((packet.DATA, json.dumps(kept)), (packet.PAGE, packet.render(kept))):
+            (self.layout.checks/name).write_text(text)
+        clip = SimpleNamespace(path=movie, start=1.5, end=3.0, sha256='d'*64)
+        hearing.note(self.layout.next, [clip], line='song', error='no network')
+        packet.refresh(self.layout)
+        self.assertIn('- song: nobody could listen, no network.\nNever asked about by name: hook, song.', self.page())
+        report = dict(question='Does it drift?', verdict='no', tally=dict(no=2),
+                      answers=[dict(heard='no', order='A', reused=False, at='2026-12-24T09:00:00Z')])
+        hearing.note(self.layout.next, [clip], [report], ['steady'], 'song')
+        packet.refresh(self.layout)
+        self.assertIn('- song: "Does it drift?" steady (new answer).\nNever asked about by name: hook.', self.page())
+        unsure = dict(report, verdict='cannot tell', tally={'cannot tell': 2})
+        hearing.note(self.layout.next, [clip], [report, unsure], ['steady', 'unsure'], 'hook')
+        packet.refresh(self.layout)
+        self.assertIn('- hook: steady, unsure (new answer, it left part of this open).\n\n## ', self.page())
+        now = packet.saved(self.layout, sha)
+        self.assertEqual({**now, 'listening': None}, {**json.loads(json.dumps(kept)), 'listening': None})
+        (self.layout.checks/'release').mkdir()
+        (self.layout.checks/'release/state.json').write_text('{}')
+        before = self.page()
+        self.assertFalse(hearing.note(self.layout.next, [clip], [report], ['changed'], 'song'))
+        packet.refresh(self.layout)
+        self.assertEqual(self.page(), before)
+
+    def page(self):
+        return (self.layout.checks/packet.PAGE).read_text()
 
 
 class WarningTests(unittest.TestCase):

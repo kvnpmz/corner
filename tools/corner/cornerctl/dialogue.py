@@ -1,11 +1,16 @@
-"""Make a local listening page from the exact encode reviewed by soundstage.listen."""
+"""Choose the lines worth hearing, and make a local listening page from the exact encode soundstage.listen reviewed.
+
+flagged is the one place that decides which lines need an ear. The page, the packet, status and the
+evidence report all use it, so a line with nothing but a long pause is never left out of one of them.
+"""
 from difflib import SequenceMatcher
+import hashlib
 from html import escape
 import io
 import re
 import wave
 
-from . import listening, movie
+from . import hearing, listening, movie
 from .errors import CornerError, RefusedError, UsageError
 from .util import sha256_file
 
@@ -23,7 +28,13 @@ def _wav(pcm):
     return buf.getvalue()
 
 
-def flagged(report, frames, key=None):
+def because(row):
+    """A flagged line with its reasons."""
+    return f"{row['id']} ({', '.join(row['reasons'])})"
+
+
+def flagged(report, frames, keys=None):
+    """The lines a check would question, or exactly the lines named in keys, in the order they are spoken."""
     rows = report.get('lines')
     flags = report.get('inspect')
     if not isinstance(rows, list) or not isinstance(flags, list):
@@ -49,11 +60,11 @@ def flagged(report, frames, key=None):
                 reasons.append('inspect')
         if row.get('internalQuietMs', 0) >= 350:
             reasons.append(f"{row['internalQuietMs']} ms internal pause")
-        if (key is None and reasons) or name == key:
+        if name in keys if keys else reasons:
             selected.append(dict(row, reasons=reasons))
     if any(name not in ids for name in flags):
         raise RefusedError('audio review names a missing line')
-    if key is not None and key not in ids:
+    if keys and not set(keys) <= ids:
         raise UsageError('choose a line from ' + ', '.join(sorted(ids))[:160])
     return selected
 
@@ -85,9 +96,11 @@ def _locked(clip, row):
     return None
 
 
-def _questions(clip, row, asked_for):
+def _questions(clip, row, asked_for, ask=None):
     """A lone line hides a damaged sound behind its context, so wording is also compared with the locked take."""
     where = f"{clip.path}@{row['startSample']/RATE:.5f}:{row['endSample']/RATE:.5f}"
+    if ask:
+        return dict(asked=listening.Enquiry(ask, [listening.Clip(where, room=.25)]))
     out = {}
     differs = not row.get('wordsMatch', True)
     words = differing(row['text'], row.get('heard', '')) if differs else None
@@ -106,6 +119,8 @@ def _questions(clip, row, asked_for):
 
 
 def _findings(row, reports):
+    if 'asked' in reports:
+        return [hearing.spoken(reports['asked'])]
     found = []
     if 'wording' in reports:
         caption, heard = row['words']
@@ -123,24 +138,31 @@ def _findings(row, reports):
     return found
 
 
-def listen(clip, rows, asked_for, ears):
-    """Attach advice to each row. The page, the flags and the exit code stay the same without it."""
+def listen(clip, rows, asked_for, ears, ask=None):
+    """Attach advice to each row and keep it on record. The page, the flags and the exit code stay the same without it."""
+    plans = []
     try:
-        plans = [_questions(clip, row, asked_for) for row in rows]
+        plans += [_questions(clip, row, asked_for, ask) for row in rows]
         reports = iter(ears.ask(*[e for plan in plans for e in plan.values()]))
     except (CornerError, OSError) as exc:
         clip.data['listening'] = f'unavailable: {exc}'
         clip.lines.append(' • '.join(filter(None, ['Listening unavailable', str(exc), getattr(exc, 'next_hint', None)])))
+        for row, plan in zip(rows, plans):
+            for enquiry in list(plan.values())[:1]:
+                hearing.note(clip.out, enquiry.clips[:1], line=row['id'], error=exc)
         return
     for row, plan in zip(rows, plans):
+        if not plan:
+            continue
         answers = {name: next(reports) for name in plan}
         row['findings'] = _findings(row, answers)
+        hearing.note(clip.out, next(iter(plan.values())).clips[:1], list(answers.values()), row['findings'], row['id'])
         row['listening'] = [dict(question=r['question'], verdict=r['verdict'], heard=[a['heard'] for a in r['answers']])
                             for r in answers.values()]
     clip.data['listening'] = 'advice'
 
 
-def inspect(clip, key, dry_run, ears=None):
+def inspect(clip, keys, dry_run, ears=None, ask=None):
     if not clip.checks:
         raise RefusedError('speech review needs matching checks for this movie')
     path = movie.inside(clip.out, clip.checks.parent/'audio-review.json')
@@ -150,13 +172,16 @@ def inspect(clip, key, dry_run, ears=None):
         raise RefusedError('audio review does not match the movie SHA')
     clip.files['speech_report'] = clip.rel(path)
     clip.data['speech_report_sha256'] = digest
-    rows = flagged(report, clip.count, key)
+    rows = flagged(report, clip.count, keys)
     clip.data['speech'] = rows
     if not rows:
-        clip.lines.append('No flags or long internal pauses. Use --line ID for delivery checks.')
+        clip.lines.append('No flags or long internal pauses, so nothing was heard. Name the lines that matter: --line ID,ID')
         return
     folder = f'work/comparisons/speech-{clip.sha[:12]}-{digest[:12]}'
-    page = clip.destination(folder, 'index.html' if key is None else f'line-{key}.html')
+    name = '-'.join(keys or ())
+    if len(name) > 80:
+        name = hashlib.sha256(name.encode()).hexdigest()[:12]
+    page = clip.destination(folder, f'line-{name}.html' if keys else 'index.html')
     clip.files['listening_page'] = clip.rel(page)
     clip.lines.append(('Planned ' if dry_run else 'Open ') + clip.rel(page))
     clip.lines.append('Compare pronunciation, timing, stress and delivery. ASR cannot judge these'
@@ -193,6 +218,6 @@ def inspect(clip, key, dry_run, ears=None):
         clip.unchanged()
         movie.save_review(page, ('\n'.join(html) + '</html>').encode())
         if ears:
-            listen(clip, rows, key is not None, ears)
+            listen(clip, rows, bool(keys), ears, ask)
     clip.lines += [f"{label} • {' • '.join(row.get('findings') or [row['text']])} • {row['context_clip']}"
                    for label, row in zip(labels, rows)]

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 
-from . import attempts, card, contracts, movie, ratchet, series, verifyplan
+from . import attempts, card, contracts, hearing, movie, ratchet, series, verifyplan
 from .config import Layout
 from .dialogue import flagged
 from .errors import CornerError, RefusedError
@@ -157,6 +157,13 @@ def _coverage(layout):
                        not_measured={who: why for who, why in left_out.items() if who in seen}))
 
 
+def _listening(layout, sha):
+    """Every question asked about this exact movie, and the lines nobody asked about."""
+    lines = json.loads(contracts.read(layout.checks/'audio-review.json'))['lines']
+    found = hearing.about(layout.next, sha, [row['id'] for row in lines])
+    return dict(never=found['never'], answers=[hearing.describe(row, sha) for row in found['rows']])
+
+
 def _history(layout, index):
     """How many rounds of checks came before this, and what they found that is settled now."""
     rows, now = attempts.rounds(layout), attempts.sweep(layout)
@@ -185,7 +192,7 @@ def collect(root, n, cfg, index):
         speech=[{key: row.get(key) for key in ('id', 'text', 'heard', 'reasons')}
                 for row in flagged(speech, measured["frames"])],
         comparison=_comparison(root, n, measured), previous=_previous(layout, sha, cfg), coverage=_coverage(layout),
-        history=_history(layout, index))
+        listening=_listening(layout, sha), history=_history(layout, index))
 
 
 def _numbers(values, width=12):
@@ -318,22 +325,39 @@ def render(data):
               '## Still open', *bullets([f'{row["check"]}: {row["message"]}' for row in data['warnings']],
                                         'The checks left no warnings.'), '',
               '## Lines to listen to', *bullets(_speech(data['speech']), 'The transcription found nothing to question.'),
-              '', '## What the checks looked at', *bullets(_covered(data['coverage']), ''), '',
+              '', '## What the listener said', hearing.LIMITS,
+              *bullets(data['listening']['answers'], 'Nobody asked it about this movie.')]
+    if data['listening']['never']:
+        lines.append('Never asked about by name: ' + ', '.join(data['listening']['never']) + '.')
+    lines += ['', '## What the checks looked at', *bullets(_covered(data['coverage']), ''), '',
               '## What they did not', *bullets(_uncovered(data['coverage'], proof['passed']), ''), '',
               '## Found earlier and settled since', f'On record: {attempts.count(data["history"]["rounds"])}.',
               *bullets(_earlier(data['history']), 'None of them found anything that is gone now.')]
     return '\n'.join(lines) + '\n'
 
 
+def _store(layout, data):
+    for name, text in ((PAGE, render(data)), (DATA, json.dumps(data, indent=1) + '\n')):
+        contracts.local(layout.checks, name)
+        place(layout.checks, name, text.encode(), replace=True)
+
+
 def write(root, n, cfg, index):
     """Generate the packet for the current candidate and open its notes."""
     layout = Layout(root)
     data = json.loads(json.dumps(collect(root, n, cfg, index)))
-    for name, text in ((PAGE, render(data)), (DATA, json.dumps(data, indent=1) + '\n')):
-        contracts.local(layout.checks, name)
-        place(layout.checks, name, text.encode(), replace=True)
+    _store(layout, data)
     open_notes(layout, data['candidate']['sha256'])
     return data
+
+
+def refresh(layout):
+    """Bring the listener's part of a finished packet up to date. A release that has started keeps what was approved."""
+    if not layout.candidate.is_file() or (layout.release/'state.json').exists():
+        return
+    data = saved(layout, sha256_file(layout.candidate))
+    if data:
+        _store(layout, dict(data, listening=_listening(layout, data['candidate']['sha256'])))
 
 
 def brief(layout, data):

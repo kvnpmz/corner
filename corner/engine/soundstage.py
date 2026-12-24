@@ -1,5 +1,6 @@
 """Sample-accurate dialogue, editable sound design and independent stem and AAC tests."""
 
+from cornerctl.dialogue import because, flagged
 from cornerctl.slot_guard import current
 from pathlib import Path
 import re
@@ -249,5 +250,6 @@ def listen(movie, events, samples, dest):
             spoken - pauses > getattr(craft, "MIN_SEPARATION_DB", 10), movie, "speech versus pause level"
         )
     directed.publish(dest, {"audio-review.json": directed.encode(report)})
-    print("PASS decoded speech", spoken, pauses, "inspect", report["inspect"])
+    lines = ", ".join(map(because, flagged(report, samples // 1600)))
+    print("PASS decoded speech", spoken, pauses, "listen to", lines or "nothing in particular")
     return report, x

@@ -90,6 +90,8 @@ def bound_reports(root,n):
     for name in ('eyes','performance','sightlines','audio-review','matched','subtitles'):
         put(checks/(name+'.json'),dict(sha256=digest,edges=[0,2],frames={'1':{}},fastest=1,
                                       shots=[],lines=[],inspect=[],cues=[]))
+    put(checks/'audio-review.json',dict(sha256=digest,inspect=[],lines=[dict(id='quiet',text='Well. No.',
+        startSample=0,endSample=4800,wordsMatch=True,correlation=1,internalQuietMs=400)]))
     for name in ('pages.json','workprint-look.jpg','loudness.txt','master.csv','speech.csv',
                  'sequence-fixture.jpg','streams.json'):
         blob(checks/name)

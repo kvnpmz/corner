@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .. import releaselib, series
 from ..contract import Result
+from ..dialogue import because, flagged
 from ..errors import CornerError
 from ..sources import codex
 from ..util import SHA_RE, human_bytes, sha256_file, sidecar_parts
@@ -515,19 +516,22 @@ def _resume(result, state, root, n):
     lines = [str(part) + ' • ' + ', '.join(files)]
     if (part/'contract.toml').is_file() and part.parent == root/'episodes':
         lines.append(f'Live map • python3 -B repo_map.py {n}')
+    board = {}
     for path in (part/'shots.json', part/'checks/audio-review.json'):
         if not path.is_file() or path.resolve() != path:
             continue
         try:
             data = json.loads(path.read_bytes())
             if path.name == 'shots.json':
+                board = data
                 info['shots'] = [s['id'] for s in data['shots']]
                 lines.append('Shots • ' + ', '.join(info['shots'])[:240])
             elif state['candidate_sha'] and data['sha256'] == state['candidate_sha']:
-                info['inspect'] = data['inspect']
-                if data['inspect']:
-                    lines.append(f'corner review {n} --speech --listen • ' + ', '.join(data['inspect'])[:200])
-        except (ValueError, KeyError, TypeError, OSError):
+                rows = flagged(data, board['frames'])
+                info['inspect'] = [row['id'] for row in rows]
+                if rows:
+                    lines.append(f'corner review {n} --speech --listen • ' + ', '.join(map(because, rows))[:200])
+        except (ValueError, KeyError, TypeError, OSError, CornerError):
             lines.append(f'Unreadable {path.name}')
     if 'checks/review-notes.txt' in files:
         with (part/'checks/review-notes.txt').open('rb') as stream:

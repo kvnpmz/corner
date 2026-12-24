@@ -11,6 +11,7 @@ import numpy as np
 from scipy.io import wavfile
 
 from common import CornerTestCase, TOOLS, engine_context
+from cornerctl import hearing
 import episode
 
 ROOT = TOOLS.parents[1]
@@ -144,7 +145,8 @@ class ListeningPage(CornerTestCase):
         report.write_bytes(original)
         self.assertEqual(page.read_bytes(), plain)
 
-    def test_checked_audio_clips_and_guards(self):
+    def film(self):
+        """A one second film with a misheard line, a line with a long pause and one the checks have no doubt about."""
         part = episode.make_episode(self.project)
         path = part/'candidate.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=s=64x64:r=30:d=1',
@@ -161,6 +163,39 @@ class ListeningPage(CornerTestCase):
                  dict(row, id='song', wordsMatch=True)]
         data = dict(sha256=sha, lines=lines, inspect=['what'])
         report.write_text(json.dumps(data))
+        return part, path, sha, report, row, data
+
+    def test_any_line_can_be_asked_about_and_the_answers_are_kept(self):
+        part, _, sha, *_ = self.film()
+        self.fake_codex(trouble='usageLimitExceeded')
+        self.assertEqual(self.run_cli('review', 14, '--line', 'song', '--listen').returncode, 0)
+        found = hearing.about(part, sha, ['what', 'song'])
+        self.assertIn('song: nobody could listen, the ChatGPT usage limit', hearing.describe(found['rows'][0], sha))
+        self.assertEqual(found['never'], ['what', 'song'])
+
+        self.fake_codex(text='It sinks at the end.')
+        proc = self.run_cli('review', 14, '--line', 'song,what', '--ask', 'Does it drift?')
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertRegex(proc.stderr, r'^Sending \S+ s of sound and \d questions? to OpenAI')
+        self.assertIn('requested • It sinks at the end.', proc.stdout)
+        self.assertEqual(sum('Does it drift?' in row['prompt'] for row in self.codex_log('start')), 1,
+                         'both lines hold the same samples here, so they are sent once')
+        found = hearing.about(part, sha, ['what', 'daddy', 'song'])
+        self.assertEqual([hearing.describe(row, sha) for row in found['rows']],
+                         [f'{name}: "Does it drift?" It sinks at the end (new answer).' for name in ('what', 'song')])
+        self.assertEqual(found['never'], ['daddy'])
+
+        self.fake_codex(follow='yes', text='A gap after what.')
+        self.run_cli('review', 14, '--speech', '--listen')
+        found = hearing.about(part, sha, ['what', 'daddy', 'song'])
+        self.assertIn('daddy: "This is one line', hearing.describe(found['rows'][-1], sha))
+        self.assertEqual(found['never'], [])
+        for wrong in (('--speech', '--ask', 'What?'), ('--line', ' , ', '--listen'), ('--line', 'song', '--ask', ' '),
+                      ('--overview', '--ask', 'What?')):
+            self.assertEqual(self.run_cli('review', 14, *wrong).returncode, 2, wrong)
+
+    def test_checked_audio_clips_and_guards(self):
+        part, path, sha, report, row, data = self.film()
         _, plan = self.run_json('review', 14, '--speech', '--dry-run')
         page = self.project / plan['artifacts']['listening_page']
         self.assertFalse(page.exists())

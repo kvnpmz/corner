@@ -9,7 +9,7 @@ import re
 from . import contracts
 from .errors import CornerError
 from .repository import git
-from .util import owned, sha256_file
+from .util import append, records, sha256_file
 
 NAME = 'attempts.jsonl'
 GATES = 'review-production-gates'
@@ -51,29 +51,17 @@ def _found(report):
                        | dict(text=DETAIL.sub('', row['text'])) for row in report['cases']])
 
 
-def read(path):
-    """Every recorded round, oldest first. A line cut short by a crash is left out."""
-    rows = []
-    for line in path.read_text(errors='replace').splitlines() if path.is_file() else []:
-        try:
-            row = json.loads(line)
-            if isinstance(row, dict) and type(row.get('round')) is int:
-                rows.append(row)
-        except ValueError:
-            pass
-    return rows
-
-
 def rounds(layout):
-    return read(contracts.local(layout.checks, NAME))
+    return records(contracts.local(layout.checks, NAME))
 
 
 def record(layout, report):
-    """Add this run as one line, unless it only repeated results that were already there."""
+    """Add this run as one line, unless it only repeated results or the release has started."""
     fresh = [s for s in report['steps'] if s['status'] in ('pass', 'fail') and not s.get('reused')
              and (s.get('log') or s['name'] in ('preflight', 'evidence'))]
     broken = next((s for s in fresh if s['status'] == 'fail'), None)
-    if report['failed'] and not broken or not broken and all(s['name'] in ROUTINE for s in fresh):
+    if (report['failed'] and not broken or not broken and all(s['name'] in ROUTINE for s in fresh)
+            or (layout.release/'state.json').exists()):
         return None
     told = broken and (broken.get('excerpt') or [f['message'] for f in broken.get('findings') or []
                                                  if f['level'] == 'fail'] or [broken.get('reason')])
@@ -89,11 +77,7 @@ def record(layout, report):
         warnings=[dict(check=s['name'], message=f['message']) for s in fresh
                   for f in s.get('findings') or [] if f['level'] == 'warn'],
         clearance=swept and _found(swept))
-    path = contracts.local(layout.checks, NAME)
-    torn = path.is_file() and path.stat().st_size and not path.read_bytes().endswith(b'\n')
-    with path.open('a') as out:
-        out.write(('\n' if torn else '') + json.dumps(row, sort_keys=True) + '\n')
-        owned(path, layout.checks)
+    append(contracts.local(layout.checks, NAME), row)
     return row
 
 
