@@ -1,0 +1,8 @@
+{
+ "auth_sha256": "2e2f4e46c9b3c0a0334b7cb4a4f522c4421c9e7e1498b7b3206dcdf24be80482",
+ "config_sha256": "bf8dd6006d379858ca56b6b310b8dfd035aad54f617078c9998891134173040e",
+ "session_index_sha256": "1bd496a1a951f30f3e2bae3dff58a44d9b817f2dfab0da89e775e422f2e30d1d",
+ "session_files": 96,
+ "session_listing_sha256": "97c43ec34440e9a7ae4843bb42befcd2309ef39b8fef288a2f2a67ce035d340b",
+ "history_sha256": "2be906a82f169d94e821750b55e7196982b8fc364e98d1be2d31ee351b2cf43e"
+}

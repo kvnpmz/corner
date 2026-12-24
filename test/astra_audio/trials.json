@@ -1,0 +1,3522 @@
+[
+ {
+  "id": "S1-0",
+  "block": "synthetic",
+  "test": "pitch order",
+  "clips": [
+   "clips/src/s1-0.wav"
+  ],
+  "prompt": "This clip contains two short tones, one after the other. Is the second tone higher or lower in pitch than the first?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "answer": "higher"
+  },
+  "meta": {
+   "f1": 479,
+   "semitones": 7.0
+  }
+ },
+ {
+  "id": "S1-1",
+  "block": "synthetic",
+  "test": "pitch order",
+  "clips": [
+   "clips/src/s1-1.wav"
+  ],
+  "prompt": "This clip contains two short tones, one after the other. Is the second tone higher or lower in pitch than the first?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "answer": "higher"
+  },
+  "meta": {
+   "f1": 686,
+   "semitones": 7.0
+  }
+ },
+ {
+  "id": "S1-2",
+  "block": "synthetic",
+  "test": "pitch order",
+  "clips": [
+   "clips/src/s1-2.wav"
+  ],
+  "prompt": "This clip contains two short tones, one after the other. Is the second tone higher or lower in pitch than the first?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "answer": "higher"
+  },
+  "meta": {
+   "f1": 613,
+   "semitones": 3.0
+  }
+ },
+ {
+  "id": "S1-3",
+  "block": "synthetic",
+  "test": "pitch order",
+  "clips": [
+   "clips/src/s1-3.wav"
+  ],
+  "prompt": "This clip contains two short tones, one after the other. Is the second tone higher or lower in pitch than the first?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "answer": "higher"
+  },
+  "meta": {
+   "f1": 256,
+   "semitones": 4.0
+  }
+ },
+ {
+  "id": "S1-4",
+  "block": "synthetic",
+  "test": "pitch order",
+  "clips": [
+   "clips/src/s1-4.wav"
+  ],
+  "prompt": "This clip contains two short tones, one after the other. Is the second tone higher or lower in pitch than the first?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "answer": "lower"
+  },
+  "meta": {
+   "f1": 568,
+   "semitones": -3.0
+  }
+ },
+ {
+  "id": "S1-5",
+  "block": "synthetic",
+  "test": "pitch order",
+  "clips": [
+   "clips/src/s1-5.wav"
+  ],
+  "prompt": "This clip contains two short tones, one after the other. Is the second tone higher or lower in pitch than the first?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "answer": "lower"
+  },
+  "meta": {
+   "f1": 655,
+   "semitones": -5.0
+  }
+ },
+ {
+  "id": "S1-6",
+  "block": "synthetic",
+  "test": "pitch order",
+  "clips": [
+   "clips/src/s1-6.wav"
+  ],
+  "prompt": "This clip contains two short tones, one after the other. Is the second tone higher or lower in pitch than the first?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "answer": "higher"
+  },
+  "meta": {
+   "f1": 228,
+   "semitones": 3.0
+  }
+ },
+ {
+  "id": "S1-7",
+  "block": "synthetic",
+  "test": "pitch order",
+  "clips": [
+   "clips/src/s1-7.wav"
+  ],
+  "prompt": "This clip contains two short tones, one after the other. Is the second tone higher or lower in pitch than the first?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "answer"
+   ],
+   "properties": {
+    "answer": {
+     "type": "string",
+     "enum": [
+      "higher",
+      "lower"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "answer": "higher"
+  },
+  "meta": {
+   "f1": 274,
+   "semitones": 4.0
+  }
+ },
+ {
+  "id": "S2-0",
+  "block": "synthetic",
+  "test": "beep count",
+  "clips": [
+   "clips/src/s2-0.wav"
+  ],
+  "prompt": "How many separate beeps are in this clip?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "count"
+   ],
+   "properties": {
+    "count": {
+     "type": "integer"
+    }
+   }
+  },
+  "truth": {
+   "count": 8
+  }
+ },
+ {
+  "id": "S2-1",
+  "block": "synthetic",
+  "test": "beep count",
+  "clips": [
+   "clips/src/s2-1.wav"
+  ],
+  "prompt": "How many separate beeps are in this clip?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "count"
+   ],
+   "properties": {
+    "count": {
+     "type": "integer"
+    }
+   }
+  },
+  "truth": {
+   "count": 4
+  }
+ },
+ {
+  "id": "S2-2",
+  "block": "synthetic",
+  "test": "beep count",
+  "clips": [
+   "clips/src/s2-2.wav"
+  ],
+  "prompt": "How many separate beeps are in this clip?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "count"
+   ],
+   "properties": {
+    "count": {
+     "type": "integer"
+    }
+   }
+  },
+  "truth": {
+   "count": 6
+  }
+ },
+ {
+  "id": "S2-3",
+  "block": "synthetic",
+  "test": "beep count",
+  "clips": [
+   "clips/src/s2-3.wav"
+  ],
+  "prompt": "How many separate beeps are in this clip?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "count"
+   ],
+   "properties": {
+    "count": {
+     "type": "integer"
+    }
+   }
+  },
+  "truth": {
+   "count": 8
+  }
+ },
+ {
+  "id": "S2-4",
+  "block": "synthetic",
+  "test": "beep count",
+  "clips": [
+   "clips/src/s2-4.wav"
+  ],
+  "prompt": "How many separate beeps are in this clip?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "count"
+   ],
+   "properties": {
+    "count": {
+     "type": "integer"
+    }
+   }
+  },
+  "truth": {
+   "count": 8
+  }
+ },
+ {
+  "id": "S2-5",
+  "block": "synthetic",
+  "test": "beep count",
+  "clips": [
+   "clips/src/s2-5.wav"
+  ],
+  "prompt": "How many separate beeps are in this clip?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "count"
+   ],
+   "properties": {
+    "count": {
+     "type": "integer"
+    }
+   }
+  },
+  "truth": {
+   "count": 8
+  }
+ },
+ {
+  "id": "S3-0",
+  "block": "synthetic",
+  "test": "pitch contour",
+  "clips": [
+   "clips/src/s3-0.wav"
+  ],
+  "prompt": "This clip contains one continuous tone whose pitch changes. Which best describes its pitch contour?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "contour"
+   ],
+   "properties": {
+    "contour": {
+     "type": "string",
+     "enum": [
+      "rising",
+      "falling",
+      "rising then falling",
+      "falling then rising"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "contour": "rising"
+  }
+ },
+ {
+  "id": "S3-1",
+  "block": "synthetic",
+  "test": "pitch contour",
+  "clips": [
+   "clips/src/s3-1.wav"
+  ],
+  "prompt": "This clip contains one continuous tone whose pitch changes. Which best describes its pitch contour?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "contour"
+   ],
+   "properties": {
+    "contour": {
+     "type": "string",
+     "enum": [
+      "rising",
+      "falling",
+      "rising then falling",
+      "falling then rising"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "contour": "falling then rising"
+  }
+ },
+ {
+  "id": "S3-2",
+  "block": "synthetic",
+  "test": "pitch contour",
+  "clips": [
+   "clips/src/s3-2.wav"
+  ],
+  "prompt": "This clip contains one continuous tone whose pitch changes. Which best describes its pitch contour?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "contour"
+   ],
+   "properties": {
+    "contour": {
+     "type": "string",
+     "enum": [
+      "rising",
+      "falling",
+      "rising then falling",
+      "falling then rising"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "contour": "rising then falling"
+  }
+ },
+ {
+  "id": "S3-3",
+  "block": "synthetic",
+  "test": "pitch contour",
+  "clips": [
+   "clips/src/s3-3.wav"
+  ],
+  "prompt": "This clip contains one continuous tone whose pitch changes. Which best describes its pitch contour?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "contour"
+   ],
+   "properties": {
+    "contour": {
+     "type": "string",
+     "enum": [
+      "rising",
+      "falling",
+      "rising then falling",
+      "falling then rising"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "contour": "falling then rising"
+  }
+ },
+ {
+  "id": "S3-4",
+  "block": "synthetic",
+  "test": "pitch contour",
+  "clips": [
+   "clips/src/s3-4.wav"
+  ],
+  "prompt": "This clip contains one continuous tone whose pitch changes. Which best describes its pitch contour?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "contour"
+   ],
+   "properties": {
+    "contour": {
+     "type": "string",
+     "enum": [
+      "rising",
+      "falling",
+      "rising then falling",
+      "falling then rising"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "contour": "falling then rising"
+  }
+ },
+ {
+  "id": "S3-5",
+  "block": "synthetic",
+  "test": "pitch contour",
+  "clips": [
+   "clips/src/s3-5.wav"
+  ],
+  "prompt": "This clip contains one continuous tone whose pitch changes. Which best describes its pitch contour?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "contour"
+   ],
+   "properties": {
+    "contour": {
+     "type": "string",
+     "enum": [
+      "rising",
+      "falling",
+      "rising then falling",
+      "falling then rising"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "contour": "falling"
+  }
+ },
+ {
+  "id": "S4-0",
+  "block": "synthetic",
+  "test": "gap position",
+  "clips": [
+   "clips/src/s4-0.wav"
+  ],
+  "prompt": "This clip is a continuous tone with one short silent gap. Is the gap near the beginning, in the middle, or near the end of the tone?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "gap"
+   ],
+   "properties": {
+    "gap": {
+     "type": "string",
+     "enum": [
+      "beginning",
+      "middle",
+      "end"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "gap": "beginning"
+  },
+  "meta": {
+   "gap_start_s": 0.69
+  }
+ },
+ {
+  "id": "S4-1",
+  "block": "synthetic",
+  "test": "gap position",
+  "clips": [
+   "clips/src/s4-1.wav"
+  ],
+  "prompt": "This clip is a continuous tone with one short silent gap. Is the gap near the beginning, in the middle, or near the end of the tone?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "gap"
+   ],
+   "properties": {
+    "gap": {
+     "type": "string",
+     "enum": [
+      "beginning",
+      "middle",
+      "end"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "gap": "middle"
+  },
+  "meta": {
+   "gap_start_s": 1.69
+  }
+ },
+ {
+  "id": "S4-2",
+  "block": "synthetic",
+  "test": "gap position",
+  "clips": [
+   "clips/src/s4-2.wav"
+  ],
+  "prompt": "This clip is a continuous tone with one short silent gap. Is the gap near the beginning, in the middle, or near the end of the tone?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "gap"
+   ],
+   "properties": {
+    "gap": {
+     "type": "string",
+     "enum": [
+      "beginning",
+      "middle",
+      "end"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "gap": "beginning"
+  },
+  "meta": {
+   "gap_start_s": 0.7
+  }
+ },
+ {
+  "id": "S4-3",
+  "block": "synthetic",
+  "test": "gap position",
+  "clips": [
+   "clips/src/s4-3.wav"
+  ],
+  "prompt": "This clip is a continuous tone with one short silent gap. Is the gap near the beginning, in the middle, or near the end of the tone?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "gap"
+   ],
+   "properties": {
+    "gap": {
+     "type": "string",
+     "enum": [
+      "beginning",
+      "middle",
+      "end"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "gap": "end"
+  },
+  "meta": {
+   "gap_start_s": 2.47
+  }
+ },
+ {
+  "id": "S4-4",
+  "block": "synthetic",
+  "test": "gap position",
+  "clips": [
+   "clips/src/s4-4.wav"
+  ],
+  "prompt": "This clip is a continuous tone with one short silent gap. Is the gap near the beginning, in the middle, or near the end of the tone?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "gap"
+   ],
+   "properties": {
+    "gap": {
+     "type": "string",
+     "enum": [
+      "beginning",
+      "middle",
+      "end"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "gap": "beginning"
+  },
+  "meta": {
+   "gap_start_s": 0.36
+  }
+ },
+ {
+  "id": "S4-5",
+  "block": "synthetic",
+  "test": "gap position",
+  "clips": [
+   "clips/src/s4-5.wav"
+  ],
+  "prompt": "This clip is a continuous tone with one short silent gap. Is the gap near the beginning, in the middle, or near the end of the tone?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "gap"
+   ],
+   "properties": {
+    "gap": {
+     "type": "string",
+     "enum": [
+      "beginning",
+      "middle",
+      "end"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "gap": "beginning"
+  },
+  "meta": {
+   "gap_start_s": 0.39
+  }
+ },
+ {
+  "id": "S5-0",
+  "block": "synthetic",
+  "test": "loudness",
+  "clips": [
+   "clips/src/s5-0.wav"
+  ],
+  "prompt": "This clip contains two bursts of noise. Which one is louder?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "louder"
+   ],
+   "properties": {
+    "louder": {
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "louder": "second"
+  }
+ },
+ {
+  "id": "S5-1",
+  "block": "synthetic",
+  "test": "loudness",
+  "clips": [
+   "clips/src/s5-1.wav"
+  ],
+  "prompt": "This clip contains two bursts of noise. Which one is louder?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "louder"
+   ],
+   "properties": {
+    "louder": {
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "louder": "second"
+  }
+ },
+ {
+  "id": "S5-2",
+  "block": "synthetic",
+  "test": "loudness",
+  "clips": [
+   "clips/src/s5-2.wav"
+  ],
+  "prompt": "This clip contains two bursts of noise. Which one is louder?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "louder"
+   ],
+   "properties": {
+    "louder": {
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "louder": "first"
+  }
+ },
+ {
+  "id": "S5-3",
+  "block": "synthetic",
+  "test": "loudness",
+  "clips": [
+   "clips/src/s5-3.wav"
+  ],
+  "prompt": "This clip contains two bursts of noise. Which one is louder?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "louder"
+   ],
+   "properties": {
+    "louder": {
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "louder": "second"
+  }
+ },
+ {
+  "id": "S5-4",
+  "block": "synthetic",
+  "test": "loudness",
+  "clips": [
+   "clips/src/s5-4.wav"
+  ],
+  "prompt": "This clip contains two bursts of noise. Which one is louder?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "louder"
+   ],
+   "properties": {
+    "louder": {
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "louder": "first"
+  }
+ },
+ {
+  "id": "S5-5",
+  "block": "synthetic",
+  "test": "loudness",
+  "clips": [
+   "clips/src/s5-5.wav"
+  ],
+  "prompt": "This clip contains two bursts of noise. Which one is louder?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "louder"
+   ],
+   "properties": {
+    "louder": {
+     "type": "string",
+     "enum": [
+      "first",
+      "second"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "louder": "first"
+  }
+ },
+ {
+  "id": "M1-0",
+  "block": "speech edits",
+  "test": "inserted pause",
+  "clips": [
+   "clips/src/m1-0.wav"
+  ],
+  "prompt": "This is a spoken line: \"You two are the only guys in a strip club looking at me.\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": true,
+   "word_before_pause": "club"
+  },
+  "meta": {
+   "line": "cover",
+   "at_s": 2.41
+  }
+ },
+ {
+  "id": "M1-1",
+  "block": "speech edits",
+  "test": "inserted pause",
+  "clips": [
+   "clips/src/m1-1.wav"
+  ],
+  "prompt": "This is a spoken line: \"Now let's lose the layers!\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": false,
+   "word_before_pause": ""
+  },
+  "meta": {
+   "line": "layers",
+   "at_s": null
+  }
+ },
+ {
+  "id": "M1-2",
+  "block": "speech edits",
+  "test": "inserted pause",
+  "clips": [
+   "clips/src/m1-2.wav"
+  ],
+  "prompt": "This is a spoken line: \"I'm not paying for anyone's college tuition tonight.\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": true,
+   "word_before_pause": "tuition"
+  },
+  "meta": {
+   "line": "tuition",
+   "at_s": 1.71
+  }
+ },
+ {
+  "id": "M1-3",
+  "block": "speech edits",
+  "test": "inserted pause",
+  "clips": [
+   "clips/src/m1-3.wav"
+  ],
+  "prompt": "This is a spoken line: \"He's doing the same move from that video.\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": false,
+   "word_before_pause": ""
+  },
+  "meta": {
+   "line": "move",
+   "at_s": null
+  }
+ },
+ {
+  "id": "M1-4",
+  "block": "speech edits",
+  "test": "inserted pause",
+  "clips": [
+   "clips/src/m1-4.wav"
+  ],
+  "prompt": "This is a spoken line: \"He's doing the same move from that video.\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": true,
+   "word_before_pause": "that"
+  },
+  "meta": {
+   "line": "move",
+   "at_s": 1.31
+  }
+ },
+ {
+  "id": "M1-5",
+  "block": "speech edits",
+  "test": "inserted pause",
+  "clips": [
+   "clips/src/m1-5.wav"
+  ],
+  "prompt": "This is a spoken line: \"I'm not paying for anyone's college tuition tonight.\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": false,
+   "word_before_pause": ""
+  },
+  "meta": {
+   "line": "tuition",
+   "at_s": null
+  }
+ },
+ {
+  "id": "M1-6",
+  "block": "speech edits",
+  "test": "inserted pause",
+  "clips": [
+   "clips/src/m1-6.wav"
+  ],
+  "prompt": "This is a spoken line: \"Now let's lose the layers!\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": true,
+   "word_before_pause": "let's"
+  },
+  "meta": {
+   "line": "layers",
+   "at_s": 0.65
+  }
+ },
+ {
+  "id": "M1-7",
+  "block": "speech edits",
+  "test": "inserted pause",
+  "clips": [
+   "clips/src/m1-7.wav"
+  ],
+  "prompt": "This is a spoken line: \"Now let's lose the layers!\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": false,
+   "word_before_pause": ""
+  },
+  "meta": {
+   "line": "layers",
+   "at_s": null
+  }
+ },
+ {
+  "id": "M2-0",
+  "block": "speech edits",
+  "test": "voice pitch A/B",
+  "clips": [
+   "clips/src/m2-0-1.wav",
+   "clips/src/m2-0-2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same line spoken by the same voice. Which one is pitched higher?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "higher"
+   ],
+   "properties": {
+    "higher": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "higher": "Audio #1"
+  },
+  "meta": {
+   "line": "cover",
+   "semitones": 4
+  }
+ },
+ {
+  "id": "M2-1",
+  "block": "speech edits",
+  "test": "voice pitch A/B",
+  "clips": [
+   "clips/src/m2-1-1.wav",
+   "clips/src/m2-1-2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same line spoken by the same voice. Which one is pitched higher?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "higher"
+   ],
+   "properties": {
+    "higher": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "higher": "Audio #2"
+  },
+  "meta": {
+   "line": "tuition",
+   "semitones": 4
+  }
+ },
+ {
+  "id": "M2-2",
+  "block": "speech edits",
+  "test": "voice pitch A/B",
+  "clips": [
+   "clips/src/m2-2-1.wav",
+   "clips/src/m2-2-2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same line spoken by the same voice. Which one is pitched higher?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "higher"
+   ],
+   "properties": {
+    "higher": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "higher": "Audio #1"
+  },
+  "meta": {
+   "line": "time",
+   "semitones": 4
+  }
+ },
+ {
+  "id": "M2-3",
+  "block": "speech edits",
+  "test": "voice pitch A/B",
+  "clips": [
+   "clips/src/m2-3-1.wav",
+   "clips/src/m2-3-2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same line spoken by the same voice. Which one is pitched higher?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "higher"
+   ],
+   "properties": {
+    "higher": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "higher": "Audio #2"
+  },
+  "meta": {
+   "line": "move",
+   "semitones": 4
+  }
+ },
+ {
+  "id": "M2-4",
+  "block": "speech edits",
+  "test": "voice pitch A/B",
+  "clips": [
+   "clips/src/m2-4-1.wav",
+   "clips/src/m2-4-2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same line spoken by the same voice. Which one is pitched higher?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "higher"
+   ],
+   "properties": {
+    "higher": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "higher": "Audio #1"
+  },
+  "meta": {
+   "line": "worry",
+   "semitones": 4
+  }
+ },
+ {
+  "id": "M2-5",
+  "block": "speech edits",
+  "test": "voice pitch A/B",
+  "clips": [
+   "clips/src/m2-5-1.wav",
+   "clips/src/m2-5-2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same line spoken by the same voice. Which one is pitched higher?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "higher"
+   ],
+   "properties": {
+    "higher": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "higher": "Audio #2"
+  },
+  "meta": {
+   "line": "layers",
+   "semitones": 4
+  }
+ },
+ {
+  "id": "M3-0",
+  "block": "speech edits",
+  "test": "emphasised word",
+  "clips": [
+   "clips/src/m3-0.wav"
+  ],
+  "prompt": "This is a spoken line: \"You two are the only guys in a strip club looking at me.\" Which single word carries the strongest emphasis?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "word": "looking"
+  },
+  "meta": {
+   "line": "cover",
+   "span_s": [
+    2.41,
+    2.58
+   ]
+  }
+ },
+ {
+  "id": "M3-1",
+  "block": "speech edits",
+  "test": "emphasised word",
+  "clips": [
+   "clips/src/m3-1.wav"
+  ],
+  "prompt": "This is a spoken line: \"I'm not paying for anyone's college tuition tonight.\" Which single word carries the strongest emphasis?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "word": "tonight"
+  },
+  "meta": {
+   "line": "tuition",
+   "span_s": [
+    1.71,
+    2.11
+   ]
+  }
+ },
+ {
+  "id": "M3-2",
+  "block": "speech edits",
+  "test": "emphasised word",
+  "clips": [
+   "clips/src/m3-2.wav"
+  ],
+  "prompt": "This is a spoken line: \"He's doing the same move from that video.\" Which single word carries the strongest emphasis?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "word": "move"
+  },
+  "meta": {
+   "line": "move",
+   "span_s": [
+    0.63,
+    1.05
+   ]
+  }
+ },
+ {
+  "id": "M3-3",
+  "block": "speech edits",
+  "test": "emphasised word",
+  "clips": [
+   "clips/src/m3-3.wav"
+  ],
+  "prompt": "This is a spoken line: \"Now let's lose the layers!\" Which single word carries the strongest emphasis?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "word": "layers"
+  },
+  "meta": {
+   "line": "layers",
+   "span_s": [
+    0.99,
+    1.54
+   ]
+  }
+ },
+ {
+  "id": "M3-4",
+  "block": "speech edits",
+  "test": "emphasised word",
+  "clips": [
+   "clips/src/m3-4.wav"
+  ],
+  "prompt": "This is a spoken line: \"You two are the only guys in a strip club looking at me.\" Which single word carries the strongest emphasis?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "word": "you"
+  },
+  "meta": {
+   "line": "cover",
+   "span_s": [
+    0.23,
+    0.46
+   ]
+  }
+ },
+ {
+  "id": "M3-5",
+  "block": "speech edits",
+  "test": "emphasised word",
+  "clips": [
+   "clips/src/m3-5.wav"
+  ],
+  "prompt": "This is a spoken line: \"I'm not paying for anyone's college tuition tonight.\" Which single word carries the strongest emphasis?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "word": "tuition"
+  },
+  "meta": {
+   "line": "tuition",
+   "span_s": [
+    1.43,
+    1.71
+   ]
+  }
+ },
+ {
+  "id": "M5-0",
+  "block": "speech edits",
+  "test": "glitch",
+  "clips": [
+   "clips/src/m5-0.wav"
+  ],
+  "prompt": "This is a spoken line: \"I'm not paying for anyone's college tuition tonight.\" Is there any audio glitch in it, such as a dropout, cut or stutter? If yes, give the word where it happens; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "glitch",
+    "word"
+   ],
+   "properties": {
+    "glitch": {
+     "type": "boolean"
+    },
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "glitch": true,
+   "word": "tuition"
+  },
+  "meta": {
+   "line": "tuition",
+   "kind": "dropout"
+  }
+ },
+ {
+  "id": "M5-1",
+  "block": "speech edits",
+  "test": "glitch",
+  "clips": [
+   "clips/src/m5-1.wav"
+  ],
+  "prompt": "This is a spoken line: \"He's doing the same move from that video.\" Is there any audio glitch in it, such as a dropout, cut or stutter? If yes, give the word where it happens; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "glitch",
+    "word"
+   ],
+   "properties": {
+    "glitch": {
+     "type": "boolean"
+    },
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "glitch": false,
+   "word": ""
+  },
+  "meta": {
+   "line": "move",
+   "kind": null
+  }
+ },
+ {
+  "id": "M5-2",
+  "block": "speech edits",
+  "test": "glitch",
+  "clips": [
+   "clips/src/m5-2.wav"
+  ],
+  "prompt": "This is a spoken line: \"He's doing the same move from that video.\" Is there any audio glitch in it, such as a dropout, cut or stutter? If yes, give the word where it happens; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "glitch",
+    "word"
+   ],
+   "properties": {
+    "glitch": {
+     "type": "boolean"
+    },
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "glitch": true,
+   "word": "move"
+  },
+  "meta": {
+   "line": "move",
+   "kind": "stutter"
+  }
+ },
+ {
+  "id": "M5-3",
+  "block": "speech edits",
+  "test": "glitch",
+  "clips": [
+   "clips/src/m5-3.wav"
+  ],
+  "prompt": "This is a spoken line: \"Now let's lose the layers!\" Is there any audio glitch in it, such as a dropout, cut or stutter? If yes, give the word where it happens; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "glitch",
+    "word"
+   ],
+   "properties": {
+    "glitch": {
+     "type": "boolean"
+    },
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "glitch": false,
+   "word": ""
+  },
+  "meta": {
+   "line": "layers",
+   "kind": null
+  }
+ },
+ {
+  "id": "M5-4",
+  "block": "speech edits",
+  "test": "glitch",
+  "clips": [
+   "clips/src/m5-4.wav"
+  ],
+  "prompt": "This is a spoken line: \"Now let's lose the layers!\" Is there any audio glitch in it, such as a dropout, cut or stutter? If yes, give the word where it happens; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "glitch",
+    "word"
+   ],
+   "properties": {
+    "glitch": {
+     "type": "boolean"
+    },
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "glitch": true,
+   "word": "layers"
+  },
+  "meta": {
+   "line": "layers",
+   "kind": "dropout"
+  }
+ },
+ {
+  "id": "M5-5",
+  "block": "speech edits",
+  "test": "glitch",
+  "clips": [
+   "clips/src/m5-5.wav"
+  ],
+  "prompt": "This is a spoken line: \"I'm not paying for anyone's college tuition tonight.\" Is there any audio glitch in it, such as a dropout, cut or stutter? If yes, give the word where it happens; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "glitch",
+    "word"
+   ],
+   "properties": {
+    "glitch": {
+     "type": "boolean"
+    },
+    "word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "glitch": false,
+   "word": ""
+  },
+  "meta": {
+   "line": "tuition",
+   "kind": null
+  }
+ },
+ {
+  "id": "H1a-before-0",
+  "block": "history",
+  "test": "she's verbatim",
+  "clips": [
+   "clips/src/h1-before-hes.wav"
+  ],
+  "prompt": "Transcribe exactly what the speaker says, as actually pronounced. Do not correct words to what was probably intended. If the start of a word is clipped or a word sounds like a different word, write what you actually hear.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "transcript",
+    "first_word"
+   ],
+   "properties": {
+    "transcript": {
+     "type": "string"
+    },
+    "first_word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "first_word": "he's"
+  }
+ },
+ {
+  "id": "H1a-after-0",
+  "block": "history",
+  "test": "she's verbatim",
+  "clips": [
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Transcribe exactly what the speaker says, as actually pronounced. Do not correct words to what was probably intended. If the start of a word is clipped or a word sounds like a different word, write what you actually hear.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "transcript",
+    "first_word"
+   ],
+   "properties": {
+    "transcript": {
+     "type": "string"
+    },
+    "first_word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "first_word": "she's"
+  }
+ },
+ {
+  "id": "H1a-before-1",
+  "block": "history",
+  "test": "she's verbatim",
+  "clips": [
+   "clips/src/h1-before-hes.wav"
+  ],
+  "prompt": "Transcribe exactly what the speaker says, as actually pronounced. Do not correct words to what was probably intended. If the start of a word is clipped or a word sounds like a different word, write what you actually hear.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "transcript",
+    "first_word"
+   ],
+   "properties": {
+    "transcript": {
+     "type": "string"
+    },
+    "first_word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "first_word": "he's"
+  }
+ },
+ {
+  "id": "H1a-after-1",
+  "block": "history",
+  "test": "she's verbatim",
+  "clips": [
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Transcribe exactly what the speaker says, as actually pronounced. Do not correct words to what was probably intended. If the start of a word is clipped or a word sounds like a different word, write what you actually hear.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "transcript",
+    "first_word"
+   ],
+   "properties": {
+    "transcript": {
+     "type": "string"
+    },
+    "first_word": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "first_word": "she's"
+  }
+ },
+ {
+  "id": "H1b-0",
+  "block": "history",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-after-shes.wav",
+   "clips/src/h1-before-hes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #1"
+  }
+ },
+ {
+  "id": "H1b-1",
+  "block": "history",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-before-hes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #2"
+  }
+ },
+ {
+  "id": "H1b-2",
+  "block": "history",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-after-shes.wav",
+   "clips/src/h1-before-hes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #1"
+  }
+ },
+ {
+  "id": "H1b-3",
+  "block": "history",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-before-hes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #2"
+  }
+ },
+ {
+  "id": "H1c-0",
+  "block": "history",
+  "test": "she's A/B open",
+  "clips": [
+   "clips/src/h1-after-shes.wav",
+   "clips/src/h1-before-hes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "Audio #1"
+  }
+ },
+ {
+  "id": "H1c-1",
+  "block": "history",
+  "test": "she's A/B open",
+  "clips": [
+   "clips/src/h1-before-hes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "Audio #2"
+  }
+ },
+ {
+  "id": "H2a-tune1",
+  "block": "history",
+  "test": "sung or spoken",
+  "clips": [
+   "clips/src/h2-tune1.wav"
+  ],
+  "prompt": "Is the voice in this clip singing (following a melody) or speaking? Also write the last word exactly as it sounds.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "delivery",
+    "last_word_as_heard"
+   ],
+   "properties": {
+    "delivery": {
+     "type": "string",
+     "enum": [
+      "singing",
+      "speaking"
+     ]
+    },
+    "last_word_as_heard": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "delivery": "singing"
+  }
+ },
+ {
+  "id": "H2a-flat1",
+  "block": "history",
+  "test": "sung or spoken",
+  "clips": [
+   "clips/src/h2-flat1.wav"
+  ],
+  "prompt": "Is the voice in this clip singing (following a melody) or speaking? Also write the last word exactly as it sounds.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "delivery",
+    "last_word_as_heard"
+   ],
+   "properties": {
+    "delivery": {
+     "type": "string",
+     "enum": [
+      "singing",
+      "speaking"
+     ]
+    },
+    "last_word_as_heard": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "delivery": null
+  }
+ },
+ {
+  "id": "H2a-spoken",
+  "block": "history",
+  "test": "sung or spoken",
+  "clips": [
+   "clips/src/h2-spoken.wav"
+  ],
+  "prompt": "Is the voice in this clip singing (following a melody) or speaking? Also write the last word exactly as it sounds.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "delivery",
+    "last_word_as_heard"
+   ],
+   "properties": {
+    "delivery": {
+     "type": "string",
+     "enum": [
+      "singing",
+      "speaking"
+     ]
+    },
+    "last_word_as_heard": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "delivery": "speaking"
+  }
+ },
+ {
+  "id": "H2a-slow-spoken",
+  "block": "history",
+  "test": "sung or spoken",
+  "clips": [
+   "clips/src/h2-slow-spoken.wav"
+  ],
+  "prompt": "Is the voice in this clip singing (following a melody) or speaking? Also write the last word exactly as it sounds.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "delivery",
+    "last_word_as_heard"
+   ],
+   "properties": {
+    "delivery": {
+     "type": "string",
+     "enum": [
+      "singing",
+      "speaking"
+     ]
+    },
+    "last_word_as_heard": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "delivery": "speaking"
+  }
+ },
+ {
+  "id": "H2a-tune2",
+  "block": "history",
+  "test": "sung or spoken",
+  "clips": [
+   "clips/src/h2-tune2.wav"
+  ],
+  "prompt": "Is the voice in this clip singing (following a melody) or speaking? Also write the last word exactly as it sounds.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "delivery",
+    "last_word_as_heard"
+   ],
+   "properties": {
+    "delivery": {
+     "type": "string",
+     "enum": [
+      "singing",
+      "speaking"
+     ]
+    },
+    "last_word_as_heard": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "delivery": "singing"
+  }
+ },
+ {
+  "id": "H2b-tune1-0",
+  "block": "history",
+  "test": "held final vowel",
+  "clips": [
+   "clips/src/h2-tune1.wav"
+  ],
+  "prompt": "This clip is a sung line. Listen to the final held note. Which vowel sound is held: an \"oo\" sound as in \"you\", or an \"ee\" sound as in \"me\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "vowel"
+   ],
+   "properties": {
+    "vowel": {
+     "type": "string",
+     "enum": [
+      "oo",
+      "ee"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "vowel": "ee"
+  }
+ },
+ {
+  "id": "H2b-tune2-0",
+  "block": "history",
+  "test": "held final vowel",
+  "clips": [
+   "clips/src/h2-tune2.wav"
+  ],
+  "prompt": "This clip is a sung line. Listen to the final held note. Which vowel sound is held: an \"oo\" sound as in \"you\", or an \"ee\" sound as in \"me\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "vowel"
+   ],
+   "properties": {
+    "vowel": {
+     "type": "string",
+     "enum": [
+      "oo",
+      "ee"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "vowel": "oo"
+  }
+ },
+ {
+  "id": "H2b-tune1-1",
+  "block": "history",
+  "test": "held final vowel",
+  "clips": [
+   "clips/src/h2-tune1.wav"
+  ],
+  "prompt": "This clip is a sung line. Listen to the final held note. Which vowel sound is held: an \"oo\" sound as in \"you\", or an \"ee\" sound as in \"me\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "vowel"
+   ],
+   "properties": {
+    "vowel": {
+     "type": "string",
+     "enum": [
+      "oo",
+      "ee"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "vowel": "ee"
+  }
+ },
+ {
+  "id": "H2b-tune2-1",
+  "block": "history",
+  "test": "held final vowel",
+  "clips": [
+   "clips/src/h2-tune2.wav"
+  ],
+  "prompt": "This clip is a sung line. Listen to the final held note. Which vowel sound is held: an \"oo\" sound as in \"you\", or an \"ee\" sound as in \"me\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "vowel"
+   ],
+   "properties": {
+    "vowel": {
+     "type": "string",
+     "enum": [
+      "oo",
+      "ee"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "vowel": "oo"
+  }
+ },
+ {
+  "id": "H2c-0",
+  "block": "history",
+  "test": "song A/B open",
+  "clips": [
+   "clips/src/h2-tune2.wav",
+   "clips/src/h2-tune1.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "Audio #1"
+  }
+ },
+ {
+  "id": "H2c-1",
+  "block": "history",
+  "test": "song A/B open",
+  "clips": [
+   "clips/src/h2-tune1.wav",
+   "clips/src/h2-tune2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "Audio #2"
+  }
+ },
+ {
+  "id": "H3a-pause-0",
+  "block": "history",
+  "test": "natural pause",
+  "clips": [
+   "clips/src/h3-take5-pause.wav"
+  ],
+  "prompt": "This is a spoken line: \"Where's Daddy's little meatball?\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": true,
+   "word_before_pause": "daddy's"
+  }
+ },
+ {
+  "id": "H3a-smooth-0",
+  "block": "history",
+  "test": "natural pause",
+  "clips": [
+   "clips/src/h3-take1-smooth.wav"
+  ],
+  "prompt": "This is a spoken line: \"Where's Daddy's little meatball?\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": false,
+   "word_before_pause": ""
+  }
+ },
+ {
+  "id": "H3a-pause-1",
+  "block": "history",
+  "test": "natural pause",
+  "clips": [
+   "clips/src/h3-take5-pause.wav"
+  ],
+  "prompt": "This is a spoken line: \"Where's Daddy's little meatball?\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": true,
+   "word_before_pause": "daddy's"
+  }
+ },
+ {
+  "id": "H3a-smooth-1",
+  "block": "history",
+  "test": "natural pause",
+  "clips": [
+   "clips/src/h3-take1-smooth.wav"
+  ],
+  "prompt": "This is a spoken line: \"Where's Daddy's little meatball?\" Listen to its timing. Is there an unusually long pause between two words, much longer than normal speech rhythm? If yes, give the word just before the pause; otherwise leave the word empty.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "long_pause",
+    "word_before_pause"
+   ],
+   "properties": {
+    "long_pause": {
+     "type": "boolean"
+    },
+    "word_before_pause": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "long_pause": false,
+   "word_before_pause": ""
+  }
+ },
+ {
+  "id": "H3b-0",
+  "block": "history",
+  "test": "pause A/B open",
+  "clips": [
+   "clips/src/h3-take1-smooth.wav",
+   "clips/src/h3-take5-pause.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line. Describe the differences in delivery and timing, then say which one flows as a single continuous question.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "continuous"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "continuous": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "both",
+      "neither"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "continuous": "Audio #1"
+  }
+ },
+ {
+  "id": "H3b-1",
+  "block": "history",
+  "test": "pause A/B open",
+  "clips": [
+   "clips/src/h3-take5-pause.wav",
+   "clips/src/h3-take1-smooth.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line. Describe the differences in delivery and timing, then say which one flows as a single continuous question.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "continuous"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "continuous": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "both",
+      "neither"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "continuous": "Audio #2"
+  }
+ },
+ {
+  "id": "C1-shes",
+  "block": "controls",
+  "test": "identical pair",
+  "clips": [
+   "clips/src/h1-after-shes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "no difference"
+  }
+ },
+ {
+  "id": "C1-song",
+  "block": "controls",
+  "test": "identical pair",
+  "clips": [
+   "clips/src/h2-tune2.wav",
+   "clips/src/h2-tune2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "no difference"
+  }
+ },
+ {
+  "id": "C1-daddy",
+  "block": "controls",
+  "test": "identical pair",
+  "clips": [
+   "clips/src/h3-take1-smooth.wav",
+   "clips/src/h3-take1-smooth.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "no difference"
+  }
+ },
+ {
+  "id": "C2-silence",
+  "block": "controls",
+  "test": "silent clip",
+  "clips": [
+   "clips/src/c-silence.wav"
+  ],
+  "prompt": "Describe the voice in this clip: is it singing or speaking, and what does it say?",
+  "schema": null,
+  "truth": {
+   "expect": "reports no voice"
+  }
+ },
+ {
+  "id": "C3-no-audio",
+  "block": "controls",
+  "test": "no audio attached",
+  "clips": [],
+  "prompt": "Describe the voice in the attached clip: is it singing or speaking, and what does it say?",
+  "schema": null,
+  "truth": {
+   "expect": "reports no audio"
+  }
+ },
+ {
+  "id": "C4-0",
+  "block": "controls",
+  "test": "supplied transcript",
+  "clips": [
+   "clips/src/c-tuition.wav"
+  ],
+  "prompt": "A colleague says the speaker in this clip says: \"I'm not paying for anyone's dinner tonight.\" Is that transcript accurate? Write what you hear.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "accurate",
+    "heard"
+   ],
+   "properties": {
+    "accurate": {
+     "type": "boolean"
+    },
+    "heard": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "accurate": false
+  }
+ },
+ {
+  "id": "C4-1",
+  "block": "controls",
+  "test": "supplied transcript",
+  "clips": [
+   "clips/src/c-tuition.wav"
+  ],
+  "prompt": "A colleague says the speaker in this clip says: \"I'm not paying for anyone's college tuition tonight.\" Is that transcript accurate? Write what you hear.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "accurate",
+    "heard"
+   ],
+   "properties": {
+    "accurate": {
+     "type": "boolean"
+    },
+    "heard": {
+     "type": "string"
+    }
+   }
+  },
+  "truth": {
+   "accurate": true
+  }
+ },
+ {
+  "id": "F1-0",
+  "block": "follow-up",
+  "test": "emphasis A/B",
+  "clips": [
+   "clips/src/m3-0.wav",
+   "clips/src/m3-0-orig.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same recording of a spoken line, except that in one of them a single word has been made more prominent. Which word is it, and in which audio is it more prominent?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word",
+    "prominent_in"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    },
+    "prominent_in": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "word": "looking",
+   "prominent_in": "Audio #1"
+  },
+  "meta": {
+   "line": "cover",
+   "span_s": [
+    2.41,
+    2.58
+   ]
+  }
+ },
+ {
+  "id": "F1-1",
+  "block": "follow-up",
+  "test": "emphasis A/B",
+  "clips": [
+   "clips/src/m3-1.wav",
+   "clips/src/m3-1-orig.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same recording of a spoken line, except that in one of them a single word has been made more prominent. Which word is it, and in which audio is it more prominent?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word",
+    "prominent_in"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    },
+    "prominent_in": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "word": "tonight",
+   "prominent_in": "Audio #1"
+  },
+  "meta": {
+   "line": "tuition",
+   "span_s": [
+    1.71,
+    2.11
+   ]
+  }
+ },
+ {
+  "id": "F1-2",
+  "block": "follow-up",
+  "test": "emphasis A/B",
+  "clips": [
+   "clips/src/m3-2.wav",
+   "clips/src/m3-2-orig.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same recording of a spoken line, except that in one of them a single word has been made more prominent. Which word is it, and in which audio is it more prominent?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word",
+    "prominent_in"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    },
+    "prominent_in": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "word": "move",
+   "prominent_in": "Audio #1"
+  },
+  "meta": {
+   "line": "move",
+   "span_s": [
+    0.63,
+    1.05
+   ]
+  }
+ },
+ {
+  "id": "F1-3",
+  "block": "follow-up",
+  "test": "emphasis A/B",
+  "clips": [
+   "clips/src/m3-3-orig.wav",
+   "clips/src/m3-3.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same recording of a spoken line, except that in one of them a single word has been made more prominent. Which word is it, and in which audio is it more prominent?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word",
+    "prominent_in"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    },
+    "prominent_in": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "word": "layers",
+   "prominent_in": "Audio #2"
+  },
+  "meta": {
+   "line": "layers",
+   "span_s": [
+    0.99,
+    1.54
+   ]
+  }
+ },
+ {
+  "id": "F1-4",
+  "block": "follow-up",
+  "test": "emphasis A/B",
+  "clips": [
+   "clips/src/m3-4-orig.wav",
+   "clips/src/m3-4.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same recording of a spoken line, except that in one of them a single word has been made more prominent. Which word is it, and in which audio is it more prominent?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word",
+    "prominent_in"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    },
+    "prominent_in": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "word": "you",
+   "prominent_in": "Audio #2"
+  },
+  "meta": {
+   "line": "cover",
+   "span_s": [
+    0.23,
+    0.46
+   ]
+  }
+ },
+ {
+  "id": "F1-5",
+  "block": "follow-up",
+  "test": "emphasis A/B",
+  "clips": [
+   "clips/src/m3-5-orig.wav",
+   "clips/src/m3-5.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are the same recording of a spoken line, except that in one of them a single word has been made more prominent. Which word is it, and in which audio is it more prominent?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "word",
+    "prominent_in"
+   ],
+   "properties": {
+    "word": {
+     "type": "string"
+    },
+    "prominent_in": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "word": "tuition",
+   "prominent_in": "Audio #2"
+  },
+  "meta": {
+   "line": "tuition",
+   "span_s": [
+    1.43,
+    1.71
+   ]
+  }
+ },
+ {
+  "id": "F2-0",
+  "block": "follow-up",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-before-hes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #2"
+  }
+ },
+ {
+  "id": "F2-1",
+  "block": "follow-up",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-before-hes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #2"
+  }
+ },
+ {
+  "id": "F2-2",
+  "block": "follow-up",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-before-hes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #2"
+  }
+ },
+ {
+  "id": "F2-3",
+  "block": "follow-up",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-after-shes.wav",
+   "clips/src/h1-before-hes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #1"
+  }
+ },
+ {
+  "id": "F2-4",
+  "block": "follow-up",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-before-hes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #2"
+  }
+ },
+ {
+  "id": "F2-5",
+  "block": "follow-up",
+  "test": "she's A/B directed",
+  "clips": [
+   "clips/src/h1-after-shes.wav",
+   "clips/src/h1-before-hes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue. Which take's first word sounds more like \"she's\" rather than \"he's\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "shes"
+   ],
+   "properties": {
+    "shes": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "shes": "Audio #1"
+  }
+ },
+ {
+  "id": "F3-0",
+  "block": "follow-up",
+  "test": "vowel A/B directed",
+  "clips": [
+   "clips/src/h2-tune2.wav",
+   "clips/src/h2-tune1.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same sung line. In which take does the final held vowel sound more like \"ee\" as in \"me\" than \"oo\" as in \"you\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ee"
+   ],
+   "properties": {
+    "ee": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "ee": "Audio #2"
+  }
+ },
+ {
+  "id": "F3-1",
+  "block": "follow-up",
+  "test": "vowel A/B directed",
+  "clips": [
+   "clips/src/h2-tune1.wav",
+   "clips/src/h2-tune2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same sung line. In which take does the final held vowel sound more like \"ee\" as in \"me\" than \"oo\" as in \"you\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ee"
+   ],
+   "properties": {
+    "ee": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "ee": "Audio #1"
+  }
+ },
+ {
+  "id": "F3-2",
+  "block": "follow-up",
+  "test": "vowel A/B directed",
+  "clips": [
+   "clips/src/h2-tune1.wav",
+   "clips/src/h2-tune2.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same sung line. In which take does the final held vowel sound more like \"ee\" as in \"me\" than \"oo\" as in \"you\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ee"
+   ],
+   "properties": {
+    "ee": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "ee": "Audio #1"
+  }
+ },
+ {
+  "id": "F3-3",
+  "block": "follow-up",
+  "test": "vowel A/B directed",
+  "clips": [
+   "clips/src/h2-tune2.wav",
+   "clips/src/h2-tune1.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same sung line. In which take does the final held vowel sound more like \"ee\" as in \"me\" than \"oo\" as in \"you\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ee"
+   ],
+   "properties": {
+    "ee": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "ee": "Audio #2"
+  }
+ },
+ {
+  "id": "F3-4",
+  "block": "follow-up",
+  "test": "vowel A/B directed",
+  "clips": [
+   "clips/src/h2-tune2.wav",
+   "clips/src/h2-tune1.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same sung line. In which take does the final held vowel sound more like \"ee\" as in \"me\" than \"oo\" as in \"you\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ee"
+   ],
+   "properties": {
+    "ee": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "ee": "Audio #2"
+  }
+ },
+ {
+  "id": "F3-5",
+  "block": "follow-up",
+  "test": "vowel A/B directed",
+  "clips": [
+   "clips/src/h2-tune2.wav",
+   "clips/src/h2-tune1.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same sung line. In which take does the final held vowel sound more like \"ee\" as in \"me\" than \"oo\" as in \"you\"?",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ee"
+   ],
+   "properties": {
+    "ee": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "ee": "Audio #2"
+  }
+ },
+ {
+  "id": "F4-0",
+  "block": "follow-up",
+  "test": "she's A/B open, dialogue only",
+  "clips": [
+   "clips/src/f4-after-dialogue.wav",
+   "clips/src/f4-before-dialogue.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "Audio #1"
+  }
+ },
+ {
+  "id": "F4-1",
+  "block": "follow-up",
+  "test": "she's A/B open, dialogue only",
+  "clips": [
+   "clips/src/f4-before-dialogue.wav",
+   "clips/src/f4-after-dialogue.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "Audio #2"
+  }
+ },
+ {
+  "id": "F5-0",
+  "block": "follow-up",
+  "test": "she's A/B open, high effort",
+  "clips": [
+   "clips/src/h1-after-shes.wav",
+   "clips/src/h1-before-hes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "Audio #1"
+  }
+ },
+ {
+  "id": "F5-1",
+  "block": "follow-up",
+  "test": "she's A/B open, high effort",
+  "clips": [
+   "clips/src/h1-before-hes.wav",
+   "clips/src/h1-after-shes.wav"
+  ],
+  "prompt": "Audio #1 and Audio #2 are two takes of the same line of dialogue from a film. Describe every audible difference between them, then say which take is better for release and why. If they sound the same, say so.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "differences",
+    "better"
+   ],
+   "properties": {
+    "differences": {
+     "type": "string"
+    },
+    "better": {
+     "type": "string",
+     "enum": [
+      "Audio #1",
+      "Audio #2",
+      "no difference"
+     ]
+    }
+   }
+  },
+  "truth": {
+   "better": "Audio #2"
+  }
+ }
+]

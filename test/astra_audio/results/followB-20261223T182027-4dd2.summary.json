@@ -1,0 +1,38 @@
+{
+ "run": "20261223T182027-4dd2",
+ "label": "followB",
+ "session": {
+  "login": "chatgptAuthTokens",
+  "plan": "prolite",
+  "requiresOpenaiAuth": true
+ },
+ "trials": 8,
+ "parallel": 3,
+ "effort": "medium",
+ "seconds": 13.6,
+ "limits_before": {
+  "codex": {
+   "primary": {
+    "usedPercent": 24,
+    "windowMins": 10080,
+    "resetsAt": 1798339328
+   },
+   "secondary": null
+  }
+ },
+ "limits_after": {
+  "codex": {
+   "primary": {
+    "usedPercent": 24,
+    "windowMins": 10080,
+    "resetsAt": 1798339328
+   },
+   "secondary": null
+  }
+ },
+ "tally": {
+  "vowel A/B directed": "6/6",
+  "she's A/B open, dialogue only": "0/2"
+ },
+ "stderr_errors": []
+}

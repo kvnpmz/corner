@@ -1,0 +1,237 @@
+{
+ "session": {
+  "login": "chatgptAuthTokens",
+  "plan": "prolite",
+  "requiresOpenaiAuth": true
+ },
+ "thread": "01a2a56c-f576-7052-8b8d-e8a1c2bf6e4b",
+ "isolated": true,
+ "text": "{\"lines\":[{\"start_s\":0,\"speaker\":\"Clear, mid-pitched male voice\",\"words\":\"Clap.\"},{\"start_s\":3.52,\"speaker\":\"Clear, mid-pitched male voice, matter-of-fact\",\"words\":\"You two are the only guys in a strip club looking at me.\"},{\"start_s\":10.16,\"speaker\":\"Deep, gravelly male voice\",\"words\":\"You got the vault key?\"},{\"start_s\":12.32,\"speaker\":\"Clear, mid-pitched male voice\",\"words\":\"Key card.\"},{\"start_s\":13.44,\"speaker\":\"Clear, mid-pitched male voice\",\"words\":\"Under my drink.\"},{\"start_s\":15.92,\"speaker\":\"Clear, mid-pitched male voice\",\"words\":\"Wait for the drop.\"},{\"start_s\":18.48,\"speaker\":\"Low, smooth male voice, puzzled\",\"words\":\"What drop?\"},{\"start_s\":32.4,\"speaker\":\"Deep, gravelly male voice, emphatic\",\"words\":\"Marv, tip her.\"},{\"start_s\":34.56,\"speaker\":\"Deep, gravelly male voice\",\"words\":\"That drop just got us the key card.\"},{\"start_s\":37.04,\"speaker\":\"Low, smooth male voice, conversational\",\"words\":\"She's doing a great job, but I'm on a budget.\"},{\"start_s\":47.28,\"speaker\":\"Low, smooth male voice, impressed\",\"words\":\"Wow.\"},{\"start_s\":48.08,\"speaker\":\"Low, smooth male voice\",\"words\":\"I mean, that was awesome.\"},{\"start_s\":52.08,\"speaker\":\"Low, smooth male voice, dry and firm\",\"words\":\"I'm not paying for anyone's college tuition tonight.\"}]}",
+ "first_delta_s": 3.83,
+ "warnings": [],
+ "errors": [],
+ "raw": [
+  {
+   "type": "message",
+   "id": "msg_01a2a56c-f830-7733-af11-b81e712695ff",
+   "role": "developer",
+   "content": [
+    {
+     "type": "input_text",
+     "text": "You evaluate audio recordings. Answer only from what you hear in the attached audio. If no audio reached you or you cannot hear it, say so plainly instead of guessing."
+    }
+   ],
+   "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a2a56c-f582-7a50-a501-8b93f7986ee7",
+    "create_time": 1798071711.7926114,
+    "content_item_kinds": [
+     "model.base_instructions"
+    ],
+    "content_item_metadata": [
+     {
+      "provenance": {
+       "type": "harness",
+       "hook": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "message",
+   "id": "msg_01a2a56c-f830-7733-af11-b82bed22d0ef",
+   "role": "developer",
+   "content": [
+    {
+     "type": "input_text",
+     "text": "There are no tools in this conversation. Reply directly with your answer."
+    }
+   ],
+   "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a2a56c-f582-7a50-a501-8b93f7986ee7",
+    "create_time": 1798071711.7926176,
+    "content_item_kinds": [
+     "generic.developer_instructions"
+    ],
+    "content_item_metadata": [
+     {
+      "provenance": {
+       "type": "developer_instructions",
+       "from_additional_requirements": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "message",
+   "id": "msg_01a2a56c-f832-72f2-9f63-5ee20fb18dec",
+   "role": "user",
+   "content": [
+    {
+     "type": "input_text",
+     "text": "This is the full soundtrack of a short film. List every line of dialogue in order with its start time in seconds from the beginning of the clip, a short description of the voice that speaks it, and the words."
+    },
+    {
+     "type": "input_text",
+     "text": "<audio name=[Audio #1] path=\"/tmp/listen/full/9c41e07a.wav\">"
+    },
+    {
+     "type": "input_audio",
+     "audio_url": "data:audio/wav;base64,UklGRuQvKQBXQVZFZm10IBAAAAABAAEAwF0AAIC7AAACABAAZGF0YcAvKQAAAPz//P/6//X/BgAIAAwAGgA2ACIAMQATAA4ABAACAOr/xP/m/7//1f/A//z/0f8mAAMAFgBBAEsAVgAbAEYA/v/p/+L/8f+//+X/v/+y/7//8//Q//f/AgDj/y4A/P/x/9P/NAC2/9//pP9x/57/4P80AO7/hw...<3599014 chars>"
+    },
+    {
+     "type": "input_text",
+     "text": "</audio>"
+    }
+   ],
+   "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a2a56c-f582-7a50-a501-8b93f7986ee7",
+    "create_time": 1798071711.7948818,
+    "content_item_kinds": [
+     "user.text",
+     "audio.wrapper",
+     "user.audio",
+     "audio.wrapper"
+    ],
+    "content_item_metadata": [
+     {
+      "provenance": {
+       "type": "user"
+      }
+     },
+     {
+      "provenance": {
+       "type": "harness",
+       "hook": false
+      }
+     },
+     {
+      "provenance": {
+       "type": "user"
+      }
+     },
+     {
+      "provenance": {
+       "type": "harness",
+       "hook": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "message",
+   "status": "completed",
+   "id": "msg_0875c50e1b24d27e016b2c65a2e0e487d1b17575007d83a9af",
+   "role": "assistant",
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"lines\":[{\"start_s\":0,\"speaker\":\"Clear, mid-pitched male voice\",\"words\":\"Clap.\"},{\"start_s\":3.52,\"speaker\":\"Clear, mid-pitched male voice, matter-of-fact\",\"words\":\"You two are the only guys in a strip club looking at me.\"},{\"start_s\":10.16...<1267 chars>",
+     "annotations": [],
+     "logprobs": []
+    }
+   ],
+   "phase": "final_answer",
+   "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a2a56c-f582-7a50-a501-8b93f7986ee7",
+    "create_time": 1798071714.8902307,
+    "content_item_kinds": [
+     "unknown"
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "totalTokens": 1736,
+  "inputTokens": 1374,
+  "cachedInputTokens": 0,
+  "cacheWriteInputTokens": 0,
+  "outputTokens": 362,
+  "reasoningOutputTokens": 0
+ },
+ "status": "completed",
+ "duration_ms": 10420,
+ "user_items": [
+  {
+   "type": "text",
+   "text": "This is the full soundtrack of a short film. List every line of dialogue in order with its start time in seconds from the beginning of the clip, a short descrip...<208 chars>",
+   "text_elements": []
+  },
+  {
+   "type": "localAudio",
+   "path": "/tmp/listen/full/9c41e07a.wav"
+  }
+ ],
+ "wall_s": 11.69,
+ "answer": {
+  "lines": [
+   {
+    "start_s": 0,
+    "speaker": "Clear, mid-pitched male voice",
+    "words": "Clap."
+   },
+   {
+    "start_s": 3.52,
+    "speaker": "Clear, mid-pitched male voice, matter-of-fact",
+    "words": "You two are the only guys in a strip club looking at me."
+   },
+   {
+    "start_s": 10.16,
+    "speaker": "Deep, gravelly male voice",
+    "words": "You got the vault key?"
+   },
+   {
+    "start_s": 12.32,
+    "speaker": "Clear, mid-pitched male voice",
+    "words": "Key card."
+   },
+   {
+    "start_s": 13.44,
+    "speaker": "Clear, mid-pitched male voice",
+    "words": "Under my drink."
+   },
+   {
+    "start_s": 15.92,
+    "speaker": "Clear, mid-pitched male voice",
+    "words": "Wait for the drop."
+   },
+   {
+    "start_s": 18.48,
+    "speaker": "Low, smooth male voice, puzzled",
+    "words": "What drop?"
+   },
+   {
+    "start_s": 32.4,
+    "speaker": "Deep, gravelly male voice, emphatic",
+    "words": "Marv, tip her."
+   },
+   {
+    "start_s": 34.56,
+    "speaker": "Deep, gravelly male voice",
+    "words": "That drop just got us the key card."
+   },
+   {
+    "start_s": 37.04,
+    "speaker": "Low, smooth male voice, conversational",
+    "words": "She's doing a great job, but I'm on a budget."
+   },
+   {
+    "start_s": 47.28,
+    "speaker": "Low, smooth male voice, impressed",
+    "words": "Wow."
+   },
+   {
+    "start_s": 48.08,
+    "speaker": "Low, smooth male voice",
+    "words": "I mean, that was awesome."
+   },
+   {
+    "start_s": 52.08,
+    "speaker": "Low, smooth male voice, dry and firm",
+    "words": "I'm not paying for anyone's college tuition tonight."
+   }
+  ]
+ }
+}

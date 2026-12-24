@@ -1,0 +1,50 @@
+{
+ "run": "20261223T181654-af51",
+ "label": "speech",
+ "session": {
+  "login": "chatgptAuthTokens",
+  "plan": "prolite",
+  "requiresOpenaiAuth": true
+ },
+ "trials": 60,
+ "parallel": 4,
+ "effort": "medium",
+ "seconds": 120.6,
+ "limits_before": {
+  "codex": {
+   "primary": {
+    "usedPercent": 24,
+    "windowMins": 10080,
+    "resetsAt": 1798339328
+   },
+   "secondary": null
+  }
+ },
+ "limits_after": {
+  "codex": {
+   "primary": {
+    "usedPercent": 24,
+    "windowMins": 10080,
+    "resetsAt": 1798339328
+   },
+   "secondary": null
+  }
+ },
+ "tally": {
+  "inserted pause": "8/8",
+  "voice pitch A/B": "6/6",
+  "emphasised word": "3/6",
+  "glitch": "6/6",
+  "she's verbatim": "2/4",
+  "she's A/B directed": "4/4",
+  "she's A/B open": "0/2",
+  "sung or spoken": "4/4",
+  "held final vowel": "2/4",
+  "song A/B open": "2/2",
+  "natural pause": "4/4",
+  "pause A/B open": "2/2",
+  "identical pair": "3/3",
+  "supplied transcript": "2/2"
+ },
+ "stderr_errors": []
+}

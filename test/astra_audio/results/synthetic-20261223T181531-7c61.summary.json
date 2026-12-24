@@ -1,0 +1,41 @@
+{
+ "run": "20261223T181531-7c61",
+ "label": "synthetic",
+ "session": {
+  "login": "chatgptAuthTokens",
+  "plan": "prolite",
+  "requiresOpenaiAuth": true
+ },
+ "trials": 32,
+ "parallel": 4,
+ "effort": "medium",
+ "seconds": 69.9,
+ "limits_before": {
+  "codex": {
+   "primary": {
+    "usedPercent": 24,
+    "windowMins": 10080,
+    "resetsAt": 1798339328
+   },
+   "secondary": null
+  }
+ },
+ "limits_after": {
+  "codex": {
+   "primary": {
+    "usedPercent": 24,
+    "windowMins": 10080,
+    "resetsAt": 1798339328
+   },
+   "secondary": null
+  }
+ },
+ "tally": {
+  "pitch order": "7/8",
+  "beep count": "6/6",
+  "pitch contour": "6/6",
+  "gap position": "5/6",
+  "loudness": "6/6"
+ },
+ "stderr_errors": []
+}
