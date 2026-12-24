@@ -23,8 +23,8 @@
     "crack": [0.28, 0.152, 0.25, 1.06, -0.028, 0.035, 49],
     "lineUp": [0.901, 1.69, 2.09, 0.056, 1.425, 0.136, 42.9],
     "marvReady": {
-      "from": [0.122, 1.55, 1.49, -0.323, 1.407, -0.24, 39],
-      "to": [0.147, 1.55, 1.26, -0.323, 1.453, -0.24, 39]
+      "from": [0.685, 1.546, 1.315, -0.348, 1.407, -0.24, 39],
+      "to": [0.627, 1.55, 1.125, -0.335, 1.463, -0.24, 39]
     },
     "gusReady": [-0.172, 1.54, 1.93, 0.32, 1.44, 0.36, 39],
     "pocket": {
@@ -41,7 +41,11 @@
       "from": [0.105, 1.58, 1.04, -0.268, 1.603, -0.216, 28.9],
       "to": [0.047, 1.661, 0.83, -0.273, 1.648, -0.212, 24.6]
     },
-    "closer": [0.93, 1.627, 1.94, 0.05, 1.465, 0.142, 45.3]
+    "closer": [0.93, 1.627, 1.94, 0.05, 1.465, 0.142, 45.3],
+    "letGo": {
+      "from": [0.624, 1.55, 1.239, -0.341, 1.428, -0.24, 40],
+      "to": [0.223, 1.49, 1.305, -0.3, 1.36, -0.24, 40]
+    }
   },
   "shots": [
     { "id": "coupe", "at": 0, "visible": [], "camera": "plate", "set": "street" },
@@ -50,7 +54,7 @@
     { "id": "ready", "at": 93, "visible": [ "M" ], "camera": "marvReady", "set": "hall", "subtitles": 1040 },
     { "id": "whisper", "at": 133, "visible": [ "G" ], "camera": "gusReady", "set": "hall", "subtitles": 1040 },
     { "id": "buzz", "at": 215, "visible": [ "M", "G" ], "camera": "closer", "set": "hall", "subtitles": 1040 },
-    { "id": "release", "at": 265, "visible": [ "M" ], "camera": "marvReady", "set": "hall", "subtitles": 1040 },
+    { "id": "release", "at": 265, "visible": [ "M" ], "camera": "letGo", "set": "hall", "subtitles": 1040 },
     { "id": "warning", "at": 306, "visible": [ "G" ], "camera": "warning", "set": "hall", "subtitles": 922 },
     { "id": "pocket", "at": 361, "visible": [ "M" ], "camera": "pocket", "set": "hall", "subtitles": 1040 },
     { "id": "telephone", "at": 479, "visible": [ "B" ], "camera": "bob", "set": "room", "subtitles": 1040 },

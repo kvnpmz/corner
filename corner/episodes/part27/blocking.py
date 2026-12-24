@@ -135,7 +135,7 @@ def raised(p,k,f):
     Q=rx(3) @ rz(7+a) @ ry(-42) @ rz(90)
     R=mirror @ Q @ np.diag([1.,1.,-s])
     if k=="G":
-        W=p["origin"]+A([.206,.587+h,.284])
+        W=p["origin"]+A([.206,.587+h,.284+.017*pulse(f,935,977,1044,1069)])
     else:
         W=p["origin"]+A([-(.176+.053*fall+.046*sink),.608+h,
                           .295+.04*fall+.06*sink+.024*pulse(f,226,253,300,347)])
