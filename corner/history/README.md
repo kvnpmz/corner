@@ -12,8 +12,9 @@ Where to look things up about finished films. Nothing here tells you how to make
 | the exact code that made a film | the source commit on its card, from Part 17 on. `git show COMMIT:corner/engine/look.py` prints a file as it was |
 | the story notes written at the time | [Parts 20 to 25](continuity-20-25.md), [Parts 1 to 18](../films/series-state.md) and [the first guide](../../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md) |
 | where a path on an old card went | [index.json](index.json), which follows every move of Parts 1 to 18 |
+| something else that isn't where it was | [the lists of what was moved](../../archive/README.md#finding-something-that-moved) |
 
-Git keeps the movie, card and measurements. The archive is only on this computer, so it needs its own backup. A card proves which movie was delivered. It doesn't prove that the movie can be built again.
+Git keeps the movie, card and measurements. The archive is only on this computer, so it needs its own backup. From Part 26 on, a release also sets its scratch files aside in `discard/corner/partN/`, and no film needs them. A card proves which movie was delivered. It doesn't prove that the movie can be built again.
 
 ## What survives of each film
 

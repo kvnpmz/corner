@@ -8,8 +8,8 @@ Start with [The Corner](corner/README.md), the animated series in `/workspace/co
 | Making films | [Filmmaking](corner/FILMMAKING.md) · [The rules](corner/CONTRACT.md) · [Directing](corner/DIRECTING.md) · [Maintenance](corner/MAINTENANCE.md) |
 | Tools | [The corner command](tools/corner/README.md) · [The scene checker](tools/video_check.md) · [Everything installed](tools/) · [Code map](corner/REPO_MAP.txt) |
 | Research | [References](ref/) · [Style studies](test/README.md) |
-| Earlier work | [Archive](archive/README.md) · [Tactical films](archive/tactical/) |
+| Earlier work | [Archive](archive/README.md) · [Tactical films](archive/tactical/) · [Waiting to be deleted](discard/README.md) |
 
-Git keeps the finished films on this disk only. Keep a separate backup of the workspace, including the local media and the archive.
+Everything here exists on this computer only, even the finished films in Git. Keep a separate backup of the whole workspace.
 
 The workspace was reorganised in December 2026. The [plan](archive/FLATTEN_PLAN.md), the [report](archive/FLATTEN_REPORT.md) and its undo steps are in the archive.

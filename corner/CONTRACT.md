@@ -17,7 +17,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 ## Your workspace
 
 * Work only in `episodes/partN/`, where N is the number the owner gave the episode.
-* `engine/`, `kit/`, `library/`, `films/`, the archive and every other episode's folder are read-only. If something shared is broken and it blocks your film, tell the owner. Fixing it is [maintenance](MAINTENANCE.md), not production.
+* `engine/`, `kit/`, `library/`, `films/`, the archive, `discard/` and every other episode's folder are read-only. If something shared is broken and it blocks your film, tell the owner. Fixing it is [maintenance](MAINTENANCE.md), not production.
 * One session makes one episode. Other episodes can be in production at the same time, and no episode waits for another.
 * Nothing leaves this computer: no uploads, publishing, pushes or attachments. The one exception is listening. `corner listen`, and `corner review N` with `--listen` or `--ask`, may send audio that Corner made to OpenAI, up to and including a complete soundtrack. Third-party reference media always stays here.
 * Leave the generated files alone. [Directing](DIRECTING.md#files) says which they are.
@@ -51,7 +51,7 @@ Only the owner can take an approval back, and only while the film isn't in `film
 2. If it is interrupted, run the same command again. It carries on from where it stopped.
 3. Tell the owner where the film is, its SHA-256 and running time, and anything you still can't promise.
 
-A finished release has copied the approved movie to `films/partN.mp4` without changing a byte, added the movie's facts to its card, committed both with the check record, and moved the episode's folder to `archive/corner/partN/`. There is no guide to edit and nothing to commit by hand.
+A finished release has copied the approved movie to `films/partN.mp4` without changing a byte, added the movie's facts to its card, committed both with the check record, and moved the episode's folder to `archive/corner/partN/`. Scratch files are set aside in `discard/corner/partN/`, and nothing is deleted. There is no guide to edit and nothing to commit by hand.
 
 ## When something goes wrong
 

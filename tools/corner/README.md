@@ -88,7 +88,7 @@ Add `--sheet` for a numbered picture, `--crop X,Y,W,H` for a detail and `--page 
 
 It uses the ChatGPT sign-in that Codex already has and never opens or copies the login. Every question goes out in a new chat with no tools and no file names. All agents on this computer share three places at a time and one weekly allowance, which `week=` shows. Before anything is sent, a line says how many seconds of sound will go, and `sent=` repeats it at the end. Saved answers are in `.listening/`, and every question about a film in production is kept in its `checks/listening.jsonl`. Exit code 4 means nobody listened. No build, check or release depends on it. [How it was tested](../../corner/benchmarks/TOOLS-BASELINE.md) is on record.
 
-`corner evidence N` reports what was measured on a movie. `--packet` writes the review packet again. `--history` lists what every round of checks found, newest last. `--check-audio` tests loudness, peaks and sync. `--snapshot LABEL` saves the reports and `--archive-iteration LABEL` saves the movie, and neither overwrites an old label. `--check-delivery` and `--check-archive` test a released film.
+`corner evidence N` reports what was measured on a movie. `--packet` writes the review packet again. `--history` lists what every round of checks found, newest last, also for a released film. `--check-audio` tests loudness, peaks and sync. `--snapshot LABEL` saves the reports and `--archive-iteration LABEL` saves the movie, and neither overwrites an old label. `--check-delivery` and `--check-archive` test a released film.
 
 `corner ratchet N` measures a movie beside a released one. It uses the nearest earlier film whose record verifies and says which it chose. `--against M` picks another. It is information and never blocks a release.
 
@@ -124,9 +124,9 @@ The steps, and who may approve, are in [the rules](../../corner/CONTRACT.md#rele
 
 | Command | What it does |
 |---|---|
-| `corner gate N --sha SHA` | the last check before the owner sees the movie. It confirms the SHA-256, packet, notes and card, and that a release would work. It changes nothing |
+| `corner gate N --sha SHA` | the last check before the owner sees the movie. It confirms the SHA-256, packet, notes and card, and that a release would work. It also names a folder in `checks/` that would put more than 50 MB into the archive. It changes nothing |
 | `corner release N --preflight` | the same release checks, for a movie that isn't ready yet. It lists every repair and changes nothing |
-| `corner release N --sha SHA` | releases that exact file in five steps: approve, promote, verify, card and deliver. Repeat the same command after an interruption |
+| `corner release N --sha SHA` | releases that exact file in five steps: approve, promote, verify, card and deliver. Repeat the same command after an interruption. The end says how much went to the archive and how much was set aside in `discard/` |
 | `corner release N --status` | shows how far a release has come and how to go on |
 | `corner release N --withdraw --sha SHA` | takes back an approval, only when the owner says so and only until the film is in `films/`. It keeps the record and reopens the episode |
 

@@ -79,7 +79,7 @@ If your session runs as root, a file you write belongs to root until a Corner jo
 | every earlier review movie | `versions/`, named by SHA-256 |
 | comparison sheets and listening clips | `work/comparisons/` |
 
-A release empties `work/` and archives everything else. If you want to keep something from it, such as the first early cut, copy it into `checks/`.
+A release moves the folder to the archive and sets the scratch files aside in `discard/corner/partN/`: everything in `work/`, the posed models in `checks/poses/`, Python's caches and extra copies of the finished movie. If something in `work/` is worth keeping, such as the first early cut, copy it into `checks/` before the release. If a folder in `checks/` is over 50 MB, `gate` says so. Move trials nobody needs later to `work/`.
 
 `REPO_MAP.txt` in the project folder lists the functions all films share. `python3 -B repo_map.py N` prints that list with your own film's functions and line numbers added, and `corner inspect engine/FILE.py --symbol NAME` prints one function. Use them to look something up, not as reading.
 

@@ -116,10 +116,11 @@ These describe the past. They are worth reading to learn something and are never
 | [`benchmarks/`](benchmarks/BENCHMARKS.md) | production audits, tool measurements and the documentation audit |
 | `car/`, `evidence/` | workshop history of the car and the first films |
 | [`DIRECTING_TESTS.md`](../tools/corner/DIRECTING_TESTS.md), [`PRODUCTION_TESTS.md`](../tools/corner/PRODUCTION_TESTS.md), [`PLAN.md`](../tools/corner/PLAN.md) | how the production tools were tested and planned |
-| [`../archive/`](../archive/README.md) | everything else that is finished but worth keeping |
+| [`../archive/`](../archive/README.md) | how each film was made, older studies and projects, and the list of everything that was moved |
+| [`../discard/`](../discard/README.md) | leftovers that wait for the owner to delete them |
 | [`../test/`](../test/README.md) | experiments, one folder each |
 
-Don't delete historical material. If something looks useless, say so to the owner and let them decide.
+Never delete historical material, and never empty `discard/`. If something looks useless, tell the owner and let them decide.
 
 ## Measuring
 

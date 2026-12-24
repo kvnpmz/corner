@@ -14,7 +14,7 @@ This page explains how a film gets made, who decides what, and which document to
 4. **An agent makes the film**, usually in a new chat. It writes the script, tries several readings of each line, builds the scenes and gets to an **early cut**: the whole film with sound, small and rough. It watches that, fixes what is wrong, and then makes the **review movie** at full quality.
 5. **You watch the review movie.** The agent gives you the file, its running time, its fingerprint, what changed and what it could not judge. Then it stops and waits. A page called the **review packet** lists what the software measured, if you want to look.
 6. **You send notes, or you approve.** Notes can be as plain as "Marv is shaking a lot at the beginning." They lead to a new version with a new fingerprint. Your newest note replaces anything earlier that disagrees with it, including the brief.
-7. **The film is released.** The software confirms that it has the exact file you approved, puts it in `films/` with its record, and files the working material away. Nothing is uploaded. Posting it is up to you.
+7. **The film is released.** The software confirms that it has the exact file you approved, puts it in `films/` with its record, and files the working material away. Scratch files are set aside, and nothing is deleted. Nothing is uploaded either. Posting it is up to you.
 
 The **fingerprint** is a 64-character code worked out from the file itself, called a SHA-256. If one byte of the movie changes, the code changes. That is why approval names it: it leaves no doubt about which version you meant.
 
@@ -107,6 +107,7 @@ Agents read what their job needs.
 | [films/](films/) | Finished films, each with its card and check record |
 | `episodes/partN/` | A film being planned or made |
 | `../archive/corner/partN/` | The working material of a released film, including its subtitles as a separate text file |
+| [`../discard/`](../discard/README.md) | Scratch files and leftovers that could be deleted. Nothing empties it, so it waits for you to decide |
 | [library/](library/) | Shared cast, cars, textures and saved voice recordings |
 | [engine/](engine/) | The shared drawing, sound and checking code |
 | [reference/](reference/) | The approved example of the series look |
