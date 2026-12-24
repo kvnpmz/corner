@@ -1,5 +1,7 @@
 # Shared production checks on Four Stars
 
+> **A record of tests from December 2026.** The checks that run today are in [the command guide](README.md#checking).
+
 This exercise uses the released Part 17 as a read-only reference. The working project, film folder, copied assets, source archive, job locks, caches and logs are private to a temporary directory. Its new card is numbered 917. No approval, promotion, publication or shipping command runs. See [production hooks](../../corner/PRODUCTION.md) for the authoring contract and [the earlier directing and renderer tests](DIRECTING_TESTS.md) for the underlying playback work.
 
 ## What moved

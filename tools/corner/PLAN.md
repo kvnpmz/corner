@@ -1,5 +1,7 @@
 # The Corner production system: optimisation plan and implementation prompt
 
+> **A record, not an instruction.** This plan from 14 December 2026 has been carried out. Don't follow the steps below. Today's commands are in [the command guide](README.md).
+
 You are a fresh session. This file is your complete brief. It was produced on 2026-12-14 from a recall-based audit of how Parts 5 to 11 were made (Goose session DB, Codex ACP rollouts for every GPT-6.3 Astra session, the session-helper and session-reporter sessions, and the repository). The measured baseline is in `/workspace/tools/corner/baseline-2026-12-14.json` next to this file. Do not re-derive the evidence. Build on it.
 
 **Your scope in this session is Phases 0, 1 and 2 (section 6), then stop and report as section 11 specifies.** Phases 3 to 6 are the roadmap. Do not start them in this session.

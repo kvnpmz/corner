@@ -1,5 +1,7 @@
 # Directed playback decision and Four Stars rehearsal
 
+> **A record of tests from December 2026.** How to make a scene today is in [Directing](../../corner/DIRECTING.md).
+
 ## Decision
 
 A scene is authored in episode-local JSON. The engine expands compact actions and named objects into one validated timeline. Prep samples that timeline and writes the existing manifests, an additional silent-jaw track and a content receipt. Playback reads those exact bytes. The board API still resolves hypothetical event lists for retiming tests. An independent fresh conform during verification compares the outputs, cameras and loaded rows. This avoids the previous split between recorded cameras and a second live camera calculation.
