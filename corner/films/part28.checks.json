@@ -1,0 +1,280 @@
+{
+  "approval": {
+    "approved_sha256": "496bf7011d3b9e49381d01bcbb852babef18c4d11d09f419945fef9667444a21",
+    "candidate_sha256": "496bf7011d3b9e49381d01bcbb852babef18c4d11d09f419945fef9667444a21",
+    "candidate_sidecar_sha256": "38642ca5fed74b819580bec17b6193f9f406e72b7cdea79cee96efcf7d08b9ff",
+    "commit": "797899b0403b048e57db71735713a03c22e674e9",
+    "episode": 28
+  },
+  "checks": {
+    "across_cuts": [
+      "follow",
+      "too",
+      "case",
+      "jesus"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 251938,
+    "brightest": 466,
+    "bytes": 18500276,
+    "camera_frames": 1568,
+    "cast": {
+      "C": "Delia",
+      "G": "javert",
+      "M": "jean"
+    },
+    "darkest": 1525,
+    "decoded_samples_including_padding": 2508800,
+    "duplicate_frames": [],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 52.266666666666666,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part28.mp4",
+    "frames": 1568,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.9,
+    "intentional_holds": [
+      {
+        "end": 471,
+        "shot": "evidence",
+        "start": 409,
+        "why": "Hold on the single roast potato while Marv names the piece of evidence. Claire will have to look at it too."
+      }
+    ],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.37,
+      1.2,
+      3.7
+    ],
+    "min_std_any_frame": 23.368165881890796,
+    "mix_samples_per_channel": 2508800,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        0,
+        130
+      ],
+      [
+        204,
+        269
+      ],
+      [
+        283,
+        296
+      ],
+      [
+        332,
+        368
+      ],
+      [
+        384,
+        409
+      ],
+      [
+        454,
+        503
+      ],
+      [
+        528,
+        544
+      ],
+      [
+        571,
+        604
+      ],
+      [
+        664,
+        700
+      ],
+      [
+        724,
+        757
+      ],
+      [
+        852,
+        908
+      ],
+      [
+        1025,
+        1136
+      ],
+      [
+        1157,
+        1191
+      ],
+      [
+        1259,
+        1311
+      ],
+      [
+        1345,
+        1356
+      ],
+      [
+        1403,
+        1463
+      ],
+      [
+        1508,
+        1568
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          845,
+          23.368165881890796
+        ],
+        [
+          425,
+          61.9292770115797
+        ]
+      ],
+      "mean": [
+        [
+          1525,
+          48.27114946889226
+        ],
+        [
+          466,
+          90.0466878742515
+        ]
+      ],
+      "motion": [
+        [
+          432,
+          0.0002619760479041916
+        ],
+        [
+          1518,
+          21.286001517450682
+        ]
+      ],
+      "near_black": [
+        [
+          1,
+          0.0
+        ],
+        [
+          705,
+          0.00041699905721952283
+        ]
+      ],
+      "near_white": [
+        [
+          35,
+          0.0
+        ],
+        [
+          1312,
+          0.022904302670623145
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "follow",
+      "potato",
+      "too",
+      "all",
+      "case",
+      "jesus"
+    ],
+    "onscreen_curves": [
+      "M",
+      "G",
+      "F",
+      "C",
+      "D"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "496bf7011d3b9e49381d01bcbb852babef18c4d11d09f419945fef9667444a21",
+    "shots": 27,
+    "silent_shots": [
+      "offer",
+      "thanks",
+      "welcome",
+      "fork",
+      "pair",
+      "caught",
+      "yield",
+      "nearly",
+      "hush",
+      "pan",
+      "gift"
+    ],
+    "status": "pass",
+    "still_ranges": [
+      [
+        409,
+        462
+      ]
+    ],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.9999035587107276,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 207424
+      },
+      {
+        "correlation": 0.999574637632751,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1215808
+      },
+      {
+        "correlation": 0.9997422571026675,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 2176192
+      }
+    ],
+    "track_seconds": {
+      "audio": 52.266,
+      "file": 52.266667,
+      "video": 52.266667
+    },
+    "true_peak_dBTP": -3.7,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 10.03,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 16,
+    "zero_motion_noncut_frames": 0
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 28,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 28,
+  "manifest_sha256": "24205ee71a35d3caec3b7889272dd37bb645507d18206bbb5e6c12f4f6888634",
+  "render": {
+    "frames": 1568,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "496bf7011d3b9e49381d01bcbb852babef18c4d11d09f419945fef9667444a21",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-24T19:02:07Z",
+    "checks": 11,
+    "master_sha256": "496bf7011d3b9e49381d01bcbb852babef18c4d11d09f419945fef9667444a21",
+    "status": "ok"
+  }
+}
