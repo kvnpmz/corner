@@ -19,14 +19,14 @@ When instructions disagree, the owner's latest message comes first, then the epi
 * Work only in `episodes/partN/`, where N is the number the owner gave the episode.
 * `engine/`, `kit/`, `library/`, `films/`, the archive and every other episode's folder are read-only. If something shared is broken and it blocks your film, tell the owner. Fixing it is [maintenance](MAINTENANCE.md), not production.
 * One session makes one episode. Other episodes can be in production at the same time, and no episode waits for another.
-* Nothing leaves this computer: no uploads, publishing, pushes or attachments. The one exception is listening. `corner listen` and `corner review N --listen` may send audio that Corner made to OpenAI, up to and including a complete soundtrack. Third-party reference media always stays here.
+* Nothing leaves this computer: no uploads, publishing, pushes or attachments. The one exception is listening. `corner listen`, and `corner review N` with `--listen` or `--ask`, may send audio that Corner made to OpenAI, up to and including a complete soundtrack. Third-party reference media always stays here.
 * Leave the generated files alone. [Directing](DIRECTING.md#files) says which they are.
 
 ## Before the owner sees a movie
 
 The review movie is the full-quality film you ask the owner to approve. Get there on your own. Don't stop for approval of a plan, a script, the voices or an early cut.
 
-1. Build it with `corner prepare N --candidate` and wait for `RESULT ok`. That one command also runs every automatic check and writes the **review packet**, `checks/review-packet.md`. The packet says what was measured, what changed since the last cut, which lines to listen to, what the checks never looked at and how earlier problems ended.
+1. Build it with `corner prepare N --candidate` and wait for `RESULT ok`. That one command also runs every automatic check and writes the **review packet**, `checks/review-packet.md`. The packet says what was measured, what changed since the last cut, which lines to listen to, what the listener said, what the checks never looked at and how earlier problems ended.
 2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as your tools allow.
 3. Write down what you saw and heard, what you fixed and what you couldn't judge. It goes in `checks/review-notes.txt`, under the heading Corner has added for this movie. Notes about an earlier version don't count.
 4. Finish the film's card, `EPISODE.md`. [Directing](DIRECTING.md#the-films-card) shows the format.
@@ -72,6 +72,7 @@ A finished release has copied the approved movie to `films/partN.mp4` without ch
 | costumes and shoes are checked on every frame, along with every pair of things you asked it to keep apart | whether a hand really holds a prop you never told it about |
 | every spoken line has its subtitle in the picture, in the script's exact words and in time with the voice | whether the text hides a hand or a prop that matters |
 | every line is transcribed, and suspicious ones are listed | whether a line sounds human or well acted |
+| sound goes to the listener only when an agent asks, and reference footage is refused | whether the listener is right |
 | the released file is the approved file, byte for byte | whether the owner likes it |
 
 Passing every check means the movie is sound. It doesn't mean the movie is good.

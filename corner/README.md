@@ -58,7 +58,7 @@ When a film is ready to watch, you get a message like this one.
 
 ## What nobody can promise
 
-Checks can't tell whether a film is funny, whether a performance feels right or whether a story makes sense. Agents mostly judge movement from frames, which is weaker than watching it at normal speed. They judge sound from measurements, a transcription and a model that can listen, which is useful advice and still not your ears. The last look and listen is yours.
+Checks can't tell whether a film is funny, whether a performance feels right or whether a story makes sense. Agents mostly judge movement from frames, which is weaker than watching it at normal speed. They judge sound from measurements, a transcription and a model at OpenAI that can listen to what Corner made. That is useful advice and still not your ears. The last look and listen is yours.
 
 ## Several films at once
 

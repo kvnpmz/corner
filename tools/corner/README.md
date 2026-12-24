@@ -80,13 +80,13 @@ A build reuses finished work whose inputs haven't changed, so repeating one is s
 | `--changes --compare previous` | what differs from the last saved review movie, or from a movie you name |
 | `--contacts --events FILE` | moments you list as `[{"id": "touch", "frame": 12}]` |
 | `--speech` | suspicious lines and long pauses as clips, on a page to open in a browser |
-| `--line ID` | one line, flagged or not |
+| `--line ID,ID` | the lines you name, flagged or not |
 
-Add `--sheet` for a numbered picture, `--crop X,Y,W,H` for a detail and `--page 2` for the next twelve frames. `--listen` adds the listener's advice to `--speech` and `--line`.
+Add `--sheet` for a numbered picture, `--crop X,Y,W,H` for a detail and `--page 2` for the next twelve frames. `--listen` adds the listener's advice to `--speech` and `--line`, and `--ask "QUESTION"` puts a question of your own to each line you name.
 
-`corner listen FILE... --ask "Which recording...?"` plays sound to a model that can hear it. Any file FFmpeg can read will do, and `FILE@12:14.5` takes a part of it, in seconds. One question can hold up to six clips and three minutes. `--choices sung,spoken` asks about one recording with fixed answers, `--effort` is `low`, `medium` or `high`, and `--fresh` ignores saved answers. [How to ask, and how far to trust it](../../corner/DIRECTING.md#listen-to-it) is in Directing.
+`corner listen FILE... --ask "Which recording...?"` plays sound to a model that can hear it. Any file FFmpeg can read will do, and `FILE@12:14.5` takes a part of it, in seconds. One question can hold up to six clips and three minutes. `--choices sung,spoken` asks about one recording with fixed answers, `--effort` is `low`, `medium` or `high`, and `--fresh` ignores saved answers. Reference footage is always refused. `--ours` says that Corner made a file whose place doesn't show it, such as one in `/tmp`. [How to ask, and how far to trust it](../../corner/DIRECTING.md#listen-to-it) is in Directing.
 
-It uses the ChatGPT sign-in that Codex already has and never opens or copies the login. Every question goes out in a new chat with no tools and no file names. All agents on this computer share three places at a time and one weekly allowance, which `week=` shows. Saved answers are in `.listening/`. Exit code 4 means nobody listened. No build, check or release depends on it. [How it was tested](../../corner/benchmarks/TOOLS-BASELINE.md) is on record.
+It uses the ChatGPT sign-in that Codex already has and never opens or copies the login. Every question goes out in a new chat with no tools and no file names. All agents on this computer share three places at a time and one weekly allowance, which `week=` shows. Before anything is sent, a line says how many seconds of sound will go, and `sent=` repeats it at the end. Saved answers are in `.listening/`, and every question about a film in production is kept in its `checks/listening.jsonl`. Exit code 4 means nobody listened. No build, check or release depends on it. [How it was tested](../../corner/benchmarks/TOOLS-BASELINE.md) is on record.
 
 `corner evidence N` reports what was measured on a movie. `--packet` writes the review packet again. `--history` lists what every round of checks found, newest last. `--check-audio` tests loudness, peaks and sync. `--snapshot LABEL` saves the reports and `--archive-iteration LABEL` saves the movie, and neither overwrites an old label. `--check-delivery` and `--check-archive` test a released film.
 

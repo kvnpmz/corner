@@ -391,28 +391,34 @@ There are three different tools here, and only one of them hears.
 **The listener** (GPT-6.3 Astra) hears the recording. Its answers are advice, and it's as useful for a sung note, a prop sound or a whole soundtrack as for speech.
 
 ```sh
-corner listen old.wav new.wav --ask "Which recording ends more like ee than oo?"
-corner listen take.wav --ask "Is this sung or spoken?" --choices sung,spoken
+# Two readings of one line. The first number counts from zero, like "pick".
+corner listen episodes/partN/checks/night/0-minutes.wav episodes/partN/checks/night/1-minutes.wav --ask "Which recording pauses longer after the word said?"
+
 corner listen episodes/partN/candidate.mp4 --ask "Where does the music make a line hard to follow? Give times."
-corner listen episodes/partN/candidate.mp4@12:14.5 --ask "Is there a click or a dropout?"
-corner review N --speech --listen
-corner review N --line minutes --listen
+corner listen episodes/partN/candidate.mp4@12:14.5 --ask "Is there a click or a dropout?" --choices yes,no
+corner review N --speech --listen                # every suspicious line, with Corner's own questions
+corner review N --line minutes,moved --listen    # the same for lines you choose
+corner review N --line moved --ask "Which word is hardest to make out?"
 ```
 
 * **Compare when you can.** "Which of these two…" is far more reliable than "is this good?" Two takes are played in both orders, and you only get a verdict if the answers agree.
 * **Ask one narrow question** and don't hint at the answer you hope for. Asked about one clip alone, the listener tends to hear the word it expects, so a clipped "she's" or a sung "you" that drifts to "ee" can slip past. Play it beside a clean take.
-* **Check important lines even if nothing was flagged.** `review --speech --listen` sends only the suspicious lines. If there are none, nothing was heard. `--line ID` works for any line.
+* **Check important lines even if nothing was flagged.** `--speech` sends only the suspicious lines. If there are none, nothing was heard. `--line` takes any lines you name.
 * **Leave a quarter of a second around a word** you cut out. A hard edge sounds like a fault.
 * It takes up to six clips and three minutes in one question.
 
 | What you see | What it means |
 |---|---|
-| a verdict or a description | the clip was heard. `reused` counts answers saved from the same question about the same sound, and `--fresh` asks again |
+| a verdict or a description | the clip was heard. `reused` counts saved answers to the same question about the same sound, which send nothing. `--fresh` asks again |
 | `no audible difference`, `inconclusive` or `cannot tell` | it was heard and the question isn't settled. Don't report it as a pass |
 | `identical samples` | the files are the same, so nothing was asked |
 | exit code 4, or `Listening unavailable` in a review | nobody listened. The command can still finish, so say so in your notes |
 
-Everything is sent in mono, so it can't judge left and right, and one good answer never certifies the whole mix. It is weak at judging acting, taste and whether a voice sounds natural. Those are the owner's. Send only sound that Corner made.
+**What it can't do.** Everything is sent in mono, so it can't judge left and right, and one good answer never certifies the whole mix. It is weak at judging acting, taste and whether a voice sounds natural. Those are the owner's.
+
+**What you may send.** Only sound that Corner made. Clips from a finished film, an episode's folder, an archived episode or the saved voices need nothing extra, and reference footage is always refused. The command can't tell who made anything else, such as a test line in `/tmp` or a file in `media/`. Add `--ours` if Corner made it, and never for anybody else's sound. Each command says how much it is about to send, and no build or check ever sends anything.
+
+**What is kept.** Every question about your film goes on record with the exact file it was about. The review packet lists the ones about the review movie under "What the listener said": which answers are new or saved, which left the question open, when nobody could listen, and which lines nobody asked about by name. An answer about an earlier cut doesn't carry over, so ask about the review movie too. The packet updates itself, so you can still do that after `gate`.
 
 **The meters** (`corner evidence N --check-audio`) prove loudness, headroom and sync, and nothing about how it sounds.
 
