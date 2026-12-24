@@ -32,17 +32,18 @@ corner build N workprint        # the early cut: the whole film, small, with sou
 # Watch it, fix what's wrong and go round again.
 
 corner prepare N --candidate    # the review movie, with every check
+corner gate N --sha SHA         # is it ready for the owner?
 ```
 
 This is the usual order, not a one-way street. Test a risky moment before the script is finished if that's the question that matters. `build N approve` locks voice takes only. It is your decision, and it has nothing to do with the owner's approval of the film.
 
-After a change to a line, record and lock it again with `voices`, `takes` and `approve`. After a change to the scene, set or sound, preview the shot you touched. Then use `corner prepare N --candidate` for the next review movie. It commits only your episode's own files, and it needs an early cut to exist first.
+After a change to a line, record and lock it again with `voices`, `takes` and `approve`. After a change to the scene, set or sound, preview the shot you touched. Then use `corner prepare N --candidate` for the next review movie. It commits only your episode's own files, and it needs an early cut to exist first. What to do between the review movie and `gate` is in [the rules](CONTRACT.md#before-the-owner-sees-a-movie).
 
 **Long jobs.** A command waits up to four minutes and then reports `state=running`. Run exactly the same command again to keep waiting. The work carries on in between and never starts twice. If your own tools stop a command sooner than that, add `--wait 120` or `--detach`. There's no need to poll with `sleep` or read the logs.
 
 **Results.** The last line always starts with `RESULT` and says `ok`, `fail`, `refused` or `error`. Exit code 0 is fine, 1 means something you built or checked failed, 2 means the command was mistyped, 3 means a safeguard refused and 4 means something is missing on this computer. `corner help COMMAND` shows examples, and `--json` gives the full details of any command.
 
-**Losing your place.** `corner status N` says where the episode stands and what comes next. `--resume` adds the files, shot names, flagged lines and your latest notes, for a session that was interrupted.
+**Losing your place.** `corner status N` says where the episode stands and names the next step. `--resume` adds the files, shot names, flagged lines and your latest notes, for a session that was interrupted.
 
 ## Files
 
@@ -59,7 +60,8 @@ Everything lives in `episodes/partN/`.
 | `craft.py`, `preflight.py`, `test_*.py` | optional [extra checks](#extra-checks), and settings for things you do on purpose |
 | `characters/` | optional [new characters](#adding-a-character) |
 | `media/`, `assets.json` | optional files only this film uses, and shared vehicles it borrows |
-| `checks/review-notes.txt`, `checks/guide-draft.md` | your notes, and [the film's card](#the-films-card) |
+| `EPISODE.md` | [the film's card](#the-films-card) |
+| `checks/review-notes.txt` | what you saw and heard in each review movie, under the heading Corner adds for it |
 
 You may also add extra reviews to `release.toml`, declare reusable tests in `verify-inputs.toml` and change `proof.py`, a small contact-sheet tool.
 
@@ -72,6 +74,7 @@ If your session runs as root, the owner can't change the files you create. Hand 
 | previews of a shot or gesture | `work/detail/` |
 | the early cut | `work/early/night/workprint.mp4` |
 | the review movie and its SHA-256 | `candidate.mp4` and `candidate.sha256` |
+| what was measured on it, what changed and what is still open | the review packet, `checks/review-packet.md` |
 | every earlier review movie | `versions/`, named by SHA-256 |
 | comparison sheets and listening clips | `work/comparisons/` |
 
@@ -84,9 +87,12 @@ Write `SCRIPT.md` as a screenplay in any form you like. Each spoken cue gets a l
 ```markdown
 **M / minutes** It said four minutes.
 **G / adopted** We live here now.
+**D / moved** Stop's moved, gentlemen.
 ```
 
-`M` is Marv and `G` is Gus. `C` (Claire) and `F` (Nell) are ready to use from earlier films. Anyone else needs [an entry of their own](#adding-a-character), even if they're only heard. The words after the second `**` become the subtitle, so they must be exactly what the audience hears.
+`M` is Marv and `G` is Gus. `C` (Claire) and `F` (Nell) are ready to use from earlier films. Anyone else needs [an entry of their own](#adding-a-character), even if they're only heard, like the driver `D` here. The words after the second `**` become the subtitle, so they must be exactly what the audience hears.
+
+The examples from here to [Sound](#sound) are one tiny film. Together they run as written, so you can copy them to get started.
 
 `voices.json` says how each line should be spoken.
 
@@ -101,12 +107,13 @@ Write `SCRIPT.md` as a screenplay in any form you like. Each spoken cue gets a l
       "pick": 1,
       "why": "The pause after said makes the number sound like evidence"
     },
-    "adopted": {"gap": 24, "direction": "Calm, already at home", "pick": 0, "why": "No drop at the end"}
+    "adopted": {"gap": 40, "direction": "Calm, already at home", "pick": 0, "why": "No drop at the end"},
+    "moved": {"gap": 20, "direction": "Flat, through a bus speaker", "pick": 0, "why": "Sounds bored"}
   }
 }
 ```
 
-* **`voices`** gives a Phonon voice to everyone except Marv and Gus, whose voices are fixed. `/workspace/tools/phonon/say --list` describes all of them.
+* **`voices`** gives a Phonon voice to everyone in the cast except Marv and Gus, whose voices are fixed. `/workspace/tools/phonon/say --list` describes all of them.
 * **`reads`** are the wordings to try, at least two. Spelling and punctuation steer the delivery, and the subtitle still shows the script. Leave `reads` out to get two takes of the line as written. A read can also be an object with `delivery` (the wording), `tag` (a new tag makes a fresh take), `voice` (another Phonon voice) or `repair`.
 * **Timing** is one of `gap` (frames after the previous line ends), `at` (an exact frame) or `sample` (an exact sound sample). Lines may only overlap if the later one says `"overlap": true`, and never for the same speaker.
 * **`pick`** counts from zero, and `why` is your reason.
@@ -133,10 +140,10 @@ A film without speech sets `"silent": true` with empty `lines`.
 {
   "version": 1,
   "title": "Late Bus",
-  "end": "line.adopted.end+45",
-  "actors": {"M": {}, "G": {"tempo": 0.9}},
+  "end": "line.moved.end+45",
+  "actors": {"M": {}, "G": {"tempo": 0.9}, "D": {}},
   "cameras": {
-    "bench": [0, 1.2, 3.1, 0, 0.95, 0, 34],
+    "bench": [0, 1.2, 3.7, 0, 0.9, 0, 34],
     "gus": {"from": [0.5, 1.3, 1.6, 0.35, 1.15, 0, 30],
             "to": [0.4, 1.3, 1.3, 0.35, 1.15, 0, 30], "curve": "ease"}
   },
@@ -158,7 +165,7 @@ A film without speech sets `"silent": true` with empty `lines`.
 
 **Time.** A time is a frame number or a place in the film, such as `line.minutes.end-4`. You can point at the `start` or `end` of a line, a shot or a cue, and at the `peak` of a cue, plus or minus some frames. Tie a cut to a word this way and it follows the word when a take changes length.
 
-**Actors.** Everyone who speaks or appears is listed. `tempo` speeds up or slows down all of an actor's gestures, `strength` scales them and `rest` sets a pose they keep, such as `{"rest": {"yaw": -8}}`.
+**Actors.** Everyone who speaks or appears is listed, even if they're only heard. `tempo` speeds up or slows down all of an actor's gestures, `strength` scales them and `rest` sets a pose they keep, such as `{"rest": {"yaw": -8}}`.
 
 **Cameras.** A camera is seven numbers: where it stands (x, y, z), what it looks at (x, y, z) and its vertical angle of view in degrees. A smaller angle is a longer lens. Give `from` and `to` for a move, with `"curve": "linear"` for a steady one. Write `"python"` for a camera that needs code and return `eye, aim, angle` from `blocking.camera(frame, shot)`.
 
@@ -180,7 +187,7 @@ A film without speech sets `"silent": true` with empty `lines`.
 
 Any gesture except `phrase` also takes `rise`, `hold` and `fall` in frames. Every gesture takes `strength`. `"hold": "end"` keeps the pose to the end of the film. Angles are in degrees, and face values run from 0 to 1. Two gestures can't move the same part at the same moment unless the later one says `"blend": "add"`.
 
-`corner direct N check` tests the file without writing anything. `corner direct N shot ID` and `actor ID` show what happens in one shot or to one person.
+Once the takes are locked, `corner direct N check` tests the file without writing anything. `corner direct N shot ID` and `actor ID` show what happens in one shot or to one person.
 
 ## Movement
 
@@ -192,15 +199,20 @@ from math import sin, tau
 
 from directions import COLUMNS
 
-SEATS = {"M": -0.35, "G": 0.35}
+SEATS = {"M": -0.29, "G": 0.29}
+
+
+def inputs():
+    return ["library/vehicles/pink_coupe/v1/actors.glsl"]    # paints the men, see staging.py
 
 
 def base(actor, frame, events, speech):
     row = dict.fromkeys(COLUMNS, 0.0)
-    x = SEATS[actor]
-    breath = sin(tau * frame / (118 if actor == "M" else 131))
-    row.update(x=x, y=0.554, seat=1, bx=-2 + 0.5 * breath, lcurl=0.3, rcurl=0.3,
-               lx=x + 0.16, rx=x - 0.16, ly=0.62, ry=0.62, lz=0.3, rz=0.3)
+    if actor in SEATS:    # the driver is only heard
+        x = SEATS[actor]
+        breath = sin(tau * frame / (118 if actor == "M" else 131))
+        row.update(x=x, y=0.554, seat=1, bx=-2 + 1.4 * breath, pitch=breath, lcurl=0.3, rcurl=0.3,
+                   lx=x + 0.16, rx=x - 0.16, ly=0.62, ry=0.62, lz=0.3, rz=0.3)
     return list(row.values())
 ```
 
@@ -216,7 +228,7 @@ def base(actor, frame, events, speech):
 | `walk step` | which foot is lifted and how far apart the feet are |
 | `cradle load` | arms carrying someone or something, from Part 16 |
 
-Give the same answer for the same frame every time, and don't write files from a hook. If your movement reads a file, list its path in `inputs()` in `blocking.py` or `craft.py`, so a change to it is noticed.
+Give the same answer for the same frame every time, and don't write files from a hook. If the scene reads a shared file, list its path in `inputs()` in `blocking.py` or `craft.py`, as above, so a change to it is noticed.
 
 For hands, seats, wheels and walking, start from the [ready-made pieces](#ready-made-pieces). `staging.pose(actor, frame)` is the place to solve arms and legs. Begin it from `play.row(actor, frame)`, which includes the silent mouth, and return a finished pose.
 
@@ -226,12 +238,21 @@ For hands, seats, wheels and walking, start from the [ready-made pieces](#ready-
 
 ```python
 """staging.py"""
+from pathlib import Path
+
 import look
 import play
-from ensemble import men
+from ensemble import men, tux
 from model import Mesh
 
 palette = men    # keeps the painted character maps between renders
+PEOPLE = Path("library/vehicles/pink_coupe/v1/actors.glsl")
+PAINT = """
+int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
+    if (id >= 10 && id < 30) return seated(id, c, n, v, loc);
+    return 0;
+}
+"""
 
 
 def stop():
@@ -242,30 +263,54 @@ def stop():
     return m
 
 
+def fit(k, man):
+    if k == "G":
+        man.design.update(crown=None, tie=None)
+
+
+def details(k, batch, pose):
+    if k == "M":
+        tux.earpiece(batch, pose)
+
+
 def stage(width, samples):
     global scope, walls
-    scope = look.Look(width, samples=samples, samplers=men.SAMPLERS)
+    scope = look.Look(width, samples=samples, samplers=men.SAMPLERS,
+                      episode=PEOPLE.read_text() + PAINT, once=samples == 4)
     men.upload(scope)
-    walls = {"draws": scope.upload(stop().pack())}
+    walls = {"draws": scope.upload(stop().pack()), "uniforms": {"cabin": 0}}
     return scope
+
+
+def prepare(f, batch_type=Mesh):
+    layers = []
+    for k in play.cut[f]["visible"]:
+        pose, batch = play.person(k, f, batch_type)
+        layers.append({"mesh": batch.pack(), "bind": play.cast[k].bind,
+                       "uniforms": {"cabin": 2, "artist": "MG".index(k), "anchor": pose["S"],
+                                    "speech": float(pose["talk"])}})
+    return layers
 
 
 def draw(f, layers, *, readback=None):
     return scope.render([walls, *layers], play.lenses[f], readback=readback)
 ```
 
+**Keep `PEOPLE` and the four `uniforms`.** Marv's and Gus's faces and clothes are painted by `actors.glsl`, which sits with the pink coupe but is needed without it too. If the `episode` code doesn't send materials 10 to 29 to `seated`, they come out in glowing false colours. `artist` is 0 for Marv, 1 for Gus and 2 or more for anyone else. `anchor` and `speech` place the light on the chest and shade the open mouth. `cabin` is 2 for people and 0 for the set.
+
 The player builds the visible actors on several processor cores and hands them to `draw` as layers. Create the graphics context inside `stage`, never on import, and pass `readback` through to the last render.
 
-| Optional function | Use it to |
+| Function | Use it to |
 |---|---|
+| `stage`, `draw` | set up once, and draw a frame. Every film needs both |
+| `prepare(f, batch_type)` | build everything that moves: the people, and any props as extra layers |
 | `pose(k, f)` | solve hands, feet and seats for one actor |
-| `fit(k, man)` | change an actor's design once, such as removing a hat or tie |
+| `fit(k, man)` | change an actor's design once. Gus's original outfit has a paper crown and a tie, which recent films take off |
 | `details(k, batch, pose)` | add something worn or held, such as an earpiece |
-| `prepare(f, batch_type)` | build extra moving layers, such as props. Return a list of layers and call `play.person(k, f, batch_type)` for each actor |
 
 A layer is a dictionary with `mesh` (a packed `Mesh`) or `draws` (already uploaded), plus optional `bind` for maps and `uniforms` for the shader. `play.cut[f]` is the current shot, `play.lenses[f]` its camera and `play.events` the spoken lines. Don't retime shots or move cameras in staging. Change `cues.json` instead.
 
-**Light and materials.** Surfaces use the painted look in `engine/light.glsl`. A film can paint its own materials by passing shader code as `look.Look(..., episode=text)`. The code defines `int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc)` for material numbers of 10 and above or −10 and below. [Part 22's `window.glsl`](../archive/corner/part22/window.glsl) is a short example.
+**Light and materials.** Surfaces use the painted look in `engine/light.glsl`. To light a place your own way or paint new materials, add to the `episode` function. It handles material numbers of 10 and above or −10 and below, and a surface gets its number from `spec` when you draw it. [Part 22's `window.glsl`](../archive/corner/part22/window.glsl) lights three rooms this way.
 
 **Before the sound exists**, `corner direct N compile` and then `corner direct N rehearse 0,14,55` draw up to twelve frames so you can judge a pose or a camera.
 
@@ -323,7 +368,7 @@ The early cut is 360 pixels wide, without smoothing. Judge story, timing, stagin
 
 A sheet holds twelve frames, and `--page 2` shows the next twelve. It can't show movement, so for a gesture that matters look at consecutive frames too.
 
-`corner evidence N --check-audio` prints the measured loudness, peaks and sync of the review movie. `corner ratchet N` measures it beside a released film and says which one it chose. Neither says whether the film is good.
+The review packet, `checks/review-packet.md`, puts everything measured on the review movie on one page. `corner evidence N --packet` writes it again. `corner evidence N --check-audio` prints the measured loudness, peaks and sync. `corner ratchet N` measures it beside a released film and says which one it chose. Neither says whether the film is good.
 
 ## Listen to it
 
@@ -388,24 +433,18 @@ If you declare a crossing for a held prop, give it a small grip depth instead of
 
 ## The film's card
 
-Write the card in `checks/guide-draft.md` when you have a review movie. It's filed beside the finished film and is what people and planners read later, so describe what the audience sees.
+`EPISODE.md` is the film's card. `corner fork N` starts it for you. It stays with the finished film, and people and planners read it later, so describe what the audience sees.
 
 ```markdown
 # Part 26 • The Corner • Late Bus
-Master • films/part26.mp4
-SHA-256 • <the full SHA-256 of the review movie>
-Source commit • SOURCE_COMMIT
-Script • ../archive/corner/part26/SCRIPT.md
-Frames • 1650 at 30 fps
-Duration • 0:55.000
-Cast • Marv (M, Pocket jean), Gus (G, Pocket javert), the driver (D, Phonon Delia, heard only).
-Wardrobe • Marv wears a navy raincoat. Gus wears plum check over cream.
+Story • Two men wait so long for a bus that they move in. Then they hear that the stop has moved.
+Cast • Marv (M, Pocket jean), Gus (G, Pocket javert) and the driver (D, Phonon Delia, heard only).
+Wardrobe • Marv wears his midnight-blue tuxedo and earpiece. Gus wears plum check over cream.
+Ending • Neither man gets up.
 Setting • A bus stop at dusk. Original score "Four Minutes".
-Ending • Gus hangs a picture on the shelter wall. Marv straightens it. Cut on the bus driving past.
-Continuity • Standalone. The bus never stops for them.
 ```
 
-Use one fact per line and at most fifteen lines. The fields above must all be there except `Setting`, and you may add your own. Leave `SOURCE_COMMIT` as it is, because release fills in the commit, the frames and the duration.
+The title, `Story`, `Cast`, `Wardrobe` and `Ending` are required. Add up to four facts of your own, one to a line. At release Corner adds the movie's path, SHA-256, source commit, script, frames and running time, so don't type those.
 
 ## Ready-made pieces
 
@@ -437,13 +476,13 @@ Put a module in `characters/` and name it in `craft.CAST` before you generate vo
 | [`part19/characters/market.py`](../archive/corner/part19/characters/market.py) | a florist with a fringe, an apron and rolled sleeves |
 | [`part24/characters/house.py`](../archive/corner/part24/characters/house.py) | two different people from one module |
 
-Someone who is only heard still needs an entry. Borrow an existing one in `craft.py` and give it a number of its own:
+Someone who is only heard still needs an entry. Borrow an existing one in `craft.py` and give it a number of its own. This is the driver from the examples above:
 
 ```python
-from ensemble import men, women
+from ensemble import men, tux, women
 
 men.SEED.setdefault("D", 1806)
-CAST = {"D": women}
+CAST = {"M": tux, "D": women}
 ```
 
 After designing a face, check it in motion and in the film's own light, not only in a still.

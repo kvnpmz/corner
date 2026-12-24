@@ -250,12 +250,3 @@ The owner describes what they noticed. Your job is to find what caused it, which
 * The newest note wins, even over something the brief fixed. Update the script so the files agree with the film.
 * If a note can't be done, or would break something else, say so and offer the closest thing that works.
 * Show the same moment before and after.
-
-## Continuity facts
-
-This block is a release record. It is here only because the release tool still looks for it, and new episodes don't continue from it.
-
-Latest release • Part 25, "Feel the Burn" • [card](films/part25.md) • script `../archive/corner/part25/SCRIPT.md`
-Master SHA-256 `a787c7ea1349f59d22b1d614afa2f6327761a4e50055c6e1f80571ebde1c71de`
-
-Earlier story notes are in [the history folder](history/README.md).

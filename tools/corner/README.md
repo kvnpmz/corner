@@ -24,7 +24,6 @@ N is the episode number. M is another one.
 | 2 | the command was mistyped or a number is missing |
 | 3 | a safeguard refused |
 | 4 | something is missing on this computer, or a service is down |
-| 10 | `release` is waiting for you to finish the film's record |
 
 **Long jobs.** `prepare`, `build`, `direct`, `check` and `verify` run in the background and wait up to 240 seconds for the result. `--wait SECONDS` changes that, up to 280, and `--detach` returns at once. If a job is still running, the same command with the same options joins it again and never starts a second copy. Only one job at a time can write to an episode. Different episodes can run side by side.
 
@@ -41,7 +40,7 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | `corner prompt produce N` | prints the message that starts production, once the brief is finished |
 | `corner prompt iterate N --notes "..."` | prints a message for another round. `--notes @FILE` reads the notes from a file |
 | `corner prompt release N --sha SHA` | prints the approval for the owner to send. Printing it approves nothing |
-| `corner fork N` | claims the episode and installs its starter files. It keeps the brief, needs no earlier film, finishes an interrupted start and puts back a lost starter file. `--from M` also lists the extra checks Part M used and copies nothing |
+| `corner fork N` | claims the episode and installs its starter files, including a card with the brief's title. It keeps the brief, needs no earlier film, finishes an interrupted start and puts back a lost starter file. `--from M` also lists the extra checks Part M used and copies nothing |
 | `corner new N` | the same as `fork N` |
 | `corner status [N]` | where an episode stands and what comes next. `--brief` is three lines. `--resume` adds files, shot names, flagged lines and recent notes. `--watch SECONDS` waits for a change |
 
@@ -60,7 +59,7 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | `corner direct actions` | lists the gestures |
 | `corner prepare N` | commits the episode's own sources, assembles everything and commits the result. Work, checks, sound and media stay out of Git |
 | `corner build N workprint` | the early cut |
-| `corner prepare N --candidate` | prepares, renders the review movie and runs every check |
+| `corner prepare N --candidate` | prepares, renders the review movie, runs every check and writes the review packet |
 | `corner build N look` | renders the whole film at full size as a test, without making it the review movie |
 | `corner build N models` | tests posed figures in Blender |
 
@@ -89,7 +88,7 @@ Add `--sheet` for a numbered picture, `--crop X,Y,W,H` for a detail and `--page 
 
 It uses the ChatGPT sign-in that Codex already has and never opens or copies the login. Every question goes out in a new chat with no tools and no file names. All agents on this computer share three places at a time and one weekly allowance, which `week=` shows. Saved answers are in `.listening/`. Exit code 4 means nobody listened. No build, check or release depends on it. [How it was tested](../../corner/benchmarks/TOOLS-BASELINE.md) is on record.
 
-`corner evidence N` reports what was measured on a movie. `--check-audio` tests loudness, peaks and sync. `--snapshot LABEL` saves the reports and `--archive-iteration LABEL` saves the movie, and neither overwrites an old label. `--check-delivery` and `--check-archive` test a released film.
+`corner evidence N` reports what was measured on a movie. `--packet` writes the review packet again. `--check-audio` tests loudness, peaks and sync. `--snapshot LABEL` saves the reports and `--archive-iteration LABEL` saves the movie, and neither overwrites an old label. `--check-delivery` and `--check-archive` test a released film.
 
 `corner ratchet N` measures a movie beside a released one. It uses the nearest earlier film whose record verifies and says which it chose. `--against M` picks another. It is information and never blocks a release.
 
@@ -125,9 +124,9 @@ The steps, and who may approve, are in [the rules](../../corner/CONTRACT.md#rele
 
 | Command | What it does |
 |---|---|
-| `corner release N --preflight` | looks for anything that would stop the release and prints the repair. It changes nothing |
-| `corner gate N --sha SHA` | confirms that SHA names the current review movie. It changes nothing |
-| `corner release N --sha SHA` | releases that exact file. Repeat the same command after an interruption |
+| `corner gate N --sha SHA` | the last check before the owner sees the movie. It confirms the SHA-256, packet, notes and card, and that a release would work. It changes nothing |
+| `corner release N --preflight` | the same release checks, for a movie that isn't ready yet. It lists every repair and changes nothing |
+| `corner release N --sha SHA` | releases that exact file in five steps: approve, promote, verify, card and deliver. Repeat the same command after an interruption |
 | `corner release N --status` | shows how far a release has come |
 
 ## Getting unstuck

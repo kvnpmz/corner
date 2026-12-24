@@ -12,7 +12,7 @@ This page explains how a film gets made, who decides what, and which document to
 2. **You get a short interview.** One easy question at a time, only about creative choices.
 3. **The brief is saved.** It records what you fixed, what is open and what still needs testing. The planner shows you the creative part in chat. If something is wrong, just say so. There is nothing to approve yet.
 4. **An agent makes the film**, usually in a new chat. It writes the script, tries several readings of each line, builds the scenes and gets to an **early cut**: the whole film with sound, small and rough. It watches that, fixes what is wrong, and then makes the **review movie** at full quality.
-5. **You watch the review movie.** The agent gives you the file, its running time, its fingerprint, what changed and what it could not judge. Then it stops and waits.
+5. **You watch the review movie.** The agent gives you the file, its running time, its fingerprint, what changed and what it could not judge. Then it stops and waits. A page called the **review packet** lists what the software measured, if you want to look.
 6. **You send notes, or you approve.** Notes can be as plain as "Marv is shaking a lot at the beginning." They lead to a new version with a new fingerprint. Your newest note replaces anything earlier that disagrees with it, including the brief.
 7. **The film is released.** The software confirms that it has the exact file you approved, puts it in `films/` with its record, and files the working material away. Nothing is uploaded. Posting it is up to you.
 
@@ -82,9 +82,10 @@ Agents read what their job needs.
 | Review movie, or candidate | The full-quality film waiting for your decision |
 | Fingerprint, or SHA-256 | The code that identifies one exact file |
 | Master | A film you approved, in `films/` |
-| Card | A short record of a film: cast, clothes, ending, length and fingerprint |
+| Review packet | A page Corner writes about one exact movie: what was measured, what changed and what is still open. It is `checks/review-packet.md` in the episode's folder |
+| Card | A short record of a film: story, cast, clothes, ending, length and fingerprint |
 | Stems | The separate layers of sound: speech, background, effects and music |
-| Preflight and gate | Two automatic checks just before you are asked to approve |
+| Gate | The last automatic check before you are asked to approve |
 | Hook | A small piece of code an episode can add where the shared system leaves room for it |
 | Tier 1 and Tier 2 | Names in older notes. Tier 1 is everything up to the review movie. Tier 2 is the release |
 

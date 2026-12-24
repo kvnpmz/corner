@@ -25,13 +25,12 @@ When instructions disagree, the owner's latest message comes first, then the epi
 
 The review movie is the full-quality film you ask the owner to approve. Get there on your own. Don't stop for approval of a plan, a script, the voices or an early cut.
 
-1. Build it with `corner prepare N --candidate` and wait for `RESULT ok`. That one command also runs every automatic check.
+1. Build it with `corner prepare N --candidate` and wait for `RESULT ok`. That one command also runs every automatic check and writes the **review packet**, `checks/review-packet.md`. The packet says what was measured, what changed since the last cut, which lines to listen to and what the checks never looked at.
 2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as your tools allow.
-3. Write `checks/review-notes.txt`: what you watched and heard, what you fixed and what you couldn't judge.
-4. Write `checks/guide-draft.md`, the card that is filed beside the finished film. [Directing](DIRECTING.md#the-films-card) shows the format.
-5. Run `corner release N --preflight` and fix whatever it reports.
-6. Run `corner gate N --sha SHA` with the full SHA-256 from `candidate.sha256`.
-7. Show the owner the movie's path, its full SHA-256, its running time, what changed since they last looked and what you couldn't judge. Then stop.
+3. Write down what you saw and heard, what you fixed and what you couldn't judge. It goes in `checks/review-notes.txt`, under the heading Corner has added for this movie. Notes about an earlier version don't count.
+4. Finish the film's card, `EPISODE.md`. [Directing](DIRECTING.md#the-films-card) shows the format.
+5. Run `corner gate N --sha SHA` with the full SHA-256 of the movie. It changes nothing. It confirms that the movie, packet, notes and card belong together and that a release would work, or it names the repair.
+6. Show the owner the movie's path, its full SHA-256, its running time, what changed since they last looked, what is still open and what you couldn't judge. Then stop.
 
 ## Approval
 
@@ -45,20 +44,18 @@ An approved movie is frozen. Never re-encode, trim or repair it, even to fix a m
 
 ## Release
 
-1. Run `corner gate N --sha SHA` with the SHA-256 from the owner's message. If it doesn't match the movie, stop and tell the owner.
-2. Run `corner release N --sha SHA`. It checks everything again and copies the approved movie to `films/partN.mp4` without changing a byte.
-3. If it stops with exit code 10, it is waiting for you to finish the film's record. Do what its message says, then run the same command again. [Current limits](#current-limits) explains what it wants today.
-4. If it is interrupted, run the same command again. It carries on from where it stopped.
-5. Tell the owner where the film is, its SHA-256 and running time, and anything you still can't promise.
+1. Run `corner release N --sha SHA` with the SHA-256 from the owner's message. It refuses any other movie. If that happens, stop and tell the owner.
+2. If it is interrupted, run the same command again. It carries on from where it stopped.
+3. Tell the owner where the film is, its SHA-256 and running time, and anything you still can't promise.
 
-A finished release has committed the movie, its card and its check record to `films/`, and moved the episode's folder to `archive/corner/partN/`.
+A finished release has copied the approved movie to `films/partN.mp4` without changing a byte, added the movie's facts to its card, committed both with the check record, and moved the episode's folder to `archive/corner/partN/`. There is no guide to edit and nothing to commit by hand.
 
 ## When something goes wrong
 
 * **Run the same command again.** It rejoins a job that is still running, and it reuses finished work that is still valid.
-* **If you lost your place**, `corner status N --resume` shows where the episode stands and what comes next.
+* **If you lost your place**, `corner status N --resume` shows where the episode stands. `corner status N` always names the next step.
 * **If you don't understand an error**, `corner explain "the message"` gives the cause and the repair for a known failure.
-* **Fix the cause.** Don't edit receipts, SHA-256 files, approvals or release records by hand, and don't skip or loosen a check to get past it.
+* **Fix the cause.** Don't edit receipts, SHA-256 files, the review packet, approvals or release records by hand, and don't skip or loosen a check to get past it.
 * **Don't make the film worse to please a check.** Some checks have a setting that says "this is on purpose", listed under [extra checks](DIRECTING.md#extra-checks). If there isn't one, tell the owner what the check wants and what it would cost the film.
 * **Stop and tell the owner** if the approved SHA-256 doesn't match, if something the brief names is missing, or if the film is blocked by something you aren't allowed to change.
 
@@ -80,6 +77,5 @@ Passing every check means the movie is sound. It doesn't mean the movie is good.
 These are gaps in today's tools, not rules about filmmaking. Each one leaves this page when it is fixed.
 
 * **The opening.** The final check still demands a formula the owner has dropped. The first line must be a single word that starts on the first frame, nothing else may be heard for the first two seconds, and the film needs at least two lines. Choose the opening your story needs. If the check refuses it, tell the owner instead of bending the film.
-* **Stillness.** The final check fails any shot in which nothing visible changes for ten frames in a row. Something small and true will satisfy it, such as breath, a flicker of light or a curtain. Don't add a camera move only for this.
+* **Stillness.** The early cut and the review movie both fail if almost nothing in the picture changes for ten frames in a row. Breathing alone can be too small to count in a wide shot. Something small and true will satisfy it, such as changing light, a curtain or a passer-by. Don't add a camera move only for this.
 * **Subtitles.** The movie doesn't have them in the picture yet. They come out as a separate file, `candidate.srt`. Tell the owner that when you show the review movie.
-* **The release record.** Release stops with exit code 10 until the "Continuity facts" section at the end of `FILMMAKING.md` names this film's part number, SHA-256 and script path, and the card is complete. Update that section, commit only `FILMMAKING.md` and run the release command again.
