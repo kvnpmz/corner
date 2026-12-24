@@ -15,6 +15,7 @@ import traceback
 import numpy as np
 
 from directions import COLUMNS, animate, camera_frames, index, read, require, resolve
+from film_length import check_length
 import sound
 import subtitles
 
@@ -239,6 +240,7 @@ def load():
         require(receipt["outputs"].get(name) == digest(raw), name, hint)
         if name.endswith(".json"):
             data[path.stem] = json.loads(raw)
+    check_length(data["shots"]["frames"])
     data["beats"] = receipt["beats"]
     return data
 

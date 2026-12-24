@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import motion
+from film_length import FPS, EditBoundsError, check_length
 from gestures import SPEECH, channels, fields, number, require, samples, timing
 import subtitles
 
@@ -65,11 +66,15 @@ def declared_hold(key, shot):
     return hold["why"].strip(), hold.get("from", f"shot.{key}.start"), hold.get("to", f"shot.{key}.end")
 
 
-class EditBoundsError(ValueError):
-    """A timing change crossed a fixed cut or the limits of the scene."""
-
-
 def resolve(scene, events, columns=COLUMNS):
+    """Resolve the complete edit before sampling cameras, gestures or sound."""
+    plan = resolve_scene(scene, events, columns)
+    check_length(plan[0]["frames"])
+    return plan
+
+
+def resolve_scene(scene, events, columns=COLUMNS):
+    """Resolve the timing graph, also used for short, synthetic scene trials."""
     fields(scene, "version title end actors cameras shots actions subtitles", "scene")
     require(type(scene.get("version")) is int and scene["version"] == 1, "scene", "use version 1")
     actors, cameras = scene.get("actors"), scene.get("cameras")
@@ -142,14 +147,12 @@ def resolve(scene, events, columns=COLUMNS):
     for name in graph:
         frame(name)
     n = marks["end"]
-    if not 0 < n <= 1800:
-        raise EditBoundsError("end: finish within 1..1800 frames")
     for k, e in lines.items():
         if e["end"] > n:
             raise EditBoundsError(f"{k}: include the speaker and cover the whole take")
         require(identifier(e.get("speaker")) and e["speaker"] in actors, k,
                 "include the speaker and cover the whole take")
-    board = dict(title=scene.get("title", ""), fps=30, rate=48000, frames=n, shots=[])
+    board = dict(title=scene.get("title", ""), fps=FPS, rate=48000, frames=n, shots=[])
     for k, shot in shots.items():
         a, b = marks[f"shot.{k}.start"], marks[f"shot.{k}.end"]
         if not (0 <= a < b <= n and (board["shots"] or a == 0)):

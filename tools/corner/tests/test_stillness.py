@@ -176,7 +176,7 @@ class Holds(unittest.TestCase):
                      shots=[dict(id="ask", at=0, camera="wide", visible=["A"]),
                             dict(id="wait", at="line.say.end+5", camera="wide", visible=["A"], **hold)])
         events = [dict(id="say", speaker="A", start=0, end=20, startSample=0, endSample=32000, samples=32000)]
-        return directions.resolve(scene, events)[0]["shots"]
+        return directions.resolve_scene(scene, events)[0]["shots"]
 
     def test_a_reason_is_enough(self):
         self.assertNotIn("hold", self.board()[1])

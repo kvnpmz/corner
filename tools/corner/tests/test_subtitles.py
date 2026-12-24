@@ -232,11 +232,11 @@ class Place(unittest.TestCase):
         scene = dict(version=1, end=40, actors={"M": {}}, cameras={"wide": [0, 1.2, 4, 0, 1, 0, 34]}, actions=[],
                      shots=[dict(id="a", at=0, visible=["M"], camera="wide", subtitles="high"),
                             dict(id="b", at=20, visible=["M"], camera="wide")], subtitles={})
-        board = directions.resolve(scene, [])[0]["shots"]
+        board = directions.resolve_scene(scene, [])[0]["shots"]
         self.assertEqual((board[0]["subtitles"], "subtitles" in board[1]), (330, False))
         scene["shots"][1]["subtitles"] = "top"
         with self.assertRaisesRegex(ValueError, "b subtitles"):
-            directions.resolve(scene, [])
+            directions.resolve_scene(scene, [])
 
 
 class Faces(unittest.TestCase):
