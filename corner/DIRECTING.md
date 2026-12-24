@@ -92,7 +92,7 @@ Write `SCRIPT.md` as a screenplay in any form you like. Each spoken cue gets a l
 
 `M` is Marv and `G` is Gus. `C` (Claire) and `F` (Nell) are ready to use from earlier films. Anyone else needs [an entry of their own](#adding-a-character), even if they're only heard, like the driver `D` here. The words after the second `**` become the subtitle, so they must be exactly what the audience hears.
 
-The examples from here to [Sound](#sound) are one tiny film. Together they run as written, so you can copy them to get started.
+The examples from here to [Sound](#sound), with the `craft.py` lines under [Adding a character](#adding-a-character), are one tiny film. Together they run as written, so you can copy them to get started.
 
 `voices.json` says how each line should be spoken.
 
@@ -305,7 +305,7 @@ The player builds the visible actors on several processor cores and hands them t
 | `stage`, `draw` | set up once, and draw a frame. Every film needs both |
 | `prepare(f, batch_type)` | build everything that moves: the people, and any props as extra layers |
 | `pose(k, f)` | solve hands, feet and seats for one actor |
-| `fit(k, man)` | change an actor's design once. Gus's original outfit has a paper crown and a tie, which recent films take off |
+| `fit(k, man)` | change an actor's design once. Gus's original outfit has a crown and a tie, which recent films take off |
 | `details(k, batch, pose)` | add something worn or held, such as an earpiece |
 
 A layer is a dictionary with `mesh` (a packed `Mesh`) or `draws` (already uploaded), plus optional `bind` for maps and `uniforms` for the shader. `play.cut[f]` is the current shot, `play.lenses[f]` its camera and `play.events` the spoken lines. Don't retime shots or move cameras in staging. Change `cues.json` instead.
@@ -455,7 +455,7 @@ These live in `engine/` and are safe to use from any episode. Read the few lines
 | **Marv's midnight-blue tuxedo** | `CAST = {"M": tux}` from `ensemble`. `tux.earpiece(batch, pose)` adds the earpiece in `staging.details` |
 | **Hands** | `ensemble.hands` has named shapes: `rest`, `loose`, `flat`, `two`, `pinch`, `hold`, `cup`, `type`, `offer`, `wheel`, `lap` and `fist`. `touching` aims a fingertip at a point, `repose` re-solves the arm, `grip` tells you where the hand really ended up and `wrap` keeps skin outside a handle |
 | **Sitting at a table** | `ensemble.furniture.hooks(pose, table, seat)`, with a `Surface(x, z, width, depth, height)` for each, before the actor is built. They must face +Z |
-| **The pink coupe** | put `{"pink_coupe": "v1"}` in `assets.json` and import `pink_coupe`. `Controls` steers, rolls and opens the doors. `through_glass(..., readback=readback)` draws people behind the windscreen |
+| **The pink coupe** | put `{"pink_coupe": "v1"}` in `assets.json` and import `pink_coupe`. In `stage`, use `samplers=pink_coupe.SAMPLERS` and `episode=pink_coupe.shader()`, which paints the men too, and add `pink_coupe.upload(scope)`. `Controls` steers, rolls and opens the doors. `through_glass(..., readback=readback)` draws people behind the windscreen |
 | **Riding in it** | `pink_coupe.fittings.ride(frame, driver=True)` seats a live actor with hands on the wheel. `belt`, `wipers` and `ticket` add the fittings. Draw the car with `cast=""` |
 | **Marv's pistol** | `marv_pistol` is a painted close-up. `pistol_aim.place` points it, and `check_insert` proves that the line of fire is clear |
 | **Footsteps** | `footsteps.contacts({actor: walk_values})` finds the landing frames, and `footsteps.shoe(rng, actor)` makes one step. Give `frequency` in Hz for a new actor |
