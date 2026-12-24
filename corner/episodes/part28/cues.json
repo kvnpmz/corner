@@ -300,7 +300,8 @@
       ],
       "camera": "spud",
       "set": "Christmas supper",
-      "subtitles": 255
+      "subtitles": 255,
+      "hold": "Hold on the single roast potato while Marv names the piece of evidence. Claire will have to look at it too."
     },
     {
       "id": "caught",
