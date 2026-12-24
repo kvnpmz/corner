@@ -137,7 +137,7 @@ A film without speech sets `"silent": true` with empty `lines`. It still needs `
 
 ## The scene file
 
-`cues.json` holds the cast, the cameras, the cuts and the gestures. Frames start at 0, there are 30 a second, and every end is exclusive.
+`cues.json` holds the cast, the cameras, the cuts and the gestures. Frames start at 0 and there are 30 a second. An end is the first frame that no longer belongs: a shot from 0 to 60 shows frames 0 to 59, and frame 60 is already the next shot.
 
 ```json
 {
