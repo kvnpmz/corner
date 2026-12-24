@@ -8,7 +8,7 @@ int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         if(id==11 && artist==1)c*=vec3(1.39,1.33,1.24);
         return mat;
     }
-    if(id==-11 || id==-12){
+    if(id==-11 || id==-12 || id==-18 || id<=-81){
         float k=max(0.,dot(n,normalize(vec3(-.64,.645,.42))));
         float sun=smoothstep(-1.,1.,pos.y+pos.x*.57+1.25*sin(pos.z*.482)-.63);
         c*=(vec3(.53,.54,.64)+vec3(.65,.52,.32)*(.25+.75*k)*sun);

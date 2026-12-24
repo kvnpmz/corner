@@ -2,7 +2,6 @@
 from pink_coupe.cabin import FLOOR as FOOTWELL
 
 HIDDEN={
-    'twins':'The emphasis is on the cases beneath Marv’s face, with the back of Gus’s head entering.',
     'spin':'Hands and lock.',
     'miss':'Macro of the dial and catch.',
     'last':'Both latches, with his hands.',
@@ -17,4 +16,87 @@ def floor(k,f,xyz):
     return FOOTWELL if f>=1155 else 0.
 
 MATCH=[0,13,32,55,95,157,192,253,275,323,420,441,447,470,484,551,601,631,
-       728,820,930,931,970,1025,1066,1115,1154,1155,1190,1222,1336,1397,1467]
+       728,820,930,931,970,1025,1066,1115,1154,1155,1189,1190,1222,1311,1353,1423]
+
+def repair(key,name,raw):
+    # Cut only the centres of the two silent intervals, preserving the consonants
+    # of the original Javert take and leaving space for the ignition to turn over.
+    import numpy as np
+    assert (key,name)==('hours','meter')
+    x=raw.copy()
+    for a,b in [(150,169),(66,91)]:
+        i,j=a*1600,b*1600
+        assert abs(x[i:j]).max()<.003
+        x=np.r_[x[:i],x[j:]]
+        x[i-96:i]*=np.linspace(1.,0.,96)
+        x[i:i+96]*=np.linspace(0.,1.,96)
+    return x
+
+def crossings(f,people):
+    """Check the actual skinned hand meshes against the objects they touch."""
+    from model import Mesh,rx
+    import mesh_checks
+    import cases as c
+    import play
+    def lid(second=False):
+        m=Mesh()
+        angle=rx(-c.lid(f))
+        with m.at(c.at(f,[0,.093,-.15],second),c.TILT@angle):
+            m.box([0,.044,.15],[.432,.02,.3],'995132')
+            m.box([0,.054,.15],[.414,.004,.279],'ba774a')
+        return m
+    if f<53:
+        yield 'Marv hands',mesh_checks.hands(people['M'][1],play.cast['M']),'near lid',lid(),.003
+        yield 'Marv hands',mesh_checks.hands(people['M'][1],play.cast['M']),'far lid',lid(True),.003
+    if 'G' not in people:
+        return
+    pose,m=people['G']
+    fingers=mesh_checks.hands(m,play.cast['G'])
+    if f<53 or 567<=f<617 or 1136<=f<1155:
+        yield 'Gus hands',fingers,'near lid',lid(),.004
+    if 180<=f<515:
+        head=m.batches[play.cast['G'].design['maps']['head']][0]
+        yield 'Gus face',head,'near lid',lid()
+    if 991<=f<1041 or 1088<=f<1124:
+        bottle=Mesh()
+        with bottle.at(c.CASE,c.TILT):
+            c.bottle(bottle,f,True,False)
+        yield 'Gus grip',fingers,'lotion',bottle,.002
+
+def check(play):
+    import numpy as np
+    from model import A
+    import look, cases as c, blocking as b, subtitles
+    line={ev['id']:ev for ev in play.events}
+    shots={s['id']:s['start'] for s in play.shots}
+    captions=subtitles.read((play.HERE/'candidate.srt').read_text())
+    assert shots['owner']==next(t['start'] for t in captions if t['text']=='your case.')
+    # Either out of the frustum or on the blind side of the leather end panel.
+    for f,(eye,aim,angle) in enumerate(play.lenses[:shots['owner']]):
+        if eye[0]<=c.CASE[0]+.2231:
+            continue
+        vp=look.view(eye,aim,angle,9/16)[0]
+        corners=A([vp@np.r_[c.at(f,[.2231,y,z]),1.] for y in (.02,.072) for z in (-.076,.076)])
+        assert any(np.all(s*corners[:,axis]>corners[:,3]) for s in (-1,1) for axis in (0,1,2)),f
+    assert not any(line['cheat']['end']<=t<line['seven']['start'] for t in c.TICKS)
+    assert c.catch(441,1)>50 and c.catch(448,1)==0
+    assert line['two']['start']<c.BACK<min(c.CLICKS)<max(c.CLICKS)<line['one']['start']
+    assert c.step(420)-c.step(474)==1 and all(c.catch(490,j)>140 for j in [0,1])
+    assert c.lid(560)==0 and c.lid(630)>90 and c.lid(c.SNAP)==0
+    assert c.raised(1024)==1 and c.raised(1115)==0
+    assert c.SNAP==shots['wheel'] and 150<=b.PLATE-line['reply']['end']<=240
+    assert shots['drive']==b.PLATE and line['hours']['start']-b.PLATE>=30
+    assert captions[-2]['start']==b.AWAY and captions[-3]['start']<b.IGNITION<b.AWAY
+    assert all(b.travel(f)==0 for f in range(b.PLATE,b.AWAY+1))
+    assert b.travel(b.AWAY+1)>0 and b.travel(play.N-1)>7
+    assert not any(e['start']>=line['reply']['end'] and e['end']<=line['hours']['start'] for e in play.events)
+
+def check_stems(events,stems):
+    from cases import TICKS,BACK,CLICKS,SNAP
+    import blocking as b
+    import numpy as np
+    fx=stems['foley']
+    for f in [13,32,*TICKS,447,BACK,*CLICKS,SNAP,b.IGNITION]:
+        assert np.std(fx[f*1600:(f+1)*1600])>.001,f
+    assert not stems['dialogue'][949*1600:1222*1600].any()
+    assert not stems['music'].any()

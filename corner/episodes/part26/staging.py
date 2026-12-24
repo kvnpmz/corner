@@ -11,6 +11,7 @@ import cases as c
 from cases import at, e, bump, TILT
 import blocking as b
 import rue
+import street_life
 
 palette=men
 ROOT=Path(__file__).parent
@@ -26,8 +27,8 @@ def marv(p,f):
     for side,s in (('L',1),('R',-1)):
         other=s==-1
         let=e(f,44,81) if other else e(f,107,144)
-        target=at(f,[.08,.174,0],other)
-        tip=hands.touching(side,target,[.1,-1,.62*s],TILT@A([-1,.29,0]),-Y,'flat','palm')
+        target=at(f,[.08,.178,0],other)
+        tip=hands.touching(side,target,[.1,-1,.62*s],TILT@A([-1,.25,0]),TILT@rx(13*s)@(-Y),'flat','palm')
         arms[side]=hands.blend(tip,(let,hands.hang(p,s),[.035,.16,.02*s]))
     return hands.repose(p,arms)
 
@@ -39,11 +40,11 @@ def gus(p,f):
     if f<142:
         land=bump(f,24,42,50)+bump(f,50,56,70)
         l=hands.blend(l,(bump(f,8,36,134) if f<36 else 1-e(f,74,134),
-                         tap([-.118,.22-.058*land,.051]),[-.05,.23,0]))
+                         tap([-.118,.22-.064*land,.051]),[-.05,.23,0]))
     if 140<f<541:
         weight=e(f,142,188)-e(f,470,488)
         trail=sum(bump(f,t-5,t,t+4) for t in c.TICKS)-bump(f,c.BACK-6,c.BACK,c.BACK+5)
-        roll=hands.touching('L',at(f,[-.03,.068-.019*trail,.192]),[-1.,.55,-.9],
+        roll=hands.touching('L',at(f,[-.03,.068-.019*trail,.194]),[-1.,.55,-.9],
                             [.87,-.39,-.66],[0,-1,-.2],'two','index')
         l=hands.blend(l,(weight,roll,[-.06,.128,0]))
         flick=c.catch(f,1) if f<461 else 0
@@ -52,15 +53,54 @@ def gus(p,f):
         r=hands.blend(r,(e(f,410,430)-e(f,445,466),t,[.11,.045,.05]))
     if f>=538:
         angle=rx(-c.lid(f))
-        pos=A([0,.093,-.15])+angle@[-.17,.026,.297]
+        pos=A([0,.093,-.15])+angle@[-.218,.031,.303]
         lift=hands.touching('L',at(f,pos),g, [.4,.12,-1.], [.95,-.28,.18],'hold','pinch')
         l=hands.blend(l,(e(f,540,574)-e(f,615,656),lift,[-.063,.153,0]))
-        grab=hands.spec(at(f,c.vial(f)+[-.052,.062,.080]),[-.75,-.18,.71],TILT@A([.04,-.08,-1]),-Y,'hold')
+        grab=hands.spec(at(f,c.vial(f)+[-.047,.079,.057]),[-.75,-.18,.71],TILT@A([.04,-.08,-1]),-Y,'hold')
         l=hands.blend(l,(e(f,978,999)-e(f,1118,1132),grab,[-.066,.136,0]))
-        shut=hands.touching('R',at(f,A([0,.093,-.15])+angle@[.158,.076,.264]),[.99,-.12,.51],
-                           TILT@angle@A([-.46,0.,-1.]),TILT@angle@(-Y),'flat','palm')
-        r=hands.blend(r,(e(f,1095,1136),shut,[.14,.16,0]))
+        shut=hands.touching('R',at(f,A([0,.093,-.15])+angle@[.143,.087,.261]),[1.,.28,.42],
+                           TILT@angle@A([-.406,.248,-1.]),TILT@angle@(-Y),'flat','palm')
+        r=hands.blend(r,(e(f,1096,1136),shut,[.2,.215,0]))
     return hands.repose(p,{'L':l,'R':r})
+
+def contact(k,f,side,q):
+    # The flattened pad of a finger is the contact point, not its last bone.
+    if f>=b.DRIVER:
+        return
+    other=k=='M' and side=='R'
+    origin=at(f,O,other)
+    h=(q-origin)@TILT
+    if k=='M' and f<=(62 if other else 120):
+        h[:,1]=np.maximum(.148,h[:,1])
+    elif k=='G' and side=='L' and 26<=f<=83:
+        h[:,1]=np.maximum(.150,h[:,1])
+    elif k=='G' and side=='L' and 545<=f<=651:
+        pivot=A([0,.093,-.15])
+        R=rx(-c.lid(f))
+        lid=(h-pivot)@R
+        # Curl over the leather-bound left end of the lid.
+        edge=(lid[:,2]>.0)&(lid[:,2]<.305)&(lid[:,1]<.059)&(lid[:,1]>-.015)
+        lid[edge,0]=np.minimum(lid[edge,0],-.217)
+        h=pivot+lid@R.T
+    elif k=='G' and side=='L' and 980<=f<=1134:
+        # Thumb opposes the fingers across the diameter. Lift together.
+        thumb,faces=hands.hand_data(side)
+        w=e(f,984,999)-e(f,1116,1128)
+        h[:,2]+=.046*thumb*w
+        h[:,1]=np.maximum(.091,h[:,1])
+        offset=c.vial(f)
+        yz=h[:,1:]-offset[1:]
+        h[:,1:]=hands.wrap(yz,faces,.0348)+offset[1:]
+    elif k=='G' and side=='R' and 1127<=f<1155:
+        R=rx(-c.lid(f))
+        pivot=A([0,.093,-.15])
+        lid=(h-pivot)@R
+        mask=(lid[:,2]<.307)&(lid[:,0]<.22)
+        lid[mask,1]=np.maximum(.057,lid[mask,1])
+        h=pivot+lid@R.T
+    else:
+        return
+    q[:]=origin+h@TILT.T
 
 def pose(k,f):
     row=dict(zip(play.columns,play.row(k,f)))
@@ -68,6 +108,7 @@ def pose(k,f):
         return fittings.ride(f,driver=k=='M',channels={name:row[name] for name in
                        ('bx','yaw','pitch','blink','gazeX','gazeY','jaw','fric','wide','round')})
     p=hands.body(row,f)
+    p['touch']=lambda side,q:contact(k,f,side,q)
     return (marv if k=='M' else gus)(p,f)
 
 def details(k,m,p):
@@ -125,6 +166,12 @@ def prepare(f,batch_type=Mesh):
         m=batch_type()
         c.luggage(m,f)
         layers.append(dict(mesh=m.pack(),uniforms=dict(cabin=0)))
+    if f>=b.PLATE:
+        m=batch_type()
+        street_life.walker(m,2,f-b.AWAY,[3.05,.01,17.4],180,period=34)
+        street_life.walker(m,4,f-b.AWAY,[2.65,.01,19.6],180,period=36)
+        street_life.walker(m,6,f-b.AWAY,[-4.14,.01,13.8],0,period=29)
+        layers.append(dict(mesh=m.pack(),uniforms=dict(cabin=0)))
     return layers
 
 def stage(width,samples):
@@ -135,6 +182,7 @@ def stage(width,samples):
     men.upload(scope)
     c.ink(scope)
     rue.textures(scope)
+    street_life.upload(scope)
     def static(m):
         return dict(draws=scope.upload(m.pack()),uniforms=dict(cabin=0,coupeTransmission=0.))
     town=static(rue.set_mesh())

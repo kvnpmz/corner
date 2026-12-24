@@ -149,10 +149,14 @@
       "reads": [
         "Boss makes a dollar, I make a dime. That's why I crank it on company time.",
         "Boss makes a dollar. I make a dime. That's why I crank it on company time.",
-        "Boss makes a dollar, I make a dime. That's why I crank it, on company time."
+        "Boss makes a dollar, I make a dime. That's why I crank it, on company time.",
+        {
+          "delivery": "Boss makes a dollar. I make a dime. That's why I crank it on company time.",
+          "repair": "meter"
+        }
       ],
-      "pick": 1,
-      "why": "Low pitch matches the accusation and two separate clauses give the engine a place to catch"
+      "pick": 3,
+      "why": "Shorter rests hold the thought together. Both listening orders heard the same flat explanation with intact consonants."
     }
   }
 }

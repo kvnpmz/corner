@@ -11,7 +11,7 @@ GAIN = 1.55
 
 def levels(event):
     name=event['id']
-    db={'charge':-17.2,'bet':-17.2,'reply':-18.5,'hours':-19.6}.get(name,-18.65)
+    db={'charge':-17.2,'bet':-17.2,'reply':-18.5,'hours':-18.9}.get(name,-18.65)
     return dict(db=db, pan=0. if name=='hours' else -.055 if event['speaker']=='M' else .044)
 
 

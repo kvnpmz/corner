@@ -6,12 +6,12 @@ from cases import e, bump
 from model import A, mix
 
 DRIVER=1155
-PLATE=1190
-IGNITION=1336
-AWAY=1397
+PLATE=1189
+IGNITION=1311
+AWAY=1353
 
 def inputs():
-    return ['library/vehicles/pink_coupe/v1/'+n+'.glsl' for n in ('actors','coupe')]
+    return ['library/tex/corrugated.png']+['library/vehicles/pink_coupe/v1/'+n+'.glsl' for n in ('actors','coupe')]
 
 def path(f,*keys):
     for (a,u),(b,v) in zip(keys,keys[1:]):
@@ -29,8 +29,8 @@ def base(actor,frame,events,speech):
     out.update(y=.965,lcurl=.36,rcurl=.32,lx=.7,rx=.9,ly=1.,ry=1.,lz=2.,rz=2.)
     if f>=DRIVER:
         settle=e(f,1155,1175)
-        out.update(x=.37 if actor=='M' else -.37,y=.378,z=-.239,seat=1,bx=-6-7*settle,
-                   yaw=17*(1-e(f,1161,1183)),pitch=8*(1-e(f,1159,1177))+2*bump(f,1174,1179,1186),
+        out.update(x=.37 if actor=='M' else -.37,y=.378,z=-.239,seat=1,bx=-2-11*settle,
+                   yaw=22*(1-e(f,1159,1179))-6*e(f,1179,1188),pitch=12*(1-e(f,1159,1177))+2*bump(f,1174,1179,1186),
                    blink=blink(f,[1168]),gazeX=8*(1-e(f,1156,1164)),gazeY=-12*(1-e(f,1161,1172)))
     elif actor=='M':
         setdown=1-e(f,100,147)
@@ -67,8 +67,8 @@ def base(actor,frame,events,speech):
                    (289,-12),(310,-12),(344,26),(413,25),(440,45),(486,43),(532,-5),(569,-6),
                    (622,-4),(678,0),(705,39),(747,35),(775,2),(794,-2),(826,3),(855,0),
                    (923,1),(976,3),(1004,39),(1067,29),(1112,42),(1141,29))
-        out.update(x=.565+.035*kit,z=2.526+.043*down-.05*reach,hips=169,
-                   y=.97-.228*work-.056*reach-.077*kit,
+        out.update(x=.565+.035*kit+.07*bump(f,1094,1137,1160),z=2.526+.043*down-.05*reach-.093*bump(f,1094,1137,1160),hips=169,
+                   y=.97-.228*work+.041*(e(f,409,431)-e(f,493,520))-.056*reach-.077*kit,
                    bx=path(f,(0,18),(42,39),(86,16),(138,18),(191,79),(266,79),(290,59),(312,59),
                            (340,78),(492,78),(528,11),(543,11),(574,42),(621,49),(661,20),
                            (779,17),(814,22),(850,15),(972,17),(1000,51),(1049,40),(1112,51),(1141,51),(1154,42))
@@ -97,9 +97,9 @@ def camera(f,shot):
     name=shot['id']
     if name=='win':
         u=e(f,495,533)
-        return [.988,1.341,1.20],mix([.627,1.039,2.08],[.69,1.516,2.34],u),51-8*u
+        return [.896,1.34,1.176],mix([.627,1.039,2.08],[.69,1.516,2.34],u),51-8*u
     if name=='drive':
-        u=e(f,1325,1418)
-        v=e(f,1397,1467)
+        u=e(f,IGNITION+3,AWAY+24)
+        v=e(f,AWAY,AWAY+70)
         return [.0,.658+.22*u,-3.75-.85*u], [0,.486+.13*u+.73*v,-2.30+travel(f)*.33], 42+6*u
     raise KeyError(name)
