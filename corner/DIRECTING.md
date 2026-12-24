@@ -132,7 +132,7 @@ The examples from here to [Sound](#sound), with the `craft.py` lines under [Addi
 /workspace/tools/parakeet/hear /tmp/line.wav
 ```
 
-A film without speech sets `"silent": true` with empty `lines`.
+A film without speech sets `"silent": true` with empty `lines`. It still needs `voices` and `approve` once.
 
 ## The scene file
 
