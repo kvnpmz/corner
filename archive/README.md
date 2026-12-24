@@ -29,8 +29,9 @@ The finished MP4s in [corner/films](../corner/films/) are backed up separately a
 | [corner/restore-leftovers](corner/restore-leftovers/) | files from Parts 13 to 16 that exist nowhere else |
 | [pre-part-16](pre-part-16/) | the written brief of Part 6 |
 | [characters-pre-s2-2026-12-10](characters-pre-s2-2026-12-10/) | Marv and Gus as they were before 10 December 2026 |
-| [tools-unused/raea-dist](tools-unused/raea-dist/) | retired speech package. Current films use Pocket TTS directly. The old unpacked copy lacks its binaries, so the historical move instructions alone cannot restore it |
 | [backups](backups/) | Corner's source code on 14 December 2026, and the evidence of its rehearsals on 18 December |
+
+Current films use Pocket TTS directly. The old Raea engine, compressed package and lock were removed on 24 December 2026. The restoration steps in the December 18 reports no longer apply. Existing voice recordings remain in place.
 
 **Leave the two `optional-delete` lists in [corner](corner/) alone.** The owner approved one cleanup from them on 18 December 2026, and it removed 1,293 of the 1,592 files they name. The 299 that are left include the last copies of many recordings.
 
@@ -48,7 +49,7 @@ Worth a look when you wonder how something was worked out.
 | [gta-sa-system-spec](gta-sa-system-spec/), [superseded-specs](superseded-specs/) | specifications from early December 2026. The nine `GTA-SA-SYSTEM/` plans are in Git at `384c2a3` |
 | [films-early](films-early/), [films-tactical-old](films-tactical-old/), [tactical](tactical/), [ref](ref/), [assets-unused](assets-unused/) | the first 3D film, the tactical films, and models that were made for them or never used |
 | [shorts](shorts/) | short-film projects from late November and early December 2026 |
-| [legacy](legacy/), `.archify` | Keep Warm and the earlier Agentcraft project |
+| [legacy/keep-warm](legacy/keep-warm/) | the earlier Keep Warm film generator |
 | [disabled-skills](disabled-skills/), [goose-recipes](goose-recipes/), [tools-unused](tools-unused/) | retired skills, workflows and tools |
 
 ## What waits to be deleted
@@ -69,3 +70,4 @@ rg "tools-unused" archive/moves/*.tsv
 | 18 December | the workspace got its present layout | [plan](FLATTEN_PLAN.md), [report](FLATTEN_REPORT.md) with the way to undo each phase, [final report](FINAL_REPORT.md) |
 | 19 December | every episode got a folder of its own | [plan](LOCK_IN_PLAN.md), and `lock-in/` with the record and what is needed to undo it |
 | 24 December | leftovers went to `discard/`. The owner later approved removing the disposable items, duplicate Agentcraft harness, loose scratch files and Git-backed GTA plans | [move list](moves/discard-archive.tsv) and [what remains](../discard/README.md). The full move can no longer be undone |
+| 24 December | the owner retired Agentcraft, the container's `/agt` workflow and Raea | The Agentcraft projects, nested Git history, architecture reviews, archived agent-pair recipes and Raea package were deleted. The [thinking proxy source](tools-unused/goose-thinking-proxy/) remains |
