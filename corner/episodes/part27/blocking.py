@@ -137,6 +137,8 @@ def call(p,side,amount):
     wrist = at+R@[-s*.035,-.076,.042]
     arm = hands.spec(wrist,[s*.21,-1.,.94],
                      R@[s*.64,.74,0],-R[:,2],"lap")
+    # Rest the fingertips against the back while the thumb supports the edge.
+    arm["curl"] *= .14
     return arm,at,R
 
 

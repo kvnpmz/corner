@@ -67,6 +67,10 @@ def holster(m):
         m.ball([0.,.033,.043],[.007,.007,.004],"c5924a","metal",8,spec=-12)
 
 
+def glass(m):
+    m.box([0,0,-.006], [.071,.150,.001], "3b7085", "metal", spec=-15)
+
+
 def handset(m, at, R):
     with m.at(at, R):
         m.box([0,0,0], [.078,.164,.012], "151725", "metal", spec=-15)
@@ -75,7 +79,7 @@ def handset(m, at, R):
         for y in [.046,.065]:
             m.ball([-.023,y,.008], [.009,.009,.003], "18121b", "metal", 9, spec=-15)
             m.ball([-.021,y+.001,.011], [.003,.003,.001], "7394b4", "metal", 7, spec=-15)
-        m.box([0,0,-.006], [.071,.150,.001], "3b7085", "metal", spec=-15)
+        glass(m)
 
 
 def prepare(f, batch_type=Mesh):

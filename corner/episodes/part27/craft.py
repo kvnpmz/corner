@@ -13,7 +13,7 @@ HIDDEN = {
 }
 PRINCIPAL = {"landing":"G","signal":"G","catch":"G","slip":"G"}
 SIGHTS = [(a,b,range(702,729,3),10.) for a,b in ("MG","GM")]
-MATCH = [12,23,144,173,195,230,258,277,514,694,717,729,737,750,765,778,795,817,832,833,
+MATCH = [12,23,144,173,195,230,258,277,514,694,717,729,737,750,765,778,795,817,832,833,919,
          1059,1080,1097,1146,1278,1293,1453,1470,1471,1494]
 POSES = {"M":[35,168,184,256,737,779,796,1101,1141,1157],
          "G":[21,231,708,735,753,773,792,817,833,1096,1141],"B":[507,1234,1480]}
@@ -42,6 +42,12 @@ def crossings(f,people):
             continue
         p,m = people[k]
         man = play.cast[k]
+        if "phone" in p:
+            from staging import glass
+            screen=Mesh()
+            with screen.at(*p["phone"]):
+                glass(screen)
+            yield k+" fingers",mesh_checks.hands(m,man),k+" screen",screen
         if "phone" in p and (241<=f<=275 or 720<=f<=815 or f%6==0 or f==1495):
             phone=prop("phone",p)
             yield k+" phone",phone,k+" head",m.batches[man.design["maps"]["head"]]
