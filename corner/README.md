@@ -29,6 +29,15 @@ The **fingerprint** is a 64-character code worked out from the file itself, call
 
 `corner prompt plan 26` prints a ready-to-paste message for a new chat. `produce`, `iterate` and `release` work the same way.
 
+When a film is ready to watch, you get a message like this one.
+
+> **Part 26 is ready for you.** `/workspace/corner/episodes/part26/candidate.mp4`, 54.2 seconds
+> SHA-256 *all 64 characters*
+>
+> **Changed:** Gus waits a little longer before "We live here now."
+> **Please listen for:** the driver's last line at 0:41. I couldn't tell whether it's clear on a phone speaker.
+> **Your choice:** send notes, or approve this exact SHA-256.
+
 ## Who decides what
 
 **You decide** the episode number, the idea, and anything you choose to fix: a line, a joke, an outfit, a song, an ending. You can change your mind at any time.
