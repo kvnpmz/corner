@@ -1,0 +1,16 @@
+action	old	new	inode	size
+mkdir		discard/tools		
+mkdir		discard/tools/corner		
+mkdir		discard/tools/corner/templates		
+move	tools/corner/templates/direct	discard/tools/corner/templates/direct	2228303	7229
+mkdir		discard/tools/corner/tests		
+move	tools/corner/tests/authoring_cost.py	discard/tools/corner/tests/authoring_cost.py	2241809	2117
+move	tools/corner/tests/beat_edit.py	discard/tools/corner/tests/beat_edit.py	2239460	1511
+move	tools/corner/tests/four_stars.py	discard/tools/corner/tests/four_stars.py	2241805	8474
+move	tools/corner/tests/match.py	discard/tools/corner/tests/match.py	2239436	2905
+move	tools/corner/tests/picture_delta.py	discard/tools/corner/tests/picture_delta.py	2241806	1913
+move	tools/corner/tests/pipeline_bench.py	discard/tools/corner/tests/pipeline_bench.py	2241813	6958
+move	tools/corner/tests/production_bench.py	discard/tools/corner/tests/production_bench.py	2240601	7446
+move	tools/corner/tests/production_cost.py	discard/tools/corner/tests/production_cost.py	2241850	2437
+move	tools/corner/tests/rehearsal.py	discard/tools/corner/tests/rehearsal.py	2228237	8317
+move	tools/corner/tests/windshield.py	discard/tools/corner/tests/windshield.py	2239437	2165

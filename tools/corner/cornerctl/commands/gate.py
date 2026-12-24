@@ -1,10 +1,10 @@
 """gate command: verify a candidate sidecar, bytes and named SHA read-only."""
 
-from .. import packet, preflight, recovery
+from .. import durable, packet, preflight, recovery
 from ..config import Layout
 from ..contract import Result
 from ..errors import RefusedError
-from ..util import SHA_RE, sha256_file, sidecar_parts
+from ..util import SHA_RE, human_bytes, sha256_file, sidecar_parts
 
 NAME = 'gate'
 HELP = 'is this movie ready for the owner (read-only)'
@@ -57,11 +57,14 @@ def run(args, ctx):
                            next_hint=f'corner release {n} --preflight' if stop or not fixes else fixes[0])
     packet.insist(layout, n, named)
     facts = packet.saved(layout, named)
+    heavy = durable.bulky(layout, named)
     summary = [f'PASS {named}',
                f"{name} {facts['candidate']['bytes']} bytes match the sidecar and the named SHA",
                f"{len(report['checked'])} release probes and {len(facts['evidence']['passed'])} checks are current, "
                'the card and the notes belong to this movie',
                f'Packet {layout.relative}/checks/{packet.PAGE}',
+               *(['The archive would keep ' + ' and '.join(f'{name} ({human_bytes(size)})' for name, size in heavy)
+                  + f'. Trials nobody needs later can move to {layout.relative}/work/ first'] if heavy else []),
                'Stop here. Show the owner the movie, this SHA-256 and what is still open. '
                'Only their clear yes to this SHA-256 allows a release.']
     return Result(cmd=NAME, episode=n, summary=summary, data=dict(packet=facts),

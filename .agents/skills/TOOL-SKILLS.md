@@ -16,6 +16,9 @@ Total: **174** skills across **7** tools.
 | make-the-film | 1 | `tools/make-the-film/skills` |
 | polyfork | 1 | `tools/polyfork/agents-plugin/plugins/polyfork/skills` |
 
+The first three tools were retired in December 2026. They wait to be deleted in
+`discard/tools-unused/`, with the same paths inside each of them as below.
+
 ## blender-skills (94)
 
 Upstream `arjun988/blender-skills` v1.3.0. Read them from

@@ -62,8 +62,8 @@ class PromptTests(CornerTestCase):
         proc, data = self.run_json('prompt', 'iterate', '11', '--notes', f'@{notes}')
         self.assertEqual(proc.returncode, 0)
         self.assertEqual(data['prompt'], (
-            'Continue The Corner Part 11 with these notes. Tighten the {opening} in next/early. They replace anything '
-            'earlier that conflicts with them. Make a new checked review movie, record what changed in '
+            'Continue The Corner Part 11 with the notes below. They replace anything earlier that conflicts with them.'
+            '\n\nTighten the {opening} in next/early.\n\nMake a new checked review movie, record what changed in '
             'episodes/part11/checks/review-notes.txt, then stop and show me its full SHA-256. Do not release it.'))
 
         sha=episode.sha(out/'candidate.mp4')

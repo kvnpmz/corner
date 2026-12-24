@@ -353,6 +353,10 @@ class Preflight:
             if target.exists() or target.is_symlink():
                 self.fail('delivery-exists', f'delivery target already exists: {target}')
                 break
+        from .durable import homes
+        trouble = homes(self.layout)
+        if trouble:
+            self.fail('no-place', trouble)
 
     def refused(self):
         """Whether Corner refuses the files of this film. Preparing and verifying it stop there, so nothing about them

@@ -23,7 +23,7 @@ PRUNE_DIRS = {
     "node_modules", "venv", ".venv", "__pycache__",
     ".mypy_cache", ".pytest_cache", ".ruff_cache",
     "site-packages", "dist", "build", ".next",
-    "tmp", "archive", "logs", "scratch", "raw",
+    "tmp", "archive", "discard", "logs", "scratch", "raw",
     "frames", "stills", "media", "evidence", "workprint", "audio",
     "runtime", "out",
 }

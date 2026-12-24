@@ -234,7 +234,8 @@ def main(argv=None):
     finally:
         if not args.status and not args.dry_run and args.episode > 0:
             hand_back(root / f"episodes/part{args.episode}", root / "films", root.parent / ".git",
-                      root.parent / "archive/corner-releases", root.parent / f"archive/corner/part{args.episode}")
+                      root.parent / "archive/corner-releases", root.parent / f"archive/corner/part{args.episode}",
+                      root.parent / "discard")
 
 
 def run(raw, args, rep, root):
@@ -274,7 +275,7 @@ def run(raw, args, rep, root):
                 if args.dry_run or args.status or not args.sha:
                     raise GuardError('delivery incomplete, resume with the same SHA')
                 from cornerctl.contracts import lock
-                from .selection import resume
+                from .selection import resume, whereabouts
                 with episode_lock(project):
                     with lock(load_config(project.root)['limits']['lock_dir'], 'release'):
                         finished = resume(project,args.sha)
@@ -284,6 +285,7 @@ def run(raw, args, rep, root):
                         run_release(project, load(project, TOOL_HOME / "episodes"), rep, args)
                     else:
                         rep.line(f"DELIVERED {project.rel(film)} {args.sha}")
+                        rep.line(whereabouts(project))
                 rep.emit(result='ok',code=0,episode=args.episode)
                 return 0
             if args.status:

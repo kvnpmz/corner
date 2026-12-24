@@ -1,1 +1,5 @@
-Continue The Corner Part {N} with these notes. {NOTES} They replace anything earlier that conflicts with them. Make a new checked review movie, record what changed in episodes/part{N}/checks/review-notes.txt, then stop and show me its full SHA-256. Do not release it.
+Continue The Corner Part {N} with the notes below. They replace anything earlier that conflicts with them.
+
+{NOTES}
+
+Make a new checked review movie, record what changed in episodes/part{N}/checks/review-notes.txt, then stop and show me its full SHA-256. Do not release it.

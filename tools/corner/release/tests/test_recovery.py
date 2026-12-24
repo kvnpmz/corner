@@ -22,10 +22,7 @@ class Recovery(unittest.TestCase):
         self.release_to_card()
         self.finish_until(step)
 
-    def finish_until(self,step):
-        tool=self.root.parent/'tools/corner'
-        self.assertTrue(self.root.parent.name.startswith('corner-release-test-'))
-        code="""
+    def finish_until(self,step,code="""
 import sys
 from cornerrelease import cli,selection
 step=sys.argv.pop(1)
@@ -36,7 +33,9 @@ def interrupt(project,name,record):
         raise SystemExit(77)
 selection.boundary=interrupt
 raise SystemExit(cli.main())
-"""
+"""):
+        tool=self.root.parent/'tools/corner'
+        self.assertTrue(self.root.parent.name.startswith('corner-release-test-'))
         env=dict(os.environ,PYTHONPATH=os.pathsep.join([str(tool),str(tool/'release')]))
         result=subprocess.run([sys.executable,'-B','-P','-c',code,step,'12','--sha',self.sha,'--project',
                                str(self.root)],env=env,cwd=self.root,capture_output=True,text=True,timeout=120)
@@ -136,6 +135,35 @@ raise SystemExit(cli.main())
 
     def test_cleanup_recovery(self):
         self.restart('cleanup')
+
+    def test_a_move_to_discard_stops_halfway_and_goes_on_without_replacing_anything(self):
+        takes,aside=self.root/'episodes/part12/work/takes',self.root.parent/'discard/corner/part12/work/takes'
+        for folder,names in ((takes,'abcd'),(aside,'c')):
+            folder.mkdir(parents=True)
+            for name in names:
+                (folder/f'{name}.txt').write_text(f'{name} from {folder.parents[1].parent.name}')
+        self.release_to_card()
+        self.finish_until('/work/takes/b.txt',"""
+import sys
+from cornerrelease import cli,selection
+name=sys.argv.pop(1)
+old=selection.Path.unlink
+def interrupt(path,*rest,**more):
+    if str(path).endswith(name):
+        raise SystemExit(77)
+    return old(path,*rest,**more)
+selection.Path.unlink=interrupt
+raise SystemExit(cli.main())
+""")
+        self.assertEqual(self.steps()[-1],'cleanup')
+        self.assertTrue((takes/'b.txt').samefile(aside/'b.txt'))
+        self.assertTrue((aside/'a.txt').is_file() and not (takes/'a.txt').exists() and (takes/'d.txt').is_file())
+        self.assertIn('set aside',self.run_tool('--sha',self.sha))
+        self.assertEqual({p.name:p.read_text() for p in aside.iterdir()},
+                         {'a.txt':'a from episodes','b.txt':'b from episodes','c.txt':'c from corner',
+                          'c-2.txt':'c from episodes','d.txt':'d from episodes'})
+        self.assertEqual((aside/'b.txt').stat().st_nlink,1)
+        self.assertEqual(self.steps()[-1],'verified')
 
     def test_rename_recovery(self):
         self.restart('rename')

@@ -70,7 +70,7 @@ def smoke(play):
     require(
         {"look", "model", "registry", "sound", "directed"} <= live.keys()
         and len(live) == len(set(live.values()))
-        and not any("/archive/corner/" in str(p) for p in paths.values()),
+        and not any("/archive/corner/" in str(p) or "/discard/" in str(p) for p in paths.values()),
         "imports",
         "use only live modules",
     )

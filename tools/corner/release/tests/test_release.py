@@ -38,7 +38,7 @@ def make_root():
     root.mkdir()
     (root / "films").mkdir()
     (root / ".gitignore").write_text("".join(f"episodes/part*/{name}\n" for name in (
-        "candidate.mp4", "candidate.sha256", "audio/", "checks/", "work/", "media/")))
+        "candidate.mp4", "candidate.sha256", "audio/", "checks/", "work/", "media/", "versions/")) + "__pycache__/\n")
     engine = root / "engine"
     engine.mkdir()
     (engine / "registry.py").write_text("def lookup(key):\n    return key\n")
@@ -192,6 +192,46 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(self.sha,digest)
         self.assertIn("DELIVERED", self.run_tool("--sha", self.sha))
         self.run_tool("--sha", "0"*64, expect=3)
+
+    def test_a_release_archives_the_record_and_sets_the_rest_aside(self):
+        base = self.root/"episodes/part12"
+        movie = (base/"candidate.mp4").read_bytes()
+        spare = {f"versions/{self.sha}.mp4": movie, "versions/final.mp4": movie, "work/takes/a.wav": b"a take",
+                 "__pycache__/play.cpython-314.pyc": b"bytecode"}
+        kept = {"versions/cut1.mp4": b"an earlier cut", "checks/study/notes.txt": b"what the audition showed"}
+        for name, data in {**spare, **kept}.items():
+            (base/name).parent.mkdir(parents=True, exist_ok=True)
+            (base/name).write_bytes(data)
+        (base/"work/empty").mkdir()
+        spare["checks/poses/one.glb"] = (base/"checks/poses/one.glb").read_bytes()
+        output = self.run_tool("--sha", self.sha)
+        home, aside = (self.root.parent/place/"corner/part12" for place in ("archive", "discard"))
+        said = r"ARCHIVED \S+ \w+ in archive/corner/part12, set aside \S+ \w+ in discard/corner/part12"
+        self.assertRegex(output, said)
+        for name, data in kept.items():
+            self.assertEqual(data, (home/name).read_bytes())
+        for name, data in spare.items():
+            self.assertEqual(data, (aside/name).read_bytes(), name)
+            self.assertFalse((home/name).exists(), name)
+        self.assertTrue((home/"checks/poses/validation.json").is_file())
+        self.assertFalse(any((home/name).exists() for name in ("work", "__pycache__")))
+        manifest = json.loads((home/"checks/delivery.json").read_text())
+        self.assertEqual("discard/corner/part12", manifest["discard"])
+        self.assertEqual({p.relative_to(aside).as_posix(): sha_file(p) for p in aside.rglob("*") if p.is_file()},
+                         {row["path"]: row["sha256"] for row in manifest["discarded"]})
+        shutil.rmtree(self.root.parent/"discard")
+        self.assertRegex(self.run_tool("--sha", self.sha), said)
+
+    def test_a_folder_that_cannot_take_the_files_stops_before_anything_is_published(self):
+        self.release_to_card()
+        (self.root.parent/"elsewhere").mkdir()
+        (self.root.parent/"discard").symlink_to(self.root.parent/"elsewhere")
+        output = self.run_tool("--sha", self.sha, expect=3)
+        self.assertIn("discard/corner has to be a plain folder on the same disk as the film", output)
+        self.assertEqual([], list((self.root/"films").iterdir()))
+        self.assertFalse((self.root.parent/"archive/corner-releases").exists())
+        (self.root.parent/"discard").unlink()
+        self.assertIn("DELIVERED", self.run_tool("--sha", self.sha))
 
     def test_final_card_adds_movie_facts_and_keeps_the_filmmakers_words(self):
         base = self.root/"episodes/part12"

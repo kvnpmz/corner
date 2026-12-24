@@ -84,7 +84,7 @@ def _extract_globals(argv):
 
 
 def explanation(n, text):
-    """The command that explains a refusal which names no next step itself, or None when nothing is known about it."""
+    """The command that explains a refusal which names no next step itself, or None when it is not a known failure."""
     from . import repairs
     entry = next((e for e in repairs.match(text) if e.key != 'traceback'), None)
     return entry and f'corner explain {entry.key} --episode {n}'
@@ -181,7 +181,7 @@ def main(argv=None):
         if name in ('build', 'check', 'direct', 'gate', 'review', 'evidence', 'verify', 'lint', 'prompt'):
             layout = Layout(root)
             if ep_num and layout.film(ep_num).exists() and name not in ('prompt', 'lint'):
-                if name != 'evidence' or not (args.check_delivery or args.check_archive):
+                if name != 'evidence' or not (args.check_delivery or args.check_archive or args.history):
                     raise RefusedError(f'part {ep_num} is released', next_hint=f'corner status {ep_num}')
             if ep_num and not layout.film(ep_num).exists():
                 try:
@@ -209,7 +209,8 @@ def main(argv=None):
         return emit(ctx, result)
     except CornerError as exc:
         if ep_num and not exc.next_hint and name != 'explain':
-            exc.next_hint = explanation(ep_num, str(exc))
+            exc.next_hint = explanation(ep_num, str(exc)) or (
+                f'corner status {ep_num}' if isinstance(exc, RefusedError) and name != 'status' else None)
         return emit(ctx, error_result(name, ep_num, exc))
     except BrokenPipeError:
         return 0

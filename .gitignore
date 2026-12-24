@@ -70,6 +70,8 @@ vidkit/projects/*/stills/
 
 # frozen legacy trees (archive/shorts, archive/films-early, archive/legacy, archive/scratch)
 /archive/
+# waits to be deleted by the owner, see discard/README.md
+/discard/
 
 # vendored clones, tool builds, media, generated outputs (not source)
 /.local/
@@ -116,8 +118,6 @@ kphone.txt
 /archive/tmp-2026-12-05/**
 # archived 2026-12-07: the superseded 00-05 system spec (the skill replaced it)
 /archive/gta-sa-system-spec/**
-# archived 2026-12-07: finished one-off scratch - r3, final, r12a, r12b, fcmp, walkaudit, prune
-/archive/tmp-2026-12-07-dead/**
 
 # third-party tool clones (upstream repos, not ours)
 /tools/skill-distill/

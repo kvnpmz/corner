@@ -1,7 +1,7 @@
 """Post-delivery evidence. A durable manifest never authorizes production."""
+from collections import Counter
 import json
 import os
-import hashlib
 import platform
 import subprocess
 import sys
@@ -11,6 +11,8 @@ from .util import sha256_file
 from .repository import git_command
 
 MANIFEST='checks/delivery.json'
+SEPARATE={MANIFEST,'candidate.mp4','EPISODE.md','checks/release/state.json'}
+BULKY=50<<20
 
 
 def complete(layout,n):
@@ -43,25 +45,53 @@ def entry(path,storage,name):
     return dict(path=name,storage=storage,size=path.stat().st_size,sha256=sha256_file(path))
 
 
+def disposable(path,name,master):
+    """Scratch, meshes that a rebuild makes again, Python's caches and further copies of the film."""
+    return (name.startswith('work/') or name.startswith('checks/poses/') and name.endswith('.glb')
+            or '__pycache__' in name.split('/') or name.startswith('versions/') and sha256_file(path)==master)
+
+
+def sort_out(layout,master):
+    """Each file of a slot with its place after the release. An input of the film is archived wherever it lies."""
+    base=layout.next
+    inputs=json.loads(read(base/'direction.json'))['inputs']
+    for p in sorted(base.rglob('*')):
+        insist(not p.is_symlink(),f'linked input {p}')
+        name=p.relative_to(base).as_posix()
+        if not p.is_file() or name in SEPARATE or name.startswith(('checks/cli/','checks/release/logs/')):
+            continue
+        if p.relative_to(layout.root).as_posix() not in inputs and disposable(p,name,master):
+            yield p,name,'discarded'
+        else:
+            yield p,name,'input-store' if name.startswith('checks/direction-inputs/') else 'archive'
+
+
+def bulky(layout,master):
+    """Folders in checks/ that would take up most of the archive, largest first. Corner's own never grow that big."""
+    sizes=Counter()
+    for p,name,storage in sort_out(layout,master):
+        parts=name.split('/')
+        if storage!='discarded' and parts[0]=='checks' and len(parts)>2:
+            sizes['/'.join(parts[:2])]+=p.stat().st_size
+    return [(name,size) for name,size in sizes.most_common() if size>BULKY]
+
+
+def homes(layout):
+    """Why the archive or the folder for discarded files cannot take what a release moves there, or None."""
+    for place in (layout.archive,layout.discard):
+        near=next(p for p in (place,*place.parents) if os.path.lexists(p))
+        if place.resolve()!=place or not near.is_dir() or near.stat().st_dev!=layout.next.stat().st_dev:
+            return f'{place} has to be a plain folder on the same disk as the film'
+
+
 def prepare(layout,n,record):
     base=layout.next
     proof=json.loads(read(base/'checks/evidence-index.json'))
     source=json.loads(read(base/'direction.json'))
     files=[]
     discarded=[]
-    for p in sorted(base.rglob('*')):
-        insist(not p.is_symlink(),f'linked input {p}')
-        if not p.is_file():
-            continue
-        name=p.relative_to(base).as_posix()
-        if name in {MANIFEST,'candidate.mp4','EPISODE.md','checks/release/state.json'} or (
-                name.startswith(('checks/cli/','checks/release/logs/'))):
-            continue
-        if name.startswith('work/') and str(p.relative_to(layout.root)) not in source['inputs']:
-            discarded.append(entry(p,'discarded',name))
-        else:
-            storage='input-store' if name.startswith('checks/direction-inputs/') else 'archive'
-            files.append(entry(p,storage,name))
+    for p,name,storage in sort_out(layout,record['verified']['master_sha256']):
+        (discarded if storage=='discarded' else files).append(entry(p,storage,name))
     for name,meta in source['recovery'].items():
         if meta['storage']=='git':
             files.append(entry(local(layout.root,name),'git',name))
@@ -71,7 +101,8 @@ def prepare(layout,n,record):
               captions=sha(read(base/'candidate.srt')),approval=record['approval'],verified=record['verified'],
               checks={k:'pass' for k in proof['passed']},environment=environment(),
               gpu=json.loads(read(base/'checks/render.json'))['gpu'],files=files,
-              discarded=discarded,working_index='pre-cleanup only')
+              discarded=discarded,discard=layout.discarded(n).relative_to(layout.root.parent).as_posix(),
+              working_index='pre-cleanup only')
     content=(json.dumps(data,sort_keys=True,indent=2)+'\n').encode()
     path=base/MANIFEST
     if path.exists():

@@ -102,6 +102,13 @@ class Advice(unittest.TestCase):
 class Films(CornerTestCase):
     """The same advice from the commands, on a small film in Git."""
 
+    def test_a_refusal_nobody_knows_still_names_a_next_step(self):
+        for _ in range(2):
+            proc = self.run_cli('evidence', 14, '--snapshot', 'first')
+        self.assertEqual(proc.returncode, 3, proc.stdout)
+        self.assertIn('preserving existing iteration', proc.stdout)
+        self.assertIn('NEXT corner status 14', proc.stdout)
+
     def setUp(self):
         super().setUp()
         self.part = episode.make_episode(self.project, 14)

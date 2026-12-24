@@ -376,3 +376,4 @@ class Steps:
             selection.archive(p, destination)
         self.rep.log = str(destination / Path(self.log).relative_to(p.part))
         self.line(f"DELIVERED {p.rel(p.layout.film(p.n))} {self.sha}")
+        self.line(selection.whereabouts(p))

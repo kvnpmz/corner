@@ -2,6 +2,8 @@
 
 All paths are relative to `/workspace/`. Each move used a vacant destination. Restore only if the original path is still free.
 
+On 24 December 2026 the two silent intermediates and `node_modules/` below moved on, from `archive/pre-part-16/` to the same paths in `discard/pre-part-16/`. The list is [discard-archive.tsv](moves/discard-archive.tsv).
+
 ## Phase 2 · Silent tactical intermediates
 
 Both files date to December 4. Each contains one video stream and no audio. The project notes identify the separate `final.mp4` files as the deliveries. Neither intermediate is in Git, a live input list or an open file handle. The originals' parent directories and all release records stay put.

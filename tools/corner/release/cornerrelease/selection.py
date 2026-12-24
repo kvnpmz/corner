@@ -1,5 +1,6 @@
-"""Commit the approved release, then retire the working directory."""
+"""Commit the approved release, archive its folder and set aside what history does not need. Nothing is deleted."""
 
+import itertools
 import os
 import json
 import shutil
@@ -10,7 +11,7 @@ from pathlib import Path
 from cornerctl.errors import RefusedError
 from cornerctl.repository import git_command
 from cornerctl.ratchet import release_record, validate
-from cornerctl.util import owned
+from cornerctl.util import human_bytes, owned
 
 from .errors import GuardError
 from .paths import exclusive_link
@@ -102,11 +103,12 @@ def ship(project, verified):
         raise GuardError(f"refusing an existing or linked archive at {destination}")
     for path in (layout.work, layout.versions, layout.checks):
         project.local(project.rel(path))
+    from cornerctl import durable
+    trouble = durable.homes(layout)
+    if trouble:
+        raise GuardError(trouble)
     layout.archive.mkdir(parents=True, exist_ok=True)
     layout.films.mkdir(exist_ok=True)
-    if layout.archive.stat().st_dev != layout.next.stat().st_dev:
-        raise GuardError("episode and archive must be on the same filesystem")
-    from cornerctl import durable
     durable.prepare(layout,n,record)
     boundary(project,'prepared',record)
     created = []
@@ -146,6 +148,21 @@ def ship(project, verified):
     return destination
 
 
+def set_aside(source, target):
+    """Move one file without replacing anything that has its name. The move can stop anywhere and be repeated."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    place, spare = target, itertools.count(2)
+    while True:
+        try:
+            os.link(source, place, follow_symlinks=False)
+            break
+        except FileExistsError:
+            if os.path.samestat(os.lstat(source), os.lstat(place)):
+                break
+            place = target.with_name(f"{target.stem}-{next(spare)}{target.suffix}")
+    source.unlink()
+
+
 def archive(project, destination):
     layout = project.layout
     from cornerctl import durable
@@ -157,17 +174,30 @@ def archive(project, destination):
         if path.exists():
             if durable.entry(path,'discarded',f['path'])!=f:
                 raise GuardError('changed work file '+f['path'])
-            path.unlink()
-    for d in sorted(layout.work.rglob('*'),reverse=True):
+            set_aside(path,layout.discarded(project.n)/f['path'])
+    for d in sorted(layout.next.rglob('*'),reverse=True):
         if d.is_dir() and not any(d.iterdir()):
             d.rmdir()
-    if layout.work.is_dir() and not any(layout.work.iterdir()):
-        layout.work.rmdir()
     boundary(project,'rename',record)
     if destination.exists() or destination.is_symlink():
         raise GuardError('refusing existing archive')
     layout.next.rename(destination)
     finish(project,record)
+
+
+def whereabouts(project):
+    """What the archive keeps of a released film and what waits to be deleted, in one line."""
+    from cornerctl import durable
+    layout=project.layout
+    manifest=json.loads((layout.archived(project.n)/durable.MANIFEST).read_bytes())
+
+    def size(rows):
+        return human_bytes(sum(f['size'] for f in rows))
+    kept=size(f for f in manifest['files'] if f['storage'] in ('archive','input-store'))
+    text=f"ARCHIVED {kept} in archive/corner/part{project.n}"
+    if manifest['discarded'] and manifest.get('discard'):
+        text+=f", set aside {size(manifest['discarded'])} in {manifest['discard']}"
+    return text
 
 
 def boundary(project,step,record):

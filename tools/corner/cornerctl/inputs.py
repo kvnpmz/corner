@@ -62,5 +62,5 @@ def check_imports(root,base,modules):
         if path.is_relative_to(root/'episodes'):
             insist(path.is_relative_to(base) and not path.is_relative_to(base/'media'),
                    f'{key} imported outside slot {path}')
-        insist(not path.is_relative_to(root.parent/'archive') and not path.is_relative_to(root/'next'),
+        insist(not any(path.is_relative_to(d) for d in (root.parent/'archive',root.parent/'discard',root/'next')),
                f'archived module {key} {path}')

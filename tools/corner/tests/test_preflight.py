@@ -116,6 +116,29 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(before, self.snapshot())
         self.assertFalse((self.part/'checks/release').exists())
 
+    def test_gate_names_study_folders_that_would_fill_the_archive(self):
+        def gate():
+            proc = self.run_cli('gate', '14', '--sha', self.sha)
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+            return proc.stdout
+        for name, size in (('checks/encore', 60), ('checks/voices', 40), ('work/trials', 90)):
+            (self.part/name).mkdir(parents=True)
+            with (self.part/name/'take.wav').open('wb') as take:
+                take.truncate(size << 20)
+        self.assertIn('The archive would keep checks/encore (60.0 MiB). Trials nobody needs later can move to '
+                      'episodes/part14/work/ first', gate())
+        (self.part/'checks/encore').rename(self.part/'work/encore')
+        self.assertNotIn('The archive would keep', gate())
+
+    def test_a_blocked_place_for_old_files_is_known_before_the_approval(self):
+        (self.tmp/'discard').write_text('not a folder')
+        proc, data = self.run_json('release', '14', '--preflight')
+        self.assertEqual(proc.returncode, 1, proc.stdout)
+        self.assertEqual([f['key'] for f in data['preflight']['findings']], ['no-place'])
+        self.assertIn('discard/corner has to be a plain folder on the same disk as the film', proc.stdout)
+        self.assertIn('NEXT stop, tell the owner which folder is a link, a file or on another disk',
+                      self.preflight().stdout)
+
     def test_card_notes_and_packet_must_describe_this_movie(self):
         cases = [('EPISODE.md', 'Ending • a fact', 'Ending • TODO', 'card-unfinished', 'Ending is unfinished'),
                  ('checks/review-notes.txt', self.sha, 'b'*64, 'notes-missing', f'under "## Candidate {self.sha}"'),

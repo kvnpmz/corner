@@ -178,6 +178,9 @@ class VerifyTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertEqual([row['result'] for row in data['rounds']], ['fail', 'ok'])
         self.assertIn('failed at smoke: AssertionError: synthetic smoke failure', '\n'.join(data['summary']))
+        episode.mark_released(self.project, 14, episode.sha(self.part/'candidate.mp4'))
+        self.assertEqual(self.run_json('evidence', '14', '--history')[1]['rounds'], data['rounds'])
+        self.assertIn('part 14 is released', self.run_cli('evidence', '14', '--packet').stdout)
 
     def test_missing_pass_line_is_a_failure_with_hint(self):
         (self.project / 'episodes/part14/fake-check-mode').write_text('nopass')

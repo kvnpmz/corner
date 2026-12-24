@@ -56,6 +56,16 @@ class UniqueTest(unittest.TestCase):
         self.assertIn("unique", result.stdout)
         self.assertIn("notes.md", result.stdout)
 
+    def test_a_copy_that_waits_to_be_deleted_vouches_for_nothing(self):
+        self.write("twin/notes.md", "different")
+        self.write("discard/notes.md", "only here")
+        result = self.run_tool(self.root / "copy", "--expect", "tmp/*")
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("1 other unique", result.stdout)
+        for name in ("old", "new"):
+            self.write(f"discard/{name}/a.txt", "waiting")
+        self.assertIn("1 files, 0 in git, 0 elsewhere", self.run_tool(self.root / "discard/old").stdout)
+
     def test_saves_small_unique_files(self):
         self.write("twin/notes.md", "different")
         saved = self.root / "archive/saved"

@@ -127,6 +127,7 @@ class Layout:
         self.films = self.root / 'films'
         self.library = self.root / 'library'
         self.archive = self.root.parent / 'archive' / 'corner'
+        self.discard = self.root.parent / 'discard' / 'corner'
 
     def number(self):
         if not self.card.exists():
@@ -151,6 +152,9 @@ class Layout:
 
     def archived(self, n):
         return self.archive / f'part{int(n)}'
+
+    def discarded(self, n):
+        return self.discard / f'part{int(n)}'
 
     def benchmark(self, n):
         return self.root / 'benchmarks' / f'part{int(n)}.json'

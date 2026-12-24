@@ -4,8 +4,8 @@
   unique_files.py TARGET... [--root /workspace] [--expect GLOB]... [--save DIR]
 
 A file is kept elsewhere when a commit reachable from a branch or tag holds the same
-content, or a file with the same bytes exists under --root outside every TARGET.
-Empty files don't count. Files matching an --expect glob, such as '*.png' or
+content, or a file with the same bytes exists under --root outside every TARGET and
+outside discard/, where files wait to be deleted. Empty files don't count. Files matching an --expect glob, such as '*.png' or
 'tmp/*', may be unique without failing the check. With --save, the other unique
 files of each target are copied into DIR/<target name>/, unless they add up to
 more than --max-save megabytes. Exits 0 when every unique file is expected or saved.
@@ -155,7 +155,7 @@ def main(argv=None):
             found.append((name, size, blob in blobs, whole))
         pending[target] = found
     wanted = {size for found in pending.values() for _, size, known, _ in found if not known}
-    index = size_index(root, set(targets), wanted)
+    index = size_index(root, {*targets, os.path.join(root, "discard")}, wanted)
     cache = {}
     owner = os.stat(root)
     ids = (owner.st_uid, owner.st_gid)

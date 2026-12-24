@@ -69,7 +69,7 @@ def static(root,n, *, warnings=True):
                 if node.level>len(p.relative_to(base).parts):
                     findings.append(('F1','failure',f'{rel} escapes episode'))
             for mod in mods:
-                if re.search(r'(^|\.)(archive|episodes|part\d+|media)(\.|$)',mod):
+                if re.search(r'(^|\.)(archive|discard|episodes|part\d+|media)(\.|$)',mod):
                     findings.append(('F1','failure',f'{rel} imports {mod}'))
         modules.setdefault(shape(tree), []).append((rel, ast.dump(tree, include_attributes=False)))
     all_modules = [item for group in modules.values() for item in group]
