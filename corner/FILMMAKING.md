@@ -6,7 +6,7 @@ Almost everything here is advice. The few things that must always hold are in [t
 
 The examples come from finished episodes. Each one shows what solved a problem once, so borrow the thinking and leave the recipe. They are "Four Stars" (Part 17), "Hard Boiled" (18), "Cover Me" (19), "Standing Anywhere" (20), "Wait for the Flush" (21), "Use the Voice" (22), "Keep Your Distance" (23), "The Drop" (24) and "Feel the Burn" (25).
 
-When instructions disagree, the owner's latest message comes first, then the episode's brief, then this guide.
+When instructions disagree, the owner's latest message comes first, then the episode's brief, then the rules, then this guide.
 
 **Contents** · [What a Corner film is](#what-a-corner-film-is) · [Story](#find-the-film-before-you-build-it) · [Staging](#decide-what-the-audience-looks-at) · [Camera](#use-the-camera-with-a-reason) · [Acting](#acting) · [Movement](#movement-weight-and-physical-comedy) · [Voices](#lines-and-voices) · [Sound](#music-effects-and-silence) · [Editing](#cutting-and-pace) · [Subtitles](#subtitles) · [The look](#the-look) · [How to work](#how-to-work-on-a-film) · [Judging it](#judge-your-own-film) · [The owner's notes](#work-from-the-owners-notes)
 
