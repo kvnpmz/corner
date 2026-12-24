@@ -78,6 +78,8 @@ If your session runs as root, the owner can't change the files you create. Hand 
 | every earlier review movie | `versions/`, named by SHA-256 |
 | comparison sheets and listening clips | `work/comparisons/` |
 
+A release empties `work/` and archives everything else. If you want to keep something from it, such as the first early cut, copy it into `checks/`.
+
 `REPO_MAP.txt` in the project folder lists every function in the shared engine. `corner inspect engine/FILE.py --symbol NAME` prints one of them. Use them to look something up, not as reading.
 
 ## Script and voices
