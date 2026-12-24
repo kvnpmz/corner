@@ -120,5 +120,8 @@ def design(session):
     grit=.22*noise(rng,t,78,360)+.076*noise(rng,t,530,2300)
     gain=np.interp(f,[IGNITION,IGNITION+8,IGNITION+12,IGNITION+28,AWAY-2,AWAY+14,AWAY+48,AWAY+83],
                     [.18,.59,1.57,.41,.4,.62,.51,.17])
+    # Keep the first churn under the vowel, then let the motor bloom after the m.
+    gain*=np.interp(f,[1311,1315,1319,1321,1326,1396,1405,1411,1418,1429],
+                     [1.,.78,.35,.31,1.,1.,.46,.34,.95,1.])
     session.add('foley',(motor+grit)*gain,frame=IGNITION,db=-31.2,pan=.02,fade=.041)
-    brush(AWAY,2.65,-39,1880)
+    brush(AWAY,2.65,-42,1880)

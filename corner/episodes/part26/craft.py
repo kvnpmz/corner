@@ -88,6 +88,9 @@ def check(play):
     assert shots['drive']==b.PLATE and line['hours']['start']-b.PLATE>=30
     assert captions[-2]['start']==b.AWAY and captions[-3]['start']<b.IGNITION<b.AWAY
     assert all(b.travel(f)==0 for f in range(b.PLATE,b.AWAY+1))
+    # In this close-up even a camera retreat reads as the car rolling.
+    assert all(all(np.array_equal(a,z) for a,z in zip(play.lenses[f],play.lenses[b.PLATE]))
+               for f in range(b.PLATE,b.AWAY+1))
     assert b.travel(b.AWAY+1)>0 and b.travel(play.N-1)>7
     assert not any(e['start']>=line['reply']['end'] and e['end']<=line['hours']['start'] for e in play.events)
 

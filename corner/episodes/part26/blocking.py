@@ -99,7 +99,7 @@ def camera(f,shot):
         u=e(f,495,533)
         return [.896,1.34,1.176],mix([.627,1.039,2.08],[.69,1.516,2.34],u),51-8*u
     if name=='drive':
-        u=e(f,IGNITION+3,AWAY+24)
+        u=e(f,AWAY,AWAY+47)
         v=e(f,AWAY,AWAY+70)
         return [.0,.658+.22*u,-3.75-.85*u], [0,.486+.13*u+.73*v,-2.30+travel(f)*.33], 42+6*u
     raise KeyError(name)
