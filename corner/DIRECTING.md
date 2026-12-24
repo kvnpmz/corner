@@ -95,7 +95,7 @@ Write `SCRIPT.md` as a screenplay in any form you like. Each spoken cue gets a l
 
 `M` is Marv and `G` is Gus. `C` (Claire) and `F` (Nell) are ready to use from earlier films. Anyone else needs [an entry of their own](#adding-a-character), even if they're only heard, like the driver `D` here. The words after the second `**` become the subtitle, so they must be exactly what the audience hears.
 
-The examples from here to [Sound](#sound), with the `craft.py` lines under [Adding a character](#adding-a-character), are one tiny film. Together they run as written, so you can copy them to get started.
+The examples from here to [Sound](#sound), with the `craft.py` lines under [Adding a character](#adding-a-character), are one film. Together they run as written. The long wait for Gus's reply is the joke. If you use this as a starting point, give the men something to do while they wait.
 
 `voices.json` says how each line should be spoken.
 
@@ -110,7 +110,7 @@ The examples from here to [Sound](#sound), with the `craft.py` lines under [Addi
       "pick": 1,
       "why": "The pause after said makes the number sound like evidence"
     },
-    "adopted": {"gap": 40, "direction": "Calm, already at home", "pick": 0, "why": "No drop at the end"},
+    "adopted": {"at": 1410, "direction": "Calm, already at home", "pick": 0, "why": "No drop at the end"},
     "moved": {"gap": 20, "direction": "Flat, through a bus speaker", "pick": 0, "why": "Sounds bored"}
   }
 }
@@ -167,6 +167,8 @@ A film without speech sets `"silent": true` with empty `lines`. It still needs `
 ```
 
 **Time.** A time is a frame number or a place in the film, such as `line.minutes.end-4`. You can point at the `start` or `end` of a line, a shot or a cue, and at the `peak` of a cue, plus or minus some frames. Tie a cut to a word this way and it follows the word when a take changes length.
+
+The film's `end` gives its total frame count. Run `corner direct N check` after changing a take or a cut to check the [running time](CONTRACT.md#the-film).
 
 **Actors.** Everyone who speaks or appears is listed, even if they're only heard. `tempo` speeds up or slows down all of an actor's gestures, `strength` scales them and `rest` sets a pose they keep, such as `{"rest": {"yaw": -8}}`.
 

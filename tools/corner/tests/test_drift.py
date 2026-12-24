@@ -345,6 +345,15 @@ class Prompts(CornerTestCase):
             parse(command)
 
 
+class RunningTime(unittest.TestCase):
+    def test_both_guides_give_the_full_range(self):
+        for guide in ('CONTRACT.md', 'FILMMAKING.md'):
+            with self.subTest(guide=guide):
+                text = (CORNER / guide).read_text()
+                self.assertIn('50–60 seconds', text)
+                self.assertIn('1,500–1,800 frames', text)
+
+
 class Sample(unittest.TestCase):
     """The small film in DIRECTING.md is there to be copied, so it has to compile as written."""
 
@@ -412,6 +421,7 @@ print(json.dumps(dict(frames=board["frames"], shots=[s["id"] for s in board["sho
             done = subprocess.run([VENV_PY, '-B', '-P', '-c', self.CODE], cwd=root, env=env, capture_output=True, text=True)
             self.assertEqual(done.returncode, 0, done.stderr[-2000:])
             said = json.loads(done.stdout.splitlines()[-1])
+            self.assertTrue(1500 <= said['frames'] <= 1800, said)
             self.assertEqual(said['shots'], ['wait', 'reply', 'home'])
             self.assertEqual({said['cameras'], said['rows']}, {said['frames']})
             self.assertEqual(said['lines'], ['It said four minutes.', 'We live here now.', "Stop's moved, gentlemen."])

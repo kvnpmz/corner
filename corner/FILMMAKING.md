@@ -12,7 +12,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 
 ## What a Corner film is
 
-One complete comic story, 50 to 60 seconds long, made for a phone held upright. It has to make sense to someone who has never seen another episode.
+Tell one complete comic story for a phone held upright. It has to make sense to someone who has never seen another episode. [The rules](CONTRACT.md#the-film) require **50–60 seconds** for the whole film, or **1,500–1,800 frames** at 30 frames a second. Both limits count.
 
 Two people carry the series.
 
@@ -168,7 +168,7 @@ Problems that a better camera position has solved:
 
 **Tell boring from confusing.** If viewers lose interest because they already know what's happening, shorten the shot. If they're lost, show the cause. The two need opposite fixes.
 
-**Don't pad.** Sixty seconds is the limit and 50 to 60 is the aim. A finished story doesn't need stretching to reach a number.
+**Make the time count.** If the cut runs under 50 seconds, give a decision room to play out or let the problem get worse once more. Don't pad the ending. If it runs over 60 seconds, cut a beat that tells us something we already know.
 
 ## Subtitles
 
