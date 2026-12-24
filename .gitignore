@@ -32,7 +32,6 @@ vidkit/projects/*/stills/
 
 # oversized generated media: keep local, do not commit
 *.mp4
-!/corner/films/*.mp4
 *.webm
 *.mkv
 *.mov
