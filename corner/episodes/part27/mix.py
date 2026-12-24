@@ -69,6 +69,8 @@ def design(s):
         fx(f,clip("motor",speed=speed),-26,-.09,.009)
     fx(b.PLANT,clip("tile",11,18),-35,.21,.0007)
     fx(b.PLANT, sound.filt(clip("rubber",speed=98),[590,3300]),-24,.2,.008)
+    fx(b.PLANT,clip("shoes",2,8,speed=161),-32,.21,.0015)
+    fx(b.PLANT+1,sound.filt(clip("rubber",speed=137)[::-1],450,"highpass"),-28,.18,.017)
     # Increasing proximity through the wood. Stop short of the whispered warning.
     for j,(f,db) in enumerate([(1003,-38),(1023,-35),(1042,-32),(1060,-29),(1080,-27)]):
         a = 1 if j%2 else 11

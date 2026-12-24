@@ -89,8 +89,8 @@ def base(k,f,events,speech):
         grab = beat(1069,1098,1140,1167)
         y = q((54,-16),(67,-25),(98,-31),(142,-17),(161,8),(201,4),(224,-28),
               (260,-24),(281,-30),(306,-20),(328,5),(347,-17),(378,-26),
-              (620,12),(642,-17),(667,-37),(693,-58),(738,-58),(759,-20),
-              (785,-29),(840,-17),(859,-31),(896,-25),(926,-20),(945,-30),
+              (620,12),(642,-17),(667,-37),(693,-58),(738,-58),(758,2),
+              (777,-39),(791,-45),(809,-15),(840,-17),(859,-31),(896,-25),(926,-20),(945,-30),
               (974,-27),(988,4),(1071,11),(1085,-14),(1101,-22),(1126,-28),
               (1145,-29),(1164,9),(1246,8),(1284,-6),(1303,2))
         d.update(hips=16+29*lift, by=-13+35*lift-9*grab-8*lean, yaw=y,
@@ -103,12 +103,13 @@ def base(k,f,events,speech):
                  gazeY=-14*beat(194,210,242,258)-10*beat(907,924,935,948)-13*beat(1268,1277,1305,1324),
                  pitch=1+.9*breath+q((55,1),(92,-3),(102,-1),(141,4),(164,2),(206,3),
                      (224,12),(247,0),(278,3),(308,0),(322,-3),(349,1),(631,3),(650,-4),
-                     (672,4),(690,-1),(736,0),(750,10),(780,-6),(815,17),(840,8),(853,-3),
+                     (672,4),(690,-1),(736,0),(750,10),(778,-9),(792,-5),(815,17),(840,8),(853,-3),
                      (869,1),(927,7),(944,0),(964,-5),(990,1),(1086,-4),(1110,3),(1138,-4),
                      (1165,14),(1278,13),(1298,8)),
-                 x=x-.058*lift, bz=-1+10*lift+5*lean+7*grab, bx=1+breath+5*lean+5*grab,
+                 x=x-.03*lift, bz=-1+10*lift+5*lean+7*grab, bx=1+breath+5*lean+5*grab,
                  y=.954-.045*beat(733,745,752,763)-.038*beat(822,836,838,850),
-                 brow=.16+.44*beat(206,223,283,302)+.28*lean+.73*beat(760,789,852,868)
+                 smile=-.27*beat(238,269,301,329)-.35*beat(622,647,664,679)-.45*beat(741,781,849,871)-.32*beat(1068,1086,1136,1150),
+                 brow=.16+.44*beat(206,223,283,302)+.28*lean+.84*beat(758,779,852,868)
                       +.4*beat(930,948,978,990)+.82*beat(1046,1075,1142,1154)+.8*beat(1254,1281,1311,1344))
     else:
         d.update(by=-11,yaw=-5+q((480,0),(517,-6),(544,-1),(990,4),(1022,-2),(1062,4),
@@ -122,16 +123,21 @@ def base(k,f,events,speech):
 
 
 def call(p,side,amount):
-    R = p["R"]["head"]
+    # The wrist and receiver travel together around a single rigid frame.
     s = 1 if side=="L" else -1
-    up = R @ ry(s*87) @ rz(-s*23)
-    at = p["H"] + R @ [s*.105,-.052,.039]
-    arm = hands.spec(at+up@[-s*.039,-.076,.037], [s*.21,-1.,.94],
-                     up@[s*.64,.74,0], -up[:,2],"lap")
-    low = hands.spec(p["origin"]+[s*.254,.044,.094], [s*.73,-1,-.52],
-                     [s*.05,-1,.28],[-s,0,.04],"cup")
-    holding = hands.blend(low,(amount,arm,[s*.088,0,.255]))
-    return holding,at,up
+    head = p["R"]["head"]
+    up = head @ ry(s*87) @ rz(-s*23)
+    near = p["H"] + head @ [s*(.105 if s==1 else .112),-.052,.039]
+    at,R = near,up
+    if amount<1:
+        phase = ease(amount,.27,.975)
+        R = head @ ry(s*87) @ rx(147*(1-phase)) @ rz(-s*23*phase)
+        low = p["origin"]+[s*.258,-.075,.12]
+        at = mix(low,near,amount)+A([s*.043,-.06,.286])*sin(pi*amount)
+    wrist = at+R@[-s*.035,-.076,.042]
+    arm = hands.spec(wrist,[s*.21,-1.,.94],
+                     R@[s*.64,.74,0],-R[:,2],"lap")
+    return arm,at,R
 
 
 def hurry(p,k,f):
@@ -151,10 +157,11 @@ def hurry(p,k,f):
 
 
 def pistol(p,f):
-    t = ease(f,166,195)
+    t = ease(f,179,197)
     show = pulse(f,175,193,206,231)
-    at = p["origin"]+[-.249-.045*show, .007+.067*t+.058*show, -.037+.297*t]
-    R = ry(-111-42*t) @ rz(-85+40*t+17*show)
+    clear = pulse(f,166,181,182,197)
+    at = p["origin"]+[-.249-.045*show, .052+.022*t+.058*show+.145*clear, .016+.244*t]
+    R = ry(-111-42*t) @ rz(-90+45*t+17*t*show)
     gun = hands.spec(at,[-.72,-1.,-.5],R[:,0],-R[:,2],"wheel")
     gun["curl"][0]=[11,13,5]
     return gun,R
@@ -169,7 +176,7 @@ def hush(p):
     return arm
 
 
-def solve(k,row,f):
+def solve(k,row,f,partner=None):
     p = hands.body(dict(zip(COLUMNS,row)),f)
     if f<STREET and k!="B":
         return hurry(p,k,f)
@@ -179,9 +186,10 @@ def solve(k,row,f):
         side = "L" if k=="M" else "R"
         amount = ease(f,215,273) if k=="M" else 1.
         arms[side], at, up = call(p,side,amount)
-        if amount>.99:
+        if k=="B" or f>=224:
             p["phone"] = (at,up)
     if k=="M":
+        p["arch"]=.48*pulse(f,341,357,381,402)+.76*pulse(f,1140,1164,1205,1230)
         gun,R = pistol(p,f)
         arms["R"] = hands.blend(arms["R"], (ease(f,128,165),gun))
     if k=="G":
@@ -190,21 +198,29 @@ def solve(k,row,f):
         ankle = A([.45+.265*extend,.092+.435*lift+.105*extend,.02+.088*lift])
         ankles = {"L":(ankle,ry(27+51*lift)@rx(-21*lift),ry(16+52*lift)),
                   "R":([.213,.092,.114],ry(17),None)}
-        shush = pulse(f,209,228,258,283)
+        shush = pulse(f,205,224,255,282)
         ready = pulse(f,627,665,833,865)
-        caught = pulse(f,1066,1098,1144,1167)
+        caught = pulse(f,1075,1098,1142,1166)
         at = p["S"]
-        fist = hands.spec(at+[-.135,-.226,.268],[-.63,-1,-.18],[.22,.18,.94],[.81,-.27,-.11],"fist")
-        aim = hands.spec(at+[-.233,-.103,.359],[-.30,-1,-.3],[-.95,.31,-.06],[-.17,-.2,-1],"cup")
+        fist = hands.spec(at+[-.103,-.216,.268],[-.63,-1,-.18],[.22,.18,.94],[.81,-.27,-.11],"fist")
+        sleeve = partner["P"]["lowerarm01.L"] if partner else at+[-.36,-.08,.295]
+        aim = hands.spec(sleeve+[.122,-.041,.09],[-.30,-1,-.3],[-.95,.31,-.06],[-.17,-.2,-1],"cup")
+        # Reach with spread fingers, then close on the outside of the sleeve.
+        aim["curl"] *= .34+.66*pulse(f,1092,1099,1141,1147)
         arms["R"] = hands.blend(arms["R"],(shush,hush(p)),(ready,fist), (caught,aim,[0,.02,.1]))
         arms["L"] = hands.blend(arms["L"],(ready,hands.spec(at+[.24,-.18,.26],[.81,-1,.02],
             [0,.21,1],[-.76,0,-.1],"hold")))
+        flinch=pulse(f,765,783,817,850)
+        if flinch:
+            arms["L"]=hands.blend(arms["L"],(flinch,hands.spec(at+[.34,-.009,.212],
+                [.65,-1.,-.2],[.57,.83,.15],[.39,-.21,.96],"flat")))
+            arms["R"]=hands.blend(arms["R"],(flinch,hands.spec(at+[-.036,-.108,.245],
+                [-.25,-1.,-.2],[.45,.69,.36],[-.24,.32,-.82],"cup")))
     hands.repose(p, arms, ankles)
+    if "phone" in p:
+        # Carry the set from the wrist even at the limit of arm reach.
+        p["phone"] = p["P"]["wrist."+side]+up@[.035 if side=="L" else -.035,.076,-.042],up
     if k=="M":
         if f>=165:
-            p["gun"]=(p["P"]["wrist.R"]+R@[.144,-.062,-.008],R)
-        if 224<=f<273:
-            w = p["P"]["wrist.L"]
-            R = p["R"]["head"] @ ry(87) @ rx(163*(1-amount)) @ rz(-23*amount)
-            p["phone"] = w+R@[.039,.076,-.037],R
+            p["gun"]=(p["P"]["wrist.R"]+R@[.148,-.062,-.008],R)
     return p

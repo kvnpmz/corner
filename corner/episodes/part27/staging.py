@@ -41,10 +41,30 @@ def details(k, batch, p):
         section[:,:3]=points@rot.T+root
     if k == "M":
         tux.earpiece(batch, p)
+    if k == "G":
+        with batch.at(p["H"],p["R"]["head"]):
+            batch.ball([.086,-.016,-.002],[.012,.022,.014],"1a1926","metal",8,spec=42)
+            batch.ball([.095,-.015,0],[.005,.011,.009],"9badae","metal",7,spec=44)
+            batch.tube([[.086,-.023,-.006],[.088,-.045,-.017],[.076,-.073,-.048],
+                        [.045,-.131,-.085]],.003,"1f212c","metal",6,spec=42)
 
 
 def pose(k, f):
-    return b.solve(k, play.row(k, f), f)
+    neighbour = pose("M", f) if k=="G" and 1075 < f < 1166 else None
+    return b.solve(k, play.row(k, f), f, neighbour)
+
+
+def holster(m):
+    # Stitched oxblood leather at the right hip. Mouth just below the guard.
+    with m.at([-.562,.806,.065],ry(-21)):
+        m.box([.074,.027,-.021],[.079,.091,.079],"30202a","elm",3,-15)
+        m.box([0.,-.006,.037],[.065,.132,.011],"482725","panel",3,-15)
+        m.box([0.,-.005,-.038],[.064,.13,.009],"3e2122","panel",3,-15)
+        for s in [-1,1]:
+            m.box([s*.031,-.006,0],[.008,.132,.072],"442624","elm",3,-15)
+            m.box([s*.022,-.005,.043],[.002,.118,.002],"bc8e57","cloth",3,-15)
+        m.box([0.,.054,.038],[.072,.012,.014],"854232","elm",3,-15)
+        m.ball([0.,.033,.043],[.007,.007,.004],"c5924a","metal",8,spec=-12)
 
 
 def handset(m, at, R):
@@ -75,6 +95,8 @@ def prepare(f, batch_type=Mesh):
                                    anchor=tuple(p["S"]), speech=float(p["talk"]))))
         if "phone" in p:
             handset(other, *p["phone"])
+        if k=="M" and shot["set"]=="hall":
+            holster(other)
         if "gun" in p:
             with other.at(*p["gun"]):
                 marv_pistol.draw(other, asset=marv_pistol.PROP)
