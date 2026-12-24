@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import motion
 from gestures import SPEECH, channels, fields, number, require, samples, timing
+import subtitles
 
 
 ID = r"[A-Za-z_][A-Za-z_0-9-]*"
@@ -69,7 +70,7 @@ class EditBoundsError(ValueError):
 
 
 def resolve(scene, events, columns=COLUMNS):
-    fields(scene, "version title end actors cameras shots actions", "scene")
+    fields(scene, "version title end actors cameras shots actions subtitles", "scene")
     require(type(scene.get("version")) is int and scene["version"] == 1, "scene", "use version 1")
     actors, cameras = scene.get("actors"), scene.get("cameras")
     require(isinstance(actors, dict) and actors and all(map(identifier, actors)), "actors", "name the cast")
@@ -97,7 +98,7 @@ def resolve(scene, events, columns=COLUMNS):
                 and 0 <= event["start"] < event["end"], k, "reconform the locked take")
     following = [f"shot.{key}.start" for key in list(shots)[1:]] + ["end"]
     for (k, shot), after in zip(shots.items(), following, strict=True):
-        fields(shot, "id at camera visible action set hold", k)
+        fields(shot, "id at camera visible action set hold subtitles", k)
         visible = shot.get("visible")
         require(isinstance(visible, list) and all(identifier(a) and a in actors for a in visible)
                 and len(set(visible)) == len(visible), k, "list visible actor IDs once each")
@@ -163,6 +164,8 @@ def resolve(scene, events, columns=COLUMNS):
             if not a <= first < last <= b:
                 raise EditBoundsError(f"{k} hold: keep [{first},{last}) inside its shot [{a},{b})")
             board["shots"][-1]["hold"] = dict(start=first, end=last, why=declared_hold(k, shot)[0])
+        if "subtitles" in shot:
+            board["shots"][-1]["subtitles"] = subtitles.place(shot["subtitles"], f"{k} subtitles")
     beats = {}
     for k, cue in cues.items():
         a, t, b = (marks[f"cue.{k}.{x}"] for x in ("start", "peak", "end"))

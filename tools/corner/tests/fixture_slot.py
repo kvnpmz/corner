@@ -86,9 +86,9 @@ def bound_reports(root,n):
     put(checks/'poses/source.json',[dict(name='one.glb',sha256=blob(pose))])
     put(checks/'poses/blender.json',dict(checks=[dict(boundsOK=True,sha256=sha(pose))]))
     put(checks/'poses/validation.json',dict(poses=1,direction=direction,randomAccess=dict(exact=True)))
-    for name in ('eyes','performance','sightlines','audio-review','matched'):
+    for name in ('eyes','performance','sightlines','audio-review','matched','subtitles'):
         put(checks/(name+'.json'),dict(sha256=digest,edges=[0,2],frames={'1':{}},fastest=1,
-                                      shots=[],lines=[],inspect=[]))
+                                      shots=[],lines=[],inspect=[],cues=[]))
     for name in ('pages.json','workprint-look.jpg','loudness.txt','master.csv','speech.csv',
                  'sequence-fixture.jpg','streams.json'):
         blob(checks/name)

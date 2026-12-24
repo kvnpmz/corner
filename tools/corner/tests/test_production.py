@@ -400,13 +400,13 @@ class Studio(unittest.TestCase):
                                                     eyes=[0,1], blink=0)
         self.craft.SIGHTS = [("G", [1,0,0], [1], 13)]
         with self.assertRaisesRegex(ValueError, "sightline error 90.00"):
-            screening.early(play, self.craft)
+            screening.early(play, self.craft, screening.subtitles.Track([], []))
         self.craft.SIGHTS = [("G", [0,0,1], [1], 13)]
         with patch.object(screening, "project", side_effect=ValueError("face outside view")):
             with self.assertRaisesRegex(ValueError, "outside view"):
-                screening.early(play, self.craft)
+                screening.early(play, self.craft, screening.subtitles.Track([], []))
         with patch.object(screening, "project", return_value=(200,300)):
-            self.assertIn("rail sampled eyes", screening.early(play, self.craft)[0])
+            self.assertIn("rail sampled eyes", screening.early(play, self.craft, screening.subtitles.Track([], []))[0])
 
     def test_eye_and_pose_coverage(self):
         good = [[f, 0, 110, 10, 24, 20, 20] for f in range(8)]

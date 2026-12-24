@@ -12,9 +12,11 @@ import directed
 from directions import read, require
 import sound
 import stillness
+import subtitles
 
 CHECKS = (current() / "checks")
 EARLY = (current() / "work/early/night")
+WRITTEN, CLEAR, STRANGE = 120, 60, 12
 
 
 def decode(movie, width, count):
@@ -100,11 +102,16 @@ def sightline(face, target):
     return float(np.degrees(np.arccos(np.clip(cosine, -1, 1))))
 
 
+def sockets(lens, face):
+    """The box around each eye in the full picture."""
+    spots = (project(lens, point) for point in face["eyes"])
+    return [(int(x) - 40, int(y) - 22, int(x) + 40, int(y) + 22) for x, y in spots]
+
+
 def eyes(im, lens, face):
     patch = Image.new("RGB", (160, 44))
-    for i, point in enumerate(face["eyes"]):
-        x, y = project(lens, point)
-        patch.paste(im.crop((x - 40, y - 22, x + 40, y + 22)), (80 * i, 0))
+    for i, box in enumerate(sockets(lens, face)):
+        patch.paste(im.crop(box), (80 * i, 0))
     r, g, b = np.asarray(patch, float).transpose(2, 0, 1)
     red = (r > 120) & (r - g > 65) & (b > g - 14) & (b > 55)
     vivid = red & (r - np.maximum(g, b) > 90)
@@ -183,7 +190,46 @@ def sightlines(play, craft, face):
     return sights
 
 
-def early(play, craft):
+def acting(lens, face):
+    """The box of a face from the eyes to the lips, or None when that part is out of the picture."""
+    try:
+        points = np.array([project(lens, point) for point in (*face["eyes"], face["mouth"])])
+    except ValueError:
+        return None
+    edge = 0.15 * np.linalg.norm(points[:2].mean(0) - points[2])
+    return *(points.min(0) - edge), *(points.max(0) + edge)
+
+
+def covered(play, track, face, hidden):
+    """Subtitles over a visible face, with a place in the same shot that keeps every face free."""
+    rows = []
+    low, high = (subtitles.PLACES[name] for name in ("low", "high"))
+    names = {high: '"high"', low: '"low"'}
+    for shot in play.shots:
+        texts = [c for c in track.cues if c["shot"] == shot["id"]]
+        seen = []
+        for cue in texts:
+            for f in sorted({*range(cue["start"], cue["end"], 6), cue["end"] - 1}):
+                for k in [] if play.cut[f]["id"] in hidden else play.cut[f]["visible"]:
+                    try:
+                        box = acting(play.lenses[f], face(k, f))
+                    except (ValueError, KeyError):
+                        continue
+                    if box:
+                        seen.append((cue, f, k, box))
+        hits = [(cue, f, k) for cue, f, k, box in seen if subtitles.touches(cue["box"], box)]
+        if not hits:
+            continue
+        now = shot.get("subtitles", low)
+        free = [bottom for bottom in {high, *range(subtitles.SAFE[0] + 2 * subtitles.LEADING, subtitles.SAFE[1] + 1, 20)}
+                if not any(subtitles.touches(subtitles.settled(cue["text"], bottom), box) for cue, _, _, box in seen)]
+        best = min(free, key=lambda b: (abs(b - now) > 40, b != high, abs(b - now), b), default=None)
+        rows.append(dict(shot=shot["id"], actor=hits[0][2], line=" ".join(hits[0][0]["text"].split()),
+                         frame=hits[0][1], place=best and names.get(best, str(best))))
+    return rows
+
+
+def early(play, craft, track):
     """Exact geometry, plus a small advisory sample at delivery resolution."""
     @lru_cache(24)
     def face(k, f):
@@ -192,6 +238,12 @@ def early(play, craft):
     sightlines(play, craft, face)
     warnings = []
     hidden = getattr(craft, "HIDDEN", {})
+    for row in covered(play, track, face, hidden):
+        cure = (f'Put "subtitles": {row["place"]} on that shot in cues.json.' if row["place"]
+                else "No height is free of faces in that shot.")
+        message = f"a subtitle covers {row['actor']}'s face in {row['shot']}, frame {row['frame']}. {cure}"
+        print("WARN", message, flush=True)
+        warnings.append(message)
     principals = getattr(craft, "PRINCIPAL", {})
     for shot in play.shots:
         key, cast = shot["id"], shot["visible"]
@@ -238,18 +290,44 @@ def repeated(checks, most=24):
     return loose if len(loose) <= most else [loose[int(i)] for i in np.linspace(0, len(loose) - 1, most)]
 
 
-def moving(play, still, seen, fresh):
+def moving(play, track, still, seen, fresh):
     """Fail where fresh renders move and the finished movie does not. A declared hold excuses nothing here."""
     rows = []
     for a, b in still:
         frames = stillness.moments(a, b)
+        text = {f: track.hidden(a, *fresh[a].shape) | track.hidden(f, *fresh[a].shape) for f in frames}
         for f in frames[1:]:
-            missed = stillness.lost((fresh[a], fresh[f]), (seen[a], seen[f]))
+            missed = stillness.lost((fresh[a], fresh[f]), (seen[a], seen[f]), text[f])
             require(missed is None, f"frames {a} to {f}",
                     f"the scene moves in shot {play.cut[a]['id']} and the movie stands still, render it again")
-        scene = max(float(stillness.change(fresh[a], fresh[f]).max()) for f in frames)
+        scene = max(float(stillness.change(fresh[a], fresh[f], text[f]).max()) for f in frames)
         rows.append(dict(shot=play.cut[a]["id"], start=a, end=b, compared=frames, sceneChange=round(scene, 2)))
     return rows
+
+
+def lettering(track, f, image, report):
+    """Every subtitle must be readable on each of its frames, and gone on the frames beside them."""
+    active = track.at(f)
+    for i, cue in enumerate(track.cues):
+        if not cue["start"] - 1 <= f <= cue["end"]:
+            continue
+        contrast = track.contrast(image, cue)
+        if cue in active:
+            require(contrast >= WRITTEN, f"frame {f}", f"the movie does not show the subtitle {cue['text']!r}")
+            report[i] = min(contrast, report.get(i, 255.0))
+        elif not any(subtitles.touches(cue["box"], other["box"]) for other in active):
+            require(contrast <= CLEAR, f"frame {f}", f"the subtitle {cue['text']!r} is still in the movie")
+
+
+def drawn(f, image, live):
+    """Refuse a mark that the scene and its subtitles do not draw, however small it is."""
+    delta = stillness.change(stillness.luma(image), stillness.luma(live))
+    worst = float(delta.max())
+    if worst >= STRANGE:
+        row, column = np.unravel_index(int(delta.argmax()), delta.shape)
+        raise ValueError(f"frame {f}: the movie shows something near x {column * 40 + 20}, y {row * 40 + 20} "
+                         "that the scene does not draw")
+    return worst
 
 
 def review(play, movie, audio):
@@ -291,6 +369,7 @@ def review(play, movie, audio):
                 if e["speaker"] in s["visible"] and s["start"] < e["end"] and e["start"] < s["end"]
             )
     traces = {e["id"]: [] for e in play.events}
+    track, letters, under, behind = subtitles.load(current()), {}, set(), set()
     matched, samples, seen, fresh = {}, {}, {}, {}
     mouths, pairs, comparison = [], [], []
     rms = np.sqrt((audio.mean(1).astype(float).reshape(-1, 1600) ** 2).mean(1))
@@ -315,12 +394,15 @@ def review(play, movie, audio):
             comparison.extend(frame.resize((270, 480)) for frame in (before[f], im))
         if f in refs or f in edges or abs(f - fast) <= 1:
             im.save(detail / f"full_{f:04}.png")
+        lettering(track, f, im, letters)
         if f in refs:
             live = play.render(f)
             if f in probes:
                 seen[f], fresh[f] = stillness.luma(im), stillness.luma(live)
+            live = track.burn(live, f)
             delta = np.abs(np.asarray(im, float) - np.asarray(live))
-            matched[f] = dict(meanRGB=float(delta.mean()), p99=float(np.percentile(delta, 99)))
+            matched[f] = dict(meanRGB=float(delta.mean()), p99=float(np.percentile(delta, 99)),
+                              local=round(drawn(f, im, live), 2))
             require(delta.mean() < 5, f, "live reference differs from encode")
         if key in hidden:
             continue
@@ -328,22 +410,30 @@ def review(play, movie, audio):
         k = principals.get(key, cast[0] if len(cast) == 1 else None)
         if k:
             require(k in cast, key, "principal not visible")
-            patch, row = eyes(im, lens, face(k, f))
-            samples.setdefault(key, []).append([f, *row])
-            if f % 4 == 0 or f in refs:
-                pairs.append(patch)
+            if any(track.covers(f, box) for box in sockets(lens, face(k, f))):
+                behind.add(key)
+            else:
+                patch, row = eyes(im, lens, face(k, f))
+                samples.setdefault(key, []).append([f, *row])
+                if f % 4 == 0 or f in refs:
+                    pairs.append(patch)
         for e in play.events:
             k = e["speaker"]
             if k in cast and e["start"] <= f < e["end"]:
                 a = face(k, f)
                 x, y = project(lens, a["mouth"])
                 w = 62 if len(cast) == 2 else 66
-                crop = im.crop((x - w, y - w // 2, x + w, y + w // 2))
+                box = int(x) - w, int(y) - w // 2, int(x) + w, int(y) + w // 2
+                if track.covers(f, box):
+                    under.add(e["id"])
+                    continue
+                crop = im.crop(box)
                 mouths.append(crop)
                 dark = int(np.sum(np.asarray(crop.convert("L")) < 39))
                 traces[e["id"]].append([f, a["talk"], float(rms[f]), dark])
     require(matched.keys() == refs, "matched", "missing reference frames")
-    stood = moving(play, still, seen, fresh)
+    require(letters.keys() == set(range(len(track.cues))), "subtitles", "missing in the movie")
+    stood = moving(play, track, still, seen, fresh)
     panel(comparison, CHECKS / "workprint-look.jpg", 270, 480, 4)
     panel(mouths, CHECKS / "mouths.jpg", 132, 68)
     panel(pairs, CHECKS / "eye-pairs.png", 160, 46, 6)
@@ -353,7 +443,9 @@ def review(play, movie, audio):
         return float(np.corrcoef(a, b)[0, 1])
 
     stats = {}
-    for key in sorted(visible):
+    under = {key for key in under if len(traces[key]) < 8}
+    behind = {key for key in behind if sum(row[1] < 0.15 for row in samples.get(key, [])) < 6}
+    for key in sorted(visible - under):
         frames, opening, volume, area = np.array(traces[key]).T
         if hasattr(craft, "check_mouth"):
             craft.check_mouth(key, frames, opening, volume, area)
@@ -373,9 +465,13 @@ def review(play, movie, audio):
             lines=stats,
             measurements=traces,
             hidden=hidden,
+            covered=sorted(under),
             columns=["frame", "talk", "decodedRMS", "darkPixels"],
         ),
-        eyes=dict(shots=eye_stats(samples, craft), measurements=samples),
+        eyes=dict(shots=eye_stats({k: v for k, v in samples.items() if k not in behind}, craft),
+                  measurements=samples, covered=sorted(behind)),
+        subtitles=dict(cues=[dict(start=c["start"], end=c["end"], text=c["text"], box=c["box"],
+                                  contrast=round(letters[i], 1)) for i, c in enumerate(track.cues)]),
         matched=dict(frames=matched, fastest=fast, edges=sorted(edges), still=stood),
         sightlines=dict(samples=sights, unit="degrees"),
     )
@@ -395,4 +491,6 @@ def review(play, movie, audio):
         "sights",
         len(matched),
         "live matches",
+        len(track.cues),
+        "subtitles",
     )

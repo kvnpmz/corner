@@ -313,6 +313,12 @@ def held(shot, a, b):
     return [(x, y) for x, y in ((a, min(b, hold["start"])), (max(a, hold["end"]), b)) if x < y]
 
 
+def expected(o, images, cameras, a, b):
+    """How much the scene should change from frame a to frame b because of the camera alone."""
+    y = stillness.luma(images[a])
+    return stillness.camera_change(y, cameras[a], cameras[b], o.track.hidden(a, *y.shape))
+
+
 def quiet(o, runs, images, duplicates):
     """Sort still stretches into declared, undeclared and frozen while the camera was directed to move."""
     cameras = [row[1:] for row in read(o.episode / "cameras.json")["frames"]]
@@ -322,14 +328,13 @@ def quiet(o, runs, images, duplicates):
         for a, b in held(shot, start, end):
             if b - a < stillness.SHORTEST:
                 continue
-            if stillness.camera_change(stillness.luma(images[a]), cameras[a], cameras[b - 1]) >= FROZEN:
+            if expected(o, images, cameras, a, b - 1) >= FROZEN:
                 frozen.append([a, b])
             elif b - a >= stillness.NOTICEABLE:
                 unexplained.append(dict(shot=str(shot["id"]), start=a, end=b))
     for f in np.flatnonzero(duplicates).tolist():
         shot = next(s for s in o.board["shots"] if s["start"] <= f < s["end"])
-        if (f > shot["start"] and held(shot, f, f + 1) and stillness.camera_change(
-                stillness.luma(images[f - 1]), cameras[f - 1], cameras[f]) >= FROZEN):
+        if f > shot["start"] and held(shot, f, f + 1) and expected(o, images, cameras, f - 1, f) >= FROZEN:
             repeats.append(f)
     return frozen, repeats, unexplained
 
@@ -352,7 +357,7 @@ def picture(o, seen, hashes):
     for row in unexplained:
         print(notice(o, row), flush=True)
     return dict(
-        luma_measurement="180x320 RGB downsample, Rec.709 coefficients, every frame",
+        luma_measurement="180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
         duplicate_test="Adjacent Murmur3 hashes of full decoded YUV frames",
         noncut_extrema_frame_value=extrema(data, o.cuts),
         min_std_any_frame=float(data[:, 2].min()),

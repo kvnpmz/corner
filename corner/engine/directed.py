@@ -16,6 +16,7 @@ import numpy as np
 
 from directions import COLUMNS, animate, camera_frames, index, read, require, resolve
 import sound
+import subtitles
 
 
 HERE = current()
@@ -135,16 +136,6 @@ def saved_inputs(receipt, *, capture=False):
                 f"missing or damaged rebuild copy {target}, restore or rerun prep")
 
 
-def stamp(sample):
-    sec, ms = divmod(round(sample/48), 1000)
-    return f"00:{sec//60:02d}:{sec%60:02d},{ms:03d}"
-
-
-def subtitles(events):
-    return "\n".join(f'{i}\n{stamp(e["startSample"])} --> {stamp(e["endSample"])}\n{e["text"]}\n'
-                     for i, e in enumerate(events, 1))
-
-
 def locked():
     import readings
     with contextlib.redirect_stdout(io.StringIO()):
@@ -213,10 +204,11 @@ def compile_scene():
     check_imports(Path.cwd(), HERE.resolve(), sys.modules.copy())
     cameras = camera_frames(scene, board, getattr(blocking, "camera", None))
     art, anim = tracks(events, board["frames"], scene=scene, plan=plan)
+    text = subtitles.compose(events, board["shots"], board["frames"], scene.get("subtitles", {}), sound.wav)
     bundle = {"performance.json": encode(events), "shots.json": encode(board),
               "cameras.json": encode(dict(frames=cameras)), "animation.json": encode(anim),
               "articulation.json": encode(art),
-              "candidate.srt": subtitles(events).encode()}
+              "candidate.srt": subtitles.write(text).encode()}
     require(fingerprint() == before, "inputs", "changed during compile, retry")
     from cornerctl.inputs import recovery, tooling
     copies, manifest = recovery(Path.cwd(), before)
@@ -308,7 +300,8 @@ def preview(key):
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         movie = Path(tmp) / "preview.mp4"
-        render_movie(play, movie, 360, 0, first, end, HERE / "audio/mix.wav", mode="clip", production=True)
+        render_movie(play, movie, 360, 0, first, end, HERE / "audio/mix.wav", mode="clip",
+                     burn=subtitles.load(HERE).burn, production=True)
         from cornerctl.previews import sidecars
         sheet, report = sidecars(movie, first, end, play.shots)
         load()
@@ -321,17 +314,20 @@ def preview(key):
 
 def inspect(mode, key=None):
     bundle, board, beats = compile_scene()
+    texts = subtitles.read(bundle["candidate.srt"].decode())
     if mode == "shot":
         shot = next((s for s in board["shots"] if s["id"] == key), None)
         require(shot, key, "choose a shot ID")
         beats = {k: v for k, v in beats.items() if v["start"] < shot["end"] and v["end"] > shot["start"]}
-        return dict(shot=shot, beats=beats)
+        texts = [t for t in texts if t["start"] < shot["end"] and t["end"] > shot["start"]]
+        return dict(shot=shot, beats=beats, subtitles=texts)
     if mode == "actor":
         require(key in json.loads(bundle["animation.json"])["actors"], key, "choose a cast ID")
         return dict(actor=key, beats={k: v for k, v in beats.items() if v["actor"] == key},
                     shots=[s["id"] for s in board["shots"] if key in s["visible"]],
                     lines=[e["id"] for e in json.loads(bundle["performance.json"]) if e["speaker"] == key])
-    return dict(frames=board["frames"], cuts={s["id"]: s["start"] for s in board["shots"]}, beats=beats)
+    return dict(frames=board["frames"], cuts={s["id"]: s["start"] for s in board["shots"]}, beats=beats,
+                subtitles=texts)
 
 
 def explain(exc):

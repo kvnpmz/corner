@@ -21,8 +21,9 @@ DATA = dict(
     previous=dict(path='episodes/part26/versions/x.mp4', sha256=OLD, changed_frames=12, changed_shots=['wide'],
                   removed_tail=0, ranges=[[3, 15]], previous_frames=1530, audio_changed=True),
     coverage=dict(matched=[0, 15, 1529], held=[dict(shot='wide', start=40, end=90, why='nobody answers.')],
-                  still=[dict(shot='wide', start=42, end=88, compared=[42, 87], sceneChange=.2)], poses=8, eyes={'wide': 40}, lips={'burn': 9}, unseen_faces={'street': 'Too far.'},
-                  offscreen_lines=['ooh'], sight_targets=0,
+                  still=[dict(shot='wide', start=42, end=88, compared=[42, 87], sceneChange=.2)], subtitles=16, poses=8,
+                  eyes={'wide': 40}, lips={'burn': 9}, unseen_faces={'street': 'Too far.'}, covered_lips=['okay'],
+                  covered_eyes=['vent'], offscreen_lines=['ooh'], sight_targets=0,
                   clearance=dict(frames=1530, pairs=60, figures={'M': 1500}, not_measured={'cat': 'test_cat.py'})))
 
 
@@ -41,8 +42,11 @@ class PageTests(unittest.TestCase):
         looked = parts['What the checks looked at']
         self.assertIn('wide holds still on purpose from frame 40 to 90: nobody answers.\n', looked)
         self.assertIn('Still stretches compared with fresh renders, which are just as still: wide 42 to 88.', looked)
+        self.assertIn('All 16 subtitles were read back from the movie on every one of their frames.', looked)
         gaps = parts['What they did not']
-        for says in ('street: Too far.', 'ooh', 'cat was left out of the clipping check: test_cat.py', 'No sight targets',
+        for says in ('street: Too far.', 'Lips behind a subtitle, so not compared: okay.',
+                     'Eyes behind a subtitle, so not measured: vent.', 'Spoken off screen, so no lips to compare: ooh.',
+ 'cat was left out of the clipping check: test_cat.py', 'No sight targets',
                      'judgments. No check makes them'):
             self.assertIn(says, gaps)
 

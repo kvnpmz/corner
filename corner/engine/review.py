@@ -9,9 +9,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 if __package__:
-    from . import stillness
+    from . import stillness, subtitles
 else:
     import stillness
+    import subtitles
 
 
 def read(path):
@@ -48,6 +49,7 @@ def arguments(description, extracts=False):
         raise ValueError("Expected shared shot schema. Use the original episode tools for legacy films.")
     o.out.mkdir(exist_ok=True, parents=True)
     o.events = read(o.episode / "performance.json")
+    o.track = subtitles.load(o.episode)
     o.count = o.board["frames"]
     o.cuts = [s["start"] for s in o.board["shots"]]
     return o
@@ -85,6 +87,7 @@ def native(o):
 
 
 def scan(o):
+    """Measure the scene on every frame. Subtitles are left out, they must not hide a dark or frozen picture."""
     w, h = stillness.SIZE
     cmd = [
         "ffmpeg",
@@ -109,18 +112,19 @@ def scan(o):
     values = np.empty((o.count, 6))
     still = stillness.Runs(o.cuts)
     with sp.Popen(cmd, stdout=sp.PIPE) as proc:
-        previous = None
+        previous, covered = None, False
         for f in range(o.count):
             block = proc.stdout.read(w * h * 3)
             if len(block) != w * h * 3:
                 raise ValueError(f"Incomplete picture at frame {f}")
             im = Image.frombytes("RGB", (w, h), block)
             images.append(im)
-            y = stillness.luma(im)
-            still.add(f, y)
-            motion = 0 if previous is None else np.abs(y - previous).mean()
-            values[f] = f, y.mean(), y.std(), motion, (y < 8).mean(), (y > 245).mean()
-            previous = y
+            y, text = stillness.luma(im), o.track.hidden(f, h, w)
+            still.add(f, y, text)
+            motion = 0 if previous is None else np.abs(y - previous)[~(text | covered)].mean()
+            scene = y[~text]
+            values[f] = f, scene.mean(), scene.std(), motion, (scene < 8).mean(), (scene > 245).mean()
+            previous, covered = y, text
         if proc.stdout.read(1) or proc.wait():
             raise ValueError("Extra frame or failed video decode")
     still.close(o.count)

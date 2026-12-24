@@ -153,7 +153,7 @@ def evidence(root, movie):
         if not m["boundsOK"] or r["sha256"] != m["sha256"] or file_hash(root, name) != r["sha256"]:
             raise ValueError(f"bad pose {name}")
     if movie:
-        for key in ("checks", "eyes", "matched", "performance", "sightlines", "audio-review"):
+        for key in ("checks", "eyes", "matched", "performance", "sightlines", "subtitles", "audio-review"):
             if report(key + ".json")["sha256"] != movie:
                 raise ValueError(f"stale {key} report")
             names.append(f"{Layout(root).relative}/checks/{key}.json")

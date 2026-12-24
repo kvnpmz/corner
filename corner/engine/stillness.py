@@ -27,9 +27,12 @@ def squares(values):
     return values.astype(float).reshape(h // SQUARE, SQUARE, w // SQUARE, SQUARE).mean((1, 3))
 
 
-def change(a, b):
-    """Brightness change in every square, of 255. Encoding one frozen picture again moves 0.6 at most."""
-    return squares(np.abs(a - b))
+def change(a, b, text=False):
+    """Brightness change in every square, of 255. Encoding one frozen picture again moves 0.6 at most.
+
+    text marks the pixels that show subtitles in either picture. They say nothing about the scene.
+    """
+    return squares(np.where(text, 0, np.abs(a - b)))
 
 
 class Runs:
@@ -38,10 +41,10 @@ class Runs:
     def __init__(self, cuts):
         self.cuts, self.found, self.start = set(cuts), [], None
 
-    def add(self, f, y):
-        if self.start is None or f in self.cuts or change(self.first, y).max() >= VISIBLE:
+    def add(self, f, y, text=False):
+        if self.start is None or f in self.cuts or change(self.first, y, self.text | text).max() >= VISIBLE:
             self.close(f)
-            self.start, self.first = f, y
+            self.start, self.first, self.text = f, y, text
 
     def close(self, end):
         if self.start is not None and end - self.start >= SHORTEST:
@@ -59,7 +62,7 @@ def _view(row, points):
     return np.stack([offset @ side, -offset @ np.cross(side, ahead)], -1) / depth[..., None] * scale
 
 
-def camera_change(y, before, after):
+def camera_change(y, before, after, text=False):
     """How much picture y should change when its camera moves between two rows of the shot list.
 
     Points at the aim distance are followed from one view to the other. The brightness they cross on
@@ -78,7 +81,7 @@ def camera_change(y, before, after):
     points = aim + reach * ((columns - w / 2)[..., None] * side - (rows - h / 2)[..., None] * up)
     shift = np.repeat(np.repeat(_view(after, points) - _view(before, points), SQUARE, 0), SQUARE, 1)
     down, across = np.gradient(y.astype(float))
-    return float(squares(np.abs(across * shift[..., 0] + down * shift[..., 1])).max())
+    return float(squares(np.where(text, 0, np.abs(across * shift[..., 0] + down * shift[..., 1]))).max())
 
 
 def moments(first, end):
@@ -86,8 +89,8 @@ def moments(first, end):
     return sorted({int(f) for f in np.linspace(first, end - 1, min(8, 2 + (end - first) // NOTICEABLE))})
 
 
-def lost(scene, movie):
+def lost(scene, movie, text=False):
     """Largest change that two fresh renders show and the same two movie frames do not, or None."""
-    wanted, shown = change(*scene), change(*movie)
+    wanted, shown = change(*scene, text), change(*movie, text)
     missing = np.where((wanted >= 2 * VISIBLE) & (shown < wanted / 3), wanted, 0)
     return float(missing.max()) if missing.any() else None

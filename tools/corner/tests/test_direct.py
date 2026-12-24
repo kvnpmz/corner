@@ -297,7 +297,8 @@ class DirectCLI(CornerTestCase):
         shared.write_text(shared.read_text() + "\n")
         result = self.run_cli("prepare", 18, "--wait", 60, timeout=70)
         self.assertEqual(result.returncode, 1, result.stdout)
-        self.assertIn("commit these shared files yourself, corner prepare never does: engine/gestures.py", result.stdout)
+        self.assertIn("shared files have uncommitted changes: engine/gestures.py. Somebody may still", result.stdout)
+        self.assertIn("Do not commit or revert them unless they are yours", result.stdout)
         git("checkout", "--", "project/engine/gestures.py")
         head = git("rev-parse", "HEAD")
         (self.ep/"mix.py").write_text("# staged\n")
@@ -339,7 +340,7 @@ class DirectCLI(CornerTestCase):
             if i:
                 self.assertEqual(now, original)
             original = now
-        self.assertIn(b'00:00:00,010 --> 00:00:00,172',now['candidate.srt'])
+        self.assertEqual(now['candidate.srt'], b'1\n00:00:00,000 --> 00:00:00,800\nOne.\n')
         for path in [self.ep/'cues.json',self.ep/'craft.py',self.project/'engine/gestures.py',
                      self.wav,self.ep/'approved.json',self.ep/'animation.json']:
             raw = path.read_bytes()
@@ -476,7 +477,7 @@ class DirectCLI(CornerTestCase):
                     samples=15488,endSample=15988,end=10)
         self.assertEqual(read(self.ep/'performance.json'),[prev])
         self.assertEqual(read(self.ep/'shots.json')['frames'],54)
-        self.assertIn('00:00:00,333', (self.ep/'candidate.srt').read_text())
+        self.assertEqual((self.ep/'candidate.srt').read_text(), '1\n00:00:00,000 --> 00:00:00,800\nOne.\n')
 
     def test_new_episode_has_both_checks_and_waits_for_its_brief(self):
         proc, data = self.run_json('prompt','iterate',18,'--notes','look')

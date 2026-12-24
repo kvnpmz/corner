@@ -13,6 +13,7 @@ import numpy as np
 import directed
 from directions import read, require
 import sound
+import subtitles
 
 DEST = (current() / "checks/poses")
 BLENDER = "/workspace/tools/blender/current/blender"
@@ -118,7 +119,7 @@ def models(play):
     import screening
 
     info = smoke(play)
-    info["eyeWarnings"] = screening.early(play, craft)
+    info["warnings"] = screening.early(play, craft, subtitles.load(current()))
     selected = samples(play, getattr(craft, "POSES", {}))
     DEST.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=DEST.parent) as tmp:

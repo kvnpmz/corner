@@ -39,11 +39,14 @@ class Movies(unittest.TestCase):
         play = SimpleNamespace(N=10, make_cast=lambda **kw: False, scope=None)
         with patch.object(packed, "mesh_type", return_value=Mesh), \
                 patch.object(movie, "_fallback", return_value="multiple live threads"):
-            with self.assertRaisesRegex(ValueError, "multiple live threads"):
+            with self.assertRaisesRegex(ValueError, "needs its subtitles"):
                 movie.encode(play, "test", 720, 4, 0, 10, "mix", mode="candidate", production=True)
+            plain = dict(mode="candidate", burn=lambda image, f: image, production=True)
+            with self.assertRaisesRegex(ValueError, "multiple live threads"):
+                movie.encode(play, "test", 720, 4, 0, 10, "mix", **plain)
             play.scope = object()
             with self.assertRaisesRegex(ValueError, "stage already open"):
-                movie.encode(play, "test", 720, 4, 0, 10, "mix", mode="candidate", production=True)
+                movie.encode(play, "test", 720, 4, 0, 10, "mix", **plain)
         for count in (1, 2, 3, 10):
             report = dict(renderer="engine/movie.py@1", encodedFrames=count,
                           meshWorkers=min(count, 3), readbacks=min(count, 3), encoderThread=True)

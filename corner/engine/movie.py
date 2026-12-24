@@ -189,14 +189,19 @@ def check_pipeline(stats, count):
         raise ValueError("missing or incomplete movie pipeline evidence, rebuild through corner build")
 
 
-def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, production=False):
-    """Use loaded play data and absolute frame numbers. Keep the existing encoder and presets."""
+def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, burn=None, production=False):
+    """Use loaded play data and absolute frame numbers. Keep the existing encoder and presets.
+
+    burn(image, frame) returns the picture with its subtitles. A movie for people always has it.
+    """
     if not 0 <= first < end <= play.N:
         raise ValueError(f"invalid movie range [{first},{end})")
     started = time.monotonic()
     batch = NativeMesh if packed.mesh_type() is packed.StreamMesh else Mesh
     reused = play.make_cast(reuse_maps=True)
     reason = "stage already open" if getattr(play, "scope", None) is not None else _fallback()
+    if production and burn is None:
+        raise ValueError("a production movie needs its subtitles, pass subtitles.load(folder).burn")
     if production and reason:
         raise ValueError(f"cannot start movie workers ({reason}). Open GL only in staging.stage, "
                          "leave imports single-threaded and use the forked runner")
@@ -219,7 +224,7 @@ def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, p
                     observe(f, image)
                 if f == end - 1 and scope.ctx.error != "GL_NO_ERROR":
                     raise RuntimeError("graphics error during movie render")
-                yield f, image
+                yield f, image if burn is None else burn(image, f)
 
         def run(take):
             presets.encode(take, path, width, first, end, mix, mode=mode)

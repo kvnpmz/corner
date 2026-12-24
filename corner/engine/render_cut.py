@@ -15,6 +15,7 @@ import directed
 import movie
 import presets
 import sound
+import subtitles
 
 HERE = current()
 ENGINE = Path("engine")
@@ -175,7 +176,8 @@ def render(mode):
         capture(dest / "inputs", engine)
     start = time.monotonic()
     mix = HERE / "audio/mix.wav"
-    scope, pipeline = movie.encode(play, path, width, samples, 0, play.N, mix, mode=mode, production=True)
+    scope, pipeline = movie.encode(play, path, width, samples, 0, play.N, mix, mode=mode,
+                                   burn=subtitles.load(HERE).burn, production=True)
     movie.check_pipeline(pipeline, play.N)
     directed.prepared()
     if hashes() != engine or directed.binding() != source:
@@ -187,7 +189,8 @@ def render(mode):
         movie=sound.digest(path), width=width, internalWidth=width, height=width * 16 // 9,
         direction=source["direction"], frames=play.N, msaa=samples, mode=mode,
         preset=presets.preset(mode), gpu=scope.ctx.info["GL_RENDERER"], mapTaps=scope.taps,
-        seconds=time.monotonic() - start, engine=engine, audio=sound.digest(mix), pipeline=pipeline))
+        seconds=time.monotonic() - start, engine=engine, audio=sound.digest(mix),
+        subtitles=sound.digest(HERE / "candidate.srt"), pipeline=pipeline))
     print("PASS", mode, path, play.N, flush=True)
 
     review(mode, dest, path)
@@ -196,7 +199,7 @@ def render(mode):
 def main(mode, *args):
     if mode not in ("beat", "workprint", "look", "candidate") or len(args) != int(mode == "beat"):
         raise ValueError("use workprint, look, candidate or beat ID")
-    for module in (directed, movie, presets, sound):
+    for module in (directed, movie, presets, sound, subtitles):
         if Path(module.__file__).resolve().parent != Path.cwd() / ENGINE:
             raise ValueError(f"restore live engine import for {module.__name__}")
     writable()

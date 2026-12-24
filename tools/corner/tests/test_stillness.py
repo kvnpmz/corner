@@ -19,10 +19,12 @@ import directions
 from engine import check, review
 import presets
 import stillness
+import subtitles
 with engine_context():
     import screening
 
 HELD, LIVE = 60, 40
+PLAIN = subtitles.Track([], [])
 COUNT = HELD + LIVE
 CAMERA = [0, 1.2, 4, 0, 1, 0, 34]
 PUSHED = [0, 1.2, 3.2, 0, 1, 0, 34]
@@ -61,7 +63,7 @@ class Stillness(unittest.TestCase):
         rows = [["wait", *row] for row in moved] + [["blink", *CAMERA]] * LIVE
         (self.folder / "cameras.json").write_text(json.dumps(dict(frames=rows)))
         return SimpleNamespace(count=COUNT, draft=True, cuts=[0, HELD], board=board, movie=self.movie, out=self.folder,
-                               episode=self.folder, ep="part26", root=self.folder)
+                               episode=self.folder, ep="part26", root=self.folder, track=PLAIN)
 
     def picture(self, *args, **shot):
         o = self.options(*args, **shot)
@@ -143,7 +145,7 @@ class LiveComparison(unittest.TestCase):
         self.frames = stillness.moments(0, HELD)
 
     def compare(self, movie, scene):
-        return screening.moving(self.play, [[0, HELD]], movie, scene)
+        return screening.moving(self.play, PLAIN, [[0, HELD]], movie, scene)
 
     def test_a_held_scene_passes_and_is_recorded(self):
         same = dict.fromkeys(self.frames, self.still)

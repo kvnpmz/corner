@@ -120,18 +120,21 @@ def _coverage(layout):
     def report(name):
         return json.loads(contracts.read(contracts.local(layout.checks, name)))
 
-    checks, matched, eyes, acting = (report(name + '.json') for name in ('checks', 'matched', 'eyes', 'performance'))
+    checks, matched, eyes, acting, texts = (
+        report(name + '.json') for name in ('checks', 'matched', 'eyes', 'performance', 'subtitles'))
     clearance = report('clearance.json')
     lips = acting['lines'] if isinstance(acting['lines'], dict) else {}
     figures = clearance.get('figures') or {}
+    behind = acting.get('covered') or []
     return dict(
         matched=sorted(map(int, matched['frames'])),
         held=checks.get('intentional_holds') or [], still=matched.get('still') or [],
         poses=report('poses/validation.json')['poses'],
         eyes={shot: len(rows) for shot, rows in (eyes.get('measurements') or {}).items()},
         lips={line: row['samples'] for line, row in lips.items()},
-        unseen_faces=acting.get('hidden') or {},
-        offscreen_lines=[line for line in checks.get('offscreen_lines') or [] if line not in lips],
+        unseen_faces=acting.get('hidden') or {}, covered_lips=behind, covered_eyes=eyes.get('covered') or [],
+        offscreen_lines=[line for line in checks.get('offscreen_lines') or [] if line not in (*lips, *behind)],
+        subtitles=len(texts['cues']),
         sight_targets=len(report('sightlines.json').get('samples') or []),
         clearance=dict(frames=clearance.get('frames', 0), pairs=clearance.get('pairs', 0),
                        figures={name: row['frames'] for name, row in figures.items()},
@@ -194,6 +197,8 @@ def _covered(facts):
              *([f'Still stretches compared with fresh renders, which are just as still: '
                 + ', '.join(f'{row["shot"]} {row["start"]} to {row["end"]}' for row in facts['still']) + '.']
                if facts['still'] else []),
+             *([f'All {facts["subtitles"]} subtitles were read back from the movie on every one of their frames.']
+               if facts['subtitles'] else []),
              f'{facts["poses"]} poses were opened in Blender.',
              'Eyes were measured in ' + (', '.join(f'{k} ({v} frames)' for k, v in facts['eyes'].items()) or 'no shot') + '.',
              'Lips were compared with the sound for ' + (', '.join(facts['lips']) or 'no line') + '.',
@@ -204,6 +209,10 @@ def _covered(facts):
 
 def _uncovered(facts):
     lines = [f'No face to check in {shot}: {str(why).rstrip(".")}.' for shot, why in facts['unseen_faces'].items()]
+    for key, rest in (('covered_lips', 'Lips behind a subtitle, so not compared'),
+                      ('covered_eyes', 'Eyes behind a subtitle, so not measured')):
+        if facts[key]:
+            lines.append(f'{rest}: ' + ', '.join(facts[key]) + '.')
     if facts['offscreen_lines']:
         lines.append('Spoken off screen, so no lips to compare: ' + ', '.join(facts['offscreen_lines']) + '.')
     if not facts['sight_targets']:

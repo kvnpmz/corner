@@ -20,6 +20,7 @@ def rehearse(spec):
     """Use the compiled player and stage, without mixing or encoding a movie."""
     import directed
     import play
+    import subtitles
     from PIL import Image, ImageDraw, ImageFont
 
     play.data()
@@ -27,12 +28,13 @@ def rehearse(spec):
     if not 1 <= len(frames) <= 12 or not all(0 <= f < play.N for f in frames):
         raise ValueError(f'choose 1–12 frames in 0..{play.N-1}')
     play.setup(360, 0)
+    track = subtitles.load(directed.HERE)
     cols = min(4, len(frames))
     sheet = Image.new('RGB', (cols*360, 666*((len(frames)+cols-1)//cols)), '#171a20')
     labels = ImageDraw.Draw(sheet)
     font = ImageFont.load_default(size=17)
     for i, frame in enumerate(frames):
-        image = play.render(frame)
+        image = track.burn(play.render(frame), frame)
         x, y = (i%cols)*360, (i//cols)*666
         sheet.paste(image, (x, y))
         labels.text((x+5, y+643), f"{frame}   {play.cut[frame]['id']}", fill='white', font=font)

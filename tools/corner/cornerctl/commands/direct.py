@@ -18,7 +18,7 @@ EXAMPLES = [
     ('corner direct 19 take hook', 'inspect individual alternatives and clip paths'),
     ('corner direct actions', 'controls and default timing'),
     ('corner direct 18 check --json', 'resolve the scene without writing'),
-    ('corner direct 18 shot wide', 'cast, lines and actions'),
+    ('corner direct 18 shot wide', 'cast, lines, hold, subtitles and actions'),
     ('corner direct 18 actor M', 'shots, speech and beats'),
     ('corner direct 18 compile', 'write performance and edit from locked takes'),
     ('corner direct 18 preview reply', 'prep if needed and render an action or shot'),
@@ -122,12 +122,18 @@ def run(args, ctx):
                  ([key] if key else []), ctx.project_root / 'engine')
     if mode == 'check':
         cuts = [f'{k}@{f}' for k, f in data['cuts'].items()]
-        lines = [f"{data['frames']} frames, {len(cuts)} shots, {len(data['beats'])} actions",
+        lines = [f"{data['frames']} frames, {len(cuts)} shots, {len(data['beats'])} actions, "
+                 f"{len(data['subtitles'])} subtitles",
                  'cuts ' + shorten(' '.join(cuts), 160, placeholder=' … (--json)')]
     elif mode == 'shot':
         shot = data['shot']
         lines = [f"{key} [{shot['start']},{shot['end']}) camera={shot['camera']} visible={shot['visible']}",
                  f"lines={shot['lines']} offscreen={shot['offscreen']} {shot['action']}"[:180]]
+        if 'hold' in shot:
+            hold = shot['hold']
+            lines.append(f"hold [{hold['start']},{hold['end']}) {hold['why']}")
+        lines.extend(f"subtitle [{t['start']},{t['end']}) {' / '.join(t['text'].splitlines())}"
+                     for t in data['subtitles'])
     else:
         lines = [f"{key} shots={data['shots']}"[:180], f"lines={data['lines']}"[:180]]
     lines.extend(f"{k} {v['actor']} {v['action']} [{v['start']},{v['end']}) peak={v['peak']}"

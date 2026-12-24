@@ -40,7 +40,8 @@ def settled(project, names, approved):
                          "the approval covers only the sources of the approved movie")
     own = [name for name in names if name.startswith(project.part_rel + "/")]
     shared = [name for name in names if name not in own]
-    steps = [f"commit these shared files yourself, corner prepare never does: {listed(shared)}"] if shared else []
+    steps = [f"shared files have uncommitted changes: {listed(shared)}. Somebody may still be working on them. "
+             "Do not commit or revert them unless they are yours, wait or tell the owner"] if shared else []
     if own:
         steps.append(f"run corner prepare {project.n}, which commits {listed(own)}")
     raise GuardError(". ".join(steps))

@@ -10,6 +10,7 @@ import directed
 from directions import require
 import sound
 import soundstage
+import subtitles
 import voicebank
 
 HERE = current()
@@ -17,42 +18,30 @@ CHECKS = HERE / "checks"
 
 
 def captions(events, frames):
+    """candidate.srt must hold the approved words, each line at its own time, on whole frames."""
     path = HERE / "candidate.srt"
-    text = path.read_text(encoding="utf-8").strip()
-    entries = text.split("\n\n") if text else []
-    packets = []
-    if events:
-        packets = json.loads(
-            subprocess.check_output(
-                [
-                    "ffprobe",
-                    "-v",
-                    "error",
-                    "-show_packets",
-                    "-show_entries",
-                    "packet=pts_time,duration_time",
-                    "-of",
-                    "json",
-                    path,
-                ]
-            )
-        )["packets"]
+    cues = subtitles.read(path.read_text(encoding="utf-8"))
+    left = {e["id"]: e["text"].split() for e in events}
+    shown = {}
+    for cue in cues:
+        words = cue["text"].split()
+        line = next((e for e in events if e["start"] <= cue["start"] < e["end"]
+                     and left[e["id"]][: len(words)] == words), None)
+        require(line, repr(cue["text"]), "this subtitle matches no approved line at its time, rerun prep")
+        require(line["id"] in shown or cue["start"] == line["start"], line["id"], "the subtitle starts late, rerun prep")
+        del left[line["id"]][: len(words)]
+        shown[line["id"]] = cue["end"]
+    for e in events:
+        require(not left[e["id"]] and e["end"] - 1 <= shown[e["id"]] <= frames, e["id"],
+                "incomplete subtitle, rerun prep")
+    probe = ["ffprobe", "-v", "error", "-show_packets", "-show_entries", "packet=pts_time,duration_time", "-of", "json"]
+    packets = json.loads(subprocess.check_output([*probe, path]))["packets"] if cues else []
     errors = [0]
-    previous = 0
-    for i, (entry, e, packet) in enumerate(zip(entries, events, packets, strict=True), 1):
-        number, _, words = entry.splitlines()
-        require(int(number) == i and words == e["text"], e["id"], "caption mismatch")
-        a = round(float(packet["pts_time"]) * 48000)
-        b = a + round(float(packet["duration_time"]) * 48000)
-        require(
-            (previous <= a or e.get("overlap")) and 0 <= a < b <= frames * 1600 + 24,
-            e["id"],
-            "caption clock mismatch",
-        )
-        errors.extend([abs(a - e["startSample"]), abs(b - e["endSample"])])
-        previous = b
-    require(max(errors) <= 24, path, "caption packet drift")
-    return dict(sha256=sound.digest(path), cues=len(entries), maxErrorSamples=max(errors))
+    for cue, packet in zip(cues, packets, strict=True):
+        start = float(packet["pts_time"])
+        errors += [abs(start * 30 - cue["start"]), abs((start + float(packet["duration_time"])) * 30 - cue["end"])]
+    require(max(errors) < 0.05, path, "a player would show these subtitles on other frames")
+    return dict(sha256=sound.digest(path), cues=len(cues), maxErrorFrames=round(max(errors), 4))
 
 
 def gates(play):
@@ -65,7 +54,7 @@ def gates(play):
     if hasattr(craft, "check"):
         craft.check(play)
     directed.publish(CHECKS, {"captions.json": directed.encode(report)})
-    print("PASS captions, dialogue, float32 stems, exact premix and PCM24", report["cues"])
+    print("PASS subtitles, dialogue, float32 stems, exact premix and PCM24", report["cues"])
 
 
 def clearance(play):
@@ -140,7 +129,7 @@ def main(mode, *args):
         movie = HERE / "candidate.mp4"
         directed.main("candidate", movie)
         sha = sound.digest(movie)
-        for name in ("checks", "audio-review", "matched", "performance", "eyes", "sightlines"):
+        for name in ("checks", "audio-review", "matched", "performance", "eyes", "sightlines", "subtitles"):
             require(directed.read(CHECKS / (name + ".json"))["sha256"] == sha, name, "stale review")
         writable()
         directed.publish(HERE, {"candidate.sha256": subprocess.check_output(["sha256sum", movie])})
