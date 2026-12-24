@@ -1,0 +1,158 @@
+{
+  "voices": {},
+  "lines": {
+    "bet": {
+      "at": 53,
+      "direction": "Says it like he's checking a watch.",
+      "reads": [
+        "I can crack your case in ten seconds.",
+        "I can crack your case, in ten seconds."
+      ],
+      "pick": 0,
+      "why": "One breath, gives the tap a clean pickup"
+    },
+    "ten": {
+      "at": 158,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "Ten.",
+        "Ten..."
+      ],
+      "pick": 0,
+      "why": "The shorter call suits the downward glance"
+    },
+    "nine": {
+      "at": 193,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "Nine.",
+        "Nine..."
+      ],
+      "pick": 0,
+      "why": "Clear onset at the level of Ten"
+    },
+    "eight": {
+      "at": 223,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "Eight.",
+        "Eight..."
+      ],
+      "pick": 0,
+      "why": "Less stressed so Four stays a surprise"
+    },
+    "cheat": {
+      "at": 253,
+      "direction": "Sneak this one past him.",
+      "reads": [
+        "Four.",
+        "Four..."
+      ],
+      "pick": 0,
+      "why": "Dry and as quick as the regular count"
+    },
+    "seven": {
+      "at": 311,
+      "direction": "Chastened, back up.",
+      "reads": [
+        "Seven.",
+        "Seven..."
+      ],
+      "pick": 1,
+      "why": "A longer, sheepish reset after the stare"
+    },
+    "six": {
+      "at": 341,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "Six.",
+        "Six..."
+      ],
+      "pick": 1,
+      "why": "Keeps the sibilants audible against the wheel"
+    },
+    "five": {
+      "at": 371,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "Five.",
+        "Five..."
+      ],
+      "pick": 0,
+      "why": "Short enough to tighten the pace"
+    },
+    "four": {
+      "at": 401,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "Four.",
+        "Four..."
+      ],
+      "pick": 0,
+      "why": "The same clipped Four that gave him away"
+    },
+    "three": {
+      "at": 431,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "Three.",
+        "Three..."
+      ],
+      "pick": 0,
+      "why": "Short and even into the failed latch"
+    },
+    "two": {
+      "at": 461,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "Two.",
+        "Two..."
+      ],
+      "pick": 0,
+      "why": "Clear, brief cue to reverse direction"
+    },
+    "one": {
+      "at": 494,
+      "direction": "One beat, under his breath.",
+      "reads": [
+        "One.",
+        "One..."
+      ],
+      "pick": 0,
+      "why": "Quick enough to sound beaten"
+    },
+    "charge": {
+      "at": 786,
+      "direction": "He is appalled by the bookkeeping.",
+      "reads": [
+        "You're gooning on company time?",
+        "You're gooning, on company time?",
+        "You're gooning on company time."
+      ],
+      "pick": 2,
+      "why": "No dramatic gap after gooning and both listens heard the word"
+    },
+    "reply": {
+      "at": 900,
+      "direction": "This is almost beneath his notice.",
+      "reads": [
+        "That's your case.",
+        "That's... your case.",
+        "That's your case."
+      ],
+      "pick": 1,
+      "why": "The short take put the split subtitle on case. Here his glance gets a beat and your starts cleanly on the cut."
+    },
+    "hours": {
+      "at": 1222,
+      "direction": "Same flat complaint, explaining the math as if to a child.",
+      "reads": [
+        "Boss makes a dollar, I make a dime. That's why I crank it on company time.",
+        "Boss makes a dollar. I make a dime. That's why I crank it on company time.",
+        "Boss makes a dollar, I make a dime. That's why I crank it, on company time."
+      ],
+      "pick": 1,
+      "why": "Low pitch matches the accusation and two separate clauses give the engine a place to catch"
+    }
+  }
+}

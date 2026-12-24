@@ -1,0 +1,65 @@
+# The Corner • Company Time
+
+EXT. OLD CITY STREET • EARLY MORNING
+
+Two brass-bound cases come down on the pink hood, one after the other. Marv keeps his palm on the nearer one. A white sleeve intrudes. Tap.
+
+**G / bet** I can crack your case in ten seconds.
+
+Marv looks down at his hand. He takes it away.
+
+**M / ten** Ten.
+
+Gus drops an ear to the lock. The wheel whispers to him.
+
+**M / nine** Nine.
+
+**M / eight** Eight.
+
+**M / cheat** Four.
+
+The wheel stops. Gus gives him one look.
+
+**M / seven** Seven.
+
+Gus hurries. A fraction too far. He tries the catch. It slaps back into place.
+
+**M / six** Six.
+
+**M / five** Five.
+
+**M / four** Four.
+
+**M / three** Three.
+
+**M / two** Two.
+
+Back one tick. Two little brass flags fly up.
+
+**M / one** One.
+
+Gus comes up a winner. He waits for a compliment, opens the lid without taking his eyes off Marv.
+
+One small white lotion bottle in a sea of charcoal foam. Gus finally looks in. The smile drains. Did Marv see?
+
+**G / charge** You’re gooning on company time?
+
+Marv hardly lifts his chin.
+
+**M / reply** That’s your case.
+
+On his second word, the other side of the lid. GUS.
+
+A beat. Gus goes about his business. He lifts the bottle. Marv peers round the lid. Even the little flip cap has its own bed. His eyes travel up to Gus. The bottle settles in. SNAP.
+
+INT. COUPE
+
+Marv sinks behind the wheel. 
+
+EXT. STREET
+
+NOPLNS. Foot on the brake. From inside, Gus is still explaining.
+
+**G / hours** Boss makes a dollar, I make a dime. That’s why I crank it on company time.
+
+The starter catches with “dime.” On “That’s why” the brake lights die and the coupe draws away into the city.

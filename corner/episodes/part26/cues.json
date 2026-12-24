@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "title": "Company Time",
+  "end": 1472,
+  "actors": {
+    "M": {},
+    "G": {}
+  },
+  "cameras": {
+    "twins": [-0.253, 1.713, 2.52, 0.778, 1.145, 1.68, 64],
+    "challenge": [1.091, 1.549, 1.26, 0.683, 1.361, 2.247, 51],
+    "ten": [0.17, 1.46, 2.375, 1.077, 1.484, 1.64, 43],
+    "bow": "python",
+    "spin": [0.79, 0.985, 2.298, 0.698, 0.872, 1.97, 51],
+    "skip": [0.33, 1.534, 2.145, 1.08, 1.618, 1.655, 31],
+    "look": [0.9, 1.249, 1.234, 0.655, 1.212, 2.019, 50],
+    "seven": [0.33, 1.534, 2.145, 1.08, 1.618, 1.655, 31],
+    "race": [0.065, 1.146, 1.484, 0.627, 1.07, 1.97, 38],
+    "miss": [0.861, 1.074, 2.385, 0.763, 0.857, 1.981, 56],
+    "last": [0.758, 1.173, 2.611, 0.699, 0.859, 1.96, 56],
+    "win": "python",
+    "open": [0.184, 1.326, 1.276, 0.692, 1.279, 1.974, 62],
+    "contents": [0.63, 1.632, 2.197, 0.703, 0.887, 1.82, 43],
+    "dawn": [0.955, 1.534, 1.539, 0.701, 1.605, 2.189, 35],
+    "charge": [1.068, 1.471, 1.422, 0.712, 1.574, 2.226, 39],
+    "reply": [0.315, 1.461, 2.098, 1.065, 1.594, 1.649, 36],
+    "owner": [1.457, 0.982, 1.863, 0.924, 0.87, 1.815, 34],
+    "caught": [1.093, 1.548, 1.311, 0.692, 1.547, 2.093, 41],
+    "lift": [0.675, 1.66, 2.163, 0.688, 0.937, 1.85, 48],
+    "trace": [0.34, 1.387, 2.33, 0.924, 1.506, 1.742, 40],
+    "seat": [0.685, 1.66, 2.152, 0.678, 0.919, 1.84, 47],
+    "snap": [0.106, 1.34, 2.21, 0.719, 1.036, 1.821, 61],
+    "wheel": [0.572, 1.087, 0.681, 0.36, 0.954, -0.099, 57],
+    "drive": "python"
+  },
+  "shots": [
+    {
+      "id": "twins",
+      "at": 0,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "twins",
+      "set": "hood",
+      "action": "One lands, then the other. Gus taps."
+    },
+    {
+      "id": "challenge",
+      "at": 61,
+      "visible": [
+        "G"
+      ],
+      "camera": "challenge",
+      "set": "hood",
+      "action": "A casual wager."
+    },
+    {
+      "id": "ten",
+      "at": 128,
+      "visible": [
+        "M"
+      ],
+      "camera": "ten",
+      "set": "hood",
+      "action": "Marv checks where his hand is."
+    },
+    {
+      "id": "bow",
+      "at": 174,
+      "visible": [
+        "G"
+      ],
+      "camera": "bow",
+      "set": "hood",
+      "action": "Gus listens for the tumblers."
+    },
+    {
+      "id": "spin",
+      "at": 211,
+      "visible": [
+        "G"
+      ],
+      "camera": "spin",
+      "set": "hood",
+      "action": "Keep fingers, dial and pointer together."
+    },
+    {
+      "id": "skip",
+      "at": 246,
+      "visible": [
+        "M"
+      ],
+      "camera": "skip",
+      "set": "hood",
+      "action": "Marv tries to steal three counts."
+    },
+    {
+      "id": "look",
+      "at": 266,
+      "visible": [
+        "G"
+      ],
+      "camera": "look",
+      "set": "hood",
+      "action": "Gus stops cold and raises his eyes."
+    },
+    {
+      "id": "seven",
+      "at": 307,
+      "visible": [
+        "M"
+      ],
+      "camera": "seven",
+      "set": "hood",
+      "action": "Marv puts them back."
+    },
+    {
+      "id": "race",
+      "at": 337,
+      "visible": [
+        "G"
+      ],
+      "camera": "race",
+      "set": "hood",
+      "action": "Back to the lock."
+    },
+    {
+      "id": "miss",
+      "at": 390,
+      "visible": [
+        "G"
+      ],
+      "camera": "miss",
+      "set": "hood",
+      "action": "The red mark goes past. Gus tests the catch and it falls back."
+    },
+    {
+      "id": "last",
+      "at": 455,
+      "visible": [
+        "G"
+      ],
+      "camera": "last",
+      "set": "hood",
+      "action": "One click back, two flags."
+    },
+    {
+      "id": "win",
+      "at": 495,
+      "visible": [
+        "G"
+      ],
+      "camera": "win",
+      "set": "hood",
+      "action": "He wants a compliment."
+    },
+    {
+      "id": "open",
+      "at": 567,
+      "visible": [
+        "G"
+      ],
+      "camera": "open",
+      "set": "hood",
+      "action": "He lifts without looking."
+    },
+    {
+      "id": "contents",
+      "at": 617,
+      "visible": [],
+      "camera": "contents",
+      "set": "hood",
+      "action": "The only item."
+    },
+    {
+      "id": "dawn",
+      "at": 667,
+      "visible": [
+        "G"
+      ],
+      "camera": "dawn",
+      "set": "hood",
+      "action": "Pride, recognition, then a check on Marv."
+    },
+    {
+      "id": "charge",
+      "at": 766,
+      "visible": [
+        "G"
+      ],
+      "camera": "charge",
+      "set": "hood",
+      "action": "Put the question to him."
+    },
+    {
+      "id": "reply",
+      "at": 864,
+      "visible": [
+        "M"
+      ],
+      "camera": "reply",
+      "set": "hood",
+      "action": "A tiny glance and a correction."
+    },
+    {
+      "id": "owner",
+      "at": 931,
+      "visible": [],
+      "camera": "owner",
+      "set": "hood",
+      "action": "Now we may see the end facing Marv."
+    },
+    {
+      "id": "caught",
+      "at": 961,
+      "visible": [
+        "G"
+      ],
+      "camera": "caught",
+      "set": "hood",
+      "action": "He puts it behind him."
+    },
+    {
+      "id": "lift",
+      "at": 987,
+      "visible": [
+        "G"
+      ],
+      "camera": "lift",
+      "set": "hood",
+      "action": "Take it out. Even the cap has a bed."
+    },
+    {
+      "id": "trace",
+      "at": 1032,
+      "visible": [
+        "M"
+      ],
+      "camera": "trace",
+      "set": "hood",
+      "action": "From the notch to Gus."
+    },
+    {
+      "id": "seat",
+      "at": 1094,
+      "visible": [
+        "G"
+      ],
+      "camera": "seat",
+      "set": "hood",
+      "action": "He stows it like a gun."
+    },
+    {
+      "id": "snap",
+      "at": 1120,
+      "visible": [
+        "G"
+      ],
+      "camera": "snap",
+      "set": "hood",
+      "action": "Close on the brass."
+    },
+    {
+      "id": "wheel",
+      "at": 1155,
+      "visible": [
+        "M"
+      ],
+      "camera": "wheel",
+      "set": "car",
+      "action": "Settle into the car."
+    },
+    {
+      "id": "drive",
+      "at": 1190,
+      "visible": [],
+      "camera": "drive",
+      "set": "road",
+      "action": "NOPLNS. He has done the arithmetic.",
+      "hold": {
+        "from": 1190,
+        "to": 1325,
+        "why": "The stationary car holds for the plate and first clause. The driver waits to turn the key."
+      }
+    }
+  ],
+  "actions": [],
+  "subtitles": {
+    "reply": [
+      "That’s",
+      "your case."
+    ],
+    "hours": [
+      "Boss makes a dollar,",
+      "I make a dime.",
+      "That’s why I crank it",
+      "on company time."
+    ]
+  }
+}
