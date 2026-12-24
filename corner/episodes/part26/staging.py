@@ -162,6 +162,20 @@ def clothes(k,p,m):
     pack['jersey'+k]=v
     return pack
 
+def foot_traffic(m,f):
+    # Separate the shopping bags from the faster walker's arm as he passes
+    # just beyond the flower stand. Keep each planted foot on the pavement.
+    if f<617:
+        street_life.walker(m,0,f,[3.21,.0105,-1.88],0,period=39,
+                           sideways=lambda t:.93*e(t,337,416)-.38*e(t,518,578))
+        if f>=53:
+            street_life.walker(m,2,f-170,[3.115,.0105,-.28],0,period=35)
+    if f<173:
+        street_life.walker(m,17,f,[4.165,.0105,-1.30],180,period=32)
+    elif f>=1216:
+        # The teal coat comes back the other way as the lid comes down.
+        street_life.walker(m,17,f-1216,[4.085,.0105,-2.135],0,period=33)
+
 def prepare(f,batch_type=Mesh):
     layers=[]
     for k in play.cut[f]['visible']:
@@ -171,6 +185,7 @@ def prepare(f,batch_type=Mesh):
     if f<b.DRIVER:
         m=batch_type()
         c.luggage(m,f)
+        foot_traffic(m,f)
         layers.append(dict(mesh=m.pack(),uniforms=dict(cabin=0)))
     if f>=b.PLATE:
         m=batch_type()

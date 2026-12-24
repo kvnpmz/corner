@@ -3,5 +3,5 @@ Story • Gus bets he can open Marv’s case in ten seconds. He catches Marv ski
 Cast • Marv (M, Pocket jean) and Gus (G, Pocket javert).
 Wardrobe • The agents wear NO PLANS TODAY shirts, black for Marv and white for Gus. Marv still wears his coiled earpiece.
 Ending • Gus files it under “Corporate wellness” as he puts the bottle back. Marv gets behind the wheel. The coupe takes off at the cut to NOPLNS. Gus grins through the last line of his rhyme. Marv gives him a baffled look as they drive away.
-Setting • A cobbled shopping street in the morning. The owner’s neon_drive_bed.wav enters as the coupe rolls away.
+Setting • A cobbled shopping street in the morning. A shopper carrying two bags passes a pedestrian in teal behind Marv. The owner’s neon_drive_bed.wav enters as the coupe rolls away.
 Props • Two matching brass-trimmed cases, a stepped cutout for the flip cap and the coupe’s NOPLNS plate.
