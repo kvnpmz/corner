@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>The Corner · Filmmaking instruction audit</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#faf9f4;--ink:#162c2b;--sub:#47605d;--dark:#102f2c;--teal:#145b53;--rule:#cbd8d0;--accent:#9e432d;--code:#114943;--muted:#e9efea;--light:#f0c479;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:1rem}
+body{margin:0}a{color:var(--teal);text-underline-offset:3px}a:hover{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d6773f;outline-offset:4px}::selection{background:#f5d5a1;color:#1b2927}
+.shell{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}aside{color:#f6f2e2;background:var(--dark);padding:0 20px}
+.rail{position:sticky;top:0;max-height:100vh;overflow:auto;padding:32px 0 18px;scrollbar-width:thin}
+.brand{display:block;text-decoration:none;color:inherit;padding:0 8px 22px;border-bottom:1px solid #416059;line-height:1.13}.brand strong{font:normal 31px Georgia,serif;letter-spacing:-.04em}
+.brand small,.toc-label,.issue,.eyebrow,.finish,.nextpage,.minor{font-size:11px;font-weight:720;letter-spacing:.126em;text-transform:uppercase}
+.brand small{display:block;color:var(--light);margin-top:8px}.toc-label{display:block;color:#a9c3b8;margin:1.65rem 9px .42rem}
+nav a{display:grid;grid-template-columns:26px 1fr;gap:4px;align-items:baseline;padding:8px 9px;font-size:13.5px;font-weight:540;text-decoration:none;color:#e6f1ec;border-radius:4px}
+nav a i{font:12px ui-monospace,monospace;color:#afc6b8}nav a.current,nav a:hover{color:#fff;background:#294e48}nav a.current i,nav a:hover i,.brand:hover{color:var(--light)}
+.rail-foot{font-size:12px;color:#c2d4ca;line-height:1.6;border-top:1px solid #416059;margin:24px 8px 0;padding-top:16px}
+main{min-width:0;padding:0 clamp(28px,4.6vw,82px);max-width:1330px;width:100%;margin:auto;margin-top:0;overflow-wrap:anywhere}
+header{padding:38px 0 34px;border-bottom:1px solid var(--rule)}.issue,.finish{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--sub);align-items:center}.issue{border-top:4px solid var(--dark);padding-top:17px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.04em;text-wrap:balance;margin:0}h1{font-size:clamp(2.8rem,5vw,5rem);line-height:1.02;margin:34px 0 20px;max-width:17em}header p{color:var(--sub);font-size:15px;line-height:1.65}
+.shortcuts{display:flex;gap:9px 22px;flex-wrap:wrap;margin-top:1.6rem}.shortcuts a{font-size:14px;font-weight:650}.shortcuts a:after{content:' ↓';color:var(--accent)}.minor{color:var(--accent)}
+section{padding:50px 0 31px;border-bottom:1px solid var(--rule)}section:first-of-type{padding-top:36px}
+.eyebrow{color:var(--accent);letter-spacing:.16em;margin-bottom:11px}h2{font-size:clamp(2.05rem,3.45vw,3.4rem);line-height:1.11;margin:0 0 26px}h3{font-size:clamp(1.22rem,1.65vw,1.54rem);line-height:1.31;letter-spacing:-.02em;margin:2em 0 .7em;text-wrap:balance}
+p,li{max-width:80ch;font-size:17px;line-height:1.7;margin:.9em 0}li{padding-left:.35rem;margin:.6em 0}ol,ul{padding-left:1.55em}li::marker{color:var(--accent);font-weight:700}strong{font-weight:685}
+code{font: .87em/1.45 ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;color:var(--code);padding:.08em .2em;background:var(--muted);border-radius:3px;overflow-wrap:anywhere;white-space:normal}
+abbr{text-decoration:underline dotted #8ba599;text-underline-offset:2px;cursor:help}
+#s01>p:first-of-type{font:1.36rem/1.52 Georgia,serif;max-width:68ch}#s01>p:first-of-type strong{font-weight:bold}
+#s01 ol{padding:0;list-style:none;counter-reset:priorities;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 26px}
+#s01 li{counter-increment:priorities;position:relative;background:#edf2ec;padding:22px;margin:0;border-top:3px solid var(--teal);font-size:15px;line-height:1.6}
+#s01 li::before{content:'0' counter(priorities);display:block;font:13px/1.5 ui-monospace,monospace;color:var(--accent);margin-bottom:.7rem}#s01 li strong{display:block;line-height:1.32;font-size:18px;margin-bottom:7px}
+.subnav{display:flex;gap:6px 17px;flex-wrap:wrap;margin:.35rem 0 1.5rem;padding:.9rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.subnav a{font-size:14px;font-weight:600}
+blockquote,.highlight{border-left:4px solid var(--teal);background:#e9f1ed;padding:18px 23px;margin:1.35em 0;max-width:85ch}blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}.highlight{border-left-color:var(--accent);background:#f6ecdb}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:1.6rem 0 2.1rem;font-size:15px;line-height:1.52}
+tr{background:#fff}tbody tr:nth-child(even){background:#f1f4ef}td,th{padding:15px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #d5ded7;overflow-wrap:anywhere}th{font-size:12.5px;font-weight:620;line-height:1.4;background:#1d4541;color:white;vertical-align:middle}td:first-child{font-weight:610;color:#203e39}td code{font-size:.89em}
+td strong{color:#183e38}#s08 td:first-child strong{font-size:13px;color:var(--accent)}.nextpage{margin:26px 0 0;display:flex;align-items:center;gap:1rem;justify-content:space-between}.nextpage a{text-decoration:none}
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem .9rem;padding:13px 16px;margin:1.5rem 0;background:#e2ece6;border-left:4px solid var(--teal)}.filter label{font-size:14px;font-weight:650}.filter input,.filter select,.filter button{font:inherit;font-size:14px;border:1px solid #879d94;background:#fff;padding:9px;color:var(--ink);border-radius:4px;max-width:100%}.filter button{cursor:pointer;background:var(--dark);color:white}.filter input{flex:1 0 12rem}.filter output{font-size:13px;color:var(--sub)}
+[hidden]{display:none!important}
+.finish{padding:30px 0 48px;line-height:1.6}
+@media screen and (max-width:1200px){.shell{grid-template-columns:218px minmax(0,1fr)}aside{padding:0 12px}main{padding:0 3.6vw}td,th{padding:12px 10px}table{font-size:14.5px}nav a{font-size:13px;grid-template-columns:23px 1fr}}
+@media screen and (max-width:980px){.shell{display:block}.rail{position:static;max-height:none;padding:22px 0 18px}.rail .brand{padding:0 0 12px 5px}.brand small{display:inline;margin-left:20px}.rail-foot,.toc-label{display:none}nav{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav a{padding:6px}aside{padding:0 4vw}main{padding:0 5vw}header{padding:25px 0}h1{margin:24px 0 18px}}
+@media screen and (max-width:760px){.rail .brand strong{font-size:24px}.brand small{margin-left:12px;font-size:10px}nav{grid-template-columns:1fr 1fr}nav a{font-size:12.5px;grid-template-columns:19px 1fr;padding:6px 3px}nav a i{font-size:11px}section{padding:32px 0 24px}p,li{font-size:16px;line-height:1.6}h1{font-size:2.5rem}.issue,.nextpage,.finish{font-size:10px;letter-spacing:.075em;gap:7px}table,tbody,tr,td{width:100%;display:block}table{font-size:15px}thead{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}colgroup{display:none}table tr{margin:0 0 13px;border:1px solid var(--rule);background:white!important}td{padding:12px 14px;border-bottom:1px solid #e0e7e1}td:first-child{background:#e4ede5;font-size:16px}td:last-child{border:0}td:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;line-height:1.4;margin-bottom:5px}
+#s01 ol{grid-template-columns:1fr}#s01>p:first-of-type{font-size:1.18rem}.subnav{display:grid}.filter input{min-width:0}blockquote{margin:1em 0;padding:14px}}
+@media print{@page{size:A4;margin:16mm 13mm}html:root{--ink:#111;--paper:white;--teal:#111;--accent:#444;font-size:10pt}aside,.filter,.nextpage,.subnav,.shortcuts{display:none!important}.shell{display:block}main{padding:0;max-width:none}section,header{padding:0;border:0}section:not(:first-of-type){break-before:page}header{margin-bottom:20pt}h1{font-size:27pt;margin:13pt 0}h2{font-size:20pt;margin:6pt 0 10pt}h3{font-size:14pt;margin:14pt 0 6pt}h2,h3,.eyebrow{break-after:avoid}p,li,header p,#s01 li,#s01 li strong,#s01>p:first-of-type{font-size:10pt;line-height:1.38}table{font-size:8.9pt;margin:.7rem 0;line-height:1.32}td,th{padding:5pt 4pt}th{color:black;font-size:8.6pt;border-top:1px solid #345}td code{font-size:8pt}tr,blockquote,#s01 li{break-inside:avoid}code{background:none}#s11 table[hidden]{display:table!important}#s11 tr[hidden]{display:table-row!important}#s11 h3[hidden]{display:block!important}.finish{font-size:8pt;padding:14pt 0}}</style></head>
+<body id="top"><div class="shell"><aside><div class="rail"><a class="brand" href="#top"><strong>The Corner</strong><small>Owner’s report</small></a><nav aria-label="Report contents"><span class="toc-label">Read first</span><a href="#s01"><i>01</i>Executive summary</a>
+<a href="#s02"><i>02</i>Instruction hierarchy</a>
+<a href="#s03"><i>03</i>Episode walkthrough</a>
+<a href="#s04"><i>04</i>Production history</a>
+<span class="toc-label">Findings</span><a href="#s05"><i>05</i>Verified findings</a>
+<a href="#s06"><i>06</i>Audio and Astra</a>
+<a href="#s07"><i>07</i>Filmmaking guidance</a>
+<span class="toc-label">Recommendations</span><a href="#s08"><i>08</i>Software priorities</a>
+<a href="#s09"><i>09</i>Reading order</a>
+<a href="#s10"><i>10</i>Owner decisions</a>
+<span class="toc-label">Appendices</span><a href="#s11"><i>11</i>Requirement register</a>
+<a href="#s12"><i>12</i>Source index</a>
+<a href="#s13"><i>13</i>Evidence and limits</a></nav><div class="rail-foot">24 December 2026<br>Read-only audit · 2887510</div></div></aside>
+<main><header><div class="issue"><span>The Corner &nbsp; / &nbsp; Production review</span><span>24 December 2026</span></div><h1>Filmmaking instruction audit</h1><p>Read-only review of <code>/workspace</code> at <code>288751038fdd539442cbc602ad8dd18a0ab318ae</code>. Latest numbered delivery at inspection was Part 25, <em>Feel the Burn</em>. There were no live episode folders.</p><div class="shortcuts"><a href="#s01">Read the summary</a><a href="#s10">Five owner decisions</a><a href="#s08">Software priorities</a><a href="#s11">Find a requirement</a></div></header>
+<section id="s01"><div class="eyebrow">01 &nbsp; / &nbsp; The Corner</div><h2 id="01-executive-summary">Executive summary</h2>
+<p><strong>Keep the production checks. Change who has to remember what.</strong> Corner can already save the right episode, reuse reliable checks, recover an interrupted release and prove which movie was delivered. Its weak points are the handoffs between people, sessions and tools. The owner has to know which instructions are current. The director has to translate a general filmmaking skill into Corner’s process, find the right previous film, notice gaps in the checks and prepare release paperwork by hand.</p>
+<p>The clearest example is Part 25. It went out 7 minutes 34 seconds before Part 24. Its planned story reference was Part 22. Its comparison command required Part 24. A filmmaker following the written rules could do everything right and still be unable to produce that comparison. Another example is the first Part 25 cut. The agent animated the requested trembling arms and measured the song. You saw jitter and heard the wrong vowel. Both judgments were valuable. Neither could be settled by a passing technical report.</p>
+<h3 id="what-to-do-first">What to do first</h3>
+<ol>
+<li><strong>Give each film an explicit starting point.</strong> Have the kickoff name its approved continuity card and digest. Distinguish that story choice from the comparison film, the software used to start a slot and the next available number. Fix misleading recovery and release hints in the same pass.</li>
+<li><strong>Make the review packet dependable.</strong> Have Corner assemble the movie path, checksum, runtime, checks, contact history, speech flags and a draft card. Keep the filmmaker’s interpretation, what changed, unresolved doubts and story handoff in their own words. Require your explicit approval of the complete movie digest in chat. Keep the pause for guide review after approval.</li>
+<li><strong>Show the limits of every “pass.”</strong> A clearance pass covers the bodies and pairs the film declared. A transcript can miss a broken consonant. A model listening to a mono clip cannot certify the stereo mix. Show what was tested, omitted, heard, unavailable and still needs attention.</li>
+<li><strong>Make the opening pages about the film.</strong> Give the owner one route from idea to review. Give the director the brief, continuity, creative method, boundaries and next action. Leave renderer internals, repair commands and rebuild recipes available at the point of use.</li>
+</ol>
+<p><strong>Evidence of strength.</strong> I checked all 25 master hashes against their cards. All matched. I checked the release measurements for Parts 15–25 through Corner’s baseline reader and the local archives for all seven stamped releases, Parts 19–25. All seven passed. These are checks on existing evidence and files. They cannot certify artistic quality or a fresh rebuild.</p>
+<p><strong>Evidence of friction.</strong> In all six recent productions I found the core guides and skill in the agents’ tool activity. At least three films recorded problems comparing against a missing predecessor. The first candidate build stopped on a failure in each of the six films. The latest code addresses several of those failures. There is no completed film here made with the entire new set of improvements, so no time saving or reduction in owner corrections is claimed.</p>
+<p><strong>Reading route.</strong> Sections 02–04 explain authority and what really happened. Sections 05–07 cover defects, sound and filmmaking. Sections 08–10 give implementation priorities, a proposed reading order and decisions for you. Sections 11–13 are the detailed requirement register, source index and evidence trail.</p>
+<h3 id="a-short-vocabulary">A short vocabulary</h3>
+<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Term">Slot</td>
+<td data-label="Meaning here">One episode’s private working folder, such as <code>corner/episodes/part26/</code>.</td>
+</tr>
+<tr>
+<td data-label="Term">Fork</td>
+<td data-label="Meaning here">Claim a number and install the current starter files. It does not clone the previous story.</td>
+</tr>
+<tr>
+<td data-label="Term">Conform</td>
+<td data-label="Meaning here">Recalculate the exact edit, captions and movement against the chosen voice recordings.</td>
+</tr>
+<tr>
+<td data-label="Term">Workprint</td>
+<td data-label="Meaning here">A complete early movie with sound. Keep it during editing so improvements can be judged.</td>
+</tr>
+<tr>
+<td data-label="Term">Candidate · Tier 1</td>
+<td data-label="Meaning here">The checked, full-size movie you review. A revision returns here.</td>
+</tr>
+<tr>
+<td data-label="Term">SHA-256 · sidecar</td>
+<td data-label="Meaning here">A 64-character fingerprint of a file, and the small file beside it recording that fingerprint and the movie path.</td>
+</tr>
+<tr>
+<td data-label="Term">Gate · Tier 2</td>
+<td data-label="Meaning here">A gate checks prerequisites. Tier 2 is the delivery process after you approve those exact bytes.</td>
+</tr>
+<tr>
+<td data-label="Term">Receipt</td>
+<td data-label="Meaning here">A record of inputs, outputs or checks that lets the tool detect later changes.</td>
+</tr>
+<tr>
+<td data-label="Term">Ratchet</td>
+<td data-label="Meaning here">Corner’s comparison of recorded measurements. It cannot rank films by quality.</td>
+</tr>
+<tr>
+<td data-label="Term">Stem · Foley</td>
+<td data-label="Meaning here">A separate audio layer, and performed or designed sounds such as footsteps or a glass touching a rail.</td>
+</tr>
+<tr>
+<td data-label="Term">Hook</td>
+<td data-label="Meaning here">Context matters. In the story it means the opening attention grabber. In the code it means an episode function or setting the shared engine calls.</td>
+</tr>
+</tbody>
+</table>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s02">02 · Instruction hierarchy →</a></div></section>
+<section id="s02"><div class="eyebrow">02 &nbsp; / &nbsp; The Corner</div><h2 id="02-which-instructions-actually-reach-an-agent">Which instructions actually reach an agent</h2>
+<p>All repository paths in this report start at <code>/workspace/</code> unless absolute. <code>N</code> is the assigned episode number, <code>P</code> a released story reference and <code>M</code> a compatible source for the fork. In citations <code>C</code> means <code>corner/</code>, <code>E</code> means <code>corner/engine/</code>, <code>T</code> means <code>tools/corner/</code>, <code>K</code> means <code>tools/corner/cornerctl/</code>, <code>R</code> means <code>tools/corner/release/cornerrelease/</code> and <code>A25</code> means <code>archive/corner/part25/</code>, likewise for other numbers. A trailing number or range identifies lines of the inspected file. Transcript keys resolve in section 13.</p>
+<h3 id="what-loads-and-what-must-be-requested">What loads and what must be requested</h3>
+<table><colgroup><col style="width:19%"><col style="width:47%"><col style="width:34%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Layer</th>
+<th scope="col">Actual source and route</th>
+<th scope="col">Practical authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Layer">Host and owner</td>
+<td data-label="Actual source and route">Current host instructions, available tools, owner kickoff, later notes and approval in chat. These can differ by host and turn. No Corner file establishes the host’s capabilities.</td>
+<td data-label="Practical authority">Binding host limits apply. Explicit owner decisions set the episode. A generated approval sentence has no authority until the owner gives it.</td>
+</tr>
+<tr>
+<td data-label="Layer">Repository discovery</td>
+<td data-label="Actual source and route"><code>/workspace/.goosehints</code> lines 1–3 is the only matching workspace-root hint file found. No <code>AGENTS.md</code>, <code>AGENTS.override.md</code> or <code>CLAUDE.md</code> in the working root, <code>corner/</code>, <code>tools/corner/</code> or their production subtrees. There is no repository-wide automatic load of the five Corner guides in the examined traces.</td>
+<td data-label="Practical authority">Goose-specific tool syntax and search/write preferences, independent of the show. The observed turn wrapper contains tool-discovery directions. Delivery of all three file lines to every backend is unproven.</td>
+</tr>
+<tr>
+<td data-label="Layer">Host memory</td>
+<td data-label="Actual source and route"><code>/root/.claude/projects/-workspace/memory/MEMORY.md</code>, notably lines 5, 8, 18–27. A project memory index appears in both Part 25 production records at line 25. Individual linked notes can then be opened.</td>
+<td data-label="Practical authority">Real influence on Claude. The index changed after production. No evidence all notes loaded automatically or that Codex shared them. Treat as dated leads, never a parallel contract.</td>
+</tr>
+<tr>
+<td data-label="Layer">Skill discovery</td>
+<td data-label="Actual source and route"><code>/workspace/.agents/skills/make-the-film/SKILL.md</code> is a symlinked route to <code>/workspace/tools/make-the-film/skills/make-the-film/SKILL.md</code>. The short catalog is visible in the sampled Codex session. The full file is explicitly requested by <code><abbr title="/workspace/corner/">C</abbr>/PROMPT_TEMPLATE.md</code> line 1 and <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> line 5.</td>
+<td data-label="Practical authority">Third-party JamesDimachkie/make-the-film checkout at <code>95450e8</code>, Apache-2.0, with a pre-existing one-word local wording change at line 49. Method for open briefs. <code>TOOLING.md</code> beside it is conditional, lines 53–57 of the skill.</td>
+</tr>
+<tr>
+<td data-label="Layer">Owner entry</td>
+<td data-label="Actual source and route"><code>README.md</code> lines 3–15 routes to <code>corner/README.md</code> lines 3–17. The latter links the current handoff, CLI, benchmarks, interview, contract, map and optional style review.</td>
+<td data-label="Practical authority">Manually navigated. The README’s doctor and preview advice is easy to skip when starting directly from a pasted prompt.</td>
+</tr>
+<tr>
+<td data-label="Layer">Kickoff generator</td>
+<td data-label="Actual source and route"><code><abbr title="/workspace/tools/corner/">T</abbr>/templates/plan.txt</code>, <code>produce.txt</code>, <code>iterate.txt</code>, <code>release.txt</code> each line 1, plus <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/prompt.py</code> lines 22–45, 82–151. The module has fallback copies, appends live guidance and constructs <code>keep</code> separately.</td>
+<td data-label="Practical authority">A prompt is printed for a person to use. It neither starts a session nor loads the files. Actual user kickoffs can be shorter.</td>
+</tr>
+<tr>
+<td data-label="Layer">Interview</td>
+<td data-label="Actual source and route"><code>corner/PLAN_NEXT.md</code> lines 1–16, then <code>corner/films/partP.md</code>, then after interview <code>corner/PROMPT_TEMPLATE.md</code> and the relevant evidence.</td>
+<td data-label="Practical authority">Explicitly governs planning, supersedes older interview handoffs at line 7. No skill reading, background research, implementation or second approval during the interview.</td>
+</tr>
+<tr>
+<td data-label="Layer">Episode</td>
+<td data-label="Actual source and route"><code>corner/episodes/partN/PROMPT.md</code>, created in planning. Template lines 5–49 contain episode specifics. Lines 1, 51–55 supply process. <code>EPISODE.md</code> begins as a number stub after claim.</td>
+<td data-label="Practical authority">The brief carries fixed choices, latitude, source references and episode checks. Later owner notes can change creative choices. The stub identifies the part. Its story is in the brief.</td>
+</tr>
+<tr>
+<td data-label="Layer">Production</td>
+<td data-label="Actual source and route"><code>corner/FILMMAKING.md</code> lines 3–41 routes the work. Lines 43–53 carry the current handoff. <code>corner/CONTRACT.md</code> lines 3–228 controls scope, interfaces, quality and both tiers. <code>corner/DIRECTING.md</code> lines 3–96 explains the scene and rendering. <code>corner/REPO_MAP.txt</code> is generated navigation.</td>
+<td data-label="Practical authority">Explicit reads. The template sends agents to the contract and directing after forking. <code><abbr title="/workspace/corner/">C</abbr>/README.md</code> lines 13–14 and <code><abbr title="/workspace/corner/">C</abbr>/DIRECTING.md</code> line 3 suggest reading them first.</td>
+</tr>
+<tr>
+<td data-label="Layer">Stage-specific</td>
+<td data-label="Actual source and route"><code>tools/video_check.md</code> is expressly required by <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> line 161. <code>tools/corner/README.md</code>, command help, status, errors and recovery hints appear by request or in command output. <code>tools/phonon/README.md</code> and <code>tools/phonon/say --list</code> serve new speaking roles.</td>
+<td data-label="Practical authority">The checker guide influences behavior even when the CLI already runs both probes. Guidance inside a failure message can outweigh a guide read hours earlier.</td>
+</tr>
+<tr>
+<td data-label="Layer">Software</td>
+<td data-label="Actual source and route"><code><abbr title="/workspace/tools/corner/">T</abbr>/corner</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/corner.toml</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/directed-v1.json</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/directed-v1/</code>, engine, checker and release modules listed in section 12.</td>
+<td data-label="Practical authority">Executable constraints independent of what a person read. A missing check in software does not cancel a written quality requirement.</td>
+</tr>
+<tr>
+<td data-label="Layer">History and improvement</td>
+<td data-label="Actual source and route"><code><abbr title="/workspace/corner/">C</abbr>/STYLE.md</code>, <code><abbr title="/workspace/corner/">C</abbr>/reference/manifest.json</code>, <code><abbr title="/workspace/corner/">C</abbr>/reference/metrics.json</code>, <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/</code>, <code><abbr title="/workspace/corner/">C</abbr>/history/</code>, <code><abbr title="/workspace/corner/">C</abbr>/films/</code> and <code>archive/corner/</code>.</td>
+<td data-label="Practical authority">Use for continuity, comparisons and evidence. Historical procedure is bound to its version. The style decision is separate from movie approval.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-hidden-second-instruction-set">The hidden second instruction set</h3>
+<p>The Claude memory index links to useful preferences as well as outdated operating advice. The path prefix for this paragraph is <code>/root/.claude/projects/-workspace/memory/</code>. In <code>corner-encoder-preset-choice.md</code> lines 8–12 a table-render experiment becomes advice for delivery. Today <code><abbr title="/workspace/corner/engine/">E</abbr>/presets.py</code> lines 12–31 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/ratchet.py</code> lines 54–61 require <strong>fast</strong> on candidates. <code>corner-commit-before-final-prep.md</code> lines 11–17 and <code>corner-root-session-pitfalls.md</code> lines 11–17 describe hand commits, a Git wrapper and moving a workprint. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/repository.py</code> lines 15–19 and 43–96 and <code><abbr title="/workspace/corner/engine/">E</abbr>/render_cut.py</code> lines 166–175 now cover these ordinary paths. Do not promote those workarounds into the guide.</p>
+<p><code>corner-planning-starts-quiet.md</code> lines 11–19, <code>corner-humour-direction.md</code> lines 11–21, <code>corner-look-direction.md</code> lines 11–20, <code>corner-hook-word-voice-test.md</code> lines 11–19 and <code>corner-no-frame-rate-shake.md</code> lines 11–17 contain valuable context. Separate the owner’s actual notes from the writer’s inference. The earlier memory index in Part 25 claimed two words were mispronounced. Later listening corrected that interpretation. The memory note’s proposed 4 Hz tremor limit is one solution, with no evidence for a universal ceiling.</p>
+<p>Other relevant notes include <code>kickoff-prompt-style.md</code> lines 11–15, <code>one-session-builds-the-film.md</code> lines 8–12, <code>check-motion-myself-before-reporting.md</code> lines 8–12, <code>astra-audio-listening.md</code>, <code>production-audit-baseline-20-21.md</code> and <code>corner-suite-parallel-limit.md</code> lines 10–14. A preference for short kickoffs and a continuing production session makes sense. Session survival and test-machine capacity are variable. None of these files should be necessary to make a good Corner episode.</p>
+<h3 id="how-to-resolve-competing-advice">How to resolve competing advice</h3>
+<p><strong>Observed.</strong> Planning explicitly overrides older interview guidance. The template explicitly defers to the contract for the gates. No single current document reconciles the general skill, host tools, episode exceptions, fresh owner notes, checker examples and CLI recovery.</p>
+<p><strong>Proposed rule for the owner’s front page.</strong> Follow the current owner request within the host’s actual limits. Use the planning guide only for the interview and handoff. Use the approved brief and later notes for creative intent, the current numbered contract for mandatory safeguards, and directing for how to express a scene. Apply the general skill inside those boundaries. If a requested exception collides with a hard rule, surface the exact conflict. Preserve the candidate and the rule until resolved. Old transcripts, style studies, memory, generated hints and inferred preferences cannot approve anything.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s03">03 · Episode walkthrough →</a></div></section>
+<section id="s03"><div class="eyebrow">03 &nbsp; / &nbsp; The Corner</div><h2 id="03-one-film-from-idea-to-delivery">One film from idea to delivery</h2>
+<p>This is the current route, with its known gaps called out. It describes behavior, and grants no permission to start a production. Commands run from <code>/workspace/corner</code> with <code>/workspace/venv/bin</code> first on the path.</p>
+<table><colgroup><col style="width:17%"><col style="width:41%"><col style="width:42%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Moment</th>
+<th scope="col">What the agent does</th>
+<th scope="col">What Corner supplies and where the boundary lies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Moment">1 · Commission</td>
+<td data-label="What the agent does">Owner assigns N. <code>corner prompt plan N</code> can append fixed decisions. Read the planning rules, then only the last released card before the first short creative question. Wait for the answer.</td>
+<td data-label="What Corner supplies and where the boundary lies">The generator interpolates N and the root. It does not identify P. No background research or drafting is authorized during the interview. <code><abbr title="/workspace/corner/">C</abbr>/PLAN_NEXT.md</code> 1–7, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/prompt.py</code> 96–101.</td>
+</tr>
+<tr>
+<td data-label="Moment">2 · Brief</td>
+<td data-label="What the agent does">After the interview check the actual ending, archived script, needed assets, voices and moving references. Resolve every placeholder in the template. Save only <code>episodes/partN/PROMPT.md</code>. Return its path, five lines and verbatim episode specifics.</td>
+<td data-label="What Corner supplies and where the boundary lies">Existing <code>EPISODE.md</code> is an identity warning. A matching number alone cannot establish that it is safe to write. Respect a production already in that slot. Planning ends here. <code><abbr title="/workspace/corner/">C</abbr>/PLAN_NEXT.md</code> 7–16.</td>
+</tr>
+<tr>
+<td data-label="Moment">3 · Claim</td>
+<td data-label="What the agent does">Start the separate production session. Read the saved brief, production guide and map, invoke the skill, check Git and the environment, and understand scope and release boundaries before a write. Preview <code>corner fork N --dry-run</code>.</td>
+<td data-label="What Corner supplies and where the boundary lies">Explicit fork preserves a prompt-only folder and installs stamped wiring. <code>new</code> would skip that folder. Use <code>python3 -B repo_map.py N</code> for the selected slot and <code>corner inspect</code> for narrow lookups. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/fork.py</code> 42–148.</td>
+</tr>
+<tr>
+<td data-label="Moment">4 · Story and risk</td>
+<td data-label="What the agent does">Verify the pinned prior film. Frame the change in the story, choose a risky moment and test it early. Write <code>SCRIPT.md</code> before final blocking. Plan shots and stable line/action IDs. Set actors, adapters, directions, pronunciations, timing and alternatives.</td>
+<td data-label="What Corner supplies and where the boundary lies"><code>DIRECTING.md</code> explains the scene file. <code>voicebank.py</code> parses only the specified dialogue syntax. The plate, camera, acting, custom sound, tests and contact pairs belong to the episode.</td>
+</tr>
+<tr>
+<td data-label="Moment">5 · Casting and timing</td>
+<td data-label="What the agent does"><code>corner build N voices</code>, then <code>corner direct N takes</code> and <code>take ID</code>. Compare performances, use permitted listening, record zero-based pick and why. <code>corner build N approve</code> locks takes.</td>
+<td data-label="What Corner supplies and where the boundary lies">It checks recorded choices and bytes. It has no authority over the movie. Re-audition changed readings. Timing-only edits can reconform without a new voice lock. <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 62–76.</td>
+</tr>
+<tr>
+<td data-label="Moment">6 · Rehearsal</td>
+<td data-label="What the agent does">Compile to inspect the cut, rehearse sparse frames, or run <code>corner build N prep</code> for an uncommitted draft including sound. Use <code>corner direct N preview ID</code> to inspect a beat with handles. Check risk from another angle.</td>
+<td data-label="What Corner supplies and where the boundary lies">Compile writes edit outputs and captions. Rehearsal needs compiled staging, no mix. Preview can prep stale material. Preview is not the full check suite. <code><abbr title="/workspace/corner/engine/">E</abbr>/directed.py</code> 197–224, 294–316, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/previews.py</code> 10–43.</td>
+</tr>
+<tr>
+<td data-label="Moment">7 · Workprint</td>
+<td data-label="What the agent does">Review slot changes, run <code>corner prepare N</code>, then <code>corner build N workprint</code>. Inspect the complete early audiovisual cut and retain the baseline while editing.</td>
+<td data-label="What Corner supplies and where the boundary lies">Prepare commits selected sources, runs prep, then commits changed derived outputs. The workprint runs or reuses the pre-render checks. It is 360 pixels wide without multisample antialiasing. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/repository.py</code> 43–96, <code><abbr title="/workspace/corner/engine/">E</abbr>/render_cut.py</code> 78–102, 154–193.</td>
+</tr>
+<tr>
+<td data-label="Moment">8 · Candidate</td>
+<td data-label="What the agent does">After reviewing the workprint run <code>corner prepare N --candidate</code>. A current committed and prepared cut can use <code>corner build N candidate</code>. Require finished success.</td>
+<td data-label="What Corner supplies and where the boundary lies">The 720 × 1280 candidate gets full verification. A matching encode can survive a failed review. A separate forced pass is for diagnosis. A checked early movie on disk does not establish that anyone watched it. <code><abbr title="/workspace/corner/engine/">E</abbr>/render_cut.py</code> 104–137, 196–224.</td>
+</tr>
+<tr>
+<td data-label="Moment">9 · Review</td>
+<td data-label="What the agent does">Inspect <code>corner evidence N --check-audio</code>, speech, selected unusual lines, motion, cuts, faces and the entire movie. Compare earlier versions and use <code>corner ratchet N</code> where possible. Record results, unresolved issues and limits. Write <code>checks/guide-draft.md</code> as well as <code>checks/review-notes.txt</code>.</td>
+<td data-label="What Corner supplies and where the boundary lies">Measurements, sampled images and model opinions answer different questions. The external listening exception is limited. A missing previous film can prevent the comparison. No editorial approval follows from these commands.</td>
+</tr>
+<tr>
+<td data-label="Moment">10 · Stop</td>
+<td data-label="What the agent does">Run the explicit <code>corner release N --preflight</code> after the draft and notes, then <code>corner gate N --sha SHA</code> and the contract’s independent file hash. Show candidate and sidecar paths, full digest, runtime, checks, changes and limits. <strong>Stop.</strong></td>
+<td data-label="What Corner supplies and where the boundary lies">The automatic candidate preflight skips lock, production proof and guide draft probes. The final preflight is distinct. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/verifyrun.py</code> 228–239, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/preflight.py</code> 230–236, 374–385. Feedback means another Tier 1 pass.</td>
+</tr>
+<tr>
+<td data-label="Moment">11 · Approval and guides</td>
+<td data-label="What the agent does">Only after an explicit owner message naming that full SHA, repeat the gate against the approved value and use <code>corner release N --sha SHA</code>. At exit 10 review or complete the card and update continuity. Commit only the shared guide edit separately.</td>
+<td data-label="What Corner supplies and where the boundary lies">Approval, promotion and release verification validate the same bytes. Exit 10 pauses delivery for guide review. It requires no second owner approval. Preserve the heading, facts and source revision. <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/steps.py</code> 209–293, 408–536.</td>
+</tr>
+<tr>
+<td data-label="Moment">12 · Delivery</td>
+<td data-label="What the agent does">Resume the same release with the same SHA. Check completion and report paths, runtime, checks and limits.</td>
+<td data-label="What Corner supplies and where the boundary lies">Corner commits the MP4, card and compact checks, retires slot sources, prunes disposable work, archives local inputs, tags and refreshes the map. <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/selection.py</code> 64–185. <code>corner evidence N --check-delivery</code> and <code>--check-archive</code> address different records.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>During any interruption</strong>, first recover the owner’s latest instruction and use <code>corner status N --resume</code>. Read the selected prompt and current evidence. The display’s truncated digest and historical notes never stand in for approval. Rejoin the same job with its original mode and arguments. <code>RESULT ok</code> with <code>state=running</code> is still in progress. For a release use <code>corner release N --status</code> and the same approved SHA when recovery is required. Do not move approval state, start a new fork or regenerate an approved movie as a recovery shortcut.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s04">04 · Production history →</a></div></section>
+<section id="s04"><div class="eyebrow">04 &nbsp; / &nbsp; The Corner</div><h2 id="04-what-happened-in-real-productions">What happened in real productions</h2>
+<p><strong>Historical observations.</strong> These films predate the integrated preparation, reuse, navigation and listening changes. A failed first build means a check or job stopped before acceptance. It does not mean an owner saw a failed encode. An owner’s request to change the joke is also different from a broken build.</p>
+<table><colgroup><col style="width:16%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:41%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">Story reference in brief</th>
+<th scope="col">Released edit</th>
+<th scope="col">First candidate event · successes</th>
+<th scope="col">What mattered in review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Part">20 · Standing Anywhere</td>
+<td data-label="Story reference in brief">18, with 19 pending</td>
+<td data-label="Released edit">1,715 frames · 31 shots · 17 lines</td>
+<td data-label="First candidate event · successes">48 failed · 2 passed</td>
+<td data-label="What mattered in review">Fingers met behind the handset, walkers crossed. The edit already passed the old gates when clipping drew a note. <code><abbr title="/workspace/archive/corner/part20/">A20</abbr>/PROMPT.md</code> 38–46, <code><abbr title="/workspace/archive/corner/part20/">A20</abbr>/checks/review-notes.txt</code> 15–30.</td>
+</tr>
+<tr>
+<td data-label="Part">21 · Wait for the Flush</td>
+<td data-label="Story reference in brief">19</td>
+<td data-label="Released edit">1,699 · 17 · 6</td>
+<td data-label="First candidate event · successes">21 failed · 2 passed</td>
+<td data-label="What mattered in review">A mouth was hidden, then a near-still landing failed. Geometry required a further pass. Part 20 was unavailable for comparison. <code><abbr title="/workspace/archive/corner/part21/">A21</abbr>/PROMPT.md</code> 33–37, notes 14–22, 29, 38–46, 76.</td>
+</tr>
+<tr>
+<td data-label="Part">22 · Use the Voice</td>
+<td data-label="Story reference in brief">21</td>
+<td data-label="Released edit">1,562 · 13 · 20</td>
+<td data-label="First candidate event · successes">34 failed · 2 passed</td>
+<td data-label="What mattered in review">The question sounded discontinuous and the squat needed adjusting. The owner’s line was different from the similarly named flagged take. <code><abbr title="/workspace/archive/corner/part22/">A22</abbr>/PROMPT.md</code> 36–42, notes 19–22, 39–44, production 22 line 1490.</td>
+</tr>
+<tr>
+<td data-label="Part">23 · Keep Your Distance</td>
+<td data-label="Story reference in brief">21</td>
+<td data-label="Released edit">1,800 · 35 · 21</td>
+<td data-label="First candidate event · successes">26 failed · 3 passed</td>
+<td data-label="What mattered in review">Sightline failure first. Later the owner wanted a stronger ending. The final reply changed the joke without changing the cut or cameras. <code><abbr title="/workspace/archive/corner/part23/">A23</abbr>/PROMPT.md</code> 23–37, notes 9–19, production 23 lines 1838, 2583.</td>
+</tr>
+<tr>
+<td data-label="Part">24 · The Drop</td>
+<td data-label="Story reference in brief">21</td>
+<td data-label="Released edit">1,687 · 16 · 10</td>
+<td data-label="First candidate event · successes">26 failed · 4 passed</td>
+<td data-label="What mattered in review">Eyes, diction, a crackling spin, music expectations, wallet continuity and the final line required different remedies. <code><abbr title="/workspace/archive/corner/part24/">A24</abbr>/PROMPT.md</code> 33–35, 51, notes 36, 50, 74–99, production 24 lines 2352, 3701–3736.</td>
+</tr>
+<tr>
+<td data-label="Part">25 · Feel the Burn</td>
+<td data-label="Story reference in brief">22</td>
+<td data-label="Released edit">1,530 · 18 · 14</td>
+<td data-label="First candidate event · successes">28 failed · 3 passed</td>
+<td data-label="What mattered in review">Trembling read as jitter, a sung vowel sounded wrong and a late commit forced another render. The result matched the approved bytes. <code><abbr title="/workspace/archive/corner/part25/">A25</abbr>/PROMPT.md</code> 15–27, 39–47, notes 10–37, 105–137.</td>
+</tr>
+</tbody>
+</table>
+<p>Event numbers are line numbers in each <code>archive/corner/partN/checks/cli/events.jsonl</code>. Counts are successful <code>build</code> events in mode <code>candidate</code>, including repeated bytes. Edit figures come from the delivered checks records, cross-checked with <code>ratchet.baseline</code>. “Notes” refers to that episode’s <code>checks/review-notes.txt</code>.</p>
+<h3 id="which-instructions-seem-to-work">Which instructions seem to work</h3>
+<ul>
+<li><strong>The brief and skill reach the agent.</strong> Each of the six initial production records includes tool calls for the brief, guide, map, filmmaking skill, directing, contract and checker guide. Each production trail contains evidence, comparison and gate commands. This establishes attempts to retrieve the instructions. It cannot show whether they were understood. Parts 20–24 grouped several reads with other commands. Part 25 spanned two Claude records and read major guides again.</li>
+<li><strong>The quiet planning rule is fragile.</strong> The then-current <code>corner/PLAN_NEXT.md</code> at <code>7389911</code> lines 1–9 still named Part 19. That number is fixed in the current guide, which takes N from the kickoff. In all six planning records there was some prefatory text before or with the first creative question. Some hosts demand a progress message before tool use. Five of six tried the immediately preceding numbered card first when the final brief used an earlier release. Examples include Part 23 lines 22–29 and Part 25 lines 52–71. Part 25 line 34 also opens memories before the plan. These are observable deviations, with no evidence of creative harm from a short progress message. Preserve the one-question interview and remove the need to guess the card.</li>
+<li><strong>A useful test gets acted on.</strong> Part 21 notes 14–22 show a preview changing lens height and a muted comparison changing mouth timing. Part 20 notes 27–30 show a workprint revealing matching coats and a cropped step. This is stronger evidence for keeping the skill’s look-and-change method than a checklist saying a sheet was opened.</li>
+<li><strong>Repeated prose alone did little for waiting.</strong> No literal <code>corner doctor</code> command surfaced in my scan of the eight mapped production backend records. That does not rule out indirect checks. The earlier audit counted 66, 102 and 123 poll calls in Parts 22–24. These counts describe host calls. They do not establish a busy loop in Corner. A host can return early even when the CLI waits 240 seconds. <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/AUDIT-22-25.md</code> 194–202.</li>
+<li><strong>A clean technical result can coexist with uncertainty.</strong> Parts 21–25 explicitly reported limits on hearing or real-time viewing. See notes for Parts 21 line 38, 22 line 7, 23 line 27, 24 line 97 and 25 lines 109–117. Keep the honesty rule even with new listening tools.</li>
+</ul>
+<h3 id="rechecking-the-older-audits-against-this-revision">Rechecking the older audits against this revision</h3>
+<table><colgroup><col style="width:28%"><col style="width:37%"><col style="width:35%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Historical problem</th>
+<th scope="col">What exists now</th>
+<th scope="col">What remains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Historical problem">Part 20 and 21 clipping notes, <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/AUDIT-20-21.md</code> 10, 211, 233</td>
+<td data-label="What exists now">Automatic visible-costume and declared-pair checks, a current report and workprint headline. <code><abbr title="/workspace/corner/engine/">E</abbr>/production.py</code> 71–97, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/production.py</code> 143–150.</td>
+<td data-label="What remains">Decide which relationships matter, expose uncovered pairs and preserve earlier failures.</td>
+</tr>
+<tr>
+<td data-label="Historical problem">Parts 22 and 25 near-freezes, 23 sightline, 24 eye screen, <code>AUDIT-22-25.md</code> 197</td>
+<td data-label="What exists now">Workprint low-motion warning, early exact geometry and sampled eye checks. <code><abbr title="/workspace/corner/engine/">E</abbr>/check.py</code> 301–330, <code><abbr title="/workspace/corner/engine/">E</abbr>/screening.py</code> 171–231.</td>
+<td data-label="What remains">Early samples differ from full resolution. Keep the complete final screen.</td>
+</tr>
+<tr>
+<td data-label="Historical problem">Four extra verifications on Part 24 and late commit on 25</td>
+<td data-label="What exists now">Scoped prepare, committed-input check, automatic verification, proof reuse, intact-render reuse and release revalidation. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/repository.py</code> 43–96, <code><abbr title="/workspace/corner/engine/">E</abbr>/render_cut.py</code> 78–137, 215–222, <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/steps.py</code> 271–293.</td>
+<td data-label="What remains">Retire manual recipes. Preserve distinct final preflight and owner approval.</td>
+</tr>
+<tr>
+<td data-label="Historical problem">Repeated homemade frame tools and a lost session</td>
+<td data-label="What exists now">Scoped map, callers, sparse rehearsal, beat sheet, native frame extraction, changes, jitter and resume are implemented. <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/TOOLS-BASELINE.md</code> 30–38, 78–82.</td>
+<td data-label="What remains">Discoverability, stale shared map, long waits and incomplete next-step hints.</td>
+</tr>
+<tr>
+<td data-label="Historical problem">Poor speech triage</td>
+<td data-label="What exists now">Revised edge trimming, local timed clips, pause flags and optional native model listening exist. <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/TOOLS-BASELINE.md</code> 40–76.</td>
+<td data-label="What remains">Include unflagged high-risk delivery. Distinguish advisory results from audible sign-off.</td>
+</tr>
+<tr>
+<td data-label="Historical problem">Session attribution, Git and damaged device</td>
+<td data-label="What exists now">Mapped Codex and Claude backends, restart handling, per-command Git ownership option on the normal root checkout and an early null-device check. <code><abbr title="/workspace/tools/corner/">T</abbr>/metrics/sessions.toml</code> 88–114, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/repository.py</code> 15–19, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/doctor.py</code> 74–85.</td>
+<td data-label="What remains">Missing telemetry, extraordinary gaps and competing films still need interpretation. Doctor detects device damage after it occurs. It does not prevent shell misuse.</td>
+</tr>
+</tbody>
+</table>
+<p>The earlier “did fixes land?” table in <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/AUDIT-22-25.md</code> lines 293–308 describes the films it measured. It would be misleading to copy its “No” column into today’s backlog. The same caution applies to historical savings estimates.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s05">05 · Verified findings →</a></div></section>
+<section id="s05"><div class="eyebrow">05 &nbsp; / &nbsp; Operational findings</div><h2 id="05-findings-that-affect-a-production">Findings that affect a production</h2>
+<div class="subnav"><a href="#51-one-number-is-doing-four-different-jobs">Continuity</a><a href="#52-claiming-a-slot-and-writing-a-plan-have-different-protections">Slot claims</a><a href="#53-repair-advice-can-contradict-a-protected-installation">Repair hints</a><a href="#54-the-most-carefully-specified-handoff-has-the-weakest-final-check">Final guides</a><a href="#55-recovery-is-substantially-better-than-its-instructions">Recovery</a><a href="#56-several-maps-and-examples-have-drifted">Examples</a><a href="#57-long-jobs-and-optional-style-work-need-different-advice">Jobs and style</a></div>
+<p><strong>Evidence key.</strong> “Verified” means a file, code path, local command or controlled check established the behavior. “Observed” means it happened in the named historical record. “Risk” is a plausible consequence with no claim that damage occurred. “Recommendation” is my judgment.</p>
+<h3 id="51-one-number-is-doing-four-different-jobs">5.1  One number is doing four different jobs</h3>
+<p><strong>Verified and observed · high priority.</strong> <code><abbr title="/workspace/corner/">C</abbr>/PLAN_NEXT.md</code> lines 1–5 says to read only the last released card and do no investigation. <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/plan.txt</code> line 1 supplies only N and a plan path. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/config.py</code> 168–170 selects the maximum MP4 number. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/fork.py</code> 45–71 additionally requires the source to be earlier than N. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/ratchet.py</code> 58–76 insists on N−1 for a candidate. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/prompt.py</code> 135–140 conditionally includes comparison, while <code><abbr title="/workspace/corner/">C</abbr>/PROMPT_TEMPLATE.md</code> 53 and <code><abbr title="/workspace/corner/">C</abbr>/README.md</code> 15 always ask for it.</p>
+<p>I reproduced the distinction. The generated production kickoff for 26 asked for comparison, the one for 27 omitted it. Neither brief existed. Both printed a missing-brief warning and succeeded. <code>corner status 24 --brief</code> recommended planning 25, already released. <code>corner ratchet 25</code> correctly suggested 26. The status path uses N+1 and checks the selected layout’s own card at <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/status.py</code> 268–274. Neither a successful kickoff nor a suggested number reserves a slot.</p>
+<p>Recent delivery order in Git was 21 → 20 → 22 → 23 → 25 → 24. The last two releases were at 04:46:07 and 04:53:41 Chicago time on December 23. <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 47–53 intentionally serves the highest number today. “Last released” by time means something else. Part 21 notes 41, 76 and Part 24 notes 36, 50 show agents making their own fallback comparisons. Part 25 notes 10, 118 leaves one pending. This is real production friction.</p>
+<p><strong>Recommendation.</strong> Distinguish the requested number, pinned story reference, allowed fork source and measured comparator. Print the confirmed card path and digest before the interview. For a missing N−1, explicitly report the gap and a separately labeled verified earlier comparison. Never invent the missing result or silently change story continuity. If the owner requires the exact adjacent comparison, keep it pending under a stated policy. See decision 1.</p>
+<h3 id="52-claiming-a-slot-and-writing-a-plan-have-different-protections">5.2  Claiming a slot and writing a plan have different protections</h3>
+<p><strong>Verified.</strong> <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 7 offers <code>new</code> and <code>fork</code> together. <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 17, 299–309 describes copying earlier wiring, preserving files and retaining additional reviews. In fact <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/fork.py</code> 25–39, 42–121 installs the current versioned bundle, preserves a prompt-only directory, resumes matching partial installs and refuses unrelated existing content. A non-dry fork with extra source reviews <strong>refuses</strong> pending inspection. It does not transplant tests. The dry-run reports the extras and can still suggest the subsequent fork. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/contracts.py</code> 138–176 checks source identity, baseline and archive. A dry run from 17 was refused, from 18 and 25 accepted. <code>new</code> skips any existing slot, including a planned one.</p>
+<p><strong>A less visible gap.</strong> The six registered reviews and extra source reviews are different from a film’s own tests. All seven archived <code>release.toml</code> files for 19–25 have six reviews. Part 21 also supplied <code>test_flush.py</code> and <code>test_clearance.py</code>. Part 24 used <code>preflight.py</code> 6–9 and <code>craft.py</code> 66–105. Part 25 used <code>craft.py</code> 39–103. The current plan enumerates named standard scripts, top-level <code>test_*.py</code> files and registered reviews. A file placed only in a nested tests directory is outside that discovery rule. See <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/verifyplan.py</code> 94–137 and <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 88–108. Show that list in the review packet. Identify the particular invariant being carried forward, since many earlier checks describe objects absent from the new story.</p>
+<p><strong>Risk.</strong> <code><abbr title="/workspace/corner/">C</abbr>/PLAN_NEXT.md</code> 9 tells the planner to save and check an existing heading. A heading may identify work already underway. Two planners can select the same target before the fork lock exists. A higher-numbered release between a dry run and a lower-numbered claim can also make the default source ineligible. No actual overwritten plan was found.</p>
+<p><strong>Recommendation.</strong> Only install a new prompt if the assigned slot is free. On revision require an unchanged base and a still-planning slot. Distinguish opening an existing plan, resuming production and handling a partial fork. Offer a compatible earlier source and a concrete review-porting route. Preserve extra checks. Never force the owner to serialize unrelated films.</p>
+<h3 id="53-repair-advice-can-contradict-a-protected-installation">5.3  Repair advice can contradict a protected installation</h3>
+<p><strong>Verified · high priority.</strong></p>
+<table><colgroup><col style="width:35%"><col style="width:65%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Instruction</th>
+<th scope="col">Reality and consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Instruction"><code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 99 says to compare with <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/direct/</code>. <code><abbr title="/workspace/corner/">C</abbr>/DIRECTING.md</code> 3 points at <code>directed-v1/</code>.</td>
+<td data-label="Reality and consequence">Both exist. <code>build.sh</code>, <code>mix.py</code>, <code>play.py</code>, <code>roster.py</code> and <code>run</code> differ. The older directory lacks the current <code>storage.py</code> and <code>release.toml</code>. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/contracts.py</code> 42–59, 96–132 compares exact managed bytes, permissions and reviews. Following the older repair can break validation.</td>
+</tr>
+<tr>
+<td data-label="Instruction"><code>tools/video_check.md</code> 3–15, 39, 62, 169 and <code>corner explain checker-args</code> refer to <code>next</code>.</td>
+<td data-label="Reality and consequence">There is no live <code>corner/next/</code>. The actual checker receives <code>episodes/partN</code> via <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/check.py</code> 35–46 and <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/directed-v1/release.toml</code> 1–7. The parser supports that form at <code>tools/video_check.py</code> 839–844. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/repairs.py</code> 146–151, 241–246 rewrites <code>next/</code> but leaves the bare word in the advice. I reproduced it. Changing the forced checker arguments conflicts with the stamp.</td>
+</tr>
+<tr>
+<td data-label="Instruction"><code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 206–208 tells the agent to fix every finding with its printed command.</td>
+<td data-label="Reality and consequence"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/repairs.py</code> 81–99, 133–151 includes advice to move approval state, recreate a sidecar or change checker configuration. <code>corner explain approval-stale</code> and <code>sidecar-format</code> printed such recipes. Some carry caveats. None should be the default response to a current stamped release. A stale approval, an interrupted delivery and a missing sidecar are distinct states.</td>
+</tr>
+<tr>
+<td data-label="Instruction"><code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/steps.py</code> 486–495, 533 prints a lower-level <code>corner-release … --from deliver</code>.</td>
+<td data-label="Reality and consequence">Only <code>corner</code> was on the prescribed PATH. The underlying executable exists at <code><abbr title="/workspace/tools/corner/">T</abbr>/release/corner-release</code>. <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/cli.py</code> 44–77 knows how to resume the intentional stop. The contract and CLI guide correctly use the same top-level release command.</td>
+</tr>
+<tr>
+<td data-label="Instruction"><code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 34, 40, 45–60, 337–348 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/release.py</code> 14–27 promise broad coverage and use past episodes.</td>
+<td data-label="Reality and consequence"><code>corner fork 14 --from 13 --dry-run</code> refused an occupied episode. The release help usage omits status/detach because actual release delegates to a second parser. Exit 10 is missing from the common exit table. <code>listen</code> and <code>save</code> have no general dry-run option. A current preflight cannot guarantee every future release condition.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation.</strong> Generate repairs by contract and state. A mismatch should explain what differed and which data remain safe. Keep older recipes only in a historical reference. Internal uses of <code>next</code> are not all defects. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/contracts.py</code> 73–77, 193 onward and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/runner.py</code> 277–279 adapt internal paths for selected episodes. Test what reaches the user.</p>
+<h3 id="54-the-most-carefully-specified-handoff-has-the-weakest-final-check">5.4  The most carefully specified handoff has the weakest final check</h3>
+<p><strong>Verified · high priority.</strong> <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 206–215 describes stopping before it describes writing the draft. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/gate.py</code> 25–55 checks much more than its help promises. It verifies the actual candidate, sidecar, full named SHA, production proof and both editorial files. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/prompt.py</code> 105–123 checks the recorded SHA and prerequisites even to <strong>print</strong> a release prompt. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/durable.py</code> 16–19 tests only that both text files contain something. There is no proof that the findings describe this cut. <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/iterate.txt</code> line 1 names only the notes and digest. Put the draft and notes before final preflight in every route.</p>
+<table><colgroup><col style="width:17%"><col style="width:38%"><col style="width:45%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Checkpoint</th>
+<th scope="col">What is established</th>
+<th scope="col">What can still go wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Checkpoint">Candidate</td>
+<td data-label="What is established">Verification binds the current plan, dependencies, results and movie. Internal preflight omits the lock, production and draft probes.</td>
+<td data-label="What can still go wrong">“Includes preflight” in <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 167 sounds complete. Keep the final public preflight in line 206. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/verifyrun.py</code> 228–239, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/preflight.py</code> 374–385.</td>
+</tr>
+<tr>
+<td data-label="Checkpoint">Owner gate</td>
+<td data-label="What is established">The bytes can be checked exactly. Release binds a supplied value to the current source and verification.</td>
+<td data-label="What can still go wrong">A pasted approval template, CLI invocation or saved state cannot authenticate who said yes in chat. <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/steps.py</code> 209–293. Keep a human decision every time.</td>
+</tr>
+<tr>
+<td data-label="Checkpoint">Draft conversion</td>
+<td data-label="What is established"><code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/steps.py</code> 408–441 requires named fields, matching master, script and SHA. It fills commit, frames and duration.</td>
+<td data-label="What can still go wrong">It accepts alternate heading, label and separator forms. It does not require “Objects and owners” though the fallback card and exit message do. An invalid draft can lead to manual placeholders. An existing edited card is preserved. Lines 443–495.</td>
+</tr>
+<tr>
+<td data-label="Checkpoint">Final guides</td>
+<td data-label="What is established"><code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/steps.py</code> 497–536 checks length, part number, absence of TODO, presence of SHA and commit. It looks for a heading, SHA and script somewhere in the shared file.</td>
+<td data-label="What can still go wrong">It never repeats the structured draft check. It need not find the right field values, actual ending, ownership, continuation, source commit in the shared block or even the facts under that heading.</td>
+</tr>
+<tr>
+<td data-label="Checkpoint">Shared handoff</td>
+<td data-label="What is established"><code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/steps.py</code> 544–554 calls validation before taking the release lock. <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/selection.py</code> 29–119 checks sources and commits three delivered files.</td>
+<td data-label="What can still go wrong">The separate shared guide commit is an instruction. No equivalent check binds that guide edit to this delivery inside the lock. Another release could change it between validation and publication.</td>
+</tr>
+</tbody>
+</table>
+<p class="highlight"><strong>Controlled check.</strong> The draft converter accepted all seven archived drafts using each release’s own metadata. In memory the final guide validator also accepted a three-line card containing only the part heading, hash and commit, with a three-line guide containing only the continuity heading, hash and script. This tested that validator directly with simulated paths and identity. No release was attempted. No defective delivered card is inferred.</p>
+<p><strong>Risk and remedy.</strong> Two productions can both be in the editorial pause. Separate guide commits really occur, for example <code>d3cdafd</code> and <code>41eb9af</code> for 25 and 24. A single mutable “latest” paragraph can be replaced out of order or point to a movie whose delivery failed. Validate structured fields at both ends. Keep a per-episode draft tied to the candidate. During final publication recheck the approved guide revision and merge only the relevant entry, or stop for a focused conflict. Advance the shared pointer only for a confirmed delivery under the chosen continuity policy. Include this in recovery. Hold no global lock while people read or edit.</p>
+<h3 id="55-recovery-is-substantially-better-than-its-instructions">5.5  Recovery is substantially better than its instructions</h3>
+<p><strong>Verified.</strong> <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/selection.py</code> 146–246 and <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/cli.py</code> 44–77, 249–269 distinguish the planned guide pause from interrupted publication, commit, cleanup, archive rename, tagging and verification. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/durable.py</code> 22–36 can refuse an incomplete delivery even when the MP4 exists. A retry against the same approved SHA is the supported route. Do not tell the agent to start again, remove state or re-encode. <code><abbr title="/workspace/tools/corner/">T</abbr>/release/tests/test_recovery.py</code> contains the interruption cases. Those tests were read as evidence of intended coverage. I did not inject faults into a production.</p>
+<ul>
+<li><strong>Keep three meanings of “saved” separate.</strong> <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/job.py</code> 115–136 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/saves.py</code> 1–56 create local milestone refs for selected build steps. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/save.py</code> 17–26 retries a matching failed save only. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/prepare.py</code> 23–30 dispatches a different job. The source commits made by prepare and the delivery commit have different purposes. A ref, a commit and an approval are easy to confuse in a restart.</li>
+<li><strong>Keep the original workprint during the edit.</strong> <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 27, <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 162–166, 197–200 and the skill ask to retain material. <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 223–228, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/durable.py</code> 52–80 and <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/selection.py</code> 122–144 provide for pruning disposable work. Explain what survives and label any required visual proof for durable storage before cleanup. An archive rebuild can require restoring original inputs and regenerating the workprint.</li>
+<li><strong>Resolve the caption destination.</strong> <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 15, 32, 142–143, 223–226 promises separate captions and specifies only three delivered files. <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/selection.py</code> 29–40, 64–119 checks a tracked <code>candidate.srt</code> and retires the slot. Captions remain accessible through the source revision and archive. Someone looking for a sidecar beside the delivered MP4 will find none. All seven recent archives contain the SRT. Its destination is a product decision.</li>
+</ul>
+<h3 id="56-several-maps-and-examples-have-drifted">5.6  Several maps and examples have drifted</h3>
+<table><colgroup><col style="width:44%"><col style="width:56%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Finding</th>
+<th scope="col">Consequence and recommended disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Finding"><strong>Verified.</strong> <code>python3 -B repo_map.py --check</code> reported stale. The in-memory rebuild differed on 37 of 149 lines. Removing digits left the same contents. <code><abbr title="/workspace/corner/">C</abbr>/REPO_MAP.txt</code> 12 points to sync at 336 and verify at 373, now <code><abbr title="/workspace/corner/engine/">E</abbr>/check.py</code> 334 and 371.</td>
+<td data-label="Consequence and recommended disposition">Navigation is still useful. Warn about stale locations, check at the end of shared changes and refresh when safe. <code><abbr title="/workspace/corner/">C</abbr>/repo_map.py</code> 349–360, 403–425, 485–529 selects the highest stamped number, which may differ from “newest fork” in <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 9. Give agents the slot-specific stdout form. The bare generator writes.</td>
+</tr>
+<tr>
+<td data-label="Finding"><strong>Verified.</strong> <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/inspect.py</code> 104–351 supports outlines, symbols, callers and changed files. I resolved <code>engine/wardrobe.py --symbol hand</code>. Caller search depends on static analysis and marks uncertain references.</td>
+<td data-label="Consequence and recommended disposition">Prefer a narrow lookup over mandatory reading of every symbol. A missing dynamic call cannot prove code is unused. Shared lookups can cover other slots. Limit editorial changes to this film. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/fitness.py</code> 104–127 puts map and size checks in lint. A lint finding has different standing from a failed render gate.</td>
+</tr>
+<tr>
+<td data-label="Finding"><strong>Verified.</strong> <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 145–148, 162 suggests three different movie proofs. <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/directed-v1/build.sh</code> 22–25 drops the names <code>turn</code>, <code>fit</code> and <code>clip</code> and dispatches all three to <code>proof.py</code> 7–26.</td>
+<td data-label="Consequence and recommended disposition">The default is a JPEG sheet. Repeating all three can repeat the same work. Describe their optional episode implementations. Use rehearsal for poses and preview for movement. Keep diagnostic proof customizations where useful.</td>
+</tr>
+<tr>
+<td data-label="Finding"><strong>Verified.</strong> <code><abbr title="/workspace/corner/">C</abbr>/DIRECTING.md</code> 14 says compile writes only edit and tracks. <code><abbr title="/workspace/corner/engine/">E</abbr>/directed.py</code> 197–224, 334–349 also records captions, recovery material and the receipt. The two-shot example at 16–39 resolved to 69 frames with a simulated G line spanning frames 0–24.</td>
+<td data-label="Consequence and recommended disposition">Label effects on disk and prerequisites. Keep this working syntax example. It has a single line so cannot demonstrate the two-speech candidate requirement. <code><abbr title="/workspace/corner/">C</abbr>/PROMPT_TEMPLATE.md</code> 27 “conform once” conflicts with <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 31. Conform from the current lock whenever timing or takes change.</td>
+</tr>
+<tr>
+<td data-label="Finding"><strong>Verified.</strong> <code><abbr title="/workspace/corner/">C</abbr>/DIRECTING.md</code> 53 invites shared gesture edits in the episode instructions. <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 9, 111–125 protects those files. <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/directed-v1/craft.py</code> 1 points at the <code>PRODUCTION.md</code> redirect. The adjacent <code>prepare.py</code> line 1 says to keep take selection in the protected <code>readings.py</code>.</td>
+<td data-label="Consequence and recommended disposition">Make the extension recipe a maintainer task between films. Keep per-film gestures local. Point to <code>voices.json</code> and the editable hooks.</td>
+</tr>
+<tr>
+<td data-label="Finding"><strong>Governance gap.</strong> <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 3 promises a new name for changed checks. The clearance change <code>c9ca5ad</code> and later verification changes still use <code>directed-v1</code>. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/contracts.py</code> 42–59, 96–176 enforces exact identities. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/inputs.py</code> 10–17 fingerprints most tool code including advisory logic.</td>
+<td data-label="Consequence and recommended disposition">A stable name alone does not promise the same checks. Even an advisory edit can invalidate preparation. Record separate interface, check-policy and exact implementation identities. Test older readers. Continue binding every material input and rehearse compatible changes between films.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="57-long-jobs-and-optional-style-work-need-different-advice">5.7  Long jobs and optional style work need different advice</h3>
+<p><strong>Host-dependent.</strong> <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 154–155, 182–189 and 202 mixes progress handling, implementation flags for one Codex tool, a universal five-minute claim and an instruction to ignore Goose. <code><abbr title="/workspace/tools/corner/">T</abbr>/corner.toml</code> 9–19 sets Corner’s default to 240 seconds and maximum to 280. A host’s own wait is a separate clock. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/jobs.py</code> 7–43 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/runner.py</code> 265–311, 428–478 already support job identity and attachment. Show the exact reattach action, preserve flags, use the available host wait and keep the short failure excerpt. Keep the ban on polling loops. Move transport syntax out of the contract. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/status.py</code> 148–232 infers some history from recent Codex records and files. This is useful context with weak coverage of alternate backends. Never infer permission or absence of a human note from it.</p>
+<p><strong>Verified static conflict in an optional path.</strong> <code><abbr title="/workspace/corner/">C</abbr>/STYLE.md</code> 3–11, <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 360–364 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/prompt.py</code> 88–95 recommend comparing the approved Part 18 shots. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/reference.py</code> 23–45 calls the old migration guard and forks 19 from 18 inside current full copies. <code><abbr title="/workspace/tools/corner/">T</abbr>/lock_in.py</code> 86–112 scans processes including names like the calling CLI. Lines 202–226, 254–305 copy the current films without freeing 19. Today the equivalent dry-run refused “Part 19 already taken”. <code><abbr title="/workspace/tools/corner/">T</abbr>/lockin/lab.py</code> 72–107 also assumes the historical fixture. The accept branch always refuses. Its help suggests an action it cannot complete. I did not run the costly private render or establish which guard would fail first. Repair and test the isolated fixture before recommending it again. Keep style acceptance separate and explicit.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s06">06 · Audio and Astra →</a></div></section>
+<section id="s06"><div class="eyebrow">06 &nbsp; / &nbsp; Sound and dialogue</div><h2 id="06-what-an-agent-can-actually-hear">What an agent can actually hear</h2>
+<p class="highlight"><strong>Owner takeaway.</strong> A film can meet the loudness and synchronization rules and still have a bad sung vowel. The new tools make a pointed second opinion practical. The useful review tells you which word is doubtful, what it was compared with, whether anyone actually heard it and what changed.</p>
+<h3 id="four-separate-questions">Four separate questions</h3>
+<table><colgroup><col style="width:19%"><col style="width:40%"><col style="width:41%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Current implementation</th>
+<th scope="col">How the instruction should read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Question">Is the recording the one we selected?</td>
+<td data-label="Current implementation"><code><abbr title="/workspace/corner/engine/">E</abbr>/sound.py</code> 7–15, 26–36, 56–76 and <code><abbr title="/workspace/corner/engine/">E</abbr>/voicebank.py</code> 26–74, 89–175, 180–246. Marv and Gus use Jean and Javert. Choose an available English Phonon voice for others. Raw/trimmed voice and repair data are mono at 48 kHz.</td>
+<td data-label="How the instruction should read">Correct “trimmed recordings at 48 kHz stereo” in <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 137. Stereo begins at placement in the mix. Keep alternate readings, direction, caption, pronunciation and reason distinct. Compare edges with the raw take when a stop disappears.</td>
+</tr>
+<tr>
+<td data-label="Question">Does the mix meet the delivery rules?</td>
+<td data-label="Current implementation"><code><abbr title="/workspace/corner/engine/">E</abbr>/soundstage.py</code> 28–60, 70–169, 238–255 checks four float stereo stems, exact sum, 24-bit master, clock, active speech, silence and decoded levels. Speech versus pause separation defaults to greater than 10 dB. <code><abbr title="/workspace/corner/engine/">E</abbr>/check.py</code> 334–389 checks integrated loudness, true peak and three synchronization windows.</td>
+<td data-label="How the instruction should read">Keep all physical checks. Distinguish the correlation of the encoded audio with its master, a gate, from the correlation of a processed line with its take, a review cue. Averages cannot prove intelligibility at a punchline.</td>
+</tr>
+<tr>
+<td data-label="Question">Which lines deserve a listen?</td>
+<td data-label="Current implementation"><code><abbr title="/workspace/corner/engine/">E</abbr>/soundstage.py</code> 172–255 transcribes the decoded mix and isolated lines with local Parakeet. A normalized mismatch or correlation below 0.90 goes on <code>inspect</code>. A retry with 200 ms padding each side retains the warning. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/dialogue.py</code> 26–58 adds internal pauses of 350 ms or more.</td>
+<td data-label="How the instruction should read">Run local <code>corner review N --speech</code>. Its page pairs exact 48 kHz stereo excerpts with up to half a second of context per side. <code>--line ID</code> selects one line, including clean ones. Review emphasis, song, overlaps, clipped stops and critical joke words even with no flags.</td>
+</tr>
+<tr>
+<td data-label="Question">What does a second listener perceive?</td>
+<td data-label="Current implementation"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/review.py</code> 162–176, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/dialogue.py</code> 76–140, 143–190. <code>--listen</code> can query actual audio for wording, difference from the exact locked take when available, glitches and pauses. <code>corner listen</code> supports a targeted comparison.</td>
+<td data-label="How the instruction should read">Request a narrow distinction and a credible control. Asking for an unflagged line triggers glitch and pause questions. It does not automatically ask about pitch or intended stress. Use the explicit question for that. Let the director and owner judge the performance.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="three-verified-mismatches-in-the-guidance">Three verified mismatches in the guidance</h3>
+<ol>
+<li><strong>“No flagged lines” has two meanings.</strong> <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/evidence.py</code> 135–152 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/status.py</code> 508–541 read <code>inspect</code>. A pause-only line can be absent from those summaries and appear on the listening page. An old report without sample bounds is insufficient. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/dialogue.py</code> 143–160 requires matching evidence and returns early for zero selections. No clips are sent in that case.</li>
+<li><strong>“Any agent can hear” is conditional.</strong> The guide at <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 33–35 and the generated production prompts promote the listening step. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/dialogue.py</code> 124–140 can report “unavailable” and continue successfully. The standalone listener can fail on the environment. A successful comparison can be inconclusive, reused or identical by data without a fresh inference. Log the selected line IDs, specific question, source, result and unavailable or unresolved cases. Do not count an empty selection, cache hit or unavailable service as a new listening session.</li>
+<li><strong>“Every order” is true for two distinct takes only.</strong> <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/listening.py</code> 389–470 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/listen.py</code> 10–17. With three distinct inputs I obtained three cyclic orders in memory out of six possible permutations. Inputs are sorted by digest before rotation. Each occupies each position. A “which” question can produce a consensus pick. Other questions can just return descriptions. Choices for a single clip run forwards and backwards. Correct the wording. Do not multiply queries factorially.</li>
+</ol>
+<p><strong>Local work and external advice.</strong> <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 3 and <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 125–127 permit just the two listening routes for sending clips to OpenAI. <code><abbr title="/workspace/tools/corner/">T</abbr>/corner.toml</code> 37–40 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/listening.py</code> 31–49, 71–103, 110–179, 283–318, 345–362, 477–538 describe the actual route. It decodes audio, reduces it to mono at 24 kHz, sends the excerpt and question through Codex app-server using the owner’s sign-in and requests GPT-6.3 Astra. The limit is six recordings totaling 180 seconds. A shared limit of three concurrent questions and a local cache in <code><abbr title="/workspace/tools/corner/">T</abbr>/.listening/</code> conserve requests. Cached records include the prompt, response, clip fingerprints and usage. The listener is separate from the filmmaking chat. Mono advice cannot establish stereo placement, native peaks or spatial balance.</p>
+<p>The CLI accepts user-selected paths. A readable file is not permission to send it. Keep external references local, make any sharing visible and use only permitted production material. There is no reason to make listening a silent side effect of build or verification. If the route is unavailable, retain the local page, state the missing coverage and identify the exact moment for a human. <code>test/astra_audio/README.md</code> 1–16, 71–93 records an experiment. The production command is the current route. The project’s tests of ACP transport rejected audio before inference. That says nothing about the model’s hearing once audio reaches it.</p>
+<h3 id="what-the-measurements-support">What the measurements support</h3>
+<ul>
+<li><strong>Correction to the older audit.</strong> The flagged counts for 22–25 were 2, 7, 3 and 5. Two direct matches with the later complaints were Part 24’s <code>what</code> and <code>budget</code>. Part 22’s flagged <code>meat</code> and criticized <code>daddy</code> are different lines, <code><abbr title="/workspace/archive/corner/part22/">A22</abbr>/SCRIPT.md</code> 57, 65. The audible pause shrank from about 510 to 70 ms in the audition evidence. Part 25’s singing also escaped. Do not count all other flags as false alarms.</li>
+<li><strong>A real improvement in trimming.</strong> The quieter edge search retained another 60 ms at the front of two Part 24 takes and 210 ms at the end of another. One isolated transcription changed from “dream” to “drink”. Other problem lines transcribed correctly both ways. Historical repairs also changed gain. Recheck noise, timing and acting after trimming.</li>
+<li><strong>Meaningful but narrow listening evidence.</strong> The project reports 15 correct pointed historical comparisons in 15 trials across five issues, 10 right and two wrong lone judgments, and 7 of 12 correct emphasis identifications in the initial experiment. Repeated trials on the same recordings are not 15 independent productions. In the project’s complete-track test, three neighboring line starts were 0.9 seconds early. Use the sample clock for time. No test establishes taste. Recheck the small known comparison and an identical control after transport updates. No new audio was sent for this audit.</li>
+</ul>
+<p>Sources for the preceding results are <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/TOOLS-BASELINE.md</code> 40–76 and its linked experiment. Its 3.8 second median short comparison and measured throttling describe that run only. This is enough evidence to retain targeted listening and insufficient evidence to let it reject a film.</p>
+<h3 id="the-opening-is-more-specific-than-the-prose-implies">The opening is more specific than the prose implies</h3>
+<p><code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 25 requires motion, one controlled exclamation, natural decay, then isolation through frame 59. <code><abbr title="/workspace/corner/engine/">E</abbr>/soundstage.py</code> 131–169, 244–249 requires at least two speech events, one whitespace-delimited caption token in the first, start at sample zero, <strong>end plus 2,048 samples strictly before 96,000</strong> and a second event at or after 96,000. The guard allows about 43 ms for codec behavior. It checks silent other stems, no extra dialogue tail, an attack above −55 dB in the first 2,400 samples, silence after the guard and a louder opening than the second event in premix, PCM and AAC. This can catch leakage. It cannot count heard words, recognize deliberate screen motion, judge surprise or know whether the second event is normal speech.</p>
+<p><code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 89 calls <code>ISOLATED_UNTIL</code> a preview control. Full draft listening can use it on a workprint or look. A short beat preview does not invoke the whole boundary test. See <code><abbr title="/workspace/corner/engine/">E</abbr>/render_cut.py</code> 129–135, 212–222 and <code><abbr title="/workspace/corner/engine/">E</abbr>/production.py</code> 155–167. Show timing compatibility when locking voices and an early warning on full drafts. Keep the final decoded gate. A silent study or a one-line film is a development exercise under today’s rules. Any broader format requires an owner decision.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s07">07 · Filmmaking guidance →</a></div></section>
+<section id="s07"><div class="eyebrow">07 &nbsp; / &nbsp; Creative direction</div><h2 id="07-do-the-instructions-help-someone-make-a-good-film">Do the instructions help someone make a good film?</h2>
+<p><strong>Editorial assessment.</strong> The best direction is in the individual briefs, the skill’s habit of testing a doubt and the notes describing a specific change. The most visible reusable pages spend much more time on interfaces. A new director learns how to set a camera long before learning what should become funny, intelligible or moving when it cuts. Preserve the concrete examples. Make them optional questions a filmmaker can use when a moment fails.</p>
+<h3 id="a-practical-directing-page-worth-keeping">A practical directing page worth keeping</h3>
+<table><colgroup><col style="width:17%"><col style="width:32%"><col style="width:51%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Area</th>
+<th scope="col">Useful question for this film</th>
+<th scope="col">Evidence, limits and what to keep flexible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Area">Story and humor</td>
+<td data-label="Useful question for this film">What does each person think is happening? What can the audience work out one beat sooner or later? Try the payoff with the last explanation removed.</td>
+<td data-label="Evidence, limits and what to keep flexible">The sofa job turns surveillance into paid labor. The owner later wanted a funnier ending. Marv’s earnest last order, “Don’t let us get away,” changes the meaning of being followed. <code><abbr title="/workspace/archive/corner/part23/">A23</abbr>/PROMPT.md</code> 23–31, notes 11–19, production 23 line 2583. Encourage causal clarity. Leave room for an observational scene, a strange transition or a purely physical finish.</td>
+</tr>
+<tr>
+<td data-label="Area">Character</td>
+<td data-label="Useful question for this film">What would this person do before admitting the obvious? Which object, habit or glance can show it?</td>
+<td data-label="Evidence, limits and what to keep flexible">Part 25 keeps the laptop image unseen, gives two different readings of “Okay” and lets Gus finish without looking over. <code><abbr title="/workspace/archive/corner/part25/">A25</abbr>/PROMPT.md</code> 19–35, <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 49–52. Keep separate voices, motives and knowledge. The tux, lotion, offscreen video and withheld explanation belong to that story. No general ban on explanations, ballads or direct reactions is warranted.</td>
+</tr>
+<tr>
+<td data-label="Area">Acting and dialogue</td>
+<td data-label="Useful question for this film">Hear the important word in context, then mute the reaction. Is its target clear? Does the breath belong before or after the decision?</td>
+<td data-label="Evidence, limits and what to keep flexible">Part 21’s muted pass changed lip release relative to recoil. Part 22 needed a shorter gap within a question and a different resting pose. <code><abbr title="/workspace/archive/corner/part21/">A21</abbr>/checks/review-notes.txt</code> 19–22, <code><abbr title="/workspace/archive/corner/part22/">A22</abbr>/checks/review-notes.txt</code> 39–44. Preserve fixed words, let pauses and body business breathe. Require no line quota, joke interval or default rate of speech.</td>
+</tr>
+<tr>
+<td data-label="Area">Staging and continuity</td>
+<td data-label="Useful question for this film">At each transfer, who holds the object? Can we see where its weight goes? What does the reverse angle reveal?</td>
+<td data-label="Evidence, limits and what to keep flexible">Part 20’s handset and crossing extras and Part 23’s sofa show the difference between clearance, readable effort and intended contact. <code><abbr title="/workspace/archive/corner/part20/">A20</abbr>/checks/review-notes.txt</code> 15–30, <code><abbr title="/workspace/archive/corner/part23/">A23</abbr>/PROMPT.md</code> 26–30. Test the difficult hand, foot, furniture or door first. A collision-free body can still float.</td>
+</tr>
+<tr>
+<td data-label="Area">Animation</td>
+<td data-label="Useful question for this film">Where does weight arrive, what leads and what settles? Does the motion survive playback at the intended speed and size?</td>
+<td data-label="Evidence, limits and what to keep flexible">Part 25’s requested strain became an owner complaint. At the same first three shot boundaries the published peak reversal measures fell from 11/10/12 to 1/0/4. The example helped set the six-reversal advisory, so it is not independent validation. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/motion.py</code> 23–74, <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/TOOLS-BASELINE.md</code> 80–82. Keep rapid intentional vibration possible.</td>
+</tr>
+<tr>
+<td data-label="Area">Camera, lighting and design</td>
+<td data-label="Useful question for this film">Which reaction must be legible at phone size? Can framing, foreground action, contrast or sound do the reveal? Does the move have a reason?</td>
+<td data-label="Evidence, limits and what to keep flexible">A lens adjustment revealed a mouth in 21. A displaced switch and bad paper material came out of the same preview. <code><abbr title="/workspace/archive/corner/part21/">A21</abbr>/checks/review-notes.txt</code> 14–16. Part 24’s warm rail and cool rim serve that club. <code><abbr title="/workspace/archive/corner/part24/">A24</abbr>/PROMPT.md</code> 51. Style-1 is a reference for painted light. It does not dictate every lens, palette or camera move.</td>
+</tr>
+<tr>
+<td data-label="Area">Editing</td>
+<td data-label="Useful question for this film">Play through each joint with handles, then through the whole exchange. Try allowing a look to finish before cutting. A repeated prop or matching shape can bridge distant places.</td>
+<td data-label="Evidence, limits and what to keep flexible">The new ending of 23 held all 35 cuts and camera assignments. The reply leaves time for the shoe and clink. Part 21 used 17 shots and six lines, Part 22 used 13 and 20. An average count would erase useful variation. Keep stable IDs and allow cuts to move when the take changes.</td>
+</tr>
+<tr>
+<td data-label="Area">Music and silence</td>
+<td data-label="Useful question for this film">What information does the entrance or stop supply? Is a rhythm needed, a recognizable texture, or just silence? Check whether the brief means an existing permitted track, a reference, or a new cue.</td>
+<td data-label="Evidence, limits and what to keep flexible">In Part 20 the first typing dot stops the music at frame 1037. <code><abbr title="/workspace/archive/corner/part20/">A20</abbr>/checks/review-notes.txt</code> 11–13. Part 24 asked for an original groove and later received a more specific musical comparison, production 24 line 2352. Resolve consequential ambiguity while planning. Keep source restrictions and host permissions visible. Avoid a permanent underscore recipe.</td>
+</tr>
+<tr>
+<td data-label="Area">Effects and mix</td>
+<td data-label="Useful question for this film">Which physical event sells the gag? Can a soft cue interrupt the bed without hiding a consonant? Compare dialogue alone, the stem responsible and the encoded exchange at the same moment.</td>
+<td data-label="Evidence, limits and what to keep flexible">Part 24’s spin became louder while its harsh high-frequency energy fell. Part 23 made room under a line by changing the effort, shoe and sofa sounds. <code><abbr title="/workspace/archive/corner/part24/">A24</abbr>/checks/review-notes.txt</code> 74–77, <code><abbr title="/workspace/archive/corner/part23/">A23</abbr>/checks/review-notes.txt</code> 11–14. Keep impacts, room, perspective, intentional absence and transitions under direction. Loudness and a transcript cannot settle balance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Brief writing.</strong> Mark choices as <strong>fixed</strong>, <strong>open to the director</strong>, <strong>reference only</strong> or <strong>must remain unresolved</strong>. Use the owner’s actual wording where exact dialogue matters. Pair a timecode with the behavior to observe and what must stay original. A long example of blocking need not become a permanent rule. Record later changes against these choices. Parts 23 and 24 demonstrate why a saved brief cannot overrule a subsequent creative note. Resolve a genuine conflict with the owner. Avoid reopening settled matters.</p>
+<h3 id="three-places-where-checks-influence-the-performance">Three places where checks influence the performance</h3>
+<p><strong>1 · A still reaction can attract a camera move.</strong> <code><abbr title="/workspace/corner/engine/">E</abbr>/check.py</code> 301–330, 381–389 fails unexpected duplicate frames, suspect exposure, large non-cut changes above 25 and runs of at least ten non-cut frames below 0.1 in its motion measure. The workprint adds a watch band below 0.15. <code><abbr title="/workspace/corner/engine/">E</abbr>/directions.py</code> 90, 145–147 excludes the shot-level <code>hold</code> that the checker understands. A gesture hold in <code><abbr title="/workspace/corner/engine/">E</abbr>/gestures.py</code> 96–106 sustains a pose and grants no exemption. Part 21 notes 29 and Part 25 notes 105–107 describe camera easing to avoid freezing. This is real selection pressure. Keep the checks. Show the flagged adjacent frames and ask whether the viewer sees thought, release or a rendering fault. Do not teach camera drift as the cure. A named intentional-hold policy would require separate owner consideration and equivalent review. Part 15’s longer bulb decay at frame 158 is a good example of a motivated fix, <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/BENCHMARKS.md</code> 5–17.</p>
+<p><strong>2 · “Every visible figure” depends on author declarations.</strong> <code><abbr title="/workspace/corner/engine/">E</abbr>/mesh_checks.py</code> 467–495, 510–552 operates on the cut’s visible actors built by <code>play.person</code>. A custom rendered layer, prop, pedestrian or hidden side of furniture need not be in that set. Costume maps can be absent, <code>UNAUDITED</code> can name a substitute, pair count may be zero, floor defaults to zero and face-boundary crossings are optional. A held prop can use a depth allowance. <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/directed-v1/play.py</code> 55–78 and <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 19–20, 94–97. A high-value report would say which actors, pairs, frame ranges and exceptions were tested. Do not fail every close approach or test every mesh pair. Require actual evidence for claimed substitutes.</p>
+<p class="highlight"><strong>A measured example.</strong> In the project’s retrospective test, Part 24 had zero findings with no pairs. With 5,287 pair checks it produced four groups involving the card hand and glass rim. Part 23 went the other way. Declaring the actual stairs eliminated four apparent floor failures. Deliberately moving the sofa an inch into the jamb then produced three groups. See <code>test/clipping_audit/README.md</code> 3–19 and <code>test/clipping_audit/results/summary.txt</code> 14–37. These are measured geometric intersections under the chosen assumptions. On-screen significance still needs review. Lines 1–6 of that summary flag a 1.4 mm floor dip on 22. That alone would pass the current 2 mm tolerance in <code><abbr title="/workspace/corner/engine/">E</abbr>/mesh_checks.py</code> 21, 453–458. Do not copy the old threshold.</p>
+<p><strong>3 · Some screen tests are deliberately scoped.</strong> <code><abbr title="/workspace/corner/engine/">E</abbr>/screening.py</code> 171–231, 254–269, 299–316 uses a single visible subject by default. Multi-actor shots need a named principal for that eye sample. A hidden shot skips both eye and visible-mouth sampling there. Sightline targets come from the episode. A glass reflection, an insert or offscreen speech can justify an omission. Report the omissions and alternate checks. The director still decides where attention belongs.</p>
+<p><code><abbr title="/workspace/corner/">C</abbr>/PROMPT_TEMPLATE.md</code> 53 also demands <strong>every</strong> round-one crossing and its fix. <code><abbr title="/workspace/corner/engine/">E</abbr>/production.py</code> 81–97 replaces <code>checks/clearance.json</code> on each run and prints only the first five failures before directing readers to that report. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/production.py</code> 143–150 needs the current passing evidence. A successful rerun can therefore erase the easiest record of earlier cases. Retain a compact per-attempt summary and link each resolved case to the filmmaker’s explanation. A clean final sweep proves the current declared checks passed. It cannot establish that there were never failures.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s08">08 · Software priorities →</a></div></section>
+<section id="s08"><div class="eyebrow">08 &nbsp; / &nbsp; Recommendations</div><h2 id="08-software-priorities-and-trade-offs">Software priorities and trade-offs</h2>
+<div class="subnav"><a href="#use-the-parts-already-built">Use the parts already built</a><a href="#changes-worth-building">Changes worth building</a><a href="#acceptance-tests-for-the-first-changes">Acceptance tests for the first changes</a></div>
+<p><strong>Proposed priorities.</strong> P0 protects the next handoff. P1 removes repeated uncertainty and catches expensive mistakes earlier. P2 helps maintenance or needs more evidence. Small means a local command, helper or test change. Medium spans a few existing modules or file formats. Large changes the release transaction or compatibility model. These are relative engineering judgments. No new service, account, queue, vector index, database or framework is required.</p>
+<h3 id="use-the-parts-already-built">Use the parts already built</h3>
+<ul>
+<li><strong>Preserve scoped preparation.</strong> <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/repository.py</code> 15–96 refuses release state, a foreign checkout or staged changes inside the selected slot. It limits commits to eligible paths, preserves unrelated staging and handles changed outputs separately. Show what will be included. A prepare operation records work and can leave a valid source commit even if the following prep fails. Keep the author’s inspection before committing. Remove the routine manual Git dance.</li>
+<li><strong>Keep verification reuse distinct from development caching.</strong> <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/verifyrun.py</code> 139–202, 228–260, 310–335, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/production.py</code> 208–300. Normal verification can reuse an intact full or pre-render proof, checking the current plan, files, declared dependencies, runtime including graphics identity, results and evidence. Sidecar, readiness and preflight have special handling. A changed movie, input or report invalidates the relevant proof. <code>--full</code> forces a diagnostic verification pass. <code>--changed</code> is a narrower development optimization and cannot certify. Replay diagnoses saved examples only. Do not make agents run all these modes in succession.</li>
+<li><strong>Keep matching render reuse.</strong> <code><abbr title="/workspace/corner/engine/">E</abbr>/render_cut.py</code> 104–127, 138–181, 212–222 separates the encode from its reviews, retains versions and checks the workprint. A failed review can be rerun against intact bytes. If a correction changes the finished movie, present the new hash. An identical retry does not need to manufacture different bytes to satisfy the phrase “fresh hash”.</li>
+<li><strong>Keep the editor’s utilities.</strong> Existing commands can already produce sparse poses, handled previews, native crops, contact sheets, version changes, exact dialogue excerpts and a motion warning. Surface them at the failure. Bespoke cameras, diagnostic geometry, acting choices and comparative listening can still warrant bespoke work.</li>
+</ul>
+<h3 id="changes-worth-building">Changes worth building</h3>
+<table><colgroup><col style="width:14%"><col style="width:34%"><col style="width:29%"><col style="width:23%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Order and effort</th>
+<th scope="col">Problem, existing base and proposed change</th>
+<th scope="col">Reliability and risk controls</th>
+<th scope="col">Expected production benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Order and effort"><strong>P0 · 1 · Small</strong></td>
+<td data-label="Problem, existing base and proposed change">Wrong previous film or next number. Use the release reader, status and prompt generator to show assigned N, selected card and verified digest, eligible fork source and actual comparison base separately. Bring <code>ratchet</code> and status into agreement.</td>
+<td data-label="Reliability and risk controls">High for facts. Story choice belongs to the owner. Show the omitted adjacent part explicitly and preserve any required pending comparison. Never repin an active brief.</td>
+<td data-label="Expected production benefit">No search before the first question. Avoid three different improvised missing-film workarounds.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P0 · 2 · Medium</strong></td>
+<td data-label="Problem, existing base and proposed change">Planning writes before the fork guard. Reuse the claim lock and path checks for exclusive prompt creation and conditional revisions, checking the expected old digest. Generate shared text and the final five-line handoff from one template. Check unresolved fields, cross-episode paths, changed shared text and missing briefs before proposing production.</td>
+<td data-label="Reliability and risk controls">High for bytes, placeholders and paths. Restrict checks to template fields. Genuine braces, references to other episodes and nonstandard story structure must survive. Reject only known identity and structure conflicts.</td>
+<td data-label="Expected production benefit">Protect existing work and remove copy errors. Different numbers remain independent.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P0 · 3 · Small</strong></td>
+<td data-label="Problem, existing base and proposed change">Old repair recipes can damage protected state. Make the recovery catalogue aware of version, exact command, phase, hash and idle/running job. Emit the public same-SHA path for exit 10 and interruption. Distinguish retry, restore from known bytes and request maintainer help.</td>
+<td data-label="Reliability and risk controls">High for observed state. Fall back to a read-only diagnostic when the cause is ambiguous. No deleting approvals, relaxing tests, silent commits or automatic repair of unknown files.</td>
+<td data-label="Expected production benefit">Less risk to the approved movie. Fewer historical detours.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P0 · 4 · Medium</strong></td>
+<td data-label="Problem, existing base and proposed change">Agents manually assemble review and can reuse stale notes. Extend evidence with movie-bound factual fields, selected comparisons, warnings, reviewed ranges, exclusions and room for editorial notes. Before showing readiness run the <strong>public</strong> preflight, proof, gate and independent byte check. Keep the explicit owner stop.</td>
+<td data-label="Reliability and risk controls">High for identity and measurements. Record which fields the director supplied. A checkbox cannot prove attention. Do not turn advisory scores or external service availability into a quality verdict. Preserve every current hard failure.</td>
+<td data-label="Expected production benefit">One dependable packet per cut, less duplicate hashing by hand and fewer missing limits.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P0 · 5 · Medium</strong></td>
+<td data-label="Problem, existing base and proposed change">Draft parsing is stricter than final validation. Share one version-aware card reader and generator. Validate all mandatory fields, exact paths, digest, frame clock, revision, guide section and a nonempty editorial handoff twice. Include carried props where relevant.</td>
+<td data-label="Reliability and risk controls">High for syntax and facts. Normalize accepted historical labels without rewriting archives. Allow “none” for a genuine absence of objects. A human reviews truth, spoilers and continuation.</td>
+<td data-label="Expected production benefit">Fewer placeholder pauses and incomplete handoffs. Preserves the deliberate guide stop.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P0 · 6 · Large</strong></td>
+<td data-label="Problem, existing base and proposed change">Shared continuity can race. Bind staged per-episode facts and the inspected guide revision to the existing release journal. Revalidate or merge under the short shared publication lock, atomically update the confirmed pointer and make the step resumable.</td>
+<td data-label="Reliability and risk controls">High for detecting drift. Conflicting prose needs the editor. Preserve unrelated text, existing commit separation and exact SHA. Never wait for editorial work under that lock.</td>
+<td data-label="Expected production benefit">Prevent lost entries, stale “latest” claims and half-published guides while other films keep rendering.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P1 · 7 · Medium</strong></td>
+<td data-label="Problem, existing base and proposed change">The latest sweep replaces history. Extend existing clearance and screening reports with compact attempt summaries, pair names and spans, skips, allowance, floor, visible subjects, sight targets and substitute tests. Link fixes by cut and attempt.</td>
+<td data-label="Reliability and risk controls">High for declared coverage, partial for omissions. Warn on unexplained gaps. Keep current collision and eye gates. A close-up, insert, crowd or deliberate grip need different checks.</td>
+<td data-label="Expected production benefit">Honest round-one reporting. Find missing checks while a small proof is cheap.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P1 · 8 · Small to medium</strong></td>
+<td data-label="Problem, existing base and proposed change">Use one local line selector in review, evidence and resume. Include pause-only flags and director-selected high-risk lines. Track requested, compared, cached, unavailable and unresolved results by SHA. Show external destination before use.</td>
+<td data-label="Reliability and risk controls">High for selection and provenance. Speech recognition, long rests, music masking and model answers are uncertain. Avoid all automatic extra uploads. Preserve local review and require explicit scope for sending audio.</td>
+<td data-label="Expected production benefit">Review addresses song and diction failures missed by transcript alone. Less duplicated listening after restart.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P1 · 9 · Medium</strong></td>
+<td data-label="Problem, existing base and proposed change">Apply the numeric opening checks at the earliest usable step, including sample feasibility at lock and decoded guard on full drafts. Point existing early gaze and low-motion alerts at a native frame and short handled excerpt.</td>
+<td data-label="Reliability and risk controls">High for impossible timing, approximate for previews. Keep warnings on diagnostic fragments and silent studies. Recheck the full candidate. No auto-trim, auto-move or compulsory gesture.</td>
+<td data-label="Expected production benefit">Fewer full builds to find a predictable failure. Clearer creative response to visual warnings.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P1 · 10 · Small</strong></td>
+<td data-label="Problem, existing base and proposed change">Add focused drift tests using command parsers, generated prompts, sample scene, current install manifest, links, map check, repair examples and documented fallback states. Put the selected map and exact reattach action in status. Let doctor summarize capability and safe environment failures.</td>
+<td data-label="Reliability and risk controls">High for syntax and identity. Use fixtures with free numbers and multiple backends. Distinguish stale optional references from unsafe operation. No real fork, render or login as a documentation test.</td>
+<td data-label="Expected production benefit">Less hunting through files and fewer false next steps. Removes the need for a generic agent to remember host-specific waits.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P1 · 11 · Medium</strong></td>
+<td data-label="Problem, existing base and proposed change">The style fixture depends on a production number. Use a fixed, isolated reference layout independent of live numbering and current deliveries. Validate staging, prepare, two matching runs and comparison. Label acceptance as manual while unsupported.</td>
+<td data-label="Reliability and risk controls">High for fixture independence. Pixel differences can be intentional. Keep real workspace guards and no write access to the baseline in the comparison path.</td>
+<td data-label="Expected production benefit">Makes a useful optional style review credible again.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P2 · 12 · Medium to large</strong></td>
+<td data-label="Problem, existing base and proposed change">Distinguish interface compatibility, check version and full implementation fingerprints. Exercise earlier readers and current templates together in the existing rehearsal. Publish a migration policy for changes.</td>
+<td data-label="Reliability and risk controls">High with fixtures. The danger is accidental reuse across changed dependencies. Default to invalidation whenever unsure. Retain full provenance and separate historical checkout.</td>
+<td data-label="Expected production benefit">Clear upgrades without surprise disruption to simultaneous productions.</td>
+</tr>
+<tr>
+<td data-label="Order and effort"><strong>P2 · 13 · Small</strong></td>
+<td data-label="Problem, existing base and proposed change">Use existing job and metrics records to describe concurrent load, service waits, fallback gaps, time to first useful picture, retries and owner corrections. Separate editorial changes from technical failures.</td>
+<td data-label="Reliability and risk controls">Medium. Gaps, restarts and overlapping films distort attribution. No automatic scheduling, performance quota or ranking of filmmakers.</td>
+<td data-label="Expected production benefit">Finds the next real bottleneck and tests whether these changes saved effort.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="acceptance-tests-for-the-first-changes">Acceptance tests for the first changes</h3>
+<p>Use disposable fixtures and the existing CLI and release tests between films. Recreate the 21/20 and 25/24 order. Give two planners the same slot, two others different slots and leave unrelated staging in place. Change the earlier card after planning. Require a clear conflict for the first pair, preserved staging for the others and no silent repinning. Withhold N−1, then publish it. Verify how the pending comparison is represented.</p>
+<p>Exercise missing, stale and changed evidence, identical retries, a wrong full digest, stale notes, a three-line card, a valid historical draft and two guides awaiting edits. Interrupt each release phase and resume twice. Require a single immutable delivery, one archive, the correct shared entry and no overwritten guide changes. A successful CLI rehearsal must never be represented as human approval.</p>
+<p>For the next few productions, compare first candidate failure reasons, repeated encodes of unchanged inputs, measured fresh versus reused checks, missing review coverage, later owner-noted speech or clipping issues and staff time spent on recovery. Report denominators and episodes affected. Treat concurrent load and creative revisions separately. There is no basis here for a promised percentage improvement.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s09">09 · Reading order →</a></div></section>
+<section id="s09"><div class="eyebrow">09 &nbsp; / &nbsp; Documentation</div><h2 id="09-a-clearer-set-of-instructions">A clearer set of instructions</h2>
+<div class="subnav"><a href="#what-makes-todays-reading-hard">What makes today’s reading hard</a><a href="#proposed-responsibilities">Proposed responsibilities</a><a href="#what-to-read-when">What to read when</a><a href="#an-example-of-the-owner-facing-review">An example of the owner-facing review</a></div>
+<h3 id="what-makes-todays-reading-hard">What makes today’s reading hard</h3>
+<p>The production guide, contract, directing guide, map and skill total <strong>9,033 whitespace-delimited words</strong> and 61,697 bytes before the brief. The required checker page adds 2,012 words. This count includes code and tables. It estimates reading volume only. The largest file, the contract, contains two production sequences, an internal migration note, a car and hand API catalogue, platform-specific waits and both approvals. A reader cannot tell which paragraphs are daily actions, invariants, optional examples or reasons for a rare failure.</p>
+<p><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/fitness.py</code> 118–127 warns at 12,288 bytes for the guide, 10,240 for a brief and 4,096 for the plan. Four of six archived briefs exceed today’s brief budget, Parts 20, 21, 23 and 25. Those briefs were written under earlier rules. Size limits miss the contract and directing page and can discourage useful story specificity. Keep these as signals to check duplication. Protect essential creative detail and continuity.</p>
+<p><strong>Examples of expensive ambiguity.</strong> “Approve” can mean lock a take, accept a style or release a movie. “Ready” can mean timed, prepared, visually reviewed or safe to deliver. “Check” can mean resolving cues, testing generated scenes, verifying an encode or reading a release record. “Last” has at least three meanings. Spell out the object and the resulting state. Define half-open timing with a single example. A displayed viewing range 0–59 includes 60 frames. The same edit in data starts at 0 and ends at 60, which belongs to the next beat. Explain MSAA as edge smoothing, GLB as a 3D inspection file, a hook as an episode customization and a digest as a fingerprint before using the abbreviations.</p>
+<h3 id="proposed-responsibilities">Proposed responsibilities</h3>
+<p>These are proposed responsibilities and paths. No file has been moved. Keep redirects until all existing entry points and in-flight briefs still work.</p>
+<table><colgroup><col style="width:26%"><col style="width:44%"><col style="width:30%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Path</th>
+<th scope="col">Audience and job</th>
+<th scope="col">Keep out of it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Path"><code>corner/README.md</code></td>
+<td data-label="Audience and job">Owner home. Explain planning, making a film, giving notes, approving exact bytes, finding releases and optional style review. Include a glossary, one example review and the current verified handoff.</td>
+<td data-label="Keep out of it">Engine internals, setup recipes, several editable definitions of “latest”.</td>
+</tr>
+<tr>
+<td data-label="Path"><code>corner/PLAN_NEXT.md</code></td>
+<td data-label="Audience and job">Planner only. First-question boundary, pinned card, interview, post-interview research and final three items. Reinforce that later investigations happen after the conversation.</td>
+<td data-label="Keep out of it">Production API examples, approval boilerplate already generated downstream and duplicated continuity maintenance.</td>
+</tr>
+<tr>
+<td data-label="Path"><code>corner/PROMPT_TEMPLATE.md</code> and the slot’s <code>PROMPT.md</code></td>
+<td data-label="Audience and job">Write fixed, flexible, open and reference-only choices. Name exact source ranges and episode success tests. Generate a small version-bound production footer with the single release stop. Preserve what the filmmaker actually received.</td>
+<td data-label="Keep out of it">Detailed commands, renderer instructions and repeated guide paragraphs that go stale in a saved prompt.</td>
+</tr>
+<tr>
+<td data-label="Path"><code>corner/FILMMAKING.md</code></td>
+<td data-label="Audience and job">Director’s start page. Story, character, blocking, audience perspective, motion, sound, risk test, what to watch and how Corner uses the skill. Include a concise status route and links to the current handoff.</td>
+<td data-label="Keep out of it">Arrays, migration notes, asset signatures and old story summaries. Preserve the existing continuity anchor through migration.</td>
+</tr>
+<tr>
+<td data-label="Path"><code>corner/CONTRACT.md</code></td>
+<td data-label="Audience and job">Single authority for current scope, protected files, supported interfaces, format and quality limits, failure policy, approval and recovery guarantees. Put the short boundaries at the top. Give each stage an outcome and link to its canonical command.</td>
+<td data-label="Keep out of it">Multiple command sequences, command spelling owned by help, examples for particular cars or sets.</td>
+</tr>
+<tr>
+<td data-label="Path"><code>corner/DIRECTING.md</code></td>
+<td data-label="Audience and job">Working example and language reference. Separate cues, speech, staging, custom cast, sound hooks and checks by task. Distinguish minimal example, default and optional extension.</td>
+<td data-label="Keep out of it">Shared-engine contribution and historical recovery instructions.</td>
+</tr>
+<tr>
+<td data-label="Path">Proposed <code>corner/CRAFT.md</code>, or clearly indexed subsections of Directing</td>
+<td data-label="Audience and job">Scene cookbook with matched examples of hands, furniture, car, stages, props, looks, Foley, speech and good failure diagnoses. Include direct helper links and special limitations.</td>
+<td data-label="Keep out of it">Unconditional recipes for a joke, a climax, score or camera palette.</td>
+</tr>
+<tr>
+<td data-label="Path"><code>tools/corner/README.md</code>, command help and <code>tools/video_check.md</code></td>
+<td data-label="Audience and job">CLI reference generated or tested against the same commands. Explain required state, writes, result, exit codes, resume, examples, optional constraints and developer controls.</td>
+<td data-label="Keep out of it">Rewording the owner’s authority, default progression already known by status and unrehearsed repair advice.</td>
+</tr>
+<tr>
+<td data-label="Path"><code>corner/STYLE.md</code>, <code>corner/history/</code>, <code>corner/films/</code>, <code>corner/reference/</code> and <code>corner/benchmarks/</code></td>
+<td data-label="Audience and job">Accepted visual identity, immutable film records, historical path resolver, comparison material and dated investigations. Name the revision, assumptions and limits of each study.</td>
+<td data-label="Keep out of it">Live procedural rules in old reports. Label supported style actions candidly.</td>
+</tr>
+<tr>
+<td data-label="Path">Proposed <code>tools/corner/MAINTENANCE.md</code> alongside the existing test reports</td>
+<td data-label="Audience and job">Maintainers between films. Versioning, rehearsals, shared gestures, migration, isolated rebuild, release recovery escalation, map generation and platform setup.</td>
+<td data-label="Keep out of it">Instructions to alter shared code during an episode.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-to-read-when">What to read when</h3>
+<ol>
+<li><strong>Owner</strong> reads the home page, continuity card, creative brief and eventual review. The page should explain the difference between “give notes” and “approve this exact file”. It should tell the owner where the movie and captions will end up.</li>
+<li><strong>Interview</strong> reads the plan and the one pinned card. Then asks the most consequential open question. After answers, the planner reads the template, relevant script, ending, source clips and any specific assets needed. Do not force a second approval or fixed question count.</li>
+<li><strong>Production start</strong> reads the brief and subsequent owner decisions, the director page, the skill and the short part of the contract covering scope, quality and the hard stop. Check slot, Git and capability before writing. Use a map lookup for the actual question. Read the relevant directing example before final blocking.</li>
+<li><strong>Rehearsal and sound</strong> opens only needed craft recipes, timing, cast, speech and contact interfaces. Use help to choose between a silent pose, moving beat and full audiovisual workprint. Rule authors read the checker extension guide when defining properties. Everyone keeps both mandatory probes.</li>
+<li><strong>Candidate review</strong> reads the review section, current evidence, flagged moments and comparison, then examines the whole film to the extent actually possible. Report any viewing, speaker, speed or modeling limitations individually. Present the packet and stop.</li>
+<li><strong>Delivery or recovery</strong> reads the owner’s actual approval, the release section and the exact state-specific instruction. A restart uses the slot’s brief, latest owner note and current proof. Shared changes, historical renders and isolated comparison work have their own later reading paths.</li>
+</ol>
+<p><strong>How the third-party skill fits.</strong> At steps 1–2 find the change in this commissioned story and test the most doubtful moment within the permitted slot. “First file draws the subject” is an encouragement to see something early. The approved script, managed installation and timing dependencies still apply. At step 3 a rough experiment can settle a doubt. The checked Corner workprint is still required. At step 4 compare the same moments, remove causes and watch decoded frames <strong>before</strong> asking for review. At step 5 copy the approved movie unchanged and verify its identity and delivery. Keep editable sources locally through source history and archive. <code>SKILL.md</code> 9–23, 27–37, 41–57 and sibling <code>TOOLING.md</code> 5–15, 17–37 offer transferable habits. Cloud GPUs, alternate encoders, swapping a finished soundtrack, skipping mandatory checks or rendering a new master after approval conflict with this production contract. Change Corner’s adapter text. Leave the upstream skill alone.</p>
+<h3 id="an-example-of-the-owner-facing-review">An example of the owner-facing review</h3>
+<blockquote>
+<p><strong>Part N · ready for your review</strong><br />
+The candidate and its checksum file are at [two exact paths]. The full SHA-256 is [64 characters]. Running time is [time] over [frames].</p>
+<p><strong>What changed</strong> — [One visible or audible result, the relevant moment and how it compares.]<br />
+<strong>What I checked</strong> — [Current verification and preflight, contact findings and their fixes, dialogue reviewed, comparison used and remaining exceptions.]<br />
+<strong>What needs your ear or eye</strong> — [Specific line or frame range, what was uncertain and the limits of playback.]<br />
+<strong>Your choice</strong> — Send notes for another cut, or explicitly approve this Part and the full SHA-256 in chat. Delivery waits for that approval.</p>
+</blockquote>
+<p>These placeholders show the layout. Only an actual owner reply can grant approval. Detailed logs stay behind the summary.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s10">10 · Owner decisions →</a></div></section>
+<section id="s10"><div class="eyebrow">10 &nbsp; / &nbsp; Editorial policy</div><h2 id="10-decisions-for-the-owner">Decisions for the owner</h2>
+<p>The recommendations below are defaults for discussion. Existing requirements remain in force.</p>
+<table><colgroup><col style="width:25%"><col style="width:42%"><col style="width:33%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Decision</th>
+<th scope="col">Recommended default</th>
+<th scope="col">Why it belongs to you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Decision"><strong>1 · Which episode leads the story when releases overlap?</strong></td>
+<td data-label="Recommended default">Default to the highest confirmed released number below the assigned part unless you name another. Pin it for that brief. Keep a clearly labeled fallback comparison and track the adjacent comparison as pending if required.</td>
+<td data-label="Why it belongs to you">Release order, fictional order and the right technical control can differ. Decide whether the missing adjacent measurement must ever hold a release.</td>
+</tr>
+<tr>
+<td data-label="Decision"><strong>2 · What is the series signature?</strong></td>
+<td data-label="Recommended default">Retain motion plus one isolated raised word, the two-second boundary and the 1,800-frame ceiling. Describe 50–60 seconds as the present creative target and honor exact per-brief requirements. Keep triangle count approximate.</td>
+<td data-label="Why it belongs to you">The template sounds stricter than the guide about minimum length. The interview should know whether a shorter complete story, wordless film or intentional freeze is even open for discussion. No exceptions are activated here.</td>
+</tr>
+<tr>
+<td data-label="Decision"><strong>3 · What may leave the workspace for listening?</strong></td>
+<td data-label="Recommended default">Keep the current named OpenAI routes, explicit user-authorized material, smallest useful excerpts and local fallback. Make whole-track use visible. Leave reference media local.</td>
+<td data-label="Why it belongs to you">Decide whether compulsory wording means an attempted consultation or confirmed coverage, what clips are eligible and how long question/answer records should remain. Model judgments stay advisory.</td>
+</tr>
+<tr>
+<td data-label="Decision"><strong>4 · What should a delivery include?</strong></td>
+<td data-label="Recommended default">Preserve the three-file delivery for now. Explain where the timed captions are and what editing evidence will be pruned. Decide whether convenience requires a delivered SRT or longer retention of workprint and comparisons.</td>
+<td data-label="Why it belongs to you">Accessibility, ease of viewing, disk cost and reproducibility are owner priorities. Changing the delivery set affects release and recovery.</td>
+</tr>
+<tr>
+<td data-label="Decision"><strong>5 · Which creative preferences are durable?</strong></td>
+<td data-label="Recommended default">Keep style-1, voice continuity, originality, readable acting, a real payoff and the approved character facts. Treat individual comic devices, exact musical texture, vibration frequencies and lens choices as examples. Require explicit acceptance of a named style change.</td>
+<td data-label="Why it belongs to you">Only you can promote a recurring preference to a series constraint. Distinguish a film note from a permanent rule.</td>
+</tr>
+</tbody>
+</table>
+<p>No extra decision is needed about automatic publication. The existing explicit full-SHA approval, independent checks, immutable movie and guide pause should remain.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s11">11 · Requirement register →</a></div></section>
+<section id="s11"><div class="eyebrow">11 &nbsp; / &nbsp; Detailed register</div><h2 id="11-requirement-register">Requirement register</h2>
+<p>Each row groups instructions with the same operational outcome. Repetitions point to the same decision. The labels give the <strong>recommended owner of the work</strong>. They do not assert every proposed check already exists. Sections 05–08 distinguish current coverage from new work.</p>
+<table><colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Label</th>
+<th scope="col">Who does what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Label"><strong>Existing</strong></td>
+<td data-label="Who does what">Software already performs this. Keep the guarantee visible and move implementation steps out of the routine.</td>
+</tr>
+<tr>
+<td data-label="Label"><strong>Build</strong></td>
+<td data-label="Who does what">New or improved software can reliably take over the stated procedure. See the numbered changes in section 08.</td>
+</tr>
+<tr>
+<td data-label="Label"><strong>Verify</strong></td>
+<td data-label="Who does what">A deterministic pass or failure is appropriate for the specified objective fact.</td>
+</tr>
+<tr>
+<td data-label="Label"><strong>Measure</strong></td>
+<td data-label="Who does what">An automated measurement should direct attention. It cannot decide the creative outcome.</td>
+</tr>
+<tr>
+<td data-label="Label"><strong>AI</strong></td>
+<td data-label="Who does what">A model can evaluate perceptual or narrative evidence, with uncertainty and a stated source.</td>
+</tr>
+<tr>
+<td data-label="Label"><strong>Direct</strong></td>
+<td data-label="Who does what">A filmmaker makes the choice and compares its effect.</td>
+</tr>
+<tr>
+<td data-label="Label"><strong>Owner</strong></td>
+<td data-label="Who does what">Human editorial intent, scope, permission, acceptance or approval.</td>
+</tr>
+<tr>
+<td data-label="Label"><strong>Retire</strong></td>
+<td data-label="Who does what">Remove this operative instruction or duplicate from the active route. Preserve historical evidence.</td>
+</tr>
+</tbody>
+</table>
+<div class="filter" id="filter" hidden><label for="find">Filter the register</label><input type="search" id="find" placeholder="Try speaker or approval"><label for="kind">Class</label><select id="kind"><option value="">All</option><option>Existing</option><option>Build</option><option>Verify</option><option>Measure</option><option>AI</option><option>Direct</option><option>Owner</option><option>Retire</option></select><button type="button" id="reset">Clear</button><output aria-live="polite" id="hits"></output></div>
+<h3 id="planning-handoff-and-general-skill">Planning, handoff and general skill</h3>
+<table class="requirements"><colgroup><col style="width:23%"><col style="width:20%"><col style="width:57%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Source and lines</th>
+<th scope="col">Classification</th>
+<th scope="col">Disposition and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Source and lines"><code><abbr title="/workspace/corner/">C</abbr>/PLAN_NEXT.md</code> 1–5</td>
+<td data-label="Classification">Owner · Direct · Build</td>
+<td data-label="Disposition and reason">Keep a short, ordinary, one-question interview. Wait for explicit answers, avoid a fixed count and do no background work. Supply the one card in the kickoff. Treat mandatory host messages separately.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Plan 7</td>
+<td data-label="Classification">Direct · Verify</td>
+<td data-label="Disposition and reason">Keep targeted research after answers. Check the ending, actual master, script and continuity. Replace the unconditional early script pattern with the historical resolver. The series-state file stops at 18.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Plan 9–14</td>
+<td data-label="Classification">Direct · Build · Verify</td>
+<td data-label="Disposition and reason">Preserve specific creative content and exact path, five-line summary and verbatim specifics. Generate the envelope and check only structural fields. A matching heading is insufficient protection.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Plan 16, <code><abbr title="/workspace/corner/">C</abbr>/PROMPT_TEMPLATE.md</code> 1, 51–55</td>
+<td data-label="Classification">Owner · Build · Retire</td>
+<td data-label="Disposition and reason">Keep the explicit stop and prohibition on premature guide edits, intermediate approvals and mining prior chat. Resolve the read/fork order. Replace duplicated renderer, wait, preflight and command text with the stage route. Recovery should read the current owner turn.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Template 5–25, 29–35</td>
+<td data-label="Classification">Owner · Direct · Verify</td>
+<td data-label="Disposition and reason">Keep commissioned choices, exact words and pronunciation, planned latitude, payoff, open threads and mapping of objects. Verify named paths, identity and viewing bounds. Use fixed timing only for requested moments or true gates.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Template 27, 37–49</td>
+<td data-label="Classification">Direct · AI · Verify</td>
+<td data-label="Disposition and reason">Keep screenplay before final blocking, stable line/action/shot IDs, provisional board, audition, independent speaker/visibility/gaze/camera, original assets, matched proofs and episode checks. Move reusable mechanics out of “Episode specifics”. Replace “once” with current-lock semantics.</td>
+</tr>
+<tr>
+<td data-label="Source and lines"><code><abbr title="/workspace/tools/corner/">T</abbr>/templates/plan.txt</code>, <code>produce.txt</code>, <code>iterate.txt</code>, <code>release.txt</code> line 1 and <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/prompt.py</code> 22–45, 82–151</td>
+<td data-label="Classification">Build · Owner · Retire</td>
+<td data-label="Disposition and reason">Preserve separate jobs and later notes. Use one tested template path. Surface missing prompts before a handoff. Stop telling an author to refresh a sidecar manually. Treat generated first-person approval text as a draft for the owner only.</td>
+</tr>
+<tr>
+<td data-label="Source and lines"><code>SKILL.md</code> 9–23, 27–29</td>
+<td data-label="Classification">Direct</td>
+<td data-label="Disposition and reason">Keep the causal change and smallest useful risky test. Adapt open-brief autonomy, “first minutes” and subject choice to a commissioned episode. No mandatory two-sentence deliverable.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Skill 33–43</td>
+<td data-label="Classification">Direct · Existing · Retire</td>
+<td data-label="Disposition and reason">Keep whole early sound and picture, compare exact moments. Retire literal first-file order, premature shared abstractions and the suggestion that any rough assembly can meet Corner’s workprint gate.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Skill 47–57, <code>TOOLING.md</code> 5–37</td>
+<td data-label="Classification">Existing · Verify · Direct · Owner</td>
+<td data-label="Disposition and reason">Check the decoded candidate, preserve source access and limitations. Restrict general tooling to compatible diagnostic uses. Host-specific facts and network or encoding choices cannot override Corner.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="creative-direction-live-assets-and-authoring">Creative direction, live assets and authoring</h3>
+<table class="requirements"><colgroup><col style="width:23%"><col style="width:20%"><col style="width:57%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Source and lines</th>
+<th scope="col">Classification</th>
+<th scope="col">Disposition and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Source and lines"><code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 3–18, <code><abbr title="/workspace/corner/">C</abbr>/README.md</code> 9–17</td>
+<td data-label="Classification">Verify · Existing · Build</td>
+<td data-label="Disposition and reason">Retain local scope, Git and environment checks, restart and navigation. Automate readiness and map selection. Move directory catalogues to help. Distinguish human instructions from historical resume notes.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Filmmaking 22, 43–53</td>
+<td data-label="Classification">Owner · Direct · Build</td>
+<td data-label="Disposition and reason">Retain moving-source study, matched controls, originality and continuity. Map country/time to a stable file and creative purpose. Make those references selectable by need. Bind the current handoff to confirmed delivery.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Filmmaking 24–27</td>
+<td data-label="Classification">Owner · Direct · Measure · Verify</td>
+<td data-label="Disposition and reason">Keep hard cap, sound boundary, screenplay and stable timing. <code><abbr title="/workspace/corner/engine/">E</abbr>/directions.py</code> 131 enforces 1–1,800 frames. Preserve length aim, triangle economy, varied setting/cast/cuts and multi-angle testing as craft goals. No blanket mesh or shot quota.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Filmmaking 31–37, 41</td>
+<td data-label="Classification">Existing · Measure · AI · Owner</td>
+<td data-label="Disposition and reason">Check speech, opening, anomalous motion, cuts and delivery. Correct hearing, selection and order claims. Interpret in context. Preserve full-SHA stop and separate rebuilding.</td>
+</tr>
+<tr>
+<td data-label="Source and lines"><code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 3–16, 32–40, 103–127</td>
+<td data-label="Classification">Verify · Existing · Retire</td>
+<td data-label="Disposition and reason">Retain stamped source, scoped paths, distinct locks, original assets, manifest and recovery, generated outputs, and local-only rules. Retire migration prose, self-links and repeated variables. State which edits prepare records, and when. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/contracts.py</code> 42–132, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/fitness.py</code> 21–110, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/inputs.py</code> 20 onward.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 9, 123–127 and <code><abbr title="/workspace/tools/corner/">T</abbr>/corner.toml</code> 9–19, 36–40</td>
+<td data-label="Classification">Owner · Existing · Build</td>
+<td data-label="Disposition and reason">Scope “only shared cache writes” to production assets. There are also tool logs, verification caches, locks, milestone refs and the listening cache. Distinguish those from changing a library source. Preserve exclusive voice updates and narrow external permission.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 17–18, 23, 25–26</td>
+<td data-label="Classification">Direct · Verify</td>
+<td data-label="Disposition and reason">Keep separate cast generations, vehicle version, original meshes, glass readback convention, live rider placement, belt/controls and tux options. Move to indexed recipes. <code><abbr title="/workspace/corner/engine/">E</abbr>/pink_coupe/__init__.py</code> 98, 144, <code><abbr title="/workspace/corner/engine/">E</abbr>/pink_coupe/fittings.py</code> 15, 83, 123, 158 and <code><abbr title="/workspace/corner/engine/">E</abbr>/ensemble/tux.py</code> 30–45. Re-baking is maintenance only.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 19–22, 24</td>
+<td data-label="Classification">Existing · Verify · Direct</td>
+<td data-label="Disposition and reason">Keep swept joins, duplicate/zero-area faces, soles, declared pairs, grip allowance and extra tests. Declare actual geometry and floors. Seat helper assumes two surfaces and +Z orientation. Keep specific hand and insert recipes under <code><abbr title="/workspace/corner/engine/">E</abbr>/ensemble/furniture.py</code> 10–40, <code><abbr title="/workspace/corner/engine/">E</abbr>/ensemble/hands.py</code> 142–254 and <code><abbr title="/workspace/corner/engine/">E</abbr>/pistol_aim.py</code> 9–71.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 27–28</td>
+<td data-label="Classification">Existing · Direct · Verify</td>
+<td data-label="Disposition and reason">Keep fractional footfall helpers, mono steps and route/visibility tag ranges in the recipe index. Author timing, shoe sound, placement, crowd and route per film. <code><abbr title="/workspace/corner/engine/">E</abbr>/footsteps.py</code> 9–28, <code><abbr title="/workspace/corner/engine/">E</abbr>/street_life.py</code> 16–20, 70, 237, 289–290.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 42–60, 152–168</td>
+<td data-label="Classification">Existing · Direct · Retire</td>
+<td data-label="Disposition and reason">Replace two overlapping sequences with one route. Prefer the CLI over shell shortcuts and inspect results before advancing. Separate draft prep, recording sources, workprint, preview and candidate. Keep optional isolated verification for diagnosis.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 62–76, 131–140</td>
+<td data-label="Classification">Existing · Verify · Direct · AI</td>
+<td data-label="Disposition and reason">Require valid script syntax, unique line IDs, direction, permitted speakers, at least two variants, zero-based pick and reason. Validate repair identities, cache integrity, timing mode, overlap permission and byte lock. Audition and evaluate expressiveness. Keep timing-only edits free of a voice reapproval.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 78–89</td>
+<td data-label="Classification">Direct · Verify · Existing</td>
+<td data-label="Disposition and reason">Keep mixer placement, equal-length processing, reflection tails, stem identities, input declaration, extra pose/match frames, documented exceptions and silence windows. Put method signatures beside examples. Correct mono versus stereo and preview scope.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 90–101</td>
+<td data-label="Classification">Direct · Verify · Build</td>
+<td data-label="Disposition and reason">Keep principal, hidden reason, blue/contrast, target, landmark, floor, contact, substitute checks, reviews and declared evidence. Report coverage. Require custom assertions to prove equivalent facts. Remove the old repair path.</td>
+</tr>
+<tr>
+<td data-label="Source and lines"><code><abbr title="/workspace/corner/">C</abbr>/DIRECTING.md</code> 3–14</td>
+<td data-label="Classification">Existing · Direct</td>
+<td data-label="Disposition and reason">Use the current starter and working proof commands. State prerequisites and writes. Up to 12 sparse 360-pixel poses after compilation and up to three preview handles each side serve different questions. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/previews.py</code> 10–43 and <code><abbr title="/workspace/corner/engine/">E</abbr>/directed.py</code> 294–349.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Directing 16–46</td>
+<td data-label="Classification">Verify · Direct</td>
+<td data-label="Disposition and reason">Keep the small example. Validate IDs, exclusive ends, offsets, ranges, camera parameters, action support, silent “almost”, overlaps and additive blends. Directors choose gaze leads, tempo, strength, phrase keys and camera movement. <code><abbr title="/workspace/corner/engine/">E</abbr>/directions.py</code> 11–14, 41–155, <code><abbr title="/workspace/corner/engine/">E</abbr>/gestures.py</code> 8–24, 49–128.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Directing 48–53</td>
+<td data-label="Classification">Existing · Verify · Direct</td>
+<td data-label="Disposition and reason">Derive tracks and captions from locked audio. Keep deterministic custom baseline/pose, lens and staging hooks, exact dependencies, recorded curves, silent jaw, independent recomputation and matched views. No recomposing inside draw. Move shared gesture changes to maintenance. <code><abbr title="/workspace/corner/engine/">E</abbr>/directed.py</code> 67–132, 169–291.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Directing 54, 56–73</td>
+<td data-label="Classification">Direct · Verify · Retire</td>
+<td data-label="Disposition and reason">Separate restore-by-digest and no-promotion rebuild from live work. Keep cast signatures, topology and historical import cautions. Keep scene examples for coupe, town, shadows, focus, street, interiors, bus, characters, props and ducking as options. <code><abbr title="/workspace/corner/engine/">E</abbr>/registry.py</code> 1–26. Copy selected logic locally, never depend on live archive imports.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Directing 75–96</td>
+<td data-label="Classification">Existing · Verify · Direct</td>
+<td data-label="Disposition and reason">Keep deterministic layers, context lifetime, serializable geometry, readback, lighting and painter rules where authors implement them. Verify ordered production pipeline with three workers and readbacks capped by frame count. Native packing and conversion are optimizations. Diagnose on demand. <code><abbr title="/workspace/corner/engine/">E</abbr>/movie.py</code> 35–148, 182–220, <code><abbr title="/workspace/corner/engine/">E</abbr>/packed.py</code> and <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/directed-v1/play.py</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verification-review-release-and-maintenance">Verification, review, release and maintenance</h3>
+<table class="requirements"><colgroup><col style="width:23%"><col style="width:20%"><col style="width:57%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Source and lines</th>
+<th scope="col">Classification</th>
+<th scope="col">Disposition and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Source and lines">Contract 142–150, 193–195</td>
+<td data-label="Classification">Existing · Verify</td>
+<td data-label="Disposition and reason">Preserve vertical 720 × 1280, 4× edge sampling, 30 fps, BT.709, High profile H.264, yuv420p, fast start, fast/CRF 15, stereo AAC-LC at 48 kHz and timed UTF-8 captions. Check decode, clocks, counts, −16.5 to −13.8 LUFS, peak at most −1 dBTP and absolute lag at most one sample with correlation at least 0.90 in three windows. <code><abbr title="/workspace/corner/engine/">E</abbr>/check.py</code> 44–148, 170–237, 265–296, 334–389, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/ratchet.py</code> 54–89. Keep visual review for overlays and watermarks.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 161–180, <code>tools/video_check.md</code> 13–41, 52–58</td>
+<td data-label="Classification">Existing · Verify</td>
+<td data-label="Disposition and reason">Retain forced normal and deep probes, generated timing and scene cases, exhaustive tests, imports, independent frame access and pose imports. A hypothetical line length can be unfit while the actual cut passes. Low contrast can be advisory in a raw probe and a failure on the encode. <code><abbr title="/workspace/corner/engine/">E</abbr>/scene_checks.py</code> 13–74, <code><abbr title="/workspace/corner/engine/">E</abbr>/pose_checks.py</code> 21–121, <code>tools/video_check.py</code> 327–367, 579–676.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Checker 43–50, 60–166, 167–173</td>
+<td data-label="Classification">Direct · Verify · Existing</td>
+<td data-label="Disposition and reason">Move install and cache mechanics to maintenance. Preserve optional episode constraint hooks, units, negative controls, properties, replay and dependencies. Enumerate applicable contact, sound, ownership, clearance, retiming, gaze and cut rules. Validate declared count when present. <code>tools/video_check.py</code> 384–579, 694–844. A missing optional hook cannot prove artistic completeness.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 168, <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 88–156</td>
+<td data-label="Classification">Existing · Verify</td>
+<td data-label="Disposition and reason">Keep developer-only changed checks, named groups, declared test inputs and outputs, GPU flag, custom required reviews and master placeholder. Unknown external state should force rerun. Current full proofs and matching retries replace habitual full passes.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 182–189, 202, <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 43–61</td>
+<td data-label="Classification">Existing · Build · Retire</td>
+<td data-label="Disposition and reason">Keep exact job attachment and bounded failure slices. Move host waits and obsolete syntax out of universal rules. An in-progress result is never completion.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 193–200, <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 181–265</td>
+<td data-label="Classification">Measure · AI · Direct · Verify</td>
+<td data-label="Disposition and reason">Inspect every shot, cut edges, opening, ending, speaking faces, reactions, lighting, objects and contact. Machine-check manifests, timing and independent imports. Measure jitter and compare prior cuts. State what was actually seen at speed, sampled or heard. Keep explicit human review for unresolved issues.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 206–215, <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 266–289</td>
+<td data-label="Classification">Build · Verify · Owner</td>
+<td data-label="Disposition and reason">Require the two current editorial files, preflight, comparison status, immutable evidence, independently confirmed hash, both paths, time, changes and limits. Generate facts. Owner approval must name the exact complete digest. No step infers approval from praise, silence or voice lock.</td>
+</tr>
+<tr>
+<td data-label="Source and lines">Contract 217–228, <code><abbr title="/workspace/corner/">C</abbr>/PLAN_NEXT.md</code> 16</td>
+<td data-label="Classification">Existing · Build · Verify · Owner</td>
+<td data-label="Disposition and reason">Repeat the approved gate, validate sources and proof, promote identical bytes, pause for guides, fill facts, commit separately, resume, archive and report. Verify final fields and concurrent publication. A changed movie returns to review.</td>
+</tr>
+<tr>
+<td data-label="Source and lines"><code><abbr title="/workspace/corner/">C</abbr>/STYLE.md</code> 3–11, <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/BENCHMARKS.md</code> 3–17, <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 290–364</td>
+<td data-label="Classification">Measure · Direct · Owner · Build</td>
+<td data-label="Disposition and reason">Retain same-shot comparison, reference versions, archive evidence and separate named acceptance. Repair isolated fixtures and number advice. Retire assumptions that a lower metric or an old fork example always means improvement.</td>
+</tr>
+<tr>
+<td data-label="Source and lines"><code><abbr title="/workspace/tools/corner/">T</abbr>/corner.toml</code> 21–34, 42 onward, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/fitness.py</code> 111 onward</td>
+<td data-label="Classification">Measure · Verify</td>
+<td data-label="Disposition and reason">Keep structural checks distinct from word budgets, line counts, token costs and throughput targets. Use performance data for maintenance. No story should fail for taking more questions or code.</td>
+</tr>
+</tbody>
+</table>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s12">12 · Source index →</a></div></section>
+<section id="s12"><div class="eyebrow">12 &nbsp; / &nbsp; File inventory</div><h2 id="12-source-index-and-reach">Source index and reach</h2>
+<div class="subnav"><a href="#live-command-and-software-sources">Live command and software sources</a><a href="#episode-reference-and-history-sources">Episode, reference and history sources</a><a href="#skills-other-agents-and-ownership">Skills, other agents and ownership</a></div>
+<p>Read this with the hierarchy in section 02. Paths in braces expand to each listed filename. The index distinguishes a live instruction, a tool’s behavior and a historical artifact. It does not treat every file on the machine as a filmmaking instruction.</p>
+<h3 id="live-command-and-software-sources">Live command and software sources</h3>
+<table><colgroup><col style="width:37%"><col style="width:63%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Where</th>
+<th scope="col">What a filmmaker learns or inherits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Where"><code>/workspace/venv/bin/corner</code> → <code><abbr title="/workspace/tools/corner/">T</abbr>/corner</code> 1–20, <code><abbr title="/workspace/tools/corner/">T</abbr>/corner.toml</code> 1 onward, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/cli.py</code> 31–121, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/__init__.py</code> 5 onward, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/contract.py</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/errors.py</code></td>
+<td data-label="What a filmmaker learns or inherits">Launcher, incomplete migration stop, absolute workspace defaults, command registry, argument dispatch and result conventions. The singular <code>contract.py</code> deals with CLI results. The plural <code>contracts.py</code> checks production identities.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/{help,doctor,status,inspect,explain,lint}.py</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/{config,fitness,repairs,slot_guard,contracts}.py</code>, <code><abbr title="/workspace/corner/">C</abbr>/repo_map.py</code></td>
+<td data-label="What a filmmaker learns or inherits">Discovery, environment, restart, code lookup, state-specific advice, structure and scope. Doctor tests the null device before tool probes. Several other probes are informational even when missing. A short doctor result requires reading its fields.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/{prompt,new,fork,save}.py</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/{plan,produce,iterate,release}.txt</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/{saves,jobs,job,runner}.py</code></td>
+<td data-label="What a filmmaker learns or inherits">Prompt fallback and live additions, claims, process identity, exact reattachment, failure excerpts and milestone recovery. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/production.py</code> 303–347 supplies the production next step used by status. Its final hint goes from evidence to the approval stop without naming the draft, public preflight or gate.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/directed-v1.json</code> line 1, <code><abbr title="/workspace/tools/corner/">T</abbr>/templates/directed-v1/{board.py,build.sh,play.py,prepare.py,readings.py,roster.py,run,storage.py}</code></td>
+<td data-label="What a filmmaker learns or inherits">Managed adapters and path guard. The fork constructs <code>contract.toml</code> and <code>EPISODE.md</code>. It does not supply a finished scene. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/fork.py</code> 30–54.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/">T</abbr>/templates/directed-v1/{blocking.py,craft.py,cues.json,mix.py,proof.py,table_render.py,voices.json,release.toml,verify-inputs.toml}</code></td>
+<td data-label="What a filmmaker learns or inherits">Editable starting points, optional diagnostic, compatibility stub and controlled extensions. The author adds <code>SCRIPT.md</code>, <code>staging.py</code>, custom roles, shaders, preflight and tests. <code>release.toml</code> fixes both checker invocations and six required reviews. <code>verify-inputs.toml</code> starts with an empty checks table.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/{direct,build,prepare}.py</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/{repository,inputs,previews}.py</code>, <code><abbr title="/workspace/corner/engine/">E</abbr>/{directed,directions,gestures,registry,production,voicebank,sound,soundstage}.py</code></td>
+<td data-label="What a filmmaker learns or inherits">Compile, cast, voices, cue grammar, workprint, declared inputs, custom hooks, mix and receipts. <code><abbr title="/workspace/corner/engine/">E</abbr>/ensemble/__init__.py</code> 11–24 limits adapter origin and defines M/G/C/F defaults.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/{check,verify}.py</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/{verifyplan,verifyrun,verifycache,production}.py</code>, <code>tools/video_check.md</code>, <code>tools/video_check.py</code>, <code>tools/video_check.requirements.txt</code>, <code><abbr title="/workspace/corner/engine/">E</abbr>/{scene_checks,scene_trials,pose_checks,import_poses,mesh_checks}.py</code></td>
+<td data-label="What a filmmaker learns or inherits">Required probe groups, replay, generated scenes, imports, rig and geometry evidence, proof freshness and reuse. Shared checker documentation spans legacy and current episodes. Use the selected contract for exact paths.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/corner/engine/">E</abbr>/{render_cut,movie,packed,look,encode,presets,review,check,screening}.py</code>, <code><abbr title="/workspace/corner/engine/">E</abbr>/packed.c</code>, <code><abbr title="/workspace/corner/engine/">E</abbr>/{light,contact,finish}.glsl</code></td>
+<td data-label="What a filmmaker learns or inherits">Actual movie creation, native or compatible paths, appearance, encoded-stream and performance checks. <code><abbr title="/workspace/corner/">C</abbr>/kit/glb.py</code> remains live. Authors do not choose a different production engine.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/{review,evidence,listen,ratchet}.py</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/{movie,motion,dialogue,listening,ratchet,durable}.py</code></td>
+<td data-label="What a filmmaker learns or inherits">Decode, snapshots, speech page, external second opinion, measurements, archive and delivery inspection. <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/listening.py</code> 47 onward also contains the separate model’s system, developer and question instructions. It limits the task to attached audio and permits uncertainty.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/{gate,release}.py</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/{preflight,releaselib}.py</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/release/corner-release</code>, <code><abbr title="/workspace/tools/corner/release/cornerrelease/">R</abbr>/{cli,config,paths,lockfile,checks,report,errors,state,steps,selection}.py</code></td>
+<td data-label="What a filmmaker learns or inherits">Separate release parser, proof, policies, approval record, pause, journal, delivery, archive and resume. There is no current <code><abbr title="/workspace/tools/corner/">T</abbr>/release/README.md</code>. Main references are <code><abbr title="/workspace/corner/">C</abbr>/CONTRACT.md</code> 204–228 and <code><abbr title="/workspace/tools/corner/">T</abbr>/README.md</code> 277–334.</td>
+</tr>
+<tr>
+<td data-label="Where"><code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/commands/{reference,metrics}.py</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/reference.py</code>, <code><abbr title="/workspace/tools/corner/cornerctl/">K</abbr>/sources/{claude,codex,goose}.py</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/metrics/{sessions.toml,episodes.jsonl}</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/baseline-2026-12-14.json</code></td>
+<td data-label="What a filmmaker learns or inherits">Style comparisons, session attribution and cost data for improvements. <code><abbr title="/workspace/tools/corner/">T</abbr>/lock_in.py</code> and <code><abbr title="/workspace/tools/corner/">T</abbr>/lockin/lab.py</code> still matter to the reference path. A plan to design a migration is not a daily recovery command.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Generated instructions and records.</strong> The slot’s <code>PROMPT.md</code> and current owner notes convey intent. <code>SCRIPT.md</code>, <code>voices.json</code>, <code>cues.json</code>, <code>approved.json</code>, <code>take-decisions.json</code> and <code>checks/night/options.json</code> distinguish story, performance timing and locked bytes. <code>performance.json</code>, <code>shots.json</code>, <code>cameras.json</code>, <code>articulation.json</code>, <code>animation.json</code>, <code>direction.json</code>, <code>prepared.json</code>, <code>candidate.srt</code>, <code>audio/</code> and <code>checks/direction-inputs/</code> provide the compiled cut and recoverable inputs. <code>checks/{pre-render.json,render.json,clearance.json,audio-review.json,matched.json,evidence-index.json,review-notes.txt,guide-draft.md}</code> and <code>checks/poses/validation.json</code> guide review. <code>candidate.mp4</code>, <code>candidate.sha256</code>, <code>versions/</code>, <code>checks/release/</code>, <code>checks/delivery.json</code> and <code>archive/corner-releases/partN.jsonl</code> distinguish a cut, approved state and the later delivery. These records have different lifetimes. Never treat an old file’s presence as current authority.</p>
+<h3 id="episode-reference-and-history-sources">Episode, reference and history sources</h3>
+<ul>
+<li><strong>Live continuity.</strong> <code><abbr title="/workspace/corner/">C</abbr>/films/partN.md</code> and <code><abbr title="/workspace/corner/">C</abbr>/films/partN.mp4</code> exist for 1–25. The current three-file delivery adds <code><abbr title="/workspace/corner/">C</abbr>/films/partN.checks.json</code>. The card, film and confirmed source outrank a stale planning note. All seven recent cards have 15 lines. The handoff often spreads prop state across custom headings, for example <code><abbr title="/workspace/corner/">C</abbr>/films/part25.md</code> 11–15. Avoid imposing a literal “Objects and owners” label on prior versions.</li>
+<li><strong>Historic paths.</strong> <code><abbr title="/workspace/corner/">C</abbr>/history/README.md</code> 3–28, <code><abbr title="/workspace/corner/">C</abbr>/history/index.json</code> and <code><abbr title="/workspace/corner/">C</abbr>/history/protected.json</code> document the original transition through 18. <code><abbr title="/workspace/corner/">C</abbr>/films/series-state.md</code> 1 identifies its own cutoff. <code><abbr title="/workspace/corner/">C</abbr>/history/continuity-20-24.md</code>, <code><abbr title="/workspace/corner/">C</abbr>/films/part19.md</code> and <code>archive/corner/early/episodes/FILMMAKING-ARCHIVE.md</code> retain earlier facts. <code><abbr title="/workspace/corner/">C</abbr>/PLAN_NEXT.md</code> 7 works for scripts at <code>archive/corner/partN/partN/SCRIPT.md</code> for 5–16 and <code>archive/corner/partN/SCRIPT.md</code> for 17–25. Earlier exceptions are important for callbacks. Part 1 lacks a catalogued script. Part 2 uses <code>archive/corner/early/storyboard/STORYBOARD.md</code>. Parts 3 and 4 use <code>archive/corner/partN/partN/storyboard/STORYBOARD.md</code>. See index lines 77, 139–154 and the Part 3–4 records. Old <code>out/</code> paths on a card are historical.</li>
+<li><strong>Brief trail.</strong> Located <code>archive/corner/part10/out/part10/PROMPT.md</code>, nested <code>archive/corner/partN/partN/PROMPT.md</code> for 11–14 and 16, Part 14’s <code>prompt_v2.md</code> and the flat <code>archive/corner/partN/PROMPT.md</code> for 17–25. <code>archive/corner/part15/part15/HANDOFF.md</code> 1–9 describes look preparation and corrects an earlier exact-triangle misunderstanding. <code>archive/corner/experiments/part15/PROMPT.md</code> is a separate experiment. Older delivery templates, for example <code>archive/corner/part14/out/part14/delivery/PROMPT_TEMPLATE.md</code>, and repeated snapshot copies show prior workflows. Do not send them to a live director.</li>
+<li><strong>Later briefs.</strong> Compare <code><abbr title="/workspace/archive/corner/part19/">A19</abbr>/PROMPT.md</code> 1–11 and <code><abbr title="/workspace/archive/corner/part19/">A19</abbr>/checks/review-notes.txt</code> 3–15 with the six records in section 04. The strict map-first reading order, migrated workflow and specific commands in historical briefs describe the environment then. Read <code>archive/corner/partN/SCRIPT.md</code>, <code>archive/corner/partN/checks/{review-notes.txt,guide-draft.md,cli/events.jsonl}</code> and the final card together. A reference to the latest film in a later note does not retroactively change what was available at interview.</li>
+<li><strong>Footage.</strong> <code><abbr title="/workspace/archive/corner/part24/">A24</abbr>/PROMPT.md</code> 45 resolves the labels in <code><abbr title="/workspace/corner/">C</abbr>/FILMMAKING.md</code> 22. Under <code>ref/profiles/cornfake_ai/</code>, the filenames are <code>cornfake_ai - Dg3MiBPyK3M.mp4</code> for Venezuela at 7.7–9.3 s, <code>cornfake_ai - DgstsqTSXoO.mp4</code> for Spain at 7.3–8.8 and <code>cornfake_ai - Dg2YB_LIGn8.mp4</code> for Brazil at 5–6. <code>cornfake_ai - Dg2vaxRIGXs.mp4</code> is a Part 24 staging reference. The other six are <code>ref/ps2_refstyle.mp4</code> and <code>ref/ps2_refstyle2.mp4</code> through <code>ref/ps2_refstyle6.mp4</code>. Use the cited reaction, foreground, cloth and lighting observations as studies. The delivered frame remains vertical.</li>
+<li><strong>Reusable assets.</strong> <code><abbr title="/workspace/corner/">C</abbr>/library/{cast,cast_old,cast_sh2,props,vehicles,vo,tex,textures}/</code>, <code><abbr title="/workspace/corner/">C</abbr>/library/set.glb</code> and car assets support the live engine. <code><abbr title="/workspace/corner/">C</abbr>/library/props/marv_pistol/README.md</code> 3–10 distinguishes a complete preanimated insert with included arm and sound cue from a prop alone. <code><abbr title="/workspace/corner/">C</abbr>/library/cast/CC0.md</code> records asset terms. <code><abbr title="/workspace/corner/">C</abbr>/library/vehicles/pink_coupe/v1/provenance.json</code> records the baked source. <code><abbr title="/workspace/corner/">C</abbr>/DIRECTING.md</code> 60–73 is an effective archive index. The Part 5 import warning, one-sided Part 18 bus and paired shader/upload examples are worth keeping.</li>
+<li><strong>History only.</strong> <code><abbr title="/workspace/corner/">C</abbr>/PRODUCTION.md</code> and <code><abbr title="/workspace/corner/">C</abbr>/PRODUCTION_RULES.md</code> lines 1–3 are redirects. <code><abbr title="/workspace/corner/">C</abbr>/car/decimation_tests/no_spoiler/README.md</code>, <code><abbr title="/workspace/corner/">C</abbr>/evidence/{TRACE.md,WORKLOG-animation.md,WORKLOG-fix-shots.md,build_log.md}</code>, <code><abbr title="/workspace/corner/">C</abbr>/audio/mix_part2.sh</code>, <code>archive/corner/early/{RESTORE_PART5.md,SERIES-ORGANISATION-PLAN.md,workflow/README.md}</code> and <code>archive/corner/early/docs/tools/corner/proposals/README.md</code> describe earlier work. The latter’s line 3 still calls old routes active. <code>test/README.md</code> 7 has two missing <code>../films/ps2/corner/</code> links. Preserve studies and point live users to current locations.</li>
+<li><strong>Maintenance evidence.</strong> <code>LOCK_IN_PLAN.md</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/PLAN.md</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/DIRECTING_TESTS.md</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/PRODUCTION_TESTS.md</code>, <code><abbr title="/workspace/tools/corner/">T</abbr>/tests/production_cycle.py</code>, <code><abbr title="/workspace/corner/">C</abbr>/benchmarks/{BASELINE.md,BENCHMARKS.md,part15.json,AUDIT-20-21.md,AUDIT-22-25.md,TOOLS-BASELINE.md,REPOMAP-SPANNERCG.md}</code>, <code>test/clipping_audit/README.md</code> and <code>test/astra_audio/README.md</code> supply design history, measurements and reproducible cases. The targeted map and caller search already address a real need. No evidence here justifies another code index. <code>archive/{README.md,FLATTEN_PLAN.md,FLATTEN_REPORT.md}</code> explains workspace moves.</li>
+</ul>
+<h3 id="skills-other-agents-and-ownership">Skills, other agents and ownership</h3>
+<table><colgroup><col style="width:39%"><col style="width:61%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Actual route</th>
+<th scope="col">Scope and recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Actual route"><code>.agents/skills/make-the-film/{SKILL.md,TOOLING.md}</code></td>
+<td data-label="Scope and recommendation">External method explicitly invoked by Corner. See sections 02 and 09 for target, provenance, timing and conflicts. Keep upstream separate.</td>
+</tr>
+<tr>
+<td data-label="Actual route"><code>.agents/agents/planner.md</code> 6–12 and <code>.agents/agents/session-helper.md</code> 6–9</td>
+<td data-label="Scope and recommendation">Generic roles, with no evidence of automatic selection in these productions. Planner expects agreement on a separate specification before a worker prompt. That would add an unwanted gate to Corner. Session helper is for retrospective monitoring.</td>
+</tr>
+<tr>
+<td data-label="Actual route"><code>/root/.agents/skills/recall/SKILL.md</code> → <code>tools/recall/SKILL.md</code>, <code>tools/session-monitor/SKILL.md</code></td>
+<td data-label="Scope and recommendation">Workspace session research and observation. Useful in this audit. Exclude from the closed interview and autonomous production route unless separately commissioned.</td>
+</tr>
+<tr>
+<td data-label="Actual route"><code>.agents/skills/watch-skill/SKILL.md</code>, <code>tools/watch-skill/bin/watch-skill</code>, <code>.agents/skills/rea-video/SKILL.md</code> → <code>tools/rea-video/src/skills/rea-video/SKILL.md</code></td>
+<td data-label="Scope and recommendation">Optional video indexing or reconstruction methods. Availability is not a mandate to upload, replace Corner review or infer live playback.</td>
+</tr>
+<tr>
+<td data-label="Actual route"><code>.agents/skills/{sculta,sculta-check}/SKILL.md</code> → <code>tools/{sculta,sculta-check}/SKILL.md</code></td>
+<td data-label="Scope and recommendation">Tool-specific modeling and checks. Only relevant when that asset format is deliberately used. No substitute for posed geometry, visibility or encoded evidence.</td>
+</tr>
+<tr>
+<td data-label="Actual route"><code>.agents/skills/delete-comment/SKILL.md</code>, <code>.agents/skills/skill-distill/SKILL.md</code> → <code>tools/skill-distill/skills/skill-distill/SKILL.md</code>, <code>tools/polyfork/agents-plugin/plugins/polyfork/skills/polyfork/SKILL.md</code></td>
+<td data-label="Scope and recommendation">Separate maintenance, training or tool workflows. No active Corner reading requirement found.</td>
+</tr>
+<tr>
+<td data-label="Actual route"><code>.agents/skills/TOOL-SKILLS.md</code> 1–22, <code>tools/{ACE-Step-1.5,rea-video/src,sculta}/AGENTS.md</code></td>
+<td data-label="Scope and recommendation">The inventory’s old blender-skills-arjun988, cli-anything and archify roots are now under <code>archive/tools-unused/</code>. The three nested agent files are instructions for those tool trees. They have no ancestor relationship to the live Corner sources.</td>
+</tr>
+<tr>
+<td data-label="Actual route"><code>tools/{pocket-tts,phonon,parakeet}/README.md</code>, their <code>say</code> or <code>hear</code> programs, <code>tools/blender/current/blender</code>, FFmpeg and EGL</td>
+<td data-label="Scope and recommendation">Third-party technologies with workspace integration and pinned behavior. Phonon’s native 24 kHz mono output is converted by Corner. Use wrapper-specific help when casting or diagnosing. Host-provided video, audio and image capabilities depend on the session and its policies. They are outside Corner’s repository contract.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ownership rule.</strong> The Corner guides, episode text, CLI, shared engine, integration tests, measurements and generated prompts are the places to fix project instructions. A workspace role, symlink, vendor document, personal memory or host policy has a different owner. Only the filmmaking skill is explicitly selected from the skill inventory by the production template. Discovery alone does not prove any other skill ran.</p>
+<div class="nextpage"><a href="#top">↑ Top</a><a href="#s13">13 · Evidence and limits →</a></div></section>
+<section id="s13"><div class="eyebrow">13 &nbsp; / &nbsp; Method and evidence</div><h2 id="13-evidence-trail-and-limits">Evidence trail and limits</h2>
+<div class="subnav"><a href="#what-was-checked">What was checked</a><a href="#local-transcript-locator">Local transcript locator</a><a href="#what-this-audit-cannot-establish">What this audit cannot establish</a></div>
+<h3 id="what-was-checked">What was checked</h3>
+<p>This is a local audit at the revision on the cover. I followed current guides, mentions, redirects, templates, installed paths, help, repair text and code to the checks that enforce them. I compared the last six production histories with owner messages, the corresponding briefs, proof and release records, earlier audits and the implementation changes that followed. I inspected the skill and memory boundaries as well as Corner’s own files. I used the available local tools to read this workspace. The Goose transport named in the turn wrapper was unavailable in this environment.</p>
+<table><colgroup><col style="width:21%"><col style="width:79%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Evidence</th>
+<th scope="col">Result and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Evidence">Repository and history</td>
+<td data-label="Result and boundary">Looked for applicable root, scoped and tool-specific instructions, inspected the active skill link and existing change, resolved current guide paths and compared version history. Release commits in actual order were <code>4127900</code>, <code>3d5a8f0</code>, <code>094d921</code>, <code>89e3b12</code>, <code>68d7060</code> and <code>7389911</code>. Parts 21 and 20 landed <strong>20 seconds apart</strong>.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Master and archive integrity</td>
+<td data-label="Result and boundary">Recomputed master SHA-256 values versus all 25 cards. Used the baseline reader on 15–25 and archive evidence on 19–25. All recent cards have 15 lines. In every 19–25 archive, <code>candidate.srt</code> exists and <code>work/</code> is absent. A check on retained bytes cannot recreate an earlier viewing experience.</td>
+</tr>
+<tr>
+<td data-label="Evidence">CLI behavior</td>
+<td data-label="Result and boundary">Checked current command help and selected prompt, status, comparison, lookup, map, explanation and dry-run paths. Inspected the two release parsers. No live production slot was required. The only claim tests were dry runs. A dry run does not establish successful installation.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Current logic</td>
+<td data-label="Result and boundary">Used pure calculations or in-memory stand-ins to resolve the scene example, compare the map, enumerate listener ordering and exercise draft and final guide readers. The abbreviated guide test isolates the validation weakness. No complete gate was bypassed.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Jobs</td>
+<td data-label="Result and boundary">Six <code>checks/cli/events.jsonl</code> histories contain 26 candidate build events, 16 successful and 10 failed. Counts cover jobs, including retries. They exclude many read-only CLI calls. They do not measure wasted renders or independent films. Use the backend records for what the user saw.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Changes after production</td>
+<td data-label="Result and boundary"><code>62723e2</code> consolidated the guide and removed the fixed Part 19 interview number, <code>ead3a77</code> added scoped preparation, <code>64299ee</code> exercised overlapping preparations, <code>fa74dfe</code> introduced verification and render reuse, <code>c6fe3a6</code> strengthened recovery, <code>125d6cc</code> isolated episode maps, <code>6096c31</code> added preview and motion work, <code>eb6200d</code> checked historical speech slices and <code>2887510</code> added native audio advice. Changes in <code>c9ca5ad</code> and <code>93334bc</code> introduced and exercised clearance. Do not score the older agents against features that did not exist.</td>
+</tr>
+<tr>
+<td data-label="Evidence">Test evidence reviewed</td>
+<td data-label="Result and boundary">Relevant local cases include <code><abbr title="/workspace/tools/corner/">T</abbr>/tests/{test_fork,test_cli,test_direct,test_production,test_verify,test_efficiency,test_clearance,test_scene_checks,test_previews,test_dialogue,test_listen,test_repo_map,test_ratchet}.py</code>, <code>tools/{test_video_check,test_video_constraints}.py</code> and <code><abbr title="/workspace/tools/corner/">T</abbr>/release/tests/{test_release,test_recovery}.py</code>. These are evidence of intended behavior and useful regression locations. I did not run the full suite or the production rehearsal.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="local-transcript-locator">Local transcript locator</h3>
+<p><code>Codex/</code> below expands to <code>/root/.codex/sessions/2026/12/</code>. <code>Claude/</code> expands to <code>/root/.claude/projects/-workspace/</code>. Line numbers are one-based JSONL records. Planning rows locate the interview opening. Production rows locate the initial guide reads, evidence, gates and relevant owner turns. Continuations are separate records and can interleave with the first one. <code><abbr title="/workspace/tools/corner/">T</abbr>/metrics/sessions.toml</code> 88–114 maps production to Goose and backend sessions. Planning records were identified by kickoff and content. Use event timestamps and the owner turn to reconstruct order. File creation or modification time alone can mislead.</p>
+<table><colgroup><col style="width:17%"><col style="width:45%"><col style="width:38%"></colgroup>
+<thead>
+<tr>
+<th scope="col">Part and phase</th>
+<th scope="col">Local transcript</th>
+<th scope="col">Useful lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Part and phase">20 · plan</td>
+<td data-label="Local transcript"><code>Claude/a3a25fd6-e7ad-4ca1-9de7-58a168a6f507.jsonl</code></td>
+<td data-label="Useful lines">30, 40, 44, 48, 59</td>
+</tr>
+<tr>
+<td data-label="Part and phase">20 · production</td>
+<td data-label="Local transcript"><code>Codex/21/rollout-2026-12-21T00-17-29-01a2973f-7b16-7833-91f6-d85f170c3ecf.jsonl</code></td>
+<td data-label="Useful lines">17, 24, 29, 34, 46 · 1830, 2217 · 2403, 2418, 3971</td>
+</tr>
+<tr>
+<td data-label="Part and phase">20 · continuation</td>
+<td data-label="Local transcript"><code>Codex/21/rollout-2026-12-21T06-55-47-01a298ac-212a-76a2-be98-51c2cb4e9b71.jsonl</code></td>
+<td data-label="Useful lines">12, 22, 27, 186 · approval, recheck and release</td>
+</tr>
+<tr>
+<td data-label="Part and phase">21 · plan</td>
+<td data-label="Local transcript"><code>Codex/21/rollout-2026-12-21T07-05-07-01a298b4-acb8-7ff2-a1c1-ff9eebcc80df.jsonl</code></td>
+<td data-label="Useful lines">16–38</td>
+</tr>
+<tr>
+<td data-label="Part and phase">21 · production</td>
+<td data-label="Local transcript"><code>Codex/21/rollout-2026-12-21T07-22-55-01a298c4-fae2-7bb2-8499-4afb0bd9bcf7.jsonl</code></td>
+<td data-label="Useful lines">21, 27, 34, 39, 128 · 1162, 1286 · 1484, 1501, 1537–1542</td>
+</tr>
+<tr>
+<td data-label="Part and phase">21 · continuation</td>
+<td data-label="Local transcript"><code>Codex/21/rollout-2026-12-21T19-08-43-01a29b4b-264c-7793-acfa-3613ab9174bc.jsonl</code></td>
+<td data-label="Useful lines">12, 22, 44, 53, 1304, 1336 · notes and new gate before approval in the first record</td>
+</tr>
+<tr>
+<td data-label="Part and phase">22 · plan</td>
+<td data-label="Local transcript"><code>Codex/22/rollout-2026-12-22T08-13-27-01a29e19-9b20-7d93-bf12-57adcf2384ba.jsonl</code></td>
+<td data-label="Useful lines">16–35</td>
+</tr>
+<tr>
+<td data-label="Part and phase">22 · production</td>
+<td data-label="Local transcript"><code>Codex/22/rollout-2026-12-22T12-15-53-01a29ef7-8d56-7581-b486-5e12e5e90a38.jsonl</code></td>
+<td data-label="Useful lines">17, 22, 27, 131 · 1284, 1385 · 1475, 1490, 2132, 2147</td>
+</tr>
+<tr>
+<td data-label="Part and phase">23 · plan</td>
+<td data-label="Local transcript"><code>Codex/22/rollout-2026-12-22T08-19-55-01a29e1f-85d2-70e0-b74b-173c62d3c9f4.jsonl</code></td>
+<td data-label="Useful lines">16–37</td>
+</tr>
+<tr>
+<td data-label="Part and phase">23 · production</td>
+<td data-label="Local transcript"><code>Codex/22/rollout-2026-12-22T12-15-59-01a29ef7-a4f3-78a1-bd90-e9ebd7120f69.jsonl</code></td>
+<td data-label="Useful lines">17, 22, 27, 39 · 1379, 1823, 1838, 2563, 2583, 3095, 3110</td>
+</tr>
+<tr>
+<td data-label="Part and phase">24 · plan</td>
+<td data-label="Local transcript"><code>Codex/22/rollout-2026-12-22T12-22-09-01a29efd-48ba-79d1-b2f8-5f6b075b8550.jsonl</code></td>
+<td data-label="Useful lines">16–54</td>
+</tr>
+<tr>
+<td data-label="Part and phase">24 · production</td>
+<td data-label="Local transcript"><code>Codex/22/rollout-2026-12-22T12-35-06-01a29f09-2513-7e03-95bc-8c6170378014.jsonl</code></td>
+<td data-label="Useful lines">17, 21, 26, 36, 50 · 1238, 1636 · 1707, 2332, 2352, 3686, 3701–3736, 4125, 4140</td>
+</tr>
+<tr>
+<td data-label="Part and phase">25 · plan</td>
+<td data-label="Local transcript"><code>Claude/b186285b-f7e7-4d14-bb04-4222a23cad53.jsonl</code></td>
+<td data-label="Useful lines">34, 48, 52, 60, 64, 70–75</td>
+</tr>
+<tr>
+<td data-label="Part and phase">25 · production</td>
+<td data-label="Local transcript"><code>Claude/7fcf2582-b5c4-4f10-bc96-3aea81bbb43d.jsonl</code></td>
+<td data-label="Useful lines">5, 25, 36, 56, 78–85, 118, 127–129 · 4321, 4326, 4534–4556</td>
+</tr>
+<tr>
+<td data-label="Part and phase">25 · continuation</td>
+<td data-label="Local transcript"><code>Claude/00312cf5-37f6-46db-a9f7-9a3ad1309065.jsonl</code></td>
+<td data-label="Useful lines">5, 25, 35, 60, 87 · 334, 733, 825, 898 · restart, feedback and approval</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-this-audit-cannot-establish">What this audit cannot establish</h3>
+<ul>
+<li>It establishes what the selected records contain, which commands were attempted and which checks exist at this revision. It cannot prove an agent understood every retrieved passage, identify every undisclosed host instruction, or attribute a choice to a particular sentence with certainty. Planning and production used earlier guide versions. Several tools can expose a path without loading its contents.</li>
+<li>I examined the recent mapped sessions in depth and used older cards, prompts, reports, artifacts and history for earlier episodes. I did not re-screen 25 films at speed, listen to their soundtracks, recover deleted sessions or treat every archived duplicate as an active instruction. The creative examples are based on actual briefs, measured changes, review notes and owner reactions. I did not conduct a new audience test.</li>
+<li>No build, full verification run, fork installation, external listening request, style render, guide edit, release, shared-engine change or production change was performed. Proposed race conditions and software benefits need the isolated trials in section 08. A pre-existing local wording change in the separate filmmaking skill checkout was left intact.</li>
+</ul>
+<p class="highlight"><strong>Bottom line.</strong> Let Corner remember state, bind facts to the cut and protect each production. Let the filmmaker decide what the viewer should notice and test whether it reads. Keep the owner’s final decision unmistakable.</p><div class="nextpage"><a href="#top">↑ Top</a></div></section><footer class="finish"><span>The Corner · Owner’s report</span><span>End of report &nbsp; / &nbsp; 13 sections</span></footer></main></div>
+<script>(function(){
+var bar=document.getElementById('filter'), q=document.getElementById('find'), who=document.getElementById('kind'), count=document.getElementById('hits'), sections=Array.from(document.querySelectorAll('main section')), sets=Array.from(document.querySelectorAll('table.requirements'));
+function apply(){
+ var available=0, seen=0, needles=q.value.trim().toLowerCase().split(/\s+/);
+ sets.forEach(function(t){
+  var n=0;
+  Array.from(t.tBodies[0].rows).forEach(function(row){
+   var text=row.textContent.toLowerCase(),type=row.cells[1].textContent;
+   var match=(!who.value||type.split(' · ').indexOf(who.value)!==-1)&&needles.every(function(w){return text.indexOf(w)!==-1});
+   row.hidden=!match;available++;if(match){seen++;n++;}
+  });
+  t.hidden=!n;t.previousElementSibling.hidden=!n;
+ });
+ count.textContent=seen+' of '+available+' requirements';
+}
+if(bar&&sets.length){bar.hidden=false;q.addEventListener('input',apply);who.addEventListener('change',apply);document.getElementById('reset').addEventListener('click',function(){q.value='';who.value='';apply();q.focus()});apply();}
+var last;
+function locate(){var target=sections[0];sections.forEach(function(el){if(el.getBoundingClientRect().top<=window.innerHeight*.26)target=el;});if(target===last)return;last=target;document.querySelectorAll('nav a').forEach(function(a){var active=a.hash==='#'+target.id;a.classList.toggle('current',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('scroll',locate,{passive:true});locate();
+})();</script></body></html>
