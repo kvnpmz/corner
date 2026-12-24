@@ -25,7 +25,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 
 The review movie is the full-quality film you ask the owner to approve. Get there on your own. Don't stop for approval of a plan, a script, the voices or an early cut.
 
-1. Build it with `corner prepare N --candidate` and wait for `RESULT ok`. That one command also runs every automatic check and writes the **review packet**, `checks/review-packet.md`. The packet says what was measured, what changed since the last cut, which lines to listen to and what the checks never looked at.
+1. Build it with `corner prepare N --candidate` and wait for `RESULT ok`. That one command also runs every automatic check and writes the **review packet**, `checks/review-packet.md`. The packet says what was measured, what changed since the last cut, which lines to listen to, what the checks never looked at and how earlier problems ended.
 2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as your tools allow.
 3. Write down what you saw and heard, what you fixed and what you couldn't judge. It goes in `checks/review-notes.txt`, under the heading Corner has added for this movie. Notes about an earlier version don't count.
 4. Finish the film's card, `EPISODE.md`. [Directing](DIRECTING.md#the-films-card) shows the format.

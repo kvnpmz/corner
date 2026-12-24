@@ -14,7 +14,7 @@ N is the episode number. M is another one.
 ## How every command behaves
 
 * It works on the episode you name and on nothing else.
-* It prints a short digest, not a log. The last line starts with `RESULT` and says `ok`, `fail`, `refused` or `error`, with the time taken and the path of the log. A failure names the file, line and cause, and `NEXT` is the command to run.
+* It prints a short digest, not a log. The last line starts with `RESULT` and says `ok`, `fail`, `refused` or `error`, with the time taken and the path of the log. A failure names the file, line and cause. If it happened on certain frames, its `look:` line is the command that shows them. `NEXT` is the command to run.
 * `--json` prints one object with every detail, `--quiet` prints only the last line, and `--dry-run` shows what a command would write.
 
 | Exit code | Meaning |
@@ -88,7 +88,7 @@ Add `--sheet` for a numbered picture, `--crop X,Y,W,H` for a detail and `--page 
 
 It uses the ChatGPT sign-in that Codex already has and never opens or copies the login. Every question goes out in a new chat with no tools and no file names. All agents on this computer share three places at a time and one weekly allowance, which `week=` shows. Saved answers are in `.listening/`. Exit code 4 means nobody listened. No build, check or release depends on it. [How it was tested](../../corner/benchmarks/TOOLS-BASELINE.md) is on record.
 
-`corner evidence N` reports what was measured on a movie. `--packet` writes the review packet again. `--check-audio` tests loudness, peaks and sync. `--snapshot LABEL` saves the reports and `--archive-iteration LABEL` saves the movie, and neither overwrites an old label. `--check-delivery` and `--check-archive` test a released film.
+`corner evidence N` reports what was measured on a movie. `--packet` writes the review packet again. `--history` lists what every round of checks found, newest last. `--check-audio` tests loudness, peaks and sync. `--snapshot LABEL` saves the reports and `--archive-iteration LABEL` saves the movie, and neither overwrites an old label. `--check-delivery` and `--check-archive` test a released film.
 
 `corner ratchet N` measures a movie beside a released one. It uses the nearest earlier film whose record verifies and says which it chose. `--against M` picks another. It is information and never blocks a release.
 
@@ -107,7 +107,7 @@ It uses the ChatGPT sign-in that Codex already has and never opens or copies the
 
 [The scene checker](../video_check.md) explains what `check` tests and how to add rules.
 
-**Tests of your own.** Files named `test_*.py` in the episode folder run by themselves. Add a review of the finished movie to `release.toml` under a new name, with `{master}` where the movie goes. If a test always gives the same answer for the same files, `verify-inputs.toml` lets `--changed` reuse it. `corner verify N --dry-run --json` shows its group and name.
+**Tests of your own.** Files named `test_*.py` beside `craft.py` run by themselves. End each one with a printed `PASS` line or `unittest.main()`, because Corner warns about a test that passes without a word. It also names any file that looks like a test and never runs. Add a review of the finished movie to `release.toml` under a new name, with `{master}` where the movie goes. If a test always gives the same answer for the same files, `verify-inputs.toml` lets `--changed` reuse it. `corner verify N --dry-run --json` shows its group and name.
 
 ```toml
 [checks."episode/test_props"]

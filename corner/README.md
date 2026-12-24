@@ -105,7 +105,7 @@ Agents read what their job needs.
 |---|---|
 | [films/](films/) | Finished films, each with its card and check record |
 | `episodes/partN/` | A film being planned or made |
-| `../archive/corner/partN/` | The working material of a released film |
+| `../archive/corner/partN/` | The working material of a released film, including its subtitles as a separate text file |
 | [library/](library/) | Shared cast, cars, textures and saved voice recordings |
 | [engine/](engine/) | The shared drawing, sound and checking code |
 | [reference/](reference/) | The approved example of the series look |

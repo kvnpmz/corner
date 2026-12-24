@@ -41,7 +41,7 @@ After a change to a line, record and lock it again with `voices`, `takes` and `a
 
 **Long jobs.** A command waits up to four minutes and then reports `state=running`. Run exactly the same command again to keep waiting. The work carries on in between and never starts twice. If your own tools stop a command sooner than that, add `--wait 120` or `--detach`. There's no need to poll with `sleep` or read the logs.
 
-**Results.** The last line always starts with `RESULT` and says `ok`, `fail`, `refused` or `error`. Exit code 0 is fine, 1 means something you built or checked failed, 2 means the command was mistyped, 3 means a safeguard refused and 4 means something is missing on this computer. `corner help COMMAND` shows examples, and `--json` gives the full details of any command.
+**Results.** The last line always starts with `RESULT` and says `ok`, `fail`, `refused` or `error`. If a failure happened on certain frames, its `look:` line is the command that shows them. Exit code 0 is fine, 1 means something you built or checked failed, 2 means the command was mistyped, 3 means a safeguard refused and 4 means something is missing on this computer. `corner help COMMAND` shows examples, and `--json` gives the full details of any command.
 
 **Losing your place.** `corner status N` says where the episode stands and names the next step. `--resume` adds the files, shot names, flagged lines and your latest notes, for a session that was interrupted.
 
@@ -75,6 +75,7 @@ If your session runs as root, the owner can't change the files you create. Hand 
 | the early cut | `work/early/night/workprint.mp4` |
 | the review movie and its SHA-256 | `candidate.mp4` and `candidate.sha256` |
 | what was measured on it, what changed and what is still open | the review packet, `checks/review-packet.md` |
+| what every round of checks found | `corner evidence N --history` |
 | every earlier review movie | `versions/`, named by SHA-256 |
 | comparison sheets and listening clips | `work/comparisons/` |
 
@@ -379,7 +380,7 @@ The early cut is 360 pixels wide, without smoothing. Judge story, timing, stagin
 
 A sheet holds twelve frames, and `--page 2` shows the next twelve. It can't show movement, so for a gesture that matters look at consecutive frames too.
 
-The review packet, `checks/review-packet.md`, puts everything measured on the review movie on one page. `corner evidence N --packet` writes it again. `corner evidence N --check-audio` prints the measured loudness, peaks and sync. `corner ratchet N` measures it beside a released film and says which one it chose. Neither says whether the film is good.
+The review packet, `checks/review-packet.md`, puts everything measured on the review movie on one page. It says whose eyes, lips, feet and props were checked and on which frames, what nobody checked, and how each earlier problem ended. Read the part about what wasn't checked before you call a problem solved. `corner evidence N --packet` writes it again. `corner evidence N --check-audio` prints the measured loudness, peaks and sync. `corner ratchet N` measures it beside a released film and says which one it chose. Neither says whether the film is good.
 
 ## Listen to it
 
@@ -427,7 +428,7 @@ The standard checks run by themselves in the early cut and the review movie. The
 | `SIGHTS` | where someone must be looking: `(actor, target actor or [x, y, z], frames, most degrees off)` |
 | `crossings(f, people)` | pairs that must not pass through each other on frame `f`. Yield `(name, mesh, name, mesh)`, plus a depth in metres if a grip may sink in. `people` maps each visible actor to `(pose, mesh)` |
 | `FLOOR` or `floor(k, f, xyz)` | the height of the ground, for stairs, decks and raised floors |
-| `UNAUDITED` | actors whose costume another test covers, with the name of the test |
+| `UNAUDITED` | actors whose feet and seams the standard check should leave out: `{"C": "test_claire"}`, or a plain reason instead of a test |
 | `SILENCE` | stretches that must be silent: `(stem, first sample, end sample)` |
 | `ISOLATED_UNTIL` | for a film that opens on voices alone: the sample number before which nothing else may be heard. A second is 48,000 samples |
 | `MIN_SPEECH`, `MIN_SEPARATION_DB` | how loud a line must be, and how far speech sits above everything else. Lower them for a whisper or a loud finish, and check the result by ear |
