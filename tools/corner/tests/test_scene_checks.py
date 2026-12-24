@@ -29,7 +29,7 @@ class Scenes(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.ep = Path(tmp.name)
         self.path = self.ep / "failures.json"
-        self.scene = dict(version=1, end=90, actors={"A": {}, "B": {}},
+        self.scene = dict(version=1, end=1500, actors={"A": {}, "B": {}},
                           cameras={"wide": [0, 1, 1, 0, 1, 0, 55]},
                           shots=[dict(id="open", at=0, camera="wide", visible=["A"])],
                           actions=[["answer", "A", "almost", "line.say.end+9"]])
@@ -70,7 +70,7 @@ class Scenes(unittest.TestCase):
         wavfile.write(self.mix, 48000, np.zeros((n*1600, 2), np.float32))
         play = SimpleNamespace(B=board, N=n, shots=board["shots"], beats=beats, events=self.events,
                                silent=anim["silent"], curves={k: np.array(v) for k, v in anim["actors"].items()},
-                               columns=anim["columns"], cut=[board["shots"][0]]*n,
+                               columns=anim["columns"], cut=[s for s in board["shots"] for _ in range(s["duration"])],
                                lenses=[(r[1:4], r[4:7], r[7]) for r in directions.camera_frames(self.scene, board)])
 
         def row(k, f):
@@ -160,9 +160,10 @@ class Scenes(unittest.TestCase):
         replay = self.checks(replay=True)
         self.assertEqual(scene_trials.generated(replay, vc.validate_board), 1)
 
-    def test_silent_custom_rig_and_one_frame(self):
+    def test_silent_custom_rig_and_one_frame_shot(self):
         self.events = []
-        self.scene.update(actions=[], end=1)
+        self.scene["actions"] = []
+        self.scene["shots"].append(dict(id="rest", at=1, camera="wide", visible=[]))
         sys.modules["blocking"].COLUMNS = ["fric", "round", "wide", "jaw", "tail"]
         timeline, play = self.fixture()
         checks = self.checks()
@@ -192,7 +193,8 @@ class Scenes(unittest.TestCase):
         self.assertGreater(timeline.variations, 0)
 
     def test_fixed_end_and_unexpected_errors(self):
-        self.scene.update(actions=[], end=41)
+        self.scene["actions"] = []
+        vc.retime(self.events[-1], 1500 - self.events[-1]["end"], 30, 48000)
         timeline, _ = self.fixture()
         timeline.generated(self.checks(), vc.resize_line)
         self.assertGreater(timeline.unfit, 0)
@@ -201,6 +203,29 @@ class Scenes(unittest.TestCase):
                 patch.object(directions, "resolve", side_effect=ValueError("broken resolver")), \
                 self.assertRaisesRegex(vc.FailedCase, "broken resolver"):
             timeline.generated(self.checks(), vc.resize_line)
+
+    def test_duration_probes_respect_both_limits(self):
+        for n in (1500, 1800):
+            with self.subTest(frames=n):
+                self.scene["end"] = f"line.say.end+{n - self.events[-1]['end']}"
+                timeline, _ = self.fixture()
+                with patch.object(scene_trials, "generated", return_value=0):
+                    timeline.generated(self.checks(), vc.resize_line)
+                self.assertGreater(timeline.unfit, 0)
+                self.assertGreater(timeline.variations, 0)
+                self.assertEqual(timeline.original[0]["frames"], n)
+
+    def test_only_a_hypothetical_delay_can_cross_the_upper_limit(self):
+        self.scene["end"] = f"line.say.end+{1800 - self.events[-1]['end']}"
+        timeline, _ = self.fixture()
+        board = SimpleNamespace(compose=lambda events: directions.resolve(self.scene, events)[0])
+        (self.ep / "board.py").touch()
+        with patch.object(vc, "episode_module", return_value=board):
+            vc.edit_properties(self.ep, self.checks(), timeline)
+            self.assertGreater(timeline.unfit, 0)
+            self.scene["end"] = 1801
+            with self.assertRaisesRegex(directions.EditBoundsError, "1801"):
+                vc.edit_properties(self.ep, self.checks(), timeline)
 
     def test_delay_exposes_silent_mouth_and_replays(self):
         self.scene["actions"][0][3] = 50

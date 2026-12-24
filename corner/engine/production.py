@@ -9,6 +9,7 @@ import sys
 
 import directed
 from directions import require
+from film_length import check_length
 import sound
 import soundstage
 import subtitles
@@ -48,8 +49,9 @@ def captions(events, frames):
 def gates(play):
     import craft
 
+    check_length(play.N)
+    require(len(play.cut) == play.N, "edit", "cut count disagrees with the film length")
     require(play.events == voicebank.conform(), "events", "reconform locked takes")
-    require(len(play.cut) == play.N <= 1800, "edit", "duration or cut count")
     report = captions(play.events, play.N)
     soundstage.isolated(play.events, soundstage.verify(play.events, play.N * 1600))
     if hasattr(craft, "check"):

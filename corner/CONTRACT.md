@@ -9,16 +9,12 @@ When instructions disagree, the owner's latest message comes first, then the epi
 ## The film
 
 * **One complete story.** Nobody needs to have seen another Corner film to enjoy it, and it doesn't have to lead to one.
-* **Every new film must run 50–60 seconds.** At 30 frames a second that means 1,500–1,800 frames, including both limits.
+* **Every film must run 50–60 seconds.** At 30 frames a second that means 1,500–1,800 frames, including both limits. Corner rejects a shorter or longer film when it assembles the edit and when it checks the movie.
 * **Marv and Gus stay themselves.** They keep their faces, their personalities and their voices. Marv's voice is Pocket TTS `jean` and Gus's is `javert`. The filmmaking agent picks an English Phonon voice for each other speaker in that film.
 * **It looks like The Corner.** People, places and props share one hand-painted finish, described under [the look](FILMMAKING.md#the-look). Only the owner can approve a change to the series look.
 * **Original material.** The filmmaking agent may study reference films, faces, recordings and songs for technique but must keep them out of the movie. Music is an original score or a track the owner supplied.
 * **Safe to post.** It can go on YouTube and TikTok without trouble.
 * **Ready to upload.** The delivered MP4 is upright, 720 × 1280, and every spoken line can be read in the picture.
-
-## While Parts 26 and 27 are in production
-
-Parts 26 and 27 can finish with their current edits. Changing the shared engine now would invalidate their review movies. Until the engine update lands, Corner checks only the upper limit automatically. For every new film, read the frame count from `corner direct N check` and fix any cut outside the range before rendering.
 
 ## The filmmaking agent's workspace
 

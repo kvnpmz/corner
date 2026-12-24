@@ -43,7 +43,7 @@ def trial(case, validate):
                      ["beat", "X", case["gesture"], "cue.blink.peak", dict(rise=3, fall=4)],
                      ["rest", "Y", "settle", "shot.second.end-1", dict(rise=4)],
                  ])
-    plan = directions.resolve(scene, events)
+    plan = directions.resolve_scene(scene, events)
     board, beats, _ = plan
     validate(board, events)
     require(board["frames"] == n and [s["start"] for s in board["shots"]] == [0, cut],

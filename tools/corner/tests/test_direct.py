@@ -25,7 +25,7 @@ with engine_context():
     import directed
     import sound
     import voicebank
-from directions import COLUMNS, animate, camera_frames, read, resolve
+from directions import COLUMNS, EditBoundsError, animate, camera_frames, read, resolve, resolve_scene
 
 
 class GraphTests(unittest.TestCase):
@@ -35,7 +35,7 @@ class GraphTests(unittest.TestCase):
                        dict(id='what', speaker='G', start=66, end=96)]
 
     def compile(self):
-        plan = resolve(self.scene, self.events)
+        plan = resolve_scene(self.scene, self.events)
         board = plan[0]
         art = {k: np.zeros((board['frames'], 4)) for k in 'MG'}
         art['M'][:16] = [.5, .4, .3, .2]
@@ -58,9 +58,21 @@ class GraphTests(unittest.TestCase):
             self.assertEqual(np.argmax(np.array(a['actors']['M'])[:, COLUMNS.index('blink')]), 1550+delay)
             self.assertEqual(a['actors']['G'][-1][COLUMNS.index('bx')], -3)
 
+    def test_film_length_uses_the_resolved_end(self):
+        for n in (1499, 1500, 1637, 1800, 1801):
+            for end in (n, f'line.what.end+{n - self.events[-1]["end"]}'):
+                with self.subTest(end=end, frames=n):
+                    self.scene['end'] = end
+                    if 1500 <= n <= 1800:
+                        board = resolve(self.scene, self.events)[0]
+                        self.assertEqual((board['frames'], board['shots'][-1]['end']), (n, n))
+                    else:
+                        with self.assertRaisesRegex(EditBoundsError, f'{n}.*1500.*1800'):
+                            resolve(self.scene, self.events)
+
     def test_camera_and_speech_independent(self):
         self.scene['shots'][0]['visible'] = ['G']
-        board, _, _ = resolve(self.scene, self.events)
+        board, _, _ = resolve_scene(self.scene, self.events)
         self.assertEqual(board['shots'][0]['offscreen'], ['M'])
         cams = camera_frames(self.scene, board)
         self.assertEqual(cams[61][1:], self.scene['cameras']['glass']['to'])
@@ -87,7 +99,7 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(rows[45,16], 3)
         self.assertEqual(rows[60,3], -1.5)
         self.assertEqual(rows[64,3], 0)
-        plan = resolve(self.scene, self.events)
+        plan = resolve_scene(self.scene, self.events)
         art = {k:np.zeros((132,4)) for k in 'MG'}
         with self.assertRaisesRegex(ValueError, 'M.*rig column'):
             animate(self.scene, self.events, plan, art, base=lambda *args: 0.)
@@ -202,7 +214,7 @@ class DirectCLI(CornerTestCase):
         spec = dict(lines=dict(one=dict(direction='quiet', sample=500, pick=0, why='clean attack',
                                         reads=[dict(tag='a'),dict(tag='b')])))
         (self.ep/'voices.json').write_text(json.dumps(spec))
-        scene = dict(version=1, actors={'M':{},'G':{}}, end='line.one.end+44',
+        scene = dict(version=1, actors={'M':{},'G':{}}, end='line.one.end+1494',
                      cameras={'c':[0,1,2,0,1,0,45]}, shots=[dict(id='a',at=0,visible=['M'],camera='c')],
                      actions=[dict(id='try',actor='M',do='almost',at='line.one.end+9')])
         (self.ep/'cues.json').write_text(json.dumps(scene))
@@ -242,7 +254,7 @@ class DirectCLI(CornerTestCase):
         early.parent.mkdir(parents=True, exist_ok=True)
         early.write_bytes(b"keep for comparison")
         cues = read(self.ep/"cues.json")
-        cues["end"] = "line.one.end+50"
+        cues["end"] = "line.one.end+1500"
         (self.ep/"cues.json").write_text(json.dumps(cues))
 
         other = self.project/"episodes/part19"
@@ -355,6 +367,22 @@ class DirectCLI(CornerTestCase):
         self.assertIn('duplicate',finished('direct',18,'compile').stdout)
         self.assertEqual({k:(self.ep/k).read_bytes() for k in original},original)
 
+    def test_out_of_range_edit_never_replaces_a_good_conform(self):
+        self.fixture()
+        cues = self.ep / 'cues.json'
+        scene = read(cues)
+        good = self.run_cli('direct', 18, 'compile', '--wait', 20)
+        self.assertEqual(good.returncode, 0, good.stdout)
+        saved = {name: (self.ep/name).read_bytes() for name in (*directed.OUTPUT, directed.RECEIPT)}
+        for end in (1499, 1801):
+            cues.write_text(json.dumps(dict(scene, end=end)))
+            for mode in ('check', 'compile'):
+                with self.subTest(end=end, mode=mode):
+                    failed = self.run_cli('direct', 18, mode, '--wait', 20)
+                    self.assertEqual(failed.returncode, 1, failed.stdout)
+                    self.assertRegex(failed.stdout, f'{end}.*1500.*1800')
+                    self.assertEqual({name: (self.ep/name).read_bytes() for name in saved}, saved)
+
     def test_errors_name_the_missing_step_or_the_episode_file(self):
         self.fixture()
         lock = (self.ep/'approved.json').read_bytes()
@@ -366,6 +394,24 @@ class DirectCLI(CornerTestCase):
         (self.ep/'blocking.py').write_text('def base(actor, frame, events, speech):\n    return {"m": 1}[actor]\n')
         self.assertIn("blocking.py:2 in base: KeyError 'M'", self.run_cli('direct', 18, 'check').stdout)
 
+    def test_loading_a_saved_edit_checks_its_length(self):
+        self.fixture()
+        result = self.run_cli('direct', 18, 'compile', '--wait', 20)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        # A matching receipt must not make an invalid frame count playable.
+        shots = self.ep/'shots.json'
+        stamp = self.ep/'direction.json'
+        receipt = read(stamp)
+        for n in (1499, 1801):
+            with self.subTest(frames=n):
+                shots.write_bytes(directed.encode(dict(read(shots), frames=n)))
+                receipt['outputs']['shots.json'] = directed.digest(shots.read_bytes())
+                stamp.write_bytes(directed.encode(receipt))
+                proc = subprocess.run(['sh', 'episodes/part18/run', 'episodes/part18/prepare.py', 'ready'],
+                                      cwd=self.project, capture_output=True, text=True)
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertRegex(proc.stderr, f'{n}.*1500.*1800')
+
     def test_prep_capture_and_release_drift(self):
         self.fixture()
         extra = self.ep/'checks/options.json'
@@ -373,7 +419,7 @@ class DirectCLI(CornerTestCase):
         extra.write_text('[]')
         (self.ep/'blocking.py').write_text('def inputs(): return ["episodes/part18/checks/options.json"]\n')
         (self.ep/'mix.py').write_text('def design(session): pass\n')
-        (self.ep/'gates.py').write_text('import play\nplay.data()\nassert play.N==50\n')
+        (self.ep/'gates.py').write_text('import play\nplay.data()\nassert play.N==1500\n')
         done = self.run_cli('build',18,'prep','--wait',30)
         self.assertEqual(done.returncode,0,done.stdout)
         receipt = read(self.ep/'direction.json')
@@ -398,9 +444,9 @@ class DirectCLI(CornerTestCase):
             return any(item['key']=='direction-stale' for item in data['preflight']['findings'])
         self.assertTrue(stale())
         record['pipeline'] = dict(renderer='engine/movie.py@1', meshWorkers=3, readbacks=3,
-                                  encodedFrames=50, encoderThread=True, workerFallback=None)
+                                  encodedFrames=1500, encoderThread=True, workerFallback=None)
         report.write_text(json.dumps(record))
-        for field, value in [('meshWorkers', 0), ('encodedFrames', 49), ('readbacks', 0),
+        for field, value in [('meshWorkers', 0), ('encodedFrames', 1499), ('readbacks', 0),
                              ('workerFallback', 'early GL'), ('encoderThread', False), ('renderer', 'old')]:
             report.write_text(json.dumps(dict(record, pipeline=dict(record['pipeline'], **{field:value}))))
             self.assertTrue(stale(), field)
@@ -414,8 +460,8 @@ class DirectCLI(CornerTestCase):
             raw = path.read_bytes()
             path.write_bytes(raw+b' ')
             self.assertTrue(stale(), path)
-            attempt = self.run_cli('verify',18,'--changed')
-            self.assertNotEqual(attempt.returncode,0)
+            attempt = self.run_cli('verify',18,'--changed','--wait',20)
+            self.assertNotEqual(attempt.returncode,0,attempt.stdout)
             self.assertIn('direction-ready', attempt.stdout)
             path.write_bytes(raw)
         self.assertFalse(stale())
@@ -476,7 +522,7 @@ class DirectCLI(CornerTestCase):
         prev.update(take='b',path=str(other.relative_to(self.project)),sha256=sound.digest(other),
                     samples=15488,endSample=15988,end=10)
         self.assertEqual(read(self.ep/'performance.json'),[prev])
-        self.assertEqual(read(self.ep/'shots.json')['frames'],54)
+        self.assertEqual(read(self.ep/'shots.json')['frames'],1504)
         self.assertEqual((self.ep/'candidate.srt').read_text(), '1\n00:00:00,000 --> 00:00:00,800\nOne.\n')
 
     def test_new_episode_has_both_checks_and_waits_for_its_brief(self):

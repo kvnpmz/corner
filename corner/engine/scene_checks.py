@@ -6,6 +6,7 @@ import numpy as np
 from scipy.io import wavfile
 
 import directions
+from film_length import FilmLengthError
 from gestures import SPEECH, require
 import scene_trials
 
@@ -136,6 +137,16 @@ class Timeline:
         for k in art:
             check_mouth(k, result, art[k], speaking[k])
         self.variations += 1
+
+    def gap(self, compose, shifted):
+        """An invented delay can push a valid film past the last legal frame."""
+        try:
+            board = compose(shifted)
+        except FilmLengthError:
+            self.unfit += 1
+            return
+        self.validate(board, shifted)
+        self.variation(shifted, board)
 
     def generated(self, checks, resize):
         self.scenes = scene_trials.generated(checks, self.validate)

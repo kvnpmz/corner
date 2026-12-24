@@ -353,10 +353,10 @@ def edit_properties(ep, checks, timeline=None):
         fps, rate = board.get("fps", 30), board.get("rate", 48000)
         for e in shifted[i:]:
             retime(e, delta, fps, rate)
-        new = compose(shifted)
-        validate_board(new, shifted)
-        if timeline is not None:
-            timeline.variation(shifted, new)
+        if timeline is None:
+            validate_board(compose(shifted), shifted)
+        else:
+            timeline.gap(compose, shifted)
 
     checks.property(
         "edit.gap",

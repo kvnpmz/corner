@@ -21,12 +21,42 @@ ENGINE = TOOLS.parents[1] / "corner/engine"
 sys.path.insert(0, str(ENGINE))
 from common import engine_context, prior
 with engine_context():
+    import check
     import pose_checks
+    import production
     import render_cut
     import screening
     import sound
     import soundstage
     import voicebank
+
+
+class FilmLength(unittest.TestCase):
+    def test_production_checks_length_and_cut_count_separately(self):
+        with patch.dict(sys.modules, craft=types.ModuleType('craft')), patch.object(voicebank, 'conform', return_value=[]):
+            for n in (1499, 1801):
+                with self.subTest(frames=n), self.assertRaisesRegex(ValueError, f'{n}.*1500.*1800'):
+                    production.gates(types.SimpleNamespace(events=[], N=n, cut=range(n)))
+            with self.assertRaisesRegex(ValueError, 'cut count'):
+                production.gates(types.SimpleNamespace(events=[], N=1500, cut=range(1499)))
+
+    def test_movie_check_requires_a_full_length_edit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / 'animation.json').write_text('{"actors": {}, "columns": []}')
+            (folder / 'articulation.json').write_text('{}')
+            for n in (1499, 1500, 1800, 1801):
+                with self.subTest(frames=n):
+                    shot = dict(id='wide', start=0, end=n, visible=[], lines=[], speakers=[])
+                    board = dict(shots=[shot], frames=n, fps=30)
+                    movie = types.SimpleNamespace(episode=folder, out=folder, board=board, events=[], count=n)
+                    cameras = [['wide', 0, 1, 4, 0, 1, 0, 34]] * n
+                    (folder / 'cameras.json').write_text(json.dumps(dict(frames=cameras)))
+                    if n in (1500, 1800):
+                        self.assertEqual(check.editorial(movie)['camera_frames'], n)
+                    else:
+                        with self.assertRaisesRegex(ValueError, f'{n}.*1500.*1800'):
+                            check.editorial(movie)
 
 
 class Wiring(CornerTestCase):

@@ -14,13 +14,15 @@ from scipy.signal import correlate
 
 if __package__:
     from . import stillness
+    from .film_length import FPS, check_length
     from .review import arguments, extrema, read, review, write
 else:
     import stillness
+    from film_length import FPS, check_length
     from review import arguments, extrema, read, review, write
 
 
-FPS, RATE = 30, 48000
+RATE = 48000
 STEP = RATE // FPS
 FROZEN = 3 * stillness.VISIBLE
 MEANING = dict(
@@ -52,6 +54,7 @@ def matrix(data, count, name):
 
 def editorial(o):
     board, shots, events, n = o.board, o.board["shots"], o.events, o.count
+    check_length(n)
     require(board.get("fps", FPS) == FPS and board.get("rate", RATE) == RATE, "Wrong edit clock")
     for board_path in (o.episode / "storyboard").glob("storyboard.json", case_sensitive=False):
         require(board == read(board_path), "Stale storyboard")
