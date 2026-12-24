@@ -9,6 +9,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 * **One complete story.** Nobody needs to have seen another Corner film to enjoy it, and it doesn't have to lead to one.
 * **At most 60 seconds**, which is 1,800 frames at 30 frames a second. Aim for roughly 50 to 60 and let the story decide.
 * **Marv and Gus stay themselves.** They keep their faces, their personalities and their voices. Marv's voice is Pocket TTS `jean` and Gus's is `javert`. Every other speaker has an English Phonon voice picked for that film.
+* **It looks like The Corner.** People, places and props share one hand-painted finish, described under [the look](FILMMAKING.md#the-look). Only the owner can change it.
 * **Everything in it is ours.** Reference films, faces, recordings and songs can teach a technique, but they never appear in the movie. Music is an original score or a track the owner supplied.
 * **Safe to post.** It can go on YouTube and TikTok without trouble.
 * **Ready to upload.** The delivered MP4 is upright, 720 × 1280, and every spoken line can be read in the picture.
