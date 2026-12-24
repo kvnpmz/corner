@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Company Time",
-  "end": 1429,
+  "end": 1533,
   "actors": {
     "M": {},
     "G": {}
@@ -31,7 +31,8 @@
     "seat": [0.726, 1.518, 2.085, 0.671, 0.913, 1.839, 47],
     "snap": [0.016, 1.31, 2.159, 0.692, 1.026, 1.76, 62],
     "wheel": [0.479, 1.086, 0.619, 0.371, 0.941, -0.136, 58],
-    "drive": "python"
+    "drive": "python",
+    "lotion": [0.315, 1.461, 2.098, 1.065, 1.59, 1.649, 31]
   },
   "shots": [
     {
@@ -204,11 +205,11 @@
       ],
       "camera": "reply",
       "set": "hood",
-      "action": "A tiny glance and a correction."
+      "action": "Marv sees the tag. Wait a minute."
     },
     {
       "id": "owner",
-      "at": 931,
+      "at": 974,
       "visible": [],
       "camera": "owner",
       "set": "hood",
@@ -216,8 +217,18 @@
       "hold": "Dead still for the length of the possessive and the noun."
     },
     {
+      "id": "lotion",
+      "at": 1001,
+      "visible": [
+        "M"
+      ],
+      "camera": "lotion",
+      "set": "hood",
+      "action": "He checks the contents again, then puts the second question directly to Gus."
+    },
+    {
       "id": "caught",
-      "at": 957,
+      "at": 1049,
       "visible": [
         "G"
       ],
@@ -227,7 +238,7 @@
     },
     {
       "id": "lift",
-      "at": 991,
+      "at": 1083,
       "visible": [
         "G"
       ],
@@ -237,7 +248,7 @@
     },
     {
       "id": "trace",
-      "at": 1041,
+      "at": 1133,
       "visible": [
         "M"
       ],
@@ -247,17 +258,17 @@
     },
     {
       "id": "seat",
-      "at": 1088,
+      "at": 1174,
       "visible": [
         "G"
       ],
       "camera": "seat",
       "set": "hood",
-      "action": "He stows it like a gun."
+      "action": "He replaces the bottle and explains the expense."
     },
     {
       "id": "snap",
-      "at": 1124,
+      "at": 1216,
       "visible": [
         "G"
       ],
@@ -267,7 +278,7 @@
     },
     {
       "id": "wheel",
-      "at": 1155,
+      "at": 1247,
       "visible": [
         "M"
       ],
@@ -277,14 +288,14 @@
     },
     {
       "id": "drive",
-      "at": 1189,
+      "at": 1281,
       "visible": [],
       "camera": "drive",
       "set": "road",
-      "action": "NOPLNS. He has done the arithmetic.",
+      "action": "NOPLNS, then the motor on dime. Music and motion on the last sentence.",
       "hold": {
-        "from": 1189,
-        "to": 1351,
+        "from": 1281,
+        "to": 1443,
         "why": "Let the engine turn over under the held shot. Leave on the second half of the rhyme."
       }
     }
@@ -292,8 +303,10 @@
   "actions": [],
   "subtitles": {
     "reply": [
-      "That’s",
-      "your case."
+      "Hey, wait…",
+      "isn’t that",
+      "your case?",
+      "Isn’t that your lotion?"
     ],
     "hours": [
       "Boss makes a dollar,",

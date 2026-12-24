@@ -13,10 +13,10 @@ HIDDEN={
     'drive':'Behind the coupe, hearing Gus inside.'
 }
 def floor(k,f,xyz):
-    return FOOTWELL if f>=1155 else 0.
+    return FOOTWELL if f>=1247 else 0.
 
 MATCH=[0,13,32,55,95,157,192,253,275,323,420,441,447,470,484,551,601,631,
-       728,820,930,931,970,1025,1066,1115,1154,1155,1189,1190,1222,1311,1353,1423]
+       728,820,900,933,973,974,1001,1015,1032,1062,1117,1158,1174,1176,1207,1216,1246,1247,1281,1282,1314,1403,1445,1446,1515,1532]
 
 def repair(key,name,raw):
     # Cut only the centres of the two silent intervals, preserving the consonants
@@ -52,12 +52,12 @@ def crossings(f,people):
         return
     pose,m=people['G']
     fingers=mesh_checks.hands(m,play.cast['G'])
-    if f<53 or 567<=f<617 or 1136<=f<1155:
+    if f<53 or 567<=f<617 or 1228<=f<1247:
         yield 'Gus hands',fingers,'near lid',lid(),.004
     if 180<=f<515:
         head=m.batches[play.cast['G'].design['maps']['head']][0]
         yield 'Gus face',head,'near lid',lid()
-    if 991<=f<1041 or 1088<=f<1124:
+    if 1083<=f<1133 or 1174<=f<1216:
         bottle=Mesh()
         with bottle.at(c.CASE,c.TILT):
             c.bottle(bottle,f,True,False)
@@ -70,7 +70,11 @@ def check(play):
     line={ev['id']:ev for ev in play.events}
     shots={s['id']:s['start'] for s in play.shots}
     captions=subtitles.read((play.HERE/'candidate.srt').read_text())
-    assert shots['owner']==next(t['start'] for t in captions if t['text']=='your case.')
+    assert 1518<=play.N<=1548
+    assert shots['owner']==next(t['start'] for t in captions if t['text']=='your case?')
+    assert shots['owner']==line['reply']['start']+74  # first "your" begins 2.47 s into Jean's read
+    assert shots['lotion']<next(t['start'] for t in captions if 'your lotion?' in ' '.join(t['text'].split()))
+    assert next(t['start'] for t in captions if t['text']=='Corporate wellness.')==line['wellness']['start']
     # Either out of the frustum or on the blind side of the leather end panel.
     for f,(eye,aim,angle) in enumerate(play.lenses[:shots['owner']]):
         if eye[0]<=c.CASE[0]+.2231:
@@ -83,7 +87,7 @@ def check(play):
     assert line['two']['start']<c.BACK<min(c.CLICKS)<max(c.CLICKS)<line['one']['start']
     assert c.step(420)-c.step(474)==1 and all(c.catch(490,j)>140 for j in [0,1])
     assert c.lid(560)==0 and c.lid(630)>90 and c.lid(c.SNAP)==0
-    assert c.raised(1024)==1 and c.raised(1115)==0
+    assert c.raised(1116)==1 and c.raised(1207)==0
     assert c.SNAP==shots['wheel'] and 150<=b.PLATE-line['reply']['end']<=240
     assert shots['drive']==b.PLATE and line['hours']['start']-b.PLATE>=30
     assert captions[-2]['start']==b.AWAY and captions[-3]['start']<b.IGNITION<b.AWAY
@@ -92,7 +96,11 @@ def check(play):
     assert all(all(np.array_equal(a,z) for a,z in zip(play.lenses[f],play.lenses[b.PLATE]))
                for f in range(b.PLATE,b.AWAY+1))
     assert b.travel(b.AWAY+1)>0 and b.travel(play.N-1)>7
-    assert not any(e['start']>=line['reply']['end'] and e['end']<=line['hours']['start'] for e in play.events)
+    packed=line['wellness']
+    assert [e['id'] for e in play.events if e['start']>=line['reply']['end'] and e['end']<=line['hours']['start']]==['wellness']
+    assert shots['seat']<=packed['start']<packed['end']<=shots['snap']<c.SNAP
+    assert c.raised(packed['start'])==1 and c.raised(packed['end'])==0
+    assert all(c.lid(f)>90 for f in range(packed['start'],packed['end']))
 
 def check_stems(events,stems):
     from cases import TICKS,BACK,CLICKS,SNAP
@@ -101,5 +109,14 @@ def check_stems(events,stems):
     fx=stems['foley']
     for f in [13,32,*TICKS,447,BACK,*CLICKS,SNAP,b.IGNITION]:
         assert np.std(fx[f*1600:(f+1)*1600])>.001,f
-    assert not stems['dialogue'][949*1600:1222*1600].any()
-    assert not stems['music'].any()
+    line={ev['id']:ev for ev in events}
+    voice=stems['dialogue']
+    for before,after in [('reply','wellness'),('wellness','hours')]:
+        assert not voice[line[before]['endSample']:line[after]['startSample']].any()
+    music=stems['music']
+    pull=b.AWAY*1600
+    assert not music[:pull].any() and np.std(music[pull:pull+1600])>.001
+    # Keep the rhyme well above the only music cue, including the very last word.
+    for a,z in [(b.AWAY,b.AWAY+33),(b.AWAY+33,line['hours']['end'])]:
+        window=slice(a*1600,z*1600)
+        assert .001<np.std(music[window])<np.std(voice[window])*.24

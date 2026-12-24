@@ -134,17 +134,33 @@
     },
     "reply": {
       "at": 900,
-      "direction": "This is almost beneath his notice.",
+      "direction": "The penny drops. He can't believe Gus is trying to put this on him. Second question pointed at Gus.",
       "reads": [
-        "That's your case.",
-        "That's... your case.",
-        "That's your case."
+        "Hey, wait... isn't that your case? Isn't that your lotion?",
+        "Hey, wait. Isn't that... your case? Isn't that your lotion?",
+        "Hey, wait! Isn't that YOUR case? Isn't that your lotion?",
+        "Hey, wait... Isn't that, your case? Isn't that your lotion?"
       ],
       "pick": 1,
-      "why": "The short take put the split subtitle on case. Here his glance gets a beat and your starts cleanly on the cut."
+      "why": "He catches himself, leans on your, then lifts his voice on the second question. Both listening orders favored this reading."
+    },
+    "wellness": {
+      "at": 1176,
+      "direction": "Gus gives the accounting category, matter of fact, already putting the bottle back.",
+      "reads": [
+        "Corporate wellness.",
+        "Corporate wellness...",
+        "Corporate, wellness.",
+        {
+          "delivery": "Corporate wellness.",
+          "tag": "flat"
+        }
+      ],
+      "pick": 1,
+      "why": "Both listening orders heard the flattest, most matter-of-fact answer here. It fits the return of the bottle."
     },
     "hours": {
-      "at": 1222,
+      "at": 1314,
       "direction": "Same flat complaint, explaining the math as if to a child.",
       "reads": [
         "Boss makes a dollar, I make a dime. That's why I crank it on company time.",

@@ -57,10 +57,10 @@ def gus(p,f):
         lift=hands.touching('L',at(f,pos),g, [.4,.12,-1.], [.95,-.28,.18],'hold','pinch')
         l=hands.blend(l,(e(f,540,574)-e(f,615,656),lift,[-.063,.153,0]))
         grab=hands.spec(at(f,c.vial(f)+[-.047,.079,.057]),[-.75,-.18,.71],TILT@A([.04,-.08,-1]),-Y,'hold')
-        l=hands.blend(l,(e(f,978,999)-e(f,1118,1132),grab,[-.066,.136,0]))
+        l=hands.blend(l,(e(f,1070,1091)-e(f,1210,1224),grab,[-.066,.136,0]))
         shut=hands.touching('R',at(f,A([0,.093,-.15])+angle@[.143,.087,.261]),[1.,.28,.42],
                            TILT@angle@A([-.406,.248,-1.]),TILT@angle@(-Y),'flat','palm')
-        r=hands.blend(r,(e(f,1096,1136),shut,[.2,.215,0]))
+        r=hands.blend(r,(e(f,1188,1228),shut,[.2,.215,0]))
     return hands.repose(p,{'L':l,'R':r})
 
 def contact(k,f,side,q):
@@ -82,16 +82,16 @@ def contact(k,f,side,q):
         edge=(lid[:,2]>.0)&(lid[:,2]<.305)&(lid[:,1]<.059)&(lid[:,1]>-.015)
         lid[edge,0]=np.minimum(lid[edge,0],-.217)
         h=pivot+lid@R.T
-    elif k=='G' and side=='L' and 980<=f<=1134:
+    elif k=='G' and side=='L' and 1072<=f<=1226:
         # Thumb opposes the fingers across the diameter. Lift together.
         thumb,faces=hands.hand_data(side)
-        w=e(f,984,999)-e(f,1116,1128)
+        w=e(f,1076,1091)-e(f,1208,1220)
         h[:,2]+=.046*thumb*w
         h[:,1]=np.maximum(.091,h[:,1])
         offset=c.vial(f)
         yz=h[:,1:]-offset[1:]
         h[:,1:]=hands.wrap(yz,faces,.0348)+offset[1:]
-    elif k=='G' and side=='R' and 1127<=f<1155:
+    elif k=='G' and side=='R' and 1219<=f<1247:
         R=rx(-c.lid(f))
         pivot=A([0,.093,-.15])
         lid=(h-pivot)@R

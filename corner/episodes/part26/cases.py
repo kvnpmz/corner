@@ -16,7 +16,7 @@ OTHER = A([.668,.927,1.348])
 TICKS = [196,205,216,224,230,242,250,258,326,333,340,348,354,361,371,379,387,395,403,412,420]
 BACK = 470
 CLICKS = [479,484]
-SNAP = 1155
+SNAP = 1247
 
 def e(f,a,b):
     return float(ease((f-a)/(b-a)))
@@ -32,10 +32,10 @@ def at(f,p,second=False):
     return (OTHER if second else CASE)+TILT@A(p)+Y*drop(f,second)
 
 def lid(f):
-    return 96*(e(f,575,625)-e(f,1136,SNAP))+2*bump(f,619,626,634)+2*bump(f,SNAP,SNAP+2,SNAP+4)
+    return 96*(e(f,575,625)-e(f,1228,SNAP))+2*bump(f,619,626,634)+2*bump(f,SNAP,SNAP+2,SNAP+4)
 
 def raised(f):
-    return e(f,1000,1021)-e(f,1093,1115)
+    return e(f,1092,1113)-e(f,1185,1207)
 
 def vial(f,press=False):
     h=raised(f)
@@ -48,7 +48,7 @@ def step(f):
 
 def catch(f,i):
     t=CLICKS[i]
-    return 149*(e(f,t-4,t+2)-e(f,1143,1155))+10*bump(f,t,t+3,t+8)+(57*bump(f,430,441,447) if i==1 else 0)
+    return 149*(e(f,t-4,t+2)-e(f,1235,1247))+10*bump(f,t,t+3,t+8)+(57*bump(f,430,441,447) if i==1 else 0)
 
 def ink(scope):
     def sign(name,sz,fg,bg,label,font='Sans',size=80):

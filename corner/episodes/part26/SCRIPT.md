@@ -44,17 +44,23 @@ One small white lotion bottle in a sea of charcoal foam. Gus finally looks in. T
 
 **G / charge** You’re gooning on company time?
 
-Marv hardly lifts his chin.
+Marv glances at the case. His eyebrows go up. He looks back at Gus.
 
-**M / reply** That’s your case.
+**M / reply** Hey, wait… isn’t that your case? Isn’t that your lotion?
 
-On his second word, the other side of the lid. GUS.
+On the first “your,” the side of the case facing Marv. GUS. Back to Marv for the second question.
 
-A beat. Gus goes about his business. He lifts the bottle. Marv peers round the lid. Even the little flip cap has its own bed. His eyes travel up to Gus. The bottle settles in. SNAP.
+A beat. Gus lifts the bottle. Marv peers round the lid. Even the little flip cap has its own bed. His eyes travel up to Gus.
+
+Gus slides the bottle back into the foam.
+
+**G / wellness** Corporate wellness.
+
+SNAP.
 
 INT. COUPE
 
-Marv sinks behind the wheel. 
+Marv sinks behind the wheel.
 
 EXT. STREET
 
@@ -62,4 +68,4 @@ NOPLNS. Foot on the brake. From inside, Gus is still explaining.
 
 **G / hours** Boss makes a dollar, I make a dime. That’s why I crank it on company time.
 
-The starter catches with “dime.” On “That’s why” the brake lights die and the coupe draws away into the city.
+The starter catches with “dime.” On “That’s why” the brake lights die and the coupe draws away into the city. The music comes in as the car moves.

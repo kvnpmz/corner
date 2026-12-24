@@ -1,17 +1,17 @@
-"""Corner sound stage. Brass up front, a quiet street, no score.
+"""Corner sound stage. Brass up front. The owner's music starts on the pull-off.
 Foley and motor adapted from the series' car and bus sound design (17, 18, 20)."""
 import numpy as np
 import sound
 from sound import filt, norm, rate, spf
 from cases import TICKS, BACK, CLICKS, SNAP
-from blocking import IGNITION, AWAY
+from blocking import IGNITION, AWAY, EXIT_TRACK
 TAU = 2*np.pi
 GAIN = 1.55
 
 
 def levels(event):
     name=event['id']
-    db={'charge':-17.2,'bet':-17.2,'reply':-18.5,'hours':-18.9}.get(name,-18.65)
+    db={'charge':-17.2,'bet':-17.2,'reply':-19.2,'wellness':-17.75,'hours':-18.9}.get(name,-18.65)
     return dict(db=db, pan=0. if name=='hours' else -.055 if event['speaker']=='M' else .044)
 
 
@@ -57,12 +57,15 @@ def design(session):
     def brush(frame,sec,db,hi=3550,pan=0):
         session.add('foley',rustle(rng,sec,245,hi),db=db,frame=frame,pan=pan,fade=.004)
 
-    t=np.arange(session.samples)/rate
+    # Keep the opening ambience and the original random sequence for the catches.
+    air_length=1429*spf
+    t=np.arange(air_length)/rate
     for side in [-1,1]:
         breeze=noise(rng,t,92,410)+.37*noise(rng,t,451,2380)+.063*noise(rng,t,2810,6500)
         air=breeze*(.95+.13*wave(t,.23+.05*side)+.055*wave(t,.61))
+        air=np.pad(air,(0,session.samples-air_length),mode='reflect')
         session.add('atmosphere',air,db=-41.2,pan=side*.57,fade=.061)
-    for f in [74,512,701,944]:
+    for f in [74,512,701,1036]:
         t=clock(2.78)
         body=noise(rng,t,62,306)+.25*noise(rng,t,440,1960)
         a=t/2.78
@@ -94,12 +97,12 @@ def design(session):
     brush(577,1.48,-38,1130)
     hit(625,182,.048,-30)
     hit(626,854,.02,-34)
-    brush(975,.79,-36)
-    hit(1003,368,.032,-32)
-    brush(1092,.8,-36)
-    hit(1115,229,.039,-29)
-    hit(1116,784,.016,-34)
-    brush(1139,.45,-36)
+    brush(1067,.79,-36)
+    hit(1095,368,.032,-32)
+    brush(1184,.8,-44,2070)
+    hit(1207,229,.039,-34)
+    hit(1208,784,.016,-39)
+    brush(1231,.45,-36)
     hit(SNAP,106,.073,-21)
     hit(SNAP,704,.038,-23,0,5500,150)
     hit(SNAP+1,1570,.015,-27)
@@ -121,7 +124,27 @@ def design(session):
     gain=np.interp(f,[IGNITION,IGNITION+8,IGNITION+12,IGNITION+28,AWAY-2,AWAY+14,AWAY+48,AWAY+83],
                     [.18,.59,1.57,.41,.4,.62,.51,.17])
     # Keep the first churn under the vowel, then let the motor bloom after the m.
-    gain*=np.interp(f,[1311,1315,1319,1321,1326,1396,1405,1411,1418,1429],
+    gain*=np.interp(f,[1403,1407,1411,1413,1418,1488,1497,1503,1510,1521],
                      [1.,.78,.35,.31,1.,1.,.46,.34,.95,1.])
     session.add('foley',(motor+grit)*gain,frame=IGNITION,db=-31.2,pan=.02,fade=.041)
     brush(AWAY,2.65,-42,1880)
+    pull_off(session)
+
+
+def pull_off(session):
+    """An unbroken stereo excerpt, ducked under the voice, then a short tail."""
+    from scipy.io import wavfile
+    hz,stereo=wavfile.read(EXIT_TRACK,mmap=True)
+    assert hz==rate and stereo.shape[1]==2 and stereo.dtype==np.int16
+    size=session.samples-AWAY*spf
+    start=round(8.88*rate)
+    excerpt=stereo[start:start+size].astype(float)/32768.
+    assert len(excerpt)==size
+    # Keep the motor's low register clear.
+    excerpt=filt(excerpt,135,'highpass')
+    # Preserve the first attack, leave space under the last word, then let
+    # the last beat through only when Gus has finished.
+    t=np.arange(size)/rate
+    gain=np.interp(t,[0,.11,1.18,1.52,2.,2.26,2.64,t[-1]],
+                     [.96,.78,.73,.49,.46,1.22,1.22,0])
+    session.add('music',excerpt*gain[:,None],frame=AWAY,db=-29.6,fade=.009)
