@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "title": "No Plans Today",
+  "end": 1510,
+  "actors": {
+    "M": {},
+    "G": {},
+    "F": {},
+    "C": {},
+    "D": {}
+  },
+  "cameras": {
+    "offer": [
+      -0.26,
+      1.53,
+      -1.27,
+      -0.404,
+      1.048,
+      0.428,
+      35
+    ],
+    "thanks": [
+      0.21,
+      1.54,
+      1.57,
+      -0.025,
+      0.926,
+      -0.54,
+      47
+    ],
+    "snap": [
+      0.04,
+      1.331,
+      -0.86,
+      -0.3,
+      1.217,
+      0.58,
+      24
+    ],
+    "fork": [
+      0.08,
+      1.38,
+      -0.87,
+      0.32,
+      1.08,
+      0.55,
+      33
+    ],
+    "pair": [
+      -0.38,
+      1.44,
+      1.54,
+      0.042,
+      0.965,
+      -0.55,
+      46
+    ],
+    "marv": [
+      0.08,
+      1.345,
+      0.9,
+      0.3,
+      1.106,
+      -0.54,
+      33.5
+    ],
+    "gus": [
+      -0.675,
+      1.31,
+      -0.23,
+      0.96,
+      1.103,
+      -0.014,
+      32
+    ],
+    "claire": [
+      -0.14,
+      1.355,
+      -0.8,
+      -0.29,
+      1.14,
+      0.56,
+      31
+    ],
+    "spud": [
+      -0.69,
+      1.45,
+      -0.59,
+      -0.51,
+      0.812,
+      -0.055,
+      23
+    ],
+    "close": [
+      0.035,
+      1.285,
+      0.663,
+      0.31,
+      1.235,
+      -0.548,
+      26
+    ],
+    "uncle": [
+      0.04,
+      1.31,
+      -0.7,
+      0.322,
+      1.227,
+      0.56,
+      24
+    ],
+    "jury": [
+      0.124,
+      1.453,
+      -1.68,
+      0,
+      1.04,
+      0.58,
+      43.5
+    ],
+    "plea": {
+      "from": [
+        -0.55,
+        1.32,
+        -0.386,
+        0.973,
+        1.083,
+        -0.067,
+        30
+      ],
+      "to": [
+        -0.38,
+        1.31,
+        -0.33,
+        0.973,
+        1.13,
+        -0.062,
+        28
+      ]
+    },
+    "plate": [
+      0.065,
+      1.44,
+      0.845,
+      0.275,
+      0.91,
+      -0.303,
+      27
+    ],
+    "idea": {
+      "from": [
+        0.164,
+        1.318,
+        0.713,
+        0.309,
+        1.102,
+        -0.518,
+        35
+      ],
+      "to": [
+        0.19,
+        1.3,
+        0.62,
+        0.328,
+        1.214,
+        -0.508,
+        29
+      ]
+    },
+    "reveal": "python"
+  },
+  "shots": [
+    {
+      "id": "offer",
+      "at": 0,
+      "visible": [
+        "C"
+      ],
+      "camera": "offer",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "thanks",
+      "at": 44,
+      "visible": [
+        "F",
+        "M"
+      ],
+      "camera": "thanks",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "snap",
+      "at": 92,
+      "visible": [
+        "C"
+      ],
+      "camera": "snap",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "fork",
+      "at": 204,
+      "visible": [
+        "D"
+      ],
+      "camera": "fork",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "pair",
+      "at": 244,
+      "visible": [
+        "F",
+        "M"
+      ],
+      "camera": "pair",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "marv",
+      "at": 280,
+      "visible": [
+        "M"
+      ],
+      "camera": "marv",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "dread",
+      "at": 316,
+      "visible": [
+        "G"
+      ],
+      "camera": "gus",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "like",
+      "at": 356,
+      "visible": [
+        "M"
+      ],
+      "camera": "marv",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "evidence",
+      "at": 406,
+      "visible": [
+        "F"
+      ],
+      "camera": "spud",
+      "set": "Christmas supper",
+      "subtitles": "high"
+    },
+    {
+      "id": "caught",
+      "at": 464,
+      "visible": [
+        "C"
+      ],
+      "camera": "claire",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "asked",
+      "at": 496,
+      "visible": [
+        "M"
+      ],
+      "camera": "close",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "soften",
+      "at": 575,
+      "visible": [
+        "D"
+      ],
+      "camera": "uncle",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "too",
+      "at": 648,
+      "visible": [
+        "M"
+      ],
+      "camera": "marv",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "all",
+      "at": 691,
+      "visible": [
+        "D",
+        "C"
+      ],
+      "camera": "jury",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "case",
+      "at": 742,
+      "visible": [
+        "M"
+      ],
+      "camera": "close",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "offended",
+      "at": 815,
+      "visible": [
+        "C"
+      ],
+      "camera": "snap",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "done",
+      "at": 869,
+      "visible": [
+        "G"
+      ],
+      "camera": "plea",
+      "set": "Christmas supper",
+      "subtitles": 1040
+    },
+    {
+      "id": "yield",
+      "at": 1022,
+      "visible": [
+        "M"
+      ],
+      "camera": "marv",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "nearly",
+      "at": 1081,
+      "visible": [
+        "M"
+      ],
+      "camera": "plate",
+      "set": "Christmas supper",
+      "subtitles": "high"
+    },
+    {
+      "id": "hang",
+      "at": 1122,
+      "visible": [
+        "M"
+      ],
+      "camera": "idea",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "no",
+      "at": 1261,
+      "visible": [
+        "G"
+      ],
+      "camera": "gus",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "guy",
+      "at": 1298,
+      "visible": [
+        "M"
+      ],
+      "camera": "close",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "hush",
+      "at": 1349,
+      "visible": [
+        "D",
+        "C"
+      ],
+      "camera": "jury",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "proud",
+      "at": 1382,
+      "visible": [
+        "M"
+      ],
+      "camera": "reveal",
+      "set": "Christmas supper",
+      "subtitles": 1035
+    },
+    {
+      "id": "pan",
+      "at": 1450,
+      "visible": [
+        "M"
+      ],
+      "camera": "reveal",
+      "set": "Christmas supper"
+    },
+    {
+      "id": "gift",
+      "at": 1461,
+      "visible": [],
+      "camera": "reveal",
+      "set": "Christmas supper"
+    }
+  ],
+  "actions": [],
+  "subtitles": {
+    "dinner": [
+      "You brought a hooker",
+      "to Christmas dinner, Marv."
+    ],
+    "case": [
+      "So why's everybody on my case",
+      "for bringing my hooker?"
+    ],
+    "tonight": [
+      "Don't do this tonight, Marv.",
+      "Eat your dinner."
+    ]
+  }
+}
