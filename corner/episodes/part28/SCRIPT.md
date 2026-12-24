@@ -34,6 +34,7 @@ His hand stops on its way up. His eyes move first.
 **M / hang** Hang on.
 **M / jesus** Jesus had dinner with prostitutes.
 **M / guy** Everybody loves that guy.
+**M / badguy** But when I do it, I'm the bad guy?
 
 A little private glow of satisfaction. He's thought of everything.
 

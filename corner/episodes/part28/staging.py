@@ -91,7 +91,7 @@ def pose(k,f):
         r=ry(d)
         a=hands.spec(p["P"]["wrist.R"],r@[-.56,-1,-.45],r@[.53,.41,.8],r@[.85,-.46,-.25],"hold")
         hands.repose(p,{"R":a})
-    p["arch"]=.45*ease(f,1379,1408) if k=="M" else 0
+    p["arch"]=.45*ease(f,1437,1466) if k=="M" else 0
     return furniture.hooks(p,table,chair)
 
 def details(k,m,p):

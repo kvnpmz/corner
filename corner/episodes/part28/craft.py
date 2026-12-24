@@ -13,12 +13,12 @@ SIGHTS = [
     ("C","F",[22,36,102],10),("F","C",[54,64,73],12),
     ("C","M",[126,139,155,178,197,844],10),
     ("D","F",[77,90,589,609],14),("D","M",[209,214,227,233,632],14),
-    ("G","M",[881,913,936,1004],11),("M","C",[267,370,506],10),
-    ("F","D",[686,695],12),("M","D",[630,656],12),("M","G",[1030,1146,1164],15),
+    ("G","M",[881,913,936,1004],11),("M","C",[267,370,506,1391,1407],10),
+    ("F","D",[686,695],12),("M","D",[630,656,1362,1367],12),("M","G",[1030,1146,1164],15),
     ("M",[.335,.78,-.305],[1067,1090,1108],13),
     ("M",[-.554,.836,-.178],[407,416],10)
 ]
-MATCH = [23,48,113,214,338,427,951,1114,1453,1466,1487]
+MATCH = [23,48,113,214,338,427,951,1114,1365,1395,1511,1524,1545]
 
 def check(play):
     import itertools
@@ -27,8 +27,8 @@ def check(play):
     from ensemble import hands
     from blocking import dish_z
     from directions import require
-    require(play.events[-1]["id"]=="stocking" and all(e["speaker"]!="F" for e in play.events),
-            "dialogue","the date is silent and the stocking must be last")
+    require([e["id"] for e in play.events[-4:]]==["jesus","guy","badguy","stocking"] and all(e["speaker"]!="F" for e in play.events),
+            "dialogue","keep Nell silent and Marv’s question between the comparison and the stocking")
     # The entire stocking, including the hook, sock and the full cuff.
     corners=np.array(list(itertools.product([1.384,1.734],[.64,1.283],[-1.732,-1.615],[1]))).T
     last=play.events[-1]["end"]
@@ -44,7 +44,7 @@ def check(play):
         for f in frames:
             v=hands.grip(play.pose(k,f),hand,[3])-[-.554,.793,dish_z(f)]
             require(abs(np.hypot(v[0],v[2])-.100)<.012 and abs(v[1])<.012, f, "lost the rim")
-    for f in range(1480,play.N):
+    for f in range(last+30,play.N):
         verts=np.array([[x,y,-1.637,1] for x in (1.403,1.637) for y in (1.036,1.166)]).T
         p=look.view(*play.lenses[f],9/16)[0]@verts
         ndc=p[:2]/p[3]

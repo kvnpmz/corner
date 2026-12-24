@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "No Plans Today",
-  "end": 1510,
+  "end": "line.stocking.end+60",
   "actors": {
     "M": {},
     "G": {},
@@ -427,7 +427,7 @@
     },
     {
       "id": "hush",
-      "at": 1358,
+      "at": "line.badguy.end+13",
       "visible": [
         "D",
         "C"
@@ -437,7 +437,7 @@
     },
     {
       "id": "proud",
-      "at": 1389,
+      "at": "line.stocking.start-16",
       "visible": [
         "M"
       ],
@@ -447,7 +447,7 @@
     },
     {
       "id": "pan",
-      "at": 1450,
+      "at": "line.stocking.end",
       "visible": [
         "M"
       ],
@@ -457,7 +457,7 @@
     },
     {
       "id": "gift",
-      "at": 1465,
+      "at": "line.stocking.end+15",
       "visible": [],
       "camera": "reveal",
       "set": "Christmas supper",
@@ -550,7 +550,7 @@
       "mblink9",
       "M",
       "blink",
-      1386,
+      1444,
       {
         "width": 1.79
       }
@@ -613,7 +613,7 @@
       "cblink6",
       "C",
       "blink",
-      1369,
+      1427,
       {
         "width": 1.79
       }
@@ -676,7 +676,7 @@
       "dblink4",
       "D",
       "blink",
-      1354,
+      1412,
       {
         "width": 1.79
       }
@@ -921,10 +921,10 @@
       }
     ],
     [
-      "mlean1425",
+      "mleanStocking",
       "M",
       "lean",
-      1425,
+      "line.stocking.start+20",
       {
         "strength": 1.23,
         "hold": 10
@@ -935,6 +935,15 @@
       "F",
       "blink",
       711
+    ],
+    [
+      "think",
+      "M",
+      "blink",
+      "line.badguy.start-6",
+      {
+        "width": 1.26
+      }
     ]
   ],
   "subtitles": {

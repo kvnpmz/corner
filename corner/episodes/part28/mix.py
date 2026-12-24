@@ -39,7 +39,7 @@ def design(s):
     t=np.arange(s.samples)/RATE
     air=.85*noise(s.samples,72,347)+.35*noise(s.samples,314,1560)
     s.add("atmosphere",air*(1+.13*np.sin(1.27*t)),db=-45,pan=.05,fade=.055)
-    for f in [23,88,94,261,335,486,601,614,746,875,1050,1072,1185,1278,1284,1367,1459,1481]:
+    for f in [23,88,94,261,335,486,601,614,746,875,1050,1072,1185,1278,1284,1425,1517,1539]:
         n=5740
         ember=noise(n,440,3860)*np.exp(-np.arange(n)/rng.uniform(275,1080))
         s.add("atmosphere",ember,frame=f,db=rng.uniform(-59,-53),pan=.34,fade=.002)
@@ -52,7 +52,7 @@ def design(s):
         china(f,db,size,pan)
     brush(212,.15,-33,74,312,-.23)
     for f,d,db in [(97,.27,-47),(256,.58,-45),(436,.67,-49),(698,.56,-49),
-                   (880,.78,-43),(1048,.8,-45),(1127,.4,-45),(1401,.71,-48)]:
+                   (880,.78,-43),(1048,.8,-45),(1127,.4,-45),(1459,.71,-48)]:
         brush(f,d,db,102,710)
     # The chair takes his weight as he nearly obeys.
     t=np.arange(22300)/RATE

@@ -154,6 +154,18 @@
       "pick": 0,
       "why": "Calm and level, as if that's settled it. Keep everybody together. Listener heard a smoother self-satisfied inflection here in both orders."
     },
+    "badguy": {
+      "gap": 11,
+      "direction": "Still thinking it through. He means himself on I. The unfairness only hits him on bad guy.",
+      "reads": [
+        "But when I do it, I'm the bad guy?",
+        "But when I do it... I'm the bad guy?",
+        "But when I do it, I'm the bad guy?!",
+        "But when I do it, I'm the bad guy?"
+      ],
+      "pick": 2,
+      "why": "A clear lift on I and bad guy. The listener preferred it to the level take in both orders. The slower reading split the vote. This one carries the thought through in one breath."
+    },
     "stocking": {
       "gap": 60,
       "direction": "Quietly delighted with himself, let us hear the article.",
