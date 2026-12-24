@@ -1,4 +1,10 @@
 # Part 26 • The Corner • Company Time
+Master • films/part26.mp4
+SHA-256 • 9af557080bba380c8082afbe38ff3a90afd6139e1aa057dc79dafacb6c3868ba
+Source commit • 4189ce4d6b527ca55bce03e3ca9f5ec78c3a58c5
+Script • ../archive/corner/part26/SCRIPT.md
+Frames • 1533 at 30 fps
+Duration • 0:51.100
 Story • Gus bets he can open Marv’s case in ten seconds. He catches Marv skipping numbers, beats the lock and finds one bottle of lotion in fitted foam. Gus accuses Marv of gooning on company time, and Marv asks if the case and lotion are both Gus’s.
 Cast • Marv (M, Pocket jean) and Gus (G, Pocket javert).
 Wardrobe • The agents wear NO PLANS TODAY shirts, black for Marv and white for Gus. Marv still wears his coiled earpiece.
