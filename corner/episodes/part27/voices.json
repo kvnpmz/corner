@@ -1,0 +1,180 @@
+{
+  "voices": {
+    "B": "Preston"
+  },
+  "lines": {
+    "signal": {
+      "at": 66,
+      "direction": "Dry and low. Agreeing the procedure.",
+      "reads": [
+        "Marv, you nod, I kick.",
+        "Marv. You nod, I kick.",
+        "Marv, you nod. I kick."
+      ],
+      "pick": 0,
+      "why": "The listener preferred the even, hushed rhythm to the long pause before kick in take 2."
+    },
+    "hang": {
+      "gap": 114,
+      "direction": "A small warning through the teeth.",
+      "reads": [
+        "Hang up. They'll hear you.",
+        "Hang up, they'll hear you."
+      ],
+      "pick": 0,
+      "why": "The full stop gives Gus a breath to check the door before the warning."
+    },
+    "second": {
+      "gap": 10,
+      "direction": "Hardly voiced. Be patient.",
+      "pick": 0,
+      "why": "Seventeen frames. A single breath, almost mouthed in the mix."
+    },
+    "son": {
+      "gap": 26,
+      "direction": "Confidential, waiting for the shock.",
+      "reads": [
+        "Listen, Bob. My son just told me he's gay.",
+        "Listen, Bob, my son just told me he's gay."
+      ],
+      "pick": 0,
+      "why": "The longer reading gives Listen, Bob its own beat. Both names and the whole thought transcribe."
+    },
+    "glad": {
+      "gap": 26,
+      "direction": "Quiet warmth.",
+      "pick": 0,
+      "why": "The softer of two similar lengths for the first sympathetic answer."
+    },
+    "dinner": {
+      "gap": 20,
+      "direction": "Here is the part he really wants to complain about.",
+      "reads": [
+        "He wants to bring his boyfriend to dinner.",
+        "He wants to bring his boyfriend... to dinner."
+      ],
+      "pick": 1,
+      "why": "The small hesitation makes dinner sound like the last straw."
+    },
+    "look": {
+      "gap": 23,
+      "direction": "Quiet insistence. Focus.",
+      "pick": 0,
+      "why": "One second, low and direct. Both transcribe alike."
+    },
+    "sunday": {
+      "gap": 28,
+      "direction": "Checking the date.",
+      "reads": [
+        "Sunday?",
+        "Sunday?"
+      ],
+      "pick": 0,
+      "why": "Clear single word with space for the answering nod."
+    },
+    "yes": {
+      "gap": 43,
+      "direction": "Yes for the phone, emphatic no for the door.",
+      "reads": [
+        "Yes, Sunday.",
+        "Yes. Sunday."
+      ],
+      "pick": 1,
+      "why": "Both words distinct with a break to shake his head. The short take reads as Yeah."
+    },
+    "nod": {
+      "gap": 35,
+      "direction": "Baffled and barely audible.",
+      "reads": [
+        "You nodded.",
+        "You nodded!"
+      ],
+      "pick": 0,
+      "why": "The less forceful, shorter protest comes straight out of the squeak."
+    },
+    "bob": {
+      "gap": 10,
+      "direction": "Hissed back like this is obvious.",
+      "reads": [
+        "I was nodding at Bob.",
+        "I was nodding at Bob!"
+      ],
+      "pick": 0,
+      "why": "Bob is intact and the lower level suits the whispered argument."
+    },
+    "eyes": {
+      "gap": 7,
+      "direction": "The words nearly get away from him.",
+      "reads": [
+        "You were looking right at me.",
+        "You were looking right at me!"
+      ],
+      "pick": 0,
+      "why": "The full sentence transcribes cleanly and stays hushed."
+    },
+    "eat": {
+      "gap": 35,
+      "direction": "A simple, practical suggestion.",
+      "pick": 0,
+      "why": "One practical thought. The measured level brings it forward after the argument."
+    },
+    "heard": {
+      "gap": 52,
+      "direction": "The air runs out. Smallest whisper yet.",
+      "reads": [
+        "They heard us, Marv.",
+        "They heard us, Marv!",
+        "They heard us... Marv."
+      ],
+      "pick": 0,
+      "why": "The listener heard the correct words and preferred the softer delivery for this last warning."
+    },
+    "okay": {
+      "gap": 33,
+      "direction": "Gus might as well not be there.",
+      "pick": 0,
+      "why": "Quick question in disbelief. Both takes the same length."
+    },
+    "course": {
+      "gap": 25,
+      "direction": "Genuinely puzzled.",
+      "reads": [
+        "Of course I am.",
+        "Of course I am!"
+      ],
+      "pick": 0,
+      "why": "Lower energy, matter of fact, without an exclamation."
+    },
+    "accept": {
+      "gap": 58,
+      "direction": "A decision. Quiet, completely sure.",
+      "reads": [
+        "I won't accept him, Bob.",
+        "I won't accept him, Bob!"
+      ],
+      "pick": 0,
+      "why": "A flat decision with a distinct Bob, without shouting."
+    },
+    "people": {
+      "gap": 18,
+      "direction": "A last appeal, slightly wounded.",
+      "reads": [
+        "I thought you of all people would understand.",
+        "I thought you, of all people, would understand."
+      ],
+      "pick": 1,
+      "why": "The commas leave space around of all people for the appeal."
+    },
+    "answer": {
+      "gap": 36,
+      "direction": "One level statement of fact. No wink.",
+      "reads": [
+        "Marv, I'm your husband.",
+        "Marv. I'm your husband.",
+        "Marv... I'm your husband."
+      ],
+      "pick": 0,
+      "why": "Listener in both orders picked this over take 1 for the final d. A distinct Marv and a low, level pitch."
+    }
+  }
+}

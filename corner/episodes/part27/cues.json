@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "title": "When I Nod",
+  "end": "line.answer.end",
+  "actors": {
+    "M": {},
+    "G": {},
+    "B": {}
+  },
+  "cameras": {
+    "plate": {
+      "from": [0.08, 0.48, 0.69, 0, 0.62, -0.69, 39],
+      "to": [-0.21, 0.56, 2.76, 0.18, 0.91, -0.37, 40]
+    },
+    "door": [-1.34, 1.55, 3.18, 0.25, 1.06, 0, 38],
+    "gus": [-0.56, 1.54, 1.56, 0.32, 1.445, 0.11, 32],
+    "hip": [-0.32, 0.98, 1.39, -0.655, 1.046, 0.194, 33],
+    "hand": [-0.08, 1.64, 1.15, 0.3, 1.6, 0.14, 28],
+    "black": [0.04, 1.47, 1.53, -0.3, 1.47, 0.13, 34],
+    "tight": [0.11, 1.63, 1.48, -0.298, 1.61, 0.155, 26.5],
+    "wait": [-0.305, 1.76, 1.02, 0.3, 1.671, 0.15, 23.8],
+    "pair": [0, 1.693, 2.04, 0.01, 1.435, 0.099, 40.5],
+    "lift": [-0.04, 0.62, 1.99, 0.619, 0.59, 0.076, 41],
+    "abort": [0.08, 0.41, 1.795, 0.671, 0.527, 0.101, 40],
+    "bob": [-0.16, 1.54, 1.5, 0, 1.445, 0.11, 35],
+    "bobHead": [-0.22, 1.73, 1.135, 0.007, 1.653, 0.13, 26],
+    "turn": [0.12, 1.23, 0.755, 1.04, 1.026, 0.26, 25],
+    "pull": [0.05, 1.69, 1.55, 0.014, 1.44, 0.15, 48],
+    "alarm": [-0.28, 1.73, 1.02, 0.31, 1.665, 0.15, 24],
+    "appeal": {
+      "from": [0.36, 1.61, 1.46, -0.295, 1.59, 0.12, 26],
+      "to": [0.22, 1.664, 1.14, -0.32, 1.651, 0.14, 24]
+    }
+  },
+  "shots": [
+    { "id": "rush", "at": 0, "visible": [ "M", "G" ], "camera": "plate", "set": "street" },
+    { "id": "landing", "at": 54, "visible": [ "M", "G" ], "camera": "door", "set": "hall", "subtitles": 1040 },
+    { "id": "plan", "at": 84, "visible": [ "G" ], "camera": "gus", "set": "hall" },
+    { "id": "draw", "at": 165, "visible": [ "M" ], "camera": "hip", "set": "hall" },
+    { "id": "quiet", "at": 213, "visible": [ "G" ], "camera": "hand", "set": "hall" },
+    { "id": "answering", "at": 241, "visible": [ "M" ], "camera": "black", "set": "hall" },
+    { "id": "warning", "at": 281, "visible": [ "G" ], "camera": "wait", "set": "hall" },
+    { "id": "brush", "at": 346, "visible": [ "M" ], "camera": "black", "set": "hall" },
+    { "id": "confide", "at": 399, "visible": [ "M" ], "camera": "tight", "set": "hall" },
+    { "id": "welcome", "at": 488, "visible": [ "B" ], "camera": "bob", "set": "room" },
+    { "id": "invitation", "at": 550, "visible": [ "M" ], "camera": "black", "set": "hall" },
+    { "id": "insist", "at": 629, "visible": [ "G" ], "camera": "alarm", "set": "hall" },
+    { "id": "signal", "at": 666, "visible": [ "M", "G" ], "camera": "pair", "set": "hall" },
+    { "id": "knee", "at": 746, "visible": [ "G" ], "camera": "lift", "set": "hall" },
+    { "id": "shake", "at": 766, "visible": [ "M" ], "camera": "tight", "set": "hall" },
+    { "id": "brake", "at": 807, "visible": [ "G" ], "camera": "abort", "set": "hall" },
+    { "id": "blame", "at": 844, "visible": [ "G" ], "camera": "gus", "set": "hall" },
+    { "id": "excuse", "at": 881, "visible": [ "M" ], "camera": "tight", "set": "hall" },
+    { "id": "stare", "at": 920, "visible": [ "G" ], "camera": "wait", "set": "hall" },
+    { "id": "menu", "at": 995, "visible": [ "B" ], "camera": "bob", "set": "room" },
+    { "id": "approach", "at": 1056, "visible": [], "camera": "turn", "set": "hall" },
+    { "id": "grab", "at": 1082, "visible": [ "M", "G" ], "camera": "pull", "set": "hall" },
+    { "id": "panic", "at": 1110, "visible": [ "G" ], "camera": "alarm", "set": "hall" },
+    { "id": "slip", "at": 1142, "visible": [ "M", "G" ], "camera": "pull", "set": "hall" },
+    { "id": "really", "at": 1169, "visible": [ "M" ], "camera": "tight", "set": "hall" },
+    { "id": "course", "at": 1216, "visible": [ "B" ], "camera": "bobHead", "set": "room" },
+    { "id": "latch", "at": 1252, "visible": [], "camera": "turn", "set": "hall" },
+    { "id": "frozen", "at": 1282, "visible": [ "G" ], "camera": "alarm", "set": "hall" },
+    { "id": "plea", "at": 1303, "visible": [ "M" ], "camera": "appeal", "set": "hall" },
+    { "id": "husband", "at": 1436, "visible": [ "B" ], "camera": "bobHead", "set": "room" }
+  ],
+  "actions": [
+    [
+      "lidG118",
+      "G",
+      "blink",
+      118
+    ],
+    [
+      "lidG240",
+      "G",
+      "blink",
+      240
+    ],
+    [
+      "lidG312",
+      "G",
+      "blink",
+      312
+    ],
+    [
+      "lidG634",
+      "G",
+      "blink",
+      634
+    ],
+    [
+      "lidG821",
+      "G",
+      "blink",
+      821
+    ],
+    [
+      "lidG874",
+      "G",
+      "blink",
+      874
+    ],
+    [
+      "lidG963",
+      "G",
+      "blink",
+      963
+    ],
+    [
+      "lidG1145",
+      "G",
+      "blink",
+      1145
+    ],
+    [
+      "lidG1270",
+      "G",
+      "blink",
+      1270
+    ],
+    [
+      "lidM155",
+      "M",
+      "blink",
+      155
+    ],
+    [
+      "lidM268",
+      "M",
+      "blink",
+      268
+    ],
+    [
+      "lidM386",
+      "M",
+      "blink",
+      386
+    ],
+    [
+      "lidM436",
+      "M",
+      "blink",
+      436
+    ],
+    [
+      "lidM580",
+      "M",
+      "blink",
+      580
+    ],
+    [
+      "lidM660",
+      "M",
+      "blink",
+      660
+    ],
+    [
+      "lidM805",
+      "M",
+      "blink",
+      805
+    ],
+    [
+      "lidM889",
+      "M",
+      "blink",
+      889
+    ],
+    [
+      "lidM1156",
+      "M",
+      "blink",
+      1156
+    ],
+    [
+      "lidM1217",
+      "M",
+      "blink",
+      1217
+    ],
+    [
+      "lidM1329",
+      "M",
+      "blink",
+      1329
+    ],
+    [
+      "lidM1390",
+      "M",
+      "blink",
+      1390
+    ],
+    [
+      "lidB500",
+      "B",
+      "blink",
+      500
+    ],
+    [
+      "lidB1023",
+      "B",
+      "blink",
+      1023
+    ],
+    [
+      "lidB1221",
+      "B",
+      "blink",
+      1221
+    ],
+    [
+      "lidB1444",
+      "B",
+      "blink",
+      1444
+    ]
+  ],
+  "subtitles": {
+    "answer": [
+      "Marv,",
+      "I'm your husband."
+    ],
+    "signal": [
+      "Marv,",
+      "you nod,",
+      "I kick."
+    ],
+    "son": [
+      "Listen, Bob.",
+      "My son just told me he's gay."
+    ],
+    "yes": [
+      "Yes,",
+      "Sunday."
+    ],
+    "people": [
+      "I thought you of all people",
+      "would understand."
+    ]
+  }
+}
