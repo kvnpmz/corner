@@ -27,7 +27,7 @@ Every film stands alone. Don't look for something to continue from an earlier on
 
 1. Read [PROMPT_TEMPLATE.md](PROMPT_TEMPLATE.md) and [Making a good Corner film](FILMMAKING.md).
 2. Look up only what this story needs. Make sure that every song, clip, prop or earlier film you name really exists. [Release history](history/README.md) says where old scripts are.
-3. If a line has a risky word in it, spend a minute hearing whether the voice can say it. `/workspace/tools/pocket-tts/say jean "Line" /tmp/line.wav` makes it in Marv's voice, with `javert` for Gus, and `/workspace/tools/parakeet/hear /tmp/line.wav` writes down what a listener would hear.
+3. If a line has a risky word in it, spend a minute hearing whether the voice can say it. `/workspace/tools/pocket-tts/say jean "Line" /tmp/line.wav` makes it in Marv's voice, with `javert` for Gus, and `/workspace/tools/parakeet/hear /tmp/line.wav` writes down the words it recognises. It makes mistakes of its own, so put a doubtful word under Unresolved instead of dropping the line.
 4. Write the "## This film" section to a scratch file, with the five parts the template shows. Keep the owner's exact words for whatever they fixed. Leave out rules and commands from the other guides.
 5. Save it with `/workspace/venv/bin/corner prompt save N /tmp/film.md --title "The title"`. Corner adds the shared instructions, checks for gaps and puts the brief in `episodes/partN/PROMPT.md`. Fix whatever it reports. If that episode already has a brief, ask the owner before you replace it with `--replace SHA`.
 
