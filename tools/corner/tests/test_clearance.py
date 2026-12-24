@@ -118,6 +118,10 @@ class Sweep(unittest.TestCase):
         self.assertEqual(report["figures"]["M"]["frames"], 3)
         self.assertEqual(report["pairs"], 6)
         self.assertEqual(report["skipped"], {"P": "no ensemble costume maps"})
+        self.assertEqual(report["visible"], {"F": [[0, 5]], "M": [[1, 1], [3, 3], [5, 5]]})
+        self.assertEqual(report["figures"]["M"]["on"], [[1, 1], [3, 3], [5, 5]])
+        self.assertEqual(report["declared"], [dict(first="M hand", second="wall", on=[[0, 5]], allow=[0, 0])])
+        self.assertEqual(report["floor"], 0)
         lines = check.findings(report)
         self.assertEqual(len(lines), 4, lines)
         self.assertRegex(lines[0], r"^frames 1-2: M hand and wall overlap 3.0 mm, \d+ edge crossings, deepest at")
@@ -148,7 +152,8 @@ class Sweep(unittest.TestCase):
         two = check.sweep(play, crossings=poke, processes=2)
         self.assertEqual(two["workers"], 2)
         self.assertEqual(one["problems"], two["problems"])
-        self.assertEqual(one["figures"], two["figures"])
+        for key in ("figures", "visible", "declared"):
+            self.assertEqual(one[key], two[key])
         self.assertEqual(check.findings(one), check.findings(two))
 
     def test_a_declared_grip_fails_only_past_its_allowance(self):
@@ -162,6 +167,18 @@ class Sweep(unittest.TestCase):
         self.assertEqual(len(lines), 1, lines)
         self.assertRegex(lines[0], r"^frame 1: M hand and glass overlap 6.0 mm, \d+ edge crossings, deepest at "
                                    r"\(.+\), over the 4.0 mm allowed$")
+
+    def test_a_flickering_contact_is_one_case_with_every_stretch(self):
+        def flicker(f, people):
+            depth = {0: 0.002, 2: 0.005, 3: 0.003}.get(f, -0.001)
+            yield "M hand", box([0.55 - depth, 0, 0], [0.1, 0.1, 0.1]), "glass", box([0, 0, 0], [1, 1, 1])
+
+        report = check.sweep(studio(frames=6), crossings=flicker, processes=1)
+        self.assertEqual(len(check.findings(report)), 2)
+        case, = check.cases(report)
+        self.assertEqual((case["on"], case["worst"]), ([[0, 0], [2, 3]], 2))
+        self.assertAlmostEqual(case["value"], 0.005, places=6)
+        self.assertRegex(case["text"], r"^frames 0-3: M hand and glass overlap 5.0 mm, .+, worst at 2, in 2 stretches$")
 
     def test_empty_declared_mesh_is_a_problem(self):
         def none(f, people):
@@ -202,6 +219,24 @@ class Gates(unittest.TestCase):
         self.assertIn("PASS clearance 9 figure frames over 6 frames", self.out.getvalue())
         render_cut.clearance()
         self.assertEqual(self.out.getvalue().count("PASS clearance"), 2)
+        self.assertNotIn("WARN", self.out.getvalue())
+
+    def test_people_nobody_measures_need_a_reason_or_a_test_that_runs(self):
+        play = studio()
+        for row in play.cut:
+            row["visible"].append("P")
+        play.person = (lambda real: lambda k, f: (None, None) if k == "P" else real(k, f))(play.person)
+        production.clearance(play)
+        self.assertIn("WARN P is on screen and nothing measures their feet and seams.", self.out.getvalue())
+        self.craft.UNAUDITED = {"P": "see test_pipe.py"}
+        production.clearance(play)
+        self.assertIn("WARN craft.UNAUDITED leaves P to test_pipe, and there is no test_pipe.py", self.out.getvalue())
+        Path("episodes/part18/test_pipe.py").touch()
+        self.out.truncate(0)
+        production.clearance(play)
+        self.craft.UNAUDITED = {"P": "a hologram without feet"}
+        production.clearance(play)
+        self.assertNotIn("WARN", self.out.getvalue())
 
     def test_production_gates_fail_with_frames_meshes_and_depth(self):
         self.craft.crossings = poke

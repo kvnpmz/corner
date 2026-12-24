@@ -185,8 +185,11 @@ def sightlines(play, craft, face):
             a = face(actor, f)
             b = face(target, f)["centre"] if isinstance(target, str) else np.asarray(target)
             angle = sightline(a, b)
-            require(angle < limit, (actor, f), f"sightline error {angle:.2f} degrees, limit {limit}")
-            sights.append(dict(frame=f, actor=actor, angle=angle, eye=a["centre"].tolist(), target=b.tolist()))
+            at = target if isinstance(target, str) else "a fixed point"
+            require(angle < limit, f"frame {f}",
+                    f"{actor} looks past {at}, sightline error {angle:.2f} degrees, limit {limit}")
+            sights.append(dict(frame=f, actor=actor, at=at, limit=limit, angle=angle,
+                               eye=a["centre"].tolist(), target=b.tolist()))
     return sights
 
 
@@ -237,11 +240,12 @@ def early(play, craft, track):
 
     sightlines(play, craft, face)
     warnings = []
+    stills = f"See corner direct {CHECKS.parent.name.removeprefix('part')} rehearse"
     hidden = getattr(craft, "HIDDEN", {})
     for row in covered(play, track, face, hidden):
         cure = (f'Put "subtitles": {row["place"]} on that shot in cues.json.' if row["place"]
                 else "No height is free of faces in that shot.")
-        message = f"a subtitle covers {row['actor']}'s face in {row['shot']}, frame {row['frame']}. {cure}"
+        message = f"a subtitle covers {row['actor']}'s face in {row['shot']}. {cure} {stills} {row['frame']}"
         print("WARN", message, flush=True)
         warnings.append(message)
     principals = getattr(craft, "PRINCIPAL", {})
@@ -278,7 +282,8 @@ def early(play, craft, track):
         try:
             eye_stats({key: rows}, craft, complete=False)
         except (ValueError, AssertionError) as exc:
-            message = f"{key} sampled eyes: {exc}"
+            shown = ",".join(str(rows[i][0]) for i in sorted({0, len(rows) // 2, len(rows) - 1}))
+            message = f"{principal}'s eyes in {key}: {str(exc).removeprefix(f'{key}: ')}. {stills} {shown}"
             print("WARN", message, flush=True)
             warnings.append(message)
     return warnings
@@ -370,7 +375,7 @@ def review(play, movie, audio):
             )
     traces = {e["id"]: [] for e in play.events}
     track, letters, under, behind = subtitles.load(current()), {}, set(), set()
-    matched, samples, seen, fresh = {}, {}, {}, {}
+    matched, samples, seen, fresh, watched = {}, {}, {}, {}, {}
     mouths, pairs, comparison = [], [], []
     rms = np.sqrt((audio.mean(1).astype(float).reshape(-1, 1600) ** 2).mean(1))
     detail = (current() / "work/detail")
@@ -410,6 +415,7 @@ def review(play, movie, audio):
         k = principals.get(key, cast[0] if len(cast) == 1 else None)
         if k:
             require(k in cast, key, "principal not visible")
+            watched[key] = k
             if any(track.covers(f, box) for box in sockets(lens, face(k, f))):
                 behind.add(key)
             else:
@@ -469,7 +475,9 @@ def review(play, movie, audio):
             columns=["frame", "talk", "decodedRMS", "darkPixels"],
         ),
         eyes=dict(shots=eye_stats({k: v for k, v in samples.items() if k not in behind}, craft),
-                  measurements=samples, covered=sorted(behind)),
+                  measurements=samples, covered=sorted(behind), watched=watched,
+                  unwatched={s["id"]: list(s["visible"]) for s in play.shots
+                             if s["visible"] and s["id"] not in hidden and s["id"] not in watched}),
         subtitles=dict(cues=[dict(start=c["start"], end=c["end"], text=c["text"], box=c["box"],
                                   contrast=round(letters[i], 1)) for i, c in enumerate(track.cues)]),
         matched=dict(frames=matched, fastest=fast, edges=sorted(edges), still=stood),

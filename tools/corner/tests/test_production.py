@@ -406,7 +406,8 @@ class Studio(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "outside view"):
                 screening.early(play, self.craft, screening.subtitles.Track([], []))
         with patch.object(screening, "project", return_value=(200,300)):
-            self.assertIn("rail sampled eyes", screening.early(play, self.craft, screening.subtitles.Track([], []))[0])
+            warning, = screening.early(play, self.craft, screening.subtitles.Track([], []))
+            self.assertRegex(warning, r"^G's eyes in rail: .+\. See corner direct \d+ rehearse [\d,]+$")
 
     def test_eye_and_pose_coverage(self):
         good = [[f, 0, 110, 10, 24, 20, 20] for f in range(8)]

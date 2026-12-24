@@ -3,7 +3,8 @@
 standard  forced video_check normal and deep, exactly as corner-release runs them for
           this episode, then the standard scripts ([verify] standard_tests) that exist.
 episode   the episode's other next/test_*.py files, then the reviews its release
-          config declares, run on next/candidate.mp4.
+          config declares, run on next/candidate.mp4. A test under any other name or
+          in another folder never runs, and strays names it.
 release   the read-only release preflight, then the release engine check on the
           candidate with the live engine.
 
@@ -13,12 +14,15 @@ Episodes can extend the required shared checks with tests and additional reviews
 
 from .config import Layout
 
+import ast
 from pathlib import Path
+import re
 
 from . import preflight as preflight_mod
 from .errors import CornerError, UsageError
 
 GROUPS = ('standard', 'episode', 'release')
+HOOKS = ('check', 'check_stems', 'crossings', 'floor', 'review', 'landmarks', 'check_eyes', 'check_mouth')
 
 
 def parse_groups(text):
@@ -42,6 +46,32 @@ def _fill(template, values):
     for key, value in values.items():
         text = text.replace('{' + key + '}', str(value))
     return text
+
+
+def own(folder):
+    """The film's own checks as they really run: its tests, its rule files and its craft.py hooks."""
+    craft, hooks = folder/'craft.py', []
+    if craft.is_file():
+        try:
+            names = {node.name for node in ast.parse(craft.read_bytes()).body if isinstance(node, ast.FunctionDef)}
+            hooks = [name for name in HOOKS if name in names]
+        except (SyntaxError, ValueError):
+            pass
+    return dict(tests=sorted(path.stem for path in folder.glob('test_*.py')),
+                rules=[name for name in ('preflight.py', 'gates.py') if (folder/name).is_file()], hooks=hooks)
+
+
+def strays(folder):
+    """One line for each file that is named like a test and that no check ever runs."""
+    lines = []
+    for path in sorted(p for where in ('*.py', 'tests/**/*.py', 'test/**/*.py', 'checks/*.py') for p in folder.glob(where)):
+        name = path.relative_to(folder).as_posix()
+        word = re.fullmatch(r'(?:tests?_?)?(.*?)(?:_?tests?)?', path.stem)[1]
+        if not re.fullmatch(r'tests?(?:_.*)?|.*_tests?', path.stem) or name == path.name and name.startswith('test_'):
+            continue
+        lines.append(f'{name} looks like a test and never runs. To run it, call it test_{word or "scene"}.py '
+                     'and put it beside craft.py.')
+    return lines
 
 
 def build(cfg, root, n, groups, *, candidate_build=False):

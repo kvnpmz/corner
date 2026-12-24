@@ -12,7 +12,8 @@ DATA = dict(
     packet=1, episode=26, title='Late Bus',
     candidate=dict(path='episodes/part26/candidate.mp4', sha256=SHA, bytes=9, frames=1530, seconds=51.0, shots=18, lines=14),
     evidence=dict(path='episodes/part26/checks/evidence-index.json', sha256='c'*64, verified='2026-12-24T09:00:00Z',
-                  passed=['engine-check'], skipped={'smoke': 'absent'}, own=['test_bus']),
+                  passed=['engine-check', 'test_cat'], skipped={'smoke': 'absent'},
+                  own=dict(tests=['test_bus', 'test_cat'], rules=['preflight.py'], hooks=['crossings'])),
     measurements=dict(LUFS=-15.6, dBTP=-2.0, max_lag_samples=0, min_correlation=.9999),
     warnings=[dict(check='engine-check', message='shot wide holds still for 40 frames')],
     speech=[dict(id='burn', text='Feel the burn!', heard='Feel the bird.', reasons=['transcript differs'])],
@@ -22,9 +23,18 @@ DATA = dict(
                   removed_tail=0, ranges=[[3, 15]], previous_frames=1530, audio_changed=True),
     coverage=dict(matched=[0, 15, 1529], held=[dict(shot='wide', start=40, end=90, why='nobody answers.')],
                   still=[dict(shot='wide', start=42, end=88, compared=[42, 87], sceneChange=.2)], subtitles=16, poses=8,
-                  eyes={'wide': 40}, lips={'burn': 9}, unseen_faces={'street': 'Too far.'}, covered_lips=['okay'],
-                  covered_eyes=['vent'], offscreen_lines=['ooh'], sight_targets=0,
-                  clearance=dict(frames=1530, pairs=60, figures={'M': 1500}, not_measured={'cat': 'test_cat.py'})))
+                  eyes=[dict(shot='wide', who='M', frames=40)], unwatched_eyes={'home': ['M', 'G']},
+                  lips={'burn': 9}, unseen_faces={'street': 'Too far.'}, covered_lips=['okay'],
+                  covered_eyes=['vent'], offscreen_lines=['ooh'],
+                  sights=[dict(actor='G', at='M', frames=[12, 20], worst=5.2, limit=8)],
+                  clearance=dict(frames=1530, floor='function', figures={'M': [[0, 1400], [1430, 1529]]},
+                                 pairs=[dict(first='G hand', second='mug', on=[[12, 40]], allow=[.004, .004])],
+                                 not_measured={'cat': 'see test_cat.py', 'dog': 'test_dog covers it.'})),
+    history=dict(rounds=3, settled=[
+        dict(first=1, last=2, cut='e'*64, commit='f'*40, movie=None, how='The pair is still checked and clear now.',
+             what='frames 12-40: G hand and mug overlap 9.0 mm, worst at 27'),
+        dict(first=3, last=3, cut='e'*64, commit='f'*40, movie=OLD, how='That check passes now.',
+             what='engine-check: large_changes')]))
 
 
 class PageTests(unittest.TestCase):
@@ -34,7 +44,8 @@ class PageTests(unittest.TestCase):
         self.assertIn(SHA, parts['The movie'])
         self.assertIn('1530 frames, 51.000 seconds', parts['The movie'])
         self.assertIn('Not run: smoke (absent)', parts['Checks'])
-        self.assertIn('own tests: test_bus', parts['Checks'])
+        self.assertIn('This film adds its own tests test_bus, test_cat, rule files preflight.py, '
+                      'hooks in craft.py crossings.', parts['Checks'])
         self.assertIn('Beside Part 24, the nearest earlier release: loudness -0.7.', parts['Beside other cuts'])
         self.assertIn('12 frames differ in shots wide, the sound changed', parts['Beside other cuts'])
         self.assertIn('engine-check: shot wide holds still', parts['Still open'])
@@ -43,18 +54,32 @@ class PageTests(unittest.TestCase):
         self.assertIn('wide holds still on purpose from frame 40 to 90: nobody answers.\n', looked)
         self.assertIn('Still stretches compared with fresh renders, which are just as still: wide 42 to 88.', looked)
         self.assertIn('All 16 subtitles were read back from the movie on every one of their frames.', looked)
+        self.assertIn('Eyes were measured in wide (M, 40 frames).', looked)
+        self.assertIn('G looks at M, at most 5.2 degrees off with 8 allowed, on frames 12, 20.', looked)
+        self.assertIn('ground from craft.floor: M (frames 0 to 1400, 1430 to 1529).', looked)
+        self.assertIn('G hand and mug (frames 12 to 40, up to 4 mm allowed).', looked)
         gaps = parts['What they did not']
         for says in ('street: Too far.', 'Lips behind a subtitle, so not compared: okay.',
                      'Eyes behind a subtitle, so not measured: vent.', 'Spoken off screen, so no lips to compare: ooh.',
- 'cat was left out of the clipping check: test_cat.py', 'No sight targets',
+                     'cat was left out of the check of feet and seams: see test_cat.py. test_cat passed on this movie.',
+                     'dog was left out of the check of feet and seams: test_dog covers it. test_dog did not run.',
+                     'Nobody\'s eyes were measured in home, which shows M and G.',
                      'judgments. No check makes them'):
             self.assertIn(says, gaps)
+        earlier = parts['Found earlier and settled since']
+        self.assertIn('On record: 3 rounds of checks.', earlier)
+        self.assertIn('Rounds 1 to 2, commit fffffff: frames 12-40: G hand and mug overlap 9.0 mm, worst at 27. '
+                      'The pair is still checked and clear now.', earlier)
+        self.assertIn('Round 3, movie bbbbbbbbbbbb: engine-check: large_changes. That check passes now.', earlier)
 
     def test_page_says_so_when_there_is_nothing_to_compare(self):
-        page = packet.render(DATA | dict(previous=None, warnings=[], speech=[], comparison=dict(
-            part=None, why='no released film has comparable measurements', passed_over=[])))
+        bare = dict(DATA['coverage'], sights=[], clearance=dict(DATA['coverage']['clearance'], pairs=[], floor=0.0))
+        page = packet.render(DATA | dict(previous=None, warnings=[], speech=[], coverage=bare, comparison=dict(
+            part=None, why='no released film has comparable measurements', passed_over=[]),
+            history=dict(rounds=1, settled=[]), evidence=dict(DATA['evidence'], own=dict(tests=[], rules=[], hooks=[]))))
         for says in ('No released film to compare with', 'No earlier candidate was kept', 'left no warnings',
-                     'nothing to question'):
+                     'nothing to question', 'No sight targets were declared', 'No pairs were declared',
+                     'ground at 0 m', 'adds no checks of its own', 'found anything that is gone now'):
             self.assertIn(says, page)
 
 

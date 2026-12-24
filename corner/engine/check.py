@@ -24,8 +24,10 @@ FPS, RATE = 30, 48000
 STEP = RATE // FPS
 FROZEN = 3 * stillness.VISIBLE
 MEANING = dict(
-    near_freeze_ranges="the camera is directed to move but the picture never changes in frames",
-    unexpected_duplicates="the camera is directed to move but these frames repeat the one before",
+    suspect_exposure="the picture is almost flat, or mostly crushed to black or white",
+    unexpected_duplicates="the camera is directed to move and the picture repeats the frame before",
+    near_freeze_ranges="the camera is directed to move and the picture never changes",
+    large_changes="the picture jumps inside a shot",
 )
 
 
@@ -339,13 +341,37 @@ def quiet(o, runs, images, duplicates):
     return frozen, repeats, unexplained
 
 
+def see(o, frames):
+    """The command that shows these frames, a list of numbers or a (start, end) stretch."""
+    if isinstance(frames, tuple):
+        a, b = frames
+        shown = f"{a}:{b}:{max(1, -(-(b - a) // 12))}"
+    else:
+        shown = ",".join(map(str, frames[:12]))
+    movie = f" --movie {o.movie.resolve().relative_to(o.root.resolve())}" if o.draft else ""
+    return f"See corner review {o.ep.removeprefix('part')} --frames {shown} --sheet{movie}"
+
+
 def notice(o, row):
     """One warning a filmmaker can act on: what, where, and how to look at it."""
     a, b = row["start"], row["end"]
-    movie = f" --movie {o.movie.resolve().relative_to(o.root.resolve())}" if o.draft else ""
     return (f"WARN {row['shot']} stands still for {(b - a) / FPS:.1f} s, frames {a} to {b}. "
-            'If that is meant, give the shot a "hold" reason. '
-            f"See corner review {o.ep.removeprefix('part')} --frames {a}:{b}:{max(1, -(-(b - a) // 12))} --sheet{movie}")
+            f'If that is meant, give the shot a "hold" reason. {see(o, (a, b))}')
+
+
+def pictured(o, key, found):
+    """A failed picture check in words, its frames, and the command that shows them."""
+    if key == "near_freeze_ranges":
+        runs, look = found, tuple(found[0])
+    else:
+        mask = np.zeros(o.count + 1, dtype=bool)
+        mask[found] = True
+        runs = spans(mask)
+        look = tuple(runs[0]) if key == "suspect_exposure" else sorted(
+            {f for frame in found[:6] for f in (frame - 1, frame) if f >= 0})
+    shown = ", ".join(f"{a} to {b - 1}" if b - a > 1 else str(a) for a, b in runs[:4])
+    more = f" and {len(runs) - 4} more places" if len(runs) > 4 else ""
+    return f"{MEANING[key]}, frames {shown}{more}. {see(o, look)}"
 
 
 def picture(o, seen, hashes):
@@ -452,7 +478,7 @@ def verify(o):
         elif failure == "PCM to AAC synchronization":
             detail = results["sync_windows"]
         else:
-            detail = " ".join(filter(None, (MEANING.get(failure), str(results[failure]))))
+            detail = pictured(o, failure, results[failure])
         print("FAIL", failure, detail, flush=True)
     require(not failures, f"Inspect {report} for {failures}")
 

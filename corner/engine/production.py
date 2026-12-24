@@ -3,6 +3,7 @@
 from cornerctl.slot_guard import current
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -57,30 +58,43 @@ def gates(play):
     print("PASS subtitles, dialogue, float32 stems, exact premix and PCM24", report["cues"])
 
 
+def unexplained(report, reasons):
+    """People on screen whom nothing measured, unless craft.py says why or names a test that runs."""
+    lines = []
+    for who in sorted(report["visible"].keys() & report["skipped"].keys()):
+        if who not in reasons:
+            lines.append(f"{who} is on screen and nothing measures their feet and seams. Name the test that does in "
+                         "craft.UNAUDITED, or say there why none is needed.")
+        lines += [f"craft.UNAUDITED leaves {who} to {name}, and there is no {name}.py beside craft.py."
+                  for name in re.findall(r"\btest_\w+", str(reasons.get(who, ""))) if not (HERE / f"{name}.py").is_file()]
+    return lines
+
+
 def clearance(play):
     """Audit every visible figure on every frame, plus the crossings craft.py declares.
 
     craft.FLOOR or craft.floor(actor, frame, xyz) sets the ground, crossings(frame, people)
     yields (name, mesh, name, mesh) with an optional allowed grip depth, and UNAUDITED maps
-    actors to the test covering them.
+    actors to the test covering them, or to the reason why none is needed.
     """
     import craft
     import mesh_checks
 
     play.make_cast(reuse_maps=True)
-    hook = getattr(craft, "floor", None)
+    hook, reasons = getattr(craft, "floor", None), getattr(craft, "UNAUDITED", None) or {}
     report = mesh_checks.sweep(play, floor=hook if callable(hook) else getattr(craft, "FLOOR", 0.0),
-                               crossings=getattr(craft, "crossings", None),
-                               skip=getattr(craft, "UNAUDITED", None))
+                               crossings=getattr(craft, "crossings", None), skip=reasons)
     record = mesh_checks.summary(report)
     record["direction"] = directed.digest((HERE / directed.RECEIPT).read_bytes())
     directed.publish(CHECKS, {"clearance.json": directed.encode(record)})
-    lines = record["findings"]
-    if lines:
-        for line in lines[:5]:
-            print("FAIL clearance", line, flush=True)
-        more = f", {len(lines) - 5} more in checks/clearance.json" if len(lines) > 5 else ""
-        count = f"{len(lines)} problem" + ("s" if len(lines) > 1 else "")
+    for line in unexplained(report, reasons):
+        print("WARN", line, flush=True)
+    cases = record["cases"]
+    if cases:
+        for case in cases[:5]:
+            print("FAIL clearance", case["text"], flush=True)
+        more = f", {len(cases) - 5} more in checks/clearance.json" if len(cases) > 5 else ""
+        count = f"{len(cases)} problem" + ("s" if len(cases) > 1 else "")
         raise ValueError(f"clearance found {count}{more}. Fix the meshes, or declare "
                          "FLOOR, floor, crossings or UNAUDITED in craft.py as DIRECTING.md describes")
     print("PASS clearance", record["headline"], flush=True)

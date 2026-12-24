@@ -171,9 +171,12 @@ def render_job(ctx, n, kind, job, log_path, attached):
         if failed.get('at'):
             summary.append('at ' + failed['at'])
         fixes = failed.get('fixes') or []
-        room = budget - len(summary) - len(fixes[:2]) - 2
+        view = failed.get('look')
+        room = budget - len(summary) - len(fixes[:2]) - bool(view) - 2
         for line in (failed.get('excerpt') or [])[:max(0, room)]:
             summary.append('| ' + line)
+        if view:
+            summary.append('look: ' + view)
         for fix in fixes[:2]:
             summary.append('fix: ' + fix)
         if failed.get('log'):

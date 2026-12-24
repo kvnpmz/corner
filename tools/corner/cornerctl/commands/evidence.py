@@ -10,7 +10,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from .. import movie, packet
+from .. import attempts, movie, packet
 from ..contract import Result
 from ..errors import FailError, RefusedError, UsageError
 from ..production import next_step, proof
@@ -21,6 +21,7 @@ HELP = 'movie evidence, shot comparisons and snapshots'
 EXAMPLES = [
     ('corner evidence 18 --report', 'compact report from the current engine checks'),
     ('corner evidence 18 --packet', 'write the review packet for the current candidate'),
+    ('corner evidence 18 --history', 'what each round of checks found, newest last'),
     ('corner evidence 18 --check-audio', 'evaluate recorded loudness, peak and sync'),
     ('corner evidence 18 --snapshot first', 'save report, checks and board once'),
     ('corner evidence 18 --archive-iteration cut1', 'also keep candidate bytes for comparison'),
@@ -36,6 +37,7 @@ def add_arguments(parser):
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--report', action='store_true', help='print a report (default)')
     modes.add_argument('--packet', action='store_true', help='write checks/review-packet.md and .json')
+    modes.add_argument('--history', action='store_true', help='what each round of checks found')
     modes.add_argument('--snapshot', metavar='LABEL')
     modes.add_argument('--archive-iteration', metavar='LABEL')
     parser.add_argument('--check-audio', action='store_true')
@@ -139,9 +141,27 @@ def _packet(args, ctx):
                   artifacts=dict(packet=str(layout.checks/packet.PAGE), notes=str(layout.checks/packet.NOTES)))
 
 
+def _history(args, ctx):
+    """The rounds on record, for a slot in production and for a released film alike."""
+    n, layout = args.episode, Layout(ctx.project_root)
+    folder = layout.checks if layout.next.is_dir() else layout.archived(n)/'checks'
+    path = folder/attempts.NAME
+    rows = attempts.read(path)
+    if not rows:
+        raise RefusedError(f'no rounds of checks are on record for Part {n}', next_hint=f'corner status {n}')
+    room = ctx.cfg['limits']['output_lines'] - 4
+    lines = [f'Part {n} • {attempts.count(len(rows))}']
+    if len(rows) > room:
+        lines.append(f'The first {len(rows) - room} are in the file')
+    return Result(NAME, n, summary=lines + [attempts.describe(row)[:200] for row in rows[-room:]],
+                  data=dict(rounds=rows), artifacts=dict(history=str(path)))
+
+
 def run(args, ctx):
     if args.packet:
         return _packet(args, ctx)
+    if args.history:
+        return _history(args, ctx)
     if args.check_archive:
         from ..durable import verify
         from ..ratchet import read

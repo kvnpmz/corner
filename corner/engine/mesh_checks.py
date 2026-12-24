@@ -5,8 +5,9 @@ edge ending on a face is allowed. Set include_edges to count a piercing
 on the boundary of the opposing face as well as in its interior.
 
 sweep runs the costume audit on every visible figure in every frame, plus the
-crossings an episode declares. findings turns its report into lines naming the
-frames, both meshes and the depth.
+crossings an episode declares. Its report names what it looked at, on which frames,
+and what it left out. findings turns the problems into lines naming the frames, both
+meshes and the depth, and cases gathers them by figure or pair.
 """
 
 from functools import partial
@@ -479,10 +480,10 @@ def _frame(play, f, floor, crossings, include_edges, skip):
         figures[k] = {name: float(report[name]) for name in ("sole", "join", "zero", "duplicates")}
         problems += [dict(kind=name, frame=f, first=k, second="", value=value)
                      for name, value in figures[k].items() if _fails(name, value)]
-    checked = 0
+    pairs = []
     for first, left, second, right, *allow in crossings(f, people) if crossings else ():
-        checked += 1
         first, second, allow = str(first), str(second), float(allow[0]) if allow else 0.0
+        pairs.append((first, second, allow))
         ta, tb = triangles(left), triangles(right)
         empty = [name for name, t in ((first, ta), (second, tb)) if not len(t)]
         if empty:
@@ -492,7 +493,7 @@ def _frame(play, f, floor, crossings, include_edges, skip):
             if hit["depth"] > allow:
                 problems.append(dict(kind="crossing", frame=f, first=first, second=second, value=hit["depth"],
                                      hit=hit, allow=allow))
-    return dict(frame=f, figures=figures, problems=problems, pairs=checked)
+    return dict(frame=f, visible=list(people), figures=figures, problems=problems, pairs=pairs)
 
 
 _JOB = None
@@ -507,6 +508,17 @@ def workers():
     return max(1, min(6, (os.cpu_count() or 1) // 2))
 
 
+def spans(frames):
+    """Frame numbers as [first, last] runs, both ends included."""
+    runs = []
+    for f in sorted(set(frames)):
+        if runs and f == runs[-1][1] + 1:
+            runs[-1][1] = f
+        else:
+            runs.append([f, f])
+    return runs
+
+
 def sweep(play, frames=None, *, floor=0.0, crossings=None, include_edges=False, skip=None, processes=None):
     """Audit every visible figure on every frame, plus each crossing the episode declares.
 
@@ -515,6 +527,9 @@ def sweep(play, frames=None, *, floor=0.0, crossings=None, include_edges=False, 
     deeper crossings fail. floor is a height or floor(actor, frame, xyz). skip maps
     actor IDs to the reason their costume is checked elsewhere. Cast members without the
     ensemble maps are skipped and named. Findings never raise here, see require.
+
+    The report's visible and figures hold the frames each actor was on screen and measured,
+    declared the frames and allowance of each pair, and floor the height or "function".
     """
     global _JOB
     started = time.monotonic()
@@ -537,18 +552,29 @@ def sweep(play, frames=None, *, floor=0.0, crossings=None, include_edges=False, 
             count, parts = 1, [_chunk(chunk) for chunk in chunks]
     finally:
         _JOB = None
-    figures, problems, pairs = {}, [], 0
+    figures, visible, declared, problems, pairs = {}, {}, {}, [], 0
     for row in (row for part in parts for row in part):
-        pairs += row["pairs"]
+        pairs += len(row["pairs"])
         problems += row["problems"]
+        for k in row["visible"]:
+            visible.setdefault(k, []).append(row["frame"])
+        for first, second, allow in row["pairs"]:
+            pair = declared.setdefault((first, second), dict(first=first, second=second, on=[], allow=[allow, allow]))
+            pair["on"].append(row["frame"])
+            pair["allow"] = [min(pair["allow"][0], allow), max(pair["allow"][1], allow)]
         for k, values in row["figures"].items():
-            info = figures.setdefault(k, {"frames": 0, "worst": {}})
+            info = figures.setdefault(k, {"frames": 0, "on": [], "worst": {}})
             info["frames"] += 1
+            info["on"].append(row["frame"])
             for name, value in values.items():
                 worst = info["worst"].get(name)
                 if worst is None or (value < worst[0] if name == "sole" else value > worst[0]):
                     info["worst"][name] = [value, row["frame"]]
-    return dict(frames=len(frames), figures=figures, skipped=skip, pairs=pairs, problems=problems,
+    for info in (*figures.values(), *declared.values()):
+        info["on"] = spans(info["on"])
+    return dict(frames=len(frames), figures=figures, visible={k: spans(on) for k, on in visible.items()},
+                skipped=skip, pairs=pairs, declared=list(declared.values()),
+                floor="function" if callable(floor) else float(floor), problems=problems,
                 seconds=round(time.monotonic() - started, 2), workers=count)
 
 
@@ -571,6 +597,23 @@ def _describe(run):
     if kind == "empty":
         return f"{span} {who} and {p['second']}: declared mesh {worst['value']} is empty"
     return f"{span} {who} costume: {worst['value']}"
+
+
+def cases(report):
+    """Every problem gathered by kind and by figure or pair, so a flickering contact is one case."""
+    groups = {}
+    for p in report["problems"]:
+        groups.setdefault((p["kind"], p["first"], p["second"]), []).append(p)
+    rows = []
+    for (kind, first, second), found in groups.items():
+        worst = found[0] if kind in ("costume", "empty") else max(found, key=lambda p: abs(p["value"]))
+        on = spans(p["frame"] for p in found)
+        text = _describe(dict(worst, start=on[0][0], end=on[-1][1], worst=worst))
+        if len(on) > 1:
+            text += f", in {len(on)} stretches"
+        rows.append(dict(kind=kind, first=first, second=second, on=on, worst=worst["frame"],
+                         value=worst["value"], allow=worst.get("allow", 0.0), text=text))
+    return sorted(rows, key=lambda row: (row["on"][0][0], row["kind"], row["first"], row["second"]))
 
 
 def findings(report):
@@ -618,9 +661,8 @@ def summary(report, limit=200):
             return int(value)
         return value
 
-    lines = findings(report)
-    return plain(dict(report, problems=report["problems"][:limit], findings=lines, headline=headline(report),
-                      units="m"))
+    return plain(dict(report, problems=report["problems"][:limit], findings=findings(report),
+                      cases=cases(report), headline=headline(report), units="m"))
 
 
 def require(report, shown=5):

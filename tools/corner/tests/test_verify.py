@@ -155,6 +155,30 @@ class VerifyTests(CornerTestCase):
         self.assertNotIn('PASS preflight', proc.stdout)
         self.assertNotIn('video_check normal', proc.stdout)
 
+    def test_an_earlier_failure_stays_on_record_and_mute_tests_are_named(self):
+        (self.part/'smoke.py').write_text(episode.FAILING_SMOKE)
+        episode.bind_cli(self.project, 14)
+        self.run_cli('verify', '14', '--full', '--wait', '60', timeout=120)
+        (self.part/'smoke.py').write_text(episode.SCRIPTS['smoke.py'])
+        (self.part/'test_mute.py').write_text('assert 1\n')
+        (self.part/'walk_test.py').write_text('print("PASS walk")\n')
+        episode.bind_cli(self.project, 14)
+        proc = self.run_cli('verify', '14', '--full', '--wait', '60', timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn('walk_test.py looks like a test and never runs', proc.stdout)
+        self.assertIn('test_mute.py passed without a word', proc.stdout)
+        page = (self.part/'checks/review-packet.md').read_text()
+        self.assertIn('- test_mute: test_mute.py passed without a word', page)
+        self.assertIn('This film adds its own tests test_extra, test_mute, test_preflight.', page)
+        self.assertIn('On record: 2 rounds of checks.', page)
+        self.assertRegex(page, 'Round 1, movie [0-9a-f]{12}: smoke: AssertionError: synthetic smoke failure. '
+                               'That check passes now.')
+        self.assertFalse(any(self.run_cli('verify', '14').returncode for _ in range(2)))
+        proc, data = self.run_json('evidence', '14', '--history')
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual([row['result'] for row in data['rounds']], ['fail', 'ok'])
+        self.assertIn('failed at smoke: AssertionError: synthetic smoke failure', '\n'.join(data['summary']))
+
     def test_missing_pass_line_is_a_failure_with_hint(self):
         (self.project / 'episodes/part14/fake-check-mode').write_text('nopass')
         proc = self.run_cli('verify', '14', '--only', 'standard', '--wait', '60', timeout=120)

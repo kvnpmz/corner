@@ -70,8 +70,8 @@ def clearance():
         return
     if not isinstance(report, dict) or report.get("direction") != direction:
         return
-    if report.get("findings"):
-        count = len(report["findings"])
+    if report.get("cases"):
+        count = len(report["cases"])
         raise ValueError(f"clearance found {count} problem{'s' if count > 1 else ''}, see checks/clearance.json")
     print("PASS clearance", report.get("headline"), flush=True)
 

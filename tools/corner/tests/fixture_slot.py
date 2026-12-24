@@ -75,7 +75,8 @@ def bound_reports(root,n):
     put(base/'direction.json',dict(version=2,inputs=mapping,tooling=inputs.tooling(),saved=[],
                                     recovery=entries,outputs={'candidate.srt':captions}))
     direction=sha(base/'direction.json')
-    put(checks/'clearance.json',dict(direction=direction,findings=[]))
+    put(checks/'clearance.json',dict(direction=direction,findings=[],cases=[],declared=[],figures={},visible={},
+                                    skipped={},floor=0.0,frames=3,pairs=0))
     stems={name:blob(base/f'audio/{name}.wav') for name in ('dialogue','atmosphere','foley','music','premix')}
     put(base/'prepared.json',dict(direction=direction,stems=stems,mix=blob(base/'audio/mix.wav')))
     put(checks/'render.json',dict(json.loads((checks/'render.json').read_bytes()),

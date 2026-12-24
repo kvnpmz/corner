@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import packet, production, preflight, releaselib, repairs, verifycache, verifyplan
+from . import attempts, packet, production, preflight, releaselib, repairs, verifycache, verifyplan
 from .config import load_config
 from .errors import CornerError
 from .util import iso_utc, utc_stamp
@@ -27,6 +27,7 @@ ERROR_RE = re.compile(r'^(?:FAIL\b|ERROR\b|fatal:|timed out after|cannot start:|
                       r'suspect_exposure |unexpected_duplicates |large_changes )')
 FRAME_RE = re.compile(r'File "([^"]+)", line (\d+)')
 RAISED_RE = re.compile(r'^(\w+(?:Error|Exception|Exit)\b.*)$', re.M)
+NAMED_RE = re.compile(r'\bframes? (\d+)(?:\s?(?:-|to)\s?(\d+))?(?:.*?\bworst at (\d+))?')
 HEAD_BYTES = 4096
 
 
@@ -82,12 +83,28 @@ def _clip(text, width=200):
     return text if len(text) <= width else text[:width - 1] + '…'
 
 
+def complaints(text):
+    """The lines of a failed step that say what is wrong."""
+    return [s for s in text.splitlines() if ERROR_RE.match(s)] + RAISED_RE.findall(text)[-1:]
+
+
+def look(text, n, movie):
+    """The command that shows the frames a failure names, or None when it names none or says how itself."""
+    lines = complaints(text)
+    if any(f'corner {name} {n} ' in line for line in lines for name in ('review', 'direct')):
+        return None
+    named = [int(f) for line in lines for found in NAMED_RE.finditer(line) for f in found.groups() if f]
+    frames = ','.join(map(str, sorted(list(dict.fromkeys(named))[:12])))
+    if not frames:
+        return None
+    return f'corner review {n} --frames {frames} --sheet' if movie else f'corner direct {n} rehearse {frames}'
+
+
 def diagnose(text, root, limit):
     """(excerpt lines, 'file:line message' or None) for a failed step's output."""
     lines = [s for s in text.splitlines() if s.strip() and not s.startswith('$ ')]
-    findings = [s for s in lines if ERROR_RE.match(s)]
     raised = RAISED_RE.findall(text)
-    chosen = findings + raised[-1:]
+    chosen = complaints(text)
     if not chosen:
         chosen = [s for s in lines if not s.startswith(('PASS ', 'verification_seconds '))][-limit:]
     excerpt = [_clip(line) for line in chosen][:limit]
@@ -289,6 +306,11 @@ def main(argv=None):
             reason = f"exit 0 without the PASS line {step['prefix'].strip()!r} in its first 4 KB"
         if reason is None:
             warnings = [s for s in text.splitlines() if s.startswith("WARN ")]
+            if step['name'] == 'direction-ready':
+                warnings += ['WARN ' + line for line in verifyplan.strays(Layout(root).next)]
+            elif step['name'].startswith('test_') and not text.partition('\n')[2].strip():
+                warnings.append(f"WARN {step['name']}.py passed without a word, so nothing shows that it tested anything. "
+                                'End it with a PASS line, or start its tests with unittest.main().')
             if warnings:
                 record['findings'] = [dict(key=step['name'], level='warn', message=s[5:]) for s in warnings]
                 for warning in warnings:
@@ -308,11 +330,14 @@ def main(argv=None):
             cache.invalidate_native(step)
         excerpt, where = diagnose(text, root, limit)
         keys, fixes, notes = hints(text + '\n' + reason, vals, step['group'])
-        record.update(status='fail', reason=reason, excerpt=excerpt, at=where,
+        view = look(text, n, any('candidate.mp4' in token for token in step['argv']))
+        record.update(status='fail', reason=reason, excerpt=excerpt, at=where, look=view,
                       keys=keys, fixes=fixes, notes=notes)
         print(f'FAIL {label}: {reason} ({secs:.1f}s) log={log_path}', flush=True)
         for line in excerpt:
             print(line, flush=True)
+        if view:
+            print('LOOK ' + view, flush=True)
         report['failed'] = {k: step[k] for k in ('index', 'group', 'name')}
         break
 
@@ -346,6 +371,11 @@ def main(argv=None):
             report['failed'] = dict(index=report['total'], group=groups[-1], name='evidence')
             report['steps'].append(dict(report['failed'], status='fail', reason=str(exc)))
             print(f'FAIL evidence {exc}', flush=True)
+    report.update(result='fail' if report['failed'] else 'ok', ended=iso_utc())
+    try:
+        attempts.record(Layout(root), report)
+    except (CornerError, OSError, ValueError, KeyError, TypeError) as exc:
+        print(f'WARN checks/{attempts.NAME} did not get this round: {exc}', flush=True)
     if certify and full and not report['failed']:
         try:
             packet.write(root, n, cfg, current)
@@ -358,8 +388,6 @@ def main(argv=None):
         if report['failed']['group'] != 'release' and not failed.get('movie_review'):
             production.receipt(root, False).unlink(missing_ok=True)
     report['state'] = 'done'
-    report['result'] = 'fail' if report['failed'] else 'ok'
-    report['ended'] = iso_utc()
     report['secs'] = round(time.time() - started, 2)
     write_json(report_path, report)
     print(f"VERIFY {report['result']} passed={report['passed']} skipped={report['skipped']} "
