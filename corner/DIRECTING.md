@@ -41,9 +41,9 @@ After a change to a line, record and lock it again with `voices`, `takes` and `a
 
 **Long jobs.** A command waits up to four minutes and then reports `state=running`. Run exactly the same command again to keep waiting. The work carries on in between and never starts twice. If your own tools stop a command sooner than that, add `--wait 120` or `--detach`. There's no need to poll with `sleep` or read the logs.
 
-**Results.** The last line always starts with `RESULT` and says `ok`, `fail`, `refused` or `error`. If a failure happened on certain frames, its `look:` line is the command that shows them. Exit code 0 is fine, 1 means something you built or checked failed, 2 means the command was mistyped, 3 means a safeguard refused and 4 means something is missing on this computer. `corner help COMMAND` shows examples, and `--json` gives the full details of any command.
+**Results.** The last line always starts with `RESULT` and says `ok`, `fail`, `refused` or `error`. The `NEXT` line above it names the next step. If a failure happened on certain frames, its `look:` line is the command that shows them. Exit code 0 is fine, 1 means something you built or checked failed, 2 means the command was mistyped, 3 means a safeguard refused and 4 means something is missing on this computer. `corner help COMMAND` shows examples, and `--json` gives the full details of any command.
 
-**Losing your place.** `corner status N` says where the episode stands and names the next step. `--resume` adds the files, shot names, flagged lines and your latest notes, for a session that was interrupted.
+**Losing your place.** `corner status N` says where the episode stands, what comes next and whether that is up to you or the owner. `--resume` adds the files, shot names, flagged lines and your latest notes, for a session that was interrupted.
 
 ## Files
 
@@ -65,9 +65,9 @@ Everything lives in `episodes/partN/`.
 
 You may also add extra reviews to `release.toml`, declare reusable tests in `verify-inputs.toml` and change `proof.py`, a small contact-sheet tool.
 
-Everything else in the folder is generated, so leave it alone. A changed starter file is refused, and the rest is overwritten. That means `contract.toml`, `run`, `build.sh`, `board.py`, `play.py`, `prepare.py`, `readings.py`, `roster.py`, `storage.py`, `table_render.py`, `approved.json`, `take-decisions.json`, the compiled scene (`performance.json`, `shots.json`, `cameras.json`, `animation.json`, `articulation.json`, `direction.json`, `prepared.json`), `candidate.mp4`, `candidate.sha256`, `candidate.srt` and most of `audio/`, `checks/` and `work/`. If one of the starter files goes missing, `corner fork N` puts it back.
+Everything else in the folder is generated, so leave it alone. A changed starter file is refused, and the rest is overwritten. That means `contract.toml`, `run`, `build.sh`, `board.py`, `play.py`, `prepare.py`, `readings.py`, `roster.py`, `storage.py`, `table_render.py`, `approved.json`, `take-decisions.json`, the compiled scene (`performance.json`, `shots.json`, `cameras.json`, `animation.json`, `articulation.json`, `direction.json`, `prepared.json`), `candidate.mp4`, `candidate.sha256`, `candidate.srt` and most of `audio/`, `checks/` and `work/`. If one of the starter files goes missing, `corner fork N` puts it back. If you changed one by mistake, move it out of the folder first.
 
-If your session runs as root, the owner can't change the files you create. Hand them over when you stop: `chown -R 1000:1000 episodes/partN`.
+If your session runs as root, a file you write belongs to root until a Corner job finishes after it and gives it to the owner. Before you stop, run `chown -R 1000:1000 episodes/partN`, so the owner can change everything in it.
 
 | To find | Look in |
 |---|---|
@@ -81,7 +81,7 @@ If your session runs as root, the owner can't change the files you create. Hand 
 
 A release empties `work/` and archives everything else. If you want to keep something from it, such as the first early cut, copy it into `checks/`.
 
-`REPO_MAP.txt` in the project folder lists every function in the shared engine. `corner inspect engine/FILE.py --symbol NAME` prints one of them. Use them to look something up, not as reading.
+`REPO_MAP.txt` in the project folder lists the functions all films share. `python3 -B repo_map.py N` prints that list with your own film's functions and line numbers added, and `corner inspect engine/FILE.py --symbol NAME` prints one function. Use them to look something up, not as reading.
 
 ## Script and voices
 

@@ -14,7 +14,7 @@ N is the episode number. M is another one.
 ## How every command behaves
 
 * It works on the episode you name and on nothing else.
-* It prints a short digest, not a log. The last line starts with `RESULT` and says `ok`, `fail`, `refused` or `error`, with the time taken and the path of the log. A failure names the file, line and cause. If it happened on certain frames, its `look:` line is the command that shows them. `NEXT` is the command to run.
+* It prints a short digest, not a log. The last line starts with `RESULT` and says `ok`, `fail`, `refused` or `error`, with the time taken and the path of the log. A failure names the file, line and cause. If it happened on certain frames, its `look:` line is the command that shows them. `NEXT` is what to do now. After a failure or refusal it is chosen for the state the film is in, and `NEXT stop` means tell the owner.
 * `--json` prints one object with every detail, `--quiet` prints only the last line, and `--dry-run` shows what a command would write.
 
 | Exit code | Meaning |
@@ -42,7 +42,7 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | `corner prompt release N --sha SHA` | prints the approval for the owner to send. Printing it approves nothing |
 | `corner fork N` | claims the episode and installs its starter files, including a card with the brief's title. It keeps the brief, needs no earlier film, finishes an interrupted start and puts back a lost starter file. `--from M` also lists the extra checks Part M used and copies nothing |
 | `corner new N` | the same as `fork N` |
-| `corner status [N]` | where an episode stands and what comes next. `--brief` is three lines. `--resume` adds files, shot names, flagged lines and recent notes. `--watch SECONDS` waits for a change |
+| `corner status [N]` | where an episode stands, what comes next and whether that is up to the filmmaker or the owner. `--brief` is three lines. `--resume` adds files, shot names, flagged lines and recent notes. `--watch SECONDS` waits for a change |
 
 ## Making
 
@@ -127,16 +127,17 @@ The steps, and who may approve, are in [the rules](../../corner/CONTRACT.md#rele
 | `corner gate N --sha SHA` | the last check before the owner sees the movie. It confirms the SHA-256, packet, notes and card, and that a release would work. It changes nothing |
 | `corner release N --preflight` | the same release checks, for a movie that isn't ready yet. It lists every repair and changes nothing |
 | `corner release N --sha SHA` | releases that exact file in five steps: approve, promote, verify, card and deliver. Repeat the same command after an interruption |
-| `corner release N --status` | shows how far a release has come |
+| `corner release N --status` | shows how far a release has come and how to go on |
+| `corner release N --withdraw --sha SHA` | takes back an approval, only when the owner says so and only until the film is in `films/`. It keeps the record and reopens the episode |
 
 ## Getting unstuck
 
 | Command | What it does |
 |---|---|
-| `corner explain "the message"` | the cause and repair of a known failure. `--episode N` checks what is wrong right now, and `-` reads the message from standard input |
+| `corner explain "the message"` | the cause of a known failure and what is safe to do about it. With `--episode N` it looks at the film first and says whether the failure is true right now, or which one to repair before it. `-` reads the message from standard input, and no message at all lists every failure it knows |
 | `corner status N --resume` | what you need to carry on after an interruption |
 | `corner save N STEP` | tries again to make a local safety copy of the sources, if a build said it couldn't |
-| `corner doctor` | checks tools, disk and environment |
+| `corner doctor` | what this computer can do right now, the free disk space and the jobs that are running |
 
 ## Reading shared code
 
@@ -144,6 +145,6 @@ The steps, and who may approve, are in [the rules](../../corner/CONTRACT.md#rele
 
 ## Working on the tool itself
 
-[Maintenance](../../corner/MAINTENANCE.md) covers rare work on Corner, including `corner reference`, `corner metrics` and `corner prompt keep`.
+[Maintenance](../../corner/MAINTENANCE.md) covers rare work on Corner, including `corner metrics` and `corner prompt keep`. `corner reference` no longer renders anything. It says who accepts a new look and how to compare two cuts.
 
-Settings are in `corner.toml`, and `CORNER_CONFIG` or `--project DIR` points at others. Each command is one file in `cornerctl/commands/`. Known failures and repairs are in `cornerctl/repairs.py`, and the release checks are in `cornerctl/preflight.py` and `release/`. `PLAN.md`, `DIRECTING_TESTS.md` and `PRODUCTION_TESTS.md` record how the tool was planned and tested. They are history, not instructions.
+Settings are in `corner.toml`, and `CORNER_CONFIG` or `--project DIR` points at others. Each command is one file in `cornerctl/commands/`. Known failures are in `cornerctl/repairs.py`, and `cornerctl/recovery.py` decides what is safe for a film in its present state. The release checks are in `cornerctl/preflight.py` and `release/`. `PLAN.md`, `DIRECTING_TESTS.md` and `PRODUCTION_TESTS.md` record how the tool was planned and tested. They are history, not instructions.

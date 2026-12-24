@@ -43,9 +43,11 @@ Notes from the owner mean a new version. Apply them, build again and show the ne
 
 An approved movie is frozen. Never re-encode, trim or repair it, even to fix a mistake. A fix is a new version, and a new version needs its own approval.
 
+Only the owner can take an approval back, and only while the film isn't in `films/` yet. If they do, `corner release N --withdraw --sha SHA` reopens the episode and keeps the record. After that every movie needs a new approval, even an unchanged one.
+
 ## Release
 
-1. Run `corner release N --sha SHA` with the SHA-256 from the owner's message. It refuses any other movie. If that happens, stop and tell the owner.
+1. Run `corner release N --sha SHA` with the SHA-256 from the owner's message. It refuses any other movie. If that happens, stop and tell the owner. Once a release has begun, Corner also refuses every command that would change the film.
 2. If it is interrupted, run the same command again. It carries on from where it stopped.
 3. Tell the owner where the film is, its SHA-256 and running time, and anything you still can't promise.
 
@@ -53,9 +55,10 @@ A finished release has copied the approved movie to `films/partN.mp4` without ch
 
 ## When something goes wrong
 
-* **Run the same command again.** It rejoins a job that is still running, and it reuses finished work that is still valid.
-* **If you lost your place**, `corner status N --resume` shows where the episode stands. `corner status N` always names the next step.
-* **If you don't understand an error**, `corner explain "the message"` gives the cause and the repair for a known failure.
+* **Follow the `NEXT` line.** A failure or refusal ends with the step that is safe for this film right now. If it says `stop`, tell the owner.
+* **After an interruption, run the same command again.** It rejoins a job that is still running, and it reuses finished work that is still valid.
+* **If you lost your place**, `corner status N --resume` shows where the episode stands, what comes next and whether that is up to you or the owner.
+* **If you don't understand an error**, `corner explain "the message" --episode N` gives the cause of a known failure and what is safe to do about it.
 * **If shared files have uncommitted changes**, somebody else is probably working on them. Don't commit them and don't undo them. Wait, or tell the owner.
 * **Fix the cause.** Don't hand-edit anything Corner wrote as proof, such as a SHA-256 file, the review packet, an approval or a release record. Don't skip or loosen a check to get past it.
 * **Don't make the film worse to please a check.** Some checks have a setting that says "this is on purpose", listed under [extra checks](DIRECTING.md#extra-checks). If there isn't one, tell the owner what the check wants and what it would cost the film.

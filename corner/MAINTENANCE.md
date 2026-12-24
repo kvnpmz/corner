@@ -42,13 +42,13 @@ Move something into the engine when a second film needs it, not before. Keep wha
 
 **A new gesture** goes in `ACTIONS` in `engine/gestures.py`, with its movement and its frames in and out. Add its adjustable parts to `CONTROLS`. In `tools/corner/tests/test_direct.py`, test its peak, its return to rest, a conflict with another gesture and that it leaves everything else alone.
 
-**After changing any Python in `engine/` or the project folder**, refresh the map of functions and commit it with your change.
+**`REPO_MAP.txt` lists the functions all films share.** Making or releasing a film never touches it. If you add, rename or remove a function in `engine/`, `kit/glb.py` or a script in the project folder, write the map again and commit it with your change.
 
 ```sh
 cd /workspace/corner
 python3 -B repo_map.py           # rewrite REPO_MAP.txt
 python3 -B repo_map.py --check   # say whether it is out of date
-python3 -B repo_map.py N         # print the map of one live episode
+python3 -B repo_map.py N         # print it with one live episode's own functions, and write nothing
 ```
 
 `corner lint` reports the state of the shared guides and the map. `corner lint N --strict` checks an episode's structure.
@@ -68,7 +68,7 @@ To change it, work between films:
 3. Compare the same shots with the approved look, moving as well as still. Look at how light crosses both faces, the moment things touch, reflections on glass and small texture that might shimmer.
 4. Show the owner. Only the owner accepts a new look, by name. A comparison never changes the look, and it never approves a film.
 
-`corner reference render` was built to make that comparison, but it can't run today. It rehearses in the slot for Part 19, which has since been released.
+No command renders the approved shots for you. They were rehearsed in the folder of Part 19, which is released, so `corner reference render` refuses and says so. `corner review N --changes --compare MOVIE` compares two cuts of a film in production.
 
 ## Models, voices and textures
 
@@ -100,7 +100,7 @@ A rebuild is for study. It can come out slightly different, because the graphics
 * `corner evidence N --check-delivery` compares the released movie with its record.
 * `corner evidence N --check-archive` checks the files kept in its archive.
 * `corner save N STEP` retries a local safety copy of an episode's sources if a build said it couldn't make one.
-* `corner doctor` checks the tools, the disk and the environment.
+* `corner doctor` says what this computer can do right now: render, record, transcribe, listen and test poses. It also shows the free disk space and the jobs that are running.
 
 If a release stops halfway, follow [the rules](CONTRACT.md#release). The same command picks it up. Don't move files by hand to help it along.
 
@@ -137,9 +137,9 @@ For a change to the picture, compare the same shot moving, frame by frame. Still
 * A choice that worked in one film is an example. It becomes a rule only when the owner says so.
 * Don't make an agent memorise what the software already guarantees. Name the command and what it promises.
 * `corner prompt save` copies the "How to work" part of [PROMPT_TEMPLATE.md](PROMPT_TEMPLATE.md) into every brief, so keep it short.
-* `corner lint` warns if FILMMAKING.md or PLAN_NEXT.md outgrows its limit. This finds broken links:
+* `corner lint` warns if FILMMAKING.md or PLAN_NEXT.md outgrows its limit.
+* After an edit, run the test below. In a few seconds it finds commands that don't exist, broken links, missing files, quoted messages Corner no longer prints and mistakes in the example film of [Directing](DIRECTING.md). It can't tell whether a sentence is true or clear.
 
 ```sh
-cd /workspace/corner
-python3 -B ../tools/check_links.py README.md PLAN_NEXT.md PROMPT_TEMPLATE.md FILMMAKING.md CONTRACT.md DIRECTING.md MAINTENANCE.md
+cd /workspace/tools/corner && /workspace/venv/bin/python3 -B -m unittest discover -s tests -p 'test_drift.py'
 ```

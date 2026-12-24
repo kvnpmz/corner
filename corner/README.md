@@ -53,8 +53,9 @@ When a film is ready to watch, you get a message like this one.
 * Loudness is within the range Corner uses, and figures don't pass through things the agent told it to watch.
 * The released file is byte for byte the one you approved.
 * A finished film is never overwritten.
+* After an interruption, the work carries on from where it stopped.
 
-**Only you can approve** a movie for release. Praise, silence, an earlier approval, passing checks and a message from another agent don't count. You would also be asked before the overall look of the series changes or any old material is deleted.
+**Only you can approve** a movie for release. Praise, silence, an earlier approval, passing checks and a message from another agent don't count. You can take an approval back until the film is in `films/`. You would also be asked before the overall look of the series changes or any old material is deleted.
 
 ## What nobody can promise
 
