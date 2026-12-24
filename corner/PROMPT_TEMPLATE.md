@@ -1,55 +1,33 @@
-Make The Corner Part {{N}} in /workspace/corner. Start with this brief, FILMMAKING.md and REPO_MAP.txt. Use the map to choose relevant source files. After a fork, `python3 -B repo_map.py {{N}}` prints this episode's map. After an interruption, recover the current state with `corner status {{N}} --resume`. The interview is complete. Use the workspace make-the-film skill autonomously through steps 1–4 and stop at a checked full-resolution review candidate. Reserve step 5 for the single release gate below. No intermediate approvals or chat retrieval.
+# The Corner • Part {{N}} • {{title}}
 
-# The Corner • Part {{N}}
+## This film
 
-## Episode specifics
+### Story
 
-**Working title** • {{title}}
+{{The film in two sentences: what happens, and what is different at the end. Then the beats in order, each one causing the next. Say what the audience knows and when, if it matters.}}
 
-{{premise_tone_and_character_focus}}
+### Fixed
 
-Tell a complete story in 50–60 seconds. Hard cap 1,800 frames at 30 fps. Let performance set the cut and shot count.
+{{What the owner decided, in their own words: exact lines in quotation marks, and any place, outfit, object, song, ending or limit they chose. Include anything they don't want and anything the film must never explain.}}
 
-### Opening
+### Flexible
 
-{{opening_picture_speaker_exact_hook_and_delivery}}
+{{What production decides. Offer suggestions for the staging, sound, extra lines and a voice for each new speaker, and call them suggestions.}}
 
-{{opening_timing_sound_boundaries_and_decoded_checks}}
+### References
 
-### Story and performance
+{{What to look at or listen to, with its path, the exact seconds and what to learn from it. An earlier film belongs here only if this story needs something from it. Write "None" if there is nothing.}}
 
-{{fixed_decisions_exact_words_pronunciations_and_permitted_fallbacks}}
+### Unresolved
 
-{{ordered_beats_working_dialogue_performance_blocking_and_flexibility}}
+{{Questions the interview left open and the moments most likely to fail, hardest first. For each one, suggest a small test that would settle it.}}
 
-{{last_image_payoff_and_what_must_stay_open}}
+## How to work
 
-Write episodes/part{{N}}/SCRIPT.md before final blocking. Give lines and actions stable IDs. Board provisionally, audition, then conform once from samples. Track speaker, visible cast, action, expression, eyeline and camera independently.
+The interview is over. Work on your own until there is a checked review movie at full quality, then stop and wait for the owner.
 
-### Continuity to inspect and honour
-
-Read {{previous_card_and_script}} and verify {{previous_master}} against its recorded SHA-256. Watch {{ending_range}} with sound and replay silently for screen direction. Use zero-based inclusive viewing ranges and exclusive JSON ends.
-
-{{handoff_geography_cast_wardrobe_objects_owners_and_unresolved_threads}}
-
-{{specific_earlier_callbacks_and_source_pointers}}
-
-### Cast and reference direction
-
-{{new_or_changed_roles_design_voice_motion_and_matched_proofs}}
-
-{{reference_paths_priority_timecodes_and_usage_limits}}
-
-Study the moving sources and complete audio locally. Build original models and performances. Keep reference footage, faces, music and recordings out of the film.
-
-### Picture ambition
-
-{{visual_priorities_staging_lighting_and_approved_appearance_controls}}
-
-{{episode_specific_tests_evidence_and_release_notes}}
-
-## Reusable production instructions
-
-Use the directed workflow from shot one. After the required reads and Git check, run `corner fork {{N}}` and read `DIRECTING.md` and `CONTRACT.md`. Write `episodes/part{{N}}/cues.json`, keep custom blocking in `episodes/part{{N}}/blocking.py` and draw the compiled performance in `episodes/part{{N}}/staging.py`. The CLI runs the parallel movie pipeline automatically. Open the graphics context in `stage` and pass `readback` through `draw`. Use `**actor / id** Caption` in SCRIPT.md, voices.json, the shared cast and the mix.py and craft.py hooks. Run `corner build {{N}} voices`, audition with `corner direct {{N}} take ID` and `corner listen`, then lock with `corner build {{N}} approve`. After locking takes use `corner build {{N}} prep` and `corner direct {{N}} preview ID`. Keep all independent checks. Review the workprint before the automatic candidate verification. Inspect `corner evidence {{N}} --check-audio`, `corner ratchet {{N}}` and the full movie. Declare the person, prop and vehicle pairs that must stay apart in `craft.crossings`. In the round 1 report, list every crossing the clearance gate found with its frames and how you fixed it, or say it found none.
-
-Use `episodes/part{{N}}/` for this episode and `library/` for shared assets. Check `episodes/part{{N}}/EPISODE.md` for the episode number. Follow `/workspace/corner/CONTRACT.md` to the letter for the shared process, commands, waiting rules, evidence, the Tier 1 SHA gate and Tier 2 release.
+1. Read `CONTRACT.md` for the rules and `FILMMAKING.md` for how to make the film good. Use `DIRECTING.md` for commands, files and ready-made pieces when you need them. All three are in `/workspace/corner`.
+2. Claim the episode with `corner fork {{N}}` and work only in `episodes/part{{N}}/`. After an interruption, start with `corner status {{N}} --resume`.
+3. Test what is under Unresolved first. Then get to an early cut of the whole film, with sound, as soon as you can.
+4. Everything under Fixed stays as it is, and the lines there are exact. Any other line is a draft you may improve. Everything under Flexible is yours to decide. The owner's latest message replaces whatever it disagrees with, including this brief.
+5. Give the owner the review movie, its full SHA-256, its running time, what you changed and what you could not judge. Then stop. Only the owner's explicit approval of that exact SHA-256 allows a release.

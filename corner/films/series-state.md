@@ -1,5 +1,7 @@
 # The Corner • series state after Part 18
 
+> **A record, not an instruction.** This is the story ledger that was kept until Part 18, when episodes could still follow on from one another. Every film now stands alone. [Release history](../history/README.md) lists what came later.
+
 **Part 18, “Hard Boiled”** is a standalone comedy. Marv has mislaid the
 agency’s pink coupe. Forty minutes into a bus ride, the only other passenger
 left with Marv and Gus is a stranger eating boiled eggs. Marv calls Control

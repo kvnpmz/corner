@@ -1,28 +1,31 @@
-# The Corner release history
+# Release history
 
-This map resolves historical paths in the cards and series state. The [catalog](index.json) lists workspace-relative paths, digests, move records and gaps. A verified master matches its card. Located inputs still require local data. No entry certifies a complete rebuild from Git.
+Where to look things up about finished films. Nothing here tells you how to make a new one.
 
-| Part | Layout | Source material | Missing evidence |
-|---|---|---|---|
-| [1](../films/part1.md) | early-shared | [archive](../../archive/corner/part1/) and [early workshop](../../archive/corner/early/) | script, wrapper, package, delivery index, source |
-| [2](../films/part2.md) | early-shared | [archive](../../archive/corner/part2/) and [early workshop](../../archive/corner/early/) | package, delivery index, source |
-| [3](../films/part3.md) | early-shared | [archive](../../archive/corner/part3/) and [early workshop](../../archive/corner/early/) | wrapper, package, delivery index, source |
-| [4](../films/part4.md) | early-shared | [archive](../../archive/corner/part4/) and [early workshop](../../archive/corner/early/) | package, delivery index, source |
-| [5](../films/part5.md) | nested-wrapper | [archive](../../archive/corner/part5/) | package, delivery index, source |
-| [6](../films/part6.md) | nested-wrapper | [archive](../../archive/corner/part6/) | package, delivery index, source |
-| [7](../films/part7.md) | copied-core | [archive](../../archive/corner/part7/) | package, delivery index, source |
-| [8](../films/part8.md) | copied-core | [archive](../../archive/corner/part8/) | package, source |
-| [9](../films/part9.md) | copied-core | [archive](../../archive/corner/part9/) | package, source |
-| [10](../films/part10.md) | frozen-runtime | [archive](../../archive/corner/part10/) | package, source |
-| [11](../films/part11.md) | frozen-runtime | [archive](../../archive/corner/part11/) | package, source |
-| [12](../films/part12.md) | frozen-runtime | [archive](../../archive/corner/part12/) | package, source |
-| [13](../films/part13.md) | frozen-local | [archive](../../archive/corner/part13/) | package, source |
-| [14](../films/part14.md) | frozen-local | [archive](../../archive/corner/part14/) | package, source |
-| [15](../films/part15.md) | frozen-local | [archive](../../archive/corner/part15/) | package, source |
-| [16](../films/part16.md) | frozen-local | [archive](../../archive/corner/part16/) | package, delivery index, source |
-| [17](../films/part17.md) | flat-local | [archive](../../archive/corner/part17/) | package, delivery index |
-| [18](../films/part18.md) | directed-unstamped | [archive](../../archive/corner/part18/) | package, delivery index |
+## Finding something
 
-Part 1 retains only a card in its own folder. Use the workshop for blocking. Part 5 has local code and Part 6 uses shared dependencies. Alternate cuts are excluded from master selection.
+| You want | Look in |
+|---|---|
+| a movie, its cast and how it ends | `films/partN.mp4` and its card, `films/partN.md` |
+| what was measured | `films/partN.checks.json`, from Part 16 on |
+| a script, scene, voices, music or subtitles | `../archive/corner/partN/`. Parts 5 to 16 have one more folder, as in `part12/part12/SCRIPT.md` |
+| the exact code that made a film | the source commit on its card, from Part 17 on. `git show COMMIT:corner/engine/look.py` prints a file as it was |
+| the story notes written at the time | [Parts 20 to 25](continuity-20-25.md), [Parts 1 to 18](../films/series-state.md) and [the first guide](../../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md) |
+| where a path on an old card went | [index.json](index.json), which follows every move of Parts 1 to 18 |
 
-Part 17 has stale validation hashes for README.md, bake.py and run. All 28 listed files match the Part 18 copies. Part 18 predates contract stamps.
+Git keeps the movie, card and measurements. The archive is only on this computer, so it needs its own backup. A card proves which movie was delivered. It doesn't prove that the movie can be built again.
+
+## What survives of each film
+
+| Parts | How they were made | What is missing |
+|---|---|---|
+| [1](../films/part1.md), [2](../films/part2.md), [3](../films/part3.md), [4](../films/part4.md) | with [shared early tools](../../archive/corner/early/). Part 1 has no script of its own, so look there for its blocking. The others have storyboards | the exact source, the subtitle files, and a build script for Parts 1 and 3 |
+| [5](../films/part5.md), [6](../films/part6.md) | with a build script of their own. Part 6 still relies on shared files | the exact source |
+| [7](../films/part7.md), [8](../films/part8.md), [9](../films/part9.md), [10](../films/part10.md), [11](../films/part11.md), [12](../films/part12.md), [13](../films/part13.md), [14](../films/part14.md), [15](../films/part15.md), [16](../films/part16.md) | with a copy of the engine saved beside them | the exact source |
+| [17](../films/part17.md) | with today's folder layout and its own code | its checksums for `README.md`, `bake.py` and `run` are out of date. All 28 listed files match the copies kept with Part 18 |
+| [18](../films/part18.md) | with the first version of today's scene file. It is the approved look | the stamp that names its tools, which came later |
+| [19](../films/part19.md), [20](../films/part20.md), [21](../films/part21.md), [22](../films/part22.md), [23](../films/part23.md), [24](../films/part24.md), [25](../films/part25.md) | with today's tools. Each keeps its brief, script, scene file, code, takes and subtitles, and `contract.toml` names its version | nothing known |
+
+[Alternate cuts](../../archive/corner/alternates/) are kept apart from the delivered movies.
+
+`index.json` and `protected.json` were written once, when the older films were catalogued in December 2026. Leave them as they are.

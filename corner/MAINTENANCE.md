@@ -1,0 +1,145 @@
+# Maintenance
+
+This page is for work on Corner itself: the shared engine, the look, old films and the records. An agent making a film doesn't need it, and a film should never have to wait for anything here.
+
+* [Before you change anything shared](#before-you-change-anything-shared)
+* [The shared engine](#the-shared-engine)
+* [The starter files](#the-starter-files)
+* [The look](#the-look)
+* [Models, voices and textures](#models-voices-and-textures)
+* [Rebuilding an old film](#rebuilding-an-old-film)
+* [Checking a finished film](#checking-a-finished-film)
+* [Records and studies](#records-and-studies)
+* [Measuring](#measuring)
+* [Changing these documents](#changing-these-documents)
+
+## Before you change anything shared
+
+**Look for films in production first.** `ls episodes` shows them. Every review movie records the exact engine it was made with, so a change in `engine/` makes unfinished review movies out of date and they have to be rendered again. Work between films when you can. If you can't, tell the owner which films it will cost.
+
+**Keep it apart from any film.** Use a commit of your own, name the paths you mean to commit, and leave other people's changes alone. Several sessions share this folder.
+
+**Run the tests that cover your change.**
+
+```sh
+cd /workspace/tools/corner && /workspace/venv/bin/python3 -B -m unittest discover -s tests -p 'test_direct.py'
+cd /workspace && venv/bin/python3 -B -m unittest tools.test_video_check tools.test_video_constraints
+```
+
+Leave out `-p` for the whole Corner suite. Run at most four test processes at once. The computer went down during a nine-way run on 23 December 2026 and nobody found out why. `test_direct` has one test that only waits five seconds, so it can fail on a busy machine. Run it alone before you suspect your change.
+
+Then rehearse on a real film. This copies a released episode to a private folder, builds its early cut and review movie there and checks that a repeat changes nothing. It never touches the archive or a live episode.
+
+```sh
+cd /workspace && venv/bin/python3 -B tools/corner/tests/production_cycle.py 22
+```
+
+## The shared engine
+
+`engine/` holds everything films share, from the renderer to Marv's hands. `kit/glb.py` is part of it too.
+
+Move something into the engine when a second film needs it, not before. Keep what existing films get from it unchanged, and add a test. A piece of the engine should do one job, take plain values and have no side effects when it's imported.
+
+**A new gesture** goes in `ACTIONS` in `engine/gestures.py`, with its movement and its frames in and out. Add its adjustable parts to `CONTROLS`. In `tools/corner/tests/test_direct.py`, test its peak, its return to rest, a conflict with another gesture and that it leaves everything else alone.
+
+**After changing any Python in `engine/` or the project folder**, refresh the map of functions and commit it with your change.
+
+```sh
+cd /workspace/corner
+python3 -B repo_map.py           # rewrite REPO_MAP.txt
+python3 -B repo_map.py --check   # say whether it is out of date
+python3 -B repo_map.py N         # print the map of one live episode
+```
+
+`corner lint` reports the state of the shared guides and the map. `corner lint N --strict` checks an episode's structure.
+
+## The starter files
+
+`corner fork` installs the files in `tools/corner/templates/directed-v1/`. Every film since Part 19 records their fingerprint, so **don't edit them, not even a comment.** A change to a starter file, to what the engine promises an episode or to what release guarantees needs a new version name beside `directed-v1`, code that can still read the old one, and a rehearsal between films.
+
+## The look
+
+The approved look is called `style-1`. It is the look of [Part 18](films/part18.md), and [the reference record](reference/manifest.json) names the exact movie, shots and frames. The painting and lighting live in `engine/look.py`, `light.glsl`, `contact.glsl` and `finish.glsl`.
+
+To change it, work between films:
+
+1. `corner prompt keep N` prints a brief for reviewing a finished film and picking one thing worth keeping.
+2. Make the change as a new, named version. Keep every earlier one.
+3. Compare the same shots with the approved look, moving as well as still. Look at how light crosses both faces, the moment things touch, reflections on glass and small texture that might shimmer.
+4. Show the owner. Only the owner accepts a new look, by name. A comparison never changes the look, and it never approves a film.
+
+`corner reference render` was built to make that comparison, but it can't run today. It rehearses in the slot for Part 19, which has since been released.
+
+## Models, voices and textures
+
+* **The pink coupe** is ready-made in `library/vehicles/pink_coupe/v1/`. The tools that made it are in Part 18's archive. Baking it again also needs modules from Part 16's archive and the study in `car/`. Never import those from a live episode.
+* **`library/cast`, `cast_sh2` and `cast_old`** are three different sets. Keep the older people, cars, sets and textures, because earlier films need them.
+* **`library/vo/cache`** holds every recorded take, named by its contents. Never delete from it. Pocket TTS can't make the same take twice, so for Marv and Gus the cached file is the only copy.
+* **Marv's pistol** and other shared props are in `library/props`.
+
+Most of `library/` is too big for Git and exists only on this disk. The same goes for the archive. Keep a separate backup.
+
+## Rebuilding an old film
+
+A rebuild is for study. It can come out slightly different, because the graphics card may change a few pixels by one level. Never release one. The film that was approved is the one in `films/`.
+
+**Part 18 and later**
+
+1. Make a separate checkout of the film's source commit, which is on its card. Use the same workspace Python, and give it its own configuration, logs, locks and caches.
+2. Restore the archived media. For every path under `saved` in `direction.json`, copy the file `checks/direction-inputs/<its SHA-256>` back to that path and check the SHA-256. Don't overwrite a file that differs.
+3. Assemble it with `corner build N prep`, then run `corner verify N --full --only standard,episode` before rendering.
+4. Render the early cut, then the review movie, and run the full verification.
+5. Compare the records and the picture with the original.
+
+`production_cycle.py`, shown above, does most of this for you. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) records how it was first proved.
+
+**Earlier films** used older tools. [Release history](history/README.md) says what survives of each and what is missing.
+
+## Checking a finished film
+
+* `corner evidence N --check-delivery` compares the released movie with its record.
+* `corner evidence N --check-archive` checks the files kept in its archive.
+* `corner save N STEP` retries a local safety copy of an episode's sources if a build said it couldn't make one.
+* `corner doctor` checks the tools, the disk and the environment.
+
+If a release stops halfway, follow [the rules](CONTRACT.md#release). The same command picks it up. Don't move files by hand to help it along.
+
+## Records and studies
+
+These describe the past. They are worth reading to learn something and are never instructions, even where they sound like it.
+
+| Where | What it is |
+|---|---|
+| `films/partN.md`, `films/partN.checks.json` | the card and the release record of a delivered film |
+| [`history/`](history/README.md) | where older films keep their scripts and sources. `index.json` and `protected.json` are fixed records, so leave them alone |
+| [`films/series-state.md`](films/series-state.md) | the story ledger kept until Part 18. It isn't updated any more |
+| [`benchmarks/`](benchmarks/BENCHMARKS.md) | production audits, tool measurements and the documentation audit |
+| `car/`, `evidence/` | workshop history of the car and the first films |
+| [`DIRECTING_TESTS.md`](../tools/corner/DIRECTING_TESTS.md), [`PRODUCTION_TESTS.md`](../tools/corner/PRODUCTION_TESTS.md), [`PLAN.md`](../tools/corner/PLAN.md) | how the production tools were tested and planned |
+| [`../archive/`](../archive/README.md) | everything else that is finished but worth keeping |
+| [`../test/`](../test/README.md) | experiments, one folder each |
+
+Don't delete historical material. If something looks useless, say so to the owner and let them decide.
+
+## Measuring
+
+`corner metrics --discover N` finds the sessions that made a film, and `corner metrics --episodes 20-25` compares films with the baseline. It reads Codex sessions. Check its picks against the times of the owner's messages, because one film can spread over several chats. The [earlier audits](benchmarks/AUDIT-22-25.md) explain how to measure films made by Claude.
+
+Render times on this laptop swing by about half depending on how warm it is and what else is running. Compare two versions by alternating them in one sitting, and don't set a new number against an old one.
+
+For a change to the picture, compare the same shot moving, frame by frame. Stills and averages have missed shimmer that the owner saw at once.
+
+## Changing these documents
+
+* The owner reads these documents. Write for them first, in plain words, and explain a term before you use it.
+* Give each fact one home and link to it. The [README](README.md#which-document-to-read) says what each document is for.
+* Describe what the software does today. If it falls short of the rules, add it to [current limits](CONTRACT.md#current-limits) and take it out when it's fixed.
+* A choice that worked in one film is an example. It becomes a rule only when the owner says so.
+* Don't make an agent memorise what the software already guarantees. Name the command and what it promises.
+* `corner prompt save` copies the "How to work" part of [PROMPT_TEMPLATE.md](PROMPT_TEMPLATE.md) into every brief, so keep it short.
+* `corner lint` warns if FILMMAKING.md or PLAN_NEXT.md outgrows its limit. This finds broken links:
+
+```sh
+cd /workspace/corner
+python3 -B ../tools/check_links.py README.md PLAN_NEXT.md PROMPT_TEMPLATE.md FILMMAKING.md CONTRACT.md DIRECTING.md MAINTENANCE.md
+```

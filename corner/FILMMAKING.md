@@ -1,53 +1,261 @@
-# The Corner • production
+# Making a good Corner film
 
-Work locally in `/workspace/corner` with `/workspace/venv/bin` first on PATH. Use the Python, ModernGL, EGL and FFmpeg setup here. N is the number in the brief. Keep work in `episodes/partN/`. Protect other productions, the shared engine, kit, library and previous releases. No uploads, attachments, publishing or pushes. The one exception is `corner listen` and `review --listen`, which send clips to OpenAI on the owner's ChatGPT sign-in.
+This guide is about the film itself: the story, the acting, the camera, the sound, and how to judge your own work. It is for the agent making an episode, and for the owner who wants to see what the agents are aiming for.
 
-**Planning** has a separate [interview and brief](PLAN_NEXT.md). **Production** starts from that saved brief and the workspace make-the-film skill. Follow [the production contract](CONTRACT.md) for ownership, checks and approval. Use [Directing](DIRECTING.md) for the scene grammar, staging hooks and examples.
+Almost everything here is advice. The few things that must always hold are in [the rules](CONTRACT.md). Commands and file formats are in [the technical reference](DIRECTING.md).
 
-## Executable map
+The examples come from finished episodes. Each one shows what solved a problem once, so borrow the thinking and leave the recipe. They are "Four Stars" (Part 17), "Hard Boiled" (18), "Cover Me" (19), "Standing Anywhere" (20), "Wait for the Flush" (21), "Use the Voice" (22), "Keep Your Distance" (23), "The Drop" (24) and "Feel the Burn" (25).
 
-* Start with `REPO_MAP.txt` and check Git before claiming the episode. The map covers the engine and newest fork. Its footer explains dynamic imports, star imports and optional hooks. `corner fork N` refreshes the default. After forking, **`python3 -B repo_map.py N`** prints your slot's current map even if a different film started later. Omitted template copies live in `../tools/corner/templates/directed-v1/`.
-* Use `corner inspect FILE.py --outline`, then `--symbol NAME`, `--callers NAME` or `--changed` for the relevant code. Use `corner help COMMAND` for working examples.
-* After a restart or compaction, **`corner status N --resume`** shows the slot, current candidate hash, job, milestones, shot IDs, recent notes and next step when available. Check the latest owner request and the slot's `PROMPT.md`. A digest or an old note cannot grant approval.
+When instructions disagree, the owner's latest message comes first, then the episode's brief, then this guide.
 
-| Question | Where to look |
+**Contents** · [What a Corner film is](#what-a-corner-film-is) · [Story](#find-the-film-before-you-build-it) · [Staging](#decide-what-the-audience-looks-at) · [Camera](#use-the-camera-with-a-reason) · [Acting](#acting) · [Movement](#movement-weight-and-physical-comedy) · [Voices](#lines-and-voices) · [Sound](#music-effects-and-silence) · [Editing](#cutting-and-pace) · [Subtitles](#subtitles) · [The look](#the-look) · [How to work](#how-to-work-on-a-film) · [Judging it](#judge-your-own-film) · [The owner's notes](#work-from-the-owners-notes)
+
+## What a Corner film is
+
+One complete comic story, 50 to 60 seconds long, made for a phone held upright. It has to make sense to someone who has never seen another episode.
+
+Two people carry the series.
+
+* **Marv** usually wears a midnight-blue tuxedo and an earpiece. He is proud, careful with money, and treats every small problem as an operation. He tends to talk himself into the trouble.
+* **Gus** usually wears plum check over cream. He is calm, sees everything and says little. He often has the line that undoes Marv, and he never behaves as if he has said something funny.
+
+Neither of them is stupid. Each has a sensible reason for what he is doing, even when it is absurd.
+
+The tone is an ordinary problem played completely straight: a bus that smells of eggs, an argument by text message, a sofa stuck in a doorway. Nobody winks at the audience or plays for a laugh. The comedy comes from how seriously they take it. The owner prefers grounded, everyday setups to surreal turns or spy mythology, and enjoys implied innuendo and mild swearing.
+
+Keep it safe for YouTube and TikTok. Suggest things and let the audience finish the thought. In earlier films that meant a pistol fired at an egg in the air and never at a person, and a cut before any clothes came off.
+
+## Find the film before you build it
+
+**Say it in two sentences.** What happens, and what is different at the end. Each event should cause the next. If two scenes could swap places, you have a list and not yet a story.
+
+**Give every action a cause we can see.** When the owner asks "why would he say that?", a better line rarely helps. Something is missing just before it.
+
+**Choose what the audience knows, and when.** If we know more than a character, we wait for him to find out. If we know less, we are surprised with him. In "Use the Voice" the owner wanted us as baffled as Marv until the cat comes running, so nothing earlier hints at where it is.
+
+**Make it readable without an explanation.** If the idea needs a sentence of explaining, look for an object, an action or a reaction that says the same thing. If there isn't one, choose a simpler idea. Settle this in planning, where it costs nothing.
+
+**Build one joke properly.** Set it up, make it worse, then turn it. "Standing Anywhere" repeats one situation, Marv stopping to text, on a pavement, in an alley and beside a motorway. He stands the same way each time while the place gets worse.
+
+**Let contrast do the work.** In "Feel the Burn" Marv puts a pistol on the dashboard and Gus doesn't react at all. Then the lotion comes out.
+
+### Openings
+
+There is no opening formula. The first second or two should give a stranger a reason to stay: trouble already under way, a face that wants something, an image that needs explaining, a line, a sound or a silence. Music can start on the first frame. So can a wide shot in which almost nothing moves. Most earlier episodes opened on one raised word followed by two seconds of silence. That is now one choice among many.
+
+Look at the first two seconds on their own, at phone size, with and without sound. If you would scroll past, change them.
+
+### Endings
+
+The ending is the last thing that changes. It can turn the meaning of what we have seen, or rest on a look, a sound, or something a character decides not to do. Cut when it has landed.
+
+* "Good. Don't let us get away." turns a failed surveillance job into a plan. The first version of "Keep Your Distance" ended on a quiet step, and the owner found it weird. One line fixed it.
+* Marv opens his mouth to answer, thinks better of it and shuts it ("Four Stars").
+* The cat ignores Marv completely. Then both its ears turn to the tin ("Use the Voice").
+* A phone rings. "It's for you." Nobody moves, and we cut on the ring ("Standing Anywhere").
+
+If the last seconds feel empty, louder music or a longer hold won't help. Either the story ended earlier, or its last turn is missing.
+
+Something left unexplained can be part of the fun, as long as you chose it. Nobody ever says what the lotion is for.
+
+## Decide what the audience looks at
+
+**One thing at a time.** Know the one thing each shot is for. If a face and a hand both matter, put them close together or give each its own moment.
+
+**Use the tall frame.** Stack things in height and depth: a hand low and near, a face above it, someone listening behind. Two people side by side in a wide shot both end up small. Faces and hands read well on a phone. Small props don't, unless you bring them near the lens or give them a shot.
+
+**Make the place clear early.** Show who is where before it matters. Keep left and right consistent across cuts, so a look to the left meets the person on the left.
+
+**Follow every object.** Know whose hand it is in and where it goes when it leaves the picture. The last joke of "The Drop" works because we see the bill go back in the wallet, the wallet go back in the jacket, and both hands come up empty before Marv claps.
+
+**Hide things on purpose.** In "Feel the Burn" we never see the laptop screen. We see its light change on Marv's face, which is funnier and keeps the film safe to post.
+
+**Place every contact.** The engine has no physics. A foot rests on the floor because you put it there. Look at each contact through the film's camera and from a second angle. When a pose looks wrong, try a simpler pose before you correct a complicated one.
+
+## Use the camera with a reason
+
+Pick the height, distance and lens that make the shot's one thing easy to read. Then decide whether the camera needs to move at all.
+
+**Stillness is a real choice.** A fixed frame gives an actor room, makes a pause uncomfortable and lets a tiny movement count. "Use the Voice" ends on one low, wide, locked shot. Because the frame stays put, the cat's run has a stage, and two turning ears are enough to finish the film.
+
+**Move when the move says something.** It can reveal, follow, close in on a decision or change whose side we are on. A slow drift added to keep a shot alive makes every shot feel the same.
+
+**If a picture feels dead, look at the acting first.** Try a breath, a blink, weight shifting to the other foot, light passing over a wall, or someone going about their day in the background.
+
+**Light the faces first.** A face should stand out from what is behind it, and we need the eyes when a thought matters. Marv and Gus have different skin and often need different light. In the night scene of "Feel the Burn" Gus has a soft light of his own.
+
+Problems that a better camera position has solved:
+
+| Problem | What helped |
 |---|---|
-| Cast or wardrobe | `engine/ensemble/`, `library/cast/`, episode `craft.CAST`, `staging.fit` and `details` |
-| Speech or timing | `engine/voicebank.py`, `sound.py`, `directed.py`, `soundstage.py` and episode `voices.json`, `cues.json`, `mix.py` |
-| Stage, lenses or lighting | Episode `blocking.py`, `staging.py`, generated `play.py`, `engine/look.py` and [scene examples](DIRECTING.md#copy-sources-for-particular-scenes) |
-| Review | `engine/production.py`, `pose_checks.py`, `screening.py`, `check.py` and `presets.py` |
+| A low angle hid Gus's face behind the birthday cake | Raising the camera to waist height |
+| A case crossing close to the lens was too much to take in | Moving the camera back and using a longer lens |
+| We couldn't see the lotion Marv was hiding behind his back | Shooting over his shoulder |
+| A wide opening made everyone's eyes too small to read | Cutting to a closer reaction |
+| The joke was that only the place had changed | The same height and lens at all three stops |
 
-## What to prove on screen
+## Acting
 
-Study the moving footage locally. For timing, start with the profile meals under `/workspace/ref/profiles/cornfake_ai/` (Venezuela 7.7–9.3 s, Spain 7.3–8.8, Brazil 5–6). For treatment see the six refstyle clips in `/workspace/ref`, especially 5 at 38–40 s for a 4:3 reaction and 6 at 4.2, 6 and 10.9 s for hairline, locks, light and cloth. Keep reference figures, footage and recordings out of the picture and mix. Demonstrate progress with matched renders, observed performances and honest limits.
+**The thought comes first.** Something happens, the eyes go to it, the face changes slightly, the head follows, and then comes the body or the line. Give each step a few frames. A reaction that lands on the same frame as its cause looks mechanical.
 
-* Aim for 50–60 seconds, at most 1,800 frames at 30 fps. Let the story determine shot count, cast and setting. Aim for roughly 7,500 triangles per character and economical props.
-* **Opening** — Start on motion and exactly one spoken word by one character. Make it a controlled, raised-volume exclamation that catches attention without startling. No card or pickup. Leave the natural decay and deliberate silence alone through frame 59. All other words, breaths, music, ambience and effects wait until at least frame 60 (sample 96,000 per channel at 48 kHz). Allow for codec lookahead. Check the attack, decay, silence and transition in the stems and decoded AAC. Compare the level with ordinary speech.
-* Write a complete screenplay and a provisional board with real blocking. Keep line, action and shot IDs stable. Conform reactions to the selected takes, with 1,600 samples per frame and exclusive ends. A speaker may be offscreen.
-* Test risky contacts, expressions, wardrobe, eyelines, light and cuts from multiple angles. Check hidden angles, hip, knee, shoe and prop clearances on the actual furniture. The stage has no physics solver. Inspect a complete early audiovisual workprint and keep it with its sources. For each change, compare the same moment in both cuts.
+**Do less.** Give each moment one clear intention. Still shoulders and moving eyes are often enough. Remove any gesture that only illustrates a word.
 
-## Dialogue and motion review
+**Let people listen.** The face of the person hearing a line is often the better shot.
 
-Audition alternate readings with `corner direct N take ID`. Compare the raw recording with the trimmed clip when a consonant sounds weak. Preserve quiet onsets and releases, including delayed stops. Re-audition and reconform after changing a take. Keep directions and intended emphasis separate from the caption.
+**Let a feeling change in steps.** The last gag of "Wait for the Flush" improved when Marv let go of his breath a little earlier and half smiled. He believes he has got away with it, and then he hasn't.
 
-Run **`corner review N --speech --listen`** before review. The local listening page pairs exact line clips with the surrounding decoded mix. Parakeet compares words, the checker measures correlation and GPT-6.3 Astra listens to each flag. A mismatch or long pause deserves investigation. A clean transcript cannot establish pronunciation, prosody, emphasis, naturalness or a convincing sung note. Include unusual deliveries with `--line ID`. Compare alternate takes, retime or retake where warranted, and record unresolved concerns and lines that still need the owner's ear in `checks/review-notes.txt`.
+**Keep the two men different.** Marv fusses, adjusts and performs. Gus barely moves. The contrast is funnier than two busy people.
 
-Any agent can hear with **`corner listen FILE... --ask "..."`**. Compare instead of asking for a review. Name the word or sound and put a doubtful take beside a good one, such as the locked take or the previous cut. “Which recording's first word sounds more like she's than he's?” finds a clipped consonant that “does this sound right?” misses. Takes are A, B, C in the order you list them. It asks in every order and gives a verdict only when they agree. A damaged sound can pass when one recording is judged alone, because context fills it in. Use it on audition takes, sung lines and the finished mix. The answers are advice, and opinions on performance are one listener's view.
+**Don't move everything together.** Eyes, head, shoulders and hands start and stop at different moments. When they all share the same frames, the figure looks like a puppet.
 
-Use `corner direct N preview ID` for a numbered sheet and motion summary. `corner review N --jitter --sheet` locates rapid reversals in an encode. Inspect those moments at speed and in adjacent frames. Camera moves, props and deliberate vibration all count. Use `--frame F` for native detail or `--changes` to compare iterations. Review the entire encode, including both sides of cuts and dialogue handoffs.
+## Movement, weight and physical comedy
 
-## Approval and delivery
+**Get ready, act, settle.** A heavy action bends or leans before it starts and takes time to finish. Loose parts arrive last: a jacket hem, hair, a belly, a tail.
 
-Stop after steps 1–4 with the checked candidate path, sidecar and full SHA-256. Feedback starts another iteration. Only explicit owner approval of those exact bytes unlocks step 5. Follow [Tier 2](CONTRACT.md#tier-2--after-approval) for delivery and guide updates. Keep the current handoff below and older stories in their cards. Rebuild historical work only in a separate checkout of the recorded source commit with its local inputs.
+**Keep planted things planted.** A sliding foot or a hand creeping across the floor undoes everything else.
+
+**Show effort slowly.** The first push-ups in "Feel the Burn" shook Marv's whole body eleven times a second, and the owner saw a fault. A slow, uneven strain in the elbows, with his hands fixed to the carpet, read as effort.
+
+**Let the load lead.** When two people carry something, move the object as one solid thing and make the hands and bodies answer to it.
+
+**Think of an animal in phases.** Push off, stretch, land, gather, stop, settle. The cat's whole run takes less than a second. What sells it is air under the paws, the front feet catching first and the belly arriving late.
+
+**Stage a physical gag like a plan that fails.** We need to know what he is trying to do, see it nearly work, and then see exactly what goes wrong. In "Keep Your Distance" a yellow thread on the sofa passes a chip in the paint, so we can see one inch gained and then lost. Keep the key action in one shot when you can, because a cut in the middle can hide the joke.
+
+## Lines and voices
+
+**Write for one breath.** Cut words instead of speeding up a line.
+
+**Keep the performance separate from the words.** The script holds what is said. A separate direction says how. Writing the emphasis into the words can backfire: "What DROP?" in capitals came out as spelled letters.
+
+**Choose between real alternatives.** Make several readings and compare them in the scene, next to the lines around them. Listen for the stressed word, for whether it sounds like one thought, and for whether it suits the face on screen. "Where's Daddy's little meatball?" had a half-second hole in the middle until one continuous reading replaced it.
+
+**Try risky words early.** Single words, names, letters and words that run together can be misheard. "Tip her" kept turning into "tipper".
+
+**Protect quiet consonants.** Trimming can shave off the start or end of a word. "She's" became "he's" that way. Compare the finished line with the untrimmed recording.
+
+**Hold a sung note on a steady vowel.** Gus's long "you" sounded like "me", because the note sat on the "ee" at the front of the word. Holding the "oo" fixed it.
+
+**Make a pause earn its time.** Decide what happens inside it. One of the longest looks in "Standing Anywhere" follows "K's good, right?", and it needs nothing else. If nothing is happening, shorten it.
+
+## Music, effects and silence
+
+**Give every sound a job.** It can tell us where we are, what just happened, how to feel, or what is coming. If it only fills space, leave it out.
+
+**Decide where the music stops.** That is often the strongest cue in the film. In "Standing Anywhere" the pulse dies with the first typing dot. In "Keep Your Distance" it stops on "Done." In "The Drop" the song changes as the dancer lands.
+
+**Ask what "music" means.** The owner may want a new score or tracks they already have. For "The Drop" they meant two songs they had supplied.
+
+**Keep the words on top.** Lower music and busy effects under speech. Be careful with harsh, artificial high sounds. The owner heard a "weird crackling noise" in "The Drop", and the likely cause was the score's own percussion.
+
+**Put something inside a silence.** A quiet room, a breath or a distant car makes it feel chosen. Complete silence can sound like a fault, so save it for a moment the picture explains.
+
+**Use sound to place us.** The same noise can be thin in a headset and deep in the room. In "Wait for the Flush" that change carries us across a cut.
+
+**Land on the moment of contact.** One well-chosen sound on the right frame beats three sounds near it.
+
+## Cutting and pace
+
+**Cut when the shot has done its job**, or when a character's attention moves. There is no target number of shots. Recent episodes used anywhere from 13 to 35.
+
+**Move quickly through what we already understand**, and slow down where someone is deciding something. Walking, reaching and explaining can usually lose frames. Reactions often need a few more.
+
+**A few frames matter.** In "Cover Me", cutting five frames earlier stopped Marv's cuff from crossing the florist's face.
+
+**Check both sides of every cut.** Where is the viewer looking at the end of one shot, and where do they need to look in the next? Watch for a movement that repeats or skips.
+
+**Link two places with something we recognise.** "Standing Anywhere" cuts from Marv's shoes on the pavement to the same shoes in the alley. A sound can carry us across too, or a voice that starts before we see who is speaking.
+
+**Tell boring from confusing.** If attention drops because we already know, shorten it. If it drops because we are lost, show the cause. The two need opposite fixes.
+
+**Don't pad.** Sixty seconds is the limit and 50 to 60 is the aim. A finished story doesn't need stretching to reach a number.
+
+## Subtitles
+
+The finished film shows its spoken lines on screen, because many people watch without sound. They are part of the picture, so plan for them from the first board.
+
+* Leave room for them, and keep faces, hands and the important prop out of that area.
+* Keep each one short enough to read at a glance. Break a long line where a person would pause.
+* Never let a subtitle give away a payoff before it is spoken.
+* Show the words that are said, spelled the way a reader expects.
+* Check them at phone size over the brightest shot and the darkest one.
+
+## The look
+
+Everyone and everything belongs to the same hand-painted world: simple low-poly shapes, visible brushwork, grain and a slightly pixelated texture. The approved reference is "Hard Boiled" (Part 18), recorded as **style-1**. Invent places, light and clothes freely inside it. If you want to change the overall look, ask the owner first.
+
+The owner has asked for these things:
+
+* **New characters** share the hand-painted, grainy finish of Marv and Gus. The one exception in the reference film is the egg man, whose face looked "a little too modern and 3D".
+* **Extras, cars and props** can be very simple as long as they share that finish. An empty street feels unfinished.
+* **The pink coupe** shows rough, painted strokes. The owner liked it in "Cover Me", and "Wait for the Flush" uses the same finish.
+* **The city** feels old, dense and European, as it did in Episode 1.
+
+See [where to copy these from](DIRECTING.md#places-to-copy-from).
+
+## How to work on a film
+
+Write the whole script before final staging. Then work in the order of what could go wrong.
+
+1. **List the few moments most likely to fail.** It might be an unusual movement, a contact, a risky word, or whether the last joke reads on a phone.
+2. **Test those first, as cheaply as you can.** A still settles staging. A two-second clip settles movement. A few readings settle a word. For the moment that matters most, make two versions and look at them side by side.
+3. **Get to an early cut quickly.** That is the whole film, first frame to last, with sound, small and rough. Keep it, because it is how you will tell whether later work helped.
+4. **Watch it like a stranger.** Write down where you were bored, lost or distracted. Change the cause and look at the same moment again.
+5. **Stop when a viewer wouldn't notice the difference.** Passing the checks is the starting point and says nothing about whether the film is funny. Extra checking doesn't improve it either. Spend the time on its weakest moment.
+
+### Using the make-the-film skill
+
+The workspace has a general skill called [make-the-film](../tools/make-the-film/skills/make-the-film/SKILL.md). Its method is good and this guide follows it. It was written for open briefs, so some things differ here.
+
+| In the skill | In a Corner episode |
+|---|---|
+| 1. Find what happens | The brief has already chosen the subject. Say the film in two sentences and get one real picture from it early. |
+| 2. Proof your biggest doubt | Start with the brief's list of unresolved questions. |
+| 3. Build to a workprint | This is the early cut. |
+| 4. Look, name, change | This is where most of the work happens. |
+| 5. Deliver what you saw | Corner splits this in two. Make the checked review movie and stop. Release follows only after the owner approves that exact file. |
+
+The skill leaves subject, cast, look and sound open. Here the brief and the series settle most of that. Skip its advice on renderers, encoding and cloud machines, because Corner supplies them. Its page on sound assumes nobody can listen, and here you can ask.
+
+## Judge your own film
+
+| Look or listen this way | Ask yourself |
+|---|---|
+| Without sound, at phone size | Could a stranger say who wants what, and what changed? |
+| Sound only | Is every word clear? Does anything click, hiss, cover a line or go dead? |
+| Picture and sound, start to finish | Where does attention drop? Does the payoff land? |
+| The first two seconds, then the last two | Would I stay? Does it end, or just stop? |
+| Both sides of each cut, the fastest movement and every contact, full size | Does anything jump, slide, pass through or vanish? |
+| The same moment, before and after a change | Is it better, or only different? |
+
+Single frames show poses and contacts well and timing poorly. If you could only step through frames, look at runs of consecutive ones and say so in your report. [The review commands](DIRECTING.md#look-at-your-work) find each of these moments for you.
+
+**Ask about sound.** `corner listen` plays a clip to GPT-6.3 Astra, a model that can hear, and prints its answer. It is good at a pointed comparison between two recordings and unreliable on open questions such as "does this sound natural?" Use it on takes, songs, effects and the whole soundtrack, whether or not anything was flagged. It is one listener's advice. See [how to ask well](DIRECTING.md#listen-to-it).
+
+Whether it is funny, whether a performance feels right and whether the film is finished are the owner's calls. Say plainly what you could not judge.
+
+## Work from the owner's notes
+
+The owner describes what they noticed. Your job is to find what caused it, which may sit earlier than the moment they named.
+
+| The owner said | The cause, and what changed |
+|---|---|
+| "marv is jittering/shaking a lot at the beginning" | A fast tremble through his whole body. It became a slow strain in the arms. |
+| "the last 'you' doesnt sound right, sounds like 'me'" | The sung note was held on the wrong part of the word. |
+| "at the end its weird and quiet" | The story's last turn was missing. A new last line supplied it. |
+| "why would he say that though?" | Nothing before the line gave him a reason. |
+| "That also looks bizarre. Can you just simplify that?" | A complicated squat. A narrower, plainer one replaced it. |
+
+* Change what they asked for and keep what already worked. Then check the shots on either side.
+* The newest note wins, even over something the brief fixed. Update the script so the files agree with the film.
+* If a note can't be done, or would break something else, say so and offer the closest thing that works.
+* Show the same moment before and after.
 
 ## Continuity facts
 
-[Earlier releases](films/) · [Parts 20–24 notes](history/continuity-20-24.md) · [Early continuity](../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md)
+This block is a release record. It is here only because the release tool still looks for it, and new episodes don't continue from it.
 
-The latest released episode is Part 25, “Feel the Burn”. See `films/part25.md`.
-Master `films/part25.mp4`, SHA-256 `a787c7ea1349f59d22b1d614afa2f6327761a4e50055c6e1f80571ebde1c71de`, script `../archive/corner/part25/SCRIPT.md`.
-On Marv's birthday, at home, he does push-ups in his midnight-blue tux and right earpiece to a trainer's video on a laptop on the bedroom floor. The video stays unseen. When the trainer rips the client's clothes off, Marv says “Okay”, takes a small unlabelled white bottle from his trouser pocket and shakes a dollop onto his left palm. Gus, in plum check over cream, walks in singing “Happy birthday to you” with a small iced cake and one lit candle. The song dies on “you”. Marv's lotion hand stays behind his back.
-Gus shows the target on his phone: the trainer, grinning in a lime tank top, thumbs up. “Never seen him before.” The laptop calls “Feel the burn!”, Gus looks down and Marv shuts the lid with the toe of his shoe. The cake stays in the bedroom.
-At blue hour the pink NO PLNS coupe is parked down a narrow old-town street, nose toward the client's house, both men belted, Marv at the wheel. Two silhouettes stretch behind a sheer curtain in the ground-floor window. “Okay.” Marv sets his pistol on the dash, muzzle toward his door. It is never aimed or fired. Then the same bottle, one shake over his palm. Gus, not turning his head: “Put the lotion down, Marv.” Hard cut.
-Nobody says what the lotion is for. The trainer's name, the client and the mission's purpose remain open. The aerobics loop and the spy pulse are original, in `../archive/corner/part25/mix.py`. Gus's sung line is tuned from his own spoken take by `../archive/corner/part25/song.py`.
-Part 25 source commit `b57d1b8456f2cf48a66287c09f62c641b37cb823`.
+Latest release • Part 25, "Feel the Burn" • [card](films/part25.md) • script `../archive/corner/part25/SCRIPT.md`
+Master SHA-256 `a787c7ea1349f59d22b1d614afa2f6327761a4e50055c6e1f80571ebde1c71de`
+
+Earlier story notes are in [the history folder](history/README.md).

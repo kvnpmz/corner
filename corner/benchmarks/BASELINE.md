@@ -1,6 +1,6 @@
 # Part 15 · Open Channel
 
-**Part 15 is the style reference.** Keep the painted surfaces, readable silhouettes, warm key light, cool shadows and moving performances. Use [the live engine](../engine/) with the [character look](../../archive/corner/part15/part15/characters/episode.glsl) as a reference. Preserve the [V4 control](../../test/afterrain/v4/) and [Part 15 cast](../../archive/corner/part15/media/cast_part15/).
+This is a record of Part 15, which was the style reference until [Part 18](../films/part18.md) was approved as [`style-1`](../MAINTENANCE.md#the-look). What it did well is still worth studying: the painted surfaces, readable silhouettes, warm key light, cool shadows and moving performances. Use [the live engine](../engine/) with the [character look](../../archive/corner/part15/part15/characters/episode.glsl) as a reference. Preserve the [V4 control](../../test/afterrain/v4/) and [Part 15 cast](../../archive/corner/part15/media/cast_part15/).
 
 Run `corner ratchet 15` from `/workspace/corner` to compare the released film’s SHA-256 with the [Part 15 benchmark](part15.json). For the original evidence, see the [measurements](../../archive/corner/part15/out/part15/candidate/checks.json), [render settings](../../archive/corner/part15/out/part15/render.json), [approval](../../archive/corner/part15/out/part15/release/approval.json) and [release state](../../archive/corner/part15/out/part15/release/state.json). The approved SHA-256 for Part 15 is
 

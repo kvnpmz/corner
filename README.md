@@ -1,17 +1,15 @@
 # Film workspace
 
-Open [The Corner](corner/README.md) in `/workspace/corner`. Put `/workspace/venv/bin` first on PATH and run `corner ratchet` for the latest comparison.
+Start with [The Corner](corner/README.md), the animated series in `/workspace/corner`. That page explains how a film is made, from the first chat to the finished movie.
 
 | Find | Open |
 |---|---|
-| Episodes | [Films, cards and series state](corner/films/) · [Plan the next episode](corner/PLAN_NEXT.md) |
-| Production | [Rules](corner/CONTRACT.md) · [Filmmaking](corner/FILMMAKING.md) · [Code map](corner/REPO_MAP.txt) |
-| Tools | [Corner CLI](tools/corner/README.md) · [Video checks](tools/video_check.md) · [Installations](tools/) |
+| Films | [Movies and their cards](corner/films/) · [Planning a film](corner/PLAN_NEXT.md) · [Release history](corner/history/README.md) |
+| Making films | [Filmmaking](corner/FILMMAKING.md) · [The rules](corner/CONTRACT.md) · [Directing](corner/DIRECTING.md) · [Maintenance](corner/MAINTENANCE.md) |
+| Tools | [The corner command](tools/corner/README.md) · [The scene checker](tools/video_check.md) · [Everything installed](tools/) · [Code map](corner/REPO_MAP.txt) |
 | Research | [References](ref/) · [Style studies](test/README.md) |
-| Earlier work | [Release history](corner/history/README.md) · [Tactical films](archive/tactical/) · [Archive](archive/) |
+| Earlier work | [Archive](archive/README.md) · [Tactical films](archive/tactical/) |
 
-Git keeps finished episodes on this disk. Keep a separate backup of the workspace, including local media and the archive.
+Git keeps the finished films on this disk only. Keep a separate backup of the workspace, including the local media and the archive.
 
-## How the workspace was flattened
-
-The [plan](archive/FLATTEN_PLAN.md) records each phase and the [report](archive/FLATTEN_REPORT.md) lists the moves, checks, disk savings and undo steps. The [archive guide](archive/README.md) maps the earlier projects. All eight phases are complete.
+The workspace was reorganised in December 2026. The [plan](archive/FLATTEN_PLAN.md), the [report](archive/FLATTEN_REPORT.md) and its undo steps are in the archive.
