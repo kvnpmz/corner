@@ -1,0 +1,50 @@
+{
+  "purpose": "Timing projection for T18-T20 and A02. Each beat is [start, peak, exclusive end, until or null]. No waveform or pose solving is required.",
+  "input": {
+    "scene": {
+      "version": 1,
+      "title": "Which one",
+      "end": 1500,
+      "actors": {"M": {"sit": [0, -0.75, 0]}, "G": {"stand": [1, 0, 0]}},
+      "surfaces": {"table": [0, 0, 1.4, 0.9, 0.75]},
+      "props": {"cup": {"at": [0, 0.75, -0.1], "solid": {"cylinder": [0.04, 0.1]}}},
+      "moments": {"hit": "word.all.that.2"},
+      "cameras": {"wide": [0, 1.4, 3, 0, 1, 0, 40]},
+      "shots": [
+        {"id": "first", "at": 0, "camera": "wide", "visible": ["M"]},
+        {"id": "reply", "at": "moment.hit", "camera": "wide", "visible": ["M", "G"]}
+      ],
+      "actions": [
+        ["yes", "M", "nod", "moment.hit-3", {"until": "moment.hit+6"}],
+        ["see", "M", "look", "shot.reply.start+10", {"to": "cup"}],
+        ["warm", "M", "feel", "cue.see.peak+3", {"mood": "warm"}],
+        ["take", "M", "hand", "cue.see.peak+10", {"side": "R", "to": "cup", "grip": "rim", "until": "line.all.end"}],
+        ["push", "cup", "move", "cue.take.peak+5", {"to": [0.05, 0.75, 0], "over": 4}],
+        ["go", "G", "walk", 120, {"to": [1, 0.4], "over": 20}],
+        ["stop", "G", "place", 145, {"stand": [1, 0.4, 90]}]
+      ]
+    },
+    "events": [
+      {"id": "all", "speaker": "M", "text": "Well, that is all that I did.", "start": 20, "end": 90,
+       "startSample": 32000, "words": [0, 0.5, 0.7, 0.8, 1.001, 1.2, 1.4]}
+    ]
+  },
+  "expected": [
+    {
+      "startSample": 32000, "hit": 50,
+      "beats": {
+        "yes": [42, 47, 65, 56], "see": [56, 60, 79, null], "warm": [51, 63, 64, null],
+        "take": [54, 70, 71, 90], "push": [71, 75, 76, null],
+        "go": [100, 120, 121, null], "stop": [145, 145, 146, null]
+      }
+    },
+    {
+      "startSample": 33599, "hit": 51,
+      "beats": {
+        "yes": [43, 48, 66, 57], "see": [57, 61, 80, null], "warm": [52, 64, 65, null],
+        "take": [55, 71, 72, 90], "push": [72, 76, 77, null],
+        "go": [100, 120, 121, null], "stop": [145, 145, 146, null]
+      }
+    }
+  ]
+}

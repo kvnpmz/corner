@@ -147,3 +147,35 @@ Feature: Deliver approved bytes once and recover safely
     When its delivered bytes are verified
     Then delivery can be confirmed separately from archive recoverability
     And historical evidence cannot authorize a new production under that number
+
+  # test_sources.test_the_sources_of_every_released_film_are_in_this_repository
+  # test_sources.test_a_record_finds_its_commit_under_the_new_id
+  @L13 @tested @post28
+  Scenario: Locate the source of a release after Git history changes
+    Given the approval names the original source commit
+    When the repository looks up that commit
+    Then a recorded replacement ID is used if present and otherwise the recorded ID is used
+    And the resulting commit must exist
+    And an unresolved ID points the operator to release history
+
+  # test_sources.test_an_archive_is_still_compared_with_the_exact_sources
+  @L14 @tested @post28
+  Scenario: Preserve source integrity when a commit ID changes
+    Given a durable manifest names the same original commit as the release
+    And that commit has a new ID in this checkout
+    When the archive is verified against the mapped commit
+    Then matching Git file bytes pass and the resolved source ID is returned
+    And a mismatched source file still fails with its path
+
+  # cornerctl/commands/evidence.py run, cornerctl/durable.py verify, local Parts 16 through 28
+  @L15 @observed @post28
+  Scenario Outline: Report the extent of local recovery evidence
+    Given intact movie bytes and release records for <parts>
+    When the operator asks for the local archive check
+    Then the result is <result>
+    And the check leaves the recorded identities and delivered movie intact
+    Examples:
+      | parts | result                                                   |
+      | 16–18 | refusal because this historical record lacks a manifest  |
+      | 19–25 | a verified archive naming the mapped source commit       |
+      | 26–28 | a verified archive naming the unchanged source commit    |

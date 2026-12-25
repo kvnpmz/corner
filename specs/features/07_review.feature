@@ -20,7 +20,7 @@ Feature: Inspect a film and make the limits of review visible
     Given a loaded scene with a measured mix
     When the filmmaker queries positions, trials a frame range and inspects levels
     Then positions include physical and screen coordinates and gaze
-    And the trial groups problems in the chosen range
+    And the trial groups eyeline and contact findings for the chosen range
     And levels compare speech to the other sound underneath it
 
   # test_previews.test_reversals_and_smooth_drift
@@ -120,3 +120,39 @@ Feature: Inspect a film and make the limits of review visible
     When the filmmaker revises the film
     Then the latest instruction supersedes conflicting brief text
     And a changed movie needs its own checks, review and explicit approval
+
+  # test_crew.test_the_catalogue_names_every_cue_and_its_choices
+  # test_crew.test_the_list_of_cues_names_every_choice
+  @R13 @tested @post28
+  Scenario: Discover what a director can request without opening an episode
+    When the filmmaker asks for "corner direct actions"
+    Then the catalogue lists look, feel, hand, move, walk, place and idle choices
+    And it also lists the gestures including bend, custom phrase keys and camera choices
+
+  # test_crew.test_a_held_prop_leaves_the_picture_with_its_holder
+  # test_crew.test_where_tells_the_props_that_are_in_view_or_asked_for
+  @R14 @tested @post28
+  Scenario: Inspect exactly the actors and props requested
+    Given a cup on the set and a phone in a pocket
+    When the filmmaker requests positions without a filter
+    Then the visible actors and cup are reported and the stowed phone is omitted
+    When the filmmaker names only the cup
+    Then the cup's world and screen coordinates are reported without actor rows
+    When the filmmaker names an actor and the phone
+    Then both can be located even while the phone is stowed
+
+  # test_crew.test_a_take_reports_the_words_it_was_cut_by
+  @R15 @tested @post28
+  Scenario: Examine words in an audition
+    Given alternatives for "Well, that is all." with and without measured starts
+    When the filmmaker inspects the line
+    Then measured starts of 0, 0.5, 0.7 and 0.8 seconds appear at relative frames 0, 15, 21 and 24
+    And the unmeasured alternative can still show estimates with the original word punctuation
+
+  # cornerctl/commands/direct.py run, direct actions --json
+  @R16 @observed @post28
+  Scenario: Read the machine catalogue
+    When an agent requests the action catalogue as JSON
+    Then cues lists the six scene verbs and idle with settings and named choices
+    And each entry under actions describes gesture controls, rise and fall as named fields
+    And custom and camera identify the additional modes

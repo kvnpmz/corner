@@ -2,19 +2,26 @@
 
 ## Baseline and limits
 
-The review began at `8c931246aeed5b4131b54978752fd436b5287d59` with 1,352 tracked paths, no live episodes, 62 modified tracked files and 11 untracked files. Another session changed the status implementation and a test, added an efficiency report and committed the implementation as `d1a3b16de06237c09dddbe59c2204a8664e7e165` during the review. That commit is the comparison point. The tests ran on a moving working tree. I ran the new resume test separately and rechecked the guide suite after that commit.
+This update covers the five commits from `b935fbf` (exclusive) through `7230f8aea95e541b76803a746a2a3be8b766de0e` (inclusive). The starting checkout was clean, with 1,411 tracked paths and no production under `corner/episodes`. The review follows the [original scope](workspace.md) and focuses on the 61 paths in that diff.
 
-The following read-only identifier covers 173 implementation, template and configuration files. It matched before and after `d1a3b16` was committed. It excludes tests, local media, Git modes and installed dependencies.
+| Commit | Material reviewed |
+|---|---|
+| `e45583e` | Scene and word resolution, poses, contacts, gaze, directing commands, guide, [four study overlays](../test/virtual_crew/README.md) and tests |
+| `080e38b` | Measurement retention, shared brief replacement checks, brief history wording and corrected verification flags |
+| `90e02a6` | Source ID translation, durable checks, rehearsal, guides and prior updates to this specification |
+| `20d6644` | Tracked production and filmmaking audits. Both describe earlier workloads |
+| `7230f8a` | Comment-linter exclusions, including the study overlays. No change to film execution |
+
+A read-only fingerprint covers 178 Corner implementation, template and configuration files including the new source map. It excludes tests, installed dependencies, Git modes, local media, overlays and unrelated tooling.
 
 ```sh
-git ls-files -co --exclude-standard -z -- corner/engine corner/kit/glb.py tools/corner/cornerctl tools/corner/templates tools/corner/release/cornerrelease tools/video_check.py tools/corner/corner.toml | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum
+git ls-files -co --exclude-standard -z -- corner/engine corner/kit/glb.py tools/corner/cornerctl tools/corner/templates tools/corner/release/cornerrelease tools/video_check.py tools/corner/corner.toml corner/history/commits.json | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum
 ```
 
-Observed `32f980cb1b59c0f37c72a4acae5aa94a32cd384b8d22c40b2bb28b263ed5652e`.
+Observed `dc3e9d135a9ff5b82081743d2847978eefd093effb5f2f2c24af300ec9ac99ed`.
 
-Changes since Part 28 include production brief revision, bounded searches and scene diagnostics, more detailed resume and wait behavior, cancellation, subtitle and screening refinements, painted-map reuse and the new measurement cache. `@post28` points out selected affected scenarios. A checkout of the earlier revision lacks some features and test references.
+Product intent still comes from the [contract](../corner/CONTRACT.md), [planning rules](../corner/PLAN_NEXT.md), [directing guide](../corner/DIRECTING.md) and owner decisions. The [maintenance guide](../corner/MAINTENANCE.md) distinguishes private study work from delivery. No production, archive or released record was changed. No GPU film rebuild, real voice generation or remote listening, independent backup restore, creative assessment or benchmark replay was performed in this update.
 
-Sources of intent were the [product README](../corner/README.md), [contract](../corner/CONTRACT.md), [planning rules](../corner/PLAN_NEXT.md), [directing guide](../corner/DIRECTING.md), [maintenance guide](../corner/MAINTENANCE.md) and command guides. I traced corresponding readers, writers and tests, inspected release cards, archived boards and manifests, and compared local movie bytes. The review did not modify or release a production, send real listening requests, run a full archived render, call real voice generation providers, evaluate creative quality or verify an independent backup.
 
 ## Checks run
 
@@ -22,18 +29,20 @@ The workspace Python reported 3.14.10. The following are results for this sessio
 
 | Suite | Observed outcome | Interpretation |
 |---|---|---|
-| [Corner](../tools/corner/tests/) | 416 passed, 993.807 s | Includes command, drift, production, engine, proof and review tests |
-| Additional resume case | 1 passed separately | `test_repairs.test_resume_names_what_changed_since_the_newest_movie` appeared after discovery |
-| [Release](../tools/corner/release/tests/) | 41 passed, 188.041 s | Disposable Git and synthetic candidates, including interruption and concurrency |
-| [Scene checker](../tools/test_video_check.py) and [constraints](../tools/test_video_constraints.py) | 33 passed, 108.958 s | Includes generated cases, cache and replay, clock and hook tests |
-| Workspace file and link tools | 191 passed, 1 skipped | The temporary filesystem did not support block sharing. The real-kernel refusal case passed |
-| Recall and monitor | 15 and 30 passed | Monitor emitted resource warnings for unclosed SQLite connections and a file. This run does not establish a production leak |
+| [Corner](../tools/corner/tests/) | 467 passed, 448.150 s | Single discovery including resume, cue, CLI, measurement, planning and historical source tests |
+| [Release](../tools/corner/release/tests/) | 41 passed, 127.050 s | Disposable Git and synthetic candidates, including interruption and concurrency |
+| [Scene checker](../tools/test_video_check.py) and [constraints](../tools/test_video_constraints.py) | 33 passed, 57.070 s | Includes generated cases, cache and replay, clock and hook tests |
+| Workspace file and link tools | 191 passed, 1 skipped out of 192 | This temporary filesystem could not share blocks. I confirmed the real-kernel refusal passed and the sharing case skipped |
+| Recall and monitor | 15 and 30 passed | The monitor emitted resource warnings for unclosed SQLite connections and a file. This run does not establish a production leak |
 | Lock-in transactions and Sculta checker | 13 and 18 passed | Historical migration safety fixtures and offline model checker tests |
-| Shared `corner lint --strict` | Exit 0 | Guides and map passed. Episode-only results were pending with no live film |
+| Shared `corner lint --strict` | Exit 0 | Guides and map passed. Episode checks were pending without a live film |
 
-Total across these distinct test cases was **758 passed, one skipped**. Times describe this run on a shared machine. They are unsuitable for performance comparisons. No claim is made that all tools or all example rows are covered.
+**808 passed and one skipped across 809 distinct test cases.** The counts include each discovered test once. The focused filesystem diagnostic and read-only probes below add no cases to this total. One Corner process ran alongside the other suites in sequence. These times describe the run on a shared host. Do not use them as performance comparisons.
 
-From `/workspace`, run suites serially. The last single-case invocation need not be repeated when it is already included in discovery. Respect [host guidance](../corner/MAINTENANCE.md#before-you-change-anything-shared) on concurrent tests.
+All 50 added test methods are linked from the features. There are 42 in [test_crew](../tools/corner/tests/test_crew.py), two in [test_direct](../tools/corner/tests/test_direct.py), two in [test_movie](../tools/corner/tests/test_movie.py), one in [test_planning](../tools/corner/tests/test_planning.py) and three in [test_sources](../tools/corner/tests/test_sources.py). The existing resume case is now in the normal discovery count.
+
+Run the following from `/workspace`. Sequential execution is sufficient. Respect [host guidance](../corner/MAINTENANCE.md#before-you-change-anything-shared) on concurrent tests.
+
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -42,24 +51,26 @@ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
   /workspace/venv/bin/python3 -B -m unittest discover -s tests
   /workspace/venv/bin/python3 -B -m unittest discover -s release/tests
   /workspace/venv/bin/python3 -B -m unittest lockin.test_transaction
-  /workspace/venv/bin/python3 -B -m unittest discover -s tests -p test_repairs.py -k test_resume_names_what_changed_since_the_newest_movie
 )
 venv/bin/python3 -B -m unittest tools.test_video_check tools.test_video_constraints
 venv/bin/python3 -B -m unittest tools.test_check_links tools.test_move tools.test_unique_files tools.test_dedupe_media tools.test_remove_duplicate_media
 venv/bin/python3 -B -m unittest discover -s tools/recall
 venv/bin/python3 -B -m unittest discover -s tools/session-monitor
 venv/bin/python3 -B tools/sculta-check/tests/run_tests.py
+(cd corner && /workspace/venv/bin/python3 -B /workspace/tools/corner/corner lint --strict)
 ```
+
 
 ## Delivered movies
 
-Independent read-only checks found matching byte counts and hashes across **all 13** records from Parts 16–28. Part 16 has no approval commit field. The recorded commits for 17–25 did not resolve here. The recorded commits for 26–28 resolved. This script deliberately avoids the production proof reader.
+I independently verified the size and SHA-256 of all 13 local movies from Parts 16–28 against their records. Part 16 has no approval commit field. The nine approval records for Parts 17–25 resolved through [commits.json](../corner/history/commits.json). They use eight distinct source commits because Parts 20 and 21 share one. Parts 26–28 resolved directly. The following check bypasses the production lookup and proof reader. It also verifies the ten manifest hashes and all **1,201 Git-backed file entries** from those manifests. Counts are per manifest and can include the same file across films.
 
 ```sh
 venv/bin/python3 -B -c '
 from pathlib import Path
 import hashlib, json, subprocess
-for n in range(16,29):
+rename = json.loads(Path("corner/history/commits.json").read_bytes())
+for n in range(16, 29):
     stem = Path(f"corner/films/part{n}")
     record = json.loads(stem.with_suffix(".checks.json").read_bytes())
     movie = stem.with_suffix(".mp4")
@@ -68,12 +79,35 @@ for n in range(16,29):
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
     assert digest == a["candidate_sha256"] == a["approved_sha256"] == c["sha256"] == record["verified"]["master_sha256"]
     assert movie.stat().st_size == c["bytes"]
-    commit = a.get("commit")
-    present = bool(commit) and subprocess.run(["git","cat-file","-e",commit+"^{commit}"], capture_output=True).returncode == 0
-    print(n, "movie verified", "source available" if present else "source unavailable" if commit else "no source field")'
+    old = a.get("commit")
+    commit = rename.get(old, old)
+    assert bool(commit) == (n >= 17)
+    assert (commit != old) == (17 <= n <= 25)
+    if commit:
+        subprocess.run(["git","cat-file","-e",commit+"^{commit}"], check=True)
+    print(n, "movie verified", "mapped" if commit != old else "direct" if old else "no source field")
+    assert (record.get("schema") == 2) == (n >= 19)
+    if record.get("schema") == 2:
+        raw = Path(f"archive/corner/part{n}/checks/delivery.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == record["manifest_sha256"]
+        manifest = json.loads(raw)
+        assert old == manifest["source"]
+        files = [f for f in manifest["files"] if f["storage"] == "git"]
+        for f in files:
+            blob = subprocess.check_output(["git","show",commit+":corner/"+f["path"]])
+            assert len(blob) == f["size"] and hashlib.sha256(blob).hexdigest() == f["sha256"], f["path"]
+        print(n, len(files), "Git files verified")'
 ```
 
-The current CLI also verified the local archives of 26, 27 and 28 with 350, 443 and 300 durable entries respectively. Part 25 delivery passed but its archive check refused at the missing source blob described in [D1](findings.md#confirmed-discrepancies). Historical tags or contemporary copies should not be substituted for missing source revisions.
+The current `evidence --check-archive` command verified 5,373 durable entries across ten archives. For Part 25 the JSON result also reported `archive_verified=true` and `source=e5c3ac571b2395372e13997610ed18f2eaca324c`. Parts 16–18 each returned 3 because their records predate durable manifests. Historical source availability and schema support are separate results.
+
+| Part | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Durable entries verified by CLI | 565 | 603 | 387 | 451 | 678 | 1072 | 524 | 350 | 443 | 300 |
+| Git entries checked independently | 117 | 128 | 116 | 109 | 111 | 109 | 148 | 125 | 126 | 112 |
+
+The [maintenance account](../corner/MAINTENANCE.md#rebuilding-an-old-film) reports byte-identical historical renders for 19–25. It discusses a checker incompatibility and encoder thread counts. Those results are historical evidence. Verifying source bytes here did not rerun those renders or establish a new release pass.
+
 
 For [Part 28](../corner/films/part28.checks.json), FFprobe independently counted 1568 H.264 High pictures at 720 × 1280, yuv420p, BT.709 and 30/1 fps. It found 48 kHz AAC-LC stereo. Video duration was 52.266667 seconds, audio 52.266000. The master was 18,500,276 bytes with SHA-256 `496bf7011d3b9e49381d01bcbb852babef18c4d11d09f419945fef9667444a21`. The record reports 27 shots, 16 spoken lines, 2,508,800 mix samples per channel, −14.9 LUFS, −3.7 dBTP and zero measured delay in all three windows. I read the mix measurements from the record. I did not repeat the listening or loudness test.
 
@@ -81,24 +115,97 @@ For [Part 28](../corner/films/part28.checks.json), FFprobe independently counted
 ffprobe -v error -count_frames -show_entries stream=codec_name,profile,width,height,pix_fmt,color_space,r_frame_rate,sample_rate,channels,duration,nb_read_frames -of compact corner/films/part28.mp4
 (
   cd corner
-  for n in 26 27 28
+  for n in 19 20 21 22 23 24 25 26 27 28
   do
     /workspace/venv/bin/python3 -B /workspace/tools/corner/corner evidence "$n" --check-archive
   done
-  /workspace/venv/bin/python3 -B /workspace/tools/corner/corner evidence 25 --check-delivery
-  /workspace/venv/bin/python3 -B /workspace/tools/corner/corner evidence 25 --check-archive
+  /workspace/venv/bin/python3 -B /workspace/tools/corner/corner evidence 25 --check-archive --json
+  for n in 16 17 18
+  do
+    if /workspace/venv/bin/python3 -B /workspace/tools/corner/corner evidence "$n" --check-archive
+    then
+      exit 1
+    else
+      test "$?" = 3 || exit 1
+    fi
+  done
 )
 ```
 
+## Cue probes
+
+**Study overlays.** I read the four [rehearsal scenes](../test/virtual_crew/README.md) with the archived performance events. All 219 actions resolved, including 67 with `until`. The check compared durations, re-read shot and cue anchors, checked `until` separately and round-tripped the board and beats through JSON. It uses today's resolver and local voice files where an unmeasured word requires one. It does not load the full staging, validate the drawn poses or render a movie.
+
+| Overlay | Frames | Actions | With `until` | Example |
+|---|---:|---:|---:|---|
+| [25](../test/virtual_crew/part25/cues.json) | 1530 | 8 | 3 | A walk carrying a cake in a partly rewritten scene |
+| [26](../test/virtual_crew/part26/cues.json) | 1533 | 67 | 26 | Cases, hinges, bend and a handoff to Python for driving |
+| [27](../test/virtual_crew/part27/cues.json) | 1584 | 50 | 15 | Named moments and a pocketed phone |
+| [28](../test/virtual_crew/part28/cues.json) | 1568 | 94 | 23 | A dish, forks, moving gaze and repeated words |
+
+```sh
+(
+  cd corner
+  PYTHONPATH=engine /workspace/venv/bin/python3 -B -c '
+from pathlib import Path
+from types import SimpleNamespace
+import json, directions, scene_checks
+for n in range(25, 29):
+    folder = Path(f"../archive/corner/part{n}")
+    data = directions.read(f"../test/virtual_crew/part{n}/cues.json")
+    events = directions.read(folder / "performance.json")
+    plan = directions.resolve(data, events)
+    board, beats, _ = plan
+    actions = directions.action_rows(data["actions"])
+    scene_checks.Timeline.anchors(SimpleNamespace(scene=data, actions=actions), events, plan)
+    assert board["frames"] == directions.read(folder / "shots.json")["frames"]
+    assert [board, beats] == json.loads(json.dumps([board, beats]))
+    assert len(beats) == len(actions)
+    for row in actions:
+        if "until" in row:
+            assert beats[row["id"]]["until"] == directions.at(row["until"], board, beats, events)
+    print(n, board["frames"], len(beats), sum("until" in b for b in beats.values()))'
+)
+```
+
+**Small counterexamples.** Reproduced [D7–D9](findings.md#open-discrepancies-and-risks) without a render. The placement rows were `[0,0,0]` without an initial position and `[1,−0.75,1]` with one. The clipped look gave a nod at 28 with 30 expected. The control at 15 agreed at 41. The last two lines compare the inspection fallback and placed-word calculation on the same synthetic signal. They gave `[0,8,17,26,34,43,51]` and `[0,8,17,25,34,42,51]`. Use these observations to diagnose drift. Q09–Q11 propose the separate acceptance criteria.
+
+```sh
+PYTHONPATH=tools/corner/tests venv/bin/python3 -B -c '
+from test_crew import Film, scene, STANDING, directions, words, np
+from scene_checks import Timeline
+from types import SimpleNamespace
+import subtitles
+for actors in ({"M": {}}, STANDING):
+    film = Film(scene(actors, [["seat","M","place",50,{"sit":[1,-0.75,0]}]], end=1500))
+    print("placement", actors, [float(film.column("M", k)[60]) for k in ("x","z","seat")])
+for t in (2, 15):
+    s = scene(STANDING, [["face","M","look",t,{"to":[1,1,2]}],["yes","M","nod","cue.face.start+30"]], end=1500)
+    plan = directions.resolve(s, [])
+    print("look", t, "start", plan[1]["face"]["start"], "nod", plan[1]["yes"]["peak"])
+    try:
+        Timeline.anchors(SimpleNamespace(scene=s,actions=directions.action_rows(s["actions"])), [], plan)
+    except ValueError as err:
+        print(err)
+x = np.random.default_rng(1).normal(0, 0.1, 96000).astype("f")
+text = "Well, that is all that I did."
+print("inspection", [round(t*30) for t,_ in subtitles.starts(x, text.split())])
+print("word cues", [words.frame(dict(text=text, id="all", start=0, end=60, path="clip"), w, lambda _:x) for w in words.names(text)])
+'
+```
+
+I also checked a 40-frame walk anchored at 60 with both departure and arrival semantics (A16), inspected `direct actions --json` (R16) and repeated the in-memory draft checks for D4. D10 compares that JSON with the former command implementation. D11 follows from the sampling rules in source and tests.
+
 ## Specification integrity
 
-The [small scene comparison](verification.md#a-small-independent-oracle) passed both timing examples and rejected each of six single changes for the expected reason. D2–D5 were probed separately in temporary fixtures or in memory. D6 follows from guide and source comparison.
+The [original scene comparison](verification.md#a-small-independent-oracle) passed two timing examples and rejected six single changes for the expected reasons. The [word cue comparison](verification.md#word-and-moment-timing) passed both sample placements including seven beat projections each. The 13 features parse as **172 scenarios and outlines, 290 expanded cases and 292 distinct named test references**. Classification counts are 125 tested, 29 observed, 9 policy, 2 inferred and 7 proposed.
 
-Run this syntax and reference check from the root with uv. It needs the Gherkin parser, installed in an isolated tool environment. It parses and expands examples, checks IDs, evidence classifications and named test methods, and runs the existing Markdown link checker. Each reference links to a test. Executing individual Gherkin steps would require additional bindings.
+
+Run this syntax and reference check from the root with uv and the `b935fbf` Git history. The final comparison is specific to this review range. It needs the Gherkin parser, installed in an isolated tool environment. It parses and expands examples, checks IDs, evidence classifications and named test methods, and runs the existing Markdown link checker. Each reference links to a test. Executing individual Gherkin steps would require additional bindings.
 
 ```sh
 uv run --no-project --with gherkin-official==43.1.2 --python /workspace/venv/bin/python3 python -B -c '
-import ast, re
+import ast, re, subprocess
 from collections import Counter
 from pathlib import Path
 from gherkin.parser import Parser
@@ -131,10 +238,21 @@ for path in sorted(Path("specs/features").glob("*.feature")):
             assert data.splitlines()[s["location"]["line"]-3].strip().startswith("# test_"), key
     refs.update(re.findall(r"# (test_\w+\.test_\w+)", data))
 assert not refs - tests, refs - tests
+def methods(source):
+    return {node.name for node in ast.walk(ast.parse(source))
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")}
+added = set()
+for path in Path("tools/corner/tests").glob("test_*.py"):
+    old = subprocess.run(["git", "show", "b935fbf:" + str(path)], capture_output=True)
+    if old.returncode:
+        assert path.stem in ("test_crew", "test_sources"), old.stderr
+    added.update(path.stem + "." + name for name in methods(path.read_bytes()) - methods(old.stdout))
+assert not added - refs, added - refs
+print(len(added), "new test methods referenced since b935fbf")
 print(len(seen), "scenarios", total, "examples", len(refs), "test references", counts)'
 venv/bin/python3 -B tools/check_links.py specs
 ```
 
 ## Performance evidence still to reproduce
 
-Two local studies, `corner/benchmarks/AUDIT-26-28.md` and `FILMMAKING-AUDIT-19-28.md`, describe frequent polling, repeated manual staging work and verification time. They were untracked at review. The [subsequent efficiency report](../corner/benchmarks/EFFICIENCY-26-28.md) reports paired Part 28 replay times of 207 to 144 seconds for one shot change and 222 to 148 seconds for an added line, with matching encoded bytes. These are reported replays. Agent savings were estimated. Neither the timings nor the estimates were independently reproduced in this exercise. See also [benchmark guidance](../corner/benchmarks/BENCHMARKS.md) and [tool measurements](../corner/benchmarks/TOOLS-BASELINE.md).
+The [production audit](../corner/benchmarks/AUDIT-26-28.md) and [filmmaking audit](../corner/benchmarks/FILMMAKING-AUDIT-19-28.md) are tracked as of `20d6644`. They document earlier polling, manual staging and verification costs. The [efficiency report](../corner/benchmarks/EFFICIENCY-26-28.md) reports paired Part 28 replay times of 207 to 144 seconds for one shot change and 222 to 148 seconds for an added line, with matching encoded bytes. Its estimates of agent savings and the [cue study's](../test/virtual_crew/README.md) code counts have different baselines. Neither establishes today's elapsed time, agent effort or perceived quality. See [benchmark guidance](../corner/benchmarks/BENCHMARKS.md) and the [comparison plan](verification.md#performance-and-agent-work).

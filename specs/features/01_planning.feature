@@ -63,6 +63,20 @@ Feature: Plan and claim one independent episode
     And the other submits a revision against the earlier fingerprint
     Then the second save is refused and the winning brief is intact
 
+  # test_planning.test_a_preview_is_refused_where_the_save_would_be
+  @Q05 @tested @post28
+  Scenario Outline: Preview the same replacement decision as a save
+    Given <state> and valid story text
+    When the planner previews a save with <replacement>
+    Then the result is <outcome> and the preview writes nothing
+    And a real save checks the current brief again before writing
+    Examples:
+      | state          | replacement             | outcome                   |
+      | no brief       | an obsolete fingerprint | refused with no target    |
+      | a saved brief  | no fingerprint          | refused with the old hash |
+      | a saved brief  | an obsolete fingerprint | refused as stale          |
+      | a saved brief  | its current fingerprint | eligible to replace       |
+
   # test_planning.test_a_film_in_production_revises_its_own_half
   @P07 @tested @post28
   Scenario: Revise the story after production begins

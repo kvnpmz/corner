@@ -150,6 +150,7 @@ Feature: Produce and inspect a cut without losing previous work
     And an unexpected duplicate, near freeze, suspect exposure or excessive non-cut change fails movie checks
 
   # test_movie.test_cache_integrity_inputs_and_bypass
+  # test_movie.test_a_fresh_check_asks_again_and_forgets_nothing_else
   # test_movie.test_only_new_bytes_and_new_judges_are_asked
   @B14 @tested @post28
   Scenario: Reuse only matching measurements
@@ -157,3 +158,12 @@ Feature: Produce and inspect a cut without losing previous work
     When a measurement is requested again
     Then unchanged inputs can reuse their answers in request order
     And changed inputs, a changed program, damaged cache or forced freshness require new answers
+    And forcing a fresh check of one item need not discard other usable answers
+
+  # test_movie.test_an_answer_still_in_use_is_never_dropped
+  @Q04 @tested @post28
+  Scenario: Keep every answer needed by the current batch
+    Given four measurements A through D and room for three unused answers
+    When the next request is for A, E and A in that order
+    Then only E needs a new measurement and both copies of A are returned in order
+    And a batch larger than the unused allowance can itself be reused intact

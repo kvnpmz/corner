@@ -151,3 +151,54 @@ Feature: Check the real edit, invented variations and authored constraints
     Given the production exports selected poses for independent import
     When a model is missing, its hash differs or imported bounds fail
     Then pose evidence cannot support verification
+
+  # test_crew.test_the_eyeline_check_measures_every_look
+  # test_crew.test_a_miss_a_cheat_and_the_way_back_are_kept
+  @C14 @tested @post28
+  Scenario: Add automatic gaze samples to declared sightlines
+    Given a visible actor looks at a person, a prop spot or a mark
+    When the film is screened
+    Then settled looks contribute samples against the intended targets
+    And a deliberate miss is excluded and a 20 degree cheat raises the limit to 28 degrees
+    And hidden shots or eyes outside the picture suppress automatic samples
+    And an explicit sightline still contributes its declared frames
+
+  # test_crew.test_the_body_leans_only_as_far_as_the_hand_needs
+  # test_crew.test_feet_stay_where_they_land_and_the_body_arrives_on_its_frame
+  @C15 @tested @post28
+  Scenario: Check where the finished pose actually reaches
+    Given a reachable walk and an actor reaching for a cup
+    When leaning is disabled and the cup is moved too far away
+    Then the check reports the cue, hand and distance short of the target
+    And a reachable pose and completed steps can pass
+
+  # test_crew.test_checks_find_a_hand_through_what_it_holds_or_through_a_face
+  # test_crew.test_checks_name_what_they_leave_out
+  @C16 @tested @post28
+  Scenario: Distinguish a measured clearance from a missing prop drawing
+    Given the right hand grips the rim of a drawn cup between two people
+    When automatic contact pairs are examined
+    Then the hand can be checked against both heads and the cup
+    And the cup can be checked against the holder's head and clothes
+    And deliberate penetration of the cup or face is detectable
+    When the cup has no registered drawing
+    Then the gap in hand coverage names the cup
+
+  # engine/production.py story, survey and clearance, engine/business.py check and crossings
+  @C17 @observed @post28
+  Scenario: Combine the episode's extra checks with automatic checks
+    Given the episode names additional contact pairs
+    When production evaluates the scene
+    Then both automatic and authored pairs can contribute clearance failures
+    And reported reach failures block the story check
+    And a missing drawing produces a coverage warning during clearance
+    And the absence of a sampled failure does not establish clearance for every pair on every frame
+
+  # engine/scene_checks.py Timeline.anchors and variation
+  @C18 @observed @post28
+  Scenario: Limit the claims of a hypothetical retime
+    Given an alternate edit with line, word, moment, shot and cue anchors
+    When the timing variation passes
+    Then the film end, shot starts and cue peaks agree with the checked references
+    And the speech tracks and gesture conflicts have been checked
+    But the resulting gaze, reach and contact still require checks on an actual performance

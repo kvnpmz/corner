@@ -161,3 +161,63 @@ Feature: Lock dialogue and turn a scene into a timed performance
     When the scene is retimed
     Then the hold follows its anchors
     And an empty reason or a hold outside its shot is rejected
+
+  # engine/voicebank.py audition, conform and engine/words.py listen
+  @T16 @observed @post28
+  Scenario: Carry word measurements from a new audition into a selected performance
+    Given new alternatives for a spoken line and a usable local word alignment
+    When the filmmaker selects and locks a reading
+    Then the selected event carries its own word starts in seconds from the trimmed take
+    And the locked decisions cover the audition options including those times
+    And an unchanged reusable audition can still lack word times
+
+  # test_crew.test_heard_words_are_matched_and_moved_out_of_silence
+  # test_crew.test_without_measured_times_the_pauses_place_the_words
+  @T17 @tested @post28
+  Scenario: Find useful word anchors with imperfect speech recognition
+    Given a known script and a trimmed take with a pause
+    When most heard words match but an interior word is misheard
+    Then its start can be interpolated between matched words
+    And a start heard inside the pause can move to resumed speech
+    When the alignment is unusable or the word model directory is absent
+    Then the scene can estimate starts from the recording and written words
+
+  # test_crew.test_a_cue_can_land_on_a_word
+  @T18 @tested @post28
+  Scenario Outline: Choose the occurrence of a spoken word
+    Given line all says "Well, that is all that I did." starting at sample 32000
+    And the second "that" starts one second into the take
+    When a nod is timed at <anchor>
+    Then the result is <outcome>
+    Examples:
+      | anchor             | outcome                                  |
+      | word.all.well      | a peak on frame 20                       |
+      | word.all.that.2-3  | a peak on frame 47                       |
+      | word.all.that      | a request to choose that.1 or that.2     |
+      | word.all.nope      | a refusal identifying the possible words |
+
+  # test_crew.test_moments_and_when_share_the_timing_with_python
+  # test_crew.test_mistakes_are_explained
+  @T19 @tested @post28
+  Scenario: Share a moment between cues and episode code
+    Given the moment pop is frame 50 and the look named see peaks at moment.pop
+    When body motion uses cue.see.peak for that look and a prop uses moment.pop+5
+    Then the body change begins at frame 50 and the prop uses frame 55 as its reference
+    And a reference to an undeclared moment is refused
+
+  # test_direct.test_until_holds_a_gesture_to_a_place_in_the_film
+  @T20 @tested @post28
+  Scenario: Hold a gesture through a named time before releasing it
+    Given a nod peaks on frame 30 with until set to a line starting on frame 66
+    When the performance is sampled
+    Then the nod is still at its peak on frame 66 and has returned to rest on frame 74
+    And giving the nod both hold and until is refused
+
+  # test_direct.test_bend_folds_the_body_over_and_gives_it_back
+  @T21 @tested @post28
+  Scenario: Bend to pick something up
+    Given a default bend peaking at frame 45 with a six-frame hold
+    When it plays over the base performance
+    Then the torso is bent by 38 degrees and height drops by 0.1 metres at frames 45 and 51
+    And other channels are unchanged and the bend subsides
+    And a conflicting unblended lean is refused

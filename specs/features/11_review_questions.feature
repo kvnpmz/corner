@@ -22,19 +22,7 @@ Feature: Design questions pending owner review
     Then saving it is refused with each heading to repair
     And reading an earlier brief does not silently rewrite it
 
-  @Q04 @proposed @post28
-  Scenario: A full measurement cache must not break a valid request
-    Given one measuring program has answered for 2001 distinct inputs
-    When a batch asks for the oldest answer and one new input
-    Then both answers are returned in request order even if the oldest is evicted
-    And both equal the answers to a fresh request
-
-  @Q05 @proposed
-  Scenario: Give a caller a reliable preview of a brief replacement
-    Given another planner has already changed the saved brief
-    When the caller previews replacement using the obsolete hash
-    Then preview reports the same conflict as a real save against that state
-    And neither attempt changes the saved brief
+  # Q04 and Q05 now have regression tests. See 05_build_and_picture and 01_planning.
 
   @Q06 @proposed
   Scenario: Make readiness unambiguous to automated callers
@@ -56,3 +44,24 @@ Feature: Design questions pending owner review
     When a periodic read-only audit finds a missing source revision
     Then it reports source loss separately from delivery integrity
     And identifies the affected episodes without changing their release records
+
+  @Q09 @proposed @post28
+  Scenario: Resolve an edge cue consistently across the edit and verification
+    Given a look peaks on frame 2 and needs four frames of lead
+    And a nod is tied to the start of that look plus 30 frames
+    When the edit, a hook and the scene checker read that reference
+    Then all three agree on its frame under the chosen clipping rule
+    And verifying an unchanged saved edit does not reinterpret the anchor
+
+  @Q10 @proposed @post28
+  Scenario: Make placement of an actor with no starting position explicit
+    Given an actor has neither a seated nor a standing start
+    When the filmmaker asks to place the actor in a seat on a later frame
+    Then either the resulting pose uses that seat or the request identifies the missing starting position
+
+  @Q11 @proposed @post28
+  Scenario: Compare an audition word with a placed cue
+    Given a take with a known starting sample and a repeated word
+    When the filmmaker compares inspection and edit timing for the same occurrence
+    Then the caller can tell how the time was obtained and translate it to the actual picture
+    And this remains possible when the take lacks measured word times
