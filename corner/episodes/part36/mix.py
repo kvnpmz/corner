@@ -52,7 +52,7 @@ def design(session):
     cycles=np.cumsum(266+58*np.sin(t*5)+7*np.sin(86*t)+2*noise(len(t),[50,130]))/RATE
     fibre=(.49*np.sin(2*np.pi*cycles)+.32*np.sin(4*np.pi*cycles)+noise(len(t),[292,1170]))
     place(fibre*np.sin(np.pi*t/.71)**2*(.41+np.sin(87*t+2.4*np.sin(33*t))**2),
-          when('word.proof.piano')+1,-36,-.18,.022)
+          when('word.proof.piano')-10,-37,-.18,.022)
     # Books shift inside the carton a fraction after it hits the palms.
     f=when('moment.take')
     t=axis(.366)
