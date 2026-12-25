@@ -16,6 +16,15 @@ def check_eyes(key,opened):
         assert red>2 and min(left,right)>15,(key,red,left,right)
 
 def repair(key,name,raw):
+    if name=='softRelease90':
+        # Both one-word takes hit silence on a voiced cycle at 0.960 s.
+        # Roll off the sustained vowel over the last 90 ms.
+        import numpy as np
+        assert key in ('well','oh') and len(raw)==55680
+        y=raw.copy()
+        u=np.clip((46104-np.arange(len(y)))/4320,0,1)
+        y*=np.sin(u*np.pi/2)**1.45
+        return y
     # Keep the performance of the three linked clauses. Give each its own
     # voice clock so its caption never advances into the previous silence.
     cuts={0:(259,443),1:(204,367),2:(310,538)}

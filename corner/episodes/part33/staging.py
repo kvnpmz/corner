@@ -39,7 +39,10 @@ def gun(m,p):
 def palm(p,s,f):
     # Up throughout. Small adjustments in the wrists, with a little more spread on 'both'.
     insist=smooth((f-when('word.angel.both')+4)/10)
-    w=p['S']+[s*(.282+.005*insist),.128+.016*s+.025*insist+.005*np.sin(f*.092+s),.15]
+    # Leave both palms raised out of the close-ups. Let them draw a little
+    # nearer as she comes into view, in time to frame his face for the quote.
+    wide=.033*(1.-smooth((f-when('shot.reveal.start'))/34)) if s==1 else 0.
+    w=p['S']+[s*(.282+wide+.005*insist),.128+.016*s+.025*insist+.005*np.sin(f*.092+s),.15]
     arm=hands.spec(w,[s*.19,-1,-.48],[s*(.068+.071*insist),1,-.092],
                    [-s*.26,.075,1],'flat')
     arm['spread']=A([-8,-3,5,14])*(1.+.3*insist)

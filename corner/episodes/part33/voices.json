@@ -78,10 +78,10 @@
       "direction": "Waiting for the other half.",
       "reads": [
         "Well?",
-        "Well...?"
+        {"delivery":"Well...?","repair":"softRelease90"}
       ],
       "pick": 1,
-      "why": "Barely moves in pitch. Make Marv break the silence."
+      "why": "A small question with a long wait for the answer. Kept this reading with a softer release to the final L."
     },
     "woman": {
       "gap": 24,
@@ -99,10 +99,10 @@
       "reads": [
         "Oh.",
         "Oh...",
-        "Oh!"
+        {"delivery":"Oh!","repair":"softRelease90"}
       ],
       "pick": 2,
-      "why": "Surprise still in his voice. In the three-way listen this set up the softest apology."
+      "why": "Surprise still in his voice. In the three-way listen this set up the softest apology. The vowel now tapers into the pause."
     },
     "idea": {
       "gap": 10,
