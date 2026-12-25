@@ -47,7 +47,7 @@ def palm(p,s,f):
     return arm
 
 def signal(p,f):
-    # Broken wrist going down. Quick repeated scoops in the other direction.
+    # Let the elbow lead the lazy flick. Quick repeated scoops in the other direction.
     d=f-when('moment.off')
     b=f-when('moment.back')
     up=smooth((f-when('line.regret.start')-2)/24)-smooth((d+2)/12)
@@ -55,8 +55,8 @@ def signal(p,f):
     back=smooth((b+5)/9)
     rush=sum(smooth((b-start)/width)-smooth((b-start-width)/fall)
              for start,width,fall in [(0,7,7),(14,6,6),(26,7,6),(39,6,7),(52,6,7),(65,6,7)])
-    wave=hands.spec([.07-.018*lazy,1.30+.075*up-.086*lazy,.273+.076*lazy],[.45,-1,-.5],
-                    [.49-.42*lazy,.79+up*.3-1.05*lazy,.02+.94*lazy],[.035,-.31-.69*lazy,.93-.68*lazy],'lap')
+    wave=hands.spec([.07+.060*lazy,1.30+.075*up-.086*lazy,.273+.076*lazy],[.50,-1,-1.05],
+                    [.27-.43*lazy,.79+up*.3-.89*lazy,.23+.80*lazy],[.035,-.31-.69*lazy,.93-.68*lazy],'lap')
     call=hands.spec([.067-.018*rush,1.12+.265*rush,.232+.18*(1-rush)],
                     [.6,-1,-.58],[.57-.98*rush,.28+.87*rush,.67-.91*rush],
                     [-.47,.97-.85*rush,.25-.96*rush],'flat')
@@ -137,6 +137,12 @@ def prepare(f,batch_type=Mesh):
             for side in ['R','L']:
                 m.ball(p['P']['wrist.'+side], [.031,.031,.03],play.cast[k].design["hand"],'grain',10,.65,5)
         if k=='G':phone(m,p)
+        if k=='M':
+            # The sunlit palm gets a little shade from the plant. Warm light
+            # bounces off the other arm of the chair into the shadowed palm.
+            for hand in m.batches[play.cast[k].design['maps']['skin']]:
+                if len(hand) and np.all(hand[:,11]==5):
+                    hand[:,8:11]*=([.86,.91,.94] if hand[:,0].mean()<p['S'][0] else [1.21,1.16,1.10])
         layers.append(dict(mesh=m.pack(),bind=play.cast[k].bind,
                       uniforms=dict(cabin=2,artist="MGABW".index(k),anchor=p["S"],speech=float(p["talk"]),
                                     head=p["H"],headFrame=p["R"]["head"].T.flatten())))

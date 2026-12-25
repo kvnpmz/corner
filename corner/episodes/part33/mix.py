@@ -20,15 +20,17 @@ def design(session):
         session.add("foley",x,frame=at,db=db,pan=pan,fade=fade)
     def clock(sec):
         return np.arange(round(R*sec))/R
-    bed(air(session.samples,80,560),-49,pan=-.13)
-    bed(air(session.samples,570,2580),-59,pan=.14)
+    # Keep the end of the code phrase clear of the morning traffic.
+    room=.25+.75*np.clip((np.arange(session.samples)/R-2.12)/.9,0,1)
+    bed(air(session.samples,80,560)*room,-49,pan=-.13)
+    bed(air(session.samples,570,2580)*room,-59,pan=.14)
     t=clock(3.3)
     for start in [0,when("line.code.end")-3,when("line.happy.start")+17,when("line.eyes.start")]:
         # A scooter heard through the window. It passes into the distance.
         u=t-1.28
         ph=2*np.pi*(rng.uniform(118,154)*u-5.2*u**2+.43*np.sin(3*u))
         x=(air(len(t),120,740)+.105*np.sin(ph)+.034*np.sin(2*ph)+.018*np.sin(3*ph))
-        bed(x/(1+(u*1.54)**2),-43,start,-.19,.21)
+        bed(x/(1+(u*1.54)**2),-61 if start==0 else -43,start,-.19,.21)
     def scrape(at,length,base,db,pan,weight):
         t=clock(length/30)
         s=t/t[-1]
