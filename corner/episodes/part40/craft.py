@@ -60,7 +60,6 @@ def check(play):
     axis = rotation[:,0]
     assert muzzle[0]>1. and axis[1]<0. and axis[0]>.8
     assert pistol_aim.ray_gap(muzzle,axis,riders.TARGET)<.001
-    assert pistol_aim.separation(muzzle,axis,play.person("M",report)[1]) > .08
     assert at("flat") < report+21 < at("tip") < when("moment.impact") < at("dawns")
 
 
@@ -77,3 +76,24 @@ def check_stems(events, stems):
         outside[a:b]=False
     assert not song[outside].any()
     assert abs(np.argmax(abs(stems["foley"]).max(axis=1))//sound.spf-when("moment.report"))<=1
+
+
+def crossings(f,people):
+    """Clearance uses the fully dressed meshes, which are available here at render time."""
+    from model import Mesh
+    from directions import when
+    import citation
+    import riders
+    import pistol_aim
+    if when("shot.hand.start") <= f < when("shot.hand.end"):
+        at,turn = riders.pistol(f)
+        if f == when("moment.report"):
+            assert pistol_aim.separation(at+turn@marv_pistol.MUZZLE,turn[:,0],people["M"][1]) > .08
+        gun=Mesh()
+        with gun.at(at,turn):
+            marv_pistol.draw(gun,0,marv_pistol.PROP)
+        yield "Marv", people["M"][1], "left pistol grip", gun, .008
+    if "G" in people and (when("shot.pad.start")<=f<when("shot.pad.end") or f>=when("shot.lift.start")):
+        console=Mesh()
+        citation.console(console)
+        yield "Gus",people["G"][1],"armrest",console,.007
