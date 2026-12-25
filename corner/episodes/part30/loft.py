@@ -34,7 +34,23 @@ def office():
     box(0,-.043,0,5,.086,5,"947056")
     box(0,1.5,-2.3,5,3.1,.14,"a88c68","plaster")
     box(-2.45,1.7,0,.1,3.5,5,"beb69b","plaster")
-    box(2.03,.91,0,.14,1.82,5,"87a198","plaster")
+    # A second window under the eaves, right behind the shared desk in profile.
+    box(2.03,.505,0,.14,1.01,5,"87a198","plaster")
+    for z in [-1.704,1.704]:
+        box(2.03,1.37,z,.14,.802,1.48,"87a198","plaster")
+    with m.at([0,-.029,0],ry(90)):
+        street(m)
+    for z in [-.974,-.333,.333,.974]:
+        box(1.985,1.367,z,.17,.715,.058,"634332")
+        box(1.894,1.373,z-.013,.014,.715,.012,"c09063")
+    for y in [1.034,1.535,1.688]:
+        box(1.983,y,0,.166,.046,2.03,"593827")
+    box(1.942,1.018,0,.289,.064,2.18,"aa7348")
+    for i in range(3):
+        box(1.872,1.687-i*.051,0,.076,.025,2.058,"965c42","elm",-50,rx(0))
+    for z in [-.789,.774]:
+        m.tube([[1.847,1.718,z],[1.847,1.557,z]],.004,"e4ceab","grain",5,spec=-50)
+
     for z in (-2.2,2.15):
         box(0,.46,z,5,.91,.15,"3a6464")
         box(0,.916,z,5,.073,.196,"553a30")
@@ -68,6 +84,27 @@ def office():
     box(0,.674,0,1.73,.029,.79,"4e322a")
     for x in [-.672,.672]:
         box(x,.34,0,.314,.68,.669,"603d34")
+    # A battered brass reading lamp, blotter, pencils and two rings left by the coffee.
+    with m.at([.567,TOP,.147],ry(23)):
+        m.lathe([0,0,0],[(0,.092),(.011,.096),(.025,.081),(.031,.04),(.057,.018),
+                  (.23,.012),(.247,.027),(.26,.019)],"ab7034","metal",16,.47,-50)
+        m.tube([[-.116,.313,0],[-.116,.248,0],[.116,.248,0],[.116,.313,0]],.009,"b58d4e","metal",6,spec=-50)
+        with m.at([0,.317,0],rz(90)):
+            m.lathe([0,0,0],[(-.111,.027),(-.099,.065),(-.08,.074),(.08,.074),(.099,.065),(.111,.027)],
+                    "207061","grain",12,.52,-50)
+        box(0,.288,0,.194,.028,.147,"345a4b")
+        box(0,.272,0,.197,.008,.149,"bd9a62")
+        m.tube([[.064,.283,.022],[.064,.141,.022]],.002,"a88551","metal",5,spec=-50)
+        m.ball([.064,.139,.022],.007,"a88551","metal",6,spec=-50)
+    with m.at([.4,TOP,-.195],ry(13)):
+        for j in range(3):
+            box(.002*j,.007+j*.013,.002*j,.22,.013,.217,["734633","e2bc82","2d5754"][j])
+        m.lathe([.171,0,.032],[(0,.045),(.109,.045),(.109,.04),(.024,.04)],"986b54","elm",11,.44,-50)
+        for i,c in enumerate(["daa656","18374a","c35035","936635"]):
+            a=i*1.65
+            x,z=.171+.054*cos(a),.032+.056*sin(a)
+            m.tube([[.171,.031,.032],[x,.193-i*.012,z]],.006,c,"elm",6,spec=-50)
+            m.tube([[x,.193-i*.012,z],[x+.004*cos(a),.213-i*.012,z+.004*sin(a)]],[.006,.001],"dbb578","elm",6,spec=-50)
     box(0,.42,.69,.51,.084,.48,"473333")
     box(0,.75,.897,.508,.61,.07,"634635")
     return m
@@ -113,13 +150,20 @@ def debris(m,t):
         stones(m,mote[::4],sizes[::4]*.26,spin[::4]+t*.12,-57)
 
 
-def settled(m,p,t):
+def settled(m,p,t,pack):
     if t<16:return
     rng=np.random.default_rng(21)
-    for centre,R,width,h,depth in [(p["H"],p["R"]["head"],.101,.168,.08),(p["S"],p["C"],.233,.057,.08)]:
-        x=rng.uniform(-width,width,74)
-        z=rng.uniform(-depth,depth,74)
-        y=h-.026*(x/width)**2-.022*(z/depth)**2
-        good=(rng.uniform(17,31,74)<t)&(np.abs(x)>.103 if width>.15 else (x/width)**2+(z/depth)**2<1)
-        pts=centre+np.stack([x,y,z],axis=1)@R.T
-        stones(m,pts[good],rng.uniform(.003,.012,74)[good],x[good]*54)
+    # Sample the surface of each lock and both shoulders. The chips ride with the fabric.
+    for name,centre,R in [("Glocks",p["H"],p["R"]["head"]),("Gfront",p["S"],p["C"])]:
+        tri=pack[name][:,:3].astype(float).reshape(-1,3,3)
+        samples=tri.mean(1)
+        local=(samples-centre)@R
+        ids=rng.choice(len(samples),min(190,len(samples)),replace=False)
+        if name=="Glocks":
+            ids=ids[local[ids,1]>.106]
+        else:
+            ids=ids[(abs(local[ids,0])>.104)&(local[ids,1]>-.024)&(abs(local[ids,2])<.093)]
+        size=rng.uniform(.0021,.0084,len(samples))
+        visible=rng.uniform(18,31,len(samples))<t
+        ids=ids[visible[ids]]
+        stones(m,samples[ids],size[ids],rng.uniform(0,6.28,len(samples))[ids])

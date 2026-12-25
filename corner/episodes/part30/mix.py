@@ -21,7 +21,7 @@ def reflection(s,e,x):
     walls=rng.normal(size=len(t))*np.exp(-23*t)
     walls[[0,367,952,1601]]+=[91,-45,29,15]
     echo=fftconvolve(sound.filt(x,[240,4280]),walls)
-    s.add("atmosphere",echo,line=e["id"],offset=822,pan=.21 if e["speaker"]=="M" else -.29,db=-37.3,fade=.002)
+    s.add("atmosphere",echo,line=e["id"],offset=822,pan=.21 if e["speaker"]=="M" else -.29,db=-39.2,fade=.002)
 
 
 def design(s):
@@ -55,16 +55,17 @@ def design(s):
     rub(10,.25,-29.2,(335,5110),-.02)
     rub(16,.46,-39,(212,1790),-.14)
     # Dry leather and the small hollow snap when the two halves hinge open.
-    rub(630,.54,-34,(143,1243),.23)
-    rub(646,.38,-32,(231,2215),.17)
-    strike(661,362,.036,-29,.13)
+    rub(640,.54,-39,(143,1243),.23)
+    rub(646,.38,-36,(231,2215),.17)
+    strike(661,346,.035,-34,.13)
     rub(660,.36,-38,(606,3291),.17)
     strike(732,284,.023,-34,.12)
     rub(1123,.63,-38,(156,1150),.14)
     rub(1194,.66,-38,(242,1590),-.1)
     bang=when("moment.bang")
-    rub(bang-29,.55,-36,(331,2721),-.21)
+    rub(bang-31,.47,-41,(331,2721),-.21)
     cue=sound.raw(marv_pistol.SOUND)
+    cue[:30*1600]*=.23
     s.add("foley",cue,frame=bang-marv_pistol.PEAK,db=-25.4,pan=-.11,fade=.003)
     for i,delay in enumerate([1350,2790,4554]):
         s.add("atmosphere",sound.filt(cue,[121,3410]),frame=bang-marv_pistol.PEAK,

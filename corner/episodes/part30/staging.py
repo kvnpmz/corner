@@ -88,7 +88,7 @@ def prepare(f,batch_type=Mesh):
                 uniforms=dict(cabin=2,artist="MG".index(k),anchor=tuple(p["S"]),
                               noggin=tuple(p["H"]),speech=float(p["talk"]))))
         if k=="G":
-            loft.settled(other,p,t)
+            loft.settled(other,p,t,pack)
             if "wallet" in p: paper.wallet(other,p)
         elif "pistol" in p:
             with other.at(*p["pistol"]):

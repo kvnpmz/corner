@@ -60,9 +60,9 @@ def lay(f):
 def surrender(p,f):
     t=f-when("moment.land")
     at,R=lay(f)
-    d=e(t,-10,4)
+    d=e(t,-11,1)
     let=e(t,2,16)
-    wrist=at+R@GRIP+A([.002*d,.005*d+.123*let,.001*d-.07*let])
+    wrist=at+R@GRIP+A([.002*d,.023*d+.123*let,.001*d-.07*let])
     r=hands.spec(wrist,[-1.,-.13,-.35],R[:,0],-R[:,2],"trigger")
     openhand=hands.spec(wrist,[-1.,-.13,-.35],[1,.04,.25],[0,-1,0],"flat")
     r=hands.blend(r,(d,openhand))
@@ -115,9 +115,19 @@ def pose(k,p,f):
     land=f-when("moment.land")
     if k=="M" and f<=53:
         at,R=file_at(f)
-        arm=hands.touching("R",at+R@[-.045,.012,-.112],[-1,-.42,-.46],[.56,0,1],[0,-1,0],"flat","palm")
+        arm=hands.touching("R",at+R@[-.045,.062,-.112],[-1,-.42,-.46],[.56,0,1],[0,-1,0],"flat","palm")
         r=hands.blend(arm,(e(f,15,50),hands.hang(p,-1),[-.127,.166,-.002]))
         hands.repose(p,{"R":r})
+        touch=p["touch"]
+        def cover(side,q):
+            touch(side,q)
+            if side!="R":return
+            loc=(q-at)@R
+            on=(abs(loc[:,0])<.195)&(abs(loc[:,2])<.144)
+            if f<=16:
+                q[:,1]+=at[1]+.0123-np.min(q[on,1])
+            q[on,1]=np.maximum(q[on,1],at[1]+.0122)
+        p["touch"]=cover
     if k=="M" and t>=-151:
         left=hands.spec(p["S"]+p["C"]@[.166,-.155,.162],[1,-1,.33],
                         p["C"]@[-.96,.38,.01],p["C"]@[0,0,-1],"flat")
@@ -129,12 +139,26 @@ def pose(k,p,f):
             at,R=salute(f)
             gun=hands.spec(at+R@GRIP,[-.78,-.6,-.35],R[:,0],-R[:,2],"trigger")
             r=hands.blend(hands.hang(p,-1),(e(t,-55,-30),gun,[-.09,0,0]))
-        u=e(land,1,31)-e(land,56,87)
+        u=e(land,1,31)-e(land,60,94)
         if u>0:
             # The other hand keeps his partner's card.
             hold=hands.spec([.242,1.046,-.305],[1,-.32,-.6],[-.65,.57,.62],[-.67,-.57,-.52],"hold")
             l=hands.blend(l,(u,hold,[.109,0,.016]))
         hands.repose(p,{"L":l,"R":r})
+        if -10<=land<=6:
+            table=p["touch"]
+            def release(side,q):
+                table(side,q)
+                if side!="R":return
+                a=(q-at)@R
+                # As the fingers open, keep their pads on the upper surface of the grip.
+                x,y,z=a.T
+                cover=np.maximum(np.abs(x+.017)-.09,np.abs(y-.067)-.08)
+                on=np.clip(1.-np.maximum(0,cover)/.018,0.,1.)*e(land,-10,-2)
+                z+=on*np.maximum(.0182-z,0)*.994
+                q[:]=a@R.T+at
+                q[:,1]=np.maximum(q[:,1],TOP+.0123)
+            p["touch"]=release
         if u>0:
             Rcard=ry(-22)@rz(-11+17*(1-u))
             p["card"]=(hands.grip(p,"L")+Rcard@[-.027,.014,.006],Rcard)

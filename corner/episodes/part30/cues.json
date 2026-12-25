@@ -62,13 +62,13 @@
       57
     ],
     "rafters": [
-      -2.106,
-      1.488,
-      -0.216,
-      -0.14,
-      1.72,
-      0.05,
-      54
+      -2.229,
+      1.461,
+      -0.184,
+      -0.15,
+      1.723,
+      0.015,
+      55.5
     ],
     "powder": [
       -0.412,
@@ -106,32 +106,43 @@
       -0.104,
       49
     ],
-    "keep": [
-      0.091,
-      1.126,
-      0.204,
-      0.113,
-      1.096,
-      -0.245,
-      32
-    ],
+    "keep": {
+      "from": [
+        0.091,
+        1.126,
+        0.204,
+        0.113,
+        1.096,
+        -0.245,
+        32
+      ],
+      "to": [
+        0.173,
+        1.062,
+        0.169,
+        0.173,
+        1.04,
+        -0.253,
+        33
+      ]
+    },
     "verdict": [
       -0.41,
-      1.557,
-      -0.695,
+      1.57,
+      -0.557,
       0,
-      1.215,
-      0.54,
-      29
+      1.265,
+      0.529,
+      28.5
     ],
     "pair": [
-      -2.205,
-      1.4,
-      -0.27,
+      -2.298,
+      1.477,
+      -0.361,
       -0.02,
-      1.193,
-      -0.01,
-      54
+      1.218,
+      -0.006,
+      55
     ],
     "listen": [
       -0.476,
@@ -181,13 +192,13 @@
       27
     ],
     "wallet": [
-      -0.044,
-      1.417,
+      0.047,
+      1.433,
       0.59,
-      0,
-      1.038,
+      0.04,
+      1.04,
       0.246,
-      55
+      47
     ],
     "search": [
       -0.457,
@@ -264,20 +275,20 @@
     {"id":"folder","at":0,"visible":["M"],"camera":"folder","subtitles":1040,"set":"room"},
     {"id":"promotion","at":34,"visible":["M"],"camera":"black","subtitles":1040,"set":"room"},
     {"id":"where","at":63,"visible":["G"],"camera":"white","subtitles":1040,"set":"room"},
-    {"id":"letters","at":106,"visible":["M"],"camera":"name","subtitles":1040,"set":"room"},
+    {"id":"letters","at":106,"visible":["M"],"camera":"name","subtitles":894,"set":"room"},
     {"id":"correction","at":137,"visible":["G"],"camera":"listen","subtitles":1040,"set":"room"},
-    {"id":"name","at":194,"visible":["M"],"camera":"name","subtitles":1040,"set":"room"},
+    {"id":"name","at":194,"visible":["M"],"camera":"name","subtitles":894,"set":"room"},
     {"id":"stare","at":241,"visible":["G"],"camera":"stare","subtitles":1040,"set":"room"},
     {"id":"classified","at":351,"visible":["M"],"camera":"dry","subtitles":1040,"set":"room"},
     {"id":"audit","at":397,"visible":["M","G"],"camera":"pair","subtitles":988,"set":"room"},
     {"id":"staff","at":460,"visible":["G"],"camera":"white","subtitles":1040,"set":"room"},
-    {"id":"hiring","at":510,"visible":["M"],"camera":"name","subtitles":1040,"set":"room"},
+    {"id":"hiring","at":510,"visible":["M"],"camera":"name","subtitles":894,"set":"room"},
     {"id":"budget","at":542,"visible":["G"],"camera":"listen","subtitles":1040,"set":"room"},
     {"id":"funds","at":599,"visible":["M"],"camera":"dry","subtitles":1040,"set":"room"},
     {"id":"check","at":636,"visible":["G"],"camera":"search","subtitles":1040,"set":"room"},
     {"id":"wallet","at":662,"visible":["G"],"camera":"wallet","subtitles":1040,"set":"room"},
     {"id":"charge","at":701,"visible":["G"],"camera":"charge","subtitles":1040,"set":"room"},
-    {"id":"prefer","at":853,"visible":["M"],"camera":"name","subtitles":1040,"set":"room"},
+    {"id":"prefer","at":853,"visible":["M"],"camera":"name","subtitles":894,"set":"room"},
     {"id":"close","at":920,"visible":["G"],"camera":"listen","subtitles":1040,"set":"room"},
     {"id":"cant","at":978,"visible":["M"],"camera":"black","subtitles":1040,"set":"room"},
     {"id":"who","at":1044,"visible":["G"],"camera":"listen","subtitles":1040,"set":"room"},
@@ -291,16 +302,16 @@
     {"id":"accept","at":1462,"visible":["M"],"camera":"oath","subtitles":1040,"set":"room"},
     {"id":"surrender","at":1501,"visible":["M","G"],"camera":"surrender","subtitles":1040,"set":"room"},
     {"id":"keep","at":1561,"visible":["M"],"camera":"keep","subtitles":1040,"set":"room"},
-    {"id":"away","at":1606,"visible":[],"camera":"away","subtitles":1040,"set":"rue"}
+    {"id":"away","at":1604,"visible":[],"camera":"away","subtitles":1040,"set":"rue"}
   ],
   "actions": [
     ["partners","M","look",0,{"to":"G","already":true,"share":1,"free":0,"body":0.075}],
     ["formal","M","feel",0,{"mood":"neutral","values":{"smile":-0.22,"brow":0.13},"over":1}],
     ["stoic","G","feel","line.oath.start",{"mood":"cold","strength":0.48,"life":0}],
     ["blink","G","blink","moment.bang+47",{"width":0.65}],
-    ["present","M","lean",10,{"values":{"bx":34},"rise":1,"hold":6,"fall":31}],
+    ["present","M","phrase",0,{"channels":"bx","keys":[[0,18],[10,45],[16,45],[42,0]]}],
     ["down","M","look",1475,{"to":[-0.12,0.786,-0.08],"manner":"slow"}],
-    ["bow","M","lean",1522,{"values":{"bx":42},"rise":40,"hold":14,"fall":24}],
+    ["bow","M","lean",1522,{"values":{"bx":51},"rise":40,"hold":14,"fall":24}],
     ["file","G","look",0,{"to":[-0.113,0.782,-0.106],"manner":"turn","already":true}],
     ["whereLook","G","look",61,{"to":"M.mouth","manner":"turn","share":1,"free":0}],
     ["unsure","G","feel",158,{"mood":"doubt","strength":0.82,"over":18}],

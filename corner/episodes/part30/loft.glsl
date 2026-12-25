@@ -56,8 +56,8 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
             float powder=max(top,shoulders);
             float grain=fleck(q);
             float amount=smoothstep(16.,27.,blast+5.*grain)*smoothstep(.31,.92,powder*(grain+.44+.24*n.y));
-            vec3 chalk=mix(vec3(.31,.29,.31),vec3(.95,.923,.843),smoothstep(.36,.8,grain));
-            c=mix(c, chalk*(.89+.28*n.y),amount);
+            vec3 chalk=mix(vec3(.29,.265,.29),vec3(.95,.923,.843),smoothstep(.36,.8,grain));
+            c=mix(c, chalk*(.89+.28*n.y),amount*.89);
         }
     }else if(id==-51){
         float d=distance(hole,pos);
@@ -73,7 +73,15 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         c=mix(c*(.76+.26*keyLight),vec3(.938,.793,.696),.25+.15*step(6.,pos.z));
     }else if(id==-58 || id==-59 || id==-55){
         if(id==-58)c=texture(tex,clamp(uv,.002,.998)).rgb*1.48;
-        if(id==-55)c*=vec3(.78,.72,.68)*(.84+.16*n.y);
+        if(id==-55){
+            c*=vec3(.78,.72,.68)*(.84+.16*n.y);
+            float lamp=zone(pos.xz,vec2(.54,.138),vec2(.14,.124));
+            float file=zone(pos.xz,vec2(.384,-.202),vec2(.206,.164));
+            float ring=abs(length(pos.xz-vec2(.29,.182))-.05);
+            float edge=length(max(vec2(0.),abs(pos.xz-vec2(-.117,-.11))-vec2(.192,.133)));
+            c*=1.-.52*lamp-.36*file-.2*exp(-460.*ring);
+            c*=1.-.49*exp(-70.*edge)*smoothstep(.06,.37,time);
+        }
         if(blast>0. && pos.y<.79){
             float sun=zone(pos.xz,vec2(-.103,-.176),vec2(.15,.091));
             float dust=fleck(pos)*smoothstep(21.,29.,blast);
