@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "title": "The Photo Package",
+  "end": "line.crop.end+20",
+  "actors": {
+    "M": {
+      "sit": [-0.321,-0.006,32],
+      "idle": "calm",
+      "hands": "lap"
+    },
+    "G": {
+      "sit": [0.321,0.017,-27],
+      "idle": "still",
+      "hands": {
+        "R": "lap",
+        "L": "table"
+      }
+    }
+  },
+  "cameras": {
+    "window": [0.16,1.235,2.397,0.004,1.026,0.06,36.3],
+    "marv": [0.49,1.307,1.415,-0.267,1.187,0.054,25.4],
+    "gus": [-0.68,1.305,1.34,0.257,1.204,0.067,24.8],
+    "together": [-0.23,1.204,2.27,0.008,1.102,0.084,35.4],
+    "alone": [-0.179,1.27,1.27,0.272,1.188,0.061,28],
+    "close": [0.144,1.31,1.245,-0.277,1.212,0.063,24.6],
+    "swipe": [-0.372,1.19,1.384,0.22,1.131,0.178,30.1],
+    "lean": [0.061,1.12,2.31,0.013,1.138,0.05,33.5],
+    "happy": [-0.152,1.325,1.33,0.28,1.196,0.067,24.6],
+    "oath": {
+      "from": [0.414,1.246,1.257,-0.263,1.194,0.054,25.8],
+      "to": [0.355,1.26,1.114,-0.264,1.206,0.058,23.5],
+      "curve": "ease"
+    },
+    "truth": [-0.648,1.28,1.133,0.262,1.201,0.064,23.4]
+  },
+  "shots": [
+    {
+      "id": "bill",
+      "at": 0,
+      "camera": "window",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "set": "cafe",
+      "action": "Gus reads back the charge and looks at Marv."
+    },
+    {
+      "id": "bargain",
+      "at": "line.includes.start-4",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "cafe",
+      "action": "Marv misunderstood the objection."
+    },
+    {
+      "id": "which",
+      "at": "line.what.start-4",
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "Gus hasn't followed.",
+      "subtitles": 1039
+    },
+    {
+      "id": "explain",
+      "at": "line.picture.start-3",
+      "camera": "together",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "set": "cafe",
+      "action": "Marv offers a perfectly useless clarification."
+    },
+    {
+      "id": "blackmail",
+      "at": "line.threat.start-4",
+      "camera": "alone",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "Read the threat verbatim.",
+      "subtitles": 1039
+    },
+    {
+      "id": "appraisal",
+      "at": "line.shot.start-8",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "cafe",
+      "action": "He likes what he sees."
+    },
+    {
+      "id": "angle",
+      "at": "line.angle.start-7",
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "Gus considers the camera position.",
+      "subtitles": 1039
+    },
+    {
+      "id": "closet",
+      "at": "line.closet.start-3",
+      "camera": "close",
+      "visible": [
+        "M"
+      ],
+      "set": "cafe",
+      "action": "Marv has already gone on to the next photograph."
+    },
+    {
+      "id": "search",
+      "at": "line.scroll.start-3",
+      "camera": "swipe",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "Watch Gus go through the pictures. Stop on Marv's cue.",
+      "subtitles": 1040
+    },
+    {
+      "id": "embassy",
+      "at": "line.stop.end+4",
+      "camera": "lean",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "set": "cafe",
+      "action": "A photograph they can both appreciate."
+    },
+    {
+      "id": "straight",
+      "at": "line.happy.start-3",
+      "camera": "happy",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "That happy face.",
+      "subtitles": 1039
+    },
+    {
+      "id": "remember",
+      "at": "line.pigeon.start-4",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "cafe",
+      "action": "Give him the missing detail."
+    },
+    {
+      "id": "revolution",
+      "at": "line.around.start-7",
+      "camera": "together",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "set": "cafe",
+      "action": "The two of them follow the bird around the door."
+    },
+    {
+      "id": "admission",
+      "at": "line.nice.start-10",
+      "camera": "alone",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "Gus takes another look.",
+      "subtitles": 1039
+    },
+    {
+      "id": "present",
+      "at": "line.gift.start-3",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "cafe",
+      "action": "One for each of them."
+    },
+    {
+      "id": "thanks",
+      "at": "line.thanks.start-8",
+      "camera": "lean",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "set": "cafe",
+      "action": "A small exchange between friends."
+    },
+    {
+      "id": "reverse",
+      "at": "line.mantel.start-3",
+      "camera": "swipe",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "Gus goes back to the beginning.",
+      "subtitles": 1040
+    },
+    {
+      "id": "display",
+      "at": "line.public.start-4",
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "He looks up from the phone.",
+      "subtitles": 1039
+    },
+    {
+      "id": "principle",
+      "at": "line.shame.start-7",
+      "camera": "oath",
+      "visible": [
+        "M"
+      ],
+      "set": "cafe",
+      "action": "The confidence of a man who has paid for the best."
+    },
+    {
+      "id": "correction",
+      "at": "line.oak.end+5",
+      "camera": "truth",
+      "visible": [
+        "G"
+      ],
+      "set": "cafe",
+      "action": "One last look at the crop. End on Gus.",
+      "subtitles": 1025
+    }
+  ],
+  "actions": [
+    [
+      "hold",
+      "G",
+      "hand",
+      0,
+      {
+        "side": "R",
+        "to": "phone",
+        "grip": "handset",
+        "rise": 0,
+        "wrist": [0.066,-0.117,0.036],
+        "fwd": [-0.412,0.91,0.1],
+        "elbow": [0.34,-1,0.98]
+      }
+    ],
+    ["invoice","G","look",0,{"to":"phone.top","already":true,"share":0.94,"cheat":3}],
+    ["listens","M","look",0,{"to":"G","cheat":14,"share":0.61,"body":0.08,"already":true}],
+    ["recipient","G","look","word.transfer.russian-5",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
+    ["price","M","feel","word.includes.frames",{"values":{"brow":0.54,"tilt":-4,"smile":0.18},"over":12}],
+    ["see","M","look","line.picture.end-6",{"to":"phone.top","share":0.94,"cheat":3}],
+    ["evidence","G","look","line.picture.end+4",{"to":"phone.top","share":0.94,"cheat":3}],
+    [
+      "share",
+      "phone",
+      "move",
+      "line.threat.start+20",
+      {
+        "to": [0.052000000000000005,1.079,0.417],
+        "turn": [13,4,5],
+        "over": 24
+      }
+    ],
+    ["study","M","feel","line.threat.end-12",{"values":{"bx":7,"brow":0.18,"smile":0.36},"over":29}],
+    ["quality","M","feel","line.shot.end-6",{"values":{"bx":5,"brow":0.33,"smile":0.78,"tilt":4},"over":12}],
+    ["ask","G","look","word.angle.angle-6",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
+    ["ofcourse","M","feel","line.closet.start+4",{"values":{"bx":4,"smile":0.1},"over":10}],
+    ["matter","M","look","word.closet.photographer",{"to":"G","cheat":16,"share":0.61,"body":0.08,"manner":"sidelong"}],
+    ["next","M","look","word.closet.closet-3",{"to":"phone.top","head":10,"share":0.94,"cheat":3}],
+    ["swipe","G","look","line.closet.end+2",{"to":"phone.top","share":0.94,"cheat":3}],
+    [
+      "read",
+      "phone",
+      "move",
+      "line.scroll.end",
+      {
+        "to": [0.096,1.077,0.413],
+        "turn": [14,-7,-4],
+        "over": 19
+      }
+    ],
+    ["closer","M","feel","line.many.start",{"values":{"bx":10,"tilt":-2},"over":18}],
+    [
+      "show",
+      "phone",
+      "move",
+      "line.embassy.start+5",
+      {
+        "to": [0.041,1.077,0.445],
+        "turn": [13,5,2],
+        "over": 19
+      }
+    ],
+    ["found","M","feel","line.stop.end",{"values":{"bx":8,"brow":0.47,"smile":0.69},"over":9}],
+    ["pleased","M","look","word.happy.happy-5",{"to":"G","cheat":14,"share":0.61,"body":0.08}],
+    ["why","G","look","word.laugh.laughing",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
+    ["bird","M","look","word.pigeon.pigeon+6",{"to":"phone.top","share":0.94,"cheat":3}],
+    ["door","M","feel","word.pigeon.revolving",{"values":{"bx":5,"smile":0.46,"tilt":3},"over":12}],
+    ["recognise","G","look","line.pigeon.end-6",{"to":"phone.top","share":0.94,"cheat":3}],
+    ["correct","M","look","word.around.around-4",{"to":"G","cheat":14,"share":0.61,"body":0.08}],
+    ["again","M","look","line.twice.end+10",{"to":"phone.top","share":0.94,"cheat":3}],
+    [
+      "raised",
+      "phone",
+      "move",
+      "line.nice.start+10",
+      {
+        "to": [0.076,1.124,0.415],
+        "turn": [11,-3,-3],
+        "over": 24
+      }
+    ],
+    ["bought","M","feel","line.nice.end-4",{"values":{"bx":1,"smile":0.4},"over":20}],
+    ["offer","M","look","line.nice.end-10",{"to":"G","cheat":14,"share":0.61,"body":0.08}],
+    ["friend","G","look","line.gift.end-2",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
+    ["return","M","look","line.mantel.start",{"to":"phone.top","share":0.94,"cheat":3}],
+    ["first","G","look","word.mantel.first+4",{"to":"phone.top","head":10,"share":0.94,"cheat":3}],
+    [
+      "back",
+      "phone",
+      "move",
+      "line.mantel.start+19",
+      {
+        "to": [0.096,1.077,0.413],
+        "turn": [14,-7,-4],
+        "over": 16
+      }
+    ],
+    ["people","G","look","line.mantel.end+4",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
+    [
+      "lower",
+      "phone",
+      "move",
+      "line.public.end",
+      {
+        "to": [0.11699999999999999,0.981,0.407],
+        "turn": [24,-17,-6],
+        "over": 23
+      }
+    ],
+    ["conviction","M","look","word.public.one",{"to":"G","cheat":9,"share":0.61,"body":0.08,"head":15}],
+    ["shameless","M","feel","line.shame.start+15",{"values":{"brow":0.21,"smile":0.2,"bx":-1},"over":18}],
+    ["mine","M","feel","word.oak.mine+4",{"values":{"brow":0.46,"smile":0.73,"bx":-3,"tilt":-2},"over":14}],
+    ["verify","G","look","line.oak.end+8",{"to":"phone.top","manner":"snap","share":0.74,"cheat":3}],
+    ["report","G","look","line.crop.start+12",{"to":"M","cheat":14,"share":0.61,"body":0.08,"manner":"sidelong","head":12}]
+  ],
+  "surfaces": {
+    "table": [0,0.629,1.48,0.698,0.75]
+  },
+  "props": {
+    "phone": {
+      "at": [0.093,1.045,0.408],
+      "turn": [16,-8,-4],
+      "solid": {
+        "box": [0.074,0.154,0.011],
+        "at": [0,-0.077,0]
+      },
+      "spots": {
+        "top": [0,0.051,-0.006],
+        "bottom": [0,-0.048,-0.006]
+      }
+    }
+  },
+  "subtitles": {
+    "transfer": [
+      "You sent six hundred dollars",
+      "to Russian intelligence?"
+    ],
+    "threat": [
+      "Marv,",
+      "they're threatening to release",
+      "photographs of you gooning."
+    ],
+    "closet": [
+      "The photographer is",
+      "hiding in my bedroom closet."
+    ],
+    "pigeon": [
+      "Remember that pigeon",
+      "that got stuck in the revolving door?"
+    ],
+    "shame": [
+      "Some men hang their heads in shame."
+    ],
+    "oak": [
+      "I hang mine in a",
+      "solid oak frame."
+    ],
+    "embassy": [
+      "Oh,",
+      "that's us outside the embassy."
+    ],
+    "mantel": [
+      "That first photo's",
+      "going over my fireplace."
+    ]
+  },
+  "moments": {
+    "flick": "line.scroll.end+6",
+    "more": "line.many.start+13",
+    "last": "line.stop.start-8",
+    "rewind": "line.mantel.start+27"
+  }
+}
