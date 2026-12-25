@@ -242,10 +242,10 @@ class PaintedMaps(unittest.TestCase):
                 paints.append(k)
                 palette.PLAIN[k] = np.full((2, 2, 3), 8, "B")
                 return dict(key=k)
-            def actors():
+            def actors(**kwargs):
                 palette.LIBRARY.clear()
                 palette.PLAIN.clear()
-                data, hit = castmaps.build("MG", palette, reuse_maps=True)
+                data, hit = castmaps.build("MG", palette, reuse_maps=True, **kwargs)
                 self.assertEqual(data, {k: k for k in "MG"})
                 self.assertEqual(set(palette.PLAIN), set("MG"))
                 return hit
@@ -257,6 +257,13 @@ class PaintedMaps(unittest.TestCase):
             self.assertFalse(actors())
             self.assertTrue(actors())
             self.assertEqual(len(paints), 2)
+            receipt = Path("episodes/part18/direction.json")
+            receipt.unlink()
+            self.assertFalse(actors(inputs={"engine/art.py": "preview"}))
+            self.assertFalse(receipt.exists())
+            receipt.write_text(json.dumps({"inputs": {"engine/art.py": "one"}}))
+            self.assertTrue(actors(inputs={"engine/art.py": "preview"}))
+            self.assertFalse(actors())
             palette.SEED["M"] += 1
             self.assertFalse(actors())
             asset.write_bytes(b"new")

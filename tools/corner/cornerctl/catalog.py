@@ -260,6 +260,11 @@ def piece(root, module, path, name, node):
 
 def named(root, topic):
     """The module, function or section that a topic names exactly, as lines, or None."""
+    if topic.casefold() in ('directing', 'directing.md'):
+        headings = [name for guide, name, _ in sections(root) if guide == 'DIRECTING.md']
+        if headings:
+            return ['Use corner help "HEADING" for one section of DIRECTING.md',
+                    *(' • '.join(headings[i:i+4]) for i in range(1, len(headings), 4))]
     for guide, heading, lines in sections(root):
         if topic.casefold() in (heading.casefold(), f'{guide}#{heading}'.casefold()):
             twin = f'engine/{heading.casefold()}.py'

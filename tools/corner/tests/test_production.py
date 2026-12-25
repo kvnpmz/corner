@@ -202,6 +202,25 @@ command = ["sh", "episodes/part917/run", "episodes/part917/clearance.py", "{mast
 
 
 class Cast(unittest.TestCase):
+    def test_printed_shirt_preserves_packed_geometry_and_adjusts_the_print(self):
+        from ensemble import shirts
+
+        with contextlib.chdir(ENGINE.parent):
+            self.assertEqual(shirts.artwork('M').shape, (384, 768, 3))
+            self.assertFalse(np.array_equal(shirts.artwork('G'), shirts.artwork('G', 'SUNDAY')))
+        pose = dict(S=np.zeros(3), C=np.eye(3))
+        front = np.zeros((2, 12))
+        front[:, :3] = [.148, -.074, .1]
+        front[:, 11] = [17, 18]
+        packed = dict(Mfront=front.copy(), sleeves=object())
+        dress = shirts.printed('M', pose, packed)
+        self.assertEqual(set(dress), {'jerseyM', 'sleeves'})
+        self.assertIs(dress['sleeves'], packed['sleeves'])
+        np.testing.assert_allclose(dress['jerseyM'][:, 6:9], [[1., .91, .026], [1., .91, -.08]])
+        small = shirts.printed('M', pose, packed, width=.230, offset=1.05)
+        self.assertGreater(small['jerseyM'][0, 6], 1.)
+        np.testing.assert_array_equal(front, packed['Mfront'])
+
     def test_all_default_dressed_rigs(self):
         check = """
 import sys
@@ -440,7 +459,38 @@ class Studio(unittest.TestCase):
                 early()
         with patch.object(screening, "project", return_value=(200,300)):
             warning, = early()
-            self.assertRegex(warning, r"^G's eyes in rail: .+\. See corner direct \d+ rehearse [\d,]+$")
+            self.assertRegex(warning, r"^G's eyes in rail: encoded risk, .+\. See corner direct \d+ rehearse 0,5,11$")
+
+    def test_sample_only_encodes_flagged_shots_and_respects_subtitles_and_custom_checks(self):
+        from PIL import Image
+        frames = list(range(8, 20))
+        owner = {f: ('close' if f < 14 else 'away', 'M') for f in frames}
+        play = types.SimpleNamespace(lenses=[None]*20)
+        draws, burned, measured = [], [], []
+
+        def draw(selected):
+            draws.extend(selected)
+            for f in selected:
+                yield f, Image.new('RGB', (720, 1280), '#ef2050' if f < 14 else 'black')
+
+        def check(key, rows):
+            measured.append((key, len(rows)))
+            if rows[:, 0].min() < 1:
+                raise ValueError('custom colour')
+
+        track = types.SimpleNamespace(burn=lambda im, f: burned.append(f) or Image.new('RGB', im.size, '#ef2050'),
+                                      covers=lambda f, box: f == 16)
+        self.craft.check_eyes = check
+        with patch.object(screening, 'faces', return_value=lambda k, f: dict(blink=0)), \
+             patch.object(screening, 'sockets', return_value=[(0, 0, 80, 44)]*2):
+            row, = screening.eye_samples(play, self.craft, track, owner, draw, flagged_only=True)
+        self.assertEqual(draws, frames)
+        self.assertEqual(burned, frames[6:])
+        self.assertEqual(measured, [('close', 6), ('away', 6), ('away', 5)])
+        self.assertEqual(row['covered'], [16])
+        self.assertEqual(row['frames'], [14, 15, 17, 18, 19])
+        self.assertEqual(row['raw'], 'custom colour')
+        self.assertIn('six sampled frames', row['warning'])
 
     def test_eye_and_pose_coverage(self):
         good = [[f, 0, 110, 10, 24, 20, 20] for f in range(8)]

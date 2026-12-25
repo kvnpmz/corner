@@ -99,7 +99,9 @@ def claim(args,ctx):
         c.validate(root,n)
         pending.unlink()
     summary=[f'{"Preview of" if args.dry_run else "Installed"} the {c.CURRENT} starter files in {rel}',
-             f'Write {rel}/SCRIPT.md, staging.py and episode tests. Keep the story facts in {rel}/EPISODE.md.']
+             f'Write {rel}/SCRIPT.md, staging.py and episode tests. Keep the story facts in {rel}/EPISODE.md.',
+             'corner help "Script and voices" • corner help directing lists sections • corner direct actions lists cues',
+             'Let short calls finish. For builds, give the calling tool 240 s or do independent work and rejoin once.']
     if args.source is not None:
         summary.append(f'Extra checks in Part {args.source}, not copied: '+(', '.join(extras) or 'none'))
     return Result(args.command,n,summary=summary,next=[f'corner fork {n}'] if args.dry_run else [],

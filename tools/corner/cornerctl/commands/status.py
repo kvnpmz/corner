@@ -11,7 +11,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from .. import attempts, briefs, jobs, packet, production, progress, recovery, releaselib, repository, series
+from .. import attempts, briefs, contracts, jobs, packet, production, progress, recovery, releaselib, repository, series
 from ..contract import Result
 from ..dialogue import because, flagged
 from ..errors import CornerError
@@ -23,7 +23,8 @@ HELP = 'stage, SHA and agent digest; --brief'
 EXAMPLES = [
     ('corner status 14', 'stage, candidate SHA, master check, agent digest'),
     ('corner status 14 --brief', 'three lines: stage and SHA, job/verify/agent, NEXT'),
-    ('corner status 14 --resume', 'after a restart: what is fixed, lines, shots, changes, warnings and notes'),
+    ('corner status 14 --resume', 'fixed choices, references, lines, shots, changes, warnings and notes'),
+    ('corner status 14 --resume --brief', 'return from a note or approval without listing the timeline'),
     ('corner status --brief --json', 'the only slot, or the newest film, as one small JSON object'),
     ('corner status 14 --brief --watch 120', 'wait in-process until the stage changes'),
 ]
@@ -40,9 +41,9 @@ def add_arguments(parser):
     parser.add_argument('--watch', type=float, default=0,
                         help='poll in-process for at most SECS until stage changes')
     parser.add_argument('--brief', action='store_true',
-                        help='three-line digest: stage and SHA, job/verify/agent, NEXT')
+                        help='three-line digest, or omit the timeline with --resume')
     parser.add_argument('--resume', action='store_true',
-                        help='after a restart: what is fixed, lines, shots, changes, warnings and notes')
+                        help='fixed choices, references, lines, shots, changes, warnings and notes')
     return parser
 
 
@@ -483,13 +484,14 @@ def _notes(text, sha):
     return f'No notes on this movie yet. The latest are about {name[:12]}' if name else 'Notes that name no movie', words
 
 
-def _fixed(part):
-    """What the owner fixed in the brief, word for word."""
+def _requirements(part):
+    """The original decisions and their references, without silently clipping long lines."""
     try:
-        film = briefs.split((part/'PROMPT.md').read_text(), 'the brief')[1]
-    except (OSError, CornerError):
-        return []
-    return [line.strip()[:400] for line in briefs.sections(film).get('Fixed', '').splitlines() if line.strip()]
+        film = briefs.split(contracts.read(part/'PROMPT.md').decode(), 'the brief')[1]
+    except (OSError, UnicodeError, CornerError):
+        return [], []
+    sections = briefs.sections(film)
+    return sections.get('Fixed', '').splitlines(), sections.get('References', '').splitlines()
 
 
 def _since(root, n):
@@ -524,7 +526,7 @@ def _warnings(root):
     return []
 
 
-def _resume(result, state, root, n):
+def _resume(result, state, root, n, brief=False):
     """Everything a session needs that has lost its memory, so that it opens files only to change them."""
     part = state['part_dir']
     if not part.is_dir() or part.resolve() != part:
@@ -533,21 +535,32 @@ def _resume(result, state, root, n):
              'blocking.py', 'mix.py', 'craft.py', 'prepared.json', 'work/early/night/workprint.mp4',
              'checks/review-notes.txt')
     files = [s for s in names if (part/s).is_file() and (part/s).resolve() == part/s]
-    fixed = _fixed(part)
-    info = dict(folder=str(part), files=files, fixed=fixed)
+    fixed, references = _requirements(part)
+    info = dict(folder=str(part), files=files, fixed=fixed, references=references)
     lines = [str(part) + ' • ' + ', '.join(files)]
-    if (part/'contract.toml').is_file() and part.parent == root/'episodes':
+    if state['candidate_sha']:
+        lines.append(f"Candidate SHA-256 • {state['candidate_sha']}")
+    if not brief and (part/'contract.toml').is_file() and part.parent == root/'episodes':
         lines.append(f'Live map • python3 -B repo_map.py {n}')
-    if fixed:
-        lines += ['Fixed by the owner, word for word'] + ['  ' + line for line in fixed]
+    for title, entries in [('Fixed in the brief • later owner notes take precedence', fixed),
+                           ('References in the brief', references)]:
+        if entries:
+            lines.append(title)
+            if len(entries) > 16 or sum(map(len, entries)) > 3200:
+                lines.append(f'  See PROMPT.md or --json for all {len(entries)} lines')
+            else:
+                lines.extend(entries)
     board = {}
-    for path in (part/'performance.json', part/'shots.json', part/'checks/audio-review.json'):
+    dialogue = None
+    paths = [] if brief else [part/'performance.json', part/'shots.json', part/'checks/audio-review.json']
+    for path in paths:
         if not path.is_file() or path.resolve() != path:
             continue
         try:
             data = json.loads(path.read_bytes())
             if path.name == 'performance.json':
                 info['lines'] = [[e['id'], e['speaker'], e['start'], e['end'], e['text']] for e in data]
+                dialogue = len(lines)
                 lines += ['Lines as locked • ID, speaker, first and last frame'] + [
                     f'  {key} {who} {a}-{b - 1} {text}' for key, who, a, b, text in info['lines']]
             elif path.name == 'shots.json':
@@ -572,6 +585,8 @@ def _resume(result, state, root, n):
             lines.append(f'Changed since the last {since[0]} • ' + (', '.join(since[1])[:400] or 'nothing'))
         info['warnings'] = _warnings(root)
         lines += [f"Open warning • {w['check']}: {w['message']}"[:300] for w in info['warnings'][:6]]
+        if len(info['warnings']) > 6:
+            lines.append(f"{len(info['warnings']) - 6} more warnings in --json")
         rounds = attempts.rounds(Layout(root))
         if rounds:
             info['rounds'] = len(rounds)
@@ -580,6 +595,9 @@ def _resume(result, state, root, n):
         about, text = _notes((part/'checks/review-notes.txt').read_text(errors='replace'), state['candidate_sha'])
         info['notes_tail'] = ' '.join(text[-1200:].split())
         lines.append(f'{about} • {info["notes_tail"]}')
+    if dialogue is not None and len(result.summary) + len(lines) >= RESUME_LINES:
+        # Keep the recent changes, warnings, notes and NEXT even with a long script.
+        lines[dialogue:dialogue + 1 + len(info['lines'])] = ['Locked dialogue and frames in --json']
     result.summary[-1:-1] = lines
     result.data['resume'] = info
     result.max_lines = RESUME_LINES
@@ -601,7 +619,7 @@ def run(args, ctx):
             state = _detect(n, ctx)
     result = _brief(n, ctx, state) if args.brief or args.resume else _render(n, ctx, state)
     if args.resume:
-        _resume(result, state, ctx.project_root, n)
+        _resume(result, state, ctx.project_root, n, args.brief)
     proc = subprocess.run(['git','for-each-ref','--format=%(refname:short) %(objectname)',
                            f'refs/corner/part{n}/'],cwd=ctx.project_root,capture_output=True,text=True)
     if proc.returncode==0 and proc.stdout.strip():

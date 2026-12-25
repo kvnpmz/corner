@@ -183,7 +183,8 @@ def audition():
                 item["words"] = times
     directed.publish(V, {OPTIONS.name: directed.encode(bank)})
     print(
-        f"PASS {len(bank)} lines, {len(clips)} measured, {reused} reused. Inspect {OPTIONS}, set pick and why."
+        f"PASS {len(bank)} lines, {len(clips)} measured, {reused} reused. "
+        f"Compare with corner direct {HERE.name[4:]} takes, add --timing to try the edit."
     )
 
 

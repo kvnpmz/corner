@@ -372,6 +372,13 @@ class DirectCLI(CornerTestCase):
         self.assertNotIn('placed', other)
         self.assertIn('estimated take frames', data['summary'][1])
         self.assertIn('film frames one=20', data['summary'][2])
+        proc, data = self.run_json('direct', 18, 'takes', '--timing')
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual(data['timing']['rows'][0], dict(line='one', pick=0, start=20, end=26, assumed=False))
+        del voices['lines']['one']['pick']
+        (self.ep/'voices.json').write_text(json.dumps(voices))
+        proc, data = self.run_json('direct', 18, 'takes', '--timing')
+        self.assertTrue(data['timing']['rows'][0]['assumed'])
         self.assertFalse((self.ep/'performance.json').exists())
 
     def test_preservation_and_read_only(self):

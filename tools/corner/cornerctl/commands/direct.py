@@ -19,31 +19,33 @@ from ..util import iso_utc
 NAME = 'direct'
 HELP = 'check, measure and preview a scene'
 EXAMPLES = [
-    ('corner direct 19 takes', 'compact audition measurements and transcript flags'),
+    ('corner direct 19 takes --timing', 'draft line spans from picks, take zero where undecided'),
     ('corner direct 19 take hook', 'inspect individual alternatives and clip paths'),
     ('corner direct actions', 'looks, moods, hands, props, walks and gestures, with their settings'),
-    ('corner direct 18 check --json', 'resolve the scene without writing'),
     ('corner direct 18 shot wide', 'cast, lines, hold, subtitles and actions'),
     ('corner direct 18 actor M', 'shots, speech and beats'),
     ('corner direct 18 compile', 'write performance and edit from locked takes'),
     ('corner direct 18 preview reply', 'prep if needed and render an action or shot'),
-    ('corner direct 18 rehearse 0,14,table', 'draw frames of the scene as it is now, up to 16'),
+    ('corner direct 18 rehearse table --captions', 'sample captions and both sides of the cuts'),
+    ('corner direct 18 eyes reply,table', 'sample encoded eye colour on named shots before a candidate'),
     ('corner direct 18 where 14,55 --on M,cup', 'eyes, gaze, hands and props in metres and pixels'),
     ('corner direct 18 trial 120:240', 'eyelines, faces, contacts and craft.check, all at once'),
     ('corner direct 18 levels hook,120:150', 'each stem under a line or span'),
 ]
 SPEC = re.compile(r'[A-Za-z_0-9:,-]+')
 ID = re.compile(r'[A-Za-z_][A-Za-z_0-9-]*')
-OPTIONS = dict(rehearse=('crop', 'wide', 'lens'), where=('on', 'at', 'bone'))
+OPTIONS = dict(rehearse=('crop', 'wide', 'lens', 'captions'), where=('on', 'at', 'bone'), takes=('timing',))
 STALE = 'The files changed since the last prep, so this shows them as they are now'
 
 
 def add_arguments(parser):
     parser.add_argument('episode', nargs='?', type=int)
     parser.add_argument('verb', choices=('actions', 'takes', 'take', 'check', 'shot', 'actor', 'compile', 'preview',
-                                         'rehearse', 'where', 'trial', 'levels'))
+                                         'rehearse', 'eyes', 'where', 'trial', 'levels'))
     parser.add_argument('target', nargs='?', metavar='ID', help='an ID, or frames, START:END[:STEP] ranges and IDs')
     parser.add_argument('--crop', metavar='X,Y,W,H', help='rehearse: a region at full size')
+    parser.add_argument('--captions', action='store_true', help='rehearse: sample captions and cuts in named shots')
+    parser.add_argument('--timing', action='store_true', help='takes: project the dialogue clock before approval')
     parser.add_argument('--wide', action='store_true', help='rehearse: up to 1440x2560 for fine detail')
     parser.add_argument('--lens', action='append', metavar='X,Y,Z,X,Y,Z,FOV', help='rehearse: try a camera, repeat for more')
     parser.add_argument('--on', metavar='ID,...', help='where: these actors and props, also off screen')
@@ -89,11 +91,13 @@ def movie_command(mode, *args):
 def run(args, ctx):
     n, mode, key = args.episode, args.verb, args.target
     if mode in VIEWS:
+        if mode == 'eyes' and not all(ID.fullmatch(s) for s in (key or '').split(',')):
+            raise UsageError('choose shot IDs, for example reply,table')
         if not SPEC.fullmatch(key or '') and (key or mode in ('rehearse', 'where')):
             raise UsageError('name frames, START:END[:STEP] ranges or IDs, such as 0,14,40:80:10,table')
     elif bool(key) != (mode in ('actor', 'shot', 'preview', 'take')) or (key and not ID.fullmatch(key)):
         raise UsageError('supply one ID for shot, actor, take or preview only')
-    given = {name for name in ('crop', 'wide', 'lens', 'on', 'at', 'bone') if getattr(args, name)}
+    given = {name for names in OPTIONS.values() for name in names if getattr(args, name)}
     if given - set(OPTIONS.get(mode, ())):
         raise UsageError(f"--{sorted(given - set(OPTIONS.get(mode, ())))[0]} does not go with {mode}")
     if mode == 'actions':
@@ -116,6 +120,12 @@ def run(args, ctx):
     if not (layout.next / 'cues.json').is_file():
         raise RefusedError(f'episodes/part{n}/cues.json is missing, put back its last version from Git')
     wiring(layout)
+    if args.timing:
+        data = beside(layout, 'measure', 'timing')
+        rows = [f"{r['line']} #{r['pick']}{'*' if r['assumed'] else ''} {r['start']}–{r['end']-1}" for r in data['rows']]
+        lines = [f"Draft dialogue through {data['end']} frames ({data['end']/30:.2f} s) • * assumed, no pick",
+                 *(' | '.join(rows[i:i+3]) for i in range(0, len(rows), 3))]
+        return Result(cmd=NAME, episode=n, summary=lines, data=dict(timing=data))
     if mode in ('take', 'takes'):
         return takes(layout, n, key)
     if mode in VIEWS:
@@ -232,6 +242,20 @@ def _stills(ctx, layout, args, words):
         *_now(answer)])
 
 
+def _eyes(ctx, layout, args, words):
+    insist_unapproved(layout, args.episode)
+    if args.dry_run:
+        return Result(cmd=NAME, episode=args.episode, summary=[f'dry-run: sample encoded eyes in {args.target}'])
+    answer = beside(layout, 'previews', '--eyes', *words)
+    lines = ['Encoded samples only • the full screen still checks the candidate']
+    for row in answer['rows']:
+        verdict = 'WARN ' + row['warning'] if row['warning'] else 'clear'
+        frames = ','.join(map(str, row['frames'])) or 'none'
+        hidden = f" • behind text {row['covered']}" if row['covered'] else ''
+        lines.append(f"{row['shot']} {row['actor']} • {verdict} • red L/R {row['redPerEye']} • {frames}{hidden}")
+    return Result(cmd=NAME, episode=args.episode, data=answer, summary=lines + _now(answer), max_lines=len(lines)+2)
+
+
 def _now(answer):
     return [] if answer['current'] else [STALE]
 
@@ -291,4 +315,4 @@ def _levels(ctx, layout, args, words):
                   summary=['dB below full scale, before mastering', *lines[:room], *more, *old])
 
 
-VIEWS = dict(rehearse=_stills, where=_where, trial=_trial, levels=_levels)
+VIEWS = dict(rehearse=_stills, eyes=_eyes, where=_where, trial=_trial, levels=_levels)

@@ -78,13 +78,9 @@ def frames(play):
 def check_frame(play, f, image):
     if f == play.tie_reveal:
         assert image.crop(play.tie_box).convert("L").getextrema()[1] > 150
-
-
-def allow_solid(play, f):
-    return f in play.intentional_fades
 ```
 
-`properties` tests a rule on many invented values, using [Hypothesis](https://hypothesis.readthedocs.io). `frames` adds frames to look at and `check_frame` tests their pictures. `allow_solid` permits a frame of one flat colour, which otherwise fails. Raise an assertion with a short message, or return False. If a new edit makes a saved failure meaningless, remove it from the episode's `failures.json` in the cache and run a fresh check.
+`properties` tests a rule on many invented values, using [Hypothesis](https://hypothesis.readthedocs.io). `frames` adds frames to look at and `check_frame` tests their pictures. Raise an assertion with a short message, or return False. If a shorter edit leaves a saved built-in frame probe outside the cut, Corner reports its replacement near the new end. The original case stays on file. Invalid frames you request explicitly still fail.
 
 ## What it checks without being asked
 
@@ -97,7 +93,7 @@ Every check covers the real edit, the timing of gestures and cameras, the limits
 | `unfit` | trials that couldn't fit the scene and were set aside. The real edit must still pass. Use a `dialogue` rule for a range that has to work |
 | `readback_runs` | with `--deep`, neighbouring frames drawn in both directions and compared |
 
-A note about low contrast is a hint to look at those frames. The finished movie has its own, stricter test.
+The normal directed scene check repeats frame zero after seeking to the middle. On sampled frames, `suspect_exposure` reports low brightness variation or too much black or white outside the subtitles. Inspect these warnings before rendering. A solid picture fails here as it would at delivery. The legacy `allow_solid` hook applies only to older scenes without the directed timeline. The finished movie still gets a full decoded check.
 
 ## Running it directly
 

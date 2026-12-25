@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from common import TOOLS
+from common import CornerTestCase, TOOLS, prior
 from cornerctl import catalog
 from cornerctl.cli import _extract_globals
 from cornerctl.commands import COMMANDS
@@ -44,6 +44,23 @@ Doors creak.
     'archive/corner/part27/props.py': '"""Silver plates and a tray."""\nfrom ensemble import hands\n\n\ndef silver_tray(m):\n    return hands.touching("L", m)\n',
     'archive/corner/part12/props.py': 'def old_tray(m):\n    pass\n',
 }
+
+
+class References(CornerTestCase):
+    def test_multiple_designs_and_changed_master(self):
+        for n, design in [(26, 'striped'), (28, 'plain')]:
+            prior(self.project, n)
+            (self.project / f'films/part{n}.md').write_text(f'“No plans today” in {design} shirts\n')
+            (self.project.parent / f'archive/corner/part{n}/costumes.py').write_text(r'print("NO PLANS\nTODAY")')
+        proc, data = self.run_json('reference', 'find', 'no plans today')
+        self.assertIn('Multiple films match', proc.stdout)
+        self.assertEqual([row['part'] for row in data['matches']], [28, 26])
+        self.assertIn('part26/costumes.py:1', data['matches'][1]['sources'][0])
+        (self.project/'films/part26.mp4').write_bytes(b'changed')
+        proc = self.run_cli('reference', 'frames', 26, '1')
+        self.assertEqual(proc.returncode, 3, proc.stdout)
+        self.assertIn('does not match its approval', proc.stdout)
+        self.assertEqual(self.run_cli('reference', 'accept', '--style', 26).returncode, 3)
 
 
 class CatalogTest(unittest.TestCase):
@@ -87,6 +104,9 @@ class CatalogTest(unittest.TestCase):
         self.assertIn('corner inspect engine/ensemble/hands.py --symbol long', long[-1])
 
     def test_a_heading_prints_its_section(self):
+        headings = ' '.join(self.ask('directing'))
+        self.assertIn('Props', headings)
+        self.assertNotIn('Doors creak', headings)
         section = self.ask('props')
         self.assertEqual(section[:2], ['DIRECTING.md "Props"', 'A tray needs two hands. Glasses slide when it tips.'])
         self.assertIn('# not a heading', section)

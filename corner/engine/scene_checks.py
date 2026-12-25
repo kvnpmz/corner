@@ -9,8 +9,21 @@ import directions
 from film_length import FilmLengthError
 from gestures import SPEECH, require
 import scene_trials
+import stillness
 
 STRAY = 4
+
+
+def exposure(track, f, image):
+    """A solid scene cannot pass delivery. Other sampled risks may change at movie resolution."""
+    y = stillness.luma(image.convert("RGB"))
+    scene = y[~track.hidden(f, *y.shape)]
+    require(scene.size, f, "subtitles leave no picture to measure")
+    spread, black, white = stillness.exposure(scene)
+    if stillness.suspect(spread, black, white):
+        require(not all(lo == hi for lo, hi in image.getextrema()[:3]), f,
+                "solid frame fails decoded exposure even with allow_solid, keep visible detail or cut earlier")
+        return f"spread={spread:.1f} black={black:.1%} white={white:.1%}"
 
 
 def check_mix(path, frames):

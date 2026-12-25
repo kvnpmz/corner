@@ -52,12 +52,16 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 |---|---|
 | `corner build N voices` | records every reading and transcribes it |
 | `corner direct N takes`, `take ID` | compares readings. For one line, shows measured or estimated take frames and the current pick's film frames when available |
+| `corner direct N takes --timing` | projects dialogue spans before locking. An asterisk marks take zero used for an undecided pick |
 | `corner build N approve` | locks the takes you picked. It doesn't approve the film |
 | `corner build N prep` | assembles scene, mix and subtitles without committing |
 | `corner direct N check`, `shot ID`, `actor ID` | tests the scene file, or shows one shot or one person |
 | `corner direct N compile` | writes the compiled scene without the mix |
 | `corner direct N preview ID` | renders one shot or gesture with sound |
 | `corner direct N rehearse 0,14,table` | draws up to sixteen frames of the scene as its files are now, beside a build if one is running. `--crop` cuts out a detail, and `--lens X,Y,Z,X,Y,Z,FOV` tries another camera |
+| `corner direct N rehearse table --captions` | samples overlapping captions and both sides of the cuts in named shots |
+| `corner direct N eyes table,reply` | samples encoded eye colour without a build. Warnings are advisory |
+| `corner reference find WORDS`, `corner reference frames PART 90,910` | finds film card mentions and source leads, or displays labelled frames from a verified master |
 | `corner direct N where 0,14 --on M` | says where eyes, hands and props are, in metres and pixels, and by how many degrees each person looks past the others. `--at X,Y,Z` adds a point and `--bone foot.L` a joint |
 | `corner direct N trial [120:240]` | checks eyelines, faces, contacts and `craft.check`. The range filters existing eyeline samples and the mesh sweep. [Reach and steady grips are sampled](../../corner/DIRECTING.md#looks-hands-props-and-walks) |
 | `corner direct N levels [hook,120:150]` | says how loud voice, music and effects are under each line of the last mix, and by how much the voice leads |
@@ -146,7 +150,7 @@ The approved MP4 stays in `corner/films/` and is backed up separately. The relea
 | Command | What it does |
 |---|---|
 | `corner explain "the message"` | the cause of a known failure and what is safe to do about it. With `--episode N` it looks at the film first and says whether the failure is true right now, or which one to repair before it. `-` reads the message from standard input, and no message at all lists every failure it knows |
-| `corner status N --resume` | what you need to carry on after an interruption |
+| `corner status N --resume` | fixed details, references, timeline, changes, warnings and notes. Add `--brief` to omit the timeline |
 | `corner save N STEP` | tries again to make a local safety copy of the sources, if a build said it couldn't |
 | `corner doctor` | what this computer can do right now, the free disk space and the jobs that are running |
 
@@ -158,6 +162,6 @@ The approved MP4 stays in `corner/films/` and is backed up separately. The relea
 
 ## Working on the tool itself
 
-[Maintenance](../../corner/MAINTENANCE.md) covers rare work on Corner, including `corner metrics` and `corner prompt keep`. `corner reference` no longer renders anything. It says who accepts a new look and how to compare two cuts.
+[Maintenance](../../corner/MAINTENANCE.md) covers rare work on Corner, including `corner metrics` and `corner prompt keep`. Only the owner can accept a new look.
 
 Settings are in `corner.toml`, and `CORNER_CONFIG` or `--project DIR` points at others. Each command is one file in `cornerctl/commands/`. Known failures are in `cornerctl/repairs.py`, and `cornerctl/recovery.py` decides what is safe for a film in its present state. The release checks are in `cornerctl/preflight.py` and `release/`. `PLAN.md`, `DIRECTING_TESTS.md` and `PRODUCTION_TESTS.md` record how the tool was planned and tested. They are history, not instructions.

@@ -21,6 +21,16 @@ def luma(image):
     return np.asarray(image.convert("L", (0.2126, 0.7152, 0.0722, 0)), dtype=np.int16)
 
 
+def exposure(scene):
+    """Spread and fractions crushed to black and white, on the scene outside subtitle boxes."""
+    return scene.std(), (scene < 8).mean(), (scene > 245).mean()
+
+
+def suspect(spread, black, white):
+    """The movie exposure rule, for one sample or arrays of decoded measurements."""
+    return (spread <= 12) | (np.maximum(black, white) > 0.6)
+
+
 def squares(values):
     """Mean of every small square, 40 pixels wide in the delivered picture."""
     h, w = values.shape

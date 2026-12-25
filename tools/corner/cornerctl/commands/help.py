@@ -9,6 +9,7 @@ HELP = 'help WORDS searches guides and engine'
 EXAMPLES = [
     ('corner help', 'every command, one line each'),
     ('corner help verify', 'usage and examples for one command'),
+    ('corner help directing', 'section names for a focused lookup'),
     ('corner help carry a tray', 'guides, shared functions and earlier films that match'),
     ('corner help hands', 'what a shared module offers, one line each'),
     ('corner help hands.touching', 'one function: its source and films that call it'),

@@ -204,6 +204,7 @@ class Checks:
         self.saved = read(path) if path.exists() else {}
         require(isinstance(self.saved, dict), f"invalid saved cases {path}")
         self.ran = set()
+        self.boundary = {}
         self.count = 0
         if args.replay:
             require(self.saved, "no saved counterexamples")
@@ -211,6 +212,13 @@ class Checks:
     def save(self, name, value):
         self.saved[name] = value
         store(self.path, self.saved)
+
+    def fit_frames(self, n):
+        """Retry obsolete built-in probes on the new boundary without rewriting the saved case."""
+        for name in ("render", "render.frame", "scene.frame", "direct.frame", "direct.readback"):
+            frame = self.saved.get(name)
+            if type(frame) is int and frame >= n:
+                self.boundary[name] = max(0, n - (4 if name == "direct.readback" else 1))
 
     def property(self, name, strategy, test, budget=32, *, required=(), external=False):
         """Generate and shrink with the full budget, then fill unvisited mandatory cases."""
@@ -234,7 +242,7 @@ class Checks:
                 raise failed[-1] from exc
 
         if name in self.saved:
-            check(self.saved[name])
+            check(self.boundary.get(name, self.saved[name]))
         if self.args.replay:
             return
 
@@ -622,7 +630,7 @@ def scene_properties(play, rules, checks, n):
             checks.property(name, strategy, test)
 
 
-def render_probes(play, rules, checks, ctx, n):
+def render_probes(play, rules, checks, ctx, n, exposure=None):
     from hypothesis import strategies as st
     from PIL import ImageStat
 
@@ -637,10 +645,11 @@ def render_probes(play, rules, checks, ctx, n):
         if hasattr(rules, "frames"):
             frames.update(rules.frames(play))
     if "render" in checks.saved:
-        frames.add(checks.saved["render"])
+        frames.add(checks.boundary.get("render", checks.saved["render"]))
     for f in frames:
         require(type(f) is int and 0 <= f < n, f"invalid probe frame={f} frames={n}")
     rendered, review = set(), set()
+    risks = {}
 
     def probe(f):
         require(type(f) is int and 0 <= f < n, f"invalid probe frame={f} frames={n}")
@@ -652,6 +661,10 @@ def render_probes(play, rules, checks, ctx, n):
             require(image.size == SIZE and image.mode in ("RGB", "RGBA"), f"image={image.size} {image.mode}")
             if image.mode == "RGBA":
                 require(image.getextrema()[3][1] > 0, "fully transparent frame")
+            if exposure:
+                risk = exposure(f, image)
+                if risk:
+                    risks[f] = f"{sid} frame={f} {risk}"
             if all(lo == hi for lo, hi in image.getextrema()[:3]):
                 require(
                     hasattr(rules, "allow_solid") and rules.allow_solid(play, f),
@@ -671,10 +684,14 @@ def render_probes(play, rules, checks, ctx, n):
         try:
             probe(f)
         except Exception:
-            checks.save("render", f)
+            if f != checks.boundary.get("render"):
+                checks.save("render", f)
             raise
     warnings = ",".join(map(str, sorted(review)[:8]))
-    return f"frames={len(rendered)}" + (f" low_contrast={len(review)} inspect={warnings}" if review else "")
+    summary = f"frames={len(rendered)}" + (f" low_contrast={len(review)} inspect={warnings}" if review else "")
+    if risks:
+        summary += " suspect_exposure " + ", ".join(risks[f] for f in sorted(risks)[:8])
+    return summary
 
 
 @contextmanager
@@ -825,6 +842,18 @@ def run_scene(args, ep, rules, checks, timeline=None):
                 ]
 
             require(timings(events) == timings(read(perf)), "renderer disagrees with prepared performances")
+    checks.fit_frames(n)
+    exposure = None
+    if timeline is not None:
+        import pose_checks
+        import scene_checks
+        import subtitles
+        from functools import partial
+
+        exposure = partial(scene_checks.exposure, subtitles.load(ep))
+        if not args.deep and not args.replay:
+            # Before any other frame has established texture bindings on this stage.
+            pose_checks.random_access(play)
     scene_properties(play, rules, checks, n)
     added = 0
     if hasattr(rules, "constraints"):
@@ -832,13 +861,15 @@ def run_scene(args, ep, rules, checks, timeline=None):
         result = rules.constraints(play, Constraints(checks, play, clock))
         require(result is None, "constraints must register checks and return None")
         added = len(checks.ran) - count
-    frames = render_probes(play, rules, checks, ctx, n)
+    frames = render_probes(play, rules, checks, ctx, n, exposure)
     if timeline is not None:
         timeline.playback(checks, play, scope)
     if args.replay:
         missing = checks.saved.keys() - checks.ran - {"render"}
         require(not missing, f"unknown replay properties={sorted(missing)}")
     summary = f"{'replay ' if args.replay else ''}shots={len(play.shots)} examples={checks.count} {frames}"
+    for key, frame in checks.boundary.items():
+        summary += f" saved-{key}={checks.saved[key]}->{frame}"
     if added:
         summary += f" constraints={added}"
     if timeline is not None:
@@ -905,6 +936,9 @@ def main():
     if args.worker:
         print(f"\nVIDEO_CHECK {result}")
     else:
+        if ok and " suspect_exposure " in result:
+            print("WARN sampled exposure • " + result.split(" suspect_exposure ", 1)[1].split(" scenes=")[0]
+                  + " • inspect before drawing the movie")
         print(f"{'PASS' if ok else 'FAIL'} {args.episode} {result} time={time.monotonic() - start:.3f}s")
     return 0 if ok else 1
 

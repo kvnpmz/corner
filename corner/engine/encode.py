@@ -3,10 +3,8 @@ import subprocess as sp
 import time
 
 
-def encode(render, out, w, first, end, mix):
-    start = time.monotonic()
-    path = Path(str(out) + ".partial.mp4")
-    cmd = [
+def _input(w):
+    return [
         "ffmpeg",
         "-loglevel",
         "error",
@@ -21,12 +19,11 @@ def encode(render, out, w, first, end, mix):
         "30",
         "-i",
         "-",
-        "-ss",
-        str(first / 30),
-        "-i",
-        mix,
-        "-t",
-        str((end - first) / 30),
+    ]
+
+
+def _picture():
+    return [
         "-vf",
         "scale=out_color_matrix=bt709,format=yuv420p",
         "-color_primaries",
@@ -41,6 +38,32 @@ def encode(render, out, w, first, end, mix):
         "fast",
         "-crf",
         "15",
+    ]
+
+
+def sample(images, out):
+    """A silent reel of delivery-size samples through the candidate's colour conversion and codec."""
+    with sp.Popen([*_input(720), *_picture(), out], stdin=sp.PIPE) as proc:
+        for image in images:
+            if image.size != (720, 1280) or image.mode != "RGB":
+                raise ValueError("expected a delivery-size RGB sample")
+            proc.stdin.write(image.tobytes())
+    if proc.returncode:
+        raise ValueError("failed to encode picture samples")
+
+
+def encode(render, out, w, first, end, mix):
+    start = time.monotonic()
+    path = Path(str(out) + ".partial.mp4")
+    cmd = [
+        *_input(w),
+        "-ss",
+        str(first / 30),
+        "-i",
+        mix,
+        "-t",
+        str((end - first) / 30),
+        *_picture(),
         "-c:a",
         "aac",
         "-b:a",

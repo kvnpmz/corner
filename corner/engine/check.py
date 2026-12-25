@@ -393,7 +393,7 @@ def picture(o, seen, hashes):
         min_std_any_frame=float(data[:, 2].min()),
         darkest=int(data[:, 1].argmin()),
         brightest=int(data[:, 1].argmax()),
-        suspect_exposure=np.flatnonzero((data[:, 2] <= 12) | (data[:, 4:6].max(1) > 0.6)).tolist(),
+        suspect_exposure=np.flatnonzero(stillness.suspect(data[:, 2], data[:, 4], data[:, 5])).tolist(),
         large_changes=np.flatnonzero(body & (data[:, 3] > 25)).tolist(),
         intentional_holds=[dict(s["hold"], shot=str(s["id"])) for s in o.board["shots"] if s.get("hold")],
         duplicate_frames=np.flatnonzero(duplicates).tolist(),

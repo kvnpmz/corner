@@ -165,25 +165,44 @@ def levels(spec=None):
     return dict(rows=rows, current=current)
 
 
-def _selection(key, bank):
-    """Preview the current picks in script order, without requiring a lock or loading other recordings."""
+def _placements(bank, *, draft=False):
+    """Use the production clock in script order. Only a draft can stand in take zero for a missing pick."""
     import voicebank
 
-    if not voicebank.SPEC.is_file() or not (voicebank.HERE / 'SCRIPT.md').is_file():
-        return None
     choices = voicebank.read(voicebank.SPEC)['lines']
     events = []
     for line, caption in voicebank.script_lines().items():
         row = choices[line]
         i = row.get('pick')
+        assumed = draft and i is None
+        if assumed:
+            i = 0
         if type(i) is not int or not 0 <= i < len(bank[line]):
-            return None
+            raise ValueError(f'{line}: choose an auditioned reading')
         event = bank[line][i]['event']
         if (event['speaker'], event['text']) != caption:
-            return None
+            raise ValueError(f'{line}: script changed since the audition')
         events.append(voicebank.placed(event, row, events))
-        if line == key:
-            return i, events[-1]
+        yield line, i, events[-1], assumed
+
+
+def _selection(key, bank):
+    """Preview the current picks through this line without a lock."""
+    import voicebank
+
+    if not voicebank.SPEC.is_file() or not (voicebank.HERE / 'SCRIPT.md').is_file():
+        return None
+    return next(((i, e) for line, i, e, _ in _placements(bank) if line == key), None)
+
+
+def timing():
+    """Draft dialogue timing without reading audio, recording, approving or compiling."""
+    import voicebank
+
+    bank = voicebank.read(voicebank.OPTIONS)
+    rows = [dict(line=line, pick=i, assumed=assumed, start=e['start'], end=e['end'])
+            for line, i, e, assumed in _placements(bank, draft=True)]
+    return dict(rows=rows, end=max((r['end'] for r in rows), default=0))
 
 
 def take(key):
@@ -216,13 +235,15 @@ def take(key):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='measure')
-    parser.add_argument('what', choices=('where', 'trial', 'levels', 'take'))
+    parser.add_argument('what', choices=('where', 'trial', 'levels', 'take', 'timing'))
     parser.add_argument('spec', nargs='?')
     parser.add_argument('--on')
     parser.add_argument('--at', action='append', default=[])
     parser.add_argument('--bone')
     args = parser.parse_args(argv)
-    if args.what == 'where':
+    if args.what == 'timing':
+        answer(timing)
+    elif args.what == 'where':
         answer(partial(where, args.spec, args.on.split(',') if args.on else None, args.at,
                        args.bone.split(',') if args.bone else ()))
     else:

@@ -166,6 +166,17 @@ def _clip(text, width=180):
     return text if len(text) <= width else text[:width - 1] + '…'
 
 
+def _picture_risks(episode, digest):
+    """Keep the early findings visible even when many individual shots have warnings."""
+    exposures = dict.fromkeys(line for _, line in digest if line.startswith('WARN sampled exposure '))
+    risks = dict.fromkeys(m[1] for _, line in digest
+                          if (m := re.match(r"^WARN .+'s eyes in ([\w-]+): encoded risk,", line)))
+    lines = [_clip(line, 300) for line in exposures]
+    if risks:
+        lines.append(f"Recheck {len(risks)} encoded eye risks • corner direct {episode} eyes {','.join(risks)}")
+    return lines
+
+
 def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=None,
                 job_file=None):
     cfg = ctx.cfg
@@ -197,9 +208,10 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
         summary.append(head)
         digest = scan['digest']
         if kind in ('build', 'prepare'):
-            digest = [(i, line) for i, line in digest if not re.match(r'^PASS \d+/\d+ ', line)]
+            summary.extend(_picture_risks(episode, digest))
+            digest = [(i, line) for i, line in digest if not re.match(r'^PASS \d+/\d+ |^WARN sampled exposure ', line)]
             digest.sort(key=lambda item: not item[1].startswith('WARN '))
-        lines_left = budget - 1 - (1 if artifacts else 0)
+        lines_left = budget - len(summary) - (1 if artifacts else 0)
         if digest:
             for _idx, text in digest[:max(0, lines_left)]:
                 summary.append(_clip(text))
@@ -286,9 +298,12 @@ def _await(ctx, job_file, deadline, until, alive):
             return job
         began = (job or {}).get('stages') or {}
         if began != told:
-            told = began
             if not (ctx.json_mode or ctx.quiet):
                 print(progress.describe(progress.look(ctx.project_root, job)), file=sys.stderr, flush=True)
+                if 'drawing' in began and 'drawing' not in told and until != 'drawing':
+                    for warning in _picture_risks(job['episode'], _scan_log(job['log'])['digest']):
+                        print(warning, file=sys.stderr, flush=True)
+            told = began
         if until in began or time.monotonic() >= deadline:
             return job
         if not alive():
@@ -304,6 +319,8 @@ def _going_on(ctx, episode, kind, mode, job, log_path, until, attached):
     again = _resume_command(kind, episode, mode)
     name = again.removeprefix('corner ')
     summary = [f"{name} is running{' (attached)' if attached else ''}: {progress.describe(seen)}", f'log {log_path}']
+    if log_path and kind in ('build', 'prepare'):
+        summary.extend(_picture_risks(episode, _scan_log(log_path)['digest']))
     following = [again, f'corner status {episode} --brief']
     if until and until in (job.get('stages') or {}):
         movie = _artifacts(root, episode).keys() & {str(Layout(root).candidate.relative_to(root))}

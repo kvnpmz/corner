@@ -26,8 +26,8 @@
 
 The interview is over. Work on your own until there is a checked review movie at full quality, then stop and wait for the owner.
 
-1. Read `CONTRACT.md` for the rules and `FILMMAKING.md` for how to make the film good. Use `DIRECTING.md` for commands, files and ready-made pieces when you need them. All three are in `/workspace/corner`.
-2. Claim the episode with `corner fork {{N}}` and work only in `episodes/part{{N}}/`. After an interruption, start with `corner status {{N}} --resume`.
+1. In `/workspace/corner`, read `CONTRACT.md` and `FILMMAKING.md`. Use `corner help directing` to look up one section of `DIRECTING.md` at a time.
+2. Claim the episode with `corner fork {{N}}` and work only in `episodes/part{{N}}/`. Let short calls finish together. Give the calling tool up to four minutes for builds, or work alongside them and rejoin. After a break use `corner status {{N}} --resume --brief`, dropping `--brief` for the timeline.
 3. Test what is under Unresolved first. Then get to an early cut of the whole film, with sound, as soon as you can.
 4. Everything under Fixed stays as it is, and the lines there are exact. Any other line is a draft you may improve. Everything under Flexible is yours to decide. The owner's latest message replaces whatever it disagrees with, including this brief.
 5. Give the owner the review movie, its full SHA-256, its running time, what you changed and what you could not judge. Then stop. Only the owner's explicit approval of that exact SHA-256 allows a release.

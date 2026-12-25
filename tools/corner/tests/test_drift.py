@@ -39,9 +39,11 @@ def modes():
     build = re.findall(r'^  ([a-z|-]+)\)', contracts.install('build.sh', 26).decode(), re.M)
     parser = make_parser('prompt')._subparsers._group_actions[0].choices['prompt']
     kinds = next(a for a in parser._actions if a.dest == 'kind').choices
+    reference = make_parser('reference')._subparsers._group_actions[0].choices['reference']
+    actions = next(a for a in reference._actions if a.dest == 'action').choices
     direct = re.findall(r"'([a-z]+)'", re.search(r'choices=\(([^)]*)\)', (TOOLS/'cornerctl/commands/direct.py').read_text())[1])
     return dict(build={m for group in build for m in group.split('|')}, prompt=set(kinds), direct=set(direct),
-                save=set(STEPS), reference={'render', 'accept'}, help=set(SPECS), explain=set(repairs.BY_KEY))
+                save=set(STEPS), reference=set(actions), help=set(SPECS), explain=set(repairs.BY_KEY))
 
 
 def valued(name):

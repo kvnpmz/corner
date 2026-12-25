@@ -30,6 +30,7 @@ corner direct N preview ID      # one shot or gesture as a small movie with soun
 corner prepare N                # commit your sources and put it all together
 corner build N workprint        # the early cut: the whole film, small, with sound
 # Watch it, fix what's wrong and go round again.
+corner direct N eyes ID         # recheck flagged shots after reframing or relighting
 
 corner prepare N --candidate    # the review movie, with every check
 corner gate N --sha SHA         # is it ready for the owner?
@@ -43,7 +44,7 @@ After a change to a line, record and lock it again with `voices`, `takes` and `a
 
 **Results.** The last line always starts with `RESULT` and says `ok`, `fail`, `refused` or `error`. The `NEXT` line above it names the next step. If a failure happened on certain frames, its `look:` line is the command that shows them. Exit code 0 is fine, 1 means something you built or checked failed, 2 means the command was mistyped, 3 means a safeguard refused and 4 means something is missing on this computer. `corner help COMMAND` shows examples, and `--json` gives the full details of any command.
 
-**Losing your place.** `corner status N` says where the episode stands, what comes next and whether that is up to you or the owner. After an interruption or a shortened conversation, run `corner status N --resume` and go on from there. It prints the brief's Fixed list, the locked lines and shots with their frames, the files you changed since the last cut, open warnings and your latest notes, so you don't have to read the brief or the guides again.
+**Losing your place.** `corner status N --resume --brief` shows the stage, candidate hash, fixed choices, references, changes, warnings, recent notes and next step. Drop `--brief` for the dialogue and shots with their frames. Long lists are available in `--json`. Check later owner notes for changes to the brief.
 
 ## Files
 
@@ -130,7 +131,9 @@ The examples from here to [Sound](#sound), with the `craft.py` lines under [Addi
 * **Timing** is one of `gap` (frames after the previous line ends), `at` (an exact frame) or `sample` (an exact sound sample). Lines may only overlap if the later one says `"overlap": true`, and never for the same speaker.
 * **`pick`** counts from zero, and `why` is your reason.
 
-`corner direct N takes` lists length, pitch, loudness and what the transcriber heard. An asterisk means it heard different words. `corner direct N take ID` shows measured word starts, or estimates from pauses and syllables. Take frames count from the trimmed recording. The clips in `checks/night/` have a fifth of a second of extra silence at each end.
+`corner direct N takes` lists length and loudness. An asterisk means the transcriber heard different words. Use `corner direct N take ID` for pitch, transcript, clips, word starts and pauses on one line. Word starts can be measured or estimated from pauses and syllables. Take frames count from the trimmed recording. The clips in `checks/night/` have a fifth of a second of extra silence at each end.
+
+`corner direct N takes --timing` places the current picks on the dialogue clock before approval. Here an asterisk marks a stand-in, take zero. The last line can end before the last picture. Neither command changes the picks or records anything.
 
 Once you've picked the readings through that line, look for **film frames** on the chosen take. These follow the current edit, even before you compile. A take can start partway through a picture, so adding its first frame to a word's take frame can put you a frame early. Use the word reference in the scene and check critical timing by ear.
 
@@ -444,6 +447,8 @@ The finished mix must land between −16.5 and −13.8 LUFS with peaks no higher
 |---|---|
 | one shot or gesture, moving, with sound | `corner direct N preview ID` |
 | any frames of the scene as it is now | `corner direct N rehearse 0,14,40:80:10,table` |
+| lettering, props or hands behind subtitles | `corner direct N rehearse table --captions` samples each caption and both sides of each cut |
+| eye colour after encoding | `corner direct N eyes table,reply` after a change to a flagged shot |
 | the same frames through another camera | add `--lens X,Y,Z,X,Y,Z,FOV`, once for each camera to try |
 | where eyes, hands and props are, and who looks at whom | `corner direct N where 14,55` |
 | the whole film early | `corner build N workprint` |
@@ -465,6 +470,10 @@ Frames can be numbers, ranges and the IDs of shots, mixed as you like. A sheet h
 `corner direct N where 14,55 --on M` prints metres and pixels, so there's no need to write a program for that. `--at X,Y,Z` adds a point: where it falls in the picture, and by how many degrees each person looks past it. `--bone foot.L` adds a joint.
 
 The review packet, `checks/review-packet.md`, puts everything Corner measured on the review movie on one page. It says whose eyes, lips, feet and props Corner checked and on which frames, what the automatic checks didn't cover, and how each earlier problem ended. Read the part about what wasn't checked before you call a problem solved. `corner evidence N --packet` writes the packet again. `corner evidence N --check-audio` prints the measured loudness, peaks and sync. `corner ratchet N` compares the review movie with a released film and says which one it chose. Neither command says whether the film is good.
+
+**Eye warnings.** The early check puts live colour warnings through the delivery codec. Start with the encoded risks. The command above tries up to nine open-eye frames per named shot with the current subtitles and reports the median vivid red pixels in each eye. A trial checks geometry. Small samples can miss problems or exaggerate them, so the candidate still gets its full screen.
+
+**Exposure warnings.** If you suspect a lighting problem, `corner build N workprint --until drawing` shows early risks while the render continues. Check the named frame. Even a deliberate solid ending fails the movie check. If a fully decoded early cut failed, inspect it with `corner review N --movie episodes/partN/work/early/night/workprint.mp4 --frames 40,41 --sheet` using the frames at issue.
 
 ## Listen to it
 
@@ -556,6 +565,7 @@ These live in `engine/` and are safe to use from any episode. `corner help pink_
 | Piece | How to use it |
 |---|---|
 | **Marv's midnight-blue tuxedo** | `CAST = {"M": tux}` from `ensemble`. `tux.earpiece(batch, pose)` adds the earpiece in `staging.details` |
+| **Printed shirts** | `from ensemble import shirts`. Use `shirts.fit(key, man)`, `scope.plain("jersey"+key, shirts.artwork(key))` and `shirts.printed(key, pose, packed)` after any tag shifts. Adjust `width` and `offset` for the print. Append `shirts.FABRIC` after `actors.glsl` and handle `id == -23` with `c = printedShirt(); return 2;` in the episode shader. Add the room's light before returning |
 | **Hands you solve yourself** | `ensemble.hands` has named shapes: `rest`, `loose`, `flat`, `two`, `pinch`, `hold`, `cup`, `type`, `offer`, `wheel`, `lap` and `fist`. `touching` aims a fingertip at a point, `repose` re-solves the arm, `grip` tells you where the hand really ended up and `wrap` keeps skin outside a handle |
 | **Sitting at a table** | `sit` and `surfaces` in `cues.json` do it. For a pose you solve yourself, call `ensemble.furniture.around(pose, tables, seat)`, with a `Surface(x, z, width, depth, height, turn)` for each, before the actor is built |
 | **The pink coupe** | put `{"pink_coupe": "v1"}` in `assets.json` and import `pink_coupe`. In `stage`, use `samplers=pink_coupe.SAMPLERS` and `episode=pink_coupe.shader()`, which paints the men too, and add `pink_coupe.upload(scope)`. `Controls` steers, rolls and opens the doors. `through_glass(..., readback=readback)` draws people behind the windscreen |
@@ -622,6 +632,8 @@ For a whole film acted with cues, copy from [Part 28 rebuilt that way](../test/v
 The [release history](history/README.md) says where to find older films.
 
 ## Reference clips
+
+For an earlier design, including one requested in a later note, try `corner reference find "no plans today"`. The words can match more than one costume. Compare `corner reference frames 26 90,910` with `corner reference frames 28 287,342` for black and white versus green and red. The labels are master frame numbers. Confirm the version with the owner if the evidence leaves a real choice.
 
 These are other people's films, kept for studying movement, framing and light. They stay on this computer, and nothing from them goes into a Corner movie. Paths start in `../ref/`.
 

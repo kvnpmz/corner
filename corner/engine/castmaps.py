@@ -70,9 +70,8 @@ def _alone(path):
         os.close(fd)
 
 
-def signature(order, palette):
+def signature(order, palette, inputs):
     versions = sys.version, np.__version__, scipy.__version__, PIL.__version__
-    inputs = directed.read(directed.HERE / directed.RECEIPT)["inputs"]
     h = hashlib.sha256(directed.encode([versions, order, palette.SEED, sorted(inputs.items())]))
     for tree in TREES:
         for path in sorted(tree.rglob("*")):
@@ -126,8 +125,8 @@ def _save(path, key, materials, palette):
         return
 
 
-def build(order, palette=None, *, reuse_maps=False):
-    """A shared palette opts into independent per-key painters after shared() runs."""
+def build(order, palette=None, *, reuse_maps=False, inputs=None):
+    """Paint from one set of compiled inputs, either the rehearsal's or the prepared film's."""
     order = list(order)
     if palette is None or not reuse_maps:
         def actor(k):
@@ -146,7 +145,9 @@ def build(order, palette=None, *, reuse_maps=False):
     global _worn
     forced = any(map(os.getenv, ("CORNER_REPAINT", "CORNER_FRESH")))
     painted = bool(palette.LIBRARY or palette.PLAIN)
-    key = None if forced else signature(order, palette)
+    if not forced and inputs is None:
+        inputs = directed.read(directed.HERE / directed.RECEIPT)["inputs"]
+    key = None if forced else signature(order, palette, inputs)
     if painted and key and key == _worn[0]:
         materials, reused = _worn[1], True
     elif forced or painted:
@@ -159,7 +160,7 @@ def build(order, palette=None, *, reuse_maps=False):
             if not reused:
                 with _watched() as opened:
                     materials = coat()
-                missing = undeclared(opened, directed.read(directed.HERE / directed.RECEIPT)["inputs"])
+                missing = undeclared(opened, inputs)
                 if missing:
                     print(f"WARN painting reads {', '.join(missing[:3])}, which no inputs() names, so every check "
                           "repaints the cast. Name it in inputs() in blocking.py or craft.py", flush=True)

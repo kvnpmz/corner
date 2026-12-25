@@ -45,6 +45,46 @@ class Scenes(unittest.TestCase):
     def checks(self, replay=False, deep=False):
         return vc.Checks(SimpleNamespace(replay=replay, deep=deep), self.path)
 
+    def test_stale_saved_frames_move_only_for_the_new_cut(self):
+        saved = {'render': 1552, 'render.frame': 1558, 'scene.frame': 90, 'direct.readback': 1553}
+        vc.store(self.path, saved)
+        checks = self.checks(replay=True)
+        checks.fit_frames(1552)
+        self.assertEqual(checks.boundary, {'render': 1551, 'render.frame': 1551, 'direct.readback': 1548})
+        drawn = []
+        play = SimpleNamespace(shots=[dict(id='tail', start=0, end=1552)],
+                               render=lambda f: drawn.append(f) or Image.linear_gradient('L').resize(vc.SIZE).convert('RGB'))
+        ctx = SimpleNamespace(error='GL_NO_ERROR')
+        vc.render_probes(play, object(), checks, ctx, 1552)
+        self.assertEqual(drawn, [1551])
+        self.assertEqual(vc.read(self.path), saved)
+        # A saved explicit frame can fail at its new boundary too.
+        vc.store(self.path, {"render": 1552})
+        again = self.checks(replay=True)
+        again.fit_frames(1552)
+        broken = SimpleNamespace(shots=play.shots, render=lambda f: Image.new("RGB", vc.SIZE))
+        with self.assertRaisesRegex(ValueError, "solid frame"):
+            vc.render_probes(broken, object(), again, ctx, 1552)
+        self.assertEqual(vc.read(self.path), {"render": 1552})
+        checks.args.replay = False
+        checks.args.frames = [1552]
+        with self.assertRaisesRegex(ValueError, 'invalid probe frame=1552'):
+            vc.render_probes(play, object(), checks, ctx, 1552)
+
+    def test_exposure_ignores_subtitles_and_rejects_a_solid_even_if_allowed(self):
+        import subtitles
+        track = subtitles.Track([], [])
+        im = Image.new('RGB', vc.SIZE)
+        with self.assertRaisesRegex(ValueError, 'solid frame fails decoded exposure'):
+            sc.exposure(track, 9, im)
+        im.paste('white', (0, 0, 180, 32))
+        self.assertIn('black=90.0%', sc.exposure(track, 9, im))
+        im.paste((113,)*3, (0, 32, 180, 320))
+        self.assertIsNone(sc.exposure(track, 9, im))
+        track.cues = [dict(start=9, end=10, box=(0, 0, 720, 128))]
+        self.assertIn('spread=0.0', sc.exposure(track, 9, im))
+        self.assertIsNone(sc.exposure(track, 10, im))
+
     def test_video_hook_inputs_preserve_external_assets(self):
         project = self.ep / "project"
         project.mkdir()

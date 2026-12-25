@@ -217,11 +217,20 @@ class Movie:
                   self.layout.checks / 'checks.json' if self.path == self.candidate else self.path.parent / 'checks.json'])
         self.checks = None
         self.metrics = {}
+        failed_preview = False
         for path in paths:
             if not path.is_file():
                 continue
             data = read(inside(self.out, path))
             if isinstance(data, dict) and data.get('sha256') == self.sha:
+                if (args.command == 'review' and not args.checks and not args.compare
+                        and self.path == self.out / 'work/early/night/workprint.mp4'
+                        and (args.frame is not None or args.frames is not None)
+                        and data.get('status') == 'fail' and data.get('full_decode') == 'pass'
+                        and data.get('frames') == self.count and data.get('shots') == len(self.shots)):
+                    # Allow only a diagnostic look. Never attach failed checks as evidence.
+                    failed_preview = True
+                    break
                 if (data.get('status') != 'pass' or data.get('failures') != []
                         or data.get('full_decode') != 'pass' or data.get('frames') != self.count
                         or data.get('shots') != len(self.shots)):
@@ -238,6 +247,9 @@ class Movie:
             self.files['checks'] = self.rel(self.checks)
             self.data['checks_sha256'] = sha256_file(self.checks)
             self.lines.append('Recorded full decode passed • ' + self.rel(self.checks))
+        elif failed_preview:
+            self.lines.append('FAILED workprint • diagnostic frames only')
+            self.data['failed_preview'] = True
         else:
             self.lines.append('This movie is still being checked • good for looking, not for a verdict' if self.busy
                               else 'Unverified preview • using supplied board for frame numbers')

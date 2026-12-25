@@ -77,6 +77,19 @@ class WaitingTests(CornerTestCase):
     def open(self, name):
         Path(str(self.gate) + name).touch()
 
+    def test_eye_rechecks_are_grouped_before_the_warning_list_is_shortened(self):
+        self.production('for i in range(26): say(f"WARN M\'s eyes in s{i}: encoded risk, iris")\n'
+                        'say("WARN sampled exposure • tail frame=1605 spread=11.4", "PASS clearance 12"); wait("go")')
+        before = self.run_cli('build', 12, 'models', '--until', 'drawing', '--wait', 20)
+        self.assertIn('corner direct 12 eyes s0,s1', before.stdout)
+        self.assertIn('tail frame=1605', before.stdout)
+        self.open('go')
+        proc = self.run_cli('build', 12, 'models', '--wait', 20)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn('corner direct 12 eyes ' + ','.join(f's{i}' for i in range(26)), proc.stdout)
+        self.assertEqual(proc.stdout.count('tail frame=1605'), 1)
+        self.assertLessEqual(len(proc.stdout.splitlines()), 15)
+
     def movie(self):
         self.production('\n'.join([
             'say("Verifying standard,episode"); wait("scene")', 'say("PASS clearance 12", "0 0.1", "100 2.5"); wait("drawing")',

@@ -123,7 +123,8 @@ def scan(o):
             still.add(f, y, text)
             motion = 0 if previous is None else np.abs(y - previous)[~(text | covered)].mean()
             scene = y[~text]
-            values[f] = f, scene.mean(), scene.std(), motion, (scene < 8).mean(), (scene > 245).mean()
+            spread, black, white = stillness.exposure(scene)
+            values[f] = f, scene.mean(), spread, motion, black, white
             previous, covered = y, text
         if proc.stdout.read(1) or proc.wait():
             raise ValueError("Extra frame or failed video decode")

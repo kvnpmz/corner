@@ -3,9 +3,10 @@
 from cornerctl.slot_guard import current
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache, partial
-from itertools import chain
+from itertools import chain, groupby
 from pathlib import Path
 import subprocess as sp
+import tempfile
 
 import numpy as np
 from PIL import Image
@@ -13,6 +14,7 @@ from PIL import Image
 from acting import sights
 import business
 import directed
+import encode
 from directions import read, require
 import movie as films
 import sound
@@ -308,6 +310,64 @@ def opened(play, craft, shot):
     return principal, found
 
 
+def eye_samples(play, craft, track, owner, draw, *, flagged_only=False):
+    """Check selected open eyes through the delivery codec. Hold one shot, never a whole reel.
+
+    The automatic check uses the pictures already drawn by models. Rehearsals can request
+    an encode even after the live colour has improved. Neither replaces the full screen.
+    """
+    face = faces(play, craft)
+    results, frames = {}, []
+
+    def problem(key, rows):
+        try:
+            eye_stats({key: rows}, craft, complete=False)
+        except (ValueError, AssertionError) as exc:
+            return str(exc).removeprefix(f"{key}: ") or "check eye colour"
+
+    def ordered():
+        for expected, (f, image) in zip(owner, draw(list(owner)), strict=True):
+            require(f == expected, "eyes", f"received frame {f}, expected {expected}")
+            yield f, image
+
+    def pictures():
+        for (key, who), group in groupby(ordered(), lambda pair: owner[pair[0]]):
+            images = [(f, films.picture(image)) for f, image in group]
+            raw = [[f, *eyes(im, play.lenses[f], face(who, f))[1]] for f, im in images]
+            reason = problem(key, raw)
+            if flagged_only and not reason:
+                continue
+            results[key] = dict(shot=key, actor=who, raw=reason, frames=[], covered=[])
+            for f, image in images:
+                frames.append(f)
+                yield track.burn(image, f)
+
+    images = pictures()
+    first = next(images, None)
+    if first is None:
+        return []
+    rows = {key: [] for key, _ in owner.values()}
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "eyes.mp4"
+        encode.sample(chain([first], images), path)
+        for i, image in decode(path, 720, len(frames)):
+            f = frames[i]
+            key, who = owner[f]
+            lens, actor = play.lenses[f], face(who, f)
+            if any(track.covers(f, box) for box in sockets(lens, actor)):
+                results[key]["covered"].append(f)
+                continue
+            results[key]["frames"].append(f)
+            rows[key].append([f, *eyes(image, lens, actor)[1]])
+    for key, result in results.items():
+        sample = rows[key]
+        result["warning"] = problem(key, sample)
+        if result["covered"] and len(sample) < 6 and not result["warning"]:
+            result["warning"] = "fewer than six sampled frames clear of subtitles"
+        result["redPerEye"] = np.median([row[-2:] for row in sample], axis=0).tolist() if sample else None
+    return list(results.values())
+
+
 def early(play, craft, track, draw):
     """Exact geometry, plus a small advisory sample at delivery resolution.
 
@@ -331,16 +391,13 @@ def early(play, craft, track, draw):
                 else "No height is free of faces in that shot.")
         warn(f"a subtitle covers {row['actor']}'s face in {row['shot']}. {cure} {stills} {row['frame']}")
     owner = {f: (shot["id"], who) for shot, (who, frames) in zip(shots, answers) if who for f in frames}
-    face, rows = faces(play, craft), {}
-    for f, image in draw(list(owner)):
-        measured = eyes(films.picture(image), play.lenses[f], face(owner[f][1], f))[1]
-        rows.setdefault(owner[f], []).append([f, *measured])
-    for (key, who), sample in rows.items():
-        try:
-            eye_stats({key: sample}, craft, complete=False)
-        except (ValueError, AssertionError) as exc:
-            some = ",".join(str(sample[i][0]) for i in sorted({0, len(sample) // 2, len(sample) - 1}))
-            warn(f"{who}'s eyes in {key}: {str(exc).removeprefix(f'{key}: ')}. {stills} {some}")
+    samples = eye_samples(play, craft, track, owner, draw, flagged_only=True)
+    for row in sorted(samples, key=lambda r: not r["warning"]):
+        frames = sorted(row["frames"] + row["covered"])
+        some = ",".join(str(frames[i]) for i in sorted({0, len(frames) // 2, len(frames) - 1}))
+        who, key = row["actor"], row["shot"]
+        reason = f'encoded risk, {row["warning"]}' if row["warning"] else f'live only ({row["raw"]}), encoded sample clear'
+        warn(f"{who}'s eyes in {key}: {reason}, red L/R {row['redPerEye']}. {stills} {some}")
     return warnings
 
 

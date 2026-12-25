@@ -59,6 +59,26 @@ class StatusBriefTests(CornerTestCase):
         self.assertEqual(data['candidate'], {'sha256': self.sha, 'sidecar_ok': True})
         self.assertTrue(data['next_hint'])
 
+    def test_short_resume_keeps_long_requirements_and_references_without_timeline(self):
+        fixed = 'One long line ' * 41 + 'and cut.'
+        (self.part/'PROMPT.md').write_text(
+            f'## This film\n### Fixed\n{fixed}\n### References\nPart 18 at 1 s\n## How to work\n')
+        proc, data = self.run_json('status', 14, '--resume', '--brief')
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual(data['resume']['fixed'], [fixed])
+        self.assertEqual(data['resume']['references'], ['Part 18 at 1 s'])
+        self.assertNotIn('shots', data['resume'])
+        self.assertNotIn('lines', data['resume'])
+        self.assertIn(self.sha, '\n'.join(data['summary']))
+
+        (self.part/'PROMPT.md').write_text('## This film\n### Fixed\n' + 'repeat\n'*70 +
+                                           '### References\nPart 18 at 1 s\n## How to work\n')
+        proc, data = self.run_json('status', 14, '--resume', '--brief')
+        self.assertEqual(len(data['resume']['fixed']), 70)
+        self.assertIn('all 70 lines', '\n'.join(data['summary']))
+        self.assertIn('Part 18 at 1 s', data['summary'])
+        self.assertTrue(data['summary'][-1].startswith('NEXT '))
+
     def test_stale_sidecar_and_no_candidate(self):
         (self.project / 'episodes/part14/candidate.mp4').write_bytes(b'rebuilt')
         proc = self.run_cli('status', '14', '--brief')
