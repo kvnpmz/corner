@@ -1,0 +1,220 @@
+{
+  "lines": {
+    "complaint": {
+      "at": 11,
+      "direction": "Official notice, said on the move. Weight on anonymous.",
+      "reads": [
+        "Marv, we've received an anonymous complaint.",
+        "Marv, we've received an anonymous complaint."
+      ],
+      "pick": 0,
+      "why": "The pause after his name fits the walk to the desk."
+    },
+    "what": {
+      "gap": 6,
+      "direction": "What are we talking about, quite at ease.",
+      "reads": [
+        "About what?",
+        "About what?"
+      ],
+      "pick": 0,
+      "why": "Short enough to sound genuinely incurious."
+    },
+    "company": {
+      "gap": 7,
+      "direction": "Read the finding in one breath, with no change of tone for gooning.",
+      "reads": [
+        "Apparently, you've been gooning on company time.",
+        "Apparently, you've been gooning on company time.",
+        "Apparently you've been gooning on company time."
+      ],
+      "pick": 0,
+      "why": "Clearer verb in both listening orders. Use the pause for Gus to find the entry."
+    },
+    "anonymous": {
+      "gap": 10,
+      "direction": "Check one point. He has already won.",
+      "reads": [
+        "Anonymous, you said?",
+        "Anonymous, you said?"
+      ],
+      "pick": 0,
+      "why": "Keeps anonymous in front, a quick check rather than surprise."
+    },
+    "yes": {
+      "gap": 5,
+      "direction": "No qualification.",
+      "reads": [
+        "Yes.",
+        "Yes."
+      ],
+      "pick": 0,
+      "why": "One level syllable. The two recordings match."
+    },
+    "proof": {
+      "gap": 4,
+      "direction": "A foregone conclusion.",
+      "reads": [
+        "So there's no proof.",
+        "So there's no proof."
+      ],
+      "pick": 0,
+      "why": "The last two words fall neatly together."
+    },
+    "sheet": {
+      "gap": 13,
+      "direction": "Read back the exact entry, including the entire eight hours.",
+      "reads": [
+        "You submitted a timesheet with eight hours listed as gooning.",
+        "You submitted a time sheet, with eight hours listed as gooning."
+      ],
+      "pick": 0,
+      "why": "Eight hours follows timesheet cleanly, with no lull."
+    },
+    "honest": {
+      "gap": 4,
+      "direction": "Sincere. It never occurred to him to lie.",
+      "reads": [
+        "I'm an honest employee, Gus.",
+        "I'm an honest employee, Gus."
+      ],
+      "pick": 0,
+      "why": "Direct address comes last, very little pitch change."
+    },
+    "overtime": {
+      "gap": 12,
+      "direction": "One more item off the form.",
+      "reads": [
+        "You requested overtime.",
+        "You requested overtime."
+      ],
+      "pick": 0,
+      "why": "Sets up a three word imitation of the form."
+    },
+    "dedicated": {
+      "gap": 3,
+      "direction": "Quietly pleased with his record.",
+      "reads": [
+        "I'm a dedicated employee.",
+        "I'm a dedicated employee."
+      ],
+      "pick": 0,
+      "why": "Almost level at 98 Hz. The pride is in his face."
+    },
+    "hazard": {
+      "gap": 13,
+      "direction": "Slow on hazard pay. He has run out of boxes.",
+      "reads": [
+        "You requested hazard pay.",
+        "You requested hazard pay."
+      ],
+      "pick": 0,
+      "why": "A small rise in register over overtime, without slowing much."
+    },
+    "demanding": {
+      "gap": 4,
+      "direction": "A man who has earned every penny.",
+      "reads": [
+        "It's a demanding line of work.",
+        "It's a demanding line of work."
+      ],
+      "pick": 0,
+      "why": "The same speed as the previous two answers."
+    },
+    "federal": {
+      "gap": 13,
+      "direction": "Direct address. State the job, then recite the rule, plainly.",
+      "reads": [
+        "Marv, you are a federal agent. Gooning is not a government-sanctioned activity.",
+        "Marv, you are a federal agent. Gooning is not a government sanctioned activity."
+      ],
+      "pick": 0,
+      "why": "Correctly heard on both halves. Leave the gap after agent for the reverse."
+    },
+    "attitude": {
+      "gap": 4,
+      "direction": "A small correction for his superior.",
+      "reads": [
+        "Not with that attitude.",
+        "Not with that attitude."
+      ],
+      "pick": 0,
+      "why": "Clean transcription of Not. Both readings sounded alike to the listener."
+    },
+    "deleting": {
+      "gap": 12,
+      "direction": "Move to action. Strike the entry from the record.",
+      "reads": [
+        "I'm deleting those hours from your timesheet.",
+        "I'm deleting those hours from your timesheet."
+      ],
+      "pick": 0,
+      "why": "The verb comes early enough to let us see him reach the entry."
+    },
+    "cant": {
+      "gap": 2,
+      "direction": "His first objection, sharp and immediate.",
+      "reads": [
+        "You can't do that.",
+        "You can't do that."
+      ],
+      "pick": 0,
+      "why": "Sharp, fast interruption on the first real threat."
+    },
+    "why": {
+      "gap": 6,
+      "direction": "Reasonable question.",
+      "reads": [
+        "Why not?",
+        "Why not?"
+      ],
+      "pick": 0,
+      "why": "Gives both words weight before the long rise."
+    },
+    "oath": {
+      "gap": 92,
+      "direction": "An oath in his ordinary speaking voice. A fact of life, no musical inflection.",
+      "reads": [
+        {
+          "tag": "matter-of-fact",
+          "delivery": "The rich get richer, the poor stay poor. That's why I goon from nine to four."
+        },
+        {
+          "tag": "measured",
+          "delivery": "The rich get richer. The poor stay poor. That's why I goon, from nine to four."
+        },
+        {
+          "tag": "resolute",
+          "delivery": "The rich get richer, the poor stay poor. That's why I goon from nine, to four."
+        },
+        {
+          "tag": "control",
+          "delivery": "The rich get richer, the poor stay poor. That's why I've gone from nine to four."
+        }
+      ],
+      "pick": 1,
+      "why": "Three measured statements. Clear goon against gone, poor rhymes with four and the delivery held up after the chair in both comparisons."
+    },
+    "five": {
+      "gap": 20,
+      "direction": "One small factual correction. Land on five.",
+      "reads": [
+        "We work until five.",
+        "We work until five."
+      ],
+      "pick": 0,
+      "why": "A full beat for five before we cut."
+    },
+    "traffic": {
+      "gap": 6,
+      "direction": "The simplest explanation in the world. An audible stop at beat.",
+      "reads": [
+        "I like to beat traffic.",
+        "I like to beat, traffic.",
+        "I like to beat traffic."
+      ],
+      "pick": 1,
+      "why": "The comma in the reading gives beat its final consonant. The listener and transcript both preferred it."
+    }
+  }
+}
