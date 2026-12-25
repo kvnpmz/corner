@@ -42,7 +42,7 @@
     },
     "pair": [-0.44, 1.56, 2.54, -0.425, 1.36, -0.06, 49],
     "view": [-3.92, 2.55, 2.32, 1.16, 1.24, 0, 46],
-    "g": [-1.29, 1.62, 0.63, -0.079, 1.547, 0.01, 33],
+    "g": [-1.29, 1.62, 0.63, -0.079, 1.547, 0.01, 34],
     "m": [0.48, 1.65, 0.51, -0.806, 1.544, -0.076, 33],
     "gs": [-1.2, 1.65, 0.45, -0.054, 1.596, 0.019, 27],
     "ms": [0.245, 1.65, 0.454, -0.805, 1.598, -0.074, 28],
@@ -67,13 +67,13 @@
     "relief": [1.023, 1.636, 0.8, 0.045, 1.551, 0, 32],
     "lean": [0.91, 1.64, 1.2, -0.272, 1.55, -0.056, 43],
     "range": [-3.89, 2.56, 2.12, 1.17, 1.25, 0, 46],
-    "slide": [-0.12, 1.97, 1.04, -0.104, 1.07, 0.5, 54]
+    "slide": [-0.1, 2.097, 1.11, -0.107, 1.062, 0.49, 58]
   },
   "shots": [
     {"id":"outside","at":0,"camera":"kerb","visible":[],"set":"agency"},
     {"id":"bolt","at":35,"camera":"vault","visible":[],"set":"range"},
     {"id":"sealed","at":65,"camera":"g","visible":["G"],"set":"range"},
-    {"id":"start","at":103,"camera":"dial","visible":["G"],"set":"range","subtitles":"high"},
+    {"id":"start","at":103,"camera":"dial","visible":["G"],"set":"range","subtitles":1040},
     {"id":"sentence","at":146,"camera":"watch","visible":["G"],"set":"range","subtitles":1040},
     {"id":"lane","at":209,"camera":"view","visible":["M","G"],"set":"range"},
     {"id":"together","at":255,"camera":"pair","visible":["M","G"],"set":"range"},
@@ -95,7 +95,7 @@
     {"id":"schematic","at":1067,"camera":"g","visible":["G"],"set":"range"},
     {"id":"deal","at":1104,"camera":"m","visible":["M"],"set":"range"},
     {"id":"withdraw","at":1122,"camera":"slide","visible":["G"],"set":"range","subtitles":"high"},
-    {"id":"help","at":1156,"camera":"g","visible":["G"],"set":"range"},
+    {"id":"help","at":1157,"camera":"g","visible":["G"],"set":"range"},
     {"id":"recital","at":1224,"camera":"verse","visible":["M"],"set":"range"},
     {"id":"reckon","at":1354,"camera":"watch","visible":["G"],"set":"range","subtitles":1040},
     {"id":"oblige","at":1431,"camera":"pivot","visible":["G"],"set":"range"},
@@ -143,7 +143,7 @@
     ["good","M","feel",1097,{"mood":"grin","strength":0.92}],
     ["grab","G","hand",1124,{"side":"L","to":"binder","grip":"flat","rise":19,"arc":0.208,"offset":[-0.012,0.003,-0.047],"fwd":[1.36,0,0.7]}],
     ["remove","binder","move",1147,{"to":[0.085,1.03,0.526],"over":22}],
-    ["refuse","G","look",1111,{"to":"binder","until":1151}],
+    ["refuse","G","look",1111,{"to":"binder","until":1142}],
     ["follow","M","look",1120,{"to":"binder","until":1209}],
     ["loss","M","feel",1151,{"mood":"hurt","strength":0.77}],
     ["kind","G","feel",1163,{"mood":"warm","strength":0.58}],
@@ -167,7 +167,8 @@
     ["answerless","G","feel",1512,{"mood":"cold","strength":0.46}],
     ["stillthere","M","feel",1562,{"mood":"doubt","strength":0.79}],
     ["flinch","M","blink",1561,{"width":5}],
-    ["retract","G","hand",1156,{"side":"L","pose":"fist","shape":"loose","wrist":[0.033,-0.148,0.302],"fwd":[0.096,-0.23,0.92],"palm":[0.5,-0.8,0],"rise":8,"arc":0.128,"until":1157,"fall":15}]
+    ["retract","G","hand",1156,{"side":"L","pose":"fist","shape":"loose","wrist":[0.033,-0.148,0.302],"fwd":[0.096,-0.23,0.92],"palm":[0.5,-0.8,0],"rise":8,"arc":0.128}],
+    ["lower","G","hand",1172,{"side":"L","to":"hang","rise":15,"arc":0.04}]
   ],
   "subtitles": {
     "lockdown": [
@@ -178,10 +179,6 @@
     "wall": [
       "I'm gonna goon.",
       "Gus, face the wall."
-    ],
-    "verse": [
-      "The world may end,",
-      "the bombs may fall."
     ]
   }
 }

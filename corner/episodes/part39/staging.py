@@ -25,6 +25,12 @@ def pose(k, f):
     p = business.pose(k, f)
     if k != 'G':
         return p
+    if 112 < f < 142:
+        at, R = wristwatch(p)
+        push = hands.touching("R", at+R @ [0,.078,0], p['C'] @ [-1,-.55,.06],
+                              p['C'] @ [.75,-.67,.06], p['C'] @ [-.48,-.74,-.19], "point", "index")
+        w = ease(f,112,126)-ease(f,128,142)
+        hands.repose(p, {"R":hands.blend(business.crew().arm(k,"R",f), (w,push,[0,.053,0]))})
     t = f - when('moment.seal')
     w = ease(t, -30, -16) - ease(t, 4, 19)
     if w > 0:
@@ -59,14 +65,18 @@ def details(k, m, p):
         watch(m,p)
 
 
-def watch(m,p):
+def wristwatch(p):
     wrist = p['P']['wrist.L']
     elbow = p['P']['lowerarm01.L']
     axis = norm(wrist-elbow)
     up = -hands.hand_axes(p, 'L')[1]
     side = norm(np.cross(up, axis))
     R = np.stack([side, np.cross(axis, side), axis], 1)
-    with m.at(wrist-axis*.041, R):
+    return wrist-axis*.041, R
+
+
+def watch(m,p):
+    with m.at(*wristwatch(p)):
         m.tube([[0,0,-.021],[0,0,.021]], .061, '25242b','rib',12, ref=[0,1,0])
         for y, r, c in [(.057,.034,'28272d'),(.064,.031,'c89d57'),(.068,.027,'ffecd0')]:
             m.tube([[0,y-.005,0],[0,y+.002,0]],r,c,'metal',16)
