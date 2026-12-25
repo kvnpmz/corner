@@ -108,7 +108,7 @@ def room():
                     y=.239+.33*j
                     b.box([x,y,.278],[.52,.31,.042],"455654","metal",2,spec=31)
                     b.box([x,y+.06,.303],[.157,.064,.008],"b08c5d","metal",4,spec=31)
-                    b.box([x,y+.06,.31],[.137,.046,.005],"c2bda3","paper",5,spec=31)
+                    b.box([x,y+.06,.31],[.137,.046,.005],"c2bda3","grain",5,spec=31)
                     b.box([x,y-.032,.331],[.194,.036,.056],"a59066","metal",3,spec=31)
             for j in range(5):
                 b.box([.39,1.436+j*.024,.022],[.34,.023,.38],"b09b75" if j%2 else "916844","paper",3,
@@ -122,7 +122,7 @@ def room():
                 for z in (-.19,.19):
                     b.box([x,.2,z],[.04,.4,.04],"272626","metal",3)
     b.box([0,Y-.051,0],[.718,.073,1.31],"39251e","elm",2)
-    b.box([0,Y-.017,0],[.732,.034,1.327],"99603b","elm",1.82,spec=32)
+    b.box([0,Y-.017,0],[.732,.034,1.327],"8c5937","elm",1.82,spec=32)
     b.box([0,Y-.021,.664],[.716,.007,.002],"c8a76e","metal",3)
     for x in (-.308,.308):
         for z in (-.6,.6):
@@ -206,7 +206,7 @@ def ramp(f,ref,a,b):
 
 
 def offered(f):
-    return ramp(f,"line.favor.start",2,32)
+    return ramp(f,"line.favor.start",5,36)
 
 
 def wrist(f):
@@ -233,7 +233,7 @@ def lead(b,f):
                 b.tube(path,.011,"36271e","elm",7,ref=[1,0,0])
                 for x in [-.023,0,.023]:
                     b.tube(A(path)+[x,0,0],.014,"683725","elm",8,ref=[1,0,0])
-                for x in [-.029,.029]:
+                for x in [-.028,.028]:
                     b.tube(A(path)*[1,1.19,1.19]+[x,.008,0],.0045,"ca965a","metal",6,ref=[1,0,0])
         b.box([0,.056,0],[.074,.025,.059],"b8864c","metal",6)
         b.box([0,.074,0],[.05,.018,.04],"343636","metal",5)
@@ -257,12 +257,12 @@ def pad(f):
 
 
 def cover(f):
-    return ramp(f,"line.case.start",-19,5)*(1-ramp(f,"line.enough.start",-1,19))
+    return ramp(f,"line.case.start",-19,5)*(1-ramp(f,"line.enough.start",-28,-7))
 
 
 def stationery(b,f):
     with b.at(pad(f)):
-        b.box([0,.008,0],[.18,.016,.151],"e6d6aa","paper",4)
+        b.box([0,.008,0],[.18,.016,.151],"eee2bf","grain",5)
         for j in range(-3,4):
             b.box([.019*j,.0163,0],[.0009,.0003,.145],"9ca99c")
         b.box([-.078,.014,0],[.027,.012,.155],"395156","cloth",6)
@@ -270,15 +270,16 @@ def stationery(b,f):
         b.tube([[-.062,.022,.06],[-.049,.022,.06]],[.001,.005],"cf9e72",sides=6)
         b.tube([[-.064,.022,.06],[-.06,.022,.06]],.0017,"292122")
         b.tube([[.066,.022,.06],[.076,.022,.06]],.0054,"ba6c62")
+        b.tube([[.057,.022,.06],[.066,.022,.06]],.0056,"858074","metal",8)
     with b.at([.204,Y,-.404]):
         b.box([0,.005,.09],[.268,.01,.18],"9e6137","elm",5)
-        b.box([0,.014,.09],[.244,.01,.164],"e8d6b6","paper",4)
+        b.box([0,.014,.09],[.244,.01,.164],"ebdfc3","grain",5)
         for i in range(10):
             b.box([-.077+.015*i,.0195,.09],[.003,.0005,.103+.028*sin(i*17)],"73614b")
         b.box([-.083,.0195,.09],[.027,.001,.12],"ad4732")
         with b.at([0,.021,0],rx(-177*cover(f))):
-            b.box([0,0,.09],[.268,.004,.18],"b88345","paper",4)
-            b.box([.061,0,.186],[.085,.004,.016],"b88345","paper",4)
+            b.box([0,0,.09],[.268,.004,.18],"b88345","grain",5)
+            b.box([.061,0,.186],[.085,.004,.016],"b88345","grain",5)
             b.box([-.066,.0025,.09],[.031,.001,.113],"893522","grain",6)
             for i in (-1,1):
                 b.box([-.066+i*.011,.0032,.09],[.0015,.0004,.105],"e0aa61")
@@ -303,10 +304,10 @@ def pose(k,f):
         right=hands.spec([.313,.825,-.177],far,[-.63,-.16,-.77],down,"rest")
         left=hands.spec([.287,.812,.248],near,[-1,-.14,.23],down,"rest")
         half=ramp(f,"line.bargain.end",6,21)*(1-ramp(f,"line.bargain.end",23,37))
-        smooth=ramp(f,"line.enough.start",14,32)
-        sweep=ramp(f,"line.enough.start",30,50)
-        comb=p["H"]+p["R"]["head"]@A([.006+.049*sweep,-.061,.132-.033*sweep])
-        tip=hands.touching("L",comb+[0,-.065*half,.04*half],near,[-.43,.88,-.27],
+        smooth=ramp(f,"line.enough.end",-10,7)*(1-ramp(f,"line.enough.end",26,41))
+        sweep=ramp(f,"line.enough.end",6,24)
+        comb=p["H"]+p["R"]["head"]@A([.009+.045*sweep,-.055,.128-.032*sweep])
+        tip=hands.touching("L",comb+[0,-.029*half,.019*half],near,[-.43,.88,-.27],
                            [.89,0,-.38],"two","two")
         left=hands.blend(left,(half+smooth,tip,[-.068,0,.036]))
         shove=ramp(f,"line.paper.start",-9,4)*(1-ramp(f,"line.paper.start",27,42))
@@ -316,7 +317,7 @@ def pose(k,f):
         pull=hands.touching("L",cuff(f)+[.009,.057,0],near,[-1,-.20,-.11],down,"cup","fingers")
         left=hands.blend(left,(take,pull,[.012,.073,.035]))
         grip=ramp(f,"line.case.start",-33,-19)*(1-ramp(f,"line.case.start",5,18))
-        shut=ramp(f,"line.enough.start",-20,-2)*(1-ramp(f,"line.enough.start",20,33))
+        shut=ramp(f,"line.enough.start",-42,-29)*(1-ramp(f,"line.enough.start",-7,5))
         corner=A([.277,Y+.021,-.404])+rx(-177*cover(f))@A([0,.009,.166])
         file=hands.touching("R",corner,far,[-.28,-.21,-1],down,"cup","fingers")
         right=hands.blend(right,(grip+shut,file,[.018,.05,0]))

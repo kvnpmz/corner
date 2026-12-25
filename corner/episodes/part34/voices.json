@@ -143,8 +143,8 @@
         "Can you unhook me for a second?",
         "Can you take this thing off me a second?"
       ],
-      "pick": 1,
-      "why": "The listener caught unhook and preferred this as a small favor."
+      "pick": 0,
+      "why": "In the full exchange the plain request reads more clearly than unhook and gives his wrist time to turn."
     },
     "kind": {
       "gap": 45,
@@ -175,7 +175,7 @@
       "why": "The audible breath after pain sets up the change of register."
     },
     "enough": {
-      "gap": 34,
+      "gap": 56,
       "direction": "Quiet relief.",
       "pick": 0,
       "why": "The dry reply settles the wrong case. The rhyme has a full beat to itself."

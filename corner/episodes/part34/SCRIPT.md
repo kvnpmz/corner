@@ -44,7 +44,7 @@ The pad and pencil slide across the desk.
 
 **G / verdict** What did Linda say?
 
-**M / favor** Can you unhook me for a second?
+**M / favor** Can you take this thing off me a second?
 
 Gus removes the cuff. The lights go out.
 

@@ -3,7 +3,7 @@ import numpy as np
 import sound
 from directions import when
 
-GAIN=1.0
+GAIN=.65
 RATE=48000
 
 
@@ -57,9 +57,9 @@ def design(session):
     slide(free-8,.34,480,4500,-36,.05)
     tap(free,488,-31,.105)
     tap(free+2,845,-35,.10)
-    tap(free+31,163,-38,.16,.1)
+    tap(free+31,163,-40,.16,.1)
     slide(when("line.oath.start")-17,.49,240,2700,-43,-.1)
-    f=when("line.enough.start")
+    f=when("line.enough.start")-27
     slide(f-2,.69,370,2800,-38,.11)
     tap(f+19,128,-33,.19,.14)
     slide(f+17,.16,400,4300,-37,.11)
