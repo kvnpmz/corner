@@ -16,10 +16,16 @@ palette = men
 PEOPLE = Path('library/vehicles/pink_coupe/v1/actors.glsl')
 PAINT = """
 int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
+    float edge=pow(max(0.,1.-abs(dot(n,v))),2.4);
+    float window=max(0.,dot(n,normalize(vec3(-.95,.42,-.45))));
     if(id>=10 && id<30){
         int mat=seated(id,c,n,v,loc);
         if(id==21)c*=vec3(.846,.879,.911);
         if(id==11 && artist==1)c*=vec3(1.39,1.33,1.24);
+        if(mat>0){
+            c*=vec3(.944,.945,.986)+window*vec3(.20,.115,.04);
+            c+=vec3(.197,.125,.069)*edge*window;
+        }
         return mat;
     }
     if(id==-23){
@@ -30,6 +36,7 @@ int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         float folds=.976+.042*cos(uv.y*36.+cos(uv.x*4.)*4.)+.016*sin(uv.y*115.+uv.x*12.);
         c=mix(base,ink,patch)*(.64+.36*weave)*folds*clamp(col.z,.46,1.15);
         c*=(artist==0?1.16:1.13);
+        c+=vec3(.149,.095,.059)*edge*window;
         return 2;
     }
     if(id==-33){
@@ -47,7 +54,9 @@ int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         vec3 sun=vec3(.63,.423,.213)*light*(.43+.59*key);
         c*=cold+sun*(id==-30?.51+.43*blinds:1.);
         c*=1.-.21*smoothstep(1.15,2.44,abs(pos.z-.83));
-        if(abs(pos.y-.767)<.001)c*=1.-.44*zone(pos.xz,vec2(.123,.778),vec2(.156,.05));
+        if(abs(pos.y-.767)<.001)c*=1.-.52*zone(pos.xz,vec2(-.106,.766),vec2(.169,.045));
+        if(pos.y<.003)c*=1.-.45*zone(pos.xz,vec2(0.,.844),vec2(.934,.58));
+        if(pos.z<-.7)c*=vec3(.894,.93,.957);
         return -1;
     }
     return 0;
@@ -55,7 +64,7 @@ int episode(int id, inout vec3 c,vec3 n,vec3 v,vec3 loc) {
 """
 RISE = ([-1.15,1.38,1.95], [.03,1.305,.25], 37)
 SIDE = ([-4.2,.98,.4], [0,.945,.4], 29)
-DESK = furniture.Surface(0,.805,1.46,.76,.767)
+DESK = furniture.Surface(0,.835,1.46,.70,.767)
 PAD = .436
 
 def fit(k,man):
@@ -116,13 +125,20 @@ def marv(p,t):
     for side,s in [('L',1),('R',-1)]:
         feet[side]=([s*.14,.092,.238-.024*s],ry(s*9),None)
         palm=hands.touching(side,[s*.20,.783,.526],[s*.55,-1,-.46],[-s*.12,-.09,1],-Y,'flat','palm')
-        apart=e(p['frame'],when('line.deleting.end-17')+s*2,when('line.cant.start+4')+s*2)
-        resting=hands.touching(side,[s*.044,.79+(.05 if s==1 else 0),.528],
-                   [s*.66,-1,-.36],[-s*.875,-.07,.41],-Y,'rest','palm')
+        apart=e(p['frame'],when('line.deleting.end-17')-s*3,when('line.cant.start+4')-s*3)
+        resting=hands.touching(side,[s*.044,.79+(.066 if s==1 else 0),.528],
+                   [s*.66,-1,-.36],[-s*.875,-.07,.41],-Y,'flat' if s==1 else 'rest','palm')
         brace=hands.blend(resting,(apart,palm,[0,.035,.018]))
         arms[side]=hands.blend(brace,(e(t,44+3*s,73+3*s),hands.hang(p,s),[s*.045,.09,.001]))
     hands.repose(p,arms,feet)
-    return furniture.around(p,[DESK],furniture.Surface(0,wheels(t),.478,.46,PAD)) or p
+    furniture.around(p,[DESK],furniture.Surface(0,wheels(t),.478,.46,PAD))
+    # Flatten the palm across the rounded desk edge, including the ends
+    # of finger segments that straddle it as the weight comes off his arms.
+    def support(side,q):
+        over=q[:,2]>.451
+        q[over,1]=np.maximum(q[over,1],.7675)
+    p['touch']=support
+    return p
 
 def report_pose(p,f):
     # The same edge stays in his left hand from the doorway through the stare.
@@ -140,11 +156,11 @@ def report_pose(p,f):
 def gus(p,f):
     center,r=report_pose(p,f)
     guide=[-.72,-1.,.47]
-    arm=hands.touching('L',center+r@[-.106,-.075,0],guide,r@[.8,.64,-.01],r@[0,0,1],'hold','pinch')
-    reach=e(f,when('line.deleting.start+7'),when('line.deleting.end+4'))-.18*e(f,when('line.cant.start+3'),when('line.cant.end'))-.82*e(f,when('line.why.start+2'),when('line.why.end+15'))
+    arm=hands.touching('L',center+r@[-.106,-.075,0],guide,r@[.80,.565,-.25],r@[0,0,1],'hold','pinch')
+    reach=e(f,when('line.deleting.start+7'),when('line.deleting.end-6'))-.18*e(f,when('line.cant.start+3'),when('line.cant.end'))-.82*e(f,when('line.why.start+2'),when('line.why.end+15'))
     right=hands.hang(p,-1)
     right['wrist']+=p.get('swing',{}).get('R',0)
-    point=hands.touching('R',center+r@[.069,.012,.021],[1,-.65,.23],r@[-.53,.9,-.47],r@[-.15,.1,-1.],'point','index')
+    point=hands.touching('R',center+r@[.069,.012,.010],[1,-.65,.23],r@[-.53,.9,-.47],r@[-.15,.1,-1.],'point','index')
     hands.repose(p,{'L':arm,'R':hands.blend(right,(reach,point,[.15,.102,-.035]))})
     def edge(side,q):
         if side!='L':
@@ -192,6 +208,4 @@ def prepare(f,batch_type=Mesh):
     return layers
 
 def draw(f,layers,*,readback=None):
-    if play.cut[f]['id']=='out':
-        return scope.render([],play.lenses[f],clear=(0.,0.,0.),readback=readback)
     return scope.render([walls,*layers],play.lenses[f],readback=readback)

@@ -1,11 +1,9 @@
-"""The final cut to black is always exactly seven frames, following the two-second stare."""
-
-def allow_solid(play,f):
-    return play.cut[f]['id']=='out' and play.N-7<=f<play.N
+"""Check the visual turns in addition to the standard shot samples."""
+def frames(play):
+    return [s['start']+s['duration']//2 for s in play.shots
+            if s['id'] in ('entry','hours','standing','pledge','impasse')]
 
 def check_frame(play,f,image):
-    if play.cut[f]['id']=='out':
-        assert allow_solid(play,f)
-        assert all(hi<=6 for lo,hi in image.getextrema()[:3]),'Check the cut to black'
-    else:
-        assert f<play.N-7
+    if f==play.N-1:
+        assert play.cut[f]['id']=='impasse'
+        assert set(play.cut[f]['visible'])=={'M','G'}

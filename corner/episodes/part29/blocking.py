@@ -22,6 +22,7 @@ def base(actor,f,events,speech):
         t=f-when('shot.standing.start')
         p=rising(t)
         p['bx']+=5.5*(e(f,248,273)-e(f,299,331))-4*(e(f,322,351)-e(f,390,414))
+        p['pitch']-=3.7*(1-e(t,3,30))
         p['pitch']-=2.3*(e(f,552,583)-e(f,722,771))
         p['pitch']-=2.7*(e(t,61,80)-e(t,219,241))
         p['roll']=1.8*sin(.031*f)

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Hazard Pay",
-  "end": "line.traffic.end+67",
+  "end": "line.traffic.end+60",
   "actors": {
     "M": {
       "idle": "still"
@@ -41,30 +41,30 @@
   },
   "cameras": {
     "door": "python",
-    "desk": [-0.286, 1.41, 2.043, 0.002, 1.108, 0.22, 33.5],
+    "desk": [-0.286, 1.41, 2.068, 0.002, 1.091, 0.22, 33.5],
     "report": [-0.56, 1.45, 0.025, -0.08, 1.526, 1.39, 36],
     "seated": [-0.51, 1.49, 1.4, 0.013, 1.238, 0.16, 30],
-    "answer": [-0.53, 1.39, 0.03, -0.102, 1.59, 1.38, 27],
+    "answer": [-0.469, 1.38, 0.087, -0.09, 1.605, 1.386, 26],
     "show": [-0.34, 1.48, -0.08, -0.145, 1.451, 1.35, 39],
-    "paper": [-0.392, 1.413, 0.282, -0.267, 1.383, 1.07, 37],
+    "paper": [-0.203, 1.715, 0.316, -0.266, 1.362, 1.077, 36],
     "pride": [-0.39, 1.56, 1.36, 0.026, 1.258, 0.13, 27],
     "record": [-0.675, 1.52, 0.19, -0.09, 1.553, 1.38, 35],
     "empty": [-0.79, 1.57, 2.44, 0.025, 1.024, 0.335, 34],
     "cross": [-3.65, 1.27, 0.845, 0, 1.274, 0.768, 50],
-    "rule": [-0.377, 1.32, 0.04, -0.095, 1.559, 1.395, 30],
+    "rule": [-0.38, 1.37, 0.124, -0.081, 1.599, 1.389, 27],
     "close": [-0.455, 1.505, 1.335, 0.024, 1.258, 0.147, 24],
     "strike": [-0.927, 1.523, 0.42, -0.064, 1.411, 1.325, 41],
     "protect": [-0.52, 1.31, 1.64, 0.02, 1.117, 0.26, 36],
     "rise": [-1.15, 1.38, 1.95, 0.03, 1.305, 0.25, 37],
     "oath": {
-      "from": [-0.453, 1.524, 1.535, 0.024, 1.58, 0.28, 32],
-      "to": [-0.443, 1.558, 1.386, 0.024, 1.637, 0.28, 27],
+      "from": [-0.416, 1.544, 1.481, 0.024, 1.622, 0.28, 30],
+      "to": [-0.443, 1.565, 1.375, 0.021, 1.643, 0.28, 27],
       "curve": "ease"
     },
     "five": [-0.41, 1.668, 0.346, -0.083, 1.645, 1.396, 29.5],
     "traffic": [-0.395, 1.671, 1.328, 0.025, 1.648, 0.28, 29],
-    "stare": [-3.775, 1.37, 0.845, 0, 1.447, 0.81, 40.5],
-    "black": [0, 1, 0, 0, 1, 1, 30]
+    "stare": [-3.93, 1.442, 0.832, 0, 1.405, 0.801, 40.5],
+    "number": [0.075, 1.573, 1.399, -0.122, 1.297, 0.98, 47]
   },
   "shots": [
     {
@@ -230,7 +230,7 @@
         "M"
       ],
       "set": "office",
-      "action": "A fault of management."
+      "action": "The problem is management."
     },
     {
       "id": "erase",
@@ -243,8 +243,18 @@
       "action": "Gus lowers the form, moving to strike the entry."
     },
     {
+      "id": "hours",
+      "at": "line.deleting.start+44",
+      "visible": [
+        "G"
+      ],
+      "set": "office",
+      "camera": "number",
+      "action": "One finger comes down on the eight and stops on Marv’s objection."
+    },
+    {
       "id": "object",
-      "at": "line.deleting.end-19",
+      "at": "line.cant.start+5",
       "camera": "protect",
       "visible": [
         "M"
@@ -271,7 +281,7 @@
         "M"
       ],
       "set": "office",
-      "action": "Both hands on the desk. The chair rolls back. Hold until level."
+      "action": "The chair rolls back as he transfers his weight. Neither shoe moves."
     },
     {
       "id": "pledge",
@@ -313,14 +323,6 @@
       ],
       "set": "office",
       "action": "Neither man looks at the clock."
-    },
-    {
-      "id": "out",
-      "at": "line.traffic.end+60",
-      "camera": "black",
-      "visible": [],
-      "set": "office",
-      "action": "Cut to black."
     }
   ],
   "actions": [
@@ -672,6 +674,52 @@
       "line.traffic.end+21",
       {
         "width": 4
+      }
+    ],
+    [
+      "credit",
+      "M",
+      "nod",
+      "line.federal.start+119",
+      {
+        "rise": 8,
+        "fall": 12,
+        "strength": 1.25
+      }
+    ],
+    [
+      "untroubled",
+      "M",
+      "blink",
+      "line.federal.start+118",
+      {
+        "width": 4
+      }
+    ],
+    [
+      "puzzled",
+      "G",
+      "expression",
+      "line.hazard.start-2",
+      {
+        "values": {
+          "brow": 0.43
+        },
+        "rise": 7,
+        "fall": 14
+      }
+    ],
+    [
+      "numbers",
+      "G",
+      "expression",
+      "line.five.start-4",
+      {
+        "values": {
+          "brow": 0.47
+        },
+        "rise": 12,
+        "fall": 13
       }
     ]
   ]
