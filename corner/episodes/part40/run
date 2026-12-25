@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+export CORNER_SLOT=episodes/part40 MESA_SHADER_CACHE_DISABLE=true
+export PYTHONPATH="$PWD/../tools/corner"
+unset PYTHONOPTIMIZE
+/workspace/venv/bin/python3 -B -P -m cornerctl.slot_guard 40
+export PATH=/workspace/venv/bin:$PATH OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export TMPDIR="$PWD/episodes/part40/work/tmp" XDG_CACHE_HOME="$PWD/episodes/part40/work/tmp/cache"
+unset LIGHT PALE OLD_CAST LABEL ROUGH SILENT PYTHONOPTIMIZE
+/workspace/venv/bin/python3 -B episodes/part40/storage.py
+mkdir -p "$TMPDIR"
+export PYTHONHASHSEED=0
+export CORNER_ENGINE="$PWD/engine"
+export PYTHONPATH="$PYTHONPATH:$CORNER_ENGINE:$PWD/$CORNER_SLOT:$PWD"
+exec /workspace/venv/bin/python3 -B -P "$@"
