@@ -82,13 +82,13 @@
   },
   "cameras": {
     "pane": [
-      1.2,
-      1.154,
-      0.127,
-      0.48,
-      1.102,
-      -0.025,
-      46
+      1.22,
+      1.144,
+      0.146,
+      0.479,
+      1.101,
+      -0.026,
+      44
     ],
     "lot": [
       3.96,
@@ -136,13 +136,13 @@
       41
     ],
     "two": [
-      2.48,
-      1.49,
-      2.84,
-      0.884,
-      1.31,
-      0.082,
-      47
+      2.98,
+      1.502,
+      2.67,
+      0.917,
+      1.291,
+      0.069,
+      41
     ],
     "rhyme": [
       1.88,
@@ -243,6 +243,15 @@
     "noon": [
       "I’m gooning till noon.",
       "Mark it as read."
+    ],
+    "all": [
+      "It went to forty thousand",
+      "federal employees."
+    ],
+    "record": [
+      "Every one of those emails",
+      "is a federal record.",
+      "They go in the National Archives."
     ]
   }
 }

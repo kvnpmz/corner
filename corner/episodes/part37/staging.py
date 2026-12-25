@@ -19,7 +19,7 @@ def pose(k, f):
     elif f < 39:
         # Two short arcs. Pull clear before the motor starts.
         pull = (1-ease(f, 0, 5)+ease(f, 5, 9)-ease(f, 9, 14)+ease(f, 14, 20))
-        arm = hands.spec([.891+.063*pull, 1.05+.014*pull, .159+.018*pull],
+        arm = hands.spec([.881+.068*pull, 1.05+.014*pull, .159+.018*pull],
                          [.1, -1.35, 1.05], [-.82,1,-.47], [0,-.4,-1], "fist")
         hands.repose(p, {"L": hands.blend(arm, (ease(f, 19, 38), hands.hang(p, 1), [.09,0,.075]))})
     # Thumb opposition over the hidden screen. All three bones turn together

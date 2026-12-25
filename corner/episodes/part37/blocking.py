@@ -12,15 +12,15 @@ def prop(name, f):
     if name == "thread":
         # The handset comes up when he quotes the mail. It comes up again in
         # response to the vibration, never in anticipation of it.
-        low = 1-ease(f,31,61)
+        low = 1-ease(f,15,34)
         lift = (ease(f, "line.ask.end-3", "line.late.start+4")
                 - ease(f, "line.third.end", "line.rush.end")
                 + ease(f, "moment.buzz+3", "moment.buzz+16"))
         read = (ease(f, "line.noted.start-16", "line.noted.start")
                 - ease(f, "line.second.start+2", "line.second.start+15"))
         scroll = ease(f, "line.pro.end-4", "line.pro.end+4") - ease(f, "line.pro.end+4", "line.pro.end+12")
-        return (A([1.095-.041*lift+.13*low, 1.187+.214*lift-.20*low+.013*read+.019*scroll, .012+.048*lift-.091*low]),
-                ry(-106+5*lift) @ rx(34-13*lift-6*scroll) @ rz(-7))
+        return (A([1.095-.041*lift-.082*low, 1.187+.214*lift-.038*low+.013*read+.019*scroll, .012+.048*lift-.116*low]),
+                ry(-106+5*lift) @ rx(34-13*lift-6*scroll+4*low) @ rz(-7))
     lift = (ease(f, "line.order.end-5", "line.said.start+5")
             - ease(f, "moment.send+5", "moment.send+22"))
     tap = ease(f, "moment.send-3", "moment.send") - ease(f, "moment.send", "moment.send+5")
@@ -33,4 +33,4 @@ def pane(f):
 
 def base(actor, frame, events, speech):
     if actor == "G":
-        return {"bx": 22*(1-ease(frame, 17, 45))}
+        return {"bx": 25*(1-ease(frame, 17, 45))}
