@@ -98,17 +98,9 @@ class Timeline:
     def anchors(self, events, plan):
         """Check declared offsets against the resulting times without walking the cue graph."""
         board, beats, _ = plan
-        times = {"line": {e["id"]: e for e in events}, "cue": beats,
-                 "shot": {s["id"]: s for s in board["shots"]}}
 
         def verify(key, value, actual):
-            if type(value) is int:
-                expected = value
-            elif value == "end":
-                expected = board["frames"]
-            else:
-                kind, name, edge, offset = directions.REF.fullmatch(value).groups()
-                expected = times[kind][name][edge] + int(offset or 0)
+            expected = directions.at(value, board, beats, events)
             require(actual == expected, key, f"{value} expected frame {expected}, got {actual}")
 
         verify("end", self.scene["end"], board["frames"])
@@ -140,7 +132,7 @@ class Timeline:
         require(plan[0] == board, "shots", "retimed board disagrees with cues")
         self.anchors(events, plan)
         art, speaking = self.mouths(events, board["frames"])
-        result = directions.animate(self.scene, events, plan, art, self.columns, arrays=True)
+        result = directions.animate(self.scene, events, plan, art, self.columns, arrays=True, aim=False)
         for k in art:
             check_mouth(k, result, art[k], speaking[k])
         self.variations += 1

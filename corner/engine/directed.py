@@ -15,7 +15,7 @@ import traceback
 
 import numpy as np
 
-from directions import COLUMNS, animate, camera_frames, index, read, require, resolve
+from directions import COLUMNS, animate, camera_frames, index, read, require, resolve, showing
 from film_length import check_length
 import sound
 import subtitles
@@ -188,7 +188,8 @@ def tracks(events, n, *, scene=None, plan=None):
         plan = resolve(scene, events, columns)
     require(n == plan[0]["frames"], "tracks", "refresh the edit")
     art = speech(events, scene["actors"], n)
-    animation = animate(scene, events, plan, art, columns, getattr(blocking, "base", None))
+    animation = animate(scene, events, plan, art, columns, getattr(blocking, "base", None),
+                        prop=getattr(blocking, "prop", None))
     return {k: v.tolist() for k, v in art.items()}, animation
 
 
@@ -206,7 +207,7 @@ def compile_scene():
             "match registered roster IDs, including offscreen actors")
     from cornerctl.inputs import check_imports
     check_imports(Path.cwd(), HERE.resolve(), sys.modules.copy())
-    cameras = camera_frames(scene, board, getattr(blocking, "camera", None))
+    cameras = showing((board, beats, events), camera_frames, scene, board, getattr(blocking, "camera", None))
     art, anim = tracks(events, board["frames"], scene=scene, plan=plan)
     text = subtitles.compose(events, board["shots"], board["frames"], scene.get("subtitles", {}), sound.wav)
     bundle = {"performance.json": encode(events), "shots.json": encode(board),

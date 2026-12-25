@@ -151,6 +151,29 @@ class GraphTests(unittest.TestCase):
         cue['blend'] = 'add'
         self.assertEqual(self.compile()['actors']['M'][32][6], 9)
 
+    def test_bend_folds_the_body_over_and_gives_it_back(self):
+        self.scene['actions'] = []
+        plain = np.array(self.compile()['actors']['G'])
+        self.scene['actions'] = [['pick', 'G', 'bend', 45, {'hold': 6}]]
+        bent = np.array(self.compile()['actors']['G']) - plain
+        y, bx = COLUMNS.index('y'), COLUMNS.index('bx')
+        for f in (45, 51):
+            np.testing.assert_allclose(bent[f, [y, bx]], [-.1, 38], atol=1e-9)
+        self.assertTrue(0 < bent[30, bx] < 38 and 0 < bent[60, bx] < 38)
+        np.testing.assert_allclose(bent[[0, 20, 76, 131]], 0, atol=1e-9)
+        np.testing.assert_array_equal(np.delete(bent, [y, bx], 1), 0)
+        self.scene['actions'].append(['sag', 'G', 'lean', 52])
+        with self.assertRaisesRegex(ValueError, 'sag.*bx.*pick'):
+            self.compile()
+
+    def test_until_holds_a_gesture_to_a_place_in_the_film(self):
+        self.scene['actions'] = [['down', 'M', 'nod', 30, {'until': 'line.what.start'}]]
+        pitch = np.array(self.compile()['actors']['M'])[:, COLUMNS.index('pitch')]
+        self.assertEqual((pitch[30], pitch[66], pitch[74]), (6, 6, 0))
+        self.scene['actions'][0][4]['hold'] = 4
+        with self.assertRaisesRegex(ValueError, 'down.*hold or until'):
+            self.compile()
+
     def test_compact_and_named_are_equivalent(self):
         expected = self.compile()
         self.scene['actions'][2] = ['dip', 'M', 'nod', 32, {'strength':.5}]
@@ -239,7 +262,8 @@ class DirectCLI(CornerTestCase):
 
     def lock(self):
         with contextlib.chdir(self.project), contextlib.redirect_stdout(io.StringIO()), \
-                patch.object(sound, "hear", side_effect=lambda *paths:["One."]*len(paths)):
+                patch.object(sound, "hear", side_effect=lambda *paths:["One."]*len(paths)), \
+                patch.object(voicebank.words, "listen", side_effect=lambda takes:[None]*len(takes)):
             voicebank.audition()
             voicebank.conform(True)
 

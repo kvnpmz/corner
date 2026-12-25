@@ -9,7 +9,7 @@ cd /workspace/corner
 export PATH=/workspace/venv/bin:$PATH
 ```
 
-* **Making the film:** [the order of work](#the-order-of-work) · [files](#files) · [script and voices](#script-and-voices) · [the scene file](#the-scene-file) · [movement](#movement) · [drawing the scene](#drawing-the-scene) · [sound](#sound)
+* **Making the film:** [the order of work](#the-order-of-work) · [files](#files) · [script and voices](#script-and-voices) · [the scene file](#the-scene-file) · [looks, hands, props and walks](#looks-hands-props-and-walks) · [movement](#movement) · [drawing the scene](#drawing-the-scene) · [sound](#sound)
 * **Checking it:** [look at your work](#look-at-your-work) · [listen to it](#listen-to-it) · [extra checks](#extra-checks) · [the film's card](#the-films-card)
 * **Not starting from nothing:** [ready-made pieces](#ready-made-pieces) · [adding a character](#adding-a-character) · [places to copy from](#places-to-copy-from) · [reference clips](#reference-clips)
 
@@ -53,8 +53,8 @@ Everything lives in `episodes/partN/`.
 |---|---|
 | `SCRIPT.md` | the screenplay, with one line for each spoken cue |
 | `voices.json` | voices, readings to try, timing and your picks |
-| `cues.json` | the cast, cameras, shots and gestures |
-| `blocking.py` | walking, breath and other continuous movement, and cameras that need code |
+| `cues.json` | the cast, cameras and shots, and what everyone does |
+| `blocking.py` | movement and cameras that need code |
 | `staging.py` | the set, light, costumes and props, and how they're drawn |
 | `mix.py` | music, effects and room sound |
 | `craft.py`, `preflight.py`, `test_*.py` | optional [extra checks](#extra-checks), and settings for things you do on purpose |
@@ -146,14 +146,19 @@ A film without speech sets `"silent": true` with empty `lines`. It still needs `
 
 ## The scene file
 
-`cues.json` holds the cast, the cameras, the cuts and the gestures. Frames start at 0 and there are 30 a second. An end is the first frame that no longer belongs: a shot from 0 to 60 shows frames 0 to 59, and frame 60 is already the next shot.
+`cues.json` holds the cast, the cameras, the cuts and what everyone does. Frames start at 0 and there are 30 a second. An end is the first frame that no longer belongs: a shot from 0 to 60 shows frames 0 to 59, and frame 60 is already the next shot.
 
 ```json
 {
   "version": 1,
   "title": "Late Bus",
   "end": "line.moved.end+45",
-  "actors": {"M": {}, "G": {"tempo": 0.9}, "D": {}},
+  "marks": {"sign": [-1.3, 1.9, 0.4]},
+  "actors": {
+    "M": {"sit": [-0.29, 0, 0], "idle": "calm"},
+    "G": {"sit": [0.29, 0, 0], "idle": "still", "tempo": 0.9},
+    "D": {}
+  },
   "cameras": {
     "bench": [0, 1.2, 3.7, 0, 0.9, 0, 34],
     "gus": {"from": [0.5, 1.3, 1.6, 0.35, 1.15, 0, 30],
@@ -165,9 +170,12 @@ A film without speech sets `"silent": true` with empty `lines`. It still needs `
     {"id": "home", "at": "line.adopted.start-8", "visible": ["M", "G"], "camera": "bench", "set": "stop"}
   ],
   "actions": [
-    ["look", "M", "turn", "line.minutes.start-6", {"values": {"yaw": -25}, "eyes": [-12, 0], "hold": 20}],
+    ["reads", "M", "look", "line.minutes.start-6", {"to": "sign"}],
+    ["hurt", "M", "feel", "line.minutes.end-10", {"mood": "hurt", "strength": 0.6}],
+    ["asks", "M", "look", "line.minutes.end+12", {"to": "G", "manner": "slow"}],
     ["nearly", "G", "almost", "shot.reply.start+16"],
     ["swallow", "G", "blink", "cue.nearly.peak+12"],
+    ["answers", "G", "look", "line.adopted.start-6", {"to": "M", "manner": "sidelong"}],
     ["slump", "M", "settle", "line.adopted.end+14", {"values": {"bx": 6}}],
     ["twice", "G", "phrase", "shot.home.start+20",
       {"channels": "pitch", "keys": [[-8, 0], [0, 6], [5, 0], [10, 4], [18, 0]]}]
@@ -175,11 +183,11 @@ A film without speech sets `"silent": true` with empty `lines`. It still needs `
 }
 ```
 
-**Time.** A time is a frame number or a place in the film, such as `line.minutes.end-4`. You can point at the `start` or `end` of a line, a shot or a cue, and at the `peak` of a cue, plus or minus some frames. Tie a cut to a word this way and it follows the word when a take changes length.
+**Time.** A time is a frame number or a place in the film, such as `line.minutes.end-4`. You can point at the `start` or `end` of a line, a shot or a cue, and at the `peak` of a cue, plus or minus some frames. Tie a cut to a word this way and it follows the word when a take changes length. `word.minutes.four` is the frame where that word begins, good to about three frames, and `that.2` means the second *that* of a line. Name a time of your own with `"moments": {"pop": 312}` and use it as `moment.pop+4`.
 
 The film's `end` gives its total frame count. Run `corner direct N check` after changing a take or a cut to check the [running time](CONTRACT.md#the-film).
 
-**Actors.** Everyone who speaks or appears is listed, even if they're only heard. `tempo` speeds up or slows down all of an actor's gestures, `strength` scales them and `rest` sets a pose they keep, such as `{"rest": {"yaw": -8}}`.
+**Actors.** Everyone who speaks or appears is listed, even if they're only heard. `tempo` speeds up or slows down all of an actor's gestures, `strength` scales them and `rest` sets a pose they keep, such as `{"rest": {"yaw": -8}}`. `sit` or `stand` puts them in the set and `idle` keeps them alive, as described under [people](#looks-hands-props-and-walks).
 
 **Cameras.** A camera is seven numbers: where it stands (x, y, z), what it looks at (x, y, z) and its vertical angle of view in degrees. A smaller angle is a longer lens. Give `from` and `to` for a move, with `"curve": "linear"` for a steady one. Write `"python"` for a camera that needs code and return `eye, aim, angle` from `blocking.camera(frame, shot)`.
 
@@ -204,25 +212,80 @@ The film's `end` gives its total frame count. Run `corner direct N check` after 
 | `nod` | dips the head | 5, 8 | |
 | `expression` | raises the brow and the corners of the mouth | 6, 10 | `values` with `brow`, `smile` |
 | `lean` | moves the upper body | 11, 14 | `values` with `bx`, `by`, `bz` |
+| `bend` | folds the upper body right over, to pick something up | 20, 20 | `values` with `bx`, `by`, `bz`, `x`, `y`, `z` |
 | `settle` | eases into a new pose and stays there | 16, stays | `values` for body, head, face or eyes |
 | `almost` | opens the mouth to speak and says nothing | 9, 14 | only while that actor is silent |
 | `phrase` | follows a curve you draw | yours | `channels` and `keys`, each key an offset and one value per channel |
 
-Any gesture except `phrase` also takes `rise`, `hold` and `fall` in frames. Every gesture takes `strength`. `"hold": "end"` keeps the pose to the end of the film. Angles are in degrees, and face values run from 0 to 1. Two gestures can't move the same part at the same moment unless the later one says `"blend": "add"`.
+Any gesture except `phrase` also takes `rise`, `hold` and `fall` in frames, or `until` with a place in the film instead of `hold`. Every gesture takes `strength`. `"hold": "end"` keeps the pose to the end of the film. Angles are in degrees, and face values run from 0 to 1. Two gestures can't move the same part at the same moment unless the later one says `"blend": "add"`.
 
 Once the takes are locked, `corner direct N check` tests the file without writing anything. `corner direct N shot ID` and `actor ID` show what happens in one shot or to one person.
 
+## Looks, hands, props and walks
+
+The engine can act out a scene, so you say who does what and on which frame, and it works out necks, elbows, balance and contact. These cues are rows in `actions`, like gestures. The frame is when it happens: the eyes arrive, the hand touches, the prop is in place, the walker stops.
+
+```jsonc
+{
+  "marks": {"door": [1.5, 1.5, -2]},
+  "surfaces": {"table": [0, 0, 1.4, 0.9, 0.75]},
+  "props": {
+    "dish": {"at": [0.2, 0.75, 0.1], "solid": {"cylinder": [0.1, 0.04]}, "spots": {"potato": [0, 0.08, 0]}},
+    "phone": {"at": "G.pocket.R", "solid": {"box": [0.07, 0.15, 0.01], "at": [0, -0.075, 0]}}
+  },
+  "moments": {"rings": 160},
+  "actors": {
+    "C": {"sit": [0.3, 0.75, 180], "idle": "calm"},
+    "G": {"stand": [1.6, -1.8, 0], "idle": "still"}
+  },
+  "actions": [
+    ["proud", "C", "feel", 0, {"mood": "warm"}],
+    ["eyes", "C", "look", 10, {"to": "dish.potato"}],
+    ["hold", "C", "hand", 20, {"side": "L", "to": "dish", "grip": "rim", "until": "cue.offer.peak"}],
+    ["offer", "dish", "move", 52, {"to": [0.2, 0.75, -0.2], "over": 30}],
+    ["arrive", "G", "walk", 120, {"to": [0.9, 0.2], "face": "door", "gait": "stroll"}],
+    ["notice", "G", "look", 100, {"to": "C", "until": "moment.rings"}],
+    ["grab", "G", "hand", "moment.rings+10", {"side": "R", "to": "phone", "grip": "card"}],
+    ["his", "phone", "move", "cue.grab.peak", {"with": "G.R"}],
+    ["show", "G", "hand", "cue.his.peak+20", {"side": "R", "pose": "show"}]
+  ]
+}
+```
+
+| Cue | What happens | Settings |
+|---|---|---|
+| `look` | the eyes go first, the head and shoulders follow, and the eyes stay on the target while everybody moves | `to` a person, a prop, a mark, a part of one such as `C.mouth`, a point, or `[left, up]` in degrees. `manner`, `miss`, `cheat` |
+| `feel` | a mood settles on the face and the posture until the next one | `mood`, `strength`, `values`, `over`, `life` |
+| `hand` | a hand reaches, takes hold and stays on the thing without sliding, or strikes a pose in the air. The body leans as far as it must | `side` L, R or both, `to` with `grip`, or `pose`. `rise`, `fall`, `arc`, `lean` |
+| `move` | a prop goes somewhere, turns, or goes along with a hand or another prop from now on | `to`, `turn`, `with`, `by`, `over`, `curve`, `arc` |
+| `walk` | someone walks, and each foot stays where it lands | `to`, `via`, `face`, `gait`, `over`, `keep`, or `leaving` to set off on that frame |
+| `place` | someone is somewhere else after a cut | `sit` or `stand` |
+
+`corner direct actions` lists every setting with the manners, moods, grips, poses and gaits to choose from. `"until"` ends a look, a feeling or a hold, and what came before returns. So after several moves of one hand, let go with `{"side": "L", "to": "hang"}`, or `lap` or `table`.
+
+**People.** `"sit"` or `"stand"` gives `[x, z, heading]` in metres and degrees, where heading 0 faces +Z and 90 faces +X. Hands rest on the table, in the lap or at the sides, or where `"hands"` says. `"idle"` adds breath, small sways, blinks and nods on stressed syllables. A shot's `hold` stops them for everyone in it, and `"life": 0` on a `feel` freezes one person while the others carry on. When a look hides an eye from the camera, `"manner": "sidelong"` leaves most of the turn to the eyes, and `"cheat": 14` stops that many degrees short.
+
+**Props.** `at` is a point, a mark, another prop's spot, or a hand, pocket or other part of a person. `G.front` is the front of his jacket, for something carried close to the body. `solid` is the plain shape that hands feel, standing on the prop's own origin, and `spots` are places on it to touch or look at. A hand holds on until its next cue. While it holds something, the prop leads and the hand follows, so move the prop. After `"with": "G.R"` the hand leads. Put how a prop looks in `PROPS` in `staging.py` and draw them all with one call:
+
+```python
+PROPS = {"dish": lambda m, f: dish(m), "phone": lambda m, f: phone(m)}
+
+props = business.draw(batch_type(), f)    # in prepare, then add it as a layer
+```
+
+**Your own touch.** A name is a starting point. Change any of its numbers in the cue, as in `{"to": "C", "manner": "slow", "share": 0.4}`, or name a version of your own under `"manners"`, `"moods"`, `"idles"`, `"grips"`, `"poses"` or `"gaits"` in `cues.json`. `corner help engine/acting.py`, `corner help business` and `corner help footwork` say what each number means. For something stranger, start `staging.pose` from `business.pose(k, f)` and change what you like, give a prop `"at": "python"` and return its position and rotation from `blocking.prop(name, frame)`, or leave a person out and move them yourself. `directions.when("moment.rings+4")` gives your code the same times.
+
+**What Corner checks for you.** Every look that means to meet its target while the eyes are in the picture, every hand and foot that must reach its place, every hand against faces and held props, and every held prop against its owner's head and clothes. It also names a prop that hands touch but `PROPS` doesn't draw, because it can't check that one. None of these need lines in `craft.py`.
+
 ## Movement
 
-Every actor has a row of numbers for every frame. The recorded speech always controls the mouth. Your gestures are added on top of whatever `blocking.base` returns, and without a `base` every number is zero, which leaves the actor's hips on the floor in the middle of the set. So nearly every film writes one.
+Most films can stay with the cues above. This is for movement of your own.
+
+Every actor has a row of numbers for every frame. The recorded speech always controls the mouth, and your gestures are added on top. An actor with `sit` or `stand` starts from that place. For anyone else every number is zero, which leaves their hips on the floor in the middle of the set, so give them a row from `blocking.base`. It returns the full row, or a dictionary of columns to add to what is there, or `None` for nothing.
 
 ```python
 """blocking.py"""
 from math import sin, tau
-
-from directions import COLUMNS
-
-SEATS = {"M": -0.29, "G": 0.29}
 
 
 def inputs():
@@ -230,13 +293,8 @@ def inputs():
 
 
 def base(actor, frame, events, speech):
-    row = dict.fromkeys(COLUMNS, 0.0)
-    if actor in SEATS:    # the driver is only heard
-        x = SEATS[actor]
-        breath = sin(tau * frame / (118 if actor == "M" else 131))
-        row.update(x=x, y=0.554, seat=1, bx=-2 + 1.4 * breath, pitch=breath, lcurl=0.3, rcurl=0.3,
-                   lx=x + 0.16, rx=x - 0.16, ly=0.62, ry=0.62, lz=0.3, rz=0.3)
-    return list(row.values())
+    if actor == "G":    # he rocks a little on the bench
+        return {"bz": 1.2 * sin(tau * frame / 96)}
 ```
 
 | Columns | Meaning |
@@ -253,7 +311,7 @@ def base(actor, frame, events, speech):
 
 Give the same answer for the same frame every time, and don't write files from a hook. If the scene reads a shared file, list its path in `inputs()` in `blocking.py` or `craft.py`, as above, so a change to it is noticed.
 
-For hands, seats, wheels and walking, start from the [ready-made pieces](#ready-made-pieces). `staging.pose(actor, frame)` is the place to solve arms and legs. Begin it from `play.row(actor, frame)`, which includes the silent mouth, and return a finished pose.
+For wheels and other special holds, start from the [ready-made pieces](#ready-made-pieces). `staging.pose(actor, frame)` is the place to change a body yourself. Begin it from `business.pose(actor, frame)`, which has carried out the cues, or from `play.row(actor, frame)`, which includes the silent mouth, and return a finished pose.
 
 ## Drawing the scene
 
@@ -362,7 +420,7 @@ def design(session):
     session.add("foley", creak, line="adopted", frame=-9, db=-30, pan=0.3)
 ```
 
-* `session.add(stem, samples, line=, frame=, offset=, db=, pan=, fade=)` places a mono sound. With `line`, time counts from the start of that line. Without it, time counts from the start of the film. `frame` and `offset` add frames and samples.
+* `session.add(stem, samples, line=, frame=, offset=, db=, pan=, fade=)` places a mono sound. With `line`, time counts from the start of that line. Without it, time counts from the start of the film. `frame` and `offset` add frames and samples. `directions.when("cue.offer.peak")` gives the frame of any time in the scene file, so a sound can follow a gesture.
 * The stems are `dialogue`, `atmosphere`, `foley` and `music`. Only voices go in `dialogue`. Put echoes and tails in `atmosphere`.
 * The owner's music stays in `audio/music/`. Read it from there, as in `sound.raw("audio/music/neon_drive_bed.wav")`, without copying it into your episode. Corner notes which file the film uses.
 * `session.events` holds the lines, `session.times` their start in seconds and `session.stems` the raw stereo arrays.
@@ -447,8 +505,8 @@ Corner runs the standard checks automatically on the early cut and the review mo
 | `CAST` | maps an actor's ID to their character module |
 | `HIDDEN` | shots where no face can be checked, with the reason: `{"insert": "Only his hand is in frame"}` |
 | `PRINCIPAL` | whose eyes to check in a shot with several people: `{"home": "G"}` |
-| `SIGHTS` | where someone must be looking: `(actor, target actor or [x, y, z], frames, most degrees off)` |
-| `crossings(f, people)` | pairs that must not pass through each other on frame `f`. Yield `(name, mesh, name, mesh)`, plus a depth in metres if a grip may sink in. `people` maps each visible actor to `(pose, mesh)` |
+| `SIGHTS` | where someone must be looking when no `look` cue says so: `(actor, target actor or [x, y, z], frames, most degrees off)` |
+| `crossings(f, people)` | more pairs that must not pass through each other on frame `f`, such as two sleeves. Hands placed by cues are already checked against faces and the props they hold. Yield `(name, mesh, name, mesh)`, plus a depth in metres if a grip may sink in. `people` maps each visible actor to `(pose, mesh)` |
 | `FLOOR` or `floor(k, f, xyz)` | the height of the ground, for stairs, decks and raised floors |
 | `UNAUDITED` | actors whose feet and seams the standard check should leave out: `{"C": "test_claire"}`, or a plain reason instead of a test |
 | `SILENCE` | stretches that must be silent: `(stem, first sample, end sample)` |
@@ -488,12 +546,12 @@ These live in `engine/` and are safe to use from any episode. `corner help pink_
 | Piece | How to use it |
 |---|---|
 | **Marv's midnight-blue tuxedo** | `CAST = {"M": tux}` from `ensemble`. `tux.earpiece(batch, pose)` adds the earpiece in `staging.details` |
-| **Hands** | `ensemble.hands` has named shapes: `rest`, `loose`, `flat`, `two`, `pinch`, `hold`, `cup`, `type`, `offer`, `wheel`, `lap` and `fist`. `touching` aims a fingertip at a point, `repose` re-solves the arm, `grip` tells you where the hand really ended up and `wrap` keeps skin outside a handle |
-| **Sitting at a table** | `ensemble.furniture.hooks(pose, table, seat)`, with a `Surface(x, z, width, depth, height)` for each, before the actor is built. They must face +Z |
+| **Hands you solve yourself** | `ensemble.hands` has named shapes: `rest`, `loose`, `flat`, `two`, `pinch`, `hold`, `cup`, `type`, `offer`, `wheel`, `lap` and `fist`. `touching` aims a fingertip at a point, `repose` re-solves the arm, `grip` tells you where the hand really ended up and `wrap` keeps skin outside a handle |
+| **Sitting at a table** | `sit` and `surfaces` in `cues.json` do it. For a pose you solve yourself, call `ensemble.furniture.around(pose, tables, seat)`, with a `Surface(x, z, width, depth, height, turn)` for each, before the actor is built |
 | **The pink coupe** | put `{"pink_coupe": "v1"}` in `assets.json` and import `pink_coupe`. In `stage`, use `samplers=pink_coupe.SAMPLERS` and `episode=pink_coupe.shader()`, which paints the men too, and add `pink_coupe.upload(scope)`. `Controls` steers, rolls and opens the doors. `through_glass(..., readback=readback)` draws people behind the windscreen |
 | **Riding in it** | `pink_coupe.fittings.ride(frame, driver=True)` seats a live actor with hands on the wheel. `belt`, `wipers` and `ticket` add the fittings. Draw the car with `cast=""` |
 | **Marv's pistol** | `marv_pistol` is a painted close-up. `pistol_aim.place` points it, and `check_insert` proves that the line of fire is clear |
-| **Footsteps** | `footsteps.contacts({actor: walk_values})` finds the landing frames, and `footsteps.shoe(rng, actor)` makes one step. Give `frequency` in Hz for a new actor |
+| **Footsteps** | `footsteps.contacts({"G": play.curves["G"][:, play.columns.index("walk")]})` finds the landing frames, and `footsteps.shoe(rng, actor)` makes one step. Give `frequency` in Hz for a new actor |
 | **People and traffic** | `street_life.upload(scope)`, then `walker(...)`, or `place(mesh, vehicle(kind, i), at)` with a tram, truck, van or car. `crowd` counts who is really visible |
 | **Proving things don't touch** | `mesh_checks.separate(a, b, frame, label)` in a test. It reports how deep a crossing goes |
 
@@ -548,6 +606,8 @@ Released films keep their source in `../archive/corner/partN/`. Copy the part yo
 | a sung line | `part25/song.py` |
 | music that steps back for speech | `underscore` in `part16/part16/green_lights.py` |
 | music and wind effects built from nothing | `part22/mix.py`, `part23/mix.py`, `part25/mix.py` |
+
+For a whole film acted with cues, copy from [Part 28 rebuilt that way](../test/virtual_crew/README.md). It has five people at a table, a dish passed across it, three forks and 94 cues, and its only movement code is one camera move.
 
 The [release history](history/README.md) says where to find older films.
 

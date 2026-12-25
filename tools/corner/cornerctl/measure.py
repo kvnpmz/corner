@@ -26,7 +26,8 @@ def _spot(lens, point):
 
 
 def where(spec, who=None, at=(), bones=()):
-    """Eyes, gaze, hands and anything a pose carries, in metres and in pixels, for each actor on each chosen frame."""
+    """Eyes, gaze, hands, props and anything a pose carries, in metres and in pixels, on each chosen frame."""
+    import business
     import craft
     from ensemble import hands
     import numpy as np
@@ -35,6 +36,8 @@ def where(spec, who=None, at=(), bones=()):
     play, _, current = scene()
     face, rows = screening.faces(play, craft), []
     points = {f'@{i}': np.array([float(v) for v in point.split(',')]) for i, point in enumerate(at, 1)}
+    named = [k for k in who or () if k in business.things(play)]
+    who = who and [k for k in who if k not in named]
     for f in looks.choose(spec, play.N, names(play)):
         lens, shot, seen = play.lenses[f], play.cut[f]['id'], {}
         for k in dict.fromkeys([*(who or ()), *play.cut[f]['visible']]):
@@ -42,7 +45,7 @@ def where(spec, who=None, at=(), bones=()):
                 seen[k] = face(k, f)
             except (ValueError, KeyError):
                 continue
-        for k in who or play.cut[f]['visible']:
+        for k in play.cut[f]['visible'] if who is None else who:
             pose, row = play.pose(k, f), dict(frame=f, shot=shot, actor=k)
             if k in seen:
                 targets = {**{j: other['centre'] for j, other in seen.items() if j != k}, **points}
@@ -57,6 +60,9 @@ def where(spec, who=None, at=(), bones=()):
             row['bones'] = {name: dict(at=_short(solved[name]), px=_spot(lens, solved[name])) for name in bones if name in solved}
             rows.append(row)
         rows += [dict(frame=f, shot=shot, point=name, px=_spot(lens, point)) for name, point in points.items()]
+        props = business.places(play, f, None if who is None else named)
+        if props:
+            rows.append(dict(frame=f, shot=shot, props={k: dict(at=_short(v), px=_spot(lens, v)) for k, v in props.items()}))
     return dict(rows=rows, current=current)
 
 
@@ -168,7 +174,10 @@ def take(key):
     for option in json.loads(voicebank.OPTIONS.read_bytes())[key]:
         event = option['event']
         x, words = sound.wav(event['path']), event['text'].split()
-        begin, error = _attempt(partial(subtitles.starts, x, words))
+        if option.get('words'):
+            begin, error = [(at, None) for at in option['words']], None
+        else:
+            begin, error = _attempt(partial(subtitles.starts, x, words))
         rows.append(dict(words=[] if error else [[round(at * 30), word] for (at, _), word in zip(begin, words)],
                          silent=[[round(a * 30), round(b * 30)] for _, a, b in subtitles.pauses(x)[0] if b - a >= .1]))
     return dict(rows=rows, current=True)

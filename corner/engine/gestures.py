@@ -11,6 +11,7 @@ ACTIONS = {
     "nod": ({"pitch": 6}, 5, 8, None),
     "expression": ({"brow": .4, "smile": .15}, 6, 10, None),
     "lean": ({"bx": 4}, 11, 14, None),
+    "bend": ({"bx": 38, "y": -.1}, 20, 20, None),
     "settle": ({"bx": -3}, 16, 0, None),
     "almost": ({"silent": 1.02}, 9, 14, 6.1),
 }
@@ -19,6 +20,7 @@ CONTROLS = {
     "turn": {"yaw", "pitch", "roll"},
     "expression": {"brow", "smile"},
     "lean": {"bx", "by", "bz"},
+    "bend": {"bx", "by", "bz", "x", "y", "z"},
     "settle": {"bx", "by", "bz", "yaw", "pitch", "roll", "smile", "brow", "gazeX", "gazeY"},
 }
 SPEECH = ("jaw", "fric", "round", "wide")
@@ -73,7 +75,7 @@ def timing(cue, profile, columns):
         require(rows[0][0] <= 0 < last, key, "include the anchor in the key range")
         return dict(begin=rows[0][0], finish=last, controls=names, gain=gain, keys=rows)
     defaults, rise, fall, width = ACTIONS[kind]
-    allowed = common + " rise hold fall"
+    allowed = common + " rise hold fall until"
     if width:
         allowed += " width"
     if kind == "turn":
@@ -92,8 +94,9 @@ def timing(cue, profile, columns):
         lead = cue.get("lead", 3)
     tempo = profile.get("tempo", 1)
     rise = cue.get("rise", max(1, round(rise / tempo)))
-    fall = cue.get("fall", max(1, round(fall / tempo)) if fall else 0)
+    fall = cue.get("fall", max(1, round(fall / tempo)) if fall else rise if "until" in cue else 0)
     hold = cue.get("hold", "end" if kind == "settle" and not fall else 0)
+    require(not {"hold", "until"} <= cue.keys(), key, "use hold or until, not both")
     require(all(type(x) is int and 0 <= x <= 1800 for x in (rise, fall, lead))
             and (hold == "end" or type(hold) is int and 0 <= hold <= 1800), key,
             'use nonnegative frame counts for rise, fall, lead and hold (or hold "end")')

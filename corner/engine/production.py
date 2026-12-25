@@ -1,12 +1,14 @@
 """Shared production stages run from the episode's own run script. Episode hooks can add checks."""
 
 from cornerctl.slot_guard import current
+from itertools import chain
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
 
+import business
 import directed
 from directions import require
 from film_length import check_length
@@ -52,6 +54,8 @@ def story(play):
 
     if hasattr(craft, "check"):
         craft.check(play)
+    missed = business.check(play)
+    require(not missed, "hands and feet", "; ".join(missed))
 
 
 def gates(play):
@@ -89,9 +93,11 @@ def survey(play, frames=None):
 
     play.make_cast(reuse_maps=True)
     hook, reasons = getattr(craft, "floor", None), getattr(craft, "UNAUDITED", None) or {}
+    pairs = [found for found in (getattr(craft, "crossings", None), business.used(play) and business.crossings) if found]
     report = mesh_checks.sweep(play, frames, floor=hook if callable(hook) else getattr(craft, "FLOOR", 0.0),
-                               crossings=getattr(craft, "crossings", None), skip=reasons)
-    return report, unexplained(report, reasons)
+                               crossings=(lambda f, people: chain.from_iterable(found(f, people) for found in pairs)) if pairs else None,
+                               skip=reasons)
+    return report, unexplained(report, reasons) + business.unchecked(play)
 
 
 def clearance(play):

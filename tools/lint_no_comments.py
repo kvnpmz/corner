@@ -47,6 +47,7 @@ PRUNE_PREFIXES = (
     "test/afterrain/study",
     "test/afterrain/Stella_Review.html",
     "test/clipping_audit",
+    "test/virtual_crew",
     "tools/anthropic-skills",
     "tools/blender",
     "tools/skill-distill",

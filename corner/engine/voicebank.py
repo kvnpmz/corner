@@ -14,6 +14,7 @@ from scipy.signal import correlate
 import directed
 from directions import ID, read, require
 import sound
+import words
 
 HERE = OUT = current()
 V = HERE / "checks/night"
@@ -169,8 +170,11 @@ def audition():
             len({o["event"]["path"] for o in bank[key]}) == len(variants), key, "duplicate audition keys"
         )
     if clips:
-        for item, text in zip(pending, sound.hear(*clips), strict=True):
+        spoken = words.listen([(sound.wav(item["event"]["path"]), item["event"]["text"]) for item in pending])
+        for item, text, times in zip(pending, sound.hear(*clips), spoken, strict=True):
             item["heard"] = text
+            if times:
+                item["words"] = times
     directed.publish(V, {OPTIONS.name: directed.encode(bank)})
     print(
         f"PASS {len(bank)} lines, {len(clips)} measured, {reused} reused. Inspect {OPTIONS}, set pick and why."
@@ -206,6 +210,8 @@ def conform(approve=False):
                 )
         e = take(variants[i])
         require(e == options[key][i]["event"], key, f"this take changed, run corner build {part} voices, then approve")
+        if "words" in options[key][i]:
+            e["words"] = options[key][i]["words"]
         require(voices.setdefault(e["speaker"], e["voice"]) == e["voice"], key, "inconsistent voice")
         timing = row.keys() & {"gap", "at", "sample"}
         require(len(timing) <= 1 and all(type(row[k]) is int for k in timing), key, "use gap, at or sample")

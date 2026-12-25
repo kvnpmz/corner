@@ -55,12 +55,15 @@ SHAPES = {
         (-40.21, 25.91, 18.28),
         46.92,
     ),
+    "trigger": ([(-15, 5, 6), (47, 61, 33), (49, 63, 32), (51, 61, 34)], (-10, 15, 12), 0),
     "wheel": ([(40, 60, 29), (47, 61, 33), (49, 63, 32), (51, 61, 34)], (-10, 15, 12), 0),
     "lap": ([(10, 15, 9), (13, 17, 12), (16, 19, 13), (18, 21, 15)], (-10, 15, 12), 0),
     "fist": ([(70, 84, 50), (74, 86, 52), (76, 86, 52), (78, 86, 54)], (16, 30, 26), 40),
+    "point": ([(4, 6, 4), (78, 92, 56), (82, 94, 58), (84, 94, 60)], (14, 42, 38), 52),
+    "slab": ([(1.4, 2.1, 1.26), (1.82, 2.38, 1.68), (2.24, 2.66, 1.82), (2.52, 2.94, 2.1)], (-10, 15, 12), 0),
 }
 SPREAD = (-2, -1, 1, 2)
-POINTS = {"two": (2, 3), "pinch": (1, 2, 3), "index": (2,), "thumb": (1,), "palm": ()}
+POINTS = {"two": (2, 3), "pinch": (1, 2, 3), "index": (2,), "middle": (3,), "fingers": (2, 3, 4), "thumb": (1,), "palm": ()}
 
 
 def spec(wrist, guide, fwd, palm, shape="rest"):
@@ -139,6 +142,32 @@ def reach_of(side, shape, point):
     return world["wrist." + side].T @ out * SCALE
 
 
+@lru_cache(None)
+def skin_of(side, shape):
+    """The drawn skin of a hand, from its wrist, in the hand's own bind frame."""
+    s = 1 if side == "L" else -1
+    world, local = {"lowerarm01." + side: np.eye(3)}, {}
+    fwd, palm = rig.hand_frame(side, s)
+    fingers(world, local, side, spec(np.zeros(3), np.zeros(3), fwd, palm, shape), 0.0)
+    world.pop("lowerarm02." + side, None)
+    R, P = rig.solve(world=world, local=local)
+    skin, _ = rig.skin(R, P, rig.hands[side + "xyz"], rig.hands[side + "weight"], matrices=rig.matrices(R, P))
+    return (skin - P["wrist." + side]) @ world["wrist." + side] * SCALE
+
+
+def flesh(side, shape, fwd, palm, into, round_=False):
+    """How far a hand's skin reaches past the middle of its palm toward a surface, in metres.
+
+    A flat surface meets whatever sticks out most, often the fingertips. Something round meets the palm alone.
+    """
+    way = hand_turn(side, fwd, palm).T @ into
+    skin = skin_of(side, shape) - reach_of(side, shape, "palm")
+    deep = skin @ way
+    if round_:
+        deep = deep[np.linalg.norm(skin - deep[:, None] * way, axis=1) < 0.02]
+    return float(deep.max())
+
+
 def touching(side, target, guide, fwd, palm, shape, point):
     """Target the scaled fingertip or group centre. The rig clamps unreachable wrists."""
     turn = hand_turn(side, fwd, palm)
@@ -215,6 +244,13 @@ def body(c, frame):
     p["items"] = []
     p["chew"] = p["nose"] = 0.0
     return p
+
+
+def settled(p, side):
+    """The arm that the pose's own row asked for, as a spec to blend from or back to."""
+    c = {name: float(p["row"][i]) for name, i in perform.INDEX.items()}
+    arm = perform.arm(c, 1 if side == "L" else -1, side, A([c["x"], c["y"], c["z"]]), p["C"])
+    return {name: A(value, dtype=float) for name, value in arm.items()} | {"oppose": A(0.0)}
 
 
 def thigh(p, s, shape="rest", out=0.17, up=0.118, fore=0.25, elbow=0.55):

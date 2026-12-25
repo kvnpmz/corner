@@ -21,14 +21,14 @@ HELP = 'check, measure and preview a scene'
 EXAMPLES = [
     ('corner direct 19 takes', 'compact audition measurements and transcript flags'),
     ('corner direct 19 take hook', 'inspect individual alternatives and clip paths'),
-    ('corner direct actions', 'controls and default timing'),
+    ('corner direct actions', 'looks, moods, hands, props, walks and gestures, with their settings'),
     ('corner direct 18 check --json', 'resolve the scene without writing'),
     ('corner direct 18 shot wide', 'cast, lines, hold, subtitles and actions'),
     ('corner direct 18 actor M', 'shots, speech and beats'),
     ('corner direct 18 compile', 'write performance and edit from locked takes'),
     ('corner direct 18 preview reply', 'prep if needed and render an action or shot'),
     ('corner direct 18 rehearse 0,14,table', 'draw frames of the scene as it is now, up to 16'),
-    ('corner direct 18 where 14,55 --on M', 'eyes, gaze and hands in metres and pixels'),
+    ('corner direct 18 where 14,55 --on M,cup', 'eyes, gaze, hands and props in metres and pixels'),
     ('corner direct 18 trial 120:240', 'eyelines, faces, contacts and craft.check, all at once'),
     ('corner direct 18 levels hook,120:150', 'each stem under a line or span'),
 ]
@@ -46,7 +46,7 @@ def add_arguments(parser):
     parser.add_argument('--crop', metavar='X,Y,W,H', help='rehearse: a region at full size')
     parser.add_argument('--wide', action='store_true', help='rehearse: up to 1440x2560 for fine detail')
     parser.add_argument('--lens', action='append', metavar='X,Y,Z,X,Y,Z,FOV', help='rehearse: try a camera, repeat for more')
-    parser.add_argument('--on', metavar='ID,...', help='where: these actors, also off screen')
+    parser.add_argument('--on', metavar='ID,...', help='where: these actors and props, also off screen')
     parser.add_argument('--at', action='append', metavar='X,Y,Z', help='where: a point to find and to look at')
     parser.add_argument('--bone', metavar='NAME,...', help='where: more joints, such as foot.L')
     parser.add_argument('--wait', type=int)
@@ -98,12 +98,15 @@ def run(args, ctx):
         raise UsageError(f"--{sorted(given - set(OPTIONS.get(mode, ())))[0]} does not go with {mode}")
     if mode == 'actions':
         engine = ctx.project_root / 'engine'
-        if not (engine / 'gestures.py').is_file():
+        if not (engine / 'directions.py').is_file():
             engine = TOOL_ROOT.parents[1] / 'corner/engine'
-        catalog = query(ctx, ['-c', 'import gestures,json; print(json.dumps(gestures.ACTIONS))'], engine)
-        lines = [f'{k}: {",".join(values)} rise={a} fall={b}' for k, (values, a, b, _) in catalog.items()]
+        cues = query(ctx, ['-c', 'import directions,json; print(json.dumps(directions.catalog()))'], engine)
+        gestures = cues.pop('gestures')
+        lines = [' • '.join([f"{k}: {' '.join(row.pop('settings'))}", *(f"{name}: {', '.join(names)}" for name, names in row.items())])
+                 for k, row in json.loads(json.dumps(cues)).items()]
+        lines += [f"{k}: {','.join(row['controls'])} rise={row['rise']} fall={row['fall']}" for k, row in gestures.items()]
         return Result(cmd=NAME, summary=lines + ['phrase: custom keys', 'camera: cut, ease, linear, python'], max_lines=len(lines) + 4,
-                      data=dict(actions=catalog, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
+                      data=dict(cues=cues, actions=gestures, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
     if not n:
         raise UsageError(f'name the episode, for example corner direct 26 {mode}')
     layout = Layout(ctx.project_root)
@@ -243,6 +246,9 @@ def _where(ctx, layout, args, words):
     for row in answer['rows']:
         if 'point' in row:
             lines.append(f"{row['frame']} {row['shot']} {row['point']} {_place(row)}")
+            continue
+        if 'props' in row:
+            lines.append(' • '.join([f"{row['frame']} {row['shot']}", *(f'{k} {_place(found)}' for k, found in row['props'].items())]))
             continue
         parts = [f"{row['frame']} {row['shot']} {row['actor']}"]
         if 'eyes' in row:

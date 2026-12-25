@@ -17,7 +17,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 WORKSPACE = TOOLS.parents[1]
 
 
-def rehearse(folder, n):
+def rehearse(folder, n, rebuilt=None):
     root = folder / "corner"
     base = root / f"episodes/part{n}"
     archive = WORKSPACE / f"archive/corner/part{n}"
@@ -35,6 +35,8 @@ def rehearse(folder, n):
         "checks", "work", "versions", "audio", "candidate.sha256", "__pycache__"))
     shutil.copytree(archive/"checks/night", base/"checks/night")
     (base/"EPISODE.md").write_text(f"# Part {n}\n")
+    for path in rebuilt.iterdir() if rebuilt else ():
+        shutil.copy2(path, base)
     config = tool/"corner.toml"
     config.write_text(config.read_text().replace("/workspace/corner", str(root))
                       .replace("/workspace/tools/corner", str(tool))
@@ -89,6 +91,8 @@ def rehearse(folder, n):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("episode", type=int)
+    parser.add_argument("--with", dest="rebuilt", type=Path, metavar="FOLDER",
+                        help="lay this folder's files over the episode first, to rehearse a rebuilt version of it")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="corner-cycle-", dir="/var/tmp") as tmp:
-        rehearse(Path(tmp), args.episode)
+        rehearse(Path(tmp), args.episode, args.rebuilt)

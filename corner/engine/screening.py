@@ -3,12 +3,15 @@
 from cornerctl.slot_guard import current
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache, partial
+from itertools import chain
 from pathlib import Path
 import subprocess as sp
 
 import numpy as np
 from PIL import Image
 
+from acting import sights
+import business
 import directed
 from directions import read, require
 import movie as films
@@ -185,14 +188,27 @@ def beside(im):
     return im.resize((270, 480))
 
 
+def aimed(play, face, target, f):
+    """The point someone looks at: another actor's eyes, a prop, a mark, a part of any of them, or a point in space."""
+    if not isinstance(target, str):
+        return np.asarray(target)
+    stage = getattr(play, "B", {}).get("stage", {})
+    if "." in target or target in stage.get("props", ()) or target in stage.get("marks", ()):
+        return business.crew().spot(target, f)[0]
+    return face(target, f)["centre"]
+
+
 def aims(play, craft, face):
-    """How far each declared eyeline misses its target, on every frame it covers."""
-    for actor, target, frames, limit in getattr(craft, "SIGHTS", ()):
+    """How far each declared eyeline misses its target, and each look in the scene while the eyes are in the picture, frame by frame."""
+    hidden = getattr(craft, "HIDDEN", {})
+    looks = ((actor, to, [f for f in frames if play.cut[f]["id"] not in hidden and shown(play.lenses[f], face(actor, f)["centre"])], limit)
+             for actor, to, frames, limit in sights(play))
+    for actor, target, frames, limit in chain(getattr(craft, "SIGHTS", ()), (row for row in looks if row[2])):
         require(len(frames), actor, "missing gaze frames")
         for f in frames:
             require(0 <= f < play.N, f, "sightline outside film")
             a = face(actor, f)
-            b = face(target, f)["centre"] if isinstance(target, str) else np.asarray(target)
+            b = aimed(play, face, target, f)
             yield dict(frame=f, actor=actor, at=target if isinstance(target, str) else "a fixed point", limit=limit,
                        angle=sightline(a, b), eye=a["centre"].tolist(), target=b.tolist())
 

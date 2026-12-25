@@ -61,7 +61,7 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | `corner direct N where 0,14 --on M` | says where eyes, hands and props are, in metres and pixels, and by how many degrees each person looks past the others. `--at X,Y,Z` adds a point and `--bone foot.L` a joint |
 | `corner direct N trial [120:240]` | checks eyelines, faces, contacts and `craft.check` in seconds and lists every problem at once. It writes nothing |
 | `corner direct N levels [hook,120:150]` | says how loud voice, music and effects are under each line of the last mix, and by how much the voice leads |
-| `corner direct actions` | lists the gestures |
+| `corner direct actions` | lists what the scene file can ask for: looks, moods, hands, props, walks and gestures, with every name to choose from |
 | `corner prepare N` | commits the episode's own sources, assembles everything and commits the result. Work, checks, sound and media stay out of Git |
 | `corner build N workprint` | the early cut |
 | `corner prepare N --candidate` | prepares, renders the review movie, runs every check and writes the review packet |

@@ -34,6 +34,8 @@ Then rehearse on a real film. This copies a released episode to a private folder
 cd /workspace && venv/bin/python3 -B tools/corner/tests/production_cycle.py 28
 ```
 
+`--with FOLDER` lays that folder's files over the episode first. [The films rebuilt with the crew](../test/virtual_crew/README.md) are rehearsed that way.
+
 If a film stops at a check that was added after its release, that says nothing about your change. Part 25 does: nobody told the check of feet and seams about its push-ups and its two extras.
 
 ## The shared engine

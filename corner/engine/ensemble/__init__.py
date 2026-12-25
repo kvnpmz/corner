@@ -8,6 +8,20 @@ import registry
 from directions import identifier, require
 
 
+class Staged:
+    """One character whose pose also carries out the scene: feet, hands, seat, table and contact."""
+
+    def __init__(self, key, module):
+        self.key, self.module = key, module
+
+    def __getattr__(self, name):
+        return getattr(self.module, name)
+
+    def pose(self, row, frame):
+        import business
+        return business.finish(self.key, self.module.pose(row, frame), frame)
+
+
 def register(actors, custom):
     defaults = dict(M="marv", G="gus", C="women", F="women")
     require(custom.keys() <= actors.keys(), "cast", "unlisted character override")
@@ -21,6 +35,6 @@ def register(actors, custom):
             "use a live engine or episode module",
         )
         require(getattr(module, "KEY", k) == k, k, "adapter ID differs")
-        registry.register(k, module)
+        registry.register(k, Staged(k, module))
     require(set(registry._registered) == actors.keys(), "roster", "unexpected registrations")
     return list(actors)
