@@ -1,4 +1,5 @@
 """Git operations in the Corner checkout, including HOME-less verification."""
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -38,6 +39,16 @@ def git(root, *args):
     if result.returncode:
         raise RefusedError(f"git {args[0]} failed: {result.stderr.strip() or result.stdout.strip()}")
     return result.stdout
+
+
+def source(root, commit):
+    """The commit that a film's record names, under the ID it has today. history/commits.json has the new IDs of
+    older commits, because a cleanup of the Git history gave them new ones and a released record never changes."""
+    renamed = contracts.local(root, "history/commits.json")
+    today = json.loads(contracts.read(renamed)).get(commit, commit) if renamed.exists() else commit
+    found = subprocess.run(git_command(root, "cat-file", "-e", today + "^{commit}"), cwd=root, capture_output=True)
+    contracts.insist(found.returncode == 0, f"this repository has no commit {commit[:12]}, see history/README.md")
+    return today
 
 
 def commit(layout, *, outputs):

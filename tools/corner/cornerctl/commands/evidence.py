@@ -169,8 +169,8 @@ def run(args, ctx):
         layout=Layout(ctx.project_root)
         result=_delivery(layout,args.episode)
         archive=verify(layout,args.episode,read(layout.record(args.episode)))
-        result.summary.append(f"Local archive verified, {len(archive['files'])} durable entries")
-        result.data['archive_verified']=True
+        result.summary.append(f"Local archive verified, {len(archive['files'])} durable entries, sources at commit {archive['source'][:12]}")
+        result.data.update(archive_verified=True,source=archive['source'])
         return result
     if args.check_delivery:
         return _delivery(Layout(ctx.project_root), args.episode)

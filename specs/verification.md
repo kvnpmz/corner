@@ -89,8 +89,8 @@ Future fixtures should include a speechless scene with audible environment, a on
 | Reference | Stable fact or use | Limitation |
 |---|---|---|
 | [Part 18 style manifest](../corner/reference/manifest.json) | Master fingerprint, 1672 frames and three intervals `call [112,216)`, `across [410,491)`, `ride [1351,1430)` with image and sound identities. Compare faces, action and glass in motion | Approved style anchor. The old reference command refuses. A new renderer still needs owner review |
-| [Part 23](../corner/films/part23.checks.json) | 1800 frames and −13.8 LUFS. Useful inclusive upper boundaries | Source commit unavailable here. Use delivery and stored metrics |
-| [Part 25](../corner/films/part25.checks.json) | Valid delivery, missing source history for archive verification here | Negative recovery control. Do not treat it as a broken movie |
+| [Part 23](../corner/films/part23.checks.json) | 1800 frames and −13.8 LUFS. Useful inclusive upper boundaries | Its record names an older commit ID, see [commits.json](../corner/history/commits.json) |
+| [Part 25](../corner/films/part25.checks.json) | Valid delivery and archive. Its record names an older commit ID | Recovery control for a rewritten Git history. Without [commits.json](../corner/history/commits.json) its archive check refuses |
 | [Parts 26](../corner/films/part26.checks.json), [27](../corner/films/part27.checks.json) and [28](../corner/films/part28.checks.json) | Verified movies and local durable archives. Exercise vehicle motion, detailed contacts and a crowded table. Part 28 has a declared `evidence` hold over `[409,471)` and four lines crossing cuts | Records describe specific releases. Their hashes identify those masters only |
 | [Synthetic release fixture](../tools/corner/release/tests/test_release.py) | Known bytes, committed source, controllable failures and private locks | Doubles stand in for media checks. This proves release behavior only |
 

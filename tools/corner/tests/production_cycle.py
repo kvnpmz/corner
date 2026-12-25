@@ -13,7 +13,9 @@ import subprocess
 import tempfile
 import time
 
-TOOLS = Path(__file__).resolve().parents[1]
+from common import TOOLS
+from cornerctl.repository import source
+
 WORKSPACE = TOOLS.parents[1]
 
 
@@ -44,10 +46,9 @@ def rehearse(folder, n, rebuilt=None):
     env = {k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
     env.update(CORNER_CONFIG=str(config), OPENBLAS_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
     approval = json.loads((WORKSPACE/f"corner/films/part{n}.checks.json").read_bytes())["approval"]
-    trim = subprocess.run(["git", "show", approval["commit"] + ":corner/engine/sound.py"],
-                          cwd=WORKSPACE, env=env, capture_output=True).stdout
-    if not trim:
-        raise SystemExit(f"The commit that released Part {n} is not in this repository. Choose a newer film")
+    commit = source(WORKSPACE/"corner", approval["commit"])
+    trim = subprocess.run(["git", "show", commit + ":corner/engine/sound.py"],
+                          cwd=WORKSPACE, env=env, check=True, capture_output=True).stdout
     if hashlib.sha256(trim).hexdigest() != json.loads((base/"direction.json").read_bytes())["inputs"]["engine/sound.py"]:
         raise ValueError("archive and source trim module disagree")
     (root/"engine/sound.py").write_bytes(trim)

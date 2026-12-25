@@ -8,7 +8,7 @@ import sys
 import tempfile
 from .contracts import read, sha, local, insist, identity
 from .util import sha256_file
-from .repository import git_command
+from .repository import git_command, source as source_commit
 
 MANIFEST='checks/delivery.json'
 SEPARATE={MANIFEST,'candidate.mp4','EPISODE.md','checks/release/state.json'}
@@ -119,6 +119,7 @@ def prepare(layout,n,record):
 
 
 def verify(layout,n,record,base=None,pre=False):
+    """Compare every kept file with the manifest and return it, with the source commit under the ID it has today."""
     base=layout.archived(n) if base is None else base
     insist(record.get('schema')==2,'historical delivery has no durable manifest, see history/README.md')
     content=read(local(base,MANIFEST))
@@ -129,11 +130,12 @@ def verify(layout,n,record,base=None,pre=False):
            and data['verified']==record['verified'] and data['source']==record['approval']['commit']
            and data['contract']==record['contract'] and data['checks']
            and data['captions']==sha(read(base/'candidate.srt')), 'inconsistent archive')
+    commit=source_commit(layout.root,data['source'])
     for f in data['files']:
         name,storage=f['path'],f['storage']
         if storage=='git':
             local(layout.root,name)
-            result=subprocess.run(git_command(layout.root,'show',data['source']+':./'+name),
+            result=subprocess.run(git_command(layout.root,'show',commit+':./'+name),
                                   cwd=layout.root,capture_output=True)
             insist(result.returncode==0,'missing source blob '+name)
             blob=result.stdout
@@ -144,4 +146,4 @@ def verify(layout,n,record,base=None,pre=False):
             if storage=='film':
                 p=layout.candidate if pre else layout.film(n)
             insist(entry(p,storage,name)==f,'durable file mismatch '+name)
-    return data
+    return data|dict(source=commit)

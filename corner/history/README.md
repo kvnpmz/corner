@@ -9,12 +9,18 @@ Where to look things up about finished films. Nothing here tells you how to make
 | a movie, its cast and how it ends | `films/partN.mp4` and its card, `films/partN.md` |
 | what was measured | `films/partN.checks.json`, from Part 16 on |
 | a script, scene, voices, music or subtitles | `../archive/corner/partN/`. Parts 5 to 16 have one more folder, as in `part12/part12/SCRIPT.md` |
-| the exact code that made a film | the source commit on its card, from Part 17 on. `git show COMMIT:corner/engine/look.py` prints a file as it was |
+| the exact code that made a film | the source commit on its card, from Part 17 on. `git show COMMIT:corner/engine/look.py` prints a file as it was. For Parts 17 to 25, take the commit's [new ID](#commits-with-new-ids) |
 | the story notes written at the time | [Parts 20 to 25](continuity-20-25.md), [Parts 1 to 18](../films/series-state.md) and [the first guide](../../archive/corner/early/episodes/FILMMAKING-ARCHIVE.md) |
 | where a path on an old card went | [index.json](index.json), which follows every move of Parts 1 to 18 |
 | something else that isn't where it was | [the lists of what was moved](../../archive/README.md#finding-something-that-moved) |
 
 Git keeps the film cards and measurements. The MP4s stay out of Git. To recover a movie, restore it from the separate film backup and compare its SHA-256 with the card. The archive needs its own backup. From Part 26 on, a release also sets its scratch files aside in `discard/corner/partN/`. A card identifies the delivered movie but cannot guarantee a rebuild.
+
+## Commits with new IDs
+
+On 24 December 2026 the Git history was cleaned up, which gave every commit made before that a new ID. Nothing was lost. The cards and records of Parts 17 to 25 still name the old IDs, because a released record never changes. [commits.json](commits.json) has the new ID of each. Corner's commands use it by themselves, and `corner evidence N --check-archive` names the commit to use today.
+
+If the history is ever cleaned up again, bring that list up to date from Git's own in `.git/filter-repo/commit-map`, which exists only on this computer. `test_sources.py` fails until the sources of every film can be found again.
 
 ## What survives of each film
 

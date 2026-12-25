@@ -28,7 +28,7 @@ cd /workspace && venv/bin/python3 -B -m unittest tools.test_video_check tools.te
 
 Leave out `-p` for the whole Corner suite. Run at most four test processes at once. The computer went down during a nine-way run on 23 December 2026 and nobody found out why. `test_direct` has one test that only waits five seconds, so it can fail on a busy machine. Run it alone before you suspect your change.
 
-Then rehearse on a real film. This copies a released episode to a private folder, builds its early cut and review movie there and checks that a repeat changes nothing. It never touches the archive or a live episode, and Part 28 takes about four minutes. It needs the commit that released the film, and this repository no longer has those of Parts 17 to 25.
+Then rehearse on a real film. This copies a released episode to a private folder, builds its early cut and review movie there and checks that a repeat changes nothing. It never touches the archive or a live episode, and Part 28 takes about four minutes.
 
 ```sh
 cd /workspace && venv/bin/python3 -B tools/corner/tests/production_cycle.py 28
@@ -89,11 +89,19 @@ A rebuild is for study. It can come out slightly different, because the graphics
 
 **Part 18 and later**
 
-1. Make a separate checkout of the film's source commit, which is on its card. Use the same workspace Python, and give it its own configuration, logs, locks and caches.
+1. Make a separate checkout of the film's source commit. `corner evidence N --check-archive` names it from Part 19 on, once every archived file is what the record says. The cards of Parts 17 to 25 show [older IDs](history/README.md#commits-with-new-ids). Use the same workspace Python, and give it its own configuration, logs, locks and caches.
 2. Restore the archived media. For every path under `saved` in `direction.json`, copy the file `checks/direction-inputs/<its SHA-256>` back to that path and check the SHA-256. Don't overwrite a file that differs.
 3. Assemble it with `corner build N prep`, then run `corner verify N --only standard,episode` before rendering.
 4. Render the early cut, then the review movie, and run the full verification.
 5. Compare the records and the picture with the original.
+
+The checks of an old checkout call today's `/workspace/tools/video_check.py`, which may no longer fit the old engine. Part 22 stops there. The movie doesn't depend on them, so once `prep` is done you can draw it without them. Done like this on 24 December 2026, Parts 19 to 25 all came out byte for byte as released.
+
+```sh
+sh episodes/part22/run -c "import render_cut; render_cut.verification = lambda full=False: None; render_cut.render('candidate')"
+```
+
+The encoder splits its work by the number of processors it may use, and that changes the file. The movie says how many threads it was made with: `strings films/part22.mp4 | grep -om1 ' threads=[0-9]*'`. Part 22 has 9, which means six processors, so put `taskset -c 0-5` in front. The others have 18, which is what this computer does by itself.
 
 `production_cycle.py`, shown above, does most of this for you, with today's engine. The [Four Stars rehearsal](../tools/corner/DIRECTING_TESTS.md) records how it was first proved.
 

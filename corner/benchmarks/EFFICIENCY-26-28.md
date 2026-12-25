@@ -62,7 +62,7 @@ The same two replays, step by step. Old and new ran one after the other on a qui
 
 | # | Suggestion | Now |
 |---|---|---|
-| 1 | Show the owner the script early, settle music and house style at planning | Open. These change how you and the planner work together, so they are your decision. The dash rule is now a check |
+| 1 | Show the owner the script early, settle music and house style at planning | Postponed by you on 2026-12-24, so planning works as before. The dash rule is now a check |
 | 2 | Look at full size before the first candidate | The means exist: `rehearse`, `trial`, `--until movie` and `stop`. The guide says when to use them, but nothing enforces it |
 | 3 | Rebuild and re-check only what changed | Done, see above |
 | 4 | Slow the fill of the conversation | Done: smaller pictures, `status --resume`, `corner help` |
@@ -91,7 +91,7 @@ The same two replays, step by step. Old and new ran one after the other on a qui
 ## Ready for Part 29
 
 * Number 29 is free, no job is running and Corner's own check of this computer finds nothing missing. `corner prompt plan 29` prints the message that starts the planning chat.
-* The whole Corner suite passes, 417 tests, and so do the 33 of the shared video checks. The rehearsal in `MAINTENANCE.md` rebuilds Part 28 from its archive and ends with the released movie.
-* That rehearsal had stopped working, because this repository no longer has the commits that released Parts 17 to 25 and the guide named Part 22. It now names Part 28 and says why.
-* Another session is adding character performance and physical interaction to the engine, on top of this work. Start Part 29 when that is committed too. Corner refuses to build a film while shared files have uncommitted changes, and the audit shows what test runs beside a production cost.
+* The whole Corner suite passes, 467 tests, and so do the 33 of the shared video checks and the 41 of the release tool. The rehearsal in `MAINTENANCE.md` rebuilds Part 28 from its archive and ends with the released movie.
+* That rehearsal had stopped working for Part 22, which the guide used to name. A cleanup of the Git history had given older commits new IDs, while the records of Parts 17 to 25 name the old ones. Corner now looks the new IDs up in `history/commits.json`. The archives of Parts 19 to 25 pass their check again, and drawn once more from their own sources all seven movies come out byte for byte as released.
+* The other session's character performance and physical interaction are committed on top of this work, in `e45583e`. Corner refuses to build a film while shared files have uncommitted changes, and the audit shows what test runs beside a production cost.
 * Part 29's first build has nothing to reuse. In the rehearsal, which also starts from nothing, the early cut took 155 s and the review movie after it 107 s, while two other films were building.
