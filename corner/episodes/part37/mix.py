@@ -81,7 +81,9 @@ def design(s):
     for at in [18,"line.ask.end-3","line.pro.end-4","line.third.end","line.order.end-5","moment.send+6"]:
         s.fx("cloth", at, db=-42, seconds=.36)
     button("moment.send",-33)
-    t = sound.clock(.337)
-    phase = TAU*171*(t+.006*np.exp(-t*63)-.008*(t/.337)**7)
-    x = np.sin(phase)+.65*np.sin(2*phase)+.36*np.sin(3*phase)+.21*noise(t,540,1630)
-    s.add("foley", x*(.88+.12*np.sin(117*t)), frame="moment.buzz", db=-22, pan=.1, fade=.028)
+    t = sound.clock(.30)
+    # A short, level haptic pulse, with a rattle from the phone case.
+    phase = TAU*196*t
+    rattle = np.maximum(0,np.cos(phase)-.6)*noise(t,1270,3660)
+    x = np.sin(phase)+.83*np.sin(2*phase)+.48*np.sin(3*phase)+.37*np.sin(5*phase)
+    s.add("foley", x+1.45*rattle, frame="moment.buzz", db=-21, pan=.1, fade=.013)

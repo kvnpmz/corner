@@ -11,11 +11,42 @@ def floor(k, f, xyz):
 PRINCIPAL = {"knock": "M"}
 
 
+def knock_check(play):
+    """Project the posed knuckles onto the actual triangles in the curved pane."""
+    import pink_coupe as coupe
+    from ensemble import hands
+
+    glass = coupe.make(omit=set(coupe.RIG["parts"])-{"glass_L"}).pack()["flat"]
+    planes = []
+    for tri in glass[:,:3].reshape(-1,3,3):
+        plane = np.c_[tri[:,1:],np.ones(3)]
+        if abs(np.linalg.det(plane)) > 1e-9:
+            planes.append((np.linalg.inv(plane), tri[:,0]))
+    for f in range(22):
+        p = play.pose("G",f)
+        r, pos = p["R"],p["P"]
+        rig = hands.rig
+        skin, _ = rig.skin(r,pos,rig.hands["Lxyz"],rig.hands["Lweight"],matrices=rig.matrices(r,pos))
+        pts = hands.drawn(p,"L",skin)
+        uv = np.c_[pts[:,1:],np.ones(len(pts))]
+        gap = np.inf
+        for inverse, depth in planes:
+            weights = uv @ inverse
+            inside = weights.min(axis=1) >= 0
+            if inside.any():
+                gap = min(gap,(pts[inside,0]-weights[inside] @ depth).min())
+        assert gap >= -.0005, ("knuckles through the glass",f,gap)
+        assert (gap < .002) == (f in (5,14)), ("two knocks",f,gap)
+        if f == 21:
+            assert gap > .05, "hand still on the pane when it starts to slide"
+
+
 def check(play):
     from ensemble import hands
     from directions import when
     import blocking
 
+    knock_check(play)
     # The reply is not revealed until after the button, glass and music.
     tap, close, on, buzz = [when("moment."+name) for name in ("send","close","radio","buzz")]
     assert when("line.noon.end") < tap < close < on < buzz < when("line.title.start")

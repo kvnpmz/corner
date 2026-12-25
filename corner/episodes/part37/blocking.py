@@ -2,6 +2,7 @@
 from model import A, ry, rx, rz
 from motion import ease
 from directions import when
+from math import sin
 
 
 def inputs():
@@ -19,7 +20,9 @@ def prop(name, f):
         read = (ease(f, "line.noted.start-16", "line.noted.start")
                 - ease(f, "line.second.start+2", "line.second.start+15"))
         scroll = ease(f, "line.pro.end-4", "line.pro.end+4") - ease(f, "line.pro.end+4", "line.pro.end+12")
-        return (A([1.095-.041*lift-.082*low, 1.187+.214*lift-.038*low+.013*read+.019*scroll, .012+.048*lift-.116*low]),
+        age = f-when("moment.buzz")
+        haptic = .0035*sin(age*2.26)*(1-ease(age,4,10)) if age>0 else 0.
+        return (A([1.095-.041*lift-.082*low, 1.187+.214*lift-.038*low+.013*read+.019*scroll, .012+.048*lift-.116*low+haptic]),
                 ry(-106+5*lift) @ rx(34-13*lift-6*scroll+4*low) @ rz(-7))
     lift = (ease(f, "line.order.end-5", "line.said.start+5")
             - ease(f, "moment.send+5", "moment.send+22"))

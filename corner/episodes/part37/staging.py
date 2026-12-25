@@ -145,10 +145,17 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
     if(id==60){
         float edge=.973+.318*raised+.027*pos.z-pos.y;
         if(edge<0.) discard;
-        coupePaint(41,c,n,v);
+        // The high sky is reflected mainly along the upper edge. Below
+        // that highlight the uncoated glass lets the warm interior through.
+        vec3 cabinColor=texelFetch(coupeView,ivec2(gl_FragCoord.xy),0).rgb;
         float streak=pos.z*.86+.48*edge;
         float stripe=smoothstep(.02,.028,streak)-smoothstep(.098,.11,streak);
-        c=c*vec3(.80,.905,1.)+vec3(.108,.176,.22)*(.68+.49*stripe);
+        float band=smoothstep(.151,.163,streak)-smoothstep(.17,.19,streak);
+        float rim=1.-smoothstep(.0,.048,edge);
+        float luma=dot(cabinColor,vec3(.299,.587,.114));
+        vec3 clear=mix(vec3(luma),cabinColor,1.105);
+        c=clear*vec3(.958,.975,1.)+vec3(.051,.071,.095);
+        c+=vec3(.057,.082,.107)*(stripe+.67*band+rim);
         c+=vec3(.42,.52,.54)*(1.-smoothstep(.001,.004,edge));
         return -1;
     }
@@ -189,7 +196,7 @@ def stage(width, samples):
     window = coupe.make(omit=set(coupe.RIG["parts"])-{"glass_L"}).pack()
     window["flat"][:,11] = 60
     pane = dict(draws=scope.upload(window), bind=dict(coupeView="inside"),
-                uniforms=dict(cabin=0,coupeTransmission=.72))
+                uniforms=dict(cabin=0))
     tex = scope.ctx.texture((scope.w,scope.h), 4, dtype="f2")
     scope.atlas["inside"] = tex
     scope.interior = scope.ctx.framebuffer([tex])
