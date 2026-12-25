@@ -1,3 +1,11 @@
+uniform vec3 page,marvHand,gusHand;
+float palm(vec3 h) {
+    float gap=max(h.y-.75,0.);
+    return zone(pos.xz,h.xz+vec2(.003,.009),vec2(.084,.046)+.35*gap)*exp(-6.*gap);
+}
+float deskLight(){
+    return 1.-.38*(palm(marvHand)+palm(gusHand)+palm(vec3(-.324,.795,-.187))+palm(vec3(.324,.795,.187)));
+}
 uniform float travel;
 uniform int stock,testLight;
 float shade(vec3 p){
@@ -65,11 +73,24 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         c+=.11*ray*slats*vec3(1.,.78,.35);
         return -1;
     }
+    if(id==36){
+        c*=1.-.55*zone(pos.xz,vec2(0),vec2(.99,.88));
+        c*=1.-.33*zone(abs(pos.xz),vec2(.74,0.),vec2(.39,.36));
+        return -1;
+    }
     if(id==34){
+        vec2 q=pos.xz-page.xz-vec2(.002,.003);
+        float sheet=1.-smoothstep(.0,.008,length(max(abs(q)-vec2(.152,.11),vec2(0))));
+        vec2 g=pos.xz-vec2(-.066,.266);
+        g=mat2(.934,-.358,.358,.934)*g;
+        float gun=.53*zone(g,vec2(.0,-.01),vec2(.124,.039))+.48*zone(g,vec2(-.083,.054),vec2(.035,.081));
+        c*=deskLight()*(1.-.42*sheet-gun);
+        c+=.053*ray*slats*vec3(1.,.76,.54);
+
         c*=.79+.25*n.y;
         c*=1.-.31*smoothstep(.23,.48,abs(pos.x));
         return -1;
     }
-    if(id==35){c*=.95+.05*cos(71.*pos.z);return -1;}
+    if(id==35){c*=deskLight()*(.95+.05*cos(71.*pos.z));return -1;}
     return 0;
 }

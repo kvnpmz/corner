@@ -44,10 +44,10 @@
     },
     "two": [
       0,
-      1.41,
+      1.58,
       3.69,
       0,
-      0.97,
+      1.06,
       0,
       51
     ],
@@ -92,10 +92,10 @@
         -0.02,
         1.89,
         0.75,
-        0.018,
+        0.083,
         0.75,
-        0.185,
-        45
+        0.119,
+        51
       ],
       "to": [
         -0.125,
@@ -109,13 +109,13 @@
       "curve": "ease"
     },
     "list": [
-      -0.432,
-      1.49,
+      -0.212,
+      1.52,
       0,
-      -0.134,
+      -0.151,
       0.75,
       0,
-      37
+      38
     ],
     "read": [
       0.54,
@@ -127,13 +127,13 @@
       35
     ],
     "case": [
-      -0.79,
-      1.43,
-      0.64,
+      -0.8,
+      1.52,
+      0.415,
       0.5,
-      1.01,
-      -0.118,
-      40
+      1.019,
+      -0.096,
+      42
     ],
     "reject": [
       -0.07,
@@ -339,7 +339,7 @@
     },
     {
       "id": "across",
-      "at": "line.schedule.start+49",
+      "at": "line.schedule.start+28",
       "camera": "hands",
       "visible": [
         "M",
@@ -766,7 +766,7 @@
       "again",
       "M",
       "look",
-      "word.schedule.socialize",
+      "line.schedule.end+1",
       {
         "to": "paper.sleep",
         "manner": "snap"
@@ -776,7 +776,7 @@
       "wrong",
       "M",
       "feel",
-      "line.schedule.end-8",
+      "line.schedule.end+10",
       {
         "mood": "doubt",
         "strength": 0.54
@@ -1087,6 +1087,10 @@
     ]
   ],
   "subtitles": {
+    "privately": [
+      "I was celebrating",
+      "privately."
+    ],
     "schedule": [
       "I made you a schedule.",
       "Eight hours of sleep,",
@@ -1097,7 +1101,8 @@
     "creed": [
       "Some men need sunshine,",
       "some men need the moon.",
-      "All I need is a quiet afternoon",
+      "All I need",
+      "is a quiet afternoon",
       "to goon."
     ],
     "luck": [

@@ -8,7 +8,7 @@ from model import Mesh, ry, rx, rz
 
 palette=men
 def fit(k,man):
-    if k=='G':man.design.update(crown=None,tie=None)
+    if k=='G':man.design.update(crown=None,tie=None,hand="b97049")
 
 def pose(k,f):
     return business.pose(k,f)
@@ -60,10 +60,10 @@ def office():
             m.box([0,.764,-2.449],[5,.067,.076],'835c43','elm',2.2,32)
             for x in np.arange(-2.3,2.4,.38):
                 m.box([x,.375,-2.43],[.042,.716,.023],'664933','elm',2.2,32)
-    m.box([0,-.045,0],[6,.09,8],'75533b','elm',3,32)
+    m.box([0,-.045,0],[6,.09,8],'75533b','elm',3,36)
     m.box([0,3,0],[6,.1,8],'c2b496','plaster',1,32)
     with m.at([0,1.98,-2.42]):wallclock(m)
-    for x in [-1.43,1.43]:
+    for x in [-1.21,1.21]:
         with m.at([x,1.66,-2.39]):
             m.box([0,0,0],[1.51,1.9,.14],'67412a','elm',2,32)
             m.box([0,0,.08],[1.34,1.68,.05],'c9dee2','grain',2,31)
@@ -102,9 +102,12 @@ def office():
     # Case file on the far edge, the open page comes out of it.
     m.box([.228,.7503,-.395],[.342,.00055,.275],'ca863a','grain',3,32)
     m.box([.348,.7502,-.547],[.097,.00034,.036],'e7b765','grain',4,32)
-    with m.at([-.108,.77,.36],ry(-21)@rx(-90)):
-        marv_pistol.draw(m,asset=marv_pistol.PROP)
+    sidearm(m)
     return m
+
+def sidearm(m):
+    with m.at([-.108,.767,.36],ry(-21)@rx(-90)):
+        marv_pistol.draw(m,asset=marv_pistol.PROP)
 
 def stage(width,samples):
     global scope, room, road, car, shell
@@ -135,9 +138,11 @@ def prepare(f,batch_type=Mesh):
         extra=batch_type()
         street.streetlife(extra,f)
         return [dict(mesh=extra.pack(),uniforms=dict(cabin=0))]
-    layers=[dict(mesh=business.draw(batch_type(),f).pack(),uniforms=dict(cabin=0))]
+    desk=dict(cabin=0,page=business.places(play,f)['paper'],marvHand=(-.32,.80,.176),gusHand=(.32,.80,-.176))
+    layers=[dict(mesh=business.draw(batch_type(),f).pack(),uniforms=desk)]
     for k in play.cut[f]['visible']:
         p,m=play.person(k,f,batch_type)
+        desk['marvHand' if k=='M' else 'gusHand']=.56*p['P']['wrist.R']+.44*p['P']['finger2-2.R']
         layers.append(dict(mesh=m.pack(),bind=play.cast[k].bind,uniforms=dict(cabin=2,artist='MG'.index(k),anchor=p['S'],speech=float(p['talk']))))
     return layers
 
@@ -148,4 +153,4 @@ def draw(f,layers,*,readback=None):
         scope.render(scene+[car],lens,dict(time=f/30),clear=(.55,.71,.89))
         scope.ctx.copy_framebuffer(scope.interior,scope.out)
         return scope.render(scene+[shell],lens,dict(time=f/30),clear=(.55,.71,.89),readback=readback)
-    return scope.render([room,*layers],lens,dict(time=f/30),readback=readback)
+    return scope.render([room,*layers],lens,dict(time=f/30,**layers[0]["uniforms"]),readback=readback)
