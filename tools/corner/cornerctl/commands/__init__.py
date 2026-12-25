@@ -6,7 +6,7 @@ SPECS = {
     'new': 'same as fork',
     'prepare': 'commit episode sources and prepare the cut',
     'save': 'retry a failed local source milestone',
-    'build': 'run a build mode as a background job',
+    'build': 'build and wait',
     'check': 'test the scene; --deep goes further',
     'direct': 'check, measure and preview a scene',
     'doctor': 'what this computer can do now (read-only)',

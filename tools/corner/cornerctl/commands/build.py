@@ -6,7 +6,7 @@ from ..errors import EnvError
 from ..runner import run_job_command
 
 NAME = 'build'
-HELP = 'run a build mode as a background job'
+HELP = 'build and wait'
 EXAMPLES = [
     ('corner build 14 voices', 'measure alternate reads and report transcripts'),
     ('corner build 14 approve', 'lock the auditioned takes only'),

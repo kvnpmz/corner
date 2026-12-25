@@ -122,7 +122,7 @@ Release has five logical steps. Approve records the named hash after checks. Pro
 
 | Last known fact | Safe interpretation |
 |---|---|
-| A worker is still running | Join compatible work. A successful wait can mean running. Do not signal a release to stop it |
+| A worker is queued or running | Join compatible work. A wait that expires returns 5. A requested detach or stage can succeed with work still running. Do not signal a release to stop it |
 | Recorded approval, no publication | Retry the same hash. Only the owner can withdraw that exact approval. Withdrawal preserves the record and reopens work |
 | Manifest prepared or local files published, no release commit | Check matching journal, file identities, absence of conflicting staged work and durable material. A matching retry can undo its own partial publication and deliver again |
 | Records committed, cleanup or archive rename incomplete | Verify the committed records, local bytes and durable files. Continue cleanup and archive without creating another release commit |

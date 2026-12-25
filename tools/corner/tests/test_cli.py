@@ -61,12 +61,11 @@ class PromptTests(CornerTestCase):
         notes.write_text('Tighten the {opening} in next/early.\n')
         proc, data = self.run_json('prompt', 'iterate', '11', '--notes', f'@{notes}')
         self.assertEqual(proc.returncode, 0)
-        self.assertEqual(data['prompt'], (
-            'Continue The Corner Part 11 with the notes below. They replace anything earlier that conflicts with them.'
-            '\n\nTighten the {opening} in next/early.\n\nMake a new checked review movie, record what changed in '
-            'episodes/part11/checks/review-notes.txt, then stop and show me its full SHA-256. Do not release it.'))
+        self.assertIn(notes.read_text(), data['prompt'])
+        self.assertIn('Do not release it.', data['prompt'])
 
         sha=episode.sha(out/'candidate.mp4')
+        self.assertIn(sha, data['prompt'])
         proc = self.run_cli('prompt', 'release', '11', '--sha', sha)
         self.assertEqual(proc.returncode, 0)
         self.assertTrue(proc.stdout.splitlines()[0].startswith(
@@ -75,6 +74,25 @@ class PromptTests(CornerTestCase):
         self.assertFalse((out/'checks/release').exists())
         for args in (('11', '--sha', 'c' * 64), ('11', '--sha', 'not-a-sha'), ('99', '--sha', sha)):
             self.assertEqual(self.run_cli('prompt', 'release', *args).returncode, 3)
+
+    def test_iteration_is_scoped_to_the_live_cut_and_never_approves(self):
+        part = episode.make_episode(self.project, 11)
+        (part/'PROMPT.md').write_text('## This film\n### Story\nA missing bus.\n### Fixed\nKeep the ending.\n'
+                                      '### References\nUse the blue sign.\n## How to work\n')
+        sha = episode.sha(part/'candidate.mp4')
+        (part/'checks/review-notes.txt').write_text('Private to this cut. Check the last word.')
+        notes = "  Keep {N} and {SHA}.\nChange only the opening.  "
+        proc, data = self.run_json('prompt', 'iterate', 11, '--notes', notes)
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        for words in (notes, sha, 'Keep the ending.', 'A missing bus.', 'Use the blue sign.', 'Check the last word.',
+                      'CONTRACT.md', 'Do not release it.', 'episodes/part11'):
+            self.assertIn(words, data['prompt'])
+        self.assertNotIn('shots', data['resume'])
+        self.assertEqual(data['resume']['candidate_sha256'], sha)
+        self.assertFalse((part/'checks/release').exists())
+        (part/'checks/release').mkdir()
+        (part/'checks/release/approval.json').write_text(json.dumps({'sha': sha}))
+        self.assertEqual(self.run_cli('prompt', 'iterate', 11, '--notes', notes).returncode, 3)
 
 
 class GateTests(CornerTestCase):

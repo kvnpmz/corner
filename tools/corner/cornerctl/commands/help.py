@@ -10,6 +10,7 @@ EXAMPLES = [
     ('corner help', 'every command, one line each'),
     ('corner help verify', 'usage and examples for one command'),
     ('corner help directing', 'section names for a focused lookup'),
+    ('corner help helpers', 'common staging calls and choices on one page'),
     ('corner help carry a tray', 'guides, shared functions and earlier films that match'),
     ('corner help hands', 'what a shared module offers, one line each'),
     ('corner help hands.touching', 'one function: its source and films that call it'),
@@ -77,9 +78,9 @@ def run(args, ctx):
         'commands': [{'name': name, 'help': entries[name].HELP}
                      for name in sorted(entries)],
         'output_contract': (
-            'Last line RESULT <ok|fail|refused|error> cmd=<name> ep=<N> secs=<t> '
+            'Last line RESULT <ok|fail|refused|error|running> cmd=<name> ep=<N> secs=<t> '
             '[log=<path>] [key=value...]'),
         'exit_codes': {'0': 'ok', '1': 'check or build failed', '2': 'usage',
-                       '3': 'refused by guard', '4': 'environment'},
+                       '3': 'refused by guard', '4': 'environment', '5': 'running'},
     }
     return Result(cmd=NAME, summary=summary, data=data)

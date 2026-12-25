@@ -12,7 +12,7 @@ from ..errors import FailError, RefusedError, UsageError
 from ..looks import MOST
 from ..job import _append_event
 from ..production import wiring
-from ..runner import MOVIE_ENTRY, _log_location, run_job_command
+from ..runner import MOVIE_ENTRY, _log_location, await_audition, run_job_command
 from ..series import insist_unapproved
 from ..util import iso_utc
 
@@ -120,6 +120,11 @@ def run(args, ctx):
     if not (layout.next / 'cues.json').is_file():
         raise RefusedError(f'episodes/part{n}/cues.json is missing, put back its last version from Git')
     wiring(layout)
+    if mode in ('take', 'takes'):
+        reader = f'corner direct {n} {mode}' + (f' {key}' if key else ' --timing' if args.timing else '')
+        pending = await_audition(ctx, n, 0 if args.detach else args.wait, reader)
+        if pending:
+            return pending
     if args.timing:
         data = beside(layout, 'measure', 'timing')
         rows = [f"{r['line']} #{r['pick']}{'*' if r['assumed'] else ''} {r['start']}–{r['end']-1}" for r in data['rows']]

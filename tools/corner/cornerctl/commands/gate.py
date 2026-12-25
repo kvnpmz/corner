@@ -67,6 +67,7 @@ def run(args, ctx):
                   + f'. Trials nobody needs later can move to {layout.relative}/work/ first'] if heavy else []),
                'Stop here. Show the owner the movie, this SHA-256 and what is still open. '
                'Only their clear yes to this SHA-256 allows a release.',
+               f'For revisions in a fresh chat, corner prompt iterate {n} --notes @FILE carries the cut and decisions.',
                f'End with the line they can send back: approve part{n} {named}']
     return Result(cmd=NAME, episode=n, summary=summary, data=dict(packet=facts),
                   artifacts={'candidate': str(candidate), 'sidecar': str(sidecar),

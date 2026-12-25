@@ -22,7 +22,7 @@ EXAMPLES = [
     ('corner prompt save 14 film.md --replace <sha>', 'revise the brief that has this SHA-256, also mid-production'),
     ('corner prompt check 14', 'state of the number and every problem in its brief'),
     ('corner prompt produce 14', 'production kickoff, refused until the brief is finished'),
-    ('corner prompt iterate 14 --notes @notes.txt', 'one more round with the owner\'s notes'),
+    ('corner prompt iterate 14 --notes @notes.txt', 'a fresh chat with the current cut, decisions and owner notes'),
     ('corner prompt release 14 --sha <sha>', 'approval text for the owner to send'),
 ]
 
@@ -84,14 +84,14 @@ def add_arguments(parser):
 
 def _text(path):
     try:
-        return Path(path).expanduser().read_text().strip()
+        return Path(path).expanduser().read_bytes().decode()
     except (OSError, UnicodeDecodeError) as exc:
         raise UsageError(f'cannot read {path}: {exc}') from exc
 
 
 def _save(args, ctx):
     n, root = args.episode, ctx.project_root
-    text = _text(args.file)
+    text = _text(args.file).strip()
     if args.dry_run:
         word, old, _ = briefs.revisable(root, n, args.replace)
         brief = briefs.draft(root, n, text, args.title or briefs.named(text, old), old if word == 'production' else None)
@@ -203,11 +203,19 @@ def run(args, ctx):
             extra = [f'Production already started. An interrupted session recovers with corner status {n} --resume']
         data['state'] = word
     elif kind == 'iterate':
+        from .. import recovery
+        from .status import resume_lines
         word, why, hint = series.state(root, n)
         if word != 'production':
             raise RefusedError(f'{why}, there is no cut to continue', next_hint=hint)
-        notes = _text(args.notes[1:]) if args.notes.startswith('@') else args.notes.strip()
-        text = _fill('iterate', N=n, NOTES=notes, ROOT=root)
+        layout = Layout(root)
+        series.insist_unapproved(layout, n)
+        now = recovery.situation(ctx.cfg, root, n)
+        if recovery.running(now) or now['delivery']:
+            raise RefusedError('work still in progress', next_hint=f'corner status {n} --brief')
+        notes = _text(args.notes[1:]) if args.notes.startswith('@') else args.notes
+        lines, data['resume'] = resume_lines(root, n, layout.next, now, now['candidate'], True)
+        text = '\n'.join([_fill('iterate', N=n, NOTES=notes, ROOT=root), '', *lines])
     elif kind == 'release':
         data['sha'] = _approval(root, n, args.sha)
         text = _fill('release', N=n, SHA=data['sha'], ROOT=root)

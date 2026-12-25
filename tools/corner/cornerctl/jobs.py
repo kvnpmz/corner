@@ -48,7 +48,8 @@ def overtaken(root,n,job):
     """The film's own sources that changed after this job began, so its result is about older ones."""
     folder=slot(Path(root).resolve(),n)
     own=(p for p in folder.glob('*') if p.suffix in ('.py','.glsl') or p.name in ('SCRIPT.md','cues.json','voices.json'))
-    return sorted(p.name for p in own if p.stat().st_mtime>float(job.get('started') or 0))
+    began = float(job.get('work_started') or job.get('started') or 0)
+    return sorted(p.name for p in own if p.stat().st_mtime > began)
 
 
 def last(cfg,root,n):
@@ -78,6 +79,7 @@ def last(cfg,root,n):
     return dict(state=state,kind=job['kind'],mode=job.get('mode') or '',pid=pid,exit=job.get('exit_code'),
                 secs=int(time.time()-began) if state=='running' else job.get('secs'),
                 at=float(job.get('ended') or began),log=job.get('log'),started=began,stages=job.get('stages') or {},
+                waiting_for=job.get('waiting_for') if state=='running' else None,
                 command=resume(job['kind'],n,job.get('mode') or '',job.get('command')))
 
 
@@ -94,6 +96,8 @@ def describe(job):
         return f'a release is running (pid {job["pid"] or "?"})'
     name=job['command'].removeprefix('corner ')
     if job['state']=='running':
+        if job.get('waiting_for'):
+            return f'{name} is {job["waiting_for"]}'
         return f'{name} has been running for {job["secs"]}s'
     if job['state']=='cut off':
         return f'{name} was cut off, it began {age(job["at"])} and nothing is running now'

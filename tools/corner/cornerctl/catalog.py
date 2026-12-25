@@ -104,12 +104,14 @@ def _pieces(lines):
             prose.append(line.removeprefix('* ').removeprefix('- '))
 
 
-def modules(root):
+def modules(root, selected=None):
     """(name to import, path, parsed source) for every module of the shared engine."""
     base = root / 'engine'
     for path in _python(base):
         parts = path.relative_to(base).with_suffix('').parts
         name = '.'.join(parts[:-1] if parts[-1] == '__init__' else parts)
+        if selected is not None and name not in selected:
+            continue
         try:
             yield name, path, ast.parse(path.read_bytes())
         except (SyntaxError, ValueError):
@@ -241,6 +243,29 @@ def card(root, module, path, tree):
     return [f'{module} is {path.relative_to(root)}', *itself, *(_told(written, does) for _, written, does, _ in offers(tree))]
 
 
+HELPERS = {
+    'directions': 'when spoken',
+    'acting': 'MANNERS MOODS IDLES direction sights',
+    'business': 'GRIPS POSES RESTS pose shown places draw',
+    'ensemble.hands': 'SHAPES POINTS spec touching blend repose grip hand_axes',
+    'model': 'rx ry rz mix norm Mesh.at Mesh.box Mesh.ball Mesh.tube Mesh.quad Mesh.pack',
+}
+
+
+def helpers(root):
+    """Common staging calls on one page, with signatures and choices from the current engine."""
+    lines = ['Metres, Y up, +Z forward on a face. Rotations in degrees. Frames at 30 fps, ends exclusive.',
+             'corner help MODULE.py for all calls • corner help MODULE.NAME for source and examples']
+    for module, _, tree in modules(root, HELPERS):
+        selected = HELPERS[module].split()
+        calls = [written for name, written, _, _ in offers(tree) if name in selected]
+        lines.append(f'{module} • ' + ' • '.join(calls))
+    lines.extend(['In staging.pose after the edit resolves, f >= directions.when("line.offer.end-4")',
+                  'from ensemble import hands  # hands.grip(business.pose("M", f), "R") gives the right grip centre',
+                  'With a model.Mesh named m, m.box([0, .5, 0], [.2, .1, .3], "885533")'])
+    return lines
+
+
 def piece(root, module, path, name, node):
     """One function, class or constant: its source, or only its head when that is long, and films that use it."""
     begin = min([node.lineno, *(d.lineno for d in getattr(node, 'decorator_list', []))])
@@ -260,10 +285,12 @@ def piece(root, module, path, name, node):
 
 def named(root, topic):
     """The module, function or section that a topic names exactly, as lines, or None."""
+    if topic.casefold() == 'helpers':
+        return helpers(root)
     if topic.casefold() in ('directing', 'directing.md'):
         headings = [name for guide, name, _ in sections(root) if guide == 'DIRECTING.md']
         if headings:
-            return ['Use corner help "HEADING" for one section of DIRECTING.md',
+            return ['corner help helpers for staging calls • corner help "HEADING" for one section of DIRECTING.md',
                     *(' • '.join(headings[i:i+4]) for i in range(1, len(headings), 4))]
     for guide, heading, lines in sections(root):
         if topic.casefold() in (heading.casefold(), f'{guide}#{heading}'.casefold()):

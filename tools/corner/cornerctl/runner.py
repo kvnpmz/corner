@@ -11,10 +11,10 @@ import sys
 import time
 from pathlib import Path
 
-from . import progress
+from . import progress, resources
 from .config import TOOL_ROOT
 from .contract import Result
-from .errors import RefusedError, UsageError
+from .errors import FailError, RefusedError, UsageError
 from .util import human_bytes, utc_stamp
 
 MOVIE_ENTRY = ['sh', 'next/run', 'engine/render_cut.py']
@@ -53,7 +53,7 @@ def _mark_reported(job_file, job):
     if not job_file:
         return
     fresh = _read_json(job_file) or dict(job)
-    if fresh.get('status') == 'done' and not fresh.get('reported'):
+    if fresh.get('log') == job.get('log') and fresh.get('status') == 'done' and not fresh.get('reported'):
         fresh['reported'] = True
         try:
             _write_json(job_file, fresh)
@@ -286,17 +286,36 @@ from .jobs import resume as _resume_command, matches, identity, overtaken
 from . import recovery
 
 
-def _await(ctx, job_file, deadline, until, alive):
+def _wait_seconds(cfg, requested):
+    limits = cfg['limits']
+    seconds = limits['build_wait_seconds'] if requested is None else requested
+    maximum = limits['max_wait_seconds']
+    if type(seconds) is not int or seconds < 0:
+        raise UsageError('--wait must be zero or positive')
+    if type(maximum) is not int or seconds > maximum:
+        raise UsageError(f'--wait takes at most {maximum} seconds. The job goes on by itself, and the same command '
+                         'joins it again')
+    return seconds
+
+
+def _await(ctx, job_file, deadline, until, alive, initial):
     """The job's record once it is over, has reached a stage, or time is up.
 
     A person or agent at the terminal is told once when each stage begins.
     """
     told = {}
+    queued = None
     while True:
         job = _read_json(job_file)
-        if job and job.get('status') == 'done':
+        if not job or job.get('log') != initial.get('log'):
+            raise RefusedError('job record replaced while waiting', next_hint=f"corner status {initial['episode']} --brief")
+        if job.get('status') == 'done':
             return job
-        began = (job or {}).get('stages') or {}
+        if queued != job.get('waiting_for'):
+            queued = job.get('waiting_for')
+            if not (ctx.json_mode or ctx.quiet):
+                print(queued or 'Slot acquired, starting work', file=sys.stderr, flush=True)
+        began = job.get('stages') or {}
         if began != told:
             if not (ctx.json_mode or ctx.quiet):
                 print(progress.describe(progress.look(ctx.project_root, job)), file=sys.stderr, flush=True)
@@ -304,15 +323,19 @@ def _await(ctx, job_file, deadline, until, alive):
                     for warning in _picture_risks(job['episode'], _scan_log(job['log'])['digest']):
                         print(warning, file=sys.stderr, flush=True)
             told = began
-        if until in began or time.monotonic() >= deadline:
-            return job
         if not alive():
-            time.sleep(0.15)
-            return _read_json(job_file)
-        time.sleep(0.05)
+            final = _read_json(job_file) or {}
+            if final.get('log') == job['log'] and final.get('status') == 'done':
+                return final
+            raise FailError('job was cut off before reporting a result',
+                            next_hint=f"corner status {initial['episode']} --brief")
+        remaining = deadline - time.monotonic()
+        if until in began or remaining <= 0:
+            return job
+        time.sleep(min(remaining, 0.25 if not until else 0.1))
 
 
-def _going_on(ctx, episode, kind, mode, job, log_path, until, attached):
+def _going_on(ctx, episode, kind, mode, job, log_path, until, attached, detached, reader=None):
     """What a wait says when it ends before the job does."""
     root = ctx.project_root
     seen = progress.look(root, job)
@@ -321,8 +344,9 @@ def _going_on(ctx, episode, kind, mode, job, log_path, until, attached):
     summary = [f"{name} is running{' (attached)' if attached else ''}: {progress.describe(seen)}", f'log {log_path}']
     if log_path and kind in ('build', 'prepare'):
         summary.extend(_picture_risks(episode, _scan_log(log_path)['digest']))
-    following = [again, f'corner status {episode} --brief']
-    if until and until in (job.get('stages') or {}):
+    following = [reader or again, f'corner status {episode} --brief']
+    reached = until in (job.get('stages') or {})
+    if reached:
         movie = _artifacts(root, episode).keys() & {str(Layout(root).candidate.relative_to(root))}
         if until == 'movie' and 'candidate' in name and movie:
             following.insert(0, f'corner review {episode} --shot ID --sheet')
@@ -330,11 +354,34 @@ def _going_on(ctx, episode, kind, mode, job, log_path, until, attached):
         else:
             summary.append(f'NEXT {again} waits for the rest')
     else:
-        summary.append(f'NEXT {again} waits for the rest. It returns as soon as the job is over')
+        summary.append(f'NEXT {following[0]} waits for the rest. It returns as soon as the job is over')
     summary.append(f'corner stop {episode} ends it, if you already know what has to change')
-    return Result(cmd=kind, episode=episode, summary=summary, code=0, token='ok', log=str(log_path) if log_path else None,
+    accepted = detached or reached
+    return Result(cmd='direct' if reader else kind, episode=episode, summary=summary, code=0 if accepted else 5,
+                  token='ok' if accepted else 'running', log=str(log_path) if log_path else None,
                   extra_fields=[('state', 'running'), ('stage', seen['stage'] or 'start')], next=following,
-                  data=dict(progress=seen))
+                  data=dict(state='running', progress=seen))
+
+
+def await_audition(ctx, episode, wait_seconds, reader):
+    """Join an active audition as a reader. Never launch voices or consume the writer's result."""
+    seconds = _wait_seconds(ctx.cfg, wait_seconds)
+    folder = Path(ctx.cfg['limits']['lock_dir'])
+    record = folder / f'part{episode}.job.json'
+    lock = folder / f'part{episode}.lock'
+    job = _read_json(record) or _read_json(Layout(ctx.project_root).checks / 'cli' / RECORD)
+    if not (job and job.get('cwd') == str(ctx.project_root) and job.get('episode') == episode
+            and job.get('kind') == 'build' and job.get('mode', '').split()[:1] == ['voices']):
+        return
+    if job.get('status') == 'running':
+        if not record.is_file():
+            raise FailError('audition was cut off', next_hint=f'corner status {episode} --brief')
+        job = _await(ctx, record, time.monotonic() + seconds, None, lambda: _lock_held(lock), job)
+        if job.get('status') != 'done':
+            return _going_on(ctx, episode, 'build', job['mode'], job, job['log'], None, True, False, reader)
+    if job.get('exit_code') != 0:
+        raise FailError(f"audition did not finish successfully, see {job['log']}",
+                        next_hint=f'corner build {episode} voices')
 
 
 def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
@@ -361,16 +408,9 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                       next=[command[-1] if command else ''],
                       code=0)
 
-    max_wait = int(cfg['limits']['max_wait_seconds'])
-    if wait_seconds is None:
-        wait_seconds = int(cfg['limits']['build_wait_seconds'])
-    if detach:
-        wait_seconds = 0
-    if wait_seconds < 0:
-        raise UsageError('--wait must be zero or positive')
-    if wait_seconds > max_wait:
-        raise UsageError(f'--wait takes at most {max_wait} seconds. The job goes on by itself, and the same command '
-                         'joins it again')
+    detached = detach or wait_seconds == 0
+    wait_seconds = _wait_seconds(cfg, 0 if detach else wait_seconds)
+    allocation = resources.allocation(kind, mode, cfg['limits'])
 
     lock_dir = Path(cfg['limits']['lock_dir'])
     lock_dir.mkdir(parents=True, exist_ok=True)
@@ -426,10 +466,10 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                         f" (pid {holder})", next_hint=f"corner status {episode}")
                 log_path = job.get('log') or ''
                 return finish(job, log_path, True)
-            job = _await(ctx, job_file, time.monotonic() + wait_seconds, until, lambda: _lock_held(lock_path)) or job
+            job = _await(ctx, job_file, time.monotonic() + wait_seconds, until, lambda: _lock_held(lock_path), job)
             log_path = job.get('log') or ''
             if job.get('status') != 'done':
-                return _going_on(ctx, episode, kind, mode, job, log_path, until, True)
+                return _going_on(ctx, episode, kind, mode, job, log_path, until, True, detached)
             return finish(job, log_path, True)
 
         prior = _read_json(job_file)
@@ -468,7 +508,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
             '--job-file', str(job_file), '--record', str(record), '--event-file', str(event_file),
             '--log', str(log_path), '--cwd', str(project),
             '--episode', str(episode), '--kind', kind, '--mode=' + mode,
-            '--', *command,
+            *allocation, '--', *command,
         ]
         env = _build_env(cfg)
         out_handle = open(log_path, 'ab')
@@ -480,12 +520,10 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                 pass_fds=(fd,), close_fds=True)
         finally:
             out_handle.close()
-        os.lseek(fd, 0, os.SEEK_SET)
-
-        job = _await(ctx, job_file, time.monotonic() + wait_seconds, until, lambda: proc.poll() is None) or meta
+        job = _await(ctx, job_file, time.monotonic() + wait_seconds, until, lambda: proc.poll() is None, meta)
         if job.get('status') == 'done':
             return finish(job, str(log_path), False)
-        return _going_on(ctx, episode, kind, mode, job, log_path, until, False)
+        return _going_on(ctx, episode, kind, mode, job, log_path, until, False, detached)
     finally:
         if fd is not None:
             try:

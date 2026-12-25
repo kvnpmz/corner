@@ -26,7 +26,7 @@ The **fingerprint** is a 64-character code worked out from the file itself, call
 | Get scripts | Write new Corner episodes with me, following /workspace/corner/WRITING.md. |
 | Plan a film | Let's plan Part 26. |
 | Have it made | Make The Corner Part 26 from its brief. |
-| Change it | Continue Part 26 with these notes. *Your notes* |
+| Change it in a fresh chat | Continue Part 26 from `corner status 26 --resume --brief`. Make a new review copy and stop. *Your notes* |
 | Approve it | I approve Part 26 for release, SHA-256 *the full code* |
 
 `corner prompt plan 26` prints a ready-to-paste message for a new chat. `produce`, `iterate` and `release` work the same way. `corner prompt write` prints the one for a writing chat, with no number. The approval takes effect only when you send it in chat.

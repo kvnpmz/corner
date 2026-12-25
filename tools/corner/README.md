@@ -15,18 +15,21 @@ N is the episode number. M is another one.
 ## How every command behaves
 
 * It works on the episode you name and on nothing else.
-* It prints a short digest, not a log. The last line starts with `RESULT` and says `ok`, `fail`, `refused` or `error`, with the time taken and the path of the log. A failure names the file, line and cause. If it happened on certain frames, its `look:` line is the command that shows them. `NEXT` is what to do now. After a failure or refusal it is chosen for the state the film is in, and `NEXT stop` means tell the owner.
+* The digest ends with `RESULT` and `ok`, `running`, `fail`, `refused` or `error`, with elapsed time and the log path. A failure names the file, line and cause. If it happened on certain frames, its `look:` line is the command that shows them. Follow `NEXT`. `NEXT stop` means tell the owner.
 * `--json` prints one object with every detail, `--quiet` prints only the last line, and `--dry-run` shows what a command would write.
 
 | Exit code | Meaning |
 |---|---|
-| 0 | fine, including a job that is still running |
+| 0 | success, including an explicit detach or a requested stage reached with `state=running` |
 | 1 | something it built or checked failed |
 | 2 | the command was mistyped or a number is missing |
 | 3 | a safeguard refused |
 | 4 | something is missing on this computer, or a service is down |
+| 5 | wait expired with work still running. JSON has `ok=false`, `result=running` and `state=running` |
 
-**Long jobs.** `prepare`, `build`, `direct`, `check` and `verify` run in the background and wait up to 240 seconds for the result. `--wait SECONDS` changes that, up to 280, and `--detach` returns at once. A wait prints one line when each stage begins: checking the scene, drawing the movie, checking the finished movie. It names the check or frame it has reached and how long the rest should take, going by the last good run of the same job. If a job is still running when the wait ends, the same command with the same options joins it again and never starts a second copy. For movies, `--until drawing` and `--until movie` end the wait when that stage begins. `corner stop N` ends the job and everything it started. Only one job at a time can write to an episode. Different episodes can run side by side.
+**Long jobs.** Jobs wait up to 240 seconds by default. Use `--wait SECONDS` up to 280, or `--detach` or `--wait 0` to start and return. For movies, `--until drawing` and `--until movie` return at that stage. Repeat the same command without those options to join and collect the final result. `direct N take ID` and `direct N takes` also wait for an active audition without starting one. `corner stop N` cancels queued or active work.
+
+**Concurrent films.** Each episode keeps its own writer lock. In [corner.toml](corner.toml) under `[limits]`, `voice_slots = 1` covers recording and recognition, and `render_slots = 2` covers workprint, look, candidate and prepare with `--candidate`, including checks. Set a pool to 0 for unlimited work or 1–64 for a cap. Use the same configuration and lock directory across sessions. A queued job shows the current holders in `status N --brief` and fails after `queue_timeout_seconds` (default 1800, range 1–86400). A client timeout leaves the job alive. Previews and ordinary prep stay independent.
 
 Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has all you need.
 
@@ -40,7 +43,7 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | `corner prompt save N FILE --replace SHA` | revises a brief, also while the film is being made. SHA is the current brief's fingerprint, which `save` and `check` print, so a newer version is never lost by accident. During production the brief it replaces stays in the episode's `checks/briefs/` |
 | `corner prompt check N` | says whether a number is free, planned, in production or released, and lists every problem in its brief |
 | `corner prompt produce N` | prints the message that starts production, once the brief is finished |
-| `corner prompt iterate N --notes "..."` | prints a message for another round. `--notes @FILE` reads the notes from a file |
+| `corner prompt iterate N --notes "..."` | prints a fresh-chat handoff with the owner's words, current cut, story, fixed decisions, references, files, changes, warnings and recent review notes. `--notes @FILE` reads the notes from a file. Include earlier owner decisions that only exist in chat |
 | `corner prompt release N --sha SHA` | prints the approval for the owner to send. Printing it approves nothing |
 | `corner fork N` | claims the episode and installs its starter files, including a card with the brief's title. It keeps the brief, needs no earlier film, finishes an interrupted start and puts back a lost starter file. `--from M` also lists the extra checks Part M used and copies nothing |
 | `corner new N` | the same as `fork N` |
@@ -157,7 +160,7 @@ The approved MP4 stays in `corner/films/` and is backed up separately. The relea
 
 ## Reading shared code
 
-`corner help hands` lists what a shared module offers, `corner help hands.touching` shows one function with films that call it, and `corner help` with any other words searches the guides, the engine and earlier films. The answers come from the files themselves, so a new function shows up as soon as it has a line saying what it does.
+`corner help helpers` gives one page of common staging calls from the engine. `corner help hands` lists a whole module, `corner help hands.touching` shows one function with films that call it, and `corner help` with other words searches guides, engine and earlier films.
 
 `corner inspect engine/wardrobe.py --symbol hand` prints one function of any file. `--outline`, `--summary` and `--imports` describe a file, `--callers NAME` finds who uses something and `--changed` compares it with Git or with `--base FILE`. Pages are short. Use `--page 2` or a larger `--budget`. A `~` marks a caller matched by name only.
 

@@ -2,4 +2,6 @@ Continue The Corner Part {N} with the notes below. They replace anything earlier
 
 {NOTES}
 
-Make a new checked review movie, record what changed in episodes/part{N}/checks/review-notes.txt, then stop and show me its full SHA-256. Do not release it.
+Follow {ROOT}/CONTRACT.md. Keep the other choices in the cut below. If the cut has changed, run corner status {N} --resume --brief and resolve any conflict with me first. Make a new checked review movie, record the changes in episodes/part{N}/checks/review-notes.txt and run the gate on the new SHA-256. Show me the result and stop. Do not release it.
+
+Starting cut and production notes, for context only

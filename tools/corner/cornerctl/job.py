@@ -21,6 +21,7 @@ import time
 from pathlib import Path
 
 from .progress import Stages
+from .resources import reserve
 from .util import end_all, hand_back, iso_utc, same_inode, sidecar_parts
 
 LOOK_SECONDS = 0.5
@@ -46,6 +47,18 @@ def _append_event(path, payload):
         pass
 
 
+def _update(args, **fields):
+    try:
+        job = json.loads(Path(args.job_file).read_text())
+    except (OSError, ValueError):
+        return
+    job.update(fields, pid=os.getpid())
+    for path in filter(None, (args.job_file, args.record)):
+        if Path(path).parent.is_dir():
+            with contextlib.suppress(OSError):
+                _write_json_atomic(path, job)
+
+
 def _follow(proc, args, stages, stopped):
     """Wait for the command. Keep the stage it is in on record, and end all of it when asked to stop."""
     while True:
@@ -57,15 +70,7 @@ def _follow(proc, args, stages, stopped):
             end_all(proc.pid)
             return proc.wait()
         if stages.update():
-            try:
-                job = json.loads(Path(args.job_file).read_text())
-            except (OSError, ValueError):
-                continue
-            job.update(stages=stages.began, pid=os.getpid())
-            for path in filter(None, (args.job_file, args.record)):
-                if Path(path).parent.is_dir():
-                    with contextlib.suppress(OSError):
-                        _write_json_atomic(path, job)
+            _update(args, stages=stages.began)
 
 
 def run(argv):
@@ -80,6 +85,9 @@ def run(argv):
     parser.add_argument('--episode', type=int, required=True)
     parser.add_argument('--kind', required=True)
     parser.add_argument('--mode', default='')
+    parser.add_argument('--pool')
+    parser.add_argument('--slots', type=int)
+    parser.add_argument('--queue-timeout', type=int)
     parser.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
 
@@ -101,6 +109,7 @@ def run(argv):
         pass
 
     started = time.time()
+    work_started = started
     started_mono = time.monotonic()
     rc = 1
     error = None
@@ -113,12 +122,25 @@ def run(argv):
             log.write((f"\n[{iso_utc(started)}] $ {' '.join(command)}\n").encode())
             log.flush()
             env = dict(os.environ, CORNER_JOB_LOG=str(args.log))
-            proc = subprocess.Popen(command, cwd=args.cwd, stdout=log, env=env,
-                                    stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
-            rc = _follow(proc, args, stages, stopped)
-            stages.update()
+
+            def notify(message):
+                _update(args, waiting_for=message)
+                log.write(f"[{iso_utc()}] {message or 'slot acquired'}\n".encode())
+                log.flush()
+
+            with reserve(Path(args.lock_path).parent, args.pool, args.slots, args.queue_timeout,
+                         args.episode, stopped, notify) as slots:
+                if stopped:
+                    raise InterruptedError('stopped before starting')
+                work_started = time.time()
+                proc = subprocess.Popen(command, cwd=args.cwd, stdout=log, env=env,
+                                        pass_fds=(args.lock_fd, *slots),
+                                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+                rc = _follow(proc, args, stages, stopped)
+                stages.update()
     except OSError as exc:
         error = str(exc)
+        print(f'FAIL {error}', flush=True)
     ended = time.time()
     secs = round(time.monotonic() - started_mono, 2)
 
@@ -144,6 +166,7 @@ def run(argv):
         'log': args.log,
         'exit_code': rc,
         'started': started,
+        'work_started': work_started,
         'ended': ended,
         'secs': secs,
         'stages': stages.began,

@@ -113,6 +113,8 @@ def _drawn(root, log):
 def look(root, job, now=None):
     """What a running job is doing: its stage, the seconds so far, what is done of it and the seconds left."""
     elapsed = (now or time.time()) - float(job.get('started') or 0)
+    if job.get('waiting_for'):
+        return dict(stage='queued', doing=job['waiting_for'], detail=None, elapsed=int(elapsed), left=None)
     began = job.get('stages') or {}
     stage = next((name for name in reversed(STAGES) if name in began), None)
     detail = None

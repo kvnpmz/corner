@@ -182,7 +182,7 @@ def _agent_for(n, cfg):
     return summary, f'{sid[:8]} {thread_name}'.strip()
 
 
-def _detect(n, ctx):
+def _detect(n, ctx, *, with_agent=True):
     project = ctx.project_root
     layout = Layout(project)
     active = layout.number() == n
@@ -192,7 +192,7 @@ def _detect(n, ctx):
     candidate = out_part / 'candidate.mp4'
     sidecar = out_part / 'candidate.sha256'
 
-    agent, agent_label = _agent_for(n, ctx.cfg)
+    agent, agent_label = _agent_for(n, ctx.cfg) if with_agent else (None, 'not requested')
     procs = _processes_for(n, project)
 
     now = recovery.situation(ctx.cfg, project, n)
@@ -489,9 +489,9 @@ def _requirements(part):
     try:
         film = briefs.split(contracts.read(part/'PROMPT.md').decode(), 'the brief')[1]
     except (OSError, UnicodeError, CornerError):
-        return [], []
+        return {}
     sections = briefs.sections(film)
-    return sections.get('Fixed', '').splitlines(), sections.get('References', '').splitlines()
+    return {name.lower(): sections.get(name, '').splitlines() for name in ('Story', 'Fixed', 'References')}
 
 
 def _since(root, n):
@@ -526,26 +526,31 @@ def _warnings(root):
     return []
 
 
-def _resume(result, state, root, n, brief=False):
-    """Everything a session needs that has lost its memory, so that it opens files only to change them."""
-    part = state['part_dir']
+def resume_lines(root, n, part, now, sha, brief):
+    """Build the same episode-local context for a status request or a fresh revision chat."""
     if not part.is_dir() or part.resolve() != part:
-        return
-    names = ('PROMPT.md', 'SCRIPT.md', 'voices.json', 'approved.json', 'cues.json', 'staging.py',
+        return [], {}
+    names = ('PROMPT.md', 'EPISODE.md', 'SCRIPT.md', 'voices.json', 'approved.json', 'cues.json', 'staging.py',
              'blocking.py', 'mix.py', 'craft.py', 'prepared.json', 'work/early/night/workprint.mp4',
-             'checks/review-notes.txt')
+             'candidate.mp4', 'checks/review-packet.md', 'checks/review-notes.txt')
     files = [s for s in names if (part/s).is_file() and (part/s).resolve() == part/s]
-    fixed, references = _requirements(part)
-    info = dict(folder=str(part), files=files, fixed=fixed, references=references)
+    requirements = _requirements(part)
+    info = dict(folder=str(part), files=files, candidate_sha256=sha, fixed=[], references=[])
+    info.update(requirements)
     lines = [str(part) + ' • ' + ', '.join(files)]
-    if state['candidate_sha']:
-        lines.append(f"Candidate SHA-256 • {state['candidate_sha']}")
+    if sha:
+        lines.append(f"Candidate SHA-256 • {sha}")
     if not brief and (part/'contract.toml').is_file() and part.parent == root/'episodes':
         lines.append(f'Live map • python3 -B repo_map.py {n}')
-    for title, entries in [('Fixed in the brief • later owner notes take precedence', fixed),
-                           ('References in the brief', references)]:
+    if not requirements:
+        lines.append('No readable brief here. Recover the owner’s decisions before changing the film.')
+    for title, entries in [('Story', requirements.get('story')),
+                           ('Fixed in the brief • later owner notes take precedence', requirements.get('fixed')),
+                           ('References in the brief', requirements.get('references'))]:
         if entries:
             lines.append(title)
+            if title == 'Story':
+                entries = [' '.join(entries)]
             if len(entries) > 16 or sum(map(len, entries)) > 3200:
                 lines.append(f'  See PROMPT.md or --json for all {len(entries)} lines')
             else:
@@ -567,14 +572,13 @@ def _resume(result, state, root, n, brief=False):
                 board = data
                 info['shots'] = [s['id'] for s in data['shots']]
                 lines.append('Shots • ' + ', '.join(f"{s['id']} {s['start']}-{s['end'] - 1}" for s in data['shots']))
-            elif state['candidate_sha'] and data['sha256'] == state['candidate_sha']:
+            elif sha and data['sha256'] == sha:
                 rows = flagged(data, board['frames'])
                 info['inspect'] = [row['id'] for row in rows]
                 if rows:
                     lines.append(f'corner review {n} --speech --listen • ' + ', '.join(map(because, rows))[:200])
         except (ValueError, KeyError, TypeError, OSError, CornerError):
             lines.append(f'Unreadable {path.name}')
-    now = state['now']
     if now['approved']:
         info['approved'] = now['approved']
         lines.append(f'Approved by the owner • {now["approved"]}')
@@ -592,34 +596,38 @@ def _resume(result, state, root, n, brief=False):
             info['rounds'] = len(rounds)
             lines.append(f'On record • {attempts.count(len(rounds))}, corner evidence {n} --history lists them')
     if 'checks/review-notes.txt' in files:
-        about, text = _notes((part/'checks/review-notes.txt').read_text(errors='replace'), state['candidate_sha'])
+        about, text = _notes((part/'checks/review-notes.txt').read_text(errors='replace'), sha)
         info['notes_tail'] = ' '.join(text[-1200:].split())
+        if len(text) > 1200:
+            about += ' (last 1200 characters)'
         lines.append(f'{about} • {info["notes_tail"]}')
-    if dialogue is not None and len(result.summary) + len(lines) >= RESUME_LINES:
+    if dialogue is not None and len(lines) + 4 >= RESUME_LINES:
         # Keep the recent changes, warnings, notes and NEXT even with a long script.
         lines[dialogue:dialogue + 1 + len(info['lines'])] = ['Locked dialogue and frames in --json']
-    result.summary[-1:-1] = lines
-    result.data['resume'] = info
-    result.max_lines = RESUME_LINES
+    return lines, info
 
 
 def run(args, ctx):
     n = episode_to_analyse(ctx.project_root, args.episode)
-    state = _detect(n, ctx)
+    with_agent = not (args.resume and args.brief)
+    state = _detect(n, ctx, with_agent=with_agent)
     if args.watch and args.watch > 0:
         start = time.monotonic()
 
         def moment():
             job = state['now']['job'] or {}
-            return state['stage'], job.get('state'), list(job.get('stages') or ())
+            return state['stage'], job.get('state'), job.get('waiting_for'), list(job.get('stages') or ())
 
         first = moment()
         while time.monotonic() - start < args.watch and moment() == first:
             time.sleep(min(2.0, max(0.1, args.watch - (time.monotonic() - start))))
-            state = _detect(n, ctx)
+            state = _detect(n, ctx, with_agent=with_agent)
     result = _brief(n, ctx, state) if args.brief or args.resume else _render(n, ctx, state)
     if args.resume:
-        _resume(result, state, ctx.project_root, n, args.brief)
+        lines, info = resume_lines(ctx.project_root, n, state['part_dir'], state['now'], state['candidate_sha'], args.brief)
+        result.summary[-1:-1] = lines
+        result.data['resume'] = info
+        result.max_lines = RESUME_LINES
     proc = subprocess.run(['git','for-each-ref','--format=%(refname:short) %(objectname)',
                            f'refs/corner/part{n}/'],cwd=ctx.project_root,capture_output=True,text=True)
     if proc.returncode==0 and proc.stdout.strip():

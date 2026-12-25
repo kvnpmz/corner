@@ -122,6 +122,16 @@ class CatalogTest(unittest.TestCase):
 
 
 class LiveCatalogTest(unittest.TestCase):
+    def test_staging_page_uses_live_signatures_and_choices(self):
+        lines = catalog.look_up(ROOT, {}, 'helpers')
+        self.assertLess(len('\n'.join(lines)), 2500)
+        for module, names in catalog.HELPERS.items():
+            line = next(line for line in lines if line.startswith(module + ' • '))
+            for name in names.split():
+                self.assertIn(' • ' + name, line)
+        self.assertIn('spec(wrist, guide, fwd, palm, shape=', '\n'.join(lines))
+        self.assertIn('GRIPS: touch', '\n'.join(lines))
+
     def test_every_documented_question_has_an_answer(self):
         for command, _ in COMMANDS['help'].EXAMPLES:
             topic = ' '.join(w for w in shlex.split(command)[2:] if not w.startswith('-'))

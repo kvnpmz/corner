@@ -66,6 +66,8 @@ def rehearse(folder, n, rebuilt=None):
                 raise RuntimeError(proc.stderr)
             info = json.loads(proc.stdout)
             print(*info["summary"], sep="\n", flush=True)
+            if proc.returncode == 5 and info.get("result") == "running":
+                continue
             if proc.returncode:
                 if info.get("log"):
                     print(Path(info["log"]).read_text()[-2000:])
