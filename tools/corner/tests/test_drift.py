@@ -399,7 +399,7 @@ mix.design(session)
 assert all(session.stems[k].std() > 0 for k in ("atmosphere", "foley"))
 assert set(scene["actors"]) == set(registry._registered) == set(roster.order), roster.order
 assert len(staging.stop().pack())
-assert all(callable(getattr(staging, k)) for k in ("stage", "prepare", "draw", "fit", "details"))
+assert all(callable(getattr(staging, k)) for k in ("stage", "prepare", "draw"))
 print(json.dumps(dict(frames=board["frames"], shots=[s["id"] for s in board["shots"]], cameras=len(cameras),
                       rows=len(moves["actors"]["M"]), lines=[e["text"] for e in events])))
 '''

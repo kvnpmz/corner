@@ -336,7 +336,7 @@ from pathlib import Path
 
 import look
 import play
-from ensemble import men, tux
+from ensemble import men
 from model import Mesh
 
 palette = men    # keeps the painted character maps between renders
@@ -355,16 +355,6 @@ def stop():
     m.quad([[-4, 0, -2], [4, 0, -2], [4, 4, -2], [-4, 4, -2]], "c99a6b", "plaster", (5, 3))
     m.box([0, 0.41, -0.08], [1.5, 0.06, 0.45], "6d4630", "elm")
     return m
-
-
-def fit(k, man):
-    if k == "G":
-        man.design.update(crown=None, tie=None)
-
-
-def details(k, batch, pose):
-    if k == "M":
-        tux.earpiece(batch, pose)
 
 
 def stage(width, samples):
@@ -399,8 +389,8 @@ The player builds the visible actors on several processor cores and hands them t
 | `stage`, `draw` | set up once, and draw a frame. Every film needs both |
 | `prepare(f, batch_type)` | build everything that moves: the people, and any props as extra layers |
 | `pose(k, f)` | solve hands, feet and seats for one actor |
-| `fit(k, man)` | change an actor's design once. Gus's original outfit has a crown and a tie, which recent films take off |
-| `details(k, batch, pose)` | add something worn or held, such as an earpiece |
+| `fit(k, man)` | change an actor's design once |
+| `details(k, batch, pose)` | add something worn or held |
 
 A layer is a dictionary with `mesh` (a packed `Mesh`) or `draws` (already uploaded), plus optional `bind` for maps and `uniforms` for the shader. `play.cut[f]` is the current shot, `play.lenses[f]` its camera and `play.events` the spoken lines. Don't retime shots or move cameras in staging. Change `cues.json` instead.
 
@@ -435,7 +425,7 @@ def design(session):
 
 * `session.add(stem, samples, line=, frame=, offset=, db=, pan=, fade=)` places a mono sound. With `line`, time counts from the start of that line. Without it, time counts from the start of the film. `frame` and `offset` add frames and samples. `directions.when("cue.offer.peak")` gives the frame of any time in the scene file, so a sound can follow a gesture.
 * The stems are `dialogue`, `atmosphere`, `foley` and `music`. Only voices go in `dialogue`. Put echoes and tails in `atmosphere`.
-* The owner's music stays in `audio/music/`. Read it from there, as in `sound.raw("audio/music/neon_drive_bed.wav")`, without copying it into your episode. Corner notes which file the film uses.
+* The owner's music stays in `audio/music/`. Read it from there, as in `sound.raw("audio/music/neon_drive.wav")`, without copying it into your episode. Corner notes which file the film uses.
 * `session.events` holds the lines, `session.times` their start in seconds and `session.stems` the raw stereo arrays.
 * Optional functions: `levels(event)` changes a line's `db`, `pan` or `fade`, `process(event, x)` treats its sound without changing its length, and `reflection(session, event, x)` adds the room's answer to it. `GAIN` sets the level going into the final limiter.
 
@@ -551,7 +541,7 @@ If you declare a crossing for a held prop, give it a small grip depth instead of
 # Part 26 • The Corner • Late Bus
 Story • Two men wait so long for a bus that they move in. Then they hear that the stop has moved.
 Cast • Marv (M, Pocket jean), Gus (G, Pocket javert) and the driver (D, Phonon Delia, heard only).
-Wardrobe • Marv wears his midnight-blue tuxedo and earpiece. Gus wears plum check over cream.
+Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white for Gus.
 Ending • Neither man gets up.
 Setting • A bus stop at dusk. Original score "Four Minutes".
 ```
@@ -564,13 +554,14 @@ These live in `engine/` and are safe to use from any episode. `corner help pink_
 
 | Piece | How to use it |
 |---|---|
-| **Marv's midnight-blue tuxedo** | `CAST = {"M": tux}` from `ensemble`. `tux.earpiece(batch, pose)` adds the earpiece in `staging.details` |
-| **Printed shirts** | `from ensemble import shirts`. Use `shirts.fit(key, man)`, `scope.plain("jersey"+key, shirts.artwork(key))` and `shirts.printed(key, pose, packed)` after any tag shifts. Adjust `width` and `offset` for the print. Append `shirts.FABRIC` after `actors.glsl` and handle `id == -23` with `c = printedShirt(); return 2;` in the episode shader. Add the room's light before returning |
+| **The series shirts** | Nothing to write. Marv and Gus arrive in them, and Marv with his coiled earpiece. For other words, `from ensemble import shirts` and call `scope.plain(key + "front", shirts.artwork(key, "OTHER\nWORDS"))` after `men.upload(scope)` |
+| **Other clothes**, when the owner asks | Name the man in `craft.CAST`: `tux` for Marv's midnight-blue tuxedo, or `marv` and `gus` for their old suits, all from `ensemble`. You then dress him yourself. `staging.fit` takes off a suit's crown and tie, and `tux.earpiece(batch, pose)` in `staging.details` adds the earpiece |
+| **A shirt of your own** | For another colour or a moved print, name the man in `craft.CAST` as above, then use `shirts.fit(key, man)`, `scope.plain("jersey"+key, image)` and `shirts.printed(key, pose, packed)` after any tag shifts, with its `width` and `offset`. Your shader paints material -23. For black and white cloth, append `shirts.FABRIC` after `actors.glsl` and use `c = printedShirt(); return 2;` |
 | **Hands you solve yourself** | `ensemble.hands` has named shapes: `rest`, `loose`, `flat`, `two`, `pinch`, `hold`, `cup`, `type`, `offer`, `wheel`, `lap` and `fist`. `touching` aims a fingertip at a point, `repose` re-solves the arm, `grip` tells you where the hand really ended up and `wrap` keeps skin outside a handle |
 | **Sitting at a table** | `sit` and `surfaces` in `cues.json` do it. For a pose you solve yourself, call `ensemble.furniture.around(pose, tables, seat)`, with a `Surface(x, z, width, depth, height, turn)` for each, before the actor is built |
 | **The pink coupe** | put `{"pink_coupe": "v1"}` in `assets.json` and import `pink_coupe`. In `stage`, use `samplers=pink_coupe.SAMPLERS` and `episode=pink_coupe.shader()`, which paints the men too, and add `pink_coupe.upload(scope)`. `Controls` steers, rolls and opens the doors. `through_glass(..., readback=readback)` draws people behind the windscreen |
 | **Riding in it** | `pink_coupe.fittings.ride(frame, driver=True)` seats a live actor with hands on the wheel. `belt`, `wipers` and `ticket` add the fittings. Draw the car with `cast=""` |
-| **Marv's pistol** | `marv_pistol` is a painted close-up. `pistol_aim.place` points it, and `check_insert` proves that the line of fire is clear |
+| **Marv's pistol** | `marv_pistol` is a painted close-up and `marv_pistol.SOUND` its shot. The firing take has the tuxedo sleeve built in, so with a shirt draw `asset=marv_pistol.PROP`. `pistol_aim.place` points it, and `check_insert` proves that the line of fire is clear |
 | **Footsteps** | `footsteps.contacts({"G": play.curves["G"][:, play.columns.index("walk")]})` finds the landing frames, and `footsteps.shoe(rng, actor)` makes one step. Give `frequency` in Hz for a new actor |
 | **People and traffic** | `street_life.upload(scope)`, then `walker(...)`, or `place(mesh, vehicle(kind, i), at)` with a tram, truck, van or car. `crowd` counts who is really visible |
 | **Proving things don't touch** | `mesh_checks.separate(a, b, frame, label)` in a test. It reports how deep a crossing goes |
@@ -592,10 +583,10 @@ Put a module in `characters/` and name it in `craft.CAST` before you generate vo
 Someone who is only heard still needs an entry. Borrow an existing one in `craft.py` and give it a number of its own. This is the driver from the examples above:
 
 ```python
-from ensemble import men, tux, women
+from ensemble import men, women
 
 men.SEED.setdefault("D", 1806)
-CAST = {"M": tux, "D": women}
+CAST = {"D": women}
 ```
 
 After designing a face, check it in motion and in the film's own light, not only in a still.

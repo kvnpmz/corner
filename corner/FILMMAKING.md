@@ -16,14 +16,26 @@ Tell one complete comic story for a phone held upright. It has to make sense to 
 
 Two people carry the series.
 
-* **Marv** usually wears a midnight-blue tuxedo and an earpiece. He is proud, careful with money, and treats every small problem as an operation. He tends to talk himself into the trouble.
-* **Gus** usually wears plum check over cream. He is calm, sees everything and says little. He often has the line that undoes Marv, and he never behaves as if he has said something funny.
+* **Marv** is proud, careful with money, and treats every small problem as an operation. He tends to talk himself into the trouble.
+* **Gus** is calm, sees everything and says little. He often has the line that undoes Marv, and he never behaves as if he has said something funny.
 
 Neither of them is stupid. Each has a sensible reason for what he is doing, even when it is absurd.
+
+Their NO PLANS TODAY shirts, black for Marv and white for Gus, are [part of who they are](CONTRACT.md#the-film). Corner [dresses them for you](DIRECTING.md#ready-made-pieces).
 
 The tone is an ordinary problem played completely straight: a bus that smells of eggs, an argument by text message, a sofa stuck in a doorway. Nobody winks at the audience or plays for a laugh. The comedy comes from how seriously they take it. The owner prefers grounded, everyday setups to surreal turns or spy mythology, and enjoys implied innuendo and mild swearing.
 
 Keep it safe for YouTube and TikTok. Suggest things and let the audience finish the thought. In earlier films that meant a pistol fired at an egg in the air and never at a person, and a cut before any clothes came off.
+
+### Things that come back
+
+The owner likes these to turn up often. Use them where they help the story. No film has to have them, and a fresh idea comes first.
+
+* **The pink coupe.**
+* **Comic gunfire**, where it makes the situation or the punchline funnier.
+* **The owner's music**, `audio/music/neon_drive.wav` or `audio/music/skyline_car.mp3`, on a radio or quietly under the scene, with every line still clear.
+
+The coupe and Marv's pistol are [ready-made](DIRECTING.md#ready-made-pieces).
 
 ## Find the film before you build it
 

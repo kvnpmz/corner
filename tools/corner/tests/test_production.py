@@ -221,6 +221,40 @@ class Cast(unittest.TestCase):
         self.assertGreater(small['jerseyM'][0, 6], 1.)
         np.testing.assert_array_equal(front, packed['Mfront'])
 
+    def test_series_shirts_are_worn_from_part_32_unless_the_film_dresses_the_man(self):
+        import ensemble
+        import registry
+        from ensemble import men, perform, shirts, tux
+        from model import Mesh
+
+        def register(number, custom):
+            with patch.object(ensemble, "current", return_value=Path(f"episodes/part{number}")):
+                registry._registered.clear()
+                ensemble.register(dict.fromkeys("MG"), custom)
+            return {k: registry.lookup(k) for k in "MG"}
+
+        def shirted(people):
+            return {k for k, man in people.items() if isinstance(man.module, shirts.Shirted)}
+
+        with contextlib.chdir(ENGINE.parent), patch.dict(registry._registered), \
+                patch.dict(men.LIBRARY, clear=True), patch.dict(men.PLAIN, clear=True):
+            self.assertEqual(shirted(register(31, {})), set())
+            self.assertEqual(shirted(register(32, {"M": tux})), {"G"})
+            people = register(32, {})
+            self.assertEqual(shirted(people), {"M", "G"})
+            for k, material in (("M", shirts.BLACK), ("G", shirts.WHITE)):
+                man = people[k].cast(k, people[k].paint(k))
+                self.assertIsNone(man.design["tie"])
+                np.testing.assert_array_equal(men.PLAIN[k + "front"], shirts.artwork(k))
+                pose, mesh = people[k].pose(perform.row(y=.94, seat=0), 0), Mesh()
+                people[k].build(mesh, man, pose)
+                people[k].dress(mesh, man, pose)
+                self.assertEqual({float(v) for part in mesh.batches[k + "front"] for v in part[:, 11]}, {material})
+                if k == "M":
+                    wired = len(mesh.pack()["metal"])
+                    tux.earpiece(mesh, pose)
+                    self.assertEqual(len(mesh.pack()["metal"]), wired)
+
     def test_all_default_dressed_rigs(self):
         check = """
 import sys

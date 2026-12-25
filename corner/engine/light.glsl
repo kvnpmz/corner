@@ -111,6 +111,17 @@ vec3 face(vec3 base,vec3 rest) {
     return mix(tone,skinTint,throat);
 }
 
+// The printed cotton of Marv's and Gus's series shirts. `tex` holds the artwork, col.x how far a
+// point stands in front of the chest and col.z the jacket's own shade. See ensemble/shirts.py.
+vec3 seriesShirt(bool black) {
+    vec3 ink=texture(tex,clamp(uv,.003,.997)).rgb;
+    vec3 base=black?vec3(.112,.108,.134):vec3(.948,.947,.916);
+    float weave=mapAt(cloth,col.xy*2.3).r;
+    float folds=.976+.042*cos(uv.y*36.+cos(uv.x*4.)*4.)+.016*sin(uv.y*115.+uv.x*12.);
+    return mix(base,ink,step(.0,col.x))*(.64+.36*weave)*folds*clamp(col.z,.46,1.15)
+           *(black?1.16:1.13);
+}
+
 // An episode may paint materials of its own: tags of 10 and above, or -10 and below.  look.py
 // puts its source here and defines EPISODE.  It supplies
 //     int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc)
@@ -166,6 +177,8 @@ void main() {
     }
     vec3 loc = pos;
     if(cabin!=0) loc = pos-anchor+vec3(-.026,.278,-.146);
+    // The default series shirts, black -901 and white -902, take the cloth light in every film.
+    if(id==-901 || id==-902) {c=seriesShirt(id==-901);id=2;}
 #ifdef EPISODE
     if(id<=-10){id=episode(id,c,n,v,loc);if(id<0){result=c;return;}}
 #endif

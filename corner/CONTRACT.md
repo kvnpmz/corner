@@ -10,7 +10,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 
 * **One complete story.** Nobody needs to have seen another Corner film to enjoy it, and it doesn't have to lead to one.
 * **Every film must run 50–60 seconds.** At 30 frames a second that means 1,500–1,800 frames, including both limits. Corner rejects a shorter or longer film when it assembles the edit and when it checks the movie.
-* **Marv and Gus stay themselves.** They keep their faces, their personalities and their voices. Marv's voice is Pocket TTS `jean` and Gus's is `javert`. The filmmaking agent picks an English Phonon voice for each other speaker in that film.
+* **Marv and Gus stay themselves.** They keep their faces, eyes, personalities, voices and clothes. Marv wears a black NO PLANS TODAY shirt and his earpiece, and Gus wears a white one, unless the owner asks for other clothes. Marv's voice is Pocket TTS `jean` and Gus's is `javert`. The filmmaking agent picks an English Phonon voice for each other speaker in that film.
 * **It looks like The Corner.** People, places and props share one hand-painted finish, described under [the look](FILMMAKING.md#the-look). Only the owner can approve a change to the series look.
 * **Original material.** The filmmaking agent may study reference films, faces, recordings and songs for technique but must keep them out of the movie. Music is an original score or a track the owner supplied.
 * **Safe to post.** It can go on YouTube and TikTok without trouble.
