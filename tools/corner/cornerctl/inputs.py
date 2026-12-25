@@ -8,7 +8,7 @@ from .repository import git_command
 
 
 TELLING = {*(f'commands/{name}.py' for name in ('metrics', 'inspect', 'status', 'stop', 'doctor', 'help')),
-           'catalog.py', 'progress.py', 'looks.py', 'measure.py'}
+           'catalog.py', 'progress.py', 'looks.py', 'measure.py', 'audit.py', 'auditreport.py'}
 
 
 def tooling():

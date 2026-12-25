@@ -125,6 +125,36 @@ def first_human_text(entry):
     return ''
 
 
+def openings(conn, cutoff):
+    """Every session since the cutoff with its name and the first thing a person wrote in it."""
+    for sid, name in conn.execute('select id, name from sessions where created_at >= ? order by created_at', (cutoff,)).fetchall():
+        rows = conn.execute("select content_json from messages where session_id=? and role='user' order by id", (sid,))
+        yield sid, name or '', next((text for content, in rows for text in human_texts(content)), '')
+
+
+def backends(conn, session_id):
+    """The backend threads behind a session's replies, oldest first, as (provider, thread id)."""
+    return [row[:2] for row in conn.execute(
+        "select json_extract(metadata_json, '$.inference.provider'), "
+        "json_extract(metadata_json, '$.inference.providerSessionId'), min(id) from messages "
+        "where session_id=? and role='assistant' and metadata_json like '%providerSessionId%' "
+        'group by 1, 2 order by 3', (session_id,)) if row[1]]
+
+
+def spending(conn, session_ids, start, end):
+    """The owner's messages, Goose's own cost estimate and the models of some sessions between two moments."""
+    said, cost, models = 0, 0.0, set()
+    for sid in session_ids:
+        said += sum(bool(human_texts(content)) for content, in conn.execute(
+            "select content_json from messages where session_id=? and role='user' "
+            'and created_timestamp between ? and ?', (sid, start, end)))
+        for model, price in conn.execute('select model, cost from usage_ledger where session_id=? '
+                                         'and created_timestamp between ? and ?', (sid, start, end)):
+            cost += price or 0
+            models |= {model} - {None}
+    return said, cost, sorted(models)
+
+
 def astra_cost(conn, session_ids):
     if not session_ids:
         return 0.0

@@ -2,6 +2,8 @@
 
 These are optional comparisons for [maintenance](../MAINTENANCE.md) and for a change you want to measure. A film doesn't need them. Work from `/workspace/corner`. The numbers come from [Part 15](BASELINE.md), and a passing measurement never approves a movie.
 
+The `AUDIT` files beside this page look back at batches of finished films. [Auditing a batch](../AUDITING.md) says how they are made, and [the film crew baseline](CREW-BASELINE.md) how much of each film since Part 26 had to be programmed.
+
 ## Check the Part 15 lighting change
 
 ```sh

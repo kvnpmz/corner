@@ -8,6 +8,7 @@ import os
 import re
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace as Row
 
 POLL_RE = re.compile(
     r"""load\(['"]poll['"]\)|tail -\d+ out/|write_stdin|yield_time_ms":\s*\d{4,}""",
@@ -331,3 +332,72 @@ def summarize(path, cache_dir=None):
         except OSError:
             pass
     return summary
+
+
+def thread():
+    """An empty thread for trace() to fill. Both backends use the same fields."""
+    return Row(rounds=[], calls=[], steps=[], shells=[], patches=[], folds=[], notes=[], asks=[], meter=[])
+
+
+def trace(path):
+    """One thread in full and in order, for an audit: rounds, calls, model steps, shell commands, patches, compactions
+    (folds), progress notes and the owner's messages (asks). Times are epoch seconds. `think` runs from the result
+    before a call to the call itself, `round` counts from one."""
+    out, pending, named, last = thread(), [], {}, None
+    with open(path, errors='replace') as stream:
+        for line in stream:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            p, t = row.get('payload') or {}, _dt(row.get('timestamp'))
+            kind, here = p.get('type', row.get('type')), len(out.rounds)
+            if kind == 'task_started':
+                out.rounds.append(Row(a=t, b=None, secs=None, reply=''))
+                last, pending = t, []
+            elif kind in ('task_complete', 'turn_aborted') and here:
+                ms, turn = p.get('duration_ms'), out.rounds[-1]
+                turn.b, turn.secs = t, ms / 1000 if ms else t - turn.a
+                turn.reply = p.get('last_agent_message') or ''
+            elif kind == 'item_completed':
+                item = p.get('item') or {}
+                a, b = ((p.get(k) or 0) / 1000 or t for k in ('started_at_ms', 'completed_at_ms'))
+                if item.get('type') == 'ContextCompaction':
+                    out.folds.append(Row(a=a, b=b, round=here))
+                elif item.get('type') == 'CommandExecution':
+                    out.shells.append(Row(a=a, b=b, round=here, cmd=item['command'][-1], rc=item.get('exit_code'),
+                                          out=item.get('aggregated_output') or ''))
+                elif item.get('type') == 'FileChange':
+                    out.patches.append(Row(a=a, b=b, round=here, files=item.get('changes') or {},
+                                           ok=item.get('status') == 'completed'))
+                elif item.get('type') == 'UserMessage':
+                    out.asks.append(Row(t=t, round=here, text=''.join(
+                        c.get('text', '') for c in item.get('content', []) if isinstance(c, dict))))
+            elif kind in ('custom_tool_call', 'function_call'):
+                call = Row(a=t, b=None, think=t - (last or t), wait=0, round=here, name=p.get('name') or '',
+                           src=p.get('input') or p.get('arguments') or '', out='', images=0, step=None)
+                out.calls.append(call)
+                pending.append(call)
+                named[p.get('call_id')] = call
+            elif kind in ('custom_tool_call_output', 'function_call_output') and p.get('call_id') in named:
+                call, body = named[p['call_id']], p.get('output') or ''
+                call.b, call.wait, last = t, t - call.a, t
+                parts = [] if isinstance(body, str) else [c for c in body if isinstance(c, dict)]
+                call.out = body if isinstance(body, str) else '\n'.join(c.get('text') or '' for c in parts)
+                call.images = sum(c.get('type') == 'input_image' for c in parts)
+            elif kind == 'message' and p.get('role') == 'assistant' and p.get('phase') == 'commentary':
+                out.notes.append(Row(t=t, round=here, text=' '.join(c.get('text') or '' for c in p.get('content') or [])))
+            elif kind == 'token_count' and (p.get('rate_limits') or {}).get('primary'):
+                out.meter.append((t, p['rate_limits']['primary'].get('used_percent')))
+            elif kind == 'token_usage_record':
+                use = p.get('usage') or {}
+                step = Row(t=t, round=here, calls=pending, input=use.get('input_tokens') or 0,
+                           cached=use.get('cached_input_tokens') or 0, output=use.get('output_tokens') or 0,
+                           reasoning=use.get('reasoning_output_tokens') or 0)
+                for call in pending:
+                    call.step = step
+                out.steps.append(step)
+                pending = []
+    for step in out.steps:
+        step.kind = 'call' if step.calls else 'fold' if any(abs(f.b - step.t) < .5 for f in out.folds) else 'final'
+    return out

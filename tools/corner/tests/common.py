@@ -179,7 +179,7 @@ store = "{self.tmp / 'listening'}"
 
     def make_goose_db(self, sessions, messages):
         """sessions: list of (id, name, created_at, updated_at);
-        messages: list of (session_id, role, content_json, created_timestamp)."""
+        messages: list of (session_id, role, content_json, created_timestamp), then the backend thread if there is one."""
         db = sqlite3.connect(self.tmp / 'goose.db')
         db.execute('create table sessions (id text primary key, name text, '
                    'created_at text, updated_at text)')
@@ -194,10 +194,11 @@ store = "{self.tmp / 'listening'}"
                    'cost_source text, is_compaction integer)')
         for row in sessions:
             db.execute('insert into sessions values (?,?,?,?)', row)
-        for sid, role, content_json, ts in messages:
+        for sid, role, content_json, ts, *thread in messages:
+            link = json.dumps({'inference': {'provider': 'codex-acp', 'providerSessionId': thread[0]}}) if thread else None
             db.execute('insert into messages (message_id, session_id, role, '
-                       'content_json, created_timestamp) values (?,?,?,?,?)',
-                       (None, sid, role, content_json, ts))
+                       'content_json, created_timestamp, metadata_json) values (?,?,?,?,?,?)',
+                       (None, sid, role, content_json, ts, link))
         db.commit()
         db.close()
         return self.tmp / 'goose.db'

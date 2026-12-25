@@ -2,8 +2,9 @@
 import collections
 import json
 from pathlib import Path
+from types import SimpleNamespace as Row
 
-from .codex import _dt, read_command
+from .codex import _dt, read_command, thread
 
 
 def records(path):
@@ -140,3 +141,74 @@ def summarize(path, seen=None):
                 tool_calls=dict(collections.Counter(name for name, _ in tools.values())),
                 read_calls=sum(flag for _, flag in tools.values()), read_bytes=read_bytes,
                 read_tokens=sum(inputs.get(mid, 0) for mid in triggered), poll_calls=0, poll_tokens=0)
+
+
+def trace(path, seen=None):
+    """The same full thread as codex.trace. A step is one assistant message, however many tools it starts at once.
+    `seen` holds message ids already counted in an earlier transcript of the same film."""
+    seen = set() if seen is None else seen
+    out, steps, named, last = thread(), {}, {}, None
+    for row in records(path):
+        t = _dt(row.get('timestamp'))
+        if t is None:
+            continue
+        msg, here = row.get('message') or {}, len(out.rounds)
+        blocks = msg.get('content') if isinstance(msg.get('content'), list) else []
+        if row.get('subtype') == 'compact_boundary':
+            secs = ((row.get('compactMetadata') or {}).get('durationMs') or 0) / 1000
+            out.folds.append(Row(a=t - secs, b=t, round=here))
+        elif row['type'] == 'user':
+            text = prompt(row)
+            alarm, turn = text.startswith('<task-notification>'), out.rounds[-1] if out.rounds else None
+            if alarm and turn and (turn.b is None or t - turn.b < 900):
+                turn.b = None
+            elif text:
+                if turn and turn.b is None:
+                    turn.b = last
+                out.rounds.append(Row(a=t, b=None, secs=None, reply=''))
+                if not alarm:
+                    out.asks.append(Row(t=t, round=here + 1, text=text))
+            last = t if text else last
+            for block in blocks:
+                call = named.get(block.get('tool_use_id'))
+                if not call:
+                    continue
+                call.b, call.wait, last = t, t - call.a, t
+                call.out = text_of(block.get('content'))
+                call.images = sum(isinstance(c, dict) and c.get('type') == 'image' for c in block.get('content') or ())
+                if call.name == 'Bash':
+                    out.shells.append(Row(a=call.a, b=t, round=call.round, cmd=call.args.get('command') or '',
+                                          rc=int(bool(block.get('is_error'))), out=call.out, call=call))
+                elif call.name in ('Edit', 'Write', 'MultiEdit', 'NotebookEdit'):
+                    out.patches.append(Row(a=call.a, b=t, round=call.round, ok=not block.get('is_error'),
+                                           files={call.args.get('file_path') or '': call.args}, call=call))
+        elif row['type'] == 'assistant':
+            mid = msg.get('id')
+            if not mid or mid in seen or msg.get('model') == '<synthetic>':
+                continue
+            step = steps.setdefault(mid, Row(t=t, round=here, calls=[], input=0, cached=0, output=0, reasoning=0))
+            use = msg.get('usage') or {}
+            step.t, step.cached = t, use.get('cache_read_input_tokens') or 0
+            step.input = step.cached + sum(use.get(k) or 0 for k in ('input_tokens', 'cache_creation_input_tokens'))
+            step.output = use.get('output_tokens') or 0
+            step.reasoning = (use.get('output_tokens_details') or {}).get('thinking_tokens') or 0
+            for block in blocks:
+                if block.get('type') == 'tool_use':
+                    call = Row(a=t, b=None, think=0 if step.calls else t - (last or t), wait=0, round=here,
+                               name=block['name'], args=block.get('input') or {}, src=json.dumps(block.get('input')),
+                               out='', images=0, step=step)
+                    named[block['id']] = call
+                    out.calls.append(call)
+                    step.calls.append(call)
+            if msg.get('stop_reason') == 'end_turn' and out.rounds:
+                out.rounds[-1].b, out.rounds[-1].reply = t, text_of(blocks)
+            elif blocks and out.rounds and not step.calls:
+                out.notes.append(Row(t=t, round=here, text=text_of(blocks)))
+    seen.update(steps)
+    out.steps = sorted(steps.values(), key=lambda s: s.t)
+    for step in out.steps:
+        step.kind = 'call' if step.calls else 'final'
+    for turn in out.rounds:
+        turn.b = turn.b or last
+        turn.secs = turn.b - turn.a
+    return out

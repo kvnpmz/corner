@@ -125,7 +125,7 @@ These describe the past. They are worth reading to learn something and are never
 | `films/partN.md`, `films/partN.checks.json` | the card and the release record of a delivered film |
 | [`history/`](history/README.md) | where older films keep their scripts and sources. `index.json` and `protected.json` are fixed records, so leave them alone |
 | [`films/series-state.md`](films/series-state.md) | the story ledger kept until Part 18. It isn't updated any more |
-| [`benchmarks/`](benchmarks/BENCHMARKS.md) | production audits, tool measurements and the documentation audit |
+| [`benchmarks/`](benchmarks/BENCHMARKS.md) | [production audits](AUDITING.md), tool measurements and the documentation audit |
 | `car/`, `evidence/` | workshop history of the car and the first films |
 | [`DIRECTING_TESTS.md`](../tools/corner/DIRECTING_TESTS.md), [`PRODUCTION_TESTS.md`](../tools/corner/PRODUCTION_TESTS.md), [`PLAN.md`](../tools/corner/PLAN.md) | how the production tools were tested and planned |
 | [`../archive/`](../archive/README.md) | how each film was made, older studies and projects, and the list of everything that was moved |
@@ -136,7 +136,9 @@ Never delete historical material, and never empty `discard/`. If something looks
 
 ## Measuring
 
-`corner metrics --discover N` finds the sessions that made a film, and `corner metrics --episodes 20-25` compares films with the baseline. It reads Codex sessions. Check its picks against the times of the owner's messages, because one film can spread over several chats. The [earlier audits](benchmarks/AUDIT-22-25.md) explain how to measure films made by Claude.
+`corner metrics --audit 37-41` measures a batch of released films beside the batch before it, and [Auditing a batch](AUDITING.md) says what the numbers mean. It knows a production chat by its opening message, such as "Make The Corner Part 37", and follows it to the Codex or Claude session behind it. If a production began some other way, name its sessions in `tools/corner/metrics/sessions.toml`. What stands there always comes first.
+
+`corner metrics --discover N` prints the chats of one film in the form that file uses. `corner metrics --episodes 20-25` compares films from that file with the first baseline. The file and `episodes.jsonl` beside it are records, so change them only when the owner asks.
 
 Render times on this laptop swing by about half depending on how warm it is and what else is running. Compare two versions by alternating them in one sitting, and don't set a new number against an old one.
 

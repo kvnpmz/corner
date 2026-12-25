@@ -149,6 +149,15 @@ The approved MP4 stays in `corner/films/` and is backed up separately. The relea
 | `corner release N --status` | shows how far a release has come and how to go on |
 | `corner release N --withdraw --sha SHA` | takes back an approval, only when the owner says so and only until the film is in `films/`. It keeps the record and reopens the episode |
 
+## After a batch
+
+| Command | What it does |
+|---|---|
+| `corner prompt audit 37-41` | prints the message that starts an audit chat, which works from [Auditing a batch](../../corner/AUDITING.md). Without a range it takes every film released since the last audit. It refuses while one of them isn't released, and says how far a report that was started has come |
+| `corner metrics --audit 37-41` | measures these films and the batch before them from their own records, in a few seconds. It prints a table, and writes a log of each film and a filled-in report to the cache folder. No film, chat or record changes. `--draft` also puts that report in `corner/benchmarks/`, unless there is one already. `--against 29-31` compares with another batch, and `--json` gives every number |
+| `corner metrics --discover N` | lists the planning, production and helper chats of one film |
+| `corner metrics --episodes 20-25` | compares films listed in `metrics/sessions.toml` with the first baseline. `--write` adds them to `metrics/episodes.jsonl` |
+
 ## Getting unstuck
 
 | Command | What it does |
@@ -166,6 +175,6 @@ The approved MP4 stays in `corner/films/` and is backed up separately. The relea
 
 ## Working on the tool itself
 
-[Maintenance](../../corner/MAINTENANCE.md) covers rare work on Corner, including `corner metrics` and `corner prompt keep`. Only the owner can accept a new look.
+[Maintenance](../../corner/MAINTENANCE.md) covers rare work on Corner, including `corner prompt keep`. Only the owner can accept a new look.
 
-Settings are in `corner.toml`, and `CORNER_CONFIG` or `--project DIR` points at others. Each command is one file in `cornerctl/commands/`. Known failures are in `cornerctl/repairs.py`, and `cornerctl/recovery.py` decides what is safe for a film in its present state. The release checks are in `cornerctl/preflight.py` and `release/`. `PLAN.md`, `DIRECTING_TESTS.md` and `PRODUCTION_TESTS.md` record how the tool was planned and tested. They are history, not instructions.
+Settings are in `corner.toml`, and `CORNER_CONFIG` or `--project DIR` points at others. Each command is one file in `cornerctl/commands/`. Known failures are in `cornerctl/repairs.py`, and `cornerctl/recovery.py` decides what is safe for a film in its present state. The release checks are in `cornerctl/preflight.py` and `release/`. `cornerctl/audit.py` measures a batch and `cornerctl/auditreport.py` lays out the tables of its report around `templates/audit-report.md`. `PLAN.md`, `DIRECTING_TESTS.md` and `PRODUCTION_TESTS.md` record how the tool was planned and tested. They are history, not instructions.

@@ -12,11 +12,13 @@ from ..sources import claude, codex, goose
 from ..util import iso_utc, parse_minute
 
 NAME = 'metrics'
-HELP = 'baseline KPIs, discovery and --write'
+HELP = 'KPIs, audits, discovery and --write'
 EXAMPLES = [
     ('corner metrics --episodes 5-12', 'KPIs versus the baseline'),
     ('corner metrics --episodes 25 --write', 'append the episode to metrics/episodes.jsonl'),
     ('corner metrics --discover 14', 'find the sessions of an episode'),
+    ('corner metrics --audit 37-41', 'measure a batch beside the one before it, changes nothing'),
+    ('corner metrics --audit 37-41 --draft', 'and start its report, with every table filled in'),
 ]
 
 COMPARE_FIELDS = ['prod_calls', 'prod_input_M', 'prod_active_min', 'busy_h', 'human_msgs']
@@ -28,22 +30,27 @@ def add_arguments(parser):
                         help='list candidate sessions for episode N')
     parser.add_argument('--write', action='store_true',
                         help='append one JSON line per episode to metrics/episodes.jsonl')
+    parser.add_argument('--audit', metavar='A-B', help='measure a batch of released films, see corner/AUDITING.md')
+    parser.add_argument('--against', metavar='A-B',
+                        help='with --audit, the batch to compare with, by default the one audited before it')
+    parser.add_argument('--draft', action='store_true',
+                        help='with --audit, start corner/benchmarks/AUDIT-A-B.md unless it exists')
     return parser
 
 
-def parse_episodes(text):
+def parse_episodes(text, name='--episodes'):
     if not text:
         return None
     text = str(text).strip()
     m = re.fullmatch(r'(\d+)(?:\s*-\s*(\d+))?', text)
     if not m:
-        raise UsageError('--episodes must look like 5-10 or 11')
+        raise UsageError(f'{name} must look like 5-10 or 11')
     a = int(m.group(1))
     b = int(m.group(2) or a)
     if b < a:
-        raise UsageError('--episodes range is reversed')
+        raise UsageError(f'{name} range is reversed')
     if b - a > 50:
-        raise UsageError('--episodes range is too wide')
+        raise UsageError(f'{name} range is too wide')
     return list(range(a, b + 1))
 
 
@@ -269,118 +276,105 @@ def _write_episodes(cfg, items):
     return path
 
 
-def _discover_match(text, n):
-    if not text or text.startswith('You are labelling steps of your own earlier work'):
-        return False
-    if re.search(rf'(plan|make|produce|implement).*corner.*part\s*{n}\b', text, re.I):
-        return True
-    if re.search(rf'corner[/\\]+(?:episodes[/\\]+)?part\s*{n}\b', text, re.I):
-        return True
-    if re.search(rf'\bpart\s*{n}\b', text, re.I) and re.search(
-            r'(PLAN_NEXT\.md|corner/part|part\s*%d\b.*PROMPT\.md)' % n, text, re.I):
-        return True
-    return False
+def kickoff(text, n):
+    """What a session that opens with this message does for Part n: plan, prod, helper or None.
+
+    Only the opening words count. An audit belongs to no film, and development sessions name films further down. Notes on
+    a first review, or its approval, may open a chat of their own."""
+    head = ' '.join((text or '').split())[:240]
+    if re.match(r'audit\b', head, re.I):
+        return None
+    if m := re.match(rf"(?:let.?s )?(plan|make|produce|implement)\b.{{0,40}}\bcorner\b.{{0,12}}\bpart ?{n}\b", head, re.I):
+        return 'plan' if m[1].lower() == 'plan' else 'prod'
+    if re.match(rf'(?:continue|i approve) (?:the corner,? )?part ?{n}\b.*(?:corner|SHA-256)', head, re.I):
+        return 'prod'
+    if not re.search(rf'\bpart ?{n}\b', head, re.I) or not re.search(r'\bcorner\b|PROMPT\.md|PLAN_NEXT\.md', head, re.I):
+        return None
+    if re.match(r'(?:read|follow|work)\b', head, re.I):
+        return 'plan' if 'PLAN_NEXT.md' in head else 'prod' if 'PROMPT.md' in head else 'helper'
+    return 'helper'
+
+
+def productions(cfg, parts):
+    """Planning, production and helper sessions of these films, from what each session was first asked.
+
+    Goose stores the backend thread behind every reply, which also finds threads that were restarted. Threads started
+    without it, or not linked yet, are known by their own first words."""
+    out = {n: {name: dict(plan=[], prod=[], helper=[]) for name in ('goose', 'codex', 'claude')} for n in parts}
+    if not out:
+        return out
+    conn = goose.connect(cfg['metrics']['goose_db'])
+    try:
+        for sid, name, first in goose.openings(conn, cfg['metrics'].get('goose_cutoff', '2026-12-12 22:00')):
+            for n in out:
+                kind = kickoff(first, n) or kickoff(name, n)
+                if kind:
+                    out[n]['goose'][kind].append(sid)
+                    for provider, thread in goose.backends(conn, sid):
+                        out[n]['claude' if 'claude' in (provider or '') else 'codex'][kind].append(thread)
+    finally:
+        conn.close()
+    openings, starts = [], {}
+    for item in codex.load_index(cfg['metrics']['codex_index']):
+        openings.append(('codex', item['id'], item.get('thread_name')))
+    for path in Path(cfg['metrics']['codex_dir']).glob('**/rollout-*.jsonl'):
+        openings.append(('codex', codex.session_id_from_path(path), codex.first_user_message(path)))
+    for path in Path(cfg['metrics']['claude_dir']).glob('*.jsonl'):
+        starts[path.stem], first = claude.first_prompt(path)
+        openings.append(('claude', path.stem, first))
+    for backend, sid, first in openings:
+        for n in out:
+            if kind := kickoff(first, n):
+                out[n][backend][kind].append(sid)
+    for groups in out.values():
+        for backend, kinds in groups.items():
+            for ids in kinds.values():
+                ids[:] = dict.fromkeys(ids) if backend == 'goose' else sorted(
+                    set(ids), key=lambda sid: (starts.get(sid) or 0, sid))
+    return out
 
 
 def _discover(n, ctx):
     cfg = ctx.cfg
-    conn = goose.connect(cfg['metrics']['goose_db'])
-    try:
-        data = goose.load_window_data(conn, cfg['metrics'].get('goose_cutoff', '2026-12-12 22:00'))
-    finally:
-        conn.close()
-    goose_groups = {'plan': [], 'prod': [], 'helper': []}
-    for sid, entry in data.items():
-        name = entry.get('name') or ''
-        first = goose.first_human_text(entry)
-        if first.startswith('You are labelling steps of your own earlier work'):
-            continue
-        if not (_discover_match(name, n) or _discover_match(first, n)):
-            continue
-        hay = (name + ' ' + first).lower()
-        if 'plan' in hay or 'plan_next' in hay:
-            goose_groups['plan'].append(sid)
-        elif ('make' in hay or 'produce' in hay or 'implement' in hay
-              or 'prompt.md' in hay):
-            goose_groups['prod'].append(sid)
-        else:
-            goose_groups['helper'].append(sid)
-
-    index = codex.load_index(cfg['metrics']['codex_index'])
-    codex_groups = {'plan': [], 'prod': [], 'helper': []}
-    matched_ids = set()
-    for item in reversed(index):
-        sid = item.get('id')
-        thread = item.get('thread_name') or ''
-        if sid and _discover_match(thread, n):
-            matched_ids.add(sid)
-            low = thread.lower()
-            if low.startswith('plan') or 'plan ' in low[:12]:
-                codex_groups['plan'].append(sid)
-            elif low.startswith('preplan'):
-                codex_groups['helper'].append(sid)
-            elif 'make' in low or 'produce' in low or 'implement' in low:
-                codex_groups['prod'].append(sid)
-            else:
-                codex_groups['helper'].append(sid)
-    times = [t for sid in goose_groups['prod'] for t, _ in data[sid]['human']]
-    claude_groups = {'plan': [], 'prod': [], 'helper': []}
-    starts = {}
-    for path in Path(cfg['metrics']['claude_dir']).glob('*.jsonl'):
-        timestamp, first = claude.first_prompt(path)
-        if _discover_match(first, n):
-            starts[path.stem] = timestamp if timestamp is not None else float('inf')
-            key = 'plan' if first.lower().startswith('plan ') else (
-                'prod' if re.search(r'make |produce|implement|PROMPT\.md', first, re.I) else 'helper')
-            claude_groups[key].append(path.stem)
-    for path in Path(cfg['metrics']['codex_dir']).glob('**/rollout-*.jsonl'):
-        sid = codex.session_id_from_path(path)
-        first = codex.first_user_message(path)
-        if first.startswith('Conversation context from goose'):
-            with open(path, errors='replace') as stream:
-                for line in stream:
-                    if 'task_started' not in line:
-                        continue
-                    try:
-                        row = json.loads(line)
-                    except ValueError:
-                        continue
-                    if row.get('payload', {}).get('type') == 'task_started':
-                        start = codex._dt(row.get('timestamp'))
-                        if start and any(abs(start-t) < 5 for t in times):
-                            codex_groups['prod'].append(sid)
-                        break
-        elif first and _discover_match(first, n) and sid not in matched_ids:
-            low = first.lower()
-            if 'plan_next' in low or 'planning session' in low or low.startswith('plan '):
-                codex_groups['plan'].append(sid)
-            elif ('implement' in low or 'make ' in low or 'produce' in low or 'prompt.md' in low):
-                codex_groups['prod'].append(sid)
-            else:
-                codex_groups['helper'].append(sid)
-
-    lines = [f'discover P{n} • check session IDs before saving']
+    groups = productions(cfg, [n])[n]
     toml_lines = []
-    for backend, groups in [('goose', goose_groups), ('codex', codex_groups), ('claude', claude_groups)]:
+    for backend, kinds in groups.items():
         toml_lines.append(f'[episodes.P{n}.sessions.{backend}]')
-        for key, vals in groups.items():
-            vals[:] = sorted(set(vals), key=lambda sid: (starts.get(sid, 0), sid))
+        for key, vals in kinds.items():
             if vals:
                 value = vals[0] if backend == 'codex' and key == 'prod' and len(vals) == 1 else vals
                 toml_lines.append(f'{key} = ' + json.dumps(value))
-        if not any(groups.values()):
+        if not any(kinds.values()):
             toml_lines.append(f'# no matching {backend} sessions')
         toml_lines.append('')
-    lines.extend(toml_lines)
-    lines.append('paste the TOML block into ' + str(cfg['metrics']['sessions']))
-    data_out = {'episode': n, 'goose': goose_groups, 'codex': codex_groups, 'claude': claude_groups,
-                'toml': '\n'.join(toml_lines)}
-    return Result(cmd=NAME, episode=n, summary=lines, data=data_out,
-                  max_lines=ctx.cfg['limits']['metrics_lines'])
+    return Result(cmd=NAME, episode=n, max_lines=cfg['limits']['metrics_lines'],
+                  summary=[f'discover P{n} • check session IDs before saving', *toml_lines,
+                           'paste the TOML block into ' + str(cfg['metrics']['sessions'])],
+                  data={'episode': n, **groups, 'toml': '\n'.join(toml_lines)})
+
+
+def _audit(args, ctx):
+    from .. import auditreport
+    parts, against = parse_episodes(args.audit, '--audit'), parse_episodes(args.against, '--against')
+    found = auditreport.run(ctx.cfg, ctx.project_root, parts, against, args.draft)
+    marks = auditreport.unwritten(found.target)
+    state = 'none' if marks is None else 'started' if found.saved else 'kept'
+    report = {'none': 'not started, --draft writes it', 'started': f'written, {marks} places marked WRITE wait for you',
+              'kept': 'exists, left as it is' + (f', {marks} WRITE marks open' if marks else '')}[state]
+    lines = [*found.lines, *(f'Part {n} could not be measured: {why}' for n, why in found.new.lost),
+             f'Evidence: {found.folder}/partN.txt for each film, report.md with the tables', f'Report: {found.target}, {report}']
+    facts = lambda batch: {str(f.n): f.facts for f in batch.films} if batch else {}
+    return Result(cmd=NAME, summary=lines, max_lines=len(lines) + 2, next=[f'corner prompt audit {args.audit}'],
+                  artifacts=dict(evidence=str(found.folder), report=str(found.target)),
+                  data=dict(films=facts(found.new), against=facts(found.old), lost=dict(found.new.lost), report=state, open=marks))
 
 
 def run(args, ctx):
     cfg = ctx.cfg
+    if args.audit:
+        return _audit(args, ctx)
+    if args.against or args.draft:
+        raise UsageError('--against and --draft go with --audit A-B')
     if args.discover is not None:
         return _discover(args.discover, ctx)
     nums = parse_episodes(args.episodes)

@@ -176,3 +176,74 @@ Feature: Let an operator or assistant act on reliable local state
     Then the prompt carries the owner's words, current movie hash, story, fixed choices, references and recent notes
     And no approval is recorded
     And a frozen movie refuses an iteration prompt
+
+  # test_audit.test_an_audit_writes_its_own_report_once_and_nothing_else
+  # test_audit.test_a_batch_without_any_record_is_an_error
+  @O18 @tested
+  Scenario: Measure released films without touching them
+    Given a batch of released films with their archives and chats
+    When the auditor runs "corner metrics --audit" for the batch with a draft
+    Then one new report appears in benchmarks with its tables filled in and its open judgments marked
+    And no film, archive, chat database or metrics record changes
+    And repeating the command never overwrites a report that somebody has worked on
+    But a batch in which nothing can be measured is an error
+
+  # test_audit.test_rounds_run_from_the_kickoff_to_the_release
+  # test_audit.test_a_film_made_in_several_chats_is_one_production
+  # test_audit.test_other_chats_and_later_rounds_are_named_but_not_counted
+  # test_metrics.test_discover_matches_actual_kickoff_forms
+  @O19 @tested
+  Scenario Outline: Count the work that made a film and nothing else
+    Given <chat>
+    When the auditor measures that film
+    Then its rounds are <treated>
+    Examples:
+      | chat                                           | treated                                      |
+      | a chat that begins by making the film          | measured up to the one that released it      |
+      | a fresh chat with notes or the approval        | measured as part of the same production      |
+      | a planning chat, or another job on the film    | left out, with the chat named in the report  |
+      | the owner's next question after the release    | left out, with their number in the report    |
+      | an audit of the film                           | ignored                                      |
+
+  # test_audit.test_a_wait_belongs_to_the_job_that_ran_and_a_queue_is_no_work
+  # test_audit.test_tokens_looks_and_images_are_counted_from_the_steps
+  # test_audit.test_every_call_gets_one_purpose
+  # test_audit.test_work_beside_a_running_job_is_not_a_pure_look
+  # test_audit.test_a_claude_session_keeps_its_rounds_steps_and_sleep_apart
+  @O20 @tested
+  Scenario: Say what an agent spent its time on
+    Given a film whose voices stood in a queue and whose review movie rendered beside another film
+    When the auditor measures its active time
+    Then every second is either thinking or a wait for one named kind of work, with builds first
+    And queued time is neither work of the job nor a build beside another one
+    And a call that only asked about a running job is told apart from one that also did something
+
+  # test_audit.test_what_a_film_said_in_cues_and_what_it_programmed
+  # test_audit.test_a_helper_is_recognised_by_what_it_wraps
+  @O21 @tested
+  Scenario: Tell directing from programming
+    Given a film with cues, untouched starter files, lines from an earlier film and code of its own
+    When the auditor measures its production
+    Then cues at named moments, reused lines, new lines and programming calls are counted apart
+    And a small helper that two films named differently shows up as one recurring need
+    But whether that code belongs in the engine is left open for the auditor
+
+  # test_audit.test_older_rows_and_advice_travel_into_the_next_report
+  # test_audit.test_the_kickoff_takes_whole_released_batches
+  @O22 @tested
+  Scenario: Take up where the last audit stopped
+    Given an earlier report with baseline rows and ranked advice
+    When the auditor starts the next batch
+    Then the batch before it is measured again by the same rules
+    And the older rows travel into the new report, with every piece of advice waiting for a verdict
+    And "corner prompt audit" offers all films released since, or names those not released yet
+
+  # AUDITING.md
+  @O23 @policy
+  Scenario: Explain a batch and stop
+    Given a draft report with measured tables
+    When the auditing agent completes it
+    Then facts, estimates and causes that the records cannot settle are told apart
+    And custom code is judged by what it was for, never as a fault or a measure of quality
+    And the owner gets the big picture in everyday words with a few ranked changes
+    And nothing is repaired, rendered, released or committed without a new request

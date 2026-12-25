@@ -18,7 +18,7 @@ The [change and test record](evidence.md) covers the review through `7230f8a` an
 
 ## Scenario index
 
-The 13 feature files contain 176 scenarios and outlines, expanding to 295 examples. They reference 308 distinct test methods. IDs stay with a behavior when a file moves. These are Gherkin documents, with the existing tests serving as evidence. The feature files do not execute the application.
+The 13 feature files contain 182 scenarios and outlines, expanding to 305 examples. They reference 322 distinct test methods. IDs stay with a behavior when a file moves. These are Gherkin documents, with the existing tests serving as evidence. The feature files do not execute the application.
 
 | IDs | Subject |
 |---|---|
@@ -32,7 +32,7 @@ The 13 feature files contain 176 scenarios and outlines, expanding to 295 exampl
 | [V01–V11](features/06_verification.feature) | Verification scope, evidence, review packet, notes, card and gate |
 | [R01–R16, Q11](features/07_review.feature) | Inspection, comparisons, listening, privacy, owner review, prop positions, word timing and action discovery |
 | [L01–L15](features/08_release.feature) | Approval, withdrawal, delivery, interruption, conflicts, archive and source lookup |
-| [O01–O17](features/09_operations.feature) | CLI, jobs, concurrency, context recovery, help and diagnostics |
+| [O01–O23](features/09_operations.feature) | CLI, jobs, concurrency, context recovery, help, diagnostics and audits |
 | [W01–W07](features/10_workspace.feature) | Selected independent file, session and model utilities |
 | [Q01–Q03, Q06–Q08](features/11_review_questions.feature) | Hypotheses and proposed changes awaiting review |
 

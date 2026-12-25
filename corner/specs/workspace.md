@@ -28,7 +28,7 @@ Use the [operator guide](../../tools/corner/README.md) for syntax. This map rout
 | `check`, `verify`, `lint`, `doctor` | Exercise scene properties, collect proof, assess structure and report capabilities | C, V, O09 |
 | `review`, `listen`, `evidence`, `ratchet` | Inspect frames, get advice on request, preserve comparison evidence, verify delivery and mapped sources or compare releases | R, V07–V08, L12–L15, O12 |
 | `gate`, `release` | Readiness, preflight, status, authorized publication, withdrawal and recovery | V09–V11, L |
-| `status`, `stop`, `explain`, `help`, `inspect`, `metrics`, `reference` | Recover context, stop ordinary jobs, inspect capabilities, estimate effort and explain style governance | O, Q06 |
+| `status`, `stop`, `explain`, `help`, `inspect`, `metrics`, `reference` | Recover context, stop ordinary jobs, inspect capabilities, estimate effort, [audit a batch](../AUDITING.md) and explain style governance | O, Q06 |
 
 ## Operational scope for an assistant
 

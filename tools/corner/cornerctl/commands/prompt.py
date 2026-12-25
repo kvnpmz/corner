@@ -1,6 +1,7 @@
 """prompt command: check and save briefs, and print the kickoff text for each kind of session.
 
 A writing session leaves a chosen script in scripts/partN.md. Until Part N has a brief, plan and check point to it.
+An audit takes a batch of released films, by default everything released since the last one.
 """
 
 import re
@@ -13,7 +14,7 @@ from ..errors import RefusedError, UsageError
 from ..util import SHA_RE, sidecar_parts
 
 NAME = 'prompt'
-HELP = 'write|plan|save|check|produce|iterate|release N'
+HELP = 'write|plan|save|check|produce|iterate|release N, audit'
 PLANNING = ('plan', 'save', 'check', 'produce')
 EXAMPLES = [
     ('corner prompt write', 'writing kickoff, before any script has a number'),
@@ -24,6 +25,7 @@ EXAMPLES = [
     ('corner prompt produce 14', 'production kickoff, refused until the brief is finished'),
     ('corner prompt iterate 14 --notes @notes.txt', 'a fresh chat with the current cut, decisions and owner notes'),
     ('corner prompt release 14 --sha <sha>', 'approval text for the owner to send'),
+    ('corner prompt audit 37-41', 'audit kickoff for a batch, by default all films since the last audit'),
 ]
 
 
@@ -36,7 +38,7 @@ def _template(name):
 
 
 def _fill(name, **values):
-    """Fill {N}, {ROOT}, {SHA} and {NOTES} once, so the owner's own braces and paths stay as written."""
+    """Fill {N}, {PARTS}, {ROOT}, {SHA} and {NOTES} once, so the owner's own braces and paths stay as written."""
     return re.sub(r'\{([A-Z]+)\}', lambda m: str(values[m[1]]), _template(name))
 
 
@@ -79,6 +81,9 @@ def add_arguments(parser):
     release = sub.add_parser('release', help='approval text for the owner to send')
     release.add_argument('episode', type=int)
     release.add_argument('--sha', required=True, help='approved 64 hex SHA-256')
+
+    audit = sub.add_parser('audit', help='audit prompt for a batch of released films')
+    audit.add_argument('parts', nargs='?', metavar='A-B', help='by default everything released since the last audit')
     return parser
 
 
@@ -164,12 +169,37 @@ def _approval(root, n, raw):
     return sha
 
 
+def _audit(args, ctx):
+    """The kickoff for auditing a batch. Refused while one of its films is unreleased, because a batch is measured whole."""
+    from .. import auditreport
+    from .metrics import parse_episodes
+    root, layout, known = ctx.project_root, Layout(ctx.project_root), auditreport.reports(ctx.project_root)
+    done = max((last for _, last, _ in known), default=0)
+    parts = parse_episodes(args.parts, 'the batch') or list(range(done + 1, layout.latest() + 1))
+    if not parts:
+        raise RefusedError('no film has been released since the last audit',
+                           next_hint=f'corner prompt audit {auditreport.span(known[0][:2])}' if known else None)
+    waiting = [n for n in parts if not layout.film(n).exists()]
+    if waiting:
+        whole = parts[:parts.index(waiting[0])]
+        raise RefusedError(f"{', '.join(f'Part {n}' for n in waiting)} not released yet",
+                           next_hint=f'corner prompt audit {auditreport.span(whole)}' if whole else None)
+    report = root/f'benchmarks/AUDIT-{auditreport.span(parts)}.md'
+    marks = auditreport.unwritten(report)
+    text = _fill('audit', PARTS=auditreport.named(parts), ROOT=root)
+    extra = [] if marks is None else [f'{report} was started, {marks} WRITE marks are open' if marks else f'{report} is finished already']
+    return Result(cmd=NAME, summary=[text, *extra],
+                  data=dict(kind='audit', prompt=text, parts=parts, report=str(report), open=marks))
+
+
 def run(args, ctx):
     kind = args.kind
     root = ctx.project_root
     if kind == 'write':
         text = _fill('write', ROOT=root)
         return Result(cmd=NAME, summary=[text], data=dict(kind=kind, prompt=text))
+    if kind == 'audit':
+        return _audit(args, ctx)
     n = args.episode
     if kind == 'save':
         return _save(args, ctx)

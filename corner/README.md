@@ -2,7 +2,7 @@
 
 The Corner is a series of comic shorts about two men, Marv and Gus. Each film tells one complete story in 50 to 60 seconds and ends up as a single upright video with subtitles, ready to upload.
 
-As the owner, you choose the idea and decide whether to approve the finished movie. AI agents work on this computer. A writing agent can pitch you scripts first. The planning agent helps you shape the story. The filmmaking agent writes, voices, animates, mixes and reviews the film. The Corner software (`corner`) renders the movie, runs the automatic checks, keeps records and releases the file you approve.
+As the owner, you choose the idea and decide whether to approve the finished movie. AI agents work on this computer. A writing agent can pitch you scripts first. The planning agent helps you shape the story. The filmmaking agent writes, voices, animates, mixes and reviews the film. The Corner software (`corner`) renders the movie, runs the automatic checks, keeps records and releases the file you approve. After a batch of films, an auditing agent can look back at how they were made and what to improve.
 
 This page explains how a film gets made, who decides what, and which document to open next.
 
@@ -28,8 +28,9 @@ The **fingerprint** is a 64-character code worked out from the file itself, call
 | Have it made | Make The Corner Part 26 from its brief. |
 | Change it in a fresh chat | Continue Part 26 from `corner status 26 --resume --brief`. Make a new review copy and stop. *Your notes* |
 | Approve it | I approve Part 26 for release, SHA-256 *the full code* |
+| Look back at a batch | Audit The Corner Parts 26 to 28, following /workspace/corner/AUDITING.md. |
 
-`corner prompt plan 26` prints a ready-to-paste message for a new chat. `produce`, `iterate` and `release` work the same way. `corner prompt write` prints the one for a writing chat, with no number. The approval takes effect only when you send it in chat.
+`corner prompt plan 26` prints a ready-to-paste message for a new chat. `produce`, `iterate` and `release` work the same way. `corner prompt write` prints the one for a writing chat, with no number, and `corner prompt audit` the one for every film released since the last audit. The approval takes effect only when you send it in chat.
 
 When a film is ready to watch, the filmmaking agent sends you a message like this one.
 
@@ -76,6 +77,7 @@ Read these in order. The first two are enough to follow everything that happens.
 3. [Writing episodes](WRITING.md), how scripts are pitched and picked
 4. [Planning an episode](PLAN_NEXT.md), how the interview works
 5. [The rules](CONTRACT.md), the short list of things that must always hold
+6. [Auditing a batch](AUDITING.md), how finished films are measured and what comes of it
 
 Here's what the agents read for each job.
 
@@ -84,6 +86,7 @@ Here's what the agents read for each job.
 | Writing agent | Only [WRITING.md](WRITING.md) | Story lines of earlier [films](films/) |
 | Planning agent | Only [PLAN_NEXT.md](PLAN_NEXT.md) until the interview is over, with the exceptions listed there | [PROMPT_TEMPLATE.md](PROMPT_TEMPLATE.md), [FILMMAKING.md](FILMMAKING.md) |
 | Filmmaking agent | The episode's brief, [CONTRACT.md](CONTRACT.md), [FILMMAKING.md](FILMMAKING.md) | [DIRECTING.md](DIRECTING.md) for commands, files and ready-made pieces, [the command guide](../tools/corner/README.md), [the scene checks](../tools/video_check.md) |
+| Auditing agent | Only [AUDITING.md](AUDITING.md) | The draft report and film logs from `corner metrics --audit 26-28`, the last report in [benchmarks/](benchmarks/) |
 | Repairs and shared code | [MAINTENANCE.md](MAINTENANCE.md) | [Release history](history/README.md), [benchmarks](benchmarks/BENCHMARKS.md) |
 
 ## Words you will meet
@@ -101,6 +104,7 @@ Here's what the agents read for each job.
 | Card | A short record of a film: story, cast, clothes, ending, length and fingerprint |
 | Stems | The separate layers of sound: speech, background, effects and music |
 | Gate | The last automatic check Corner runs before the filmmaking agent asks you to approve the movie |
+| Audit | A look back at a batch of released films: what they cost, what went wrong and what to improve next. It changes nothing |
 | Hook | A small piece of code the filmmaking agent can add to an episode where the shared system leaves room for it |
 | Tier 1 and Tier 2 | Names in older notes. Tier 1 is everything up to the review movie. Tier 2 is the release |
 
@@ -117,4 +121,5 @@ Here's what the agents read for each job.
 | [engine/](engine/) | The shared drawing, sound and checking code |
 | [reference/](reference/) | The approved example of the series look |
 | [history/](history/README.md) | Where older films, scripts and records are kept |
+| [benchmarks/](benchmarks/BENCHMARKS.md) | Audits of finished batches and other measurements |
 | `../ref/` | Other people's footage, for private study on this computer only |

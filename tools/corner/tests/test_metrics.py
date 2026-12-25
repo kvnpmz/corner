@@ -4,9 +4,8 @@ import datetime
 import json
 import shutil
 import unittest
-from pathlib import Path
 
-from common import CornerTestCase, FIXTURES, TOOLS
+from common import CornerTestCase, FIXTURES
 
 SESSION_ID = '11111111-1111-1111-1111-111111111111'
 ROLLOUT_NAME = 'rollout-2026-12-14T00-00-00-11111111-1111-1111-1111-111111111111.jsonl'
@@ -214,15 +213,18 @@ prod = ["S_PROD"]
         self.assertIn('RESULT ok cmd=metrics ep=12', proc.stdout)
 
     def test_discover_matches_actual_kickoff_forms(self):
-        import sys
-        sys.path.insert(0, str(TOOLS))
-        from cornerctl.commands.metrics import _discover_match
-        self.assertTrue(_discover_match('Plan The Corner Part 12', 12))
-        self.assertTrue(_discover_match(
-            'Read /workspace/corner/part12/PROMPT.md and implement Part 12', 12))
-        self.assertTrue(_discover_match(
-            'Read the PLAN_NEXT.md file before the planning session for Part 12', 12))
-        self.assertFalse(_discover_match('Make Another Show Part 12', 12))
+        from cornerctl.commands.metrics import kickoff
+        for kind, text in (
+                ('plan', 'Plan The Corner Part 12'), ('prod', 'Make The Corner Part 12'), ('prod', "Let's make The Corner Part 12 in one session"),
+                ('prod', 'Read /workspace/corner/part12/PROMPT.md and implement Part 12'),
+                ('plan', 'Read the PLAN_NEXT.md file before the planning session for Part 12'),
+                ('prod', 'Continue Part 12 from `corner status 12 --resume --brief`. Make a new review copy and stop.'),
+                ('prod', 'I approve Part 12 for release, SHA-256 aaaa'),
+                ('helper', 'Continue the Part 12 look and cast prep in films/corner'), ('helper', 'Turn the car of The Corner Part 12 into a prop'),
+                (None, 'Audit The Corner Part 12, following /workspace/corner/AUDITING.md.'), (None, 'Audit The Corner Parts 12 to 15'),
+                (None, 'Make Another Show Part 12'), (None, 'Make The Corner Part 121')):
+            with self.subTest(text):
+                self.assertEqual(kickoff(text, 12), kind)
 
     def test_status_finds_agent_from_synthetic_rollout(self):
         from common import stamped

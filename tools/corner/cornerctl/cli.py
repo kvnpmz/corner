@@ -14,7 +14,7 @@ from .errors import CornerError, RefusedError, UsageError
 from .commands import COMMANDS, SPECS, get as get_command
 
 VALUE_FLAGS = {
-    '--notes', '--decision', '--sha', '--episodes', '--discover',
+    '--notes', '--decision', '--sha', '--episodes', '--discover', '--audit',
     '--scratch', '--from', '--until',
     '--wait', '--watch', '--only', '--episode',
     '--symbol', '--callers', '--budget', '--page', '--if-sha', '--base',
