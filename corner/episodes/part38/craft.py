@@ -15,6 +15,22 @@ HIDDEN = {
 }
 PRINCIPAL = {"offer": "G", "winner": "D", "payroll": "D", "starter": "M"}
 
+SIGHTS = [
+    ("G",[.164,.898,.255],[470,490,511,1183,1198],8),
+    ("G",[-.221,.921,.05],[1579,1581],11),
+    ("G","M",[1597,1600,1625],12),
+]
+
+
+def crossings(f,people):
+    # The offered hand stays out in front of Gus. He never takes it.
+    if f>=1558 and "G" in people and "M" in people:
+        from mesh_checks import hands
+        import play
+        hand = hands(people["M"][1],play.cast["M"])[1]
+        yield "Marv's right hand",hand,"Gus",people["G"][1]
+
+
 MATCH = [14, 17, 41, 56, 83, 95, 104]
 POSES = {"M": [14,56,95], "D": [37,48,108]}
 

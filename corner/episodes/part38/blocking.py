@@ -96,7 +96,9 @@ def base(k,f,events,speech):
     x = .37 if k=="M" else -.37
     motion = ease(f,ON,ON+20)*(1-ease(f,when("moment.stop")-24,when("moment.stop")))
     bob = (.002*sin(f*.234)+.0012*cos(f*.636))*motion
-    return dict(x=x,y=.378+bob,z=-.239,seat=1,bx=-11 if k=="M" else -12,
+    settling = (1-ease(f,71,83)) if k=="M" else 0.
+    return dict(x=x,y=.378+bob,z=-.239,seat=1,bx=-11+24*settling if k=="M" else -12,
+                pitch=15*settling,bz=-9*settling,
                 lx=x+.2,rx=x-.2,ly=.74,ry=.74,lz=.13,rz=.13)
 
 
@@ -104,16 +106,15 @@ def starter(p,f):
     # Part 27's right pistol hand, index straight along the frame. The sky
     # stays clear. Only once the blank is spent does he lower it to his hip.
     kick = pulse(f, BANG+2, 1.7) if f>BANG else 0.
-    lower = ease(f,23,56)
-    turn = 180*lower
-    r = ry(-47-47*lower) @ rz(90 + turn + 8*kick)
+    turn = 180*ease(f,23,47)
+    r = ry(-47-47*ease(f,23,47)) @ rz(90 + turn + 8*kick)
     wrist = p["origin"] + keys(f,[(0,-.239,.91,.106),(11,-.223,.948,.128),
-               (22,-.22,.948,.128),(35,-.255,.574,.427),(48,-.234,.287,.245),
-               (61,-.214,.103,.071),(70,-.211,.063,.045)]) + [0,-kick*.034,0]
+               (22,-.22,.948,.128),(35,-.255,.574,.427),(48,-.246,.338,.113),
+               (61,-.243,.103,.094),(70,-.246,.139,.066)]) + [0,-kick*.034,0]
     arm = hands.spec(wrist,[-1,-.22,-.62],r[:,0],-r[:,2],"trigger")
     hands.repose(p,{"R":arm,"L":hands.hang(p,1)})
-    if f<64:
-        p["gun"] = p["P"]["wrist.R"]+r@[.158,-.060,-.029],r
+    grip = p["P"]["wrist.R"] if f<61 else p["origin"]+[-.243,.103,.094]
+    p["gun"] = grip+r@[.158,-.060,-.029],r
     return p
 
 
@@ -126,7 +127,7 @@ def solve(k,row,f):
     fittings.in_car(p,driver=k=="M")
     if k=="M":
         final = when("line.pace.end")
-        offer = ease(f,final-3,final+11)
+        offer = ease(f,final+4,final+18)
         press = ease(f,ON-12,ON)*(1-ease(f,ON+2,ON+18))
         off = when("moment.stop")
         press += ease(f,off-12,off)*(1-ease(f,off+2,off+18))
@@ -135,10 +136,10 @@ def solve(k,row,f):
             wheel = hands.spec(p["P"]["wrist.R"],[-.39,-1,-.39],[0,.29,1],-radial,"wheel")
             button = hands.touching("R",[.088,.744,.406],[-.82,-1,-.21],[-.23,-.16,1],
                                     [.4,-1,0],"point","index")
-            shake = hands.spec([-.164,.933+.006*sin(.19*f),.033],[-.29,-1,-.64],
+            shake = hands.spec([-.164,.913+.006*sin(.19*f),.033],[-.29,-1,-.64],
                                [-1,.04,-.06],[-.04,.16,1],"lap")
             shake["thumb"] = A([-39,8,7])
-            shake["spread"] = A([-13.,-5.,3.,12.])
+            shake["spread"] = A([-15.,-6.,3.,14.])
             arm = hands.blend(wheel,(press,button,[-.056,-.07,-.037]),(offer,shake,[-.018,.034,-.098]))
             hands.repose(p,{"R":arm})
     return p

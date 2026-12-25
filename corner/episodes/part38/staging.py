@@ -89,6 +89,17 @@ def watch(m,p):
         course.wall(m,0,0,.0652,.069,.059,'ffffff','display',31)
 
 
+def holster(m,p):
+    with m.at(p["origin"]+[-.214,0,.14]):
+        # A saddle-leather pocket with a rolled mouth and brass snap.
+        m.box([.045,.016,-.035],[.062,.096,.112],"48271d","elm")
+        m.lathe([0,0,0],[(-.208,0),(-.207,.038,.046),(-.148,.045,.061),
+            (.014,.052,.087),(.042,.052,.09),(.042,.042,.08),(.012,.042,.079)],
+            "814126","elm",16,.5,34,power=.61)
+        m.lathe([0,.023,0],[(0,.053,.09),(.013,.054,.092)],"bb7342","grain",16,.5,34,power=.61)
+        m.ball([-.034,-.013,-.071],[.009,.01,.007],"ebbb66","metal",8,.7,44)
+
+
 def prepare(f,batch_type=Mesh):
     layers,spots = [],[]
     m = batch_type()
@@ -106,6 +117,8 @@ def prepare(f,batch_type=Mesh):
         layers.append(dict(mesh=packed,bind=play.cast[k].bind,uniforms=uniforms))
         if k=="M":
             watch(m,p)
+            if play.cut[f]["id"]=="stow":
+                holster(m,p)
             if "gun" in p:
                 with m.at(*p["gun"]):
                     marv_pistol.draw(m,asset=marv_pistol.PROP)

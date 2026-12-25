@@ -175,6 +175,11 @@ def street(f,shot):
                 v=vertices.copy()
                 v[:,2]+=j*8-distance
                 m.batches[tex].append(v)
+    if shot=="stow":
+        for tex, vertices in distant().items():
+            v=vertices.copy()
+            v[:,2]*=-1
+            m.batches[tex].append(v)
     if shot != "starter":
         for tex, vertices in distant().items():
             m.batches[tex].append(vertices)
@@ -214,5 +219,5 @@ def race(m,f):
             a=[x,y+dy,q]; b=[x,y-dy,q+.01]
             if edge:
                 m.quad([edge[0],a,b,edge[1]],'ffffff','ribbon',spec=31,uv=[
-                      [(j-1)*.2,1],[j*.2,1],[j*.2,0],[(j-1)*.2,0]])
+                      [-s*(j-1)*.2,1],[-s*j*.2,1],[-s*j*.2,0],[-s*(j-1)*.2,0]])
             edge=a,b

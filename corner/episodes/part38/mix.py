@@ -63,4 +63,5 @@ def design(s):
     s.fx("paper",snap-5,seconds=.47,db=-31,pan=-.16)
     impact(snap,232,.031,-25,.0,1.8)
     s.fx("paper",snap+3,seconds=.59,db=-35,pan=.29)
-    s.fx("cloth","line.pace.end-6",db=-39,pan=.18)
+    s.fx("cloth","line.pace.end+5",db=-38,pan=.18)
+    s.fx("cloth","line.pace.end+30",seconds=.31,db=-45,pan=-.24)
