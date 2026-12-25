@@ -23,9 +23,9 @@ You have enough when you could tell the whole story to a friend, ending included
 
 Every film stands alone. Don't look for something to continue from an earlier one.
 
-## A chosen script
+## A draft script
 
-The owner picked it in a writing chat, so don't pitch or rewrite it. Ask only what it leaves open. If nothing is, skip the interview. Put its lines under Fixed word for word. If it looks too long or short for 50 to 60 seconds, or a voice can't say a line, ask before changing it.
+The owner skimmed and liked it. It is a starting point, so develop it together in the interview, big improvements included. Keep the premise, characters and any wishes noted with it unless the owner agrees otherwise. Put the new lines under Flexible, and under Fixed only what the owner locks.
 
 ## The brief
 

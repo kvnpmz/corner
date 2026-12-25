@@ -165,7 +165,7 @@ class PlanningTests(CornerTestCase):
         script = self.project/'scripts/part26.md'
         script.parent.mkdir()
         script.write_text('# Late Bus\n\nGus: We live here now.\n')
-        self.assertIn(f'saved in {script}.', self.prompt(0, 'plan', 26)['prompt'])
+        self.assertIn(f'draft script is saved in {script}.', self.prompt(0, 'plan', 26)['prompt'])
         self.assertIn(f'waits for planning in {script}', ' '.join(self.prompt(0, 'check', 26)['summary']))
         self.assertNotIn('scripts', self.prompt(0, 'plan', 27)['prompt'])
         self.save(0, '--title', 'Late Bus')

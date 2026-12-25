@@ -189,7 +189,7 @@ def run(args, ctx):
         if word not in ('free', 'planned'):
             raise RefusedError(why, next_hint=hint)
         script = _waiting(root, n)
-        chosen = [f'The script is already chosen and saved in {script}.'] if script else []
+        chosen = [f'Its draft script is saved in {script}.'] if script else []
         text = '\n\n'.join([_fill('plan', N=n, ROOT=root), *chosen, *args.decision])
         if word == 'planned':
             digest = briefs.saved(root, n)[1]

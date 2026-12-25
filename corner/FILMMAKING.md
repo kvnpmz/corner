@@ -136,6 +136,8 @@ Problems that a better camera position has solved:
 
 ## Lines and voices
 
+**A line the owner hasn't fixed is a draft.** Make it funnier and make it fit: sharpen a punchline, cut a weak exchange, add a beat, change a delivery. Don't ask about each change. Keep the premise, the two men, what the owner asked for and what was agreed in planning, and ask before a substantial departure, such as a different ending. Say which lines changed when you show the review movie.
+
 **Write for one breath.** Cut words instead of speeding up a line.
 
 **Keep the performance separate from the words.** The script holds what is said. A separate direction says how. Writing the emphasis into the words can backfire: "What DROP?" in capitals came out as spelled letters.

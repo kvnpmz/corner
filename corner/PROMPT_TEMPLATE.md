@@ -8,7 +8,7 @@
 
 ### Fixed
 
-{{What the owner decided, in their own words: exact lines in quotation marks, and any place, outfit, object, song, ending or limit they chose. Include anything they don't want and anything the film must never explain.}}
+{{What the owner decided, in their own words: lines they want exactly as written, in quotation marks, and any place, outfit, object, song, ending or limit they chose. Include anything they don't want and anything the film must never explain.}}
 
 ### Flexible
 
@@ -29,5 +29,5 @@ The interview is over. Work on your own until there is a checked review movie at
 1. In `/workspace/corner`, read `CONTRACT.md` and `FILMMAKING.md`. Use `corner help directing` to look up one section of `DIRECTING.md` at a time.
 2. Claim the episode with `corner fork {{N}}` and work only in `episodes/part{{N}}/`. Let short calls finish together. Give the calling tool up to four minutes for builds, or work alongside them and rejoin. After a break use `corner status {{N}} --resume --brief`, dropping `--brief` for the timeline.
 3. Test what is under Unresolved first. Then get to an early cut of the whole film, with sound, as soon as you can.
-4. Everything under Fixed stays as it is, and the lines there are exact. Any other line is a draft you may improve. Everything under Flexible is yours to decide. The owner's latest message replaces whatever it disagrees with, including this brief.
+4. Everything under Fixed stays as it is, and the lines there are exact. Every other line is a draft. Without asking, refine dialogue, improve jokes and punchlines, adjust delivery, and trim or extend so the film runs a natural 50 to 60 seconds and is funnier. Keep the premise, the characters and the agreed direction, and ask the owner before a substantial departure from them. Everything under Flexible is yours to decide. The owner's latest message replaces whatever it disagrees with, including this brief.
 5. Give the owner the review movie, its full SHA-256, its running time, what you changed and what you could not judge. Then stop. Only the owner's explicit approval of that exact SHA-256 allows a release.

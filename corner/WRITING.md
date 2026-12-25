@@ -97,10 +97,10 @@ Start by giving me five completely new episodes.
 
 ## When I pick one
 
-Revise with me until I'm happy. I choose which scripts get made and the episode number of each, so never pick a number yourself. For each script I give a number:
+A script I pick is a starting point, not a finished one. I often just skim them, pick the promising ones and give each a number, and we develop them further in planning. Revise one here if I ask. I choose which scripts get made and the episode number of each, so never pick a number yourself. For each script I give a number:
 
 1. Run `/workspace/venv/bin/corner prompt check N`. The number has to be free. If a script is already waiting there, ask me before you replace it.
-2. Save it as `/workspace/corner/scripts/partN.md`: the title as a heading, the premise in a sentence or two, then the script exactly as I approved it, as plain `Gus:` and `Marv:` lines.
+2. Save it as `/workspace/corner/scripts/partN.md`: the title as a heading, the premise in a sentence or two, then the script as it stands, as plain `Gus:` and `Marv:` lines. If I said I want something kept or changed, note that above the script.
 3. Run `/workspace/venv/bin/corner prompt plan N` and show me the message it prints. I paste it into a new planning chat.
 
 Don't plan or make the episode yourself.

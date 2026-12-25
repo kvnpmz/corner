@@ -8,9 +8,9 @@ This page explains how a film gets made, who decides what, and which document to
 
 ## From idea to upload
 
-1. **You can start with scripts.** In a writing chat, an agent pitches three to five complete episodes and revises them with you. You pick the ones to make and give each a number.
+1. **You can start with scripts.** In a writing chat, an agent pitches three to five complete episodes and revises them with you. You pick the promising ones and give each a number. They are starting points, so they don't need to be finished.
 2. **You ask for an episode.** You pick the number, for example "Let's plan Part 26." For a script you have picked, paste the message the writing agent shows you.
-3. **The planning agent interviews you.** One easy question at a time, only about creative choices. A picked script leaves little or nothing to ask.
+3. **The planning agent interviews you.** One easy question at a time, only about creative choices. With a picked script, this is where the two of you develop it.
 4. **The planning agent saves the brief** and shows you the creative part in chat. The brief records what you've decided, what is open and what still needs testing. If something is wrong, just say so. There is nothing to approve yet.
 5. **The filmmaking agent makes the film**, usually in a new chat. It writes the script, tries several readings of each line and builds the scenes. The **early cut** is the whole film with sound, small and rough. The filmmaking agent watches that cut, fixes what is wrong, then makes and checks the **review movie** at full quality.
 6. **You watch the review movie.** The filmmaking agent gives you the file, its running time and its fingerprint. The agent explains what changed and what it could not judge, then stops and waits for you. A page called the **review packet** lists what Corner measured, if you want to look.
@@ -44,7 +44,7 @@ When a film is ready to watch, the filmmaking agent sends you a message like thi
 
 **You decide** the episode number, the idea, and anything you choose to fix: a line, a joke, an outfit, a song, an ending. You can change your mind at any time.
 
-**The planning agent suggests** options for the choices you leave open. **The filmmaking agent decides** how to handle those choices, including staging, camera, timing, readings, sound and editing. The filmmaking agent tests the risky parts early and tells you where there's still doubt.
+**The planning agent suggests** options for the choices you leave open. **The filmmaking agent decides** how to handle those choices, including staging, camera, timing, readings, sound and editing. It may also rework lines you haven't fixed, and asks you before a substantial change of direction. The filmmaking agent tests the risky parts early and tells you where there's still doubt.
 
 **Corner takes care of** these things automatically.
 
