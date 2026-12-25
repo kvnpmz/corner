@@ -81,7 +81,9 @@ def pose(k,f):
             if before:before(side,q)
             if side=='R':
                 g=(q-at)@R
-                g[:,0]=np.minimum(g[:,0],-.0115)
+                # The fingers rest against the case, curving over the raised camera lenses.
+                rise=np.clip((g[:,1]-.009)/.020,0.,1.)
+                g[:,0]=np.minimum(g[:,0],-.0101-.006*rise)
                 q[:]=at+g@R.T
         p['touch']=contact
     elif k=='W':
