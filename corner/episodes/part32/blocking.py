@@ -21,9 +21,9 @@ def base(actor,frame,events,speech):
     forward=.28 if hat else .35
     turn=ease((t-3)/13)
     # Lead with the eyes, followed by the head, shoulders and finally the feet.
-    yaw=69*ease(t/8)*(1-ease((t-15-(0 if hat else 2))/7))
+    yaw=73*ease(t/8)*(1-ease((t-20-(0 if hat else 2))/6))
     return dict(y=-.406*(1-rise),z=-forward*(1-ease((t-2)/12)),
-                bx=tilt,pitch=tilt*.39,yaw=yaw,by=54*turn*(1-ease((t-15-(0 if hat else 2))/7)),
+                bx=tilt,pitch=tilt*.39,yaw=yaw,by=54*turn*(1-ease((t-20-(0 if hat else 2))/6)),
                 gazeX=13*ease(t/3)*(1-ease((t-3)/5)),
                 ly=-.145*(1-rise)+.24*fwd*(1-ease((t-8)/10)),
                 ry=-.145*(1-rise)+.17*fwd*(1-ease((t-8)/10)),
