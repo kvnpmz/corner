@@ -18,21 +18,21 @@
     }
   },
   "cameras": {
-    "window": [0.16,1.235,2.397,0.004,1.026,0.06,36.3],
-    "marv": [0.49,1.307,1.415,-0.267,1.187,0.054,25.4],
-    "gus": [-0.68,1.305,1.34,0.257,1.204,0.067,24.8],
+    "window": [0,1.226,2.455,0,1.076,0.06,35.2],
+    "marv": [0.01,1.248,1.317,-0.257,1.177,0.051,27.4],
+    "gus": [-0.352,1.29,1.386,0.258,1.194,0.066,25.2],
     "together": [-0.23,1.204,2.27,0.008,1.102,0.084,35.4],
-    "alone": [-0.179,1.27,1.27,0.272,1.188,0.061,28],
-    "close": [0.144,1.31,1.245,-0.277,1.212,0.063,24.6],
-    "swipe": [-0.372,1.19,1.384,0.22,1.131,0.178,30.1],
-    "lean": [0.061,1.12,2.31,0.013,1.138,0.05,33.5],
-    "happy": [-0.152,1.325,1.33,0.28,1.196,0.067,24.6],
+    "alone": [-0.1,1.234,1.29,0.272,1.189,0.061,29.1],
+    "close": [0.082,1.268,1.266,-0.22,1.19,0.07,26.25],
+    "swipe": [-0.357,1.173,1.374,0.22,1.131,0.178,31.05],
+    "lean": [-0.003,1.153,2.31,0.015,1.121,0.05,33.65],
+    "happy": [-0.09,1.286,1.313,0.275,1.186,0.067,25.4],
     "oath": {
-      "from": [0.414,1.246,1.257,-0.263,1.194,0.054,25.8],
-      "to": [0.355,1.26,1.114,-0.264,1.206,0.058,23.5],
+      "from": [0.391,1.246,1.257,-0.263,1.194,0.054,25.8],
+      "to": [0.365,1.26,1.114,-0.264,1.206,0.058,25],
       "curve": "ease"
     },
-    "truth": [-0.648,1.28,1.133,0.262,1.201,0.064,23.4]
+    "truth": [-0.648,1.284,1.133,0.262,1.19,0.064,24.12]
   },
   "shots": [
     {
@@ -44,7 +44,8 @@
         "G"
       ],
       "set": "cafe",
-      "action": "Gus reads back the charge and looks at Marv."
+      "action": "Gus reads back the charge and looks at Marv.",
+      "subtitles": 1035
     },
     {
       "id": "bargain",
@@ -156,7 +157,7 @@
     {
       "id": "remember",
       "at": "line.pigeon.start-4",
-      "camera": "marv",
+      "camera": "close",
       "visible": [
         "M"
       ],
@@ -266,37 +267,37 @@
         "elbow": [0.34,-1,0.98]
       }
     ],
-    ["invoice","G","look",0,{"to":"phone.top","already":true,"share":0.94,"cheat":3}],
+    ["invoice","G","look",0,{"to":"phone.top","already":true,"share":0.94,"cheat":2,"head":14}],
     ["listens","M","look",0,{"to":"G","cheat":14,"share":0.61,"body":0.08,"already":true}],
     ["recipient","G","look","word.transfer.russian-5",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
     ["price","M","feel","word.includes.frames",{"values":{"brow":0.54,"tilt":-4,"smile":0.18},"over":12}],
     ["see","M","look","line.picture.end-6",{"to":"phone.top","share":0.94,"cheat":3}],
-    ["evidence","G","look","line.picture.end+4",{"to":"phone.top","share":0.94,"cheat":3}],
+    ["evidence","G","look","line.picture.end+4",{"to":"phone.top","share":0.94,"cheat":2,"head":14}],
     [
       "share",
       "phone",
       "move",
       "line.threat.start+20",
       {
-        "to": [0.052000000000000005,1.079,0.417],
+        "to": [0.06,1.054,0.42],
         "turn": [13,4,5],
         "over": 24
       }
     ],
     ["study","M","feel","line.threat.end-12",{"values":{"bx":7,"brow":0.18,"smile":0.36},"over":29}],
-    ["quality","M","feel","line.shot.end-6",{"values":{"bx":5,"brow":0.33,"smile":0.78,"tilt":4},"over":12}],
+    ["quality","M","feel","line.shot.end-6",{"values":{"bx":5,"brow":0.33,"smile":0.63,"tilt":4},"over":12}],
     ["ask","G","look","word.angle.angle-6",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
     ["ofcourse","M","feel","line.closet.start+4",{"values":{"bx":4,"smile":0.1},"over":10}],
     ["matter","M","look","word.closet.photographer",{"to":"G","cheat":16,"share":0.61,"body":0.08,"manner":"sidelong"}],
     ["next","M","look","word.closet.closet-3",{"to":"phone.top","head":10,"share":0.94,"cheat":3}],
-    ["swipe","G","look","line.closet.end+2",{"to":"phone.top","share":0.94,"cheat":3}],
+    ["swipe","G","look","line.closet.end+2",{"to":"phone.top","share":0.94,"cheat":2,"head":14}],
     [
       "read",
       "phone",
       "move",
       "line.scroll.end",
       {
-        "to": [0.096,1.077,0.413],
+        "to": [0.097,1.035,0.429],
         "turn": [14,-7,-4],
         "over": 19
       }
@@ -308,17 +309,17 @@
       "move",
       "line.embassy.start+5",
       {
-        "to": [0.041,1.077,0.445],
+        "to": [0.054,1.068,0.446],
         "turn": [13,5,2],
         "over": 19
       }
     ],
-    ["found","M","feel","line.stop.end",{"values":{"bx":8,"brow":0.47,"smile":0.69},"over":9}],
+    ["found","M","feel","line.stop.end",{"values":{"bx":8,"brow":0.47,"smile":0.54},"over":9}],
     ["pleased","M","look","word.happy.happy-5",{"to":"G","cheat":14,"share":0.61,"body":0.08}],
-    ["why","G","look","word.laugh.laughing",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
+    ["why","G","look","word.laugh.laughing-3",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
     ["bird","M","look","word.pigeon.pigeon+6",{"to":"phone.top","share":0.94,"cheat":3}],
     ["door","M","feel","word.pigeon.revolving",{"values":{"bx":5,"smile":0.46,"tilt":3},"over":12}],
-    ["recognise","G","look","line.pigeon.end-6",{"to":"phone.top","share":0.94,"cheat":3}],
+    ["recognise","G","look","line.pigeon.end-6",{"to":"phone.top","share":0.94,"cheat":2,"head":14}],
     ["correct","M","look","word.around.around-4",{"to":"G","cheat":14,"share":0.61,"body":0.08}],
     ["again","M","look","line.twice.end+10",{"to":"phone.top","share":0.94,"cheat":3}],
     [
@@ -327,7 +328,7 @@
       "move",
       "line.nice.start+10",
       {
-        "to": [0.076,1.124,0.415],
+        "to": [0.1,1.097,0.432],
         "turn": [11,-3,-3],
         "over": 24
       }
@@ -336,14 +337,14 @@
     ["offer","M","look","line.nice.end-10",{"to":"G","cheat":14,"share":0.61,"body":0.08}],
     ["friend","G","look","line.gift.end-2",{"to":"M","cheat":14,"share":0.61,"body":0.08}],
     ["return","M","look","line.mantel.start",{"to":"phone.top","share":0.94,"cheat":3}],
-    ["first","G","look","word.mantel.first+4",{"to":"phone.top","head":10,"share":0.94,"cheat":3}],
+    ["first","G","look","word.mantel.first+4",{"to":"phone.top","head":10,"share":0.94,"cheat":2}],
     [
       "back",
       "phone",
       "move",
       "line.mantel.start+19",
       {
-        "to": [0.096,1.077,0.413],
+        "to": [0.097,1.035,0.429],
         "turn": [14,-7,-4],
         "over": 16
       }
@@ -355,19 +356,20 @@
       "move",
       "line.public.end",
       {
-        "to": [0.11699999999999999,0.981,0.407],
+        "to": [0.145,0.992,0.402],
         "turn": [24,-17,-6],
         "over": 23
       }
     ],
-    ["conviction","M","look","word.public.one",{"to":"G","cheat":9,"share":0.61,"body":0.08,"head":15}],
+    ["conviction","M","look","word.public.one",{"to":"G","cheat":13,"share":0.61,"body":0.08,"head":15}],
     ["shameless","M","feel","line.shame.start+15",{"values":{"brow":0.21,"smile":0.2,"bx":-1},"over":18}],
-    ["mine","M","feel","word.oak.mine+4",{"values":{"brow":0.46,"smile":0.73,"bx":-3,"tilt":-2},"over":14}],
-    ["verify","G","look","line.oak.end+8",{"to":"phone.top","manner":"snap","share":0.74,"cheat":3}],
-    ["report","G","look","line.crop.start+12",{"to":"M","cheat":14,"share":0.61,"body":0.08,"manner":"sidelong","head":12}]
+    ["mine","M","feel","word.oak.mine+4",{"values":{"brow":0.46,"smile":0.64,"bx":-3,"tilt":-2},"over":14}],
+    ["verify","G","look","line.oak.end+8",{"to":"phone.top","manner":"turn","share":0.74,"cheat":2,"head":10,"lag":2,"eyes":4}],
+    ["report","G","look","line.crop.start+12",{"to":"M","cheat":14,"share":0.61,"body":0.08,"manner":"sidelong","head":14}],
+    ["consider","G","feel",0,{"values":{"brow":-0.11,"smile":-0.035,"pitch":2},"over":0,"life":0.86}]
   ],
   "surfaces": {
-    "table": [0,0.629,1.48,0.698,0.75]
+    "table": [0,0.792,1.48,1.024,0.75]
   },
   "props": {
     "phone": {
@@ -394,8 +396,8 @@
       "photographs of you gooning."
     ],
     "closet": [
-      "The photographer is",
-      "hiding in my bedroom closet."
+      "The photographer",
+      "is hiding in my bedroom closet."
     ],
     "pigeon": [
       "Remember that pigeon",
@@ -405,16 +407,16 @@
       "Some men hang their heads in shame."
     ],
     "oak": [
-      "I hang mine in a",
-      "solid oak frame."
+      "I hang mine",
+      "in a solid oak frame."
     ],
     "embassy": [
       "Oh,",
       "that's us outside the embassy."
     ],
     "mantel": [
-      "That first photo's",
-      "going over my fireplace."
+      "That first photo's going",
+      "over my fireplace."
     ]
   },
   "moments": {

@@ -192,7 +192,7 @@
       "why": "The low, clipped single word is enough to set the record straight."
     },
     "nice": {
-      "gap": 26,
+      "gap": 21,
       "direction": "Concede the quality of the print, still dry.",
       "reads": [
         "That's actually a really nice picture of us.",
@@ -222,7 +222,7 @@
       "why": "The flatter reading with the name clearly articulated in both listening orders."
     },
     "mantel": {
-      "gap": 22,
+      "gap": 17,
       "direction": "Continue cataloguing the purchases. Stress first.",
       "reads": [
         "The first one's going over my fireplace.",
@@ -241,8 +241,8 @@
         "The one of you gooning?",
         "The one of you gooning."
       ],
-      "pick": 2,
-      "why": "The switch to gooning in the question lets Marv answer in two balanced lines."
+      "pick": 3,
+      "why": "The low read keeps the same dry voice from the thank you to the correction. The question still identifies the first shot."
     },
     "shame": {
       "gap": 12,
@@ -264,8 +264,8 @@
         "I hang mine, in a solid oak frame.",
         "I hang mine in a solid oak frame."
       ],
-      "pick": 0,
-      "why": "Stresses mine without the gap in the second reading, then lands on frame."
+      "pick": 1,
+      "why": "In the whole exchange the pause after mine lets it carry the boast. Solid oak frame has a beat to itself in sound and captions."
     },
     "crop": {
       "gap": 17,

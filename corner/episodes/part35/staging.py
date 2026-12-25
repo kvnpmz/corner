@@ -25,13 +25,29 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
     }
     float lit=.73+.18*n.y+.12*n.z-.08*n.x;
     if (id==30) {
-        c*=vec3(.85,.95,1.02)*lit;
-        c=mix(c,vec3(.94,.77,.58),.24);
+        // Soft light broken by the roof line. The bright street is behind dusty glass.
+        float sun=smoothstep(-.28,.42,pos.y+.42*mod(pos.x+3.,6.)-2.45);
+        float glass=dot(v,vec3(.34,-.22,.46))+.23*v.y;
+        float reflected=smoothstep(.51,.54,glass)*(1.-smoothstep(.56,.69,glass));
+        float passing=1.-smoothstep(.0,1.6,abs(pos.x+4.1*(time-1.6)));
+        passing+=1.-smoothstep(.0,1.45,abs(pos.x-4.4*(time-23.85)));
+        c*=lit*(vec3(.685,.88,1.03)+sun*vec3(.51,.314,.12));
+        c=mix(c,vec3(.87,.818,.699),.27+.10*reflected+.085*passing);
+        c+=.027*vec3(.65,.72,.83)*sin(5.45*pos.y+pos.x*.72);
     }
-    if (id==31) c*=lit;
+    float beam=smoothstep(.0,.14,mod(pos.x-.44*pos.z+.17*pos.y+.04,1.03)-.057);
+    if (id==31) {
+        c*=lit*(vec3(.87,.94,.98)+vec3(.35,.2,.067)*beam);
+        c+=.045*max(0.,n.x)*vec3(1.,.78,.5);
+        if (pos.y<1.14) c*=1.-.47*zone(vec2(abs(pos.x),pos.y),vec2(.327,.931),vec2(.27,.35));
+    }
     if (id==32) {
         vec2 q=vec2(abs(pos.x),pos.z);
-        c*=lit*(1.-.66*zone(q,vec2(.306,.596),vec2(.091,.07)));
+        float ray=smoothstep(.22,.52,pos.z)*beam;
+        c*=vec3(.75,.825,.867)+vec3(.47,.27,.086)*ray;
+        c*=lit*(1.-.72*zone(q,vec2(.262,.61),vec2(.087,.069)));
+        c*=1.-.21*zone(q,vec2(.28,.64),vec2(.09,.104));
+        c*=1.-.37*zone(q,vec2(.329,.369),vec2(.12,.094));
     }
     if (id==33) c*=.84+.22*n.y+.14*n.z;
     return -1;
@@ -62,12 +78,55 @@ def coffee(m):
     m.lathe(p,[(.070,.037),(.070,0)],"3f1c12","grain",sides=24,spec=33)
     m.tube([[.04,.066,0],[.059,.068,0],[.066,.06,0],[.063,.043,0],[.036,.027,0]],.005,"fbebd6","grain",10,.6,33)
 
+def street(m):
+    """Wrought iron, pale winter sun, blue shutters. All through the café glass."""
+    m.box([0,3,-8],[36,11,.24],"c59067","plaster",1,30)
+    for i in range(-3,4):
+        x=6*i
+        m.box([x,2,-7.869],[5.97,8,.04],["c3885c","ce9d76","d9b488","b8866c"][i%4],"plaster",.58,30)
+        for u in (-2.91,2.91):
+            m.box([x+u,2,-7.79],[.14,8,.11],"d8b88b","plaster",1,30)
+        for y,w,d in [(.55,.2,.52),(.67,.09,.61),(3.61,.16,.41),(3.75,.11,.49)]:
+            m.box([x,y,-7.78],[5.96,w,d],"e1bc98","plaster",1,30)
+    for j in range(-7,8):
+        x=2*j
+        m.box([x,2,-7.8],[1.2,2.6,.2],"efdaad","plaster",1,30)
+        m.box([x,2,-7.67],[1.03,2.4,.11],"355561","grain",1,30)
+        m.box([x,2,-7.588],[.045,2.4,.065],"f2d7aa","elm",2,30)
+        for y in (1.51,2.44):
+            m.box([x,y,-7.59],[1,.045,.07],"d8b08c","elm",2,30)
+        m.box([x,.81,-7.56],[1.47,.14,.33],"f4cd97","plaster",2,30)
+        m.box([x,3.35,-7.6],[1.42,.10,.42],"f8d9a9","plaster",1,30)
+        for side in (-1,1):
+            tint=["366465","37505b","497274"][j%3]
+            u=x+side*.758
+            m.box([u,2.08,-7.764],[.323,2.31,.073],tint,"elm",2,30)
+            for y in (1.,2.25,3.16):
+                m.box([u,y,-7.71],[.323,.064,.05],"365259","elm",3,30)
+        if j%3!=1:
+            m.box([x,1.471,-7.371],[1.37,.05,.075],"222f37","metal",3,30)
+            for k in range(-5,6):
+                m.box([x+.128*k,1.15,-7.371],[.029,.66,.029],"252f39","metal",3,30)
+        if j%2:
+            m.box([x,1.,-7.34],[.83,.22,.31],"973d2b","plaster",2,30)
+            for k in range(5):
+                m.ball([x-.31+.15*k,1.12+.046*np.cos(k*11),-7.32],(.162,.12,.129),"486645","grain",7,spec=30)
+
+
+def saucer_details(m):
+    m.tube([[-.062,.014,.014],[-.064,.02,-.013],[-.07,.024,-.055]],.003,"957557","metal",6,.4,33)
+    m.ball((-.062,.014,.021),(.009,.003,.013),"c8ab85","metal",8,spec=33)
+    m.lathe([0,0,0],[(.010,.071),(.012,.073)],"94512c","grain",sides=28,spec=33)
+
+
 def booth():
     m=Mesh()
-    m.box([0,.718,.629],[1.48,.064,.698],"99613c","elm",2.6,32)
+    m.box([0,.718,.792],[1.48,.064,1.024],"99613c","elm",2.6,32)
     m.box([0,.68,.629],[1.46,.023,.675],"543021","elm",3,31)
-    for x in [-.306,.306]:
-        with m.at([x,.75,.596],ry(190 if x<0 else 14)):coffee(m)
+    for x in [-.267,.257]:
+        with m.at([x,.75,.61],ry(208 if x<0 else -23)):
+            coffee(m)
+            saucer_details(m)
     m.box([0,.41,0],[3,.105,.48],"824037","cloth",3,31)
     m.box([0,.73,-.276],[3,.81,.17],"7a2f24","cloth",3,31)
     for x in np.arange(-1.48,1.51,.135):
@@ -81,13 +140,7 @@ def booth():
     m.box([0,1.84,-.604],[6,.064,.125],"2d5651","elm",2,31)
     for i in range(-20,21):
         m.box([i*.156,2.09,-.96],[.156,.03,1.05],("b94d2c" if i%2 else "f5dfa9"),"cloth",3,31,rot=rx(-17))
-    m.box([0,3,-8],[36,11,.24],"c59067","plaster",1,30)
-    for x in range(-14,15,2):
-        m.box([x,2,-7.8],[1.21,2.6,.2],"e6c499","plaster",1,30)
-        m.box([x,2,-7.67],[1.03,2.4,.11],"30505a","grain",1,30)
-        m.box([x,2,-7.59],[.058,2.4,.07],"c19468","elm",2,30)
-        m.box([x,2.4,-7.59],[1,.064,.07],"daa97c","elm",2,30)
-        m.box([x,.81,-7.56],[1.47,.14,.33],"f4cd97","plaster",2,30)
+    street(m)
     return m
 
 def ease(t):
