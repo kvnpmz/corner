@@ -1,4 +1,10 @@
 # Part 34 • The Corner • The Polygraph
+Master • films/part34.mp4
+SHA-256 • 47be6f5f4e249f90aac3e25d594b6a582d68fb4d0ef62a7d9538925532432d8e
+Source commit • adf22cb94ff733aabcce1516269e9438c1671e0c
+Script • ../archive/corner/part34/SCRIPT.md
+Frames • 1687 at 30 fps
+Duration • 0:56.233
 Story • Gus gets a confirmed lead on a Russian spy. After the polygraph catches Marv lying twice about his new mustache, Gus has a more pressing question for him.
 Cast • Marv (M, Pocket jean) and Gus (G, Pocket javert).
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white for Gus. Gus wears a swept, curled mustache for this episode only.
