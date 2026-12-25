@@ -64,7 +64,7 @@ def design(s):
     rub(1194,.66,-38,(242,1590),-.1)
     bang=when("moment.bang")
     rub(bang-31,.47,-41,(331,2721),-.21)
-    cue=sound.raw(marv_pistol.SOUND)
+    cue=sound.raw(marv_pistol.SOUND).copy()
     cue[:30*1600]*=.23
     s.add("foley",cue,frame=bang-marv_pistol.PEAK,db=-25.4,pan=-.11,fade=.003)
     for i,delay in enumerate([1350,2790,4554]):
