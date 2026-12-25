@@ -316,7 +316,8 @@
       "visible": [
         "M"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 714
     },
     {
       "id": "even",
@@ -325,7 +326,8 @@
       "visible": [
         "G"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 818
     },
     {
       "id": "private",
@@ -334,7 +336,8 @@
       "visible": [
         "M"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 818
     },
     {
       "id": "file",
@@ -394,7 +397,8 @@
       "visible": [
         "M"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 704
     },
     {
       "id": "knew",
@@ -403,7 +407,8 @@
       "visible": [
         "G"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 724
     },
     {
       "id": "entitled",
@@ -412,7 +417,8 @@
       "visible": [
         "M"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 726
     },
     {
       "id": "zero",
@@ -421,7 +427,8 @@
       "visible": [
         "G"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 714
     },
     {
       "id": "outrage",
@@ -430,7 +437,8 @@
       "visible": [
         "M"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 874
     },
     {
       "id": "refuse",
@@ -468,7 +476,8 @@
       "visible": [
         "G"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 818
     },
     {
       "id": "testimony",
@@ -477,7 +486,8 @@
       "visible": [
         "M"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 818
     },
     {
       "id": "silence",
@@ -486,7 +496,8 @@
       "visible": [
         "G"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 818
     },
     {
       "id": "irreplaceable",
@@ -495,7 +506,8 @@
       "visible": [
         "M"
       ],
-      "set": "office"
+      "set": "office",
+      "subtitles": 818
     }
   ],
   "actions": [

@@ -2,13 +2,18 @@
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFont, ImageDraw
-import look, play, business, marv_pistol, pink_coupe as coupe, street
+import look, play, business, marv_pistol, pink_coupe as coupe, street, needlework
 from ensemble import men, tux
 from model import Mesh, ry, rx, rz
 
 palette=men
 def fit(k,man):
-    if k=='G':man.design.update(crown=None,tie=None,hand="b97049")
+    man.design.update(crown=None, tie=None, cuffs=None)
+    man.design["maps"] = dict(man.design["maps"], coat="cloth", band="rib")
+    man.design["band"] = dict(colour="0c5735" if k=="M" else "961a23", tile=(3,.75))
+    man.bind = dict(man.bind, key="noPlans")
+    if k=="G":
+        man.design["hand"]="b97049"
 
 def pose(k,f):
     return business.pose(k,f)
@@ -115,6 +120,7 @@ def stage(width,samples):
     scope=look.Look(width,samples=samples,samplers=coupe.SAMPLERS,episode=src,once=samples==4)
     coupe.upload(scope)
     men.upload(scope)
+    scope.map("noPlans", needlework.jersey())
     marv_pistol.upload(scope)
     scope.map('schedule',paper_map())
     street.textures(scope)

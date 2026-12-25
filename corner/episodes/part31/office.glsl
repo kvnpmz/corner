@@ -47,6 +47,14 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         }
         return mat;
     }
+    if(id==17 && artist<=1) {
+        float chest=1.-smoothstep(17.04,17.19,tag);
+        vec3 dye=artist==0?vec3(.045,.43,.234):vec3(.766,.064,.108);
+        vec3 rib=mapAt(tex,col.xy);
+        float letter=mapAt(key,uv).r*chest*step(.01,uv.y);
+        c=col.z*mix(dye,vec3(1.25,1.21,1.16),letter)*(.35+.65*rib);
+        return 2;
+    }
     if(id>=10 && id<30){
         int mat=seated(id,c,n,v,loc);
         if(id==11 && artist==1)c*=vec3(1.09,1.16,1.24);
