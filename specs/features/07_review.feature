@@ -1,0 +1,122 @@
+Feature: Inspect a film and make the limits of review visible
+
+  # test_looks.test_frames_ranges_and_names_mix
+  # test_looks.test_every_sheet_fits_the_box_and_uses_it
+  # test_looks.test_each_picture_lands_in_its_own_cell
+  # test_previews.test_native_frame_and_range
+  @R01 @tested @post28
+  Scenario: Inspect the same moments in a live scene and a finished cut
+    Given a named shot spans frames 10 through 19
+    When the filmmaker requests "0,10:15:2" and the shot by name
+    Then the combined sorted unique frame selection is 0, 10, 12, 14, 15, 19
+    And a normal sheet fits the picture cells within 720 by 1280 before adding gutters
+    And a native single frame has no added labels
+
+  # test_looks.test_where_gives_metres_pixels_and_gaze
+  # test_looks.test_a_trial_names_every_problem_and_only_on_the_frames_asked_for
+  # test_looks.test_levels_compare_speech_with_everything_under_it
+  @R02 @tested @post28
+  Scenario: Diagnose a specific beat before investing in a new movie
+    Given a loaded scene with a measured mix
+    When the filmmaker queries positions, trials a frame range and inspects levels
+    Then positions include physical and screen coordinates and gaze
+    And the trial groups problems in the chosen range
+    And levels compare speech to the other sound underneath it
+
+  # test_previews.test_reversals_and_smooth_drift
+  # test_previews.test_preview_uses_absolute_numbers_and_resets_at_cuts
+  # test_efficiency.test_decode_compare_and_crop
+  @R03 @tested
+  Scenario: Investigate a note about shaking
+    Given two versions of a shot with different motion
+    When the filmmaker compares the pictures and inspects reversals
+    Then rapid reversals can be distinguished from smooth drift
+    And frame references stay in film coordinates across cuts
+    And the filmmaker can inspect a crop of the changed area
+
+  # test_efficiency.test_archives_and_guards
+  # test_efficiency.test_evidence_stale_or_failed
+  @R04 @tested
+  Scenario: Save an iteration for comparison
+    Given current movie evidence
+    When the filmmaker archives an iteration or snapshots evidence under a fresh label
+    Then a repeat cannot overwrite the saved label
+    And stale or failed evidence cannot stand in for a checked result
+
+  # test_ratchet.test_compares_with_the_nearest_release_and_says_so
+  # test_ratchet.test_out_of_order_numbers_never_wait_for_a_missing_film
+  # test_ratchet.test_unverifiable_release_is_passed_over_by_name
+  @R05 @tested
+  Scenario: Compare a candidate out of sequence
+    Given the immediately preceding film is missing or unverifiable
+    When the filmmaker requests an automatic comparison
+    Then the nearest earlier verifiable comparison is preferred
+    And a later comparable film can be used if no earlier one qualifies
+    And skipped unverifiable records are identified
+
+  # test_listen.test_nothing_but_an_explicit_command_asks
+  # test_listen.test_only_sound_corner_made_leaves_this_computer
+  @R06 @tested
+  Scenario: Keep the optional remote listener separate from local checks
+    Given the filmmaker has not explicitly requested remote listening
+    When a film is built, checked or reviewed locally
+    Then no remote opinion is requested
+    And an explicit request for a clip from a known reference directory is refused even with an ownership assertion
+
+  # cornerctl/listening.py origin, Listener._permit, Enquiry
+  @R07 @observed
+  Scenario Outline: Bound an explicit listening request
+    Given an otherwise valid question about <input>
+    When the caller asks for listening
+    Then <outcome>
+    Examples:
+      | input                                                | outcome                                       |
+      | seven recordings                                     | reject the request                             |
+      | clips totalling more than 180 seconds                 | reject the request                             |
+      | a temporary file of unknown origin without assertion | require an explicit assertion of Corner origin |
+      | partially duplicated recordings in one comparison    | reject the ambiguous comparison                |
+
+  # test_listen.test_each_sending_is_announced_and_a_saved_answer_sends_nothing
+  # test_listen.test_unchanged_questions_reuse_answers_whatever_the_names_or_order
+  # test_listen.test_identical_samples_need_no_question
+  @R08 @tested
+  Scenario: Avoid unnecessary transmission
+    Given the caller explicitly asks about eligible recordings
+    When only the names or order change for an equivalent cached question
+    Then the answers correspond to the right recordings without sending them again
+    And identical samples need no comparison request
+    And a new transmission is announced
+
+  # test_listen.test_position_or_disagreement_never_becomes_a_verdict
+  # test_listen.test_choices_are_asked_both_ways_round
+  # test_listen.test_unavailable_backends_explain_themselves_and_save_nothing
+  @R09 @tested
+  Scenario: Do not turn uncertain advice into approval
+    Given a question with fixed choices about one recording
+    When reversing the choices changes the preferred answer
+    Then there is no stable verdict
+    And unavailable service cannot be recorded as a successful answer
+
+  # test_dialogue.test_any_line_can_be_asked_about_and_the_answers_are_kept
+  # test_packet.test_answers_reach_a_finished_packet_until_a_release_starts
+  @R10 @tested
+  Scenario: Retain advice with its subject
+    Given a packet exists for the current movie
+    When the filmmaker explicitly asks about an unflagged line
+    Then the answer is associated with that recording and available for review
+    And a release already in progress keeps its original packet
+
+  @R11 @policy
+  Scenario: Show a checked film to the owner
+    Given the filmmaker has watched the whole cut, examined important beats and reviewed sound as far as possible
+    And recorded observations, fixes and uncertainty under this movie's hash
+    When the gate passes
+    Then the filmmaker presents its path, full SHA-256, duration, changes, open issues and limits of review
+    And waits for the owner
+
+  @R12 @policy
+  Scenario: Respond to owner notes
+    Given the owner has seen one candidate and now asks for a changed ending
+    When the filmmaker revises the film
+    Then the latest instruction supersedes conflicting brief text
+    And a changed movie needs its own checks, review and explicit approval

@@ -1,0 +1,159 @@
+Feature: Produce and inspect a cut without losing previous work
+
+  # test_direct.test_out_of_range_edit_never_replaces_a_good_conform
+  # test_direct.test_failed_publication_rolls_back
+  @B01 @tested
+  Scenario: Keep the last valid edit when compilation fails
+    Given an existing compiled edit
+    When a new edit is out of bounds or a handled error occurs replacing the edit bundle
+    Then the previous compiled outputs survive
+    And the failed attempt is not a successful preparation
+
+  # test_direct.test_prepare_commits_only_the_episode_before_final_prep
+  # test_direct.test_parallel_preparations_and_local_cue_correction
+  @B02 @tested
+  Scenario: Prepare independent episodes in one checkout
+    Given changed sources for two episodes and unrelated work
+    When the filmmakers prepare their respective edits
+    Then each changed episode records its own sources before its generated edit
+    And each commit is confined to that episode
+    And unrelated staging and unstaged changes survive
+    And repeating unchanged preparation creates no extra source or conform commit
+
+  # engine/directed.py saved_inputs, fingerprint, cornerctl/production.py sources
+  @B03 @observed
+  Scenario Outline: Refuse stale preparation
+    Given an edit prepared against identified inputs and tools
+    When <change>
+    Then the old receipts cannot support a fresh production proof
+    Examples:
+      | change                                             |
+      | a take's recovery copy is lost                     |
+      | a declared music file changes                      |
+      | a new file appears in the episode's media folder  |
+      | a shader changes                                   |
+      | a required stem no longer matches its receipt      |
+      | a tool included in the preparation changes         |
+
+  # engine/render_cut.py main, render, engine/presets.py encode
+  @B04 @observed
+  Scenario Outline: Keep trial outputs apart
+    Given a prepared production with the prerequisites for <kind>
+    When the filmmaker renders a <kind>
+    Then its picture size is <size>
+    And its destination within the episode is <destination>
+    Examples:
+      | kind      | size     | destination                    |
+      | workprint | 360x640  | work/early/night/workprint.mp4 |
+      | look      | 720x1280 | work/look/night.mp4            |
+      | candidate | 720x1280 | candidate.mp4                  |
+
+  # engine/render_cut.py checked_preview, main, engine/screening.py workprint
+  @B05 @observed
+  Scenario: Require an earlier checked cut
+    Given the candidate's edit is prepared and committed
+    When the workprint is missing or its decode or audio evidence names different bytes
+    Then candidate rendering is refused
+    And a full-size look alone does not satisfy the prerequisite
+
+  # test_production.test_interrupted_candidate_review_reuses_only_an_intact_encode
+  # test_production.test_preserve_and_refuse
+  @B06 @tested
+  Scenario: Recover from interruption after encoding
+    Given a finished candidate whose review was interrupted
+    When the filmmaker retries with identical inputs and intact movie and render records
+    Then review can continue on that encode
+    But a changed movie is ineligible for reuse
+    And preserving an older version must not overwrite conflicting saved bytes
+
+  # test_movie.test_order_and_slot_reuse
+  # test_movie.test_mesh_failure_propagates
+  # test_movie.test_encoder_order_and_failures
+  # test_movie.test_production_cannot_silently_render_sequentially
+  @B07 @tested
+  Scenario: Preserve presentation order under load
+    Given geometry for multiple pictures is in flight
+    When the rendering stages progress at different speeds
+    Then pictures reach the encoder in the requested order
+    And geometry or encoder failure propagates
+    And the current production profile rejects a silent fallback to sequential rendering
+
+  # test_movie.test_native_geometry_matches_numpy
+  # test_movie.test_oversize_or_nonstandard_mesh_keeps_precision
+  # test_movie.test_portable_readback_order_flip_and_cleanup
+  @B08 @tested
+  Scenario: Optimized and portable drawing agree
+    Given the same supported geometry and ordered readback requests
+    When optimized and reference paths are compared
+    Then the geometry agrees within its numerical test tolerance
+    And oversized or nonstandard geometry keeps its precision
+    And the returned pictures preserve orientation and order
+
+  # engine/check.py streams, decode, engine/presets.py delivery, engine/screening.py review
+  @B09 @observed
+  Scenario: Check one full-quality delivery file
+    Given a completed candidate for a 1568-frame film
+    When its streams and render evidence are checked
+    Then it has 1568 decodable upright 720 by 1280 H.264 High yuv420p BT.709 pictures at 30 fps
+    And AAC-LC stereo sound at 48000 Hz
+    And both start at zero with continuous video timestamps and fast start
+    And delivery encoder settings and four-sample rendering are confirmed
+
+  # test_ratchet.test_exact_limits_and_just_outside
+  # test_ratchet.test_nonfinite_audio_missing_windows_and_invalid_clocks
+  # test_diagnostics.test_loudness_sync_and_picture_fail_together
+  @B10 @tested
+  Scenario Outline: Apply sound limits to otherwise valid evidence
+    Given three distinct valid sync windows
+    When integrated loudness is <LUFS>, true peak is <dBTP>, maximum absolute lag is <samples> and minimum correlation is <correlation>
+    Then sound evidence <result>
+    Examples:
+      | LUFS   | dBTP  | samples | correlation | result |
+      | -16.5  | -1    | 1       | 0.90        | passes |
+      | -13.8  | -1    | 0       | 1           | passes |
+      | -16.51 | -2    | 0       | 1           | fails  |
+      | -13.79 | -2    | 0       | 1           | fails  |
+      | -15    | -0.99 | 0       | 1           | fails  |
+      | -15    | -2    | 2       | 1           | fails  |
+      | -15    | -2    | 1       | 0.899       | fails  |
+
+  # test_ratchet.test_catches_regressions_even_if_engine_status_says_pass
+  # test_ratchet.test_nonfinite_audio_missing_windows_and_invalid_clocks
+  @B11 @tested
+  Scenario: Recheck measurements independently of the pass label
+    Given a report labelled pass
+    When its clock is inconsistent, a sync window is missing or a measurement is nonfinite
+    Then the report is not accepted as passing evidence
+
+  # test_stillness.test_an_undeclared_still_is_shown_and_never_fails
+  # test_stillness.test_a_declared_hold_covers_only_what_it_names
+  # test_stillness.test_a_movie_that_stopped_fails_even_inside_a_declared_hold
+  # test_subtitles.test_text_hides_neither_a_frozen_nor_a_black_picture
+  @B12 @tested
+  Scenario Outline: Distinguish deliberate stillness from a lost picture
+    Given <picture>
+    When the picture is checked separately from the captions
+    Then <result>
+    Examples:
+      | picture                                                        | result                                  |
+      | an undeclared one-second still with no expected motion         | flag it for review without failing it   |
+      | the same still fully covered by a reasoned hold                | suppress the undeclared still warning   |
+      | a hold where fresh reference pictures show lost visible motion | fail the screening                      |
+      | a black frame with white subtitles                             | flag exposure                           |
+
+  # engine/screening.py review, engine/check.py picture
+  @B13 @observed
+  Scenario: Screen the encoded result against the scene
+    Given a fully decoded movie and identified comparison frames
+    When a required live reference differs beyond the allowed picture limits
+    Then screening fails on the affected frame
+    And an unexpected duplicate, near freeze, suspect exposure or excessive non-cut change fails movie checks
+
+  # test_movie.test_cache_integrity_inputs_and_bypass
+  # test_movie.test_only_new_bytes_and_new_judges_are_asked
+  @B14 @tested @post28
+  Scenario: Reuse only matching measurements
+    Given a prior set of measurements for exact inputs and a particular measuring program
+    When a measurement is requested again
+    Then unchanged inputs can reuse their answers in request order
+    And changed inputs, a changed program, damaged cache or forced freshness require new answers
