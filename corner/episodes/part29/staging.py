@@ -188,7 +188,9 @@ def stage(width,samples):
     men.upload(scope)
     shirts(scope)
     office.textures(scope)
-    walls=dict(draws=scope.upload(office.room(Mesh()).pack()),uniforms=dict(cabin=0))
+    # Stationery and wall signs use their own grain, independent of either shirt.
+    walls=dict(draws=scope.upload(office.room(Mesh()).pack()),
+               bind={'cloth':'cloth'},uniforms=dict(cabin=0))
     return scope
 
 def prepare(f,batch_type=Mesh):
@@ -204,7 +206,7 @@ def prepare(f,batch_type=Mesh):
     chair(props,f-when('shot.standing.start'))
     office.door(props,f)
     office.clock(props,f)
-    layers.append(dict(mesh=props.pack(),uniforms=dict(cabin=0)))
+    layers.append(dict(mesh=props.pack(),bind={'cloth':'cloth'},uniforms=dict(cabin=0)))
     return layers
 
 def draw(f,layers,*,readback=None):
