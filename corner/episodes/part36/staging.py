@@ -13,6 +13,8 @@ from characters.detail import CREW
 palette = men
 PEOPLE = Path("library/vehicles/pink_coupe/v1/actors.glsl")
 PAINT = """
+uniform vec3 outsole[12];
+uniform vec3 centerLoad;
 int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
     if(id>=10 && id<30) {
         int m = seated(id,c,n,v,loc);
@@ -27,12 +29,26 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
     if(id==35){c*=1.37;return 0;}
     if(id==31) { c=texture(tex,uv).rgb*col; return 0; }
     if(id==32) {
-        vec2 p=pos.xy;
-        float s=pos.z-.74*pos.y+.4*pos.x;
-        float light=smoothstep(-.08,.09,s+.44)*(1.-smoothstep(.95,1.09,s));
-        c*=mix(vec3(.74,.81,.87),vec3(1.13,1.,.83),light);
-        c*=.68+.32*smoothstep(.02,1.28,p.y);
-        return 0;
+        float s=pos.x+.52*pos.y-.73*pos.z;
+        float light = smoothstep(1.,1.096,s)*(1.-smoothstep(2.58,2.685,s));
+        float panes = 1.-.66*(1.-smoothstep(.015,.076,abs(s-1.79)));
+        float trim = .82+.18*smoothstep(0.,.19,abs(pos.y-1.02));
+        c*=mix(vec3(.53,.55,.64),vec3(.92,.82,.7),light*panes);
+        c*=trim*(.83+.17*smoothstep(.02,1.28,pos.y));
+        return -1;
+    }
+    if(id==36){
+        float shade=.0;
+        for(int i=0;i<12;i++) {
+            vec3 r=pos-outsole[i];
+            shade+=.61*zone(r.xz,vec2(.0,.065),vec2(.094,.164))*exp(-6.*max(0.,-r.y));
+            shade+=.29*zone(r.xz,vec2(.026,.063),vec2(.21,.27));
+        }
+        shade+=.47*zone(pos.xz,centerLoad.xz,vec2(.59,1.29));
+        c*=max(.2,1.-shade);
+        c*=vec3(.76,.74,.78)*(.89+.12*n.y);
+        c+=c*vec3(.58,.46,.28)*smoothstep(.12,.88,sin(2.1*pos.x-1.5*pos.z+.2));
+        return -1;
     }
     if(id==33){ c=mix(c,vec3(.98,.85,.69),.33); return -1; }
     if(id==34) {
@@ -122,17 +138,16 @@ def couch(m,f):
             for j,((x,y),(a,d)) in enumerate(zip(path,path[1:])):
                 with m.at([0,0,z],np.eye(3)*(1.012 if z else 1)):
                     m.quad([[x,y,-w/2],[a,d,-w/2],[a,d,w/2],[x,y,w/2]],c,'grain' if z else 'cloth',(np.hypot(a-x,d-y),w),spec=0 if z else 34)
-        u = b.turn(f)
-        if f>=0:
-            a=when("shot.seized.start")
-            unfurl=ease((f-a+3)/15)
-            r=rz(11*(1-unfurl)+7*sin((f-a)*.24)*np.exp(-.033*max(0,f-a)))@ry(160*(1-unfurl))@rx(4)
-            tie=A([.034,.53,1.355])
-            m.tube([[.016,.619,1.235],[.016,.64,1.28],tie,[.04,.64,1.282],[.05,.62,1.23]],.004,'dec796','grain',5)
-            with m.at(tie,r):
-                with m.at([0,-.095,0]):
-                    m.box([0,0,-.003],[.408,.218,.005],"d7b578","grain")
-                    card(m,'sofa',.404,.214)
+        # The man on the near end changes direction and the tag flips over.
+        a=when('shot.seized.start')-3
+        unfurl=ease((f-a+3)/17)
+        swing=sin(pi*unfurl)
+        r=rz(10*(1-unfurl)+7*sin((f-a)*.24)*np.exp(-.033*max(0,f-a)))@ry(174*(1-unfurl))@rx(4)
+        tie=A([.034,.525+.061*swing,1.365+.16*swing])
+        m.tube([[.016,.619,1.235],[.016,.64,1.28],tie,[.04,.64,1.282],[.05,.62,1.23]],.004,'dec796','grain',5)
+        with m.at(tie+r@[0,-.095,0],r):
+            m.box([0,0,-.003],[.408,.218,.005],"d7b578","grain")
+            card(m,'sofa',.404,.214)
 
 def upright(m,f):
     origin,R = b.piano(f)
@@ -141,16 +156,17 @@ def upright(m,f):
         wool='516e89'
         m.box([0,.59,-.125],[1.48,1.18,.348],"3b2c2b","elm")
         padded(m,[0,.624,-.122],[1.52,1.19,.4],wool,.034)
+        m.quad([[-.746,.901,.08],[.746,.901,.08],[.746,1.193,.08],[-.746,1.193,.08]],wool,'cloth',(1.32,.277),spec=34)
         for y in [.16,.575,.978,1.196]:
             m.box([0,y,.085],[1.516,.018,.025],"d8a665","cloth")
         padded(m,[0,1.216,-.104],[1.566,.089,.46],'38536a',.02)
         m.box([0,.671,.223],[1.523,.089,.376],'2c2120','elm')
-        m.box([0,.726,.248],[1.44,.075,.305],'161618','elm')
-        for j in range(40):
-            x=(j-19.5)*.0348
-            m.box([x,.767,.286],[.032,.089,.264],'ffedce','grain',spec=33)
-            if j%7 not in (2,6) and j<39:
-                m.box([x+.017,.827,.245],[.023,.061,.212],'100e12','elm')
+        m.box([0,.726,.248],[1.44,.075,.325],'161618','elm')
+        for j in range(33):
+            x=(j-16)*.0422
+            m.box([x,.767,.286],[.033,.087,.264],'ffedce','grain',spec=33)
+            if j%7 not in (2,6) and j<32:
+                m.box([x+.021,.826,.291],[.026,.089,.252],'100e12','elm')
         padded(m,[0,.895,.128],[1.494,.098,.14],'597a91',.023)
         m.box([0,.134,.022],[1.52,.103,.205],'422e24','elm')
         for s in (-1,1):
@@ -160,7 +176,7 @@ def upright(m,f):
             m.lathe([x,.11,.343],[(0,.039),(.105,.044),(.14,.066),(.19,.052),(.409,.044),(.5,.061),(.565,.06)],'452723','elm')
             for z in (-.198,.315):
                 m.ball([x,.038,z],[.039,.044,.033],'c78739','metal')
-            m.tube([[x*s*s,.151,.388],[x,.15,.03]],.017,'966a45','metal')
+            m.tube([[x,.151,.388],[x,.15,.03]],.017,'966a45','metal')
             x=.544*s
             # Slings go under the base and taut to the hook above.
             path=[[x*.29,2.7,-.07],[x,1.27,-.344],[x,.033,-.348],[x,.018,.19],
@@ -242,15 +258,15 @@ def hall():
 
 def stairs():
     m=Mesh()
-    m.box([0,-.087,.2],[5,.174,11.2],'987554','plaster')
+    m.box([0,-.087,.2],[5,.174,11.2],'987554','plaster',spec=36)
     for i in range(14):
         z=-(i+.5)*b.TREAD
         level=(i+1)*b.RISE
-        m.box([0,level-.087,z],[2.84,.174,.40],'84583e','elm')
+        m.box([0,level-.087,z],[2.84,.174,.40],'84583e','elm',spec=36)
         m.box([0,level-.032,z+.173],[2.844,.06,.052],'cc9261','elm')
-        m.box([0,level+.002,z],[1.623,.004,.395],'7a3533','cloth')
+        m.box([0,level+.002,z],[1.623,.004,.395],'7a3533','cloth',spec=36)
         for s in [-1,1]:
-            m.box([.756*s,level+.005,z],[.032,.002,.398],'c6a467','cloth')
+            m.box([.756*s,level+.005,z],[.032,.002,.398],'c6a467','cloth',spec=36)
             m.lathe([s*1.235,level-.02,z],[(-.035,.071),(.127,.061),(.205,.045),(.29,.062),(.46,.034),(.789,.04),(.88,.069),(.97,.06)],'523529','elm',10)
     for s in [-1,1]:
         m.tube([[s*1.235,1.046,-.01],[s*1.235,2.935,-5.6]],.072,'744930','elm')
@@ -274,10 +290,12 @@ def stage(width, samples):
 def underside(side):
     turn = hands.hand_turn(side,Z,Y)
     skin = hands.skin_of(side,'slab') @ turn.T
-    return np.quantile(skin[(skin[:,2]>.048) & (skin[:,2]<.13),1],.875)
+    return float(np.max(skin[:,1][skin[:,2]>.132]))-.003
 
 def support(p,side,wrist,fwd,palm,guide):
-    return hands.spec(wrist,guide,fwd,palm,'slab')
+    arm=hands.spec(wrist,guide,fwd,palm,'slab')
+    arm['oppose']=A(-24.)
+    return arm
 
 def pose(k,f):
     p=business.pose(k,f)
@@ -294,17 +312,27 @@ def pose(k,f):
     take=f-when('moment.take')
     for h,side in [(1,'L'),(-1,'R')]:
         if k=="G":
-            leave=ease((take-.5)/10)
-            at=o+R@[.067,.083,h*(.192+underside(side))]+A([.135,-.048,h*.043])*leave
+            leave=ease((take+.5)/10)
+            at=o+R@[.067,.083,h*(.192+underside(side))]+A([.283,.069,h*.054])*leave
             arms[side]=support(p,side,at,R@[-1,.065,0],R@[0,0,-h],[.15,-1,h*.55])
+        elif k=="M" and side=='R' and when('word.twelve.hand')<=f<when('line.twelve.end')+12:
+            # Give the work crew the credit, with one matter of fact sweep.
+            t=f-when('word.twelve.hand')
+            hand=ease(t/21)-ease((t-41)/19)
+            arm=hands.spec([-.247,1.436,.188+.111*ease(t/37)],[-.25,-1,.62],
+                           [.57,.35,.652],[.272,1,.135],'flat')
+            arms[side]=hands.blend(hands.settled(p,side),(hand,arm,[.052,0,.021]))
         elif k=="M" and f>=when("word.boast.both")-16:
             show=ease((f-when("word.boast.both")+12-h*2)/23)
-            hold=ease((take+21)/21)
-            present=A([-.208,1.272,.09-h*.176])
+            hold=ease((take+25)/25)
+            level=ease((take+25)/15)
+            present=A([-.208,1.278,.082-h*.151])
             at=mix(present, o+R@[-.13,-underside(side),-h*.105],hold)
-            at[1]-=.055*sin(pi*hold)
-            arm=support(p,side,at,mix([.36,.79,-.17-h*.61],R@X,hold),
-                        mix([.9,-.24,.54],R@Y,hold),[-.24,-1,-h*.66])
+            at[1]-=.114*sin(pi*hold)
+            at[0]-=.093*sin(pi*hold)
+            arm=support(p,side,at,mix([.19+.173*h,.75,-.11-h*.465],R@X,level),
+                        mix([1.,.04,.61],R@Y,level),[-.24,-1,-h*.66])
+            arm['oppose']=A(-8.-16*level)
             arms[side]=hands.blend(hands.settled(p,side),(show,arm,[-.035,0,-h*.067]))
     return hands.repose(p,arms) if arms else p
 
@@ -329,4 +357,8 @@ def prepare(f,batch_type=Mesh):
     return layers
 
 def draw(f,layers,*,readback=None):
-    return scope.render([walls[play.cut[f]['set']],*layers],play.lenses[f],readback=readback)
+    wall=walls[play.cut[f]['set']]
+    if play.cut[f]['set']=='stairs':
+        feet=[(a-[0,.092,0]).tolist() for k in CREW for a,_,_ in b.shoes(k,f).values()]
+        wall=dict(wall,uniforms=dict(cabin=0,outsole=feet,centerLoad=b.load(f)[0]))
+    return scope.render([wall,*layers],play.lenses[f],readback=readback)

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Moving Day",
-  "end": "moment.take+14",
+  "end": "moment.take+10",
   "moments": {
     "take": "line.hold.end+4"
   },
@@ -89,22 +89,22 @@
       ]
     },
     "insert": [
-      1.304,
-      1.561,
-      3.927,
-      0.732,
-      1.457,
-      2.86,
+      1.35,
+      1.532,
+      3.946,
+      0.727,
+      1.459,
+      2.83,
       44
     ],
     "pair": [
-      0,
-      1.61,
-      3.4,
-      0,
-      1.31,
-      0.04,
-      39
+      -1.308,
+      1.695,
+      0.426,
+      0.363,
+      1.495,
+      0.019,
+      31
     ],
     "marv": [
       0.87,
@@ -143,12 +143,12 @@
       28
     ],
     "see": [
-      -0.78,
-      1.58,
-      1.34,
-      0.374,
-      1.451,
-      0.12,
+      -0.721,
+      1.535,
+      1.12,
+      0.382,
+      1.478,
+      0.122,
       36
     ],
     "check": [
@@ -161,22 +161,22 @@
       40
     ],
     "glass": [
-      1.18,
-      1.45,
-      1.1,
-      -0.53,
-      1.55,
-      0.25,
-      43
+      0.747,
+      1.587,
+      0.539,
+      -0.466,
+      1.54,
+      0.164,
+      40
     ],
     "sales": [
-      0.97,
-      1.54,
-      1.22,
+      0.905,
+      1.542,
+      1.117,
       -0.47,
-      1.512,
-      0.04,
-      34
+      1.527,
+      0.041,
+      33
     ],
     "math": {
       "from": [
@@ -199,22 +199,61 @@
       ]
     },
     "pass": [
-      1.14,
-      1.819,
-      0.84,
-      -0.342,
-      1.453,
-      0.053,
+      1.12,
+      1.806,
+      0.785,
+      -0.341,
+      1.442,
+      0.024,
       40
     ],
     "give": [
       0.12,
       1.776,
-      2.245,
+      2.32,
       0,
-      1.384,
+      1.352,
       0.065,
       46.5
+    ],
+    "dont": [
+      -0.854,
+      1.456,
+      0.669,
+      0.423,
+      1.635,
+      0.06,
+      26.8
+    ],
+    "pitch": {
+      "from": [
+        0.91,
+        1.553,
+        1.166,
+        -0.47,
+        1.49,
+        0.06,
+        33
+      ],
+      "to": [
+        0.83,
+        1.55,
+        0.889,
+        -0.463,
+        1.554,
+        0.072,
+        32
+      ],
+      "curve": "ease"
+    },
+    "gesture": [
+      0.884,
+      1.577,
+      0.921,
+      -0.439,
+      1.511,
+      0.08,
+      35.5
     ]
   },
   "shots": [
@@ -242,8 +281,8 @@
       ],
       "camera": "pair",
       "set": "hall",
-      "action": "Gus turns from the stairs.",
-      "subtitles": 1018
+      "action": "Over Marv's shoulder, Gus turns back from the flight.",
+      "subtitles": 1020
     },
     {
       "id": "account",
@@ -251,9 +290,10 @@
       "visible": [
         "M"
       ],
-      "camera": "marv",
+      "camera": "gesture",
       "set": "hall",
-      "action": "He has multiplied the request by twelve."
+      "action": "He has multiplied the request by twelve.",
+      "subtitles": 1030
     },
     {
       "id": "phone",
@@ -281,7 +321,7 @@
       "visible": [
         "G"
       ],
-      "camera": "gus",
+      "camera": "dont",
       "set": "hall",
       "action": "No."
     },
@@ -401,7 +441,7 @@
       "visible": [
         "M"
       ],
-      "camera": "sales",
+      "camera": "pitch",
       "set": "hall",
       "action": "Pitch the warehouse."
     },
@@ -546,6 +586,28 @@
       "word.twelve.twelve+3",
       {
         "strength": 0.68
+      }
+    ],
+    [
+      "there",
+      "G",
+      "look",
+      "word.eight.morning+12",
+      {
+        "to": "treads",
+        "manner": "sidelong",
+        "cheat": 27
+      }
+    ],
+    [
+      "busy",
+      "G",
+      "look",
+      "word.eight.said",
+      {
+        "to": "M",
+        "manner": "turn",
+        "cheat": 14
       }
     ],
     [
@@ -761,11 +823,25 @@
       "lean",
       "moment.take+7",
       {
+        "rise": 6,
+        "hold": "end",
         "values": {
           "bx": 5
-        },
-        "rise": 6,
-        "fall": 6
+        }
+      }
+    ],
+    [
+      "guarantee",
+      "M",
+      "lean",
+      "word.storage.security-2",
+      {
+        "rise": 14,
+        "hold": 7,
+        "fall": 21,
+        "values": {
+          "bx": 4
+        }
       }
     ]
   ]

@@ -103,4 +103,4 @@ def carton(f):
 def piano(f):
     t = (f-when('word.proof.piano'))/30.
     # A fall on the hoist and a gentle arc on the two slings.
-    return A([-4.85+.17*sin(2.9*t),1.72-2.92*t,-1.47+.375*sin(t*2.8)]),ry(15+10*sin(2.32*t))@rz(-7+5*sin(t*3.))
+    return A([-5.43+.17*sin(2.9*t),1.64-3.13*t,-.974+.124*sin(t*3.2)]),ry(18+14*sin(t*2.32))@rz(-7+5*sin(t*3.))@rx(9)
