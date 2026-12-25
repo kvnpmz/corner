@@ -41,7 +41,7 @@
       "to": [-1.86, 1.32, 0.04, -1.4, 1.35, -1.88, 64]
     },
     "pair": [-0.44, 1.56, 2.54, -0.425, 1.36, -0.06, 49],
-    "view": [-3.92, 2.55, 2.32, 1.16, 1.24, 0, 46],
+    "view": [-4.1, 2.6, 2.66, 1.26, 1.21, 0, 46.5],
     "g": [-1.29, 1.62, 0.63, -0.079, 1.547, 0.01, 34],
     "m": [0.48, 1.65, 0.51, -0.806, 1.544, -0.076, 33],
     "gs": [-1.2, 1.65, 0.45, -0.054, 1.596, 0.019, 27],
@@ -52,7 +52,11 @@
       "from": [0.38, 1.43, -0.17, 1.3, 1.36, -1.86, 49],
       "to": [0.48, 1.45, -0.32, 1.3, 1.32, -1.86, 48]
     },
-    "book": [-0.265, 1.95, 0.93, -0.256, 1.04, 0.542, 44],
+    "book": {
+      "from": [-0.245, 2.03, 1.11, -0.272, 1.04, 0.542, 44],
+      "to": [-0.279, 1.922, 0.96, -0.278, 1.04, 0.542, 43],
+      "curve": "ease"
+    },
     "confide": {
       "from": [0.57, 1.53, 0.72, -0.77, 1.501, -0.08, 29],
       "to": [0.38, 1.59, 0.56, -0.78, 1.536, -0.08, 29],
@@ -64,10 +68,11 @@
       "curve": "ease"
     },
     "pivot": [-0.31, 1.6, 1.61, 0.025, 1.41, 0, 42],
-    "relief": [1.023, 1.636, 0.8, 0.045, 1.551, 0, 32],
-    "lean": [0.91, 1.64, 1.2, -0.272, 1.55, -0.056, 43],
-    "range": [-3.89, 2.56, 2.12, 1.17, 1.25, 0, 46],
-    "slide": [-0.1, 2.097, 1.11, -0.107, 1.062, 0.49, 58]
+    "relief": [1.045, 1.666, 0.89, 0.05, 1.584, 0.012, 33],
+    "lean": [0.94, 1.635, 0.65, -0.555, 1.55, -0.099, 28],
+    "range": [-4.12, 2.57, 2.61, 1.26, 1.22, 0, 46.5],
+    "slide": [-0.1, 2.11, 1.12, -0.115, 1.07, 0.5, 57],
+    "mat": [0.031, 1.528, 0.74, 0.466, 1.144, 0, 42]
   },
   "shots": [
     {"id":"outside","at":0,"camera":"kerb","visible":[],"set":"agency"},
@@ -101,13 +106,14 @@
     {"id":"oblige","at":1431,"camera":"pivot","visible":["G"],"set":"range"},
     {"id":"peaceful","at":1460,"camera":"relief","visible":["G"],"set":"range"},
     {"id":"question","at":1491,"camera":"lean","visible":["M","G"],"set":"range"},
-    {"id":"practice","at":1523,"camera":"range","visible":["M","G"],"set":"range"}
+    {"id":"decision","at":1519,"camera":"mat","visible":["G"],"set":"range"},
+    {"id":"practice","at":1540,"camera":"range","visible":["M","G"],"set":"range"}
   ],
   "actions": [
     ["hear","M","look",0,{"to":"G","already":true,"cheat":4}],
     ["partner","G","look",0,{"to":"M","already":true,"cheat":10}],
     ["lookdoor","G","look",1,{"to":[-25,3],"already":true,"until":91}],
-    ["begin","G","hand",113,{"side":"L","pose":"fist","wrist":[0.171,-0.135,0.28],"fwd":[0.95,0.19,0.35],"palm":[0,-0.86,0.47],"rise":23,"until":143,"fall":17}],
+    ["begin","G","hand",113,{"side":"L","pose":"fist","wrist":[0.171,-0.135,0.28],"fwd":[0.95,0.19,0.35],"palm":[0,-0.86,0.47],"rise":23,"until":143,"fall":17,"arc":0.01}],
     ["readclock","G","look",102,{"to":[4,-44],"until":145}],
     ["push","G","hand",126,{"side":"R","pose":"fist","wrist":[0.16,0.004,0.306],"fwd":[0.98,-0.34,0],"palm":[0,-1,0],"rise":14,"until":128,"fall":14,"shape":"point"}],
     ["nervous","M","feel",228,{"mood":"worry","strength":0.74}],
@@ -122,7 +128,6 @@
     ["please","M","feel",522,{"mood":"quizzical","strength":0.72}],
     ["pause","G","blink",548,{}],
     ["listen","G","feel",560,{"mood":"doubt","strength":0.53}],
-    ["easy","G","hand",597,{"side":"L","pose":"open","rise":21,"until":606,"fall":24}],
     ["think","M","look",630,{"to":[-21,12],"manner":"sidelong"}],
     ["tally","M","feel",649,{"mood":"proud","strength":0.74}],
     ["testify","M","look",673,{"to":"G","manner":"snap"}],
@@ -154,7 +159,7 @@
     ["request","M","feel",1320,{"mood":"warm","strength":0.5}],
     ["directive","M","hand",1344,{"side":"L","pose":"stop","rise":15,"until":1360,"fall":21}],
     ["gone","G","feel",1347,{"mood":"neutral","over":8}],
-    ["check","G","hand","line.wall.end+15",{"side":"L","pose":"fist","wrist":[0.171,-0.135,0.28],"fwd":[0.95,0.19,0.35],"palm":[0,-0.86,0.47],"rise":17,"until":"line.four.end-7","fall":15}],
+    ["check","G","hand","line.wall.end+15",{"side":"L","pose":"fist","wrist":[0.171,-0.135,0.28],"fwd":[0.95,0.19,0.35],"palm":[0,-0.86,0.47],"rise":17,"until":"line.four.end-7","fall":15,"arc":0.01}],
     ["down","G","look","line.wall.end+13",{"to":[4,-44],"until":"line.four.end-16"}],
     ["face","G","walk","line.four.end+24",{"to":[0,0],"face":90,"over":26}],
     ["focus","G","look","line.four.end+2",{"to":[0,-1],"manner":"whole"}],
@@ -168,7 +173,7 @@
     ["stillthere","M","feel",1562,{"mood":"doubt","strength":0.79}],
     ["flinch","M","blink",1561,{"width":5}],
     ["retract","G","hand",1156,{"side":"L","pose":"fist","shape":"loose","wrist":[0.033,-0.148,0.302],"fwd":[0.096,-0.23,0.92],"palm":[0.5,-0.8,0],"rise":8,"arc":0.128}],
-    ["lower","G","hand",1172,{"side":"L","to":"hang","rise":15,"arc":0.04}]
+    ["lower","G","hand",1172,{"side":"L","to":"hang","rise":15,"arc":0}]
   ],
   "subtitles": {
     "lockdown": [

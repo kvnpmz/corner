@@ -6,7 +6,7 @@ import marv_pistol
 import blocking as b
 from directions import when
 
-GAIN = 1.7
+GAIN = 1.0
 
 
 def levels(e):
@@ -70,3 +70,7 @@ def design(s):
         x=resample_poly(bang,100,shift)
         fx(hit,x,-17.7 if n!=b.REPORTS[-1] else -15.5,.04,.0003)
         fx(hit+1,sound.filt(x,[140,1450]),-27,-.21,.002)
+
+    # Round off only the sharpest steel and range peaks before the AAC encode.
+    foley = s.stems['foley']
+    foley[:] = .51*np.tanh(foley/.51)

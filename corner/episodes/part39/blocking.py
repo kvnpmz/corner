@@ -24,5 +24,5 @@ def prop(name, f):
     roll = 90 * (1 - ease(t, 15, 26))
     recoil = sum(keys(t-s, [(0, 0), (2, 1), (5, .46), (10, 0)])[0] for s in REPORTS)
     x = .505 + .19 * up - .044 * recoil
-    y = 1.052 + .3883 * up + .038 * recoil
+    y = 1.082 + .3583 * up + .038 * recoil
     return np.array([x, y, -.065*(1-up)]), rz(5*recoil) @ rx(roll)

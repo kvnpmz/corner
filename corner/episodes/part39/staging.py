@@ -16,15 +16,37 @@ def defenders(k, p):
     # The cups start just under Gus's collar, swivelling on the steel yoke.
     u = 1 if k == 'M' else ease(p['frame'], 'moment.seal-16', 'moment.seal')
     R = p['R']['head']
-    start = p['S'] + p['C'] @ [0, -.016, .148]
+    start = p['S'] + p['C'] @ [0, .03, .14]
     at = mix(start, p['H'] + R @ [0, -.012, -.012], u)
-    return at, slerp(p['C'], R, u), .119+.045*sin(pi*u), -90*(1-u)
+    return at, slerp(p['C'], R, u), .119+.045*sin(pi*u), -66*(1-u)
 
 
 def pose(k, f):
     p = business.pose(k, f)
     if k != 'G':
         return p
+    # Let the wrist clear the bench before the fingers curl around the grip.
+    lift = b.relative(f)
+    for side, start, finish in [('L', 0, 14), ('R', 10, 27)]:
+        if start < lift < finish:
+            u = (lift-start)/(finish-start)
+            lead = business.crew().arm(k,side,f)
+            home = business.crew().arm(k,side,f-lift+start)
+            take = business.crew().arm(k,side,f-lift+finish)
+            wrist = mix(home['wrist'],take['wrist'],ease(u,.25,1))
+            wrist[1] += (.194 if side=='L' else .087)*sin(pi*u)**2
+            lead = dict(lead,wrist=wrist)
+            hands.repose(p, {side:lead})
+    # Clear the short return of the bench on the way to the watch and file.
+    # Pull the elbow in close and then reach out, reversing that order to lower.
+    for start, peak, end, back in [(90,100,113,.05),(143,152,160,.066),
+                                   (1105,1113,1122,.123),(1157,1164,1172,.091),
+                                   (1361,1368,1378,.047),(1427,1435,1442,.065)]:
+        if start < f < end:
+            w = ease(f,start,peak) - ease(f,peak,end)
+            left = business.crew().arm(k,"L",f)
+            wrist = left['wrist'] - w*np.array([0,0,back])
+            hands.repose(p, {'L': dict(left, wrist=wrist)})
     if 112 < f < 142:
         at, R = wristwatch(p)
         push = hands.touching("R", at+R @ [0,.078,0], p['C'] @ [-1,-.55,.06],
@@ -40,7 +62,7 @@ def pose(k, f):
             goal = at + R @ [sign*(span+.052), -.012, .014]
             arm = hands.touching(side, goal, R @ [sign, -.72, .8],
                                  R @ [-.08*sign, .95, -.35], R @ [-sign, 0, 0], 'loose', 'palm')
-            arms[side] = hands.blend(business.crew().arm(k, side, f), (w, arm, R @ [sign*.09, 0, .22]))
+            arms[side] = hands.blend(business.crew().arm(k, side, f), (w, arm, R @ [sign*.031, .024, .03]))
         hands.repose(p, arms)
     return p
 
@@ -92,7 +114,7 @@ def pistol(m, f):
     marv_pistol.draw(m,asset=marv_pistol.PROP)
     for s in b.REPORTS:
         if 0 <= b.relative(f)-s < 5:
-            with m.at(marv_pistol.MUZZLE):
+            with m.at(marv_pistol.MUZZLE, np.eye(3)*2.05):
                 marv_pistol.draw(m, b.relative(f)-s, asset=marv_pistol.FLASH)
 
 
@@ -110,7 +132,8 @@ PROPS = {'sidearm':pistol, 'binder':binder}
 
 def target(m, f):
     t = b.relative(f)
-    with m.at(b.PAPER, ry(-90)):
+    twist = sum((ease(t-s,0,2)-ease(t-s,2,9))*7 for s in b.REPORTS)
+    with m.at(b.PAPER, ry(-90 + twist)):
         with m.at([0,.74,0], rx(sum(11*ease(t-s,0,2)*(1-ease(t-s,2,9)) for s in b.REPORTS))):
             paper(m, -.74)
             for (x,y), s in zip([(-.07,.022),(.08,-.036),(.02,.055)], b.REPORTS):
@@ -234,10 +257,11 @@ def room():
         m.box([2.54,.004,z],[4.37,.008,.04],'d3ae73','grain',3,30)
     with m.at([4.49,2.594,0],ry(-90)):
         plaque(m,'lane',0,0,0,.414,.324)
-    m.box([-.121,1.,.54],[.925,.06,.402],'72452d','elm',3,30)
+    m.box([-.121,1.,.557],[.925,.06,.389],'72452d','elm',3,30)
     m.box([-.52,.484,.659],[.072,.966,.08],'385052','metal',3,32)
     m.box([.584,1.0,0],[.486,.06,1.46],'72452d','elm',3,30)
     m.box([.584,1.032,-.04],[.42,.006,.39],'263535','rib',4,30)
+    m.box([.526,1.051,.05],[.21,.031,.075],'17292f','rib',5,30)
     for z in (-.63,.63):
         m.box([.59,.48,z],[.38,.98,.08],'35414b','metal')
     m.box([4.6,2.33,0],[.064,.09,1.25],'c29659','metal')
