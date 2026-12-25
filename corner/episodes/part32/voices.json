@@ -1,0 +1,145 @@
+{
+  "voices": {},
+  "lines": {
+    "punctual": {
+      "at": 8,
+      "direction": "The full extent of his praise. Read it gravely.",
+      "reads": [
+        "He was... punctual.",
+        "He was punctual."
+      ],
+      "pick": 0,
+      "why": "He searches the whole church for one decent quality before landing on punctual."
+    },
+    "eulogy": {
+      "gap": 27,
+      "direction": "Waited for the rest. Hurt disbelief.",
+      "reads": [
+        "That was my eulogy?",
+        "That... was my eulogy?"
+      ],
+      "pick": 0,
+      "why": "Short and hurt, after waiting for the second sentence."
+    },
+    "radio": {
+      "gap": 27,
+      "direction": "Low warning at the side of his mouth.",
+      "reads": [
+        "Get off the radio, Marv. The mob's in the second row.",
+        "Get off the radio Marv, the mob's in the second row."
+      ],
+      "pick": 1,
+      "why": "Low voice and a beat to see the pew react before he names the mob."
+    },
+    "years": {
+      "gap": 8,
+      "direction": "Eleven years is a debt. Throw his words back at him.",
+      "reads": [
+        "Eleven years we've been partners, and all you got is, he was punctual?",
+        "Eleven years we've been partners. And all you got is, he was punctual?"
+      ],
+      "pick": 1,
+      "why": "The pause weighs up eleven years. It also keeps the and."
+    },
+    "lies": {
+      "gap": 10,
+      "direction": "One lie or two. Same price.",
+      "reads": [
+        "I'm standing in a church, lying about you being dead. I figured, what's one more?",
+        "I'm standing in a church lying about you being dead. I figured... what's one more?"
+      ],
+      "pick": 1,
+      "why": "Keeps the thought about lying in one breath. The two long beats play against the frozen pew."
+    },
+    "parking": {
+      "gap": 13,
+      "direction": "A charge backed with evidence.",
+      "reads": [
+        "You spent longer talking about the parking.",
+        "Gus, you spent longer talking about the parking.",
+        "Gus! You spent longer talking about the parking."
+      ],
+      "pick": 1,
+      "why": "Both listening orders heard Gus, you. The third reading stops after Gus."
+    },
+    "tow": {
+      "gap": 8,
+      "direction": "Plainly urgent, to him.",
+      "reads": [
+        "They're towing people.",
+        "They're towing people!"
+      ],
+      "pick": 0,
+      "why": "The low unhurried delivery contrasts with the rush out."
+    },
+    "personal": {
+      "gap": 47,
+      "direction": "He wants it to mean something.",
+      "pick": 0,
+      "why": "One breath as the footsteps recede."
+    },
+    "weekends": {
+      "gap": 9,
+      "direction": "A firm boundary. No disgust.",
+      "pick": 1,
+      "why": "Six hundred is all there. The listener heard the full phrase in the parallel reading."
+    },
+    "poem": {
+      "gap": 9,
+      "direction": "This has been his plan all along.",
+      "pick": 0,
+      "why": "Gains speed as his plan tumbles out."
+    },
+    "veto": {
+      "gap": 6,
+      "direction": "He hasn't had to think about it.",
+      "pick": 0,
+      "why": "He gives it a look before passing sentence. The last word is sharply stressed."
+    },
+    "two": {
+      "gap": 6,
+      "direction": "How much shorter could it be?",
+      "pick": 1,
+      "why": "A very small appeal, with a rise to Gus."
+    },
+    "second": {
+      "gap": 6,
+      "direction": "The smallest correction.",
+      "reads": [
+        "It's the second line I've got a problem with.",
+        "It's the second line I've got a problem with."
+      ],
+      "pick": 0,
+      "why": "A clipped single objection which invites a demonstration."
+    },
+    "prayer": {
+      "gap": 20,
+      "direction": "Proper and reverent. The words are sacred to him.",
+      "reads": [
+        "Forgive him, Lord, for all his sins. The lid goes down, the gooning begins.",
+        "Forgive him, Lord, for all his sins. The lid goes down. The gooning begins.",
+        "Forgive him, Lord, for all his sins. The lid goes down... the gooning begins.",
+        "Forgive him Lord, for all his sins. The lid goes down, the gooning begins."
+      ],
+      "pick": 3,
+      "why": "All the words are distinct in the comparison with take two. Rolls straight into the final promise."
+    },
+    "mother": {
+      "gap": 46,
+      "direction": "Out of patience. Looks toward her.",
+      "pick": 0,
+      "why": "He stays down low and lets the name hang."
+    },
+    "author": {
+      "gap": 17,
+      "direction": "He's giving credit. The obvious answer.",
+      "reads": [
+        "She wrote it.",
+        "She wrote it!",
+        "She wrote it."
+      ],
+      "pick": 0,
+      "why": "His regular register, not the raised pitch of the exclamation."
+    }
+  }
+}

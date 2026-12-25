@@ -1,0 +1,793 @@
+{
+ "version": 1,
+ "title": "A Few Words",
+ "end": "line.author.end+62",
+ "actors": {
+  "G": {
+   "stand": [0, 0, 0],
+   "idle": "still"
+  },
+  "M": {
+   "sit": [0, 0, 0],
+   "idle": "calm"
+  },
+  "A": {
+   "stand": [-0.298, 0.35, 0],
+   "hands": "lap"
+  },
+  "B": {
+   "stand": [0.298, 0.28, 0],
+   "hands": "lap"
+  },
+  "W": {
+   "sit": [-0.072, 0, 0],
+   "idle": "still"
+  },
+  "P": {
+   "sit": [0, 0, 0],
+   "idle": "calm"
+  }
+ },
+ "cameras": {
+  "service": [0.02, 1.626, 3.45, 0.3, 1.306, 0.05, 40],
+  "seat": [-0.13, 1.337, 2.05, -0.102, 1.13, 0.06, 37],
+  "switch": [-0.166, 1.465, 1.29, -0.07, 1.362, 0.29, 46],
+  "secret": [-0.54, 1.59, 1.43, 0.01, 1.504, 0.14, 38],
+  "choir": [-0.25, 1.34, 2.48, 0.038, 1.28, 0.06, 37],
+  "window": [-1.04, 1.584, 1.807, 0.111, 1.135, 0.14, 39],
+  "pair": [1.17, 1.505, 3.51, 0.099, 1.138, 0.04, 37],
+  "atmic": [0.215, 1.631, 1.49, 0.018, 1.582, 0.18, 33],
+  "marv": [-0.43, 1.31, 1.38, 0.01, 1.168, 0.17, 35],
+  "side": [-0.34, 1.681, 1.29, -0.024, 1.589, 0.16, 35],
+  "verse": {
+   "from": [-0.08, 1.29, 1.65, 0.022, 1.141, 0.113, 34],
+   "to": [-0.08, 1.29, 1.28, 0.024, 1.202, 0.142, 34],
+   "curve": "ease"
+  },
+  "ma": [0.15, 1.48, 1.54, 0.006, 1.175, 0.12, 34]
+ },
+ "shots": [
+  {
+   "id": "obit",
+   "at": 0,
+   "visible": [
+    "G"
+   ],
+   "camera": "service",
+   "set": "altar"
+  },
+  {
+   "id": "alive",
+   "at": "line.punctual.end+8",
+   "visible": [
+    "M"
+   ],
+   "camera": "seat",
+   "set": "van",
+   "subtitles": 1030
+  },
+  {
+   "id": "click",
+   "at": "line.eulogy.end+1",
+   "visible": [
+    "G"
+   ],
+   "camera": "switch",
+   "set": "altar"
+  },
+  {
+   "id": "aside",
+   "at": "line.radio.start-4",
+   "visible": [
+    "G"
+   ],
+   "camera": "secret",
+   "set": "altar"
+  },
+  {
+   "id": "broadcast",
+   "at": "word.radio.marv-3",
+   "visible": [
+    "W"
+   ],
+   "camera": "choir",
+   "set": "pew"
+  },
+  {
+   "id": "partners",
+   "at": "line.years.start-5",
+   "visible": [
+    "M"
+   ],
+   "camera": "window",
+   "set": "van"
+  },
+  {
+   "id": "oath",
+   "at": "line.lies.start-6",
+   "visible": [
+    "G"
+   ],
+   "camera": "atmic",
+   "set": "altar"
+  },
+  {
+   "id": "parking",
+   "at": "word.lies.lying-5",
+   "visible": [
+    "A",
+    "B"
+   ],
+   "camera": "pair",
+   "set": "pew",
+   "hold": {
+    "why": "The second pew is perfectly unmoved by the admission.",
+    "from": "shot.parking.start",
+    "to": "moment.pop"
+   }
+  },
+  {
+   "id": "personal",
+   "at": "line.personal.start-5",
+   "visible": [
+    "M"
+   ],
+   "camera": "marv",
+   "set": "van"
+  },
+  {
+   "id": "weekends",
+   "at": "line.weekends.start-6",
+   "visible": [
+    "G"
+   ],
+   "camera": "secret",
+   "set": "altar"
+  },
+  {
+   "id": "offer",
+   "at": "line.poem.start-9",
+   "visible": [
+    "M"
+   ],
+   "camera": "window",
+   "set": "van"
+  },
+  {
+   "id": "veto",
+   "at": "line.veto.start-4",
+   "visible": [
+    "G"
+   ],
+   "camera": "side",
+   "set": "altar"
+  },
+  {
+   "id": "two",
+   "at": "line.two.start-3",
+   "visible": [
+    "M"
+   ],
+   "camera": "marv",
+   "set": "van"
+  },
+  {
+   "id": "line",
+   "at": "line.second.start-4",
+   "visible": [
+    "G"
+   ],
+   "camera": "side",
+   "set": "altar"
+  },
+  {
+   "id": "demonstration",
+   "at": "line.prayer.start-18",
+   "visible": [
+    "M"
+   ],
+   "camera": "verse",
+   "set": "van",
+   "subtitles": 816
+  },
+  {
+   "id": "family",
+   "at": "line.mother.start-11",
+   "visible": [
+    "G"
+   ],
+   "camera": "atmic",
+   "set": "altar"
+  },
+  {
+   "id": "poet",
+   "at": "line.author.end+5",
+   "visible": [
+    "P"
+   ],
+   "camera": "ma",
+   "set": "pew"
+  }
+ ],
+ "actions": [
+  [
+   "reading",
+   "G",
+   "look",
+   0,
+   {
+    "to": [0, -32],
+    "already": true
+   }
+  ],
+  [
+   "lift",
+   "G",
+   "look",
+   "line.punctual.start+6",
+   {
+    "to": [3, -5]
+   }
+  ],
+  [
+   "notes",
+   "G",
+   "hand",
+   0,
+   {
+    "to": "leaf",
+    "side": "R",
+    "grip": "flat",
+    "rise": 1
+   }
+  ],
+  [
+   "off",
+   "G",
+   "hand",
+   "moment.snap+4",
+   {
+    "side": "R",
+    "to": "hang",
+    "rise": 11
+   }
+  ],
+  [
+   "switch",
+   "G",
+   "look",
+   "line.eulogy.end-13",
+   {
+    "to": [-25, -34],
+    "manner": "snap"
+   }
+  ],
+  [
+   "press",
+   "G",
+   "hand",
+   "moment.click",
+   {
+    "side": "R",
+    "to": "button",
+    "grip": "tap",
+    "rise": 18,
+    "until": "moment.click+3",
+    "fall": 13
+   }
+  ],
+  [
+   "private",
+   "G",
+   "look",
+   "moment.click+6",
+   {
+    "to": [-39, -5],
+    "manner": "whole"
+   }
+  ],
+  [
+   "hear",
+   "M",
+   "look",
+   0,
+   {
+    "to": [5, 1],
+    "already": true
+   }
+  ],
+  [
+   "wait",
+   "M",
+   "feel",
+   "line.punctual.end+11",
+   {
+    "mood": "doubt",
+    "over": 14
+   }
+  ],
+  [
+   "short",
+   "M",
+   "feel",
+   "line.eulogy.start+9",
+   {
+    "mood": "hurt",
+    "over": 12
+   }
+  ],
+  [
+   "read",
+   "W",
+   "look",
+   0,
+   {
+    "to": [0, -21],
+    "already": true
+   }
+  ],
+  [
+   "paper",
+   "W",
+   "hand",
+   1,
+   {
+    "side": "L",
+    "to": "program",
+    "grip": "card",
+    "rise": 1
+   }
+  ],
+  [
+   "lower",
+   "program",
+   "move",
+   "word.radio.marv+20",
+   {
+    "to": [-0.072, 0.789, 0.456],
+    "turn": [-27, 0, 0],
+    "over": 15
+   }
+  ],
+  [
+   "what",
+   "W",
+   "look",
+   "word.radio.marv+4",
+   {
+    "to": [-10, 10],
+    "manner": "snap"
+   }
+  ],
+  [
+   "shocked",
+   "W",
+   "feel",
+   "word.radio.marv+13",
+   {
+    "mood": "alarm",
+    "over": 9
+   }
+  ],
+  [
+   "years",
+   "M",
+   "feel",
+   "line.years.start-6",
+   {
+    "mood": "affront",
+    "over": 14
+   }
+  ],
+  [
+   "point",
+   "M",
+   "hand",
+   "line.years.start+19",
+   {
+    "side": "R",
+    "pose": "open",
+    "until": "line.years.end-12"
+   }
+  ],
+  [
+   "rhetoric",
+   "G",
+   "look",
+   "line.lies.start-7",
+   {
+    "to": [-6, 2]
+   }
+  ],
+  [
+   "one",
+   "G",
+   "feel",
+   "line.lies.start+10",
+   {
+    "mood": "doubt",
+    "strength": 0.52
+   }
+  ],
+  [
+   "leaveB",
+   "B",
+   "walk",
+   "moment.pop+16",
+   {
+    "to": [2.62, 0.3],
+    "over": 30,
+    "leaving": true,
+    "gait": "hurry"
+   }
+  ],
+  [
+   "leaveA",
+   "A",
+   "walk",
+   "moment.pop+21",
+   {
+    "to": [2.14, 0.36],
+    "over": 31,
+    "leaving": true,
+    "gait": "hurry"
+   }
+  ],
+  [
+   "plead",
+   "M",
+   "feel",
+   "line.personal.start-13",
+   {
+    "mood": "worry"
+   }
+  ],
+  [
+   "refuse",
+   "G",
+   "look",
+   "line.weekends.start-11",
+   {
+    "to": [-32, -7]
+   }
+  ],
+  [
+   "limit",
+   "G",
+   "feel",
+   "line.weekends.start-10",
+   {
+    "mood": "cold",
+    "strength": 0.64
+   }
+  ],
+  [
+   "option",
+   "M",
+   "feel",
+   "line.poem.start-8",
+   {
+    "mood": "amused"
+   }
+  ],
+  [
+   "imagine",
+   "M",
+   "look",
+   "line.poem.start+3",
+   {
+    "to": [20, 9]
+   }
+  ],
+  [
+   "offerlook",
+   "M",
+   "look",
+   "line.poem.end-24",
+   {
+    "to": [6, 0]
+   }
+  ],
+  [
+   "dismiss",
+   "G",
+   "look",
+   "line.veto.start-7",
+   {
+    "to": [-13, -2]
+   }
+  ],
+  [
+   "small",
+   "G",
+   "turn",
+   "line.veto.end-8",
+   {
+    "values": {
+     "yaw": -6
+    }
+   }
+  ],
+  [
+   "twolook",
+   "M",
+   "feel",
+   "line.two.start-5",
+   {
+    "mood": "quizzical",
+    "strength": 0.73
+   }
+  ],
+  [
+   "which",
+   "G",
+   "feel",
+   "line.second.start",
+   {
+    "mood": "affront",
+    "strength": 0.55
+   }
+  ],
+  [
+   "solemn",
+   "M",
+   "feel",
+   "line.prayer.start-19",
+   {
+    "mood": "neutral",
+    "life": 0.44
+   }
+  ],
+  [
+   "up",
+   "M",
+   "look",
+   "line.prayer.start-12",
+   {
+    "to": [-0.08, 1.29, 1.55],
+    "manner": "turn"
+   }
+  ],
+  [
+   "straight",
+   "M",
+   "lean",
+   "line.prayer.start-1",
+   {
+    "values": {
+     "bx": -6
+    },
+    "rise": 19,
+    "until": "word.prayer.down",
+    "fall": 20
+   }
+  ],
+  [
+   "pious",
+   "M",
+   "blink",
+   "word.prayer.lord",
+   {
+    "rise": 5,
+    "hold": 9,
+    "fall": 9
+   }
+  ],
+  [
+   "sins",
+   "M",
+   "nod",
+   "word.prayer.sins",
+   {
+    "strength": 0.69,
+    "rise": 10,
+    "fall": 12
+   }
+  ],
+  [
+   "chin",
+   "M",
+   "turn",
+   "word.prayer.gooning",
+   {
+    "values": {
+     "pitch": -7
+    },
+    "rise": 13,
+    "hold": 25,
+    "fall": 21
+   }
+  ],
+  [
+   "pride",
+   "M",
+   "feel",
+   "line.prayer.end-4",
+   {
+    "mood": "warm",
+    "strength": 0.48,
+    "over": 14
+   }
+  ],
+  [
+   "absorbs",
+   "G",
+   "feel",
+   "line.prayer.end",
+   {
+    "mood": "neutral"
+   }
+  ],
+  [
+   "deadpan",
+   "G",
+   "look",
+   "line.prayer.end",
+   {
+    "to": [-7, -1]
+   }
+  ],
+  [
+   "front",
+   "G",
+   "look",
+   "word.mother.front",
+   {
+    "to": [17, -16],
+    "manner": "slow"
+   }
+  ],
+  [
+   "poetlook",
+   "P",
+   "look",
+   0,
+   {
+    "to": [-8, 12],
+    "already": true
+   }
+  ],
+  [
+   "expecting",
+   "P",
+   "feel",
+   "shot.poet.start-12",
+   {
+    "mood": "warm"
+   }
+  ],
+  [
+   "proud",
+   "P",
+   "lean",
+   "shot.poet.start+16",
+   {
+    "values": {
+     "bx": 7
+    },
+    "rise": 14,
+    "hold": "end"
+   }
+  ],
+  [
+   "nod",
+   "P",
+   "nod",
+   "shot.poet.start+32",
+   {
+    "strength": 2.1,
+    "rise": 8,
+    "fall": 12
+   }
+  ],
+  [
+   "springB",
+   "B",
+   "hand",
+   "moment.pop+14",
+   {
+    "side": "both",
+    "to": "hang",
+    "rise": 11
+   }
+  ],
+  [
+   "springA",
+   "A",
+   "hand",
+   "moment.pop+18",
+   {
+    "side": "both",
+    "to": "hang",
+    "rise": 11
+   }
+  ],
+  [
+   "consider",
+   "G",
+   "look",
+   43,
+   {
+    "to": [-8, -23],
+    "manner": "snap",
+    "until": 77
+   }
+  ],
+  [
+   "readit",
+   "G",
+   "look",
+   "line.veto.start+26",
+   {
+    "to": [-5, -33],
+    "until": "line.veto.start+63"
+   }
+  ]
+ ],
+ "subtitles": {
+  "prayer": [
+   "Forgive him, Lord,",
+   "for all his sins.",
+   "The lid goes down.",
+   "The gooning begins."
+  ],
+  "radio": [
+   "Get off the radio, Marv.",
+   "The mob's in the second row."
+  ],
+  "years": [
+   "Eleven years we've been partners,",
+   "and all you got is,",
+   "\"He was punctual\"?"
+  ],
+  "lies": [
+   "I'm standing in a church",
+   "lying about you being dead.",
+   "I figured,",
+   "what's one more?"
+  ],
+  "parking": [
+   "Gus, you spent longer",
+   "talking about the parking."
+  ],
+  "weekends": [
+   "I'm not telling six hundred people",
+   "what you do on weekends."
+  ],
+  "second": [
+   "It's the second line",
+   "I've got a problem with."
+  ],
+  "punctual": [
+   "He was",
+   "punctual."
+  ],
+  "veto": [
+   "I saw it.",
+   "Absolutely not."
+  ]
+ },
+ "moments": {
+  "pop": "word.tow.towing+9",
+  "snap": "line.punctual.end+2",
+  "click": "line.radio.start-10"
+ },
+ "props": {
+  "button": {
+   "at": [-0.209, 1.213, 0.344]
+  },
+  "leaf": {
+   "at": [-0.152, 1.193, 0.363]
+  },
+  "program": {
+   "at": [-0.072, 1.11, 0.413],
+   "turn": [-10, 0, 0],
+   "solid": {
+    "box": [0.235, 0.255, 0.009]
+   },
+   "spots": {
+    "edge": [0.105, 0.042, 0]
+   }
+  }
+ }
+}
