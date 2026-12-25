@@ -65,20 +65,30 @@ def helmet(m,k):
 
 def wool(m):
     # The long balaclava has a ribbed turned edge all the way around the eye opening.
-    shell(m,[(91,-189,85,-38),(99,-151,96,-20),(93,-119,116,-6),(99,-82,123,-2),
-             (105,-43,126,1),(108,-15,118,0),(108,20,119,-3),(102,68,115,-5),
-             (88,102,99,-7),(57,127,68,-9),(22,137,35,-10),(1,139,1,-10)],'1f2132',63,'rib',36)
+    # Two lips sharing a row of stitches at the sides. A real hole is
+    # important here, because the full render draws depth before colour.
+    t=np.arange(48)*np.pi/24
+    def row(w,h,d,z):
+        return np.stack((w*np.sin(t),0*t+h,d*np.cos(t)+z),1)*.001
+    a=row(108,1,118,-1)
+    opening=np.maximum(0,1-(a[:,0]/.074)**2)**.32*(a[:,2]>0)
+    trim=a.copy()
+    trim[:,1]-=.024*opening
+    top=a.copy()
+    top[:,1]+=.024*opening
+    bottom=[row(*r) for r in [(91,-189,85,-38),(99,-151,96,-20),(93,-119,116,-6),
+                                (99,-82,123,-2),(105,-43,126,1)]]+[trim]
+    crown=[top]+[row(*r) for r in [(102,68,115,-5),(88,102,99,-7),
+                                    (57,127,68,-9),(22,137,35,-10),(1,139,1,-10)]]
+    for cloth in [bottom,crown]:
+        m.rings(A(cloth),'1f2132','rib',.62,63,(2.3,.8))
+    for turn in [top,trim]:
+        seam=[turn[i] for i in range(-6,7)]
+        m.tube(seam,.0037,'594552','rib',6,.5,61)
     # A raised seam at the crown.
     for s in [-1,1]:
         m.tube([[s*.045,.03,.107],[s*.043,.072,.098],[s*.037,.111,.077],
                 [s*.022,.136,.028],[s*.016,.139,-.02],[s*.037,.108,-.08]],.0027,'373348','rib',6,.6,61)
-    for sign in (-1,1):
-        pts=[]
-        for a in np.linspace(-np.pi/2,np.pi/2,21):
-            x=.072*np.sin(a)
-            y=.001+sign*.023*np.cos(a)**.58
-            pts.append([x,y,.118*np.sqrt(1-(x/.108)**2)-.001])
-        m.tube(pts,.0036,'443947','rib',6,.5,61)
     shell(m,[(94,-158,107,-20),(97,-149,107,-19),(96,-144,105,-18)],'302b3b',61,'rib')
 
 def dress(m,man,p):

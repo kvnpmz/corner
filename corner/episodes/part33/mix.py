@@ -8,7 +8,7 @@ GAIN=0.
 
 def levels(event):
     return dict(pan=-.042 if event['speaker']=='M' else .042,
-                db={'happy':-19.2,'team':-18.9,'well':-18.7,'oh':-19.8}.get(event['id'],-18.))
+                db={'regret':-18.4,'sorry':-20.,'happy':-18.7,'team':-18.9,'well':-18.7,'oh':-19.8}.get(event['id'],-18.))
 
 def design(session):
     rng=np.random.default_rng(3303)

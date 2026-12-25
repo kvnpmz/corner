@@ -32,7 +32,11 @@ Marv steals a look up at someone. Gus waits.
 
 Gus lets go of his breath. A loose downward flick of his free hand. The two sit down.
 
-**G / happy** Well, shit, Marv. I'm sorry. I'm happy for you.
+**G / regret** Well, shit, Marv.
+
+**G / sorry** I'm sorry.
+
+**G / happy** I'm happy for you.
 
 **M / thanks** Thank you.
 

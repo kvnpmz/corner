@@ -42,7 +42,22 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc){
     float shaft=(1.-smoothstep(.25,1.12,abs(pos.x-.52*pos.z+.22*pos.y-.72)))*band;
     if(id==32){c=c*.72+vec3(.53,.426,.24);return -1;}
     if(id==33){c=mix(c,vec3(1.,.825,.684),.44);return -1;}
-    if(id==35){c*=.67+.245*n.y;return -1;}
+    if(id==35){
+        c*=.67+.245*n.y;
+        if(room==1)c*=1.-.67*zone(pos.xz,vec2(.18,-1.53),vec2(1.07,.87));
+        return -1;
+    }
+    if(room==0 && pos.x>2.7){
+        float u=pos.z-.38*pos.y;
+        float line=smoothstep(-.23,.32,sin(21.*(pos.y-.39*pos.z)));
+        float ray=1.-smoothstep(.16,.81,abs(u-.86));
+        c=c*(.69+.11*n.y)+vec3(.46,.33,.144)*ray*(.25+.75*line);
+        return -1;
+    }
+    if(room==1 && abs(pos.y-.75)<.005){
+        c*=1.-.48*zone(abs(pos.xz-vec2(.22,-1.142)),vec2(.328,.122),vec2(.137,.127));
+        c*=1.-.54*zone(vec2(abs(pos.x-.22),pos.z),vec2(.446,-1.242),vec2(.079,.061));
+    }
     c*=facing*(room==0?vec3(.83,.83,.91):vec3(.88,.9,.9));
     c+=vec3(.33,.217,.103)*shaft*(.54+.46*n.z);
     return -1;

@@ -94,7 +94,7 @@
       "why": "A quieter admission before his enthusiasm gets the better of him."
     },
     "oh": {
-      "gap": 16,
+      "gap": 19,
       "direction": "Soft realization, let the air out.",
       "reads": [
         "Oh.",
@@ -114,19 +114,77 @@
       "pick": 0,
       "why": "No extra urgency in what Gus ought to hear as a warning."
     },
-    "happy": {
+    "regret": {
       "gap": 17,
       "direction": "A little ashamed, then sincere.",
       "reads": [
-        "Well, shit, Marv. I'm sorry. I'm happy for you.",
-        "Well shit, Marv, I'm sorry. I'm happy for you!",
-        "Well, shit, Marv... I'm sorry. I'm happy for you."
+        {
+          "delivery": "Well, shit, Marv. I'm sorry. I'm happy for you.",
+          "tag": "happy-0",
+          "repair": "regretCut"
+        },
+        {
+          "delivery": "Well shit, Marv, I'm sorry. I'm happy for you!",
+          "tag": "happy-1",
+          "repair": "regretCut"
+        },
+        {
+          "delivery": "Well, shit, Marv... I'm sorry. I'm happy for you.",
+          "tag": "happy-2",
+          "repair": "regretCut"
+        }
+      ],
+      "pick": 2,
+      "why": "Space for the penny to drop. The soft apology made the turn clearest in the read-through."
+    },
+    "sorry": {
+      "gap": 33,
+      "direction": "A little ashamed, then sincere.",
+      "reads": [
+        {
+          "delivery": "Well, shit, Marv. I'm sorry. I'm happy for you.",
+          "tag": "happy-0",
+          "repair": "sorryCut"
+        },
+        {
+          "delivery": "Well shit, Marv, I'm sorry. I'm happy for you!",
+          "tag": "happy-1",
+          "repair": "sorryCut"
+        },
+        {
+          "delivery": "Well, shit, Marv... I'm sorry. I'm happy for you.",
+          "tag": "happy-2",
+          "repair": "sorryCut"
+        }
+      ],
+      "pick": 2,
+      "why": "Space for the penny to drop. The soft apology made the turn clearest in the read-through."
+    },
+    "happy": {
+      "gap": 28,
+      "direction": "A little ashamed, then sincere.",
+      "reads": [
+        {
+          "delivery": "Well, shit, Marv. I'm sorry. I'm happy for you.",
+          "tag": "happy-0",
+          "repair": "happyCut"
+        },
+        {
+          "delivery": "Well shit, Marv, I'm sorry. I'm happy for you!",
+          "tag": "happy-1",
+          "repair": "happyCut"
+        },
+        {
+          "delivery": "Well, shit, Marv... I'm sorry. I'm happy for you.",
+          "tag": "happy-2",
+          "repair": "happyCut"
+        }
       ],
       "pick": 2,
       "why": "Space for the penny to drop. The soft apology made the turn clearest in the read-through."
     },
     "thanks": {
-      "gap": 9,
+      "gap": 12,
       "direction": "At last.",
       "reads": [
         "Thank you.",
@@ -136,7 +194,7 @@
       "why": "Quiet acceptance. The second is too bright."
     },
     "like": {
-      "gap": 19,
+      "gap": 17,
       "direction": "Interested, relaxing.",
       "reads": [
         "What's she like?",
@@ -178,7 +236,7 @@
       "why": "Both paired listens favored this. A breath before Keep and a soft landing on sight."
     },
     "windows": {
-      "gap": 14,
+      "gap": 18,
       "direction": "Same flat practical warning, even as he gets the men up.",
       "reads": [
         "Get away from the fucking windows.",
