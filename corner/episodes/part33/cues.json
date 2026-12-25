@@ -41,7 +41,7 @@
     {"id":"green","at":"line.eyes.start-16","camera":"love","visible":["M"],"set":"sun","action":"Marv has only eyes for her"},
     {"id":"question","at":"line.how.start-10","camera":"gus","visible":["G"],"set":"kitchen","action":"How did she do it?"},
     {"id":"verse","at":"line.angel.start-16","camera":"rhyme","visible":["M"],"set":"sun","action":"Own every word"},
-    {"id":"reveal","at":"word.angel.ski+6","camera":"mask","visible":["W"],"set":"sun","subtitles":650,"action":"The angel and her lowered pistol"},
+    {"id":"reveal","at":"word.angel.ski+6","camera":"mask","visible":["W"],"set":"sun","subtitles":650,"action":"The angel holds her pistol upright beside her head with both hands"},
     {"id":"palms","at":"word.angel.both-4","camera":"hands","visible":["M"],"set":"sun","subtitles":984,"action":"A delighted quotation"},
     {"id":"return","at":"line.windows.start-1","camera":"squad","visible":["G","A","B"],"set":"kitchen","subtitles":1040,"action":"Call them back without raising his voice"}
   ],

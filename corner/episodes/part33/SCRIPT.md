@@ -48,7 +48,7 @@ Marv looks up again. We stay on his face.
 
 **G / how** How'd she get you to quit?
 
-One proud confession. Cut on “ski mask” to the green eyes, the pistol pointing down and, on “both hands”, the palms already raised. Marv is in love.
+One proud confession. On “ski mask” we see her green eyes and the pistol held upright in both hands beside her head. On “both hands” we cut to Marv, palms already raised. Marv is in love.
 
 **M / angel** I used to crank it morning, noon and night. Then an angel in a ski mask said, "Keep both hands in sight."
 

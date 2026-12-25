@@ -51,14 +51,23 @@ def check(play):
         at,R=staging.sidearm(p)
         barrel=R[:,0]
         muzzle=at+R@marv_pistol.MUZZLE
-        assert barrel[1]<-.88 and muzzle[1]>.5,(f,muzzle,barrel)
-        # Beyond the muzzle the entire ray is below either face.
+        # The two-handed pose from Part 27. Both arms must actually reach.
+        for side,goal in zip(('L','R'),p['grasp']):
+            wrist=p['P']['wrist.'+side]
+            assert np.linalg.norm(wrist-goal)<.001,(f,side,wrist,goal)
+            x,y=screening.project(play.lenses[f],wrist)
+            assert 20<x<700 and y<570,(f,x,y)
+        assert barrel[1]>.97 and abs(p['H'][1]-at[1])<.08,(f,at,barrel)
+        # The upward continuation of the barrel is clear of both heads.
         for k in ['M','W']:
-            head=play.pose(k,f)['H']
-            assert head[1]-muzzle[1]>.23,(f,k,head,muzzle)
+            delta=play.pose(k,f)['H']-muzzle
+            assert delta[1]<-.045 and delta@barrel<0,(f,k,delta,barrel)
+            assert np.linalg.norm(delta)>.25,(f,k,delta)
+        face=screening.project(play.lenses[f],p['H'])
         root=screening.project(play.lenses[f],muzzle-.195*barrel)
         tip=screening.project(play.lenses[f],muzzle)
-        assert tip[1]-root[1]>120 and tip[0]<710,(f,root,tip)
+        assert root[1]-tip[1]>175 and 55<tip[1]<face[1]<root[1],(f,root,tip,face)
+        assert face[0]+200<root[0]<tip[0]<675,(f,root,tip,face)
     for f in range(b,shots['palms']['end']):
         p=play.pose('M',f)
         for side in ['L','R']:
@@ -115,6 +124,10 @@ def crossings(f,people):
             yield 'phone',obj,'G signalling hand',left
         else:
             staging.gun(obj,pose)
-            yield 'sidearm',obj,'W glove',left,.009
+            yield 'sidearm',obj,'W glove',left,.008
             yield 'sidearm',obj,'W other hand',right
             yield 'sidearm',obj,'W face',head
+            yield 'sidearm',obj,'W jacket',m.batches[me.design['maps']['coat']]
+            yield 'sidearm',obj,'W ski mask',m.batches['rib']
+            yield 'W glove',left,'W other hand',right
+            yield 'W fingers',[left,right],'W face',head

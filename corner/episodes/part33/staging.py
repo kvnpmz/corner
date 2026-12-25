@@ -27,10 +27,23 @@ def phone(m,p):
             m.tube([[-.011,y,.018],[-.016,y,.018]],.007,'78959c','metal',10,spec=62)
         m.box([0,.019,.042],[.007,.038,.003],'b7a67e','metal',5,62)
 
+def ready_pose(p,f):
+    # Part 27, Gus's side. Keep both wrists on the same moving frame
+    # so the second hand stays against the grip as her shoulders settle.
+    turn=ry(-110)
+    breath=np.sin(.069*(f-when('shot.reveal.start'))+.52)
+    wrist=p['origin']+turn@[.206,.549+.004*breath,.284]
+    spin=turn@rx(3)@rz(-7-.6*breath)@ry(36)@rz(90)@rx(180)
+    hold=hands.spec(wrist,turn@[.88,-1.,-.42],spin[:,0],spin[:,2],'wheel')
+    hold['curl'][0]=[-15,5,6]
+    rest=hands.spec(wrist+spin@[-.0016,-.102,.1002],turn@[-.9,-.32,1.],
+                    spin@[.86,-.04,-.51],spin@[-.35,.55,-.81],'cup')
+    hands.repose(p,{'L':hold,'R':rest})
+    p['pistol']=(p['P']['wrist.L']+spin@[.163,-.055,.030],spin)
+    p['grasp']=wrist,rest['wrist']
+
 def sidearm(p):
-    w=p['P']['wrist.L']
-    spin=ry(-110)@rz(-74)
-    return w+spin@[.143,-.052,.026],spin
+    return p['pistol']
 
 def gun(m,p):
     with m.at(*sidearm(p)):
@@ -90,25 +103,7 @@ def pose(k,f):
                 q[:]=at+g@R.T
         p['touch']=contact
     elif k=='W':
-        r=ry(-110)@rz(-74)
-        hold=hands.spec([.62,1.21+.006*np.sin(.097*f),.93]+ry(-110)@[.116,0,.525],ry(-110)@[.6,-.35,-.8],r@[1,.02,0],r@[0,0,1],'trigger')
-        hold['curl'][1:,1:]*=1.02
-        hands.repose(p,{'L':hold})
-        at,R=sidearm(p)
-        # Keep the front of the glove wrapped around the oval grip.
-        def wrap(side,q):
-            if side!="L":return
-            g=(q-at)@R
-            x,y,z=g.T
-            edge=np.column_stack((x+.079-.25*y,z*1.18))
-            use=(y>.001)&(y<.086)
-            faces=hands.rig.hands[side+"faces"]
-            faces=faces[np.all(use[faces],axis=1)]
-            hands.wrap(edge,faces,.021)
-            x[use]=edge[use,0]-.079+.25*y[use]
-            z[use]=edge[use,1]/1.18
-            q[:]=g@R.T+at
-        p['touch']=wrap
+        ready_pose(p,f)
     else:
         sit,move,bend=crew(k,f)
         arms={}
