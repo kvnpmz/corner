@@ -33,7 +33,8 @@ def camera(frame,shot):
     """Reveal whose funeral it is on 'punctual'. Stay in the aisle as the pew empties."""
     from model import mix
     if shot['id']=='obit':
-        t=ease((frame-when('word.punctual.punctual')+21)/35)
+        u=ease((frame-when('word.punctual.punctual')+47)/66)
+        t=u/(1.46-.46*u)
         eye=mix([-.11,1.69,1.49],[.10,1.95,3.55],t)
         aim=mix([.038,1.541,.115],[.31,1.22,.093],t)
         return eye,aim,34+7*t
