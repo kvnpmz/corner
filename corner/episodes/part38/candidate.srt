@@ -23,7 +23,7 @@ Your watch says you
 never left the couch.
 
 6
-00:00:14,033 --> 00:00:15,300
+00:00:14,033 --> 00:00:15,200
 I train at home.
 
 7
@@ -50,7 +50,7 @@ How many
 steps did you get
 
 12
-00:00:23,500 --> 00:00:25,667
+00:00:23,500 --> 00:00:25,500
 when you wore it
 on your left wrist?
 
@@ -91,7 +91,7 @@ an ambulance.
 Good guys.
 
 21
-00:00:38,500 --> 00:00:39,900
+00:00:38,500 --> 00:00:40,000
 They waited in the hall.
 
 22
@@ -110,13 +110,10 @@ Slow and steady
 wins the race.
 
 25
-00:00:50,067 --> 00:00:50,233
+00:00:50,067 --> 00:00:52,167
 That's why I goon
-
-26
-00:00:50,233 --> 00:00:51,933
 at a marathon pace.
 
-27
+26
 00:00:53,367 --> 00:00:54,467
 Other hand.
