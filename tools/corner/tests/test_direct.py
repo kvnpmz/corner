@@ -359,6 +359,21 @@ class DirectCLI(CornerTestCase):
         self.assertIn("resolve staged", self.run_cli("prepare", 18).stdout)
         self.assertEqual(git("rev-parse", "HEAD"), head)
 
+    def test_take_shows_current_picks_before_compile(self):
+        self.fixture()
+        voices = read(self.ep/'voices.json')
+        voices['lines']['one']['sample'] = 33599
+        (self.ep/'voices.json').write_text(json.dumps(voices))
+        proc, data = self.run_json('direct', 18, 'take', 'one')
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        picked, other = data['takes']['one']
+        self.assertEqual(picked['words'], [[0, 'One.']])
+        self.assertEqual(picked['placed'], {'one': 20})
+        self.assertNotIn('placed', other)
+        self.assertIn('estimated take frames', data['summary'][1])
+        self.assertIn('film frames one=20', data['summary'][2])
+        self.assertFalse((self.ep/'performance.json').exists())
+
     def test_preservation_and_read_only(self):
         self.fixture()
         (self.ep/'blocking.py').write_text('CUSTOM=1\n')

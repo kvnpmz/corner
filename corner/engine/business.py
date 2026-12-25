@@ -835,8 +835,8 @@ def staged(scene, actors, marks, known, own):
     """Everything a scene declares about bodies and things, checked, or None when it declares nothing."""
     found = dict(props=props(scene, known, own), marks=marks, surfaces=surfaces(scene), starts={}, rests={})
     for k, profile in actors.items():
-        if "sit" in profile or "stand" in profile:
-            found["starts"][k] = footwork.placed({c: profile[c] for c in ("sit", "stand", "seat") if c in profile}, marks, k)
+        if profile.keys() & {"sit", "stand", "seat"}:
+            found["starts"][k] = footwork.placed(profile, marks, k)
         default = "table" if found["surfaces"] and "sit" in profile else "lap" if "sit" in profile else "hang"
         if "hands" in profile or k in found["starts"]:
             found["rests"][k] = _rests(profile.get("hands", default), k)
@@ -1032,7 +1032,7 @@ def unchecked(play):
 
 
 def check(play, near=0.012):
-    """Every hand and foot that misses the place its cue promised, in words, measured on the finished poses."""
+    """Report reach misses on sampled visible poses, up to five per hand contact and nine per walking foot."""
     if not used(play):
         return []
     film, out = crew(), []

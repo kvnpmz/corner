@@ -130,7 +130,9 @@ The examples from here to [Sound](#sound), with the `craft.py` lines under [Addi
 * **Timing** is one of `gap` (frames after the previous line ends), `at` (an exact frame) or `sample` (an exact sound sample). Lines may only overlap if the later one says `"overlap": true`, and never for the same speaker.
 * **`pick`** counts from zero, and `why` is your reason.
 
-`corner direct N takes` lists length, pitch, loudness and what the transcriber heard. An asterisk means it heard different words. `corner direct N take ID` shows one line in detail. The clips are in `checks/night/`, with a fifth of a second of silence added at each end.
+`corner direct N takes` lists length, pitch, loudness and what the transcriber heard. An asterisk means it heard different words. `corner direct N take ID` shows measured word starts, or estimates from pauses and syllables. Take frames count from the trimmed recording. The clips in `checks/night/` have a fifth of a second of extra silence at each end.
+
+Once you've picked the readings through that line, look for **film frames** on the chosen take. These follow the current edit, even before you compile. A take can start partway through a picture, so adding its first frame to a word's take frame can put you a frame early. Use the word reference in the scene and check critical timing by ear.
 
 **Repairing a take.** If a good take has one bad spot, name a `repair` in the read and write `repair(id, name, raw)` in `craft.py`. It receives the recording as 48 kHz mono samples and returns a new array. Give the repair a new name whenever you change what it does. Part 25's `song.py` tunes a spoken take into a sung line this way.
 
@@ -183,7 +185,9 @@ A film without speech sets `"silent": true` with empty `lines`. It still needs `
 }
 ```
 
-**Time.** A time is a frame number or a place in the film, such as `line.minutes.end-4`. You can point at the `start` or `end` of a line, a shot or a cue, and at the `peak` of a cue, plus or minus some frames. Tie a cut to a word this way and it follows the word when a take changes length. `word.minutes.four` is the frame where that word begins, good to about three frames, and `that.2` means the second *that* of a line. Name a time of your own with `"moments": {"pop": 312}` and use it as `moment.pop+4`.
+**Time.** A time is a frame number or a place in the film, such as `line.minutes.end-4`. You can point at the `start` or `end` of a line, a shot or a cue, and at the `peak` of a cue, plus or minus some frames. Tie a cut to a word this way and it follows the word when a take changes length. `word.minutes.four` is the frame where that word begins, and `that.2` means the second *that* of a line. Name a time of your own with `"moments": {"pop": 312}` and use it as `moment.pop+4`.
+
+A cue's `start` is its first frame in the film. Its `end` is one past its last frame in the film. A look can already be underway at frame zero. If `face` needs four frames to land on frame 2, `cue.face.start+30` means frame 30. The eyes still get all four frames of motion.
 
 The film's `end` gives its total frame count. Run `corner direct N check` after changing a take or a cut to check the [running time](CONTRACT.md#the-film).
 
@@ -259,7 +263,7 @@ The engine can act out a scene, so you say who does what and on which frame, and
 | `hand` | a hand reaches, takes hold and stays on the thing without sliding, or strikes a pose in the air. The body leans as far as it must | `side` L, R or both, `to` with `grip`, or `pose`. `rise`, `fall`, `arc`, `lean` |
 | `move` | a prop goes somewhere, turns, or goes along with a hand or another prop from now on | `to`, `turn`, `with`, `by`, `over`, `curve`, `arc` |
 | `walk` | someone walks, and each foot stays where it lands | `to`, `via`, `face`, `gait`, `over`, `keep`, or `leaving` to set off on that frame |
-| `place` | someone is somewhere else after a cut | `sit` or `stand` |
+| `place` | change an actor's position instantly, for example at a cut | give the actor an initial `sit` or `stand` in `actors`, then supply a new `sit` or `stand` with a heading. Only `sit` takes a chair height in `seat` |
 
 `corner direct actions` lists every setting with the manners, moods, grips, poses and gaits to choose from. `"until"` ends a look, a feeling or a hold, and what came before returns. So after several moves of one hand, let go with `{"side": "L", "to": "hang"}`, or `lap` or `table`.
 
@@ -275,7 +279,13 @@ props = business.draw(batch_type(), f)    # in prepare, then add it as a layer
 
 **Your own touch.** A name is a starting point. Change any of its numbers in the cue, as in `{"to": "C", "manner": "slow", "share": 0.4}`, or name a version of your own under `"manners"`, `"moods"`, `"idles"`, `"grips"`, `"poses"` or `"gaits"` in `cues.json`. `corner help engine/acting.py`, `corner help business` and `corner help footwork` say what each number means. For something stranger, start `staging.pose` from `business.pose(k, f)` and change what you like, give a prop `"at": "python"` and return its position and rotation from `blocking.prop(name, frame)`, or leave a person out and move them yourself. `directions.when("moment.rings+4")` gives your code the same times.
 
-**What Corner checks for you.** Every look that means to meet its target while the eyes are in the picture, every hand and foot that must reach its place, every hand against faces and held props, and every held prop against its owner's head and clothes. It also names a prop that hands touch but `PROPS` doesn't draw, because it can't check that one. None of these need lines in `craft.py`.
+**What Corner samples.** A one-frame miss can slip between checks.
+
+* For a look at a target, Corner samples up to four settled frames per shot while the actor is visible. It skips hidden shots, eyes outside the picture, angular directions, released looks and deliberate misses.
+* For reach, it samples up to five visible frames per hand contact and nine per foot per walk. The wrist can reach its mark while a fingertip misses.
+* A sweep can check different pairs on different frames. Corner checks active hands against heads, and drawn held props against the holder's head and clothes. It checks a hand against a steadily held prop every 15 frames. A touched prop missing from `PROPS` gets a warning.
+
+For a crucial glance, handoff or landing, inspect the exact frame. Use [extra checks](#extra-checks) such as `SIGHTS`, `crossings` or `check(play)` to test it explicitly.
 
 ## Movement
 
@@ -505,8 +515,8 @@ Corner runs the standard checks automatically on the early cut and the review mo
 | `CAST` | maps an actor's ID to their character module |
 | `HIDDEN` | shots where no face can be checked, with the reason: `{"insert": "Only his hand is in frame"}` |
 | `PRINCIPAL` | whose eyes to check in a shot with several people: `{"home": "G"}` |
-| `SIGHTS` | where someone must be looking when no `look` cue says so: `(actor, target actor or [x, y, z], frames, most degrees off)` |
-| `crossings(f, people)` | more pairs that must not pass through each other on frame `f`, such as two sleeves. Hands placed by cues are already checked against faces and the props they hold. Yield `(name, mesh, name, mesh)`, plus a depth in metres if a grip may sink in. `people` maps each visible actor to `(pose, mesh)` |
+| `SIGHTS` | check a gaze on specific frames, even with a `look` cue. Give `(actor, target actor or [x, y, z], frames, most degrees off)` |
+| `crossings(f, people)` | pairs that must not pass through each other on frame `f`, such as two sleeves. Yield `(name, mesh, name, mesh)`, plus a depth in metres if a grip may sink in. `people` maps each visible actor to `(pose, mesh)` |
 | `FLOOR` or `floor(k, f, xyz)` | the height of the ground, for stairs, decks and raised floors |
 | `UNAUDITED` | actors whose feet and seams the standard check should leave out: `{"C": "test_claire"}`, or a plain reason instead of a test |
 | `SILENCE` | stretches that must be silent: `(stem, first sample, end sample)` |

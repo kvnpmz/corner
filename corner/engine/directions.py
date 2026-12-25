@@ -227,6 +227,7 @@ def resolve_scene(scene, events, columns=COLUMNS):
             _, begin, finish = declared_hold(k, shot)
             graph[f"shot.{k}.hold.start"], graph[f"shot.{k}.hold.end"] = (begin, 0), (finish, 0)
     specs = {}
+    clip_starts, clip_ends = set(), set()
     for k, cue in cues.items():
         actor = cue.get("actor")
         subjects = things if cue.get("do") == "move" else actors
@@ -234,6 +235,8 @@ def resolve_scene(scene, events, columns=COLUMNS):
                 "choose a known actor" if subjects is actors else "move one of the scene's props")
         if cue.get("do") in VERBS:
             spec = specs[k] = VERBS[cue["do"]](cue, actors.get(actor, {}), crew)
+            clip_starts.add(f"cue.{k}.start")
+            clip_ends.add(f"cue.{k}.end")
         else:
             spec = specs[k] = timing(cue, actors[actor], columns)
         spec["blend"] = cue.get("blend")
@@ -248,6 +251,10 @@ def resolve_scene(scene, events, columns=COLUMNS):
 
     marks = {}
     def frame(name, path=()):
+        """Clip public edges before offsets, leaving motion timing in specs.
+
+        A tail used to set the film length must itself fit that length, checked with the other beats.
+        """
         if name in marks:
             return marks[name]
         require(name not in path, name, "circular timing via " + " > ".join(path[-3:]) + ", anchor one to a frame")
@@ -267,12 +274,17 @@ def resolve_scene(scene, events, columns=COLUMNS):
                 require(target in graph, name, f"fix missing target {target}")
                 value = frame(target, path+(name,))
             value += int(offset or 0)
-        marks[name] = value + delta
-        return marks[name]
+        value += delta
+        if name in clip_starts:
+            value = max(0, value)
+        elif name in clip_ends and "end" in marks:
+            value = min(value, marks["end"])
+        marks[name] = value
+        return value
 
+    n = frame("end")
     for name in graph:
         frame(name)
-    n = marks["end"]
     for k, e in lines.items():
         if e["end"] > n:
             raise EditBoundsError(f"{k}: include the speaker and cover the whole take")
@@ -302,8 +314,6 @@ def resolve_scene(scene, events, columns=COLUMNS):
     beats = {}
     for k, cue in cues.items():
         a, t, b = (marks[f"cue.{k}.{x}"] for x in ("start", "peak", "end"))
-        if cue["do"] in VERBS and 0 <= t < n:
-            a, b = max(a, 0), min(b, n)
         if not 0 <= a <= t < b <= n:
             raise EditBoundsError(f"{k}: fit [{a},{b}) inside [0,{n}) by adjusting timing")
         beats[k] = dict(actor=cue["actor"], action=cue["do"], start=a, peak=t, end=b,

@@ -70,7 +70,8 @@ class PageTests(unittest.TestCase):
                      'cat was left out of the check of feet and seams: see test_cat.py. test_cat passed on this movie.',
                      'dog was left out of the check of feet and seams: test_dog covers it. test_dog did not run.',
                      'Nobody\'s eyes were measured in home, which shows M and G.',
-                     'judgments. No check makes them'):
+                     'judgments. No check makes them', 'gaze and reach checks sample visible frames',
+                     'A steady grip is sampled every 15 frames'):
             self.assertIn(says, gaps)
         earlier = parts['Found earlier and settled since']
         self.assertIn('On record: 3 rounds of checks.', earlier)
@@ -85,7 +86,7 @@ class PageTests(unittest.TestCase):
             part=None, why='no released film has comparable measurements', passed_over=[]),
             history=dict(rounds=1, settled=[]), evidence=dict(DATA['evidence'], own=dict(tests=[], rules=[], hooks=[]))))
         for says in ('No released film to compare with', 'No earlier candidate was kept', 'left no warnings',
-                     'nothing to question', 'No sight targets were declared', 'No pairs were declared',
+                     'nothing to question', 'No gaze samples were recorded', 'No pairs were checked',
                      'Nobody asked it about this movie.',
                      'ground at 0 m', 'adds no checks of its own', 'found anything that is gone now'):
             self.assertIn(says, page)

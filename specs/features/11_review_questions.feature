@@ -45,23 +45,4 @@ Feature: Design questions pending owner review
     Then it reports source loss separately from delivery integrity
     And identifies the affected episodes without changing their release records
 
-  @Q09 @proposed @post28
-  Scenario: Resolve an edge cue consistently across the edit and verification
-    Given a look peaks on frame 2 and needs four frames of lead
-    And a nod is tied to the start of that look plus 30 frames
-    When the edit, a hook and the scene checker read that reference
-    Then all three agree on its frame under the chosen clipping rule
-    And verifying an unchanged saved edit does not reinterpret the anchor
-
-  @Q10 @proposed @post28
-  Scenario: Make placement of an actor with no starting position explicit
-    Given an actor has neither a seated nor a standing start
-    When the filmmaker asks to place the actor in a seat on a later frame
-    Then either the resulting pose uses that seat or the request identifies the missing starting position
-
-  @Q11 @proposed @post28
-  Scenario: Compare an audition word with a placed cue
-    Given a take with a known starting sample and a repeated word
-    When the filmmaker compares inspection and edit timing for the same occurrence
-    Then the caller can tell how the time was obtained and translate it to the actual picture
-    And this remains possible when the take lacks measured word times
+  # Q09 and Q10 are covered in 12_scene_cues. Q11 is covered in 07_review.

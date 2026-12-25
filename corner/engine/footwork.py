@@ -38,8 +38,8 @@ def tables(scene):
 
 
 def spot(value, marks, where, size=3):
-    """[x, z, heading] on the floor, or a mark's place with a heading."""
-    if isinstance(value, str):
+    """A full [x, z, heading] placement, or an [x, z] walk target that can also be a mark."""
+    if size == 2 and isinstance(value, str):
         require(value in marks, where, f"name a mark: {', '.join(marks) or 'the scene has none'}")
         return [marks[value][0], marks[value][2]]
     require(isinstance(value, list) and len(value) == size and all(map(number, value)), where,
@@ -50,8 +50,8 @@ def spot(value, marks, where, size=3):
 def placed(row, marks, where):
     """Where someone is from now on, from {"sit": [x, z, heading]} or {"stand": [x, z, heading]}."""
     kind = "sit" if "sit" in row else "stand"
-    require(("sit" in row) != ("stand" in row), where, 'say either "sit" or "stand" as [x, z, heading in degrees]')
     require(kind == "sit" or "seat" not in row, where, "seat is the height of a chair, so it goes with sit")
+    require(("sit" in row) != ("stand" in row), where, 'say either "sit" or "stand" as [x, z, heading in degrees]')
     x, z, heading = spot(row[kind], marks, where)
     height = row.get("seat", PAD) if kind == "sit" else STAND
     require(number(height) and 0.05 < height < 1.4, where, "give the seat's height in metres")
@@ -60,10 +60,11 @@ def placed(row, marks, where):
 
 def place(cue, profile, scene):
     """Put someone somewhere at once, for a cut to a new place."""
-    key = cue["id"]
+    key, actor = cue["id"], cue["actor"]
     fields(cue, f"id do actor at {PLACE}", key)
+    require(actor in scene.here, key, f'give {actor} an initial "sit" or "stand" in actors before using place')
     now = placed(cue, scene.marks, key)
-    scene.here[cue["actor"]] = now
+    scene.here[actor] = now
     return dict(begin=0, finish=1, gain=1, controls=[], ground=now)
 
 

@@ -199,8 +199,10 @@ def takes(layout, n, key):
                              + shorten(item['heard'], 80) + ' • ' + item['clip'])
                 spoken = beside(layout, 'measure', 'take', key)['rows'] if not i else spoken
                 items[name][i].update(spoken[i])
-                lines.append('  begins ' + ' '.join(f'{f} {word}' for f, word in spoken[i]['words'])
+                lines.append(f"  {spoken[i]['word_source']} take frames " + ' '.join(f'{f} {word}' for f, word in spoken[i]['words'])
                              + ' • silent ' + (', '.join(f'{a} to {b}' for a, b in spoken[i]['silent']) or 'nowhere'))
+                if 'placed' in spoken[i]:
+                    lines.append('  film frames ' + ' '.join(f'{word}={f}' for word, f in spoken[i]['placed'].items()))
         if not key:
             lines.append(name+' '+ ' / '.join(f"{r['index']}={r['frames']}f {r['db']}dB"
                          + ('*' if r['inspect'] else '') for r in items[name]))

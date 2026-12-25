@@ -194,3 +194,23 @@ Feature: Direct a performance from a scene and selected episode hooks
       | a prop with no starting location          |
       | a front carry with no solid or spot       |
       | a standing pose with a seat height        |
+
+  # test_crew.test_cue_edges_agree_in_the_graph_hooks_and_saved_edit
+  # test_crew.test_a_cue_can_still_determine_the_film_end
+  @Q09 @tested @post28
+  Scenario: Use visible cue edges before applying offsets
+    Given a look peaks on frame 2 and needs four frames of lead
+    When a nod is tied to the start of that look plus 30 frames
+    Then the edit, hooks, saved beats and scene checker agree on frame 30
+    And the look still uses four frames of preparation
+    And a look peaking on the last picture has the film length as its exclusive end
+
+  # test_crew.test_place_needs_an_initial_pose_and_a_heading
+  # test_crew.test_one_place_can_follow_another
+  @Q10 @tested @post28
+  Scenario: Require a starting position for a place cue
+    Given an actor has neither a seated nor a standing start
+    When the filmmaker asks to place the actor in a seat on frame 50
+    Then the error names the cue and actor and asks for an initial sit or stand
+    When the actor starts standing and the seat has a position and heading
+    Then the actor occupies the seat from frame 50

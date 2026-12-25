@@ -51,7 +51,7 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | Command | What it does |
 |---|---|
 | `corner build N voices` | records every reading and transcribes it |
-| `corner direct N takes`, `take ID` | compares the readings of all lines, or of one, with the frame each word begins on |
+| `corner direct N takes`, `take ID` | compares readings. For one line, shows measured or estimated take frames and the current pick's film frames when available |
 | `corner build N approve` | locks the takes you picked. It doesn't approve the film |
 | `corner build N prep` | assembles scene, mix and subtitles without committing |
 | `corner direct N check`, `shot ID`, `actor ID` | tests the scene file, or shows one shot or one person |
@@ -59,7 +59,7 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | `corner direct N preview ID` | renders one shot or gesture with sound |
 | `corner direct N rehearse 0,14,table` | draws up to sixteen frames of the scene as its files are now, beside a build if one is running. `--crop` cuts out a detail, and `--lens X,Y,Z,X,Y,Z,FOV` tries another camera |
 | `corner direct N where 0,14 --on M` | says where eyes, hands and props are, in metres and pixels, and by how many degrees each person looks past the others. `--at X,Y,Z` adds a point and `--bone foot.L` a joint |
-| `corner direct N trial [120:240]` | checks eyelines, faces, contacts and `craft.check` in seconds and lists every problem at once. It writes nothing |
+| `corner direct N trial [120:240]` | checks eyelines, faces, contacts and `craft.check`. The range filters existing eyeline samples and the mesh sweep. [Reach and steady grips are sampled](../../corner/DIRECTING.md#looks-hands-props-and-walks) |
 | `corner direct N levels [hook,120:150]` | says how loud voice, music and effects are under each line of the last mix, and by how much the voice leads |
 | `corner direct actions` | lists what the scene file can ask for: looks, moods, hands, props, walks and gestures, with every name to choose from |
 | `corner prepare N` | commits the episode's own sources, assembles everything and commits the result. Work, checks, sound and media stay out of Git |
@@ -67,6 +67,10 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | `corner prepare N --candidate` | prepares, renders the review movie, runs every check and writes the review packet |
 | `corner build N look` | renders the whole film at full size as a test, without making it the review movie |
 | `corner build N models` | tests posed figures in Blender |
+
+`corner direct actions --json` returns named gesture fields, for example `"nod": {"controls": {"pitch": 6}, "rise": 5, "fall": 8}` under `actions`. Readers of the old positional arrays should use these names. The former width slot is absent. `cues` gives settings and choices for the six scene verbs and idle.
+
+In `corner direct N take ID --json`, each reading keeps its `words` pairs of `[take frame, written word]` and its `silent` intervals. `word_source` is `measured`, `estimated` or `unavailable`. When the picks through this line can be placed, the selected reading also has a `placed` map from names such as `that.2` to film frames.
 
 A build reuses finished work whose inputs haven't changed, so repeating one is safe. A new review movie never overwrites the last one. The old one moves to `versions/`.
 

@@ -22,7 +22,9 @@ MEASURES = dict(LUFS='loudness', dBTP='peak', max_lag_samples='sync lag', min_co
                 zero_motion_noncut_frames='still frames', internal_width='render width', map_taps='map samples')
 SETTLED = 12
 LIMITS = ('Performance, humour, pacing, music and story are judgments. No check makes them.',
-          'Contact and clipping are measured for figures and declared pairs only, not for every prop.')
+          'Automatic gaze and reach checks sample visible frames. A wrist on target cannot prove fingertip contact.',
+          'A sweep can check different pairs on different frames. A steady grip is sampled every 15 frames. '
+          'Check critical handoffs and landings on the exact frame.')
 
 
 def sections(text):
@@ -276,12 +278,11 @@ def _uncovered(facts, passed):
     lines += [f'Nobody\'s eyes were measured in {shot}, which shows {" and ".join(cast)}. PRINCIPAL in craft.py '
               'names whose to check.' for shot, cast in facts['unwatched_eyes'].items()]
     if not facts['sights']:
-        lines.append('No sight targets were declared, so nobody\'s gaze was measured against one.')
+        lines.append('No gaze samples were recorded against a target.')
     lines += [f'{who} was left out of the check of feet and seams: {str(why).rstrip(".")}{_substitute(why, passed)}.'
               for who, why in facts['clearance']['not_measured'].items()]
     if not facts['clearance']['pairs']:
-        lines.append('No pairs were declared, so nothing checked whether hands, furniture and props pass through '
-                     'each other.')
+        lines.append('No pairs were checked for crossings.')
     return lines + list(LIMITS)
 
 

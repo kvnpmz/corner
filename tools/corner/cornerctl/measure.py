@@ -124,9 +124,10 @@ def trial(spec=None):
         report, warnings = surveyed
         failed += [f"clearance: {case['text']}" for case in mesh_checks.cases(report)]
         advice += warnings
-    done = [f'{aims[0]} eyeline frames', f'{len(shots)} shots with every face in view']
+    done = [f'{aims[0]} eyeline samples', f'{len(shots)} shots with every face in view']
     if not error:
-        done.append(f"{report['pairs']} declared contacts on {report['frames']} frames")
+        done.append(f"{report['pairs']} pair checks across {report['frames']} frames")
+    done.append('automatic gaze, reach and steady grips are sampled')
     return dict(failed=failed, advice=advice, checked=done, current=current)
 
 
@@ -164,22 +165,52 @@ def levels(spec=None):
     return dict(rows=rows, current=current)
 
 
+def _selection(key, bank):
+    """Preview the current picks in script order, without requiring a lock or loading other recordings."""
+    import voicebank
+
+    if not voicebank.SPEC.is_file() or not (voicebank.HERE / 'SCRIPT.md').is_file():
+        return None
+    choices = voicebank.read(voicebank.SPEC)['lines']
+    events = []
+    for line, caption in voicebank.script_lines().items():
+        row = choices[line]
+        i = row.get('pick')
+        if type(i) is not int or not 0 <= i < len(bank[line]):
+            return None
+        event = bank[line][i]['event']
+        if (event['speaker'], event['text']) != caption:
+            return None
+        events.append(voicebank.placed(event, row, events))
+        if line == key:
+            return i, events[-1]
+
+
 def take(key):
-    """When each word of each alternative begins, and where it is silent for a tenth of a second or more, in frames."""
+    """Take-relative words and pauses, plus the film frames for a selected reading."""
     import sound
     import subtitles
     import voicebank
+    import words
 
     rows = []
-    for option in json.loads(voicebank.OPTIONS.read_bytes())[key]:
+    bank = json.loads(voicebank.OPTIONS.read_bytes())
+    selection, _ = _attempt(partial(_selection, key, bank))
+    for i, option in enumerate(bank[key]):
         event = option['event']
-        x, words = sound.wav(event['path']), event['text'].split()
-        if option.get('words'):
-            begin, error = [(at, None) for at in option['words']], None
+        x = sound.wav(event['path'])
+        relative = dict(start=0, end=event.get('end', (len(x) + sound.spf - 1) // sound.spf))
+        times, error = _attempt(partial(words.starts, dict(event, words=option.get('words')), lambda _: x))
+        row = dict(words=[], word_source='measured' if option.get('words') else 'estimated',
+                   silent=[[round(a * 30), round(b * 30)] for _, a, b in subtitles.pauses(x)[0] if b - a >= .1])
+        if error:
+            row.update(word_source='unavailable', word_error=error)
         else:
-            begin, error = _attempt(partial(subtitles.starts, x, words))
-        rows.append(dict(words=[] if error else [[round(at * 30), word] for (at, _), word in zip(begin, words)],
-                         silent=[[round(a * 30), round(b * 30)] for _, a, b in subtitles.pauses(x)[0] if b - a >= .1]))
+            row['words'] = [[words.picture(relative, t), word] for t, word in zip(times, event['text'].split(), strict=True)]
+            if selection and selection[0] == i:
+                row['placed'] = {name: words.picture(selection[1], t)
+                                 for name, t in zip(words.names(event['text']), times, strict=True)}
+        rows.append(row)
     return dict(rows=rows, current=True)
 
 

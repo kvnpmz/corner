@@ -199,7 +199,7 @@ def aimed(play, face, target, f):
 
 
 def aims(play, craft, face):
-    """How far each declared eyeline misses its target, and each look in the scene while the eyes are in the picture, frame by frame."""
+    """Measure each declared eyeline frame and sampled, visible frames of eligible looks."""
     hidden = getattr(craft, "HIDDEN", {})
     looks = ((actor, to, [f for f in frames if play.cut[f]["id"] not in hidden and shown(play.lenses[f], face(actor, f)["centre"])], limit)
              for actor, to, frames, limit in sights(play))

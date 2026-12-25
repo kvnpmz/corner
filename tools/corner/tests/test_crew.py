@@ -384,6 +384,15 @@ class HandsAndProps(CrewTests):
 
 
 class Walks(CrewTests):
+    def test_place_needs_an_initial_pose_and_a_heading(self):
+        seat = ["chair", "M", "place", 50, {"sit": [1, -0.75, 0]}]
+        self.refuse("chair.*M.*initial.*sit.*stand", scene({"M": {}}, [seat]))
+        self.refuse("M.*seat.*sit", scene({"M": {"seat": 0.4}}))
+        self.refuse("chair.*heading", scene(STANDING, [[*seat[:4], {"sit": "door"}]], marks={"door": [1, 0, 2]}))
+        self.refuse("M.*heading", scene({"M": {"stand": "door"}}, marks={"door": [1, 0, 2]}))
+        film = Film(scene(STANDING, [seat]))
+        self.assertEqual([film.column("M", c)[60] for c in ("x", "z", "seat")], [1, -0.75, 1])
+
     def test_feet_stay_where_they_land_and_the_body_arrives_on_its_frame(self):
         for gait in footwork.GAITS:
             cues = scene(STANDING, [["go", "M", "walk", 130, {"to": [1.2, 1.6], "via": [[0, 1.0]], "face": 90, "gait": gait}]], end=170)
@@ -457,6 +466,34 @@ class Words(CrewTests):
 
 
 class Scenes(CrewTests):
+    def test_cue_edges_agree_in_the_graph_hooks_and_saved_edit(self):
+        from scene_checks import Timeline
+
+        for peak, start, end in [(0, 0, 19), (2, 0, 21), (15, 11, 34), (149, 145, 150)]:
+            with self.subTest(peak=peak):
+                ref = "cue.face.end-30" if peak == 149 else "cue.face.start+30"
+                expected = end - 30 if peak == 149 else start + 30
+                cues = scene(STANDING, [["yes", "M", "nod", ref], ["face", "M", "look", peak, {"to": [1, 1, 2]}]],
+                             moments={"cut": ref})
+                cues["shots"].append(dict(id="next", at="moment.cut+1", camera="one", visible=["M"]))
+                board, beats, specs = resolve_scene(cues, [])
+                self.assertEqual((beats["face"]["start"], beats["face"]["end"]), (start, end))
+                self.assertEqual((specs["face"]["begin"], specs["face"]["finish"]), (-4, 19))
+                self.assertEqual(beats["yes"]["peak"], expected)
+                self.assertEqual(board["shots"][1]["start"], expected + 1)
+                self.assertEqual(directions.showing((board, beats, []), directions.when, ref), expected)
+                saved, rows = directions.readback([board, beats])
+                timeline = SimpleNamespace(scene=cues, actions=directions.action_rows(cues["actions"]))
+                Timeline.anchors(timeline, [], (saved, rows, specs))
+                with patch.dict(sys.modules, play=SimpleNamespace(B=saved, beats=rows, events=[])):
+                    self.assertEqual(directions.when(ref), expected)
+
+    def test_a_cue_can_still_determine_the_film_end(self):
+        cues = scene(STANDING, [["face", "M", "look", 131, {"to": [1, 1, 2]}]], end="cue.face.end+2")
+        self.assertEqual(resolve_scene(cues, [])[0]["frames"], 152)
+        self.refuse("fit", dict(cues, end="cue.face.end-1"))
+        self.refuse("fit", scene(STANDING, [["yes", "M", "nod", 2]]))
+
     def test_a_film_that_uses_none_of_this_is_untouched(self):
         cues = scene({"M": {"rest": {"y": 0.94}}, "C": {}}, [["yes", "M", "nod", 40]])
         film = self.play(cues)
@@ -564,6 +601,20 @@ class Scenes(CrewTests):
 
 
 class Commands(CornerTestCase):
+    def test_action_catalogue_json_names_fields_and_choices(self):
+        proc, data = self.run_json("direct", "actions")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual((data["ok"], data["cmd"], data["result"]), (True, "direct", "ok"))
+        self.assertEqual(set(data["cues"]), {"look", "feel", "hand", "move", "walk", "place", "idle"})
+        self.assertEqual(data["cues"]["place"]["settings"], ["sit", "stand", "seat"])
+        self.assertIn("snap", data["cues"]["look"]["manner"])
+        self.assertIn("calm", data["cues"]["idle"]["style"])
+        self.assertEqual(data["actions"].keys(), gestures.ACTIONS.keys())
+        for name, (controls, rise, fall, _) in gestures.ACTIONS.items():
+            self.assertEqual(data["actions"][name], dict(controls=controls, rise=rise, fall=fall))
+        self.assertEqual(data["custom"], "phrase")
+        self.assertEqual(data["camera"], ["cut", "ease", "linear", "python"])
+
     def test_the_list_of_cues_names_every_choice(self):
         proc = self.run_cli("direct", "actions")
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
@@ -598,6 +649,36 @@ class Commands(CornerTestCase):
             measured, estimated = measure.take("hook")["rows"]
         self.assertEqual(measured["words"], [[0, "Well,"], [15, "that"], [21, "is"], [24, "all."]])
         self.assertEqual([word for _, word in estimated["words"]], ["Well,", "that", "is", "all."])
+        self.assertEqual([measured["word_source"], estimated["word_source"]], ["measured", "estimated"])
+        self.assertNotIn("placed", measured)
+
+    def test_word_inspection_and_cues_share_the_sample_clock(self):
+        text = Words.TEXT
+        event = dict(id="all", speaker="M", path="clip", text=text, start=0, end=60, samples=96000)
+        times = [0, 0.5, 0.7, 0.8, 1.001, 1.22, 2.0]
+        bank, spec = self.tmp / "options.json", self.tmp / "voices.json"
+        bank.write_text(json.dumps(dict(all=[dict(event=event, words=times), dict(event=event)])))
+        (self.tmp / "SCRIPT.md").write_text(f"**M / all** {text}\n")
+        speech = np.random.default_rng(1).normal(0, 0.1, 96000).astype("f")
+        self.enterContext(patch.multiple(voicebank, OPTIONS=bank, SPEC=spec, HERE=self.tmp))
+        self.enterContext(patch.object(sound, "wav", return_value=speech))
+        spec.write_text(json.dumps(dict(lines=dict(all=dict(pick=0, sample=33599)))))
+        measured, estimated = measure.take("all")["rows"]
+        self.assertEqual([f for f, _ in measured["words"]], [0, 15, 21, 24, 30, 36, 59])
+        self.assertEqual([f for f, _ in estimated["words"]], [0, 8, 17, 25, 34, 42, 51])
+        self.assertNotIn("placed", estimated)
+        self.assertEqual(measured["placed"]["that.2"], 51)
+        self.assertEqual(measured["placed"]["did"], 80)
+        line = dict(event, start=20, startSample=33599, end=81)
+        cues = scene(STANDING, [["yes", "M", "nod", "word.all.that.2"]])
+        self.assertEqual(resolve_scene(cues, [dict(line, words=times)])[1]["yes"]["peak"], measured["placed"]["that.2"])
+        speech[24000:43200] = 0
+        spec.write_text(json.dumps(dict(lines=dict(all=dict(pick=1, sample=33599)))))
+        measured, estimated = measure.take("all")["rows"]
+        self.assertNotIn("placed", measured)
+        self.assertEqual(estimated["silent"], [[15, 27]])
+        self.assertEqual(estimated["placed"]["that.1"], 47)
+        self.assertEqual(resolve_scene(cues, [line])[1]["yes"]["peak"], estimated["placed"]["that.2"])
 
 
 if __name__ == "__main__":

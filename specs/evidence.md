@@ -168,7 +168,20 @@ for n in range(25, 29):
 )
 ```
 
-**Small counterexamples.** Reproduced [D7–D9](findings.md#open-discrepancies-and-risks) without a render. The placement rows were `[0,0,0]` without an initial position and `[1,−0.75,1]` with one. The clipped look gave a nod at 28 with 30 expected. The control at 15 agreed at 41. The last two lines compare the inspection fallback and placed-word calculation on the same synthetic signal. They gave `[0,8,17,26,34,43,51]` and `[0,8,17,25,34,42,51]`. Use these observations to diagnose drift. Q09–Q11 propose the separate acceptance criteria.
+**Stabilization checks.** The [D7–D11 results](findings.md#stabilization) have focused regressions. Run these from the workspace root without a render. They cover both film edges, starting poses, relative and placed words, the machine catalogue and coverage wording.
+
+```sh
+PYTHONPATH=tools/corner/tests venv/bin/python3 -B -m unittest \
+  test_crew.Scenes.test_cue_edges_agree_in_the_graph_hooks_and_saved_edit \
+  test_crew.Scenes.test_a_cue_can_still_determine_the_film_end \
+  test_crew.Walks.test_place_needs_an_initial_pose_and_a_heading \
+  test_crew.Commands.test_word_inspection_and_cues_share_the_sample_clock \
+  test_direct.DirectCLI.test_take_shows_current_picks_before_compile \
+  test_crew.Commands.test_action_catalogue_json_names_fields_and_choices \
+  test_packet.PageTests
+```
+
+**Original counterexamples at `7230f8a`.** The following historical probe stops at the missing starting position on the corrected engine. The placement rows were `[0,0,0]` without an initial position and `[1,−0.75,1]` with one. The clipped look gave a nod at 28 with 30 expected. The control at 15 agreed at 41. The last two lines compare the former inspection fallback and placed-word calculation on the same synthetic signal. They gave `[0,8,17,26,34,43,51]` and `[0,8,17,25,34,42,51]`.
 
 ```sh
 PYTHONPATH=tools/corner/tests venv/bin/python3 -B -c '
@@ -198,7 +211,7 @@ I also checked a 40-frame walk anchored at 60 with both departure and arrival se
 
 ## Specification integrity
 
-The [original scene comparison](verification.md#a-small-independent-oracle) passed two timing examples and rejected six single changes for the expected reasons. The [word cue comparison](verification.md#word-and-moment-timing) passed both sample placements including seven beat projections each. The 13 features parse as **172 scenarios and outlines, 290 expanded cases and 292 distinct named test references**. Classification counts are 125 tested, 29 observed, 9 policy, 2 inferred and 7 proposed.
+The [original scene comparison](verification.md#a-small-independent-oracle) passed two timing examples and rejected six single changes for the expected reasons. The [word cue comparison](verification.md#word-and-moment-timing) passed both sample placements including seven beat projections each. After stabilization the 13 features have **172 scenarios and outlines, 290 expanded cases and 298 distinct named test references**. Classification counts are 129 tested, 28 observed, 9 policy, 2 inferred and 4 proposed.
 
 
 Run this syntax and reference check from the root with uv and the `b935fbf` Git history. The final comparison is specific to this review range. It needs the Gherkin parser, installed in an isolated tool environment. It parses and expands examples, checks IDs, evidence classifications and named test methods, and runs the existing Markdown link checker. Each reference links to a test. Executing individual Gherkin steps would require additional bindings.

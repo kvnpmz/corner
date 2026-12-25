@@ -149,10 +149,21 @@ Feature: Inspect a film and make the limits of review visible
     Then measured starts of 0, 0.5, 0.7 and 0.8 seconds appear at relative frames 0, 15, 21 and 24
     And the unmeasured alternative can still show estimates with the original word punctuation
 
-  # cornerctl/commands/direct.py run, direct actions --json
-  @R16 @observed @post28
+  # test_crew.test_action_catalogue_json_names_fields_and_choices
+  @R16 @tested @post28
   Scenario: Read the machine catalogue
     When an agent requests the action catalogue as JSON
     Then cues lists the six scene verbs and idle with settings and named choices
     And each entry under actions describes gesture controls, rise and fall as named fields
     And custom and camera identify the additional modes
+
+  # test_crew.test_word_inspection_and_cues_share_the_sample_clock
+  # test_direct.test_take_shows_current_picks_before_compile
+  @Q11 @tested @post28
+  Scenario: Compare an audition word with a placed cue
+    Given a selected reading starts at sample 33599
+    And the second "that" starts 1.001 seconds into the reading
+    When the filmmaker inspects the line
+    Then the measured take frame is 30 and the film frame for that.2 is 51
+    And the scene resolves word.all.that.2 to frame 51
+    And a reading without measurements uses the same labelled estimate in inspection and the edit

@@ -81,6 +81,17 @@ def settle(x, text, times):
     return [round(float(max(0.0, at)), 3) for at in times]
 
 
+def starts(event, recording):
+    """Take-relative seconds from the audition, or the same pause estimate for every reader."""
+    return event.get("words") or estimate(recording(event["path"]), event["text"])
+
+
+def picture(event, seconds):
+    """Map a take-relative onset to the picture containing its sample, bounded by the line."""
+    first = event.get("startSample", event["start"] * 1600)
+    return min(event["end"] - 1, (first + round(seconds * 48000)) // 1600)
+
+
 def frame(event, name, recording):
     """The frame on which one word of a placed line begins."""
     text = event["text"]
@@ -88,9 +99,7 @@ def frame(event, name, recording):
     subtitles.require(name in options, f"word.{event['id']}.{name}",
                       "say which one, " + " or ".join(o for o in options if o.startswith(name + "."))
                       if any(o.startswith(name + ".") for o in options) else f"use a word of the line: {' '.join(options)}")
-    times = event.get("words") or estimate(recording(event["path"]), text)
-    first = event.get("startSample", event["start"] * 1600)
-    return min(event["end"] - 1, (first + round(times[options.index(name)] * 48000)) // 1600)
+    return picture(event, starts(event, recording)[options.index(name)])
 
 
 def _filters(rate=16000, size=512, bands=128):

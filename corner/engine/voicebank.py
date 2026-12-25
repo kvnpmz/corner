@@ -24,9 +24,8 @@ LOCK = HERE / "approved.json"
 DECISIONS = HERE / "take-decisions.json"
 
 
-def lines():
-    config = read(SPEC)
-    require(config.keys() <= {"voices", "lines", "silent"}, SPEC, "unknown voice bank field")
+def script_lines():
+    """Speakers and captions in the order the edit places them."""
     script = (HERE / "SCRIPT.md").read_text().splitlines()
     dialogue = {}
     for line in script:
@@ -34,6 +33,13 @@ def lines():
             m = re.fullmatch(rf"\*\*({ID}) / ({ID})\*\* (.+)", line.strip())
             require(m and m[2] not in dialogue, line, "expected unique **actor / id** Caption")
             dialogue[m[2]] = (m[1], m[3])
+    return dialogue
+
+
+def lines():
+    config = read(SPEC)
+    require(config.keys() <= {"voices", "lines", "silent"}, SPEC, "unknown voice bank field")
+    dialogue = script_lines()
     require(
         bool(dialogue) == (not config.get("silent", False)),
         SPEC,
@@ -181,6 +187,32 @@ def audition():
     )
 
 
+def placed(e, row, events):
+    """Place one selected reading after the preceding lines without changing the audition."""
+    key = e["id"]
+    timing = row.keys() & {"gap", "at", "sample"}
+    require(len(timing) <= 1 and all(type(row[k]) is int for k in timing), key, "use gap, at or sample")
+    prev = events[-1] if events else {"end": 0, "startSample": 0}
+    start = row.get("sample", row.get("at", prev["end"] + row.get("gap", 0)) * sound.spf)
+    require(
+        start >= prev["startSample"]
+        and (all(start >= p["endSample"] for p in events) or row.get("overlap") is True),
+        key,
+        "reversed cue or undeclared interruption",
+    )
+    require(
+        all(p["speaker"] != e["speaker"] or p["end"] <= start // sound.spf for p in events),
+        key,
+        "same-speaker overlap",
+    )
+    end = start + e["samples"]
+    event = dict(e)
+    if row.get("overlap"):
+        event["overlap"] = True
+    event.update(start=start // sound.spf, end=(end + 1599) // 1600, startSample=start, endSample=end)
+    return event
+
+
 def conform(approve=False):
     choices = lines()
     part = HERE.name.removeprefix("part")
@@ -213,26 +245,7 @@ def conform(approve=False):
         if "words" in options[key][i]:
             e["words"] = options[key][i]["words"]
         require(voices.setdefault(e["speaker"], e["voice"]) == e["voice"], key, "inconsistent voice")
-        timing = row.keys() & {"gap", "at", "sample"}
-        require(len(timing) <= 1 and all(type(row[k]) is int for k in timing), key, "use gap, at or sample")
-        prev = events[-1] if events else {"end": 0, "endSample": 0, "startSample": 0}
-        start = row.get("sample", row.get("at", prev["end"] + row.get("gap", 0)) * sound.spf)
-        require(
-            start >= prev["startSample"]
-            and (all(start >= p["endSample"] for p in events) or row.get("overlap") is True),
-            key,
-            "reversed cue or undeclared interruption",
-        )
-        require(
-            all(p["speaker"] != e["speaker"] or p["end"] <= start // sound.spf for p in events),
-            key,
-            "same-speaker overlap",
-        )
-        if row.get("overlap"):
-            e["overlap"] = True
-        end = start + e["samples"]
-        e.update(start=start // sound.spf, end=(end + 1599) // 1600, startSample=start, endSample=end)
-        events.append(e)
+        events.append(placed(e, row, events))
         lock[key] = [e["take"], e["path"], e["sha256"]]
         reasons[key] = [i, row["why"]]
     decisions = dict(

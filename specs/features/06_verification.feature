@@ -71,6 +71,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
     Given a checked movie with warnings, incomplete coverage and previous findings
     When a packet is produced
     Then the movie identity, measured facts, open warnings and coverage gaps are distinguishable
+    And the packet identifies automatic gaze, reach and steady grip checks as sampled
     And a reused check retains its warning
     And a problem dropped from coverage is not reported as fixed
 

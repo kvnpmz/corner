@@ -115,6 +115,7 @@ class SceneTests(unittest.TestCase):
         self.assertEqual(sight, 'eyelines: M looks past G on frames 0 to 9, worst 180.0 degrees at 0, limit 20')
         self.assertIn('M shoes and floor', clearance)
         self.assertEqual(answer['advice'], ['nobody measures F'])
+        self.assertIn('automatic gaze, reach and steady grips are sampled', answer['checked'])
 
     def test_levels_compare_speech_with_everything_under_it(self):
         folder = Path(self.enterContext(TemporaryDirectory()))
