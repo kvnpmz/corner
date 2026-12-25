@@ -46,16 +46,21 @@ def captions(events, frames):
     return dict(sha256=sound.digest(path), cues=len(cues), maxErrorFrames=round(max(errors), 4))
 
 
-def gates(play):
+def story(play):
+    """What the film itself demands of its scene. It needs neither sound nor a movie."""
     import craft
 
+    if hasattr(craft, "check"):
+        craft.check(play)
+
+
+def gates(play):
     check_length(play.N)
     require(len(play.cut) == play.N, "edit", "cut count disagrees with the film length")
     require(play.events == voicebank.conform(), "events", "reconform locked takes")
     report = captions(play.events, play.N)
     soundstage.isolated(play.events, soundstage.verify(play.events, play.N * 1600))
-    if hasattr(craft, "check"):
-        craft.check(play)
+    story(play)
     directed.publish(CHECKS, {"captions.json": directed.encode(report)})
     print("PASS subtitles, dialogue, float32 stems, exact premix and PCM24", report["cues"])
 
@@ -72,8 +77,8 @@ def unexplained(report, reasons):
     return lines
 
 
-def clearance(play):
-    """Audit every visible figure on every frame, plus the crossings craft.py declares.
+def survey(play, frames=None):
+    """(report, warnings) for every visible figure on these frames, or on all, plus the crossings craft.py declares.
 
     craft.FLOOR or craft.floor(actor, frame, xyz) sets the ground, crossings(frame, people)
     yields (name, mesh, name, mesh) with an optional allowed grip depth, and UNAUDITED maps
@@ -84,12 +89,20 @@ def clearance(play):
 
     play.make_cast(reuse_maps=True)
     hook, reasons = getattr(craft, "floor", None), getattr(craft, "UNAUDITED", None) or {}
-    report = mesh_checks.sweep(play, floor=hook if callable(hook) else getattr(craft, "FLOOR", 0.0),
+    report = mesh_checks.sweep(play, frames, floor=hook if callable(hook) else getattr(craft, "FLOOR", 0.0),
                                crossings=getattr(craft, "crossings", None), skip=reasons)
+    return report, unexplained(report, reasons)
+
+
+def clearance(play):
+    """Audit the whole film and record what was found."""
+    import mesh_checks
+
+    report, warnings = survey(play)
     record = mesh_checks.summary(report)
     record["direction"] = directed.digest((HERE / directed.RECEIPT).read_bytes())
     directed.publish(CHECKS, {"clearance.json": directed.encode(record)})
-    for line in unexplained(report, reasons):
+    for line in warnings:
         print("WARN", line, flush=True)
     cases = record["cases"]
     if cases:

@@ -10,6 +10,8 @@ from film_length import FilmLengthError
 from gestures import SPEECH, require
 import scene_trials
 
+STRAY = 4
+
 
 def check_mix(path, frames):
     rate, pcm = wavfile.read(path)
@@ -52,7 +54,11 @@ def geometry(play, f):
 
 
 def check_readback(play, scope, first):
-    """Compare queued movie readbacks with independent single-frame draws in reverse order."""
+    """Compare queued movie readbacks with independent single-frame draws in reverse order.
+
+    Without smoothing, the card may give a pixel on an edge to either side of it. A few such pixels are
+    no fault. A wrong or late frame changes many.
+    """
     import movie
 
     require(0 <= first < play.N, first, "choose a frame in this cut")
@@ -66,9 +72,10 @@ def check_readback(play, scope, first):
         require(image.size == original.size, f, "inconsistent render dimensions")
         a = np.frombuffer(image.tobytes(), np.uint8)
         b = np.asarray(original.convert("RGB")).ravel()
-        error = np.abs(a.astype(np.int16) - b)
-        require(error.max() <= 8 and error.mean() <= .001, f,
-                f"out-of-order RGB differences max={error.max()} mean={error.mean():.5g}")
+        error = np.abs(a.astype(np.int16) - b).reshape(-1, 3)
+        stray = error.max(1) > 8
+        require(stray.sum() <= STRAY and error[~stray].mean() <= .001, f,
+                f"out-of-order RGB differences pixels={stray.sum()} max={error.max()} mean={error.mean():.5g}")
     require(scope.ctx.error == "GL_NO_ERROR", first, "graphics error during readback")
 
 

@@ -1,16 +1,20 @@
-"""Blender independent GLB reader, including the Y-up conversion and bounding boxes."""
+"""Blender independent GLB reader, including the Y-up conversion and bounding boxes.
+
+Arguments after the folder pick rows of its source.json. Without them every row is read.
+"""
 
 from pathlib import Path
 import os, re
 import bpy, json, hashlib, sys
 import numpy as np
 
-folder = Path(sys.argv[sys.argv.index("--") + 1])
+folder, *numbers = sys.argv[sys.argv.index("--") + 1:]
+folder = Path(folder)
 slot=os.environ["CORNER_SLOT"]
 if not re.fullmatch(r"episodes/part[1-9][0-9]*",slot) or not __debug__ or folder.resolve().parent != (Path.cwd() / slot / Path("checks")).resolve():
     raise ValueError("check Blender assertions and output directory")
-checks = []
-for row in json.loads((folder / "source.json").read_text()):
+rows, checks = json.loads((folder / "source.json").read_text()), []
+for row in [rows[int(i)] for i in numbers] or rows:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     path = folder / row["name"]
     assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]

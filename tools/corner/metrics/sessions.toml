@@ -112,3 +112,15 @@ sleep = [["2026-12-22T21:52:53.823Z", "2026-12-23T02:09:06.507Z"]]
 [episodes.P25.sessions]
 goose.prod = ["20261222_20"]
 claude.prod = ["7fcf2582-b5c4-4f10-bc96-3aea81bbb43d", "00312cf5-37f6-46db-a9f7-9a3ad1309065"]
+
+[episodes.P26.sessions]
+goose.prod = ["20261224_18"]
+codex.prod = ["01a2a8e6-30d8-71f3-baa2-dfa66c97f598"]
+
+[episodes.P27.sessions]
+goose.prod = ["20261224_19"]
+codex.prod = ["01a2a8e6-61f7-7f42-8a88-cd7b2e539d58"]
+
+[episodes.P28.sessions]
+goose.prod = ["20261224_24"]
+codex.prod = ["01a2a933-f936-7f00-89ec-de8e015b121d"]

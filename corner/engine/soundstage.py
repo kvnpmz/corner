@@ -12,6 +12,7 @@ from scipy.io import wavfile
 
 import directed
 from directions import require
+import kept
 import sound
 
 STEMS = ("dialogue", "atmosphere", "foley", "music")
@@ -173,6 +174,13 @@ def internal_quiet_ms(energy):
     return int(max(0, np.diff(active).max(initial=1) - 1) * 10)
 
 
+def transcripts(*clips):
+    """What the transcriber hears in each clip, and how many it had to hear. A sound it knows is not played again."""
+    judge = kept.program(sound.hearer, sound.hearer.with_name("SHA256SUMS"))
+    return kept.answers("heard", judge, [sound.digest(clip) for clip in clips],
+                        lambda new: sound.hear(*(clips[i] for i in new)))
+
+
 def listen(movie, events, samples, dest):
     import craft
 
@@ -215,7 +223,7 @@ def listen(movie, events, samples, dest):
                 )
             )
             clips.append(clip(f"line-{e['id']}", y))
-        heard = sound.hear(*clips) if rows else [""]
+        heard, asked = transcripts(*clips) if rows else ([""], 0)
         require(len(heard) == len(clips), movie, "incomplete transcription")
 
         def words(text):
@@ -228,7 +236,7 @@ def listen(movie, events, samples, dest):
                 y = x[e["startSample"] : e["endSample"]].mean(1)
                 retries.append((row, e, clip(f"pad-{e['id']}", np.pad(y, 9600))))
         if retries:
-            padded = sound.hear(*(path for _, _, path in retries))
+            padded, _ = transcripts(*(path for _, _, path in retries))
             for (row, e, _), text in zip(retries, padded, strict=True):
                 row.update(padded=text, paddedMatch=words(text) == words(e["text"]))
     spoken, pauses = db(x[active]), db(x[~active])
@@ -251,5 +259,7 @@ def listen(movie, events, samples, dest):
         )
     directed.publish(dest, {"audio-review.json": directed.encode(report)})
     lines = ", ".join(map(because, flagged(report, samples // 1600)))
-    print("PASS decoded speech", spoken, pauses, "listen to", lines or "nothing in particular")
+    print("PASS decoded speech", spoken, pauses, "listen to", lines or "nothing in particular", flush=True)
+    if asked < len(heard):
+        print(f"Transcribed {asked} of {len(heard)} sounds, the others are byte for byte the ones heard before")
     return report, x

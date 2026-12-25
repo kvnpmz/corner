@@ -13,7 +13,7 @@ from ..contract import Result
 from ..errors import UsageError, RefusedError
 
 NAME = 'inspect'
-HELP = 'bounded Python definitions, outlines and diffs'
+HELP = 'Python definitions, outlines, callers and diffs'
 EXAMPLES = [
     ('corner inspect engine/wardrobe.py --symbol hand', 'source, including decorators'),
     ('corner inspect engine/model.py --outline --page 2', 'continue the signature list'),

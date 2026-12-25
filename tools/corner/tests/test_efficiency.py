@@ -206,7 +206,10 @@ class ReuseTests(CornerTestCase):
         self.assertIn('run fresh candidate checks: corner verify 14', self.run_cli('status', 14).stdout)
 
     def test_fresh_results_have_no_reuse(self):
+        (self.part/'smoke.py').write_text("import os\nassert os.getenv('CORNER_FRESH'), 'kept answers'\nprint('smoke ok')\n")
         episode.bind_cli(self.project,14)
+        proc = self.run_cli('verify', 14, '--only', 'standard', '--wait', 60, timeout=90)
+        self.assertIn('kept answers', proc.stdout)
         self._verify('--changed')
         proc, result = self.run_json('verify', 14, '--full', '--wait', 60, timeout=90)
         self.assertEqual(proc.returncode, 0, proc.stdout)
@@ -240,6 +243,7 @@ class MovieTests(CornerTestCase):
         (self.part / 'events.json').write_text('{"events":[{"frame":1},{"frame":4}]}')
         for flags, expected in [(('--shot', 'turn'), [2, 4, 5]), (('--overview',), [1, 4]),
                                 (('--motion',), [0, 1, 3, 4, 5]), (('--frames', '2,5,0'), [0, 2, 5]),
+                                (('--frames', '0,turn'), [0, 2, 4, 5]), (('--frames', '1:5:2', '--wide'), [1, 3]),
                                 (('--contacts', '--events', 'episodes/part14/events.json'), [1, 4])]:
             with self.subTest(flags=flags):
                 proc, data = self.run_json('review', 14, *flags, '--sheet', '--dry-run')

@@ -1,11 +1,14 @@
 """Small shared helpers."""
 
+import contextlib
 import datetime
 import hashlib
 import json
 import os
 import re
+import signal
 import tempfile
+import time
 from pathlib import Path
 
 SHA_RE = re.compile(r'^[0-9a-fA-F]{64}$')
@@ -116,6 +119,47 @@ def hand_back(*folders):
                         os.lchown(path, owner.st_uid, owner.st_gid)
                 except OSError:
                     continue
+
+
+def family(pid):
+    """This process and everything it started, also what moved to a session of its own."""
+    parents = {}
+    for entry in os.scandir('/proc'):
+        if entry.name.isdigit():
+            try:
+                with open(f'/proc/{entry.name}/stat') as handle:
+                    parents.setdefault(int(handle.read().rpartition(')')[2].split()[1]), []).append(int(entry.name))
+            except (OSError, ValueError, IndexError):
+                continue
+    found = [pid]
+    for one in found:
+        found += parents.get(one, [])
+    return found
+
+
+def end_all(pid, patience=5.0):
+    """End a process and everything it started. Whatever ignores the polite signal is killed."""
+    chosen = family(pid)
+    for how in (signal.SIGTERM, signal.SIGKILL):
+        for one in chosen:
+            with contextlib.suppress(OSError):
+                os.kill(one, how)
+        deadline = time.monotonic() + patience
+        while time.monotonic() < deadline:
+            left = [one for one in chosen if alive(one)]
+            if not left:
+                return
+            time.sleep(0.05)
+        chosen = left
+
+
+def alive(pid):
+    """Whether a process still runs. One that ended and only waits to be collected does not count."""
+    try:
+        with open(f'/proc/{pid}/stat') as handle:
+            return handle.read().rpartition(')')[2].split()[0] != 'Z'
+    except (OSError, IndexError):
+        return False
 
 
 def records(path):

@@ -6,6 +6,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -83,6 +84,8 @@ def dependencies():
     for module in (blocking, readings):
         if hasattr(module, "inputs"):
             paths.update(local(p) for p in module.inputs())
+    if (HERE / "mix.py").is_file():
+        paths.update(map(local, re.findall(r"audio/music/[\w.-]*\w", (HERE / "mix.py").read_text())))
     for path in paths:
         require(path.is_file() and not path.is_relative_to(SAVED) and ".git" not in path.parts,
                 path, "restore the source file or fix inputs()")

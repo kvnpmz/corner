@@ -66,7 +66,8 @@ def run(args, ctx):
                *(['The archive would keep ' + ' and '.join(f'{name} ({human_bytes(size)})' for name, size in heavy)
                   + f'. Trials nobody needs later can move to {layout.relative}/work/ first'] if heavy else []),
                'Stop here. Show the owner the movie, this SHA-256 and what is still open. '
-               'Only their clear yes to this SHA-256 allows a release.']
+               'Only their clear yes to this SHA-256 allows a release.',
+               f'End with the line they can send back: approve part{n} {named}']
     return Result(cmd=NAME, episode=n, summary=summary, data=dict(packet=facts),
                   artifacts={'candidate': str(candidate), 'sidecar': str(sidecar),
                              'packet': str(layout.checks/packet.PAGE)})

@@ -1,19 +1,23 @@
-"""Bounded queries run read-only. Writers and renders use the episode job lock."""
+"""Bounded queries, stills and measurements run beside a build. Writers and movies use the episode job lock."""
 import json
 import os
 import re
 import subprocess
+import time
 from textwrap import shorten
 
 from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import FailError, RefusedError, UsageError
+from ..looks import MOST
+from ..job import _append_event
 from ..production import wiring
-from ..runner import MOVIE_ENTRY, run_job_command
+from ..runner import MOVIE_ENTRY, _log_location, run_job_command
 from ..series import insist_unapproved
+from ..util import iso_utc
 
 NAME = 'direct'
-HELP = 'check, compile or preview cues'
+HELP = 'check, measure and preview a scene'
 EXAMPLES = [
     ('corner direct 19 takes', 'compact audition measurements and transcript flags'),
     ('corner direct 19 take hook', 'inspect individual alternatives and clip paths'),
@@ -23,14 +27,28 @@ EXAMPLES = [
     ('corner direct 18 actor M', 'shots, speech and beats'),
     ('corner direct 18 compile', 'write performance and edit from locked takes'),
     ('corner direct 18 preview reply', 'prep if needed and render an action or shot'),
-    ('corner direct 18 rehearse 0,14,55', 'render 1–12 compiled frames without a mix'),
+    ('corner direct 18 rehearse 0,14,table', 'draw frames of the scene as it is now, up to 16'),
+    ('corner direct 18 where 14,55 --on M', 'eyes, gaze and hands in metres and pixels'),
+    ('corner direct 18 trial 120:240', 'eyelines, faces, contacts and craft.check, all at once'),
+    ('corner direct 18 levels hook,120:150', 'each stem under a line or span'),
 ]
+SPEC = re.compile(r'[A-Za-z_0-9:,-]+')
+ID = re.compile(r'[A-Za-z_][A-Za-z_0-9-]*')
+OPTIONS = dict(rehearse=('crop', 'wide', 'lens'), where=('on', 'at', 'bone'))
+STALE = 'The files changed since the last prep, so this shows them as they are now'
 
 
 def add_arguments(parser):
     parser.add_argument('episode', nargs='?', type=int)
-    parser.add_argument('verb', choices=('actions', 'takes', 'take', 'check', 'shot', 'actor', 'compile', 'preview', 'rehearse'))
-    parser.add_argument('target', nargs='?', metavar='ID')
+    parser.add_argument('verb', choices=('actions', 'takes', 'take', 'check', 'shot', 'actor', 'compile', 'preview',
+                                         'rehearse', 'where', 'trial', 'levels'))
+    parser.add_argument('target', nargs='?', metavar='ID', help='an ID, or frames, START:END[:STEP] ranges and IDs')
+    parser.add_argument('--crop', metavar='X,Y,W,H', help='rehearse: a region at full size')
+    parser.add_argument('--wide', action='store_true', help='rehearse: up to 1440x2560 for fine detail')
+    parser.add_argument('--lens', action='append', metavar='X,Y,Z,X,Y,Z,FOV', help='rehearse: try a camera, repeat for more')
+    parser.add_argument('--on', metavar='ID,...', help='where: these actors, also off screen')
+    parser.add_argument('--at', action='append', metavar='X,Y,Z', help='where: a point to find and to look at')
+    parser.add_argument('--bone', metavar='NAME,...', help='where: more joints, such as foot.L')
     parser.add_argument('--wait', type=int)
     parser.add_argument('--detach', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
@@ -53,6 +71,16 @@ def query(ctx, cmd, engine):
     return json.loads(proc.stdout.strip().splitlines()[-1])
 
 
+def beside(layout, module, *args):
+    """Run one of the film's own tools without its lock, and return the answer it prints last."""
+    proc = subprocess.run(['sh', f'{layout.relative}/run', '-m', f'cornerctl.{module}', *args],
+                          cwd=layout.root, capture_output=True, text=True, timeout=240)
+    if proc.returncode:
+        text = [line for line in (proc.stderr or proc.stdout or 'no reason given').splitlines() if line.strip()]
+        raise (UsageError if proc.returncode == 2 else FailError)(text[-1][:400], next_hint='corner help direct')
+    return json.loads(proc.stdout.strip().splitlines()[-1])
+
+
 def movie_command(mode, *args):
     """Movie selection belongs to Corner, independent of the episode's render script."""
     return [*MOVIE_ENTRY, mode, *args]
@@ -60,18 +88,21 @@ def movie_command(mode, *args):
 
 def run(args, ctx):
     n, mode, key = args.episode, args.verb, args.target
-    if mode == 'rehearse':
-        if not re.fullmatch(r'[0-9]{1,6}(?:,[0-9]{1,6}){0,11}', key or ''):
-            raise UsageError('supply 1–12 comma-separated frame numbers')
-    elif bool(key) != (mode in ('actor', 'shot', 'preview', 'take')) or (key and not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9-]*', key)):
+    if mode in VIEWS:
+        if not SPEC.fullmatch(key or '') and (key or mode in ('rehearse', 'where')):
+            raise UsageError('name frames, START:END[:STEP] ranges or IDs, such as 0,14,40:80:10,table')
+    elif bool(key) != (mode in ('actor', 'shot', 'preview', 'take')) or (key and not ID.fullmatch(key)):
         raise UsageError('supply one ID for shot, actor, take or preview only')
+    given = {name for name in ('crop', 'wide', 'lens', 'on', 'at', 'bone') if getattr(args, name)}
+    if given - set(OPTIONS.get(mode, ())):
+        raise UsageError(f"--{sorted(given - set(OPTIONS.get(mode, ())))[0]} does not go with {mode}")
     if mode == 'actions':
         engine = ctx.project_root / 'engine'
         if not (engine / 'gestures.py').is_file():
             engine = TOOL_ROOT.parents[1] / 'corner/engine'
         catalog = query(ctx, ['-c', 'import gestures,json; print(json.dumps(gestures.ACTIONS))'], engine)
         lines = [f'{k}: {",".join(values)} rise={a} fall={b}' for k, (values, a, b, _) in catalog.items()]
-        return Result(cmd=NAME, summary=lines + ['phrase: custom keys', 'camera: cut, ease, linear, python'],
+        return Result(cmd=NAME, summary=lines + ['phrase: custom keys', 'camera: cut, ease, linear, python'], max_lines=len(lines) + 4,
                       data=dict(actions=catalog, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
     if not n:
         raise UsageError(f'name the episode, for example corner direct 26 {mode}')
@@ -84,14 +115,17 @@ def run(args, ctx):
     wiring(layout)
     if mode in ('take', 'takes'):
         return takes(layout, n, key)
-    if mode in ('compile', 'preview', 'rehearse'):
+    if mode in VIEWS:
+        words = [key] * bool(key)
+        for name in sorted(given):
+            value = getattr(args, name)
+            words += [f'--{name}'] if value is True else [f'--{name}={v}' for v in (value if isinstance(value, list) else [value])]
+        return VIEWS[mode](ctx, layout, args, words)
+    if mode in ('compile', 'preview'):
         insist_unapproved(layout, n)
         if mode == 'compile':
             command = ['sh', 'next/run', 'next/prepare.py']
             artifact = layout.next / 'direction.json'
-        elif mode == 'rehearse':
-            command = ['sh', 'next/run', '-m', 'cornerctl.previews', key]
-            artifact = layout.next / f'work/detail/rehearse-{key}.png'
         else:
             command = movie_command('beat', key)
             artifact = layout.next / f'work/detail/{key}.mp4'
@@ -102,8 +136,6 @@ def run(args, ctx):
             if not artifact.is_file():
                 raise FailError(f'missing {artifact.name}, check the fork wiring')
             result.artifacts[mode] = str(artifact)
-            if mode == 'rehearse':
-                result.summary.insert(0, f'Sheet {artifact}')
             if mode == 'preview':
                 from .. import motion
                 from ..util import sha256_file
@@ -162,6 +194,10 @@ def takes(layout, n, key):
             if key:
                 lines.append(f"{i} {e['end']}f {item['db']}dB pitch {item['pitch']} Hz "
                              + shorten(item['heard'], 80) + ' • ' + item['clip'])
+                spoken = beside(layout, 'measure', 'take', key)['rows'] if not i else spoken
+                items[name][i].update(spoken[i])
+                lines.append('  begins ' + ' '.join(f'{f} {word}' for f, word in spoken[i]['words'])
+                             + ' • silent ' + (', '.join(f'{a} to {b}' for a, b in spoken[i]['silent']) or 'nowhere'))
         if not key:
             lines.append(name+' '+ ' / '.join(f"{r['index']}={r['frames']}f {r['db']}dB"
                          + ('*' if r['inspect'] else '') for r in items[name]))
@@ -170,3 +206,81 @@ def takes(layout, n, key):
         lines = ['* transcript differs • corner direct %s take ID' % n] + pairs[:12] + (
             ['All lines in --json'] if len(pairs)>12 else [])
     return Result(cmd=NAME, episode=n, summary=[shorten(line,180) for line in lines], data=dict(takes=items))
+
+
+def _stills(ctx, layout, args, words):
+    """A sheet of the live scene. A picture is never changed, so an earlier sheet stays for comparison."""
+    n = args.episode
+    insist_unapproved(layout, n)
+    if args.dry_run:
+        return Result(cmd=NAME, episode=n, summary=[f'dry-run: would run sh {layout.relative}/run -m cornerctl.previews '
+                                                    + ' '.join(words)])
+    began = time.time()
+    answer = beside(layout, 'previews', *words)
+    where = os.path.relpath(answer['sheet'], layout.root)
+    _append_event(_log_location(layout.root, n, NAME, ctx.cfg)[2],
+                  dict(ts=iso_utc(began), cmd=NAME, ep=n, mode=' '.join(['rehearse', *words]),
+                       secs=round(time.time() - began, 1), result='ok'))
+    return Result(cmd=NAME, episode=n, data=answer, artifacts=dict(sheet=where, rehearse=answer['sheet']), summary=[
+        f"Sheet {where} {answer['size'][0]}x{answer['size'][1]}" + (' • nothing changed since that sheet' if answer['known'] else ''),
+        f"{len(answer['frames'])} frames • " + shorten(', '.join(answer['shots']), 150),
+        *_now(answer)])
+
+
+def _now(answer):
+    return [] if answer['current'] else [STALE]
+
+
+def _place(found):
+    """A point as metres and as the pixel it falls on."""
+    at = ' '.join(f'{v:g}' for v in found.get('at', ()))
+    return (f"{at} at {found['px'][0]},{found['px'][1]}" if found['px'] else f'{at} off screen').strip()
+
+
+def _where(ctx, layout, args, words):
+    answer = beside(layout, 'measure', 'where', *words)
+    lines = []
+    for row in answer['rows']:
+        if 'point' in row:
+            lines.append(f"{row['frame']} {row['shot']} {row['point']} {_place(row)}")
+            continue
+        parts = [f"{row['frame']} {row['shot']} {row['actor']}"]
+        if 'eyes' in row:
+            parts[0] += ' eyes ' + _place(dict(at=row['eyes'], px=row['px']))
+            if row['looks']:
+                parts.append('gaze misses ' + ', '.join(f'{k} by {v:g}°' for k, v in row['looks'].items()))
+        parts += [f'{name} {_place(found)}' for name, found in
+                  ({f'hand {side}': v for side, v in row.get('hands', {}).items()} | row['carries'] | row['bones']).items()]
+        lines.append(' • '.join(parts))
+    room = 2 * MOST
+    more = [f'{len(lines) - room} more rows in --json'] if len(lines) > room else []
+    return Result(cmd=NAME, episode=args.episode, data=answer, max_lines=room + 4,
+                  summary=['metres, then pixels of the 720x1280 picture', *lines[:room], *more, *_now(answer)])
+
+
+def _trial(ctx, layout, args, words):
+    answer = beside(layout, 'measure', 'trial', *words)
+    failed, advice = answer['failed'], answer['advice']
+    lines = [*(f'FAIL {line}' for line in failed), *(f'WARN {line}' for line in advice)]
+    room = 20
+    if len(lines) > room:
+        lines[room:] = [f'{len(lines) - room} more in --json']
+    lines.append(('Checked ' if lines else 'PASS ') + ', '.join(answer['checked']))
+    return Result(cmd=NAME, episode=args.episode, data=answer, max_lines=room + 4, code=int(bool(failed)),
+                  token='fail' if failed else 'ok', errors=failed, summary=[shorten(line, 260) for line in lines] + _now(answer))
+
+
+def _levels(ctx, layout, args, words):
+    answer = beside(layout, 'measure', 'levels', *words)
+    lines = [f"{r['name']} {r['start']}-{r['end']} speech {r['dialogue']:.1f}, leads by {r['leads']:g} • "
+             + ' '.join(f'{k} {r[k]:.1f}' if r[k] > -90 else f'no {k}' for k in ('music', 'foley', 'atmosphere'))
+             + f" • peak {r['peak']:g}"
+             for r in answer['rows']]
+    room = 2 * MOST
+    more = [f'{len(lines) - room} more rows in --json'] if len(lines) > room else []
+    old = [] if answer['current'] else [f'This is the last mix. The scene changed since, run corner build {args.episode} prep']
+    return Result(cmd=NAME, episode=args.episode, data=answer, max_lines=room + 4,
+                  summary=['dB below full scale, before mastering', *lines[:room], *more, *old])
+
+
+VIEWS = dict(rehearse=_stills, where=_where, trial=_trial, levels=_levels)

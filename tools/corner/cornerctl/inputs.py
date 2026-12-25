@@ -7,12 +7,15 @@ from .contracts import TOOL, TEMPLATES, DEFINITION, read, sha, local, insist
 from .repository import git_command
 
 
+TELLING = {*(f'commands/{name}.py' for name in ('metrics', 'inspect', 'status', 'stop', 'doctor', 'help')),
+           'catalog.py', 'progress.py', 'looks.py', 'measure.py'}
+
+
 def tooling():
+    """The tools a film was prepared with. Modules that only tell somebody something never decide what it becomes."""
     files=[DEFINITION, TOOL.parents[1]/'video_check.py',TOOL.parents[1]/'video_check.requirements.txt']
     files.extend(p for p in TEMPLATES.rglob('*') if p.is_file())
-    unrelated = {"metrics.py", "inspect.py", "status.py", "doctor.py", "help.py"}
-    files.extend(p for p in TOOL.rglob("*.py") if p.parent != TOOL/"sources"
-                 and not (p.parent == TOOL/"commands" and p.name in unrelated))
+    files.extend(p for p in TOOL.rglob("*.py") if p.parent != TOOL/"sources" and str(p.relative_to(TOOL)) not in TELLING)
     files.extend((TOOL.parent/'release/cornerrelease').rglob('*.py'))
     return {str(p.relative_to(TOOL.parents[1])):sha(read(p)) for p in sorted(files)}
 
@@ -41,7 +44,7 @@ def verify(root,base,receipt):
     copies=set()
     for name,item in manifest.items():
         path=local(root,name)
-        insist(any(path.is_relative_to(d) for d in (base,root/'engine',root/'kit',root/'library')),
+        insist(any(path.is_relative_to(d) for d in (base,root/'engine',root/'kit',root/'library',root/'audio/music')),
                f'input outside episode or shared roots {name}')
         insist(item['sha256']==inputs[name] and item['size']==path.stat().st_size,'stale '+name)
         if item['storage']=='input-store':

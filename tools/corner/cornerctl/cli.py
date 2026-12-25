@@ -5,6 +5,7 @@ from . import contracts, series
 
 import argparse
 import os
+import re
 import sys
 
 from .config import load_config, project_root
@@ -19,7 +20,7 @@ VALUE_FLAGS = {
     '--symbol', '--callers', '--budget', '--page', '--if-sha', '--base',
     '--movie', '--compare', '--shot', '--frames', '--crop', '--board',
     '--before', '--frame', '--checks', '--events', '--snapshot', '--archive-iteration',
-    '--ask', '--choices', '--effort', '--against', '--title', '--replace',
+    '--ask', '--choices', '--effort', '--against', '--title', '--replace', '--lens', '--on', '--at', '--bone',
 }
 
 ACTIVE = ('build', 'check', 'direct', 'evidence', 'gate', 'ratchet', 'review', 'verify')
@@ -70,13 +71,10 @@ def _extract_globals(argv):
             project = token.split('=', 1)[1]
             i += 1
             continue
-        if token in VALUE_FLAGS:
-            out.append(token)
-            if i + 1 < len(argv):
-                out.append(argv[i + 1])
-                i += 2
-            else:
-                i += 1
+        if token in VALUE_FLAGS and i + 1 < len(argv):
+            value = argv[i + 1]
+            out += [f'{token}={value}'] if re.match(r'-[\d.]', value) else [token, value]
+            i += 2
             continue
         out.append(token)
         i += 1

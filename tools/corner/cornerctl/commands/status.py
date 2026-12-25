@@ -8,9 +8,10 @@ import re
 import shutil
 import subprocess
 import time
+from datetime import datetime
 from pathlib import Path
 
-from .. import attempts, jobs, packet, recovery, releaselib, series
+from .. import attempts, briefs, jobs, packet, production, progress, recovery, releaselib, repository, series
 from ..contract import Result
 from ..dialogue import because, flagged
 from ..errors import CornerError
@@ -22,12 +23,13 @@ HELP = 'stage, SHA and agent digest; --brief'
 EXAMPLES = [
     ('corner status 14', 'stage, candidate SHA, master check, agent digest'),
     ('corner status 14 --brief', 'three lines: stage and SHA, job/verify/agent, NEXT'),
-    ('corner status 14 --resume', 'after a restart: files, shots, flagged lines and the notes on this movie'),
+    ('corner status 14 --resume', 'after a restart: what is fixed, lines, shots, changes, warnings and notes'),
     ('corner status --brief --json', 'the only slot, or the newest film, as one small JSON object'),
     ('corner status 14 --brief --watch 120', 'wait in-process until the stage changes'),
 ]
 
 STAGES = dict(production='in-production', free='not-started')
+RESUME_LINES = 60
 SHA_IN_CARD = re.compile(r'SHA-256[^0-9a-fA-F]{0,20}([0-9a-fA-F]{64})')
 BUILD_RE = re.compile(r'(?:next|episodes/part(\d+))/(?:build[.]sh|run|play[.]py|print[.]py|work/iterate)')
 
@@ -40,7 +42,7 @@ def add_arguments(parser):
     parser.add_argument('--brief', action='store_true',
                         help='three-line digest: stage and SHA, job/verify/agent, NEXT')
     parser.add_argument('--resume', action='store_true',
-                        help='extend the digest with local context after a restart')
+                        help='after a restart: what is fixed, lines, shots, changes, warnings and notes')
     return parser
 
 
@@ -350,7 +352,9 @@ def _render(n, ctx, state):
 
     job = state['now']['job']
     if job and stage != 'released':
-        summary.append('Last job • ' + jobs.describe(job) + (f" • log {job['log']}" if job['log'] else ''))
+        live = progress.describe(progress.look(project, job)) if job['state'] == 'running' and job['log'] else ''
+        summary.append('Last job • ' + jobs.describe(job) + (f', {live}' if live else '')
+                       + (f" • log {job['log']}" if job['log'] else ''))
         details['job'] = job
     waiting, next_hint = _next(n, project, state, _last_verify(n, ctx, job))
     if waiting:
@@ -372,19 +376,21 @@ def _job_hint(n, job):
 
 def _last_verify(n, ctx, job):
     """The newest round of checks, from corner verify or from a build that checks its movie. One that never finished
-    and that nothing is running any more was cut off."""
+    and that nothing is running any more was cut off. While a job runs, only the round it began itself counts."""
     found = [(p, kind) for folder, name in ((Layout(ctx.project_root).checks/'cli', ''),
                                             (Path(ctx.cfg['limits']['log_dir']), f'part{n}-'))
              for kind in ('verify', 'build', 'prepare') for p in folder.glob(f'{name}{kind}-*.json')]
     if not found:
         return None
     newest, kind = max(found, key=lambda row: row[0].stat().st_mtime)
+    live = bool(job and job['state'] == 'running')
+    if live and newest.stat().st_mtime < job['at']:
+        return None
     try:
         report = json.loads(newest.read_text())
     except (OSError, ValueError):
         return None
     steps = report.get('steps', [])
-    live = bool(job and job['state'] == 'running' and job['kind'] == kind)
     out = {'kind': kind, 'result': report.get('result') or ('running' if live else 'cut off'), 'state': report.get('state'),
            'development': bool(report.get('changed')), 'reused': report.get('reused', 0),
            'passed': report.get('passed'), 'total': report.get('total'),
@@ -435,13 +441,11 @@ def _brief(n, ctx, state):
     if job and stage != 'released':
         data['job'] = job
     if running:
-        text = f"job {job['kind']}{(' ' + job['mode']) if job.get('mode') else ''} running"
-        if job.get('secs') is not None:
-            text += f" {job['secs']}s"
-        if verify and verify['kind'] == job['kind'] and verify['result'] == 'running' and verify.get('progress'):
-            text += f" ({verify['progress']})"
-        activity.append(text)
-    elif job and stage != 'released' and job['state'] in ('failed', 'cut off') and job['kind'] != 'verify':
+        name = 'release' if job['kind'] == 'release' else job['command'].removeprefix('corner ')
+        if job['kind'] != 'release':
+            data['progress'] = progress.look(project, job)
+        activity.append(f'{name} is running' + (': ' + progress.describe(data['progress']) if 'progress' in data else ''))
+    elif job and stage != 'released' and job['state'] in ('failed', 'cut off', 'stopped') and job['kind'] != 'verify':
         activity.append(f"{jobs.describe(job)}, log {job['log']}")
     if verify and verify['result'] != 'running':
         text = f"{'verify' if verify['kind'] == 'verify' else verify['kind'] + ' checks'} {verify['result']}"
@@ -479,7 +483,49 @@ def _notes(text, sha):
     return f'No notes on this movie yet. The latest are about {name[:12]}' if name else 'Notes that name no movie', words
 
 
+def _fixed(part):
+    """What the owner fixed in the brief, word for word."""
+    try:
+        film = briefs.split((part/'PROMPT.md').read_text(), 'the brief')[1]
+    except (OSError, CornerError):
+        return []
+    return [line.strip()[:400] for line in briefs.sections(film).get('Fixed', '').splitlines() if line.strip()]
+
+
+def _since(root, n):
+    """(the newest movie on record, the filmmaker's own files that changed after it), or None before there is one."""
+    layout = Layout(root)
+    movies = [(datetime.fromisoformat(row['ended']).timestamp(), 'candidate', row['commit'])
+              for row in attempts.rounds(layout) if row.get('movie') and row.get('commit')]
+    try:
+        for line in repository.git(root, 'for-each-ref', '--format=%(committerdate:unix) %(refname:lstrip=3) %(objectname)',
+                                   *(f'refs/corner/part{n}/{step}' for step in ('candidate', 'workprint'))).splitlines():
+            when, step, commit = line.split()
+            movies.append((int(when), step, commit))
+        if not movies:
+            return None
+        _, name, newest = max(movies)
+        names = [*repository.git(root, 'diff', '--name-only', '--relative', newest, '--', layout.relative).splitlines(),
+                 *repository.git(root, 'ls-files', '-o', '--exclude-standard', '--', layout.relative).splitlines()]
+    except CornerError:
+        return None
+    own = sorted({path.removeprefix(layout.relative + '/') for path in names})
+    made = repository.GENERATED | {'.recovery.json'}
+    return name, [path for path in own if path not in made and not path.endswith('.partial.mp4')]
+
+
+def _warnings(root):
+    """What the last complete round of checks passed with, but did not like."""
+    for full in (True, False):
+        try:
+            return json.loads(production.receipt(root, full).read_bytes())['warnings']
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return []
+
+
 def _resume(result, state, root, n):
+    """Everything a session needs that has lost its memory, so that it opens files only to change them."""
     part = state['part_dir']
     if not part.is_dir() or part.resolve() != part:
         return
@@ -487,20 +533,27 @@ def _resume(result, state, root, n):
              'blocking.py', 'mix.py', 'craft.py', 'prepared.json', 'work/early/night/workprint.mp4',
              'checks/review-notes.txt')
     files = [s for s in names if (part/s).is_file() and (part/s).resolve() == part/s]
-    info = dict(folder=str(part), files=files)
+    fixed = _fixed(part)
+    info = dict(folder=str(part), files=files, fixed=fixed)
     lines = [str(part) + ' • ' + ', '.join(files)]
     if (part/'contract.toml').is_file() and part.parent == root/'episodes':
         lines.append(f'Live map • python3 -B repo_map.py {n}')
+    if fixed:
+        lines += ['Fixed by the owner, word for word'] + ['  ' + line for line in fixed]
     board = {}
-    for path in (part/'shots.json', part/'checks/audio-review.json'):
+    for path in (part/'performance.json', part/'shots.json', part/'checks/audio-review.json'):
         if not path.is_file() or path.resolve() != path:
             continue
         try:
             data = json.loads(path.read_bytes())
-            if path.name == 'shots.json':
+            if path.name == 'performance.json':
+                info['lines'] = [[e['id'], e['speaker'], e['start'], e['end'], e['text']] for e in data]
+                lines += ['Lines as locked • ID, speaker, first and last frame'] + [
+                    f'  {key} {who} {a}-{b - 1} {text}' for key, who, a, b, text in info['lines']]
+            elif path.name == 'shots.json':
                 board = data
                 info['shots'] = [s['id'] for s in data['shots']]
-                lines.append('Shots • ' + ', '.join(info['shots'])[:240])
+                lines.append('Shots • ' + ', '.join(f"{s['id']} {s['start']}-{s['end'] - 1}" for s in data['shots']))
             elif state['candidate_sha'] and data['sha256'] == state['candidate_sha']:
                 rows = flagged(data, board['frames'])
                 info['inspect'] = [row['id'] for row in rows]
@@ -512,16 +565,24 @@ def _resume(result, state, root, n):
     if now['approved']:
         info['approved'] = now['approved']
         lines.append(f'Approved by the owner • {now["approved"]}')
-    rounds = attempts.rounds(Layout(root)) if part == Layout(root).next else []
-    if rounds:
-        info['rounds'] = len(rounds)
-        lines.append(f'On record • {attempts.count(len(rounds))}, corner evidence {n} --history lists them')
+    if part == Layout(root).next:
+        since = _since(root, n)
+        if since:
+            info['changed'] = since[1]
+            lines.append(f'Changed since the last {since[0]} • ' + (', '.join(since[1])[:400] or 'nothing'))
+        info['warnings'] = _warnings(root)
+        lines += [f"Open warning • {w['check']}: {w['message']}"[:300] for w in info['warnings'][:6]]
+        rounds = attempts.rounds(Layout(root))
+        if rounds:
+            info['rounds'] = len(rounds)
+            lines.append(f'On record • {attempts.count(len(rounds))}, corner evidence {n} --history lists them')
     if 'checks/review-notes.txt' in files:
         about, text = _notes((part/'checks/review-notes.txt').read_text(errors='replace'), state['candidate_sha'])
         info['notes_tail'] = ' '.join(text[-1200:].split())
         lines.append(f'{about} • {info["notes_tail"]}')
     result.summary[-1:-1] = lines
     result.data['resume'] = info
+    result.max_lines = RESUME_LINES
 
 
 def run(args, ctx):
@@ -529,10 +590,13 @@ def run(args, ctx):
     state = _detect(n, ctx)
     if args.watch and args.watch > 0:
         start = time.monotonic()
-        first_stage = state['stage']
-        while time.monotonic() - start < args.watch:
-            if state['stage'] != first_stage:
-                break
+
+        def moment():
+            job = state['now']['job'] or {}
+            return state['stage'], job.get('state'), list(job.get('stages') or ())
+
+        first = moment()
+        while time.monotonic() - start < args.watch and moment() == first:
             time.sleep(min(2.0, max(0.1, args.watch - (time.monotonic() - start))))
             state = _detect(n, ctx)
     result = _brief(n, ctx, state) if args.brief or args.resume else _render(n, ctx, state)

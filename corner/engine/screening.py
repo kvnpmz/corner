@@ -1,7 +1,8 @@
 """One full RGB pass for edit, performance, eye, live-reference and workprint evidence."""
 
 from cornerctl.slot_guard import current
-from functools import lru_cache
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache, partial
 from pathlib import Path
 import subprocess as sp
 
@@ -10,6 +11,7 @@ from PIL import Image
 
 import directed
 from directions import read, require
+import movie as films
 import sound
 import stillness
 import subtitles
@@ -17,6 +19,8 @@ import subtitles
 CHECKS = (current() / "checks")
 EARLY = (current() / "work/early/night")
 WRITTEN, CLEAR, STRANGE = 120, 60, 12
+SMALL = 5
+WRITERS = 4
 
 
 def decode(movie, width, count):
@@ -79,6 +83,7 @@ def eye(key):
 
 
 def landmarks(k, f, pose):
+    """Where one actor's eyes, gaze, mouth and blink are in the world, for the checks of shot k."""
     from model import rx, ry
 
     e = eye(k)
@@ -164,6 +169,7 @@ def panel(images, path, width, height, cols=10):
 
 
 def workprint(play):
+    """The checked early cut, its length, and the moments to set beside the finished movie."""
     path = EARLY / "workprint.mp4"
     data = read(EARLY / "checks/checks.json")
     require(
@@ -172,24 +178,32 @@ def workprint(play):
         "restore checked early cut",
     )
     n = min(play.N, data["frames"])
-    frames = {int(i) for i in np.linspace(0, n - 1, 8)}
-    return {f: im for f, im in decode(path, 360, data["frames"]) if f in frames}
+    return path, data["frames"], {int(i) for i in np.linspace(0, n - 1, 8)}
 
 
-def sightlines(play, craft, face):
-    sights = []
+def beside(im):
+    return im.resize((270, 480))
+
+
+def aims(play, craft, face):
+    """How far each declared eyeline misses its target, on every frame it covers."""
     for actor, target, frames, limit in getattr(craft, "SIGHTS", ()):
         require(len(frames), actor, "missing gaze frames")
         for f in frames:
             require(0 <= f < play.N, f, "sightline outside film")
             a = face(actor, f)
             b = face(target, f)["centre"] if isinstance(target, str) else np.asarray(target)
-            angle = sightline(a, b)
-            at = target if isinstance(target, str) else "a fixed point"
-            require(angle < limit, f"frame {f}",
-                    f"{actor} looks past {at}, sightline error {angle:.2f} degrees, limit {limit}")
-            sights.append(dict(frame=f, actor=actor, at=at, limit=limit, angle=angle,
-                               eye=a["centre"].tolist(), target=b.tolist()))
+            yield dict(frame=f, actor=actor, at=target if isinstance(target, str) else "a fixed point", limit=limit,
+                       angle=sightline(a, b), eye=a["centre"].tolist(), target=b.tolist())
+
+
+def sightlines(play, craft, face):
+    sights = []
+    for sight in aims(play, craft, face):
+        require(sight["angle"] < sight["limit"], f"frame {sight['frame']}",
+                f"{sight['actor']} looks past {sight['at']}, sightline error {sight['angle']:.2f} degrees, "
+                f"limit {sight['limit']}")
+        sights.append(sight)
     return sights
 
 
@@ -232,60 +246,85 @@ def covered(play, track, face, hidden):
     return rows
 
 
-def early(play, craft, track):
-    """Exact geometry, plus a small advisory sample at delivery resolution."""
+def faces(play, craft):
+    """The face of an actor on a frame, from the episode's own landmarks when it has them."""
     @lru_cache(24)
     def face(k, f):
         return getattr(craft, "landmarks", landmarks)(k, f, play.pose(k, f))
 
-    sightlines(play, craft, face)
-    warnings = []
-    stills = f"See corner direct {CHECKS.parent.name.removeprefix('part')} rehearse"
+    return face
+
+
+def shown(lens, *points):
+    """Whether the picture shows all of these points."""
+    try:
+        for point in points:
+            project(lens, point)
+    except ValueError:
+        return False
+    return True
+
+
+def opened(play, craft, shot):
+    """Frames of a shot that show its main actor's open eyes. Every eye and speaking mouth must be in view."""
+    face = faces(play, craft)
+    key, cast = shot["id"], shot["visible"]
+    principal = getattr(craft, "PRINCIPAL", {}).get(key, cast[0] if len(cast) == 1 else None)
+    if principal:
+        require(principal in cast, key, "principal not visible")
+    found, lost = [], {}
+    for f in range(shot["start"], shot["end"]):
+        lens = play.lenses[f]
+        if principal:
+            a = face(principal, f)
+            if not shown(lens, *a["eyes"]):
+                lost.setdefault(f"{principal}'s eyes", []).append(f)
+            elif a["blink"] < 0.15:
+                found.append(f)
+        for event in play.events:
+            k = event["speaker"]
+            if k in cast and event["start"] <= f < event["end"] and not shown(lens, face(k, f)["mouth"]):
+                lost.setdefault(f"{k}'s mouth in {event['id']}", []).append(f)
+    require(not lost, key, "; ".join(f"{what} outside the picture on frames {on[0]} to {on[-1]}" for what, on in lost.items()))
+    if principal:
+        require(len(found) >= (1 if hasattr(craft, "check_eyes") else 6), key, "insufficient open-eye coverage")
+        found = [found[i] for i in np.linspace(0, len(found) - 1, min(9, len(found)), dtype=int)]
+    return principal, found
+
+
+def early(play, craft, track, draw):
+    """Exact geometry, plus a small advisory sample at delivery resolution.
+
+    draw(frames) yields (frame, picture) for the sample. It runs last, and also when nothing is sampled.
+    """
     hidden = getattr(craft, "HIDDEN", {})
-    for row in covered(play, track, face, hidden):
-        cure = (f'Put "subtitles": {row["place"]} on that shot in cues.json.' if row["place"]
-                else "No height is free of faces in that shot.")
-        message = f"a subtitle covers {row['actor']}'s face in {row['shot']}. {cure} {stills} {row['frame']}"
+    stills = f"See corner direct {CHECKS.parent.name.removeprefix('part')} rehearse"
+    shots = [s for s in play.shots if s["id"] not in hidden]
+    answers = films.apart([partial(sightlines, play, craft, faces(play, craft)),
+                           partial(covered, play, track, faces(play, craft), hidden),
+                           *(partial(opened, play, craft, s) for s in shots)])
+    next(answers)
+    warnings = []
+
+    def warn(message):
         print("WARN", message, flush=True)
         warnings.append(message)
-    principals = getattr(craft, "PRINCIPAL", {})
-    for shot in play.shots:
-        key, cast = shot["id"], shot["visible"]
-        if key in hidden:
-            continue
-        principal = principals.get(key, cast[0] if len(cast) == 1 else None)
-        if principal:
-            require(principal in cast, key, "principal not visible")
-        opened = []
-        for f in range(shot["start"], shot["end"]):
-            lens = play.lenses[f]
-            if principal:
-                a = face(principal, f)
-                for point in a["eyes"]:
-                    project(lens, point)
-                if a["blink"] < 0.15:
-                    opened.append(f)
-            for event in play.events:
-                k = event["speaker"]
-                if k in cast and event["start"] <= f < event["end"]:
-                    project(lens, face(k, f)["mouth"])
-        if not principal:
-            continue
-        require(len(opened) >= (1 if hasattr(craft, "check_eyes") else 6), key,
-                "insufficient open-eye coverage")
-        sample = np.linspace(0, len(opened)-1, min(9, len(opened)), dtype=int)
-        rows = []
-        for i in sample:
-            f = opened[i]
-            _, row = eyes(play.render(f), play.lenses[f], face(principal, f))
-            rows.append([f, *row])
+
+    for row in next(answers):
+        cure = (f'Put "subtitles": {row["place"]} on that shot in cues.json.' if row["place"]
+                else "No height is free of faces in that shot.")
+        warn(f"a subtitle covers {row['actor']}'s face in {row['shot']}. {cure} {stills} {row['frame']}")
+    owner = {f: (shot["id"], who) for shot, (who, frames) in zip(shots, answers) if who for f in frames}
+    face, rows = faces(play, craft), {}
+    for f, image in draw(list(owner)):
+        measured = eyes(films.picture(image), play.lenses[f], face(owner[f][1], f))[1]
+        rows.setdefault(owner[f], []).append([f, *measured])
+    for (key, who), sample in rows.items():
         try:
-            eye_stats({key: rows}, craft, complete=False)
+            eye_stats({key: sample}, craft, complete=False)
         except (ValueError, AssertionError) as exc:
-            shown = ",".join(str(rows[i][0]) for i in sorted({0, len(rows) // 2, len(rows) - 1}))
-            message = f"{principal}'s eyes in {key}: {str(exc).removeprefix(f'{key}: ')}. {stills} {shown}"
-            print("WARN", message, flush=True)
-            warnings.append(message)
+            some = ",".join(str(sample[i][0]) for i in sorted({0, len(sample) // 2, len(sample) - 1}))
+            warn(f"{who}'s eyes in {key}: {str(exc).removeprefix(f'{key}: ')}. {stills} {some}")
     return warnings
 
 
@@ -351,7 +390,7 @@ def review(play, movie, audio):
         movie,
         "restore a checked full-size render",
     )
-    before = workprint(play)
+    draft, length, compared = workprint(play)
     fast = checks["noncut_extrema_frame_value"]["motion"][1][0]
     edges = {f for s in play.shots for f in (s["start"], s["end"] - 1)}
     still = [*checks["still_ranges"], *([f - 1, f + 1] for f in repeated(checks))]
@@ -380,25 +419,25 @@ def review(play, movie, audio):
     rms = np.sqrt((audio.mean(1).astype(float).reshape(-1, 1600) ** 2).mean(1))
     detail = (current() / "work/detail")
     detail.mkdir(parents=True, exist_ok=True)
-    play.setup(720, 4)
-
-    @lru_cache(24)
-    def face(k, f):
-        return getattr(craft, "landmarks", landmarks)(k, f, play.pose(k, f))
-
+    play.make_cast(reuse_maps=True)
+    play.stage(720, 4)
+    face = faces(play, craft)
     sights = sightlines(play, craft, face)
+    writers = ThreadPoolExecutor(WRITERS)
+    before = writers.submit(lambda: [beside(im) for f, im in decode(draft, 360, length) if f in compared])
+    written = []
     for f, im in decode(movie, 720, play.N):
         s, lens = play.cut[f], play.lenses[f]
         key = s["id"]
         if f == s["start"]:
             sequence = []
-        sequence.append(im.resize((144, 256)))
+        sequence.append(im.reduce(SMALL))
         if f == s["end"] - 1:
-            panel(sequence, CHECKS / f"sequence-{key}.jpg", 144, 256)
-        if f in before:
-            comparison.extend(frame.resize((270, 480)) for frame in (before[f], im))
+            written.append(writers.submit(panel, sequence, CHECKS / f"sequence-{key}.jpg", 144, 256))
+        if f in compared:
+            comparison.append(beside(im))
         if f in refs or f in edges or abs(f - fast) <= 1:
-            im.save(detail / f"full_{f:04}.png")
+            written.append(writers.submit(im.save, detail / f"full_{f:04}.png", compress_level=1))
         lettering(track, f, im, letters)
         if f in refs:
             live = play.render(f)
@@ -440,9 +479,14 @@ def review(play, movie, audio):
     require(matched.keys() == refs, "matched", "missing reference frames")
     require(letters.keys() == set(range(len(track.cues))), "subtitles", "missing in the movie")
     stood = moving(play, track, still, seen, fresh)
-    panel(comparison, CHECKS / "workprint-look.jpg", 270, 480, 4)
+    pictures = [im for pair in zip(before.result(), comparison, strict=True) for im in pair]
+    panel(pictures, CHECKS / "workprint-look.jpg", 270, 480, 4)
     panel(mouths, CHECKS / "mouths.jpg", 132, 68)
     panel(pairs, CHECKS / "eye-pairs.png", 160, 46, 6)
+    for job in written:
+        job.result()
+    writers.shutdown()
+
     def correlation(a, b):
         if len(a) < 2 or not np.ptp(a) or not np.ptp(b):
             return None

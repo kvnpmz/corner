@@ -1,7 +1,7 @@
 """Ordered movie pipeline. Workers only build geometry. The caller owns EGL."""
 from collections import deque
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import ctypes
 import multiprocessing
 import os
@@ -12,6 +12,7 @@ import time
 import numpy as np
 from PIL import Image
 
+import mesh_checks
 from model import Mesh
 import packed
 import presets
@@ -19,6 +20,7 @@ import presets
 WORKERS = 3
 READBACKS = 3
 SLOT_VERTICES = 120_000
+_calls = ()
 
 
 class NativeMesh(packed.StreamMesh):
@@ -62,8 +64,8 @@ def _build(prepare, batch, frame, slot=None):
     return frame, layers, count, shared, NativeMesh.batches_expanded
 
 
-def _worker(frame):
-    return _build(_prepare, _batch, frame, _slots[frame % len(_slots)])
+def _worker(slot, frame):
+    return _build(_prepare, _batch, frame, _slots[slot])
 
 
 def _fallback():
@@ -79,9 +81,31 @@ def _fallback():
     return None
 
 
-def _scenes(stack, prepare, batch, first, end, workers, stats):
-    """Start the pool before creating the first EGL context, even for a clip."""
-    capacity = min(2 * workers, end - first)
+def _call(i):
+    return _calls[i]()
+
+
+def apart(calls):
+    """Give the answer of each call in order, worked out by forked processes where that is safe.
+
+    Nothing may have opened a GPU stage yet. A failure is raised at its own place in the order.
+    """
+    global _calls
+    calls = list(calls)
+    if len(calls) < 2 or _fallback():
+        yield from (call() for call in calls)
+        return
+    _calls = calls
+    try:
+        with multiprocessing.get_context("fork").Pool(min(mesh_checks.workers(), len(calls))) as pool:
+            yield from pool.imap(_call, range(len(calls)))
+    finally:
+        _calls = ()
+
+
+def _scenes(stack, prepare, batch, frames, workers, stats):
+    """Build these frames in this order. Start the pool before creating the first EGL context, even for a clip."""
+    capacity = min(2 * workers, len(frames))
     if workers:
         ctx = multiprocessing.get_context("fork")
         raw = ctx.RawArray("f", capacity * SLOT_VERTICES * 12)
@@ -89,10 +113,10 @@ def _scenes(stack, prepare, batch, first, end, workers, stats):
         pool = stack.enter_context(ProcessPoolExecutor(
             workers, mp_context=ctx, initializer=_init_worker,
             initargs=(prepare, batch, raw, capacity)))
-        jobs = deque(pool.submit(_worker, f) for f in range(first, first + capacity))
+        jobs = deque(pool.submit(_worker, i, f) for i, f in enumerate(frames[:capacity]))
 
     def ordered():
-        for f in range(first, end):
+        for i, f in enumerate(frames):
             result = jobs.popleft().result() if workers else _build(prepare, batch, f)
             frame, layers, count, shared, expanded = result
             if frame != f:
@@ -101,13 +125,13 @@ def _scenes(stack, prepare, batch, first, end, workers, stats):
             stats["nativeBatches"] += expanded
             if shared:
                 stats["sharedFrames"] += 1
-                slot = slots[f % capacity]
+                slot = slots[i % capacity]
                 for layer in layers:
                     for name, span in layer.get("mesh", {}).items():
                         layer["mesh"][name] = slot[slice(*span)]
             yield frame, layers
-            if workers and f + capacity < end:
-                jobs.append(pool.submit(_worker, f + capacity))
+            if workers and i + capacity < len(frames):
+                jobs.append(pool.submit(_worker, i % capacity, frames[i + capacity]))
 
     return ordered()
 
@@ -133,8 +157,8 @@ def _images(scope, scenes, draw, stats):
             buf = scope.ctx.buffer(reserve=4*w*h)
             stack.callback(buf.release)
             buffers.append(buf)
-        for f, layers in scenes:
-            buf = buffers[f % len(buffers)]
+        for i, (f, layers) in enumerate(scenes):
+            buf = buffers[i % len(buffers)]
             if draw(f, layers, readback=buf) is not None:
                 raise RuntimeError("staging.draw must pass readback to the final Look.render call")
             flush()
@@ -143,6 +167,11 @@ def _images(scope, scenes, draw, stats):
                 yield receive()
         while pending:
             yield receive()
+
+
+def picture(image):
+    """A frame of the studio as an ordinary image. The encoder takes the raw pixels as they come."""
+    return Image.frombytes("RGB", image.size, image.tobytes())
 
 
 def _encode(frames, encoder, first, end):
@@ -189,6 +218,33 @@ def check_pipeline(stats, count):
         raise ValueError("missing or incomplete movie pipeline evidence, rebuild through corner build")
 
 
+@contextmanager
+def studio(play, frames, width, samples, *, strict=False):
+    """Open the stage and draw these frames in this order, whatever they are.
+
+    Yields (scope, images, stats), and images yields (frame, picture). Forked workers build the geometry
+    ahead. They must exist before the first EGL context does, or else strict refuses and the caller builds it.
+    """
+    batch = NativeMesh if packed.mesh_type() is packed.StreamMesh else Mesh
+    reused = play.make_cast(reuse_maps=True)
+    reason = "stage already open" if getattr(play, "scope", None) is not None else _fallback()
+    if strict and reason:
+        raise ValueError(f"cannot start movie workers ({reason}). Open GL only in staging.stage, "
+                         "leave imports single-threaded and use the forked runner")
+    workers = 0 if reason else min(WORKERS, len(frames))
+    stats = dict(renderer="engine/movie.py@1", meshWorkers=workers, readbacks=min(READBACKS, len(frames)),
+                 nativeMesh=batch is NativeMesh, nativeBatches=0, sharedFrames=0, peakVertices=0,
+                 encoderThread=False, reusedMaps=bool(reused), workerFallback=reason)
+    with ExitStack() as stack:
+        scenes = _scenes(stack, play.prepare, batch, frames, workers, stats)
+        scope = play.stage(width, samples)
+        if scope.samples != samples or scope.w != width:
+            raise RuntimeError("stage changed requested width or MSAA")
+        images = _images(scope, scenes, play.draw, stats)
+        stack.callback(images.close)
+        yield scope, images, stats
+
+
 def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, burn=None, production=False):
     """Use loaded play data and absolute frame numbers. Keep the existing encoder and presets.
 
@@ -196,27 +252,11 @@ def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, b
     """
     if not 0 <= first < end <= play.N:
         raise ValueError(f"invalid movie range [{first},{end})")
-    started = time.monotonic()
-    batch = NativeMesh if packed.mesh_type() is packed.StreamMesh else Mesh
-    reused = play.make_cast(reuse_maps=True)
-    reason = "stage already open" if getattr(play, "scope", None) is not None else _fallback()
     if production and burn is None:
         raise ValueError("a production movie needs its subtitles, pass subtitles.load(folder).burn")
-    if production and reason:
-        raise ValueError(f"cannot start movie workers ({reason}). Open GL only in staging.stage, "
-                         "leave imports single-threaded and use the forked runner")
-    workers = 0 if reason else min(WORKERS, end-first)
-    stats = dict(renderer="engine/movie.py@1", meshWorkers=workers, readbacks=min(READBACKS, end-first),
-                 nativeMesh=batch is NativeMesh, nativeBatches=0, sharedFrames=0, peakVertices=0,
-                 encoderThread=True, reusedMaps=bool(reused), workerFallback=reason)
-    with ExitStack() as stack:
-        scenes = _scenes(stack, play.prepare, batch, first, end, workers, stats)
-        scope = play.stage(width, samples)
-        if scope.samples != samples or scope.w != width:
-            raise RuntimeError("stage changed requested width or MSAA")
-        frames = _images(scope, scenes, play.draw, stats)
-        stack.callback(frames.close)
-        stats["setupSeconds"] = time.monotonic() - started
+    started = time.monotonic()
+    with studio(play, range(first, end), width, samples, strict=production) as (scope, frames, stats):
+        stats.update(encoderThread=True, setupSeconds=time.monotonic() - started)
 
         def checked():
             for f, image in frames:
@@ -234,8 +274,8 @@ def encode(play, path, width, samples, first, end, mix, *, mode, observe=None, b
     if production:
         check_pipeline(stats, end - first)
     stats["movieSeconds"] = time.monotonic() - started
-    print(f"PASS pipeline workers={workers} readbacks={stats['readbacks']} "
+    print(f"PASS pipeline workers={stats['meshWorkers']} readbacks={stats['readbacks']} "
           f"nativeBatches={stats['nativeBatches']} nativeRGB={stats['nativeRGB']} "
           f"reusedMaps={stats['reusedMaps']} seconds={stats['movieSeconds']:.2f}"
-          + (f" serialGeometry={reason}" if reason else ""), flush=True)
+          + (f" serialGeometry={stats['workerFallback']}" if stats["workerFallback"] else ""), flush=True)
     return scope, stats

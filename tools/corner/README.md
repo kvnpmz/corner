@@ -7,6 +7,7 @@ cd /workspace/corner
 export PATH=/workspace/venv/bin:$PATH
 corner help              # every command
 corner help review       # one command, with examples
+corner help carry a tray # anything else: guides, shared functions and earlier films
 ```
 
 N is the episode number. M is another one.
@@ -25,7 +26,7 @@ N is the episode number. M is another one.
 | 3 | a safeguard refused |
 | 4 | something is missing on this computer, or a service is down |
 
-**Long jobs.** `prepare`, `build`, `direct`, `check` and `verify` run in the background and wait up to 240 seconds for the result. `--wait SECONDS` changes that, up to 280, and `--detach` returns at once. If a job is still running, the same command with the same options joins it again and never starts a second copy. Only one job at a time can write to an episode. Different episodes can run side by side.
+**Long jobs.** `prepare`, `build`, `direct`, `check` and `verify` run in the background and wait up to 240 seconds for the result. `--wait SECONDS` changes that, up to 280, and `--detach` returns at once. A wait prints one line when each stage begins: checking the scene, drawing the movie, checking the finished movie. It names the check or frame it has reached and how long the rest should take, going by the last good run of the same job. If a job is still running when the wait ends, the same command with the same options joins it again and never starts a second copy. For movies, `--until drawing` and `--until movie` end the wait when that stage begins. `corner stop N` ends the job and everything it started. Only one job at a time can write to an episode. Different episodes can run side by side.
 
 Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has all you need.
 
@@ -35,27 +36,31 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 |---|---|
 | `corner prompt plan N` | prints the message that starts a planning chat. `--decision "..."` adds something the owner has already decided |
 | `corner prompt save N FILE --title "Late Bus"` | builds `episodes/partN/PROMPT.md` from the planner's file, which holds only the "This film" part. It adds the shared instructions, claims the number and refuses unfinished placeholders, empty parts and paths of other episodes. The title can also come from a first line `# The Corner • Part N • Late Bus` |
-| `corner prompt save N FILE --replace SHA` | revises a brief. SHA is the current brief's fingerprint, which `save` and `check` print, so a newer version is never lost by accident |
+| `corner prompt save N FILE --replace SHA` | revises a brief, also while the film is being made. SHA is the current brief's fingerprint, which `save` and `check` print, so a newer version is never lost by accident. The brief it replaces stays in the episode's `checks/briefs/` |
 | `corner prompt check N` | says whether a number is free, planned, in production or released, and lists every problem in its brief |
 | `corner prompt produce N` | prints the message that starts production, once the brief is finished |
 | `corner prompt iterate N --notes "..."` | prints a message for another round. `--notes @FILE` reads the notes from a file |
 | `corner prompt release N --sha SHA` | prints the approval for the owner to send. Printing it approves nothing |
 | `corner fork N` | claims the episode and installs its starter files, including a card with the brief's title. It keeps the brief, needs no earlier film, finishes an interrupted start and puts back a lost starter file. `--from M` also lists the extra checks Part M used and copies nothing |
 | `corner new N` | the same as `fork N` |
-| `corner status [N]` | where an episode stands, what comes next and whether that is up to the filmmaker or the owner. `--brief` is three lines. `--resume` adds files, shot names, flagged lines and recent notes. `--watch SECONDS` waits for a change |
+| `corner status [N]` | where an episode stands, what comes next and whether that is up to the filmmaker or the owner. `--brief` is three lines. `--resume` is all a session needs after an interruption: the brief's Fixed list, locked lines and shots with their frames, files changed since the last cut, open warnings and recent notes. `--watch SECONDS` waits for a change |
+| `corner stop N` | ends the job that is running, for example a build whose mistake you already see. The newest finished movie and the checks that passed are kept |
 
 ## Making
 
 | Command | What it does |
 |---|---|
 | `corner build N voices` | records every reading and transcribes it |
-| `corner direct N takes`, `take ID` | compares the readings of all lines, or of one |
+| `corner direct N takes`, `take ID` | compares the readings of all lines, or of one, with the frame each word begins on |
 | `corner build N approve` | locks the takes you picked. It doesn't approve the film |
 | `corner build N prep` | assembles scene, mix and subtitles without committing |
 | `corner direct N check`, `shot ID`, `actor ID` | tests the scene file, or shows one shot or one person |
 | `corner direct N compile` | writes the compiled scene without the mix |
 | `corner direct N preview ID` | renders one shot or gesture with sound |
-| `corner direct N rehearse 0,14,55` | draws up to twelve frames |
+| `corner direct N rehearse 0,14,table` | draws up to sixteen frames of the scene as its files are now, beside a build if one is running. `--crop` cuts out a detail, and `--lens X,Y,Z,X,Y,Z,FOV` tries another camera |
+| `corner direct N where 0,14 --on M` | says where eyes, hands and props are, in metres and pixels, and by how many degrees each person looks past the others. `--at X,Y,Z` adds a point and `--bone foot.L` a joint |
+| `corner direct N trial [120:240]` | checks eyelines, faces, contacts and `craft.check` in seconds and lists every problem at once. It writes nothing |
+| `corner direct N levels [hook,120:150]` | says how loud voice, music and effects are under each line of the last mix, and by how much the voice leads |
 | `corner direct actions` | lists the gestures |
 | `corner prepare N` | commits the episode's own sources, assembles everything and commits the result. Work, checks, sound and media stay out of Git |
 | `corner build N workprint` | the early cut |
@@ -73,7 +78,7 @@ A build reuses finished work whose inputs haven't changed, so repeating one is s
 |---|---|
 | `--overview` | the middle of every shot |
 | `--shot ID` | the start, middle and end of one shot |
-| `--frames 2,10,20` or `--frames 30:55:2` | chosen frames, or a range that leaves out its end |
+| `--frames 2,30:55:2,table` | frames, ranges that leave out their end, and shots by their ID |
 | `--frame F` | one frame at full size, with nothing drawn on it |
 | `--motion` | the most and the least movement, with neighbouring frames |
 | `--jitter` | rapid back-and-forth movement by shot. Camera moves and effects count too, so look before you worry |
@@ -82,7 +87,7 @@ A build reuses finished work whose inputs haven't changed, so repeating one is s
 | `--speech` | suspicious lines and long pauses as clips, on a page to open in a browser |
 | `--line ID,ID` | the lines you name, flagged or not |
 
-Add `--sheet` for a numbered picture, `--crop X,Y,W,H` for a detail and `--page 2` for the next twelve frames. `--listen` adds the listener's advice to `--speech` and `--line`, and `--ask "QUESTION"` puts a question of your own to each line you name.
+Add `--sheet` for one labelled picture of up to sixteen frames, `--crop X,Y,W,H` for a detail and `--page 2` for the next sixteen. A sheet is never larger than about 720 by 1280 pixels, so few frames are shown large and many small. `--wide` doubles that. `--listen` adds the listener's advice to `--speech` and `--line`, and `--ask "QUESTION"` puts a question of your own to each line you name.
 
 `corner listen FILE... --ask "Which recording...?"` plays sound to a model that can hear it. Any file FFmpeg can read will do, and `FILE@12:14.5` takes a part of it, in seconds. One question can hold up to six clips and three minutes. `--choices sung,spoken` asks about one recording with fixed answers, `--effort` is `low`, `medium` or `high`, and `--fresh` ignores saved answers. Reference footage is always refused. `--ours` says that Corner made a file whose place doesn't show it, such as one in `/tmp`. [How to ask, and how far to trust it](../../corner/DIRECTING.md#listen-to-it) is in Directing.
 
@@ -143,7 +148,9 @@ The approved MP4 stays in `corner/films/` and is backed up separately. The relea
 
 ## Reading shared code
 
-`corner inspect engine/wardrobe.py --symbol hand` prints one function. `--outline`, `--summary` and `--imports` describe a file, `--callers NAME` finds who uses something and `--changed` compares it with Git or with `--base FILE`. Pages are short. Use `--page 2` or a larger `--budget`. A `~` marks a caller matched by name only.
+`corner help hands` lists what a shared module offers, `corner help hands.touching` shows one function with films that call it, and `corner help` with any other words searches the guides, the engine and earlier films. The answers come from the files themselves, so a new function shows up as soon as it has a line saying what it does.
+
+`corner inspect engine/wardrobe.py --symbol hand` prints one function of any file. `--outline`, `--summary` and `--imports` describe a file, `--callers NAME` finds who uses something and `--changed` compares it with Git or with `--base FILE`. Pages are short. Use `--page 2` or a larger `--budget`. A `~` marks a caller matched by name only.
 
 ## Working on the tool itself
 

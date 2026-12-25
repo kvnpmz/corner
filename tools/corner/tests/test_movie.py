@@ -1,6 +1,8 @@
 """Pipeline ordering, native/portable equivalence, cache safety and failure propagation."""
+import contextlib
 from contextlib import ExitStack, chdir
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -18,6 +20,7 @@ import numpy as np
 from common import engine_context
 with engine_context():
     import castmaps
+    import kept
     import movie
     import packed
 from model import Mesh
@@ -82,7 +85,7 @@ class Movies(unittest.TestCase):
                 continue
             stats = dict(peakVertices=0, sharedFrames=0, nativeBatches=0)
             with ExitStack() as stack:
-                seq = movie._scenes(stack, geometry, Mesh, 11, 33, workers, stats)
+                seq = movie._scenes(stack, geometry, Mesh, range(11, 33), workers, stats)
                 for expected, (f, layers) in zip(range(11, 33), seq, strict=True):
                     self.assertEqual(f, expected)
                     self.assertEqual(layers[0]["uniforms"]["pid"] != os.getpid(), bool(workers))
@@ -95,7 +98,7 @@ class Movies(unittest.TestCase):
     def test_mesh_failure_propagates(self):
         stats = dict(peakVertices=0, sharedFrames=0, nativeBatches=0)
         with ExitStack() as stack, self.assertRaisesRegex(ValueError, "rig failed"):
-            list(movie._scenes(stack, broken, Mesh, 1, 15, 0 if movie._fallback() else 3, stats))
+            list(movie._scenes(stack, broken, Mesh, range(1, 15), 0 if movie._fallback() else 3, stats))
 
     def test_oversize_or_nonstandard_mesh_keeps_precision(self):
         for count, dtype in ((6, "f"), (2, "d")):
@@ -105,6 +108,51 @@ class Movies(unittest.TestCase):
             self.assertFalse(shared)
             self.assertEqual(n, count)
             self.assertIs(layers[0]["mesh"]["t"], array)
+
+    def test_any_frames_in_any_order_through_one_stage(self):
+        drawn = []
+        class Buffer:
+            def __init__(self, *, reserve):
+                pass
+            def read(self):
+                return self.payload
+            def release(self):
+                pass
+        scope = SimpleNamespace(small=None, final=[SimpleNamespace(size=(1, 1))], samples=0, w=360,
+                                ctx=SimpleNamespace(buffer=Buffer, error="GL_NO_ERROR"))
+        def draw(f, layers, *, readback):
+            drawn.append((f, layers[0]["mesh"]["skin"][0, 0]))
+            readback.payload = bytes([f, 0, 0, 0])
+        play = SimpleNamespace(make_cast=lambda reuse_maps: reuse_maps, prepare=geometry, draw=draw,
+                               stage=lambda width, samples: scope)
+        frames = [40, 3, 3, 17, 0, 90, 41, 5]
+        packed.mesh_type()
+        with patch.object(packed, "reader", return_value=None), patch.object(movie.ctypes, "CDLL"):
+            with movie.studio(play, frames, 360, 0) as (stage, images, stats):
+                self.assertIs(stage, scope)
+                shown = [(f, movie.picture(im).getpixel((0, 0))[0]) for f, im in images]
+            with movie.studio(play, [], 360, 0) as (_, images, _):
+                self.assertEqual(list(images), [])
+            with self.assertRaisesRegex(RuntimeError, "changed requested"):
+                with movie.studio(play, frames, 720, 0):
+                    pass
+        self.assertEqual(shown, [(f, f) for f in frames])
+        self.assertEqual(drawn, [(f, f) for f in frames])
+        self.assertTrue(stats["reusedMaps"])
+
+    def test_apart_keeps_order_and_places_each_failure(self):
+        def fails():
+            raise ValueError("third call")
+        calls = [lambda i=i: (i, os.getpid()) for i in range(3)]
+        for reason in (None, "one live thread too many"):
+            with patch.object(movie, "_fallback", return_value=reason):
+                found = list(movie.apart(calls))
+                self.assertEqual([i for i, _ in found], [0, 1, 2])
+                self.assertEqual(all(pid == os.getpid() for _, pid in found), bool(reason))
+                answers = movie.apart([*calls[:2], fails, calls[2]])
+                self.assertEqual([next(answers)[0], next(answers)[0]], [0, 1])
+                with self.assertRaisesRegex(ValueError, "third call"):
+                    next(answers)
 
     def test_no_fork_with_live_threads(self):
         with patch.object(movie.os, "listdir", return_value=["101", "102"]):
@@ -217,6 +265,17 @@ class PaintedMaps(unittest.TestCase):
             self.assertFalse(actors())
             self.assertTrue(actors())
             path = castmaps.CACHE
+            hidden = Path("library/secret.png")
+            hidden.write_bytes(b"not declared")
+            palette.shared = lambda: palette.LIBRARY.update(base=np.full((4, 4, 3), len(hidden.read_bytes())))
+            palette.SEED["M"] += 1
+            for _ in range(2):
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    self.assertFalse(actors())
+                self.assertIn("painting reads library/secret.png", said.getvalue())
+            palette.shared = lambda: palette.LIBRARY.update(base=np.ones((4, 4, 3)))
+            palette.SEED["M"] -= 1
+            self.assertTrue(actors())
             with np.load(path, allow_pickle=False) as archive:
                 arrays = dict(archive)
             arrays["plain_M"] *= 0
@@ -224,10 +283,50 @@ class PaintedMaps(unittest.TestCase):
             self.assertFalse(actors())
             path.write_bytes(b"truncated")
             self.assertFalse(actors())
-            with patch.dict(os.environ, CORNER_REPAINT="1"):
-                self.assertFalse(actors())
+            for name in ("CORNER_REPAINT", "CORNER_FRESH"):
+                with patch.dict(os.environ, {name: "1"}):
+                    self.assertFalse(actors())
             self.assertTrue(actors())
+            count = len(paints)
+            self.assertTrue(castmaps.build("MG", palette, reuse_maps=True)[1])
+            self.assertEqual(len(paints), count)
+            palette.SEED["M"] += 1
+            self.assertFalse(castmaps.build("MG", palette, reuse_maps=True)[1])
+            self.assertEqual(len(paints), count + 2)
+            palette.SEED["M"] -= 1
             path.rename("outside")
             path.symlink_to(Path("outside").resolve())
             with self.assertRaisesRegex(ValueError, "unlinked"):
                 actors()
+
+
+class KeptAnswers(unittest.TestCase):
+    def test_only_new_bytes_and_new_judges_are_asked(self):
+        with tempfile.TemporaryDirectory() as folder, chdir(folder), \
+                patch.object(kept, "FOLDER", Path("work/tmp/cache")), patch.dict(os.environ, CORNER_FRESH=""):
+            asked = []
+            def ask(items):
+                def answer(new):
+                    asked.append([items[i] for i in new])
+                    return [dict(heard=items[i].upper()) for i in new]
+                return answer
+            def heard(judge, *items):
+                found, count = kept.answers("heard", judge, items, ask(items))
+                self.assertEqual([row["heard"] for row in found], [item.upper() for item in items])
+                return count
+            self.assertEqual(heard("one", "a", "b"), 2)
+            self.assertEqual(heard("one", "b", "c", "a"), 1)
+            self.assertEqual(asked, [["a", "b"], ["c"]])
+            self.assertEqual(heard("two", "a"), 1)
+            with patch.dict(os.environ, CORNER_FRESH="1"):
+                self.assertEqual(heard("one", "a"), 1)
+            store = Path("work/tmp/cache/heard.json")
+            data = json.loads(store.read_text())
+            data["answers"][next(iter(data["answers"]))]["heard"] = "SOMETHING ELSE"
+            store.write_text(json.dumps(data))
+            self.assertEqual(heard("one", "a", "b"), 2)
+            store.write_text("cut off")
+            self.assertEqual(heard("one", "a"), 1)
+            with self.assertRaisesRegex(ValueError, "zip"):
+                kept.answers("heard", "one", ["x", "y"], lambda new: ["only one"])
+            self.assertEqual(heard("one", "a", "x"), 1)

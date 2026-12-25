@@ -6,6 +6,7 @@ line of a saved brief records the fingerprint of that shared text so a later edi
 import re
 
 from . import contracts, series
+from .config import Layout
 from .errors import RefusedError, UsageError
 from .util import owned, place
 
@@ -39,9 +40,14 @@ def fingerprint(text):
     return contracts.sha(f'{intro.strip()}\n\n{shared.strip()}'.encode())
 
 
-def compose(root, n, title, film):
-    """The finished brief for Part n from the planner's title and film section."""
-    intro, _, shared = template(root)
+def compose(root, n, title, film, earlier=None):
+    """The finished brief for Part n from the planner's title and film section.
+
+    The shared half comes from the template, or from the earlier brief of a film that is already being made.
+    """
+    intro, _, shared = split(MARK.sub('\n', earlier), 'the brief') if earlier else template(root)
+    if earlier:
+        intro = HEAD.sub(lambda m: f'# The Corner • Part {n} • {title}' + m[0][len(m[0].rstrip()):], intro, count=1)
 
     def fill(text):
         return text.replace('{{N}}', str(n)).replace('{{title}}', title)
@@ -158,27 +164,46 @@ def repair(n, digest):
     return f'corner prompt save {n} episodes/part{n}/PROMPT.md --replace {digest}'
 
 
-def draft(root, n, text, title=None):
+def draft(root, n, text, title=None, earlier=None):
     """A checked brief from a planner's file, or a refusal that names every problem."""
     found, film = supplied(text)
     title = ' '.join((title or found or '').split())
     if not title:
         raise UsageError(f'name the film with --title, or start the file with "# The Corner • Part {n} • title"')
-    brief = compose(root, n, title, film)
+    brief = compose(root, n, title, film, earlier)
     wrong = problems(brief, n)
     if wrong:
         raise RefusedError('finish the brief first: ' + '. '.join(wrong))
     return brief
 
 
+def named(text, old):
+    """The title in a planner's file, or else the one the brief in the slot already has."""
+    head = HEAD.search(old or '')
+    return supplied(text)[0] or (head['title'] if head else None)
+
+
+def revisable(root, n, replace):
+    """The brief in the slot and its SHA-256, once it is clear that the caller may write one.
+
+    A film in production keeps its shared half and needs the old SHA-256, because its maker works from it.
+    """
+    word, why, hint = series.state(root, n)
+    if word == 'production':
+        series.insist_unapproved(Layout(root), n)
+        if replace is None:
+            raise RefusedError(f'{why}. To revise its brief, add --replace and the SHA-256 that corner prompt check {n} '
+                               'prints', next_hint=hint)
+    elif word not in ('free', 'planned'):
+        raise RefusedError(why, next_hint=hint)
+    return word, *saved(root, n)
+
+
 def save(root, lock_dir, n, text, title=None, replace=None):
     """Claim the number with a new brief, or revise one whose old SHA-256 the caller names."""
     with contracts.lock(lock_dir, 'new'):
         contracts.between(root)
-        word, why, hint = series.state(root, n)
-        if word not in ('free', 'planned'):
-            raise RefusedError(why, next_hint=hint)
-        old, digest = saved(root, n)
+        word, old, digest = revisable(root, n, replace)
         if old is not None and replace is None:
             raise RefusedError(f'Part {n} already has a brief, SHA-256 {digest}. Name that SHA-256 with --replace '
                                'to revise it', next_hint=f'corner prompt check {n}')
@@ -186,11 +211,14 @@ def save(root, lock_dir, n, text, title=None, replace=None):
             raise RefusedError(f'Part {n} has no brief to replace' if old is None else
                                f'the brief changed since you read it, it is now SHA-256 {digest}',
                                next_hint=f'corner prompt check {n}')
-        if title is None and old is not None:
-            head = HEAD.search(old)
-            title = supplied(text)[0] or (head['title'] if head else None)
-        data = draft(root, n, text, title).encode()
+        data = draft(root, n, text, title or named(text, old), old if word == 'production' else None).encode()
         folder = contracts.slot(root, n)
+        if word == 'production':
+            kept = folder/'checks/briefs'
+            kept.mkdir(parents=True, exist_ok=True)
+            owned(kept, folder)
+            if not (kept/f'{digest[:12]}.md').exists():
+                place(kept, f'{digest[:12]}.md', old.encode())
         if not folder.exists():
             folder.parent.mkdir(exist_ok=True)
             folder.mkdir()

@@ -1,0 +1,54 @@
+"""Answers that depend only on the bytes they came from, kept so that no build asks twice.
+
+What a transcriber hears in one exact recording, or what Blender reads in one exact file, cannot change
+between two builds. Every check still runs on every build. It only asks about what is new.
+Set CORNER_FRESH to ignore everything that is kept.
+"""
+from cornerctl.slot_guard import current
+import hashlib
+import json
+import os
+from pathlib import Path
+
+import directed
+
+FOLDER = current() / "work/tmp/cache"
+MOST = 2000
+
+
+def digest(value):
+    return hashlib.sha256(directed.encode(value)).hexdigest()
+
+
+def _read(path):
+    try:
+        data = json.loads(path.read_bytes())
+        known = data["answers"]
+        return known if isinstance(known, dict) and data["checksum"] == digest(known) else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def answers(kind, judge, items, ask):
+    """One answer for each item in order, and how many had to be asked.
+
+    items describe the exact bytes, and judge names the program, version and rules that answer, so any
+    change asks again. ask(numbers) gets the positions of the new items and returns their answers.
+    """
+    keys = [digest([judge, item]) for item in items]
+    path = directed.local(FOLDER / f"{kind}.json")
+    known = {} if os.getenv("CORNER_FRESH") else _read(path)
+    new = [i for i, key in enumerate(keys) if key not in known]
+    if new:
+        found = dict(zip((keys[i] for i in new), ask(new), strict=True))
+        known = dict(list(known.items())[-MOST:]) | found
+        path.parent.mkdir(parents=True, exist_ok=True)
+        stage = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        stage.write_bytes(directed.encode(dict(answers=known, checksum=digest(known))))
+        os.replace(stage, path)
+    return [known[key] for key in keys], len(new)
+
+
+def program(*files):
+    """Name a judge by the exact files it runs from."""
+    return {str(path): directed.sound.digest(Path(path).resolve()) for path in files}

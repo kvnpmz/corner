@@ -8,7 +8,7 @@ from ..errors import RefusedError, UsageError
 from ..util import owned, place
 
 NAME='fork'
-HELP='claim the episode number you name and install directed-v1'
+HELP='claim an episode number and install directed-v1'
 EXAMPLES=[('corner fork 26 --dry-run','preview the managed files and author tasks'),
           ('corner fork 26','claim Part 26 and install its starter files'),
           ('corner fork 26 --from 24','also list the extra checks Part 24 used')]

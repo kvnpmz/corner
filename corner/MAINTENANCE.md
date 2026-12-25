@@ -28,10 +28,10 @@ cd /workspace && venv/bin/python3 -B -m unittest tools.test_video_check tools.te
 
 Leave out `-p` for the whole Corner suite. Run at most four test processes at once. The computer went down during a nine-way run on 23 December 2026 and nobody found out why. `test_direct` has one test that only waits five seconds, so it can fail on a busy machine. Run it alone before you suspect your change.
 
-Then rehearse on a real film. This copies a released episode to a private folder, builds its early cut and review movie there and checks that a repeat changes nothing. It never touches the archive or a live episode, and Part 22 takes about five minutes.
+Then rehearse on a real film. This copies a released episode to a private folder, builds its early cut and review movie there and checks that a repeat changes nothing. It never touches the archive or a live episode, and Part 28 takes about four minutes. It needs the commit that released the film, and this repository no longer has those of Parts 17 to 25.
 
 ```sh
-cd /workspace && venv/bin/python3 -B tools/corner/tests/production_cycle.py 22
+cd /workspace && venv/bin/python3 -B tools/corner/tests/production_cycle.py 28
 ```
 
 If a film stops at a check that was added after its release, that says nothing about your change. Part 25 does: nobody told the check of feet and seams about its push-ups and its two extras.
@@ -40,7 +40,7 @@ If a film stops at a check that was added after its release, that says nothing a
 
 `engine/` holds everything films share, from the renderer to Marv's hands. `kit/glb.py` is part of it too.
 
-Move something into the engine when a second film needs it, not before. Keep what existing films get from it unchanged, and add a test. A piece of the engine should do one job, take plain values and have no side effects when it's imported.
+Move something into the engine when a second film needs it, not before. Keep what existing films get from it unchanged, and add a test. A piece of the engine should do one job, take plain values and have no side effects when it's imported. Say what it does in its first line, because that line is what `corner help` finds and prints.
 
 **A new gesture** goes in `ACTIONS` in `engine/gestures.py`, with its movement and its frames in and out. Add its adjustable parts to `CONTROLS`. In `tools/corner/tests/test_direct.py`, test its peak, its return to rest, a conflict with another gesture and that it leaves everything else alone.
 

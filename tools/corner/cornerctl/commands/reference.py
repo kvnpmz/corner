@@ -3,7 +3,7 @@ from ..contracts import between
 from ..errors import RefusedError
 
 NAME='reference'
-HELP='the approved look, and how to compare cuts'
+HELP='the approved look; compare cuts with it'
 EXAMPLES=[('corner reference render','refused, with the way to compare two cuts today'),
           ('corner reference accept --style N','refused, only the owner accepts a new look')]
 

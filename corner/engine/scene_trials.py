@@ -94,7 +94,8 @@ def order(case):
     require(not reason, "workers", f"cannot safely start movie workers ({reason})")
     stats = dict(peakVertices=0, sharedFrames=0, nativeBatches=0)
     with ExitStack() as stack:
-        frames = movie._scenes(stack, _geometry, movie.Mesh, first, end, min(count, movie.WORKERS), stats)
+        frames = movie._scenes(stack, _geometry, movie.Mesh, range(first, end),
+                               min(count, movie.WORKERS), stats)
 
         def payloads():
             for f, layers in frames:

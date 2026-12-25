@@ -1,3 +1,5 @@
+"""Recordings, simple sound building and the final mix. Sound is mono or stereo samples at 48 kHz."""
+
 from functools import lru_cache
 import json, subprocess as sp, hashlib, os, re
 from pathlib import Path
@@ -20,10 +22,12 @@ def dump(path, obj):
 
 
 def digest(path):
+    """SHA-256 of a file."""
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def raw(path):
+    """Decode any recording to mono samples at 48 kHz."""
     return np.frombuffer(
         sp.check_output(
             ["ffmpeg", "-v", "error", "-xerror", "-threads", "1", "-filter_threads", "1", "-i", path, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"]
@@ -33,6 +37,7 @@ def raw(path):
 
 
 def wav(path):
+    """A recording as mono samples at 48 kHz, without the silence around it."""
     return _trim(str(path), digest(path), tuple(map(tuple, rest_edits.get(Path(path).name, ())))).copy()
 
 
@@ -156,14 +161,17 @@ from scipy.ndimage import gaussian_filter1d
 
 
 def norm(x, db):
+    """Scale a sound to an RMS level of db below full scale."""
     return x * (10 ** (db / 20) / max(1e-7, np.sqrt((x * x).mean())))
 
 
 def filt(x, f, typ="bandpass"):
+    """Filter a sound: a band [low, high] in Hz, or one cutoff for highpass or lowpass."""
     return sig.sosfilt(sig.butter(2, f, typ, fs=rate, output="sos"), x, axis=0)
 
 
 def add(b, x, t, db, pan=0, fade=0.01):
+    """Mix a sound into the stereo array b at t seconds, at an RMS level of db, with short fades. pan runs from -1, left, to 1, right."""
     start = round(t * rate)
     n = min(len(x), len(b) - start)
     assert start >= 0 and n > 0
@@ -177,11 +185,13 @@ def add(b, x, t, db, pan=0, fade=0.01):
 
 
 def speech(x):
+    """Take the rumble out of a voice, lift its presence and soften its peaks."""
     x = filt(x, 80, "highpass")
     return np.tanh(norm(x + 0.16 * filt(x, [1500, 4300]), -14) * 1.55)
 
 
 def shapes(x):
+    """A voice's mouth values on every frame: jaw, hiss, round and wide."""
     def energy(x):
         a = np.pad(x, (0, (-len(x)) % spf)).reshape(-1, spf)
         return np.sqrt((a * a).mean(1))
@@ -199,6 +209,7 @@ def shapes(x):
 
 
 def master(folder, stems, gain):
+    """Write the stems, the premix and the limited mix.wav to a folder."""
     mix = sum(stems.values())
     for k, v in {**stems, "premix": mix}.items():
         wavfile.write(str(folder) + "/" + k + ".wav", rate, v.astype("f"))

@@ -2,7 +2,7 @@
 from .fork import run
 
 NAME='new'
-HELP='same as fork, needs the number the owner assigned'
+HELP='same as fork'
 EXAMPLES=[('corner new 26','claim Part 26 and install its starter files'),
           ('corner new 26 --dry-run','preview without writing')]
 

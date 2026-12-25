@@ -19,6 +19,8 @@ SAMPLERS = ("key", "coupeView")
 
 @dataclass(frozen=True)
 class Controls:
+    """How far each moving part of the coupe has turned, in degrees, and how far it has driven, in metres."""
+
     wheel_spin: float = 0.0
     front_steer: float = 0.0
     door_left: float = 0.0

@@ -113,6 +113,7 @@ class PreflightTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn(f'PASS {self.sha}', proc.stdout)
         self.assertIn('Only their clear yes to this SHA-256 allows a release', proc.stdout)
+        self.assertIn(f'End with the line they can send back: approve part14 {self.sha}', proc.stdout)
         self.assertEqual(before, self.snapshot())
         self.assertFalse((self.part/'checks/release').exists())
 

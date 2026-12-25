@@ -44,10 +44,17 @@ def matches(job,kind,n,mode,argv,project):
     return job.get('identity')==wanted and job.get('command')==argv and job.get('mode')==mode
 
 
+def overtaken(root,n,job):
+    """The film's own sources that changed after this job began, so its result is about older ones."""
+    folder=slot(Path(root).resolve(),n)
+    own=(p for p in folder.glob('*') if p.suffix in ('.py','.glsl') or p.name in ('SCRIPT.md','cues.json','voices.json'))
+    return sorted(p.name for p in own if p.stat().st_mtime>float(job.get('started') or 0))
+
+
 def last(cfg,root,n):
     """The newest job of one film, and the public command that joins or repeats it.
 
-    state is running, finished, failed or cut off. A job is cut off when it began and never ended, and nothing
+    state is running, finished, failed, stopped or cut off. A job is cut off when it began and never ended, and nothing
     holds the film's lock: it was killed, or the computer restarted. The copy in the film's own folder survives
     that. A release holds the same lock without a job record. None means no job is on record.
     """
@@ -65,11 +72,12 @@ def last(cfg,root,n):
     if not job:
         return None
     done=job.get('status')=='done'
-    state='running' if held and not done else 'cut off' if not done else 'finished' if job.get('exit_code')==0 else 'failed'
+    state=('running' if held and not done else 'cut off' if not done else 'finished' if job.get('exit_code')==0
+           else 'stopped' if job.get('stopped') else 'failed')
     began=float(job.get('started') or 0)
     return dict(state=state,kind=job['kind'],mode=job.get('mode') or '',pid=pid,exit=job.get('exit_code'),
                 secs=int(time.time()-began) if state=='running' else job.get('secs'),
-                at=float(job.get('ended') or began),log=job.get('log'),
+                at=float(job.get('ended') or began),log=job.get('log'),started=began,stages=job.get('stages') or {},
                 command=resume(job['kind'],n,job.get('mode') or '',job.get('command')))
 
 
@@ -89,4 +97,4 @@ def describe(job):
         return f'{name} has been running for {job["secs"]}s'
     if job['state']=='cut off':
         return f'{name} was cut off, it began {age(job["at"])} and nothing is running now'
-    return f'{name} {"finished" if job["state"]=="finished" else "failed"} {age(job["at"])}'
+    return f'{name} {"was stopped" if job["state"]=="stopped" else job["state"]} {age(job["at"])}'

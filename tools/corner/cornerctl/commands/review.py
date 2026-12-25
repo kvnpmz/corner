@@ -1,10 +1,10 @@
 """Index existing review pages and optionally extract a small numbered frame sheet."""
 
+from functools import partial
 import hashlib
 import json
-import subprocess
 
-from .. import movie, packet
+from .. import looks, movie, packet
 from ..contract import Result
 from ..errors import RefusedError, UsageError
 
@@ -16,13 +16,13 @@ EXAMPLES = [
     ('corner review 18 --shot table --sheet', 'start, middle and last frame'),
     ('corner review 18 --frames 2,10,20 --crop 60,120,240,240', 'numbered crop sheet'),
     ('corner review 18 --frame 42', 'one native-size PNG, no overlay'),
-    ('corner review 18 --frames 30:55:2 --sheet', 'every other frame, exclusive end'),
+    ('corner review 18 --frames 30:55:2,table --sheet', 'every other frame, and a shot by its ID'),
     ('corner review 18 --jitter --sheet', 'inspect rapid reversals across the edit'),
     ('corner review 18 --motion --sheet', 'motion extrema with adjacent frames'),
     ('corner review 18 --speech --listen', 'flags and long pauses as WAV clips, with advice on each'),
     ('corner review 18 --line hook,song --ask "Which word is unclear?"', 'any lines, flagged or not'),
     ('corner review 18 --contacts --events episodes/part18/contacts.json', 'episode-defined events'),
-    ('corner review 18 --movie episodes/part18/work/early/night/workprint.mp4 --page 2', 'next 12 samples'),
+    ('corner review 18 --movie episodes/part18/work/early/night/workprint.mp4 --page 2', 'next 16 samples'),
 ]
 
 
@@ -32,7 +32,7 @@ def add_arguments(parser):
     for flag in ('overview', 'motion', 'changes', 'contacts'):
         modes.add_argument('--' + flag, action='store_true')
     modes.add_argument('--shot', metavar='ID')
-    modes.add_argument('--frames', metavar='F,...', help='frame numbers or START:END[:STEP]')
+    modes.add_argument('--frames', metavar='F,...', help='frames, START:END[:STEP] ranges and shot IDs')
     modes.add_argument('--frame', type=int, help='one native-size PNG')
     modes.add_argument('--jitter', action='store_true', help='advisory screen motion by shot')
     modes.add_argument('--speech', action='store_true', help='extract flagged dialogue and long pauses')
@@ -40,17 +40,11 @@ def add_arguments(parser):
     parser.add_argument('--listen', action='store_true', help='send the speech clips to corner listen for advice')
     parser.add_argument('--ask', metavar='QUESTION', help='with --line, ask this about each line instead')
     parser.add_argument('--events', help='contact/event JSON with frame numbers')
-    parser.add_argument('--sheet', action='store_true', help='write numbered PNG under comparisons/')
+    parser.add_argument('--sheet', action='store_true', help='write a labelled PNG, at most 720x1280')
     parser.add_argument('--crop', metavar='X,Y,W,H', help='pixel region, implies --sheet')
+    parser.add_argument('--wide', action='store_true', help='a sheet of up to 1440x2560, for fine detail')
     parser.add_argument('--page', type=int, default=1)
     return parser
-
-
-def _numbers(value):
-    try:
-        return [int(s) for s in value.split(',')]
-    except ValueError:
-        raise UsageError('expected comma-separated integers') from None
 
 
 def _samples(args, clip):
@@ -59,13 +53,7 @@ def _samples(args, clip):
     if args.frame is not None:
         return [args.frame]
     if args.frames is not None:
-        if ':' not in args.frames:
-            return _numbers(args.frames)
-        parts = _numbers(args.frames.replace(':', ','))
-        if (len(parts) not in (2, 3) or not 0 <= parts[0] < parts[1] <= clip.count
-                or (len(parts) == 3 and parts[2] <= 0)):
-            raise UsageError('expected START:END[:STEP] within the movie, positive step')
-        return list(range(*parts))
+        return looks.choose(args.frames, clip.count, {k: (v['start'], v['end']) for k, v in clip.shots.items()})
     if args.jitter:
         if args.dry_run:
             clip.lines.append('Planned motion scan • samples require a decode')
@@ -130,34 +118,30 @@ def _pages(clip, frames):
         clip.lines.append('Pages beside checks • ' + ', '.join(list(found)[:6])[:180])
 
 
-def _sheet(clip, frames, region, dry_run, full=False):
+def _sheet(clip, frames, labels, args):
     if not frames:
         clip.lines.append('No selected frames to extract')
         return
-    crop = None
-    if region is not None:
-        crop = _numbers(region)
-        if len(crop) != 4 or min(crop) < 0 or min(crop[2:]) < 1:
-            raise UsageError('expected a positive crop within the video, X,Y,W,H')
-        x, y, w, h = crop
-        if not dry_run:
-            probe = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
-                                             '-show_entries', 'stream=width,height', '-of', 'json',
-                                             str(clip.path)], timeout=15)
-            size = json.loads(probe)['streams'][0]
-            if x + w > size['width'] or y + h > size['height']:
-                raise UsageError('crop falls outside the video')
-        clip.data['crop'] = crop
-    vf = movie.sheet_filter(frames, crop=crop, full=full)
-    key = hashlib.sha256(vf.encode()).hexdigest()[:12]
+    native = args.frame is not None
+    key = hashlib.sha256(json.dumps([frames, args.crop, args.wide, native]).encode()).hexdigest()[:12]
     dest = clip.destination('work/comparisons', f'review-{clip.sha[:12]}-{key}.png')
-    clip.files['frame' if full else 'sheet'] = clip.rel(dest)
-    clip.lines.append(('Planned ' if dry_run else '') + ('Frame ' if full else 'Sheet ') + clip.rel(dest))
-    if dry_run:
+    clip.files['frame' if native else 'sheet'] = clip.rel(dest)
+    if args.dry_run:
+        clip.lines.append(f"Planned {'frame' if native else 'sheet'} {clip.rel(dest)}")
         return
-    png = movie.extract_png(clip.path, vf)
+    shape = movie.dimensions(clip.path)
+    crop = looks.region(args.crop, *shape) if args.crop is not None else None
+    if crop:
+        clip.data['crop'] = crop
+        shape = crop[2:]
+    draw = partial(movie.pictures, clip.path, crop=crop)
+    if native:
+        png, size = looks.plain(draw(frames, shape)[0])
+    else:
+        png, size = looks.sheet(draw, frames, labels, shape, args.wide)
     clip.unchanged()
     movie.save_review(dest, png)
+    clip.lines.append(f"{'Frame' if native else 'Sheet'} {clip.rel(dest)} {size[0]}x{size[1]}")
 
 
 def run(args, ctx):
@@ -165,8 +149,8 @@ def run(args, ctx):
         args.compare = 'previous'
     clip = movie.Movie(args, ctx)
     if args.speech or args.line is not None:
-        if args.sheet or args.crop is not None or args.page != 1:
-            raise UsageError('speech clips do not use --sheet, --crop or --page')
+        if args.sheet or args.wide or args.crop is not None or args.page != 1:
+            raise UsageError('speech clips do not use --sheet, --wide, --crop or --page')
         from ..dialogue import inspect
         from ..listening import Listener
         keys = [name.strip() for name in args.line.split(',') if name.strip()] if args.line is not None else None
@@ -184,15 +168,15 @@ def run(args, ctx):
     if any(type(f) is not int or not 0 <= f < clip.count for f in selected):
         raise UsageError(f'frame outside 0..{clip.count - 1}')
     selected = sorted(set(selected))
-    pages = max(1, (len(selected) + 11) // 12)
+    pages = max(1, -(-len(selected) // looks.MOST))
     if not 1 <= args.page <= pages:
         raise UsageError(f'expected --page 1..{pages}')
-    frames = selected[(args.page - 1) * 12:args.page * 12]
+    frames = selected[(args.page - 1) * looks.MOST:args.page * looks.MOST]
     ids = {f: name for name, s in clip.shots.items() for f in frames if s['start'] <= f < s['end']}
     clip.data.update(selected=frames, shot_ids=ids, page=args.page, pages=pages)
     if frames:
         clip.lines.append(f'Samples {args.page}/{pages} • ' + ', '.join(f'{f} {ids[f]}' for f in frames)[:240])
         _pages(clip, frames)
-    if args.sheet or args.crop is not None or args.frame is not None:
-        _sheet(clip, frames, args.crop, args.dry_run, full=args.frame is not None)
+    if args.sheet or args.wide or args.crop is not None or args.frame is not None:
+        _sheet(clip, frames, [f'{f} {ids[f]}' for f in frames], args)
     return Result(NAME, args.episode, summary=clip.lines, data=clip.data, artifacts=clip.files)

@@ -42,8 +42,10 @@ def rehearse(folder, n):
     env = {k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
     env.update(CORNER_CONFIG=str(config), OPENBLAS_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
     approval = json.loads((WORKSPACE/f"corner/films/part{n}.checks.json").read_bytes())["approval"]
-    trim = subprocess.check_output(["git", "show", approval["commit"] + ":corner/engine/sound.py"],
-                                   cwd=WORKSPACE, env=env)
+    trim = subprocess.run(["git", "show", approval["commit"] + ":corner/engine/sound.py"],
+                          cwd=WORKSPACE, env=env, capture_output=True).stdout
+    if not trim:
+        raise SystemExit(f"The commit that released Part {n} is not in this repository. Choose a newer film")
     if hashlib.sha256(trim).hexdigest() != json.loads((base/"direction.json").read_bytes())["inputs"]["engine/sound.py"]:
         raise ValueError("archive and source trim module disagree")
     (root/"engine/sound.py").write_bytes(trim)
@@ -65,7 +67,7 @@ def rehearse(folder, n):
                 if info.get("log"):
                     print(Path(info["log"]).read_text()[-2000:])
                 proc.check_returncode()
-            if " running " not in info["summary"][0]:
+            if " is running" not in info["summary"][0]:
                 break
         print(f"{name} {' '.join(args)} elapsed {time.monotonic()-start:.2f}s", flush=True)
         return info

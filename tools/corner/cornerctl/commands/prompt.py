@@ -15,7 +15,7 @@ PLANNING = ('plan', 'save', 'check', 'produce')
 EXAMPLES = [
     ('corner prompt plan 14', 'planning kickoff for the number the owner gave'),
     ('corner prompt save 14 film.md --title "Late Bus"', 'build PROMPT.md from the film section alone'),
-    ('corner prompt save 14 film.md --replace <sha>', 'revise the brief that has this SHA-256'),
+    ('corner prompt save 14 film.md --replace <sha>', 'revise the brief that has this SHA-256, also mid-production'),
     ('corner prompt check 14', 'state of the number and every problem in its brief'),
     ('corner prompt produce 14', 'production kickoff, refused until the brief is finished'),
     ('corner prompt iterate 14 --notes @notes.txt', 'one more round with the owner\'s notes'),
@@ -81,10 +81,8 @@ def _save(args, ctx):
     n, root = args.episode, ctx.project_root
     text = _text(args.file)
     if args.dry_run:
-        word, why, hint = series.state(root, n)
-        if word not in ('free', 'planned'):
-            raise RefusedError(why, next_hint=hint)
-        brief = briefs.draft(root, n, text, args.title)
+        word, old, _ = briefs.revisable(root, n, args.replace)
+        brief = briefs.draft(root, n, text, args.title or briefs.named(text, old), old if word == 'production' else None)
         kind, path, digest = 'checked, not written', contracts.slot(root, n)/'PROMPT.md', contracts.sha(brief.encode())
     else:
         path, digest, kind = briefs.save(root, ctx.cfg['limits']['lock_dir'], n, text, args.title, args.replace)
@@ -92,7 +90,10 @@ def _save(args, ctx):
     summary = [f'Part {n} • {kind} • {path}', f'Brief SHA-256 {digest}']
     notes = briefs.cautions(root, n, brief)
     summary += ['Look at ' + note for note in notes]
-    hint = f'corner prompt produce {n}'
+    running = series.state(root, n)[0] == 'production'
+    if running:
+        summary.append(f'The earlier brief is kept in episodes/part{n}/checks/briefs/')
+    hint = f'corner status {n} --resume' if running else f'corner prompt produce {n}'
     return Result(NAME, n, summary=[*summary, 'NEXT ' + hint], next=[hint], artifacts={'brief': str(path)},
                   data=dict(kind='save', state=kind, sha256=digest, cautions=notes, written=not args.dry_run))
 

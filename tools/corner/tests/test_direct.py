@@ -11,6 +11,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 import wave
@@ -173,6 +174,22 @@ class GraphTests(unittest.TestCase):
                 directed.publish(path, {'a': b'new', 'b': b'new', 'direction.json': b'new'})
             self.assertEqual({p.name:p.read_bytes() for p in path.iterdir()},
                              {'b':b'previous', 'direction.json':b'good'})
+
+
+    def test_the_music_a_mix_names_is_an_input(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.chdir(folder):
+            here = Path('episodes/part18')
+            for name in ('episodes/part18', 'audio/music'):
+                Path(name).mkdir(parents=True)
+            (here/'approved.json').write_text('{}')
+            (here/'mix.py').write_text('bed = sound.raw("audio/music/neon_drive.v2.wav")\n')
+            song = Path('audio/music/neon_drive.v2.wav')
+            empty = types.SimpleNamespace()
+            with patch.object(directed, 'HERE', here), patch.dict(sys.modules, blocking=empty, readings=empty):
+                with self.assertRaisesRegex(ValueError, 'neon_drive.v2.wav'):
+                    directed.dependencies()
+                song.write_bytes(b'music')
+                self.assertEqual(directed.dependencies(), {song})
 
 
 class DirectCLI(CornerTestCase):
@@ -394,11 +411,10 @@ class DirectCLI(CornerTestCase):
         (self.ep/'blocking.py').write_text('def base(actor, frame, events, speech):\n    return {"m": 1}[actor]\n')
         self.assertIn("blocking.py:2 in base: KeyError 'M'", self.run_cli('direct', 18, 'check').stdout)
 
-    def test_loading_a_saved_edit_checks_its_length(self):
+    def test_loading_a_saved_edit_checks_its_length_even_with_a_matching_receipt(self):
         self.fixture()
         result = self.run_cli('direct', 18, 'compile', '--wait', 20)
         self.assertEqual(result.returncode, 0, result.stdout)
-        # A matching receipt must not make an invalid frame count playable.
         shots = self.ep/'shots.json'
         stamp = self.ep/'direction.json'
         receipt = read(stamp)

@@ -1,5 +1,6 @@
 """Verify delivery, frame clock, edit, speech, motion and audio against the locked episode."""
 
+from concurrent.futures import ThreadPoolExecutor
 import csv
 from fractions import Fraction
 import hashlib
@@ -442,15 +443,18 @@ def sync(o):
 
 
 def verify(o):
+    """Four independent readings of the movie at once, judged in a fixed order."""
     start = time.monotonic()
     report = o.out / "checks.json"
     write(report, dict(status="incomplete", file=str(o.movie)))
     results = editorial(o)
-    results.update(streams(o))
-    hashes, audio = decode(o)
-    results.update(audio)
-    results.update(sync(o))
-    results.update(picture(o, review(o), hashes))
+    with ThreadPoolExecutor(4) as readers:
+        container, frames, sound, pages = (readers.submit(job, o) for job in (streams, decode, sync, review))
+        results.update(container.result())
+        hashes, audio = frames.result()
+        results.update(audio)
+        results.update(sound.result())
+        results.update(picture(o, pages.result(), hashes))
     failures = []
     if not -16.5 <= results["integrated_LUFS"] <= -13.8 or results["true_peak_dBTP"] > -1:
         failures.append("Loudness or peak headroom")

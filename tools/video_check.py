@@ -215,10 +215,12 @@ class Checks:
     def property(self, name, strategy, test, budget=32, *, required=(), external=False):
         """Generate and shrink with the full budget, then fill unvisited mandatory cases."""
         from hypothesis import Phase, given, settings
+        from hypothesis.errors import Flaky
 
         require(name not in self.ran and name != "render", f"duplicate or reserved property={name}")
         self.ran.add(name)
         pending = {} if self.args.replay else {compact(v): v for v in required}
+        failed = []
 
         def check(value):
             self.count += 1
@@ -228,7 +230,8 @@ class Checks:
                 result = test(value)
                 require(result is None or bool(result), "returned False")
             except Exception as exc:
-                raise FailedCase(name, value, exc) from exc
+                failed.append(FailedCase(name, value, exc))
+                raise failed[-1] from exc
 
         if name in self.saved:
             check(self.saved[name])
@@ -262,6 +265,8 @@ class Checks:
         except FailedCase as exc:
             self.save(name, exc.value)
             raise
+        except Flaky as exc:
+            raise RuntimeError(f"unsteady check, the same case failed and then passed: {failed[-1]}") from exc
 
 
 def episode_module(ep, name):
@@ -760,9 +765,14 @@ def preflight(args, ep, folder, passed):
 def run_scene(args, ep, rules, checks, timeline=None):
     play = importlib.import_module("play")
     require(Path(play.__file__).resolve() == (ep / "play.py").resolve(), "run imported the wrong play module")
-    scope = play.setup(WIDTH, 0)
-    if not args.legacy or hasattr(play, "data"):
+    if timeline is None:
+        scope = play.setup(WIDTH, 0)
+        if not args.legacy or hasattr(play, "data"):
+            play.data()
+    else:
         play.data()
+        play.make_cast(reuse_maps=True)
+        scope = play.stage(WIDTH, 0)
     import moderngl
 
     ctx = moderngl.get_context()

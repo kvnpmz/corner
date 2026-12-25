@@ -208,6 +208,27 @@ class Films(CornerTestCase):
         shown = self.run_cli('status', 14, '--resume').stdout
         self.assertIn(f'No notes on this movie yet. The latest are about {OLD[:12]} • The old cut dragged.', shown)
 
+    def test_resume_names_what_changed_since_the_newest_movie(self):
+        def git(*args):
+            return subprocess.run(['git', *args], cwd=self.project, check=True, capture_output=True, text=True).stdout.strip()
+
+        def since():
+            return next((line for line in self.run_cli('status', 14, '--resume').stdout.splitlines()
+                         if line.startswith('Changed since')), None)
+
+        self.assertIsNone(since())
+        git('update-ref', 'refs/corner/part14/workprint', 'HEAD')
+        self.assertEqual(since(), 'Changed since the last workprint • nothing')
+        (self.part/'staging.py').write_text('LIGHT = 1\n')
+        (self.part/'lamp.py').write_text('LAMP = 1\n')
+        self.assertEqual(since(), 'Changed since the last workprint • lamp.py, staging.py')
+        episode.commit(self.project, 'sources of the review movie')
+        (self.part/'checks/attempts.jsonl').write_text(json.dumps(dict(
+            round=1, ended='2099-01-01T00:00:00Z', movie=self.sha, commit=git('rev-parse', 'HEAD'))) + '\n')
+        self.assertEqual(since(), 'Changed since the last candidate • nothing')
+        (self.part/'lamp.py').write_text('LAMP = 2\n')
+        self.assertEqual(since(), 'Changed since the last candidate • lamp.py')
+
     def test_files_that_corner_refuses_are_told_the_same_way_everywhere(self):
         kept = {name: (self.part/name).read_bytes() for name in ('play.py', 'run', 'staging.py', 'release.toml', 'contract.toml',
                                                                  'EPISODE.md')}

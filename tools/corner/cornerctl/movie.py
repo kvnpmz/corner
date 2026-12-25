@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from . import jobs
 from .errors import FailError, RefusedError, UsageError
 from .util import sha256_file, sidecar_parts
 
@@ -64,27 +65,31 @@ def ffmpeg(movie, options):
     return result.stdout
 
 
-def sheet_filter(frames, *, offset=0, crop=None, full=False):
-    """Use absolute labels even when the file is a short excerpt."""
+def dimensions(path):
+    """Width and height of a movie's picture."""
+    found = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                            '-of', 'csv=p=0:s=x', str(path)], capture_output=True, text=True, timeout=15).stdout
+    try:
+        width, height = (int(v) for v in found.strip().split('x'))
+    except ValueError:
+        raise RefusedError(f'no picture in {path.name}') from None
+    return width, height
+
+
+def pictures(path, frames, size, *, offset=0, crop=None):
+    """These frames of a movie as pictures of one size. offset is the number of the first frame in the file."""
+    from PIL import Image
     filters = ['select=' + '+'.join(f'eq(n\\,{f-offset})' for f in frames)]
     if crop:
         x, y, w, h = crop
         filters.append(f'crop={w}:{h}:{x}:{y}:exact=1')
-    if not full:
-        filters.append('scale=360:360:force_original_aspect_ratio=decrease')
-        filters += [f"drawtext=text={f}:x=4:y=4:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.8:"
-                    f"enable='eq(n,{i})'" for i, f in enumerate(frames)]
-        columns = min(4, len(frames))
-        filters.append(f'tile={columns}x{(len(frames)+columns-1)//columns}:nb_frames={len(frames)}:padding=2')
-    return ','.join(filters)
-
-
-def extract_png(path, vf):
-    png = ffmpeg(path, ['-vf', vf, '-frames:v', '1', '-threads:v', '1', '-c:v', 'png',
-                        '-f', 'image2pipe', '-'])
-    if not png.startswith(b'\x89PNG'):
+    filters.append(f'scale={size[0]}:{size[1]}:flags=lanczos+accurate_rnd+full_chroma_int')
+    raw = ffmpeg(path, ['-map', '0:v:0', '-vf', ','.join(filters), '-fps_mode', 'passthrough', '-frames:v', str(len(frames)),
+                        '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+    each = size[0] * size[1] * 3
+    if len(raw) != each * len(frames):
         raise RefusedError('could not extract selected frames')
-    return png
+    return [Image.frombytes('RGB', size, raw[i:i + each]) for i in range(0, len(raw), each)]
 
 
 def save_review(path, data):
@@ -192,7 +197,8 @@ class Movie:
         self.path = inside(self.out, self.root / args.movie if args.movie else self.candidate)
         self.sha = sha256_file(self.path)
         self.sidecar = self.out / 'candidate.sha256'
-        if self.path == self.candidate:
+        self.busy = self.path == self.candidate and args.command == 'review' and self._being_checked(ctx)
+        if self.path == self.candidate and not self.busy:
             digest, name = sidecar_parts(inside(self.out, self.sidecar))
             if digest != self.sha or name not in (None, 'candidate.mp4', self.rel(self.path)):
                 raise RefusedError('candidate sidecar does not match movie')
@@ -222,7 +228,7 @@ class Movie:
                     raise RefusedError('engine checks failed or disagree with the board')
                 self.checks, self.metrics = path, data
                 break
-        if not self.checks and (args.checks or self.path == self.candidate or args.command == 'evidence'):
+        if not self.checks and not self.busy and (args.checks or self.path == self.candidate or args.command == 'evidence'):
             raise RefusedError('need passing checks.json for this movie SHA, run engine/check.py or supply --checks')
         self.files = dict(movie=self.rel(self.path), board=self.rel(self.board))
         self.data = dict(sha256=self.sha, frames=self.count, shots=len(self.shots),
@@ -233,10 +239,16 @@ class Movie:
             self.data['checks_sha256'] = sha256_file(self.checks)
             self.lines.append('Recorded full decode passed • ' + self.rel(self.checks))
         else:
-            self.lines.append('Unverified preview • using supplied board for frame numbers')
+            self.lines.append('This movie is still being checked • good for looking, not for a verdict' if self.busy
+                              else 'Unverified preview • using supplied board for frame numbers')
         if args.compare:
             cache = Path(ctx.cfg['limits']['cache_dir']) / 'review'
             self._compare(args.compare, args.dry_run, cache)
+
+    def _being_checked(self, ctx):
+        """The film's own job has written this movie and is checking it now, so there is no verdict yet."""
+        job = jobs.last(ctx.cfg, self.root, self.n)
+        return bool(job and job['state'] == 'running' and 'movie' in job.get('stages', {}))
 
     def rel(self, path):
         return str(path.relative_to(self.root))

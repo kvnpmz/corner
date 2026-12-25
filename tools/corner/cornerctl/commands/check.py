@@ -9,7 +9,7 @@ from ..errors import EnvError
 from ..runner import run_job_command
 
 NAME = 'check'
-HELP = 'run video_check --force [--deep]; log + digest'
+HELP = 'test the scene; --deep goes further'
 EXAMPLES = [
     ('corner check 14', 'forced normal video_check as a job'),
     ('corner check 14 --deep', 'forced deep video_check'),

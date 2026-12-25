@@ -112,6 +112,26 @@ class PlanningTests(CornerTestCase):
         self.assertIn('Part 26 • Last Bus', text)
         self.assertEqual(text.count('It stops.'), 1)
 
+    def test_a_film_in_production_revises_its_own_half(self):
+        first = self.save(0, '--title', 'Late Bus')['sha256']
+        self.assertEqual(self.run_cli('fork', 26).returncode, 0)
+        old = self.brief.read_text()
+        (self.project/'PROMPT_TEMPLATE.md').write_text(TEMPLATE.replace('work only in', 'stay inside'))
+        self.film.write_text(FILM.replace('It never stops', 'It stops for Gus'))
+        self.assertIn('--replace', self.save(3)['errors'][0])
+        self.assertFalse(self.save(0, '--replace', first, '--dry-run')['written'])
+        self.assertEqual(self.brief.read_text(), old)
+        data = self.save(0, '--replace', first)
+        self.assertEqual((data['state'], data['next']), ('revision', ['corner status 26 --resume']))
+        new = self.brief.read_text()
+        self.assertEqual(briefs.MARK.sub('', new), briefs.MARK.sub('', old).replace('It never stops', 'It stops for Gus'))
+        self.assertEqual((self.brief.parent/f'checks/briefs/{first[:12]}.md').read_text(), old)
+        self.assertEqual(self.prompt(0, 'check', 26)['problems'], [])
+        approval = self.brief.parent/'checks/release/approval.json'
+        approval.parent.mkdir(parents=True)
+        approval.write_text('{}')
+        self.assertIn('release already started', self.save(3, '--replace', data['sha256'])['errors'][0])
+
     def test_a_revision_names_the_brief_it_replaces(self):
         first = self.save(0, '--title', 'Late Bus')
         self.film.write_text(FILM.replace('never stops', 'finally stops'))

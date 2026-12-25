@@ -186,7 +186,7 @@ def main(argv=None):
     certify = not args.changed and {'standard','episode'} <= set(groups)
     full = 'release' in groups
     write_json(report_path, report)
-    env = step_env(cfg)
+    env = step_env(cfg) | ({'CORNER_FRESH': '1'} if args.full else {})
     cache = verifycache.Reuse(cfg, root, n, env)
     if cache.warning:
         report['notes'].append(cache.warning)

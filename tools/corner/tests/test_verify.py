@@ -230,7 +230,7 @@ class VerifyTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn('state=running', result_line(proc.stdout))
         brief = self.run_cli('status', '14', '--brief')
-        self.assertIn('job verify', brief.stdout)
+        self.assertIn('verify 14 is running', brief.stdout)
         self.assertIn('NEXT wait: rerun corner verify 14 to attach', brief.stdout)
         proc = self.run_cli('verify', '14', '--wait', '60', timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stdout)

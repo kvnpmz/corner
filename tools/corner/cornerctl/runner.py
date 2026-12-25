@@ -11,6 +11,7 @@ import sys
 import time
 from pathlib import Path
 
+from . import progress
 from .config import TOOL_ROOT
 from .contract import Result
 from .errors import RefusedError, UsageError
@@ -183,6 +184,12 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
     token = 'ok'
     code = 0
 
+    if job.get('stopped'):
+        again = _resume_command(kind, episode, mode)
+        summary = [f'{cmd_text} was stopped after {secs:.0f} s. Nothing failed',
+                   f'NEXT corner status {episode} --brief, or {again} to start it again']
+        return Result(cmd=kind, episode=episode, summary=summary, code=1, token='fail', log=str(log_path),
+                      errors=[summary[0]], next=[f'corner status {episode} --brief', again])
     if rc == 0:
         head = f"{cmd_text} ok exit=0 secs={secs:.1f}"
         if attached:
@@ -263,17 +270,63 @@ def _job_result(ctx, episode, kind, job, log_path, attached=False, max_lines=Non
     return result
 
 
-from .jobs import resume as _resume_command, matches, identity
+from .jobs import resume as _resume_command, matches, identity, overtaken
 from . import recovery
 
 
+def _await(ctx, job_file, deadline, until, alive):
+    """The job's record once it is over, has reached a stage, or time is up.
+
+    A person or agent at the terminal is told once when each stage begins.
+    """
+    told = {}
+    while True:
+        job = _read_json(job_file)
+        if job and job.get('status') == 'done':
+            return job
+        began = (job or {}).get('stages') or {}
+        if began != told:
+            told = began
+            if not (ctx.json_mode or ctx.quiet):
+                print(progress.describe(progress.look(ctx.project_root, job)), file=sys.stderr, flush=True)
+        if until in began or time.monotonic() >= deadline:
+            return job
+        if not alive():
+            time.sleep(0.15)
+            return _read_json(job_file)
+        time.sleep(0.05)
+
+
+def _going_on(ctx, episode, kind, mode, job, log_path, until, attached):
+    """What a wait says when it ends before the job does."""
+    root = ctx.project_root
+    seen = progress.look(root, job)
+    again = _resume_command(kind, episode, mode)
+    name = again.removeprefix('corner ')
+    summary = [f"{name} is running{' (attached)' if attached else ''}: {progress.describe(seen)}", f'log {log_path}']
+    following = [again, f'corner status {episode} --brief']
+    if until and until in (job.get('stages') or {}):
+        movie = _artifacts(root, episode).keys() & {str(Layout(root).candidate.relative_to(root))}
+        if until == 'movie' and 'candidate' in name and movie:
+            following.insert(0, f'corner review {episode} --shot ID --sheet')
+            summary.append(f'NEXT look at {movie.pop()} now, the checks go on: {following[0]}. Then {again}')
+        else:
+            summary.append(f'NEXT {again} waits for the rest')
+    else:
+        summary.append(f'NEXT {again} waits for the rest. It returns as soon as the job is over')
+    summary.append(f'corner stop {episode} ends it, if you already know what has to change')
+    return Result(cmd=kind, episode=episode, summary=summary, code=0, token='ok', log=str(log_path) if log_path else None,
+                  extra_fields=[('state', 'running'), ('stage', seen['stage'] or 'start')], next=following,
+                  data=dict(progress=seen))
+
+
 def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
-                    detach=False, dry_run=False, max_lines=None, render=None):
+                    detach=False, dry_run=False, max_lines=None, render=None, until=None):
     """Run command as the episode's detached job; render(ctx, episode, kind, job,
-    log_path, attached) may format a finished job of this kind."""
+    log_path, attached) may format a finished job of this kind.  until names a
+    stage of progress.STAGES at which the wait may already end."""
     cfg = ctx.cfg
     project = ctx.project_root
-    budget = int(max_lines or cfg['limits']['output_lines']) - 1
     master = Layout(project).film(episode)
     if master.exists():
         raise RefusedError(
@@ -317,9 +370,16 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
             require_compatible(job)
         if render is not None and job.get('kind') == kind:
             _mark_reported(job_file, job)
-            return render(ctx, episode, kind, job, str(log_path), attached)
-        return _job_result(ctx, episode, kind, job, log_path, attached=attached,
-                           max_lines=max_lines, job_file=job_file)
+            result = render(ctx, episode, kind, job, str(log_path), attached)
+        else:
+            result = _job_result(ctx, episode, kind, job, log_path, attached=attached,
+                                 max_lines=max_lines, job_file=job_file)
+        newer = overtaken(project, episode, job)
+        if newer:
+            result.summary[0] += (f". {', '.join(newer[:4])}{' and more' if len(newer) > 4 else ''} changed after this began, "
+                                  'so run it again for the new version')
+            result.data = dict(result.data or {}, overtaken=newer)
+        return result
 
     fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o644)
     acquired = False
@@ -349,12 +409,10 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
                         f" (pid {holder})", next_hint=f"corner status {episode}")
                 log_path = job.get('log') or ''
                 return finish(job, log_path, True)
-            job = _wait_attached(job, job_file, lock_path,
-                                 wait_seconds, budget, episode, kind, mode,
-                                 project, cfg)
-            if job.get('_still_running'):
-                return job['_result']
+            job = _await(ctx, job_file, time.monotonic() + wait_seconds, until, lambda: _lock_held(lock_path)) or job
             log_path = job.get('log') or ''
+            if job.get('status') != 'done':
+                return _going_on(ctx, episode, kind, mode, job, log_path, until, True)
             return finish(job, log_path, True)
 
         prior = _read_json(job_file)
@@ -407,80 +465,13 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
             out_handle.close()
         os.lseek(fd, 0, os.SEEK_SET)
 
-        deadline = time.monotonic() + wait_seconds
-        while True:
-            job = _read_json(job_file)
-            if job and job.get('status') == 'done':
-                return finish(job, str(log_path), False)
-            now = time.monotonic()
-            if now >= deadline:
-                break
-            if proc.poll() is not None:
-                time.sleep(0.15)
-                job = _read_json(job_file)
-                if job and job.get('status') == 'done':
-                    return finish(job, str(log_path), False)
-                break
-            time.sleep(0.05)
-
-        job = _read_json(job_file)
-        if job and job.get('status') == 'done':
+        job = _await(ctx, job_file, time.monotonic() + wait_seconds, until, lambda: proc.poll() is None) or meta
+        if job.get('status') == 'done':
             return finish(job, str(log_path), False)
-        elapsed = round(time.monotonic() - (deadline - wait_seconds), 1)
-        pid = proc.pid
-        cmd_text = f"{kind} {episode}" + (f" {mode}" if mode else '')
-        summary = [
-            f"{cmd_text} running pid={pid} elapsed={elapsed:.0f}s",
-            f"log {log_path}",
-            f"rerun {_resume_command(kind, episode, mode)} to keep waiting, or corner status {episode}",
-        ]
-        result = Result(cmd=kind, episode=episode, summary=summary[:budget],
-                        code=0, token='ok', log=str(log_path),
-                        extra_fields=[('state', 'running'), ('pid', pid)],
-                        next=[_resume_command(kind, episode, mode), f"corner status {episode}"])
-        return result
+        return _going_on(ctx, episode, kind, mode, job, log_path, until, False)
     finally:
         if fd is not None:
             try:
                 os.close(fd)
             except OSError:
                 pass
-
-
-def _wait_attached(job, job_file, lock_path, wait_seconds, budget, episode,
-                   kind, mode, project, cfg):
-    start = time.monotonic()
-    deadline = start + wait_seconds
-    log_path = job.get('log') or ''
-    while True:
-        current = _read_json(job_file)
-        if current and current.get('status') == 'done':
-            return current
-        if not _lock_held(lock_path):
-            time.sleep(0.1)
-            current = _read_json(job_file)
-            if current and current.get('status') == 'done':
-                return current
-            break
-        if time.monotonic() >= deadline:
-            break
-        time.sleep(0.05)
-
-    current = _read_json(job_file)
-    if current and current.get('status') == 'done':
-        return current
-    elapsed = round(time.monotonic() - start, 1)
-    running_kind = (current or job).get('kind', kind)
-    running_mode = (current or job).get('mode', '')
-    holder = _holder_pid(lock_path) or (current or job).get('pid')
-    cmd_text = f"{kind} {episode}" + (f" {mode}" if kind == 'build' and mode else '')
-    summary = [
-        f"{cmd_text} attached to running {running_kind} {running_mode} pid={holder} elapsed={elapsed:.0f}s",
-        f"log {log_path}",
-        f"rerun {_resume_command(kind, episode, mode)} to keep waiting, or corner status {episode}",
-    ]
-    result = Result(cmd=kind, episode=episode, summary=summary[:budget],
-                    code=0, token='ok', log=str(log_path) if log_path else None,
-                    extra_fields=[('state', 'running')],
-                    next=[_resume_command(kind, episode, mode), f"corner status {episode}"])
-    return {'_still_running': True, '_result': result}

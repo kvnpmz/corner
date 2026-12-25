@@ -1,9 +1,11 @@
 """Detached job process for corner build/check.
 
 The parent CLI holds the episode lock and passes the descriptor to this
-process.  This process runs one command with its output redirected to a log,
-then records the exit code and timings in the job file and beside the film's
-logs.  It lives in its own session, so it survives the command that started it.
+process.  This process runs one command with its output redirected to a log and
+notes when each stage begins.  At the end it records the exit code and timings
+in the job file and beside the film's logs.  It lives in its own session, so it
+survives the command that started it.  SIGTERM ends the command with everything
+it started, and the record says that it was stopped.
 """
 
 from .config import Layout
@@ -12,12 +14,16 @@ import argparse
 import contextlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-from .util import hand_back, iso_utc, same_inode, sidecar_parts
+from .progress import Stages
+from .util import end_all, hand_back, iso_utc, same_inode, sidecar_parts
+
+LOOK_SECONDS = 0.5
 
 
 def _write_json_atomic(path, payload):
@@ -38,6 +44,28 @@ def _append_event(path, payload):
             handle.write(json.dumps(payload, separators=(',', ':')) + '\n')
     except OSError:
         pass
+
+
+def _follow(proc, args, stages, stopped):
+    """Wait for the command. Keep the stage it is in on record, and end all of it when asked to stop."""
+    while True:
+        try:
+            return proc.wait(timeout=LOOK_SECONDS)
+        except subprocess.TimeoutExpired:
+            pass
+        if stopped:
+            end_all(proc.pid)
+            return proc.wait()
+        if stages.update():
+            try:
+                job = json.loads(Path(args.job_file).read_text())
+            except (OSError, ValueError):
+                continue
+            job.update(stages=stages.began, pid=os.getpid())
+            for path in filter(None, (args.job_file, args.record)):
+                if Path(path).parent.is_dir():
+                    with contextlib.suppress(OSError):
+                        _write_json_atomic(path, job)
 
 
 def run(argv):
@@ -76,15 +104,19 @@ def run(argv):
     started_mono = time.monotonic()
     rc = 1
     error = None
+    stopped = []
+    signal.signal(signal.SIGTERM, lambda *_: stopped.append(True))
+    stages = Stages(args.log)
     try:
         Path(args.log).parent.mkdir(parents=True, exist_ok=True)
         with open(args.log, 'ab') as log:
             log.write((f"\n[{iso_utc(started)}] $ {' '.join(command)}\n").encode())
             log.flush()
             env = dict(os.environ, CORNER_JOB_LOG=str(args.log))
-            proc = subprocess.run(command, cwd=args.cwd, stdout=log, env=env,
-                                  stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
-            rc = proc.returncode
+            proc = subprocess.Popen(command, cwd=args.cwd, stdout=log, env=env,
+                                    stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+            rc = _follow(proc, args, stages, stopped)
+            stages.update()
     except OSError as exc:
         error = str(exc)
     ended = time.time()
@@ -114,7 +146,10 @@ def run(argv):
         'started': started,
         'ended': ended,
         'secs': secs,
+        'stages': stages.began,
     }
+    if stopped and rc:
+        payload['stopped'] = True
     if rc==0 and args.kind=='build' and args.mode in ('approve','prep','workprint','candidate'):
         try:
             from .saves import save
@@ -126,8 +161,10 @@ def run(argv):
     event = {
         'ts': iso_utc(ended), 'cmd': args.kind, 'ep': args.episode,
         'mode': args.mode, 'secs': secs,
-        'result': 'ok' if rc == 0 else 'fail',
+        'result': 'ok' if rc == 0 else 'stopped' if stopped else 'fail',
     }
+    if stages.began:
+        event['stages'] = stages.began
     if sha:
         event['sha'] = sha
     if error:

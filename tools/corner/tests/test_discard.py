@@ -75,6 +75,14 @@ class DiscardTests(unittest.TestCase):
         self.assertIn(('F1', 'failure', 'props.py imports discard.corner'),
                       fitness.static(self.root, 26)[0])
 
+    def test_saved_sources_of_an_early_cut_are_not_the_films_own(self):
+        before = fitness.static(self.root, 26)[1]['authored']
+        for folder in ('night', 'night-previous-2'):
+            saved = self.base/f'work/early/{folder}/inputs/episodes/part26/staging.py'
+            saved.parent.mkdir(parents=True)
+            saved.write_text('def draw():\n    pass\n')
+        self.assertEqual(fitness.static(self.root, 26)[1]['authored'], before)
+
 
 if __name__ == '__main__':
     unittest.main()

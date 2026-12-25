@@ -1,21 +1,25 @@
-"""help command: the catalogue, or one command's usage and examples."""
+"""The catalogue, one command's usage, or an answer from the guides, the shared engine and earlier films."""
 
-from .. import VERSION
+from .. import VERSION, catalog
 from ..contract import Result
 from ..errors import UsageError
 
 NAME = 'help'
-HELP = 'catalogue; help COMMAND shows examples'
+HELP = 'help WORDS searches guides and engine'
 EXAMPLES = [
     ('corner help', 'every command, one line each'),
     ('corner help verify', 'usage and examples for one command'),
+    ('corner help carry a tray', 'guides, shared functions and earlier films that match'),
+    ('corner help hands', 'what a shared module offers, one line each'),
+    ('corner help hands.touching', 'one function: its source and films that call it'),
+    ('corner help "Extra checks"', 'one section of a guide'),
     ('corner help --json', 'catalogue and output contract as JSON (<= 2 KB)'),
 ]
 
 
 def add_arguments(parser):
-    parser.add_argument('topic', nargs='?', default=None, metavar='COMMAND',
-                        help='show usage and examples for this command')
+    parser.add_argument('topic', nargs='*', metavar='COMMAND | WORDS',
+                        help='a command, a module, a function, a guide heading or any words')
     return parser
 
 
@@ -30,10 +34,7 @@ def _usage(name):
 
 
 def _topic(ctx, name):
-    entries = ctx.registry
-    if name not in entries:
-        raise UsageError(f'unknown command {name!r}; run corner help')
-    module = entries[name]
+    module = ctx.registry[name]
     examples = list(getattr(module, 'EXAMPLES', []))
     usage = _usage(name)
     summary = [f'{name}: {module.HELP}', usage]
@@ -45,14 +46,23 @@ def _topic(ctx, name):
     return Result(cmd=NAME, summary=summary, data=data)
 
 
+def _answer(ctx, topic):
+    lines = catalog.look_up(ctx.project_root, ctx.registry, topic)
+    if not lines:
+        raise UsageError(f'no command, guide, shared function or earlier film matches {topic!r}; run corner help')
+    return Result(cmd=NAME, summary=lines, data={'topic': topic, 'found': lines}, max_lines=len(lines) + 2)
+
+
 def run(args, ctx):
-    if getattr(args, 'topic', None):
-        return _topic(ctx, args.topic)
+    topic = ' '.join(args.topic)
+    if topic:
+        return _topic(ctx, topic) if topic in ctx.registry else _answer(ctx, topic)
     entries = ctx.registry
-    summary = [f"corner {VERSION} — {len(entries)} commands; corner help COMMAND for examples"]
+    summary = [f"corner {VERSION} — {len(entries)} commands; corner help COMMAND for examples, corner help ANY WORDS to search"]
     if not ctx.json_mode:
         pairs = {'build':'check','evidence':'review','help':'lint','metrics':'ratchet','fork':'direct',
-                 'new':'save','reference':'doctor','prompt':'inspect','gate':'release','prepare':'status'}
+                 'new':'save','reference':'doctor','prompt':'inspect','gate':'release','prepare':'status',
+                 'verify':'stop'}
         for name in sorted(entries):
             if name in pairs.values():
                 continue

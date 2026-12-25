@@ -107,6 +107,12 @@ class Words(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "font cannot draw 🐈"):
             compose([event("a", "Meatball 🐈", 0, 30)], shots(0, 90))
 
+    def test_a_dash_is_refused_and_a_hyphen_is_not(self):
+        compose([event("a", "Ten push-ups.", 0, 30)], shots(0, 90))
+        for text in ("No plans — today.", "No plans - today.", "I was go-"):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "subtitles a: take out the dash"):
+                compose([event("a", text, 0, 30)], shots(0, 90))
+
 
 class Timing(unittest.TestCase):
     def last(self, events, board):

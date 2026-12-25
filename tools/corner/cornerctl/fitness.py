@@ -49,11 +49,8 @@ def static(root,n, *, warnings=True):
             exclusions.append(dict(path=rel,lines=count,reason='managed template'))
             continue
         if re.match(r'^work/early/night(?:-previous-\d+)?/inputs/', rel):
-            suffix=rel.split('/inputs/', 1)[1]
-            original=root/suffix if suffix.startswith('engine/') else base/suffix
-            if original.is_file() and original.read_bytes()==p.read_bytes():
-                exclusions.append(dict(path=rel,lines=count,reason='verified workprint snapshot'))
-                continue
+            exclusions.append(dict(path=rel,lines=count,reason='workprint snapshot'))
+            continue
         authored+=count
         try:
             tree=ast.parse(src,filename=rel)

@@ -1,6 +1,11 @@
-"""Build live dressed meshes, select poses, and independently import them in Blender."""
+"""Build live dressed meshes, select poses, and independently import them in Blender.
+
+Blender reads each exact file once. A pose that kept its bytes keeps the answer it got then.
+"""
 
 from cornerctl.slot_guard import current
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 import hashlib
 import pickle
@@ -12,11 +17,14 @@ import numpy as np
 
 import directed
 from directions import read, require
+import kept
+import movie
 import sound
 import subtitles
 
 DEST = (current() / "checks/poses")
-BLENDER = "/workspace/tools/blender/current/blender"
+BLENDER = Path("/workspace/tools/blender/current/blender")
+READER = Path("engine/import_poses.py")
 
 
 def samples(play, extra):
@@ -25,7 +33,8 @@ def samples(play, extra):
         for k in s["visible"]:
             result[k].update((s["start"], s["end"] - 1))
     for beat in play.beats.values():
-        result[beat["actor"]].add(beat["peak"])
+        if beat["actor"] in result:
+            result[beat["actor"]].add(beat["peak"])
     for k, frames in extra.items():
         require(k in result, k, "unknown pose ID")
         result[k].update(frames)
@@ -60,11 +69,12 @@ def random_access(play):
     raise ValueError("frame 0 never repeated exactly across a seek")
 
 
-def smoke(play):
-    scope = play.setup(720, 4)
+def smoke(play, scope):
+    """Only live modules, each loaded once. __mp_main__ is Python's own second name for the main script."""
     repeat = random_access(play)
     paths = {
-        k: Path(m.__file__).resolve() for k, m in list(sys.modules.items()) if getattr(m, "__file__", None)
+        k: Path(m.__file__).resolve() for k, m in list(sys.modules.items())
+        if getattr(m, "__file__", None) and k != "__mp_main__"
     }
     live = {k: str(p.relative_to(Path.cwd())) for k, p in paths.items() if p.is_relative_to(play.ENGINE)}
     require(
@@ -114,48 +124,61 @@ def export(play, k, f, dest):
     )
 
 
+def imported(rows, folder):
+    """Blender's own reading of each pose in order, and how many it had to read this time."""
+    binary = next(p for p in (BLENDER.with_name("blender.real"), BLENDER) if p.exists())
+    judge = [kept.program(READER, BLENDER), str(binary.resolve()), binary.stat().st_size, binary.stat().st_mtime_ns]
+
+    def ask(numbers):
+        cmd = [BLENDER, "-b", "-t", "4", "--factory-startup", "--python-exit-code", "1", "--python", READER, "--"]
+        subprocess.run([*cmd, folder, *map(str, numbers)], check=True)
+        found = read(folder / "blender.json")
+        return [dict(check, version=found["version"]) for check in found["checks"]]
+
+    return kept.answers("blender", judge, [[r["sha256"], r["triangles"], r["bounds"]] for r in rows], ask)
+
+
 def models(play):
+    """Everything that needs no GPU runs first in forked workers. Blender then reads while the sample is drawn."""
     import craft
     import screening
 
-    info = smoke(play)
-    info["warnings"] = screening.early(play, craft, subtitles.load(current()))
-    selected = samples(play, getattr(craft, "POSES", {}))
+    play.make_cast(reuse_maps=True)
+    poses = [(k, f) for k, frames in samples(play, getattr(craft, "POSES", {})).items() for f in sorted(frames)]
+    require(poses, "models", "check cast and staging")
+    info, read_back = {}, []
     DEST.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=DEST.parent) as tmp:
         folder = Path(tmp)
-        rows = [export(play, k, f, folder) for k, frames in selected.items() for f in sorted(frames)]
-        require(rows, "models", "check cast and staging")
+        rows = list(movie.apart(partial(export, play, k, f, folder) for k, f in poses))
         sound.dump(folder / "source.json", rows)
-        subprocess.run(
-            [
-                BLENDER,
-                "-b",
-                "-t",
-                "4",
-                "--factory-startup",
-                "--python-exit-code",
-                "1",
-                "--python",
-                "engine/import_poses.py",
-                "--",
-                folder,
-            ],
-            check=True,
-        )
-        checks = read(folder / "blender.json")["checks"]
+
+        def draw(frames):
+            with movie.studio(play, frames, 720, 4) as (scope, images, _), ThreadPoolExecutor(1) as aside:
+                blender = aside.submit(imported, rows, folder)
+                info.update(smoke(play, scope))
+                yield from images
+                require(scope.ctx.error == "GL_NO_ERROR", "models", "graphics error while drawing the sample")
+                read_back.extend(blender.result())
+
+        info["warnings"] = screening.early(play, craft, subtitles.load(current()), draw)
+        checks, asked = read_back
         for r, check in zip(rows, checks, strict=True):
             require(
                 check["boundsOK"]
-                and all(check[k] == r[k] for k in ("name", "sha256", "triangles"))
+                and all(check[k] == r[k] for k in ("sha256", "triangles"))
                 and sound.digest(folder / r["name"]) == r["sha256"],
                 r["name"],
                 "Blender mismatch",
             )
+        sound.dump(folder / "blender.json", dict(version=checks[0]["version"], checks=[
+            dict(name=r["name"], triangles=c["triangles"], sha256=c["sha256"], boundsOK=c["boundsOK"])
+            for r, c in zip(rows, checks)]))
         info.update(direction=sound.digest(current() / "direction.json"), poses=len(rows))
         directed.publish(
             DEST,
             {p.name: p.read_bytes() for p in sorted(folder.iterdir())}
             | {"validation.json": directed.encode(info)},
         )
-    print("PASS live imports, random access, posed GLBs and Blender", len(rows))
+    same = f", {len(rows) - asked} of them unchanged since it last read them" if asked < len(rows) else ""
+    print(f"PASS live imports, random access, {len(rows)} posed GLBs and Blender {checks[0]['version']}{same}")

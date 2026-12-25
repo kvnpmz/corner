@@ -166,7 +166,7 @@ def _coverage(layout):
 def _listening(layout, sha):
     """Every question asked about this exact movie, and the lines nobody asked about."""
     lines = json.loads(contracts.read(layout.checks/'audio-review.json'))['lines']
-    found = hearing.about(layout.next, sha, [row['id'] for row in lines])
+    found = hearing.about(layout.next, sha, [row['id'] for row in lines], hearing.sound(layout.candidate))
     return dict(never=found['never'], answers=[hearing.describe(row, sha) for row in found['rows']])
 
 

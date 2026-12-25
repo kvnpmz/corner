@@ -1,6 +1,11 @@
-"""Movie-only reuse of deterministic character paint. Never cache poses, meshes or frames."""
+"""One coat of paint for each build, shared by the movie and every check. Never cache poses, meshes or frames.
+
+Any changed input repaints the whole cast from the sources. CORNER_REPAINT or CORNER_FRESH always does.
+"""
 from cornerctl.slot_guard import current
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -17,13 +22,59 @@ import directed
 import registry
 
 CACHE = (current() / "work/tmp/cache/painted_maps.npz")
+TREES = (Path("library/cast"), current() / "media", current() / "characters")
+_opened = None
+_worn = None, {}
+
+
+def _notice(event, args):
+    if event == "open" and _opened is not None and isinstance(args[0], (str, bytes, os.PathLike)):
+        _opened.add(os.path.abspath(os.fsdecode(args[0])))
+
+
+sys.addaudithook(_notice)
+
+
+@contextmanager
+def _watched():
+    """Collect every file that Python opens while the cast is painted."""
+    global _opened
+    _opened = set()
+    try:
+        yield _opened
+    finally:
+        _opened = None
+
+
+def undeclared(opened, inputs):
+    """Project files a painter read that the signature does not cover, so a change to them would go unseen."""
+    root, found = Path.cwd(), []
+    for path in sorted(map(Path, opened)):
+        if (path.is_relative_to(root) and path.is_file() and "__pycache__" not in path.parts
+                and not path.is_relative_to(root / CACHE.parent)):
+            name = path.relative_to(root)
+            if str(name) not in inputs and not any(name.is_relative_to(tree) for tree in TREES):
+                found.append(str(name))
+    return found
+
+
+@contextmanager
+def _alone(path):
+    """Checks that start together wait for one coat of paint instead of each painting their own."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path.with_suffix(".lock"), os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
 
 
 def signature(order, palette):
     versions = sys.version, np.__version__, scipy.__version__, PIL.__version__
     inputs = directed.read(directed.HERE / directed.RECEIPT)["inputs"]
     h = hashlib.sha256(directed.encode([versions, order, palette.SEED, sorted(inputs.items())]))
-    for tree in (Path("library/cast"), (current() / "media"), (current() / "characters")):
+    for tree in TREES:
         for path in sorted(tree.rglob("*")):
             if path.is_file() and "__pycache__" not in path.parts and str(path) not in inputs:
                 h.update(directed.encode([str(path), directed.sound.digest(directed.local(path))]))
@@ -84,20 +135,35 @@ def build(order, palette=None, *, reuse_maps=False):
             return module.cast(k, module.paint(k))
         return {k: actor(k) for k in order}, False
 
-    cacheable = not (os.getenv("CORNER_REPAINT") or palette.LIBRARY or palette.PLAIN)
-    if cacheable:
-        path = directed.local(CACHE)
-        key = signature(order, palette)
-        materials = _load(path, key, order, palette)
-        if materials is not None:
-            return {k: registry.lookup(k).cast(k, materials[k]) for k in order}, True
-    palette.shared()
-
     def paint(k):
         return registry.lookup(k).paint(k)
 
-    with ThreadPoolExecutor(max_workers=min(4, len(order) or 1)) as workers:
-        materials = dict(zip(order, workers.map(paint, order), strict=True))
-    if cacheable:
-        _save(path, key, materials, palette)
-    return {k: registry.lookup(k).cast(k, materials[k]) for k in order}, False
+    def coat():
+        palette.shared()
+        with ThreadPoolExecutor(max_workers=min(4, len(order) or 1)) as workers:
+            return dict(zip(order, workers.map(paint, order), strict=True))
+
+    global _worn
+    forced = any(map(os.getenv, ("CORNER_REPAINT", "CORNER_FRESH")))
+    painted = bool(palette.LIBRARY or palette.PLAIN)
+    key = None if forced else signature(order, palette)
+    if painted and key and key == _worn[0]:
+        materials, reused = _worn[1], True
+    elif forced or painted:
+        materials, reused = coat(), False
+    else:
+        path = directed.local(CACHE)
+        with _alone(path):
+            materials = _load(path, key, order, palette)
+            reused = materials is not None
+            if not reused:
+                with _watched() as opened:
+                    materials = coat()
+                missing = undeclared(opened, directed.read(directed.HERE / directed.RECEIPT)["inputs"])
+                if missing:
+                    print(f"WARN painting reads {', '.join(missing[:3])}, which no inputs() names, so every check "
+                          "repaints the cast. Name it in inputs() in blocking.py or craft.py", flush=True)
+                else:
+                    _save(path, key, materials, palette)
+        _worn = key, materials
+    return {k: registry.lookup(k).cast(k, materials[k]) for k in order}, reused

@@ -27,6 +27,7 @@ def length(v):
 
 
 def norm(v):
+    """Scale XYZ vectors to unit length."""
     if type(v) is np.ndarray and v.shape == (3,) and v.dtype == np.float64:
         x, y, z = v.tolist()
         return v / (sqrt((x * x + y * y) + z * z) + 1.0e-12)
@@ -34,16 +35,19 @@ def norm(v):
 
 
 def rx(a):
+    """Rotation matrix of a degrees about X. A positive angle tips the front, +Z, down."""
     c, s = cos(rad(a)), sin(rad(a))
     return A([[1.0, 0, 0], [0, c, -s], [0, s, c]])
 
 
 def ry(a):
+    """Rotation matrix of a degrees about Y. A positive angle turns the front, +Z, towards +X."""
     c, s = cos(rad(a)), sin(rad(a))
     return A([[c, 0, s], [0, 1.0, 0], [-s, 0, c]])
 
 
 def rz(a):
+    """Rotation matrix of a degrees about Z. A positive angle raises +X."""
     c, s = cos(rad(a)), sin(rad(a))
     return A([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
 
@@ -67,6 +71,7 @@ def cross(u, v):
 
 
 def align(y, ref=Z):
+    """Rotation matrix whose Y axis points along y and whose Z axis stays close to ref."""
     y = norm(y)
     if abs(y @ ref) > 0.99:
         ref = X
@@ -75,25 +80,30 @@ def align(y, ref=Z):
 
 
 def sat(x):
+    """Clip to 0 to 1."""
     return np.clip(x, 0, 1)
 
 
 def ease(x):
+    """Smooth start and stop as x goes from 0 to 1, held outside."""
     a = sat(x)
     return a * a * (3 - 2 * a)
 
 
 def mix(a, b, x):
+    """Blend from a at x = 0 to b at x = 1."""
     return A(a) * (1 - x) + A(b) * x
 
 
 def col(c):
+    """An RGB colour from a hex string without #, one grey level or three numbers from 0 to 1."""
     if isinstance(c, str):
         return np.array(list(bytes.fromhex(c))) / 255.0
     return np.array(c) * np.ones(3)
 
 
 def lit(c, v):
+    """A colour, v times as bright."""
     return col(c) * v
 
 
@@ -117,10 +127,12 @@ def normals(p, f, raw=None):
 
 
 def tri(q):
+    """Two triangles for each four-cornered face."""
     return np.vstack([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
 
 
 def uvquad(u=1, v=1):
+    """Map coordinates of one face, repeating the texture u times across and v times up."""
     return A([[0, 0], [u, 0], [u, v], [0, v]])
 
 
@@ -146,6 +158,8 @@ def _ring_uv(b, n, v):
 
 
 class Mesh:
+    """Painted triangles, gathered by texture. tex names the map, soft runs from flat faces at 0 to smooth ones at 1 and spec is the material tag."""
+
     def __init__(self):
         self.batches = defaultdict(list)
         self.rot = np.eye(3)
@@ -153,6 +167,7 @@ class Mesh:
 
     @contextmanager
     def at(self, pos=O, rot=None):
+        """A with block that draws everything inside it at pos, turned by rot. Blocks nest."""
         if rot is None:
             rot = np.eye(3)
         r, t = self.rot, self.pos
@@ -161,6 +176,7 @@ class Mesh:
         self.rot, self.pos = r, t
 
     def mesh(self, p, f, uv, c, tex="grain", soft=0.0, spec=0.0, n=None):
+        """Add triangles or four-cornered faces: points, faces, map coordinates for each point or corner, and one colour or one for each point."""
         p = A(p)
         f = A(f)
         uv = A(uv)
@@ -202,11 +218,13 @@ class Mesh:
         self.batches[tex].append(v.reshape(-1, 12))
 
     def quad(self, p, c, tex="grain", tile=(1, 1), ofs=(0, 0), spec=0, uv=None):
+        """Add one flat face from four corners, anticlockwise as seen from the front."""
         if uv is None:
             uv = uvquad(*tile) + ofs
         self.mesh(p, [[0, 1, 2, 3]], uv, c, tex, spec=spec)
 
     def box(self, center, size, c, tex="grain", scale=1, spec=0, ofs=(0, 0), rot=None):
+        """Add a box of a size around its centre. scale is texture repeats per metre."""
         d = A(size)
         p = (
             A([[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], [0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]) - 0.5
@@ -218,6 +236,7 @@ class Mesh:
         self.mesh(p + center, q, A([u[0], u[0], u[1], u[1], u[2], u[2]]) + ofs, c, tex, spec=spec)
 
     def rings(self, p, c, tex="grain", soft=0.4, spec=0, tile=(1, 1), ofs=(0, 0), v=None):
+        """Add a skin over stacked closed rings, given as rings by points by XYZ, with one colour or one for each ring."""
         b, n, _ = p.shape
         f = _ring_faces(b, n)
         uv = _ring_uv(b, n, None if v is None else tuple(v))
@@ -241,6 +260,7 @@ class Mesh:
         phase=0.0,
         power=1.0,
     ):
+        """Turn a profile of (height, radius) rows around the Y axis at base. A row can add a second radius for Z and an x, z shift, and power below 1 squares the outline."""
         a = np.arange(sides) * 2 * pi / sides + phase
         x, z = [np.sign(d) * np.abs(d) ** power for d in [np.sin(a), np.cos(a)]]
         p = []
@@ -252,6 +272,7 @@ class Mesh:
         self.rings(A(p) + base, c, tex, soft, spec, tile, ofs, v)
 
     def tube(self, pts, r, c, tex="grain", sides=8, soft=0.45, spec=0, tile=(1, 1), ref=Z, cap=True):
+        """Add a round tube along points, with one radius or one for each point. cap closes both ends."""
         pts = A(pts)
         r = np.broadcast_to(r, (len(pts),))
         dy = norm(np.diff(pts, axis=0))
@@ -272,6 +293,7 @@ class Mesh:
         self.rings(A(ring), c, tex, soft, spec, tile, v=v)
 
     def ball(self, p, r, c, tex="grain", sides=10, soft=0.75, spec=0):
+        """Add a ball around p, or an egg shape when r gives three radii."""
         x, y, z = np.ones(3) * r
         self.lathe(
             p,
@@ -284,6 +306,7 @@ class Mesh:
         )
 
     def pack(self):
+        """Join everything drawn so far into one vertex array for each texture."""
         return {k: np.concatenate(v) for k, v in self.batches.items()}
 
 
@@ -299,6 +322,7 @@ class Rigid(Mesh):
         self.parts.append(part)
 
     def draw(self, mesh):
+        """Add the prepared part to a mesh at the place that mesh is drawing at."""
         for part in self.parts:
             mesh._place(*part)
 
@@ -342,6 +366,7 @@ class Tubes:
         self.tips = A([n - 1 for _, n, _ in cells])
 
     def draw(self, m, lines, tex, soft, spec, tile):
+        """Add every tube to a mesh along this frame's centre lines."""
         delta = np.diff(lines, axis=1)
         unit = norm(delta)
         tangent = unit[:, self.prev] + unit[self.rows, self.next]

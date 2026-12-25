@@ -183,7 +183,7 @@ class HelpTopicTests(CornerTestCase):
         self.assertTrue(any(e['cmd'] == 'corner verify 14 --dry-run' for e in data['examples']))
         proc = self.run_cli('help', 'nosuch')
         self.assertEqual(proc.returncode, 2)
-        self.assertIn("unknown command 'nosuch'", proc.stdout)
+        self.assertIn("matches 'nosuch'", proc.stdout)
 
     def test_catalogue_lists_new_commands(self):
         proc = self.run_cli('help')

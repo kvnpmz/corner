@@ -428,15 +428,18 @@ class Studio(unittest.TestCase):
                                      pose=lambda k, f: {}, render=lambda f: Image.new("RGB", (720,1280)))
         self.craft.landmarks = lambda k, f, p: dict(centre=np.zeros(3), ray=np.array([0,0,1]),
                                                     eyes=[0,1], blink=0)
+        def early():
+            return screening.early(play, self.craft, screening.subtitles.Track([], []),
+                                   lambda frames: ((f, play.render(f)) for f in frames))
         self.craft.SIGHTS = [("G", [1,0,0], [1], 13)]
         with self.assertRaisesRegex(ValueError, "sightline error 90.00"):
-            screening.early(play, self.craft, screening.subtitles.Track([], []))
+            early()
         self.craft.SIGHTS = [("G", [0,0,1], [1], 13)]
         with patch.object(screening, "project", side_effect=ValueError("face outside view")):
-            with self.assertRaisesRegex(ValueError, "outside view"):
-                screening.early(play, self.craft, screening.subtitles.Track([], []))
+            with self.assertRaisesRegex(ValueError, "rail: G's eyes outside the picture on frames 0 to 11"):
+                early()
         with patch.object(screening, "project", return_value=(200,300)):
-            warning, = screening.early(play, self.craft, screening.subtitles.Track([], []))
+            warning, = early()
             self.assertRegex(warning, r"^G's eyes in rail: .+\. See corner direct \d+ rehearse [\d,]+$")
 
     def test_eye_and_pose_coverage(self):

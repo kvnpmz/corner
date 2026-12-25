@@ -1,6 +1,6 @@
 # Directing
 
-In this reference, "you" means the filmmaking agent. It covers the Corner commands you run, the files you write and the pieces you can reuse. Read [the order of work](#the-order-of-work) first, then look things up as you need them. [The rules](CONTRACT.md) say what must be true of every film, and [Making a good Corner film](FILMMAKING.md) is about making it good.
+In this reference, "you" means the filmmaking agent. It covers the Corner commands you run, the files you write and the pieces you can reuse. Read [the order of work](#the-order-of-work) first, then look things up as you need them. `corner help` with any words searches these guides, the shared engine and earlier films. [The rules](CONTRACT.md) say what must be true of every film, and [Making a good Corner film](FILMMAKING.md) is about making it good.
 
 N stands for the episode number the owner chose. Run every command from the project folder, with the workspace tools first on your path.
 
@@ -39,11 +39,11 @@ This is the usual order, not a one-way street. Test a risky moment before the sc
 
 After a change to a line, record and lock it again with `voices`, `takes` and `approve`. After a change to the scene, set or sound, preview the shot you touched. Then use `corner prepare N --candidate` for the next review movie. This command commits only your episode's own files and needs an early cut to exist first. Between Corner's automatic checks and `gate`, review the movie yourself, record your findings and finish the card as described in [the rules](CONTRACT.md#before-the-owner-sees-a-movie). After `gate` passes, show the owner the movie and stop. Follow [the release steps](CONTRACT.md#release) only after the owner explicitly approves that movie in chat, naming its full SHA-256.
 
-**Long jobs.** A command waits up to four minutes and then reports `state=running`. Run exactly the same command again to keep waiting. The work carries on in between and never starts twice. If your own tools stop a command sooner than that, add `--wait 120` or `--detach`. There's no need to poll with `sleep` or read the logs.
+**Long jobs.** One wait is enough. The command says when each stage begins and how long the rest should take, and it returns as soon as the job is over or after four minutes. So give your own tool the longest wait it has, and don't add a timer, a `sleep` or a look at the log. Nobody needs an update while nothing has changed. If a wait ends early, the job carries on, and exactly the same command joins it again. With `--until movie`, the wait ends when the new movie is written, and you can look at it while it's being checked. If you see a mistake, `corner stop N` ends the job so you can fix it right away.
 
 **Results.** The last line always starts with `RESULT` and says `ok`, `fail`, `refused` or `error`. The `NEXT` line above it names the next step. If a failure happened on certain frames, its `look:` line is the command that shows them. Exit code 0 is fine, 1 means something you built or checked failed, 2 means the command was mistyped, 3 means a safeguard refused and 4 means something is missing on this computer. `corner help COMMAND` shows examples, and `--json` gives the full details of any command.
 
-**Losing your place.** `corner status N` says where the episode stands, what comes next and whether that is up to you or the owner. `--resume` adds the files, shot names, flagged lines and your latest notes, for a session that was interrupted.
+**Losing your place.** `corner status N` says where the episode stands, what comes next and whether that is up to you or the owner. After an interruption or a shortened conversation, run `corner status N --resume` and go on from there. It prints the brief's Fixed list, the locked lines and shots with their frames, the files you changed since the last cut, open warnings and your latest notes, so you don't have to read the brief or the guides again.
 
 ## Files
 
@@ -81,7 +81,16 @@ If your session runs as root, files you write belong to root until the next Corn
 
 At release, Corner moves the folder to the archive and sets the scratch files aside in `discard/corner/partN/`. These include everything in `work/`, the posed models in `checks/poses/`, Python's caches and extra copies of the finished movie. If something in `work/` is worth keeping, such as the first early cut, copy it into `checks/` before the release. If a folder in `checks/` is over 50 MB, `gate` says so. Move trials nobody needs later to `work/`.
 
-`REPO_MAP.txt` in the project folder lists the functions all films share. `python3 -B repo_map.py N` prints that list with your own film's functions and line numbers added, and `corner inspect engine/FILE.py --symbol NAME` prints one function. Use them to look something up, not as reading.
+**Looking something up.** `corner help` answers in one step what you would otherwise search files for.
+
+| To find | Run |
+|---|---|
+| what exists for something, in the guides, the engine and earlier films | `corner help carry a tray` |
+| everything a shared module offers, a line each | `corner help hands` |
+| one function, with films that call it | `corner help hands.touching` |
+| one section of a guide | `corner help "Extra checks"` |
+
+`REPO_MAP.txt` in the project folder lists the names of all shared functions. `python3 -B repo_map.py N` adds your own film's functions with their line numbers.
 
 ## Script and voices
 
@@ -326,7 +335,7 @@ A layer is a dictionary with `mesh` (a packed `Mesh`) or `draws` (already upload
 
 **Light and materials.** Surfaces use the painted look in `engine/light.glsl`. To light a place your own way or paint new materials, add to the `episode` function. It handles material numbers of 10 and above or −10 and below, and a surface gets its number from `spec` when you draw it. [Part 22's `window.glsl`](../archive/corner/part22/window.glsl) lights three rooms this way.
 
-**Before the sound exists**, `corner direct N compile` and then `corner direct N rehearse 0,14,55` draw up to twelve frames so you can judge a pose or a camera.
+**After any edit**, `corner direct N rehearse 0,14,55` draws the scene from your files as they are at that moment. It needs locked takes, but no mix and no compile, and it runs beside a build. `corner direct N trial` then checks eyelines, faces, contacts and your own `craft.check` in seconds, and lists every problem at once.
 
 The final movie needs at least three drawing processes. If the workers don't start, look for a graphics call or a thread that runs on import.
 
@@ -355,6 +364,7 @@ def design(session):
 
 * `session.add(stem, samples, line=, frame=, offset=, db=, pan=, fade=)` places a mono sound. With `line`, time counts from the start of that line. Without it, time counts from the start of the film. `frame` and `offset` add frames and samples.
 * The stems are `dialogue`, `atmosphere`, `foley` and `music`. Only voices go in `dialogue`. Put echoes and tails in `atmosphere`.
+* The owner's music stays in `audio/music/`. Read it from there, as in `sound.raw("audio/music/neon_drive_bed.wav")`, without copying it into your episode. Corner notes which file the film uses.
 * `session.events` holds the lines, `session.times` their start in seconds and `session.stems` the raw stereo arrays.
 * Optional functions: `levels(event)` changes a line's `db`, `pan` or `fade`, `process(event, x)` treats its sound without changing its length, and `reflection(session, event, x)` adds the room's answer to it. `GAIN` sets the level going into the final limiter.
 
@@ -365,13 +375,15 @@ The finished mix must land between −16.5 and −13.8 LUFS with peaks no higher
 | To see | Use |
 |---|---|
 | one shot or gesture, moving, with sound | `corner direct N preview ID` |
-| a few still frames before the mix exists | `corner direct N rehearse 0,14,55` |
+| any frames of the scene as it is now | `corner direct N rehearse 0,14,40:80:10,table` |
+| the same frames through another camera | add `--lens X,Y,Z,X,Y,Z,FOV`, once for each camera to try |
+| where eyes, hands and props are, and who looks at whom | `corner direct N where 14,55` |
 | the whole film early | `corner build N workprint` |
 | every shot at a glance | `corner review N --overview --sheet` |
 | the frames of one shot | `corner review N --shot ID --sheet` |
 | any run of frames, last one excluded | `corner review N --frames 90:111:2 --sheet` |
 | one frame at full size | `corner review N --frame 105` |
-| a detail | add `--crop X,Y,WIDTH,HEIGHT` to `--shot` or `--frames` |
+| a detail | add `--crop X,Y,WIDTH,HEIGHT` to `rehearse`, `--shot` or `--frames` |
 | the fastest and slowest movement | `corner review N --motion --sheet` |
 | trembling and flicker | `corner review N --jitter --sheet` |
 | what changed since the last review movie | `corner review N --changes --compare previous --sheet` |
@@ -380,7 +392,9 @@ The finished mix must land between −16.5 and −13.8 LUFS with peaks no higher
 
 The early cut is 360 pixels wide, without smoothing. Judge story, timing, staging and sound on it. Judge faces, hands, small props and anything the audience must read at full size.
 
-A sheet holds twelve frames, and `--page 2` shows the next twelve. It can't show movement, so for a gesture that matters look at consecutive frames too.
+Frames can be numbers, ranges and the IDs of shots, mixed as you like. A sheet holds up to sixteen, and `--page 2` shows the next sixteen of a movie. It is never larger than about 720 by 1280 pixels, because every picture you open stays in your conversation and is paid for again at each step. So one frame is shown at full size, four at half size and sixteen small. Choose few frames when you need detail, and `--wide` only when that isn't enough. A sheet can't show movement, so for a gesture that matters look at consecutive frames too.
+
+`corner direct N where 14,55 --on M` prints metres and pixels, so there's no need to write a program for that. `--at X,Y,Z` adds a point: where it falls in the picture, and by how many degrees each person looks past it. `--bone foot.L` adds a joint.
 
 The review packet, `checks/review-packet.md`, puts everything Corner measured on the review movie on one page. It says whose eyes, lips, feet and props Corner checked and on which frames, what the automatic checks didn't cover, and how each earlier problem ended. Read the part about what wasn't checked before you call a problem solved. `corner evidence N --packet` writes the packet again. `corner evidence N --check-audio` prints the measured loudness, peaks and sync. `corner ratchet N` compares the review movie with a released film and says which one it chose. Neither command says whether the film is good.
 
@@ -420,7 +434,7 @@ corner review N --line moved --ask "Which word is hardest to make out?"
 
 **What you may send.** Only sound that Corner made. Clips from a finished film, an episode's folder, an archived episode or the saved voices need nothing extra, and reference footage is always refused. The command can't tell who made anything else, such as a test line in `/tmp` or a file in `media/`. Add `--ours` if Corner made it, and never for anybody else's sound. Each command says how much it is about to send, and no build or check ever sends anything.
 
-**What Corner keeps.** Corner records every question about your film against the exact file you asked about. Under "What the listener said", the review packet lists new and saved answers about the review movie, questions left open, times the listener was unavailable and lines you didn't ask about by name. An answer about an earlier cut doesn't carry over, so ask about the review movie too. Corner updates the packet, so you can still do that after `gate`.
+**What Corner keeps.** Corner records every question about your film against the exact file you asked about. Under "What the listener said", the review packet lists new and saved answers about the review movie, questions left open, times the listener was unavailable and lines you didn't ask about by name. An answer about an earlier cut carries over only when the new cut's sound is exactly the same, and the packet says so. If the sound changed, ask about the review movie too. Corner updates the packet, so you can still do that after `gate`.
 
 **The meters** (`corner evidence N --check-audio`) prove loudness, headroom and sync, and nothing about how it sounds.
 
@@ -469,7 +483,7 @@ The title, `Story`, `Cast`, `Wardrobe` and `Ending` are required. Add up to four
 
 ## Ready-made pieces
 
-These live in `engine/` and are safe to use from any episode. Read the few lines at the top of a module for its details.
+These live in `engine/` and are safe to use from any episode. `corner help pink_coupe` prints what a module says about itself and everything in it.
 
 | Piece | How to use it |
 |---|---|

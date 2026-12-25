@@ -23,6 +23,7 @@ LINGER, READING, SHORTEST, LONGEST, AFTER_CUT, BLINK = 8, 18, 24, 45, 12, 3
 PAUSE = 0.25
 LETTERS, OUTLINE = (255, 255, 255), (14, 11, 10)
 SENTENCE, CLAUSE = re.compile(r'[.!?…]["”’)]*$'), re.compile(r'[,;:—–]["”’)]*$')
+DASH = re.compile(r"[‒–—―]|(?<!\w)-|-(?!\w)")
 JOINING = set("and but or so because that when while if than then who which where to for in on at of with from".split())
 
 
@@ -217,6 +218,8 @@ def compose(events, shots, frames, chosen, recording):
     for e in events:
         missing = sorted({c for c in e["text"] if not drawable(c)})
         require(not missing, f"subtitles {e['id']}", f"the font cannot draw {' '.join(missing)}")
+        require(not DASH.search(e["text"]), f"subtitles {e['id']}",
+                "take out the dash, start a new subtitle at the pause or use other punctuation")
         split = parts(e, chosen.get(e["id"]), recording)
         begin = [int(e["startSample"] + at * 48000) // STEP for _, at in split]
         after = min((o["start"] for o in events if o["startSample"] >= e["endSample"]), default=frames)

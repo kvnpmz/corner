@@ -190,17 +190,6 @@ def render_job(ctx, n, kind, job, log_path, attached):
                   extra_fields=fields + [('failed', where)], data={'verify': report})
 
 
-def _progress(result):
-    report = read_report(result.log)
-    if not report:
-        return
-    running = next((s for s in report.get('steps', []) if s.get('status') == 'running'), None)
-    done = sum(1 for s in report.get('steps', []) if s.get('status') in ('pass', 'skip'))
-    if running:
-        result.summary.insert(1, f"progress {done}/{report.get('total')}: "
-                                 f"{running['group']}/{running['name']} running")
-
-
 def run(args, ctx):
     n = args.episode
     if args.full and args.only:
@@ -223,8 +212,4 @@ def run(args, ctx):
     if args.changed:
         command.append('--changed')
         mode = 'changed:' + mode
-    result = run_job_command(ctx, n, NAME, mode, command, args.wait,
-                             detach=args.detach, render=render_job)
-    if any(key == 'state' and value == 'running' for key, value in result.extra_fields):
-        _progress(result)
-    return result
+    return run_job_command(ctx, n, NAME, mode, command, args.wait, detach=args.detach, render=render_job)

@@ -194,6 +194,25 @@ class ListeningPage(CornerTestCase):
                       ('--overview', '--ask', 'What?')):
             self.assertEqual(self.run_cli('review', 14, *wrong).returncode, 2, wrong)
 
+    def test_answers_stay_while_the_sound_is_exactly_the_same(self):
+        part, movie, *_ = self.film()
+        self.fake_codex(text='It sinks at the end.')
+        self.assertEqual(self.run_cli('review', 14, '--line', 'song', '--ask', 'Does it drift?').returncode, 0)
+
+        def cut(name, *audio):
+            path = part/name
+            subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=red:s=64x64:r=30:d=1', *audio,
+                            '-map', '0:v', '-map', '1:a', '-threads', '1', '-y', str(path)], check=True)
+            sha = episode.sha(path)
+            found = hearing.about(part, sha, ['what', 'song'], hearing.sound(path))
+            return [hearing.describe(row, sha) for row in found['rows']], found['never']
+
+        self.assertEqual(cut('picture.mp4', '-i', str(movie), '-c:a', 'copy'), ([
+            'song: "Does it drift?" It sinks at the end (new answer, about an earlier cut with exactly this sound).'], ['what']))
+        other = ['-f', 'lavfi', '-i', 'sine=sample_rate=48000:frequency=500:duration=1', '-ac', '2']
+        self.assertEqual(cut('sound.mp4', *other), ([], ['what', 'song']))
+        self.assertIsNone(hearing.sound(part/'performance.json'))
+
     def test_checked_audio_clips_and_guards(self):
         part, path, sha, report, row, data = self.film()
         _, plan = self.run_json('review', 14, '--speech', '--dry-run')
