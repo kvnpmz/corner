@@ -28,9 +28,9 @@ They are partners, so Gus isn't Marv's boss.
 - Establish the premise quickly, preferably within the first 10–15 seconds.
 - Gradually escalate the absurdity through back-and-forth dialogue.
 - Include multiple funny exchanges throughout the episode, rather than saving all the comedy for the ending.
-- Ideally, Marv delivers a memorable, ridiculous rhyming punchline toward the end.
+- The episode should normally culminate in Marv's rhyme, a signature of the series: a catchy, ridiculous punchline connected to the premise, often about gooning, cranking it, jacking it or something just as suggestive.
 - Gus can deliver one final deadpan response before cutting to black.
-- Rhymes should sound natural, catchy, and quotable rather than forced.
+- Rhymes should sound natural, original, catchy, and quotable rather than forced or recycled. End another way only when that is genuinely funnier.
 
 ## Examples of humor I like
 
@@ -67,9 +67,12 @@ Marv: Whatever's left on your credit card.
 
 ## Examples of rhyming punchlines I like
 
+These include the ones from Parts 29 to 31, which are favorites of mine. Write new ones.
+
 - "Boss makes a dollar, I make a dime. That's why I crank it on company time."
 - "The rich get richer, the poor stay poor. That's why I goon from nine to four."
 - "Some men need sunshine, some men need the moon. All I need is a quiet afternoon to goon."
+- "The sun is bright, the stars align. The Goon Intelligence Agency is officially mine."
 
 ## Things that come back
 

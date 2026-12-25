@@ -59,6 +59,8 @@ Look at the first two seconds on their own, at phone size, with and without soun
 
 ### Endings
 
+**A film normally ends on Marv's rhyme.** It is a signature of the series, and the owner loved the ones in Parts 29 to 31. Make it catchy and ridiculous, grow it out of the film's premise and let it be suggestive, often about gooning, cranking it or jacking it. It should sound like speech, neither forced nor borrowed from an earlier film. Gus may answer it dry. Improve a weak rhyme, or write one where the script has none, unless something else is genuinely funnier.
+
 The ending is the last thing that changes. It can turn the meaning of what the audience has seen, or rest on a look, a sound, or something a character decides not to do. Cut when it has landed.
 
 * "Good. Don't let us get away." turns a failed surveillance job into a plan. The first version of "Keep Your Distance" ended on a quiet step, and the owner found it weird. One line fixed it.

@@ -21,11 +21,11 @@ After that, keep asking one question at a time.
 
 You have enough when you could tell the whole story to a friend, ending included, and you know which parts the owner cares about most. There is no set number of questions. Silence is not an answer.
 
-Every film stands alone. Don't look for something to continue from an earlier one.
+Every film stands alone. Don't look for something to continue from an earlier one. The ending is normally a rhyme from Marv.
 
 ## A draft script
 
-The owner skimmed and liked it. It is a starting point, so develop it together in the interview, big improvements included. Keep the premise, characters and any wishes noted with it unless the owner agrees otherwise. Put the new lines under Flexible, and under Fixed only what the owner locks.
+The script is a starting point, so develop it together in the interview, big improvements included. Keep the premise, characters and any wishes noted with it unless the owner agrees otherwise. Put the new lines under Flexible, and under Fixed only what the owner locks.
 
 ## The brief
 
