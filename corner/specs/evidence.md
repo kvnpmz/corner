@@ -6,7 +6,7 @@ This update covers the five commits from `b935fbf` (exclusive) through `7230f8ae
 
 | Commit | Material reviewed |
 |---|---|
-| `e45583e` | Scene and word resolution, poses, contacts, gaze, directing commands, guide, [four study overlays](../test/virtual_crew/README.md) and tests |
+| `e45583e` | Scene and word resolution, poses, contacts, gaze, directing commands, guide, [four study overlays](../../test/virtual_crew/README.md) and tests |
 | `080e38b` | Measurement retention, shared brief replacement checks, brief history wording and corrected verification flags |
 | `90e02a6` | Source ID translation, durable checks, rehearsal, guides and prior updates to this specification |
 | `20d6644` | Tracked production and filmmaking audits. Both describe earlier workloads |
@@ -20,18 +20,18 @@ git ls-files -co --exclude-standard -z -- corner/engine corner/kit/glb.py tools/
 
 Observed `dc3e9d135a9ff5b82081743d2847978eefd093effb5f2f2c24af300ec9ac99ed`.
 
-Product intent still comes from the [contract](../corner/CONTRACT.md), [planning rules](../corner/PLAN_NEXT.md), [directing guide](../corner/DIRECTING.md) and owner decisions. The [maintenance guide](../corner/MAINTENANCE.md) distinguishes private study work from delivery. No production, archive or released record was changed. No GPU film rebuild, real voice generation or remote listening, independent backup restore, creative assessment or benchmark replay was performed in this update.
+Product intent still comes from the [contract](../CONTRACT.md), [planning rules](../PLAN_NEXT.md), [directing guide](../DIRECTING.md) and owner decisions. The [maintenance guide](../MAINTENANCE.md) distinguishes private study work from delivery. No production, archive or released record was changed. No GPU film rebuild, real voice generation or remote listening, independent backup restore, creative assessment or benchmark replay was performed in this update.
 
 
 ## Checks run
 
-The workspace Python reported 3.14.10. The following are results for this session. The test counts are separate from scenario counts. Fixture tests include temporary projects, injected failures, subprocesses, test doubles and synthetic media. Listener tests use a [fake local service](../tools/corner/tests/fixtures/fake_codex.py) even when printing the transmission notice.
+The workspace Python reported 3.14.10. The following are results for this session. The test counts are separate from scenario counts. Fixture tests include temporary projects, injected failures, subprocesses, test doubles and synthetic media. Listener tests use a [fake local service](../../tools/corner/tests/fixtures/fake_codex.py) even when printing the transmission notice.
 
 | Suite | Observed outcome | Interpretation |
 |---|---|---|
-| [Corner](../tools/corner/tests/) | 467 passed, 448.150 s | Single discovery including resume, cue, CLI, measurement, planning and historical source tests |
-| [Release](../tools/corner/release/tests/) | 41 passed, 127.050 s | Disposable Git and synthetic candidates, including interruption and concurrency |
-| [Scene checker](../tools/test_video_check.py) and [constraints](../tools/test_video_constraints.py) | 33 passed, 57.070 s | Includes generated cases, cache and replay, clock and hook tests |
+| [Corner](../../tools/corner/tests/) | 467 passed, 448.150 s | Single discovery including resume, cue, CLI, measurement, planning and historical source tests |
+| [Release](../../tools/corner/release/tests/) | 41 passed, 127.050 s | Disposable Git and synthetic candidates, including interruption and concurrency |
+| [Scene checker](../../tools/test_video_check.py) and [constraints](../../tools/test_video_constraints.py) | 33 passed, 57.070 s | Includes generated cases, cache and replay, clock and hook tests |
 | Workspace file and link tools | 191 passed, 1 skipped out of 192 | This temporary filesystem could not share blocks. I confirmed the real-kernel refusal passed and the sharing case skipped |
 | Recall and monitor | 15 and 30 passed | The monitor emitted resource warnings for unclosed SQLite connections and a file. This run does not establish a production leak |
 | Lock-in transactions and Sculta checker | 13 and 18 passed | Historical migration safety fixtures and offline model checker tests |
@@ -39,9 +39,9 @@ The workspace Python reported 3.14.10. The following are results for this sessio
 
 **808 passed and one skipped across 809 distinct test cases.** The counts include each discovered test once. The focused filesystem diagnostic and read-only probes below add no cases to this total. One Corner process ran alongside the other suites in sequence. These times describe the run on a shared host. Do not use them as performance comparisons.
 
-All 50 added test methods are linked from the features. There are 42 in [test_crew](../tools/corner/tests/test_crew.py), two in [test_direct](../tools/corner/tests/test_direct.py), two in [test_movie](../tools/corner/tests/test_movie.py), one in [test_planning](../tools/corner/tests/test_planning.py) and three in [test_sources](../tools/corner/tests/test_sources.py). The existing resume case is now in the normal discovery count.
+All 50 added test methods are linked from the features. There are 42 in [test_crew](../../tools/corner/tests/test_crew.py), two in [test_direct](../../tools/corner/tests/test_direct.py), two in [test_movie](../../tools/corner/tests/test_movie.py), one in [test_planning](../../tools/corner/tests/test_planning.py) and three in [test_sources](../../tools/corner/tests/test_sources.py). The existing resume case is now in the normal discovery count.
 
-Run the following from `/workspace`. Sequential execution is sufficient. Respect [host guidance](../corner/MAINTENANCE.md#before-you-change-anything-shared) on concurrent tests.
+Run the following from `/workspace`. Sequential execution is sufficient. Respect [host guidance](../MAINTENANCE.md#before-you-change-anything-shared) on concurrent tests.
 
 
 ```sh
@@ -63,7 +63,7 @@ venv/bin/python3 -B tools/sculta-check/tests/run_tests.py
 
 ## Delivered movies
 
-I independently verified the size and SHA-256 of all 13 local movies from Parts 16–28 against their records. Part 16 has no approval commit field. The nine approval records for Parts 17–25 resolved through [commits.json](../corner/history/commits.json). They use eight distinct source commits because Parts 20 and 21 share one. Parts 26–28 resolved directly. The following check bypasses the production lookup and proof reader. It also verifies the ten manifest hashes and all **1,201 Git-backed file entries** from those manifests. Counts are per manifest and can include the same file across films.
+I independently verified the size and SHA-256 of all 13 local movies from Parts 16–28 against their records. Part 16 has no approval commit field. The nine approval records for Parts 17–25 resolved through [commits.json](../history/commits.json). They use eight distinct source commits because Parts 20 and 21 share one. Parts 26–28 resolved directly. The following check bypasses the production lookup and proof reader. It also verifies the ten manifest hashes and all **1,201 Git-backed file entries** from those manifests. Counts are per manifest and can include the same file across films.
 
 ```sh
 venv/bin/python3 -B -c '
@@ -106,10 +106,10 @@ The current `evidence --check-archive` command verified 5,373 durable entries ac
 | Durable entries verified by CLI | 565 | 603 | 387 | 451 | 678 | 1072 | 524 | 350 | 443 | 300 |
 | Git entries checked independently | 117 | 128 | 116 | 109 | 111 | 109 | 148 | 125 | 126 | 112 |
 
-The [maintenance account](../corner/MAINTENANCE.md#rebuilding-an-old-film) reports byte-identical historical renders for 19–25. It discusses a checker incompatibility and encoder thread counts. Those results are historical evidence. Verifying source bytes here did not rerun those renders or establish a new release pass.
+The [maintenance account](../MAINTENANCE.md#rebuilding-an-old-film) reports byte-identical historical renders for 19–25. It discusses a checker incompatibility and encoder thread counts. Those results are historical evidence. Verifying source bytes here did not rerun those renders or establish a new release pass.
 
 
-For [Part 28](../corner/films/part28.checks.json), FFprobe independently counted 1568 H.264 High pictures at 720 × 1280, yuv420p, BT.709 and 30/1 fps. It found 48 kHz AAC-LC stereo. Video duration was 52.266667 seconds, audio 52.266000. The master was 18,500,276 bytes with SHA-256 `496bf7011d3b9e49381d01bcbb852babef18c4d11d09f419945fef9667444a21`. The record reports 27 shots, 16 spoken lines, 2,508,800 mix samples per channel, −14.9 LUFS, −3.7 dBTP and zero measured delay in all three windows. I read the mix measurements from the record. I did not repeat the listening or loudness test.
+For [Part 28](../films/part28.checks.json), FFprobe independently counted 1568 H.264 High pictures at 720 × 1280, yuv420p, BT.709 and 30/1 fps. It found 48 kHz AAC-LC stereo. Video duration was 52.266667 seconds, audio 52.266000. The master was 18,500,276 bytes with SHA-256 `496bf7011d3b9e49381d01bcbb852babef18c4d11d09f419945fef9667444a21`. The record reports 27 shots, 16 spoken lines, 2,508,800 mix samples per channel, −14.9 LUFS, −3.7 dBTP and zero measured delay in all three windows. I read the mix measurements from the record. I did not repeat the listening or loudness test.
 
 ```sh
 ffprobe -v error -count_frames -show_entries stream=codec_name,profile,width,height,pix_fmt,color_space,r_frame_rate,sample_rate,channels,duration,nb_read_frames -of compact corner/films/part28.mp4
@@ -134,14 +134,14 @@ ffprobe -v error -count_frames -show_entries stream=codec_name,profile,width,hei
 
 ## Cue probes
 
-**Study overlays.** I read the four [rehearsal scenes](../test/virtual_crew/README.md) with the archived performance events. All 219 actions resolved, including 67 with `until`. The check compared durations, re-read shot and cue anchors, checked `until` separately and round-tripped the board and beats through JSON. It uses today's resolver and local voice files where an unmeasured word requires one. It does not load the full staging, validate the drawn poses or render a movie.
+**Study overlays.** I read the four [rehearsal scenes](../../test/virtual_crew/README.md) with the archived performance events. All 219 actions resolved, including 67 with `until`. The check compared durations, re-read shot and cue anchors, checked `until` separately and round-tripped the board and beats through JSON. It uses today's resolver and local voice files where an unmeasured word requires one. It does not load the full staging, validate the drawn poses or render a movie.
 
 | Overlay | Frames | Actions | With `until` | Example |
 |---|---:|---:|---:|---|
-| [25](../test/virtual_crew/part25/cues.json) | 1530 | 8 | 3 | A walk carrying a cake in a partly rewritten scene |
-| [26](../test/virtual_crew/part26/cues.json) | 1533 | 67 | 26 | Cases, hinges, bend and a handoff to Python for driving |
-| [27](../test/virtual_crew/part27/cues.json) | 1584 | 50 | 15 | Named moments and a pocketed phone |
-| [28](../test/virtual_crew/part28/cues.json) | 1568 | 94 | 23 | A dish, forks, moving gaze and repeated words |
+| [25](../../test/virtual_crew/part25/cues.json) | 1530 | 8 | 3 | A walk carrying a cake in a partly rewritten scene |
+| [26](../../test/virtual_crew/part26/cues.json) | 1533 | 67 | 26 | Cases, hinges, bend and a handoff to Python for driving |
+| [27](../../test/virtual_crew/part27/cues.json) | 1584 | 50 | 15 | Named moments and a pocketed phone |
+| [28](../../test/virtual_crew/part28/cues.json) | 1568 | 94 | 23 | A dish, forks, moving gaze and repeated words |
 
 ```sh
 (
@@ -231,7 +231,7 @@ for folder in folders:
             if isinstance(item, ast.FunctionDef):
                 tests.add(path.stem + "." + item.name)
 seen, counts, refs, total = set(), Counter(), set(), 0
-for path in sorted(Path("specs/features").glob("*.feature")):
+for path in sorted(Path("corner/specs/features").glob("*.feature")):
     data = path.read_text()
     doc = Parser().parse(data)
     doc["uri"] = str(path)
@@ -263,9 +263,9 @@ for path in Path("tools/corner/tests").glob("test_*.py"):
 assert not added - refs, added - refs
 print(len(added), "new test methods referenced since b935fbf")
 print(len(seen), "scenarios", total, "examples", len(refs), "test references", counts)'
-venv/bin/python3 -B tools/check_links.py specs
+venv/bin/python3 -B tools/check_links.py corner/specs
 ```
 
 ## Performance evidence still to reproduce
 
-The [production audit](../corner/benchmarks/AUDIT-26-28.md) and [filmmaking audit](../corner/benchmarks/FILMMAKING-AUDIT-19-28.md) are tracked as of `20d6644`. They document earlier polling, manual staging and verification costs. The [efficiency report](../corner/benchmarks/EFFICIENCY-26-28.md) reports paired Part 28 replay times of 207 to 144 seconds for one shot change and 222 to 148 seconds for an added line, with matching encoded bytes. Its estimates of agent savings and the [cue study's](../test/virtual_crew/README.md) code counts have different baselines. Neither establishes today's elapsed time, agent effort or perceived quality. See [benchmark guidance](../corner/benchmarks/BENCHMARKS.md) and the [comparison plan](verification.md#performance-and-agent-work).
+The [production audit](../benchmarks/AUDIT-26-28.md) and [filmmaking audit](../benchmarks/FILMMAKING-AUDIT-19-28.md) are tracked as of `20d6644`. They document earlier polling, manual staging and verification costs. The [efficiency report](../benchmarks/EFFICIENCY-26-28.md) reports paired Part 28 replay times of 207 to 144 seconds for one shot change and 222 to 148 seconds for an added line, with matching encoded bytes. Its estimates of agent savings and the [cue study's](../../test/virtual_crew/README.md) code counts have different baselines. Neither establishes today's elapsed time, agent effort or perceived quality. See [benchmark guidance](../benchmarks/BENCHMARKS.md) and the [comparison plan](verification.md#performance-and-agent-work).
