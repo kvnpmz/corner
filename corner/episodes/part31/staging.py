@@ -8,10 +8,7 @@ from model import Mesh, ry, rx, rz
 
 palette=men
 def fit(k,man):
-    man.design.update(crown=None, tie=None, cuffs=None)
-    man.design["maps"] = dict(man.design["maps"], coat="cloth", band="rib")
-    man.design["band"] = dict(colour="0c5735" if k=="M" else "961a23", tile=(3,.75))
-    man.bind = dict(man.bind, key="noPlans")
+    needlework.fit(k, man)
     if k=="G":
         man.design["hand"]="b97049"
 
@@ -120,7 +117,7 @@ def stage(width,samples):
     scope=look.Look(width,samples=samples,samplers=coupe.SAMPLERS,episode=src,once=samples==4)
     coupe.upload(scope)
     men.upload(scope)
-    scope.map("noPlans", needlework.jersey())
+    needlework.upload(scope)
     marv_pistol.upload(scope)
     scope.map('schedule',paper_map())
     street.textures(scope)
@@ -149,7 +146,7 @@ def prepare(f,batch_type=Mesh):
     for k in play.cut[f]['visible']:
         p,m=play.person(k,f,batch_type)
         desk['marvHand' if k=='M' else 'gusHand']=.56*p['P']['wrist.R']+.44*p['P']['finger2-2.R']
-        layers.append(dict(mesh=m.pack(),bind=play.cast[k].bind,uniforms=dict(cabin=2,artist='MG'.index(k),anchor=p['S'],speech=float(p['talk']))))
+        layers.append(dict(mesh=needlework.clothes(k,p,m),bind=play.cast[k].bind,uniforms=dict(cabin=2,artist='MG'.index(k),anchor=p['S'],speech=float(p['talk']))))
     return layers
 
 def draw(f,layers,*,readback=None):

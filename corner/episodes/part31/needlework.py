@@ -1,23 +1,41 @@
-"""The two No Plans Today shirts from Part 28."""
+"""Part 26's NO PLANS TODAY shirts, fitted to the seated pair."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import art
+from ensemble import formal, men, suit
 
-def lettering(text, w, h):
-    face="engine/fonts/Inter-Bold.ttf"
-    font=ImageFont.truetype(face,148)
-    x,y,r,b=font.getbbox(text)
-    layer=Image.new("L",(r-x,b-y))
-    ImageDraw.Draw(layer).text((-x,-y),text,font=font,fill=255)
-    return np.asarray(layer.resize((w,h),Image.Resampling.LANCZOS))/255.
 
-def jersey():
-    im=np.zeros((768,768))
-    im[294:364,189:579]=lettering("no plans",390,70)
-    im[381:466,246:522]=lettering("today",276,85)
-    # Small six point crystals on either side of today.
-    y,x=np.mgrid[:768,:768]
-    for xc in (210,558):
-        for a in np.arange(3)*np.pi/3:
-            u,v=(x-xc)*np.cos(a)+(y-414)*np.sin(a),(y-414)*np.cos(a)-(x-xc)*np.sin(a)
-            im[(abs(u)<3.5)&(abs(v)<25)]=1
-    return np.repeat(im[:,:,None],3,axis=-1)
+def fit(k, man):
+    man.design.update(crown=None, tie=None, ring=False)
+    band, cuff = ('262231', '20202c') if k == 'M' else ('f3ecde', 'f8eee2')
+    man.design['band'] = dict(man.design['band'], colour=band)
+    man.design['cuffs'] = suit.cuffs(cuff)
+    if k == 'M':
+        # Marv keeps his Part 31 trousers. Only his shirt uses the Part 26 weave.
+        man.bind = dict(man.bind, cloth='shirtWeave')
+
+
+def upload(scope):
+    scope.map('shirtWeave', suit.weave(formal.DUTY, art.Painter(men.SEED['M'])))
+    font = ImageFont.truetype('/usr/share/fonts/TTF/DejaVuSerif-Bold.ttf', 118)
+    for k in 'MG':
+        bg, fg = ('1e1d29', 'fff4dc') if k == 'M' else ('fffbf0', '2c2230')
+        image = Image.new('RGB', (768, 384), '#' + bg)
+        ImageDraw.Draw(image).multiline_text(
+            (384, 191), 'NO PLANS\nTODAY', font=font, anchor='mm',
+            align='center', spacing=14, fill='#' + fg)
+        scope.plain('jersey' + k, np.asarray(image))
+
+
+def clothes(k, pose, mesh):
+    pack = mesh.pack()
+    front = pack.pop(k + 'front')
+    local = (front[:, :3] - pose['S']) @ pose['C']
+    # Fit the two lines between the sleeve creases and above the bottom of the push in.
+    front[:, 6:8] = local[:, :2] / [.230, .115] + [.5, 1.05]
+    # Keep the print on the front when a sleeve crosses the chest.
+    front[:, 8] = np.where(front[:, 11] < 17.2, local[:, 2] - .074, -.08)
+    front[:, 9] = local[:, 1]
+    front[:, 11] = -23
+    pack['jersey' + k] = front
+    return pack

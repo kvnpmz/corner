@@ -14,6 +14,16 @@ float shade(vec3 p){
     return (1.-smoothstep(-.44,.28,sin(6.9*x+.2)))*awning;
 }
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
+    if(id==-23){
+        vec3 ink=texture(tex,clamp(uv,.003,.997)).rgb;
+        vec3 base=artist==0?vec3(.112,.108,.134):vec3(.948,.947,.916);
+        float patch=step(.0,col.x);
+        float weave=mapAt(cloth,col.xy*2.3).r;
+        float folds=.976+.042*cos(uv.y*36.+cos(uv.x*4.)*4.)+.016*sin(uv.y*115.+uv.x*12.);
+        c=mix(base,ink,patch)*(.64+.36*weave)*folds*clamp(col.z,.46,1.15);
+        c*=(artist==0?1.16:1.13);
+        return 2;
+    }
     if(id<=-10){
         vec3 q=pos+vec3(0,0,travel);
         float k=max(0.,dot(n,normalize(vec3(-.64,.645,.42))));
@@ -46,14 +56,6 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
             c*=1.-.21*shade(pos);
         }
         return mat;
-    }
-    if(id==17 && artist<=1) {
-        float chest=1.-smoothstep(17.04,17.19,tag);
-        vec3 dye=artist==0?vec3(.045,.43,.234):vec3(.766,.064,.108);
-        vec3 rib=mapAt(tex,col.xy);
-        float letter=mapAt(key,uv).r*chest*step(.01,uv.y);
-        c=col.z*mix(dye,vec3(1.25,1.21,1.16),letter)*(.35+.65*rib);
-        return 2;
     }
     if(id>=10 && id<30){
         int mat=seated(id,c,n,v,loc);
