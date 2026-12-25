@@ -1,0 +1,286 @@
+{
+  "approval": {
+    "approved_sha256": "9843d02e4427c9b0284c30a1d99dc33f732e8e3e665ee33b785a987a837c040a",
+    "candidate_sha256": "9843d02e4427c9b0284c30a1d99dc33f732e8e3e665ee33b785a987a837c040a",
+    "candidate_sidecar_sha256": "47a09ff27006eb5e6a37114698351875ef06e40f51f9b547579dd4a884806698",
+    "commit": "714ba7bf3f4935e8398bb7f1ac47d42ee8f28852",
+    "episode": 32
+  },
+  "checks": {
+    "across_cuts": [
+      "radio",
+      "years",
+      "lies"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 256142,
+    "brightest": 49,
+    "bytes": 15371570,
+    "camera_frames": 1639,
+    "cast": {
+      "G": "javert",
+      "M": "jean"
+    },
+    "darkest": 1158,
+    "decoded_samples_including_padding": 2622464,
+    "duplicate_frames": [],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 54.63333333333333,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part32.mp4",
+    "frames": 1639,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.7,
+    "intentional_holds": [
+      {
+        "end": 746,
+        "shot": "parking",
+        "start": 492,
+        "why": "The second pew is perfectly unmoved by the admission."
+      }
+    ],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.2,
+      0.34667,
+      1.59
+    ],
+    "min_std_any_frame": 33.755471639254715,
+    "mix_samples_per_channel": 2622400,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        0,
+        8
+      ],
+      [
+        106,
+        133
+      ],
+      [
+        160,
+        187
+      ],
+      [
+        324,
+        332
+      ],
+      [
+        447,
+        457
+      ],
+      [
+        652,
+        665
+      ],
+      [
+        721,
+        729
+      ],
+      [
+        772,
+        819
+      ],
+      [
+        851,
+        860
+      ],
+      [
+        958,
+        967
+      ],
+      [
+        1028,
+        1034
+      ],
+      [
+        1155,
+        1161
+      ],
+      [
+        1197,
+        1203
+      ],
+      [
+        1276,
+        1296
+      ],
+      [
+        1431,
+        1477
+      ],
+      [
+        1540,
+        1557
+      ],
+      [
+        1577,
+        1639
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          1160,
+          33.76123896039942
+        ],
+        [
+          1379,
+          65.43953209128227
+        ]
+      ],
+      "mean": [
+        [
+          1160,
+          42.03967013888889
+        ],
+        [
+          49,
+          115.21165196984782
+        ]
+      ],
+      "motion": [
+        [
+          219,
+          0.0009457053849577214
+        ],
+        [
+          69,
+          20.76758284739013
+        ]
+      ],
+      "near_black": [
+        [
+          1,
+          0.0
+        ],
+        [
+          1417,
+          0.008698690598793586
+        ]
+      ],
+      "near_white": [
+        [
+          218,
+          0.0
+        ],
+        [
+          1289,
+          0.01666482321277145
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "radio",
+      "years",
+      "lies",
+      "parking",
+      "tow",
+      "author"
+    ],
+    "onscreen_curves": [
+      "G",
+      "M",
+      "A",
+      "B",
+      "W",
+      "P"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "9843d02e4427c9b0284c30a1d99dc33f732e8e3e665ee33b785a987a837c040a",
+    "shots": 18,
+    "silent_shots": [
+      "click",
+      "poet"
+    ],
+    "status": "pass",
+    "still_ranges": [
+      [
+        587,
+        598
+      ],
+      [
+        641,
+        664
+      ],
+      [
+        790,
+        804
+      ],
+      [
+        804,
+        814
+      ],
+      [
+        1568,
+        1578
+      ]
+    ],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.9999660295891573,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 754624
+      },
+      {
+        "correlation": 0.9998713605099915,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1167274
+      },
+      {
+        "correlation": 0.999841361061519,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1781525
+      }
+    ],
+    "track_seconds": {
+      "audio": 54.633,
+      "file": 54.633333,
+      "video": 54.633333
+    },
+    "true_peak_dBTP": -5.1,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 17.45,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 16,
+    "zero_motion_noncut_frames": 0
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 32,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 32,
+  "manifest_sha256": "816aaae14bcb1d89b9084d0119e6f042d0c04fa550ad63d30db99100029609a1",
+  "render": {
+    "frames": 1639,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "9843d02e4427c9b0284c30a1d99dc33f732e8e3e665ee33b785a987a837c040a",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-25T16:00:32Z",
+    "checks": 11,
+    "master_sha256": "9843d02e4427c9b0284c30a1d99dc33f732e8e3e665ee33b785a987a837c040a",
+    "status": "ok"
+  }
+}
