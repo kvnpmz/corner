@@ -1,0 +1,25 @@
+{
+  "voices": {},
+  "lines": {
+    "start": {"at":28,"direction":"Working out the perks","pick":0,"why":"Both leave the door slam and radio click in the gap. The first keeps the two sentences distinct."},
+    "work": {"gap":7,"direction":"Quiet satisfaction","pick":0,"why":"One short answer on the turn back to Marv."},
+    "count": {"gap":11,"direction":"Read it again, carefully","reads":["A hundred and twelve thousand steps yesterday.","One hundred and twelve thousand steps, yesterday."],"pick":0,"why":"Clean transcription and all the numbers in one breath."},
+    "couch": {"gap":6,"direction":"Reconciling the two facts","pick":0,"why":"The length gives Gus room to study him over the word couch."},
+    "home": {"gap":7,"direction":"Straightforward","pick":0,"why":"Short enough to sound like a simple explanation."},
+    "wrist": {"gap":17,"direction":"An odd detail","pick":0,"why":"Leave the stress on right wrist over the insert."},
+    "right": {"gap":10,"direction":"Isn't that obvious?","pick":0,"why":"Quick and self evident before Gus starts reasoning."},
+    "most": {"gap":5,"direction":"Trying to be helpful","pick":0,"why":"Even tempo through the comparison."},
+    "lost": {"gap":4,"direction":"Proud","pick":0,"why":"Just under a second. He has the answer ready."},
+    "left": {"gap":14,"direction":"Testing a theory","pick":0,"why":"One continuous question leading into a beat of calculation."},
+    "eleven": {"gap":15,"direction":"Matter of fact","reads":["Eleven.","Eleven!","Eleven."],"pick":0,"why":"The quiet, level reading. The louder alternative gives away the joke."},
+    "dave": {"gap":33,"direction":"Give Dave some credit","pick":0,"why":"One breath across the turn to Dave."},
+    "quit": {"gap":11,"direction":"Dismissive of the lack of commitment","pick":0,"why":"Short dismissal leaves Dave running hard."},
+    "cardiac": {"gap":19,"direction":"Reading something worrying","reads":["Tuesday night it picked up a cardiac event, and called an ambulance.","Tuesday night, it picked up a cardiac event and called an ambulance."],"pick":0,"why":"Clear ambulance in one thought without the longer break."},
+    "hall": {"gap":8,"direction":"Really grateful","reads":["Good guys. They waited in the hall.","Good guys! They waited in the hall."],"pick":1,"why":"Give Good guys a beat of its own before he explains."},
+    "award": {"gap":39,"direction":"Finally seeing the whole thing","reads":["You can't goon your way to a fitness award.","You can't GOON your way to a fitness award!","You can't goon your way to a fitness award!","You can't goon, your way to a fitness award."],"pick":1,"why":"The listener heard a clear consonant and emphasis here. No long hole after the verb."},
+    "rules": {"gap":10,"direction":"An invitation to check","pick":0,"why":"Quick invitation to find a rule before Gus can object."},
+    "race": {"gap":70,"direction":"Savour the victory","pick":0,"why":"Compact first half of the couplet."},
+    "pace": {"gap":10,"direction":"Triumphant, land on pace","reads":["That's why I goon at a marathon pace.","That's why I goon, at a marathon pace!","That's why I GOON at a marathon pace.","That's why I goon at a marathon pace!"],"pick":1,"why":"Clear transcript, a longer vowel and a distinct pace. The listener heard a deliberate rhyme."},
+    "other": {"gap":43,"direction":"Dry, absolutely final","reads":["Other hand.","Other hand.","Other hand!"],"pick":1,"why":"Quiet and dry. The more forceful take pushes the joke."}
+  }
+}
