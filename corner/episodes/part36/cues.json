@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "title": "Moving Day",
+  "end": "moment.take+14",
+  "moments": {
+    "take": "line.hold.end+4"
+  },
+  "actors": {
+    "M": {
+      "stand": [
+        -0.56,
+        0,
+        73
+      ],
+      "idle": "calm"
+    },
+    "G": {
+      "stand": [
+        0.56,
+        0,
+        -73
+      ],
+      "idle": "still"
+    },
+    "A": {},
+    "B": {},
+    "D": {},
+    "E": {},
+    "H": {},
+    "J": {}
+  },
+  "marks": {
+    "bend": [
+      0.06,
+      1.48,
+      2.1
+    ],
+    "label": [
+      0.16,
+      1.308,
+      0.1
+    ],
+    "treads": [
+      0,
+      2,
+      3.8
+    ]
+  },
+  "cameras": {
+    "file": {
+      "from": [
+        0.08,
+        4.97,
+        1.29,
+        0,
+        2.07,
+        -2.87,
+        47
+      ],
+      "to": [
+        0.08,
+        4.66,
+        2.19,
+        0,
+        1.77,
+        -2,
+        47
+      ],
+      "curve": "linear"
+    },
+    "turn": {
+      "from": [
+        0.04,
+        3.67,
+        5.95,
+        0,
+        1.15,
+        1.52,
+        49
+      ],
+      "to": [
+        1.4,
+        3.32,
+        6.16,
+        0.2,
+        1.16,
+        1.74,
+        50
+      ]
+    },
+    "insert": [
+      1.304,
+      1.561,
+      3.927,
+      0.732,
+      1.457,
+      2.86,
+      44
+    ],
+    "pair": [
+      0,
+      1.61,
+      3.4,
+      0,
+      1.31,
+      0.04,
+      39
+    ],
+    "marv": [
+      0.87,
+      1.66,
+      0.86,
+      -0.45,
+      1.563,
+      0.022,
+      32
+    ],
+    "gus": [
+      -0.93,
+      1.692,
+      0.79,
+      0.44,
+      1.565,
+      0.028,
+      32
+    ],
+    "promise": [
+      0.78,
+      1.598,
+      0.62,
+      -0.44,
+      1.608,
+      0.03,
+      27
+    ],
+    "dry": [
+      -0.82,
+      1.65,
+      0.605,
+      0.44,
+      1.612,
+      0.04,
+      28
+    ],
+    "see": [
+      -0.78,
+      1.58,
+      1.34,
+      0.374,
+      1.451,
+      0.12,
+      36
+    ],
+    "check": [
+      0.215,
+      2.084,
+      0.556,
+      0.21,
+      1.376,
+      0.1,
+      41
+    ],
+    "glass": [
+      1.18,
+      1.45,
+      1.1,
+      -0.53,
+      1.55,
+      0.25,
+      43
+    ],
+    "sales": [
+      0.97,
+      1.54,
+      1.22,
+      -0.47,
+      1.512,
+      0.04,
+      34
+    ],
+    "math": {
+      "from": [
+        0.6,
+        1.68,
+        0.58,
+        -0.447,
+        1.605,
+        0.05,
+        33
+      ],
+      "to": [
+        0.505,
+        1.67,
+        0.46,
+        -0.442,
+        1.62,
+        0.045,
+        33
+      ]
+    },
+    "pass": [
+      1.04,
+      1.806,
+      0.953,
+      -0.341,
+      1.442,
+      0.048,
+      41
+    ],
+    "give": [
+      0.1,
+      1.866,
+      2.36,
+      0,
+      1.457,
+      0.073,
+      48
+    ]
+  },
+  "shots": [
+    {
+      "id": "twelveboots",
+      "at": 0,
+      "visible": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "H",
+        "J"
+      ],
+      "camera": "file",
+      "set": "stairs",
+      "action": "Six agents bring a couch down the flight."
+    },
+    {
+      "id": "landing",
+      "at": "word.couch.down",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "pair",
+      "set": "hall",
+      "action": "Gus turns from the stairs."
+    },
+    {
+      "id": "account",
+      "at": "word.twelve.hand-5",
+      "visible": [
+        "M"
+      ],
+      "camera": "marv",
+      "set": "hall",
+      "action": "He has multiplied the request by twelve."
+    },
+    {
+      "id": "phone",
+      "at": "line.eight.start-4",
+      "visible": [
+        "G"
+      ],
+      "camera": "see",
+      "set": "hall",
+      "action": "The carton in his hands."
+    },
+    {
+      "id": "memory",
+      "at": "line.after.start-2",
+      "visible": [
+        "M"
+      ],
+      "camera": "marv",
+      "set": "hall",
+      "action": "Prompt him."
+    },
+    {
+      "id": "blank",
+      "at": "line.remember.start-2",
+      "visible": [
+        "G"
+      ],
+      "camera": "gus",
+      "set": "hall",
+      "action": "No."
+    },
+    {
+      "id": "deadline",
+      "at": "line.noon.start-3",
+      "visible": [
+        "M"
+      ],
+      "camera": "promise",
+      "set": "hall",
+      "action": "A guarantee."
+    },
+    {
+      "id": "pivot",
+      "at": "line.noon.end-4",
+      "visible": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "H",
+        "J"
+      ],
+      "camera": "turn",
+      "set": "stairs",
+      "action": "One unit takes the corner."
+    },
+    {
+      "id": "seized",
+      "at": "word.evidence.evidence+1",
+      "visible": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "H",
+        "J"
+      ],
+      "camera": "insert",
+      "set": "stairs",
+      "action": "The tag swings face out."
+    },
+    {
+      "id": "each",
+      "at": "line.everything.start-4",
+      "visible": [
+        "M"
+      ],
+      "camera": "marv",
+      "set": "hall",
+      "action": "Even the last one."
+    },
+    {
+      "id": "reading",
+      "at": "word.everything.everything-2",
+      "visible": [
+        "G"
+      ],
+      "camera": "see",
+      "set": "hall",
+      "action": "Gus checks."
+    },
+    {
+      "id": "receipt",
+      "at": "line.everything.end+12",
+      "visible": [
+        "G"
+      ],
+      "camera": "check",
+      "set": "hall",
+      "action": "Another tag, already numbered."
+    },
+    {
+      "id": "name",
+      "at": "line.marv.start-12",
+      "visible": [
+        "G"
+      ],
+      "camera": "dry",
+      "set": "hall",
+      "action": "One word."
+    },
+    {
+      "id": "protection",
+      "at": "line.inventory.start-3",
+      "visible": [
+        "M"
+      ],
+      "camera": "sales",
+      "set": "hall",
+      "action": "Each service is included."
+    },
+    {
+      "id": "piano",
+      "at": "line.proof.start-7",
+      "visible": [
+        "M"
+      ],
+      "camera": "glass",
+      "set": "hall",
+      "action": "The upright on its slings."
+    },
+    {
+      "id": "address",
+      "at": "line.where.start-4",
+      "visible": [
+        "G"
+      ],
+      "camera": "gus",
+      "set": "hall",
+      "action": "A practical question."
+    },
+    {
+      "id": "amenities",
+      "at": "line.storage.start-3",
+      "visible": [
+        "M"
+      ],
+      "camera": "sales",
+      "set": "hall",
+      "action": "Pitch the warehouse."
+    },
+    {
+      "id": "until",
+      "at": "line.case.start-3",
+      "visible": [
+        "G"
+      ],
+      "camera": "see",
+      "set": "hall",
+      "action": "The release condition."
+    },
+    {
+      "id": "date",
+      "at": "line.keys.start-6",
+      "visible": [
+        "M"
+      ],
+      "camera": "marv",
+      "set": "hall",
+      "action": "One outstanding detail."
+    },
+    {
+      "id": "answer",
+      "at": "line.friday.start-4",
+      "visible": [
+        "G"
+      ],
+      "camera": "dry",
+      "set": "hall",
+      "action": "Friday."
+    },
+    {
+      "id": "savings",
+      "at": "line.free.start-3",
+      "visible": [
+        "M"
+      ],
+      "camera": "math",
+      "set": "hall",
+      "action": "Everything balances."
+    },
+    {
+      "id": "hands",
+      "at": "word.boast.and-3",
+      "visible": [
+        "M"
+      ],
+      "camera": "pass",
+      "set": "hall",
+      "action": "Two free hands, one last box.",
+      "subtitles": 1040
+    },
+    {
+      "id": "parcel",
+      "at": "line.hold.start-6",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "give",
+      "set": "hall",
+      "action": "Gus places the last carton on the open hands.",
+      "subtitles": 1040
+    }
+  ],
+  "subtitles": {
+    "couch": [
+      "Why are six federal agents",
+      "carrying my couch down the stairs?"
+    ],
+    "twelve": [
+      "You said you needed a hand.",
+      "I got you twelve."
+    ],
+    "eight": [
+      "I called you at eight this morning.",
+      "You said you were busy gooning."
+    ],
+    "inventory": [
+      "Every piece of furniture's been",
+      "wrapped, numbered and photographed."
+    ],
+    "proof": [
+      "They scratch that piano,",
+      "we've got proof."
+    ],
+    "storage": [
+      "Federal evidence warehouse.",
+      "Climate controlled.",
+      "Twenty four hour security."
+    ],
+    "case": [
+      "I can't get any of it back",
+      "until somebody solves the case."
+    ],
+    "boast": [
+      "Six men to pack it,",
+      "till Friday to crack it,",
+      "and both hands free to jack it."
+    ]
+  },
+  "actions": [
+    [
+      "watch",
+      "G",
+      "look",
+      0,
+      {
+        "to": "treads",
+        "already": true
+      }
+    ],
+    [
+      "done",
+      "M",
+      "look",
+      0,
+      {
+        "to": "G",
+        "already": true,
+        "manner": "sidelong",
+        "cheat": 15
+      }
+    ],
+    [
+      "explain",
+      "G",
+      "look",
+      "word.couch.stairs",
+      {
+        "to": "M",
+        "manner": "sidelong",
+        "cheat": 14
+      }
+    ],
+    [
+      "dozen",
+      "M",
+      "nod",
+      "word.twelve.twelve+3",
+      {
+        "strength": 0.68
+      }
+    ],
+    [
+      "call",
+      "G",
+      "feel",
+      "word.eight.eight",
+      {
+        "mood": "doubt",
+        "strength": 0.24
+      }
+    ],
+    [
+      "what",
+      "M",
+      "expression",
+      "word.after.say",
+      {
+        "strength": 0.43
+      }
+    ],
+    [
+      "due",
+      "M",
+      "nod",
+      "word.noon.noon+3",
+      {
+        "strength": 0.5
+      }
+    ],
+    [
+      "focus",
+      "G",
+      "look",
+      "line.noon.end+4",
+      {
+        "to": "bend",
+        "manner": "turn"
+      }
+    ],
+    [
+      "return",
+      "G",
+      "look",
+      "line.evidence.end-2",
+      {
+        "to": "M",
+        "cheat": 14,
+        "manner": "sidelong"
+      }
+    ],
+    [
+      "inspect",
+      "G",
+      "look",
+      "line.everything.end+1",
+      {
+        "to": "label",
+        "manner": "turn"
+      }
+    ],
+    [
+      "lift",
+      "G",
+      "look",
+      "line.marv.start-2",
+      {
+        "to": "M",
+        "cheat": 12,
+        "manner": "turn"
+      }
+    ],
+    [
+      "list",
+      "M",
+      "feel",
+      "line.inventory.start+11",
+      {
+        "mood": "proud",
+        "strength": 0.49,
+        "values": {
+          "tilt": 2,
+          "smile": 0.14
+        }
+      }
+    ],
+    [
+      "sure",
+      "M",
+      "nod",
+      "word.proof.proof+3",
+      {
+        "strength": 0.54
+      }
+    ],
+    [
+      "track",
+      "G",
+      "look",
+      "word.proof.piano+3",
+      {
+        "to": [
+          -3,
+          1.98,
+          0.29
+        ]
+      }
+    ],
+    [
+      "ask",
+      "G",
+      "look",
+      "word.where.they",
+      {
+        "to": "M",
+        "cheat": 15,
+        "manner": "turn"
+      }
+    ],
+    [
+      "price",
+      "M",
+      "expression",
+      "word.storage.security",
+      {
+        "values": {
+          "brow": 0.28,
+          "smile": 0.08
+        }
+      }
+    ],
+    [
+      "terms",
+      "G",
+      "feel",
+      "line.case.start+6",
+      {
+        "mood": "neutral",
+        "strength": 0.8
+      }
+    ],
+    [
+      "wait",
+      "M",
+      "feel",
+      "word.case.case",
+      {
+        "mood": "quizzical",
+        "strength": 0.44
+      }
+    ],
+    [
+      "solved",
+      "M",
+      "feel",
+      "line.free.start+12",
+      {
+        "mood": "proud",
+        "strength": 0.6,
+        "values": {
+          "tilt": 1.5,
+          "smile": 0.06,
+          "pitch": -3
+        }
+      }
+    ],
+    [
+      "beatone",
+      "M",
+      "nod",
+      "word.boast.pack+2",
+      {
+        "strength": 0.62
+      }
+    ],
+    [
+      "beattwo",
+      "M",
+      "nod",
+      "word.boast.crack+1",
+      {
+        "strength": 0.76
+      }
+    ],
+    [
+      "deliver",
+      "M",
+      "look",
+      "word.boast.both",
+      {
+        "to": "G",
+        "cheat": 15,
+        "manner": "turn"
+      }
+    ],
+    [
+      "catch",
+      "M",
+      "look",
+      "moment.take+5",
+      {
+        "to": [
+          0,
+          1.29,
+          0.095
+        ],
+        "manner": "snap"
+      }
+    ],
+    [
+      "sink",
+      "M",
+      "lean",
+      "moment.take+7",
+      {
+        "values": {
+          "bx": 5
+        },
+        "rise": 6,
+        "fall": 6
+      }
+    ]
+  ]
+}
