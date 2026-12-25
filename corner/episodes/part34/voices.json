@@ -1,0 +1,184 @@
+{
+  "voices": {},
+  "lines": {
+    "calibrate": {
+      "gap": 5,
+      "direction": "Attention on the dial, then up to him.",
+      "reads": [
+        "Let's calibrate. Tell me something true.",
+        "Let's calibrate. Tell me something true.",
+        "Let's calibrate, tell me something true."
+      ],
+      "pick": 2,
+      "why": "Brings the request forward so he looks up on the second clause."
+    },
+    "fact": {
+      "gap": 8,
+      "direction": "His address.",
+      "reads": [
+        "I goon.",
+        "I goon.",
+        "I goon!",
+        "I goon.",
+        "I, goon.",
+        "I goon..."
+      ],
+      "pick": 2,
+      "why": "Sustains the vowel and reads clearly between the two Gus lines."
+    },
+    "usual": {
+      "gap": 22,
+      "direction": "A minor procedural point.",
+      "pick": 0,
+      "why": "Plain procedural correction. A long enough tail on name."
+    },
+    "papers": {
+      "gap": 6,
+      "direction": "Give the two nines equal weight.",
+      "pick": 0,
+      "why": "The two nines balance, with a stop after Gus."
+    },
+    "certain": {
+      "gap": 5,
+      "direction": "Emphasis on know.",
+      "reads": [
+        "I know I goon.",
+        "I KNOW I goon.",
+        "I know I goon."
+      ],
+      "pick": 1,
+      "why": "The longer know makes his one certainty count."
+    },
+    "lie": {
+      "gap": 11,
+      "direction": "Businesslike.",
+      "pick": 0,
+      "why": "Flat instruction. Holds lie just long enough for the cut."
+    },
+    "like": {
+      "gap": 7,
+      "direction": "Sincere, just like the first time.",
+      "pick": 0,
+      "why": "Sounds like a usable compliment, nothing arch."
+    },
+    "drive": {
+      "gap": 24,
+      "direction": "Realizing it by the word car.",
+      "pick": 0,
+      "why": "Car and morning stay in the same thought."
+    },
+    "worked": {
+      "gap": 7,
+      "direction": "No apology.",
+      "pick": 0,
+      "why": "No windup and no apology."
+    },
+    "works": {
+      "gap": 16,
+      "direction": "Cuts him off, shuts down.",
+      "pick": 0,
+      "why": "Clipped is right for the retreat."
+    },
+    "bargain": {
+      "gap": 19,
+      "direction": "Trying to make it up to him.",
+      "reads": [
+        "I'd give up gooning for a mustache like that.",
+        "I'd give up gooning in a flash if I could grow that mustache.",
+        "I'd give up gooning for a mustache like that.",
+        "I'd give up gooning for a mustache like that!",
+        "I would give up gooning for a mustache like that.",
+        "I would give up gooning for a mustache like that!"
+      ],
+      "pick": 4,
+      "why": "Both words of I would are distinct. The short promise carries to the second lie."
+    },
+    "case": {
+      "gap": 52,
+      "direction": "Formal. Retreat into the file.",
+      "pick": 0,
+      "why": "One formal question. Russians comes through before the answer."
+    },
+    "yes": {
+      "gap": 10,
+      "direction": "No hesitation.",
+      "pick": 0,
+      "why": "A short and definite answer that leaves the machine the next beat."
+    },
+    "linda": {
+      "gap": 41,
+      "direction": "As if it were part of the investigation.",
+      "pick": 0,
+      "why": "Same businesslike pace as the real question."
+    },
+    "seen": {
+      "gap": 10,
+      "direction": "Careful.",
+      "pick": 0,
+      "why": "A beat before he volunteers the name."
+    },
+    "spy": {
+      "gap": 17,
+      "direction": "Offering him the answer.",
+      "pick": 0,
+      "why": "Addresses Gus first, then gets directly to the point."
+    },
+    "paper": {
+      "gap": 9,
+      "direction": "Routine paperwork.",
+      "pick": 0,
+      "why": "Enough room to slide the paper and keep looking up."
+    },
+    "verdict": {
+      "gap": 9,
+      "direction": "Needs the exact words.",
+      "pick": 0,
+      "why": "The repeated name is distinct."
+    },
+    "favor": {
+      "gap": 14,
+      "direction": "A small favor.",
+      "reads": [
+        "Can you take this thing off me a second?",
+        "Can you unhook me for a second?",
+        "Can you take this thing off me a second?"
+      ],
+      "pick": 1,
+      "why": "The listener caught unhook and preferred this as a small favor."
+    },
+    "kind": {
+      "gap": 45,
+      "direction": "Wait until the dial goes dead. Warm and direct.",
+      "pick": 0,
+      "why": "The last buddy is audible and soft."
+    },
+    "swear": {
+      "gap": 15,
+      "direction": "Hopeful, upward question.",
+      "reads": [
+        "You swear?",
+        "You swear?",
+        "You swear?!"
+      ],
+      "pick": 0,
+      "why": "Rises on swear in both listener orderings."
+    },
+    "oath": {
+      "gap": 23,
+      "direction": "Taking office. No smile.",
+      "reads": [
+        "Through thick and thin, through joy and pain, I'll yank my crank, but never your chain.",
+        "Through thick and thin, through joy and pain. I'll yank my crank, but never your chain.",
+        "Through thick and thin, through joy and pain, I'll yank my crank, but never your chain."
+      ],
+      "pick": 1,
+      "why": "The audible breath after pain sets up the change of register."
+    },
+    "enough": {
+      "gap": 34,
+      "direction": "Quiet relief.",
+      "pick": 0,
+      "why": "The dry reply settles the wrong case. The rhyme has a full beat to itself."
+    }
+  }
+}
