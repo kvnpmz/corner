@@ -136,7 +136,7 @@ Problems that a better camera position has solved:
 
 ## Lines and voices
 
-**A line the owner hasn't fixed is a draft.** Make it funnier and make it fit: sharpen a punchline, cut a weak exchange, add a beat, change a delivery. Don't ask about each change. Keep the premise, the two men, what the owner asked for and what was agreed in planning, and ask before a substantial departure, such as a different ending. Say which lines changed when you show the review movie.
+**A line the owner hasn't fixed is a draft.** Make it funnier and make it fit: sharpen a punchline, cut a weak exchange, add a beat, change a delivery. An ending is open to this too, with its lines, punchline, reactions, visual gags and timing. Don't ask about each change. Keep the premise, the two men, what the owner fixed or asked for and what was agreed in planning, and ask before a substantial departure. A new ending needs asking only if it substantially changes the premise, how the story comes out or the agreed direction. Say which lines changed when you show the review movie.
 
 **Write for one breath.** Cut words instead of speeding up a line.
 
