@@ -123,5 +123,5 @@ Gus, face the wall.
 It's been four minutes.
 
 30
-00:00:50,067 --> 00:00:51,167
+00:00:50,067 --> 00:00:51,033
 Gus?
