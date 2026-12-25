@@ -1,7 +1,7 @@
 """A foil seal on laid paper in a navy two-leaf citation folder."""
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
-from model import A, ry
+from model import ry
 from pink_coupe.cabin import pad
 from riders import folder
 

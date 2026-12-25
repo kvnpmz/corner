@@ -1,6 +1,6 @@
 """A post scooter. Both wheels start planted. One goes soft before the machine falls."""
 import numpy as np
-from model import Mesh, A, X, Y, Z, rx, ry, rz, norm
+from model import Mesh, A, X, Y, Z, rx, ry, rz
 from motion import ease, pulse
 from directions import when
 from riders import FRONT, TARGET
@@ -17,14 +17,12 @@ def wheel(m, z, loss):
         for radius,width,c in [(.174,.091,"59515a"),(.156,.098,"c8b49a"),(.136,.101,PETROL),(.062,.127,"f5d59a")]:
             m.lathe([0,-width/2,0],[(0,0),(0,radius*.94),(.006,radius),(width-.006,radius),
                                    (width,radius*.94),(width,0)],c,"metal",24,spec=57)
-        for a in range(0,360,60):
-            m.ball([.066+.036*np.cos(np.radians(a)),0,.036*np.sin(np.radians(a))],.012,"534651",sides=6,spec=57)
     for side in (-1,1):
         for a in np.arange(0,360,60):
             spoke=rx(a)
             m.tube([spoke@[side*.053,.048,0]+A([0,R,z]),spoke@[side*.054,.132,0]+A([0,R,z])],
                    [.013,.021],"dbbc86","metal",6,spec=57)
-    a = np.linspace(0, 2*np.pi, 41)
+    a = np.linspace(0, 2*np.pi, 40, endpoint=False)
     bands = [(-.033,.159),(-.054,.182),(-.057,.193),(-.056,.207),(-.046,.226),
              (-.027,.242),(0,.245),(.027,.242),(.046,.226),(.056,.207),(.057,.193),(.054,.182),(.033,.159)]
     rings = []

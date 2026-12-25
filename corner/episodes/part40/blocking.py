@@ -1,7 +1,5 @@
 """Both performances are in the coupe's coordinate system, including gaze targets."""
 from pink_coupe.cabin import HIP
-from directions import when
-from motion import ease
 
 
 def base(actor, frame, events, speech):

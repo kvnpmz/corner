@@ -1,7 +1,7 @@
-uniform float dusk;
+uniform float dusk, topple;
 int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
     if (id == -31) { c=texture(tex,uv).rgb; return -1; }
-    if (id == -28) { c*=vec3(1.2,1.08,1.); return -1; }
+    if (id == -28) { c=col*vec3(1.015,.967,.86)*(.97+.03*sin(74.*uv.y)); return -1; }
     if (id == -41) { c*=vec3(1.48,1.23,1.04);return -1; }
     if (id == -40 || id == -42) {
         float k=clamp(.52+.48*dot(n,vec3(-.6,.61,.51)),.1,1.);
@@ -13,7 +13,9 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
             float tile=fract(pos.z*2.+.5*floor(pos.x*.83));
             c*=.86+.16*smoothstep(0.,.07,min(min(curb,1.-curb),min(tile,1.-tile)));
             c*=1.-.87*zone(pos.xz,vec2(0.),vec2(1.23,2.6));
-            c*=1.-.54*zone(pos.xz,vec2(4.,-.08),vec2(.42,1.15));
+            c*=1.-.54*zone(pos.xz,vec2(4.-.3*topple,-.08),vec2(.42+.16*topple,1.15));
+            c*=1.-.53*topple*zone(pos.xz,vec2(3.26,-.846),vec2(.33,.35));
+            c*=1.-.45*topple*zone(pos.xz,vec2(3.08,.3),vec2(.27,.28));
             c*=1.-.56*zone(pos.xz,vec2(4.03,.56),vec2(.12,.21));
             c*=1.-.56*zone(pos.xz,vec2(4.03,-.56),vec2(.12,.21));
         }

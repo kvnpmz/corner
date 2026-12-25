@@ -1,18 +1,17 @@
 """Above and Beyond. Daylight in the parked coupe, blue hour on the stakeout."""
-import numpy as np
+from pathlib import Path
 import look
 import marv_pistol
 import pink_coupe as coupe
 from pink_coupe import fittings
 from ensemble import men as palette
 from directions import when
-from model import Mesh, A, Y
+from model import Mesh
 import play
 import citation
 import riders
 import scooter
 import town
-from pathlib import Path
 
 
 def pose(k, f):
@@ -76,5 +75,6 @@ def draw(f, layers, *, readback=None):
     full = shot["set"]=="street" or shot["id"] in ("post","salute","pad","lift")
     draws = fixed[shot["set"]] + fixed["car"] + (fixed["mirror"] if full else [])
     scene = [dict(draws=draws, uniforms=dict(cabin=0)), *layers]
-    return scope.render(scene, play.lenses[f], dict(time=f/30, coupeTransmission=0., dusk=dusk),
+    topple = scooter.tilt(f-when("moment.report"))/71 if shot["id"]=="tip" else 0.
+    return scope.render(scene, play.lenses[f], dict(time=f/30, coupeTransmission=0., dusk=dusk, topple=topple),
                         clear=(.25,.32,.55),readback=readback)

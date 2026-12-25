@@ -2,9 +2,9 @@
 import numpy as np
 from business import GRIPS
 from directions import when
-from ensemble import hands, perform
-from model import A, X, Y, Z, mix, norm, rx, ry, rz
-from motion import ease, pulse
+from ensemble import hands
+from model import A, Y, mix, norm, rx, ry, rz
+from motion import ease
 from pink_coupe import fittings
 import marv_pistol
 

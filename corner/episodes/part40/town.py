@@ -1,6 +1,6 @@
 """The stone portico and the two sides of the courier's street."""
 import numpy as np
-from model import Mesh, A, X, Y, Z, ry, rz
+from model import Mesh, X, ry
 from pink_coupe import fittings
 
 LIME = "d9be99"
@@ -103,7 +103,7 @@ def street(hall):
 def tickets(m, f, shot):
     n={"pink":0, "first":1, "more":5, "fan":12}.get(shot,12)
     for j in range(n):
-        x = [-.33,-.17,-.46,-.056,.124,-.241,.215,.028,-.395,-.105,.161,-.27][j]
+        x = [.132,.031,.256,.192,.335,-.09,.234,.366,.305,.056,.163,.102][j]
         a = np.radians([-8,13,-19,-8,15,-29,18,9,6,-17,-8,24][j])
         up = np.cos(a)*fittings.GLASS_UP + np.sin(a)*X
         fittings.ticket(m,fittings.glass(x,.027+(j%3)*.016,.005+j*.0016),up,
