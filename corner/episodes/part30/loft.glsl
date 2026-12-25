@@ -46,7 +46,8 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
             c+=rim*vec3(.083,.091,.123);
         } else {
             mat=seated(id,c,n,v,loc);
-            if(artist==1 && id==11)c*=1.21;
+            if(artist==1 && id==11)c*=1.19;
+            if(id==15)c*=vec3(.72,.83,.88);
         }
         if(artist==1 && id!=15 && blast>14.){
             vec3 q=pos-noggin;

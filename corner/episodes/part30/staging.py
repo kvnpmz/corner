@@ -39,12 +39,15 @@ def fit(k, man):
 def details(k, batch, p):
     # Taper the tops of the trousers inside the ribbed hem.
     root,rot=p["P"]["root"],p["R"]["root"]
+    # The seat shares its trouser panels across frames. Cut a fresh set before fitting.
+    batch.batches[k+"weave"]=[v.copy() for v in batch.batches[k+"weave"]]
     for section in batch.batches[k+"weave"]:
         points=(section[:,:3]-root)@rot
         t=np.clip((points[:,1]+.115)/.14,0,1)[:,None]
         points-=t*(points-[0.,0.,.055])*[.21,0.,.32]
         section[:,:3]=points@rot.T+root
     if k=="M":
+        batch.batches["Mfront"]=[v.copy() for v in batch.batches["Mfront"]]
         # Draw the cuff in at the wrist where it meets the left hand.
         w=p["P"]["wrist.L"]
         axis=w-p["P"]["lowerarm01.L"]

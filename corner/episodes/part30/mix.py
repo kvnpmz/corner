@@ -6,7 +6,7 @@ import marv_pistol
 from directions import when
 
 RATE=48000
-GAIN=1.62
+GAIN=.78
 TAU=2.*np.pi
 
 

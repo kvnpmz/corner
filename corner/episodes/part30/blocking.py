@@ -93,7 +93,21 @@ def open_wallet(p,f):
         a=e(f,628,653)-e(f,726,755)
         arms[side]=hands.blend(rest,(a,curl,[0,.088,0]))
     hands.repose(p,arms)
-    if 648<=f<=735:p["wallet"]=(at,rot)
+    if 648<=f<=735:
+        p["wallet"]=(at,rot)
+        table=p["touch"]
+        def leather(side,q):
+            table(side,q)
+            s=-1 if side=="L" else 1
+            base=at+rot@[s*.004,0,0]
+            R=rot@ry(-s*14)
+            local=(q-base)@R
+            distance=np.maximum(np.abs(local[:,0]-.057*s)-.057,np.abs(local[:,1])-.062)
+            w=np.clip(1-distance/.009,0,1)
+            z=local[:,2]
+            z-=w*np.maximum(0,z+.006)*.99
+            q[:]=base+local@R.T
+        p["touch"]=leather
 
 
 def pose(k,p,f):
