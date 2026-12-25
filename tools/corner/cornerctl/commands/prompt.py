@@ -1,4 +1,7 @@
-"""prompt command: check and save briefs, and print the kickoff text for each kind of session."""
+"""prompt command: check and save briefs, and print the kickoff text for each kind of session.
+
+A writing session leaves a chosen script in scripts/partN.md. Until Part N has a brief, plan and check point to it.
+"""
 
 import re
 from pathlib import Path
@@ -10,9 +13,10 @@ from ..errors import RefusedError, UsageError
 from ..util import SHA_RE, sidecar_parts
 
 NAME = 'prompt'
-HELP = 'plan | save | check | produce | iterate | release N'
+HELP = 'write|plan|save|check|produce|iterate|release N'
 PLANNING = ('plan', 'save', 'check', 'produce')
 EXAMPLES = [
+    ('corner prompt write', 'writing kickoff, before any script has a number'),
     ('corner prompt plan 14', 'planning kickoff for the number the owner gave'),
     ('corner prompt save 14 film.md --title "Late Bus"', 'build PROMPT.md from the film section alone'),
     ('corner prompt save 14 film.md --replace <sha>', 'revise the brief that has this SHA-256, also mid-production'),
@@ -36,8 +40,16 @@ def _fill(name, **values):
     return re.sub(r'\{([A-Z]+)\}', lambda m: str(values[m[1]]), _template(name))
 
 
+def _waiting(root, n):
+    """The script picked in a writing session for a number that has no brief yet, or None."""
+    path = Path(root)/f'scripts/part{n}.md'
+    return path if path.is_file() and series.state(root, n)[0] == 'free' else None
+
+
 def add_arguments(parser):
     sub = parser.add_subparsers(dest='kind', required=True)
+
+    sub.add_parser('write', help='writing prompt, takes no number')
 
     keep = sub.add_parser('keep', help='review a released film between productions')
     keep.add_argument('episode', type=int)
@@ -109,6 +121,9 @@ def _check(args, ctx):
         summary += ['FIX ' + line for line in wrong] + ['Look at ' + line for line in notes]
         if wrong and word == 'planned':
             hint = briefs.repair(n, digest)
+    script = _waiting(root, n)
+    if script:
+        summary.append(f'A chosen script waits for planning in {script}')
     summary.append('NEXT ' + hint)
     return Result(NAME, n, summary=summary, next=[hint], code=int(bool(wrong)), errors=wrong,
                   data=dict(kind='check', state=word, sha256=digest, problems=wrong, cautions=notes))
@@ -150,9 +165,12 @@ def _approval(root, n, raw):
 
 
 def run(args, ctx):
-    n = args.episode
     kind = args.kind
     root = ctx.project_root
+    if kind == 'write':
+        text = _fill('write', ROOT=root)
+        return Result(cmd=NAME, summary=[text], data=dict(kind=kind, prompt=text))
+    n = args.episode
     if kind == 'save':
         return _save(args, ctx)
     if kind == 'check':
@@ -170,7 +188,9 @@ def run(args, ctx):
         word, why, hint = series.state(root, n)
         if word not in ('free', 'planned'):
             raise RefusedError(why, next_hint=hint)
-        text = '\n\n'.join([_fill('plan', N=n, ROOT=root), *args.decision])
+        script = _waiting(root, n)
+        chosen = [f'The script is already chosen and saved in {script}.'] if script else []
+        text = '\n\n'.join([_fill('plan', N=n, ROOT=root), *chosen, *args.decision])
         if word == 'planned':
             digest = briefs.saved(root, n)[1]
             extra = [f'This revises a saved brief. Read episodes/part{n}/PROMPT.md first, then save with '

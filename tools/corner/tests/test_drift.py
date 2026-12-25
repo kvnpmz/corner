@@ -326,7 +326,7 @@ class Paths(unittest.TestCase):
 
 class Prompts(CornerTestCase):
     def test_kickoffs_name_files_and_commands_that_exist(self):
-        for name in ('plan', 'produce', 'iterate', 'release'):
+        for name in ('write', 'plan', 'produce', 'iterate', 'release'):
             text = prompt._fill(name, N=26, ROOT=CORNER, SHA=SHA, NOTES='shorter')
             self.assertNotRegex(text, r'\{[A-Z]+\}')
             for path in re.findall(r'/workspace/[\w./-]*\w', text):

@@ -158,6 +158,21 @@ class PlanningTests(CornerTestCase):
         self.assertIn('since you read it', self.save(3, '--replace', first['sha256'])['errors'][0])
         self.assertIn('no brief to replace', self.save(3, '--replace', first['sha256'], n=27)['errors'][0])
 
+    def test_a_picked_script_leads_into_planning(self):
+        self.assertEqual(self.prompt(0, 'write')['prompt'],
+                         f'Write new Corner episodes with me, following {self.project}/WRITING.md.')
+        self.assertNotIn('scripts', self.prompt(0, 'plan', 26)['prompt'])
+        script = self.project/'scripts/part26.md'
+        script.parent.mkdir()
+        script.write_text('# Late Bus\n\nGus: We live here now.\n')
+        self.assertIn(f'saved in {script}.', self.prompt(0, 'plan', 26)['prompt'])
+        self.assertIn(f'waits for planning in {script}', ' '.join(self.prompt(0, 'check', 26)['summary']))
+        self.assertNotIn('scripts', self.prompt(0, 'plan', 27)['prompt'])
+        self.save(0, '--title', 'Late Bus')
+        for command in ('plan', 'check'):
+            data = self.prompt(0, command, 26)
+            self.assertNotIn(str(script), data.get('prompt', '') + ' '.join(data['summary']))
+
     def test_two_planners_of_one_number(self):
         films = []
         for name in ('Marv', 'Gus'):

@@ -2,19 +2,20 @@
 
 The Corner is a series of comic shorts about two men, Marv and Gus. Each film tells one complete story in 50 to 60 seconds and ends up as a single upright video with subtitles, ready to upload.
 
-As the owner, you choose the idea and decide whether to approve the finished movie. AI agents work on this computer. The planning agent helps you shape the story. The filmmaking agent writes, voices, animates, mixes and reviews the film. The Corner software (`corner`) renders the movie, runs the automatic checks, keeps records and releases the file you approve.
+As the owner, you choose the idea and decide whether to approve the finished movie. AI agents work on this computer. A writing agent can pitch you scripts first. The planning agent helps you shape the story. The filmmaking agent writes, voices, animates, mixes and reviews the film. The Corner software (`corner`) renders the movie, runs the automatic checks, keeps records and releases the file you approve.
 
 This page explains how a film gets made, who decides what, and which document to open next.
 
 ## From idea to upload
 
-1. **You ask for an episode.** You pick the number, for example "Let's plan Part 26."
-2. **The planning agent interviews you.** One easy question at a time, only about creative choices.
-3. **The planning agent saves the brief** and shows you the creative part in chat. The brief records what you've decided, what is open and what still needs testing. If something is wrong, just say so. There is nothing to approve yet.
-4. **The filmmaking agent makes the film**, usually in a new chat. It writes the script, tries several readings of each line and builds the scenes. The **early cut** is the whole film with sound, small and rough. The filmmaking agent watches that cut, fixes what is wrong, then makes and checks the **review movie** at full quality.
-5. **You watch the review movie.** The filmmaking agent gives you the file, its running time and its fingerprint. The agent explains what changed and what it could not judge, then stops and waits for you. A page called the **review packet** lists what Corner measured, if you want to look.
-6. **You send notes, or you approve.** Notes can be as plain as "Marv is shaking a lot at the beginning." The filmmaking agent applies your notes and shows you a new version with a new fingerprint. Your newest note replaces anything earlier that disagrees with it, including the brief.
-7. **After you approve, the filmmaking agent starts the release.** Corner confirms that it has the exact file you approved, puts it in `films/` with its record, and files the working material away. Corner sets scratch files aside without deleting or uploading anything. Posting the film is up to you.
+1. **You can start with scripts.** In a writing chat, an agent pitches three to five complete episodes and revises them with you. You pick the ones to make and give each a number.
+2. **You ask for an episode.** You pick the number, for example "Let's plan Part 26." For a script you have picked, paste the message the writing agent shows you.
+3. **The planning agent interviews you.** One easy question at a time, only about creative choices. A picked script leaves little or nothing to ask.
+4. **The planning agent saves the brief** and shows you the creative part in chat. The brief records what you've decided, what is open and what still needs testing. If something is wrong, just say so. There is nothing to approve yet.
+5. **The filmmaking agent makes the film**, usually in a new chat. It writes the script, tries several readings of each line and builds the scenes. The **early cut** is the whole film with sound, small and rough. The filmmaking agent watches that cut, fixes what is wrong, then makes and checks the **review movie** at full quality.
+6. **You watch the review movie.** The filmmaking agent gives you the file, its running time and its fingerprint. The agent explains what changed and what it could not judge, then stops and waits for you. A page called the **review packet** lists what Corner measured, if you want to look.
+7. **You send notes, or you approve.** Notes can be as plain as "Marv is shaking a lot at the beginning." The filmmaking agent applies your notes and shows you a new version with a new fingerprint. Your newest note replaces anything earlier that disagrees with it, including the brief.
+8. **After you approve, the filmmaking agent starts the release.** Corner confirms that it has the exact file you approved, puts it in `films/` with its record, and files the working material away. Corner sets scratch files aside without deleting or uploading anything. Posting the film is up to you.
 
 The **fingerprint** is a 64-character code worked out from the file itself, called a SHA-256. If one byte of the movie changes, the code changes. When you approve a movie, you include the full code so the filmmaking agent knows exactly which version you mean.
 
@@ -22,12 +23,13 @@ The **fingerprint** is a 64-character code worked out from the file itself, call
 
 | You want to | Say something like |
 |---|---|
+| Get scripts | Write new Corner episodes with me, following /workspace/corner/WRITING.md. |
 | Plan a film | Let's plan Part 26. |
 | Have it made | Make The Corner Part 26 from its brief. |
 | Change it | Continue Part 26 with these notes. *Your notes* |
 | Approve it | I approve Part 26 for release, SHA-256 *the full code* |
 
-`corner prompt plan 26` prints a ready-to-paste message for a new chat. `produce`, `iterate` and `release` work the same way. The approval takes effect only when you send it in chat.
+`corner prompt plan 26` prints a ready-to-paste message for a new chat. `produce`, `iterate` and `release` work the same way. `corner prompt write` prints the one for a writing chat, with no number. The approval takes effect only when you send it in chat.
 
 When a film is ready to watch, the filmmaking agent sends you a message like this one.
 
@@ -71,13 +73,15 @@ Read these in order. The first two are enough to follow everything that happens.
 
 1. This page
 2. [Making a good Corner film](FILMMAKING.md), what the filmmaking agent aims for and why
-3. [Planning an episode](PLAN_NEXT.md), how the interview works
-4. [The rules](CONTRACT.md), the short list of things that must always hold
+3. [Writing episodes](WRITING.md), how scripts are pitched and picked
+4. [Planning an episode](PLAN_NEXT.md), how the interview works
+5. [The rules](CONTRACT.md), the short list of things that must always hold
 
 Here's what the agents read for each job.
 
 | Job | Read first | Open when needed |
 |---|---|---|
+| Writing agent | Only [WRITING.md](WRITING.md) | Story lines of earlier [films](films/) |
 | Planning agent | Only [PLAN_NEXT.md](PLAN_NEXT.md) until the interview is over, with the exceptions listed there | [PROMPT_TEMPLATE.md](PROMPT_TEMPLATE.md), [FILMMAKING.md](FILMMAKING.md) |
 | Filmmaking agent | The episode's brief, [CONTRACT.md](CONTRACT.md), [FILMMAKING.md](FILMMAKING.md) | [DIRECTING.md](DIRECTING.md) for commands, files and ready-made pieces, [the command guide](../tools/corner/README.md), [the scene checks](../tools/video_check.md) |
 | Repairs and shared code | [MAINTENANCE.md](MAINTENANCE.md) | [Release history](history/README.md), [benchmarks](benchmarks/BENCHMARKS.md) |
@@ -105,6 +109,7 @@ Here's what the agents read for each job.
 | Place | What is there |
 |---|---|
 | [films/](films/) | Finished films, each with its card and check record |
+| `scripts/` | Scripts you have picked and numbered, as `partN.md`. The brief takes over once it is saved |
 | `episodes/partN/` | A film being planned or made |
 | `../archive/corner/partN/` | The working material of a released film, including its subtitles as a separate text file |
 | [`../discard/`](../discard/README.md) | Scratch files and leftovers that could be deleted. Nothing empties it, so it waits for you to decide |

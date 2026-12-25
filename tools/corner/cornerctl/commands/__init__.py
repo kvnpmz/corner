@@ -19,7 +19,7 @@ SPECS = {
     'lint': 'report fitness or enforce --strict',
     'listen': 'ask about audio',
     'metrics': 'baseline KPIs, discovery and --write',
-    'prompt': 'plan | save | check | produce | iterate | release N',
+    'prompt': 'write|plan|save|check|produce|iterate|release N',
     'ratchet': 'measure a cut beside a released film',
     'release': 'preflight, release, status or withdraw',
     'reference': 'find earlier designs and see released frames',
