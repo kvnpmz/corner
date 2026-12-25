@@ -1,6 +1,5 @@
-"""One close receiver and a stone nave. The little red on-air lamp never goes dark."""
+"""Both voices stay dry. The live mic is visible in the shot with the lamp."""
 import numpy as np
-from scipy.signal import fftconvolve
 from directions import when
 import sound, footsteps
 
@@ -11,26 +10,6 @@ def span(t):
 
 def levels(e):
     return dict(pan=.035 if e['speaker']=='G' else -.035)
-
-def process(e,x):
-    x=sound.speech(x)
-    if e['speaker']=='M':
-        return x
-    # Mild speaker presence even as Gus turns to murmur into the radio.
-    return .84*x+.22*sound.filt(x,[560,3350])
-
-def reflection(session,e,x):
-    if e['speaker']!='G':
-        return
-    rng=np.random.default_rng(12321)
-    t=span(1.46)
-    for side in (-1,1):
-        echo=sound.filt(rng.normal(size=len(t)),[155,3730])*np.exp(-5.45*t)*.024
-        echo[:1700]=0
-        for delay,a in [(.031,.74),(.063,.52),(.109,.31),(.165,.22)]:
-            echo[round((delay+rng.uniform(-.006,.006))*R)]+=a
-        wet=fftconvolve(x,echo)
-        session.add('atmosphere',wet,line=e['id'],db=(-36 if e['id'] in ['punctual','radio','lies','tow'] else -39),pan=side*.76)
 
 def design(session):
     rng=np.random.default_rng(823)
