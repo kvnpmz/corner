@@ -14,6 +14,40 @@ POSES={"M":[10,45,132,432,614,1257,1324,1338,1481,1529,1577],
        "G":[87,275,404,654,681,797,1152,1349,1385,1451]}
 
 
+# In these two distant side views the sockets overlap. The visible eye spans
+# only a few chroma samples in the 4:2:0 file. Measure the colour patch and
+# the contrast of that profile. Keep the bilateral test for all singles.
+PROFILE={"audit","rafters"}
+BLUE={"where","correction","stare","staff","budget","check","charge","close","who","ask","powder","verdict"}
+
+
+def check_eyes(key,opened):
+    import numpy as np
+    red,blue,contrast,left,right=np.median(opened,axis=0)
+    assert len(opened)>=6 and red>2,(key,len(opened),red)
+    if key in PROFILE:
+        assert red>8 and contrast>20 and np.percentile(opened[:,0],25)>5,(key,red,contrast)
+    else:
+        assert min(left,right)>15,(key,left,right)
+
+
+def review(play,movie,reports):
+    import paint,screening
+    from ensemble import men
+    import numpy as np
+    for k in "MG":
+        assert np.array_equal(men.PLAIN["eye"+k],np.asarray(paint.eyes(k).convert("RGB"))),k
+    for shot in play.shots:
+        key=shot["id"]
+        if key in PROFILE:
+            # Verify the two 80 px sockets really do overlap in profile.
+            for f in range(shot["start"],shot["end"]):
+                k=PRINCIPAL[key]
+                face=screening.landmarks(k,f,play.pose(k,f))
+                l,r=screening.sockets(play.lenses[f],face)
+                assert abs(l[0]-r[0])<40,(key,f,l,r)
+
+
 def check(play):
     import numpy as np
     import blocking as b

@@ -47,7 +47,7 @@ def file_at(f):
 def lay(f):
     t=f-when("moment.land")
     a=e(t,-51,-7)
-    level=e(t,-45,-16)
+    level=e(t,-34,-14)
     R=rz(90-90*level)@rx(-46-44*e(t,-49,-17))
     w=RAISED+A([-.039,-.48,.041])
     u=LAND+FLAT@GRIP
@@ -83,17 +83,19 @@ def camera(f,shot):
 def open_wallet(p,f):
     # Long edges parallel to the table. Inner side toward Gus.
     up=e(f,637,667)-e(f,710,755)
-    at=A([-.04,.66,.381])+up*A([.041,.381,-.124])
-    rot=rx(-43-21*(1-up))@rz(7-5*up)
+    at=A([-.024,.585,.396])+up*A([.025,.456,0])
+    clear=e(up,.58,1.)
+    at[2]-=.139*clear
+    rot=rx(-1-42*clear)@rz(4-2*up)
     arms={}
     for side,s in [("L",-1),("R",1)]:
         wrist=at+rot@[s*.147,-.058,-.025]
         curl=hands.spec(wrist,[s,-.74,.5],rot@[-.69*s,.79,.035],rot@[-.26*s,-.11,1],"cup")
         rest=hands.spec([s*.218,.83,.34],[s,-1,.28],[-.16*s,-.29,-1],[.0,-1,.0],"loose")
-        a=e(f,628,653)-e(f,726,755)
+        a=e(f,621,640)-e(f,750,767)
         arms[side]=hands.blend(rest,(a,curl,[0,.088,0]))
     hands.repose(p,arms)
-    if 648<=f<=735:
+    if 625<=f<=766:
         p["wallet"]=(at,rot)
         table=p["touch"]
         def leather(side,q):
@@ -164,7 +166,7 @@ def pose(k,p,f):
             p["card"]=(hands.grip(p,"L")+Rcard@[-.027,.014,.006],Rcard)
         if t>=-29:
             p["pistol"]=(p["P"]["wrist.R"]-R@GRIP if land<-14 else at,R)
-    if k=="G" and 628<=f<=755:
+    if k=="G" and 621<=f<=768:
         open_wallet(p,f)
     if k=="G" and f>1109:
         give=hands.spec([-.071,.883,.247],[-.74,-.51,.29],[.32,.22,-1],[.07,1,.19],"flat")
