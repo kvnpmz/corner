@@ -165,34 +165,13 @@ def levels(spec=None):
     return dict(rows=rows, current=current)
 
 
-def _placements(bank, *, draft=False):
-    """Use the production clock in script order. Only a draft can stand in take zero for a missing pick."""
-    import voicebank
-
-    choices = voicebank.read(voicebank.SPEC)['lines']
-    events = []
-    for line, caption in voicebank.script_lines().items():
-        row = choices[line]
-        i = row.get('pick')
-        assumed = draft and i is None
-        if assumed:
-            i = 0
-        if type(i) is not int or not 0 <= i < len(bank[line]):
-            raise ValueError(f'{line}: choose an auditioned reading')
-        event = bank[line][i]['event']
-        if (event['speaker'], event['text']) != caption:
-            raise ValueError(f'{line}: script changed since the audition')
-        events.append(voicebank.placed(event, row, events))
-        yield line, i, events[-1], assumed
-
-
 def _selection(key, bank):
     """Preview the current picks through this line without a lock."""
     import voicebank
 
     if not voicebank.SPEC.is_file() or not (voicebank.HERE / 'SCRIPT.md').is_file():
         return None
-    return next(((i, e) for line, i, e, _ in _placements(bank) if line == key), None)
+    return next(((i, e) for line, i, e, _ in voicebank.projected(bank) if line == key), None)
 
 
 def timing():
@@ -201,7 +180,7 @@ def timing():
 
     bank = voicebank.read(voicebank.OPTIONS)
     rows = [dict(line=line, pick=i, assumed=assumed, start=e['start'], end=e['end'])
-            for line, i, e, assumed in _placements(bank, draft=True)]
+            for line, i, e, assumed in voicebank.projected(bank, draft=True)]
     return dict(rows=rows, end=max((r['end'] for r in rows), default=0))
 
 

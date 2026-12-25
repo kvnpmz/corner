@@ -52,22 +52,22 @@ def region(spec, width, height):
     return x, y, w, h
 
 
-def layout(count, width, height, wide=False):
+def layout(count, width, height, wide=False, *, group=1):
     """Columns and cell size that show count pictures of one shape as large as the box allows, at most doubled."""
     across, down = WIDE if wide else BOX
 
     def scale(columns):
         return min(across / columns / width, down / ceil(count / columns) / height, 1 if (width, height) == BOX else 2)
 
-    columns = max(range(1, count + 1), key=lambda n: (round(scale(n), 6), n))
+    columns = max(range(group, count + 1, group), key=lambda n: (round(scale(n), 6), n))
     return columns, (max(1, int(width * scale(columns))), max(1, int(height * scale(columns))))
 
 
-def sheet(draw, frames, labels, shape, wide=False):
+def sheet(draw, frames, labels, shape, wide=False, *, group=1):
     """(PNG, size) of these frames of one shape, each with its label in the corner."""
     from PIL import Image, ImageDraw, ImageFont
 
-    columns, (width, height) = layout(len(frames), *shape, wide)
+    columns, (width, height) = layout(len(frames), *shape, wide, group=group)
     step = width + GAP, height + GAP
     page = Image.new('RGB', (columns * step[0] - GAP, ceil(len(frames) / columns) * step[1] - GAP), '#171a20')
     pen, font = ImageDraw.Draw(page), ImageFont.load_default(size=13)

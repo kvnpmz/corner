@@ -123,11 +123,13 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_crew.test_the_catalogue_names_every_cue_and_its_choices
   # test_crew.test_the_list_of_cues_names_every_choice
+  # test_catalog.test_holds_are_searchable_worked_examples
   @R13 @tested @post28
   Scenario: Discover what a director can request without opening an episode
     When the filmmaker asks for "corner direct actions"
     Then the catalogue lists look, feel, hand, move, walk, place and idle choices
     And it also lists the gestures including bend, custom phrase keys and camera choices
+    And help can find worked hand cues by intention such as phone at the ear or two hands on a pistol
 
   # test_crew.test_a_held_prop_leaves_the_picture_with_its_holder
   # test_crew.test_where_tells_the_props_that_are_in_view_or_asked_for
@@ -167,3 +169,30 @@ Feature: Inspect a film and make the limits of review visible
     Then the measured take frame is 30 and the film frame for that.2 is 51
     And the scene resolves word.all.that.2 to frame 51
     And a reading without measurements uses the same labelled estimate in inspection and the edit
+
+  # test_crew.test_rehearse_before_the_lock_uses_the_audition_and_labels_stand_ins
+  @R17 @tested
+  Scenario: Try blocking before choosing every take
+    Given an auditioned line without a pick
+    When the filmmaker rehearses a draft
+    Then the projection uses the first read and reports the assumption without locking it
+    And a changed recording is refused
+
+  # test_previews.test_tries_are_independent_and_cannot_rename_a_cue
+  # test_crew.test_checks_find_a_hand_through_what_it_holds_or_through_a_face
+  @R18 @tested
+  Scenario: Compare a grip with independent alternatives
+    Given a cue holding a prop
+    When the director tries two changes to that cue
+    Then each variation starts from the same unchanged direction
+    And the director can inspect mesh overlap on a selected frame even during a steady grip
+    But a variation cannot rename the cue
+
+  # test_previews.test_motion_strip_keeps_the_worst_pair_and_excludes_subtitles_and_cuts
+  @R19 @tested
+  Scenario: Inspect a fast move with a small strip
+    Given a range inside one shot
+    When the director requests a motion rehearsal
+    Then the strip includes both frames of the greatest adjacent brightness change outside captions
+    And at most eight frames are shown
+    But a range crossing a cut is refused

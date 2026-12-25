@@ -121,7 +121,7 @@ def scan(o):
             images.append(im)
             y, text = stillness.luma(im), o.track.hidden(f, h, w)
             still.add(f, y, text)
-            motion = 0 if previous is None else np.abs(y - previous)[~(text | covered)].mean()
+            motion = 0 if previous is None else stillness.motion(previous, y, text | covered)
             scene = y[~text]
             spread, black, white = stillness.exposure(scene)
             values[f] = f, scene.mean(), spread, motion, black, white

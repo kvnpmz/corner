@@ -49,13 +49,27 @@ def _trim(path, sha, edits):
     start, end = trim_bounds(x, path)
     x = x[start:end]
     for a, b in reversed(edits):
-        i, j = a * 480, b * 480
-        assert 0 < i < j < len(x) and np.abs(x[i:j]).max() < 0.013 * abs(x).max()
-        x = np.r_[x[:i], x[j:]]
-        fade = np.linspace(1, 0, 96)
-        x[i - 96 : i] *= fade
-        x[i : i + 96] *= fade[::-1]
+        x = _remove(x, a * 480, b * 480)
     return x
+
+
+def _remove(x, i, j):
+    if not 96 <= i < j <= len(x)-96 or np.abs(x[i:j]).max() >= 0.013 * abs(x).max():
+        raise ValueError("shorten: choose only quiet samples inside the pause, leave both syllables intact")
+    x = np.r_[x[:i], x[j:]]
+    fade = np.linspace(1, 0, 96)
+    x[i - 96 : i] *= fade
+    x[i : i + 96] *= fade[::-1]
+    return x
+
+
+def shorten(raw, first, end):
+    """Cut quiet take frames [first, end) from a raw recording. In voices.json use "shorten": [28, 68]."""
+    if type(first) is not int or type(end) is not int:
+        raise ValueError("shorten: use whole take frames")
+    start, stop = trim_bounds(raw)
+    middle = _remove(raw[start:stop], first * spf, end * spf)
+    return np.r_[raw[:start], middle, raw[stop:]]
 
 
 def trim_bounds(x, path="take"):
@@ -76,6 +90,7 @@ def trim_bounds(x, path="take"):
     return start * 480, min(len(x), end * 480)
 
 
+# Legacy filename -> ranges in 10 ms units. New films use shorten on an individual read.
 rest_edits = {}
 
 
@@ -168,6 +183,63 @@ def norm(x, db):
 def filt(x, f, typ="bandpass"):
     """Filter a sound: a band [low, high] in Hz, or one cutoff for highpass or lowpass."""
     return sig.sosfilt(sig.butter(2, f, typ, fs=rate, output="sos"), x, axis=0)
+
+
+def clock(seconds):
+    """Seconds at every sample of a sound, starting at zero."""
+    return np.arange(round(rate * seconds)) / rate
+
+
+def air(rng, n, low, high):
+    """Filtered noise for n samples, from low to high Hz, at unit RMS."""
+    return norm(filt(rng.standard_normal(n), [low, high]), 0)
+
+
+def room(t, rng):
+    """Quiet room tone, with a shared low bed and softer diffuse air."""
+    bed = air(rng, len(t), 90, 540)
+    return np.column_stack([bed + 0.32 * air(rng, len(t), 470, 2080) for _ in range(2)])
+
+
+def knock(t, rng):
+    """Short wooden knock with a noisy attack and a hollow decay."""
+    phase = 2*np.pi*rng.uniform(135, 205)*t
+    hit = air(rng, len(t), 400, 4200) * np.exp(-155*t)
+    body = np.sin(phase) + .46*np.sin(1.68*phase) + .18*np.sin(3.5*phase)
+    return hit + (body + .7*air(rng, len(t), 90, 480)) * np.exp(-38*t)
+
+
+def cloth(t, rng):
+    """Soft clothing movement with a longer release."""
+    u = t / t[-1]
+    return (air(rng, len(t), 290, 1500) + .19*air(rng, len(t), 1750, 3700)) * np.sin(np.pi*u**.8)**1.7
+
+
+def paper(t, rng):
+    """Paper sliding with its edge catching."""
+    chatter = .34 + .66*np.sin(2*np.pi*(14*t + 36*t*t))**4
+    return air(rng, len(t), 710, 5900) * chatter * np.sin(np.pi*t/t[-1])**2
+
+
+def traffic(t, rng):
+    """A passing vehicle, road noise and a motor dropping in pitch, left to right."""
+    u = t / t[-1]
+    phase = 2*np.pi*rng.uniform(83, 135)*t*(1.07 - .085*u)
+    motor = np.sin(phase) + .38*np.sin(phase*2) + .14*np.sin(phase*3)
+    road = air(rng, len(t), 160, 1050) + .2*air(rng, len(t), 650, 2600)
+    car = (road + .52*motor) / (1 + (5.8*(u-.42))**2)
+    side = .32*np.tanh(6*(u-.42))
+    return np.column_stack([car*(1-side), car*(1+side)])
+
+
+# Renderer, stem, duration in seconds (None fills the edit), edge fade in seconds.
+EFFECTS = {
+    "room": (room, "atmosphere", None, .09),
+    "traffic": (traffic, "atmosphere", 3.6, .24),
+    "knock": (knock, "foley", .18, .001),
+    "cloth": (cloth, "foley", .4, .009),
+    "paper": (paper, "foley", .32, .006),
+}
 
 
 def add(b, x, t, db, pan=0, fade=0.01):

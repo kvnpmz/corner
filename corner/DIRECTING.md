@@ -137,6 +137,8 @@ The examples from here to [Sound](#sound), with the `craft.py` lines under [Addi
 
 Once you've picked the readings through that line, look for **film frames** on the chosen take. These follow the current edit, even before you compile. A take can start partway through a picture, so adding its first frame to a word's take frame can put you a frame early. Use the word reference in the scene and check critical timing by ear.
 
+**Shorten a pause inside a take.** In `corner direct N take ID`, choose a quiet span inside the reported pause. For example, add `{"tag":"threat-0","delivery":"Same words as the original read.","shorten":[28,68]}` to `reads`, copying the original delivery and tag (default `ID-index`). This cuts take frames 28 through 67 with short fades. Corner refuses audible cuts. Run voices again to hear and time the result alongside the original, then pick and lock as usual. This uses the quiet cut from `sound.rest_edits` without sharing edits by filename. That older table counts 10 ms units.
+
 **Repairing a take.** If a good take has one bad spot, name a `repair` in the read and write `repair(id, name, raw)` in `craft.py`. It receives the recording as 48 kHz mono samples and returns a new array. Give the repair a new name whenever you change what it does. Part 25's `song.py` tunes a spoken take into a sung line this way.
 
 **Trying a line quickly**, without an episode:
@@ -196,7 +198,7 @@ The film's `end` gives its total frame count. Run `corner direct N check` after 
 
 **Actors.** Everyone who speaks or appears is listed, even if they're only heard. `tempo` speeds up or slows down all of an actor's gestures, `strength` scales them and `rest` sets a pose they keep, such as `{"rest": {"yaw": -8}}`. `sit` or `stand` puts them in the set and `idle` keeps them alive, as described under [people](#looks-hands-props-and-walks).
 
-**Cameras.** A camera is seven numbers: where it stands (x, y, z), what it looks at (x, y, z) and its vertical angle of view in degrees. A smaller angle is a longer lens. Give `from` and `to` for a move, with `"curve": "linear"` for a steady one. Write `"python"` for a camera that needs code and return `eye, aim, angle` from `blocking.camera(frame, shot)`.
+**Cameras.** A camera is seven numbers: where it stands (x, y, z), what it looks at (x, y, z) and its vertical angle of view in degrees. A smaller angle is a longer lens. Give `from` and `to` for a move, with `"curve": "linear"` for a steady one. To move for part of a shot, add `"at":"word.minutes.four","over":24` to the camera. It holds at `from` through that word and arrives 24 frames later. Use `until` to name the arrival instead, with either `at` or `over`. Both endpoints must be inside the shot. Omitted endpoints default to its first and last pictures. Write `"python"` for a camera that needs code and return `eye, aim, angle` from `blocking.camera(frame, shot)`.
 
 **Shots.** Each shot lasts until the next one begins. `visible` lists who is drawn, and the checks expect to see them. `set` and `action` are notes for you and your staging code.
 
@@ -266,9 +268,13 @@ The engine can act out a scene, so you say who does what and on which frame, and
 | `hand` | a hand reaches, takes hold and stays on the thing without sliding, or strikes a pose in the air. The body leans as far as it must | `side` L, R or both, `to` with `grip`, or `pose`. `rise`, `fall`, `arc`, `lean` |
 | `move` | a prop goes somewhere, turns, or goes along with a hand or another prop from now on | `to`, `turn`, `with`, `by`, `over`, `curve`, `arc` |
 | `walk` | someone walks, and each foot stays where it lands | `to`, `via`, `face`, `gait`, `over`, `keep`, or `leaving` to set off on that frame |
-| `place` | change an actor's position instantly, for example at a cut | give the actor an initial `sit` or `stand` in `actors`, then supply a new `sit` or `stand` with a heading. Only `sit` takes a chair height in `seat` |
+| `place` | change position at a cut, or sit down or stand up on screen with `over` | give the actor an initial `sit` or `stand` in `actors`, then supply a new `sit` or `stand` with a heading. Only `sit` takes a chair height in `seat` |
 
 `corner direct actions` lists every setting with the manners, moods, grips, poses and gaits to choose from. `"until"` ends a look, a feeling or a hold, and what came before returns. So after several moves of one hand, let go with `{"side": "L", "to": "hang"}`, or `lap` or `table`.
+
+**Holds.** `corner help holds` shows the actual prop and cue rows for a phone at the ear, a two-handed pistol, a dish passed across a table, a hinged lid and a carry. These work even when `blocking.base` moves the person or `blocking.prop` moves the object. For a box on `G.front` with a solid, one cue supports both sides, `["carry","G","hand",0,{"side":"both","to":"box","grip":"under","rise":0}]`. To move a grip without rebuilding it, add `"offset":[0,-0.018,0.001]` in the prop's own metres. Use `wrist`, `palm`, `fwd`, `elbow` or `shape` for finer changes.
+
+**Sitting and standing.** From a seated start, `["up","G","place","word.minutes.four",{"stand":true,"over":30}]` starts a second earlier and finishes on the word. `"sit":true` reverses it. The two positions are 38 cm apart. For a specific chair give the usual coordinates with the same heading, standing 15–55 cm ahead of the seat. Set `seat` on sitting for a different height. Free hands move between lap and sides unless you set `hands`. Give walks and seat changes separate time.
 
 **People.** `"sit"` or `"stand"` gives `[x, z, heading]` in metres and degrees, where heading 0 faces +Z and 90 faces +X. Hands rest on the table, in the lap or at the sides, or where `"hands"` says. `"idle"` adds breath, small sways, blinks and nods on stressed syllables. A shot's `hold` stops them for everyone in it, and `"life": 0` on a `feel` freezes one person while the others carry on. When a look hides an eye from the camera, `"manner": "sidelong"` leaves most of the turn to the eyes, and `"cheat": 14` stops that many degrees short.
 
@@ -277,7 +283,7 @@ The engine can act out a scene, so you say who does what and on which frame, and
 ```python
 PROPS = {"dish": lambda m, f: dish(m), "phone": lambda m, f: phone(m)}
 
-props = business.draw(batch_type(), f)    # in prepare, then add it as a layer
+props = business.draw(batch_type(), f)    # in a custom prepare. studio.scene does this for you
 ```
 
 **Your own touch.** A name is a starting point. Change any of its numbers in the cue, as in `{"to": "C", "manner": "slow", "share": 0.4}`, or name a version of your own under `"manners"`, `"moods"`, `"idles"`, `"grips"`, `"poses"` or `"gaits"` in `cues.json`. `corner help engine/acting.py`, `corner help business` and `corner help footwork` say what each number means. For something stranger, start `staging.pose` from `business.pose(k, f)` and change what you like, give a prop `"at": "python"` and return its position and rotation from `blocking.prop(name, frame)`, or leave a person out and move them yourself. `directions.when("moment.rings+4")` gives your code the same times.
@@ -292,7 +298,7 @@ For a crucial glance, handoff or landing, inspect the exact frame. Use [extra ch
 
 ## Movement
 
-Most films can stay with the cues above. This is for movement of your own.
+For movement of your own, `motion.ease(u)` smooths a fraction and holds it between 0 and 1. `motion.ease(frame, "cue.offer.start", "cue.offer.peak")` does the same between two frames or named times.
 
 Every actor has a row of numbers for every frame. The recorded speech always controls the mouth, and your gestures are added on top. An actor with `sit` or `stand` starts from that place. For anyone else every number is zero, which leaves their hips on the floor in the middle of the set, so give them a row from `blocking.base`. It returns the full row, or a dictionary of columns to add to what is there, or `None` for nothing.
 
@@ -332,55 +338,24 @@ For wheels and other special holds, start from the [ready-made pieces](#ready-ma
 
 ```python
 """staging.py"""
-from pathlib import Path
-
-import look
-import play
-from ensemble import men
+from ensemble import men as palette, studio
 from model import Mesh
-
-palette = men    # keeps the painted character maps between renders
-PEOPLE = Path("library/vehicles/pink_coupe/v1/actors.glsl")
-PAINT = """
-int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
-    if (id >= 10 && id < 30) return seated(id, c, n, v, loc);
-    return 0;
-}
-"""
 
 
 def stop():
     m = Mesh()
-    m.quad([[-4, 0, 3], [4, 0, 3], [4, 0, -2], [-4, 0, -2]], "9a7f6a", "plaster", (6, 4))
+    m.quad([[-4, 0, 3], [4, 0, 3], [4, 0, -2], [-4, 0, -2]], "9a7f6a", "plaster", (6, 4), spec=30)
     m.quad([[-4, 0, -2], [4, 0, -2], [4, 4, -2], [-4, 4, -2]], "c99a6b", "plaster", (5, 3))
-    m.box([0, 0.41, -0.08], [1.5, 0.06, 0.45], "6d4630", "elm")
+    m.box([0, 0.41, -0.08], [1.5, 0.06, 0.45], "6d4630", "elm", spec=30)
     return m
 
 
-def stage(width, samples):
-    global scope, walls
-    scope = look.Look(width, samples=samples, samplers=men.SAMPLERS,
-                      episode=PEOPLE.read_text() + PAINT, once=samples == 4)
-    men.upload(scope)
-    walls = {"draws": scope.upload(stop().pack()), "uniforms": {"cabin": 0}}
-    return scope
-
-
-def prepare(f, batch_type=Mesh):
-    layers = []
-    for k in play.cut[f]["visible"]:
-        pose, batch = play.person(k, f, batch_type)
-        layers.append({"mesh": batch.pack(), "bind": play.cast[k].bind,
-                       "uniforms": {"cabin": 2, "artist": "MG".index(k), "anchor": pose["S"],
-                                    "speech": float(pose["talk"])}})
-    return layers
-
-
-def draw(f, layers, *, readback=None):
-    return scope.render([walls, *layers], play.lenses[f], readback=readback)
+stage, prepare, draw = studio.scene(stop, shadows=True)
 ```
 
-**Keep `PEOPLE` and the four `uniforms`.** Marv's and Gus's faces and clothes are painted by `actors.glsl`, which sits with the pink coupe but is needed without it too. If the `episode` code doesn't send materials 10 to 29 to `seated`, they come out in glowing false colours. `artist` is 0 for Marv, 1 for Gus and 2 or more for anyone else. `anchor` and `speech` place the light on the chest and shade the open mouth. `cabin` is 2 for people and 0 for the set.
+`studio.scene` sets up one fixed set, draws the cast and `PROPS`, and keeps the series lighting. With `shadows=True`, shoes and seated people cast soft contact shadows on horizontal surfaces tagged `spec=30`. For a prop on a desk, pass `extra=lambda f: [studio.shadow([0,.75,.1], (.16,.09))]` to `scene`. Give the bottom centre, horizontal radii, optional strength and heading. You can return different shadows on each frame. A custom shader can reuse `studio.SHADOWS` and `studio.shades`.
+
+**Custom staging.** For other arrangements copy just the functions you need from `corner help studio.scene`. Keep the actor shader and its four uniforms. Marv's and Gus's faces and clothes are painted by `actors.glsl`, which sits with the pink coupe but is needed without it too. If the `episode` code doesn't send materials 10 to 29 to `seated`, they come out in glowing false colours. `artist` is 0 for Marv, 1 for Gus and 2 or more for anyone else. `anchor` and `speech` place the light on the chest and shade the open mouth. `cabin` is 2 for people and 0 for the set.
 
 The player builds the visible actors on several processor cores and hands them to `draw` as layers. Create the graphics context inside `stage`, never on import, and pass `readback` through to the last render.
 
@@ -396,7 +371,7 @@ A layer is a dictionary with `mesh` (a packed `Mesh`) or `draws` (already upload
 
 **Light and materials.** Surfaces use the painted look in `engine/light.glsl`. To light a place your own way or paint new materials, add to the `episode` function. It handles material numbers of 10 and above or −10 and below, and a surface gets its number from `spec` when you draw it. [Part 22's `window.glsl`](../archive/corner/part22/window.glsl) lights three rooms this way.
 
-**After any edit**, `corner direct N rehearse 0,14,55` draws the scene from your files as they are at that moment. It needs locked takes, but no mix and no compile, and it runs beside a build. `corner direct N trial` then checks eyelines, faces, contacts and your own `craft.check` in seconds, and lists every problem at once.
+**After any edit**, `corner direct N rehearse 0,14,55` draws the scene from your files as they are at that moment. It runs beside a build without a mix or a saved compile. Before take lock, add `--draft` to use the audition clock with take zero for undecided lines. A silent short scene can use an empty script and `{"silent":true,"lines":{}}` for this rehearsal. Only a sheet is saved. `corner direct N trial` then checks eyelines, faces, contacts and your own `craft.check` in seconds, and lists every problem at once.
 
 The final movie needs at least three drawing processes. If the workers don't start, look for a graphics call or a thread that runs on import.
 
@@ -410,20 +385,19 @@ import numpy as np
 import sound
 
 GAIN = 0.0
-RATE = 48000
 
 
 def design(session):
-    rng = np.random.default_rng(26)
-    street = sound.norm(sound.filt(rng.standard_normal(session.samples), [90, 700]), -3)
-    session.add("atmosphere", street, db=-46, fade=0.4)
+    session.fx("room", db=-49)
+    session.fx("traffic", 30, seconds=4.1, db=-43)
 
-    t = np.arange(RATE // 4) / RATE
+    t = sound.clock(.25)
     creak = np.sin(2 * np.pi * 310 * t + 6 * np.sin(2 * np.pi * 19 * t)) * np.exp(-14 * t)
     session.add("foley", creak, line="adopted", frame=-9, db=-30, pan=0.3)
 ```
 
-* `session.add(stem, samples, line=, frame=, offset=, db=, pan=, fade=)` places a mono sound. With `line`, time counts from the start of that line. Without it, time counts from the start of the film. `frame` and `offset` add frames and samples. `directions.when("cue.offer.peak")` gives the frame of any time in the scene file, so a sound can follow a gesture.
+* `session.fx("cloth", "cue.offer.peak-9", db=-43, pan=.1)` places a sound at a frame or named time. Choose `room` (to the end) or `traffic` for atmosphere and `knock`, `cloth` or `paper` for foley. Set `seconds` for length, `fade` for the edges and `seed` to keep the same texture when you move it. For custom sounds, `sound.clock(seconds)` and `sound.air(rng, n, low, high)` give a time axis and filtered noise.
+* `session.add(stem, samples, line=, frame=, offset=, db=, pan=, fade=)` places a mono or stereo sound. A named `frame` uses the scene clock. With `line`, time counts from the start of that line. Without it, time counts from the start of the film. `frame` and `offset` add frames and samples. `directions.when("cue.offer.peak")` gives the frame of any time in the scene file, so a sound can follow a gesture.
 * The stems are `dialogue`, `atmosphere`, `foley` and `music`. Only voices go in `dialogue`. Put echoes and tails in `atmosphere`.
 * The owner's music stays in `audio/music/`. Read it from there, as in `sound.raw("audio/music/neon_drive.wav")`, without copying it into your episode. Corner notes which file the film uses.
 * `session.events` holds the lines, `session.times` their start in seconds and `session.stems` the raw stereo arrays.
@@ -437,6 +411,8 @@ The finished mix must land between −16.5 and −13.8 LUFS with peaks no higher
 |---|---|
 | one shot or gesture, moving, with sound | `corner direct N preview ID` |
 | any frames of the scene as it is now | `corner direct N rehearse 0,14,40:80:10,table` |
+| compare grips or poses | `corner direct N rehearse 75 --try 'grab={"offset":[0,-0.018,0.001]}' --contacts` compares the original v0 and a change. Repeat `--try` for independent changes to a cue ID or `props.NAME`. Each replaces the named fields. Raw overlap in mm includes steady grips. Zero can mean a gap. Inspect the picture too |
+| check a camera move | `corner direct N rehearse wait --motion` scans a shot or `START:END` within one shot, up to 240 frames at draft size. It shows the biggest change and warns above 25 using the film's brightness test. The final encode can differ |
 | lettering, props or hands behind subtitles | `corner direct N rehearse table --captions` samples each caption and both sides of each cut |
 | eye colour after encoding | `corner direct N eyes table,reply` after a change to a flagged shot |
 | the same frames through another camera | add `--lens X,Y,Z,X,Y,Z,FOV`, once for each camera to try |

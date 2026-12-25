@@ -12,6 +12,12 @@ SQUARE = 10
 VISIBLE = 2.0
 SHORTEST = 10
 NOTICEABLE = 30
+JUMP = 25
+
+
+def motion(previous, current, hidden):
+    """Mean absolute luma change outside the captions of both pictures."""
+    return np.abs(current - previous)[~hidden].mean()
 
 
 def luma(image):

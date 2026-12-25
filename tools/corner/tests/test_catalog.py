@@ -122,6 +122,12 @@ class CatalogTest(unittest.TestCase):
 
 
 class LiveCatalogTest(unittest.TestCase):
+    def test_holds_are_searchable_worked_examples(self):
+        for query, cue in [('phone ear', 'b_phone'), ('two hands pistol', 'g_brace'), ('open a folder', 'g_lift'),
+                           ('carry box', 'g_cake'), ('hand over dish', 'f_pull'), ('pocket phone', 'm_phone')]:
+            found = catalog.look_up(ROOT, {}, query)
+            self.assertTrue(any(cue in line and 'virtual_crew/' in line for line in found[:3]), query)
+
     def test_staging_page_uses_live_signatures_and_choices(self):
         lines = catalog.look_up(ROOT, {}, 'helpers')
         self.assertLess(len('\n'.join(lines)), 2500)

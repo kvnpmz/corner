@@ -116,3 +116,12 @@ Feature: A readable film on one picture and sound clock
     When the review packet is assembled
     Then the line is identified for listening
     And the mismatch alone neither changes the script nor rejects the movie
+
+  # test_production.test_named_effects_and_custom_samples_share_the_clock
+  @S12 @tested
+  Scenario: Anchor sound design to the action
+    Given a named moment on frame 15
+    When an effect is placed a frame before it
+    Then its sound starts on the frame 14 sample boundary in its own atmosphere or foley stem
+    And a custom recording can use the same moment with frame and sample offsets
+    And repeating the design reproduces the same samples without adding to dialogue or music

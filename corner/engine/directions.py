@@ -27,7 +27,7 @@ COLUMNS = acting.COLUMNS
 CHOICES = {
     "look": (acting.LOOK, {"manner": acting.MANNERS}),
     "feel": (acting.FEEL, {"mood": acting.MOODS}),
-    "hand": (business.HAND, {"grip": business.GRIPS, "pose": business.POSES, "rest": business.RESTS}),
+    "hand": (business.HAND + " " + business.ADJUST, {"grip": business.GRIPS, "pose": business.POSES, "rest": business.RESTS}),
     "move": (business.MOVE, {"curve": business.CURVES}),
     "walk": (footwork.WALK, {"gait": footwork.GAITS}),
     "place": (footwork.PLACE, {}),
@@ -235,6 +235,8 @@ def resolve_scene(scene, events, columns=COLUMNS):
                 "choose a known actor" if subjects is actors else "move one of the scene's props")
         if cue.get("do") in VERBS:
             spec = specs[k] = VERBS[cue["do"]](cue, actors.get(actor, {}), crew)
+            if "change" in spec.get("ground", {}) and "hands" not in actors[actor]:
+                stage["rests"][actor] = dict(L="auto", R="auto")
             clip_starts.add(f"cue.{k}.start")
             clip_ends.add(f"cue.{k}.end")
         else:
@@ -324,6 +326,25 @@ def resolve_scene(scene, events, columns=COLUMNS):
             if "hold" in specs[k]:
                 specs[k]["hold"] = until - t
         beats[k].update(readback({name: specs[k][name] for name in ("look", "hand", "move", "ground") if name in specs[k]}))
+    for shot in board["shots"]:
+        move = cameras[shot["camera"]]
+        if isinstance(move, dict) and move.keys() & {"at", "until", "over"}:
+            key = f"{shot['id']} camera {shot['camera']}"
+            require("to" in move, key, "give the move a destination with to")
+            first = at(move.get("at", shot["start"]), board, beats, events)
+            last = at(move.get("until", shot["end"] - 1), board, beats, events)
+            if "over" in move:
+                over = move["over"]
+                require(type(over) is int and over > 0, key, "give over in positive whole frames")
+                require("at" not in move or "until" not in move, key, "choose at and until, or one of them with over")
+                if "until" in move:
+                    first = last - over
+                else:
+                    last = first + over
+            if not shot["start"] <= first < last < shot["end"]:
+                raise EditBoundsError(f"{key}: keep both pictures of the move {first}..{last} "
+                                      f"inside {shot['start']}..{shot['end'] - 1}")
+            shot["move"] = dict(first=first, last=last)
     return board, beats, specs
 
 
@@ -339,7 +360,9 @@ def camera_frames(scene, board, custom=None):
         else:
             if isinstance(move, list):
                 move = {"from": move}
-            fields(move, "from to curve", label)
+            fields(move, "from to curve at until over", label)
+            span = shot.get("move", {})
+            first, last = span.get("first", shot["start"]), span.get("last", shot["end"] - 1)
             start, end = move.get("from"), move.get("to", move.get("from"))
             for point in (start, end):
                 require(isinstance(point, list) and len(point) == 7 and all(map(number, point)), label,
@@ -350,7 +373,7 @@ def camera_frames(scene, board, custom=None):
                 eye, aim, fov = custom(f, shot)
                 row = np.array([*eye, *aim, fov], float)
             else:
-                t = (f-shot["start"]) / max(1, shot["duration"]-1)
+                t = min(1., max(0., (f-first) / max(1, last-first)))
                 row = motion.mix(start, end, t if move.get("curve") == "linear" else motion.ease(t, 0, 1))
             require(row.shape == (7,) and np.isfinite(row).all() and 0 < row[6] < 180
                     and np.linalg.norm(row[:3]-row[3:6]) > 1e-6

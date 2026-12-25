@@ -11,7 +11,7 @@ import numpy as np
 PROJECT = Path(__file__).resolve().parents[3] / "corner"
 sys.path[:0] = [str(PROJECT / "engine"), str(PROJECT), str(PROJECT.parent / "tools/corner")]
 from common import CornerTestCase, engine_context
-from cornerctl import measure
+from cornerctl import measure, previews
 from cornerctl.commands import direct
 
 with engine_context():
@@ -353,6 +353,9 @@ class HandsAndProps(CrewTests):
         film.staging.PROPS["cup"] = lambda m, f: m.ball([0, 0.1, 0], 0.08, "ffffff", "grain")
         through = [mesh_checks.penetration(a, b) for one, a, two, b, *_ in business.crossings(60, {"M": film.person("M", 60)}) if two == "cup"]
         self.assertGreater(through[0]["depth"], 0.01)
+        with patch.dict(sys.modules, craft=SimpleNamespace()):
+            rows = previews.contacts(film, 61)
+        self.assertGreater(next(row["mm"] for row in rows if row["pair"] == "M.R / cup"), 10)
         inside = film.pose("M", 60)["H"].tolist()
         _, found = self.studied([["poke", "M", "hand", 20, {"side": "R", "to": inside, "grip": "tap"}]], 60)
         self.assertGreater(found["M.R", "M's head"], 10)
@@ -382,8 +385,65 @@ class HandsAndProps(CrewTests):
         for f in (20, 80, 140):
             self.assertLess(np.linalg.norm(self.tip(film, "M", "R", f) - prop("kite", f)[0]), 0.005)
 
+    def test_grip_offset_follows_the_moving_prop_on_a_custom_base(self):
+        import model
+        def prop(name, f):
+            return [0., 1.1, .4], model.ry(f)
+        def base(k, f, events, speech):
+            return dict(y=.96, z=.001*f)
+        source = scene({"M": {}}, [["take", "M", "hand", 0, {"side": "R", "to": "box", "grip": "under"}]],
+                       props={"box": "python"})
+        self.play(source, base=base, prop=prop)
+        old = business.crew()
+        other = previews.variant(source, 'take={"offset":[0.02,0,-0.04]}')
+        self.play(other, base=base, prop=prop)
+        for f in (0, 60, 90):
+            before, after = (c.arm("M", "R", f) for c in (old, business.crew()))
+            np.testing.assert_allclose(after["wrist"] - before["wrist"], prop("box", f)[1] @ [.02, 0, -.04])
+            np.testing.assert_allclose(after["palm"], before["palm"])
+        self.assertNotIn("offset", source["actions"][0][4])
+
 
 class Walks(CrewTests):
+    def test_last_and_first_step_meet_the_seat_change(self):
+        moves = [["arrive", "M", "walk", 70, {"to": [0, 2], "over": 50}],
+                 ["down", "M", "place", 100, {"sit": True, "over": 30}],
+                 ["up", "M", "place", 140, {"stand": True, "over": 30}],
+                 ["leave", "M", "walk", 190, {"to": [0, 4], "over": 50}]]
+        film = self.play(scene(STANDING, moves, end=200))
+        self.assertEqual(business.check(film), [])
+        for side in ("L", "R"):
+            for join in (70, 140):
+                feet = [film.pose("M", f)["P"]["foot." + side] for f in range(join-1, join+2)]
+                self.assertLess(np.max(np.abs(np.diff(feet, axis=0))), .04)
+                self.assertAlmostEqual(feet[1][1], .092, places=3)
+
+    def test_rise_plant_settle_and_walk(self):
+        from ensemble import studio
+        start = {"M": {"sit": [1, 2, 90]}}
+        moves = [["up", "M", "place", "moment.bell", {"stand": True, "over": 30}],
+                 ["down", "M", "place", 80, {"sit": True, "over": 30}],
+                 ["again", "M", "place", 110, {"stand": [1.38, 2, 90], "over": 25}],
+                 ["go", "M", "walk", 155, {"to": [2, 2], "over": 39}]]
+        film = self.play(scene(start, moves, moments={"bell": 40}, end=170))
+        self.assertEqual(film.beats["up"]["start"], 10)
+        self.assertGreater(film.column("M", "bx")[19], 20)
+        self.assertAlmostEqual(film.column("M", "y")[19], .554)
+        np.testing.assert_allclose(film.column("M", "x")[[0, 40, 80, 160]], [1, 1.38, 1, 2])
+        self.assertEqual(business.check(film), [])
+        for bone in ("foot.L", "foot.R"):
+            planted = [film.pose("M", f)["P"][bone] for f in range(20, 70)]
+            self.assertLess(np.ptp(planted, axis=0).max(), .001)
+        self.assertIn("seat_key", film.pose("M", 18))
+        self.assertNotIn("seat_key", film.pose("M", 41))
+        for f, count in ((0, 3), (40, 2), (80, 3)):
+            uniforms = studio.shades(studio.under(film.pose("M", f)))
+            self.assertEqual(uniforms["shadeCount"], count)
+            self.assertAlmostEqual(uniforms["shadeAt"][0][1], 0, places=3)
+        self.refuse("finish", scene(start, [moves[0], ["early", "M", "place", 54, {"sit": True, "over": 22}]],
+                                    moments={"bell": 40}))
+        self.refuse("heading", scene(start, [["wrong", "M", "place", 40, {"stand": [0, 1, 180], "over": 20}]]))
+
     def test_place_needs_an_initial_pose_and_a_heading(self):
         seat = ["chair", "M", "place", 50, {"sit": [1, -0.75, 0]}]
         self.refuse("chair.*M.*initial.*sit.*stand", scene({"M": {}}, [seat]))
@@ -606,7 +666,7 @@ class Commands(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual((data["ok"], data["cmd"], data["result"]), (True, "direct", "ok"))
         self.assertEqual(set(data["cues"]), {"look", "feel", "hand", "move", "walk", "place", "idle"})
-        self.assertEqual(data["cues"]["place"]["settings"], ["sit", "stand", "seat"])
+        self.assertEqual(data["cues"]["place"]["settings"], ["sit", "stand", "seat", "over"])
         self.assertIn("snap", data["cues"]["look"]["manner"])
         self.assertIn("calm", data["cues"]["idle"]["style"])
         self.assertEqual(data["actions"].keys(), gestures.ACTIONS.keys())
@@ -651,6 +711,25 @@ class Commands(CornerTestCase):
         self.assertEqual([word for _, word in estimated["words"]], ["Well,", "that", "is", "all."])
         self.assertEqual([measured["word_source"], estimated["word_source"]], ["measured", "estimated"])
         self.assertNotIn("placed", measured)
+
+    def test_rehearse_before_the_lock_uses_the_audition_and_labels_stand_ins(self):
+        import directed
+        spec, bank = self.tmp / "voices.json", self.tmp / "options.json"
+        (self.tmp/"SCRIPT.md").write_text("**M / hello** Hello\n")
+        spec.write_text(json.dumps(dict(lines=dict(hello=dict(sample=2401)))))
+        clip = self.tmp/"chosen.wav"
+        clip.write_bytes(b"selected")
+        event = dict(id="hello", text="Hello", speaker="M", samples=16000, path=str(clip), sha256=sound.digest(clip))
+        bank.write_text(json.dumps(dict(hello=[dict(event=event, words=[.1])])))
+        with patch.multiple(voicebank, SPEC=spec, HERE=self.tmp, OPTIONS=bank), patch.object(directed, "local", Path):
+            events, assumed = previews.audition()
+            self.assertEqual(assumed, ["hello"])
+            self.assertEqual(events[0]["words"], [.1])
+            self.assertEqual(events[0]["startSample"], 2401)
+            self.assertFalse((self.tmp/"approved.json").exists())
+            clip.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "changed"):
+                previews.audition()
 
     def test_word_inspection_and_cues_share_the_sample_clock(self):
         text = Words.TEXT

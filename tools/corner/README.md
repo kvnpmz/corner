@@ -64,6 +64,8 @@ Logs are in `episodes/partN/checks/cli/`. Read the digest first. It usually has 
 | `corner direct N preview ID` | renders one shot or gesture with sound |
 | `corner direct N rehearse 0,14,table` | draws up to sixteen frames of the scene as its files are now, beside a build if one is running. `--crop` cuts out a detail, and `--lens X,Y,Z,X,Y,Z,FOV` tries another camera |
 | `corner direct N rehearse table --captions` | samples overlapping captions and both sides of the cuts in named shots |
+| `corner direct N rehearse 75 --try ID=JSON --contacts` | compares the current pose with independent changes to a cue or `props.NAME` and reports mesh overlaps. Add `--draft` to rehearse from audition picks before lock |
+| `corner direct N rehearse table --motion` | scans one shot or range for jumps at draft size and returns up to eight pictures |
 | `corner direct N eyes table,reply` | samples encoded eye colour without a build. Warnings are advisory |
 | `corner reference find WORDS`, `corner reference frames PART 90,910` | finds film card mentions and source leads, or displays labelled frames from a verified master |
 | `corner direct N where 0,14 --on M` | says where eyes, hands and props are, in metres and pixels, and by how many degrees each person looks past the others. `--at X,Y,Z` adds a point and `--bone foot.L` a joint |

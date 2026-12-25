@@ -221,3 +221,20 @@ Feature: Lock dialogue and turn a scene into a timed performance
     Then the torso is bent by 38 degrees and height drops by 0.1 metres at frames 45 and 51
     And other channels are unchanged and the bend subsides
     And a conflicting unblended lean is refused
+
+  # test_direct.test_camera_holds_either_side_of_a_named_move
+  @T22 @tested
+  Scenario: Move the camera for part of a shot
+    Given a word begins on frame 12 and a gesture peaks on frame 32
+    When a camera moves from that word until that peak
+    Then the first lens holds through frame 12 and the final lens holds from frame 32
+    And either endpoint can be replaced by a duration of 20 frames
+    But a reversed, empty or out-of-shot move is refused
+
+  # test_production.test_shortening_an_audition_keeps_the_original
+  @T23 @tested
+  Scenario: Shorten a quiet interval inside one reading
+    Given an audition with silence between take frames 8 and 17
+    When a read requests shorten [8,17]
+    Then the variant is nine picture frames shorter and the original recording is unchanged
+    But a cut through speech or a simultaneous custom repair is refused

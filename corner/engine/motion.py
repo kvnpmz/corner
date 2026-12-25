@@ -3,8 +3,11 @@
 import numpy as np
 
 
-def ease(f, a, b):
-    """Smooth 0 to 1 between frames a and b, held outside them."""
+def ease(f, a=0, b=1):
+    """Smooth 0 to 1 between frames or named times a and b. ease(u) takes a fraction, held outside 0..1."""
+    if isinstance(a, str) or isinstance(b, str):
+        from directions import when
+        a, b = when(a), when(b)
     t = min(1, max(0, (f - a) / (b - a)))
     return t * t * (3 - 2 * t)
 

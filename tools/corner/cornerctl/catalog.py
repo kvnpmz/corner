@@ -1,5 +1,6 @@
 """What the commands, the guides, the shared engine and earlier films offer, read as text without importing any of it."""
 import ast
+import json
 import math
 import re
 from functools import lru_cache
@@ -150,6 +151,7 @@ def _told(line, text):
 
 def entries(root, registry):
     """Everything that can be looked up."""
+    yield from holds(root)
     for name in sorted(set(registry) - {'help'}):
         for command, does in getattr(registry[name], 'EXAMPLES', []):
             yield Entry('command', _told(command, does), f'{name} {does}', command)
@@ -243,8 +245,34 @@ def card(root, module, path, tree):
     return [f'{module} is {path.relative_to(root)}', *itself, *(_told(written, does) for _, written, does, _ in offers(tree))]
 
 
+def holds(root):
+    """Small working excerpts from the crew restagings. Keep their real IDs so the rest is easy to find."""
+    examples = [
+        ('Two hands on a pistol • ready + brace', 27, 'ggun', ('g_gun', 'g_brace')),
+        ('Phone at the ear • handset', 27, 'bobs', ('b_phone',)),
+        ('Phone from pocket to ear • handset', 27, 'phone', ('m_phone', 'answer')),
+        ('Hand over a dish • rim', 28, 'dish', ('c_push', 'push', 'f_pull', 'pull')),
+        ('Open a hinged lid or folder • pinch + pivot', 26, 'lid', ('g_lift', 'opens')),
+        ('Carry a cake or box in both hands • under', 25, 'cake', ('g_enter', 'g_cake')),
+    ]
+    for title, part, prop, keys in examples:
+        rel = f'../test/virtual_crew/part{part}/cues.json'
+        path = root / rel
+        if not path.is_file():
+            continue
+        scene = json.loads(path.read_bytes())
+        cues = {cue[0]: cue for cue in scene['actions']}
+        excerpt = dict(props={prop: scene['props'][prop]}, actions=[cues[k] for k in keys])
+        line = f'{title} • {rel} ' + json.dumps(excerpt, separators=(',', ':'))
+        yield Entry('hold', line, title, line)
+
+
 HELPERS = {
     'directions': 'when spoken',
+    'motion': 'ease keys pulse',
+    'sound': 'clock air EFFECTS shorten',
+    'soundstage': 'Session.fx',
+    'ensemble.studio': 'scene shadow',
     'acting': 'MANNERS MOODS IDLES direction sights',
     'business': 'GRIPS POSES RESTS pose shown places draw',
     'ensemble.hands': 'SHAPES POINTS spec touching blend repose grip hand_axes',
@@ -285,6 +313,9 @@ def piece(root, module, path, name, node):
 
 def named(root, topic):
     """The module, function or section that a topic names exactly, as lines, or None."""
+    if topic.casefold() == 'holds':
+        return ['Adapt the actor, prop and times. Draw with staging.PROPS and business.draw. '
+                'Hand cues work with blocking.base and Python props too.', *(e.line for e in holds(root))]
     if topic.casefold() == 'helpers':
         return helpers(root)
     if topic.casefold() in ('directing', 'directing.md'):

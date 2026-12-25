@@ -71,7 +71,12 @@ def lines():
         variants = []
         for i, item in enumerate(reads):
             item = {"delivery": item} if isinstance(item, str) else item
-            require(item.keys() <= {"delivery", "tag", "repair", "voice"}, key, "unknown read option")
+            require(item.keys() <= {"delivery", "tag", "repair", "voice", "shorten"}, key, "unknown read option")
+            span = item.get("shorten")
+            if "shorten" in item:
+                require(not item.get("repair") and isinstance(span, list) and len(span) == 2
+                        and all(type(f) is int for f in span) and 0 < span[0] < span[1],
+                        key, 'use "shorten": [first, end] in take frames, separately from a custom repair')
             v = item.get("voice", voice)
             require(v == voice or (actor not in sound.cast and v in phonon), key, "invalid alternate voice")
             delivery = item.get("delivery", caption)
@@ -87,6 +92,7 @@ def lines():
                     delivery=delivery,
                     tag=tag,
                     repair=item.get("repair"),
+                    **({"shorten": span} if span else {}),
                 )
             )
         result[key] = row, variants
@@ -104,13 +110,22 @@ def take(spec, generate=False):
         )[0]
 
     event = fetch(tag)
-    if spec["repair"]:
-        import craft
-
+    if spec["repair"] or "shorten" in spec:
         raw = event["path"]
-        tag += "-" + spec["repair"] + "-" + event["sha256"][:16]
+        if "shorten" in spec:
+            first, end = spec["shorten"]
+            name = f"shorten-{first}-{end}"
+            try:
+                repaired = sound.shorten(sound.raw(raw), first, end)
+            except ValueError as exc:
+                raise ValueError(f"{key}: {exc}") from exc
+        else:
+            import craft
+            name = spec["repair"]
+            repaired = craft.repair(key, name, sound.raw(raw))
+        tag += "-" + name + "-" + event["sha256"][:16]
         dest = directed.local(sound.takepath(voice, text, tag))
-        y = np.asarray(craft.repair(key, spec["repair"], sound.raw(raw)), dtype="f")
+        y = np.asarray(repaired, dtype="f")
         require(y.ndim == 1 and np.isfinite(y).all(), key, "bad repaired signal")
         if generate and not dest.exists():
             with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
@@ -118,6 +133,7 @@ def take(spec, generate=False):
                 wavfile.write(p, sound.rate, y)
                 sound.wav(p)
                 os.link(p, dest)
+        require(dest.is_file(), key, "audition the edited reading with corner build N voices")
         rate, stored = wavfile.read(dest)
         require(
             rate == sound.rate and np.array_equal(y, stored),
@@ -214,6 +230,27 @@ def placed(e, row, events):
     return event
 
 
+def projected(bank, *, draft=False):
+    """Project the audition on the production clock. Only a draft can stand in take zero for a missing pick."""
+    choices = read(SPEC)["lines"]
+    events = []
+    for line, caption in script_lines().items():
+        require(line in choices and line in bank, line, "script changed since the audition")
+        row = choices[line]
+        i = row.get("pick")
+        assumed = draft and i is None
+        if assumed:
+            i = 0
+        require(type(i) is int and 0 <= i < len(bank[line]), line, "choose an auditioned reading")
+        option = bank[line][i]
+        event = option["event"]
+        require((event["speaker"], event["text"]) == caption, line, "script changed since the audition")
+        if "words" in option:
+            event = dict(event, words=option["words"])
+        events.append(placed(event, row, events))
+        yield line, i, events[-1], assumed
+
+
 def conform(approve=False):
     choices = lines()
     part = HERE.name.removeprefix("part")
@@ -271,6 +308,6 @@ def inputs():
     paths = [SPEC, OPTIONS, DECISIONS, *getattr(craft, "inputs", lambda: [])()]
     for row, variants in lines().values():
         s = variants[row["pick"]]
-        if s["repair"]:
+        if s["repair"] or "shorten" in s:
             paths.append(sound.takepath(s["voice"], s["delivery"], s["tag"]))
     return paths

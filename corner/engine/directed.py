@@ -193,15 +193,13 @@ def tracks(events, n, *, scene=None, plan=None):
     return {k: v.tolist() for k, v in art.items()}, animation
 
 
-def compile_scene():
+def performance(scene, events, resolve_edit=resolve):
+    """Play a scene on a supplied dialogue clock in memory, without making a production receipt."""
     import blocking
     import registry
     import roster
-    before = fingerprint()
-    scene = read(HERE / "cues.json")
-    events = locked()
     columns = getattr(blocking, "COLUMNS", COLUMNS)
-    plan = resolve(scene, events, columns)
+    plan = resolve_edit(scene, events, columns)
     board, beats, _ = plan
     require(set(scene["actors"]) == set(registry._registered) == set(roster.order), "actors",
             "match registered roster IDs, including offscreen actors")
@@ -210,10 +208,18 @@ def compile_scene():
     cameras = showing((board, beats, events), camera_frames, scene, board, getattr(blocking, "camera", None))
     art, anim = tracks(events, board["frames"], scene=scene, plan=plan)
     text = subtitles.compose(events, board["shots"], board["frames"], scene.get("subtitles", {}), sound.wav)
-    bundle = {"performance.json": encode(events), "shots.json": encode(board),
-              "cameras.json": encode(dict(frames=cameras)), "animation.json": encode(anim),
-              "articulation.json": encode(art),
-              "candidate.srt": subtitles.write(text).encode()}
+    return dict(performance=events, shots=board, cameras=dict(frames=cameras), animation=anim,
+                articulation=art, beats=beats), subtitles.write(text)
+
+
+def compile_scene():
+    import registry
+    import roster
+    before = fingerprint()
+    parts, captions = performance(read(HERE / "cues.json"), locked())
+    board, beats = parts["shots"], parts.pop("beats")
+    bundle = {f"{name}.json": encode(value) for name, value in parts.items()}
+    bundle["candidate.srt"] = captions.encode()
     require(fingerprint() == before, "inputs", "changed during compile, retry")
     from cornerctl.inputs import recovery, tooling
     copies, manifest = recovery(Path.cwd(), before)

@@ -97,7 +97,7 @@ def mentions(text):
             continue
         value = False
         for word in re.findall(r'"[^"\n]*"|\S+', found[2]):
-            bare = word if word.startswith('"') else word.strip('[]').rstrip('.,;:)\'"`')
+            bare = word if word.startswith(('"', "'")) else word.strip('[]').rstrip('.,;:)\'"`')
             bare = WORDS.get(bare, bare)
             if not (value or word.startswith('"') or ARGUMENT.fullmatch(bare) or bare in MODES.get(name, ())
                     or bare in WORDS.values()):

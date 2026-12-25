@@ -22,11 +22,11 @@ EXAMPLES = [
     ('corner direct 19 takes --timing', 'draft line spans from picks, take zero where undecided'),
     ('corner direct 19 take hook', 'inspect individual alternatives and clip paths'),
     ('corner direct actions', 'looks, moods, hands, props, walks and gestures, with their settings'),
-    ('corner direct 18 shot wide', 'cast, lines, hold, subtitles and actions'),
-    ('corner direct 18 actor M', 'shots, speech and beats'),
+    ('corner direct 18 shot wide', 'cast, lines and actions, or corner direct 18 actor M for one actor'),
     ('corner direct 18 compile', 'write performance and edit from locked takes'),
-    ('corner direct 18 preview reply', 'prep if needed and render an action or shot'),
+    ('corner direct 18 preview reply', 'shot with audio, or corner direct 18 rehearse reply --motion for jumps'),
     ('corner direct 18 rehearse table --captions', 'sample captions and both sides of the cuts'),
+    ("""corner direct 18 rehearse 60 --try 'reach={"grip":"pinch"}' --contacts""", 'compare holds, add --draft before lock'),
     ('corner direct 18 eyes reply,table', 'sample encoded eye colour on named shots before a candidate'),
     ('corner direct 18 where 14,55 --on M,cup', 'eyes, gaze, hands and props in metres and pixels'),
     ('corner direct 18 trial 120:240', 'eyelines, faces, contacts and craft.check, all at once'),
@@ -34,7 +34,7 @@ EXAMPLES = [
 ]
 SPEC = re.compile(r'[A-Za-z_0-9:,-]+')
 ID = re.compile(r'[A-Za-z_][A-Za-z_0-9-]*')
-OPTIONS = dict(rehearse=('crop', 'wide', 'lens', 'captions'), where=('on', 'at', 'bone'), takes=('timing',))
+OPTIONS = dict(rehearse=('crop', 'wide', 'lens', 'captions', 'try', 'draft', 'contacts', 'motion'), where=('on', 'at', 'bone'), takes=('timing',))
 STALE = 'The files changed since the last prep, so this shows them as they are now'
 
 
@@ -48,6 +48,10 @@ def add_arguments(parser):
     parser.add_argument('--timing', action='store_true', help='takes: project the dialogue clock before approval')
     parser.add_argument('--wide', action='store_true', help='rehearse: up to 1440x2560 for fine detail')
     parser.add_argument('--lens', action='append', metavar='X,Y,Z,X,Y,Z,FOV', help='rehearse: try a camera, repeat for more')
+    parser.add_argument('--try', action='append', metavar='ID=JSON', help='rehearse: vary cue or props.NAME settings, repeat for alternatives')
+    parser.add_argument('--draft', action='store_true', help='rehearse: use audition picks, take zero if undecided')
+    parser.add_argument('--contacts', action='store_true', help='rehearse: measure raw mesh overlaps in mm')
+    parser.add_argument('--motion', action='store_true', help='rehearse: scan adjacent frames of one short shot or range')
     parser.add_argument('--on', metavar='ID,...', help='where: these actors and props, also off screen')
     parser.add_argument('--at', action='append', metavar='X,Y,Z', help='where: a point to find and to look at')
     parser.add_argument('--bone', metavar='NAME,...', help='where: more joints, such as foot.L')
@@ -105,12 +109,19 @@ def run(args, ctx):
         if not (engine / 'directions.py').is_file():
             engine = TOOL_ROOT.parents[1] / 'corner/engine'
         cues = query(ctx, ['-c', 'import directions,json; print(json.dumps(directions.catalog()))'], engine)
+        from ..catalog import holds
+        examples = list(holds(engine.parent))
         gestures = cues.pop('gestures')
         lines = [' • '.join([f"{k}: {' '.join(row.pop('settings'))}", *(f"{name}: {', '.join(names)}" for name, names in row.items())])
                  for k, row in json.loads(json.dumps(cues)).items()]
         lines += [f"{k}: {','.join(row['controls'])} rise={row['rise']} fall={row['fall']}" for k, row in gestures.items()]
-        return Result(cmd=NAME, summary=lines + ['phrase: custom keys', 'camera: cut, ease, linear, python'], max_lines=len(lines) + 4,
-                      data=dict(cues=cues, actions=gestures, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
+        lines.extend(['phrase: custom keys', 'camera: cut, ease, linear, python • at + over or until within the shot',
+                      'Rise from a chair • ["up","G","place","moment.bell",{"stand":true,"over":30}] • use sit to settle'])
+        if examples:
+            lines.extend([e.line for e in examples[:2]])
+            lines.append('corner help holds • pocket, handoff, lid, carry • rehearse FRAME --try ID=JSON --contacts')
+        return Result(cmd=NAME, summary=lines, max_lines=len(lines) + 4,
+                      data=dict(cues=cues, holds=[e.line for e in examples], actions=gestures, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
     if not n:
         raise UsageError(f'name the episode, for example corner direct 26 {mode}')
     layout = Layout(ctx.project_root)
@@ -179,6 +190,8 @@ def run(args, ctx):
         shot = data['shot']
         lines = [f"{key} [{shot['start']},{shot['end']}) camera={shot['camera']} visible={shot['visible']}",
                  f"lines={shot['lines']} offscreen={shot['offscreen']} {shot['action']}"[:180]]
+        if 'move' in shot:
+            lines.append(f"camera moves from frame {shot['move']['first']} to {shot['move']['last']}")
         if 'hold' in shot:
             hold = shot['hold']
             lines.append(f"hold [{hold['start']},{hold['end']}) {hold['why']}")
@@ -221,6 +234,8 @@ def takes(layout, n, key):
         if not key:
             lines.append(name+' '+ ' / '.join(f"{r['index']}={r['frames']}f {r['db']}dB"
                          + ('*' if r['inspect'] else '') for r in items[name]))
+    if key and any(r['silent'] for r in items[key]):
+        lines.append('Shorten a pause with "shorten":[first,end] inside the quiet take frames • corner help shorten pause')
     if not key:
         pairs = ['  |  '.join(lines[i:i+2]) for i in range(0, len(lines), 2)]
         lines = ['* transcript differs • corner direct %s take ID' % n] + pairs[:12] + (
@@ -244,7 +259,29 @@ def _stills(ctx, layout, args, words):
     return Result(cmd=NAME, episode=n, data=answer, artifacts=dict(sheet=where, rehearse=answer['sheet']), summary=[
         f"Sheet {where} {answer['size'][0]}x{answer['size'][1]}" + (' • nothing changed since that sheet' if answer['known'] else ''),
         f"{len(answer['frames'])} frames • " + shorten(', '.join(answer['shots']), 150),
-        *_now(answer)])
+        *_rehearsal_notes(answer)], max_lines=26)
+
+
+def _rehearsal_notes(answer):
+    if 'assumed' in answer:
+        yield 'Draft audition' + (' • take zero assumed for ' + ', '.join(answer['assumed']) if answer['assumed'] else '')
+    else:
+        yield from _now(answer)
+    if 'alternatives' in answer:
+        yield 'v0 as written • ' + ' • '.join(f'v{i} {v}' for i, v in enumerate(answer['alternatives'], 1))
+    if 'motion' in answer:
+        row = answer['motion']
+        yield (f"Peak luma change {row['change']:.2f} at {row['pair']} • small preview, limit {row['limit']}"
+               + (' • inspect jump' if row['inspect'] else ''))
+    if 'contacts' in answer:
+        yield from answer['unchecked']
+        yield 'Raw overlap in mm / allowance • zero can mean a gap • --json for all pairs'
+        for sample in answer['contacts']:
+            pairs = sample['pairs']
+            top = sorted(pairs, key=lambda p: p['mm'] - p['give'], reverse=True)
+            hits = [f"{p['pair']} {p['mm']:g}/{p['give']:g}" for p in top if p['at'] is not None]
+            label = ' • '.join(hits[:3]) or ('no overlap' if pairs else 'no pairs to measure')
+            yield f"v{sample['version']} frame {sample['frame']} • {label}"
 
 
 def _eyes(ctx, layout, args, words):

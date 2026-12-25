@@ -28,6 +28,10 @@ class Session:
         self.stems = {k: np.zeros((self.samples, 2), "f") for k in STEMS}
 
     def add(self, stem, x, *, line=None, frame=0, offset=0, db, pan=0.0, fade=0.01):
+        if isinstance(frame, str):
+            from directions import when
+            require(line is None, stem, "a named frame already counts from the start of the film, omit line")
+            frame = when(frame)
         start = round(self.times[line] * sound.rate) if line else 0
         start += frame * sound.spf + offset
         require(
@@ -40,6 +44,20 @@ class Session:
             "invalid placement, level, pan or fade",
         )
         sound.add(self.stems[stem], x, start / sound.rate, db, pan, fade)
+
+    def fx(self, name, at=0, *, db, seconds=None, pan=0., seed=None, fade=None):
+        """Place room, traffic, knock, cloth or paper on a frame, cue or word. Set seed to repeat a texture."""
+        from directions import when
+        require(name in sound.EFFECTS, name, "choose " + ", ".join(sound.EFFECTS))
+        make, stem, length, edge = sound.EFFECTS[name]
+        frame = when(at) if isinstance(at, str) else at
+        require(type(frame) is int and 0 <= frame * sound.spf < self.samples, name, "start inside the film")
+        if seconds is None:
+            seconds = length or (self.samples - frame * sound.spf) / sound.rate
+        require(np.isfinite(seconds) and .01 <= seconds <= 60, name, "give 0.01 to 60 seconds")
+        rng = np.random.default_rng(frame if seed is None else seed)
+        x = make(sound.clock(seconds), rng)
+        self.add(stem, x, frame=frame, db=db, pan=pan, fade=edge if fade is None else fade)
 
     def render(self, mix):
         for e in self.events:

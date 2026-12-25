@@ -60,11 +60,11 @@ POSES = {
                   elbow=(0.88, -1, -0.42)),
 }
 
-HAND = "side to grip pose until rise fall arc lean"
+HAND = "side to grip pose until rise fall arc lean offset"
 MOVE = "to turn with by over arc curve"
 RESTS = ("table", "lap", "hang", "row")
 PLACES = ("top", "rim", "side", "axis", "under", "origin")
-_ADJUST = "wrist fwd palm elbow shape point where sink reach pivot"
+ADJUST = "wrist fwd palm elbow shape point where sink reach pivot"
 _ACROSS, _ABOVE, _ON = 0.218, 0.06, 0.31
 _STRETCH, _FARTHEST, _STAY = 0.985, 40.0, 12
 
@@ -163,7 +163,7 @@ def _frames(cue, name, default, tempo=1):
 def _adjusted(row, cue, key):
     """A named grip or pose with whatever numbers the cue changes in it."""
     row = dict(row)
-    for name in cue.keys() & set(_ADJUST.split()):
+    for name in cue.keys() & set(ADJUST.split()):
         value = cue[name]
         if name in ("wrist", "fwd", "palm", "elbow"):
             point(value, key)
@@ -182,7 +182,7 @@ def _adjusted(row, cue, key):
 def hand(cue, profile, scene):
     """Timing and settings of one hand cue: reach, hold and let go."""
     key, tempo = cue["id"], profile.get("tempo", 1)
-    fields(cue, f"id do actor at {HAND} {_ADJUST}", key)
+    fields(cue, f"id do actor at {HAND} {ADJUST}", key)
     side = cue.get("side")
     require(side in SIDES or side == "both", key, 'name the hand, "side": "L", "R" or "both"')
     row = dict(side=side, rise=_frames(cue, "rise", 16, tempo), fall=_frames(cue, "fall", 14, tempo))
@@ -200,6 +200,10 @@ def hand(cue, profile, scene):
     if "to" in cue:
         target = cue["to"]
         row["to"] = target if target in RESTS else place(target, scene.known, key)
+    if "offset" in cue:
+        require("grip" in row and isinstance(row["to"], str) and row["to"].partition(".")[0] in scene.spots,
+                key, "offset moves a grip in the prop's own axes, give a prop or prop.spot")
+        row["offset"] = point(cue["offset"], key)
     row["arc"] = cue.get("arc", 0.09)
     require(number(row["arc"]), key, "give arc in metres")
     require(side != "both" or "grip" not in row or row.get("to") in RESTS or scene.solids.get(str(row["to"]).partition(".")[0]), key,
@@ -613,6 +617,8 @@ class Crew:
             touching = was.T @ (self.contact(k, peak)[0] - base)
             turned = slerp(spin, was, go["grip"]["pivot"])
             at, wrist = at + spin @ touching, wrist - touching
+        if "offset" in go:
+            at = at + spin @ go["offset"]
         return at + turned @ wrist, turned @ fwd, turned @ palm
 
     def _wrist(self, k, f):
@@ -664,9 +670,13 @@ class Crew:
     def _rest(self, p, side, name):
         from ensemble import hands
 
-        if name == "hang":
+        if name in ("hang", "auto"):
             arm = hands.hang(p, SIDES[side])
             arm["wrist"] = arm["wrist"] + p["R"]["root"] @ p.get("swing", {}).get(side, np.zeros(3))
+            if name == "auto" and p["sit"]:
+                lap = hands.thigh(p, SIDES[side], "lap")
+                arc = p["seat"] @ [.07 * SIDES[side], .052, .04]
+                return hands.blend(arm, (p["sit"], lap, arc))
             return arm
         return hands.thigh(p, SIDES[side], "lap") if name == "lap" else hands.settled(p, side)
 
@@ -699,7 +709,7 @@ class Crew:
         """Both arms of an actor, leaving out the ones that simply follow their row."""
         rests = self.stage["rests"].get(key, {})
         return {side: self.arm(key, side, f) for side in SIDES
-                if (key, side) in self.steps or rests.get(side, "row") in ("lap", "hang") or self._riding(key, side, f)[0]}
+                if (key, side) in self.steps or rests.get(side, "row") in ("lap", "hang", "auto") or self._riding(key, side, f)[0]}
 
     def _grasps(self, key, f):
         """(prop, side) for every hand that holds a thing, or is on its way to or from it."""
@@ -919,7 +929,11 @@ def finish(key, p, f):
     arms, feet = film.arms(key, f), film.ground.feet(key, f) if key in film.stage["starts"] else {}
     if arms or feet:
         hands.repose(p, arms, feet)
-    now = film.ground.span(key, f)[1] if key in film.stage["starts"] else None
+    now = None
+    if key in film.stage["starts"]:
+        begin, now, go = film.ground.span(key, f)
+        if isinstance(go, footwork.SeatChange) and f < begin + go.over:
+            now = go.seat
     tables = [furniture.Surface(*row) for row in film.stage["surfaces"].values()]
     seat = furniture.Surface(now["x"], now["z"], 0.47, 0.47, now["seat"], now["heading"]) if now and now["kind"] == "sit" else None
     if tables or seat:
@@ -980,12 +994,13 @@ def draw(mesh, f, names=None):
     return mesh
 
 
-def crossings(f, people):
+def crossings(f, people, *, raw=False):
     """Pairs for the clearance check: hands against faces and what they hold, and held things against their owner.
 
     Skin gives as far as the grip's sink. The depth of a crossing says too much at the thin rim of a dish, so a hand
     that no longer touches once its skin is drawn in that far passes too. A hold that does not change is looked at
     twice a second. Only hands the scene moves are checked, and only the props of staging.PROPS.
+    For a rehearsal measurement raw gives every pair on the selected frame, before allowing for soft skin.
     """
     import play
     from model import Mesh
@@ -999,6 +1014,8 @@ def crossings(f, people):
 
     def pair(k, side, name, thing):
         skin, give = mesh_checks.hands(people[k][1], play.cast[k])["LR".index(side)], film._give(k, side, name)
+        if raw:
+            return f"{k}.{side}", skin, name, thing, give
         drawn = skin.copy()
         drawn[:, :3] -= give * drawn[:, 3:6]
         clear = not mesh_checks.hits(drawn, thing, include_edges=True)
@@ -1014,7 +1031,7 @@ def crossings(f, people):
         for name in dict(held):
             thing = draw(Mesh(), f, {name})
             yield from (pair(k, side, name, thing) for other, side in held
-                        if other == name and (f % 15 == 0 or not film.steady(k, side, name, f)))
+                        if other == name and (raw or f % 15 == 0 or not film.steady(k, side, name, f)))
             for word, own in (("head", layers(k, "head")), ("clothes", layers(k, "coat", "cloth"))):
                 if own:
                     yield name, thing, f"{k}'s {word}", own
@@ -1058,6 +1075,8 @@ def check(play, near=0.012):
             for side in SIDES if go else ():
                 miss, f = worst(actor, seen(actor, begin, begin + go.over, 9), "foot." + side, lambda f: go.feet(f)[side][0])
                 if miss > near:
+                    advice = ("check the seat height and distance to the standing position" if isinstance(go, footwork.SeatChange)
+                              else "give the walk more time or a shorter step")
                     out.append(f"{actor}'s {'left' if side == 'L' else 'right'} foot is {1000 * miss:.0f} mm off its step on frame {f}, "
-                               "give the walk more time or a shorter step")
+                               + advice)
     return out

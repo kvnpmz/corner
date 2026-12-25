@@ -214,3 +214,22 @@ Feature: Direct a performance from a scene and selected episode hooks
     Then the error names the cue and actor and asks for an initial sit or stand
     When the actor starts standing and the seat has a position and heading
     Then the actor occupies the seat from frame 50
+
+  # test_crew.test_grip_offset_follows_the_moving_prop_on_a_custom_base
+  @A20 @tested
+  Scenario: Adjust the contact point on a prop in motion
+    Given a hand holding a turning object with the base and object placed by Python
+    When the director offsets the grip in metres
+    Then the wrist adjustment rotates with the object and preserves the palm orientation
+
+  # test_crew.test_rise_plant_settle_and_walk
+  # test_crew.test_last_and_first_step_meet_the_seat_change
+  @A21 @tested
+  Scenario: Get up from a seat and walk away
+    Given a seated actor and a place cue to stand over 30 frames ending on a bell at frame 40
+    When the action plays
+    Then the actor starts forward at frame 10 and lifts with planted feet
+    And at frame 40 the actor is standing 38 centimetres forward facing the same direction
+    And the actor can sit back down, rise again and start a walk
+    And both feet are planted where a walk meets a seat change
+    But overlapping changes of place and a turn during the rise are refused

@@ -88,6 +88,25 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(g[17, 7], 18)
         self.assertEqual(self.compile(), a)
 
+    def test_camera_holds_either_side_of_a_named_move(self):
+        camera = self.scene['cameras']['glass']
+        self.events[0].update(text='He was punctual.', words=[0., .15, .4], startSample=0)
+        for settings in (dict(at='word.four.punctual', over=20), dict(until='cue.dip.peak', over=20),
+                         dict(at='line.four.end-4', until='cue.dip.peak', curve='linear')):
+            self.scene['cameras']['glass'] = camera | settings
+            board = resolve_scene(self.scene, self.events)[0]
+            self.assertEqual(board['shots'][0]['move'], dict(first=12, last=32))
+            rows = camera_frames(self.scene, board)
+            self.assertTrue(all(r[1:] == camera['from'] for r in rows[:13]))
+            self.assertTrue(all(r[1:] == camera['to'] for r in rows[32:62]))
+            self.assertAlmostEqual(rows[22][-1], 53)
+            self.assertAlmostEqual(rows[17][-1], 54 if 'curve' in settings else 54.375)
+        for settings in (dict(at=30, over=32), dict(at=1, until=1), dict(at=1, over=0),
+                         dict(at=30, until=50, over=20), dict(until='word.four.missing')):
+            self.scene['cameras']['glass'] = camera | settings
+            with self.assertRaises(ValueError):
+                self.compile()
+
     def test_profiles_recovery_and_custom_rig(self):
         self.scene['actors']['M'].update(tempo=2, strength=.5, rest={'roll':2})
         self.scene['actions'] = [['yes','M','nod',30], ['recover','M','settle',60,{'fall':4}],

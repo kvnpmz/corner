@@ -408,6 +408,51 @@ class Studio(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid rate"):
             soundstage.verify(events, s.samples)
 
+    def test_shortening_an_audition_keeps_the_original(self):
+        tone = np.sin(np.arange(9600)*.03)*.3
+        raw = np.r_[np.zeros(4800), tone, np.zeros(24000), tone, np.zeros(4800)].astype("f")
+        wavfile.write(self.tones[1], sound.rate, raw)
+        original = sound.digest(self.tones[1])
+        self.row["reads"][1] = dict(shorten=[8, 17])
+        self.spec()
+        with patch.object(sound, "hear", return_value=["hello", "hello"]), \
+                patch.object(voicebank.words, "listen", return_value=[None, None]):
+            voicebank.audition()
+        event, = voicebank.conform(True)
+        self.assertEqual(event["samples"], len(sound.wav(self.tones[1]))-9*sound.spf)
+        self.assertEqual(voicebank.conform(), [event])
+        self.assertNotEqual(event["path"], str(self.tones[1]))
+        self.assertIn(self.tones[1], voicebank.inputs())
+        self.assertEqual(sound.digest(self.tones[1]), original)
+        for changes in (dict(shorten=[8, 8]), dict(shorten=[1, 10]), dict(shorten=[8, 12], repair="trim")):
+            self.row["reads"][1] = changes
+            self.spec()
+            with self.assertRaisesRegex(ValueError, "shorten"):
+                voicebank.conform()
+
+    def test_named_effects_and_custom_samples_share_the_clock(self):
+        import directions
+        import motion
+        plan = dict(frames=120, shots=[], moments={"hit": 15}), {}, []
+        def design():
+            session = soundstage.Session([], 120)
+            for name, (_, stem, _, _) in sound.EFFECTS.items():
+                session.fx(name, "moment.hit-1", seconds=.3, db=-35, pan=.15)
+                samples = session.stems[stem]
+                self.assertTrue(np.isfinite(samples).all())
+                self.assertFalse(samples[:14*sound.spf].any() or samples[23*sound.spf:].any())
+                self.assertTrue(samples[14*sound.spf:23*sound.spf].any())
+            session.add("foley", np.ones(1600), frame="moment.hit+30", offset=7, db=-32)
+            self.assertEqual(np.flatnonzero(session.stems["foley"][24*1600:, 0])[-1], 22*1600+5)
+            self.assertFalse(session.stems["dialogue"].any() or session.stems["music"].any())
+            self.assertEqual(motion.ease(16, "moment.hit", "moment.hit+2"), motion.ease(.5))
+            with self.assertRaisesRegex(ValueError, "choose"):
+                session.fx("missing", db=-30)
+            return session.stems
+        first, second = (directions.showing(plan, design) for _ in range(2))
+        for stem in first:
+            np.testing.assert_array_equal(first[stem], second[stem])
+
     def mixed(self, design):
         """One late line of dialogue in a second of sound, rendered through the real session."""
         with patch.object(sound, "hear", return_value=["hello", "hello"]):

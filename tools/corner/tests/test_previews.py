@@ -9,10 +9,48 @@ from common import CornerTestCase, TOOLS
 import episode
 
 sys.path.insert(0, str(TOOLS))
+sys.path.insert(0, str(TOOLS.parents[1] / 'corner/engine'))
 from cornerctl import motion, previews
 
 
 class LiveScene(unittest.TestCase):
+    def test_tries_are_independent_and_cannot_rename_a_cue(self):
+        from common import engine_context
+        from cornerctl.errors import UsageError
+        with engine_context():
+            source = dict(actions=[['hold', 'M', 'hand', 0, {'grip': 'rim'}]], props={'cup': {'turn': 0}, 'box': 'python'})
+            before = json.dumps(source)
+            first = previews.variant(source, 'hold={"grip":"wrap"}')
+            second = previews.variant(source, 'hold={"rise":12}')
+            self.assertEqual(first['actions'][0]['grip'], 'wrap')
+            self.assertEqual(second['actions'][0]['grip'], 'rim')
+            self.assertEqual(previews.variant(source, 'props.cup={"turn":25}')['props']['cup']['turn'], 25)
+            self.assertEqual(previews.variant(source, 'props.box={"at":[0,1,0]}')['props']['box']['at'], [0, 1, 0])
+            for invalid in ('hold={', 'hold=[]', 'hold={"id":"other"}', 'unknown={"rise":2}', 'props.none={"at":2}'):
+                with self.assertRaises(UsageError):
+                    previews.variant(source, invalid)
+            self.assertEqual(before, json.dumps(source))
+
+    def test_motion_strip_keeps_the_worst_pair_and_excludes_subtitles_and_cuts(self):
+        from types import SimpleNamespace
+        from cornerctl.errors import UsageError
+        import numpy as np
+        shots = [dict(id='intro', start=0, end=2), dict(id='move', start=2, end=30)]
+        def render(f):
+            im = Image.new('RGB', (180, 320), 'white' if f == 14 else 'black')
+            if f == 4:
+                im.paste('white', (0, 0, 90, 320))
+            return im
+        play = SimpleNamespace(stage=lambda *args: None, render=render, N=30, shots=shots, cut=shots[:1]*2 + shots[1:]*28)
+        track = SimpleNamespace(hidden=lambda f, h, w: (np.indices((h, w))[1] < 90) & (f == 4))
+        strip, row = previews.motion_sample(play, track, 'move')
+        self.assertEqual(row['pair'], [13, 14])
+        self.assertTrue(row['inspect'] and {13, 14} <= strip.keys())
+        self.assertLessEqual(len(strip), 8)
+        self.assertEqual(previews.motion_sample(play, track, '2:10')[1]['change'], 0)
+        with self.assertRaises(UsageError):
+            previews.motion_sample(play, track, '0:8')
+
     def test_first_rehearsal_uses_one_compilation_for_paint_and_playback(self):
         from types import SimpleNamespace
         from unittest.mock import Mock, patch
@@ -91,6 +129,9 @@ class PreviewTests(CornerTestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn('sh episodes/part14/run -m cornerctl.previews 0,9,21', proc.stdout)
         self.assertEqual(self.run_cli('direct', 14, 'rehearse', '../bad').returncode, 2)
+        proc = self.run_cli('direct', 14, 'rehearse', '12', '--draft', '--contacts', '--try', 'hold={"rise":3}', '--dry-run')
+        self.assertIn('--try=hold={"rise":3}', proc.stdout)
+        self.assertEqual(self.run_cli('direct', 14, 'preview', 'a', '--motion').returncode, 2)
 
     def test_caption_samples_follow_continuations_and_neighbouring_cuts(self):
         from types import SimpleNamespace

@@ -167,3 +167,12 @@ Feature: Produce and inspect a cut without losing previous work
     When the next request is for A, E and A in that order
     Then only E needs a new measurement and both copies of A are returned in order
     And a batch larger than the unused allowance can itself be reused intact
+
+  # engine/ensemble/studio.py scene, shades, under and SHADOWS
+  @B15 @observed
+  Scenario: Ground actors and props on a fixed set
+    Given a set with contact shadows enabled and tagged horizontal surfaces
+    When a person rises from a bench and a prop rests on a desk
+    Then the seat shadow fades as the person stands and the foot shadows follow the soles
+    And the director can place a separate shadow beneath the prop at desk height
+    And the surface shader leaves untagged surfaces alone
