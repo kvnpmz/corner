@@ -62,7 +62,8 @@ def pose(k, f):
             goal = at + R @ [sign*(span+.052), -.012, .014]
             arm = hands.touching(side, goal, R @ [sign, -.72, .8],
                                  R @ [-.08*sign, .95, -.35], R @ [-sign, 0, 0], 'loose', 'palm')
-            arms[side] = hands.blend(business.crew().arm(k, side, f), (w, arm, R @ [sign*.031, .024, .03]))
+            arc = [sign*.07, .024, .208] if t > 0 else [sign*.033, .024, .03]
+            arms[side] = hands.blend(business.crew().arm(k, side, f), (w, arm, R @ arc))
         hands.repose(p, arms)
     return p
 

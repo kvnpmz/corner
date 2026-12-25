@@ -74,3 +74,7 @@ def design(s):
     # Round off only the sharpest steel and range peaks before the AAC encode.
     foley = s.stems['foley']
     foley[:] = .51*np.tanh(foley/.51)
+
+    # Leave room around the voice even at the two changes of perspective.
+    foley[:65*sound.spf] *= .73
+    foley[(when('line.gus.end')+b.REPORTS[0])*sound.spf:] *= .72
