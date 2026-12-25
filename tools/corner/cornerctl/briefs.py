@@ -196,7 +196,15 @@ def revisable(root, n, replace):
                                'prints', next_hint=hint)
     elif word not in ('free', 'planned'):
         raise RefusedError(why, next_hint=hint)
-    return word, *saved(root, n)
+    old, digest = saved(root, n)
+    if old is not None and replace is None:
+        raise RefusedError(f'Part {n} already has a brief, SHA-256 {digest}. Name that SHA-256 with --replace '
+                           'to revise it', next_hint=f'corner prompt check {n}')
+    if replace is not None and replace != digest:
+        raise RefusedError(f'Part {n} has no brief to replace' if old is None else
+                           f'the brief changed since you read it, it is now SHA-256 {digest}',
+                           next_hint=f'corner prompt check {n}')
+    return word, old, digest
 
 
 def save(root, lock_dir, n, text, title=None, replace=None):
@@ -204,13 +212,6 @@ def save(root, lock_dir, n, text, title=None, replace=None):
     with contracts.lock(lock_dir, 'new'):
         contracts.between(root)
         word, old, digest = revisable(root, n, replace)
-        if old is not None and replace is None:
-            raise RefusedError(f'Part {n} already has a brief, SHA-256 {digest}. Name that SHA-256 with --replace '
-                               'to revise it', next_hint=f'corner prompt check {n}')
-        if replace is not None and replace != digest:
-            raise RefusedError(f'Part {n} has no brief to replace' if old is None else
-                               f'the brief changed since you read it, it is now SHA-256 {digest}',
-                               next_hint=f'corner prompt check {n}')
         data = draft(root, n, text, title or named(text, old), old if word == 'production' else None).encode()
         folder = contracts.slot(root, n)
         if word == 'production':

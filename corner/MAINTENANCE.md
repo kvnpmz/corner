@@ -91,7 +91,7 @@ A rebuild is for study. It can come out slightly different, because the graphics
 
 1. Make a separate checkout of the film's source commit, which is on its card. Use the same workspace Python, and give it its own configuration, logs, locks and caches.
 2. Restore the archived media. For every path under `saved` in `direction.json`, copy the file `checks/direction-inputs/<its SHA-256>` back to that path and check the SHA-256. Don't overwrite a file that differs.
-3. Assemble it with `corner build N prep`, then run `corner verify N --full --only standard,episode` before rendering.
+3. Assemble it with `corner build N prep`, then run `corner verify N --only standard,episode` before rendering.
 4. Render the early cut, then the review movie, and run the full verification.
 5. Compare the records and the picture with the original.
 

@@ -34,19 +34,23 @@ def answers(kind, judge, items, ask):
 
     items describe the exact bytes, and judge names the program, version and rules that answer, so any
     change asks again. ask(numbers) gets the positions of the new items and returns their answers.
+    Only answers that these items don't need are ever dropped, the longest unused first.
     """
     keys = [digest([judge, item]) for item in items]
     path = directed.local(FOLDER / f"{kind}.json")
-    known = {} if os.getenv("CORNER_FRESH") else _read(path)
-    new = [i for i, key in enumerate(keys) if key not in known]
+    stored = _read(path)
+    usable = {} if os.getenv("CORNER_FRESH") else stored
+    these = {key: usable[key] for key in keys if key in usable}
+    new = [i for i, key in enumerate(keys) if key not in these]
     if new:
-        found = dict(zip((keys[i] for i in new), ask(new), strict=True))
-        known = dict(list(known.items())[-MOST:]) | found
+        these |= zip((keys[i] for i in new), ask(new), strict=True)
+        others = [row for row in stored.items() if row[0] not in these]
+        stored = dict(others[-MOST:]) | these
         path.parent.mkdir(parents=True, exist_ok=True)
         stage = path.with_name(f"{path.name}.{os.getpid()}.tmp")
-        stage.write_bytes(directed.encode(dict(answers=known, checksum=digest(known))))
+        stage.write_bytes(directed.encode(dict(answers=stored, checksum=digest(stored))))
         os.replace(stage, path)
-    return [known[key] for key in keys], len(new)
+    return [these[key] for key in keys], len(new)
 
 
 def program(*files):

@@ -301,32 +301,51 @@ class PaintedMaps(unittest.TestCase):
 
 
 class KeptAnswers(unittest.TestCase):
+    def setUp(self):
+        self.asked = []
+        self.enterContext(chdir(self.enterContext(tempfile.TemporaryDirectory())))
+        self.enterContext(patch.object(kept, "FOLDER", Path("work/tmp/cache")))
+        self.enterContext(patch.dict(os.environ, CORNER_FRESH=""))
+
+    def heard(self, judge, *items):
+        """How many of these items had to be asked. Every answer must fit its item."""
+        def ask(new):
+            self.asked.append([items[i] for i in new])
+            return [dict(heard=items[i].upper()) for i in new]
+
+        found, count = kept.answers("heard", judge, items, ask)
+        self.assertEqual([row["heard"] for row in found], [item.upper() for item in items])
+        return count
+
     def test_only_new_bytes_and_new_judges_are_asked(self):
-        with tempfile.TemporaryDirectory() as folder, chdir(folder), \
-                patch.object(kept, "FOLDER", Path("work/tmp/cache")), patch.dict(os.environ, CORNER_FRESH=""):
-            asked = []
-            def ask(items):
-                def answer(new):
-                    asked.append([items[i] for i in new])
-                    return [dict(heard=items[i].upper()) for i in new]
-                return answer
-            def heard(judge, *items):
-                found, count = kept.answers("heard", judge, items, ask(items))
-                self.assertEqual([row["heard"] for row in found], [item.upper() for item in items])
-                return count
-            self.assertEqual(heard("one", "a", "b"), 2)
-            self.assertEqual(heard("one", "b", "c", "a"), 1)
-            self.assertEqual(asked, [["a", "b"], ["c"]])
-            self.assertEqual(heard("two", "a"), 1)
-            with patch.dict(os.environ, CORNER_FRESH="1"):
-                self.assertEqual(heard("one", "a"), 1)
-            store = Path("work/tmp/cache/heard.json")
-            data = json.loads(store.read_text())
-            data["answers"][next(iter(data["answers"]))]["heard"] = "SOMETHING ELSE"
-            store.write_text(json.dumps(data))
-            self.assertEqual(heard("one", "a", "b"), 2)
-            store.write_text("cut off")
-            self.assertEqual(heard("one", "a"), 1)
-            with self.assertRaisesRegex(ValueError, "zip"):
-                kept.answers("heard", "one", ["x", "y"], lambda new: ["only one"])
-            self.assertEqual(heard("one", "a", "x"), 1)
+        self.assertEqual(self.heard("one", "a", "b"), 2)
+        self.assertEqual(self.heard("one", "b", "c", "a"), 1)
+        self.assertEqual(self.asked, [["a", "b"], ["c"]])
+        self.assertEqual(self.heard("two", "a"), 1)
+        store = Path("work/tmp/cache/heard.json")
+        data = json.loads(store.read_text())
+        data["answers"][next(iter(data["answers"]))]["heard"] = "SOMETHING ELSE"
+        store.write_text(json.dumps(data))
+        self.assertEqual(self.heard("one", "a", "b"), 2)
+        store.write_text("cut off")
+        self.assertEqual(self.heard("one", "a"), 1)
+        with self.assertRaisesRegex(ValueError, "zip"):
+            kept.answers("heard", "one", ["x", "y"], lambda new: ["only one"])
+        self.assertEqual(self.heard("one", "a", "x"), 1)
+
+    def test_an_answer_still_in_use_is_never_dropped(self):
+        with patch.object(kept, "MOST", 3):
+            for item in "abcd":
+                self.heard("one", item)
+            self.assertEqual(self.heard("one", "a", "e", "a"), 1)
+            self.assertEqual(self.heard("one", "f"), 1)
+            self.assertEqual(self.heard("one", "a", "e", "d", "f"), 0)
+            self.assertEqual(self.heard("one", "b"), 1)
+            self.assertEqual(self.heard("one", *"mnopqr"), 6)
+            self.assertEqual(self.heard("one", *"mnopqr"), 0)
+
+    def test_a_fresh_check_asks_again_and_forgets_nothing_else(self):
+        self.heard("one", "a", "b")
+        with patch.dict(os.environ, CORNER_FRESH="1"):
+            self.assertEqual(self.heard("one", "a"), 1)
+        self.assertEqual(self.heard("one", "a", "b"), 0)

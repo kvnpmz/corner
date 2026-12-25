@@ -112,6 +112,16 @@ class PlanningTests(CornerTestCase):
         self.assertIn('Part 26 • Last Bus', text)
         self.assertEqual(text.count('It stops.'), 1)
 
+    def test_a_preview_is_refused_where_the_save_would_be(self):
+        self.assertIn('has no brief to replace', self.save(3, '--title', 'Late Bus', '--replace', '0'*64, '--dry-run')['errors'][0])
+        first = self.save(0, '--title', 'Late Bus')['sha256']
+        before = self.brief.read_bytes()
+        for options, reason in (((), 'already has a brief'), (('--replace', '0'*64), 'the brief changed since you read it')):
+            for preview in ((), ('--dry-run',)):
+                self.assertIn(reason, self.save(3, *options, *preview)['errors'][0])
+        self.assertFalse(self.save(0, '--replace', first, '--dry-run')['written'])
+        self.assertEqual(self.brief.read_bytes(), before)
+
     def test_a_film_in_production_revises_its_own_half(self):
         first = self.save(0, '--title', 'Late Bus')['sha256']
         self.assertEqual(self.run_cli('fork', 26).returncode, 0)
