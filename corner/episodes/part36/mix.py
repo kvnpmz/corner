@@ -4,7 +4,7 @@ import sound
 from footsteps import shoe
 from directions import when
 
-GAIN=1.6
+GAIN=0.0
 RATE=48000
 
 def reflection(session, event, x):

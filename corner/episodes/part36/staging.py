@@ -85,7 +85,7 @@ def box(m):
     with m.at([.061,.137,.195],rz(-4)):
         card(m,"books",.16,.08)
     with m.at([0,.259,0],rx(-90)@rz(-5)):
-        m.box([0,0,-.001],[.256,.137,.002],"b66b3a")
+        m.box([0,0,-.0018],[.256,.137,.002],"b66b3a")
         card(m,"last",.254,.135)
 
 def padded(m,at,size,color,rounding=.04):
@@ -123,11 +123,11 @@ def couch(m,f):
                 with m.at([0,0,z],np.eye(3)*(1.012 if z else 1)):
                     m.quad([[x,y,-w/2],[a,d,-w/2],[a,d,w/2],[x,y,w/2]],c,'grain' if z else 'cloth',(np.hypot(a-x,d-y),w),spec=0 if z else 34)
         u = b.turn(f)
-        if f>120:
+        if f>=0:
             a=when("shot.seized.start")
             unfurl=ease((f-a+3)/15)
-            r=rz(43*(1-unfurl)+7*sin((f-a)*.24)*np.exp(-.033*max(0,f-a)))@ry(105*(1-unfurl))@rx(4)
-            tie=A([.034,.53,1.31])
+            r=rz(11*(1-unfurl)+7*sin((f-a)*.24)*np.exp(-.033*max(0,f-a)))@ry(160*(1-unfurl))@rx(4)
+            tie=A([.034,.53,1.355])
             m.tube([[.016,.619,1.235],[.016,.64,1.28],tie,[.04,.64,1.282],[.05,.62,1.23]],.004,'dec796','grain',5)
             with m.at(tie,r):
                 with m.at([0,-.095,0]):
@@ -242,15 +242,15 @@ def hall():
 
 def stairs():
     m=Mesh()
-    m.box([0,-.087,2.7],[5,.174,5.4],'987554','plaster')
+    m.box([0,-.087,.2],[5,.174,11.2],'987554','plaster')
     for i in range(14):
         z=-(i+.5)*b.TREAD
         level=(i+1)*b.RISE
         m.box([0,level-.087,z],[2.84,.174,.40],'84583e','elm')
         m.box([0,level-.032,z+.173],[2.844,.06,.052],'cc9261','elm')
-        m.box([0,level-.009,z],[1.623,.018,.395],'7a3533','cloth')
+        m.box([0,level+.002,z],[1.623,.004,.395],'7a3533','cloth')
         for s in [-1,1]:
-            m.box([.756*s,level-.004,z],[.032,.015,.398],'c6a467','cloth')
+            m.box([.756*s,level+.005,z],[.032,.002,.398],'c6a467','cloth')
             m.lathe([s*1.235,level-.02,z],[(-.035,.071),(.127,.061),(.205,.045),(.29,.062),(.46,.034),(.789,.04),(.88,.069),(.97,.06)],'523529','elm',10)
     for s in [-1,1]:
         m.tube([[s*1.235,1.046,-.01],[s*1.235,2.935,-5.6]],.072,'744930','elm')
@@ -300,11 +300,11 @@ def pose(k,f):
         elif k=="M" and f>=when("word.boast.both")-16:
             show=ease((f-when("word.boast.both")+12-h*2)/23)
             hold=ease((take+21)/21)
-            present=A([-.208,1.248,.099-h*.205])
+            present=A([-.208,1.272,.09-h*.176])
             at=mix(present, o+R@[-.13,-underside(side),-h*.105],hold)
             at[1]-=.055*sin(pi*hold)
-            arm=support(p,side,at,mix([.57,.72,-.47-h*.27],R@X,hold),
-                        mix([.56,.48,.91],R@Y,hold),[-.24,-1,-h*.66])
+            arm=support(p,side,at,mix([.36,.79,-.17-h*.61],R@X,hold),
+                        mix([.9,-.24,.54],R@Y,hold),[-.24,-1,-h*.66])
             arms[side]=hands.blend(hands.settled(p,side),(show,arm,[-.035,0,-h*.067]))
     return hands.repose(p,arms) if arms else p
 
