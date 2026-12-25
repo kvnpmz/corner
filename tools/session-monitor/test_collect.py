@@ -207,7 +207,7 @@ class CollectorTests(unittest.TestCase):
         self.assertFalse(result["changed"])
         self.assertFalse(result["material"])
         self.assertFalse(result["pending_digest"])
-        self.assertEqual(self.digest(), "No change.")
+        self.assertEqual(self.digest(), "No change.\nwaiting on you: nothing")
 
         later = collect.collect(now=time.time() + 400)
         self.assertIsNone(self.row({"sessions": later["visible"]}, "20261214_100"))
@@ -476,6 +476,112 @@ class CollectorTests(unittest.TestCase):
         blocks = text.split("\n- ")
         verbose = next(b for b in blocks if "20261214_171" in b)
         self.assertLessEqual(len(verbose), collect.PER_SESSION_CHARS + 80)
+
+    def ask(self, sid, text, name="Asker", minutes_ago=0, **session):
+        self.add_session(sid, name=name, **session)
+        self.add_message(sid, 1, "assistant", [text_block(text)],
+                         ts=time.time() - minutes_ago * 60)
+
+    def age_session(self, sid, hours):
+        with sqlite3.connect(self.db_path) as db:
+            db.execute("UPDATE sessions SET updated_at=? WHERE id=?",
+                       (ago_utc(hours * 3600), sid))
+
+    def waiting_ids(self, hours_later=0):
+        result = collect.collect(now=time.time() + hours_later * 3600)
+        return sorted(w["id"] for w in result["waiting"].values())
+
+    def test_question_at_the_end_of_a_long_reply_is_waiting(self):
+        self.ask("20261214_200", "I rebuilt the index. " * 60
+                 + "Should I also update FILMMAKING.md?")
+        row = self.row(self.poll(), "20261214_200")
+        self.assertEqual(row["status"], "needs")
+        self.assertEqual(row["question"], "Should I also update FILMMAKING.md?")
+
+    def test_every_digest_names_what_is_still_waiting(self):
+        self.ask("20261214_201", "Which skill should I remove?", name="Cleanup")
+        self.assertIn('20261214_201 "Cleanup"', self.digest().split("waiting on you")[1])
+
+        self.add_session("20261214_202", name="Builder")
+        self.add_message("20261214_202", 1, "assistant",
+                         [tool_request("developer__shell", {"command": "make"})])
+        blocks, tail = self.digest().split("waiting on you (1):")
+        self.assertNotIn("20261214_201", blocks)
+        self.assertIn('20261214_201 "Cleanup"', tail)
+        self.assertIn("Which skill should I remove?", tail)
+
+        quiet = self.digest()
+        self.assertTrue(quiet.startswith("No change."))
+        self.assertIn('20261214_201 "Cleanup"', quiet)
+        self.assertEqual([w["name"] for w in self.poll()["waiting"]], ["Cleanup"])
+
+    def test_waiting_stays_past_the_hour_until_answered(self):
+        self.ask("20261214_203", "Should I go on?", minutes_ago=50,
+                 created=ago_utc(3 * 3600))
+        self.digest()
+        self.age_session("20261214_203", 2)
+        self.assertEqual(self.waiting_ids(hours_later=2), ["20261214_203"])
+        self.assertEqual(self.waiting_ids(hours_later=13), [])
+
+        self.age_session("20261214_203", 0)
+        self.add_message("20261214_203", 2, "user", [text_block("yes")])
+        self.add_message("20261214_203", 3, "assistant", [text_block("Done.")])
+        self.assertEqual(self.waiting_ids(), [])
+
+    def test_terminal_claude_question_stays_after_its_window(self):
+        path = self.add_claude(SID, status="idle",
+                               lines=[text_block("Should I push it?")])
+        self.poll()
+        old = time.time() - 2 * 3600
+        os.utime(path, (old, old))
+        self.assertEqual(self.waiting_ids(hours_later=2), [SID])
+
+    def test_claude_prompt_on_screen_is_waiting(self):
+        self.add_claude(SID, status="waiting",
+                        lines=[text_block("Running the deploy script now.")])
+        record = next(self.claude_sessions.glob("*.json"))
+        meta = json.loads(record.read_text())
+        record.write_text(json.dumps(dict(meta, waitingFor="permission prompt")))
+        row = self.row(self.poll(), SID)
+        self.assertEqual(row["status"], "needs")
+        self.assertIn("permission prompt", row["question"])
+        collect.dismiss(SID)
+        self.assertEqual(self.waiting_ids(), [])
+
+    def test_sign_offs_and_quoted_prompts_are_not_questions(self):
+        for text in (
+                "Done. Let me know if you need anything else.",
+                "Let me know if you have any questions.",
+                "Is there anything else I can help with?",
+                "Paste this:\n```\nConfirm each file exists. Choose one.\n```\nIt is ready."):
+            self.assertFalse(collect.needs_user(text), text)
+        for text in ("Let me know if you want me to push it.",
+                     "Please confirm the new default.",
+                     "Should I delete it? Nothing has changed yet.",
+                     "**Which one do you prefer?**"):
+            self.assertTrue(collect.needs_user(text), text)
+
+    def test_long_reply_read_before_this_rule_is_judged_again(self):
+        self.ask("20261214_204", "Checked every file. " * 40 + "Should I commit?")
+        self.digest()
+        state = collect.load_state()
+        entry = state["sessions"]["20261214_204"]
+        del entry["ask"]
+        entry.update(status="idle", last_text=entry["last_text"][:400])
+        state["waiting"] = {}
+        collect.save_state(state)
+        self.assertEqual(self.waiting_ids(), ["20261214_204"])
+
+    def test_dismissed_question_stays_off_until_the_session_speaks_again(self):
+        self.ask("20261214_205", "Should I go on?", minutes_ago=5)
+        self.digest()
+        self.assertIn("Dropped", collect.dismiss("20261214_205"))
+        self.assertEqual(self.waiting_ids(), [])
+        self.assertIn("waiting on you: nothing", self.digest())
+        self.add_message("20261214_205", 2, "assistant",
+                         [text_block("One more thing: should I tag it too?")])
+        self.assertEqual(self.waiting_ids(), ["20261214_205"])
+        self.assertIn("Nothing", collect.dismiss("20261214_999"))
 
     def test_poll_keeps_cursors_until_digest(self):
         self.add_session("20261214_190", name="Cursor")

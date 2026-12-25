@@ -5,120 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Session Monitor</title>
 <style>
-  :root {
-    --bg: #ffffff; --fg: #1c1c1e; --muted: #6b6b70; --line: #e3e3e8;
-    --card: #fafafa; --chip: #ececf1;
-    --running: #1a7f37; --running-bg: #e6f4ea;
-    --needs: #9a6700; --needs-bg: #fff4d6;
-    --stalled: #b42318; --stalled-bg: #fde8e6;
-    --finished: #57606a; --finished-bg: #eef0f2;
-    --accent: #3b5bdb;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1e1e20; --fg: #e8e8ea; --muted: #9a9aa2; --line: #34343a;
-      --card: #26262a; --chip: #34343a;
-      --running: #7ee2a8; --running-bg: #1c3325;
-      --needs: #f2c94c; --needs-bg: #3a3118;
-      --stalled: #ff8a80; --stalled-bg: #3d1f1d;
-      --finished: #b3b3bb; --finished-bg: #2c2c31;
-      --accent: #8fa7ff;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--fg); }
-  body {
-    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
-    padding: 10px 12px 8px;
-  }
-  header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 7px; }
-  .led { width: 8px; height: 8px; border-radius: 50%; background: var(--running); }
-  .led.bad { background: var(--stalled); }
-  .led.paused { background: var(--finished); }
-  .grow { flex: 1 1 auto; }
-  .controls { display: flex; align-items: center; gap: 6px; }
-  button, select {
-    font: inherit; color: var(--fg); background: var(--chip);
-    border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
-    cursor: pointer;
-  }
-  button:hover, select:hover { border-color: var(--accent); }
-  button[aria-pressed="true"] { background: var(--needs-bg); color: var(--needs); border-color: var(--needs); }
-  select { padding: 3px 4px; }
-  .meta { color: var(--muted); font-size: 11.5px; margin: 4px 0 8px; }
-  main {
-    display: grid; gap: 7px;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    max-height: 44vh; overflow: auto; padding-right: 2px;
-  }
-  body[data-mode="pip"] main, body[data-mode="fullscreen"] main {
-    max-height: none; overflow: visible;
-  }
-  .card {
-    background: var(--card); border: 1px solid var(--line);
-    border-left: 3px solid var(--line); border-radius: 7px;
-    padding: 7px 9px; min-width: 0;
-  }
-  .card.st-needs { border-left-color: var(--needs); }
-  .card.st-running { border-left-color: var(--running); }
-  .card.st-stalled { border-left-color: var(--stalled); }
-  .card.st-finished { border-left-color: var(--finished); }
-  .row1 { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-  .chip {
-    flex: 0 0 auto; font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
-    text-transform: uppercase; padding: 1px 6px; border-radius: 999px;
-    background: var(--finished-bg); color: var(--finished);
-  }
-  .st-needs .chip { background: var(--needs-bg); color: var(--needs); }
-  .st-running .chip { background: var(--running-bg); color: var(--running); }
-  .st-stalled .chip { background: var(--stalled-bg); color: var(--stalled); }
-  .name {
-    font-weight: 600; white-space: nowrap; overflow: hidden;
-    text-overflow: ellipsis; min-width: 0;
-  }
-  .dot { color: var(--accent); font-weight: 700; margin-left: auto; padding-left: 4px; }
-  .sub { color: var(--muted); font-size: 11.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tally { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
-  .question { margin-top: 3px; color: var(--needs); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .verdict {
-    margin-top: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    color: var(--fg);
-  }
-  .verdict::before { content: "\2691  "; color: var(--muted); }
-  .subline { margin-top: 3px; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .empty { color: var(--muted); font-style: italic; padding: 6px 2px; }
-  footer {
-    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
-    margin-top: 8px; color: var(--muted); font-size: 11px;
-  }
-  #flash { color: var(--accent); }
-  .hint { color: var(--needs); }
-  [hidden] { display: none !important; }
+  html, body { margin: 0; background: transparent; }
+  body { font: 12px/16px system-ui, -apple-system, "Segoe UI", sans-serif; color: #85858d; }
+  #line { padding: 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
-<body data-mode="inline">
-<header>
-  <div class="title"><span class="led" id="led"></span>Session Monitor</div>
-  <div class="grow"></div>
-  <div class="controls">
-    <button id="pause" type="button" aria-pressed="false" title="Stop posting ticks to this chat">Pause</button>
-    <select id="interval" title="Routine tick interval" aria-label="Routine tick interval">
-      <option value="5">every 5 min</option>
-      <option value="10">every 10 min</option>
-      <option value="15">every 15 min</option>
-    </select>
-  </div>
-</header>
-<div class="meta" id="meta">starting</div>
-<main id="cards" aria-live="polite"></main>
-<div class="empty" id="empty" hidden>No active sessions.</div>
-<footer>
-  <span id="postinfo">no post yet</span>
-  <span id="flash"></span>
-  <span id="hint" class="hint" hidden>Long chat: start a fresh monitor (Ctrl+N, then /monitor) when convenient. State is kept.</span>
-</footer>
+<body>
+<div id="line">Ticks show up below · type "update" to check now</div>
 <script>
 (function () {
   "use strict";
@@ -127,37 +20,20 @@
   var MATERIAL_GAP_MS = 60000;
   var STALE_POST_MS = 2 * 60000;
   var BOOT_SETTLE_MS = 10000;
-  var FRESH_HINT_SECS = 3.5 * 3600;
   var protocolVersion = "2025-11-21";
+  var ON_PHONE = false;
 
   var inst = Math.random().toString(36).slice(2, 10);
   var booted = false;
   var nextId = 1;
-  var waiting = new Map();
-  var mode = "inline";
-  var hostModes = [];
-  var pipRequested = false;
-  var settings = { routine_minutes: 5, finished_window: 5, paused: false, scope: "all" };
+  var requests = new Map();
+  var settings = { routine_minutes: 5, paused: false };
   var pollTimer = null;
-  var lastData = null;
   var lastPost = Number(lsGet("sm-last-post") || "0") || 0;
   var postedPending = lsGet("sm-post-pending") === "1";
   var catchupDone = false;
-  var lastHeight = 0;
   var bootMs = Date.now();
-  var flashText = "";
-
-  var els = {
-    led: document.getElementById("led"),
-    meta: document.getElementById("meta"),
-    cards: document.getElementById("cards"),
-    empty: document.getElementById("empty"),
-    pause: document.getElementById("pause"),
-    interval: document.getElementById("interval"),
-    postinfo: document.getElementById("postinfo"),
-    flash: document.getElementById("flash"),
-    hint: document.getElementById("hint")
-  };
+  var lastHeight = 0;
 
   function lsGet(key) {
     try { return localStorage.getItem(key); } catch (err) { return null; }
@@ -181,10 +57,10 @@
     send({ id: id, method: method, params: params || {} });
     return new Promise(function (resolve, reject) {
       var timer = setTimeout(function () {
-        waiting.delete(id);
+        requests.delete(id);
         reject(new Error("timeout: " + method));
       }, timeoutMs || 20000);
-      waiting.set(id, {
+      requests.set(id, {
         resolve: function (v) { clearTimeout(timer); resolve(v); },
         reject: function (e) { clearTimeout(timer); reject(e); }
       });
@@ -194,16 +70,11 @@
   window.addEventListener("message", function (e) {
     var m = e.data;
     if (!m || m.jsonrpc !== "2.0") return;
-    if (m.id !== undefined && waiting.has(m.id)) {
-      var w = waiting.get(m.id);
-      waiting.delete(m.id);
+    if (m.id !== undefined && requests.has(m.id)) {
+      var w = requests.get(m.id);
+      requests.delete(m.id);
       if (m.error) w.reject(new Error((m.error && m.error.message) || "error"));
       else w.resolve(m.result);
-      return;
-    }
-    if (m.method === "ui/notifications/host-context-changed") {
-      var hc = (m.params && m.params.hostContext) || m.params || {};
-      applyHostContext(hc);
       return;
     }
     if (m.id !== undefined && m.method) {
@@ -211,53 +82,23 @@
     }
   });
 
-  function applyHostContext(hc) {
-    if (hc.displayMode) mode = hc.displayMode;
-    if (Array.isArray(hc.availableDisplayModes)) hostModes = hc.availableDisplayModes;
-    document.body.dataset.mode = mode;
-    resize();
-  }
-
-  async function initialize() {
-    var r = await request("ui/initialize", {
-      appInfo: { name: "session-monitor-board", version: "1.0.0" },
-      appCapabilities: { availableDisplayModes: ["inline", "fullscreen", "pip"] },
-      protocolVersion: protocolVersion
-    });
-    var hc = (r && r.hostContext) || {};
-    applyHostContext(hc);
-    send({ method: "ui/notifications/initialized", params: {} });
-    resize();
-    return r || {};
-  }
-
   function resize() {
     var h = Math.ceil(document.body.getBoundingClientRect().height);
-    h = Math.max(120, Math.min(900, h));
-    if (Math.abs(h - lastHeight) < 4) return;
+    if (!h || h === lastHeight) return;
     lastHeight = h;
     send({ method: "ui/notifications/size-changed", params: { height: h } });
   }
 
-  function maybeRequestPip() {
-    if (pipRequested) return;
-    pipRequested = true;
-    if (hostModes.indexOf("pip") === -1) return;
-    request("ui/request-display-mode", { mode: "pip" }, 8000).then(function () {
-      mode = "pip";
-      document.body.dataset.mode = mode;
-      resize();
-    }).catch(function () {
+  async function initialize() {
+    await request("ui/initialize", {
+      appInfo: { name: "session-monitor-board", version: "2.0.0" },
+      appCapabilities: { availableDisplayModes: ["inline"] },
+      protocolVersion: protocolVersion
     });
+    send({ method: "ui/notifications/initialized", params: {} });
+    resize();
   }
 
-
-  function ageText(minutes) {
-    var m = Number(minutes) || 0;
-    if (m < 1) return "now";
-    if (m < 120) return Math.round(m) + "m";
-    return Math.floor(m / 60) + "h";
-  }
 
   function hhmm(ms) {
     var d = new Date(ms);
@@ -265,163 +106,20 @@
            String(d.getMinutes()).padStart(2, "0");
   }
 
-  function truncate(text, n) {
-    var s = String(text == null ? "" : text);
-    return s.length > n ? s.slice(0, n - 1) + "\u2026" : s;
+  function waitingPart(data, separator) {
+    var rows = data.sessions || [];
+    var waiting = data.waiting || rows.filter(function (r) { return r.status === "needs"; });
+    var names = waiting.map(function (w) { return w.name; });
+    return names.length ? "waiting on you: " + names.join(separator) : "nothing waiting on you";
   }
 
-  function statusLabel(status) {
-    return status === "needs" ? "needs you" : String(status || "unknown");
+  function tickText(data, reason, nowMs) {
+    var rows = data.sessions || [];
+    var changed = rows.filter(function (r) { return r.changed; }).length;
+    return "monitor tick " + hhmm(nowMs) +
+           (reason === "catch-up" ? " (catch-up)" : "") +
+           ": " + changed + " changed, " + waitingPart(data, "; ");
   }
-
-  var RANK = { needs: 0, stalled: 1, running: 2, finished: 3 };
-
-  function sortRows(rows) {
-    return rows.slice().sort(function (a, b) {
-      var ra = RANK[a.status] == null ? 4 : RANK[a.status];
-      var rb = RANK[b.status] == null ? 4 : RANK[b.status];
-      if (ra !== rb) return ra - rb;
-      if (!!b.material !== !!a.material) return b.material ? 1 : -1;
-      if (!!b.changed !== !!a.changed) return b.changed ? 1 : -1;
-      return String(b.id).localeCompare(String(a.id));
-    });
-  }
-
-
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text != null) node.textContent = text;
-    return node;
-  }
-
-  function card(row) {
-    var st = row.status === "needs" ? "needs" : row.status;
-    var article = el("article", "card st-" + st);
-    article.dataset.id = row.id;
-
-    var row1 = el("div", "row1");
-    row1.appendChild(el("span", "chip", statusLabel(row.status)));
-    var name = el("span", "name", row.name || "(untitled)");
-    name.title = (row.name || "") + "\n" + row.id;
-    row1.appendChild(name);
-    if (row.changed) row1.appendChild(el("span", "dot", "\u2022"));
-    article.appendChild(row1);
-
-    var sub = el("div", "sub");
-    sub.appendChild(el("span", null, (row.provider || "?") + " \u00b7 " + ageText(row.age_minutes) + " \u00b7 "));
-    sub.appendChild(el("span", "tally", row.tally_text || ""));
-    sub.title = row.id;
-    article.appendChild(sub);
-
-    if (row.status === "needs" && row.question) {
-      var q = el("div", "question", "asks: \u201c" + truncate(row.question, 140) + "\u201d");
-      q.title = row.question;
-      article.appendChild(q);
-    }
-    if (row.verdict) {
-      var v = el("div", "verdict", truncate(row.verdict, 120));
-      v.title = row.verdict;
-      article.appendChild(v);
-    }
-    var subs = row.subs || [];
-    if (subs.length) {
-      var bits = subs.map(function (s) {
-        var label = "sub " + (s.name || s.id);
-        if (s.tools) label += " " + s.tools + " tools";
-        if (s.verdicts && s.verdicts.length) label += " \u00b7 " + s.verdicts[0];
-        return label;
-      });
-      var sl = el("div", "subline", truncate(bits.join("  |  "), 150));
-      sl.title = bits.join("\n");
-      article.appendChild(sl);
-    }
-    return article;
-  }
-
-  function render(data) {
-    var rows = sortRows(data.sessions || []);
-    els.cards.replaceChildren.apply(els.cards, rows.map(card));
-    els.empty.hidden = rows.length > 0;
-
-    var counts = { running: 0, needs: 0, stalled: 0, finished: 0 };
-    rows.forEach(function (r) { if (counts[r.status] != null) counts[r.status] += 1; });
-    var bits = [];
-    if (counts.running) bits.push(counts.running + " running");
-    if (counts.needs) bits.push(counts.needs + " needs you");
-    if (counts.stalled) bits.push(counts.stalled + " stalled");
-    if (counts.finished) bits.push(counts.finished + " finished");
-    var at = new Date((data.now || Date.now() / 1000) * 1000);
-    var meta = (bits.length ? bits.join(" \u00b7 ") : "no active sessions") +
-               " \u00b7 checked " + at.toLocaleTimeString();
-    if (settings.paused) meta += " \u00b7 paused";
-    els.meta.textContent = meta;
-
-    els.led.className = "led" + (settings.paused ? " paused" : "");
-    renderFooter(data);
-    resize();
-  }
-
-  function renderFooter(data) {
-    var parts = [];
-    if (lastPost) {
-      parts.push("last post " + hhmm(lastPost));
-    } else {
-      parts.push("no post yet");
-    }
-    if (postedPending) parts.push("awaiting digest");
-    if (data && data.settings && data.settings.routine_minutes) {
-      parts.push("routine every " + data.settings.routine_minutes + "m");
-    }
-    els.postinfo.textContent = parts.join(" \u00b7 ");
-    els.flash.textContent = flashText || "";
-
-    var started = Number(data && data.server_started_ts) ||
-                  Math.floor(bootMs / 1000);
-    var ageSecs = Date.now() / 1000 - started;
-    els.hint.hidden = ageSecs < FRESH_HINT_SECS;
-  }
-
-
-  function syncControls() {
-    els.pause.textContent = settings.paused ? "Resume" : "Pause";
-    els.pause.setAttribute("aria-pressed", settings.paused ? "true" : "false");
-    els.led.className = "led" + (settings.paused ? " paused" : "");
-    var v = String(settings.routine_minutes || 5);
-    var has = Array.prototype.some.call(els.interval.options, function (o) {
-      return o.value === v;
-    });
-    if (!has) {
-      var o = document.createElement("option");
-      o.value = v;
-      o.textContent = "every " + v + " min";
-      els.interval.appendChild(o);
-    }
-    els.interval.value = v;
-  }
-
-  async function saveSettings(patch) {
-    try {
-      var r = await request("tools/call", {
-        name: "monitor_settings", arguments: patch
-      }, 15000);
-      var out = (r && r.structuredContent) || null;
-      if (out) settings = Object.assign(settings, out);
-      flashText = "settings saved";
-    } catch (err) {
-      flashText = "settings failed: " + err.message;
-    }
-    syncControls();
-    if (lastData) render(lastData);
-  }
-
-  els.pause.addEventListener("click", function () {
-    saveSettings({ paused: !settings.paused });
-  });
-  els.interval.addEventListener("change", function () {
-    var n = parseInt(els.interval.value, 10);
-    if (n >= 1 && n <= 60) saveSettings({ routine_minutes: n });
-  });
 
 
   function setPosted(pending) {
@@ -430,45 +128,14 @@
     else lsDel("sm-post-pending");
   }
 
-  async function postMessage(text) {
-    var previousMode = mode;
-    try {
-      await request("ui/message", {
-        role: "user", content: [{ type: "text", text: text }]
-      }, 20000);
-      return true;
-    } catch (err) {
-      if (previousMode === "pip") {
-        try {
-          await request("ui/request-display-mode", { mode: "inline" }, 8000);
-          mode = "inline";
-          document.body.dataset.mode = mode;
-          await new Promise(function (r) { setTimeout(r, 700); });
-          await request("ui/message", {
-            role: "user", content: [{ type: "text", text: text }]
-          }, 20000);
-          return true;
-        } catch (err2) {
-          err = err2;
-        }
-      }
-      throw err;
-    }
-  }
-
   async function maybePost(data) {
     var nowMs = Date.now();
     var routineMs = Math.max(1, Number(settings.routine_minutes) || 5) * 60000;
     var firstPoll = !catchupDone;
 
     if (!data.pending_digest) setPosted(false);
-    if (postedPending && nowMs - lastPost > STALE_POST_MS) {
-      setPosted(false);
-      flashText = "digest overdue";
-    }
-    if (firstPoll && nowMs - bootMs < BOOT_SETTLE_MS) {
-      return;
-    }
+    if (postedPending && nowMs - lastPost > STALE_POST_MS) setPosted(false);
+    if (firstPoll && nowMs - bootMs < BOOT_SETTLE_MS) return;
     catchupDone = true;
     if (!data.changed && !data.material) return;
     if (settings.paused) return;
@@ -488,46 +155,25 @@
     }
     if (!reason) return;
 
-    var rows = data.sessions || [];
-    var changed = rows.filter(function (r) { return r.changed; }).length;
-    var needs = rows.filter(function (r) { return r.status === "needs"; }).length;
-    var text = "monitor tick " + hhmm(nowMs) +
-               (reason === "catch-up" ? " (catch-up)" : "") +
-               ": " + changed + " changed, " + needs + " needs you";
-
     var prevPost = lastPost;
     setPosted(true);
     lastPost = nowMs;
     lsSet("sm-last-post", String(lastPost));
-    renderFooter(data);
     try {
-      await postMessage(text);
-      flashText = "posted " + reason + " \u00b7 " + hhmm(nowMs);
+      await request("ui/message", {
+        role: "user", content: [{ type: "text", text: tickText(data, reason, nowMs) }]
+      }, 20000);
     } catch (err) {
       setPosted(false);
       lastPost = prevPost;
       lsSet("sm-last-post", String(lastPost));
-      flashText = "post failed: " + err.message;
     }
-    renderFooter(data);
   }
 
 
   function schedule(delay) {
     if (pollTimer) clearTimeout(pollTimer);
-    pollTimer = setTimeout(tick, delay == null ? POLL_MS : delay);
-  }
-
-  function showSuperseded() {
-    els.led.className = "led paused";
-    els.meta.textContent = "superseded by a newer Session Monitor chat";
-    els.cards.replaceChildren();
-    els.empty.hidden = true;
-    els.pause.disabled = true;
-    els.interval.disabled = true;
-    els.postinfo.textContent = "this board stopped polling";
-    els.flash.textContent = "";
-    resize();
+    pollTimer = setTimeout(tick, delay);
   }
 
   async function tick() {
@@ -538,40 +184,26 @@
         arguments: { inst: inst, boot: !booted }
       }, 25000);
       booted = true;
+      if (r && !r.content && !r.structuredContent) return;
       var data = r && r.structuredContent;
       if (!data || !data.sessions) throw new Error("poll returned no rows");
-      if (data.superseded) {
-        lastData = data;
-        showSuperseded();
-        return;
-      }
-      lastData = data;
+      if (data.superseded) return;
       if (data.settings) settings = Object.assign(settings, data.settings);
-      syncControls();
-      render(data);
-      maybeRequestPip();
       await maybePost(data);
-    } catch (err) {
-      els.led.className = "led bad";
-      flashText = "poll failed: " + err.message;
-      if (lastData) renderFooter(lastData);
-    }
+    } catch (err) {  }
     schedule(POLL_MS);
   }
 
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible") schedule(500);
+    if (!ON_PHONE && document.visibilityState === "visible") schedule(500);
   });
 
 
   (async function boot() {
     try {
       await initialize();
-    } catch (err) {
-      els.meta.textContent = "init failed: " + err.message;
-    }
-    syncControls();
-    tick();
+    } catch (err) {  }
+    if (!ON_PHONE) tick();
   })();
 })();
 </script>

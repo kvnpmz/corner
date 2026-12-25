@@ -1,5 +1,7 @@
 # Session Monitor: build brief
 
+Historical. On 2026-12-25 the floating card board became a one-line strip with chat controls, because the user did not want a pop-up. SKILL.md describes how it works now.
+
 You are a fresh session. This file is your complete brief. It was written on 2026-12-14 from a read-only survey of this machine: Goose desktop, its session database, the recall tool and the Goose desktop bundle. Do not redo the survey. Build on it.
 
 ## 1. Goal

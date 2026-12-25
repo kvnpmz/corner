@@ -40,6 +40,11 @@ TAIL_LINES = 8
 READ_DELTA_MAX = 32 * 1024 * 1024
 PER_SESSION_CHARS = 1200
 DIGEST_CHARS = 6000
+BLOCK_CHARS = 200000
+TEXT_CHARS = 400
+ASK_CHARS = 140
+WAITING_KEEP_SECS = 12 * 3600
+WAITING_LINES = 20
 
 DEFAULT_SETTINGS = {
     "routine_minutes": 5,
@@ -82,6 +87,8 @@ def _blank_state():
         "pending_digest": False,
         "cursors": {},
         "sessions": {},
+        "waiting": {},
+        "dismissed": {},
         "seen": {"claude": {}},
     }
 
@@ -97,7 +104,7 @@ def load_state():
     base = _blank_state()
     for key, value in base.items():
         state.setdefault(key, value)
-    for key in ("cursors", "sessions"):
+    for key in ("cursors", "sessions", "waiting", "dismissed"):
         if not isinstance(state.get(key), dict):
             state[key] = {}
     if not isinstance(state.get("seen"), dict):
@@ -274,14 +281,37 @@ NEEDS_PATTERNS = [
 ]
 
 
-def needs_user(text):
-    text = (text or "").strip()
-    if not text:
-        return False
-    if text.rstrip().endswith("?"):
+QUOTED_BLOCK = re.compile(r"(`{3,}).*?\1", re.S)
+SIGN_OFFS = re.compile(
+    r"\b(?:please )?(?:let me know|feel free to (?:ask|reach out)) if you (?:need|have) "
+    r"(?:anything(?: else)?|any(?: other| more| further)? questions)\b[.!]?"
+    r"|\bis there anything else (?:i can (?:help|do)"
+    r"|you(?:['\u2019]d like| would like| need| want))\b[^?.!]*\?",
+    re.I)
+
+
+def _asks(text):
+    if re.sub(r"[\s*_\"'\u201d\u2019)\]]+$", "", text).endswith("?"):
         return True
     tail = " ".join(text[-500:].lower().split())
     return any(p.search(tail) for p in NEEDS_PATTERNS)
+
+
+def ask_line(text):
+    """The sentence that waits on the user, or "" when nothing does.
+
+    Quoted prompts and stock sign-offs are not questions to the user.
+    """
+    text = SIGN_OFFS.sub(" ", QUOTED_BLOCK.sub(" ", str(text or ""))).strip()
+    if not text or not _asks(text):
+        return ""
+    sentences = re.split(r"(?<=[.!?])\s+", text[-600:])
+    picked = next((s for s in reversed(sentences) if _asks(s)), text[-ASK_CHARS:])
+    return clip(picked, ASK_CHARS)
+
+
+def needs_user(text):
+    return bool(ask_line(text))
 
 
 def _verdict_priority(line):
@@ -372,8 +402,8 @@ def _goose_rows(within=WINDOW_MIN, extra_ids=()):
     return rows
 
 
-def goose_candidates(within=WINDOW_MIN):
-    rows = _goose_rows(within)
+def goose_candidates(within=WINDOW_MIN, keep=()):
+    rows = _goose_rows(within, [k for k in keep if re.fullmatch(r"\d{8}_\d+", k)])
     by_id = {r["id"]: r for r in rows}
 
     parents = [r["parent_session_id"] for r in rows if r["parent_session_id"]]
@@ -424,7 +454,7 @@ def _claude_transcript(meta):
     return None
 
 
-def claude_candidates(within=WINDOW_MIN):
+def claude_candidates(within=WINDOW_MIN, keep=()):
     now = time.time()
     cutoff = now - within * 60
     found = {}
@@ -445,7 +475,7 @@ def claude_candidates(within=WINDOW_MIN):
         except OSError:
             continue
         status = meta.get("status") or ""
-        if status != "busy" and mtime < cutoff:
+        if status != "busy" and mtime < cutoff and sid not in keep:
             continue
         found[sid] = {
             "sid": sid,
@@ -472,10 +502,10 @@ def claude_candidates(within=WINDOW_MIN):
             mtime = os.path.getmtime(path)
         except OSError:
             continue
-        if mtime < cutoff:
+        if mtime < cutoff and sid not in keep:
             continue
         last_ts = _jsonl_last_ts(path)
-        if last_ts < cutoff:
+        if last_ts < cutoff and sid not in keep:
             continue
         found[sid] = {
             "sid": sid, "name": "(Claude)", "status": "", "waiting_for": "",
@@ -594,7 +624,7 @@ def _codex_task_state_from_file(path, max_scan=64 * 1024 * 1024, chunk=262144):
     return None
 
 
-def codex_candidates(within=WINDOW_MIN):
+def codex_candidates(within=WINDOW_MIN, keep=()):
     reader = recall.codex_reader()
     names = reader.load_names()
     now = time.time()
@@ -602,9 +632,9 @@ def codex_candidates(within=WINDOW_MIN):
     out = []
     for sid, entries in reader.rollout_groups():
         path, st = entries[0]
-        if st.st_mtime < cutoff:
+        if st.st_mtime < cutoff and sid not in keep:
             continue
-        if _codex_activity_ts(path) < cutoff:
+        if _codex_activity_ts(path) < cutoff and sid not in keep:
             continue
         cwd, model, originator = reader.read_head_meta(path)
         out.append({
@@ -744,12 +774,12 @@ def read_claude(item, cursor, lines=TAIL_LINES):
         records, nlines = recall.read_transcript_tail(path)
         blocks = []
         for rec in records:
-            blocks.extend(recall.render_claude_blocks(rec, 400))
+            blocks.extend(recall.render_claude_blocks(rec, BLOCK_CHARS))
         return blocks[-lines:], recall.end_cursor(path), nlines, False
     records, new_cursor, reset = _read_after_loop(path, cursor)
     blocks = []
     for rec in records:
-        blocks.extend(recall.render_claude_blocks(rec, 400))
+        blocks.extend(recall.render_claude_blocks(rec, BLOCK_CHARS))
     return blocks, new_cursor, len(records), reset
 
 
@@ -759,12 +789,12 @@ def read_codex(item, cursor, lines=TAIL_LINES):
         records, nlines = recall.codex_read_tail(path)
         blocks = []
         for rec in records:
-            blocks.extend(recall.render_codex_blocks(rec, 400))
+            blocks.extend(recall.render_codex_blocks(rec, BLOCK_CHARS))
         return blocks[-lines:], recall.end_cursor(path), nlines, False, records
     records, new_cursor, reset = _read_after_loop(path, cursor)
     blocks = []
     for rec in records:
-        blocks.extend(recall.render_codex_blocks(rec, 400))
+        blocks.extend(recall.render_codex_blocks(rec, BLOCK_CHARS))
     return blocks, new_cursor, len(records), reset, records
 
 
@@ -788,7 +818,7 @@ def _goose_item_delta(item, cursor, state):
     data = recall.show_data(
         item["goose_id"],
         lines=TAIL_LINES if cursor is None else 0,
-        scan=4000, width=400,
+        scan=4000, width=BLOCK_CHARS,
         after=None if cursor is None else cursor,
     )
     return data["blocks"], data["cursor"], data["scanned"], data["last"], data["tally"]
@@ -809,6 +839,26 @@ def blocks_to_dicts(blocks):
 
 
 
+def _read_item(item, cursor, state):
+    """Blocks past the cursor for one candidate, whichever agent wrote them."""
+    last = None
+    records = None
+    reset = False
+    try:
+        if item["kind"] == "goose":
+            blocks, new_cursor, _, last, _ = _goose_item_delta(item, cursor, state)
+        elif not item.get("transcript") or not os.path.exists(item["transcript"]):
+            blocks, new_cursor = [], cursor
+            records = [] if item["kind"] == "codex" else None
+        elif item["kind"] == "claude":
+            blocks, new_cursor, _, reset = read_claude(item, cursor)
+        else:
+            blocks, new_cursor, _, reset, records = read_codex(item, cursor)
+    except SystemExit:
+        blocks, new_cursor, reset, records = [], cursor, False, None
+    return blocks_to_dicts(blocks), new_cursor, last, reset, records
+
+
 def collect(now=None):
     """Read every candidate and return the observed rows plus change flags."""
     now = now or time.time()
@@ -816,9 +866,12 @@ def collect(now=None):
     settings = load_settings()
     finished_window = int(settings.get("finished_window", 5)) * 60
     rows = {}
-    goose = goose_candidates()
-    claude = claude_candidates()
-    codex = codex_candidates()
+    listed = state["waiting"]
+    goose = goose_candidates(keep=listed)
+    claude = claude_candidates(keep={k[3:] for k in listed if k.startswith("cc:")})
+    codex = codex_candidates(keep={k[3:] for k in listed if k.startswith("cx:")})
+    waiting = {}
+    dismissed = {}
     used_claude = set()
     used_codex = set()
 
@@ -939,27 +992,7 @@ def collect(now=None):
         else:
             cursor = cursor_entry.get("id", cursor_entry.get("offset"))
 
-        last = None
-        codex_records = None
-        try:
-            if item["kind"] == "goose":
-                blocks, new_cursor, scanned, last, tally = _goose_item_delta(item, cursor, state)
-                reset = False
-            elif item["kind"] == "claude":
-                if not item.get("transcript") or not os.path.exists(item["transcript"]):
-                    blocks, new_cursor, scanned, reset = [], cursor, 0, False
-                else:
-                    blocks, new_cursor, scanned, reset = read_claude(item, cursor)
-            else:
-                if not item.get("transcript") or not os.path.exists(item["transcript"]):
-                    blocks, new_cursor, scanned, reset, codex_records = [], cursor, 0, False, []
-                else:
-                    blocks, new_cursor, scanned, reset, codex_records = read_codex(item, cursor)
-        except SystemExit:
-            blocks, new_cursor, scanned, reset = [], cursor, 0, False
-            codex_records = None
-
-        blocks = blocks_to_dicts(blocks)
+        blocks, new_cursor, last, reset, codex_records = _read_item(item, cursor, state)
         tally = {}
         for b in blocks:
             tally_add(tally, b["kind"])
@@ -1033,20 +1066,47 @@ def collect(now=None):
                 running = (item.get("updated_ts") or 0) > now - RUNNING_SECS
             idle = not running
 
+        if last_text:
+            ask = ask_line(last_text)
+        elif "ask" in previous:
+            ask = previous["ask"]
+        else:
+            seen_text = previous.get("last_text") or ""
+            if previous and idle:
+                tail = _read_item(item, None, state)[0]
+                seen_text = last_assistant_text(tail, seen_text)
+            ask = ask_line(seen_text)
+        final_text = clip(last_text or previous.get("last_text") or "", TEXT_CHARS)
+
+        blocked = idle and item["kind"] == "claude" and bool(
+            item.get("status_hint") == "waiting" or item.get("waiting_for"))
+        dropped = state["dismissed"].get(key)
+        if dropped is not None and real_activity <= dropped:
+            dismissed[key] = dropped
+        limit = WAITING_KEEP_SECS if key in listed else STALE_NEEDS_SECS
+        stale = bool(real_activity) and now - real_activity > limit
+
         if running and activity and now - activity > STALL_SECS:
             status = "stalled"
         elif running:
             status = "running"
+        elif blocked and key not in dismissed:
+            status = "needs"
+            ask = "waiting for: " + (item.get("waiting_for") or "your answer")
+        elif ask and not stale and key not in dismissed:
+            status = "needs"
         else:
-            status = "needs" if needs_user(last_text or previous.get("last_text")) else "idle"
-            if (status == "needs" and real_activity
-                    and now - real_activity > STALE_NEEDS_SECS):
-                status = "idle"
+            status = "idle"
 
-        if idle and not last_text:
-            last_text = previous.get("last_text") or ""
-        final_text = last_text or previous.get("last_text") or ""
-        question = final_text if status == "needs" else ""
+        question = ask if status == "needs" else ""
+        if status == "needs":
+            waiting[key] = {
+                "id": item.get("goose_id") or item.get("acp_sid") or key,
+                "name": item.get("name") or "(untitled)",
+                "ask": ask,
+                "since": (listed.get(key) or {}).get("since") or real_activity or now,
+                "last_real_ts": real_activity,
+            }
         age_min = int(max(0, now - (item.get("created_ts") or activity or now)) / 60)
 
         report = list(previous.get("report") or [])
@@ -1099,6 +1159,7 @@ def collect(now=None):
             "tools": tools,
             "tool_effects": tool_effects,
             "text": final_text,
+            "ask": ask,
             "reasoning": reasoning,
             "user_text": user_text,
             "verdicts": verdicts,
@@ -1167,7 +1228,49 @@ def collect(now=None):
         "material": bool(material),
         "pending_digest": pending,
         "settings": settings,
+        "waiting": waiting,
+        "dismissed": dismissed,
     }
+
+
+def waiting_list(waiting):
+    """Everything listed as waiting on the user, oldest first, safe to print."""
+    return [{"id": w["id"], "name": clip(redact(w["name"]), 40),
+             "ask": clip(redact(w["ask"]), ASK_CHARS), "since": int(w["since"])}
+            for w in sorted(waiting.values(), key=lambda w: w["since"])]
+
+
+def waiting_text(waiting, now):
+    entries = waiting_list(waiting)
+    if not entries:
+        return "waiting on you: nothing"
+    lines = [f"waiting on you ({len(entries)}):"]
+    for w in entries[:WAITING_LINES]:
+        minutes = int(max(0, now - w["since"]) / 60)
+        lines.append(f'  {w["id"]} "{w["name"]}" {age_label(minutes)}: "{w["ask"]}"')
+    if len(entries) > WAITING_LINES:
+        names = ", ".join(w["name"] for w in entries[WAITING_LINES:])
+        lines.append(f"  and also: {clip(names, 600)}")
+    return "\n".join(lines)
+
+
+def dismiss(target):
+    """Take one session off the waiting list until it says something new."""
+    target = str(target or "").strip()
+    state = load_state()
+    for key, entry in list(state["waiting"].items()):
+        if target not in (key, entry["id"]):
+            continue
+        del state["waiting"][key]
+        state["dismissed"][key] = entry.get("last_real_ts") or 0
+        seen = state["sessions"].get(key)
+        if seen:
+            seen.update(status="idle", question="")
+        save_state(state)
+        return (f'Dropped "{clip(redact(entry["name"]), 40)}".\n'
+                + waiting_text(state["waiting"], time.time()))
+    return ("Nothing on the waiting list has that id.\n"
+            + waiting_text(state["waiting"], time.time()))
 
 
 def _commit_poll(result):
@@ -1180,6 +1283,7 @@ def _commit_poll(result):
             "last_activity": row["last_activity"],
             "last_real_ts": row.get("last_real_ts") or 0,
             "last_text": row["text"],
+            "ask": row["ask"],
             "tally": row["tally"],
             "verdicts": row["verdicts"],
             "report": row["report"],
@@ -1193,6 +1297,8 @@ def _commit_poll(result):
             "last_seen": result["now"],
         })
     state["pending_digest"] = bool(result["pending_digest"])
+    state["waiting"] = result["waiting"]
+    state["dismissed"] = result["dismissed"]
     save_state(state)
 
 
@@ -1206,6 +1312,7 @@ def poll():
         "pending_digest": result["pending_digest"],
         "last_digest_ts": load_state().get("last_digest_ts"),
         "settings": result["settings"],
+        "waiting": waiting_list(result["waiting"]),
         "sessions": [_board_row(r, result["now"]) for r in result["visible"]],
     }
 
@@ -1284,8 +1391,9 @@ def _digest_rows(result):
 
 def format_digest(result):
     rows = _digest_rows(result)
+    waiting = waiting_text(result["waiting"], result["now"])
     if not rows:
-        return "No change."
+        return "No change.\n" + waiting
     state = load_state()
     since = state.get("last_digest_ts") or state.get("started_ts") or result["now"]
     stamp = time.strftime("%H:%M", time.localtime(result["now"]))
@@ -1296,7 +1404,7 @@ def format_digest(result):
     if needs:
         head += f", {needs} needs you"
     out = [head]
-    total = len(head)
+    total = len(head) + len(waiting) + 1
     omitted = 0
     for row in rows:
         block = _session_block(row)
@@ -1313,6 +1421,7 @@ def format_digest(result):
             omitted += 1
     if omitted:
         out.append(f"(+{omitted} more session{'s' if omitted != 1 else ''})")
+    out.append(waiting)
     return "\n".join(out)
 
 
@@ -1345,6 +1454,7 @@ def digest():
             "last_activity": row["last_activity"],
             "last_real_ts": row.get("last_real_ts") or 0,
             "last_text": row["text"],
+            "ask": row["ask"],
             "tally": row["tally"],
             "verdicts": row["verdicts"],
             "report": [],
@@ -1364,6 +1474,8 @@ def digest():
         last = entry.get("last_seen") or 0
         if entry.get("status") == "finished" and last and result["now"] - last > finished_window:
             del state["sessions"][key]
+    state["waiting"] = result["waiting"]
+    state["dismissed"] = result["dismissed"]
     state["last_digest_ts"] = result["now"]
     state["pending_digest"] = False
     save_state(state)
