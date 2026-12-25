@@ -29,22 +29,27 @@
   }
  },
  "cameras": {
-  "service": [0.02, 1.626, 3.45, 0.3, 1.306, 0.05, 40],
+  "service": "python",
   "seat": [0.58, 1.513, 1.89, -0.09, 1.14, 0.07, 39],
-  "switch": [-0.166, 1.465, 1.29, -0.07, 1.362, 0.29, 46],
-  "secret": [-0.54, 1.59, 1.43, 0.01, 1.504, 0.14, 38],
-  "choir": [-0.25, 1.34, 2.48, 0.038, 1.28, 0.06, 37],
-  "window": [-0.68, 1.792, 1.696, 0.12, 1.195, 0.116, 41],
-  "pair": [1.17, 1.505, 3.51, 0.099, 1.138, 0.04, 37],
-  "atmic": [0.215, 1.631, 1.49, 0.018, 1.582, 0.18, 33],
+  "switch": [-0.425, 1.56, 1.49, -0.095, 1.366, 0.329, 41],
+  "secret": [-0.404, 1.645, 1.34, 0.02, 1.54, 0.126, 38],
+  "choir": [-0.15, 1.381, 2.36, 0.096, 1.28, 0.06, 38],
+  "window": [-0.498, 1.633, 1.531, 0.072, 1.161, 0.09, 38],
+  "pair": "python",
+  "atmic": [0.063, 1.613, 1.405, 0, 1.588, 0.15, 34],
   "marv": [-0.43, 1.31, 1.38, 0.01, 1.168, 0.17, 35],
-  "side": [-0.34, 1.681, 1.29, -0.024, 1.589, 0.16, 35],
+  "side": [-0.263, 1.636, 1.217, 0.003, 1.607, 0.17, 32],
   "verse": {
    "from": [-0.08, 1.29, 1.65, 0.022, 1.141, 0.113, 34],
    "to": [-0.08, 1.29, 1.28, 0.024, 1.202, 0.142, 34],
    "curve": "ease"
   },
-  "ma": [0.15, 1.48, 1.54, 0.006, 1.175, 0.12, 34]
+  "ma": [0.086, 1.456, 1.426, 0.022, 1.207, 0.132, 32],
+  "facade": {
+   "from": [-1.2, 2.59, -7.7, 0.81, 2.74, 1.26, 59],
+   "to": [-0.92, 2.44, -7.38, 0.851, 2.711, 1.22, 58]
+  },
+  "plan": [-0.15, 1.293, 1.32, 0.014, 1.187, 0.194, 34]
  },
  "shots": [
   {
@@ -54,7 +59,8 @@
     "G"
    ],
    "camera": "service",
-   "set": "altar"
+   "set": "altar",
+   "action": "He looks for a second compliment. The camera finds the late Marv."
   },
   {
    "id": "alive",
@@ -73,7 +79,8 @@
     "G"
    ],
    "camera": "switch",
-   "set": "altar"
+   "set": "altar",
+   "subtitles": "high"
   },
   {
    "id": "aside",
@@ -82,7 +89,8 @@
     "G"
    ],
    "camera": "secret",
-   "set": "altar"
+   "set": "altar",
+   "subtitles": 1037
   },
   {
    "id": "broadcast",
@@ -91,11 +99,20 @@
     "W"
    ],
    "camera": "choir",
-   "set": "pew"
+   "set": "pew",
+   "subtitles": 1036
+  },
+  {
+   "id": "outside",
+   "at": "line.years.start-5",
+   "visible": [],
+   "camera": "facade",
+   "set": "street",
+   "action": "Agency van across the street from the funeral."
   },
   {
    "id": "partners",
-   "at": "line.years.start-5",
+   "at": "line.years.start+50",
    "visible": [
     "M"
    ],
@@ -110,7 +127,8 @@
     "G"
    ],
    "camera": "atmic",
-   "set": "altar"
+   "set": "altar",
+   "subtitles": 852
   },
   {
    "id": "parking",
@@ -125,7 +143,8 @@
     "why": "The second pew is perfectly unmoved by the admission.",
     "from": "shot.parking.start",
     "to": "moment.pop"
-   }
+   },
+   "action": "The second row is unmoved by the news of his resurrection. Both men dive for the aisle at the threat of a tow."
   },
   {
    "id": "personal",
@@ -134,7 +153,8 @@
     "M"
    ],
    "camera": "marv",
-   "set": "van"
+   "set": "van",
+   "subtitles": 852
   },
   {
    "id": "weekends",
@@ -143,7 +163,8 @@
     "G"
    ],
    "camera": "secret",
-   "set": "altar"
+   "set": "altar",
+   "subtitles": 1037
   },
   {
    "id": "offer",
@@ -151,8 +172,9 @@
    "visible": [
     "M"
    ],
-   "camera": "window",
-   "set": "van"
+   "camera": "plan",
+   "set": "van",
+   "subtitles": 852
   },
   {
    "id": "veto",
@@ -161,7 +183,8 @@
     "G"
    ],
    "camera": "side",
-   "set": "altar"
+   "set": "altar",
+   "subtitles": 852
   },
   {
    "id": "two",
@@ -170,7 +193,8 @@
     "M"
    ],
    "camera": "marv",
-   "set": "van"
+   "set": "van",
+   "subtitles": 852
   },
   {
    "id": "line",
@@ -179,7 +203,8 @@
     "G"
    ],
    "camera": "side",
-   "set": "altar"
+   "set": "altar",
+   "subtitles": 852
   },
   {
    "id": "demonstration",
@@ -198,7 +223,8 @@
     "G"
    ],
    "camera": "atmic",
-   "set": "altar"
+   "set": "altar",
+   "subtitles": 852
   },
   {
    "id": "poet",
@@ -207,7 +233,8 @@
     "P"
    ],
    "camera": "ma",
-   "set": "pew"
+   "set": "pew",
+   "action": "She leans into it, her son's smile, and gives him the nod."
   }
  ],
  "actions": [
@@ -227,7 +254,7 @@
    "look",
    "line.punctual.start+6",
    {
-    "to": [3, -5]
+    "to": [4, -2]
    }
   ],
   [
@@ -236,21 +263,22 @@
    "hand",
    0,
    {
-    "to": "leaf",
+    "to": "leaf.corner",
     "side": "R",
-    "grip": "flat",
-    "rise": 1
+    "grip": "touch",
+    "rise": 1,
+    "pivot": 0.84
    }
   ],
   [
    "off",
    "G",
    "hand",
-   "moment.snap+4",
+   "moment.snap+6",
    {
     "side": "R",
     "to": "hang",
-    "rise": 11
+    "rise": 15
    }
   ],
   [
@@ -274,7 +302,8 @@
     "grip": "tap",
     "rise": 18,
     "until": "moment.click+3",
-    "fall": 13
+    "fall": 13,
+    "arc": 0.15
    }
   ],
   [
@@ -283,7 +312,7 @@
    "look",
    "moment.click+6",
    {
-    "to": [-39, -5],
+    "to": [-49, -6],
     "manner": "whole"
    }
   ],
@@ -384,7 +413,7 @@
    "point",
    "M",
    "hand",
-   "line.years.start+19",
+   "line.years.start+63",
    {
     "side": "R",
     "pose": "open",
@@ -477,7 +506,7 @@
    "look",
    "line.poem.start+3",
    {
-    "to": [20, 9]
+    "to": [7, 8]
    }
   ],
   [
@@ -505,8 +534,10 @@
    "line.veto.end-8",
    {
     "values": {
-     "yaw": -6
-    }
+     "yaw": -9
+    },
+    "rise": 9,
+    "fall": 13
    }
   ],
   [
@@ -526,7 +557,7 @@
    "line.second.start",
    {
     "mood": "affront",
-    "strength": 0.55
+    "strength": 0.62
    }
   ],
   [
@@ -560,7 +591,7 @@
     },
     "rise": 19,
     "until": "word.prayer.down",
-    "fall": 20
+    "fall": 23
    }
   ],
   [
@@ -606,7 +637,7 @@
    "line.prayer.end-4",
    {
     "mood": "warm",
-    "strength": 0.48,
+    "strength": 0.43,
     "over": 14
    }
   ],
@@ -644,7 +675,7 @@
    "look",
    0,
    {
-    "to": [-8, 12],
+    "to": [-7, 9],
     "already": true
    }
   ],
@@ -664,7 +695,7 @@
    "shot.poet.start+16",
    {
     "values": {
-     "bx": 7
+     "bx": 5
     },
     "rise": 14,
     "hold": "end"
@@ -676,7 +707,7 @@
    "nod",
    "shot.poet.start+32",
    {
-    "strength": 2.1,
+    "strength": 2.45,
     "rise": 8,
     "fall": 12
    }
@@ -707,9 +738,9 @@
    "consider",
    "G",
    "look",
-   43,
+   46,
    {
-    "to": [-8, -23],
+    "to": [-12, -7],
     "manner": "snap",
     "until": 77
    }
@@ -722,6 +753,46 @@
    {
     "to": [-5, -33],
     "until": "line.veto.start+63"
+   }
+  ],
+  [
+   "shut",
+   "leaf",
+   "move",
+   "moment.snap",
+   {
+    "turn": [0, 0, -179],
+    "over": 17
+   }
+  ],
+  [
+   "toggle",
+   "button",
+   "move",
+   "moment.click",
+   {
+    "to": [-0.215, 1.196, 0.318],
+    "over": 2
+   }
+  ],
+  [
+   "towards",
+   "W",
+   "look",
+   "line.radio.end-46",
+   {
+    "to": [24, 20],
+    "manner": "sidelong"
+   }
+  ],
+  [
+   "weep",
+   "M",
+   "blink",
+   "line.years.end-24",
+   {
+    "rise": 4,
+    "fall": 7
    }
   ]
  ],
@@ -775,10 +846,18 @@
  },
  "props": {
   "button": {
-   "at": [-0.209, 1.213, 0.344]
+   "at": [-0.215, 1.205, 0.318],
+   "solid": {
+    "box": [0.036, 0.018, 0.027]
+   },
+   "set": "altar"
   },
   "leaf": {
-   "at": [-0.152, 1.193, 0.363]
+   "at": [0.008, 1.197, 0.415],
+   "set": "altar",
+   "spots": {
+    "corner": [-0.168, 0.013, -0.01]
+   }
   },
   "program": {
    "at": [-0.072, 1.11, 0.413],
@@ -788,7 +867,8 @@
    },
    "spots": {
     "edge": [0.105, 0.042, 0]
-   }
+   },
+   "set": "pew"
   }
  }
 }

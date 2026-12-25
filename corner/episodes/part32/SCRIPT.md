@@ -11,15 +11,18 @@ The notes snap shut. The same face, listening for the rest from the surveillance
 Gus clicks the switch on the lectern, killing the light. His aside to Marv goes out over the church speakers. The congregation looks up. Only Gus hears Marv.
 
 **G / radio** Get off the radio, Marv. The mob's in the second row.
+
+Outside the church doors, an unmarked van with a dish on its roof. Inside, the receivers glow next to Marv.
+
 **M / years** Eleven years we've been partners, and all you got is, "He was punctual"?
 
-The men in the second pew listen without moving a muscle.
+When he admits Marv is alive, the mourners look at one another. The two men in the second pew listen without moving a muscle.
 
 **G / lies** I'm standing in a church lying about you being dead. I figured, what's one more?
 **M / parking** Gus, you spent longer talking about the parking.
 **G / tow** They're towing people.
 
-Both men bolt for the door. The pew springs back.
+Both men bolt for the door. The pew creaks as they scramble into the aisle.
 
 **M / personal** Say something personal.
 **G / weekends** I'm not telling six hundred people what you do on weekends.

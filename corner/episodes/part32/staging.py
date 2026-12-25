@@ -15,7 +15,17 @@ def bulletin(m,f):
     for y in [.02,.238]:
         scenery.gold(m,[0,y,.004],[.207,.006,.003])
 
-PROPS={'program':bulletin}
+def leaf(m,f):
+    scenery.board(m,[-.094,0,0],[.188,.006,.184],'471f24')
+    m.box([-.094,.004,.0],[.178,.005,.172],'eeddaa','paper',3,31)
+    for i in range(3):
+        m.box([-.11,.007,-.011+i*.024],[.114-i*.016,.001,.003],'54392b','elm',2,31)
+    m.box([-.094,-.004,0],[.024,.001,.128],'b18b57','elm',2,32)
+
+def button(m,f):
+    m.tube([[0,-.004,0],[0,.018,0]],.012,'efe4af','metal',8,.6,32)
+
+PROPS={'program':bulletin,'button':button,'leaf':leaf}
 
 def actor(k,f,batch_type=Mesh):
     p,m=play.person(k,f,batch_type)
@@ -32,7 +42,7 @@ def stage(width,samples):
     h,w=image.shape[:2]
     scope.plain("photo",image[int(.063*h):int(.858*h)])
     sets={k:dict(draws=scope.upload(scene().pack()),uniforms=dict(cabin=0))
-          for k,scene in zip(('altar','van','pew'),(scenery.altar,scenery.van,scenery.pew))}
+          for k,scene in zip(('altar','van','pew','street'),(scenery.altar,scenery.van,scenery.pew,scenery.street))}
     for name in ('broadcast','parking','poet'):
         m=Mesh()
         scenery.congregation(m,name)
@@ -44,7 +54,12 @@ def prepare(f,batch_type=Mesh):
     layers=[]
     if shot['set']=='altar':
         m=batch_type()
-        scenery.lectern(m,f,when('moment.snap'),when('moment.click'))
+        scenery.lectern(m)
+        business.draw(m,f,['leaf','button'])
+        layers.append(dict(mesh=m.pack(),uniforms=dict(cabin=0)))
+    if shot['set']=='pew':
+        m=batch_type()
+        scenery.glances(m,shot['id'],f)
         layers.append(dict(mesh=m.pack(),uniforms=dict(cabin=0)))
     if shot['id']=='broadcast':
         m=business.draw(batch_type(),f,['program'])
@@ -57,4 +72,4 @@ def draw(f,layers,*,readback=None):
     place=play.cut[f]['set']
     crowd=[sets[play.cut[f]['id']]] if place=='pew' else []
     return scope.render([sets[place],*crowd,*layers],play.lenses[f],
-                        dict(lit=float(f<when('moment.click')),van=int(place=='van')),readback=readback)
+                        dict(lit=float(f<when('moment.click')),van=int(place=='van')),clear=(.51,.69,.85),readback=readback)

@@ -73,9 +73,10 @@ def design(session):
         creak=np.sin(6.283*(213*t+97*t*t)+2.62*np.sin(37*t)+np.sin(103*t))
         place((creak+.7*noise(t,410,1622))*np.sin(8.2*t)**2,pop+4+4*i,-39-2*i,.1-i*.4)
         brush(pop+i*5,.5,-35,.29-i*.45)
-        for j in range(8):
-            place(footsteps.shoe(rng,'AB'[i],frequency=158+i*35),pop+12+i*5+j*8,
-                  -33-max(j-2,0)*3,.19+.062*j)
+        for j in range(7):
+            place(footsteps.shoe(rng,'AB'[i],frequency=158+i*35),pop+13+i*5+j*7+(j%3),
+                  -36-max(j-2,0)*3.3,.19+.062*j)
     thud(pop+67,-38,129,.48)
+    brush(when('line.veto.start+25'),.57,-45,.09)
     brush(when('line.prayer.start-18'),.45,-47)
     brush(when('shot.poet.start+5'),.39,-45)

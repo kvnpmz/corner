@@ -28,3 +28,17 @@ def base(actor,frame,events,speech):
                 ly=-.145*(1-rise)+.24*fwd*(1-ease((t-8)/10)),
                 ry=-.145*(1-rise)+.17*fwd*(1-ease((t-8)/10)),
                 lz=.04*(1-turn),rz=.04*(1-turn))
+
+def camera(frame,shot):
+    """Reveal whose funeral it is on 'punctual'. Stay in the aisle as the pew empties."""
+    from model import mix
+    if shot['id']=='obit':
+        t=ease((frame-when('word.punctual.punctual')+21)/35)
+        eye=mix([-.11,1.69,1.49],[.10,1.95,3.55],t)
+        aim=mix([.038,1.541,.115],[.31,1.22,.093],t)
+        return eye,aim,34+7*t
+    # The row goes from two impassive faces to two whole bodies in a hurry.
+    first=ease((frame-shot['start'])/98)
+    back=ease((frame-when('line.parking.start')+4)/101)
+    angle=33.-3.1*first+7.1*back
+    return [1.17,1.505,3.51],[.073,1.138+.033*first-.052*back,.04],angle

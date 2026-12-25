@@ -5,7 +5,8 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
     if(id>=10 && id<30) {
         int mat=seated(id,c,n,v,loc);
         if (mat==1) {
-            if(artist>=2)c*=vec3(1.17,1.17,1.14);
+            if(artist>=2)c*=vec3(1.225,1.215,1.2);
+            if(artist==1)c*=vec3(1.09,1.076,1.08);
             if(artist==1)c+=lit*.209*c*(1.-smoothstep(-.22,.14,loc.x))*vec3(1.,.65,.12);
             if(van==1)c*=vec3(.99,1.025,1.12);
         }
