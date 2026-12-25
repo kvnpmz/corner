@@ -1,0 +1,285 @@
+{
+  "approval": {
+    "approved_sha256": "7bff1d607b15e9c33ee7c7fadfdffab8a1be872f31a73b7ca482138248096642",
+    "candidate_sha256": "7bff1d607b15e9c33ee7c7fadfdffab8a1be872f31a73b7ca482138248096642",
+    "candidate_sidecar_sha256": "d28646102546ffc9d93131632b0ca3169eca22bae03585d1446f87273c24ce18",
+    "commit": "3d95f152077dca21ce766505ba79557c55592622",
+    "episode": 30
+  },
+  "checks": {
+    "across_cuts": [
+      "transfer",
+      "goon",
+      "credit",
+      "fake",
+      "discord",
+      "oath",
+      "fired"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 256608,
+    "brightest": 1357,
+    "bytes": 19653213,
+    "camera_frames": 1699,
+    "cast": {
+      "G": "javert",
+      "M": "jean"
+    },
+    "darkest": 1561,
+    "decoded_samples_including_padding": 2718720,
+    "duplicate_frames": [],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 56.63333333333333,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part30.mp4",
+    "frames": 1699,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.8,
+    "intentional_holds": [],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.11667,
+      0.29333,
+      2.86
+    ],
+    "min_std_any_frame": 23.001500276530784,
+    "mix_samples_per_channel": 2718400,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        0,
+        18
+      ],
+      [
+        63,
+        71
+      ],
+      [
+        103,
+        108
+      ],
+      [
+        134,
+        138
+      ],
+      [
+        191,
+        196
+      ],
+      [
+        244,
+        297
+      ],
+      [
+        351,
+        356
+      ],
+      [
+        395,
+        401
+      ],
+      [
+        440,
+        443
+      ],
+      [
+        454,
+        463
+      ],
+      [
+        510,
+        513
+      ],
+      [
+        538,
+        550
+      ],
+      [
+        594,
+        603
+      ],
+      [
+        644,
+        729
+      ],
+      [
+        855,
+        862
+      ],
+      [
+        916,
+        925
+      ],
+      [
+        976,
+        981
+      ],
+      [
+        1043,
+        1051
+      ],
+      [
+        1081,
+        1086
+      ],
+      [
+        1115,
+        1135
+      ],
+      [
+        1181,
+        1200
+      ],
+      [
+        1335,
+        1413
+      ],
+      [
+        1465,
+        1699
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          1603,
+          23.001500276530784
+        ],
+        [
+          1149,
+          60.10039395855513
+        ]
+      ],
+      "mean": [
+        [
+          1562,
+          36.50661458333333
+        ],
+        [
+          1357,
+          157.18852430555555
+        ]
+      ],
+      "motion": [
+        [
+          1504,
+          8.680555555555556e-05
+        ],
+        [
+          1338,
+          24.27996575342466
+        ]
+      ],
+      "near_black": [
+        [
+          1,
+          0.0
+        ],
+        [
+          1608,
+          0.0008506944444444444
+        ]
+      ],
+      "near_white": [
+        [
+          1,
+          0.0
+        ],
+        [
+          1399,
+          0.02984375
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "goon",
+      "credit",
+      "fake",
+      "discord",
+      "fired"
+    ],
+    "onscreen_curves": [
+      "M",
+      "G"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "7bff1d607b15e9c33ee7c7fadfdffab8a1be872f31a73b7ca482138248096642",
+    "shots": 31,
+    "silent_shots": [
+      "wallet",
+      "rafters",
+      "powder",
+      "surrender",
+      "keep",
+      "away"
+    ],
+    "status": "pass",
+    "still_ranges": [],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.9999674812711006,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 490624
+      },
+      {
+        "correlation": 0.9995875187084565,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1578474
+      },
+      {
+        "correlation": 0.999809199352829,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 2037525
+      }
+    ],
+    "track_seconds": {
+      "audio": 56.633,
+      "file": 56.633333,
+      "video": 56.633333
+    },
+    "true_peak_dBTP": -1.8,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 6.98,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 22,
+    "zero_motion_noncut_frames": 0
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 30,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 30,
+  "manifest_sha256": "96fa1ba01f5f1b1184ae2c1bc25efc46f453e1938e6be0ccdab8e9aae4b7506e",
+  "render": {
+    "frames": 1699,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "7bff1d607b15e9c33ee7c7fadfdffab8a1be872f31a73b7ca482138248096642",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-25T09:49:15Z",
+    "checks": 11,
+    "master_sha256": "7bff1d607b15e9c33ee7c7fadfdffab8a1be872f31a73b7ca482138248096642",
+    "status": "ok"
+  }
+}
