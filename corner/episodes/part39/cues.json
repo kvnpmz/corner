@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "title": "Seventy-Two Hours",
+  "end": "line.gus.end+89",
+  "moments": {
+    "seal": "line.gus.start-26"
+  },
+  "actors": {
+    "M": {
+      "stand": [-0.86, -0.09, 58],
+      "idle": "calm"
+    },
+    "G": {
+      "stand": [0, 0, -46],
+      "idle": "still"
+    }
+  },
+  "marks": {
+    "bull": [4.6, 1.56, 0],
+    "hatch": [1.28, 1.33, -1.87]
+  },
+  "props": {
+    "sidearm": {
+      "at": "python"
+    },
+    "binder": {
+      "at": [-0.305, 1.03, 0.526],
+      "solid": {
+        "box": [0.26, 0.065, 0.326]
+      }
+    }
+  },
+  "cameras": {
+    "kerb": {
+      "from": [-4.42, 1.03, 5.68, 0.13, 1.35, 0, 69],
+      "to": [-3.58, 1.32, 5.66, 0.15, 1.27, 0, 68],
+      "curve": "ease"
+    },
+    "vault": {
+      "from": [-2.15, 1.22, 0.18, -1.4, 1.31, -1.88, 65],
+      "to": [-1.86, 1.32, 0.04, -1.4, 1.35, -1.88, 64]
+    },
+    "pair": [-0.44, 1.56, 2.54, -0.425, 1.36, -0.06, 49],
+    "view": [-3.92, 2.55, 2.32, 1.16, 1.24, 0, 46],
+    "g": [-1.29, 1.62, 0.63, -0.079, 1.547, 0.01, 33],
+    "m": [0.48, 1.65, 0.51, -0.806, 1.544, -0.076, 33],
+    "gs": [-1.2, 1.65, 0.45, -0.054, 1.596, 0.019, 27],
+    "ms": [0.245, 1.65, 0.454, -0.805, 1.598, -0.074, 28],
+    "watch": [-1.03, 1.62, 0.88, -0.106, 1.44, 0.095, 40],
+    "dial": [-0.16, 1.95, 0.7, -0.18, 1.31, 0.192, 36],
+    "filter": {
+      "from": [0.38, 1.43, -0.17, 1.3, 1.36, -1.86, 49],
+      "to": [0.48, 1.45, -0.32, 1.3, 1.32, -1.86, 48]
+    },
+    "book": [-0.265, 1.95, 0.93, -0.256, 1.04, 0.542, 44],
+    "confide": {
+      "from": [0.57, 1.53, 0.72, -0.77, 1.501, -0.08, 29],
+      "to": [0.38, 1.59, 0.56, -0.78, 1.536, -0.08, 29],
+      "curve": "ease"
+    },
+    "verse": {
+      "from": [0.24, 1.54, 0.96, -0.784, 1.397, -0.08, 41],
+      "to": [0.294, 1.56, 0.71, -0.798, 1.529, -0.08, 34],
+      "curve": "ease"
+    },
+    "pivot": [-0.31, 1.6, 1.61, 0.025, 1.41, 0, 42],
+    "relief": [1.023, 1.636, 0.8, 0.045, 1.551, 0, 32],
+    "lean": [0.91, 1.64, 1.2, -0.272, 1.55, -0.056, 43],
+    "range": [-3.89, 2.56, 2.12, 1.17, 1.25, 0, 46],
+    "slide": [-0.12, 1.97, 1.04, -0.104, 1.07, 0.5, 54]
+  },
+  "shots": [
+    {"id":"outside","at":0,"camera":"kerb","visible":[],"set":"agency"},
+    {"id":"bolt","at":35,"camera":"vault","visible":[],"set":"range"},
+    {"id":"sealed","at":65,"camera":"g","visible":["G"],"set":"range"},
+    {"id":"start","at":103,"camera":"dial","visible":["G"],"set":"range","subtitles":"high"},
+    {"id":"sentence","at":146,"camera":"watch","visible":["G"],"set":"range","subtitles":1040},
+    {"id":"lane","at":209,"camera":"view","visible":["M","G"],"set":"range"},
+    {"id":"together","at":255,"camera":"pair","visible":["M","G"],"set":"range"},
+    {"id":"company","at":323,"camera":"m","visible":["M"],"set":"range"},
+    {"id":"answer","at":345,"camera":"g","visible":["G"],"set":"range"},
+    {"id":"bargain","at":379,"camera":"pair","visible":["M","G"],"set":"range"},
+    {"id":"escape","at":431,"camera":"m","visible":["M"],"set":"range"},
+    {"id":"filter","at":461,"camera":"filter","visible":[],"set":"range"},
+    {"id":"private","at":518,"camera":"ms","visible":["M"],"set":"range"},
+    {"id":"diagnosis","at":550,"camera":"g","visible":["G"],"set":"range"},
+    {"id":"best","at":636,"camera":"confide","visible":["M"],"set":"range"},
+    {"id":"interested","at":707,"camera":"g","visible":["G"],"set":"range"},
+    {"id":"personal","at":757,"camera":"m","visible":["M"],"set":"range"},
+    {"id":"duty","at":812,"camera":"gs","visible":["G"],"set":"range"},
+    {"id":"manners","at":882,"camera":"ms","visible":["M"],"set":"range"},
+    {"id":"browse","at":936,"camera":"pair","visible":["M","G"],"set":"range"},
+    {"id":"procedures","at":993,"camera":"book","visible":[],"set":"range","subtitles":"high"},
+    {"id":"hope","at":1037,"camera":"ms","visible":["M"],"set":"range"},
+    {"id":"schematic","at":1067,"camera":"g","visible":["G"],"set":"range"},
+    {"id":"deal","at":1104,"camera":"m","visible":["M"],"set":"range"},
+    {"id":"withdraw","at":1122,"camera":"slide","visible":["G"],"set":"range","subtitles":"high"},
+    {"id":"help","at":1156,"camera":"g","visible":["G"],"set":"range"},
+    {"id":"recital","at":1224,"camera":"verse","visible":["M"],"set":"range"},
+    {"id":"reckon","at":1354,"camera":"watch","visible":["G"],"set":"range","subtitles":1040},
+    {"id":"oblige","at":1431,"camera":"pivot","visible":["G"],"set":"range"},
+    {"id":"peaceful","at":1460,"camera":"relief","visible":["G"],"set":"range"},
+    {"id":"question","at":1491,"camera":"lean","visible":["M","G"],"set":"range"},
+    {"id":"practice","at":1523,"camera":"range","visible":["M","G"],"set":"range"}
+  ],
+  "actions": [
+    ["hear","M","look",0,{"to":"G","already":true,"cheat":4}],
+    ["partner","G","look",0,{"to":"M","already":true,"cheat":10}],
+    ["lookdoor","G","look",1,{"to":[-25,3],"already":true,"until":91}],
+    ["begin","G","hand",113,{"side":"L","pose":"fist","wrist":[0.171,-0.135,0.28],"fwd":[0.95,0.19,0.35],"palm":[0,-0.86,0.47],"rise":23,"until":143,"fall":17}],
+    ["readclock","G","look",102,{"to":[4,-44],"until":145}],
+    ["push","G","hand",126,{"side":"R","pose":"fist","wrist":[0.16,0.004,0.306],"fwd":[0.98,-0.34,0],"palm":[0,-1,0],"rise":14,"until":128,"fall":14,"shape":"point"}],
+    ["nervous","M","feel",228,{"mood":"worry","strength":0.74}],
+    ["terms","M","feel",326,{"mood":"quizzical","strength":0.57}],
+    ["settled","G","nod",360,{"strength":0.36}],
+    ["roomscan","M","look",383,{"to":[-29,4],"manner":"snap"}],
+    ["cast","M","look",421,{"to":"hatch","manner":"snap"}],
+    ["solution","M","feel",431,{"mood":"warm","strength":0.74}],
+    ["point","M","hand",452,{"side":"L","pose":"point","to":"hatch","rise":14,"until":485,"fall":20}],
+    ["vent","G","look",451,{"to":[15,-5],"until":498}],
+    ["checkback","M","look",510,{"to":"G","cheat":3}],
+    ["please","M","feel",522,{"mood":"quizzical","strength":0.72}],
+    ["pause","G","blink",548,{}],
+    ["listen","G","feel",560,{"mood":"doubt","strength":0.53}],
+    ["easy","G","hand",597,{"side":"L","pose":"open","rise":21,"until":606,"fall":24}],
+    ["think","M","look",630,{"to":[-21,12],"manner":"sidelong"}],
+    ["tally","M","feel",649,{"mood":"proud","strength":0.74}],
+    ["testify","M","look",673,{"to":"G","manner":"snap"}],
+    ["engage","G","feel",710,{"mood":"warm","strength":0.36}],
+    ["accept","G","lean",728,{"values":{"bx":4.3},"hold":11}],
+    ["proud","M","nod",777,{"strength":0.54}],
+    ["admit","M","look",790,{"to":[-8,-20],"until":825}],
+    ["modest","M","feel",793,{"mood":"worry","strength":0.47}],
+    ["slow","G","feel",815,{"mood":"alarm","strength":0.64}],
+    ["replay","G","blink",829,{"width":8}],
+    ["apology","M","feel",881,{"mood":"affront","strength":0.82}],
+    ["waited","M","hand",901,{"side":"R","pose":"open","until":918,"fall":18,"rise":14}],
+    ["next","M","look",936,{"to":"binder","manner":"slow","until":1030}],
+    ["reset","M","feel",938,{"mood":"neutral"}],
+    ["read","G","look",972,{"to":"binder","until":1052}],
+    ["lift","M","feel",1044,{"mood":"alarm","strength":0.78}],
+    ["deadpan","G","feel",1055,{"mood":"neutral"}],
+    ["good","M","feel",1097,{"mood":"grin","strength":0.92}],
+    ["grab","G","hand",1124,{"side":"L","to":"binder","grip":"flat","rise":19,"arc":0.208,"offset":[-0.012,0.003,-0.047],"fwd":[1.36,0,0.7]}],
+    ["remove","binder","move",1147,{"to":[0.085,1.03,0.526],"over":22}],
+    ["refuse","G","look",1111,{"to":"binder","until":1151}],
+    ["follow","M","look",1120,{"to":"binder","until":1209}],
+    ["loss","M","feel",1151,{"mood":"hurt","strength":0.77}],
+    ["kind","G","feel",1163,{"mood":"warm","strength":0.58}],
+    ["policy","M","look",1220,{"to":[-19,14],"manner":"slow"}],
+    ["hymn","M","feel",1232,{"mood":"proud","strength":0.82}],
+    ["orator","M","hand",1278,{"side":"R","pose":"open","rise":30,"until":1295,"fall":23}],
+    ["resolve","M","look",1302,{"to":"G","manner":"snap"}],
+    ["request","M","feel",1320,{"mood":"warm","strength":0.5}],
+    ["directive","M","hand",1344,{"side":"L","pose":"stop","rise":15,"until":1360,"fall":21}],
+    ["gone","G","feel",1347,{"mood":"neutral","over":8}],
+    ["check","G","hand","line.wall.end+15",{"side":"L","pose":"fist","wrist":[0.171,-0.135,0.28],"fwd":[0.95,0.19,0.35],"palm":[0,-0.86,0.47],"rise":17,"until":"line.four.end-7","fall":15}],
+    ["down","G","look","line.wall.end+13",{"to":[4,-44],"until":"line.four.end-16"}],
+    ["face","G","walk","line.four.end+24",{"to":[0,0],"face":90,"over":26}],
+    ["focus","G","look","line.four.end+2",{"to":[0,-1],"manner":"whole"}],
+    ["peace","G","blink","moment.seal+7",{"width":12}],
+    ["closer","M","lean","line.gus.start+3",{"values":{"bx":22,"bz":-8},"rise":17,"until":"line.gus.end+18","fall":24}],
+    ["ask","M","feel","line.gus.start-3",{"mood":"quizzical"}],
+    ["draw","G","hand","line.gus.end+14",{"side":"L","to":"sidearm","grip":"pistol","rise":14,"arc":0.19}],
+    ["brace","G","hand","line.gus.end+27",{"side":"R","to":"sidearm","grip":"brace","rise":17,"arc":0.04}],
+    ["endure","G","feel",1467,{"mood":"warm","strength":0.43}],
+    ["answerless","G","feel",1512,{"mood":"cold","strength":0.46}],
+    ["stillthere","M","feel",1562,{"mood":"doubt","strength":0.79}],
+    ["flinch","M","blink",1561,{"width":5}],
+    ["retract","G","hand",1156,{"side":"L","pose":"fist","shape":"loose","wrist":[0.033,-0.148,0.302],"fwd":[0.096,-0.23,0.92],"palm":[0.5,-0.8,0],"rise":8,"arc":0.128,"until":1157,"fall":15}]
+  ],
+  "subtitles": {
+    "lockdown": [
+      "Full lockdown.",
+      "Nobody in or out",
+      "for seventy two hours."
+    ],
+    "wall": [
+      "I'm gonna goon.",
+      "Gus, face the wall."
+    ],
+    "verse": [
+      "The world may end,",
+      "the bombs may fall."
+    ]
+  }
+}
