@@ -57,7 +57,13 @@ def check(play):
             positions.append(centre)
             require(abs(R[1,1]-1)<1.e-6, f, "keep the dishes level")
             if f >= when("moment."+down):
-                require(abs(centre[1]-.94)<.001, f, "china must rest on the tablecloth")
+                require(abs(centre[1]-.98)<.001, f, "china must rest on the tablecloth")
+            if when("moment.grip") <= f <= when("moment."+down):
+                p = play.pose("G", f)
+                side = "R" if name == "near" else "L"
+                x, y, z = hands.grip(p, side, (2,3,4)) - centre
+                require(np.hypot(x,z)<.065 and -.006 < y <= 0, f, "support the base of " + name)
+                require(hands.hand_axes(p, side)[1][1]>.95, f, "keep the palm up")
             if f in (when("moment.grip+1"),when("moment.grip+3")):
                 for k in "MG":
                     side = "L" if (name=="near") == (k=="M") else "R"

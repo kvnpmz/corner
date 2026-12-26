@@ -24,6 +24,9 @@ def design(session):
     level = np.interp(t,[party, 172, 189, when("shot.profile.start")-6, when("shot.profile.start")+2,
                          when("line.rhyme.start")-4,when("line.rhyme.start")+3,when("line.rhyme.end"),
                          when("shot.proud.start")+4], [6,5,0,0,8,8,3,3,8])
+    # Give the question, the admission and the start of the quote a little room.
+    level += np.interp(t, [when("line.told.start")-15, when("line.told.start")-2,
+                           when("line.house.end")+1, when("line.want.start")+9], [0,-3.6,-3.6,0])
     session.stems["music"][party*sound.spf:] *= 10**(level[:,None]/20)
 
     # Arrival, the weight of a hand, three footfalls and two distinct hits of china.
