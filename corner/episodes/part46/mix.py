@@ -11,7 +11,9 @@ RADIO = "audio/music/skyline_car.mp3"
 
 def levels(event):
     secret = event["id"] in ("room", "discovery", "good", "promise")
-    return dict(db=-18.9 if secret else -18.15, pan=.042 if event["speaker"]=="G" else -.042)
+    over_radio = event["id"] in ("volunteer", "me", "mom")
+    level = -18.9 if secret else (-17.05 if over_radio else -18.15)
+    return dict(db=level, pan=.042 if event["speaker"]=="G" else -.042)
 
 
 def reflection(s, event, x):

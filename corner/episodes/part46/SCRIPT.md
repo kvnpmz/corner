@@ -13,12 +13,12 @@ Gus tries to look like he hasn't heard of it.
 
 **G / discovery** You son of a bitch. You were at my magic show?
 **M / seat** Front row. Every Thursday.
-**M / volunteer** Remember your volunteer that night? Old man, oxygen tank?
+**M / volunteer** I was your volunteer that night. Old man, oxygen tank.
 
 Three Thursdays at the same door. Marv comes up from behind the roof of the coupe in time with the radio. Silver hair, cradling a green oxygen cylinder.
 
 **G / sailor** The sailor?
-**M / me** Me.
+**M / me** Also me.
 
 White sailor cap. Marv straightens up as if for inspection.
 

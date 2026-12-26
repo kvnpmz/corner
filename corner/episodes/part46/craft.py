@@ -45,6 +45,10 @@ def check(play):
             assert abs(pad[1]) < .001 and np.linalg.norm(pad[[0,2]]) < .017, (f, pad)
 
     assert when("word.discovery.magic") < when("shot.tank.start")
+    # Leave the old man's shot before Gus starts to name a second disguise.
+    assert when("word.volunteer.old") < when("word.volunteer.tank") < when("shot.tank.end")
+    assert when("shot.tank.end") <= when("line.sailor.start") < when("shot.navy.start")
+    assert when("shot.navy.start") < when("line.me.start") < when("shot.navy.end")
     for shot in play.shots:
         if shot["set"] == "hotel":
             assert "D" in shot["visible"] and shot["duration"] == 72

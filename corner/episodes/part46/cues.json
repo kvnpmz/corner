@@ -80,8 +80,8 @@
     {"id":"regular","at":"line.seat.start-4","visible":["M"],"camera":"m","set":"office"},
     {"id":"who","at":"line.volunteer.start-4","visible":["G"],"camera":"g","set":"office","subtitles":329},
     {"id":"tank","at":"line.volunteer.start+40","visible":["D"],"camera":"steps","set":"hotel","subtitles":329},
-    {"id":"recall","at":"shot.tank.start+72","visible":["G"],"camera":"g","set":"office"},
-    {"id":"navy","at":"line.sailor.start+23","visible":["D"],"camera":"steps","set":"hotel"},
+    {"id":"recall","at":"shot.tank.start+72","visible":["G"],"camera":"g","set":"office","subtitles":329},
+    {"id":"navy","at":"line.sailor.start+18","visible":["D"],"camera":"steps","set":"hotel","subtitles":329},
     {"id":"twice","at":"shot.navy.start+72","visible":["G"],"camera":"gc","set":"office","subtitles":329},
     {"id":"sisters","at":"line.nuns.start+35","visible":["D","P"],"camera":"steps","set":"hotel","subtitles":329},
     {"id":"silence","at":"shot.sisters.start+72","visible":["M","G"],"camera":"pair","set":"office"},
@@ -201,8 +201,8 @@
       "Every Thursday."
     ],
     "volunteer": [
-      "Remember your volunteer that night?",
-      "Old man, oxygen tank?"
+      "I was your volunteer that night.",
+      "Old man, oxygen tank."
     ],
     "rhyme": [
       "Any other night,",
