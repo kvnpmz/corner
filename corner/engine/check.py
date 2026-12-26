@@ -265,6 +265,18 @@ def streams(o):
     )
 
 
+LOUDNESS = ("-map", "0:a:0", "-af", "ebur128=peak=true:framelog=verbose", "-f", "null", "-")
+
+
+def level_issues(loudness, peak):
+    issues = []
+    if not -16.5 <= loudness <= -13.8:
+        issues.append(f"{loudness} LUFS (need -16.5 to -13.8)")
+    if not peak <= -1:
+        issues.append(f"{peak} dBTP (max -1)")
+    return issues
+
+
 def loudness_summary(summary):
     values = []
     for key, unit in (("I", "LUFS"), ("Peak", "dBFS")):
@@ -292,13 +304,7 @@ def decode(o):
         "-hash",
         "murmur3",
         "-",
-        "-map",
-        "0:a:0",
-        "-af",
-        "ebur128=peak=true:framelog=verbose",
-        "-f",
-        "null",
-        "-",
+        *LOUDNESS,
     ]
     res = sp.run(cmd, check=True, text=True, capture_output=True)
     (o.out / "framehash.txt").write_text(res.stdout)
@@ -456,7 +462,7 @@ def verify(o):
         results.update(sound.result())
         results.update(picture(o, pages.result(), hashes))
     failures = []
-    if not -16.5 <= results["integrated_LUFS"] <= -13.8 or results["true_peak_dBTP"] > -1:
+    if level_issues(results["integrated_LUFS"], results["true_peak_dBTP"]):
         failures.append("Loudness or peak headroom")
     if any(abs(w["delay_samples"]) > 1 or w["correlation"] < 0.90 for w in results["sync_windows"]):
         failures.append("PCM to AAC synchronization")

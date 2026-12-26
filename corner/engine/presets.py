@@ -39,7 +39,7 @@ def encode(render, out, w, first, end, mix, *, mode=None):
             "-vf", "scale=out_color_matrix=bt709,format=yuv420p",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
             "-c:v", "libx264", "-preset", "superfast", "-crf", "15",
-            "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart", path,
+            *delivery_encoder.AAC, path,
         ]
         with sp.Popen(cmd, stdin=sp.PIPE) as proc:
             for f in range(first, end):

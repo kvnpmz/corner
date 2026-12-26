@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 
 import directed
+from recognition import distinct
 
 FOLDER = current() / "work/tmp/cache"
 MOST = 2000
@@ -42,6 +43,12 @@ def answers(kind, judge, items, ask):
     usable = {} if os.getenv("CORNER_FRESH") else stored
     these = {key: usable[key] for key in keys if key in usable}
     new = [i for i, key in enumerate(keys) if key not in these]
+    if kind == "heard":
+        # Blender's contract still asks for every pose, including duplicates.
+        first, _ = distinct(keys[i] for i in new)
+        new = [new[i] for i in first]
+        from cornerctl.telemetry import note
+        note("soundtrack", requests=len(keys), misses=len(new), reused=len(keys) - len(new))
     if new:
         these |= zip((keys[i] for i in new), ask(new), strict=True)
         others = [row for row in stored.items() if row[0] not in these]

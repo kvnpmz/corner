@@ -125,3 +125,25 @@ Feature: A readable film on one picture and sound clock
     Then its sound starts on the frame 14 sample boundary in its own atmosphere or foley stem
     And a custom recording can use the same moment with frame and sample offsets
     And repeating the design reproduces the same samples without adding to dialogue or music
+
+  # test_production.test_encoded_audio_padding_overlap_and_film_override
+  # test_production.test_real_aac_probe_and_final_review_are_independent
+  @S13 @tested
+  Scenario: Measure the encoded master on the film clock
+    Given an AAC track with overlapping lines and trailing encoder padding
+    When Corner measures dialogue and pauses
+    Then each spoken sample counts once and padding contributes to neither region
+    And the speech lead must exceed the film's limit, normally 10 dB, when both regions exist
+    And the film's current limit applies to reused measurements
+
+  # test_resources.test_ordered_deduplication
+  # test_resources.test_alignment_identity
+  # test_movie.test_duplicate_misses_are_asked_once
+  # test_movie.test_only_new_bytes_and_new_judges_are_asked
+  @S14 @tested
+  Scenario: Recognize identical inputs once within a batch
+    Given repeated requests including a previously unseen recording
+    When local recognition runs
+    Then distinct misses are answered in first occurrence order and all results return in request order
+    And alignment identity includes the trimmed samples and caption even when two WAV files would quantize alike
+    And a fresh soundtrack check ignores saved answers

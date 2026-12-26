@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import progress, resources
+from . import progress, resources, telemetry
 from .config import TOOL_ROOT
 from .contract import Result
 from .errors import FailError, RefusedError, UsageError
@@ -99,13 +99,16 @@ def _lock_held(lock_path):
         os.close(fd)
 
 
-def _build_env(cfg):
+def _build_env(cfg, decision=None):
     env = dict(os.environ)
     venv_bin = str(Path(cfg['project']['venv_python']).parent)
     path = env.get('PATH', '')
     parts = path.split(':') if path else []
     if venv_bin not in parts[:1]:
         env['PATH'] = venv_bin + (':' + path if path else '')
+    env.update(resources.environment(cfg['limits'], decision))
+    for key in ('CORNER_RUN_ID', 'CORNER_STEP_DEADLINE', 'CORNER_TRANSCRIBE_FD'):
+        env.pop(key, None)
     env['OPENBLAS_NUM_THREADS'] = '1'
     env['PYTHONDONTWRITEBYTECODE'] = '1'
     env['PYTHONUNBUFFERED'] = '1'
@@ -410,6 +413,7 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
 
     detached = detach or wait_seconds == 0
     wait_seconds = _wait_seconds(cfg, 0 if detach else wait_seconds)
+    decision = resources.plan(cfg['limits'])
     allocation = resources.allocation(kind, mode, cfg['limits'])
 
     lock_dir = Path(cfg['limits']['lock_dir'])
@@ -490,8 +494,12 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
         log_path = cli_dir / log_name
         if log_path.exists():
             log_path = cli_dir / f'{log_path.stem}-{time.time_ns()}.log'
-        started = time.time()
+        pool = resources.pool_for(kind, mode)
+        measurement = telemetry.request(decision, pool, cfg['limits'][pool + '_slots'] if pool else 0)
+        requested_mono = time.monotonic()
+        started = measurement['requested']
         meta = {
+            'resources': measurement,
             'identity':identity(kind,episode,mode,command,project),
             'status': 'running', 'episode': episode, 'kind': kind,
             'mode': mode, 'command': command, 'cwd': str(project),
@@ -510,7 +518,8 @@ def run_job_command(ctx, episode, kind, mode, command, wait_seconds,
             '--episode', str(episode), '--kind', kind, '--mode=' + mode,
             *allocation, '--', *command,
         ]
-        env = _build_env(cfg)
+        env = _build_env(cfg, decision)
+        env.update(CORNER_RUN_ID=measurement['id'], CORNER_REQUEST_MONO=str(requested_mono))
         out_handle = open(log_path, 'ab')
         try:
             proc = subprocess.Popen(

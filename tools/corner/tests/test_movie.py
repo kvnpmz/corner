@@ -356,3 +356,12 @@ class KeptAnswers(unittest.TestCase):
         with patch.dict(os.environ, CORNER_FRESH="1"):
             self.assertEqual(self.heard("one", "a"), 1)
         self.assertEqual(self.heard("one", "a", "b"), 0)
+
+    def test_duplicate_misses_are_asked_once(self):
+        self.assertEqual(self.heard("v1", "x", "y", "x", "y", "z"), 3)
+        self.assertEqual(self.asked, [["x", "y", "z"]])
+        self.assertEqual(self.heard("v1", "x", "w", "w"), 1)
+        with patch.dict(os.environ, CORNER_FRESH="1"):
+            self.assertEqual(self.heard("v1", "y", "y"), 1)
+        self.assertEqual(self.heard("v2", "x", "x"), 1)
+        self.assertEqual(kept.answers("blender", "v1", ["x", "x"], lambda new: list(new)), ([1, 1], 2))

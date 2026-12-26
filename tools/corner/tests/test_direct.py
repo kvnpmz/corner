@@ -296,7 +296,7 @@ class DirectCLI(CornerTestCase):
             return subprocess.check_output(["git", *args], cwd=self.tmp, text=True).strip()
 
         shutil.copy(ENGINE.parent/".gitignore", self.project)
-        (self.ep/"mix.py").write_text("def design(session): pass\n")
+        (self.ep/"mix.py").write_text("GAIN = 6  # the short test tone otherwise encodes at -21.1 LUFS\ndef design(session): pass\n")
         git("add", "tools", "project/engine", "project/library", "project/.gitignore")
         git("commit", "-qm", "infrastructure")
         return git
@@ -499,7 +499,7 @@ class DirectCLI(CornerTestCase):
         extra.parent.mkdir(exist_ok=True)
         extra.write_text('[]')
         (self.ep/'blocking.py').write_text('def inputs(): return ["episodes/part18/checks/options.json"]\n')
-        (self.ep/'mix.py').write_text('def design(session): pass\n')
+        (self.ep/'mix.py').write_text('GAIN = 6  # the short test tone otherwise encodes at -21.1 LUFS\ndef design(session): pass\n')
         (self.ep/'gates.py').write_text('import play\nplay.data()\nassert play.N==1500\n')
         done = self.run_cli('build',18,'prep','--wait',30)
         self.assertEqual(done.returncode,0,done.stdout)

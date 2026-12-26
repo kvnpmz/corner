@@ -8,6 +8,7 @@ be off by ten.
 
 from difflib import SequenceMatcher
 from pathlib import Path
+import hashlib
 import re
 
 import numpy as np
@@ -118,6 +119,11 @@ def _features(x, filters):
     return ((s - s.mean(1, keepdims=True)) / (s.std(1, ddof=1, keepdims=True) + 1e-5)).astype("f")
 
 
+def alignment_key(x, text):
+    samples = np.asarray(x)
+    return (text, samples.dtype.str, samples.shape, hashlib.sha256(samples.tobytes()).digest())
+
+
 def listen(takes, folder=MODEL):
     """When each word starts, in seconds, for (trimmed samples at 48 kHz, text) pairs, from the local speech model.
 
@@ -125,6 +131,12 @@ def listen(takes, folder=MODEL):
     """
     if not folder.is_dir():
         return [None] * len(takes)
+    from recognition import batch
+    return batch("alignment", (alignment_key(*take) for take in takes),
+                 lambda first, fds: _listen([takes[i] for i in first], folder))
+
+
+def _listen(takes, folder):
     import onnxruntime
     from scipy.signal import resample_poly
 

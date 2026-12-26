@@ -22,6 +22,7 @@ from pathlib import Path
 
 from .progress import Stages
 from .resources import reserve
+from . import telemetry
 from .util import end_all, hand_back, iso_utc, same_inode, sidecar_parts
 
 LOOK_SECONDS = 0.5
@@ -108,14 +109,21 @@ def run(argv):
     except OSError:
         pass
 
-    started = time.time()
-    work_started = started
-    started_mono = time.monotonic()
+    measurement = json.loads(Path(args.job_file).read_bytes())['resources']
+    started = measurement['requested']
+    started_mono = float(os.environ.pop('CORNER_REQUEST_MONO'))
+    admitted = work = work_started = queued = None
     rc = 1
     error = None
     stopped = []
-    signal.signal(signal.SIGTERM, lambda *_: stopped.append(True))
+
+    def cancel(*_):
+        stopped.append(True)
+        telemetry.cancel(os.environ)
+
+    signal.signal(signal.SIGTERM, cancel)
     stages = Stages(args.log)
+    stages.started = started_mono
     try:
         Path(args.log).parent.mkdir(parents=True, exist_ok=True)
         with open(args.log, 'ab') as log:
@@ -124,6 +132,9 @@ def run(argv):
             env = dict(os.environ, CORNER_JOB_LOG=str(args.log))
 
             def notify(message):
+                nonlocal queued
+                if message and queued is None:
+                    queued = time.monotonic()
                 _update(args, waiting_for=message)
                 log.write(f"[{iso_utc()}] {message or 'slot acquired'}\n".encode())
                 log.flush()
@@ -132,17 +143,28 @@ def run(argv):
                          args.episode, stopped, notify) as slots:
                 if stopped:
                     raise InterruptedError('stopped before starting')
+                admitted = time.monotonic()
+                measurement['admitted'] = time.time()
                 work_started = time.time()
-                proc = subprocess.Popen(command, cwd=args.cwd, stdout=log, env=env,
-                                        pass_fds=(args.lock_fd, *slots),
-                                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+                work = time.monotonic()
+                try:
+                    proc = subprocess.Popen(command, cwd=args.cwd, stdout=log, env=env,
+                                            pass_fds=(args.lock_fd, *slots),
+                                            stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+                except OSError:
+                    work_started = work = None
+                    raise
+                measurement['work_started'] = work_started
+                _update(args, work_started=work_started, resources=measurement)
                 rc = _follow(proc, args, stages, stopped)
                 stages.update()
     except OSError as exc:
         error = str(exc)
         print(f'FAIL {error}', flush=True)
     ended = time.time()
-    secs = round(time.monotonic() - started_mono, 2)
+    measurement.update(telemetry.durations(started_mono, admitted, work, time.monotonic(), queued=queued),
+                       completed=ended, activity=telemetry.collect(os.environ, finish=True))
+    secs = round(measurement['total_seconds'], 2)
 
     sha = None
     layout = Layout(args.cwd)
@@ -156,7 +178,7 @@ def run(argv):
     from .jobs import identity
     payload = {
         'identity':identity(args.kind,args.episode,args.mode,command,args.cwd),
-        'status': 'done',
+        'status': 'done', 'resources': measurement,
         'pid': os.getpid(),
         'episode': args.episode,
         'kind': args.kind,
@@ -183,7 +205,7 @@ def run(argv):
         payload['error'] = error
     event = {
         'ts': iso_utc(ended), 'cmd': args.kind, 'ep': args.episode,
-        'mode': args.mode, 'secs': secs,
+        'mode': args.mode, 'secs': secs, 'resources': measurement, 'log': Path(args.log).name,
         'result': 'ok' if rc == 0 else 'stopped' if stopped else 'fail',
     }
     if stages.began:

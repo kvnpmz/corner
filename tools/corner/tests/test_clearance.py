@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import types
@@ -147,6 +148,13 @@ class Sweep(unittest.TestCase):
         check.require(report)
 
     def test_forked_workers_match_one_process(self):
+        # The test runner may already have native BLAS threads. Start this
+        # comparison in the same single-threaded environment as the wrapper.
+        subprocess.run([sys.executable, "-B", "-c",
+                        "from test_clearance import Sweep; Sweep().compare_workers()"],
+                       cwd=Path(__file__).parent, env=dict(os.environ, OPENBLAS_NUM_THREADS="1"), check=True)
+
+    def compare_workers(self):
         play = studio(frames=20, bad=(5, 6, 13))
         one = check.sweep(play, crossings=poke, processes=1)
         two = check.sweep(play, crossings=poke, processes=2)

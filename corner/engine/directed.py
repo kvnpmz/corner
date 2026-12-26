@@ -296,6 +296,7 @@ def prepared():
     require(recovery(Path.cwd(), receipt["inputs"]) == (receipt["saved"], receipt["recovery"]),
             RECEIPT, "stale recovery manifest, run corner build N prep")
     saved_inputs(receipt)
+    return data
 
 
 def preview(key):
@@ -371,7 +372,7 @@ def main(mode="compile", *args):
             saved_inputs(read(HERE / RECEIPT), capture=True)
             publish(HERE, {"prepared.json": encode(binding())})
         elif mode == "ready":
-            prepared()
+            return prepared()
         elif mode == "candidate":
             from movie import check_pipeline
             prepared()

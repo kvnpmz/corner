@@ -504,7 +504,9 @@ def _chunk(frames):
 
 
 def workers():
-    """Half the processors, at most six, for the forked frame workers."""
+    """The CLI resolves the sizing strategy once. Standalone callers keep the original default."""
+    if value := os.getenv("CORNER_MESH_WORKERS"):
+        return max(1, min(6, int(value)))
     return max(1, min(6, (os.cpu_count() or 1) // 2))
 
 
@@ -541,6 +543,11 @@ def sweep(play, frames=None, *, floor=0.0, crossings=None, include_edges=False, 
     count = processes or workers()
     size = max(8, -(-len(frames) // (count * 4)))
     chunks = [frames[i : i + size] for i in range(0, len(frames), size)]
+    count = min(count, len(chunks))
+    if count > 1:
+        import movie
+        if movie._fallback():
+            count = 1
     _JOB = (play, floor, crossings, include_edges, skip)
     try:
         if count > 1 and len(chunks) > 1:
@@ -572,6 +579,9 @@ def sweep(play, frames=None, *, floor=0.0, crossings=None, include_edges=False, 
                     info["worst"][name] = [value, row["frame"]]
     for info in (*figures.values(), *declared.values()):
         info["on"] = spans(info["on"])
+    if os.getenv("CORNER_RUN_ID"):
+        from cornerctl.telemetry import note
+        note("mesh", workers=count, frames=len(frames), seconds=round(time.monotonic() - started, 4))
     return dict(frames=len(frames), figures=figures, visible={k: spans(on) for k, on in visible.items()},
                 skipped=skip, pairs=pairs, declared=list(declared.values()),
                 floor="function" if callable(floor) else float(floor), problems=problems,

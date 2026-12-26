@@ -191,6 +191,8 @@ def audition():
         require(
             len({o["event"]["path"] for o in bank[key]}) == len(variants), key, "duplicate audition keys"
         )
+    from cornerctl.telemetry import note
+    note("audition", pending=len(clips), reused=reused)
     if clips:
         spoken = words.listen([(sound.wav(item["event"]["path"]), item["event"]["text"]) for item in pending])
         for item, text, times in zip(pending, sound.hear(*clips), spoken, strict=True):

@@ -38,6 +38,7 @@ class Context:
         self.cmd = cmd
         self.registry = registry or {}
         self.started = time.monotonic()
+        self.run_id = None
 
     def path(self, *parts):
         return self.project_root.joinpath(*strings(parts))
@@ -85,6 +86,8 @@ def emit(ctx, result):
     cmd = result.cmd or ctx.cmd
     summary = [str(line) for line in result.summary]
 
+    if ctx.run_id:
+        result.extra_fields.append(('run', ctx.run_id))
     if ctx.json_mode:
         payload = {
             'ok': ok,
@@ -98,6 +101,8 @@ def emit(ctx, result):
             'next': result.next,
             'log': result.log,
         }
+        if ctx.run_id:
+            payload['run'] = ctx.run_id
         if result.data:
             for key, value in result.data.items():
                 payload[key] = value

@@ -124,6 +124,8 @@ def look(root, job, now=None):
             detail = f'{found[0]} of {found[1]} passed, now {found[2]}'
     elif stage == 'drawing' and (drawn := _drawn(root, job.get('log') or '')):
         detail = f'frame {drawn[0]} of {drawn[1]}'
+    if job.get('nested_wait'):
+        detail = ', '.join(filter(None, (detail, 'recognition ' + job['nested_wait'])))
     before = _last_good(root, job)
     left = before and _left(before, stage, elapsed, elapsed - began.get(stage, 0))
     return dict(stage=stage, doing=STAGES.get(stage), detail=detail, elapsed=int(elapsed),

@@ -1,5 +1,7 @@
 #!/usr/bin/env -S python3 -I
+import ctypes
 import json
+import signal
 import os
 import socket
 import subprocess
@@ -35,7 +37,7 @@ def form(audio):
 
 
 def started(url, server, deadline):
-    while time.time() < deadline and server.poll() is None:
+    while time.monotonic() < deadline and server.poll() is None:
         try:
             with DIRECT.open(url + "/v1/models", timeout=2) as reply:
                 if reply.status == 200:
@@ -61,10 +63,25 @@ def main(args):
     url = f"http://127.0.0.1:{port}"
     env = dict(os.environ, ONNXRUNTIME_LIB=str(RUNTIME / "libonnxruntime.so"), LD_LIBRARY_PATH=str(RUNTIME))
     command = [SERVER, "-port", str(port), "-models", MODELS, "-workers", "1", "-long-audio", "-log-level", "warn"]
+    # This launcher is single-threaded. Kill its private server on abrupt
+    # launcher loss too, including a parent death between fork and prctl.
+    parent = os.getpid()
+    libc = ctypes.CDLL(None)
+
+    def protect():
+        if libc.prctl(1, signal.SIGKILL, 0, 0, 0) or os.getppid() != parent:
+            os._exit(1)
+
+    slot = env.pop("CORNER_TRANSCRIBE_FD", None)
+    marker = env.pop("CORNER_SERVER_MARKER", None)
     with tempfile.TemporaryFile() as log:
-        server = subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+        server = subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                                  pass_fds=(int(slot),) if slot else (),
+                                  preexec_fn=protect if sys.platform == "linux" else None)
         try:
-            if not started(url, server, time.time() + 120):
+            if marker:
+                os.write(int(marker), b"1")
+            if not started(url, server, time.monotonic() + 120):
                 log.seek(0)
                 sys.stderr.write(log.read().decode(errors="replace")[-2000:])
                 print("hear: the Parakeet server did not start", file=sys.stderr)

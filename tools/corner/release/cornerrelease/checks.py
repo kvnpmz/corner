@@ -16,7 +16,10 @@ class Result:
         return self.status == "FAIL"
 
 
-def base_env(root=None):
+def base_env(root=None, *, limits=None):
+    from cornerctl import resources
+    from cornerctl.config import load_config
+
     env = {
         key: value
         for key, value in os.environ.items()
@@ -40,4 +43,5 @@ def base_env(root=None):
             UV_OFFLINE="1",
             PIP_NO_INDEX="1",
         )
+    env.update(resources.environment(limits or load_config()["limits"]))
     return env

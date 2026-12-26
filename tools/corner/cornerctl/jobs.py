@@ -76,7 +76,14 @@ def last(cfg,root,n):
     state=('running' if held and not done else 'cut off' if not done else 'finished' if job.get('exit_code')==0
            else 'stopped' if job.get('stopped') else 'failed')
     began=float(job.get('started') or 0)
-    return dict(state=state,kind=job['kind'],mode=job.get('mode') or '',pid=pid,exit=job.get('exit_code'),
+    resources = job.get('resources') or {}
+    nested = None
+    if state == 'running' and resources.get('id'):
+        from .telemetry import collect
+        for row in collect(dict(CORNER_RUN_ID=resources['id'], CORNER_LOCK_DIR=str(folder))):
+            if row['stage'] == 'recognition':
+                nested = row.get('waiting')
+    return dict(resources=resources, nested_wait=nested, state=state,kind=job['kind'],mode=job.get('mode') or '',pid=pid,exit=job.get('exit_code'),
                 secs=int(time.time()-began) if state=='running' else job.get('secs'),
                 at=float(job.get('ended') or began),log=job.get('log'),started=began,stages=job.get('stages') or {},
                 waiting_for=job.get('waiting_for') if state=='running' else None,

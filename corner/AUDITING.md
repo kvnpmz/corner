@@ -61,7 +61,9 @@ Custom code is no fault. A film isn't better because it has less of it, so never
 
 **What is counted and what is estimated.** Rounds, tokens, images, jobs, code lines and cues are counted. The rest follows rules. The rule for what a call was for agreed with labels made by hand on 94% of the calls in Parts 29 to 31 and 98.5% in Parts 32 to 36. The rule for what a piece of code is for agreed on 95% of the lines. Which job a wait belongs to, and how often text was carried, are estimates.
 
-**What the records miss.** Code written through the shell counts as programming only if the call imports something. Trials, eye checks, listening, the gate and the release are timed from the last line they print. If the computer slept while Claude was making a film, the sleep counts as work unless `tools/corner/metrics/sessions.toml` lists it. The weekly meter includes everything else on the account.
+**Job timing.** New events carry a run ID and separate request, admission, work and completion times. Durations use a monotonic clock. The audit uses the recorded queue and execution seconds, including for failed work, and counts a matching command result only once. A nested speech recognition wait can overlap screening. Read it separately and never add it to the job or to agent waiting time. For older jobs the audit still reads queue messages and treats a rehearsal timestamp as the start.
+
+**What the records miss.** Code written through the shell counts as programming only if the call imports something. The audit times listening, the gate and the release from the last line they print. Older trials and eye checks use the same estimate. If the computer slept while Claude was making a film, the sleep counts as work unless `tools/corner/metrics/sessions.toml` lists it. The weekly meter includes everything else on the account.
 
 **Comparing fairly.** Compare films, not batches, and read the first rows of the comparison first: notes, shots, lines, length and how much building overlapped. With so few films, one hard one can move the average. The film crew [has been measured by these rules](benchmarks/CREW-BASELINE.md) since Part 26.
 

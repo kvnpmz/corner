@@ -122,7 +122,7 @@ def clearance(play):
 
 
 def main(mode, *args):
-    if mode in ("voices", "approve", "prep", "sidecar"):
+    if mode in ("voices", "approve", "prep", "preview-prep", "sidecar"):
         from render_cut import writable
 
         writable()
@@ -138,20 +138,24 @@ def main(mode, *args):
         return
     import play
 
-    if mode == "prep":
+    if mode in ("prep", "preview-prep"):
         import mix
         try:
-            directed.prepared()
+            data = directed.prepared()
             require(directed.read(CHECKS / "captions.json")["sha256"] == sound.digest(HERE / "candidate.srt"),
                     "captions", "refresh caption evidence")
         except (ValueError, KeyError, TypeError, OSError):
             pass
         else:
+            if mode == "prep":
+                soundstage.precheck(data["performance"], data["shots"]["frames"])
             print("PASS current preparation")
             return
         directed.main("compile")
         play.data()
         soundstage.Session(play.events, play.N).render(mix)
+        if mode == "prep":
+            soundstage.precheck(play.events, play.N)
         gates(play)
         if (HERE / "gates.py").exists():
             subprocess.run(["sh", HERE / "run", HERE / "gates.py"], check=True)

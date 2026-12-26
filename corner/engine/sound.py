@@ -1,6 +1,7 @@
 """Recordings, simple sound building and the final mix. Sound is mono or stereo samples at 48 kHz."""
 
 from functools import lru_cache
+import tempfile
 import json, subprocess as sp, hashlib, os, re
 from pathlib import Path
 import numpy as np
@@ -108,8 +109,26 @@ def takepath(voice, text, alt):
 
 
 def hear(*paths):
-    out = sp.check_output([hearer, *paths], text=True)
-    return [json.loads(line)["text"] for line in out.splitlines()]
+    from recognition import batch
+
+    def ask(first, fds):
+        env = dict(os.environ)
+        if fds:
+            env["CORNER_TRANSCRIBE_FD"] = str(fds[0])
+        else:
+            env.pop("CORNER_TRANSCRIBE_FD", None)
+        with tempfile.TemporaryFile() as marker:
+            env["CORNER_SERVER_MARKER"] = str(marker.fileno())
+            try:
+                out = sp.check_output([hearer, *(paths[i] for i in first)], text=True, env=env,
+                                      pass_fds=(*fds, marker.fileno()))
+            finally:
+                if marker.tell() and os.getenv("CORNER_RUN_ID"):
+                    from cornerctl.telemetry import note
+                    note("server", starts=1)
+        return [json.loads(line)["text"] for line in out.splitlines()]
+
+    return batch("transcription", map(digest, paths), ask)
 
 
 def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, deliveries=None):
@@ -131,7 +150,13 @@ def schedule(episode, lines, gaps, alts=None, generate=False, voices=cast, deliv
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(f".{os.getpid()}.tmp.wav")
             try:
-                sp.run([tool, voice, read, tmp, str(int(takekey(voice, read, alt)[:8], 16))], check=True)
+                cmd = [tool, voice, read, tmp, str(int(takekey(voice, read, alt)[:8], 16))]
+                if os.getenv("CORNER_RUN_ID"):
+                    from cornerctl.telemetry import timed
+                    with timed("synthesis"):
+                        sp.run(cmd, check=True)
+                else:
+                    sp.run(cmd, check=True)
                 wav(tmp)
                 try:
                     os.link(tmp, path)

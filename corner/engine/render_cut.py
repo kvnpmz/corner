@@ -209,9 +209,9 @@ def main(mode, *args):
             raise ValueError("choose a cue or shot ID")
         if subprocess.run(["sh", HERE / "run", HERE / "prepare.py", "ready"],
                           stderr=subprocess.DEVNULL).returncode:
-            subprocess.run(["bash", HERE / "build.sh", "prep"], check=True)
+            subprocess.run(["sh", HERE / "run", "engine/production.py", "preview-prep"], check=True)
     writable()
-    directed.main("ready")
+    data = directed.main("ready")
     if mode == "beat":
         directed.main("preview", args[0])
     else:
@@ -220,6 +220,8 @@ def main(mode, *args):
             if not checked_preview(EARLY, EARLY / "workprint.mp4") or not (EARLY / "inputs/engine.json").is_file():
                 raise ValueError("preserve and review a workprint before rendering the candidate")
             committed(Path.cwd(), int(HERE.name[4:]))
+        import soundstage
+        soundstage.precheck(data["performance"], data["shots"]["frames"])
         verification()
         writable()
         render(mode)

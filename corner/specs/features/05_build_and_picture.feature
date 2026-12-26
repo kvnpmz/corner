@@ -176,3 +176,15 @@ Feature: Produce and inspect a cut without losing previous work
     Then the seat shadow fades as the person stands and the foot shadows follow the soles
     And the director can place a separate shadow beneath the prop at desk height
     And the surface shader leaves untagged surfaces alone
+
+  # test_production.test_encoded_audio_fails_before_drawing
+  # test_production.test_current_preparation_checks_levels_and_beats_remain_available
+  # test_production.test_real_aac_probe_and_final_review_are_independent
+  @B16 @tested
+  Scenario: Catch an unacceptable soundtrack before drawing a whole cut
+    Given a mastered mix that would fail encoded level checks
+    When preparation or a whole cut checks the mix
+    Then applicable loudness, peak and speech separation failures are reported together
+    And whole-cut verification and drawing need not start
+    But a beat remains available for diagnosis
+    And a successful probe never substitutes for final movie decoding

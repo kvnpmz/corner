@@ -247,3 +247,71 @@ Feature: Let an operator or assistant act on reliable local state
     And custom code is judged by what it was for, never as a fault or a measure of quality
     And the owner gets the big picture in everyday words with a few ranked changes
     And nothing is repaired, rendered, released or committed without a new request
+
+  # test_resources.test_quota_bounds_worker_counts
+  # test_resources.test_capacity_fallbacks
+  # test_resources.test_capacity_monotonicity
+  # test_clearance.test_forked_workers_match_one_process
+  # test_movie.test_no_fork_with_live_threads
+  @O24 @tested
+  Scenario: Choose mesh workers from available processor time
+    Given twelve visible processors and a quota of 800000 per 100000
+    When the operator selects quota sizing
+    Then the budget is eight and an ordinary sweep uses at most four workers
+    And a tighter ceiling or fewer chunks can lower the count
+    And serial and forked sweeps agree on findings in frame order
+
+  # test_resources.test_policy_routing
+  # test_resources.test_configuration_validation
+  # test_resources.test_invalid_limits_never_launch
+  # test_resources.test_disabled_and_two_slots_allow_concurrent_batches
+  @O25 @tested
+  Scenario: Validate limits before starting work
+    Given a command with an invalid worker count, admission limit or sizing policy
+    When the caller submits it
+    Then Corner returns usage error 2 without launching it
+    And with valid settings zero transcription slots disables admission and two allow concurrent batches
+
+  # test_resources.test_shared_transcription_across_jobs
+  # test_resources.test_cache_hit_needs_no_admission
+  @O26 @tested
+  Scenario: Coordinate local recognition across films
+    Given an alignment holds the single local recognition slot
+    When another film asks for transcripts
+    Then a missing answer waits for the slot and the nested wait is visible
+    But a cached answer needs no admission
+    And a nested call can use the reservation its caller holds
+
+  # test_resources.test_transcription_stop_and_timeout
+  # test_resources.test_clean_verification_deadline_bounds_nested_recognition
+  # test_resources.test_transcription_survives_supervisor_loss
+  @O27 @tested
+  Scenario: End recognition without leaving a server or admitting extra work
+    Given a film needs a private transcription server
+    When admission expires or its queued job is stopped
+    Then the server never starts
+    And a verification step deadline bounds both admission and inference
+    And a live server retains its reservation if the job supervisor dies
+    But stopping the running job ends the server and frees the slot
+
+  # test_resources.test_rehearsal_beside_writer
+  # test_resources.test_two_render_slots_and_one_independent_voice
+  @O28 @tested
+  Scenario: Keep interactive direction independent
+    Given an episode writer is active
+    When the filmmaker rehearses a frame beside it
+    Then successful and failed rehearsals are recorded separately
+    And the writer continues
+    And a beat preview needs no whole-cut slot
+
+  # test_resources.test_resource_timings_separate_queue_and_execution
+  # test_audit.test_nested_resource_waits_are_not_counted_twice
+  # test_audit.test_measured_queue_wins_over_log_and_unstarted_job_has_no_work
+  @O29 @tested
+  Scenario: Account for a job once
+    Given a job has explicit admission and work timings and a listener waits inside it
+    When the auditor reads the job alongside older records and synchronous command results
+    Then explicit timings take precedence over log estimates
+    And a nested wait adds no time to the parent or its queue
+    And a command already measured under its run ID is counted only once
+    And an interrupted request that never started has no execution time

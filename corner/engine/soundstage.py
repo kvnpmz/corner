@@ -2,6 +2,7 @@
 
 from cornerctl.dialogue import because, flagged
 from cornerctl.slot_guard import current
+from cornerctl import telemetry
 from pathlib import Path
 import re
 import subprocess as sp
@@ -148,6 +149,60 @@ def decode(movie, samples):
     return x[:samples]
 
 
+def levels(x, events):
+    active = np.zeros(len(x), bool)
+    for e in events:
+        active[e["startSample"] : e["endSample"]] = True
+    return db(x[active]), db(x[~active])
+
+
+def separation(spoken, pauses, minimum):
+    if spoken is not None and pauses is not None and not spoken - pauses > minimum:
+        return (f"speech versus pause level {spoken - pauses:.3f} dB (need > {minimum} dB, "
+                f"speech {spoken}, pauses {pauses}). Check the mix between lines")
+    return ""
+
+
+def encoded_levels(mix, events, frames):
+    """Use the movie encoder's audio track alone. Measure loudness including padding, levels on exact samples."""
+    import check
+    import encode
+
+    with tempfile.TemporaryDirectory(dir=mix.parent) as tmp:
+        path = Path(tmp) / "probe.m4a"
+        sp.run(["ffmpeg", "-v", "error", "-ss", "0.0", "-i", mix, "-t", str(frames / 30),
+                *encode.AAC, path], check=True)
+        result = sp.run(["ffmpeg", "-hide_banner", "-nostats", "-xerror", "-i", path, *check.LOUDNESS],
+                        text=True, capture_output=True, check=True)
+        require("Summary:" in result.stderr, mix, "missing FFmpeg loudness summary")
+        loudness, peak = check.loudness_summary(result.stderr.rsplit("Summary:", 1)[1])
+        x = decode(path, frames * sound.spf)
+        return [loudness, peak, *levels(x, events)]
+
+
+def precheck(events, frames):
+    """Reuse only measurements. Apply the film's current limit even on a hit. Never certify a movie here."""
+    import check
+    import craft
+    import encode
+
+    mix = AUDIO / "mix.wav"
+    judge = kept.program(__file__, encode.__file__, check.__file__)
+    judge["ffmpeg"] = sp.check_output(["ffmpeg", "-version"], text=True)
+    key = [sound.digest(mix), frames, [[e["startSample"], e["endSample"]] for e in events]]
+    def measure(new):
+        with telemetry.timed("encoded_mix"):
+            return [encoded_levels(mix, events, frames)]
+
+    (result,), _ = kept.answers("encoded-mix", judge, [key], measure)
+    loudness, peak, spoken, pauses = result
+    issues = check.level_issues(loudness, peak)
+    if problem := separation(spoken, pauses, getattr(craft, "MIN_SEPARATION_DB", 10)):
+        issues.append(problem)
+    require(not issues, "encoded mix", ". ".join(issues))
+    return result
+
+
 GUARD = 2048
 
 
@@ -203,7 +258,6 @@ def listen(movie, events, samples, dest):
     import craft
 
     x = decode(movie, samples)
-    active = np.zeros(samples, bool)
     rows = []
     dest.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
@@ -216,7 +270,6 @@ def listen(movie, events, samples, dest):
         clips = [clip("mix", x.mean(1))]
         for e in events:
             a, b = e["startSample"], e["endSample"]
-            active[a:b] = True
             y = x[a:b].mean(1)
             energy = (np.pad(y, (0, -len(y) % 480)).reshape(-1, 480) ** 2).mean(1)
             voiced = np.flatnonzero(energy > energy.max() * 0.001)
@@ -254,10 +307,11 @@ def listen(movie, events, samples, dest):
                 y = x[e["startSample"] : e["endSample"]].mean(1)
                 retries.append((row, e, clip(f"pad-{e['id']}", np.pad(y, 9600))))
         if retries:
+            telemetry.note("padded", retries=len(retries))
             padded, _ = transcripts(*(path for _, _, path in retries))
             for (row, e, _), text in zip(retries, padded, strict=True):
                 row.update(padded=text, paddedMatch=words(text) == words(e["text"]))
-    spoken, pauses = db(x[active]), db(x[~active])
+    spoken, pauses = levels(x, events)
     report = dict(
         sha256=sound.digest(movie),
         lines=rows,
@@ -271,10 +325,8 @@ def listen(movie, events, samples, dest):
     )
     if hasattr(craft, "ISOLATED_UNTIL"):
         report["isolated"] = isolated(events, verify(events, samples), x)
-    if spoken is not None and pauses is not None:
-        require(
-            spoken - pauses > getattr(craft, "MIN_SEPARATION_DB", 10), movie, "speech versus pause level"
-        )
+    problem = separation(spoken, pauses, getattr(craft, "MIN_SEPARATION_DB", 10))
+    require(not problem, movie, problem)
     directed.publish(dest, {"audio-review.json": directed.encode(report)})
     lines = ", ".join(map(because, flagged(report, samples // 1600)))
     print("PASS decoded speech", spoken, pauses, "listen to", lines or "nothing in particular", flush=True)

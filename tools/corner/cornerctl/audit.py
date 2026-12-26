@@ -55,22 +55,45 @@ def queue(log, end):
 def logged(folder):
     """Every run in a film's event log, with its saved output. It is asked for at a, starts at start and ends at b.
 
-    Its seconds are those after the start, so the queue never counts as work. Rehearsals are logged when they begin."""
+    Its seconds are those after the start, so the queue never counts as work. Legacy rehearsal timestamps mark the beginning."""
     saved, rows = collections.defaultdict(list), []
     for path in (folder/'checks/cli').glob('*Z.log'):
         name, _, stamp = path.stem.rpartition('-')
         saved[name].append((parse_utc(stamp), path))
+    seen = set()
     for e in records(folder/'checks/cli/events.jsonl'):
+        if not {'cmd', 'ts', 'result'} <= e.keys():
+            continue
         mode, secs = (e.get('mode') or '').split(' ')[0], e.get('secs') or 0
         kind = mode if e['cmd'] in ('build', 'direct') else 'candidate' if mode == '--candidate' else e['cmd']
         ok, a = e['result'] == 'ok', parse_utc(e['ts']) - (0 if mode == 'rehearse' else secs)
         group = {'candidate': 'copy', 'workprint': 'draft'}.get(kind)
         group = group + ' failed' * (not ok) if group else GROUPS.get(kind, 'other')
-        gap, log = min(((abs(t - a), path) for t, path in saved[e['cmd']]), default=(9, None))
-        log = log if gap < 5 else None
-        wait = min(secs, queue(log, a + secs))
-        rows.append(Row(a=a, start=a + wait, b=a + secs, secs=secs - wait, queued=wait, kind=kind, group=group, ok=ok, result=e['result'],
-                        stages={k: v - wait for k, v in (e.get('stages') or {}).items()}, sha=e.get('sha'), log=log))
+        data = e.get('resources') or {}
+        if data.get('version') == 1:
+            times = ('requested', 'completed', 'queue_seconds', 'execution_seconds', 'total_seconds')
+            if (not data.get('id') or data['id'] in seen or
+                    any(not isinstance(data.get(k), (int, float)) for k in times)):
+                continue
+            seen.add(data['id'])
+            a, end = data['requested'], data['completed']
+            start = data.get('work_started') or end
+            wait, elapsed = data['queue_seconds'], data['execution_seconds']
+            offset = data['total_seconds'] - elapsed
+            log = folder/'checks/cli'/Path(e.get('log') or '').name
+            log = log if log.is_file() else None
+        else:
+            gap, log = min(((abs(t - a), path) for t, path in saved[e['cmd']]), default=(9, None))
+            log = log if gap < 5 else None
+            wait = offset = min(secs, queue(log, a + secs))
+            start, end, elapsed = a + wait, a + secs, secs - wait
+        # A listener can wait while the screening process is busy. Nested
+        # occupancy is diagnostic, never another interval in the wall clock.
+        activity = data.get('activity', [])
+        nested_wait = sum(x.get('queue_seconds', 0) for x in activity if x['stage'] == 'recognition')
+        rows.append(Row(a=a, start=start, b=end, secs=elapsed, queued=wait, kind=kind, group=group, ok=ok, result=e['result'],
+                        run=data.get('id'), nested_wait=nested_wait, activity=activity,
+                        stages={k: max(0, v - offset) for k, v in (e.get('stages') or {}).items()}, sha=e.get('sha'), log=log))
     return sorted(rows, key=lambda j: j.a)
 
 
@@ -102,12 +125,14 @@ def verified(folder):
     for path in sorted((folder/'checks/cli').glob('verify-*.json')):
         with contextlib.suppress(ValueError):
             r = json.loads(path.read_text())
+            if r.get('state') == 'running' or r.get('secs') is None:
+                continue
             out.append(Row(a=parse_utc(r['started']), movie='release' in r['groups'], failed=r['failed'], reused=r['reused'],
                            secs=r.get('secs') or 0, steps={x['name'].removeprefix('review-'): x.get('secs') or 0 for x in r['steps']}))
     return out
 
 
-def nested(shell):
+def nested(shell, logged_ids=()):
     """Corner commands the event log leaves out, timed backwards from the end of their shell command by RESULT lines."""
     lines, rows, end = RESULT.findall(shell.out), [], shell.b
     written = collections.defaultdict(list)
@@ -122,6 +147,10 @@ def nested(shell):
             kind = written[cmd][min(turn[cmd], len(written[cmd]) - 1)]
             kind = 'aim' if kind == 'check' else kind
         start = end - float(secs)
+        identified = re.search(r'\brun=([0-9a-f]{32})\b', rest)
+        if identified and identified[1] in logged_ids:
+            end = start
+            continue
         rows.append(Row(a=start, start=start, b=end, secs=float(secs), kind=kind, group=GROUPS.get(kind, 'other'), rest=rest,
                         ok=state in ('ok', 'released'), result=state, round=shell.round))
         end = start
@@ -311,7 +340,8 @@ def film(cfg, root, registry, links, n):
         f.meter += trace.meter
     for i, r in enumerate(f.rounds, 1):
         r.n, r.secs = i, r.secs - sum(max(0, min(r.b, b) - max(r.a, a)) for a, b in sleep)
-    f.extra = sorted((x for s in f.shells for x in nested(s)), key=lambda x: x.a)
+    ids = {j.run for j in f.jobs if j.run}
+    f.extra = sorted((x for s in f.shells for x in nested(s, ids)), key=lambda x: x.a)
     done = [x.round for x in f.extra if x.kind == 'release' and x.ok]
     f.released, f.later = bool(done), len(f.rounds) - (done[-1] if done else len(f.rounds))
     keep = len(f.rounds) - f.later
@@ -327,7 +357,7 @@ def film(cfg, root, registry, links, n):
     f.verified = [v for v in verified(folder) if any(r.a - 1 <= v.a <= r.b + 1 for r in f.rounds)]
     unlogged = [x for x in f.extra if x.group in ('release', 'gate', 'listen', 'trial')]
     working = [j for jobs in (f.jobs, unlogged) for j in sorted(jobs, key=lambda j: ORDER.index(j.group))]
-    f.timed = [(j.group, j.start, j.b) for j in working] + [('queue', j.a, j.start) for j in f.jobs if j.queued]
+    f.timed = [(j.group, j.start, j.b) for j in working] + [('queue', j.start - j.queued, j.start) for j in f.jobs if j.queued]
     f.a, f.b, f.active = f.rounds[0].a, f.rounds[-1].b, sum(r.secs for r in f.rounds)
     for r in f.rounds:
         r.time = spell(f, r.a, r.b + .001)

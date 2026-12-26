@@ -3,6 +3,10 @@ import subprocess as sp
 import time
 
 
+# The PCM master already has two channels. Keep the same AAC-LC encoder for both cuts and the level probe.
+AAC = ("-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart")
+
+
 def _input(w):
     return [
         "ffmpeg",
@@ -64,14 +68,7 @@ def encode(render, out, w, first, end, mix):
         "-t",
         str((end - first) / 30),
         *_picture(),
-        "-c:a",
-        "aac",
-        "-b:a",
-        "256k",
-        "-ar",
-        "48000",
-        "-movflags",
-        "+faststart",
+        *AAC,
         path,
     ]
     with sp.Popen(cmd, stdin=sp.PIPE) as p:

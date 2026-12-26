@@ -58,7 +58,8 @@ WAITS = (
 LOGGED = (
     ('`prepare N`, quick pre-check', 'prepare'), ('`prepare N --candidate`, full copy', 'candidate'), ('`verify N` by itself', 'verify'),
     ('`check N`', 'check'), ('`build N workprint`, draft', 'workprint'), ('`direct N` preview, rehearse, compile', 'preview rehearse compile'),
-    ('`build N` voices, approve, prep', 'voices approve prep'))
+    ('`build N` voices, approve, prep', 'voices approve prep'),
+    ('`direct N` trial, eyes, where, levels', 'trial eyes where levels'))
 UNLOGGED = (
     ('`direct N trial`', 'trial'), ('`direct N eyes`', 'eyes'), ('`direct N check`', 'aim'), ('`listen`, `review --listen`', 'listen'),
     ('`review N`', 'review'), ('`gate N`', 'gate'), ('`release N`', 'release'))
@@ -342,6 +343,8 @@ def commands(fs):
         *each(LOGGED, lambda f, kinds: cell([j for j in f.jobs if j.kind in kinds.split()])),
         ('Other logged commands', lambda f: cell([j for j in f.jobs if j.kind not in known])),
         ('**All in the event log**', lambda f: f'**{cell(f.jobs)}**'),
+        ('Nested recognition waits within those runs, s', lambda f: (
+            f'{sum(j.nested_wait for j in f.jobs):.1f}' if any(j.run for j in f.jobs) else '—')),
         *each([(name + ', outside the log', kind) for name, kind in UNLOGGED], lambda f, kind: cell([x for x in f.extra if x.kind == kind]))])
 
 

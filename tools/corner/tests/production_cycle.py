@@ -19,7 +19,7 @@ from cornerctl.repository import source
 WORKSPACE = TOOLS.parents[1]
 
 
-def rehearse(folder, n, rebuilt=None):
+def rehearse(folder, n, rebuilt=None, *, current_sound=False):
     root = folder / "corner"
     base = root / f"episodes/part{n}"
     archive = WORKSPACE / f"archive/corner/part{n}"
@@ -51,7 +51,8 @@ def rehearse(folder, n, rebuilt=None):
                           cwd=WORKSPACE, env=env, check=True, capture_output=True).stdout
     if hashlib.sha256(trim).hexdigest() != json.loads((base/"direction.json").read_bytes())["inputs"]["engine/sound.py"]:
         raise ValueError("archive and source trim module disagree")
-    (root/"engine/sound.py").write_bytes(trim)
+    if not current_sound:
+        (root/"engine/sound.py").write_bytes(trim)
     for args in (["init","-q"], ["config","user.name","Rehearsal"], ["config","user.email","test@localhost"],
                  ["add","tools","corner/.gitignore","corner/engine","corner/kit","corner/library"],
                  ["commit","-qm","Private rehearsal"]):
@@ -96,6 +97,8 @@ if __name__ == "__main__":
     parser.add_argument("episode", type=int)
     parser.add_argument("--with", dest="rebuilt", type=Path, metavar="FOLDER",
                         help="lay this folder's files over the episode first, to rehearse a rebuilt version of it")
+    parser.add_argument("--current-sound", action="store_true",
+                        help="exercise the current sound implementation instead of restoring the archived trim module")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="corner-cycle-", dir="/var/tmp") as tmp:
-        rehearse(Path(tmp), args.episode, args.rebuilt)
+        rehearse(Path(tmp), args.episode, args.rebuilt, current_sound=args.current_sound)

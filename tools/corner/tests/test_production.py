@@ -464,6 +464,94 @@ class Studio(unittest.TestCase):
         session.render(types.SimpleNamespace(design=design))
         return events, soundstage.verify(events, session.samples)
 
+    def test_encoded_audio_fails_before_drawing(self):
+        self.assertEqual(check.level_issues(-16.5, -1), [])
+        self.assertEqual(check.level_issues(-13.8, -1), [])
+        self.assertEqual(len(check.level_issues(-13.7, -0.9)), 2)
+        events = [dict(startSample=4000, endSample=24000)]
+        data = dict(performance=events, shots=dict(frames=30))
+        soundstage.AUDIO.mkdir()
+        (soundstage.AUDIO / 'mix.wav').write_bytes(b'changed')
+        inputs = screening.EARLY / 'inputs'
+        inputs.mkdir(parents=True)
+        (inputs / 'engine.json').touch()
+        with (patch.object(soundstage, 'encoded_levels', return_value=[-13, -.7, -10, -20]) as measure,
+              patch.object(render_cut, 'ENGINE', ENGINE), patch.object(render_cut, 'writable'),
+              patch.object(render_cut.directed, 'main', return_value=data),
+              patch.object(render_cut, 'checked_preview', return_value=True), patch.object(render_cut, 'committed'),
+              patch.object(subprocess, 'run'), patch.object(subprocess, 'check_output', return_value='ffmpeg'),
+              patch.object(render_cut, 'verification') as verify, patch.object(render_cut, 'render') as draw,
+              patch.object(sound, 'hear') as hear):
+            for mode in ('workprint', 'look', 'candidate'):
+                with self.assertRaisesRegex(ValueError, 'LUFS.*-0.7 dBTP.*10.000 dB'):
+                    render_cut.main(mode)
+            self.assertEqual(measure.call_count, 1)
+            verify.assert_not_called()
+            draw.assert_not_called()
+            hear.assert_not_called()
+
+    def test_current_preparation_checks_levels_and_beats_remain_available(self):
+        data = dict(performance=[], shots=dict(frames=30))
+        (production.HERE / 'candidate.srt').write_bytes(b'')
+        with (patch.dict(sys.modules, play=types.SimpleNamespace(), mix=types.SimpleNamespace()),
+              patch.object(render_cut, 'ENGINE', ENGINE), patch.object(render_cut, 'writable'),
+              patch.object(render_cut.directed, 'prepared', return_value=data),
+              patch.object(render_cut.directed, 'read', return_value={'sha256': sound.digest(production.HERE / 'candidate.srt')}),
+              patch.object(soundstage, 'precheck', side_effect=ValueError('bad levels')) as probe):
+            with self.assertRaisesRegex(ValueError, 'bad levels'):
+                production.main('prep')
+            production.main('preview-prep')
+            with (patch.object(render_cut.directed, 'main', return_value=data) as enter,
+                  patch.object(subprocess, 'run', return_value=types.SimpleNamespace(returncode=1)) as run):
+                render_cut.main('beat', 'test')
+                self.assertEqual(run.call_args.args[0][-1], 'preview-prep')
+                enter.assert_called_with('preview', 'test')
+            probe.assert_called_once_with([], 30)
+
+    def test_encoded_audio_padding_overlap_and_film_override(self):
+        x = np.zeros((48000, 2), 'f')
+        x[17:23999] = .125
+        events = [dict(startSample=17, endSample=20000), dict(startSample=19900, endSample=23999)]
+        spoken, pauses = soundstage.levels(x, events)
+        self.assertEqual((spoken, pauses), (soundstage.db(x[17:23999]), -160))
+        self.assertIsNone(soundstage.levels(x, [dict(startSample=0, endSample=len(x))])[1])
+        self.assertIsNone(soundstage.levels(x, [])[0])
+        for extra in (-1, 0, 1024, 1025):
+            with patch.object(subprocess, 'check_output', return_value=np.zeros((48000 + extra, 2), 'f').tobytes()):
+                if extra in (0, 1024):
+                    self.assertEqual(len(soundstage.decode('cut', len(x))), len(x))
+                else:
+                    with self.assertRaisesRegex(ValueError, 'padding'):
+                        soundstage.decode('cut', len(x))
+        soundstage.AUDIO.mkdir()
+        mix = soundstage.AUDIO / 'mix.wav'
+        mix.write_bytes(b'first')
+        with patch.object(soundstage, 'encoded_levels', return_value=[-14.8, -2, -17, -19.703]) as measure:
+            with self.assertRaisesRegex(ValueError, '2.703 dB'):
+                soundstage.precheck(events, 30)
+            self.craft.MIN_SEPARATION_DB = -3
+            soundstage.precheck(events, 30)
+            measure.assert_called_once()
+            mix.write_bytes(b'second')
+            soundstage.precheck(events, 30)
+            soundstage.precheck([], 30)
+            self.assertEqual(measure.call_count, 3)
+
+    def test_real_aac_probe_and_final_review_are_independent(self):
+        # A uniformly quiet test signal fails both integrated level and speech contrast.
+        soundstage.AUDIO.mkdir()
+        y = np.sin(np.arange(48000) * .03) * .02
+        wavfile.write(soundstage.AUDIO / 'mix.wav', 48000, (np.column_stack([y, y]) * 32767).astype('<i2'))
+        with patch.object(sound, "hear") as hear, self.assertRaisesRegex(ValueError, 'LUFS.*speech versus pause'):
+            soundstage.precheck([dict(startSample=0, endSample=24000)], 30)
+        hear.assert_not_called()
+        with (patch.object(soundstage, 'encoded_levels', return_value=[-15, -2, None, -10]),
+              patch.object(soundstage, 'decode', side_effect=ValueError('bad movie')) as decode):
+            soundstage.precheck([], 30)
+            with self.assertRaisesRegex(ValueError, 'bad movie'):
+                soundstage.listen(Path('cut.mp4'), [], 48000, Path('checks'))
+            decode.assert_called_once()
+
     def test_films_open_however_they_like(self):
         rumble = 0.01 * np.sin(np.arange(48000) / 40).astype("f")
         events, stems = self.mixed(lambda s: s.add("music", rumble, db=-45))

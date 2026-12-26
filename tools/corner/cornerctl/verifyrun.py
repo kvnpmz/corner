@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import attempts, packet, production, preflight, recovery, releaselib, repairs, verifycache, verifyplan
+from . import attempts, packet, production, preflight, recovery, releaselib, repairs, resources, verifycache, verifyplan
 from .config import load_config
 from .errors import CornerError
 from .util import iso_utc, utc_stamp
@@ -42,18 +42,22 @@ def write_json(path, payload):
 def step_env(cfg):
     """The clean environment corner-release uses for its checks."""
     try:
-        return releaselib.load(cfg).checks.base_env()
+        return releaselib.load(cfg).checks.base_env(limits=cfg['limits'])
     except CornerError:
         keep = ('PATH', 'LANG', 'LANGUAGE', 'LC_ALL', 'TZ', 'TERM', 'XDG_RUNTIME_DIR')
         env = {k: v for k, v in os.environ.items() if k in keep}
         env['PATH'] = (str(Path(cfg['project']['venv_python']).parent) + ':'
                        + env.get('PATH', '/usr/local/bin:/usr/bin:/bin'))
         env.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUNBUFFERED='1', OPENBLAS_NUM_THREADS='1')
+        env.update(resources.environment(cfg["limits"]))
         return env
 
 
 def run_command(argv, cwd, env, log_path, timeout):
     started = time.monotonic()
+    env = dict(env, CORNER_STEP_DEADLINE=str(started + timeout))
+    if os.environ.get('CORNER_RUN_ID'):
+        env['CORNER_RUN_ID'] = os.environ['CORNER_RUN_ID']
     with open(log_path, 'wb') as log:
         log.write(('$ ' + ' '.join(argv) + '\n').encode())
         log.flush()
@@ -170,6 +174,7 @@ def main(argv=None):
     limit = int(cfg['verify'].get('excerpt_lines', 8))
     timeout = int(cfg['verify'].get('step_timeout_seconds', 1800))
     started = time.time()
+    began = time.monotonic()
     if args.candidate_build and (groups != list(verifyplan.GROUPS) or args.changed):
         parser.error('candidate builds require all groups and fresh checks')
     plan = verifyplan.build(cfg, root, n, groups, candidate_build=args.candidate_build)
@@ -383,7 +388,7 @@ def main(argv=None):
         if report['failed']['group'] != 'release' and not failed.get('movie_review'):
             production.receipt(root, False).unlink(missing_ok=True)
     report['state'] = 'done'
-    report['secs'] = round(time.time() - started, 2)
+    report['secs'] = round(time.monotonic() - began, 2)
     write_json(report_path, report)
     print(f"VERIFY {report['result']} passed={report['passed']} skipped={report['skipped']} "
           f"total={len(steps)} reused={report['reused']} secs={report['secs']:.1f}", flush=True)

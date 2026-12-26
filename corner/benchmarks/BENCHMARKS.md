@@ -4,6 +4,8 @@ These are optional comparisons for [maintenance](../MAINTENANCE.md) and for a ch
 
 The `AUDIT` files beside this page look back at batches of finished films. [Auditing a batch](../AUDITING.md) says how they are made, and [the film crew baseline](CREW-BASELINE.md) how much of each film since Part 26 had to be programmed.
 
+[Resource coordination](RESOURCE-FOLLOWUP.md) compares early AAC checks, mesh workers and shared local speech recognition on disposable copies.
+
 ## Check the Part 15 lighting change
 
 ```sh

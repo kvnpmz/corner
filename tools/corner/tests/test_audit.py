@@ -317,5 +317,44 @@ class Reading(unittest.TestCase):
         self.assertEqual([a.text for a in out.asks], ['Make The Corner Part 25', 'I approve it'])
 
 
+class ResourceTimings(unittest.TestCase):
+    def test_nested_resource_waits_are_not_counted_twice(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        cli = folder / 'checks/cli'
+        cli.mkdir(parents=True)
+        run = 'a' * 32
+        event = dict(ts=iso(30), cmd='direct', mode='trial', secs=20, result='fail',
+                     resources=dict(version=1, id=run, synchronous=True, requested=START+10, completed=START+30,
+                                    work_started=START+10, queue_seconds=0, total_seconds=20, execution_seconds=20,
+                                    activity=[dict(stage='recognition', queue_seconds=14)]))
+        legacy = dict(ts=iso(1), cmd='direct', mode='rehearse 2', secs=4, result='ok')
+        interrupted = dict(event, resources=dict(version=1, id='interrupted', requested=START))
+        (cli/'events.jsonl').write_text(''.join(json.dumps(e) + '\n' for e in [legacy, event, event, interrupted]) + '{')
+        (cli/'verify-1.json').write_text('{"state":"running"}')
+        self.assertEqual(audit.verified(folder), [])
+        old, job = audit.logged(folder)
+        self.assertEqual((old.a, old.b), (START+1, START+5))
+        self.assertEqual((job.start, job.b, job.secs, job.queued, job.nested_wait), (START+10, START+30, 20, 0, 14))
+        shell = Row(out=f'RESULT fail cmd=direct ep=1 secs=21.0 run={run}', b=job.b, cmd='corner direct 1 trial', round=1)
+        self.assertFalse(audit.nested(shell, {job.run}))
+        self.assertEqual(audit.nested(shell)[0].kind, 'trial')
+
+    def test_measured_queue_wins_over_log_and_unstarted_job_has_no_work(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        cli = folder / 'checks/cli'
+        cli.mkdir(parents=True)
+        (cli/'job.log').write_text(f'[{iso(1)}] queued for a slot\n')
+        data = dict(version=1, id='one', requested=START, completed=START+30, total_seconds=30,
+                    work_started=START+12, execution_seconds=18, queue_seconds=11)
+        event = dict(ts=iso(30), cmd='build', mode='look', log='job.log', result='ok', secs=30,
+                     stages=dict(drawing=15), resources=data)
+        queued = dict(data, id='two', execution_seconds=0, queue_seconds=29)
+        del queued['work_started']
+        (cli/'events.jsonl').write_text(json.dumps(event)+'\n'+json.dumps(dict(event, result='stopped', resources=queued)))
+        done, stopped = audit.logged(folder)
+        self.assertEqual((done.queued, done.secs, done.stages['drawing']), (11, 18, 3))
+        self.assertEqual((stopped.secs, stopped.start, stopped.b), (0, START+30, START+30))
+
+
 if __name__ == '__main__':
     unittest.main()

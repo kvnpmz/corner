@@ -74,8 +74,9 @@ def _fallback():
     if current_thread() is not main_thread():
         return "outside main thread"
     try:
-        if len(os.listdir("/proc/self/task")) != 1:
-            return "multiple live threads"
+        tasks = os.listdir("/proc/self/task")
+        if len(tasks) != 1:
+            return f"multiple live threads ({len(tasks)}, task IDs {', '.join(tasks[:8])})"
     except OSError:
         return "cannot check process threads"
     return None
@@ -92,12 +93,13 @@ def apart(calls):
     """
     global _calls
     calls = list(calls)
-    if len(calls) < 2 or _fallback():
+    count = min(mesh_checks.workers(), len(calls))
+    if count < 2 or _fallback():
         yield from (call() for call in calls)
         return
     _calls = calls
     try:
-        with multiprocessing.get_context("fork").Pool(min(mesh_checks.workers(), len(calls))) as pool:
+        with multiprocessing.get_context("fork").Pool(count) as pool:
             yield from pool.imap(_call, range(len(calls)))
     finally:
         _calls = ()

@@ -6,13 +6,14 @@ import subprocess
 import time
 from textwrap import shorten
 
+from .. import resources, telemetry
 from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import FailError, RefusedError, UsageError
 from ..looks import MOST
 from ..job import _append_event
 from ..production import wiring
-from ..runner import MOVIE_ENTRY, _log_location, await_audition, run_job_command
+from ..runner import MOVIE_ENTRY, _build_env, _log_location, await_audition, run_job_command
 from ..series import insist_unapproved
 from ..util import iso_utc
 
@@ -64,7 +65,7 @@ def add_arguments(parser):
 def query(ctx, cmd, engine):
     root = ctx.project_root
     paths = [TOOL_ROOT, engine, Layout(root).next, root]
-    env = dict(os.environ, CORNER_SLOT=Layout(root).relative, PYTHONPATH=os.pathsep.join(map(str, paths)), CORNER_ENGINE=str(engine),
+    env = dict(_build_env(ctx.cfg), CORNER_SLOT=Layout(root).relative, PYTHONPATH=os.pathsep.join(map(str, paths)), CORNER_ENGINE=str(engine),
                OPENBLAS_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1', MESA_SHADER_CACHE_DISABLE='true',
                PYTHONHASHSEED='0')
     for name in ('PYTHONOPTIMIZE', 'ROUGH', 'SILENT', 'LIGHT', 'PALE', 'OLD_CAST', 'LABEL'):
@@ -77,10 +78,35 @@ def query(ctx, cmd, engine):
     return json.loads(proc.stdout.strip().splitlines()[-1])
 
 
-def beside(layout, module, *args):
+def beside(ctx, layout, module, *args):
     """Run one of the film's own tools without its lock, and return the answer it prints last."""
+    mode = ('eyes' if '--eyes' in args else 'rehearse') if module == 'previews' else args[0]
+    decision = resources.plan(ctx.cfg['limits'])
+    env = _build_env(ctx.cfg, decision)
+    if mode not in ('rehearse', 'eyes', 'trial', 'where', 'levels'):
+        return _read(layout, module, args, env)
+
+    n = layout.number()
+    path = _log_location(layout.root, n, NAME, ctx.cfg)[2]
+    measurement = telemetry.request(decision)
+    env['CORNER_RUN_ID'] = ctx.run_id = measurement['id']
+    started = time.monotonic()
+    result = 'fail'
+    try:
+        answer = _read(layout, module, args, env)
+        result = 'fail' if mode == 'trial' and answer['failed'] else 'ok'
+        return answer
+    finally:
+        measurement.update(telemetry.durations(started, started, started, time.monotonic()),
+                           admitted=measurement['requested'], work_started=measurement['requested'],
+                           completed=time.time(), synchronous=True, activity=telemetry.collect(env, finish=True))
+        _append_event(path, dict(ts=iso_utc(measurement['completed']), cmd=NAME, ep=n, mode=mode,
+                                 secs=measurement['total_seconds'], result=result, resources=measurement))
+
+
+def _read(layout, module, args, env):
     proc = subprocess.run(['sh', f'{layout.relative}/run', '-m', f'cornerctl.{module}', *args],
-                          cwd=layout.root, capture_output=True, text=True, timeout=240)
+                          cwd=layout.root, env=env, capture_output=True, text=True, timeout=240)
     if proc.returncode:
         text = [line for line in (proc.stderr or proc.stdout or 'no reason given').splitlines() if line.strip()]
         raise (UsageError if proc.returncode == 2 else FailError)(text[-1][:400], next_hint='corner help direct')
@@ -137,13 +163,13 @@ def run(args, ctx):
         if pending:
             return pending
     if args.timing:
-        data = beside(layout, 'measure', 'timing')
+        data = beside(ctx, layout, 'measure', 'timing')
         rows = [f"{r['line']} #{r['pick']}{'*' if r['assumed'] else ''} {r['start']}–{r['end']-1}" for r in data['rows']]
         lines = [f"Draft dialogue through {data['end']} frames ({data['end']/30:.2f} s) • * assumed, no pick",
                  *(' | '.join(rows[i:i+3]) for i in range(0, len(rows), 3))]
         return Result(cmd=NAME, episode=n, summary=lines, data=dict(timing=data))
     if mode in ('take', 'takes'):
-        return takes(layout, n, key)
+        return takes(ctx, layout, n, key)
     if mode in VIEWS:
         words = [key] * bool(key)
         for name in sorted(given):
@@ -204,7 +230,7 @@ def run(args, ctx):
     return Result(cmd=NAME, summary=[shorten(line, 190, placeholder=' … (--json)') for line in lines], data=data)
 
 
-def takes(layout, n, key):
+def takes(ctx, layout, n, key):
     path = layout.checks/'night/options.json'
     if not path.is_file():
         raise RefusedError('missing audition', next_hint=f'corner build {n} voices')
@@ -225,7 +251,7 @@ def takes(layout, n, key):
             if key:
                 lines.append(f"{i} {e['end']}f {item['db']}dB pitch {item['pitch']} Hz "
                              + shorten(item['heard'], 80) + ' • ' + item['clip'])
-                spoken = beside(layout, 'measure', 'take', key)['rows'] if not i else spoken
+                spoken = beside(ctx, layout, 'measure', 'take', key)['rows'] if not i else spoken
                 items[name][i].update(spoken[i])
                 lines.append(f"  {spoken[i]['word_source']} take frames " + ' '.join(f'{f} {word}' for f, word in spoken[i]['words'])
                              + ' • silent ' + (', '.join(f'{a} to {b}' for a, b in spoken[i]['silent']) or 'nowhere'))
@@ -250,12 +276,8 @@ def _stills(ctx, layout, args, words):
     if args.dry_run:
         return Result(cmd=NAME, episode=n, summary=[f'dry-run: would run sh {layout.relative}/run -m cornerctl.previews '
                                                     + ' '.join(words)])
-    began = time.time()
-    answer = beside(layout, 'previews', *words)
+    answer = beside(ctx, layout, 'previews', *words)
     where = os.path.relpath(answer['sheet'], layout.root)
-    _append_event(_log_location(layout.root, n, NAME, ctx.cfg)[2],
-                  dict(ts=iso_utc(began), cmd=NAME, ep=n, mode=' '.join(['rehearse', *words]),
-                       secs=round(time.time() - began, 1), result='ok'))
     return Result(cmd=NAME, episode=n, data=answer, artifacts=dict(sheet=where, rehearse=answer['sheet']), summary=[
         f"Sheet {where} {answer['size'][0]}x{answer['size'][1]}" + (' • nothing changed since that sheet' if answer['known'] else ''),
         f"{len(answer['frames'])} frames • " + shorten(', '.join(answer['shots']), 150),
@@ -288,7 +310,7 @@ def _eyes(ctx, layout, args, words):
     insist_unapproved(layout, args.episode)
     if args.dry_run:
         return Result(cmd=NAME, episode=args.episode, summary=[f'dry-run: sample encoded eyes in {args.target}'])
-    answer = beside(layout, 'previews', '--eyes', *words)
+    answer = beside(ctx, layout, 'previews', '--eyes', *words)
     lines = ['Encoded samples only • the full screen still checks the candidate']
     for row in answer['rows']:
         verdict = 'WARN ' + row['warning'] if row['warning'] else 'clear'
@@ -309,7 +331,7 @@ def _place(found):
 
 
 def _where(ctx, layout, args, words):
-    answer = beside(layout, 'measure', 'where', *words)
+    answer = beside(ctx, layout, 'measure', 'where', *words)
     lines = []
     for row in answer['rows']:
         if 'point' in row:
@@ -333,7 +355,7 @@ def _where(ctx, layout, args, words):
 
 
 def _trial(ctx, layout, args, words):
-    answer = beside(layout, 'measure', 'trial', *words)
+    answer = beside(ctx, layout, 'measure', 'trial', *words)
     failed, advice = answer['failed'], answer['advice']
     lines = [*(f'FAIL {line}' for line in failed), *(f'WARN {line}' for line in advice)]
     room = 20
@@ -345,7 +367,7 @@ def _trial(ctx, layout, args, words):
 
 
 def _levels(ctx, layout, args, words):
-    answer = beside(layout, 'measure', 'levels', *words)
+    answer = beside(ctx, layout, 'measure', 'levels', *words)
     lines = [f"{r['name']} {r['start']}-{r['end']} speech {r['dialogue']:.1f}, leads by {r['leads']:g} • "
              + ' '.join(f'{k} {r[k]:.1f}' if r[k] > -90 else f'no {k}' for k in ('music', 'foley', 'atmosphere'))
              + f" • peak {r['peak']:g}"

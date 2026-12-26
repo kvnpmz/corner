@@ -6,7 +6,7 @@ import stat
 import subprocess
 from pathlib import Path
 
-from .. import jobs, series
+from .. import jobs, resources, series
 from ..contract import Result
 from ..errors import EnvError
 from ..listening import signed_in
@@ -100,4 +100,4 @@ def run(args, ctx):
         summary.append('jobs none running')
     return Result(cmd=NAME, summary=summary, code=4 if lost else 0,
                   errors=[f'{item["name"]}: {item["detail"]}' for item in lost],
-                  data=dict(capabilities=rows, jobs=active))
+                  data=dict(capabilities=rows, jobs=active, resources=resources.plan(cfg['limits'])))
