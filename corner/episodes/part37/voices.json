@@ -272,29 +272,27 @@
       "pick": 4,
       "why": "Take two lands on red. Keep the separation after it but give it just six frames to make one line."
     },
-    "title": {
+    "reaction": {
       "gap": 82,
-      "direction": "Read the sender, exactly as before.",
+      "direction": "He has to read that twice. Quietly, to himself.",
       "reads": [
-        "Secretary of Defense.",
-        "Secretary of defense."
+        "What the fuck?",
+        "What the fuck.",
+        "What the fuck?"
       ],
-      "pick": 0,
-      "why": "Lower median pitch than the other read. Just the office, no hint of the reply."
+      "pick": 1,
+      "why": "A quiet, one second double take. The listener heard a slightly less breathy question in one order and little difference in the other."
     },
-    "same": {
+    "sender": {
       "gap": 6,
-      "direction": "Uninflected. Read for the record, no comment.",
+      "direction": "Report this to Marv through the glass. Keep the disbelief in check.",
       "reads": [
-        "Same.",
-        "Same.",
-        "Same.",
-        "same.",
-        "Same",
-        "Same..."
+        "The Secretary of Defense just replied.",
+        "The secretary of defense just replied.",
+        "The Secretary of Defense just replied!"
       ],
-      "pick": 0,
-      "why": "The listener found this drier in both orders. Take five draws it out with a bend in pitch."
+      "pick": 1,
+      "why": "A continuous read with the quickest turn onto just replied. Both of the first two takes transcribed cleanly."
     }
   }
 }

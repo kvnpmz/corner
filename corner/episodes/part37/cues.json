@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Reply All",
-  "end": "line.same.end+5",
+  "end": "line.sender.end+40",
   "moments": {
     "send": "line.noon.end+6",
     "close": "moment.send+8",
@@ -167,6 +167,7 @@
       "at": "line.said.start",
       "until": "word.noon.noon"
     },
+    "screen": "python",
     "quote": [
       0.362,
       1.408,
@@ -201,7 +202,8 @@
     {"id":"understood","at":"word.order.to-3","camera":"quiet","visible":["M"],"set":"lot"},
     {"id":"rhyme","at":"line.said.start-5","camera":"rhyme","visible":["M"],"set":"lot"},
     {"id":"seal","at":"moment.send+7","camera":"pane","visible":["M"],"set":"lot"},
-    {"id":"answer","at":"moment.buzz+1","camera":"read","visible":["G"],"set":"lot","subtitles":1039}
+    {"id":"answer","at":"moment.buzz+1","camera":"read","visible":["G"],"set":"lot","subtitles":1039},
+    {"id":"inbox","at":"word.sender.replied+4","camera":"screen","visible":["G"],"set":"lot","subtitles":919}
   ],
   "actions": [
     ["hold_thread","G","hand",0,{"side":"R","to":"thread","grip":"handset","rise":0,"wrist":[0.066,-0.117,0.036],"fwd":[-0.412,0.91,0.1],"elbow":[0.34,-1,0.98]}],
@@ -235,6 +237,10 @@
     ["signed","M","feel","moment.send+11",{"mood":"neutral"}]
   ],
   "subtitles": {
+    "sender": [
+      "The Secretary of Defense",
+      "just replied."
+    ],
     "ask": [
       "Marv,",
       "did you mean to hit Reply All?"

@@ -9,6 +9,7 @@ def floor(k, f, xyz):
 
 # Both exterior setups look over Gus's back. The close opening is Marv's.
 PRINCIPAL = {"knock": "M"}
+HIDDEN = {"inbox": "Gus is behind the lens. Only the hand and screen are in the insert."}
 
 
 def knock_check(play):
@@ -49,23 +50,26 @@ def check(play):
     knock_check(play)
     # The reply is not revealed until after the button, glass and music.
     tap, close, on, buzz = [when("moment."+name) for name in ("send","close","radio","buzz")]
-    assert when("line.noon.end") < tap < close < on < buzz < when("line.title.start")
-    assert when("line.title.end") < when("line.same.start") < play.N
-    assert play.N-when("line.same.end") == 5
-    assert play.cut[-1]["id"] == "answer"
-    assert [e["id"] for e in play.events if "same" in e["text"].lower()] == ["same"]
+    assert when("line.noon.end") < tap < close < on < buzz < when("line.reaction.start")
+    reveal = when("shot.inbox.start")
+    assert when("line.reaction.end") < when("word.sender.defense") < reveal < when("line.sender.end")
+    assert play.N-when("line.sender.end") >= 30
+    assert play.cut[-1]["id"] == "inbox"
+    assert not any("same" in e["text"].lower() for e in play.events)
     first = play.lenses[when("word.noted.noted")]
-    for f in range(when("shot.answer.start"), play.N):
+    for f in range(when("shot.answer.start"), reveal):
         assert all(np.allclose(x,y,rtol=0,atol=1e-10) for x,y in zip(first,play.lenses[f])), (f,first,play.lenses[f])
+    assert play.lenses[reveal][2] > play.lenses[-1][2]
     assert all(blocking.pane(f)==1 for f in (5,14,on,buzz))
     assert all(blocking.pane(f)==0 for f in range(49,close))
     assert np.all(np.diff([blocking.pane(f) for f in range(close,on)])>0)
 
-    # Screen behind the fingers. Marv reaches it once with his left thumb.
+    # Only the last insert looks into the screen. Check the grip on both sides.
     for k, name, side, f in [("G","thread","R",when("word.noted.noted")),
                              ("G","thread","R",play.N-1), ("M","reply","L",tap)]:
         center, spin = blocking.prop(name, f)
-        assert (play.lenses[f][0]-center) @ spin[:,2] > .15
+        view = (play.lenses[f][0]-center) @ spin[:,2]
+        assert view < -.15 if f >= reveal else view > .15
         p = play.pose(k,f)
         digit = 1 if k=="M" else 2
         tip = hands.drawn(p,side,hands.rig.tip(p["R"], p["P"], f"finger{digit}-3.{side}"))

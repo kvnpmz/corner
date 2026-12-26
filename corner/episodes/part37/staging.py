@@ -32,7 +32,10 @@ def pose(k, f):
         turn = rz(16+32*press) @ rx(-9+9*press)
     else:
         slide = ease(f,"line.pro.end-3","line.pro.end+6")-ease(f,"line.pro.end+6","line.pro.end+13")
-        turn = rz(-29+16*slide) @ rx(-8+6*slide)
+        # Bring his thumb around the rim as he raises the phone a final time.
+        rest = ease(f, "moment.buzz+5", "moment.buzz+24")
+        release = ease(f, "word.sender.replied", "line.sender.end+10")
+        turn = rz(-29+16*slide-23*rest+4*release) @ rx(-8+6*slide-2*release)
     for j in range(1,4):
         key = f"finger1-{j}.{side}"
         p["R"][key] = spin @ turn @ spin.T @ p["R"][key]
@@ -54,7 +57,82 @@ def phone(m, blue):
     m.box([-sign*.037,.024,0],[.002,.022,.005],"cf9969","metal",5,33)
 
 
-PROPS = {"thread": lambda m,f: phone(m, True), "reply": lambda m,f: phone(m, False)}
+def correspondence():
+    """Paint the two neighbouring messages on one piece of glass."""
+    from PIL import Image, ImageDraw, ImageFont
+    ink, teal, gold, paper = "#102439", "#124356", "#ffcc79", "#fff4db"
+    screen = Image.new("RGB", (680,1400), paper)
+    d = ImageDraw.Draw(screen)
+
+    def label(x, y, size, text, color=ink, anchor="lm"):
+        face = ImageFont.truetype("engine/fonts/Inter-Bold.ttf", size)
+        d.text((x,y), text, font=face, anchor=anchor, fill=color)
+
+    # Mail toolbar and status row.
+    d.rectangle((0,0,679,194), fill=teal)
+    label(40,42,32,"10:47",paper)
+    for i in range(4):
+        d.rectangle((510+12*i,49-6*i,516+12*i,55), fill=paper)
+    d.rounded_rectangle((579,28,635,54),5,outline=paper,width=4)
+    d.rectangle((585,34,620,48),fill=paper)
+    d.rectangle((638,35,641,47),fill=paper)
+    d.line([(62,104),(36,131),(62,158)],fill=gold,width=9,joint="curve")
+    label(100,130,54,"Re: Running late",paper)
+    for x in (597,618,639):
+        d.ellipse((x-6,126,x+6,138),fill=paper)
+
+    # A collapsed preview of Marv's message, followed by the open reply.
+    d.rectangle((0,195,679,486), fill="#e4e5d9")
+    d.ellipse((34,246,126,338),fill="#9b4853")
+    label(80,291,51,"M",paper,"mm")
+    label(150,265,50,"Marv")
+    label(151,325,34,"to All Staff","#435567")
+    label(638,269,32,"10:47","#435567","rm")
+    label(37,407,56,"I’m gooning till noon.","#263f50")
+    d.rectangle((0,484,679,487),fill="#a2afa8")
+
+    # The gold star on navy echoes the brass and teal agency sign.
+    for radius,color in ((51,teal),(45,gold),(41,ink)):
+        d.ellipse((81-radius,602-radius,81+radius,602+radius),fill=color)
+    star = []
+    for i in range(10):
+        a = np.pi*i/5
+        r = 15 if i%2 else 34
+        star.append((81+r*np.sin(a),602-r*np.cos(a)))
+    d.polygon(star,fill=gold)
+    label(149,574,48,"Secretary of Defense")
+    label(151,637,34,"to All Staff","#435567")
+    d.polygon([(342,633),(364,633),(353,645)],fill=teal)
+    label(64,821,132,"same ;)")
+
+    # A double arrow on the actual reply-all control.
+    d.rounded_rectangle((36,1200,644,1326),63,fill=teal)
+    for x in (160,188):
+        d.line([(x+28,1235),(x,1263),(x+28,1291)],fill=gold,width=9,joint="curve")
+    d.line([(190,1263),(251,1263)],fill=gold,width=9)
+    label(279,1262,48,"Reply all",paper)
+    d.rounded_rectangle((233,1370,447,1380),5,fill=teal)
+
+    rng = np.random.default_rng(3701)
+    tooth = rng.normal(1,.026,(1400,680,1))
+    return np.asarray(screen)/255 * tooth
+
+
+def handset(m, f):
+    phone(m, True)
+    if play.cut[f]["id"] != "inbox":
+        return
+    # The face is on local -Z. From this side +X is frame left.
+    def face(w, h, z, color, tex, material):
+        m.quad([[w,-h,z],[-w,-h,z],[-w,h,z],[w,h,z]], color,tex,spec=material)
+    face(.0367,.0767,-.0046,"488988","metal",33)
+    face(.0361,.0761,-.0047,"0a1820","grain",33)
+    face(.034,.070,-.0048,"ffffff","mail",34)
+    m.box([0,.0729,-.0048],[.016,.0012,.0002],"59616b","metal",8,33)
+    m.tube([(.013,.0729,-.0048),(.013,.0729,-.005)],.0017,"354956","metal",10,.6,33)
+
+
+PROPS = {"thread": handset, "reply": lambda m,f: phone(m, False)}
 
 
 def lot(scope):
@@ -178,6 +256,13 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
         return -1;
     }
     if(id==33){c*=.92+.13*n.y; return -1;}
+    if(id==34){
+        // A broad strip of sky at the corner, well clear of the reply.
+        float edge=uv.x+1.6*uv.y+.6*v.z;
+        c+=vec3(.105,.139,.157)*(1.-smoothstep(.36,.38,edge));
+        c*=.96+.04*uv.y;
+        return -1;
+    }
     return 0;
 }
 """
@@ -213,6 +298,7 @@ def stage(width, samples):
     scope = look.Look(width, samples=samples, samplers=coupe.SAMPLERS, episode=src, once=samples==4)
     coupe.upload(scope)
     men.upload(scope)
+    scope.map("mail", correspondence())
     street = dict(draws=scope.upload(lot(scope)), uniforms=dict(cabin=0))
     car = dict(draws=scope.upload(coupe.make(omit=("glass_L",)).pack()),
                uniforms=dict(cabin=0,coupeTransmission=0.))

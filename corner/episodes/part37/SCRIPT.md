@@ -27,9 +27,11 @@ A small nod at “everyone”. Marv brings his own phone above the sill and read
 
 **M / said** Per my last email, I meant what I said.
 **M / noon** I’m gooning till noon. Mark it as read.
-One thumb press. Up goes the window. Skyline starts up inside. A buzz. Back to the same close view as the first reply.
+One thumb press. Up goes the window. Skyline starts up inside. A buzz. Back to the close view from “Noted.” Gus looks down.
 
-**G / title** Secretary of Defense.
-**G / same** Same.
+**G / reaction** What the fuck?
+**G / sender** The Secretary of Defense just replied.
 
-Cut on Gus still looking down.
+Cut into Gus’s view of the thread as he names the sender. A small push in on the Secretary’s reply to “I’m gooning till noon.” The screen gets the last word.
+
+same ;)
