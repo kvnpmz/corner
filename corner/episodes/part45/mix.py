@@ -16,8 +16,18 @@ def levels(e):
 
 
 def process(e,x):
-    if e["id"] in ("goon","find","fix"):
-        x = x + .42*sound.filt(x,[1700,5360])
+    # Give the quiet leading words room before the heavy stress on "kept"
+    # and "sit". The curves follow the selected takes in seconds.
+    accents = {
+        "fix": ([0,.052,.071,.106,.12], [15,15,8,6,0]),
+        "find": ([0,.052,.106,.15], [6,6,2,0]),
+        "goon": ([0,.087,.15,.27,.30,.55,.7,.855,.89,1.023,1.15,1.22],
+                 [6,6,3,3,0,0,2,4,0,0,5,0]),
+    }
+    if e["id"] in accents:
+        time, gain = accents[e["id"]]
+        x = x * 10**(np.interp(np.arange(len(x))/sound.rate,time,gain)/20)
+        x = x + .22*sound.filt(x,[1700,5360])
     return sound.speech(x)
 
 
@@ -29,8 +39,9 @@ def design(s):
     f = np.arange(len(music))/sound.spf
     gain = np.interp(f,[0,first-8,first+16,second-38,second,second+24,miss,miss+13,
                         miss+34,miss+49,len(f)/sound.spf],[1.56,1.49,.96,.96,1.29,.96,.94,1.84,1.84,1.,1.15])
-    verse = when("line.goon.start")
-    gain *= np.interp(f-verse,[-8,0,47,68],[1.,.66,.66,1.])
+    for cue,level,hold in [("find",.65,9),("fix",.43,6),("goon",.47,42)]:
+        gain *= np.interp(f-when("line."+cue+".start"),[-8,-1,hold,hold+12],
+                          [1.,level,level,1.])
     s.add("music",music*gain,db=-34.1,pan=-.14,fade=.055)
     t=sound.clock(s.samples/sound.rate)
     wind = (.7*sound.air(rng,len(t),135,593)+.25*sound.air(rng,len(t),1570,4500))
