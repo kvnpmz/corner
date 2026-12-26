@@ -21,8 +21,11 @@ def base(actor, frame, events, speech):
             return dict(bx=25*(1-ease(frame, 15, 35)))
         return
     if actor == "G":
-        return dict(bx=21*(1-ease(frame, "moment.pivot-26", "moment.pivot-9")))
-    return dict(bx=-12 + 8*(1-ease(frame,"moment.on+6","moment.on+27")))
+        return dict(pitch=6*(1-ease(frame,"moment.pivot-26","moment.pivot-9")),bx=21*(1-ease(frame, "moment.pivot-26", "moment.pivot-9")))
+    chin = (ease(frame,"moment.on+10","moment.on+29") - ease(frame,"moment.buzz","moment.buzz+10")
+            + ease(frame,"moment.buzz+52","moment.buzz+63") - ease(frame,"moment.pivot","moment.pivot+20")
+            + ease(frame,"moment.lift+3","moment.lift+16"))
+    return dict(pitch=-10*chin,bx=-12 + 8*(1-ease(frame,"moment.on+6","moment.on+27")))
 
 
 def pane(f):
@@ -98,24 +101,31 @@ def driver(p,f):
         hold = ease(f,buzz-14,buzz)-ease(f,"moment.six+20","moment.six+31")
         wheel = hands.spec(p["P"]["wrist.L"], [.39,-1,-.39], *hands.hand_axes(p,"L"), "wheel")
         hands.repose(p, {"L":hands.blend(wheel,(hold,arm,[.05,.015,-.04]))})
-        turn = rotation @ rz(20) @ rx(-7) @ rotation.T
+        turn = rotation @ rz(49) @ rx(-1) @ rotation.T
         for j in range(1,4):
             name = f"finger1-{j}.L"
             p["R"][name] = turn @ p["R"][name]
         p["R"], p["P"] = hands.rig.solve(world=p["R"],origin=p["P"]["root"])
     if f >= when("moment.seven"):
-        up = ease(f, "moment.lift","moment.lift+17")
+
         switch = ease(f,"moment.close-18","moment.close-1")
-        # His left hand presents the bottle. His right drops to the console.
-        hand = hands.spec([.60,.65+.345*up,.021-.055*up], [.6,-1,-.32],
-                          [-.02,.24,1], [-1,.05,-.03], "hold")
+        # Left fingers cup the flat front, thumb behind. The right hand
+        # drops toward the centre console to work the window switch.
+        at, rot = trophy(f)
+        a = np.deg2rad(49)
+        hand = hands.spec(at + rot @ [.074,-.073,-.028],[.65,-1,-.35],
+                          rot @ [-np.cos(a),.14,np.sin(a)],rot @ [-np.sin(a),.05,-np.cos(a)],"cup")
+        hand["thumb"] = A([2,36,21])
         press = hands.spec([.17-.06*switch,.77-.07*switch,.12+.04*switch], [-.46,-1,-.4],
                            [-.33,-.15,.91], [-.37,-1,0], "point")
         hands.repose(p, {"L":hand,"R":press})
+        for j in range(1,4):
+            name = f"finger1-{j}.L"
+            p["R"][name] = rot @ ry(-28 if j==1 else -13 if j==2 else 8) @ rot.T @ p["R"][name]
+        p["R"],p["P"] = hands.rig.solve(world=p["R"],origin=p["P"]["root"])
     return p
 
 
-def trophy(p):
-    # Keep the inscription facing the open window throughout the lift.
-    return hands.grip(p, "L") + [0,.044,0], ry(71)
-
+def trophy(f):
+    up = ease(f,"moment.lift","moment.lift+17")
+    return A([.537,.684+.401*up,.077-.043*up]),ry(71)

@@ -46,6 +46,7 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
             c+=vec3(.12,.04,.18)*edge+.18*burst;
         }else{
             c*=vec3(.74,.72,.94)+.45*burst;
+            if(id>=56)c+=vec3(.28,.135,.05)*zone(pos.xy,vec2(.10,.766),vec2(.10,.085))*smoothstep(.31,.39,pos.z);
             if(id==56)c+=.06*vec3(1.,.45,.12)*zone(pos.xy,vec2(.0,.755),vec2(.18,.08));
         }
         return r;
@@ -53,7 +54,10 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     if(id>=10 && id<30){
         int r=seated(id,c,n,v,loc);
         if(id==11 && artist==1)c*=vec3(1.1,1.18,1.29);
+        float dash = zone(pos.xy,vec2(.39,1.145),vec2(.155,.126))*max(n.z,0.);
+        c*=vec3(1.,1.,1.)+vec3(.175,.045,.075)*dash;
         if(id!=15){
+            if(artist==1)c+=vec3(.09,.052,.029)*max(0.,n.z)*smoothstep(1.47,1.65,pos.y);
             c*=vec3(.97,.95,1.095)+.52*burst*(.6+.4*n.y);
             c+=.045*vec3(.7,.34,.15)*max(0.,-n.z);
             if(artist==0)c+=glow*vec3(.08,.129,.18)*max(0.,-n.y+.12);

@@ -83,7 +83,7 @@ def prepare(f,batch_type=Mesh):
         if k == "G":
             props.hat(extra,p)
         elif f >= when("moment.lift"):
-            props.lotion(extra,p)
+            props.lotion(extra,f)
         if not p["sit"]:
             shadows.extend(studio.under(p))
         layers.append(dict(mesh=m.pack(),bind=play.cast[k].bind,

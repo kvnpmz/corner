@@ -114,8 +114,8 @@ def hat(m,p):
         m.ball([0,.194,0],.019,"ffefd1",sides=6,spec=36)
 
 
-def lotion(m,p):
-    with m.at(*b.trophy(p)):
+def lotion(m,f):
+    with m.at(*b.trophy(f)):
         # Flatten the broad face of the bottle for a single painted label.
         m.lathe([0,0,0],[(-.088,0),(-.088,.037,.027),(-.077,.043,.032),
                  (.046,.043,.032),(.059,.038,.03),(.072,.022),(.075,0)],
