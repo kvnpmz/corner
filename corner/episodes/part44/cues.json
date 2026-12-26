@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "title": "Above and Beyond",
+  "end": "moment.leave+51",
+  "actors": {
+    "M": {
+      "stand": [
+        1.86,
+        -3.1,
+        -7
+      ],
+      "idle": "calm",
+      "rest": {
+        "bx": 4
+      }
+    },
+    "G": {
+      "sit": [
+        0.37,
+        -0.239,
+        20
+      ],
+      "seat": 0.26,
+      "idle": "still",
+      "rest": {
+        "bx": -6,
+        "pitch": -8
+      }
+    },
+    "A": {
+      "stand": [
+        -0.525,
+        0.37,
+        28
+      ],
+      "idle": "still"
+    },
+    "B": {
+      "stand": [
+        0.475,
+        0.55,
+        52
+      ],
+      "idle": "still"
+    }
+  },
+  "moments": {
+    "report": "line.warning.end+42",
+    "one": "line.first.start-6",
+    "two": "line.second.start-6",
+    "key": "line.start.end+17",
+    "catch": "moment.key+12",
+    "leave": "moment.catch+47"
+  },
+  "props": {
+    "mobile": {
+      "at": "G.ear.L",
+      "by": "ear",
+      "turn": [
+        0,
+        -3,
+        -23
+      ],
+      "solid": {
+        "box": [
+          0.078,
+          0.164,
+          0.012
+        ],
+        "at": [
+          0,
+          -0.082,
+          0
+        ]
+      },
+      "spots": {
+        "ear": [
+          0.03,
+          0.058,
+          -0.021
+        ]
+      }
+    }
+  },
+  "cameras": {
+    "arrival": [
+      1.25,
+      1.31,
+      3.118,
+      1.361,
+      1.122,
+      -1.08,
+      42
+    ],
+    "gus": [
+      1.345,
+      1.19,
+      0.561,
+      0.478,
+      1.09,
+      -0.145,
+      30
+    ],
+    "money": [
+      1.035,
+      1.16,
+      0.408,
+      0.468,
+      1.12,
+      -0.16,
+      34
+    ],
+    "marv": [
+      0.31,
+      1.385,
+      0.44,
+      1.343,
+      1.52,
+      0.105,
+      45
+    ],
+    "tight": [
+      0.375,
+      1.389,
+      0.347,
+      1.342,
+      1.573,
+      0.102,
+      36
+    ],
+    "steps": [
+      1.04,
+      1.29,
+      1.675,
+      1.06,
+      0.87,
+      -0.295,
+      76
+    ],
+    "door": [
+      0.29,
+      1.799,
+      3.889,
+      0.115,
+      1.36,
+      0.436,
+      54
+    ],
+    "bank": [
+      0.243,
+      1.998,
+      2.424,
+      1.391,
+      0.762,
+      1.37,
+      61
+    ],
+    "wait": [
+      0.046,
+      1.914,
+      3.22,
+      0,
+      1.56,
+      -0.303,
+      51
+    ],
+    "speaker": [
+      2.49,
+      1.384,
+      1.804,
+      0.888,
+      1.268,
+      0.063,
+      43
+    ],
+    "rhyme": {
+      "from": [
+        0.442,
+        1.335,
+        0.413,
+        1.223,
+        1.414,
+        0.082,
+        53
+      ],
+      "to": [
+        0.47,
+        1.36,
+        0.367,
+        1.223,
+        1.502,
+        0.109,
+        43
+      ],
+      "curve": "ease"
+    },
+    "key": [
+      0.003,
+      0.91,
+      0.142,
+      0.225,
+      0.806,
+      0.22,
+      56
+    ],
+    "relief": [
+      -0.536,
+      1.703,
+      1.41,
+      -0.051,
+      1.526,
+      0,
+      42
+    ],
+    "drive": "python",
+    "feet": [
+      1.415,
+      0.295,
+      1.77,
+      1.49,
+      0.285,
+      -0.36,
+      38
+    ]
+  },
+  "shots": [
+    {"id":"free","at":0,"camera":"arrival","visible":["M"],"set":"street","action":"The open window and a very free man","subtitles":1000},
+    {"id":"orders","at":53,"camera":"gus","visible":["G"],"set":"street","action":"Send him back","subtitles":1000},
+    {"id":"escape","at":"line.escaped.start-6","camera":"marv","visible":["M"],"set":"street","action":"Still out of breath","subtitles":1000},
+    {"id":"fare","at":"line.fare.start-3","camera":"gus","visible":["G"],"set":"street","action":"A small correction","subtitles":1000},
+    {"id":"doubt","at":"word.fare.bus-5","camera":"tight","visible":["M"],"set":"street","action":"Check the story against his memory","subtitles":1000},
+    {"id":"price","at":"line.phone.start+7","camera":"gus","visible":["G"],"set":"street","action":"They're bidding","subtitles":1000},
+    {"id":"policy","at":"line.ransom.start-6","camera":"marv","visible":["M"],"set":"street","action":"Company policy","subtitles":1000},
+    {"id":"payer","at":"line.paying.start-5","camera":"money","visible":["G"],"set":"street","action":"Clarify which party","subtitles":1000},
+    {"id":"math","at":"line.paying.end+2","camera":"tight","visible":["M"],"set":"street","action":"Arithmetic","subtitles":1000},
+    {"id":"steps","at":"line.oh.end+1","camera":"steps","visible":["M"],"set":"street","action":"Marv pivots and plants the first foot","subtitles":1030},
+    {"id":"bid","at":"line.first.start-2","camera":"gus","visible":["G"],"set":"street","action":"First counteroffer","subtitles":1000},
+    {"id":"shoe","at":"line.first.end-11","camera":"feet","visible":["M"],"set":"street","action":"The other foot lifts","subtitles":"high"},
+    {"id":"forty","at":"line.second.start-1","camera":"money","visible":["G"],"set":"street","action":"Second counteroffer","subtitles":1000},
+    {"id":"question","at":"line.inside.start-5","camera":"gus","visible":["G"],"set":"street","action":"Drop the negotiations for a second","subtitles":1000},
+    {"id":"request","at":"line.request.start-6","camera":"marv","visible":["M"],"set":"street","action":"Perfectly routine","subtitles":1000},
+    {"id":"knew","at":"line.asked.start-3","camera":"money","visible":["G"],"set":"street","action":"An educated guess","subtitles":1000},
+    {"id":"defense","at":"line.die.start-4","camera":"tight","visible":["M"],"set":"street","action":"Under the circumstances","subtitles":1000},
+    {"id":"times","at":"line.four.start-4","camera":"gus","visible":["G"],"set":"street","action":"According to witnesses","subtitles":1000},
+    {"id":"delay","at":"word.four.four+3","camera":"marv","visible":["M"],"set":"street","action":"Their scheduling problem","subtitles":1000},
+    {"id":"warning","at":"line.warning.start-3","camera":"money","visible":["G"],"set":"street","action":"A warning","subtitles":1000},
+    {"id":"earlier","at":"line.warning.end-15","camera":"door","visible":["A","B"],"set":"yard","action":"Check the time, raise the pistol","subtitles":1000},
+    {"id":"dirt","at":"moment.report-12","camera":"bank","visible":["B"],"set":"yard","action":"Into the bare bank","subtitles":1000},
+    {"id":"nothing","at":"moment.report+17","camera":"wait","visible":["A","B"],"set":"yard","action":"The door does not move","subtitles":1000},
+    {"id":"scared","at":"line.scared.start-5","camera":"marv","visible":["M"],"set":"street","action":"Straight face","subtitles":1000},
+    {"id":"hope","at":"line.really.start-5","camera":"money","visible":["G"],"set":"street","action":"Really?","subtitles":1000},
+    {"id":"restart","at":"line.really.end+1","camera":"tight","visible":["M"],"set":"street","action":"Bad news","subtitles":1000},
+    {"id":"offer","at":"line.over.end+6","camera":"gus","visible":["G"],"set":"street","action":"One last bid","subtitles":1000},
+    {"id":"speaker","at":"line.speaker.start-6","camera":"marv","visible":["M"],"set":"street","action":"An instruction","subtitles":1000},
+    {"id":"enough","at":"line.good.start-2","camera":"money","visible":["G"],"set":"street","action":"Take the money","subtitles":1000},
+    {"id":"repeat","at":"line.again.start-5","camera":"tight","visible":["M"],"set":"street","action":"A second instruction","subtitles":1000},
+    {"id":"reach","at":"line.again.end-2","camera":"speaker","visible":["G","M"],"set":"street","action":"Gus extends the handset","subtitles":1000},
+    {"id":"terms","at":"line.noon.start-1","camera":"rhyme","visible":["M","G"],"set":"street","action":"He names his price","subtitles":1040},
+    {"id":"listen","at":"line.noon.end+2","camera":"gus","visible":["G"],"set":"street","action":"Back to his ear to hear the condition","subtitles":1000},
+    {"id":"ignition","at":"line.start.end+3","camera":"key","visible":["G"],"set":"street","action":"Turn the ignition key","subtitles":1000},
+    {"id":"rescue","at":"moment.catch+5","camera":"relief","visible":["A","B"],"set":"yard","action":"They are the ones who got away","subtitles":1000},
+    {"id":"away","at":"moment.leave","camera":"drive","visible":["M","G"],"set":"street","action":"Two professionals on the road","subtitles":1000}
+  ],
+  "actions": [
+    ["phone","G","hand",0,{"side":"L","to":"mobile","grip":"handset","rise":0}],
+    ["stride","M","walk",72,{"to":[1.46,0.21],"face":-104,"gait":"hurry","over":75}],
+    ["freeface","M","look",0,{"to":[3,3],"manner":"turn","already":true}],
+    ["pride","M","feel",0,{"mood":"proud","strength":0.84,"over":0}],
+    ["call","G","look",0,{"to":[44,15],"manner":"turn","already":true}],
+    ["glance","M","look",32,{"to":[-21,-7],"manner":"turn"}],
+    ["see","M","look",67,{"to":[-5,-25],"manner":"turn"}],
+    ["object","M","feel",77,{"mood":"affront","strength":0.88,"over":10}],
+    ["calm","G","feel",0,{"mood":"neutral","strength":0.6,"over":0}],
+    ["nod","M","nod","word.escaped.escaped",{"strength":0.68}],
+    ["lower","M","look","word.fare.bus",{"to":[-13,-48],"manner":"snap"}],
+    ["change","M","feel","line.fare.end",{"mood":"doubt","strength":0.78,"over":10}],
+    ["check","M","look","line.phone.start+8",{"to":[-7,-26],"manner":"turn"}],
+    ["hear","G","look","line.fare.end",{"to":[15,1],"manner":"slow"}],
+    ["quote","G","look","line.thirty.start+14",{"to":[45,17],"manner":"turn"}],
+    ["rule","M","feel","line.ransom.start-3",{"mood":"cold","strength":0.63,"over":10}],
+    ["patience","G","feel","line.paying.start-4",{"mood":"doubt","strength":0.55,"over":10}],
+    ["gotit","M","feel","line.paying.end+9",{"mood":"quizzical","strength":0.83,"over":10}],
+    ["plan","M","look","line.oh.start+4",{"to":[-37,-6],"manner":"snap"}],
+    ["decision","M","feel","line.oh.end",{"mood":"neutral","strength":0.78,"over":10}],
+    ["pivot","M","walk","line.oh.end+21",{"face":-187,"over":21}],
+    ["home","M","look","line.oh.end+21",{"to":[0,0],"manner":"turn"}],
+    ["auction","M","walk","line.oh.end+99",{"to":[1.59,-0.86],"face":-187,"gait":"stroll","over":77}],
+    ["watch","G","look","line.oh.end+14",{"to":[51,14],"manner":"slow"}],
+    ["track","G","look","line.first.start+3",{"to":[63,10],"manner":"slow"}],
+    ["return","M","place","shot.question.start",{"stand":[1.46,0.21,-104]}],
+    ["puzzle","G","look","line.inside.start-7",{"to":[43,18],"manner":"snap"}],
+    ["what","G","feel","line.inside.start+2",{"mood":"quizzical","strength":0.78,"over":10}],
+    ["explain","M","look","line.inside.start",{"to":[-6,-26],"manner":"turn"}],
+    ["honest","M","feel","line.request.start-8",{"mood":"warm","strength":0.52,"over":10}],
+    ["know","G","feel","line.asked.start-5",{"mood":"cold","strength":0.82,"over":10}],
+    ["upset","M","feel","line.asked.end-6",{"mood":"affront","strength":0.95,"over":10}],
+    ["die","M","lean","word.die.die",{"values":{"bx":6}}],
+    ["consult","G","look","line.four.start-2",{"to":[12,-6],"manner":"sidelong"}],
+    ["count","G","look","word.four.four-6",{"to":[44,17],"manner":"snap"}],
+    ["duty","M","feel","word.four.four+12",{"mood":"hurt","strength":0.78,"over":10}],
+    ["past","M","look","line.delay.start+6",{"to":[-24,-9],"manner":"sidelong"}],
+    ["fault","M","look","line.delay.end-12",{"to":[-6,-25],"manner":"turn"}],
+    ["warn","G","feel","line.warning.start",{"mood":"glare","strength":0.48,"over":10}],
+    ["tired","A","feel",0,{"mood":"strain","strength":0.73,"over":0}],
+    ["fedup","B","feel",0,{"mood":"glare","strength":0.77,"over":0}],
+    ["late","A","look",0,{"to":[39,-1],"manner":"turn","already":true}],
+    ["time","A","look","moment.report-44",{"to":[-26,-59],"manner":"snap"}],
+    ["well","A","look","moment.report-18",{"to":[41,-7],"manner":"snap"}],
+    ["aim","B","look",0,{"to":[5,-29],"manner":"turn","already":true}],
+    ["flinch","A","blink","moment.report+3",{}],
+    ["report","B","blink","moment.report+3",{}],
+    ["face","A","walk","moment.report+32",{"face":151,"over":28}],
+    ["turn","B","walk","moment.report+36",{"face":201,"over":29}],
+    ["listenface","A","look","moment.report+20",{"to":[0,4],"manner":"snap"}],
+    ["silence","B","look","moment.report+21",{"to":[2,1],"manner":"snap"}],
+    ["slump","A","settle","moment.report+51",{"values":{"bx":8,"pitch":14},"rise":12}],
+    ["flat","M","feel","line.scared.start-12",{"mood":"neutral","strength":0.78,"over":10}],
+    ["glimmer","G","feel","line.really.start-3",{"mood":"quizzical","strength":1,"over":7}],
+    ["barely","M","blink","line.over.start-5",{}],
+    ["lost","G","feel","line.over.end+6",{"mood":"strain","strength":0.53,"over":10}],
+    ["interrupt","G","look","line.over.end+1",{"to":[17,-5],"manner":"snap"}],
+    ["fifty","G","look","word.fifty.fifty",{"to":[45,17],"manner":"turn"}],
+    ["idea","M","feel","word.fifty.fifty+5",{"mood":"cold","strength":0.65,"over":10}],
+    ["mobile","M","look","line.speaker.start-10",{"to":[0,-27],"manner":"turn"}],
+    ["please","G","feel","line.good.start+1",{"mood":"worry","strength":0.79,"over":10}],
+    ["convince","G","nod","word.good.good",{"strength":0.53}],
+    ["again","M","feel","line.again.start-6",{"mood":"glare","strength":0.82,"over":10}],
+    ["extend","mobile","move","line.noon.start-1",{"to":[0.972,1.235,0.098],"turn":[57,-75,-17],"over":21,"arc":[0.03,0.004,0.09]}],
+    ["phoneout","G","look","line.again.end",{"to":[42,0],"manner":"snap"}],
+    ["rhyme","M","look","line.again.end+11",{"to":[-3,-43],"manner":"slow"}],
+    ["bend","M","settle","line.noon.start+14",{"values":{"bx":11},"rise":21}],
+    ["termsface","M","feel","word.noon.noon-4",{"mood":"proud","strength":0.36,"over":10}],
+    ["last","M","nod","word.noon.goon",{"strength":0.58}],
+    ["answer","mobile","move","line.deal.start",{"to":"G.ear.L","by":"ear","turn":[0,-3,-23],"over":19,"arc":[0.024,0.006,0.099]}],
+    ["listenagain","G","look","line.noon.end+8",{"to":[9,-8],"manner":"snap"}],
+    ["settled","G","feel","line.noon.end+16",{"mood":"neutral","strength":0.78,"over":10}],
+    ["condition","G","look","line.start.start-5",{"to":[44,17],"manner":"turn"}],
+    ["undo","M","settle","line.start.start",{"values":{"bx":-11},"blend":"add"}],
+    ["getin","M","place","shot.ignition.start",{"sit":[-0.37,-0.239,0],"seat":0.26}],
+    ["ahead","G","place","shot.ignition.start",{"sit":[0.37,-0.239,0],"seat":0.26}],
+    ["dash","mobile","move","shot.ignition.start",{"to":[0.619,0.958,0.196],"turn":[31,0,0],"over":1}],
+    ["release","G","hand","shot.rescue.start+12",{"side":"L","to":"lap","rise":10}],
+    ["road","G","look","shot.ignition.start+5",{"to":[1,0],"manner":"turn"}],
+    ["ride","M","look","shot.ignition.start+5",{"to":[0,0],"manner":"turn"}],
+    ["blank","M","feel","shot.rescue.start",{"mood":"neutral","strength":0.78,"over":10}]
+  ],
+  "subtitles": {
+    "back": [
+      "Marv,",
+      "turn around and walk back",
+      "toward the house."
+    ],
+    "fare": [
+      "You didn't escape.",
+      "They gave you bus fare."
+    ],
+    "fifty": [
+      "They'll give us fifty",
+      "if you get in the car right now."
+    ],
+    "noon": [
+      "A hundred grand in cash by noon,",
+      "or I walk right back",
+      "in there and goon."
+    ]
+  }
+}

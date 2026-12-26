@@ -1,0 +1,2 @@
+# Only deterministic episode-local tests with complete dependencies belong here.
+[checks]
