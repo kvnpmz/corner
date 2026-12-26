@@ -1,0 +1,317 @@
+{
+  "approval": {
+    "approved_sha256": "a8e6fa4257a990e6596924d9f1402856ac67d1acbe9df11a199461ab30842f18",
+    "candidate_sha256": "a8e6fa4257a990e6596924d9f1402856ac67d1acbe9df11a199461ab30842f18",
+    "candidate_sidecar_sha256": "44ae11c0dbe44423b5374c598236ff9271ecc1bb8e890b7e99c96a44edd05ad7",
+    "commit": "3f8297fed37a069fec49469fec12b6af3c916ec3",
+    "episode": 45
+  },
+  "checks": {
+    "across_cuts": [
+      "sketch",
+      "traits",
+      "teeth",
+      "wanted",
+      "reward",
+      "app",
+      "goon",
+      "call",
+      "florist",
+      "friday",
+      "bill"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 259582,
+    "brightest": 19,
+    "bytes": 17772693,
+    "camera_frames": 1691,
+    "cast": {
+      "G": "javert",
+      "M": "jean"
+    },
+    "darkest": 1031,
+    "decoded_samples_including_padding": 2706432,
+    "duplicate_frames": [],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 56.36666666666667,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part45.mp4",
+    "frames": 1691,
+    "full_decode": "pass",
+    "integrated_LUFS": -15.0,
+    "intentional_holds": [],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.11667,
+      0.25667,
+      1.83333
+    ],
+    "min_std_any_frame": 34.568030278206415,
+    "mix_samples_per_channel": 2705600,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        0,
+        70
+      ],
+      [
+        169,
+        175
+      ],
+      [
+        196,
+        205
+      ],
+      [
+        288,
+        291
+      ],
+      [
+        361,
+        367
+      ],
+      [
+        397,
+        406
+      ],
+      [
+        444,
+        450
+      ],
+      [
+        482,
+        496
+      ],
+      [
+        580,
+        585
+      ],
+      [
+        603,
+        654
+      ],
+      [
+        754,
+        761
+      ],
+      [
+        813,
+        823
+      ],
+      [
+        875,
+        882
+      ],
+      [
+        965,
+        968
+      ],
+      [
+        1030,
+        1040
+      ],
+      [
+        1098,
+        1105
+      ],
+      [
+        1171,
+        1179
+      ],
+      [
+        1193,
+        1200
+      ],
+      [
+        1256,
+        1262
+      ],
+      [
+        1286,
+        1292
+      ],
+      [
+        1312,
+        1321
+      ],
+      [
+        1369,
+        1424
+      ],
+      [
+        1468,
+        1474
+      ],
+      [
+        1510,
+        1520
+      ],
+      [
+        1547,
+        1561
+      ],
+      [
+        1610,
+        1617
+      ],
+      [
+        1670,
+        1691
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          1413,
+          34.568030278206415
+        ],
+        [
+          285,
+          79.27826340963034
+        ]
+      ],
+      "mean": [
+        [
+          1031,
+          51.05627074880118
+        ],
+        [
+          19,
+          169.3176388888889
+        ]
+      ],
+      "motion": [
+        [
+          65,
+          0.0002951388888888889
+        ],
+        [
+          628,
+          22.42190972222222
+        ]
+      ],
+      "near_black": [
+        [
+          1,
+          0.0
+        ],
+        [
+          1031,
+          0.003928439690151235
+        ]
+      ],
+      "near_white": [
+        [
+          163,
+          0.0
+        ],
+        [
+          639,
+          0.27458333333333335
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "sketch",
+      "teeth",
+      "wanted",
+      "reward",
+      "call",
+      "florist",
+      "friday"
+    ],
+    "onscreen_curves": [
+      "M",
+      "G"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "a8e6fa4257a990e6596924d9f1402856ac67d1acbe9df11a199461ab30842f18",
+    "shots": 36,
+    "silent_shots": [
+      "sketchbook",
+      "lane",
+      "puncture",
+      "repeat",
+      "center",
+      "missed",
+      "rest"
+    ],
+    "status": "pass",
+    "still_ranges": [
+      [
+        54,
+        67
+      ],
+      [
+        637,
+        648
+      ]
+    ],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.999914515707532,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 466624
+      },
+      {
+        "correlation": 0.9998942186272102,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1511808
+      },
+      {
+        "correlation": 0.9998874511679148,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1942592
+      }
+    ],
+    "track_seconds": {
+      "audio": 56.366,
+      "file": 56.366667,
+      "video": 56.366667
+    },
+    "true_peak_dBTP": -3.2,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 6.86,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 26,
+    "zero_motion_noncut_frames": 0
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 45,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 45,
+  "manifest_sha256": "f718b33721620ae6e07e2bd92d6c962b5e580c54cd095cd49e02d10122ec9309",
+  "render": {
+    "frames": 1691,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "a8e6fa4257a990e6596924d9f1402856ac67d1acbe9df11a199461ab30842f18",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-26T13:32:17Z",
+    "checks": 11,
+    "master_sha256": "a8e6fa4257a990e6596924d9f1402856ac67d1acbe9df11a199461ab30842f18",
+    "status": "ok"
+  }
+}
