@@ -1,0 +1,249 @@
+{
+  "voices": {},
+  "lines": {
+    "sketch": {
+      "gap": 70,
+      "direction": "Accusing, checking a fact with him",
+      "reads": [
+        "You had a federal sketch artist draw the woman of your dreams?",
+        "You had a federal sketch artist draw... the woman of your dreams?"
+      ],
+      "pick": 0,
+      "why": "Opens in a single breath. The pause before woman splits the other reading in half."
+    },
+    "find": {
+      "gap": 6,
+      "direction": "All business, straight to the point",
+      "pick": 0,
+      "why": "The listener gets Did, quick enough to cut Gus off."
+    },
+    "traits": {
+      "gap": 9,
+      "direction": "Tick off facts",
+      "reads": [
+        "Five foot seven. Green eyes.",
+        "Five foot seven. Green eyes.",
+        {
+          "tag": "traits-0",
+          "shorten": [
+            46,
+            84
+          ]
+        }
+      ],
+      "pick": 2,
+      "why": "Twelve frames to move down the page, cutting the long hole between the two facts."
+    },
+    "teeth": {
+      "gap": 3,
+      "direction": "Slows down on gap",
+      "pick": 0,
+      "why": "Time to look at the gap on the sketch."
+    },
+    "fix": {
+      "gap": 6,
+      "direction": "Proud of catching the mistake",
+      "pick": 1,
+      "why": "Clear He at the start."
+    },
+    "seen": {
+      "gap": 9,
+      "direction": "Just reading the form",
+      "reads": [
+        "Last seen?",
+        "Last seen."
+      ],
+      "pick": 0,
+      "why": "The rising question gives Marv his cue."
+    },
+    "woke": {
+      "gap": 6,
+      "direction": "Direct, as if giving the time",
+      "pick": 0,
+      "why": "Just over a second and the words are all there."
+    },
+    "wanted": {
+      "gap": 14,
+      "direction": "Has to point it out",
+      "reads": [
+        "Marv, this is a wanted poster.",
+        "Marv, this is a wanted poster.",
+        {
+          "tag": "wanted-0",
+          "shorten": [
+            29,
+            43
+          ]
+        }
+      ],
+      "pick": 2,
+      "why": "Leave a short look after the name, keep moving on to wanted."
+    },
+    "want": {
+      "gap": 5,
+      "direction": "Stress want",
+      "reads": [
+        "And I want her.",
+        "And I want her!"
+      ],
+      "pick": 0,
+      "why": "Flat reply, no emphasis on the joke."
+    },
+    "reward": {
+      "gap": 51,
+      "direction": "Reading the fine print, slight rise on two",
+      "reads": [
+        "Reward. Steak dinner for two.",
+        "Reward: steak dinner for two."
+      ],
+      "pick": 0,
+      "why": "Lower pitch on the amount. The extra beat puts the reward on screen first."
+    },
+    "treat": {
+      "gap": 7,
+      "direction": "My is important. Make the terms clear.",
+      "reads": [
+        "My treat. For whoever finds her.",
+        "My treat, for whoever finds her."
+      ],
+      "pick": 0,
+      "why": "A full stop after treat separates it from the explanation."
+    },
+    "app": {
+      "gap": 10,
+      "direction": "Resigned suggestion",
+      "pick": 0,
+      "why": "Short, distinct question with room to drop the page."
+    },
+    "goon": {
+      "gap": 7,
+      "direction": "Building a very serious list",
+      "reads": [
+        "I could sit home and goon. I could lie there and dream.",
+        "I could sit home and goon, I could lie there and dream.",
+        "I could sit home and goon. I could lie there and dream!"
+      ],
+      "pick": 0,
+      "why": "The listener heard goon. The other sentence has a distinct start."
+    },
+    "team": {
+      "gap": 3,
+      "direction": "Self satisfied",
+      "reads": [
+        "Or I could put my faith in our forensics team.",
+        "Or, I could put my faith in our forensics team."
+      ],
+      "pick": 1,
+      "why": "A little more weight on Or and room to rhyme with dream."
+    },
+    "worked": {
+      "gap": 10,
+      "direction": "Conceding it, no irony",
+      "pick": 0,
+      "why": "Hesitation on Well sets up the news."
+    },
+    "call": {
+      "gap": 7,
+      "direction": "Two simple facts, stress I",
+      "reads": [
+        "She called this morning. I picked up.",
+        "She called this morning, I picked up."
+      ],
+      "pick": 1,
+      "why": "Keeps both sentences together. Listener heard picked up."
+    },
+    "real": {
+      "gap": 8,
+      "direction": "Startled delight",
+      "reads": [
+        "No shit.",
+        "No shit?"
+      ],
+      "pick": 1,
+      "why": "Pitch rises in surprise."
+    },
+    "florist": {
+      "gap": 7,
+      "direction": "Matter of fact",
+      "pick": 0,
+      "why": "Both job and place came through."
+    },
+    "number": {
+      "gap": 6,
+      "direction": "Trying to stay cool",
+      "pick": 0,
+      "why": "A fast eager question before taking aim."
+    },
+    "yes": {
+      "gap": 6,
+      "direction": "Light confirmation",
+      "reads": [
+        "Yeah.",
+        "Yeah!"
+      ],
+      "pick": 0,
+      "why": "The quieter assent sells the next line."
+    },
+    "friday": {
+      "gap": 9,
+      "direction": "Casual afterthought",
+      "reads": [
+        "We're having dinner Friday.",
+        "We're having dinner, Friday."
+      ],
+      "pick": 0,
+      "why": "No extra pause before Friday. The shot follows it immediately."
+    },
+    "dinner": {
+      "gap": 55,
+      "direction": "Stress you're, disbelief",
+      "reads": [
+        "You're taking her to dinner?",
+        "You're taking her to dinner?!",
+        "You're... taking her to dinner?"
+      ],
+      "pick": 2,
+      "why": "The listener preferred the isolated You're in both orders. Hold on his face."
+    },
+    "found": {
+      "gap": 6,
+      "direction": "Quoting the contract",
+      "reads": [
+        "I found her.",
+        "I found her!"
+      ],
+      "pick": 1,
+      "why": "Emphasis on I, extra five frames to turn the sheet."
+    },
+    "bill": {
+      "gap": 10,
+      "direction": "Short and quiet",
+      "reads": [
+        "Your treat.",
+        "Your treat!"
+      ],
+      "pick": 0,
+      "why": "Quieter statement. Let the price land."
+    },
+    "steak": {
+      "gap": 14,
+      "direction": "First her, now his wallet",
+      "reads": [
+        "You get the girl. I buy the steak.",
+        "You get the girl, I buy the steak."
+      ],
+      "pick": 0,
+      "why": "Slight separation between what Gus gets and what Marv gets."
+    },
+    "wake": {
+      "gap": 7,
+      "direction": "Small, rueful finish",
+      "reads": [
+        "Next time I dream, don't let me wake.",
+        "Next time I dream... don't let me wake."
+      ],
+      "pick": 0,
+      "why": "Shorter beat before the last request mirrors the steak line."
+    }
+  }
+}

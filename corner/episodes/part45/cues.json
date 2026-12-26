@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "title": "Above and Beyond",
+  "end": "line.wake.end+21",
+  "actors": {
+    "M": {
+      "stand": [0,0,63],
+      "idle": "calm"
+    },
+    "G": {
+      "stand": [-0.91,0.92,110],
+      "idle": "still"
+    }
+  },
+  "cameras": {
+    "portrait": "python",
+    "detail": "python",
+    "offer": "python",
+    "claim": "python",
+    "wide": [-3.5,2.84,1.95,0.9,1.283,0.095,55],
+    "shoulder": [-1.45,1.88,0.587,3.21,1.49,-0.137,44],
+    "bull": [0.1,1.91,1.5,5,1.53,0,27],
+    "bank": [0.1,1.86,1.23,5,1.58,0.645,45],
+    "two": [2.15,1.74,2.69,-0.384,1.292,0.453,55],
+    "range": [-0.05,1.79,2.16,0.255,1.349,0.02,46.5],
+    "gus": [0.45,1.683,0.833,-0.896,1.522,0.91,38],
+    "read": [0.44,1.81,1.03,-0.816,1.47,0.858,45],
+    "gclose": [0.294,1.66,0.914,-0.882,1.559,0.887,32],
+    "marv": [-0.158,1.625,1.38,-0.008,1.52,0.006,36],
+    "mclose": [-0.279,1.64,1.28,-0.037,1.567,0.023,29],
+    "proud": {
+      "from": [0.136,1.545,1.72,0.03,1.43,0.04,37],
+      "to": [-0.132,1.576,1.39,-0.012,1.53,0.045,35]
+    },
+    "hope": [0.175,1.616,1.38,0.045,1.51,0.02,37],
+    "pad": [-0.136,1.687,0.791,0.435,1.17,0.033,45],
+    "ending": {
+      "from": [0.131,1.602,1.585,0.014,1.49,0.028,37],
+      "to": [-0.11,1.621,1.294,-0.018,1.55,0.029,32]
+    }
+  },
+  "shots": [
+    {
+      "id": "sketchbook",
+      "at": 0,
+      "camera": "portrait",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "lane",
+      "at": 31,
+      "camera": "wide",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "question",
+      "at": "line.sketch.start-3",
+      "camera": "read",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "search",
+      "at": "line.find.start-13",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "description",
+      "at": "line.traits.start-4",
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "smile",
+      "at": "line.teeth.start-10",
+      "camera": "detail",
+      "visible": [
+        "G"
+      ],
+      "set": "range",
+      "subtitles": 1040
+    },
+    {
+      "id": "correction",
+      "at": "line.fix.start-7",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "form",
+      "at": "line.seen.start-3",
+      "camera": "gclose",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "literal",
+      "at": "line.woke.start-4",
+      "camera": "mclose",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "crime",
+      "at": "line.wanted.start-6",
+      "camera": "two",
+      "visible": [
+        "G",
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "insist",
+      "at": "line.want.start-10",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "repeat",
+      "at": "moment.second-18",
+      "camera": "shoulder",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "center",
+      "at": "moment.second+1",
+      "camera": "bull",
+      "visible": [],
+      "set": "range"
+    },
+    {
+      "id": "bottom",
+      "at": "line.reward.start-6",
+      "camera": "read",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "terms",
+      "at": "word.reward.steak-13",
+      "camera": "offer",
+      "visible": [
+        "G"
+      ],
+      "set": "range",
+      "subtitles": 1040
+    },
+    {
+      "id": "promise",
+      "at": "line.treat.start-8",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "advice",
+      "at": "line.app.start-6",
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "choices",
+      "at": "line.goon.start-6",
+      "camera": "proud",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "faith",
+      "at": "line.team.start-4",
+      "camera": "two",
+      "visible": [
+        "G",
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "result",
+      "at": "line.worked.start-6",
+      "camera": "gclose",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "truth",
+      "at": "line.call.start-5",
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "receiver",
+      "at": "word.call.i-6",
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "believe",
+      "at": "line.real.start-6",
+      "camera": "hope",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "business",
+      "at": "line.florist.start+11",
+      "camera": "read",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "ask",
+      "at": "line.number.start-14",
+      "camera": "range",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "date",
+      "at": "line.yes.start-6",
+      "camera": "gclose",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "squeeze",
+      "at": "word.friday.friday-4",
+      "camera": "shoulder",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "missed",
+      "at": "moment.miss+1",
+      "camera": "bank",
+      "visible": [],
+      "set": "range"
+    },
+    {
+      "id": "rest",
+      "at": "moment.miss+25",
+      "camera": "pad",
+      "visible": [
+        "M"
+      ],
+      "set": "range",
+      "subtitles": 1040
+    },
+    {
+      "id": "stung",
+      "at": "line.dinner.start-2",
+      "camera": "mclose",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "collect",
+      "at": "line.found.start-5",
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "range"
+    },
+    {
+      "id": "payment",
+      "at": "line.bill.start+7",
+      "camera": "claim",
+      "visible": [
+        "G"
+      ],
+      "set": "range",
+      "subtitles": 1040
+    },
+    {
+      "id": "cost",
+      "at": "line.steak.start-6",
+      "camera": "ending",
+      "visible": [
+        "M"
+      ],
+      "set": "range"
+    }
+  ],
+  "actions": [
+    ["hold","M","hand",0,{"side":"L","to":"sidearm","grip":"pistol","rise":0}],
+    ["brace","M","hand",0,{"side":"R","to":"sidearm","grip":"brace","rise":0}],
+    ["release","M","hand","moment.first+27",{"side":"R","to":"hang","rise":14,"arc":0.05}],
+    ["again","M","hand","moment.second-9",{"side":"R","to":"sidearm","grip":"brace","rise":16,"arc":0.04}],
+    ["off","M","hand","moment.second+29",{"side":"R","to":"hang","rise":14,"arc":0.05}],
+    ["support","M","hand","moment.miss-49",{"side":"R","to":"sidearm","grip":"brace","rise":24,"arc":0.06}],
+    ["away","M","hand","moment.miss+30",{"side":"R","to":"hang","rise":16,"arc":0.05}],
+    ["down","M","hand","moment.miss+53",{"side":"L","to":"hang","rise":17,"arc":0.13}],
+    ["sheet","G","hand",0,{"side":"L","to":"poster.left","grip":"pinch","rise":0}],
+    ["readit","G","hand",0,{"side":"R","to":"poster.right","grip":"pinch","rise":0}],
+    ["target","M","look",0,{"to":"bull","manner":"turn","already":true}],
+    ["inspect","G","look",0,{"to":"poster","manner":"turn","already":true}],
+    ["wonder","G","look","line.sketch.start+35",{"to":"M","manner":"turn"}],
+    ["questioning","G","feel","line.sketch.start+52",{"mood":"doubt","strength":0.65,"over":12}],
+    ["listen","M","look","line.sketch.start+59",{"to":"G","manner":"whole"}],
+    ["interest","M","feel","line.find.start+1",{"mood":"quizzical","strength":0.58,"over":12}],
+    ["list","G","look","line.traits.start-8",{"to":"poster","manner":"snap"}],
+    ["straight","G","feel","line.traits.start",{"mood":"neutral","strength":1,"over":12}],
+    ["nostalgia","M","feel","line.teeth.start+31",{"mood":"warm","strength":0.73,"over":12}],
+    ["defect","M","look","line.teeth.end-4",{"to":"poster","manner":"whole"}],
+    ["small","M","nod","line.fix.start+21",{"strength":0.62}],
+    ["place","G","look","line.seen.start+7",{"to":"M","manner":"snap"}],
+    ["probe","G","feel","line.seen.end-12",{"mood":"quizzical","strength":0.67,"over":12}],
+    ["remember","M","look","line.seen.start+6",{"to":"G","manner":"whole"}],
+    ["sure","M","feel","line.woke.start",{"mood":"proud","strength":0.63,"over":12}],
+    ["blink","G","blink","line.woke.end+5",{"width":9}],
+    ["pause","G","feel","line.wanted.start+18",{"mood":"affront","strength":0.62,"over":12}],
+    ["item","G","look","line.wanted.start+28",{"to":"poster","manner":"turn","until":"word.wanted.wanted-3"}],
+    ["logic","M","feel","line.want.start-3",{"mood":"amused","strength":0.83,"over":12}],
+    ["lineup","M","look","moment.second-35",{"to":"bull","manner":"snap"}],
+    ["focus","M","feel","moment.second-11",{"mood":"neutral","strength":1,"over":12}],
+    ["price","G","look","moment.second-9",{"to":"poster","manner":"turn"}],
+    ["dollars","G","feel","line.reward.start+3",{"mood":"doubt","strength":0.42,"over":12}],
+    ["buy","M","look","moment.second+36",{"to":"G","manner":"whole"}],
+    ["generous","M","feel","line.treat.start",{"mood":"proud","strength":0.86,"over":12}],
+    ["guarantee","M","nod","line.treat.start+13",{"strength":0.73}],
+    ["lookat","G","look","line.treat.start+9",{"to":"M","manner":"turn"}],
+    ["unsure","G","feel","line.app.start",{"mood":"quizzical","strength":0.58,"over":12}],
+    ["options","M","look","line.goon.start-10",{"to":[-56,11],"manner":"slow"}],
+    ["consider","M","feel","line.goon.start+9",{"mood":"doubt","strength":0.55,"over":12}],
+    ["muse","M","look","word.goon.lie",{"to":[-79,14],"manner":"sidelong"}],
+    ["back","M","look","line.team.start+7",{"to":"G","manner":"whole"}],
+    ["trust","M","feel","line.team.start+16",{"mood":"proud","strength":0.92,"over":12}],
+    ["count","M","hand","word.team.faith",{"side":"R","pose":"open","rise":14,"until":"line.team.end-8","fall":16}],
+    ["concede","G","feel","line.worked.start",{"mood":"neutral","strength":1,"over":12}],
+    ["agreement","G","nod","line.worked.end-9",{"strength":0.52}],
+    ["rise","M","feel","line.worked.end+3",{"mood":"worry","strength":0.53,"over":12}],
+    ["delight","M","feel","word.call.morning+7",{"mood":"warm","strength":0.89,"over":12}],
+    ["leanin","M","lean","line.call.end-14",{"values":{"bx":4},"rise":17,"hold":14,"fall":21}],
+    ["happy","M","feel","line.real.start+6",{"mood":"grin","strength":0.96,"over":12}],
+    ["takeaim","M","look","line.florist.start+20",{"to":"bull","manner":"whole"}],
+    ["excited","M","feel","line.number.start+4",{"mood":"warm","strength":1,"over":12}],
+    ["calm","G","feel","line.yes.start-8",{"mood":"amused","strength":0.29,"over":12}],
+    ["tick","G","nod","line.yes.start+7",{"strength":0.32}],
+    ["brake","M","feel","moment.miss+3",{"mood":"alarm","strength":1,"over":6}],
+    ["flinch","M","blink","moment.miss+3",{"width":6}],
+    ["mat","M","look","moment.miss+13",{"to":"sidearm","manner":"turn"}],
+    ["who","M","look","moment.miss+33",{"to":"G","manner":"whole"}],
+    ["rival","M","feel","line.dinner.start+17",{"mood":"affront","strength":0.94,"over":14}],
+    ["prove","G","look","line.found.start+12",{"to":"poster","manner":"turn","until":"line.bill.start+8"}],
+    ["pricey","G","feel","line.found.start+1",{"mood":"neutral","strength":1,"over":12}],
+    ["invoice","M","look","line.bill.start+13",{"to":"poster","manner":"whole"}],
+    ["ache","M","feel","line.bill.end+4",{"mood":"hurt","strength":1,"over":13}],
+    ["gulp","M","blink","line.bill.end+8",{"width":10}],
+    ["girl","M","look","line.steak.start+2",{"to":"G","manner":"whole"}],
+    ["dignity","M","feel","word.steak.steak",{"mood":"worry","strength":0.68,"over":12}],
+    ["sky","M","look","line.wake.start-4",{"to":[-53,12],"manner":"slow"}],
+    ["defeat","M","feel","line.wake.start+14",{"mood":"hurt","strength":0.64,"over":12}],
+    ["dream","M","blink","line.wake.end+5",{"width":20}]
+  ],
+  "marks": {
+    "bull": [5,1.56,0]
+  },
+  "moments": {
+    "first": 43,
+    "second": "line.want.end+23",
+    "miss": "line.friday.end+1"
+  },
+  "props": {
+    "sidearm": {
+      "at": "python"
+    },
+    "poster": {
+      "at": "python",
+      "spots": {
+        "left": [-0.147,-0.058,0],
+        "right": [0.147,-0.044,0]
+      }
+    }
+  },
+  "subtitles": {
+    "sketch": [
+      "You had a federal sketch artist",
+      "draw the woman of your dreams?"
+    ],
+    "goon": [
+      "I could sit home and goon.",
+      "I could lie there and dream."
+    ],
+    "team": [
+      "Or I could put my faith",
+      "in our forensics team."
+    ],
+    "call": [
+      "She called this morning.",
+      "I picked up."
+    ],
+    "steak": [
+      "You get the girl.",
+      "I buy the steak."
+    ],
+    "wake": [
+      "Next time I dream,",
+      "don't let me wake."
+    ]
+  }
+}
