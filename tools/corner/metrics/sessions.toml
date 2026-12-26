@@ -124,3 +124,25 @@ codex.prod = ["01a2a8e6-61f7-7f42-8a88-cd7b2e539d58"]
 [episodes.P28.sessions]
 goose.prod = ["20261224_24"]
 codex.prod = ["01a2a933-f936-7f00-89ec-de8e015b121d"]
+
+# "Implement Part N" openings were classified as helpers. Parts 37–40
+# resumed in a second Codex thread for revisions or release.
+[episodes.P37.sessions]
+goose.prod = ["20261225_68"]
+codex.prod = ["01a2af81-f3bb-7d01-b45d-c5b438124b23", "01a2af82-f653-7053-a4c0-c20945db5746"]
+
+[episodes.P38.sessions]
+goose.prod = ["20261225_70"]
+codex.prod = ["01a2af83-37a8-78a2-a83c-a2a80725b15b", "01a2afb0-40d7-75d1-a340-ed1cf742b011"]
+
+[episodes.P39.sessions]
+goose.prod = ["20261225_72"]
+codex.prod = ["01a2af83-adcb-7632-b763-513649cb4032", "01a2afb5-704d-7a13-b891-49a2b904906c"]
+
+[episodes.P40.sessions]
+goose.prod = ["20261225_73"]
+codex.prod = ["01a2af84-0df2-7481-b596-9f69fd18c00c", "01a2afbb-65cb-71e2-a180-de28bf8b7ef5"]
+
+[episodes.P41.sessions]
+goose.prod = ["20261225_74"]
+claude.prod = ["43d9de51-5b00-45a9-bd25-10e8496687e1"]
