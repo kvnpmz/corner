@@ -38,7 +38,7 @@ def design(s):
     wind *= np.interp(t*30,[miss-6,miss+4,miss+38,miss+54],[1,0,0,1])
     s.add("atmosphere",wind,db=-47.5,pan=.17,fade=.09)
     for start in [5,when("line.traits.start-12"),when("line.reward.start-16"),
-                  when("line.app.start-17"),when("line.found.end-8")]:
+                  when("line.app.start-17"),when("line.found.end-13")]:
         s.fx("paper",start,db=-36.7,seconds=.48,pan=-.14)
     for frame in (second-27,miss-70,miss+42):
         s.fx("cloth",frame,seconds=.39,db=-39.5,pan=.09)

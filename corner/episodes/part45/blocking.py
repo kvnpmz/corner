@@ -52,7 +52,7 @@ def poster(f):
     # Tip the reward into the light so Marv can read it too.
     lift = ease(f, "line.traits.start-16", "line.traits.start+6")
     down = ease(f, "line.app.start-15", "line.app.start+4")
-    show = ease(f, "line.found.end-7", "line.bill.start+10")
+    show = ease(f, "line.found.end-12", "line.bill.start+5")
     read = ease(f, "line.reward.start-18", "line.reward.start+8")
     drop = ease(f, "line.steak.start", "line.steak.end")
     y = 1.337 + .054*lift - .19*down + .112*show - .126*drop

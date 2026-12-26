@@ -121,10 +121,12 @@
       "reads": [
         "I could sit home and goon. I could lie there and dream.",
         "I could sit home and goon, I could lie there and dream.",
-        "I could sit home and goon. I could lie there and dream!"
+        "I could sit home and goon. I could lie there and dream!",
+        "I could sit home, and goon. I could lie there and dream.",
+        "I could sit home and goon! I could lie there and dream."
       ],
-      "pick": 0,
-      "why": "The listener heard goon. The other sentence has a distinct start."
+      "pick": 3,
+      "why": "Five extra frames to get through sit home before and. The tiny hesitation separates the words that ran together in the first mix. Parakeet gets the noun cleanly and the next thought stays in tempo."
     },
     "team": {
       "gap": 3,
