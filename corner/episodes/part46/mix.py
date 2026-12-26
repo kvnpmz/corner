@@ -38,7 +38,11 @@ def transport(s, first, last, rng):
 
 def radio(song, duration):
     i = round(19.26*sound.rate)
-    return sound.filt(song[i:i+duration*sound.spf],[150,6000])
+    cue = sound.filt(song[i:i+duration*sound.spf],[150,6000])
+    # A clear downbeat, then leave the middle of the car speaker to the voices.
+    t = np.arange(len(cue))/sound.rate
+    cue -= .33*sound.filt(cue,[680,3300])
+    return cue*(1+.46*np.clip((.32-t)/.13,0,1))
 
 
 def design(s):
@@ -56,5 +60,5 @@ def design(s):
     for name in ARRIVALS:
         first = when(f"shot.{name}.start")
         duration = when(f"shot.{name}.end")-first
-        s.add("music",radio(song,duration),frame=first,db=-26.1,pan=-.09,fade=.004)
+        s.add("music",radio(song,duration),frame=first,db=-29.45,pan=-.09,fade=.004)
         s.fx("traffic",first,seconds=duration/30,db=-41)
