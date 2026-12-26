@@ -23,6 +23,7 @@
     "fall": [0.969,1.088,-0.32,3.782,0.541,-0.139,76],
     "doubt": {"from":[-0.036,1.163,0.472,-0.379,1.027,-0.197,52],"to":[0.057,1.173,0.353,-0.335,1.071,-0.19,43],"at":"line.question.start-19","over":64},
     "orator": [-0.046,1.042,0.491,0.333,1.026,-0.205,54],
+    "glance": [0.060,1.003,0.407,-0.334,1.024,-0.175,49],
     "closing": [0.086,1.178,0.493,-0.327,0.966,-0.169,60]
   },
   "shots": [
@@ -50,7 +51,7 @@
     {"id":"tip","at":"moment.report+28","visible":[],"camera":"fall","set":"street"},
     {"id":"dawns","at":"shot.empty.start+120","visible":["G"],"camera":"doubt","set":"hall"},
     {"id":"both","at":"line.credit.start-1","visible":["M"],"camera":"waiting","set":"hall"},
-    {"id":"notice","at":"word.challenge.both-5","visible":["G"],"camera":"closing","set":"hall"},
+    {"id":"notice","at":"word.challenge.both-5","visible":["G"],"camera":"glance","set":"hall"},
     {"id":"lift","at":"line.challenge.end+9","visible":["G","M"],"camera":"pad","set":"hall","subtitles":"high"},
     {"id":"words","at":"line.speech.start-4","visible":["G"],"camera":"closing","set":"hall"},
     {"id":"patriot","at":"line.rhyme.start-4","visible":["M"],"camera":"orator","set":"hall"},
