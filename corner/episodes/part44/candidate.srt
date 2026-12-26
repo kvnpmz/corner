@@ -84,7 +84,7 @@ They kept postponing
 the execution.
 
 20
-00:00:30,467 --> 00:00:32,467
+00:00:30,467 --> 00:00:32,333
 They fired a
 warning shot.
 
