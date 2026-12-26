@@ -37,6 +37,20 @@ class BoardTests(unittest.TestCase):
             self.assertNotIn(part, html)
         self.assertEqual(result["line"], LINE)
 
+    def test_asks_only_twice_to_be_one_line(self):
+        self.assertEqual(run(CHANGE, CHANGE, CHANGE, CHANGE)["sizes"], [24, 24])
+        late = run({"hidden_for": 500}, CHANGE, CHANGE)["sizes"]
+        self.assertEqual(late, [24])
+
+    def test_takes_the_chat_color_only_in_the_dark_computer_app(self):
+        dark = {"platform": "desktop", "theme": "dark"}
+        self.assertEqual(run({"host": dark}, CHANGE)["background"], "#231f1d")
+        to_light = run({"host": dark}, {"host_change": {"theme": "light"}}, CHANGE)
+        self.assertEqual(to_light["background"], "")
+        for host in ({}, {"platform": "desktop", "theme": "light"},
+                     {"platform": "mobile", "theme": "dark"}):
+            self.assertEqual(run({"host": host}, CHANGE)["background"], "", host)
+
     def test_line_never_changes(self):
         rows = [{"name": "Film", "status": "running"}]
         for frame in ({"sessions": rows}, {"waiting": ["Cleanup"]}, {"paused": True},

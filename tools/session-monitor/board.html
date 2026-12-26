@@ -22,6 +22,8 @@
   var BOOT_SETTLE_MS = 10000;
   var protocolVersion = "2025-11-21";
   var ON_PHONE = false;
+  var DARK_CHAT = "#231f1d";
+  var host = {};
 
   var inst = Math.random().toString(36).slice(2, 10);
   var booted = false;
@@ -77,26 +79,38 @@
       else w.resolve(m.result);
       return;
     }
+    if (m.method === "ui/notifications/host-context-changed") applyHost(m.params);
     if (m.id !== undefined && m.method) {
       send({ id: m.id, result: {} });
     }
   });
 
-  function resize() {
+  function applyHost(changes) {
+    host = Object.assign(host, changes);
+    var dark = host.platform === "desktop" && host.theme === "dark";
+    document.documentElement.style.background = dark ? DARK_CHAT : "";
+  }
+
+  function resize(again) {
     var h = Math.ceil(document.body.getBoundingClientRect().height);
-    if (!h || h === lastHeight) return;
+    if (!h || (!again && h === lastHeight)) return;
     lastHeight = h;
     send({ method: "ui/notifications/size-changed", params: { height: h } });
   }
 
   async function initialize() {
-    await request("ui/initialize", {
+    var opened = await request("ui/initialize", {
       appInfo: { name: "session-monitor-board", version: "2.0.0" },
       appCapabilities: { availableDisplayModes: ["inline"] },
       protocolVersion: protocolVersion
     });
+    applyHost(opened && opened.hostContext);
     send({ method: "ui/notifications/initialized", params: {} });
     resize();
+    setTimeout(function () { resize(true); }, 2000);
+    if (window.ResizeObserver) {
+      new window.ResizeObserver(function () { resize(); }).observe(document.body);
+    }
   }
 
 

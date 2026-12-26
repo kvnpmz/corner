@@ -26,6 +26,12 @@ who is waiting on you if anyone is. On the computer:
 The strip says that one line everywhere and never changes. On the computer it is
 also what sends the ticks, so leave that chat open beside your work.
 
+In Goose's dark theme the computer's strip is painted `#231f1d`, this machine's
+own chat color. Goose does not hand that color to panels, so it is written into
+`board.html`. The strip asks twice to be one line high, as it loads and two
+seconds later: Goose starts a panel 200 pixels high, and a single request was
+missed (seen 2026-12-25).
+
 The recipe lives at `/workspace/tools/session-monitor/session-monitor.yaml`
 and is registered as the `/monitor` slash command in
 `~/.config/goose/config.yaml`. It asks for `opencode_go` /

@@ -17,7 +17,13 @@ let consumed = false;
 const listeners = [];
 const storage = new Map();
 const line = { textContent: html.match(/<div id="line">([^<]*)<\/div>/)[1], title: "", className: "" };
-const seen = { requests: [], messages: [], modes: null };
+const seen = { requests: [], messages: [], modes: null, sizes: [] };
+const rootStyle = { background: "" };
+
+function deliver(message) {
+  queueMicrotask(() => listeners.forEach(
+    (listen) => listen({ data: { jsonrpc: "2.0", ...message } })));
+}
 
 function poll() {
   const frame = frames[served++];
@@ -37,17 +43,22 @@ function poll() {
     waiting: (frame.waiting || []).map((name) => ({ name })),
   };
   if (frame.old_server) delete data.waiting;
+  if (frame.host_change) {
+    deliver({ method: "ui/notifications/host-context-changed", params: frame.host_change });
+  }
   return { structuredContent: data };
 }
 
 function postMessage(msg) {
   seen.requests.push(msg.method);
+  if (msg.method === "ui/notifications/size-changed") seen.sizes.push(msg.params.height);
   if (msg.id === undefined) return;
   let result = {};
   if (msg.method === "ui/initialize") {
     seen.modes = msg.params.appCapabilities.availableDisplayModes;
     result = { hostContext: { displayMode: "inline",
-                              availableDisplayModes: ["inline", "fullscreen", "pip"] } };
+                              availableDisplayModes: ["inline", "fullscreen", "pip"],
+                              ...frames[0].host } };
   } else if (msg.method === "tools/call") {
     result = poll();
     if (frames[served - 1].no_app_calls) result = {};
@@ -55,8 +66,7 @@ function postMessage(msg) {
     seen.messages.push({ at: (now - start) / 1000, text: msg.params.content[0].text });
     consumed = true;
   }
-  queueMicrotask(() => listeners.forEach(
-    (listen) => listen({ data: { jsonrpc: "2.0", id: msg.id, result } })));
+  deliver({ id: msg.id, result });
 }
 
 class Clock extends Date {
@@ -69,7 +79,9 @@ vm.runInNewContext(script, {
   window: { parent: { postMessage }, addEventListener: (_, listen) => listeners.push(listen) },
   document: {
     getElementById: () => line,
-    body: { getBoundingClientRect: () => ({ height: 24 }) },
+    body: { getBoundingClientRect: () => (
+      { height: now - start < (frames[0].hidden_for || 0) ? 0 : 24 }) },
+    documentElement: { style: rootStyle },
     addEventListener() {},
   },
   localStorage: {
@@ -93,5 +105,6 @@ vm.runInNewContext(script, {
     now = next.at;
     next.run();
   }
-  process.stdout.write(JSON.stringify({ ...seen, line: line.textContent, polls: served }));
+  process.stdout.write(JSON.stringify(
+    { ...seen, line: line.textContent, polls: served, background: rootStyle.background }));
 })();
