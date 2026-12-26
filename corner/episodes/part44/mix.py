@@ -36,20 +36,14 @@ def design(s):
         heel=(np.sin(TAU*(118-78*t)*t)+.65*air(t,80,370))*np.exp(-24*t)
         toe=air(t,380,2100)*np.exp(-38*abs(t-.072))
         s.add("foley",heel+.32*grit+.22*toe,frame=f,db=db,pan=.21,fade=.003)
-    for j,f in enumerate([11,22,33,44,55,66,79]):
+    for j,f in enumerate([1,14,27,40,53,67,79]):
         foot(f,-37+j*.78)
-    s.fx("cloth","line.oh.end+3",db=-37)
+    s.fx("cloth","line.oh.end+3",db=-44)
     for i,name in enumerate(["one","two"]):
         f=when("moment."+name)
         foot(f,-26.9-i*.6)
-        # Unintelligible, pinched little bursts from the receiver.
-        t=sound.clock(.184)
-        phase=TAU*np.cumsum(202+51*i+63*np.sin(23*t))/sound.rate
-        reed=sum(np.sin(n*phase)/np.sqrt(n) for n in range(2,10))
-        burst=sound.filt(reed+.5*air(t,610,2320),[685,2410])*np.sin(t*29)**2
-        s.add("foley",burst,frame=f+1,db=-35,pan=-.22,fade=.018)
     bang=when("moment.report")
-    s.fx("cloth",bang-46,db=-34)
+    s.fx("cloth",bang-46,db=-41)
     s.fx("cloth",bang-21,db=-37)
     s.fx("knock",bang-14,db=-37,seconds=.091)
     cue=sound.raw(marv_pistol.SOUND).copy()
@@ -64,7 +58,7 @@ def design(s):
     s.add("foley",dust,frame=bang+2,pan=-.18,db=-32,fade=.002)
     s.fx("cloth",bang+36,db=-42)
     s.fx("cloth","line.again.end",db=-34)
-    s.fx("cloth","line.noon.end",db=-36)
+    s.fx("cloth","line.noon.end",db=-42)
     s.fx("cloth","shot.rescue.start+17",db=-31)
     s.fx("knock","shot.rescue.start+23",seconds=.15,db=-32)
     key,fire,relief,road=[when("moment.key"),when("moment.catch"),when("shot.rescue.start"),when("moment.leave")]

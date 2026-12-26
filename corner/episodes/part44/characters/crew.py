@@ -5,6 +5,7 @@ from ensemble.men import build, pose
 from model import A, col, ry, rz
 
 men.SEED.update(A=4401,B=4402)
+DESIGN = marv.DESIGN
 DYE = {"A":"38445a", "B":"532f39"}
 
 
