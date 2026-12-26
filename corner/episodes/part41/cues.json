@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "The Deluxe",
- "end": "line.shout.end+162",
+ "end": "line.shout.end+158",
  "actors": {
   "M": {
    "idle": "calm"

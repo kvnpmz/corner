@@ -1,280 +1,270 @@
 {
- "voices": {},
- "lines": {
-  "flagged": {
-   "direction": "Reading a finding aloud. Flat, unhurried, already disappointed. Stress forty-one.",
-   "reads": [
-    "Accounting flagged your fuel card. Forty-one car washes last month.",
-    "Accounting flagged your fuel card. Forty one car washes, last month.",
-    "Accounting flagged your fuel card... Forty-one car washes last month.",
-    {
-     "tag": "flagged-0",
-     "delivery": "Accounting flagged your fuel card. Forty-one car washes last month.",
-     "shorten": [
-      58,
-      75
-     ]
+  "voices": {},
+  "lines": {
+    "flagged": {
+      "direction": "Reading a finding aloud. Flat, unhurried, already disappointed. Stress forty-one.",
+      "reads": [
+        "Accounting flagged your fuel card. Forty-one car washes last month.",
+        "Accounting flagged your fuel card. Forty one car washes, last month.",
+        "Accounting flagged your fuel card... Forty-one car washes last month.",
+        {
+          "tag": "flagged-0",
+          "delivery": "Accounting flagged your fuel card. Forty-one car washes last month.",
+          "shorten": [
+            58,
+            75
+          ]
+        }
+      ],
+      "pick": 3,
+      "why": "The clean first reading with the long gap before the number tightened to a beat",
+      "at": 8
+    },
+    "part": {
+      "gap": 8,
+      "direction": "Quick, proud, obvious. He has said this to people before.",
+      "reads": [
+        "Government vehicle, Gus. Has to look the part.",
+        "Government vehicle, Gus! Has to look the part.",
+        "Government vehicle, Gus. Has to look... the part."
+      ],
+      "pick": 1,
+      "why": "Brisker and prouder. He's said this before"
+    },
+    "thirty": {
+      "gap": 10,
+      "direction": "Pure arithmetic. No accusation yet.",
+      "reads": [
+        "There were thirty days.",
+        "There were thirty days...",
+        "There were... thirty days."
+      ],
+      "pick": 0,
+      "why": "Pure arithmetic, no accusation"
+    },
+    "two": {
+      "gap": 8,
+      "direction": "Generous explanation of an ordinary thing.",
+      "reads": [
+        "Some days it needs two.",
+        "Some days, it needs two.",
+        "Some days it needs two!"
+      ],
+      "pick": 0,
+      "why": "Generous and ordinary. Read two pushes too hard"
+    },
+    "always": {
+      "gap": 14,
+      "direction": "Following the column with a finger. Land on Deluxe.",
+      "reads": [
+        "And it's always the Deluxe.",
+        "And it's always... the deluxe.",
+        "And it's always the deluxe..."
+      ],
+      "pick": 0,
+      "why": "Follows the column and lands on Deluxe without a hole"
+    },
+    "eight": {
+      "gap": 8,
+      "direction": "A connoisseur comparing two products. Relish eight.",
+      "reads": [
+        "The Basic is four minutes. The Deluxe is eight.",
+        "The basic is four minutes. The deluxe, is eight.",
+        "The Basic is four minutes. The Deluxe... is eight!"
+      ],
+      "pick": 0,
+      "why": "Even connoisseur's comparison"
+    },
+    "longer": {
+      "gap": 9,
+      "direction": "Honest question. He really does not see it yet.",
+      "reads": [
+        "Why would you want it to take longer?",
+        "Why would you want it... to take longer?",
+        "Why would you want it to take longer..."
+      ],
+      "pick": 0,
+      "why": "An honest question in one breath"
+    },
+    "foam": {
+      "gap": 9,
+      "direction": "A salesman closing. Three selling points, the last one confidential.",
+      "reads": [
+        "Triple foam. Every window. Nobody can see in.",
+        "Triple foam! Every window. Nobody can see in.",
+        "Triple foam, every window. Nobody can see in.",
+        {
+          "delivery": "Triple foam. Every window. Nobody can see in.",
+          "tag": "foam-b"
+        },
+        {
+          "delivery": "Triple foam. Every window... Nobody can see in.",
+          "tag": "foam-c"
+        },
+        {
+          "tag": "foam-1",
+          "delivery": "Triple foam! Every window. Nobody can see in.",
+          "shorten": [
+            49,
+            63
+          ]
+        }
+      ],
+      "pick": 5,
+      "why": "The listener heard foam both times and it has the most salesmanship. The hole before the last selling point is tightened"
+    },
+    "finding": {
+      "gap": 24,
+      "direction": "A finding, read out like the figures. No heat at all.",
+      "reads": [
+        "You're gooning in the car wash.",
+        "You're gooning... in the car wash.",
+        "You're gooning in the car wash...",
+        {
+          "delivery": "You're gooning in the car wash.",
+          "tag": "finding-b"
+        }
+      ],
+      "pick": 0,
+      "why": "The listener found it the flattest and most matter of fact"
+    },
+    "cleaner": {
+      "gap": 9,
+      "direction": "Not a denial. Pride in results.",
+      "reads": [
+        "And the car's never been cleaner.",
+        "And the car's never been cleaner!",
+        "And the car's... never been cleaner."
+      ],
+      "pick": 1,
+      "why": "Proud of the result, not a denial"
+    },
+    "waved": {
+      "gap": 54,
+      "direction": "Another item for the report.",
+      "reads": [
+        "The attendant just waved at you.",
+        "The attendant... just waved at you.",
+        "The attendant just waved at you..."
+      ],
+      "pick": 0,
+      "why": "Another item for the report"
+    },
+    "terry": {
+      "gap": 9,
+      "direction": "Warm about Terry, then matter of fact.",
+      "reads": [
+        "That's Terry. He knows not to knock.",
+        "That's Terry! He knows not to knock.",
+        "That's Terry... He knows not to knock."
+      ],
+      "pick": 0,
+      "why": "Warm on the name, level on the rule"
+    },
+    "card": {
+      "gap": 16,
+      "direction": "He keeps finding things.",
+      "reads": [
+        "You have a loyalty card.",
+        "You have... a loyalty card.",
+        "You have a loyalty card?"
+      ],
+      "pick": 2,
+      "why": "A quick discovery"
+    },
+    "taxpayer": {
+      "gap": 8,
+      "direction": "Public servant of the year.",
+      "reads": [
+        "Every tenth wash is free. I'm saving the taxpayer money.",
+        "Every tenth wash is free! I'm saving the taxpayer money.",
+        "Every tenth wash is free. I'm saving the taxpayer, money."
+      ],
+      "pick": 1,
+      "why": "Brisk public service"
+    },
+    "here": {
+      "gap": 46,
+      "direction": "The name first, low. Then the plain fact, as if it settles the matter.",
+      "reads": [
+        "Marv. I'm sitting right here.",
+        "Marv... I'm sitting right here.",
+        "Marv! I'm sitting right here."
+      ],
+      "pick": 2,
+      "why": "The dread sits in the pause without stopping the film"
+    },
+    "look": {
+      "gap": 10,
+      "direction": "Helpful. The obvious solution.",
+      "reads": [
+        "Look out your window.",
+        "Look out your window!",
+        "Look out... your window."
+      ],
+      "pick": 0,
+      "why": "Patient advice"
+    },
+    "cant": {
+      "gap": 34,
+      "direction": "He tried. Puzzled, then a little tight.",
+      "reads": [
+        "I can't see out my window.",
+        "I can't see... out my window.",
+        "I can't see out my window..."
+      ],
+      "pick": 0,
+      "why": "Plain complaint in one breath"
+    },
+    "getting": {
+      "gap": 9,
+      "direction": "Pleased for him. A teacher whose pupil got there.",
+      "reads": [
+        "Now you're getting it.",
+        "Now... you're getting it.",
+        "Now you're getting it!"
+      ],
+      "pick": 0,
+      "why": "Quick and pleased"
+    },
+    "rhyme": {
+      "gap": 24,
+      "direction": "Content, in time with the brushes. Sing-song but spoken, landing on down and town.",
+      "reads": [
+        "The brushes go round, the foam comes down. I'm the cleanest gooner in this whole town.",
+        "The brushes go round. The foam comes down. I'm the cleanest gooner in this whole town.",
+        "The brushes go round, the foam comes down! I'm the cleanest gooner in this whole town!",
+        {
+          "delivery": "The brushes go round, the foam comes down. I'm the cleanest gooner in this whole town.",
+          "tag": "rhyme-b"
+        },
+        {
+          "delivery": "The brushes go round... the foam comes down... I'm the cleanest gooner... in this whole town.",
+          "tag": "rhyme-c"
+        }
+      ],
+      "pick": 2,
+      "why": "Brighter and bouncier, and foam is clear in it"
+    },
+    "shout": {
+      "gap": 70,
+      "direction": "The composure goes. A genuine shout through glass to somebody who can help.",
+      "reads": [
+        "Terry! I'm in here too!",
+        "Terry!! I'm in here too!!",
+        "Terry! I'm in here, too!",
+        {
+          "delivery": "Hey! Hey! Terry! I'm in here too!",
+          "tag": "hey-a"
+        },
+        {
+          "delivery": "Hey! Hey! Terry! I'm in here too!",
+          "tag": "hey-a",
+          "repair": "fright1"
+        }
+      ],
+      "pick": 4,
+      "why": "Frightened, not angry: a clean reading lifted high and uneven. The plain reads sit at speaking level"
     }
-   ],
-   "pick": 3,
-   "why": "The clean first reading with the long gap before the number tightened to a beat",
-   "at": 8
-  },
-  "part": {
-   "gap": 8,
-   "direction": "Quick, proud, obvious. He has said this to people before.",
-   "reads": [
-    "Government vehicle, Gus. Has to look the part.",
-    "Government vehicle, Gus! Has to look the part.",
-    "Government vehicle, Gus. Has to look... the part."
-   ],
-   "pick": 1,
-   "why": "Brisker and prouder. He's said this before"
-  },
-  "thirty": {
-   "gap": 10,
-   "direction": "Pure arithmetic. No accusation yet.",
-   "reads": [
-    "There were thirty days.",
-    "There were thirty days...",
-    "There were... thirty days."
-   ],
-   "pick": 0,
-   "why": "Pure arithmetic, no accusation"
-  },
-  "two": {
-   "gap": 8,
-   "direction": "Generous explanation of an ordinary thing.",
-   "reads": [
-    "Some days it needs two.",
-    "Some days, it needs two.",
-    "Some days it needs two!"
-   ],
-   "pick": 0,
-   "why": "Generous and ordinary. Read two pushes too hard"
-  },
-  "always": {
-   "gap": 14,
-   "direction": "Following the column with a finger. Land on Deluxe.",
-   "reads": [
-    "And it's always the Deluxe.",
-    "And it's always... the deluxe.",
-    "And it's always the deluxe..."
-   ],
-   "pick": 0,
-   "why": "Follows the column and lands on Deluxe without a hole"
-  },
-  "eight": {
-   "gap": 8,
-   "direction": "A connoisseur comparing two products. Relish eight.",
-   "reads": [
-    "The Basic is four minutes. The Deluxe is eight.",
-    "The basic is four minutes. The deluxe, is eight.",
-    "The Basic is four minutes. The Deluxe... is eight!"
-   ],
-   "pick": 0,
-   "why": "Even connoisseur's comparison"
-  },
-  "longer": {
-   "gap": 9,
-   "direction": "Honest question. He really does not see it yet.",
-   "reads": [
-    "Why would you want it to take longer?",
-    "Why would you want it... to take longer?",
-    "Why would you want it to take longer..."
-   ],
-   "pick": 0,
-   "why": "An honest question in one breath"
-  },
-  "foam": {
-   "gap": 9,
-   "direction": "A salesman closing. Three selling points, the last one confidential.",
-   "reads": [
-    "Triple foam. Every window. Nobody can see in.",
-    "Triple foam! Every window. Nobody can see in.",
-    "Triple foam, every window. Nobody can see in.",
-    {
-     "delivery": "Triple foam. Every window. Nobody can see in.",
-     "tag": "foam-b"
-    },
-    {
-     "delivery": "Triple foam. Every window... Nobody can see in.",
-     "tag": "foam-c"
-    },
-    {
-     "tag": "foam-1",
-     "delivery": "Triple foam! Every window. Nobody can see in.",
-     "shorten": [
-      49,
-      63
-     ]
-    }
-   ],
-   "pick": 5,
-   "why": "The listener heard foam both times and it has the most salesmanship. The hole before the last selling point is tightened"
-  },
-  "finding": {
-   "gap": 24,
-   "direction": "A finding, read out like the figures. No heat at all.",
-   "reads": [
-    "You're gooning in the car wash.",
-    "You're gooning... in the car wash.",
-    "You're gooning in the car wash...",
-    {
-     "delivery": "You're gooning in the car wash.",
-     "tag": "finding-b"
-    }
-   ],
-   "pick": 0,
-   "why": "The listener found it the flattest and most matter of fact"
-  },
-  "cleaner": {
-   "gap": 9,
-   "direction": "Not a denial. Pride in results.",
-   "reads": [
-    "And the car's never been cleaner.",
-    "And the car's never been cleaner!",
-    "And the car's... never been cleaner."
-   ],
-   "pick": 1,
-   "why": "Proud of the result, not a denial"
-  },
-  "waved": {
-   "gap": 54,
-   "direction": "Another item for the report.",
-   "reads": [
-    "The attendant just waved at you.",
-    "The attendant... just waved at you.",
-    "The attendant just waved at you..."
-   ],
-   "pick": 0,
-   "why": "Another item for the report"
-  },
-  "terry": {
-   "gap": 9,
-   "direction": "Warm about Terry, then matter of fact.",
-   "reads": [
-    "That's Terry. He knows not to knock.",
-    "That's Terry! He knows not to knock.",
-    "That's Terry... He knows not to knock."
-   ],
-   "pick": 0,
-   "why": "Warm on the name, level on the rule"
-  },
-  "card": {
-   "gap": 16,
-   "direction": "He keeps finding things.",
-   "reads": [
-    "You have a loyalty card.",
-    "You have... a loyalty card.",
-    "You have a loyalty card?"
-   ],
-   "pick": 2,
-   "why": "A quick discovery"
-  },
-  "taxpayer": {
-   "gap": 8,
-   "direction": "Public servant of the year.",
-   "reads": [
-    "Every tenth wash is free. I'm saving the taxpayer money.",
-    "Every tenth wash is free! I'm saving the taxpayer money.",
-    "Every tenth wash is free. I'm saving the taxpayer, money."
-   ],
-   "pick": 1,
-   "why": "Brisk public service"
-  },
-  "here": {
-   "gap": 46,
-   "direction": "The name first, low. Then the plain fact, as if it settles the matter.",
-   "reads": [
-    "Marv. I'm sitting right here.",
-    "Marv... I'm sitting right here.",
-    "Marv! I'm sitting right here."
-   ],
-   "pick": 2,
-   "why": "The dread sits in the pause without stopping the film"
-  },
-  "look": {
-   "gap": 10,
-   "direction": "Helpful. The obvious solution.",
-   "reads": [
-    "Look out your window.",
-    "Look out your window!",
-    "Look out... your window."
-   ],
-   "pick": 0,
-   "why": "Patient advice"
-  },
-  "cant": {
-   "gap": 34,
-   "direction": "He tried. Puzzled, then a little tight.",
-   "reads": [
-    "I can't see out my window.",
-    "I can't see... out my window.",
-    "I can't see out my window..."
-   ],
-   "pick": 0,
-   "why": "Plain complaint in one breath"
-  },
-  "getting": {
-   "gap": 9,
-   "direction": "Pleased for him. A teacher whose pupil got there.",
-   "reads": [
-    "Now you're getting it.",
-    "Now... you're getting it.",
-    "Now you're getting it!"
-   ],
-   "pick": 0,
-   "why": "Quick and pleased"
-  },
-  "rhyme": {
-   "gap": 24,
-   "direction": "Content, in time with the brushes. Sing-song but spoken, landing on down and town.",
-   "reads": [
-    "The brushes go round, the foam comes down. I'm the cleanest gooner in this whole town.",
-    "The brushes go round. The foam comes down. I'm the cleanest gooner in this whole town.",
-    "The brushes go round, the foam comes down! I'm the cleanest gooner in this whole town!",
-    {
-     "delivery": "The brushes go round, the foam comes down. I'm the cleanest gooner in this whole town.",
-     "tag": "rhyme-b"
-    },
-    {
-     "delivery": "The brushes go round... the foam comes down... I'm the cleanest gooner... in this whole town.",
-     "tag": "rhyme-c"
-    }
-   ],
-   "pick": 2,
-   "why": "Brighter and bouncier, and foam is clear in it"
-  },
-  "shout": {
-   "gap": 70,
-   "direction": "The composure goes. A genuine shout through glass to somebody who can help.",
-   "reads": [
-    "Terry! I'm in here too!",
-    "Terry!! I'm in here too!!",
-    "Terry! I'm in here, too!",
-    {
-     "delivery": "Fire! Get out! Get out! Terry! I'm in here too!",
-     "tag": "fire-k"
-    },
-    {
-     "delivery": "Fire! Get out! Get out! Terry! I'm in here too!",
-     "tag": "fire-k",
-     "repair": "cry1"
-    },
-    {
-     "delivery": "Fire! Get out! Get out! Terry! I'm in here too!",
-     "tag": "fire-k",
-     "repair": "cry2"
-    },
-    {
-     "delivery": "Fire! Get out! Get out! Terry! I'm in here too!",
-     "tag": "fire-k",
-     "repair": "cry3"
-    }
-   ],
-   "pick": 4,
-   "why": "His own most worked-up reading, lifted to a real shout. The restrained reads sit at speaking level"
   }
- }
 }

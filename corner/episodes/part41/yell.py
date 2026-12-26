@@ -1,17 +1,17 @@
-"""Gus loses his composure once in this film. Pocket's javert only ever speaks, so his own most
-urgent reading is pushed up into a shout: pitch-synchronous overlap-add on the original waveform
-lifts and holds each word, the voice gets the forward, edgy tilt of a raised larynx, and the
-consonants stay his. numpy and scipy only.
+"""Gus loses his composure once in this film. Pocket's javert only ever speaks, so one of his own clean
+readings becomes a frightened call: pitch-synchronous overlap-add on the original waveform puts each
+period of his voice on a high, uneven contour, the throat tightens and some air comes in. The words,
+the consonants and the voice stay his. numpy and scipy only.
 """
 import numpy as np
 from scipy.signal import butter, resample_poly, sosfilt, sosfiltfilt
 
 SR = 48000
-HOP = 240
+HOP = 240                                      # 5 ms
 
 
 def f0_track(x, lo=62.0, hi=330.0, win=1920):
-    """Fundamental in Hz every 5 ms, zero where the voice is unvoiced or silent."""
+    """Fundamental in Hz every 5 ms, zero where the voice is unvoiced or silent, and the level beside it."""
     n = max(1, (len(x) - win - SR // 60) // HOP)
     size = 1 << int(np.ceil(np.log2(2 * win + SR // 60)))
     low = sosfiltfilt(butter(4, 1000, fs=SR, output="sos"), x)
@@ -48,181 +48,119 @@ def f0_track(x, lo=62.0, hi=330.0, win=1920):
     return out, level
 
 
-def marks_of(x, f0):
-    """One analysis mark per period where he is voiced and every 5 ms where he isn't."""
-    low = sosfiltfilt(butter(4, 700, fs=SR, output="sos"), x)
-    marks, voiced, t = [], [], HOP
-    while t < len(x) - HOP:
-        f = f0[min(len(f0) - 1, t // HOP)]
-        if f > 0:
-            T = SR / f
-            a, b = int(t - 0.22 * T), int(t + 0.22 * T)
-            a, b = max(0, a), min(len(x), b)
-            t = a + int(np.argmax(low[a:b]))
-            marks.append(t)
-            voiced.append(True)
-            t = int(t + T)
-        else:
-            marks.append(int(t))
-            voiced.append(False)
-            t += HOP
-    return np.array(marks), np.array(voiced)
-
-
-def shelf(x, f, db):
-    """A gentle high shelf, by adding the band above f."""
-    high = sosfilt(butter(1, f, "high", fs=SR, output="sos"), x)
-    return x + (10 ** (db / 20) - 1) * high
-
-
-def bell(x, f, q, db):
-    band = sosfilt(butter(1, [f / 2 ** (0.5 / q), f * 2 ** (0.5 / q)], "band", fs=SR, output="sos"), x)
-    return x + (10 ** (db / 20) - 1) * band
-
-
 def level(x, win=0.03):
     k = int(win * SR)
     return np.sqrt(np.convolve(x * x, np.ones(k) / k, mode="same") + 1e-10)
 
 
-def louder(raw, start, end, *, up=1.06, hold=(), edge=6.0, drive=1.7, squash=0.35, body=140):
-    """A reading that is already strained, taken the last step to a shout without touching its melody.
+def steady(f0, on):
+    """His own period all through a word: octave slips and croak borrow the pitch around them."""
+    v = (f0 > 0) & on
+    if not v.any():
+        return np.full(len(f0), 110.)
+    mid = np.median(f0[v])
+    i = np.flatnonzero(v & (f0 > mid / 1.45) & (f0 < mid * 1.45))
+    k = np.hanning(9)
+    return np.convolve(np.pad(np.interp(np.arange(len(f0)), i, f0[i]), 4, mode="edge"), k / k.sum(), mode="valid")
 
-    Throat and pitch rise together by `up`. hold lists [(from s, to s, factor)] vowels to lengthen,
-    pitch-synchronously, inside the reading's own voice.
+
+def frightened(x, contour, stretch, seed, tremor=.012, rate=6.3, drift=.022, jitter=.006):
+    """x on another melody. contour(s) is Hz and stretch(s) a factor, s in seconds of x.
+
+    The unevenness is what a real throat does: a slow random drift, a little jitter from period to
+    period, a faint tremor and a scoop up into every vowel. Noisy consonants keep their own wave.
     """
-    x = np.asarray(raw[int(start * SR):int(end * SR)], float)
-    fade = np.linspace(0, 1, 240)
-    x[:240] *= fade
-    x[-240:] *= fade[::-1]
-    if hold:
-        f0, _ = f0_track(x)
-        pieces, at = [], 0
-        for a, b, factor in hold:
-            i, j = int((a - start) * SR), int((b - start) * SR)
-            marks, _ = marks_of(x[i:j], f0[i // HOP:j // HOP])
-            period = int(np.median(np.diff(marks)))
-            add = int(round((factor - 1) * (j - i) / period))
-            pieces.append(x[at:i])
-            pieces.append(repeat(x[i:j], marks, add))
-            at = j
-        pieces.append(x[at:])
-        x = join(pieces)
-    x = resample_poly(x, 100, int(round(100 * up)))
-    y = sosfiltfilt(butter(2, body, "high", fs=SR, output="sos"), x)
-    y = shelf(y, 1000, edge)
-    y = bell(y, 1300, 1.1, 3.5)
-    y = bell(y, 2900, 1.4, 3.5)
-    y /= np.abs(y).max()
-    env = level(y)
-    y *= (np.maximum(env, 0.05 * env.max()) / env.max()) ** -squash * (env / (env + 0.012 * env.max()))
-    y = np.tanh(drive * y / np.abs(y).max()) / np.tanh(drive)
-    y = sosfiltfilt(butter(4, 10500, fs=SR, output="sos"), y)
-    return (0.8 * y / np.abs(y).max()).astype("f")
-
-
-def repeat(x, marks, add):
-    """Lengthen a held vowel by walking its own periods more slowly, crossfading period to period."""
-    n = len(marks)
-    if n < 4 or add <= 0:
-        return x
-    order = np.round(np.linspace(1, n - 2, n - 2 + add)).astype(int)
-    T = int(np.median(np.diff(marks)))
-    y = np.zeros(int(marks[1] + T * (len(order) + 2) + len(x) - marks[-2]))
-    w = np.zeros_like(y)
-    t = marks[1]
-    for k in order:
-        a = marks[k] - T
-        g = x[max(0, a):marks[k] + T]
-        win = np.hanning(2 * T)[:len(g)]
-        s = t - T
-        if s >= 0 and len(g) == 2 * T:
-            y[s:s + 2 * T] += g * win
-            w[s:s + 2 * T] += win
-        t += int(np.diff(marks)[min(k, n - 2)])
-    y = y[:t] / np.maximum(w[:t], 0.5)
-    head, tail = x[:marks[1]], x[marks[-2]:]
-    return join([head, y[marks[1]:t], tail])
-
-
-def join(pieces, n=96):
-    out = pieces[0]
-    for p in pieces[1:]:
-        if len(out) < n or len(p) < n:
-            out = np.concatenate([out, p])
-            continue
-        u = np.linspace(0, 1, n)
-        out = np.concatenate([out[:-n], out[-n:] * (1 - u) + p[:n] * u, p[n:]])
-    return out
-
-
-def lifted(x, ratio, stretch):
-    """x with its own melody, creak and all, raised by ratio(s) and slowed by stretch(s), s in seconds."""
     f0, lev = f0_track(x)
-    on = lev > 0.08 * lev.max()
-    idx = np.flatnonzero(f0)
-    for p, q in zip(idx, idx[1:]):                 # creak between two voiced frames is still his voice
-        if 1 < q - p <= 24 and on[p:q].all():
-            f0[p:q + 1] = np.linspace(f0[p], f0[q], q - p + 1)
-    marks, voiced = marks_of(x, f0)
+    n, on = len(f0), lev > .10 * lev.max()
+    base = steady(f0, on)
+    hiss = level(sosfiltfilt(butter(3, 3200, "high", fs=SR, output="sos"), x), .012) / level(x, .012)
+    talk = on & (hiss[np.arange(n) * HOP] <= .62)
+    since, c = np.zeros(n), 99.
+    for i in range(n):
+        c = 0. if talk[i] and i and not talk[i - 1] else c + .005
+        since[i] = c
+    low = sosfiltfilt(butter(4, 700, fs=SR, output="sos"), x)
+    marks, voiced, t = [], [], HOP
+    while t < len(x) - 4 * HOP:                       # one mark for each of his periods, every 5 ms in noise
+        i = min(n - 1, t // HOP)
+        if talk[i]:
+            T = SR / base[i]
+            a, b = max(0, int(t - .2 * T)), min(len(x), int(t + .2 * T))
+            t = a + int(np.argmax(low[a:b]))
+            marks.append(t)
+            t = int(t + T)
+        else:
+            marks.append(int(t))
+            t += HOP
+        voiced.append(bool(talk[i]))
+    marks, voiced = np.array(marks), np.array(voiced)
     period = np.diff(marks, append=marks[-1] + HOP).astype(float)
-    slow = np.array([stretch(m / SR) if v else 1.0 for m, v in zip(marks, voiced)])
-    warp = np.concatenate(([0.0], np.cumsum(period * slow)))
+    slow = np.array([stretch(m / SR) if v else 1. for m, v in zip(marks, voiced)])
+    warp = np.concatenate(([0.], np.cumsum(period * slow)))
+    rng = np.random.default_rng(seed)
+    k = np.hanning(23)
+    wander = np.convolve(rng.standard_normal(int(warp[-1] / SR * 200) + 130), k / k.sum(), "same")
+    wander /= wander.std()
     y, w = np.zeros(int(warp[-1]) + 9600), np.zeros(int(warp[-1]) + 9600)
-    t = 0.0
+    t = 0.
     while t < warp[-2]:
         k = int(np.searchsorted(warp, t, side="right")) - 1
         if k + 1 < len(marks) and warp[k + 1] - t < t - warp[k]:
             k += 1
-        T = int(np.clip(period[min(k, len(period) - 1)], 120, 800))
+        half = int(np.clip(period[min(k, len(period) - 1)], 140, 760)) if voiced[k] else HOP
+        step = HOP
         if voiced[k]:
-            step = T / ratio(marks[k] / SR)
-            half = T
-        else:
-            step = half = HOP
+            u = t / SR
+            scoop = 1 - .16 * np.exp(-since[min(n - 1, marks[k] // HOP)] / .045)
+            step = SR / (contour(marks[k] / SR) * scoop * (1 + tremor * np.sin(2 * np.pi * rate * u)
+                         + drift * wander[int(u * 200)] + jitter * rng.standard_normal()))
         a, b, at = marks[k] - half, marks[k] + half, int(round(t)) - half + 4800
         if a >= 0 and b <= len(x) and at >= 0:
             g = np.hanning(2 * half)
-            y[at:at + 2 * half] += x[a:b] * g
+            y[at:at + 2 * half] += x[a:b] * g * (1 + .05 * rng.standard_normal())
             w[at:at + 2 * half] += g
         t += step
-    y /= np.maximum(w, 0.6)
-    return y[4800:4800 + int(warp[-1])]
+    return (y / np.maximum(w, .6))[4800:4800 + int(warp[-1])]
 
 
-def cry(raw, start, end, *, ratio, stretch, up=1.08, edge=7.0, drive=2.0, squash=0.4, body=150):
-    """raw[start:end] seconds as a real shout: his own melody lifted, vowels held, throat tight.
+def throat(y, up, edge=2.4, drive=.8, squash=.36, air=.16, body=180):
+    """A tighter, shorter throat by `up`, a brighter voice, breath in it, and a shout's even loudness."""
+    y = resample_poly(y, 100, int(round(100 * up)))
+    y = sosfiltfilt(butter(2, body, "high", fs=SR, output="sos"), y)
+    y = y + (10 ** (edge / 20) - 1) * sosfilt(butter(1, 1100, "high", fs=SR, output="sos"), y)
+    band = [2700 / 2 ** (.5 / 1.3), 2700 * 2 ** (.5 / 1.3)]
+    y = y + (10 ** (3. / 20) - 1) * sosfilt(butter(1, band, "band", fs=SR, output="sos"), y)
+    breath = sosfilt(butter(2, [1400, 7000], "band", fs=SR, output="sos"), np.random.default_rng(5).standard_normal(len(y)))
+    y = y + air * level(y) * breath / breath.std()
+    y /= np.abs(y).max()
+    env = level(y)
+    y *= (np.maximum(env, .05 * env.max()) / env.max()) ** -squash * (env / (env + .012 * env.max()))
+    y = np.tanh(drive * y / np.abs(y).max()) / np.tanh(drive)
+    y = sosfiltfilt(butter(4, 11000, fs=SR, output="sos"), y)
+    return .8 * y / np.abs(y).max()
 
-    ratio and stretch are [(source seconds, factor)].
-    """
-    x = np.asarray(raw[int(start * SR):int(end * SR)], float)
-    fade = np.linspace(0, 1, 240)
-    x[:240] *= fade
-    x[-240:] *= fade[::-1]
-    a, b = np.array(ratio, float).T, np.array(stretch, float).T
-    y = lifted(x, lambda s: float(np.interp(s + start, *a)) / up, lambda s: float(np.interp(s + start, *b)) * up)
-    return louder(y, 0, len(y) / SR, up=up, edge=edge, drive=drive, squash=squash, body=body)
 
-
-# Seconds in the "Fire! Get out! Get out! Terry! I'm in here too!" reading: Terry 4.26 to 4.76,
-# I'm in here 5.28 to 5.84, too 5.94 to 6.35. The lead-in only exists to work him up.
-CALL = (4.20, 4.86)
-REST = (5.20, 6.47)
-LIFT = [(4.2, 1.36), (4.6, 1.46), (4.8, 1.29), (5.28, 1.65), (5.8, 1.72), (6.0, 1.90), (6.35, 1.65)]
-HOLD = [(4.2, 1), (4.36, 1), (4.45, 1.45), (4.70, 1.45), (4.8, 1), (5.95, 1), (6.05, 1.3), (6.3, 1.3), (6.4, 1)]
-READINGS = {
-    "cry1": dict(scale=1.0, edge=7.0, drive=2.0, squash=.40, gap=.26),
-    "cry2": dict(scale=1.0, edge=5.5, drive=1.4, squash=.30, gap=.26),
-    "cry3": dict(scale=.62, edge=7.0, drive=2.0, squash=.40, gap=.26),
-}
+# Seconds in the "Hey! Hey! Terry! I'm in here too!" reading. The lead-in only exists to work him up.
+UP = 1.10
+CALL = dict(span=(3.36, 4.00), seed=3, hz=[(3.42, 300), (3.55, 335), (3.66, 330), (3.74, 385), (3.89, 315)],
+            slow=[(3.42, 1.1), (3.6, 1.1), (3.66, 1.55), (3.86, 1.55), (3.9, 1)])
+REST = dict(span=(4.42, 5.80), seed=8, hz=[(4.49, 300), (4.6, 325), (4.78, 335), (5.0, 375), (5.15, 335), (5.24, 360),
+                                           (5.38, 425), (5.5, 405), (5.64, 300)],
+            slow=[(4.49, 1), (5.24, 1), (5.32, 1.5), (5.6, 1.5), (5.66, 1)])
+PAUSE = .26
 
 
 def reading(key, name, raw):
-    """The two halves of the shout, lifted and closed up to one breath."""
-    assert key == "shout"
-    o = READINGS[name]
-    ratio = [(t, 1 + (r - 1) * o["scale"]) for t, r in LIFT]
-    parts = [cry(raw, a, b, ratio=ratio, stretch=HOLD, edge=o["edge"], drive=o["drive"], squash=o["squash"])
-             for a, b in (CALL, REST)]
-    parts[0] = parts[0] * .97
-    return np.concatenate([parts[0], np.zeros(int(o["gap"] * SR), "f"), parts[1]]).astype("f")
+    """The two halves of the shout, frightened, with room for one breath between them."""
+    assert (key, name) == ("shout", "fright1")
+    out = []
+    for part in (CALL, REST):
+        a, b = part["span"]
+        x = np.array(raw[int(a * SR):int(b * SR)], float)
+        fade = np.linspace(0, 1, HOP)
+        x[:HOP] *= fade
+        x[-HOP:] *= fade[::-1]
+        hz, slow = np.array(part["hz"], float).T, np.array(part["slow"], float).T
+        out.append(throat(frightened(x, lambda s: float(np.interp(s + a, *hz)) / UP,
+                                     lambda s: float(np.interp(s + a, *slow)) * UP, part["seed"]), UP))
+    return np.concatenate([out[0], np.zeros(int(PAUSE * SR)), out[1]]).astype("f")

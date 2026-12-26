@@ -42,13 +42,13 @@ def reflection(session, e, x):
     loud = e["id"] == "shout"
     for lag, pan, drop in ((150, .35, 0), (262, -.4, 3), (431, .2, 6)):
         session.add("atmosphere", sound.filt(x, [260, 5200]), line=e["id"], offset=lag, pan=pan,
-                    db=(-27 if loud else -39) - drop)
+                    db=(-28.5 if loud else -39) - drop)
     if loud:
         rng = np.random.default_rng(410)
         t = sound.clock(.20)
         tail = rng.standard_normal(len(t)) * np.exp(-t * 34)
         wet = np.convolve(sound.filt(x, [320, 3600]), tail)[:len(x) + len(t) - 1]
-        session.add("atmosphere", wet, line=e["id"], offset=500, db=-31)
+        session.add("atmosphere", wet, line=e["id"], offset=500, db=-33)
 
 
 def ducked(session, depth, before=5, after=9):
