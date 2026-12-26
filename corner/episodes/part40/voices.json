@@ -50,10 +50,13 @@
       "reads": [
         "I napped. After.",
         "I napped... After.",
-        "I napped. After."
+        "I napped. After.",
+        "I napped! After.",
+        "I, napped. After.",
+        "I napped. After..."
       ],
-      "pick": 0,
-      "why": "The listener distinguished both words and preferred the opening in this reading. A beat before After."
+      "pick": 3,
+      "why": "A crisper admission, then a half second to think better of it. The listener got both words blind and in both playback orders."
     },
     "post": {
       "gap": 30,
@@ -172,10 +175,14 @@
         "I did it for the red, white and blue. And I'd, goon nineteen more if they asked me to.",
         "I did it for the red, white, and blue. And I'd goon, nineteen more, if they asked me to.",
         "I did it for the red, white and blue. And I would goon nineteen more if they asked me to.",
-        "I did it for the red, white and blue! And I'd goon for nineteen more, if they asked me to."
+        "I did it for the red, white and blue! And I'd goon for nineteen more, if they asked me to.",
+        "I did it for the red, white and blue. And I'd, goon, nineteen more if they asked me to.",
+        "I did it for the red, white and blue! And I'd goon... nineteen more if they asked me to!",
+        "I did it for the red, white and blue. And I'd GOON, nineteen more if they asked me to.",
+        "I did it for the red, white, and blue. And I'd, goon... nineteen more, if they asked me to."
       ],
-      "pick": 3,
-      "why": "A clearer d in both orders against take two. The longer alternatives slowed the payoff."
+      "pick": 7,
+      "why": "The listener and the transcriber both caught I'd goon in this one. The extra stress separates the two n sounds without breaking the rhyme."
     },
     "example": {
       "gap": 21,

@@ -27,7 +27,7 @@
   },
   "shots": [
     {"id":"seal","at":0,"visible":["G"],"camera":"page","set":"hall"},
-    {"id":"introduce","at":"line.duty.start-3","visible":["G"],"camera":"gus","set":"hall"},
+    {"id":"introduce","at":"word.medal.medal-2","visible":["G"],"camera":"gus","set":"hall"},
     {"id":"pad","at":"word.duty.ceremony-6","visible":["G","M"],"camera":"pad","set":"hall","subtitles":"high"},
     {"id":"answer","at":"line.ready.start-6","visible":["M"],"camera":"marv","set":"hall"},
     {"id":"read","at":"line.days.start-4","visible":["G"],"camera":"pagefront","set":"hall"},
