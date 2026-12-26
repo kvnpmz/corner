@@ -144,7 +144,6 @@ uniform float raised;
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
     if(id==60){
         float edge=.973+.318*raised+.027*pos.z-pos.y;
-        if(edge<0.) discard;
         // The high sky is reflected mainly along the upper edge. Below
         // that highlight the uncoated glass lets the warm interior through.
         vec3 cabinColor=texelFetch(coupeView,ivec2(gl_FragCoord.xy),0).rgb;
@@ -184,6 +183,30 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc) {
 """
 
 
+def raised_glass(triangles, height):
+    """Cut the side glass before both the depth and colour passes.
+
+    At four samples the renderer writes depth even where a fragment shader
+    would discard a pixel. The opening above the glass needs no triangles.
+    Keep each crossing in the same winding order as the original window.
+    """
+    if height >= 1:
+        return triangles
+    vertices = []
+    for tri in triangles.reshape(-1,3,12):
+        distance = .973 + .318*height + .027*tri[:,2] - tri[:,1]
+        clip = []
+        for j, point in enumerate(tri):
+            a, b = distance[j-1], distance[j]
+            if (a < 0) != (b < 0):
+                clip.append((a*point-b*tri[j-1])/(a-b))
+            if b >= 0:
+                clip.append(point)
+        for j in range(2,len(clip)):
+            vertices.extend((clip[0],clip[j-1],clip[j]))
+    return np.array(vertices,dtype=np.float32).reshape(-1,12)
+
+
 def stage(width, samples):
     global scope, street, car, pane
     src = "".join((coupe.HERE/name).read_text() for name in ("coupe.glsl", "actors.glsl")) + LIGHT
@@ -195,8 +218,7 @@ def stage(width, samples):
                uniforms=dict(cabin=0,coupeTransmission=0.))
     window = coupe.make(omit=set(coupe.RIG["parts"])-{"glass_L"}).pack()
     window["flat"][:,11] = 60
-    pane = dict(draws=scope.upload(window), bind=dict(coupeView="inside"),
-                uniforms=dict(cabin=0))
+    pane = window["flat"]
     tex = scope.ctx.texture((scope.w,scope.h), 4, dtype="f2")
     scope.atlas["inside"] = tex
     scope.interior = scope.ctx.framebuffer([tex])
@@ -218,8 +240,9 @@ def draw(f, layers, *, readback=None):
     lens = play.lenses[f]
     scene = [street,car,*layers]
     common = dict(time=f/30, raised=blocking.pane(f))
-    if common["raised"] > 0 and "M" in play.cut[f]["visible"]:
+    glass = raised_glass(pane,common["raised"]) if common["raised"] > 0 else ()
+    if len(glass) and "M" in play.cut[f]["visible"]:
         scope.render(scene, lens, common)
         scope.ctx.copy_framebuffer(scope.interior, scope.out)
-        scene.append(pane)
+        scene.append(dict(mesh={"flat":glass}, bind={"coupeView":"inside"}, uniforms={"cabin":0}))
     return scope.render(scene, lens, common, readback=readback)
