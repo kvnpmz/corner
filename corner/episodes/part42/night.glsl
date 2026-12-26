@@ -9,7 +9,12 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
         return mat;
     }
     if(id==34){ c=col*1.34; return -1; }
-    if(id==35){ c*=vec3(.71,.87,1.1); return -1; }
+    if(id==35){ c*=vec3(.64,.81,1.07); return -1; }
+    if(id==36){
+        c=col*vec3(.86,.85,.79)*(.67+.43*abs(sin(pos.x*2.24))+.09*cos(pos.y*12.));
+        return -1;
+    }
+    if(id==37){c=col*.76;return -1;}
     if(id==30){
         float pool=.5+.25*cos(2.46*pos.x-1.4*pos.z)+.25*sin(pos.z*3.4);
         c=(c*mix(vec3(.55,.48,.67),vec3(1.14,.92,.79),pool)+vec3(.08,.052,.096))
@@ -20,7 +25,7 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
         float bounce=max(dot(n,normalize(vec3(-.5,1.,.32))),0.);
         vec3 lamp=vec3(.52,.44,.57)+bounce*vec3(.6,.5,.32);
         if(id==32) lamp+=vec3(.085,.06,.02);
-        if(id==31) lamp*=.67+.15*sin(pos.x*2.+pos.z*2.3);
+        if(id==31) lamp*=.63+.12*sin(pos.x*2.+pos.z*2.3);
         c=c*lamp+vec3(.04,.02,.064);
         return -1;
     }

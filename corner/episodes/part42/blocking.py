@@ -54,18 +54,20 @@ def host(p, f, last):
     if last:
         t = f - when("shot.proud.start")
         rise = ease(t, 2, 15)
-        thumb = hands.spec(p["S"] + seat @ [.272, -.012+.02*sin(t*.18)*rise, .34],
+        thumb = hands.spec(p["S"] + seat @ [.253, .073+.02*sin(t*.18)*rise, .34],
                            seat @ [.90,-.83,-.2], seat @ [-.80,.63,.12], seat @ [0,.04,-1], "fist")
         thumb["thumb"] = A([-42.,-9.,-4.])
         thumb["oppose"] = A(0.)
         left = hands.blend(left, (rise,thumb,[.065,0,.08]))
     else:
         t = f - when("moment.party")
-        right = hands.touching("R", [-2.956, 1.539, .543], [-.84,-.9,-.15],
+        right = hands.touching("R", [-2.954, 1.522, .555], [-.84,-.47,-.88],
                                [.04,-.43,.95], [0,-1,-.45], "cup", "palm")
         point = hands.spec(root + [.73,.497,-.102], [.43,-.9,.15],
                            [1,-.06,-.15], [0,-.78,.33], "point")
         left = hands.blend(left, (ease(t, 5, 22),point,[.045,0,.137]))
+        # Lift the moustache at the corners with the nod.
+    p["proud"] = last
     return hands.repose(p, dict(L=left,R=right))
 
 
