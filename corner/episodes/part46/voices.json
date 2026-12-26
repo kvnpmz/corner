@@ -1,0 +1,189 @@
+{
+  "voices": {},
+  "lines": {
+    "treason": {
+      "at": 23,
+      "direction": "Urgent and confidential. Get through the proposed cover without a breath.",
+      "reads": [
+        "Marv, it's twenty years for treason. Just tell them you were home alone with the door locked and a bottle of lotion.",
+        "Marv, it's twenty years for treason, just tell them you were home alone with the door locked and a bottle of lotion.",
+        "Marv. It's twenty years for treason. Just tell them you were home alone, with the door locked and a bottle of lotion.",
+        "Marv, it's twenty years for treason. Just tell them you were home alone with the door locked, and a bottle of lotion.",
+        {
+          "delivery": "Marv, it's twenty years for treason, just tell them you were home alone with the door locked and a bottle of lotion.",
+          "tag": "treason-1",
+          "repair": "breaths"
+        }
+      ],
+      "pick": 4,
+      "why": "Second delivery with the long silences closed. Both listening orders heard the stakes and found it more urgent."
+    },
+    "no": {
+      "gap": 4,
+      "direction": "Just a correction.",
+      "pick": 0,
+      "why": "Short, dry correction. The first reading gives us all of it in fourteen frames."
+    },
+    "when": {
+      "gap": 5,
+      "direction": "Give me something I can use.",
+      "reads": [
+        "Then where were you Thursday at eight?",
+        "Then where were you, Thursday at eight?"
+      ],
+      "pick": 0,
+      "why": "The continuous question makes the time part of the accusation."
+    },
+    "hotel": {
+      "gap": 6,
+      "direction": "Give the address without hesitation.",
+      "pick": 0,
+      "why": "The place comes out in one beat with no searching."
+    },
+    "room": {
+      "gap": 10,
+      "direction": "He knows. He still has to ask.",
+      "pick": 0,
+      "why": "The climb at the end betrays him before he hears the answer."
+    },
+    "enchanted": {
+      "gap": 6,
+      "direction": "Confide the name like a password.",
+      "pick": 0,
+      "why": "Low and very level, as if he were still at the reception desk."
+    },
+    "discovery": {
+      "gap": 19,
+      "direction": "Private hurt, then genuine surprise.",
+      "reads": [
+        "You son of a bitch. You were at my magic show?",
+        "You son of a bitch... you were at my magic show?",
+        "You son of a bitch, you were at my magic show?"
+      ],
+      "pick": 2,
+      "why": "Just enough catch between the curse and the real question."
+    },
+    "seat": {
+      "gap": 7,
+      "direction": "Quiet pride in a perfect record.",
+      "reads": [
+        "Front row. Every Thursday.",
+        "Front row, every Thursday."
+      ],
+      "pick": 1,
+      "why": "One proud answer gives Gus no way out."
+    },
+    "volunteer": {
+      "gap": 13,
+      "direction": "Remind him gently. Make the oxygen tank sound ordinary.",
+      "reads": [
+        "Remember your volunteer that night? Old man, oxygen tank?",
+        "Remember your volunteer that night, old man, oxygen tank?",
+        "Remember your volunteer that night? Old man. Oxygen tank?",
+        "Remember the old man with the oxygen tank?"
+      ],
+      "pick": 0,
+      "why": "The first listening comparison picked out the volunteer. The pause leaves space for the cut to the car."
+    },
+    "sailor": {
+      "gap": 19,
+      "direction": "Testing his memory.",
+      "pick": 0,
+      "why": "One word for the image to answer. Keeps the low onset."
+    },
+    "me": {
+      "gap": 21,
+      "direction": "No hesitation.",
+      "pick": 0,
+      "why": "Eleven frames. He has absolutely nothing to add."
+    },
+    "nuns": {
+      "gap": 40,
+      "direction": "Both of them?",
+      "pick": 0,
+      "why": "Both words are distinct, with a lift on the second guess."
+    },
+    "mom": {
+      "gap": 23,
+      "direction": "Like explaining a plus one.",
+      "pick": 0,
+      "why": "Ordinary explanation for an extraordinary entrance. Her nod takes the rest of the shot."
+    },
+    "why": {
+      "gap": 43,
+      "direction": "The first of the real questions.",
+      "pick": 0,
+      "why": "Returns to Gus's low register in the sudden quiet."
+    },
+    "choke": {
+      "gap": 4,
+      "direction": "Compassionately repeat his own words to him.",
+      "reads": [
+        "You said you choke if you know somebody in the crowd.",
+        "You said you choke, if you know somebody in the crowd."
+      ],
+      "pick": 0,
+      "why": "The whole reason comes in one breath, without a pause before if."
+    },
+    "tell": {
+      "gap": 9,
+      "direction": "Insist, quietly.",
+      "pick": 0,
+      "why": "No break before them. Keep the question moving toward the promise."
+    },
+    "secret": {
+      "gap": 4,
+      "direction": "Does he really need to ask?",
+      "reads": [
+        "You made me promise nobody at work would find out.",
+        "You made me promise, nobody at work would find out."
+      ],
+      "pick": 0,
+      "why": "The local transcription keeps You in this one. The listener heard would in both."
+    },
+    "twenty": {
+      "gap": 9,
+      "direction": "Test the size of that promise.",
+      "pick": 0,
+      "why": "This has a larger lift than the first question about time. It's personal now."
+    },
+    "promise": {
+      "gap": 8,
+      "direction": "Give the simplest possible answer.",
+      "reads": [
+        "A promise is a promise, Gus.",
+        "A promise is a promise Gus."
+      ],
+      "pick": 0,
+      "why": "The name is separate from the principle, addressed to his friend."
+    },
+    "good": {
+      "gap": 28,
+      "direction": "Abruptly much smaller. Forget the case.",
+      "pick": 0,
+      "why": "Brief enough to seem to slip out by accident."
+    },
+    "rhyme": {
+      "gap": 9,
+      "direction": "Very matter of fact until the turn. Then it is a point of pride.",
+      "reads": [
+        "Any other night, it's me and that lotion till the crack of dawn. Thursday at eight, my buddy's on.",
+        "Any other night it's me and that lotion till the crack of dawn. Thursday at eight? My buddy's on.",
+        "Any other night it's me and that lotion till the crack of dawn, Thursday at eight, my buddy's on."
+      ],
+      "pick": 0,
+      "why": "The listener in both orders preferred the space after dawn and the warmth on buddy."
+    },
+    "record": {
+      "gap": 44,
+      "direction": "Sworn testimony. Take particular care over the time and the name.",
+      "reads": [
+        "For the record, at eight fifteen Thursday evening, I personally pulled a rabbit out of Agent Marv.",
+        "For the record, at eight fifteen Thursday evening I personally pulled a rabbit out of Agent Marv.",
+        "For the record. At eight fifteen Thursday evening, I personally pulled a rabbit out of agent Marv."
+      ],
+      "pick": 1,
+      "why": "All the words including the time transcribe cleanly, and the two rests give Gus time to dictate."
+    }
+  }
+}

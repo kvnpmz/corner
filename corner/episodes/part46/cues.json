@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "title": "Above and Beyond",
+  "end": "line.record.end+24",
+  "actors": {
+    "M": {
+      "sit": [-0.56, 0, 78],
+      "idle": {
+        "style": "calm",
+        "nod": 0.45,
+        "blink": 4.8
+      },
+      "rest": {
+        "bx": 4
+      }
+    },
+    "G": {
+      "sit": [0.56, 0, -78],
+      "idle": "still",
+      "rest": {
+        "bx": 5
+      }
+    },
+    "P": {
+      "sit": [0.286, 1.005, -16],
+      "idle": "still"
+    },
+    "D": {
+      "sit": [-0.13, -1.69, 14],
+      "idle": {
+        "style": "still",
+        "blink": 4.2
+      }
+    }
+  },
+  "cameras": {
+    "button": [-0.069, 1.248, 0.555, 0.046, 0.85, 0.211, 44],
+    "lower": [0.021, 1.139, 0.591, 0.055, 0.85, 0.224, 43],
+    "pair": [0, 1.472, 2.32, 0, 1.072, 0.055, 50.8],
+    "glass": {
+      "from": [-0.656, 1.208, 0.692, 0.188, 1.114, 0.03, 42],
+      "to": [-0.708, 1.205, 0.72, 0.277, 1.155, 0.056, 34],
+      "curve": "ease"
+    },
+    "m": [0.814, 1.257, 0.85, -0.373, 1.212, 0.024, 24.2],
+    "g": [-0.814, 1.244, 0.868, 0.357, 1.216, 0.02, 25],
+    "mc": [0.62, 1.283, 0.55, -0.362, 1.255, 0.02, 22.8],
+    "gc": [-0.62, 1.28, 0.55, 0.365, 1.244, 0.02, 22.8],
+    "mg": [0.679, 1.149, 1.057, -0.305, 1.095, 0.1, 37.6],
+    "gg": [-0.534, 1.254, 0.865, 0.352, 1.171, 0.06, 35.5],
+    "recognition": {
+      "from": [-0.814, 1.244, 0.868, 0.357, 1.216, 0.02, 25],
+      "to": [-0.654, 1.264, 0.576, 0.38, 1.253, 0.015, 24.9],
+      "curve": "ease",
+      "at": "word.enchanted.enchanted",
+      "over": 43
+    },
+    "steps": [0, 1.95, 4.45, 0, 1.545, -1.3, 17.9],
+    "answer": {
+      "from": [0.806, 1.217, 0.822, -0.349, 1.188, 0.05, 26],
+      "to": [0.717, 1.256, 0.683, -0.36, 1.223, 0.037, 24.5],
+      "at": "word.rhyme.dawn",
+      "over": 44,
+      "curve": "ease"
+    },
+    "vow": [-0.74, 1.246, 0.744, 0.293, 1.172, 0.057, 34.5]
+  },
+  "shots": [
+    {"id":"off","at":0,"visible":["G"],"camera":"button","set":"office"},
+    {"id":"plea","at":22,"visible":["G"],"camera":"glass","set":"office"},
+    {"id":"friends","at":"word.treason.just","visible":["M","G"],"camera":"pair","set":"office"},
+    {"id":"alternative","at":"word.treason.alone","visible":["M"],"camera":"mg","set":"office"},
+    {"id":"where","at":"line.when.start-1","visible":["G"],"camera":"gg","set":"office"},
+    {"id":"ramada","at":"line.hotel.start-5","visible":["M"],"camera":"m","set":"office"},
+    {"id":"dread","at":"line.hotel.end-7","visible":["G"],"camera":"recognition","set":"office"},
+    {"id":"regular","at":"line.seat.start-4","visible":["M"],"camera":"m","set":"office"},
+    {"id":"who","at":"line.volunteer.start+1","visible":["G"],"camera":"g","set":"office"},
+    {"id":"tank","at":"line.volunteer.start+40","visible":["D"],"camera":"steps","set":"hotel"},
+    {"id":"recall","at":"shot.tank.start+72","visible":["G"],"camera":"g","set":"office"},
+    {"id":"navy","at":"line.sailor.start+23","visible":["D"],"camera":"steps","set":"hotel"},
+    {"id":"twice","at":"shot.navy.start+72","visible":["G"],"camera":"gc","set":"office"},
+    {"id":"sisters","at":"line.nuns.start+35","visible":["D","P"],"camera":"steps","set":"hotel"},
+    {"id":"silence","at":"shot.sisters.start+72","visible":["M","G"],"camera":"pair","set":"office"},
+    {"id":"reason","at":"line.why.start-4","visible":["M"],"camera":"m","set":"office"},
+    {"id":"audience","at":"word.choke.choke+2","visible":["G"],"camera":"g","set":"office"},
+    {"id":"secret","at":"line.secret.start-4","visible":["M"],"camera":"mc","set":"office"},
+    {"id":"years","at":"word.secret.work","visible":["G"],"camera":"gg","set":"office"},
+    {"id":"oath","at":"line.promise.start-3","visible":["M"],"camera":"m","set":"office"},
+    {"id":"small","at":"line.promise.end-8","visible":["G"],"camera":"gc","set":"office"},
+    {"id":"night","at":"line.rhyme.start-3","visible":["M"],"camera":"answer","set":"office"},
+    {"id":"decision","at":"word.rhyme.buddys","visible":["G"],"camera":"g","set":"office"},
+    {"id":"on","at":"moment.on-11","visible":["G"],"camera":"lower","set":"office"},
+    {"id":"sworn","at":"line.record.start-1","visible":["G"],"camera":"vow","set":"office"},
+    {"id":"witness","at":"word.record.personally","visible":["M"],"camera":"m","set":"office"},
+    {"id":"partner","at":"word.record.out","visible":["M","G"],"camera":"pair","set":"office"}
+  ],
+  "actions": [
+    ["red","G","look",0,{"to":"switch","manner":"turn","already":true}],
+    ["uneasy","M","look",0,{"to":"G","manner":"turn","already":true}],
+    ["private","G","look",21,{"to":"M","manner":"snap","head":12}],
+    ["worried","G","feel",23,{"mood":"worry","over":13,"strength":0.66,"values":{}}],
+    ["close","G","lean","word.treason.years",{"values":{"bx":9},"rise":30,"hold":45,"fall":39}],
+    ["understand","M","look","word.treason.just",{"to":"switch","manner":"sidelong","head":14,"share":0.62}],
+    ["refuse","M","look","word.treason.locked",{"to":"G","manner":"turn"}],
+    ["picture","M","feel","word.treason.lotion",{"mood":"doubt","over":17,"strength":0.63,"values":{}}],
+    ["never","M","phrase","line.no.start",{"channels":"yaw","keys":[[-10,0],[-4,-5],[4,4],[11,-2],[18,0]]}],
+    ["matter","M","feel","line.when.end",{"mood":"neutral","over":24,"strength":1,"values":{}}],
+    ["impatient","G","feel","line.when.start+11",{"mood":"glare","over":12,"strength":0.71,"values":{}}],
+    ["time","G","nod","word.when.eight",{"strength":0.49}],
+    ["recognize","G","feel","line.hotel.end+6",{"mood":"alarm","over":9,"strength":0.58,"values":{}}],
+    ["breath","G","blink","line.room.start+4",{"width":2.2}],
+    ["avoid","G","look","line.room.end",{"to":"case","manner":"sidelong","share":0.54}],
+    ["caught","G","look","line.enchanted.end-4",{"to":"M","manner":"snap"}],
+    ["sure","G","feel","line.enchanted.end+8",{"mood":"affront","over":13,"strength":0.69,"values":{}}],
+    ["deny","G","almost","line.enchanted.end+4",{"strength":0.29,"rise":4,"fall":10}],
+    ["low","G","feel","word.discovery.bitch",{"mood":"strain","over":15,"strength":0.68,"values":{}}],
+    ["question","G","feel","word.discovery.my",{"mood":"doubt","over":17,"strength":0.69,"values":{}}],
+    ["you","G","lean","word.discovery.magic",{"values":{"bx":8},"rise":18,"hold":10,"fall":24}],
+    ["best","M","feel","line.seat.start+8",{"mood":"proud","over":18,"strength":0.66,"values":{}}],
+    ["every","M","nod","word.seat.every+4",{"strength":0.51}],
+    ["missing","G","feel","word.volunteer.volunteer+10",{"mood":"worry","over":11,"strength":0.73,"values":{}}],
+    ["blinks","G","blink","shot.recall.start+6",{"width":2.5}],
+    ["count","G","feel","shot.twice.start+11",{"mood":"quizzical","over":13,"strength":0.7,"values":{}}],
+    ["tankup","D","place","shot.tank.start+24",{"stand":true,"over":23}],
+    ["tanklift","D","phrase","shot.tank.start+23",{"channels":"pitch","keys":[[-15,7],[-5,1],[0,-7],[9,-1],[19,-4],[43,-1]]}],
+    ["tankturn","D","phrase","shot.tank.start+31",{"channels":"yaw gazeX","keys":[[-19,-10,0],[-11,-8,9],[0,9,4],[14,9,-7],[30,1,0],[39,0,0]]}],
+    ["tankhappy","D","feel","shot.tank.start+37",{"mood":"warm","over":14,"strength":0.75,"values":{}}],
+    ["navyseat","D","place","shot.navy.start",{"sit":[-0.13,-1.69,14]}],
+    ["navyup","D","place","shot.navy.start+24",{"stand":true,"over":23}],
+    ["navylift","D","phrase","shot.navy.start+23",{"channels":"pitch","keys":[[-15,7],[-5,1],[0,-7],[9,-1],[19,-4],[43,-1]]}],
+    ["navyturn","D","phrase","shot.navy.start+31",{"channels":"yaw gazeX","keys":[[-19,-10,0],[-11,-8,9],[0,9,4],[14,9,-7],[30,1,0],[39,0,0]]}],
+    ["navyhappy","D","feel","shot.navy.start+37",{"mood":"proud","over":14,"strength":0.75,"values":{}}],
+    ["sistersseat","D","place","shot.sisters.start",{"sit":[-0.368,-1.69,14]}],
+    ["sistersup","D","place","shot.sisters.start+24",{"stand":true,"over":23}],
+    ["sisterslift","D","phrase","shot.sisters.start+23",{"channels":"pitch","keys":[[-15,7],[-5,1],[0,-7],[9,-1],[19,-4],[43,-1]]}],
+    ["sistersturn","D","phrase","shot.sisters.start+31",{"channels":"yaw gazeX","keys":[[-19,-10,0],[-11,-8,9],[0,9,4],[14,9,-7],[30,1,0],[39,0,0]]}],
+    ["sistershappy","D","feel","shot.sisters.start+37",{"mood":"grin","over":14,"strength":0.75,"values":{}}],
+    ["passenger","P","place","shot.sisters.start+43",{"stand":true,"over":24}],
+    ["family","P","feel","shot.sisters.start+44",{"mood":"warm","over":15,"strength":0.78,"values":{}}],
+    ["nod","P","phrase","shot.sisters.start+56",{"channels":"pitch","keys":[[-16,0],[-9,-5],[0,9],[11,-1],[15,0]]}],
+    ["company","M","look","shot.silence.start-10",{"to":"G","manner":"turn","already":true}],
+    ["home","M","feel","shot.silence.start-5",{"mood":"warm","over":12,"strength":0.36,"values":{}}],
+    ["digest","G","feel","shot.silence.start-2",{"mood":"neutral","over":20,"strength":1,"values":{}}],
+    ["three","G","blink","shot.silence.start+13",{"width":3.1}],
+    ["asking","G","feel","line.why.start+10",{"mood":"doubt","over":17,"strength":0.47,"values":{}}],
+    ["explain","M","feel","line.why.end",{"mood":"neutral","over":18,"strength":1,"values":{"smile":0.05,"brow":0.21,"tilt":-3}}],
+    ["careful","M","lean","word.choke.choke",{"values":{"bx":4},"rise":19,"hold":18,"fall":22}],
+    ["known","G","feel","word.choke.somebody+12",{"mood":"hurt","over":18,"strength":0.55,"values":{}}],
+    ["privateagain","G","look","line.choke.end-9",{"to":"M.mouth","manner":"eyes"}],
+    ["tellhim","G","look","line.tell.start+6",{"to":"M","manner":"turn"}],
+    ["need","G","feel","line.tell.start+12",{"mood":"worry","over":11,"strength":0.65,"values":{}}],
+    ["solemn","M","feel","word.secret.promise",{"mood":"neutral","over":13,"strength":1,"values":{"brow":-0.18,"smile":-0.3,"pitch":1}}],
+    ["understandhim","G","feel","line.secret.end+5",{"mood":"alarm","over":20,"strength":0.65,"values":{}}],
+    ["twenty","G","lean","word.twenty.years",{"values":{"bx":9},"rise":15,"hold":16,"fall":33}],
+    ["word","M","nod","word.promise.promise.2+1",{"strength":0.72,"rise":8,"fall":11}],
+    ["loyal","M","feel","line.promise.end",{"mood":"warm","over":17,"strength":0.53,"values":{}}],
+    ["down","G","look","line.promise.end-1",{"to":"case","manner":"turn","head":13,"share":0.59}],
+    ["weigh","G","feel","line.promise.end+12",{"mood":"hurt","over":14,"strength":0.57,"values":{}}],
+    ["swallow","G","blink","line.promise.end+9",{"width":2.7}],
+    ["brave","G","look","line.good.start-3",{"to":"M","manner":"turn","head":14}],
+    ["hope","G","feel","word.good.any",{"mood":"worry","over":19,"strength":0.87,"values":{"tilt":-2}}],
+    ["casual","M","feel","line.rhyme.start+4",{"mood":"amused","over":14,"strength":0.39,"values":{}}],
+    ["me","M","lean","word.rhyme.lotion",{"values":{"bx":5},"rise":18,"hold":20,"fall":25}],
+    ["dawn","M","feel","word.rhyme.dawn+15",{"mood":"proud","over":25,"strength":0.74,"values":{}}],
+    ["now","M","blink","word.rhyme.dawn+12",{"width":2.5}],
+    ["buddy","M","nod","word.rhyme.buddys+3",{"strength":0.64}],
+    ["receive","G","feel","word.rhyme.buddys+9",{"mood":"warm","over":16,"strength":0.37,"values":{}}],
+    ["choose","G","look","line.rhyme.end+1",{"to":"switch","manner":"turn","share":0.72,"head":13,"eyes":5,"lag":5}],
+    ["decide","G","feel","line.rhyme.end+16",{"mood":"neutral","over":14,"strength":1,"values":{}}],
+    ["reach","G","lean","moment.on-3",{"values":{"bx":8},"rise":15,"hold":15,"fall":27}],
+    ["speak","G","look","line.record.start+19",{"to":"M","manner":"slow"}],
+    ["swear","G","feel","word.record.eight",{"mood":"neutral","over":19,"strength":1,"values":{"brow":-0.3,"smile":-0.16}}],
+    ["proof","M","look","moment.on-5",{"to":"switch","manner":"turn"}],
+    ["shock","M","feel","moment.on+14",{"mood":"alarm","over":10,"strength":0.47,"values":{}}],
+    ["trust","M","look","line.record.start+32",{"to":"G","manner":"turn"}],
+    ["joy","M","feel","word.record.pulled+8",{"mood":"warm","over":28,"strength":1.05,"values":{}}],
+    ["beam","M","feel","word.record.marv+6",{"mood":"grin","over":19,"strength":1.22,"values":{}}],
+    ["thanks","M","nod","line.record.end+9",{"rise":8,"fall":12,"strength":0.84}]
+  ],
+  "moments": {"off":12,"on":"line.record.start-13"},
+  "marks": {"switch":[0.077,0.87,0.268],"case":[0.172,0.77,-0.243]},
+  "subtitles": {
+    "treason": [
+      "Marv, it's twenty years for treason.",
+      "Just tell them you were home alone",
+      "with the door locked",
+      "and a bottle of lotion."
+    ],
+    "discovery": [
+      "You son of a bitch.",
+      "You were at my magic show?"
+    ],
+    "seat": [
+      "Front row.",
+      "Every Thursday."
+    ],
+    "volunteer": [
+      "Remember your volunteer that night?",
+      "Old man, oxygen tank?"
+    ],
+    "rhyme": [
+      "Any other night,",
+      "it's me and that lotion",
+      "till the crack of dawn.",
+      "Thursday at eight,",
+      "my buddy's on."
+    ],
+    "record": [
+      "For the record,",
+      "at eight fifteen Thursday evening,",
+      "I personally pulled a rabbit",
+      "out of Agent Marv."
+    ]
+  }
+}
