@@ -44,6 +44,9 @@ def design(s):
         foot(f,-26.9-i*.6)
     bang=when("moment.report")
     s.fx("cloth",bang-46,db=-41)
+    t=sound.clock(.066)
+    tick=np.exp(-122*t)*(air(t,1700,4300)+np.sin(TAU*2260*t))
+    s.add("foley",tick,frame=bang-30,db=-39,fade=.001)
     s.fx("cloth",bang-21,db=-37)
     s.fx("knock",bang-14,db=-37,seconds=.091)
     cue=sound.raw(marv_pistol.SOUND).copy()
@@ -62,6 +65,11 @@ def design(s):
     s.fx("cloth","shot.rescue.start+17",db=-31)
     s.fx("knock","shot.rescue.start+23",seconds=.15,db=-32)
     key,fire,relief,road=[when("moment.key"),when("moment.catch"),when("shot.rescue.start"),when("moment.leave")]
+    # The passenger door shuts on the cut, before the ignition catches.
+    t=sound.clock(.323)
+    thump=(air(t,56,162)+.52*air(t,325,700))*np.exp(-21*t)
+    s.add("foley",thump,frame=key-14,db=-28,pan=-.2,fade=.004)
+    s.fx("knock",key-12,seconds=.116,db=-29,pan=-.23)
     for frame,db,hz in [(key-4,-29,1807),(key,-27,983),(key+1,-32,2902),(key+13,-33,1599)]:
         t=sound.clock(.092)
         snap=(air(t,734,5261)+np.sin(TAU*hz*t)+.8*np.sin(TAU*hz*1.546*t))*np.exp(-69*t)

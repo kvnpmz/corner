@@ -5,7 +5,8 @@ from pink_coupe.cabin import FLOOR as FOOTWELL
 import numpy as np
 from directions import when
 
-HIDDEN={"steps":"The turn from the car toward the house, back to camera.",
+HIDDEN={"watch":"The watch dial and the edge of the sleeve.",
+        "steps":"The turn from the car toward the house, back to camera.",
         "shoe":"Watch the second foot touch down.",
         "dirt":"The muzzle and empty earth fill the frame.",
         "nothing":"Seen from behind so we wait at the closed door with them.",
@@ -27,6 +28,11 @@ def check(play):
         assert (lines[name]["speaker"],lines[name]["text"])==(actor,text)
     assert set(e["speaker"] for e in play.events)==set("MG")
     assert 1500<=play.N<=1800
+    for name,side,bid in [("one","L","first"),("two","R","second")]:
+        step=when("moment."+name)
+        assert 0<lines[bid]["start"]-step<=5
+        foot=lambda f:play.pose("M",f)["P"]["foot."+side][1]
+        assert foot(step-9)>foot(step)+.025
     report=when("moment.report")
     assert play.cut[report]["id"]=="dirt"
     assert all("M" not in shot["visible"] for shot in play.shots if shot["set"]=="yard")
@@ -56,3 +62,43 @@ def check_stems(events,stems):
     assert np.std(stems["music"][start:])>.01
     bang=when("moment.report")*1600
     assert np.std(stems["foley"][bang:bang+8000])>.02
+
+
+# In the two long shots both 80-pixel eye sample boxes cover both eyes.
+# Measure the encoded contrast in the wide frame and validate each eye's
+# colour separately under the same light from the same point in space.
+WIDE={"earlier":"A","away":"G"}
+
+
+def check_eyes(key,opened):
+    assert len(opened)>=6, (key,len(opened))
+    red,blue,contrast,left,right=np.median(opened,axis=0)
+    if key in WIDE:
+        assert contrast>20 and np.percentile(opened[:,2],10)>16,(key,contrast)
+    else:
+        assert red>2 and min(left,right)>15,(key,red,left,right)
+
+
+def review(play,movie,reports):
+    import screening,staging,paint
+    from ensemble import men
+    from PIL import Image
+    for k in "MG":
+        assert np.array_equal(men.PLAIN["eye"+k],np.asarray(paint.eyes(k).convert("RGB")))
+    for key,actor in WIDE.items():
+        rows=reports["eyes"]["measurements"][key]
+        samples=[r[0] for r in rows if r[1]<.15]
+        zoom=[]
+        for i in np.linspace(0,len(samples)-1,9,dtype=int):
+            f=samples[i]
+            eye=play.lenses[f][0]
+            face=screening.landmarks(actor,f,play.pose(actor,f))
+            left,right=screening.sockets(play.lenses[f],face)
+            assert abs(left[0]-right[0])<80,(key,f,left,right)
+            aim=face["centre"]
+            angle=float(np.rad2deg(2*np.arctan(.213/np.linalg.norm(eye-aim))))
+            lens=(eye,aim,angle)
+            detail=Image.fromarray(staging.draw(f,play.prepare(f),lens=lens))
+            zoom.append([f,*screening.eyes(detail,lens,face)[1]])
+        # The standard bilateral colour test, now on non-overlapping sockets.
+        screening.eye_stats({key:zoom},object())

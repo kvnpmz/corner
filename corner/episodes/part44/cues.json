@@ -83,15 +83,7 @@
     }
   },
   "cameras": {
-    "arrival": [
-      1.25,
-      1.31,
-      3.118,
-      1.361,
-      1.122,
-      -1.08,
-      42
-    ],
+    "arrival": "python",
     "gus": [
       1.37,
       1.191,
@@ -147,13 +139,13 @@
       54
     ],
     "bank": [
-      0.197,
-      1.972,
-      2.412,
-      1.298,
-      0.785,
-      1.267,
-      63
+      0.58,
+      1.995,
+      0.884,
+      1.325,
+      0.79,
+      1.255,
+      74
     ],
     "wait": [
       0.08,
@@ -221,6 +213,15 @@
       0.285,
       -0.36,
       38
+    ],
+    "time": [
+      -0.303,
+      1.71,
+      0.834,
+      -0.451,
+      1.367,
+      0.724,
+      46
     ]
   },
   "shots": [
@@ -245,7 +246,8 @@
     {"id":"delay","at":"word.four.four+3","camera":"marv","visible":["M"],"set":"street","action":"Their scheduling problem","subtitles":1000},
     {"id":"warning","at":"line.warning.start-3","camera":"money","visible":["G"],"set":"street","action":"A warning","subtitles":1000},
     {"id":"earlier","at":"line.warning.end-15","camera":"door","visible":["A","B"],"set":"yard","action":"Check the time, raise the pistol","subtitles":"high"},
-    {"id":"dirt","at":"moment.report-12","camera":"bank","visible":["B"],"set":"yard","action":"Into the bare bank","subtitles":1000},
+    {"id":"watch","at":"moment.report-38","camera":"time","visible":["A"],"set":"yard","action":"Six minutes to noon"},
+    {"id":"dirt","at":"moment.report-17","camera":"bank","visible":["B"],"set":"yard","action":"Into the bare bank","subtitles":1000},
     {"id":"nothing","at":"moment.report+17","camera":"wait","visible":["A","B"],"set":"yard","action":"The door does not move","subtitles":1000},
     {"id":"scared","at":"line.scared.start-5","camera":"marv","visible":["M"],"set":"street","action":"Straight face","subtitles":1000},
     {"id":"hope","at":"line.really.start-5","camera":"money","visible":["G"],"set":"street","action":"Really?","subtitles":1000},
@@ -255,7 +257,7 @@
     {"id":"enough","at":"line.good.start-2","camera":"money","visible":["G"],"set":"street","action":"Take the money","subtitles":1000},
     {"id":"repeat","at":"line.again.start-5","camera":"tight","visible":["M"],"set":"street","action":"A second instruction","subtitles":1000},
     {"id":"reach","at":"line.again.end-2","camera":"speaker","visible":["G","M"],"set":"street","action":"Gus extends the handset","subtitles":1000},
-    {"id":"terms","at":"line.noon.start-1","camera":"rhyme","visible":["M","G"],"set":"street","action":"He names his price","subtitles":1040},
+    {"id":"terms","at":"line.noon.start-1","camera":"rhyme","visible":["M","G"],"set":"street","action":"He names his price","subtitles":1020},
     {"id":"listen","at":"line.noon.end+2","camera":"gus","visible":["G"],"set":"street","action":"Back to his ear to hear the condition","subtitles":1000},
     {"id":"ignition","at":"line.start.end+3","camera":"key","visible":["G"],"set":"street","action":"Turn the ignition key","subtitles":1000},
     {"id":"rescue","at":"moment.catch+5","camera":"relief","visible":["A","B"],"set":"yard","action":"They are the ones who got away","subtitles":1000},
@@ -267,7 +269,7 @@
     ["freeface","M","look",0,{"to":[3,3],"manner":"turn","already":true}],
     ["pride","M","feel",0,{"mood":"proud","strength":0.84,"over":0}],
     ["call","G","look",0,{"to":[44,15],"manner":"turn","already":true}],
-    ["glance","M","look",32,{"to":[-21,-7],"manner":"turn"}],
+    ["glance","M","look",29,{"to":[-21,-7],"manner":"turn"}],
     ["see","M","look",67,{"to":[-5,-25],"manner":"turn"}],
     ["object","M","feel",77,{"mood":"affront","strength":0.88,"over":10}],
     ["calm","G","feel",0,{"mood":"neutral","strength":0.6,"over":0}],
@@ -285,7 +287,7 @@
     ["pivot","M","walk","line.oh.end+21",{"face":-187,"over":21}],
     ["home","M","look","line.oh.end+21",{"to":[0,0],"manner":"turn"}],
     ["auction","M","walk","line.oh.end+99",{"to":[1.59,-0.86],"face":-187,"gait":"stroll","over":77}],
-    ["watch","G","look","line.oh.end+14",{"to":[51,14],"manner":"slow"}],
+    ["follow","G","look","line.oh.end+14",{"to":[51,14],"manner":"slow"}],
     ["track","G","look","line.first.start+3",{"to":[63,10],"manner":"slow"}],
     ["return","M","place","shot.question.start",{"stand":[1.46,0.21,-104]}],
     ["puzzle","G","look","line.inside.start-7",{"to":[43,18],"manner":"snap"}],

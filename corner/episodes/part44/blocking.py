@@ -14,7 +14,18 @@ def distance(f):
     return 1.42*t*t
 
 
+def arrival(frame):
+    # The door stays behind him. Start wide enough to catch the wing mirror,
+    # then hold his proud face just as he notices who's waiting for him.
+    u=ease(frame,1,28)
+    depth=-3.07+.052*frame
+    aim=A([1.52-.0068*frame+.327*u+.048*ease(frame,31,52),1.23+.399*u,depth])
+    return A([1.036,1.373,.804]),aim,44-24*u
+
+
 def camera(frame,shot):
+    if shot["id"]=="free":
+        return arrival(frame)
     travel=distance(frame)
     return A([.43,1.46,5.77+.32*travel]),A([0,.963,travel]),34
 

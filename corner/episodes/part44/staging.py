@@ -115,18 +115,27 @@ def at_door(k,p,f):
 
 
 def watch(m,p):
+    # Leather over the cuff. Orient the dial toward his eyes, with noon
+    # at the far edge. The minute hand is only six marks short.
     w=p["P"]["wrist.L"]
     axis=p["P"]["lowerarm01.L"]-w
     axis/=np.linalg.norm(axis)
-    out=np.cross(axis,[0,0,1])
+    out=-hands.hand_axes(p,"L")[1]
+    out-=axis*(out@axis)
     out/=np.linalg.norm(out)
     turn=np.column_stack([axis,out,np.cross(axis,out)])
-    with m.at(w+.025*axis,turn):
-        m.tube([[-.016,0,0],[.016,0,0]],.046,"2a1920","grain",12,spec=63)
-        for y,r,c in [(.041,.036,"d19f5f"),(.049,.029,"fff2be")]:
-            m.tube([[0,y,0],[0,y+.009,0]],r,c,"metal",12,spec=63)
-        for x,z in [(.011,.009),(-.006,.021)]:
-            m.tube([[0,.059,0],[x,.059,z]],.0023,"241c27","metal",5,spec=63)
+    with m.at(w+.011*axis,turn):
+        m.tube([[-.019,0,0],[.019,0,0]],.052,"322127","grain",14,spec=63)
+        for y,r,c in [(.048,.042,"b6793b"),(.055,.038,"ffd28a"),(.059,.034,"fae8be")]:
+            m.tube([[0,y,0],[0,y+.005,0]],r,c,"metal",24,spec=63)
+        for i in range(12):
+            with m.at([0,.065,0],ry(-30*i)):
+                m.box([0,0,-.027],[.003,.0016,.008 if i%3==0 else .004],"291823","metal",6,63)
+        for x,z,r in [(-.014,-.019,.002),(-.0018,-.016,.0025)]:
+            m.tube([[0,.067,0],[x,.067,z]],r,"251a26","metal",6,spec=63)
+        with m.at([0,.068,0],ry(110-6*ease(p["frame"],when("moment.report")-31,when("moment.report")-28))):
+            m.box([0,0,-.012],[.0013,.001,.026],"bb321e","metal",5,63)
+        m.ball([0,.069,0],.003,"bd4330","metal",6,spec=63)
 
 
 def shower(m,t):
@@ -169,7 +178,7 @@ def pose(k,f):
     if k in "AB":
         return at_door(k,p,f)
     if shot=="away" or (shot=="ignition" and k=="M"):
-        return fittings.in_car(p,driver=k=="G")
+        return fittings.in_car(p,driver=k=="G",pos=A([0.,0.,blocking.distance(f)]))
     if k=="G":
         feet={side:([x,cabin.FLOOR+perform.ANKLE,z],ry(s*4),rx(-90))
               for s,side,x,z in [(1,"L",.471,.534),(-1,"R",.232,.586)]}
@@ -202,10 +211,6 @@ def prepare(f,batch_type=Mesh):
     for k in shot["visible"]:
         p,m=play.person(k,f,batch_type)
         layer=actor(k,p,m)
-        if travel:
-            for v in layer["mesh"].values():
-                v[:,2]+=travel
-            layer["uniforms"]["anchor"]=p["S"]+[0,0,travel]
         if k=="M":
             layer["uniforms"]["feet"]=tuple(p["P"]["root"][[0,2]]) if not p["sit"] else (12.,12.)
         layers.append(layer)
@@ -228,12 +233,12 @@ def prepare(f,batch_type=Mesh):
     return layers
 
 
-def draw(f,layers,*,readback=None):
+def draw(f,layers,*,readback=None,lens=None):
     shot=play.cut[f]
     draws=fixed[shot["set"]]
     if shot["set"]=="street" and shot["id"]!="away":
         draws=draws+fixed["car"]
     feet=next((d["uniforms"]["feet"] for d in layers if "feet" in d.get("uniforms",{})),(12.,12.))
     common=dict(time=f/30,drive=blocking.distance(f),feet=feet,coupeTransmission=0.)
-    return scope.render([dict(draws=draws,uniforms=dict(cabin=0)),*layers],play.lenses[f],
+    return scope.render([dict(draws=draws,uniforms=dict(cabin=0)),*layers],lens if lens is not None else play.lenses[f],
                         common,clear=(.54,.71,.83),readback=readback)
