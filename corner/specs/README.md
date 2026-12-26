@@ -2,7 +2,7 @@
 
 **Keep the production pipeline and improve it in small, verified steps.** The strongest reasons are the explicit scene clock, replaceable episode hooks, independent checks and recovery of an exact approved movie. The [findings](findings.md) include the D7–D11 stabilization results for cue timing, placement, word inspection, the action catalogue and sampling limits.
 
-The [change and test record](evidence.md) covers the review through `7230f8a` and the subsequent D7–D11 regression checks. The existing [owner contract](../CONTRACT.md) and the owner's current instructions remain authoritative.
+The [change and test record](evidence.md) covers the review through `0657520` and the subsequent D7–D11 regression checks. The existing [owner contract](../CONTRACT.md) and the owner's current instructions remain authoritative.
 
 ## Where to start
 

@@ -308,18 +308,18 @@ Mostly. The numbers are those of the ranked list in `AUDIT-22-25.md`.
 
 | # | Recommendation | In place? | What Parts 26 to 28 show |
 |---|---|---|---|
-| 1 | Turn the speech check's marks into a listening list | Yes. `corner listen`, `e3dfec6`, the timed clips of `79d163f`, and the packet's "Lines to listen to" | 52, 52 and 29 listening commands, and no speech note in any film |
+| 1 | Turn the speech check's marks into a listening list | Yes. `corner listen`, `fbe0421`, the timed clips of `82744cc`, and the packet's "Lines to listen to" | 52, 52 and 29 listening commands, and no speech note in any film |
 | 2 | Stop the films competing for the laptop | No. No queue or limit, and the deep video check is still flaky | 588 s for three candidates at once against 268 s. One FlakyFailure. The process limit errors did not come back |
-| 3 | Have Claude read less and keep later rounds in one chat | Not tested, no Claude film. `corner status N --resume` exists, `ade5c4f` | The Codex agents ran it 11, 10 and 4 times and still read the brief and contract again after compactions |
-| 4 | Run the late checks before the full render | Yes. `a5506dd`, `731ed2d`, `ec91842` | No candidate failed after a render. Failure lines name the real cause |
+| 3 | Have Claude read less and keep later rounds in one chat | Not tested, no Claude film. `corner status N --resume` exists, `168b394` | The Codex agents ran it 11, 10 and 4 times and still read the brief and contract again after compactions |
+| 4 | Run the late checks before the full render | Yes. `e8498a5`, `a4f4a9a`, `486f482` | No candidate failed after a render. Failure lines name the real cause |
 | 5 | Check once, and give small notes a short path | Half. A candidate checks itself and reuses 5 of 12 steps inside one build. No reuse between builds and no short path | No repeat verification. A one-character fix still took 8.2 min |
-| 6 | Commit before the final prep | Yes. `121f163` | `prepare` commits the episode itself. No re-render at release |
-| 7 | Fix git ownership and keep the laptop awake | Yes for git, `ec91842`. The laptop did not sleep | No check failed on ownership. Part 26 still typed `safe.directory` 8 times from habit |
+| 6 | Commit before the final prep | Yes. `14cf7e0` | `prepare` commits the episode itself. No re-render at release |
+| 7 | Fix git ownership and keep the laptop awake | Yes for git, `486f482`. The laptop did not sleep | No check failed on ownership. Part 26 still typed `safe.directory` 8 times from habit |
 | 8 | Wait in the same step that starts a command | Half. Jobs detach and can be re-joined, and `DIRECTING.md` line 42 says there is no need to poll | The agents look in more often than before. No single wait passed 65 s |
-| 9 | Give every preview a contact sheet and a motion summary | Yes. `b48642b` | Rehearsal sheets were used. The agents still wrote 51, 53 and 25 helpers, and Part 26 its own sheet tool |
+| 9 | Give every preview a contact sheet and a motion summary | Yes. `4610c7e` | Rehearsal sheets were used. The agents still wrote 51, 53 and 25 helpers, and Part 26 its own sheet tool |
 | 10 | Say in the brief what you want for music and strain | Half. The planner asks only if you mention music | Parts 26 and 27 had no music in the brief, and both drew a music note |
-| 11 | Let `corner metrics` read Claude sessions and use Codex's clock | Yes. `9ea8887`, `ba43b35` | Totals match the rollouts. Discovery is wrong for Part 26 and the poll count depends on a helper's name |
-| 12 | Fix the stale help text | Yes. `6eb22d0` | The old board path is gone from the help. CLI source reads fell to 4 and 2 in Parts 26 and 28 |
+| 11 | Let `corner metrics` read Claude sessions and use Codex's clock | Yes. `9a8ff11`, `2befd9b` | Totals match the rollouts. Discovery is wrong for Part 26 and the poll count depends on a helper's name |
+| 12 | Fix the stale help text | Yes. `4ffcb03` | The old board path is gone from the help. CLI source reads fell to 4 and 2 in Parts 26 and 28 |
 
 ### Overlap costs
 
@@ -353,8 +353,8 @@ So one old sink went, the rest shrank, and three took the lead: notes about the 
 3. **Thinking is not comparable with the earlier audits.** It is 72 to 76% here against 44 to 54% because the agents step through their builds instead of blocking on them. Compare the minutes with a build running, 36.2, 49.0 and 21.9.
 4. **The "What filled the conversation" totals in `AUDIT-22-25.md` cannot be reproduced.** It prints 24.5M, 28.0M and 35.6M for Parts 22 to 24. The same definition gives me 26.4M, 39.2M and 52.7M. The other checks match that audit exactly: steps, tool calls, images, tokens, thinking minutes, the step-length table, and Part 24's 1,116 tokens per image. So the table above uses my numbers for both sets.
 5. **Goose's usage ledger.** Its input column is still only the uncached part: 793,477, 724,722 and 373,504, exactly the rollouts' uncached input. Its output is 6 to 10% under. Its running totals, 57.9M, 78.9M and 38.6M, are now within 1.3% of the rollouts. Its cost estimates are $15.12, $15.68 and $9.08, and I did not check how they are priced.
-6. **Part 27's archived brief is the rewritten one.** The archive holds "Sunday Dinner", 4,953 bytes. The brief the film was started from, "When I Nod", 6,649 bytes, is only in git, at `7f4bda3`.
-7. **The length rule arrived mid-production.** Commits `d526f9e` at 11:10, `658b2a7` at 11:17 and `c866e1b` at 11:29, the last titled "Activate the 50–60 second Corner runtime checks after both candidate builds". Parts 26 and 27 were ready at 11:13 and 11:25 with 47.6 and 49.9 s.
+6. **Part 27's archived brief is the rewritten one.** The archive holds "Sunday Dinner", 4,953 bytes. The brief the film was started from, "When I Nod", 6,649 bytes, is only in git, at `80979e0`.
+7. **The length rule arrived mid-production.** Commits `cc05897` at 11:10, `0fc68b2` at 11:17 and `9b7e431` at 11:29, the last titled "Activate the 50–60 second Corner runtime checks after both candidate builds". Parts 26 and 27 were ready at 11:13 and 11:25 with 47.6 and 49.9 s.
 8. **The flaky failure does not name its test.** The log says only "FlakyFailure Hypothesis generated(value=216) produces unreliable results". The harness in `tools/video_check.py` is already derandomized, so the instability is in what the test renders. Part 27's agent reproduced a differing pixel at the edge of a white shirt in the 180 pixel preview, while full-size renders of the same frames matched.
 9. **Check reuse exists and is switched off.** `corner verify --changed` reuses a check whose declared inputs match, but builds never pass it, and `verify-inputs.toml` is empty in all three episodes.
 10. **A size check counts saved cuts.** Part 27's agent reported that the source-size check counted 4,223 lines from saved workprints toward the episode's limit. I did not verify this.

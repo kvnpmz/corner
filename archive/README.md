@@ -46,7 +46,7 @@ Worth a look when you wonder how something was worked out.
 | [tmp-2026-12-09](tmp-2026-12-09/) | studies of faces, cars and imported models, and tutorials with their transcripts |
 | [tmp-2026-12-05](tmp-2026-12-05/) | a character study, two studies of the PlayStation 2 look, a video plan and research into the Seedance video service |
 | [work-old](work-old/) | early looks, and an audit of the cast |
-| [gta-sa-system-spec](gta-sa-system-spec/), [superseded-specs](superseded-specs/) | specifications from early December 2026. The nine `GTA-SA-SYSTEM/` plans are in Git at `384c2a3` |
+| [gta-sa-system-spec](gta-sa-system-spec/), [superseded-specs](superseded-specs/) | specifications from early December 2026. The nine `GTA-SA-SYSTEM/` plans are in Git at `ce1217b` |
 | [films-early](films-early/), [films-tactical-old](films-tactical-old/), [tactical](tactical/), [ref](ref/), [assets-unused](assets-unused/) | the first 3D film, the tactical films, and models that were made for them or never used |
 | [shorts](shorts/) | short-film projects from late November and early December 2026 |
 | [disabled-skills](disabled-skills/), [goose-recipes](goose-recipes/), [tools-unused](tools-unused/) | retired skills, workflows and tools |

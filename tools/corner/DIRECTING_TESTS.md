@@ -1,6 +1,6 @@
 # Directed playback decision and Four Stars rehearsal
 
-> **A record of tests from December 2026.** How to make a scene today is in [Directing](../../corner/DIRECTING.md). The retired scripts and Four Stars fixture are in Git at `dfc3c36` under `tools/corner/tests/`. The commands below no longer run as written.
+> **A record of tests from December 2026.** How to make a scene today is in [Directing](../../corner/DIRECTING.md). The retired scripts and Four Stars fixture are in Git at `0b77c78` under `tools/corner/tests/`. The commands below no longer run as written.
 
 ## Decision
 

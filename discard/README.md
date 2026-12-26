@@ -8,9 +8,9 @@ From Part 26 on, a release may create `corner/partN/` here for temporary work, p
 
 ## December 24 cleanup
 
-The owner approved deleting the December 5, 7 and 9 experiments, including some files with no known backup. The seven files removed from `downloads/` remain in Git at `d526f9e`.
+The owner approved deleting the December 5, 7 and 9 experiments, including some files with no known backup. The seven files removed from `downloads/` remain in Git at `cc05897`.
 
-The owner approved removing the old Corner caches, two silent video passes, an empty package folder, six public tools, and retired Corner templates and benchmarks. The mixed [tactical films](../archive/tactical/) remain. Git commit `dfc3c36` contains the templates and benchmarks under `tools/corner/`.
+The owner approved removing the old Corner caches, two silent video passes, an empty package folder, six public tools, and retired Corner templates and benchmarks. The mixed [tactical films](../archive/tactical/) remain. Git commit `0b77c78` contains the templates and benchmarks under `tools/corner/`.
 
 The [archive moves](../archive/moves/discard-archive.tsv) and [tool moves](../archive/moves/discard-tools.tsv) record the original paths. Some destinations have since been deleted, so a complete undo is no longer possible.
 

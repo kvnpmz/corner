@@ -2,15 +2,15 @@
 
 ## Baseline and limits
 
-This update covers the five commits from `b935fbf` (exclusive) through `7230f8aea95e541b76803a746a2a3be8b766de0e` (inclusive). The starting checkout was clean, with 1,411 tracked paths and no production under `corner/episodes`. The review follows the [original scope](workspace.md) and focuses on the 61 paths in that diff.
+This update covers the five commits from `a9694ca` (exclusive) through `0657520b3acc53dd29b61adb4d5eca018424eaf8` (inclusive). The starting checkout was clean, with 1,411 tracked paths and no production under `corner/episodes`. The review follows the [original scope](workspace.md) and focuses on the 61 paths in that diff.
 
 | Commit | Material reviewed |
 |---|---|
-| `e45583e` | Scene and word resolution, poses, contacts, gaze, directing commands, guide, [four study overlays](../../test/virtual_crew/README.md) and tests |
-| `080e38b` | Measurement retention, shared brief replacement checks, brief history wording and corrected verification flags |
-| `90e02a6` | Source ID translation, durable checks, rehearsal, guides and prior updates to this specification |
-| `20d6644` | Tracked production and filmmaking audits. Both describe earlier workloads |
-| `7230f8a` | Comment-linter exclusions, including the study overlays. No change to film execution |
+| `8765547` | Scene and word resolution, poses, contacts, gaze, directing commands, guide, [four study overlays](../../test/virtual_crew/README.md) and tests |
+| `1fc1186` | Measurement retention, shared brief replacement checks, brief history wording and corrected verification flags |
+| `d340791` | Source ID translation, durable checks, rehearsal, guides and prior updates to this specification |
+| `01dcf73` | Tracked production and filmmaking audits. Both describe earlier workloads |
+| `0657520` | Comment-linter exclusions, including the study overlays. No change to film execution |
 
 A read-only fingerprint covers 178 Corner implementation, template and configuration files including the new source map. It excludes tests, installed dependencies, Git modes, local media, overlays and unrelated tooling.
 
@@ -99,7 +99,7 @@ for n in range(16, 29):
         print(n, len(files), "Git files verified")'
 ```
 
-The current `evidence --check-archive` command verified 5,373 durable entries across ten archives. For Part 25 the JSON result also reported `archive_verified=true` and `source=e5c3ac571b2395372e13997610ed18f2eaca324c`. Parts 16–18 each returned 3 because their records predate durable manifests. Historical source availability and schema support are separate results.
+The current `evidence --check-archive` command verified 5,373 durable entries across ten archives. For Part 25 the JSON result also reported `archive_verified=true` and `source=07716730e554dca9b78847c2036d06dbc50566da`. Parts 16–18 each returned 3 because their records predate durable manifests. Historical source availability and schema support are separate results.
 
 | Part | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -181,7 +181,7 @@ PYTHONPATH=tools/corner/tests venv/bin/python3 -B -m unittest \
   test_packet.PageTests
 ```
 
-**Original counterexamples at `7230f8a`.** The following historical probe stops at the missing starting position on the corrected engine. The placement rows were `[0,0,0]` without an initial position and `[1,−0.75,1]` with one. The clipped look gave a nod at 28 with 30 expected. The control at 15 agreed at 41. The last two lines compare the former inspection fallback and placed-word calculation on the same synthetic signal. They gave `[0,8,17,26,34,43,51]` and `[0,8,17,25,34,42,51]`.
+**Original counterexamples at `0657520`.** The following historical probe stops at the missing starting position on the corrected engine. The placement rows were `[0,0,0]` without an initial position and `[1,−0.75,1]` with one. The clipped look gave a nod at 28 with 30 expected. The control at 15 agreed at 41. The last two lines compare the former inspection fallback and placed-word calculation on the same synthetic signal. They gave `[0,8,17,26,34,43,51]` and `[0,8,17,25,34,42,51]`.
 
 ```sh
 PYTHONPATH=tools/corner/tests venv/bin/python3 -B -c '
@@ -214,7 +214,7 @@ I also checked a 40-frame walk anchored at 60 with both departure and arrival se
 The [original scene comparison](verification.md#a-small-independent-oracle) passed two timing examples and rejected six single changes for the expected reasons. The [word cue comparison](verification.md#word-and-moment-timing) passed both sample placements including seven beat projections each. After stabilization the 13 features have **172 scenarios and outlines, 290 expanded cases and 298 distinct named test references**. Classification counts are 129 tested, 28 observed, 9 policy, 2 inferred and 4 proposed.
 
 
-Run this syntax and reference check from the root with uv and the `b935fbf` Git history. The final comparison is specific to this review range. It needs the Gherkin parser, installed in an isolated tool environment. It parses and expands examples, checks IDs, evidence classifications and named test methods, and runs the existing Markdown link checker. Each reference links to a test. Executing individual Gherkin steps would require additional bindings.
+Run this syntax and reference check from the root with uv and the `a9694ca` Git history. The final comparison is specific to this review range. It needs the Gherkin parser, installed in an isolated tool environment. It parses and expands examples, checks IDs, evidence classifications and named test methods, and runs the existing Markdown link checker. Each reference links to a test. Executing individual Gherkin steps would require additional bindings.
 
 ```sh
 uv run --no-project --with gherkin-official==43.1.2 --python /workspace/venv/bin/python3 python -B -c '
@@ -256,16 +256,16 @@ def methods(source):
             if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")}
 added = set()
 for path in Path("tools/corner/tests").glob("test_*.py"):
-    old = subprocess.run(["git", "show", "b935fbf:" + str(path)], capture_output=True)
+    old = subprocess.run(["git", "show", "a9694ca:" + str(path)], capture_output=True)
     if old.returncode:
         assert path.stem in ("test_crew", "test_sources"), old.stderr
     added.update(path.stem + "." + name for name in methods(path.read_bytes()) - methods(old.stdout))
 assert not added - refs, added - refs
-print(len(added), "new test methods referenced since b935fbf")
+print(len(added), "new test methods referenced since a9694ca")
 print(len(seen), "scenarios", total, "examples", len(refs), "test references", counts)'
 venv/bin/python3 -B tools/check_links.py corner/specs
 ```
 
 ## Performance evidence still to reproduce
 
-The [production audit](../benchmarks/AUDIT-26-28.md) and [filmmaking audit](../benchmarks/FILMMAKING-AUDIT-19-28.md) are tracked as of `20d6644`. They document earlier polling, manual staging and verification costs. The [efficiency report](../benchmarks/EFFICIENCY-26-28.md) reports paired Part 28 replay times of 207 to 144 seconds for one shot change and 222 to 148 seconds for an added line, with matching encoded bytes. Its estimates of agent savings and the [cue study's](../../test/virtual_crew/README.md) code counts have different baselines. Neither establishes today's elapsed time, agent effort or perceived quality. See [benchmark guidance](../benchmarks/BENCHMARKS.md) and the [comparison plan](verification.md#performance-and-agent-work).
+The [production audit](../benchmarks/AUDIT-26-28.md) and [filmmaking audit](../benchmarks/FILMMAKING-AUDIT-19-28.md) are tracked as of `01dcf73`. They document earlier polling, manual staging and verification costs. The [efficiency report](../benchmarks/EFFICIENCY-26-28.md) reports paired Part 28 replay times of 207 to 144 seconds for one shot change and 222 to 148 seconds for an added line, with matching encoded bytes. Its estimates of agent savings and the [cue study's](../../test/virtual_crew/README.md) code counts have different baselines. Neither establishes today's elapsed time, agent effort or perceived quality. See [benchmark guidance](../benchmarks/BENCHMARKS.md) and the [comparison plan](verification.md#performance-and-agent-work).
