@@ -30,7 +30,7 @@ Two black veils. His mother gives a small proud nod. The music cuts dead. Back i
 **G / why** Why the disguises?
 **M / choke** You said you choke if you know somebody in the crowd.
 **G / tell** So why not tell them?
-**M / secret** You made me promise nobody at work would find out.
+**M / secret** You made me promise nobody at work would find out about your magic show.
 **G / twenty** You'd do twenty years for that?
 **M / promise** A promise is a promise, Gus.
 

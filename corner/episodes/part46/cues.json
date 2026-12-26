@@ -88,7 +88,7 @@
     {"id":"reason","at":"line.why.start-4","visible":["M"],"camera":"m","set":"office"},
     {"id":"audience","at":"word.choke.choke+2","visible":["G"],"camera":"g","set":"office"},
     {"id":"secret","at":"line.secret.start-4","visible":["M"],"camera":"mc","set":"office"},
-    {"id":"years","at":"word.secret.work","visible":["G"],"camera":"gg","set":"office"},
+    {"id":"years","at":"word.secret.find","visible":["G"],"camera":"gg","set":"office"},
     {"id":"oath","at":"line.promise.start-3","visible":["M"],"camera":"m","set":"office"},
     {"id":"small","at":"line.promise.end-8","visible":["G"],"camera":"shy","set":"office"},
     {"id":"night","at":"line.rhyme.start-3","visible":["M"],"camera":"answer","set":"office"},
@@ -218,8 +218,8 @@
       "out of Agent Marv."
     ],
     "secret": [
-      "You made me promise",
-      "nobody at work would find out."
+      "You made me promise nobody at work",
+      "would find out about your magic show."
     ]
   }
 }

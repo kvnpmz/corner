@@ -116,7 +116,7 @@
       "why": "Ordinary explanation for an extraordinary entrance. Her nod takes the rest of the shot."
     },
     "why": {
-      "gap": 43,
+      "gap": 35,
       "direction": "The first of the real questions.",
       "pick": 0,
       "why": "Returns to Gus's low register in the sudden quiet."
@@ -132,29 +132,36 @@
       "why": "The whole reason comes in one breath, without a pause before if."
     },
     "tell": {
-      "gap": 9,
+      "gap": 6,
       "direction": "Insist, quietly.",
       "pick": 0,
       "why": "No break before them. Keep the question moving toward the promise."
     },
     "secret": {
       "gap": 4,
-      "direction": "Does he really need to ask?",
+      "direction": "Remind Gus quietly of the promise, with a little weight on his magic show.",
       "reads": [
-        "You made me promise nobody at work would find out.",
-        "You made me promise, nobody at work would find out."
+        "You made me promise nobody at work would find out about your magic show.",
+        "You made me promise, nobody at work would find out about your magic show.",
+        "You made me promise nobody at work would find out, about your magic show.",
+        {
+          "delivery": "You made me promise nobody at work would find out about your magic show.",
+          "tag": "confide"
+        },
+        "You made me promise nobody at work would find out you do magic.",
+        "You made me promise, nobody at work would find out you do magic."
       ],
       "pick": 0,
-      "why": "The local transcription keeps You in this one. The listener heard would in both."
+      "why": "Both listening orders favor the clear ending. We hear what Gus does and who Marv promised to keep it from."
     },
     "twenty": {
-      "gap": 9,
+      "gap": 7,
       "direction": "Test the size of that promise.",
       "pick": 0,
       "why": "This has a larger lift than the first question about time. It's personal now."
     },
     "promise": {
-      "gap": 8,
+      "gap": 6,
       "direction": "Give the simplest possible answer.",
       "reads": [
         "A promise is a promise, Gus.",
@@ -164,13 +171,13 @@
       "why": "The name is separate from the principle, addressed to his friend."
     },
     "good": {
-      "gap": 28,
+      "gap": 25,
       "direction": "Abruptly much smaller. Forget the case.",
       "pick": 0,
       "why": "Brief enough to seem to slip out by accident."
     },
     "rhyme": {
-      "gap": 9,
+      "gap": 6,
       "direction": "Very matter of fact until the turn. Then it is a point of pride.",
       "reads": [
         "Any other night, it's me and that lotion till the crack of dawn. Thursday at eight, my buddy's on.",
@@ -181,7 +188,7 @@
       "why": "The listener in both orders preferred the space after dawn and the warmth on buddy."
     },
     "record": {
-      "gap": 44,
+      "gap": 40,
       "direction": "Sworn testimony. Take particular care over the time and the name.",
       "reads": [
         "For the record, at eight fifteen Thursday evening, I personally pulled a rabbit out of Agent Marv.",
