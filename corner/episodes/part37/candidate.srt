@@ -154,9 +154,14 @@ I’m gooning till noon.
 Mark it as read.
 
 36
-00:00:54,200 --> 00:00:56,033
-Secretary of Defense.
+00:00:54,200 --> 00:00:55,500
+What the fuck?
 
 37
-00:00:56,033 --> 00:00:57,067
-Same.
+00:00:55,500 --> 00:00:57,200
+The Secretary
+of Defense
+
+38
+00:00:57,200 --> 00:00:58,033
+just replied.
