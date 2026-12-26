@@ -23,7 +23,7 @@ def design(s):
     f = np.arange(len(music))/sound.spf
     gain = np.interp(f,[0,first-8,first+16,second-38,second,second+24,miss,miss+13,
                         miss+34,miss+49,len(f)/sound.spf],[1.56,1.49,.96,.96,1.29,.96,.94,1.84,1.84,1.,1.15])
-    s.add("music",music*gain,db=-32.9,pan=-.14,fade=.055)
+    s.add("music",music*gain,db=-34.1,pan=-.14,fade=.055)
     t=sound.clock(s.samples/sound.rate)
     wind = (.7*sound.air(rng,len(t),135,593)+.25*sound.air(rng,len(t),1570,4500))
     wind *= (.76+.19*np.sin(t*2.1)+.23*np.sin(t*.87))
@@ -38,8 +38,8 @@ def design(s):
     bang=sound.raw(marv_pistol.SOUND)[31*sound.spf:48*sound.spf]
     for shot,rate,land in [(first,100,34),(second,103,36),(miss,99,35)]:
         x=resample_poly(bang,100,rate)
-        s.add("foley",x,frame=shot,db=-18.5,pan=.1,fade=.00035)
-        s.add("foley",sound.filt(x,[180,1570]),frame=shot+2,db=-31,pan=-.2,fade=.002)
+        s.add("foley",x,frame=shot,db=-23.8,pan=.1,fade=.00035)
+        s.add("foley",sound.filt(x,[180,1570]),frame=shot+2,db=-36,pan=-.2,fade=.002)
         if shot!=miss:
             s.fx("paper",shot+1,db=-29,seconds=.18,pan=.04)
         else:
