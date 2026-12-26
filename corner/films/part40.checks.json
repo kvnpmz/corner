@@ -1,0 +1,303 @@
+{
+  "approval": {
+    "approved_sha256": "3193866df50b551aae6244174d4b4fd53fff6974135140db60ae8d06e917ecbc",
+    "candidate_sha256": "3193866df50b551aae6244174d4b4fd53fff6974135140db60ae8d06e917ecbc",
+    "candidate_sidecar_sha256": "0299f3d56dd39b4cc610d2979fc5ef4c0e9ed19878e3b685d43885fdce8f96f8",
+    "commit": "a88daddefc3a7f06d562498e714d723274c0a4e9",
+    "episode": 40
+  },
+  "checks": {
+    "across_cuts": [
+      "medal",
+      "duty",
+      "days",
+      "post",
+      "eyes",
+      "challenge",
+      "rhyme"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 260028,
+    "brightest": 18,
+    "bytes": 15077117,
+    "camera_frames": 1631,
+    "cast": {
+      "G": "javert",
+      "M": "jean"
+    },
+    "darkest": 1368,
+    "decoded_samples_including_padding": 2610176,
+    "duplicate_frames": [
+      297
+    ],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 54.36666666666667,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part40.mp4",
+    "frames": 1631,
+    "full_decode": "pass",
+    "integrated_LUFS": -15.5,
+    "intentional_holds": [
+      {
+        "end": 955,
+        "shot": "empty",
+        "start": 926,
+        "why": "The courier has gone inside. Establish the parked scooter and clear roadway."
+      }
+    ],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.03333,
+      0.22333,
+      4.97333
+    ],
+    "min_std_any_frame": 35.55228018112567,
+    "mix_samples_per_channel": 2609600,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        0,
+        3
+      ],
+      [
+        81,
+        83
+      ],
+      [
+        147,
+        153
+      ],
+      [
+        168,
+        177
+      ],
+      [
+        380,
+        386
+      ],
+      [
+        425,
+        434
+      ],
+      [
+        470,
+        474
+      ],
+      [
+        517,
+        547
+      ],
+      [
+        599,
+        602
+      ],
+      [
+        639,
+        648
+      ],
+      [
+        714,
+        720
+      ],
+      [
+        741,
+        750
+      ],
+      [
+        789,
+        790
+      ],
+      [
+        809,
+        819
+      ],
+      [
+        883,
+        887
+      ],
+      [
+        922,
+        1071
+      ],
+      [
+        1160,
+        1164
+      ],
+      [
+        1195,
+        1201
+      ],
+      [
+        1253,
+        1306
+      ],
+      [
+        1364,
+        1370
+      ],
+      [
+        1508,
+        1529
+      ],
+      [
+        1617,
+        1631
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          1416,
+          35.55228018112567
+        ],
+        [
+          32,
+          90.99793690679907
+        ]
+      ],
+      "mean": [
+        [
+          1368,
+          53.327447916666664
+        ],
+        [
+          18,
+          168.70814546529678
+        ]
+      ],
+      "motion": [
+        [
+          297,
+          0.0
+        ],
+        [
+          24,
+          17.7477086259147
+        ]
+      ],
+      "near_black": [
+        [
+          1,
+          0.0
+        ],
+        [
+          950,
+          0.0013715277777777777
+        ]
+      ],
+      "near_white": [
+        [
+          148,
+          0.0
+        ],
+        [
+          937,
+          0.013315972222222222
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "days",
+      "post",
+      "eyes",
+      "single",
+      "challenge",
+      "rhyme"
+    ],
+    "onscreen_curves": [
+      "G",
+      "M"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "3193866df50b551aae6244174d4b4fd53fff6974135140db60ae8d06e917ecbc",
+    "shots": 30,
+    "silent_shots": [
+      "empty",
+      "hand",
+      "flat",
+      "tip",
+      "lift"
+    ],
+    "status": "pass",
+    "still_ranges": [
+      [
+        270,
+        288
+      ],
+      [
+        288,
+        298
+      ],
+      [
+        1036,
+        1046
+      ]
+    ],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.9999770933501656,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 289024
+      },
+      {
+        "correlation": 0.999986202938904,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1043008
+      },
+      {
+        "correlation": 0.9999019074914802,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 2329792
+      }
+    ],
+    "track_seconds": {
+      "audio": 54.366,
+      "file": 54.366667,
+      "video": 54.366667
+    },
+    "true_peak_dBTP": -2.3,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 9.87,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 21,
+    "zero_motion_noncut_frames": 2
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 40,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 40,
+  "manifest_sha256": "0b3920c282384becb924177e6c5cfed2b49b276f032f73a35d2d3998c49b5d9c",
+  "render": {
+    "frames": 1631,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "3193866df50b551aae6244174d4b4fd53fff6974135140db60ae8d06e917ecbc",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-26T00:24:28Z",
+    "checks": 11,
+    "master_sha256": "3193866df50b551aae6244174d4b4fd53fff6974135140db60ae8d06e917ecbc",
+    "status": "ok"
+  }
+}
