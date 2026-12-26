@@ -66,7 +66,7 @@ def host(p, f, last):
         point = hands.spec(root + [.73,.497,-.102], [.43,-.9,.15],
                            [1,-.06,-.15], [0,-.78,.33], "point")
         left = hands.blend(left, (ease(t, 5, 22),point,[.045,0,.137]))
-        # Lift the moustache at the corners with the nod.
+    # Lift the moustache at the corners with the nod.
     p["proud"] = last
     return hands.repose(p, dict(L=left,R=right))
 

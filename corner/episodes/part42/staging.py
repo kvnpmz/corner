@@ -16,13 +16,13 @@ PROPS = {"near":supper.dish, "far":supper.dish}
 
 def pose(k, f):
     cut = play.cut[f]
-    if cut["set"] == "floor":
+    if k in ("M","G") and cut["set"] == "floor":
         return b.dance(k, play.row(k, f), f)
-    if f < 84:
+    if k in ("M","G") and f < 84:
         return b.emerge(k,f)
     p = business.pose(k, f)
     if k == "D":
-        return b.host(p, f, cut["id"] == "proud")
+        return b.host(p, f, f >= b.when("shot.proud.start-20"))
     if k == "C":
         return b.wave(p,f)
     return p
