@@ -1,4 +1,10 @@
 # Part 41 • The Corner • The Deluxe
+Master • films/part41.mp4
+SHA-256 • 4a9dd0e530b3649b76118e2a5ba30a03450bace674c2852a3559ef14034307e5
+Source commit • d670af7879b3dda9c91bf7a54a38d446c6d999d6
+Script • ../archive/corner/part41/SCRIPT.md
+Frames • 1798 at 30 fps
+Duration • 0:59.933
 Story • Gus confronts Marv about 41 car washes in one month. The attendant already knows not to knock. When the foam closes over the last window, Gus realises who everybody will think is in there with him.
 Cast • Marv (M, Pocket jean), Gus (G, Pocket javert) and Terry the car wash attendant (T, silent).
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white for Gus. Terry wears a yellow cap, a yellow apron with his name on it and yellow rubber gloves.
