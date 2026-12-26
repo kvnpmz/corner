@@ -211,14 +211,17 @@ def gantry(m, z, turn, lamp, wet, f):
     lie = np.column_stack(([0, 0, 1.], [1., 0, 0], [0, 1., 0]))          # its own Y along the car's X
     put(m, roller("top", 2.15, .42), A([-1.075, contour(z + .62), z + .62]), lie @ ry(turn))
     if wet > 0:
-        rng = np.random.default_rng(9000 + f)
-        for p in nozzles():
-            for _ in range(5):
-                a = p + [0, 0, z]
+        for i, p in enumerate(nozzles()):
+            a = p + [0, 0, z]
+            for k in range(9):                                           # each spurt falls for seven frames, then the next one
+                rng = np.random.default_rng((41, i, k))
+                step, u = divmod(f / 7. + rng.uniform(), 1.)
+                rng = np.random.default_rng((41, i, k, int(step)))
                 goal = skin(a, rng)
-                u = rng.uniform(0, .6)
-                q0, q1 = a + (goal - a) * u, a + (goal - a) * min(1., u + .30 * wet)
-                m.tube([q0, q1], [.007, .012], ("ffd9ec", "d9f1ff", "fff6d0")[rng.integers(3)], "grain", 4, .4, -16, cap=False)
+                head, tail = min(1., u * 1.12), max(0., u * 1.12 - rng.uniform(.07, .16) * wet)
+                if head - tail > .01:
+                    m.tube([a + (goal - a) * tail, a + (goal - a) * head], [.002, .0065],
+                           ("ffd9ec", "d9f1ff", "fff6d0")[k % 3], "grain", 4, .4, -16, cap=False)
 
 
 def skin(a, rng):

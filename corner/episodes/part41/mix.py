@@ -166,7 +166,7 @@ def design(session):
         fizz = (rng.random(len(t)) > .9975) * rng.uniform(.3, 1., len(t)) * 9
         fx(f, (air(t, 260, 1700) + .35 * air(t, 1700, 5200) + sound.filt(fizz, [2200, 7800])) * body, db, pan, .08, "atmosphere")
     # Two blunt blows of a fist on glass packed with foam.
-    session.fx("cloth", int(m("thump1")) - 13, seconds=.3, db=-39, pan=-.2)
+    session.fx("cloth", int(m("thump1")) - 19, seconds=.45, db=-38, pan=-.2)
     for f, db, h in ((m("thump1"), -17.5, 98.), (m("thump2"), -16., 91.)):
         t = clock(.46)
         x = 1.25 * np.sin(2 * np.pi * (h * t - 22 * t * t)) * np.exp(-t * 11)

@@ -197,7 +197,7 @@ def yelling(p, f):
 def pounding(p, f):
     """The right fist: up beside the glass, two blunt blows, then it stays there."""
     a, b = thumps()
-    up, off = a - 13, when("moment.off")
+    up, off = a - 19, when("moment.off")
     w = e(f, up, a - 4) * (1 - e(f, off, off + 14))
     if w <= 0:
         return None
