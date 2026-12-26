@@ -28,8 +28,13 @@ def check(play):
     import blocking as b
 
     events = {event["id"]:event for event in play.events}
-    assert events["go"]["text"] == "Okay. Go. You've got sixty seconds."
-    assert play.events[-1]["text"] == "Seven whole minutes without lotion. That's devotion."
+    assert [events[key]["text"] for key in ("six", "five", "latestsix")] == ["12:06.", "12:05.", "12:06."]
+    for key, amount in (("pants", "$800"), ("off", "$1000"), ("grand", "$12000"), ("nothing", "$6000")):
+        assert amount in events[key]["text"]
+    assert events["go"]["text"] == "Okay. Go. You've got 60 seconds."
+    assert events["go"]["delivery"] == "Okay! Go. You've got sixty seconds!"
+    assert play.events[-1]["text"] == "7 whole minutes without lotion. That's devotion."
+    assert play.events[-1]["delivery"] == "Seven whole minutes without lotion! That's devotion!"
     on,buzz,six,pivot,seven,lift,close = [when("moment."+key) for key in
                                         ("on","buzz","six","pivot","seven","lift","close")]
     assert on < events["pool"]["start"] < events["six"]["start"] < events["five"]["start"]
