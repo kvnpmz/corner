@@ -34,21 +34,14 @@ def curve(n, *points):
 
 
 def levels(e):
-    return dict(db=-15.6 if e["id"] == "shout" else -18., pan=.05 if e["speaker"] == "M" else -.05)
+    return dict(db=-14.6 if e["id"] == "shout" else -18., pan=.05 if e["speaker"] == "M" else -.05)
 
 
 def reflection(session, e, x):
-    """Two short bounces off glass and vinyl. The shout gets the whole small cabin back."""
-    loud = e["id"] == "shout"
+    """Short bounces off glass and vinyl, the same small cabin for every line. The shout gets nothing extra."""
     for lag, pan, drop in ((150, .35, 0), (262, -.4, 3), (431, .2, 6)):
         session.add("atmosphere", sound.filt(x, [260, 5200]), line=e["id"], offset=lag, pan=pan,
-                    db=(-28.5 if loud else -39) - drop)
-    if loud:
-        rng = np.random.default_rng(410)
-        t = sound.clock(.20)
-        tail = rng.standard_normal(len(t)) * np.exp(-t * 34)
-        wet = np.convolve(sound.filt(x, [320, 3600]), tail)[:len(x) + len(t) - 1]
-        session.add("atmosphere", wet, line=e["id"], offset=500, db=-33)
+                    db=levels(e)["db"] - 21 - drop)
 
 
 def ducked(session, depth, before=5, after=9):
@@ -150,7 +143,6 @@ def design(session):
     rustle(m("lift") + 32, m("lift") + 48, -41)
     rustle(m("lower"), m("lower") + 15, -40)
     rustle(m("drop"), m("drop") + 20, -42)
-    rustle(m("hide") - 3, m("hide") + 15, -33, -.2)
 
     # The programme starts: a relay, a cheerful chime, the motor.
     s = m("spin")
@@ -174,6 +166,10 @@ def design(session):
         x += .80 * air(t, 90, 420) * np.exp(-t * 26) + .34 * air(t, 420, 1500) * np.exp(-t * 48)
         shiver = np.sign(sine(t, 63)) * air(t, 500, 2100) * np.exp(-((t - .05) / .045) ** 2)      # the pane in its rubber
         fx(f, (x + .10 * shiver) * np.clip(t / .004, 0, 1), db, -.22, .0006)
+    # A palm on a forehead: soft flesh and a dull knock of bone, nothing sharp.
+    t = clock(.14)
+    x = air(t, 450, 2400) * np.exp(-t * 90) + .9 * np.sin(2 * np.pi * (175 * t - 320 * t * t)) * np.exp(-t * 46)
+    fx(m("palm"), x * np.clip(t / .0015, 0, 1), -17.5, -.12, .0006)
     # The knob: two detents and a breath of static between the stations.
     k = m("knob")
     for f, db in ((k, -30), (k + 3, -32)):

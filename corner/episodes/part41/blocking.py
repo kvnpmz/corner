@@ -17,6 +17,7 @@ KNOB = A([.088, .744, .410])
 VENT = A([-.067, .921, .462])
 TERRY = A([-1.42, -.22, .08])              # the gutter he stands in is lower than the pad
 FACES = 100.                               # he stands towards Marv
+BROW, PALM = A([0, .055, .107]), "R"       # the skin of his forehead from the middle of his head, and the hand that meets it
 SPOT = (.16, 1.135)                        # z, y on the glass where Marv's side of the car saw him wave
 
 
@@ -32,7 +33,8 @@ def base(actor, frame, events, speech):
         x = HIP[0] * s
         return dict(x=x, y=HIP[1], z=HIP[2], bx=-13., lx=x + .2, rx=x - .2, ly=.74, ry=.74, lz=.13, rz=.13, seat=1.)
     down = duck(frame)[0]
-    return dict(y=TERRY[1] - .33 * down, bx=30. * down, pitch=-16. * down)         # knees bent, face in the window
+    aside = -.13 if frame >= when("shot.wave2.start") else 0.                      # clear of the pillar, seen from the dashboard
+    return dict(y=TERRY[1] - .33 * down, z=aside, bx=30. * down, pitch=-16. * down)   # knees bent, face in the window
 
 
 def e(f, a, b):
@@ -100,7 +102,6 @@ PAGE = {
     "read": (A([-.365, .955, .130]), frame((.05, .62, -.78))),
     "high": (A([-.372, 1.080, .015]), frame((.10, .10, -.99))),
     "lap": (A([-.372, .652, .110]), frame((.03, .985, -.17), (0, 0, 1))),
-    "shield": (A([-.545, 1.095, -.085]), frame((.985, .03, .17))),
 }
 
 
@@ -115,9 +116,9 @@ def slerp(R, Q, w):
 
 def page(f):
     """The sheet's middle, its axes, how much of its tail hangs, and how firmly each hand has it (left, right)."""
-    m = {k: when("moment." + k) for k in ("lift", "lower", "drop", "hide")}
+    m = {k: when("moment." + k) for k in ("lift", "lower", "drop")}
     steps = [("read", 0, 1), ("high", m["lift"], m["lift"] + 16), ("read", m["lower"], m["lower"] + 12),
-             ("lap", m["drop"], m["drop"] + 18), ("shield", m["hide"], m["hide"] + 17)]
+             ("lap", m["drop"], m["drop"] + 18)]
     at, R = PAGE["read"]
     for name, a, b in steps:
         w = e(f, a, b)
@@ -126,12 +127,10 @@ def page(f):
             arc = A([0, .03, .02]) * np.sin(np.pi * w)
             at, R = mix(at, c, w) + arc, slerp(R, Q, w)
     # A breath of life in the paper.
-    live = 1 - e(f, m["drop"], m["drop"] + 18) + e(f, m["hide"], m["hide"] + 17)
+    live = 1 - e(f, m["drop"], m["drop"] + 18)
     at = at + A([0, .0016 * np.sin(f * .071), .0012 * np.sin(f * .053 + 1)]) * live
-    left = 1 - e(f, m["drop"] + 13, m["drop"] + 26)
-    right = left + e(f, m["hide"] - 12, m["hide"])
-    tail = 1 - e(f, m["drop"] + 2, m["drop"] + 16)
-    return at, R, tail, left, min(1., right)
+    held = 1 - e(f, m["drop"] + 13, m["drop"] + 26)
+    return at, R, 1 - e(f, m["drop"] + 2, m["drop"] + 16), held, held
 
 
 def hold(side, at, R, y=-.05, inset=.012):
@@ -143,12 +142,6 @@ def hold(side, at, R, y=-.05, inset=.012):
     palm = R @ norm(A([inward * .55, -.10, .80]))
     out = 1 if side == "L" else -1
     return hands.touching(side, target, [out * .55, -1., -.35], fwd, palm, "pinch", "pinch")
-
-
-def underneath(at, R):
-    """The right hand behind the sheet's lower edge with the thumb in front, to hold it up beside his face."""
-    return hands.touching("R", at + R @ A([-.060, -paper.H / 2 + .016, 0]), [-.7, -1, -.35], R @ norm(A([.05, 1., -.12])),
-                          R @ norm(A([0, .12, 1.])), "pinch", "pinch")
 
 
 def pointing(f):
@@ -173,16 +166,36 @@ def gus(p, f):
     w, spot = pointing(f)
     point = hands.touching("R", at + R @ spot, [-.6, -1, -.2], R @ norm(A([-.42, .56, -.71])),
                            R @ norm(A([-.42, -.68, -.60])), "point", "index")
-    grip = underneath(at, R) if f >= when("moment.hide") - 14 else hold("R", at, R)
-    moves = {"L": [(left, hold("L", at, R))], "R": [(right * (1 - w), grip), (right * w, point)]}
-    pound = pounding(p, f)
+    moves = {"L": [(left, hold("L", at, R))], "R": [(right * (1 - w), hold("R", at, R)), (right * w, point)]}
+    pound, palm = pounding(p, f), facepalm(p, f)
     if pound:
         moves["R"] = [(right * (1 - pound[0]), hold("R", at, R)), pound]
+    if palm:
+        moves[PALM] = [palm]
     arms = {side: hands.blend(base[side], *moves[side]) for side in "LR"}
-    if max(left, right) > 0 or pound:
+    if max(left, right) > 0 or pound or palm:
         hands.repose(p, arms)
     p["page"] = at, R
     return p
+
+
+def forehead(p):
+    """The middle of his forehead and the way out of it."""
+    head = p["R"]["head"]
+    return p["H"] + head @ BROW, head @ norm(A([0, .2, .98]))
+
+
+def facepalm(p, f):
+    """His open hand on his forehead: it speeds up into the slap, and from then on it goes wherever his head goes."""
+    t = when("moment.palm")
+    if f < t - 9:
+        return None
+    s = 1 if PALM == "L" else -1
+    spot, out = forehead(p)
+    fwd = p["R"]["head"] @ norm(A([-s * .42, .90, -.18]))
+    thick = hands.flesh(PALM, "flat", fwd, -out, -out, True)
+    slap = hands.touching(PALM, spot + out * (thick - .002), [s * .45, -1, .35], fwd, -out, "flat", "palm")
+    return min(1., (f - t + 9) / 9.) ** 1.7, slap, A([s * .02, -.02, .10])
 
 
 def yelling(p, f):

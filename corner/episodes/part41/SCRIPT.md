@@ -19,7 +19,7 @@ A long look over the top of the page.
 **G / finding** You're gooning in the car wash.
 **M / cleaner** And the car's never been cleaner.
 
-Outside Gus's window a man in a yellow slicker waves, past the raised page, at Marv. By the time the page is down he has turned away.
+Outside Gus's window a man in a yellow cap, apron and rubber gloves waves, past the raised page, at Marv. By the time the page is down he has turned away.
 
 **G / waved** The attendant just waved at you.
 **M / terry** That's Terry. He knows not to knock.
@@ -29,7 +29,7 @@ A punched card stands on the dash.
 **G / card** You have a loyalty card.
 **M / taxpayer** Every tenth wash is free. I'm saving the taxpayer money.
 
-The coupe rolls into the tunnel. The brushes start. Foam crosses the windshield.
+The wash starts. The brushes roll over the parked coupe, and foam crosses the windshield.
 
 **G / here** Marv. I'm sitting right here.
 **M / look** Look out your window.
@@ -47,4 +47,4 @@ Gus finds the spot where Terry was. Two thumps on the glass.
 
 **G / shout** TERRY! I'M IN HERE TOO!
 
-Marv calmly turns up the radio. Skyline. The coupe rolls out into daylight, gleaming pink. Outside the same window Terry waves again, this time at Gus. Gus raises the page.
+Marv calmly turns up the radio. Skyline. The foam rinses off and daylight falls on gleaming pink. Outside the same window Terry waves again, this time at Gus. Gus turns, sees him and slaps his forehead.

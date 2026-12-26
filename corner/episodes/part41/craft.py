@@ -58,11 +58,13 @@ def pane_x(y):
 
 
 def check(play):
-    """What the story stands on: the wave is seen, the fist stops at the glass, Marv drives, the brushes stay outside."""
+    """What the story stands on: the wave is seen, the fist stops at the glass, the palm lands on his forehead,
+    Marv drives and the brushes stay outside."""
     import numpy as np
     import blocking as b
     import washbay
     from directions import require, when
+    from ensemble import hands
     from model import Mesh
     at = lambda name: round(when(name))
     if "cast" not in vars(play):
@@ -80,6 +82,14 @@ def check(play):
         q = skin(play, "G", f, play.pose("G", f)["P"]["wrist.R"], .17)
         gap = float((q[:, 0] + pane_x(q[:, 1])).min())
         require(abs(gap) < .004, f, f"the fist misses the glass by {gap * 1000:.1f} mm")
+    require(b.page(play.N - 1)[0][1] < .7, "end", "the printout stays in his lap")
+    for f in (*range(at("moment.palm"), play.N, 4), play.N - 1):
+        p = play.pose("G", f)
+        spot, out = b.forehead(p)
+        palm = p["P"]["wrist." + b.PALM] + p["R"]["wrist." + b.PALM] @ hands.reach_of(b.PALM, "flat", "palm") - spot
+        high = float(palm @ out)
+        require(np.linalg.norm(palm - high * out) < .012 and 0 < high < .035, f,
+                f"his palm is {high * 1000:.0f} mm off his forehead")
     away = range(at("moment.knob") - 17, at("moment.knob") + 43)
     home = {side: play.pose("M", 0)["P"]["wrist." + side] for side in "LR"}
     for f in range(0, play.N, 6):

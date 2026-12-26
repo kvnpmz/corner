@@ -1,7 +1,7 @@
 {
  "version": 1,
  "title": "The Deluxe",
- "end": "line.shout.end+158",
+ "end": "line.shout.end+162",
  "actors": {
   "M": {
    "idle": "calm"
@@ -80,8 +80,8 @@
   "clear": "line.shout.end+20",
   "sun": "line.shout.end+32",
   "again": "line.shout.end+104",
-  "hide": "line.shout.end+118",
-  "tap": 22
+  "tap": 22,
+  "palm": "line.shout.end+130"
  },
  "cameras": {
   "own": [
@@ -281,13 +281,13 @@
    "over": 16
   },
   "after": [
-   0.5,
-   1.15,
-   0.3,
-   -0.8,
-   1.08,
-   -0.07,
-   60
+   0.08,
+   1.05,
+   0.4,
+   -0.53,
+   1.075,
+   -0.03,
+   85.5
   ],
   "front": [
    -0.067,
@@ -1160,14 +1160,14 @@
    "g_dart",
    "G",
    "look",
-   "word.shout.im-9",
+   "word.shout.im-13",
    {
     "to": [
      46,
      -2
     ],
     "manner": "dart",
-    "until": "word.shout.im-4"
+    "until": "word.shout.im-5"
    }
   ],
   [
@@ -1240,10 +1240,63 @@
    "g_him",
    "G",
    "look",
-   "moment.again+5",
+   "moment.again+1",
    {
     "to": "T",
     "manner": "snap"
+   }
+  ],
+  [
+   "g_back",
+   "G",
+   "look",
+   "moment.palm-7",
+   {
+    "to": [
+     -14,
+     -10
+    ],
+    "manner": "snap"
+   }
+  ],
+  [
+   "g_shut",
+   "G",
+   "blink",
+   "moment.palm+1",
+   {
+    "rise": 4,
+    "hold": "end"
+   }
+  ],
+  [
+   "g_knock",
+   "G",
+   "settle",
+   "moment.palm+2",
+   {
+    "values": {
+     "pitch": -6,
+     "bx": -2
+    },
+    "rise": 2,
+    "hold": 1,
+    "fall": 7,
+    "blend": "add"
+   }
+  ],
+  [
+   "g_sag",
+   "G",
+   "settle",
+   "moment.palm+5",
+   {
+    "values": {
+     "pitch": 13,
+     "bx": 5
+    },
+    "rise": 6,
+    "blend": "add"
    }
   ],
   [
