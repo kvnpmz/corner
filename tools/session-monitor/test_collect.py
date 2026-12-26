@@ -5,7 +5,9 @@ Run with: python3 -m unittest test_collect
 import json
 import os
 from pathlib import Path
+import shutil
 import sqlite3
+import subprocess
 import tempfile
 import time
 import unittest
@@ -17,6 +19,14 @@ import recall
 SID = "11111111-aaaa-7000-9999-000000000000"
 SID2 = "22222222-bbbb-7000-9999-000000000000"
 CX = "33333333-cccc-7000-9999-000000000000"
+A = "20261214_300"
+B = "20261214_301"
+A1 = "aaaaaaaa-0001-7000-9999-000000000000"
+A2 = "aaaaaaaa-0002-7000-9999-000000000000"
+B1 = "bbbbbbbb-0001-7000-9999-000000000000"
+OLD_ASK = "To approve this exact cut, send approve a-f1f5?"
+B_ASK = "To approve this exact cut, send approve b-a2ed?"
+RELEASED = "Part A is released."
 
 
 def now_utc():
@@ -115,21 +125,22 @@ class CollectorTests(unittest.TestCase):
                 created or ago_utc(600), updated or now_utc(),
                 json.dumps(recipe) if recipe else None, None))
 
-    def add_message(self, sid, mid, role, blocks, ts=None, created=None):
+    def add_message(self, sid, mid, role, blocks, ts=None, created=None, thread=None):
         ts = ts or time.time()
+        metadata = {"inference": {"providerSessionId": thread}} if thread else {}
         with sqlite3.connect(self.db_path) as db:
             if db.execute("SELECT 1 FROM messages WHERE id=?", (mid,)).fetchone():
                 mid = db.execute(
                     "SELECT COALESCE(MAX(id),0)+1 FROM messages").fetchone()[0]
             db.execute("INSERT INTO messages VALUES (?,?,?,?,?,?,?)", (
-                mid, sid, role, json.dumps(blocks), "{}",
+                mid, sid, role, json.dumps(blocks), json.dumps(metadata),
                 time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(ts)), created or ts))
 
     def add_claude(self, sid, status="busy", name="Claude demo", started=None,
-                   lines=()):
+                   lines=(), pid=None):
         started = started or time.time() - 60
         (self.claude_sessions / f"{started:.0f}.json").write_text(json.dumps({
-            "sessionId": sid, "pid": int(started), "cwd": "/work",
+            "sessionId": sid, "pid": pid or int(started), "cwd": "/work",
             "name": name, "status": status,
             "startedAt": int(started * 1000),
             "statusUpdatedAt": int(time.time() * 1000),
@@ -598,6 +609,250 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(self.state()["cursors"]["20261214_190"]["id"], 1)
         self.digest()
         self.assertEqual(self.state()["cursors"]["20261214_190"]["id"], 2)
+
+    def said(self, at, role, *texts):
+        kind = "input_text" if role == "user" else "output_text"
+        return {"type": "response_item", "timestamp": self.iso(at),
+                "payload": {"type": "message", "role": role,
+                            "content": [{"type": kind, "text": t} for t in texts]}}
+
+    def task(self, at, kind):
+        return {"type": "event_msg", "timestamp": self.iso(at),
+                "payload": {"type": kind}}
+
+    def iso(self, at):
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(self.t0 + at))
+
+    def chat(self, sid, name, at, prompt, prompt_at):
+        self.add_session(sid, name=name, provider="codex-acp", created=time.strftime(
+            "%Y-%m-%d %H:%M:%S", time.gmtime(self.t0 + at)))
+        self.add_message(sid, 1, "user", [text_block(prompt)], ts=self.t0 + prompt_at)
+
+    def thread(self, sid, started, prompt_at, prompts, reply=None, reply_at=None):
+        events = [self.task(prompt_at, "task_started"),
+                  self.said(prompt_at, "user", *prompts)]
+        if reply:
+            events += [self.said(reply_at, "assistant", reply),
+                       self.task(reply_at, "task_complete")]
+        return self.add_codex(sid, events=events, started=self.t0 + started)
+
+    def originals(self, age=1000):
+        """Chats A and B made 106 s apart, each with its first Codex thread.
+        A second thread for A then starts 16 s before B and 90 s after A."""
+        self.t0 = time.time() - age
+        self.chat(A, "Part A", 0, "Implement Part A", 31)
+        self.chat(B, "Part B", 106, "Implement Part B", 112)
+        first = self.thread(A1, 24, 31, ["Implement Part A"], OLD_ASK, 500)
+        other = self.thread(B1, 107, 112, ["Implement Part B"], B_ASK, 600)
+        return first, other
+
+    def resumed(self, reply=None, saved=True):
+        self.add_message(A, 2, "user", [text_block("make the ending funnier")],
+                         ts=self.t0 + 700)
+        path = self.thread(A2, 90, 702,
+                           ["Implement Part A", "make the ending funnier",
+                            "<turn-context>now</turn-context>"], reply, 900)
+        if reply and saved:
+            self.add_message(A, 3, "assistant", [text_block(reply)],
+                             ts=self.t0 + 900, thread=A2)
+        return path
+
+    def assert_rows(self, result, a_reads, b_reads):
+        rows = {r["key"]: r for r in result["rows"]}
+        self.assertEqual(sorted(rows), [A, B])
+        self.assertEqual(rows[A]["transcript"], str(a_reads))
+        self.assertEqual(rows[B]["transcript"], str(b_reads))
+        return rows
+
+    def test_start_time_links_threads_with_nothing_else_to_go_on(self):
+        first, other = self.originals()
+        with sqlite3.connect(self.db_path) as db:
+            db.execute("DELETE FROM messages")
+        self.assert_rows(collect.collect(), first, other)
+
+    def test_resumed_thread_nearer_the_neighbour_stays_with_its_chat(self):
+        _, other = self.originals()
+        second = self.resumed(RELEASED)
+        rows = self.assert_rows(collect.collect(), second, other)
+        self.assertEqual((rows[A]["status"], rows[A]["question"]), ("idle", ""))
+        self.assertEqual(rows[A]["text"], RELEASED)
+        self.assertEqual(rows[B]["question"], B_ASK)
+        waiting = collect.collect()["waiting"]
+        self.assertEqual(list(waiting), [B])
+
+    def test_resumed_thread_is_matched_by_prompt_before_any_reply_is_saved(self):
+        _, other = self.originals()
+        second = self.resumed()
+        result = collect.collect()
+        rows = self.assert_rows(result, second, other)
+        self.assertEqual(rows[A]["status"], "running")
+        self.assertNotIn(A, result["waiting"])
+        self.assertEqual(rows[B]["question"], B_ASK)
+
+    def test_saved_reply_beats_prompt_and_start_time(self):
+        self.originals()
+        self.add_message(B, 2, "user", [text_block("Implement Part B")],
+                         ts=self.t0 + 700)
+        path = self.add_codex(A2, started=self.t0 + 107, events=[
+            self.said(702, "user", "Implement Part B"),
+            self.said(900, "assistant", RELEASED)])
+        self.add_message(A, 2, "assistant", [text_block(RELEASED)],
+                         ts=self.t0 + 900, thread=A2)
+        rows = {r["key"]: r for r in collect.collect()["rows"]}
+        self.assertEqual(rows[A]["transcript"], str(path))
+
+    def test_older_thread_still_working_keeps_the_chat_running(self):
+        first, _ = self.originals()
+        self.resumed(RELEASED)
+        self.digest()
+        with first.open("a") as f:
+            f.write(json.dumps(self.task(800, "task_started")) + "\n")
+            f.write(json.dumps({
+                "type": "response_item", "timestamp": self.iso(850),
+                "payload": {"type": "custom_tool_call", "name": "exec",
+                            "input": "render"}}) + "\n")
+        result = collect.collect()
+        row = {r["key"]: r for r in result["rows"]}[A]
+        self.assertEqual(row["status"], "running")
+        self.assertEqual(row["tools"], {"exec": 1})
+
+    def left_behind(self, working=True):
+        """A's first thread never finishes and A moves on to a second one."""
+        first, _ = self.originals()
+        if working:
+            self.thread(A1, 24, 31, ["Implement Part A"])
+        self.resumed(RELEASED)
+        return first
+
+    def hold_open(self, path):
+        held = path.open("rb")
+        self.addCleanup(held.close)
+
+    def claude_process(self):
+        process = subprocess.Popen(["claude-stand-in", "60"],
+                                   executable=shutil.which("sleep"))
+        self.addCleanup(process.wait)
+        self.addCleanup(process.kill)
+        return process.pid
+
+    def test_old_thread_still_working_after_the_chat_moved_on_warns(self):
+        self.hold_open(self.left_behind())
+        polled = self.poll()
+        self.assertTrue(polled["material"])
+        self.assertTrue(self.row(polled, A)["unseen"])
+        self.assertFalse(self.row(polled, B)["unseen"])
+        warning = ('Heads up: "Part A" has an older session still working '
+                   "that Goose isn't showing you.")
+        self.assertIn(warning, self.digest().splitlines())
+        self.assertFalse(self.poll()["material"])
+        later = self.digest()
+        self.assertTrue(later.startswith(warning), later)
+
+    def test_a_quiet_old_thread_is_still_listed_and_named(self):
+        self.originals(age=3000)
+        first = self.thread(A1, 24, 31, ["Implement Part A"])
+        self.resumed(RELEASED)
+        os.utime(first, (time.time() - 1800, time.time() - 1800))
+        self.hold_open(first)
+        self.assertTrue(self.row(self.poll(), A)["unseen"])
+
+    def test_no_warning_once_the_old_thread_has_no_process(self):
+        self.left_behind()
+        self.assertNotIn("Heads up", self.digest())
+
+    def test_no_warning_once_the_old_thread_has_finished(self):
+        self.hold_open(self.left_behind(working=False))
+        self.assertNotIn("Heads up", self.digest())
+
+    def test_a_newer_thread_that_has_not_replied_in_the_chat_does_not_warn(self):
+        self.originals()
+        first = self.thread(A1, 24, 31, ["Implement Part A"])
+        self.add_message(A, 2, "assistant", [text_block("On it.")],
+                         ts=self.t0 + 40, thread=A1)
+        self.thread(A2, 90, 702, ["Implement Part A", "make the ending funnier"])
+        self.hold_open(first)
+        self.assertNotIn("Heads up", self.digest())
+
+    def claude_left_behind(self, pid):
+        self.t0 = time.time() - 1000
+        self.add_session(A, name="Part A", provider="claude-acp", created=time.strftime(
+            "%Y-%m-%d %H:%M:%S", time.gmtime(self.t0)))
+        self.add_message(A, 1, "user", [text_block("Implement Part A")], ts=self.t0 + 31)
+        path = self.add_claude(A1, started=self.t0 + 24, pid=pid)
+        with path.open("a") as f:
+            f.write(json.dumps({
+                "type": "user", "timestamp": self.iso(31),
+                "message": {"role": "user", "content": [
+                    text_block("Implement Part A")]}}) + "\n")
+        self.add_message(A, 2, "assistant", [text_block(RELEASED)],
+                         ts=self.t0 + 900, thread=A2)
+
+    def test_old_claude_thread_still_working_warns(self):
+        self.claude_left_behind(self.claude_process())
+        self.assertIn('Heads up: "Part A"', self.digest())
+
+    def test_busy_claude_record_with_no_process_does_not_warn(self):
+        self.claude_left_behind(pid=999999999)
+        self.assertNotIn("Heads up", self.digest())
+
+    def test_idle_second_copy_does_not_hide_a_busy_claude_thread(self):
+        self.add_claude(SID, status="busy", started=time.time() - 300,
+                        pid=self.claude_process())
+        self.add_claude(SID, status="idle", started=time.time() - 200)
+        found = collect.claude_candidates()
+        self.assertEqual([a["status"] for a in found], ["busy"])
+
+    def waiting_on(self, sid, ask, thread):
+        state = collect.load_state()
+        state["waiting"][sid] = {"id": sid, "name": sid, "ask": ask,
+                                 "since": self.t0, "last_real_ts": self.t0}
+        state["sessions"][sid] = {"status": "needs", "ask": ask,
+                                  "last_text": ask, "thread": "cx:" + thread}
+        collect.save_state(state)
+
+    def test_resumed_question_stays_listed_after_its_window(self):
+        self.originals(age=3 * 3600)
+        second = self.resumed("Should I publish it?")
+        for path in self.rollouts.glob("*.jsonl"):
+            os.utime(path, (self.t0 + 900, self.t0 + 900))
+        self.waiting_on(A, OLD_ASK, A1)
+        result = collect.collect()
+        rows = {r["key"]: r for r in result["rows"]}
+        self.assertEqual(list(rows), [A])
+        self.assertEqual(rows[A]["transcript"], str(second))
+        self.assertEqual(result["waiting"][A]["ask"], "Should I publish it?")
+
+    def test_state_written_by_the_old_matching_is_repaired(self):
+        first, other = self.originals()
+        second = self.resumed(RELEASED)
+        state = collect.load_state()
+        state["cursors"][A] = {"kind": "bytes", "path": str(first),
+                               "offset": first.stat().st_size}
+        state["cursors"][B] = {"kind": "bytes", "path": str(second),
+                               "offset": second.stat().st_size}
+        state["sessions"][A] = {"status": "needs", "ask": OLD_ASK,
+                                "last_text": OLD_ASK}
+        state["sessions"][B] = {"status": "idle", "ask": "",
+                                "last_text": RELEASED}
+        state["waiting"][A] = {"id": A, "name": "Part A", "ask": OLD_ASK,
+                               "since": self.t0 + 500, "last_real_ts": self.t0 + 500}
+        os.makedirs(collect.STATE_DIR, exist_ok=True)
+        with open(collect.STATE_PATH, "w") as f:
+            json.dump(state, f)
+
+        report = self.digest()
+        saved = self.state()
+        self.assertNotIn("a-f1f5", report)
+        self.assertNotIn(RELEASED, saved["sessions"][B]["last_text"])
+        self.assertEqual(saved["sessions"][B]["ask"], B_ASK)
+        self.assertEqual(saved["sessions"][A]["last_text"], RELEASED)
+        self.assertEqual(list(saved["waiting"]), [B])
+        self.assertNotIn(A, saved["cursors"])
+        self.assertNotIn(B, saved["cursors"])
+        for sid, path in ((A1, first), (A2, second), (B1, other)):
+            self.assertEqual(saved["cursors"]["cx:" + sid]["offset"],
+                             path.stat().st_size)
+        self.assertTrue(self.digest().startswith("No change."))
 
 
 if __name__ == "__main__":

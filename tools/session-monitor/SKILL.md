@@ -94,6 +94,20 @@ listed until that session moves on or you drop it, for at most 12 hours.
 This is a rule about wording, so it can miss an oddly phrased request or list
 one that needs no answer.
 
+## Old sessions still working
+
+A Claude or Codex chat can have more than one session behind it. Quitting Goose,
+or switching between phone and computer, may start a new one on your next
+message while the old one carries on where you cannot see it. Once a different
+session has replied in that chat, every update says so:
+
+    Heads up: "Part 38" has an older session still working that Goose isn't showing you.
+
+The old session counts only while its program is still running, not because its
+log still says busy. The monitor warns and never stops anything. It cannot tell
+apart two copies of one session, such as one held by the computer and one by
+the phone.
+
 ## When it posts
 
 The strip, or on the phone the timer, posts

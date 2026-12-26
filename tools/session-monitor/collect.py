@@ -45,6 +45,10 @@ TEXT_CHARS = 400
 ASK_CHARS = 140
 WAITING_KEEP_SECS = 12 * 3600
 WAITING_LINES = 20
+MOVED_ON_SECS = 60
+THREAD_PREFIX = {"claude": "cc:", "codex": "cx:"}
+REPLY_LOOKBACK = "-3 days"
+PROMPT_SCAN_MAX = 4 * 1024 * 1024
 
 DEFAULT_SETTINGS = {
     "routine_minutes": 5,
@@ -110,7 +114,35 @@ def load_state():
     if not isinstance(state.get("seen"), dict):
         state["seen"] = {"claude": {}}
     state["seen"].setdefault("claude", {})
+    _move_chat_cursors(state)
     return state
+
+
+def _thread_key(path):
+    """State key of the Claude or Codex thread that writes a transcript."""
+    name = os.path.basename(path)
+    if name.startswith("rollout-"):
+        return "cx:" + recall.codex_reader().rollout_sid(path)
+    return "cc:" + os.path.splitext(name)[0]
+
+
+def _move_chat_cursors(state):
+    """Byte cursors once sat under the chat id, but a chat can hold several threads.
+
+    Move each to its thread, and note on the chat which thread its saved text
+    came from.
+    """
+    for key, entry in list(state["cursors"].items()):
+        if not (re.fullmatch(r"\d{8}_\d+", key) and entry.get("kind") == "bytes"
+                and entry.get("path")):
+            continue
+        thread = _thread_key(entry["path"])
+        kept = state["cursors"].get(thread)
+        if not kept or kept.get("offset", 0) < entry.get("offset", 0):
+            state["cursors"][thread] = entry
+        del state["cursors"][key]
+        if key in state["sessions"]:
+            state["sessions"][key].setdefault("thread", thread)
 
 
 def save_state(state):
@@ -454,6 +486,14 @@ def _claude_transcript(meta):
     return None
 
 
+def _is_claude_process(pid):
+    try:
+        with open(f"/proc/{int(pid)}/cmdline", "rb") as f:
+            return b"claude" in f.read()
+    except (OSError, TypeError, ValueError):
+        return False
+
+
 def claude_candidates(within=WINDOW_MIN, keep=()):
     now = time.time()
     cutoff = now - within * 60
@@ -477,7 +517,12 @@ def claude_candidates(within=WINDOW_MIN, keep=()):
         status = meta.get("status") or ""
         if status != "busy" and mtime < cutoff and sid not in keep:
             continue
+        kept = found.get(sid)
+        if (kept and status != "busy" and kept["status"] == "busy"
+                and _is_claude_process(kept["pid"])):
+            continue
         found[sid] = {
+            "pid": meta.get("pid"),
             "sid": sid,
             "name": meta.get("name") or "(Claude)",
             "status": status,
@@ -719,8 +764,10 @@ def _goose_for_agent(provider, started_ts):
             db.close()
     except sqlite3.Error:
         return None
-    if not row:
-        return None
+    return _chat_row(row) if row else None
+
+
+def _chat_row(row):
     return {
         "goose_id": row["id"],
         "name": row["name"] or "(untitled)",
@@ -728,6 +775,227 @@ def _goose_for_agent(provider, started_ts):
         "updated_ts": goose_ts(row["updated_at"]),
     }
 
+
+def _chats_by_reply():
+    """{thread id: Goose chat id}. Goose saves the thread id on each ACP reply.
+
+    A thread copied into a later chat stays with the chat made first.
+    """
+    try:
+        db = recall.open_src()
+        try:
+            rows = db.execute("""
+                SELECT m.session_id AS chat,
+                       json_extract(m.metadata_json,
+                                    '$.inference.providerSessionId') AS thread
+                FROM sessions s CROSS JOIN messages m ON m.session_id = s.id
+                WHERE s.updated_at >= datetime('now', ?)
+                  AND m.role = 'assistant'
+                  AND instr(m.metadata_json, 'providerSessionId')
+                GROUP BY s.id, thread
+                ORDER BY s.created_at DESC
+            """, (REPLY_LOOKBACK,)).fetchall()
+        finally:
+            db.close()
+    except sqlite3.Error:
+        return {}
+    return {r["thread"]: r["chat"] for r in rows if r["thread"]}
+
+
+def _prompt_in(raw, kind):
+    """(epoch, texts) when a transcript line is something the user sent, else (0, empty)."""
+    nothing = 0, set()
+    if b'"user"' not in raw:
+        return nothing
+    try:
+        rec = json.loads(raw.decode("utf-8", "replace"))
+    except (ValueError, UnicodeError):
+        return nothing
+    if not isinstance(rec, dict) or rec.get("isMeta") or rec.get("isCompactSummary"):
+        return nothing
+    if kind == "codex":
+        wanted, message = "response_item", rec.get("payload")
+    else:
+        wanted, message = "user", rec.get("message")
+    if (rec.get("type") != wanted or not isinstance(message, dict)
+            or message.get("role") != "user"):
+        return nothing
+    content = message.get("content")
+    if isinstance(content, str):
+        content = [{"text": content}]
+    texts = {" ".join(str(b.get("text") or "").split())
+             for b in content or [] if isinstance(b, dict)}
+    texts = {t for t in texts if t and not t.startswith("<")}
+    return (recall.claude_ts(rec.get("timestamp")), texts) if texts else nothing
+
+
+def _first_prompt(path, kind):
+    """(epoch, texts) of the first thing a thread was asked, or (0, empty)."""
+    scanned = 0
+    try:
+        with open(path, "rb") as f:
+            for raw in f:
+                scanned += len(raw)
+                if scanned > PROMPT_SCAN_MAX:
+                    break
+                asked, texts = _prompt_in(raw, kind)
+                if texts:
+                    return asked, texts
+    except OSError:
+        pass
+    return 0, set()
+
+
+def _chat_by_prompt(path, kind):
+    """The one chat holding the thread's first prompt as a user message.
+
+    Covers a thread with no saved reply yet. Goose saves the message just
+    before it hands it to the agent.
+    """
+    asked, texts = _first_prompt(path, kind)
+    if not asked:
+        return None
+    try:
+        db = recall.open_src()
+        try:
+            rows = db.execute("""
+                SELECT session_id, content_json FROM messages
+                WHERE role = 'user'
+                  AND timestamp BETWEEN datetime(?, 'unixepoch')
+                                    AND datetime(?, 'unixepoch')
+            """, (asked - 120, asked + 5)).fetchall()
+        finally:
+            db.close()
+    except sqlite3.Error:
+        return None
+    chats = set()
+    for row in rows:
+        try:
+            blocks = json.loads(row["content_json"])
+        except (TypeError, ValueError):
+            continue
+        if any(b.get("type") == "text"
+               and " ".join(str(b.get("text") or "").split()) in texts
+               for b in blocks):
+            chats.add(row["session_id"])
+    return chats.pop() if len(chats) == 1 else None
+
+
+def _host_chat(agent, kind, by_reply):
+    """The Goose chat a Claude or Codex thread belongs to, best evidence first.
+
+    A chat gets a new thread when it is picked up again, long after the chat
+    was made, so start time alone can name a neighbouring chat.
+    """
+    chat = by_reply.get(agent["sid"]) or _chat_by_prompt(agent["transcript"], kind)
+    if chat:
+        try:
+            db = recall.open_src()
+            try:
+                row = db.execute(
+                    "SELECT id, name, created_at, updated_at FROM sessions"
+                    " WHERE id = ?", (chat,)).fetchone()
+            finally:
+                db.close()
+        except sqlite3.Error:
+            row = None
+        if row:
+            return _chat_row(row)
+    return _goose_for_agent(kind + "-acp", agent["started_ts"])
+
+
+def _thread_activity(agent):
+    newest = _codex_activity_ts if agent["thread_kind"] == "codex" else _jsonl_last_ts
+    return (newest(agent["transcript"]) or agent["mtime"], agent["started_ts"])
+
+
+def _still_working(agent, now):
+    if agent["thread_kind"] == "claude":
+        return agent.get("status") == "busy"
+    return (agent["mtime"] > now - STALL_SECS
+            and _codex_task_state_from_file(agent["transcript"]) == "started")
+
+
+
+def _last_prompt_ts(path, kind, max_scan=64 * 1024 * 1024, chunk=262144):
+    """Epoch of the newest thing the user sent a thread, or 0. Reads from the end."""
+    try:
+        with open(path, "rb") as f:
+            pos = f.seek(0, os.SEEK_END)
+            floor = max(0, pos - max_scan)
+            leftover = b""
+            while pos > floor:
+                step = min(chunk, pos - floor)
+                pos -= step
+                f.seek(pos)
+                lines = (f.read(step) + leftover).split(b"\n")
+                leftover = lines.pop(0) if pos > 0 else b""
+                for raw in reversed(lines):
+                    asked = _prompt_in(raw, kind)[0]
+                    if asked:
+                        return asked
+    except OSError:
+        pass
+    return 0
+
+
+def _held_open(path):
+    target = os.path.realpath(path)
+    for fd in glob.iglob("/proc/[0-9]*/fd/*"):
+        try:
+            if os.readlink(fd) == target:
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def _running_now(agent):
+    """On a task in a process that still exists. A killed thread never says it stopped."""
+    if agent["thread_kind"] == "claude":
+        return agent.get("status") == "busy" and _is_claude_process(agent.get("pid"))
+    return (_held_open(agent["transcript"])
+            and _codex_task_state_from_file(agent["transcript"]) == "started")
+
+
+def _newest_reply(chat_id):
+    """(epoch, thread id) of the last reply Goose saved in a chat."""
+    try:
+        db = recall.open_src()
+        try:
+            row = db.execute("""
+                SELECT created_timestamp AS at,
+                       json_extract(metadata_json,
+                                    '$.inference.providerSessionId') AS thread
+                FROM messages
+                WHERE session_id = ? AND role = 'assistant'
+                  AND instr(metadata_json, 'providerSessionId')
+                ORDER BY created_timestamp DESC LIMIT 1
+            """, (chat_id,)).fetchone()
+        finally:
+            db.close()
+    except sqlite3.Error:
+        return 0, ""
+    if not row:
+        return 0, ""
+    at = float(row["at"] or 0)
+    return (at / 1000 if at > 1e11 else at), row["thread"] or ""
+
+
+def _has_unseen_worker(group, chat_id):
+    """Whether a thread is still working after another one has replied in its chat.
+
+    Only a saved reply counts as the chat moving on. A newer thread on its own
+    could be a tool's own session that was matched to the chat by start time.
+    """
+    answered, thread = _newest_reply(chat_id)
+    for agent in group:
+        if not thread or agent["sid"] == thread or not _running_now(agent):
+            continue
+        heard = _last_prompt_ts(agent["transcript"], agent["thread_kind"])
+        if heard and answered > heard + MOVED_ON_SECS:
+            return True
+    return False
 
 
 def _bytes_blocks(reader, path, cursor, lines):
@@ -867,9 +1135,14 @@ def collect(now=None):
     finished_window = int(settings.get("finished_window", 5)) * 60
     rows = {}
     listed = state["waiting"]
+    by_reply = _chats_by_reply()
+    wanted = {k[3:] for k in listed if k.startswith(("cc:", "cx:"))}
+    wanted |= {str((state["sessions"].get(k) or {}).get("thread") or "")[3:]
+               for k in listed}
+    wanted |= {thread for thread, chat in by_reply.items() if chat in listed}
     goose = goose_candidates(keep=listed)
-    claude = claude_candidates(keep={k[3:] for k in listed if k.startswith("cc:")})
-    codex = codex_candidates(keep={k[3:] for k in listed if k.startswith("cx:")})
+    claude = claude_candidates(keep=wanted)
+    codex = codex_candidates(keep=wanted)
     waiting = {}
     dismissed = {}
     used_claude = set()
@@ -918,64 +1191,44 @@ def collect(now=None):
                 used_codex.add(item["acp_sid"])
         rows[key] = item
 
-    for c in claude:
-        if c["sid"] in used_claude:
-            continue
-        host = _goose_for_agent("claude-acp", c["started_ts"])
-        if host and host["goose_id"] in rows:
-            item = rows[host["goose_id"]]
-            item["mtime"] = max(item.get("mtime") or 0, c["mtime"])
-            if item["kind"] == "claude" and not item.get("transcript"):
-                item["acp_sid"] = c["sid"]
-                item["transcript"] = c["transcript"]
-                item["status_hint"] = c["status"]
-                item["waiting_for"] = c["waiting_for"]
-            used_claude.add(c["sid"])
-            continue
-        key = host["goose_id"] if host else "cc:" + c["sid"]
-        if key in rows:
-            used_claude.add(c["sid"])
-            continue
-        rows[key] = {
-            "key": key, "kind": "claude", "goose_id": host["goose_id"] if host else None,
-            "acp_sid": c["sid"], "transcript": c["transcript"],
-            "name": host["name"] if host else c["name"],
-            "provider": "claude-acp", "session_type": "user",
-            "created_ts": host["created_ts"] if host else c["started_ts"],
-            "updated_ts": c["mtime"],
-            "working_dir": c["cwd"], "status_hint": c["status"],
-            "waiting_for": c["waiting_for"], "cwd": c["cwd"], "mtime": c["mtime"],
-        }
-        used_claude.add(c["sid"])
+    threads = {}
+    for kind, found, used in (("claude", claude, used_claude),
+                              ("codex", codex, used_codex)):
+        for agent in found:
+            if agent["sid"] in used:
+                continue
+            host = _host_chat(agent, kind, by_reply)
+            thread = THREAD_PREFIX[kind] + agent["sid"]
+            key = host["goose_id"] if host else thread
+            threads.setdefault(key, []).append(
+                dict(agent, thread=thread, thread_kind=kind, host=host))
 
-    for c in codex:
-        if c["sid"] in used_codex:
-            continue
-        host = _goose_for_agent("codex-acp", c["started_ts"])
-        if host and host["goose_id"] in rows:
-            item = rows[host["goose_id"]]
-            item["mtime"] = max(item.get("mtime") or 0, c["mtime"])
-            if item["kind"] == "codex" and not item.get("transcript"):
-                item["acp_sid"] = c["sid"]
-                item["transcript"] = c["transcript"]
-                item["model"] = c["model"]
-            used_codex.add(c["sid"])
-            continue
-        key = host["goose_id"] if host else "cx:" + c["sid"]
+    for key, group in threads.items():
+        host_id = group[0]["host"]["goose_id"] if group[0]["host"] else None
+        unseen = bool(host_id) and _has_unseen_worker(group, host_id)
         if key in rows:
-            used_codex.add(c["sid"])
+            rows[key]["unseen"] = unseen
+            rows[key]["mtime"] = max([rows[key].get("mtime") or 0]
+                                     + [t["mtime"] for t in group])
             continue
+        group.sort(key=_thread_activity)
+        current, others = group[-1], group[:-1]
+        kind, host = current["thread_kind"], current["host"]
         rows[key] = {
-            "key": key, "kind": "codex", "goose_id": host["goose_id"] if host else None,
-            "acp_sid": c["sid"], "transcript": c["transcript"],
-            "name": host["name"] if host else c["name"],
-            "provider": "codex-acp", "session_type": "user",
-            "created_ts": host["created_ts"] if host else c["started_ts"],
-            "updated_ts": c["mtime"], "working_dir": c["cwd"],
-            "model": c["model"], "originator": c["originator"],
-            "cwd": c["cwd"], "mtime": c["mtime"],
+            "key": key, "kind": kind, "goose_id": host["goose_id"] if host else None,
+            "acp_sid": current["sid"], "transcript": current["transcript"],
+            "thread": current["thread"], "others": others,
+            "name": host["name"] if host else current["name"],
+            "provider": kind + "-acp", "session_type": "user",
+            "created_ts": host["created_ts"] if host else current["started_ts"],
+            "updated_ts": current["mtime"], "mtime": current["mtime"],
+            "working_dir": current["cwd"], "cwd": current["cwd"],
+            "status_hint": current.get("status") or "",
+            "waiting_for": current.get("waiting_for") or "",
+            "model": current.get("model") or "",
+            "originator": current.get("originator") or "",
+            "unseen": unseen,
         }
-        used_codex.add(c["sid"])
 
     folded = {}
     for key, item in list(rows.items()):
@@ -986,18 +1239,34 @@ def collect(now=None):
 
     observed = []
     for key, item in rows.items():
-        cursor_entry = state["cursors"].get(key) or {}
+        thread = item.get("thread")
+        cursor_entry = state["cursors"].get(thread or key) or {}
         if cursor_entry.get("path") and cursor_entry.get("path") != item.get("transcript"):
             cursor = None
         else:
             cursor = cursor_entry.get("id", cursor_entry.get("offset"))
 
         blocks, new_cursor, last, reset, codex_records = _read_item(item, cursor, state)
+        conversation = [b for b in blocks if b["kind"] != "tool"]
+        extra_cursors = {}
+        others_working = False
+        for other in item.get("others") or []:
+            entry = state["cursors"].get(other["thread"]) or {}
+            if entry.get("path") != other["transcript"]:
+                offset = recall.end_cursor(other["transcript"])
+            else:
+                more, offset = _read_item(
+                    {"kind": other["thread_kind"], "transcript": other["transcript"]},
+                    entry.get("offset"), state)[:2]
+                blocks = more + blocks
+            extra_cursors[other["thread"]] = {
+                "kind": "bytes", "offset": offset, "path": other["transcript"]}
+            others_working = others_working or _still_working(other, now)
+
         tally = {}
         for b in blocks:
             tally_add(tally, b["kind"])
 
-        conversation = [b for b in blocks if b["kind"] != "tool"]
         last_text = last_assistant_text(conversation)
         reasoning = newest_reasoning(conversation)
         user_text = newest_user_text(conversation)
@@ -1023,6 +1292,11 @@ def collect(now=None):
                     effects.append(effect)
 
         previous = state["sessions"].get(key) or {}
+        switched = bool(thread and previous and previous.get("thread") != thread)
+        if switched:
+            previous = {k: v for k, v in previous.items() if k not in
+                        ("ask", "last_text", "last_real_ts", "codex_task",
+                         "finished_at")}
         prev_status = previous.get("status") or ""
 
         block_activity = max([b["ts"] for b in blocks if b.get("ts")] or [0])
@@ -1032,7 +1306,8 @@ def collect(now=None):
             activity = max(activity, stamp or 0)
 
         real_activity = max(previous.get("last_real_ts") or 0, block_activity)
-        if not real_activity and previous.get("last_text") and item.get("transcript"):
+        if (not real_activity and (switched or previous.get("last_text"))
+                and item.get("transcript")):
             if item["kind"] == "claude":
                 real_activity = _jsonl_last_ts(item["transcript"])
             elif item["kind"] == "codex":
@@ -1066,17 +1341,20 @@ def collect(now=None):
                 running = (item.get("updated_ts") or 0) > now - RUNNING_SECS
             idle = not running
 
+        if others_working:
+            running, idle = True, False
+
+        seen_text = previous.get("last_text") or ""
         if last_text:
             ask = ask_line(last_text)
         elif "ask" in previous:
             ask = previous["ask"]
         else:
-            seen_text = previous.get("last_text") or ""
-            if previous and idle:
+            if idle and (previous or cursor is not None):
                 tail = _read_item(item, None, state)[0]
                 seen_text = last_assistant_text(tail, seen_text)
             ask = ask_line(seen_text)
-        final_text = clip(last_text or previous.get("last_text") or "", TEXT_CHARS)
+        final_text = clip(last_text or seen_text, TEXT_CHARS)
 
         blocked = idle and item["kind"] == "claude" and bool(
             item.get("status_hint") == "waiting" or item.get("waiting_for"))
@@ -1104,7 +1382,8 @@ def collect(now=None):
                 "id": item.get("goose_id") or item.get("acp_sid") or key,
                 "name": item.get("name") or "(untitled)",
                 "ask": ask,
-                "since": (listed.get(key) or {}).get("since") or real_activity or now,
+                "since": ((not switched and (listed.get(key) or {}).get("since"))
+                          or real_activity or now),
                 "last_real_ts": real_activity,
             }
         age_min = int(max(0, now - (item.get("created_ts") or activity or now)) / 60)
@@ -1123,6 +1402,11 @@ def collect(now=None):
             if "stalled" not in report:
                 report.append("stalled")
             material = True
+        unseen = bool(item.get("unseen"))
+        if unseen and not previous.get("unseen"):
+            if "unseen" not in report:
+                report.append("unseen")
+            material = True
 
         finished_at = previous.get("finished_at")
         if running:
@@ -1132,7 +1416,7 @@ def collect(now=None):
         if status == "idle" and finished_at and now - finished_at <= finished_window:
             status = "finished"
 
-        changed = bool(blocks) or (
+        changed = bool(blocks) or "unseen" in report or (
             prev_status != status
             and not (prev_status == "needs" and status == "idle"))
         if verdicts:
@@ -1167,9 +1451,12 @@ def collect(now=None):
             "changed": changed,
             "report": report,
             "material": material,
+            "unseen": unseen,
             "subs": [],
             "cursor": None if cursor is None else cursor,
             "new_cursor": new_cursor,
+            "thread": thread or "",
+            "extra_cursors": extra_cursors,
             "reset": reset,
             "codex_task": codex_task,
             "updated_ts": item.get("updated_ts") or 0,
@@ -1211,7 +1498,7 @@ def collect(now=None):
 
     visible = []
     for row in observed:
-        if row["status"] in ("running", "stalled", "needs"):
+        if row["status"] in ("running", "stalled", "needs") or row["unseen"]:
             visible.append(row)
         elif row.get("finished_at") and now - row["finished_at"] <= finished_window:
             visible.append(row)
@@ -1294,8 +1581,12 @@ def _commit_poll(result):
             "provider": row["provider"],
             "age_minutes": row["age_minutes"],
             "question": row["question"],
+            "thread": row["thread"],
+            "unseen": row["unseen"],
             "last_seen": result["now"],
         })
+        for thread, cursor in row["extra_cursors"].items():
+            state["cursors"].setdefault(thread, cursor)
     state["pending_digest"] = bool(result["pending_digest"])
     state["waiting"] = result["waiting"]
     state["dismissed"] = result["dismissed"]
@@ -1332,6 +1623,7 @@ def _board_row(row, now):
         "material": row["material"],
         "question": row["question"],
         "finished_at": row["finished_at"],
+        "unseen": row["unseen"],
         "subs": [{"id": s["id"], "name": s["name"], "tools": s["tools"],
                   "verdicts": s["verdicts"]} for s in row["subs"]],
     }
@@ -1389,11 +1681,18 @@ def _digest_rows(result):
     return rows
 
 
+def heads_up(rows):
+    return [f'Heads up: "{clip(redact(row["name"]), 40)}" has an older session still '
+            "working that Goose isn't showing you."
+            for row in rows if row["unseen"]]
+
+
 def format_digest(result):
     rows = _digest_rows(result)
-    waiting = waiting_text(result["waiting"], result["now"])
+    warnings = heads_up(result["rows"])
+    waiting = "\n".join(warnings + [waiting_text(result["waiting"], result["now"])])
     if not rows:
-        return "No change.\n" + waiting
+        return waiting if warnings else "No change.\n" + waiting
     state = load_state()
     since = state.get("last_digest_ts") or state.get("started_ts") or result["now"]
     stamp = time.strftime("%H:%M", time.localtime(result["now"]))
@@ -1441,10 +1740,11 @@ def digest():
         if row["kind"] == "goose":
             state["cursors"][row["key"]] = {"kind": "goose", "id": new_cursor}
         else:
-            state["cursors"][row["key"]] = {
+            state["cursors"][row["thread"] or row["key"]] = {
                 "kind": "bytes", "offset": new_cursor,
                 "path": row.get("transcript") or "",
             }
+        state["cursors"].update(row["extra_cursors"])
         for sub in row["subs"]:
             if sub.get("new_cursor") is not None:
                 state["cursors"][sub["id"]] = {"kind": "goose", "id": sub["new_cursor"]}
@@ -1465,6 +1765,8 @@ def digest():
             "provider": row["provider"],
             "age_minutes": row["age_minutes"],
             "question": row["question"],
+            "thread": row["thread"],
+            "unseen": row["unseen"],
             "last_seen": result["now"],
         })
     finished_window = int(result["settings"].get("finished_window", 5)) * 60

@@ -326,7 +326,9 @@ def waiting_sentence(waiting):
 
 
 def start_text(data, ticking):
-    reply = [how_line(data.get("settings") or {}, ticking), waiting_sentence(data.get("waiting"))]
+    reply = ([how_line(data.get("settings") or {}, ticking)]
+             + collect.heads_up(data.get("sessions") or [])
+             + [waiting_sentence(data.get("waiting"))])
     return "\n".join([board_summary(data), "Reply with exactly this and nothing else:"]
                      + [line for line in reply if line])
 

@@ -19,6 +19,8 @@ import tempfile
 import time
 import unittest
 
+import server
+
 HERE = Path(__file__).resolve().parent
 SERVER = HERE / "server.py"
 BOARD = HERE / "board.html"
@@ -477,6 +479,16 @@ class ServerTests(unittest.TestCase):
             self.assertNotIn("_meta", again)
             self.assertIn("monitor_digest", again["content"][0]["text"])
         self.assertEqual(self.owner()["chat"], "20261214_8")
+
+
+class StartReplyTests(unittest.TestCase):
+    def test_a_new_monitor_names_an_old_session_still_working(self):
+        rows = [{"name": "Part A", "status": "running", "unseen": True},
+                {"name": "Part B", "status": "running", "unseen": False}]
+        lines = server.start_text({"sessions": rows}, True).splitlines()
+        self.assertEqual(lines[2:], [HOW_LINE, (
+            'Heads up: "Part A" has an older session still working '
+            "that Goose isn't showing you.")])
 
 
 if __name__ == "__main__":
