@@ -15,6 +15,12 @@ def levels(e):
     return dict(db=db.get(e["id"],-18.2), pan=.05 if e["speaker"]=="M" else -.05)
 
 
+def process(e,x):
+    if e["id"] in ("goon","find","fix"):
+        x = x + .42*sound.filt(x,[1700,5360])
+    return sound.speech(x)
+
+
 def design(s):
     rng = np.random.default_rng(453)
     first,second,miss = b.reports()
@@ -23,6 +29,8 @@ def design(s):
     f = np.arange(len(music))/sound.spf
     gain = np.interp(f,[0,first-8,first+16,second-38,second,second+24,miss,miss+13,
                         miss+34,miss+49,len(f)/sound.spf],[1.56,1.49,.96,.96,1.29,.96,.94,1.84,1.84,1.,1.15])
+    verse = when("line.goon.start")
+    gain *= np.interp(f-verse,[-8,0,47,68],[1.,.66,.66,1.])
     s.add("music",music*gain,db=-34.1,pan=-.14,fade=.055)
     t=sound.clock(s.samples/sound.rate)
     wind = (.7*sound.air(rng,len(t),135,593)+.25*sound.air(rng,len(t),1570,4500))
@@ -32,7 +40,7 @@ def design(s):
     for start in [5,when("line.traits.start-12"),when("line.reward.start-16"),
                   when("line.app.start-17"),when("line.found.end-8")]:
         s.fx("paper",start,db=-36.7,seconds=.48,pan=-.14)
-    for frame in (second-30,miss-87,miss+42):
+    for frame in (second-27,miss-70,miss+42):
         s.fx("cloth",frame,seconds=.39,db=-39.5,pan=.09)
     # Dry report. The first two get a little paper slap. The last answers with falling grit.
     bang=sound.raw(marv_pistol.SOUND)[31*sound.spf:48*sound.spf]

@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from ensemble import men as palette, studio, hands
 from model import Mesh, rx, ry, rz
-from motion import ease
+from motion import ease, keys
 import look, play, business, marv_pistol, pink_coupe as coupe
 import blocking as b
 import paper, grounds
@@ -17,8 +17,10 @@ def pose(k, f):
         if 36<t<53:
             # Lift fingers clear of the padded surface before turning to Gus.
             arm = business.crew().arm(k,"L",f)
-            lift = ease(t,36,40)-ease(t,40,53)
-            wrist = arm["wrist"] + np.array([-.067,.138,-.015])*lift
+            start = business.crew().arm(k,"L",f-t+36)["wrist"]
+            end = business.crew().arm(k,"L",f-t+53)["wrist"]
+            wrist = keys(t, [(36,*start), (40,.279,1.194,-.058),
+                             (45,.176,1.111,-.132), (53,*end)])
             hands.repose(p,{"L":dict(arm,wrist=wrist)})
     return p
 
@@ -60,7 +62,7 @@ def pistol(m,f):
 
 
 def sheet(m,f):
-    m.box([0,0,-.0006],[.306,.421,.001],"efe0bd","grain",3,34)
+    grounds.sign(m,"reverse",[0,0,-.0006],.306,.421)
     grounds.sign(m,"wanted",[0,0,.0002],.306,.421)
 
 
@@ -86,16 +88,16 @@ def target(m,f):
         # A fan of loose earth and grit to the right. The paper never kicks.
         origin = b.landing(miss) + np.array([1.35,0,.31])
         rng = np.random.default_rng(45)
-        for j in range(33):
+        for j in range(45):
             dx,dy,dz = rng.uniform([-.7,.06,-.51],[-.1,1.26,.52])
             age = t/(19+j%7)
-            size = (.035+.025*(j%3)) if j<19 else (.18+.043*(j%4))
-            delta = [dx*age,dy*age-(1.45 if j<19 else .26)*age**2,dz*age]
+            size = (.028+.014*(j%3)) if j<19 else (.16+.042*(j%4))
+            delta = [dx*age,dy*age-(1.75 if j<19 else .24)*age**2,dz*age]
             fade = (1-ease(age,.43,1.27))*ease(age,-.04,.18)
             if fade>0:
                 radius=size*fade
-                c=(["805338","6d432f","ffd181"] if j<19 else ["e0a162","edbd83","fcce89"])[j%3]
-                m.ball(origin+delta,[radius*.78,radius,radius*.94],c,"plaster",6,.18,36)
+                c=(["805338","6d432f","ffd181"] if j<19 else ["de9f62","edbd83","fcce89"])[j%3]
+                m.ball(origin+delta,[radius*.78,radius,radius*1.11],c,"plaster",6,.33,36)
 
 
 def stage(width,samples):

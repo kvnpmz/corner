@@ -200,10 +200,18 @@
       "reads": [
         "You're taking her to dinner?",
         "You're taking her to dinner?!",
-        "You're... taking her to dinner?"
+        "You're... taking her to dinner?",
+        {
+          "delivery": "You're... taking her to dinner?",
+          "tag": "dinner-2",
+          "shorten": [
+            16,
+            36
+          ]
+        }
       ],
-      "pick": 2,
-      "why": "The listener preferred the isolated You're in both orders. Hold on his face."
+      "pick": 3,
+      "why": "Keep the distinct You're that was clearer in the listening comparison, but cut twenty silent frames so the hesitation doesn't repeat the wait after the miss."
     },
     "found": {
       "gap": 6,

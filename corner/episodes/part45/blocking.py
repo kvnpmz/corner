@@ -26,7 +26,7 @@ def prop(name, f):
     first, second, miss = reports()
     # Always parallel to the lane on the pad. The muzzle stays in the lane
     # even through the twitch just before the last report.
-    flight = [(first, 0, 9, 34), (second, 34, 11, 36), (miss, 100, 12, 35)]
+    flight = [(first, 0, 9, 34), (second, 27, 11, 36), (miss, 75, 12, 35)]
     up = 0.
     kick = 0.
     for hit, lead, hold, land in flight:
@@ -68,11 +68,11 @@ def camera(f, shot):
     # between paper and reader, and leave room below for the captions.
     which = shot["camera"]
     if which == "portrait":
-        aim, eye, angle = [0,-.003,0],[.009,.014,.247],102
+        aim, eye, angle = [0,-.003,0],[.004,.014,.247],104
     elif which == "detail":
-        aim, eye, angle = [0,.009,0],[-.006,.012,.225],83
+        aim, eye, angle = [0,.004,0],[-.006,.012,.225],57
     elif which == "offer":
         aim, eye, angle = [0,-.182,0],[.013,-.125,.211],106
     else:
-        aim, eye, angle = [0,-.142,0],[-.043,-.155,.44],68
+        aim, eye, angle = [0,-.119,0],[-.02,-.088,.483],67
     return center+spin@eye, center+spin@aim, angle

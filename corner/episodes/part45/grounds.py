@@ -29,7 +29,10 @@ def outdoors():
         shades=choose([["264640","3b6151","54735a"],["364c40","506b4c","839053"],["324b4a","406057","648256"]])
         for j,c in enumerate(shades):
             v=h*(.61-.11*j)
-            m.tube([[x,h*(.19+.223*j),z],[x+.21,h*(.68+.19*j),z]], [v*.55,.065],c,"plaster",7,.15,31)
+            m.tube([[x,h*(.19+.196*j),z],[x+.21,h*(.63+.17*j),z]], [v*.55,.065],c,"plaster",7,.15,31)
+            if r<17:
+                m.ball([x+.32*cos(i),h*(.38+.203*j),z+.4*sin(i)],
+                       [v*.45,v*.54,v*.39],c,"plaster",6,.25,31)
     for i in range(40):
         a=i*.497
         r=between(8.3,12)
@@ -43,7 +46,7 @@ def outdoors():
     for i in range(64):
         z=between(-7,7)
         y=between(.14,3.5)
-        m.ball([6.73+y*.55,y,z],[1.03,between(.47,1),between(.42,1.4)],
+        m.ball([6.83+y*.55,y,z],[1.1,between(.61,1.11),between(.48,1.5)],
                choose(["ad6741","bd7950","a26040","93573a","bc794b"]),"plaster",7,.1,32)
     for i in range(80):
         x,z=between(.98,6.1),between(-3,3)
@@ -82,8 +85,9 @@ def outdoors():
         m.box([.56,.053,z],[.44,.092,.17],"293b3e","metal",2,30)
         m.box([.56,.85,z],[.39,.16,.145],"dc9834","metal",2,30)
     m.box([.562,.976,0],[.418,.068,1.52],"825037","elm",3,30)
-    m.box([.562,1.015,0],[.392,.01,.68],"193234","rib",4,30)
-    m.box([.544,1.028,0],[.306,.017,.31],"243735","rib",4,30)
+    m.box([.562,1.012,0],[.392,.004,.68],"193234","rib",4,30)
+    # Narrow raised pad under the forward end. The hand settles on the lower mat.
+    m.box([.572,1.025,0],[.15,.022,.286],"243735","rib",4,30)
     sign(m,"line",[.35,.977,0],.38,.055,-90)
     with m.at(b.BULL,ry(-90)):
         for side in (-1,1):

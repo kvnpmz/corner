@@ -118,7 +118,10 @@ def upload(scope):
     def send(key,im):
         grain = rng.normal(1,.05,(im.height,im.width,1))
         scope.map(key,np.asarray(im)/255*grain)
-    send("wanted",wanted())
+    poster=wanted()
+    send("wanted",poster)
+    # Afternoon sunlight just catches the printing through the stock.
+    send("reverse",Image.blend(Image.new("RGB",poster.size,"#eddbbb"),poster,.077))
     send("rings",bull())
     for key,label,w,h,bg,ink in [
         ("lane","03",140,108,"#f3b643",INK),
