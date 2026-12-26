@@ -63,9 +63,9 @@ def host(p, f, last):
         t = f - when("moment.party")
         right = hands.touching("R", [-2.954, 1.522, .555], [-.84,-.47,-.88],
                                [.04,-.43,.95], [0,-1,-.45], "cup", "palm")
-        point = hands.spec(root + [.73,.497,-.102], [.43,-.9,.15],
-                           [1,-.06,-.15], [0,-.78,.33], "point")
-        left = hands.blend(left, (ease(t, 5, 22),point,[.045,0,.137]))
+        point = hands.spec(root + [.525,.535,.44], [.43,-.9,.15],
+                           [1,.353,-.26], [0,-.78,.33], "point")
+        left = hands.blend(left, (ease(t, 9, 25),point,[.045,0,.137]))
     # Lift the moustache at the corners with the nod.
     p["proud"] = last
     return hands.repose(p, dict(L=left,R=right))
@@ -100,11 +100,11 @@ def emerge(k, f):
 
 
 def wave(p, f):
-    t = f - when("shot.heels.start")
+    t = f - when("shot.wave.start")
     lift = ease(t,-7,12)
     wave = .32*sin(t*.49)
     right = hands.spec(p["S"] + [-.32+wave*.118,-.13+.31*lift,.21], [-1,-1,-.28],
                        [wave,1,.08],[0,0,1],"flat")
-    left = hands.spec(p["S"] + [.274,-.31+.026*sin(t*.17),.235],[.84,-1,-.58],
+    left = hands.spec(p["S"] + [.290,-.385+.023*sin(t*.17),.235],[.84,-1,-.58],
                       [-.36,-.85,.2],[-1,0,0],"hold")
     return hands.repose(p,dict(R=right,L=left))

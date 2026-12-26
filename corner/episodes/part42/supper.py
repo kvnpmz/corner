@@ -1,5 +1,6 @@
 """A pair of hotel china side plates. A little cocktail sauce, citrus and prawns."""
-from model import O, ry, rx
+from functools import lru_cache
+from model import Mesh, O, ry, rx
 
 
 def prawn(m):
@@ -39,10 +40,6 @@ def table(m):
         m.lathe(O,[(.83,.35),(.85,.35),(.87,.353),(.87,0)],"45212b","elm",24,.4,33)
         m.lathe(O,[(.61,.38),(.85,.357),(.876,.342),(.88,0)],"872645","cloth",28,.47,33)
         m.lathe(O,[(.622,.383),(.633,.382)],"fadd89","cloth",28,.36,33)
-
-
-from functools import lru_cache
-from model import Mesh
 
 
 @lru_cache(None)

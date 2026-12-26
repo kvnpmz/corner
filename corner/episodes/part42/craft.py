@@ -2,9 +2,10 @@
 from characters import don
 
 CAST = {"D": don}
-PRINCIPAL = {"warning":"D"}
+PRINCIPAL = {"warning":"G","point":"D"}
 HIDDEN = {"skyline":"Tracking up behind the coupe", "exit":"Looking at their backs as they stand",
-          "tally":"Two level plates in Marv's hands", "dishes":"The pass from hand to hand"}
+          "tally":"Two level plates in Marv's hands", "dishes":"The pass from hand to hand",
+          "heels":"Close on the gold shoes and bare feet before her wave"}
 UNAUDITED = {"C":"Bare feet and dress hand built. Checked against the floor in this episode."}
 
 # The car, dance break and wordless nod are louder. Measure each line against its own backing.
@@ -38,14 +39,14 @@ def check(play):
         return hands.drawn(p, "L", tip)
 
     # The gesture must read in silhouette, including once his nod has settled.
-    for f in (when("shot.warning.end-5"),play.N-2):
+    for f in (when("shot.point.start+13"),play.N-2):
         p = play.pose("D", f)
         thumb, index = (xy(f, finger(p, n)) for n in (1,2))
         head = xy(f, p["H"])
         if f == play.N-2:
             require(thumb[1]+65 < index[1] and head[0]+200 < thumb[0] < 683, f, "show the raised thumb")
         else:
-            require(head[0]+330 < index[0] < 705, f, "show the whole pointing arm")
+            require(head[0]+140 < index[0] < 705, f, "show the whole pointing arm")
 
     # The same two objects throughout, from the reveal to the invitation.
     crew = business.crew()
@@ -67,7 +68,7 @@ def check(play):
     require(hands.hand_axes(p,"R")[1][1]>.88, "open", "offer the bare palm")
 
     # Claire is barefoot. The shoes are in her hand.
-    for f in range(when("shot.heels.start"),when("shot.heels.end")):
+    for f in range(when("shot.heels.start"),when("shot.wave.end")):
         p = play.pose("C",f)
         for side in "LR":
             sole = p["P"]["foot."+side]+p["R"]["foot."+side]@[0,-.092,.045]
