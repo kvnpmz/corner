@@ -158,7 +158,7 @@ def design(session):
     fx(s - 7, (sine(t, 118) + .6 * sine(t, 236)) * np.exp(-t * 38) + .5 * air(t, 300, 2600) * np.exp(-t * 90), -39, .1)
     for i, h in enumerate((784., 1046.5)):
         t = clock(.8)
-        fx(s - 3 + 5 * i, (sine(t, h) + .3 * sine(t, 2 * h) + .12 * sine(t, 3.01 * h)) * np.exp(-t * 6.5), -40, .12, .003, "atmosphere")
+        fx(s - 3 + 5 * i, (sine(t, h) + .3 * sine(t, 2 * h) + .12 * sine(t, 3.01 * h)) * np.exp(-t * 6.5), -35, .12, .003, "atmosphere")
     # Foam slides over the glass in long soft washes, with nothing in them that could pass for a knock.
     for f, sec, db, pan in ((m("front") - 2, 1.5, -39, 0.), (m("side") - 6, 1.6, -40, -.35), (m("shut") - 4, 1.4, -41, .3)):
         t = clock(sec)
@@ -168,11 +168,12 @@ def design(session):
     # Two blunt blows of a fist on glass packed with foam.
     session.fx("cloth", int(m("thump1")) - 13, seconds=.3, db=-39, pan=-.2)
     for f, db, h in ((m("thump1"), -17.5, 98.), (m("thump2"), -16., 91.)):
-        t = clock(.34)
-        x = np.sin(2 * np.pi * (h * t - 34 * t * t)) * np.exp(-t * 15) * 1.3
-        x += .55 * air(t, 140, 820) * np.exp(-t * 42) + .10 * air(t, 900, 3000) * np.exp(-t * 70)
-        x += .10 * (sine(t, 417) + .7 * sine(t, 655)) * np.exp(-t * 24)
-        fx(f, x, db, -.22, .0006)
+        t = clock(.46)
+        x = 1.25 * np.sin(2 * np.pi * (h * t - 22 * t * t)) * np.exp(-t * 11)
+        x += .75 * np.sin(2 * np.pi * (2.1 * h * t - 60 * t * t) + .5) * np.exp(-t * 17)
+        x += .80 * air(t, 90, 420) * np.exp(-t * 26) + .34 * air(t, 420, 1500) * np.exp(-t * 48)
+        shiver = np.sign(sine(t, 63)) * air(t, 500, 2100) * np.exp(-((t - .05) / .045) ** 2)      # the pane in its rubber
+        fx(f, (x + .10 * shiver) * np.clip(t / .004, 0, 1), db, -.22, .0006)
     # The knob: two detents and a breath of static between the stations.
     k = m("knob")
     for f, db in ((k, -30), (k + 3, -32)):
