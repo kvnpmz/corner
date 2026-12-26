@@ -352,7 +352,7 @@
     },
     {
       "id": "payment",
-      "at": "line.bill.start+7",
+      "at": "word.bill.treat",
       "camera": "claim",
       "visible": [
         "G"
