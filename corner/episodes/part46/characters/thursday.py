@@ -90,14 +90,28 @@ def cylinder(p):
 
 
 def cradle(p):
-    a, C = cylinder(p),p["C"]
+    """Two different heights keep both thumbs out of the label."""
+    a,C = cylinder(p),p["C"]
     arms = {}
-    for side,s,y in (("L",1,.244),("R",-1,.123)):
-        dest = a+C@[s*.068,y,.038]
-        arms[side]=hands.touching(side,dest,C@[s*.58,-1,-.42],C@[-s*.44,.15,.87],
-                                  C@[-s,0,-.62],"cup","palm")
-    return hands.repose(p,arms)
+    for side,s,y in (("L",1,.225),("R",-1,.096)):
+        dest = a+C@[s*.076,y,.052]
+        hand = hands.touching(side,dest,C@[s*.58,-1,-.42],C@[-s*.48,.13,.87],
+                              C@[-s*.87,0,-.48],"lap","palm")
+        hand["thumb"] = [-34,5,6]
+        hand["curl"] *= 1.14
+        arms[side] = hand
+    previous = p.get("touch")
 
+    def fit(side, vertices):
+        if previous:
+            previous(side, vertices)
+        local = (vertices-a)@C
+        faces = hands.hand_data(side)[1]
+        local[:,[0,2]] = hands.wrap(local[:,[0,2]], faces, .073)
+        vertices[:] = local@C.T+a
+
+    p["touch"] = fit
+    return hands.repose(p,arms)
 
 def oxygen(m,p):
     a,C = cylinder(p),p["C"]
@@ -126,8 +140,10 @@ def oxygen(m,p):
                    [.021,.028,.015],"e9e2d8","grain",7)
             m.tube([[s*.009,.015,.094],[s*.039,.022,.092],[s*.065,.013,.073]],
                    [.003,.007,.002],"d2c6b4","grain",7)
-    m.tube([local(0,-.153,.111),a+C@[-.165,.214,.006],a+C@[-.115,.18,.06],
-            a+C@[-.095,.28,.06],a+C@[-.076,.356,.044],a+C@[0,.37,0]],.0048,
+    m.tube([local(0,-.153,.111),a+C@[-.181,.228,.013],a+C@[-.169,.182,.034],
+            a+C@[-.15,.161,.054],a+C@[-.132,.155,.064],a+C@[-.112,.166,.071],
+            a+C@[-.101,.2,.063],a+C@[-.096,.29,.06],a+C@[-.081,.338,.044],
+            a+C@[-.054,.361,.018],a+C@[0,.37,0]],.0048,
            "a4c9c3","metal",7)
 
 

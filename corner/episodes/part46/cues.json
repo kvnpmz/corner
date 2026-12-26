@@ -22,15 +22,17 @@
       }
     },
     "P": {
-      "sit": [0.286, 1.005, -16],
-      "idle": "still"
+      "sit": [0.249, 1.003, -16],
+      "idle": "still",
+      "seat": 0.23
     },
     "D": {
-      "sit": [-0.13, -1.69, 14],
+      "sit": [-0.133, -1.69, 14],
       "idle": {
         "style": "still",
         "blink": 4.2
-      }
+      },
+      "seat": 0.32
     }
   },
   "cameras": {
@@ -55,7 +57,7 @@
       "at": "word.enchanted.enchanted",
       "over": 43
     },
-    "steps": [0, 1.95, 4.45, 0, 1.545, -1.3, 17.9],
+    "steps": [0, 1.83, 4.45, 0, 1.566, -1.3, 14],
     "answer": {
       "from": [0.806, 1.217, 0.822, -0.349, 1.188, 0.05, 26],
       "to": [0.717, 1.256, 0.683, -0.36, 1.223, 0.037, 24.5],
@@ -63,7 +65,9 @@
       "over": 44,
       "curve": "ease"
     },
-    "vow": [-0.74, 1.246, 0.744, 0.293, 1.172, 0.057, 34.5]
+    "vow": [-0.74, 1.246, 0.744, 0.293, 1.172, 0.057, 34.5],
+    "shy": [-0.68, 1.247, 0.65, 0.364, 1.204, 0.023, 25.2],
+    "last": [0, 1.38, 1.74, 0, 1.107, 0.023, 51.6]
   },
   "shots": [
     {"id":"off","at":0,"visible":["G"],"camera":"button","set":"office"},
@@ -74,25 +78,25 @@
     {"id":"ramada","at":"line.hotel.start-5","visible":["M"],"camera":"m","set":"office"},
     {"id":"dread","at":"line.hotel.end-7","visible":["G"],"camera":"recognition","set":"office"},
     {"id":"regular","at":"line.seat.start-4","visible":["M"],"camera":"m","set":"office"},
-    {"id":"who","at":"line.volunteer.start+1","visible":["G"],"camera":"g","set":"office"},
-    {"id":"tank","at":"line.volunteer.start+40","visible":["D"],"camera":"steps","set":"hotel"},
+    {"id":"who","at":"line.volunteer.start-4","visible":["G"],"camera":"g","set":"office","subtitles":329},
+    {"id":"tank","at":"line.volunteer.start+40","visible":["D"],"camera":"steps","set":"hotel","subtitles":329},
     {"id":"recall","at":"shot.tank.start+72","visible":["G"],"camera":"g","set":"office"},
     {"id":"navy","at":"line.sailor.start+23","visible":["D"],"camera":"steps","set":"hotel"},
-    {"id":"twice","at":"shot.navy.start+72","visible":["G"],"camera":"gc","set":"office"},
-    {"id":"sisters","at":"line.nuns.start+35","visible":["D","P"],"camera":"steps","set":"hotel"},
+    {"id":"twice","at":"shot.navy.start+72","visible":["G"],"camera":"gc","set":"office","subtitles":329},
+    {"id":"sisters","at":"line.nuns.start+35","visible":["D","P"],"camera":"steps","set":"hotel","subtitles":329},
     {"id":"silence","at":"shot.sisters.start+72","visible":["M","G"],"camera":"pair","set":"office"},
     {"id":"reason","at":"line.why.start-4","visible":["M"],"camera":"m","set":"office"},
     {"id":"audience","at":"word.choke.choke+2","visible":["G"],"camera":"g","set":"office"},
     {"id":"secret","at":"line.secret.start-4","visible":["M"],"camera":"mc","set":"office"},
     {"id":"years","at":"word.secret.work","visible":["G"],"camera":"gg","set":"office"},
     {"id":"oath","at":"line.promise.start-3","visible":["M"],"camera":"m","set":"office"},
-    {"id":"small","at":"line.promise.end-8","visible":["G"],"camera":"gc","set":"office"},
+    {"id":"small","at":"line.promise.end-8","visible":["G"],"camera":"shy","set":"office"},
     {"id":"night","at":"line.rhyme.start-3","visible":["M"],"camera":"answer","set":"office"},
     {"id":"decision","at":"word.rhyme.buddys","visible":["G"],"camera":"g","set":"office"},
     {"id":"on","at":"moment.on-11","visible":["G"],"camera":"lower","set":"office"},
     {"id":"sworn","at":"line.record.start-1","visible":["G"],"camera":"vow","set":"office"},
     {"id":"witness","at":"word.record.personally","visible":["M"],"camera":"m","set":"office"},
-    {"id":"partner","at":"word.record.out","visible":["M","G"],"camera":"pair","set":"office"}
+    {"id":"partner","at":"word.record.out","visible":["M","G"],"camera":"last","set":"office","subtitles":1040}
   ],
   "actions": [
     ["red","G","look",0,{"to":"switch","manner":"turn","already":true}],
@@ -121,21 +125,21 @@
     ["missing","G","feel","word.volunteer.volunteer+10",{"mood":"worry","over":11,"strength":0.73,"values":{}}],
     ["blinks","G","blink","shot.recall.start+6",{"width":2.5}],
     ["count","G","feel","shot.twice.start+11",{"mood":"quizzical","over":13,"strength":0.7,"values":{}}],
-    ["tankup","D","place","shot.tank.start+24",{"stand":true,"over":23}],
-    ["tanklift","D","phrase","shot.tank.start+23",{"channels":"pitch","keys":[[-15,7],[-5,1],[0,-7],[9,-1],[19,-4],[43,-1]]}],
-    ["tankturn","D","phrase","shot.tank.start+31",{"channels":"yaw gazeX","keys":[[-19,-10,0],[-11,-8,9],[0,9,4],[14,9,-7],[30,1,0],[39,0,0]]}],
+    ["tankup","D","place","shot.tank.start+21",{"stand":true,"over":20}],
+    ["tanklift","D","phrase","shot.tank.start+23",{"channels":"pitch","keys":[[-15,6],[-5,2],[0,-4],[9,0],[19,-1],[43,0]]}],
+    ["tankturn","D","phrase","shot.tank.start+31",{"channels":"yaw gazeX","keys":[[-19,-11,0],[-11,-10,7],[0,1,3],[14,1,-6],[30,-6,0],[39,0,0]]}],
     ["tankhappy","D","feel","shot.tank.start+37",{"mood":"warm","over":14,"strength":0.75,"values":{}}],
-    ["navyseat","D","place","shot.navy.start",{"sit":[-0.13,-1.69,14]}],
-    ["navyup","D","place","shot.navy.start+24",{"stand":true,"over":23}],
-    ["navylift","D","phrase","shot.navy.start+23",{"channels":"pitch","keys":[[-15,7],[-5,1],[0,-7],[9,-1],[19,-4],[43,-1]]}],
-    ["navyturn","D","phrase","shot.navy.start+31",{"channels":"yaw gazeX","keys":[[-19,-10,0],[-11,-8,9],[0,9,4],[14,9,-7],[30,1,0],[39,0,0]]}],
+    ["navyseat","D","place","shot.navy.start",{"sit":[-0.13,-1.69,14],"seat":0.32}],
+    ["navyup","D","place","shot.navy.start+21",{"stand":true,"over":20}],
+    ["navylift","D","phrase","shot.navy.start+23",{"channels":"pitch","keys":[[-15,6],[-5,2],[0,-4],[9,0],[19,-1],[43,0]]}],
+    ["navyturn","D","phrase","shot.navy.start+31",{"channels":"yaw gazeX","keys":[[-19,-11,0],[-11,-10,7],[0,1,3],[14,1,-6],[30,-6,0],[39,0,0]]}],
     ["navyhappy","D","feel","shot.navy.start+37",{"mood":"proud","over":14,"strength":0.75,"values":{}}],
-    ["sistersseat","D","place","shot.sisters.start",{"sit":[-0.368,-1.69,14]}],
-    ["sistersup","D","place","shot.sisters.start+24",{"stand":true,"over":23}],
-    ["sisterslift","D","phrase","shot.sisters.start+23",{"channels":"pitch","keys":[[-15,7],[-5,1],[0,-7],[9,-1],[19,-4],[43,-1]]}],
-    ["sistersturn","D","phrase","shot.sisters.start+31",{"channels":"yaw gazeX","keys":[[-19,-10,0],[-11,-8,9],[0,9,4],[14,9,-7],[30,1,0],[39,0,0]]}],
-    ["sistershappy","D","feel","shot.sisters.start+37",{"mood":"grin","over":14,"strength":0.75,"values":{}}],
-    ["passenger","P","place","shot.sisters.start+43",{"stand":true,"over":24}],
+    ["sistersseat","D","place","shot.sisters.start",{"sit":[-0.29,-1.69,11],"seat":0.32}],
+    ["sistersup","D","place","shot.sisters.start+21",{"stand":true,"over":20}],
+    ["sisterslift","D","phrase","shot.sisters.start+23",{"channels":"pitch","keys":[[-15,6],[-5,2],[0,-4],[9,0],[19,-1],[43,0]]}],
+    ["sistersturn","D","phrase","shot.sisters.start+31",{"channels":"yaw gazeX","keys":[[-19,-7,0],[-11,-6,5],[0,-3,2],[14,-3,-3],[30,-1,0],[39,0,0]]}],
+    ["sistershappy","D","feel","shot.sisters.start+37",{"mood":"warm","over":14,"strength":0.75,"values":{}}],
+    ["passenger","P","place","shot.sisters.start+42",{"stand":true,"over":25}],
     ["family","P","feel","shot.sisters.start+44",{"mood":"warm","over":15,"strength":0.78,"values":{}}],
     ["nod","P","phrase","shot.sisters.start+56",{"channels":"pitch","keys":[[-16,0],[-9,-5],[0,9],[11,-1],[15,0]]}],
     ["company","M","look","shot.silence.start-10",{"to":"G","manner":"turn","already":true}],
@@ -154,11 +158,11 @@
     ["twenty","G","lean","word.twenty.years",{"values":{"bx":9},"rise":15,"hold":16,"fall":33}],
     ["word","M","nod","word.promise.promise.2+1",{"strength":0.72,"rise":8,"fall":11}],
     ["loyal","M","feel","line.promise.end",{"mood":"warm","over":17,"strength":0.53,"values":{}}],
-    ["down","G","look","line.promise.end-1",{"to":"case","manner":"turn","head":13,"share":0.59}],
+    ["down","G","look","line.promise.end-1",{"to":[-0.22,0.83,0.102],"manner":"turn","head":13,"share":0.7}],
     ["weigh","G","feel","line.promise.end+12",{"mood":"hurt","over":14,"strength":0.57,"values":{}}],
     ["swallow","G","blink","line.promise.end+9",{"width":2.7}],
     ["brave","G","look","line.good.start-3",{"to":"M","manner":"turn","head":14}],
-    ["hope","G","feel","word.good.any",{"mood":"worry","over":19,"strength":0.87,"values":{"tilt":-2}}],
+    ["hope","G","feel","line.good.start+17",{"mood":"worry","over":19,"strength":0.87,"values":{"tilt":-2}}],
     ["casual","M","feel","line.rhyme.start+4",{"mood":"amused","over":14,"strength":0.39,"values":{}}],
     ["me","M","lean","word.rhyme.lotion",{"values":{"bx":5},"rise":18,"hold":20,"fall":25}],
     ["dawn","M","feel","word.rhyme.dawn+15",{"mood":"proud","over":25,"strength":0.74,"values":{}}],
@@ -175,7 +179,9 @@
     ["trust","M","look","line.record.start+32",{"to":"G","manner":"turn"}],
     ["joy","M","feel","word.record.pulled+8",{"mood":"warm","over":28,"strength":1.05,"values":{}}],
     ["beam","M","feel","word.record.marv+6",{"mood":"grin","over":19,"strength":1.22,"values":{}}],
-    ["thanks","M","nod","line.record.end+9",{"rise":8,"fall":12,"strength":0.84}]
+    ["thanks","M","nod","line.record.end+9",{"rise":8,"fall":12,"strength":0.84}],
+    ["ownit","G","lean","word.record.pulled-6",{"values":{"bx":10},"rise":32,"hold":"end"}],
+    ["frontrow","M","lean","word.record.marv+6",{"values":{"bx":12},"rise":42,"hold":"end"}]
   ],
   "moments": {"off":12,"on":"line.record.start-13"},
   "marks": {"switch":[0.077,0.87,0.268],"case":[0.172,0.77,-0.243]},
@@ -210,6 +216,10 @@
       "at eight fifteen Thursday evening,",
       "I personally pulled a rabbit",
       "out of Agent Marv."
+    ],
+    "secret": [
+      "You made me promise",
+      "nobody at work would find out."
     ]
   }
 }
