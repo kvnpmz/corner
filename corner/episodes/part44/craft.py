@@ -33,9 +33,16 @@ def check(play):
     assert blocking.impact()[0]>1.6
     for f in range(when("shot.earlier.start"),when("shot.nothing.end")):
         pos,spin=blocking.pistol(f)
-        assert spin[1,0]<-.28 and spin[0,0]>.25
-        for k in "AB":
-            assert play.pose(k,f)["H"][0]<pos[0]
+        assert spin[1,0]<-.28
+        if f==report:
+            assert spin[0,0]>.25
+            for k in "AB":
+                assert play.pose(k,f)["H"][0]<pos[0]
+        import business
+        for side,name,sign in [("L","pistol",1),("R","brace",-1)]:
+            grip=np.array(business.GRIPS[name]["wrist"])*[1,1,sign]
+            hand=play.pose("B",f)["P"]["wrist."+side]
+            assert np.linalg.norm(hand-pos-spin@grip)<.002,(f,side,hand,pos+spin@grip)
     for f in range(when("shot.rescue.start"),when("moment.leave")):
         a,b=[play.pose(k,f) for k in "AB"]
         assert np.linalg.norm(a["H"]-b["H"])>.197

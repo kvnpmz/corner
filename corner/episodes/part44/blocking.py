@@ -23,8 +23,13 @@ def pistol(f):
     t=f-when("moment.report")
     kick=ease(t,0,2)-ease(t,2,11)
     lift=ease(t,-30,-6)-ease(t,14,33)
-    grip=A([.806+.12*lift-.044*kick,1.006+.155*lift+.027*kick,.856+.08*lift])
-    turn=ry(-34)@rz(-61+24*lift+13*kick)
+    # In his own coordinate frame the muzzle points forward. When he
+    # pivots back towards the door he lowers it, keeping both wrists close.
+    import business
+    p=business.pose("B",f)
+    forward=p["R"]["root"]
+    grip=p["P"]["root"]+forward@[.064,.191+.105*lift+.024*kick,.273+.148*lift-.046*kick]
+    turn=forward@ry(-90)@rz(-67+30*lift+13*kick)
     return grip-turn@[-.163,.055,-.03],turn
 
 

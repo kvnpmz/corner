@@ -77,7 +77,7 @@
         "ear": [
           0.03,
           0.058,
-          -0.021
+          -0.026
         ]
       }
     }
@@ -93,12 +93,12 @@
       42
     ],
     "gus": [
-      1.345,
-      1.19,
-      0.561,
-      0.478,
+      1.37,
+      1.191,
+      0.509,
+      0.47,
       1.09,
-      -0.145,
+      -0.177,
       30
     ],
     "money": [
@@ -147,22 +147,22 @@
       54
     ],
     "bank": [
-      0.243,
-      1.998,
-      2.424,
-      1.391,
-      0.762,
-      1.37,
-      61
+      0.197,
+      1.972,
+      2.412,
+      1.298,
+      0.785,
+      1.267,
+      63
     ],
     "wait": [
-      0.046,
-      1.914,
-      3.22,
-      0,
-      1.56,
-      -0.303,
-      51
+      0.08,
+      1.894,
+      3.38,
+      0.039,
+      1.529,
+      -0.243,
+      52
     ],
     "speaker": [
       2.49,
@@ -175,42 +175,42 @@
     ],
     "rhyme": {
       "from": [
-        0.442,
-        1.335,
-        0.413,
-        1.223,
-        1.414,
-        0.082,
-        53
+        0.469,
+        1.34,
+        0.381,
+        1.219,
+        1.397,
+        0.093,
+        56
       ],
       "to": [
-        0.47,
-        1.36,
-        0.367,
-        1.223,
-        1.502,
-        0.109,
-        43
+        0.491,
+        1.345,
+        0.36,
+        1.248,
+        1.477,
+        0.104,
+        46
       ],
       "curve": "ease"
     },
     "key": [
-      0.003,
-      0.91,
-      0.142,
-      0.225,
-      0.806,
-      0.22,
-      56
+      -0.055,
+      0.84,
+      0.111,
+      0.199,
+      0.79,
+      0.207,
+      53
     ],
     "relief": [
-      -0.536,
-      1.703,
-      1.41,
-      -0.051,
-      1.526,
+      -0.477,
+      1.679,
+      1.314,
+      -0.052,
+      1.541,
       0,
-      42
+      41
     ],
     "drive": "python",
     "feet": [
@@ -262,7 +262,7 @@
     {"id":"away","at":"moment.leave","camera":"drive","visible":["M","G"],"set":"street","action":"Two professionals on the road","subtitles":1000}
   ],
   "actions": [
-    ["phone","G","hand",0,{"side":"L","to":"mobile","grip":"handset","rise":0}],
+    ["phone","G","hand",0,{"side":"L","to":"mobile","grip":"handset","rise":0,"offset":[0,-0.022,0.002]}],
     ["stride","M","walk",72,{"to":[1.46,0.21],"face":-104,"gait":"hurry","over":75}],
     ["freeface","M","look",0,{"to":[3,3],"manner":"turn","already":true}],
     ["pride","M","feel",0,{"mood":"proud","strength":0.84,"over":0}],
@@ -310,9 +310,9 @@
     ["flinch","A","blink","moment.report+3",{}],
     ["report","B","blink","moment.report+3",{}],
     ["face","A","walk","moment.report+32",{"face":151,"over":28}],
-    ["turn","B","walk","moment.report+36",{"face":201,"over":29}],
+    ["turn","B","walk","moment.report+36",{"face":170,"over":29}],
     ["listenface","A","look","moment.report+20",{"to":[0,4],"manner":"snap"}],
-    ["silence","B","look","moment.report+21",{"to":[2,1],"manner":"snap"}],
+    ["silence","B","look","moment.report+21",{"to":[25,0],"manner":"snap"}],
     ["slump","A","settle","moment.report+51",{"values":{"bx":8,"pitch":14},"rise":12}],
     ["flat","M","feel","line.scared.start-12",{"mood":"neutral","strength":0.78,"over":10}],
     ["glimmer","G","feel","line.really.start-3",{"mood":"quizzical","strength":1,"over":7}],
@@ -325,13 +325,13 @@
     ["please","G","feel","line.good.start+1",{"mood":"worry","strength":0.79,"over":10}],
     ["convince","G","nod","word.good.good",{"strength":0.53}],
     ["again","M","feel","line.again.start-6",{"mood":"glare","strength":0.82,"over":10}],
-    ["extend","mobile","move","line.noon.start-1",{"to":[0.972,1.235,0.098],"turn":[57,-75,-17],"over":21,"arc":[0.03,0.004,0.09]}],
+    ["extend","mobile","move","line.noon.start-1",{"to":[0.963,1.217,0.098],"turn":[57,-75,-17],"over":21,"arc":[0.044,-0.042,0.065]}],
     ["phoneout","G","look","line.again.end",{"to":[42,0],"manner":"snap"}],
     ["rhyme","M","look","line.again.end+11",{"to":[-3,-43],"manner":"slow"}],
     ["bend","M","settle","line.noon.start+14",{"values":{"bx":11},"rise":21}],
     ["termsface","M","feel","word.noon.noon-4",{"mood":"proud","strength":0.36,"over":10}],
     ["last","M","nod","word.noon.goon",{"strength":0.58}],
-    ["answer","mobile","move","line.deal.start",{"to":"G.ear.L","by":"ear","turn":[0,-3,-23],"over":19,"arc":[0.024,0.006,0.099]}],
+    ["answer","mobile","move","line.deal.start",{"to":"G.ear.L","by":"ear","turn":[0,-3,-23],"over":19,"arc":[0.048,-0.053,0.048]}],
     ["listenagain","G","look","line.noon.end+8",{"to":[9,-8],"manner":"snap"}],
     ["settled","G","feel","line.noon.end+16",{"mood":"neutral","strength":0.78,"over":10}],
     ["condition","G","look","line.start.start-5",{"to":[44,17],"manner":"turn"}],
