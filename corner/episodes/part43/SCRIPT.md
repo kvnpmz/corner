@@ -14,7 +14,7 @@ Gus leans in through the open window.
 **M / secret** I told you my New Year's resolution in confidence.
 **G / toast** You made a toast.
 **M / pot** How much is in the pot?
-**G / grand** $12000.
+**G / grand** 12 grand.
 **M / when** What minute did you pick?
 **G / six** 12:06.
 **M / her** And Linda?

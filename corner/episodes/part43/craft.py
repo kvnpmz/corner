@@ -29,7 +29,8 @@ def check(play):
 
     events = {event["id"]:event for event in play.events}
     assert [events[key]["text"] for key in ("six", "five", "latestsix")] == ["12:06.", "12:05.", "12:06."]
-    for key, amount in (("pants", "$800"), ("off", "$1000"), ("grand", "$12000"), ("nothing", "$6000")):
+    assert events["grand"]["text"] == "12 grand."
+    for key, amount in (("pants", "$800"), ("off", "$1000"), ("nothing", "$6000")):
         assert amount in events[key]["text"]
     assert events["go"]["text"] == "Okay. Go. You've got 60 seconds."
     assert events["go"]["delivery"] == "Okay! Go. You've got sixty seconds!"
