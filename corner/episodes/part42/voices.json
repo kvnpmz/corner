@@ -1,0 +1,174 @@
+{
+  "voices": {},
+  "lines": {
+    "losing": {
+      "direction": "Stunned, trying to get a straight answer",
+      "at": 219,
+      "pick": 0,
+      "why": "A full question in one breath gives him time to cross the floor"
+    },
+    "sees": {
+      "gap": 8,
+      "direction": "Quiet dignity, stated like a fact",
+      "pick": 0,
+      "why": "Short enough for Marv to stay unreadable"
+    },
+    "cover": {
+      "gap": 8,
+      "direction": "Deliberately spell out the absurdity of forty minutes",
+      "pick": 0,
+      "why": "Clear forty minutes, with a beat for the reveal"
+    },
+    "spent": {
+      "gap": 6,
+      "direction": "An accounting, with no self pity",
+      "reads": [
+        "I've spent thirty five of 'em holding two little plates of shrimp.",
+        "I've spent thirty-five of 'em, holding two little plates of shrimp.",
+        "I've spent thirty five of em holding two little plates of shrimp.",
+        "I've, spent thirty-five of 'em holding two little plates of shrimp."
+      ],
+      "pick": 1,
+      "why": "The listener heard the v with less of a break before spent. This keeps the tally brisk."
+    },
+    "bug": {
+      "gap": 5,
+      "direction": "The simplest of explanations",
+      "pick": 0,
+      "why": "A level explanation before he is interrupted"
+    },
+    "in": {
+      "gap": 5,
+      "direction": "Businesslike for one second",
+      "reads": [
+        "Did you get it in?",
+        "Did you get it in?",
+        "Did you get it in?!",
+        "Did you get it, in?"
+      ],
+      "pick": 2,
+      "why": "A clean final in, with no extra syllable"
+    },
+    "yes": {
+      "gap": 3,
+      "direction": "Of course",
+      "pick": 0,
+      "why": "Twenty frames to close the case"
+    },
+    "wife": {
+      "gap": 6,
+      "direction": "Let good land. Back to the grievance.",
+      "reads": [
+        "Good. Cause from here it looked like you were dancing with his wife.",
+        "Good... 'Cause from here, it looked like you were dancing with his wife."
+      ],
+      "pick": 1,
+      "why": "A real pause after Good, then a full second thought"
+    },
+    "song": {
+      "gap": 6,
+      "direction": "Pleading his case",
+      "pick": 0,
+      "why": "The silence before Marv gives him a chance to plead"
+    },
+    "shoes": {
+      "gap": 5,
+      "direction": "An observation that settles it",
+      "reads": [
+        "She's still got her shoes off, Gus.",
+        "She's still got her shoes off, Gus!",
+        "She's still got her shoes off, Gus.",
+        "She's... still got her shoes off, Gus.",
+        "She's, still got her shoes off, Gus."
+      ],
+      "pick": 3,
+      "why": "The contraction comes through on this take"
+    },
+    "told": {
+      "gap": 24,
+      "direction": "A dawning suspicion",
+      "pick": 0,
+      "why": "A quick check before the answer"
+    },
+    "home": {
+      "gap": 6,
+      "direction": "A frank report",
+      "pick": 0,
+      "why": "One measured report, leave the confession to its own cue"
+    },
+    "goon": {
+      "gap": 6,
+      "direction": "Utterly literal",
+      "reads": [
+        "I told him I goon.",
+        "I told him, I goon.",
+        "I told him I goon."
+      ],
+      "pick": 0,
+      "why": "The flatter reading makes this a fact"
+    },
+    "jesus": {
+      "gap": 7,
+      "direction": "Barely taking it in",
+      "pick": 0,
+      "why": "Long enough to play his reaction"
+    },
+    "said": {
+      "gap": 9,
+      "direction": "Now the clincher",
+      "reads": [
+        "You know what he said?",
+        "You know what he said?",
+        "You know, what he said?",
+        "You know what he said?!"
+      ],
+      "pick": 2,
+      "why": "Keeps what audible and gives the question some weight"
+    },
+    "house": {
+      "gap": 11,
+      "direction": "Still Marv, genuinely puzzled",
+      "reads": [
+        "With a husband in the house?",
+        "With a husband, in the house?"
+      ],
+      "pick": 0,
+      "why": "The husband gets an entire beat of his own"
+    },
+    "want": {
+      "gap": 13,
+      "direction": "Resigned, willing to listen",
+      "pick": 0,
+      "why": "A clean question with no extra protest"
+    },
+    "hand": {
+      "gap": 6,
+      "direction": "Matter of fact, a little proud",
+      "pick": 0,
+      "why": "One breath before the real request"
+    },
+    "dance": {
+      "gap": 8,
+      "direction": "Plain request, no speechmaking",
+      "pick": 0,
+      "why": "Direct appeal with room to wait for the answer"
+    },
+    "shrimp": {
+      "gap": 17,
+      "direction": "A decision, almost affectionate",
+      "pick": 0,
+      "why": "Low and decisive, there is no need for more argument"
+    },
+    "rhyme": {
+      "gap": 133,
+      "direction": "A hard won truth, keep dancing",
+      "reads": [
+        "You planted the bug and you danced with his wife. I held the shrimp. That's married life.",
+        "You planted the bug, and you danced with his wife. I held the shrimp. That's married life.",
+        "You planted the bug and you danced with his wife. I held the shrimp... That's married life."
+      ],
+      "pick": 0,
+      "why": "The first line runs together naturally and the last two clauses are distinct"
+    }
+  }
+}
