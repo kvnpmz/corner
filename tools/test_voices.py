@@ -23,7 +23,7 @@ OFFLINE = dict(os.environ, HF_HUB_OFFLINE="1", HF_ENDPOINT="http://127.0.0.1:9",
                HTTP_PROXY="http://127.0.0.1:9", ALL_PROXY="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9",
                http_proxy="http://127.0.0.1:9", all_proxy="http://127.0.0.1:9")
 LINES = [
-    ("pocket-tts", "jean", "Gus, don't look now."),
+    ("pocket-tts", "marv", "Gus, don't look now."),
     ("pocket-tts", "javert", "Marv, you've carried her half a mile."),
     ("phonon", "Harper", "You know I can hear you, right?"),
 ]
@@ -80,7 +80,7 @@ class EngineVoiceTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             out = json.loads(result.stdout.splitlines()[-1])
             first, again = out["first"], out["again"]
-            self.assertTrue(first[0]["path"].startswith("library/vo/cache/pocket-jean-"))
+            self.assertTrue(first[0]["path"].startswith("library/vo/cache/pocket-marv-"))
             self.assertTrue(first[1]["path"].startswith("library/vo/cache/phonon-harper-"))
             self.assertEqual([e["engine"] for e in first], ["pocket-tts 3.3.0", "ptts 0.9.0"])
             self.assertEqual([e["sha256"] for e in again], [e["sha256"] for e in first])

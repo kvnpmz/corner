@@ -11,12 +11,14 @@ Feature: Lock dialogue and turn a scene into a timed performance
     And a pronunciation variant retains the script caption
 
   # test_production.test_bad_voice_script_and_silent_take
+  # test_production.test_marv_and_gus_default_voices
   # test_production.test_speaker_routing_and_custom_alternate
+  # test_voices.test_engine_routes_caches_and_hears
   @T02 @tested
   Scenario: Preserve the voices of the leads
     Given Marv and Gus speak and a guest has a listed alternate voice
     When their readings are resolved
-    Then Marv uses jean and Gus uses javert
+    Then Marv uses marv and Gus uses javert
     And the guest can audition a different supported guest voice
 
   # engine/voicebank.py lines, take, conform
