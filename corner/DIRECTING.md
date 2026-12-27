@@ -144,7 +144,7 @@ Once you've picked the readings through that line, look for **film frames** on t
 **Trying a line quickly**, without an episode:
 
 ```sh
-/workspace/tools/pocket-tts/say jean "It said four minutes." /tmp/line.wav
+/workspace/tools/pocket-tts/say marv "It said four minutes." /tmp/line.wav
 /workspace/tools/phonon/say Delia "Everybody off." /tmp/driver.wav
 /workspace/tools/parakeet/hear /tmp/line.wav
 ```
@@ -516,7 +516,7 @@ If you declare a crossing for a held prop, give it a small grip depth instead of
 ```markdown
 # Part 26 • The Corner • Late Bus
 Story • Two men wait so long for a bus that they move in. Then they hear that the stop has moved.
-Cast • Marv (M, Pocket jean), Gus (G, Pocket javert) and the driver (D, Phonon Delia, heard only).
+Cast • Marv (M, Pocket marv), Gus (G, Pocket javert) and the driver (D, Phonon Delia, heard only).
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white for Gus.
 Ending • Neither man gets up.
 Setting • A bus stop at dusk. Original score "Four Minutes".

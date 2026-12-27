@@ -10,7 +10,7 @@ from scipy.io import wavfile
 fps = 30
 rate = 48000
 spf = rate // fps
-cast = {"M": ("marv", "jean"), "G": ("gus", "javert")}
+cast = {"M": ("marv", "marv"), "G": ("gus", "javert")}
 speakers = {
     "pocket": (Path("/workspace/tools/pocket-tts/say"), "pocket-tts 3.3.0"),
     "phonon": (Path("/workspace/tools/phonon/say"), "ptts 0.9.0"),
@@ -96,7 +96,8 @@ rest_edits = {}
 
 
 def speaker(voice):
-    return "pocket" if voice in ("jean", "javert") else "phonon"
+    # Keep Jean's original cache paths available to earlier films.
+    return "pocket" if voice in ("marv", "javert", "jean") else "phonon"
 
 
 def takekey(voice, text, alt):

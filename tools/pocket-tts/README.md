@@ -1,9 +1,9 @@
 # Pocket TTS
 
-Kyutai's official standalone Pocket TTS, set up to speak Marv (`jean`) and Gus (`javert`) without a network connection. `engine/sound.py` in The Corner calls it for those two voices. Every other character uses [Phonon](../phonon/README.md).
+Kyutai's official standalone Pocket TTS, set up to speak Marv (`marv`) and Gus (`javert`) without a network connection. `engine/sound.py` in The Corner calls it for those two voices. Every other character uses [Phonon](../phonon/README.md).
 
 ```
-tools/pocket-tts/say jean "Gus, don't look now." out.wav
+tools/pocket-tts/say marv "Gus, don't look now." out.wav
 ```
 
 `say VOICE TEXT OUT.wav [SEED]` writes a 24 kHz mono WAV. Pocket TTS has no seed, so the fourth argument is accepted and ignored, and each run gives a slightly different take. `say --version` prints `pocket-tts 3.3.0`.
@@ -14,9 +14,23 @@ tools/pocket-tts/say jean "Gus, don't look now." out.wav
 | `model/model.safetensors` | `kyutai/pocket-tts-without-voice-cloning`, `languages/english_2026-04/model.safetensors` at `d29db7978e464fb90cb3359ee0c69a273b9142cc` | no |
 | `model/tokenizer.json` | the same repo, `languages/english_2026-04/tokenizer.json` at `00eac05ed3d16bdc3f6b5d598874019c34a89214` | no |
 | `voices/jean.safetensors`, `voices/javert.safetensors` | the same repo, `languages/english_2026-04/embeddings/` at `a3055dcb533cf2ec90458008a01e7cef550bae2a` | no |
+| `voices/marv.safetensors` | Custom Marv voice, backed up in `test/tts_audition/pocket_voices/` | no |
 | `english_2026-04.yaml` | the binary's built-in `english_2026-04` settings, with the model paths pointed here and the comments taken out | yes |
 | `say`, `README.md`, `SHA256SUMS` | written for this workspace | yes |
 
-A missing model file can be downloaded again from `https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/<revision>/<path>`, with the revision and path from the table. `sha256sum -c SHA256SUMS` checks every downloaded file. The settings file holds absolute paths, so moving this folder means editing its two `_path` lines.
+A missing model file can be downloaded again from `https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/<revision>/<path>`, with the revision and path from the table. `sha256sum -c SHA256SUMS` checks the installed files. The settings file holds absolute paths, so moving this folder means editing its two `_path` lines.
 
-On 2026-12-18 this binary matched Part 16's takes of both voices closely.
+## Marv
+
+New films use `marv` for M. Keep `jean` and its cached takes for older films. Each voice has its own cache keys. On 2026-12-18 this binary matched Part 16's Jean and Javert takes closely.
+
+The source is `test/tts_audition/pocket_voices/Marv.wav`, a 7.68 s synthetic voice designed from text with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2). The original request is in `test/tts_audition/voice_design/marv/originals/Marv.json`. For the voice export only, the encoder received the 24 kHz mono samples followed by 0.64 s of silence. This helped Marv pronounce the first word of a line. The source WAV is unchanged.
+
+The export used [KevinAHM's English 2026-04 ONNX conversion](https://huggingface.co/KevinAHM/pocket-tts-onnx/tree/58a6d00cf13d239b6748cb0769f35c580a8f606c/onnx/english_2026-04) of [Kyutai Pocket TTS](https://huggingface.co/kyutai/pocket-tts) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The saved voice contains the six layers of attention state and their offsets in Pocket TTS format. For everyday recording, `say` loads this file directly and needs no encoder.
+
+Keep the voice file with the local production backups. To restore a missing copy on this machine, run from the workspace root.
+
+```sh
+install -D -m 644 test/tts_audition/pocket_voices/marv.safetensors tools/pocket-tts/voices/marv.safetensors
+cd tools/pocket-tts && sha256sum -c SHA256SUMS
+```

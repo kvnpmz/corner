@@ -381,6 +381,18 @@ class Studio(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "silent recording"):
             voicebank.audition()
 
+    def test_marv_and_gus_default_voices(self):
+        self.script.write_text("**M / hello** Hello!\n**G / reply** Hello!\n")
+        (self.script.parent / "cues.json").write_text('{"actors":{"M":{},"G":{}}}')
+        voicebank.SPEC.write_text(json.dumps(dict(lines=dict(hello=self.row, reply=self.row))))
+        lines = voicebank.lines()
+        for key, voice in (("hello", "marv"), ("reply", "javert")):
+            self.assertEqual([r["voice"] for r in lines[key][1]], [voice, voice])
+            self.assertEqual(sound.speaker(voice), "pocket")
+        old = sound.takepath("jean", "Hello.", "hello-0")
+        self.assertTrue(old.name.startswith("pocket-jean-"))
+        self.assertNotEqual(old, sound.takepath("marv", "Hello.", "hello-0"))
+
     def test_speaker_routing_and_custom_alternate(self):
         self.script.write_text("**X / hello** Hello!\n")
         self.row["reads"][1] = dict(voice="Zoey")
