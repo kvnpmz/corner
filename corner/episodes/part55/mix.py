@@ -4,7 +4,7 @@ import sound
 import marv_pistol
 from blocking import BANG
 
-GAIN=.78
+GAIN=1.14
 
 
 def levels(event):
@@ -17,10 +17,10 @@ def design(s):
     s.fx('room',db=-47.5)
     s.fx('traffic',db=-52.0)
     # The same record is running even when we can only hear the fans.
-    s.radio('audio/music/skyline_car.mp3',start=3.60,db=-30.5,heard='near',under=.48,
+    s.radio('audio/music/skyline_car.mp3',start=3.60,db=-33.2,heard='near',under=.62,
         then=[(283,'muffled',-38,21),(459,'near',-32,16),(807,'distant',-36,14),
               (1001,'near',-32,8),(1121,'distant',-42,10),(1279,'near',-36,6),
-              (1379,'near',-28,12),(1540,'distant',-68,19),(1620,'full',-18.3,3)],
+              (1379,'near',-31,12),(1540,'distant',-68,19),(1620,'full',-23.5,3)],
         pan=-.053,fade=.033)
 
     def ring(f,hz,db,life=.072,kind=0,pan=0.):
@@ -46,23 +46,23 @@ def design(s):
     foot(1217,-32,-.06)
     s.fx('latch',1222,db=-32)
     bang=sound.raw(marv_pistol.SOUND)[31*sound.spf:47*sound.spf]
-    s.add('foley',bang,frame=BANG,db=-24,fade=.0004)
+    s.add('foley',bang,frame=BANG,db=-26,fade=.0004)
     s.add('atmosphere',sound.filt(bang,[148,2100]),frame=BANG+3,db=-36.4,fade=.0015)
-    ring(BANG+1,827,-24.2,.32,.2,.15)
-    ring(BANG+1,1229,-31,.26,0,.12)
+    ring(BANG+1,827,-28.7,.32,.2,.15)
+    ring(BANG+1,1229,-33,.26,0,.12)
     s.fx('latch',1279,db=-32)
     for f in (1382,1559,1620):
         s.fx('latch',f,db=-26.5)
         ring(f,208,-32,.081,1.2)
     for f in (1410,1560,1620):
-        s.fx('door',f,db=-23 if f==1560 else -26)
+        s.fx('door',f,db=-26 if f==1560 else -29)
         ring(f,82,-29,.155,1.1)
     for i,f in enumerate([1394,1403,1411,1419,1427,1435,1444,1518,1526,1534,1543,1551]):
         foot(f,-30-.97*(i%4),.14 if i%2 else -.12)
     for f in [1449,1457,1470,1484,1497,1535,1703,1717,1733]:
         s.fx('cloth',f,db=-32,seconds=.33)
     for f in range(1634,1687,5):
-        foot(f,-26-.019*(f-1634),.17-(f-1634)*.008)
+        foot(f,-29-.019*(f-1634),.17-(f-1634)*.008)
     for f in range(1656,1698,3):
         foot(f,-32,.12)
     # Applause spreads outward. No crowd voices.

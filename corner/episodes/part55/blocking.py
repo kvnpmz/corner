@@ -91,6 +91,13 @@ def salute(p,f):
 def move(k,f,p):
     if f>=1687 and k in 'AG':return lift(k,f,p)
     if k=='A' and 1444<=f<1532:return salute(p,f)
+    if k=='G' and 548<f<561:
+        # Lead with the knuckles, straight up, until clear of the rolled rim.
+        import business
+        hand=business.crew().arm('G','L',548)
+        hand['wrist']=hand['wrist']+[0,.119*e(f,548,554),0]
+        arm=hands.blend(hand,(e(f,553,561),hands.hang(p,1),[.042,.054,.02]))
+        return hands.repose(p,{'L':arm})
     if k=='G' and 1475<=f<1511:
         w=e(f,1475,1485)-e(f,1501,1511)
         u=e(f,1483,1502)
