@@ -13,7 +13,7 @@ Your whole first reply is one short creative question about whatever matters mos
 After that, keep asking one question at a time.
 
 * Make it easy to answer: a word, yes or no, or a choice between two things.
-* Name the moment and the character. "When Gus brings in the cake, should we see the message before Marv does?"
+* Name the moment and the character. "When Gus brings in the cake, do we see ‘YOU’RE FIRED’ in the icing before Marv does or at the same time?"
 * Ask only about choices that need the owner's input. Decide the rest yourself and list those choices as flexible suggestions for the filmmaking agent.
 * If the owner is unsure, offer one concrete idea to take or leave.
 * If the owner loses the thread, tell the story so far in three short lines and ask again.
