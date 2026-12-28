@@ -1,0 +1,581 @@
+{
+  "version": 1,
+  "title": "Right-Hand Man",
+  "end": 1788,
+  "actors": {
+    "M": {},
+    "G": {}
+  },
+  "cameras": {
+    "lift": "python",
+    "wall": "python",
+    "clock": [
+      -0.93,
+      0.18,
+      10.75,
+      0,
+      0,
+      0,
+      44
+    ],
+    "minute": [
+      0.4,
+      0.18,
+      9.25,
+      0,
+      -0.16,
+      0,
+      40
+    ],
+    "skid": [
+      -1.664,
+      0.32,
+      0.587,
+      0,
+      0.09,
+      -0.135,
+      44
+    ],
+    "gust": [
+      -1.23,
+      -0.153,
+      0.14,
+      -0.068,
+      -0.382,
+      0.333,
+      37
+    ],
+    "chin": [
+      0.187,
+      -0.55,
+      1.518,
+      0.005,
+      0.247,
+      0.13,
+      30
+    ],
+    "m": [
+      -0.26,
+      -0.404,
+      1.63,
+      -0.005,
+      0.207,
+      0.114,
+      31
+    ],
+    "g": [
+      -1.2,
+      0.002,
+      0.126,
+      -0.08,
+      -0.325,
+      0.326,
+      43
+    ],
+    "ask": [
+      -0.933,
+      -0.126,
+      0.137,
+      -0.035,
+      -0.357,
+      0.35,
+      35
+    ],
+    "grip": [
+      -0.886,
+      0.214,
+      0.552,
+      -0.201,
+      -0.072,
+      0.329,
+      39
+    ],
+    "cliff": "python",
+    "two": [
+      -2.23,
+      0.29,
+      0.071,
+      -0.123,
+      -0.066,
+      0.267,
+      40
+    ],
+    "edge": [
+      -2.05,
+      0.27,
+      0.104,
+      -0.11,
+      -0.079,
+      0.29,
+      41
+    ],
+    "mm": [
+      -0.124,
+      -0.434,
+      1.04,
+      0.004,
+      0.29,
+      0.142,
+      31
+    ],
+    "rise": [
+      1.65,
+      1.59,
+      0.31,
+      0.486,
+      1.496,
+      -0.49,
+      35
+    ],
+    "obedient": "python",
+    "latch": [
+      1.95,
+      1.333,
+      0.114,
+      2.655,
+      1.224,
+      -0.811,
+      43
+    ],
+    "shot": [
+      -0.32,
+      1.6,
+      3.56,
+      1.51,
+      1.22,
+      -0.8,
+      59
+    ],
+    "vow": [
+      0.45,
+      1.536,
+      0.05,
+      2.756,
+      1.463,
+      -1.058,
+      33
+    ],
+    "dispatch": [
+      1.1,
+      1.603,
+      0.931,
+      0.34,
+      1.471,
+      -0.371,
+      33
+    ],
+    "hurt": [
+      -0.20099999999999996,
+      0.002,
+      0.126,
+      0.919,
+      -0.325,
+      0.326,
+      43
+    ],
+    "value": [
+      0.739,
+      -0.404,
+      1.63,
+      0.994,
+      0.207,
+      0.114,
+      31
+    ],
+    "fiftynine": [
+      0.875,
+      -0.434,
+      1.04,
+      1.003,
+      0.29,
+      0.142,
+      31
+    ],
+    "pray": [
+      0.06599999999999995,
+      -0.126,
+      0.137,
+      0.964,
+      -0.357,
+      0.35,
+      35
+    ]
+  },
+  "shots": [
+    {
+      "id": "skid",
+      "at": 0,
+      "visible": [
+        "G"
+      ],
+      "camera": "skid",
+      "set": "roof"
+    },
+    {
+      "id": "snatch",
+      "at": 11,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "cliff",
+      "set": "roof"
+    },
+    {
+      "id": "hold",
+      "at": 32,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "two",
+      "set": "roof"
+    },
+    {
+      "id": "twelve",
+      "at": 63,
+      "visible": [
+        "G"
+      ],
+      "camera": "wall",
+      "set": "street"
+    },
+    {
+      "id": "report",
+      "at": 97,
+      "visible": [
+        "G"
+      ],
+      "camera": "gust",
+      "set": "roof"
+    },
+    {
+      "id": "offer",
+      "at": 140,
+      "visible": [
+        "M"
+      ],
+      "camera": "m",
+      "set": "roof"
+    },
+    {
+      "id": "appeal",
+      "at": 178,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "g",
+      "set": "roof"
+    },
+    {
+      "id": "routine",
+      "at": 245,
+      "visible": [
+        "M"
+      ],
+      "camera": "chin",
+      "set": "roof"
+    },
+    {
+      "id": "time",
+      "at": 287,
+      "visible": [],
+      "camera": "clock",
+      "set": "tower"
+    },
+    {
+      "id": "deadline",
+      "at": 331,
+      "visible": [
+        "M"
+      ],
+      "camera": "m",
+      "set": "roof"
+    },
+    {
+      "id": "drop",
+      "at": 372,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "g",
+      "set": "roof"
+    },
+    {
+      "id": "sympathy",
+      "at": 447,
+      "visible": [
+        "M"
+      ],
+      "camera": "chin",
+      "set": "roof"
+    },
+    {
+      "id": "relief",
+      "at": 478,
+      "visible": [
+        "G"
+      ],
+      "camera": "ask",
+      "set": "roof"
+    },
+    {
+      "id": "after",
+      "at": 497,
+      "visible": [
+        "M"
+      ],
+      "camera": "mm",
+      "set": "roof"
+    },
+    {
+      "id": "fingers",
+      "at": 524,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "grip",
+      "set": null,
+      "subtitles": 1020
+    },
+    {
+      "id": "wash",
+      "at": 547,
+      "visible": [
+        "G"
+      ],
+      "camera": "gust",
+      "set": "roof"
+    },
+    {
+      "id": "leave",
+      "at": 577,
+      "visible": [
+        "M"
+      ],
+      "camera": "chin",
+      "set": "roof"
+    },
+    {
+      "id": "no",
+      "at": 612,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "edge",
+      "set": "roof"
+    },
+    {
+      "id": "other",
+      "at": 668,
+      "visible": [
+        "G"
+      ],
+      "camera": "ask",
+      "set": "roof"
+    },
+    {
+      "id": "tried",
+      "at": 714,
+      "visible": [
+        "M"
+      ],
+      "camera": "m",
+      "set": "roof"
+    },
+    {
+      "id": "correction",
+      "at": 762,
+      "visible": [
+        "G"
+      ],
+      "camera": "gust",
+      "set": "roof"
+    },
+    {
+      "id": "chin",
+      "at": 811,
+      "visible": [
+        "M"
+      ],
+      "camera": "chin",
+      "set": "roof"
+    },
+    {
+      "id": "where",
+      "at": 853,
+      "visible": [
+        "G"
+      ],
+      "camera": "ask",
+      "set": "roof"
+    },
+    {
+      "id": "look",
+      "at": 886,
+      "visible": [
+        "G"
+      ],
+      "camera": "wall",
+      "set": "street"
+    },
+    {
+      "id": "catch",
+      "at": 906,
+      "visible": [
+        "M"
+      ],
+      "camera": "m",
+      "set": "roof"
+    },
+    {
+      "id": "align",
+      "at": 935,
+      "visible": [
+        "G"
+      ],
+      "camera": "wall",
+      "set": "street"
+    },
+    {
+      "id": "sweep",
+      "at": 957,
+      "visible": [],
+      "camera": "minute",
+      "set": "tower"
+    },
+    {
+      "id": "clear",
+      "at": 1021,
+      "visible": [
+        "G"
+      ],
+      "camera": "wall",
+      "set": "street"
+    },
+    {
+      "id": "protest",
+      "at": 1084,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "hurt",
+      "set": "roof"
+    },
+    {
+      "id": "coverage",
+      "at": 1130,
+      "visible": [
+        "M"
+      ],
+      "camera": "value",
+      "set": "roof"
+    },
+    {
+      "id": "last",
+      "at": 1164,
+      "visible": [],
+      "camera": "clock",
+      "set": "tower"
+    },
+    {
+      "id": "sorry",
+      "at": 1196,
+      "visible": [
+        "M"
+      ],
+      "camera": "fiftynine",
+      "set": "roof"
+    },
+    {
+      "id": "eyes",
+      "at": 1221,
+      "visible": [
+        "G"
+      ],
+      "camera": "pray",
+      "set": "roof"
+    },
+    {
+      "id": "lift",
+      "at": 1241,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "lift",
+      "set": "roof"
+    },
+    {
+      "id": "whole",
+      "at": 1298,
+      "visible": [
+        "G"
+      ],
+      "camera": "rise",
+      "set": "roof"
+    },
+    {
+      "id": "order",
+      "at": 1369,
+      "visible": [
+        "M"
+      ],
+      "camera": "obedient",
+      "set": "roof"
+    },
+    {
+      "id": "rattle",
+      "at": 1406,
+      "visible": [
+        "M"
+      ],
+      "camera": "latch",
+      "set": "roof"
+    },
+    {
+      "id": "lock",
+      "at": 1436,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "shot",
+      "set": "roof"
+    },
+    {
+      "id": "promise",
+      "at": 1516,
+      "visible": [
+        "M"
+      ],
+      "camera": "vow",
+      "set": "roof"
+    },
+    {
+      "id": "dispatch",
+      "at": 1645,
+      "visible": [
+        "G"
+      ],
+      "camera": "dispatch",
+      "set": "roof"
+    }
+  ],
+  "actions": [],
+  "subtitles": {
+    "hold": [
+      "Hold on, Marv.",
+      "Backup's 20 minutes out."
+    ],
+    "there": [
+      "There.",
+      "You'll miss the coupe."
+    ]
+  }
+}
