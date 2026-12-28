@@ -41,7 +41,7 @@ def wipe(u):
         ctr=rim(angle)+[0,.009,-.015]
         R=rx(23)@rz(angle-87)
         w=ease(u,52,72)*(1-ease(u,98,118))
-        return (1-w)*np.array([.177,.755,.038])+w*ctr,R
+        return (1-w)*np.array([.219,.795,.041])+w*ctr,R
     dx,dy,dz=keys(u,[(134,.152,-.09,-.154),(152,.096,-.046,-.095),(166,-.008,.003,-.014),(173,.026,-.004,-.013),(180,-.017,.004,-.012),(194,.176,-.086,-.156)])
     return np.array([.088+dx,.744+dy,.406+dz]),rz(-28+13*ease(u,165,179))
 
@@ -56,7 +56,7 @@ def arm(k,p,u):
     else:
         normal=rx(23)@[np.cos(.22),np.sin(.22),0]
         take=hands.spec(p["P"]["wrist.L"],[.39,-1,-.39],[0,.29,1],-normal,"wheel")
-        lower=hands.spec(keys(u,[(26,.491,.86,.097),(49,.537,.554,.019),(83,.54,.68,.087)]),[.6,-1,-.3],[0,.5,1],[-1,0,.12],"hold")
+        lower=hands.spec(keys(u,[(26,.459,.865,.097),(49,.526,.554,.014),(83,.54,.68,.087)]),[.6,-1,-.3],[0,.5,1],[-1,0,.12],"hold")
         left=hands.blend(lower,(ease(u,93,111),take,[.087,-.035,-.02]))
         pt,R=wipe(u)
         right=hands.touching("R",pt+R@[.017,-.027,-.016],[-.5,-1,-.52],
@@ -82,7 +82,7 @@ def props(m,f):
     if not 26<=u<194:return
     from staging import phone
     if u<51:
-        with m.at(keys(u,[(26,.465,.906,.123),(49,.536,.526,.024)]),ry(-33)@rx(-11)):phone(m,True)
+        with m.at(keys(u,[(26,.451,.906,.123),(49,.536,.526,.024)]),ry(-33)@rx(-11)):phone(m,True)
     with m.at(*wipe(u)):cloth(m,.105,.139)
     if u>=138:
         m.box([0,.746,.416],[.126,.042,.003],"fbc766","flat",spec=-1)
