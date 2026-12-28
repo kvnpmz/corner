@@ -6,7 +6,7 @@ Morning on a side street. The pink coupe pulls up to the church. Marv gets out. 
 
 **G / marv** Marv?
 
-**M / hours** It's been two hours since my last goon.
+**M / hours** It's been 2 hours since my last goon.
 
 Gus lowers his voice. Through the opening on the aisle a silver haired senator sits alone in the nearest pew.
 
@@ -20,9 +20,9 @@ Gus lowers his voice. Through the opening on the aisle a silver haired senator s
 
 **G / week** This week.
 
-**M / forty** Forty.
+**M / forty** 40.
 
-**G / echo** Forty.
+**G / echo** 40.
 
 **M / slow** Slow week. Monday was a holiday.
 
@@ -32,7 +32,7 @@ Gus lowers his voice. Through the opening on the aisle a silver haired senator s
 
 In the pew, the senator has heard enough. He tips forward and starts to stand.
 
-**G / hail** Forty Hail Marys. Go.
+**G / hail** You owe me 40 prayers. 1 per goon.
 
 **M / bulk** Do you do bulk?
 
@@ -50,10 +50,10 @@ On yet he gets right up again, turns and heads down the aisle.
 
 His steps recede. Marv finishes anyway. Gus looks from the aisle back to the screen.
 
-**M / prayer** Forgive me, Father, for what I've done. And what I'm gonna do at half past one.
+**M / prayer** Forgive me, Father, for what I've done. And what I'm gonna do at half past 1.
 
 Half a beat. Gus is the priest now.
 
-**G / church** A hundred Hail Marys. And get out of my church.
+**G / church** Make it 100 prayers. And get out of my church.
 
 Back outside. Marv gets into the coupe. Skyline on the car radio again as he pulls away.

@@ -299,11 +299,11 @@
       ],
       "camera": "priest",
       "set": "G",
-      "action": "Move the line along."
+      "action": "Name the price without a flicker."
     },
     {
       "id": "bargain",
-      "at": "word.hail.marys",
+      "at": "word.hail.prayers+15",
       "visible": [
         "S"
       ],
@@ -439,7 +439,7 @@
     ["union","M","feel","line.days.start+2",{"mood":"affront","strength":0.7}],
     ["overtime","M","lean","word.days.paying",{"values":{"bx":6,"bz":3}}],
     ["next","G","feel","line.days.end-5",{"mood":"neutral"}],
-    ["sentenceone","G","nod","word.hail.hail",{"strength":0.52}],
+    ["sentenceone","G","nod","word.hail.40",{"strength":0.52}],
     ["impatient","S","look","shot.bargain.start",{"to":[-11,1],"already":true}],
     ["fedup","S","feel","moment.bulk-39",{"mood":"hurt","strength":0.72}],
     ["doorward","S","look","moment.bulk-34",{"to":[65,0],"manner":"whole"}],
@@ -468,7 +468,7 @@
     ["amen","M","blink","line.prayer.start+16",{"rise":5,"until":"line.prayer.end","fall":6}],
     ["glance","G","look","word.prayer.half-2",{"to":[38,0],"lag":6,"head":17}],
     ["takeover","G","feel","line.prayer.end+2",{"mood":"neutral","over":13,"life":0.45}],
-    ["absolute","G","nod","word.church.marys",{"strength":0.38}],
+    ["absolute","G","nod","word.church.prayers",{"strength":0.38}],
     ["out","G","look","word.church.out+3",{"to":[43,-2],"manner":"sidelong"}]
   ],
   "title": "Hail Marv",
@@ -486,15 +486,19 @@
       "That senator's here",
       "to confess to bribery."
     ],
+    "hail": [
+      "You owe me 40 prayers.",
+      "1 per goon."
+    ],
     "church": [
-      "A hundred Hail Marys.",
+      "Make it 100 prayers.",
       "And get out of my church."
     ],
     "costco": [
       "It's a church, Marv.",
       "Not Costco."
     ],
-    "prayer": ["Forgive me, Father,","for what I've done.","And what I'm gonna do","at half past one."],
+    "prayer": ["Forgive me, Father,","for what I've done.","And what I'm gonna do","at half past 1."],
     "days": [
       "I don't goon on my days off.",
       "Nobody's paying me."

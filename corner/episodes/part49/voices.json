@@ -144,21 +144,30 @@
     },
     "hail": {
       "gap": 6,
-      "direction": "Sentence delivered. Next please.",
+      "direction": "State the debt, then the rate, completely straight.",
       "reads": [
-        "Forty Hail Marys. Go.",
-        "Forty Hail Marys, go.",
+        "You owe me forty prayers. One per goon.",
+        "You owe me forty prayers, one per goon.",
+        "You owe me forty prayers... One per goon.",
         {
-          "delivery": "Forty Hail Marys. Go.",
-          "tag": "hail-0",
+          "tag": "hail-2",
+          "delivery": "You owe me forty prayers... One per goon.",
           "shorten": [
-            50,
-            77
+            65,
+            79
+          ]
+        },
+        {
+          "tag": "hail-1",
+          "delivery": "You owe me forty prayers, one per goon.",
+          "shorten": [
+            64,
+            74
           ]
         }
       ],
-      "pick": 2,
-      "why": "A calm sentence, then a dismissive Go. Keep enough silence to see the senator wear out his patience."
+      "pick": 3,
+      "why": "The three words of the rate are easy to pick out. Leave a short pause after prayers so the senator gets his own beat before Marv asks about bulk."
     },
     "bulk": {
       "gap": 6,
@@ -238,14 +247,39 @@
     },
     "church": {
       "gap": 14,
-      "direction": "No anger, no punch. Same voice that gave him forty.",
+      "direction": "As calm as the first time he named the price. No anger.",
       "reads": [
-        "A hundred Hail Marys. And get out of my church.",
-        "A hundred Hail Marys, and get out of my church.",
-        "A hundred Hail Marys. And get out of my church."
+        "Make it one hundred prayers. And get out of my church.",
+        "Make it one hundred prayers, and get out of my church.",
+        "Make it a hundred prayers. And get out of my church.",
+        "Make it a hundred prayers, and get out of my church.",
+        {
+          "tag": "church-0",
+          "delivery": "Make it one hundred prayers. And get out of my church.",
+          "shorten": [
+            66,
+            105
+          ]
+        },
+        {
+          "tag": "church-1",
+          "delivery": "Make it one hundred prayers, and get out of my church.",
+          "shorten": [
+            63,
+            81
+          ]
+        },
+        {
+          "tag": "church-2",
+          "delivery": "Make it a hundred prayers. And get out of my church.",
+          "shorten": [
+            58,
+            103
+          ]
+        }
       ],
-      "pick": 1,
-      "why": "The listener twice picked this flatter ending. A short pause after Marys, and no sharp command."
+      "pick": 5,
+      "why": "He says one hundred clearly. Both listening orders favored the low, even finish on my church. Keep 13 frames of air between the sentences."
     }
   }
 }

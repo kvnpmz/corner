@@ -33,7 +33,12 @@ def check(play):
     assert senator(when("shot.gone.end-1"),"x")>1.01
     assert when("line.prayer.end")+14==when("line.church.start")
     assert all(play.cut[f]["id"]=="sentence" for f in range(when("word.prayer.half"),when("line.church.end")+6))
-    assert play.events[-1]["text"]=="A hundred Hail Marys. And get out of my church."
+    captions={e["id"]:e["text"] for e in play.events}
+    assert captions["hours"]=="It's been 2 hours since my last goon."
+    assert captions["forty"]==captions["echo"]=="40."
+    assert captions["hail"]=="You owe me 40 prayers. 1 per goon."
+    assert captions["prayer"].endswith("at half past 1.")
+    assert play.events[-1]["text"]=="Make it 100 prayers. And get out of my church."
     assert {e["speaker"] for e in play.events}=={"M","G"}
     assert all(s["visible"]==["M"] for s in play.shots if s["set"]=="street")
 
