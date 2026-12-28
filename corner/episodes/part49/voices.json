@@ -9,7 +9,7 @@
         "Forgive me Father, for I have sinned."
       ],
       "pick": 0,
-      "why": "Formal address comes through clearly. The two short beats give Gus time to recognize him."
+      "why": "The whole opening is clear at a low pitch, with enough time on Father for Gus to recognize him."
     },
     "marv": {
       "gap": 7,
@@ -29,7 +29,7 @@
         "It's been two hours since my last goon."
       ],
       "pick": 0,
-      "why": "The last N is clear to the listener and this is the one the transcriber got too."
+      "why": "The listener heard the long oo and the final n in both orders despite the transcript. The look up on hours still fits."
     },
     "cover": {
       "gap": 5,
@@ -57,7 +57,7 @@
         "Then stay in character... Father."
       ],
       "pick": 0,
-      "why": "The listener got every syllable. Father comes as part of a single brisk instruction."
+      "why": "The instruction and Father flow together in one dry breath. Gus gets the hesitation."
     },
     "count": {
       "gap": 17,
@@ -76,8 +76,8 @@
         "Today?",
         "Today?"
       ],
-      "pick": 1,
-      "why": "The T survives, and the listener heard a questioning rise."
+      "pick": 0,
+      "why": "A small rise makes this sound like a genuine question. The listener heard Today as a question in context with the other short lines."
     },
     "week": {
       "gap": 3,
@@ -97,7 +97,7 @@
         "Forty."
       ],
       "pick": 0,
-      "why": "An immediate answer, no figuring on his fingers."
+      "why": "A plain, immediate answer with a clear ending and space for Gus to repeat it."
     },
     "echo": {
       "gap": 9,
@@ -117,7 +117,7 @@
         "Slow week, Monday was a holiday."
       ],
       "pick": 0,
-      "why": "The S in slow survives. Leave the little separation before Monday."
+      "why": "A short break before Monday keeps the excuse clear while the voice stays low."
     },
     "more": {
       "gap": 4,
@@ -140,7 +140,7 @@
         "I don't goon on my days off, nobody's paying me."
       ],
       "pick": 1,
-      "why": "Both orders of the listening test got goon. The second take gives the vowel more time before on."
+      "why": "Both listening orders favored the longer vowel and audible n in goon before on. Holds the same low register through paying me."
     },
     "hail": {
       "gap": 6,
@@ -173,8 +173,8 @@
         "Do you do, bulk?",
         "Doo you do bulk?"
       ],
-      "pick": 3,
-      "why": "The first Do was disappearing in the quick version. All four words are clear to the listener here, and bulk lands without an internal pause."
+      "pick": 7,
+      "why": "All four words came through in both listening orders and in transcription. The first Do is distinct and the pitch stays close to the other questions."
     },
     "costco": {
       "gap": 14,
@@ -196,7 +196,7 @@
         "Can I pay ahead? I've got a big afternoon planned."
       ],
       "pick": 0,
-      "why": "The listener heard the clearest final D here in both comparisons."
+      "why": "Both orders favored this calm take for the final nd of planned. It gives the raised finger its beat."
     },
     "rule": {
       "gap": 5,
@@ -228,13 +228,13 @@
           "delivery": "Forgive me, Father, for what I've done. And what I'm gonna do at half past one.",
           "tag": "prayer-0",
           "shorten": [
-            49,
+            50,
             72
           ]
         }
       ],
       "pick": 2,
-      "why": "Keep the clean rhyme and take out the excess silence after done. Plenty of time for the eyes to return."
+      "why": "The first new reading keeps past clear. Remove 22 quiet frames after done so the rhyme carries through into the look back at the grille."
     },
     "church": {
       "gap": 14,
