@@ -8,14 +8,17 @@ import room
 import business
 from ensemble import hands
 from PIL import Image,ImageDraw,ImageFont
-from motion import ease, keys
+from motion import keys
+from functools import lru_cache
 from model import norm
 import play
 from ensemble import men as palette, studio
 from model import Mesh, rx, ry, rz
 
 
-def tissues(m, f):
+@lru_cache(maxsize=1)
+def carton():
+    m=Mesh()
     m.box([0,.059,0],[.218,.118,.142],"168f9c","grain",4,8)
     for y,c,h in [(.008,"13556c",.015),(.019,"f5c679",.005),(.109,"ffc982",.005),(.119,"24a5ae",.012)]:
         m.box([0,y,0],[.221,h,.145],c,"grain",4,8)
@@ -42,6 +45,16 @@ def tissues(m, f):
             for j in range(len(folds)-1):
                 m.quad([a[j],b[j],b[j+1],a[j+1]],"fffff8","grain",(.3,.3),spec=8)
 
+    return m.pack()
+
+
+def tissues(m, f):
+    for name,part in carton().items():
+        v=part.copy()
+        v[:,:3]=part[:,:3]@m.rot.T+m.pos
+        v[:,3:6]=part[:,3:6]@m.rot.T
+        m.batches[name].append(v)
+
 
 PROPS = {"box":tissues}
 
@@ -60,6 +73,7 @@ def office():
                 m.box([i*.312,.398,.088],[.032,.774,.028],"4a6860","elm",3,32)
     room.window(m)
     room.door(m)
+    room.decorate(m)
     return m
 
 
@@ -77,7 +91,8 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     if(id>=40 && id<=59 && cabin==0)return coupePaint(id,c,n,v);
     if(id>=10 && id<30){
         int t=seated(id,c,n,v,loc);
-        if(id==11 && artist==1)c*=vec3(1.17,1.19,1.23);
+        if(id==11 && artist==1)c*=vec3(1.135,1.18,1.235);
+        if(id==15)c*=1.055;
         if(id==11 && artist==2)c*=vec3(1.46,1.39,1.36);
         if(id==11 || id==21){
             float rim=pow(1.-max(0.,dot(n,v)),2.);
@@ -95,8 +110,11 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         float sun=(smoothstep(.43,.54,a)-smoothstep(1.78,1.94,a));
         float glaze=.94+.06*smoothstep(.36,.64,fract(a*3.6));
         c*=glaze*(.69+.16*smoothstep(.7,1.9,pos.y)+vec3(.26,.16,.048)*sun);
+        float glow=zone(pos.xy,vec2(-1.13,1.32),vec2(.51,.458))*step(pos.z,0.);
+        c+=glow*vec3(.39,.168,.065);
         return -1;
     }
+    if(id==37) {c*=1.09+.047*sin(29.*pos.x);return -1;}
     if(id==32 || id==33){
         vec3 sun=vec3(.73,.74,.84)+max(0.,dot(n,normalize(vec3(.7,.83,.44))))*vec3(.42,.33,.19);
         c*=sun*(id==32?.91:1.);
@@ -113,11 +131,11 @@ def pose(k,f):
     p=business.pose(k,f)
     if k=="D":
         point=keys(f,[(0,0),(392,0),(412,1),(429,1),(448,0)])[0]
-        line=(f%36)/36
-        x=.267-.085*line-.004*np.sin(f*1.3)
+        line=.5-.5*np.cos(f*np.pi/37)
+        x=.248-.082*line-.004*np.sin(f*1.3)
         z=.906+.006*np.sin(.99*f)
-        tilt=norm(np.array([.42,.82,.53])*(1-point)+np.array([-.72,.19,.84])*point)
-        end=np.array([x,.733+.002*np.cos(f*.86),z])*(1-point)+np.array([.20,1.133,.852])*point
+        tilt=norm(np.array([.42,.82,.53])*(1-point)+np.array([-.88,.18,.59])*point)
+        end=np.array([x,.735+.002*np.cos(f*.86),z])*(1-point)+np.array([.28,1.153,.856])*point
         target=end+.049*tilt
         right=hands.touching("R",target,[1,-.86,.12],[-.51,-.2+.43*point,-.8],[-1,-.42,.45],"pinch","pinch")
         hands.repose(p,{"R":right})
@@ -168,7 +186,7 @@ def insert(m,p):
     pen(m,p)
     for side in "LR":
         el,w=(p["P"][b+"."+side] for b in ("lowerarm01","wrist"))
-        m.tube([el+np.array([0,-.031,.389]),el,.55*el+.45*w,w],[.059,.047,.042,.031],"188987","cloth",9,.76,8)
+        m.tube([el+np.array([0,-.043,.438]),el,.55*el+.45*w,w],[.059,.047,.042,.031],"188987","cloth",9,.76,8)
         m.tube([.067*el+.933*w,.04*el+.96*w],.034,"e7aa56","metal",8,.5,8)
 
 
@@ -198,6 +216,6 @@ def draw(f,layers,*,readback=None):
     scene=[dict(layers[0],draws=walls)]
     if play.cut[f]["visible"]==["D"]:
         scene.append(dict(draws=chair,uniforms={"cabin":0}))
-    if play.cut[f]["id"]=="car":
+    if play.cut[f]["id"] in {"car","indicate"}:
         scene.append(dict(draws=road,uniforms={"cabin":0,"coupeTransmission":0.}))
     return scope.render([*scene,*layers[1:]],play.lenses[f],dict(time=f/30),readback=readback)

@@ -42,12 +42,12 @@ def design(session):
     for hz,a,loss in [(976,1,3.65),(981,.26,5.4),(2452,.25,6.3),(4087,.13,10),(516,.14,15)]:
         bell += a*np.exp(-t*loss)*np.sin(2*np.pi*hz*t)
     session.add("foley",bell,frame=ding,db=-30,pan=.32,fade=.0016)
-    session.fx("paper",slide-33,db=-39,seconds=.17,pan=-.25)
+    session.fx("paper",slide-36,db=-42,seconds=.17,pan=-.25)
     t = sound.clock(29/30)
     u = t/t[-1]
     dry = .74*sound.air(rng,len(t),320,1470) + .38*sound.air(rng,len(t),1300,5900)
     rub = .47*sound.air(rng,len(t),134,341)
-    brush = (rub+dry)*np.sin(np.pi*u)**.71*(1+.16*np.sin(t*69)+.19*np.cos(27*t)+.06*np.sin(t*163))
+    brush = (rub*.44+dry)*np.sin(np.pi*u)**.55*(1+.09*np.sin(t*17)+.035*np.cos(54*t))
     stereo = np.column_stack([brush*(1.24-.48*u),brush*(.76+.48*u)])
-    session.add("foley",stereo,frame=slide-29,db=-31,fade=.012)
+    session.add("foley",stereo,frame=slide-29,db=-35,fade=.016)
     session.fx("paper",slide-1,db=-42,seconds=.20,pan=.2)
