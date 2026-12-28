@@ -25,12 +25,12 @@ at Lookout Point.
 The agency thinks
 
 7
-00:00:10,700 --> 00:00:12,900
+00:00:10,700 --> 00:00:12,800
 a foreign spy
 is seducing you.
 
 8
-00:00:12,900 --> 00:00:14,233
+00:00:12,967 --> 00:00:14,233
 Gus, there's no spy.
 
 9
