@@ -12,5 +12,5 @@ fi
 HF_HUB_OFFLINE=1 "$here/bin/pocket-tts" generate -q --config "$here/english_2026-04.yaml" \
   --voice "$here/voices/$1.safetensors" --text="$2" --output-path="$out"
 if [ "$1" = marv ]; then
-  "$here/../../venv/bin/python3" -IB "$here/marv.py" "$out" "$3" "$2"
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$here/../../venv/bin/python3" -IB "$here/marv.py" "$out" "$3" "$2"
 fi

@@ -3,7 +3,7 @@
 Kyutai's official standalone Pocket TTS, set up to speak Marv (`marv`) and Gus (`javert`) without a network connection. `engine/sound.py` in The Corner calls it for those two voices. Every other character uses [Phonon](../phonon/README.md).
 
 ```
-tools/pocket-tts/say marv "Gus, don't look now." out.wav
+tools/pocket-tts/say marv "Gus. Don't look now." out.wav
 ```
 
 `say VOICE TEXT OUT.wav [SEED]` writes a 24 kHz mono WAV. Pocket TTS has no seed, so the fourth argument is accepted and ignored, and each run gives a slightly different take. `say --version` prints `pocket-tts 3.3.0`.
@@ -16,15 +16,19 @@ tools/pocket-tts/say marv "Gus, don't look now." out.wav
 | `voices/jean.safetensors`, `voices/javert.safetensors` | the same repo, `languages/english_2026-04/embeddings/` at `a3055dcb533cf2ec90458008a01e7cef550bae2a` | no |
 | `voices/marv.safetensors` | Cleaner Marv profile, backed up as `test/tts_audition/pocket_voices/cleaner_marv/profile/marv-clean.safetensors` | no |
 | `english_2026-04.yaml` | the binary's built-in `english_2026-04` settings, with the model paths pointed here and the comments taken out | yes |
-| `say`, `marv.py`, `README.md`, `SHA256SUMS` | written for this workspace | yes |
+| `say`, `marv.py`, `marv_tone.py`, `README.md`, `SHA256SUMS` | written for this workspace | yes |
 
 A missing model file can be downloaded again from `https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/<revision>/<path>`, with the revision and path from the table. `sha256sum -c SHA256SUMS` checks the installed files. The settings file holds absolute paths, so moving this folder means editing its two `_path` lines.
 
 ## Marv
 
-New films use `marv` for M. Use `say marv` to hear the same delivery that Corner records. The voice file supplies the cleaner tone. The launcher runs `marv.py` once to tighten the timing before Corner caches the WAV. Keep `jean` and all earlier cached takes for older films.
+Use `say marv` to hear what Corner records for M. The approved example is `test/tts_audition/pocket_voices/deadpan/tone/Marv-tone-with-Gus.wav`. The voice file supplies the underlying speaker. The launcher applies the timing, pitch and tone of that audition to each new performance. The original audition also used handpicked readings and individual pause edits. Choose those for each scene in [the recording workflow](../../corner/DIRECTING.md#script-and-voices).
 
-Marv's timing uses the workspace Python environment, Corner's silence detection and FFmpeg. It counts words in the delivery text, treating contractions and hyphenated words as single words. It targets 5.5 words per second with a 7% maximum speed increase. FFmpeg's `atempo` preserves pitch. Quick reads pass through unchanged. Adjusted reads get the audition's 300 ms of silence on either side, which Corner trims before scheduling. Gus bypasses this step. If the profile or pacing changes again, update Marv's revision in `sound.takekey` so existing takes stay separate.
+`marv.py` measures the spoken part using Corner's silence detection. It counts contractions and hyphenated words as single words and targets 5.5 words per second. FFmpeg's `atempo` speeds up slower reads by at most 7%. Quick reads keep their timing. Then `marv_tone.py` uses Praat to lower and narrow the pitch contour. It reduces the hollow ring in vowels and softens trailing sound while retaining consonants. The launcher adds 300 ms of silence at each end, which Corner trims before scheduling. Gus bypasses this processing.
+
+Corner caches the finished recordings under `pocket-marv-deadpan-tone-v1-`. The mixer recognizes that prefix and skips the dialogue processing already applied. Scene levels and effects still work. Keep `jean` and all earlier takes for older films. Bump `MARV_REVISION` in `corner/engine/sound.py` when the profile, timing or tone changes. Preserve recognition of earlier finished takes if they need to play through the new mixer.
+
+The offline launcher uses FFmpeg and the workspace Python environment with NumPy, SciPy and `praat-parselmouth==0.4.7`. When rebuilding that environment, install the pitch dependency alongside the existing numerical packages with `uv pip install --python /workspace/venv/bin/python praat-parselmouth==0.4.7`. No audition files are required at runtime.
 
 The source is `test/tts_audition/pocket_voices/Marv.wav`, a 7.68 s synthetic voice designed from text with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2). The original request is in `test/tts_audition/voice_design/marv/originals/Marv.json`. The cleaner reference has more bass, less ringing near 3 kHz and a 7.5% increase in tempo. That preparation happened once. The encoder received `cleaner_marv/profile/reference.wav` followed by 0.64 s of silence. The original WAV and first profile remain in `test/tts_audition/pocket_voices/`.
 

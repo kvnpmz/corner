@@ -18,15 +18,17 @@ sys.path.insert(0, sys.argv[1])
 import sound
 lines = [("look", "M", "Gus, don't look now.", ""), ("hear", "C", "You know I can hear you, right?", "")]
 bank = dict(sound.cast, C=("claire", "Harper"))
-first = sound.schedule("t", lines, {"look": 0, "hear": 10}, None, True, voices=bank)
-again = sound.schedule("t", lines, {"look": 0, "hear": 10}, None, False, voices=bank)
+# A beat after the name distinguishes "Gus" from "guys" for the transcriber.
+delivery = {"look": "Gus. Don't look now."}
+first = sound.schedule("t", lines, {"look": 0, "hear": 10}, None, True, voices=bank, deliveries=delivery)
+again = sound.schedule("t", lines, {"look": 0, "hear": 10}, None, False, voices=bank, deliveries=delivery)
 print(json.dumps(dict(first=first, again=again, heard=sound.hear(*[e["path"] for e in first]))))
 """
 OFFLINE = dict(os.environ, HF_HUB_OFFLINE="1", HF_ENDPOINT="http://127.0.0.1:9", HTTPS_PROXY="http://127.0.0.1:9",
                HTTP_PROXY="http://127.0.0.1:9", ALL_PROXY="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9",
                http_proxy="http://127.0.0.1:9", all_proxy="http://127.0.0.1:9")
 LINES = [
-    ("pocket-tts", "marv", "Gus, don't look now."),
+    ("pocket-tts", "marv", "Gus. Don't look now."),
     ("pocket-tts", "javert", "Marv, you've carried her half a mile."),
     ("phonon", "Harper", "You know I can hear you, right?"),
 ]
@@ -43,14 +45,14 @@ def run(*args):
 class VoiceToolTest(unittest.TestCase):
     def test_marv_timing(self):
         # Two seconds of 100 Hz tone with 500 ms of silence on each side.
-        # Corner keeps 60 ms around the tone. Retimed takes get new 300 ms margins.
+        # Corner keeps 60 ms around the tone. Finished takes have new 300 ms margins.
         with tempfile.TemporaryDirectory() as tmp:
             src, dst = Path(tmp) / "raw.wav", Path(tmp) / "out.wav"
             cycle = array("h", (round(8000 * math.sin(i * math.tau / 240)) for i in range(240)))
             with wave.open(str(src), "wb") as w:
                 w.setparams((1, 2, 24000, 0, "NONE", ""))
                 w.writeframes(bytes(24000) + cycle.tobytes() * 200 + bytes(24000))
-            for count, seconds in [(4, 0.60 + 2.06 / 1.07), (11, 2.60), (12, 3.00)]:
+            for count, seconds in [(4, 0.60 + 2.06 / 1.07), (11, 2.60), (12, 2.66)]:
                 with self.subTest(count=count):
                     text = " ".join(["don't", "thirty-five"] + ["word"] * (count - 2))
                     result = run(PYTHON, "-IB", TOOLS / "pocket-tts/marv.py", src, dst, text)
@@ -59,9 +61,8 @@ class VoiceToolTest(unittest.TestCase):
                         self.assertAlmostEqual(w.getnframes() / w.getframerate(), seconds, delta=.002)
                         w.setpos(18000)
                         tone = array("h", w.readframes(24000))
-                        self.assertAlmostEqual(sum(a <= 0 < b for a, b in zip(tone, tone[1:])), 100, delta=1)
-                    if count == 12:
-                        self.assertEqual(dst.read_bytes(), src.read_bytes())
+                        # Both fast and slow reads get the same deadpan pitch correction.
+                        self.assertAlmostEqual(sum(a <= 0 < b for a, b in zip(tone, tone[1:])), 92, delta=1)
 
     def test_versions(self):
         expected = {"pocket-tts/say": "pocket-tts 3.3.0", "phonon/say": "ptts 0.9.0",
@@ -105,7 +106,9 @@ class EngineVoiceTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             out = json.loads(result.stdout.splitlines()[-1])
             first, again = out["first"], out["again"]
-            self.assertTrue(first[0]["path"].startswith("library/vo/cache/pocket-marv-"))
+            self.assertEqual(first[0]["text"], "Gus, don't look now.")
+            self.assertEqual(first[0]["delivery"], "Gus. Don't look now.")
+            self.assertTrue(first[0]["path"].startswith("library/vo/cache/pocket-marv-deadpan-tone-v1-"))
             self.assertTrue(first[1]["path"].startswith("library/vo/cache/phonon-harper-"))
             self.assertEqual([e["engine"] for e in first], ["pocket-tts 3.3.0", "ptts 0.9.0"])
             self.assertEqual([e["sha256"] for e in again], [e["sha256"] for e in first])

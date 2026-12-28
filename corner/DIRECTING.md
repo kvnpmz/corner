@@ -141,7 +141,11 @@ Once you've picked the readings through that line, look for **film frames** on t
 
 **Repairing a take.** If a good take has one bad spot, name a `repair` in the read and write `repair(id, name, raw)` in `craft.py`. It receives the recording as 48 kHz mono samples and returns a new array. Give the repair a new name whenever you change what it does. Part 25's `song.py` tunes a spoken take into a sung line this way.
 
-**Try a line without an episode.** The `marv` command applies the approved timing to the cleaner voice. It leaves quick reads alone and speeds up slower reads by up to 7% before Corner measures them. No extra speed adjustment is needed.
+**Updating Marv in an existing edit.** Keep M on `marv` and G on `javert`. Review any `shorten` or `repair` tied to an old Marv take first. Audition the uncut read again before choosing new cut points. Run `corner build N voices`. New Marv recordings start with `pocket-marv-deadpan-tone-v1-`. Unchanged Gus reads reuse their recordings. Leave the old files in the cache.
+
+Compare the takes with `corner direct N takes --timing` and listen before updating `pick` and `why`. Favor a low, dry read. If “Gus” sounds like “guys,” try a period after his name in the delivery while keeping the caption. Run `corner build N approve`, then `corner prepare N`. Check cues, mouth timing and the mix against the new takes before rendering and verifying the cut again.
+
+**Try a line without an episode.** The `marv` command applies the approved deadpan pitch and tone to every read. It speeds up slower reads by at most 7%. Corner records that sound directly, so apply the treatment only once.
 
 ```sh
 /workspace/tools/pocket-tts/say marv "It said four minutes." /tmp/line.wav

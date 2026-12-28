@@ -16,6 +16,12 @@ speakers = {
     "phonon": (Path("/workspace/tools/phonon/say"), "ptts 0.9.0"),
 }
 hearer = Path("/workspace/tools/parakeet/hear")
+MARV_REVISION = "deadpan-tone-v1"
+MARV_PREFIX = f"pocket-marv-{MARV_REVISION}-"
+
+
+class _FinishedSpeech(np.ndarray):
+    """A cached take that already includes the dialogue treatment used by mix.process."""
 
 
 def dump(path, obj):
@@ -39,7 +45,9 @@ def raw(path):
 
 def wav(path):
     """A recording as mono samples at 48 kHz, without the silence around it."""
-    return _trim(str(path), digest(path), tuple(map(tuple, rest_edits.get(Path(path).name, ())))).copy()
+    name = Path(path).name
+    x = _trim(str(path), digest(path), tuple(map(tuple, rest_edits.get(name, ())))).copy()
+    return x.view(_FinishedSpeech) if name.startswith(MARV_PREFIX) else x
 
 
 @lru_cache(maxsize=96)
@@ -103,14 +111,14 @@ def speaker(voice):
 def takekey(voice, text, alt):
     key = [speakers[speaker(voice)][1], voice, text, alt]
     if voice == "marv":
-        # The public voice name stayed the same when the profile and timing changed.
-        key.append("clean-tight-v1")
+        key.append(MARV_REVISION)
     return hashlib.sha256(json.dumps(key).encode()).hexdigest()
 
 
 def takepath(voice, text, alt):
     slug = re.sub("[^a-z0-9]+", "-", voice.lower()).strip("-")
-    return Path("library/vo/cache") / f"{speaker(voice)}-{slug}-{takekey(voice, text, alt)[:24]}.wav"
+    prefix = MARV_PREFIX if voice == "marv" else f"{speaker(voice)}-{slug}-"
+    return Path("library/vo/cache") / f"{prefix}{takekey(voice, text, alt)[:24]}.wav"
 
 
 def hear(*paths):
@@ -288,6 +296,10 @@ def add(b, x, t, db, pan=0, fade=0.01):
 
 def speech(x):
     """Take the rumble out of a voice, lift its presence and soften its peaks."""
+    # Both the default mixer and custom episode mixes call speech on a take.
+    # Leave their own effects and level controls in place for finished dialogue.
+    if isinstance(x, _FinishedSpeech):
+        return np.asarray(x)
     x = filt(x, 80, "highpass")
     return np.tanh(norm(x + 0.16 * filt(x, [1500, 4300]), -14) * 1.55)
 

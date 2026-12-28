@@ -1,8 +1,7 @@
-"""Apply Marv's approved pacing once, before Corner measures and caches the take."""
+"""Finish Marv's Pocket TTS recording before Corner auditions and caches it."""
 
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 
@@ -10,7 +9,9 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import resample_poly
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "corner" / "engine"))
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "corner" / "engine")]
+import marv_tone
 import sound
 
 
@@ -19,17 +20,13 @@ def pace(text, seconds):
     return min(1.07, max(1.0, 5.5 * seconds / max(words, 1)))
 
 
-def tighten(source, output, text):
-    # Measure the spoken part on Corner's 48 kHz clock, as in the audition.
-    raw = sound.raw(source)
-    start, end = sound.trim_bounds(raw, source)
-    factor = pace(text, (end - start) / sound.rate)
+def tighten(x, text):
+    factor = pace(text, len(x) / sound.rate)
     if factor <= 1.0005:
-        shutil.copyfile(source, output)
-        return
+        return x
 
     rate = 24000
-    speech = resample_poly(raw[start:end].astype(float), 1, 2)
+    speech = resample_poly(x, 1, 2)
     # Feed silence through atempo at both ends to protect the first and last consonants.
     pad = round(rate * 0.14)
     data = subprocess.check_output(
@@ -43,9 +40,16 @@ def tighten(source, output, text):
     if len(timed) != last - first or not np.isfinite(timed).all():
         raise ValueError("Invalid timed Marv recording")
     pcm = np.clip(np.rint(timed * 32768), -32768, 32767).astype(np.int16)
-    # Match the audition's quiet margins. Corner removes them before scheduling.
-    wavfile.write(output, rate, np.pad(pcm, round(rate * 0.30)))
+    return resample_poly(pcm.astype(float) / 32768, 2, 1)
+
+
+def record(source, output, text):
+    x = sound.wav(Path(source)).astype(float)
+    y = marv_tone.finish(tighten(x, text))
+    # Match the Pocket launcher format. Corner trims these margins before scheduling.
+    pcm = np.clip(np.rint(resample_poly(y, 1, 2) * 32768), -32768, 32767).astype("<i2")
+    wavfile.write(output, 24000, np.pad(pcm, 7200))
 
 
 if __name__ == "__main__":
-    tighten(*sys.argv[1:])
+    record(*sys.argv[1:])

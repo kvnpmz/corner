@@ -22,7 +22,9 @@ Feature: Lock dialogue and turn a scene into a timed performance
     Then Marv uses marv and Gus uses javert
     And the launcher speeds up Marv's slower reads by at most 7% before caching
     And Marv's quick reads keep their original timing
-    And the cache keeps takes from Marv's earlier profile separate
+    And both quick and slow Marv reads get the deadpan pitch and tone before caching
+    And the mix skips the speech treatment already applied to these takes
+    And the cache keeps Marv's earlier takes separate and reuses unchanged Gus takes
     And the guest can audition a different supported guest voice
 
   # engine/voicebank.py lines, take, conform
