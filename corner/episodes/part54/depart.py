@@ -72,8 +72,8 @@ def people(k,f):
     c.update(x=x,y=.378,z=-.239,hips=0,seat=1,bx=-10,by=0,bz=0,
              lx=x+.2,rx=x-.2,ly=.74,ry=.74,lz=.13,rz=.13)
     if k=="G":
-        c.update(pitch=keys(u,[(26,31),(48,27),(61,12),(141,9),(152,18)])[0],
-                 yaw=keys(u,[(36,18),(61,-7),(134,-7),(148,-30)])[0],gazeX=-4,gazeY=-8)
+        c.update(pitch=keys(u,[(26,20),(48,23),(61,12),(141,9),(152,18)])[0],
+                 yaw=keys(u,[(36,7),(61,-7),(134,-7),(148,-30)])[0],gazeX=-4,gazeY=-8)
     else:c.update(pitch=8,yaw=12,gazeX=3,gazeY=-6)
     return arm(k,hands.body(c,f),u)
 

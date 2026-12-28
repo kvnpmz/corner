@@ -4,6 +4,7 @@ CAST = {k:vesuvio for k in "BEAD"}
 HIDDEN = {
     "glass":"Fork at the rim of the glass.",
     "slide":"The phone travels alone.",
+    "locked":"Insert on the bolt beside the guard's dark suit. His eyes are behind sunglasses.",
     "open":"Hand on the door bolt.",
     "basket":"Overhead of the last phone.",
     "send":"Push from above the far place setting.",
