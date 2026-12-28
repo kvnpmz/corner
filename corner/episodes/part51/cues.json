@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "title": "Panic Button",
+  "end": "moment.day+97",
+  "actors": {
+    "M": {
+      "sit": [0,0,0],
+      "idle": "calm",
+      "hands": "table"
+    },
+    "G": {
+      "stand": [-0.19,3.43,174],
+      "idle": "still"
+    },
+    "O": {
+      "stand": [-0.87,2.92,166],
+      "idle": "still"
+    }
+  },
+  "cameras": {
+    "wall": [-2.26,1.07,1.46,0.18,1.557,0.26,43.5],
+    "kerb": [-3.95,1.26,5.7,0.12,1.22,0,68],
+    "dial": [-1.779,1.599,0.171,-0.531,0.852,0.62,45],
+    "door": [-0.35,1.52,0.72,-0.545,1.51,2.96,61],
+    "inward": {
+      "from": [-0.95,1.45,0.48,-0.35,1.55,2.32,37],
+      "to": [-0.845,1.416,0.384,-0.126,1.585,1.337,41],
+      "curve": "ease"
+    },
+    "marv": [-0.64,1.605,1.25,0.006,1.244,0.13,34],
+    "gus": [-0.641,1.47,0.339,-0.17,1.596,1.326,38],
+    "pair": [-1.975,1.46,0.407,-0.05,1.31,0.76,66],
+    "keys": [0.288,1.167,0.667,0.312,0.826,0.271,35],
+    "clock": [-0.58,1.77,1.68,0.699,1.86,1.801,44],
+    "nearM": [-0.487,1.552,1.054,0.004,1.275,0.124,32],
+    "nearG": [-0.54,1.555,0.433,-0.16,1.64,1.303,35],
+    "answer": [-0.617,1.51,1.491,0.041,1.18,0.106,35],
+    "sideG": [-0.894,1.395,0.297,-0.111,1.499,1.413,42],
+    "glass": [4.91,1.8,6.64,0.22,1.24,0.67,54],
+    "horn": [-3.24,1.24,5.92,0.11,1.23,0.425,66],
+    "contact": [0.721,1.038,0.189,0.326,0.837,0.265,46],
+    "oath": {
+      "from": [-0.55,1.59,1.396,0.04,1.205,0.14,35],
+      "to": [-0.439,1.563,1.045,0.012,1.259,0.108,32],
+      "curve": "ease"
+    },
+    "pledge": [-0.541,1.536,1.626,0.045,1.188,0.144,39],
+    "verdict": [-0.67,1.51,0.305,-0.17,1.582,1.34,39],
+    "twohand": [-0.31,1.537,1.245,0.067,1.239,0.125,38]
+  },
+  "shots": [
+    {"id":"siren","at":0,"visible":["M"],"camera":"wall","set":"office"},
+    {"id":"music","at":47,"visible":["M"],"camera":"dial","set":"office"},
+    {"id":"question","at":69,"visible":[],"camera":"door","set":"office","hold":"Give the unseen man the whole question behind the closed door."},
+    {"id":"visitor","at":"moment.open","visible":["O","G"],"camera":"door","set":"office"},
+    {"id":"entry","at":"moment.open+54","visible":["G"],"camera":"inward","set":"office"},
+    {"id":"mood","at":"line.mood.start-2","visible":["M"],"camera":"marv","set":"office"},
+    {"id":"count","at":"line.eleven.start-2","visible":["G"],"camera":"gus","set":"office"},
+    {"id":"bumped","at":"line.bump.start-4","visible":["M"],"camera":"answer","set":"office"},
+    {"id":"elbow","at":"moment.bump-13","visible":["M"],"camera":"contact","set":"office","subtitles":"high"},
+    {"id":"beep","at":"moment.bump+3","visible":[],"camera":"horn","set":"agency"},
+    {"id":"button","at":"moment.bump+17","visible":["M"],"camera":"keys","set":"office"},
+    {"id":"watch","at":"moment.bump+42","visible":["G"],"camera":"sideG","set":"office"},
+    {"id":"two","at":"line.two.start+12","visible":[],"camera":"clock","set":"office"},
+    {"id":"habit","at":"line.habit.start-2","visible":["M"],"camera":"marv","set":"office"},
+    {"id":"habitual","at":"line.goon.start-2","visible":["G"],"camera":"gus","set":"office"},
+    {"id":"pride","at":"line.never.start-10","visible":["M"],"camera":"nearM","set":"office"},
+    {"id":"left","at":"line.moved.start-2","visible":["G"],"camera":"sideG","set":"office"},
+    {"id":"trained","at":"line.academy.start-3","visible":["M"],"camera":"pledge","set":"office"},
+    {"id":"rifles","at":"line.monday.start-5","visible":["G"],"camera":"gus","set":"office"},
+    {"id":"blinded","at":"line.shut.start-1","visible":["G"],"camera":"nearG","set":"office"},
+    {"id":"unsafe","at":"line.unsafe.start-11","visible":["M"],"camera":"marv","set":"office"},
+    {"id":"alone","at":"line.one.start-3","visible":["G"],"camera":"sideG","set":"office"},
+    {"id":"memory","at":"line.one.end-21","visible":[],"camera":"door","set":"office","hold":"The open doorway the last man has already left."},
+    {"id":"tomorrow","at":"line.request.start-2","visible":["M"],"camera":"nearM","set":"office"},
+    {"id":"real","at":"line.real.start-10","visible":["G"],"camera":"gus","set":"office"},
+    {"id":"twice","at":"line.twice.start-4","visible":["M"],"camera":"twohand","set":"office"},
+    {"id":"nine","at":"line.nine.start-2","visible":["G"],"camera":"nearG","set":"office"},
+    {"id":"sets","at":"line.sets.start-1","visible":["M"],"camera":"nearM","set":"office"},
+    {"id":"order","at":"line.director.start-8","visible":["G"],"camera":"verdict","set":"office"},
+    {"id":"rhyme","at":"line.rings.start-5","visible":["M"],"camera":"oath","set":"office"},
+    {"id":"parked","at":"moment.day","visible":[],"camera":"kerb","set":"agency"},
+    {"id":"shut","at":"moment.day+24","visible":["G"],"camera":"glass","set":"window"}
+  ],
+  "actions": [
+    ["aim","M","hand",0,{"to":"pistol","side":"R","grip":"pistol","rise":0,"until":63,"fall":19,"arc":0.08}],
+    ["brace","M","hand",0,{"to":"pistol","grip":"brace","side":"L","rise":0,"until":37,"fall":21}],
+    ["hear","M","look",0,{"to":[18,50],"already":true}],
+    ["down","M","look",37,{"to":[-37,-32],"manner":"snap"}],
+    ["listen","M","look",76,{"to":"G","cheat":4}],
+    ["observe","O","look",0,{"to":[-3,-11],"already":true}],
+    ["overit","O","feel",6,{"mood":"hurt","strength":0.74}],
+    ["stoop","O","lean","moment.open+24",{"values":{"bx":13},"rise":17,"hold":4,"fall":15}],
+    ["defeat","O","look","moment.open+29",{"to":[-35,-31]}],
+    ["exit","O","walk","moment.open+30",{"to":[0.69,2.96],"face":90,"leaving":true,"over":49,"gait":"stroll","lean":7}],
+    ["see","G","look",0,{"to":[2,-8],"already":true}],
+    ["follow","G","look","moment.open+29",{"to":"O","manner":"sidelong"}],
+    ["arrive","G","walk","moment.open+53",{"leaving":true,"to":[-0.2,1.46],"face":171,"over":55}],
+    ["business","G","look","moment.open+52",{"to":"M"}],
+    ["oops","M","lean","moment.bump",{"values":{"bx":16,"bz":-6},"rise":17,"hold":6,"fall":15}],
+    ["check","M","look","moment.bump+4",{"to":[28,-42],"manner":"snap"}],
+    ["resume","M","look","moment.bump+39",{"to":"G","cheat":4}],
+    ["time","G","look","line.two.start+4",{"to":[-68,12],"until":"line.two.end-4","manner":"whole","head":10,"lag":2}],
+    ["window","G","place","moment.day+6",{"stand":[4.444,5.708,-129]}],
+    ["outside","G","look","moment.day+15",{"to":[0.25,1,1],"already":true}],
+    ["lift","M","settle",110,{"values":{"pitch":-4.75}}],
+    ["blink","M","blink",27,{"width":2.2}],
+    ["waiting","O","blink","moment.open+23",{"width":3.5}],
+    ["heavy","O","nod","moment.open+30",{"strength":1.06}],
+    ["cool","M","feel","line.mood.start+10",{"mood":"affront","strength":0.58}],
+    ["tally","G","feel","line.eleven.start+6",{"mood":"doubt","strength":0.71}],
+    ["point","M","look","line.bump.start+7",{"to":[-3,-40],"until":"line.bump.start+22"}],
+    ["practice","M","feel","line.bump.start+7",{"mood":"neutral"}],
+    ["notice","G","look","moment.bump+9",{"to":[-29,-30],"manner":"snap"}],
+    ["return","G","look","line.two.end+5",{"to":"M"}],
+    ["dry","G","feel","line.two.start",{"mood":"quizzical","strength":0.48}],
+    ["plenty","M","feel","line.habit.start+8",{"mood":"amused","strength":0.7}],
+    ["case","G","feel","line.goon.start+6",{"mood":"glare","strength":0.45}],
+    ["chest","M","feel","line.never.start+7",{"mood":"proud","strength":1.12,"over":17}],
+    ["neverOnce","M","nod","line.never.end-10",{"strength":0.66,"blend":"add"}],
+    ["location","G","look","line.moved.start+9",{"to":[-30,-32],"until":"line.moved.start+28","manner":"sidelong"}],
+    ["explains","G","feel","line.moved.start+16",{"mood":"doubt","strength":0.67}],
+    ["bright","M","feel","line.academy.start+4",{"mood":"grin","strength":0.74}],
+    ["showLeft","M","hand","line.academy.end-14",{"side":"L","pose":"open","wrist":[0.053,0.097,0.225],"palm":[0.34,0.38,0.87],"rise":18,"until":"line.academy.end","fall":22}],
+    ["showRight","M","hand","line.academy.end-21",{"side":"R","pose":"open","wrist":[-0.034,0.052,0.199],"palm":[0.34,0.38,0.87],"rise":17,"until":"line.academy.end-2","fall":20}],
+    ["weary","G","feel","line.monday.start+9",{"mood":"hurt","strength":0.44}],
+    ["riflesUp","G","nod","line.monday.end-8",{"strength":0.57}],
+    ["shutEyes","G","blink","line.shut.end-10",{"width":4.2}],
+    ["hazard","M","feel","line.unsafe.start+2",{"mood":"worry","strength":1.23}],
+    ["checkHall","G","look","line.one.start+12",{"to":[39,-5],"until":"line.one.end-20"}],
+    ["single","G","feel","line.one.start",{"mood":"neutral"}],
+    ["returning","M","feel","line.request.start+8",{"mood":"warm","strength":0.78}],
+    ["honest","G","feel","line.real.start+10",{"mood":"quizzical","strength":0.63}],
+    ["up","M","feel","line.twice.start+6",{"mood":"proud","strength":0.52}],
+    ["twoFingers","M","hand","line.twice.end-9",{"side":"L","pose":"show","shape":"two","wrist":[0.095,0.084,0.228],"fwd":[-0.14,1,0.08],"palm":[0.2,0.02,1],"rise":15,"until":"line.twice.end+3","fall":20}],
+    ["nineTimes","G","feel","line.nine.start+9",{"mood":"glare","strength":0.6}],
+    ["nodThree","M","nod","line.sets.end-9",{"strength":0.7,"blend":"add"}],
+    ["defence","M","feel","line.sets.start+5",{"mood":"neutral"}],
+    ["weigh","G","blink","line.director.start-1",{"width":3.1}],
+    ["final","G","feel","line.director.start+9",{"mood":"hurt","strength":0.54}],
+    ["sincere","M","feel","line.rings.start+14",{"mood":"affront","strength":0.58}],
+    ["cadence","M","nod","line.rings.end-7",{"strength":0.72,"blend":"add"}],
+    ["dream","M","feel","line.dreams.end-10",{"mood":"proud","strength":1.14,"over":29}],
+    ["giveUp","G","nod","moment.day+60",{"strength":1.7,"rise":17,"hold":18,"fall":15}]
+  ],
+  "props": {
+    "pistol": {
+      "at": "python",
+      "set": "office"
+    }
+  },
+  "surfaces": {
+    "desk": [-0.08,0.57,1.45,0.76,0.75]
+  },
+  "marks": {
+    "target": [0.54,2.24,0.49]
+  },
+  "moments": {
+    "open": "line.done.end+3",
+    "bump": "line.bump.end+5",
+    "day": "line.dreams.end+1"
+  },
+  "subtitles": {
+    "bump": ["The button's under my desk.","Things get bumped."],
+    "moved": ["They moved the button to the left.","You're right-handed."],
+    "one": ["Today, one guy.","He waited outside."],
+    "rings": ["When that alarm rings,","don't send the Marines."],
+    "dreams": ["I'm not in danger.","I'm living my dreams."]
+  }
+}
