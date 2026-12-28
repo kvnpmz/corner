@@ -270,6 +270,65 @@ def traffic(t, rng):
     return np.column_stack([car*(1-side), car*(1+side)])
 
 
+def click(t, rng):
+    """A button or a small switch."""
+    return (air(rng, len(t), 900, 4500) + 1.7*np.sin(2*np.pi*rng.uniform(650, 715)*t)) * np.exp(-111*t)
+
+
+def latch(t, rng):
+    """A catch or a door handle: a light clack, then a heavier one a frame later."""
+    def clack(delay, hz, size, level):
+        u = np.maximum(t-delay, 0)
+        y = u/size
+        ring = np.sin(2*np.pi*hz*u)*np.exp(-19*y) + .51*np.sin(2*np.pi*1.61*hz*u)*np.exp(-28*y)
+        grain, hit = air(rng, len(t), .6*hz, 4.7*hz)*np.exp(-22*y), air(rng, len(t), 550, 5300)*np.exp(-95*y)
+        return level*(t >= delay)*(ring + .68*grain + .53*hit)
+    return clack(0, 768, .28, .71) + clack(1/fps, 351, .53, 1)
+
+
+def door(t, rng):
+    """A car or house door shutting, with the frame answering a frame later."""
+    def thud(delay, low, high, hz, decay, level):
+        u = np.maximum(t-delay, 0)
+        body = .78*np.sin(2*np.pi*hz*u)*(1 + .4*np.sin(86*u)) + .66*air(rng, len(t), low, high)
+        return level*(t >= delay)*body*np.exp(-u/decay)
+    return (thud(0, 108, 1622, 94, .069, 1) + thud(1/fps, 78, 339, 68, .12, .71)
+            + thud(1/fps, 757, 4257, 603, .058, .32))
+
+
+def starter(t, rng):
+    """A starter motor straining before the engine catches."""
+    phase = 2*np.pi*np.cumsum(443 + 53*np.sin(42*t) + 176*t)/rate
+    return (np.sin(phase) + .46*np.sin(2*phase) + air(rng, len(t), 180, 1400)) * (.66 + .32*np.cos(42*t))
+
+
+def motor(t, rng, leave=None):
+    """A car engine: a burst of revs as it catches, then idling. From leave, in seconds, it pulls away and the revs climb."""
+    away = np.maximum(t-leave, 0) if leave is not None else 0
+    phase = 2*np.pi*np.cumsum(53 + 65*np.exp(-2.9*t) + 64*away + 1.75*np.sin(24*t))/rate
+    body = sum(np.sin(i*phase + .11*i*i)/i**.88 for i in range(1, 16))
+    body += .39*air(rng, len(t), 78, 345) + .15*air(rng, len(t), 355, 871)*(.65 + .35*np.cos(phase))
+    return body * (1 + .88*np.exp(-6*t))
+
+
+def near(x):
+    """Music from a small speaker beside us: no deep bass, no sparkle and a dip in the middle."""
+    x = filt(x, [150, 5800])
+    return x - .35*filt(x, [600, 3300])
+
+
+def muffled(x):
+    """A sound through glass or a wall: the bass comes through and little else."""
+    return filt(x, [46, 1100]) + .28*filt(x, [160, 3350])
+
+
+def distant(x):
+    """A sound from far off or down a phone line, thin and without bass."""
+    return filt(x, [430, 2600])
+
+
+HEARD = {"near": near, "muffled": muffled, "distant": distant, "full": lambda x: x}
+
 # Renderer, stem, duration in seconds (None fills the edit), edge fade in seconds.
 EFFECTS = {
     "room": (room, "atmosphere", None, .09),
@@ -277,6 +336,9 @@ EFFECTS = {
     "knock": (knock, "foley", .18, .001),
     "cloth": (cloth, "foley", .4, .009),
     "paper": (paper, "foley", .32, .006),
+    "click": (click, "foley", .084, .001),
+    "latch": (latch, "foley", .22, .001),
+    "door": (door, "foley", .72, .002),
 }
 
 

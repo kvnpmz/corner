@@ -46,19 +46,85 @@ class Session:
         )
         sound.add(self.stems[stem], x, start / sound.rate, db, pan, fade)
 
-    def fx(self, name, at=0, *, db, seconds=None, pan=0., seed=None, fade=None):
-        """Place room, traffic, knock, cloth or paper on a frame, cue or word. Set seed to repeat a texture."""
+    def _span(self, name, at, until):
+        """First and last frame of a sound, from frames or named times. Without until it ends with the film."""
         from directions import when
+        first, last = (when(t) if isinstance(t, str) else t for t in (at, self.samples//sound.spf if until is None else until))
+        require(type(first) is int and 0 <= first * sound.spf < self.samples, name, "start inside the film")
+        require(type(last) is int and first < last <= self.samples//sound.spf, name, "end after the start and inside the film")
+        return first, last
+
+    def fx(self, name, at=0, *, db, seconds=None, until=None, pan=0., seed=None, fade=None):
+        """Place a sound from sound.EFFECTS on a frame, cue or word. Give seconds or until to set its length and seed to repeat a texture."""
         require(name in sound.EFFECTS, name, "choose " + ", ".join(sound.EFFECTS))
         make, stem, length, edge = sound.EFFECTS[name]
-        frame = when(at) if isinstance(at, str) else at
-        require(type(frame) is int and 0 <= frame * sound.spf < self.samples, name, "start inside the film")
+        require(seconds is None or until is None, name, "give seconds or until, not both")
+        frame, last = self._span(name, at, until)
         if seconds is None:
-            seconds = length or (self.samples - frame * sound.spf) / sound.rate
+            seconds = length if length and until is None else (last - frame) / sound.fps
         require(np.isfinite(seconds) and .01 <= seconds <= 60, name, "give 0.01 to 60 seconds")
         rng = np.random.default_rng(frame if seed is None else seed)
         x = make(sound.clock(seconds), rng)
         self.add(stem, x, frame=frame, db=db, pan=pan, fade=edge if fade is None else fade)
+
+    def radio(self, song, at=0, until=None, *, start=0., db=-33, heard="near", then=(), under=.6, pan=-.1, fade=.02):
+        """Play a song as a radio in the scene. It keeps its place when the view changes and steps back while somebody talks.
+
+        start is where in the song to come in, in seconds, and db its level while nobody speaks. heard is near for a small
+        speaker beside us, muffled through glass or a wall, distant from far off or down a phone, or full for the record
+        itself. then lists the changes, each a time, heard, db and, for a gradual one, how many frames it takes. under is
+        how much of the music stays during a line.
+        """
+        first, last = self._span("radio", at, until)
+        begin, n = round(start * sound.rate), (last - first) * sound.spf
+        x = sound.raw(song)[begin:begin + n]
+        require(begin >= 0 and len(x) == n, song, f"the song is {(n - len(x)) / sound.rate:.1f} seconds too short for that, "
+                "come in earlier or give until")
+        self._views("music", x, first, [(first, heard, db), *then], under, pan, fade)
+
+    def engine(self, at, until=None, *, key=None, leave=None, db=-27, heard="full", then=(), under=1., pan=0., seed=None, fade=.02):
+        """Start a car. The engine catches at the given time, after its starter strains from key. From leave it pulls away.
+
+        heard is full beside the car, muffled from indoors or distant, and then lists the changes as for radio.
+        """
+        first, last = self._span("engine", at, until)
+        rng = np.random.default_rng(first if seed is None else seed)
+        if key is not None:
+            turn, _ = self._span("engine", key, first)
+            t = sound.clock((first - turn) / sound.fps + .08)
+            self.add("foley", sound.starter(t, rng), frame=turn, db=db - 3, pan=pan, fade=.019)
+        go = None if leave is None else (self._span("engine", leave, last)[0] - first) / sound.fps
+        x = sound.motor(sound.clock((last - first) / sound.fps), rng, go)
+        self._views("foley", x, first, [(first, heard, db), *then], under, pan, fade)
+
+    def _views(self, stem, x, first, views, under, pan, fade):
+        """Place one unbroken sound that is heard from several places in turn, each at its own level."""
+        from directions import when
+        require(all(len(v) in (3, 4) and v[1] in sound.HEARD for v in views), stem,
+                "write each change as (time, heard, db) or (time, heard, db, frames), with heard " + ", ".join(sound.HEARD))
+        require(0 <= under <= 1, stem, "under is a share of the music from 0 to 1")
+        at = [((when(v[0]) if isinstance(v[0], str) else v[0]) - first) * sound.spf for v in views] + [len(x)]
+        over = [(v[3] if len(v) == 4 else 0) * sound.spf or 96 for v in views]
+        require(all(type(a) is int and 0 < o <= b - a for a, b, o in zip(at, at[1:], over)), stem,
+                "list the changes in order, each finished before the next and inside the sound")
+        n, out, dip = np.arange(len(x)), np.zeros(len(x)), np.ones(len(x))
+        for i, (_, heard, db, *_) in enumerate(views):
+            a, b = at[i], at[i + 1]
+            y = sound.HEARD[heard](x)
+            y = y * 10 ** (db / 20) / max(1e-7, y[a:b].std())
+            if i:
+                y *= np.interp(n, [a, a + over[i]], [0, 1])
+            if i + 1 < len(views):
+                y *= np.interp(n, [b, b + over[i + 1]], [1, 0])
+            out += y
+        for e in self.events:
+            a, b = (e[k] - first * sound.spf for k in ("startSample", "endSample"))
+            s = slice(max(0, a - 7 * sound.spf), max(0, b + 12 * sound.spf))
+            if s.start < s.stop and s.start < len(out):
+                edge = [a - 7 * sound.spf, a, b, b + 12 * sound.spf]
+                dip[s] = np.minimum(dip[s], np.interp(n[s], edge, [1, under, under, 1]))
+        out *= dip
+        self.add(stem, out, frame=first, db=20 * np.log10(max(1e-7, np.sqrt((out * out).mean()))), pan=pan, fade=fade)
 
     def render(self, mix):
         for e in self.events:

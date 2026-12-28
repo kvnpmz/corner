@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 import wave
 
 import numpy as np
@@ -59,6 +60,97 @@ class SpeechTests(unittest.TestCase):
             self.assertEqual(rate, 48000)
             energy = (x[:len(x)//480*480].reshape(-1,480).astype(float)**2).mean(1)
             self.assertEqual(soundstage.internal_quiet_ms(energy) >= 350, expected)
+
+
+class CarSounds(unittest.TestCase):
+    """The radio, the engine and the named effects, without a film around them."""
+    FRAMES = 300
+
+    def session(self, *lines):
+        events = [dict(id=f'line{a}', startSample=a*1600, endSample=b*1600) for a, b in lines]
+        return soundstage.Session(events, self.FRAMES)
+
+    def setUp(self):
+        rng = np.random.default_rng(3)
+        self.song = sound.air(rng, 40*48000, 40, 9000).astype('f')
+        for patched in (patch.object(sound, 'raw', side_effect=lambda path: self.song),
+                        patch('directions.when', side_effect={'moment.shut': 120, 'moment.go': 200, 'moment.key': 20}.__getitem__)):
+            patched.start()
+            self.addCleanup(patched.stop)
+
+    @staticmethod
+    def level(x, first, last):
+        part = x[first*1600:last*1600].astype(float)
+        return 20*np.log10(max(1e-9, np.sqrt((part*part).mean())))
+
+    def test_named_effects_fit_any_length_and_repeat(self):
+        for name, (make, stem, _, _) in sound.EFFECTS.items():
+            for seconds in (.05, .3, 1.1):
+                a, b = (make(sound.clock(seconds), np.random.default_rng(4)) for _ in range(2))
+                self.assertEqual((len(a), True), (round(48000*seconds), bool(np.isfinite(a).all())), name)
+                np.testing.assert_array_equal(a, b, name)
+        one, other = self.session(), self.session()
+        one.fx('traffic', 30, db=-40, until='moment.shut')
+        other.fx('traffic', 30, db=-40, seconds=3.)
+        np.testing.assert_array_equal(one.stems['atmosphere'], other.stems['atmosphere'])
+        for wrong, says in ((dict(seconds=1, until=60), 'not both'), (dict(until=30), 'end after the start'),
+                            (dict(until=301), 'inside the film')):
+            with self.assertRaisesRegex(ValueError, says):
+                one.fx('traffic', 30, db=-40, **wrong)
+
+    def test_the_radio_steps_back_for_a_line_and_keeps_its_place_through_a_window(self):
+        s = self.session((60, 90))
+        s.radio('song.wav', 30, db=-30, under=.5, then=[('moment.shut', 'muffled', -38, 20)], pan=0)
+        music = s.stems['music']
+        self.assertFalse(music[:30*1600].any())
+        self.assertAlmostEqual(-30, self.level(music, 32, 50), delta=.7)
+        self.assertAlmostEqual(-36, self.level(music, 61, 89), delta=.7)
+        self.assertAlmostEqual(-38, self.level(music, 145, 295), delta=.4)
+        # The song hasn't stopped or jumped: what is heard behind the glass is the same moment of it.
+        for a, b in ((35, 55), (150, 290)):
+            piece, n = self.song[(a-30)*1600:(b-30)*1600], 2*(b-a)*1600
+            match = np.fft.irfft(np.fft.rfft(music[a*1600:b*1600, 0], n)*np.conj(np.fft.rfft(piece, n)))
+            late = (int(np.abs(match).argmax()) + n//2) % n - n//2
+            self.assertLess(abs(late), 100, f'{late} samples off between frames {a} and {b}')
+        treble = [self.level(sound.filt(music, 4000, 'highpass'), a, b) - self.level(music, a, b) for a, b in ((32, 50), (145, 295))]
+        self.assertGreater(treble[0] - treble[1], 8, 'glass takes the brightness off')
+
+    def test_the_radio_comes_in_where_it_is_told_and_says_when_the_song_is_too_short(self):
+        s = self.session()
+        s.radio('song.wav', 0, 90, start=12.5, heard='full', pan=0, db=-30)
+        self.assertFalse(s.stems['music'][90*1600:].any())
+        there = self.song[600000:600000+90*1600]
+        np.testing.assert_allclose(sound.norm(there, 0)[2000:-2000], sound.norm(s.stems['music'][:90*1600, 0], 0)[2000:-2000], rtol=.02)
+        with self.assertRaisesRegex(ValueError, 'the song is 8.0 seconds too short'):
+            s.radio('song.wav', 0, start=38.)
+
+    def test_an_engine_starts_idles_and_pulls_away(self):
+        s = self.session()
+        s.engine(50, key='moment.key', leave='moment.go', db=-27)
+        foley = s.stems['foley'][:, 0]
+        self.assertFalse(foley[:20*1600].any())
+        self.assertAlmostEqual(-30, self.level(s.stems['foley'], 21, 49), delta=1.5)
+        def pitch(first, last):
+            part = foley[first*1600:last*1600]*np.hanning((last-first)*1600)
+            spectrum = np.abs(np.fft.rfft(part, 2**18))
+            at = np.fft.rfftfreq(2**18, 1/48000)
+            low = (at > 40) & (at < 260)
+            return at[low][spectrum[low].argmax()]
+        self.assertAlmostEqual(53, pitch(150, 195), delta=6)
+        self.assertGreater(pitch(270, 298), 150)
+        again = self.session()
+        again.engine(50, key='moment.key', leave='moment.go', db=-27)
+        np.testing.assert_array_equal(s.stems['foley'], again.stems['foley'])
+
+    def test_changes_are_checked(self):
+        s = self.session()
+        for then, says in (([('moment.go', 'muffled', -30), ('moment.shut', 'near', -30)], 'in order'),
+                           ([('moment.shut', 'underwater', -30)], 'near, muffled, distant, full'),
+                           ([('moment.shut', 'near')], 'time, heard, db'),
+                           ([(290, 'near', -30, 40)], 'finished before the next')):
+            with self.assertRaisesRegex(ValueError, says):
+                s.radio('song.wav', 0, db=-30, then=then)
+            self.assertFalse(s.stems['music'].any(), 'a refused radio leaves nothing behind')
 
 
 class ListeningPage(CornerTestCase):
