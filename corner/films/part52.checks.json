@@ -1,0 +1,330 @@
+{
+  "approval": {
+    "approved_sha256": "841c312ccfadff6ef3a8fcb3db72ecf38848f1f9411e93263a0ae169bfc2d0ab",
+    "candidate_sha256": "841c312ccfadff6ef3a8fcb3db72ecf38848f1f9411e93263a0ae169bfc2d0ab",
+    "candidate_sidecar_sha256": "35eb9aa21833b20e197a4f4eedfe1d80aaa95ce103fd0d59e9c4d27e4d459c1e",
+    "commit": "5946de9000a8f46987dbb068849a07ea87905299",
+    "episode": 52
+  },
+  "checks": {
+    "across_cuts": [
+      "hold",
+      "awful",
+      "wash",
+      "land",
+      "sorry"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 253999,
+    "brightest": 885,
+    "bytes": 18975680,
+    "camera_frames": 1788,
+    "cast": {
+      "G": "javert",
+      "M": "marv"
+    },
+    "darkest": 1608,
+    "decoded_samples_including_padding": 2861056,
+    "duplicate_frames": [],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 59.6,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part52.mp4",
+    "frames": 1788,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.7,
+    "intentional_holds": [],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.04,
+      0.22167,
+      4.04
+    ],
+    "min_std_any_frame": 28.389905087819532,
+    "mix_samples_per_channel": 2860800,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        0,
+        32
+      ],
+      [
+        139,
+        143
+      ],
+      [
+        173,
+        179
+      ],
+      [
+        244,
+        248
+      ],
+      [
+        285,
+        294
+      ],
+      [
+        330,
+        333
+      ],
+      [
+        369,
+        376
+      ],
+      [
+        445,
+        449
+      ],
+      [
+        483,
+        498
+      ],
+      [
+        519,
+        532
+      ],
+      [
+        575,
+        579
+      ],
+      [
+        611,
+        612
+      ],
+      [
+        662,
+        671
+      ],
+      [
+        713,
+        716
+      ],
+      [
+        759,
+        763
+      ],
+      [
+        808,
+        815
+      ],
+      [
+        849,
+        855
+      ],
+      [
+        895,
+        908
+      ],
+      [
+        932,
+        1036
+      ],
+      [
+        1081,
+        1086
+      ],
+      [
+        1126,
+        1130
+      ],
+      [
+        1156,
+        1165
+      ],
+      [
+        1195,
+        1199
+      ],
+      [
+        1235,
+        1299
+      ],
+      [
+        1365,
+        1371
+      ],
+      [
+        1403,
+        1524
+      ],
+      [
+        1580,
+        1585
+      ],
+      [
+        1625,
+        1658
+      ],
+      [
+        1694,
+        1716
+      ],
+      [
+        1752,
+        1788
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          1540,
+          28.389905087819532
+        ],
+        [
+          993,
+          65.37460147165582
+        ]
+      ],
+      "mean": [
+        [
+          1608,
+          45.1299385912992
+        ],
+        [
+          885,
+          154.48834434654918
+        ]
+      ],
+      "motion": [
+        [
+          1407,
+          0.0011805555555555556
+        ],
+        [
+          1405,
+          16.96287525502769
+        ]
+      ],
+      "near_black": [
+        [
+          1,
+          0.0
+        ],
+        [
+          1619,
+          0.004106244451021012
+        ]
+      ],
+      "near_white": [
+        [
+          1,
+          0.0
+        ],
+        [
+          881,
+          0.0026798825256975035
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "clock",
+      "awful",
+      "there",
+      "minute",
+      "sorry"
+    ],
+    "onscreen_curves": [
+      "M",
+      "G"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "841c312ccfadff6ef3a8fcb3db72ecf38848f1f9411e93263a0ae169bfc2d0ab",
+    "shots": 41,
+    "silent_shots": [
+      "skid",
+      "snatch",
+      "align",
+      "sweep",
+      "lift",
+      "rattle",
+      "lock",
+      "depart"
+    ],
+    "status": "pass",
+    "still_ranges": [
+      [
+        287,
+        298
+      ],
+      [
+        300,
+        320
+      ],
+      [
+        1170,
+        1191
+      ],
+      [
+        1773,
+        1787
+      ]
+    ],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.9999973197173797,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 53824
+      },
+      {
+        "correlation": 0.9999975282853263,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1232341
+      },
+      {
+        "correlation": 0.9999960366100962,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 2108458
+      }
+    ],
+    "track_seconds": {
+      "audio": 59.6,
+      "file": 59.6,
+      "video": 59.6
+    },
+    "true_peak_dBTP": -1.7,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 7.36,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 29,
+    "zero_motion_noncut_frames": 0
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 52,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 52,
+  "manifest_sha256": "49962f4eb87e2dadbf0eb07c46e15f2de97f40b4d36b5c3b20b40bf6ba8e68e3",
+  "render": {
+    "frames": 1788,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "841c312ccfadff6ef3a8fcb3db72ecf38848f1f9411e93263a0ae169bfc2d0ab",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-28T15:44:54Z",
+    "checks": 11,
+    "master_sha256": "841c312ccfadff6ef3a8fcb3db72ecf38848f1f9411e93263a0ae169bfc2d0ab",
+    "status": "ok"
+  }
+}

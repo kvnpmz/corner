@@ -1,4 +1,10 @@
 # Part 52 • The Corner • Right-Hand Man
+Master • films/part52.mp4
+SHA-256 • 841c312ccfadff6ef3a8fcb3db72ecf38848f1f9411e93263a0ae169bfc2d0ab
+Source commit • 5946de9000a8f46987dbb068849a07ea87905299
+Script • ../archive/corner/part52/SCRIPT.md
+Frames • 1788 at 30 fps
+Duration • 0:59.600
 Story • Gus needs Marv to hold on for 20 minutes. Marv has plans for his right hand in 2. He spends one of those minutes making sure Gus will miss their pink coupe.
 Cast • Marv (M, Pocket marv) and Gus (G, Pocket javert).
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his coiled earpiece and white for Gus.
