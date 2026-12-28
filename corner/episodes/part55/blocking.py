@@ -113,8 +113,8 @@ def move(k,f,p):
         if 767<=f<855:
             gesture(p,f,'L',e(f,767,800)-e(f,820,840),[.276,.043,.47],[-.08,.14,1],[-1,-.4,.0],'point',arc=[.118,.04,.16])
         if 1055<=f<1128:
-            y=.791+.087*(1-pulse(f,1088,3.4)-pulse(f,1101,3.6))
-            goal=hands.touching('R',[-.49,y,-.03],[-1,-.47,-.08],[-.54,-.32,.65],[0,-1,-.19],'flat','fingers')
+            y=.727+.10*(1-pulse(f,1088,3.4)-pulse(f,1101,3.6))
+            goal=hands.touching('R',[-.48,y,-.061],[-1,-.47,-.08],[-.56,-.51,.66],[0,-1,-.19],'flat','fingers')
             return hands.repose(p,{'R':hands.blend(hands.thigh(p,-1),(e(f,1058,1082)-e(f,1106,1126),goal,[-.08,.09,.025]))})
         if 1221<=f<=1281:return aim(p,f)
         if 870<=f<=956:return wave(p,f,'L',886)
