@@ -71,7 +71,7 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
         vec2 thread=1.-smoothstep(vec2(.009),vec2(.026),abs(a-.398));
         vec3 dye=mix(vec3(.201,.064,.15),vec3(.799,.184,.293),.5*(band.x+band.y));
         dye+=max(thread.x,thread.y)*vec3(.722,.512,.263);
-        c=dye*(.69+.31*mapAt(cloth,pos.xz*4.1).r)*(.882+.16*n.y)*contactShade(pos);
+        c=dye*(.69+.31*mapAt(tex,pos.xz*4.1).r)*(.882+.16*n.y)*contactShade(pos);
         c*=1.-.51*zone(pos.xz,vec2(-.249,.831),vec2(.188,.21));
         return -1;
     }

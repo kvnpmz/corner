@@ -34,7 +34,7 @@
     {"id":"caught","at":"line.followed.start-6","visible":["M"],"camera":"host","set":"lookout"},
     {"id":"lookout","at":"line.dinner.start-3","visible":["G","M"],"camera":"car","set":"lookout"},
     {"id":"dozen","at":"word.dinner.dozen-7","visible":["M"],"camera":"blooms","set":"lookout","subtitles":"high"},
-    {"id":"champagne","at":"word.dinner.champagne-4","visible":["M"],"camera":"toast","set":"lookout","subtitles":1030},
+    {"id":"champagne","at":"word.dinner.champagne","visible":["M"],"camera":"toast","set":"lookout","subtitles":1030},
     {"id":"suspect","at":"line.agency.start-8","visible":["G"],"camera":"agent","set":"lookout"},
     {"id":"denial","at":"line.spy.start-5","visible":["M"],"camera":"host","set":"lookout"},
     {"id":"point","at":"line.for.start","visible":["G"],"camera":"gdetail","set":"lookout"},
