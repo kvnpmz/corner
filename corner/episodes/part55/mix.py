@@ -4,11 +4,11 @@ import sound
 import marv_pistol
 from blocking import BANG
 
-GAIN=1.14
+GAIN=.92
 
 
 def levels(event):
-    return dict(db=-17.5 if event['id'] in ('bottle','partners','share','days') else -17.82,
+    return dict(db=-17.16 if event['id'] in ('bottle','partners','share','days') else -17.49,
                 pan=-.047 if event['speaker']=='M' else .047)
 
 
@@ -20,7 +20,7 @@ def design(s):
     s.radio('audio/music/skyline_car.mp3',start=3.60,db=-33.2,heard='near',under=.62,
         then=[(283,'muffled',-38,21),(459,'near',-32,16),(807,'distant',-36,14),
               (1001,'near',-32,8),(1121,'distant',-42,10),(1279,'near',-36,6),
-              (1379,'near',-31,12),(1540,'distant',-68,19),(1620,'full',-23.5,3)],
+              (1379,'near',-31,12),(1540,'distant',-68,19),(1620,'full',-24.85,3)],
         pan=-.053,fade=.033)
 
     def ring(f,hz,db,life=.072,kind=0,pan=0.):
@@ -72,4 +72,4 @@ def design(s):
         x*=np.exp(-t*38)+.6*np.exp(-((t-.022)/.008)**2)
         s.add('foley',x,frame=f,db=-36+2.8*rng.random(),pan=(-1)**i*.53,fade=.0008)
     y=s.stems['foley']
-    y[:]=.52*np.tanh(y/.52)
+    y[:]=.439*np.tanh(y/.52)
