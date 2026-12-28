@@ -12,7 +12,7 @@ Use the episode number in the kickoff.
 
 ## Develop the script yourself
 
-Wherever a planner would ask the owner, decide, and choose the funnier option.
+Wherever a planner would ask the owner, choose the funnier option within the owner's rules.
 
 * Keep the premise, the characters and any wishes noted with the script.
 * Work through the script line by line and improve it: sharper jokes, a clear ending, nothing that needs explaining.
@@ -21,6 +21,6 @@ Wherever a planner would ask the owner, decide, and choose the funnier option.
 
 ## Save the brief
 
-Follow "The brief" in PLAN_NEXT.md, all five steps, with one difference. Under Fixed put only the wishes noted with the script. Everything you developed goes under Flexible, as the script the filmmaking agent starts from.
+Follow all five steps of "The brief" in PLAN_NEXT.md, including the rule for Marv's closing rhyme under Fixed. Keep the owner's wishes from the script under Fixed and your suggested dialogue under Flexible. If a rewrite removes the setup for a rhyme, write a new rhyme that fits the revised story before saving.
 
 Then print the full path of the brief and a five-line summary, and stop. Don't make the film.

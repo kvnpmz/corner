@@ -9,6 +9,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 ## The film
 
 * **One complete story.** Nobody needs to have seen another Corner film to enjoy it, and it doesn't have to lead to one.
+* **Marv closes every episode with a rhyme.** His rhyme must be the last words spoken unless the owner explicitly requests an exception for that episode. Gus can react silently afterward.
 * **Every film must run 50–60 seconds.** At 30 frames a second that means 1,500–1,800 frames, including both limits. Corner rejects a shorter or longer film when it assembles the edit and when it checks the movie.
 * **Marv and Gus stay themselves.** They keep their faces, eyes, personalities, voices and clothes. Marv wears a black NO PLANS TODAY shirt and his earpiece, and Gus wears a white one, unless the owner asks for other clothes. Marv's voice is Pocket TTS `marv` with tight timing and a low, deadpan delivery. Gus's is `javert`. The filmmaking agent picks an English Phonon voice for each other speaker in that film.
 * **It looks like The Corner.** People, places and props share one hand-painted finish, described under [the look](FILMMAKING.md#the-look). Only the owner can approve a change to the series look.

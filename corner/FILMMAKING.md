@@ -59,9 +59,9 @@ Look at the first two seconds on their own, at phone size, with and without soun
 
 ### Endings
 
-**A film normally ends on Marv's rhyme.** It is a signature of the series, and the owner loved the ones in Parts 29 to 31. Make it catchy and ridiculous, grow it out of the film's premise and let it be suggestive, often about gooning, cranking it or jacking it. It should sound like speech, neither forced nor borrowed from an earlier film. Gus may answer it dry. Improve a weak rhyme, or write one where the script has none, unless something else is genuinely funnier.
+**Protect [Marv's closing rhyme](CONTRACT.md#the-film) through every rewrite.** The owner loved the ones in Parts 29 to 31. Give Marv a fresh, ridiculous rhyme that grows out of the premise and sounds like something he'd say. If a change breaks the rhyme, write a new one. If timing is tight, trim an earlier exchange. A spoken callback belongs before the rhyme or in it. Gus can react silently afterward.
 
-The ending is the last thing that changes. It can turn the meaning of what the audience has seen, or rest on a look, a sound, or something a character decides not to do. Cut when it has landed.
+The rhyme can change how we understand the opening. A look, a sound or a decision can carry the joke through the cut. These older endings show how to time a reaction. Keep the final spoken words for Marv's rhyme.
 
 * "Good. Don't let us get away." turns a failed surveillance job into a plan. The first version of "Keep Your Distance" ended on a quiet step, and the owner found it weird. One line fixed it.
 * Marv opens his mouth to answer, thinks better of it and shuts it ("Four Stars").
@@ -138,7 +138,7 @@ Problems that a better camera position has solved:
 
 ## Lines and voices
 
-**A line the owner hasn't fixed is a draft.** Make it funnier and make it fit: sharpen a punchline, cut a weak exchange, add a beat, change a delivery. An ending is open to this too, with its lines, punchline, reactions, visual gags and timing. Don't ask about each change. Keep the premise, the two men, what the owner fixed or asked for and what was agreed in planning, and ask before a substantial departure. A new ending needs asking only if it substantially changes the premise, how the story comes out or the agreed direction. Say which lines changed when you show the review movie.
+**A line the owner hasn't fixed is a draft.** Sharpen a punchline, cut a weak exchange, add a beat or change a delivery. You can improve the wording of [Marv's rhyme](#endings) while keeping it last. Keep the premise, the two men, the owner's decisions and what was agreed in planning. Ask before a substantial change to the premise, outcome or agreed direction. Say which lines changed when you show the review movie.
 
 **Write for one breath.** Cut words instead of speeding up a line.
 
@@ -241,6 +241,7 @@ The skill leaves subject, cast, look and sound open. Here the brief and the seri
 | Without sound, at phone size | Could a stranger say who wants what, and what changed? |
 | Sound only | Is every word clear? Does anything click, hiss, cover a line or go dead? |
 | Picture and sound, start to finish | Where does attention drop? Does the payoff land? |
+| The final exchange, spoken and subtitled | Which two words rhyme? Does Marv deliver them, and is his rhyme the last thing spoken? |
 | The first two seconds, then the last two | Would I stay? Does it end, or just stop? |
 | Both sides of each cut, the fastest movement and every contact, full size | Does anything jump, slide, pass through or vanish? |
 | The same moment, before and after a change | Is it better, or only different? |

@@ -14,9 +14,8 @@ They are partners, so Gus isn't Marv's boss.
 ## What to focus on
 
 - High-stakes situations, escalating absurdity, and unexpected plot twists. The setup can still be grounded and everyday.
-- Gooning humor that is central to the conflict, reveal, or resolution whenever it fits naturally.
 - The same deadpan delivery and serious cinematic tone.
-- An intriguing premise right away that keeps viewers curious about how the situation will resolve until the final payoff.
+- Let Marv's priorities cause a problem, complicate it or solve it in a way only he would think of.
 
 ## The comedy style
 
@@ -29,15 +28,15 @@ They are partners, so Gus isn't Marv's boss.
 
 ## Episode structure
 
-- Each episode should run approximately 50–60 seconds.
-- Each episode stands alone, with no story carried over from another.
-- Start with an interesting hook or situation that immediately grabs attention.
-- Establish the premise quickly, preferably within the first 10–15 seconds.
-- Gradually escalate the absurdity through back-and-forth dialogue.
-- Include multiple funny exchanges throughout the episode, rather than saving all the comedy for the ending.
-- The episode should normally culminate in Marv's rhyme, a signature of the series: a catchy, ridiculous punchline connected to the premise, often about gooning, cranking it, jacking it or something just as suggestive.
-- Gus can deliver one final deadpan response before cutting to black.
-- Rhymes should sound natural, original, catchy, and quotable rather than forced or recycled. End another way only when that is genuinely funnier.
+Each episode tells a complete story in 50–60 seconds. A new viewer should be able to follow it.
+
+Start with an immediately intriguing visual or line of dialogue. Establish the absurd premise within the opening seconds. Give the audience a question they desperately want answered. Introduce a new revelation, complication, reversal or visual joke every 10–15 seconds. Make the gooning humor integral to the situation whenever appropriate. Build toward an unexpected payoff that recontextualizes the opening. Preserve the distinctive personalities, cinematic seriousness and signature humor of Marv and Gus.
+
+Build the absurdity through Marv and Gus's back-and-forth. Give them funny exchanges throughout the episode.
+
+**Marv's rhyme is the last thing spoken in every episode.** It's the signature of The Corner. Gus can react silently afterward. Only the owner can ask for a different ending for a particular episode.
+
+Give Marv a fresh, quotable rhyme that pays off this story. Make it sound natural in his voice, often about gooning or something equally suggestive. If the rhyme feels forced, rewrite the setup or the rhyme. Read the ending aloud before you hand it over.
 
 ## Examples of humor I like
 
