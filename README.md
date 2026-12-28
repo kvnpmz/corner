@@ -7,6 +7,7 @@ Start with [The Corner](corner/README.md), the animated series in `/workspace/co
 | Films | [Movies and their cards](corner/films/) · [Planning a film](corner/PLAN_NEXT.md) · [Release history](corner/history/README.md) |
 | Making films | [Filmmaking](corner/FILMMAKING.md) · [The rules](corner/CONTRACT.md) · [Directing](corner/DIRECTING.md) · [Maintenance](corner/MAINTENANCE.md) |
 | Tools | [The corner command](tools/corner/README.md) · [The scene checker](tools/video_check.md) · [Everything installed](tools/) · [Code map](corner/REPO_MAP.txt) |
+| Video performance | [Daily review with reel-analytics](tools/analytics/README.md) · [Learning from it for the next films](tools/showrunner/README.md) |
 | Research | [References](ref/) · [Style studies](test/README.md) |
 | Earlier work | [Archive](archive/README.md) · [Tactical films](archive/tactical/) · [Waiting to be deleted](discard/README.md) |
 

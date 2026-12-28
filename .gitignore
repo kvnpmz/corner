@@ -149,6 +149,7 @@ kphone.txt
 /server.pid
 
 # Machine-local stores, credentials and run state
+/realkevbase_analytics/
 /.pnpm-store/
 .env
 .env.*
