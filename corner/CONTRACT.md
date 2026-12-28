@@ -16,6 +16,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 * **Safe to post.** It can go on YouTube and TikTok without trouble.
 * **Ready to upload.** The delivered MP4 is upright, 720 × 1280, and every spoken line can be read in the picture.
 * **No dashes in subtitles.** If a speaker pauses, [start a new subtitle](DIRECTING.md#the-scene-file) or use ordinary sentence punctuation. Delivery cues belong in the voice readings.
+* **Numbers in subtitles are figures.** Write `38 times`, `4 minutes`, `12:06`, `$6000` and `$2 million` in the script, never `thirty-eight times`, because the subtitle shows the script word for word. This holds for the lines a brief fixes too: their words are exact, and their numbers are still figures. Keep slang as it is spoken, `12 grand`. Names and words that are not a count stay as they are, `Fifth Street`, `this one`. Spell the number out in the line's `reads` when the voice needs it.
 
 ## The filmmaking agent's workspace
 
