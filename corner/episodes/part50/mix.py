@@ -26,6 +26,7 @@ def skyline(s):
     level=np.interp(t,[0,15,23,48,when("line.dinner.start"),when("line.agency.start"),
                        when("line.best.start-8"),when("line.best.end+4"),shot-20,shot,shot+29,end-15,end],
                       [4.75,4.3,1.12,1.,1.38,1.,.81,.88,1.25,.78,1.19,1.12,.81])
+    level*=np.interp(t,[when('line.said.start-8'),when('line.said.start'),when('line.said.end'),when('line.said.end+8')],[1,.66,.66,1])
     s.add('music',speaker*level,db=-33.5,pan=-.098,fade=.004)
 
 
@@ -45,7 +46,6 @@ def design(s):
     wind*=.7+.21*np.sin(1.02*t)+.125*np.sin(2.18*t)
     s.add("atmosphere",wind,db=-46.2,pan=.2,fade=.09)
     s.fx('traffic',seconds=len(t)/sound.rate,db=-49,pan=.09)
-    play.data()
     for f,who,side in footsteps.contacts({'G':play.curves['G'][:,play.columns.index('walk')]}):
         s.add('foley',footsteps.shoe(rng,who),frame=round(f),db=-35,pan=-.17)
     for frame,level,length in ((22,-36,.42),('cue.neat.start',-39,.32),('moment.slide-13',-35,.4),

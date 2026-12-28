@@ -61,11 +61,11 @@
   ],
   "actions": [
     ["entry","G","walk",56,{"to":[-1.32,-0.25],"face":44,"over":39,"gait":"stroll"}],
-    ["take","M","hand",0,{"side":"L","to":"his","grip":"wrap","rise":0,"until":17,"fall":17}],
+    ["take","M","hand",0,{"side":"L","to":"his","grip":"wrap","rise":0,"until":25,"fall":17}],
     ["set","his","move",15,{"to":[0.11,0.958,0.527],"over":15}],
     ["flowers","M","hand","word.dinner.dozen-3",{"side":"R","to":"single","grip":"tap","rise":19,"until":"word.dinner.roses+9","fall":17,"offset":[0,0.008,0]}],
     ["neat","single","move","word.dinner.roses+8",{"to":[-0.229,0.965,0.677],"turn":156,"over":13,"arc":[0,0.021,0]}],
-    ["stem","M","hand","line.me.start-3",{"side":"R","to":"hers","grip":"wrap","rise":16,"until":"moment.slide+4","fall":15}],
+    ["stem","M","hand","line.me.start-9",{"side":"R","to":"hers","grip":"wrap","rise":16,"until":"moment.slide+11","fall":15}],
     ["slide","hers","move","moment.slide",{"to":[-0.067,0.958,0.515],"over":15}],
     ["grasp","M","hand","line.away.start-9",{"side":"L","to":"brut","grip":"wrap","rise":19}],
     ["turn","M","place","shot.bank.start",{"stand":[0,-0.425,58]}],
@@ -153,6 +153,8 @@
     "blue": ["Roses are red,","violets are blue."],
     "down": ["Stand down.","There's no woman."],
     "worse": ["No.","It's worse."],
-    "did": ["And","you did?"]
+    "did": ["And","you did?"],
+    "agency": ["The agency thinks","a foreign spy is seducing you."],
+    "best": ["Best advice","she ever gave me."]
   }
 }
