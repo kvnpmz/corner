@@ -10,3 +10,4 @@ Cast • Marv (M, Pocket jean) and Gus (G, Pocket javert). The florist from Beth
 Wardrobe • Black NO PLANS TODAY shirt and coiled earpiece for Marv, white NO PLANS TODAY shirt for Gus. Both wear clear safety glasses and ear defenders.
 Ending • Marv hits the center twice. When Gus mentions his Friday date, Marv misses the paper. Gus claims the dinner and Marv gets the bill. “You get the girl. I buy the steak. Next time I dream, don't let me wake.”
 Setting • The agency's outdoor range by day. Neon Drive plays quietly through the open windows of the pink coupe.
+Worth copying • wanted poster, flyer (paper.py wanted); outdoor shooting range, grass (grounds.py outdoors); paper target, bullseye (staging.py target); camera that stays on a held page, follow shot (blocking.py camera)

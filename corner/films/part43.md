@@ -11,3 +11,4 @@ Wardrobe • NO PLANS TODAY shirts, black for Marv with his coiled earpiece and 
 Ending • Linda’s $7,000 offer expires. Gus turns his back and gives Marv sixty seconds. Marv freezes. At 12:07 Gus drops his head, Marv proudly raises a bottle and rolls up the window on “Seven whole minutes without lotion. That's devotion.”
 Setting • The pink coupe outside the agency’s New Year’s party. The radio and Marv’s lock screen tell the time.
 Music • The owner’s Neon Drive plays on the coupe’s radio and goes thin behind the closing glass.
+Worth copying • text message on a phone screen, chat (props.py message); party behind lit curtains, dancing silhouettes (street.py curtain); dashboard clock, radio dial (props.py dial); paper party hat, birthday (props.py hat); lotion bottle, cream (props.py lotion)

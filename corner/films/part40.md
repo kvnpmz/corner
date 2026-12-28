@@ -12,3 +12,4 @@ Ending • Gus holds his elbow clear of the shared armrest through Marv's patrio
 Setting • The parked pink coupe outside the ceremony and, in flashbacks, across from the courier's townhouse.
 Stakeout • The wiper fills with tickets. A single shot flattens the front tire of the courier's empty scooter.
 Music • The owner's “Neon Drive” comes through the car radio only in the flashbacks.
+Worth copying • motor scooter, moped (scooter.py machine); town house front, street (town.py facade); award certificate, folder to read from (citation.py citation); parking tickets on a windshield, fines (town.py tickets)

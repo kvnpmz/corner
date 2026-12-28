@@ -11,3 +11,4 @@ Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white f
 Ending • Gus pounds on the foam-covered window and yells "TERRY! I'M IN HERE TOO!" Marv calmly turns up the radio. The foam rinses away, Terry gives Gus the same friendly wave, and Gus slaps his forehead.
 Setting • Inside the pink coupe at an old town car wash.
 Music • The owner's songs. Neon Drive plays low on the radio, and Skyline takes over when Marv turns the knob.
+Worth copying • car wash tunnel, rollers (washbay.py bay); soap foam, suds (washbay.py foam); hand on forehead, facepalm (blocking.py facepalm); pounding fists, knocking on glass (blocking.py pounding); loyalty card, receipt (paper.py card)

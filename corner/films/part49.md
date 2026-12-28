@@ -11,3 +11,4 @@ Wardrobe • Black NO PLANS TODAY shirt and coiled earpiece for Marv. Gus adds a
 Ending • Marv confesses to what he plans to do at half past 1. Gus raises the bill from 40 prayers to 100 and throws him out of “my church.” Marv drives away alone.
 Setting • A confessional and the nearest pew in a quiet church off a cobbled street.
 Music • The owner’s Skyline plays on the pink coupe’s radio. The oak door cuts it off and it returns when Marv leaves.
+Worth copying • confession booth, church (scenery.py booth); church bench, pew (scenery.py pew); priest's collar and stole, disguise (staging.py vestments); praying hands, palms together (staging.py prayer); climbing out of the car, getting out (staging.py action_at_car)

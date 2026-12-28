@@ -11,3 +11,4 @@ Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white f
 Ending • Marv names his price in rhyme. The kidnappers hear the engine over the phone and hug. Gus drives Marv away.
 Setting • A sunlit side street and the closed turquoise door at number eleven.
 Music • The owner's “Skyline” comes on with the ignition and opens up as the coupe leaves.
+Worth copying • quiet side street, front door (street.py entrance); hug, embrace (staging.py rescue); kidnapper, ski mask (characters/crew.py dress); engine start with the key, ignition (staging.py ignition)

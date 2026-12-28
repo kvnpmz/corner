@@ -8,12 +8,12 @@ import json
 import os
 import re
 
-from . import contracts
+from . import contracts, worth
 from .errors import RefusedError
 
 LIMIT = 15
 SERIES = 'The Corner'
-WRITTEN = ('Story', 'Cast', 'Wardrobe', 'Ending')
+WRITTEN = ('Story', 'Cast', 'Wardrobe', 'Ending', worth.LABEL)
 GENERATED = ('Master', 'SHA-256', 'Source commit', 'Script', 'Frames', 'Duration')
 HEAD = re.compile(r'# Part ([1-9][0-9]*)(?:\s*•\s*(.*))?')
 LINE = re.compile(r'([^•:]+?)\s*[•:]\s*(.*)')
@@ -55,6 +55,8 @@ def read(text, n):
             facts[label] = match[2]
             if not match[2] or UNFINISHED.search(match[2]):
                 wrong.append(f'{label} is unfinished')
+            elif label == worth.LABEL:
+                wrong += worth.unclear(match[2])
         seen.add(label.casefold())
     missing = [label for label in WRITTEN if label not in facts]
     if missing:
@@ -67,9 +69,14 @@ def read(text, n):
 def problems(layout, n):
     """What the filmmaker still has to write in the live card."""
     try:
-        return read(contracts.read(layout.card).decode(), n)[2]
+        _, facts, wrong = read(contracts.read(layout.card).decode(), n)
     except (OSError, UnicodeDecodeError) as exc:
         return [f'it cannot be read, {exc}']
+    if not any(worth.LABEL in line for line in wrong):
+        wrong += worth.missing(facts[worth.LABEL], layout.next, n)
+    if any(worth.LABEL in line for line in wrong):
+        wrong.append(worth.advice(layout.next, n, layout.archive))
+    return wrong
 
 
 def movie_facts(layout, n, sha, commit):

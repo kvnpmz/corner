@@ -407,7 +407,7 @@ print(json.dumps(dict(frames=board["frames"], shots=[s["id"] for s in board["sho
     def test_the_sample_film_compiles_as_written(self):
         import shutil
         import tempfile
-        from cornerctl import card
+        from cornerctl import card, worth
         files = self.blocks()
         self.assertEqual(set(files), {'SCRIPT.md', 'voices.json', 'cues.json', 'blocking.py', 'staging.py', 'mix.py',
                                       'craft.py', 'EPISODE.md'})
@@ -427,7 +427,8 @@ print(json.dumps(dict(frames=board["frames"], shots=[s["id"] for s in board["sho
             self.assertEqual(said['shots'], ['wait', 'reply', 'home'])
             self.assertEqual({said['cameras'], said['rows']}, {said['frames']})
             self.assertEqual(said['lines'], ['It said four minutes.', 'We live here now.', "Stop's moved, gentlemen."])
-        card.final(files['EPISODE.md'], 26, dict.fromkeys(card.GENERATED, 'a fact'))
+            card.final(files['EPISODE.md'], 26, dict.fromkeys(card.GENERATED, 'a fact'))
+            self.assertEqual([], worth.missing(card.read(files['EPISODE.md'], 26)[1][worth.LABEL], slot, 26))
 
 
 class Map(unittest.TestCase):

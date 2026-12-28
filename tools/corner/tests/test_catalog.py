@@ -62,6 +62,25 @@ class References(CornerTestCase):
         self.assertIn('does not match its approval', proc.stdout)
         self.assertEqual(self.run_cli('reference', 'accept', '--style', 26).returncode, 3)
 
+    def test_a_piece_worth_copying_comes_first_with_its_place(self):
+        for n, line in [(26, 'Worth copying • wanted poster, flyer (paper.py wanted); shooting range, grass (grounds.py outdoors)'),
+                        (27, 'Story • Marv finds a wanted poster of himself at the range')]:
+            prior(self.project, n)
+            (self.project / f'films/part{n}.md').write_text(f'# Part {n} • The Corner • Test\n{line}\n')
+        _, data = self.run_json('reference', 'find', 'wanted', 'poster')
+        self.assertEqual([row['part'] for row in data['matches']], [26, 27])
+        text = self.run_cli('reference', 'find', 'wanted', 'poster').stdout
+        self.assertIn('films/part26.md • wanted poster, flyer • ../archive/corner/part26/paper.py wanted\n', text)
+        self.assertNotIn('shooting', text)
+        self.assertNotIn('Close matches', text)
+        # Another form of the word is offered when no card has the exact one, and says that it's only close.
+        text = self.run_cli('reference', 'find', 'flyers').stdout
+        self.assertIn('Close matches, no card has exactly those words.', text)
+        self.assertIn('paper.py wanted', text)
+        # Names in the code don't count, and words from two different things don't add up to a match.
+        for words in ('outdoors', 'poster grass'):
+            self.assertIn('no matching film card', self.run_cli('reference', 'find', words).stdout, words)
+
 
 class CatalogTest(unittest.TestCase):
     def setUp(self):

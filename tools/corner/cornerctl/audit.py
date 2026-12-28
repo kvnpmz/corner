@@ -498,9 +498,9 @@ def blocks(path, folder):
             + [('', i, i, rest) for i in range(1, last + 1) if i not in covered])
 
 
-def code(folder, n):
-    """Size, reuse and estimated purpose of a film's own code, block by block."""
-    earlier = [p for k in range(19, n) if (p := folder.with_name(f'part{k}')).is_dir()]
+def code(folder, n, archive=None):
+    """Size, reuse and estimated purpose of a film's own code, block by block. Earlier films are beside it or in the archive."""
+    earlier = [p for k in range(19, n) if (p := (archive or folder.parent)/f'part{k}').is_dir()]
     old = {p.name: runs(p, int(p.name[4:])) for p in earlier}
     out = Row(files=[], blocks=[], physical=0, python=0, shader=0, copied=0, purposes=collections.Counter(),
               fresh=collections.Counter(), sources=collections.Counter(), kinds=collections.Counter(), engine=set())

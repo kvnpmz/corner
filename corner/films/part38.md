@@ -10,3 +10,4 @@ Cast • Marv (M, Pocket jean), Gus (G, Pocket javert), Dave from payroll (D, si
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white for Gus. Marv wears a yellow watchband. Dave wears a striped red headband and bib number 2.
 Ending • At the finish, Marv offers his right hand. Gus looks down at it and back up at Marv. “Other hand.”
 Setting • A bunting-lined shopping street and the pink coupe. The owner's “Neon Drive” plays on the radio.
+Worth copying • fun run with start and finish lines, race (course.py race); jogging, running (blocking.py jog); street rolling past a moving car, driving (course.py street); fitness watch, step counter (staging.py watch); runner outfit, headband (characters/team.py dress)

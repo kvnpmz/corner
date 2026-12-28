@@ -11,3 +11,4 @@ Wardrobe • White and black NO PLANS TODAY shirts. Marv keeps his earpiece with
 Ending • Gus asks whether he was any good. Marv answers in rhyme. Gus switches the recorder back on and testifies that he personally pulled a rabbit out of Agent Marv.
 Setting • An agency interview room and the entrance to the airport Ramada, home of the Enchanted Room.
 Music • The same four beats of Skyline play from the pink coupe on three different Thursdays.
+Worth copying • interview room, interrogation (interview.py room); tape recorder with a switch, cassette (interview.py recorder); hotel entrance, motel (hotel.py forecourt); oxygen tank, old man disguise (characters/thursday.py oxygen); nun veil, sailor suit, costume (characters/thursday.py veil)

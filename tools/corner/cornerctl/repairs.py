@@ -195,7 +195,7 @@ CATALOGUE = [
           stop='tell the owner, or whoever changed /workspace/tools.', probe='checker'),
     Entry('card-unfinished', 'the episode card still needs its story facts',
           (r'EPISODE\.md needs its story facts', r'EPISODE\.md is not finished'),
-          'the filmmaker writes the title, Story, Cast, Wardrobe and Ending. Corner adds the movie facts at release',
+          'the filmmaker writes the title, Story, Cast, Wardrobe, Ending and Worth copying. Corner adds the movie facts at release',
           note='Edit {slot}/EPISODE.md, one "Label • fact" per line.', probe='review'),
     Entry('notes-missing', 'nobody has written about this exact movie',
           (r'review-notes\.txt has nothing under',),

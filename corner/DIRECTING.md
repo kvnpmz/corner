@@ -523,10 +523,19 @@ Story • Two men wait so long for a bus that they move in. Then they hear that 
 Cast • Marv (M, Pocket marv), Gus (G, Pocket javert) and the driver (D, Phonon Delia, heard only).
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white for Gus.
 Ending • Neither man gets up.
+Worth copying • bus stop, bench (staging.py stop); starting to speak and giving up, hesitation (cues.json nearly)
 Setting • A bus stop at dusk. Original score "Four Minutes".
 ```
 
-The title, `Story`, `Cast`, `Wardrobe` and `Ending` are required. Add up to four facts of your own, one to a line. At release Corner adds the movie's path, SHA-256, source commit, script, frames and running time, so don't type those.
+The title, `Story`, `Cast`, `Wardrobe`, `Ending` and `Worth copying` are required. Add up to three facts of your own, one to a line. At release Corner adds the movie's path, SHA-256, source commit, script, frames and running time, so don't type those.
+
+**Worth copying** is how a later film finds what you built. List two to five things that another story could use, with semicolons between them, and leave out what only this joke needs. For each one, write
+
+1. what the audience would call it, such as `wanted poster`, not the name you gave it in the code
+2. after a comma, another word somebody might search for, such as `flyer`
+3. in brackets, the file and the name of the function, table or cue that makes it
+
+`corner reference find flyer` then leads straight to it. While the line is unfinished, Corner lists the biggest new pieces of your film to choose from. It refuses a line without second words or one that points at something your film doesn't have. The card isn't part of the movie, so changing it never starts a new render.
 
 ## Ready-made pieces
 

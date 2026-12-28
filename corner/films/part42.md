@@ -11,3 +11,4 @@ Wardrobe • Black NO PLANS TODAY shirt and earpiece for Marv, white NO PLANS TO
 Ending • Gus takes both plates, sets them down and offers his hand. They twerk in perfect time. Marv finishes “I held the shrimp. That's married life.” Their host gives them a proud thumbs up.
 Setting • A villa at night with stone arches, hanging lights and a parquet dance floor.
 Music • Skyline on the pink coupe's radio. Neon Drive at the party and through the last dance.
+Worth copying • villa, mansion at night (villa.py make); party guests, crowd dancing (guests.py dancers); chandelier, hanging lamp (villa.py chandelier); plate of shrimp, food (supper.py plated); twerk, dance (blocking.py dance)

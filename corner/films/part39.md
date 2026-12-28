@@ -11,3 +11,4 @@ Wardrobe • Marv wears the black NO PLANS TODAY shirt and Gus wears white. Marv
 Setting • The pink coupe outside Special Agents, then the agency's basement firing range, lane 02.
 Ending • Four minutes into lockdown, Gus puts on his earmuffs. Marv leans in from behind the line and asks “Gus?” Gus answers with three measured shots at the paper bullseye.
 Sound • No music. The bolt cuts off the alarm. The fan fades as the earmuffs seal. Only gunshots follow Marv’s last word.
+Worth copying • indoor shooting range, basement (staging.py room); ear muffs, headphones (staging.py defenders); wristwatch, time check (staging.py wristwatch); steel security door, bolt (staging.py security); binder, folder (staging.py binder)

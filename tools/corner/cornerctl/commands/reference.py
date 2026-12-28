@@ -3,14 +3,15 @@ import json
 from pathlib import Path
 import re
 
-from .. import contracts, looks, movie
+from .. import catalog, contracts, looks, movie, worth
 from ..contract import Result
 from ..errors import RefusedError, UsageError
 from ..util import sha256_file
 
 NAME = 'reference'
-HELP = 'find earlier designs and see released frames'
+HELP = 'find what earlier films made and see released frames'
 EXAMPLES = [
+    ('corner reference find poster', 'which films made one, and where it is in their code'),
     ('corner reference find "no plans today"', 'compare mentions on film cards and locate source'),
     ('corner reference frames 26 90,910', 'labelled frames from the verified master'),
     ('corner reference render', 'refused, with the way to compare two cuts today'),
@@ -42,26 +43,49 @@ def _sources(root, n, words):
                 break
 
 
+def _told(line):
+    """(words to search, what to show, where it is) for a card line, or for each thing on its "Worth copying" line."""
+    label, _, fact = line.partition(' • ')
+    if label != worth.LABEL:
+        return [(line, line, None)]
+    return [(said, said, file and f'{file} {name}') for said, file, name in worth.things(fact)]
+
+
+def _cards(root):
+    for card in sorted((root/'films').glob('part*.md')):
+        part = re.fullmatch(r'part([1-9]\d*)', card.stem)
+        if part and card.resolve() == card and card.is_file():
+            yield int(part[1]), card, [row for line in card.read_text().splitlines() for row in _told(line)]
+
+
 def _find(root, terms):
     words = _words(' '.join(terms))
     if not words:
         raise UsageError('give words to find on the film cards')
-    matches = []
-    for card in (root/'films').glob('part*.md'):
-        part = re.fullmatch(r'part([1-9]\d*)', card.stem)
-        if not part or card.resolve() != card or not card.is_file():
-            continue
-        n = int(part[1])
-        lines = [line for line in card.read_text().splitlines() if set(words) <= set(_words(line))]
-        if lines:
-            matches.append(dict(part=n, card=f'films/{card.name}', mentions=lines,
-                                sources=list(_sources(root, n, words))[:3]))
-    if not matches:
+    cards = list(_cards(root))
+    for near in (False, True):
+        matches = []
+        for n, card, rows in cards:
+            found = [(shown, place) for text, shown, place in rows
+                     if (all(catalog.said(w, _words(text)) for w in words) if near else set(words) <= set(_words(text)))]
+            if found:
+                pieces = [dict(words=shown, source=f'../archive/corner/part{n}/{place}') for shown, place in found if place]
+                sources = [p['source'] for p in pieces] or ([] if near else list(_sources(root, n, words))[:3])
+                matches.append(dict(part=n, card=f'films/{card.name}', mentions=[shown for shown, _ in found],
+                                    pieces=pieces, sources=sources, near=near))
+        if matches:
+            break
+    else:
         raise UsageError('no matching film card, try fewer words or corner help WORDS')
-    matches.sort(key=lambda row: -row['part'])
-    lines = ['Multiple films match. Check the part and design before fitting.' if len(matches) > 1
-             else 'Film card match • confirm in the released picture']
+    # What a film offers for copying comes before a story that only mentions the word.
+    matches.sort(key=lambda row: (not row['pieces'], -row['part']))
+    lines = [('Close matches, no card has exactly those words. ' if near else '') +
+             ('Multiple films match. Check the part and design before fitting.' if len(matches) > 1
+              else 'Film card match • confirm in the released picture')]
     for row in matches[:10]:
+        if row['pieces']:
+            lines.append(f"{row['card']} • " + ' • '.join(f"{p['words']} • {p['source']}" for p in row['pieces'][:3]))
+            continue
         mention = next((s for s in row['mentions'] if not s.startswith('#')), row['mentions'][0])
         lines.append(f"{row['card']} • {mention[:220]}" + ''.join(f' • {p}' for p in row['sources']))
     if len(matches) > 10:

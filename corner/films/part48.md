@@ -11,3 +11,4 @@ Wardrobe • Black NO PLANS TODAY shirt and coiled earpiece for Marv, white NO P
 Ending • Fifty minutes behind a closed door give Marv an idea. He rhymes tissues with issues. The doctor slides the box over to Gus, who thanks her.
 Setting • A cramped settee in a counseling office. Their pink coupe sits outside the window. Two phones and two untouched pistols rest in a basket.
 Music • The owner’s Neon Drive plays quietly in the room.
+Worth copying • therapist's office with bookshelves, counseling (room.py decorate); small sofa, couch (room.py salon); window with the car outside, view (room.py window); kitchen timer, alarm (room.py timer); tissue box, carton (staging.py carton)

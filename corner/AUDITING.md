@@ -20,6 +20,7 @@ An audit should cost much less than the films it looks at. The measurements were
 * **Causes.** Say what came from the story, the owner's notes, a failure, a busy computer or a changed tool. If the records don't settle it, say that.
 * **Earlier advice.** For each recommendation, say whether it is in place and what happened to the number it was meant to improve. It paid off only if that number moved and nothing else explains it.
 * **The film crew.** The next section.
+* **What the cards offer.** Read the `Worth copying` line on each card in the batch. Corner has checked that the places exist, but only you can tell whether the words are ones a later agent would type. Name the lines that need better words and any piece that's missing from them. If later films searched and still built the same thing again, say so.
 * **New advice.** A few changes, ranked, each with its evidence, a saving you can defend and the effort. Say which ones make the film crew more capable and which only make production cheaper.
 
 ## The virtual film crew

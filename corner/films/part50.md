@@ -10,3 +10,4 @@ Cast • Marv (M, Pocket marv) and Gus (G, Pocket javert).
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and white for Gus.
 Ending • Marv shoots the cork into the sky, the hedge ducks and he recites a love poem to himself. Gus calls off the team, listens to a question only he can hear and answers, “No. It's worse.”
 Setting • Lookout Point at sunset. The pink coupe faces the city with “Skyline” on its radio.
+Worth copying • city lookout at sunset, viewpoint (point.py lookout); champagne bottle, wine (business_set.py wine); cork shot into the air, pop (blocking.py flyer); bushes, hedge (point.py hedges); handheld radio, walkie talkie (business_set.py radio)

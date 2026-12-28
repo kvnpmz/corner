@@ -11,3 +11,4 @@ Wardrobe • Black NO PLANS TODAY shirt and wired earpiece for Marv, white NO PL
 Ending • Marv finishes “I’m living my dreams.” At two the next day the pink coupe honks three times. Gus closes the blinds.
 Setting • Marv’s office, the agency corridor and the street below Gus’s window.
 Music • The owner’s Neon Drive on Marv’s desk radio, audible once the siren dies.
+Worth copying • SWAT officer's vest, uniform (fittings.py uniform); alarm siren on the wall, horn (staging.py horn); window blinds, shutters (staging.py shutters); car key, key ring (staging.py keyring); office door swinging open, hinge (fittings.py leaf)

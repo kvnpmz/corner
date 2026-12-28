@@ -313,16 +313,18 @@ def upcoming(root, n):
                 f"{report['movie']}  {layout.relative}/candidate.mp4" or report["movie"] != sha256_file(layout.candidate)):
             return None, f"corner prepare {n} --candidate • the movie has not passed every check, fix what failed first"
         proof(root)
-        from . import packet
-        missing = [key for key, _ in packet.problems(layout, n, report["movie"])]
+        from . import packet, worth
+        missing = dict(packet.problems(layout, n, report["movie"]))
     except (ValueError, OSError, KeyError, TypeError, RefusedError):
         return None, f"corner verify {n} • evidence missing or stale"
     if "packet-stale" in missing:
         return None, f"corner evidence {n} --packet • it writes the review packet for this movie"
+    pieces = worth.biggest(here, n, layout.archive, 4) if worth.LABEL in missing.get("card-unfinished", "") else ()
     steps = [text for key, text in (
         ("notes-missing", f"watch {layout.relative}/candidate.mp4 and write what you saw and heard under its heading "
                           f"in {layout.relative}/checks/{packet.NOTES}"),
-        ("card-unfinished", f"finish {layout.relative}/EPISODE.md")) if key in missing]
+        ("card-unfinished", f"finish {layout.relative}/EPISODE.md" + (
+            f" ({worth.LABEL} could name {', '.join(pieces)})" if pieces else ""))) if key in missing]
     gate = f"corner gate {n} --sha {report['movie']}"
     if steps:
         return FILMMAKER, ", ".join([*steps, f"then {gate}"])

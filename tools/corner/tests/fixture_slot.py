@@ -35,7 +35,7 @@ def prepare(root,n):
 
 def bound_reports(root,n):
     """Exercise the proof reader using tiny files. Full film proof is tested separately in the lab."""
-    from cornerctl import card,inputs,packet,production,verifyplan
+    from cornerctl import card,inputs,packet,production,verifyplan,worth
     from cornerctl.config import load_config,Layout
     assert root.parent.name.startswith(('corner-test-','corner-release-test-'))
     base=contracts.select(root,n)
@@ -62,11 +62,12 @@ def bound_reports(root,n):
     put(base/'take-decisions.json',dict(options=sha(checks/'night/options.json'),choices={}))
     put(base/'voices.json',dict(lines={}))
     put(base/'approved.json',{})
-    (base/'staging.py').write_text('# test staging\n')
+    (base/'staging.py').write_text('# test staging\n\n\ndef room():\n    pass\n\n\ndef lamp():\n    pass\n')
     captions=blob(base/'candidate.srt')
     put(base/'shots.json',dict(frames=3,shots=[dict(id='fixture',start=0,end=3)]))
     put(checks/'captions.json',dict(sha256=captions))
-    (base/'EPISODE.md').write_text(card.starter(n,'Test Room').replace('TODO','a fact'))
+    (base/'EPISODE.md').write_text(card.starter(n,'Test Room').replace(f'{worth.LABEL} • TODO',
+        f'{worth.LABEL} • room, chamber (staging.py room); lamp, light (staging.py lamp)').replace('TODO','a fact'))
     paths=[p for d in (base,root/'engine') for p in d.rglob('*') if p.is_file() and
            ('checks' not in p.parts and 'work' not in p.parts and 'audio' not in p.parts
             and p.name not in ('candidate.mp4','candidate.sha256','EPISODE.md','direction.json','prepared.json'))]

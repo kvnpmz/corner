@@ -11,3 +11,4 @@ Wardrobe • Marv wears his black NO PLANS TODAY shirt and coiled earpiece. Gus 
 Ending • Gus opens the car door and says, “Marv, there’s nothing in that bank but you.” Marv’s grin folds into a scowl. The doors slam and Gus drives them away.
 Setting • Late morning beside the pink coupe on the cobbles outside number 47, Fifth Street.
 Music • Neon Drive plays low on the car radio. Skyline comes in just after the slam.
+Worth copying • bank or clinic entrance, name sign over the door (street.py entrance); tray handed over, clinic tray (staging.py tray); police car with lights, patrol (street.py patrol); banknotes, cash (staging.py cash); sign-in sheet, clipboard page (staging.py sheet)

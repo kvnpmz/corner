@@ -241,13 +241,14 @@ class ReleaseTest(unittest.TestCase):
         card = base/"EPISODE.md"
         card.write_text("# Part 12 • Test Room\nSHA-256 • copied from another cut\nFrames • 999\n"
                         "Story • A: one room, one lamp.\ncast: Marv • Gus\nWardrobe • Tux\nProps • A lamp\n"
-                        "Ending • Hard cut on the lamp\n")
+                        "Ending • Hard cut on the lamp\nworth copying: room, chamber (staging.py room); lamp, light (staging.py lamp)\n")
         self.release_to_card()
         commit = json.loads((base/"checks/release/approval.json").read_text())["commit"]
         final = ["# Part 12 • The Corner • Test Room", "Master • films/part12.mp4", f"SHA-256 • {self.sha}",
                  f"Source commit • {commit}", "Script • ../archive/corner/part12/SCRIPT.md",
                  "Frames • 3 at 30 fps", "Duration • 0:00.100", "Story • A: one room, one lamp.",
-                 "Cast • Marv • Gus", "Wardrobe • Tux", "Props • A lamp", "Ending • Hard cut on the lamp"]
+                 "Cast • Marv • Gus", "Wardrobe • Tux", "Props • A lamp", "Ending • Hard cut on the lamp",
+                 "Worth copying • room, chamber (staging.py room); lamp, light (staging.py lamp)"]
         self.assertEqual(final, card.read_text().splitlines())
         card.write_text(card.read_text().replace("Wardrobe • Tux", "Wardrobe • Midnight tux").replace(self.sha, "0"*64))
         self.assertIn("DELIVERED", self.run_tool("--sha", self.sha))

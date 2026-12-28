@@ -22,7 +22,7 @@ SPECS = {
     'prompt': 'write|plan|save|check|produce|iterate|release N, audit',
     'ratchet': 'measure a cut beside a released film',
     'release': 'preflight, release, status or withdraw',
-    'reference': 'find earlier designs and see released frames',
+    'reference': 'find what earlier films made and see released frames',
     'review': 'shot sheets, motion, changed frames and crops',
     'status': 'stage, SHA and agent digest; --brief',
     'stop': 'end the running job',
