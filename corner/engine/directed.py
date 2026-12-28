@@ -15,6 +15,7 @@ import traceback
 
 import numpy as np
 
+import business
 from directions import COLUMNS, animate, camera_frames, index, read, require, resolve, showing
 from film_length import check_length
 import sound
@@ -205,8 +206,16 @@ def performance(scene, events, resolve_edit=resolve):
             "match registered roster IDs, including offscreen actors")
     from cornerctl.inputs import check_imports
     check_imports(Path.cwd(), HERE.resolve(), sys.modules.copy())
-    cameras = showing((board, beats, events), camera_frames, scene, board, getattr(blocking, "camera", None))
     art, anim = tracks(events, board["frames"], scene=scene, plan=plan)
+    jaw = anim["columns"].index("jaw")
+
+    def row(actor, f):
+        values = np.array(anim["actors"][actor][f], float)
+        values[jaw] = anim["silent"][actor][f] or values[jaw]
+        return values
+
+    with business.answering(business.assemble(board, beats, row)):
+        cameras = showing((board, beats, events), camera_frames, scene, board, getattr(blocking, "camera", None))
     text = subtitles.compose(events, board["shots"], board["frames"], scene.get("subtitles", {}), sound.wav)
     return dict(performance=events, shots=board, cameras=dict(frames=cameras), animation=anim,
                 articulation=art, beats=beats), subtitles.write(text)

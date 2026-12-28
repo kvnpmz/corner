@@ -22,6 +22,7 @@ REF = re.compile(rf"(line|shot|cue|word|moment)\.({ID}?)(?:\.([^\W_]+(?:\.\d+)?)
 VERBS = {"look": acting.look, "feel": acting.feel, "hand": business.hand, "move": business.move,
          "walk": footwork.walk, "place": footwork.place}
 COLUMNS = acting.COLUMNS
+CAMERA = "from to curve at until over with follow share steady"
 
 
 CHOICES = {
@@ -201,6 +202,9 @@ def resolve_scene(scene, events, columns=COLUMNS):
                            spots={k: v.get("spots", {}) for k, v in stage["props"].items()} if stage else {},
                            solids={k: "solid" in v for k, v in stage["props"].items()} if stage else {},
                            here={k: dict(v) for k, v in stage["starts"].items()} if stage else {})
+    for k, camera in cameras.items():
+        if isinstance(camera, dict):
+            attached(camera, crew.known, f"camera {k}")
     lines = index(events, "line")
     shots = index(scene.get("shots"), "shot")
     cues = index(action_rows(scene.get("actions", [])), "cue")
@@ -348,6 +352,32 @@ def resolve_scene(scene, events, columns=COLUMNS):
     return board, beats, specs
 
 
+def attached(move, known, where):
+    """Check a camera that goes "with" a thing or a person, fixed to it, or has to "follow" one through the set."""
+    way = [k for k in ("with", "follow") if k in move]
+    require(len(way) < 2, where, "choose with, which fixes the camera to the thing, or follow")
+    for k in way:
+        require(isinstance(move[k], str), where, f"{k} takes the name of a prop, a mark, a person or a part of one, such as M.brow")
+        acting.place(move[k], known, where)
+    require("follow" in move or not {"share", "steady"} & move.keys(), where, "share and steady belong to follow")
+    share, width = move.get("share", 1), move.get("steady", 0)
+    require(number(share) and 0 <= share <= 1, where, "share runs from 0, standing still, to 1, keeping its distance")
+    require(type(width) is int and 0 <= width <= 90, where, "give steady in whole frames, up to 90")
+
+
+def carried(rows, move, first, people):
+    """A shot's camera rows once it is attached. The place of a person is their chest."""
+    name = move.get("with") or move["follow"]
+    name += ".chest" if name in people else ""
+    film = business.crew()
+    at, turn = map(np.array, zip(*(film.spot(name, f)[:2] for f in range(first, first + len(rows)))))
+    if "with" in move:
+        points = np.einsum("fij,fpj->fpi", turn, rows[:, :6].reshape(-1, 2, 3)) + at[:, None]
+        return np.column_stack([points.reshape(-1, 6), rows[:, 6]])
+    gone = motion.steady(at, move.get("steady", 8)) - at[0]
+    return rows + np.column_stack([move.get("share", 1) * gone, gone, np.zeros(len(rows))])
+
+
 def camera_frames(scene, board, custom=None):
     """Position, target and vertical FOV. Move endpoints are sampled on first and last pictures."""
     frames = []
@@ -355,12 +385,14 @@ def camera_frames(scene, board, custom=None):
         key = shot["camera"]
         move = scene["cameras"][key]
         label = f"{shot['id']} camera {key}"
+        inside = range(shot["start"], shot["end"])
         if move == "python":
             require(callable(custom), label, "define blocking.camera(frame, shot)")
+            rows = [np.array([*eye, *aim, fov], float) for eye, aim, fov in (custom(f, shot) for f in inside)]
         else:
             if isinstance(move, list):
                 move = {"from": move}
-            fields(move, "from to curve at until over", label)
+            fields(move, CAMERA, label)
             span = shot.get("move", {})
             first, last = span.get("first", shot["start"]), span.get("last", shot["end"] - 1)
             start, end = move.get("from"), move.get("to", move.get("from"))
@@ -368,13 +400,11 @@ def camera_frames(scene, board, custom=None):
                 require(isinstance(point, list) and len(point) == 7 and all(map(number, point)), label,
                         "supply [x,y,z, aimX,aimY,aimZ, fov]")
             require(move.get("curve", "ease") in ("ease", "linear"), label, "choose linear or ease")
-        for f in range(shot["start"], shot["end"]):
-            if move == "python":
-                eye, aim, fov = custom(f, shot)
-                row = np.array([*eye, *aim, fov], float)
-            else:
-                t = min(1., max(0., (f-first) / max(1, last-first)))
-                row = motion.mix(start, end, t if move.get("curve") == "linear" else motion.ease(t, 0, 1))
+            past = [min(1., max(0., (f-first) / max(1, last-first))) for f in inside]
+            rows = [motion.mix(start, end, t if move.get("curve") == "linear" else motion.ease(t, 0, 1)) for t in past]
+            if {"with", "follow"} & move.keys():
+                rows = carried(np.array(rows), move, shot["start"], scene["actors"])
+        for f, row in zip(inside, rows, strict=True):
             require(row.shape == (7,) and np.isfinite(row).all() and 0 < row[6] < 180
                     and np.linalg.norm(row[:3]-row[3:6]) > 1e-6
                     and (row[0] != row[3] or row[2] != row[5]), label, f"fix position, aim or lens at {f}")

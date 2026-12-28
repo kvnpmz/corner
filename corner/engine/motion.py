@@ -31,6 +31,18 @@ def mix(a, b, v):
     return np.asarray(a) * (1 - v) + np.asarray(b) * v
 
 
+def steady(path, width=8):
+    """Even out the bumps of a path of points over width frames either side. Its ends and an even pace stay as they are."""
+    path = np.asarray(path, float)
+    reach = min(3 * width, len(path) - 1)
+    if reach < 1:
+        return path
+    before, after = 2 * path[0] - path[reach:0:-1], 2 * path[-1] - path[-2:-reach - 2:-1]
+    weights = np.exp(-0.5 * (np.arange(-reach, reach + 1) / width) ** 2)
+    padded = np.concatenate([before, path, after])
+    return np.stack([np.convolve(v, weights / weights.sum(), "valid") for v in padded.T], 1)
+
+
 def anchored(events):
     """A function that turns a line's ID and an offset into a frame, so gestures move with the voice."""
     times = {p["id"]: p["start"] for p in events}

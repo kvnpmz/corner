@@ -141,13 +141,13 @@ def run(args, ctx):
         lines = [' • '.join([f"{k}: {' '.join(row.pop('settings'))}", *(f"{name}: {', '.join(names)}" for name, names in row.items())])
                  for k, row in json.loads(json.dumps(cues)).items()]
         lines += [f"{k}: {','.join(row['controls'])} rise={row['rise']} fall={row['fall']}" for k, row in gestures.items()]
-        lines.extend(['phrase: custom keys', 'camera: cut, ease, linear, python • at + over or until within the shot',
+        lines.extend(['phrase: custom keys', 'camera: cut, ease, linear, python • at + over or until within the shot • with THING fixes it there, follow THING goes along',
                       'Rise from a chair • ["up","G","place","moment.bell",{"stand":true,"over":30}] • use sit to settle'])
         if examples:
             lines.extend([e.line for e in examples[:2]])
             lines.append('corner help holds • pocket, handoff, lid, carry • rehearse FRAME --try ID=JSON --contacts')
         return Result(cmd=NAME, summary=lines, max_lines=len(lines) + 4,
-                      data=dict(cues=cues, holds=[e.line for e in examples], actions=gestures, custom='phrase', camera=['cut', 'ease', 'linear', 'python']))
+                      data=dict(cues=cues, holds=[e.line for e in examples], actions=gestures, custom='phrase', camera=['cut', 'ease', 'linear', 'python', 'with', 'follow']))
     if not n:
         raise UsageError(f'name the episode, for example corner direct 26 {mode}')
     layout = Layout(ctx.project_root)

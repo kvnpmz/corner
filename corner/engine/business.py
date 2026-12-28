@@ -21,6 +21,7 @@ POSES, a hand in the air: wrist is metres from the shoulder, in the chest's own 
 RESTS, where an idle hand goes: table, lap, hang or as the row says.
 """
 
+from contextlib import contextmanager
 from functools import lru_cache
 import sys
 
@@ -449,11 +450,8 @@ class Crew:
 
     def _asked(self, name, f):
         """Where the episode's own code puts a prop. That code may ask crew() for the other props meanwhile."""
-        _asking.append(self)
-        try:
+        with answering(self):
             at, spin = self.other(name, f)
-        finally:
-            _asking.pop()
         return np.array(at, float), np.array(spin, float)
 
     def _travel(self, name, row, f, count=None):
@@ -865,28 +863,44 @@ _running = None
 _asking = []
 
 
+def assemble(board, beats, row):
+    """The crew of a finished performance. row(actor, frame) is the whole row of that actor's rig."""
+    import blocking
+    import registry
+
+    stage = board.get("stage") or dict(props={}, marks={}, surfaces={}, starts={}, rests={})
+    ground = footwork.Ground(stage["starts"], beats, board["frames"])
+    swings = {k: ground.rows(k)["swing"] for k in stage["starts"]}
+
+    def figure(k, f):
+        member = registry.lookup(k)
+        return ready(getattr(member, "module", member).pose(row(k, f), f), k, f, swings)
+
+    made = Crew(stage, beats, figure, getattr(blocking, "prop", None))
+    made.ground, made.swings = ground, swings
+    return made
+
+
+@contextmanager
+def answering(film):
+    """Let crew() answer with this one while the film is still being put together."""
+    _asking.append(film)
+    try:
+        yield film
+    finally:
+        _asking.pop()
+
+
 def crew():
     """The crew of the film that is loaded, built once for each compiled edit."""
     global _running
     if _asking:
         return _asking[-1]
-    import blocking
     import play
-    import registry
 
     require(hasattr(play, "B"), "crew()", "ask while drawing or checking, the scene is still being put together")
     if _running is None or _running[0] is not play.B:
-        stage = play.B.get("stage") or dict(props={}, marks={}, surfaces={}, starts={}, rests={})
-        ground = footwork.Ground(stage["starts"], play.beats, play.N)
-        swings = {k: ground.rows(k)["swing"] for k in stage["starts"]}
-
-        def figure(k, f):
-            member = registry.lookup(k)
-            return ready(getattr(member, "module", member).pose(play.row(k, f), f), k, f, swings)
-
-        made = Crew(stage, play.beats, figure, getattr(blocking, "prop", None))
-        made.ground, made.swings = ground, swings
-        _running = play.B, made
+        _running = play.B, assemble(play.B, play.beats, play.row)
     return _running[1]
 
 

@@ -17,12 +17,14 @@ from cornerctl.commands import direct
 with engine_context():
     import acting
     import business
+    import directed
     import directions
     import ensemble
     import footsteps
     import footwork
     import gestures
     import mesh_checks
+    import model
     import registry
     import screening
     import sound
@@ -386,7 +388,6 @@ class HandsAndProps(CrewTests):
             self.assertLess(np.linalg.norm(self.tip(film, "M", "R", f) - prop("kite", f)[0]), 0.005)
 
     def test_grip_offset_follows_the_moving_prop_on_a_custom_base(self):
-        import model
         def prop(name, f):
             return [0., 1.1, .4], model.ry(f)
         def base(k, f, events, speech):
@@ -488,6 +489,89 @@ class Walks(CrewTests):
         film = Film(scene(STANDING, cues, marks={"door": [1, 0, 1]}))
         self.assertAlmostEqual(film.column("M", "x")[80], 1, delta=0.02)
         self.assertEqual([film.column("M", c)[100] for c in ("x", "z", "seat")], [0, -0.75, 1])
+
+
+class Cameras(CrewTests):
+    """A camera fixed to a thing, or one that follows it."""
+
+    def rows(self, film, cues):
+        return np.array([r[1:] for r in directions.camera_frames(cues, film.B)])
+
+    def filmed(self, camera, actors=None, actions=(), prop=None, **more):
+        cues = scene(actors or STANDING, actions, **more)
+        film = self.play(cues, prop=prop)
+        return film, self.rows(film, dict(cues, cameras={"one": camera}))
+
+    def test_with_a_thing_the_camera_turns_as_it_turns(self):
+        def prop(name, f):
+            return np.array([0.3, 1.1 + 0.002 * f, 0.2]), model.ry(f) @ model.rx(20)
+        camera = {"with": "phone", "from": [0.02, 0.01, 0.24, 0, 0, 0, 42], "to": [0.02, 0.01, 0.12, 0, 0, 0, 34], "at": 50, "until": 100}
+        cues = scene(STANDING, props={"phone": "python"})
+        cues["cameras"]["one"] = camera
+        film = self.play(dict(cues, cameras={"one": camera["from"]}), prop=prop)
+        rows = np.array([r[1:] for r in directions.camera_frames(cues, resolve_scene(cues, [])[0])])
+        for f, near, lens in ((0, 0.24, 42), (75, 0.18, 38), (149, 0.12, 34)):
+            at, turn = prop("phone", f)
+            np.testing.assert_allclose((rows[f, :3] - at) @ turn, [0.02, 0.01, near], atol=1e-9)
+            np.testing.assert_allclose(rows[f, 3:], [*at, lens], atol=1e-9)
+        self.assertEqual(film.N, len(rows))
+
+    def test_with_a_hand_or_a_head_it_moves_as_they_do(self):
+        actions = [["nod", "M", "turn", 40, {"values": {"yaw": 30}, "hold": 60}]]
+        film, rows = self.filmed({"with": "M.brow", "from": [0, 0, 0.02, 0, 0, 1, 60]}, actions=actions)
+        before, after = (r[3:6] - r[:3] for r in rows[[0, 60]])
+        turned = np.degrees(np.arctan2(after[0], after[2]) - np.arctan2(before[0], before[2]))
+        self.assertAlmostEqual(turned, 30, delta=3)
+        np.testing.assert_allclose(rows[60, :3], business.crew().spot("M.brow", 60)[0] + 0.02 * after / np.linalg.norm(after), atol=1e-6)
+
+    def test_following_starts_from_the_numbers_given_and_can_fall_behind(self):
+        def car(name, f):
+            return [0, 0, 0.001 * f * f], model.ry(f)
+        numbers = [0.4, 1.4, 6, 0, 1, 0, 34]
+        for share in (1, 0.3, 0):
+            _, rows = self.filmed({"follow": "car", "from": numbers, "share": share, "steady": 0}, props={"car": "python"}, prop=car)
+            np.testing.assert_allclose(rows[0], numbers)
+            np.testing.assert_allclose(rows[-1], [0.4, 1.4, 6 + share * 22.201, 0, 1, 22.201, 34])
+
+    def test_following_a_walker_leaves_out_the_bob_of_the_steps(self):
+        actions = [["go", "M", "walk", 130, {"to": [0, 4], "gait": "stroll"}]]
+        shaken, calm = (self.filmed(dict({"follow": "M", "from": [3, 1.4, 0, 0, 1.2, 0, 40]}, **more), actions=actions)[1]
+                        for more in ({"steady": 0}, {}))
+        middle = slice(40, 110)
+        def bumps(rows):
+            return np.abs(np.diff(rows[middle, 4], 2)).max()
+        self.assertGreater(bumps(shaken), 5 * bumps(calm))
+        np.testing.assert_allclose(shaken[[0, -1]], calm[[0, -1]], atol=1e-9)
+        self.assertLess(np.abs(shaken - calm)[:, :6].max(), 0.06)
+
+    def test_the_compiled_film_and_the_running_one_agree(self):
+        def prop(name, f):
+            return business.crew().spot("M.R", f)[:2]
+        actions = [["up", "M", "hand", 40, {"side": "R", "pose": "show"}], ["go", "M", "walk", 120, {"to": [0, 2]}]]
+        cues = scene(STANDING, actions, props={"card": "python"})
+        for camera in ({"with": "card", "from": [0, 0.1, 0.3, 0, 0, 0, 40]}, {"follow": "M", "share": 0.5, "from": [2, 1.4, 1, 0, 1, 0, 40]}, "python"):
+            def own(f, shot):
+                at, _ = business.crew().prop("card", f)
+                return at + [0, 0, 0.5], at, 40
+            cues["cameras"]["one"] = camera
+            hooks = SimpleNamespace(prop=prop, camera=own)
+            with (patch.dict(sys.modules, blocking=hooks, roster=SimpleNamespace(order=["M"])), patch("cornerctl.inputs.check_imports"),
+                  patch.dict(registry._registered, {"M": registry._registered["M"]}, clear=True)):
+                parts, _ = directed.performance(cues, [], resolve_scene)
+                curves = {k: np.array(v) for k, v in parts["animation"]["actors"].items()}
+                film = SimpleNamespace(B=parts["shots"], beats=parts["beats"], row=lambda k, f: curves[k][f])
+                with patch.dict(sys.modules, play=film):
+                    self.assertEqual(parts["cameras"]["frames"], directions.camera_frames(cues, film.B, own))
+
+    def test_mistakes_with_attached_cameras_are_explained(self):
+        numbers = [0, 1, 3, 0, 1, 0, 40]
+        for pattern, camera in [("choose with", {"with": "M", "follow": "M"}), ("name one of M", {"follow": "car"}),
+                                ("name of a prop", {"with": [0, 1, 0]}), ("belong to follow", {"with": "M", "share": 0.5}),
+                                ("share runs from 0", {"follow": "M", "share": 2}), ("whole frames", {"follow": "M", "steady": 2.5})]:
+            with self.subTest(pattern=pattern), self.assertRaisesRegex(ValueError, f"camera one.*{pattern}"):
+                resolve_scene(dict(scene(STANDING), cameras={"one": dict(camera, **{"from": numbers})}), [])
+        with self.assertRaisesRegex(ValueError, "name a part of M: mouth"):
+            self.filmed({"follow": "M.knee", "from": numbers})
 
 
 class Words(CrewTests):
@@ -673,7 +757,7 @@ class Commands(CornerTestCase):
         for name, (controls, rise, fall, _) in gestures.ACTIONS.items():
             self.assertEqual(data["actions"][name], dict(controls=controls, rise=rise, fall=fall))
         self.assertEqual(data["custom"], "phrase")
-        self.assertEqual(data["camera"], ["cut", "ease", "linear", "python"])
+        self.assertEqual(data["camera"], ["cut", "ease", "linear", "python", "with", "follow"])
 
     def test_the_list_of_cues_names_every_choice(self):
         proc = self.run_cli("direct", "actions")
