@@ -1,14 +1,8 @@
 # Tool-owned skills
 
-These four tools ship their own skills. Use the copy in each tool's folder so it matches the installed version.
+These three tools ship their own skills. Use the copy in each tool's folder so it matches the installed version.
 
 The Blender Skills, CLI-Anything and Archify collections were retired and removed on December 24, 2026. The [cleanup record](../../discard/README.md) lists their versions.
-
-## rea-video (1)
-
-Shipped in the rea-video package source.
-
-- `rea-video` — `tools/rea-video/src/skills/rea-video`
 
 ## sculta (1)
 

@@ -31,9 +31,9 @@ The finished MP4s in [corner/films](../corner/films/) are backed up separately a
 | [characters-pre-s2-2026-12-10](characters-pre-s2-2026-12-10/) | Marv and Gus as they were before 10 December 2026 |
 | [backups](backups/) | Corner's source code on 14 December 2026, and the evidence of its rehearsals on 18 December |
 
-Current films use Pocket TTS directly. The old Raea engine, compressed package and lock were removed on 24 December 2026. The restoration steps in the December 18 reports no longer apply. Existing voice recordings remain in place.
+Current films use Pocket TTS directly. The old Raea engine, compressed package and lock were removed on 24 December 2026. The restoration steps in the December 18 reports no longer apply.
 
-**Leave the two `optional-delete` lists in [corner](corner/) alone.** The owner approved one cleanup from them on 18 December 2026, and it removed 1,293 of the 1,592 files they name. The 299 that are left include the last copies of many recordings.
+**Leave the two `optional-delete` lists in [corner](corner/) alone.** The cleanup on 18 December 2026 removed 1,293 of the 1,592 files they name. On 28 December most of the remaining 299 moved to [discard](../discard/README.md#december-28-cleanup) for review. Many recordings have only one copy.
 
 ## Studies and older projects
 
@@ -43,11 +43,11 @@ Worth a look when you wonder how something was worked out.
 |---|---|
 | [corner/experiments](corner/experiments/) | tests for Parts 15, 16 and 18 |
 | [corner-scratch](corner-scratch/) | the first tests of the car and of whole scenes |
-| [tmp-2026-12-09](tmp-2026-12-09/) | studies of faces, cars and imported models, and tutorials with their transcripts |
+| [tmp-2026-12-09](tmp-2026-12-09/) | studies of faces, cars and imported models, and tutorial transcripts. The two tutorial videos are in [discard](../discard/README.md#december-28-cleanup) |
 | [tmp-2026-12-05](tmp-2026-12-05/) | a character study, two studies of the PlayStation 2 look, a video plan and research into the Seedance video service |
 | [work-old](work-old/) | early looks, and an audit of the cast |
 | [gta-sa-system-spec](gta-sa-system-spec/), [superseded-specs](superseded-specs/) | specifications from early December 2026. The nine `GTA-SA-SYSTEM/` plans are in Git at `ce1217b` |
-| [films-early](films-early/), [films-tactical-old](films-tactical-old/), [tactical](tactical/), [ref](ref/), [assets-unused](assets-unused/) | the first 3D film, the tactical films, and models that were made for them or never used |
+| [films-early](films-early/), [films-tactical-old](films-tactical-old/), [tactical](tactical/), [ref](ref/) | the first 3D film, the tactical films and models made for them |
 | [shorts](shorts/) | short-film projects from late November and early December 2026 |
 | [disabled-skills](disabled-skills/), [goose-recipes](goose-recipes/), [tools-unused](tools-unused/) | retired skills, workflows and tools |
 
@@ -71,3 +71,4 @@ rg "tools-unused" archive/moves/*.tsv
 | 24 December | leftovers went to `discard/`. The owner later approved removing the disposable items, duplicate Agentcraft harness, loose scratch files and Git-backed GTA plans | [move list](moves/discard-archive.tsv) and [what remains](../discard/README.md). The full move can no longer be undone |
 | 24 December | the owner retired Agentcraft, the container's `/agt` workflow and Raea | The Agentcraft projects, nested Git history, architecture reviews, archived agent-pair recipes and Raea package were deleted. The [thinking proxy source](tools-unused/goose-thinking-proxy/) remains |
 | 24 December | the owner approved deleting Keep Warm, its `/kwm` recipe and the Lemo Opuscar styleboard | The [first 3D film](films-early/001-first-3d-film/) remains. Older project notes refer to the removed tools and styleboard |
+| 28 December | 2,691 items (13.9 GB) moved to `discard/cleanup-2026-12-28/` for review. Nothing was deleted | [Plan](DISCARD_PLAN.md), [list](DISCARD_PLAN.tsv), [move log](moves/discard-cleanup-2026-12-28.tsv) and [how to undo the move](../discard/README.md#december-28-cleanup) |
