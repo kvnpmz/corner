@@ -8,14 +8,13 @@ Usage:
 
 Source  : $CRAFT_APPS/<name>-<ver>-x86_64.AppImage
 Target  : $CRAFT_APPS/_extracted/<name>/   (host bind mount, survives rebuild)
-          CRAFT_APPS defaults to the workspace's Applications folder.
+          CRAFT_APPS defaults to /home/kevin/Applications.
 Result  : prints the path to the unpacked cli on success.
 """
 import os, shutil, stat, subprocess, sys
 from pathlib import Path
 
-APPS = Path(os.environ.get("CRAFT_APPS") or
-            Path(__file__).resolve().parent.parent / "Applications").expanduser()
+APPS = Path(os.environ.get("CRAFT_APPS") or "/home/kevin/Applications").expanduser()
 DEST = APPS / "_extracted"
 
 

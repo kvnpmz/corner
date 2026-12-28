@@ -43,7 +43,7 @@ Worth a look when you wonder how something was worked out.
 |---|---|
 | [corner/experiments](corner/experiments/) | tests for Parts 15, 16 and 18 |
 | [corner-scratch](corner-scratch/) | the first tests of the car and of whole scenes |
-| [tmp-2026-12-09](tmp-2026-12-09/) | studies of faces, cars and imported models, and tutorial transcripts. The two tutorial videos are in [discard](../discard/README.md#december-28-cleanup) |
+| [tmp-2026-12-09](tmp-2026-12-09/) | studies of faces, cars and imported models, and tutorial transcripts. The two tutorial videos moved out during the [December 28 cleanup](../discard/README.md#december-28-cleanup) |
 | [tmp-2026-12-05](tmp-2026-12-05/) | a character study, two studies of the PlayStation 2 look, a video plan and research into the Seedance video service |
 | [work-old](work-old/) | early looks, and an audit of the cast |
 | [gta-sa-system-spec](gta-sa-system-spec/), [superseded-specs](superseded-specs/) | specifications from early December 2026. The nine `GTA-SA-SYSTEM/` plans are in Git at `ce1217b` |
@@ -53,7 +53,7 @@ Worth a look when you wonder how something was worked out.
 
 ## What waits to be deleted
 
-[discard](../discard/README.md) holds dated experiments and receives scratch files from new releases. Some experiments have no other copy. The owner decides what to delete.
+[discard](../discard/README.md) receives scratch files from new releases and lists what remains from earlier cleanups. The owner decides what to delete.
 
 ## Finding something that moved
 
@@ -71,4 +71,4 @@ rg "tools-unused" archive/moves/*.tsv
 | 24 December | leftovers went to `discard/`. The owner later approved removing the disposable items, duplicate Agentcraft harness, loose scratch files and Git-backed GTA plans | [move list](moves/discard-archive.tsv) and [what remains](../discard/README.md). The full move can no longer be undone |
 | 24 December | the owner retired Agentcraft, the container's `/agt` workflow and Raea | The Agentcraft projects, nested Git history, architecture reviews, archived agent-pair recipes and Raea package were deleted. The [thinking proxy source](tools-unused/goose-thinking-proxy/) remains |
 | 24 December | the owner approved deleting Keep Warm, its `/kwm` recipe and the Lemo Opuscar styleboard | The [first 3D film](films-early/001-first-3d-film/) remains. Older project notes refer to the removed tools and styleboard |
-| 28 December | 2,691 items (13.9 GB) moved to `discard/cleanup-2026-12-28/` for review. Nothing was deleted | [Plan](DISCARD_PLAN.md), [list](DISCARD_PLAN.tsv), [move log](moves/discard-cleanup-2026-12-28.tsv) and [how to undo the move](../discard/README.md#december-28-cleanup) |
+| 28 December | 2,691 items (13.9 GB) moved to `discard/cleanup-2026-12-28/` for review. That folder is no longer there | [Move log](moves/discard-cleanup-2026-12-28.tsv) and [current status](../discard/README.md#december-28-cleanup). Git commit `951e84a` contains `archive/DISCARD_PLAN.md` and `archive/DISCARD_PLAN.tsv` |

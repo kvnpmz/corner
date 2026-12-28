@@ -6,21 +6,21 @@ The owner decides what to delete. Nothing empties this folder automatically.
 
 From Part 26 on, a release may create `corner/partN/` here for temporary work, pose meshes, Python caches and extra copies of the movie. The episode's archived `checks/delivery.json` lists those files and their SHA-256 hashes. The delivered MP4 lives in [corner/films](../corner/films/) and has a separate backup.
 
+On December 28, 2026, the only material left here for review was `corner/part47/` through `corner/part51/` (about 2.8 GiB). See [Part 47's delivery record](../archive/corner/part47/checks/delivery.json) for an example.
+
+## ACE-Step
+
+Keep [ACE-Step](../tools/ACE-Step-1.5/) in `tools/` with its `.venv/` and `checkpoints/`. It was never part of the cleanup. The launchers now use the installation in `tools/` directly. You can remove the `/workspace/ACE-Step-1.5` symlink without touching the installation or models.
+
 ## December 28 cleanup
 
-`cleanup-2026-12-28/` holds 13.9 GB for review. Each folder preserves the original paths.
+The December 28 cleanup moved 2,691 items (13.9 GB) into `cleanup-2026-12-28/`. A check later that day found the folder gone. None of the items remained at either of the paths recorded for them in the [move log](../archive/moves/discard-cleanup-2026-12-28.tsv). To read the original plan, run `git show 951e84a:archive/DISCARD_PLAN.md` from the workspace.
 
-* **`1-easy/`** is safe to delete if you can download the files again. It holds duplicate Python packages, `rea-video` and its setup files, Kokoro and Piper voice models, and two tutorials.
-* **`2-probably-fine/`** holds old trial renders, models, analysis images and working files for eight style experiments. Keep the working files for any experiment you want to render again. `opus55_style` and `amber_atelier` have no finished video left. Review the local edits in 34 files in `reverse-engineer-video` before deleting it.
-* **`3-look-first/`** needs the closest review. Nearly all the rough cuts and separate sound tracks from Parts 2–16 are the only copies. Deleting them would limit future remixes.
+**The undo command in the plan can no longer restore these files.** It needs the contents of the missing folder. Undoing the December 18 duplicate removal also depends on recovering files from this cleanup first.
 
-To undo the cleanup while everything is still here, run this from `/workspace` before undoing the December 18 duplicate removal.
-
-```sh
-python3 -B tools/move.py --undo archive/moves/discard-cleanup-2026-12-28.tsv
-```
-
-To restore the notes too, add `--commit` followed by the commit that added the [move log](../archive/moves/discard-cleanup-2026-12-28.tsv).
+* `1-easy/` held duplicate Python packages, `rea-video`, Kokoro and Piper voice models, and two tutorial videos.
+* `2-probably-fine/` held trial renders, models, analysis images, eight experiments' working files and local edits to `reverse-engineer-video`. Two experiments, `opus55_style` and `amber_atelier`, had no finished video left.
+* `3-look-first/` held rough cuts and separate sound tracks from Parts 2–16. Nearly all were the only known copies.
 
 ## December 24 cleanup
 
