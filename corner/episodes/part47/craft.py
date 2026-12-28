@@ -4,6 +4,7 @@ from ensemble import men, women
 men.SEED.setdefault("R", 4705)
 CAST = {"R": women}
 HIDDEN = {
+    "entries":"The list fills the frame as Gus reads the number.",
     "fifty":"A waist-level insert of Marv pocketing the bill.",
     "trayback":"Hands only. The receptionist finishes her goodbye off camera.",
     "national":"Marv's view across the street. The two men are behind the camera."
@@ -12,14 +13,14 @@ PRINCIPAL={"regular":"R"}
 MATCH=[17,46,53,70,279,322,438,570,1490,1567,1593]
 
 def inputs():
-    import marv_pistol
-    return marv_pistol.inputs()
+    import marv_pistol, street_life
+    return marv_pistol.inputs()+street_life.inputs()
 
 def check(play):
     """Both names have to read inside the phone frame, in that order."""
     import numpy as np
     from directions import require
-    import blocking, look, marv_pistol
+    import blocking, look
 
     names={s['id']:s for s in play.shots}
     lines={e['id']:e for e in play.events}
@@ -62,3 +63,21 @@ def check_stems(events, stems):
     require(not song[(hit-4)*1600:(hit+3)*1600].any(),'door','leave the slam between records')
     require(np.max(np.abs(stems['foley'][hit*1600:(hit+4)*1600]))>.08,
             'slam','land the impact on the frame the door shuts')
+
+def crossings(f,people):
+    """On the transfer, check the two props directly and test a narrow line from the muzzle."""
+    import business, marv_pistol
+    from model import Mesh
+    if f>73:
+        return
+    barrel=business.draw(Mesh(),f,['pistol'])
+    tray=business.draw(Mesh(),f,['tray'])
+    yield 'slide',barrel,'tray',tray
+    if f>64:
+        return
+    at,r=business.crew().prop('pistol',f)
+    start=at+r@marv_pistol.MUZZLE
+    ray=Mesh()
+    ray.tube([start,start+4*r[:,0]],.003,'ffffff',sides=6)
+    for k,(_,person) in people.items():
+        yield 'muzzle direction',ray,k,person

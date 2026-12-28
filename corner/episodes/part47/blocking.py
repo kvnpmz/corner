@@ -18,7 +18,8 @@ def prop(name, f):
         rot=slerp(flat,down,ease(f,55,65))
         finish=A([.133,.936,.067])
         hand=mix(start+flat@wrist,finish+down@wrist,ease(f,54,70))
-        hand+=A([-.01,.169,.219])*np.sin(np.pi*ease(f,53,70))
+        hand+=A([-.01,.185,0])*np.sin(np.pi*ease(f,53,70))
+        hand[2]+=.219*np.sin(np.pi*ease(f,53,66))
         return hand-rot@wrist,rot
     if name=='doorframe':
         r=ry(-doorangle(f))

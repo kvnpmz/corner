@@ -246,4 +246,7 @@ def avenue():
         with m.at([x,0,3.54],ry(90)):
             car(m,[0,0,0],['918258','46616a','c17f43'][i%3],i==1)
     patrol(m)
+    for x in (-50,50):
+        with m.at([x,0,0],ry(90)):
+            wall(m,0,28,0,93,60,'90b7e7','grain',-14)
     return m.pack()

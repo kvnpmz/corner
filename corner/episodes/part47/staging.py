@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFont, ImageDraw
 from ensemble import men as palette, studio
-import look, play, business, street, marv_pistol, pink_coupe as coupe
+import street_life, look, play, business, street, marv_pistol, pink_coupe as coupe
 from model import A, Mesh, ry, rx, rz
 from motion import ease
 
@@ -49,6 +49,7 @@ def sheet(m,f):
 
 def tray(m,f):
     m.box([0,.013,0],[.377,.01,.225],'efe9cf','plaster',3,32)
+    m.box([0,.0208,0],[.348,.0056,.198],'eddfbc','cloth',3,32)
     for s in (-1,1):
         m.box([.185*s,.019,0],[.009,.026,.225],'93b7b0','metal',2,32)
         m.box([0,.019,.109*s],[.37,.026,.009],'93b7b0','metal',2,32)
@@ -62,7 +63,7 @@ def car(f):
     travel=max(0,(f-1596)/30)**2*2.59
     from blocking import doorangle
     angle=doorangle(f)
-    return coupe.Controls(door_left=angle,travel=travel),A([-.34+travel,0,3.53]),ry(90)
+    return coupe.Controls(door_left=angle,door_right=angle*.81 if f>=1580 else 0,travel=travel),A([-.34+travel,0,3.53]),ry(90)
 
 def pose(k,f):
     if f>=1580:
@@ -72,13 +73,33 @@ def pose(k,f):
     return business.pose(k,f)
 
 def details(k,m,p):
+    if k=='R':
+        # Enamel name badge on the teal uniform.
+        with m.at(p['S']+p['C']@[.073,-.104,.16],p['C']@ry(15)):
+            m.box([0,0,0],[.076,.028,.004],'f6e3bf','grain',2,33)
+            for i,w in enumerate([.024,.033]):m.box([0,.004-.007*i,.003],[w,.003,.002],'274448','grain',2,33)
+        return
     if k!='M' or p.get('sit'):return
+    # Keep the knit cuff seated against the wrist on the downward turn.
+    w=p['P']['wrist.R']
+    forearm=w-p['P']['lowerarm01.R']
+    m.tube([w-.08*forearm,w,w+.44*(p['P']['finger3-1.R']-w)],
+           [.023,.027,.026],'bb774b','flesh',9,.74,8)
+    if 35<=p['frame']<=77:
+        m.tube([w+.06*forearm,w+.089*forearm],[.035,.031],'24202c','cloth',8,.48,8)
     with m.at(p['P']['root'],p['R']['root']):
-        with m.at([-.207,-.046,.226]):
-            m.tube([[0,-.105,0],[0,-.076,0],[0,.046,0],[0,.077,0]],[.035,.043,.058,.058],'492724','grain',9,.51,32)
-            m.box([0,.021,-.114],[.056,.116,.15],'3e2222','grain',4,32)
-            m.box([-.001,.065,.018],[.106,.043,.127],'6a3826','grain',4,32)
-            m.ball([-.055,.065,.028],.008,'d5a461','metal',6)
+        if p['frame']>=74:
+            with m.at([-.208,-.024,.113],rx(90)@ry(-90)):
+                marv_pistol.draw(m,asset=marv_pistol.PROP)
+        with m.at([-.208,-.046,.227]):
+            m.lathe([0,0,0],[(-.113,0,0),(-.11,.03,.038),(-.091,.037,.055),(.065,.049,.077),
+                    (.074,.053,.083),(.076,.041,.065),(.031,.038,.06),(.025,0,0)],'4c2721','grain',12,.53,32,power=.54)
+            m.box([0,.01,-.118],[.042,.126,.141],'452323','grain',4,32)
+            m.lathe([0,0,0],[(.018,.052,.079),(.054,.053,.079)],'7e432c','grain',12,.58,32,power=.59)
+            m.ball([-.052,.036,.009],.009,'d5a461','metal',8)
+            for i in range(9):
+                m.box([-.052,.025,.013*i-.053],[.002,.0018,.007],'e4ad66','grain',2,32)
+
 def stage(width,samples):
     global scope,road,parked
     src=''.join((coupe.HERE/f).read_text() for f in ('coupe.glsl','actors.glsl'))+studio.SHADOWS+Path(__file__).with_name('street.glsl').read_text()
@@ -87,6 +108,7 @@ def stage(width,samples):
     palette.upload(scope)
     marv_pistol.upload(scope)
     street.paint_signs(scope)
+    street_life.upload(scope)
     paper_maps(scope)
     road=dict(draws=scope.upload(street.avenue()),uniforms={'cabin':0})
     controls,pos,rot=car(0)
@@ -101,7 +123,19 @@ def prepare(f,batch_type=Mesh):
         spots.extend(studio.under(p))
         layers.append(dict(mesh=m.pack(),bind=play.cast[k].bind,uniforms=dict(cabin=2,artist='MGR'.index(k),anchor=p['S'],speech=float(p['talk']))))
     names=[k for k in PROPS if (k!='sheet' or 'G' in play.cut[f]['visible'])]
-    props=business.draw(batch_type(),f,names).pack()
+    props=business.draw(batch_type(),f,names)
+    if play.cut[f]['id']=='national':
+        street_life.walker(props,4,f,[3.02,0,11.417],142,still=True)
+        street_life.walker(props,8,f,[3.59,0,11.60],-105,still=True)
+        street_life.walker(props,2,f-274,[2.498,0,10.69],-90,period=39)
+    if play.cut[f]['id'] in ('news','show','truth','report','weapon','log','goon','cost','handle','drive'):
+        for i,v in enumerate([-8,-16,-24,-37,-47,-58]):
+            t=f*(1 if i%2==0 else -1)
+            x=v+(0 if i%2==0 else 4.3)
+            distance=(.935+.034*(i%5))*(1.14+.097*(i%4))*t/39
+            if -32<x+distance<-3.4:
+                street_life.walker(props,i,f,[x,0,.91+.59*(i%2)],90 if i%2==0 else -90,period=39)
+    props=props.pack()
     if props:layers.append(dict(mesh=props,uniforms=dict(cabin=0)))
     return [studio.shades(spots),*layers]
 

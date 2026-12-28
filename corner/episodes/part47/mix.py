@@ -26,7 +26,7 @@ def design(session):
     # Bill, tray and the weight dropping into the leather.
     session.fx('paper',16,db=-35,seconds=.39,pan=.09)
     session.fx('cloth',25,db=-34,seconds=.29,pan=.09)
-    puff(53,-37,600,4300,1421,.038,-.12)
+    puff(53,-41,600,4300,1421,.038,-.12)
     session.fx('cloth',60,db=-35,seconds=.32)
     puff(69,-31,130,1383,225,.049,.08)
     for f in (89,104,118):puff(f,-36,122,660,102,.066,.13)
@@ -48,7 +48,7 @@ def design(session):
     # Roll off the speaker, dip under "hands", let the last line be dry.
     radio=sound.raw("audio/music/neon_drive.wav")[:when("line.you.start")*1600]
     t=np.arange(len(radio))/1600
-    ramp=np.interp(t,[0,13,24,911,933,991,1002,1395,1440],[1.91,1.68,1,1,.61,.61,1,1,0])
+    ramp=np.interp(t,[0,13,24,46,53,70,89,911,933,991,1002,1395,1440],[1.91,1.68,1,1,.54,.54,1,1,.61,.61,1,1,0])
     session.add('music',sound.filt(radio,[184,4730])*ramp,db=-34,fade=.036,pan=-.12)
     skyline=sound.raw('audio/music/skyline_car.mp3')
     session.add('music',skyline,frame=slam+3,db=-24.6,fade=.055)
