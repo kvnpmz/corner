@@ -97,7 +97,7 @@ def design(s):
     hit(bump,117,-29,.043,.69,.04)
     hit(bump,801,-34,.019)
     clink(bump+17,-38)
-    hit(bump+29,1143,-28,.016,.64)
+    hit(bump+29,1143,-35.5,.016,.64)
     hit(bump+40,236,-31,.029,.91)
     clink(bump+40,-36)
     honk=horn()
