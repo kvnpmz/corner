@@ -121,11 +121,13 @@ def leaf(m,f):
     # Swing into the office. Ease onto the moving hinge and off at the stop.
     t=np.clip(f-when('moment.open'),0,34)
     alpha=(t*t/10 if t<5 else 29-(34-t)**2/10 if t>29 else t-2.5)/29
+    # Ease the moving edge past Gus before the officer comes into view.
+    alpha+=.042*np.sin(2*np.pi*alpha)
     with m.at([-1.321,0,2.637],ry(96*alpha)):
         box(m,[.716,1.068,0],[1.432,2.136,.082],'935332')
         with m.at([.716,1.46,-.05],ry(180)):
             box(m,[0,0,0],[1.239,1.123,.038],'462e25')
-            box(m,[0,0,.021],[1.156,1.046,.016],'b8b48c','rib')
+            box(m,[0,0,.021],[1.156,1.046,.016],'aebaa4','grain')
             box(m,[0,-.035,.04],[.513,.144,.03],'633d2b')
             panel(m,0,-.035,.058,.485,.125,'plaquette')
             for x in [-.205,.205]:m.ball([x,-.035,.062],.008,'4c3623','metal',7,.6,33)
