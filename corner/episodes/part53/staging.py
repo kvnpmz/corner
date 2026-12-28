@@ -13,7 +13,13 @@ PROPS={"pistol":marv_pistol.prop("moment.bang",flash=.69)}
 
 def report(p,f):
     a,r=ops.paper(f)
-    left=hands.touching("L",a+r@[-.106,.06,.001],[.3,-1,-.75],r@[1,.19,0],r@[0,0,-1],"pinch","pinch")
+    if f < 751 and play.cut[f]["id"] != "log":
+        # Support the edge from below, thumb on the page. Keep the elbow out
+        # so the hand continues the forearm as Gus looks up from the report.
+        left=hands.touching("L",a+r@[-.1042,.034,-.00388],[1,-.49,.98],
+                            r@[-.26,.50,-.83],r@[.94,.33,-.1],"hold","pinch")
+    else:
+        left=hands.touching("L",a+r@[-.106,.06,.001],[.3,-1,-.75],r@[1,.19,0],r@[0,0,-1],"pinch","pinch")
     u=ease(f,419,447)-ease(f,509,540)
     index=hands.touching("R",a+r@[.068,ops.list_y(f),.008],[-.55,-1,-.4],r@[-.7,.43,-.61],r@[0,-1,0],"point","index")
     return hands.repose(p,{"L":left,"R":hands.blend(hands.hang(p,-1),(u,index,[-.021,.015,.057]))})

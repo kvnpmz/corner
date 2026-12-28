@@ -26,13 +26,17 @@
       "direction": "A good reason",
       "reads": [
         "She's four miles away, Gus.",
-        "She's four miles away. Gus."
+        "She's four miles away. Gus.",
+        {
+          "tag": "miles-3",
+          "delivery": "She's four miles away, gus."
+        }
       ],
-      "pick": 1,
-      "why": "Leaves room for the name with a low fall"
+      "pick": 2,
+      "why": "The number and Gus stay on the same level, with just enough space to hear his name."
     },
     "virus": {
-      "gap": 7,
+      "at": 238,
       "direction": "A fact that should end it",
       "reads": [
         "It's a Russian virus.",
@@ -43,17 +47,24 @@
     },
     "move": {
       "gap": 11,
-      "direction": "Reasonable, a little wounded",
+      "direction": "A flat, everyday observation, with no push on move.",
       "reads": [
         "People move.",
-        "People move!",
-        "People... move."
+        "People, move.",
+        {
+          "tag": "move-6",
+          "delivery": "People... move."
+        },
+        {
+          "tag": "move-11",
+          "delivery": "“People move”."
+        }
       ],
-      "pick": 1,
-      "why": "Listener picks out the end of move, time the first change on it"
+      "pick": 3,
+      "why": "Two quick, low words. They run together like an observation. The other pauses made it sound like an order."
     },
     "password": {
-      "gap": 19,
+      "at": 348,
       "direction": "That can't be right",
       "reads": [
         "You gave it your password?",
@@ -68,10 +79,11 @@
       "reads": [
         "It's called trust, Gus.",
         "It's called trust. Gus.",
-        "It's called trust Gus."
+        "It's called trust Gus.",
+        "It's called trust, gus."
       ],
-      "pick": 1,
-      "why": "A beat after trust lets him address Gus like a patient teacher."
+      "pick": 3,
+      "why": "Gentle and even through trust, with Gus clear in the same breath."
     },
     "meet": {
       "at": 450,
@@ -85,17 +97,27 @@
     },
     "now": {
       "gap": 10,
-      "direction": "One undeniable fact",
+      "direction": "Dry and matter of fact. Let still now go by without emphasis.",
       "reads": [
         "It was still now.",
-        "It was still now!",
-        "It was... still now."
+        {
+          "tag": "now-2",
+          "delivery": "It was still \"now\"."
+        },
+        {
+          "tag": "now-5",
+          "delivery": "It was still, now."
+        },
+        {
+          "tag": "now-6",
+          "delivery": "It was Still now."
+        }
       ],
-      "pick": 1,
-      "why": "Lets still land as the key part"
+      "pick": 3,
+      "why": "Still and now settle down together without a bounce or a pause for emphasis."
     },
     "close": {
-      "gap": 13,
+      "at": 575,
       "direction": "Looks for one redeeming click",
       "reads": [
         "Did you even try to close it?",
@@ -106,17 +128,19 @@
     },
     "twice": {
       "gap": 118,
-      "direction": "Precise and satisfied",
+      "direction": "A low, plain count.",
       "reads": [
         "Twice.",
-        "Twice!",
-        "Twice."
+        {
+          "tag": "twice-2",
+          "delivery": "\"Twice.\""
+        }
       ],
       "pick": 0,
-      "why": "Level and dry with a clean final s in both comparisons"
+      "why": "Quiet and level, like a count. The other reading gives the word extra weight."
     },
     "goon": {
-      "gap": 19,
+      "at": 777,
       "direction": "Reads the room for the first time",
       "reads": [
         "You were gooning in the war room.",
@@ -130,14 +154,21 @@
       "gap": 8,
       "direction": "No sarcasm, it was a practical choice",
       "reads": [
-        "Where else am I gonna get a sixty foot screen?",
-        "Where else am I gonna get a sixty foot screen."
+        "Where else am I gonna get a sixty foot screen.",
+        {
+          "tag": "screen-12",
+          "delivery": "Where else am I gonna get a Sixty foot screen."
+        },
+        {
+          "tag": "screen-13",
+          "delivery": "Where else am I gonna get a sixtyfoot screen."
+        }
       ],
-      "pick": 1,
-      "why": "Keeps his voice low through screen"
+      "pick": 2,
+      "why": "Sixty foot is clear, with an easy low fall on screen instead of a questioning lift."
     },
     "doors": {
-      "gap": 40,
+      "at": 938,
       "direction": "Reporting a developing situation",
       "reads": [
         "It just unlocked every door in the building.",
@@ -148,16 +179,23 @@
     },
     "badge": {
       "gap": 10,
-      "direction": "Relieved, explains why",
+      "direction": "A quiet Good, then the simple explanation.",
       "reads": [
         "Good. She doesn't have a badge.",
-        "Good, she doesn't have a badge."
+        {
+          "tag": "badge-2",
+          "delivery": "Good. she doesn't have a badge."
+        },
+        {
+          "tag": "badge-3",
+          "delivery": "Good... she doesn't have a badge."
+        }
       ],
       "pick": 0,
-      "why": "A little beat for Good before he explains"
+      "why": "A short beat after Good, then the explanation drops away naturally."
     },
     "nobody": {
-      "gap": 12,
+      "at": 1077,
       "direction": "Finally laying down the law",
       "reads": [
         "There are no hot singles in your area, Marv.",
@@ -180,33 +218,42 @@
       "gap": 7,
       "direction": "A plain statement of fact, low and level through fate and into the next line.",
       "reads": [
-        "You call her a hacker. I call it fate.",
-        "You call her a hacker, I call it fate.",
-        "You call her a hacker? I call it fate.",
-        "You call her a hacker. I call it fate.",
-        "You call her a hacker. I call it fate!",
-        "You call her a hacker, I call it fate.",
-        "You call her a hacker. I call it fate.",
         {
-          "tag": "fate-4",
-          "delivery": "You call her a hacker. I call it fate!",
-          "shorten": [29, 39]
+          "tag": "fate-90",
+          "delivery": "You call her a hacker; I call it \"Fate\"."
         },
-        {"tag": "fate-90", "delivery": "You call her a hacker; I call it \"Fate\"."}
+        {
+          "tag": "fate-11",
+          "delivery": "You call her a hacker. i call it fate."
+        },
+        {
+          "tag": "fate-13",
+          "delivery": "You call her a hacker, i call it fate."
+        },
+        {
+          "tag": "fate-24",
+          "delivery": "You call her a hacker. i call it Fate."
+        }
       ],
-      "pick": 8,
-      "why": "Marv stays low through I call it fate. The word lands clearly without a lift, and the thought carries straight into date."
+      "pick": 2,
+      "why": "He runs the two clauses together, low and casual. The second half stays as matter of fact as the screen and badge lines."
     },
     "date": {
       "at": 1353,
-      "direction": "Quiet satisfaction at the unexpected return on his time",
+      "direction": "The same casual tone as fate, all in one breath.",
       "reads": [
         "First time gooning ever got me a date.",
-        "First time gooning ever got me a date!",
-        "First time gooning, ever got me a date."
+        {
+          "tag": "date-9",
+          "delivery": "First time gooning ever got me a date ."
+        },
+        {
+          "tag": "date-20",
+          "delivery": "“First time gooning ever got me a date”."
+        }
       ],
-      "pick": 0,
-      "why": "One low, continuous breath through gooning to the clear stop on date."
+      "pick": 2,
+      "why": "He carries on in the same casual rhythm. The last word is short and clear without a punch on the rhyme."
     }
   }
 }
