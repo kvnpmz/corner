@@ -1,0 +1,360 @@
+{
+  "approval": {
+    "approved_sha256": "c81159d50cbaa995d885586590a5a169b7b6dff8ca0179192686b1a931cc9de7",
+    "candidate_sha256": "c81159d50cbaa995d885586590a5a169b7b6dff8ca0179192686b1a931cc9de7",
+    "candidate_sidecar_sha256": "2b8cfa4e344e0bd66f208436537350afc509968eef0faf9e417aae5666bdb70c",
+    "commit": "a9f9c41ac170e0d9e60eaf6e9b65c755f030a73c",
+    "episode": 48
+  },
+  "checks": {
+    "across_cuts": [
+      "alone",
+      "car",
+      "tail",
+      "always",
+      "repeat",
+      "one",
+      "trust",
+      "enjoy",
+      "door",
+      "tissues",
+      "issues"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 259571,
+    "brightest": 666,
+    "bytes": 18779152,
+    "camera_frames": 1696,
+    "cast": {
+      "G": "javert",
+      "M": "marv"
+    },
+    "darkest": 1156,
+    "decoded_samples_including_padding": 2713600,
+    "duplicate_frames": [
+      1329,
+      1330,
+      1333,
+      1334,
+      1337,
+      1338,
+      1341,
+      1342,
+      1344,
+      1345,
+      1348,
+      1351,
+      1352,
+      1353,
+      1354,
+      1501,
+      1502,
+      1505,
+      1506,
+      1509,
+      1510,
+      1513,
+      1514,
+      1515,
+      1517,
+      1518,
+      1520,
+      1521,
+      1522,
+      1523,
+      1524,
+      1525,
+      1526,
+      1527,
+      1528,
+      1529,
+      1530
+    ],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 56.53333333333333,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part48.mp4",
+    "frames": 1696,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.7,
+    "intentional_holds": [
+      {
+        "end": 1221,
+        "shot": "alarm",
+        "start": 1200,
+        "why": "The mechanical bell rings once and the dial is at zero."
+      },
+      {
+        "end": 1355,
+        "shot": "privacy",
+        "start": 1307,
+        "why": "Marv waits for a knock. The brass lever never turns."
+      },
+      {
+        "end": 1531,
+        "shot": "supplies",
+        "start": 1495,
+        "why": "The box sits there while he adds it to his inventory."
+      }
+    ],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.12333,
+      0.34667,
+      2.08
+    ],
+    "min_std_any_frame": 24.096275912113672,
+    "mix_samples_per_channel": 2713600,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        0,
+        4
+      ],
+      [
+        68,
+        73
+      ],
+      [
+        181,
+        185
+      ],
+      [
+        216,
+        219
+      ],
+      [
+        336,
+        342
+      ],
+      [
+        396,
+        424
+      ],
+      [
+        626,
+        638
+      ],
+      [
+        653,
+        676
+      ],
+      [
+        713,
+        725
+      ],
+      [
+        751,
+        772
+      ],
+      [
+        845,
+        860
+      ],
+      [
+        920,
+        937
+      ],
+      [
+        976,
+        981
+      ],
+      [
+        1014,
+        1021
+      ],
+      [
+        1109,
+        1113
+      ],
+      [
+        1156,
+        1166
+      ],
+      [
+        1196,
+        1222
+      ],
+      [
+        1271,
+        1281
+      ],
+      [
+        1389,
+        1398
+      ],
+      [
+        1425,
+        1434
+      ],
+      [
+        1528,
+        1534
+      ],
+      [
+        1592,
+        1654
+      ],
+      [
+        1687,
+        1696
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          1315,
+          24.096275912113672
+        ],
+        [
+          1458,
+          63.39433096661632
+        ]
+      ],
+      "mean": [
+        [
+          636,
+          62.438125
+        ],
+        [
+          666,
+          136.61505208333332
+        ]
+      ],
+      "motion": [
+        [
+          1309,
+          0.0
+        ],
+        [
+          130,
+          18.177145454545453
+        ]
+      ],
+      "near_black": [
+        [
+          37,
+          0.0
+        ],
+        [
+          1494,
+          0.012029713947815802
+        ]
+      ],
+      "near_white": [
+        [
+          1,
+          0.0
+        ],
+        [
+          1496,
+          0.06506547006032073
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "car",
+      "tail",
+      "always",
+      "repeat",
+      "one",
+      "trust",
+      "enjoy",
+      "door",
+      "tissues",
+      "issues"
+    ],
+    "onscreen_curves": [
+      "M",
+      "G",
+      "D"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "c81159d50cbaa995d885586590a5a169b7b6dff8ca0179192686b1a931cc9de7",
+    "shots": 36,
+    "silent_shots": [
+      "alarm"
+    ],
+    "status": "pass",
+    "still_ranges": [
+      [
+        1200,
+        1221
+      ],
+      [
+        1307,
+        1355
+      ],
+      [
+        1495,
+        1531
+      ]
+    ],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.9999734679181779,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 797824
+      },
+      {
+        "correlation": 0.999736203114976,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1389674
+      },
+      {
+        "correlation": 0.9998037021692683,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 2303125
+      }
+    ],
+    "track_seconds": {
+      "audio": 56.533,
+      "file": 56.533333,
+      "video": 56.533333
+    },
+    "true_peak_dBTP": -1.9,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 9.44,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 22,
+    "zero_motion_noncut_frames": 52
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 48,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 48,
+  "manifest_sha256": "3eb4015296a72c1bf5081cea364b7199aadf9bb8304d2fcccc68328b653ef5ef",
+  "render": {
+    "frames": 1696,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "c81159d50cbaa995d885586590a5a169b7b6dff8ca0179192686b1a931cc9de7",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-28T07:48:04Z",
+    "checks": 11,
+    "master_sha256": "c81159d50cbaa995d885586590a5a169b7b6dff8ca0179192686b1a931cc9de7",
+    "status": "ok"
+  }
+}
