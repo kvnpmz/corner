@@ -138,7 +138,13 @@ def pose(k,f):
         end=np.array([x,.735+.002*np.cos(f*.86),z])*(1-point)+np.array([.28,1.153,.856])*point
         target=end+.049*tilt
         right=hands.touching("R",target,[1,-.86,.12],[-.51,-.2+.43*point,-.8],[-1,-.42,.45],"pinch","pinch")
-        hands.repose(p,{"R":right})
+        arms={"R":right}
+        if 1582<f<1604:
+            left=business.crew().arm("D","L",f)
+            outward=keys(f,[(1582,0),(1597,1),(1604,0)])[0]
+            left["wrist"]=left["wrist"]+outward*np.array([-.048,0,.00768])
+            arms["L"]=left
+        hands.repose(p,arms)
         p["nib"]=tilt
     return p
 
