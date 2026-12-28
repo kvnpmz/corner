@@ -12,6 +12,18 @@ tau=2*np.pi
 
 def process(event,x):
     dry=sound.speech(x)
+    if event['speaker']=='M':
+        # Catch Marv's short peaks here so they don't pull whole syllables
+        # and the radio down together in the master limiter.
+        from scipy.ndimage import maximum_filter1d, gaussian_filter1d
+        peak=maximum_filter1d(abs(dry),size=577)
+        gain=np.minimum(1.,4.2*dry.std()/np.maximum(peak,1e-8))
+        dry=dry*gaussian_filter1d(gain,72)
+        if event['id'] in ('habit','never'):
+            # Soften the hiss on the final T without trimming the release.
+            left=(len(dry)-np.arange(len(dry)))/R
+            dry*=np.interp(left,[.09,.17],[.61,1.])
+        return dry
     if event['id']=='done':
         # A wooden door. Preserve a little unfiltered consonant through the gap.
         return .82*sound.filt(dry,[135,2230])+.18*dry
