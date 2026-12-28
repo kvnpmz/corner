@@ -119,7 +119,7 @@ def dress(m):
 
 def leaf(m,f):
     alpha=ease(f,when('moment.open'),when('moment.open')+23)
-    with m.at([-1.321,0,2.637],ry(-103*alpha)):
+    with m.at([-1.321,0,2.637],ry(96*alpha)):
         box(m,[.716,1.068,0],[1.432,2.136,.082],'935332')
         with m.at([.716,1.46,-.05],ry(180)):
             box(m,[0,0,0],[1.239,1.123,.038],'462e25')

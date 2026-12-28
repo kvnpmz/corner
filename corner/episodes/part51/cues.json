@@ -23,8 +23,8 @@
     "dial": [-1.779,1.599,0.171,-0.531,0.852,0.62,45],
     "door": [-0.35,1.52,0.72,-0.545,1.51,2.96,61],
     "inward": {
-      "from": [-0.95,1.45,0.48,-0.35,1.55,2.32,37],
-      "to": [-0.845,1.416,0.384,-0.126,1.585,1.337,41],
+      "from": [-0.55,1.485,0.546,-0.258,1.57,2.32,35],
+      "to": [-0.563,1.459,0.417,-0.094,1.611,1.337,40],
       "curve": "ease"
     },
     "marv": [-0.64,1.605,1.25,0.006,1.244,0.13,34],
@@ -38,7 +38,7 @@
     "sideG": [-0.894,1.395,0.297,-0.111,1.499,1.413,42],
     "glass": [4.91,1.8,6.64,0.22,1.24,0.67,54],
     "horn": [-3.24,1.24,5.92,0.11,1.23,0.425,66],
-    "contact": [0.721,1.038,0.189,0.326,0.837,0.265,46],
+    "contact": [0.718,1.173,0.224,0.326,0.823,0.281,30],
     "oath": {
       "from": [-0.55,1.59,1.396,0.04,1.205,0.14,35],
       "to": [-0.439,1.563,1.045,0.012,1.259,0.108,32],
@@ -46,7 +46,9 @@
     },
     "pledge": [-0.541,1.536,1.626,0.045,1.188,0.144,39],
     "verdict": [-0.67,1.51,0.305,-0.17,1.582,1.34,39],
-    "twohand": [-0.31,1.537,1.245,0.067,1.239,0.125,38]
+    "twohand": [-0.31,1.537,1.245,0.067,1.239,0.125,38],
+    "glance": [-0.285,1.44,0.447,-0.097,1.614,1.416,40],
+    "explain": [-0.59,1.423,0.397,-0.165,1.528,1.395,41]
   },
   "shots": [
     {"id":"siren","at":0,"visible":["M"],"camera":"wall","set":"office"},
@@ -60,13 +62,13 @@
     {"id":"elbow","at":"moment.bump-13","visible":["M"],"camera":"contact","set":"office","subtitles":"high"},
     {"id":"beep","at":"moment.bump+3","visible":[],"camera":"horn","set":"agency"},
     {"id":"button","at":"moment.bump+17","visible":["M"],"camera":"keys","set":"office"},
-    {"id":"watch","at":"moment.bump+42","visible":["G"],"camera":"sideG","set":"office"},
-    {"id":"two","at":"line.two.start+12","visible":[],"camera":"clock","set":"office"},
+    {"id":"watch","at":"moment.bump+42","visible":["G"],"camera":"glance","set":"office"},
+    {"id":"two","at":"line.two.start+12","visible":[],"camera":"clock","set":"office","hold":"Hold the clock at precisely two as Gus finishes the question."},
     {"id":"habit","at":"line.habit.start-2","visible":["M"],"camera":"marv","set":"office"},
     {"id":"habitual","at":"line.goon.start-2","visible":["G"],"camera":"gus","set":"office"},
     {"id":"pride","at":"line.never.start-10","visible":["M"],"camera":"nearM","set":"office"},
-    {"id":"left","at":"line.moved.start-2","visible":["G"],"camera":"sideG","set":"office"},
-    {"id":"trained","at":"line.academy.start-3","visible":["M"],"camera":"pledge","set":"office"},
+    {"id":"left","at":"line.moved.start-2","visible":["G"],"camera":"explain","set":"office"},
+    {"id":"trained","at":"line.academy.start-3","visible":["M"],"camera":"pledge","set":"office","subtitles":246},
     {"id":"rifles","at":"line.monday.start-5","visible":["G"],"camera":"gus","set":"office"},
     {"id":"blinded","at":"line.shut.start-1","visible":["G"],"camera":"nearG","set":"office"},
     {"id":"unsafe","at":"line.unsafe.start-11","visible":["M"],"camera":"marv","set":"office"},
