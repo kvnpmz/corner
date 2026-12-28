@@ -146,3 +146,25 @@ codex.prod = ["01a2af84-0df2-7481-b596-9f69fd18c00c", "01a2afbb-65cb-71e2-a180-d
 [episodes.P41.sessions]
 goose.prod = ["20261225_74"]
 claude.prod = ["43d9de51-5b00-45a9-bd25-10e8496687e1"]
+
+# "Implement Part N" openings were classified as helpers again. Each film
+# was built, reviewed and released in one Goose chat and one Codex thread.
+[episodes.P42.sessions]
+goose.prod = ["20261226_20"]
+codex.prod = ["01a2b273-c742-7f90-99f0-11e848c2d710"]
+
+[episodes.P43.sessions]
+goose.prod = ["20261226_19"]
+codex.prod = ["01a2b24d-8e6d-7732-add9-b48867f08c11"]
+
+[episodes.P44.sessions]
+goose.prod = ["20261226_17"]
+codex.prod = ["01a2b244-de49-7740-9ae4-969b1e660171"]
+
+[episodes.P45.sessions]
+goose.prod = ["20261226_16"]
+codex.prod = ["01a2b244-601e-77e3-918f-8d0998e1af82"]
+
+[episodes.P46.sessions]
+goose.prod = ["20261226_18"]
+codex.prod = ["01a2b245-4055-7943-9234-fcf93f4b8e91"]

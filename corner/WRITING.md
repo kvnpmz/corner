@@ -11,6 +11,13 @@ This page is for writing only. Concentrate on original ideas, dialogue, comedy a
 
 They are partners, so Gus isn't Marv's boss.
 
+## What to focus on
+
+- High-stakes situations, escalating absurdity, and unexpected plot twists. The setup can still be grounded and everyday.
+- Gooning humor that is central to the conflict, reveal, or resolution whenever it fits naturally.
+- The same deadpan delivery and serious cinematic tone.
+- An intriguing premise right away that keeps viewers curious about how the situation will resolve until the final payoff.
+
 ## The comedy style
 
 - Deadpan delivery and absurd situational comedy.

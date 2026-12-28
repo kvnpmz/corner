@@ -72,7 +72,7 @@ records which, so a chat keeps the right wording wherever it is opened.
 | --- | --- |
 | `pause` | ticks stop |
 | `resume` | ticks start again |
-| `every 15 minutes` | routine ticks come every 15 minutes (1 to 60) |
+| `every 15 minutes` | set the routine interval to 15 minutes (1 to 60 minutes) |
 | `the cleanup one isn't waiting on me` | it leaves the waiting list until that session says something new |
 | `what is 20261214_35 doing?` | the model reads that session and answers |
 
@@ -81,8 +81,9 @@ The model turns your words into `monitor_settings`, `monitor_dismiss` or
 Pause and timing are saved in `settings.json` for every monitor chat, so a new
 one starts paused if you left it paused. There is no timed pause.
 
-The timing only spaces routine ticks. A finish, a question, a stall or a
-failure still posts within about a minute unless you have paused.
+The setting only spaces routine ticks. A finish, a question, a stall or a
+failure can trigger an earlier tick. [When it posts](#when-it-posts) explains
+the timing and retries.
 
 ## Waiting on you
 
@@ -116,18 +117,24 @@ the phone.
 
 ## When it posts
 
-The strip, or on the phone the timer, posts
+The computer strip and phone timer check about every 30 seconds. They post
 `monitor tick HH:MM: N changed, waiting on you: A; B` (or
-`nothing waiting on you`) when
+`nothing waiting on you`) only when changes are pending. Keeping a session
+on the waiting list alone won't trigger another tick.
 
-- something material happened (finish, needs-you, stall, FAIL/Traceback/verdict)
-  and at least 60 s passed since the last post, or
-- anything changed and at least `routine_minutes` (default 5) passed, or
-- on first load, if the cursors are older than `routine_minutes` (one catch-up).
+- **Routine updates** can post once `routine_minutes` (5 minutes by default)
+  have passed since the last tick.
+- **Important updates** can post once 60 seconds have passed since the last
+  tick. These include a session finishing, asking for your input, stalling
+  or reporting a failure or verdict.
+- **On first load**, the monitor can catch up if there has been no digest yet
+  or the last digest is at least one routine interval old.
 
-It never posts when nothing changed, so a waiting session alone does not cause
-new ticks. After a post it waits for the digest to be consumed before posting
-again, so ticks cannot pile up.
+After a tick, the monitor normally waits for `monitor_digest` to pick up the
+changes. If they're still pending **more than two minutes** after that tick,
+the monitor can retry at the next check that meets the timing rules above.
+For example, a routine update still waits five minutes at the default setting.
+Pausing stops all ticks, including retries.
 
 ## One monitor at a time
 
@@ -197,10 +204,9 @@ It also says `strip-phone-` or `strip-computer-`.
 ## Cost
 
 - Polling costs no model call. One collection is well under 2 s.
-- One model call per tick (the digest reply), at most one tick per 60 s for
-  material changes and one per `routine_minutes` otherwise.
+- Each tick, including a retry, costs one model call for the digest reply.
 - Each pause, timing or drop request you type is one ordinary chat turn.
-- Idle stretches cost nothing: no change, no post, no model call.
+- Once the monitor picks up all pending changes, idle stretches cost nothing.
 - `collect.py` never calls recall `search`, so no Goose index rebuild.
 
 ## Troubleshooting

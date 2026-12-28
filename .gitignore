@@ -201,6 +201,7 @@ kphone.txt
 /test/opus55_style/analysis/watch/
 /test/opus55_style/analysis/look_refs.jsonl
 /test/opus55_style/analysis/motion_primary.json
+/test/tts_audition/
 
 # Render lab copies, local runtimes, timings and exported review bundles
 /test/v5_direct_720p/stage/
