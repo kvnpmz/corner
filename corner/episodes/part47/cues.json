@@ -160,7 +160,8 @@
       "visible": [
         "M"
       ],
-      "set": "Fifth"
+      "set": "Fifth",
+      "subtitles": 824
     },
     {
       "id": "truth",
@@ -197,7 +198,8 @@
       "visible": [
         "G"
       ],
-      "set": "Fifth"
+      "set": "Fifth",
+      "subtitles": 1040
     },
     {
       "id": "entries",
@@ -215,7 +217,8 @@
       "visible": [
         "M"
       ],
-      "set": "Fifth"
+      "set": "Fifth",
+      "subtitles": 824
     },
     {
       "id": "report",
@@ -224,7 +227,8 @@
       "visible": [
         "G"
       ],
-      "set": "Fifth"
+      "set": "Fifth",
+      "subtitles": 832
     },
     {
       "id": "amateurs",
@@ -278,7 +282,8 @@
       "visible": [
         "G"
       ],
-      "set": "Fifth"
+      "set": "Fifth",
+      "subtitles": 852
     },
     {
       "id": "speech",
