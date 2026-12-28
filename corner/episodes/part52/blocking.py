@@ -253,7 +253,8 @@ def on_roof(k,f,p):
         arms['L']=hands.blend(arms['L'],(1-e(f,1300,1324),hold,[.01,.033,.24]))
     else:
         hold=hands.spec(A([.76,1.484,-.493])+CLASP,[-.75,-.2,.2],FWD,PALM,'cup')
-        arms['R']=hands.blend(arms['R'],(1-e(f,1300,1315),hold,[0,.03,.062]))
+        # Retract from the far side of the cuff before dropping the forearm.
+        arms['R']=hands.blend(arms['R'],(1-e(f,1300,1315),hold,[-.17,.135,-.30]))
         grip=hands.spec(handle(f)+[-.067,.036,.034],[0,-1,.63],[.99,-.13,-.08],[-.18,-1,.05],'wheel')
         arms['R']=hands.blend(arms['R'],(e(f,1399,1416)-e(f,1431,1440),grip))
         o,r=gun(f)

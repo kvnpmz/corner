@@ -76,8 +76,8 @@ def check(play):
 def crossings(f,people):
     # One grip compresses the thick shirt cuff. Use the 3D hand and
     # all three surfaces around the wrist, including the cuff edge.
-    if 28<=f<1300 and 'M' in people and 'G' in people:
+    if 28<=f<=1324 and 'M' in people and 'G' in people:
         m=people['M'][1].batches
         g=people['G'][1].batches
         yield ('Marv right hand',m['flesh'][1],'Gus left cuff',
-               [g['flesh'][0],g['cloth'][1],g['Gfront'][0]],.018)
+               [g['flesh'][0],g['cloth'][1],g['Gfront'][0]],.018 if f<=1302 else 0.)
