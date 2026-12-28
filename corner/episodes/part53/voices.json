@@ -1,0 +1,202 @@
+{
+  "voices": {},
+  "lines": {
+    "locked": {
+      "at": 4,
+      "direction": "Starting a damage report",
+      "reads": [
+        "Every computer in the Pentagon is locked, Marv.",
+        "Every computer in the Pentagon is locked. Marv."
+      ],
+      "pick": 0,
+      "why": "Lock arrives before he addresses Marv"
+    },
+    "ad": {
+      "gap": 8,
+      "direction": "Reads the charge off the report",
+      "reads": [
+        "You clicked on \"Hot singles in your area\"?",
+        "You clicked on hot singles in your area."
+      ],
+      "pick": 1,
+      "why": "He can barely bring himself to read it aloud in one breath"
+    },
+    "miles": {
+      "gap": 12,
+      "direction": "A good reason",
+      "reads": [
+        "She's four miles away, Gus.",
+        "She's four miles away. Gus."
+      ],
+      "pick": 1,
+      "why": "Leaves room for the name with a low fall"
+    },
+    "virus": {
+      "gap": 7,
+      "direction": "A fact that should end it",
+      "reads": [
+        "It's a Russian virus.",
+        "It's a Russian virus!"
+      ],
+      "pick": 0,
+      "why": "Brief and final"
+    },
+    "move": {
+      "gap": 11,
+      "direction": "Reasonable, a little wounded",
+      "reads": [
+        "People move.",
+        "People move!",
+        "People... move."
+      ],
+      "pick": 1,
+      "why": "Listener picks out the end of move, time the first change on it"
+    },
+    "password": {
+      "gap": 19,
+      "direction": "That can't be right",
+      "reads": [
+        "You gave it your password?",
+        "You gave it your password."
+      ],
+      "pick": 0,
+      "why": "Clearer attack on you"
+    },
+    "know": {
+      "gap": 9,
+      "direction": "Indulging the question",
+      "reads": [
+        "She has to know it's me.",
+        "She has to know it's me!",
+        "She has to know, it's me."
+      ],
+      "pick": 0,
+      "why": "Listener hears the level ending to echo later"
+    },
+    "meet": {
+      "gap": 12,
+      "direction": "Picks out the one detail that bothers him",
+      "reads": [
+        "You clicked meet now eleven times.",
+        "You clicked 'meet now'... eleven times."
+      ],
+      "pick": 0,
+      "why": "All in one thought as his finger runs down the list"
+    },
+    "now": {
+      "gap": 10,
+      "direction": "One undeniable fact",
+      "reads": [
+        "It was still now.",
+        "It was still now!",
+        "It was... still now."
+      ],
+      "pick": 1,
+      "why": "Lets still land as the key part"
+    },
+    "close": {
+      "gap": 13,
+      "direction": "Looks for one redeeming click",
+      "reads": [
+        "Did you even try to close it?",
+        "Did you even try to close it."
+      ],
+      "pick": 0,
+      "why": "A quick question before we see the answer"
+    },
+    "twice": {
+      "gap": 118,
+      "direction": "Precise and satisfied",
+      "reads": [
+        "Twice.",
+        "Twice!",
+        "Twice."
+      ],
+      "pick": 0,
+      "why": "Level and dry with a clean final s in both comparisons"
+    },
+    "goon": {
+      "gap": 19,
+      "direction": "Reads the room for the first time",
+      "reads": [
+        "You were gooning in the war room.",
+        "You were gooning. In the war room.",
+        "You were gooning in the war room?"
+      ],
+      "pick": 0,
+      "why": "A statement of the charge in one breath"
+    },
+    "screen": {
+      "gap": 8,
+      "direction": "No sarcasm, it was a practical choice",
+      "reads": [
+        "Where else am I gonna get a sixty foot screen?",
+        "Where else am I gonna get a sixty foot screen."
+      ],
+      "pick": 1,
+      "why": "Keeps his voice low through screen"
+    },
+    "doors": {
+      "gap": 40,
+      "direction": "Reporting a developing situation",
+      "reads": [
+        "It just unlocked every door in the building.",
+        "It just unlocked every door... in the building."
+      ],
+      "pick": 0,
+      "why": "No break before in the building"
+    },
+    "badge": {
+      "gap": 10,
+      "direction": "Relieved, explains why",
+      "reads": [
+        "Good. She doesn't have a badge.",
+        "Good, she doesn't have a badge."
+      ],
+      "pick": 0,
+      "why": "A little beat for Good before he explains"
+    },
+    "nobody": {
+      "gap": 12,
+      "direction": "Finally laying down the law",
+      "reads": [
+        "There are no hot singles in your area, Marv.",
+        "There are no hot singles in your area. Marv."
+      ],
+      "pick": 0,
+      "why": "One firm denial, no extra wait on Marv"
+    },
+    "hacker": {
+      "gap": 94,
+      "direction": "A terrible recognition",
+      "reads": [
+        "That's the hacker.",
+        "That's the hacker!"
+      ],
+      "pick": 0,
+      "why": "Shorter, quieter recognition"
+    },
+    "home": {
+      "gap": 13,
+      "direction": "The house call is the part that matters",
+      "reads": [
+        "She could've done that from home, Gus.",
+        "She could have done that from home, Gus.",
+        "She could've done that from home. Gus."
+      ],
+      "pick": 1,
+      "why": "Clear Gus, no pause separating the name"
+    },
+    "echo": {
+      "direction": "Quietly talking himself through it",
+      "reads": [
+        "She has to know it's me.",
+        "She has to know it's me!",
+        "She has to know, it's me."
+      ],
+      "pick": 0,
+      "why": "Under his breath, no lifted ending, matches Marv",
+      "at": 1724
+    }
+  }
+}

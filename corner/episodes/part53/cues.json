@@ -1,0 +1,1219 @@
+{
+  "version": 1,
+  "title": "In Your Area",
+  "end": "line.echo.end+3",
+  "actors": {
+    "M": {
+      "sit": [0.34,0,-14],
+      "idle": "calm",
+      "hands": "lap"
+    },
+    "G": {
+      "stand": [-0.39,0.018,42],
+      "idle": "still"
+    },
+    "C": {
+      "stand": [0.08,0,-8],
+      "idle": "calm"
+    },
+    "F": {
+      "stand": [0,0,0]
+    }
+  },
+  "cameras": {
+    "main": [0,1.31,3.5,0,1.41,0,43],
+    "open": "python",
+    "boss": [0.53,1.45,0.815,-0.37,1.5,0.032,44],
+    "pal": [-0.57,1.46,0.85,0.34,1.16,0.013,42],
+    "closeM": [-0.41,1.392,0.686,0.3,1.203,0.047,34],
+    "closeG": [0.22,1.372,0.728,-0.367,1.56,0.036,39],
+    "feet": [-0.785,1.66,1.38,0.149,0.971,0.39,61],
+    "check": [-0.038,1.464,0.257,-0.115,1.212,0.367,76],
+    "finger": [-0.297,0.955,0.25,0.013,0.792,0.444,32],
+    "x": [-0.427,1.204,0.742,-0.427,1.204,1.02,40],
+    "profile": [-2.23,1.39,1.152,0.04,1.164,0.54,51],
+    "full": [0,1.2,6.15,0,1.58,0,54],
+    "badge": [-0.519,1.456,1.476,-0.761,1.224,0.48,42],
+    "hall": [-0.356,1.29,0.286,-0.68,1.15,-1.62,59],
+    "here": [0,3.73,-0.46,0,3.32,-6,66],
+    "red": {
+      "from": [-0.11,1.48,2.21,0.03,1.34,-0.055,58],
+      "to": [-0.082,1.52,1.53,0.03,1.476,-0.008,47],
+      "curve": "ease",
+      "at": 1203,
+      "over": 42
+    },
+    "pair": "python",
+    "follow": [0.262,1.488,0.891,-0.368,1.545,0.032,38],
+    "coupe": [-3.896,1.616,0.486,-1.156,1.003,-0.221,43],
+    "drive": "python",
+    "offer": [0,3.78,-0.22,0,3.57,-6,65],
+    "alone": {
+      "from": [0.822,1.472,1.57,0.313,1.495,0.29,43],
+      "to": [0.763,1.484,1.343,0.294,1.15,0.04,42],
+      "at": 1620,
+      "over": 27,
+      "curve": "ease"
+    },
+    "choice": {
+      "from": [-0.425,1.189,0.673,-0.425,1.189,1.02,51],
+      "to": [-0.31,0.924,0.641,-0.295,0.906,1.02,65],
+      "curve": "ease",
+      "at": 1663,
+      "over": 25
+    },
+    "dots": [0.276,1.31,2.06,0.219,1.49,0,50]
+  },
+  "shots": [
+    {
+      "id": "wall",
+      "at": 0,
+      "visible": [],
+      "camera": "open",
+      "set": "room"
+    },
+    {
+      "id": "extent",
+      "at": 58,
+      "camera": "main",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "set": "room"
+    },
+    {
+      "id": "charge",
+      "at": 102,
+      "visible": [
+        "G"
+      ],
+      "camera": "boss",
+      "set": "room"
+    },
+    {
+      "id": "desk",
+      "at": 157,
+      "visible": [
+        "M"
+      ],
+      "camera": "feet",
+      "set": "room",
+      "subtitles": 1025
+    },
+    {
+      "id": "local",
+      "at": 197,
+      "visible": [
+        "M"
+      ],
+      "camera": "pal",
+      "set": "room"
+    },
+    {
+      "id": "source",
+      "at": 232,
+      "visible": [
+        "G"
+      ],
+      "camera": "closeG",
+      "set": "room"
+    },
+    {
+      "id": "move",
+      "at": 291,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "main",
+      "set": "room"
+    },
+    {
+      "id": "breach",
+      "at": 351,
+      "visible": [
+        "G"
+      ],
+      "camera": "boss",
+      "set": "room"
+    },
+    {
+      "id": "identity",
+      "at": 399,
+      "visible": [
+        "M"
+      ],
+      "camera": "closeM",
+      "set": "room"
+    },
+    {
+      "id": "log",
+      "at": 448,
+      "visible": [
+        "G"
+      ],
+      "camera": "check",
+      "set": "room",
+      "subtitles": 1035
+    },
+    {
+      "id": "still",
+      "at": 523,
+      "visible": [
+        "M"
+      ],
+      "camera": "pal",
+      "set": "room"
+    },
+    {
+      "id": "try",
+      "at": 568,
+      "visible": [
+        "G"
+      ],
+      "camera": "closeG",
+      "set": "room"
+    },
+    {
+      "id": "mouse",
+      "at": 623,
+      "visible": [
+        "M"
+      ],
+      "camera": "finger",
+      "set": "room"
+    },
+    {
+      "id": "button",
+      "at": 639,
+      "visible": [],
+      "camera": "x",
+      "set": "room"
+    },
+    {
+      "id": "draw",
+      "at": 664,
+      "visible": [
+        "M"
+      ],
+      "camera": "profile",
+      "set": "room"
+    },
+    {
+      "id": "hole",
+      "at": 714,
+      "visible": [],
+      "camera": "x",
+      "set": "room"
+    },
+    {
+      "id": "answer",
+      "at": 733,
+      "visible": [
+        "M"
+      ],
+      "camera": "closeM",
+      "set": "room"
+    },
+    {
+      "id": "two",
+      "at": 767,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "main",
+      "set": "room"
+    },
+    {
+      "id": "size",
+      "at": 848,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "full",
+      "set": "room"
+    },
+    {
+      "id": "one",
+      "at": 890,
+      "visible": [
+        "M",
+        "G"
+      ],
+      "camera": "main",
+      "set": "room"
+    },
+    {
+      "id": "reader",
+      "at": 924,
+      "visible": [],
+      "camera": "badge",
+      "set": "gate"
+    },
+    {
+      "id": "bolts",
+      "at": 943,
+      "visible": [],
+      "camera": "hall",
+      "set": "hall"
+    },
+    {
+      "id": "unlock",
+      "at": 966,
+      "visible": [
+        "G"
+      ],
+      "camera": "boss",
+      "set": "room"
+    },
+    {
+      "id": "good",
+      "at": 1014,
+      "visible": [
+        "M"
+      ],
+      "camera": "pal",
+      "set": "room"
+    },
+    {
+      "id": "denial",
+      "at": 1072,
+      "visible": [
+        "G"
+      ],
+      "camera": "closeG",
+      "set": "room"
+    },
+    {
+      "id": "arrived",
+      "at": 1164,
+      "visible": [],
+      "camera": "here",
+      "set": "room"
+    },
+    {
+      "id": "wave",
+      "at": 1190,
+      "visible": [
+        "C"
+      ],
+      "camera": "red",
+      "set": "gate"
+    },
+    {
+      "id": "recognize",
+      "at": 1246,
+      "visible": [
+        "G"
+      ],
+      "camera": "follow",
+      "set": "room"
+    },
+    {
+      "id": "remotely",
+      "at": 1292,
+      "visible": [
+        "M"
+      ],
+      "camera": "pal",
+      "set": "room"
+    },
+    {
+      "id": "escort",
+      "at": 1344,
+      "visible": [
+        "M",
+        "C"
+      ],
+      "camera": "pair",
+      "set": "gate"
+    },
+    {
+      "id": "follow",
+      "at": 1408,
+      "visible": [
+        "G"
+      ],
+      "camera": "follow",
+      "set": "room"
+    },
+    {
+      "id": "passenger",
+      "at": 1433,
+      "visible": [
+        "M",
+        "C"
+      ],
+      "camera": "coupe",
+      "set": "street"
+    },
+    {
+      "id": "ride",
+      "at": 1480,
+      "visible": [
+        "M",
+        "C"
+      ],
+      "camera": "drive",
+      "set": "street"
+    },
+    {
+      "id": "olga",
+      "at": 1550,
+      "visible": [],
+      "camera": "offer",
+      "set": "room"
+    },
+    {
+      "id": "check",
+      "at": 1591,
+      "visible": [
+        "G"
+      ],
+      "camera": "alone",
+      "set": "room"
+    },
+    {
+      "id": "choose",
+      "at": 1650,
+      "visible": [],
+      "camera": "choice",
+      "set": "room",
+      "subtitles": 1030
+    },
+    {
+      "id": "type",
+      "at": 1698,
+      "visible": [
+        "G"
+      ],
+      "camera": "dots",
+      "set": "room"
+    }
+  ],
+  "actions": [
+    [
+      "a_calm",
+      "M",
+      "look",
+      0,
+      {
+        "to": [-64,23],
+        "manner": "turn",
+        "already": true
+      }
+    ],
+    [
+      "a_see",
+      "G",
+      "look",
+      0,
+      {
+        "to": [72,-24],
+        "manner": "turn",
+        "already": true
+      }
+    ],
+    [
+      "a_quote",
+      "G",
+      "look",
+      89,
+      {
+        "to": [33,-44],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_dubious",
+      "G",
+      "feel",
+      90,
+      {
+        "mood": "doubt",
+        "strength": 0.7,
+        "over": 11
+      }
+    ],
+    [
+      "a_read",
+      "G",
+      "look",
+      152,
+      {
+        "to": [69,-24],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_sincere",
+      "M",
+      "feel",
+      175,
+      {
+        "mood": "proud",
+        "strength": 0.6,
+        "over": 11
+      }
+    ],
+    [
+      "a_four",
+      "M",
+      "nod",
+      210,
+      {
+        "strength": 0.68,
+        "blend": "add"
+      }
+    ],
+    [
+      "a_obvious",
+      "G",
+      "feel",
+      242,
+      {
+        "mood": "cold",
+        "strength": 0.65,
+        "over": 11
+      }
+    ],
+    [
+      "a_unmoved",
+      "M",
+      "blink",
+      294,
+      {
+        "width": 2.9,
+        "blend": "add"
+      }
+    ],
+    [
+      "a_nomad",
+      "M",
+      "feel",
+      304,
+      {
+        "mood": "neutral",
+        "strength": 1,
+        "over": 11
+      }
+    ],
+    [
+      "a_leak",
+      "G",
+      "look",
+      336,
+      {
+        "to": [33,-44],
+        "manner": "sidelong"
+      }
+    ],
+    [
+      "a_personal",
+      "G",
+      "look",
+      375,
+      {
+        "to": [70,-21],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_really",
+      "G",
+      "feel",
+      365,
+      {
+        "mood": "affront",
+        "strength": 0.56,
+        "over": 11
+      }
+    ],
+    [
+      "a_order",
+      "M",
+      "feel",
+      399,
+      {
+        "mood": "quizzical",
+        "strength": 0.67,
+        "over": 11
+      }
+    ],
+    [
+      "a_me",
+      "M",
+      "nod",
+      429,
+      {
+        "strength": 0.45,
+        "blend": "add"
+      }
+    ],
+    [
+      "a_paper",
+      "G",
+      "look",
+      437,
+      {
+        "to": [36,-46],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_count",
+      "G",
+      "look",
+      504,
+      {
+        "to": [72,-24],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_literal",
+      "M",
+      "feel",
+      516,
+      {
+        "mood": "neutral",
+        "strength": 1,
+        "over": 11
+      }
+    ],
+    [
+      "a_now",
+      "M",
+      "nod",
+      552,
+      {
+        "strength": 0.6,
+        "blend": "add"
+      }
+    ],
+    [
+      "a_lasttry",
+      "G",
+      "feel",
+      577,
+      {
+        "mood": "worry",
+        "strength": 0.6,
+        "over": 11
+      }
+    ],
+    [
+      "a_button",
+      "M",
+      "look",
+      620,
+      {
+        "to": [-30,-4],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_target",
+      "M",
+      "look",
+      669,
+      {
+        "to": [-30,0],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_study",
+      "M",
+      "feel",
+      675,
+      {
+        "mood": "glare",
+        "strength": 0.75,
+        "over": 11
+      }
+    ],
+    [
+      "a_trigger",
+      "M",
+      "hand",
+      673,
+      {
+        "side": "R",
+        "to": "pistol",
+        "grip": "pistol",
+        "rise": 18,
+        "until": 712,
+        "fall": 15,
+        "arc": 0.137
+      }
+    ],
+    [
+      "a_brace",
+      "M",
+      "hand",
+      698,
+      {
+        "side": "L",
+        "to": "pistol",
+        "grip": "brace",
+        "rise": 13,
+        "until": 712,
+        "fall": 14,
+        "arc": 0.118,
+        "wrist": [-0.17,-0.044,-0.083]
+      }
+    ],
+    [
+      "a_bang",
+      "M",
+      "blink",
+      711,
+      {
+        "width": 2.9,
+        "blend": "add"
+      }
+    ],
+    [
+      "a_return",
+      "M",
+      "look",
+      721,
+      {
+        "to": [-65,23],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_certain",
+      "M",
+      "feel",
+      728,
+      {
+        "mood": "neutral",
+        "strength": 1,
+        "over": 11
+      }
+    ],
+    [
+      "a_twice",
+      "M",
+      "nod",
+      749,
+      {
+        "strength": 0.56,
+        "blend": "add"
+      }
+    ],
+    [
+      "a_drop",
+      "G",
+      "feel",
+      759,
+      {
+        "mood": "hurt",
+        "strength": 0.55,
+        "over": 11
+      }
+    ],
+    [
+      "a_hurt",
+      "G",
+      "look",
+      808,
+      {
+        "to": [69,-22],
+        "manner": "slow"
+      }
+    ],
+    [
+      "a_fair",
+      "M",
+      "feel",
+      837,
+      {
+        "mood": "quizzical",
+        "strength": 0.62,
+        "over": 11
+      }
+    ],
+    [
+      "a_locks",
+      "G",
+      "look",
+      922,
+      {
+        "to": [16,0],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_alarmed",
+      "G",
+      "feel",
+      939,
+      {
+        "mood": "alarm",
+        "strength": 0.5,
+        "over": 11
+      }
+    ],
+    [
+      "a_back",
+      "G",
+      "look",
+      988,
+      {
+        "to": [73,-23],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_works",
+      "M",
+      "feel",
+      1020,
+      {
+        "mood": "warm",
+        "strength": 0.63,
+        "over": 11
+      }
+    ],
+    [
+      "a_fine",
+      "M",
+      "nod",
+      1029,
+      {
+        "strength": 0.73,
+        "blend": "add"
+      }
+    ],
+    [
+      "a_final",
+      "G",
+      "feel",
+      1073,
+      {
+        "mood": "glare",
+        "strength": 0.83,
+        "over": 17
+      }
+    ],
+    [
+      "a_law",
+      "G",
+      "nod",
+      1105,
+      {
+        "strength": 0.6,
+        "blend": "add"
+      }
+    ],
+    [
+      "a_entry",
+      "G",
+      "look",
+      1194,
+      {
+        "to": [13,0],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_compare",
+      "G",
+      "look",
+      1236,
+      {
+        "to": [85,27],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_spot",
+      "G",
+      "look",
+      1258,
+      {
+        "to": [12,-1],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_struck",
+      "G",
+      "feel",
+      1231,
+      {
+        "mood": "alarm",
+        "strength": 0.79,
+        "over": 11
+      }
+    ],
+    [
+      "a_tohim",
+      "C",
+      "look",
+      0,
+      {
+        "to": [-8,-5],
+        "manner": "turn",
+        "already": true
+      }
+    ],
+    [
+      "a_greeting",
+      "C",
+      "feel",
+      1206,
+      {
+        "mood": "warm",
+        "strength": 0.82,
+        "over": 11
+      }
+    ],
+    [
+      "a_tilt",
+      "C",
+      "settle",
+      1174,
+      {
+        "values": {
+          "roll": 10
+        },
+        "blend": "add"
+      }
+    ],
+    [
+      "a_arrival",
+      "M",
+      "look",
+      1198,
+      {
+        "to": [9,13],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_logic",
+      "M",
+      "look",
+      1286,
+      {
+        "to": [-61,19],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_pleased",
+      "M",
+      "feel",
+      1294,
+      {
+        "mood": "proud",
+        "strength": 0.79,
+        "over": 11
+      }
+    ],
+    [
+      "a_date",
+      "M",
+      "look",
+      1329,
+      {
+        "to": [9,19],
+        "manner": "sidelong"
+      }
+    ],
+    [
+      "a_moveM",
+      "M",
+      "place",
+      1344,
+      {
+        "stand": [-0.299,0.04,0]
+      }
+    ],
+    [
+      "a_moveC",
+      "C",
+      "place",
+      1344,
+      {
+        "stand": [0.301,0.04,0]
+      }
+    ],
+    [
+      "a_offer",
+      "M",
+      "look",
+      1349,
+      {
+        "to": [41,-5],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_accept",
+      "C",
+      "look",
+      1349,
+      {
+        "to": [-37,-2],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_away",
+      "M",
+      "look",
+      1382,
+      {
+        "to": [0,-3],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_thanks",
+      "C",
+      "look",
+      1393,
+      {
+        "to": [-8,-3],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_exitM",
+      "M",
+      "walk",
+      1420,
+      {
+        "to": [-0.299,1.38],
+        "over": 51,
+        "gait": "stroll"
+      }
+    ],
+    [
+      "a_exitC",
+      "C",
+      "walk",
+      1420,
+      {
+        "to": [0.301,1.38],
+        "over": 51,
+        "gait": "stroll"
+      }
+    ],
+    [
+      "a_track",
+      "G",
+      "look",
+      1402,
+      {
+        "to": [9,-1],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_follow",
+      "G",
+      "look",
+      1418,
+      {
+        "to": [70,-2],
+        "manner": "slow"
+      }
+    ],
+    [
+      "a_silence",
+      "G",
+      "feel",
+      1402,
+      {
+        "mood": "doubt",
+        "strength": 0.62,
+        "over": 11
+      }
+    ],
+    [
+      "a_hold",
+      "M",
+      "place",
+      1433,
+      {
+        "stand": [-1.76,-0.475,53]
+      }
+    ],
+    [
+      "a_curb",
+      "M",
+      "look",
+      1431,
+      {
+        "to": [65,-20],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_empty",
+      "G",
+      "place",
+      1550,
+      {
+        "stand": [0.34,0.322,0]
+      }
+    ],
+    [
+      "a_offerG",
+      "G",
+      "look",
+      1554,
+      {
+        "to": [-25,-12],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_checkdoor",
+      "G",
+      "look",
+      1595,
+      {
+        "to": [77,0],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_secret",
+      "G",
+      "feel",
+      1607,
+      {
+        "mood": "worry",
+        "strength": 0.51,
+        "over": 11
+      }
+    ],
+    [
+      "a_olga",
+      "G",
+      "look",
+      1616,
+      {
+        "to": [-22,-14],
+        "manner": "snap"
+      }
+    ],
+    [
+      "a_sit",
+      "G",
+      "place",
+      1646,
+      {
+        "sit": [0.34,0,0],
+        "over": 25
+      }
+    ],
+    [
+      "a_close",
+      "G",
+      "look",
+      1644,
+      {
+        "to": [-30,1],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_change",
+      "G",
+      "look",
+      1670,
+      {
+        "to": [-18,-19],
+        "manner": "slow"
+      }
+    ],
+    [
+      "a_keyboard",
+      "G",
+      "look",
+      1704,
+      {
+        "to": [-20,-44],
+        "manner": "turn"
+      }
+    ],
+    [
+      "a_logicG",
+      "G",
+      "feel",
+      1719,
+      {
+        "mood": "neutral",
+        "strength": 1,
+        "over": 11
+      }
+    ],
+    [
+      "a_admit",
+      "G",
+      "look",
+      1740,
+      {
+        "to": [-20,-13],
+        "manner": "sidelong"
+      }
+    ],
+    [
+      "a_insist",
+      "G",
+      "nod",
+      1761,
+      {
+        "strength": 0.56,
+        "blend": "add"
+      }
+    ]
+  ],
+  "moments": {
+    "three": 315,
+    "two": 768,
+    "one": 899,
+    "green": 928,
+    "here": 1167,
+    "click": 638,
+    "bang": 709,
+    "wave": 1234,
+    "link": 1359,
+    "shut": 1478,
+    "launch": 1495,
+    "olga": 1550,
+    "first": 1706
+  },
+  "props": {
+    "pistol": {
+      "at": "python",
+      "set": "room"
+    }
+  },
+  "subtitles": {
+    "locked": [
+      "Every computer in the Pentagon",
+      "is locked, Marv."
+    ],
+    "nobody": [
+      "There are no hot singles",
+      "in your area, Marv."
+    ],
+    "meet": [
+      "You clicked \"Meet now\"",
+      "11 times."
+    ]
+  }
+}

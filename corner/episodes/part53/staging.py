@@ -1,0 +1,67 @@
+"""The pink light is coming from the wall, just behind both men."""
+import numpy as np
+from model import Mesh,A,ry,rx,rz,mix
+from ensemble import men as palette, studio, hands
+from directions import when
+from motion import ease, pulse
+import business, play, marv_pistol, operations as ops, blocking as b
+import pink_coupe as coupe
+import outside,duet
+from pink_coupe import fittings
+
+PROPS={"pistol":marv_pistol.prop("moment.bang",flash=.69)}
+
+def report(p,f):
+    a,r=ops.paper(f)
+    left=hands.touching("L",a+r@[-.106,.06,.001],[.3,-1,-.75],r@[1,.19,0],r@[0,0,-1],"pinch","pinch")
+    u=ease(f,419,447)-ease(f,509,540)
+    index=hands.touching("R",a+r@[.068,ops.list_y(f),.008],[-.55,-1,-.4],r@[-.7,.43,-.61],r@[0,-1,0],"point","index")
+    return hands.repose(p,{"L":left,"R":hands.blend(hands.hang(p,-1),(u,index,[-.021,.015,.057]))})
+
+def feet(p):
+    return hands.repose(p,ankles={side:([.571+.096*s,.826,.622+.024*s],ry(13+s*5)@rx(-64),rx(-90)) for s,side in hands.SIDES})
+
+def pose(k,f):
+    key=play.cut[f]["id"]
+    if key=="ride":
+        return fittings.ride(f,driver=k=="M",pos=A([0.,0.,b.distance(f)]),channels=dict(
+            yaw=(12 if k=="C" else -12)*(1-ease(f,1496,1514)),roll=10 if k=="C" else 0,smile=.4,blink=.85*pulse(f,1495 if k=="C" else 1519,2.4)))
+    if key=="passenger" and k=="C":return duet.passenger(f)
+    p=business.pose(k,f)
+    if key=="passenger":return duet.hold(p,f)
+    if key=="escort" and k=="M":return duet.offer(p,f)
+    if key in ("escort","wave") and k=="C":return duet.greeting(p,f)
+    if key=="type":return duet.private(p,f)
+    if play.cut[f]["set"]=="room":
+        if k=="G" and f<1550:return report(p,f)
+        if k=="M" and not 623<=f<733:return feet(p)
+        if k=="M" and f<655:
+            tap=hands.touching("R",[.006,.817-.018*pulse(f,638,2.65),.483],[-.4,-1,-.5],[-.33,-.34,.94],[0,-1,0],"point","index")
+            return hands.repose(p,{"R":tap})
+    return p
+
+def move(m,f):
+    if play.cut[f]["set"]=="room":ops.screens(m,f)
+    if play.cut[f]["set"]=="gate":outside.gate_move(m,f)
+    if play.cut[f]["set"]=="hall":
+        for j in range(1,8):outside.latch(m,j,f)
+
+def car(f):
+    if play.cut[f]["set"]=="street":
+        d=b.distance(f)
+        return dict(pos=[0,0,d],controls=coupe.Controls(door_right=b.door(f),travel=d),glass=False)
+
+def details(k,m,p):
+    f=p["frame"]
+    if play.cut[f]["id"]=="ride":
+        if k=="M":fittings.belt(m,p,1,pos=A([0.,0.,b.distance(f)]))
+        else:duet.strap(m,p,b.distance(f))
+    if k=="C" and play.cut[f]["set"]=="gate":duet.computer(m,p)
+    if play.cut[f]["id"]=="type":
+        with m.at([.542,.917,.516],ry(75)@rz(2)):
+            m.box([0,0,0],[.231,.353,.003],"ffe5b6","paper")
+            from lettering import hang
+            hang(m,"log",.229,.352,[0,0,.002])
+
+pink=dict(studio.LIGHTS["inside"],cool=(.57,.4,.6),warm=(.71,.31,.44),sun=(.1,.72,-.55))
+stage,prepare,draw=studio.scene(dict(room=ops.room,gate=outside.gate,hall=outside.hall,street=outside.street),light=dict(room=pink,street="evening",hall="night",gate=pink),car=car,moving=move,maps=ops.maps,paint="pink.glsl")
