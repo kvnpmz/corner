@@ -1,5 +1,6 @@
 """Things the regular checks can't infer from a view over the roof."""
 import numpy as np
+PRINCIPAL={"report":"G","wash":"G","other":"G","correction":"G","catch":"M","whole":"G","appeal":"G","drop":"G","protest":"G"}
 HIDDEN={
     'skid':'Just the slipping heels at the cornice.',
     'twelve':'Down past the boots to the parked car.',

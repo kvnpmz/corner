@@ -218,7 +218,14 @@ def door(m,f):
     # Black hasp against green paint and a bright brass padlock.
     dt=f-BANG
     sec=max(dt,0)/30
-    with m.at(LOCK+[-.49*sec,max(-1.20,-4.91*sec**2)+.056*np.exp(-.25*(dt-17)**2),.296*sec],rx(min(153,264*sec))@rz(min(83,181*sec))):
+    # The shackle strikes the stone. Skid to a stop on the broad face.
+    slide=min(.28,max(0.,sec-.48))
+    reach=min(sec,.48)+slide*(1-slide/.56)
+    roll=rx(min(180,264*sec))@rz(min(90,181*sec))
+    floor=.001+abs(roll[1])@np.array([.0455,.0815,.096])
+    bounce=.043*max(0.,1-((dt-17)/2)**2)+.009*max(0.,1-((dt-20)/1.1)**2)
+    height=max(floor+bounce,LOCK[1]-4.91*sec**2)
+    with m.at(LOCK+[-.49*reach,height-LOCK[1],.296*reach],roll):
         m.tube([[0,.06,-.06],[0,.163,-.06],[0,.192,-.04],[0,.199,.04],[0,.164,.06],[0,.063,.06]],.016,'dcd7bd','metal',8,.62,31)
         box(m,[0,0,0],[.091,.163,.192],'f7af37','metal')
         box(m,[-.047,-.048,0],[.009,.019,.193],'b36127','metal')

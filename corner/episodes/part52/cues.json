@@ -332,6 +332,7 @@
       "id": "report",
       "at": 97,
       "visible": [
+        "M",
         "G"
       ],
       "camera": "gust",
@@ -433,6 +434,7 @@
       "id": "wash",
       "at": 541,
       "visible": [
+        "M",
         "G"
       ],
       "camera": "gust",
@@ -461,6 +463,7 @@
       "id": "other",
       "at": 668,
       "visible": [
+        "M",
         "G"
       ],
       "camera": "plea",
@@ -479,6 +482,7 @@
       "id": "correction",
       "at": 762,
       "visible": [
+        "M",
         "G"
       ],
       "camera": "gust",
@@ -515,7 +519,8 @@
       "id": "catch",
       "at": 906,
       "visible": [
-        "M"
+        "M",
+        "G"
       ],
       "camera": "pink",
       "set": "roof"
@@ -603,6 +608,7 @@
       "id": "whole",
       "at": 1298,
       "visible": [
+        "M",
         "G"
       ],
       "camera": "rise",

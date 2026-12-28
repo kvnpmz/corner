@@ -42,6 +42,8 @@ def design(s):
     film=np.arange(len(music))/1600+63
     thin=sound.filt(music,[394,3600])
     env=np.interp(film,[63,85,103,290,350,451,475,524,573,853,888,918,945,962,1018,1031,1057,1137,1196,1241,1310,1400,1438,1487,1516,1635,1685,1752,1755],[-30,-30,-39,-38,-39,-40,-44,-43,-38,-39,-35,-38,-33,-42,-43,-34,-37,-39,-41,-56,-45,-40,-38,-38,-40,-43,-43,-45,-55])
+    # Keep the consonants at the end of Gus's question clear of the car radio.
+    env-=np.interp(film,[409,421,445,462],[0,6,6,0])
     opening=np.interp(film,[1752,1755],[0,1])
     x=sound.norm(thin,0)*10**(env/20)*(1-opening)+sound.norm(music,0)*opening*10**(-20.85/20)
     s.add('music',x,frame=63,db=20*np.log10(x.std()),fade=.012,pan=.023)
