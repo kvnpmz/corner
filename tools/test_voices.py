@@ -105,7 +105,7 @@ class EngineVoiceTest(unittest.TestCase):
             first, again = out["first"], out["again"]
             self.assertEqual(first[0]["text"], "Gus, don't look now.")
             self.assertEqual(first[0]["delivery"], "Gus. Don't look now.")
-            self.assertTrue(first[0]["path"].startswith("library/vo/cache/pocket-marv-deadpan-tone-v1-"))
+            self.assertTrue(first[0]["path"].startswith("library/vo/cache/pocket-marv-atlanta-clear-v1-"))
             self.assertTrue(first[1]["path"].startswith("library/vo/cache/phonon-harper-"))
             self.assertEqual([e["engine"] for e in first], ["pocket-tts 3.3.0", "ptts 0.9.0"])
             self.assertEqual([e["sha256"] for e in again], [e["sha256"] for e in first])

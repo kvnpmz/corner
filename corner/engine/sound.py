@@ -16,8 +16,9 @@ speakers = {
     "phonon": (Path("/workspace/tools/phonon/say"), "ptts 0.9.0"),
 }
 hearer = Path("/workspace/tools/parakeet/hear")
-MARV_REVISION = "deadpan-tone-v1"
+MARV_REVISION = "atlanta-clear-v1"
 MARV_PREFIX = f"pocket-marv-{MARV_REVISION}-"
+MARV_FINISHED = (MARV_PREFIX, "pocket-marv-deadpan-tone-v1-")
 
 
 class _FinishedSpeech(np.ndarray):
@@ -47,7 +48,7 @@ def wav(path):
     """A recording as mono samples at 48 kHz, without the silence around it."""
     name = Path(path).name
     x = _trim(str(path), digest(path), tuple(map(tuple, rest_edits.get(name, ())))).copy()
-    return x.view(_FinishedSpeech) if name.startswith(MARV_PREFIX) else x
+    return x.view(_FinishedSpeech) if name.startswith(MARV_FINISHED) else x
 
 
 @lru_cache(maxsize=96)

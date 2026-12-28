@@ -433,14 +433,16 @@ class Studio(unittest.TestCase):
         old = sound.takepath("jean", "Hello.", "hello-0")
         self.assertTrue(old.name.startswith("pocket-jean-"))
         current = sound.takepath("marv", "Hello.", "hello-0")
-        self.assertEqual(current.name, "pocket-marv-deadpan-tone-v1-994a2f4a7e83a5eb349b0773.wav")
+        self.assertEqual(current.name, "pocket-marv-atlanta-clear-v1-73d1e5ae33a2fabb1b8c75f4.wav")
+        previous = current.with_name("pocket-marv-deadpan-tone-v1-994a2f4a7e83a5eb349b0773.wav")
         self.assertEqual(sound.takepath("javert", "Hello.", "hello-0").name,
                          "pocket-javert-2ba669487584efaa344c8c00.wav")
         earlier = current.with_name("pocket-marv-eb2f051dacbebd3a01de1e01.wav")
-        for path in (current, earlier, old):
+        for path in (current, previous, earlier, old):
             shutil.copyfile(self.tones[0], path)
-        new = sound.wav(current)
-        np.testing.assert_array_equal(sound.speech(new), new)
+        for path in (current, previous):
+            finished = sound.wav(path)
+            np.testing.assert_array_equal(sound.speech(finished), finished)
         for path in (earlier, old, self.tones[0]):
             take = sound.wav(path)
             self.assertFalse(np.allclose(sound.speech(take), take))
