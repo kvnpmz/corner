@@ -22,9 +22,9 @@ def design(s):
         y=np.sin(t*6.283*hz)+.36*np.sin(t*6.283*2.67*hz)+.27*np.sin(t*6.283*1.017*hz)
         y+=.92*sound.air(rng,len(t),650,6400)*np.exp(-t*230)
         s.add("foley",y*np.exp(-t/d),frame=f,db=db,pan=pan,fade=.001)
-    for f in (77,171,202,224,343,365,431,591,617):
-        clink(f,1350+rng.uniform(0,320),-43)
-    clink(562,1154,-32,.19,-.16)
+    for f in (199,224,431,617):
+        clink(f,1350+rng.uniform(0,320),-47)
+    clink(562,1154,-34,.19,-.16)
     clink(688,1358,-38,.095)
     for f in [175,383,565,679,713,806,823,1077,1093,1115,1137,1301,1360,1375,1395,1407,1436,1498,1580]:
         s.fx("cloth",f,db=-39,seconds=.41)
@@ -47,8 +47,8 @@ def design(s):
     s.fx("door",1568,db=-26,pan=.19)
     s.engine(1594,key=1579,leave=1736,db=-35,heard="muffled",then=[(1736,"full",-27,7)])
     # The same two short rubs on leather and on the metal button.
-    for f,g,l in [(1612,-28,.49),(1629,-30,.36),(1704,-28,.26),(1715,-29,.26)]:
+    for f,g,l in [(1612,-30,.49),(1629,-30,.36),(1704,-30,.26),(1715,-32,.26)]:
         s.fx("cloth",f,seed=337,db=g,seconds=l,pan=.09)
         s.fx("paper",f,seed=166,db=g-11,seconds=l)
-    s.fx("click",1680,db=-25)
-    s.radio("audio/music/skyline_car.mp3",1680,start=19.26,db=-24,then=[(1736,"muffled",-28,9)])
+    s.fx("click",1680,db=-28)
+    s.radio("audio/music/skyline_car.mp3",1680,start=19.26,db=-25,then=[(1736,"muffled",-28,9)])
