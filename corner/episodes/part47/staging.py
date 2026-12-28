@@ -48,10 +48,10 @@ def sheet(m,f):
         street.wall(m,0,.094,0,.204,.247,'ffffff','register',33)
 
 def tray(m,f):
-    m.box([0,.009,0],[.377,.018,.274],'efe9cf','plaster',3,32)
+    m.box([0,.013,0],[.377,.01,.225],'efe9cf','plaster',3,32)
     for s in (-1,1):
-        m.box([.185*s,.019,0],[.009,.026,.274],'93b7b0','metal',2,32)
-        m.box([0,.019,.133*s],[.37,.026,.009],'93b7b0','metal',2,32)
+        m.box([.185*s,.019,0],[.009,.026,.225],'93b7b0','metal',2,32)
+        m.box([0,.019,.109*s],[.37,.026,.009],'93b7b0','metal',2,32)
 def pistol(m,f):
     marv_pistol.draw(m,asset=marv_pistol.PROP)
 def doorframe(m,f):
@@ -74,10 +74,11 @@ def pose(k,f):
 def details(k,m,p):
     if k!='M' or p.get('sit'):return
     with m.at(p['P']['root'],p['R']['root']):
-        with m.at([-.236,-.044,.181]):
-            m.box([0,0,0],[.073,.183,.119],'392021','elm',4,32)
-            m.box([-.001,.065,.018],[.082,.046,.147],'774632','elm',4,32)
-            m.ball([-.044,.065,.028],.008,'d5a461','metal',6)
+        with m.at([-.207,-.046,.226]):
+            m.tube([[0,-.105,0],[0,-.076,0],[0,.046,0],[0,.077,0]],[.035,.043,.058,.058],'492724','grain',9,.51,32)
+            m.box([0,.021,-.114],[.056,.116,.15],'3e2222','grain',4,32)
+            m.box([-.001,.065,.018],[.106,.043,.127],'6a3826','grain',4,32)
+            m.ball([-.055,.065,.028],.008,'d5a461','metal',6)
 def stage(width,samples):
     global scope,road,parked
     src=''.join((coupe.HERE/f).read_text() for f in ('coupe.glsl','actors.glsl'))+studio.SHADOWS+Path(__file__).with_name('street.glsl').read_text()
