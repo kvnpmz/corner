@@ -1,0 +1,251 @@
+{
+  "voices": {},
+  "lines": {
+    "sinned": {
+      "at": 131,
+      "direction": "He knows the form by heart.",
+      "reads": [
+        "Forgive me, Father, for I have sinned.",
+        "Forgive me Father, for I have sinned."
+      ],
+      "pick": 0,
+      "why": "Formal address comes through clearly. The two short beats give Gus time to recognize him."
+    },
+    "marv": {
+      "gap": 7,
+      "direction": "That can't be him.",
+      "reads": [
+        "Marv?",
+        "Marv?!"
+      ],
+      "pick": 0,
+      "why": "A quiet, low recognition with no outburst."
+    },
+    "hours": {
+      "gap": 4,
+      "direction": "A small, frank admission.",
+      "reads": [
+        "It's been two hours since my last goon.",
+        "It's been two hours since my last goon."
+      ],
+      "pick": 0,
+      "why": "The last N is clear to the listener and this is the one the transcriber got too."
+    },
+    "cover": {
+      "gap": 5,
+      "direction": "Under his breath, quick look out into the aisle.",
+      "reads": [
+        "I'm undercover. That senator's here to confess to bribery.",
+        "I'm undercover. That senator's here to confess to bribery!",
+        {
+          "delivery": "I'm undercover. That senator's here to confess to bribery.",
+          "tag": "cover-0",
+          "shorten": [
+            40,
+            80
+          ]
+        }
+      ],
+      "pick": 2,
+      "why": "Shorten only the dead air between the warning and the glance into the aisle."
+    },
+    "character": {
+      "gap": 6,
+      "direction": "Giving his partner a helpful note.",
+      "reads": [
+        "Then stay in character, Father.",
+        "Then stay in character... Father."
+      ],
+      "pick": 0,
+      "why": "The listener got every syllable. Father comes as part of a single brisk instruction."
+    },
+    "count": {
+      "gap": 17,
+      "direction": "Choosing to humour him. Try the collar on for size.",
+      "reads": [
+        "How many times have you gooned, my son?",
+        "How many times have you gooned... my son?"
+      ],
+      "pick": 0,
+      "why": "He gets through my son without the extra second of hesitation. The hesitation is before he plays along."
+    },
+    "today": {
+      "gap": 4,
+      "direction": "Need to specify.",
+      "reads": [
+        "Today?",
+        "Today?"
+      ],
+      "pick": 1,
+      "why": "The T survives, and the listener heard a questioning rise."
+    },
+    "week": {
+      "gap": 3,
+      "direction": "Already worried.",
+      "reads": [
+        "This week.",
+        "This week."
+      ],
+      "pick": 0,
+      "why": "A flat correction of the accounting period, about as long as Marv’s name."
+    },
+    "forty": {
+      "gap": 5,
+      "direction": "A number he knows.",
+      "reads": [
+        "Forty.",
+        "Forty."
+      ],
+      "pick": 0,
+      "why": "An immediate answer, no figuring on his fingers."
+    },
+    "echo": {
+      "gap": 9,
+      "direction": "Check the sum, flat.",
+      "reads": [
+        "Forty.",
+        "Forty..."
+      ],
+      "pick": 0,
+      "why": "Less projected and a hair slower than Marv. Give him time to take it in."
+    },
+    "slow": {
+      "gap": 5,
+      "direction": "An apology and an explanation.",
+      "reads": [
+        "Slow week. Monday was a holiday.",
+        "Slow week, Monday was a holiday."
+      ],
+      "pick": 0,
+      "why": "The S in slow survives. Leave the little separation before Monday."
+    },
+    "more": {
+      "gap": 4,
+      "direction": "Still following his logic.",
+      "reads": [
+        "Wouldn't that make it more?",
+        "Wouldn't that make it... more?"
+      ],
+      "pick": 0,
+      "why": "An uninterrupted question instead of stopping to underline more."
+    },
+    "days": {
+      "gap": 5,
+      "direction": "Settle on the long vowel. Off the clock.",
+      "reads": [
+        "I don't goon on my days off. Nobody's paying me.",
+        "I don't goon, on my days off. Nobody's paying me.",
+        "I don't goon on my days off! Nobody's paying me.",
+        "I don't goon. On my days off. Nobody's paying me.",
+        "I don't goon on my days off, nobody's paying me."
+      ],
+      "pick": 1,
+      "why": "Both orders of the listening test got goon. The second take gives the vowel more time before on."
+    },
+    "hail": {
+      "gap": 6,
+      "direction": "Sentence delivered. Next please.",
+      "reads": [
+        "Forty Hail Marys. Go.",
+        "Forty Hail Marys, go.",
+        {
+          "delivery": "Forty Hail Marys. Go.",
+          "tag": "hail-0",
+          "shorten": [
+            50,
+            77
+          ]
+        }
+      ],
+      "pick": 2,
+      "why": "A calm sentence, then a dismissive Go. Keep enough silence to see the senator wear out his patience."
+    },
+    "bulk": {
+      "gap": 6,
+      "direction": "Bright practical question, loud enough for the pew.",
+      "reads": [
+        "Do you do bulk?",
+        "Do you do... bulk?",
+        "Do you, do bulk?",
+        "Do, you do bulk?",
+        "Do you do bulk?!",
+        "Do you do bulk.",
+        "Do you do, bulk?",
+        "Doo you do bulk?"
+      ],
+      "pick": 3,
+      "why": "The first Do was disappearing in the quick version. All four words are clear to the listener here, and bulk lands without an internal pause."
+    },
+    "costco": {
+      "gap": 14,
+      "direction": "A fact, and another fact.",
+      "reads": [
+        "It's a church, Marv. Not Costco.",
+        "It's a church Marv, not Costco."
+      ],
+      "pick": 1,
+      "why": "Saves the second half for the cut back to Gus, without dragging out the first."
+    },
+    "ahead": {
+      "gap": 5,
+      "direction": "Matter of fact with a clear final D.",
+      "reads": [
+        "Can I pay ahead? I've got a big afternoon planned.",
+        "Can I pay ahead? I've got a big afternoon planned!",
+        "Can I pay ahead? I've got a big afternoon... planned.",
+        "Can I pay ahead? I've got a big afternoon planned."
+      ],
+      "pick": 0,
+      "why": "The listener heard the clearest final D here in both comparisons."
+    },
+    "rule": {
+      "gap": 5,
+      "direction": "A rule he really does believe in.",
+      "reads": [
+        "You can't be forgiven for something you haven't done yet.",
+        "You can't be forgiven for something you haven't done yet!"
+      ],
+      "pick": 0,
+      "why": "No rise to a shout. The final word triggers the exit."
+    },
+    "leaving": {
+      "gap": 24,
+      "direction": "Only now realises.",
+      "reads": [
+        "The senator's leaving.",
+        "The senator's leaving!"
+      ],
+      "pick": 0,
+      "why": "The quieter of two versions. Just a little late to do anything about it."
+    },
+    "prayer": {
+      "gap": 6,
+      "direction": "Pious cadence into the second half.",
+      "reads": [
+        "Forgive me, Father, for what I've done. And what I'm gonna do at half past one.",
+        "Forgive me Father, for what I've done, and what I'm gonna do at half past one.",
+        {
+          "delivery": "Forgive me, Father, for what I've done. And what I'm gonna do at half past one.",
+          "tag": "prayer-0",
+          "shorten": [
+            49,
+            72
+          ]
+        }
+      ],
+      "pick": 2,
+      "why": "Keep the clean rhyme and take out the excess silence after done. Plenty of time for the eyes to return."
+    },
+    "church": {
+      "gap": 14,
+      "direction": "No anger, no punch. Same voice that gave him forty.",
+      "reads": [
+        "A hundred Hail Marys. And get out of my church.",
+        "A hundred Hail Marys, and get out of my church.",
+        "A hundred Hail Marys. And get out of my church."
+      ],
+      "pick": 1,
+      "why": "The listener twice picked this flatter ending. A short pause after Marys, and no sharp command."
+    }
+  }
+}
