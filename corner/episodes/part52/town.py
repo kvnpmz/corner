@@ -65,7 +65,7 @@ def seconds(f):
     if 960<=f<=1020:
         u=(f-960)/60
         return 32+2*u+65*(u-.088*sin(2*pi*u))
-    return f//30+ease(f%30,0,3)+(65 if f>1020 else 0)
+    return f//30+ease(f%30,27,30)+(65 if f>1020 else 0)
 
 def dial(m,f):
     t=seconds(f)
