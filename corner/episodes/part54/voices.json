@@ -1,0 +1,232 @@
+{
+  "voices": {},
+  "lines": {
+    "title": {
+      "at": 0,
+      "direction": "Announce a bequest.",
+      "reads": [
+        "Marv's searches.",
+        "Marv's searches:",
+        "Marv's, searches."
+      ],
+      "pick": 2,
+      "why": "Separate consonant before the pause. The listener could hear the possessive in both orders."
+    },
+    "cardio": {
+      "gap": 3,
+      "direction": "Read it exactly as filed.",
+      "reads": [
+        "Is gooning cardio?",
+        "Is gooning cardio.",
+        "Is gooning, cardio?"
+      ],
+      "pick": 0,
+      "why": "Question inflection, the key word nine frames into the read."
+    },
+    "weight": {
+      "gap": 6,
+      "direction": "Pleased to have kept the weight off.",
+      "reads": [
+        "It is. I'm down twelve pounds.",
+        "It is, I'm down twelve pounds.",
+        "It is. I'm down twelve pounds."
+      ],
+      "pick": 1,
+      "why": "Low 97 Hz and a nearly continuous answer. He has his number ready."
+    },
+    "fed": {
+      "gap": 9,
+      "direction": "Under his breath, don't turn around.",
+      "reads": [
+        "He knows one of his goons is a fed.",
+        "He knows one of his goons is a Fed."
+      ],
+      "pick": 0,
+      "why": "Lower level with a steady line through goons, for the confidence."
+    },
+    "which": {
+      "gap": 4,
+      "direction": "They're spoilt for choice.",
+      "reads": [
+        "Which one of us?",
+        "Which one of us."
+      ],
+      "pick": 1,
+      "why": "Lower, deadpan 100 Hz surprise."
+    },
+    "clean": {
+      "gap": 4,
+      "direction": "Explaining the boss's logic.",
+      "reads": [
+        "He says only a fed has a clean search history.",
+        "He says, only a fed has a clean search history."
+      ],
+      "pick": 0,
+      "why": "One breath, without the pause after says."
+    },
+    "who": {
+      "gap": 5,
+      "direction": "Incredulous.",
+      "reads": [
+        "Who keeps a clean one?",
+        "Who keeps a clean one."
+      ],
+      "pick": 0,
+      "why": "Keeps clean distinct in the transcript."
+    },
+    "spotless": {
+      "gap": 13,
+      "direction": "Knows he is a dead man.",
+      "reads": [
+        "Mine is spotless.",
+        "Mine, is spotless."
+      ],
+      "pick": 0,
+      "why": "The beat comes before mine. No need for another one in the middle."
+    },
+    "purpose": {
+      "gap": 5,
+      "direction": "Sincere confusion.",
+      "pick": 0,
+      "why": "Tight, under a second, he means it."
+    },
+    "weather": {
+      "gap": 6,
+      "direction": "A completely adequate answer.",
+      "pick": 0,
+      "why": "A low, flat two word answer."
+    },
+    "sick": {
+      "gap": 8,
+      "direction": "Genuinely offended.",
+      "pick": 0,
+      "why": "The low 97 Hz tail lets the fork cut through."
+    },
+    "wedding": {
+      "gap": 18,
+      "direction": "Called to order. Public volume again.",
+      "reads": [
+        "Can you goon at the boss's daughter's wedding?",
+        "Can you goon at the boss's daughter's wedding.",
+        "Can you goon, at the boss's daughter's wedding?"
+      ],
+      "pick": 0,
+      "why": "Lower register and clear consonants in both possessives."
+    },
+    "ceremony": {
+      "gap": 7,
+      "direction": "Heartfelt thanks to the father of the bride.",
+      "reads": [
+        "Beautiful ceremony, boss.",
+        "Beautiful ceremony boss."
+      ],
+      "pick": 0,
+      "why": "Three more frames to land boss."
+    },
+    "invent": {
+      "gap": 55,
+      "direction": "Urgent, right in his ear.",
+      "reads": [
+        "That's mine. Make something up.",
+        "That's mine, make something up."
+      ],
+      "pick": 1,
+      "why": "The short pause between mine and make gives the phone time to travel."
+    },
+    "wheel": {
+      "gap": 12,
+      "direction": "Read straight off the phone.",
+      "reads": [
+        "How to get lotion off a steering wheel.",
+        "How to get lotion off a steering wheel?"
+      ],
+      "pick": 0,
+      "why": "A statement, like a clerk reading an invoice."
+    },
+    "good": {
+      "gap": 6,
+      "direction": "There may be a way out.",
+      "reads": [
+        "Good, keep going.",
+        "Good. Keep going."
+      ],
+      "pick": 0,
+      "why": "Quickest request with the words intact."
+    },
+    "true": {
+      "gap": 7,
+      "direction": "Let him know his work has been noticed.",
+      "pick": 0,
+      "why": "Bald correction, 28 frames."
+    },
+    "holster": {
+      "gap": 15,
+      "direction": "Further evidence.",
+      "reads": [
+        "Out of a holster.",
+        "Out of a holster?"
+      ],
+      "pick": 0,
+      "why": "A continuation of the list, with no question lift."
+    },
+    "ceiling": {
+      "gap": 13,
+      "direction": "Bigger job.",
+      "reads": [
+        "Off a ceiling.",
+        "Off a ceiling?"
+      ],
+      "pick": 0,
+      "why": "Lower pitch, same rhythm as holster."
+    },
+    "credit": {
+      "gap": 57,
+      "direction": "A theft in progress.",
+      "reads": [
+        "Gus. He's giving you credit for my ceiling.",
+        "Gus, he's giving you credit for my ceiling.",
+        "Gus. He's giving you credit for my ceiling."
+      ],
+      "pick": 0,
+      "why": "Space for the name before the complaint."
+    },
+    "years": {
+      "gap": 5,
+      "direction": "He is owed this.",
+      "reads": [
+        "I've been cleaning up after you for six years.",
+        "I've been cleaning up after you, for six years."
+      ],
+      "pick": 0,
+      "why": "No break before six years, all one grievance."
+    },
+    "please": {
+      "gap": 6,
+      "direction": "Private request between old friends.",
+      "pick": 0,
+      "why": "Low 77 Hz plea, no flourish."
+    },
+    "cleaner": {
+      "gap": 93,
+      "direction": "A toast, with an equal share for each man.",
+      "reads": [
+        "One man goons, and one man cleans.",
+        "One man goons and one man cleans.",
+        "One man goons. And one man cleans."
+      ],
+      "pick": 1,
+      "why": "Two beats to land his hands. Cleans is distinct in the transcript."
+    },
+    "family": {
+      "gap": 7,
+      "direction": "Quiet conviction. For the boss.",
+      "reads": [
+        "That's what being family means.",
+        "That's what being family means.",
+        "That's what being family means."
+      ],
+      "pick": 0,
+      "why": "Low final means follows cleans as one thought."
+    }
+  }
+}

@@ -1,0 +1,3073 @@
+{
+  "version": 1,
+  "title": "Clean History",
+  "end": 1782,
+  "actors": {
+    "M": {
+      "sit": [
+        -0.305,
+        -0.17,
+        23
+      ],
+      "hands": "lap",
+      "idle": "calm"
+    },
+    "G": {
+      "stand": [
+        0.25,
+        -0.01,
+        -23
+      ],
+      "hands": "hang",
+      "idle": "still"
+    },
+    "B": {
+      "sit": [
+        0,
+        2.99,
+        180
+      ],
+      "hands": "lap",
+      "idle": "calm"
+    },
+    "A": {
+      "sit": [
+        -0.96,
+        1.18,
+        108
+      ],
+      "idle": "calm"
+    },
+    "D": {
+      "stand": [
+        -0.97,
+        4.55,
+        150
+      ],
+      "idle": "still"
+    },
+    "E": {
+      "sit": [
+        0.96,
+        1.45,
+        -103
+      ],
+      "idle": "still"
+    }
+  },
+  "cameras": {
+    "duo": [
+      0.035,
+      1.5,
+      2.15,
+      0,
+      1.34,
+      0.07,
+      37.3
+    ],
+    "top": [
+      0.035,
+      1.83,
+      1.806,
+      -0.012,
+      0.761,
+      2.378,
+      75
+    ],
+    "don": [
+      -0.08,
+      1.245,
+      1.334,
+      0,
+      1.121,
+      2.887,
+      35
+    ],
+    "send": [
+      -0.2,
+      1.608,
+      1.714,
+      -0.15,
+      0.811,
+      2.252,
+      62
+    ],
+    "catch": [
+      -0.022,
+      1.513,
+      1.026,
+      -0.086,
+      0.773,
+      0.411,
+      54
+    ],
+    "risk": [
+      0.193,
+      1.268,
+      2.01,
+      0.288,
+      0.786,
+      2.448,
+      57
+    ],
+    "reader": [
+      0.059,
+      1.626,
+      1.389,
+      -0.174,
+      1.55,
+      0.176,
+      33
+    ],
+    "ceiling": [
+      -0.028,
+      1.491,
+      2.285,
+      0.023,
+      1.341,
+      0.062,
+      37
+    ],
+    "bundle": [
+      0.03,
+      1.366,
+      1.194,
+      0.331,
+      0.99,
+      0.193,
+      38
+    ],
+    "pledge": [
+      0.035,
+      1.51,
+      2.19,
+      0.019,
+      1.315,
+      0.081,
+      38.1
+    ],
+    "row": [
+      1.575,
+      1.84,
+      -7.335,
+      0.185,
+      0.934,
+      0.05,
+      54
+    ],
+    "pocket": [
+      -0.117,
+      1.082,
+      0.526,
+      0.424,
+      0.916,
+      -0.077,
+      62
+    ],
+    "rim": [
+      0.068,
+      1.11,
+      -0.133,
+      0.382,
+      0.932,
+      0.319,
+      59
+    ],
+    "knob": [
+      0.097,
+      0.82,
+      0.115,
+      0.074,
+      0.759,
+      0.411,
+      55
+    ],
+    "tail": [
+      0.11,
+      0.809,
+      -5.74,
+      0.02,
+      1.023,
+      0.24,
+      46
+    ],
+    "eyes": [
+      0.126,
+      1.134,
+      0.371,
+      0.351,
+      1.072,
+      -0.197,
+      36
+    ],
+    "exchange": [
+      0.005,
+      1.45,
+      2.092,
+      0.027,
+      1.285,
+      0.09,
+      38
+    ],
+    "pounds": [
+      0.025,
+      1.244,
+      1.118,
+      -0.266,
+      1.165,
+      -0.069,
+      30
+    ],
+    "locked": [
+      -0.512,
+      1.354,
+      2.855,
+      -0.64,
+      1.347,
+      4.907,
+      38
+    ],
+    "table": {
+      "from": [
+        0,
+        2.28,
+        -2.18,
+        0,
+        1.1,
+        1.6,
+        68
+      ],
+      "to": [
+        0,
+        1.864,
+        -1.58,
+        0,
+        1.178,
+        2.5,
+        62
+      ],
+      "curve": "ease"
+    },
+    "aside": [
+      -0.096,
+      1.253,
+      1.624,
+      -0.071,
+      1.254,
+      0.156,
+      42
+    ],
+    "rule": [
+      -0.35,
+      1.371,
+      1.22,
+      0.058,
+      1.379,
+      0.127,
+      32
+    ],
+    "who": [
+      -0.052,
+      1.303,
+      1.216,
+      -0.237,
+      1.173,
+      -0.03,
+      28
+    ],
+    "glass": [
+      0.077,
+      1.169,
+      1.919,
+      -0.11,
+      0.926,
+      2.496,
+      47
+    ],
+    "slide": {
+      "from": [
+        -1.056,
+        1.402,
+        2.033,
+        -0.085,
+        0.777,
+        2.031,
+        50
+      ],
+      "to": [
+        -1.056,
+        1.402,
+        0.786,
+        -0.085,
+        0.777,
+        0.786,
+        50
+      ],
+      "curve": "linear"
+    },
+    "relief": [
+      0.034,
+      1.279,
+      1.254,
+      0.285,
+      1.166,
+      -0.111,
+      28
+    ],
+    "hats": [
+      0.015,
+      1.426,
+      0.098,
+      0.938,
+      1.236,
+      1.443,
+      36
+    ],
+    "partner": [
+      0.024,
+      1.277,
+      1.375,
+      0.274,
+      1.161,
+      -0.113,
+      29
+    ],
+    "homage": [
+      -0.455,
+      1.376,
+      0.785,
+      0.343,
+      1.262,
+      -0.021,
+      43
+    ],
+    "decide": [
+      0.675,
+      1.534,
+      1.018,
+      -0.166,
+      1.62,
+      0.02,
+      29
+    ],
+    "heart": [
+      0.273,
+      1.581,
+      1.359,
+      0.72,
+      1.477,
+      0.158,
+      37
+    ],
+    "open": [
+      -0.39,
+      1.287,
+      4.062,
+      -0.344,
+      1.216,
+      4.865,
+      61
+    ],
+    "mercy": {
+      "from": [
+        0.079,
+        1.473,
+        2.203,
+        0.049,
+        1.286,
+        0.017,
+        38
+      ],
+      "to": [
+        0.092,
+        1.381,
+        1.771,
+        0.069,
+        1.301,
+        0.009,
+        41
+      ],
+      "curve": "ease"
+    }
+  },
+  "shots": [
+    {
+      "id": "question",
+      "at": 0,
+      "camera": "duo",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "He reads out the first search.",
+      "subtitles": 1025
+    },
+    {
+      "id": "pounds",
+      "at": 109,
+      "camera": "pounds",
+      "set": "room",
+      "visible": [
+        "M"
+      ],
+      "action": "His very own success story.",
+      "subtitles": 1000
+    },
+    {
+      "id": "locked",
+      "at": 149,
+      "camera": "locked",
+      "set": "room",
+      "visible": [
+        "D"
+      ],
+      "action": "Posting at the bolt.",
+      "subtitles": 1035
+    },
+    {
+      "id": "table",
+      "at": 178,
+      "camera": "table",
+      "set": "room",
+      "visible": [
+        "E",
+        "A",
+        "B",
+        "D"
+      ],
+      "action": "Returned phones. The last one at the judge's elbow.",
+      "subtitles": 1000
+    },
+    {
+      "id": "aside",
+      "at": 224,
+      "camera": "aside",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Only the partners can hear.",
+      "subtitles": 1040
+    },
+    {
+      "id": "rule",
+      "at": 267,
+      "camera": "rule",
+      "set": "room",
+      "visible": [
+        "G"
+      ],
+      "action": "Why the last phone matters.",
+      "subtitles": 1034
+    },
+    {
+      "id": "who",
+      "at": 352,
+      "camera": "who",
+      "set": "room",
+      "visible": [
+        "M"
+      ],
+      "action": "He can't think of anyone.",
+      "subtitles": 1000
+    },
+    {
+      "id": "basket",
+      "at": 393,
+      "camera": "top",
+      "set": "room",
+      "visible": [
+        "B"
+      ],
+      "action": "One phone left.",
+      "subtitles": 1040
+    },
+    {
+      "id": "confess",
+      "at": 418,
+      "camera": "rule",
+      "set": "room",
+      "visible": [
+        "G"
+      ],
+      "action": "Perfectly clean.",
+      "subtitles": 1040
+    },
+    {
+      "id": "purpose",
+      "at": 453,
+      "camera": "aside",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Weather reports.",
+      "subtitles": 1040
+    },
+    {
+      "id": "sick",
+      "at": 525,
+      "camera": "who",
+      "set": "room",
+      "visible": [
+        "M"
+      ],
+      "action": "Disgust.",
+      "subtitles": 1000
+    },
+    {
+      "id": "glass",
+      "at": 557,
+      "camera": "glass",
+      "set": "room",
+      "visible": [
+        "B"
+      ],
+      "action": "Fork to crystal.",
+      "subtitles": 1037
+    },
+    {
+      "id": "readout",
+      "at": 579,
+      "camera": "duo",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Ceremony in question.",
+      "subtitles": 1034
+    },
+    {
+      "id": "boss",
+      "at": 631,
+      "camera": "don",
+      "set": "room",
+      "visible": [
+        "B"
+      ],
+      "action": "A nod.",
+      "subtitles": 1000
+    },
+    {
+      "id": "salute",
+      "at": 654,
+      "camera": "pounds",
+      "set": "room",
+      "visible": [
+        "M"
+      ],
+      "action": "A social nicety.",
+      "subtitles": 1000
+    },
+    {
+      "id": "assent",
+      "at": 685,
+      "camera": "don",
+      "set": "room",
+      "visible": [
+        "B"
+      ],
+      "action": "History accepted.",
+      "subtitles": 1000
+    },
+    {
+      "id": "send",
+      "at": 709,
+      "camera": "send",
+      "set": "room",
+      "visible": [
+        "B"
+      ],
+      "action": "The boss sends the last one.",
+      "subtitles": 1000
+    },
+    {
+      "id": "slide",
+      "at": 738,
+      "camera": "slide",
+      "set": "room",
+      "visible": [],
+      "action": "Alone across the runner.",
+      "subtitles": 1036
+    },
+    {
+      "id": "catch",
+      "at": 772,
+      "camera": "catch",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Catch.",
+      "subtitles": 1000
+    },
+    {
+      "id": "exchange",
+      "at": 792,
+      "camera": "exchange",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Trade places.",
+      "subtitles": 1040
+    },
+    {
+      "id": "risk",
+      "at": 830,
+      "camera": "risk",
+      "set": "room",
+      "visible": [
+        "B"
+      ],
+      "action": "Weight on the gun.",
+      "subtitles": 1034
+    },
+    {
+      "id": "reader",
+      "at": 852,
+      "camera": "reader",
+      "set": "room",
+      "visible": [
+        "M"
+      ],
+      "action": "Lotion.",
+      "subtitles": 1040
+    },
+    {
+      "id": "relief",
+      "at": 902,
+      "camera": "relief",
+      "set": "room",
+      "visible": [
+        "G"
+      ],
+      "action": "The first one works.",
+      "subtitles": 1040
+    },
+    {
+      "id": "real",
+      "at": 963,
+      "camera": "reader",
+      "set": "room",
+      "visible": [
+        "M"
+      ],
+      "action": "He's reading.",
+      "subtitles": 1035
+    },
+    {
+      "id": "holster",
+      "at": 999,
+      "camera": "ceiling",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "One more.",
+      "subtitles": 1036
+    },
+    {
+      "id": "ceiling",
+      "at": 1043,
+      "camera": "ceiling",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Gus shuts his eyes.",
+      "subtitles": 1000
+    },
+    {
+      "id": "free",
+      "at": 1070,
+      "camera": "risk",
+      "set": "room",
+      "visible": [
+        "B"
+      ],
+      "action": "The gun is left on the table.",
+      "subtitles": 1000
+    },
+    {
+      "id": "hats",
+      "at": 1086,
+      "camera": "hats",
+      "set": "room",
+      "visible": [
+        "E"
+      ],
+      "action": "Deep respect.",
+      "subtitles": 1000
+    },
+    {
+      "id": "receive",
+      "at": 1107,
+      "camera": "relief",
+      "set": "room",
+      "visible": [
+        "G"
+      ],
+      "action": "The room has changed.",
+      "subtitles": 1040
+    },
+    {
+      "id": "mercy",
+      "at": 1135,
+      "camera": "mercy",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "The debt.",
+      "subtitles": 1000
+    },
+    {
+      "id": "partner",
+      "at": 1184,
+      "camera": "partner",
+      "set": "room",
+      "visible": [
+        "G"
+      ],
+      "action": "Six long years.",
+      "subtitles": 1040
+    },
+    {
+      "id": "request",
+      "at": 1266,
+      "camera": "ceiling",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Give him this one.",
+      "subtitles": 1034
+    },
+    {
+      "id": "homage",
+      "at": 1310,
+      "camera": "homage",
+      "set": "room",
+      "visible": [
+        "G",
+        "B"
+      ],
+      "action": "A kiss on each cheek.",
+      "subtitles": 1000
+    },
+    {
+      "id": "bundle",
+      "at": 1351,
+      "camera": "bundle",
+      "set": "room",
+      "visible": [
+        "G",
+        "B"
+      ],
+      "action": "White phone returned wrapped.",
+      "subtitles": 1000
+    },
+    {
+      "id": "decide",
+      "at": 1389,
+      "camera": "decide",
+      "set": "room",
+      "visible": [
+        "M"
+      ],
+      "action": "Marv decides.",
+      "subtitles": 1000
+    },
+    {
+      "id": "pledge",
+      "at": 1402,
+      "camera": "pledge",
+      "set": "room",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "He gives Gus the ceiling, then takes the other role.",
+      "subtitles": 1040
+    },
+    {
+      "id": "heart",
+      "at": 1490,
+      "camera": "heart",
+      "set": "room",
+      "visible": [
+        "B"
+      ],
+      "action": "The old man answers.",
+      "subtitles": 1030
+    },
+    {
+      "id": "open",
+      "at": 1515,
+      "camera": "open",
+      "set": "room",
+      "visible": [
+        "D"
+      ],
+      "action": "The bolt goes back.",
+      "subtitles": 1000
+    },
+    {
+      "id": "row",
+      "at": 1542,
+      "camera": "row",
+      "set": "street",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Only one pink car.",
+      "subtitles": 1000
+    },
+    {
+      "id": "pocket",
+      "at": 1569,
+      "camera": "pocket",
+      "set": "street",
+      "visible": [
+        "G"
+      ],
+      "action": "He keeps the napkin.",
+      "subtitles": 1000
+    },
+    {
+      "id": "rim",
+      "at": 1603,
+      "camera": "rim",
+      "set": "street",
+      "visible": [
+        "G"
+      ],
+      "action": "The first wipe.",
+      "subtitles": 1000
+    },
+    {
+      "id": "knob",
+      "at": 1664,
+      "camera": "knob",
+      "set": "street",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "action": "Click, then the same cloth.",
+      "subtitles": 1000
+    },
+    {
+      "id": "tail",
+      "at": 1736,
+      "camera": "tail",
+      "set": "street",
+      "visible": [],
+      "action": "Departure.",
+      "subtitles": 1000
+    }
+  ],
+  "props": {
+    "black": {
+      "at": [
+        0.084,
+        1.412,
+        0.373
+      ],
+      "turn": [
+        12,
+        -21,
+        -5
+      ],
+      "solid": {
+        "box": [
+          0.084,
+          0.17,
+          0.015
+        ],
+        "at": [
+          0,
+          -0.085,
+          0
+        ]
+      },
+      "set": "room"
+    },
+    "white": {
+      "at": [
+        -0.29,
+        0.785,
+        2.33
+      ],
+      "turn": [
+        -90,
+        -10,
+        0
+      ],
+      "solid": {
+        "box": [
+          0.084,
+          0.17,
+          0.015
+        ],
+        "at": [
+          0,
+          -0.085,
+          0
+        ]
+      },
+      "set": "room"
+    },
+    "iron": {
+      "at": [
+        0.264,
+        0.778,
+        2.431
+      ],
+      "solid": {
+        "box": [
+          0.085,
+          0.043,
+          0.057
+        ],
+        "at": [
+          0,
+          -0.022,
+          0
+        ]
+      },
+      "set": "room"
+    },
+    "fork": {
+      "at": [
+        0.04,
+        0.971,
+        2.402
+      ],
+      "turn": [
+        -12,
+        4,
+        2
+      ],
+      "set": "room"
+    },
+    "bolt": {
+      "set": "room",
+      "at": [
+        -0.366,
+        1.223,
+        4.939
+      ],
+      "spots": {
+        "knob": [
+          0.05,
+          0,
+          -0.13
+        ]
+      }
+    }
+  },
+  "actions": [
+    [
+      "read",
+      "G",
+      "hand",
+      0,
+      {
+        "to": "black",
+        "side": "R",
+        "grip": "handset",
+        "rise": 0,
+        "until": 679,
+        "wrist": [
+          0.072,
+          -0.129,
+          0.036
+        ],
+        "fwd": [
+          -0.412,
+          0.91,
+          0.1
+        ],
+        "elbow": [
+          0.08,
+          -1,
+          0.44
+        ]
+      }
+    ],
+    [
+      "down",
+      "G",
+      "look",
+      0,
+      {
+        "to": "black",
+        "already": true
+      }
+    ],
+    [
+      "expect",
+      "M",
+      "look",
+      0,
+      {
+        "to": "G",
+        "already": true,
+        "cheat": 24
+      }
+    ],
+    [
+      "pleased",
+      "M",
+      "feel",
+      0,
+      {
+        "mood": "proud"
+      }
+    ],
+    [
+      "twirl",
+      "B",
+      "hand",
+      0,
+      {
+        "side": "R",
+        "to": "fork",
+        "grip": "utensil",
+        "rise": 0,
+        "until": 679,
+        "fall": 6
+      }
+    ],
+    [
+      "feelG0",
+      "G",
+      "feel",
+      0,
+      {
+        "mood": "cold",
+        "strength": 0.45,
+        "over": 0
+      }
+    ],
+    [
+      "seeB0",
+      "B",
+      "look",
+      0,
+      {
+        "to": [
+          180,
+          -32
+        ],
+        "cheat": 0,
+        "manner": "turn",
+        "already": true
+      }
+    ],
+    [
+      "feelB0",
+      "B",
+      "feel",
+      0,
+      {
+        "mood": "cold",
+        "strength": 0.42,
+        "over": 0
+      }
+    ],
+    [
+      "seeD0",
+      "D",
+      "look",
+      0,
+      {
+        "to": [
+          163,
+          -7
+        ],
+        "cheat": 0,
+        "manner": "turn",
+        "already": true
+      }
+    ],
+    [
+      "seeA0",
+      "A",
+      "look",
+      0,
+      {
+        "to": [
+          134,
+          7
+        ],
+        "cheat": 0,
+        "manner": "turn",
+        "already": true
+      }
+    ],
+    [
+      "seeE0",
+      "E",
+      "look",
+      0,
+      {
+        "to": [
+          -134,
+          5
+        ],
+        "cheat": 0,
+        "manner": "turn",
+        "already": true
+      }
+    ],
+    [
+      "seeG88",
+      "G",
+      "look",
+      88,
+      {
+        "to": [
+          -47,
+          -33
+        ],
+        "cheat": 0,
+        "manner": "sidelong"
+      }
+    ],
+    [
+      "extend",
+      "black",
+      "move",
+      92,
+      {
+        "to": [
+          0.074,
+          1.377,
+          0.397
+        ],
+        "over": 21,
+        "turn": [
+          10,
+          -13,
+          -7
+        ]
+      }
+    ],
+    [
+      "seeM109",
+      "M",
+      "look",
+      109,
+      {
+        "to": [
+          1,
+          2
+        ],
+        "cheat": 0,
+        "manner": "snap"
+      }
+    ],
+    [
+      "feelM120",
+      "M",
+      "feel",
+      120,
+      {
+        "mood": "amused",
+        "strength": 0.8,
+        "over": 10
+      }
+    ],
+    [
+      "nodM",
+      "M",
+      "nod",
+      128,
+      {
+        "strength": 0.92
+      }
+    ],
+    [
+      "seeG150",
+      "G",
+      "look",
+      150,
+      {
+        "to": [
+          -55,
+          -25
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "lower",
+      "black",
+      "move",
+      197,
+      {
+        "to": [
+          0.137,
+          1.131,
+          0.421
+        ],
+        "over": 29,
+        "turn": [
+          21,
+          -21,
+          -12
+        ]
+      }
+    ],
+    [
+      "seeM198",
+      "M",
+      "look",
+      198,
+      {
+        "to": [
+          49,
+          19
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "turnone",
+      "fork",
+      "move",
+      199,
+      {
+        "to": [
+          0.004,
+          0.981,
+          2.421
+        ],
+        "over": 24,
+        "turn": [
+          -12,
+          12,
+          3
+        ]
+      }
+    ],
+    [
+      "feelM211",
+      "M",
+      "feel",
+      211,
+      {
+        "mood": "doubt",
+        "strength": 0.74,
+        "over": 10
+      }
+    ],
+    [
+      "downlow",
+      "G",
+      "bend",
+      212,
+      {
+        "values": {
+          "bx": 20,
+          "by": -9,
+          "bz": 11,
+          "y": -0.105
+        },
+        "rise": 39,
+        "until": 560,
+        "fall": 23
+      }
+    ],
+    [
+      "turntwo",
+      "fork",
+      "move",
+      225,
+      {
+        "to": [
+          0.054,
+          0.975,
+          2.426
+        ],
+        "over": 24,
+        "turn": [
+          -12,
+          -8,
+          3
+        ]
+      }
+    ],
+    [
+      "feelG243",
+      "G",
+      "feel",
+      243,
+      {
+        "mood": "strain",
+        "strength": 0.48,
+        "over": 10
+      }
+    ],
+    [
+      "seeG267",
+      "G",
+      "look",
+      267,
+      {
+        "to": [
+          -47,
+          -18
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "seeG384",
+      "G",
+      "look",
+      384,
+      {
+        "to": [
+          -10,
+          -13
+        ],
+        "cheat": 0,
+        "manner": "snap"
+      }
+    ],
+    [
+      "feelG389",
+      "G",
+      "feel",
+      389,
+      {
+        "mood": "worry",
+        "strength": 1.1,
+        "over": 10
+      }
+    ],
+    [
+      "seeM391",
+      "M",
+      "look",
+      391,
+      {
+        "to": [
+          6,
+          -10
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "spool",
+      "fork",
+      "move",
+      417,
+      {
+        "to": [
+          0.054,
+          0.975,
+          2.426
+        ],
+        "over": 24,
+        "turn": [
+          -12,
+          -8,
+          3
+        ]
+      }
+    ],
+    [
+      "feelM429",
+      "M",
+      "feel",
+      429,
+      {
+        "mood": "quizzical",
+        "strength": 0.7,
+        "over": 10
+      }
+    ],
+    [
+      "seeM451",
+      "M",
+      "look",
+      451,
+      {
+        "to": [
+          48,
+          20
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "seeG475",
+      "G",
+      "look",
+      475,
+      {
+        "to": [
+          -53,
+          -21
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "feelM521",
+      "M",
+      "feel",
+      521,
+      {
+        "mood": "affront",
+        "strength": 1.19,
+        "over": 10
+      }
+    ],
+    [
+      "seeB554",
+      "B",
+      "look",
+      554,
+      {
+        "to": [
+          183,
+          4
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "seeG562",
+      "G",
+      "look",
+      562,
+      {
+        "to": [
+          0,
+          1
+        ],
+        "cheat": 0,
+        "manner": "snap"
+      }
+    ],
+    [
+      "chime",
+      "fork",
+      "move",
+      562,
+      {
+        "to": [
+          -0.091,
+          1.059,
+          2.607
+        ],
+        "over": 17,
+        "turn": [
+          4,
+          -35,
+          -7
+        ],
+        "arc": 0.073
+      }
+    ],
+    [
+      "seeM566",
+      "M",
+      "look",
+      566,
+      {
+        "to": [
+          2,
+          0
+        ],
+        "cheat": 0,
+        "manner": "snap"
+      }
+    ],
+    [
+      "swallow",
+      "G",
+      "almost",
+      567,
+      {
+        "rise": 4,
+        "fall": 6
+      }
+    ],
+    [
+      "feelG568",
+      "G",
+      "feel",
+      568,
+      {
+        "mood": "cold",
+        "strength": 0.65,
+        "over": 10
+      }
+    ],
+    [
+      "seeG580",
+      "G",
+      "look",
+      580,
+      {
+        "to": "black",
+        "cheat": 4,
+        "manner": "snap"
+      }
+    ],
+    [
+      "resume",
+      "black",
+      "move",
+      584,
+      {
+        "to": [
+          0.087,
+          1.413,
+          0.384
+        ],
+        "over": 24,
+        "turn": [
+          14,
+          -16,
+          -4
+        ]
+      }
+    ],
+    [
+      "returnfork",
+      "fork",
+      "move",
+      604,
+      {
+        "to": [
+          0.038,
+          0.968,
+          2.412
+        ],
+        "over": 30,
+        "turn": [
+          -12,
+          1,
+          0
+        ],
+        "arc": 0.095
+      }
+    ],
+    [
+      "seeB608",
+      "B",
+      "look",
+      608,
+      {
+        "to": [
+          179,
+          -27
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "feelM618",
+      "M",
+      "feel",
+      618,
+      {
+        "mood": "warm",
+        "strength": 0.88,
+        "over": 10
+      }
+    ],
+    [
+      "seeM628",
+      "M",
+      "look",
+      628,
+      {
+        "to": [
+          1,
+          3
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "seeB631",
+      "B",
+      "look",
+      631,
+      {
+        "to": [
+          186,
+          1
+        ],
+        "cheat": 0,
+        "manner": "snap"
+      }
+    ],
+    [
+      "rot",
+      "fork",
+      "move",
+      632,
+      {
+        "to": [
+          0.057,
+          0.979,
+          2.41
+        ],
+        "over": 24,
+        "turn": [
+          -12,
+          12,
+          3
+        ]
+      }
+    ],
+    [
+      "seeG634",
+      "G",
+      "look",
+      634,
+      {
+        "to": [
+          0,
+          -6
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "again",
+      "black",
+      "move",
+      640,
+      {
+        "to": [
+          0.08,
+          1.36,
+          0.392
+        ],
+        "over": 15,
+        "turn": [
+          9,
+          -14,
+          -6
+        ]
+      }
+    ],
+    [
+      "feelB648",
+      "B",
+      "feel",
+      648,
+      {
+        "mood": "doubt",
+        "strength": 0.69,
+        "over": 10
+      }
+    ],
+    [
+      "Meyes667",
+      "M",
+      "look",
+      667,
+      {
+        "to": [
+          2,
+          0
+        ],
+        "cheat": 0
+      }
+    ],
+    [
+      "Geyes681",
+      "G",
+      "look",
+      681,
+      {
+        "to": [
+          -31,
+          -25
+        ],
+        "cheat": 27
+      }
+    ],
+    [
+      "yesM",
+      "M",
+      "nod",
+      681,
+      {
+        "strength": 1.08,
+        "rise": 9,
+        "fall": 13
+      }
+    ],
+    [
+      "give",
+      "black",
+      "move",
+      689,
+      {
+        "to": [
+          -0.023,
+          1.166,
+          0.31
+        ],
+        "over": 15,
+        "turn": [
+          -14,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      "receivehand",
+      "M",
+      "hand",
+      689,
+      {
+        "side": "L",
+        "to": "black",
+        "grip": "handset",
+        "until": 705,
+        "rise": 5,
+        "wrist": [
+          0.066,
+          -0.117,
+          0.036
+        ],
+        "fwd": [
+          -0.412,
+          0.91,
+          0.1
+        ],
+        "elbow": [
+          0.34,
+          -1,
+          0.98
+        ]
+      }
+    ],
+    [
+      "park",
+      "fork",
+      "move",
+      691,
+      {
+        "to": [
+          0.157,
+          0.766,
+          2.201
+        ],
+        "over": 10,
+        "turn": [
+          -87,
+          64,
+          2
+        ]
+      }
+    ],
+    [
+      "concede",
+      "B",
+      "nod",
+      694,
+      {
+        "strength": 1.52,
+        "rise": 10,
+        "fall": 12
+      }
+    ],
+    [
+      "seeB704",
+      "B",
+      "look",
+      704,
+      {
+        "to": [
+          197,
+          -35
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "hide",
+      "black",
+      "move",
+      712,
+      {
+        "to": "M.pocket.L",
+        "over": 21,
+        "arc": [
+          0.005,
+          0,
+          0.091
+        ]
+      }
+    ],
+    [
+      "push",
+      "B",
+      "hand",
+      715,
+      {
+        "side": "L",
+        "to": "white",
+        "grip": "handset",
+        "until": 731,
+        "rise": 20,
+        "fall": 8,
+        "wrist": [
+          0,
+          -0.107,
+          0.047
+        ],
+        "fwd": [
+          0.05,
+          1,
+          0.06
+        ],
+        "elbow": [
+          0.44,
+          -1,
+          -0.65
+        ]
+      }
+    ],
+    [
+      "Meyes720",
+      "M",
+      "look",
+      720,
+      {
+        "to": [
+          0,
+          1,
+          1.2
+        ],
+        "cheat": 0,
+        "until": 795
+      }
+    ],
+    [
+      "lift",
+      "white",
+      "move",
+      725,
+      {
+        "to": [
+          -0.251,
+          0.877,
+          2.33
+        ],
+        "over": 10,
+        "turn": [
+          -81,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      "lay",
+      "white",
+      "move",
+      734,
+      {
+        "to": [
+          -0.084,
+          0.767,
+          2.192
+        ],
+        "over": 12,
+        "turn": [
+          -90,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      "Geyes746",
+      "G",
+      "look",
+      746,
+      {
+        "to": "white",
+        "cheat": 0
+      }
+    ],
+    [
+      "seeB751",
+      "B",
+      "look",
+      751,
+      {
+        "to": [
+          179,
+          3
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "pressure",
+      "B",
+      "hand",
+      772,
+      {
+        "side": "R",
+        "to": "iron",
+        "grip": "flat",
+        "until": 1071,
+        "rise": 23,
+        "fall": 17,
+        "offset": [
+          -0.012,
+          0.011,
+          0.027
+        ],
+        "arc": 0.15
+      }
+    ],
+    [
+      "Mmood772",
+      "M",
+      "feel",
+      772,
+      {
+        "mood": "neutral"
+      }
+    ],
+    [
+      "glide",
+      "white",
+      "move",
+      780,
+      {
+        "to": [
+          -0.1,
+          0.767,
+          0.415
+        ],
+        "over": 46,
+        "turn": [
+          -90,
+          -7,
+          0
+        ],
+        "arc": 0,
+        "curve": "linear"
+      }
+    ],
+    [
+      "meet",
+      "M",
+      "hand",
+      781,
+      {
+        "side": "L",
+        "to": "white",
+        "grip": "handset",
+        "wrist": [
+          0.01,
+          0.114,
+          0.048
+        ],
+        "palm": [
+          0,
+          0,
+          -1
+        ],
+        "fwd": [
+          0,
+          -1,
+          0
+        ],
+        "shape": "flat",
+        "elbow": [
+          0.56,
+          -1,
+          -0.63
+        ],
+        "rise": 5,
+        "until": 794,
+        "fall": 5,
+        "arc": 0.116
+      }
+    ],
+    [
+      "seeM800",
+      "M",
+      "look",
+      800,
+      {
+        "to": [
+          46,
+          2
+        ],
+        "cheat": 0,
+        "manner": "snap"
+      }
+    ],
+    [
+      "Geyes808",
+      "G",
+      "look",
+      808,
+      {
+        "to": [
+          -44,
+          3
+        ],
+        "cheat": 27
+      }
+    ],
+    [
+      "Gmood820",
+      "G",
+      "feel",
+      820,
+      {
+        "mood": "worry"
+      }
+    ],
+    [
+      "sit",
+      "G",
+      "place",
+      831,
+      {
+        "sit": [
+          0.329,
+          -0.197,
+          -23
+        ],
+        "over": 42
+      }
+    ],
+    [
+      "stand",
+      "M",
+      "place",
+      835,
+      {
+        "stand": [
+          -0.226,
+          0.015,
+          23
+        ],
+        "over": 44
+      }
+    ],
+    [
+      "Meyes839",
+      "M",
+      "look",
+      839,
+      {
+        "to": "white",
+        "cheat": 0
+      }
+    ],
+    [
+      "left",
+      "M",
+      "hand",
+      850,
+      {
+        "side": "L",
+        "to": "white",
+        "grip": "handset",
+        "until": 1110,
+        "rise": 0,
+        "arc": 0.025,
+        "wrist": [
+          0.074,
+          -0.131,
+          0.036
+        ],
+        "fwd": [
+          -0.412,
+          0.91,
+          0.1
+        ],
+        "elbow": [
+          0.34,
+          -1,
+          0.98
+        ],
+        "fall": 10
+      }
+    ],
+    [
+      "up",
+      "white",
+      "move",
+      850,
+      {
+        "to": [
+          -0.087,
+          1.437,
+          0.363
+        ],
+        "over": 17,
+        "turn": [
+          18,
+          9,
+          0
+        ],
+        "arc": 0.02
+      }
+    ],
+    [
+      "Geyes901",
+      "G",
+      "look",
+      901,
+      {
+        "to": [
+          -42,
+          24
+        ],
+        "cheat": 25
+      }
+    ],
+    [
+      "Gmood906",
+      "G",
+      "feel",
+      906,
+      {
+        "mood": "warm"
+      }
+    ],
+    [
+      "seeM954",
+      "M",
+      "look",
+      954,
+      {
+        "to": [
+          48,
+          -22
+        ],
+        "cheat": 0,
+        "manner": "snap"
+      }
+    ],
+    [
+      "Gmood983",
+      "G",
+      "feel",
+      983,
+      {
+        "mood": "hurt"
+      }
+    ],
+    [
+      "seeM984",
+      "M",
+      "look",
+      984,
+      {
+        "to": "white",
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "scroll1",
+      "white",
+      "move",
+      1000,
+      {
+        "to": [
+          -0.088,
+          1.46,
+          0.367
+        ],
+        "over": 7,
+        "turn": [
+          21,
+          4,
+          -4
+        ]
+      }
+    ],
+    [
+      "shut",
+      "G",
+      "blink",
+      1001,
+      {
+        "hold": 83,
+        "rise": 10,
+        "fall": 13
+      }
+    ],
+    [
+      "next1",
+      "white",
+      "move",
+      1010,
+      {
+        "to": [
+          -0.085,
+          1.426,
+          0.372
+        ],
+        "over": 9,
+        "turn": [
+          13,
+          9,
+          2
+        ]
+      }
+    ],
+    [
+      "seeG1020",
+      "G",
+      "look",
+      1020,
+      {
+        "to": [
+          0,
+          -8
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "scroll2",
+      "white",
+      "move",
+      1038,
+      {
+        "to": [
+          -0.096,
+          1.456,
+          0.37
+        ],
+        "over": 7,
+        "turn": [
+          21,
+          4,
+          -4
+        ]
+      }
+    ],
+    [
+      "next2",
+      "white",
+      "move",
+      1049,
+      {
+        "to": [
+          -0.086,
+          1.42,
+          0.376
+        ],
+        "over": 10,
+        "turn": [
+          15,
+          8,
+          2
+        ]
+      }
+    ],
+    [
+      "seeE1061",
+      "E",
+      "look",
+      1061,
+      {
+        "to": [
+          -151,
+          2
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "feelB1075",
+      "B",
+      "feel",
+      1075,
+      {
+        "mood": "warm",
+        "strength": 0.77,
+        "over": 10
+      }
+    ],
+    [
+      "feelE1081",
+      "E",
+      "feel",
+      1081,
+      {
+        "mood": "warm",
+        "strength": 0.8,
+        "over": 10
+      }
+    ],
+    [
+      "seeG1099",
+      "G",
+      "look",
+      1099,
+      {
+        "to": [
+          0,
+          4
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "awe",
+      "E",
+      "nod",
+      1102,
+      {
+        "strength": 1.4,
+        "rise": 10,
+        "fall": 12
+      }
+    ],
+    [
+      "Meyes1104",
+      "M",
+      "look",
+      1104,
+      {
+        "to": [
+          50,
+          -26
+        ],
+        "cheat": 28
+      }
+    ],
+    [
+      "Geyes1109",
+      "G",
+      "look",
+      1109,
+      {
+        "to": [
+          -28,
+          16
+        ],
+        "cheat": 27
+      }
+    ],
+    [
+      "Mmood1121",
+      "M",
+      "feel",
+      1121,
+      {
+        "mood": "affront"
+      }
+    ],
+    [
+      "setdown",
+      "white",
+      "move",
+      1135,
+      {
+        "to": [
+          0.225,
+          0.767,
+          0.383
+        ],
+        "over": 24,
+        "turn": [
+          -90,
+          -23,
+          0
+        ]
+      }
+    ],
+    [
+      "Gmood1142",
+      "G",
+      "feel",
+      1142,
+      {
+        "mood": "doubt"
+      }
+    ],
+    [
+      "riseB",
+      "B",
+      "place",
+      1147,
+      {
+        "stand": [
+          0,
+          2.825,
+          180
+        ],
+        "over": 37
+      }
+    ],
+    [
+      "secret",
+      "M",
+      "bend",
+      1149,
+      {
+        "values": {
+          "bx": 14,
+          "by": 10,
+          "bz": -10,
+          "y": -0.104
+        },
+        "rise": 27,
+        "until": 1312,
+        "fall": 48
+      }
+    ],
+    [
+      "seeM1268",
+      "M",
+      "look",
+      1268,
+      {
+        "to": [
+          49,
+          -28
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "seeB1275",
+      "B",
+      "look",
+      1275,
+      {
+        "to": [
+          184,
+          -21
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "cross",
+      "B",
+      "place",
+      1283,
+      {
+        "stand": [
+          0.376,
+          0.32,
+          179
+        ]
+      }
+    ],
+    [
+      "beg",
+      "G",
+      "expression",
+      1288,
+      {
+        "values": {
+          "brow": 0.4,
+          "smile": 0.13
+        },
+        "rise": 12,
+        "fall": 17
+      }
+    ],
+    [
+      "feelM1291",
+      "M",
+      "feel",
+      1291,
+      {
+        "mood": "doubt",
+        "strength": 0.65,
+        "over": 10
+      }
+    ],
+    [
+      "seeG1304",
+      "G",
+      "look",
+      1304,
+      {
+        "to": [
+          8,
+          4
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "quiet",
+      "M",
+      "almost",
+      1312,
+      {
+        "rise": 10,
+        "fall": 15
+      }
+    ],
+    [
+      "Gmood1321",
+      "G",
+      "feel",
+      1321,
+      {
+        "mood": "warm"
+      }
+    ],
+    [
+      "cheeks",
+      "B",
+      "phrase",
+      1323,
+      {
+        "channels": "x y z bx",
+        "keys": [
+          [
+            -23,
+            0.24,
+            0,
+            0,
+            0
+          ],
+          [
+            -13,
+            0.146,
+            -0.046,
+            0,
+            12
+          ],
+          [
+            0,
+            0.139,
+            -0.16,
+            0.019,
+            26
+          ],
+          [
+            9,
+            0.029,
+            -0.087,
+            0.115,
+            18
+          ],
+          [
+            19,
+            -0.198,
+            -0.165,
+            0.01,
+            28
+          ],
+          [
+            27,
+            -0.179,
+            -0.101,
+            0.042,
+            18
+          ],
+          [
+            28,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    [
+      "seeG1331",
+      "G",
+      "look",
+      1331,
+      {
+        "to": [
+          -12,
+          5
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "seeM1343",
+      "M",
+      "look",
+      1343,
+      {
+        "to": [
+          58,
+          -19
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "seeB1348",
+      "B",
+      "look",
+      1348,
+      {
+        "to": [
+          -68,
+          -52
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "back",
+      "B",
+      "place",
+      1351,
+      {
+        "stand": [
+          0.71,
+          0.161,
+          -54
+        ]
+      }
+    ],
+    [
+      "safe",
+      "B",
+      "hand",
+      1363,
+      {
+        "side": "L",
+        "to": "white",
+        "grip": "handset",
+        "until": 1375,
+        "rise": 7,
+        "offset": [
+          0,
+          0,
+          0.012
+        ],
+        "wrist": [
+          0.143,
+          -0.041,
+          0.066
+        ],
+        "fwd": [
+          -1,
+          0.25,
+          0
+        ],
+        "palm": [
+          0,
+          0,
+          -1
+        ],
+        "elbow": [
+          0.26,
+          -1,
+          -0.61
+        ],
+        "fall": 10,
+        "shape": "slab",
+        "arc": 0.155
+      }
+    ],
+    [
+      "reachdown",
+      "B",
+      "bend",
+      1363,
+      {
+        "values": {
+          "bx": 26,
+          "y": -0.147
+        },
+        "rise": 13,
+        "fall": 17
+      }
+    ],
+    [
+      "Geyes1368",
+      "G",
+      "look",
+      1368,
+      {
+        "to": [
+          -8,
+          -19
+        ],
+        "cheat": 0
+      }
+    ],
+    [
+      "wrap",
+      "white",
+      "move",
+      1383,
+      {
+        "to": [
+          0.31,
+          1.073,
+          0.337
+        ],
+        "over": 20,
+        "turn": [
+          10,
+          -12,
+          4
+        ],
+        "arc": 0.054
+      }
+    ],
+    [
+      "keep",
+      "G",
+      "hand",
+      1383,
+      {
+        "side": "R",
+        "to": "white",
+        "grip": "handset",
+        "until": 1534,
+        "rise": 11,
+        "offset": [
+          0,
+          0,
+          0.026
+        ],
+        "wrist": [
+          0.091,
+          -0.133,
+          0.042
+        ],
+        "fwd": [
+          -0.52,
+          0.89,
+          0.04
+        ],
+        "elbow": [
+          0.34,
+          -1,
+          0.98
+        ],
+        "fall": 7,
+        "arc": 0.18
+      }
+    ],
+    [
+      "Mmood1394",
+      "M",
+      "feel",
+      1394,
+      {
+        "mood": "proud"
+      }
+    ],
+    [
+      "seeM1395",
+      "M",
+      "look",
+      1395,
+      {
+        "to": [
+          31,
+          -6
+        ],
+        "cheat": 0,
+        "manner": "snap"
+      }
+    ],
+    [
+      "Meyes1398",
+      "M",
+      "look",
+      1398,
+      {
+        "to": [
+          29,
+          -4
+        ],
+        "cheat": 0
+      }
+    ],
+    [
+      "choice",
+      "M",
+      "nod",
+      1398,
+      {
+        "strength": 1.04,
+        "rise": 8,
+        "fall": 9
+      }
+    ],
+    [
+      "Geyes1406",
+      "G",
+      "look",
+      1406,
+      {
+        "to": [
+          -40,
+          23
+        ],
+        "cheat": 22,
+        "until": 1535
+      }
+    ],
+    [
+      "pull",
+      "white",
+      "move",
+      1407,
+      {
+        "to": [
+          0.25,
+          1.06,
+          0.281
+        ],
+        "over": 19,
+        "turn": [
+          12,
+          -17,
+          1
+        ]
+      }
+    ],
+    [
+      "he",
+      "M",
+      "hand",
+      1415,
+      {
+        "side": "L",
+        "to": [
+          0.13,
+          1.087,
+          -0.118
+        ],
+        "grip": "flat",
+        "until": 1537,
+        "rise": 19,
+        "arc": -0.039
+      }
+    ],
+    [
+      "me",
+      "M",
+      "hand",
+      1444,
+      {
+        "side": "R",
+        "to": "M.chest.L",
+        "grip": "flat",
+        "until": 1517,
+        "rise": 18
+      }
+    ],
+    [
+      "seeB1444",
+      "B",
+      "look",
+      1444,
+      {
+        "to": [
+          -74,
+          4
+        ],
+        "cheat": 0,
+        "manner": "turn"
+      }
+    ],
+    [
+      "feelG1450",
+      "G",
+      "feel",
+      1450,
+      {
+        "mood": "amused",
+        "strength": 0.66,
+        "over": 10
+      }
+    ],
+    [
+      "tap",
+      "M",
+      "nod",
+      1472,
+      {
+        "strength": 0.62
+      }
+    ],
+    [
+      "feelB1481",
+      "B",
+      "feel",
+      1481,
+      {
+        "mood": "proud",
+        "strength": 0.63,
+        "over": 10
+      }
+    ],
+    [
+      "guard",
+      "D",
+      "place",
+      1498,
+      {
+        "stand": [
+          -0.646,
+          4.421,
+          26
+        ]
+      }
+    ],
+    [
+      "salutehand",
+      "B",
+      "hand",
+      1501,
+      {
+        "side": "R",
+        "to": "B.chest.L",
+        "grip": "flat",
+        "until": 1533,
+        "rise": 19
+      }
+    ],
+    [
+      "key",
+      "D",
+      "hand",
+      1516,
+      {
+        "side": "R",
+        "to": "bolt.knob",
+        "grip": "handset",
+        "until": 1534,
+        "rise": 15,
+        "wrist": [
+          0.128,
+          -0.036,
+          -0.192
+        ],
+        "fwd": [
+          -1,
+          0.19,
+          0.24
+        ],
+        "palm": [
+          0.3,
+          -0.86,
+          0.48
+        ],
+        "shape": "hold",
+        "elbow": [
+          0.42,
+          -1,
+          -0.84
+        ]
+      }
+    ],
+    [
+      "Meyes1519",
+      "M",
+      "look",
+      1519,
+      {
+        "to": [
+          49,
+          -27
+        ],
+        "cheat": 24,
+        "until": 1538
+      }
+    ],
+    [
+      "unbolt",
+      "bolt",
+      "move",
+      1527,
+      {
+        "to": [
+          -0.159,
+          1.223,
+          4.939
+        ],
+        "over": 10
+      }
+    ]
+  ],
+  "moments": {
+    "car": 1542,
+    "on": 1680,
+    "go": 1736,
+    "ping": 562,
+    "bolt": 1526
+  },
+  "subtitles": {
+    "cleaner": [
+      "1 man goons",
+      "and 1 man cleans."
+    ],
+    "invent": [
+      "That's mine.",
+      "Make something up."
+    ],
+    "weight": [
+      "It is.",
+      "I'm down 12 pounds."
+    ]
+  }
+}

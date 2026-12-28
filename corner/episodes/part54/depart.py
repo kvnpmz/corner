@@ -1,0 +1,91 @@
+"""The double take belongs to the cloth. All times in this file start at the exterior."""
+import numpy as np
+from model import Mesh,rx,ry,rz
+from directions import when
+from ensemble import hands
+from motion import ease,keys
+from pink_coupe import Controls,fittings
+from pink_coupe.cabin import HUB,RADIUS
+import play
+
+def t(f):return f-when("moment.car")
+
+def travel(f):
+    u=max(0,t(f)-194)
+    return .00435*u*u
+
+def coupe(f):
+    if play.cut[f]["set"]!="street":return None
+    d=travel(f)
+    return dict(pos=[0,0,d],controls=Controls(travel=d,door_left=48*(1-ease(t(f),5,26))),
+                glass=False if 27<=t(f)<194 else .78)
+
+def cloth(m,width=.121,length=.184):
+    # A folded bar towel with the Vesuvio's broad red band between two fine woven lines.
+    with m.at([0,0,0]):
+        m.box([0,0,0],[width,length,.012],"fff4dc","cloth",6)
+        for s in [-1,1]:
+            for x,w in [(-.027,.004),(0,.032),(.027,.004)]:
+                m.box([x,0,s*.0061],[w,length,.001],"d11725","cloth",7,spec=-1)
+        for s in [-1,1]:
+            m.box([0,s*length*.48,.0],[width,.005,.014],"efd8be","grain")
+    for x in [-1,1]:
+        m.tube([[x*width*.474,-length*.5,0],[x*width*.52,0,.01],[x*width*.47,length*.5,0]],.008,"fff4dc","cloth",6)
+
+def rim(angle):
+    return HUB+rx(23)@rz(angle)@[RADIUS,0,0]
+
+def wipe(u):
+    if u<124:
+        angle=keys(u,[(54,158),(73,132),(87,57),(99,105),(111,127)])[0]
+        ctr=rim(angle)+[0,.009,-.015]
+        R=rx(23)@rz(angle-87)
+        w=ease(u,52,72)*(1-ease(u,98,118))
+        return (1-w)*np.array([.177,.755,.038])+w*ctr,R
+    dx,dy,dz=keys(u,[(134,.152,-.09,-.154),(152,.096,-.046,-.095),(166,-.008,.003,-.014),(173,.026,-.004,-.013),(180,-.017,.004,-.012),(194,.176,-.086,-.156)])
+    return np.array([.088+dx,.744+dy,.406+dz]),rz(-28+13*ease(u,165,179))
+
+def arm(k,p,u):
+    driver=k=="G"
+    fittings.in_car(p,driver=driver)
+    if not driver:
+        down=hands.spec([-.226,.645,-.012],[.38,-1,-.1],[0,0,1],[0,-1,0],"lap")
+        switch=hands.touching("L",[.088,.744,.405],[-.28,-1,-.67],[.84,-.13,1],[-.18,-1,.05],"point","index")
+        press=ease(u,118,138)*(1-ease(u,141,154))
+        hands.repose(p,{"L":hands.blend(down,(press,switch,[-.043,.036,0]))})
+    else:
+        normal=rx(23)@[np.cos(.22),np.sin(.22),0]
+        take=hands.spec(p["P"]["wrist.L"],[.39,-1,-.39],[0,.29,1],-normal,"wheel")
+        lower=hands.spec(keys(u,[(26,.491,.86,.097),(49,.537,.554,.019),(83,.54,.68,.087)]),[.6,-1,-.3],[0,.5,1],[-1,0,.12],"hold")
+        left=hands.blend(lower,(ease(u,93,111),take,[.087,-.035,-.02]))
+        pt,R=wipe(u)
+        right=hands.touching("R",pt+R@[.017,-.027,-.016],[-.5,-1,-.52],
+                             R@[-.28,.59,.68],R@[.15,-.59,.72],"cup","palm")
+        hands.repose(p,{"R":right,"L":left})
+    return p
+
+def people(k,f):
+    from directions import COLUMNS
+    c=dict(zip(COLUMNS,play.row(k,f)))
+    u=t(f)
+    x=.37 if k=="G" else -.37
+    c.update(x=x,y=.378,z=-.239,hips=0,seat=1,bx=-10,by=0,bz=0,
+             lx=x+.2,rx=x-.2,ly=.74,ry=.74,lz=.13,rz=.13)
+    if k=="G":
+        c.update(pitch=keys(u,[(26,31),(48,27),(61,12),(141,9),(152,18)])[0],
+                 yaw=keys(u,[(36,18),(61,-7),(134,-7),(148,-30)])[0],gazeX=-4,gazeY=-8)
+    else:c.update(pitch=8,yaw=12,gazeX=3,gazeY=-6)
+    return arm(k,hands.body(c,f),u)
+
+def props(m,f):
+    u=t(f)
+    if not 26<=u<194:return
+    from staging import phone
+    if u<51:
+        with m.at(keys(u,[(26,.465,.906,.123),(49,.536,.526,.024)]),ry(-33)@rx(-11)):phone(m,True)
+    with m.at(*wipe(u)):cloth(m,.105,.139)
+    if u>=138:
+        m.box([0,.746,.416],[.126,.042,.003],"fbc766","flat",spec=-1)
+        for k in range(-8,9):
+            m.box([.007*k,.756,.414],[.001,.006+.004*(k%4==0),.002],"54232b","flat",spec=-1)
+        m.box([.023,.746,.412],[.0025,.041,.002],"e12419","flat",spec=-1)
