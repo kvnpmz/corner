@@ -79,7 +79,7 @@ One thing
 we appreciate
 
 20
-00:00:26,667 --> 00:00:28,300
+00:00:26,667 --> 00:00:28,167
 about each other.
 
 21
@@ -146,11 +146,11 @@ and a box of tissues.
 
 35
 00:00:51,133 --> 00:00:52,233
-Doc, I think I can
+Doc, I think I
+can work through
 
 36
-00:00:52,233 --> 00:00:53,667
-work through
+00:00:52,233 --> 00:00:53,333
 my issues.
 
 37
