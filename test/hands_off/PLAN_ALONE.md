@@ -10,6 +10,12 @@ Use the episode number in the kickoff.
 2. `/workspace/corner/WRITING.md` from "The characters" through "Episode structure". Treat it as settled.
 3. `/workspace/corner/PLAN_NEXT.md` from "A draft script" to the end. Skip "The interview". This page replaces it.
 
+If the kickoff names a direction page, read that too. It says why this episode was chosen:
+
+* **What the owner asked for** is the owner's own wish. Put it under Fixed in their words.
+* **Keep this through every rewrite** is something this film tries out on purpose. Put it under Fixed as well, followed by "(tried out on purpose, not a wish of the owner)", so that nobody drops it later.
+* The rest was for the writer. Leave it out of the brief, and keep your rewrite away from the stories listed as already told.
+
 ## Develop the script yourself
 
 Wherever a planner would ask the owner, choose the funnier option within the owner's rules.

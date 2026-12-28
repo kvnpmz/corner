@@ -29,6 +29,7 @@ The **fingerprint** is a 64-character code worked out from the file itself, call
 | Change it in a fresh chat | Continue Part 26 from `corner status 26 --resume --brief`. Make a new review copy and stop. *Your notes* |
 | Approve it | I approve Part 26 for release, SHA-256 *the full code* |
 | Look back at a batch | Audit The Corner Parts 26 to 28, following /workspace/corner/AUDITING.md. |
+| Have a whole batch made alone | Produce The Corner Parts 54 to 58, following /workspace/corner/PRODUCING.md. |
 
 `corner prompt plan 26` prints a ready-to-paste message for a new chat. `produce`, `iterate` and `release` work the same way. `corner prompt write` prints the one for a writing chat, with no number, and `corner prompt audit` the one for every film released since the last audit. The approval takes effect only when you send it in chat.
 
@@ -78,6 +79,7 @@ Read these in order. The first two are enough to follow everything that happens.
 4. [Planning an episode](PLAN_NEXT.md), how the interview works
 5. [The rules](CONTRACT.md), the short list of things that must always hold
 6. [Auditing a batch](AUDITING.md), how finished films are measured and what comes of it
+7. [Producing a batch](PRODUCING.md), how a chat makes several episodes alone and learns from your video numbers
 
 Here's what the agents read for each job.
 
@@ -87,6 +89,7 @@ Here's what the agents read for each job.
 | Planning agent | Only [PLAN_NEXT.md](PLAN_NEXT.md) until the interview is over, with the exceptions listed there | [PROMPT_TEMPLATE.md](PROMPT_TEMPLATE.md), [FILMMAKING.md](FILMMAKING.md) |
 | Filmmaking agent | The episode's brief, [CONTRACT.md](CONTRACT.md), [FILMMAKING.md](FILMMAKING.md) | [DIRECTING.md](DIRECTING.md) for commands, files and ready-made pieces, [the command guide](../tools/corner/README.md), [the scene checks](../tools/video_check.md) |
 | Auditing agent | Only [AUDITING.md](AUDITING.md) | The draft report and film logs from `corner metrics --audit 26-28`, the last report in [benchmarks/](benchmarks/) |
+| Producing agent | [PRODUCING.md](PRODUCING.md) and the brief it leads to | [WRITING.md](WRITING.md), [how the numbers are read](../tools/showrunner/README.md) |
 | Repairs and shared code | [MAINTENANCE.md](MAINTENANCE.md) | [Release history](history/README.md), [benchmarks](benchmarks/BENCHMARKS.md) |
 
 ## Words you will meet
