@@ -63,8 +63,11 @@ def shades(spots):
     return dict(shadeCount=len(rows), shadeAt=[a for a, _ in rows] + pad, shadeShape=[s for _, s in rows] + pad)
 
 
-def scene(build, *, shadows=False, extra=None):
-    """stage, prepare, draw for staging.py. build() makes the set mesh, extra(frame) gives prop or furniture shadows."""
+def scene(build, *, shadows=False, extra=None, maps=None):
+    """stage, prepare, draw for staging.py. build() makes the set mesh, extra(frame) gives prop or furniture shadows.
+
+    maps() returns pictures by name, such as signs from lettering, for the set and the props to use as materials.
+    """
     import look
     import play
 
@@ -75,6 +78,8 @@ def scene(build, *, shadows=False, extra=None):
         scope = look.Look(width, samples=samples, samplers=men.SAMPLERS,
                           episode=PEOPLE.read_text() + SHADOWS + PAINT, once=samples == 4)
         men.upload(scope)
+        if maps:
+            scope.maps(maps())
         walls = scope.upload(build().pack())
         return scope
 
