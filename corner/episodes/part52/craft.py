@@ -6,6 +6,7 @@ HIDDEN={
     'look':'Gus asks Marv to look straight down. Cut on land.',
     'align':'The comparison frame before the cutaway to the dial.',
     'clear':'The same boots just clear of the coupe.',
+    'depart':'The door shuts behind Marv as he disappears into the stairwell.',
     'rattle':'Detail of handle and padlock.',
     'fingers':'Insert on the clasped wrist.'
 }

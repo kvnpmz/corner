@@ -9,7 +9,7 @@ def inputs():return marv_pistol.inputs()
 import numpy as np
 from math import sin, cos, pi
 
-CLASP=A([-.057,-.009,-.058])
+CLASP=A([-.068,.015,-.049])
 FWD=[.04,.18,1]
 PALM=[1,-.19,-.04]
 
@@ -181,7 +181,7 @@ def bolt(f):
     return bump(f,1418,2.3)+bump(f,1426,2.4)+.55*bump(f,1431,2)
 
 def leaf(f):
-    return ry(94*e(f,1498,1519)-94*e(f,1627,1644))
+    return ry(94*e(f,1498,1519)-94*e(f,1631,1644))
 
 def handle(f):
     return A([2.853,0,-1.862])+leaf(f)@[-.147,1.086-.032*bolt(f),.907]
@@ -215,11 +215,11 @@ def upstairs(k,f):
     walk=e(f,1388,1416)
     step=e(f,1430,1444)
     go=e(f,1490,1524)
-    exit=e(f,1619,1644)
+    exit=e(f,1617,1640)
     turn=e(f,1502,1528)-e(f,1614,1633)
     heading=90*walk-154*turn
-    return dict(x=1.149+1.13*walk-.559*step+1.149*go+.995*exit,y=.96-.021*abs(sin(pi*(2*walk+step+go*2+exit*2))),
-       z=-.652-.28*walk-.317*go,hips=heading,by=heading,bx=4*walk-4*go,
+    return dict(x=1.149+1.13*walk-.559*step+1.149*go+1.507*exit,y=.96-.021*abs(sin(pi*(2*walk+step+go*2+exit*2))),
+       z=-.652-.28*walk-.317*go+.152*exit,hips=heading,by=heading,bx=4*walk-4*go,
        yaw=-61-17*e(f,1300,1325)+164*e(f,1391,1410)-160*(e(f,1503,1525)-e(f,1619,1635)),
        pitch=7-8*e(f,1300,1311)+24*e(f,1392,1408)-10*step-12*go+2*bump(f,1578,6),
        brow=.36*bump(f,1428,12)+.59*bump(f,1597,11),
