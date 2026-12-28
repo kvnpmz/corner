@@ -60,7 +60,7 @@ def keys(m):
     m.ball([.005,.80,.475],[.005,.004,.012],"9a5371","rib")
     m.tube([[.013,.757,.509],[.017,.761,.603],[-.034,.757,.671],[-.041,.762,.785],[.03,.776,.97]],.0034,PANEL)
     for x in [.56,.72,.87]:
-        m.box([x,.753,.99],[.11,.006,.156],"e4c195","paper",rot=ry(4))
+        m.box([x,.753,.99],[.11,.006,.156],"e4c195","grain",rot=ry(4))
 
 ROWS=[(x,z,h) for h,z in enumerate([-1.46,-2.92,-4.38]) for x in [-3.21,-1.92,-.64,.64,1.92,3.21]]
 
@@ -121,18 +121,18 @@ def list_y(f):
 def draw_paper(m,f):
     at,R=paper(f)
     with m.at(at,R):
-        m.box([0,0,-.002],[.229,.352,.003],"f9dcae","paper")
+        m.box([0,0,-.002],[.229,.352,.003],"f9dcae","grain")
         lettering.hang(m,"log",.229,.352,spec=-1)
         for j in range(11):
-            m.box([.016,.076-.018*j,-.004],[.112,.004,.001],"bb968b","paper")
-        m.box([0,.115,-.004],[.178,.023,.001],"cf9e87","paper")
+            m.box([.016,.076-.018*j,-.004],[.112,.004,.001],"bb968b","grain")
+        m.box([0,.115,-.004],[.178,.023,.001],"cf9e87","grain")
 
 def pointer(m,x,y,scale=.001):
     with m.at([x,y,.003]):
         for d,col,z in [(1,"2c1227",0),(.72,"fff9e5",.0003)]:
             pts=A([[0,0,0],[0,-46,0],[14,-35,0],[37,-35,0]])*scale*d+[.002*(1-d)*10,-.006*(1-d)*6,z]
             m.quad(pts,col,spec=-1)
-            m.box([.019,-.04,z],[.012*d,.026,.00017],col,spec=-1,rot=rz(26))
+            m.box([.019*scale*1000,-.04*scale*1000,z],[12*scale*d,26*scale,.00017],col,spec=-1,rot=rz(26))
 def damage(m):
     with m.at([.55*550/1200,.55*402/1200,.0004]):
         for i in range(11):
@@ -169,7 +169,7 @@ def screens(m,f):
             v=ease(f,1660,1689)
             point=A([.246,.178]) + (1-u)*A([-.014,-.019])
             if f>=712 or f<623:point=mix([.245,.178],[.068,-.143],v)
-            pointer(m,*point,.00065*(1-.19*pulse(f,642,1.55)))
+            pointer(m,*point,(.00107 if f>=1650 else .00065)*(1-.19*pulse(f,642,1.55)))
     if play.cut[f]["id"]=="mouse":
         m.box([-.01,.795,.483],[.022,.006,.033],"eec4ad","cloth")
     if "G" in play.cut[f]["visible"] and f<1550:draw_paper(m,f)

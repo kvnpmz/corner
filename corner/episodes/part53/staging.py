@@ -32,6 +32,12 @@ def pose(k,f):
     if key=="escort" and k=="M":return duet.offer(p,f)
     if key in ("escort","wave") and k=="C":return duet.greeting(p,f)
     if key=="type":return duet.private(p,f)
+    if key=="check":
+        # Pick up the near corner. Keep both hands above the table as he sits down.
+        tuck=ease(f,1618,1644)
+        left=hands.spec([.547,1.194-.252*tuck,.399],[.84,-1,-.34],[.02,.14,1],[-1,.08,.08],"pinch")
+        reach=hands.spec([.095,1.062-.192*tuck,.336],[-1,-1,-.6],[-.34,-.23,1],[0,-1,0],"loose")
+        return hands.repose(p,{"L":left,"R":reach})
     if play.cut[f]["set"]=="room":
         if k=="G" and f<1550:return report(p,f)
         if k=="M" and not 623<=f<733:return feet(p)
@@ -57,11 +63,14 @@ def details(k,m,p):
         if k=="M":fittings.belt(m,p,1,pos=A([0.,0.,b.distance(f)]))
         else:duet.strap(m,p,b.distance(f))
     if k=="C" and play.cut[f]["set"]=="gate":duet.computer(m,p)
+    if play.cut[f]["id"]=="check":
+        with m.at(hands.grip(p,"L"),ry(52)@rz(-6)):
+            m.box([-.076,-.019,0],[.231,.353,.003],"eed9b4","grain")
+            for j in range(11):m.box([-.082,.056-j*.017,.002],[.129,.005,.001],"be978b","grain")
     if play.cut[f]["id"]=="type":
-        with m.at([.542,.917,.516],ry(75)@rz(2)):
-            m.box([0,0,0],[.231,.353,.003],"ffe5b6","paper")
-            from lettering import hang
-            hang(m,"log",.229,.352,[0,0,.002])
+        with m.at([.556,.914,.49],ry(44)@rz(-2)):
+            m.box([0,0,0],[.231,.353,.003],"eed9b4","grain")
+            for j in range(11):m.box([.006,.073-j*.017,.002],[.133,.006,.001],"be928b","grain")
 
 pink=dict(studio.LIGHTS["inside"],cool=(.57,.4,.6),warm=(.71,.31,.44),sun=(.1,.72,-.55))
 stage,prepare,draw=studio.scene(dict(room=ops.room,gate=outside.gate,hall=outside.hall,street=outside.street),light=dict(room=pink,street="evening",hall="night",gate=pink),car=car,moving=move,maps=ops.maps,paint="pink.glsl")
