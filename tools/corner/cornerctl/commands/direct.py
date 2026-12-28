@@ -6,7 +6,7 @@ import subprocess
 import time
 from textwrap import shorten
 
-from .. import resources, telemetry
+from .. import ownstage, resources, telemetry
 from ..config import Layout, TOOL_ROOT
 from ..contract import Result
 from ..errors import FailError, RefusedError, UsageError
@@ -281,7 +281,7 @@ def _stills(ctx, layout, args, words):
     return Result(cmd=NAME, episode=n, data=answer, artifacts=dict(sheet=where, rehearse=answer['sheet']), summary=[
         f"Sheet {where} {answer['size'][0]}x{answer['size'][1]}" + (' • nothing changed since that sheet' if answer['known'] else ''),
         f"{len(answer['frames'])} frames • " + shorten(', '.join(answer['shots']), 150),
-        *_rehearsal_notes(answer)], max_lines=26)
+        *_rehearsal_notes(answer), *ownstage.question(layout.next, n)], max_lines=28)
 
 
 def _rehearsal_notes(answer):

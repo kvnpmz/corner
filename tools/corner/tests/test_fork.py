@@ -106,6 +106,11 @@ class ForkTests(CornerTestCase):
             self.assertEqual(path.read_bytes(),contracts.install(name,18))
             self.assertEqual(bool(path.stat().st_mode&0o111),ex)
 
+    def test_a_new_film_hears_of_the_ready_made_stage_and_of_earlier_films(self):
+        text=self.run_cli('fork',18).stdout
+        self.assertIn('corner help "Drawing the scene". Choose the place, the colors and the light to fit this story.',text)
+        self.assertIn('corner reference find WORDS',text)
+
     def test_starting_a_film_leaves_the_shared_map_alone(self):
         shutil.copy(TOOLS.parents[1]/'corner/repo_map.py',self.project/'repo_map.py')
         shutil.copytree(TOOLS/'cornerctl',self.tmp/'tools/corner/cornerctl')

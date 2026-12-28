@@ -377,7 +377,7 @@ stage, prepare, draw = studio.scene(
 
 | Give it | What it does |
 |---|---|
-| `light` | `"day"`, `"street"` for a day between tall houses, `"evening"` for sunset and dusk, `"night"` or `"inside"`. Change one with `dict(studio.LIGHTS["evening"], haze=(.7, .4, .4, .3))`. `corner help studio.LIGHTS` shows what the numbers mean |
+| `light` | `"day"`, `"street"` for a day between tall houses, `"evening"` for sunset and dusk, `"night"` or `"inside"`. Better, start from one of them and make [a light for this story](#drawing-the-scene) |
 | `car` | `True` parks the pink coupe at the origin. For a drive, give a function of the frame that returns `dict(pos=(0, 0, d), controls=pink_coupe.Controls(travel=d))`. You can see through its windows. `omit=("glass_L",)` opens one and `glass=False` takes them all out |
 | `moving` | `moving(mesh, f)` draws anything else that moves, such as a door, traffic or passers-by |
 | `extra` | soft shadows for props and furniture, `extra=lambda f: [studio.shadow([0, .75, .1], (.16, .09))]`, with the bottom centre, the horizontal radii, and an optional strength and heading. They fall on floors and tabletops |
@@ -385,6 +385,26 @@ stage, prepare, draw = studio.scene(
 | `paint`, `values` | paint of your own, below |
 
 A prop shows in every set unless it has its own `"set"` in `cues.json`.
+
+**A light for this story.** The stage is the same in every film, so the place, the colors and the light have to make each film its own. Used as they are, the ready-made lights would give two films the same evening. In these two the same street looks like another film. They only show how far you can go, so mix your own:
+
+```python
+golden = dict(studio.LIGHTS["evening"], cool=(.50, .42, .42), warm=(.92, .58, .22), sky=(.96, .74, .44), haze=(.93, .66, .38, .6))
+misty = dict(studio.LIGHTS["day"], cool=(.60, .65, .70), warm=(.17, .16, .14), sky=(.66, .71, .75), haze=(.66, .71, .75, .75), far=(4, 38))
+stage, prepare, draw = studio.scene(street, light=misty, car=True)
+```
+
+`corner help studio.LIGHTS` prints the numbers of all five. Colors are red, green and blue from 0 to 1.
+
+| Number | What it does |
+|---|---|
+| `cool` | the light that falls on every surface, even in the shade |
+| `warm` | what the sun adds on surfaces that face it. On a bright day the two add up to a little over 1, and at night to about 0.75 |
+| `sun` | where the sun or the main lamp is, as a direction in x, y and z |
+| `sky` | the empty background |
+| `haze`, `far` | a color, and how much of it hides what is far away. If it has the color of the `sky`, distant houses fade into the sky. `far` gives the two distances in metres where that starts and where it is complete |
+| `car` | a tint for the pink coupe |
+| `street` | 1 lets the houses opposite shade the lower walls |
 
 **Paint of your own.** Draw the surface with `spec=60` or above and put its paint in a `.glsl` file beside `staging.py`. Hand everything else to `stagePaint`. An effect added after it, such as a flash, reaches the set, the car and the other faces, but not Marv's face or the clothes, which have their own light. `c` is the color, `n` the way the surface faces and `pos` where it is, and `-1` says that the color is finished:
 
@@ -400,7 +420,7 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
 
 Then `studio.scene(bank, paint="bank.glsl", values=lambda f: {"flash": float(f == when("moment.bang"))})`. `stageFar(c)` adds the haze, and `contactShade(pos)*carShade(pos)` the shadows.
 
-**Custom staging.** For what the ready-made stage can't do, such as a shallow lens, foam on the car or a window halfway down, write the functions below yourself. `corner inspect engine/ensemble/studio.py --symbol scene` shows how it does it. Keep the actor shader and its four uniforms. Marv's and Gus's faces and clothes are painted by `actors.glsl`, which sits with the pink coupe but is needed without it too. If the `episode` code doesn't send materials 10 to 29 to `seated`, they come out in glowing false colours. `artist` is 0 for Marv, 1 for Gus and from 2 for anyone else, which the ready-made stage counts in the order of `actors` in `cues.json`. `anchor` and `speech` place the light on the chest and shade the open mouth. `cabin` is 2 for people and 0 for the set.
+**Custom staging.** For what the ready-made stage can't do, such as a shallow lens, foam on the car or a window halfway down, write the functions below yourself. Say why in one line of `staging.py`, `OWN_STAGE = "the side window stands halfway down"`. Corner asks for it when you rehearse, and the answers decide what the ready-made stage learns next. `corner inspect engine/ensemble/studio.py --symbol scene` shows how it does it. Keep the actor shader and its four uniforms. Marv's and Gus's faces and clothes are painted by `actors.glsl`, which sits with the pink coupe but is needed without it too. If the `episode` code doesn't send materials 10 to 29 to `seated`, they come out in glowing false colours. `artist` is 0 for Marv, 1 for Gus and from 2 for anyone else, which the ready-made stage counts in the order of `actors` in `cues.json`. `anchor` and `speech` place the light on the chest and shade the open mouth. `cabin` is 2 for people and 0 for the set.
 
 The player builds the visible actors on several processor cores and hands them to `draw` as layers. Create the graphics context inside `stage`, never on import, and pass `readback` through to the last render.
 
@@ -629,7 +649,7 @@ After designing a face, check it in motion and in the film's own light, not only
 
 ## Places to copy from
 
-Released films keep their source in `../archive/corner/partN/`. Copy the part you need into your episode and adapt it. Never import from the archive, and expect to change names and light.
+Released films keep their source in `../archive/corner/partN/`. Copy the part you need into your episode and adapt it. Never import from the archive, and expect to change names and light. Films up to Part 52 draw the whole stage by hand, because the ready-made one came later. Take a set, a prop or an effect from them and leave the rest to `studio.scene`.
 
 Search before you build: `corner reference find "wanted poster"` names the file and the function behind it, for pieces from Part 37 on. The table covers older films.
 

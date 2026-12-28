@@ -21,6 +21,7 @@ An audit should cost much less than the films it looks at. The measurements were
 * **Earlier advice.** For each recommendation, say whether it is in place and what happened to the number it was meant to improve. It paid off only if that number moved and nothing else explains it.
 * **The film crew.** The next section.
 * **What the cards offer.** Read the `Worth copying` line on each card in the batch. Corner has checked that the places exist, but only you can tell whether the words are ones a later agent would type. Name the lines that need better words and any piece that's missing from them. If later films searched and still built the same thing again, say so.
+* **The ready-made stage.** `OWN_STAGE` in a film's `staging.py` says what the film needed that `studio.scene` couldn't do. A reason that comes up twice belongs in the engine. Say so too if films begin to look alike because they share a ready-made light or a place.
 * **New advice.** A few changes, ranked, each with its evidence, a saving you can defend and the effort. Say which ones make the film crew more capable and which only make production cheaper.
 
 ## The virtual film crew

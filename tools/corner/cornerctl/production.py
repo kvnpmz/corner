@@ -298,7 +298,7 @@ def upcoming(root, n):
     except (ValueError, OSError, KeyError, AttributeError, TypeError, RefusedError):
         return None, f"corner prepare {n} • after any new takes, audition and lock them first"
     if not (here / "staging.py").is_file():
-        return FILMMAKER, f"write episodes/part{n}/staging.py using DIRECTING.md, then preview one shot"
+        return FILMMAKER, f'write episodes/part{n}/staging.py with the ready-made stage, corner help "Drawing the scene", then rehearse one shot'
     early = layout.work / "early/night/workprint.mp4"
     if not early.is_file():
         return None, f"corner build {n} workprint"

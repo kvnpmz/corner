@@ -100,6 +100,8 @@ def claim(args,ctx):
         pending.unlink()
     summary=[f'{"Preview of" if args.dry_run else "Installed"} the {c.CURRENT} starter files in {rel}',
              f'Write {rel}/SCRIPT.md, staging.py and episode tests. Keep the story facts in {rel}/EPISODE.md.',
+             'Let the ready-made stage do the technical part of drawing: corner help "Drawing the scene". Choose the place, the colors and the light to fit this story.',
+             'Before you build something new, see whether an earlier film made it: corner reference find WORDS',
              'corner help "Script and voices" • corner help helpers lists staging calls • corner direct actions lists cues',
              'Let short calls finish in one tool call. Allow 240 s for builds or use --detach for independent work.',
              f'corner direct {n} takes waits for voices. RESULT running (exit 5) means rejoin with the same command.']
