@@ -171,13 +171,13 @@ def seat(m,t):
         m.box([0,y,0],[.411,.145 if y<-.1 else .077,.438],c,"cloth",3)
         for edge in [-1,1]:
             m.tube([[-.203,y+edge*.061,.22],[.204,y+edge*.061,.22]],.006,"dda051","cloth",6)
-    slide=ease(t,0,17)
+    slide=ease(t,-9,17)
     release=ease(t,27,38)
     bounce=pulse(t,19,3)
     plant(m,11*pulse(t,39,5)-4*pulse(t,46,4),1-release)
     # The belt folds around the pot. Its webbing has a pale stitching line.
     hook=A([.226,.002,-.026])
-    buckle=mix([-.27,.30,.245],hook,slide)+A([0,-.013*bounce,.186*np.sin(np.pi*slide)])
+    buckle=mix([-.27,.30,.205],hook,slide)+A([0,-.013*bounce,.079*np.sin(np.pi*slide)])
     path=[[-.36,.429,-.233],[-.335,.344,.028],mix([-.32,.351,.077],[-.119,.194,.101],slide),
           mix([-.283,.313,.188],[-.028,.147,.154],slide),mix([-.274,.304,.213],[.081,.093,.115],slide),buckle]
     for a,b in zip(path,path[1:]):
@@ -193,4 +193,4 @@ def seat(m,t):
         tip+=A([.186*release+.36*ease(t,38,48),.125*release, .026*release])
         w=hand(m,"G",tip,[-1,-.31,-.15],shape="hold")
         m.tube([w,w+[.123,.032,.017],w+[.33,.1,.019]],[.033,.054,.06],"a76143","grain",10,.7)
-        m.tube([w+[.016,0,0],w+[.068,.009,.011],w+[.35,.125,.015]],[.047,.058,.077],"fff9ee","cloth",12,.68,64)
+        m.tube([w+[.052,0,0],w+[.104,.009,.011],w+[.35,.092,.01]],[.039,.045,.051],"ece3d4","grain",12,.68,64)

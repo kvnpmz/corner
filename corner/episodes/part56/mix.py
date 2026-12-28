@@ -22,7 +22,11 @@ def process(e,x):
     if e["speaker"]=="M":
         if e["id"] in ("third","hang","visitor","busy","man","paris","rome","home"):
             y=twin(y,1872 if e["id"]=="third" else 1060)
-        else:y=phone(y)
+        else:
+            y=phone(y)
+            if e["id"]=="water":
+                # Keep the t release. Soften the long high-frequency tail that reads as a plural.
+                y*=np.interp(np.arange(len(y))/48000,[.841,.865,.911],[1.,.245,.057])
     elif e["id"] not in ("fern","terms","safe","under"):
         air=sound.filt(y,[2350,7400])
         # Spoken close and low. Keep the air in his consonants.

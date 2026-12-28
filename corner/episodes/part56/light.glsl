@@ -1,6 +1,10 @@
 uniform float lamp;
 uniform float room;
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
+    if(id==65) { c*=.84+.135*sin(pos.y*37.)+.175*n.x;
+        c+=vec3(.18,.102,.036)*(1.-smoothstep(0.,.14,abs(pos.x+.1)));
+        return -1;
+    }
     if(id==63) {c=mix(vec3(.052,.038,.071),vec3(1.52,1.24,.73),lamp);return -1;}
     if(id==62){
         c*=.55+.44*n.y+.2*n.x;
