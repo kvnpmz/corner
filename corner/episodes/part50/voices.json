@@ -1,0 +1,268 @@
+{
+  "voices": {},
+  "lines": {
+    "who": {
+      "at": 24,
+      "direction": "A detective interrupting a private moment",
+      "reads": [
+        "Who is she, Marv?",
+        "Who is she... Marv?"
+      ],
+      "pick": 0,
+      "why": "A single quick question interrupts the downbeat."
+    },
+    "followed": {
+      "gap": 6,
+      "direction": "A small reproach",
+      "reads": [
+        "You followed me.",
+        "You followed me?",
+        "You followed me!",
+        "You followed, me?",
+        "You followed me?!"
+      ],
+      "pick": 3,
+      "why": "The tiny separation before me keeps followed in the past tense on both passes over Skyline."
+    },
+    "dinner": {
+      "gap": 5,
+      "direction": "Each piece of evidence seems more damning",
+      "reads": [
+        "Dinner for two at Lorenzo's. A dozen roses. Champagne at Lookout Point.",
+        "Dinner for two at Lorenzo's, a dozen roses, champagne at Lookout Point.",
+        {
+          "delivery": "Dinner for two at Lorenzo's, a dozen roses, champagne at Lookout Point.",
+          "tag": "dinner-1",
+          "shorten": [
+            60,
+            73
+          ]
+        }
+      ],
+      "pick": 2,
+      "why": "Three equal clues with a shorter beat after the restaurant."
+    },
+    "agency": {
+      "gap": 5,
+      "direction": "The professional explanation",
+      "reads": [
+        "The agency thinks a foreign spy is seducing you.",
+        "The agency thinks a foreign spy... is seducing you."
+      ],
+      "pick": 0,
+      "why": "Keeps the accusation in one breath."
+    },
+    "spy": {
+      "gap": 4,
+      "direction": "Patient reassurance",
+      "reads": [
+        "There's no spy, Gus.",
+        "Gus, there's no spy.",
+        "Gus. There's no spy."
+      ],
+      "pick": 1,
+      "why": "Putting Gus first separates spy from the name."
+    },
+    "for": {
+      "gap": 3,
+      "direction": "He has a point",
+      "pick": 0,
+      "why": "Quick unadorned follow up after spy."
+    },
+    "anniversary": {
+      "gap": 5,
+      "direction": "Quietly pleased",
+      "pick": 0,
+      "why": "A quiet single breath leaves the word our exposed."
+    },
+    "whose": {
+      "gap": 5,
+      "direction": "Trying to get a name",
+      "reads": [
+        "Whose?",
+        "Whose anniversary?",
+        "Whose anniversary?"
+      ],
+      "pick": 2,
+      "why": "The full question is clear and repeats Marv’s word."
+    },
+    "mine": {
+      "gap": 4,
+      "direction": "It should be obvious",
+      "reads": [
+        "Mine.",
+        "Mine!"
+      ],
+      "pick": 0,
+      "why": "The short answer invites a second question."
+    },
+    "and": {
+      "gap": 6,
+      "direction": "Pins him down",
+      "reads": [
+        "You and who?",
+        "You... and who?"
+      ],
+      "pick": 0,
+      "why": "No hesitation this time."
+    },
+    "me": {
+      "gap": 9,
+      "direction": "Content and unembarrassed",
+      "pick": 0,
+      "why": "Just long enough to bring the glass across."
+    },
+    "how": {
+      "gap": 24,
+      "direction": "Accept the premise, carry on with the interview",
+      "reads": [
+        "How long have you two been together?",
+        "How long have you two... been together?"
+      ],
+      "pick": 0,
+      "why": "Gus has already taken the pause looking at the glasses."
+    },
+    "years": {
+      "gap": 6,
+      "direction": "Proud of the milestone",
+      "pick": 0,
+      "why": "Keeps today in the same pleased breath as two years."
+    },
+    "denise": {
+      "gap": 10,
+      "direction": "A detail just came back to him",
+      "pick": 0,
+      "why": "A direct follow up without emphasis on the name."
+    },
+    "said": {
+      "gap": 5,
+      "direction": "Remember every word, speak as himself",
+      "reads": [
+        "She said, \"If you love yourself so much, why don't you date yourself?\"",
+        "She said... if you love yourself so much, why don't you date yourself?"
+      ],
+      "pick": 0,
+      "why": "The lift in pitch makes the remembered question clear."
+    },
+    "did": {
+      "gap": 9,
+      "direction": "His question rises as he figures it out",
+      "reads": [
+        "And you did?",
+        "And... you did?",
+        "And you did?!"
+      ],
+      "pick": 1,
+      "why": "He gets the implication after And and goes up on did."
+    },
+    "best": {
+      "gap": 8,
+      "direction": "Grateful for the introduction",
+      "reads": [
+        "Best advice she ever gave me.",
+        "Best advice, she ever gave me.",
+        "Best advice... she ever gave me."
+      ],
+      "pick": 2,
+      "why": "A beat after advice lets the sh in she carry over Skyline."
+    },
+    "goon": {
+      "gap": 12,
+      "direction": "A clinical summary",
+      "reads": [
+        "So you drove up here to goon.",
+        "So... you drove up here to goon."
+      ],
+      "pick": 0,
+      "why": "Makes the deduction in one breath."
+    },
+    "tonight": {
+      "gap": 8,
+      "direction": "Gentle correction",
+      "pick": 0,
+      "why": "Simple, quiet refusal with room for the look after it."
+    },
+    "love": {
+      "gap": 16,
+      "direction": "Soft and intimate",
+      "reads": [
+        "Tonight we make love.",
+        "Tonight, we make love."
+      ],
+      "pick": 1,
+      "why": "The soft landing on love makes it tender."
+    },
+    "agents": {
+      "gap": 13,
+      "direction": "A final professional warning",
+      "reads": [
+        "There are six agents in those bushes.",
+        "There are six agents... in those bushes."
+      ],
+      "pick": 0,
+      "why": "Even cadence puts the number first and the bushes last."
+    },
+    "away": {
+      "gap": 5,
+      "direction": "A courtesy to the team",
+      "pick": 0,
+      "why": "A brisk practical reply before the turn."
+    },
+    "blue": {
+      "gap": 70,
+      "direction": "A solemn dedication",
+      "reads": [
+        "Roses are red, violets are blue.",
+        "Roses are red. Violets are blue."
+      ],
+      "pick": 0,
+      "why": "One line of verse in one breath with an audible comma."
+    },
+    "poem": {
+      "gap": 10,
+      "direction": "Sincere, easy landing",
+      "reads": [
+        "Nobody loves me like I do.",
+        "Nobody loves me... like I do."
+      ],
+      "pick": 0,
+      "why": "Keeps the rhyme in time with blue."
+    },
+    "down": {
+      "gap": 17,
+      "direction": "Break the news in two parts",
+      "reads": [
+        "Stand down. There's no woman.",
+        "Stand down... there's no woman.",
+        {
+          "delivery": "Stand down... there's no woman.",
+          "tag": "down-1",
+          "shorten": [
+            38,
+            82
+          ]
+        }
+      ],
+      "pick": 2,
+      "why": "The shorter pause keeps both sentences in one radio call."
+    },
+    "worse": {
+      "gap": 30,
+      "direction": "No consolation",
+      "reads": [
+        "No. It's worse.",
+        "No... it's worse.",
+        {
+          "delivery": "No... it's worse.",
+          "tag": "worse-1",
+          "shorten": [
+            25,
+            37
+          ]
+        }
+      ],
+      "pick": 2,
+      "why": "A half beat after No. The answer comes before Gus can soften it."
+    }
+  }
+}
