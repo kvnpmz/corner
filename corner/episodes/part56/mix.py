@@ -32,7 +32,7 @@ def process(e,x):
     return y*gaussian_filter1d(np.minimum(1.,limit/np.maximum(peak,.00001)),63)
 
 def levels(e):
-    return dict(db=-18.7 if e["id"] in ("lisbon","there","gun","twice","where","room") else -17.9,
+    return dict(db=-18.3 if e["id"] in ("lisbon","there","gun","twice","where","room") else -17.5,
                 pan=.075 if e["speaker"]=="M" else -.055,fade=.0018)
 
 def reflection(s,e,x):
@@ -72,8 +72,8 @@ def design(s):
     s.fx("room",db=-48)
     s.fx("traffic",db=-52,seconds=57.5)
     s.radio("audio/music/neon_drive.wav",0,"moment.off",db=-33.2,under=.82,heard="muffled",fade=.008,pan=.21)
-    s.radio("audio/music/neon_drive.wav","moment.on",db=-25.6,heard="muffled",under=1.,pan=.08,
-            then=[(1676,"near",-22.9,5),(1730,"full",-21.6,10)])
+    s.radio("audio/music/neon_drive.wav","moment.on",db=-28.4,heard="muffled",under=1.,pan=.08,
+            then=[(1676,"near",-25.7,5),(1730,"full",-24.4,10)])
     s.fx("latch",0,db=-33)
     wood(1,.53,213,-39)
     for f in [16,39,59,326,353,374,393,833,854,881,898,1578,1594,1610]:
@@ -105,3 +105,4 @@ def design(s):
     s.fx("click",1695,db=-29)
     s.fx("paper",1709,db=-34,seconds=.228)
     s.engine(1728,key=1718,leave=1737,db=-26.8)
+    s.stems["foley"]*=.80
