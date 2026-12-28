@@ -21,13 +21,13 @@ Champagne
 at Lookout Point.
 
 6
-00:00:09,467 --> 00:00:11,233
-The agency
-thinks a foreign
+00:00:09,467 --> 00:00:10,700
+The agency thinks
 
 7
-00:00:11,233 --> 00:00:12,900
-spy is seducing you.
+00:00:10,700 --> 00:00:12,900
+a foreign spy
+is seducing you.
 
 8
 00:00:12,900 --> 00:00:14,200
@@ -94,58 +94,61 @@ And
 you did?
 
 23
-00:00:33,167 --> 00:00:34,967
-Best advice she
-ever gave me.
+00:00:33,167 --> 00:00:34,000
+Best advice
 
 24
+00:00:34,000 --> 00:00:34,967
+she ever gave me.
+
+25
 00:00:35,233 --> 00:00:37,267
 So you drove
 up here to goon.
 
-25
+26
 00:00:37,400 --> 00:00:38,533
 Not tonight.
 
-26
+27
 00:00:38,800 --> 00:00:40,167
 Tonight we make love.
 
-27
+28
 00:00:40,433 --> 00:00:42,833
 There are six agents
 in those bushes.
 
-28
+29
 00:00:42,833 --> 00:00:44,567
 Then they'll want
 to look away.
 
-29
+30
 00:00:46,367 --> 00:00:47,533
 Roses are red,
 
-30
+31
 00:00:47,533 --> 00:00:48,500
 violets are blue.
 
-31
+32
 00:00:48,500 --> 00:00:50,133
 Nobody loves
 me like I do.
 
-32
+33
 00:00:50,433 --> 00:00:51,900
 Stand down.
 
-33
+34
 00:00:51,900 --> 00:00:53,100
 There's no woman.
 
-34
+35
 00:00:53,833 --> 00:00:54,833
 No.
 
-35
+36
 00:00:54,833 --> 00:00:55,967
 It's worse.
