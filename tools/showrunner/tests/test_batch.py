@@ -239,7 +239,19 @@ class Making(Case):
         self.assertIn('called out instead of contest', text)
 
     def test_no_more_chats_at_once_than_allowed(self):
-        self.world.fake(seconds=0.2, slow=dict(make=1.5))
+        self.assertEqual(self.side_by_side(), 2)
+
+    def test_a_whole_batch_is_made_side_by_side(self):
+        path = self.world.root / 'settings.toml'
+        path.write_text(path.read_text().replace('films_at_once = 2', 'films_at_once = 5'))
+        self.side_by_side()
+        for kind in ('write', 'plan', 'make'):
+            calls = self.world.calls(kind)
+            self.assertLess(max(c['began'] for c in calls), min(c['ended'] for c in calls), kind)
+
+    def side_by_side(self):
+        """Make four episodes and count the most chats that were at work in the same moment."""
+        self.world.fake(seconds=1.2)
         block = GOOD[GOOD.index('[part55]'):]
         kinds = ('contest', 'romance', 'small job', 'enemy loses')
         places = ('home', 'street', 'agency', 'coupe')
@@ -249,11 +261,8 @@ class Making(Case):
         self.ready('54-57', text, '0/4/0')
         runner.start(self.place, '54-57')
         self.finish('54-57')
-
-        def most(kind):
-            calls = self.world.calls(kind)
-            return max(sum(o['began'] <= c['began'] < o['ended'] for o in calls) for c in calls)
-        self.assertEqual((most('write'), most('plan'), most('make')), (1, 1, 2))
+        calls = self.world.calls()
+        return max(sum(o['began'] <= c['began'] < o['ended'] for o in calls) for c in calls)
 
     def test_the_brief_stays_the_same_once_the_batch_has_started(self):
         batch = self.ready()

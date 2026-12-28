@@ -22,7 +22,7 @@ You write one file, the plan of your batch. The program and the chats it starts 
 3. **Read.** Take in the brief and [WRITING.md](WRITING.md) from "The characters" through "Episode structure". `showrunner stories` lists every story told so far, one line each, and `showrunner film 37` tells you about a single film. That is all you need. Leave old scripts, past chats and the raw numbers alone.
 4. **Plan.** Fill in the plan file that prepare names, as described below. Then run `showrunner check 54-58`. It says what is missing, or accepts the plan and writes one page for the chats of each episode. If the owner asked to see the plan first, show them the directions and stop here.
 5. **Run.** `showrunner run 54-58` starts the work in the background. From now on the plan and the brief stay as they are.
-6. **Stay with it.** Repeat `showrunner watch 54-58` until the batch is no longer running. It comes back as soon as an episode moves on, or after nine minutes. If your tool can't wait that long, add `--minutes 2`. Films take one to two hours each, two at a time. Tell the owner briefly when a movie is ready.
+6. **Stay with it.** Repeat `showrunner watch 54-58` until the batch is no longer running. It comes back as soon as an episode moves on, or after nine minutes. If your tool can't wait that long, add `--minutes 2`. A film takes one to two hours, and up to five are made side by side. Tell the owner briefly when a movie is ready.
 7. **Report and stop.** Show the owner what `showrunner report 54-58` prints: every movie with its path, length and full SHA-256, what it tries out, and what went wrong. Add anything the owner should know. Then stop. Only the owner approves a film, as [the rules](CONTRACT.md) say.
 
 ## The plan

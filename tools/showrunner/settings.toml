@@ -6,7 +6,7 @@ variation = 20
 experiment = 10
 
 [batch]
-films_at_once = 2
+films_at_once = 5
 tries = 2
 film_hours = 3
 pause_minutes = 15

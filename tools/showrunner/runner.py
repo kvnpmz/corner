@@ -138,10 +138,9 @@ def settle(place, batch, part, job, code):
     mine.setdefault('tries', []).append(entry)
 
 
-def room(step, jobs):
-    """Whether another chat of this kind may start now."""
-    busy = sum(j['step'] == step for j in jobs.values())
-    return busy < (limits()['films_at_once'] if step == 'build' else 1)
+def room(jobs):
+    """Whether one more episode may be worked on now. Corner itself lets heavy work such as rendering take turns."""
+    return len(jobs) < limits()['films_at_once']
 
 
 def work(place, name):
@@ -171,7 +170,7 @@ def work(place, name):
                        if int(n) not in jobs and (s := stage(place, int(n), mine))]
             for _, part, step in sorted(waiting) if not stop else []:
                 mine = batch['episodes'][str(part)]
-                if not room(step, jobs) or mine.get('wait_until', 0) > time.time():
+                if not room(jobs) or mine.get('wait_until', 0) > time.time():
                     continue
                 if step == 'build' and (found := ready(place, part)):
                     mine['finished'] = dict(found, at=place.now().isoformat())
