@@ -9,7 +9,7 @@ from ..errors import RefusedError, UsageError
 from ..util import sha256_file
 
 NAME = 'reference'
-HELP = 'find what earlier films made and see released frames'
+HELP = 'find earlier designs and pieces, see frames'
 EXAMPLES = [
     ('corner reference find poster', 'which films made one, and where it is in their code'),
     ('corner reference find "no plans today"', 'compare mentions on film cards and locate source'),
