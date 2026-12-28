@@ -84,7 +84,7 @@ That was the
 3rd floorboard.
 
 21
-00:00:30,833 --> 00:00:32,800
+00:00:30,833 --> 00:00:32,433
 I can hear you twice.
 
 22
