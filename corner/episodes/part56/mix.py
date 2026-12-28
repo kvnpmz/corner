@@ -26,7 +26,7 @@ def process(e,x):
             y=phone(y)
             if e["id"]=="water":
                 # Keep the t release. Soften the long high-frequency tail that reads as a plural.
-                y*=np.interp(np.arange(len(y))/48000,[.841,.865,.911],[1.,.245,.057])
+                y*=np.interp(np.arange(len(y))/48000,[.833,.848,.877],[1.,.21,.035])
     elif e["id"] not in ("fern","terms","safe","under"):
         air=sound.filt(y,[2350,7400])
         # Spoken close and low. Keep the air in his consonants.

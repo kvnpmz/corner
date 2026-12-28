@@ -104,7 +104,7 @@ def details(k,m,p):
         fittings.belt(m,p,1,pos=A([0.,0.,b.distance(f)]))
         return
     with m.at(*cell(p,f)):prop.phone(m,f>=665)
-    if f>=643:
+    if f>=633:
         with m.at(p["S"],p["C"]):
             m.box([-.105,-.176,.137+.016*ease(f,643,664)],[.113,.117,.027],"d9cec7","grain",3,8)
             m.box([-.105,-.119,.152+.016*ease(f,643,664)],[.114,.008,.006],"ab9686","cloth",3,8)

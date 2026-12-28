@@ -171,7 +171,7 @@ def seat(m,t):
         m.box([0,y,0],[.411,.145 if y<-.1 else .077,.438],c,"cloth",3)
         for edge in [-1,1]:
             m.tube([[-.203,y+edge*.061,.22],[.204,y+edge*.061,.22]],.006,"dda051","cloth",6)
-    slide=ease(t,-9,17)
+    slide=ease(t,-15,17)
     release=ease(t,27,38)
     bounce=pulse(t,19,3)
     plant(m,11*pulse(t,39,5)-4*pulse(t,46,4),1-release)
@@ -189,8 +189,8 @@ def seat(m,t):
     m.box(hook+[0,.008,.031],[.043,.042,.01],"fa3927","metal",3,64)
     m.box(buckle+[0,.034,0],[.049,.041,.028],"c7b99e","metal")
     if t<49:
-        tip=mix(buckle+[.013,.046,.032],[-.049,.161,.165],ease(t,18,26))
-        tip+=A([.186*release+.36*ease(t,38,48),.125*release, .026*release])
-        w=hand(m,"G",tip,[-1,-.31,-.15],shape="hold")
-        m.tube([w,w+[.123,.032,.017],w+[.33,.1,.019]],[.033,.054,.06],"a76143","grain",10,.7)
-        m.tube([w+[.052,0,0],w+[.104,.009,.011],w+[.35,.092,.01]],[.039,.045,.051],"ece3d4","grain",12,.68,64)
+        tip=mix(buckle+[.013,.046,.032],[.059,.141,.171],ease(t,18,26))
+        tip+=A([.061*release+.36*ease(t,38,48),.147*release, .026*release])
+        w=hand(m,"G",tip,[-1,-.31,-.15],shape="pinch",palm=[.18,-.7,-.81])
+        m.tube([w,w+[.048,.006,.005],w+[.076,.014,.009]],[.031,.035,.036],"a76143","grain",10,.7)
+        m.tube([w+[.046,.006,.005],w+[.104,.019,.011],w+[.35,.074,.028]],[.041,.052,.06],"f4eee8","grain",12,.68,64)
