@@ -52,7 +52,7 @@ def design(s):
     s.add("atmosphere",.33*np.sin(T*119.4*t)+sound.air(rng,len(t),177,556),db=-53)
     pop(0,-28)
     for f in CHANGE:pop(f+6 if f==899 else f,-35 if f<1100 else -27)
-    for at,level in [(96,-41),(440,-38),(453,-40),(493,-40),(752,-32),(1617,-36),(1694,-34)]:
+    for at,level in [(96,-41),(440,-43),(453,-40),(493,-40),(757,-35),(1617,-36),(1694,-34)]:
         s.fx("paper",at,db=level,seconds=.427,pan=-.125)
     s.fx("click",638,db=-27)
     s.fx("click",641,db=-34)
@@ -69,8 +69,12 @@ def design(s):
     hit(925,1054,-31)
     for j in range(8):
         at=932+j*4
-        s.fx("latch",at-2,db=-27-j*1.84-(6 if j>=2 else 0),pan=-.19+.05*j)
-        hit(at,137+j*7,-30-1.5*j-(5 if j>=2 else 0))
+        # The third bolt is exactly under Gus's quiet “It”. Let the first
+        # two sell the lock and hear the others recede down the corridor.
+        dip=(0,1,24,10,8,8,8,8)[j]
+        s.fx("latch",at-2,db=-27-j*1.84-dip,pan=-.19+.05*j,
+             seconds=.13 if j==1 else .22)
+        hit(at,137+j*7,-30-1.5*j-dip)
     s.fx("latch",1191,db=-28)
     creak(1196,327,-35)
     s.fx("cloth",1218,db=-40)
