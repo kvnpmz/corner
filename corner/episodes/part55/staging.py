@@ -129,7 +129,7 @@ PROPS=dict(bucket=pail,cream=cream,gun=marv_pistol.prop(1250,flash=1.68))
 light=dict(studio.LIGHTS['inside'],cool=(.55,.59,.72),warm=(.73,.57,.36),sun=(-.54,.78,.65),
            haze=(.21,.31,.42,.78),far=(3.,13.))
 def lights(f):
-    return dict(lamp=(e(f,935,946)-e(f,976,991)),hit=float(f==1250),stamp=e(f,526,548))
+    return dict(lamp=(e(f,949,957)-e(f,976,991)),hit=float(f==1250),stamp=e(f,526,548))
 
 
 stage,prepare,draw=studio.scene({k:lambda k=k:pit.garage(k) for k in ('bay','visitors','door','lane','row','ramp')},
