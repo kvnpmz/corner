@@ -97,11 +97,11 @@ def design(s):
     hit(bump,117,-29,.043,.69,.04)
     hit(bump,801,-34,.019)
     clink(bump+17,-38)
-    hit(bump+29,1143,-35.5,.016,.64)
+    hit(bump+29,1143,-37.7,.016,.64)
     hit(bump+40,236,-31,.029,.91)
     clink(bump+40,-36)
     honk=horn()
-    for home,levels in [(bump,[-26.6,-27.2]),(day,[-24.8,-26.1,-27.8])]:
+    for home,levels in [(bump,[-28.7,-29.1]),(day,[-27.9,-29.0,-30.8])]:
         for i,db in enumerate(levels):
             f=home+i*24
             s.add('foley',honk,frame=f,db=db,pan=.06,fade=.001)
