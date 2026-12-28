@@ -202,7 +202,7 @@
     },
     {
       "id": "hole",
-      "at": 714,
+      "at": 713,
       "visible": [],
       "camera": "x",
       "set": "room"
@@ -248,21 +248,21 @@
     },
     {
       "id": "reader",
-      "at": 924,
+      "at": 922,
       "visible": [],
       "camera": "badge",
       "set": "gate"
     },
     {
       "id": "bolts",
-      "at": 943,
+      "at": 936,
       "visible": [],
       "camera": "hall",
       "set": "hall"
     },
     {
       "id": "unlock",
-      "at": 966,
+      "at": 961,
       "visible": [
         "G"
       ],
@@ -646,7 +646,7 @@
         "to": "pistol",
         "grip": "pistol",
         "rise": 18,
-        "until": 712,
+        "until": 718,
         "fall": 15,
         "arc": 0.137
       }
@@ -661,7 +661,7 @@
         "to": "pistol",
         "grip": "brace",
         "rise": 13,
-        "until": 712,
+        "until": 718,
         "fall": 14,
         "arc": 0.118,
         "wrist": [-0.17,-0.044,-0.083]
@@ -1185,7 +1185,7 @@
     "three": 315,
     "two": 768,
     "one": 899,
-    "green": 928,
+    "green": 925,
     "here": 1167,
     "click": 638,
     "bang": 709,

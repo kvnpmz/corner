@@ -32,7 +32,7 @@ def gate():
     return m
 
 def latch(m,i,f):
-    u=ease(f,934+i*4,939+i*4)
+    u=ease(f,928+i*4,933+i*4)
     x=-.813 if not i else -.87
     z=.47-1.31*i
     m.box([x,1.053,z],[.364,.193,.118],PANEL,"metal")
@@ -52,7 +52,7 @@ def gate_move(m,f):
             m.box([-.574,y,.059],[.914,.737,.015],"5b445c","metal")
         m.box([-.94,1.052,.105],[.075,.144,.088],"ada2a4","metal")
         m.box([-.849,1.071,.153],[.235,.034,.041],"c7b385","metal")
-    green=f>=928
+    green=f>=925
     m.box([-.814,1.325,.524],[.156,.135,.005],"42ec87" if green else "f53049",spec=-1)
     m.box([-.814,1.302,.532],[.068,.047,.005],"251b30",spec=-1)
     p=[[-.849+.035-.029*np.cos(t)+(.051 if green else 0),1.327+.041*np.sin(t),.533] for t in np.linspace(0,np.pi,11)]
