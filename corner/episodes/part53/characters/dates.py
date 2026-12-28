@@ -54,7 +54,8 @@ def dress(m,man,p):
     def hoop(o,r,w,h):
         return o+np.stack([w*np.sin(a),a*0,h*np.cos(a)],1)@r.T
     mid=mix(hip,S,.52)+C@[0,0,.024]
-    m.rings(A([hoop(hip-R["root"]@[0,.131,0],R["root"],.23,.167),
+    stride=min(1.,abs(P["lowerleg01.L"][2]-P["lowerleg01.R"][2])/.31) if 1344<=p["frame"]<=1408 else 0.
+    m.rings(A([hoop(hip-R["root"]@[0,.131-.022*stride,-.019*stride],R["root"],.23+.02*stride,.167+.044*stride),
                hoop(hip,R["root"],.204,.166),hoop(mid,C,.163,.134),
                hoop(S+C@[0,-.127,.046],C,.192,.126),hoop(S+C@[0,-.026,.049],C,.21,.113),
                hoop(S+C@[0,.035,.041],C,.158,.099),hoop(S+C@[0,.049,.036],C,.07,.072)]),
