@@ -6,7 +6,7 @@ import footsteps
 from blocking import BANG,DOWN
 from directions import when
 
-GAIN=.25
+GAIN=.85
 R=48000
 tau=2*np.pi
 
@@ -19,7 +19,7 @@ def process(event,x):
 
 def levels(event):
     return dict(pan={'M':-.045,'G':.045,'O':.085}[event['speaker']],
-                db=-19.1 if event['id']=='done' else -18.)
+                db=-18.9 if event['id']=='done' else -17.65)
 
 def reflection(session,event,x):
     if event['id']=='done':
@@ -58,9 +58,9 @@ def design(s):
     t=sound.clock(BANG/30)
     phase=tau*np.cumsum(796+256*np.sin(tau*1.24*t-.92))/R
     wail=np.tanh(1.34*np.sin(phase)+.29*np.sin(phase*2)+.19*np.sin(phase*3))
-    s.add('foley',wail*(1+.21*np.sin(9*t)),db=-22,fade=.009,pan=.119)
+    s.add('foley',wail*(1+.21*np.sin(9*t)),db=-26.6,fade=.009,pan=.119)
     shot=sound.raw(marv_pistol.SOUND)[30*1600:57*1600].copy()
-    s.add('foley',shot,frame=BANG-1,db=-21.4,pan=-.018,fade=.003)
+    s.add('foley',shot,frame=BANG-1,db=-25.7,pan=-.018,fade=.003)
     s.add('atmosphere',sound.filt(shot,[133,2570]),frame=BANG+1,db=-34,pan=.21)
     hit(BANG+1,1658,-30,.081,.4,.17)
     for j in range(18):
@@ -77,7 +77,7 @@ def design(s):
     radio=sound.filt(track,[155,5270])
     level=np.interp(np.arange(len(track))/1600+BANG,
              [BANG,BANG+5,when('line.done.start')-9,when('line.done.start')-1,door,door+12,bump-9,bump+34,bump+48,day],
-             [-30,-22,-22,-36,-36,-33,-33,-37,-33,-33])
+             [-32,-26,-26,-37,-37,-34,-34,-38,-34,-34])
     radio=sound.norm(radio,0)*10**(level/20)
     s.add('music',radio,frame=BANG,db=20*np.log10(radio.std()),fade=.005,pan=-.12)
     # Latch, hinge, soles and webbing in the corridor.
@@ -101,7 +101,7 @@ def design(s):
     hit(bump+40,236,-31,.029,.91)
     clink(bump+40,-36)
     honk=horn()
-    for home,levels in [(bump,[-21.3,-22]),(day,[-18.6,-20.8,-22.5])]:
+    for home,levels in [(bump,[-26.6,-27.2]),(day,[-24.8,-26.1,-27.8])]:
         for i,db in enumerate(levels):
             f=home+i*24
             s.add('foley',honk,frame=f,db=db,pan=.06,fade=.001)
