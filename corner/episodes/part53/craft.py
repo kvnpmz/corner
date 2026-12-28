@@ -2,6 +2,7 @@
 from characters import dates
 from pink_coupe.cabin import FLOOR as ROAD
 CAST={"C":dates,"F":dates}
+SILENCE=[("dialogue","line.date.end",None)]
 HIDDEN={"desk":"Seated in profile beyond the mouse and his raised shoes.","log":"Over his shoulder, only the paper and fingertip matter.",
         "mouse":"Marv's finger and mouse in extreme closeup.",
         "draw":"The gun and his eyes are in profile.",
@@ -21,7 +22,14 @@ def check(play):
     from directions import when
     cast={e["speaker"] for e in play.events}
     lines={e["id"]:e["text"] for e in play.events}
-    assert cast=={"G","M"} and lines["know"]==lines["echo"]=="She has to know it's me."
+    assert cast=={"G","M"}
+    assert lines["trust"]=="It's called trust, Gus."
+    assert when("line.password.end")<when("line.trust.start")<when("line.trust.end")<=when("line.meet.start")
+    assert [(e["speaker"],e["id"],e["text"]) for e in play.events[-3:]]==[
+        ("G","hacker","That's the hacker."),
+        ("M","fate","You call her a hacker. I call it fate."),
+        ("M","date","First time gooning ever got me a date.")]
+    assert when("line.fate.end")<when("line.date.start")<when("line.date.end")<when("moment.shut")
     assert [b.profile(f) for f in (0,*b.CHANGE)]==list("4321HF")
     assert all(b.profile(f)=="3" for f in range(623,733))
     assert when("line.nobody.end")<when("moment.here")<when("shot.wave.start")
@@ -49,11 +57,12 @@ def check(play):
         elbow=.42*p["P"]["wrist.L"]+.58*p["P"]["lowerarm01.L"]
         assert np.linalg.norm(hands.grip(q,"R")-elbow)<.09
     assert b.door(1434)>54 and b.door(1478)==0
-    assert b.KEYS[0]<when("line.echo.start")<b.KEYS[-1]
+    assert when("line.date.end")<when("moment.olga")<when("shot.type.start")<b.KEYS[0]
+    assert len(b.KEYS)==8 and b.KEYS[0]==when("moment.first") and b.KEYS[-1]==when("moment.last")
     for f in b.KEYS:
         x,y,z=hands.grip(play.pose("G",f),"R",[2])
         assert .068<x<.41 and abs(y-.785)<.005 and .399<z<.539
-    assert 0<=play.N-when("line.echo.end")<=4
+    assert play.N-b.KEYS[-1]==13
 
 def check_stems(events,stems):
     import numpy as np

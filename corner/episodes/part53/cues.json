@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "In Your Area",
-  "end": "line.echo.end+3",
+  "end": "moment.last+13",
   "actors": {
     "M": {
       "sit": [0.34,0,-14],
@@ -540,7 +540,7 @@
       }
     ],
     [
-      "a_me",
+      "a_trust",
       "M",
       "nod",
       429,
@@ -1190,7 +1190,8 @@
     "shut": 1478,
     "launch": 1495,
     "olga": 1550,
-    "first": 1706
+    "first": 1706,
+    "last": 1765
   },
   "props": {
     "pistol": {
@@ -1210,6 +1211,14 @@
     "meet": [
       "You clicked \"Meet now\"",
       "11 times."
+    ],
+    "fate": [
+      "You call her a hacker.",
+      "I call it fate."
+    ],
+    "date": [
+      "First time gooning",
+      "ever got me a date."
     ]
   }
 }

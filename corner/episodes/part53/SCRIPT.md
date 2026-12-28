@@ -16,7 +16,7 @@ INT. WAR ROOM. Every screen offers the same date. A hole through the X on Marv's
 
 **G / password** You gave it your password?
 
-**M / know** She has to know it's me.
+**M / trust** It's called trust, Gus.
 
 Gus follows the list with his finger.
 
@@ -48,8 +48,12 @@ SVETLANA IS HERE. Through the door comes the red coat from the portrait, carryin
 
 **G / hacker** That's the hacker.
 
-**M / home** She could've done that from home, Gus.
+**M / fate** You call her a hacker. I call it fate.
 
-She takes his arm. Gus watches them go. Marv holds the door of the pink coupe. Skyline plays as they drive off. Back inside, Olga in blue is 2 miles away. Gus checks the door, takes Marv's seat and steers the cursor away from the damaged X. His first keystroke lights up the wall.
+She takes his arm.
 
-**G / echo** She has to know it's me.
+**M / date** First time gooning ever got me a date.
+
+Gus watches them go. Marv holds the door of the pink coupe. Skyline plays as they drive off.
+
+Back inside, Olga in blue is 2 miles away. Gus checks the door, takes Marv's seat and steers the cursor away from the damaged X. Without a word he types his password. Eight dots fill the box above his head.

@@ -62,19 +62,19 @@
       "pick": 0,
       "why": "Clearer attack on you"
     },
-    "know": {
-      "gap": 9,
-      "direction": "Indulging the question",
+    "trust": {
+      "gap": 7,
+      "direction": "A patient lesson in relationships",
       "reads": [
-        "She has to know it's me.",
-        "She has to know it's me!",
-        "She has to know, it's me."
+        "It's called trust, Gus.",
+        "It's called trust. Gus.",
+        "It's called trust Gus."
       ],
-      "pick": 0,
-      "why": "Listener hears the level ending to echo later"
+      "pick": 1,
+      "why": "A beat after trust lets him address Gus like a patient teacher."
     },
     "meet": {
-      "gap": 12,
+      "at": 450,
       "direction": "Picks out the one detail that bothers him",
       "reads": [
         "You clicked meet now eleven times.",
@@ -176,27 +176,36 @@
       "pick": 0,
       "why": "Shorter, quieter recognition"
     },
-    "home": {
-      "gap": 13,
-      "direction": "The house call is the part that matters",
+    "fate": {
+      "gap": 7,
+      "direction": "Correct Gus on hacker, then look at her for fate",
       "reads": [
-        "She could've done that from home, Gus.",
-        "She could have done that from home, Gus.",
-        "She could've done that from home. Gus."
+        "You call her a hacker. I call it fate.",
+        "You call her a hacker, I call it fate.",
+        "You call her a hacker? I call it fate.",
+        "You call her a hacker. I call it fate.",
+        "You call her a hacker. I call it fate!",
+        "You call her a hacker, I call it fate.",
+        "You call her a hacker. I call it fate.",
+        {
+          "tag": "fate-4",
+          "delivery": "You call her a hacker. I call it fate!",
+          "shorten": [29, 39]
+        }
       ],
-      "pick": 1,
-      "why": "Clear Gus, no pause separating the name"
+      "pick": 7,
+      "why": "Take 4 has a distinct t on fate. A shorter pause after hacker keeps the turn to Svetlana and leaves the last beat for date."
     },
-    "echo": {
-      "direction": "Quietly talking himself through it",
+    "date": {
+      "gap": 5,
+      "direction": "Quiet satisfaction at the unexpected return on his time",
       "reads": [
-        "She has to know it's me.",
-        "She has to know it's me!",
-        "She has to know, it's me."
+        "First time gooning ever got me a date.",
+        "First time gooning ever got me a date!",
+        "First time gooning, ever got me a date."
       ],
       "pick": 0,
-      "why": "Under his breath, no lifted ending, matches Marv",
-      "at": 1724
+      "why": "One low, continuous breath through gooning to the clear stop on date."
     }
   }
 }

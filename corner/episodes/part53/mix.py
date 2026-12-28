@@ -9,7 +9,7 @@ GAIN=.45
 T=2*np.pi
 
 def levels(e):
-    return dict(db=-17.4 if e["id"] in ("twice","echo") else -17.86,
+    return dict(db=-17.4 if e["id"]=="twice" else -17.86,
                 pan=.044 if e["speaker"]=="M" else -.044,fade=.0018)
 
 def process(e,x):
@@ -94,7 +94,8 @@ def design(s):
     hit(1646,93,-28)
     s.fx("click",1691,db=-30)
     for j,f in enumerate(KEYS):
-        db=-28.6 if j<3 else -35.7
+        # The taps are Gus's whole answer. No voice to duck under.
+        db=-28.6
         hit(f,272+(j*109)%127,db,.07)
         s.fx("click",f,db=db-3,pan=.068)
         s.fx("click",f+1,db=db-9,pan=.057)
