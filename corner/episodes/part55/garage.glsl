@@ -1,3 +1,6 @@
+uniform float hit;
+uniform float lamp;
+uniform float stamp;
 int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc){
     if(id>=60){
         float edge=1.-abs(dot(n,v));
@@ -11,7 +14,12 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc){
     int mat=stagePaint(id,c,n,v,loc);
     if(cabin==2 && id==11){
         c*=artist==1?vec3(1.16,1.16,1.12):vec3(1.38,1.34,1.28);
-        if(artist==3)c*=vec3(1.22,1.28,1.32);
+        if(artist==3) {
+            c*=vec3(1.15,1.19,1.24);
+            if(time>53.) c=mix(c,vec3(dot(c, vec3(.27,.53,.2)))*1.76,.55);
+            vec2 spot=vec2(.047-.069*smoothstep(31.56,32.47,time),1.298);
+            c+=lamp*vec3(.909,.811,.48)*zone(pos.xy,spot,vec2(.044,.04))*smoothstep(.15,.207,pos.z);
+        }
     }
     if(id==30){
         float halo=exp(-1.6*pow(abs(pos.y-1.86),2.));
@@ -20,5 +28,14 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc){
             c+=.064*zone(pos.xz,vec2(-.56,.56),vec2(3.4,3.8))*vec3(1.,.72,.43);
         }
     }
+    if(id==40) {
+        c*=1.-.47*zone(pos.xz,vec2(.443,-.154),vec2(.142,.148))*stamp;
+        c*=1.-.39*zone(pos.xz,vec2(-.127,.018),vec2(.24,.194))*(1.-smoothstep(40.,40.63,time));
+    }
+    if(id==30 && pos.y>.023){
+        float pool=pow(max(.0,.5+.5*sin(2.28*pos.x+.5*pos.z-1.26)),4.);
+        c+=.082*vec3(.69,.92,1.)*pool*max(0.,n.z);
+    }
+    if(hit>0.)c+=hit*vec3(1.,.55,.097)*.108/(.13+dot(pos-vec3(-1.403,1.531,3.759),pos-vec3(-1.403,1.531,3.759)));
     return mat;
 }

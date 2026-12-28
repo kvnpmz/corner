@@ -49,7 +49,7 @@ def shell(place):
     m.box([0,-.08,0],[26,.16,25],'66616b','plaster',.4)
     for i in range(-4,5):
         x=i*2.76
-        m.box([x,.001,-1],[.07,.002,16],'cdb78d','plaster',1)
+        if place!='ramp':m.box([x,.001,-1],[.07,.002,16],'cdb78d','plaster',1)
         m.box([x,3.65,0],[.24,.36,24],COLD,'plaster')
         for z in (-5.4,.65,7.45):
             m.box([x+1.17,3.45,z],[1.91,.14,.35],TRIM,'metal')
@@ -57,7 +57,7 @@ def shell(place):
                 m.box([x+1.17,3.36,z+dz],[1.79,.052,.061],'ffefce','grain',spec=-1)
         if i%2 and place!='ramp': 
             for z in (-4.68,5.98):pillar(m,x,z)
-    for z in [-5.19,4.96,-2.95]:
+    for z in ([] if place=="ramp" else [-5.19,4.96,-2.95]):
         m.box([0,.002,z],[22,.002,.058],'ddaa6e','plaster',.88)
     m.box([0,3.97,0],[26,.42,25],'253442','plaster')
     for s in (-1,1):
@@ -160,6 +160,20 @@ def garage(place):
     m=shell(place)
     if place in ('door','lane'):
         vault(m)
+    if place=='ramp':
+        # The run leads from the level parking deck up the ramp to the next floor.
+        for s in (-1,1):
+            m.box([s*1.34,.002,.43],[.075,.003,15],BRASS,'plaster')
+            for z in (1.28,3.03,4.78,6.53):
+                m.quad([[0,.004,z],[s*.67,.004,z-.44],[s*.67,.004,z-.214],[0,.004,z+.226]],IVORY,'plaster')
+        m.box([-2,.32,2.3],[.24,.64,13.24],COLD,'plaster')
+        m.box([-2,.48,2.3],[.25,.092,13.24],BRASS,'plaster')
+        for z in range(-3,9,2):
+            m.tube([[-2,.64,z],[-2,1.125,z]],.038,TRIM,'metal',7)
+            for u in (0,.32,.64):
+                m.tube([[-1.855,.134,z+u],[-1.855,.397,z+u+.15]],.054,BRASS,'plaster',5)
+        for y,col in [(.833,IRON),(1.125,BRASS)]:
+            m.tube([[-2,y,-3.43],[-2,y,8.49]],.034,col,'metal',8)
     if place=='visitors':
         m.lathe([0,0,0],[(0,.245),(.045,.245),(.068,.048),(.36,.045),(.37,.246),(.434,.255),(.434,0)],'673433','elm',18)
     return m

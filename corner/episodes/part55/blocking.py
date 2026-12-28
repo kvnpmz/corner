@@ -25,19 +25,25 @@ def prop(name,f):
 
 
 def lift(k,f,p):
-    # Predict the contact from the actual forearm, so it follows the same arc both ways.
+    """The referee grasps the forearm, one cuff down from the wrist."""
     import play
-    up=e(f,1709,1740)+.052*pulse(f,1738,5)
+    up=e(f,1709,1740)+.04*pulse(f,1738,5)
     wait=e(f,1688,1706)
-    w=keys(f,[(1687,-.03,1.028,.52),(1706,-.085,1.165,.575),(1717,-.109,1.34,.59),(1739,-.043,1.935,.467),(1748,-.042,1.912,.46)])
+    w=keys(f,[(1687,.012,1.007,.558),(1706,-.011,1.278,.7),(1715,-.029,1.39,.729),(1739,-.043,1.935,.467),(1748,-.042,1.913,.46)])
     if k=='G':
-        arm=hands.spec(w,[-1,-.55,-.23],[-.18,.48+up*.53,.79-.64*up],[1,.09,-.32],'fist')
+        arm=hands.spec(w,[-1,-1.66,-.14],[-.18,.53+up*.53,.8-.65*up],[.29,.19,-1],'fist')
         return hands.repose(p,{'R':arm})
     g=play.pose('G',f)
     hand=g['P']['wrist.R']
-    band=hand+.195*(g['P']['lowerarm01.R']-hand)
-    arm=hands.spec(band+[-.067,.009,-.048],[-.88,-.68,.28],[.05,.17,1],[1,-.13,-.03],'cup')
-    return hands.repose(p,{'L':hands.blend(hands.hang(p,1),(wait,arm,[.015,.023,.04]))})
+    down=norm(g['P']['lowerarm01.R']-hand)
+    side=norm(A([1.,0,0])-down*down[0])
+    fore=np.cross(down,side)
+    rot=np.stack([side,-down,fore],1)
+    band=hand+.076*down
+    arm=hands.spec(band+rot@[-.059,.01,-.059],[-.89,-.87,.17],
+                   rot@[.05,.17,1],rot@[1,-.13,-.03],'cup')
+    return hands.repose(p,{'L':hands.blend(hands.hang(p,1),(wait,arm,[.016,.03,.04]))})
+
 
 PIN=A([-1.42,1.68,.35])
 GRIP=A([-.163,.055,.030])
@@ -54,8 +60,8 @@ def barrel(f):
     bore=A(marv_pistol.MUZZLE)-GRIP
     az=np.degrees(np.arctan2(-delta[2],delta[0])+np.arcsin(bore[2]/np.linalg.norm(delta[[0,2]])))
     elev=np.degrees(np.arctan2(delta[1],(ry(az).T@delta)[0])-np.arcsin(bore[1]/np.sqrt(delta@delta-bore[2]**2)))
-    r=ry(az)@rz(elev-84*(1-arm)+16*kick)
-    w=mix([-1.118,.995,4.412],wrist,arm)-.049*kick*r[:,0]+[.082*np.sin(np.pi*arm),0,0]
+    r=ry(az)@rz(elev-84*(1-arm**1.7)+16*kick)
+    w=mix([-1.118,.995,4.412],wrist,arm)-.049*kick*r[:,0]+[.082*np.sin(np.pi*arm),.177*np.sin(np.pi*arm**.6),.113*np.sin(np.pi*arm)]
     return w-r@GRIP,r
 
 
@@ -107,12 +113,12 @@ def move(k,f,p):
         if 767<=f<855:
             gesture(p,f,'L',e(f,767,800)-e(f,820,840),[.276,.043,.47],[-.08,.14,1],[-1,-.4,.0],'point',arc=[.118,.04,.16])
         if 1055<=f<1128:
-            y=.788+.087*(1-pulse(f,1088,3.4)-pulse(f,1101,3.6))
-            goal=hands.touching('R',[-.525,y,-.01],[-1,-.47,-.08],[-.54,-.32,.65],[0,-1,-.19],'flat','fingers')
+            y=.791+.087*(1-pulse(f,1088,3.4)-pulse(f,1101,3.6))
+            goal=hands.touching('R',[-.49,y,-.03],[-1,-.47,-.08],[-.54,-.32,.65],[0,-1,-.19],'flat','fingers')
             return hands.repose(p,{'R':hands.blend(hands.thigh(p,-1),(e(f,1058,1082)-e(f,1106,1126),goal,[-.08,.09,.025]))})
         if 1221<=f<=1281:return aim(p,f)
         if 870<=f<=956:return wave(p,f,'L',886)
-    if k=='D' and 810<=f<=932:return wave(p,f,'R',841)
+    if k=='D' and 810<=f<=932:return wave(p,f,'R',855)
     if k=='R' and f>=1620:
         for side,s in [('L',1),('R',-1)]:
             run=np.sin((f-1624)*.567)*s

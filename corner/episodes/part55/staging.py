@@ -90,9 +90,34 @@ def pose(k,f):
     return b.move(k,f,p)
 
 
+def extra(f):
+    place=play.cut[f]['set']
+    if place=='visitors' and f>=919:
+        for a in [[-.744,0,.25],[.723,0,.328],[0,0,0],[-.34,0,.44]]:
+            yield studio.shadow(a,(.29,.226),.65)
+    if place=='ramp':
+        for i,at,phase in extras.positions(f):
+            for side in [-1,1]:
+                pos=at+[side*.126,0,.074]+extras.step(phase,side)
+                yield studio.shadow(pos,(.123,.21),.69)
+            yield studio.shadow(at,(.274,.33),.33)
+    if place=='door' and f>=1687:
+        for side in [-1,1]:
+            yield studio.shadow([side*.938,0,.486],(.269,.203),.63)
+
+
+def holster(m):
+    with m.at([-1.15,.699,4.35]):
+        m.box([-.065,.176,.06],[.11,.091,.123],'382125','elm')
+        m.lathe([0,0,0],[(0,.039,.056),(.04,.061,.09),(.163,.072,.131),(.215,.073,.146),(.22,.06,.128),(.033,.04,.066)],'603330','elm',14,.5,62,power=.52)
+        m.lathe([0,0,0],[(.173,.073,.135),(.202,.074,.144)],'9c6040','elm',14,.49,62,power=.52)
+        m.ball([.073,.19,-.044],.015,'e4ac51','metal',8,spec=60)
+
+
 def moving(m,f):
     place=play.cut[f]['set']
     if place in ('door','lane'): pit.vault_motion(m,f)
+    if place=='lane':holster(m)
     if place=='row':extras.line(m,f)
     if place=='ramp':extras.chase(m,f)
     if place=='door' and f>=1687:extras.cheer(m,f)
@@ -100,9 +125,13 @@ def moving(m,f):
         extras.exam(m,f)
         with m.at([-.34,0,.44]): pail(m,f,True)
 
-PROPS=dict(bucket=pail,cream=cream,gun=marv_pistol.prop(1250,flash=.8))
+PROPS=dict(bucket=pail,cream=cream,gun=marv_pistol.prop(1250,flash=1.68))
 light=dict(studio.LIGHTS['inside'],cool=(.55,.59,.72),warm=(.73,.57,.36),sun=(-.54,.78,.65),
            haze=(.21,.31,.42,.78),far=(3.,13.))
+def lights(f):
+    return dict(lamp=(e(f,935,946)-e(f,976,991)),hit=float(f==1250),stamp=e(f,526,548))
+
+
 stage,prepare,draw=studio.scene({k:lambda k=k:pit.garage(k) for k in ('bay','visitors','door','lane','row','ramp')},
                                  light=light,car={'bay':dict(pos=(-.2,0,-1.98),glass=.94)},moving=moving,
-                                 maps=maps,paint='garage.glsl')
+                                 maps=maps,extra=extra,values=lights,paint='garage.glsl')

@@ -53,6 +53,10 @@ def head(m,i,doc,look):
             m.tube([[s*.019,.01,.122],[s*.053,.011,.121]],.003,'a0c6d3','metal',4)
 
 
+def step(phase,s):
+    return A([0,max(0.,.114-.174*s*sin(phase+.935)),.35*s*sin(phase-.62)-.057])
+
+
 def body(m,f,i,at,yaw,doc=False,lean=0,run=None,targets=None):
     phase=run if run!=None else 0
     z=np.sin(phase) if run!=None else 0.
@@ -68,7 +72,7 @@ def body(m,f,i,at,yaw,doc=False,lean=0,run=None,targets=None):
             knee=A([s*.121,.53,.093])
             if run!=None:
                 knee+=[0,.126+.108*s*z,.213+.175*z*s]
-                ankle+=[0,.17-.159*s*sin(phase+.86),.428*s*sin(phase-.59)-.11]
+                ankle+=step(phase,s)
             limb(m,o+[s*.111,0,0],knee,ankle,trousers,True)
         # The doctor's coat tails flare over the scrubs on the chase.
         with m.at(o,rx(lean)):
@@ -102,15 +106,15 @@ def body(m,f,i,at,yaw,doc=False,lean=0,run=None,targets=None):
                     tip=sh+[-s*.096,-.169,.347]
                     joint=sh+[.057*s,-.263,.135]
             if not doc:
-                salute=(e(f,1444+i*4,1454+i*4)-e(f,1541,1554)) if s==-1 else 0
-                joy=e(f,1638+i*3,1652+i*3)
+                salute=(e(f,1446+i*4,1455+i*4)-e(f,1541,1554)) if s==-1 else 0
+                joy=e(f,1681+i*4,1693+i*4)
                 joy*=.958+.055*sin(i*8+f*.28+s*.9)
                 if salute:
-                    tip=mix(tip,[-.129,1.688+bob,.136],salute)
-                    joint=mix(joint,[-.36,1.49+bob,.144],salute)
+                    tip=mix(tip,[-.148,1.687+bob,.134],salute)
+                    joint=mix(joint,[-.404,1.624+bob,.193],salute)
                 if joy:
                     joint=mix(joint,sh+[s*.173,.19,.032],joy)
-                    tip=mix(tip,sh+[s*(.282+.086*cos(f*.231+i)),.485,.11],joy)
+                    tip=mix(tip,sh+[s*(.272+.096*cos(f*.231+i)),.521,.11],joy)
                     spread=True
             limb(m,sh,joint,tip,suit)
             if not doc and salute:
@@ -145,17 +149,22 @@ BRONZE='be9655'
 
 def line(m,f):
     for i in range(1,6):
-        body(m,f,i,A([i*.62,0,-.32*i]),-7)
+        body(m,f,i,A([i*.637,0,-.292*i]),-9)
 
 
 def cheer(m,f):
     for s in (-1,1):
         for i in range(3):
-            body(m,f,i+1+(s>0),A([s*(.982+.51*i),0,.29+.13*i]),-s*42)
+            body(m,f,i+1+(s>0),A([s*(.938+.56*i),0,.486+.12*i]),-s*42)
+
+
+def positions(f):
+    for i in range(4):
+        t=f-1648-i*5
+        x=([.23,-.78,.88,-.52])[i]*.87
+        yield i,A([x,0,1.42+.088*t]),t*.476+1.21*i
 
 
 def chase(m,f):
-    for i in range(4):
-        t=f-1651-i*4
-        x=([-1.01,.82,-.62,1])[i]*.59
-        body(m,f,i,A([x,0,1.23+.089*t]),0,True,lean=20,run=t*.529+1.7*i)
+    for i,at,phase in positions(f):
+        body(m,f,i,at,0,True,lean=20,run=phase)
