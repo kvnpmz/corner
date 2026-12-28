@@ -1,0 +1,5 @@
+Part 52 • candidate-ready • candidate 841c312ccfad sidecar ok • directed-v1
+Local milestones • approve, workprint
+planned stop, waiting for the owner • verify ok 113s ago • agent 01a2bc34 waiting, last activity 1s ago, 227 calls
+NEXT corner gate 52 --sha 841c312ccfadff6ef3a8fcb3db72ecf38848f1f9411e93263a0ae169bfc2d0ab • then show the owner the movie and wait
+RESULT ok cmd=status ep=52 secs=4.3

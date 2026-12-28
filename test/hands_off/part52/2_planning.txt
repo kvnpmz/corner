@@ -1,0 +1,479 @@
+I’ll read the planning instructions and Part 52 script first, then check what the plan needs to include and where it should go.
+  ────────────────────────────────────────
+  ▸ pwd; ls -la; command -v list_functions; command -v get_function_details; command -v execute_javascript; command -v goose; ls -l /workspace/test/hands_off/PLAN_ALONE.md /workspace/corner/scripts/part52.md; for dir in /workspace /workspace/test /workspace/test/hands_off /workspace/corner /workspace/corner/scripts; do if test -f "$dir/AGENTS.md"; then cat "$dir/AGENTS.md"; fi; done
+    command: /bin/sh -lc 'pwd; ls -la; command -v list_functions; command -v get_function_details; command -v execute_javascript; command -v goose; ls -l /workspace/test/hands_off/PLAN_ALONE.md /workspace/corner/scripts/part52.md; for dir in /workspace /workspace/test /workspace/test/hands_off /workspace/corner /workspace/corner/scripts; do if test -f "$dir/AGENTS.md"; then cat "$dir/AGENTS.md"; fi; done'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cat /workspace/test/hands_off/PLAN_ALONE.md /workspace/corner/scripts/part52.md
+    command: /bin/sh -lc 'cat /workspace/test/hands_off/PLAN_ALONE.md /workspace/corner/scripts/part52.md'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cat .goosehints; goose --help; git status --short | head -80
+    command: /bin/sh -lc 'cat .goosehints; goose --help; git status --short | head -80'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ Search for 'list_functions|execute_javascript|get_function_details'
+
+{"exit_code":0}
+  ────────────────────────────────────────
+  ▸ goose mcp --help; rg -n '^#' corner/WRITING.md corner/PLAN_NEXT.md; ls -la test/hands_off
+    command: /bin/sh -lc "goose mcp --help; rg -n '"'^#'"' corner/WRITING.md corner/PLAN_NEXT.md; ls -la test/hands_off"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ Read file '/workspace/corner/WRITING.md'
+
+
+  ────────────────────────────────────────
+  ▸ sed -n '28,$p' /workspace/corner/PLAN_NEXT.md
+    command: /bin/sh -lc "sed -n '28,"'$p'"' /workspace/corner/PLAN_NEXT.md"
+    cwd: /workspace
+
+{"exit_code":0}
+  ────────────────────────────────────────
+  ▸ Read file '/workspace/corner/FILMMAKING.md'
+
+{"exit_code":0}
+  ────────────────────────────────────────
+  ▸ cat corner/PROMPT_TEMPLATE.md; cat corner/history/README.md
+    command: /bin/sh -lc 'cat corner/PROMPT_TEMPLATE.md; cat corner/history/README.md'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ ls -ld /workspace/venv/bin/corner /workspace/tools/{pocket-tts/say,parakeet/hear} /workspace/corner/audio/music/skyline_car.mp3; ls -la corner/episodes/part52; ls -l /tmp/film.md; /workspace/venv/bin/corner help holds
+    command: /bin/sh -lc 'ls -ld /workspace/venv/bin/corner /workspace/tools/{pocket-tts/say,parakeet/hear} /workspace/corner/audio/music/skyline_car.mp3; ls -la corner/episodes/part52; ls -l /tmp/film.md; /workspace/venv/bin/corner help holds'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ ls -l tools/pocket-tts/say tools/parakeet/hear; head -100 tools/pocket-tts/say tools/parakeet/hear; ls -la corner/episodes; ls -l corner/films/part38*; cat archive/corner/part38/SCRIPT.md; command -v ffprobe; ls -l /tmp/*52*
+    command: /bin/sh -lc 'ls -l tools/pocket-tts/say tools/parakeet/hear; head -100 tools/pocket-tts/say tools/parakeet/hear; ls -la corner/episodes; ls -l corner/films/part38*; cat archive/corner/part38/SCRIPT.md; command -v ffprobe; ls -l /tmp/*52*'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd corner && /workspace/venv/bin/corner reference find "pink coupe" | head -65; /workspace/venv/bin/corner reference find rooftop | head -45
+    command: /bin/sh -lc 'cd corner && /workspace/venv/bin/corner reference find "pink coupe" | head -65; /workspace/venv/bin/corner reference find rooftop | head -45'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd corner && /workspace/venv/bin/corner reference --help && /workspace/venv/bin/corner reference find --help && /workspace/venv/bin/corner reference frames --help; /workspace/venv/bin/corner prompt save --help
+    command: /bin/sh -lc 'cd corner && /workspace/venv/bin/corner reference --help && /workspace/venv/bin/corner reference find --help && /workspace/venv/bin/corner reference frames --help; /workspace/venv/bin/corner prompt save --help'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cat archive/corner/part50/SCRIPT.md archive/corner/part51/SCRIPT.md; cat corner/films/part45.md corner/films/part47.md; cat archive/corner/part50/PROMPT.md | head -86
+    command: /bin/sh -lc 'cat archive/corner/part50/SCRIPT.md archive/corner/part51/SCRIPT.md; cat corner/films/part45.md corner/films/part47.md; cat archive/corner/part50/PROMPT.md | head -86'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ ls -la tools/pocket-tts/voices | head; ffprobe -v error -show_entries format=duration:format_tags=title -of default=nw=1 corner/audio/music/skyline_car.mp3; mktemp -d /tmp/corner52.XXXXXX; nproc; cat /sys/fs/cgroup/cpu.max; head -6 tools/corner/PLAN.md; rg -n "skyline|song|music" archive/corner/part50 -g '*.py'|head -22
+    command: /bin/sh -lc "ls -la tools/pocket-tts/voices | head; ffprobe -v error -show_entries format=duration:format_tags=title -of default=nw=1 corner/audio/music/skyline_car.mp3; mktemp -d /tmp/corner52.XXXXXX; nproc; cat /sys/fs/cgroup/cpu.max; head -6 tools/corner/PLAN.md; rg -n \"skyline|song|music\" archive/corner/part50 -g '*.py'|head -22"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd corner && /workspace/venv/bin/corner reference find lock; /workspace/venv/bin/corner reference find pistol; /workspace/venv/bin/corner reference find "coupe" | head -4; /workspace/venv/bin/corner reference find "clock"
+    command: /bin/sh -lc 'cd corner && /workspace/venv/bin/corner reference find lock; /workspace/venv/bin/corner reference find pistol; /workspace/venv/bin/corner reference find "coupe" | head -4; /workspace/venv/bin/corner reference find "clock"'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ head -57 archive/corner/part50/mix.py; cat corner/films/part29.md; cat corner/films/part51.md; cat corner/films/part38.md; cat corner/films/part46.md; ls -l test/virtual_crew/part27/cues.json; ls -l tools/pocket-tts/bin/pocket-tts; ls /workspace/corner/scripts/ | tail -12; ls -la /tmp/corner52.qtDV1s; command -v rg
+    command: /bin/sh -lc 'head -57 archive/corner/part50/mix.py; cat corner/films/part29.md; cat corner/films/part51.md; cat corner/films/part38.md; cat corner/films/part46.md; ls -l test/virtual_crew/part27/cues.json; ls -l tools/pocket-tts/bin/pocket-tts; ls /workspace/corner/scripts/ | tail -12; ls -la /tmp/corner52.qtDV1s; command -v rg'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd corner && /workspace/venv/bin/corner reference frames 51 7,38,60,90; /workspace/venv/bin/corner reference frames 29 1580,1650; /workspace/venv/bin/corner reference frames 47 20,1510,1580; /workspace/venv/bin/corner reference frames 50 60,1500,1600;
+    command: /bin/sh -lc 'cd corner && /workspace/venv/bin/corner reference frames 51 7,38,60,90; /workspace/venv/bin/corner reference frames 29 1580,1650; /workspace/venv/bin/corner reference frames 47 20,1510,1580; /workspace/venv/bin/corner reference frames 50 60,1500,1600;'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd corner && /workspace/venv/bin/corner reference find "siren"; /workspace/venv/bin/corner reference find "door"; /workspace/venv/bin/corner reference find "radio" | head -12; /workspace/venv/bin/corner reference find "wrist"; /workspace/venv/bin/corner reference find "roof"
+    command: /bin/sh -lc 'cd corner && /workspace/venv/bin/corner reference find "siren"; /workspace/venv/bin/corner reference find "door"; /workspace/venv/bin/corner reference find "radio" | head -12; /workspace/venv/bin/corner reference find "wrist"; /workspace/venv/bin/corner reference find "roof"'
+    cwd: /workspace
+
+I found two details worth tightening. The draft covers two minutes in under a minute of screen time, and Part 38 already ends on a hand joke. I’ll make the time jump visible and give Gus’s request for soap a clear setup of its own.
+  ────────────────────────────────────────
+  ▸ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/tools/pocket-tts/say javert 'You'\''d drop me to goon?' /tmp/corner52.qtDV1s/goon.wav && ffprobe -v error -show_entries format=duration -of default=nw=1 /tmp/corner52.qtDV1s/goon.wav
+    command: /bin/sh -lc "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/tools/pocket-tts/say javert 'You'\\''d drop me to goon?' /tmp/corner52.qtDV1s/goon.wav && ffprobe -v error -show_entries format=duration -of default=nw=1 /tmp/corner52.qtDV1s/goon.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/tools/pocket-tts/say marv 'It'\''s one fifty-eight, Gus. At two I need this hand back.' /tmp/corner52.qtDV1s/time.wav && ffprobe -v error -show_entries format=duration -of default=nw=1 /tmp/corner52.qtDV1s/time.wav
+    command: /bin/sh -lc "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/tools/pocket-tts/say marv 'It'\\''s one fifty-eight, Gus. At two I need this hand back.' /tmp/corner52.qtDV1s/time.wav && ffprobe -v error -show_entries format=duration -of default=nw=1 /tmp/corner52.qtDV1s/time.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd corner && /workspace/venv/bin/corner reference frames 29 1440,1510,1549
+    command: /bin/sh -lc 'cd corner && /workspace/venv/bin/corner reference frames 29 1440,1510,1549'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/tools/pocket-tts/say marv 'I'\''d give my right arm for a friend like you. I just need it back by two.' /tmp/corner52.qtDV1s/rhyme.wav && ffprobe -v error -show_entries format=duration -of default=nw=1 /tmp/corner52.qtDV1s/rhyme.wav
+    command: /bin/sh -lc "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /workspace/tools/pocket-tts/say marv 'I'\\''d give my right arm for a friend like you. I just need it back by two.' /tmp/corner52.qtDV1s/rhyme.wav && ffprobe -v error -show_entries format=duration -of default=nw=1 /tmp/corner52.qtDV1s/rhyme.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ View Image /dev/shm/corner-cache/references/part50-a3a90a75a2113f92.png
+    path: /dev/shm/corner-cache/references/part50-a3a90a75a2113f92.png
+
+{"type":"resource_link","name":"/dev/shm/corner-cache/references/part50-a3a90a75a2113f92.png","uri":"/dev/shm/corner-cache/references/part50-a3a90a75a2113f92.png"}
+  ────────────────────────────────────────
+  ▸ View Image /dev/shm/corner-cache/references/part47-d6dba6b3e3208f48.png
+    path: /dev/shm/corner-cache/references/part47-d6dba6b3e3208f48.png
+
+{"type":"resource_link","name":"/dev/shm/corner-cache/references/part47-d6dba6b3e3208f48.png","uri":"/dev/shm/corner-cache/references/part47-d6dba6b3e3208f48.png"}
+  ────────────────────────────────────────
+  ▸ View Image /dev/shm/corner-cache/references/part51-4d39936e72edf61e.png
+    path: /dev/shm/corner-cache/references/part51-4d39936e72edf61e.png
+
+{"type":"resource_link","name":"/dev/shm/corner-cache/references/part51-4d39936e72edf61e.png","uri":"/dev/shm/corner-cache/references/part51-4d39936e72edf61e.png"}
+  ────────────────────────────────────────
+  ▸ View Image /dev/shm/corner-cache/references/part29-04ddb12c7f2dd728.png
+    path: /dev/shm/corner-cache/references/part29-04ddb12c7f2dd728.png
+
+{"type":"resource_link","name":"/dev/shm/corner-cache/references/part29-04ddb12c7f2dd728.png","uri":"/dev/shm/corner-cache/references/part29-04ddb12c7f2dd728.png"}
+  ────────────────────────────────────────
+  ▸ cat archive/corner/part51/PROMPT.md | head -93; cat corner/scripts/part51.md | head -12; cat tools/pocket-tts/marv.py|head -80
+    command: /bin/sh -lc 'cat archive/corner/part51/PROMPT.md | head -93; cat corner/scripts/part51.md | head -12; cat tools/pocket-tts/marv.py|head -80'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ /workspace/tools/parakeet/hear /tmp/corner52.qtDV1s/*.wav
+    command: /bin/sh -lc '/workspace/tools/parakeet/hear /tmp/corner52.qtDV1s/*.wav'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /workspace/corner && /workspace/venv/bin/corner reference frames 38 12,75,120
+    command: /bin/sh -lc 'cd /workspace/corner && /workspace/venv/bin/corner reference frames 38 12,75,120'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /workspace/corner && /workspace/venv/bin/corner reference frames 51 1590,1630,1670,1710
+    command: /bin/sh -lc 'cd /workspace/corner && /workspace/venv/bin/corner reference frames 51 1590,1630,1670,1710'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ View Image /dev/shm/corner-cache/references/part38-1ad2befd192b28d2.png
+    path: /dev/shm/corner-cache/references/part38-1ad2befd192b28d2.png
+
+{"type":"resource_link","name":"/dev/shm/corner-cache/references/part38-1ad2befd192b28d2.png","uri":"/dev/shm/corner-cache/references/part38-1ad2befd192b28d2.png"}
+  ────────────────────────────────────────
+  ▸ View Image /dev/shm/corner-cache/references/part51-ab04de87c4c554cf.png
+    path: /dev/shm/corner-cache/references/part51-ab04de87c4c554cf.png
+
+{"type":"resource_link","name":"/dev/shm/corner-cache/references/part51-ab04de87c4c554cf.png","uri":"/dev/shm/corner-cache/references/part51-ab04de87c4c554cf.png"}
+  ────────────────────────────────────────
+  ▸ cat corner/scripts/part52.md; rg -n "right arm|friend like you|booked at|back by two|send soap|booked|right hand|other hand|afterward" archive/corner/ -g 'SCRIPT.md' -i | head -55
+    command: /bin/sh -lc "cat corner/scripts/part52.md; rg -n \"right arm|friend like you|booked at|back by two|send soap|booked|right hand|other hand|afterward\" archive/corner/ -g 'SCRIPT.md' -i | head -55"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ rg -n 'def .*trim|def .*active' corner/engine -g '*.py' | head -32; ls tools/pocket-tts; cat archive/corner/part46/mix.py | head -70; rg -n "prompt.save|def save_prompt|def prompt_" tools/corner -g '*.py' |head -36
+    command: /bin/sh -lc "rg -n 'def .*trim|def .*active' corner/engine -g '*.py' | head -32; ls tools/pocket-tts; cat archive/corner/part46/mix.py | head -70; rg -n \"prompt.save|def save_prompt|def prompt_\" tools/corner -g '*.py' |head -36"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cat tools/pocket-tts/README.md | head -50; head -30 tools/corner/cornerctl/commands/prompt.py
+    command: /bin/sh -lc 'cat tools/pocket-tts/README.md | head -50; head -30 tools/corner/cornerctl/commands/prompt.py'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ head -120 corner/engine/sound.py; head -110 tools/corner/cornerctl/briefs.py
+    command: /bin/sh -lc 'head -120 corner/engine/sound.py; head -110 tools/corner/cornerctl/briefs.py'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say marv 'I can give you two.' 02.wav && /workspace/tools/pocket-tts/say marv 'It'\''s one fifty-eight. I need my right hand back.' 05.wav && /workspace/tools/pocket-tts/say marv 'Afterwards.' 08.wav && /workspace/tools/pocket-tts/say javert 'No. Just hold on.' 11.wav && /workspace/tools/pocket-tts/say javert 'To hold me, Marv.' 14.wav && /workspace/tools/pocket-tts/say marv 'Don'\''t worry. I'\''ll make sure you miss the car.' 17.wav && /workspace/tools/pocket-tts/say marv 'One fifty-nine. Sorry, Gus.' 20.wav && /workspace/tools/pocket-tts/say marv 'I'\''d give my right arm for a friend like you.' 23.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say marv 'I can give you two.' 02.wav && /workspace/tools/pocket-tts/say marv 'It'\\''s one fifty-eight. I need my right hand back.' 05.wav && /workspace/tools/pocket-tts/say marv 'Afterwards.' 08.wav && /workspace/tools/pocket-tts/say javert 'No. Just hold on.' 11.wav && /workspace/tools/pocket-tts/say javert 'To hold me, Marv.' 14.wav && /workspace/tools/pocket-tts/say marv 'Don'\\''t worry. I'\\''ll make sure you miss the car.' 17.wav && /workspace/tools/pocket-tts/say marv 'One fifty-nine. Sorry, Gus.' 20.wav && /workspace/tools/pocket-tts/say marv 'I'\\''d give my right arm for a friend like you.' 23.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'Just hold on, Marv. Backup'\''s twenty minutes out.' 01.wav && /workspace/tools/pocket-tts/say marv 'I do. At two o'\''clock.' 04.wav && /workspace/tools/pocket-tts/say marv 'I'\''d feel terrible.' 07.wav && /workspace/tools/pocket-tts/say marv 'I can go do that now.' 10.wav && /workspace/tools/pocket-tts/say marv 'I'\''ve tried. It'\''s not the same.' 13.wav && /workspace/tools/pocket-tts/say javert 'Marv, look down.' 16.wav && /workspace/tools/pocket-tts/say marv 'You'\''re insured.' 19.wav && /workspace/tools/pocket-tts/say marv 'You said hold on.' 22.wav && /workspace/tools/pocket-tts/say javert 'Cancel backup. Send soap.' 25.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'Just hold on, Marv. Backup'\\''s twenty minutes out.' 01.wav && /workspace/tools/pocket-tts/say marv 'I do. At two o'\\''clock.' 04.wav && /workspace/tools/pocket-tts/say marv 'I'\\''d feel terrible.' 07.wav && /workspace/tools/pocket-tts/say marv 'I can go do that now.' 10.wav && /workspace/tools/pocket-tts/say marv 'I'\\''ve tried. It'\\''s not the same.' 13.wav && /workspace/tools/pocket-tts/say javert 'Marv, look down.' 16.wav && /workspace/tools/pocket-tts/say marv 'You'\\''re insured.' 19.wav && /workspace/tools/pocket-tts/say marv 'You said hold on.' 22.wav && /workspace/tools/pocket-tts/say javert 'Cancel backup. Send soap.' 25.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'Two? I thought you worked that arm every day.' 03.wav && /workspace/tools/pocket-tts/say javert 'You'\''d drop me twelve floors to goon?' 06.wav && /workspace/tools/pocket-tts/say javert 'Did you wash that hand?' 09.wav && /workspace/tools/pocket-tts/say javert 'Use your left hand.' 12.wav && /workspace/tools/pocket-tts/say marv 'Then what'\''s gonna hold my chin up?' 15.wav && /workspace/tools/pocket-tts/say javert 'I'\''m your partner.' 18.wav && /workspace/tools/pocket-tts/say javert 'You could'\''ve pulled me up the whole time?' 21.wav && /workspace/tools/pocket-tts/say marv 'I just need it back by two.' 24.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'Two? I thought you worked that arm every day.' 03.wav && /workspace/tools/pocket-tts/say javert 'You'\\''d drop me twelve floors to goon?' 06.wav && /workspace/tools/pocket-tts/say javert 'Did you wash that hand?' 09.wav && /workspace/tools/pocket-tts/say javert 'Use your left hand.' 12.wav && /workspace/tools/pocket-tts/say marv 'Then what'\\''s gonna hold my chin up?' 15.wav && /workspace/tools/pocket-tts/say javert 'I'\\''m your partner.' 18.wav && /workspace/tools/pocket-tts/say javert 'You could'\\''ve pulled me up the whole time?' 21.wav && /workspace/tools/pocket-tts/say marv 'I just need it back by two.' 24.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ ls -1 /tmp/corner52.qtDV1s; rg -n "right hand|Two hands on a pistol|m_gun|b_phone|pocket|m_phone" test/virtual_crew/part27/cues.json | head -25
+    command: /bin/sh -lc 'ls -1 /tmp/corner52.qtDV1s; rg -n "right hand|Two hands on a pistol|m_gun|b_phone|pocket|m_phone" test/virtual_crew/part27/cues.json | head -25'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cat corner/films/part27.md; rg -n "skyline|19.26|music" archive/corner/part47/mix.py | head -18; ls /tmp/corner52.qtDV1s/*.wav|wc -l
+    command: /bin/sh -lc 'cat corner/films/part27.md; rg -n "skyline|19.26|music" archive/corner/part47/mix.py | head -18; ls /tmp/corner52.qtDV1s/*.wav|wc -l'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && OPENBLAS_NUM_THREADS=1 /workspace/venv/bin/python -B -c 'import sys;sys.path.insert(0,"/workspace/corner/engine");import sound; durations=[(p,len(sound.wav(p))/sound.rate) for p in sys.argv[1:]]; print(durations, sum(d for _,d in durations))' [0-9][0-9].wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && OPENBLAS_NUM_THREADS=1 /workspace/venv/bin/python -B -c 'import sys;sys.path.insert(0,\"/workspace/corner/engine\");import sound; durations=[(p,len(sound.wav(p))/sound.rate) for p in sys.argv[1:]]; print(durations, sum(d for _,d in durations))' [0-9][0-9].wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && /workspace/tools/parakeet/hear [0-9][0-9].wav
+    command: /bin/sh -lc 'cd /tmp/corner52.qtDV1s && /workspace/tools/parakeet/hear [0-9][0-9].wav'
+    cwd: /workspace
+
+The first dialogue pass took about 46 seconds in the character voices. The transcriber heard “handbag” in one version of Marv’s deadline and “guys” for “Gus,” so I’ll test those lines again and leave room for the rescue and the final look at the wrist.
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'You work that arm every day.' 03b.wav && /workspace/tools/pocket-tts/say javert 'No. Hold on.' 11b.wav && /workspace/tools/pocket-tts/say marv 'Good catch.' 17b.wav && /workspace/tools/pocket-tts/say marv 'For a friend like you, I'\''d give my right arm.' 23b.wav && /workspace/tools/pocket-tts/say marv 'Sorry, Gus. It'\''s one fifty-nine.' 20c.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'You work that arm every day.' 03b.wav && /workspace/tools/pocket-tts/say javert 'No. Hold on.' 11b.wav && /workspace/tools/pocket-tts/say marv 'Good catch.' 17b.wav && /workspace/tools/pocket-tts/say marv 'For a friend like you, I'\\''d give my right arm.' 23b.wav && /workspace/tools/pocket-tts/say marv 'Sorry, Gus. It'\\''s one fifty-nine.' 20c.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'Hold on, Marv. Backup'\''s twenty minutes out.' 01b.wav && /workspace/tools/pocket-tts/say marv 'I'\''d feel terrible. Afterwards.' 07b.wav && /workspace/tools/pocket-tts/say javert 'Look where I'\''d land.' 16b.wav && /workspace/tools/pocket-tts/say marv 'One fifty-nine. I'\''m sorry, Gus.' 20b.wav && /workspace/tools/pocket-tts/say marv 'It'\''s one fifty-eight. I'\''m gonna need that hand back.' 05b.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'Hold on, Marv. Backup'\\''s twenty minutes out.' 01b.wav && /workspace/tools/pocket-tts/say marv 'I'\\''d feel terrible. Afterwards.' 07b.wav && /workspace/tools/pocket-tts/say javert 'Look where I'\\''d land.' 16b.wav && /workspace/tools/pocket-tts/say marv 'One fifty-nine. I'\\''m sorry, Gus.' 20b.wav && /workspace/tools/pocket-tts/say marv 'It'\\''s one fifty-eight. I'\\''m gonna need that hand back.' 05b.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'You would drop me twelve floors to goon?' 06b.wav && /workspace/tools/pocket-tts/say marv 'And where do I put my chin?' 15b.wav && /workspace/tools/pocket-tts/say marv 'There. You'\''ll miss the coupe.' 17c.wav && /workspace/tools/pocket-tts/say marv 'I'\''d give my right arm for a partner like you.' 23c.wav && /workspace/tools/pocket-tts/say javert 'You'\''re gonna drop me twelve floors to goon?' 06c.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say javert 'You would drop me twelve floors to goon?' 06b.wav && /workspace/tools/pocket-tts/say marv 'And where do I put my chin?' 15b.wav && /workspace/tools/pocket-tts/say marv 'There. You'\\''ll miss the coupe.' 17c.wav && /workspace/tools/pocket-tts/say marv 'I'\\''d give my right arm for a partner like you.' 23c.wav && /workspace/tools/pocket-tts/say javert 'You'\\''re gonna drop me twelve floors to goon?' 06c.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && /workspace/tools/parakeet/hear ??[bc].wav
+    command: /bin/sh -lc 'cd /tmp/corner52.qtDV1s && /workspace/tools/parakeet/hear ??[bc].wav'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && OPENBLAS_NUM_THREADS=1 /workspace/venv/bin/python -B -c 'import sys;sys.path.insert(0,"/workspace/corner/engine");import sound; durations=[(p,len(sound.wav(p))/sound.rate) for p in sys.argv[1:]]; print(durations, sum(d for _,d in durations))' ??[bc].wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && OPENBLAS_NUM_THREADS=1 /workspace/venv/bin/python -B -c 'import sys;sys.path.insert(0,\"/workspace/corner/engine\");import sound; durations=[(p,len(sound.wav(p))/sound.rate) for p in sys.argv[1:]]; print(durations, sum(d for _,d in durations))' ??[bc].wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && OPENBLAS_NUM_THREADS=1 /workspace/venv/bin/python -B -c 'import sys, json;sys.path.insert(0,"/workspace/corner/engine");import sound; print(json.dumps({p[:-4]:len(sound.wav(p))/sound.rate for p in sys.argv[1:]}))' *.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && OPENBLAS_NUM_THREADS=1 /workspace/venv/bin/python -B -c 'import sys, json;sys.path.insert(0,\"/workspace/corner/engine\");import sound; print(json.dumps({p[:-4]:len(sound.wav(p))/sound.rate for p in sys.argv[1:]}))' *.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say marv 'One fifty-nine. Sorry, partner.' 20d.wav && /workspace/tools/pocket-tts/say marv 'I'\''d feel awful.' 07e.wav && /workspace/tools/pocket-tts/say marv 'It'\''s one fifty-eight, Gus. I need my right hand back.' 05e.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say marv 'One fifty-nine. Sorry, partner.' 20d.wav && /workspace/tools/pocket-tts/say marv 'I'\\''d feel awful.' 07e.wav && /workspace/tools/pocket-tts/say marv 'It'\\''s one fifty-eight, Gus. I need my right hand back.' 05e.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say marv 'Gus, it'\''s one fifty-eight. I need my right hand back.' 05d.wav && /workspace/tools/pocket-tts/say marv 'One fifty-nine. Gus, I'\''m sorry.' 20e.wav && /workspace/tools/pocket-tts/say javert 'But you work that arm every day.' 03d.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say marv 'Gus, it'\\''s one fifty-eight. I need my right hand back.' 05d.wav && /workspace/tools/pocket-tts/say marv 'One fifty-nine. Gus, I'\\''m sorry.' 20e.wav && /workspace/tools/pocket-tts/say javert 'But you work that arm every day.' 03d.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say marv 'Oh, I'\''d feel terrible.' 07d.wav && /workspace/tools/pocket-tts/say marv 'I would feel terrible.' 07f.wav && /workspace/tools/pocket-tts/say marv 'One fifty-nine. I'\''m sorry.' 20f.wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 && /workspace/tools/pocket-tts/say marv 'Oh, I'\\''d feel terrible.' 07d.wav && /workspace/tools/pocket-tts/say marv 'I would feel terrible.' 07f.wav && /workspace/tools/pocket-tts/say marv 'One fifty-nine. I'\\''m sorry.' 20f.wav"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && /workspace/tools/parakeet/hear ??[def].wav
+    command: /bin/sh -lc 'cd /tmp/corner52.qtDV1s && /workspace/tools/parakeet/hear ??[def].wav'
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /tmp/corner52.qtDV1s && OPENBLAS_NUM_THREADS=1 /workspace/venv/bin/python -B -c 'import sys;sys.path.insert(0,"/workspace/corner/engine");import sound; durations=[(p,len(sound.wav(p))/sound.rate) for p in sys.argv[1:]]; print(durations, sum(d for _,d in durations))' ??[def].wav
+    command: /bin/sh -lc "cd /tmp/corner52.qtDV1s && OPENBLAS_NUM_THREADS=1 /workspace/venv/bin/python -B -c 'import sys;sys.path.insert(0,\"/workspace/corner/engine\");import sound; durations=[(p,len(sound.wav(p))/sound.rate) for p in sys.argv[1:]]; print(durations, sum(d for _,d in durations))' ??[def].wav"
+    cwd: /workspace
+
+The revised lines now transcribe clearly, including “goon,” “coupe,” and “Gus.” They take about 43 seconds, leaving room for the clock to skip ahead while Marv carefully swings Gus clear of the car. The plan comes to about 59 seconds.
+  ────────────────────────────────────────
+  ▸ Editing files
+
++++ /tmp/corner52.qtDV1s/film.md
+## This film
+
+### Story
+
+Twelve floors up, Gus needs Marv to hold on for twenty minutes, but Marv’s right hand has a standing appointment in two. Only when Marv needs the hand back does Gus find out how easily his partner could have pulled him up.
+
+1. Gus skids off the roof. Marv catches him by the wrist. We see the pink coupe straight below his shoes. When Gus says how far away backup is, Marv checks the clock.
+2. Gus thinks the arm might give out. It gets quite a workout every day at two, and it’s 1:58. Once Gus realizes what the workout is, he has a question about hygiene.
+3. Marv offers to go wash up. Gus hastily repeats the one instruction he’ll regret. Switching hands would solve everything if Marv could find somewhere else to put his chin.
+4. Gus makes him look down to see the danger. Marv sees a threat to the paintwork. He spends over a minute lining Gus up with a patch of empty pavement.
+5. At 1:59 Marv apologizes. Gus shuts his eyes expecting a fall and opens them standing on the roof. Marv has followed his orders to the letter.
+6. A locked stairwell door nearly makes Marv late. One shot, a pledge of friendship and he’s through. As the clock strikes two, Gus revises his request for backup.
+
+### Fixed
+
+- The owner asked for “the pink coupe, one of their own songs and a gun moment that stays safe for YouTube and TikTok, where they fit.”
+- The owner is fine with innuendo and with the word "goon".
+
+### Flexible
+
+Suggested script and staging from `/workspace/corner/scripts/part52.md`. Just the two partners, both speaking at normal volume.
+
+*The man they chased is long gone. Gravel skitters over the edge with Gus’s heels. Marv’s right hand closes around Gus’s left wrist. Look straight down past his dangling shoes to the pink coupe parked at the curb, both doors open. Skyline drifts up from its radio. Marv lies flat on the roof, chin in his left palm, watching Gus like a man watching television.*
+
+- Gus — Hold on, Marv. Backup’s twenty minutes out.
+- Marv — I can give you two.
+- Gus — But you work that arm every day.
+- Marv — I do. At two o’clock.
+- *Marv glances across the rooftops at the clock tower.*
+- Marv — It’s one fifty-eight, Gus. I need my right hand back.
+- Gus — You would drop me twelve floors to goon?
+- Marv — I would feel terrible.
+- *Gus starts to breathe again.*
+- Marv — Afterwards.
+
+*Gus studies the fingers around his wrist.*
+
+- Gus — Did you wash that hand?
+- Marv — I can go do that now.
+- Gus — No. Hold on.
+- *Gus spots the spare hand.*
+- Gus — Use your left hand.
+- Marv — I’ve tried. It’s not the same.
+- Gus — To hold me, Marv.
+- *Marv settles his cheek a little deeper into his palm.*
+- Marv — And where do I put my chin?
+- Gus — Look where I’d land.
+- *Marv looks past the shoes. His first real flicker of concern.*
+- Marv — Good catch.
+
+*He starts easing Gus sideways. Cut to the tower. The second hand whips round to a flurry of ticks. Back to the identical view down the wall. After all that time the shoes have only just cleared the coupe’s mirror.*
+
+- Marv — There. You’ll miss the coupe.
+- Gus — I’m your partner.
+- Marv — You’re insured.
+- *Another glance at the tower.*
+- Marv — One fifty-nine. Gus, I’m sorry.
+
+*Gus closes his eyes. In one unbroken side view Marv rises, lifts him one-handed like a bag of groceries and plants both his shoes on the gravel. Only the crunch tells Gus to open his eyes.*
+
+- Gus — You could’ve pulled me up the whole time?
+- Marv — You said hold on.
+
+*Marv is already reaching for the stairwell door. The handle rattles. Show the lock, Marv and the empty roof in profile with Gus safely behind him. Marv fires once at the lock. It drops clear. Nobody else is on the roof. Nothing else is fired. He puts the pistol away before turning in the doorway.*
+
+- Marv — I’d give my right arm for a partner like you.
+- Marv — I just need it back by two.
+
+*The door shuts. First stroke of two. Gus lifts his radio in his right hand. His eyes drop to his left wrist between transmissions.*
+
+- Gus — Cancel backup.
+- Gus — Send soap.
+
+*Bring the same Skyline up full on the release of the radio button. Cut on the beat, still looking at that wrist.*
+
+For the holds, try “Two hands on a pistol • ready + brace” and “Phone from pocket to ear • handset” from `/workspace/test/virtual_crew/part27/cues.json`. Give Marv the right-hand grip and left brace. Adapt the handset to stop at Gus’s mouth. For the rescue, move the clasped wrist and hand together from catch to landing. Let Gus’s shoes trail the lift.
+
+### References
+
+- `/workspace/corner/films/part38.mp4`, 2.50 seconds. The open door breaks up the coupe’s pink silhouette. Show that shape on both sides against pale cobbles so it reads from above.
+- `/workspace/corner/films/part29.mp4`, 50.33 and 51.63 seconds. The red second hand stands out against the cream dial. Enlarge the tower face for the time jump.
+- `/workspace/corner/films/part51.mp4`, 0.23 and 1.27 seconds. The pistol and its isolated target share the picture. The object falling away sells the hit.
+- `/workspace/corner/films/part50.mp4`, 50.00 and 53.33 seconds. Gus’s radio rises into the frame while his eyes stay readable. Leave space for the other wrist here.
+- `/workspace/corner/audio/music/skyline_car.mp3`, 19.26–21.66 seconds. Try this downbeat for the first look at the coupe. Keep the song thin and distant under the conversation, opening out just after “soap.”
+
+### Unresolved
+
+1. **The rescue.** Try a short silent side view from the apology through the landing. Check the wrist from a second angle. Can we follow the same grip past the lip, see both feet clear it and feel the sudden ease of the lift? Save the first upward movement until Gus shuts his eyes.
+2. **The drop and the clock.** Compare the two views down the wall at phone size. The shoes start over pink and finish over pavement. Try the catch at 1:58:00, then skip from 1:58:32 to 1:59:39 over screen seconds 32–34. That puts the first bell at 55 seconds. Test the clock insert muted, with the minute hand advancing one mark as the second hand sweeps round.
+3. **The lock.** Freeze just before the flash. The stuck handle, the lock and Gus behind Marv should all be clear. Check that the door opens only after the lock falls and the pistol is put away.
+4. **The words and the minute.** Scratch dialogue took 42.7 seconds with pauses between turns still to add. Try the reveal by 15 seconds, lift at 41, door by 47 and cut near 59. The transcriber heard “handbag” for “this hand back” and “guys” for “Gus” after “sorry.” It caught “my right hand back,” “Gus, I’m sorry,” “goon,” “coupe” and “Send soap.” Compare those readings under the wind and radio. Give “Afterwards” and “Send soap” their own subtitle beats.
+
+  ────────────────────────────────────────
+  ▸ ls -l /tmp/corner52.qtDV1s/film.md; sed -n '1,120p' /tmp/corner52.qtDV1s/film.md; git status --short |head -20
+    command: /bin/sh -lc "ls -l /tmp/corner52.qtDV1s/film.md; sed -n '1,120p' /tmp/corner52.qtDV1s/film.md; git status --short |head -20"
+    cwd: /workspace
+
+
+  ────────────────────────────────────────
+  ▸ cd /workspace/corner && /workspace/venv/bin/corner prompt save 52 /tmp/corner52.qtDV1s/film.md --title "Right-Hand Man" --dry-run
+    command: /bin/sh -lc 'cd /workspace/corner && /workspace/venv/bin/corner prompt save 52 /tmp/corner52.qtDV1s/film.md --title "Right-Hand Man" --dry-run'
+    cwd: /workspace
+
+Corner’s draft check passed. I’ll save the brief and verify the saved copy. The owner’s wishes are under Fixed, and the revised script, timing, and staging are under Flexible.
+  ────────────────────────────────────────
+  ▸ Editing files
+
+--- /tmp/corner52.qtDV1s/film.md
+
+Suggested script and staging from `/workspace/corner/scripts/part52.md`. Just the two partners, both speaking at normal volume.
+
+
++++ /tmp/corner52.qtDV1s/film.md
+
+Suggested script and staging from `/workspace/corner/scripts/part52.md`. Aim for 59 seconds. Just the two partners, both speaking at normal volume. Gus is handling an emergency. Marv is checking his calendar.
+
+--- /tmp/corner52.qtDV1s/film.md
+
+*He starts easing Gus sideways. Cut to the tower. The second hand whips round to a flurry of ticks. Back to the identical view down the wall. After all that time the shoes have only just cleared the coupe’s mirror.*
+
+
++++ /tmp/corner52.qtDV1s/film.md
+
+*He starts easing Gus sideways. Cut to the tower. The red second hand whips through a full turn and a few ticks more. Back to the identical view down the wall. After all that time the shoes have only just cleared the last strip of pink on the open door.*
+
+--- /tmp/corner52.qtDV1s/film.md
+
+*The door shuts. First stroke of two. Gus lifts his radio in his right hand. His eyes drop to his left wrist between transmissions.*
+
+
++++ /tmp/corner52.qtDV1s/film.md
+
+*The door shuts. First stroke of two. Gus lifts his radio in his right hand. His eyes drop to his left wrist on the second stroke, in the gap between transmissions.*
+
+--- /tmp/corner52.qtDV1s/film.md
+
+1. **The rescue.** Try a short silent side view from the apology through the landing. Check the wrist from a second angle. Can we follow the same grip past the lip, see both feet clear it and feel the sudden ease of the lift? Save the first upward movement until Gus shuts his eyes.
+2. **The drop and the clock.** Compare the two views down the wall at phone size. The shoes start over pink and finish over pavement. Try the catch at 1:58:00, then skip from 1:58:32 to 1:59:39 over screen seconds 32–34. That puts the first bell at 55 seconds. Test the clock insert muted, with the minute hand advancing one mark as the second hand sweeps round.
+
++++ /tmp/corner52.qtDV1s/film.md
+
+1. **The rescue.** Try a short silent side view from the apology through the landing. Check the wrist from a second angle. Follow the same grip past the lip and make sure both feet clear it. Save the first upward movement until Gus shuts his eyes.
+2. **The drop and the clock.** Compare the two views down the wall at phone size. The shoes start over pink and finish over pavement. Try the catch at 1:58:00, then skip from 1:58:32 to 1:59:39 over screen seconds 32–34. That puts the first bell at 55 seconds. Test the clock insert muted, with the minute hand advancing one mark as the second hand sweeps round.
+
+  ────────────────────────────────────────
+  ▸ cd /workspace/corner && /workspace/venv/bin/corner prompt save 52 /tmp/corner52.qtDV1s/film.md --title "Right-Hand Man" && /workspace/venv/bin/corner prompt check 52 && /workspace/venv/bin/python -B -c 'from pathlib import Path; p=Path("/workspace/corner/episodes/part52/PROMPT.md"); t=p.read_text(); assert t.startswith("# The Corner • Part 52 • Right-Hand Man\n\n"+Path("/tmp/corner52.qtDV1s/film.md").read_text().strip()+"\n\n## How to work"); print(p, "matches the planning copy")' && ls -1 episodes/part52/
+    command: /bin/sh -lc "cd /workspace/corner && /workspace/venv/bin/corner prompt save 52 /tmp/corner52.qtDV1s/film.md --title \"Right-Hand Man\" && /workspace/venv/bin/corner prompt check 52 && /workspace/venv/bin/python -B -c 'from pathlib import Path; p=Path(\"/workspace/corner/episodes/part52/PROMPT.md\"); t=p.read_text(); assert t.startswith(\"# The Corner • Part 52 • Right-Hand Man\\n\\n\"+Path(\"/tmp/corner52.qtDV1s/film.md\").read_text().strip()+\"\\n\\n## How to work\"); print(p, \"matches the planning copy\")' && ls -1 episodes/part52/"
+    cwd: /workspace
+
+`/workspace/corner/episodes/part52/PROMPT.md`
+
+- **Right-Hand Man** targets 59 seconds of deadpan rooftop comedy.
+- Gus hangs twelve floors up while Marv’s two-o’clock appointment approaches.
+- Sharpened the hand jokes and added a punchline about insurance.
+- Preserved the pink coupe, Skyline and one safe shot at the stairwell lock.
+- Verified the brief and tested the dialogue. Production has not started.
