@@ -31,6 +31,8 @@ def rehearse(folder, n, rebuilt=None, *, current_sound=False):
         shutil.copy2(TOOLS.parent/name, tool.parent/name)
     for name in ("engine", "kit", "library"):
         shutil.copytree(WORKSPACE/"corner"/name, root/name, ignore=shutil.ignore_patterns("__pycache__"))
+    if (WORKSPACE/"corner/audio/music").is_dir():
+        shutil.copytree(WORKSPACE/"corner/audio/music", root/"audio/music")
     (root/"films").mkdir()
     shutil.copy2(WORKSPACE/"corner/.gitignore", root)
     shutil.copytree(archive, base, ignore=shutil.ignore_patterns(
