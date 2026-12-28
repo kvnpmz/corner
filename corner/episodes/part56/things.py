@@ -71,10 +71,15 @@ def enamel(m):
                     m.ball([0,.02,0],[.009,.016,.002],"fff0af","grain",7,.3,64)
             m.ball([0,0,.002],[.012,.012,.003],"ef9a30","grain",8,.3,64)
 
-def frond(m,a,h,w,n=8,shade=0,drop=0):
+def frond(m,a,h,w,n=8,shade=0,drop=0,fold=0):
     with m.at([0,.212,0],ry(a)):
         def stem(r):
-            return A([.009+w*(.26*r+.74*r*r),h*(2*r-r*r)-drop*r**4,.017*np.sin(r*3.14)])
+            upright=A([.009+w*(.26*r+.74*r*r),h*(2*r-r*r)-drop*r**4,.017*np.sin(r*3.14)])
+            if not fold:return upright
+            # Bend over the lip before dropping down the outside of the pot.
+            rim=A([.009+.178*(1-(1-min(1.,r/.91))**2.1),.123*np.sin(2.9*r)-.207*r**3,.01*np.sin(r*3.14)])
+            rim[0]-=.041*ease(r,.62,.95)
+            return mix(upright,rim,fold)
         pts=[stem(t) for t in np.linspace(0,1,10)]
         m.tube(pts,np.linspace(.004,.001,10),"8eb439","elm",5,.3,64)
         for j in range(n):
@@ -114,7 +119,7 @@ def plant(m,wind=0,trapped=0):
     insert(m,fern())
     with m.at([0,.22,0],rz(wind)):
         with m.at([0,-.22,0]):
-            frond(m,-72+21*trapped,.093-.024*trapped,.23-.067*trapped,8,2,.218*trapped+.038)
+            frond(m,-72+13*trapped,.093,.23,8,2,.038,trapped)
             frond(m,172,.273,.126,8,0,.01)
 
 @lru_cache(maxsize=1)
@@ -178,8 +183,9 @@ def seat(m,t):
     # The belt folds around the pot. Its webbing has a pale stitching line.
     hook=A([.226,.002,-.026])
     buckle=mix([-.27,.30,.205],hook,slide)+A([0,-.013*bounce,.079*np.sin(np.pi*slide)])
-    path=[[-.36,.429,-.233],[-.335,.344,.028],mix([-.32,.351,.077],[-.119,.194,.101],slide),
-          mix([-.283,.313,.188],[-.028,.147,.154],slide),mix([-.274,.304,.213],[.081,.093,.115],slide),buckle]
+    path=[[-.36,.429,-.233],[-.335,.344,.028],mix([-.32,.351,.077],[-.122,.194,.123],slide),
+          mix([-.283,.313,.188],[-.041,.152,.172],slide),mix([-.274,.304,.213],[.111,.108,.176],slide),
+          mix([-.275,.304,.213],[.153,.073,.125],slide),buckle]
     for a,b in zip(path,path[1:]):
         for off,w,c in [(0,.029,"1a182b"),(.023,.001,"b49177"),(-.023,.001,"8b7974")]:
             e=A([.43,.90,0])

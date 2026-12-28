@@ -76,9 +76,14 @@ def pose(k,f):
     o,R=cell(p,f)
     wrist=R@[.035,-.076,.042]
     phone=hands.spec(o+wrist,C@[-.52,-1,.62],R@[-.64,.74,0],R@[0,0,-1],"slab")
-    if 657<=f<679:
-        thumb=pulse(f,665,2.4)
-        phone["thumb"]+=A([18.,38.,22.])*thumb
+    if 642<f<704:
+        # Wrap the thumb around the outside edge. Depress the lit speaker, well above End Call.
+        grip=ease(f,642,648)
+        tap=pulse(f,665,4)
+        screen=hands.spec(o+R@[.086,.049,.012],C@[-.76,-1,.2],R@[-1,-.451,.23],R@[0,.052,-1],"slab")
+        screen["thumb"]=mix(A([-5.,38.,72.]),A([-48.,56.,72.]),tap)
+        screen["oppose"]=-20.+76.54*tap
+        phone=hands.blend(phone,(grip,screen,R@[.042,.00,.003]))
     o,R,w=pistol(p,f)
     right=hands.spec(w,C@[-.62,-1,-.66],R@[1,0,0],R@[0,0,-1],"trigger")
     grab=ease(f,686,703)

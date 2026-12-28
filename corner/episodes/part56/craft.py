@@ -18,7 +18,7 @@ HIDDEN=dict(poised="The spout above the fern, before the interruption.",echo="Ph
             drink="The spout and fern, through the curtain.",
             lift="Match the pot to the passenger seat.")
 SILENCE=[("music","moment.off","moment.on"),("dialogue","line.home.end",None)]
-MATCH=[620,621,854,985,995,1544,1693]
+MATCH=[212,620,621,665,854,985,995,1544,1693,1707]
 
 def floor(k,f,xyz):
     return CAR_FLOOR if f>=1724 else 0.
@@ -37,6 +37,13 @@ def check(play):
     assert when("line.home.end")<b.SIGN<b.ON<b.BELT<b.DRIVE
     assert not any("M" in s["visible"] for s in play.shots)
     assert when("line.twice.end")<b.TAPS[0]<b.TAPS[1]<when("line.hang.start")
+    # Frame the gap under the can, then make the speaker change on an actual thumb press.
+    gap=min(st.can(play.pose("G",f),f)[0][1]-.224-.784 for f in range(192,241))
+    assert .024<=gap<=.030, ("ironing board",gap)
+    p=play.pose("G",665)
+    o,r=st.cell(p,665)
+    thumb=(hands.grip(p,"R",(1,))-o)@r
+    assert np.linalg.norm(thumb-[0,.008,-.015])<.012, ("speaker",thumb)
     # His shooting hand must be off the phone before he touches the gun.
     for f in range(700,1286):
         p=play.pose("G",f)
