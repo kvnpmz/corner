@@ -18,7 +18,7 @@ The [change and test record](evidence.md) covers the review through `0657520` an
 
 ## Scenario index
 
-The 13 feature files contain 206 scenarios and outlines, expanding to 329 examples. They reference 373 distinct test methods. IDs stay with a behavior when a file moves. These are Gherkin documents, with the existing tests serving as evidence. The feature files do not execute the application.
+The 13 feature files contain 206 scenarios and outlines, expanding to 329 examples. They reference 374 distinct test methods. IDs stay with a behavior when a file moves. These are Gherkin documents, with the existing tests serving as evidence. The feature files do not execute the application.
 
 | IDs | Subject |
 |---|---|

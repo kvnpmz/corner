@@ -101,7 +101,11 @@ def speaker(voice):
 
 
 def takekey(voice, text, alt):
-    return hashlib.sha256(json.dumps([speakers[speaker(voice)][1], voice, text, alt]).encode()).hexdigest()
+    key = [speakers[speaker(voice)][1], voice, text, alt]
+    if voice == "marv":
+        # The public voice name stayed the same when the profile and timing changed.
+        key.append("clean-tight-v1")
+    return hashlib.sha256(json.dumps(key).encode()).hexdigest()
 
 
 def takepath(voice, text, alt):

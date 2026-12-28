@@ -433,6 +433,11 @@ class Studio(unittest.TestCase):
         old = sound.takepath("jean", "Hello.", "hello-0")
         self.assertTrue(old.name.startswith("pocket-jean-"))
         self.assertNotEqual(old, sound.takepath("marv", "Hello.", "hello-0"))
+        # Only Marv's cache changed when the cleaner voice and timing were installed.
+        self.assertNotEqual(sound.takepath("marv", "Hello.", "hello-0").name,
+                            "pocket-marv-39515baec33b3ec0e310980d.wav")
+        self.assertEqual(sound.takepath("javert", "Hello.", "hello-0").name,
+                         "pocket-javert-2ba669487584efaa344c8c00.wav")
 
     def test_speaker_routing_and_custom_alternate(self):
         self.script.write_text("**X / hello** Hello!\n")

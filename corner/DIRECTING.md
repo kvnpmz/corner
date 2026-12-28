@@ -141,7 +141,7 @@ Once you've picked the readings through that line, look for **film frames** on t
 
 **Repairing a take.** If a good take has one bad spot, name a `repair` in the read and write `repair(id, name, raw)` in `craft.py`. It receives the recording as 48 kHz mono samples and returns a new array. Give the repair a new name whenever you change what it does. Part 25's `song.py` tunes a spoken take into a sung line this way.
 
-**Trying a line quickly**, without an episode:
+**Try a line without an episode.** The `marv` command applies the approved timing to the cleaner voice. It leaves quick reads alone and speeds up slower reads by up to 7% before Corner measures them. No extra speed adjustment is needed.
 
 ```sh
 /workspace/tools/pocket-tts/say marv "It said four minutes." /tmp/line.wav

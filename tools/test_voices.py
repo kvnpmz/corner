@@ -1,9 +1,12 @@
 import json
+import math
 import os
 import re
 import subprocess
 import tempfile
 import unittest
+import wave
+from array import array
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -38,6 +41,28 @@ def run(*args):
 
 
 class VoiceToolTest(unittest.TestCase):
+    def test_marv_timing(self):
+        # Two seconds of 100 Hz tone with 500 ms of silence on each side.
+        # Corner keeps 60 ms around the tone. Retimed takes get new 300 ms margins.
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / "raw.wav", Path(tmp) / "out.wav"
+            cycle = array("h", (round(8000 * math.sin(i * math.tau / 240)) for i in range(240)))
+            with wave.open(str(src), "wb") as w:
+                w.setparams((1, 2, 24000, 0, "NONE", ""))
+                w.writeframes(bytes(24000) + cycle.tobytes() * 200 + bytes(24000))
+            for count, seconds in [(4, 0.60 + 2.06 / 1.07), (11, 2.60), (12, 3.00)]:
+                with self.subTest(count=count):
+                    text = " ".join(["don't", "thirty-five"] + ["word"] * (count - 2))
+                    result = run(PYTHON, "-IB", TOOLS / "pocket-tts/marv.py", src, dst, text)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    with wave.open(str(dst), "rb") as w:
+                        self.assertAlmostEqual(w.getnframes() / w.getframerate(), seconds, delta=.002)
+                        w.setpos(18000)
+                        tone = array("h", w.readframes(24000))
+                        self.assertAlmostEqual(sum(a <= 0 < b for a, b in zip(tone, tone[1:])), 100, delta=1)
+                    if count == 12:
+                        self.assertEqual(dst.read_bytes(), src.read_bytes())
+
     def test_versions(self):
         expected = {"pocket-tts/say": "pocket-tts 3.3.0", "phonon/say": "ptts 0.9.0",
                     "parakeet/hear": "parakeet v0.12.0 tdt-0.6b-v3 int8"}
