@@ -10,7 +10,7 @@ HIDDEN = {
     "national":"Marv's view across the street. The two men are behind the camera."
 }
 PRINCIPAL={"regular":"R"}
-MATCH=[17,46,53,70,279,322,438,570,1490,1567,1593]
+MATCH=[17,46,53,70,279,322,438,577,602,634,961,1151,1501,1578,1604]
 
 def inputs():
     import marv_pistol, street_life

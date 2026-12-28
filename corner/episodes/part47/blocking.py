@@ -2,6 +2,7 @@
 import numpy as np
 from ensemble.bones import slerp
 from model import A, ry, rx, rz, mix
+from directions import when
 from motion import ease, keys
 
 def prop(name, f):
@@ -33,16 +34,18 @@ def prop(name, f):
             (273,-.516,1.388,2.209,29,57,8),
             (304,-.516,1.388,2.209,29,57,8),
             (357,-.475,1.211,1.939,54,34,5),
-            (479,-.475,1.211,1.939,54,34,5),
-            (515,-.258,1.295,1.815,87,63,7),
-            (545,-.431,1.315,1.944,53,29,2),
-            (616,-.431,1.315,1.944,53,29,2),
-            (667,-.477,1.221,1.963,54,34,6),
-            (907,-.477,1.221,1.963,54,34,6),
-            (934,-.452,1.276,1.933,55,29,2),
-            (998,-.452,1.276,1.933,55,29,2),
-            (1024,-.583,1.06,2.035,37,12,-33)])
+            (when('line.welcome.end-50'),-.475,1.211,1.939,54,34,5),
+            (when('line.welcome.end-14'),-.258,1.295,1.815,87,63,7),
+            (when('line.count.start+4'),-.431,1.315,1.944,53,29,2),
+            (when('line.today.start-3'),-.431,1.315,1.944,53,29,2),
+            (when('line.today.end-9'),-.477,1.221,1.963,54,34,6),
+            (when('line.hands.start+22'),-.477,1.221,1.963,54,34,6),
+            (when('line.hands.start+49'),-.452,1.276,1.933,55,29,2),
+            (when('line.gooning.start+1'),-.452,1.276,1.933,55,29,2),
+            (when('line.gooning.start+27'),-.583,1.06,2.035,37,12,-33)])
         return A([x,y,z]),ry(yaw)@rx(tilt)@rz(roll)
 
 def doorangle(f):
-    return (24*ease(f,1463,1501)+22*ease(f,1513,1576))*(1-ease(f,1580,1593))
+    line=when('line.you.start')
+    close=when('shot.exit.start')
+    return (24*ease(f,line+21,line+59)+22*ease(f,line+71,close-4))*(1-ease(f,close,close+13))

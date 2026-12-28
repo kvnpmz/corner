@@ -30,13 +30,18 @@ def design(session):
     session.fx('cloth',60,db=-35,seconds=.32)
     puff(69,-31,130,1383,225,.049,.08)
     for f in (89,104,118):puff(f,-36,122,660,102,.066,.13)
-    for f in (242,303,497,523,645,909,1005,1408):
-        session.fx('paper',f,db=-39 if f!=523 else -34,seconds=.44,pan=-.09)
-    session.fx('cloth',925,db=-40,seconds=.51)
+    offer=when('line.welcome.end-6')
+    hands=when('line.hands.start')
+    goon=when('line.gooning.start')
+    rhyme=when('line.rhyme.end')
+    reply=when('line.you.start')
+    for f in (242,303,offer-26,offer,when('line.today.start+26'),hands+24,goon+8,rhyme-18):
+        session.fx('paper',f,db=-34 if f==offer else -39,seconds=.44,pan=-.09)
+    session.fx('cloth',hands+40,db=-40,seconds=.51)
     # Door latch, hinge, then two resonances under the shut.
-    puff(1457,-34,405,4358,511,.039,-.15)
-    puff(1460,-35,115,1126,145,.057,-.15)
-    session.fx('cloth',1455,db=-38,seconds=.55,pan=-.1)
+    puff(reply+15,-34,405,4358,511,.039,-.15)
+    puff(reply+18,-35,115,1126,145,.057,-.15)
+    session.fx('cloth',reply+13,db=-38,seconds=.55,pan=-.1)
     puff(slam,-25,108,1622,94,.069,-.04)
     puff(slam+1,-28,78,339,68,.12,-.04)
     puff(slam+1,-35,757,4257,603,.058,-.04)
@@ -46,9 +51,9 @@ def design(session):
     x=.48*np.sin(p)+np.sin(2*p)+.36*np.sin(3*p)+.46*sound.air(rng,len(t),100,440)
     session.add('atmosphere',x/(1+1.7*(t-.6)**2),frame=slam,db=-32,fade=.145,pan=.17)
     # Roll off the speaker, dip under "hands", let the last line be dry.
-    radio=sound.raw("audio/music/neon_drive.wav")[:when("line.you.start")*1600]
+    radio=sound.raw("audio/music/neon_drive.wav")[:reply*1600]
     t=np.arange(len(radio))/1600
-    ramp=np.interp(t,[0,13,24,46,53,70,89,911,933,991,1002,1395,1440],[1.91,1.68,1,1,.54,.54,1,1,.61,.61,1,1,0])
+    ramp=np.interp(t,[0,13,24,46,53,70,89,hands+26,hands+48,goon-6,goon+5,rhyme-31,reply-2],[1.91,1.68,1,1,.54,.54,1,1,.61,.61,1,1,0])
     session.add('music',sound.filt(radio,[184,4730])*ramp,db=-34,fade=.036,pan=-.12)
     skyline=sound.raw('audio/music/skyline_car.mp3')
     session.add('music',skyline,frame=slam+3,db=-24.6,fade=.055)

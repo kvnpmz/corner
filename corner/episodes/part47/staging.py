@@ -6,6 +6,7 @@ from ensemble import men as palette, studio
 import street_life, look, play, business, street, marv_pistol, pink_coupe as coupe
 from model import A, Mesh, ry, rx, rz
 from motion import ease
+from directions import when
 
 def paper_maps(scope):
     for banknote in [True,False]:
@@ -39,7 +40,7 @@ def cash(m,f):
     m.box([0,.034,0],[.17,.076,.001],'a1ab73','grain',5,32)
     street.wall(m,0,.034,.0006,.17,.075,'ffffff','bill',33)
 def sheet(m,f):
-    if f>=1320:return
+    if f>=when('line.rhyme.start+53'):return
     m.box([0,.094,0],[.207,.249,.004],'c29c6d','grain',4,32)
     street.wall(m,0,.094,.0022,.204,.247,'ffffff','register',33)
     with m.at([0,0,-.0022],ry(180)):
@@ -58,13 +59,13 @@ def doorframe(m,f):
 PROPS=dict(doorframe=doorframe,cash=cash,tray=tray,sheet=sheet,pistol=pistol)
 
 def car(f):
-    travel=max(0,(f-1596)/30)**2*2.59
+    travel=max(0,(f-when('shot.exit.start+16'))/30)**2*2.59
     from blocking import doorangle
     angle=doorangle(f)
-    return coupe.Controls(door_left=angle,door_right=angle*.81 if f>=1580 else 0,travel=travel),A([-.34+travel,0,3.53]),ry(90)
+    return coupe.Controls(door_left=angle,door_right=angle*.81 if f>=when('shot.exit.start') else 0,travel=travel),A([-.34+travel,0,3.53]),ry(90)
 
 def pose(k,f):
-    if f>=1580:
+    if f>=when('shot.exit.start'):
         from pink_coupe.fittings import ride
         controls,pos,rot=car(f)
         return ride(f,driver=k=='G',controls=controls,pos=pos,rot=rot,channels=dict(smile=-.48 if k=='M' else -.1))
@@ -156,6 +157,6 @@ def draw(f,layers,*,readback=None):
     scene=[road,*layers[1:]]
     common=dict(time=f/30,distanceRun=controls.travel,**layers[0])
     lens=play.lenses[f]
-    if f>=1436:
+    if f>=when('shot.handle.start'):
         return coupe.through_glass(scope,lens,controls,cast='',pos=pos,rot=rot,omit=('glass_L','glass_R'),scene=scene,common=common,readback=readback)
     return scope.render(scene+[parked],lens,common,clear=(.52,.699,.92),readback=readback)

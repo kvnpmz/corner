@@ -12,7 +12,7 @@ Gus points with the sheet. Across the cobbles, FIRST NATIONAL. Marv reels.
 
 **G / national** First National. Across the street.
 
-**M / two** There's two banks on Fifth Street?
+**M / two** There's 2 banks on Fifth Street?
 
 Gus waits for his partner to finish counting.
 
@@ -20,15 +20,15 @@ Gus waits for his partner to finish counting.
 
 Cut wide. SPERM BANK fills the space over Marv. This one he knows.
 
-**M / welcome** For three weeks. Nobody's robbed it. You're welcome.
+**M / welcome** For 3 weeks. Nobody's robbed it. You're welcome.
 
 Gus starts to give the sheet back, then checks the number.
 
-**G / count** You signed in thirty-eight times.
+**G / count** You signed in 38 times.
 
-**M / today** Thirty-nine. They haven't put today's in yet.
+**M / today** 39. They haven't put today's in yet.
 
-**G / minutes** The robbers were in and out in four minutes.
+**G / minutes** The robbers were in and out in 4 minutes.
 
 **M / amateurs** Amateurs.
 
@@ -42,7 +42,7 @@ The paper comes down. Gus looks Marv in the eye.
 
 **M / deposit** They made a withdrawal. I made a deposit. It balances out.
 
-**G / millions** They took two million dollars.
+**G / millions** They took $2 million.
 
 Marv has the floor. He intends to keep it.
 

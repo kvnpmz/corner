@@ -54,8 +54,8 @@
     "speech": {
       "from": [-1.123,1.821,2.533,0.296,1.46,1.281,33],
       "to": [-0.864,1.664,2.262,0.279,1.554,1.28,31],
-      "at": 1301,
-      "until": 1422,
+      "at": "line.rhyme.start+34",
+      "until": "line.rhyme.end-4",
       "curve": "ease"
     },
     "last": [-0.647,1.674,2.456,0.257,1.614,1.327,24],
@@ -173,7 +173,7 @@
     },
     {
       "id": "ourbank",
-      "at": 437,
+      "at": "line.truth.end",
       "camera": "reveal",
       "visible": [
         "M",
@@ -183,7 +183,7 @@
     },
     {
       "id": "perfect",
-      "at": 485,
+      "at": "word.welcome.nobodys-2",
       "camera": "marv",
       "visible": [
         "M"
@@ -192,7 +192,7 @@
     },
     {
       "id": "log",
-      "at": 522,
+      "at": "line.welcome.end-7",
       "camera": "log",
       "visible": [
         "G"
@@ -201,7 +201,7 @@
     },
     {
       "id": "entries",
-      "at": 572,
+      "at": "line.count.start+31",
       "visible": [
         "G"
       ],
@@ -210,7 +210,7 @@
     },
     {
       "id": "correction",
-      "at": 614,
+      "at": "line.today.start-5",
       "camera": "marv",
       "visible": [
         "M"
@@ -219,7 +219,7 @@
     },
     {
       "id": "report",
-      "at": 687,
+      "at": "line.minutes.start-2",
       "camera": "report",
       "visible": [
         "G"
@@ -228,7 +228,7 @@
     },
     {
       "id": "amateurs",
-      "at": 767,
+      "at": "line.amateurs.start-25",
       "camera": "amateurs",
       "visible": [
         "M"
@@ -237,7 +237,7 @@
     },
     {
       "id": "weapon",
-      "at": 820,
+      "at": "line.weapon.start-2",
       "camera": "weapon",
       "visible": [
         "G"
@@ -246,7 +246,7 @@
     },
     {
       "id": "busy",
-      "at": 883,
+      "at": "line.hands.start-2",
       "camera": "busy",
       "visible": [
         "M"
@@ -255,7 +255,7 @@
     },
     {
       "id": "goon",
-      "at": 990,
+      "at": "line.gooning.start-7",
       "camera": "count",
       "visible": [
         "G"
@@ -264,7 +264,7 @@
     },
     {
       "id": "balance",
-      "at": 1070,
+      "at": "line.deposit.start-4",
       "camera": "balance",
       "visible": [
         "M"
@@ -273,7 +273,7 @@
     },
     {
       "id": "cost",
-      "at": 1186,
+      "at": "line.millions.start-7",
       "camera": "exhausted",
       "visible": [
         "G"
@@ -282,7 +282,7 @@
     },
     {
       "id": "speech",
-      "at": 1263,
+      "at": "line.rhyme.start-4",
       "camera": "speech",
       "visible": [
         "M"
@@ -291,7 +291,7 @@
     },
     {
       "id": "handle",
-      "at": 1436,
+      "at": "line.you.start-6",
       "camera": "door",
       "visible": [
         "G"
@@ -300,7 +300,7 @@
     },
     {
       "id": "last",
-      "at": 1506,
+      "at": "line.you.start+64",
       "camera": "last",
       "visible": [
         "M"
@@ -309,7 +309,7 @@
     },
     {
       "id": "exit",
-      "at": 1580,
+      "at": "line.you.end+26",
       "camera": "exit",
       "visible": [
         "G",
@@ -319,7 +319,7 @@
     },
     {
       "id": "drive",
-      "at": 1610,
+      "at": "line.you.end+56",
       "visible": [
         "G",
         "M"
@@ -398,7 +398,7 @@
         "to": "sheet",
         "grip": "card",
         "rise": 0,
-        "until": 1303,
+        "until": "line.rhyme.start+36",
         "fall": 12,
         "lean": false
       }
@@ -580,7 +580,7 @@
       "accept",
       "M",
       "feel",
-      508,
+      "word.welcome.youre-4",
       {
         "mood": "proud"
       }
@@ -589,7 +589,7 @@
       "read",
       "G",
       "look",
-      530,
+      "line.count.start-11",
       {
         "to": "sheet.text"
       }
@@ -598,7 +598,7 @@
       "credit",
       "M",
       "look",
-      546,
+      "line.count.start+5",
       {
         "to": "sheet.text"
       }
@@ -607,7 +607,7 @@
       "fix",
       "M",
       "look",
-      612,
+      "line.today.start-7",
       {
         "to": "G"
       }
@@ -616,7 +616,7 @@
       "hear",
       "G",
       "look",
-      635,
+      "line.today.start+16",
       {
         "to": "M"
       }
@@ -625,7 +625,7 @@
       "fast",
       "M",
       "feel",
-      781,
+      "line.amateurs.start-11",
       {
         "mood": "cold",
         "strength": 0.75
@@ -635,7 +635,7 @@
       "wait",
       "G",
       "feel",
-      819,
+      "line.weapon.start-3",
       {
         "mood": "glare",
         "strength": 0.44
@@ -645,7 +645,7 @@
       "explain",
       "M",
       "feel",
-      889,
+      "line.hands.start+4",
       {
         "mood": "affront",
         "strength": 0.85
@@ -655,7 +655,7 @@
       "readon",
       "G",
       "look",
-      905,
+      "line.hands.start+20",
       {
         "to": "sheet.text"
       }
@@ -664,7 +664,7 @@
       "accuse",
       "G",
       "look",
-      1008,
+      "line.gooning.start+11",
       {
         "to": "M"
       }
@@ -673,7 +673,7 @@
       "runout",
       "G",
       "feel",
-      1022,
+      "line.gooning.start+25",
       {
         "mood": "cold",
         "strength": 0.32
@@ -683,7 +683,7 @@
       "reasonable",
       "M",
       "feel",
-      1072,
+      "line.deposit.start-2",
       {
         "mood": "neutral"
       }
@@ -692,7 +692,7 @@
       "equal",
       "M",
       "feel",
-      1162,
+      "word.deposit.balances+5",
       {
         "mood": "amused"
       }
@@ -701,7 +701,7 @@
       "score",
       "M",
       "feel",
-      1269,
+      "line.rhyme.start+2",
       {
         "mood": "proud",
         "strength": 0.63
@@ -711,7 +711,7 @@
       "beam",
       "M",
       "feel",
-      1406,
+      "line.rhyme.end-20",
       {
         "mood": "grin",
         "values": {
@@ -725,7 +725,7 @@
       "ruined",
       "M",
       "feel",
-      1562,
+      "line.you.end+8",
       {
         "mood": "hurt",
         "values": {
@@ -740,7 +740,7 @@
       "ready",
       "G",
       "place",
-      1377,
+      "line.rhyme.end-49",
       {
         "stand": [-1.125,2.269,55]
       }
@@ -749,7 +749,7 @@
       "window",
       "G",
       "hand",
-      1463,
+      "line.you.start+21",
       {
         "side": "R",
         "to": "doorframe",
@@ -759,7 +759,7 @@
         "fwd": [-1,0.16,0.16],
         "palm": [0.1,0,0.97],
         "rise": 27,
-        "until": 1518,
+        "until": "line.you.start+76",
         "fall": 19,
         "offset": [-0.009,0,-0.006]
       }
@@ -768,7 +768,7 @@
       "rideg",
       "G",
       "look",
-      1579,
+      "shot.exit.start-1",
       {
         "to": [0,0]
       }
@@ -777,7 +777,7 @@
       "ridem",
       "M",
       "look",
-      1579,
+      "shot.exit.start-1",
       {
         "to": [0,0]
       }
@@ -813,7 +813,7 @@
       "pride",
       "M",
       "turn",
-      513,
+      "word.welcome.welcome-2",
       {
         "values": {
           "pitch": -5
@@ -827,7 +827,7 @@
       "off",
       "M",
       "feel",
-      617,
+      "line.today.start-2",
       {
         "mood": "amused",
         "strength": 0.77
@@ -837,7 +837,7 @@
       "pointout",
       "M",
       "nod",
-      657,
+      "word.today.todays+3",
       {
         "strength": 0.43
       }
@@ -846,7 +846,7 @@
       "skim",
       "G",
       "look",
-      643,
+      "line.today.start+24",
       {
         "to": "sheet.text",
         "manner": "sidelong"
@@ -856,7 +856,7 @@
       "four",
       "G",
       "look",
-      708,
+      "line.minutes.start+19",
       {
         "to": "M"
       }
@@ -865,7 +865,7 @@
       "ugh",
       "M",
       "turn",
-      792,
+      "line.amateurs.start",
       {
         "values": {
           "roll": -5,
@@ -880,7 +880,7 @@
       "placeit",
       "M",
       "turn",
-      913,
+      "word.hands.desk",
       {
         "values": {
           "yaw": 14,
@@ -895,7 +895,7 @@
       "fullL",
       "M",
       "hand",
-      948,
+      "word.hands.hands-5",
       {
         "side": "L",
         "pose": "open",
@@ -903,7 +903,7 @@
         "fwd": [0.42,0.38,0.89],
         "palm": [0.57,0.77,-0.42],
         "rise": 16,
-        "until": 972,
+        "until": "line.hands.end-10",
         "fall": 18
       }
     ],
@@ -911,7 +911,7 @@
       "fullR",
       "M",
       "hand",
-      953,
+      "word.hands.hands",
       {
         "side": "R",
         "pose": "open",
@@ -919,7 +919,7 @@
         "fwd": [0.4,0.41,0.93],
         "palm": [0.64,0.83,-0.42],
         "rise": 18,
-        "until": 975,
+        "until": "line.hands.end-7",
         "fall": 19
       }
     ],
@@ -927,7 +927,7 @@
       "empty",
       "M",
       "lean",
-      947,
+      "word.hands.hands-6",
       {
         "values": {
           "bx": -4
@@ -941,7 +941,7 @@
       "frown",
       "G",
       "blink",
-      984,
+      "line.hands.end+2",
       {
         "width": 6
       }
@@ -950,7 +950,7 @@
       "item",
       "M",
       "look",
-      1078,
+      "line.deposit.start+4",
       {
         "to": "bank",
         "manner": "sidelong"
@@ -960,7 +960,7 @@
       "own",
       "M",
       "look",
-      1100,
+      "word.deposit.i-3",
       {
         "to": "G"
       }
@@ -969,7 +969,7 @@
       "paid",
       "M",
       "nod",
-      1119,
+      "word.deposit.deposit+4",
       {
         "strength": 0.7
       }
@@ -978,7 +978,7 @@
       "even",
       "M",
       "turn",
-      1171,
+      "word.deposit.out",
       {
         "values": {
           "roll": -4,
@@ -993,7 +993,7 @@
       "price",
       "G",
       "turn",
-      1224,
+      "line.millions.start+31",
       {
         "values": {
           "pitch": 4
@@ -1007,7 +1007,7 @@
       "proud",
       "M",
       "lean",
-      1302,
+      "word.rhyme.mine+7",
       {
         "values": {
           "bx": -4
@@ -1021,7 +1021,7 @@
       "acceptance",
       "M",
       "blink",
-      1327,
+      "line.rhyme.start+60",
       {
         "width": 6
       }
@@ -1030,7 +1030,7 @@
       "salute",
       "M",
       "hand",
-      1356,
+      "word.rhyme.thank-9",
       {
         "side": "L",
         "pose": "open",
@@ -1038,7 +1038,7 @@
         "fwd": [-0.77,0.54,0.09],
         "palm": [-0.2,0,-1],
         "rise": 22,
-        "until": 1392,
+        "until": "line.rhyme.end-34",
         "fall": 19
       }
     ],
@@ -1046,7 +1046,7 @@
       "claim",
       "M",
       "nod",
-      1370,
+      "word.rhyme.thank+5",
       {
         "strength": 0.59
       }
@@ -1055,7 +1055,7 @@
       "fearless",
       "M",
       "turn",
-      1418,
+      "word.rhyme.bank+3",
       {
         "values": {
           "pitch": -5
@@ -1069,7 +1069,7 @@
       "stung",
       "M",
       "blink",
-      1559,
+      "line.you.end+5",
       {
         "width": 5
       }
@@ -1078,7 +1078,7 @@
       "denied",
       "M",
       "lean",
-      1567,
+      "line.you.end+13",
       {
         "values": {
           "bx": -4
@@ -1125,12 +1125,12 @@
   },
   "subtitles": {
     "welcome": [
-      "For three weeks.",
+      "For 3 weeks.",
       "Nobody's robbed it.",
       "You're welcome."
     ],
     "today": [
-      "Thirty-nine.",
+      "39.",
       "They haven't put today's in yet."
     ],
     "hands": [
