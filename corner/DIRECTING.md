@@ -554,7 +554,7 @@ These live in `engine/` and are safe to use from any episode. `corner help pink_
 | **The pink coupe** | put `{"pink_coupe": "v1"}` in `assets.json` and import `pink_coupe`. In `stage`, use `samplers=pink_coupe.SAMPLERS` and `episode=pink_coupe.shader()`, which paints the men too, and add `pink_coupe.upload(scope)`. `Controls` steers, rolls and opens the doors. `through_glass(..., readback=readback)` draws people behind the windscreen |
 | **Riding in it** | `pink_coupe.fittings.ride(frame, driver=True)` seats a live actor with hands on the wheel. `belt`, `wipers` and `ticket` add the fittings. Draw the car with `cast=""` |
 | **Marv's pistol** | `marv_pistol` is a painted close-up and `marv_pistol.SOUND` its shot. The firing take has the tuxedo sleeve built in, so with a shirt draw `asset=marv_pistol.PROP`. `pistol_aim.place` points it, and `check_insert` proves that the line of fire is clear |
-| **Signs, paper and phone screens** | `lettering.sign("FIRST NATIONAL", 1056, 188, "372331", "ffda8a", border="e6bf80")` paints a sign with the words as large as they fit. For anything with more on it start with `page = lettering.Page(680, 1400, "142139")`, then `page.text("12:05", 340, 338, "ffbd61", 185)`, `page.fit(words, box, color)`, `page.status("fff4dc", "10:47")` for the top row of a phone, and `page.draw` for shapes. Text that would run off the page is refused. `.grain(3)` gives the finished picture some tooth. Store it with `studio.scene(stop, maps=lambda: {"bank": sign.grain(3)})`, or with `scope.map` in a `stage` of your own, and `lettering.hang(m, "bank", 2.6, .46, [0, 2.4, .5])` puts it in the set |
+| **Signs, paper and phone screens** | `lettering.sign("FIRST NATIONAL", 1056, 188, "372331", "ffda8a", border="e6bf80")` paints a sign with the words as large as they fit. For anything with more on it, such as a newspaper, a certificate, a menu or a lock screen, start with `page = lettering.Page(680, 1400, "142139")`, then `page.text("12:05", 340, 338, "ffbd61", 185)`, `page.fit(words, box, color)`, `page.status("fff4dc", "10:47")` for the top row of a phone, and `page.draw` for shapes. Text that would run off the page is refused. `.grain(3)` gives the finished picture some tooth. Store it with `studio.scene(stop, maps=lambda: {"bank": sign.grain(3)})`, or with `scope.map` in a `stage` of your own, and `lettering.hang(m, "bank", 2.6, .46, [0, 2.4, .5])` puts it in the set |
 | **The car radio and the engine** | `session.radio` and `session.engine` in `mix.py`, described under [Sound](#sound) |
 | **Footsteps** | `footsteps.contacts({"G": play.curves["G"][:, play.columns.index("walk")]})` finds the landing frames, and `footsteps.shoe(rng, actor)` makes one step. Give `frequency` in Hz for a new actor |
 | **People and traffic** | `street_life.upload(scope)`, then `walker(...)`, or `place(mesh, vehicle(kind, i), at)` with a tram, truck, van or car. `crowd` counts who is really visible |
@@ -588,6 +588,8 @@ After designing a face, check it in motion and in the film's own light, not only
 ## Places to copy from
 
 Released films keep their source in `../archive/corner/partN/`. Copy the part you need into your episode and adapt it. Never import from the archive, and expect to change names and light.
+
+Search before you build: `corner reference find "wanted poster"` names the file and the function behind it, for pieces from Part 37 on. The table covers older films.
 
 | For | Look at |
 |---|---|

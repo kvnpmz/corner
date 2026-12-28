@@ -75,6 +75,10 @@ class LetteringTests(unittest.TestCase):
         np.testing.assert_allclose(rows[0], rows[1], atol=.012)
         self.assertGreater(rows[0][0], .05)
         self.assertLess(rows[0][2], .95)
+        page = lettering.Page(1360, 700, '000000')     # its height is given in pixels, like every other place
+        page.status('ffffff', '10:47', y=300)
+        _, top, _, bottom = self.inked(page, 0)
+        self.assertTrue(265 < top < 300 < bottom < 335, (top, bottom))
 
     def test_grain_is_repeatable_and_keeps_the_color(self):
         page = lettering.Page(300, 200, '336699')

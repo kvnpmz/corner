@@ -27,7 +27,8 @@ def add_arguments(parser):
 
 
 def _words(text):
-    return re.findall(r'[^\W_]+', text.casefold().replace('\\n', ' '))
+    """The words in a text. A plural counts as its singular, so "curtain" finds "curtains" too."""
+    return [catalog.singular(w) for w in re.findall(r'[^\W_]+', text.casefold().replace('\\n', ' '))]
 
 
 def _sources(root, n, words):

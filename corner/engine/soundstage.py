@@ -83,7 +83,8 @@ class Session:
         self._views("music", x, first, [(first, heard, db), *then], under, pan, fade)
 
     def engine(self, at, until=None, *, key=None, leave=None, db=-27, heard="full", then=(), under=1., pan=0., seed=None, fade=.02):
-        """Start a car. The engine catches at the given time, after its starter strains from key. From leave it pulls away.
+        """Start a car. key is the turn of the ignition, when the starter begins to strain. The engine catches at the
+        given time and idles, and from leave it pulls away.
 
         heard is full beside the car, muffled from indoors or distant, and then lists the changes as for radio.
         """

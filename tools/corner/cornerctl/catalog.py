@@ -35,10 +35,17 @@ def words(text):
 
 
 @lru_cache(maxsize=None)
-def stem(word):
-    """What the forms of a word share, such as walk for walks, walking and walker."""
+def singular(word):
+    """A word without its plural ending, such as curtain for curtains and box for boxes."""
     for _ in range(2):
         word = re.sub(r'(?<=[sxzh])es$|(?<!s)s$', '', re.sub(r'(?<=\w{2})ie[sd]$', 'y', word))
+    return word
+
+
+@lru_cache(maxsize=None)
+def stem(word):
+    """What the forms of a word share, such as walk for walks, walking and walker."""
+    word = singular(word)
     return re.sub(r'([bdgkmnprt])\1$', r'\1', re.sub(r'(?<=\w{3})(ion|ing|ed|er|e)$', '', word))
 
 

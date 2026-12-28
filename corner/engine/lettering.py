@@ -101,16 +101,17 @@ class Page:
         self.text(words, (left + right - c - a) / 2, (top + bottom - d - b) / 2, color, low, anchor="lt", serif=serif)
         return low
 
-    def status(self, color, time="", y=42):
+    def status(self, color, time="", y=None):
         """The top row of a phone: signal bars, a full battery and the time if you give one. y is the middle of the row."""
         s, pen = self.image.width / 680, self.draw
+        y = 42 * s if y is None else y
         for i in range(4):
-            pen.rectangle([s * v for v in (510 + 12 * i, y + 7 - 6 * i, 516 + 12 * i, y + 13)], fill=ink(color))
-        pen.rounded_rectangle([s * v for v in (579, y - 14, 635, y + 12)], 5 * s, outline=ink(color), width=max(1, round(4 * s)))
-        for box in ((585, y - 8, 620, y + 6), (638, y - 7, 641, y + 5)):
-            pen.rectangle([s * v for v in box], fill=ink(color))
+            pen.rectangle((s * (510 + 12 * i), y + s * (7 - 6 * i), s * (516 + 12 * i), y + s * 13), fill=ink(color))
+        pen.rounded_rectangle((s * 579, y - s * 14, s * 635, y + s * 12), 5 * s, outline=ink(color), width=max(1, round(4 * s)))
+        for left, top, right, bottom in ((585, 8, 620, 6), (638, 7, 641, 5)):
+            pen.rectangle((s * left, y - s * top, s * right, y + s * bottom), fill=ink(color))
         if time:
-            self.text(time, 40 * s, y * s, color, max(SMALLEST, round(32 * s)), anchor="lm")
+            self.text(time, 40 * s, y, color, max(SMALLEST, round(32 * s)), anchor="lm")
 
     def grain(self, seed, amount=.035):
         """The picture for scope.map, with the tooth of paper and a faint wash so that it doesn't look like a screenshot."""
@@ -123,7 +124,7 @@ class Page:
 
 
 def sign(words, width, height, paper, color, *, border=None, serif=False):
-    """A finished sign as a Page: the words as large as they fit and, if you give its color, a double border.
+    """A finished sign, poster, label or plaque as a Page: the words as large as they fit and, if you give its color, a double border.
 
     Light letters get a soft drop shadow.
     """
