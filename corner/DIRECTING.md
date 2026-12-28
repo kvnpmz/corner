@@ -500,7 +500,8 @@ Corner runs the standard checks automatically on the early cut and the review mo
 | `crossings(f, people)` | pairs that must not pass through each other on frame `f`, such as two sleeves. Yield `(name, mesh, name, mesh)`, plus a depth in metres if a grip may sink in. `people` maps each visible actor to `(pose, mesh)` |
 | `FLOOR` or `floor(k, f, xyz)` | the height of the ground, for stairs, decks and raised floors |
 | `UNAUDITED` | actors whose feet and seams the standard check should leave out: `{"C": "test_claire"}`, or a plain reason instead of a test |
-| `SILENCE` | stretches that must be silent: `(stem, first sample, end sample)` |
+| `SILENCE`, `AUDIBLE` | stretches where a stem must be silent, or heard in every second: `[("music", 0, "moment.on")]`. A time is a place in the film, `None` for the end, or a sample number |
+| `LANDS` | sounds that must start on a frame of the picture: `[("foley", "moment.report")]`. Starting on the next frame is fine too |
 | `ISOLATED_UNTIL` | for a film that opens on voices alone: the sample number before which nothing else may be heard. A second is 48,000 samples |
 | `MIN_SPEECH`, `MIN_SEPARATION_DB` | how loud a line must be, and how far speech sits above everything else. Lower them for a whisper or a loud finish, and check the result by ear |
 | `MATCH`, `POSES` | extra frames to compare at full size, and extra poses to test in Blender |

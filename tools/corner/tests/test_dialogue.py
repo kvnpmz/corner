@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import wave
@@ -151,6 +152,60 @@ class CarSounds(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, says):
                 s.radio('song.wav', 0, db=-30, then=then)
             self.assertFalse(s.stems['music'].any(), 'a refused radio leaves nothing behind')
+
+
+class Timing(unittest.TestCase):
+    """craft.py can promise silence, sound and hits on a frame. Every refusal says where to look."""
+
+    def setUp(self):
+        noise = np.random.default_rng(8).standard_normal((300*1600, 2)).astype('f')*.05
+        hit = noise[:1600]*np.exp(-np.arange(1600)/300)[:, None]*4
+        self.stems = {k: np.zeros_like(noise) for k in soundstage.STEMS}
+        self.stems['music'][100*1600:] = noise[100*1600:]
+        self.stems['foley'][150*1600:151*1600] = hit
+        patched = patch('directions.when', side_effect={'moment.on': 100, 'moment.bang': 150, 'moment.off': 200}.__getitem__)
+        patched.start()
+        self.addCleanup(patched.stop)
+
+    def said(self, **rules):
+        try:
+            soundstage.timing(SimpleNamespace(**rules), self.stems, 300*1600)
+        except ValueError as exc:
+            return str(exc)
+
+    def test_what_is_true_passes(self):
+        self.assertIsNone(self.said())
+        self.assertIsNone(self.said(SILENCE=[('music', 0, 'moment.on'), ('foley', 'moment.off', None), ('dialogue', 0, 480000)],
+                                    AUDIBLE=[('music', 'moment.on', None)], LANDS=[('foley', 'moment.bang')]))
+
+    def test_each_refusal_names_the_stem_the_time_and_the_frame(self):
+        for says, rules in {
+            'music: expected silence from sample 0 to moment.bang (frame 150), but it sounds at frame 100':
+                dict(SILENCE=[('music', 0, 'moment.bang')]),
+            'music: expected to be heard from sample 0 to the end, but there is almost nothing at frame 0':
+                dict(AUDIBLE=[('music', 0, None)]),
+            'foley: expected a sound on moment.off (frame 200), but there is none within four frames':
+                dict(LANDS=[('foley', 'moment.off')]),
+            'SILENCE: music from moment.off (frame 200) to moment.on (frame 100) is not a stretch':
+                dict(SILENCE=[('music', 'moment.off', 'moment.on')]),
+            'LANDS: moment.bang (frame 150) in drums is not a place': dict(LANDS=[('drums', 'moment.bang')]),
+        }.items():
+            self.assertIn(says, self.said(**rules))
+        # A radio that cuts out for a second is found wherever the second falls.
+        music = self.stems['music']
+        for gap in (131, 200, 247):
+            self.stems['music'] = music.copy()
+            self.stems['music'][gap*1600:(gap+30)*1600] = 0
+            self.assertIn('almost nothing at frame', self.said(AUDIBLE=[('music', 'moment.on', None)]) or '', gap)
+
+    def test_a_hit_has_to_start_on_its_frame_or_the_next(self):
+        foley = self.stems['foley']
+        for moved, says in ((-3, '3.0 frames early'), (-1, '1.0 frames early'), (0, None), (1, None), (2, '2.0 frames late'), (4, '4.0 frames late')):
+            self.stems['foley'] = np.roll(foley, moved*1600, axis=0)
+            answer = self.said(LANDS=[('foley', 'moment.bang')])
+            self.assertEqual(says is None, answer is None, (moved, answer))
+            if says:
+                self.assertIn(says, answer)
 
 
 class ListeningPage(CornerTestCase):

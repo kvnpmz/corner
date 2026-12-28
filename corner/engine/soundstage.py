@@ -154,6 +154,46 @@ def db(x):
     return round(float(10 * np.log10(max(1e-16, np.mean(x.astype(float) ** 2)))), 3)
 
 
+def timing(craft, stems, samples):
+    """Hold the stems to what craft.py promises: SILENCE and AUDIBLE for a stretch, LANDS for a sound on its frame.
+
+    A time is a place in the film such as "moment.on", None for the end, or a sample number.
+    """
+    def place(t):
+        from directions import when
+        return samples if t is None else when(t) * sound.spf if isinstance(t, str) else t
+
+    def told(t):
+        return "the end" if t is None else f"{t} (frame {place(t) // sound.spf})" if isinstance(t, str) else f"sample {t}"
+
+    def stretch(rule, name, start, stop):
+        a, b = place(start), place(stop)
+        require(name in stems and 0 <= a < b <= samples, rule,
+                f"{name} from {told(start)} to {told(stop)} is not a stretch of a stem in this film")
+        return a, b, f"from {told(start)} to {told(stop)}"
+
+    for name, start, stop in getattr(craft, "SILENCE", ()):
+        a, b, where = stretch("SILENCE", name, start, stop)
+        heard = np.flatnonzero(stems[name][a:b].any(axis=1))
+        require(not heard.size, name, f"expected silence {where}, "
+                f"but it sounds at frame {(a + int(heard[0] if heard.size else 0)) // sound.spf}")
+    for name, start, stop in getattr(craft, "AUDIBLE", ()):
+        a, b, where = stretch("AUDIBLE", name, start, stop)
+        for start in range(a, b, sound.rate // 2):    # half seconds, so that no gap of a second fits between two
+            piece = stems[name][start:min(b, start + sound.rate // 2)]
+            require(start > a and len(piece) < sound.rate // 4 or db(piece) > -55, name,
+                    f"expected to be heard {where}, but there is almost nothing at frame {start // sound.spf}")
+    for name, t in getattr(craft, "LANDS", ()):
+        at = place(t)
+        require(name in stems and 0 <= at < samples, "LANDS", f"{told(t)} in {name} is not a place in a stem of this film")
+        first = max(0, at - 4 * sound.spf)
+        loud = abs(stems[name][first : at + 5 * sound.spf]).max(axis=1)
+        loud = np.pad(loud, (0, -len(loud) % 48)).reshape(-1, 48).max(axis=1)
+        require(loud.max() > .003, name, f"expected a sound on {told(t)}, but there is none within four frames")
+        late = (first + int(np.argmax(loud > .3 * loud.max())) * 48 - at) / sound.spf
+        require(-.1 < late < 2, name, f"expected a sound on {told(t)}, but it starts {abs(late):.1f} frames {'late' if late > 0 else 'early'}")
+
+
 def verify(events, samples, folder=AUDIO):
     import craft
 
@@ -195,8 +235,7 @@ def verify(events, samples, folder=AUDIO):
             "weak dialogue stem",
         )
     require(not stems["dialogue"][~active].any(), "dialogue", "place tails and reflections in atmosphere")
-    for name, a, b in getattr(craft, "SILENCE", ()):
-        require(0 <= a < b <= samples and not stems[name][a:b].any(), name, f"expected silence [{a},{b})")
+    timing(craft, stems, samples)
     if hasattr(craft, "check_stems"):
         craft.check_stems(events, stems)
     return stems
