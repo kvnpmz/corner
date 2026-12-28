@@ -353,18 +353,22 @@
         "to": "cash",
         "grip": "card",
         "rise": 0,
-        "until": 28,
-        "fall": 14
+        "until": 31,
+        "fall": 14,
+        "offset": [0.044,0.008,0.033]
       }
     ],
     [
       "pocket",
       "cash",
       "move",
-      30,
+      27,
       {
         "to": "M.pocket.L",
-        "over": 12
+        "over": 10,
+        "by": "tip",
+        "turn": [-109,10.54,-15],
+        "arc": [0.037,0.056,0.003]
       }
     ],
     [
@@ -1100,7 +1104,10 @@
     "cash": {
       "at": [0.527,1.193,0.268],
       "turn": [-12,5,-9],
-      "set": "counter"
+      "set": "counter",
+      "spots": {
+        "tip": [0.077,-0.011,0.042]
+      }
     },
     "sheet": {
       "at": "python",

@@ -36,10 +36,8 @@ def paper_maps(scope):
         scope.map('bill' if banknote else 'register',np.array(im)/255)
 
 def cash(m,f):
-    for j in range(3):
-        with m.at([0,-.003*j,.0008*j],rz(3*j)):
-            m.box([0,.034,0],[.17,.076,.001],'a1ab73','grain',5,32)
-            street.wall(m,0,.034,.0006,.17,.075,'ffffff','bill',33)
+    m.box([0,.034,0],[.17,.076,.001],'a1ab73','grain',5,32)
+    street.wall(m,0,.034,.0006,.17,.075,'ffffff','bill',33)
 def sheet(m,f):
     if f>=1320:return
     m.box([0,.094,0],[.207,.249,.004],'c29c6d','grain',4,32)
@@ -87,6 +85,17 @@ def details(k,m,p):
            [.023,.027,.026],'bb774b','flesh',9,.74,8)
     if 35<=p['frame']<=77:
         m.tube([w+.06*forearm,w+.089*forearm],[.035,.031],'24202c','cloth',8,.48,8)
+    # The welt curves over the left hip. Let the note pass under the seam.
+    with m.at(p['P']['root'],p['R']['root']):
+        edge=A([[.038,.032,.139],[.076,.011,.189],[.131,-.011,.219],[.182,-.014,.215],[.221,-.008,.182],[.238,.004,.079]])
+        low=A([[.045,-.127,.111],[.077,-.132,.114],[.128,-.139,.123],[.165,-.14,.099],[.193,-.132,.08],[.196,-.129,.046]])
+        roll=edge-[0,.045,.003]
+        for top,bottom,h in [(edge,roll,.079),(roll,low,.163)]:
+            for a,b,c,d in zip(top,top[1:],bottom,bottom[1:]):
+                m.quad([c,d,b,a],'344662','cloth',tile=(.075,h),spec=32)
+        m.tube(edge,.0052,'152435','cloth',8,.8,32)
+        m.tube(edge+[0,-.006,.003],.0029,'546888','cloth',8,.8,32)
+        m.tube(edge+[0,-.012,.003],.001,'a58366','cloth',6,.8,32)
     if p['frame']<74:
         # Keep the dressed figure separate from the leather pocket for the clearance test.
         p['wearer']=[block for blocks in m.batches.values() for block in blocks]
