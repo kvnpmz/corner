@@ -184,10 +184,18 @@
       "direction": "A victory speech in two matched halves.",
       "reads": [
         "Nobody's robbed mine, and you've got me to thank. I'm the hardest working man in that bank.",
-        "Nobody's robbed mine. And you've got me to thank! I'm the hardest working man in that bank."
+        "Nobody's robbed mine. And you've got me to thank! I'm the hardest working man in that bank.",
+        {
+          "tag": "rhyme-1",
+          "delivery": "Nobody's robbed mine. And you've got me to thank! I'm the hardest working man in that bank.",
+          "shorten": [
+            43,
+            73
+          ]
+        }
       ],
-      "pick": 1,
-      "why": "Both comparisons found that the consonants in thank and bank are distinct here. He gets a moment to enjoy the boast."
+      "pick": 2,
+      "why": "The second delivery makes thank and bank clear. Both listening orders preferred the shorter silence after mine, which keeps his boast moving without clipping any words."
     },
     "you": {
       "gap": 16,
