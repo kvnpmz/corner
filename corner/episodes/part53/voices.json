@@ -178,7 +178,7 @@
     },
     "fate": {
       "gap": 7,
-      "direction": "Correct Gus on hacker, then look at her for fate",
+      "direction": "A plain statement of fact, low and level through fate and into the next line.",
       "reads": [
         "You call her a hacker. I call it fate.",
         "You call her a hacker, I call it fate.",
@@ -191,13 +191,14 @@
           "tag": "fate-4",
           "delivery": "You call her a hacker. I call it fate!",
           "shorten": [29, 39]
-        }
+        },
+        {"tag": "fate-90", "delivery": "You call her a hacker; I call it \"Fate\"."}
       ],
-      "pick": 7,
-      "why": "Take 4 has a distinct t on fate. A shorter pause after hacker keeps the turn to Svetlana and leaves the last beat for date."
+      "pick": 8,
+      "why": "Marv stays low through I call it fate. The word lands clearly without a lift, and the thought carries straight into date."
     },
     "date": {
-      "gap": 5,
+      "at": 1353,
       "direction": "Quiet satisfaction at the unexpected return on his time",
       "reads": [
         "First time gooning ever got me a date.",
