@@ -8,6 +8,7 @@ HIDDEN={
  'return':'Insert of the pail landing on the hood, no face in shot.',
  'dip':'Follow the hand in the bucket.',
  'label':'A full-frame insert to read LOTION.',
+ 'pat':'Marv taps the hood twice, framed from the elbow down.',
  'leather':'The passenger headrest past the dashboard.',
  'eleven':'Exactly the same view of the empty seat.',
  'rule':'The door is the point of the rule.',

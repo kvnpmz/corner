@@ -1,6 +1,7 @@
 uniform float hit;
 uniform float lamp;
 uniform float stamp;
+uniform float pat;
 int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc){
     if(id>=60){
         float edge=1.-abs(dot(n,v));
@@ -29,6 +30,7 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc){
         }
     }
     if(id==40) {
+        c*=1.-.84*zone(pos.xz,vec2(-.476,-.053),vec2(.094,.10))*pat;
         c*=1.-.47*zone(pos.xz,vec2(.443,-.154),vec2(.142,.148))*stamp;
         c*=1.-.39*zone(pos.xz,vec2(-.127,.018),vec2(.24,.194))*(1.-smoothstep(40.,40.63,time));
     }
