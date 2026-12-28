@@ -355,18 +355,52 @@ from model import Mesh
 
 def stop():
     m = Mesh()
-    m.quad([[-4, 0, 3], [4, 0, 3], [4, 0, -2], [-4, 0, -2]], "9a7f6a", "plaster", (6, 4), spec=30)
+    m.quad([[-4, 0, 3], [4, 0, 3], [4, 0, -2], [-4, 0, -2]], "9a7f6a", "plaster", (6, 4))
     m.quad([[-4, 0, -2], [4, 0, -2], [4, 4, -2], [-4, 4, -2]], "c99a6b", "plaster", (5, 3))
-    m.box([0, 0.41, -0.08], [1.5, 0.06, 0.45], "6d4630", "elm", spec=30)
+    m.box([0, 0.41, -0.08], [1.5, 0.06, 0.45], "6d4630", "elm")
     return m
 
 
-stage, prepare, draw = studio.scene(stop, shadows=True)
+stage, prepare, draw = studio.scene(stop)
 ```
 
-`studio.scene` sets up one fixed set, draws the cast and `PROPS`, and keeps the series lighting. With `shadows=True`, shoes and seated people cast soft contact shadows on horizontal surfaces tagged `spec=30`. For a prop on a desk, pass `extra=lambda f: [studio.shadow([0,.75,.1], (.16,.09))]` to `scene`. Give the bottom centre, horizontal radii, optional strength and heading. You can return different shadows on each frame. A custom shader can reuse `studio.SHADOWS` and `studio.shades`.
+**The ready-made stage.** `studio.scene` draws your set in the light of the place, the people in their right paint, `PROPS`, the pink coupe, and soft shadows under shoes, seated people and the car. Leave `spec` out and every surface takes that light. `spec=-1` shows a color as it is, for a lamp, a lit window or a screen. This is a film with two sets, a car outside and a door that opens:
 
-**Custom staging.** For other arrangements copy just the functions you need from `corner help studio.scene`. Keep the actor shader and its four uniforms. Marv's and Gus's faces and clothes are painted by `actors.glsl`, which sits with the pink coupe but is needed without it too. If the `episode` code doesn't send materials 10 to 29 to `seated`, they come out in glowing false colours. `artist` is 0 for Marv, 1 for Gus and 2 or more for anyone else. `anchor` and `speech` place the light on the chest and shade the open mouth. `cabin` is 2 for people and 0 for the set.
+```python
+stage, prepare, draw = studio.scene(
+    {"bank": bank, "street": street},                       # a function for each "set" of your shots
+    light={"bank": "inside", "street": "evening"},
+    car={"street": dict(pos=(-1.2, 0, 0.5), rot=ry(20))},
+    moving=lambda m, f: door(m, f) if play.cut[f]["set"] == "bank" else None,
+)
+```
+
+| Give it | What it does |
+|---|---|
+| `light` | `"day"`, `"street"` for a day between tall houses, `"evening"` for sunset and dusk, `"night"` or `"inside"`. Change one with `dict(studio.LIGHTS["evening"], haze=(.7, .4, .4, .3))`. `corner help studio.LIGHTS` shows what the numbers mean |
+| `car` | `True` parks the pink coupe at the origin. For a drive, give a function of the frame that returns `dict(pos=(0, 0, d), controls=pink_coupe.Controls(travel=d))`. You can see through its windows. `omit=("glass_L",)` opens one and `glass=False` takes them all out |
+| `moving` | `moving(mesh, f)` draws anything else that moves, such as a door, traffic or passers-by |
+| `extra` | soft shadows for props and furniture, `extra=lambda f: [studio.shadow([0, .75, .1], (.16, .09))]`, with the bottom centre, the horizontal radii, and an optional strength and heading. They fall on floors and tabletops |
+| `maps`, `upload` | pictures for signs and paper by name, and functions that load others, such as `upload=[street_life.upload]` |
+| `paint`, `values` | paint of your own, below |
+
+A prop shows in every set unless it has its own `"set"` in `cues.json`.
+
+**Paint of your own.** Draw the surface with `spec=60` or above and put its paint in a `.glsl` file beside `staging.py`. Hand everything else to `stagePaint`. An effect added after it, such as a flash, reaches the set, the car and the other faces, but not Marv's face or the clothes, which have their own light. `c` is the color, `n` the way the surface faces and `pos` where it is, and `-1` says that the color is finished:
+
+```glsl
+uniform float flash;
+int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
+    if (id == 60) { c *= stageLight(n)*(.9 + .1*sin(70.*pos.y)); return -1; }    // shutters
+    int mat = stagePaint(id, c, n, v, loc);
+    c += flash*vec3(.8, .5, .2);
+    return mat;
+}
+```
+
+Then `studio.scene(bank, paint="bank.glsl", values=lambda f: {"flash": float(f == when("moment.bang"))})`. `stageFar(c)` adds the haze, and `contactShade(pos)*carShade(pos)` the shadows.
+
+**Custom staging.** For what the ready-made stage can't do, such as a shallow lens, foam on the car or a window halfway down, write the functions below yourself. `corner inspect engine/ensemble/studio.py --symbol scene` shows how it does it. Keep the actor shader and its four uniforms. Marv's and Gus's faces and clothes are painted by `actors.glsl`, which sits with the pink coupe but is needed without it too. If the `episode` code doesn't send materials 10 to 29 to `seated`, they come out in glowing false colours. `artist` is 0 for Marv, 1 for Gus and from 2 for anyone else, which the ready-made stage counts in the order of `actors` in `cues.json`. `anchor` and `speech` place the light on the chest and shade the open mouth. `cabin` is 2 for people and 0 for the set.
 
 The player builds the visible actors on several processor cores and hands them to `draw` as layers. Create the graphics context inside `stage`, never on import, and pass `readback` through to the last render.
 
@@ -380,7 +414,7 @@ The player builds the visible actors on several processor cores and hands them t
 
 A layer is a dictionary with `mesh` (a packed `Mesh`) or `draws` (already uploaded), plus optional `bind` for maps and `uniforms` for the shader. `play.cut[f]` is the current shot, `play.lenses[f]` its camera and `play.events` the spoken lines. Don't retime shots or move cameras in staging. Change `cues.json` instead.
 
-**Light and materials.** Surfaces use the painted look in `engine/light.glsl`. To light a place your own way or paint new materials, add to the `episode` function. It handles material numbers of 10 and above or −10 and below, and a surface gets its number from `spec` when you draw it. [Part 22's `window.glsl`](../archive/corner/part22/window.glsl) lights three rooms this way.
+**Light and materials.** All of it uses the painted look in `engine/light.glsl`. `episode` gets material numbers of 10 and above or −10 and below. The people have 10 to 29 and the coupe 40 to 59. [Part 22's `window.glsl`](../archive/corner/part22/window.glsl) lights three rooms in a way of its own.
 
 **After any edit**, `corner direct N rehearse 0,14,55` draws the scene from your files as they are at that moment. It runs beside a build without a mix or a saved compile. Before take lock, add `--draft` to use the audition clock with take zero for undecided lines. A silent short scene can use an empty script and `{"silent":true,"lines":{}}` for this rehearsal. Only a sheet is saved. `corner direct N trial` then checks eyelines, faces, contacts and your own `craft.check` in seconds, and lists every problem at once.
 
@@ -558,14 +592,14 @@ These live in `engine/` and are safe to use from any episode. `corner help pink_
 | **A shirt of your own** | For another colour or a moved print, name the man in `craft.CAST` as above, then use `shirts.fit(key, man)`, `scope.plain("jersey"+key, image)` and `shirts.printed(key, pose, packed)` after any tag shifts, with its `width` and `offset`. Your shader paints material -23. For black and white cloth, append `shirts.FABRIC` after `actors.glsl` and use `c = printedShirt(); return 2;` |
 | **Hands you solve yourself** | `ensemble.hands` has named shapes: `rest`, `loose`, `flat`, `two`, `pinch`, `hold`, `cup`, `type`, `offer`, `wheel`, `lap` and `fist`. `touching` aims a fingertip at a point, `repose` re-solves the arm, `grip` tells you where the hand really ended up and `wrap` keeps skin outside a handle |
 | **Sitting at a table** | `sit` and `surfaces` in `cues.json` do it. For a pose you solve yourself, call `ensemble.furniture.around(pose, tables, seat)`, with a `Surface(x, z, width, depth, height, turn)` for each, before the actor is built |
-| **The pink coupe** | put `{"pink_coupe": "v1"}` in `assets.json` and import `pink_coupe`. In `stage`, use `samplers=pink_coupe.SAMPLERS` and `episode=pink_coupe.shader()`, which paints the men too, and add `pink_coupe.upload(scope)`. `Controls` steers, rolls and opens the doors. `through_glass(..., readback=readback)` draws people behind the windscreen |
+| **The pink coupe** | put `{"pink_coupe": "v1"}` in `assets.json` and `car=True` in [the ready-made stage](#drawing-the-scene). It has the brushed pink finish, clear windows and a shadow. `pink_coupe.Controls` steers, rolls and opens the doors. In a `stage` of your own, use `samplers=pink_coupe.SAMPLERS` and `episode=pink_coupe.shader()`, which paints the men too, add `pink_coupe.upload(scope)`, and `through_glass(..., readback=readback)` draws people behind the windscreen |
 | **Riding in it** | `pink_coupe.fittings.ride(frame, driver=True)` seats a live actor with hands on the wheel. `belt`, `wipers` and `ticket` add the fittings. Draw the car with `cast=""` |
-| **Marv's pistol** | `marv_pistol` is a painted close-up and `marv_pistol.SOUND` its shot. The firing take has the tuxedo sleeve built in, so with a shirt draw `asset=marv_pistol.PROP`. `pistol_aim.place` points it, and `check_insert` proves that the line of fire is clear |
+| **Marv's pistol** | `PROPS = {"pistol": marv_pistol.prop("moment.bang")}` draws it with its muzzle flash at each shot you name. In a `stage` of your own, also call `marv_pistol.upload(scope)`. `marv_pistol.SOUND` is the shot. The painted close-up `marv_pistol.draw(mesh, frame)` has the tuxedo sleeve built in, so with a shirt use the prop. `pistol_aim.place` points it, and `check_insert` proves that the line of fire is clear |
 | **Signs, paper and phone screens** | `lettering.sign("FIRST NATIONAL", 1056, 188, "372331", "ffda8a", border="e6bf80")` paints a sign with the words as large as they fit. For anything with more on it, such as a newspaper, a certificate, a menu or a lock screen, start with `page = lettering.Page(680, 1400, "142139")`, then `page.text("12:05", 340, 338, "ffbd61", 185)`, `page.fit(words, box, color)`, `page.status("fff4dc", "10:47")` for the top row of a phone, and `page.draw` for shapes. Text that would run off the page is refused. `.grain(3)` gives the finished picture some tooth. Store it with `studio.scene(stop, maps=lambda: {"bank": sign.grain(3)})`, or with `scope.map` in a `stage` of your own, and `lettering.hang(m, "bank", 2.6, .46, [0, 2.4, .5])` puts it in the set |
 | **A camera on a phone, a car or a walker**, such as a tracking shot, a dolly or somebody's point of view (POV) | `"with": "phone"` or `"follow": "car"` on a camera in `cues.json`, described under [cameras](#the-scene-file) |
 | **The car radio and the engine** | `session.radio` and `session.engine` in `mix.py`, described under [Sound](#sound) |
 | **Footsteps** | `footsteps.contacts({"G": play.curves["G"][:, play.columns.index("walk")]})` finds the landing frames, and `footsteps.shoe(rng, actor)` makes one step. Give `frequency` in Hz for a new actor |
-| **People and traffic** | `street_life.upload(scope)`, then `walker(...)`, or `place(mesh, vehicle(kind, i), at)` with a tram, truck, van or car. `crowd` counts who is really visible |
+| **People and traffic** | `upload=[street_life.upload]` in the ready-made stage, then `street_life.walker(...)` in `moving`, or `place(mesh, vehicle(kind, i), at)` with a tram, truck, van or car. `crowd` counts who is really visible |
 | **Proving things don't touch** | `mesh_checks.separate(a, b, frame, label)` in a test. It reports how deep a crossing goes |
 
 If you need a gesture or a prop that only this film uses, write it in your episode. Adding to the shared engine is [maintenance](MAINTENANCE.md).
@@ -609,8 +643,6 @@ Search before you build: `corner reference find "wanted poster"` names the file 
 | hotel toilets and luggage | `part21/stalls.py` |
 | a gala, a control room and background guests | `part15/part15/locations.py` |
 | a bus, inside and out | `part18/bus.py`. Keep its far side out of shot |
-| a brushed pink finish and a clear view into the car | `coupePaint` in `part21/staging.glsl` with the two passes in `part21/staging.py` |
-| soft shadows under people and cars | `ground` and `under` in `part18/afternoon.glsl` |
 | a shallow focus lens | `Camera` in `part16/part16/focus.py`. Small previews skip it |
 | shadows on a curtain | `part25/window.py` |
 | a phone with a real screen | `phone` and `display` in `part20/staging.py`, `part25/photo.py` |

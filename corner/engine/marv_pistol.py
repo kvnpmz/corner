@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image
 from scipy.spatial.transform import Rotation
 
+from directions import when
 from kit import glb
 
 
@@ -150,3 +151,13 @@ def draw(batch, frame=0, asset=TAKE):
             bounce = pulse * .0211 * (.109 + np.maximum(0, facing)) / (.00165 + distance**2)
             tint = tint + bounce * (1., .39, .089)
         batch.mesh(pos, faces, uv, tint, tex, spec=tag, n=normal)
+
+
+def prop(*shots, flash=1.):
+    """How the pistol looks, for PROPS in staging.py, with its muzzle flash at each shot: prop("moment.bang")."""
+    def show(batch, frame):
+        draw(batch, asset=PROP)
+        for shot in shots:
+            with batch.at(MUZZLE, flash*np.eye(3)):
+                draw(batch, frame - (when(shot) if isinstance(shot, str) else shot), FLASH)
+    return show

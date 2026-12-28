@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 import wave
 
 import numpy as np
@@ -63,3 +64,12 @@ class Pistol(unittest.TestCase):
         for key, vertices in with_offset.pack().items():
             np.testing.assert_allclose(vertices[:, :3], peak[key][:, :3] + [.22, .45, -.31], atol=1e-6)
             np.testing.assert_array_equal(vertices[:, 3:], peak[key][:, 3:])
+
+    def test_the_prop_flashes_at_each_shot(self):
+        with patch.object(pistol, "when", {"moment.bang": 10}.__getitem__):
+            show, counts = pistol.prop("moment.bang", 40), []
+            for f in range(60):
+                b = Mesh()
+                show(b, f)
+                counts.append(pistol.PREFIX + "burst" in b.pack())
+        self.assertEqual([*range(10, 15), *range(40, 45)], [f for f, lit in enumerate(counts) if lit])

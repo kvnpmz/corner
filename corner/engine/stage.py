@@ -1,3 +1,5 @@
+"""The first renderer, kept for the early films. New films draw with ensemble.studio.scene, the ready-made stage."""
+
 from rig import *
 import moderngl as gl
 from functools import lru_cache
