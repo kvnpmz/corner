@@ -617,7 +617,8 @@
       "at": 808,
       "visible": [],
       "camera": "rule",
-      "set": "door"
+      "set": "door",
+      "hold": "The closed door fills the frame while Marv points out exactly which exit will lose them the war."
     },
     {
       "id": "slippers",
@@ -699,7 +700,8 @@
       "visible": [],
       "camera": "leather",
       "set": "bay",
-      "subtitles": 1040
+      "subtitles": 1040,
+      "hold": "Repeat the locked view of the empty passenger seat on 11 years, then cut to Gus as still as the seat."
     },
     {
       "id": "training",
