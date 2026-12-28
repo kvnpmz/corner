@@ -40,3 +40,8 @@ def base(k,f,events,speech):
     hesitate=ease(t,-14,1)-ease(t,4,10)
     return dict(y=-.094*hesitate,bx=9*hesitate,by=22*hesitate,
                 bz=3.5*hesitate-4*pulse(t,19,5),pitch=-3*hesitate)
+
+def portal(f):
+    # Open to the street. The spring accelerates the door behind his heels.
+    t=min(1,max(0,(f-72)/(when("moment.latch")-72)))
+    return -72*(1-t*t*(2-t))

@@ -85,3 +85,19 @@ def review(play,movie,reports):
             zoom.append([f,*screening.eyes(detail,lens,face)[1]])
         # The standard bilateral colour test, now on non-overlapping sockets.
         screening.eye_stats({key:zoom},object())
+
+def crossings(f,people):
+    if when("shot.portal.start")<=f<when("shot.portal.end"):
+        import blocking, street
+        from model import Mesh
+        door=Mesh()
+        street.door(door,blocking.portal(f))
+        yield "Marv", people["M"][1], "oak door", door
+    elif (when("shot.alight.start")<=f<when("shot.alight.end")
+          or when("shot.return.start")<=f<when("shot.return.end")):
+        import blocking, pink_coupe as coupe
+        # Include the moving door's inner trim as well as the exterior.
+        omit=[k for k,v in coupe.RIG["parts"].items()
+              if v["file"]!="exterior" and v["joint"]!="door_L"]
+        shell=coupe.make(coupe.Controls(door_left=blocking.door(f)),glass=False,omit=omit)
+        yield "Marv", people["M"][1], "coupe and open door", shell

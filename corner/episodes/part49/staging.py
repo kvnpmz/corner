@@ -121,11 +121,11 @@ def action_at_car(f):
     # The seat is lower than the sill. Lead with the head and shoulder,
     # then come up over planted shoes on the street side.
     p=hands.body(dict(zip(perform.COLUMNS,perform.row(
-        x=.716+.645*u,y=.48+.48*u,z=-.202-.043*u,seat=1-u,
+        x=.716+.645*u,y=.48+.48*u,z=-.105-.14*u,seat=1-u,
         hips=86,by=74+13*u,bx=14+44*duck-10*u,
         pitch=19+18*duck-20*u,yaw=76+17*u,blink=.78*pulse(u,.34,.09),
         lx=1.28+.24*u,rx=1.075+.34*u,ly=.67+.17*u,ry=.67+.17*u,
-        lz=-.569,rz=.083))),f)
+        lz=-.42-.149*u,rz=.18-.097*u))),f)
     feet={side:([1.342-.041*s,perform.ANKLE,-.237-.144*s],ry(84+7*s),None) for s,side in hands.SIDES}
     return hands.repose(p,ankles=feet)
 
@@ -156,7 +156,7 @@ def prepare(f,batch_type=Mesh):
     layers=[]
     if shot["set"]=="street":
         m=batch_type()
-        street.door(m,(83*(1-ease(f,73,95))) if shot["id"]=="portal" else 0)
+        street.door(m,blocking.portal(f) if shot["id"]=="portal" else 0)
         layers.append(dict(mesh=m.pack(),uniforms=dict(cabin=0)))
         if shot["id"]!="portal":
             d=blocking.distance(f)
