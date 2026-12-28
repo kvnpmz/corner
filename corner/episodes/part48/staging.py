@@ -9,6 +9,7 @@ import business
 from ensemble import hands
 from PIL import Image,ImageDraw,ImageFont
 from motion import keys
+from directions import when
 from functools import lru_cache
 from model import norm
 import play
@@ -130,7 +131,8 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
 def pose(k,f):
     p=business.pose(k,f)
     if k=="D":
-        point=keys(f,[(0,0),(392,0),(412,1),(429,1),(448,0)])[0]
+        tip=when("moment.tip")
+        point=keys(f,[(0,0),(tip-19,0),(tip+1,1),(tip+18,1),(tip+37,0)])[0]
         line=.5-.5*np.cos(f*np.pi/37)
         x=.248-.082*line-.004*np.sin(f*1.3)
         z=.906+.006*np.sin(.99*f)
@@ -139,9 +141,10 @@ def pose(k,f):
         target=end+.049*tilt
         right=hands.touching("R",target,[1,-.86,.12],[-.51,-.2+.43*point,-.8],[-1,-.42,.45],"pinch","pinch")
         arms={"R":right}
-        if 1582<f<1604:
+        press=when("cue.press.peak")
+        if press-22<f<press:
             left=business.crew().arm("D","L",f)
-            outward=keys(f,[(1582,0),(1597,1),(1604,0)])[0]
+            outward=keys(f,[(press-22,0),(press-7,1),(press,0)])[0]
             left["wrist"]=left["wrist"]+outward*np.array([-.048,0,.00768])
             arms["L"]=left
         hands.repose(p,arms)

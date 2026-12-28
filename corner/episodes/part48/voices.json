@@ -9,7 +9,7 @@
       ],
       "at": 4,
       "pick": 0,
-      "why": "Get the grievance out in a single breath, then let him look across."
+      "why": "Low and even through the whole complaint. The name Gus stays distinct."
     },
     "car": {
       "gap": 5,
@@ -22,13 +22,29 @@
       "why": "Enough air after Doctor for her to look up from the pad."
     },
     "rushed": {
-      "gap": 6,
+      "gap": 4,
       "direction": "Stung, careful.",
-      "pick": 0,
-      "why": "A small protest in under a second leaves Gus no excuse to miss it."
+      "pick": 5,
+      "why": "This stays level and lands on rushed in one breath. All three listening orders heard the word.",
+      "reads": [
+        "I feel rushed.",
+        "I feel rushed.",
+        "I feel rushed!",
+        "I feel... rushed.",
+        {
+          "tag": "rushed-3",
+          "delivery": "I feel... rushed.",
+          "shorten": [
+            26,
+            39
+          ]
+        },
+        "I feel rushed...",
+        "I feel rushed?"
+      ]
     },
     "tail": {
-      "gap": 4,
+      "gap": 3,
       "direction": "Explaining the practical problem.",
       "reads": [
         "We were tailing a suspect. He was getting away.",
@@ -42,13 +58,15 @@
       "direction": "Why is Gus bringing him into this?",
       "reads": [
         "I feel like it’s always about the suspect.",
-        "I feel like it's always about the suspect."
+        "I feel like it's always about the suspect.",
+        "I feel like it’s always about the suspect!",
+        "I feel like it’s always about the suspect..."
       ],
-      "pick": 0,
-      "why": "Keeps the familiar I feel opening moving."
+      "pick": 3,
+      "why": "The lower read gives suspect a full final consonant and turns the line into a quiet appeal."
     },
     "repeat": {
-      "gap": 31,
+      "gap": 28,
       "direction": "Works his way through a difficult assignment.",
       "reads": [
         "What I'm hearing is... when you're gooning in the car, and I say hurry up, you feel rushed.",
@@ -65,10 +83,10 @@
         "And...?"
       ],
       "pick": 0,
-      "why": "The pitch lifts, and this reads as And instead of Yeah."
+      "why": "Both listening orders heard the short question and the little rise. The alternate loses the ending."
     },
     "support": {
-      "gap": 22,
+      "gap": 23,
       "direction": "He knows what is missing.",
       "reads": [
         "And unsupported.",
@@ -80,11 +98,16 @@
     "thanks": {
       "gap": 12,
       "direction": "He feels heard.",
-      "pick": 0,
-      "why": "Short and low for the little release of tension."
+      "pick": 2,
+      "why": "The softer release at the end echoes the relief in Gus’s final reply.",
+      "reads": [
+        "Thank you.",
+        "Thank you.",
+        "Thank you..."
+      ]
     },
     "one": {
-      "gap": 27,
+      "gap": 21,
       "direction": "Reading her next instruction back.",
       "reads": [
         "One thing we appreciate about each other.",
@@ -107,10 +130,10 @@
       "gap": 17,
       "direction": "Just as sincere.",
       "pick": 0,
-      "why": "He has paid attention to the car. No hesitation on spotless."
+      "why": "A dry, complete compliment with the stress on spotless. He means it as much as Gus does."
     },
     "have": {
-      "gap": 6,
+      "gap": 5,
       "direction": "The inescapable truth.",
       "pick": 0,
       "why": "A full stop before Marv spells it out."
@@ -123,10 +146,10 @@
         "You always ask if I'm finished. You never ask if I enjoyed it."
       ],
       "pick": 0,
-      "why": "A pause after finished lets Gus see what is coming."
+      "why": "Both clauses stay clear in the lower register. The break after finished leaves room for Gus to react."
     },
     "know": {
-      "gap": 3,
+      "gap": 4,
       "direction": "He is certain of this.",
       "pick": 0,
       "why": "It turns the previous line down immediately."
@@ -135,10 +158,10 @@
       "gap": 10,
       "direction": "Asks the doctor for support.",
       "pick": 0,
-      "why": "One direct appeal to the doctor."
+      "why": "The pitch lifts on the question as Marv turns to the doctor."
     },
     "fifty": {
-      "gap": 27,
+      "gap": 26,
       "direction": "Suddenly glad to be going.",
       "reads": [
         "That’s our fifty minutes.",
@@ -155,10 +178,10 @@
         "Fifty minutes... Door shut. Nobody knocks."
       ],
       "pick": 1,
-      "why": "Three distinct observations. The middle silence lets him study the closed door."
+      "why": "The pause before door lets him look over. The second pause leaves time for the door to stay shut."
     },
     "marv": {
-      "gap": 10,
+      "gap": 9,
       "direction": "A quiet warning.",
       "pick": 0,
       "why": "Just the name, giving the warning time to land."
@@ -171,7 +194,7 @@
         "A closed door, a couch, and a box of tissues."
       ],
       "pick": 1,
-      "why": "This reads both articles clearly and gives him time to find the box."
+      "why": "The articles are audible. The pause after couch gives him a beat to look back down."
     },
     "issues": {
       "gap": 6,
@@ -181,7 +204,7 @@
         "Doc... I think I can work through my issues."
       ],
       "pick": 1,
-      "why": "A tiny pause for Doc and a clear rhyme on the last word."
+      "why": "The short pause after Doc lets him face her, and the final word rhymes distinctly with tissues."
     },
     "doctor": {
       "gap": 62,
