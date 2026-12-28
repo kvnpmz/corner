@@ -22,7 +22,7 @@
         "You followed me?!"
       ],
       "pick": 3,
-      "why": "The tiny separation before me keeps followed in the past tense on both passes over Skyline."
+      "why": "The final d stays clear with a small questioning lift and a low register."
     },
     "dinner": {
       "gap": 5,
@@ -61,7 +61,7 @@
         "Gus. There's no spy."
       ],
       "pick": 1,
-      "why": "Putting Gus first separates spy from the name."
+      "why": "The name and the denial both come through in a single dry breath."
     },
     "for": {
       "gap": 3,
@@ -73,7 +73,7 @@
       "gap": 5,
       "direction": "Quietly pleased",
       "pick": 0,
-      "why": "A quiet single breath leaves the word our exposed."
+      "why": "A low, even line with a clear our and an unhurried ending."
     },
     "whose": {
       "gap": 5,
@@ -93,8 +93,8 @@
         "Mine.",
         "Mine!"
       ],
-      "pick": 0,
-      "why": "The short answer invites a second question."
+      "pick": 1,
+      "why": "The extra four frames let him finish the n before Gus asks again."
     },
     "and": {
       "gap": 6,
@@ -110,7 +110,7 @@
       "gap": 9,
       "direction": "Content and unembarrassed",
       "pick": 0,
-      "why": "Just long enough to bring the glass across."
+      "why": "A quiet, plain answer with the vowel held as his hand closes on the glass."
     },
     "how": {
       "gap": 24,
@@ -126,7 +126,7 @@
       "gap": 6,
       "direction": "Proud of the milestone",
       "pick": 0,
-      "why": "Keeps today in the same pleased breath as two years."
+      "why": "One easy breath, with just a little emphasis on today."
     },
     "denise": {
       "gap": 10,
@@ -141,8 +141,8 @@
         "She said, \"If you love yourself so much, why don't you date yourself?\"",
         "She said... if you love yourself so much, why don't you date yourself?"
       ],
-      "pick": 0,
-      "why": "The lift in pitch makes the remembered question clear."
+      "pick": 1,
+      "why": "He takes a breath after said. The quote stays in his low voice and date has room to land."
     },
     "did": {
       "gap": 9,
@@ -163,8 +163,8 @@
         "Best advice, she ever gave me.",
         "Best advice... she ever gave me."
       ],
-      "pick": 2,
-      "why": "A beat after advice lets the sh in she carry over Skyline."
+      "pick": 1,
+      "why": "The light break after advice brings out she without interrupting the thought."
     },
     "goon": {
       "gap": 12,
@@ -180,7 +180,7 @@
       "gap": 8,
       "direction": "Gentle correction",
       "pick": 0,
-      "why": "Simple, quiet refusal with room for the look after it."
+      "why": "The softer correction leaves space for the look before he explains."
     },
     "love": {
       "gap": 16,
@@ -190,7 +190,7 @@
         "Tonight, we make love."
       ],
       "pick": 1,
-      "why": "The soft landing on love makes it tender."
+      "why": "The comma softens his voice on love while the thought stays together."
     },
     "agents": {
       "gap": 13,
@@ -206,7 +206,7 @@
       "gap": 5,
       "direction": "A courtesy to the team",
       "pick": 0,
-      "why": "A brisk practical reply before the turn."
+      "why": "A casual suggestion with a clear look away before the turn."
     },
     "blue": {
       "gap": 70,
@@ -216,17 +216,17 @@
         "Roses are red. Violets are blue."
       ],
       "pick": 0,
-      "why": "One line of verse in one breath with an audible comma."
+      "why": "An even cadence carries red into blue without a long stop."
     },
     "poem": {
-      "gap": 10,
+      "gap": 11,
       "direction": "Sincere, easy landing",
       "reads": [
         "Nobody loves me like I do.",
         "Nobody loves me... like I do."
       ],
       "pick": 0,
-      "why": "Keeps the rhyme in time with blue."
+      "why": "The rhyme lands on do in a single breath as he lifts his eyes."
     },
     "down": {
       "gap": 17,
