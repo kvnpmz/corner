@@ -214,6 +214,21 @@ class Scenes(unittest.TestCase):
         self.assertEqual(timeline.variations, 0)
         self.assertEqual(timeline.scenes, 64)
 
+    def test_retained_trials_still_check_mix_and_replay_saved_cases(self):
+        timeline, play = self.fixture()
+        checks = self.checks()
+        with patch.dict("os.environ", CORNER_REUSE_TIMING="1"):
+            timeline.generated(checks, vc.resize_line)
+            self.assertIn("retimed=retained", timeline.summary())
+            timeline.gap(lambda events: self.fail("repeated timing trial"), self.events)
+            wavfile.write(self.mix, 48000, np.ones((play.N * 1600, 2), np.int16) * 32767)
+            with self.assertRaisesRegex(ValueError, "saturated audio"):
+                timeline.playback(checks, play, None)
+            vc.store(self.path, {"direct.duration": dict(line="say", delta=1)})
+            fresh, play = self.fixture()
+            fresh.generated(self.checks(replay=True), vc.resize_line)
+            self.assertEqual(fresh.variations, 1)
+
     def test_all_takes_without_mutation_and_short_lines(self):
         self.events[0].update(end=1, samples=1200, endSample=1240)
         timeline, play = self.fixture()

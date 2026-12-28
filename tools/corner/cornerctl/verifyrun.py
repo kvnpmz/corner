@@ -7,6 +7,7 @@ show progress and, at the end, print only the failure and its repair hints.
 """
 
 from .config import Layout
+from . import scene_reuse
 
 import argparse
 import json
@@ -199,11 +200,12 @@ def main(argv=None):
     initial = signature = movie_before = prior = None
     validated = False
     reuse = set()
+    scene, partial = {}, {}
     if certify:
         try:
             production.wiring(Layout(root))
             initial = production.sources(root)
-            signature = production.verification_inputs(root, cfg, steps)
+            signature = production.verification_inputs(root, cfg, steps, scene=None if full else scene)
             if full:
                 movie_before = production.file_hash(root, Layout(root).relative+'/candidate.mp4')
         except (CornerError, OSError, ValueError, TypeError, KeyError) as exc:
@@ -222,6 +224,8 @@ def main(argv=None):
                     reuse.add('candidate-sidecar')
                 break
         if not reuse:
+            if not full and not args.full and not os.getenv('CORNER_FRESH'):
+                partial = scene_reuse.matches(root, scene)
             production.receipt(root, False).unlink(missing_ok=True)
         if full and not validated:
             production.receipt(root, True).unlink(missing_ok=True)
@@ -281,6 +285,8 @@ def main(argv=None):
             cache.invalidate_native(step)
         if certify and step['name'] in ('video-normal', 'video-deep'):
             step_environment = dict(env, CORNER_VERIFY_INPUTS='1')
+        if step['name'] in partial:
+            step_environment = step_environment | partial[step['name']]
         key = cache.inputs(step)
         if args.changed and cache.hit(step, key):
             record.update(status='pass', reused=True, fingerprint=key, secs=0)
@@ -297,6 +303,12 @@ def main(argv=None):
         record['secs'] = round(secs, 2)
         record['exit'] = code
         text = log_path.read_text(errors='replace')
+        if step['name'] in partial:
+            record['retained'] = [s[6:] for s in text.splitlines() if s.startswith('REUSE ')]
+            if 'retimed=retained' in text:
+                record['retained'].append(step['name'] + ' retiming trials')
+            for item in record['retained']:
+                print(f'REUSE {item}', flush=True)
         reason = None
         if timed_out:
             reason = f'timed out after {timeout} s'
@@ -356,15 +368,16 @@ def main(argv=None):
                          passed=[s['name'] for s in report['steps'] if s['status']=='pass'],
                          evidence=evidence, warnings=concerns(report, prior))
             if not validated:
-                write_json(production.receipt(root, full), index)
+                write_json(production.receipt(root, full), scene_reuse.seal(index, scene))
             current = production.proof(root, full)
             if full and not validated:
                 pre = verifyplan.build(cfg, root, n, ['standard','episode'])['steps']
                 passed = [s['name'] for s in pre if not s['skip'] and s['name'] in index['passed']]
-                write_json(production.receipt(root, False), dict(index, sha256=None, passed=passed,
+                pre_index = dict(index, sha256=None, passed=passed,
                            warnings=[w for w in index['warnings'] if w['check'] in passed],
-                           verification_inputs=production.verification_inputs(root, cfg, pre),
-                           evidence=production.evidence(root, None)))
+                           verification_inputs=production.verification_inputs(root, cfg, pre, scene=scene),
+                           evidence=production.evidence(root, None))
+                write_json(production.receipt(root, False), scene_reuse.seal(pre_index, scene))
         except (CornerError, OSError, ValueError, KeyError, TypeError) as exc:
             production.receipt(root, full).unlink(missing_ok=True)
             report['total'] += 1

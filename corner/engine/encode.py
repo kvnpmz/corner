@@ -56,6 +56,15 @@ def sample(images, out):
         raise ValueError("failed to encode picture samples")
 
 
+def remix(previous, out, frames, mix):
+    """Copy the checked video packets and encode only the new master."""
+    path = Path(str(out) + ".partial.mp4")
+    sp.run(["ffmpeg", "-loglevel", "error", "-y", "-i", previous, "-ss", "0.0", "-i", mix,
+            "-map", "0:v:0", "-map", "1:a:0", "-t", str(frames / 30), "-c:v", "copy", *AAC, path],
+           check=True)
+    path.replace(out)
+
+
 def encode(render, out, w, first, end, mix):
     start = time.monotonic()
     path = Path(str(out) + ".partial.mp4")

@@ -83,6 +83,13 @@ class Wiring(CornerTestCase):
         findings, _ = static(self.project, 917)
         self.assertTrue(any(f[:2] == ("F2", "warning") and "extra.py" in f[2] for f in findings))
 
+    def test_production_checks_precede_long_trials_on_the_standard_build(self):
+        proc, plan = self.run_json("verify", 917, "--only", "standard,episode", "--dry-run")
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual([s["name"] for s in plan["plan"]], [
+            "direction-ready", "review-direction-verify", "review-production-gates",
+            "review-production-models", "video-normal", "video-deep"])
+
     def test_forced_reviews_and_probes(self):
         proc, plan = self.run_json("verify", 917, "--dry-run")
         self.assertEqual(proc.returncode, 0, proc.stdout)
@@ -340,6 +347,40 @@ class Studio(unittest.TestCase):
         path.write_bytes(b"changed")
         self.assertFalse(reusable())
         self.assertEqual([p.read_bytes() for p in (root/"versions").iterdir()], [b"encoded"])
+
+    def test_sound_only_reuse_requires_checked_video_and_exact_caption(self):
+        root = self.script.parent
+        path, dest = root / "candidate.mp4", root / "checks"
+        dest.mkdir()
+        path.write_bytes(b"movie")
+        (root / "candidate.srt").write_bytes(b"text")
+        engine = {"renderer": "ok"}
+        pipeline = dict(renderer="engine/movie.py@1", meshWorkers=1, readbacks=1, encoderThread=True,
+                        encodedFrames=1)
+        report = dict(pipeline=pipeline, mode="candidate", frames=1, direction="cut", audio="mix",
+                      engine=engine, preset="fast", movie=sound.digest(path), pictureKey="picture",
+                      subtitles=sound.digest(root / "candidate.srt"))
+        sound.dump(dest / "render.json", report)
+        sound.dump(dest / "candidate-engine.json", engine)
+        def reusable(key="picture"):
+            return render_cut.reusable_picture(dest, path, "candidate", key, engine, 1)
+        self.assertIsNone(reusable())
+        sound.dump(dest / "checks.json", dict(status="pass", full_decode="pass", sha256=report["movie"]))
+        evidence = {str(dest / name): sound.digest(dest / name) for name in ("render.json", "checks.json")}
+        sound.dump(dest / "evidence-index.json", dict(sha256=sound.digest(path), passed=["engine-check"],
+                                                    evidence=evidence))
+        self.assertEqual(reusable(), report)
+        self.assertIsNone(reusable("new shot"))
+        (dest / "checks.json").rename(dest / "missing.json")
+        self.assertIsNone(reusable())
+        (dest / "missing.json").rename(dest / "checks.json")
+        with patch.dict("os.environ", CORNER_FRESH="1"):
+            self.assertIsNone(reusable())
+        (root / "candidate.srt").write_bytes(b"new text")
+        self.assertIsNone(reusable())
+        (root / "candidate.srt").write_bytes(b"text")
+        path.write_bytes(b"different movie")
+        self.assertIsNone(reusable())
 
     def test_measure_reuse_and_hash_lock(self):
         with patch.object(sound, "hear", return_value=["hello", "hello"]) as hear:

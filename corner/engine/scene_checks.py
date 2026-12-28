@@ -1,4 +1,5 @@
 """Shared preflight for directed episodes, including silent scenes and custom rig columns."""
+import os
 from pathlib import Path
 
 from hypothesis import strategies as st
@@ -107,6 +108,7 @@ class Timeline:
         self.original = directions.resolve(self.scene, self.events, self.columns)
         self.actions = directions.action_rows(self.scene.get("actions", []))
         self.scenes = self.variations = self.unfit = self.readbacks = 0
+        self.retimed = False
 
     def anchors(self, events, plan):
         """Check declared offsets against the resulting times without walking the cue graph."""
@@ -152,6 +154,8 @@ class Timeline:
 
     def gap(self, compose, shifted):
         """An invented delay can push a valid film past the last legal frame."""
+        if self.retimed:
+            return
         try:
             board = compose(shifted)
         except FilmLengthError:
@@ -161,6 +165,10 @@ class Timeline:
         self.variation(shifted, board)
 
     def generated(self, checks, resize):
+        if (os.getenv("CORNER_REUSE_TIMING") == "1" and not os.getenv("CORNER_FRESH")
+                and not checks.saved and not checks.args.replay):
+            self.retimed = True
+            return
         self.scenes = scene_trials.generated(checks, self.validate)
         if not self.events:
             return
@@ -222,5 +230,7 @@ class Timeline:
             self.readbacks = checks.count - before
 
     def summary(self):
+        if self.retimed:
+            return f" scenes=retained retimed=retained readback_runs={self.readbacks}"
         return (f" scenes={self.scenes} retimed={self.variations} unfit={self.unfit}"
                 f" readback_runs={self.readbacks}")

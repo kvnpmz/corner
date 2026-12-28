@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 import hashlib
+import os
 import pickle
 import subprocess
 import sys
@@ -143,6 +144,27 @@ def models(play):
     import craft
     import screening
 
+    prior = os.getenv("CORNER_REUSE_POSES")
+    path = DEST / "validation.json"
+    if prior and not os.getenv("CORNER_FRESH") and sound.digest(path) == prior:
+        info = read(path)
+        if os.getenv("CORNER_REUSE_PICTURE") == "1":
+            for warning in info["warnings"]:
+                print("WARN", warning, flush=True)
+            print("REUSE eye samples and face coverage")
+        else:
+            play.make_cast(reuse_maps=True)
+
+            def sample(frames):
+                with movie.studio(play, frames, 720, 4) as (scope, images, _):
+                    yield from images
+                    require(scope.ctx.error == "GL_NO_ERROR", "models", "graphics error while drawing the sample")
+
+            info["warnings"] = screening.early(play, craft, subtitles.load(current()), sample)
+        info["direction"] = sound.digest(current() / "direction.json")
+        directed.publish(DEST, {"validation.json": directed.encode(info)})
+        print(f"REUSE live imports, random access and {info['poses']} Blender poses")
+        return
     play.make_cast(reuse_maps=True)
     poses = [(k, f) for k, frames in samples(play, getattr(craft, "POSES", {})).items() for f in sorted(frames)]
     require(poses, "models", "check cast and staging")

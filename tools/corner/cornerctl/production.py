@@ -177,7 +177,7 @@ def declared_files(root, field):
                                           for p in rule[field]]) for key, rule in rules.items()}
 
 
-def verification_inputs(root, cfg, steps):
+def verification_inputs(root, cfg, steps, *, scene=None):
     """Bind the plan, runtime and probes beyond the direction/mix fingerprint."""
     import importlib.metadata
     import subprocess
@@ -200,7 +200,11 @@ def verification_inputs(root, cfg, steps):
     runtime["fonts"] = {p.name: sha256_file(p) for p in Path("/usr/share/fonts/TTF").glob("DejaVu*-Bold.ttf")}
     plan = [[s["group"], s["name"], s["argv"], s["prefix"], s["skip"], s["blocked"]]
             for s in steps if s["name"] != "candidate-sidecar"]
-    return _hash([plan, runtime, gpu, _files(root, extra), declared_files(root, "inputs")])
+    declared = declared_files(root, "inputs")
+    if scene is not None:
+        from .scene_reuse import keys
+        scene.update(keys(root, plan, runtime, gpu, extra, declared))
+    return _hash([plan, runtime, gpu, _files(root, extra), declared])
 
 
 def receipt(root, full):
@@ -213,14 +217,8 @@ def proof(root, full=True):
         index = json.loads(receipt(root, full).read_bytes())
         wiring(layout)
         movie = file_hash(root, f"{Layout(root).relative}/candidate.mp4") if full else None
-        required = {
-            "direction-ready",
-            "video-normal",
-            "video-deep",
-            "review-direction-verify",
-            "review-production-gates",
-            "review-production-models",
-        }
+        from .scene_reuse import CHECKS
+        required = CHECKS.copy()
         if full:
             required.update(
                 {

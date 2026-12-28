@@ -154,6 +154,20 @@ def contacts(play, f):
     return rows
 
 
+def motion_frames(images, track, cuts):
+    """Adjacent live pictures, excluding cuts and text in either frame. Report the later frame."""
+    import stillness
+    previous = None
+    for f, image in images:
+        y = stillness.luma(image)
+        hidden = track.hidden(f, *y.shape)
+        delta = None
+        if previous == f - 1 and f not in cuts:
+            delta = float(stillness.motion(last, y, hidden | covered))
+        yield f, image, delta
+        previous, last, covered = f, y, hidden
+
+
 def motion_sample(play, track, spec):
     """Scan adjacent pictures in one shot. Keep only a strip and the pair with greatest change."""
     import stillness
@@ -169,17 +183,13 @@ def motion_sample(play, track, spec):
     keep = {start + round((end-start-1)*i/5) for i in range(6)}
     play.stage(360, 0)
     selected, pair, peak = {}, {}, -1.
-    for f in range(start, end):
-        image = play.render(f)
-        y = stillness.luma(image)
-        hidden = track.hidden(f, *y.shape)
-        if f > start:
-            delta = float(stillness.motion(last, y, hidden | covered))
-            if delta > peak:
-                peak, pair = delta, {f-1: previous, f: image}
+    images = ((f, play.render(f)) for f in range(start, end))
+    for f, image, delta in motion_frames(images, track, ()):
+        if delta is not None and delta > peak:
+            peak, pair = delta, {f-1: previous, f: image}
         if f in keep:
             selected[f] = image
-        last, covered, previous = y, hidden, image
+        previous = image
     return selected | pair, dict(first=start, end=end, pair=list(pair), change=peak,
                                  limit=stillness.JUMP, inspect=peak > stillness.JUMP)
 

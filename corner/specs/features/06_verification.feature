@@ -115,3 +115,30 @@ Feature: Demonstrate that checks belong to this episode and this movie
     When the named full hash matches the movie bytes and correctly addressed sidecar
     Then the gate identifies the movie and leaves approval to the owner
     But a different hash or malformed sidecar prevents passage
+
+  # test_scene_reuse.test_caption_preserves_staging_but_never_burned_text_or_changed_word_times
+  # test_scene_reuse.test_missing_or_modified_proof_and_mesh_force_all_checks
+  @V12 @tested
+  Scenario: Retain certified staging for a spelling change
+    Given an unchanged performance with a revised subtitle
+    When the build verifies the next cut
+    Then it can keep the clearance and posed models from the last complete scene pass
+    And it checks the new lettering, coverage, script and soundtrack
+    But a changed pose file or damaged verification record prevents reuse
+
+  # test_scene_reuse.test_static_lens_preserves_only_timing
+  # test_scene_checks.test_retained_trials_still_check_mix_and_replay_saved_cases
+  @V13 @tested
+  Scenario: A static lens adjustment leaves the timing trials intact
+    Given that only a static camera changed
+    When the build checks the cut again
+    Then the generated timing trials can stand while the live scene and audio are checked again
+    But saved counterexamples still run and a changed camera move needs new timing trials
+
+  # test_production.test_production_checks_precede_long_trials_on_the_standard_build
+  @V14 @tested
+  Scenario: Check the cast and clearance before the longer video probes
+    Given the ordinary six checks before drawing
+    When a build verifies the prepared direction
+    Then clearance and model checks precede both video probes
+    And a passing build still needs all six checks

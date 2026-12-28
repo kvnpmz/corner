@@ -38,6 +38,29 @@ def broken(f, batch):
 
 
 class Movies(unittest.TestCase):
+    def test_new_master_over_checked_picture_matches_full_encode(self):
+        import encode
+        from PIL import Image
+        from scipy.io import wavfile
+
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            folder = Path(tmp)
+            first, updated, full = (folder / (name + ".mp4") for name in ("first", "updated", "full"))
+            mix, frames = folder / "mix.wav", 32
+            audio = np.zeros((frames * 1600, 2), dtype=np.int16)
+            wavfile.write(mix, 48000, audio)
+
+            def draw(f):
+                return Image.new("RGB", (90, 160), (f * 5, 9, 20))
+
+            encode.encode(draw, first, 90, 0, frames, mix)
+            audio[1600:1900] = 1024
+            wavfile.write(mix, 48000, audio)
+            encode.remix(first, updated, frames, mix)
+            encode.encode(draw, full, 90, 0, frames, mix)
+            self.assertNotEqual(first.read_bytes(), updated.read_bytes())
+            self.assertEqual(full.read_bytes(), updated.read_bytes())
+
     def test_production_cannot_silently_render_sequentially(self):
         play = SimpleNamespace(N=10, make_cast=lambda **kw: False, scope=None)
         with patch.object(packed, "mesh_type", return_value=Mesh), \

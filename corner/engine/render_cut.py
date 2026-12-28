@@ -76,7 +76,33 @@ def clearance():
     print("PASS clearance", report.get("headline"), flush=True)
 
 
-def verification(full=False):
+def run_checks(command, env, shots):
+    """Wait for both checks on success. Stop the other process tree at the first failure."""
+    from cornerctl.util import end_all
+
+    children = []
+    try:
+        if shots is not None:
+            children.append(subprocess.Popen(["sh", HERE / "run", "engine/cut_checks.py", *shots]))
+        children.append(subprocess.Popen(command, env=env))
+        while children:
+            for child in children.copy():
+                if child.poll() is not None:
+                    if child.returncode:
+                        raise ValueError(f"review failed, fix the finding and resume the build for Part {HERE.name[4:]}")
+                    children.remove(child)
+            if len(children) == 1:
+                children[0].wait()
+            elif children:
+                time.sleep(.05)
+    finally:
+        for child in children:
+            if child.poll() is None:
+                end_all(child.pid)
+                child.wait()
+
+
+def verification(full=False, *, shots=None):
     """Share the parent job lock. A nested corner verify job would deadlock."""
     env = dict(os.environ, PYTHONPATH=str(Path.cwd().parent / "tools/corner"))
     root = Path.cwd()
@@ -88,17 +114,17 @@ def verification(full=False):
             pass
         else:
             print("PASS reuse pre-render checks", flush=True)
+            if shots is not None:
+                subprocess.run(["sh", HERE / "run", "engine/cut_checks.py", *shots], check=True)
             clearance()
             return
     episode = re.match(r"^# Part ([1-9][0-9]*)\b", (HERE/"EPISODE.md").read_text())[1]
     env.pop("CORNER_JOB_LOG", None)
     groups = "all" if full else "standard,episode"
     print("Verifying", groups, flush=True)
-    result = subprocess.run([sys.executable, "-B", "-P", "-m", "cornerctl.verifyrun",
-                             "--project", root, "--episode", episode, "--groups", groups,
-                             *(["--candidate-build"] if full else [])], env=env)
-    if result.returncode:
-        raise ValueError(f"review failed, fix the finding and resume the build for Part {episode}")
+    run_checks([sys.executable, "-B", "-P", "-m", "cornerctl.verifyrun",
+                "--project", root, "--episode", episode, "--groups", groups,
+                *(["--candidate-build"] if full else [])], env, shots)
     clearance()
 
 
@@ -127,12 +153,20 @@ def checked_preview(dest, path):
         return False
 
 
-def review(mode, dest, path):
+def review(mode, dest, path, picture=None):
+    import cut_checks
+
     if mode == "candidate":
-        verification(full=True)
+        try:
+            verification(full=True)
+        finally:
+            if picture:
+                cut_checks.remember(picture, dest, path)
     elif not checked_preview(dest, path):
         subprocess.run(["sh", HERE / "run", "engine/check.py", HERE, path,
                         *(["--draft"] if mode == "workprint" else []), "--dest", dest / "checks"], check=True)
+        if picture:
+            cut_checks.remember(picture, dest, path)
         subprocess.run(["sh", HERE / "run", "engine/production.py", "listen", path], check=True)
 
 
@@ -150,9 +184,46 @@ def preserve(path):
             os.link(temp.name, target)
     if target.is_symlink() or sound.digest(target) != sha:
         raise ValueError("iteration archive conflict")
+    return target
 
 
-def render(mode):
+def picture_key(source):
+    from cornerctl.scene_reuse import read
+    try:
+        index, scene = read(HERE / "checks/pre-render.json")
+        if index["sources"][str(HERE / directed.RECEIPT)] == source["direction"]:
+            return scene["picture"]
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        return None
+
+
+def reusable_picture(dest, path, mode, key, engine, frames):
+    """Only copy a checked encode of the same cut, renderer, preset and burned text."""
+    if not key or mode not in ("workprint", "candidate") or os.getenv("CORNER_FRESH"):
+        return None
+    try:
+        prior = directed.read(dest / "render.json")
+        source = dict(direction=prior["direction"], mix=prior["audio"])
+        if (key != prior["pictureKey"] or prior["subtitles"] != sound.digest(HERE / "candidate.srt")
+                or not current_render(dest, path, mode, source, engine, frames)):
+            return None
+        if mode == "workprint":
+            if checked_preview(dest, path):
+                return prior
+        else:
+            index = directed.read(dest / "evidence-index.json")
+            checked = directed.read(dest / "checks.json")
+            if (index["sha256"] == prior["movie"] and "engine-check" in index["passed"]
+                    and checked["status"] == checked["full_decode"] == "pass"
+                    and checked["sha256"] == prior["movie"]
+                    and all(index["evidence"][str(dest / name)] == sound.digest(dest / name)
+                            for name in ("render.json", "checks.json"))):
+                return prior
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
+
+
+def render(mode, picture=None):
     import play
     source = directed.binding()
     play.data()
@@ -166,18 +237,27 @@ def render(mode):
     engine = hashes()
     if current_render(dest, path, mode, source, engine, play.N):
         print("PASS reuse", mode, path, flush=True)
-        return review(mode, dest, path)
+        return review(mode, dest, path, picture)
+    key = picture_key(source)
+    prior = reusable_picture(dest, path, mode, key, engine, play.N)
     if mode == "candidate" and path.exists():
-        preserve(path)
+        previous = preserve(path)
     elif mode != "candidate" and (path.exists() or (dest / "inputs").exists()):
-        dest.rename(dest.with_name(f"{dest.name}-previous-{time.time_ns()}"))
+        previous = dest.rename(dest.with_name(f"{dest.name}-previous-{time.time_ns()}")) / path.name
     dest.mkdir(parents=True, exist_ok=True)
     if draft:
         capture(dest / "inputs", engine)
     start = time.monotonic()
     mix = HERE / "audio/mix.wav"
-    scope, pipeline = movie.encode(play, path, width, samples, 0, play.N, mix, mode=mode,
-                                   burn=subtitles.load(HERE).burn, production=True)
+    if prior:
+        import encode
+        encode.remix(previous, path, play.N, mix)
+        gpu, taps, pipeline = prior["gpu"], prior["mapTaps"], prior["pipeline"]
+        print("REUSE checked video", prior["movie"], flush=True)
+    else:
+        scope, pipeline = movie.encode(play, path, width, samples, 0, play.N, mix, mode=mode,
+                                       burn=subtitles.load(HERE).burn, production=True)
+        gpu, taps = scope.ctx.info["GL_RENDERER"], scope.taps
     movie.check_pipeline(pipeline, play.N)
     directed.prepared()
     if hashes() != engine or directed.binding() != source:
@@ -188,12 +268,13 @@ def render(mode):
     sound.dump(dest / "render.json", dict(
         movie=sound.digest(path), width=width, internalWidth=width, height=width * 16 // 9,
         direction=source["direction"], frames=play.N, msaa=samples, mode=mode,
-        preset=presets.preset(mode), gpu=scope.ctx.info["GL_RENDERER"], mapTaps=scope.taps,
+        preset=presets.preset(mode), gpu=gpu, mapTaps=taps,
+        pictureKey=key, videoFrom=prior["movie"] if prior else None,
         seconds=time.monotonic() - start, engine=engine, audio=sound.digest(mix),
         subtitles=sound.digest(HERE / "candidate.srt"), pipeline=pipeline))
     print("PASS", mode, path, play.N, flush=True)
 
-    review(mode, dest, path)
+    review(mode, dest, path, picture)
 
 
 def main(mode, *args):
@@ -222,9 +303,11 @@ def main(mode, *args):
             committed(Path.cwd(), int(HERE.name[4:]))
         import soundstage
         soundstage.precheck(data["performance"], data["shots"]["frames"])
-        verification()
+        import cut_checks
+        picture, shots = cut_checks.plan(data) if mode in ("workprint", "candidate") else (None, None)
+        verification(shots=shots)
         writable()
-        render(mode)
+        render(mode, picture)
 
 
 if __name__ == "__main__":

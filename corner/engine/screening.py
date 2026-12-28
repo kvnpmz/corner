@@ -447,6 +447,74 @@ def drawn(f, image, live):
     return worst
 
 
+MOUTH_MIN = 8
+
+
+class Mouths:
+    """The same visible samples before drawing and on the decoded movie."""
+
+    def __init__(self, play, craft, track):
+        self.play, self.track = play, track
+        self.face = faces(play, craft)
+        hidden = getattr(craft, "HIDDEN", {})
+        self.shots, self.obscured = {}, set()
+        self.lines = {}
+        self.frames = [[] for _ in range(play.N)]
+        self.count = {e["id"]: 0 for e in play.events}
+        for e in play.events:
+            key, actor = e["id"], e["speaker"]
+            for f in range(e["start"], e["end"]):
+                shot = play.cut[f]
+                if shot["id"] not in hidden and actor in shot["visible"]:
+                    self.shots.setdefault(key, set()).add(shot["id"])
+                    self.lines.setdefault(key, []).append((f, actor))
+                    self.frames[f].append((key, actor))
+
+    def sample(self, key, actor, f):
+        a = self.face(actor, f)
+        try:
+            x, y = project(self.play.lenses[f], a["mouth"])
+        except ValueError as exc:
+            raise ValueError(f"{key}: mouth in {self.play.cut[f]['id']} at frame {f}: {exc}") from exc
+        w = 62 if len(self.play.cut[f]["visible"]) == 2 else 66
+        box = int(x) - w, int(y) - w // 2, int(x) + w, int(y) + w // 2
+        if self.track.covers(f, box):
+            self.obscured.add(key)
+            return None
+        self.count[key] += 1
+        return key, box, a["talk"]
+
+    def at(self, f):
+        for key, actor in self.frames[f]:
+            if row := self.sample(key, actor, f):
+                yield row
+
+    def covered(self):
+        return {key for key in self.obscured if self.count[key] < MOUTH_MIN}
+
+    def measured(self):
+        return sorted(self.shots.keys() - self.covered())
+
+    def check_length(self, key):
+        shots = ", ".join(sorted(self.shots[key]))
+        n = self.count[key]
+        require(n >= MOUTH_MIN, key, f"mouth in {shots} visible for {n} frame{'s' if n != 1 else ''}, need {MOUTH_MIN}")
+
+
+def check_mouths(play, craft, track):
+    """Stop counting each line once it qualifies. Check the shortest appearances first."""
+    if hasattr(craft, "check_mouth"):
+        return
+    samples = Mouths(play, craft, track)
+    for key, frames in sorted(samples.lines.items(), key=lambda item: len(item[1])):
+        for f, actor in frames:
+            samples.sample(key, actor, f)
+            if samples.count[key] >= MOUTH_MIN:
+                break
+        if key not in samples.covered():
+            samples.check_length(key)
+
+
 def review(play, movie, audio):
     import craft
 
@@ -477,16 +545,8 @@ def review(play, movie, audio):
         "shots",
         "identify hidden faces and give reasons",
     )
-    visible = set()
-    for s in play.shots:
-        if s["id"] not in hidden:
-            visible.update(
-                e["id"]
-                for e in play.events
-                if e["speaker"] in s["visible"] and s["start"] < e["end"] and e["start"] < s["end"]
-            )
     traces = {e["id"]: [] for e in play.events}
-    track, letters, under, behind = subtitles.load(current()), {}, set(), set()
+    track, letters, behind = subtitles.load(current()), {}, set()
     matched, samples, seen, fresh, watched = {}, {}, {}, {}, {}
     mouths, pairs, comparison = [], [], []
     rms = np.sqrt((audio.mean(1).astype(float).reshape(-1, 1600) ** 2).mean(1))
@@ -494,7 +554,8 @@ def review(play, movie, audio):
     detail.mkdir(parents=True, exist_ok=True)
     play.make_cast(reuse_maps=True)
     play.stage(720, 4)
-    face = faces(play, craft)
+    speech = Mouths(play, craft, track)
+    face = speech.face
     sights = sightlines(play, craft, face)
     writers = ThreadPoolExecutor(WRITERS)
     before = writers.submit(lambda: [beside(im) for f, im in decode(draft, 360, length) if f in compared])
@@ -535,20 +596,11 @@ def review(play, movie, audio):
                 samples.setdefault(key, []).append([f, *row])
                 if f % 4 == 0 or f in refs:
                     pairs.append(patch)
-        for e in play.events:
-            k = e["speaker"]
-            if k in cast and e["start"] <= f < e["end"]:
-                a = face(k, f)
-                x, y = project(lens, a["mouth"])
-                w = 62 if len(cast) == 2 else 66
-                box = int(x) - w, int(y) - w // 2, int(x) + w, int(y) + w // 2
-                if track.covers(f, box):
-                    under.add(e["id"])
-                    continue
-                crop = im.crop(box)
-                mouths.append(crop)
-                dark = int(np.sum(np.asarray(crop.convert("L")) < 39))
-                traces[e["id"]].append([f, a["talk"], float(rms[f]), dark])
+        for line, box, talk in speech.at(f):
+            crop = im.crop(box)
+            mouths.append(crop)
+            dark = int(np.sum(np.asarray(crop.convert("L")) < 39))
+            traces[line].append([f, talk, float(rms[f]), dark])
     require(matched.keys() == refs, "matched", "missing reference frames")
     require(letters.keys() == set(range(len(track.cues))), "subtitles", "missing in the movie")
     stood = moving(play, track, still, seen, fresh)
@@ -566,15 +618,15 @@ def review(play, movie, audio):
         return float(np.corrcoef(a, b)[0, 1])
 
     stats = {}
-    under = {key for key in under if len(traces[key]) < 8}
     behind = {key for key in behind if sum(row[1] < 0.15 for row in samples.get(key, [])) < 6}
-    for key in sorted(visible - under):
+    for key in speech.measured():
         frames, opening, volume, area = np.array(traces[key]).T
         if hasattr(craft, "check_mouth"):
             craft.check_mouth(key, frames, opening, volume, area)
         else:
+            speech.check_length(key)
             require(
-                len(frames) >= 8 and np.ptp(opening) > 0.1 and np.ptp(area) > 5,
+                np.ptp(opening) > 0.1 and np.ptp(area) > 5,
                 key,
                 "check visible jaw and mouth pixels",
             )
@@ -588,7 +640,7 @@ def review(play, movie, audio):
             lines=stats,
             measurements=traces,
             hidden=hidden,
-            covered=sorted(under),
+            covered=sorted(speech.covered()),
             columns=["frame", "talk", "decodedRMS", "darkPixels"],
         ),
         eyes=dict(shots=eye_stats({k: v for k, v in samples.items() if k not in behind}, craft),

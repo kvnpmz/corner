@@ -188,3 +188,36 @@ Feature: Produce and inspect a cut without losing previous work
     And whole-cut verification and drawing need not start
     But a beat remains available for diagnosis
     And a successful probe never substitutes for final movie decoding
+
+  # test_cut_checks.test_count_across_cuts_excludes_inserts_and_offscreen_speech
+  # test_cut_checks.test_caption_exclusion_agrees_with_screening
+  @B17 @tested
+  Scenario: Catch a cut that leaves too little of a spoken line on screen
+    Given a speaker with seven visible frames across two shots and a hidden insert
+    When a workprint or candidate build applies the standard mouth check
+    Then it stops before drawing the movie and names the line, shots and count
+    And the early and decoded counts use the same speaker, hidden shot and subtitle rules
+    And an eighth visible frame satisfies only the length requirement
+
+  # test_cut_checks.test_changed_shot_and_shared_edit
+  # test_cut_checks.test_motion_resets_at_cuts_and_handles_long_shots
+  # test_cut_checks.test_only_passed_pictures_advance_the_comparison
+  # test_cut_checks.test_failure_ends_the_sibling_before_rendering
+  @B18 @tested
+  Scenario: Stop a revised cut at a jump inside a changed shot
+    Given an earlier picture passed and a later failed attempt left it as the comparison
+    When the build scans the changed shots alongside the first checks
+    Then it ignores cuts and the subtitle areas on both pictures
+    And excessive change stops the build and identifies the shot and frames
+    And a first workprint needs no comparison
+
+  # test_production.test_sound_only_reuse_requires_checked_video_and_exact_caption
+  # test_movie.test_new_master_over_checked_picture_matches_full_encode
+  # test_scene_reuse.test_music_level_alone_preserves_picture
+  @B19 @tested
+  Scenario: Keep the checked picture when only the mix changes
+    Given a passing movie whose picture inputs and burned captions are unchanged
+    When the build receives a new master
+    Then copying the checked video and encoding the new sound produces the bytes of a full encode
+    And the new movie must pass review
+    But a changed renderer, subtitle, movie or missing proof requires a fresh picture
