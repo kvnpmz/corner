@@ -132,7 +132,7 @@ def prepare(f,batch_type=Mesh):
 def draw(f,layers,*,readback=None):
     lens=play.lenses[f]
     s=play.cut[f]
-    common=dict(time=f/30,flash=0.,siren=SIREN,alert=float(f<BANG),blast=float(f==BANG))
+    common=dict(time=f/30,flash=0.,siren=SIREN,alert=float(f<BANG),blast={BANG:1.,BANG+1:.40,BANG+2:.12}.get(f,0.))
     if s['set'] in ('agency','window'):
         g=f-when("moment.day")
         if s['set']=='agency' and g<0:g=f-when('moment.bump')

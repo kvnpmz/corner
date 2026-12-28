@@ -56,7 +56,7 @@
     {"id":"entry","at":"moment.open+54","visible":["G"],"camera":"inward","set":"office"},
     {"id":"mood","at":"line.mood.start-2","visible":["M"],"camera":"marv","set":"office"},
     {"id":"count","at":"line.eleven.start-2","visible":["G"],"camera":"gus","set":"office"},
-    {"id":"bumped","at":"line.bump.start-4","visible":["M"],"camera":"answer","set":"office"},
+    {"id":"bumped","at":"line.bump.start-4","visible":["M"],"camera":"answer","set":"office","subtitles":250},
     {"id":"elbow","at":"moment.bump-13","visible":["M"],"camera":"contact","set":"office","subtitles":"high"},
     {"id":"beep","at":"moment.bump+3","visible":[],"camera":"horn","set":"agency"},
     {"id":"button","at":"moment.bump+17","visible":["M"],"camera":"keys","set":"office"},

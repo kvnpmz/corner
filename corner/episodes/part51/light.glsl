@@ -80,6 +80,6 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     c*=k*vec3(.92,.985,1.03);
     c+=vec3(.31,.215,.11)*sun*(id==32?.84:.57)*clamp(c.r+.22,.2,1.);
     c+=vec3(.78,.039,.006)*alert*(.19+beam)/(1.+1.5*dot(d,d));
-    c+=vec3(.74,.48,.19)*blast/(1.+dot(d,d));
+    c+=vec3(.98,.61,.22)*blast/(1.+19.*dot(d,d));
     return -1;
 }
