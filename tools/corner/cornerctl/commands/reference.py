@@ -78,7 +78,6 @@ def _find(root, terms):
             break
     else:
         raise UsageError('no matching film card, try fewer words or corner help WORDS')
-    # What a film offers for copying comes before a story that only mentions the word.
     matches.sort(key=lambda row: (not row['pieces'], -row['part']))
     lines = [('Close matches, no card has exactly those words. ' if near else '') +
              ('Multiple films match. Check the part and design before fitting.' if len(matches) > 1
@@ -110,7 +109,6 @@ def _frames(ctx, terms):
                          and approved.get('episode') == n and verified.get('status') == 'ok'
                          and approved.get('approved_sha256') == verified.get('master_sha256') == digest,
                          f'Part {n} does not match its approval')
-    # Frame numbers belong to the master, even when the old shot board is missing.
     if not re.fullmatch(r'\d+(,\d+)*', terms[1]):
         raise UsageError('choose comma-separated frame numbers')
     frames = sorted(set(map(int, terms[1].split(','))))

@@ -121,8 +121,6 @@ def reserve(folder, pool, slots, timeout, episode, stopped, notify):
         time.sleep(max(0, min(deadline - time.monotonic(), 0.25)))
     raise InterruptedError('stopped while queued')
 
-# Only the recognition batch owns this reservation. A nested call in that
-# context borrows it. Across exec, only the private server gets the descriptor.
 _owner = ContextVar('recognition_owner', default=None)
 
 

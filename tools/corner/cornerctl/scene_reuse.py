@@ -22,7 +22,6 @@ def keys(root, plan, runtime, gpu, extra, declared):
     receipt = json.loads((here / "direction.json").read_bytes())
     inputs = dict(receipt["inputs"])
     outputs = dict(receipt["outputs"])
-    # sources() already validated every byte of the receipt, compiled files and stems.
     bound = set(inputs) | {f"{layout.relative}/{name}" for name in outputs}
     bound.update(f"{layout.relative}/{name}.json" for name in ("direction", "prepared"))
     bound.update(f"{layout.relative}/audio/{name}.wav"
@@ -33,7 +32,6 @@ def keys(root, plan, runtime, gpu, extra, declared):
     inputs.pop(f"{layout.relative}/mix.py", None)
     picture = _hash([shared, inputs, outputs])
 
-    # Retain every take, word time, jaw sample, gesture and shot boundary.
     for name in ("SCRIPT.md", "checks/night/options.json", "take-decisions.json"):
         inputs.pop(f"{layout.relative}/{name}", None)
     outputs.pop("candidate.srt")
@@ -45,12 +43,9 @@ def keys(root, plan, runtime, gpu, extra, declared):
         if f"word.{event['id']}." not in cues:
             event.pop("text")
         elif event.get("words"):
-            # Word anchors use words.plain. Keep the full spelling for estimated onsets.
             event["text"] = [re.sub(r"[\W_]+", "", w.lower()) for w in event["text"].split()]
     staging = _hash([shared, inputs, outputs, events])
 
-    # Static lens coordinates have no part in a hypothetical timing edit.
-    # A move, including its start and end references, is still part of the edit.
     for name, camera in scene["cameras"].items():
         if isinstance(camera, list):
             scene["cameras"][name] = []

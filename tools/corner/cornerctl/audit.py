@@ -87,8 +87,6 @@ def logged(folder):
             log = log if gap < 5 else None
             wait = offset = min(secs, queue(log, a + secs))
             start, end, elapsed = a + wait, a + secs, secs - wait
-        # A listener can wait while the screening process is busy. Nested
-        # occupancy is diagnostic, never another interval in the wall clock.
         activity = data.get('activity', [])
         nested_wait = sum(x.get('queue_seconds', 0) for x in activity if x['stage'] == 'recognition')
         rows.append(Row(a=a, start=start, b=end, secs=elapsed, queued=wait, kind=kind, group=group, ok=ok, result=e['result'],

@@ -118,12 +118,10 @@ class WorthCopyingTests(unittest.TestCase):
     def test_an_unfinished_line_offers_the_new_pieces_of_this_film(self):
         self.assertEqual(['Worth copying is unfinished', f'Write it like this: {worth.EXAMPLE}. '
                           'The biggest new pieces here are staging.py shelter'], self.problems('TODO'))
-        # Once an earlier film has the same shelter it's no longer new.
         old = self.archive/'part25'
         old.mkdir(parents=True)
         (old/'staging.py').write_text((self.slot/'staging.py').read_text())
         self.assertEqual([], worth.biggest(self.slot, 26, self.archive))
-        # Code that doesn't parse is somebody else's finding. The card still says what it can.
         (self.slot/'staging.py').write_text('def shelter(:\n')
         self.assertEqual(['Worth copying is unfinished', f'Write it like this: {worth.EXAMPLE}'], self.problems('TODO'))
         self.assertIn('staging.py, which cannot be read', '. '.join(self.problems(

@@ -3,7 +3,6 @@ import subprocess as sp
 import time
 
 
-# The PCM master already has two channels. Keep the same AAC-LC encoder for both cuts and the level probe.
 AAC = ("-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart")
 
 

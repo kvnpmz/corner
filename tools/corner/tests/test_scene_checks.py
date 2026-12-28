@@ -58,7 +58,6 @@ class Scenes(unittest.TestCase):
         vc.render_probes(play, object(), checks, ctx, 1552)
         self.assertEqual(drawn, [1551])
         self.assertEqual(vc.read(self.path), saved)
-        # A saved explicit frame can fail at its new boundary too.
         vc.store(self.path, {"render": 1552})
         again = self.checks(replay=True)
         again.fit_frames(1552)

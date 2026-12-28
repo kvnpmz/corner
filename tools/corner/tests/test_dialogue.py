@@ -107,7 +107,6 @@ class CarSounds(unittest.TestCase):
         self.assertAlmostEqual(-30, self.level(music, 32, 50), delta=.7)
         self.assertAlmostEqual(-36, self.level(music, 61, 89), delta=.7)
         self.assertAlmostEqual(-38, self.level(music, 145, 295), delta=.4)
-        # The song hasn't stopped or jumped: what is heard behind the glass is the same moment of it.
         for a, b in ((35, 55), (150, 290)):
             piece, n = self.song[(a-30)*1600:(b-30)*1600], 2*(b-a)*1600
             match = np.fft.irfft(np.fft.rfft(music[a*1600:b*1600, 0], n)*np.conj(np.fft.rfft(piece, n)))
@@ -191,7 +190,6 @@ class Timing(unittest.TestCase):
             'LANDS: moment.bang (frame 150) in drums is not a place': dict(LANDS=[('drums', 'moment.bang')]),
         }.items():
             self.assertIn(says, self.said(**rules))
-        # A radio that cuts out for a second is found wherever the second falls.
         music = self.stems['music']
         for gap in (131, 200, 247):
             self.stems['music'] = music.copy()

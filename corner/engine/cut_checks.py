@@ -56,7 +56,6 @@ def plan(data):
     now = fingerprint(data, directed.read(receipt), subtitles.load(directed.HERE))
     now["direction"] = direction
     if previous is None:
-        # A passing workprint from an older engine has no per-shot history.
         try:
             checks = directed.read(screening.EARLY / "checks/checks.json")
             if checks["status"] == checks["full_decode"] == "pass":
@@ -76,7 +75,6 @@ def remember(now, dest, path):
                 and checks["sha256"] == render["movie"] == directed.sound.digest(path)):
             directed.publish(LAST.parent, {LAST.name: directed.encode(now)})
     except (OSError, ValueError, KeyError, TypeError):
-        # No usable check report after an interrupted review.
         return
 
 

@@ -37,8 +37,6 @@ def scene():
             raise
     bundle, _, beats = directed.compile_scene()
     parts = {name.removesuffix('.json'): json.loads(raw) for name, raw in bundle.items() if name.endswith('.json')}
-    # In this preview process only, both playback and the paint cache must see
-    # the in-memory edit. The saved receipt may be absent or name an older cast.
     import castmaps
     castmaps.build = partial(castmaps.build, inputs=parts['direction']['inputs'])
     directed.load = lambda: dict(parts, beats=beats)
@@ -128,8 +126,6 @@ def perform(source, events):
     import play
     import subtitles
     parts, text = directed.performance(source, events, directions.resolve_scene)
-    # Same process-local binding as scene(). Each alternative replaces the board
-    # so timing and grip caches attached to the previous edit cannot be reused.
     directed.load = lambda: parts
     play.data()
     return play, subtitles.Track(subtitles.read(text), play.shots)
@@ -263,7 +259,6 @@ def rehearse(spec, crop=None, wide=False, lenses=(), captions=False, tries=(), d
         if not tries:
             yield from pictures(cells, size)
             return
-        # Play each version once, then interleave its thumbnails with the others at each frame.
         order = sorted(cells, key=lambda cell: cell[0])
         tiles = dict(zip(order, pictures(order, size), strict=True))
         yield from (tiles[cell] for cell in cells)

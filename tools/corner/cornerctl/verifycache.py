@@ -134,7 +134,6 @@ class Reuse:
                 if not isinstance(sources, dict):
                     return None
                 paths.extend(sources)
-            # Admission and optional parallelism don't change what this step proves.
             semantic = {k: v for k, v in self.env.items() if k not in (
                 'CORNER_MESH_WORKERS', 'CORNER_TRANSCRIBE_SLOTS', 'CORNER_QUEUE_TIMEOUT', 'CORNER_LOCK_DIR')}
             key = _hash([1, str(self.root), name, step['argv'], step['prefix'], semantic,

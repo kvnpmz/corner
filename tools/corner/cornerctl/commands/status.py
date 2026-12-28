@@ -602,7 +602,6 @@ def resume_lines(root, n, part, now, sha, brief):
             about += ' (last 1200 characters)'
         lines.append(f'{about} • {info["notes_tail"]}')
     if dialogue is not None and len(lines) + 4 >= RESUME_LINES:
-        # Keep the recent changes, warnings, notes and NEXT even with a long script.
         lines[dialogue:dialogue + 1 + len(info['lines'])] = ['Locked dialogue and frames in --json']
     return lines, info
 

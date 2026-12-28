@@ -32,9 +32,6 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) { return stagePaint(
 """
 
 LIGHTS = {
-    # cool falls on every surface and warm on those that face the sun. haze is a colour and how much of it hides what is far
-    # away, starting and ending at the two distances in metres of far. sky is the empty background and car tints the coupe.
-    # With street=1 the houses opposite shade the lower walls.
     "day": dict(cool=(.58, .60, .69), warm=(.70, .52, .32), sun=(-.6, .68, .42), haze=(.82, .70, .60, .5), far=(6, 55),
                 sky=(.55, .71, .87), car=(1, 1, 1), street=0),
     "street": dict(cool=(.58, .60, .69), warm=(.70, .52, .32), sun=(-.6, .68, .42), haze=(.82, .70, .60, .5), far=(6, 55),
@@ -134,7 +131,7 @@ class Garage:
         """Whether any of the coupe can be in the picture. With everything open it reaches 2.6 metres from its middle."""
         eye, aim, lens = np.asarray(camera[0], float), np.asarray(camera[1], float), camera[2]
         ahead, way = (aim - eye)/np.linalg.norm(aim - eye), self.pos + [0, .6, 0] - eye
-        corner = np.arctan(1.15*np.tan(np.radians(lens/2)))      # from the middle of an upright picture to its corner
+        corner = np.arctan(1.15*np.tan(np.radians(lens/2)))
         along = way @ ahead
         return np.linalg.norm(way - along*ahead)*np.cos(corner) - along*np.sin(corner) < 2.6
 

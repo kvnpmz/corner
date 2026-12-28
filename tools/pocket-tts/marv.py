@@ -27,7 +27,6 @@ def tighten(x, text):
 
     rate = 24000
     speech = resample_poly(x, 1, 2)
-    # Feed silence through atempo at both ends to protect the first and last consonants.
     pad = round(rate * 0.14)
     data = subprocess.check_output(
         ["ffmpeg", "-nostdin", "-v", "error", "-threads", "1", "-filter_threads", "1",
@@ -46,7 +45,6 @@ def tighten(x, text):
 def record(source, output, text):
     x = sound.wav(Path(source)).astype(float)
     y = marv_tone.finish(tighten(x, text))
-    # Match the Pocket launcher format. Corner trims these margins before scheduling.
     pcm = np.clip(np.rint(resample_poly(y, 1, 2) * 32768), -32768, 32767).astype("<i2")
     wavfile.write(output, 24000, np.pad(pcm, 7200))
 

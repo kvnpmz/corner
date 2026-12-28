@@ -35,7 +35,7 @@ class LetteringTests(unittest.TestCase):
                                      ('two\nshort lines', 'mm', False), ('one\ntwo', 'lt', True)):
             page = lettering.Page(600, 300, 'ffffff')
             box = page.text(words, 300, 150, '000000', 60, anchor=anchor, serif=serif)
-            air = (np.array(self.inked(page, 255)) - box)*[1, 1, -1, -1]      # a font keeps a little beside its letters
+            air = (np.array(self.inked(page, 255)) - box)*[1, 1, -1, -1]
             self.assertTrue((air > -2).all() and (air < 10).all(), (words, air))
             self.assertAlmostEqual(300, {'l': box[0], 'm': (box[0]+box[2])/2, 'r': box[2]}[anchor[0]], delta=6, msg=words)
         page = lettering.Page(600, 300, 'ffffff')
@@ -75,7 +75,7 @@ class LetteringTests(unittest.TestCase):
         np.testing.assert_allclose(rows[0], rows[1], atol=.012)
         self.assertGreater(rows[0][0], .05)
         self.assertLess(rows[0][2], .95)
-        page = lettering.Page(1360, 700, '000000')     # its height is given in pixels, like every other place
+        page = lettering.Page(1360, 700, '000000')
         page.status('ffffff', '10:47', y=300)
         _, top, _, bottom = self.inked(page, 0)
         self.assertTrue(265 < top < 300 < bottom < 335, (top, bottom))

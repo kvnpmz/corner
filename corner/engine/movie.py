@@ -74,7 +74,6 @@ def _fallback():
     if current_thread() is not main_thread():
         return "outside main thread"
     try:
-        # A thread that has just finished takes a moment to leave, longer on a busy computer.
         patience = time.monotonic() + 1
         while len(tasks := os.listdir("/proc/self/task")) != 1:
             if time.monotonic() > patience:

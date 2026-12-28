@@ -199,8 +199,6 @@ transcribe_slots = {slots}
 queue_timeout_seconds = {timeout}
 sizing = "quota"
 cpu_threads = 2'''))
-        # Keep the actual launcher's exec, file-descriptor handling, HTTP loop
-        # and cleanup. Only the private binary and the model are doubles.
         folder = self.project / 'listener'
         folder.mkdir(exist_ok=True)
         shutil.copy2(TOOLS.parent/'parakeet/hear', folder/'hear')
@@ -356,8 +354,6 @@ else:
         self.assertNotIn('CORNER_PRIVATE', env)
         self.assertNotIn('CORNER_RUN_ID', env)
         cmd = ['sh', 'episodes/part13/run', 'engine/production.py', 'dialogue']
-        # Include interpreter and SciPy startup under load, then confirm the
-        # step reached the queue, not merely that the process timed out.
         with patch.dict(os.environ, CORNER_RUN_ID='1' * 32):
             code, elapsed, timeout = verifyrun.run_command(cmd, self.project, env, self.tmp/'log', 6)
         rows = telemetry.collect(dict(env, CORNER_RUN_ID='1' * 32), finish=True)
@@ -415,7 +411,6 @@ print(json.dumps(dict(sheet='sheet', size=[10, 10], known=False, frames=[1], sho
             proc = self.run_cli('direct', 12, 'rehearse', frame)
             self.assertEqual(proc.returncode, expected, proc.stdout)
             self.assertIn('run=', proc.stdout)
-        # A completed trial can report a failed property even when its subprocess succeeded.
         (self.tmp/'tools/corner/cornerctl/measure.py').write_text("""
 import json
 print(json.dumps(dict(failed=['clearance'], advice=[], checked=['clearance'], current=True)))
@@ -488,7 +483,6 @@ class Decisions(unittest.TestCase):
         original = words.alignment_key(x, text)
         self.assertEqual(original, words.alignment_key(x.copy(), text))
         self.assertNotEqual(original, words.alignment_key(x, text + '!'))
-        # Below a WAV quantization step. The unquantized alignment is still different.
         y = x.copy()
         y[0] += 1e-6
         np.testing.assert_array_equal((x * 32000).astype('<i2'), (y * 32000).astype('<i2'))

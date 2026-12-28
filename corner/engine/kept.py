@@ -44,7 +44,6 @@ def answers(kind, judge, items, ask):
     these = {key: usable[key] for key in keys if key in usable}
     new = [i for i, key in enumerate(keys) if key not in these]
     if kind == "heard":
-        # Blender's contract still asks for every pose, including duplicates.
         first, _ = distinct(keys[i] for i in new)
         new = [new[i] for i in first]
         from cornerctl.telemetry import note

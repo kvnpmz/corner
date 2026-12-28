@@ -99,12 +99,10 @@ def trim_bounds(x, path="take"):
     return start * 480, min(len(x), end * 480)
 
 
-# Legacy filename -> ranges in 10 ms units. New films use shorten on an individual read.
 rest_edits = {}
 
 
 def speaker(voice):
-    # Keep Jean's original cache paths available to earlier films.
     return "pocket" if voice in ("marv", "javert", "jean") else "phonon"
 
 
@@ -329,7 +327,6 @@ def distant(x):
 
 HEARD = {"near": near, "muffled": muffled, "distant": distant, "full": lambda x: x}
 
-# Renderer, stem, duration in seconds (None fills the edit), edge fade in seconds.
 EFFECTS = {
     "room": (room, "atmosphere", None, .09),
     "traffic": (traffic, "atmosphere", 3.6, .24),
@@ -358,8 +355,6 @@ def add(b, x, t, db, pan=0, fade=0.01):
 
 def speech(x):
     """Take the rumble out of a voice, lift its presence and soften its peaks."""
-    # Both the default mixer and custom episode mixes call speech on a take.
-    # Leave their own effects and level controls in place for finished dialogue.
     if isinstance(x, _FinishedSpeech):
         return np.asarray(x)
     x = filt(x, 80, "highpass")

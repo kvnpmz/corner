@@ -197,7 +197,6 @@ def build(cfg, root, n, groups, *, candidate_build=False):
     early = ('direction-ready', 'review-direction-verify', 'review-direction-candidate')
     from .scene_reuse import CHECKS
     if directed and {s['name'] for s in unique} == CHECKS:
-        # A bad grip or a missing actor can fail before the two long retiming suites.
         early += ('review-production-gates', 'review-production-models')
     unique.sort(key=lambda s: -1 if s['blocked'] else
                 early.index(s['name']) if s['name'] in early else len(early))

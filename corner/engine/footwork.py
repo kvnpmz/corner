@@ -169,8 +169,6 @@ class Walk:
         beat = min(14.0, 30 * go["step"] / go["speed"])
         for i in range(1, self.count + 2):
             down = self.when(i - 0.5, beat)
-            # Walks normally anticipate departure and finish stepping after the hips stop.
-            # A chair needs the weight on both feet at the join.
             if sitting and i == self.count + 1:
                 down = self.over
             up = max(self.when(i - 1.5, beat) + 0.1 * beat, down - 15)

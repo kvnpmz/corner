@@ -44,8 +44,6 @@ def run(*args):
 
 class VoiceToolTest(unittest.TestCase):
     def test_marv_timing(self):
-        # Two seconds of 100 Hz tone with 500 ms of silence on each side.
-        # Corner keeps 60 ms around the tone. Finished takes have new 300 ms margins.
         with tempfile.TemporaryDirectory() as tmp:
             src, dst = Path(tmp) / "raw.wav", Path(tmp) / "out.wav"
             cycle = array("h", (round(8000 * math.sin(i * math.tau / 240)) for i in range(240)))
@@ -61,7 +59,6 @@ class VoiceToolTest(unittest.TestCase):
                         self.assertAlmostEqual(w.getnframes() / w.getframerate(), seconds, delta=.002)
                         w.setpos(18000)
                         tone = array("h", w.readframes(24000))
-                        # Both fast and slow reads get the same deadpan pitch correction.
                         self.assertAlmostEqual(sum(a <= 0 < b for a, b in zip(tone, tone[1:])), 92, delta=1)
 
     def test_versions(self):

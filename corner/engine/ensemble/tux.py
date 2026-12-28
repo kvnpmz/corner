@@ -44,7 +44,7 @@ def cast(key, materials):
 
 def earpiece(m, p):
     """Marv's earpiece, in his right ear, and its coiled lead down into the collar."""
-    if getattr(m, "wired", False):  # his series shirt came with it
+    if getattr(m, "wired", False):
         return
     with m.at(p["H"], p["R"]["head"]):
         m.ball([-0.082, -0.02, -0.003], [0.01, 0.021, 0.015], "1b1b2b", "metal", 8, spec=42)

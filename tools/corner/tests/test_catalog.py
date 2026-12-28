@@ -73,15 +73,12 @@ class References(CornerTestCase):
         self.assertIn('films/part26.md • wanted poster, flyer • ../archive/corner/part26/paper.py wanted\n', text)
         self.assertNotIn('shooting', text)
         self.assertNotIn('Close matches', text)
-        # A plural is the same word.
         text = self.run_cli('reference', 'find', 'flyers').stdout
         self.assertIn('paper.py wanted', text)
         self.assertNotIn('Close matches', text)
-        # Another form of the word is offered when no card has the exact one, and says that it's only close.
         text = self.run_cli('reference', 'find', 'shooter').stdout
         self.assertIn('Close matches, no card has exactly those words.', text)
         self.assertIn('grounds.py outdoors', text)
-        # Names in the code don't count, and words from two different things don't add up to a match.
         for words in ('outdoors', 'poster grass'):
             self.assertIn('no matching film card', self.run_cli('reference', 'find', words).stdout, words)
 

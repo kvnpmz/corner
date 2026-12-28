@@ -852,7 +852,6 @@ def run_scene(args, ep, rules, checks, timeline=None):
 
         exposure = partial(scene_checks.exposure, subtitles.load(ep))
         if not args.deep and not args.replay:
-            # Before any other frame has established texture bindings on this stage.
             pose_checks.random_access(play)
     scene_properties(play, rules, checks, n)
     added = 0

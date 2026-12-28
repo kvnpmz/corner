@@ -436,7 +436,6 @@ class Studio(unittest.TestCase):
         self.assertEqual(current.name, "pocket-marv-deadpan-tone-v1-994a2f4a7e83a5eb349b0773.wav")
         self.assertEqual(sound.takepath("javert", "Hello.", "hello-0").name,
                          "pocket-javert-2ba669487584efaa344c8c00.wav")
-        # A new take is already finished. Earlier Marv and Gus still need the normal mix.
         earlier = current.with_name("pocket-marv-eb2f051dacbebd3a01de1e01.wav")
         for path in (current, earlier, old):
             shutil.copyfile(self.tones[0], path)
@@ -603,7 +602,6 @@ class Studio(unittest.TestCase):
             self.assertEqual(measure.call_count, 3)
 
     def test_real_aac_probe_and_final_review_are_independent(self):
-        # A uniformly quiet test signal fails both integrated level and speech contrast.
         soundstage.AUDIO.mkdir()
         y = np.sin(np.arange(48000) * .03) * .02
         wavfile.write(soundstage.AUDIO / 'mix.wav', 48000, (np.column_stack([y, y]) * 32767).astype('<i2'))

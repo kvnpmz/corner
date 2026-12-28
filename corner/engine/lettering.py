@@ -53,7 +53,6 @@ class Page:
         if "\n" not in words:
             layout["anchor"] = anchor
             return self.draw.textbbox((0, 0), words, **layout), layout
-        # Pillow has fewer anchors for several lines, so place those by their own box.
         a, b, c, d = self.draw.textbbox((0, 0), words, **layout)
         x = {"l": a, "m": (a + c) / 2, "r": c}[anchor[0]]
         y = {"t": b, "m": (b + d) / 2, "b": d}.get(anchor[1], b)

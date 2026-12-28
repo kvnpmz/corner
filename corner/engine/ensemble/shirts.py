@@ -4,10 +4,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
-SINCE = 32  # Earlier films dressed the men themselves and must rebuild as they did.
-BLACK, WHITE = -901, -902  # The default shirts' materials. light.glsl paints them.
+SINCE = 32
+BLACK, WHITE = -901, -902
 
-# For a film that dresses a man itself. Add after actors.glsl and paint material -23 with it.
 FABRIC = """
 vec3 printedShirt() { return seriesShirt(artist==0); }
 """
@@ -66,7 +65,7 @@ def earpiece(batch, pose):
     coil = [mix(ear, clip, t) + head @ [-.006 * np.sin(t * 65), 0, .006 * np.cos(t * 65)]
             for t in np.linspace(0, 1, 66)]
     batch.tube(coil, .0026, "bca98b", "metal", 5, spec=44)
-    batch.wired = True  # a film's own tux.earpiece call then adds nothing
+    batch.wired = True
 
 
 class Shirted:
@@ -82,7 +81,7 @@ class Shirted:
         from ensemble import men
 
         materials = self.module.paint(key)
-        men.PLAIN[key + "front"] = artwork(key)  # men.upload puts this over the painted jacket front
+        men.PLAIN[key + "front"] = artwork(key)
         return materials
 
     def cast(self, key, materials):

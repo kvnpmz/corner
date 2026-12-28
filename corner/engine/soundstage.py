@@ -180,7 +180,7 @@ def timing(craft, stems, samples):
                 f"but it sounds at frame {(a + int(heard[0] if heard.size else 0)) // sound.spf}")
     for name, start, stop in getattr(craft, "AUDIBLE", ()):
         a, b, where = stretch("AUDIBLE", name, start, stop)
-        for start in range(a, b, sound.rate // 2):    # half seconds, so that no gap of a second fits between two
+        for start in range(a, b, sound.rate // 2):
             piece = stems[name][start:min(b, start + sound.rate // 2)]
             require(start > a and len(piece) < sound.rate // 4 or db(piece) > -55, name,
                     f"expected to be heard {where}, but there is almost nothing at frame {start // sound.spf}")

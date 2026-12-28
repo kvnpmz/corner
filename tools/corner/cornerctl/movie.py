@@ -228,7 +228,6 @@ class Movie:
                         and (args.frame is not None or args.frames is not None)
                         and data.get('status') == 'fail' and data.get('full_decode') == 'pass'
                         and data.get('frames') == self.count and data.get('shots') == len(self.shots)):
-                    # Allow only a diagnostic look. Never attach failed checks as evidence.
                     failed_preview = True
                     break
                 if (data.get('status') != 'pass' or data.get('failures') != []

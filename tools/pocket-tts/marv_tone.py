@@ -20,7 +20,7 @@ def deadpan(x):
     tier = call(manipulation, "Extract pitch tier")
     count = call(tier, "Get number of points")
     if not count:
-        return x  # No voiced sound to pitch, e.g. a whispered interjection.
+        return x
     times = [call(tier, "Get time from index", i + 1) for i in range(count)]
     hz = np.array([call(tier, "Get value at index", i + 1) for i in range(count)])
     median = np.median(hz)
@@ -121,7 +121,6 @@ def _gaps(x):
 
 
 def _level(x):
-    # K-weighted playback level and peak limit from the approved comparison.
     w = signal.lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285],
                        [1, -1.69065929318241, .73248077421585], x)
     w = signal.lfilter([1, -2, 1], [1, -1.99004745483398, .99007225036621], w)
@@ -130,7 +129,6 @@ def _level(x):
 
 def rebalance(x):
     """Apply the tone audition to the earlier deadpan signal, before playback gain."""
-    # Undo the earlier peak softening before the two frequency-dependent passes.
     x = np.arctanh(np.clip(x, -.999999999, .999999999))
     x = _equalize(x,
         [0,45,75,96,150,210,270,325,395,475,540,640,760,840,935,1080,1220,1450,1700,

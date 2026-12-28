@@ -180,7 +180,6 @@ class Movies(unittest.TestCase):
     def test_no_fork_with_live_threads(self):
         with patch.object(movie.os, "listdir", return_value=["101", "102"]):
             self.assertIn("multiple live threads (2", movie._fallback())
-        # One that has just finished gets a moment to leave.
         with patch.object(movie.os, "listdir", side_effect=[["101", "102"], ["101", "102"], ["101"]]):
             self.assertIsNone(movie._fallback())
         with patch.object(movie.os, "listdir", side_effect=OSError):
