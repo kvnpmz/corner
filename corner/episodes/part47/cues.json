@@ -1,0 +1,796 @@
+{
+  "version": 1,
+  "title": "Wrong Bank",
+  "end": "line.you.end+100",
+  "actors": {
+    "M": {
+      "stand": [0.36,0,-12],
+      "idle": "calm"
+    },
+    "G": {
+      "stand": [-0.87,1.66,72],
+      "idle": "still"
+    },
+    "R": {
+      "stand": [-0.48,-0.12,53],
+      "idle": "calm"
+    }
+  },
+  "cameras": {
+    "patrol": [2.12,2.055,6.49,-0.33,0.84,2.15,27],
+    "cash": [0.78,1.3,1.24,0.49,1.08,0.15,32],
+    "tilly": [0.46,1.71,1.17,-0.402,1.55,-0.036,34],
+    "returning": {
+      "from": [0.105,2.168,0.913,-0.101,1.155,0.19,34],
+      "to": [-0.982,1.329,0.502,0.075,1.029,0.166,32],
+      "at": 54,
+      "over": 18,
+      "curve": "ease"
+    },
+    "gus": [0.86,1.63,2.286,-0.817,1.516,1.71,31],
+    "partners": [0.04,2.7,5.9,-0.256,0.973,1.29,34],
+    "marv": [-0.771,1.626,2.253,0.31,1.56,1.277,31],
+    "point": [1.27,1.847,2.95,-0.725,1.421,1.999,35],
+    "street": [0.46,1.82,3.2,4.1,2.29,12,54],
+    "horror": [0.27,1.661,2.613,0.343,1.575,1.28,30],
+    "exhausted": [0.685,1.69,2.347,-0.761,1.565,1.688,27],
+    "reveal": [0.42,1.963,6.94,0.345,1.46,-0.27,38],
+    "count": [1.18,1.76,2.49,-0.687,1.445,1.796,31],
+    "door": [1.39,1.482,1.112,-0.981,1.302,2.431,33],
+    "gone": [5.11,1,6.106,-0.52,1.13,3.28,39]
+  },
+  "shots": [
+    {
+      "id": "lights",
+      "at": 0,
+      "camera": "patrol",
+      "visible": [
+        "G",
+        "M",
+        "R"
+      ],
+      "set": "counter"
+    },
+    {
+      "id": "fifty",
+      "at": 15,
+      "camera": "cash",
+      "visible": [
+        "M"
+      ],
+      "set": "counter",
+      "subtitles": 240
+    },
+    {
+      "id": "regular",
+      "at": 30,
+      "camera": "tilly",
+      "visible": [
+        "R",
+        "M"
+      ],
+      "set": "counter"
+    },
+    {
+      "id": "trayback",
+      "at": 46,
+      "camera": "returning",
+      "visible": [
+        "R",
+        "M"
+      ],
+      "set": "counter",
+      "subtitles": 240
+    },
+    {
+      "id": "news",
+      "at": 74,
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "arrive",
+      "at": 100,
+      "camera": "partners",
+      "visible": [
+        "G",
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "inside",
+      "at": 166,
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "show",
+      "at": 230,
+      "camera": "point",
+      "visible": [
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "national",
+      "at": 274,
+      "camera": "street",
+      "visible": [],
+      "set": "Fifth"
+    },
+    {
+      "id": "recoil",
+      "at": 307,
+      "camera": "horror",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "truth",
+      "at": 378,
+      "camera": "exhausted",
+      "visible": [
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "ourbank",
+      "at": 437,
+      "camera": "reveal",
+      "visible": [
+        "M",
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "perfect",
+      "at": 485,
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "log",
+      "at": 531,
+      "camera": "count",
+      "visible": [
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "correction",
+      "at": 614,
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "report",
+      "at": 687,
+      "camera": "point",
+      "visible": [
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "amateurs",
+      "at": 781,
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "weapon",
+      "at": 820,
+      "camera": "gus",
+      "visible": [
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "busy",
+      "at": 883,
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "goon",
+      "at": 990,
+      "camera": "count",
+      "visible": [
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "balance",
+      "at": 1070,
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "cost",
+      "at": 1186,
+      "camera": "exhausted",
+      "visible": [
+        "G"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "speech",
+      "at": 1263,
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "handle",
+      "at": 1436,
+      "camera": "door",
+      "visible": [
+        "G"
+      ],
+      "set": "door"
+    },
+    {
+      "id": "last",
+      "at": 1506,
+      "camera": "marv",
+      "visible": [
+        "M"
+      ],
+      "set": "Fifth"
+    },
+    {
+      "id": "exit",
+      "at": 1580,
+      "camera": "gone",
+      "visible": [
+        "G",
+        "M"
+      ],
+      "set": "auto"
+    }
+  ],
+  "actions": [
+    [
+      "bring",
+      "R",
+      "hand",
+      0,
+      {
+        "side": "both",
+        "to": "tray",
+        "grip": "tray",
+        "rise": 0,
+        "until": 76
+      }
+    ],
+    [
+      "fee",
+      "M",
+      "hand",
+      0,
+      {
+        "side": "L",
+        "to": "cash",
+        "grip": "card",
+        "rise": 0,
+        "until": 28,
+        "fall": 14
+      }
+    ],
+    [
+      "pocket",
+      "cash",
+      "move",
+      30,
+      {
+        "to": "M.pocket.L",
+        "over": 12
+      }
+    ],
+    [
+      "take",
+      "M",
+      "hand",
+      53,
+      {
+        "side": "R",
+        "to": "pistol",
+        "grip": "pistol",
+        "rise": 19,
+        "until": 72,
+        "fall": 10,
+        "offset": [-0.005,0.001,0.006],
+        "arc": 0.147,
+        "shape": "hold"
+      }
+    ],
+    [
+      "list",
+      "G",
+      "hand",
+      0,
+      {
+        "side": "R",
+        "to": "sheet",
+        "grip": "card",
+        "rise": 0,
+        "until": 1303,
+        "fall": 12,
+        "lean": false
+      }
+    ],
+    [
+      "friend",
+      "R",
+      "feel",
+      0,
+      {
+        "mood": "warm"
+      }
+    ],
+    [
+      "farewell",
+      "R",
+      "look",
+      0,
+      {
+        "to": "M",
+        "already": true
+      }
+    ],
+    [
+      "service",
+      "M",
+      "look",
+      0,
+      {
+        "to": "R",
+        "already": true
+      }
+    ],
+    [
+      "gear",
+      "M",
+      "look",
+      31,
+      {
+        "to": "tray"
+      }
+    ],
+    [
+      "come",
+      "M",
+      "walk",
+      120,
+      {
+        "to": [0.39,1.23],
+        "face": -54,
+        "over": 41,
+        "gait": "stroll"
+      }
+    ],
+    [
+      "partner",
+      "M",
+      "look",
+      86,
+      {
+        "to": "G"
+      }
+    ],
+    [
+      "check",
+      "G",
+      "look",
+      0,
+      {
+        "to": "sheet.text",
+        "already": true
+      }
+    ],
+    [
+      "speak",
+      "G",
+      "look",
+      68,
+      {
+        "to": "M"
+      }
+    ],
+    [
+      "deny",
+      "M",
+      "feel",
+      173,
+      {
+        "mood": "doubt"
+      }
+    ],
+    [
+      "clarify",
+      "G",
+      "look",
+      251,
+      {
+        "to": "bank"
+      }
+    ],
+    [
+      "follow",
+      "M",
+      "look",
+      270,
+      {
+        "to": "bank",
+        "manner": "snap"
+      }
+    ],
+    [
+      "shocked",
+      "M",
+      "feel",
+      316,
+      {
+        "mood": "alarm",
+        "over": 7,
+        "life": 0.1,
+        "values": {
+          "bx": -10,
+          "brow": 1.3,
+          "smile": -0.63
+        }
+      }
+    ],
+    [
+      "gape",
+      "M",
+      "almost",
+      320,
+      {
+        "rise": 6,
+        "hold": 6,
+        "fall": 7,
+        "strength": 1.4
+      }
+    ],
+    [
+      "tired",
+      "G",
+      "look",
+      357,
+      {
+        "to": "M",
+        "manner": "slow"
+      }
+    ],
+    [
+      "done",
+      "G",
+      "feel",
+      377,
+      {
+        "mood": "hurt",
+        "strength": 0.54
+      }
+    ],
+    [
+      "return",
+      "M",
+      "look",
+      434,
+      {
+        "to": "G"
+      }
+    ],
+    [
+      "compose",
+      "M",
+      "feel",
+      459,
+      {
+        "mood": "neutral",
+        "over": 12
+      }
+    ],
+    [
+      "accept",
+      "M",
+      "feel",
+      508,
+      {
+        "mood": "proud"
+      }
+    ],
+    [
+      "read",
+      "G",
+      "look",
+      530,
+      {
+        "to": "sheet.text"
+      }
+    ],
+    [
+      "credit",
+      "M",
+      "look",
+      546,
+      {
+        "to": "sheet.text"
+      }
+    ],
+    [
+      "fix",
+      "M",
+      "look",
+      612,
+      {
+        "to": "G"
+      }
+    ],
+    [
+      "hear",
+      "G",
+      "look",
+      635,
+      {
+        "to": "M"
+      }
+    ],
+    [
+      "fast",
+      "M",
+      "feel",
+      781,
+      {
+        "mood": "cold",
+        "strength": 0.75
+      }
+    ],
+    [
+      "wait",
+      "G",
+      "feel",
+      819,
+      {
+        "mood": "glare",
+        "strength": 0.44
+      }
+    ],
+    [
+      "explain",
+      "M",
+      "feel",
+      889,
+      {
+        "mood": "affront",
+        "strength": 0.85
+      }
+    ],
+    [
+      "readon",
+      "G",
+      "look",
+      905,
+      {
+        "to": "sheet.text"
+      }
+    ],
+    [
+      "accuse",
+      "G",
+      "look",
+      1008,
+      {
+        "to": "M"
+      }
+    ],
+    [
+      "runout",
+      "G",
+      "feel",
+      1022,
+      {
+        "mood": "cold",
+        "strength": 0.32
+      }
+    ],
+    [
+      "reasonable",
+      "M",
+      "feel",
+      1072,
+      {
+        "mood": "neutral"
+      }
+    ],
+    [
+      "equal",
+      "M",
+      "feel",
+      1162,
+      {
+        "mood": "amused"
+      }
+    ],
+    [
+      "score",
+      "M",
+      "feel",
+      1269,
+      {
+        "mood": "proud",
+        "strength": 0.63
+      }
+    ],
+    [
+      "beam",
+      "M",
+      "feel",
+      1406,
+      {
+        "mood": "grin",
+        "values": {
+          "smile": 1.38,
+          "brow": 0.51
+        },
+        "over": 22
+      }
+    ],
+    [
+      "ruined",
+      "M",
+      "feel",
+      1562,
+      {
+        "mood": "hurt",
+        "values": {
+          "smile": -1.17,
+          "tilt": 3
+        },
+        "over": 8,
+        "life": 0.15
+      }
+    ],
+    [
+      "ready",
+      "G",
+      "place",
+      1377,
+      {
+        "stand": [-1.125,2.269,55]
+      }
+    ],
+    [
+      "window",
+      "G",
+      "hand",
+      1463,
+      {
+        "side": "R",
+        "to": "doorframe",
+        "grip": "card",
+        "shape": "hold",
+        "wrist": [0.109,-0.033,-0.024],
+        "fwd": [-1,0.16,0.16],
+        "palm": [0.1,0,0.97],
+        "rise": 27,
+        "until": 1518,
+        "fall": 19
+      }
+    ],
+    [
+      "rideg",
+      "G",
+      "look",
+      1579,
+      {
+        "to": [0,0]
+      }
+    ],
+    [
+      "ridem",
+      "M",
+      "look",
+      1579,
+      {
+        "to": [0,0]
+      }
+    ]
+  ],
+  "props": {
+    "tray": {
+      "at": "python",
+      "solid": {
+        "box": [0.377,0.025,0.274]
+      },
+      "set": "counter"
+    },
+    "pistol": {
+      "at": "python",
+      "set": "counter"
+    },
+    "cash": {
+      "at": [0.527,1.193,0.268],
+      "turn": [-12,5,-9],
+      "set": "counter"
+    },
+    "sheet": {
+      "at": "python",
+      "spots": {
+        "text": [0,0.092,0]
+      }
+    },
+    "doorframe": {
+      "at": "python",
+      "set": "door"
+    }
+  },
+  "marks": {
+    "bank": [4.1,2.58,12.32]
+  },
+  "subtitles": {
+    "welcome": [
+      "For three weeks.",
+      "Nobody's robbed it.",
+      "You're welcome."
+    ],
+    "today": [
+      "Thirty-nine.",
+      "They haven't put today's in yet."
+    ],
+    "hands": [
+      "They keep it at the front desk.",
+      "And my hands were full."
+    ],
+    "deposit": [
+      "They made a withdrawal.",
+      "I made a deposit.",
+      "It balances out."
+    ],
+    "rhyme": [
+      "Nobody's robbed mine,",
+      "and you've got me to thank.",
+      "I'm the hardest working man",
+      "in that bank."
+    ],
+    "you": [
+      "Marv,",
+      "there's nothing in that bank",
+      "but you."
+    ]
+  }
+}
