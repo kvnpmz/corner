@@ -11,3 +11,4 @@ Wardrobe • NO PLANS TODAY shirts, black for Marv with his coiled earpiece and 
 Ending • Marv lifts Gus with one arm, shoots the padlock off the stairwell and makes his appointment. Gus calls off backup and asks for soap.
 Setting • The gravel roof of the old exchange, 12 floors over a cobbled street, within earshot of the clock tower.
 Music • The owner's Skyline plays through the coupe's open doors and comes up as Gus releases the radio button.
+Worth copying • city roof, rooftop, skyline (town.py rooftop); clock tower, belfry, bells (town.py tower); hanging from a ledge by one hand, cliffhanger, rescue (blocking.py positions); padlock shot off a door, sparks (town.py door); street from high above, aerial view (town.py street)
