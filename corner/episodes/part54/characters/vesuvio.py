@@ -25,7 +25,7 @@ def cast(k,mat):
             locks=[([(s*x,y,z) for x,y,z in [(76,-6,32),(86,18,24),(89,41,-18),(76,42,-54)]],[3,8,10,4]) for s in (-1,1)]
                  +[([(-66,53,58),(-52,80,73),(-9,94,77),(38,97,66),(66,76,49)],[4,11,14,10,3])]))
     man=men.cut(k,mat,design,model.CROWN,-1.)
-    man.design.update(crown=None,tie=formal.bow if k=="B" else man.tie.draw)
+    man.design.update(crown=None,tie=formal.bow if k=="B" else None)
     face=man.d["base"].copy()
     x,y,z=face.copy().T
     jaw=np.clip((-y-.015)/.06,0,1)
