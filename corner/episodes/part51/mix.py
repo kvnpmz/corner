@@ -107,7 +107,7 @@ def design(s):
             s.add('foley',honk,frame=f,db=db,pan=.06,fade=.001)
             s.add('atmosphere',sound.filt(honk,[340,1820]),frame=f+2,db=db-13.5,pan=-.21)
     # Slow rattle of linked wooden slats, the last one settling against the stop.
-    for j in range(15):
-        hit(day+41+3*j,345+rng.uniform(-55,75),-43+(j/3),.022,.77,.09)
-    s.fx('cloth',day+42,seconds=1.29,db=-39)
+    for j in range(11):
+        hit(day+62+2*j,345+rng.uniform(-55,75),-45+(j/2),.022,.77,.09)
+    s.fx('cloth',day+47,seconds=1.18,db=-45)
     hit(day+84,207,-31,.053,.63,.07)
