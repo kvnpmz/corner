@@ -9,6 +9,10 @@ def inputs():return marv_pistol.inputs()
 import numpy as np
 from math import sin, cos, pi
 
+CLASP=A([-.057,-.009,-.058])
+FWD=[.04,.18,1]
+PALM=[1,-.19,-.04]
+
 def phase(f):
     return f-1243
 
@@ -24,17 +28,18 @@ def positions(f):
     clear=e(t,24,40)
     drop=e(t,41,50)
     # M's pelvis, and the two rotations which get him to his feet.
-    m=A([side+.15*stand,.197+.763*stand,-.56+.248*stand-.34*swing])
+    m=A([side+.15*stand,.197+.763*stand,-.56-.056*(1-e(t,0,12))+.268*stand-.36*e(t,27,45)])
     fold=79*(1-e(t,0,21))
     chest=71*(1-e(t,10,33))
     # The load leads. Let the legs lag the rising shoulder.
-    hand=A([side-.225+.116*stand-.13*swing,-.052+1.906*e(t,0,34)-.37*drop,.353+drift+.07*stand-.916*swing])
+    hand=A([side-.225+.116*stand-.13*swing,-.052+1.906*e(t,0,34)-.37*drop,.353+drift+.034*stand-.88*swing])
     g=hand+A([.24-.65*e(t,17,34),-1.00+.097*e(t,12,22)+.203*e(t,23,37)+.176*drop,.026-.071*e(t,15,29)+.095*swing])
     yaw=-139+158*e(t,17,35)
     if f<37:
         fall=min(1,max(0,(f-5)/23))
         lift=1.996*(1-fall**1.79)+.044*bump(f,32,2.6)
-        g=g+A([.21*(1-e(f,17,27)),lift,-.642*(1-e(f,-5,12))])
+        g=g+A([.24*(1-e(f,17,27)),lift,-.764*(1-e(f,-5,12))+.147*(1-e(f,20,28))])
+        m[2]-=.42*(1-e(f,10,26))
         hand[1]+=.232*(1-e(f,23,28))+.044*bump(f,32,2.6)
     return m,fold,chest,hand,g,yaw
 
@@ -73,6 +78,23 @@ def base(actor,f,events,speech):
         smile=-.63*beat(356,442)+.22*breath-.64*beat(1040,1141),
         gazeX=-8+16*(beat(502,567)+beat(160,206))+6*e(t,0,43),gazeY=10-18*see-23*land-10*e(t,0,49))
 
+def elbow(p,arm):
+    # The elbow rests on the stone. Swing about the shoulder-to-wrist
+    # axis to meet it, letting the elbow lift when he checks the clock.
+    from model import norm,Y
+    sh=p['P']['upperarm01.L']
+    w=arm['wrist']
+    a,b=.267,.272
+    n=norm(w-sh)
+    L=np.linalg.norm(w-sh)
+    x=(a*a-b*b+L*L)/(2*L)
+    r=np.sqrt(max(.00001,a*a-x*x))
+    up=norm(Y-(n@Y)*n)
+    out=np.cross(up,n)
+    u=np.clip((.078-sh[1]-n[1]*x)/(r*up[1]+.00001),-.995,.995)
+    arm['guide']=up*u+out*np.sqrt(1-u*u)
+    return arm
+
 def pose(k,f):
     import play
     t=phase(f)
@@ -89,40 +111,47 @@ def pose(k,f):
         p['R']={name:R@val for name,val in p['R'].items()}
         for key in ['S','H']:p[key]=m+R@(p[key]-m)
         p['C']=R@p['C']
-        grip=hands.spec(hand+[-.045,-.023,-.077],[-.75,-.2,.2],[.12,-.22,1],[1,.03,-.1],'wheel')
+        grip=hands.spec(hand+CLASP,[-.75,-.2,.2],FWD,PALM,'cup')
         if f<29:
-            grip=hands.blend(grip,(1-e(f,21,28),hands.spec(hand+[-.11,.021,-.117],[-.7,.2,.1],[.23,-.5,1],[1,.35,.1],'flat')))
+            grip=hands.blend(grip,(1-e(f,23,28),hands.spec(hand+[-.11,.021,-.117],[-.7,.2,.1],[.23,-.5,1],[1,.35,.1],'flat')))
         face=p['R']['head']
-        chin=p['P']['head']+face@[.092,-.103,.064]
-        rest=hands.touching('L',chin,[.78,-1,-.32],face@[-.01,1,.24],face@[-1,0,-.13],'cup','palm')
-        left=hands.blend(rest,(e(t,-4,11),hands.spec(m+[.30,.035,.31],[.5,-1,-.44],[.22,-.38,1],[0,-1,-.4],'flat')))
-        left=hands.blend(left,(e(t,10,29),hands.spec(m+[.27,.015,.02],[.6,-.8,-.51],[0,-1,.24],[-1,0,0],'loose')))
+        chin=p['P']['head']+face@[.083,-.101,.064]
+        rest=hands.touching('L',chin,[1.21,-.67,-.47],face@[.04,.78,.62],face@[-1,.26,-.13],'cup','palm')
+        rest=elbow(p,rest)
+        brace=hands.spec([moveover(f)+.37,.038,-.176],[1.4,-.22,-.76],[-.083,-.115,1],[0,-1,-.12],'flat')
+        left=hands.blend(rest,(e(t,-10,1),brace,[.054,.031,.058]))
+        left=hands.blend(left,(e(t,8,23),hands.spec(m+[.275,.024,.035],[.61,-.8,-.51],[.16,-1,.24],[-1,0,0],'loose'),[.098,.056,.045]))
         arms={'R':grip,'L':left}
         ankles={}
         for a,s in [('R',-1),('L',1)]:
-            step=e(t,-2+s*3,23+s*3)
-            ankle=m+[s*.149,.238*(1-step)+.092*step-m[1]+.108*sin(pi*step),-.83+.884*step]
-            ankles[a]=(ankle,ry(12*s)@rx(63*(1-step)),rx(fold))
+            step=e(t,4+s*5,19+s*6)
+            back=e(t,30+s*5,42+s*5)
+            start=A([moveover(f)+s*.148,.23,-1.496]) if t>0 else m+[s*.148,.23-m[1],-.88]
+            at=A([moveover(f)+.15+s*.157,.092,-.247-.348*back])
+            ankle=mix(start,at,step)+[s*.117*sin(pi*step),.067*sin(pi*step)+.069*sin(pi*back),0]
+            pole=ry(s*(28+44*sin(pi*step))*(1-step**5))@rx(14*(1-step))
+            ankles[a]=(ankle,ry(10*s)@rx(63*(1-step)),pole)
     else:
         p=perform.pose(row,f)
         arms={'L':hands.spec(hand,ry(yaw)@[1,-.45,-.02],[0,1,.1],[.4,.15,-1],'loose'),
               'R':hands.spec(g+ry(yaw)@[-.38,.03,.18],ry(yaw)@[-.9,-1,-.5],ry(yaw)@[-.24,-1,.27],ry(yaw)@[1,0,0],'rest')}
         if f<28:
             arms['L']['wrist']=g+[-.24,.66+.34*e(f,2,23),-.026]
-            arms['R']['wrist']+=A([.13,.59,.16])*(1-e(f,19,43))
+            arms['R']['wrist']+=A([.16,.48,-.14])*(1-e(f,19,43))
+            arms['R']['fwd']=mix([.17,.87,.41],arms['R']['fwd'],e(f,17,29))
         ankles={}
         for a,s in [('R',-1),('L',1)]:
             up=e(t,16,36)
             land=e(t,40,50)
             yawfoot=yaw+9*s
             ankle=g+ry(yaw)@[s*.134,-.86+.149*(up-land),-.09+.051*s+.136*land]
-            ankle[2]+=.05+(.035*sin(f*.1+s)+.315*e(f,937,1047))*(1-up)+.22*(up-land)-.05*land
+            ankle[2]+=.05+(.035*sin(f*.1+s)+.321*(e(f,937,1047)-e(f,1098,1214)))*(1-up)+.22*(up-land)-.05*land
             ankle[1]+=.086*s*(1-up)
             ankle[1]=mix(ankle[1],.092,land)+.033*sin(pi*land)
             if f<28:
                 skid=e(f,-2+s,12+s)
                 ankle=mix(A([s*.126,.092,-.343+.794*skid+.077*s]),ankle,e(f,11,26))
-                ankle[1]=max(.092,ankle[1]) if f<=12 else ankle[1]
+                ankle[1]=max(.092,ankle[1]) if f<=13 else ankle[1]
             ankles[a]=(ankle,ry(yawfoot)@rx((15+6*s)*(1-land)*e(f,10,23)),ry(yaw))
     return hands.repose(p,arms,ankles)
 
@@ -131,17 +160,18 @@ def camera(f,s):
         eye=A([.002+.973*moveover(f),-1.04,-.21])
         return eye,eye+[0,-1,.533],62.
     if s['id']=='snatch':
-        y=.82-1.55*e(f,10,31)
-        return [-3.38,y+.75,.434],[0,y,.103],53.
+        y=.86-1.55*e(f,10,31)
+        return [-3.38,y+.74,.165],[0,y,.103],53.
     if s['id']=='order':
         x=1.149+1.13*e(f,1388,1416)
         return [x-1.08,1.537,.80],[x,1.48,-.685],34
     t=phase(f)
-    rise=e(t,0,35)
-    pivot=e(t,13,48)
-    aim=A([.85-.10*pivot,-.72+1.74*rise,-.04+.25*rise-.68*pivot])
-    phi=.11+1.53*e(t,10,36)
-    return aim+A([-4.58*cos(phi),.58+.29*rise,4.58*sin(phi)]),aim,42-4*rise-6*pivot
+    # Rise with the shoes. The camera stays outside the parapet on one side.
+    rise=e(t,-2,36)
+    plant=e(t,24,52)
+    aim=A([.87-.11*plant,-.72+1.71*rise,-.05+.249*rise-.606*plant])
+    phi=.51+.64*plant
+    return aim+A([4.76*cos(phi),.84-.19*rise,4.76*sin(phi)]),aim,44-2*rise-7.7*plant
 
 BANG=1465
 LOCK=A([2.726,1.287,-.722])
@@ -185,12 +215,12 @@ def upstairs(k,f):
     walk=e(f,1388,1416)
     step=e(f,1430,1444)
     go=e(f,1490,1524)
-    exit=e(f,1615,1642)
-    turn=e(f,1502,1528)-e(f,1604,1632)
+    exit=e(f,1619,1644)
+    turn=e(f,1502,1528)-e(f,1614,1633)
     heading=90*walk-154*turn
     return dict(x=1.149+1.13*walk-.559*step+1.149*go+.995*exit,y=.96-.021*abs(sin(pi*(2*walk+step+go*2+exit*2))),
        z=-.652-.28*walk-.317*go,hips=heading,by=heading,bx=4*walk-4*go,
-       yaw=-61-17*e(f,1300,1325)+164*e(f,1391,1410)-160*(e(f,1503,1525)-e(f,1610,1629)),
+       yaw=-61-17*e(f,1300,1325)+164*e(f,1391,1410)-160*(e(f,1503,1525)-e(f,1619,1635)),
        pitch=7-8*e(f,1300,1311)+24*e(f,1392,1408)-10*step-12*go+2*bump(f,1578,6),
        brow=.36*bump(f,1428,12)+.59*bump(f,1597,11),
        blink=bump(f,1372,2.5)+bump(f,1468,2.2)+bump(f,1575,3),
@@ -213,17 +243,18 @@ def on_roof(k,f,p):
         arms[a]=hands.spec(root+R@[s*.287,.01,.089],R@[s*.52,-1,-.49],R@[s*.11,-1,.26],R@[-s,0,.01],'loose')
     if k=='G':
         o,r=radio(f)
-        receive=hands.spec(o+r@[-.046,-.062,.042],[-1,-1,.35],r@[.69,.72,0],r@[0,0,-1],'slab')
-        receive['oppose']=A(-22*(1-tx(f)))
+        receive=hands.spec(o+r@[-.053,-.071,.042],[-1,-1,.35],r@[.77,.61,.09],r@[0,0,-1],'slab')
+        receive['oppose']=A(-27*(1-tx(f)))
+        receive['curl']+=A([5,13,17,21])[:,None]*[1.,1.,.46]
         arms['R']=hands.blend(arms['R'],(e(f,1613,1631),receive))
         inspect=hands.spec([.637,1.383,-.15],[.7,-1,.31],[.14,.89,.45],[-.87,0,-.32],'loose')
         arms['L']=hands.blend(arms['L'],(e(f,1689,1714),inspect,[.051,0,.024]))
         hold=hands.spec([.76,1.484,-.493],[.98,-.4,-.34],[0,1,.1],[.4,.15,-1],'loose')
         arms['L']=hands.blend(arms['L'],(1-e(f,1300,1324),hold,[.01,.033,.24]))
     else:
-        hold=hands.spec([.715,1.461,-.57],[-.75,-.2,.2],[.12,-.22,1],[1,.03,-.1],'wheel')
+        hold=hands.spec(A([.76,1.484,-.493])+CLASP,[-.75,-.2,.2],FWD,PALM,'cup')
         arms['R']=hands.blend(arms['R'],(1-e(f,1300,1315),hold,[0,.03,.062]))
-        grip=hands.spec(handle(f)+[-.075,0,.012],[0,-1,.63],[.98,-.15,.06],[0,.02,-1],'wheel')
+        grip=hands.spec(handle(f)+[-.067,.036,.034],[0,-1,.63],[.99,-.13,-.08],[-.18,-1,.05],'wheel')
         arms['R']=hands.blend(arms['R'],(e(f,1399,1416)-e(f,1431,1440),grip))
         o,r=gun(f)
         trigger=hands.spec(o+r@GRIP,[0,-1,.7],r@[1,0,0],r@[0,0,-1],'trigger')

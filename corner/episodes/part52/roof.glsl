@@ -1,4 +1,15 @@
 uniform float flare;
+float randomDot(vec2 p) {
+    vec3 d=fract(p.xyx*vec3(.101,.113,.137));
+    d+=dot(d,d.yzx+13.33);
+    return fract((d.x+d.y)*d.z);
+}
+float vapour(vec2 p) {
+    vec2 a=floor(p),u=fract(p);
+    u=u*u*(3.-2.*u);
+    return mix(mix(randomDot(a),randomDot(a+vec2(1,0)),u.x),
+               mix(randomDot(a+vec2(0,1)),randomDot(a+vec2(1)),u.x),u.y);
+}
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     float k=max(0.,dot(n,normalize(vec3(-.48,.67,.53))));
     if(id>=10 && id<30){
@@ -30,8 +41,11 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     if(id==35){
         float sky=clamp(.5-v.y*1.36,0.,1.);
         c=mix(vec3(.99,.782,.623),vec3(.235,.551,.733),sky);
-        vec3 cloud=mapAt(tex,uv*vec2(6.,19.));
-        c+=.095*(cloud-1.)+.19*smoothstep(1.18,1.44,cloud.r);
+        vec2 q=vec2((v.x+v.z*.73)*4.+.017*time,v.y*13.);
+        float wisps=.52*vapour(q)+.28*vapour(2.47*q)+.13*vapour(5.93*q)+.07*vapour(15.*q);
+        float paper=mapAt(tex,q*.45).r;
+        c=mix(c,vec3(1.,.895,.766),smoothstep(.53,.78,wisps+.07*(paper-1.))*.64);
+        c+=.051*(paper-1.)+.054*wisps;
         return -1;
     }
     if(id==33){
@@ -46,7 +60,7 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     if(id==30)c*=contactShade(pos);
     if(id==32) c*=.86+.12*smoothstep(-.68,-.18,sin(2.4*pos.x+.21*pos.y));
     c*=vec3(.57,.63,.74)+vec3(.682,.495,.286)*k;
-    if(id==34) c=mix(c,vec3(.86,.718,.655),.22+.62*smoothstep(11.,44.,length(pos-eye)));
+    if(id==34) c=mix(c,vec3(.86,.718,.655),.16+.663*smoothstep(6.,45.,length(pos-eye)));
     c+=flare*vec3(.82,.55,.206)/(1.+dot(pos-vec3(2.58,1.33,-.72),pos-vec3(2.58,1.33,-.72))*4.);
     return -1;
 }
