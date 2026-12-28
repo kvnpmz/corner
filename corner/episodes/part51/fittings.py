@@ -118,7 +118,9 @@ def dress(m):
     with m.at([-.68,1.745,4.383],ry(180)):panel(m,0,0,0,.343,.406,'floor')
 
 def leaf(m,f):
-    alpha=ease(f,when('moment.open'),when('moment.open')+23)
+    # Swing into the office. Ease onto the moving hinge and off at the stop.
+    t=np.clip(f-when('moment.open'),0,34)
+    alpha=(t*t/10 if t<5 else 29-(34-t)**2/10 if t>29 else t-2.5)/29
     with m.at([-1.321,0,2.637],ry(96*alpha)):
         box(m,[.716,1.068,0],[1.432,2.136,.082],'935332')
         with m.at([.716,1.46,-.05],ry(180)):

@@ -55,7 +55,7 @@
     {"id":"music","at":47,"visible":["M"],"camera":"dial","set":"office"},
     {"id":"question","at":69,"visible":[],"camera":"door","set":"office","hold":"Give the unseen man the whole question behind the closed door."},
     {"id":"visitor","at":"moment.open","visible":["O","G"],"camera":"door","set":"office"},
-    {"id":"entry","at":"moment.open+54","visible":["G"],"camera":"inward","set":"office"},
+    {"id":"entry","at":"moment.open+60","visible":["G"],"camera":"inward","set":"office"},
     {"id":"mood","at":"line.mood.start-2","visible":["M"],"camera":"marv","set":"office"},
     {"id":"count","at":"line.eleven.start-2","visible":["G"],"camera":"gus","set":"office"},
     {"id":"bumped","at":"line.bump.start-4","visible":["M"],"camera":"answer","set":"office","subtitles":250},

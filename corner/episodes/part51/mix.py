@@ -83,10 +83,10 @@ def design(s):
     # Latch, hinge, soles and webbing in the corridor.
     hit(door,567,-31,.022,.56,.05)
     hit(door+2,188,-32,.058,.5)
-    t=sound.clock(.68)
-    hinge=np.sin(tau*(355*t+53*t**2)+2*np.sin(t*51))*np.sin(np.pi*t/.68)**1.3
+    t=sound.clock(1.04)
+    hinge=np.sin(tau*(355*t+53*t**2)+2*np.sin(t*51))*np.sin(np.pi*t/1.04)**1.3
     s.add('foley',hinge+.21*sound.air(rng,len(t),421,2701),frame=door+2,db=-41,pan=.12)
-    hit(door+23,127,-35,.057,.54)
+    hit(door+34,127,-35,.057,.54)
     import play
     if hasattr(play,'curves'):
         for f,k,_ in footsteps.contacts({k:play.curves[k][:,play.columns.index("walk")] for k in 'OG'}):
