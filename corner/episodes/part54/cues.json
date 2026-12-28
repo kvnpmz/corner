@@ -454,7 +454,7 @@
     },
     {
       "id": "table",
-      "at": 178,
+      "at": 177,
       "camera": "table",
       "set": "room",
       "visible": [
@@ -466,11 +466,11 @@
         "D"
       ],
       "action": "The partners at one end. Two men with their phones. Only the last one in the basket.",
-      "subtitles": 1040
+      "subtitles": "high"
     },
     {
       "id": "aside",
-      "at": 224,
+      "at": 241,
       "camera": "aside",
       "set": "room",
       "visible": [
@@ -1858,16 +1858,6 @@
       }
     ],
     [
-      "stash",
-      "black",
-      "move",
-      716,
-      {
-        "to": "M.pocket.L",
-        "over": 2
-      }
-    ],
-    [
       "push",
       "B",
       "hand",
@@ -1894,6 +1884,16 @@
           -1,
           -0.65
         ]
+      }
+    ],
+    [
+      "stash",
+      "black",
+      "move",
+      716,
+      {
+        "to": "M.pocket.L",
+        "over": 2
       }
     ],
     [
@@ -1971,26 +1971,6 @@
         ],
         "cheat": 0,
         "manner": "turn"
-      }
-    ],
-    [
-      "pressure",
-      "B",
-      "hand",
-      772,
-      {
-        "side": "R",
-        "to": "iron",
-        "grip": "flat",
-        "until": 1071,
-        "rise": 23,
-        "fall": 17,
-        "offset": [
-          -0.012,
-          0.011,
-          0.027
-        ],
-        "arc": 0.15
       }
     ],
     [
@@ -2147,6 +2127,26 @@
       }
     ],
     [
+      "pressure",
+      "B",
+      "hand",
+      840,
+      {
+        "side": "R",
+        "to": "iron",
+        "grip": "flat",
+        "until": 1071,
+        "rise": 23,
+        "fall": 17,
+        "offset": [
+          -0.012,
+          0.011,
+          0.027
+        ],
+        "arc": 0.15
+      }
+    ],
+    [
       "standFree",
       "M",
       "hand",
@@ -2168,7 +2168,7 @@
         "side": "L",
         "to": "white",
         "grip": "handset",
-        "until": 1110,
+        "until": 1081,
         "rise": 0,
         "arc": 0.025,
         "wrist": [
@@ -2441,6 +2441,25 @@
       }
     ],
     [
+      "setdown",
+      "white",
+      "move",
+      1105,
+      {
+        "to": [
+          0.201,
+          0.767,
+          0.384
+        ],
+        "over": 24,
+        "turn": [
+          -90,
+          -23,
+          0
+        ]
+      }
+    ],
+    [
       "Geyes1109",
       "G",
       "look",
@@ -2460,25 +2479,6 @@
       1121,
       {
         "mood": "affront"
-      }
-    ],
-    [
-      "setdown",
-      "white",
-      "move",
-      1135,
-      {
-        "to": [
-          0.201,
-          0.767,
-          0.384
-        ],
-        "over": 24,
-        "turn": [
-          -90,
-          -23,
-          0
-        ]
       }
     ],
     [
@@ -3063,12 +3063,12 @@
         "side": "R",
         "to": "bolt.knob",
         "grip": "handset",
-        "until": 1534,
+        "until": 1542,
         "rise": 15,
         "wrist": [
-          0.116,
-          -0.03,
-          -0.23
+          0.09,
+          0.042,
+          -0.168
         ],
         "fwd": [
           -1,

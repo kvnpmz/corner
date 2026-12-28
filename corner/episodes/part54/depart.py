@@ -35,13 +35,49 @@ def cloth(m,width=.121,length=.184):
 def rim(angle):
     return HUB+rx(23)@rz(angle)@[RADIUS,0,0]
 
+def folded(m,u):
+    # Ease the creases flat when the fabric is pressed to the wheel or dial.
+    free=1.-.58*ease(u,61,73)*(1-ease(u,96,110))-.67*ease(u,149,165)*(1-ease(u,181,194))
+    xs=[-.055,-.046,-.037,-.029,-.025,-.016,-.008,0,.008,.016,.025,.029,.037,.046,.055]
+    ys=np.linspace(-.071,.071,11)
+    points=[]
+    uv=[]
+    def node(i,j,s):
+        return i+len(xs)*(j+len(ys)*s)
+    for side in (-1,1):
+        for y in ys:
+            for x in xs:
+                a,b=x/.055,y/.071
+                crease=np.sin(a*6+b*1.5)*.006+np.cos(a*12-b)*.002
+                corner=a*a*b*b
+                bend=free*(crease*(.68+.35*b)+.005*a*b-.017*corner)
+                points.append([x+.006*b*b+.002*np.sin(4*b+2*a),y-.004*a*b+.003*np.sin(a*6+.3*b),side*.005+bend])
+                uv.append([x*7,y*7])
+    rows=len(ys)-1
+    faces=[[],[]]
+    for i in range(len(xs)-1):
+        strip=faces[int(i in (3,5,6,7,8,10))]
+        for s in range(2):
+            for j in range(rows):
+                q=[node(i,j,s),node(i+1,j,s),node(i+1,j+1,s),node(i,j+1,s)]
+                strip.append(q if s else q[::-1])
+        for j in [0,rows]:
+            q=[node(i,j,0),node(i+1,j,0),node(i+1,j,1),node(i,j,1)]
+            strip.append(q[::-1] if j else q)
+    for i in [0,len(xs)-1]:
+        for j in range(rows):
+            q=[node(i,j,0),node(i,j,1),node(i,j+1,1),node(i,j+1,0)]
+            faces[0].append(q[::-1] if i else q)
+    for q,c in zip(faces,["fff4dc","d11725"]):
+        m.mesh(points,q,uv,c,"cloth",.54,spec=-1)
+
 def wipe(u):
     if u<124:
         angle=keys(u,[(54,158),(73,132),(87,57),(99,105),(111,127)])[0]
         ctr=rim(angle)+[0,.009,-.015]
-        R=rx(23)@rz(angle-87)
         w=ease(u,52,72)*(1-ease(u,98,118))
-        return (1-w)*np.array([.219,.795,.041])+w*ctr,R
+        R=ry(160*(1-ease(u,51,66)))@rx(5+18*w)@rz(-19*(1-w)+(angle-87)*w)
+        return (1-w)*np.array([.272,.801,.044])+w*ctr,R
     dx,dy,dz=keys(u,[(134,.152,-.09,-.154),(152,.096,-.046,-.095),(166,-.008,.003,-.014),(173,.026,-.004,-.013),(180,-.017,.004,-.012),(194,.176,-.086,-.156)])
     return np.array([.088+dx,.744+dy,.406+dz]),rz(-28+13*ease(u,165,179))
 
@@ -83,7 +119,7 @@ def props(m,f):
     from staging import phone
     if u<51:
         with m.at(keys(u,[(26,.451,.906,.123),(49,.536,.526,.024)]),ry(-33)@rx(-11)):phone(m,True)
-    with m.at(*wipe(u)):cloth(m,.105,.139)
+    with m.at(*wipe(u)):folded(m,u)
     if u>=138:
         m.box([0,.746,.416],[.126,.042,.003],"fbc766","flat",spec=-1)
         for k in range(-8,9):
