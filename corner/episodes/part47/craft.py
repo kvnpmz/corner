@@ -73,11 +73,9 @@ def crossings(f,people):
     barrel=business.draw(Mesh(),f,['pistol'])
     tray=business.draw(Mesh(),f,['tray'])
     yield 'slide',barrel,'tray',tray
-    if f>64:
-        return
     at,r=business.crew().prop('pistol',f)
     start=at+r@marv_pistol.MUZZLE
     ray=Mesh()
     ray.tube([start,start+4*r[:,0]],.003,'ffffff',sides=6)
-    for k,(_,person) in people.items():
-        yield 'muzzle direction',ray,k,person
+    for k,(pose,person) in people.items():
+        yield 'muzzle direction',ray,k,pose['wearer'] if k=='M' else person

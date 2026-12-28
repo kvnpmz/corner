@@ -87,6 +87,9 @@ def details(k,m,p):
            [.023,.027,.026],'bb774b','flesh',9,.74,8)
     if 35<=p['frame']<=77:
         m.tube([w+.06*forearm,w+.089*forearm],[.035,.031],'24202c','cloth',8,.48,8)
+    if p['frame']<74:
+        # Keep the dressed figure separate from the leather pocket for the clearance test.
+        p['wearer']=[block for blocks in m.batches.values() for block in blocks]
     with m.at(p['P']['root'],p['R']['root']):
         if p['frame']>=74:
             with m.at([-.208,-.024,.113],rx(90)@ry(-90)):
