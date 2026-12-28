@@ -36,7 +36,11 @@
       "gap": 7,
       "direction": "Eleven is the news.",
       "pick": 0,
-      "why": "Enough room for the number without extending the pause after it."
+      "why": "Enough room for the number without extending the pause after it.",
+      "reads": [
+        "That's eleven this week.",
+        "That's eleven this week."
+      ]
     },
     "bump": {
       "gap": 3,
@@ -184,13 +188,21 @@
       "gap": 7,
       "direction": "Shouldn't even have to say it.",
       "pick": 0,
-      "why": "Longer than the boast it undoes. Nine gets its own moment."
+      "why": "Longer than the boast it undoes. Nine gets its own moment.",
+      "reads": [
+        "You pressed it nine times today.",
+        "You pressed it nine times today."
+      ]
     },
     "sets": {
       "gap": 9,
       "direction": "Just clarifying the workout.",
       "pick": 0,
-      "why": "Three sets of three in one dry second, with the nod on the final three."
+      "why": "Three sets of three in one dry second, with the nod on the final three.",
+      "reads": [
+        "Three sets of three.",
+        "Three sets of three."
+      ]
     },
     "director": {
       "gap": 11,

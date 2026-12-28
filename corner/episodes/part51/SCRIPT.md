@@ -10,12 +10,12 @@ The door swings open. The lone officer takes one look, sags and trudges past Gus
 
 **G / alarm** That was the panic alarm, Marv.
 **M / mood** It was killing the mood.
-**G / eleven** That's eleven this week.
+**G / eleven** That's 11 this week.
 **M / bump** The button's under my desk. Things get bumped.
 
 His elbow lands on the keys. HONK HONK. The pink coupe flashes outside. He picks up the fob, clicks off the alarm and puts the keys back where they were. Gus checks the clock.
 
-**G / two** Every day at two o'clock?
+**G / two** Every day at 2 o'clock?
 **M / habit** I'm a creature of habit.
 **G / goon** You're hitting the panic button while you're gooning.
 
@@ -27,15 +27,15 @@ Marv lifts his chin. Shameless and proud.
 **G / monday** Monday, the whole SWAT team came in with rifles.
 **G / shut** Wednesday, they came in with their eyes shut.
 **M / unsafe** That's incredibly unsafe.
-**G / one** Today, one guy. He waited outside.
+**G / one** Today, 1 guy. He waited outside.
 **M / request** I've requested him again for tomorrow.
 
 Gus waits for him to take it back.
 
 **G / real** What if there's a real emergency?
 **M / twice** I'll press it twice.
-**G / nine** You pressed it nine times today.
-**M / sets** Three sets of three.
+**G / nine** You pressed it 9 times today.
+**M / sets** 3 sets of 3.
 **G / director** The Director wants it taken out.
 **M / rings** When that alarm rings, don't send the Marines.
 **M / dreams** I'm not in danger. I'm living my dreams.
