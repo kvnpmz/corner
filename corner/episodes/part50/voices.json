@@ -19,10 +19,18 @@
         "You followed me?",
         "You followed me!",
         "You followed, me?",
-        "You followed me?!"
+        "You followed me?!",
+        {
+          "delivery": "You followed, me?",
+          "tag": "p50-v3-followed-0"
+        },
+        {
+          "delivery": "You followed, me?",
+          "tag": "p50-v3-followed-1"
+        }
       ],
-      "pick": 3,
-      "why": "The final d stays clear with a small questioning lift and a low register."
+      "pick": 5,
+      "why": "Both new readings have a light questioning rise and a clear final d. The first fits the existing close-up."
     },
     "dinner": {
       "gap": 5,
@@ -58,10 +66,18 @@
       "reads": [
         "There's no spy, Gus.",
         "Gus, there's no spy.",
-        "Gus. There's no spy."
+        "Gus. There's no spy.",
+        {
+          "delivery": "Gus, there's no spy.",
+          "tag": "p50-v3-spy-0"
+        },
+        {
+          "delivery": "Gus. There's no spy.",
+          "tag": "p50-v3-spy-1"
+        }
       ],
-      "pick": 1,
-      "why": "The name and the denial both come through in a single dry breath."
+      "pick": 4,
+      "why": "He gives Gus his own beat before the denial, with a low, patient finish on spy."
     },
     "for": {
       "gap": 3,
@@ -72,8 +88,20 @@
     "anniversary": {
       "gap": 5,
       "direction": "Quietly pleased",
-      "pick": 0,
-      "why": "A low, even line with a clear our and an unhurried ending."
+      "reads": [
+        "It's our anniversary.",
+        "It's our anniversary.",
+        {
+          "delivery": "It's our anniversary.",
+          "tag": "p50-v3-anniversary-0"
+        },
+        {
+          "delivery": "It's our anniversary!",
+          "tag": "p50-v3-anniversary-1"
+        }
+      ],
+      "pick": 2,
+      "why": "The level reading keeps our clear and lets the smile carry his pleasure."
     },
     "whose": {
       "gap": 5,
@@ -91,10 +119,18 @@
       "direction": "It should be obvious",
       "reads": [
         "Mine.",
-        "Mine!"
+        "Mine!",
+        {
+          "delivery": "Mine!",
+          "tag": "p50-v3-mine-0"
+        },
+        {
+          "delivery": "Mine.",
+          "tag": "p50-v3-mine-1"
+        }
       ],
-      "pick": 1,
-      "why": "The extra four frames let him finish the n before Gus asks again."
+      "pick": 2,
+      "why": "A firm final n makes the one-word answer clear before Gus presses him."
     },
     "and": {
       "gap": 6,
@@ -109,8 +145,20 @@
     "me": {
       "gap": 9,
       "direction": "Content and unembarrassed",
-      "pick": 0,
-      "why": "A quiet, plain answer with the vowel held as his hand closes on the glass."
+      "reads": [
+        "Just me.",
+        "Just me.",
+        {
+          "delivery": "Just me.",
+          "tag": "p50-v3-me-0"
+        },
+        {
+          "delivery": "Just me!",
+          "tag": "p50-v3-me-1"
+        }
+      ],
+      "pick": 2,
+      "why": "This softer reply fits the small movement of the glass."
     },
     "how": {
       "gap": 24,
@@ -125,8 +173,20 @@
     "years": {
       "gap": 6,
       "direction": "Proud of the milestone",
-      "pick": 0,
-      "why": "One easy breath, with just a little emphasis on today."
+      "reads": [
+        "Two years today.",
+        "Two years today.",
+        {
+          "delivery": "Two years today.",
+          "tag": "p50-v3-years-0"
+        },
+        {
+          "delivery": "Two years, today.",
+          "tag": "p50-v3-years-1"
+        }
+      ],
+      "pick": 3,
+      "why": "He gives two years a little weight and settles gently on today."
     },
     "denise": {
       "gap": 10,
@@ -139,10 +199,18 @@
       "direction": "Remember every word, speak as himself",
       "reads": [
         "She said, \"If you love yourself so much, why don't you date yourself?\"",
-        "She said... if you love yourself so much, why don't you date yourself?"
+        "She said... if you love yourself so much, why don't you date yourself?",
+        {
+          "delivery": "She said... if you love yourself so much, why don't you date yourself?",
+          "tag": "p50-v3-said-0"
+        },
+        {
+          "delivery": "She said, \"If you love yourself so much, why don't you date yourself?\"",
+          "tag": "p50-v3-said-1"
+        }
       ],
-      "pick": 1,
-      "why": "He takes a breath after said. The quote stays in his low voice and date has room to land."
+      "pick": 3,
+      "why": "A brief breath before the quote keeps the thought together through the question."
     },
     "did": {
       "gap": 9,
@@ -156,15 +224,23 @@
       "why": "He gets the implication after And and goes up on did."
     },
     "best": {
-      "gap": 8,
+      "gap": 9,
       "direction": "Grateful for the introduction",
       "reads": [
         "Best advice she ever gave me.",
         "Best advice, she ever gave me.",
-        "Best advice... she ever gave me."
+        "Best advice... she ever gave me.",
+        {
+          "delivery": "Best advice, she ever gave me.",
+          "tag": "p50-v3-best-0"
+        },
+        {
+          "delivery": "Best advice... she ever gave me.",
+          "tag": "p50-v3-best-1"
+        }
       ],
-      "pick": 1,
-      "why": "The light break after advice brings out she without interrupting the thought."
+      "pick": 3,
+      "why": "He says she clearly in the shorter, flowing reading, with room for the nod."
     },
     "goon": {
       "gap": 12,
@@ -179,18 +255,38 @@
     "tonight": {
       "gap": 8,
       "direction": "Gentle correction",
-      "pick": 0,
-      "why": "The softer correction leaves space for the look before he explains."
+      "reads": [
+        "Not tonight.",
+        "Not tonight.",
+        {
+          "delivery": "Not tonight.",
+          "tag": "p50-v3-tonight-0"
+        },
+        {
+          "delivery": "Not tonight.",
+          "tag": "p50-v3-tonight-1"
+        }
+      ],
+      "pick": 3,
+      "why": "A brief, matter-of-fact correction sets up a softer second line."
     },
     "love": {
       "gap": 16,
       "direction": "Soft and intimate",
       "reads": [
         "Tonight we make love.",
-        "Tonight, we make love."
+        "Tonight, we make love.",
+        {
+          "delivery": "Tonight, we make love.",
+          "tag": "p50-v3-love-0"
+        },
+        {
+          "delivery": "Tonight we make love.",
+          "tag": "p50-v3-love-1"
+        }
       ],
-      "pick": 1,
-      "why": "The comma softens his voice on love while the thought stays together."
+      "pick": 2,
+      "why": "A gentle falling cadence on love carries into his look at Gus."
     },
     "agents": {
       "gap": 13,
@@ -205,28 +301,56 @@
     "away": {
       "gap": 5,
       "direction": "A courtesy to the team",
-      "pick": 0,
-      "why": "A casual suggestion with a clear look away before the turn."
+      "reads": [
+        "Then they'll want to look away.",
+        "Then they'll want to look away.",
+        {
+          "delivery": "Then they'll want to look away.",
+          "tag": "p50-v3-away-0"
+        },
+        {
+          "delivery": "Then, they'll want to look away.",
+          "tag": "p50-v3-away-1"
+        }
+      ],
+      "pick": 2,
+      "why": "He makes the suggestion in one breath before turning away."
     },
     "blue": {
       "gap": 70,
       "direction": "A solemn dedication",
       "reads": [
         "Roses are red, violets are blue.",
-        "Roses are red. Violets are blue."
+        "Roses are red. Violets are blue.",
+        {
+          "delivery": "Roses are red, violets are blue.",
+          "tag": "p50-v3-blue-0"
+        },
+        {
+          "delivery": "Roses are red, violets are blue.",
+          "tag": "p50-v3-blue-1"
+        }
       ],
-      "pick": 0,
-      "why": "An even cadence carries red into blue without a long stop."
+      "pick": 2,
+      "why": "The measured rhythm gives both flowers equal weight as he looks down."
     },
     "poem": {
       "gap": 11,
       "direction": "Sincere, easy landing",
       "reads": [
         "Nobody loves me like I do.",
-        "Nobody loves me... like I do."
+        "Nobody loves me... like I do.",
+        {
+          "delivery": "Nobody loves me like I do.",
+          "tag": "p50-v3-poem-0"
+        },
+        {
+          "delivery": "Nobody loves me like I do.",
+          "tag": "p50-v3-poem-1"
+        }
       ],
-      "pick": 0,
-      "why": "The rhyme lands on do in a single breath as he lifts his eyes."
+      "pick": 2,
+      "why": "The voice stays low and gentle through do as he lifts his gaze."
     },
     "down": {
       "gap": 17,
