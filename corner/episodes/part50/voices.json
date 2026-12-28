@@ -61,7 +61,7 @@
       "why": "Keeps the accusation in one breath."
     },
     "spy": {
-      "gap": 4,
+      "gap": 6,
       "direction": "Patient reassurance",
       "reads": [
         "There's no spy, Gus.",
@@ -74,10 +74,18 @@
         {
           "delivery": "Gus. There's no spy.",
           "tag": "p50-v3-spy-1"
+        },
+        {
+          "delivery": "Gus, there's no spy.",
+          "tag": "p50-v3-spy-2"
+        },
+        {
+          "delivery": "Gus, there’s no spy.",
+          "tag": "p50-v3-spy-3"
         }
       ],
-      "pick": 4,
-      "why": "He gives Gus his own beat before the denial, with a low, patient finish on spy."
+      "pick": 5,
+      "why": "Let the accusation finish, then keep Gus and the denial together in the same low breath. The name and spy both come through."
     },
     "for": {
       "gap": 3,
