@@ -71,3 +71,12 @@ def check(play):
     assert b.BANG+18<1494<1498
     assert all(np.allclose(b.leaf(f),np.eye(3)) for f in range(1400,1499))
     assert np.allclose(b.leaf(1644),np.eye(3))
+
+def crossings(f,people):
+    # One grip compresses the thick shirt cuff. Use the 3D hand and
+    # all three surfaces around the wrist, including the cuff edge.
+    if 28<=f<1300 and 'M' in people and 'G' in people:
+        m=people['M'][1].batches
+        g=people['G'][1].batches
+        yield ('Marv right hand',m['flesh'][1],'Gus left cuff',
+               [g['flesh'][0],g['cloth'][1],g['Gfront'][0]],.018)
