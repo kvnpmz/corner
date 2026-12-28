@@ -80,8 +80,9 @@ def design(s):
     for at in [bulk-30,yet+1]:
         s.fx("cloth",at,db=-36,pan=.08)
         creak(at+5,-36,.08)
-    wood(bulk+14,127,-29,.08)
-    creak(bulk+13,-36,.08,True)
+    # Give the final k in bulk space before the bench answers.
+    wood(bulk+17,127,-32,.08)
+    creak(bulk+16,-37,.08,True)
     for i,delay in enumerate([28,34,45,57,69,81,94,107]):
         step(yet+delay,-32.5-2.42*i,.07+.05*i,"S")
     s.fx("cloth",on,db=-36)
