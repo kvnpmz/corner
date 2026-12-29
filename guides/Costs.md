@@ -1,10 +1,12 @@
 # Time and tokens by command
 
-Read the first column as the words after `./gia`. Every row is a built-in command. All appear in `gia help` and `gia doctor`. Each command can be replaced in `app/Parts.cs`. The last column names the extra choices inside that job. “None” means there is no separate strategy to choose. The scenario column gives examples covering the command or its shared work. Where a command has only lower-level tests, the table says so. The 46 originals about policy or observations stay as reading.
+Read the first column of the first table as the words after `./gia`. All 31 commands are built in. All appear in `gia help` and `gia doctor`. Each command can be replaced in `app/Parts.cs`. The last column names the extra choices inside that job. “None” means there is no separate strategy to choose. The scenario column gives examples covering the command or its shared work. Where a command has only lower-level tests, the table says so. The 46 originals about policy or observations stay as reading.
+
+**Starting GIA.** In 13 alternating pairs after one warm-up pair, `./gia help --quiet` took 43.55 ms and returned about 14 tokens. `./gia help --json` took 50.15 ms and returned about 892 tokens. Looking up a film, reading its evidence or making a map takes longer. See `.golden/Speed/startup.py`.
 
 I timed fresh command processes on this laptop after building once. Each row gives the median of three invocations following one warm-up. Times include launching the program, reading files and writing the answer. Some examples ask for the plan with `--dry-run`, which avoids starting the job. [These are the actual movie times](Speed.md). A new drawing cache, a busy graphics card, a large archive or a queue can all change the wait. `HASH` is the complete SHA-256 printed for the candidate.
 
-All these calls used **zero tokens from an outside chat service**. They ran locally, with external services off. A long answer does still fill a chat. The column headed “Reply” estimates its size in tokens, using the same rule as GIA’s source map. It counts one token per six letters, three digits or one punctuation mark, rounding each word up, plus line endings. It includes any text on the error stream. The model used by a chat can count differently.
+All these calls used **zero tokens from an outside chat service**. They ran locally, with external services off. Long answers take up space in a chat. The column headed “Reply” estimates its size in tokens, using the same rule as GIA’s source map. It counts one token per six letters, three digits or one punctuation mark, rounding each word up, plus line endings. It includes any text on the error stream. The model used by a chat can count differently.
 
 | Example | Seconds | Reply | Example scenarios or other tests | Other choices |
 |---|---:|---:|---|---|
