@@ -6,6 +6,7 @@ local car=require("car")
 local linen=require("linen")
 local set={
     details=function(key,m,pose)
+        p.wrists(key,m,pose)
         if pose.rideFrame then car.detail(key,m,pose,pose.rideFrame) else p.details(key,m,pose) end
     end,
     paint="lamps.glsl",values=function(f) return {indoors=d.shot(f).set=="room" and 1 or 0} end,

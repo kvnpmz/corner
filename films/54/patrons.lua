@@ -98,6 +98,17 @@ local function rose(m)
     end)
 end
 
+local skin={B="ca8052",G="875030",M="b3774f"}
+function p.wrists(key,m,pose)
+    if not skin[key] then return end
+    for _,side in ipairs{"L","R"} do
+        local joint=pose.P["wrist."..side]
+        local arm=norm(joint-pose.P["lowerarm01."..side])
+        local hand=norm(pose.P["finger3-1."..side]-joint)
+        m:tube({joint-arm*.029,joint-arm*.004,joint+arm*.009+hand*.012,joint+arm*.004+hand*.028,joint+hand*.051},{.028,.026,.024,.02,.012},skin[key],"grain",10,.72,5,{.32,.45})
+    end
+end
+
 function p.details(key,m,pose)
     if key=="G" or key=="M" then return end
     m:at(pose.H,pose.R.head,function(m)

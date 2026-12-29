@@ -43,6 +43,8 @@ function l.bundle(m,f)
     local fall=ease(f,1401,1420)
     local at,r
     if reach<1 then at,r=prop_at("white",f) end
+    local lift=keys(f,{{1394,0},{1395,.005},{1396,.046},{1397,.024},{1398,.019},{1399,.003},{1400,0}})
+    local tuck=.014*(ease(f,1396,1397)-ease(f,1397,1398))
     local function point(u,v)
         local x,y,z=drape(u,v,fall)
         if reach<1 then
@@ -52,7 +54,7 @@ function l.bundle(m,f)
             local oz=dot(delta,r*vec(0,0,1))
             x=mix(ox,x,reach)
             y=mix(oy,y,reach)
-            z=mix(oz,z,reach)+(.022+.002*v)*sin(reach*math.pi)
+            z=mix(oz,z,reach)+lift+.002*v*sin(reach*math.pi)+tuck*ease(v,.27,.74)
         end
         return {x,y,z}
     end

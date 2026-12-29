@@ -43,9 +43,37 @@ function checks.crossings(f,people)
             m:at(a,r,function(m) require("objects").phone(m,true) end)
         end)
         pairs[#pairs+1]={"Boss's bare hand",d.hand_shapes("B").L,"phone under cloth",bare,0}
+        local napkin=d.shape(function(m)
+            m:at(a,r,function(m) require("linen").bundle(m,f) end)
+        end)
+        pairs[#pairs+1]={"Boss's fingers",d.hand_shapes("B").L,"napkin",napkin,.0045}
     end
     if people.B and people.G then
         pairs[#pairs+1]={"Boss",people.B.mesh,"Gus",people.G.mesh,0}
+    end
+    if people.G and f>=821 and f<883 then
+        local plate=d.shape(function(m)
+            m:at({.367,.745,.572},ry(0),require("trattoria").plate)
+        end)
+        pairs[#pairs+1]={"Gus's hand",d.hand_shapes("G").R,"plate",plate,0}
+    end
+    if people.B and f<746 then
+        local gun=d.prop_shape("steel",f)
+        pairs[#pairs+1]={"Boss's hand",d.hand_shapes("B").R,"gun before test",gun,0}
+        pairs[#pairs+1]={"fork",d.prop_shape("fork",f),"gun",gun,0}
+    end
+    if f<1562 then
+        local function grip(who,object)
+            if not people[who] then return end
+            local cuffs=d.shape(function(m)
+                require("patrons").wrists(who,m,people[who].pose)
+            end)
+            pairs[#pairs+1]={who.." wrists",cuffs,object,d.prop_shape(object,f),0}
+        end
+        if f<771 then grip("G","black") grip("M","black") end
+        if f<746 then grip("B","fork") end
+        if f>=777 and f<1130 then grip("B","steel") end
+        if f>=777 then grip("M","white") grip("B","white") grip("G","white") end
     end
     return pairs
 end
@@ -65,7 +93,37 @@ function checks.test_story(play)
     assert(play.shot(when("line.please.end")+8).id=="decide","Give Marv a silent moment to make up his mind")
     assert(play.N>=1500 and play.N<=1800,"Keep the film between fifty and sixty seconds")
     return "PASS opening word at "..when("word.cardio.gooning")..", decision at "..when("line.please.end+8")..", toast hands "..when("word.toast.goons").." and "..when("word.toast.cleans")..", last word clear "..(when("moment.brass")-last["end"]).." frames before bolt"
+end
 
+local function wrists(play,start,finish)
+    local largest,owner,peak,count=0,"",0,0
+    for f=start,finish-1 do
+        for _,who in ipairs(play.shot(f).visible) do
+            local joints=play.pose(who,f).P
+            for _,side in ipairs{"L","R"} do
+                local axis=joints["wrist."..side]
+                local forearm=norm(axis-joints["lowerarm01."..side])
+                local fingers=norm(joints["finger3-1."..side]-axis)
+                local angle=deg(acos(clip(dot(forearm,fingers),-1,1)))
+                count=count+1
+                if angle>largest then largest,owner,peak=angle,who.."."..side,f end
+            end
+        end
+    end
+    local report=string.format("%d wrist positions, deepest bend %.1f degrees for %s at frame %d",count,largest,owner,peak)
+    assert(count>0 and largest<=80,report)
+    return "PASS "..report
+end
+
+local gestures={
+    fork={588,614},returnphone={716,777},passing={821,883},lists={1012,1066},
+    respect={1107,1130},credit={1130,1176},present={1384,1433},toast={1433,1519},
+    blessing={1519,1546},bolt={1546,1562},putaway={1588,1618},dial={1683,1744}
+}
+for action,span in pairs(gestures) do
+    checks["test_wrists_"..action]=function(play)
+        return wrists(play,span[1],span[2])
+    end
 end
 
 function checks.constraints(play,c)

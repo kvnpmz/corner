@@ -38,14 +38,14 @@ local scene={
 
 function scene.prop(name,f)
     if name=="fork" then
-        local lift,clink,drop=keys(f,{{0,0,0,0},{579,0,0,0},{591,1,0,0},{600,1,1,0},{605,1,.46,0},{613,1,0,0},{631,0,0,0},{714,0,0,0},{731,.55,0,0},{747,0,0,1}})
+        local lift,clink,drop=keys(f,{{0,0,0,0},{579,0,0,0},{591,1,0,0},{600,1,1,0},{605,1,.46,0},{613,1,0,0},{631,0,0,0},{714,0,0,0},{731,.55,0,0},{746,0,0,1}})
         local spin=math.min(f,667)*.14
         local rest=vec(.088+.008*cos(spin),.923+.006*sin(spin),2.551+.006*sin(spin))
         local raised=mix(rest,vec(.103,1.026,2.481),lift)+vec(-.003,-.0296,-.011)*clink
         local dir=norm(mix(vec(-.47,-.8,-.37),vec(.11,-.69,-.72),lift))
         local spinmat=align(dir,{0,0,1})
-        local flat=align({0,0,-1},{0,1,0})
-        return mix(raised,vec(.162,.762,2.563),drop),slerp(spinmat,flat,drop)
+        local flat=align({0,0,-1},{1,-.32,0})
+        return mix(raised,vec(.159,.756,2.666),drop)+vec(.0,.041,.038)*sin(drop*math.pi),slerp(spinmat,flat,drop)
     end
 end
 
@@ -57,7 +57,8 @@ function scene.base(key,f)
         local first=pulse(f,1352,9)
         local second=pulse(f,1373,9)
         local space=ease(f,1380,1396)-ease(f,1410,1421)
-        return {x=-.069*space,bz=10*space+16*whisper+7*lower-5*greeting,bx=-3*whisper-3*lower+4*greeting-4*space,roll=-5*whisper+5*first-6*second}
+        local waist=ease(f,1375,1384)-ease(f,1402,1421)
+        return {hips=16*waist-12*whisper-3*(ease(f,153,218)-ease(f,648,696))-4.5*lower,x=-.106*space,bz=5*space+16*whisper+7*lower-5*greeting,bx=-3*(ease(f,589,613)-ease(f,648,696))-3*whisper-2*lower+4*greeting-4*space,roll=-5*whisper+5*first-6*second}
     elseif key=="M" then
         local complaint=ease(f,1118,1169)-ease(f,1207,1290)
         local ask=ease(f,222,255)-ease(f,578,617)

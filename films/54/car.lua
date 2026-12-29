@@ -15,8 +15,8 @@ end
 
 local function white(f)
     local slide=ease(f,1592,1614)
-    local at=mix(vec(.413,.778,-.015),vec(.593,.4,-.149),slide)
-    return at+vec(.042,.004,.037)*sin(slide*math.pi),rx(14-7*slide)*ry(2+47*slide)*rz(-9+38*slide)
+    local at=mix(vec(.413,.778,-.015),vec(.557,.372,-.144),slide)
+    return at+vec(.02,.025,.037)*sin(slide*math.pi),rx(14-7*slide)*ry(2+47*slide)*rz(-9+116*slide)
 end
 
 local function cloth(f)
@@ -48,7 +48,7 @@ local function driver(p,f)
         local place=mix(mix(pick,vec(.558,.712,.076),u),p.P["wrist.L"],v)
         local hand=mix(mix(r*vec(-.39,.92,0),vec(0,.66,.55),u),vec(0,.29,1),v)
         local palm=mix(mix(r*vec(0,0,-1),vec(-1,0,-.15),u),vec(-.98,-.21,-.08),v)
-        arms.L=d.spec(place,{.42,-1,-.42},hand,palm,v>.65 and "wheel" or u>.44 and "loose" or "slab")
+        arms.L=d.spec(place,{.55,-1,-.42},hand,palm,v>.65 and "wheel" or u>.44 and "loose" or "slab")
     end
     if f<1744 then
         local pos=cloth(f)
@@ -72,7 +72,8 @@ local function passenger(p,f)
     local v=ease(f,1696,1711)
     local pos=mix(mix(start,finger,u),start,v)
     pos=pos+vec(-.018,.052,-.032)*sin((u-v)*math.pi)
-    local arm=d.touching("L",pos,{.275,-1,-.38},{.68,-.061,.76},{.11,-1,.073},"point","index")
+    local fingerline=mix(vec(.17,.21,.95),vec(.68,-.061,.76),u-v)
+    local arm=d.touching("L",pos,{.275,-1,-.38},fingerline,{.11,-1,.073},"point","index")
     return d.repose(p,{L=arm})
 end
 
