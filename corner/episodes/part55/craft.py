@@ -31,7 +31,7 @@ def landmarks(k,f,p):
 
 PRINCIPAL={'verdict':'G'}
 MATCH=[0,77,166,312,336,403,432,548,615,651,692,757,824,897,911,1039,1081,1141,1200,
-       1201,1205,1229,1350,1409,1424,1451,1466,1504,1559,1560,1619,1620,1643,1657,1706,1726,1739,1769]
+       1201,1205,1229,1350,1409,1424,1451,1466,1504,1559,1560,1619,1620,1643,1657,1686,1706,1726,1739,1769]
 
 def check(play):
     """Single shot with no one downrange. Both doors and both cuffs on the same clock."""
@@ -94,6 +94,8 @@ def check(play):
     assert play.cut[899]['visible']==['R'] and 'R' in play.cut[1422]['visible']
     assert all(play.cut[f]['visible']==['R'] for f in range(burst,1687))
     assert play.pose('R',1686)['P']['root'][2]>6
+    assert all(play.lenses[f][0][2]<7.95 for f in range(1649,1687))
+    assert when('shot.decision.start')<when('moment.grip')<when('shot.verdict.start')<when('moment.lift')
     assert all(set(play.cut[f]['visible'])=={'A','G'} for f in range(1687,play.N))
     for f in range(1706,play.N):
         g,a=play.pose('G',f),play.pose('A',f)
