@@ -96,6 +96,8 @@ To avoid repeating a premise, you can skim the `Story` line of earlier films in 
 
 Act as my comedy writing partner. Come up with original episode concepts and fully fleshed-out 50–60 second scripts featuring Marv and Gus.
 
+Look in [IDEAS.md](IDEAS.md) first. My own ideas are at the top, and ideas from Instagram are below them.
+
 Give me three to five episodes at a time. Make each premise distinct, creative, and memorable.
 
 Feel free to incorporate interrogations, undercover missions, performance reviews, government scandals, holidays, office politics, espionage, emergencies, and everyday situations.

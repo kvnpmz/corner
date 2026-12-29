@@ -24,6 +24,7 @@ The **fingerprint** is a 64-character code worked out from the file itself, call
 | You want to | Say something like |
 |---|---|
 | Get scripts | Write new Corner episodes with me, following /workspace/corner/WRITING.md. |
+| Save an idea of your own | Add this to /workspace/corner/IDEAS.md: *your idea* |
 | Plan a film | Let's plan Part 26. |
 | Have it made | Make The Corner Part 26 from its brief. |
 | Change it in a fresh chat | Continue Part 26 from `corner status 26 --resume --brief`. Make a new review copy and stop. *Your notes* |
@@ -82,12 +83,13 @@ Read these in order. The first two are enough to follow everything that happens.
 5. [The rules](CONTRACT.md), the short list of things that must always hold
 6. [Auditing a batch](AUDITING.md), how finished films are measured and what comes of it
 7. [Producing a batch](PRODUCING.md), how a chat makes several episodes alone and learns from your video numbers
+8. [Episode ideas](IDEAS.md), your own at the top and the ones from Instagram below
 
 Here's what the agents read for each job, besides MASTER.md.
 
 | Job | Read first | Open when needed |
 |---|---|---|
-| Writing agent | Only [WRITING.md](WRITING.md) | Story lines of earlier [films](films/) |
+| Writing agent | [WRITING.md](WRITING.md) and [IDEAS.md](IDEAS.md) | Story lines of earlier [films](films/) |
 | Planning agent | Only [PLAN_NEXT.md](PLAN_NEXT.md) until the interview is over, with the exceptions listed there | [PROMPT_TEMPLATE.md](PROMPT_TEMPLATE.md), [FILMMAKING.md](FILMMAKING.md) |
 | Filmmaking agent | The episode's brief, [CONTRACT.md](CONTRACT.md), [FILMMAKING.md](FILMMAKING.md) | [DIRECTING.md](DIRECTING.md) for commands, files and ready-made pieces, [the command guide](../tools/corner/README.md), [the scene checks](../tools/video_check.md) |
 | Auditing agent | Only [AUDITING.md](AUDITING.md) | The draft report and film logs from `corner metrics --audit 26-28`, the last report in [benchmarks/](benchmarks/) |
