@@ -88,6 +88,8 @@ c.dialogue("takes",nil,{duration_frames={-2,4},lines={"offer","reply"}})
 
 ## Other tests
 
+Each `test_` function may use up to 2,048 poses. Read both hands from a single `play.pose(key,f)`. For a long check with several actors, [split the work by shot or gesture](DIRECTING.md#extra-checks).
+
 Use `properties` for a fact that must hold across many possible values. A row gives the name, choices, function and optional settings. A pair of whole numbers here includes **both** ends, so the example above subtracts one from the end frame. Or use `{choices={"L","R"}}`. `required` lists cases that must run. `budget` sets the usual number of tries, 32 by default. Deep checks try up to four times as many. GIA uses CsCheck for the generated cases.
 
 `frames` adds specific frames to the ones GIA must draw. `check_frame` gets the raw RGB picture. `image.pixel(x,y)` returns a table of red, green and blue from 0 to 255. Pixel coordinates start at zero in the upper left. Check `image.width` and `image.height` before measuring a region. Fail with a short `assert` message or return false.

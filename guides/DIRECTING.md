@@ -622,6 +622,32 @@ end
 
 If the wrist folds while the phone comes down, look at the turn of the phone as well as the elbow and grip. A change halfway through a motion can be worse than either end. A small angle can still look awkward down the lens. Look from the audience’s seat.
 
+**When a test asks for too many poses.** Each named test gets up to 2,048 poses. A call to `play.pose` usually uses one. A custom pose that fits the body twice can use two. Reading several joints from the same pose is fine. Keep it in a local variable and use it for both hands.
+
+If you see `Use fewer poses in one call`, split the work into separate `test_` functions by gesture or shot. Calling a helper twice inside one test still shares the limit. Here both actors stand on a floor at height zero. I want to catch a wrist below it. Two actors for 1,800 frames would need 3,600 poses in one pass. This version checks every frame in two passes. Use shorter spans if more actors are in view.
+
+```lua
+local function hands(play,first,stop)
+    local count=0
+    for f=first,stop-1 do
+        for _,who in ipairs(play.shot(f).visible) do
+            local p=play.pose(who,f).P
+            assert(p["wrist.L"][2]>=0 and p["wrist.R"][2]>=0,who.." below floor at "..f)
+            count=count+1
+        end
+    end
+    return "PASS both hands in "..count.." poses"
+end
+
+function checks.test_first_half(play)
+    return hands(play,0,play.N//2)
+end
+
+function checks.test_second_half(play)
+    return hands(play,play.N//2,play.N)
+end
+```
+
 **The scene checker.** `./gia check N` tries the logic. `./gia check N --deep` goes further. Follow [the scene checker](Scenes.md) to test contact, a prop changing hands, gaze, sound sync and continuity across cuts. `./gia verify N` checks the current movie and all the work that made it. Preparing the candidate runs this too.
 
 ## The film's card

@@ -152,6 +152,53 @@ public sealed partial class GuideCommands
     }
 
     [Fact]
+    public void ThePrintedHandChecksShareTheWorkAcrossSeparateCalls()
+    {
+        string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.test_first_half"));
+        string checks="local checks={}\n"+snippet+"""
+            function checks.test_limit(play)
+                return hands(play,0,1024)
+            end
+            function checks.test_again(play)
+                hands(play,0,1024)
+                play.pose("M",1024)
+                return "unexpected extra pose"
+            end
+            return checks
+            """;
+        using var film=new ClearanceFilm();
+        var scene=BusinessFilm.Scene("{}");
+        scene["end"]=1799;
+        scene.O("actors")["G"]=JsonNode.Parse("""{"stand":[-1,0,0]}""");
+        scene.A("shots")[0].Obj().A("visible").Add("G");
+        using var play=film.Open(scene,checks:checks);
+        Assert.Equal("PASS both hands in 2048 poses",play.Staging.Test("test_limit"));
+        Assert.Contains("Use fewer poses in one call",Assert.Throws<Failure>(()=>play.Staging.Test("test_again")).Message);
+        Assert.Equal("PASS both hands in 1798 poses",play.Staging.Test("test_first_half"));
+        Assert.Equal("PASS both hands in 1800 poses",play.Staging.Test("test_second_half"));
+    }
+
+    [Fact]
+    public void TheSecondHalfFindsTheLastHandBelowTheFloor()
+    {
+        string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.test_first_half"));
+        string checks="local checks={}\n"+snippet+"\nreturn checks";
+        string set="""
+            local d=require("house.drawing")
+            return {pose=function(key,f)
+                if f==150 then return d.ride(f,true,nil,{0,-3,0}) end
+                return d.crew(key,f)
+            end}
+            """;
+        using var film=new ClearanceFilm();
+        var scene=BusinessFilm.Scene("{}");
+        scene["end"]=151;
+        using var play=film.Open(scene,set,checks);
+        Assert.Equal("PASS both hands in 75 poses",play.Staging.Test("test_first_half"));
+        Assert.Contains("M below floor at 150",Assert.Throws<Failure>(()=>play.Staging.Test("test_second_half")).Message);
+    }
+
+    [Fact]
     public void SevenPrintedFilesMakeTheBusStopScene()
     {
         using var p=new ReviewProject();
