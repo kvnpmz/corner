@@ -1,0 +1,93 @@
+local cut={}
+local function lens(x,y,z,a,b,c,v) return {x,y,z,a,b,c,v} end
+local function push(a,b) return {from=a,to=b,curve="ease"} end
+
+function cut.cameras()
+    return {
+        two=push(lens(-.23,1.469,2.16,.016,1.273,.1,44),lens(-.205,1.452,2.062,.022,1.272,.113,44)),
+        diet=lens(-.061,1.414,1.161,-.269,1.212,.045,39),
+        entrance=lens(-.859,1.538,2.428,-1.414,1.405,4.088,53),
+        reverse=push(lens(-.012,2.673,-1.154,0,1.108,1.767,73),lens(-.01,2.386,-.97,0,1.115,1.975,71)),
+        secret=lens(-.307,1.441,1.846,-.092,1.344,.094,45),
+        proof=lens(.084,1.504,1.627,-.067,1.315,.126,47),
+        clean=lens(.045,2.453,1.962,0,.79,2.476,58),
+        weather=lens(-.244,1.419,1.651,-.04,1.318,.093,49),
+        glass=lens(.398,1.115,1.822,.108,.912,2.413,45),
+        readagain=push(lens(-.13,1.464,1.906,.024,1.32,.11,49),lens(-.135,1.471,1.859,.034,1.353,.13,48)),
+        boss=push(lens(.066,1.448,1.452,0,1.081,2.843,47),lens(.042,1.433,1.635,0,1.169,2.873,43)),
+        returnphone=lens(-.191,1.374,1.606,-.104,1.077,.224,52),
+        risk=lens(.085,1.951,1.731,.003,.856,2.509,68),
+        slide="lua",
+        passing=lens(-.065,1.531,1.871,.017,1.258,.144,49),
+        steering=lens(.205,1.579,1.59,-.214,1.429,.142,41),
+        rescue=lens(-.016,1.417,1.335,.204,1.211,.072,37),
+        lists=lens(.183,1.519,1.684,-.178,1.392,.127,44),
+        release=lens(.366,1.384,1.936,.289,.82,2.492,44),
+        respect=lens(-.173,1.459,1.214,-.994,1.273,1.641,59),
+        honored=lens(-.044,1.453,1.539,.273,1.187,.13,42),
+        credit=lens(.038,1.421,1.798,-.009,1.228,.122,47),
+        service=push(lens(-.041,1.405,1.475,.194,1.188,.092,44),lens(-.013,1.378,1.382,.26,1.224,.061,38)),
+        decide=lens(.053,1.621,1.317,-.216,1.584,.161,35),
+        arrival=lens(.261,1.686,1.574,.533,1.58,.173,37),
+        present=push(lens(.212,1.367,1.183,.564,.89,.391,47),lens(.387,1.429,1.296,.528,1.299,.427,44)),
+        toast=push(lens(.25,1.58,1.906,.018,1.397,.166,54),lens(.326,1.603,1.742,-.029,1.477,.14,52)),
+        blessing=lens(.394,1.553,1.579,.768,1.442,.144,43),
+        bolt=lens(-2.174,1.345,3.664,-1.715,1.109,4.243,72),
+        parked=lens(-1.256,2.05,-10.01,.112,1.113,-.556,58),
+        putaway=lens(.151,1.138,.422,.333,.758,-.062,57),
+        wheel=lens(.049,1.173,-.127,.358,.929,.324,57),
+        dial=lens(-.107,1.063,.197,-.081,.711,.428,50),
+        back=lens(-.244,.902,-7.457,.125,1.241,1.015,47)
+    }
+end
+
+function cut.shots()
+    local list={}
+    local function shot(name,start,on,lens,sub)
+        local people=array{}
+        for id in on:gmatch(".") do people[#people+1]=id end
+        list[#list+1]={id=name,at=start,visible=people,camera=lens or name,set=start>=1562 and "street" or "room",subtitles=sub}
+    end
+    shot("reading",0,"MG","two")
+    shot("diet",128,"M")
+    shot("lockeddoor",177,"D","entrance")
+    shot("supper",216,"MGHSDB","reverse")
+    shot("secret",274,"MG")
+    shot("proof",371,"MG")
+    shot("basket",438,"B","clean")
+    shot("weather",483,"MG")
+    shot("clink",588,"B","glass","high")
+    shot("readagain",614,"MG")
+    shot("boss",668,"B")
+    shot("returnphone",746,"MG")
+    shot("risk",777,"B")
+    shot("slide",804,"")
+    shot("passing",823,"MG")
+    shot("steering",883,"M")
+    shot("rescue",941,"G")
+    shot("lists",1012,"M")
+    shot("release",1062,"B")
+    shot("respect",1107,"H")
+    shot("honored",1130,"MG")
+    shot("credit",1150,"MG")
+    shot("service",1204,"G")
+    shot("decide",1295,"M")
+    shot("arrival",1341,"GB")
+    shot("present",1384,"GB")
+    shot("toast",1433,"MG")
+    shot("blessing",1519,"GB")
+    shot("bolt",1546,"D")
+    shot("parked",1562,"MG")
+    shot("putaway",1588,"G")
+    shot("wheel",1618,"G")
+    shot("dial",1678,"MG")
+    shot("back",1744,"MG")
+    return list
+end
+
+function cut.camera(f,shot)
+    local at=prop_at("white",f)
+    local eye=at+vec(.075,1.176,-.275)
+    return eye,at+vec(0,0,-.086),42
+end
+return cut
