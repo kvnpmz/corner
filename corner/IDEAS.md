@@ -10,7 +10,7 @@ For agents:
 
 ## My ideas
 
-* Marv has a girlfriend and it's a blow-up doll. Someone suggested it in a comment. Keep it PG-13 enough for TikTok and YouTube.
+* Marv has a girlfriend and it's a blow-up doll. Someone suggested it in a comment. Keep it PG-13 enough for TikTok and YouTube. She's fully dressed, and Marv treats her like a normal girlfriend.
 
 ## Ideas from Instagram
 
