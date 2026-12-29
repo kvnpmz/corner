@@ -8,7 +8,7 @@ public static class Help
 
     static string Usage(string name) => "usage: gia "+name+" "+(name switch
     {
-        "help"=>"[COMMAND | WORDS ...]",
+        "help"=>"[COMMAND | WORDS ...] [--no-films]",
         "batch" or "index" or "workshop"=>"COMMAND [OPTIONS]",
         "build"=>"N STEP [--until STEP]"+Wait,
         "convert"=>"N [--records]",
@@ -18,7 +18,7 @@ public static class Help
         "evidence"=>"N [--report | --packet | --history | --snapshot LABEL | --archive-iteration LABEL] [--check-audio] [--check-archive] [--check-delivery]",
         "explain"=>"KEY | TEXT | - [--episode N]",
         "fork"=>"N [--from N] [--dry-run]",
-        "gate"=>"N [--sha SHA]",
+        "gate"=>"N --sha SHA",
         "geometry"=>"[--cast NAME] [--path PATH] [--portrait] [--glb]",
         "inspect"=>"FILE [--outline | --summary | --imports | --symbol NAME | --callers NAME | --changed [--base FILE]] | --map [N] [--budget TOKENS] [--page PAGE] [--if-sha PREFIX]",
         "lint"=>"[N] [--strict]",
@@ -94,13 +94,17 @@ public static class Help
         };
     }
 
-    public static Result Topic(Context ctx,string topic)
+    public static Result Topic(Context ctx,string topic,bool includeFilms=true)
     {
         if(Parts.Commands.ContainsKey(topic)) return Describe(topic);
         if (topic.Split(' ',StringSplitOptions.RemoveEmptyEntries) is [var name,var action] &&
             Parts.Commands.ContainsKey(name) && CommandGuide.Group(name)) return Describe(name,action);
-        var lines=Catalog.LookUp(ctx,topic);
-        if(lines.Length==0) throw Failure.Usage($"No command, guide, shared function or earlier film matches '{topic}'. Run gia help");
+        var lines=Catalog.LookUp(ctx,topic,includeFilms);
+        if(lines.Length==0)
+        {
+            string what=includeFilms ? "command, guide, shared function or earlier film" : "command, working guide or shared function";
+            throw Failure.Usage($"No {what} matches '{topic}'. Run gia help");
+        }
         var result=new Result { MaxLines=lines.Length+2 };
         result.Summary.AddRange(lines);
         result.Data["topic"]=topic;
@@ -111,8 +115,9 @@ public static class Help
     /// List commands or search the guides, shared functions and earlier film sources.
     public static Result Run(Context ctx)
     {
-        string topic=string.Join(' ',ctx.Parse().Words);
-        if(topic.Length>0) return Topic(ctx,topic);
+        var args=ctx.Parse("no-films");
+        string topic=string.Join(' ',args.Words);
+        if(topic.Length>0) return Topic(ctx,topic,!args.Has("no-films"));
         var commands=Parts.Commands.OrderBy(c=>c.Key,StringComparer.Ordinal).Select(c=>new Listing(c.Key,c.Value.Description)).ToArray();
         string version=typeof(Help).Assembly.GetName().Version?.ToString(3)??"1.0";
         var result=new Result().Note($"gia {version}, {commands.Length} commands • gia help COMMAND for examples, gia help WORDS to search");

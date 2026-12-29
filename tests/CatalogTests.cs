@@ -35,6 +35,33 @@ public sealed class CatalogTests
     }
 
     [Fact]
+    public void AFirstAttemptCanUseTheStudioWithoutLookingUpOtherFilms()
+    {
+        using var project=new CatalogSteps();
+        project.Sources();
+        project.Put("guides/Listening.md","# Earlier dialogue\nA tray with a heliotrope.\n");
+        project.Put("masters/part26.mp4","Example");
+        project.Put("films/26/scene.lua","--- A rare prop.\nfunction heliotrope() return 12 end\n");
+        string[] Fresh(string key)
+        {
+            var reply=Help.Run(project.ContextFor("help",key,"--no-films","--json"));
+            Assert.Equal(reply.Summary,Assert.IsType<string[]>(reply.Data["found"]));
+            return reply.Summary.ToArray();
+        }
+        Assert.Contains(project.Topic("hands.touching"),line=>line.Contains("Used in ../archive/"));
+        Assert.Equal(project.Topic("hands.touching")[..^1],Fresh("hands.touching"));
+        Assert.Contains(project.Topic("trays"),line=>line.Contains("part27"));
+        var trays=Fresh("trays");
+        Assert.Contains(trays,line=>line.Contains("serving.tray("));
+        Assert.Contains(trays,line=>line.Contains("DIRECTING.md"));
+        Assert.DoesNotContain(trays,line=>line.Contains("part27") || line.Contains("Listening.md"));
+        Assert.Contains(project.Topic("heliotrope"),line=>line.Contains("films/26/scene.lua"));
+        Assert.Contains(project.Topic("heliotrope"),line=>line.Contains("Listening.md"));
+        Assert.Equal(2,Assert.Throws<Failure>(()=>Fresh("heliotrope")).Code);
+        Assert.Equal(project.Topic("props"),Fresh("props"));
+    }
+
+    [Fact]
     public void CSharpAndLuaDeclarationsUseLiveTextOnly()
     {
         using var project=new CatalogSteps();
@@ -94,6 +121,34 @@ public sealed class CatalogTests
         Assert.Equal(2,Assert.Throws<Failure>(()=>project.InspectSource("films/7/set.lua","--symbol","fake")).Code);
         Assert.Equal(2,Assert.Throws<Failure>(()=>project.InspectSource("films/7/set.lua","--summary","--imports")).Code);
         Assert.Equal(2,Assert.Throws<Failure>(()=>project.InspectSource("films/7/set.lua","--if-sha","abcd")).Code);
+    }
+
+    [Fact]
+    public void QualifiedHelpKeepsParentsInDifferentlyNamedFiles()
+    {
+        using var project=new CatalogSteps();
+        project.Sources();
+        project.Put("app/Scene/Motion.cs","""
+            public class Company<T>
+            {
+                public class Grip : Company<int>
+                {
+                    public void Reach()
+                    {
+                        void Stretch() {}
+                        Stretch();
+                    }
+                }
+            }
+            """);
+        project.Put("app/Scene/More.cs","public class Other { public void Reach() {} }");
+        Assert.Contains("public void Reach()",string.Join('\n',project.Topic("Grip.Reach")));
+        Assert.Contains("void Stretch() {}",string.Join('\n',project.Topic("reach.stretch")));
+        Assert.Contains("public class Grip",string.Join('\n',project.Topic("company.Grip")));
+        Assert.Contains("More.cs",project.Topic("More.Reach")[0]);
+        Assert.Contains("Motion.cs",project.Topic("motion.reach")[0]);
+        project.Put("app/Scene/Elsewhere.cs",@"public class H\u0061nd { public void Lift() {} }");
+        Assert.Contains("Elsewhere.cs",project.Topic("hand.lift")[0]);
     }
 
     [Fact]

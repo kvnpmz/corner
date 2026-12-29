@@ -14,7 +14,7 @@ public static partial class Catalog
             ..file.Items.Where(t=>t.Visible && !t.Nested).Select(t=>Told(Written(file,t),t.Doc))];
     }
 
-    static string[] Piece(Context ctx,Symbols file,Definition item)
+    static string[] Piece(Context ctx,Symbols file,Definition item,bool includeFilms)
     {
         string key=item.Name;
         string title=key.StartsWith(file.Module.Split('.').Last()+".",StringComparison.Ordinal) ?
@@ -35,19 +35,19 @@ public static partial class Catalog
                 lines.AddRange(file.Items.Where(t=>t.Visible && t.Name.StartsWith(key+".",StringComparison.Ordinal))
                     .Select(t=>"  "+Told(Written(file,t),t.Doc)));
         }
-        lines.AddRange(Callers(ctx,file.Module,item.Leaf));
+        if(includeFilms) lines.AddRange(Callers(ctx,file.Module,item.Leaf));
         return lines.ToArray();
     }
 
     static bool Ends(string name,string key) => ("."+name).EndsWith("."+key,StringComparison.OrdinalIgnoreCase);
 
-    static string[]? Named(Context ctx,string topic)
+    static string[]? Named(Context ctx,string topic,bool includeFilms)
     {
         if(topic.Equals("holds",StringComparison.OrdinalIgnoreCase))
             return ["Adapt the actor, prop and times. Add the prop drawing to set.lua and the cues to scene.lua.",
                 ..Holds(ctx).Select(h=>h.Line)];
         if(topic.Equals("helpers",StringComparison.OrdinalIgnoreCase)) return Helpers(ctx);
-        var sections=Sections(ctx).ToArray();
+        var sections=Sections(ctx,includeFilms).ToArray();
         if(topic.ToLowerInvariant() is "directing" or "directing.md")
         {
             var headings=sections.Where(s=>s.Guide.Equals("directing.md",StringComparison.OrdinalIgnoreCase)).Select(s=>s.Title).ToArray();
@@ -73,11 +73,15 @@ public static partial class Catalog
             return Card(Symbols.Read(first.Path,first.Rel));
         }
         if(!dotted.Contains('.')) return null;
-        string tail=dotted.Split('.').Last();
+        var names=dotted.Split('.');
+        string tail=names[^1],parent=names[^2];
+        var owner=new Regex(@"\b"+Regex.Escape(parent)+@"\b\s*(?:[(<{:#]|/[*/])",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
         foreach(var (path,rel) in modules)
         {
             string text=Contracts.Text(path);
             if(!text.Contains(tail,StringComparison.OrdinalIgnoreCase)) continue;
+            if(rel.EndsWith(".cs",StringComparison.Ordinal) && !Ends(Symbols.ModuleName(rel),parent) &&
+                !text.Contains(@"\u",StringComparison.OrdinalIgnoreCase) && !owner.IsMatch(text)) continue;
             Symbols source;
             try { source=Symbols.Read(path,rel,source:text); }
             catch(Failure) { continue; }
@@ -86,7 +90,7 @@ public static partial class Catalog
                     parts.Add((source,item));
         }
         if(parts.Count==0) return null;
-        if(parts.Count==1) return Piece(ctx,parts[0].File,parts[0].Item);
+        if(parts.Count==1) return Piece(ctx,parts[0].File,parts[0].Item,includeFilms);
         return parts.Select(entry=>$"{entry.File.Module}.{entry.Item.Name} in {entry.File.FileName}:{entry.Item.Line}").ToArray();
     }
 

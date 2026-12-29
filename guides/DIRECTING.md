@@ -4,6 +4,8 @@ This is the reference for the filmmaking agent. Start with [the order of work](#
 
 Work in `/workspace/test/gia`. Run `./gia` where a guide says `gia`. Substitute the number the owner gave you for N. ID is a name from your own film. SHA is the full SHA-256 from that movie. Search by heading with `./gia help "Extra checks"` or by subject with `./gia help carry a tray`.
 
+For a fresh attempt from a brief, use `./gia help --no-films Hands.Touching` or `./gia help carry a tray --no-films`. This searches the working guides, shared tools and house examples. It leaves out film sources and comparison reports. Ordinary help can show how someone else did it.
+
 * **Making the film** · [Files](#files) · [Script and voices](#script-and-voices) · [The scene file](#the-scene-file) · [Looks, hands, props and walks](#looks-hands-props-and-walks) · [Movement](#movement) · [Drawing the scene](#drawing-the-scene) · [Sound](#sound)
 * **Checking it** · [Look at your work](#look-at-your-work) · [Listen to it](#listen-to-it) · [Extra checks](#extra-checks) · [The film's card](#the-films-card)
 * **What you can use** · [Ready-made pieces](#ready-made-pieces) · [Adding a character](#adding-a-character) · [Places to copy from](#places-to-copy-from) · [Reference clips](#reference-clips)

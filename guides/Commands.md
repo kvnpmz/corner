@@ -212,7 +212,7 @@ With `index find`, `index film` or `index frames` add `--local` for GIA releases
 
 ## Reading shared code
 
-`./gia help directing` lists sections of [Directing](DIRECTING.md). `./gia help "Drawing the scene"` shows one section. `./gia help helpers` prints common calls. `./gia help house/drawing.lua` lists a module. `./gia help drawing.ride` shows one function with examples. Use `./gia help carry a tray` to search the guides, shared engine and earlier films.
+`./gia help directing` lists sections of [Directing](DIRECTING.md). `./gia help "Drawing the scene"` shows one section. `./gia help helpers` prints common calls. `./gia help house/drawing.lua` lists a module. `./gia help drawing.ride` shows one function with examples. Use `./gia help carry a tray` to search the guides, shared engine and earlier films. For a fresh attempt use `./gia help audio.add --no-films`. The switch keeps the shared definitions, working guides and house examples and leaves out film sources and comparison reports.
 
 `./gia inspect app/Ensemble/Hands.cs --symbol Hands.Touching` prints a function. `--outline`, `--summary` and `--imports` describe a file. `--callers NAME` looks for uses. The mark `~` means a match by name alone. `--changed` compares the file with Git or with `--base FILE`. Try `--page 2`, a larger `--budget` or `--if-sha PREFIX` to skip a page that has stayed the same. `./gia inspect --map N` adds this film to the shared overview.
 

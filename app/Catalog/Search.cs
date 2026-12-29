@@ -22,7 +22,13 @@ public static partial class Catalog
 
     static string Told(string title,string doc) => Short(string.IsNullOrEmpty(doc) ? title : title+" • "+doc);
 
-    public static IEnumerable<(string Guide,string Title,string[] Text)> Sections(Context ctx)
+    static readonly HashSet<string> WorkingGuides=new(StringComparer.OrdinalIgnoreCase)
+    {
+        "MASTER.md","CONTRACT.md","FILMMAKING.md","DIRECTING.md","Commands.md","Scenes.md","Brief.md","viewer.md",
+        "WRITING.md","PLAN_NEXT.md","PLAN_ALONE.md","WRITE_ALONE.md","PRODUCING.md","Batches.md","Desktop.md","AUDITING.md","MAINTENANCE.md"
+    };
+
+    public static IEnumerable<(string Guide,string Title,string[] Text)> Sections(Context ctx,bool includeFilms=true)
     {
         var listed=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach(string root in new[] { ctx.Root,ctx.Home }.Distinct())
@@ -33,6 +39,7 @@ public static partial class Catalog
                 .OrderBy(path=>!Path.GetFileName(path).Equals("DIRECTING.md",StringComparison.OrdinalIgnoreCase)).ThenBy(path=>path,StringComparer.Ordinal))
             {
                 string name=Path.GetFileName(guide);
+                if(!includeFilms && !WorkingGuides.Contains(name)) continue;
                 if(name.StartsWith('.') || !Files.Singular(guide) || !listed.Add(name)) continue;
                 var body=new List<string>();
                 string? title=null;
@@ -96,14 +103,14 @@ public static partial class Catalog
         return signature;
     }
 
-    static IEnumerable<Entry> Entries(Context ctx)
+    static IEnumerable<Entry> Entries(Context ctx,bool includeFilms)
     {
         if (File.Exists(Path.Combine(ctx.House,"holds.lua")))
             foreach(var (title,line) in Holds(ctx)) yield return new("hold",line,title,line);
         foreach(var (name,info) in Parts.Commands.OrderBy(p=>p.Key,StringComparer.Ordinal))
             if(name!="help")
                 foreach(var example in info.Examples) yield return new("command",Told(example,info.Description),name+" "+info.Description,example);
-        foreach(var section in Sections(ctx))
+        foreach(var section in Sections(ctx,includeFilms))
         {
             string title=$"{section.Guide} \"{section.Title}\"";
             var pieces=Pieces(section.Text).ToArray();
@@ -125,9 +132,9 @@ public static partial class Catalog
     }
 
     /// Rank name matches above mentions, give rare terms more weight and bound each source.
-    static IEnumerable<string> Search(Context ctx,string[] wanted)
+    static IEnumerable<string> Search(Context ctx,string[] wanted,bool includeFilms)
     {
-        var entries=Entries(ctx).ToArray();
+        var entries=Entries(ctx,includeFilms).ToArray();
         var cache=new Dictionary<string,string>(StringComparer.Ordinal);
         string Root(string word) => cache.TryGetValue(word,out var root) ? root : cache[word]=Stem(word);
         var names=entries.Select(e=>Words(e.Name)).ToArray();
@@ -165,13 +172,15 @@ public static partial class Catalog
         }
     }
 
-    public static string[] LookUp(Context ctx,string topic)
+    public static string[] LookUp(Context ctx,string topic,bool includeFilms=true)
     {
-        string[]? exact=Named(ctx,topic);
+        string[]? exact=Named(ctx,topic,includeFilms);
         if(exact!=null) return exact;
         var query=new Dictionary<string,string>();
         foreach(var word in Words(topic)) if(!Idle.Contains(word)) query[Stem(word)]=word;
         var wanted=query.Values.ToArray();
-        return wanted.Length==0 ? [] : [..Search(ctx,wanted),..Earlier(ctx,wanted)];
+        if(wanted.Length==0) return [];
+        var hits=Search(ctx,wanted,includeFilms);
+        return includeFilms ? [..hits,..Earlier(ctx,wanted)] : hits.ToArray();
     }
 }
