@@ -1,40 +1,42 @@
 # The Corner · 55 · Cornerman
 
-B9. Flags overhead. The champion sits on the pink hood. Gus comes in with the blue towel and bucket.
+B9, tonight. Blue and red corners under the American and Russian flags. The champion sits on the pink hood. Gus has his blue towel and bucket. Skyline plays on the radio.
 
-**G / job** The Director made me your cornerman. Then he apologized.
+**G / stakes** So tonight's fight decides if we go to war?
 
-**M / stakes** If we lose, we go to war.
+**M / sides** Every 4 years, Gus. Us against the Russians.
 
 **G / quick** Then finish him quick, champ.
 
 **M / cold** Nobody's finished since the Cold War.
 
-Gus draws a striped bottle up out of the bucket. LOTION. Silver whiskers, then the whole agency, find something fascinating on the ceiling.
+Gus draws the striped bottle out of the bucket. LOTION. Silver whiskers, then the whole row, find something fascinating on the ceiling.
 
 **G / bottle** It's a gooning contest.
 
-**M / games** Every 4 years. Every spy agency in the world.
+**M / nuclear** You prefer a nuclear one?
 
 Back goes the bottle. The bucket lands on the hood.
 
-**G / win** If nobody finishes, how do you win?
+**G / win** If nobody finishes, who wins?
 
-**M / you** I don't, Gus. You do.
+Marv points. Hold on the steel door.
 
-A look past the glass at the empty passenger seat.
+**M / rule** First man out of that room loses.
 
-**G / car** Can I win from the car?
+Gus eyes his passenger seat.
 
-Marv points to the steel door.
+**G / car** Good luck. I'll be in the car.
 
-**M / rule** You're coming in. First cornerman out that door loses.
+**M / corner** You're my cornerman. You're coming in.
 
-Two champions exchange a friendly wave. A team of medics checks the man beside Dmitri. The red towel. A penlight. Not a blink.
+The champions exchange a friendly wave. Four medics check the man beside Dmitri. The red towel. A penlight. Not a blink.
 
 **M / days** Dmitri and I can go for days.
 
-**M / rival** That's your opponent. He's trained his whole life for this.
+**M / rival** That's his cornerman.
+
+**M / lifetime** He's trained his whole life for this.
 
 **G / minutes** I've had 2 minutes.
 
@@ -44,12 +46,12 @@ Marv pats the hood. The same passenger seat. Gus goes blank.
 
 **G / training** That was training?
 
-Marv gets up. A clear stretch to a brass bell. One shot. DING. He puts the pistol away before turning to his partner.
+Marv gets up. A clear stretch to the brass bell. One shot. DING. He puts the pistol away before turning to his partner.
 
-**M / partners** What are partners for?
+**M / generals** The generals have missiles. The generals have plans.
 
-**M / share** I do the gooning. You stop the war.
+**M / hands** I keep the peace with my own 2 hands.
 
 Marv takes his belt inside. Dmitri follows with Red. A wave of salutes for Gus. He pulls his blue towel around his neck and walks through last. Steel on steel.
 
-Two seconds. Then the man in red comes flying out. Four doctors give chase. Skyline floods in. The agents erupt. Silver whiskers lifts Gus's wrist. Same face. Cut.
+Two seconds. Then the Russian cornerman comes flying out. Four doctors give chase. Skyline floods in. Gus stands in the doorway, unchanged. Silver whiskers lifts his wrist. The US wins. No war. Cut.

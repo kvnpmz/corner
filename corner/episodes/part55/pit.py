@@ -18,6 +18,62 @@ FLAGS=[
  ['ba2329','edc841','b82427'],['166163','df3330','14574d'],['133b77','f7e6cd','123871']]
 
 
+def insignia():
+    """The same cloth devices on the big corner banners and the two towels."""
+    blue,red,linen='123f90','bf1425','fff8e4'
+    def flag(p,russia,x,y,w,h):
+        def rect(a,b,c,d,ink):
+            p.draw.rectangle((x+w*a,y+h*b,x+w*c,y+h*d),'#'+ink)
+        rect(-.013,-.022,1.013,1.022,'f9cd78')
+        if russia:
+            for i,c in enumerate([linen,'104bc4','eb1220']):rect(0,i/3,1,(i+1)/3,c)
+            return
+        for i in range(13):rect(0,i/13,1,(i+1)/13,red if i%2==0 else linen)
+        rect(0,0,.406,7/13,'132c68')
+        for j in range(9):
+            for i in range(6-j%2):
+                a=x+.406*w*(i+.5+.5*(j%2))/6
+                b=y+h*7/13*(j+.5)/9
+                p.draw.polygon([(a+sin(k*pi/5)*h*(.027 if k%2==0 else .011),
+                                 b-cos(k*pi/5)*h*(.027 if k%2==0 else .011)) for k in range(10)],'#'+linen)
+    out={}
+    for visitor,name,c in [(False,'USA',blue),(True,'RUSSIA',red)]:
+        patch=lettering.Page(302,192,'172232')
+        flag(patch,visitor,9,10,284,172)
+        out[name+'patch']=patch.grain(55)
+        cloth=lettering.Page(960,330,c)
+        for y in [14,311]:cloth.draw.rectangle([0,y,959,y+6],'#efbf69')
+        flag(cloth,visitor,37,54,360,222)
+        cloth.fit(name,(428,88,929,242),linen)
+        out[name+'corner']=cloth.grain(44,.056)
+    board=lettering.Page(840,258,'161d29')
+    flag(board,False,24,31,295,193)
+    flag(board,True,521,31,295,193)
+    board.fit('VS',(347,66,493,192),'ffcf79')
+    out['match']=board.grain(56)
+    won=lettering.Page(840,258,blue)
+    flag(won,False,24,35,282,188)
+    won.fit('USA WINS',(336,24,814,113),linen)
+    won.draw.rectangle((329,133,820,239),'#0a352f')
+    won.fit('NO WAR',(348,145,802,226),'93ffba')
+    out['won']=won.grain(57)
+    return out
+
+
+def corner(m,x,z,visitor):
+    # Two clips off the brass rod, with the lower edge free.
+    with m.at([x,2.805,z]):
+        for a in (-1,1):
+            m.tube([[a*1.066,.109,0],[a*1.066,-.057,.02]],.015,HONEY,'metal',6)
+        m.tube([[-1.26,0,0],[1.26,0,0]],.02,BRASS,'metal')
+        def cloth(u,v):
+            return [2.44*(u-.5),-v*(.788+.053*sin(pi*u)),.028*sin(26*u)+.038*v]
+        for j in range(26):
+            a,b=j/26,(j+1)/26
+            m.quad([cloth(a,1),cloth(b,1),cloth(b,0),cloth(a,0)],'ffffff',
+                   'RUSSIAcorner' if visitor else 'USAcorner',tile=(b-a,1),ofs=(a,0),spec=61)
+
+
 def regalia(m,x,y,z,colors,i):
     with m.at([x,y,z],ry(7*sin(i*3))):
         for j,c in enumerate(colors):
@@ -76,7 +132,11 @@ def shell(place):
             for x in range(-7,8,2):
                 m.tube([[x-.04,h,z],[x+.04,h,z]],d+.017,TRIM,'metal',10)
         if place in ("door","lane") and z>0:continue
+        if place=='ramp' and z>0:continue
+        team=place in ('bay','visitors') and z<0
+        if team:corner(m,.44,z,place=='visitors')
         for i,colors in enumerate(FLAGS):
+            if team and 4<=i<=8:continue
             regalia(m,.877*(i-5.5),2.89,z,colors,i)
     return m
 
@@ -108,7 +168,8 @@ def vault(m):
     m.box([0,3.14,-.25],[1.8,1.71,.42],'637789','plaster')
     m.box([0,1.2,-.486],[1.72,2.43,.52],'142332','metal')
     m.box([0,2.384,.017],[1.897,.174,.253],TRIM,'metal')
-    m.box([0,2.51,.118],[.6,.23,.18],'3a3232','metal')
+    m.box([0,2.709,.099],[1.493,.532,.181],TRIM,'metal')
+    m.box([0,2.709,.194],[1.43,.466,.012],BRASS,'metal')
     m.box([0,.009,.1],[1.75,.016,.259],'9e8851','metal')
     m.box([-1.42,1.68,.04],[.658,.67,.149],TRIM,'elm')
     m.box([-1.42,1.68,.127],[.612,.618,.037],'814335','elm')
@@ -124,8 +185,9 @@ def angle(f):
 
 
 def vault_motion(m,f):
-    green=f>=1632
-    m.box([0,2.531,.222],[.438,.10,.099],'7cfebe' if green else 'ff4e32','grain',spec=-1)
+    green=f>=1646
+    lettering.hang(m,'won' if green else 'match',1.399,.431,[0,2.709,.205],spec=61)
+    m.box([0,2.41,.177],[.53,.071,.069],'7cfebe' if green else 'ff4e32','grain',spec=-1)
     with m.at([.785,0,.107],ry(angle(f))):
         m.box([-.785,1.154,-.039],[1.564,2.309,.144],TRIM,'metal')
         m.box([-.785,1.154,.036],[1.5,2.27,.038],IRON,'metal',.72)
@@ -147,7 +209,7 @@ def vault_motion(m,f):
             m.tube([[.255*cos(a),.255*sin(a),.122] for a in np.linspace(0,pi*2,29)],.032,BRASS,'metal',8,.62,60)
             m.ball([0,0,.15],[.067,.067,.038],HONEY,'metal',10,spec=60)
     # Damped oscillation. The outer seam and the pin move in opposition.
-    t=max(0,f-1251)
+    t=max(0,f-1202)
     wave=np.sin(t*2.04)*np.exp(-t*.123)
     with m.at([-1.42,1.68,.188],ry(16*wave)@rx(90+6*wave)):
         m.lathe([0,0,0],[(-.04,0),(-.04,.234),(-.015,.26),(.007,.26),(.02,.234),(.083,.219),(.116,.167),(.143,.088),(.148,0)],'e69c2b','metal',32,.73,60)

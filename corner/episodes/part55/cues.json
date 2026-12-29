@@ -200,13 +200,13 @@
       39
     ],
     "rule": [
-      -1.9,
-      1.66,
-      4.871,
-      -0.132,
-      1.31,
+      -1.13,
+      1.627,
+      4.95,
+      -0.045,
+      1.416,
       0,
-      47
+      45
     ],
     "dmitri": [
       0.365,
@@ -245,7 +245,7 @@
         0.068,
         41
       ],
-      "at": 919,
+      "at": 870,
       "over": 20,
       "curve": "ease"
     },
@@ -340,57 +340,57 @@
       38
     ],
     "seal": [
-      0.385,
-      1.38,
-      4.4,
-      -0.02,
-      1.309,
+      0.124,
+      1.509,
+      4.669,
       0,
-      43
+      1.435,
+      0,
+      44
     ],
     "flight": {
       "from": [
-        0.635,
-        1.223,
-        6.033,
-        -0.081,
-        1.145,
-        3.126,
+        0.484,
+        1.273,
+        5.89,
+        -0.073,
+        1.132,
+        3.049,
         50
       ],
       "to": [
-        4.21,
-        1.156,
-        6.42,
-        0,
-        1.067,
-        4.792,
-        53
+        0.93,
+        1.47,
+        8.282,
+        -0.22,
+        1.255,
+        6.98,
+        54
       ],
       "curve": "linear"
     },
     "verdict": {
       "from": [
-        0.243,
-        1.418,
-        3.838,
-        -0.067,
-        1.257,
-        0.39,
-        55
+        0.156,
+        1.449,
+        3.95,
+        -0.03,
+        1.445,
+        0.231,
+        54
       ],
       "to": [
-        0.428,
-        1.637,
-        1.998,
-        0.126,
-        1.654,
-        0.463,
-        43
+        0.098,
+        1.779,
+        3.236,
+        0.013,
+        1.755,
+        0.273,
+        50
       ],
       "curve": "ease",
       "at": 1694,
-      "over": 39
+      "over": 45
     },
     "games": [
       0.033,
@@ -463,6 +463,24 @@
       1.56,
       0.415,
       35
+    ],
+    "red": [
+      0.132,
+      1.733,
+      3.08,
+      0.322,
+      1.336,
+      -0.04,
+      43
+    ],
+    "palms": [
+      0.171,
+      2.34,
+      1.308,
+      0.051,
+      1.21,
+      0.817,
+      46
     ]
   },
   "shots": [
@@ -475,11 +493,11 @@
       ],
       "camera": "champ",
       "set": "bay",
-      "subtitles": "high"
+      "subtitles": 1040
     },
     {
-      "id": "sorry",
-      "at": 89,
+      "id": "tonight",
+      "at": 51,
       "visible": [
         "G"
       ],
@@ -487,13 +505,23 @@
       "set": "bay"
     },
     {
-      "id": "stakes",
-      "at": 133,
+      "id": "sides",
+      "at": 93,
       "visible": [
         "M"
       ],
       "camera": "stakes",
       "set": "bay"
+    },
+    {
+      "id": "russians",
+      "at": 148,
+      "visible": [
+        "D",
+        "R"
+      ],
+      "camera": "red",
+      "set": "visitors"
     },
     {
       "id": "quick",
@@ -569,7 +597,7 @@
       "set": "bay"
     },
     {
-      "id": "games",
+      "id": "nuclear",
       "at": 462,
       "visible": [
         "M"
@@ -597,33 +625,8 @@
       "set": "bay"
     },
     {
-      "id": "you",
-      "at": 645,
-      "visible": [
-        "M"
-      ],
-      "camera": "stakes",
-      "set": "bay"
-    },
-    {
-      "id": "leather",
-      "at": 687,
-      "visible": [],
-      "camera": "leather",
-      "set": "bay"
-    },
-    {
-      "id": "car",
-      "at": 709,
-      "visible": [
-        "G"
-      ],
-      "camera": "car",
-      "set": "bay"
-    },
-    {
       "id": "point",
-      "at": 765,
+      "at": 588,
       "visible": [
         "M"
       ],
@@ -632,24 +635,50 @@
     },
     {
       "id": "rule",
-      "at": 808,
+      "at": 607,
       "visible": [],
       "camera": "rule",
       "set": "door",
-      "hold": "The closed door fills the frame while Marv points out exactly which exit will lose them the war."
+      "hold": "One look at the only exit for the full rule, through the word loses."
+    },
+    {
+      "id": "car",
+      "at": 667,
+      "visible": [
+        "G"
+      ],
+      "camera": "car",
+      "set": "bay"
+    },
+    {
+      "id": "leather",
+      "at": 707,
+      "visible": [],
+      "camera": "leather",
+      "set": "bay",
+      "hold": "Stay on the passenger seat until Gus has finished his getaway plan."
+    },
+    {
+      "id": "corner",
+      "at": 745,
+      "visible": [
+        "M"
+      ],
+      "camera": "stakes",
+      "set": "bay"
     },
     {
       "id": "slippers",
       "visible": [
         "D"
       ],
-      "at": 848,
+      "at": 799,
       "set": "visitors",
       "camera": "slippers"
     },
     {
       "id": "dmitri",
-      "at": 862,
+      "at": 813,
       "visible": [
         "D"
       ],
@@ -658,7 +687,7 @@
     },
     {
       "id": "wave",
-      "at": 887,
+      "at": 838,
       "visible": [
         "M"
       ],
@@ -667,7 +696,7 @@
     },
     {
       "id": "ringside",
-      "at": 919,
+      "at": 870,
       "visible": [
         "R"
       ],
@@ -676,7 +705,7 @@
     },
     {
       "id": "lamp",
-      "at": 952,
+      "at": 903,
       "visible": [
         "R"
       ],
@@ -685,7 +714,7 @@
     },
     {
       "id": "minutes",
-      "at": 1002,
+      "at": 953,
       "visible": [
         "G"
       ],
@@ -694,7 +723,7 @@
     },
     {
       "id": "hood",
-      "at": 1056,
+      "at": 1007,
       "visible": [
         "M"
       ],
@@ -704,7 +733,7 @@
     },
     {
       "id": "pat",
-      "at": 1084,
+      "at": 1035,
       "visible": [
         "M"
       ],
@@ -714,7 +743,7 @@
     },
     {
       "id": "eleven",
-      "at": 1109,
+      "at": 1060,
       "visible": [],
       "camera": "leather",
       "set": "bay",
@@ -723,7 +752,7 @@
     },
     {
       "id": "training",
-      "at": 1141,
+      "at": 1092,
       "visible": [
         "G"
       ],
@@ -732,7 +761,7 @@
     },
     {
       "id": "stand",
-      "at": 1197,
+      "at": 1148,
       "visible": [
         "M",
         "G"
@@ -742,7 +771,7 @@
     },
     {
       "id": "ready",
-      "at": 1221,
+      "at": 1172,
       "visible": [
         "M",
         "G"
@@ -752,14 +781,14 @@
     },
     {
       "id": "bell",
-      "at": 1251,
+      "at": 1202,
       "visible": [],
       "camera": "bell",
       "set": "door"
     },
     {
       "id": "stow",
-      "at": 1265,
+      "at": 1216,
       "visible": [
         "M"
       ],
@@ -767,8 +796,8 @@
       "set": "lane"
     },
     {
-      "id": "partners",
-      "at": 1282,
+      "id": "missiles",
+      "at": 1233,
       "visible": [
         "M",
         "G"
@@ -777,13 +806,23 @@
       "set": "bay"
     },
     {
-      "id": "share",
-      "at": 1326,
+      "id": "plans",
+      "at": 1270,
       "visible": [
         "M"
       ],
       "camera": "share",
       "set": "bay"
+    },
+    {
+      "id": "hands",
+      "at": 1339,
+      "visible": [
+        "M"
+      ],
+      "camera": "palms",
+      "set": "bay",
+      "subtitles": 1040
     },
     {
       "id": "march",
@@ -977,7 +1016,7 @@
       "medal",
       "G",
       "look",
-      55,
+      26,
       {
         "to": [
           -7,
@@ -990,7 +1029,7 @@
       "what",
       "G",
       "look",
-      83,
+      49,
       {
         "to": "M",
         "manner": "snap",
@@ -1001,7 +1040,7 @@
       "puzzled",
       "G",
       "feel",
-      94,
+      62,
       {
         "mood": "quizzical",
         "strength": 0.83
@@ -1011,7 +1050,7 @@
       "serious",
       "M",
       "feel",
-      139,
+      99,
       {
         "mood": "cold",
         "strength": 0.74
@@ -1021,7 +1060,7 @@
       "takes_stock",
       "G",
       "blink",
-      174,
+      169,
       {
         "width": 3
       }
@@ -1233,7 +1272,7 @@
       "gracious",
       "M",
       "feel",
-      656,
+      749,
       {
         "mood": "proud",
         "strength": 0.82
@@ -1243,7 +1282,7 @@
       "yours",
       "M",
       "nod",
-      681,
+      781,
       {
         "strength": 0.49
       }
@@ -1252,7 +1291,7 @@
       "escape",
       "G",
       "look",
-      680,
+      688,
       {
         "to": [
           -54,
@@ -1265,7 +1304,7 @@
       "maybe",
       "G",
       "feel",
-      707,
+      666,
       {
         "mood": "warm",
         "strength": 0.67
@@ -1275,7 +1314,7 @@
       "ask",
       "G",
       "look",
-      726,
+      732,
       {
         "to": "M",
         "manner": "turn",
@@ -1286,7 +1325,7 @@
       "there",
       "M",
       "look",
-      774,
+      579,
       {
         "to": [
           -31,
@@ -1299,20 +1338,42 @@
       "where",
       "G",
       "look",
-      799,
+      591,
       {
         "to": [
-          58,
+          29,
           -2
         ],
         "manner": "whole"
       }
     ],
     [
+      "luck",
+      "G",
+      "look",
+      651,
+      {
+        "to": "M",
+        "manner": "turn",
+        "cheat": 6
+      }
+    ],
+    [
+      "back",
+      "M",
+      "look",
+      717,
+      {
+        "to": "G",
+        "manner": "turn",
+        "cheat": 6
+      }
+    ],
+    [
       "hello",
       "D",
       "look",
-      839,
+      790,
       {
         "to": [
           -1,
@@ -1326,7 +1387,7 @@
       "happy",
       "D",
       "feel",
-      853,
+      804,
       {
         "mood": "grin",
         "strength": 0.93
@@ -1336,7 +1397,7 @@
       "friend",
       "M",
       "look",
-      857,
+      795,
       {
         "to": [
           11,
@@ -1349,7 +1410,7 @@
       "pros",
       "G",
       "look",
-      904,
+      855,
       {
         "to": [
           29,
@@ -1362,7 +1423,7 @@
       "waited",
       "M",
       "feel",
-      884,
+      835,
       {
         "mood": "warm",
         "strength": 0.84
@@ -1372,7 +1433,7 @@
       "lower",
       "M",
       "look",
-      911,
+      862,
       {
         "to": [
           4,
@@ -1411,7 +1472,7 @@
       "arithmetic",
       "G",
       "feel",
-      1009,
+      960,
       {
         "mood": "doubt",
         "strength": 0.96
@@ -1421,7 +1482,7 @@
       "but",
       "G",
       "look",
-      1008,
+      959,
       {
         "to": "M",
         "manner": "snap",
@@ -1432,7 +1493,7 @@
       "investment",
       "M",
       "look",
-      1048,
+      999,
       {
         "to": "G",
         "manner": "turn",
@@ -1443,7 +1504,7 @@
       "tap",
       "M",
       "look",
-      1062,
+      1013,
       {
         "to": [
           -5,
@@ -1456,7 +1517,7 @@
       "pleased",
       "M",
       "look",
-      1098,
+      1049,
       {
         "to": "G",
         "manner": "turn",
@@ -1467,7 +1528,7 @@
       "success",
       "M",
       "feel",
-      1083,
+      1034,
       {
         "mood": "proud",
         "strength": 0.79
@@ -1477,7 +1538,7 @@
       "remember",
       "G",
       "look",
-      1106,
+      1057,
       {
         "to": [
           -54,
@@ -1490,7 +1551,7 @@
       "nothing",
       "G",
       "feel",
-      1134,
+      1085,
       {
         "mood": "neutral",
         "strength": 1,
@@ -1501,7 +1562,7 @@
       "stare",
       "G",
       "look",
-      1136,
+      1087,
       {
         "to": [
           -9,
@@ -1515,7 +1576,7 @@
       "getup",
       "M",
       "look",
-      1183,
+      1134,
       {
         "to": [
           -20,
@@ -1528,7 +1589,7 @@
       "rises",
       "M",
       "place",
-      1220,
+      1171,
       {
         "stand": true,
         "over": 28
@@ -1538,7 +1599,7 @@
       "mark",
       "M",
       "place",
-      1221,
+      1172,
       {
         "stand": [
           -1.42,
@@ -1551,7 +1612,7 @@
       "brass",
       "M",
       "look",
-      1221,
+      1172,
       {
         "to": [
           2,
@@ -1565,7 +1626,7 @@
       "behind",
       "G",
       "place",
-      1221,
+      1172,
       {
         "stand": [
           -1.684,
@@ -1578,7 +1639,7 @@
       "target",
       "G",
       "look",
-      1221,
+      1172,
       {
         "to": [
           16,
@@ -1592,7 +1653,7 @@
       "returning",
       "M",
       "place",
-      1282,
+      1233,
       {
         "stand": [
           0.032,
@@ -1605,7 +1666,7 @@
       "beside",
       "G",
       "place",
-      1282,
+      1233,
       {
         "stand": [
           0.777,
@@ -1618,7 +1679,7 @@
       "partnerclose",
       "M",
       "look",
-      1282,
+      1233,
       {
         "to": "G",
         "manner": "turn",
@@ -1630,7 +1691,7 @@
       "manager",
       "G",
       "look",
-      1282,
+      1233,
       {
         "to": "M",
         "manner": "turn",
@@ -1642,17 +1703,31 @@
       "pride",
       "M",
       "feel",
-      1292,
+      1243,
       {
-        "mood": "proud",
-        "strength": 0.99
+        "mood": "neutral",
+        "strength": 0.97,
+        "life": 0.25
+      }
+    ],
+    [
+      "tools",
+      "M",
+      "look",
+      1325,
+      {
+        "to": [
+          -2,
+          -34
+        ],
+        "manner": "turn"
       }
     ],
     [
       "emphasis",
       "M",
       "nod",
-      1366,
+      1334,
       {
         "strength": 0.6
       }
@@ -2060,37 +2135,29 @@
     }
   },
   "moments": {
-    "bang": 1250,
-    "ding": 1251,
+    "bang": 1201,
+    "ding": 1202,
     "shut": 1560,
     "burst": 1620,
     "grip": 1706,
     "lift": 1739
   },
   "subtitles": {
-    "job": [
-      "The Director made me your cornerman.",
-      "Then he apologized."
+    "sides": [
+      "Every 4 years, Gus.",
+      "Us against the Russians."
     ],
-    "games": [
-      "Every 4 years.",
-      "Every spy agency in the world."
+    "car": [
+      "Good luck.",
+      "I'll be in the car."
     ],
-    "you": [
-      "I don't, Gus.",
-      "You do."
+    "corner": [
+      "You're my cornerman.",
+      "You're coming in."
     ],
-    "rule": [
-      "You're coming in.",
-      "First cornerman out that door loses."
-    ],
-    "rival": [
-      "That's your opponent.",
-      "He's trained his whole life for this."
-    ],
-    "share": [
-      "I do the gooning.",
-      "You stop the war."
+    "generals": [
+      "The generals have missiles.",
+      "The generals have plans."
     ]
   }
 }

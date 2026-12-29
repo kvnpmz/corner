@@ -2,9 +2,10 @@
 from characters import ringside
 CAST = dict.fromkeys("ARD",ringside)
 
-SILENCE=[('dialogue','line.share.end',None)]
+SILENCE=[('dialogue','line.hands.end',None)]
 LANDS=[('foley','moment.bang'),('foley','moment.burst')]
 HIDDEN={
+ 'hands':'Looking down over the championship belt at both open palms.',
  'return':'Insert of the pail landing on the hood, no face in shot.',
  'dip':'Follow the hand in the bucket.',
  'label':'A full-frame insert to read LOTION.',
@@ -29,8 +30,8 @@ def landmarks(k,f,p):
     return screening.landmarks(dict(A='G',R='G',D='M').get(k,k),f,p)
 
 PRINCIPAL={'verdict':'G'}
-MATCH=[0,77,312,336,403,432,548,692,827,873,946,960,1088,1130,1190,1249,
-       1250,1254,1278,1350,1409,1424,1466,1504,1559,1560,1619,1620,1643,1657,1706,1726,1739,1769]
+MATCH=[0,77,166,312,336,403,432,548,615,651,692,757,824,897,911,1039,1081,1141,1200,
+       1201,1205,1229,1350,1409,1424,1451,1466,1504,1559,1560,1619,1620,1643,1657,1706,1726,1739,1769]
 
 def check(play):
     """Single shot with no one downrange. Both doors and both cuffs on the same clock."""
@@ -46,11 +47,24 @@ def check(play):
     named=[r for r in play.events if 'goon' in r['text'].lower()]
     assert named[0]==gus[2] and named[0]['text']=="It's a gooning contest."
     assert when('shot.label.end')<named[0]['start']
-    assert play.events[-1]==named[-1] and play.events[-1]['speaker']=='M'
-    assert play.events[-1]['text']=='I do the gooning. You stop the war.'
-    assert when('line.partners.end')+12<=when('line.share.start')
-    assert when('line.share.end')<when('shot.march.start')
+    assert [r['id'] for r in play.events]==[
+        'stakes','sides','quick','cold','bottle','nuclear','win','rule','car','corner',
+        'days','rival','lifetime','minutes','years','training','generals','hands']
+    assert play.events[0]['text']=="So tonight's fight decides if we go to war?"
+    assert set(play.cut[0]['visible'])=={'M','G'}
+    assert set(play.cut[166]['visible'])=={'D','R'}
+    assert play.events[7]['text']=='First man out of that room loses.'
+    assert when('shot.rule.start')<=when('line.rule.start')<when('line.rule.end')<=when('shot.rule.end')
+    assert all(r['speaker']=='M' for r in play.events[-2:])
+    assert play.events[-2]['text']=='The generals have missiles. The generals have plans.'
+    assert play.events[-1]['text']=='I keep the peace with my own 2 hands.'
+    assert when('shot.stow.end')<=when('line.generals.start')
+    assert when('line.generals.end')<when('line.hands.start')
+    assert when('shot.hands.start')<=when('word.hands.own')<when('shot.hands.end')
+    assert when('line.hands.end')<when('shot.march.start')
     assert when('shot.dmitri.start')<=when('line.days.start')<when('shot.dmitri.end')
+    assert when('shot.ringside.start')<=when('line.rival.start')<when('line.rival.end')<=when('line.lifetime.start')
+    assert when('line.lifetime.start')-when('line.rival.start')>=30
     assert 'Dmitri' in next(row['text'] for row in play.events if row['id']=='days')
     for f in [326,348,429,454]:
         o,r=b.prop('cream',f)
@@ -59,7 +73,7 @@ def check(play):
             tip=(hands.grip(p,'R',[i])-o)@r
             assert tip[1]<.098,(f,'keep fingers off the word',i,tip)
     assert b.BANG==when('moment.bang')==when('moment.ding')-1
-    assert when('shot.stow.end')>1280
+    assert when('shot.stow.end')>1231
     for f in range(b.BANG-4,b.BANG+1):
         assert set(play.cut[f]['visible'])=={'M','G'}
         o,r=b.barrel(f)
@@ -77,7 +91,7 @@ def check(play):
     for f in [*range(1381,1442),*range(1511,1560),*range(1620,1649)]:
         eye=play.lenses[f][0]
         assert eye[0]>4 and 0<eye[2]<1.6 and 0<=pit.angle(f)<=90
-    assert play.cut[948]['visible']==['R'] and 'R' in play.cut[1422]['visible']
+    assert play.cut[899]['visible']==['R'] and 'R' in play.cut[1422]['visible']
     assert all(play.cut[f]['visible']==['R'] for f in range(burst,1687))
     assert play.pose('R',1686)['P']['root'][2]>6
     assert all(set(play.cut[f]['visible'])=={'A','G'} for f in range(1687,play.N))

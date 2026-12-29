@@ -8,7 +8,7 @@ GAIN=.92
 
 
 def levels(event):
-    return dict(db=-17.16 if event['id'] in ('bottle','partners','share','days') else -17.49,
+    return dict(db=-17.16 if event['id'] in ('bottle','generals','hands','days') else -17.49,
                 pan=-.047 if event['speaker']=='M' else .047)
 
 
@@ -18,8 +18,8 @@ def design(s):
     s.fx('traffic',db=-52.0)
     # The same record is running even when we can only hear the fans.
     s.radio('audio/music/skyline_car.mp3',start=3.60,db=-33.2,heard='near',under=.62,
-        then=[(283,'muffled',-38,21),(459,'near',-32,16),(807,'distant',-36,14),
-              (1001,'near',-32,8),(1121,'distant',-42,10),(1279,'near',-36,6),
+        then=[(283,'muffled',-38,21),(459,'near',-32,16),(597,'distant',-36,12),
+              (952,'near',-32,8),(1072,'distant',-42,10),(1230,'near',-36,6),
               (1379,'near',-31,12),(1540,'distant',-68,19),(1620,'full',-24.85,3)],
         pan=-.053,fade=.033)
 
@@ -35,22 +35,22 @@ def design(s):
         r=sound.air(rng,len(t),86,277)*np.exp(-41*t)
         r+=.37*sound.air(rng,len(t),586,1890)*np.exp(-36*t)
         s.add('foley',r,frame=f,db=db,pan=pan,fade=.003)
-    for f in (6,50,176,212,294,469,527,790,853,887,915,945,1115,1204,1227,1260):
+    for f in (6,50,176,212,294,469,527,588,804,838,866,896,1066,1155,1178,1211,1329):
         s.fx('cloth',f,seconds=.37,db=-39)
     for f in (22,290,310,499,548):
         ring(f,463,-38 if f!=548 else -32,.066,.8,.22)
-    for f in (315,502,549,1088,1101):
+    for f in (315,502,549,1039,1052):
         s.fx('knock',f,seconds=.19,db=-31,pan=-.18)
-    s.fx('click',938,db=-33)
-    s.fx('click',979,db=-35)
-    foot(1217,-32,-.06)
-    s.fx('latch',1222,db=-32)
+    s.fx('click',889,db=-33)
+    s.fx('click',930,db=-35)
+    foot(1168,-32,-.06)
+    s.fx('latch',1173,db=-32)
     bang=sound.raw(marv_pistol.SOUND)[31*sound.spf:47*sound.spf]
     s.add('foley',bang,frame=BANG,db=-26,fade=.0004)
     s.add('atmosphere',sound.filt(bang,[148,2100]),frame=BANG+3,db=-36.4,fade=.0015)
     ring(BANG+1,827,-28.7,.32,.2,.15)
     ring(BANG+1,1229,-33,.26,0,.12)
-    s.fx('latch',1279,db=-32)
+    s.fx('latch',1230,db=-32)
     for f in (1382,1559,1620):
         s.fx('latch',f,db=-26.5)
         ring(f,208,-32,.081,1.2)

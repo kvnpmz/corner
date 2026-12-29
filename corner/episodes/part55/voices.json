@@ -1,25 +1,34 @@
 {
   "voices": {},
   "lines": {
-    "job": {
-      "at": 3,
-      "direction": "Professional. The apology is the baffling part.",
-      "reads": [
-        "The Director made me your cornerman. Then he apologized.",
-        "The director made me your corner man. Then he apologized."
-      ],
-      "pick": 0,
-      "why": "Shortest pause before the apology. Fits one concerned look at the belt."
-    },
     "stakes": {
-      "direction": "This is why he apologized.",
+      "at": 3,
+      "direction": "Checking that he's understood what rides on this fight.",
       "reads": [
-        "If we lose, we go to war.",
-        "If we lose... we go to war."
+        "So tonight's fight decides if we go to war?",
+        "So, tonight's fight decides if we go to war?"
       ],
-      "at": 138,
       "pick": 0,
-      "why": "Lose lands without the long hole before the consequence."
+      "why": "Right into tonight, without the long wait after So."
+    },
+    "sides": {
+      "direction": "An ordinary fixture in his calendar.",
+      "reads": [
+        "Every four years, Gus. Us against the Russians.",
+        "Every four years Gus. Us against the Russians.",
+        "Every four years, Gus, us against the Russians.",
+        {
+          "delivery": "Every four years, Gus. Us against the Russians.",
+          "tag": "sides-0",
+          "shorten": [
+            43,
+            61
+          ]
+        }
+      ],
+      "at": 96,
+      "pick": 3,
+      "why": "Clear space between Gus and us. Kept the break and trimmed 18 silent frames for the reverse shot."
     },
     "quick": {
       "direction": "Practical instruction, all business.",
@@ -52,58 +61,59 @@
       "pick": 0,
       "why": "One breath from the discovery to contest. The listener got it on each pass."
     },
-    "games": {
-      "direction": "Quiet prestige.",
+    "nuclear": {
+      "direction": "Dry, return the question to him.",
       "reads": [
-        "Every four years. Every spy agency in the world.",
-        "Every four years. Every spy agency in the world.",
-        "Every four years, every spy agency in the world."
+        "You'd prefer a nuclear one?",
+        "You'd prefer a nuclear one.",
+        "You prefer a nuclear one?",
+        "You prefer a nuclear one."
       ],
       "at": 467,
       "pick": 2,
-      "why": "The two lists have a beat between them, no long wait."
+      "why": "A quick dry question. Both comparisons heard the rise on one."
     },
     "win": {
-      "direction": "Has a technical objection.",
+      "direction": "A technical objection.",
       "reads": [
-        "If nobody finishes, how do you win?",
-        "If nobody finishes... how do you win?"
+        "If nobody finishes, who wins?",
+        "If nobody finishes... who wins?"
       ],
-      "at": 557,
+      "at": 515,
       "pick": 0,
-      "why": "Just time for him to turn before the second half."
-    },
-    "you": {
-      "direction": "Sincere and proud, land on you.",
-      "reads": [
-        "I don't, Gus. You do.",
-        "I don't Gus. You do.",
-        "I don't, Gus. You do."
-      ],
-      "at": 650,
-      "pick": 0,
-      "why": "Low on Gus and breaks cleanly before you."
-    },
-    "car": {
-      "direction": "A glimmer of hope.",
-      "reads": [
-        "Can I win from the car?",
-        "Can I win, from the car?"
-      ],
-      "at": 709,
-      "pick": 0,
-      "why": "Little rise, a real question and not a protest."
+      "why": "The listener gets who wins, with just enough time for Gus to turn from the hood."
     },
     "rule": {
-      "direction": "Give the rule its own breath.",
+      "direction": "Give loses the weight of a decision.",
       "reads": [
-        "You're coming in. First cornerman out that door loses.",
-        "You're coming in. First corner man out that door loses.",
-        "You're coming in. First cornerman out that door, loses."
+        "First man out of that room loses.",
+        "First man out of that room, loses.",
+        "First man out of that room loses."
       ],
-      "at": 771,
-      "pick": 1,
-      "why": "Gives corner and man time and the rule is clear."
+      "at": 610,
+      "pick": 0,
+      "why": "Clear one-breath rule. Both takes had the same emphasis on loses, this one ends before the cut to Gus."
+    },
+    "car": {
+      "direction": "A polite retreat, as if offering to get the engine started.",
+      "reads": [
+        "Good luck. I'll be in the car.",
+        "Good luck, I'll be in the car."
+      ],
+      "at": 669,
+      "pick": 0,
+      "why": "The break after good luck lets his eyes find the passenger seat."
+    },
+    "corner": {
+      "direction": "Calm correction. He counts on Gus.",
+      "reads": [
+        "You're my cornerman. You're coming in.",
+        "You're my corner man. You're coming in.",
+        "You're my cornerman, you're coming in."
+      ],
+      "at": 748,
+      "pick": 0,
+      "why": "Both sentences are clear, with cornerman as a single word."
     },
     "days": {
       "direction": "Fondly, like an old fishing buddy.",
@@ -112,19 +122,29 @@
         "Dimitri and I can go for days.",
         "D'mitri and I can go for days."
       ],
-      "at": 864,
+      "at": 815,
       "pick": 0,
       "why": "Shorter name lands on the wave. Clear in blind listening."
     },
     "rival": {
-      "direction": "Respect. A pro sizing up another pro.",
+      "direction": "Name the man with the red towel, quietly.",
       "reads": [
-        "That's your opponent. He's trained his whole life for this.",
-        "That's your opponent. He's trained his whole life for this."
+        "That's his cornerman.",
+        "That's his corner man."
       ],
-      "at": 936,
+      "at": 877,
       "pick": 0,
-      "why": "No break between opponent and the evidence."
+      "why": "The single word is clear. A whole second to see the red towel as he names the man."
+    },
+    "lifetime": {
+      "direction": "Respect, a pro sizing up another pro.",
+      "reads": [
+        "He's trained his whole life for this.",
+        "He's trained his whole life, for this."
+      ],
+      "at": 912,
+      "pick": 0,
+      "why": "Quiet and continuous, leaving room for Gus to count his minutes."
     },
     "minutes": {
       "direction": "Flat statement of fact.",
@@ -133,7 +153,7 @@
         "I've had two minutes.",
         "I've had... two minutes."
       ],
-      "at": 1010,
+      "at": 961,
       "pick": 0,
       "why": "Flat delivery, no hesitation before two."
     },
@@ -144,7 +164,7 @@
         "You've had eleven years in this car with me.",
         "You've had eleven years, in this car with me."
       ],
-      "at": 1073,
+      "at": 1024,
       "pick": 2,
       "why": "The beat after years allows his hand to land on the car."
     },
@@ -154,31 +174,39 @@
         "That was training?",
         "That was... training?"
       ],
-      "at": 1160,
+      "at": 1111,
       "pick": 0,
       "why": "Brief lift in pitch after the silent stare, without another long gap."
     },
-    "partners": {
-      "direction": "Genuine, lightly stress for.",
+    "generals": {
+      "direction": "Report the inventory. Both items equally ordinary. Land low on plans.",
       "reads": [
-        "What are partners for?",
-        "What are partners for."
+        "The generals have missiles. The generals have plans.",
+        "The generals have missiles, the generals have plans.",
+        "The generals have missiles. The generals have plans.",
+        {
+          "delivery": "The generals have missiles. The generals have plans.",
+          "tag": "generals-0",
+          "shorten": [
+            36,
+            53
+          ]
+        }
       ],
-      "at": 1287,
-      "pick": 1,
-      "why": "Low last syllable on for. The pause comes afterwards."
+      "at": 1237,
+      "pick": 3,
+      "why": "Low list with a short break between the two facts. The faster version ran them together. Both ending consonants are audible."
     },
-    "share": {
-      "direction": "Credit where it's due, two beats, finish low.",
+    "hands": {
+      "direction": "Stating his job in one breath. Dry, end low on hands.",
       "reads": [
-        "I do the gooning. You stop the war.",
-        "I do the gooning. You stop the war.",
-        "I do the gooning, you stop the war.",
-        "I do the gooning. You stop the war."
+        "I keep the peace with my own two hands.",
+        "I keep the peace, with my own two hands.",
+        "I keep the peace with my own two hands."
       ],
-      "at": 1330,
+      "at": 1318,
       "pick": 0,
-      "why": "The full noun survived transcription and the listener heard both phrases. The comma take lost the noun."
+      "why": "One breath. His open palms can carry the last three words without a wait after peace."
     }
   }
 }

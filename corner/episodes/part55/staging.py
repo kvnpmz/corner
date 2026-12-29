@@ -31,6 +31,10 @@ def towel(m,p,red=False):
             band(2,4,base)
             band(3,5,light)
             band(4,None,base)
+            if s<0:
+                # Small stitched flag follows the fall of the near end of the towel.
+                with m.at([x+off+.005,-.152,.227],rx(-8)):
+                    lettering.hang(m,'RUSSIApatch' if red else 'USApatch',.115,.074,spec=61)
             m.tube([[x+off,.046,.033],[x+off,.016,-.077],[x+off,-.18,-.105],[x+off,-.34,-.099]],.059*show,base,'cloth',8,.65,62)
         if pull:
             m.tube([[-.155,.05,.036],[-.12,.061,-.073],[0,.068,-.108],[.126,.061,-.069],[.159,.05,.038]],.058*pull,base,'cloth',11,.6,62)
@@ -38,7 +42,7 @@ def towel(m,p,red=False):
 
 def belt(m,p):
     with m.at(p['S'],p['C']):
-        with m.at([-.165,0,0],rz(-6)):
+        with m.at([-.165,0,0],rz(10 if 1233<=p['frame']<1381 else -6)):
             m.lathe([0,0,0],[(-.54,.076,.02,0,.216),(-.51,.083,.023,0,.214),(-.34,.086,.022,0,.209),
                 (-.12,.092,.021,0,.182),(.002,.092,.032,0,.141),(.037,.092,.071,0,.064),(.054,.074,.057,0,.01),(.06,0,0,0,.01)],'462021','elm',12,.65,62,power=.37)
             m.tube([[0,.025,.102],[0,.023,-.05],[0,-.147,-.112],[0,-.36,-.12]],.068,'39212a','elm',8,.6,62)
@@ -74,7 +78,7 @@ def cream(m,f):
 
 
 def maps():
-    return dict(level=lettering.sign("B9",272,244,"25394b","f8d48b",border="f8d48b").grain(14),
+    return dict(**pit.insignia(),level=lettering.sign("B9",272,244,"25394b","f8d48b",border="f8d48b").grain(14),
                 round=lettering.sign("ROUND  1",450,106,"231d25","ffdc83",border="f1af53").grain(3),
                 lotion=lettering.sign('LOTION',390,132,'fff5dc','073b38').grain(4),
                 globe=lettering.sign('1',126,126,'f8b839','3a1921',serif=True).grain(8))
@@ -92,7 +96,7 @@ def pose(k,f):
 
 def extra(f):
     place=play.cut[f]['set']
-    if place=='visitors' and f>=919:
+    if place=='visitors' and f>=870:
         for a in [[-.744,0,.25],[.723,0,.328],[0,0,0],[-.34,0,.44]]:
             yield studio.shadow(a,(.29,.226),.65)
     if place=='ramp':
@@ -121,16 +125,16 @@ def moving(m,f):
     if place=='row':extras.line(m,f)
     if place=='ramp':extras.chase(m,f)
     if place=='door' and f>=1687:extras.cheer(m,f)
-    if place=='visitors' and f>=919:
+    if place=='visitors' and f>=870:
         extras.exam(m,f)
         with m.at([-.34,0,.44]): pail(m,f,True)
 
-PROPS=dict(bucket=pail,cream=cream,gun=marv_pistol.prop(1250,flash=1.68))
+PROPS=dict(bucket=pail,cream=cream,gun=marv_pistol.prop(b.BANG,flash=1.68))
 light=dict(studio.LIGHTS['inside'],cool=(.55,.59,.72),warm=(.73,.57,.36),sun=(-.54,.78,.65),
            haze=(.21,.31,.42,.78),far=(3.,13.))
 def lights(f):
-    return dict(lamp=(e(f,949,957)-e(f,976,991)),hit=float(f==1250),stamp=e(f,526,548),
-                pat=e(f,1073,1082)*(1-e(f,1105,1114))*(.27+.61*(pulse(f,1088,3.4)+pulse(f,1101,3.6))))
+    return dict(lamp=(e(f,900,908)-e(f,927,942)),hit=float(f==b.BANG),stamp=e(f,526,548),
+                pat=e(f,1024,1033)*(1-e(f,1056,1065))*(.27+.61*(pulse(f,1039,3.4)+pulse(f,1052,3.6))))
 
 
 stage,prepare,draw=studio.scene({k:lambda k=k:pit.garage(k) for k in ('bay','visitors','door','lane','row','ramp')},

@@ -129,8 +129,8 @@ def exam(m,f):
     p=play.pose('R',f)
     h=p['H']
     # Light sweeps over the pupils. It stays outside the far eyeline.
-    shift=e(f,925,949)-e(f,976,995)
-    blink=pulse(f,950,11)
+    shift=e(f,876,900)-e(f,927,946)
+    blink=pulse(f,901,11)
     lamp=h+[.27-.105*shift,-.037+.046*shift,.236]
     wrist=p['P']['wrist.R']
     for i,s in enumerate((-1,1)):
