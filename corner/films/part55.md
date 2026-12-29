@@ -1,4 +1,10 @@
 # Part 55 • The Corner • Cornerman
+Master • films/part55.mp4
+SHA-256 • cde8cdb20d6ab347bd13c61e85e14b8e2c93034b222a08ce22de47d55c246cb5
+Source commit • e000e3f171d961ab3787df8a32b99efb51083cf1
+Script • ../archive/corner/part55/SCRIPT.md
+Frames • 1770 at 30 fps
+Duration • 0:59.000
 Story • Every 4 years the US and Russia settle the question of war behind a steel door. Gus thinks he’s in the corner of a prizefighter until he looks in his bucket. The first man out loses for his side. Marv calls their 11 years in the coupe Gus’s training.
 Cast • Gus (G, Pocket javert) and Marv (M, Pocket marv). Dmitri (D), his cornerman (R), the silver-moustached agent (A), the other agents and four doctors are silent.
 Wardrobe • Black NO PLANS TODAY shirt, earpiece and gold belt for Marv. White NO PLANS TODAY shirt and blue towel for Gus. Dmitri wears a burgundy robe and slippers. His cornerman wears a red towel. The towels carry flag patches.

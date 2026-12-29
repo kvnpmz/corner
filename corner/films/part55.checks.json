@@ -1,0 +1,402 @@
+{
+  "approval": {
+    "approved_sha256": "cde8cdb20d6ab347bd13c61e85e14b8e2c93034b222a08ce22de47d55c246cb5",
+    "candidate_sha256": "cde8cdb20d6ab347bd13c61e85e14b8e2c93034b222a08ce22de47d55c246cb5",
+    "candidate_sidecar_sha256": "040a87f9a4d644d3da286e78ce02906b0ea8637f7bec1afe878807fc2d95a124",
+    "commit": "e000e3f171d961ab3787df8a32b99efb51083cf1",
+    "episode": 55
+  },
+  "checks": {
+    "across_cuts": [
+      "stakes",
+      "sides",
+      "quick",
+      "win",
+      "car",
+      "days",
+      "rival",
+      "lifetime",
+      "years",
+      "generals",
+      "hands"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 260856,
+    "brightest": 321,
+    "bytes": 19376887,
+    "camera_frames": 1770,
+    "cast": {
+      "G": "javert",
+      "M": "marv"
+    },
+    "darkest": 1216,
+    "decoded_samples_including_padding": 2832384,
+    "duplicate_frames": [
+      629,
+      633,
+      634,
+      637,
+      638,
+      642,
+      660,
+      661,
+      662,
+      663,
+      665,
+      666,
+      713,
+      714,
+      717,
+      718,
+      719,
+      720,
+      721,
+      722,
+      724,
+      725,
+      726,
+      727,
+      729,
+      730,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      741,
+      742,
+      743,
+      744,
+      1082,
+      1083,
+      1086,
+      1087,
+      1089,
+      1090,
+      1091,
+      1584,
+      1588,
+      1589,
+      1592,
+      1593,
+      1596,
+      1597,
+      1604,
+      1605,
+      1608,
+      1609,
+      1611,
+      1612,
+      1613,
+      1615,
+      1616,
+      1617,
+      1618,
+      1619
+    ],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 59.0,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part55.mp4",
+    "frames": 1770,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.6,
+    "intentional_holds": [
+      {
+        "end": 667,
+        "shot": "rule",
+        "start": 607,
+        "why": "One look at the only exit for the full rule, through the word loses."
+      },
+      {
+        "end": 745,
+        "shot": "leather",
+        "start": 707,
+        "why": "Stay on the passenger seat until Gus has finished his getaway plan."
+      },
+      {
+        "end": 1092,
+        "shot": "eleven",
+        "start": 1060,
+        "why": "Repeat the locked view of the empty passenger seat on 11 years, then cut to Gus as still as the seat."
+      },
+      {
+        "end": 1620,
+        "shot": "seal",
+        "start": 1560,
+        "why": "For two seconds the entire garage is listening for the first man out."
+      }
+    ],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.10667,
+      0.31667,
+      3.33
+    ],
+    "min_std_any_frame": 20.519024889578997,
+    "mix_samples_per_channel": 2832000,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        0,
+        3
+      ],
+      [
+        91,
+        96
+      ],
+      [
+        183,
+        189
+      ],
+      [
+        255,
+        262
+      ],
+      [
+        310,
+        409
+      ],
+      [
+        458,
+        467
+      ],
+      [
+        501,
+        515
+      ],
+      [
+        601,
+        610
+      ],
+      [
+        660,
+        669
+      ],
+      [
+        742,
+        748
+      ],
+      [
+        795,
+        815
+      ],
+      [
+        867,
+        877
+      ],
+      [
+        909,
+        912
+      ],
+      [
+        955,
+        961
+      ],
+      [
+        1004,
+        1024
+      ],
+      [
+        1087,
+        1111
+      ],
+      [
+        1146,
+        1237
+      ],
+      [
+        1312,
+        1318
+      ],
+      [
+        1375,
+        1770
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          1621,
+          20.519102523764897
+        ],
+        [
+          335,
+          69.76764600619643
+        ]
+      ],
+      "mean": [
+        [
+          1217,
+          46.24607638888889
+        ],
+        [
+          321,
+          129.92706684753938
+        ]
+      ],
+      "motion": [
+        [
+          610,
+          0.0
+        ],
+        [
+          882,
+          20.600797518830305
+        ]
+      ],
+      "near_black": [
+        [
+          52,
+          0.0
+        ],
+        [
+          1057,
+          0.017453488810898525
+        ]
+      ],
+      "near_white": [
+        [
+          94,
+          0.0
+        ],
+        [
+          348,
+          0.11890625
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "sides",
+      "win",
+      "rule",
+      "car",
+      "days",
+      "rival",
+      "lifetime",
+      "years"
+    ],
+    "onscreen_curves": [
+      "M",
+      "G",
+      "A",
+      "R",
+      "D"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "cde8cdb20d6ab347bd13c61e85e14b8e2c93034b222a08ce22de47d55c246cb5",
+    "shots": 46,
+    "silent_shots": [
+      "dip",
+      "label",
+      "help",
+      "ceiling",
+      "slippers",
+      "stand",
+      "ready",
+      "bell",
+      "stow",
+      "march",
+      "salute",
+      "blue",
+      "last",
+      "seal",
+      "burst",
+      "flight",
+      "decision",
+      "verdict"
+    ],
+    "status": "pass",
+    "still_ranges": [
+      [
+        607,
+        667
+      ],
+      [
+        707,
+        745
+      ],
+      [
+        1060,
+        1092
+      ],
+      [
+        1530,
+        1541
+      ],
+      [
+        1563,
+        1620
+      ]
+    ],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.9999160272156665,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 836224
+      },
+      {
+        "correlation": 0.999546528237485,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1640341
+      },
+      {
+        "correlation": 0.9996514824141558,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 2132458
+      }
+    ],
+    "track_seconds": {
+      "audio": 59.0,
+      "file": 59.0,
+      "video": 59.0
+    },
+    "true_peak_dBTP": -3.1,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 6.7,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 18,
+    "zero_motion_noncut_frames": 100
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 55,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 55,
+  "manifest_sha256": "982d97bd7fad4c02fdb1d5130a0d60a858888fd24d3eac6d091b0ad66cb2c5ba",
+  "render": {
+    "frames": 1770,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "cde8cdb20d6ab347bd13c61e85e14b8e2c93034b222a08ce22de47d55c246cb5",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-29T01:47:13Z",
+    "checks": 11,
+    "master_sha256": "cde8cdb20d6ab347bd13c61e85e14b8e2c93034b222a08ce22de47d55c246cb5",
+    "status": "ok"
+  }
+}
