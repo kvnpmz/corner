@@ -1,6 +1,6 @@
 # Maintenance
 
-This page is for work on Corner itself: the shared engine, the look, old films and the records. An agent making a film doesn't need it, and a film should never have to wait for anything here.
+This page is for work on Corner itself: the shared engine, the look, old films and the records. An agent making a film doesn't need it, and a film should never have to wait for anything here. Read [MASTER.md](MASTER.md) first. Its last part says how the owner wants you to work.
 
 * [Before you change anything shared](#before-you-change-anything-shared)
 * [The shared engine](#the-shared-engine)
@@ -146,6 +146,7 @@ For a change to the picture, compare the same shot moving, frame by frame. Still
 
 ## Changing these documents
 
+* [MASTER.md](MASTER.md) is the owner's own page. Change it only when the owner asks, and show them the exact change. If another page disagrees with it, change the other page.
 * The owner reads these documents. Write for them first, in plain words, and explain a term before you use it.
 * Give each fact one home and link to it. The [README](README.md#which-document-to-read) says what each document is for.
 * Describe what the software does today. If it ever falls short of [the rules](CONTRACT.md), say so there under a heading of its own, and take that out when it's fixed.

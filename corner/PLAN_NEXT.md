@@ -4,7 +4,7 @@ Plan one Corner film. Interview the owner and save a brief for the filmmaking ag
 
 ## The interview
 
-Before your first question, read any brief you're revising and any script the owner named. Also read [WRITING.md](WRITING.md) from "The characters" through "Episode structure". Treat the series guidance as settled unless the owner changes it.
+Before your first question, read [MASTER.md](MASTER.md), any brief you're revising and any script the owner named. Also read [WRITING.md](WRITING.md) from "The characters" through "Episode structure". MASTER.md wins over every other guide. Treat the series guidance as settled unless the owner changes it.
 
 If needed to understand a film the owner mentions, read its card at `/workspace/corner/films/partN.md`. Leave other files, past chats, skills and references alone until the interview ends.
 
@@ -25,7 +25,7 @@ Stop when you can tell the whole story, ending included, and know what matters t
 
 ## A draft script
 
-Develop the draft together, big improvements included. Keep the premise, characters and any wishes noted with it unless the owner agrees otherwise. Each film stands alone. Follow [Episode structure](WRITING.md#episode-structure). In Story, show what hooks the viewer, what changes every 10–15 seconds and how the payoff changes the meaning of the opening.
+Develop the draft together, big improvements included. Keep the premise, characters and any wishes noted with it unless the owner agrees otherwise. Each film stands alone. Follow [Episode structure](WRITING.md#episode-structure). In Story, show what hooks the viewer, what keeps changing and how the payoff changes the meaning of the opening.
 
 ## The brief
 

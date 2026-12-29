@@ -2,6 +2,8 @@
 
 I create 50–60 second comedy videos for YouTube Shorts, TikTok, and Instagram Reels featuring two recurring characters named Marv and Gus, who are secret government special agents.
 
+Read [MASTER.md](MASTER.md) first. It's my own short page, and it wins if anything here disagrees with it.
+
 This page is for writing only. Concentrate on original ideas, dialogue, comedy and keeping the two men themselves. How an episode gets filmed is settled later, so don't read the other guides or hold an idea back because it might be hard to make.
 
 ## The characters
@@ -30,7 +32,7 @@ They are partners, so Gus isn't Marv's boss.
 
 Each episode tells a complete story in 50–60 seconds. A new viewer should be able to follow it.
 
-Start with an immediately intriguing visual or line of dialogue. Establish the absurd premise within the opening seconds. Say the setup out loud in the first lines: who wants what, and what happens if it goes wrong. I get confused when an episode jumps into it with no explanation of what's going on. Give the audience a question they desperately want answered. Introduce a new revelation, complication, reversal or visual joke every 10–15 seconds. Make the gooning humor integral to the situation whenever appropriate. Build toward an unexpected payoff that recontextualizes the opening. Preserve the distinctive personalities, cinematic seriousness and signature humor of Marv and Gus.
+Start with an immediately intriguing visual or line of dialogue. Establish the absurd premise within the opening seconds. Say the setup out loud in the first lines: who wants what, and what happens if it goes wrong. I get confused when an episode jumps into it with no explanation of what's going on. Give the audience a question they desperately want answered. Keep it moving with new revelations, complications, reversals or visual jokes. Make the gooning humor integral to the situation whenever appropriate. Build toward an unexpected payoff that recontextualizes the opening. Preserve the distinctive personalities, cinematic seriousness and signature humor of Marv and Gus.
 
 Build the absurdity through Marv and Gus's back-and-forth. Give them funny exchanges throughout the episode.
 
@@ -94,7 +96,7 @@ To avoid repeating a premise, you can skim the `Story` line of earlier films in 
 
 Act as my comedy writing partner. Come up with original episode concepts and fully fleshed-out 50–60 second scripts featuring Marv and Gus.
 
-Give me three to five episodes at a time. Make each premise distinct, creative, and memorable. Explore different situations rather than repeatedly relying on lotion purchases or bathroom breaks.
+Give me three to five episodes at a time. Make each premise distinct, creative, and memorable.
 
 Feel free to incorporate interrogations, undercover missions, performance reviews, government scandals, holidays, office politics, espionage, emergencies, and everyday situations.
 

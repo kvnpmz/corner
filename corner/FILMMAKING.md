@@ -6,7 +6,7 @@ Almost everything here is advice. The few things that must always hold are in [t
 
 The examples come from finished episodes. Each one shows what solved a problem once, so borrow the thinking and leave the recipe. They are "Four Stars" (Part 17), "Hard Boiled" (18), "Cover Me" (19), "Standing Anywhere" (20), "Wait for the Flush" (21), "Use the Voice" (22), "Keep Your Distance" (23), "The Drop" (24) and "Feel the Burn" (25).
 
-When instructions disagree, the owner's latest message comes first, then the episode's brief, then the rules, then this guide.
+When instructions disagree, the owner's latest message comes first, then [MASTER.md](MASTER.md), then the episode's brief, then the rules, then this guide.
 
 **Contents** · [What a Corner film is](#what-a-corner-film-is) · [Story](#find-the-film-before-you-build-it) · [Staging](#decide-what-the-audience-looks-at) · [Camera](#use-the-camera-with-a-reason) · [Acting](#acting) · [Movement](#movement-weight-and-physical-comedy) · [Voices](#lines-and-voices) · [Sound](#music-effects-and-silence) · [Editing](#cutting-and-pace) · [Subtitles](#subtitles) · [The look](#the-look) · [How to work](#how-to-work-on-a-film) · [Judging it](#judge-your-own-film) · [The owner's notes](#work-from-the-owners-notes)
 
@@ -16,14 +16,14 @@ Tell one complete comic story for a phone held upright. It has to make sense to 
 
 Two people carry the series.
 
-* **Marv** is proud, careful with money, and treats every small problem as an operation. He tends to talk himself into the trouble.
+* **Marv** is the ridiculous, shameless, overly confident agent who is obsessed with gooning. He treats his absurd behavior as completely reasonable, constantly finds ways to justify it, and delivers ridiculous statements with a straight face.
 * **Gus** is calm, sees everything and says little. He often has the line that undoes Marv, and he never behaves as if he has said something funny.
 
 Neither of them is stupid. Each has a sensible reason for what he is doing, even when it is absurd.
 
 Their NO PLANS TODAY shirts, black for Marv and white for Gus, are [part of who they are](CONTRACT.md#the-film). Corner [dresses them for you](DIRECTING.md#ready-made-pieces).
 
-The tone is an ordinary problem played completely straight: a bus that smells of eggs, an argument by text message, a sofa stuck in a doorway. Nobody winks at the audience or plays for a laugh. The comedy comes from how seriously they take it. The owner prefers grounded, everyday setups to surreal turns or spy mythology, and enjoys implied innuendo and mild swearing.
+The tone is an ordinary problem played completely straight: a bus that smells of eggs, an argument by text message, a sofa stuck in a doorway. Nobody winks at the audience or plays for a laugh. The comedy comes from how seriously they take it. The owner prefers grounded, everyday setups to surreal turns, and enjoys implied innuendo and mild swearing.
 
 Keep it safe for YouTube and TikTok. Suggest things and let the audience finish the thought. In earlier films that meant a pistol fired at an egg in the air and never at a person, and a cut before any clothes came off.
 
@@ -70,7 +70,7 @@ The rhyme can change how we understand the opening. A look, a sound or a decisio
 
 If the last seconds feel empty, louder music or a longer hold won't help. Either the story ended earlier, or its last turn is missing.
 
-Leaving something unexplained on purpose can be part of the fun. Nobody ever says what the lotion is for.
+Leaving something unexplained on purpose can be part of the fun.
 
 ## Decide what the audience looks at
 

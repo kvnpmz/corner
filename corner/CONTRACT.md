@@ -4,7 +4,7 @@ These rules apply to every Corner film and every agent. The **owner** is the per
 
 [Making a good Corner film](FILMMAKING.md) offers creative advice. Commands and file formats are in [Directing](DIRECTING.md).
 
-When instructions disagree, the owner's latest message comes first, then the episode's brief, then this page, then the other guides. Only the owner can relax a rule here, and only by saying so in chat.
+Read [MASTER.md](MASTER.md) before you start. It's the owner's own short list of what matters most. When instructions disagree, the owner's latest message comes first, then MASTER.md, then the episode's brief, then this page, then the other guides. An exception the owner asked for in the brief still counts. Only the owner can relax a rule here, and only by saying so in chat.
 
 ## The film
 

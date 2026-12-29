@@ -71,6 +71,8 @@ Each episode has its own folder, so different filmmaking agents can make differe
 
 ## Which document to read
 
+[MASTER.md](MASTER.md) is your own page. It says what you want above all else, the agents that write, plan and make films read it first, and it wins over every page below.
+
 Read these in order. The first two are enough to follow everything that happens.
 
 1. This page
@@ -81,7 +83,7 @@ Read these in order. The first two are enough to follow everything that happens.
 6. [Auditing a batch](AUDITING.md), how finished films are measured and what comes of it
 7. [Producing a batch](PRODUCING.md), how a chat makes several episodes alone and learns from your video numbers
 
-Here's what the agents read for each job.
+Here's what the agents read for each job, besides MASTER.md.
 
 | Job | Read first | Open when needed |
 |---|---|---|

@@ -25,8 +25,8 @@ FIELDS = ('lane', 'builds_on', 'family', 'place', 'direction', 'wish', 'test', '
 WINDOW = 20
 WORDS = (12, 90)
 NUMBERS = re.compile(r'\d\s*%|\bper cent\b|\bpercent\b|\b(views|retention|subscribers|algorithm|analytics|completion rate|stayed to watch|swipe)\b', re.I)
-GUIDES = ('corner/WRITING.md', 'corner/PLAN_NEXT.md', 'corner/PROMPT_TEMPLATE.md', 'corner/FILMMAKING.md', 'corner/CONTRACT.md',
-          'corner/DIRECTING.md', 'test/hands_off/WRITE_ALONE.md', 'test/hands_off/PLAN_ALONE.md')
+GUIDES = ('corner/MASTER.md', 'corner/WRITING.md', 'corner/PLAN_NEXT.md', 'corner/PROMPT_TEMPLATE.md', 'corner/FILMMAKING.md',
+          'corner/CONTRACT.md', 'corner/DIRECTING.md', 'test/hands_off/WRITE_ALONE.md', 'test/hands_off/PLAN_ALONE.md')
 
 
 def parse(text):
