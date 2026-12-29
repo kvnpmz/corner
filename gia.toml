@@ -6,7 +6,7 @@ corner = "/workspace/corner"
 archive = "/workspace/archive/corner"
 pocket_tts = "/workspace/tools/pocket-tts/say"
 phonon = "/workspace/tools/phonon/say"
-blender = "/workspace/tools/blender/current/blender"
+blender = "/workspace/tools/blender/current/blender.real"
 nano = "/workspace/test/parakeet_vs_cohere"
 
 [listener]

@@ -60,7 +60,7 @@ public static partial class RenderCut
     public static JsonObject? ReusablePicture(Cut cut,string? key,JsonObject engine,int frames)
     {
         if (string.IsNullOrEmpty(key) || cut.Mode is not ("workprint" or "candidate") ||
-            !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GIA_FRESH"))) return null;
+            Kept.Fresh) return null;
         try
         {
             var prior = Files.Load(cut.FileAt("render.json")).Obj();

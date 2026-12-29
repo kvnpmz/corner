@@ -2,7 +2,7 @@ Feature: Produce and inspect a cut without losing previous work
 
   # test_direct.test_out_of_range_edit_never_replaces_a_good_conform
   # test_direct.test_failed_publication_rolls_back
-  @B01 @tested @porting @ignore
+  @B01 @tested
   Scenario: Keep the last valid edit when compilation fails
     Given an existing compiled edit
     When a new edit is out of bounds or a handled error occurs replacing the edit bundle
@@ -102,7 +102,7 @@ Feature: Produce and inspect a cut without losing previous work
   # test_ratchet.test_exact_limits_and_just_outside
   # test_ratchet.test_nonfinite_audio_missing_windows_and_invalid_clocks
   # test_diagnostics.test_loudness_sync_and_picture_fail_together
-  @B10 @tested @porting @ignore
+  @B10 @tested
   Scenario Outline: Apply sound limits to otherwise valid evidence
     Given three distinct valid sync windows
     When integrated loudness is <LUFS>, true peak is <dBTP>, maximum absolute lag is <samples> and minimum correlation is <correlation>
@@ -119,7 +119,7 @@ Feature: Produce and inspect a cut without losing previous work
 
   # test_ratchet.test_catches_regressions_even_if_engine_status_says_pass
   # test_ratchet.test_nonfinite_audio_missing_windows_and_invalid_clocks
-  @B11 @tested @porting @ignore
+  @B11 @tested
   Scenario: Recheck measurements independently of the pass label
     Given a report labelled pass
     When its clock is inconsistent, a sync window is missing or a measurement is nonfinite
@@ -129,7 +129,7 @@ Feature: Produce and inspect a cut without losing previous work
   # test_stillness.test_a_declared_hold_covers_only_what_it_names
   # test_stillness.test_a_movie_that_stopped_fails_even_inside_a_declared_hold
   # test_subtitles.test_text_hides_neither_a_frozen_nor_a_black_picture
-  @B12 @tested @porting @ignore
+  @B12 @tested
   Scenario Outline: Distinguish deliberate stillness from a lost picture
     Given <picture>
     When the picture is checked separately from the captions
@@ -152,7 +152,7 @@ Feature: Produce and inspect a cut without losing previous work
   # test_movie.test_cache_integrity_inputs_and_bypass
   # test_movie.test_a_fresh_check_asks_again_and_forgets_nothing_else
   # test_movie.test_only_new_bytes_and_new_judges_are_asked
-  @B14 @tested @post28 @porting @ignore
+  @B14 @tested @post28
   Scenario: Reuse only matching measurements
     Given a prior set of measurements for exact inputs and a particular measuring program
     When a measurement is requested again
@@ -161,7 +161,7 @@ Feature: Produce and inspect a cut without losing previous work
     And forcing a fresh check of one item need not discard other usable answers
 
   # test_movie.test_an_answer_still_in_use_is_never_dropped
-  @Q04 @tested @post28 @porting @ignore
+  @Q04 @tested @post28
   Scenario: Keep every answer needed by the current batch
     Given four measurements A through D and room for three unused answers
     When the next request is for A, E and A in that order
@@ -180,7 +180,7 @@ Feature: Produce and inspect a cut without losing previous work
   # test_production.test_encoded_audio_fails_before_drawing
   # test_production.test_current_preparation_checks_levels_and_beats_remain_available
   # test_production.test_real_aac_probe_and_final_review_are_independent
-  @B16 @tested @porting @ignore
+  @B16 @tested
   Scenario: Catch an unacceptable soundtrack before drawing a whole cut
     Given a mastered mix that would fail encoded level checks
     When preparation or a whole cut checks the mix
@@ -191,7 +191,7 @@ Feature: Produce and inspect a cut without losing previous work
 
   # test_cut_checks.test_count_across_cuts_excludes_inserts_and_offscreen_speech
   # test_cut_checks.test_caption_exclusion_agrees_with_screening
-  @B17 @tested @porting @ignore
+  @B17 @tested
   Scenario: Catch a cut that leaves too little of a spoken line on screen
     Given a speaker with seven visible frames across two shots and a hidden insert
     When a workprint or candidate build applies the standard mouth check
@@ -203,7 +203,7 @@ Feature: Produce and inspect a cut without losing previous work
   # test_cut_checks.test_motion_resets_at_cuts_and_handles_long_shots
   # test_cut_checks.test_only_passed_pictures_advance_the_comparison
   # test_cut_checks.test_failure_ends_the_sibling_before_rendering
-  @B18 @tested @porting @ignore
+  @B18 @tested
   Scenario: Stop a revised cut at a jump inside a changed shot
     Given an earlier picture passed and a later failed attempt left it as the comparison
     When the build scans the changed shots alongside the first checks

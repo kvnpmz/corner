@@ -78,7 +78,7 @@ public static partial class Ensemble
                 Gus.Refresh();
             }
             lastAssets = assets;
-            if (!reuse) return Paint(actors);
+            if (!reuse || Kept.Fresh || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GIA_REPAINT"))) return Paint(actors);
             string cast = Files.Digest(string.Join("\n", actors.Select(f =>
                 $"{f.Key}\0{f.Adapter}\0{f.Design.Face}\0{f.Design.Dress}\0{f.Design.Shirt}")));
             string stamp = Files.Digest(assets + cast + typeof(Figure).Module.ModuleVersionId.ToString("N"));

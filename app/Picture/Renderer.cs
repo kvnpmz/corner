@@ -12,6 +12,9 @@ public sealed class Renderer : IDisposable
     readonly Look scope;
     readonly Garage? garage;
     public Look Scope => scope;
+    internal int InternalWidth { get; }
+    internal bool Serves(Context ctx, Performance show) =>
+        ReferenceEquals(play.Context,ctx) && ReferenceEquals(play.Show,show);
     public int Width => scope.Width;
     public int Height => scope.Height;
     public bool Native => scope.Native;
@@ -25,6 +28,7 @@ public sealed class Renderer : IDisposable
     {
         var clock = Stopwatch.StartNew();
         this.play = play;
+        InternalWidth = width;
         var set = play.Staging;
         bool car = set.HasCar;
         string shader = (car ? "#define COUPE\n"+PinkCoupe.Paint : File.ReadAllText(Path.Combine(PinkCoupe.Folder,"actors.glsl"))) +

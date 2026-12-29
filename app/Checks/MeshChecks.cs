@@ -88,7 +88,7 @@ public static partial class MeshChecks
     /// Match NumPy einsum's three-term reduction order at shared edges.
     static double Dot(Vec a, Vec b) => (a.X * b.X + a.Z * b.Z) + a.Y * b.Y;
 
-    readonly record struct Crossing(int Side, int Mine, int Other, int Edge, double T, Vec Point, double Reach);
+    readonly record struct Crossing(int Side, int Mine, int Other, int Edge, double T, Vec Point, double Reach, bool Interior);
 
     /// Cull disjoint triangle boxes in vertical groups of at most 128.
     static int Scan(Tri[] a, Tri[] b, bool includeEdges, double endMargin, Action<Crossing>? hit)
@@ -135,11 +135,11 @@ public static partial class MeshChecks
                         Vec point = x + (y - x) * t;
                         double s = Dot((point - p).Cross(v), n), h = Dot(u.Cross(point - p), n);
                         double det = Dot(n, n);
-                        bool inside = includeEdges ? s >= 0 && h >= 0 && s + h <= det : s > 0 && h > 0 && s + h < det;
-                        if (!inside) continue;
+                        bool interior = s > 0 && h > 0 && s + h < det;
+                        if (!interior && !(includeEdges && s >= 0 && h >= 0 && s + h <= det)) continue;
                         count++;
                         hit?.Invoke(new(side, side == 0 ? i : j, side == 0 ? j : i, edge, t, point,
-                            Math.Min(Math.Abs(d0), Math.Abs(d1)) / Math.Sqrt(det)));
+                            Math.Min(Math.Abs(d0), Math.Abs(d1)) / Math.Sqrt(det), interior));
                     }
         }
         return count;

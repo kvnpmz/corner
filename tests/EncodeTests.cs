@@ -130,6 +130,9 @@ public sealed class EncodeTests : IDisposable
         Assert.Throws<Failure>(() => Presets.Check(ctx, "masters/part24.mp4", "candidate"));
         Assert.Throws<Failure>(() => Presets.Check(ctx, "../outside.mp4", "candidate"));
         string path = Presets.Check(ctx, "out/candidate.mp4", "candidate");
+        Files.Write(ctx.PathTo("out/checks/release/approval.json"), "{}");
+        Assert.Equal(3, Assert.Throws<Failure>(() => Presets.Check(ctx, path, "candidate")).Code);
+        File.Delete(ctx.PathTo("out/checks/release/approval.json"));
         Files.Write(ctx.PathTo("out/release/approval.json"), "{}");
         Assert.Equal(3, Assert.Throws<Failure>(() => Presets.Encode(ctx, Draw, path, 90, 0, 3, mix, "candidate")).Code);
         Assert.Equal(3, Assert.Throws<Failure>(() => Encode.Remix(ctx, "unused", path, 3, mix)).Code);

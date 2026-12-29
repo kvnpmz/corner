@@ -131,7 +131,7 @@ public static partial class Mixer
             string key = Files.Digest(JsonSerializer.Serialize(identity));
             string file = Files.Inside(cacheFolder, "encoded-mix.json");
             string Digest(MixLevels levels) => Files.Digest(key + JsonSerializer.Serialize(levels));
-            if (File.Exists(file))
+            if (!Kept.Fresh && File.Exists(file))
             {
                 try
                 {
@@ -144,7 +144,11 @@ public static partial class Mixer
             Files.Save(file, new Measurement(key, result, Digest(result)));
             return result;
         }
-        var levels = Measure();
+        return CheckLevels(Measure(),checks);
+    }
+
+    public static MixLevels CheckLevels(MixLevels levels,JsonObject checks)
+    {
         var issues = LevelIssues(levels.Loudness, levels.Peak);
         string problem = Separation(levels.Spoken, levels.Pauses, checks.N("min_separation_db", 10));
         if (problem.Length > 0) issues.Add(problem);

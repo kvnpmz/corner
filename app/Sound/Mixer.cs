@@ -66,7 +66,9 @@ public static partial class Mixer
     }
 
     /// Master and verify every layer before publishing the complete set together.
-    public static MixResult Build(Context ctx, ScenePlan plan, FilmLua lua)
+    public static MixResult Build(Context ctx, ScenePlan plan, FilmLua lua) => Assemble(ctx,plan,lua,false)!;
+
+    internal static MixResult? Assemble(Context ctx,ScenePlan plan,FilmLua lua,bool preview)
     {
         string output = Files.Inside(ctx.Out, "audio");
         string work = Directory.CreateDirectory(Path.Combine(output, ".mix-" + Guid.NewGuid().ToString("N"))).FullName;
@@ -75,9 +77,9 @@ public static partial class Mixer
             var (session, gain) = Render(plan, lua, line => Voicebank.Samples(ctx, line), name => Sound.Raw(Recording(ctx, name)));
             Sound.Master(work, session.Stems, gain);
             Verify(work, plan, lua);
-            var levels = Precheck(Path.Combine(work, "mix.wav"), plan.Events, plan.Frames, Rules(lua), Files.Inside(ctx.Out, "cache"));
+            var levels = preview ? null : Precheck(Path.Combine(work, "mix.wav"), plan.Events, plan.Frames, Rules(lua), Files.Inside(ctx.Out, "cache"));
             Directed.Publish(output, Layers.ToDictionary(k => k + ".wav", k => File.ReadAllBytes(Path.Combine(work, k + ".wav"))));
-            return new(output, Path.Combine(output, "mix.wav"), levels.Loudness, levels.Peak, levels.Spoken, levels.Pauses);
+            return levels == null ? null : new(output, Path.Combine(output, "mix.wav"), levels.Loudness, levels.Peak, levels.Spoken, levels.Pauses);
         }
         finally { Directory.Delete(work, true); }
     }

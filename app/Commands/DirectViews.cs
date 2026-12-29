@@ -8,7 +8,7 @@ namespace Gia;
 public static partial class DirectViews
 {
     private const string Stale = "The files changed since the last prep, so this shows them as they are now";
-    private static readonly string[] StillOptions = ["captions","crop","draft","lens","motion","try","wide"];
+    private static readonly string[] StillOptions = ["captions","contacts","crop","draft","lens","motion","try","wide"];
     private static readonly string[] PlaceOptions = ["at","bone","on"];
 
     private static Result Answer(JsonObject row, int maximum = 28)
@@ -27,7 +27,7 @@ public static partial class DirectViews
             return new Result().Note($"dry-run: would run gia direct {ctx.Episode} rehearse "+string.Join(' ',options.Prepend(key)));
         }
         var data = Rehearse.Run(ctx,key,args.Get("crop"),args.Has("wide"),args.All("lens"),args.Has("captions"),
-            args.All("try"),args.Has("draft"),args.Has("motion"));
+            args.All("try"),args.Has("draft"),args.Has("motion"),args.Has("contacts"));
         string sheet = data.S("sheet"), relative = Path.GetRelativePath(ctx.Root,sheet);
         var size = data.A("size");
         var result = Answer(data);
@@ -46,6 +46,21 @@ public static partial class DirectViews
             string pair = "["+string.Join(", ",motion.A("pair").Select(Data.Int))+"]";
             result.Note($"Peak luma change {motion.N("change"):F2} at {pair} • small preview, limit {motion.I("limit")}"+
                 (motion.B("inspect") ? " • inspect jump" : ""));
+        }
+        if (data["contacts"] is JsonArray samples)
+        {
+            foreach (string warning in data.A("unchecked").Strings()) result.Note(warning);
+            result.Note("Raw overlap in mm / allowance • zero can mean a gap • --json for all pairs");
+            foreach (var sample in samples.Select(Data.Obj))
+            {
+                var pairs = sample.A("pairs");
+                var hits = pairs.Select(Data.Obj).Where(p => p["at"] != null)
+                    .OrderByDescending(p => p.N("mm")-p.N("give")).Take(3)
+                    .Select(p => $"{p.S("pair")} {Number(p.N("mm"))}/{Number(p.N("give"))}");
+                string label = string.Join(" • ",hits);
+                if (label.Length == 0) label = pairs.Count == 0 ? "no pairs to measure" : "no overlap";
+                result.Note($"v{sample.I("version")} frame {sample.I("frame")} • {label}");
+            }
         }
         return result;
     }
@@ -136,7 +151,7 @@ public static partial class DirectViews
 
     public static Result Run(Context ctx)
     {
-        var args = ctx.Parse("dry-run wide draft captions motion detach","crop lens try on at bone wait");
+        var args = ctx.Parse("dry-run wide draft captions contacts motion detach","crop lens try on at bone wait");
         args.Require(2,3);
         int n = ctx.Select(args[0]);
         string mode = args[1], key = args.Count > 2 ? args[2] : "";
@@ -158,7 +173,8 @@ public static partial class DirectViews
             "eyes" => EyeCheck(ctx,args,key),
             "where" => Where(ctx,args,key),
             "levels" => Levels(ctx,key),
-            _ => throw Failure.Usage("choose rehearse, eyes, where or levels")
+            "trial" => Trial(ctx,key),
+            _ => throw Failure.Usage("choose rehearse, eyes, where, levels or trial")
         };
     }
 }

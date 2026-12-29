@@ -20,7 +20,7 @@ public static partial class RenderCut
             if (File.Exists(Files.Inside(ctx.Out,receipt))) throw Failure.Refuse("Film already approved");
     }
 
-    static IEnumerable<string> Tree(string root)
+    internal static IEnumerable<string> Tree(string root)
     {
         if (!Directory.Exists(root)) yield break;
         foreach (string file in Directory.EnumerateFiles(root).Order(StringComparer.Ordinal))
@@ -33,11 +33,11 @@ public static partial class RenderCut
         }
     }
 
-    static IEnumerable<(string Name,string Path)> Engine(Context ctx)
+    internal static IEnumerable<(string Name,string Path)> Engine(Context ctx)
     {
-        foreach (var name in new[] { "app","native","house","shaders" })
+        foreach (var name in new[] { "app","native","house","shaders","scripts" })
             foreach (string path in Tree(Files.Inside(ctx.Home,name)))
-                if (Path.GetExtension(path) is ".cs" or ".csproj" or ".zig" or ".glsl" or ".lua")
+                if (Path.GetExtension(path) is ".cs" or ".csproj" or ".zig" or ".glsl" or ".lua" or ".py")
                     yield return (Path.GetRelativePath(ctx.Home,path),path);
         foreach (string name in new[] { "cast","cast_sh2","props","vehicles","tex","fonts" })
             foreach (string path in Tree(Files.Inside(ctx.Home,"library",name)))

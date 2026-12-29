@@ -5,7 +5,7 @@ Feature: Check the real edit, invented variations and authored constraints
   # test_video_check.test_renderer_agrees_with_edit
   # test_video_check.test_clock_with_duplicate_ids
   # test_video_check.test_subframe_mismatch
-  @C01 @tested @porting @ignore
+  @C01 @tested
   Scenario Outline: Check the running scene against its saved edit
     Given the real scene has <fault>
     When scene checking runs
@@ -20,7 +20,7 @@ Feature: Check the real edit, invented variations and authored constraints
   # test_scene_checks.test_all_takes_without_mutation_and_short_lines
   # test_scene_checks.test_only_a_hypothetical_delay_can_cross_the_upper_limit
   # test_scene_checks.test_fixed_end_and_unexpected_errors
-  @C02 @tested @porting @ignore
+  @C02 @tested
   Scenario: Explore timing without changing the real performance
     Given a valid film near its upper length limit
     When a trial lengthens a take beyond the allowed edit
@@ -31,7 +31,7 @@ Feature: Check the real edit, invented variations and authored constraints
   # test_scene_checks.test_gesture_peak_is_mandatory
   # test_scene_checks.test_detect_mouth_camera_and_mesh_damage
   # test_scene_checks.test_mix_duration_rate_channels_clipping_and_silence
-  @C03 @tested @porting @ignore
+  @C03 @tested
   Scenario Outline: Look for lost performance
     Given <fault> in a scene under test
     When the relevant frame or track is examined
@@ -50,7 +50,7 @@ Feature: Check the real edit, invented variations and authored constraints
   # test_video_constraints.test_ownership_handoff_and_missing_or_multiple_owners
   # test_video_constraints.test_eyeline_angles_and_degeneracy
   # test_video_constraints.test_continuity_compares_last_and_first_and_supports_intended_changes
-  @C04 @tested @porting @ignore
+  @C04 @tested
   Scenario Outline: Add a measurable story constraint
     Given an episode supplies a named <rule> on real scene observations
     When the checker encounters <violation> on a required frame
@@ -65,7 +65,7 @@ Feature: Check the real edit, invented variations and authored constraints
 
   # test_video_constraints.test_foley_fractional_clock_offset_and_missing_sound
   # test_video_constraints.test_retime_disproves_fixed_tail_and_stale_line_associations
-  @C05 @tested @porting @ignore
+  @C05 @tested
   Scenario Outline: Demand a particular timing guarantee
     Given a required <rule> constraint
     When <violation>
@@ -87,7 +87,7 @@ Feature: Check the real edit, invented variations and authored constraints
   # test_video_check.test_cache_and_gpu
   # test_video_check.test_corrupt_cache
   # test_video_constraints.test_external_foley_input_invalidates_pass
-  @C07 @tested @porting @ignore
+  @C07 @tested
   Scenario Outline: A previous scene pass must still apply
     Given a passing check is cached
     When <change>
@@ -110,7 +110,7 @@ Feature: Check the real edit, invented variations and authored constraints
 
   # test_scene_checks.test_readback_rejects_reordering_and_pixel_drift
   # test_production.test_seek_requires_exact_repeat_and_input_stability
-  @C09 @tested @porting @ignore
+  @C09 @tested
   Scenario: Request pictures out of order
     Given the same prepared scene and rendering environment
     When a probe revisits frames after seeking elsewhere
@@ -119,7 +119,7 @@ Feature: Check the real edit, invented variations and authored constraints
   # test_clearance.test_every_frame_with_grouped_frames_meshes_and_depth
   # test_clearance.test_a_declared_grip_fails_only_past_its_allowance
   # test_clearance.test_empty_declared_mesh_is_a_problem
-  @C10 @tested @porting @ignore
+  @C10 @tested
   Scenario: A hand passes through a declared prop
     Given a grip with an allowed depth and two measured surfaces
     When every relevant frame is swept
@@ -129,7 +129,7 @@ Feature: Check the real edit, invented variations and authored constraints
   # test_clearance.test_shoe_contact_tolerance_in_metres
   # test_clearance.test_declared_floor_and_unaudited_figures
   # test_clearance.test_people_nobody_measures_need_a_reason_or_a_test_that_runs
-  @C11 @tested @porting @ignore
+  @C11 @tested
   Scenario: Account for a character outside the standard shoe and costume checks
     Given a scene with a raised floor and a figure outside the standard audit
     When the production gates check visible figures
@@ -138,7 +138,7 @@ Feature: Check the real edit, invented variations and authored constraints
 
   # test_production.test_early_sights_and_projections_fail_but_sampled_colour_warns
   # test_production.test_eye_and_pose_coverage
-  @C12 @tested @post28 @porting @ignore
+  @C12 @tested @post28
   Scenario: Distinguish bad staging from a warning about appearance
     Given a requested sightline and a visible principal face
     When the scene is examined early
@@ -154,7 +154,7 @@ Feature: Check the real edit, invented variations and authored constraints
 
   # test_crew.test_the_eyeline_check_measures_every_look
   # test_crew.test_a_miss_a_cheat_and_the_way_back_are_kept
-  @C14 @tested @post28 @porting @ignore
+  @C14 @tested @post28
   Scenario: Add automatic gaze samples to declared sightlines
     Given a visible actor looks at a person, a prop spot or a mark
     When the film is screened
@@ -165,7 +165,7 @@ Feature: Check the real edit, invented variations and authored constraints
 
   # test_crew.test_the_body_leans_only_as_far_as_the_hand_needs
   # test_crew.test_feet_stay_where_they_land_and_the_body_arrives_on_its_frame
-  @C15 @tested @post28 @porting @ignore
+  @C15 @tested @post28
   Scenario: Check where the finished pose actually reaches
     Given a reachable walk and an actor reaching for a cup
     When leaning is disabled and the cup is moved too far away
@@ -174,7 +174,7 @@ Feature: Check the real edit, invented variations and authored constraints
 
   # test_crew.test_checks_find_a_hand_through_what_it_holds_or_through_a_face
   # test_crew.test_checks_name_what_they_leave_out
-  @C16 @tested @post28 @porting @ignore
+  @C16 @tested @post28
   Scenario: Distinguish a measured clearance from a missing prop drawing
     Given the right hand grips the rim of a drawn cup between two people
     When automatic contact pairs are examined

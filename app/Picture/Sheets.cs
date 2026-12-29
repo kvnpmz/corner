@@ -33,7 +33,10 @@ public static class Sheets
     }
 
     /// Encode one picture at its own resolution without labels or borders.
-    public static Sheet Plain(byte[] rgb, int width, int height)
+    public static Sheet Plain(byte[] rgb, int width, int height) =>
+        new(width,height,Encode(rgb,width,height,SKEncodedImageFormat.Png,100));
+
+    internal static byte[] Encode(byte[] rgb, int width, int height, SKEncodedImageFormat format, int quality)
     {
         if (rgb.Length != 3*Pixels(width,height)) throw new Failure("Expected a complete RGB picture");
         var info = new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Opaque);
@@ -46,8 +49,8 @@ public static class Sheets
             dest[j+2] = rgb[i+2];
             dest[j+3] = 255;
         }
-        using var encoded = bitmap.Encode(SKEncodedImageFormat.Png, 100) ?? throw new Failure("PNG encoding failed");
-        return new(width, height, encoded.ToArray());
+        using var encoded = bitmap.Encode(format, quality) ?? throw new Failure($"{format} encoding failed");
+        return encoded.ToArray();
     }
 
     private static void Caption(byte[] page, int width, int height, int x, int y, string words)
@@ -118,10 +121,10 @@ public static class Sheets
     }
 
     private const int Precision = 22;
-    private static (int First, int[] Weights)[] Filter(int source, int target, bool box)
+    private static (int First, int[] Weights)[] Filter(int source, int target, bool box, bool cubic)
     {
         static double Sinc(double x) => x == 0 ? 1 : Math.Sin(Math.PI*x)/(Math.PI*x);
-        double scale = (double)source / target, stretch = Math.Max(1, scale), span = stretch*(box ? .5 : 3);
+        double scale = (double)source / target, stretch = Math.Max(1, scale), span = stretch*(box ? .5 : cubic ? 2 : 3);
         var result = new (int, int[])[target];
         for (int i = 0; i < target; i++)
         {
@@ -132,7 +135,11 @@ public static class Sheets
             for (int j = first; j < last; j++)
             {
                 double x = (j-centre+.5)/stretch;
-                double weight = box ? x is > -.5 and <= .5 ? 1 : 0 : x is >= -3 and < 3 ? Sinc(x)*Sinc(x/3) : 0;
+                double distance = Math.Abs(x);
+                double weight = box ? x is > -.5 and <= .5 ? 1 : 0 :
+                    cubic ? distance < 1 ? (1.5*distance-2.5)*distance*distance+1 :
+                        distance < 2 ? (((distance-5)*distance+8)*distance-4)*-.5 : 0 :
+                    x is >= -3 and < 3 ? Sinc(x)*Sinc(x/3) : 0;
                 total += values[j-first] = weight;
             }
             result[i] = (first, Array.ConvertAll(values, weight =>
@@ -144,16 +151,16 @@ public static class Sheets
     /// Resample with independent horizontal and vertical Lanczos passes.
     public static byte[] Resize(byte[] rgb, int width, int height, int w, int h) => Resize(rgb, width, height, w, h, false);
 
-    internal static byte[] Resize(byte[] rgb, int width, int height, int w, int h, bool box)
+    internal static byte[] Resize(byte[] rgb, int width, int height, int w, int h, bool box, bool cubic = false)
     {
         if (rgb.Length != 3*Pixels(width, height)) throw new Failure("Expected a complete RGB picture");
         Pixels(w, h);
         if (width != w && height > h && height-h > 2*(width-w))
-            return Resize(Resize(rgb,width,height,width,h,box),width,h,w,h,box);
+            return Resize(Resize(rgb,width,height,width,h,box,cubic),width,h,w,h,box,cubic);
         const int half = 1 << (Precision-1);
         if (width != w)
         {
-            var horizontal = Filter(width, w, box);
+            var horizontal = Filter(width, w, box, cubic);
             var rows = GC.AllocateUninitializedArray<byte>(3*Pixels(w,height));
             for (int row = 0, offset = 0; row < height; row++)
                 foreach (var (start, weights) in horizontal)
@@ -172,7 +179,7 @@ public static class Sheets
             rgb = rows;
         }
         if (height == h) return rgb;
-        var vertical = Filter(height, h, box);
+        var vertical = Filter(height, h, box, cubic);
         var target = GC.AllocateUninitializedArray<byte>(3*w*h);
         int index = 0;
         foreach (var (start, weights) in vertical)

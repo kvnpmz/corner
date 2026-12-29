@@ -6,14 +6,17 @@ namespace Gia;
 /// Draw a bounded sheet from the current film, audition or independent temporary cue settings.
 public static class Rehearse
 {
+    public static JsonObject Contacts(Play play, int frame, int version) =>
+        new() { ["frame"] = frame, ["version"] = version, ["pairs"] = Clearance.Contacts(play,frame) };
+
     private sealed record Cell(int Version, int Frame, int Lens, string Label);
 
     public static JsonObject Run(Context ctx, string spec, string? crop = null, bool wide = false, string[]? lenses = null,
-                                 bool captions = false, string[]? tries = null, bool draft = false, bool motion = false)
+                                 bool captions = false, string[]? tries = null, bool draft = false, bool motion = false, bool contacts = false)
     {
         lenses ??= [];
         tries ??= [];
-        if (motion && (crop != null || lenses.Length != 0 || captions || tries.Length != 0))
+        if (motion && (crop != null || lenses.Length != 0 || captions || tries.Length != 0 || contacts))
             throw Failure.Usage("--motion works alone or with --draft and --wide");
         var region = crop == null ? ((int X,int Y,int W,int H)?)null : Selections.Region(crop,720,1280);
         var options = System.Array.ConvertAll(lenses,Rehearsal.Lens);
@@ -64,6 +67,8 @@ public static class Rehearse
                     cells.Add(new(v,f,l,label));
                 }
         var pictures = new byte[cells.Count][];
+        var readings = new JsonObject?[cells.Count];
+        if (contacts) extra["unchecked"] = Node(play.Crew.Unchecked(play.Staging.Painters.ToHashSet()));
         using (var renderer = motion ? null : new Renderer(play,width,width == 720 ? 4 : 0,reuse:!draft))
         {
             for (int v = 0; v < versions; v++)
@@ -77,6 +82,8 @@ public static class Rehearse
                 {
                     if (cell.Version != v) continue;
                     int f = cell.Frame;
+                    if (contacts && (cell.Lens == 0 || lenses[cell.Lens] == lenses[0]))
+                        readings[index] = Contacts(active,f,v);
                     byte[] rgb;
                     if (strip != null) rgb = strip[f];
                     else
@@ -92,6 +99,7 @@ public static class Rehearse
                 }
             }
         }
+        if (contacts) extra["contacts"] = new JsonArray(readings.OfType<JsonObject>().ToArray());
         var page = Sheets.Page(pictures,cells.Select(c => c.Label).ToArray(),sourceWidth,sourceHeight,wide,group);
         string file = "rehearse-"+Directed.Digest(page.Png)[..12]+".png";
         string sheet = Files.Inside(ctx.Out,"work","detail",file);

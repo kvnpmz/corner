@@ -15,8 +15,7 @@ public static partial class RenderCut
         try { show = Directed.Prepared(ctx); }
         catch (Exception ex) when (Unavailable(ex))
         {
-            Directed.Prep(ctx);
-            show = Directed.Prepared(ctx);
+            show = Directed.Prepare(ctx,preview:true).Show;
         }
         var binding = Directed.Binding(ctx);
         var shots = show.Plan.Board.A("shots");
@@ -135,16 +134,19 @@ public static partial class RenderCut
             if (!CheckedPreview(early) || !File.Exists(early.FileAt("inputs/engine.json")))
                 throw Failure.Refuse("Preserve and review an early cut before rendering the candidate");
         }
-        using var lua = new FilmLua(ctx.Film,ctx.House);
-        Mixer.Precheck(Files.Inside(ctx.Out,"audio/mix.wav"),show.Plan.Events,show.Plan.Frames,
-            lua.Present("checks") ? lua.Read("checks").Obj() : [],Files.Inside(ctx.Out,"cache"));
+        Directed.Precheck(ctx,show);
         var result = new Result();
+        void Log(string line) => result.Note(line);
+        (JsonObject? picture,string[]? shots) = mode == "look" ? (null,null) : CutChecks.Plan(ctx,show);
+        Production.Before(ctx,show,shots,Log,cancel);
+        Writable(ctx);
         var report = Render(cut,show,result,cancel:cancel);
+        Production.ReviewCut(cut,show,picture,Log,cancel);
         result.Artifacts["movie"] = cut.MoviePath;
         result.Artifacts["render"] = cut.FileAt("render.json");
         result.Data["pipeline"] = report.O("pipeline");
         result.Data["sha256"] = report.S("movie");
-        result.Note("Encoded only. Production checks are still pending.");
+        result.Artifacts["checks"] = cut.FileAt(mode == "candidate" ? "checks.json" : "checks/checks.json");
         return result;
     }
 }

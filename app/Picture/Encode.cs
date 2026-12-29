@@ -27,7 +27,7 @@ public static class Encode
     }
 
     /// Use one local process with redirected pipes and close it on cancellation or source failure.
-    internal static byte[] Invoke(string tool, string[] args, CancellationToken cancel, Action<Stream>? send = null)
+    internal static byte[] Invoke(string tool, string[] args, CancellationToken cancel, Action<Stream>? send = null, Action<string>? stderr = null)
     {
         cancel.ThrowIfCancellationRequested();
         using var process = Process.Start(ProcessTool.Info(tool, args)) ?? throw Failure.Missing($"Cannot start {tool}");
@@ -46,7 +46,9 @@ public static class Encode
             catch (IOException ex) { broken = ex; }
             if (!process.WaitForExit(120000)) throw Failure.Missing($"{tool} timed out");
             read.GetAwaiter().GetResult();
-            string error = errors.GetAwaiter().GetResult().Trim();
+            string raw = errors.GetAwaiter().GetResult();
+            stderr?.Invoke(raw);
+            string error = raw.Trim();
             cancel.ThrowIfCancellationRequested();
             if (process.ExitCode != 0)
                 throw new Failure($"{tool} exited {process.ExitCode}: {error[..Math.Min(2048, error.Length)]}");

@@ -75,6 +75,25 @@ The first two dress one actor in the current or earlier wardrobe. The last comma
 ./gia build 56 look
 ```
 
-Rehearsal reads the current files, even during a build. A preview includes sound, a sheet of labelled frames and a motion check. These are in `films/56/out/work/detail`. The early cut is `out/work/early/night/workprint.mp4`. The full-size test movie is `out/work/look/night.mp4`. A test movie needs no outside viewer. At this stage the production checks and the release steps are still being built.
+Rehearsal reads the current files, even during a build. A preview includes sound, a sheet of labelled frames and a motion check. These are in `films/56/out/work/detail`. The early cut is `out/work/early/night/workprint.mp4`. The full-size test movie is `out/work/look/night.mp4`. A test movie needs no outside viewer.
 
 For a figure from the early films, `./gia geometry --cast D --path legacy --portrait --glb` draws a portrait and writes a model in `.build/geometry`. See the [shot comparisons](guides/Pictures.md) for the newer studio.
+
+## Check the film
+
+```sh
+./gia direct 56 trial offer,terms,665,985,995,1724
+./gia direct 56 rehearse terms --contacts
+./gia build 56 fit 270 0 39 1550
+./gia check 56
+./gia check 56 --replay
+./gia check 56 --deep
+./gia build 56 gates
+./gia build 56 models
+```
+
+The trial collects problems with a shot, including faces, sight lines and bodies touching props. Use rehearsal to see the contact points. The board command draws the frame numbers you give it at the width you choose. Run it after preparation.
+
+The scene test changes the timing, tries small invented scenes and looks at real frames. It keeps failing examples for the next check. Use `--replay` for those alone and `--deep` for a bigger set of trials. The gates check the film’s own rules and the mix. The models test opens the actors’ exported poses in Blender. That import is in `scripts/import_poses.py` because it runs inside Blender’s Python environment.
+
+The full review movie needs a checked early cut. GIA tests the encoded pictures, captions, clock, mix and performances and keeps the records in `out/checks`. The owner decides what to do with the result.

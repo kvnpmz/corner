@@ -86,6 +86,7 @@ public sealed class Recognition(IListener listener, string? cacheFolder = null)
         lock (gate)
         {
             LastMisses = 0;
+            fresh |= Kept.Fresh;
             if (clips.Count == 0) return [];
             var judge = $"{listener.GetType().FullName}:{Backend}:{Identity}";
             var keys = clips.Select(clip => AlignmentKey(clip, judge)).ToArray();

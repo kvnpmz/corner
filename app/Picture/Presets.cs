@@ -24,7 +24,8 @@ public static partial class Presets
         {
             if (Preset(mode) == "superfast") throw Failure.Refuse("An iteration mode cannot write the candidate");
             string directory = Path.GetDirectoryName(path)!;
-            if (File.Exists(Path.Combine(directory, "release", "approval.json")))
+            if (File.Exists(Files.Inside(directory, "checks", "release", "approval.json"))
+                || File.Exists(Files.Inside(directory, "release", "approval.json")))
                 throw Failure.Refuse("Cannot replace an approved candidate");
         }
         return path;

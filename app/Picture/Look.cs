@@ -39,6 +39,8 @@ public sealed unsafe partial class Look : IDisposable
     public int Height { get; }
     public int Samples { get; }
     public string Device => context.Renderer;
+    public void Check(string name) => context.Check(name);
+    public string[] Graphics => VideoCheck.Gpu(context);
     public bool Native { get; }
     public bool Tiled => tile != null;
     public Dictionary<string,double>? Clock { get; private set; }

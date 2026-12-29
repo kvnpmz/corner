@@ -100,7 +100,7 @@ public static partial class Direct
     /// Check, measure, compile or preview the scene written in Lua.
     public static Result Run(Context ctx)
     {
-        if (ctx.Arguments is [_, "rehearse" or "eyes" or "where" or "levels", ..]) return DirectViews.Run(ctx);
+        if (ctx.Arguments is [_, "rehearse" or "eyes" or "where" or "levels" or "trial", ..]) return DirectViews.Run(ctx);
         var args = ctx.Parse("dry-run timing");
         if (args.Words is ["actions"]) return Actions(ctx);
         args.Require(2, 3);

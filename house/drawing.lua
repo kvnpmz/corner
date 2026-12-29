@@ -269,4 +269,63 @@ function d.car(frame)
     return car
 end
 
+--- Keep an actor's geometry up to this point for checks.crossings.
+function mesh:snapshot(name)
+    gia("check.geometry", "snapshot", name)
+end
+
+--- Assemble a temporary contact shape with the usual drawing operations.
+function d.shape(draw)
+    gia("check.geometry", "start")
+    local ok, reason = pcall(draw, mesh)
+    local handle = gia("check.geometry", "finish", ok)
+    if not ok then error(reason, 0) end
+    return handle
+end
+
+function d.prop_shape(name, frame)
+    return d.shape(function(m)
+        if not gia("check.geometry", "shown", name, frame) then return end
+        local pos, rot = prop_at(name, frame)
+        m:at(pos, rot, function() d.prop(name, frame) end)
+    end)
+end
+
+function d.hand_shapes(key)
+    return gia("check.geometry", "hands", key)
+end
+
+function d.crossings(frame, people, order)
+    for _, key in ipairs(order) do
+        local person = people[key]
+        person.pose = fitted(person.pose)
+    end
+    local pairs = require("checks").crossings(frame, people, order)
+    if pairs == nil or next(pairs) == nil then return array{} end
+    return pairs
+end
+
+function d.lens(frame)
+    local row = gia("check.lens", frame)
+    return vec(row[1]), vec(row[2]), row[3]
+end
+
+function d.tests()
+    local names = array{}
+    for name, hook in pairs(require("checks")) do
+        if name == "check" or string.match(name,"^test_") then
+            assert(type(hook) == "function", name .. " must be a function")
+            names[#names+1] = name
+        end
+    end
+    table.sort(names)
+    return names
+end
+
+function d.story(name, board, beats, events, ...)
+    local play = {N=board.frames, B=board, beats=beats, events=events, shots=board.shots,
+                  pose=d.pose, row=d.row, lens=d.lens, shot=d.shot}
+    return require("checks")[name](play, ...)
+end
+
 return d

@@ -4,7 +4,10 @@ using static Gia.Data;
 
 namespace Gia;
 
-public sealed class EditBoundsError(string message) : Failure(message);
+public sealed class EditBoundsError(string message,bool length=false) : Failure(message)
+{
+    public bool Length { get; } = length;
+}
 public static partial class Directions
 {
     public const int Fps = 30, Rate = 48000, Spf = Rate / Fps;
@@ -20,7 +23,7 @@ public static partial class Directions
     public static void CheckLength(int frames)
     {
         if (frames is < MinFrames or > MaxFrames)
-            throw new EditBoundsError($"end: got {frames} frames, the film must be {MinFrames}..{MaxFrames} frames (50–60 seconds at {Fps} fps)");
+            throw new EditBoundsError($"end: got {frames} frames, the film must be {MinFrames}..{MaxFrames} frames (50–60 seconds at {Fps} fps)",true);
     }
 
     public static Dictionary<string, JsonObject> Index(JsonNode? items, string label)

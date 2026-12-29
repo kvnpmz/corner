@@ -6,6 +6,9 @@ namespace Gia;
 
 public static partial class Ensemble
 {
+    /// Number of inputs for each operation in the character contract, including its rig or adapter.
+    public static JsonObject Operations => Data.Object(new { paint=1, cast=2, pose=2, build=3, dress=3 });
+
     public static Dictionary<string, Figure> Register(IEnumerable<string> actors, int part, JsonObject? custom = null)
     {
         var keys = actors.ToArray();

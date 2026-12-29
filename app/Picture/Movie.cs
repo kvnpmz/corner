@@ -33,9 +33,12 @@ public static class Movie
     /// Open a stage on this thread and yield upright RGB pictures in the requested order.
     public static IEnumerable<(int Frame, byte[] Image)> Studio(Context ctx, Performance show, IReadOnlyList<int> frames,
         int width, int samples, bool strict = false, MovieStats? stats = null, int? deliver = null, bool portable = false,
-        CancellationToken cancel = default)
+        CancellationToken cancel = default, Renderer? stage = null)
     {
         cancel.ThrowIfCancellationRequested();
+        if (stage != null && (!stage.Serves(ctx,show) || stage.InternalWidth != width || stage.Width != (deliver ?? width) ||
+            stage.Height != checked((deliver ?? width)*16)/9 || stage.Samples != samples))
+            throw new Failure("Reuse a stage only for the active film with the same dimensions and MSAA.");
         portable |= Parts.Painter(ctx).Portable;
         long started = Stopwatch.GetTimestamp();
         if (width < 1 || samples < 0 || deliver is < 1) throw new Failure("Invalid studio dimensions or sampling.");
@@ -71,8 +74,9 @@ public static class Movie
         stats.MeshWorkers = jobs.Count;
         if (strict && jobs.Count != requested) throw new Failure("Cannot start all production movie workers.");
         using var scope = Mesh.Measure(portable);
-        using var play = new Play(ctx, show);
-        using var renderer = new Renderer(play, width, samples, reuse: true, deliver: deliver, portable: portable);
+        using var play = stage == null ? new Play(ctx, show) : null;
+        using var own = play == null ? null : new Renderer(play, width, samples, reuse: true, deliver: deliver, portable: portable);
+        var renderer = stage ?? own!;
         int output = deliver ?? width;
         if (renderer.Width != output || renderer.Height != checked(output * 16) / 9 || renderer.Samples != samples)
             throw new Failure("Stage changed requested dimensions or MSAA.");

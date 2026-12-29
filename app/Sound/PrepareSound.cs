@@ -31,10 +31,11 @@ public static partial class Directed
         Require(JsonNode.DeepEquals(events,film.Plan.Events),"takes",$"timing changed, run gia build {ctx.Episode} prep");
         string stamp = Files.Inside(ctx.Out,"prepared.json");
         Require(File.Exists(stamp) && JsonNode.DeepEquals(Files.Load(stamp),Binding(ctx)),"mix",$"stale, run gia build {ctx.Episode} prep");
+        Inputs.Verify(ctx,Files.Load(Files.Inside(ctx.Out,"direction.json")).Obj());
         return film;
     }
 
-    static JsonArray Dialogue(Context ctx, FilmLua lua, JsonObject scene, JsonObject voices)
+    internal static JsonArray Dialogue(Context ctx, FilmLua lua, JsonObject scene, JsonObject voices)
     {
         var events = Voicebank.Locked(ctx,scene,voices,lua);
         string? text = null;
@@ -44,18 +45,51 @@ public static partial class Directed
         return events;
     }
 
-    public static MixResult Prep(Context ctx)
+
+    public static MixResult Prep(Context ctx) => Prepare(ctx).Mix!;
+
+    /// Check the sound that will actually be encoded before starting a whole cut.
+    public static MixResult Precheck(Context ctx,Performance show)
     {
+        using var lua = new FilmLua(ctx.Film,ctx.House);
+        var path = Files.Inside(ctx.Out,"audio/mix.wav");
+        var levels = Mixer.Precheck(path,show.Plan.Events,show.Plan.Frames,
+            lua.Present("checks") ? lua.Read("checks").Obj() : [],Files.Inside(ctx.Out,"cache"));
+        return new(Path.GetDirectoryName(path)!,path,levels.Loudness,levels.Peak,levels.Spoken,levels.Pauses);
+    }
+
+    /// A short beat can diagnose a bad mix. A complete preparation always enforces today's level limits.
+    public static (Performance Show,MixResult? Mix,bool Reused) Prepare(Context ctx,bool preview=false,Action<string>? log=null)
+    {
+        RenderCut.Writable(ctx);
+        Performance? current = null;
+        try
+        {
+            var show = Prepared(ctx);
+            var captions = Files.Load(Files.Inside(ctx.Out,"checks/captions.json")).Obj();
+            if (captions.S("sha256") == Files.Sha(Files.Inside(ctx.Out,"candidate.srt"))) current = show;
+        }
+        catch (Exception e) when (e is Failure or IOException or System.Text.Json.JsonException or InvalidOperationException) { }
+        if (current != null)
+        {
+            var levels = preview ? null : Precheck(ctx,current);
+            log?.Invoke("PASS current preparation");
+            return (current,levels,true);
+        }
         var film = Compile(ctx);
         string path = Files.Inside(ctx.Out,"direction.json");
         string before = Files.Sha(path);
         using var lua = new FilmLua(ctx.Film,ctx.House);
         _ = new FilmHooks(lua,film.Plan);
-        var mix = Mixer.Build(ctx,film.Plan,lua);
+        var mix = Mixer.Assemble(ctx,film.Plan,lua,preview);
         var binding = Binding(ctx);
-        Require(binding.S("direction") == before && JsonNode.DeepEquals(Files.Load(path)["inputs"],Fingerprint(ctx)),
+        using (var play = new Play(ctx,film)) Production.Gates(play,log);
+        var validated = Verify(ctx);
+        Require(binding.S("direction") == before && JsonNode.DeepEquals(binding,Binding(ctx)),
             "inputs","changed during the mix, retry");
+        RenderCut.Writable(ctx);
+        Inputs.Verify(ctx,Files.Load(path).Obj(),capture:true);
         Files.Save(Files.Inside(ctx.Out,"prepared.json"),binding);
-        return mix;
+        return (validated,mix,false);
     }
 }

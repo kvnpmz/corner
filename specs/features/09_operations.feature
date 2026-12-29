@@ -253,7 +253,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_resources.test_capacity_monotonicity
   # test_clearance.test_forked_workers_match_one_process
   # test_movie.test_no_fork_with_live_threads
-  @O24 @tested @porting @ignore
+  @O24 @tested
   Scenario: Choose mesh workers from available processor time
     Given twelve visible processors and a quota of 800000 per 100000
     When the operator selects quota sizing

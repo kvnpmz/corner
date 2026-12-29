@@ -6,13 +6,20 @@ public static class Build
     public static Result Run(Context ctx)
     {
         var args = ctx.Parse("dry-run");
-        args.Require(2, 3);
+        args.Require(2,int.MaxValue);
         int number = ctx.Select(args[0]);
         var mode = args[1];
-        if (args.Count != (mode == "beat" ? 3 : 2)) throw Failure.Usage("Supply one ID for beat only");
+        if (mode is not ("turn" or "fit" or "clip") && args.Count != (mode == "beat" ? 3 : 2)
+            && !(mode is "listen" or "dialogue" or "screen" && args.Count == 3))
+            throw Failure.Usage("Supply one ID for beat only");
         if (!File.Exists(Files.Inside(ctx.Film,"scene.lua")))
             throw Failure.Missing($"Missing films/{number}/scene.lua");
         if (args.Has("dry-run")) return new Result().Note($"dry-run: would run gia build {number} {mode}");
+        if (mode is "turn" or "fit" or "clip") return Proof.Sheet(ctx,args.Words.Skip(2).ToArray());
+        if (mode == "review") mode = "screen";
+        if (mode is "models" or "gates" or "sidecar" or "listen" or "dialogue" or "screen")
+            return Production.Check(ctx,mode,args.Count == 3 ? args[2] : null);
+        RenderCut.Writable(ctx);
         if (mode == "beat") return RenderCut.Preview(ctx,args[2]);
         if (mode is "workprint" or "look" or "candidate") return RenderCut.Run(ctx,mode);
         using var lua = new FilmLua(ctx.Film,ctx.House);
@@ -32,8 +39,10 @@ public static class Build
                 result.Artifacts["approved"] = Files.Inside(ctx.Out,"approved.json");
                 break;
             case "prep":
-                var mix = Directed.Prep(ctx);
-                var film = Directed.Prepared(ctx);
+                var prepared = Directed.Prepare(ctx,log:text=>result.Note(text));
+                var mix = prepared.Mix!;
+                var film = prepared.Show;
+                result.Data["reused"] = prepared.Reused;
                 result.Note($"PASS direction {film.Plan.Frames} frames {film.Plan.Beats.Count} actions");
                 result.Note($"PASS {film.Captions.Count} subtitles, {film.Plan.Events.Count} lines");
                 result.Note($"PASS audio {mix.Loudness:F1} LUFS {mix.Peak:F1} dBTP");

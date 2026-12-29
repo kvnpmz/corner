@@ -15,7 +15,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_looks.test_where_gives_metres_pixels_and_gaze
   # test_looks.test_a_trial_names_every_problem_and_only_on_the_frames_asked_for
   # test_looks.test_levels_compare_speech_with_everything_under_it
-  @R02 @tested @post28 @porting @ignore
+  @R02 @tested @post28
   Scenario: Diagnose a specific beat before investing in a new movie
     Given a loaded scene with a measured mix
     When the filmmaker queries positions, trials a frame range and inspects levels
@@ -180,7 +180,7 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_previews.test_tries_are_independent_and_cannot_rename_a_cue
   # test_crew.test_checks_find_a_hand_through_what_it_holds_or_through_a_face
-  @R18 @tested @porting @ignore
+  @R18 @tested
   Scenario: Compare a grip with independent alternatives
     Given a cue holding a prop
     When the director tries two changes to that cue

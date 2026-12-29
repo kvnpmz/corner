@@ -49,6 +49,8 @@ public sealed partial class LuaSet
                return Register(crew.Pose(a[0].Str(), a[1].Int()));
            })
            .Bind("mesh", Shape)
+           .Bind("check.geometry", CheckGeometry)
+           .Bind("check.lens", CheckLens)
            .Bind("page", Letter);
         present = lua.Present("set");
         if (!present) return;

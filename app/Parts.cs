@@ -43,6 +43,7 @@ public static class Parts
     public static readonly Dictionary<string, Command> Commands = new(StringComparer.Ordinal)
     {
         ["build"] = new(Build.Run, "Build and wait", "gia build 56 voices", "gia build 56 approve", "gia build 56 prep", "gia build 56 workprint", "gia build 56 look"),
+        ["check"] = new(Check.Run, "Test the scene", "gia check 56", "gia check 56 --deep", "gia check 56 --replay"),
         ["convert"] = new(ConvertFilm.Run, "Translate released cues and readings into editable Lua", "gia convert 56"),
         ["direct"] = new(Direct.Run, "Check, measure and preview a scene", "gia direct actions", "gia direct 56 compile", "gia direct 56 shot shoe", "gia direct 56 geometry 665", "gia direct 56 rehearse 0,39,ride", "gia direct 56 preview ride"),
         ["doctor"] = new(Doctor.Run, "Check this computer and prove the film tools work together", "gia doctor --json"),

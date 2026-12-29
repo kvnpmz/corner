@@ -6,7 +6,7 @@ using System.Text.Encodings.Web;
 
 namespace Gia;
 
-public static class Files
+public static partial class Files
 {
     public static readonly JsonSerializerOptions Json = new()
     {
