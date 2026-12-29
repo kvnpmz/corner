@@ -21,3 +21,9 @@ The fresh silent reader followed the test and the whole escape, including the na
 In those close-ups I saw Marv’s thumb away from the white case. Separate measurements also found Gus’s thumb clear of the black phone. Both palms held their phones. I repositioned both hands to bring each thumb onto the edge and checked the return with the cloth too. I moved the landing of the white phone a little towards Marv and raised his turn so the cuffs clear one another. I rounded the wrists and extended the ribbing at the bottom of Gus’s shirt to cover the last points of plaid. I kept the brief crescent of shade inside the cuff at the glass. His wrist goes into the sleeve and the tine meets the rim.
 
 ## Candidate 33f2e6a96336bfaf487f9ee20c643ad47d13a240629e8389bddd64307f14483b
+
+I checked the overview, motion and jitter samples, the opening through frame 447, the four phone stills and the release of the revolver. The thumbs now rest on the edges of the cases. A separate check found contact in all 1,187 poses of the two reads and the return. The words, sound checks and timings agree with the preceding print. I could not hear playback.
+
+A fresh reader of 245 small silent pictures read every caption, caught the fork strike and followed the two phones, double kiss and both wipes. The speaker of the wedding compliment was unclear offscreen. I kept the cut on the boss to show his fork stop and the little nod to Marv.
+
+The body viewer found one rough edge in 74 pictures. I saw the belt taper to a point high on Gus’s shoulder in the car. That short section runs straight away from the lens. I lowered the aim and moved in slightly to frame the white phone going down and the striped napkin coming up. The belt now crosses the top of the picture at its full width.
