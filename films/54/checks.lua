@@ -161,10 +161,11 @@ end
 function checks.test_cases(play)
     local report={}
     local largest,count=0,0
-    local function edge(first,last,who,side,phone,x)
+    local function edge(first,last,who,side,phone,x,place)
+        place=place or function(f) return prop_at(phone,f) end
         local widest,offset,peak=0,0,first
         for f=first,last do
-            local at,r=prop_at(phone,f)
+            local at,r=place(f)
             local thumb=r.T*(d.grip(play.pose(who,f),side,{1})-at)
             local edge=vec(x,clip(thumb[2],-.086,.086),clip(thumb[3],-.0065,.0065))
             local mm=length(thumb-edge)*1000
@@ -177,6 +178,7 @@ function checks.test_cases(play)
     edge(0,749,"G","R","black",-.042)
     edge(825,1140,"M","L","white",.042)
     edge(1425,1545,"G","L","white",.042)
+    edge(1588,1611,"G","L","case in car",.042,require("car").white)
     local status=string.format("%d thumb positions, ",count)..table.concat(report,", ")
     assert(largest<=8,status)
     return "PASS "..status

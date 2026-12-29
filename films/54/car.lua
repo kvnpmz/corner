@@ -13,10 +13,10 @@ function car.plan(f)
     return {pos={.096*distance,0,distance},rot=ry(8*ease(f,1747,1775)),controls={door_left=42*(1-ease(f,1563,1588)),travel=distance,wheel_spin=distance*169,front_steer=7*(ease(f,1745,1760)-ease(f,1774,1794))}}
 end
 
-local function white(f)
+function car.white(f)
     local slide=ease(f,1592,1614)
-    local at=mix(vec(.413,.778,-.015),vec(.557,.372,-.144),slide)
-    return at+vec(.02,.025,.037)*sin(slide*math.pi),rx(14-7*slide)*ry(2+47*slide)*rz(-9+116*slide)
+    local at=mix(vec(.413,.815,-.015),vec(.557,.366,-.133),slide)
+    return at+vec(.057,.046,-.015)*sin(slide*math.pi),rx(22-15*slide)*ry(2+47*slide)*rz(-9+116*slide)
 end
 
 local function cloth(f)
@@ -53,13 +53,13 @@ end
 local function driver(p,f)
     local arms={}
     do
-        local at,r=white(f)
-        local pick=at+r*vec(.034,-.135,.045)
+        local at,r=car.white(f)
+        local pick=at+r*vec(.0055,-.145,.049)
         local u=ease(f,1611,1645)
         local v=ease(f,1656,1671)
         local place=mix(mix(pick,vec(.558,.712,.076),u),p.P["wrist.L"]+vec(.016,.002,-.03),v)+vec(.028,0,-.018)*sin(v*math.pi)
-        local hand=mix(mix(r*vec(-.39,.92,0),vec(0,.66,.55),u),vec(0,.29,1),v)
-        local palm=mix(mix(r*vec(0,0,-1),vec(-1,0,-.15),u),vec(-.98,-.21,-.08),v)
+        local hand=mix(mix(r*vec(-.24,.92,0),vec(0,.66,.55),u),vec(0,.29,1),v)
+        local palm=mix(mix(r*vec(.06,0,-1),vec(-1,0,-.15),u),vec(-.98,-.21,-.08),v)
         arms.L=d.spec(place,{.55,-1,-.42},hand,palm,v>.65 and "wheel" or u>.44 and "loose" or "slab")
     end
     do
@@ -101,7 +101,7 @@ function car.detail(key,m,p,f)
 end
 
 function car.cell(m,f)
-    local phone,turn=white(f)
+    local phone,turn=car.white(f)
     m:at(phone,turn,function(m) o.phone(m,true) end)
 end
 
