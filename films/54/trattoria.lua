@@ -118,7 +118,7 @@ local function lay(m,i)
     end
 end
 
-local function tablecloth(m)
+function t.surface(m)
     m:box({0,.701,1.525},{1.45,.08,2.392},walnut,"elm")
     for _,x in ipairs{-.626,.626} do
         for _,z in ipairs{.446,2.604} do
@@ -132,6 +132,10 @@ local function tablecloth(m)
         m:box({.73*side,.51,1.525},{.004,.025,2.399},oxblood,"cloth")
         m:box({0,.51,1.525+1.20*side},{1.46,.025,.004},oxblood,"cloth")
     end
+end
+
+local function tablecloth(m)
+    t.surface(m)
     for i,p in ipairs(seats) do m:at({p[1],0,p[2]},ry(p[3]),t.chair) end
     for i,p in ipairs(settings) do m:at({p[1],.745,p[2]},ry(p[3]),function(m) lay(m,i) end) end
     m:at({-.334,.746,2.478},ry(-8),o.basket)

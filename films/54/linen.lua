@@ -61,49 +61,60 @@ function l.bundle(m,f)
     weave(m,point)
 end
 
-local function ends(u,v,angle)
-    local w=.104+.037*v
-    local x=w*u+angle*v*v
-    local y=.032-.161*v+.008*cos(8*u+v)+.005*math.sin(18*u)
-    local z=-.016-.01*cos(u*17+.83*v)-.045*v
-    return {x,y,z}
+local function settle(point,f)
+    local near=ease(f,1615,1621)-ease(f,1668,1677)
+    if near==0 then return point end
+    local normal=rx(23)*vec(0,0,1)
+    local ahead=dot(point-vec(.37,.879,.318),normal)
+    return point-normal*(near*math.max(0,ahead+.0164))
 end
 
-function l.wipe(m,f,at,r,phone,turn)
-    local angle=.014*sin(f*.16)-.068*sin(ease(f,1627,1654)*math.pi)
-    local gather=ease(f,1591,1601)
-    if gather>0 then
-        m:at(at,r,function(m)
-            local scrunch=ease(f,1668,1711)
-            m:ball({0,0,.005},{.041*gather,.023*gather,(.026-.009*scrunch)*gather},milk,"cloth",10)
-            local last
-            for j=0,10 do
-                local line={}
-                for i=0,12 do
-                    local u=.5-i/12
-                    local x,y,z=table.unpack(ends(u,0,0))
-                    local v=j/10
-                    local bend=sin(.5*v*math.pi)
-                    local dip=.047*v*v+.022*bend*u*u
-                    local ridge=sin(v*math.pi)*(.011+.002*sin(27*u))
-                    y=y+ridge-dip
-                    z=z+(.05+.007*cos(17*u+.83)-.009*scrunch)*bend
-                    x=x*(1-.21*v)+.003*sin(17*u+9*v)*v
-                    line[i]=vec(x,y,z)*gather
-                    if i>0 and j>0 then
-                        m:quad({last[i],last[i-1],line[i-1],line[i]},j==6 and "f3e7d0" or milk,"cloth",{.2,.07})
-                    end
-                end
-                last=line
-            end
-        end)
+function l.folds(f,at,r)
+    local width=.13
+    local function tuck(u,w,flute)
+        local x=width*u
+        local wave=sin(22*u+.51*w)
+        local cut=math.sqrt(math.max(.22,1-(x/.060)^2))
+        local y=(.034+.004*wave)*cut*cos(w)
+        local z=-.022*cut*sin(w)
+        z=z+.0025*flute*wave
+        local point=at+r*vec(x,y,z)
+        return settle(point,f)
     end
+    return tuck,width
+end
+
+function l.wipe(m,f,at,r,grip)
+    m:at(at,r,function(m)
+        m:ball({0,0,0},{.058,.032,.022},milk,"cloth",16,.76)
+    end)
+    m:at(grip,r,function(m)
+        m:ball({.008,.012,-.012},{.028,.017,.022},milk,"cloth",14,.72)
+        m:ball({.017,.01,.01},{.015,.013,.028},milk,"cloth",14,.72)
+    end)
+    local press=ease(f,1682,1709)
+    local tuck,width=l.folds(f,at,r)
+    local previous
+    for k=0,11 do
+        local point={}
+        for i=0,16 do
+            local u=i/16-.5
+            point[i]=tuck(u,math.pi*(k-5)/10,1-k/11)
+            if k>0 and i>0 then
+                m:quad({previous[i-1],previous[i],point[i],point[i-1]},k==10 and "ded7c5" or milk,"cloth",{.17,.07})
+            end
+        end
+        previous=point
+    end
+    local angle=.014*sin(f*.16)-.068*sin(ease(f,1627,1654)*math.pi)
     weave(m,function(u,v)
-        local now=at+r*vec(ends(-u,v,angle))
-        if gather==1 then return now end
-        local left=phone+turn*vec(drape(u,v,1))
-        local reach=ease(f,1591,1601-2*v)
-        return mix(left,now,reach)+vec(-.007,.011,.021)*sin(reach*math.pi)*v
+        local start=tuck(u,math.pi*.6,0)
+        local x=(width+.027*v)*u+angle*v*v
+        local y=-(.143+.059*press)*v+.006*sin(16*u+3*v)
+        local z=-.006-.004*v+.008*cos(18*u+v)
+        local down=vec(x,y,z)
+        local startdrag=at+mix(r*vec(x,y,z),down,ease(v,.09,.76))
+        return settle(mix(start,startdrag,ease(v,0,.18)),f)
     end)
 end
 

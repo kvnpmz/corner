@@ -59,10 +59,32 @@ function checks.crossings(f,people)
         end)
         pairs[#pairs+1]={"Gus's hand",d.hand_shapes("G").R,"plate",plate,0}
     end
+    if people.B then
+        local tablecloth=d.shape(require("trattoria").surface)
+        local hands=d.hand_shapes("B")
+        pairs[#pairs+1]={"Boss's right hand",hands.R,"dinner table",tablecloth,0}
+        pairs[#pairs+1]={"Boss's left hand",hands.L,"dinner table",tablecloth,0}
+    end
     if people.B and f<746 then
         local gun=d.prop_shape("steel",f)
+        local edge=d.shape(function(m)
+            m:box({0,.701,1.525},{1.46,.088,2.4},"e1b990","cloth")
+        end)
+        local place=d.shape(function(m)
+            m:at({0,.745,2.493},ry(180),require("trattoria").plate)
+            m:at({-.334,.746,2.478},ry(-8),require("objects").basket)
+        end)
+        pairs[#pairs+1]={"Boss's resting hand",d.hand_shapes("B").L,"tabletop",edge,0}
+        pairs[#pairs+1]={"Boss's resting hand",d.hand_shapes("B").L,"place setting",place,0}
         pairs[#pairs+1]={"Boss's hand",d.hand_shapes("B").R,"gun before test",gun,0}
         pairs[#pairs+1]={"fork",d.prop_shape("fork",f),"gun",gun,0}
+    end
+    if people.G and f<1562 then
+        local phone=f<771 and "black" or "white"
+        local hem=d.shape(function(m)
+            require("patrons").hem(m,people.G.pose)
+        end)
+        pairs[#pairs+1]={"Gus's hem",hem,phone,d.prop_shape(phone,f),0}
     end
     if f<1562 then
         local function grip(who,object)
@@ -76,6 +98,45 @@ function checks.crossings(f,people)
         if f<746 then grip("B","fork") end
         if f>=777 and f<1130 then grip("B","steel") end
         if f>=777 then grip("M","white") grip("B","white") grip("G","white") end
+    end
+    if people.G and f>=1588 and f<1742 then
+        local car=require("car")
+        local hands=d.hand_shapes("G")
+        local towel=d.shape(function(m) car.towel(m,f) end)
+        local cuffs=d.shape(function(m) require("patrons").wrists("G",m,people.G.pose) end)
+        pairs[#pairs+1]={"G.R",hands.R,"striped cloth",towel,.0045}
+        pairs[#pairs+1]={"G.L",hands.L,"striped cloth",towel,0}
+        pairs[#pairs+1]={"G wrists",cuffs,"striped cloth",towel,0}
+        if f>=1618 and f<1683 then
+            local rim=d.shape(function(m)
+                m:at({.37,.879,.318},rx(23),function(m)
+                    local loop={}
+                    for i=0,32 do
+                        local a=i*math.pi/16
+                        loop[#loop+1]={.174*cos(a),.174*sin(a),0}
+                    end
+                    m:tube(loop,.016,"33232a","grain",8,.78,0,{1,4},nil,false)
+                end)
+            end)
+            pairs[#pairs+1]={"Cloth",towel,"wheel",rim,f>=1624 and f<1663 and .0045 or 0}
+            pairs[#pairs+1]={"G.R",hands.R,"wheel",rim,0}
+            pairs[#pairs+1]={"G.L",hands.L,"wheel",rim,f>=1670 and .004 or 0}
+        elseif f>=1683 then
+            local knob=d.shape(function(m)
+                m:ball({-.088,.744,.419},{.015,.015,.012},"ffffff","grain",8)
+            end)
+            pairs[#pairs+1]={"Cloth",towel,"knob",knob,f>=1715 and f<1727 and .0045 or 0}
+            pairs[#pairs+1]={"G.R",hands.R,"knob",knob,0}
+            pairs[#pairs+1]={"M.L",d.hand_shapes("M").L,"knob",knob,f>=1692 and f<1697 and .002 or 0}
+            pairs[#pairs+1]={"M.L",d.hand_shapes("M").L,"striped cloth",towel,0}
+        end
+        if f<1615 then
+            local phone=d.shape(function(m) car.cell(m,f) end)
+            pairs[#pairs+1]={"G.R",hands.R,"case",phone,0}
+            pairs[#pairs+1]={"G.L",hands.L,"case",phone,.0045}
+            pairs[#pairs+1]={"G wrists",cuffs,"case",phone,0}
+            pairs[#pairs+1]={"Cloth",towel,"case",phone,0}
+        end
     end
     return pairs
 end
@@ -117,15 +178,24 @@ local function wrists(play,start,finish)
     return "PASS "..report
 end
 
-local gestures={
-    fork={588,614},returnphone={716,777},passing={821,883},lists={1012,1066},
-    respect={1107,1130},credit={1130,1176},present={1384,1433},toast={1433,1519},
-    blessing={1519,1546},bolt={1546,1562},putaway={1588,1618},dial={1683,1744}
-}
-for action,span in pairs(gestures) do
-    checks["test_wrists_"..action]=function(play)
-        return wrists(play,span[1],span[2])
-    end
+function checks.test_reading_wrists(play)
+    return wrists(play,0,649)
+end
+
+function checks.test_exchange_wrists(play)
+    return wrists(play,649,1107)
+end
+
+function checks.test_reaction_wrists(play)
+    return wrists(play,1107,1384)
+end
+
+function checks.test_bundle_wrists(play)
+    return wrists(play,1384,1546)
+end
+
+function checks.test_departure_wrists(play)
+    return wrists(play,1546,play.N)
 end
 
 function checks.constraints(play,c)
@@ -169,6 +239,42 @@ function checks.constraints(play,c)
     c.contact("station",{live,live+4},function(f)
         return d.grip(play.pose("M",f),"L",{2}),vec(-.088,.744,.407)
     end,{tolerance=.003,every=true})
+    local car=require("car")
+    local linen=require("linen")
+    c.contact("folds",{1588,1742},function(f)
+        local _,_,grip=car.fabric(f)
+        return d.grip(play.pose("G",f),"R"),grip
+    end,{tolerance=.002,every=true})
+    local function nearest(f,onSurface)
+        local at,r=car.fabric(f)
+        local tuck=linen.folds(f,at,r)
+        local best,x,y=1
+        for k=0,11 do
+            for i=0,16 do
+                local a=tuck(i/16-.5,math.pi*(k-5)/10,1-k/11)
+                local b=onSurface(a)
+                local delta=dot(a-b,a-b)
+                if delta<best then best,x,y=delta,a,b end
+            end
+        end
+        return x,y
+    end
+    c.contact("firstwipe",{1627,1656},function(f)
+        return nearest(f,function(a)
+            local hub=vec(.37,.879,.318)
+            local p=rx(-23)*(a-hub)
+            local centre=hub+rx(23)*norm(vec(p[1],p[2],0))*.174
+            return centre+norm(a-centre)*.016
+        end)
+    end,{tolerance=.0035,every=true})
+    c.contact("secondwipe",{1715,1727},function(f)
+        return nearest(f,function(a)
+            local knob=vec(-.088,.744,.419)
+            local v=a-knob
+            local scale=math.sqrt((v[1]/.015)^2+(v[2]/.015)^2+(v[3]/.012)^2)
+            return knob+v*(1/scale)
+        end)
+    end,{tolerance=.0035,every=true})
     local function heart(who)
         return function(f)
             local _,normal=d.hand_axes(play.pose(who,f),"R")

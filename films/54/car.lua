@@ -22,44 +22,50 @@ end
 local function cloth(f)
     if f<1622 then
         local x,y,z=keys(f,{
-            {1588,.351,.734,.041},{1598,.274,.709,.049},{1615,.203,.82,.138},{1622,.221,.995,.255}
+            {1588,.294,.787,.118},{1598,.263,.77,.131},{1615,.204,.851,.159},{1622,.221,.995,.255}
         })
         return vec(x,y,z)
     end
     if f<1668 then
         local a,lift=keys(f,{{1622,151,.062},{1627,160,0},{1649,16,0},{1655,22,0},{1662,58,.031},{1668,81,.113}})
         local r=a*tau/360
-        return hub+tilt*vec(.17*cos(r),.17*sin(r),-.041-lift)
+        return hub+tilt*vec(.174*cos(r),.174*sin(r),-.041-lift)
     end
     local x,y,z=keys(f,{
         {1668,.397,1.094,.242},{1677,.183,.767,.175},{1697,.098,.718,.186},{1705,.036,.748,.304},
-        {1715,-.077,.765,.38},{1721,-.105,.728,.379},{1726,-.079,.746,.38},{1736,.062,.689,.279},{1741,.163,.62,.074}
+        {1715,-.097,.778,.387},{1717,-.108,.768,.376},{1721,-.123,.742,.37},{1724,-.11,.75,.374},{1726,-.098,.761,.38},
+        {1736,.062,.689,.279},{1741,.163,.62,.074}
     })
     return vec(x,y,z)
 end
 
+function car.fabric(f)
+    local u=ease(f,1612,1629)
+    local v=ease(f,1672,1708)
+    local fwd=norm(mix(mix(vec(.66,.34,.89),vec(.11,.48,.87),u),vec(-.58,.16,.88),v))
+    local palm=mix(mix(vec(.47,-.91,-.08),vec(.04,-.92,.51),u),vec(-.19,-.97,-.12),v)
+    local turn=align(norm(fwd*dot(fwd,palm)-palm),fwd)
+    local at=cloth(f)
+    local grip=at-turn*vec(-.018,.026,.035)
+    return at,turn,grip,fwd,palm
+end
+
 local function driver(p,f)
     local arms={}
-    if f<1669 then
+    do
         local at,r=white(f)
         local pick=at+r*vec(.034,-.135,.045)
         local u=ease(f,1611,1645)
-        local v=ease(f,1652,1669)
-        local place=mix(mix(pick,vec(.558,.712,.076),u),p.P["wrist.L"],v)
+        local v=ease(f,1656,1671)
+        local place=mix(mix(pick,vec(.558,.712,.076),u),p.P["wrist.L"]+vec(.016,.002,-.03),v)+vec(.028,0,-.018)*sin(v*math.pi)
         local hand=mix(mix(r*vec(-.39,.92,0),vec(0,.66,.55),u),vec(0,.29,1),v)
         local palm=mix(mix(r*vec(0,0,-1),vec(-1,0,-.15),u),vec(-.98,-.21,-.08),v)
         arms.L=d.spec(place,{.55,-1,-.42},hand,palm,v>.65 and "wheel" or u>.44 and "loose" or "slab")
     end
-    if f<1744 then
-        local pos=cloth(f)
-        local u=ease(f,1612,1629)
-        local ready=ease(f,1667,1678)
-        local v=ease(f,1682,1707)
-        local rim=mix(vec(.11,.7,.7),vec(.21,.34,.87),ready)
-        local fwd=mix(mix(vec(.66,.14,.73),rim,u),vec(-.61,.15,.85),v)
-        local palm=mix(mix(vec(.49,.06,-1),vec(.05,-.78,.6),u),vec(-.64,-.48,-.42),v)
-        local offset=vec(.003,-.006,-.038)
-        arms.R=d.touching("R",pos+offset,{-.49,-1,-.46},fwd,palm,"hold","pinch")
+    do
+        local _,_,grip,fwd,palm=car.fabric(f)
+        local elbow=mix(vec(-1.12,-1,-.46),vec(-.49,-1,-.46),ease(f,1612,1629))
+        arms.R=d.touching("R",grip,elbow,fwd,palm,"cup","pinch")
     end
     return d.repose(p,arms)
 end
@@ -94,15 +100,19 @@ function car.detail(key,m,p,f)
     m:belt(p,key=="G" and 1 or -1,plan.pos,plan.rot)
 end
 
-function car.moving(m,f)
+function car.cell(m,f)
     local phone,turn=white(f)
-    if f<1615 then
-        m:at(phone,turn,function(m) o.phone(m,true) end)
-    end
-    if f<1742 then
-        local r=rz(-8+13*sin(f*.11))*ry(180+69*ease(f,1606,1621)+83*ease(f,1616,1630)+28*ease(f,1630,1648))
-        linen.wipe(m,f,cloth(f),r,phone,turn)
-    end
+    m:at(phone,turn,function(m) o.phone(m,true) end)
+end
+
+function car.towel(m,f)
+    local at,turn,grip=car.fabric(f)
+    linen.wipe(m,f,at,turn,grip)
+end
+
+function car.moving(m,f)
+    if f<1615 then car.cell(m,f) end
+    if f<1742 then car.towel(m,f) end
     if f>=1692 then
         m:box({0,.746,.417},{.122,.036,.003},"eabe53","grain",1,-1)
         for i=-6,6 do

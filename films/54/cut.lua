@@ -13,7 +13,7 @@ function cut.cameras()
         clean=lens(.045,2.453,1.962,0,.79,2.476,58),
         weather=lens(-.244,1.419,1.651,-.04,1.318,.093,49),
         glass=lens(.398,1.115,1.822,.108,.912,2.413,45),
-        readagain=push(lens(-.13,1.464,1.906,.024,1.32,.11,49),lens(-.135,1.471,1.859,.034,1.353,.13,48)),
+        readagain=push(lens(-.13,1.438,1.905,.008,1.353,.111,47.5),lens(-.136,1.446,1.872,.009,1.36,.115,46.8)),
         boss=push(lens(.066,1.448,1.452,0,1.081,2.843,47),lens(.042,1.433,1.635,0,1.169,2.873,43)),
         returnphone=lens(-.757,1.626,1.583,-.131,1.111,.239,52),
         risk=lens(.085,1.951,1.731,.003,.856,2.509,68),
@@ -51,7 +51,7 @@ function cut.shots()
     shot("reading",0,"MG","two")
     shot("diet",128,"M")
     shot("lockeddoor",177,"D","entrance",1015)
-    shot("supper",216,"MGHSDB","reverse","high")
+    shot("supper",216,"MGHSDB","reverse",240)
     shot("secret",274,"MG")
     shot("proof",394,"MG")
     shot("basket",460,"B","clean")

@@ -58,7 +58,8 @@ function scene.base(key,f)
         local second=pulse(f,1373,9)
         local space=ease(f,1380,1396)-ease(f,1404,1425)
         local waist=ease(f,1375,1384)-ease(f,1402,1421)
-        return {hips=16*waist-12*whisper-3*(ease(f,153,218)-ease(f,648,696))-4.5*lower,x=-.106*space,bz=5*space+16*whisper+7*lower-5*greeting,bx=-3*(ease(f,589,613)-ease(f,648,696))-3*whisper-2*lower+4*greeting-4*space,roll=-5*whisper+5*first-6*second}
+        local turn=-2*(1-ease(f,153,211))-ease(f,588,614)-4*ease(f,658,711)+5*ease(f,779,816)+11*ease(f,1403,1425)
+        return {hips=turn+16*waist-3*(ease(f,153,218)-ease(f,648,696))-4.5*lower,x=-.106*space,bz=5*space+16*whisper+7*lower-5*greeting,bx=-3*(ease(f,589,613)-ease(f,648,696))-3*whisper-2*lower+4*greeting-4*space,roll=-5*whisper+5*first-6*second}
     elseif key=="M" then
         local complaint=ease(f,1118,1169)-ease(f,1207,1290)
         local ask=ease(f,222,255)-ease(f,578,617)
