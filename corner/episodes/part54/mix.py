@@ -35,7 +35,7 @@ def design(s):
     for f in [when("cue.downlow.peak-19"),when("line.danger.start"),ping+3,lift-24,lift+10,
               lift+103,lift+120,free+7,free+23,free+45,free+67,1301,1360,1375,1395,1407,1436,1498,1580]:
         s.fx("cloth",f,db=-39,seconds=.41)
-    for f,db in [(lift+12,-39),(lift+35,-35),(lift+79,-36),(lift+137,-37),(free+35,-36)]:
+    for f,db in [(lift+12,-39),(lift+35,-35),(lift+79,-36),(when("cue.pressure.peak"),-37),(free+35,-36)]:
         s.fx("knock",f,db=db)
     s.fx("cloth",lift+36,db=-34,seconds=1.34)
     s.fx("paper",lift+38,db=-41,seconds=1.29)

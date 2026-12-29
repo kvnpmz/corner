@@ -417,8 +417,8 @@
       37
     ],
     "intro": [
-      0.01,
-      1.82,
+      0.05,
+      1.806,
       -0.24,
       0,
       0.955,
@@ -445,7 +445,7 @@
         "G"
       ],
       "action": "The boss faces the last two men. The gun lies flat beside his dinner.",
-      "subtitles": "high",
+      "subtitles": 240,
       "set": "room"
     },
     {
@@ -456,7 +456,7 @@
         "B"
       ],
       "action": "A clean history will tell him whom to kill.",
-      "subtitles": "high",
+      "subtitles": 240,
       "set": "room"
     },
     {
@@ -500,7 +500,7 @@
     },
     {
       "id": "basket",
-      "at": 239,
+      "at": 254,
       "camera": "top",
       "set": "room",
       "visible": [
@@ -511,7 +511,7 @@
     },
     {
       "id": "confess",
-      "at": 264,
+      "at": 277,
       "camera": "rule",
       "set": "room",
       "visible": [
@@ -1359,8 +1359,8 @@
       135,
       {
         "to": [
-          -32,
-          -21
+          -41,
+          -28
         ],
         "cheat": 0,
         "manner": "turn"
