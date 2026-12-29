@@ -30,3 +30,10 @@ Feature: A second hearing can clear a line without rewriting the script
     And the padded line is heard as "I need forty thousand."
     Then the recording is flagged
     And both hearings remain in the report
+
+  @Hearing04 @tested
+  Scenario: Check a scratch reading before claiming a film
+    Given a short reading in a planning folder
+    When I request a local transcript of the middle half
+    Then the local listener receives that half once and reports times in the original recording
+    And the hearing judge receives no question or sound

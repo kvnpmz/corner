@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
@@ -19,7 +20,8 @@ public sealed partial class Recording
     public double Start { get; }
     public double? End { get; }
     public byte[] Pcm { get; }
-    public double Seconds => Pcm.Length/(2d*Rate);
+    readonly int sampleRate;
+    public double Seconds => Pcm.Length/(2d*sampleRate);
 
     [GeneratedRegex(@"^(.+)@(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)$")]
     private static partial Regex Window();
@@ -53,8 +55,11 @@ public sealed partial class Recording
         return Provenance.Unknown;
     }
 
-    public Recording(string source,string[]? bases = null,double room = 0)
+    public Recording(string source,string[]? bases = null,double room = 0) : this(source,bases,room,Rate) {}
+
+    Recording(string source,string[]? bases,double room,int rate)
     {
+        sampleRate = rate;
         Source = source;
         var window = Window().Match(source);
         string name = window.Success ? window.Groups[1].Value : source;
@@ -70,11 +75,21 @@ public sealed partial class Recording
         string trim = FormattableString.Invariant($"atrim=start={start:R}:end={end:R},asetpts=PTS-STARTPTS");
         if (lead > .01) trim += FormattableString.Invariant($",afade=t=in:d={Math.Min(.1,lead):F3}");
         if (room > 0) trim += FormattableString.Invariant($",afade=t=out:st={end-start-.1:F3}:d=0.1");
-        Pcm = Decode(Path,1,Rate,trim);
+        Pcm = Decode(Path,1,rate,trim);
         if (Seconds < .1) throw Failure.Usage($"no usable audio in {source}");
         if (Seconds > Longest) throw Failure.Usage($"{source} is longer than {Longest} s, add @START:END in seconds");
         Sha256 = Directed.Digest(Pcm);
         Unchanged();
+    }
+
+    /// Decode the bounded excerpt once at the local listener's input rate.
+    internal static (Recording Clip,float[] Mono) Local(string source,string[] bases)
+    {
+        var clip=new Recording(source,bases,0,Sound.Rate);
+        var mono=new float[clip.Pcm.Length/2];
+        for (int i=0;i<mono.Length;i++)
+            mono[i]=BinaryPrimitives.ReadInt16LittleEndian(clip.Pcm.AsSpan(2*i,2))/32768f;
+        return (clip,mono);
     }
 
     internal void Unchanged()
@@ -110,7 +125,7 @@ public sealed partial class Recording
         finally { if (!proc.HasExited) { proc.Kill(true); proc.WaitForExit(); } }
     }
 
-    public byte[] Wav() => Wav(Pcm,1,Rate);
+    public byte[] Wav() => Wav(Pcm,1,sampleRate);
 
     internal static byte[] Wav(ReadOnlySpan<byte> pcm,int channels,int rate)
     {

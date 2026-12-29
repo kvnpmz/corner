@@ -4,11 +4,37 @@ namespace Gia;
 
 public static class Listen
 {
-    /// Ask about a recording or compare takes. Only this explicit request sends their sound.
+    /// Transcribe a clip locally or explicitly send a question about a recording or takes.
     public static Result Run(Context ctx) => Run(ctx,null,null);
 
-    public static Result Run(Context ctx,Func<Context,CancellationToken,IHearingJudge>? judge,TextWriter? notice)
+    static Result Local(Context ctx,Func<Context,IListener> open)
     {
+        var args=ctx.Parse("local");
+        args.Require(1);
+        if (!args.Has("local")) throw Failure.Usage("Use gia listen FILE --local");
+        var (clip,mono)=Recording.Local(args[0],[Directory.GetCurrentDirectory(),ctx.Root]);
+        using var slot=Resources.Reserve(ctx,"transcribe",ctx.Settings.Number("limits.transcribe_slots"),
+            ctx.Settings.Number("limits.queue_timeout_seconds",1800),()=>Resources.Cancel.IsCancellationRequested,_=>{});
+        using var ears=open(ctx);
+        var heard=ears.Hear(mono);
+        clip.Unchanged();
+        var result=new Result().Note($"Local transcription • {ears.Backend} • {clip.Seconds:F2}s")
+            .Note(heard.Text.Length>0 ? heard.Text : "No speech recognised");
+        result.Data["source"]=clip.Source;
+        result.Data["local"]=true;
+        result.Data["backend"]=ears.Backend;
+        result.Data["seconds"]=clip.Seconds;
+        result.Data["start"]=clip.Start;
+        result.Data["heard"]=heard.Text;
+        result.Data["words"]=heard.Words.Select(w=>new {text=w.Text,start=clip.Start+w.Start,end=clip.Start+w.End}).ToArray();
+        result.Data["usage"]=new {asked=0,reused=0,sent="0.0s",tokens=0};
+        return result;
+    }
+
+    public static Result Run(Context ctx,Func<Context,CancellationToken,IHearingJudge>? judge,TextWriter? notice,
+                             Func<Context,IListener>? transcribe=null)
+    {
+        if (ctx.Arguments.Contains("--local")) return Local(ctx,transcribe ?? Parts.Listener);
         var args = ctx.Parse("fresh ours","ask choices effort wait");
         args.Require(1,Enquiry.Takes.Length);
         string ask = args.Get("ask") ?? throw Failure.Usage("--ask needs a question");

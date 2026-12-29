@@ -22,7 +22,7 @@ public static class Help
         "geometry"=>"[--cast NAME] [--path PATH] [--portrait] [--glb]",
         "inspect"=>"FILE [--outline | --summary | --imports | --symbol NAME | --callers NAME | --changed [--base FILE]] | --map [N] [--budget TOKENS] [--page PAGE] [--if-sha PREFIX]",
         "lint"=>"[N] [--strict]",
-        "listen"=>"CLIP ... --ask QUESTION [--choices WORDS] [--fresh] [--ours] [--effort EFFORT] [--wait SECONDS]",
+        "listen"=>"CLIP --local | CLIP ... --ask QUESTION [--choices WORDS] [--fresh] [--ours] [--effort EFFORT] [--wait SECONDS]",
         "look"=>"N [--movie FILE | --fine NUMBER \"REASON\" | --tell | --repair] [--by VIEWER]",
         "metrics"=>"[--episodes RANGE] [--discover N] [--write] [--audit A-B] [--against A-B] [--draft]",
         "numbers"=>"[daily | pull [--platform youtube|instagram|tiktok] | report [--date YYYY-MM-DD] | history | path [--date YYYY-MM-DD] | reindex]",
@@ -59,6 +59,7 @@ public static class Help
     {
         string[] words=cmd.Split(' ');
         if (CommandGuide.Example(words) is string detail) return detail;
+        if (words.Contains("--local")) return "Get the words and their times on this computer";
         if (words.Contains("--records")) return "Restore saved choices and timing for an existing translation";
         if (words.Contains("--draft") && words.Contains("--audit")) return "Compare the two batches and start an audit report";
         if (words.Contains("--audit")) return "Measure a batch from its records";

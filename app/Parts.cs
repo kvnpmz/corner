@@ -116,7 +116,7 @@ public static class Parts
         ["ratchet"] = new(RatchetCommand.Run, "Compare quality", "gia ratchet 56"),
         ["review"] = new(ReviewCommand.Run, "Examine a cut", "gia review 56 --overview", "gia review 56 --frame 40", "gia review 56 --speech"),
         ["look"] = new(LookCommand.Run, "Ask a fresh viewer", "gia look 56", "gia look 56 --tell", "gia look 56 --repair", "gia look 56 --fine 1 \"The hand clears the door before it shuts.\""),
-        ["listen"] = new(Listen.Run, "Ask about sound", "gia listen masters/part56.mp4@1:3 --ask \"Where is the pause?\""),
+        ["listen"] = new(Listen.Run, "Ask about sound", "gia listen line.wav --local", "gia listen masters/part56.mp4@1:3 --ask \"Where is the pause?\""),
         ["save"] = new(Save.Run, "Retry a milestone", "gia save 19 prep"),
         ["reference"] = new(Reference.Run, "Find past examples", "gia reference find poster", "gia reference frames 26 90,910"),
         ["geometry"] = new(Geometry.Run, "Inspect the cast", "gia geometry --cast M", "gia geometry --cast D --path legacy --portrait --glb"),
