@@ -569,6 +569,22 @@ end
 
 **Contact.** In `crossings`, `order` lists visible actors. `people[key]` has `pose`, `mesh` and `shapes`. Use `d.hand_shapes(key)` for both hands by side, `d.shape(function(m) ... end)` for a piece you draw or `d.prop_shape(name,f)` for a prop if it is shown. Here `d` is `require("house.drawing")`. `m:snapshot("shirt")` in `set.details` saves the body as drawn up to that point in `people[key].shapes.shirt`. If a hand holds an object, measure it with a small grip depth. A missing pair can never warn you.
 
+If Marv pats Gus on the shoulder, his fingers can land neatly on the shirt while his sleeve cuts into it. Check the hand on its own and the two bodies together. In `checks.lua`, put this before `return checks`. If you already have a `crossings` function, add these pairs to its list.
+
+```lua
+local d=require("house.drawing")
+function checks.crossings(f,people)
+    if f<48 or f>=80 or not people.M or not people.G then return {} end
+    local hands=d.hand_shapes("M")
+    return {
+        {"Marv's left hand",hands.L,"Gus",people.G.mesh,.003},
+        {"Marv",people.M.mesh,"Gus",people.G.mesh,.003}
+    }
+end
+```
+
+Here the gesture lasts from frame 48 through 79 and the cloth can give 3 mm. Choose the actual interval and how far the surfaces should press together. Try `./gia direct N rehearse 48,64,79 --contacts`. GIA adds the two rows to the automatic checks. If only the second shows a problem, look at the sleeves, shoulders and heads. Zero overlap can still mean a hand is hovering. Check the touch with a close view or a distance test.
+
 **The scene checker.** `./gia check N` tries the logic. `./gia check N --deep` goes further. Follow [the scene checker](Scenes.md) to test contact, a prop changing hands, gaze, sound sync and continuity across cuts. `./gia verify N` checks the current movie and all the work that made it. Preparing the candidate runs this too.
 
 ## The film's card

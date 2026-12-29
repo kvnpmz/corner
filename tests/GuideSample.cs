@@ -77,6 +77,50 @@ public sealed partial class GuideCommands
     }
 
     [Fact]
+    public void AHandCanBeClearWhileThePrintedBodyCheckFindsAnOverlap()
+    {
+        string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.crossings"));
+        string checks="local checks={}\n"+snippet+"\nreturn checks";
+        using var film=new ClearanceFilm();
+        JsonObject scene=BusinessFilm.Scene("{}");
+        scene.O("actors")["G"]=JsonNode.Parse("""{"stand":[-0.3,0,0]}""");
+        scene.A("shots")[0].Obj().A("visible").Add("G");
+        scene.A("shots").Add(JsonNode.Parse("""{"id":"alone","at":74,"visible":["M"],"camera":"one"}"""));
+        scene.A("shots").Add(JsonNode.Parse("""{"id":"again","at":79,"visible":["G","M"],"camera":"one"}"""));
+        int[] frames=[47,48,64,74,79,80];
+        using (var play=film.Open(scene,checks:checks))
+        {
+            var (report,warnings)=Clearance.Survey(play,frames);
+            Assert.Empty(warnings);
+            Assert.Equal(48,report.I("pairs"));
+            Assert.Equal([48,64,79],report.A("problems").Select(r=>r.Obj().I("frame")).ToArray());
+            Assert.All(report.A("problems"),r=>
+            {
+                Assert.Equal("crossing",r.Obj().S("kind"));
+                Assert.Equal("Marv",r.Obj().S("first"));
+                Assert.Equal("Gus",r.Obj().S("second"));
+            });
+            var pairs=report.A("declared").Select(Data.Obj).Where(row=>row.S("second")=="Gus").ToArray();
+            Assert.Equal(["Marv's left hand","Marv"],pairs.Select(p=>p.S("first")));
+            Assert.All(pairs,p=>Assert.True(JsonNode.DeepEquals(p["on"],JsonNode.Parse("[[48,48],[64,64],[79,79]]"))));
+            var contacts=Clearance.Contacts(play,64);
+            Assert.Equal(10,contacts.Count);
+            var rows=contacts.Where(r=>r.Obj().S("pair").StartsWith("Marv",StringComparison.Ordinal)).ToArray();
+            Assert.Equal(2,rows.Length);
+            Assert.Equal("Marv's left hand / Gus",rows[0].Obj().S("pair"));
+            Assert.Equal(0,rows[0].Obj().N("mm"));
+            Assert.Equal("Marv / Gus",rows[1].Obj().S("pair"));
+            Assert.True(rows[1].Obj().N("mm")>3);
+            Assert.All(rows,r=>Assert.Equal(3,r.Obj().N("give")));
+        }
+        scene.O("actors").O("G").A("stand")[0]=-1;
+        using var fixedPlay=film.Open(scene,checks:checks);
+        var (apart,_)=Clearance.Survey(fixedPlay,frames);
+        Assert.Equal(48,apart.I("pairs"));
+        Assert.Empty(apart.A("problems"));
+    }
+
+    [Fact]
     public void SevenPrintedFilesMakeTheBusStopScene()
     {
         using var p=new ReviewProject();
