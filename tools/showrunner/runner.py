@@ -55,6 +55,13 @@ def ready(place, part):
     return dict(movie=path, sha256=movie.get('sha256') or sha256(path), seconds=round((says.get('media') or {}).get('duration') or 0, 2))
 
 
+def over(place, part):
+    """A finished film that needs nothing more from produce.sh, or None. Its last step looks for broken bodies, and a restart must not skip that."""
+    found, mark = ready(place, part), place.hands_off / f'part{part}' / 'done'
+    released = (place.corner / 'films' / f'part{part}.mp4').exists()
+    return found if released or mark.exists() and mark.read_text().strip() == 'finished' else None
+
+
 def stage(place, part, mine):
     """The next step for one episode, from what exists. None means it is done."""
     if mine.get('stopped'):
@@ -149,7 +156,7 @@ def work(place, name):
         batch, jobs = plans.load(place, name), {}
         (plans.home(place, name) / STOP).unlink(missing_ok=True)
         for part, mine in batch['episodes'].items():
-            if not mine.get('finished') and (found := ready(place, int(part))):
+            if not mine.get('finished') and (found := over(place, int(part))):
                 mine['finished'] = dict(found, at=place.now().isoformat())
         note(place, name, 'working on ' + fresh.parts([int(n) for n in batch['episodes']]))
         shown = None
@@ -172,13 +179,15 @@ def work(place, name):
                 mine = batch['episodes'][str(part)]
                 if not room(jobs) or mine.get('wait_until', 0) > time.time():
                     continue
-                if step == 'build' and (found := ready(place, part)):
+                if step == 'build' and (found := over(place, part)):
                     mine['finished'] = dict(found, at=place.now().isoformat())
                     continue
                 jobs[part] = begin(place, part, step, mine)
                 note(place, name, f'Part {part}: {STAGES[step]} starts')
             batch['now'] = {str(n): dict(step=j['step'], since=j['since']) for n, j in jobs.items()}
             batch['state'] = 'started' if waiting or jobs else 'finished'
+            if batch['state'] == 'finished':
+                batch['guides_after'] = plans.guides(place)
             if shown != (shown := json.dumps(batch, sort_keys=True)):
                 plans.save(place, batch)
             if not jobs and (stop or not waiting):
@@ -244,6 +253,7 @@ def start(place, name):
         for old in ('stopped', 'wait_until', 'quick_since'):
             mine.pop(old, None)
     batch['state'] = 'started'
+    batch.pop('guides_after', None)
     plans.save(place, batch)
     with (plans.home(place, name) / 'runner.txt').open('a') as out:
         own(place, out.name)

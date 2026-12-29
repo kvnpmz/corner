@@ -1,0 +1,395 @@
+{
+ "movie": "corner/films/part21.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 65,
+ "took": 30,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 23133,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3399,
+   "output_tokens_details": {
+    "thinking_tokens": 760
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 23133,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3399,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 23133,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 23133
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2534458,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Driver behind the windscreen, no hands in view; head, neck and collar join."
+  },
+  {
+   "picture": 2,
+   "seen": "Driver without visible hands; the passing man's sleeve is cut off by the frame."
+  },
+  {
+   "picture": 3,
+   "seen": "Man in stripes holds the case by its handle, hand comes out of the white cuff."
+  },
+  {
+   "picture": 4,
+   "seen": "Both of the man's hands sit in their cuffs, case is held; the woman's hand joins her sleeve."
+  },
+  {
+   "picture": 5,
+   "seen": "Doorman's and guest's hands come out of their cuffs, case is held."
+  },
+  {
+   "picture": 6,
+   "seen": "Arms hang normally, hands join the cuffs, case is held."
+  },
+  {
+   "picture": 7,
+   "seen": "Close-up of the head, no hands; neck fills the collar."
+  },
+  {
+   "picture": 8,
+   "seen": "One hand rests on the knee out of its cuff, the other grips the tool."
+  },
+  {
+   "picture": 9,
+   "seen": "Same pose, hand on knee and hand around the grip, both joined."
+  },
+  {
+   "picture": 10,
+   "seen": "Same pose, both hands joined to the cuffs."
+  },
+  {
+   "picture": 11,
+   "seen": "Same pose, both hands joined to the cuffs."
+  },
+  {
+   "picture": 12,
+   "seen": "Fingers wrap around the grip, wrist is cut off by the frame."
+  },
+  {
+   "picture": 13,
+   "seen": "Fingers wrap around the grip, wrist is cut off by the frame."
+  },
+  {
+   "picture": 14,
+   "seen": "Driver close-up, no hands; neck sits in a wide collar."
+  },
+  {
+   "picture": 15,
+   "seen": "Driver close-up, no hands; neck sits in the collar."
+  },
+  {
+   "picture": 16,
+   "seen": "Only trouser legs and red shoes under the door, joined."
+  },
+  {
+   "picture": 17,
+   "seen": "Trouser leg and red shoe, joined."
+  },
+  {
+   "picture": 18,
+   "seen": "Two trouser legs and shoes, joined."
+  },
+  {
+   "picture": 19,
+   "seen": "Two trouser legs and shoes close together, joined."
+  },
+  {
+   "picture": 20,
+   "seen": "Case on the floor, a shoe sole behind it, no hands."
+  },
+  {
+   "picture": 21,
+   "seen": "Hand holds the grip, but bends sharply back from the sleeve with the cuff behind it."
+  },
+  {
+   "picture": 22,
+   "seen": "Arm reaches down, hand holds the grip and bends back at the wrist, cuff shows on the far side."
+  },
+  {
+   "picture": 23,
+   "seen": "Arm reaches down, hand holds the grip, cuff shows behind the wrist."
+  },
+  {
+   "picture": 24,
+   "seen": "Only the tool and the case, no body."
+  },
+  {
+   "picture": 25,
+   "seen": "Only the tool and the case, no body."
+  },
+  {
+   "picture": 26,
+   "seen": "Hand grips the handle with the thumb on the button; wrist bends sharply and a pointed cuff corner sticks out."
+  },
+  {
+   "picture": 27,
+   "seen": "Same grip, same sharp wrist and pointed cuff corner."
+  },
+  {
+   "picture": 28,
+   "seen": "Leaning forward, arm runs out of the frame, no hands visible."
+  },
+  {
+   "picture": 29,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 30,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 31,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 32,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 33,
+   "seen": "No hands visible, but a small skin-coloured oval sits loose under the chin beside the neck."
+  },
+  {
+   "picture": 34,
+   "seen": "No hands visible, the oval is gone."
+  },
+  {
+   "picture": 35,
+   "seen": "Hand covers the nose and mouth, comes out of its white cuff."
+  },
+  {
+   "picture": 36,
+   "seen": "Fingers loosen on the grip, thumb on the button; same sharp wrist and cuff corner."
+  },
+  {
+   "picture": 37,
+   "seen": "Fingers close around the grip; same sharp wrist and cuff corner."
+  },
+  {
+   "picture": 38,
+   "seen": "Only the tool and the case, no body."
+  },
+  {
+   "picture": 39,
+   "seen": "Tool head comes off its rod as part of the story, no body."
+  },
+  {
+   "picture": 40,
+   "seen": "Tool head alone at the case, no body."
+  },
+  {
+   "picture": 41,
+   "seen": "Driver's hand rises in front of the chest; the wide cuff is turned to the viewer with the hand at its edge."
+  },
+  {
+   "picture": 42,
+   "seen": "Driver's hand is at the headphone and comes out of the cuff."
+  },
+  {
+   "picture": 43,
+   "seen": "Same pose, hand joins the cuff."
+  },
+  {
+   "picture": 44,
+   "seen": "Driver pulls the ear cup away, hand joins the cuff."
+  },
+  {
+   "picture": 45,
+   "seen": "Hand pinches the nose, joined to its cuff; other arm runs out of the frame."
+  },
+  {
+   "picture": 46,
+   "seen": "Same pose, hand joined to its cuff."
+  },
+  {
+   "picture": 47,
+   "seen": "Same pose, hand joined to its cuff."
+  },
+  {
+   "picture": 48,
+   "seen": "Same pose, hand joined to its cuff."
+  },
+  {
+   "picture": 49,
+   "seen": "Hand over the nose, joined to its cuff."
+  },
+  {
+   "picture": 50,
+   "seen": "Hand is down, the other hand is just visible at the lower edge."
+  },
+  {
+   "picture": 51,
+   "seen": "Same pose, only a bit of the hand at the lower edge."
+  },
+  {
+   "picture": 52,
+   "seen": "Trouser legs and red shoes, joined."
+  },
+  {
+   "picture": 53,
+   "seen": "Trouser legs and red shoes, joined."
+  },
+  {
+   "picture": 54,
+   "seen": "Legs further apart, shoes joined."
+  },
+  {
+   "picture": 55,
+   "seen": "Leaning forward, no hands visible; neck fills the collar."
+  },
+  {
+   "picture": 56,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 57,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 58,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 59,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 60,
+   "seen": "Head turned a little, no hands visible."
+  },
+  {
+   "picture": 61,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 62,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 63,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 64,
+   "seen": "Same pose, no hands visible."
+  },
+  {
+   "picture": 65,
+   "seen": "Fingers of a raised hand enter at the left edge, sleeve is out of frame; paper at the nose is the gag."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    33
+   ],
+   "who": "Man in the blue suit with the earpiece",
+   "part": "Throat, under the chin",
+   "wrong": "A small skin-coloured oval sits loose beside the neck, over the collar and jacket, joined to nothing. It is gone in the next picture.",
+   "should": "Nothing should be there; if it is meant as a swallowing lump or a fingertip, it should be attached to the throat or the hand.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "delay",
+     "frame": 807,
+     "second": 26.9
+    }
+   ]
+  },
+  {
+   "pictures": [
+    21,
+    22,
+    26,
+    27,
+    36,
+    37
+   ],
+   "who": "Man in the blue suit with the earpiece",
+   "part": "Wrist and cuff of the hand holding the tool",
+   "wrong": "The hand bends sharply back from the forearm, and the white cuff shows behind it or sticks out as a pointed corner beside the grip.",
+   "should": "The hand should continue from the sleeve with a softer bend, and the cuff should sit around the wrist.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "drop",
+     "frame": 528,
+     "second": 17.6
+    },
+    {
+     "shot": "drop",
+     "frame": 549,
+     "second": 18.3
+    },
+    {
+     "shot": "abort",
+     "frame": 631,
+     "second": 21.0
+    },
+    {
+     "shot": "abort",
+     "frame": 651,
+     "second": 21.7
+    },
+    {
+     "shot": "hold",
+     "frame": 886,
+     "second": 29.5
+    },
+    {
+     "shot": "hold",
+     "frame": 911,
+     "second": 30.4
+    }
+   ]
+  },
+  {
+   "pictures": [
+    41
+   ],
+   "who": "Blond driver with the headphones",
+   "part": "Cuff of the raised hand",
+   "wrong": "The cuff is too wide and turned towards the viewer, so the hand seems to start at its edge instead of filling it. It shows only while the hand is moving up.",
+   "should": "The wrist should come out of the middle of the cuff, and the cuff should fit closely around it.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "monitor",
+     "frame": 1026,
+     "second": 34.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 """What the owner sees when a batch ends: the movies, what each one tried, and what went wrong on the way."""
+import subprocess
 from collections import defaultdict
 
 import batch as plans
@@ -16,6 +17,15 @@ FILE = 'REPORT.md'
 def delivered(record, test):
     """Whether the finished film does what it was meant to try. None while nobody has described it."""
     return learn.check(records.traits(record), test['condition']) if records.traits(record) else None
+
+
+def looked_over(place, n):
+    """What the look for broken bodies and clothes has to say about this movie, in lines for the owner."""
+    tool = place.root / 'tools' / 'viewer' / 'look'
+    if not tool.exists():
+        return []
+    done = subprocess.run([str(tool), str(n), '--tell'], cwd=place.root, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    return [f'* {line}' for line in done.stdout.splitlines()]
 
 
 def film(place, n, mine):
@@ -39,7 +49,7 @@ def film(place, n, mine):
         out.append(f"* It became a different kind of story than planned: {told['family']} instead of {meant['family']}.")
     if now['sha256'] != mine['finished']['sha256']:
         out.append('* It was changed after this batch finished it.')
-    return out + ['']
+    return out + looked_over(place, n) + ['']
 
 
 def together(place, done):
@@ -74,7 +84,8 @@ def build(place, name):
         out += ['## Not finished', '', *[f'* {row}' for row in runner.rows(place, batch) if int(row.split(':')[0].split()[1]) not in done], '']
     trouble = [f"* Part {n}: {runner.STAGES[t['step']]} took more than one try" for n, m in parts.items()
                for t in m.get('earlier', []) + m.get('tries', []) if not t['ok']]
-    changed = [g for g, sha in (batch.get('guides') or {}).items() if plans.guides(place).get(g) != sha]
+    after = batch.get('guides_after') or plans.guides(place)
+    changed = [g for g, sha in (batch.get('guides') or {}).items() if after.get(g) != sha]
     trouble += [f'* {g} was changed while the batch was running, so later episodes may follow newer rules.' for g in changed]
     if trouble:
         out += ['## On the way', '', *dict.fromkeys(trouble), '']

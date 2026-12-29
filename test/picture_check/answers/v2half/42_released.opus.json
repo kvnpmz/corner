@@ -1,0 +1,401 @@
+{
+ "movie": "corner/films/part42.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 74,
+ "took": 38,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 26082,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3500,
+   "output_tokens_details": {
+    "thinking_tokens": 770
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 26082,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3500,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 26082,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 26082
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2790603,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Car and small background guests; no broken arms visible."
+  },
+  {
+   "picture": 2,
+   "seen": "Guests stand with simple arms, all joined."
+  },
+  {
+   "picture": 3,
+   "seen": "Two men getting out, mostly hidden by the car and doors."
+  },
+  {
+   "picture": 4,
+   "seen": "Both men from behind, arms down, sleeves closed."
+  },
+  {
+   "picture": 5,
+   "seen": "Arms hang down, hands come out of the cuffs."
+  },
+  {
+   "picture": 6,
+   "seen": "Arms hang down, hands come out of the cuffs."
+  },
+  {
+   "picture": 7,
+   "seen": "Old man's raised sleeve ends in an open ring; the hand is folded down beside it onto the blond man's shoulder."
+  },
+  {
+   "picture": 8,
+   "seen": "Old man points; hand comes out of a very wide cuff on a sharply bent arm."
+  },
+  {
+   "picture": 9,
+   "seen": "Both hands under the plates, sleeves joined."
+  },
+  {
+   "picture": 10,
+   "seen": "Both hands under the plates, sleeves joined."
+  },
+  {
+   "picture": 11,
+   "seen": "Blond man walks with arm down; dark-haired man holds the plates."
+  },
+  {
+   "picture": 12,
+   "seen": "Arm down with hand in cuff; plates are held."
+  },
+  {
+   "picture": 13,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 14,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 15,
+   "seen": "Hands under the plates, partly behind the subtitle."
+  },
+  {
+   "picture": 16,
+   "seen": "Hands under the plates, sleeves joined."
+  },
+  {
+   "picture": 17,
+   "seen": "Blond man's arm down, the other holds the plates."
+  },
+  {
+   "picture": 18,
+   "seen": "Blond man raises his forearm, hand comes out of the cuff."
+  },
+  {
+   "picture": 19,
+   "seen": "Forearm raised, hand comes out of the cuff."
+  },
+  {
+   "picture": 20,
+   "seen": "Hand on chest, comes out of a slightly wide cuff."
+  },
+  {
+   "picture": 21,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 22,
+   "seen": "Head bowed, upper arms whole."
+  },
+  {
+   "picture": 23,
+   "seen": "Hands mostly hidden under the plates."
+  },
+  {
+   "picture": 24,
+   "seen": "Hands mostly hidden under the plates."
+  },
+  {
+   "picture": 25,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 26,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 27,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 28,
+   "seen": "Arm down with hand in cuff; plates are held."
+  },
+  {
+   "picture": 29,
+   "seen": "Arm down with hand in cuff; plates are held."
+  },
+  {
+   "picture": 30,
+   "seen": "No hands visible, collar and shoulders whole."
+  },
+  {
+   "picture": 31,
+   "seen": "No hands visible, collar and shoulders whole."
+  },
+  {
+   "picture": 32,
+   "seen": "No hands visible, collar and shoulders whole."
+  },
+  {
+   "picture": 33,
+   "seen": "No hands visible, collar and shoulders whole."
+  },
+  {
+   "picture": 34,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 35,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 36,
+   "seen": "Head turned to the side, neck and sleeves whole."
+  },
+  {
+   "picture": 37,
+   "seen": "No hands visible, sleeves whole."
+  },
+  {
+   "picture": 38,
+   "seen": "No hands visible, sleeves whole."
+  },
+  {
+   "picture": 39,
+   "seen": "Woman's hand is mostly hidden behind the hanging shoes; bare feet join the legs."
+  },
+  {
+   "picture": 40,
+   "seen": "Woman waves, hand comes straight out of the cuff."
+  },
+  {
+   "picture": 41,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 42,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 43,
+   "seen": "Hands under the plates, partly behind the subtitle."
+  },
+  {
+   "picture": 44,
+   "seen": "Hands under the plates, partly behind the subtitle."
+  },
+  {
+   "picture": 45,
+   "seen": "No hands visible, shoulders whole."
+  },
+  {
+   "picture": 46,
+   "seen": "No hands visible, shoulders whole."
+  },
+  {
+   "picture": 47,
+   "seen": "No hands visible, collar whole."
+  },
+  {
+   "picture": 48,
+   "seen": "Head turned, neck and collar whole."
+  },
+  {
+   "picture": 49,
+   "seen": "No hands visible, sleeves whole."
+  },
+  {
+   "picture": 50,
+   "seen": "No hands visible, sleeves whole."
+  },
+  {
+   "picture": 51,
+   "seen": "No hands visible, sleeves whole."
+  },
+  {
+   "picture": 52,
+   "seen": "Arm down with hand in cuff; plates are held."
+  },
+  {
+   "picture": 53,
+   "seen": "Arm down with hand in cuff; plates are held."
+  },
+  {
+   "picture": 54,
+   "seen": "Arms at his sides, hands out of frame."
+  },
+  {
+   "picture": 55,
+   "seen": "Head bowed, hands out of frame."
+  },
+  {
+   "picture": 56,
+   "seen": "Head bowed, hands out of frame."
+  },
+  {
+   "picture": 57,
+   "seen": "No hands visible, shoulders whole."
+  },
+  {
+   "picture": 58,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 59,
+   "seen": "Upper arms only, sleeves whole."
+  },
+  {
+   "picture": 60,
+   "seen": "Blond man reaches out with both hands from the cuffs; the other man holds the plates."
+  },
+  {
+   "picture": 61,
+   "seen": "Blond man holds both plates, hands come out of the cuffs."
+  },
+  {
+   "picture": 62,
+   "seen": "Plates go down to the table, near hand at the rim of the plate."
+  },
+  {
+   "picture": 63,
+   "seen": "Hand hangs by the hip and comes out of the cuff."
+  },
+  {
+   "picture": 64,
+   "seen": "Open palm lies bent across the front of the round cuff."
+  },
+  {
+   "picture": 65,
+   "seen": "Both men crouch with hands on their knees, sleeves joined."
+  },
+  {
+   "picture": 66,
+   "seen": "Both men crouch with hands on their knees, sleeves joined."
+  },
+  {
+   "picture": 67,
+   "seen": "Hands on knees, sleeves joined."
+  },
+  {
+   "picture": 68,
+   "seen": "Hands on knees, sleeves joined."
+  },
+  {
+   "picture": 69,
+   "seen": "Hands on knees, sleeves joined."
+  },
+  {
+   "picture": 70,
+   "seen": "Hands on knees, sleeves joined."
+  },
+  {
+   "picture": 71,
+   "seen": "Hands on knees, sleeves joined."
+  },
+  {
+   "picture": 72,
+   "seen": "Hands on knees, sleeves joined."
+  },
+  {
+   "picture": 73,
+   "seen": "Thumbs up, hand comes out of a wide cuff at the picture edge."
+  },
+  {
+   "picture": 74,
+   "seen": "Thumbs up, hand tilted in a wide cuff but still joined."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    7
+   ],
+   "who": "Old man with white hair and moustache",
+   "part": "Raised hand and sleeve cuff behind the blond man's shoulder",
+   "wrong": "The sleeve ends in an open, hollow ring pointing up, and the hand does not come out of it. It sits beside the ring, folded sharply down onto the shoulder.",
+   "should": "The hand should come straight out of the cuff, fill the opening and rest on the shoulder with a natural bend of the wrist.",
+   "level": "broken",
+   "at": [
+    {
+     "shot": "warning",
+     "frame": 128,
+     "second": 4.3
+    }
+   ]
+  },
+  {
+   "pictures": [
+    8
+   ],
+   "who": "Old man with white hair and moustache",
+   "part": "Cuff and wrist of the pointing arm",
+   "wrong": "The cuff is a very wide ring facing the viewer, and the wrist leaves it at a sharp angle to the bulky, bent sleeve.",
+   "should": "The cuff should sit closer around the wrist, with forearm and hand in one line towards the pointing finger.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "point",
+     "frame": 149,
+     "second": 5.0
+    }
+   ]
+  },
+  {
+   "pictures": [
+    64
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Wrist and cuff of the open hand",
+   "wrong": "The hand lies bent across the front of the round cuff, so the wrist looks kinked and not clearly joined to the sleeve.",
+   "should": "The wrist should come out of the middle of the cuff and lead smoothly into the open palm.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "open",
+     "frame": 1453,
+     "second": 48.4
+    }
+   ]
+  }
+ ]
+}

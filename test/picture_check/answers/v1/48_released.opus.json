@@ -1,0 +1,367 @@
+{
+ "movie": "corner/films/part48.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 1.0,
+ "shown": 74,
+ "took": 52,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 94139,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3777,
+   "output_tokens_details": {
+    "thinking_tokens": 1150
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 94139,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3777,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 94139,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 94139
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.8290304,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Arms hang down out of frame, no hands visible; collar sits closed round the neck."
+  },
+  {
+   "picture": 2,
+   "seen": "Same as 1, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 3,
+   "seen": "Both men's arms go down behind the table; cuffs end at the hands on their laps, mostly hidden."
+  },
+  {
+   "picture": 4,
+   "seen": "Same pose as 3, sleeves and cuffs whole."
+  },
+  {
+   "picture": 5,
+   "seen": "Doctor's hand comes out of the gold-trimmed sleeve and holds the pen on the pad."
+  },
+  {
+   "picture": 6,
+   "seen": "Blond man's arms hang down, elbows bent, hands out of frame."
+  },
+  {
+   "picture": 7,
+   "seen": "Blond man's forearm rises steeply and the pointing hand leaves the cuff sideways at almost a right angle."
+  },
+  {
+   "picture": 8,
+   "seen": "Only the car, no people."
+  },
+  {
+   "picture": 9,
+   "seen": "Close-up, no hands; neck and collar join."
+  },
+  {
+   "picture": 10,
+   "seen": "Close-up, no hands; neck and collar join."
+  },
+  {
+   "picture": 11,
+   "seen": "Arms down, sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 12,
+   "seen": "Arms down, one arm slightly away from the body, hands out of frame."
+  },
+  {
+   "picture": 13,
+   "seen": "Only the tray with guns and phones."
+  },
+  {
+   "picture": 14,
+   "seen": "Only the tray with guns and phones."
+  },
+  {
+   "picture": 15,
+   "seen": "Arms go down behind the table, cuffs whole, hands mostly hidden."
+  },
+  {
+   "picture": 16,
+   "seen": "Same as 15."
+  },
+  {
+   "picture": 17,
+   "seen": "Arms down; a bit of a hand just enters at the lower left edge."
+  },
+  {
+   "picture": 18,
+   "seen": "Dark-haired man's open hand gestures at the left edge, fingers spread, wrist out of frame."
+  },
+  {
+   "picture": 19,
+   "seen": "Doctor's hand comes out of the sleeve and holds the pen; the subtitle covers part of it."
+  },
+  {
+   "picture": 20,
+   "seen": "Doctor's raised hand holds the pen, wrist joins the sleeve; other hand rests at the right edge."
+  },
+  {
+   "picture": 21,
+   "seen": "Arms down, elbow bent, hands out of frame."
+  },
+  {
+   "picture": 22,
+   "seen": "Arms down, elbow bent, hands out of frame."
+  },
+  {
+   "picture": 23,
+   "seen": "Close-up, shoulders and sleeves whole, no hands."
+  },
+  {
+   "picture": 24,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 25,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 26,
+   "seen": "Close-up, no hands; collar fits the neck."
+  },
+  {
+   "picture": 27,
+   "seen": "Close-up, no hands; collar fits the neck."
+  },
+  {
+   "picture": 28,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 29,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 30,
+   "seen": "Close-up, sleeve whole, no hands."
+  },
+  {
+   "picture": 31,
+   "seen": "Close-up, sleeve whole, no hands."
+  },
+  {
+   "picture": 32,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 33,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 34,
+   "seen": "Doctor raises one finger, wrist sits in the sleeve; other hand holds the pen on the pad."
+  },
+  {
+   "picture": 35,
+   "seen": "Same gesture as 34, hand and sleeve join, pen is held."
+  },
+  {
+   "picture": 36,
+   "seen": "Arms down, sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 37,
+   "seen": "Arms down, sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 38,
+   "seen": "Arms down, elbow bent, hands out of frame."
+  },
+  {
+   "picture": 39,
+   "seen": "Arms down, sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 40,
+   "seen": "Close-up, sleeves whole, no hands."
+  },
+  {
+   "picture": 41,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 42,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 43,
+   "seen": "Close-up, sleeves whole, no hands."
+  },
+  {
+   "picture": 44,
+   "seen": "Close-up, sleeves whole, no hands."
+  },
+  {
+   "picture": 45,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 46,
+   "seen": "Sleeves whole, no hands visible."
+  },
+  {
+   "picture": 47,
+   "seen": "Close-up, sleeve whole, no hands."
+  },
+  {
+   "picture": 48,
+   "seen": "Close-up, sleeve whole, no hands."
+  },
+  {
+   "picture": 49,
+   "seen": "Close-up, sleeve whole, no hands."
+  },
+  {
+   "picture": 50,
+   "seen": "Arms down, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 51,
+   "seen": "Arms down, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 52,
+   "seen": "Only the alarm clock."
+  },
+  {
+   "picture": 53,
+   "seen": "Head tilted, arms down, sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 54,
+   "seen": "Arms down, sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 55,
+   "seen": "Arms down, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 56,
+   "seen": "Arms down, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 57,
+   "seen": "Only the door and sign."
+  },
+  {
+   "picture": 58,
+   "seen": "Only the door and sign."
+  },
+  {
+   "picture": 59,
+   "seen": "Both arms go down to the lap; cuffs and hands partly hidden by table and tissue box."
+  },
+  {
+   "picture": 60,
+   "seen": "Same as 59, hands mostly hidden behind table and box."
+  },
+  {
+   "picture": 61,
+   "seen": "Close-up, sleeve whole, no hands."
+  },
+  {
+   "picture": 62,
+   "seen": "Close-up, sleeve whole, no hands."
+  },
+  {
+   "picture": 63,
+   "seen": "Arms down, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 64,
+   "seen": "Arms down, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 65,
+   "seen": "Arms down, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 66,
+   "seen": "Only the tissue box and couch."
+  },
+  {
+   "picture": 67,
+   "seen": "Only the tissue box and couch."
+  },
+  {
+   "picture": 68,
+   "seen": "Close-up, sleeves whole, no hands."
+  },
+  {
+   "picture": 69,
+   "seen": "Close-up, sleeves whole, no hands."
+  },
+  {
+   "picture": 70,
+   "seen": "Doctor's arms go out of frame; cuff, a bit of hand and the pen show at the lower left."
+  },
+  {
+   "picture": 71,
+   "seen": "Men's hands are behind the table; doctor's sleeve reaches to the tissue box, her other hand holds the pen."
+  },
+  {
+   "picture": 72,
+   "seen": "Doctor's one hand pushes the box, the other holds the pen; both join their sleeves."
+  },
+  {
+   "picture": 73,
+   "seen": "Blond man's arms go down behind table and box, white cuffs visible, hands hidden."
+  },
+  {
+   "picture": 74,
+   "seen": "Same as 73."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    7
+   ],
+   "who": "The blond man in the white shirt",
+   "part": "Wrist and cuff of the pointing arm",
+   "wrong": "The forearm goes steeply up, but the hand leaves the cuff sideways at almost a right angle, so the wrist looks snapped over and the hand seems stuck to the side of the sleeve.",
+   "should": "The forearm should reach towards the window, with the hand coming straight out of the cuff opening and only a small bend at the wrist.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "indicate",
+     "frame": 146,
+     "second": 4.9
+    }
+   ]
+  }
+ ]
+}

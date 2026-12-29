@@ -1,0 +1,367 @@
+{
+ "movie": "corner/films/part45.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 74,
+ "took": 29,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 26085,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 2863,
+   "output_tokens_details": {
+    "thinking_tokens": 351
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 26085,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2863,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 26085,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 26085
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2663448,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Both hands hold the poster at its side edges; sleeves out of frame."
+  },
+  {
+   "picture": 2,
+   "seen": "Same grip on both edges, nothing loose."
+  },
+  {
+   "picture": 3,
+   "seen": "Dark-shirted man raises the gun with bent arms; blond man's arms bend forward, hands hidden by his body."
+  },
+  {
+   "picture": 4,
+   "seen": "Target only, no body."
+  },
+  {
+   "picture": 5,
+   "seen": "Hand at lower left comes out of the grey cuff and holds the poster edge."
+  },
+  {
+   "picture": 6,
+   "seen": "Same hand and cuff, hand on the poster edge."
+  },
+  {
+   "picture": 7,
+   "seen": "Same hand and cuff, joined at the wrist."
+  },
+  {
+   "picture": 8,
+   "seen": "Same hand and cuff, joined at the wrist."
+  },
+  {
+   "picture": 9,
+   "seen": "Arms hang down in dark sleeves, hands out of frame."
+  },
+  {
+   "picture": 10,
+   "seen": "Arms hang down, hands out of frame."
+  },
+  {
+   "picture": 11,
+   "seen": "Hand at left grips the poster edge, a fingertip shows at right."
+  },
+  {
+   "picture": 12,
+   "seen": "Same grip at the left edge."
+  },
+  {
+   "picture": 13,
+   "seen": "Same grip, poster slightly tilted."
+  },
+  {
+   "picture": 14,
+   "seen": "Drawing only, no hands."
+  },
+  {
+   "picture": 15,
+   "seen": "Drawing only, no hands."
+  },
+  {
+   "picture": 16,
+   "seen": "Drawing only, no hands."
+  },
+  {
+   "picture": 17,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 18,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 19,
+   "seen": "Only a fingertip at the lower left on the poster."
+  },
+  {
+   "picture": 20,
+   "seen": "Only a fingertip at the lower left on the poster."
+  },
+  {
+   "picture": 21,
+   "seen": "Shoulders and upper sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 22,
+   "seen": "Shoulders and upper sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 23,
+   "seen": "Blond man holds the poster in both hands; the other rests a hand on the bench by the gun."
+  },
+  {
+   "picture": 24,
+   "seen": "Same poses, hands joined to sleeves."
+  },
+  {
+   "picture": 25,
+   "seen": "Fingertip at lower left on the poster, sleeves hidden."
+  },
+  {
+   "picture": 26,
+   "seen": "Fingertip at lower left on the poster, sleeves hidden."
+  },
+  {
+   "picture": 27,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 28,
+   "seen": "Seen from behind, bent arm with the hand raised at the gun."
+  },
+  {
+   "picture": 29,
+   "seen": "Target only, no body."
+  },
+  {
+   "picture": 30,
+   "seen": "Hand at left holds the poster edge."
+  },
+  {
+   "picture": 31,
+   "seen": "Hand at left holds the poster edge."
+  },
+  {
+   "picture": 32,
+   "seen": "Finger at the left poster edge, knees or shoes at the bottom."
+  },
+  {
+   "picture": 33,
+   "seen": "Finger at the left poster edge, nothing loose."
+  },
+  {
+   "picture": 34,
+   "seen": "Finger at the left poster edge, nothing loose."
+  },
+  {
+   "picture": 35,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 36,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 37,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 38,
+   "seen": "Sleeve at right bends at the elbow, hands hidden or out of frame."
+  },
+  {
+   "picture": 39,
+   "seen": "Same bent sleeve, hands out of frame."
+  },
+  {
+   "picture": 40,
+   "seen": "Blond man holds the poster in both hands; the other's hand is on the bench."
+  },
+  {
+   "picture": 41,
+   "seen": "Same poses, hands joined to sleeves."
+  },
+  {
+   "picture": 42,
+   "seen": "Arm at right reaches down out of frame, sleeve whole."
+  },
+  {
+   "picture": 43,
+   "seen": "Arm at right reaches down out of frame, sleeve whole."
+  },
+  {
+   "picture": 44,
+   "seen": "Turned sideways, sleeve whole, hands out of frame."
+  },
+  {
+   "picture": 45,
+   "seen": "Hand raised in front of the chest at lower right, wrist cut by the frame."
+  },
+  {
+   "picture": 46,
+   "seen": "Same hand slightly lower, wrist cut by the frame."
+  },
+  {
+   "picture": 47,
+   "seen": "Both sleeves go down, hands out of frame."
+  },
+  {
+   "picture": 48,
+   "seen": "Both sleeves go down, hands out of frame."
+  },
+  {
+   "picture": 49,
+   "seen": "Both sleeves go down, hands out of frame."
+  },
+  {
+   "picture": 50,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 51,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 52,
+   "seen": "Sleeve at right bends at the elbow, hands out of frame."
+  },
+  {
+   "picture": 53,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 54,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 55,
+   "seen": "Bent sleeve at right, hands out of frame."
+  },
+  {
+   "picture": 56,
+   "seen": "Bent sleeve at right, hands out of frame."
+  },
+  {
+   "picture": 57,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 58,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 59,
+   "seen": "Both sleeves go down, hands out of frame."
+  },
+  {
+   "picture": 60,
+   "seen": "Both sleeves go down, hands out of frame."
+  },
+  {
+   "picture": 61,
+   "seen": "From behind, arm bent with the hand at the gun, partly behind the subtitle."
+  },
+  {
+   "picture": 62,
+   "seen": "From behind, hand raised at the gun beside the ear cup, sleeve whole."
+  },
+  {
+   "picture": 63,
+   "seen": "Target and dust cloud, no body."
+  },
+  {
+   "picture": 64,
+   "seen": "Hand comes out of the dark cuff and lays the gun on the mat, fingers at the grip."
+  },
+  {
+   "picture": 65,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 66,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 67,
+   "seen": "Sleeves go down, hands out of frame behind the poster."
+  },
+  {
+   "picture": 68,
+   "seen": "Forearm at lower left comes out of a wide cuff that stands off the wrist; the hand reaches to the poster."
+  },
+  {
+   "picture": 69,
+   "seen": "Both hands at the poster edges, sleeves and lap seen from above."
+  },
+  {
+   "picture": 70,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 71,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 72,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 73,
+   "seen": "Sleeves hang down, hands out of frame."
+  },
+  {
+   "picture": 74,
+   "seen": "Sleeves hang down, hands out of frame."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    68
+   ],
+   "who": "Blond man in the light shirt",
+   "part": "Cuff of the sleeve at the lower left",
+   "wrong": "The cuff is too wide and stands off the wrist with a narrow gap; the arm still comes out of it.",
+   "should": "The cuff should sit close around the wrist.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "collect",
+     "frame": 1514,
+     "second": 50.5
+    }
+   ]
+  }
+ ]
+}

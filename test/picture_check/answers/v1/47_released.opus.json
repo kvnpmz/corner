@@ -1,0 +1,383 @@
+{
+ "movie": "corner/films/part47.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 1.0,
+ "shown": 68,
+ "took": 50,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 86633,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3202,
+   "output_tokens_details": {
+    "thinking_tokens": 536
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 86633,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3202,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 86633,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 86633
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.7574824,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Blond man holds the sheet in front of his chest, other arm hangs; sleeves closed."
+  },
+  {
+   "picture": 2,
+   "seen": "Hand grips the banknote, wrist sits in the dark cuff; the wide open pocket is part of the trousers."
+  },
+  {
+   "picture": 3,
+   "seen": "Woman's arms hang down in full sleeves, hands out of frame; neck fills the collar."
+  },
+  {
+   "picture": 4,
+   "seen": "Hand reaches down to the pistol grip, wrist fills the cuff; woman's hands are under the tray."
+  },
+  {
+   "picture": 5,
+   "seen": "Hand puts the pistol into the holster, wrist joins the cuff."
+  },
+  {
+   "picture": 6,
+   "seen": "Upper arms only; neck fills the collar."
+  },
+  {
+   "picture": 7,
+   "seen": "Blond man holds the sheet, Marv's arms hang; hands join the sleeves at this size."
+  },
+  {
+   "picture": 8,
+   "seen": "Same pose, Marv's hand comes out of his sleeve normally."
+  },
+  {
+   "picture": 9,
+   "seen": "Same pose, nothing broken."
+  },
+  {
+   "picture": 10,
+   "seen": "Arms hang, hands out of frame; collar is closed around the neck."
+  },
+  {
+   "picture": 11,
+   "seen": "Same as before, sleeves whole."
+  },
+  {
+   "picture": 12,
+   "seen": "Same as before, eyes closed in a blink."
+  },
+  {
+   "picture": 13,
+   "seen": "Arm goes down behind the sheet, hand hidden by it."
+  },
+  {
+   "picture": 14,
+   "seen": "Arm stretched out with the sheet, hand sits in the white cuff."
+  },
+  {
+   "picture": 15,
+   "seen": "Small extras, arms hang; one walks past behind the police car."
+  },
+  {
+   "picture": 16,
+   "seen": "Extra walks on, arms and legs whole."
+  },
+  {
+   "picture": 17,
+   "seen": "Arms hang, hands out of frame; neck turned within a normal range."
+  },
+  {
+   "picture": 18,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 19,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 20,
+   "seen": "Arms go out of frame, sheet at the lower edge."
+  },
+  {
+   "picture": 21,
+   "seen": "Same pose, nothing broken."
+  },
+  {
+   "picture": 22,
+   "seen": "Marv's arm hangs, hand joins the sleeve."
+  },
+  {
+   "picture": 23,
+   "seen": "Same, hand hangs normally from the sleeve."
+  },
+  {
+   "picture": 24,
+   "seen": "Arms hang, hands out of frame."
+  },
+  {
+   "picture": 25,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 26,
+   "seen": "Bent arm behind the sheet, hand hidden; the extra behind is simple but whole."
+  },
+  {
+   "picture": 27,
+   "seen": "Bent arm behind the sheet, only a bit of cuff shows under it."
+  },
+  {
+   "picture": 28,
+   "seen": "Hand holds the sheet from behind; the white cuff stands open and the wrist runs into it as a narrow wedge with a gap beside it."
+  },
+  {
+   "picture": 29,
+   "seen": "Same as 28, open cuff with a gap beside the wrist."
+  },
+  {
+   "picture": 30,
+   "seen": "Arms hang, hands out of frame."
+  },
+  {
+   "picture": 31,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 32,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 33,
+   "seen": "Arm goes behind the sheet, head bent down to read; chin rests at the collar."
+  },
+  {
+   "picture": 34,
+   "seen": "Arm behind the sheet, hand hidden."
+  },
+  {
+   "picture": 35,
+   "seen": "Same pose, nothing broken."
+  },
+  {
+   "picture": 36,
+   "seen": "Shoulders and upper arms only, collar closed."
+  },
+  {
+   "picture": 37,
+   "seen": "Same pose, collar closed."
+  },
+  {
+   "picture": 38,
+   "seen": "Arm goes behind the sheet, other arm hangs."
+  },
+  {
+   "picture": 39,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 40,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 41,
+   "seen": "Both arms hang, hands mostly hidden behind holster and pocket."
+  },
+  {
+   "picture": 42,
+   "seen": "Same pose, nothing broken."
+  },
+  {
+   "picture": 43,
+   "seen": "Both hands raised with bent fingers, wrists sit in the cuffs."
+  },
+  {
+   "picture": 44,
+   "seen": "Both hands raised, wrists sit in the cuffs."
+  },
+  {
+   "picture": 45,
+   "seen": "One hand behind the sheet, the other hangs from its white cuff."
+  },
+  {
+   "picture": 46,
+   "seen": "Sheet lowered, hand hidden behind it; other hand hangs from its cuff."
+  },
+  {
+   "picture": 47,
+   "seen": "Same as 46."
+  },
+  {
+   "picture": 48,
+   "seen": "Both arms hang, hands out of frame."
+  },
+  {
+   "picture": 49,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 50,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 51,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 52,
+   "seen": "Arms go out of frame, neck fills the collar."
+  },
+  {
+   "picture": 53,
+   "seen": "Same pose, nothing broken."
+  },
+  {
+   "picture": 54,
+   "seen": "Same pose, nothing broken."
+  },
+  {
+   "picture": 55,
+   "seen": "Both arms hang, hands at the lower edge."
+  },
+  {
+   "picture": 56,
+   "seen": "Same pose, sleeves whole."
+  },
+  {
+   "picture": 57,
+   "seen": "One arm lifts out of frame to the side, the other hangs."
+  },
+  {
+   "picture": 58,
+   "seen": "One arm held out of frame, sleeve whole."
+  },
+  {
+   "picture": 59,
+   "seen": "Arms hang, hands out of frame."
+  },
+  {
+   "picture": 60,
+   "seen": "Hand reaches for the car door; a small brown fingertip shows apart from the hand against the pink paint."
+  },
+  {
+   "picture": 61,
+   "seen": "Hand is on the door frame, wrist sits in the white cuff."
+  },
+  {
+   "picture": 62,
+   "seen": "Hand on the door frame, but the white cuff faces the viewer as an open ring beside the hand, and the forearm does not lead into it."
+  },
+  {
+   "picture": 63,
+   "seen": "Shoulders and upper arms only, collar closed."
+  },
+  {
+   "picture": 64,
+   "seen": "Same pose, collar closed."
+  },
+  {
+   "picture": 65,
+   "seen": "Same pose, collar closed."
+  },
+  {
+   "picture": 66,
+   "seen": "Both men sit in the car, arms hidden below the windscreen."
+  },
+  {
+   "picture": 67,
+   "seen": "Car from behind, only blond hair visible."
+  },
+  {
+   "picture": 68,
+   "seen": "Car drives away, no limbs visible."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    62
+   ],
+   "who": "Blond man at the car door",
+   "part": "Wrist and white cuff of the arm that holds the door",
+   "wrong": "The cuff is an open ring facing the viewer that you can see into. The hand sticks out sideways next to it, folded back at the wrist, so hand and sleeve don't join.",
+   "should": "The forearm should point towards the door, with the wrist filling the cuff and the hand continuing straight out of the sleeve.",
+   "level": "clear",
+   "at": [
+    {
+     "shot": "handle",
+     "frame": 1475,
+     "second": 49.2
+    }
+   ]
+  },
+  {
+   "pictures": [
+    28,
+    29
+   ],
+   "who": "Blond man holding up the sign-in sheet",
+   "part": "Wrist and white cuff under the sheet",
+   "wrong": "The cuff stands open like a wide ring. The wrist runs into it at an angle as a narrow wedge, with a gap beside it where you see into the cuff.",
+   "should": "The cuff should sit closely around the wrist, in line with the hand and forearm, with no gap.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "entries",
+     "frame": 589,
+     "second": 19.6
+    },
+    {
+     "shot": "entries",
+     "frame": 610,
+     "second": 20.3
+    }
+   ]
+  },
+  {
+   "pictures": [
+    60
+   ],
+   "who": "Blond man at the car door",
+   "part": "Fingers of the hand reaching for the door",
+   "wrong": "A small brown piece of finger shows apart from the hand, as if the finger passes through the car's bodywork and comes out again.",
+   "should": "The whole hand should stay outside the car, with every finger visibly attached.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "handle",
+     "frame": 1428,
+     "second": 47.6
+    }
+   ]
+  }
+ ]
+}

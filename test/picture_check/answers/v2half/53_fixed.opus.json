@@ -1,0 +1,448 @@
+{
+ "movie": "corner/films/part53.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 74,
+ "took": 37,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 26803,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 3582,
+   "output_tokens_details": {
+    "thinking_tokens": 528
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 26803,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3582,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 26803,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 26803
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2863243,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Only the screen with Svetlana's portrait; no hands or sleeves."
+  },
+  {
+   "picture": 2,
+   "seen": "Screens only; no hands or sleeves."
+  },
+  {
+   "picture": 3,
+   "seen": "Gus's bent arm holds the pink paper, hand mostly hidden by the monitor; Marv's feet are on the desk."
+  },
+  {
+   "picture": 4,
+   "seen": "Same pose; Gus's sleeve runs down behind the monitor, nothing open."
+  },
+  {
+   "picture": 5,
+   "seen": "Gus's hand holds the paper and comes out of a wide white cuff with a sharp wrist bend."
+  },
+  {
+   "picture": 6,
+   "seen": "Same hand and cuff; the hand still joins the sleeve and grips the paper."
+  },
+  {
+   "picture": 7,
+   "seen": "Marv's arm goes down behind his legs, hand hidden; legs are up on the desk."
+  },
+  {
+   "picture": 8,
+   "seen": "Same pose, hand hidden, sleeve whole."
+  },
+  {
+   "picture": 9,
+   "seen": "Marv's sleeves are whole, hands out of view, knee in front of the chest."
+  },
+  {
+   "picture": 10,
+   "seen": "Same as before; no hands visible."
+  },
+  {
+   "picture": 11,
+   "seen": "Gus's forearm crosses his chest, hand outside the picture."
+  },
+  {
+   "picture": 12,
+   "seen": "Same crossed sleeve, hand outside the picture."
+  },
+  {
+   "picture": 13,
+   "seen": "Gus holds the paper behind the monitor; sleeve closed."
+  },
+  {
+   "picture": 14,
+   "seen": "Same pose; nothing open or loose."
+  },
+  {
+   "picture": 15,
+   "seen": "Gus's hand holds the paper, wide cuff at a sharply bent wrist, still joined."
+  },
+  {
+   "picture": 16,
+   "seen": "Same hand and cuff; head turned to the side within a natural range."
+  },
+  {
+   "picture": 17,
+   "seen": "Marv's face; no hands, collar sits around the neck."
+  },
+  {
+   "picture": 18,
+   "seen": "Same close view; no hands."
+  },
+  {
+   "picture": 19,
+   "seen": "One hand holds the log at the left, a fingertip enters at the right; sleeves are large in front."
+  },
+  {
+   "picture": 20,
+   "seen": "The pointing finger comes in over the edge of the right sleeve; wrist is off picture."
+  },
+  {
+   "picture": 21,
+   "seen": "The pointing hand lies along the upper edge of the wide right sleeve, wrist mostly cut off."
+  },
+  {
+   "picture": 22,
+   "seen": "Marv's sleeves are whole, hands out of view."
+  },
+  {
+   "picture": 23,
+   "seen": "Same pose; no hands visible."
+  },
+  {
+   "picture": 24,
+   "seen": "Gus's forearm crosses his chest, hand outside the picture."
+  },
+  {
+   "picture": 25,
+   "seen": "Same crossed sleeve; hand outside the picture."
+  },
+  {
+   "picture": 26,
+   "seen": "Marv's blocky hand reaches over the mouse, finger pointing down; no sleeve in view."
+  },
+  {
+   "picture": 27,
+   "seen": "Close button and cursor; no body."
+  },
+  {
+   "picture": 28,
+   "seen": "Marv's arm reaches to the desk, hand on the mouse beside the pistol; sleeve joins."
+  },
+  {
+   "picture": 29,
+   "seen": "Marv holds the pistol with both hands; it sits in the grip."
+  },
+  {
+   "picture": 30,
+   "seen": "Bullet hole in the button; no body."
+  },
+  {
+   "picture": 31,
+   "seen": "Marv's face; no hands."
+  },
+  {
+   "picture": 32,
+   "seen": "Marv's face; no hands."
+  },
+  {
+   "picture": 33,
+   "seen": "Gus's arms go down behind the monitor; hands hidden."
+  },
+  {
+   "picture": 34,
+   "seen": "Same pose; hands hidden."
+  },
+  {
+   "picture": 35,
+   "seen": "Same pose; hands hidden."
+  },
+  {
+   "picture": 36,
+   "seen": "Both men small in the distance; nothing out of place."
+  },
+  {
+   "picture": 37,
+   "seen": "Same wide view; nothing out of place."
+  },
+  {
+   "picture": 38,
+   "seen": "Gus's arms go behind the monitor; hands hidden."
+  },
+  {
+   "picture": 39,
+   "seen": "Same pose; sleeves whole."
+  },
+  {
+   "picture": 40,
+   "seen": "Access reader; no body."
+  },
+  {
+   "picture": 41,
+   "seen": "Corridor with bolts; no body."
+  },
+  {
+   "picture": 42,
+   "seen": "Gus's arms hang down, hands below the picture."
+  },
+  {
+   "picture": 43,
+   "seen": "Same pose, head turned; sleeves whole."
+  },
+  {
+   "picture": 44,
+   "seen": "Marv's sleeves whole, hands out of view."
+  },
+  {
+   "picture": 45,
+   "seen": "Same pose; hands out of view."
+  },
+  {
+   "picture": 46,
+   "seen": "Gus's arm hangs at his side, hand outside the picture."
+  },
+  {
+   "picture": 47,
+   "seen": "Same; no hand visible."
+  },
+  {
+   "picture": 48,
+   "seen": "Same; no hand visible."
+  },
+  {
+   "picture": 49,
+   "seen": "Same; no hand visible."
+  },
+  {
+   "picture": 50,
+   "seen": "Screens only; no hands."
+  },
+  {
+   "picture": 51,
+   "seen": "Door opening; no body."
+  },
+  {
+   "picture": 52,
+   "seen": "Svetlana waves with a hand that rises out of its red cuff; the other hand holds the laptop."
+  },
+  {
+   "picture": 53,
+   "seen": "Gus's arms hang down, hands outside the picture; head in profile."
+  },
+  {
+   "picture": 54,
+   "seen": "Same pose; sleeves whole."
+  },
+  {
+   "picture": 55,
+   "seen": "Marv's sleeves whole, hands out of view."
+  },
+  {
+   "picture": 56,
+   "seen": "Same pose; hands out of view."
+  },
+  {
+   "picture": 57,
+   "seen": "Marv has one hand on his belly and one at his hip; Svetlana's lowered hand sits slightly beside its wide red cuff."
+  },
+  {
+   "picture": 58,
+   "seen": "Svetlana's hand rests on Marv's arm and comes out of its cuff; the other holds the laptop."
+  },
+  {
+   "picture": 59,
+   "seen": "Same linked arms; hands join their sleeves."
+  },
+  {
+   "picture": 60,
+   "seen": "Gus's arms hang down, hands outside the picture."
+  },
+  {
+   "picture": 61,
+   "seen": "Marv's hand rests on the car door out of a wide dark cuff; Svetlana leans into the car."
+  },
+  {
+   "picture": 62,
+   "seen": "Marv's arm is hidden in front of his body; Svetlana sits in the car."
+  },
+  {
+   "picture": 63,
+   "seen": "Both sit in the car; hands hidden."
+  },
+  {
+   "picture": 64,
+   "seen": "Same; hands hidden."
+  },
+  {
+   "picture": 65,
+   "seen": "Same, closer; hands hidden below the windscreen."
+  },
+  {
+   "picture": 66,
+   "seen": "Olga's portrait on the screen; no hands."
+  },
+  {
+   "picture": 67,
+   "seen": "Same screen; no hands."
+  },
+  {
+   "picture": 68,
+   "seen": "Gus holds the sheet with one hand; the other hand hangs bent below its wide cuff at the left edge."
+  },
+  {
+   "picture": 69,
+   "seen": "Gus leans forward, one hand on the sheet, the other reaching for the keyboard; both come out of their cuffs."
+  },
+  {
+   "picture": 70,
+   "seen": "Screen and cursor; no body."
+  },
+  {
+   "picture": 71,
+   "seen": "Screen and cursor; no body."
+  },
+  {
+   "picture": 72,
+   "seen": "Gus's typing hand hangs down from a raised cuff with a sharp wrist bend."
+  },
+  {
+   "picture": 73,
+   "seen": "Gus's cuff faces the viewer as a wide ring; the wrist comes out through its lower part."
+  },
+  {
+   "picture": 74,
+   "seen": "Same wide cuff facing the viewer; the wrist fills most of it and runs out of the picture."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    72,
+    73,
+    74
+   ],
+   "who": "Gus, the blond man in the white shirt",
+   "part": "wrist and cuff of the typing hand",
+   "wrong": "The cuff is too wide and turns towards the viewer, and the hand bends down sharply out of its lower part, leaving a narrow gap above the wrist.",
+   "should": "The cuff should sit closely around the wrist and point the same way as the hand, with a softer bend.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "type",
+     "frame": 1711,
+     "second": 57.0
+    },
+    {
+     "shot": "type",
+     "frame": 1738,
+     "second": 57.9
+    },
+    {
+     "shot": "type",
+     "frame": 1764,
+     "second": 58.8
+    }
+   ]
+  },
+  {
+   "pictures": [
+    5,
+    6,
+    15,
+    16
+   ],
+   "who": "Gus, the blond man in the white shirt",
+   "part": "wrist and cuff of the hand holding the paper",
+   "wrong": "The wrist bends sharply at the cuff, and the cuff stands out wider than the wrist.",
+   "should": "The hand should continue the line of the forearm more smoothly, with the cuff close around the wrist.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "charge",
+     "frame": 115,
+     "second": 3.8
+    },
+    {
+     "shot": "charge",
+     "frame": 143,
+     "second": 4.8
+    },
+    {
+     "shot": "breach",
+     "frame": 363,
+     "second": 12.1
+    },
+    {
+     "shot": "breach",
+     "frame": 387,
+     "second": 12.9
+    }
+   ]
+  },
+  {
+   "pictures": [
+    57
+   ],
+   "who": "Svetlana, the woman in the red coat",
+   "part": "lowered hand and red cuff",
+   "wrong": "The hand hangs slightly beside the wide cuff instead of coming out of its middle. It is small and brief.",
+   "should": "The hand should come straight out of the middle of the cuff.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "escort",
+     "frame": 1354,
+     "second": 45.1
+    }
+   ]
+  },
+  {
+   "pictures": [
+    68
+   ],
+   "who": "Gus, the blond man in the white shirt",
+   "part": "lowered hand and cuff at the left edge",
+   "wrong": "The hand is bent away below a cuff that is too wide, so the wrist barely seems to join the sleeve. It is small and at the edge.",
+   "should": "The wrist should fill the cuff and the hand should follow the direction of the forearm.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "check",
+     "frame": 1605,
+     "second": 53.5
+    }
+   ]
+  }
+ ]
+}

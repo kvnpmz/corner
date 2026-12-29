@@ -1,0 +1,402 @@
+{
+ "movie": "corner/films/part43.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 74,
+ "took": 33,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 26084,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3207,
+   "output_tokens_details": {
+    "thinking_tokens": 622
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 26084,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3207,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 26084,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 26084
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2732148,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Open hand comes out of a dark sleeve at the left edge; the key lies in front of the palm and the fingers do not close round it."
+  },
+  {
+   "picture": 2,
+   "seen": "Both men stand with arms hanging, hands at the cuffs, small in frame; legs fine."
+  },
+  {
+   "picture": 3,
+   "seen": "Arms hang down, hands partly behind subtitle and in shadow; sleeves joined."
+  },
+  {
+   "picture": 4,
+   "seen": "Blond man, arms hang out of frame; neck sits in collar."
+  },
+  {
+   "picture": 5,
+   "seen": "Same pose, hands out of frame; sleeves whole."
+  },
+  {
+   "picture": 6,
+   "seen": "Same pose, hands out of frame; sleeves whole."
+  },
+  {
+   "picture": 7,
+   "seen": "Dark-haired man, arms down, hands out of frame; neck and collar fine."
+  },
+  {
+   "picture": 8,
+   "seen": "Same, no hands visible; clothes whole."
+  },
+  {
+   "picture": 9,
+   "seen": "Same, no hands visible; clothes whole."
+  },
+  {
+   "picture": 10,
+   "seen": "Blond man, arms down, hands out of frame; collar fine."
+  },
+  {
+   "picture": 11,
+   "seen": "Same, sleeves whole, no hands visible."
+  },
+  {
+   "picture": 12,
+   "seen": "Dark sleeve at left, blocky hand comes out of it and reaches to the radio knob."
+  },
+  {
+   "picture": 13,
+   "seen": "Blond man from behind, sleeve hangs whole; driver's hands hidden by the door."
+  },
+  {
+   "picture": 14,
+   "seen": "Same as before, sleeve whole, no hands visible."
+  },
+  {
+   "picture": 15,
+   "seen": "Blond man leans in, arm runs down behind the car; no hands visible."
+  },
+  {
+   "picture": 16,
+   "seen": "Same, sleeve whole, no hands visible."
+  },
+  {
+   "picture": 17,
+   "seen": "Driver in the car, arms hidden by the door; neck and collar fine."
+  },
+  {
+   "picture": 18,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 19,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 20,
+   "seen": "Blond man leaning, sleeve whole, hands out of frame."
+  },
+  {
+   "picture": 21,
+   "seen": "Same, sleeve whole, hands out of frame."
+  },
+  {
+   "picture": 22,
+   "seen": "Driver close, shoulders whole, no hands visible."
+  },
+  {
+   "picture": 23,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 24,
+   "seen": "Blond man close, sleeve whole, no hands visible."
+  },
+  {
+   "picture": 25,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 26,
+   "seen": "Driver, arms hidden by the door; neck fine."
+  },
+  {
+   "picture": 27,
+   "seen": "Blond man, sleeve whole, hands out of frame."
+  },
+  {
+   "picture": 28,
+   "seen": "Same, hands out of frame."
+  },
+  {
+   "picture": 29,
+   "seen": "Driver close, shoulders whole, no hands visible."
+  },
+  {
+   "picture": 30,
+   "seen": "Blond man close, sleeve whole, no hands visible."
+  },
+  {
+   "picture": 31,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 32,
+   "seen": "Driver, arms hidden by the door; clothes whole."
+  },
+  {
+   "picture": 33,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 34,
+   "seen": "Blond man tilts his head, neck joined; hands out of frame."
+  },
+  {
+   "picture": 35,
+   "seen": "Same, sleeve whole."
+  },
+  {
+   "picture": 36,
+   "seen": "Driver, no hands visible; collar fine."
+  },
+  {
+   "picture": 37,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 38,
+   "seen": "Blond man close, sleeve whole, no hands visible."
+  },
+  {
+   "picture": 39,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 40,
+   "seen": "Driver close, shoulders whole, no hands visible."
+  },
+  {
+   "picture": 41,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 42,
+   "seen": "Blond man, sleeve whole, hands out of frame."
+  },
+  {
+   "picture": 43,
+   "seen": "Same, hands out of frame."
+  },
+  {
+   "picture": 44,
+   "seen": "Leans further, neck still joined; hands out of frame."
+  },
+  {
+   "picture": 45,
+   "seen": "Same, sleeve whole."
+  },
+  {
+   "picture": 46,
+   "seen": "Driver, arms hidden by the door."
+  },
+  {
+   "picture": 47,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 48,
+   "seen": "Blond man close, sleeve whole, no hands visible."
+  },
+  {
+   "picture": 49,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 50,
+   "seen": "Same, no hands visible."
+  },
+  {
+   "picture": 51,
+   "seen": "Phone fills the frame, thumb rests on its left edge; hold reads well."
+  },
+  {
+   "picture": 52,
+   "seen": "Same, thumb on the phone edge."
+  },
+  {
+   "picture": 53,
+   "seen": "Driver holds the phone, fingers on its back; wrist runs down behind the car door."
+  },
+  {
+   "picture": 54,
+   "seen": "Thumb on the phone edge, hold reads well."
+  },
+  {
+   "picture": 55,
+   "seen": "Blond man, sleeve whole, hands out of frame."
+  },
+  {
+   "picture": 56,
+   "seen": "Arm hangs down, white cuff, hand comes out of it with loose fingers."
+  },
+  {
+   "picture": 57,
+   "seen": "Arm hangs down, hand comes out of the white cuff."
+  },
+  {
+   "picture": 58,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 59,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 60,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 61,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 62,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 63,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 64,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 65,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 66,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 67,
+   "seen": "Same, hand joined at the cuff."
+  },
+  {
+   "picture": 68,
+   "seen": "Only the radio, no person."
+  },
+  {
+   "picture": 69,
+   "seen": "Blond man looks down, arms hang out of frame; collar fine."
+  },
+  {
+   "picture": 70,
+   "seen": "Driver looks aside, bottle top just rising at the window; hand hidden below the door."
+  },
+  {
+   "picture": 71,
+   "seen": "Hand wraps the lotion bottle; wrist bends sharply where it meets the dark, wide sleeve."
+  },
+  {
+   "picture": 72,
+   "seen": "Same grip, same sharp bend at the dark cuff."
+  },
+  {
+   "picture": 73,
+   "seen": "Same grip, same sharp bend at the dark cuff."
+  },
+  {
+   "picture": 74,
+   "seen": "Same grip behind the closing window glass, same bend at the cuff."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    1
+   ],
+   "who": "The person with the car key",
+   "part": "Hand and key",
+   "wrong": "The key lies in front of the open hand and the fingers do not grip it. The shot is very short.",
+   "should": "Thumb and forefinger should pinch the head of the key.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "lock",
+     "frame": 10,
+     "second": 0.3
+    }
+   ]
+  },
+  {
+   "pictures": [
+    71,
+    72,
+    73,
+    74
+   ],
+   "who": "The dark-haired driver with the earpiece",
+   "part": "Wrist and sleeve of the hand with the lotion bottle",
+   "wrong": "The hand meets the wide, dark sleeve at a sharp angle, so the wrist looks kinked and the join is unclear. It is dark and partly covered by the subtitle.",
+   "should": "The hand should come straight out of the cuff, in line with the forearm.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "toast",
+     "frame": 1710,
+     "second": 57.0
+    },
+    {
+     "shot": "toast",
+     "frame": 1735,
+     "second": 57.8
+    },
+    {
+     "shot": "toast",
+     "frame": 1759,
+     "second": 58.6
+    },
+    {
+     "shot": "toast",
+     "frame": 1783,
+     "second": 59.4
+    }
+   ]
+  }
+ ]
+}

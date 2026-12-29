@@ -1,0 +1,421 @@
+{
+ "movie": "corner/films/part49.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 1.0,
+ "shown": 66,
+ "took": 39,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 84133,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3694,
+   "output_tokens_details": {
+    "thinking_tokens": 704
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 84133,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3694,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 84133,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 84133
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.7473223999999999,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Driver small behind the windscreen, hand near the wheel, mirror in front of his forehead; nothing broken."
+  },
+  {
+   "picture": 2,
+   "seen": "Driver's hand at the wheel, sleeve joins; fine."
+  },
+  {
+   "picture": 3,
+   "seen": "Both hands hang from their cuffs over the thighs and join; legs fine."
+  },
+  {
+   "picture": 4,
+   "seen": "Both arms hang, hands come out of the sleeves; fine."
+  },
+  {
+   "picture": 5,
+   "seen": "Seen from behind, right hand joins the sleeve, foot joins the leg; fine."
+  },
+  {
+   "picture": 6,
+   "seen": "Arms hang at the sides, hands out of frame; collar closed around the neck."
+  },
+  {
+   "picture": 7,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 8,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 9,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 10,
+   "seen": "Hands together in prayer; wrists end in ragged points at the cuffs, partly under the subtitle."
+  },
+  {
+   "picture": 11,
+   "seen": "Hands in prayer, slightly apart; wrist ends and cuffs mostly under the subtitle."
+  },
+  {
+   "picture": 12,
+   "seen": "Hands out of frame; neck and collar fine."
+  },
+  {
+   "picture": 13,
+   "seen": "Hands out of frame; neck and collar fine."
+  },
+  {
+   "picture": 14,
+   "seen": "Senator's sleeves go down behind the pew, hands hidden; fine."
+  },
+  {
+   "picture": 15,
+   "seen": "Sleeves go down behind the pew, hands hidden; fine."
+  },
+  {
+   "picture": 16,
+   "seen": "Sleeves go down behind the pew, hands hidden; fine."
+  },
+  {
+   "picture": 17,
+   "seen": "Arms held out from the body, hands out of view; fine."
+  },
+  {
+   "picture": 18,
+   "seen": "Arms held out from the body, hands out of view; fine."
+  },
+  {
+   "picture": 19,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 20,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 21,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 22,
+   "seen": "Arms out from the body, hands out of view; fine."
+  },
+  {
+   "picture": 23,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 24,
+   "seen": "Arms out from the body, hands out of view; fine."
+  },
+  {
+   "picture": 25,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 26,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 27,
+   "seen": "One hand at the right edge comes out of its cuff, cut by the frame; fine."
+  },
+  {
+   "picture": 28,
+   "seen": "One hand at the right edge comes out of its cuff, cut by the frame; fine."
+  },
+  {
+   "picture": 29,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 30,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 31,
+   "seen": "One hand at the right edge joins its cuff; fine."
+  },
+  {
+   "picture": 32,
+   "seen": "Arm on the right hangs down, hand out of frame; fine."
+  },
+  {
+   "picture": 33,
+   "seen": "Raised open hand ends in a cut-off stump with a point, in front of a wide open cuff instead of inside it."
+  },
+  {
+   "picture": 34,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 35,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 36,
+   "seen": "Senator's sleeves go behind the pew; fine."
+  },
+  {
+   "picture": 37,
+   "seen": "Senator's sleeves go behind the pew; fine."
+  },
+  {
+   "picture": 38,
+   "seen": "One arm lifted to the side, cuff and hand go down behind the pew; fine."
+  },
+  {
+   "picture": 39,
+   "seen": "Leans forward, forearms hidden behind the pew; fine."
+  },
+  {
+   "picture": 40,
+   "seen": "Leans forward, forearms hidden behind the pew; fine."
+  },
+  {
+   "picture": 41,
+   "seen": "Leans forward, forearms hidden behind the pew; fine."
+  },
+  {
+   "picture": 42,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 43,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 44,
+   "seen": "Raised pointing hand; its lower end is a blunt stump beside the wide cuff, wrist does not go into the sleeve."
+  },
+  {
+   "picture": 45,
+   "seen": "Arms out from the body, hands out of view; fine."
+  },
+  {
+   "picture": 46,
+   "seen": "Arms out from the body, hands out of view; fine."
+  },
+  {
+   "picture": 47,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 48,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 49,
+   "seen": "Arms hang, hands out of frame; fine."
+  },
+  {
+   "picture": 50,
+   "seen": "Leans forward, forearms hidden behind the pew; fine."
+  },
+  {
+   "picture": 51,
+   "seen": "Stands, both hands come out of white cuffs and go behind the pew; fine."
+  },
+  {
+   "picture": 52,
+   "seen": "Empty pews, nobody in the picture."
+  },
+  {
+   "picture": 53,
+   "seen": "Arms hang, hands out of frame; the stole on the left ends in a ragged tip at the sleeve."
+  },
+  {
+   "picture": 54,
+   "seen": "Hands in prayer; wrists end in jagged points in front of the open cuffs."
+  },
+  {
+   "picture": 55,
+   "seen": "Hands in prayer; wrists end in jagged points in front of the open cuffs."
+  },
+  {
+   "picture": 56,
+   "seen": "Arms hang, hands out of frame; the stole on the left ends in a ragged tip at the sleeve."
+  },
+  {
+   "picture": 57,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 58,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 59,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 60,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 61,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 62,
+   "seen": "Hands out of frame; fine."
+  },
+  {
+   "picture": 63,
+   "seen": "Both hands hang from their cuffs and join; legs fine."
+  },
+  {
+   "picture": 64,
+   "seen": "Only the head shows above the wheel, body hidden by the dashboard; fine."
+  },
+  {
+   "picture": 65,
+   "seen": "Head and a bit of shoulder above the wheel, rest hidden; fine."
+  },
+  {
+   "picture": 66,
+   "seen": "Head, neck and shoulders join, hands hidden behind the dashboard; fine."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    33
+   ],
+   "who": "Brown-haired man with the earpiece",
+   "part": "Wrist and sleeve cuff of the raised open hand",
+   "wrong": "The hand ends in a cut-off stump with a sharp point at the wrist and sits in front of a wide, open cuff. No wrist goes into the sleeve, so the hand looks detached.",
+   "should": "The wrist should run into the sleeve, with the cuff closed around it and no cut edge or point showing.",
+   "level": "clear",
+   "at": [
+    {
+     "shot": "free",
+     "frame": 801,
+     "second": 26.7
+    }
+   ]
+  },
+  {
+   "pictures": [
+    44
+   ],
+   "who": "Brown-haired man with the earpiece",
+   "part": "Wrist and sleeve cuff of the raised pointing hand",
+   "wrong": "The lower end of the hand is a blunt stump that sits beside the wide, loose cuff instead of coming out of it. Hand and arm do not join.",
+   "should": "The hand should continue through a wrist into the middle of the cuff, in line with the forearm.",
+   "level": "clear",
+   "at": [
+    {
+     "shot": "credit",
+     "frame": 1078,
+     "second": 35.9
+    }
+   ]
+  },
+  {
+   "pictures": [
+    54,
+    55
+   ],
+   "who": "Brown-haired man with the earpiece",
+   "part": "Both wrists and cuffs of the praying hands",
+   "wrong": "The hands end in jagged points at the wrists and seem to stand in front of the open cuffs, with no wrist filling the sleeves.",
+   "should": "Both wrists should go smoothly into the sleeves, with the cuffs closed around them.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "verse",
+     "frame": 1324,
+     "second": 44.1
+    },
+    {
+     "shot": "verse",
+     "frame": 1352,
+     "second": 45.1
+    }
+   ]
+  },
+  {
+   "pictures": [
+    10,
+    11
+   ],
+   "who": "Brown-haired man with the earpiece",
+   "part": "Both wrists and cuffs of the praying hands",
+   "wrong": "The wrists end in ragged points at the cuffs instead of going into the sleeves. The subtitle covers part of it.",
+   "should": "Both wrists should go smoothly into the sleeves, with the cuffs closed around them.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "admit",
+     "frame": 226,
+     "second": 7.5
+    },
+    {
+     "shot": "admit",
+     "frame": 253,
+     "second": 8.4
+    }
+   ]
+  },
+  {
+   "pictures": [
+    53,
+    56
+   ],
+   "who": "Blond man in the priest's collar",
+   "part": "Purple stole on the left side of the picture",
+   "wrong": "The band sinks into the sleeve and breaks off in a small ragged tip halfway down, while the other band hangs down whole.",
+   "should": "The band should lie on top of the shirt and hang down as far as the other one, with a clean edge.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "lost",
+     "frame": 1298,
+     "second": 43.3
+    },
+    {
+     "shot": "sentence",
+     "frame": 1379,
+     "second": 46.0
+    }
+   ]
+  }
+ ]
+}

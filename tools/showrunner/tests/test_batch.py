@@ -18,7 +18,7 @@ import describe
 import records
 import runner
 import summary
-from store import Problem, is_locked, read_json
+from store import Problem, is_locked, read_json, sha256
 
 GOOD = '''[part54]
 lane = "proven"
@@ -318,6 +318,57 @@ class Making(Case):
         (self.world.root / 'corner/WRITING.md').write_text('# New rules\n')
         self.finish()
         self.assertIn('corner/WRITING.md was changed while the batch was running', summary.build(self.place, '54-55'))
+
+    def test_guides_changed_after_the_end_are_not_reported(self):
+        self.ready()
+        runner.start(self.place, '54-55')
+        self.finish()
+        (self.world.root / 'corner/WRITING.md').write_text('# New rules\n')
+        self.assertNotIn('was changed while', summary.build(self.place, '54-55'))
+
+
+class Looking(Case):
+    def make(self, **rules):
+        self.world.fake(**rules)
+        self.ready()
+        runner.start(self.place, '54-55')
+        return self.finish(), summary.build(self.place, '54-55')
+
+    def test_a_broken_film_is_repaired_before_the_owner_hears_of_it(self):
+        batch, text = self.make(broken={'54': 1})
+        repair, = self.world.calls('continue')
+        self.assertEqual((repair['part'], self.world.looks(54), self.world.looks(55)), (54, [0, 1], [0]))
+        self.assertTrue(repair['text'].startswith('Continue The Corner Part 54 with the notes below.'))
+        self.assertIn('Gus, right sleeve: it ends in a hollow ring.', repair['text'])
+        movie = self.world.root / 'corner/episodes/part54/candidate.mp4'
+        self.assertEqual(batch['episodes']['54']['finished']['sha256'], sha256(movie))
+        self.assertLess(repair['ended'], movie.stat().st_mtime + 1)
+        self.assertEqual(text.count('* A fresh viewer found none.'), 2)
+
+    def test_two_repairs_are_enough_and_the_report_says_what_is_left(self):
+        batch, text = self.make(broken={'54': 9})
+        self.assertEqual((len(self.world.calls('continue')), self.world.looks(54)), (2, [0, 1, 2]))
+        self.assertTrue(batch['episodes']['54']['finished'])
+        self.assertIn('* Still broken at 0:03.', text)
+
+    def test_a_film_nobody_could_look_at_is_reported_as_such(self):
+        batch, text = self.make(blind=True)
+        self.assertEqual((self.world.calls('continue'), text.count('* Nobody could check this version.')), ([], 2))
+
+    def test_a_restart_does_not_skip_the_look(self):
+        self.world.fake(look_seconds=1.5)
+        self.ready()
+        runner.start(self.place, '54-55')
+        while not (self.world.looks(54) and self.world.looks(55)):
+            time.sleep(0.02)
+        runner.stop(self.place, '54-55', now=True)
+        while runner.running(self.place, '54-55'):
+            time.sleep(0.02)
+        self.assertFalse(any(m.get('finished') for m in plans.load(self.place, '54-55')['episodes'].values()))
+        self.world.fake(broken={'55': 1})
+        runner.start(self.place, '54-55')
+        self.assertTrue(all(m['finished'] for m in self.finish()['episodes'].values()))
+        self.assertEqual((len(self.world.calls('make')), self.world.looks(54), self.world.looks(55)), (2, [0, 0], [0, 0, 1]))
 
 
 class Trouble(Case):

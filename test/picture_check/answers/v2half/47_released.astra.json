@@ -1,0 +1,311 @@
+{
+ "movie": "corner/films/part47.mp4",
+ "by": "codex:gpt-6.3-astra",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 68,
+ "took": 49,
+ "cost": {
+  "usage": {
+   "input_tokens": 36295,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1885,
+   "reasoning_output_tokens": 180
+  },
+  "steps": 1
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Blond man holds the sheet against his chest with a bent arm. His other sleeve hangs down."
+  },
+  {
+   "picture": 2,
+   "seen": "A hand emerging from a dark sleeve grips the fifty-dollar bill."
+  },
+  {
+   "picture": 3,
+   "seen": "The attendant's teal sleeves extend down toward the partly cropped tray."
+  },
+  {
+   "picture": 4,
+   "seen": "The attendant supports the tray while Marv reaches down and grips the pistol."
+  },
+  {
+   "picture": 5,
+   "seen": "Marv bends his wrist around the pistol grip as he lowers it into the holster."
+  },
+  {
+   "picture": 6,
+   "seen": "The blond man's shoulders and upper sleeves are visible. His hands are cropped out."
+  },
+  {
+   "picture": 7,
+   "seen": "The blond man holds the sheet at waist height. Marv's arms hang beside his body."
+  },
+  {
+   "picture": 8,
+   "seen": "The blond man keeps his arm bent around the sheet. Marv lowers his hands beside his thighs."
+  },
+  {
+   "picture": 9,
+   "seen": "Both men maintain their positions, with the sheet held out and Marv's sleeves hanging down."
+  },
+  {
+   "picture": 10,
+   "seen": "Marv's shoulders and upper sleeves are visible. His hands are below the frame."
+  },
+  {
+   "picture": 11,
+   "seen": "Marv's dark sleeves descend normally from his shoulders. His hands are cropped out."
+  },
+  {
+   "picture": 12,
+   "seen": "Marv's upper body remains upright, with both hands outside the picture."
+  },
+  {
+   "picture": 13,
+   "seen": "The blond man's bent sleeve leads behind the sign-in sheet, concealing his hand."
+  },
+  {
+   "picture": 14,
+   "seen": "The blond man extends his arm and supports the tilted sheet with his hand."
+  },
+  {
+   "picture": 15,
+   "seen": "The pedestrians' arms hang or swing beside them, partly obscured by the police car."
+  },
+  {
+   "picture": 16,
+   "seen": "The walking pedestrian swings an arm beside his yellow shirt. The others remain partly hidden."
+  },
+  {
+   "picture": 17,
+   "seen": "Marv turns his head and shoulders. His hands are outside the close-up."
+  },
+  {
+   "picture": 18,
+   "seen": "Marv's shoulders remain turned, with his sleeves extending below the frame."
+  },
+  {
+   "picture": 19,
+   "seen": "Marv holds the turned pose. Neither hand is visible."
+  },
+  {
+   "picture": 20,
+   "seen": "The blond man's upper sleeves are visible above the cropped sheet. His hands are hidden."
+  },
+  {
+   "picture": 21,
+   "seen": "The blond man maintains his stance, with his hands below the close-up."
+  },
+  {
+   "picture": 22,
+   "seen": "Marv's arms hang down beside his torso. The car obscures his lower body."
+  },
+  {
+   "picture": 23,
+   "seen": "Marv leans slightly forward, with a hand visible below his dark sleeve."
+  },
+  {
+   "picture": 24,
+   "seen": "Marv's shoulders and upper sleeves frame his torso. His hands are cropped out."
+  },
+  {
+   "picture": 25,
+   "seen": "Marv lifts his chin while his shoulders remain relaxed. His hands are out of frame."
+  },
+  {
+   "picture": 26,
+   "seen": "The blond man's bent arm supports the sign-in sheet. A pedestrian approaches with arms down."
+  },
+  {
+   "picture": 27,
+   "seen": "The blond man raises the sheet toward his face, with his hand concealed behind it."
+  },
+  {
+   "picture": 28,
+   "seen": "A brown hand extends from a white cuff beneath the raised sheet."
+  },
+  {
+   "picture": 29,
+   "seen": "The hand and white cuff remain beneath the sheet, supporting it in front of his face."
+  },
+  {
+   "picture": 30,
+   "seen": "Marv's upper sleeves descend from his shoulders. His hands are outside the picture."
+  },
+  {
+   "picture": 31,
+   "seen": "Marv keeps his shoulders level, with neither hand visible."
+  },
+  {
+   "picture": 32,
+   "seen": "Marv's upper arms remain beside his torso, cropped above the hands."
+  },
+  {
+   "picture": 33,
+   "seen": "The blond man looks down toward the sheet. His forearms and hands are mostly cropped."
+  },
+  {
+   "picture": 34,
+   "seen": "The blond man raises his head while the sheet stays near his lowered sleeve."
+  },
+  {
+   "picture": 35,
+   "seen": "The blond man's sleeves hang naturally, with the sheet partly visible at lower left."
+  },
+  {
+   "picture": 36,
+   "seen": "Marv's neck and shoulders are visible. Both hands are outside the close-up."
+  },
+  {
+   "picture": 37,
+   "seen": "Marv holds his head upright above the shirt collar. His hands remain cropped out."
+  },
+  {
+   "picture": 38,
+   "seen": "The blond man's bent arm leads behind the sheet. His opposite sleeve hangs down."
+  },
+  {
+   "picture": 39,
+   "seen": "The blond man continues holding the sheet, with the gripping hand obscured."
+  },
+  {
+   "picture": 40,
+   "seen": "The sheet remains in front of the blond man's sleeve. His other arm stays lowered."
+  },
+  {
+   "picture": 41,
+   "seen": "Marv's long dark sleeves hang beside his jeans, with one hand obscured by the holster."
+  },
+  {
+   "picture": 42,
+   "seen": "Marv keeps both arms down, with the cuffs near his hips."
+  },
+  {
+   "picture": 43,
+   "seen": "Marv bends both elbows and raises his open hands in front of his chest."
+  },
+  {
+   "picture": 44,
+   "seen": "Marv holds one open hand higher and the other lower, both meeting their dark cuffs."
+  },
+  {
+   "picture": 45,
+   "seen": "The blond man holds the sheet in front of his torso. His other sleeve hangs beside his thigh."
+  },
+  {
+   "picture": 46,
+   "seen": "The blond man lowers the tilted sheet beside his hip. His opposite arm remains straight."
+  },
+  {
+   "picture": 47,
+   "seen": "The sheet stays beside the lowered arm, with the supporting hand hidden behind it."
+  },
+  {
+   "picture": 48,
+   "seen": "Marv's sleeves hang beside his torso. His hands fall below the frame."
+  },
+  {
+   "picture": 49,
+   "seen": "Marv turns his gaze while both upper arms remain lowered."
+  },
+  {
+   "picture": 50,
+   "seen": "Marv faces the other direction, with his sleeves extending beyond the bottom edge."
+  },
+  {
+   "picture": 51,
+   "seen": "Marv keeps his arms down as he smiles. His hands are cropped out."
+  },
+  {
+   "picture": 52,
+   "seen": "The blond man's shoulders and upper sleeves are visible, with his hands outside the picture."
+  },
+  {
+   "picture": 53,
+   "seen": "The blond man dips his head slightly. Both sleeves continue below the frame."
+  },
+  {
+   "picture": 54,
+   "seen": "The blond man's collar and upper sleeves remain in place. His hands are cropped out."
+  },
+  {
+   "picture": 55,
+   "seen": "Marv stands with his arms down, one cuff beside the holster and the other near his pocket."
+  },
+  {
+   "picture": 56,
+   "seen": "Marv maintains the lowered-arm pose, with his hands mostly obscured."
+  },
+  {
+   "picture": 57,
+   "seen": "Marv raises one arm out to the side while the other sleeve stays beside the holster."
+  },
+  {
+   "picture": 58,
+   "seen": "Marv's raised arm extends beyond the right edge. His other hand is below the frame."
+  },
+  {
+   "picture": 59,
+   "seen": "The closer view shows Marv's shoulders and upper sleeves, with neither hand visible."
+  },
+  {
+   "picture": 60,
+   "seen": "The blond man bends his right arm toward the car door. His left hand hangs beside his thigh."
+  },
+  {
+   "picture": 61,
+   "seen": "His right hand reaches toward the window frame while his left arm stays lowered."
+  },
+  {
+   "picture": 62,
+   "seen": "His right hand is beside the open door, with the white cuff facing the camera and a dark opening visible beside the hand."
+  },
+  {
+   "picture": 63,
+   "seen": "Marv's head and shoulders fill the picture. His hands are cropped out."
+  },
+  {
+   "picture": 64,
+   "seen": "Marv maintains his smile, with his shoulders relaxed and hands outside the frame."
+  },
+  {
+   "picture": 65,
+   "seen": "Marv lowers his expression into a frown. His collar and shoulders remain aligned."
+  },
+  {
+   "picture": 66,
+   "seen": "Both men are seated in the car, with their hands and forearms largely hidden by the dashboard."
+  },
+  {
+   "picture": 67,
+   "seen": "The rear view of the car obscures the occupants' arms and hands."
+  },
+  {
+   "picture": 68,
+   "seen": "The departing car is distant, with no individual hands or sleeves clearly visible."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    62
+   ],
+   "who": "Blond man",
+   "part": "Right wrist and white shirt cuff",
+   "wrong": "The cuff faces the camera with a small dark opening beside the hand, making the wrist look offset from the sleeve as he opens the door.",
+   "should": "The wrist should fill the cuff and lead continuously into the hand gripping the door frame.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "handle",
+     "frame": 1475,
+     "second": 49.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+ "movie": "corner/films/part42.mp4",
+ "by": "codex:gpt-6.3-astra",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 74,
+ "took": 49,
+ "cost": {
+  "usage": {
+   "input_tokens": 38487,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1864,
+   "reasoning_output_tokens": 114
+  },
+  "steps": 1
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Guests have their arms down or bent toward one another behind the car."
+  },
+  {
+   "picture": 2,
+   "seen": "The guests' sleeves and hands follow their standing poses."
+  },
+  {
+   "picture": 3,
+   "seen": "Both men are getting out, with most of their arms hidden by the doors and car."
+  },
+  {
+   "picture": 4,
+   "seen": "Both men stand beside the doors with their sleeves down and hands near their hips."
+  },
+  {
+   "picture": 5,
+   "seen": "Both men walk forward with their hands hanging beside their trousers."
+  },
+  {
+   "picture": 6,
+   "seen": "Their arms swing slightly, with hands visible below the sleeves."
+  },
+  {
+   "picture": 7,
+   "seen": "The older man's bent arm reaches behind Gus and his hand rests on Gus's shoulder."
+  },
+  {
+   "picture": 8,
+   "seen": "The older man points right with his wrist emerging from a wide, forward-facing cuff."
+  },
+  {
+   "picture": 9,
+   "seen": "Marv extends both forearms and supports a shrimp plate on each palm."
+  },
+  {
+   "picture": 10,
+   "seen": "Marv continues holding both plates level above the table."
+  },
+  {
+   "picture": 11,
+   "seen": "Gus walks with his arms down while Marv holds both plates forward."
+  },
+  {
+   "picture": 12,
+   "seen": "Gus approaches with his hands low and Marv keeps his forearms extended."
+  },
+  {
+   "picture": 13,
+   "seen": "Gus's upper sleeves are visible, with both hands below the frame."
+  },
+  {
+   "picture": 14,
+   "seen": "Gus's shoulders and upper sleeves remain relaxed, with hands out of view."
+  },
+  {
+   "picture": 15,
+   "seen": "Marv's sleeves lead to two upturned hands supporting the plates."
+  },
+  {
+   "picture": 16,
+   "seen": "Both plates remain supported by Marv's hands beyond his black cuffs."
+  },
+  {
+   "picture": 17,
+   "seen": "Gus's near arm hangs down while Marv holds the plates over the table."
+  },
+  {
+   "picture": 18,
+   "seen": "Gus raises a bent forearm to gesture while Marv keeps both plates level."
+  },
+  {
+   "picture": 19,
+   "seen": "Gus holds his gesturing hand up and Marv's arms remain extended."
+  },
+  {
+   "picture": 20,
+   "seen": "Gus brings an open hand across his chest, with the wrist visible inside the white cuff."
+  },
+  {
+   "picture": 21,
+   "seen": "Marv's shoulders and upper sleeves are visible, with hands outside the close-up."
+  },
+  {
+   "picture": 22,
+   "seen": "Marv lowers his head while his hands remain below the frame."
+  },
+  {
+   "picture": 23,
+   "seen": "Marv's forearms extend separately to palms beneath the two shrimp plates."
+  },
+  {
+   "picture": 24,
+   "seen": "Both hands continue supporting their respective plates."
+  },
+  {
+   "picture": 25,
+   "seen": "Gus's upper sleeves hang naturally, with his hands outside the shot."
+  },
+  {
+   "picture": 26,
+   "seen": "Gus's shoulders and sleeves remain still, with hands out of view."
+  },
+  {
+   "picture": 27,
+   "seen": "Gus's arms remain low and cropped below the upper sleeves."
+  },
+  {
+   "picture": 28,
+   "seen": "Gus's hand hangs beside his trousers and Marv holds both plates out."
+  },
+  {
+   "picture": 29,
+   "seen": "Both men maintain the same arm positions across the table."
+  },
+  {
+   "picture": 30,
+   "seen": "Marv's upper sleeves are visible, with his forearms and hands below the frame."
+  },
+  {
+   "picture": 31,
+   "seen": "Marv continues speaking with his hands outside the close-up."
+  },
+  {
+   "picture": 32,
+   "seen": "Marv's shoulders remain level and his hands are out of view."
+  },
+  {
+   "picture": 33,
+   "seen": "Marv's upper sleeves retain their shape as he glances aside."
+  },
+  {
+   "picture": 34,
+   "seen": "Gus's upper arms hang beside his torso, with hands below the frame."
+  },
+  {
+   "picture": 35,
+   "seen": "Gus's sleeves remain in place and his hands are unseen."
+  },
+  {
+   "picture": 36,
+   "seen": "Gus turns his head right while his shoulders and upper sleeves stay in place."
+  },
+  {
+   "picture": 37,
+   "seen": "Marv's arms are cropped below the shoulders and upper sleeves."
+  },
+  {
+   "picture": 38,
+   "seen": "Marv glances sideways with his hands still outside the shot."
+  },
+  {
+   "picture": 39,
+   "seen": "The woman holds a pair of heels by their straps beside her red sleeve."
+  },
+  {
+   "picture": 40,
+   "seen": "The woman waves with an open hand above her bent red sleeve."
+  },
+  {
+   "picture": 41,
+   "seen": "Gus's upper sleeves are visible, with his hands below the close-up."
+  },
+  {
+   "picture": 42,
+   "seen": "Gus keeps his arms down and his hands remain out of view."
+  },
+  {
+   "picture": 43,
+   "seen": "Marv supports both plates with his palms at the ends of his black sleeves."
+  },
+  {
+   "picture": 44,
+   "seen": "Marv continues holding both plates, with the subtitle covering part of one hand."
+  },
+  {
+   "picture": 45,
+   "seen": "Marv's shoulders and upper sleeves are visible, with hands outside the frame."
+  },
+  {
+   "picture": 46,
+   "seen": "Marv maintains the same upper-body pose with his hands unseen."
+  },
+  {
+   "picture": 47,
+   "seen": "Gus's shoulders fill the lower corners and his hands are below the frame."
+  },
+  {
+   "picture": 48,
+   "seen": "Gus turns his head while his upper sleeves remain in place."
+  },
+  {
+   "picture": 49,
+   "seen": "Marv's upper arms extend below the close-up, leaving his hands unseen."
+  },
+  {
+   "picture": 50,
+   "seen": "Marv's shoulders and sleeves remain relaxed as he closes his eyes."
+  },
+  {
+   "picture": 51,
+   "seen": "Marv's hands remain below the frame while he speaks."
+  },
+  {
+   "picture": 52,
+   "seen": "Gus's near hand hangs at his side and Marv holds both plates forward."
+  },
+  {
+   "picture": 53,
+   "seen": "Both men remain opposite each other with the plates supported by Marv."
+  },
+  {
+   "picture": 54,
+   "seen": "Marv's upper arms angle downward, with hands outside the shot."
+  },
+  {
+   "picture": 55,
+   "seen": "Marv looks down toward his unseen hands and his sleeves remain in place."
+  },
+  {
+   "picture": 56,
+   "seen": "Marv's head stays lowered, with his forearms and hands cropped out."
+  },
+  {
+   "picture": 57,
+   "seen": "Marv raises his face while his hands remain below the close-up."
+  },
+  {
+   "picture": 58,
+   "seen": "Gus's upper sleeves hang beside his chest, with hands out of view."
+  },
+  {
+   "picture": 59,
+   "seen": "Gus smiles with his shoulders relaxed and hands below the frame."
+  },
+  {
+   "picture": 60,
+   "seen": "Gus extends both empty palms toward the plates that Marv still supports."
+  },
+  {
+   "picture": 61,
+   "seen": "Gus has a palm under each plate as Marv withdraws his hands."
+  },
+  {
+   "picture": 62,
+   "seen": "The plates are on the table and Gus lowers his near hand beside its edge."
+  },
+  {
+   "picture": 63,
+   "seen": "Gus begins lifting his near hand from his hip while the other arm hangs down."
+  },
+  {
+   "picture": 64,
+   "seen": "Gus offers an upturned palm with a sharply angled wrist at his white cuff."
+  },
+  {
+   "picture": 65,
+   "seen": "Both men crouch with bent elbows and hands resting on their knees."
+  },
+  {
+   "picture": 66,
+   "seen": "Both lean forward, keeping their hands against their bent knees."
+  },
+  {
+   "picture": 67,
+   "seen": "Both men hold the crouched dance pose with sleeves extending to their knees."
+  },
+  {
+   "picture": 68,
+   "seen": "Their hands remain planted on their knees as they shift their weight."
+  },
+  {
+   "picture": 69,
+   "seen": "Both maintain bent arms and separate hands over their knees."
+  },
+  {
+   "picture": 70,
+   "seen": "Marv and Gus continue dancing with their hands resting on their knees."
+  },
+  {
+   "picture": 71,
+   "seen": "Both lean forward with their wrists aligned near their knees."
+  },
+  {
+   "picture": 72,
+   "seen": "The men shift slightly while their hands remain on their bent legs."
+  },
+  {
+   "picture": 73,
+   "seen": "The older man raises a thumbs-up beside his chest, with his wrist meeting the white cuff."
+  },
+  {
+   "picture": 74,
+   "seen": "The older man lifts the thumbs-up higher while keeping his elbow bent."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    8
+   ],
+   "who": "The older man in the white tuxedo",
+   "part": "Pointing wrist and sleeve cuff",
+   "wrong": "The cuff opens unusually wide around the pointing wrist, leaving a visible recess beside the hand.",
+   "should": "The sleeve should fit more closely around the wrist as the hand extends forward.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "point",
+     "frame": 149,
+     "second": 5.0
+    }
+   ]
+  },
+  {
+   "pictures": [
+    64
+   ],
+   "who": "Gus",
+   "part": "Right wrist and white sleeve",
+   "wrong": "The upturned hand bends sharply across the cuff, with the thumb-side edge appearing to sink into the sleeve.",
+   "should": "The wrist should emerge cleanly from the cuff and curve more naturally into the open palm.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "open",
+     "frame": 1453,
+     "second": 48.4
+    }
+   ]
+  }
+ ]
+}

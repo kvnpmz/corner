@@ -223,7 +223,7 @@ from collections import Counter
 from pathlib import Path
 from gherkin.parser import Parser
 from gherkin.pickles.compiler import Compiler
-folders = ["", "corner/tests", "corner/release/tests", "corner/lockin", "recall", "session-monitor", "sculta-check/tests"]
+folders = ["", "corner/tests", "corner/release/tests", "corner/lockin", "recall", "session-monitor", "sculta-check/tests", "viewer", "showrunner/tests"]
 tests = set()
 for folder in folders:
     for path in (Path("tools")/folder).glob("test_*.py"):

@@ -1,0 +1,420 @@
+{
+ "movie": "archive/corner/part53/versions/6c325eeaad90824731544b918b911d1f08e458a2a3f345296e0eba7cdfe1c194.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 74,
+ "took": 26,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 26805,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 2531,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 26805,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2531,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 26805,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 26805
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2653198,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "No figure, only the portrait on the wall screen."
+  },
+  {
+   "picture": 2,
+   "seen": "No figure, only portraits on screens."
+  },
+  {
+   "picture": 3,
+   "seen": "Blond man's forearm comes across his chest and ends in an open pale ring, no hand visible coming out of it; seated man's arms hidden."
+  },
+  {
+   "picture": 4,
+   "seen": "Same as 3, the sleeve ends in an open ring pointing at the seated man."
+  },
+  {
+   "picture": 5,
+   "seen": "Blond man's cuff faces us as a big hollow ring, the hand is folded away behind and beside it."
+  },
+  {
+   "picture": 6,
+   "seen": "Same hollow ring, fingers stick out to the left beside the cuff."
+  },
+  {
+   "picture": 7,
+   "seen": "Seated man's arms go down behind his legs, hands hidden."
+  },
+  {
+   "picture": 8,
+   "seen": "Same pose, hands hidden, sleeves whole."
+  },
+  {
+   "picture": 9,
+   "seen": "Arms down, hands out of view, knees in front."
+  },
+  {
+   "picture": 10,
+   "seen": "Same, nothing wrong."
+  },
+  {
+   "picture": 11,
+   "seen": "Blond man's forearm crosses his chest, cuff cut off at the left edge."
+  },
+  {
+   "picture": 12,
+   "seen": "Same, hand out of view."
+  },
+  {
+   "picture": 13,
+   "seen": "Blond man's sleeve again ends in an open ring with no hand coming out."
+  },
+  {
+   "picture": 14,
+   "seen": "Same open ring."
+  },
+  {
+   "picture": 15,
+   "seen": "Large hollow cuff faces us, hand bent away to the left beside it."
+  },
+  {
+   "picture": 16,
+   "seen": "Same hollow cuff, one can see into it, hand beside it."
+  },
+  {
+   "picture": 17,
+   "seen": "Close-up of face, no hands."
+  },
+  {
+   "picture": 18,
+   "seen": "Close-up of face, no hands."
+  },
+  {
+   "picture": 19,
+   "seen": "Left hand holds the paper, a finger enters from the right, sleeves at the edges."
+  },
+  {
+   "picture": 20,
+   "seen": "Pointing finger on the paper, hand comes out over the wide sleeve."
+  },
+  {
+   "picture": 21,
+   "seen": "Pointing hand lies at the edge of the wide sleeve, mostly cut off by the picture."
+  },
+  {
+   "picture": 22,
+   "seen": "Arms down, hands out of view."
+  },
+  {
+   "picture": 23,
+   "seen": "Same, nothing wrong."
+  },
+  {
+   "picture": 24,
+   "seen": "Forearm across the chest, cuff cut off at the left edge."
+  },
+  {
+   "picture": 25,
+   "seen": "Same, hand out of view."
+  },
+  {
+   "picture": 26,
+   "seen": "Blocky hand above the mouse, fingers bent down."
+  },
+  {
+   "picture": 27,
+   "seen": "No figure, only the cursor."
+  },
+  {
+   "picture": 28,
+   "seen": "Hand on the mouse at the desk, sleeve joins."
+  },
+  {
+   "picture": 29,
+   "seen": "Both hands at the pistol, sleeves join."
+  },
+  {
+   "picture": 30,
+   "seen": "No figure, bullet hole in the screen."
+  },
+  {
+   "picture": 31,
+   "seen": "Close-up of face, no hands."
+  },
+  {
+   "picture": 32,
+   "seen": "Close-up of face, no hands."
+  },
+  {
+   "picture": 33,
+   "seen": "Blond man's arms go down behind the monitor, hands hidden."
+  },
+  {
+   "picture": 34,
+   "seen": "Same, hands hidden."
+  },
+  {
+   "picture": 35,
+   "seen": "Same, hands hidden."
+  },
+  {
+   "picture": 36,
+   "seen": "Figures tiny, arms down, nothing wrong visible."
+  },
+  {
+   "picture": 37,
+   "seen": "Same as 36."
+  },
+  {
+   "picture": 38,
+   "seen": "Arms down behind the monitor, hands hidden."
+  },
+  {
+   "picture": 39,
+   "seen": "Same, hands hidden."
+  },
+  {
+   "picture": 40,
+   "seen": "No figure, door reader."
+  },
+  {
+   "picture": 41,
+   "seen": "No figure, corridor."
+  },
+  {
+   "picture": 42,
+   "seen": "Arms hang down, hands out of view."
+  },
+  {
+   "picture": 43,
+   "seen": "Same, sleeves whole."
+  },
+  {
+   "picture": 44,
+   "seen": "Arms down, hands out of view."
+  },
+  {
+   "picture": 45,
+   "seen": "Same, nothing wrong."
+  },
+  {
+   "picture": 46,
+   "seen": "Arms down, hands out of view."
+  },
+  {
+   "picture": 47,
+   "seen": "Same."
+  },
+  {
+   "picture": 48,
+   "seen": "Same."
+  },
+  {
+   "picture": 49,
+   "seen": "Same."
+  },
+  {
+   "picture": 50,
+   "seen": "No figure, only portraits on screens."
+  },
+  {
+   "picture": 51,
+   "seen": "No figure, door opening."
+  },
+  {
+   "picture": 52,
+   "seen": "Woman waves, hand comes out of the red cuff; other hand holds the laptop."
+  },
+  {
+   "picture": 53,
+   "seen": "Arms down, hands out of view, head in profile."
+  },
+  {
+   "picture": 54,
+   "seen": "Arms down, hands out of view."
+  },
+  {
+   "picture": 55,
+   "seen": "Arms down, hands out of view."
+  },
+  {
+   "picture": 56,
+   "seen": "Same."
+  },
+  {
+   "picture": 57,
+   "seen": "Man's one hand on his belly, other at his hip; woman's hand hangs from its cuff, other holds the laptop."
+  },
+  {
+   "picture": 58,
+   "seen": "Woman's hand rests on the man's arm, cuffs join."
+  },
+  {
+   "picture": 59,
+   "seen": "Same, hand on his forearm, cuffs join."
+  },
+  {
+   "picture": 60,
+   "seen": "Arms down, hands out of view."
+  },
+  {
+   "picture": 61,
+   "seen": "Man's hand on the car door, joins the sleeve; woman leans into the seat."
+  },
+  {
+   "picture": 62,
+   "seen": "Man's arm hidden in front of him, woman seated behind the window."
+  },
+  {
+   "picture": 63,
+   "seen": "Both sit in the car, hands hidden."
+  },
+  {
+   "picture": 64,
+   "seen": "Same."
+  },
+  {
+   "picture": 65,
+   "seen": "Same, belts across the bodies, hands hidden."
+  },
+  {
+   "picture": 66,
+   "seen": "No figure, only the portrait."
+  },
+  {
+   "picture": 67,
+   "seen": "No figure, only the portrait."
+  },
+  {
+   "picture": 68,
+   "seen": "One hand holds the paper, the other hangs at the left, both come out of their cuffs."
+  },
+  {
+   "picture": 69,
+   "seen": "He leans over, both hands come out of their cuffs, paper held."
+  },
+  {
+   "picture": 70,
+   "seen": "No figure, only the cursor."
+  },
+  {
+   "picture": 71,
+   "seen": "No figure, only the cursor."
+  },
+  {
+   "picture": 72,
+   "seen": "Hand comes down out of the cuff over the keyboard."
+  },
+  {
+   "picture": 73,
+   "seen": "Wrist fills most of the cuff, hand cut off by the picture."
+  },
+  {
+   "picture": 74,
+   "seen": "Same, wrist comes out of the cuff."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    5,
+    6,
+    15,
+    16
+   ],
+   "who": "Gus, the blond man in the white shirt",
+   "part": "wrist and sleeve cuff of the arm across his chest",
+   "wrong": "The cuff faces the viewer as a hollow ring about as big as the hand, and one can see into it. The hand does not come out of it but sticks out beside and behind it, folded away from the arm.",
+   "should": "The wrist should fill the cuff and the hand should continue out of the sleeve in line with the forearm, pointing at the paper.",
+   "level": "broken",
+   "at": [
+    {
+     "shot": "charge",
+     "frame": 115,
+     "second": 3.8
+    },
+    {
+     "shot": "charge",
+     "frame": 143,
+     "second": 4.8
+    },
+    {
+     "shot": "breach",
+     "frame": 363,
+     "second": 12.1
+    },
+    {
+     "shot": "breach",
+     "frame": 387,
+     "second": 12.9
+    }
+   ]
+  },
+  {
+   "pictures": [
+    3,
+    4,
+    13,
+    14
+   ],
+   "who": "Gus, the blond man in the white shirt",
+   "part": "sleeve end of the arm stretched towards the seated man",
+   "wrong": "The sleeve ends in an open pale ring with no hand coming out of it, so the arm looks like an empty tube. It is small in these wide shots.",
+   "should": "A hand should come out of the cuff, with the wrist filling the opening.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "extent",
+     "frame": 69,
+     "second": 2.3
+    },
+    {
+     "shot": "extent",
+     "frame": 91,
+     "second": 3.0
+    },
+    {
+     "shot": "move",
+     "frame": 306,
+     "second": 10.2
+    },
+    {
+     "shot": "move",
+     "frame": 336,
+     "second": 11.2
+    }
+   ]
+  }
+ ]
+}

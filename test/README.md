@@ -14,5 +14,6 @@
 | Characters and movement | [Vespro](copperline/README.md), [Cedar Pass](gpt_amberlift/README.md), [Part 12 lighting comparison](gpt_amberlift/review_1300/REVIEW.md) |
 | Night lighting | [Rainy-night diner](opus55_style/final/README.md) |
 | Acting by cue | [Four released films, acted by the crew](virtual_crew/README.md) |
+| Checking finished films | [Can somebody else catch a broken arm before the owner does](picture_check/README.md) |
 
 These folders mix source with local assets and generated comparisons. For software tests see the [CLI suite](../tools/corner/tests/), [release suite](../tools/corner/release/tests/) and [scene checker](../tools/video_check.md).

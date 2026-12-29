@@ -1,0 +1,53 @@
+{
+ "by": "claude:claude-opus-5-6",
+ "shown": 74,
+ "guide": "a1536433d8cd",
+ "seconds": 37,
+ "tokens": {
+  "read": 26806,
+  "wrote": 3152
+ },
+ "faults": [
+  {
+   "who": "Gus, the blond man in the white shirt",
+   "part": "cuff and wrist of the hand holding the paper",
+   "wrong": "The wide cuff sits at an angle to the hand, so the wrist looks sharply bent where it meets the sleeve.",
+   "should": "The cuff should follow the line of the wrist and close neatly around it.",
+   "level": "rough",
+   "places": [
+    {
+     "shot": "charge",
+     "frames": [
+      115,
+      143
+     ]
+    },
+    {
+     "shot": "breach",
+     "frames": [
+      363,
+      387
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Gus, the blond man in the white shirt",
+   "part": "cuff and wrist of the typing hand",
+   "wrong": "The cuff is too wide and turns towards us as a ring. The hand bends down sharply out of its lower part, leaving a gap above the wrist.",
+   "should": "The cuff should sit close around the wrist and point the same way as the hand, with no gap.",
+   "level": "rough",
+   "places": [
+    {
+     "shot": "type",
+     "frames": [
+      1711,
+      1738,
+      1764
+     ]
+    }
+   ]
+  }
+ ],
+ "missed": []
+}

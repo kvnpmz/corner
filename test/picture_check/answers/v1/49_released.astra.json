@@ -1,0 +1,309 @@
+{
+ "movie": "corner/films/part49.mp4",
+ "by": "codex:gpt-6.3-astra",
+ "every": 30,
+ "scale": 1.0,
+ "shown": 66,
+ "took": 49,
+ "cost": {
+  "usage": {
+   "input_tokens": 91085,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1539,
+   "reasoning_output_tokens": 151
+  },
+  "steps": 1
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Driver's hands are near the wheel, with sleeves mostly hidden by the car."
+  },
+  {
+   "picture": 2,
+   "seen": "One hand reaches toward the steering wheel, the other is obscured."
+  },
+  {
+   "picture": 3,
+   "seen": "Both sleeved arms bend down, with hands hanging beside the knees."
+  },
+  {
+   "picture": 4,
+   "seen": "Both arms hang down with hands extending from the cuffs."
+  },
+  {
+   "picture": 5,
+   "seen": "One sleeve and hand hang beside the thigh, the other side is behind the door."
+  },
+  {
+   "picture": 6,
+   "seen": "Priest's white sleeves extend below the frame, with hands unseen."
+  },
+  {
+   "picture": 7,
+   "seen": "White sleeves remain lowered, hands outside the frame."
+  },
+  {
+   "picture": 8,
+   "seen": "Sleeves are down at the sides, hands cropped out."
+  },
+  {
+   "picture": 9,
+   "seen": "White sleeves flank the torso, hands unseen."
+  },
+  {
+   "picture": 10,
+   "seen": "Dark sleeves bend inward and both hands meet in a prayer pose."
+  },
+  {
+   "picture": 11,
+   "seen": "Both hands are raised together with the fingers slightly separated."
+  },
+  {
+   "picture": 12,
+   "seen": "Priest's shoulders and upper sleeves are visible, hands cropped out."
+  },
+  {
+   "picture": 13,
+   "seen": "Upper sleeves remain in view, hands below the frame."
+  },
+  {
+   "picture": 14,
+   "seen": "Senator's suit sleeves bend down toward hands hidden behind the pew."
+  },
+  {
+   "picture": 15,
+   "seen": "Both suited arms rest low, with hands concealed by the pew."
+  },
+  {
+   "picture": 16,
+   "seen": "Suit sleeves bend toward the lap, hands obscured."
+  },
+  {
+   "picture": 17,
+   "seen": "Dark upper sleeves extend sideways, with forearms and hands cropped out."
+  },
+  {
+   "picture": 18,
+   "seen": "Arms remain spread outside the close-up, hands unseen."
+  },
+  {
+   "picture": 19,
+   "seen": "Priest's sleeves hang at his sides, hands outside the frame."
+  },
+  {
+   "picture": 20,
+   "seen": "White sleeves remain lowered, hands unseen."
+  },
+  {
+   "picture": 21,
+   "seen": "Upper arms are visible beside the torso, hands cropped out."
+  },
+  {
+   "picture": 22,
+   "seen": "Dark sleeves extend sideways beyond the frame, hands unseen."
+  },
+  {
+   "picture": 23,
+   "seen": "Priest's upper sleeves are visible, hands below the close-up."
+  },
+  {
+   "picture": 24,
+   "seen": "Dark upper arms extend outward, hands outside the frame."
+  },
+  {
+   "picture": 25,
+   "seen": "White shoulders and upper sleeves are visible, hands cropped out."
+  },
+  {
+   "picture": 26,
+   "seen": "Priest's arms remain lowered outside the close-up."
+  },
+  {
+   "picture": 27,
+   "seen": "Arms bend outward with one hand visible beside the hip."
+  },
+  {
+   "picture": 28,
+   "seen": "One hand rests beside the hip, the opposite arm is partly hidden by the screen."
+  },
+  {
+   "picture": 29,
+   "seen": "White sleeves frame the torso, hands below the image."
+  },
+  {
+   "picture": 30,
+   "seen": "Priest's sleeves remain lowered, hands unseen."
+  },
+  {
+   "picture": 31,
+   "seen": "One hand is visible at the hip beneath a bent dark sleeve."
+  },
+  {
+   "picture": 32,
+   "seen": "One dark sleeve lowers alongside the torso, hands mostly cropped out."
+  },
+  {
+   "picture": 33,
+   "seen": "One sleeved forearm comes inward with an open, palm-up hand."
+  },
+  {
+   "picture": 34,
+   "seen": "Priest's white sleeves hang down, hands outside the frame."
+  },
+  {
+   "picture": 35,
+   "seen": "Arms remain lowered with hands unseen."
+  },
+  {
+   "picture": 36,
+   "seen": "Senator's bent suit sleeves descend behind the pew, hiding his hands."
+  },
+  {
+   "picture": 37,
+   "seen": "Both arms remain bent low behind the pew."
+  },
+  {
+   "picture": 38,
+   "seen": "Both elbows bend outward as he leans forward, with cuffs visible above the pew."
+  },
+  {
+   "picture": 39,
+   "seen": "Suit sleeves bend down beside the leaning torso, hands concealed."
+  },
+  {
+   "picture": 40,
+   "seen": "Senator leans forward with both hands hidden behind the pew."
+  },
+  {
+   "picture": 41,
+   "seen": "Bent sleeves remain visible beside the torso, hands obscured."
+  },
+  {
+   "picture": 42,
+   "seen": "Priest's upper sleeves are visible, hands outside the close-up."
+  },
+  {
+   "picture": 43,
+   "seen": "Shoulders and upper sleeves remain in view, hands unseen."
+  },
+  {
+   "picture": 44,
+   "seen": "One hand rises from a dark cuff with its index finger pointing upward."
+  },
+  {
+   "picture": 45,
+   "seen": "Raised hand has lowered out of the close-up, upper sleeves visible."
+  },
+  {
+   "picture": 46,
+   "seen": "Dark upper sleeves extend beyond the frame, hands unseen."
+  },
+  {
+   "picture": 47,
+   "seen": "White sleeves hang beside the torso, hands cropped out."
+  },
+  {
+   "picture": 48,
+   "seen": "Priest's arms remain lowered, hands unseen."
+  },
+  {
+   "picture": 49,
+   "seen": "White sleeves are visible at the sides, hands below the frame."
+  },
+  {
+   "picture": 50,
+   "seen": "Senator leans over the pew with bent sleeves and concealed hands."
+  },
+  {
+   "picture": 51,
+   "seen": "Both suited arms hang straight down with cuffs and parts of the hands visible."
+  },
+  {
+   "picture": 52,
+   "seen": "The pew is empty, with no body or clothing visible."
+  },
+  {
+   "picture": 53,
+   "seen": "Priest turns left with his sleeves down and hands out of view."
+  },
+  {
+   "picture": 54,
+   "seen": "Dark sleeves bend inward and the fingertips meet in prayer."
+  },
+  {
+   "picture": 55,
+   "seen": "Both hands remain together above the dark cuffs."
+  },
+  {
+   "picture": 56,
+   "seen": "Priest faces left with lowered white sleeves and hands below the frame."
+  },
+  {
+   "picture": 57,
+   "seen": "Only shoulders and upper sleeves are visible in the close-up."
+  },
+  {
+   "picture": 58,
+   "seen": "White upper sleeves remain visible, hands cropped out."
+  },
+  {
+   "picture": 59,
+   "seen": "Priest's arms stay lowered outside the close-up."
+  },
+  {
+   "picture": 60,
+   "seen": "Shoulders and upper sleeves are visible, hands unseen."
+  },
+  {
+   "picture": 61,
+   "seen": "White sleeves flank the torso, hands outside the frame."
+  },
+  {
+   "picture": 62,
+   "seen": "Upper sleeves remain in view, hands cropped out."
+  },
+  {
+   "picture": 63,
+   "seen": "Both dark sleeves bend down with hands beside the thighs as he enters the car."
+  },
+  {
+   "picture": 64,
+   "seen": "Driver's arms and hands are mostly concealed behind the dashboard and wheel."
+  },
+  {
+   "picture": 65,
+   "seen": "Dark shoulders are visible, with hands obscured by the steering wheel and dashboard."
+  },
+  {
+   "picture": 66,
+   "seen": "Upper sleeves are visible behind the wheel, forearms and hands hidden."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    53,
+    56
+   ],
+   "who": "Blond priest",
+   "part": "Purple stole on the viewer's left",
+   "wrong": "The purple strip appears to sink into the white sleeve, leaving part of its gold cross sticking out over the white fabric and a pointed fragment below.",
+   "should": "The stole should lie continuously over the robe with the gold cross sitting on the purple fabric.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "lost",
+     "frame": 1298,
+     "second": 43.3
+    },
+    {
+     "shot": "sentence",
+     "frame": 1379,
+     "second": 46.0
+    }
+   ]
+  }
+ ]
+}

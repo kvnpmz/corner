@@ -1,0 +1,351 @@
+{
+ "movie": "corner/films/part50.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 1.0,
+ "shown": 70,
+ "took": 45,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 89137,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3755,
+   "output_tokens_details": {
+    "thinking_tokens": 1168
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 89137,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3755,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 89137,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 89137
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.7885743999999999,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Dark sleeve reaches down behind the glass to the bottle; hand curls round the bottle from the far side, wrist hidden."
+  },
+  {
+   "picture": 2,
+   "seen": "Blond man's arm hangs, white cuff and hand join; other arm is behind the bush."
+  },
+  {
+   "picture": 3,
+   "seen": "Both arms hang; right-hand cuff is filled by the hand, the other is behind the car mirror."
+  },
+  {
+   "picture": 4,
+   "seen": "Both sleeves hang, hands out of frame; neck and collar join."
+  },
+  {
+   "picture": 5,
+   "seen": "Same as 4, sleeves whole, hands out of frame."
+  },
+  {
+   "picture": 6,
+   "seen": "Both men small, arms hang, visible hand joins its sleeve."
+  },
+  {
+   "picture": 7,
+   "seen": "Arms hang, dark-haired man looks down, hand joins its sleeve."
+  },
+  {
+   "picture": 8,
+   "seen": "Same as 7, nothing broken."
+  },
+  {
+   "picture": 9,
+   "seen": "Hand comes out of a filled cuff, two fingers touch the rose; other hand hangs."
+  },
+  {
+   "picture": 10,
+   "seen": "Hand hangs open beside the leg and joins its cuff; other hand hangs."
+  },
+  {
+   "picture": 11,
+   "seen": "Arms hang, one hand just visible below its cuff, the other behind the bottle."
+  },
+  {
+   "picture": 12,
+   "seen": "Arms hang, both hands start inside their cuffs."
+  },
+  {
+   "picture": 13,
+   "seen": "Sleeves hang, hands out of frame; neck sits in collar."
+  },
+  {
+   "picture": 14,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 15,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 16,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 17,
+   "seen": "Dark sleeves hang, hands out of frame; earpiece in place."
+  },
+  {
+   "picture": 18,
+   "seen": "Same as 17, sleeves whole."
+  },
+  {
+   "picture": 19,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 20,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 21,
+   "seen": "Close view, shoulder and collar whole, no hands."
+  },
+  {
+   "picture": 22,
+   "seen": "Close view, shoulder and collar whole, no hands."
+  },
+  {
+   "picture": 23,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 24,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 25,
+   "seen": "Dark sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 26,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 27,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 28,
+   "seen": "One hand holds the glass stem behind the rose; the other hangs behind the second glass."
+  },
+  {
+   "picture": 29,
+   "seen": "Hand joins its cuff and holds the glass by the stem; other arm hangs."
+  },
+  {
+   "picture": 30,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 31,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 32,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 33,
+   "seen": "Dark sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 34,
+   "seen": "Dark sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 35,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 36,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 37,
+   "seen": "Dark sleeves hang, no hands; neck and collar join."
+  },
+  {
+   "picture": 38,
+   "seen": "Dark sleeves hang, no hands; neck and collar join."
+  },
+  {
+   "picture": 39,
+   "seen": "Close view, shoulder and collar whole, no hands."
+  },
+  {
+   "picture": 40,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 41,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 42,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 43,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 44,
+   "seen": "Close view, shoulder and collar whole, no hands."
+  },
+  {
+   "picture": 45,
+   "seen": "Close view, shoulder and collar whole, no hands."
+  },
+  {
+   "picture": 46,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 47,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 48,
+   "seen": "Sleeves hang, hands out of frame."
+  },
+  {
+   "picture": 49,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 50,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 51,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 52,
+   "seen": "Arms hang, right-hand cuff is filled by the hand; other hand is behind the mirror."
+  },
+  {
+   "picture": 53,
+   "seen": "Same as 52, cuff and hand join."
+  },
+  {
+   "picture": 54,
+   "seen": "Same as 52, cuff and hand join."
+  },
+  {
+   "picture": 55,
+   "seen": "Arm reaches past the bottle and the hand turns back to grip it from the right; other arm hangs."
+  },
+  {
+   "picture": 56,
+   "seen": "Bottle lifted; the sleeve runs out to the right behind it and the hand turns sharply back left to hold it."
+  },
+  {
+   "picture": 57,
+   "seen": "One hand holds the pistol, the other the bottle at arm's length; blond man's arms hang."
+  },
+  {
+   "picture": 58,
+   "seen": "Sleeve passes behind the bottle, hand grips it from the far side; pistol at the left edge."
+  },
+  {
+   "picture": 59,
+   "seen": "Only bushes, trees and town, no body visible."
+  },
+  {
+   "picture": 60,
+   "seen": "Hand holds the bottle from the right, wrist at the picture edge; other arm hangs."
+  },
+  {
+   "picture": 61,
+   "seen": "Bottle hand is cut off by the edge; other hand joins its cuff."
+  },
+  {
+   "picture": 62,
+   "seen": "Sleeves run out of frame, no hands; neck and collar join."
+  },
+  {
+   "picture": 63,
+   "seen": "Close view, shoulders and collar whole, no hands."
+  },
+  {
+   "picture": 64,
+   "seen": "Hand comes out of a filled white cuff and holds the radio in front of the chest."
+  },
+  {
+   "picture": 65,
+   "seen": "Same hold, thumb on the radio button, cuff filled."
+  },
+  {
+   "picture": 66,
+   "seen": "Same hold, cuff and hand join."
+  },
+  {
+   "picture": 67,
+   "seen": "Same hold, thumb lifted slightly, cuff and hand join."
+  },
+  {
+   "picture": 68,
+   "seen": "Same hold, cuff and hand join."
+  },
+  {
+   "picture": 69,
+   "seen": "Same hold, cuff and hand join."
+  },
+  {
+   "picture": 70,
+   "seen": "Same hold, cuff and hand join."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    56
+   ],
+   "who": "Marv, the dark-haired man in the black shirt",
+   "part": "wrist of the hand holding the champagne bottle",
+   "wrong": "The forearm runs out to the right behind the bottle, and the hand then turns sharply back to the left, so the wrist looks folded back on itself. The bottle hides part of the forearm, so this is not certain.",
+   "should": "The hand should continue the line of the forearm with only a mild bend at the wrist while it grips the bottle.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "courtesy",
+     "frame": 1310,
+     "second": 43.7
+    }
+   ]
+  }
+ ]
+}

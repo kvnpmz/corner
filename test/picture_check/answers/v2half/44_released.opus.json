@@ -1,0 +1,421 @@
+{
+ "movie": "corner/films/part44.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 79,
+ "took": 39,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 27725,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3739,
+   "output_tokens_details": {
+    "thinking_tokens": 707
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 27725,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3739,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 27725,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 27725
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2969838,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Both arms hang down, hands come out of the dark cuffs; one hand is partly behind the hip."
+  },
+  {
+   "picture": 2,
+   "seen": "Close-up, no hands; neck sits cleanly in the collar."
+  },
+  {
+   "picture": 3,
+   "seen": "Raised hand behind the phone, wrist comes out of the white cuff."
+  },
+  {
+   "picture": 4,
+   "seen": "Same pose, hand behind the phone and joined to the cuff."
+  },
+  {
+   "picture": 5,
+   "seen": "No hands in view; sleeve and collar whole."
+  },
+  {
+   "picture": 6,
+   "seen": "No hands in view; sleeve and collar whole."
+  },
+  {
+   "picture": 7,
+   "seen": "Hand behind the phone, joined to the white cuff."
+  },
+  {
+   "picture": 8,
+   "seen": "Hand behind the phone, joined to the white cuff."
+  },
+  {
+   "picture": 9,
+   "seen": "Hand behind the phone, joined to the white cuff."
+  },
+  {
+   "picture": 10,
+   "seen": "No hands; head bowed, neck and collar fine."
+  },
+  {
+   "picture": 11,
+   "seen": "No hands; head bowed, neck and collar fine."
+  },
+  {
+   "picture": 12,
+   "seen": "Hand holds the phone at the ear and comes out of the cuff."
+  },
+  {
+   "picture": 13,
+   "seen": "Hand holds the phone at the ear and comes out of the cuff."
+  },
+  {
+   "picture": 14,
+   "seen": "Hand holds the phone at the ear and comes out of the cuff."
+  },
+  {
+   "picture": 15,
+   "seen": "Hand behind the phone, joined to the white cuff."
+  },
+  {
+   "picture": 16,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 17,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 18,
+   "seen": "Hand mostly hidden behind the phone, sleeve at the picture edge."
+  },
+  {
+   "picture": 19,
+   "seen": "Hand mostly hidden behind the phone, sleeve at the picture edge."
+  },
+  {
+   "picture": 20,
+   "seen": "No hands; neck and collar fine."
+  },
+  {
+   "picture": 21,
+   "seen": "Head turned to the side within a normal range; no hands."
+  },
+  {
+   "picture": 22,
+   "seen": "Seen from behind, both hands come out of the cuffs; legs in mid-step."
+  },
+  {
+   "picture": 23,
+   "seen": "Seen from behind walking, hands at the cuffs, feet under the trousers."
+  },
+  {
+   "picture": 24,
+   "seen": "Hand behind the phone, cuff at the picture edge."
+  },
+  {
+   "picture": 25,
+   "seen": "Hands hang from the cuffs beside the hips; the jeans have a small pointed corner at the hip."
+  },
+  {
+   "picture": 26,
+   "seen": "Fingers behind the phone, arm cut off by the edge."
+  },
+  {
+   "picture": 27,
+   "seen": "Fingers behind the phone, arm cut off by the edge."
+  },
+  {
+   "picture": 28,
+   "seen": "Hand behind the phone, wrist in the white cuff."
+  },
+  {
+   "picture": 29,
+   "seen": "Hand behind the phone, wrist in the white cuff."
+  },
+  {
+   "picture": 30,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 31,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 32,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 33,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 34,
+   "seen": "No hands; neck and collar fine."
+  },
+  {
+   "picture": 35,
+   "seen": "No hands; neck and collar fine."
+  },
+  {
+   "picture": 36,
+   "seen": "Hand holds the phone at the ear and comes out of the cuff."
+  },
+  {
+   "picture": 37,
+   "seen": "Hand holds the phone at the ear and comes out of the cuff."
+  },
+  {
+   "picture": 38,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 39,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 40,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 41,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 42,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 43,
+   "seen": "Left man's arms hang down; right man holds the pistol with both hands together."
+  },
+  {
+   "picture": 44,
+   "seen": "Hand stretches left behind the big watch; the cuffs sit a little below the line of the wrist."
+  },
+  {
+   "picture": 45,
+   "seen": "Both hands at the pistol, wrists come out of the maroon cuffs."
+  },
+  {
+   "picture": 46,
+   "seen": "Both hands at the pistol, wrists come out of the maroon cuffs."
+  },
+  {
+   "picture": 47,
+   "seen": "Seen from behind; left man's hand comes out of the cuff, right man's hands are hidden in front."
+  },
+  {
+   "picture": 48,
+   "seen": "Seen from behind; left man's hand comes out of the cuff, right man's hands are hidden in front."
+  },
+  {
+   "picture": 49,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 50,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 51,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 52,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 53,
+   "seen": "No hands; neck and collar fine."
+  },
+  {
+   "picture": 54,
+   "seen": "No hands; neck and collar fine."
+  },
+  {
+   "picture": 55,
+   "seen": "Hand holds the phone at the ear and comes out of the cuff."
+  },
+  {
+   "picture": 56,
+   "seen": "Hand behind the phone, joined to the white cuff."
+  },
+  {
+   "picture": 57,
+   "seen": "Hand behind the phone, joined to the white cuff."
+  },
+  {
+   "picture": 58,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 59,
+   "seen": "No hands in view; sleeve whole."
+  },
+  {
+   "picture": 60,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 61,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 62,
+   "seen": "Hand behind the phone, sleeve at the edge."
+  },
+  {
+   "picture": 63,
+   "seen": "No hands; neck and collar fine."
+  },
+  {
+   "picture": 64,
+   "seen": "Standing man's hand hangs from the cuff; driver holds the phone in the car window."
+  },
+  {
+   "picture": 65,
+   "seen": "Spread hand at the phone, wrist hidden by the car."
+  },
+  {
+   "picture": 66,
+   "seen": "Spread hand at the phone, wrist hidden by the car."
+  },
+  {
+   "picture": 67,
+   "seen": "Fingertips at the phone, the rest cut off by the edge."
+  },
+  {
+   "picture": 68,
+   "seen": "Only fingertips and a phone corner at the bottom edge."
+  },
+  {
+   "picture": 69,
+   "seen": "Hand lies flat across the phone and bends sharply sideways out of the white cuff."
+  },
+  {
+   "picture": 70,
+   "seen": "Hand holds the phone at the ear and comes out of the cuff."
+  },
+  {
+   "picture": 71,
+   "seen": "Hand holds the phone at the ear and comes out of the cuff."
+  },
+  {
+   "picture": 72,
+   "seen": "Hand behind the phone, joined to the white cuff."
+  },
+  {
+   "picture": 73,
+   "seen": "Hand behind the phone, joined to the white cuff."
+  },
+  {
+   "picture": 74,
+   "seen": "Hand reaches down to the key from behind the white sleeve, fingers bent around it."
+  },
+  {
+   "picture": 75,
+   "seen": "Back of the hand behind the key block, fingers hidden."
+  },
+  {
+   "picture": 76,
+   "seen": "Raised hand with the phone; the blue cuff hangs wide and jagged beside the wrist."
+  },
+  {
+   "picture": 77,
+   "seen": "Hugging arm crosses the other man's back, hand comes out of the blue cuff with the phone under it."
+  },
+  {
+   "picture": 78,
+   "seen": "Both men sit in the car, hands hidden."
+  },
+  {
+   "picture": 79,
+   "seen": "Both men sit in the car, hands hidden."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    69
+   ],
+   "who": "Gus, the blond driver",
+   "part": "wrist and cuff of the hand on the phone",
+   "wrong": "The hand bends sharply sideways at the wrist, so it leaves the white cuff at its side and not straight out of its opening.",
+   "should": "The hand should continue the line of the forearm out of the middle of the cuff, with only a slight bend.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "listen",
+     "frame": 1541,
+     "second": 51.4
+    }
+   ]
+  },
+  {
+   "pictures": [
+    76
+   ],
+   "who": "The man with the moustache and the beanie",
+   "part": "cuff of the raised hand with the phone",
+   "wrong": "The blue cuff is too wide and jagged and hangs beside the wrist.",
+   "should": "The cuff should close evenly around the wrist.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "rescue",
+     "frame": 1696,
+     "second": 56.5
+    }
+   ]
+  },
+  {
+   "pictures": [
+    44
+   ],
+   "who": "The man in the pinstripe suit with the watch",
+   "part": "wrist and cuffs under the watch",
+   "wrong": "The blue and maroon cuffs sit below the line of the hand, so hand and sleeve look slightly offset behind the watch.",
+   "should": "The hand should come out of the middle of the cuffs, in line with the forearm.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "watch",
+     "frame": 980,
+     "second": 32.7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Part, viewer and the number of frames in a row that show the fault
+42 claude:claude-opus-5-6 15 15 15
+47 claude:claude-opus-5-6 18 18 21
+55 claude:claude-opus-5-6 3 3 3
+42 codex:gpt-6.3-astra 15
+47 codex:gpt-6.3-astra 15
+55 codex:gpt-6.3-astra 3

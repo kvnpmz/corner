@@ -1,0 +1,383 @@
+{
+ "movie": "corner/films/part47.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 68,
+ "took": 30,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 24114,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3104,
+   "output_tokens_details": {
+    "thinking_tokens": 440
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 24114,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3104,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 24114,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 24114
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2553948,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Blond man holds the sign-in sheet in front of his chest; sleeves closed, small in the picture."
+  },
+  {
+   "picture": 2,
+   "seen": "Dark-skinned hand holds the fifty in front of the door handle; the dark cuff meets the wrist at the right."
+  },
+  {
+   "picture": 3,
+   "seen": "Woman in teal, arms hang down, hands out of the picture; collar and neck join."
+  },
+  {
+   "picture": 4,
+   "seen": "Hand reaches from the dark sleeve and grips the pistol on the tray; wrist joins."
+  },
+  {
+   "picture": 5,
+   "seen": "Marv's hand pushes the pistol into the holster; the wrist leaves the wide cuff with a sharp, pointed corner."
+  },
+  {
+   "picture": 6,
+   "seen": "Blond man close, no hands visible; neck sits in the collar."
+  },
+  {
+   "picture": 7,
+   "seen": "Blond man holds the sheet, Marv walks with his arm hanging; hands join."
+  },
+  {
+   "picture": 8,
+   "seen": "Same poses, Marv's hand hangs out of the sleeve normally."
+  },
+  {
+   "picture": 9,
+   "seen": "Same as before, hands and sleeves join."
+  },
+  {
+   "picture": 10,
+   "seen": "Marv close, arms down, no hands visible."
+  },
+  {
+   "picture": 11,
+   "seen": "Marv close, arms down, no hands visible."
+  },
+  {
+   "picture": 12,
+   "seen": "Marv close with eyes shut, no hands visible."
+  },
+  {
+   "picture": 13,
+   "seen": "Blond man's sleeve goes down behind the sheet; hand hidden."
+  },
+  {
+   "picture": 14,
+   "seen": "Blond man stretches the sheet out; hand comes out of the white cuff."
+  },
+  {
+   "picture": 15,
+   "seen": "Small extras at the bank, one walking; limbs simple and whole."
+  },
+  {
+   "picture": 16,
+   "seen": "Extras again, the walker's legs in a normal stride."
+  },
+  {
+   "picture": 17,
+   "seen": "Marv close, head turned, no hands visible."
+  },
+  {
+   "picture": 18,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 19,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 20,
+   "seen": "Blond man close, the sheet at the lower edge, hand not visible."
+  },
+  {
+   "picture": 21,
+   "seen": "Same, hand not visible."
+  },
+  {
+   "picture": 22,
+   "seen": "Marv small in front of the door, arm hangs, hand joins."
+  },
+  {
+   "picture": 23,
+   "seen": "Marv small, arm hangs, hand joins."
+  },
+  {
+   "picture": 24,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 25,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 26,
+   "seen": "Blond man's bent arm goes behind the sheet; hand hidden. Extra behind him is whole."
+  },
+  {
+   "picture": 27,
+   "seen": "Same arm behind the sheet, hand hidden."
+  },
+  {
+   "picture": 28,
+   "seen": "Sheet covers the face; below it a bit of the hand shows above a wide, ragged white cuff."
+  },
+  {
+   "picture": 29,
+   "seen": "Same as the picture before, wide cuff with the hand going up behind the sheet."
+  },
+  {
+   "picture": 30,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 31,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 32,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 33,
+   "seen": "Blond man looks down, sleeve goes behind the sheet at the edge."
+  },
+  {
+   "picture": 34,
+   "seen": "Same arm, hand hidden behind the sheet."
+  },
+  {
+   "picture": 35,
+   "seen": "Same arm, hand hidden behind the sheet."
+  },
+  {
+   "picture": 36,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 37,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 38,
+   "seen": "Blond man's sleeve goes behind the sheet, hand hidden."
+  },
+  {
+   "picture": 39,
+   "seen": "Same, hand hidden."
+  },
+  {
+   "picture": 40,
+   "seen": "Same, hand hidden."
+  },
+  {
+   "picture": 41,
+   "seen": "Marv's arms hang down, one behind the holster, the other hand dark at the hip."
+  },
+  {
+   "picture": 42,
+   "seen": "Same pose, sleeves closed."
+  },
+  {
+   "picture": 43,
+   "seen": "Marv holds both hands up; each comes out of its dark cuff, fingers spread."
+  },
+  {
+   "picture": 44,
+   "seen": "Both hands up, wrists sit in the cuffs."
+  },
+  {
+   "picture": 45,
+   "seen": "One arm behind the sheet, the other hangs with a white cuff at the edge."
+  },
+  {
+   "picture": 46,
+   "seen": "Sheet lowered, holding hand hidden; other hand hangs at the edge."
+  },
+  {
+   "picture": 47,
+   "seen": "Same as the picture before."
+  },
+  {
+   "picture": 48,
+   "seen": "Marv's arms hang, hands out of the picture."
+  },
+  {
+   "picture": 49,
+   "seen": "Same, hands out of the picture."
+  },
+  {
+   "picture": 50,
+   "seen": "Same, hands out of the picture."
+  },
+  {
+   "picture": 51,
+   "seen": "Same, hands out of the picture."
+  },
+  {
+   "picture": 52,
+   "seen": "Blond man close, no hands visible."
+  },
+  {
+   "picture": 53,
+   "seen": "Blond man close, no hands visible."
+  },
+  {
+   "picture": 54,
+   "seen": "Blond man close, no hands visible."
+  },
+  {
+   "picture": 55,
+   "seen": "Marv's arms hang, one hand behind the holster, the other at the edge."
+  },
+  {
+   "picture": 56,
+   "seen": "Same pose, sleeves closed."
+  },
+  {
+   "picture": 57,
+   "seen": "One arm hangs, the other reaches out of the picture."
+  },
+  {
+   "picture": 58,
+   "seen": "Marv close, one arm reaches out of the picture."
+  },
+  {
+   "picture": 59,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 60,
+   "seen": "Blond man reaches for the car door; both hands come out of white cuffs."
+  },
+  {
+   "picture": 61,
+   "seen": "His hand is on the door frame and comes out of the white cuff; the other hangs normally."
+  },
+  {
+   "picture": 62,
+   "seen": "At the open door his bent arm ends in a white cuff that faces us as an open ring, while the hand sticks out beside it to the left."
+  },
+  {
+   "picture": 63,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 64,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 65,
+   "seen": "Marv close, no hands visible."
+  },
+  {
+   "picture": 66,
+   "seen": "Both men sit in the car, only heads and shoulders visible."
+  },
+  {
+   "picture": 67,
+   "seen": "Car from behind, a head just visible through the window."
+  },
+  {
+   "picture": 68,
+   "seen": "Car drives away, no bodies visible."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    62
+   ],
+   "who": "The blond man in the white shirt",
+   "part": "Hand, wrist and cuff of the arm at the car door",
+   "wrong": "The white cuff faces the viewer as an open, hollow ring in front of his belly, and the hand sticks out beside it, folded back away from the arm instead of coming out of the sleeve.",
+   "should": "The hand should come straight out of the cuff in line with the forearm, with the wrist filling the opening, and rest on the car door.",
+   "level": "broken",
+   "at": [
+    {
+     "shot": "handle",
+     "frame": 1475,
+     "second": 49.2
+    }
+   ]
+  },
+  {
+   "pictures": [
+    5
+   ],
+   "who": "Marv, the man in the dark shirt",
+   "part": "Wrist of the hand putting the pistol in the holster",
+   "wrong": "The wrist leaves the wide cuff at a sharp angle and shows a pointed corner at the edge of the sleeve.",
+   "should": "The wrist should run smoothly out of the middle of the cuff into the hand.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "trayback",
+     "frame": 66,
+     "second": 2.2
+    }
+   ]
+  },
+  {
+   "pictures": [
+    28,
+    29
+   ],
+   "who": "The blond man in the white shirt",
+   "part": "Cuff of the hand holding the sign-in sheet",
+   "wrong": "The white cuff is too wide and ragged, and the hand sits at its side rather than filling it.",
+   "should": "The cuff should close neatly around the wrist, with the hand coming out of its middle.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "entries",
+     "frame": 589,
+     "second": 19.6
+    },
+    {
+     "shot": "entries",
+     "frame": 610,
+     "second": 20.3
+    }
+   ]
+  }
+ ]
+}

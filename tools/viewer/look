@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+HERE="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+exec "${VIEWER_PYTHON:-/workspace/venv/bin/python3}" -B "$HERE/look.py" "$@"

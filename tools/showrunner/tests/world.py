@@ -76,13 +76,13 @@ elif kind == 'plan':
     script = Path(re.search(r'using (\S+),', text)[1]).read_text()
     slot.mkdir(parents=True, exist_ok=True)
     (slot / 'PROMPT.md').write_text(script + ('\nFixed: ' + keep[1] if keep else ''))
-elif kind == 'make':
+elif kind in ('make', 'continue'):
     late = rules.get('late', [])
     lines = [('G', 'Why are you late?', 30, 80), ('M', 'I was gooning.', 400 if part in late else 90, 440 if part in late else 120), ('M', 'I came, I saw, I goon by law.', 1500, 1560)]
     (slot / 'performance.json').write_text(json.dumps([dict(speaker=s, text=t, start=a, end=b) for s, t, a, b in lines]))
     (slot / 'shots.json').write_text(json.dumps(dict(frames=1650, shots=[dict(start=0, end=800, set='office'), dict(start=800, end=1650, set='street')])))
     (slot / 'EPISODE.md').write_text(f'# The Corner • Part {part} • Film {part}\n')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=red:s=36x64:r=30:d=55', str(slot / 'candidate.mp4')], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x{40 + 8 * len(used()):02x}0000:s=36x64:r=30:d=55', str(slot / 'candidate.mp4')], check=True)
     import hashlib
     (slot / 'candidate.sha256').write_text(hashlib.sha256((slot / 'candidate.mp4').read_bytes()).hexdigest() + '  candidate.mp4\n')
 elif kind == 'describe':
@@ -101,7 +101,7 @@ import json, os, sys
 from pathlib import Path
 root = Path(os.environ['FAKE_ROOT'])
 words = [w for w in sys.argv[1:] if not w.startswith('--')]
-n = words[-1] if words else ''
+n = next((w for w in words if w.isdigit()), '')
 slot, film = root / f'corner/episodes/part{n}', root / f'corner/films/part{n}.mp4'
 names = sorted(p.name for p in slot.iterdir()) if slot.is_dir() else []
 state = 'released' if film.exists() else 'free' if not names else 'planned' if names == ['PROMPT.md'] else 'production'
@@ -122,6 +122,29 @@ elif words[:2] == ['prompt', 'produce']:
     if state == 'production':
         print(f'Production already started. An interrupted session recovers with corner status {n} --resume')
     print('RESULT ok')
+elif words[:2] == ['prompt', 'iterate']:
+    print(json.dumps(dict(prompt=f'Continue The Corner Part {n} with the notes below.\n\n' + Path(words[3][1:]).read_text())))
+'''
+
+LOOK = r'''#!/usr/bin/env python3
+"""Stands in for the look for broken bodies. The rule `broken` says how many repairs a film needs, and `blind` that nobody can look."""
+import json, os, sys, time
+from pathlib import Path
+root, n = Path(os.environ['FAKE_ROOT']), int(sys.argv[1])
+rules = json.loads((root / 'fake.json').read_text())
+log = root / 'calls.jsonl'
+repairs = sum(c['kind'] == 'continue' and c['part'] == n and c['ok'] for c in map(json.loads, log.read_text().splitlines()))
+left = rules.get('broken', {}).get(str(n), 0) > repairs
+if '--notes' in sys.argv:
+    print('Gus, right sleeve: it ends in a hollow ring.')
+elif '--tell' in sys.argv:
+    print('Nobody could check this version.' if rules.get('blind') else 'Still broken at 0:03.' if left else 'A fresh viewer found none.')
+else:
+    with (root / 'looks.jsonl').open('a') as f:
+        f.write(json.dumps(dict(part=n, repairs=repairs)) + '\n')
+    time.sleep(rules.get('look_seconds', 0))
+    print('Nobody could look.' if rules.get('blind') else 'One thing is broken.' if left else 'Nothing is broken.')
+    sys.exit(4 if rules.get('blind') else int(left))
 '''
 
 
@@ -149,13 +172,13 @@ class World:
     def __init__(self, now=datetime(2027, 3, 10, 9, 0, tzinfo=TZ)):
         self.root = Path(tempfile.mkdtemp(prefix='showrunner-test-')).resolve()
         self.now, self.posts = now, {}
-        for name in ('corner/films', 'corner/scripts', 'corner/episodes', 'archive/corner', 'realkevbase_analytics', 'test/hands_off', 'venv/bin', 'bin'):
+        for name in ('corner/films', 'corner/scripts', 'corner/episodes', 'archive/corner', 'realkevbase_analytics', 'test/hands_off', 'tools/viewer', 'venv/bin', 'bin'):
             (self.root / name).mkdir(parents=True)
         for name in ('WRITING', 'PLAN_NEXT', 'PROMPT_TEMPLATE', 'FILMMAKING', 'CONTRACT', 'DIRECTING'):
             (self.root / f'corner/{name}.md').write_text(f'# {name}\n')
         for name in ('produce.sh', 'WRITE_ALONE.md', 'PLAN_ALONE.md'):
             shutil.copy2(REPO / 'test/hands_off' / name, self.root / 'test/hands_off' / name)
-        for path, text in (('bin/goose', GOOSE), ('venv/bin/corner', CORNER)):
+        for path, text in (('bin/goose', GOOSE), ('venv/bin/corner', CORNER), ('tools/viewer/look', LOOK)):
             (self.root / path).write_text(text)
             (self.root / path).chmod(0o755)
         (self.root / 'settings.toml').write_text(SETTINGS)
@@ -183,6 +206,11 @@ class World:
         log = self.root / 'calls.jsonl'
         rows = [json.loads(x) for x in log.read_text().splitlines()] if log.exists() else []
         return [r for r in rows if kind in (None, r['kind'])]
+
+    def looks(self, part):
+        """How many repairs a film had behind it each time somebody looked at its movie."""
+        log = self.root / 'looks.jsonl'
+        return [r['repairs'] for r in map(json.loads, log.read_text().splitlines()) if r['part'] == part] if log.exists() else []
 
     def place(self, now=None):
         return Place(self.root, now=now or self.now)

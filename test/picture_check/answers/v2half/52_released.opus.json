@@ -1,0 +1,424 @@
+{
+ "movie": "corner/films/part52.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 81,
+ "took": 29,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 28381,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3286,
+   "output_tokens_details": {
+    "thinking_tokens": 401
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 28381,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3286,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 28381,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 28381
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2931708,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "No hands; trouser legs end over the brown shoes, joined."
+  },
+  {
+   "picture": 2,
+   "seen": "Dark sleeve reaches to the falling man, hand at his shirt; his raised hand comes out of the white sleeve."
+  },
+  {
+   "picture": 3,
+   "seen": "Dark cuff leads into the gripping hand on the white sleeve's wrist; the held hand shows behind it."
+  },
+  {
+   "picture": 4,
+   "seen": "Same grip, hand and cuff joined."
+  },
+  {
+   "picture": 5,
+   "seen": "No hands; both shoes come out of the trouser legs above the car."
+  },
+  {
+   "picture": 6,
+   "seen": "No hands; legs and shoes joined, seen from above."
+  },
+  {
+   "picture": 7,
+   "seen": "Gripping hand at the top edge, on the white sleeve; joined."
+  },
+  {
+   "picture": 8,
+   "seen": "Same grip at the top edge; joined."
+  },
+  {
+   "picture": 9,
+   "seen": "Hand at the jaw; the small dark cuff sits at an angle below it and the wrist looks kinked."
+  },
+  {
+   "picture": 10,
+   "seen": "Hand at the jaw; cuff corner sticks out below the hand, wrist kinked."
+  },
+  {
+   "picture": 11,
+   "seen": "Dark cuff leads into the gripping hand; held hand rises behind it."
+  },
+  {
+   "picture": 12,
+   "seen": "Same grip, joined."
+  },
+  {
+   "picture": 13,
+   "seen": "Same grip, joined."
+  },
+  {
+   "picture": 14,
+   "seen": "Hand rests on the chin and comes out of the dark sleeve."
+  },
+  {
+   "picture": 15,
+   "seen": "Hand beside the chin, wrist goes into the dark sleeve."
+  },
+  {
+   "picture": 16,
+   "seen": "Clock only, no body."
+  },
+  {
+   "picture": 17,
+   "seen": "Clock only, no body."
+  },
+  {
+   "picture": 18,
+   "seen": "Hand on the chin, cuff below it, joined."
+  },
+  {
+   "picture": 19,
+   "seen": "Hand on the chin, cuff below it, joined."
+  },
+  {
+   "picture": 20,
+   "seen": "Grip on the white sleeve holds, cuff joined to hand."
+  },
+  {
+   "picture": 21,
+   "seen": "Same grip, joined."
+  },
+  {
+   "picture": 22,
+   "seen": "Same grip, partly cut by the top edge."
+  },
+  {
+   "picture": 23,
+   "seen": "Hand on the chin comes out of the dark sleeve."
+  },
+  {
+   "picture": 24,
+   "seen": "Hand on the chin comes out of the dark sleeve."
+  },
+  {
+   "picture": 25,
+   "seen": "Only the raised white sleeve is visible, whole."
+  },
+  {
+   "picture": 26,
+   "seen": "Hand on the chin, cuff below it, joined."
+  },
+  {
+   "picture": 27,
+   "seen": "Close grip: dark cuff leads into the hand, held hand behind it."
+  },
+  {
+   "picture": 28,
+   "seen": "Grip at the top edge, joined."
+  },
+  {
+   "picture": 29,
+   "seen": "Grip at the top edge, joined."
+  },
+  {
+   "picture": 30,
+   "seen": "Hand on the chin comes out of the dark sleeve."
+  },
+  {
+   "picture": 31,
+   "seen": "Hand on the chin comes out of the dark sleeve."
+  },
+  {
+   "picture": 32,
+   "seen": "Side view of the grip, cuff and hand joined."
+  },
+  {
+   "picture": 33,
+   "seen": "Side view of the grip, cuff and hand joined."
+  },
+  {
+   "picture": 34,
+   "seen": "Grip on the white sleeve, joined."
+  },
+  {
+   "picture": 35,
+   "seen": "Grip on the white sleeve, joined."
+  },
+  {
+   "picture": 36,
+   "seen": "Hand on the chin, cuff below it, joined."
+  },
+  {
+   "picture": 37,
+   "seen": "Hand on the chin, cuff below it, joined."
+  },
+  {
+   "picture": 38,
+   "seen": "Grip at the top edge, joined."
+  },
+  {
+   "picture": 39,
+   "seen": "Grip at the top edge, joined."
+  },
+  {
+   "picture": 40,
+   "seen": "Hand on the chin comes out of the dark sleeve."
+  },
+  {
+   "picture": 41,
+   "seen": "Hand on the chin comes out of the dark sleeve."
+  },
+  {
+   "picture": 42,
+   "seen": "Only the raised white sleeve shows; head bent down over the collar."
+  },
+  {
+   "picture": 43,
+   "seen": "Only the raised white sleeve shows; head bent down over the collar."
+  },
+  {
+   "picture": 44,
+   "seen": "No hands; legs and shoes joined above the car."
+  },
+  {
+   "picture": 45,
+   "seen": "Hand on the chin joined to its cuff; other hand at the left edge above the white sleeve."
+  },
+  {
+   "picture": 46,
+   "seen": "No hands; legs and shoes joined above the car."
+  },
+  {
+   "picture": 47,
+   "seen": "Clock only, no body."
+  },
+  {
+   "picture": 48,
+   "seen": "Clock only, no body."
+  },
+  {
+   "picture": 49,
+   "seen": "Clock only, no body."
+  },
+  {
+   "picture": 50,
+   "seen": "No hands; shoes come out of the trouser legs."
+  },
+  {
+   "picture": 51,
+   "seen": "No hands; shoes come out of the trouser legs."
+  },
+  {
+   "picture": 52,
+   "seen": "No hands; shoes come out of the trouser legs."
+  },
+  {
+   "picture": 53,
+   "seen": "Grip on the white sleeve, joined."
+  },
+  {
+   "picture": 54,
+   "seen": "Grip on the white sleeve, joined."
+  },
+  {
+   "picture": 55,
+   "seen": "Hand on the chin, cuff below it, joined."
+  },
+  {
+   "picture": 56,
+   "seen": "Hand at the jaw; cuff sits at an angle below it, wrist kinked."
+  },
+  {
+   "picture": 57,
+   "seen": "Clock only, no body."
+  },
+  {
+   "picture": 58,
+   "seen": "Clock only, no body."
+  },
+  {
+   "picture": 59,
+   "seen": "Hand on the chin, cuff below it, joined."
+  },
+  {
+   "picture": 60,
+   "seen": "Only the raised white sleeve is visible, whole."
+  },
+  {
+   "picture": 61,
+   "seen": "One arm holds the hanging man's wrist, the other hand is on the ledge; all joined."
+  },
+  {
+   "picture": 62,
+   "seen": "Raised arms meet at the wrist; the free hands hang from their sleeves."
+  },
+  {
+   "picture": 63,
+   "seen": "Raised hand bends sharply out of the white cuff, partly under the subtitle."
+  },
+  {
+   "picture": 64,
+   "seen": "Arm hangs down, hand out of the picture."
+  },
+  {
+   "picture": 65,
+   "seen": "Arm hangs down, hand out of the picture."
+  },
+  {
+   "picture": 66,
+   "seen": "Both dark sleeves hang, hands out of the picture."
+  },
+  {
+   "picture": 67,
+   "seen": "Both sleeves hang, a hand just visible at the lower edge."
+  },
+  {
+   "picture": 68,
+   "seen": "Dark sleeve reaches the handle; the hand is mostly hidden behind sleeve and handle."
+  },
+  {
+   "picture": 69,
+   "seen": "Dark sleeve leads to a hand with a gun; the other man's hand hangs from its cuff."
+  },
+  {
+   "picture": 70,
+   "seen": "Arm points the gun at the lock, hand joined."
+  },
+  {
+   "picture": 71,
+   "seen": "Hand pushes the door, arm joined."
+  },
+  {
+   "picture": 72,
+   "seen": "Both hands hang out of the dark cuffs."
+  },
+  {
+   "picture": 73,
+   "seen": "Both hands hang out of the dark cuffs."
+  },
+  {
+   "picture": 74,
+   "seen": "Hand hangs out of the dark cuff."
+  },
+  {
+   "picture": 75,
+   "seen": "Hand hangs out of the dark cuff."
+  },
+  {
+   "picture": 76,
+   "seen": "Door and lock only, no body."
+  },
+  {
+   "picture": 77,
+   "seen": "Hand holds the radio and comes out of a wide white cuff."
+  },
+  {
+   "picture": 78,
+   "seen": "Hand holds the radio and comes out of a wide white cuff."
+  },
+  {
+   "picture": 79,
+   "seen": "Both hands come out of wide white cuffs, radio in one."
+  },
+  {
+   "picture": 80,
+   "seen": "Both hands come out of wide white cuffs, radio in one."
+  },
+  {
+   "picture": 81,
+   "seen": "One raised hand comes out of a wide white cuff; the other arm is out of the picture."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    9,
+    10,
+    56
+   ],
+   "who": "The dark-haired man with the earpiece",
+   "part": "Wrist and cuff of the hand at his jaw",
+   "wrong": "The cuff sits at an angle below the hand with a corner sticking out, so the wrist looks kinked. It is small and dark.",
+   "should": "The cuff should sit around the wrist and run in line with the hand.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "offer",
+     "frame": 149,
+     "second": 5.0
+    },
+    {
+     "shot": "offer",
+     "frame": 168,
+     "second": 5.6
+    },
+    {
+     "shot": "coverage",
+     "frame": 1155,
+     "second": 38.5
+    }
+   ]
+  },
+  {
+   "pictures": [
+    63
+   ],
+   "who": "The blond man in the white shirt",
+   "part": "Wrist of the raised hand",
+   "wrong": "The hand bends sharply out of the cuff, and the cuff is a wide, loose ring around the wrist. The subtitle covers part of it.",
+   "should": "The hand should continue the forearm with a softer bend, and the cuff should sit close to the wrist.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "whole",
+     "frame": 1309,
+     "second": 43.6
+    }
+   ]
+  }
+ ]
+}

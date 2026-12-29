@@ -1,0 +1,354 @@
+{
+ "movie": "corner/films/part50.mp4",
+ "by": "codex:gpt-6.3-astra",
+ "every": 30,
+ "scale": 1.0,
+ "shown": 70,
+ "took": 53,
+ "cost": {
+  "usage": {
+   "input_tokens": 95889,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1825,
+   "reasoning_output_tokens": 111
+  },
+  "steps": 1
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Marv’s black sleeve extends diagonally to his hand beside the bottle and flute."
+  },
+  {
+   "picture": 2,
+   "seen": "Gus’s right sleeve hangs beside his trousers, with his other arm obscured by foliage."
+  },
+  {
+   "picture": 3,
+   "seen": "Both white sleeves hang naturally, with the hands partly visible below the cuffs."
+  },
+  {
+   "picture": 4,
+   "seen": "Marv’s black sleeves descend on either side of his torso, with hands outside the frame."
+  },
+  {
+   "picture": 5,
+   "seen": "Both black sleeves remain lowered, with wrists and hands out of view."
+  },
+  {
+   "picture": 6,
+   "seen": "Both men stand beside the car with lowered arms and partly obscured hands."
+  },
+  {
+   "picture": 7,
+   "seen": "Marv looks down with his arms lowered, while Gus’s sleeves hang straight."
+  },
+  {
+   "picture": 8,
+   "seen": "Both men retain their lowered arms, with the car obscuring some of their hands."
+  },
+  {
+   "picture": 9,
+   "seen": "Marv extends two fingers toward a rose, with his other hand beside his jeans."
+  },
+  {
+   "picture": 10,
+   "seen": "Marv withdraws his right hand from the roses, with the fingers loosely curled."
+  },
+  {
+   "picture": 11,
+   "seen": "Marv’s sleeves hang beside his torso, with one hand partly visible near his hip."
+  },
+  {
+   "picture": 12,
+   "seen": "Both black sleeves lead down to partially visible hands beside his jeans."
+  },
+  {
+   "picture": 13,
+   "seen": "Gus’s white sleeves descend from his shoulders, with hands below the frame."
+  },
+  {
+   "picture": 14,
+   "seen": "Both white sleeves remain at his sides, with hands out of view."
+  },
+  {
+   "picture": 15,
+   "seen": "Gus’s arms hang straight, with the lower sleeves cropped."
+  },
+  {
+   "picture": 16,
+   "seen": "Both sleeves follow the sides of his torso, with no hands visible."
+  },
+  {
+   "picture": 17,
+   "seen": "Marv’s black sleeves hang down beyond the frame."
+  },
+  {
+   "picture": 18,
+   "seen": "His shoulders and lowered sleeves retain their shape, with hands cropped out."
+  },
+  {
+   "picture": 19,
+   "seen": "Gus’s shoulders and upper sleeves are visible, with forearms and hands cropped."
+  },
+  {
+   "picture": 20,
+   "seen": "The white upper sleeves follow his shoulders, with hands outside the close-up."
+  },
+  {
+   "picture": 21,
+   "seen": "Marv’s shoulders are visible, with his arms and hands mostly outside the frame."
+  },
+  {
+   "picture": 22,
+   "seen": "The black shirt covers his shoulders, with hands out of view."
+  },
+  {
+   "picture": 23,
+   "seen": "Gus’s white sleeves hang alongside his torso, with wrists cropped."
+  },
+  {
+   "picture": 24,
+   "seen": "Both arms remain lowered, with hands outside the picture."
+  },
+  {
+   "picture": 25,
+   "seen": "Marv’s sleeves descend naturally on both sides, with hands cropped out."
+  },
+  {
+   "picture": 26,
+   "seen": "Gus’s upper sleeves are visible at the edges, with hands below the frame."
+  },
+  {
+   "picture": 27,
+   "seen": "His white sleeves retain their shape around the shoulders, with hands unseen."
+  },
+  {
+   "picture": 28,
+   "seen": "Marv reaches around the left flute’s stem, with his other hand hanging behind the table."
+  },
+  {
+   "picture": 29,
+   "seen": "His right fingers curl around the moved flute’s stem, with the sleeve meeting his wrist."
+  },
+  {
+   "picture": 30,
+   "seen": "Gus’s arms hang beside his shirt, with hands below the frame."
+  },
+  {
+   "picture": 31,
+   "seen": "Both white sleeves remain lowered, with the wrists outside the picture."
+  },
+  {
+   "picture": 32,
+   "seen": "His shoulders and upper sleeves are visible, with hands cropped out."
+  },
+  {
+   "picture": 33,
+   "seen": "Marv’s black sleeves hang beside his torso, with hands unseen."
+  },
+  {
+   "picture": 34,
+   "seen": "Both sleeves remain lowered and continuous from the shoulders."
+  },
+  {
+   "picture": 35,
+   "seen": "Gus’s white sleeves descend along his sides, with hands below the frame."
+  },
+  {
+   "picture": 36,
+   "seen": "Both arms remain lowered, with the lower sleeves cropped."
+  },
+  {
+   "picture": 37,
+   "seen": "Marv’s shoulders and upper sleeves are visible, with hands outside the frame."
+  },
+  {
+   "picture": 38,
+   "seen": "His black shirt follows both shoulders, with forearms and hands unseen."
+  },
+  {
+   "picture": 39,
+   "seen": "Only Marv’s shoulders and upper chest are visible below his head."
+  },
+  {
+   "picture": 40,
+   "seen": "Gus’s shoulders and upper sleeves are visible, with hands cropped out."
+  },
+  {
+   "picture": 41,
+   "seen": "The white sleeves follow his shoulders, with forearms and hands unseen."
+  },
+  {
+   "picture": 42,
+   "seen": "Both upper sleeves remain in place as Gus tilts his head."
+  },
+  {
+   "picture": 43,
+   "seen": "His shoulders and upper sleeves retain their shape, with hands outside the frame."
+  },
+  {
+   "picture": 44,
+   "seen": "Marv’s black shirt covers his shoulders, with hands out of view."
+  },
+  {
+   "picture": 45,
+   "seen": "His shoulders remain visible, with arms and hands mostly cropped."
+  },
+  {
+   "picture": 46,
+   "seen": "Gus’s sleeves hang straight beside his torso, with wrists below the frame."
+  },
+  {
+   "picture": 47,
+   "seen": "Both white sleeves remain lowered, with hands unseen."
+  },
+  {
+   "picture": 48,
+   "seen": "His arms hang naturally from the shoulders, with the hands cropped."
+  },
+  {
+   "picture": 49,
+   "seen": "Marv’s shoulders and upper sleeves are visible, with hands outside the close-up."
+  },
+  {
+   "picture": 50,
+   "seen": "His black shirt follows the shoulders, with forearms and hands unseen."
+  },
+  {
+   "picture": 51,
+   "seen": "Only his shoulders and upper chest are visible below his neck."
+  },
+  {
+   "picture": 52,
+   "seen": "Gus’s sleeves hang at his sides, with one hand partly hidden by the car."
+  },
+  {
+   "picture": 53,
+   "seen": "His arms remain lowered, with the visible hand extending below its cuff."
+  },
+  {
+   "picture": 54,
+   "seen": "Both sleeves hang beside his trousers, with the car obscuring part of his right hand."
+  },
+  {
+   "picture": 55,
+   "seen": "Marv extends his left sleeve toward the bottle, with curled fingers touching its side."
+  },
+  {
+   "picture": 56,
+   "seen": "His bent left arm lifts the bottle while his right arm hangs down."
+  },
+  {
+   "picture": 57,
+   "seen": "Marv holds a pistol and bottle in opposite hands, while Gus’s arms remain lowered."
+  },
+  {
+   "picture": 58,
+   "seen": "Marv’s black sleeve leads to a hand behind the tilted bottle, with the pistol partly cropped."
+  },
+  {
+   "picture": 59,
+   "seen": "Only bushes, trees and the distant town are visible."
+  },
+  {
+   "picture": 60,
+   "seen": "Marv holds the open bottle in his left hand, with his right sleeve hanging beside him."
+  },
+  {
+   "picture": 61,
+   "seen": "His left arm extends toward the partly cropped bottle, with his right hand beside his jeans."
+  },
+  {
+   "picture": 62,
+   "seen": "Marv’s shoulders and upper sleeves are visible, with both hands outside the frame."
+  },
+  {
+   "picture": 63,
+   "seen": "His black shirt covers his shoulders, with hands cropped out."
+  },
+  {
+   "picture": 64,
+   "seen": "Gus bends his right arm and wraps his hand around the radio, with the cuff meeting his wrist."
+  },
+  {
+   "picture": 65,
+   "seen": "His right fingers hold the radio while his thumb reaches across its front."
+  },
+  {
+   "picture": 66,
+   "seen": "The bent white sleeve leads to the hand gripping the radio, with his other arm lowered."
+  },
+  {
+   "picture": 67,
+   "seen": "Gus keeps the radio upright in his right hand, with his thumb slightly raised."
+  },
+  {
+   "picture": 68,
+   "seen": "His thumb rests on the radio’s orange panel while his fingers curl around the casing."
+  },
+  {
+   "picture": 69,
+   "seen": "The right cuff remains joined to the hand holding the radio, with the left sleeve lowered."
+  },
+  {
+   "picture": 70,
+   "seen": "Gus maintains his grip on the radio, with both sleeves retaining their shape."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    2,
+    3
+   ],
+   "who": "Gus, the blond man",
+   "part": "White shirt hem and plaid trousers",
+   "wrong": "A pointed patch of plaid trousers appears to poke through the lower edge of his shirt on the viewer’s left.",
+   "should": "The shirt hem should cover the waistband with a continuous edge.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "arrival",
+     "frame": 34,
+     "second": 1.1
+    },
+    {
+     "shot": "arrival",
+     "frame": 56,
+     "second": 1.9
+    }
+   ]
+  },
+  {
+   "pictures": [
+    52,
+    53,
+    54
+   ],
+   "who": "Gus, the blond man",
+   "part": "White shirt hem and plaid trousers",
+   "wrong": "A small triangular peak of plaid fabric protrudes into the white shirt near his right hip.",
+   "should": "The trousers should stay beneath the shirt hem without poking through it.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "team",
+     "frame": 1218,
+     "second": 40.6
+    },
+    {
+     "shot": "team",
+     "frame": 1242,
+     "second": 41.4
+    },
+    {
+     "shot": "team",
+     "frame": 1266,
+     "second": 42.2
+    }
+   ]
+  }
+ ]
+}

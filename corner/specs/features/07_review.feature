@@ -196,3 +196,106 @@ Feature: Inspect a film and make the limits of review visible
     Then the strip includes both frames of the greatest adjacent brightness change outside captions
     And at most eight frames are shown
     But a range crossing a cut is refused
+
+  # test_look.test_every_shot_gets_a_picture_and_no_message_gets_too_many
+  # test_look.test_a_broken_arm_is_named_shown_at_full_size_and_kept
+  @R20 @tested
+  Scenario: Have somebody who did not make the film look for broken bodies
+    Given a finished review movie in which a sleeve ends in a hollow ring
+    When the filmmaker runs "look 54"
+    Then a fresh viewer gets one small picture for every started second of every shot
+    And the finding names the person, the part, the time, the shot and its frames
+    And the filmmaker gets a picture of that place at full size
+    But a flaw the viewer calls rough is only counted
+
+  # test_look.test_the_viewer_gets_the_page_the_pictures_and_nothing_else
+  @R21 @tested
+  Scenario: Show the viewer the pictures and nothing else
+    When a viewer is asked to look at a movie
+    Then it gets one page of instructions and the numbered pictures
+    And it gets no tools, no memory and no film number
+
+  # test_look.test_a_broken_arm_is_named_shown_at_full_size_and_kept
+  # test_look.test_a_reason_settles_a_finding_for_this_movie_only
+  # test_look.test_an_approved_or_released_film_is_left_alone
+  @R22 @tested
+  Scenario Outline: Look only once at each exact movie
+    Given somebody has looked at the review movie
+    When <event> and the filmmaker asks for a look again
+    Then <outcome>
+    Examples:
+      | event                    | outcome                                     |
+      | nothing has changed      | the kept answer returns and nothing is sent |
+      | the movie was made again | the new movie is looked at                  |
+      | the owner has approved   | nothing is sent and the record stays        |
+
+  # test_look.test_a_reason_settles_a_finding_for_this_movie_only
+  # test_look.test_the_message_for_a_repair_stands_on_its_own
+  @R23 @tested
+  Scenario: Disagree with the viewer in the open
+    Given a finding that the picture at full size does not bear out
+    When the filmmaker says in a sentence what the picture shows instead
+    Then the finding needs no repair in this exact movie
+    And the owner hears where to look and what both sides say
+    But "looks fine" is refused as a reason
+
+  # test_look.test_a_broken_arm_is_named_shown_at_full_size_and_kept
+  # test_look.test_the_viewer_gets_the_page_the_pictures_and_nothing_else
+  # test_look.test_the_second_viewer_steps_in_and_a_failure_is_said_aloud
+  # test_look.test_an_answer_that_skips_or_invents_pictures_does_not_count
+  # test_batch.test_a_film_nobody_could_look_at_is_reported_as_such
+  @R24 @tested
+  Scenario Outline: Swap who looks and change nothing else
+    Given the first viewer <first>
+    And the second viewer <second>
+    When a review movie needs a look
+    Then <outcome>
+    Examples:
+      | first          | second                          | outcome                                                 |
+      | answers        | is never asked                  | the first answer counts                                 |
+      | is signed out  | gets the same page and pictures | the second answer counts and the failure is on record   |
+      | skips pictures | names pictures it never got     | neither answer counts                                   |
+      | is signed out  | has used up its allowance       | the film goes on and the owner hears that nobody looked |
+
+  # test_batch.test_a_broken_film_is_repaired_before_the_owner_hears_of_it
+  # test_batch.test_two_repairs_are_enough_and_the_report_says_what_is_left
+  # test_batch.test_a_restart_does_not_skip_the_look
+  @R25 @tested
+  Scenario: Repair a broken film before its owner hears of it
+    Given a batch finished a film and the viewer calls a sleeve broken
+    When the batch goes on
+    Then a fresh filmmaking chat gets the finding and makes the review movie again
+    And the new movie is looked at too
+    And whatever is still broken after two repairs goes into the report
+    And a batch that was interrupted still has every film looked at
+
+  # test_look.test_a_broken_arm_is_named_shown_at_full_size_and_kept
+  # test_look.test_a_fault_that_passes_in_a_blink_needs_no_repair
+  # test_look.test_a_closer_look_that_fails_leaves_the_fault_standing
+  @R27 @tested
+  Scenario Outline: Let a fault pass that is gone in a blink
+    Given the viewer calls something broken in <pictures>
+    When <closer look>
+    Then <outcome>
+    And the line between the two is a third of a second
+    Examples:
+      | pictures                      | closer look                                  | outcome                 |
+      | two pictures of the same shot | no closer look is needed                     | it stays broken         |
+      | a single picture              | a closer look finds it in 12 frames in a row | it stays broken         |
+      | a single picture              | a closer look finds it in 3 frames in a row  | it is only written down |
+      | a single picture              | the viewer cannot take a closer look         | it stays broken         |
+
+  # test/picture_check/README.md, looks by real viewers on 28 December 2026
+  @R26 @observed
+  Scenario Outline: Tell a broken arm from a repaired one
+    Given <movie>
+    When Claude looks at it
+    Then <outcome>
+    Examples:
+      | movie                                             | outcome                                             |
+      | each of the four old versions of Part 53          | Gus's sleeve and hand are called broken             |
+      | the released Part 53                              | nothing is called broken                            |
+      | the released Parts 42, 46 and 47                  | a sleeve or hand is called broken and really is     |
+      | the other nine released films from Parts 41 to 52 | nothing is called broken                            |
+      | Part 55 with a cuff that opens for three frames   | it is only written down                             |
+      | the old version of Part 22 with the strange squat | it is only called rough, so this fault gets through |

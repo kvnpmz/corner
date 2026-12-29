@@ -1,0 +1,399 @@
+{
+ "movie": "corner/films/part51.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 72,
+ "took": 31,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 25429,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3059,
+   "output_tokens_details": {
+    "thinking_tokens": 489
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 25429,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3059,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 25429,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 25429
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2650138,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Marv's raised hand holds the pistol; bare wrist below it meets the dark sleeve with a jagged edge."
+  },
+  {
+   "picture": 2,
+   "seen": "Arm raised, hand grips the pistol and comes out of the sleeve."
+  },
+  {
+   "picture": 3,
+   "seen": "Hand comes out of the dark cuff and reaches behind the radio with the gun."
+  },
+  {
+   "picture": 4,
+   "seen": "Door with name plate, no body."
+  },
+  {
+   "picture": 5,
+   "seen": "Man in white shirt half hidden by the door, arm hangs down, hand at the cuff."
+  },
+  {
+   "picture": 6,
+   "seen": "Agent in blue walks past, hand comes out of the cuff; the man behind is mostly covered."
+  },
+  {
+   "picture": 7,
+   "seen": "Both arms hang down, cuffs at the picture edge; the shirt hem has angular notches over the trousers."
+  },
+  {
+   "picture": 8,
+   "seen": "Head and chest, no hands; neck sits in the collar."
+  },
+  {
+   "picture": 9,
+   "seen": "Head and chest, no hands; collar fine."
+  },
+  {
+   "picture": 10,
+   "seen": "Marv's head and chest, no hands; collar fine."
+  },
+  {
+   "picture": 11,
+   "seen": "Same view, no hands, nothing wrong."
+  },
+  {
+   "picture": 12,
+   "seen": "Blond man, arms down, no hands in view."
+  },
+  {
+   "picture": 13,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 14,
+   "seen": "Marv's arms rest on the desk, hands cut off by the edge."
+  },
+  {
+   "picture": 15,
+   "seen": "Arms on the desk, one hand partly in view at the edge."
+  },
+  {
+   "picture": 16,
+   "seen": "Dark sleeve elbow above the key fob, simple shape."
+  },
+  {
+   "picture": 17,
+   "seen": "Pink car in the street, no body to check."
+  },
+  {
+   "picture": 18,
+   "seen": "Hand holds the fob, finger on the red button."
+  },
+  {
+   "picture": 19,
+   "seen": "Blond man's head and chest, no hands."
+  },
+  {
+   "picture": 20,
+   "seen": "Clock, no body."
+  },
+  {
+   "picture": 21,
+   "seen": "Clock, no body."
+  },
+  {
+   "picture": 22,
+   "seen": "Marv's head and chest, no hands."
+  },
+  {
+   "picture": 23,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 24,
+   "seen": "Blond man, arms down, no hands in view."
+  },
+  {
+   "picture": 25,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 26,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 27,
+   "seen": "Marv's head and chest, no hands."
+  },
+  {
+   "picture": 28,
+   "seen": "Same view, eyes closed, nothing wrong."
+  },
+  {
+   "picture": 29,
+   "seen": "Blond man, arms down, hands out of view."
+  },
+  {
+   "picture": 30,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 31,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 32,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 33,
+   "seen": "Both hands lie on the desk and come out of their cuffs."
+  },
+  {
+   "picture": 34,
+   "seen": "Right hand is raised and bends sharply at a wide cuff; left hand rests on the desk."
+  },
+  {
+   "picture": 35,
+   "seen": "Both hands raised and drooping from the wrists; right cuff is wide, left hand hangs in front of its sleeve."
+  },
+  {
+   "picture": 36,
+   "seen": "Blond man, arms down, no hands in view."
+  },
+  {
+   "picture": 37,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 38,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 39,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 40,
+   "seen": "Close view of head and collar, no hands."
+  },
+  {
+   "picture": 41,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 42,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 43,
+   "seen": "Marv's head and chest, no hands."
+  },
+  {
+   "picture": 44,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 45,
+   "seen": "Blond man, arms hang down, cuff at the lower edge."
+  },
+  {
+   "picture": 46,
+   "seen": "Same view, arms down, nothing wrong."
+  },
+  {
+   "picture": 47,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 48,
+   "seen": "Empty corridor, no body."
+  },
+  {
+   "picture": 49,
+   "seen": "Marv's head and chest, no hands."
+  },
+  {
+   "picture": 50,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 51,
+   "seen": "Blond man, arms down, no hands in view."
+  },
+  {
+   "picture": 52,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 53,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 54,
+   "seen": "Marv's arms are down, no hands in view."
+  },
+  {
+   "picture": 55,
+   "seen": "Left hand raised with two fingers; it comes out of a wide cuff with a sharp corner at the wrist."
+  },
+  {
+   "picture": 56,
+   "seen": "Close view of the blond man, no hands."
+  },
+  {
+   "picture": 57,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 58,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 59,
+   "seen": "Marv's head and chest, no hands."
+  },
+  {
+   "picture": 60,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 61,
+   "seen": "Blond man, arms down, no hands in view."
+  },
+  {
+   "picture": 62,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 63,
+   "seen": "Same view, nothing wrong."
+  },
+  {
+   "picture": 64,
+   "seen": "Marv's arms rest at the desk, one hand at the edge in its cuff."
+  },
+  {
+   "picture": 65,
+   "seen": "Arms down at the desk, hands almost out of view."
+  },
+  {
+   "picture": 66,
+   "seen": "Head and chest, no hands."
+  },
+  {
+   "picture": 67,
+   "seen": "Head and chest, no hands."
+  },
+  {
+   "picture": 68,
+   "seen": "Head and chest, no hands."
+  },
+  {
+   "picture": 69,
+   "seen": "Pink car in the street, no body to check."
+  },
+  {
+   "picture": 70,
+   "seen": "Blond man from behind, raised hand on the blind rod, bent at a pointed cuff."
+  },
+  {
+   "picture": 71,
+   "seen": "Same pose lower down, hand on the rod comes out of the cuff."
+  },
+  {
+   "picture": 72,
+   "seen": "Arm lowered in front of him, hand hidden by the body and sleeve."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    34,
+    35
+   ],
+   "who": "Marv, the dark-haired man with the earpiece",
+   "part": "wrists and cuffs of the raised hands",
+   "wrong": "The hands droop at a sharp angle from the sleeves, and the right cuff is too wide, with a dark opening beside the wrist.",
+   "should": "The hands should continue the forearms with a softer bend, and the cuff should sit close around the wrist.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "trained",
+     "frame": 790,
+     "second": 26.3
+    },
+    {
+     "shot": "trained",
+     "frame": 811,
+     "second": 27.0
+    }
+   ]
+  },
+  {
+   "pictures": [
+    55
+   ],
+   "who": "Marv, the dark-haired man with the earpiece",
+   "part": "left wrist and cuff",
+   "wrong": "The cuff is wide and slightly open below the raised hand, and the hand meets it at a sharp bend with a pointed corner.",
+   "should": "The wrist should fill the cuff and run smoothly into the hand.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "twice",
+     "frame": 1315,
+     "second": 43.8
+    }
+   ]
+  },
+  {
+   "pictures": [
+    70
+   ],
+   "who": "The blond man in the white shirt",
+   "part": "wrist and cuff of the raised arm",
+   "wrong": "The cuff ends in pointed corners and the small hand bends off sharply beside it.",
+   "should": "The cuff should close neatly around the wrist, with the hand in line with the forearm.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "shut",
+     "frame": 1674,
+     "second": 55.8
+    }
+   ]
+  }
+ ]
+}

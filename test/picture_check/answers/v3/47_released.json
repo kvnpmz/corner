@@ -1,0 +1,60 @@
+{
+ "by": "claude:claude-opus-5-6",
+ "shown": 68,
+ "guide": "a1536433d8cd",
+ "seconds": 41,
+ "tokens": {
+  "read": 28773,
+  "wrote": 3672
+ },
+ "faults": [
+  {
+   "who": "Marv, the man in the dark shirt",
+   "part": "Wrist of the hand putting the pistol in the holster",
+   "wrong": "The wrist bends sharply where it leaves the wide dark cuff, with a pointed corner.",
+   "should": "The hand should continue the line of the forearm with a softer bend and a closer cuff.",
+   "level": "rough",
+   "places": [
+    {
+     "shot": "trayback",
+     "frames": [
+      66
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Blond man in the white shirt",
+   "part": "Cuff of the hand holding the sign-in sheet",
+   "wrong": "The pale cuff is too wide and ragged and stands open round the small visible part of the hand.",
+   "should": "The cuff should sit close round the wrist below the sheet.",
+   "level": "rough",
+   "places": [
+    {
+     "shot": "entries",
+     "frames": [
+      589,
+      610
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Blond man in the white shirt",
+   "part": "Wrist and cuff of the arm at the car door",
+   "wrong": "The cuff faces the viewer as an open, hollow ring about as big as the hand, and the hand sticks out sideways beside it, folded back from the arm.",
+   "should": "The hand should come straight out of the cuff, with the wrist filling the sleeve and the forearm leading to the door.",
+   "level": "broken",
+   "places": [
+    {
+     "shot": "handle",
+     "frames": [
+      1475
+     ]
+    }
+   ],
+   "lasts": 18
+  }
+ ],
+ "missed": []
+}

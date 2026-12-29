@@ -1,0 +1,373 @@
+{
+ "movie": "archive/corner/part22/versions/89eb5ab6f0ba3ccbcb2c843bd7f0ae67ce21b2d7788b543bd8e100029f79baa2.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 58,
+ "took": 33,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 20836,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3270,
+   "output_tokens_details": {
+    "thinking_tokens": 979
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20836,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3270,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 20836,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 20836
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.2324908,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Head sideways under the blanket edge, no hands or cuffs in view."
+  },
+  {
+   "picture": 2,
+   "seen": "Same, neck sits in the collar, no hands."
+  },
+  {
+   "picture": 3,
+   "seen": "Same, a bit of bare skin at the left edge, cut off by the frame."
+  },
+  {
+   "picture": 4,
+   "seen": "Same, skin at the left edge is cut off by the frame, no hand to judge."
+  },
+  {
+   "picture": 5,
+   "seen": "Same as before, neck and collar join."
+  },
+  {
+   "picture": 6,
+   "seen": "Same as before, neck and collar join."
+  },
+  {
+   "picture": 7,
+   "seen": "Hand grips the blanket; it hangs down at a sharp angle from the cuff, whose edge sticks out to the upper right."
+  },
+  {
+   "picture": 8,
+   "seen": "Fingers hold the blanket edge, the rest of the hand is hidden; neck and collar fine."
+  },
+  {
+   "picture": 9,
+   "seen": "Same grip on the blanket, nothing open."
+  },
+  {
+   "picture": 10,
+   "seen": "Same grip on the blanket, nothing open."
+  },
+  {
+   "picture": 11,
+   "seen": "Same grip on the blanket, nothing open."
+  },
+  {
+   "picture": 12,
+   "seen": "One hand on the chest, one beside the hip, both come out of their cuffs."
+  },
+  {
+   "picture": 13,
+   "seen": "Same pose, both hands joined to their cuffs."
+  },
+  {
+   "picture": 14,
+   "seen": "Both arms lie at the sides, hands come out of the cuffs."
+  },
+  {
+   "picture": 15,
+   "seen": "Head and chest only, collar closed around the neck."
+  },
+  {
+   "picture": 16,
+   "seen": "Head and chest only, collar fine."
+  },
+  {
+   "picture": 17,
+   "seen": "Head and chest only, collar fine."
+  },
+  {
+   "picture": 18,
+   "seen": "Wall vent, no person."
+  },
+  {
+   "picture": 19,
+   "seen": "Lit wall vent, no person."
+  },
+  {
+   "picture": 20,
+   "seen": "Hand lies over the torch, bent down sharply from a wide cuff behind it; other arm goes behind the back."
+  },
+  {
+   "picture": 21,
+   "seen": "Same torch grip, wide white cuff stands beside the wrist."
+  },
+  {
+   "picture": 22,
+   "seen": "Same torch grip, wide cuff beside the wrist."
+  },
+  {
+   "picture": 23,
+   "seen": "Only the cuff and a bit of the hand at the bottom edge, cuff looks wide."
+  },
+  {
+   "picture": 24,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 25,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 26,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 27,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 28,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 29,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 30,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 31,
+   "seen": "Forearm points at the camera as a round blue shape, torch end beside it, hand not visible above the frame edge."
+  },
+  {
+   "picture": 32,
+   "seen": "Same foreshortened forearm and torch, hand out of view."
+  },
+  {
+   "picture": 33,
+   "seen": "Same foreshortened forearm and torch, hand out of view."
+  },
+  {
+   "picture": 34,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 35,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 36,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 37,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 38,
+   "seen": "Head and shoulders, no hands."
+  },
+  {
+   "picture": 39,
+   "seen": "Face close, neck sits in the collar."
+  },
+  {
+   "picture": 40,
+   "seen": "Face close, neck sits in the collar."
+  },
+  {
+   "picture": 41,
+   "seen": "Face close, neck sits in the collar."
+  },
+  {
+   "picture": 42,
+   "seen": "Face close, neck sits in the collar."
+  },
+  {
+   "picture": 43,
+   "seen": "Face close, neck sits in the collar."
+  },
+  {
+   "picture": 44,
+   "seen": "Face close, neck sits in the collar."
+  },
+  {
+   "picture": 45,
+   "seen": "Face close, neck sits in the collar."
+  },
+  {
+   "picture": 46,
+   "seen": "Face close, neck sits in the collar."
+  },
+  {
+   "picture": 47,
+   "seen": "Squatting, one hand holds the tin, the other hangs over the knee, both come out of their cuffs."
+  },
+  {
+   "picture": 48,
+   "seen": "Same pose, hands joined to cuffs."
+  },
+  {
+   "picture": 49,
+   "seen": "Same pose, hanging hand bends down from the cuff but stays joined."
+  },
+  {
+   "picture": 50,
+   "seen": "Tin close up, fingers at the left edge hold it."
+  },
+  {
+   "picture": 51,
+   "seen": "A finger reaches the ring of the tin, other fingers hold it at the left."
+  },
+  {
+   "picture": 52,
+   "seen": "One hand holds the tin, the other reaches to the lid, both joined to their cuffs."
+  },
+  {
+   "picture": 53,
+   "seen": "Same hands on the tin, cat in front of the legs."
+  },
+  {
+   "picture": 54,
+   "seen": "Hands on the tin; he sits low and one leg lies flat across towards the other foot, partly behind the cat."
+  },
+  {
+   "picture": 55,
+   "seen": "Hands on the tin, one knee is up, legs partly behind the cat."
+  },
+  {
+   "picture": 56,
+   "seen": "Hands on the tin, leg lies flat across again behind the cat."
+  },
+  {
+   "picture": 57,
+   "seen": "Hands on the tin, leg lies flat across behind the cat."
+  },
+  {
+   "picture": 58,
+   "seen": "Hands on the tin, leg lies flat across behind the cat."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    7
+   ],
+   "who": "The man in the blue suit",
+   "part": "Wrist and cuff of the hand holding the blanket",
+   "wrong": "The hand hangs down at a sharp angle from the cuff, and the edge of the cuff sticks out beside the wrist.",
+   "should": "The hand should continue the line of the forearm and fill the cuff.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "corner",
+     "frame": 165,
+     "second": 5.5
+    }
+   ]
+  },
+  {
+   "pictures": [
+    20,
+    21,
+    22,
+    23
+   ],
+   "who": "The man in the blue suit",
+   "part": "Wrist and cuff of the hand on the torch",
+   "wrong": "The hand bends down sharply over the torch, and the wide cuff stands open beside the wrist.",
+   "should": "The wrist should come out of the middle of the cuff with a gentle bend, and the cuff should close around it.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "objection",
+     "frame": 520,
+     "second": 17.3
+    },
+    {
+     "shot": "objection",
+     "frame": 548,
+     "second": 18.3
+    },
+    {
+     "shot": "objection",
+     "frame": 576,
+     "second": 19.2
+    },
+    {
+     "shot": "objection",
+     "frame": 604,
+     "second": 20.1
+    }
+   ]
+  },
+  {
+   "pictures": [
+    54,
+    56,
+    57,
+    58
+   ],
+   "who": "The man in the blue suit",
+   "part": "Legs while he sits behind the cat",
+   "wrong": "One leg lies flat across the body towards the opposite foot, so the legs seem to run through each other. The cat hides part of it.",
+   "should": "Each leg should run clearly from hip to knee to its own foot without crossing through the other.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "lane",
+     "frame": 1430,
+     "second": 47.7
+    },
+    {
+     "shot": "lane",
+     "frame": 1489,
+     "second": 49.6
+    },
+    {
+     "shot": "lane",
+     "frame": 1518,
+     "second": 50.6
+    },
+    {
+     "shot": "lane",
+     "frame": 1547,
+     "second": 51.6
+    }
+   ]
+  }
+ ]
+}

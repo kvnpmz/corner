@@ -1,0 +1,550 @@
+{
+ "movie": "corner/films/part46.mp4",
+ "by": "claude:opus",
+ "every": 30,
+ "scale": 0.5,
+ "shown": 72,
+ "took": 30,
+ "cost": {
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 25429,
+   "cache_read_input_tokens": 720,
+   "output_tokens": 3788,
+   "output_tokens_details": {
+    "thinking_tokens": 495
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 25429,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3788,
+     "cache_read_input_tokens": 720,
+     "cache_creation_input_tokens": 25429,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 25429
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "dollars": 0.27959480000000003,
+  "turns": 2,
+  "models": [
+   "claude-haiku-5-5",
+   "claude-opus-5-6"
+  ]
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "A finger presses the red button; at the right edge the other hand lies beside an open white cuff ring."
+  },
+  {
+   "picture": 2,
+   "seen": "Blond man's hand lies on the table; the cuff behind it is open and partly under the subtitle."
+  },
+  {
+   "picture": 3,
+   "seen": "Blond man's cuff faces us as a hollow ring, with the hand folded away beside it."
+  },
+  {
+   "picture": 4,
+   "seen": "Same hollow cuff ring, large and clear, with the hand attached only at its outer edge."
+  },
+  {
+   "picture": 5,
+   "seen": "Wide shot: dark-haired man's hands join their sleeves; blond man's far cuff is a small open ring beside the hand."
+  },
+  {
+   "picture": 6,
+   "seen": "Same as picture 5, small open ring at the blond man's far hand."
+  },
+  {
+   "picture": 7,
+   "seen": "Dark-haired man's hands rest on the table and come out of dark sleeves."
+  },
+  {
+   "picture": 8,
+   "seen": "Both hands rest by the recorder, sleeves closed."
+  },
+  {
+   "picture": 9,
+   "seen": "Both hands rest by the recorder, sleeves closed."
+  },
+  {
+   "picture": 10,
+   "seen": "Both hands rest by the recorder, sleeves closed."
+  },
+  {
+   "picture": 11,
+   "seen": "Blond man's cuff at lower left is a hollow ring, with the hand beside it."
+  },
+  {
+   "picture": 12,
+   "seen": "Same hollow ring at lower left, hand beside it."
+  },
+  {
+   "picture": 13,
+   "seen": "Close view, no hands; neck and collar fine."
+  },
+  {
+   "picture": 14,
+   "seen": "No hands visible; neck and collar fine."
+  },
+  {
+   "picture": 15,
+   "seen": "No hands visible; neck and collar fine."
+  },
+  {
+   "picture": 16,
+   "seen": "Head bowed, no hands visible; neck bend is plausible."
+  },
+  {
+   "picture": 17,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 18,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 19,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 20,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 21,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 22,
+   "seen": "Dark-haired man, no hands visible; collar fine."
+  },
+  {
+   "picture": 23,
+   "seen": "Dark-haired man, no hands visible; collar fine."
+  },
+  {
+   "picture": 24,
+   "seen": "Blond man, no hands visible; sleeve fine."
+  },
+  {
+   "picture": 25,
+   "seen": "Blond man, no hands visible; sleeve fine."
+  },
+  {
+   "picture": 26,
+   "seen": "Only grey hair shows behind the pink shape; no hands."
+  },
+  {
+   "picture": 27,
+   "seen": "Old man disguise: both hands hold the oxygen tank, sleeves dark and closed."
+  },
+  {
+   "picture": 28,
+   "seen": "Both hands still hold the tank."
+  },
+  {
+   "picture": 29,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 30,
+   "seen": "Only the sailor hat shows; no hands."
+  },
+  {
+   "picture": 31,
+   "seen": "Sailor, arms down, hands hidden; clothes fine."
+  },
+  {
+   "picture": 32,
+   "seen": "Sailor, arms down, hands hidden; clothes fine."
+  },
+  {
+   "picture": 33,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 34,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 35,
+   "seen": "Only the top of a nun's veil shows; no hands."
+  },
+  {
+   "picture": 36,
+   "seen": "Two nuns, no hands visible; veils and collars fine."
+  },
+  {
+   "picture": 37,
+   "seen": "Two nuns, no hands visible; clothes fine."
+  },
+  {
+   "picture": 38,
+   "seen": "Wide shot: blond man's far cuff is a small open ring beside the hand; other hands join."
+  },
+  {
+   "picture": 39,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 40,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 41,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 42,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 43,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 44,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 45,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 46,
+   "seen": "Close view, no hands; collar fine."
+  },
+  {
+   "picture": 47,
+   "seen": "Blond man's cuff at lower left is a hollow ring, hand beside it."
+  },
+  {
+   "picture": 48,
+   "seen": "Same hollow ring, hand beside it."
+  },
+  {
+   "picture": 49,
+   "seen": "Same hollow ring, hand beside it."
+  },
+  {
+   "picture": 50,
+   "seen": "Same hollow ring, hand beside it."
+  },
+  {
+   "picture": 51,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 52,
+   "seen": "Dark-haired man, eyes closed, no hands visible."
+  },
+  {
+   "picture": 53,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 54,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 55,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 56,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 57,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 58,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 59,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 60,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 61,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 62,
+   "seen": "Blond man, no hands visible."
+  },
+  {
+   "picture": 63,
+   "seen": "A finger presses the button, the other hand rests behind; no open cuff in view."
+  },
+  {
+   "picture": 64,
+   "seen": "Blond man's cuff at lower left is a hollow ring, hand beside it."
+  },
+  {
+   "picture": 65,
+   "seen": "Same hollow ring, hand folded away beside it."
+  },
+  {
+   "picture": 66,
+   "seen": "Same hollow ring, hand folded away beside it."
+  },
+  {
+   "picture": 67,
+   "seen": "Same hollow ring, hand folded away beside it."
+  },
+  {
+   "picture": 68,
+   "seen": "Same hollow ring, hand folded away beside it."
+  },
+  {
+   "picture": 69,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 70,
+   "seen": "Dark-haired man, no hands visible."
+  },
+  {
+   "picture": 71,
+   "seen": "Blond man's far cuff is a small bright open ring beside the hand; other hands join."
+  },
+  {
+   "picture": 72,
+   "seen": "Same small open ring at the blond man's far hand."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    1
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Cuff and wrist of the hand resting on the table",
+   "wrong": "The cuff is an open white ring at the right edge, and the hand lies beside it instead of coming out of it. Short and partly cut off by the picture edge.",
+   "should": "The wrist should fill the cuff and the hand should come straight out of the sleeve.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "off",
+     "frame": 11,
+     "second": 0.4
+    }
+   ]
+  },
+  {
+   "pictures": [
+    2,
+    3,
+    4
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Right cuff and wrist (left side of the picture)",
+   "wrong": "The cuff faces the viewer as a hollow ring you can see into. The hand is folded away and sticks out beside it.",
+   "should": "The wrist should fill the cuff and the hand should continue the line of the forearm onto the table.",
+   "level": "broken",
+   "at": [
+    {
+     "shot": "plea",
+     "frame": 36,
+     "second": 1.2
+    },
+    {
+     "shot": "plea",
+     "frame": 66,
+     "second": 2.2
+    },
+    {
+     "shot": "plea",
+     "frame": 95,
+     "second": 3.2
+    }
+   ]
+  },
+  {
+   "pictures": [
+    5,
+    6
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Cuff and wrist of the far hand on the table",
+   "wrong": "The cuff is an open ring with the hand beside it, small in this wide shot.",
+   "should": "The hand should come out of the cuff with no open hole showing.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "friends",
+     "frame": 118,
+     "second": 3.9
+    },
+    {
+     "shot": "friends",
+     "frame": 134,
+     "second": 4.5
+    }
+   ]
+  },
+  {
+   "pictures": [
+    11,
+    12
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Right cuff and wrist (lower left of the picture)",
+   "wrong": "The cuff is a hollow ring facing the viewer, and the hand hangs on its outer edge instead of coming out of it.",
+   "should": "The wrist should fill the cuff and the hand should come straight out of the sleeve.",
+   "level": "broken",
+   "at": [
+    {
+     "shot": "where",
+     "frame": 264,
+     "second": 8.8
+    },
+    {
+     "shot": "where",
+     "frame": 294,
+     "second": 9.8
+    }
+   ]
+  },
+  {
+   "pictures": [
+    38
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Cuff and wrist of the far hand on the table",
+   "wrong": "The cuff is an open ring with the hand beside it, small in this wide shot.",
+   "should": "The hand should come out of the cuff with no open hole showing.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "silence",
+     "frame": 950,
+     "second": 31.7
+    }
+   ]
+  },
+  {
+   "pictures": [
+    47,
+    48,
+    49,
+    50
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Right cuff and wrist (lower left of the picture)",
+   "wrong": "The cuff is a hollow ring facing the viewer for the whole shot, and the hand is bent away beside it.",
+   "should": "The wrist should fill the cuff and the hand should come straight out of the sleeve.",
+   "level": "broken",
+   "at": [
+    {
+     "shot": "years",
+     "frame": 1184,
+     "second": 39.5
+    },
+    {
+     "shot": "years",
+     "frame": 1211,
+     "second": 40.4
+    },
+    {
+     "shot": "years",
+     "frame": 1238,
+     "second": 41.3
+    },
+    {
+     "shot": "years",
+     "frame": 1265,
+     "second": 42.2
+    }
+   ]
+  },
+  {
+   "pictures": [
+    64,
+    65,
+    66,
+    67,
+    68
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Right cuff and wrist (lower left of the picture)",
+   "wrong": "The cuff is a large hollow ring facing the viewer for the whole shot, and the hand is folded away beside it.",
+   "should": "The wrist should fill the cuff and the hand should continue the line of the forearm onto the table.",
+   "level": "broken",
+   "at": [
+    {
+     "shot": "sworn",
+     "frame": 1585,
+     "second": 52.8
+    },
+    {
+     "shot": "sworn",
+     "frame": 1611,
+     "second": 53.7
+    },
+    {
+     "shot": "sworn",
+     "frame": 1637,
+     "second": 54.6
+    },
+    {
+     "shot": "sworn",
+     "frame": 1662,
+     "second": 55.4
+    },
+    {
+     "shot": "sworn",
+     "frame": 1688,
+     "second": 56.3
+    }
+   ]
+  },
+  {
+   "pictures": [
+    71,
+    72
+   ],
+   "who": "Blond man in the white shirt",
+   "part": "Cuff and wrist of the far hand beside the recorder",
+   "wrong": "The cuff is a bright open ring with the hand beside it, small in this wide shot.",
+   "should": "The hand should come out of the cuff with no open hole showing.",
+   "level": "rough",
+   "at": [
+    {
+     "shot": "partner",
+     "frame": 1753,
+     "second": 58.4
+    },
+    {
+     "shot": "partner",
+     "frame": 1783,
+     "second": 59.4
+    }
+   ]
+  }
+ ]
+}

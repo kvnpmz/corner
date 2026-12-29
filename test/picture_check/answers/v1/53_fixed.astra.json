@@ -1,0 +1,404 @@
+{
+ "movie": "corner/films/part53.mp4",
+ "by": "codex:gpt-6.3-astra",
+ "every": 30,
+ "scale": 1.0,
+ "shown": 74,
+ "took": 78,
+ "cost": {
+  "usage": {
+   "input_tokens": 100473,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 2279,
+   "reasoning_output_tokens": 282
+  },
+  "steps": 1
+ },
+ "pictures": [
+  {
+   "picture": 1,
+   "seen": "Portrait on the screens. No hands or sleeves visible."
+  },
+  {
+   "picture": 2,
+   "seen": "Repeated portraits. No hands or sleeves visible."
+  },
+  {
+   "picture": 3,
+   "seen": "Gus bends a white sleeve toward the paper. Marv's hands are hidden behind the monitor and knees."
+  },
+  {
+   "picture": 4,
+   "seen": "Gus holds the paper with his bent arm. Marv's hands remain hidden."
+  },
+  {
+   "picture": 5,
+   "seen": "Gus's white cuff meets the hand holding the sheet across his body."
+  },
+  {
+   "picture": 6,
+   "seen": "Gus keeps the same grip on the sheet, with his other sleeve hanging down."
+  },
+  {
+   "picture": 7,
+   "seen": "Marv's black sleeve runs down beside his raised knees. His hands are obscured."
+  },
+  {
+   "picture": 8,
+   "seen": "Marv keeps his arms low beside his chair and his knees raised."
+  },
+  {
+   "picture": 9,
+   "seen": "Marv's shoulders and black sleeves are visible. His hands are below frame."
+  },
+  {
+   "picture": 10,
+   "seen": "Marv's sleeves remain beside his torso, with his hands out of view."
+  },
+  {
+   "picture": 11,
+   "seen": "Gus's bent white sleeve crosses the foreground. His hand is outside the frame."
+  },
+  {
+   "picture": 12,
+   "seen": "Gus holds his forearm across his chest, with the cuff and hand cropped out."
+  },
+  {
+   "picture": 13,
+   "seen": "Gus holds the sheet above the monitor. Marv's arms are mostly concealed."
+  },
+  {
+   "picture": 14,
+   "seen": "Gus keeps one sleeve bent toward the paper. Marv remains reclined."
+  },
+  {
+   "picture": 15,
+   "seen": "Gus's hand emerges from the white cuff and grips the sheet."
+  },
+  {
+   "picture": 16,
+   "seen": "Gus turns his head while maintaining his grip on the paper."
+  },
+  {
+   "picture": 17,
+   "seen": "Close-up of Marv's face and shirt collar. Hands are outside the frame."
+  },
+  {
+   "picture": 18,
+   "seen": "Marv's collar and shoulders remain visible. Neither hand is shown."
+  },
+  {
+   "picture": 19,
+   "seen": "One hand grips the left side of the click log while the other points near the top."
+  },
+  {
+   "picture": 20,
+   "seen": "The gripping hand stays in place while the pointing finger moves down the sheet."
+  },
+  {
+   "picture": 21,
+   "seen": "The pointing finger reaches the lower entries. The other hand holds the sheet."
+  },
+  {
+   "picture": 22,
+   "seen": "Marv's black sleeves frame his torso. His hands are hidden by the crop and knees."
+  },
+  {
+   "picture": 23,
+   "seen": "Marv maintains the same seated pose, with his hands out of sight."
+  },
+  {
+   "picture": 24,
+   "seen": "Gus's white forearm crosses the lower foreground. His hand is cropped out."
+  },
+  {
+   "picture": 25,
+   "seen": "Gus keeps his arm bent across his torso. The sleeve continues beyond the frame."
+  },
+  {
+   "picture": 26,
+   "seen": "A hand reaches over the keyboard with its index finger extended toward the mouse."
+  },
+  {
+   "picture": 27,
+   "seen": "Close-up of the cursor and close button. No body visible."
+  },
+  {
+   "picture": 28,
+   "seen": "Marv reaches his right hand across the desk onto the pistol. His other arm is low."
+  },
+  {
+   "picture": 29,
+   "seen": "Marv raises the pistol in one hand and brings the other hand beneath the grip."
+  },
+  {
+   "picture": 30,
+   "seen": "Close-up of the damaged close button. No body visible."
+  },
+  {
+   "picture": 31,
+   "seen": "Marv's collar and shoulders are visible above his raised knee. Hands are cropped out."
+  },
+  {
+   "picture": 32,
+   "seen": "Marv maintains the same upper-body pose. His hands remain outside the frame."
+  },
+  {
+   "picture": 33,
+   "seen": "Gus lowers his white sleeves behind the monitor. Marv's hands remain concealed."
+  },
+  {
+   "picture": 34,
+   "seen": "Gus leans toward Marv with his arms below the monitor edge."
+  },
+  {
+   "picture": 35,
+   "seen": "Both men retain their poses, with their hands hidden behind the desk equipment."
+  },
+  {
+   "picture": 36,
+   "seen": "Gus stands with his arms lowered. Marv reclines with both feet on the desk."
+  },
+  {
+   "picture": 37,
+   "seen": "Gus's sleeves disappear behind the monitor. Marv's hands are obscured by his legs."
+  },
+  {
+   "picture": 38,
+   "seen": "Gus extends a sleeve downward behind the monitor. Marv remains seated with knees raised."
+  },
+  {
+   "picture": 39,
+   "seen": "The men's arms remain largely hidden by the foreground monitor."
+  },
+  {
+   "picture": 40,
+   "seen": "Access panel and locking mechanism only. No body visible."
+  },
+  {
+   "picture": 41,
+   "seen": "Corridor and door bolts only. No body visible."
+  },
+  {
+   "picture": 42,
+   "seen": "Gus's white sleeves hang down on either side of his shirt. Hands are cropped out."
+  },
+  {
+   "picture": 43,
+   "seen": "Gus turns his head while both sleeves remain lowered."
+  },
+  {
+   "picture": 44,
+   "seen": "Marv's black sleeves and raised knees are visible. His hands are concealed."
+  },
+  {
+   "picture": 45,
+   "seen": "Marv maintains his reclined position with both hands out of view."
+  },
+  {
+   "picture": 46,
+   "seen": "Gus's shoulders and lowered white sleeves fill the frame. Hands are below the crop."
+  },
+  {
+   "picture": 47,
+   "seen": "Gus looks downward with his sleeves hanging beside his torso."
+  },
+  {
+   "picture": 48,
+   "seen": "Gus's arms remain lowered and his hands are outside the picture."
+  },
+  {
+   "picture": 49,
+   "seen": "Gus holds the same pose with the white sleeves extending below frame."
+  },
+  {
+   "picture": 50,
+   "seen": "Screens show Svetlana's portrait. No hands or sleeves visible."
+  },
+  {
+   "picture": 51,
+   "seen": "The war room door is opening. No person visible."
+  },
+  {
+   "picture": 52,
+   "seen": "Svetlana waves with one open hand and holds a laptop against her red coat with the other."
+  },
+  {
+   "picture": 53,
+   "seen": "Gus turns his head to the side. His sleeves hang down and hands are cropped out."
+  },
+  {
+   "picture": 54,
+   "seen": "Gus faces forward with both arms lowered beyond the frame."
+  },
+  {
+   "picture": 55,
+   "seen": "Marv's black sleeves are visible beside his raised legs. Hands are hidden."
+  },
+  {
+   "picture": 56,
+   "seen": "Marv maintains the same seated position with his hands out of view."
+  },
+  {
+   "picture": 57,
+   "seen": "Marv rests one hand on his stomach and lowers the other. Svetlana carries the laptop with her free arm down."
+  },
+  {
+   "picture": 58,
+   "seen": "Svetlana places her free hand on Marv's bent arm while holding the laptop against her body."
+  },
+  {
+   "picture": 59,
+   "seen": "Svetlana keeps her hand on Marv's arm as they walk. Marv's other hand hangs beside him."
+  },
+  {
+   "picture": 60,
+   "seen": "Gus stands with his sleeves lowered. His hands are below frame."
+  },
+  {
+   "picture": 61,
+   "seen": "Marv reaches toward the open car door while Svetlana bends into the passenger seat."
+  },
+  {
+   "picture": 62,
+   "seen": "Marv's arm follows the closing door. Svetlana sits upright with her hands obscured."
+  },
+  {
+   "picture": 63,
+   "seen": "Both occupants sit behind the windshield. Their hands are hidden below the dashboard line."
+  },
+  {
+   "picture": 64,
+   "seen": "Marv sits behind the wheel and Svetlana beside him. Their sleeves and hands are mostly concealed."
+  },
+  {
+   "picture": 65,
+   "seen": "Both occupants remain seated with their hands below the visible dashboard edge."
+  },
+  {
+   "picture": 66,
+   "seen": "Olga's portrait appears on the screens. No hands visible."
+  },
+  {
+   "picture": 67,
+   "seen": "The same portrait remains onscreen. No hands or sleeves visible."
+  },
+  {
+   "picture": 68,
+   "seen": "Gus grips the upright sheet with his left hand and lowers his right hand toward the desk."
+  },
+  {
+   "picture": 69,
+   "seen": "Gus leans forward, keeping his left hand on the paper and extending his right hand toward the keyboard."
+  },
+  {
+   "picture": 70,
+   "seen": "Close-up of the damaged screen and cursor. No body visible."
+  },
+  {
+   "picture": 71,
+   "seen": "The cursor moves to the password field. No body visible."
+  },
+  {
+   "picture": 72,
+   "seen": "Gus holds the sheet at his left and suspends his right hand over the keyboard. The right cuff has a visible hollow opening."
+  },
+  {
+   "picture": 73,
+   "seen": "Gus's right forearm bends toward the keyboard, showing a dark gap inside the cuff around his wrist."
+  },
+  {
+   "picture": 74,
+   "seen": "Gus shifts his typing arm sideways. The open cuff remains visible around the narrow wrist."
+  }
+ ],
+ "faults": [
+  {
+   "pictures": [
+    58,
+    59
+   ],
+   "who": "Svetlana",
+   "part": "Lower hem of the red coat",
+   "wrong": "Dark triangular sections of the trousers appear through the front of the coat as the legs move, switching sides between pictures.",
+   "should": "The coat should cover the moving thighs with a continuous hem unless there is a fixed slit.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "escort",
+     "frame": 1376,
+     "second": 45.9
+    },
+    {
+     "shot": "escort",
+     "frame": 1397,
+     "second": 46.6
+    }
+   ]
+  },
+  {
+   "pictures": [
+    68
+   ],
+   "who": "Gus",
+   "part": "Bottom of the white shirt",
+   "wrong": "Small pointed sections of the brown plaid trousers poke through the white shirt at the waist.",
+   "should": "The shirt hem should lie cleanly over the trousers.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "check",
+     "frame": 1605,
+     "second": 53.5
+    }
+   ]
+  },
+  {
+   "pictures": [
+    72,
+    73,
+    74
+   ],
+   "who": "Gus",
+   "part": "Right wrist and white sleeve cuff",
+   "wrong": "The typing hand comes out of a visibly hollow cuff, with a dark gap around the narrow wrist. The opening is especially apparent in picture 73.",
+   "should": "The wrist should fill the cuff and connect smoothly to the forearm.",
+   "level": "clear",
+   "at": [
+    {
+     "shot": "type",
+     "frame": 1711,
+     "second": 57.0
+    },
+    {
+     "shot": "type",
+     "frame": 1738,
+     "second": 57.9
+    },
+    {
+     "shot": "type",
+     "frame": 1764,
+     "second": 58.8
+    }
+   ]
+  },
+  {
+   "pictures": [
+    72
+   ],
+   "who": "Gus",
+   "part": "Left hand holding the paper",
+   "wrong": "A small brown finger-shaped piece sticks through the middle of the sheet, separated from the edge where the hand would grip it.",
+   "should": "The fingers should stay behind the paper or curl around its edge.",
+   "level": "slight",
+   "at": [
+    {
+     "shot": "type",
+     "frame": 1711,
+     "second": 57.0
+    }
+   ]
+  }
+ ]
+}
