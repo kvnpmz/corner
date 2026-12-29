@@ -128,6 +128,19 @@ public sealed partial class GuideCommands
         var mixed=Mixer.Render(plan,lua,ReadTone,_=>throw new InvalidOperationException("Unexpected recording"));
         var stems=mixed.Session.Stems;
         Assert.True(Dsp.Std(stems["atmosphere"])>.00001);
+        var dialogue=stems["dialogue"];
+        var pans=new Dictionary<string,double> { ["M"]=-.075, ["G"]=.075, ["D"]=0 };
+        foreach (var e in events.Select(Data.Obj))
+        {
+            double left=0,right=0;
+            for (int i=e.I("startSample");i<e.I("endSample");i++)
+            {
+                left+=Math.Abs(dialogue[2*i]);
+                right+=Math.Abs(dialogue[2*i+1]);
+            }
+            Assert.True(left>0 && right>0);
+            Assert.Equal(pans[e.S("speaker")],(right-left)/(right+left),7);
+        }
         var creak=stems["foley"];
         int hit=2*(1410-9)*1600;
         Assert.Equal(-1,creak.AsSpan(0,hit).IndexOfAnyExcept(0f));

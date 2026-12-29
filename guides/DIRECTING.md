@@ -263,7 +263,7 @@ Give the action a name and choose when the eyes arrive, the hand touches, the di
 
 **Letting go.** A cut does not reset a hand or a look. Suppose a finger rests on a phone, moves for a tap with `["until"]`, then returns. It goes back to the phone. Moving the phone out of sight can pull the hand with it. To finish the handoff, give that hand a new cue without `["until"]`, for example `{"free","G","hand","cue.offer.peak+8",{side="L",to="hang"}}`. If a reach fails hundreds of frames after the exchange, look back to the last cue for that side that had no end time.
 
-A phone that fits at the ear can pass through the cuff when the actor lowers it to read. Turn the wrist and fingers for the new angle. Rehearse the lift, the reading position and the way down with `--contacts`. Check that the fingers still touch the case and the sleeve stays clear.
+A phone that fits at the ear can pass through the cuff when the actor lowers it to read. Turn the wrist and fingers for the new angle. Rehearse the lift, the reading position and the way down with `--contacts`. Check that the fingers still touch the case and the sleeve stays clear. Look from the movie camera as well. A hand can reach the right place and appear to come out of the side of a hollow cuff.
 
 **Sitting and standing.** `{"up","G","place","word.minutes.4",{stand=true,over=30}}` finishes on the word and starts a second earlier. `sit=true` reverses it. The two positions are 38 cm apart. Give coordinates for a particular chair with the same heading, standing 15–55 cm in front of the seat. Set `seat` when sitting to change the height. Free hands go between lap and sides unless you set `hands`. Give walks and seat changes separate time.
 
@@ -411,6 +411,11 @@ GIA places the voices. Add everything else in `sound.lua`. The bench creaks nine
 
 ```lua
 local mix = {gain=0}
+local position = {M=-.075,G=.075}
+
+function mix.levels(e)
+    return {pan=position[e.speaker] or 0}
+end
 
 function mix.design(s)
     s.fx("room",{db=-49})
@@ -427,12 +432,12 @@ return mix
 * **House sounds.** `s.fx("cloth",{at="cue.offer.peak-9",db=-43,pan=.1})` follows a cue. Use `room` to the end of the film or `traffic` for atmosphere. The foley choices are `knock`, `cloth`, `paper`, `click` for a switch, `latch` for a catch or a handle and `door` for a car or house door shutting. Set `seconds` or `["until"]` for length. Set `fade` in seconds for edges and `seed` to keep the same texture when you move it.
 * **Your own sound.** `s.clock(seconds)` gives time in seconds for each sample. `s.air(rng(416),n,low,high)` gives n samples of filtered noise. `s.raw("media/bell.wav")` reads a recording that belongs to this film. `s.time(x)` gives a clock the length of x. Use `#x` for its length in samples. Keep sample arithmetic on whole buffers. There are 1,600 samples per frame at 48 kHz.
 * **Placing it.** `s.add("foley",x,{frame="cue.offer.peak",offset=200,db=-32,pan=.1,fade=.005})` plays mono or stereo 200 samples after that cue. With `line`, use a numeric frame relative to the line’s first sample. Without `line`, count from the start of the movie. `when("cue.offer.peak")` gives the frame. Set `db` on every added clip. A negative pan goes left.
-* **Layers.** Only voices in `dialogue`. Put echoes and tails in `atmosphere`, actions in `foley` and music in `music`. The lines are in `s.events`. Each has `startSample` and `endSample`. The whole film lasts `s.samples` samples. Use `s.stem("foley")` for the raw stereo layer. The functions `set`, `multiply`, `overlay` and `saturate` can work on a range of samples.
+* **Layers.** Only voices in `dialogue`. Put echoes and tails in `atmosphere`, actions in `foley` and music in `music`. The lines are in `s.events`. Each has `id`, `speaker`, `text`, `startSample` and `endSample`. The whole film lasts `s.samples` samples. Use `s.stem("foley")` for the raw stereo layer. The functions `set`, `multiply`, `overlay` and `saturate` can work on a range of samples.
 * **The owner’s music.** Name a track in `library/music` without copying it into your film. GIA records which one it uses. `s.radio("music/neon_drive.wav",{at="moment.on",db=-33})` starts a radio in the scene. That level is for silence between lines. `under=.6` keeps six tenths of the sound during speech. `start` chooses a second in the recording. Earlier films start `neon_drive.wav` at the beginning and `skyline_car.mp3` on a downbeat at 19.26 or 20.46 seconds.
 * **Distance.** Use `heard="near"` for a small nearby speaker, `"muffled"` behind glass or a wall, `"distant"` far off or down a phone, or `"full"` for the record itself. In that same options table, `["then"]={{"moment.shut","muffled",-40,20}}` takes 20 frames to put the sound behind glass while the song keeps its place. Leave off 20 to change on the cut.
 * **Starting the car.** `s.engine({at="moment.catch",key="moment.key",leave="moment.go",db=-27})` strains from `key`, catches at `at` and idles. From `leave` it pulls away. Use `heard` and `["then"]` as for the radio.
 
-**The voices.** GIA treats the dry take. A custom `mix.process(e,x)` replaces that step and must keep its length. Start with `local a=require("house.audio")` in the file and `local y=a.speech(x)` in the function. Work from y and return the result. `mix.levels(e)` can return `{db=-17.5,pan=.075,fade=.002}`. `mix.reflection(s,e,x)` adds the room’s answer to a voice. `gain` sets the level into the final limiter.
+**The voices.** GIA treats the dry take. A custom `mix.process(e,x)` replaces that step and must keep its length. Start with `local a=require("house.audio")` in the file and `local y=a.speech(x)` in the function. Work from y and return the result. `mix.levels(e)` can return `{db=-17.5,pan=.075,fade=.002}`. In the example `e.speaker` selects the voice’s position on the bench. Marv is a little left of centre, Gus a little right and the bus speaker in the middle. Use `e.id` to change just one line. Footsteps use `step.actor`. `mix.reflection(s,e,x)` adds the room’s answer to a voice. `gain` sets the level into the final limiter.
 
 **Examples.** The phone in [Part 56](../films/56/sound.lua) uses `filt` for a band, `shelf` for brightness and `peak` with `gaussian` to soften the loudest moments. `interp` makes a volume curve from times and gains. `resample` changes a buffer’s length. For other calls see `./gia help audio` and [the existing designs](#places-to-copy-from).
 
@@ -464,6 +469,8 @@ Measure after `./gia build N prep`. The finished mix must land between −16.5 a
 `review` looks at the review movie. For the early cut, add `--movie films/N/out/work/early/night/workprint.mp4`. A preview also writes a contact sheet and a motion report beside its movie.
 
 The early cut is 360 pixels wide, without smoothing. Judge story, timing, staging and sound on it. Judge faces, hands, small props and anything the audience must read at full size.
+
+If `large_changes` names a frame inside a shot, look at the frame before it too. The moving thing may be steady in the centre while a patterned tablecloth races underneath it. Try tracking less and letting the thing travel through the shot. A bright sleeve filling a dark close-up can do the same. Give the movement more frames or try a wider view. Check at both sizes.
 
 Frames can be numbers, ranges and the IDs of shots, mixed as you like. A sheet holds up to sixteen, and `--page 2` shows the next sixteen of a movie. It is never larger than about 720 by 1280 pixels, because every picture you open stays in your conversation and is paid for again at each step. So one frame is shown at full size, four at half size and sixteen small. Choose few frames when you need detail, and `--wide` only when that isn't enough. A sheet can't show movement, so for a gesture that matters look at consecutive frames too.
 
