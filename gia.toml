@@ -13,6 +13,9 @@ nano = "/workspace/test/parakeet_vs_cohere"
 name = "nano"
 backend = "vulkan"
 
+[drawing]
+path = "native"
+
 [limits]
 output_lines = 15
 status_lines = 20

@@ -6,12 +6,15 @@ public static class Build
     public static Result Run(Context ctx)
     {
         var args = ctx.Parse("dry-run");
-        args.Require(2);
+        args.Require(2, 3);
         int number = ctx.Select(args[0]);
         var mode = args[1];
+        if (args.Count != (mode == "beat" ? 3 : 2)) throw Failure.Usage("Supply one ID for beat only");
         if (!File.Exists(Files.Inside(ctx.Film,"scene.lua")))
             throw Failure.Missing($"Missing films/{number}/scene.lua");
         if (args.Has("dry-run")) return new Result().Note($"dry-run: would run gia build {number} {mode}");
+        if (mode == "beat") return RenderCut.Preview(ctx,args[2]);
+        if (mode is "workprint" or "look" or "candidate") return RenderCut.Run(ctx,mode);
         using var lua = new FilmLua(ctx.Film,ctx.House);
         var result = new Result();
         switch (mode)
@@ -39,7 +42,7 @@ public static class Build
                 result.Artifacts["subtitles"] = Files.Inside(ctx.Out,"candidate.srt");
                 result.Data["levels"] = new { loudness = mix.Loudness, peak = mix.Peak, spoken = mix.Spoken, pauses = mix.Pauses };
                 break;
-            default: throw Failure.Usage("Choose voices, approve or prep");
+            default: throw Failure.Usage("Choose voices, approve, prep, beat, workprint, look or candidate");
         }
         return result;
     }

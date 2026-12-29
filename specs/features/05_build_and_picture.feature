@@ -58,7 +58,7 @@ Feature: Produce and inspect a cut without losing previous work
 
   # test_production.test_interrupted_candidate_review_reuses_only_an_intact_encode
   # test_production.test_preserve_and_refuse
-  @B06 @tested @porting @ignore
+  @B06 @tested
   Scenario: Recover from interruption after encoding
     Given a finished candidate whose review was interrupted
     When the filmmaker retries with identical inputs and intact movie and render records
@@ -70,7 +70,7 @@ Feature: Produce and inspect a cut without losing previous work
   # test_movie.test_mesh_failure_propagates
   # test_movie.test_encoder_order_and_failures
   # test_movie.test_production_cannot_silently_render_sequentially
-  @B07 @tested @porting @ignore
+  @B07 @tested
   Scenario: Preserve presentation order under load
     Given geometry for multiple pictures is in flight
     When the rendering stages progress at different speeds
@@ -81,7 +81,7 @@ Feature: Produce and inspect a cut without losing previous work
   # test_movie.test_native_geometry_matches_numpy
   # test_movie.test_oversize_or_nonstandard_mesh_keeps_precision
   # test_movie.test_portable_readback_order_flip_and_cleanup
-  @B08 @tested @porting @ignore
+  @B08 @tested
   Scenario: Optimized and portable drawing agree
     Given the same supported geometry and ordered readback requests
     When optimized and reference paths are compared
@@ -214,7 +214,7 @@ Feature: Produce and inspect a cut without losing previous work
   # test_production.test_sound_only_reuse_requires_checked_video_and_exact_caption
   # test_movie.test_new_master_over_checked_picture_matches_full_encode
   # test_scene_reuse.test_music_level_alone_preserves_picture
-  @B19 @tested @porting @ignore
+  @B19 @tested
   Scenario: Keep the checked picture when only the mix changes
     Given a passing movie whose picture inputs and burned captions are unchanged
     When the build receives a new master

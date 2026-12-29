@@ -60,3 +60,21 @@ The local listener hears both the words and their times. The doctor reports whic
 ```
 
 The first two dress one actor in the current or earlier wardrobe. The last command uses the actual film, with its props, body movement, shadows, surfaces and any view through a window. Geometry here is measured before lighting and subtitles. The shared drawings read copies of the cast, car and props in `library`. The lettering uses the supplied Aileron face. Its licence sits beside it.
+
+## See a shot
+
+```sh
+./gia direct 56 rehearse 0,39,ride
+./gia direct 56 rehearse terms --captions
+./gia direct 56 rehearse ride --motion
+./gia direct 56 where 39 --on G
+./gia direct 56 eyes terms,safe
+./gia direct 56 levels
+./gia direct 56 preview ride
+./gia build 56 workprint
+./gia build 56 look
+```
+
+Rehearsal reads the current files, even during a build. A preview includes sound, a sheet of labelled frames and a motion check. These are in `films/56/out/work/detail`. The early cut is `out/work/early/night/workprint.mp4`. The full-size test movie is `out/work/look/night.mp4`. A test movie needs no outside viewer. At this stage the production checks and the release steps are still being built.
+
+For a figure from the early films, `./gia geometry --cast D --path legacy --portrait --glb` draws a portrait and writes a model in `.build/geometry`. See the [shot comparisons](guides/Pictures.md) for the newer studio.

@@ -1,0 +1,150 @@
+using System.Diagnostics;
+using System.Text.Json.Nodes;
+using static Gia.Data;
+
+namespace Gia;
+
+public static partial class RenderCut
+{
+    /// Draw one cue or shot with three frames of handles on each side, its sound and its captions.
+    public static Result Preview(Context ctx,string key,CancellationToken cancel=default)
+    {
+        if (!Directions.Identifier(key)) throw Failure.Usage("Choose a cue or shot ID");
+        Writable(ctx);
+        Performance show;
+        try { show = Directed.Prepared(ctx); }
+        catch (Exception ex) when (Unavailable(ex))
+        {
+            Directed.Prep(ctx);
+            show = Directed.Prepared(ctx);
+        }
+        var binding = Directed.Binding(ctx);
+        var shots = show.Plan.Board.A("shots");
+        var span = show.Plan.Beats[key] as JsonObject ?? shots.Select(Data.Obj).FirstOrDefault(s => s.S("id") == key);
+        Require(span != null,key,"choose a cue or shot ID");
+        int first = Math.Max(0,span.I("start")-3), end = Math.Min(show.Plan.Frames,span.I("end")+3);
+        var folder = Files.Inside(ctx.Out,"work/detail");
+        var temp = Directory.CreateDirectory(Files.Inside(folder,"."+Path.GetRandomFileName())).FullName;
+        var path = Files.Inside(folder,key+".mp4");
+        var sheet = Files.Inside(folder,key+".preview.png");
+        try
+        {
+            string preview = Path.Combine(temp,"preview.mp4");
+            var stats = Movie.Encode(ctx,show,preview,360,0,first,end,Files.Inside(ctx.Out,"audio/mix.wav"),"clip",
+                burn:Subtitles.Load(ctx.Out),production:true,cancel:cancel);
+            var (images,report) = Previews.Sidecars(preview,first,end,shots);
+            Directed.Load(ctx);
+            Require(JsonNode.DeepEquals(binding,Directed.Binding(ctx)),key,"changed during preview, retry");
+            Writable(ctx);
+            Directed.Publish(folder,new Dictionary<string,byte[]>
+            {
+                [key+".preview.png"] = images, [key+".preview.json"] = report, [key+".mp4"] = File.ReadAllBytes(preview)
+            });
+            var result = new Result().Note($"PASS {path} [{first},{end})").Note($"PASS sheet {sheet}");
+            result.Artifacts["movie"] = path;
+            result.Artifacts["sheet"] = sheet;
+            result.Artifacts["motion"] = Files.Inside(folder,key+".preview.json");
+            result.Data["pipeline"] = stats.Json();
+            return result;
+        }
+        finally { Directory.Delete(temp,true); }
+    }
+
+    static string Archive(Cut cut)
+    {
+        if (cut.Mode == "candidate")
+            return File.Exists(cut.MoviePath) ? Preserve(cut.Context,cut.MoviePath) : "";
+        if (!File.Exists(cut.MoviePath) && !Directory.Exists(cut.FileAt("inputs"))) return "";
+        string previous = cut.Destination + "-previous-" + DateTime.UtcNow.Ticks;
+        Directory.Move(cut.Destination,previous);
+        return Path.Combine(previous,Path.GetFileName(cut.MoviePath));
+    }
+
+    /// Encode a checked performance or resume the matching completed encode.
+    public static JsonObject Render(Cut cut,Performance show,Result result,string? key=null,CancellationToken cancel=default)
+    {
+        var ctx = cut.Context;
+        var mode = cut.Mode;
+        var source = Directed.Binding(ctx);
+        int frames = show.Plan.Frames;
+        bool draft = mode == "workprint";
+        int width = draft ? 360 : 720, samples = draft ? 0 : 4;
+        string path = cut.MoviePath;
+        var engine = Hashes(ctx);
+        Writable(ctx);
+        if (Current(cut,source,engine,frames))
+        {
+            result.Note($"PASS reuse {mode} {path}");
+            return Files.Load(cut.FileAt("render.json")).Obj();
+        }
+        var prior = ReusablePicture(cut,key,engine,frames);
+        string previous = Archive(cut);
+        Directory.CreateDirectory(cut.Destination);
+        if (draft) Capture(ctx,cut.FileAt("inputs"),engine);
+        var clock = Stopwatch.StartNew();
+        string mix = Files.Inside(ctx.Out,"audio/mix.wav");
+        string gpu;
+        int taps;
+        JsonObject pipeline;
+        if (prior != null)
+        {
+            Encode.Remix(ctx,previous,path,frames,mix,cancel);
+            gpu = prior.S("gpu");
+            taps = prior.I("mapTaps");
+            pipeline = prior.O("pipeline");
+            result.Note("REUSE checked video " + prior.S("movie"));
+        }
+        else
+        {
+            var stats = Movie.Encode(ctx,show,path,width,samples,0,frames,mix,mode,burn:Subtitles.Load(ctx.Out),
+                production:true,cancel:cancel);
+            gpu = stats.Device;
+            taps = stats.Samples == 4 ? 4 : 1;
+            pipeline = stats.Json();
+        }
+        Movie.CheckPipeline(pipeline,frames);
+        Directed.Prepared(ctx);
+        Require(JsonNode.DeepEquals(engine,Hashes(ctx)) && JsonNode.DeepEquals(source,Directed.Binding(ctx)),
+            mode,$"inputs changed during rendering, run gia build {ctx.Episode} prep");
+        if (mode == "candidate") Presets.Delivery(path);
+        var report = Object(new
+        {
+            movie = Files.Sha(path), width, internalWidth = width, height = width*16/9,
+            direction = source.S("direction"), frames, msaa = samples, mode, preset = Presets.Preset(mode),
+            gpu, mapTaps = taps, pictureKey = key, videoFrom = prior?.S("movie"),
+            seconds = clock.Elapsed.TotalSeconds, engine, audio = Files.Sha(mix),
+            subtitles = Files.Sha(Files.Inside(ctx.Out,"candidate.srt")), pipeline
+        });
+        Directed.Publish(cut.Destination,new Dictionary<string,byte[]>
+        {
+            ["candidate-engine.json"] = Directed.Encode(engine), ["render.json"] = Directed.Encode(report)
+        });
+        result.Note($"PASS {mode} {path} {frames}");
+        return report;
+    }
+
+    /// Make an early cut, a full-size look or the review movie with the current mix.
+    public static Result Run(Context ctx,string mode,CancellationToken cancel=default)
+    {
+        var cut = Cut.At(ctx,mode);
+        Writable(ctx);
+        var show = Directed.Prepared(ctx);
+        if (mode == "candidate")
+        {
+            var early = Cut.At(ctx,"workprint");
+            if (!CheckedPreview(early) || !File.Exists(early.FileAt("inputs/engine.json")))
+                throw Failure.Refuse("Preserve and review an early cut before rendering the candidate");
+        }
+        using var lua = new FilmLua(ctx.Film,ctx.House);
+        Mixer.Precheck(Files.Inside(ctx.Out,"audio/mix.wav"),show.Plan.Events,show.Plan.Frames,
+            lua.Present("checks") ? lua.Read("checks").Obj() : [],Files.Inside(ctx.Out,"cache"));
+        var result = new Result();
+        var report = Render(cut,show,result,cancel:cancel);
+        result.Artifacts["movie"] = cut.MoviePath;
+        result.Artifacts["render"] = cut.FileAt("render.json");
+        result.Data["pipeline"] = report.O("pipeline");
+        result.Data["sha256"] = report.S("movie");
+        result.Note("Encoded only. Production checks are still pending.");
+        return result;
+    }
+}

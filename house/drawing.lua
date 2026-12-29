@@ -192,6 +192,10 @@ function d.prepare(key, frame)
     return values
 end
 
+function d.call_pose(module, hook, key, frame, p)
+    return require(module)[hook](key, frame, fitted(p))
+end
+
 function d.details(key, p)
     require("set").details(key, mesh, fitted(p))
 end

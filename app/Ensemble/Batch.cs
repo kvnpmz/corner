@@ -13,6 +13,7 @@ public sealed class Batch
         public readonly List<int> Indices = [];
     }
     readonly Dictionary<(string Texture, int Material), Group> parts = [];
+    internal int Revision { get; private set; }
 
     public Dictionary<(string Texture, int Material), BatchPart> Pack() =>
         parts.ToDictionary(p => p.Key, p => new BatchPart(p.Value.Vertices.ToArray(), p.Value.Indices.ToArray()));
@@ -24,6 +25,7 @@ public sealed class Batch
         Paint paint = c ?? Vec.One;
         if (n.Length != p.Length || uv.Length != p.Length || paint.Values is { } palette && palette.Length != 1 && palette.Length != p.Length)
             throw new ArgumentException("The stage needs one normal, UV and colour per point.");
+        Revision++;
         int offset = part.Vertices.Count / 11;
         part.Vertices.EnsureCapacity(part.Vertices.Count + 11 * p.Length);
         void Append(Vec a)

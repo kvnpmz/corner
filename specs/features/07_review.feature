@@ -4,7 +4,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_looks.test_every_sheet_fits_the_box_and_uses_it
   # test_looks.test_each_picture_lands_in_its_own_cell
   # test_previews.test_native_frame_and_range
-  @R01 @tested @post28 @porting @ignore
+  @R01 @tested @post28
   Scenario: Inspect the same moments in a live scene and a finished cut
     Given a named shot spans frames 10 through 19
     When the filmmaker requests "0,10:15:2" and the shot by name
@@ -26,7 +26,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_previews.test_reversals_and_smooth_drift
   # test_previews.test_preview_uses_absolute_numbers_and_resets_at_cuts
   # test_efficiency.test_decode_compare_and_crop
-  @R03 @tested @porting @ignore
+  @R03 @tested
   Scenario: Investigate a note about shaking
     Given two versions of a shot with different motion
     When the filmmaker compares the pictures and inspects reversals
@@ -133,7 +133,7 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_crew.test_a_held_prop_leaves_the_picture_with_its_holder
   # test_crew.test_where_tells_the_props_that_are_in_view_or_asked_for
-  @R14 @tested @post28 @porting @ignore
+  @R14 @tested @post28
   Scenario: Inspect exactly the actors and props requested
     Given a cup on the set and a phone in a pocket
     When the filmmaker requests positions without a filter
@@ -171,7 +171,7 @@ Feature: Inspect a film and make the limits of review visible
     And a reading without measurements uses the same labelled estimate in inspection and the edit
 
   # test_crew.test_rehearse_before_the_lock_uses_the_audition_and_labels_stand_ins
-  @R17 @tested @porting @ignore
+  @R17 @tested
   Scenario: Try blocking before choosing every take
     Given an auditioned line without a pick
     When the filmmaker rehearses a draft
@@ -189,7 +189,7 @@ Feature: Inspect a film and make the limits of review visible
     But a variation cannot rename the cue
 
   # test_previews.test_motion_strip_keeps_the_worst_pair_and_excludes_subtitles_and_cuts
-  @R19 @tested @porting @ignore
+  @R19 @tested
   Scenario: Inspect a fast move with a small strip
     Given a range inside one shot
     When the director requests a motion rehearsal
