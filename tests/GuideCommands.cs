@@ -48,6 +48,7 @@ public sealed partial class GuideCommands
         if (!Parts.Commands.TryGetValue(words[1],out var entry)) throw Failure.Usage("Unknown command in "+text);
         var ctx=new Context(Root,words[1..]);
         if (ctx.Arguments.Contains("--help") || ctx.Arguments.Contains("-h")) return;
+        if (ctx.Command=="prompt") { Prompt.Parse(ctx); return; }
         foreach (var (flags,values) in Parsers(ctx.Command,entry))
         {
             Arguments args;
@@ -55,6 +56,15 @@ public sealed partial class GuideCommands
             catch (Failure e) when (e.Code==2) { continue; }
             if (CommandGuide.Group(ctx.Command) && args.Count!=0 && CommandGuide.Example(["gia",ctx.Command,args[0]])==null)
                 throw Failure.Usage("Unknown action in "+text);
+            if (ctx.Command is "prepare" or "fork" or "gate" or "verify" or "evidence" or "ratchet" or "stop" or "new" or "release")
+                args.Require(1);
+            if (ctx.Command=="gate" && !args.Has("sha")) throw Failure.Usage("A gate needs a fingerprint");
+            if (ctx.Command=="release")
+            {
+                if (!args.Has("status") && !args.Has("preflight") && !args.Has("sha")) throw Failure.Usage("Missing SHA");
+                if (args.Has("preflight") && ctx.Arguments.Any(a=>a.StartsWith("--") && a is not ("--preflight" or "--sha")))
+                    throw Failure.Usage("Preflight takes only N and an optional --sha");
+            }
             if (!Modes.TryGetValue(ctx.Command,out var verbs)) return;
             int i=ctx.Command is "build" or "save" || ctx.Command=="direct" && args.Words.FirstOrDefault()!="actions" ? 1 : 0;
             if (args.Count<=i || !verbs.Contains(args[i])) throw Failure.Usage("Missing or unknown action in "+text);
@@ -73,6 +83,14 @@ public sealed partial class GuideCommands
     [InlineData("gia batch invent")]
     [InlineData("gia publish-now")]
     [InlineData("gia reference seed")]
+    [InlineData("gia prompt keep")]
+    [InlineData("gia prompt release 26")]
+    [InlineData("gia prompt save 26")]
+    [InlineData("gia prompt plan 26 --sha SHA")]
+    [InlineData("gia verify")]
+    [InlineData("gia gate 26")]
+    [InlineData("gia release 26 --from nowhere")]
+    [InlineData("gia release 26 --preflight --detach")]
     [InlineData("gia release 26 --force")]
     public void ACommandThatNoLongerExistsIsNoticed(string line) =>
         Assert.Equal(2,Assert.Throws<Failure>(()=>Parse(line)).Code);

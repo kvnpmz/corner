@@ -1,141 +1,91 @@
 # GIA
 
-GIA is the Goon Intelligence Agency. Marv and Gus make one-minute comedies. This is the new, local studio for them. The original studio and all its films stay in place.
+GIA is the Goon Intelligence Agency. Marv and Gus are special agents. Each of their comedies tells one whole story in 50 to 60 seconds. You get a single upright movie with subtitles, ready to post.
 
-Start with [House Rules](masters/56-House-Rules.mp4). Corner plays on the left and GIA on the right. Both soundtracks are there. Your player starts on GIA’s. The other pairs are [Scheduling Conflicts](masters/31-Scheduling-Conflicts.mp4), [Wrong Bank](masters/47-Wrong-Bank.mp4) and [In Your Area](masters/53-In-Your-Area.mp4). None is a new release.
+You choose the idea and decide whether to release the film. You can ask for scripts, plan an episode together or have a batch made while you're away. The filmmaking agent makes the movie here, watches it, fixes it and brings it back to you. GIA keeps the recordings, runs the checks and delivers the exact movie you approve. You handle posting.
 
-The four films and their checks work here. GIA can also learn from the saved results and plan a batch. The desktop reader works on the saved reports. Only you can try the signed-in collection. The audit, film search and rehearsal commands are also ready. The studio can dress and draw a new guest from a film’s own files. The guides and fresh film are next. [Progress](PROGRESS.md) says what has been tested.
+**Start by watching [House Rules](masters/56-House-Rules.mp4).** Corner plays on the left, GIA on the right. GIA's sound plays first. Switch audio tracks to hear Corner. Try [Scheduling Conflicts](masters/31-Scheduling-Conflicts.mp4), [Wrong Bank](masters/47-Wrong-Bank.mp4) and [In Your Area](masters/53-In-Your-Area.mp4) too. These are comparisons. The original releases are still in place. [Read the findings](REPORT.md).
 
-## Try it
+## From idea to movie
 
-From this folder, run
+1. **Pick a story.** Bring your own idea or ask a writing agent for three to five scripts. Choose the ones you like and give each an unused number. You can also go straight to planning.
+2. **Plan it together.** The planning agent asks one short question at a time. You can fix a line, a song, an outfit or a whole ending. You can leave the rest open.
+3. **Read your brief.** The agent writes down the story, your decisions, what the filmmaker may change, references and the hard parts to try first. It shows you those pages in chat. Correct anything you like. There's nothing to approve yet.
+4. **Hand it to a fresh filmmaking chat.** The agent writes the script, tries readings, builds the set and moves the actors. It puts sound on a small version of the whole film, the **early cut**. It checks the cuts, timing and performances and makes repairs.
+5. **Watch the review movie.** You get the full-size file, its length, its fingerprint and a short account of what changed and where to look or listen closely. The agent stops here. For more detail, open the review packet beside the film's checks.
+6. **Send notes or approve.** “Let Gus stare at the pot a little longer” is enough. Your latest note wins even if the brief says otherwise. An edit means another movie, another check and another decision.
+7. **Release only the movie you picked.** Say in chat that you approve it for release and include its full fingerprint. The agent delivers the file to `masters/`. All the working material stays in `films/N/`.
 
-```sh
-./gia bootstrap
-./gia doctor
-./gia help
-./gia test
-```
+A **fingerprint** is the 64-character code beside the movie, labelled SHA-256. A change of one byte changes the code. Passing checks, praise, silence or approval of a previous cut never count. Only you can approve. You can withdraw approval up to delivery. You also decide whether to change the series look or delete anything.
 
-The first command builds the application, native library, tests and Linux desktop package. It needs .NET 10, Zig 0.17.0, NuGet and the Linux graphics and movie tools on this computer. The doctor draws a small lit triangle and puts a one-second movie in `.build/doctor/triangle.mp4`. The tests run the 171 original scenarios about the software. Another 46 describe decisions or observations and stay as reading.
+## What to say
 
-Keep [PLAN.md](PLAN.md) and [TASK.md](TASK.md) with this copy. The command lives here. Nothing needs installation in the original studio.
+Start in `/workspace/test/gia`. Replace N with the number you picked. The numbers of the 56 earlier films are for history and comparisons here.
+
+| You want to | Say something like |
+|---|---|
+| Write scripts | Write new GIA episodes with me, following /workspace/test/gia/guides/WRITING.md. |
+| Save an idea | Add this to /workspace/test/gia/guides/IDEAS.md. *Your idea* |
+| Plan one | Let's plan GIA Part N, following /workspace/test/gia/guides/PLAN_NEXT.md. |
+| Make it | Make GIA Part N from its brief in films/N/brief.md. Show me the checked review movie and stop. |
+| Revise it in a new chat | Continue GIA Part N from `./gia status N --resume --brief`. Make a new checked movie and stop. *Your notes* |
+| Approve it | I approve GIA Part N for release, SHA-256 *all 64 characters*. |
+| Start a whole batch | Produce GIA Parts *your range*, following /workspace/test/gia/guides/PRODUCING.md. |
+| Look back | Audit GIA Parts 42 to 46, following /workspace/test/gia/guides/AUDITING.md. |
+
+For a ready-to-paste message, use `./gia prompt write`, `./gia prompt plan N` or `./gia prompt produce N`. For a change, `./gia prompt iterate N --notes "More room for the pause"` brings in the current cut and the film's notes. `./gia prompt release N --sha SHA` checks the code and prints the wording. **Printing a message approves nothing.** Use `./gia prompt audit` after a batch, or `./gia prompt keep N` to try one improvement between films.
+
+A handoff looks like this. Here the filename and time illustrate the format.
+
+> Your movie is ready in `films/N/out/candidate.mp4`, 54.2 seconds.
+>
+> SHA-256 *the full code*
+>
+> Gus waits a little longer before “We live here now.” Please listen for the driver's last line at 0:41. I couldn't tell if it's clear on a phone speaker.
+>
+> Send notes or approve this exact version for release.
+
+## What gets checked
+
+* A film has its own number, folder, jobs and recordings. Different episodes can finish in any order. A job that stops can be resumed.
+* The script, set, movement, voices and sound for a review have to be current. GIA checks the movie from the first frame to the last for size, running time, loudness and sync. It checks the subtitles against the script and tests the contacts named by the filmmaker.
+* The local listener checks words and their timing. It tries doubtful lines again with silence around them. A transcript can be wrong. For a normal production the agent can ask an outside listener about GIA's own sound and a fresh viewer about bodies and clothes. [The rules](guides/CONTRACT.md) say exactly what may leave the computer.
+* The **gate** checks that the movie, measurements, notes and card all belong together. The release keeps every byte of the approved movie. A finished film stays put.
+
+A sheet of pictures can hide an awkward movement. A microphone measurement can't say whether a line works on your phone. The agent tells you what it saw, what it could hear and where it's unsure. You decide whether the joke lands.
 
 ## Your video numbers
 
-Run `./gia numbers history` or `./gia numbers report` for the saved readings. On your usual desktop, in this same folder, run `./gia numbers` for the first collection. **Leave the desktop free. It replaces the clipboard.** The reader comes with its own runtime and uses your signed-in Firefox. See [what to expect](guides/Desktop.md).
+For the first collection, on your usual Linux desktop in this folder, run `./gia numbers`. **Leave the desktop free until it finishes. It replaces the clipboard.** The reader includes its own runtime and uses your signed-in Firefox. [What to expect](guides/Desktop.md).
 
-Use `./gia publish-numbers` to make just the desktop build and its private archive in `.exports/gia-numbers-linux-x64.tar.gz`. The shared folder here is ready to use. Four small files stay in JavaScript because Firefox runs them on the dashboard pages. They are `scripts/calendar.js`, `instagram.js`, `panels.js` and `tiktok.js`.
+To read past results without opening Firefox, use `./gia numbers history` or `./gia numbers report`. A batch can learn from these readings. Use `./gia batch status` to see where it stands, `./gia batch film 37` to read about one film and `./gia batch ask "goon_first <= 5"` for a comparison. Results can suggest a change. They can't change your rules.
 
-## Read the results so far
+## Which document to read
 
-```sh
-./gia batch status
-./gia batch learn
-./gia batch ask "goon_first <= 5"
-./gia batch film 37
-```
+Start with [your own short list](guides/MASTER.md). It wins over every other guide. Then [Making a good GIA film](guides/FILMMAKING.md) explains what the agent aims for and [the rules](guides/CONTRACT.md) tell you what to expect.
 
-These use the readings already on this computer. Open `realkevbase_analytics/learning/DAILY_BRIEF.md` for the short version and `LEARNINGS.md` for the evidence. That whole folder stays private. A comparison can suggest a change to you. It cannot change a writing rule without your say.
+| Job | Read first | Use when needed |
+|---|---|---|
+| Write | [Writing episodes](guides/WRITING.md) | [Ideas](guides/IDEAS.md), `./gia index find fern` |
+| Plan | [Planning an episode](guides/PLAN_NEXT.md) and just the pages it names | [Brief](guides/Brief.md) after the questions |
+| Make a film | Its brief, [the rules](guides/CONTRACT.md), [filmmaking](guides/FILMMAKING.md) | [Directing and a worked example](guides/DIRECTING.md), [commands](guides/Commands.md), [scene checks](guides/Scenes.md) |
+| Produce a batch | [Producing](guides/PRODUCING.md) and the brief it leads to | [How batches work](guides/Batches.md), [desktop readings](guides/Desktop.md) |
+| Audit a batch | [Auditing](guides/AUDITING.md) | Draft and records from `./gia metrics --audit 42-46` |
+| Repair shared tools | [Maintenance](guides/MAINTENANCE.md) | [Earlier releases](guides/history/README.md), [shared map](REPO_MAP.txt), [build record](PROGRESS.md) |
 
-Use `./gia help batch` for the rest. A batch needs the numbers you choose. Starting one opens writing and production chats. They stop at review. Approval is still yours.
+## Where things are
 
-## Look back at a batch
+* `films/N/` holds the brief, script, the filmmaker's notes and a **card**, a short record of the story, cast, ending and exact movie. The Lua files say how to voice, shoot, mix and check it. A **take** is one reading of one line.
+* `films/N/out/` holds generated work. Look for `work/early/night/workprint.mp4`, `candidate.mp4` and `checks/review-packet.md`. The packet says what's been checked and what still needs your judgment.
+* `masters/partN.mp4` is a released movie. Side-by-side comparisons have titles in their filenames. `library/` holds shared cast, cars, textures, music and new recordings.
+* `./gia index film 56` finds the earlier release. `./gia index frames 56 0,276,1543` shows pictures from it. Add `--local` for a released GIA movie. Use `./gia direct 56 rehearse 0,39,ride` to draw from the GIA translation here. `./gia index refill` rebuilds search and the private tables of video numbers from the files.
+* `realkevbase_analytics/learning/DAILY_BRIEF.md` gives the short version of the results. `LEARNINGS.md` in that folder has the evidence. Keep the whole folder private.
 
-```sh
-./gia metrics --audit 42-46
-./gia index status
-./gia index find fern
-./gia index film 56
-./gia index frames 56 0,276,1543
-```
+## Set up another working copy on this computer
 
-The audit compares five films with the five before them. It uses the private records saved for those two batches. Other dates need their own records. The four remakes have their own folders. An unfinished film never replaces the released one in search.
+This folder is built. In a clean local checkout, run `./gia bootstrap`, `./gia doctor` and `./gia test`. The build uses .NET 10, Zig 0.17.0, NuGet, the graphics and movie tools and local copies of the original assets. The doctor makes a one-second test movie. The tests include the 171 original scenarios about software. The other 46 stay as reading.
 
-The film files and their history are the permanent record. `./gia index refill` recreates search and the private tables of video numbers together, without opening a browser. If the index is missing you can still see a movie’s frames.
-
-## Rehearse a scene
-
-```sh
-./gia direct actions
-./gia direct 56 check
-./gia direct 56 shot shoe
-./gia direct 56 actor G --json
-```
-
-The translated film lives in `films/56`. On this computer it already has its chosen recordings and timing. If you check out the sources without the generated files, `./gia convert 56 --records` restores just those choices and times. The original recordings stay in the old library. The full converter is a starting point for a different translation. It refuses to replace an edited file.
-
-Edit `scene.lua` for the shots and gestures, and `voices.lua` for the reading choices. The film can load more Lua from its own folder, like `blocking.lua` here. Run `check` to try an edit in memory. Run `compile` to keep the edit, sampled cameras, speech and gestures in `out`. A changed source or damaged track invalidates that saved performance. The notes distinguish the original film from the new review.
-
-## Hear the film
-
-After writing the script and setting up a new film’s voice choices, use its number in place of `N`. The four remakes already have the chosen readings.
-
-```sh
-./gia build N voices
-./gia direct N takes --timing
-./gia build N approve
-./gia build N prep
-```
-
-The first command asks Pocket TTS or Phonon for the alternatives that have no recording yet. It saves new takes in GIA’s library. Pick your readings in `voices.lua`. Approval here locks those recordings. The owner still decides whether to release the film.
-
-Prep makes the performance, subtitles and sound layers. `sound.lua` says when to place each sound and how to mix it. Use `house.audio` for the shared effects. `checks.lua` can call for silence, a sound on a particular frame or conditions on the individual layers.
-
-The local listener hears both the words and their times. The doctor reports which chip it uses. On a machine without working Vulkan you can explicitly change the setting in `gia.toml` to `cpu`. If a word sounds wrong, the check listens again with a little silence on each side. [The listening comparison](guides/Listening.md) names every change in the old films.
-
-## Inspect a figure
-
-```sh
-./gia geometry --cast M
-./gia geometry --cast D --path legacy
-./gia direct 56 geometry 665 --json
-```
-
-The first two dress one actor in the current or earlier wardrobe. The last command uses the actual film, with its props, body movement, shadows, surfaces and any view through a window. Geometry here is measured before lighting and subtitles. The shared drawings read copies of the cast, car and props in `library`. The lettering includes Aileron for the shop signs and Inter for captions. Both licences sit in `library/fonts`.
-
-## See a shot
-
-```sh
-./gia direct 56 rehearse 0,39,ride
-./gia direct 56 rehearse terms --captions
-./gia direct 56 rehearse ride --motion
-./gia direct 56 where 39 --on G
-./gia direct 56 eyes terms,safe
-./gia direct 56 levels
-./gia direct 56 preview ride
-./gia build 56 workprint
-./gia build 56 look
-```
-
-Rehearsal reads the current files, even during a build. A preview includes sound, a sheet of labelled frames and a motion check. These are in `films/56/out/work/detail`. The early cut is `out/work/early/night/workprint.mp4`. The full-size test movie is `out/work/look/night.mp4`. A test movie needs no outside viewer.
-
-For a figure from the early films, `./gia geometry --cast D --path legacy --portrait --glb` draws a portrait and writes a model in `.build/geometry`. See the [shot comparisons](guides/Pictures.md) for the newer studio.
-
-## Check the film
-
-```sh
-./gia direct 56 trial offer,terms,665,985,995,1724
-./gia direct 56 rehearse terms --contacts
-./gia build 56 fit 270 0 39 1550
-./gia check 56
-./gia check 56 --replay
-./gia check 56 --deep
-./gia build 56 gates
-./gia build 56 models
-```
-
-The trial collects problems with a shot, including faces, sight lines and bodies touching props. Use rehearsal to see the contact points. The board command draws the frame numbers you give it at the width you choose. Run it after preparation.
-
-The scene test changes the timing, tries small invented scenes and looks at real frames. It keeps failing examples for the next check. Use `--replay` for those alone and `--deep` for a bigger set of trials. The gates check the film’s own rules and the mix. The models test opens the actors’ exported poses in Blender. That import is in `scripts/import_poses.py` because it runs inside Blender’s Python environment.
-
-The full review movie needs a checked early cut. GIA tests the encoded pictures, captions, clock, mix and performances and keeps the records in `out/checks`. The owner decides what to do with the result.
-
-## Keep the workshop up to date
-
-Use `./gia workshop map --check` to check [the shared map](REPO_MAP.txt) and `./gia workshop map 56` to include that film’s functions on screen. After changing the shared tools, run `./gia workshop map` to save a new copy. Making or releasing a film leaves it alone.
-
-Run `./gia workshop cycle 56` between films. It makes a temporary copy from the sources and the chosen recordings, builds both cuts, then checks the repeat. It leaves the original and its approvals alone. You can give it `--with FOLDER` to try changes to the film from a folder here. The workshop needs a GIA version of the film.
+Type `./gia help` to get started. [gia.toml](gia.toml) holds the series name, paths and the choice of listener. Nano uses the graphics chip. On a machine without Vulkan, choose `cpu` explicitly. `./gia publish-numbers` makes just the desktop package in `.exports/gia-numbers-linux-x64.tar.gz`. Keep the archive here. [The plan](PLAN.md) and [the assignment](TASK.md) describe the experiment.
 
 ## What still runs outside GIA
 

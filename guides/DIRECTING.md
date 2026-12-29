@@ -31,7 +31,7 @@ The same folder, `films/N/`, holds your work from brief through release. Write p
 
 | File | Who supplies it and what goes there |
 |---|---|
-| `brief.md` | The planner saves the story, decisions, suggestions, references and risks with `gia prompt save`. Read it before you start. |
+| `brief.md` | The planner saves the story, decisions, suggestions, references and risks with `gia prompt save N FILE --title "Late Bus"`. Read it before you start. |
 | `script.md` | Write the screenplay and exact caption words. GIA keeps the writer’s earlier draft under `out/briefs` when you claim the film. |
 | `voices.lua` | Choose speakers, readings, timing and takes. |
 | `scene.lua` | List the cast, cameras, shots, props, cues and any movement you need to write yourself. |

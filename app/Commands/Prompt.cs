@@ -6,7 +6,8 @@ namespace Gia;
 /// Build or check a numbered brief and print the instructions for one working session.
 public static class Prompt
 {
-    private static string Fill(Context ctx,string kind,string? notes=null,string? sha=null,string? parts=null)
+    /// Compose the words of a new session without sending a message or acting on its instructions.
+    public static string Fill(Context ctx,string kind,string? notes=null,string? sha=null,string? parts=null)
     {
         var source = Contracts.Text(Briefs.GuidePath(ctx,"Prompts.md")).Replace("\r\n","\n");
         var sections = Regex.Split(source,@"^## ([A-Za-z]+)[ \t]*$",RegexOptions.Multiline);
@@ -140,7 +141,8 @@ public static class Prompt
         return result;
     }
 
-    public static Result Run(Context ctx)
+    /// Check the request before reading or writing a film.
+    public static Arguments Parse(Context ctx)
     {
         var kind = ctx.Arguments.FirstOrDefault();
         var args = kind switch
@@ -152,10 +154,18 @@ public static class Prompt
             "audit" or "write" or "keep" or "check" or "produce" => ctx.Parse(),
             _ => throw Failure.Usage("Choose write, plan, save, check, produce, iterate, keep, release or audit")
         };
-        if (kind == "audit") { args.Require(1,2); return Audit(ctx,args); }
+        if (kind == "audit") { args.Require(1,2); return args; }
         args.Require(kind switch { "write" => 1,"save" => 3,_ => 2 });
         if (kind=="iterate" && !args.Has("notes")) throw Failure.Usage("Give the owner's notes with --notes");
         if (kind=="release" && !args.Has("sha")) throw Failure.Usage("Give the full SHA-256 with --sha");
+        return args;
+    }
+
+    public static Result Run(Context ctx)
+    {
+        var args = Parse(ctx);
+        string kind = args[0];
+        if (kind == "audit") return Audit(ctx,args);
         var result = new Result();
         result.Data["kind"] = kind;
         Result Answer(string text)

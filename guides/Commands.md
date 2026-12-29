@@ -47,7 +47,7 @@ Logs are in `films/N/out/checks/cli/`. Read the digest first. It usually has all
 | Command | What it does |
 |---|---|
 | `./gia prompt write` | prints the message that starts a writing chat, which works from [Writing episodes](WRITING.md). It takes no episode number |
-| `./gia prompt plan N` | prints the message that starts a planning chat, naming the picked script if `films/N/script.md` is waiting. `--decision "..."` adds something the owner has already decided |
+| `./gia prompt plan N` | prints the message that starts a planning chat, naming the picked script if `films/N/script.md` or the earlier `scripts/partN.md` is waiting. `--decision "..."` adds something the owner has already decided |
 | `./gia prompt save N FILE --title "Late Bus"` | builds `films/N/brief.md` from the planner's file, which holds only the "This film" part. It adds the shared instructions, claims the number and refuses unfinished placeholders, empty parts and paths of other episodes. The title can also come from a first line `# Goon Intelligence Agency • Part N • Late Bus` |
 | `./gia prompt save N FILE --replace SHA` | revises a brief, also while the film is being made. SHA is the current brief's fingerprint, which `save` and `check` print, so a newer version is never lost by accident. During production the brief it replaces stays in the episode's `out/briefs/` |
 | `./gia prompt check N` | says whether a number is free, planned, in production or released, and lists every problem in its brief |
@@ -218,7 +218,7 @@ With `index find`, `index film` or `index frames` add `--local` for GIA releases
 
 ## Working on the tool itself
 
-The owner starts this job with `./gia prompt keep`. Read [Maintenance](MAINTENANCE.md). The filmmaking agent works only on the current film.
+The owner starts this job with `./gia prompt keep N`. Read [Maintenance](MAINTENANCE.md). The filmmaking agent works only on the current film.
 
 * `./gia bootstrap` builds the studio from a clean local copy. `./gia test` runs the suite. `./gia publish-numbers` builds the self-contained desktop archive. See the [owner’s page](../README.md).
 * `./gia workshop map --check` compares the current engine with `REPO_MAP.txt`. `./gia workshop map` refreshes the file. `./gia workshop map 56` prints it with Part 56. `./gia workshop cycle 56` exercises both cuts, verification and reuse on a temporary project.
