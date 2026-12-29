@@ -520,6 +520,8 @@ The review packet, `out/checks/review-packet.md`, puts everything GIA measured o
 
 The last two commands transcribe one recording or part of one. Times after `@` are seconds. With `--json` you also see word starts on the clock of the file. A separate transcription leaves the take, checks and listener record alone.
 
+`--line` gives you two clips. Play `ID-context.wav` first. It adds up to half a second at each end, so you may hear the start of the next word cut short. Compare `ID-line.wav` for the line alone. If the listener guesses a stray word at the edge, play through the next complete line in the movie before changing the take.
+
 **The listening service.** Ask for a judgment about a line, a sung note, a sound or the whole soundtrack only under [the rules](CONTRACT.md#the-filmmaking-agents-workspace). The question form sends audio to OpenAI. These examples compare the first two takes and ask about a finished movie.
 
 ```sh
@@ -593,6 +595,8 @@ end
 Write out the name as above if you want to see `test_wait` on its own in `./gia verify N --dry-run` and in the results. GIA can read that name without running your film. If you build test names in a Lua loop, the trial and the production checks run them together. You get the name of any failure, but no separate pass for each one.
 
 **Contact.** In `crossings`, `order` lists visible actors. `people[key]` has `pose`, `mesh` and `shapes`. Use `d.hand_shapes(key)` for both hands by side, `d.shape(function(m) ... end)` for a piece you draw or `d.prop_shape(name,f)` for a prop if it is shown. Here `d` is `require("house.drawing")`. `m:snapshot("shirt")` in `set.details` saves the body as drawn up to that point in `people[key].shapes.shirt`. If a hand holds an object, measure it with a small grip depth. A missing pair can never warn you.
+
+Use the same surfaces you draw. They carry the direction the skin faces. Rebuilding a hand from triangle positions alone can change how deep a finger seems to go. In one phone grip the two measurements gave 8.30 mm and 2.91 mm on the same frame. Use `--contacts` with the drawn hand and case to judge the grip.
 
 **A thumb on a phone.** `d.grip(p,"L")` averages the tips of the thumb and first two fingers. That point can be in the middle of the phone with the thumb hanging in the air. Use `{1}` for the thumb alone, `{2}` for the index finger. Here Marv holds a phone from frames 70 to 79. It’s a centred box 84 mm wide, 172 high and 13 thick. The thumb should be near the edge at positive X. Put this in `checks.lua` before `return checks`.
 
