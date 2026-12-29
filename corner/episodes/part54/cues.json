@@ -529,7 +529,8 @@
         "D"
       ],
       "action": "Posting at the bolt.",
-      "subtitles": 1035
+      "subtitles": 1035,
+      "hold": "Stay on the closed bolt through Gus saying he's dead. Nobody can leave until the boss clears the last phone."
     },
     {
       "id": "sick",
