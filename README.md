@@ -4,7 +4,7 @@ GIA is the Goon Intelligence Agency. Marv and Gus are special agents. Each of th
 
 You choose the idea and decide whether to release the film. You can ask for scripts, plan an episode together or have a batch made while you're away. The filmmaking agent makes the movie here, watches it, fixes it and brings it back to you. GIA keeps the recordings, runs the checks and delivers the exact movie you approve. You handle posting.
 
-**Start by watching [House Rules](masters/56-House-Rules.mp4).** Corner plays on the left, GIA on the right. GIA's sound plays first. Switch audio tracks to hear Corner. Try [Scheduling Conflicts](masters/31-Scheduling-Conflicts.mp4), [Wrong Bank](masters/47-Wrong-Bank.mp4) and [In Your Area](masters/53-In-Your-Area.mp4) too. These are comparisons. The original releases are still in place. [Read the findings](REPORT.md).
+**Start by watching [House Rules](masters/56-House-Rules.mp4).** Corner plays on the left, GIA on the right. GIA's sound plays first. Switch audio tracks to hear Corner. Try [Scheduling Conflicts](masters/31-Scheduling-Conflicts.mp4), [Wrong Bank](masters/47-Wrong-Bank.mp4) and [In Your Area](masters/53-In-Your-Area.mp4) too. These are comparisons. The original releases are still in place. [Read the findings](REPORT.md) or [see how much time and chat space each command takes](guides/Costs.md).
 
 ## From idea to movie
 
@@ -83,7 +83,7 @@ Start with [your own short list](guides/MASTER.md). It wins over every other gui
 
 ## Set up another working copy on this computer
 
-This folder is built. In a clean local checkout, run `./gia bootstrap`, `./gia doctor` and `./gia test`. The build uses .NET 10, Zig 0.17.0, NuGet, the graphics and movie tools and local copies of the original assets. The doctor makes a one-second test movie. The tests include the 171 original scenarios about software. The other 46 stay as reading.
+This folder is built. In a clean local checkout, run `./gia bootstrap`, `./gia doctor` and `./gia test`. The build uses .NET 10, Zig 0.17.0, NuGet, the graphics and movie tools and local copies of the original assets. The doctor makes a one-second test movie. The tests include the 171 original scenarios about software. The other 46 stay as reading. This installation also has a private answer key for the [extended comparison](guides/MAINTENANCE.md#before-you-change-anything-shared).
 
 Type `./gia help` to get started. [gia.toml](gia.toml) holds the series name, paths and the choice of listener. Nano uses the graphics chip. On a machine without Vulkan, choose `cpu` explicitly. `./gia publish-numbers` makes just the desktop package in `.exports/gia-numbers-linux-x64.tar.gz`. Keep the archive here. [The plan](PLAN.md) and [the assignment](TASK.md) describe the experiment.
 

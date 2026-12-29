@@ -204,3 +204,9 @@ After decoding, all other shots were identical. These were the only changes. Fra
 The comparisons have both full 720 × 1280 pictures at 30 frames a second, a strip for the names above them and no crop. The right picture is GIA. The default soundtrack is GIA. The second is The Corner. I decoded each comparison to the end, counted its frames, and checked that each audio stream has the same fingerprint as the stream it came from. The sound in Parts 31 and 47 is identical even in the AAC files. Parts 53 and 56 have tiny differences in the source layers, at most two steps in 24-bit audio. AAC can spread those differences further.
 
 To repeat the measurements here use `.golden/Films/compare.py`, `.golden/Films/decoded.py` and `.golden/Films/sound.py` under the workspace Python. Each takes a list of part numbers. The first writes the playable files. The other two inspect them. Individual logs and measurements are in `.work/Films`.
+
+## The playable comparisons
+
+The extra row of labels and the two pictures together require one more encode. I also checked what that did. I decoded each side of each comparison, cut off the labels and compared it to the source for that side, one frame at a time. All 6,931 frames retained both full-size pictures. Each file starts at zero with one video timestamp every 1/30 second. Both audio streams still have the exact compressed samples from their sources.
+
+For this extra compression test I used the root mean square difference in the original video colour space (YUV). That gives more weight to larger changes than the average in the shot tables. The highest value for any one side on any frame was 1.192 on a scale of 255. The script is `.golden/Films/delivery.py`, with its per-frame results in `.work/Films`.

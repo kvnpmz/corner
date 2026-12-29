@@ -20,6 +20,14 @@ Run the tests that cover your change. Then exercise a real film in a private cop
 
 Check the number that actually ran, especially with a filter. Run one suite at a time on this laptop. Keep to at most four heavy processes across all sessions, two while films are being made. A nine-way test run once brought the machine down. Give a busy machine time. Repeat a timing failure on its own.
 
+An ordinary `./gia test` in a new checkout skips the 46 document scenarios and the tests that need the earlier studio’s files, the private answer key or a listening and video run. In the original GIA folder with `.golden` intact, the extended check is
+
+```sh
+GIA_ARCHIVES=1 GIA_EXTENDED_VECTORS=1 GIA_NANO_CHECK=1 GIA_QUALITY_CHECK=1 ./gia test
+```
+
+This includes the saved clocks, sound, body and picture data, local speech recognition and earlier edits with bad sound. All 46 documents should still be skipped. Keep the local reference files and personal records out of Git.
+
 The cycle command copies the chosen film, including take locks and saved times, into an empty project here. It makes both cuts, repeats candidate preparation and verifies again. The file hashes and modification times of the movie, checksum and verification record must stay the same on that repeat. Part 56 took under three minutes in the integrated trial. Only films with GIA sources can run. Use `--with FOLDER` for a folder inside this studio with just the film sources or media to lay over the copy. For an early translation with recorded timing from Parts 18 to 25, `--current-sound` tries the current trim.
 
 An old film can fail a new rule. For instance the original Part 25 left its push-ups and two extras out of the seam and foot checks. Find the first disagreement and its cause. Keep the check intact.
