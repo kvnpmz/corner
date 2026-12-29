@@ -47,6 +47,8 @@ function checks.crossings(f,people)
             m:at(a,r,function(m) require("linen").bundle(m,f) end)
         end)
         pairs[#pairs+1]={"Boss's fingers",d.hand_shapes("B").L,"napkin",napkin,.0045}
+        pairs[#pairs+1]={"Gus's fingers",d.hand_shapes("G").L,"white",bare,.0045}
+        pairs[#pairs+1]={"Gus's fingers",d.hand_shapes("G").L,"cloth",napkin,.0045}
     end
     if people.B and people.G then
         pairs[#pairs+1]={"Boss",people.B.mesh,"Gus",people.G.mesh,0}

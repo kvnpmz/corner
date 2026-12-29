@@ -56,7 +56,7 @@ function scene.base(key,f)
         local greeting=ease(f,1327,1346)-ease(f,1372,1397)
         local first=pulse(f,1352,9)
         local second=pulse(f,1373,9)
-        local space=ease(f,1380,1396)-ease(f,1410,1421)
+        local space=ease(f,1380,1396)-ease(f,1404,1425)
         local waist=ease(f,1375,1384)-ease(f,1402,1421)
         return {hips=16*waist-12*whisper-3*(ease(f,153,218)-ease(f,648,696))-4.5*lower,x=-.106*space,bz=5*space+16*whisper+7*lower-5*greeting,bx=-3*(ease(f,589,613)-ease(f,648,696))-3*whisper-2*lower+4*greeting-4*space,roll=-5*whisper+5*first-6*second}
     elseif key=="M" then

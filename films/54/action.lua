@@ -150,7 +150,7 @@ hand("barrier","B","L",1396,"white","present",2,nil,{wrist={0.035,0.224,0.086},e
 hand("wraps","B","L",1400,"white","present",4,nil,{elbow={0.05,0.01,-1.21}})
 hand("letgo","B","L",1431,"white","present",6,nil,{wrist={.146,.188,.121},elbow={.919,.351,-.721},fwd={-.492,-.812,-.21}})
 hand("handclear","B","L",1448,"hang",nil,17,nil,{arc=.075})
-cue("readycatch","G","hand",1419,{side="L",pose="open",rise=8,wrist={.008,-.231,.328},palm={0,0,-1},fwd={-.431,.791,.567},shape="slab",elbow={.35,-1,.41}})
+cue("readycatch","G","hand",1419,{side="L",pose="open",rise=10,wrist={.008,-.231,.328},palm={0,0,-1},fwd={-.431,.791,.567},shape="slab",elbow={.35,-1,.41}})
 hand("accepts","G","L",1425,"white","readerleft",6,1558,{fall=12,arc=.02,wrist={.036,-.162,.049}})
 move("hangon","white",1439,14,{.426,1.409,.425},{32,8,5},{.002,0,0})
 move("lowergift","white",1494,51,{.452,1.331,.419},{29,8,4},{.024,.002,.017})
