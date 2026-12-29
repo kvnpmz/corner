@@ -1,37 +1,34 @@
 # How GIA compares
 
-**GIA made the four remakes and passed their checks.** Try [House Rules](masters/56-House-Rules.mp4) first. Corner is on the left. GIA is on the right and its sound plays first. The owner still decides whether anything should be released. The desktop collection still needs its first signed-in run. The fresh film trial is next.
+**GIA works on this laptop. All eleven stages are complete.** Four remakes passed. A fresh filmmaker made [Clean History](masters/54-Clean-History.mp4) from Part 54’s brief without seeing the original. The [59.8-second GIA cut](films/54/out/candidate.mp4) passed all 19 production checks.
 
-## How long it took
-
-The two studios took turns three times on House Rules. Five preview frames fell from 7.26 seconds to 5.29, the early cut from 112 to 65 and the review after that from 111 to 80. A separate full check fell from 128 to 73 seconds. The preview sheets matched pixel for pixel.
-
-Corner used saved answers for identical audio. GIA spent 14.32 seconds listening during the early cut and 8.08 seconds during the full checks. The review used the same sound, so neither had to listen again. [All the times and what was held constant](guides/Speed.md).
+Start with [House Rules](masters/56-House-Rules.mp4) to compare the same performances. Then watch Clean History for two tellings of one story. The Corner is on the left. GIA is on the right with its sound selected. Switch tracks to hear The Corner. Its Part 54 ends 0.4 seconds earlier.
 
 ## What matched
 
-All four pictures keep their timing, down to the last frame. In 496 uncompressed samples across 129 shots, just 100 out of 857 million colour values changed. After compression, the largest frame average difference across all 6,931 frames was 0.80 on a scale of 255. Corner’s cutoff is 5. In House Rules, 1,772 of 1,791 frames matched exactly. The 19 that differed show the card on the door. [Each shot and both soundtracks](guides/Pictures.md) · [What the four films use](guides/Shared.md).
+**1,169 tests passed, none failed.** All 171 original software scenarios ran. The 46 policy and observation cases remain documents. Both studios caught four faulty edits, agreed on 73 batch questions and matched 930 audit numbers.
 
-Across Parts 18 through 56, GIA reproduced all 65,556 frame numbers, 1,136 shots and 1,968 cue spans. The largest movement difference was less than two trillionths. The original line and word times keep this comparison fair.
+Across the four remakes, all 129 shots kept their timing. In 496 uncompressed pictures, 100 of 857 million colour values changed. [House Rules matched exactly on 1,772 of 1,791 frames](guides/Pictures.md). With saved timings, all cuts and subtitles matched across Parts 18–56. All 234 sound layers correlated above 0.999. [Speech flags fell from 129 to 39](guides/Listening.md).
 
-All 234 sound layers exceeded 0.999 correlation. The largest level difference was under a millionth of a decibel. All 1,075 subtitle cues match byte for byte. Parts 31, 47, 53 and 56 use complete Lua translations. For the other films the tests fed each original director’s instructions to GIA. Those tests cover the shared work. They cannot make those whole films again.
+## Open at the stop
 
-## Batches
+The silent viewer followed the joke but was unsure who spoke offscreen and who the agents were. Some wrists look stiff. A fine dark line shows inside the boss’s cuff. A short listening clip cuts a word that plays in full in the movie. Part 54 also drew a warning for the length of its code.
 
-GIA read the same 56 films and answered the same 73 questions. With the clock held still, the two programs gave matching advice for all five dates. A separate test showed that advice against a rule you set stays off the writers’ pages. I used simulated chats for interrupted work, repairs and the review handoff. No outside service or browser was used.
+The filmmaker stopped before finishing the full-size review, final notes and release gate. No approval or release. Release recovery used disposable copies. Outside services and batch chats used stand-ins. Phone playback and [signed-in collection](guides/Desktop.md) remain untried. Saved downloads reproduced 25 files. Four hand exports differed from both studios.
 
-GIA and the old exporter rebuilt the same 25 files from the 18 saved downloads. Four old hand exports differed from both programs in the same ways. Every shared field agreed. The self-contained desktop command can read the saved days without a developer installation. It has not used your signed-in browser.
+All 56 releases are searchable. [Four have full translations](guides/Shared.md). [35 old workshop files](README.md#which-workshop-files-stayed-behind) stayed behind because current guides no longer use them.
 
-The audit of Parts 42–46 matched all 1,080 fields, including 930 numbers. Search covers all 56 original films, 94,150 frames and 1,100 timed lines. Four frames per film matched independent decoding. A private workshop rehearsal of House Rules left the movie, checksum and verification record untouched on the second pass.
+## Time on House Rules
 
-## Hearing the dialogue
+Earlier medians in seconds over [three alternating pairs](guides/Speed.md). GIA saved 27–43%.
 
-The old speech check flagged 129 of 808 lines. Accepting figures as spoken numbers removed 46 flags. Believing the second hearing removed another 41. Changing listeners cleared 18 lines and flagged 15 others, leaving 39. [Every difference is listed here](guides/Listening.md). For twenty takes the new listener took a median 4.87 seconds, including 3.03 seconds of processor time, once the graphics driver had warmed up. The original study put the old listener at about 320 processor seconds. We kept the old listener out of GIA.
+| Job | The Corner | GIA |
+|---|---:|---:|
+| Five pictures | 7.26 | 5.29 |
+| Early cut | 111.92 | 64.68 |
+| Review after early cut | 110.77 | 80.38 |
+| Separate full check | 127.61 | 73.21 |
 
-In three paired tests, drawing 204 pictures at review size took a median 4.41 seconds alone and 5.42 while the graphics chip also heard twenty takes. The listener took 7.76 seconds in the shared run. All the pictures and answers stayed the same.
+The Corner reused saved answers. Only GIA spent time listening, 14.32 seconds in the early cut and 8.08 in checks. For 20 takes, processor time fell from about 320 seconds to 9.34 cold and 3.03 warm. Sharing graphics with the listener slowed 204 frames from 4.41 to 5.42 seconds.
 
-## What the checks caught
-
-Both movie checkers passed the same 39 released films and caught the same four earlier edits of Part 53. Those edits use sound that falls out of sync with the final mix. The 670 review sheets showed the very same pixels. Blender read all 63 poses with the same measurements.
-
-I exercised interruption and recovery at all five release steps in disposable copies. All 171 tested scenarios ran, with 269 examples. The 46 observations and policies remain documents. External picture and sound questions used fakes. No film was approved or released. [Build evidence and limits](PROGRESS.md).
+Quiet help took 0.044 seconds. Many commands missed the 0.1-second aim. [Time, tokens, scenarios and choices by command](guides/Costs.md) · [Build record](PROGRESS.md)

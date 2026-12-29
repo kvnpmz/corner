@@ -27,3 +27,5 @@ I checked the overview, motion and jitter samples, the opening through frame 447
 A fresh reader of 245 small silent pictures read every caption, caught the fork strike and followed the two phones, double kiss and both wipes. The speaker of the wedding compliment was unclear offscreen. I kept the cut on the boss to show his fork stop and the little nod to Marv.
 
 The body viewer found one rough edge in 74 pictures. I saw the belt taper to a point high on Gus’s shoulder in the car. That short section runs straight away from the lens. I lowered the aim and moved in slightly to frame the white phone going down and the striped napkin coming up. The belt now crosses the top of the picture at its full width.
+
+## Candidate a29aa4834ea0e8841b3141f7628811b877b3b0781a80a716c111bebecd46f011
