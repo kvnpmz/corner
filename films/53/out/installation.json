@@ -1,0 +1,33 @@
+{
+  "episode": 53,
+  "contract": "gia-directed-v1",
+  "schema": 1,
+  "force": true,
+  "deep": true,
+  "reviews": [
+    {
+      "name": "delivery-encode",
+      "required": true
+    },
+    {
+      "name": "direction-verify",
+      "required": true
+    },
+    {
+      "name": "direction-candidate",
+      "required": true
+    },
+    {
+      "name": "production-gates",
+      "required": true
+    },
+    {
+      "name": "production-models",
+      "required": true
+    },
+    {
+      "name": "production-screen",
+      "required": true
+    }
+  ]
+}
