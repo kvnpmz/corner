@@ -261,6 +261,8 @@ Give the action a name and choose when the eyes arrive, the hand touches, the di
 
 **Holds.** `./gia help holds` prints the prop and cue rows for a phone at the ear, a two-handed pistol, a dish passed across a table, a hinged lid and a carry. These also work with your own `scene.base` and `scene.prop`. A box at `G.front` needs a solid. One cue supports both sides, `{"carry","G","hand",0,{side="both",to="box",grip="under",rise=0}}`. Nudge a grip in the prop’s own metres with `offset={0,-.018,.001}`. Adjust `wrist`, `palm`, `fwd`, `elbow` and `shape` for finer control.
 
+A phone that fits at the ear can pass through the cuff when the actor lowers it to read. Turn the wrist and fingers for the new angle. Rehearse the lift, the reading position and the way down with `--contacts`. Check that the fingers still touch the case and the sleeve stays clear.
+
 **Sitting and standing.** `{"up","G","place","word.minutes.4",{stand=true,over=30}}` finishes on the word and starts a second earlier. `sit=true` reverses it. The two positions are 38 cm apart. Give coordinates for a particular chair with the same heading, standing 15–55 cm in front of the seat. Set `seat` when sitting to change the height. Free hands go between lap and sides unless you set `hands`. Give walks and seat changes separate time.
 
 **People.** Give `{x,z,heading}` in metres and degrees. Heading 0 faces +Z and 90 faces +X. Hands rest on the table, in the lap, at the sides or where `hands` says. An `idle` adds breath, small sways, blinks and nods on stressed syllables. A shot’s `hold` stops them. `life=0` on a `feel` stills one person. When a look hides an eye from us, `manner="sidelong"` leaves most of the turn to the eyes. `cheat=14` stops 14 degrees short.

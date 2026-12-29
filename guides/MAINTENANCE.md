@@ -4,7 +4,7 @@ This page is for the shared studio, the series look and the records. A person ma
 
 ## Before you change anything shared
 
-In the GIA folder run `./gia status --brief` and `./gia batch status`. Check `./gia doctor` for active jobs, disk, render and listening devices and installed voice tools. The doctor leaves sign-ins alone. Each movie records the tools that made it. A shared change can put unfinished movies out of date. Work between films or tell the owner which films would have to run again.
+In the GIA folder run `./gia status --brief` and `./gia batch status`. If status names several films, repeat `./gia status N --brief` with each number. Check `./gia doctor` for active jobs, disk, render and listening devices and installed voice tools. The doctor leaves sign-ins alone. Each movie records the tools that made it. A shared change can put unfinished movies out of date. Work between films or tell the owner which films would have to run again.
 
 Keep each change in its own local commit. Name the files explicitly. Several people can be using this folder. Leave other work, including the original studio’s history, alone.
 
