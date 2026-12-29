@@ -32,7 +32,7 @@ They are partners, so Gus isn't Marv's boss.
 
 Each episode tells a complete story in 50–60 seconds. A new viewer should be able to follow it.
 
-Start with an immediately intriguing visual or line of dialogue. Establish the absurd premise within the opening seconds. Say the setup out loud in the first lines: who wants what, and what happens if it goes wrong. I get confused when an episode jumps into it with no explanation of what's going on. Give the audience a question they desperately want answered. Keep it moving with new revelations, complications, reversals or visual jokes. Make the gooning humor integral to the situation whenever appropriate. Build toward an unexpected payoff that recontextualizes the opening. Preserve the distinctive personalities, cinematic seriousness and signature humor of Marv and Gus.
+Start with an immediately intriguing line of dialogue. Establish the absurd premise within the opening seconds. Say the setup out loud in the first lines: who wants what, and what happens if it goes wrong. I get confused when an episode jumps into it with no explanation of what's going on. Give the audience a question they desperately want answered. Keep it moving with new revelations, complications, reversals or visual jokes. Make the gooning humor integral to the situation whenever appropriate. Build toward an unexpected payoff that recontextualizes the opening. Preserve the distinctive personalities, cinematic seriousness and signature humor of Marv and Gus.
 
 Build the absurdity through Marv and Gus's back-and-forth. Give them funny exchanges throughout the episode.
 

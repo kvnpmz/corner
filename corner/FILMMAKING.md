@@ -53,7 +53,7 @@ The coupe and Marv's pistol are [ready-made](DIRECTING.md#ready-made-pieces).
 
 ### Openings
 
-There is no opening formula. The first second or two should give a stranger a reason to stay: trouble already under way, a face that wants something, an image that needs explaining, a line, a sound or a silence. Music can start on the first frame. So can a wide shot in which almost nothing moves. Most earlier episodes opened on one raised word followed by two seconds of silence. That is now one choice among many.
+Open with a strong spoken line, as [MASTER.md](MASTER.md) asks. Beyond that there is no formula. The first second or two should give a stranger a reason to stay: trouble already under way, a face that wants something or an image that needs explaining. Music can start on the first frame. So can a wide shot in which almost nothing moves. Most earlier episodes opened on one raised word followed by two seconds of silence. That is now one choice among many.
 
 Look at the first two seconds on their own, at phone size, with and without sound. If you think a viewer would scroll past, change them.
 

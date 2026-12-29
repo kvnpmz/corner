@@ -4,7 +4,7 @@ This is what I, the owner, want above all else. If another guide disagrees with 
 
 ## Really, really want (always)
 
-1. The hook is very important. Really try to find the best one.
+1. The hook is very important. Really try to find the best one. Open with a strong spoken line, and say "goon" in the first exchange.
 2. It's clear from the start what's going on.
 3. Every episode ends on a Marv rhyme that's funny and makes sense. It's the last thing spoken.
 4. Marv is shameless, proud and deadpan. He's casual and cool, never emotional or eager.
@@ -26,3 +26,4 @@ This is what I, the owner, want above all else. If another guide disagrees with 
 14. Use the `corner` CLI.
 15. Use the audio helper, `corner listen`, to check how things sound.
 16. For code, use the strategy pattern and Gherkin.
+17. Keep answers short and in plain English.
