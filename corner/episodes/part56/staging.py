@@ -10,15 +10,17 @@ import apartment as apt, things as prop, blocking as b
 
 def cell(p,f):
     lift=ease(f,645,663)
-    drop=ease(f,668,686)
+    tuck=ease(f,668,680)
+    drop=ease(f,678,686)
     C=p["C"]
     H=p["R"]["head"]
     base=p["H"]+H@[-.113,-.06,.022]
-    mid=p["S"]+C@[-.199,-.043,.36]
-    chest=p["S"]+C@[-.105,-.106,.146]
+    mid=p["S"]+C@[-.122,-.043,.272]
+    # Clear the lip of the pocket before sliding the phone down into it.
+    chest=p["S"]+C@[-.105,-.015-.091*drop,.146]
     # Back of the phone toward the camera at first. Turn its illuminated face out for speaker.
-    origin=mix(mix(base,mid,lift),chest,drop)+C@[-.048*np.sin(np.pi*lift),.037*np.sin(np.pi*drop),0]
-    R=H@ry(-90)@rz(21) if lift==0 else C@ry(-90-90*lift+13*drop)@rz(21*(1-lift))@rx(16*(lift-drop))
+    origin=mix(mix(base,mid,lift),chest,tuck)+C@[-.048*np.sin(np.pi*lift),0,0]
+    R=H@ry(-90)@rz(21) if lift==0 else C@ry(-90-110*ease(f,645,657)+33*tuck)@rz(21*(1-lift))@rx(16*(lift-tuck))
     return origin,R
 
 def holster(p):
@@ -80,14 +82,27 @@ def pose(k,f):
         # Wrap the thumb around the outside edge. Depress the lit speaker, well above End Call.
         grip=ease(f,642,648)
         tap=pulse(f,665,4)
-        screen=hands.spec(o+R@[.086,.049,.012],C@[-.76,-1,.2],R@[-1,-.451,.23],R@[0,.052,-1],"slab")
-        screen["thumb"]=mix(A([-5.,38.,72.]),A([-48.,56.,72.]),tap)
-        screen["oppose"]=-20.+76.54*tap
+        # Swing the elbow out. Keep the thumb joint clear of the near edge.
+        # The forearm crosses his chest side on as the phone goes into the pocket.
+        out=ease(f,647,655)-ease(f,686,700)
+        pole=mix(A([-.76,-1.,.2]),A([-1.,.015-.35*ease(f,676,687),.15]),out)
+        # Slide the fingertips out from behind the glass before reaching down.
+        slide=ease(f,686,690)
+        pole[1]+=.075*(slide-ease(f,690,695))
+        turn=R@ry(-18*slide)@rx(3.36)@ry(8.31)@rz(-21)
+        w=o+R@(A([.111,.021,-.0022])+slide*A([.126,-.039,.066]))
+        screen=hands.spec(w,C@pole,turn@[-1,-.451,.23],turn@[0,.052,-1],"slab")
+        screen["thumb"]=mix(A([-15.18,75.,78.]),A([-70.,48.15,50.52]),tap)
+        screen["oppose"]=-30.51+120.51*tap
         phone=hands.blend(phone,(grip,screen,R@[.042,.00,.003]))
     o,R,w=pistol(p,f)
     right=hands.spec(w,C@[-.62,-1,-.66],R@[1,0,0],R@[0,0,-1],"trigger")
-    grab=ease(f,686,703)
-    right=hands.blend(phone,(grab,right,C@[-.128,.0,.166]))
+    grab=ease(f,690,703)
+    right=hands.blend(phone,(grab,right,C@[-.075,.0,.153]))
+    if 689<f<701:
+        # Roll the palm as he lets go so the wrist stays with the forearm.
+        right["fwd"]=mix(right["fwd"],C@[.45,-.35,.78],ease(f,689,694)-ease(f,695,701))
+        right["palm"]=mix(right["palm"],C@[-.03,1,.15],ease(f,689,694)-ease(f,694,700))
     right=hands.blend(right,(ease(f,1285,1302),hands.spec(p["origin"]+C@[-.302,.009,.115], C@[-.48,-1,-.69],C@[0,-1,.03],C@[1,0,0],"loose"),C@[-.095,0,.093]))
     o,R=can(p,f)
     left=hands.touching("L",o,C@[.73,-1,-.83],R@[-.74,.1,.625],R@[-.05,-1,.05],"hold","pinch")

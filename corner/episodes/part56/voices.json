@@ -203,13 +203,17 @@
       "direction": "Flat correction like a driving instructor",
       "reads": [
         "That was the third floorboard.",
-        "That was the third floor board."
+        "That was the third floor board.",
+        "That was the Third floorboard.",
+        "That was the third Floorboard.",
+        "That was the third floorboard .",
+        "That was the third floor-board."
       ],
-      "pick": 0,
-      "why": "The overlapping copy remains clear at this pace in the mono comparison."
+      "pick": 4,
+      "why": "An even correction with a little more time to finish floorboard before the speaker trails off."
     },
     "twice": {
-      "gap": 10,
+      "at": 925,
       "direction": "A whisper of disbelief with the weight on twice",
       "reads": [
         "I can hear you twice.",
@@ -223,23 +227,31 @@
       "direction": "Courteous interruption",
       "reads": [
         "Hang on, Gus.",
-        "Hang on. Gus."
+        "Hang on. Gus.",
+        "Hang on, gus.",
+        "Hang on Gus.",
+        "Hang on, Gus .",
+        "Hang on gus."
       ],
-      "pick": 0,
-      "why": "The short interruption feels like an ordinary call."
+      "pick": 4,
+      "why": "On and Gus stay in one breath. The end of his name is softer than in take 5."
     },
     "visitor": {
-      "gap": 4,
+      "at": 1038,
       "direction": "Mild inconvenience",
       "reads": [
         "Somebody's at my door.",
-        "Somebody's at my door."
+        "Somebody's at my door.",
+        "Somebody's at my door .",
+        "Somebody’s at my door.",
+        "Somebody's at my Door.",
+        "Somebody's at My door."
       ],
-      "pick": 0,
-      "why": "The knock gets an immediate explanation."
+      "pick": 5,
+      "why": "An unhurried my door with very little rise. He could be at work or on holiday."
     },
     "where": {
-      "gap": 6,
+      "at": 1078,
       "direction": "Barely a question, hushed",
       "reads": [
         "In Lisbon?",
@@ -253,7 +265,9 @@
       "direction": "No hint of irony",
       "reads": [
         "It's a busy hotel.",
-        "It's a busy hotel."
+        "It's a busy hotel.",
+        "It's a Busy hotel.",
+        "It's a busy hotel ."
       ],
       "pick": 0,
       "why": "Short and dry, as if that settles it."
@@ -301,23 +315,29 @@
       "direction": "Low, recalling a stay",
       "reads": [
         "I've gooned in Paris.",
-        "I've gooned in Paris."
+        "I've gooned in Paris.",
+        "I've gooned in paris.",
+        "I've gooned in Paris .",
+        "I've Gooned in Paris."
       ],
-      "pick": 0,
-      "why": "One quiet clause to start the couplet."
+      "pick": 4,
+      "why": "A low, easy start to the rhyme, with less hiss at the end of Paris."
     },
     "rome": {
       "gap": 4,
       "direction": "Answer Paris with Rome, still quiet",
       "reads": [
         "I've gooned in Rome.",
-        "I've gooned in Rome."
+        "I've gooned in Rome.",
+        "I've gooned in rome.",
+        "I've gooned in Rome .",
+        "I've Gooned in Rome."
       ],
-      "pick": 0,
-      "why": "Same cadence as Paris but comes down faster."
+      "pick": 4,
+      "why": "Matches the weight of the Paris line and gives Rome its own beat before the last observation."
     },
     "home": {
-      "gap": 7,
+      "at": 1440,
       "direction": "A satisfied, unhurried review. Settle low on home",
       "reads": [
         "This hotel even smells like home.",

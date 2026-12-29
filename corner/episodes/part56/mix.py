@@ -1,27 +1,28 @@
-"""The call stays narrow. On the creak a second, close Marv arrives through the wood."""
+"""The call stays narrow until the creak. Only the correction comes back on speaker."""
 import numpy as np
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
+from scipy.signal import bilinear, lfilter
 import sound
 from directions import when
 GAIN=.5
 T=2*np.pi
+DOOR={"third","hang","visitor","busy","man","paris","rome","home"}
 
 def phone(x):
     y=sound.filt(x,[408,3650])
     return sound.norm(y+.57*sound.filt(y,[1440,3270]),-15)
 
-def twin(x,delay):
-    solid=sound.norm(sound.filt(x,[94,2950]),-15)
-    small=phone(x)
-    if delay:
-        small=np.pad(small,(delay,0))[:len(x)]
-    return solid+.83*small
+def door(x):
+    # A shallow shelf leaves Marv's chest and the articulation of words intact.
+    corner=T*4500
+    b,a=bilinear([.76,corner],[1,corner],fs=sound.rate)
+    return lfilter(b,a,x)
 
 def process(e,x):
     y=sound.speech(x)
     if e["speaker"]=="M":
-        if e["id"] in ("third","hang","visitor","busy","man","paris","rome","home"):
-            y=twin(y,1872 if e["id"]=="third" else 1060)
+        if e["id"] in DOOR:
+            y=door(y)
         else:
             y=phone(y)
             if e["id"]=="water":
@@ -40,10 +41,19 @@ def levels(e):
                 pan=.075 if e["speaker"]=="M" else -.055,fade=.0018)
 
 def reflection(s,e,x):
+    if e["id"] in DOOR:
+        # Let the onset and tail come through on the phone. Tuck it under the
+        # correction itself and let it finish in the gap before Gus reacts.
+        if e["id"]=="third":
+            delay=.26
+            t=delay+np.arange(len(x))/sound.rate
+            call=sound.norm(phone(x),-31.5)*np.interp(t,[.33,.48,1.025,1.215],[.8,.32,.32,1.])
+            s.add("atmosphere",call,line="third",offset=round(delay*sound.rate),
+                  pan=-.29,db=20*np.log10(np.sqrt(np.mean(call**2))),fade=.004)
+        return
     wall=sound.filt(x,[155,2810])
-    close=e["id"] in ("third","visitor","man","busy","hang","paris","rome","home")
     for offset,pan,db in [(1033,.36,-36),(1931,-.26,-40),(3200,.16,-45)]:
-        s.add("atmosphere",wall,line=e["id"],offset=offset,pan=pan,db=db if close else db-5,fade=.004)
+        s.add("atmosphere",wall,line=e["id"],offset=offset,pan=pan,db=db-5,fade=.004)
 
 def design(s):
     import footsteps

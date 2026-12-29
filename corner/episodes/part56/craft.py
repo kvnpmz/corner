@@ -44,6 +44,15 @@ def check(play):
     o,r=st.cell(p,665)
     thumb=(hands.grip(p,"R",(1,))-o)@r
     assert np.linalg.norm(thumb-[0,.008,-.015])<.012, ("speaker",thumb)
+    # In the insert the cuff must stay side on, with the palm leading the sleeve.
+    for f in range(655,688):
+        p=play.pose("G",f)
+        wrist=p["P"]["wrist.R"]
+        axis=wrist-p["P"]["lowerarm01.R"]
+        lens=play.lenses[f][0]-wrist
+        axis=axis/np.linalg.norm(axis)
+        assert abs(axis@lens)/np.linalg.norm(lens)<.5, ("cuff faces camera",f)
+        assert axis@hands.hand_axes(p,"R")[0]>.4, ("folded phone hand",f)
     # His shooting hand must be off the phone before he touches the gun.
     for f in range(700,1286):
         p=play.pose("G",f)
