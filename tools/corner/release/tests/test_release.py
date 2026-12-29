@@ -200,7 +200,7 @@ class ReleaseTest(unittest.TestCase):
         base = self.root/"episodes/part12"
         movie = (base/"candidate.mp4").read_bytes()
         spare = {f"versions/{self.sha}.mp4": movie, "versions/final.mp4": movie, "work/takes/a.wav": b"a take",
-                 "__pycache__/play.cpython-314.pyc": b"bytecode"}
+                 "work/study/22:28.png": b"a frame named after its time", "__pycache__/play.cpython-314.pyc": b"bytecode"}
         kept = {"versions/cut1.mp4": b"an earlier cut", "checks/study/notes.txt": b"what the audition showed"}
         for name, data in {**spare, **kept}.items():
             (base/name).parent.mkdir(parents=True, exist_ok=True)

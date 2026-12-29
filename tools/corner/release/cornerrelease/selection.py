@@ -172,7 +172,7 @@ def archive(project, destination):
     manifest=durable.verify(layout,project.n,record,layout.next)
     boundary(project,'cleanup',record)
     for f in manifest['discarded']:
-        path=project.output(project.part_rel+'/'+f['path'])
+        path=durable.local(layout.next,f['path'])
         if path.exists():
             if durable.entry(path,'discarded',f['path'])!=f:
                 raise GuardError('changed work file '+f['path'])
