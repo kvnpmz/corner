@@ -19,3 +19,5 @@ I went through all 1,794 decoded frames at small size. I checked the cuts and 12
 The fresh silent reader followed the test and the whole escape, including the napkin and the second wipe, and read the wire as a clue. They saw the raised fork. They did not mention the impact or name both hands at the toast. The body viewer saw no broken bodies in 74 samples. They pointed out Gus’s cocked wrist, a dark hairline in the fork cuff and a notch at the heel of Marv’s phone hand.
 
 In those close-ups I saw Marv’s thumb away from the white case. Separate measurements also found Gus’s thumb clear of the black phone. Both palms held their phones. I repositioned both hands to bring each thumb onto the edge and checked the return with the cloth too. I moved the landing of the white phone a little towards Marv and raised his turn so the cuffs clear one another. I rounded the wrists and extended the ribbing at the bottom of Gus’s shirt to cover the last points of plaid. I kept the brief crescent of shade inside the cuff at the glass. His wrist goes into the sleeve and the tine meets the rim.
+
+## Candidate 33f2e6a96336bfaf487f9ee20c643ad47d13a240629e8389bddd64307f14483b
