@@ -40,22 +40,23 @@ public static class Lettering
 {
     const int Smallest = 8;
     static readonly Lock Sync = new();
-    static readonly Dictionary<(int Size,bool Serif),FilmFont> Faces = [];
+    static readonly Dictionary<(int Size,bool Serif,bool Aileron),FilmFont> Faces = [];
     internal static void Refresh()
     {
         lock (Sync) Faces.Clear();
     }
 
-    public static FilmFont Font(int size, bool serif = false)
+    public static FilmFont Font(int size, bool serif = false, bool aileron = false)
     {
+        Require(!aileron || !serif,"lettering","choose one face");
         Require(size is > 0 and <= 4096,"lettering","choose a size of 1 to 4096 pixels");
         lock (Sync)
         {
-            if (Faces.TryGetValue((size,serif),out var face)) return face;
+            if (Faces.TryGetValue((size,serif,aileron),out var face)) return face;
             if (Faces.Count >= 256) Faces.Remove(Faces.Keys.First());
             string path = serif ? Files.Inside(Program.Home,"library","cast","DejaVuSerif-Bold.ttf")
-                : Files.Inside(Program.Home,"library","fonts","Inter-Bold.ttf");
-            return Faces[(size,serif)] = new FilmFont(path,size);
+                : Files.Inside(Program.Home,"library","fonts",aileron ? "Aileron-Regular.ttf" : "Inter-Bold.ttf");
+            return Faces[(size,serif,aileron)] = new FilmFont(path,size) { Basic = aileron };
         }
     }
 
@@ -97,10 +98,10 @@ public sealed partial class Page
     sealed record LineLayout(string Words,double Left,double Baseline);
     sealed record Layout(double Left,double Top,double Right,double Bottom,FilmFont Font,List<LineLayout> Lines);
 
-    static Layout Measure(string words, int size, bool serif, string anchor)
+    static Layout Measure(string words, int size, bool serif, string anchor, bool aileron = false)
     {
         Require(anchor.Length == 2,words,"choose a two-letter anchor");
-        var font = Lettering.Font(size,serif);
+        var font = Lettering.Font(size,serif,aileron);
         if (!words.Contains('\n'))
         {
             var box = font.Bounds(words,anchor);
@@ -157,17 +158,30 @@ public sealed partial class Page
         return (left-4+box.Left,top-4+box.Top,right-4+box.Left,bottom-4+box.Top);
     }
 
-    /// Reject missing glyphs and clipping before touching any pixels.
-    public double[] Text(string words, double x, double y, string color, int size, double? width = null,
-                         string anchor = "mm", bool serif = false)
+    static void CheckGlyphs(string words,bool serif,bool aileron)
     {
-        var font = Lettering.Font(48,serif);
+        var font = Lettering.Font(48,serif,aileron);
+        if (aileron) return;
         foreach (var glyph in words.EnumerateRunes())
             Require(font.Drawable(glyph),words,$"the font has no '{glyph}', draw it or choose another word");
+    }
+
+    internal static double[] Extent(string words,int size,string anchor,bool serif,bool aileron)
+    {
+        CheckGlyphs(words,serif,aileron);
+        var layout = Measure(words,size,serif,anchor,aileron);
+        return [layout.Left,layout.Top,layout.Right,layout.Bottom,words.Split('\n').Max(layout.Font.Width)];
+    }
+
+    /// Reject missing glyphs and clipping before touching any pixels.
+    public double[] Text(string words, double x, double y, string color, int size, double? width = null,
+                         string anchor = "mm", bool serif = false, bool aileron = false)
+    {
+        CheckGlyphs(words,serif,aileron);
         Layout layout;
         for (;;)
         {
-            layout = Measure(words,size,serif,anchor);
+            layout = Measure(words,size,serif,anchor,aileron);
             double extent = layout.Right-layout.Left;
             if (!width.HasValue || extent <= width) break;
             Require(size > Lettering.Minimum,words,$"does not fit into {width} pixels at any size, shorten it");

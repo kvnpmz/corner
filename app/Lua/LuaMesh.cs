@@ -97,6 +97,29 @@ public sealed partial class LuaSet
         finally { p.Touch = old; }
     }
 
+    /// Shape a garment from elliptical sections in the local frames of its joints.
+    private Vec[][] Hoops(JsonArray profiles, int sides)
+    {
+        Data.Require(profiles.Count >= 2 && sides >= 3,"hoops","use two or more sections and at least three sides");
+        Reserve(6L*profiles.Count*sides);
+        var rings = new Vec[profiles.Count][];
+        for (int j = 0; j < profiles.Count; j++)
+        {
+            var row = profiles[j].Arr();
+            Data.Require(row.Count == 4,"hoops","give the origin, rotation and two radii");
+            Vec origin = Vec.From(row[0]);
+            Mat rotation = Mat.From(row[1]);
+            double w = row[2].Num(), h = row[3].Num();
+            var points = rings[j] = new Vec[sides];
+            for (int i = 0; i < sides; i++)
+            {
+                double a = i*Math.PI*2/sides;
+                points[i] = origin + rotation.TransformRow(new(w*Math.Sin(a),0,h*Math.Cos(a)));
+            }
+        }
+        return rings;
+    }
+
     private JsonNode? Shape(JsonNode?[] a)
     {
         var m = mesh ?? throw new Failure("Draw shapes in a set, prop, details or moving callback");
@@ -164,6 +187,9 @@ public sealed partial class LuaSet
                 m.Rings(rings.Select(Points).ToArray(), Colour(a[2]), Texture(3), N(4, .4), N(5), Tile(6),
                     Tile(7) ?? default, Arg(8)?.Doubles());
                 break;
+            case "hoops":
+                m.Rings(Hoops(a[1].Arr(), Sides(4,20)), Colour(a[2]), Texture(3), N(5,.4), N(6), Tile(7));
+                break;
             case "hang":
                 Reserve(6);
                 Lettering.Hang(m, Texture(1), N(2), N(3), Point(Arg(4)), B(5), N(6));
@@ -183,6 +209,15 @@ public sealed partial class LuaSet
                     samples == null ? null : _ => samples[sample++]);
                 break;
             case "hands": DrawHands(m, a[1].Str(), Lookup(a[2]), Arg(3)?.Str()); break;
+            case "earpiece":
+                Reserve(2048);
+                Tux.Earpiece(m, Lookup(a[1]));
+                break;
+            case "band":
+                Reserve(2048);
+                var actor = Resolve?.Invoke(a[1].Str()) ?? throw new Failure("Choose an actor for the neckband");
+                actor.Band(m);
+                break;
             case "belt":
                 Reserve(1024);
                 Fittings.Belt(m, Lookup(a[1]), a[2].Int(), Point(a[3]), RotationOf(a[4]));

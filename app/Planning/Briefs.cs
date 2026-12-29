@@ -117,10 +117,12 @@ public static class Briefs
         var missing = Mention.Matches(text).Select(m => m.Value).Distinct().Where(name =>
         {
             if (Regex.IsMatch(name,$@"films/{n}(?!\d)")) return false;
-            var path = Regex.IsMatch(name,@"^films/part\d+\.mp4$") ? "masters/"+Path.GetFileName(name) : name;
-            if (Path.Exists(Path.Combine(ctx.Root,path))) return false;
-            return !path.StartsWith("archive/corner/",StringComparison.Ordinal) ||
-                !Path.Exists(Path.Combine(ctx.Settings.Text("paths.archive"),path[15..]));
+            var original = Regex.Match(name,@"^films/part([1-9]\d*)\.mp4$");
+            if (original.Success && int.TryParse(original.Groups[1].Value,out var part))
+                return !File.Exists(Contracts.Master(ctx,part));
+            if (Path.Exists(Path.Combine(ctx.Root,name))) return false;
+            return !name.StartsWith("archive/corner/",StringComparison.Ordinal) ||
+                !Path.Exists(Path.Combine(ctx.Settings.Text("paths.archive"),name[15..]));
         }).Take(4).ToArray();
         if (missing.Length > 0) found.Add("not found on this machine "+string.Join(", ",missing));
         try

@@ -36,6 +36,7 @@ public sealed class Play : IDisposable
             Checks = Lua.Present("checks") ? Lua.Read("checks").Obj() : [];
             Cast = Ensemble.Register(show.Plan.Setup.Actors.Keys(),ctx.Episode!.Value,Checks.O("cast"));
             Staging.Resolve = Actor;
+            foreach (var actor in Cast.Values) Staging.Fit(actor);
             var others = Cast.Keys.Where(k => k != "M" && k != "G");
             artists = new[] { "M","G" }.Concat(others).Index().ToDictionary(k => k.Item,k => k.Index);
             Shots = show.Plan.Board.A("shots").Select(Data.Obj).ToArray();
@@ -65,6 +66,8 @@ public sealed class Play : IDisposable
     public Figure Actor(string key) => Cast.TryGetValue(key,out var actor) ? actor :
         throw new Failure($"{key}: name an actor in the scene");
 
+    internal int Artist(string key) => artists[key];
+
     public string Place(int frame) => Staging.Single ? "" : Cut[frame].S("set");
 
     public Pose Pose(string key, int frame) => Staging.Pose(key,frame);
@@ -82,7 +85,8 @@ public sealed class Play : IDisposable
     public Dictionary<string,float[]> Build(string name)
     {
         Require(Sets.Contains(name),name,"choose a set in the edit");
-        return Studio.Plain(Staging.Build(name),30);
+        var set = Staging.Build(name);
+        return Staging.Plain ? Studio.Plain(set,30) : set.Pack();
     }
 
     static ContactShadow Shadow(JsonNode? node)
@@ -105,7 +109,7 @@ public sealed class Play : IDisposable
         foreach (var actor in Cut[frame].A("visible").Strings())
         {
             var (p,m) = Person(actor,frame);
-            layers.Add(new(m.Pack(),Cast[actor].Bind,new()
+            layers.Add(new(Printed.Pack(Cast[actor],p,m),Cast[actor].Bind,new()
             {
                 ["cabin"] = 2, ["artist"] = artists[actor], ["anchor"] = p.S, ["speech"] = p.Talk
             }));
@@ -114,14 +118,21 @@ public sealed class Play : IDisposable
         var props = new Mesh();
         Staging.DrawProps(props,frame);
         Staging.Moving(props,frame);
-        var moving = Studio.Plain(props,31);
-        if (moving.Count != 0) layers.Add(new(moving,Uniforms:new() { ["cabin"] = 0 }));
+        var moving = Staging.Plain ? Studio.Plain(props,31) : props.Pack();
+        var values = Staging.Values(frame);
+        if (!Staging.PropsFirst && moving.Count != 0) layers.Add(new(moving,Uniforms:new() { ["cabin"] = 0 }));
         var shades = Studio.Shades(spots);
-        layers[0] = new(Uniforms:new()
+        var uniforms = new Dictionary<string,object> { ["cabin"] = 0 };
+        if (Staging.Shadows || spots.Count > 0)
         {
-            ["cabin"] = 0, ["shadeCount"] = shades.Count, ["shadeAt"] = shades.At, ["shadeShape"] = shades.Shape
-        });
-        return new(frame,Place(frame),Show.Cameras[frame],layers.ToArray(),Staging.Car(frame),Staging.Values(frame));
+            uniforms["shadeCount"] = shades.Count;
+            uniforms["shadeAt"] = shades.At;
+            uniforms["shadeShape"] = shades.Shape;
+        }
+        if (Staging.PropsFirst)
+            foreach (var (name,value) in values) uniforms[name] = Renderer.Uniform(value);
+        layers[0] = new(Staging.PropsFirst ? moving : null, Uniforms:uniforms);
+        return new(frame,Place(frame),Show.Cameras[frame],layers.ToArray(),Staging.Car(frame),values);
     }
 
     /// Measure the live geometry without creating a window or touching the saved cut.
@@ -129,8 +140,14 @@ public sealed class Play : IDisposable
     {
         using var play = new Play(ctx,Directed.Compile(ctx,false));
         var picture = play.Prepare(frame);
-        var layers = picture.Layers.Select((v,i) => i == 0 ? play.Build(picture.Set) : v.Mesh!)
-            .Select(group => group.ToDictionary(t => t.Key,t => t.Value.Length/Packed.Stride)).ToArray();
+        var layers = picture.Layers.Select((v,i) =>
+        {
+            var source = i == 0 ? play.Build(picture.Set) : v.Mesh!;
+            var counts = source.ToDictionary(t => t.Key,t => t.Value.Length/Packed.Stride);
+            if (i == 0 && v.Mesh != null)
+                foreach (var (name,data) in v.Mesh) counts[name] = counts.GetValueOrDefault(name)+data.Length/Packed.Stride;
+            return counts;
+        }).ToArray();
         int vertices = layers.Sum(x => x.Values.Sum());
         var result = new Result().Note($"Frame {frame} • {play.Cut[frame].S("id")} • {layers.Length} layers • {vertices:N0} vertices");
         result.Data["geometry"] = new { frame, shot = play.Cut[frame].S("id"), set = picture.Set, vertices, layers, car = picture.Car };

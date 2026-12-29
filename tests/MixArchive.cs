@@ -59,7 +59,7 @@ public sealed class MixArchive
         return inputs.O("checks");
     }
 
-    static (double Correlation, double Level, double Maximum) Difference(float[] x, float[] y)
+    internal static (double Correlation, double Level, double Maximum) Difference(float[] x, float[] y)
     {
         Assert.Equal(x.Length, y.Length);
         double xx = 0, yy = 0, xy = 0, sumX = 0, sumY = 0, peak = 0;

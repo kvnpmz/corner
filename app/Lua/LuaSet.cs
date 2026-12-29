@@ -25,6 +25,8 @@ public sealed partial class LuaSet
     public bool Single { get; }
     public bool Street { get; }
     public bool Shadows { get; } = true;
+    public bool PropsFirst { get; }
+    public bool Plain { get; } = true;
     public string? Paint { get; }
     public string[] Painters { get; } = [];
 
@@ -51,6 +53,7 @@ public sealed partial class LuaSet
            .Bind("mesh", Shape)
            .Bind("check.geometry", CheckGeometry)
            .Bind("check.lens", CheckLens)
+           .Bind("portrait", Portrait)
            .Bind("page", Letter);
         present = lua.Present("set");
         if (!present) return;
@@ -59,6 +62,8 @@ public sealed partial class LuaSet
         HasCar = settings.B("car");
         Shadows = settings.B("shadows");
         Single = settings.B("single");
+        PropsFirst = settings.B("props_first");
+        Plain = settings.B("plain");
         Street = settings.B("street");
         Paint = settings["paint"]?.Str();
         if (Paint is not null && (!Paint.EndsWith(".glsl", StringComparison.Ordinal) ||
@@ -81,7 +86,7 @@ public sealed partial class LuaSet
         try
         {
             var result = action();
-            if (placements.Count != 0 || parts.Count != 0) throw new Failure("Unfinished placement or prop");
+            if (placements.Count != 0 || parts.Count != 0 || sitting != null) throw new Failure("Unfinished placement, portrait or prop");
             return result;
         }
         finally
@@ -91,6 +96,9 @@ public sealed partial class LuaSet
             poses.Clear();
             pages.Clear();
             images.Clear();
+            photos.Clear();
+            sitting = null;
+            shoot = null;
             pixels = vertices = 0;
             mesh = null;
             active = false;
@@ -105,6 +113,14 @@ public sealed partial class LuaSet
         Work(null, () => Accept(lua.Call(Drawing, "prepare", key, frame).Obj()));
 
     public static JsonObject Fields(Pose p) => p.Items;
+
+    /// A film can dress a fitted actor itself while retaining the face and hand rig.
+    public void Fit(Figure figure)
+    {
+        if (!figure.Design.CustomDress) return;
+        Data.Require(lua.Has("set", "dress"), figure.Key, "define set.dress for this costume");
+        figure.DressOverride = (m,p) => Work(m, () => lua.Call(Drawing, "dress", figure.Key, Register(p)));
+    }
 
     public void Details(string key, Mesh m, Pose p)
     {
@@ -136,8 +152,9 @@ public sealed partial class LuaSet
         return m;
     }
 
-    public Dictionary<string, PaintMap> Maps() => !maps ? [] : Work(null, () =>
+    public Dictionary<string, PaintMap> Maps(Photographer? photographer = null) => !maps ? [] : Work(null, () =>
     {
+        shoot = photographer;
         var result = new Dictionary<string, PaintMap>(StringComparer.Ordinal);
         foreach (var (name, id) in lua.Call("set", "maps").Obj())
             result[name] = images.TryGetValue(id.Int(), out var image) ? image : throw new Failure($"Finish {name} with :grain or :image");

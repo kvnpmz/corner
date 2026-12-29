@@ -97,6 +97,20 @@ public sealed class PlanningTests
     }
 
     [Fact]
+    public void HistoricalReferencesResolveWithoutCopyingTheMovieIntoTheNewSeries()
+    {
+        using var project=new PlanningProject();
+        Files.Write(project.Ctx.PathTo("gia.toml"),$"[paths]\ncorner = \"{project.Root}/earlier\"\n");
+        var ctx=new Context(Program.Home,["--project",project.Root]);
+        var text=Briefs.Compose(ctx,31,"Cues",PlanningProject.Story+"Watch films/part19.mp4, 0 to 2 seconds.");
+        Assert.Contains(Briefs.Cautions(ctx,31,text),line=>line.Contains("films/part19.mp4"));
+        Files.Write(ctx.PathTo("earlier/films/part19.mp4"),"A local reference");
+        Assert.Empty(Briefs.Cautions(ctx,31,text));
+        Files.Write(ctx.PathTo("masters/part19.md"),"A later local card");
+        Assert.Contains(Briefs.Cautions(ctx,31,text),line=>line.Contains("films/part19.mp4"));
+    }
+
+    [Fact]
     public void TemplateRoundTripFitsTheBudget()
     {
         var ctx = new Context(Program.Home,[]);

@@ -78,14 +78,14 @@ public sealed partial class Page
         var border = outline == null ? null : Ink(outline);
         int diameter = Math.Clamp((int)Math.Round(2*radius),0,Math.Min(r-l,b-t));
         int[] outer = Edges(diameter,diameter,false);
-        int innerSize = Math.Max(0,diameter-2*width);
-        int[] inner = Edges(innerSize,innerSize,false);
+        int innerSize = width > 0 && width <= diameter/2+1 ? diameter-2*(width-1) : 0;
+        int[] inner = Edges(innerSize,innerSize,true);
         for (int y = Math.Max(0,t); y <= Math.Min(b,Height-1); y++)
         {
             int row = Math.Min(y-t,b-y);
             int gap = row*2 >= diameter ? 0 : (diameter-outer[(diameter-2*row)/2])/2;
-            int edge = row*2 >= diameter ? width : row < width ? r-l+1 :
-                width+(innerSize-inner[(diameter-2*row)/2])/2;
+            int edge = width <= 0 ? 0 : row*2 >= diameter ? width : row < width ? r-l+1 :
+                (diameter-inner[(diameter-2*row)/2])/2+1;
             for (int x = Math.Max(0,l+gap); x <= Math.Min(r-gap,Width-1); x++)
             {
                 bool rim = row < width || Math.Min(x-l,r-x) < edge;
@@ -262,6 +262,28 @@ public sealed partial class Page
             result[i] = (start,weights);
         }
         return result;
+    }
+
+    /// Vary the brightness independently at each pixel using the same stream that drew the surface.
+    public PaintMap Noise(Rng rng,double amount,bool clip=true)
+    {
+        Require(double.IsFinite(amount) && amount >= 0,"noise","use a finite nonnegative deviation");
+        var data = new float[pixels.Length];
+        var samples = new List<(int,float,byte)>();
+        for (int i=0;i<pixels.Length;i+=3)
+        {
+            double tooth = rng.Normal(1,amount);
+            if (!double.IsFinite(tooth) || !clip && !float.IsFinite((float)tooth)) throw new Failure("Use a smaller noise deviation for this map");
+            for (int c=0;c<3;c++)
+            {
+                double value = pixels[i+c]/255d*tooth;
+                if (clip) value = Math.Clamp(value,0,1);
+                data[i+c] = (float)value;
+                byte pixel = Art.Pixel(value);
+                if (pixel != Art.Pixel(data[i+c])) samples.Add((i+c,data[i+c],pixel));
+            }
+        }
+        return new(Width,Height,data) { Rounding = [..samples] };
     }
 
     /// Give the page fine grain and a faint bicubic wash.

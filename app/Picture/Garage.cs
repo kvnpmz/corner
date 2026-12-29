@@ -7,7 +7,7 @@ public sealed class Garage(Look look) : IDisposable
 {
     static readonly HashSet<string> Panes = PinkCoupe.Parts.Where(k => k.StartsWith("glass_",StringComparison.Ordinal)).ToHashSet();
     static readonly HashSet<string> Others = PinkCoupe.Parts.Except(Panes).ToHashSet();
-    sealed record Key(Controls Controls, Vec At, Mat Turn, string Omit, bool Glass);
+    sealed record Key(Controls Controls, Vec At, Mat Turn, string Omit, bool Glass, bool Opaque);
     Key? key;
     Look.Geometry? body;
     Look.Geometry? windows;
@@ -19,18 +19,19 @@ public sealed class Garage(Look look) : IDisposable
         position = row["pos"] is JsonArray point ? Vec.From(point) : Vec.Zero;
         var turn = row["rot"] == null ? Mat.Identity : Mat.From(row["rot"]);
         var omit = row.A("omit").Strings().Order().ToArray();
-        double glass = row["glass"] switch
+        bool opaque = row["glass"]?.IsString() == true && row.S("glass") == "opaque";
+        double glass = opaque ? 0 : row["glass"] switch
         {
             null => .84, var item when item.IsNumber() => item.Num(), var flag => flag.Bool() ? 1 : 0
         };
         double shadow = row.N("shadow",.74);
-        var next = new Key(controls,position,turn,string.Join('\n',omit),glass != 0);
+        var next = new Key(controls,position,turn,string.Join('\n',omit),glass != 0,opaque);
         if (next != key)
         {
             Dispose();
             Look.Geometry Upload(IEnumerable<string> hidden) => look.Upload(PinkCoupe.Layers(controls,"",position,turn,
                 omit:hidden.Union(omit))[0].Mesh!);
-            body = Upload(Panes);
+            body = Upload(opaque ? [] : Panes);
             if (glass != 0) windows = Upload(Others);
             key = next;
         }

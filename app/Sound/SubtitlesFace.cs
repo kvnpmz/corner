@@ -72,6 +72,7 @@ public sealed unsafe partial class FilmFont : IDisposable
     nint library, face, stroker;
 
     public int PixelSize { get; }
+    internal bool Basic { get; init; }
 
     public FilmFont(string path, int size)
     {
@@ -103,6 +104,15 @@ public sealed unsafe partial class FilmFont : IDisposable
         ObjectDisposedException.ThrowIf(face == 0, this);
         if (text.Length == 0) return ([], 0);
         if (layout.TryGetValue(text, out var saved)) return saved;
+        if (Basic)
+        {
+            var letters = text.EnumerateRunes().Select(letter => new Glyph
+            {
+                Index = FT_Get_Char_Index(face, (nuint)letter.Value), AdvanceX = LabelAdvance(letter) << 6
+            }).ToArray();
+            if (layout.Count >= 4096) layout.Clear();
+            return layout[text] = (letters, letters.Sum(g => (long)g.AdvanceX) / 64d);
+        }
         nint line = raqm_create();
         if (line == 0) throw new Failure("Cannot initialise Raqm");
         try

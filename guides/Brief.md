@@ -24,10 +24,10 @@
 
 ## How to work
 
-The interview is over. Work on your own until there is a checked review movie at full quality, then stop and wait for the owner.
+The interview is over. Read `guides/MASTER.md`, `guides/CONTRACT.md` and `guides/FILMMAKING.md`. Use `gia help directing` and `gia help helpers`. Claim it with `gia fork {{N}}` and work only in `films/{{N}}/`. Test the riskiest moments first. Make an early cut with sound.
 
-1. From the project root read `guides/MASTER.md` first, then `guides/CONTRACT.md` and `guides/FILMMAKING.md`. Use `gia help directing` for individual sections and `gia help helpers` for staging calls.
-2. Claim it with `gia fork {{N}}` and work only in `films/{{N}}/`. Let short commands finish in one call. For builds use a long tool wait (240000 ms where supported) or `--detach` for independent work. Rejoin on `RESULT running`. After a break use `gia status {{N}} --resume --brief`, dropping `--brief` for the timeline.
-3. Test what is under Unresolved first. Then get to an early cut of the whole film, with sound, as soon as you can.
-4. Keep everything under Fixed as it is. The lines there are exact. Every other line is a draft. Without asking, refine dialogue, improve jokes and punchlines, adjust delivery and trim or extend so the film runs a natural 50 to 60 seconds and is funnier. Keep the premise, characters and agreed direction. Ask the owner before a substantial departure. Everything under Flexible is yours to decide. The owner's latest message replaces whatever it disagrees with, including this brief.
-5. Give the owner the review movie, its full SHA-256, its running time, what you changed and what you could not judge. Then stop. Only the owner's explicit approval of that exact SHA-256 allows a release.
+Keep the premise, characters, owner's decisions and each line under Fixed. Refine the other lines, timing, jokes and performances for a natural 50 to 60 seconds. Flexible is yours. Ask before a substantial departure. The owner's latest message takes priority.
+
+Wait for builds or use `--detach`. Rejoin a running job by repeating its command. Resume with `gia status {{N}} --resume`.
+
+Show the owner the checked review movie at full quality, its full SHA-256, running time, changes and anything you could not judge. Stop. Release only after the owner explicitly approves that exact SHA-256.

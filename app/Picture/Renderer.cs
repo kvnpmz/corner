@@ -50,7 +50,7 @@ public sealed class Renderer : IDisposable
             scope.Maps(MarvPistol.Maps());
             if (set.Street) scope.Maps(StreetLife.Maps());
             Times["library"] = clock.Elapsed.TotalSeconds;
-            scope.Maps(set.Maps());
+            scope.Maps(set.Maps(Portrait));
             Times["signs"] = clock.Elapsed.TotalSeconds;
             Setup = clock.Elapsed.TotalSeconds;
         }
@@ -61,6 +61,26 @@ public sealed class Renderer : IDisposable
         }
     }
 
+    RawMap Portrait(Figure actor,Pose p,Mesh m,CameraRow lens,Vec clear,int size)
+    {
+        var (light,_) = Studio.Lit("day",play.Lights);
+        var shades = Studio.Shades([]);
+        light["shadeCount"] = shades.Count;
+        light["shadeAt"] = shades.At;
+        light["shadeShape"] = shades.Shape;
+        light["time"] = 0d;
+        light["carAt"] = (0d,0d,0d,0d);
+        light["carTurn"] = (0d,1d);
+        var layer = new Layer(Printed.Pack(actor,p,m),actor.Bind,new()
+        {
+            ["cabin"] = 2, ["artist"] = play.Artist(actor.Key), ["anchor"] = p.S, ["speech"] = 0d
+        });
+        scope.Render([new(layer)],lens,light,clear);
+        int edge = Math.Min(Width,Height);
+        var square = Sheets.Crop(scope.Read(),Width,Height,((Width-edge)/2,(Height-edge)/2,edge,edge));
+        return new(size,size,Sheets.Resize(square,edge,edge,size,size));
+    }
+
     Room Build(string name)
     {
         if (rooms.TryGetValue(name,out var room)) return room;
@@ -69,7 +89,7 @@ public sealed class Renderer : IDisposable
         return rooms[name] = new(geometry,light,sky);
     }
 
-    static object Uniform(JsonNode? value) => value switch
+    internal static object Uniform(JsonNode? value) => value switch
     {
         JsonArray a when a.All(x => x is JsonArray) => a.Select(x => x.Doubles()).ToArray(),
         JsonArray a => a.Doubles(),
@@ -88,18 +108,19 @@ public sealed class Renderer : IDisposable
         foreach (var (name,value) in picture.Values) common[name] = Uniform(value);
         var layers = new List<Look.Draw> { new(picture.Layers[0],room.Geometry) };
         for (int i = 1; i < picture.Layers.Length; i++) layers.Add(new(picture.Layers[i]));
+        Vec sky = picture.Car?["sky"] is JsonArray colour ? Vec.From(colour) : room.Sky;
         if (picture.Car != null && garage != null)
         {
             var (body,panes) = garage.Park(picture.Car,common);
             layers.Add(body);
             if (panes != null && garage.InSight(picture.Camera))
             {
-                scope.Render(layers,picture.Camera,common,room.Sky);
+                scope.Render(layers,picture.Camera,common,sky);
                 scope.SaveCabin();
                 layers.Add(panes);
             }
         }
-        scope.Render(layers,picture.Camera,common,room.Sky);
+        scope.Render(layers,picture.Camera,common,sky);
     }
 
     public byte[] Render(PictureFrame picture)

@@ -33,8 +33,9 @@ public static partial class Shirts
         if (!double.IsFinite(width) || width <= 0 || !double.IsFinite(offset))
             throw new Failure("Choose a positive shirt width and finite offset.");
         var layers = new Dictionary<string, float[]>(packed);
-        if (!layers.Remove(key + "front", out var front)) throw new Failure($"{key}: no jacket front to print");
+        if (!layers.TryGetValue(key + "front", out var front)) throw new Failure($"{key}: no jacket front to print");
         layers["jersey" + key] = Print(front, p, width, offset, -23);
+        layers.Remove(key + "front");
         return layers;
     }
 

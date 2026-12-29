@@ -19,8 +19,8 @@ public static partial class Ensemble
             if (!Regex.IsMatch(key, @"\A[A-Za-z_][A-Za-z_0-9-]*\z", RegexOptions.CultureInvariant))
                 throw new Failure($"{key}: give this character an identifier");
             var item = custom?[key];
-            string? adapter = item is JsonObject arg ? arg.S("adapter") : item?.Str();
-            if (!result.TryAdd(key, Figure.Create(key, part, adapter))) throw new Failure($"{key}: duplicate character");
+            string? adapter = item is JsonObject arg ? arg["adapter"]?.Str() : item?.Str();
+            if (!result.TryAdd(key, Figure.Create(key, part, adapter, item as JsonObject))) throw new Failure($"{key}: duplicate character");
         }
         return result;
     }
@@ -28,6 +28,11 @@ public static partial class Ensemble
 
 public sealed record FigureDesign
 {
+    public int? Seed { get; init; }
+    public Vec? LocksTint { get; init; }
+    public string? Cloth { get; init; }
+    public double[]? Print { get; init; }
+    public bool CustomDress { get; init; }
     public string Head { get; init; } = "renzo.npz";
     public string? Rest { get; init; }
     public int Face { get; init; } = 1;
@@ -60,6 +65,39 @@ public sealed record FigureDesign
     public double Lean { get; init; } = 1;
     public Vec CrownCentre { get; init; } = (-3, 93, -6);
     public Mat CrownTilt { get; init; } = Rz(-9) * Rx(-7);
+
+    internal FigureDesign FitFor(string key, JsonObject fit)
+    {
+        Data.Fields(fit, "adapter seed band cuffs hand tie ring crown locks_tint cloth print dress", key);
+        string? Choice(string field, string? original)
+        {
+            if (!fit.TryGetPropertyValue(field, out var node)) return original;
+            if (node == null || !node.IsString() && !node.Bool()) return null;
+            return node.Str();
+        }
+        string Colour(string value)
+        {
+            Data.Require(Regex.IsMatch(value, @"\A[A-Fa-f0-9]{6}\z"), key, "supply six hex digits for a colour");
+            return value;
+        }
+        int? seed = fit["seed"]?.Int();
+        Data.Require(seed == null || seed is >= 0 and <= int.MaxValue-100, key, "use a nonnegative seed");
+        string? tie = Choice("tie", Tie), cuffs = Choice("cuffs", Cuffs), cloth = fit["cloth"]?.Str();
+        Data.Require(tie is null or "tie" or "bow", key, "choose tie, bow or false");
+        Data.Require(cloth == null || cloth.Length is > 0 and <= 256, key, "give the cloth a short texture name");
+        Vec? tint = fit["locks_tint"] == null ? null : Vec.From(fit["locks_tint"]);
+        if (tint is Vec t)
+            Data.Require(t.X is >= 0 and <= 100 && t.Y is >= 0 and <= 100 && t.Z is >= 0 and <= 100,
+                key, "use a nonnegative RGB multiplier for the locks");
+        double[]? print = fit["print"]?.Doubles();
+        Data.Require(print == null || print is [>0, _], key, "give a print width and offset");
+        return this with
+        {
+            Seed = seed, Band = Colour(fit.S("band", Band)), Cuffs = cuffs == null ? null : Colour(cuffs),
+            Hand = Colour(fit.S("hand", Hand)), Tie = tie, Ring = fit.B("ring", Ring), Crown = fit.B("crown", Crown),
+            Cloth = cloth, Print = print, LocksTint = tint, CustomDress = fit.B("dress")
+        };
+    }
 
     internal static FigureDesign Series(string key, string adapter)
     {
@@ -110,7 +148,7 @@ public sealed partial class Figure
     readonly Rigid upper, tongue, band;
     readonly Npz pattern;
 
-    public static Figure Create(string key, int part = 56, string? adapter = null)
+    public static Figure Create(string key, int part = 56, string? adapter = null, JsonObject? fit = null)
     {
         adapter ??= key switch
         {
@@ -123,6 +161,7 @@ public sealed partial class Figure
         if (adapter is not ("marv" or "gus" or "shirt" or "women" or "tux" or "formal" or "bare" or "study"))
             throw new Failure($"{key}: unknown cast adapter {adapter}");
         var design = adapter == "study" ? new FigureDesign() : FigureDesign.Series(key, adapter);
+        if (fit != null) design = design.FitFor(key, fit);
         return new(key, design, adapter);
     }
 
@@ -135,7 +174,7 @@ public sealed partial class Figure
         Bind = new()
         {
             ["portrait"] = design.Face == 11 ? key + "paint" : "paint",
-            ["cloth"] = design.LegsMap, ["skin"] = design.SkinMap, ["key"] = adapter == "study" ? "flat" : key + "key"
+            ["cloth"] = design.Cloth ?? design.LegsMap, ["skin"] = design.SkinMap, ["key"] = adapter == "study" ? "flat" : key + "key"
         };
         Npz Read(string name) => new(Path.Combine(folder, name));
         var face = Read(design.Head);
@@ -184,6 +223,8 @@ public sealed partial class Figure
     }
 
     public void Hair(Mesh m, double t) => hair.Draw(m, t);
+
+    public void Band(Mesh m) => band.Draw(m);
 
     internal static void Surface(Mesh m, Vec[] points, int cols, UV[] uv, Paint colour, string tex,
         double tag = 0, double smooth = .48)

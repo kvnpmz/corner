@@ -19,7 +19,7 @@ function mesh:part(name, draw)
     if not ok then error(message, 0) end
 end
 
-for _, name in ipairs{"box", "ball", "tube", "quad", "lathe", "rings", "hang", "pistol", "coupe", "ticket", "wipers", "vehicle"} do
+for _, name in ipairs{"box", "ball", "tube", "quad", "lathe", "rings", "hang", "pistol", "coupe", "ticket", "wipers", "vehicle", "band", "hoops"} do
     mesh[name] = function(_, ...) return gia("mesh", name, ...) end
 end
 
@@ -62,6 +62,11 @@ function mesh:hands(key, p, side)
     gia("mesh", "hands", key, p.id, side)
 end
 
+--- Fit the small earpiece without adding a coil.
+function mesh:earpiece(p)
+    gia("mesh", "earpiece", p.id)
+end
+
 --- Lay the seat belt over a dressed coat.
 function mesh:belt(p, side, pos, rot)
     gia("mesh", "belt", p.id, side, pos, rot)
@@ -69,8 +74,11 @@ end
 
 local function page(id)
     local sheet = {}
-    for _, name in ipairs{"rectangle", "rounded_rectangle", "ellipse", "line", "polygon", "arc", "fit", "text", "status", "grain", "image"} do
+    for _, name in ipairs{"rectangle", "rounded_rectangle", "ellipse", "line", "polygon", "arc", "fit", "text", "measure", "status", "grain", "image", "paste"} do
         sheet[name] = function(_, ...) return gia("page", name, id, ...) end
+    end
+    function sheet:noise(stream, amount, clip)
+        return gia("page", "noise", id, stream.id, amount, clip)
     end
     return sheet
 end
@@ -82,6 +90,12 @@ end
 
 function d.sign(words, width, height, paper, color, border, serif)
     return page(gia("page", "sign", words, width, height, paper, color, border, serif))
+end
+
+--- Photograph a posed actor for a sign, cover or screen.
+function d.portrait(key, p, eye, aim, fov, clear, size)
+    if gia("portrait", "start", key, p.id) then require("set").dress(key, mesh, p) end
+    return gia("portrait", "finish", eye, aim, fov, clear, size)
 end
 
 local function fitted(p)
@@ -200,6 +214,10 @@ function d.details(key, p)
     require("set").details(key, mesh, fitted(p))
 end
 
+function d.dress(key, p)
+    require("set").dress(key, mesh, fitted(p))
+end
+
 function d.prop(name, frame)
     local props = require("set").props
     if props[name] then return props[name](mesh, frame) end
@@ -249,6 +267,7 @@ function d.settings()
         end
     end
     return {painters=painters, street=scene.street or false, paint=scene.paint, shadows=scene.shadows ~= false, car=not not scene.car,
+        props_first=not not scene.props_first, plain=scene.plain ~= false,
         moving=not not (scene.moving or scene.move), single=type(scene.sets) == "function"}
 end
 

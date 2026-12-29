@@ -90,7 +90,7 @@ public class GeometryArchive
     [ArchiveFact]
     public void WholePreparedLayersIncludingActingAndMovingProps()
     {
-        int[] films = [56];
+        int[] films = [31,47,53,56];
         foreach (int part in films) CheckLayers(part);
     }
 

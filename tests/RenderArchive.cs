@@ -8,7 +8,7 @@ public sealed class RenderArchive(ITestOutputHelper output)
     [ArchiveFact]
     public void PicturesBeforeEncoding()
     {
-        foreach (int part in new[] { 56 })
+        foreach (int part in new[] { 31,47,53,56 })
         {
             var ctx = new Context(Program.Home,[]) { Episode = part };
             string source = ctx.PathTo(".golden","Prepare",part.ToString());
@@ -40,6 +40,11 @@ public sealed class RenderArchive(ITestOutputHelper output)
                         maximum = Math.Max(maximum,d);
                     }
                     double mean = (double)sum/rgb.Length;
+                    if (count!=0 && Environment.GetEnvironmentVariable("GIA_KEEP_SAMPLES")=="1")
+                    {
+                        var dir=Directory.CreateDirectory(Files.Inside(source,$"gia-{width}-{samples}")).FullName;
+                        File.WriteAllBytes(Files.Inside(dir,$"{frame}.rgb"),rgb);
+                    }
                     changed += count;
                     peak = Math.Max(peak,mean);
                     table.AppendLine(FormattableString.Invariant($"{frame}\t{shot}\t{mean:G10}\t{maximum}\t{count}\t{sum}"));

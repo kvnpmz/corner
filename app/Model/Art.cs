@@ -26,6 +26,9 @@ public static class Art
         return new(info.Width,info.Height,rgb);
     }
 
+    internal static byte Pixel(float value) => (byte)(Math.Clamp(value*.5f,0,1)*255f+.5f);
+    internal static byte Pixel(double value) => (byte)(Math.Clamp(value*.5,0,1)*255+.5);
+
     /// Reverse rows and halve the values for the shader which doubles them at lookup.
     public static byte[] Pixels(PaintMap image)
     {
@@ -34,8 +37,10 @@ public static class Art
         for (int y = 0; y < image.Height; y++)
         {
             int start = (image.Height-y-1)*n;
-            for (int i = 0; i < n; i++) bytes[y*n+i] = (byte)(Math.Clamp(image.Data[start+i]*.5f,0,1)*255f+.5f);
+            for (int i = 0; i < n; i++) bytes[y*n+i] = Pixel(image.Data[start+i]);
         }
+        foreach (var (index,value,pixel) in image.Rounding)
+            if (image.Data[index] == value) bytes[(image.Height-1-index/n)*n+index%n] = pixel;
         return bytes;
     }
 

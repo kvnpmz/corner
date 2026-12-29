@@ -27,7 +27,7 @@ public static partial class Ensemble
             string key = actor.Key;
             bool women = actor.Design.Dress;
             bool gus = !women && actor.Design.Face == 11;
-            int seed = key switch { "M" => 1501, "G" => 1502, "C" => 1603, _ => 1604 };
+            int seed = actor.Design.Seed ?? key switch { "M" => 1501, "G" => 1502, "C" => 1603, _ => 1604 };
             var look = actor.Adapter switch
             {
                 "tux" => Formal.Tuxedo,
@@ -45,10 +45,20 @@ public static partial class Ensemble
                 library[key + "head"] = Gus.HeadMap(new Rng(seed + (gus ? 100 : 0)));
                 var locks = Gus.Locks(paint);
                 if (women) locks *= key == "C" ? new Vec(.48,.26,.26) : new Vec(.18,.14,.22);
+                if (actor.Design.LocksTint is Vec tint)
+                {
+                    var colour = locks.Data;
+                    for (int i = 0; i < colour.Length; i += 3)
+                    {
+                        double tone = (colour[i] + (double)colour[i+1] + colour[i+2])/3;
+                        for (int c = 0; c < 3; c++) colour[i+c] = (float)(tone*tint[c]);
+                    }
+                }
                 library[key + "locks"] = locks;
             }
             plain["eye" + key] = SeriesEyes.Eyes(women ? "D" : gus ? "G" : "M");
             if (actor.Design.Shirt) plain[key + "front"] = Shirts.Artwork(key);
+            Printed.Maps(actor, library, plain);
         }
         return new(library, plain);
     }
@@ -79,8 +89,11 @@ public static partial class Ensemble
             }
             lastAssets = assets;
             if (!reuse || Kept.Fresh || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GIA_REPAINT"))) return Paint(actors);
-            string cast = Files.Digest(string.Join("\n", actors.Select(f =>
-                $"{f.Key}\0{f.Adapter}\0{f.Design.Face}\0{f.Design.Dress}\0{f.Design.Shirt}")));
+            string cast = Files.Digest(Data.Array(actors.Select(f => new
+            {
+                f.Key, f.Adapter, f.Design.Face, f.Design.Dress, f.Design.Shirt, f.Design.Seed, f.Design.Print,
+                f.Design.Cloth, locks = f.Design.LocksTint?.ToJson()
+            })).ToJsonString());
             string stamp = Files.Digest(assets + cast + typeof(Figure).Module.ModuleVersionId.ToString("N"));
             var path = Files.Inside(Program.Home, ".build", "cache", "cast", cast + ".maps");
             return MaterialCache.Get(path, stamp, () => Paint(actors));

@@ -44,8 +44,7 @@ public static partial class Suit
         for (int i = 0; i < values.Length; i++)
         {
             int j = i * 3;
-            values[i] = MathF.FusedMultiplyAdd(map.Data[j + 2], .114f,
-                MathF.FusedMultiplyAdd(map.Data[j], .299f, map.Data[j + 1] * .587f));
+            values[i] = map.Data[j] * .299f + map.Data[j + 1] * .587f + map.Data[j + 2] * .114f;
         }
         return values;
     }
