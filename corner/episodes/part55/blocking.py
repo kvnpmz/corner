@@ -12,7 +12,8 @@ def inputs():
 
 def prop(name,f):
     if name=='bucket':
-        if f<504:return A([.37,.836,.69]),ry(0)
+        # Hold the handles out from the shirt as Gus leans to inspect the belt.
+        if f<504:return A([.369,.836,.765-.043*e(f,60,97)]),ry(0)
         v=e(f,509,548)
         return mix([.429,.94,.166],[.442,.826,-.152],v)+[0,.047*np.sin(np.pi*v),0],ry(-61)
     if name=='cream':

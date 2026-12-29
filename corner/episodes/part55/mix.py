@@ -12,6 +12,17 @@ def levels(event):
                 pan=-.047 if event['speaker']=='M' else .047)
 
 
+def process(event,x):
+    y=sound.speech(x)
+    if event['id']=='generals':
+        # The second "the" is quiet against the radio. Match the first
+        # article, returning to unity before the stress on "generals".
+        sec=np.arange(len(y))/sound.rate
+        gain=np.interp(sec,[1.26,1.30,1.385,1.417],[0,7,7,0])
+        y=y*10**(gain/20)
+    return y
+
+
 def design(s):
     rng=np.random.default_rng(5500)
     s.fx('room',db=-47.5)
@@ -19,7 +30,7 @@ def design(s):
     # The same record is running even when we can only hear the fans.
     s.radio('audio/music/skyline_car.mp3',start=3.60,db=-33.2,heard='near',under=.62,
         then=[(283,'muffled',-38,21),(459,'near',-32,16),(597,'distant',-36,12),
-              (952,'near',-32,8),(1072,'distant',-42,10),(1230,'near',-36,6),
+              (952,'near',-32,8),(1072,'distant',-42,10),(1230,'near',-38,6),
               (1379,'near',-31,12),(1540,'distant',-68,19),(1620,'full',-24.85,3)],
         pan=-.053,fade=.033)
 

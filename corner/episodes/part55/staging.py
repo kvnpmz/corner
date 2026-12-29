@@ -42,7 +42,9 @@ def towel(m,p,red=False):
 
 def belt(m,p):
     with m.at(p['S'],p['C']):
-        with m.at([-.165,0,0],rz(10 if 1233<=p['frame']<1381 else -6)):
+        # As he straightens up, the strap swings clear of his right hip.
+        swing=e(p['frame'],1148,1172)-e(p['frame'],1381,1401)
+        with m.at([-.165,0,0],rz(-6+16*swing)):
             m.lathe([0,0,0],[(-.54,.076,.02,0,.216),(-.51,.083,.023,0,.214),(-.34,.086,.022,0,.209),
                 (-.12,.092,.021,0,.182),(.002,.092,.032,0,.141),(.037,.092,.071,0,.064),(.054,.074,.057,0,.01),(.06,0,0,0,.01)],'462021','elm',12,.65,62,power=.37)
             m.tube([[0,.025,.102],[0,.023,-.05],[0,-.147,-.112],[0,-.36,-.12]],.068,'39212a','elm',8,.6,62)
@@ -67,6 +69,13 @@ def pail(m,f,red=False):
         m.lathe([0,0,0],[(y,r),(y+w,r+.003)],shade,'metal',20,.42,60)
     arc=np.arange(13)*np.pi/12
     m.tube([[-.168*np.cos(a),.202-.16*np.sin(a),.132*np.sin(a)] for a in arc],.004,'403f3e','metal',5,.5,60)
+    # A rigid grip above the rim leaves room for the fingers to curl under it.
+    for sign in [-1,1]:
+        with m.at([0,0,0],ry(9+90*(sign+1))):
+            m.tube([[.138,.201,-.064],[.188,.229,-.064],[.190,.285,-.064],
+                    [.190,.298,-.052],[.190,.298,.052],[.190,.285,.064],
+                    [.188,.229,.064],[.138,.201,.064]],.008,'a0a9ae','metal',8,.56,60)
+            m.tube([[.19,.298,-.054],[.19,.298,.054]],.013,c,'grain',10)
 
 
 def cream(m,f):
