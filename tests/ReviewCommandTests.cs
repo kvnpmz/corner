@@ -34,6 +34,24 @@ public sealed class ReviewCommandTests : IDisposable
     }
 
     [Fact]
+    public void ContactSheetsNeedTheFilmmakersListAndAnExplicitPathTakesPrecedence()
+    {
+        p.Prepare(6);
+        int[] ContactFrames(params string[] options) =>
+            Data.Object(p.Review(["--contacts","--sheet","--dry-run",..options]).Data).A("selected").Select(Data.Int).ToArray();
+        var missing=Assert.Throws<Failure>(()=>ContactFrames());
+        Assert.Equal(3,missing.Code);
+        Assert.Contains(p.Local("contacts.json"),missing.Message);
+        Files.Save(p.Local("contacts.json"),new[] {new {id="touch",frame=2}});
+        Assert.Equal([2],ContactFrames());
+        Files.Save(p.Local("events.json"),new {events=new[] {new {frame=1},new {frame=4}}});
+        Assert.Equal([1,4],ContactFrames("--events","films/26/out/events.json"));
+        Files.Save(p.Local("contacts.json"),new[] {new {frame="touch"}});
+        Assert.Equal(2,Assert.Throws<Failure>(()=>ContactFrames()).Code);
+        Assert.Equal([1,4],ContactFrames("--events","films/26/out/events.json"));
+    }
+
+    [Fact]
     public void SamplesLinkToTheRecordedPagesAndCropsRemainAtNativeResolution()
     {
         p.MovieFile(width:72,frames:30);

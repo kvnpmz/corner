@@ -152,6 +152,39 @@ public sealed partial class GuideCommands
     }
 
     [Fact]
+    public void OnlyWrittenNamesGetSeparateResultsButTheStoryChecksAlsoRunNamesMadeInLoops()
+    {
+        string checks="""
+            local checks={}
+            local seen=false
+            function checks.test_cut(play)
+                error("cut reached")
+            end
+            for _,side in ipairs({"left","right"}) do
+                checks["test_"..side]=function(play)
+                    if side=="left" then
+                        seen=true
+                        return "PASS left"
+                    end
+                    assert(seen,"missed left")
+                    error("both hands reached")
+                end
+            end
+            return checks
+            """;
+        using var film=new ClearanceFilm();
+        using var play=film.Open(BusinessFilm.Scene("{}"),checks:checks);
+        string[] names=Verification.Own(film.Context).A("tests").Strings();
+        Assert.Equal(["test_cut"],names);
+        var grouped=Assert.Throws<Failure>(()=>Production.Story(play,names.ToHashSet()));
+        Assert.Contains("checks.test_right",grouped.Message);
+        Assert.Contains("both hands reached",grouped.Message);
+        var trial=Assert.Throws<Failure>(()=>Production.Story(play));
+        Assert.Contains("checks.test_cut",trial.Message);
+        Assert.Contains("cut reached",trial.Message);
+    }
+
+    [Fact]
     public void ThePrintedHandChecksShareTheWorkAcrossSeparateCalls()
     {
         string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.test_first_half"));

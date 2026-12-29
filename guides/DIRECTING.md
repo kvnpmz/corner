@@ -586,6 +586,8 @@ function checks.test_wait(play)
 end
 ```
 
+Write out the name as above if you want to see `test_wait` on its own in `./gia verify N --dry-run` and in the results. GIA can read that name without running your film. If you build test names in a Lua loop, the trial and the production checks run them together. You get the name of any failure, but no separate pass for each one.
+
 **Contact.** In `crossings`, `order` lists visible actors. `people[key]` has `pose`, `mesh` and `shapes`. Use `d.hand_shapes(key)` for both hands by side, `d.shape(function(m) ... end)` for a piece you draw or `d.prop_shape(name,f)` for a prop if it is shown. Here `d` is `require("house.drawing")`. `m:snapshot("shirt")` in `set.details` saves the body as drawn up to that point in `people[key].shapes.shirt`. If a hand holds an object, measure it with a small grip depth. A missing pair can never warn you.
 
 If Marv pats Gus on the shoulder, his fingers can land neatly on the shirt while his sleeve cuts into it. Check the hand on its own and the two bodies together. In `checks.lua`, put this before `return checks`. If you already have a `crossings` function, add these pairs to its list.

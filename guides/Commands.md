@@ -113,6 +113,8 @@ GIA also makes recovery copies after `approve`, `prep`, `workprint` and `candida
 | `--speech` | suspicious lines and long pauses as clips, on a page to open in a browser |
 | `--line ID,ID` | the lines you name, including ones that passed |
 
+For `./gia review N --contacts --sheet`, supply your own list of frames in `films/N/out/contacts.json`. Give `--events FILE` to use a different list. GIA does not make that file. To measure how far two shapes overlap at a frame, use `./gia direct N rehearse 75 --contacts`.
+
 Add `--sheet` for one labelled picture of up to sixteen frames, `--crop X,Y,W,H` for a detail and `--page 2` for the next sixteen. A sheet is never larger than about 720 by 1280 pixels, so few frames are shown large and many small. `--wide` doubles that. `--listen` adds the listener's advice to `--speech` and `--line`, and `--ask "QUESTION"` puts a question of your own to each line you name.
 
 `./gia listen FILE --local` transcribes one file on this computer. `FILE@12:14.5` selects a portion in seconds. With `--json` it includes word starts. See [the listening guide](DIRECTING.md#listen-to-it) for how far to trust it.
@@ -151,7 +153,7 @@ Claude looks first, then the configured OpenAI viewer if Claude cannot look. The
 
 [The scene checker](Scenes.md) explains what `check` tests and how to add rules.
 
-**Tests of your own.** Put `check(play)` or named functions such as `test_cut(play)` in `checks.lua`. An assertion should explain what went wrong. A test can return a short success message. GIA warns about a named test that says nothing. To require an extra review of the finished picture, give `reviews={glass=true}` and a function `review_glass(play,movie)`. Never turn off a compulsory review. Read `./gia verify N --dry-run --json` to see names, groups and what would run.
+**Tests of your own.** Put `check(play)` or named functions such as `test_cut(play)` in `checks.lua`. An assertion should explain what went wrong. A test can return a short success message. GIA warns about a named test that says nothing. To require an extra review of the finished picture, give `reviews={glass=true}` and a function `review_glass(play,movie)`. Never turn off a compulsory review. Read `./gia verify N --dry-run --json` to see names, groups and what would run. Give each test you want listed a name in the file, as in `function checks.test_cut(play)`. Tests named in a loop run inside the production checks.
 
 If a test always gives the same answer for the same files, declare its other inputs and outputs so `--changed` can reuse it. For this example the test reads no extra file and has no output.
 
