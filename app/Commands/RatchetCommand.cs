@@ -53,12 +53,14 @@ public static class RatchetCommand
         JsonObject current;
         if (delivered)
         {
+            result.Data["contract"]=Contracts.Released(ctx,n);
             current = Ratchet.Baseline(ctx,n);
             result.Note($"Part {n} verified against release evidence");
         }
         else
         {
             if (record) throw Failure.Refuse("a benchmark requires a released film");
+            result.Data["contract"]=Contracts.Current;
             Verification.Proof(ctx);
             var (checks,render) = Ratchet.CandidateRecord(ctx,n);
             var (metrics,errors) = Ratchet.Measure(checks,render,n);

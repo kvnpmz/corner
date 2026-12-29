@@ -7,9 +7,9 @@ public static class Check
     {
         var args = ctx.Parse("deep replay dry-run detach force","wait");
         args.Require(1,1);
-        int n = ctx.Select(args[0]);
         bool deep = args.Has("deep"), replay = args.Has("replay");
         if (deep && replay) throw Failure.Usage("Choose either --deep or --replay");
+        int n = ctx.Production(args[0]);
         if (!File.Exists(Files.Inside(ctx.Film,"scene.lua"))) throw Failure.Missing($"Missing films/{n}/scene.lua");
         string mode = replay ? "replay" : deep ? "deep" : "normal";
         var answer = new Result();

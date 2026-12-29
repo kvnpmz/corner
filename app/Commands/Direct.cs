@@ -108,7 +108,7 @@ public static partial class Direct
         var args = ctx.Parse("dry-run timing detach","wait");
         if (args.Words is ["actions"]) return Actions(ctx);
         args.Require(2, 3);
-        int n = ctx.Select(args[0]);
+        int n = ctx.Production(args[0]);
         Contracts.Validate(ctx,n);
         var mode = args[1];
         string key = args.Count == 3 ? args[2] : "";

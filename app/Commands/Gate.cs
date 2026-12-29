@@ -12,8 +12,8 @@ public static class Gate
     {
         var args=ctx.Parse("","sha");
         args.Require(1);
-        int n=ctx.Select(args[0]);
         string sha=(args.Get("sha") ?? throw Failure.Usage("--sha is required")).Trim().ToLowerInvariant();
+        int n=ctx.Production(args[0]);
         string movie=ReleaseFiles.Candidate(ctx,n),sidecar=ReleaseFiles.Sidecar(ctx,n);
         string relative=Path.GetRelativePath(ctx.Root,movie);
         Failure Refuse(string message)

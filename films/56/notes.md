@@ -45,3 +45,9 @@ The light and Neon Drive cut out at 20.70 seconds. Gus puts his heel on the knot
 The fresh viewer examined 80 pictures and found nothing broken. I checked its five rough observations at 32, 515, 537, 644, 981, 997, 1512 and 1666. They concern Gus’s other wrist on the watering can, Marv’s loose robe sleeve and the grip on the pot. I left those poses as in the owner’s cut. None concerns the phone cuff.
 
 Limits • I judged motion from decoded frames, tracking and Corner’s motion checks. I could not watch with synchronized sound in real time, hear stereo or test a physical phone speaker. The mono listener’s account of the remaining door tone varied with context. How readily the two sources register on the first hearing and the delivery of the rhyme remain listening judgments for the owner.
+
+## Candidate c4a1ce70e52afe93b7453ce4537de8204bfcdba61d9c2dbe80a6cba8f7c77fcf
+
+I reviewed the remake using the contact sheet for all 38 shots, both sides of every cut and the frames of the sign and seat belt. The lit strip under the closed door, the speaker symbol and the two different objects in Gus’s hands read clearly. The DO NOT DISTURB card swings from the knob and settles. The belt is visible across the pot before the coupe leaves. Nineteen frames differ in the decoded picture, all at the end of that sign shot. I saw no change in the joke, lighting or caption.
+
+The original takes and word times are intact. The local listener recognized the complete track, including Paris. On its own the Rome line needed the second try with silence. Eleven filtered lines still need a human ear. The measured delay was zero samples and loudness was −15.1 LUFS. The decoded stereo compared to the original has correlation 0.999927. The checks cover the whole movie. I cannot judge the room and phone effect on a physical speaker, the acting or the timing in real-time stereo. I have not used the online viewer or hearing service. No release requested.

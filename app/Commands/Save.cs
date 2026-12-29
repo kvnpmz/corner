@@ -7,7 +7,7 @@ public static class Save
     {
         var args = ctx.Parse();
         args.Require(2);
-        int n = ctx.Select(args[0]);
+        int n = ctx.Production(args[0]);
         string step = args[1];
         if (!Saves.Steps.Contains(step)) throw Failure.Usage("Choose approve, prep, workprint or candidate");
         using var held = Locks.Film(ctx,n);

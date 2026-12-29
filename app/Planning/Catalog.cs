@@ -15,7 +15,10 @@ public static partial class Catalog
     public static string Singular(string word)
     {
         for (int i = 0; i < 2; i++)
+        {
+            if (!word.EndsWith('s') && !word.EndsWith("ied",StringComparison.Ordinal) && !word.EndsWith('\n')) break;
             word = Regex.Replace(Regex.Replace(word,@"(?<=\w{2})ie[sd]$","y"),@"(?<=[sxzh])es$|(?<!s)s$","");
+        }
         return word;
     }
 

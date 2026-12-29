@@ -24,8 +24,8 @@ public static class LookCommand
     {
         var args=ctx.Parse("tell repair","movie fine by");
         args.Require(args.Has("fine") ? 2 : 1);
-        int n=ctx.Select(args[0]);
         if (new[] {"fine","tell","repair","movie"}.Count(args.Has)>1) throw Failure.Usage("choose one way to look");
+        int n=ctx.Select(args[0]);
         if (args.Has("by") && !args.Has("movie")) throw Failure.Usage("--by goes with --movie");
         using var claim=args.Has("tell") || args.Has("repair") || args.Has("movie") ? null : Locks.Take(ctx,"look-"+n);
         var film=new ViewedFilm(ctx,n);

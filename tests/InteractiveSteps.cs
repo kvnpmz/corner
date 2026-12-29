@@ -50,7 +50,9 @@ public sealed class InteractiveSteps : IDisposable
         success=yes.Reply;
         string sheet=film.Context.PathTo(success.O("artifacts").S("sheet"));
         Assert.True(File.Exists(sheet));
-        Assert.Equal(sheet,success.O("artifacts").S("rehearse"));
+        Assert.False(Path.IsPathRooted(success.S("sheet")));
+        Assert.Equal(sheet,film.Context.PathTo(success.S("sheet")));
+        Assert.Equal(success.S("sheet"),success.O("artifacts").S("rehearse"));
         var no=Run("direct","33","rehearse","9000");
         Assert.NotEqual(0,no.Code);
         failure=no.Reply;

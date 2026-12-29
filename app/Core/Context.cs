@@ -51,6 +51,16 @@ public sealed class Context
     };
 
     public Arguments Parse(string flags = "", string values = "") => new(Arguments, flags, values);
+    /// Ask for a film that has been claimed and has no local release.
+    public int Production(string? value)
+    {
+        int n=Select(value);
+        var (word,why,hint)=Contracts.State(this,n);
+        if (word is not ("production" or "releasing"))
+            throw Failure.Refuse(why,word=="planned" ? $"gia fork {n}" : hint);
+        return n;
+    }
+
     public int Select(string? value)
     {
         if (!int.TryParse(value, out var n) || n < 1) throw Failure.Usage("Give a positive film number");

@@ -154,6 +154,8 @@ public static class Prompt
         };
         if (kind == "audit") { args.Require(1,2); return Audit(ctx,args); }
         args.Require(kind switch { "write" => 1,"save" => 3,_ => 2 });
+        if (kind=="iterate" && !args.Has("notes")) throw Failure.Usage("Give the owner's notes with --notes");
+        if (kind=="release" && !args.Has("sha")) throw Failure.Usage("Give the full SHA-256 with --sha");
         var result = new Result();
         result.Data["kind"] = kind;
         Result Answer(string text)
@@ -202,7 +204,7 @@ public static class Prompt
         }
         if (kind == "iterate")
         {
-            string notes = args.Get("notes") ?? throw Failure.Usage("Give the owner's notes with --notes");
+            string notes = args.Get("notes")!;
             if (word != "production") throw Failure.Refuse(why+", there is no cut to continue",hint);
             Contracts.Guard(ctx,n);
             var now = Recovery.Situation(ctx,n);
@@ -213,7 +215,7 @@ public static class Prompt
             result.Data["resume"] = data;
             return Answer(Fill(ctx,kind,notes)+"\n\n"+string.Join("\n",lines));
         }
-        var approved = Approval(ctx,n,args.Get("sha") ?? throw Failure.Usage("Give the full SHA-256 with --sha"));
+        var approved = Approval(ctx,n,args.Get("sha")!);
         result.Data["sha"] = approved;
         return Answer(Fill(ctx,"release",sha:approved)).Note("Text for the owner to send. Printing it approves nothing.");
     }

@@ -14,7 +14,7 @@ public static class Prepare
     {
         var args = ctx.Parse("candidate detach dry-run","wait until");
         args.Require(1);
-        int n = ctx.Select(args[0]);
+        int n = ctx.Production(args[0]);
         bool candidate = args.Has("candidate");
         if (args.Get("until") is string until && (!candidate || until is not ("drawing" or "movie")))
             throw Failure.Usage("use gia prepare N --candidate --until drawing or movie");

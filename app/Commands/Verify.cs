@@ -50,18 +50,12 @@ public static class Verify
     {
         var args=ctx.Parse("changed full detach dry-run","only wait");
         args.Require(1);
-        int n=ctx.Select(args[0]);
         bool changed=args.Has("changed"),full=args.Has("full");
         if (changed && full) throw Failure.Usage("Choose --changed or --full");
+        int n=ctx.Production(args[0]);
         if (full && args.Has("only")) throw Failure.Usage("--full includes all groups, omit --only");
         string[] groups=Verification.ParseGroups(args.Get("only") ?? (changed ? "standard,episode" : null));
         if (changed && groups.Contains("release")) throw Failure.Usage("--changed is development only, release requires fresh checks");
-        if (Path.Exists(ReleaseFiles.Master(ctx,n))) throw Failure.Refuse($"Part {n} is released, verify is for review candidates",$"gia release {n} --preflight");
-        if (!Directory.Exists(ctx.Film))
-        {
-            var (_,why,hint)=Contracts.State(ctx,n);
-            throw new Failure("Nothing to verify. "+why,4,hint);
-        }
         if (changed && Path.Exists(ReleaseFiles.Record(ctx,n,"state.json"))) throw Failure.Refuse("Development reuse is disabled for release inputs");
         if (args.Has("dry-run")) return Preview(ctx,n,groups,changed,full);
         string mode=full ? "full" : (changed ? "changed:" : "")+string.Join('+',groups);

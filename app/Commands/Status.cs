@@ -232,7 +232,9 @@ public static partial class Status
         if (brief && activity.Count>0) result.Note(string.Join(" • ",activity));
         else result.Summary.AddRange(activity);
         result.Data["waiting"]=waiting;
-        result.Data["contract"]=s.Now["contract"];
+        string? contract=s.Stage=="released" ? Contracts.Released(ctx,n) : s.Now["contract"]?.ToString();
+        result.Data["contract"]=contract;
+        if (!string.IsNullOrEmpty(contract) && result.Summary.Count>0) result.Summary[0]+=" • "+contract;
         result.Data["next_hint"]=hint;
         return result.Suggest(hint);
     }
@@ -242,7 +244,8 @@ public static partial class Status
         var args=ctx.Parse("resume brief","watch");
         args.Require(0,1);
         var live=args.Count==0 ? Contracts.Live(ctx) : [];
-        int n=args.Count>0 ? ctx.Select(args[0]) : live.Length==1 ? live[0] : Contracts.Delivered(ctx).DefaultIfEmpty(live.LastOrDefault(1)).Last();
+        if (live.Length>1) throw Failure.Usage("Several films in progress, use gia status N for "+string.Join(", ",live));
+        int n=args.Count>0 ? ctx.Select(args[0]) : live.Length==1 ? live[0] : Contracts.Delivered(ctx).DefaultIfEmpty(1).Last();
         ctx.Episode=n;
         double seconds=0;
         if (args.Get("watch") is string text && (!double.TryParse(text,out seconds) || !double.IsFinite(seconds) || seconds<0))

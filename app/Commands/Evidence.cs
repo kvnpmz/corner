@@ -123,9 +123,10 @@ public static class Evidence
         var args=ctx.Parse("dry-run report packet history check-audio check-delivery check-archive",
             "snapshot archive-iteration board movie compare checks");
         args.Require(1);
-        int n=ctx.Select(args[0]);
+        bool prior=args.Has("history") || args.Has("check-delivery") || args.Has("check-archive");
         if (new[]{"report","packet","history","snapshot","archive-iteration"}.Count(args.Has)>1)
             throw Failure.Usage("Choose one of --report, --packet, --history, --snapshot and --archive-iteration");
+        int n=prior ? ctx.Select(args[0]) : ctx.Production(args[0]);
         if (args.Has("packet")) return MakePacket(ctx,n,args);
         if (args.Has("history")) return History(ctx,n);
         if (args.Has("check-delivery") || args.Has("check-archive")) return Delivered(ctx,n,args.Has("check-archive"));

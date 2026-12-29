@@ -27,12 +27,27 @@ public static class Program
             if (context.Command is "-h" or "--help") context = new(home, ["help"]);
             if (!Parts.Commands.TryGetValue(context.Command, out var command))
                 throw Failure.Usage($"Unknown command {context.Command}. Run gia help");
-            result = context.Arguments.Any(s => s is "--help" or "-h")
-                ? Help.Describe(context.Command) : command.Run(context);
+            if (context.Arguments.Any(s => s is "--help" or "-h"))
+                result = Help.Describe(context.Command);
+            else
+            {
+                result = command.Run(context);
+                if (context.Episode is int number &&
+                    (context.Command is "direct" or "build" or "verify" or "check" or "gate" or "review" or "evidence" ||
+                     context.Command == "prompt" && context.Arguments is ["iterate" or "release",..]) &&
+                    Files.Singular(Contracts.Contract(context,number)))
+                    result.Data.TryAdd("contract",Contracts.Current);
+            }
         }
         catch (Exception ex) when (ex is Failure || Environment.GetEnvironmentVariable("GIA_DEBUG") == null)
         {
             result = Result.From(ex);
+            if (ex is Failure { Next: null } && context?.Episode is int n && context.Command!="explain")
+            {
+                var match=Repairs.Match(ex.Message).FirstOrDefault(entry=>entry.Key!="traceback");
+                if (match!=null) result.Suggest($"gia explain {match.Key} --episode {n}");
+                else if (result.Code==3 && context.Command!="status") result.Suggest($"gia status {n}");
+            }
         }
         result.Episode ??= context?.Episode;
         return result.Emit(context?.Command ?? "cli", context?.Json ?? args.Contains("--json"),

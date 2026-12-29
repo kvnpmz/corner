@@ -12,6 +12,8 @@ public static class Reference
     private static string[] Words(string text) =>
         Regex.Matches(text.ToLowerInvariant().Replace("\\n"," "),@"[^\W_]+").Select(m => Catalog.Singular(m.Value)).ToArray();
 
+    private static string Prefix(string word) => word.EndsWith('y') ? word[..^1] : word;
+
     private static IEnumerable<Line> Told(string line)
     {
         string lead = Worth.Label+" • ";
@@ -45,12 +47,14 @@ public static class Reference
     private static IEnumerable<string> Sources(Context ctx,Design film,string[] words)
     {
         if (!Directory.Exists(film.Folder)) yield break;
+        string prefix = Prefix(words[0]);
         foreach (string path in Directory.EnumerateFiles(film.Folder,film.Earlier ? "*.py" : "*.lua").Where(Files.Regular).Order(StringComparer.Ordinal))
         {
             var lines = File.ReadAllLines(path);
             for (int i=0; i<lines.Length; i++)
             {
-                if (!Words(lines[i]).Contains(words[0]) ||
+                if (!lines[i].ToLowerInvariant().Contains(prefix,StringComparison.Ordinal) ||
+                    !Words(lines[i]).Contains(words[0]) ||
                     words.Except(Words(lines[i]+" "+(i+1 == lines.Length ? "" : lines[i+1]))).Any()) continue;
                 yield return Path.GetRelativePath(ctx.Root,path)+":"+(i+1);
                 break;
@@ -63,12 +67,16 @@ public static class Reference
         var words = Words(string.Join(" ",terms));
         if (words.Length == 0) throw Failure.Usage("Give words to find on the film cards");
         var cards = Cards(ctx).ToArray();
+        string prefix = words.Select(Prefix).MaxBy(term => term.Length)!;
+        var roots = new Dictionary<string,string>(StringComparer.Ordinal);
+        string Stem(string term) => roots.TryGetValue(term,out string? root) ? root : roots[term] = Catalog.Stem(term);
         foreach (bool near in new[] { false,true })
         {
             bool Matches(Line entry)
             {
+                if (!near && !entry.Words.ToLowerInvariant().Contains(prefix,StringComparison.Ordinal)) return false;
                 var terms = Words(entry.Words);
-                return near ? words.All(w => terms.Any(t => Catalog.Stem(w) == Catalog.Stem(t) ||
+                return near ? words.All(w => terms.Any(t => Stem(w) == Stem(t) ||
                     w.Length > 3 && t.StartsWith(w,StringComparison.Ordinal))) : !words.Except(terms).Any();
             }
             var matches = cards.Select(film =>

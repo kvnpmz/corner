@@ -7,7 +7,7 @@ public static class Build
     {
         var args = ctx.Parse("dry-run detach","wait until");
         args.Require(2,int.MaxValue);
-        int number = ctx.Select(args[0]);
+        int number = ctx.Production(args[0]);
         var mode = args[1];
         bool valid=mode switch
         {

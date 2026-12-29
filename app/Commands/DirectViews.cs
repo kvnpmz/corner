@@ -32,7 +32,8 @@ public static partial class DirectViews
         var size = data.A("size");
         var result = Answer(data);
         result.Artifacts["sheet"] = relative;
-        result.Artifacts["rehearse"] = sheet;
+        result.Artifacts["rehearse"] = relative;
+        result.Data["sheet"] = relative;
         result.Note($"Sheet {relative} {size[0]}x{size[1]}" + (data.B("known") ? " • nothing changed since that sheet" : ""));
         string shots = string.Join(", ",data.A("shots").Strings());
         result.Note($"{data.A("frames").Count} frames • "+(shots.Length > 150 ? shots[..144]+" [...]" : shots));
@@ -153,7 +154,7 @@ public static partial class DirectViews
     {
         var args = ctx.Parse("dry-run wide draft captions contacts motion detach","crop lens try on at bone wait");
         args.Require(2,3);
-        int n = ctx.Select(args[0]);
+        int n = ctx.Production(args[0]);
         string mode = args[1], key = args.Count > 2 ? args[2] : "";
         if (mode == "eyes" && !key.Split(',').All(Directions.Identifier))
             throw Failure.Usage("choose shot IDs, for example reply,table");

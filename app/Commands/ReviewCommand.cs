@@ -144,8 +144,8 @@ public static class ReviewCommand
         var args=ctx.Parse("overview motion changes contacts jitter speech listen sheet wide dry-run",
             "shot frames frame line ask events crop page movie board checks compare");
         args.Require(1);
-        ctx.Select(args[0]);
         if (Modes.Count(args.Has) > 1) throw Failure.Usage("choose one review mode at a time");
+        ctx.Production(args[0]);
         var clip=new ReviewMovie(ctx,args);
         bool dry=args.Has("dry-run");
         int page=args.Integer("page",1);
