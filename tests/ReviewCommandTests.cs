@@ -95,6 +95,27 @@ public sealed class ReviewCommandTests : IDisposable
         Assert.Equal(3,Assert.Throws<Failure>(()=>p.Review("--frame","2")).Code);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ReviewingTheCandidateByEitherNameNeedsItsFingerprint(bool named)
+    {
+        p.Prepare();
+        string[] flags=["--frames","4","--sheet","--dry-run"];
+        if (named) flags=[..flags,"--movie",Path.GetRelativePath(p.Ctx.Root,p.Movie)];
+        string side=p.Local("candidate.sha256");
+        string recorded=File.ReadAllText(side);
+        File.Delete(side);
+        var missing=Assert.Throws<Failure>(()=>p.Review(flags));
+        Assert.Equal(3,missing.Code);
+        Assert.Contains("candidate.sha256",missing.Message);
+        Assert.False(File.Exists(side));
+        Files.Write(side,new string('1',64)+"  candidate.mp4\n");
+        Assert.Equal(3,Assert.Throws<Failure>(()=>p.Review(flags)).Code);
+        Files.Write(side,recorded);
+        Assert.Equal(p.Sha,Data.Object(p.Review(flags).Data).S("sha256"));
+    }
+
     [Fact]
     public void VoiceReportsRejectStaleHashesBadBoundsDuplicateRowsAndMissingFlags()
     {

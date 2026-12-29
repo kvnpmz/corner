@@ -492,6 +492,8 @@ The review packet, `out/checks/review-packet.md`, puts everything GIA measured o
 
 **Exposure warnings.** If you suspect a lighting problem, `./gia build N workprint --until drawing` shows early risks while the render continues. Check the named frame. Even a deliberate solid ending fails the movie check. If a fully decoded early cut failed, inspect it with `./gia review N --movie films/N/out/work/early/night/workprint.mp4 --frames 40,41 --sheet` using the frames at issue.
 
+**A rejected review movie.** If `review` reports a missing `candidate.sha256` after a build, read `./gia status N --brief` and the failed check first. GIA writes that file when the movie passes. Giving `--movie` the same path still requires it. Use any pictures the failed check saved, such as `out/checks/eye-pairs.png` for eye colour. Try `./gia direct N rehearse 40,41` on the frames in question. That shows the scene as it is now. The exception for looking at a failed early cut applies only to the workprint.
+
 ## Listen to it
 
 **The local transcriber.** Nano runs on this computer. It writes down words and their timing in each take and checks the lines in the movie. Look for a word it missed, a voice buried in the mix or a pause of a third of a second or more inside a line. The speech check treats figures and their spoken forms alike. It accepts a correct second reading with silence around the recording. Nano can miss a bare “K.” or guess a word from context. A correct transcript and a good performance are two different things.
