@@ -85,6 +85,41 @@ public sealed class SheetTests
     }
 
     [Fact]
+    public void MoveTheCaptionOnItsStartingShotToClearTheCloseUp()
+    {
+        var captions = Data.Array(new[]
+        {
+            new { start=220,end=279,text="Who is it?" },
+            new { start=279,end=306,text="No idea." }
+        });
+        SubtitleTrack Place(int table, int close) => new(captions,
+        [
+            Data.Object(new { id="table",start=216,end=274,subtitles=table }),
+            Data.Object(new { id="close",start=274,end=310,subtitles=close })
+        ]);
+        var first = Place(330,1000);
+        var same = Place(330,240);
+        var moved = Place(240,1000);
+        var brow = new SubtitleBox(312,310,408,323);
+        var background = new byte[360*640*3];
+        var phrase = moved.Burn(background,360,273);
+        Assert.False(background.AsSpan().SequenceEqual(phrase));
+        foreach (int f in Enumerable.Range(274,5))
+        {
+            Assert.True(first.Covers(f,brow));
+            Assert.True(same.Covers(f,brow));
+            Assert.False(moved.Covers(f,brow));
+            var cue = Assert.Single(moved.At(f));
+            Assert.Equal("table",cue.Shot);
+            Assert.Equal(240,cue.Box.Bottom);
+            Assert.True(phrase.AsSpan().SequenceEqual(moved.Burn(background,360,f)));
+        }
+        Assert.Equal(1000,Assert.Single(moved.At(279)).Box.Bottom);
+        Assert.Equal(240,Assert.Single(same.At(279)).Box.Bottom);
+        Assert.Equal("close",Assert.Single(moved.At(279)).Shot);
+    }
+
+    [Fact]
     public void OneSavedImageCannotReplaceAnother()
     {
         string folder = Directory.CreateTempSubdirectory("sheet-").FullName;

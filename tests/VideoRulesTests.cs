@@ -65,6 +65,38 @@ public sealed class VideoRulesTests : IDisposable
     }
 
     [Fact]
+    public void ATrialChecksTheStoryAndTheSceneCheckerMeasuresTheDeclaredContact()
+    {
+        const string rules = """
+            local checks={}
+            function checks.test_timing(play)
+                assert(play.N==1500,"unexpected duration")
+            end
+            function checks.constraints(play,c)
+                c.contact("wipe",{0,4},function(f)
+                    return {0,0,0},{0,0,f==3 and .0119 or .002}
+                end,{tolerance=.0035,every=true})
+            end
+            return checks
+            """;
+        string[] Trial(Play play) =>
+            DirectViews.Trial(play,new SubtitleTrack([],play.Show.Plan.Board.A("shots")),"0:4").A("failed").Strings();
+        Files.Write(Input("checks.lua"),rules);
+        using (var play=Open())
+        {
+            Assert.Empty(Trial(play));
+            var missed=Assert.Throws<FailedCase>(()=>Register(play,new VideoRules(play),new ProbeCases(Saved)));
+            Assert.Equal("contact.wipe",missed.Property);
+            Assert.Equal(3,missed.Value.Int());
+            Assert.Contains("distance=0.0119",missed.Message);
+        }
+        Files.Write(Input("checks.lua"),rules.Replace(".0119",".003").Replace("==1500","==1501"));
+        using var repaired=Open();
+        Assert.Contains("unexpected duration",Assert.Single(Trial(repaired)));
+        Assert.Equal(1,Register(repaired,new VideoRules(repaired),new ProbeCases(Saved)));
+    }
+
+    [Fact]
     public void AFollowingReplayRunsOnlyTheFormerOffenderAndNeverCertifiesAPass()
     {
         Files.Write(Input("checks.lua"),Source.Replace("return 4800","return 4900"));

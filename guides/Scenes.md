@@ -10,7 +10,7 @@ Work in `/workspace/test/gia`. Use the film number the owner gave you. Lock your
 ./gia check N --replay
 ```
 
-The first is the normal check. The deep check tries more cases and compares pictures. The early cut and review run them for you. Use these commands while working on a problem. A failure names the rule and the frame or case. Try the saved cases again with `--replay`. A replay helps find the cause. It never earns a pass.
+The first is the normal check. It runs `checks.constraints`, including the distances you gave for a touch. A pass from `./gia direct N trial` covers the movement, the pairs of shapes in `crossings`, `checks.check` and the `test_` functions. A hand can clear a glass and still be too far away to pick it up. The deep check tries more cases and compares pictures. The early cut and review run them for you. Use these commands while working on a problem. A failure names the rule and the frame or case. Try the saved cases again with `--replay`. A replay helps find the cause. It never earns a pass.
 
 The checker works with numbers and small raw pictures. Watch and listen to the movie for the mix, lip sync, readable text, acting, how a hand looks around an object and how a movement feels. See [Look at your work](DIRECTING.md#look-at-your-work).
 

@@ -78,7 +78,7 @@ Logs are in `films/N/out/checks/cli/`. Read the digest first. It usually has all
 | `./gia direct N eyes table,reply` | samples encoded eye colour without a build. Warnings are advisory |
 | `./gia reference find WORDS`, `./gia reference frames PART 90,910` | finds film card mentions and source leads, or displays labelled frames from a verified master |
 | `./gia direct N where 0,14 --on M` | says where eyes, hands and props are, in metres and pixels, and by how many degrees each person looks past the others. `--at X,Y,Z` adds a point and `--bone foot.L` a joint |
-| `./gia direct N trial 120:240` | checks eyelines, faces, contacts and `checks.check`. Leave off the range for all shots. A range filters existing eyeline samples and the mesh sweep. [Reach and steady grips are sampled](DIRECTING.md#looks-hands-props-and-walks) |
+| `./gia direct N trial 120:240` | checks eyelines, faces, overlaps, `checks.check` and `test_` functions. For `checks.constraints` run `./gia check N` after prep. Leave off the range for all shots. A range filters existing eyeline samples and the mesh sweep. [Reach and steady grips are sampled](DIRECTING.md#looks-hands-props-and-walks) |
 | `./gia direct N levels hook,120:150` | says how loud voice, music and effects are under each line of the last mix, and by how much the voice leads |
 | `./gia direct actions` | lists every look, mood, grip, pose, gait and gesture the scene file can ask for |
 | `./gia prepare N` | commits the episode's own sources, assembles everything and commits the result. It keeps generated work and large binary files out of the source commit |

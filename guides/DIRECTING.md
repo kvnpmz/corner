@@ -202,6 +202,8 @@ return checks
 
 **Subtitles.** GIA draws the exact script words at the recorded times. Normally the lower edge sits 1,000 pixels down a 1,280-pixel picture. Set `subtitles="high"` on a shot or put a number from 240 to 1040 there. The caption breaks after a sentence with a pause or when it would need more than two lines. To choose a break put `subtitles={moved={"Stop's moved,","gentlemen."}}` beside `shots`. The parts must reproduce the exact words.
 
+A caption keeps the height of the shot where it starts. If the line starts at a table and lasts five frames into a close-up, change `subtitles` on the table shot to move it off a face in the close-up. Check both sides with `./gia direct N rehearse table,close --captions`. The next caption to start in the close-up takes that shot’s height.
+
 Use `./gia direct N shot ID` for the captions and frame numbers. GIA warns if a subtitle covers an eye-to-lip region and suggests a free height. Check hands and props yourself. The file `out/candidate.srt` keeps the timed words for separate use.
 
 **Gestures.** A row has a name, actor, action, frame where it peaks and optional settings. Try `./gia direct actions` for the current list.
@@ -415,7 +417,7 @@ Set `paint="bank.glsl"` and give `set.values(f)` the line `return {flash=(f==whe
 
 **Custom staging.** Keep materials 10–29 for people and 40–59 for the coupe. Pass the people through the shared actor paint or you may see false colours. `artist` is 0 for Marv, 1 for Gus and from 2 for others in cast order. `anchor` and `speech` place the light on the chest and shade the open mouth. `cabin` is 2 for people and 0 for the set. The studio builds the layers, runs the workers and reads the pictures back. The film supplies the functions above. A new drawing path belongs in the shared engine. Give a reason in the film’s notes if a shot needs something the shared stage cannot do. Keep the cut and lens in `scene.lua`.
 
-**After any edit** try `./gia direct N rehearse 0,14,55`. It can run beside a build. Before take lock add `--draft` to use the audition clock with take zero for undecided lines. A short silent study can use an empty script and `return {silent=true,lines={}}` in `voices.lua`. Only the sheet is saved for rehearsal. `./gia direct N trial` then checks eyelines, faces, contacts and your checks and reports problems together.
+**After any edit** try `./gia direct N rehearse 0,14,55`. It can run beside a build. Before take lock add `--draft` to use the audition clock with take zero for undecided lines. A short silent study can use an empty script and `return {silent=true,lines={}}` in `voices.lua`. Only the sheet is saved for rehearsal. `./gia direct N trial` then checks eyelines, faces, overlapping shapes, `checks.check` and the `test_` functions. It reports problems together. For `checks.constraints` run `./gia check N` after prep. A folded napkin can press on the steering wheel while the point you chose on the top fold is still a centimetre away. Check both the overlap and the distance to the part that should touch.
 
 ## Sound
 
