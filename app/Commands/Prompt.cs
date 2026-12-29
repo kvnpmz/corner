@@ -127,7 +127,7 @@ public static class Prompt
             throw Failure.Refuse(string.Join(", ",waiting.Select(n => $"Part {n}"))+" not released yet",
                 whole.Length > 0 ? "gia prompt audit "+AuditBatches.Span(whole) : null);
         }
-        string report = ctx.PathTo("benchmarks",$"AUDIT-{AuditBatches.Span(parts)}.md");
+        string report = AuditBatches.Report(ctx,parts);
         int? marks = AuditBatches.Unwritten(report);
         string text = Fill(ctx,"audit",parts:AuditBatches.Named(parts));
         var result = new Result().Note(text);

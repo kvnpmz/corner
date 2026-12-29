@@ -42,6 +42,18 @@ public static class AuditBatches
         return rows.DistinctBy(r => (r.First,r.Last)).OrderByDescending(r => r.First).ThenByDescending(r => r.Last).ToArray();
     }
 
+    /// A finished historical report stays read-only unless this project has its own report or master.
+    public static string Report(Context ctx,int[] parts)
+    {
+        string file=$"AUDIT-{Span(parts)}.md";
+        string local=ctx.PathTo("benchmarks",file);
+        string earlier=ctx.Settings.Text("paths.corner");
+        if (Path.Exists(local) || earlier.Length==0 || parts.Any(n=>n<1 || n>56 ||
+            Contracts.Master(ctx,n)==ctx.PathTo("masters",$"part{n}.mp4"))) return local;
+        string historical=Files.Inside(earlier,"benchmarks",file);
+        return Unwritten(historical)==0 ? historical : local;
+    }
+
     public static int? Unwritten(string path) =>
         Files.Regular(path) ? Regex.Count(File.ReadAllText(path),@"\bWRITE\b") : null;
 }

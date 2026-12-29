@@ -6,6 +6,19 @@ namespace Gia;
 
 public static partial class Audit
 {
+    /// Add the rounding error back into long sequences of measured intervals as in the original audit.
+    public static double Duration(IEnumerable<double> intervals)
+    {
+        double high=0,low=0;
+        foreach (double value in intervals)
+        {
+            double sum=high+value;
+            low+=Math.Abs(high)>=Math.Abs(value) ? (high-sum)+value : (value-sum)+high;
+            high=sum;
+        }
+        return low!=0 && double.IsFinite(low) ? high+low : high;
+    }
+
     static string[] Ids(JsonObject named,string backend) => named.O(backend)["prod"] switch
     {
         null=>[], JsonArray a=>a.Strings(),var value=>[value.Str()]
@@ -62,7 +75,7 @@ public static partial class Audit
         foreach (var r in f.Rounds)
         {
             r.N=++sequence;
-            r.Secs-=sleep.Sum(s=>Math.Max(0,Math.Min(r.B,s.B)-Math.Max(r.A,s.A)));
+            r.Secs-=Duration(sleep.Select(s=>Math.Max(0,Math.Min(r.B,s.B)-Math.Max(r.A,s.A))));
         }
         var ids=f.Jobs.Select(j=>j.Run).OfType<string>().ToHashSet();
         f.Extra=[..f.Shells.SelectMany(s=>Nested(s,ids)).OrderBy(x=>x.A)];
@@ -87,7 +100,7 @@ public static partial class Audit
         foreach (var j in f.Jobs.Where(j=>j.Queued!=0)) f.Timed.Add(("queue",j.Start-j.Queued,j.Start));
         f.A=f.Rounds[0].A;
         f.B=f.Rounds[^1].B;
-        f.Active=f.Rounds.Sum(r=>r.Secs);
+        f.Active=Duration(f.Rounds.Select(r=>r.Secs));
         foreach (var r in f.Rounds) r.Time=Spell(f,r.A,r.B+.001);
         f.Time=Total(f.Rounds.Select(r=>r.Time));
         f.Phases=Phases(f);
@@ -125,7 +138,7 @@ public static partial class Audit
             if (held.Any(c=>c.A<=x && x<c.B)) Add(time.Wait,group,y-x);
             x=y;
         }
-        time.Thinking=b-a-time.Wait.Values.Sum();
+        time.Thinking=b-a-Duration(time.Wait.Values);
         time.Steps=[..f.Steps.Where(s=>a<=s.T && s.T<b)];
         time.Calls=[..f.Calls.Where(c=>a<=c.A && c.A<b)];
         time.Jobs=[..f.Jobs.Where(j=>a<=j.A && j.A<b)];

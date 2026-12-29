@@ -111,7 +111,7 @@ public static partial class Audit
                 j.Secs=secs-offset;
             }
             j.Activity=data["activity"] as JsonArray ?? [];
-            j.NestedWait=j.Activity.OfType<JsonObject>().Where(s=>s.S("stage")=="recognition").Sum(s=>s.N("queue_seconds"));
+            j.NestedWait=Duration(j.Activity.OfType<JsonObject>().Where(s=>s.S("stage")=="recognition").Select(s=>s.N("queue_seconds")));
             if (e["stages"] is JsonObject stages)
                 foreach (var (k,v) in stages) j.Stages[k]=Math.Max(0,v.Num()-offset);
             jobs.Add(j);

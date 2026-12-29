@@ -24,8 +24,8 @@ public static partial class AuditReport
         var own=f.Edits.Concat(f.Inline).ToList();
         var looks=f.Calls.Where(c=>c.Typ=="look").ToList();
         var back=f.Rounds.Skip(1).Where(r=>r.Time.Steps.Count>0).Select(r=>r.Time.Steps[0]).ToList();
-        double pause=f.Rounds.Zip(f.Rounds.Skip(1),(x,y)=>y.A-x.B).Sum();
-        static double Use(IEnumerable<AuditJob> jobs) => jobs.Sum(j=>j.Secs)/60;
+        double pause=Audit.Duration(f.Rounds.Zip(f.Rounds.Skip(1),(x,y)=>y.A-x.B));
+        static double Use(IEnumerable<AuditJob> jobs) => Audit.Duration(jobs.Select(j=>j.Secs))/60;
         static long Said(IEnumerable<AuditCall> calls) => calls.Sum(c=>c.Step?.Output ?? 0);
         double? Since(string kind) => (First(f,kind)?.A-f.A)/60;
         long inp=Input(f.Steps),outp=Output(f.Steps),cached=Cached(f.Steps),code=Said(own);
@@ -36,22 +36,22 @@ public static partial class AuditReport
             threads=Listed(f.Threads.Select(t=>$"{t.Backend} `{Prefix(t.Id,13)}`")),kickoff=At(f.A,"MMM d, HH:mm:ss"),
             reply=f.Released ? At(f.B,"MMM d, HH:mm:ss") : "**no release found**",elapsed=(f.B-f.A)/60,waiting=pause/60,
             asleep=Math.Max(0,f.B-f.A-pause-f.Active)/60,rounds=f.Rounds.Count,messages=f.Said,
-            active=f.Active/60,thinking=f.Time.Thinking/60,blocked=f.Time.Wait.Values.Sum()/60,
+            active=f.Active/60,thinking=f.Time.Thinking/60,blocked=Audit.Duration(f.Time.Wait.Values)/60,
             first_round=r1.Secs/60,first_steps=r1.Time.Steps.Count,first_input=Input(r1.Time.Steps),first_output=Output(r1.Time.Steps),
             to_draft=Since("workprint"),to_copy=Since("candidate"),voice_secs=voice?.Secs,speech=Audit.Speech(voice),
-            voices=Use(f.Jobs.Where(j=>j.Group=="voice")),queued=f.Jobs.Sum(j=>j.Queued)/60,
+            voices=Use(f.Jobs.Where(j=>j.Group=="voice")),queued=Audit.Duration(f.Jobs.Select(j=>j.Queued))/60,
             drafts=drafts.Count,draft_min=Use(drafts),drafts_failed=drafts.Count(j=>!j.Ok),drafts_failed_min=Use(drafts.Where(j=>!j.Ok)),
             copies=copies.Count,copy_min=Use(copies),copies_failed=copies.Count(j=>!j.Ok),copies_failed_min=Use(copies.Where(j=>!j.Ok)),
             copies_failed_late=late,late=late==0 ? "" : $", {late} after render",replaced=Math.Max(0,passed.Count-1),
             handover=passed.Count==0 ? (double?)null : (r1.B-passed[0].B)/60,
             alone=Listed(copies.Where(j=>j.Ok && j.Shared[0]==0).Select(j=>Math.Round(j.Secs)).Order()),
             shared=Listed(copies.Where(j=>j.Ok && j.Shared[0]!=0).Select(j=>Math.Round(j.Secs)).Order()),
-            build_min=Use(copies.Concat(drafts)),together=copies.Concat(drafts).Sum(j=>j.Shared[0])/60,
-            building=Audit.Builds.Sum(g=>f.Time.Ran.GetValueOrDefault(g))/60,check_min=f.Verified.Sum(v=>v.Secs)/60,
+            build_min=Use(copies.Concat(drafts)),together=Audit.Duration(copies.Concat(drafts).Select(j=>j.Shared[0]))/60,
+            building=Audit.Duration(Audit.Builds.Select(g=>f.Time.Ran.GetValueOrDefault(g)))/60,check_min=Audit.Duration(f.Verified.Select(v=>v.Secs))/60,
             previews=f.Jobs.Count(j=>j.Group=="preview"),preview_min=Use(f.Jobs.Where(j=>j.Group=="preview")),
             prechecks=f.Jobs.Count(j=>j.Kind=="prepare"),checks=scene!=0 ? " + "+Count(scene,"check") : "",
             runs=f.Jobs.Count,runs_failed=f.Jobs.Count(j=>!j.Ok),run_min=Use(f.Jobs),notes=notes.Count,
-            notes_min=notes.Sum(r=>r.Secs)/60,release_min=f.Released ? f.Rounds[^1].Secs/60 : 0,
+            notes_min=Audit.Duration(notes.Select(r=>r.Secs))/60,release_min=f.Released ? f.Rounds[^1].Secs/60 : 0,
             steps=f.Steps.Count,calls=f.Calls.Count,waits=f.Calls.Count(c=>c.Name=="wait"),step_rate=Ratio(f.Steps.Count,f.Active)*60,
             input=inp,input_m=inp/1e6,input_rate=Ratio(inp/1e6,f.Active)*60,cached,cached_share=Ratio(cached,inp),uncached=inp-cached,
             output=outp,output_k=outp/1e3,reasoning=f.Steps.Sum(s=>s.Reasoning),context=Ratio(inp,f.Steps.Count),
@@ -67,7 +67,7 @@ public static partial class AuditReport
             actors=cast.Actors,placed_actors=cast.Placed,idle_actors=cast.Idle,lines=cast.Lines,takes=cast.Takes,seconds=f.Seconds,
             code=f.Code.Lines,copied=f.Code.Copied,new_code=f.Code.Lines-f.Code.Copied,engine=Listed(f.Code.Engine.Order(StringComparer.Ordinal)),
             patch_calls=f.Edits.Count,inline_calls=f.Inline.Count,programming_calls=own.Count,programming_output=code,
-            programming_share=Ratio(code,outp),programming_first=Said(own.Where(c=>c.Round==1)),programming_min=own.Sum(c=>c.Think)/60,
+            programming_share=Ratio(code,outp),programming_first=Said(own.Where(c=>c.Round==1)),programming_min=Audit.Duration(own.Select(c=>c.Think))/60,
             directing_calls=f.Directing.Count,directing_output=Said(f.Directing)
         });
     }

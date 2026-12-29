@@ -62,12 +62,12 @@ public static partial class AuditReport
         var before=reports.FirstOrDefault(r=>against!=null && r.First==against[0] && r.Last==against[^1]).Path;
         string title=Span(parts);
         string folder=ctx.PathTo(".cache","audit-"+title);
-        string target=ctx.PathTo("benchmarks","AUDIT-"+title+".md");
+        string target=Report(ctx,parts);
         string text=Draft(ctx,code,old,batch,before);
         foreach (var f in batch.Films) Files.Write(Files.Inside(folder,$"part{f.N}.txt"),Evidence(f));
         Files.Write(Files.Inside(folder,"report.md"),text);
         bool saved=false;
-        if (draft && !Path.Exists(target))
+        if (draft && target==ctx.PathTo("benchmarks","AUDIT-"+title+".md") && !Path.Exists(target))
         {
             try { Files.Write(target,text,false); saved=true; }
             catch (IOException) when (Files.Regular(target)) {}
@@ -85,7 +85,7 @@ public static partial class AuditReport
         foreach (var (n,reason) in batch.Lost) result.Note($"Part {n} could not be measured: {reason}");
         result.Note($"Evidence: {folder}/partN.txt for each film, report.md with the tables");
         result.Note($"Report: {target}, {report}");
-        result.Suggest("gia prompt audit "+title);
+        result.Next.Add("gia prompt audit "+title);
         result.MaxLines=result.Summary.Count+1;
         result.Artifacts["evidence"]=folder;
         result.Artifacts["report"]=target;
