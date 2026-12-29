@@ -612,7 +612,7 @@ function checks.test_thumb(play)
 end
 ```
 
-`r.T` turns the point back into the phone’s axes. The tip is a marker from the hand’s bones. Pick the distance for your prop and grip. The 12 mm here is an example. Check the actual skin, the sleeve and the other fingers in the close-up too.
+`r.T` turns the point back into the phone’s axes. The tip is a marker from the hand’s bones. Pick the distance for your prop and grip. The 12 mm here is an example. In one working grip the side of the thumb touched with its marker still 12.18 mm away. Check the actual skin, the sleeve and the other fingers in the close-up too.
 
 **The edge of a table.** Give the top in `surfaces` the same height as the top of the cloth. GIA lifts the points on the fingers over it. The skin between two points can still cut through the edge. One hand had every point above the table or outside it and still went over 6 mm through the cloth. Use the same function to draw the tabletop, edge and hanging cloth in the set and in `d.shape`. In `crossings`, check each hand against that shape. Include the frames as the person reaches over the edge or gets up. Watch the hand from the side as well.
 
@@ -722,6 +722,10 @@ Use these from any film. In the examples `d` means `require("house.drawing")` an
 | **Footsteps** | `s.contacts({"G"})` gives the solved landing frames for Gus. `s.contacts()` includes everyone. Make the sound with `s.shoe(stream,actor)`. Give a third argument in Hz for a new person. |
 | **People and traffic** | Use `street=true` and `m:walker(i,f,at,angle,still,period)` in `set.moving`. Give each passer-by a different index. Place `m:vehicle("van",2)` inside `m:at`. The other vehicles are a tram, truck and car. In a story test `play.crowd(f,draw)` counts the walkers still visible. The function `draw(m,f)` must include the walls, traffic and other things that hide them. The default minimum is 15 pixels at 360 × 640. |
 | **Keeping objects apart** | Supply the pairs under `crossings` as in [Extra checks](#extra-checks). Use the drawn shapes on the frame that matters. |
+
+**Seat belt.** Call `m:belt(p,1,pos,rot)` for the driver in `set.details` after dressing. Use `-1` for the passenger. The strap follows the shirt, turns over the shoulder and runs back to the pillar. Look at that turn in close-up. Seen edge on, a continuous strap can look pinched to a point. In one view the middle section was only 4.5 pixels wide. Moving the camera down by 8.8 cm made it 21 pixels wide. Check the new angle against the hands and wheel too.
+
+For the driver in a car at the origin facing +Z, `./gia direct N where 42 --at .522,.975,-.21 --at .54,.98,-.31` locates both ends of that short section. Use a frame in your shot. If the car has moved, turn and move the points with it first.
 
 **Reaching for the wheel or radio.** In the car’s own coordinates the wheel turns about `vec(.37,.879,.318)`. The middle of the rim runs on a circle of radius `.174` m, tilted by `rx(23)`. The rim itself is `.016` m thick from its centre to the leather. With the steering straight, the top of that circle is `vec(.37,.879,.318)+rx(23)*vec(0,.174,0)`. The two radio knobs are centred on `vec(-.088,.744,.419)` and `vec(.088,.744,.419)`. Each has radii `vec(.015,.015,.012)`. Turn and move these points with the car.
 

@@ -65,6 +65,59 @@ public sealed partial class GuideCommands
         Assert.Contains(answer,line=>line.Contains("Radius = "+terms[1]));
     }
 
+    [Theory]
+    [InlineData(1.138,4.5,4.6,577,125,526,79)]
+    [InlineData(1.05,21,21.3,581,127,527,101)]
+    public void TheSeatBeltStaysJoinedWhenACameraSeesItEdgeOn(double height,double low,double high,int x0,int y0,int x1,int y1)
+    {
+        string guide=Read("guides/DIRECTING.md").Split("**Seat belt.**")[1].Split("**Reaching for the wheel")[0];
+        string call=Regex.Match(guide,@"\x60(m:belt.+?)\x60").Groups[1].Value;
+        string command=Regex.Match(guide,@"\x60(\./gia direct .+?)\x60").Groups[1].Value;
+        var ctx=new Context(Root,Split(command.Replace(" N "," 42 "))[1..]);
+        var args=ctx.Parse(values:"at");
+        Assert.Equal(2,args.All("at").Length);
+        using var film=new WorkshopGuestFilm();
+        film.Write("scene",$$"""
+            return {version=1,["end"]=44,actors={G={stand={0,0,0} } },
+                cameras={inside={.151,{{height.ToString(System.Globalization.CultureInfo.InvariantCulture)}},.422,.333,.758,-.062,57} },
+                shots={ {id="drive",at=0,camera="inside",visible={"G"} } },actions=array{} }
+            """);
+        film.Write("checks","return {}");
+        film.Write("set",$$"""
+            local d=require("house.drawing")
+            local pos,rot=vec(0,0,0),identity()
+            local function pose(k,f) return d.ride(f,true,{},pos,rot) end
+            local function details(k,m,p) {{call}} end
+            return {pose=pose,details=details}
+            """);
+        using var play=film.Open();
+        var (pose,mesh)=play.Person("G",42);
+        Assert.Equal(21,pose.Strap.Length);
+        var p=pose.Strap[18];
+        var q=pose.Strap[19];
+        var rows=Positions.Where(play,args[2],at:args.All("at")).Select(Data.Obj).Where(r=>r["point"]!=null).ToArray();
+        Assert.Equal(2,rows.Length);
+        Assert.Equal(new[]{x0,y0},rows[0].A("px").Select(Data.Int).ToArray());
+        Assert.Equal(new[]{x1,y1},rows[1].A("px").Select(Data.Int).ToArray());
+        var lens=play.Show.Cameras[42];
+        Assert.Equal(new[]{x0,y0},Eyes.Project(lens,p));
+        Assert.Equal(new[]{x1,y1},Eyes.Project(lens,q));
+        var view=Look.View(lens,9d/16);
+        Vec Screen(Vec point)
+        {
+            var (x,y,_,w)=view.Project(point);
+            return new((1+x/w)*360,(1-y/w)*640,0);
+        }
+        var half=new Vec(.026*.83,-.026*.57,0);
+        var faces=MeshChecks.Triangles(mesh.Batches["cloth"]);
+        var corners=faces.SelectMany(t=>new[] { t.A,t.B,t.C }).ToArray();
+        foreach (Vec end in new[]{p,q})
+        foreach (Vec side in new[]{end-half,end+half})
+            Assert.True(corners.Count(c=>(c-side).Length<1e-6)>=2);
+        double width=(Screen(p+half)-Screen(p-half)).Cross((Screen(q)-Screen(p)).Unit).Length;
+        Assert.InRange(width,low,high);
+    }
+
     static Dictionary<string,string> LateBus()
     {
         string guide=Read("guides/DIRECTING.md").ReplaceLineEndings("\n");
