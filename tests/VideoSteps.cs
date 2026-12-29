@@ -166,6 +166,36 @@ public sealed class VideoSteps : VideoFixture
 
 public sealed class VideoTests : VideoFixture
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ReviewNotesDoNotChangeTheSceneUnlessDeclaredAsAnInput(bool deep)
+    {
+        var options=new VideoOptions(Deep:deep);
+        string PathOf(string name) => Files.Inside(ctx.Film,name);
+        string Key() => VideoCheck.Fingerprint(ctx,options,VideoCheck.Dependencies(ctx));
+        Files.Write(PathOf("checks.lua"),"return {}");
+        string[] device=["Maker","Graphics","Version"];
+        string key=Key();
+        VideoCheck.Remember(PathFor("pass"),key,VideoCheck.Dependencies(ctx),device,"shots=2 examples=12");
+        Files.Write(PathOf("notes.md"),"The grip changed.\n");
+        Assert.Equal(key,Key());
+        File.AppendAllText(PathOf("notes.md"),"I checked the gesture again.\n");
+        Assert.Equal("shots=2 examples=12",VideoCheck.Cached(options,PathFor("pass"),Key(),()=>device));
+        foreach (var name in new[] {"script.md","brief.md","card.md","scene.lua","out/cameras.json"})
+        {
+            Files.Write(PathOf(name),"new");
+            Assert.NotEqual(key,Key());
+            Assert.Null(VideoCheck.Cached(options,PathFor("pass"),Key(),()=>device));
+            File.Delete(PathOf(name));
+            Assert.Equal(key,Key());
+        }
+        Files.Write(PathOf("checks.lua"),"return {inputs={'notes.md'}}");
+        string declared=Key();
+        File.AppendAllText(PathOf("notes.md"),"The last angle is clear.\n");
+        Assert.NotEqual(declared,Key());
+    }
+
     [Fact]
     public void FractionalClockRoundsForwardAndRespectsTheSignedOffset()
     {

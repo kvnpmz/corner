@@ -113,4 +113,6 @@ The normal check draws frame zero again after seeking into the middle. `suspect_
 
 GIA keeps the evidence under `films/N/out/cache/video-check/` separately for each project and film. A pass counts only while the checker, film, prepared data, shared code, shaders, extra inputs, settings and graphics device still match. Saved failures stay until you fix them. For an independent check of the whole current review movie, run `./gia verify N --full`.
 
+If the scene checker says `inputs changed during preflight, retry`, it saw different files at the beginning and end of its run. Finish the edits and repeat the command. An edit to the card counts here. An edit to `notes.md` counts only if the film names it in `inputs`. The final review still needs notes under the current movie’s fingerprint.
+
 The command supplies the drawing and scene code and the checker comes with it. Use `./gia bootstrap` for a clean project and `./gia test --filter "FullyQualifiedName~Video"` for tests.

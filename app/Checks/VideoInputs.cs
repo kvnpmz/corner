@@ -49,7 +49,7 @@ public static partial class VideoCheck
     public static string Fingerprint(Context ctx,VideoOptions options,JsonObject extra)
     {
         var files = Directed.Fingerprint(ctx);
-        foreach (var name in new[] { "card.md","brief.md","notes.md","out/direction.json","out/prepared.json",
+        foreach (var name in new[] { "card.md","brief.md","out/direction.json","out/prepared.json",
             "out/shots.json","out/animation.json","out/articulation.json","out/cameras.json","out/cues.json",
             "out/voices.json","out/performance.json","out/audio/sources.json" }.Concat(Mixer.Layers.Select(k => $"out/audio/{k}.wav")))
         {
