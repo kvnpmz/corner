@@ -1,0 +1,50 @@
+{
+  "purpose": "Scene resolution only. No recordings, hooks, graphics or release required.",
+  "input": {
+    "scene": {
+      "version": 1,
+      "title": "The handoff",
+      "end": "line.reply.end+1400",
+      "actors": {"M": {}, "G": {}},
+      "cameras": {
+        "approach": {"from": [0, 1, 4, 0, 1, 0, 40], "to": [0, 1, 3, 0, 1, 0, 36], "curve": "linear"},
+        "reverse": [1, 1, 2, 0, 1, 0, 45]
+      },
+      "shots": [
+        {"id": "ask", "at": 0, "camera": "approach", "visible": ["G"]},
+        {"id": "answer", "at": "line.reply.end-10", "camera": "reverse", "visible": ["M"],
+         "hold": {"from": "shot.answer.start+60", "to": "shot.answer.start+90", "why": "Wait for the reaction"}}
+      ],
+      "actions": [["notice", "M", "nod", "shot.answer.start+8"]]
+    },
+    "events": [{"id": "reply", "speaker": "G", "start": 80, "end": 110}]
+  },
+  "expected": [
+    {
+      "reply_end": 110,
+      "frames": 1510,
+      "samples_per_channel": 2416000,
+      "shots": [["ask", 0, 100, ["reply"], []], ["answer", 100, 1510, ["reply"], ["G"]]],
+      "hold": [160, 190],
+      "notice_peak": 108,
+      "cameras": [[0, "ask", 0, 1, 4, 0, 1, 0, 40], [99, "ask", 0, 1, 3, 0, 1, 0, 36], [100, "answer", 1, 1, 2, 0, 1, 0, 45]]
+    },
+    {
+      "reply_end": 116,
+      "frames": 1516,
+      "samples_per_channel": 2425600,
+      "shots": [["ask", 0, 106, ["reply"], []], ["answer", 106, 1516, ["reply"], ["G"]]],
+      "hold": [166, 196],
+      "notice_peak": 114,
+      "cameras": [[0, "ask", 0, 1, 4, 0, 1, 0, 40], [105, "ask", 0, 1, 3, 0, 1, 0, 36], [106, "answer", 1, 1, 2, 0, 1, 0, 45]]
+    }
+  ],
+  "reject_one_change_to_original": [
+    {"path": ["scene", "end"], "value": 1499, "reason": "short film"},
+    {"path": ["scene", "end"], "value": 1801, "reason": "long film"},
+    {"path": ["scene", "shots", 1, "at"], "value": "shot.ask.end", "reason": "cycle"},
+    {"path": ["scene", "shots", 1, "hold", "from"], "value": 99, "reason": "hold outside shot"},
+    {"path": ["scene", "cameras", "reverse", 6], "value": 180, "reason": "invalid lens"},
+    {"path": ["events", 0, "speaker"], "value": "X", "reason": "unknown speaker"}
+  ]
+}

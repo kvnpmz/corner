@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+GIA_ROOT=$(CDPATH= cd -- "$(dirname -- "$(readlink -f "$0")")" && pwd)
+export GIA_ROOT
+. "$GIA_ROOT/.env"
+app="$GIA_ROOT/.build/bin/Gia/Release/net10.0/Gia"
+build_gia() (
+    cd "$GIA_ROOT"
+    (cd native && zig build --prefix "$GIA_ROOT/.build/native" -Doptimize=ReleaseFast -j2)
+    dotnet restore tests/Gia.Tests.csproj --configfile NuGet.Config --disable-parallel
+    dotnet build tests/Gia.Tests.csproj --no-restore -c Release -m:1
+)
+if [ "${1:-}" = bootstrap ]; then
+    build_gia
+    exit
+fi
+if [ ! -x "$app" ]; then
+    build_gia >&2
+fi
+if [ "${1:-}" = test ]; then
+    shift
+    cd "$GIA_ROOT"
+    exec dotnet test tests/Gia.Tests.csproj --no-restore -c Release -m:1 --results-directory "$GIA_ROOT/.build/results" "$@"
+fi
+exec "$app" "$@"
