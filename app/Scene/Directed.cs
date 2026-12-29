@@ -13,10 +13,10 @@ public sealed record Performance(ScenePlan Plan, Animation Animation, Dictionary
     public string Sidecar { get; init; } = "";
 
     /// Use the same final jaw, body and prop placements for the lens, rehearsal and picture.
-    public static Crew Playback(ScenePlan plan, Animation animation, IFilmHooks? hooks = null)
+    public static Crew Playback(ScenePlan plan, Animation animation, IFilmHooks? hooks = null, Func<string,int,Pose>? figure = null)
     {
         var crew = new Crew(plan, animation.Actors, animation.Slots, hooks == null ? null : hooks.Prop, true,
-            (actor, frame) => Perform.Pose(animation.Row(actor, frame), frame));
+            figure ?? ((actor, frame) => Perform.Pose(animation.Row(actor, frame), frame)));
         if (hooks is FilmHooks film) film.Attach(crew.Spot, crew.Prop);
         return crew;
     }
@@ -81,7 +81,7 @@ public static partial class Directed
         var hooks = new FilmHooks(lua, plan);
         var art = Articulation.Speech(plan, e => Voicebank.Samples(ctx, e));
         var anim = Directions.Animate(plan, art, hooks);
-        var crew = Performance.Playback(plan, anim, hooks);
+        var crew = LuaSet.CameraCrew(ctx,lua,plan,anim,hooks);
         var cameras = Directions.CameraFrames(plan, hooks, (key, f) =>
         {
             var (at, turn, _) = crew.Spot(key, f);

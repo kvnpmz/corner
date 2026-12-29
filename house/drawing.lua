@@ -92,9 +92,19 @@ function d.sign(words, width, height, paper, color, border, serif)
     return page(gia("page", "sign", words, width, height, paper, color, border, serif))
 end
 
+local function fields(p)
+    local values = {}
+    for key, value in pairs(p) do
+        if key ~= "P" and key ~= "R" then values[key] = value end
+    end
+    return values
+end
+
 --- Photograph a posed actor for a sign, cover or screen.
 function d.portrait(key, p, eye, aim, fov, clear, size)
-    if gia("portrait", "start", key, p.id) then require("set").dress(key, mesh, p) end
+    local suit = gia("portrait", "start", key, fields(p))
+    if type(suit) == "table" then d.guest_draw(suit.module, suit.adapter, p)
+    elseif suit then require("set").dress(key, mesh, p) end
     return gia("portrait", "finish", eye, aim, fov, clear, size)
 end
 
@@ -198,12 +208,18 @@ function d.pose(key, frame)
 end
 
 function d.prepare(key, frame)
-    local p = d.pose(key, frame)
-    local values = {}
-    for key, value in pairs(p) do
-        if key ~= "P" and key ~= "R" then values[key] = value end
-    end
-    return values
+    return fields(d.pose(key, frame))
+end
+
+function d.guest_pose(module, row, frame)
+    return fields(require(module).pose(row, frame))
+end
+
+function d.guest_draw(module, actor, p)
+    local guest = require(module)
+    if not p.P then p = fitted(p) end
+    guest.build(mesh, actor, p)
+    guest.dress(mesh, actor, p)
 end
 
 function d.call_pose(module, hook, key, frame, p)

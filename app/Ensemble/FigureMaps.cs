@@ -88,7 +88,7 @@ public static partial class Ensemble
                 Gus.Refresh();
             }
             lastAssets = assets;
-            if (!reuse || Kept.Fresh || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GIA_REPAINT"))) return Paint(actors);
+            if (!reuse || Kept.Fresh || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GIA_REPAINT"))) return Guest.Include(Paint(actors),actors);
             string cast = Files.Digest(Data.Array(actors.Select(f => new
             {
                 f.Key, f.Adapter, f.Design.Face, f.Design.Dress, f.Design.Shirt, f.Design.Seed, f.Design.Print,
@@ -96,7 +96,7 @@ public static partial class Ensemble
             })).ToJsonString());
             string stamp = Files.Digest(assets + cast + typeof(Figure).Module.ModuleVersionId.ToString("N"));
             var path = Files.Inside(Program.Home, ".build", "cache", "cast", cast + ".maps");
-            return MaterialCache.Get(path, stamp, () => Paint(actors));
+            return Guest.Include(MaterialCache.Get(path, stamp, () => Paint(actors)),actors);
         }
     }
 }

@@ -30,7 +30,9 @@ public sealed partial class LuaSet
     public string? Paint { get; }
     public string[] Painters { get; } = [];
 
-    public LuaSet(FilmLua lua, Performance show, Crew crew)
+    public LuaSet(FilmLua lua, Performance show, Crew crew) : this(lua,show,crew,false) { }
+
+    LuaSet(FilmLua lua, Performance show, Crew crew, bool poseOnly)
     {
         this.lua = lua;
         this.show = show;
@@ -55,7 +57,7 @@ public sealed partial class LuaSet
            .Bind("check.lens", CheckLens)
            .Bind("portrait", Portrait)
            .Bind("page", Letter);
-        present = lua.Present("set");
+        present = !poseOnly && lua.Present("set");
         if (!present) return;
         var settings = Call(Drawing, "settings").Obj();
         HasPose = lua.Has("set", "pose");
@@ -157,7 +159,10 @@ public sealed partial class LuaSet
         shoot = photographer;
         var result = new Dictionary<string, PaintMap>(StringComparer.Ordinal);
         foreach (var (name, id) in lua.Call("set", "maps").Obj())
+        {
+            if (guests.Count != 0 && name.StartsWith("guest.",StringComparison.Ordinal)) throw new Failure("Use a separate name for a set map");
             result[name] = images.TryGetValue(id.Int(), out var image) ? image : throw new Failure($"Finish {name} with :grain or :image");
+        }
         return result;
     });
 

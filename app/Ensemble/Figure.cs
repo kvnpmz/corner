@@ -16,7 +16,7 @@ public static partial class Ensemble
         if (custom != null && custom.Any(x => !keys.Contains(x.Key))) throw new Failure("cast: unlisted character override");
         foreach (string key in keys)
         {
-            if (!Regex.IsMatch(key, @"\A[A-Za-z_][A-Za-z_0-9-]*\z", RegexOptions.CultureInvariant))
+            if (!Directions.Identifier(key))
                 throw new Failure($"{key}: give this character an identifier");
             var item = custom?[key];
             string? adapter = item is JsonObject arg ? arg["adapter"]?.Str() : item?.Str();
@@ -134,6 +134,8 @@ public sealed partial class Figure
     public FigureDesign Design { get; }
     public Dictionary<string, string> Bind { get; }
     public Vec Eye { get; }
+    internal Guest? Guest { get; set; }
+    internal Action<Mesh, Pose>? DrawOverride { get; set; }
     public Action<Mesh, Pose>? FaceOverride { get; set; }
     public Action<Mesh, Pose>? DressOverride { get; set; }
     public Action<Pose, Vec[]>? FinishExpression { get; set; }
@@ -150,6 +152,12 @@ public sealed partial class Figure
 
     public static Figure Create(string key, int part = 56, string? adapter = null, JsonObject? fit = null)
     {
+        var (name,design) = Style(key,part,adapter,fit);
+        return new(key,design,name);
+    }
+
+    internal static (string Name, FigureDesign Design) Style(string key, int part, string? adapter, JsonObject? fit)
+    {
         adapter ??= key switch
         {
             "M" or "G" when part >= Shirts.Since => "shirt",
@@ -162,7 +170,7 @@ public sealed partial class Figure
             throw new Failure($"{key}: unknown cast adapter {adapter}");
         var design = adapter == "study" ? new FigureDesign() : FigureDesign.Series(key, adapter);
         if (fit != null) design = design.FitFor(key, fit);
-        return new(key, design, adapter);
+        return (adapter, design);
     }
 
     public Figure(string key, FigureDesign design, string adapter = "study", string? folder = null)
@@ -198,9 +206,13 @@ public sealed partial class Figure
     public void Draw(Mesh m, Pose p, int frame)
     {
         p.Frame = frame;
-        Build(m, p);
-        if (DressOverride != null) DressOverride(m, p);
-        else Dress(m, p);
+        if (DrawOverride != null) DrawOverride(m, p);
+        else
+        {
+            Build(m, p);
+            if (DressOverride != null) DressOverride(m, p);
+            else Dress(m, p);
+        }
         Details?.Invoke(m, p);
     }
 

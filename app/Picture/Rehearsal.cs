@@ -73,7 +73,7 @@ public static partial class Rehearsal
             return Directed.Play(ctx,lua,source.Plan.Events,scene);
         var hooks = new FilmHooks(lua,plan);
         var animation = Directions.Animate(plan,source.Articulation,hooks);
-        var crew = Performance.Playback(plan,animation,hooks);
+        var crew = LuaSet.CameraCrew(ctx,lua,plan,animation,hooks);
         var cameras = Directions.CameraFrames(plan,hooks,(key,frame) =>
         {
             var (at,turn,_) = crew.Spot(key,frame);

@@ -81,7 +81,7 @@ public sealed partial class SceneChecks
         using var lua = new FilmLua(ctx.Film,ctx.House);
         var hooks = new FilmHooks(lua,original);
         var animation = play.Show.Animation;
-        var crew = Performance.Playback(original,animation,hooks);
+        var crew = LuaSet.CameraCrew(ctx,lua,original,animation,hooks);
         var cameras = Directions.CameraFrames(original,hooks,(key,f) =>
         {
             var (at,turn,_) = crew.Spot(key,f);

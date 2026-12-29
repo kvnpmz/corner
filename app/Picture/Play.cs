@@ -31,10 +31,10 @@ public sealed class Play : IDisposable
         try
         {
             var hooks = new FilmHooks(Lua,show.Plan);
-            Crew = Performance.Playback(show.Plan,show.Animation,hooks);
-            Staging = new LuaSet(Lua,show,Crew);
-            Checks = Lua.Present("checks") ? Lua.Read("checks").Obj() : [];
-            Cast = Ensemble.Register(show.Plan.Setup.Actors.Keys(),ctx.Episode!.Value,Checks.O("cast"));
+            Checks = Guest.Checks(Lua);
+            Staging = LuaSet.ForPlay(ctx,Lua,show,hooks,Checks.O("cast"));
+            Crew = Staging.Crew;
+            Cast = Staging.Cast(ctx.Episode!.Value,Checks.O("cast"));
             Staging.Resolve = Actor;
             foreach (var actor in Cast.Values) Staging.Fit(actor);
             var others = Cast.Keys.Where(k => k != "M" && k != "G");

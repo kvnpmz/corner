@@ -19,10 +19,12 @@ public sealed partial class LuaSet
             if (mesh != null || sitting != null) throw new Failure("Finish one portrait before starting another");
             if (photos.Count >= 32) throw new Failure("Use fewer portraits on the set");
             var actor = Resolve?.Invoke(a[1].Str()) ?? throw new Failure("Choose an actor in the cast for this portrait");
-            var pose = Lookup(a[2]);
+            var pose = a[2] is JsonObject values ? Accept(values) : Lookup(a[2]);
             Reserve(60_000);
             mesh = new Mesh();
             sitting = (actor,pose);
+            if (actor.Guest is Guest guest)
+                return new JsonObject { ["module"] = guest.Module, ["adapter"] = guest.Adapter.DeepClone() };
             actor.Build(mesh,pose);
             if (!actor.Design.CustomDress) actor.Dress(mesh,pose);
             return actor.Design.CustomDress;

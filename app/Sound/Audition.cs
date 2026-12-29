@@ -8,8 +8,12 @@ public static partial class Voicebank
     public sealed record Session(JsonObject Bank, int Measured, int Reused, int Asked);
     public sealed record Projection(string Id, int Pick, JsonObject Event, bool Assumed);
 
-    static Dictionary<string,Reading> Choices(Context ctx, FilmLua lua) => Lines(ctx, lua.Read("scene").Obj(),
-        lua.Read("voices").Obj(), File.ReadAllText(Files.Inside(ctx.Film,"script.md")));
+    static Dictionary<string,Reading> Choices(Context ctx, FilmLua lua)
+    {
+        var scene = lua.Read("scene").Obj();
+        Guest.Modules(ctx,lua,scene.O("actors"),Guest.Checks(lua).O("cast"));
+        return Lines(ctx,scene,lua.Read("voices").Obj(),File.ReadAllText(Files.Inside(ctx.Film,"script.md")));
+    }
 
     static string Clip(Context ctx, string id, int index) => Files.Inside(Night(ctx),$"{index}-{id}.wav");
 
