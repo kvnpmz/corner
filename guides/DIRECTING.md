@@ -594,6 +594,26 @@ Write out the name as above if you want to see `test_wait` on its own in `./gia 
 
 **Contact.** In `crossings`, `order` lists visible actors. `people[key]` has `pose`, `mesh` and `shapes`. Use `d.hand_shapes(key)` for both hands by side, `d.shape(function(m) ... end)` for a piece you draw or `d.prop_shape(name,f)` for a prop if it is shown. Here `d` is `require("house.drawing")`. `m:snapshot("shirt")` in `set.details` saves the body as drawn up to that point in `people[key].shapes.shirt`. If a hand holds an object, measure it with a small grip depth. A missing pair can never warn you.
 
+**A thumb on a phone.** `d.grip(p,"L")` averages the tips of the thumb and first two fingers. That point can be in the middle of the phone with the thumb hanging in the air. Use `{1}` for the thumb alone, `{2}` for the index finger. Here Marv holds a phone from frames 70 to 79. It’s a centred box 84 mm wide, 172 high and 13 thick. The thumb should be near the edge at positive X. Put this in `checks.lua` before `return checks`.
+
+```lua
+function checks.test_thumb(play)
+    local d=require("house.drawing")
+    local worst=0
+    for f=70,79 do
+        local at,r=prop_at("phone",f)
+        local p=r.T*(d.grip(play.pose("M",f),"L",{1})-at)
+        local edge=vec(.042,math.max(-.086,math.min(.086,p[2])),math.max(-.0065,math.min(.0065,p[3])))
+        local gap=1000*length(p-edge)
+        assert(gap<=12,string.format("Thumb %.1f mm from edge at %d",gap,f))
+        worst=math.max(worst,gap)
+    end
+    return string.format("PASS thumb within %.1f mm of edge",worst)
+end
+```
+
+`r.T` turns the point back into the phone’s axes. The tip is a marker from the hand’s bones. Pick the distance for your prop and grip. The 12 mm here is an example. Check the actual skin, the sleeve and the other fingers in the close-up too.
+
 **The edge of a table.** Give the top in `surfaces` the same height as the top of the cloth. GIA lifts the points on the fingers over it. The skin between two points can still cut through the edge. One hand had every point above the table or outside it and still went over 6 mm through the cloth. Use the same function to draw the tabletop, edge and hanging cloth in the set and in `d.shape`. In `crossings`, check each hand against that shape. Include the frames as the person reaches over the edge or gets up. Watch the hand from the side as well.
 
 **Putting a prop away.** If the move called `away` ends in `M.pocket.L`, GIA draws the phone through the frame before `cue.away.peak`. At the peak it's already in the pocket. In `crossings`, put the pair inside `if f<when("cue.away.peak") then` and close it with `end`. This assumes the phone is out from the start and stays in the pocket afterwards. Also check the set and whether the person carrying it is in the shot. Calling `d.prop_shape` for a hidden phone gives you an empty shape. A declared pair with an empty shape fails.

@@ -205,6 +205,67 @@ public sealed partial class GuideCommands
     }
 
     [Theory]
+    [InlineData(.024,14,0)]
+    [InlineData(.024,-21,0)]
+    [InlineData(.034,14,70)]
+    [InlineData(.034,-21,70)]
+    [InlineData(.024,14,79)]
+    public void TheThumbCanMissWhileTheOtherFingersHoldOn(double x,int roll,int miss)
+    {
+        string example=Snippets("DIRECTING","Extra checks").Single(s=>s.Contains("function checks.test_thumb"));
+        string checks="local checks={}\n"+example+"\nreturn checks";
+        using var film=new ClearanceFilm();
+        var scene=BusinessFilm.Scene("""{"phone":{"at":[0.18,1.37,0.36]}}""");
+        scene["grips"]=JsonNode.Parse("""
+            {"reading":{"shape":"slab","wrist":[0.034,-0.141,0.046],"fwd":[-0.39,0.92,0],"palm":[0,0,-1],"flip":[-1,1,1],"elbow":[0.35,-1,0.41],"sink":0.0045}}
+            """);
+        scene.O("grips").O("reading").A("wrist")[0]=x;
+        scene["actions"]=JsonNode.Parse("""
+            [["read","M","hand",70,{"side":"L","to":"phone","grip":"reading","lean":false,"rise":24}],
+             ["turn","phone","move",79,{"to":[0.17,1.39,0.35],"turn":[2,7,0],"over":9}]]
+            """);
+        scene.A("actions")[1].Arr()[4].Obj().A("turn")[2]=roll;
+        if (miss==79)
+            scene.A("actions").Add(JsonNode.Parse("""
+                ["shift","M","hand",79,{"side":"L","to":"phone","grip":"reading","wrist":[0.034,-0.141,0.046],"lean":false,"rise":1}]
+                """));
+        using var play=film.Open(scene,"""
+            return {props={phone=function(m,f) m:box(O,{.084,.172,.013},"ffffff") end}}
+            """,checks);
+        var gaps=new List<double>();
+        for (int frame=70;frame<=79;frame++)
+        {
+            bool near=miss==0 || frame<miss;
+            var (at,r)=play.Crew.Prop("phone",frame);
+            var (p,body)=play.Person("M",frame);
+            var phone=new Mesh();
+            play.Staging.DrawProps(phone,frame,new HashSet<string>{"phone"});
+            var box=MeshChecks.Triangles(phone);
+            var hand=MeshChecks.Triangles(MeshChecks.Hands(body,play.Actor("M"))[0].AsSpan());
+            var (weights,faces)=Hands.HandData("L");
+            bool Thumb(int i)=>weights[faces[i][0]]>=.5 && weights[faces[i][1]]>=.5 && weights[faces[i][2]]>=.5;
+            Assert.Equal(12,box.Length);
+            Assert.Equal(faces.Length,hand.Length);
+            Assert.True(MeshChecks.Hits(hand.Where((_,i)=>!Thumb(i)).ToArray(),box)>0);
+            Assert.Equal(near,MeshChecks.Hits(hand.Where((_,i)=>Thumb(i)).ToArray(),box)>0);
+            var wrist=p.P["wrist.L"];
+            Vec Tip(int number)=>r.T*(wrist+.84*(Hands.Rig.Tip(p.R,p.P,$"finger{number}-3.L")-wrist)-at);
+            Vec t=Tip(1);
+            Vec average=(t+Tip(2)+Tip(3))/3;
+            Assert.True(average.Length<.012,$"Frame {frame} average {average}");
+            var edge=new Vec(.042,Math.Clamp(t.Y,-.086,.086),Math.Clamp(t.Z,-.0065,.0065));
+            gaps.Add((t-edge).Length*1000);
+            Assert.Equal(near,gaps[^1]<=12);
+        }
+        Assert.True((play.Crew.Prop("phone",70).Turn.Col(0)-play.Crew.Prop("phone",79).Turn.Col(0)).Length>.2);
+        if (miss==0)
+            Assert.Equal(FormattableString.Invariant($"PASS thumb within {gaps.Max():F1} mm of edge"),play.Staging.Test("test_thumb"));
+        else
+            Assert.Contains(FormattableString.Invariant($"Thumb {gaps[miss-70]:F1} mm from edge at {miss}"),
+                Assert.Throws<Failure>(()=>play.Staging.Test("test_thumb")).Message);
+    }
+
+    [Theory]
     [InlineData(30,-20,122.6,61)]
     [InlineData(30,20,73.0,70)]
     [InlineData(50,20,68.9,70)]
