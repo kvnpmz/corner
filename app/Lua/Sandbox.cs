@@ -84,16 +84,43 @@ public sealed partial class FilmLua
             if sources.maths == code then modules.maths = helpers end
             for key, value in pairs(helpers) do env[key] = value end
         end
+        local function tuple(...)
+            local result = array{}
+            for i = 1, select("#", ...) do
+                local value = select(i, ...)
+                if value == nil then value = null end
+                result[i] = value
+            end
+            return result
+        end
+        local previousEvents
+        local function duplicate(input)
+            local row = getmetatable(input) == false and array{} or {}
+            for key, item in pairs(input) do
+                row[key] = type(item) == "table" and duplicate(item) or item
+            end
+            return row
+        end
         local function run(action, name, hook, ...)
             if action == "maths" then return mathematics() end
+            if action == "has" and not sources[name] then return false end
             local values = requireModule(name)
             if action == "read" then return values end
             local fn = type(values) == "table" and rawget(values, hook)
             if action == "has" then return type(fn) == "function" end
             assert(type(fn) == "function", name .. ".lua has no " .. hook .. " hook")
+            if action == "base" then
+                local actor, frame, speech, events = ...
+                if events then previousEvents = events end
+                return fn(actor, frame, duplicate(previousEvents), speech)
+            end
+            if action == "tuple" then return tuple(fn(...)) end
             return fn(...)
         end
+        local running = false
         local function invoke(...)
+            if running then return run(...) end
+            running = true
             local ticks = 0
             exhausted = false
             debug.sethook(function()
@@ -105,6 +132,7 @@ public sealed partial class FilmLua
             end, "", 10000)
             local ok, value = pcall(run, ...)
             debug.sethook()
+            running = false
             if not ok then error(value, 0) end
             return value
         end

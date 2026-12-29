@@ -6,6 +6,10 @@ export GIA_ROOT
 app="$GIA_ROOT/.build/bin/Gia/Release/net10.0/Gia"
 build_gia() (
     cd "$GIA_ROOT"
+    if [ ! -e library/cast ] && [ -d /workspace/corner/library/cast ]; then
+        mkdir -p library
+        cp -R /workspace/corner/library/cast library/cast
+    fi
     (cd native && zig build --prefix "$GIA_ROOT/.build/native" -Doptimize=ReleaseFast -j2)
     dotnet restore tests/Gia.Tests.csproj --configfile NuGet.Config --disable-parallel
     dotnet build tests/Gia.Tests.csproj --no-restore -c Release -m:1

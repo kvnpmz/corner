@@ -12,6 +12,8 @@ public sealed partial class FilmLua : IDisposable
     private readonly int dispatch;
     private readonly int arrayMeta;
     private bool disposed;
+    private JsonArray? previousEvents;
+    private int depth;
     private static readonly UTF8Encoding Utf8 = new(false, true);
 
     public FilmLua(string film, string house, int seed = 0)
@@ -75,11 +77,34 @@ public sealed partial class FilmLua : IDisposable
     public JsonNode? Call(string module, string function, params JsonNode?[] args) =>
         Run("call", module, function, args);
 
+    /// Collect every return value from a Lua function, preserving the position of nils.
+    public JsonArray CallTuple(string module, string function, params JsonNode?[] args) =>
+        Run("tuple", module, function, args)!.AsArray();
+
+    internal JsonNode? CallBase(string module, string actor, int frame, JsonArray events, JsonArray speech)
+    {
+        try
+        {
+            var value = Run("base", module, "base", [actor, frame, speech, previousEvents == events ? null : events]);
+            previousEvents = events;
+            return value;
+        }
+        catch
+        {
+            previousEvents = null;
+            throw;
+        }
+    }
+
     private JsonNode? Run(string action, string module, string function, JsonNode?[] args)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
-        if (memory.Limited || inHost) throw new InvalidOperationException("Cannot re-enter a Lua state from one of its hooks");
+        if (memory.Limited || (inHost && !resolving))
+            throw new InvalidOperationException("Cannot re-enter this Lua hook");
+        if (depth >= 32) throw new InvalidDataException("Too many nested prop lookups");
+        int top = lua.GetTop();
         if (!lua.CheckStack(256 + args.Length)) throw new InvalidDataException("Too many Lua arguments");
+        depth++;
         try
         {
             lua.RawGetInteger(LuaRegistry.Index, dispatch);
@@ -100,7 +125,8 @@ public sealed partial class FilmLua : IDisposable
         finally
         {
             memory.Limited = false;
-            lua.SetTop(0);
+            lua.SetTop(top);
+            depth--;
             GC.KeepAlive(host);
             GC.KeepAlive(memory);
         }

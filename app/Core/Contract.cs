@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace Gia;
 
-public sealed class Failure(string message, int code = 1, string? next = null) : Exception(message)
+public class Failure(string message, int code = 1, string? next = null) : Exception(message)
 {
     public int Code => code;
     public string? Next => next;

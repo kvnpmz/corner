@@ -89,7 +89,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
 
   # test_direct.test_film_length_uses_the_resolved_end
   # test_production.test_movie_check_requires_a_full_length_edit
-  @T08 @tested @porting @ignore
+  @T08 @tested
   Scenario Outline: Apply duration bounds to the resolved film
     Given a valid continuous edit whose end resolves to <frames> frames
     When the complete film is compiled or checked
@@ -113,7 +113,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
 
   # test_direct.test_real_ending_graph
   # test_direct.test_compact_and_named_are_equivalent
-  @T10 @tested @porting @ignore
+  @T10 @tested
   Scenario: Retiming follows the source line
     Given a cut three frames before a line ends and a blink tied to that line
     When the line end moves from frame 1533 to 1539
@@ -122,7 +122,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
 
   # test_direct.test_fail_closed
   # test_direct.test_cut_cycle_and_camera
-  @T11 @tested @porting @ignore
+  @T11 @tested
   Scenario Outline: Reject an impossible edit
     Given a scene with <defect>
     When its direction is checked
@@ -136,7 +136,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
 
   # test_direct.test_camera_and_speech_independent
   # test_scene_checks.test_silent_custom_rig_and_one_frame_shot
-  @T12 @tested @porting @ignore
+  @T12 @tested
   Scenario: Sample a camera at picture boundaries
     Given a camera move over a shot of at least two frames
     When the camera track is resolved
@@ -144,7 +144,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
     And a single-frame shot can also be sampled
 
   # test_direct.test_overlap_and_explicit_blend
-  @T13 @tested @porting @ignore
+  @T13 @tested
   Scenario: Resolve an intentional gesture overlap
     Given two gestures make nonzero contributions to the same control of one actor on one frame
     When the later gesture has no blending instruction
@@ -163,7 +163,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
 
   # test_stillness.test_a_named_part_follows_the_edit
   # test_stillness.test_a_hold_needs_a_reason_and_stays_in_its_shot
-  @T15 @tested @porting @ignore
+  @T15 @tested
   Scenario: Declare an intentional pause
     Given a shot with a reasoned hold tied to a moving cut
     When the scene is retimed
@@ -191,7 +191,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
     Then the scene can estimate starts from the recording and written words
 
   # test_crew.test_a_cue_can_land_on_a_word
-  @T18 @tested @post28 @porting @ignore
+  @T18 @tested @post28
   Scenario Outline: Choose the occurrence of a spoken word
     Given line all says "Well, that is all that I did." starting at sample 32000
     And the second "that" starts one second into the take
@@ -206,7 +206,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
 
   # test_crew.test_moments_and_when_share_the_timing_with_python
   # test_crew.test_mistakes_are_explained
-  @T19 @tested @post28 @porting @ignore
+  @T19 @tested @post28
   Scenario: Share a moment between cues and episode code
     Given the moment pop is frame 50 and the look named see peaks at moment.pop
     When body motion uses cue.see.peak for that look and a prop uses moment.pop+5
@@ -214,7 +214,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
     And a reference to an undeclared moment is refused
 
   # test_direct.test_until_holds_a_gesture_to_a_place_in_the_film
-  @T20 @tested @post28 @porting @ignore
+  @T20 @tested @post28
   Scenario: Hold a gesture through a named time before releasing it
     Given a nod peaks on frame 30 with until set to a line starting on frame 66
     When the performance is sampled
@@ -222,7 +222,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
     And giving the nod both hold and until is refused
 
   # test_direct.test_bend_folds_the_body_over_and_gives_it_back
-  @T21 @tested @post28 @porting @ignore
+  @T21 @tested @post28
   Scenario: Bend to pick something up
     Given a default bend peaking at frame 45 with a six-frame hold
     When it plays over the base performance
@@ -231,7 +231,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
     And a conflicting unblended lean is refused
 
   # test_direct.test_camera_holds_either_side_of_a_named_move
-  @T22 @tested @porting @ignore
+  @T22 @tested
   Scenario: Move the camera for part of a shot
     Given a word begins on frame 12 and a gesture peaks on frame 32
     When a camera moves from that word until that peak

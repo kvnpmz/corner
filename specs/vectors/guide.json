@@ -1,0 +1,24 @@
+{
+  "marks": {"door": [1.5, 1.5, -2]},
+  "surfaces": {"table": [0, 0, 1.4, 0.9, 0.75]},
+  "props": {
+    "dish": {"at": [0.2, 0.75, 0.1], "solid": {"cylinder": [0.1, 0.04]}, "spots": {"potato": [0, 0.08, 0]}},
+    "phone": {"at": "G.pocket.R", "solid": {"box": [0.07, 0.15, 0.01], "at": [0, -0.075, 0]}}
+  },
+  "moments": {"rings": 160},
+  "actors": {
+    "C": {"sit": [0.3, 0.75, 180], "idle": "calm"},
+    "G": {"stand": [1.6, -1.8, 0], "idle": "still"}
+  },
+  "actions": [
+    ["proud", "C", "feel", 0, {"mood": "warm"}],
+    ["eyes", "C", "look", 10, {"to": "dish.potato"}],
+    ["hold", "C", "hand", 20, {"side": "L", "to": "dish", "grip": "rim", "until": "cue.offer.peak"}],
+    ["offer", "dish", "move", 52, {"to": [0.2, 0.75, -0.2], "over": 30}],
+    ["arrive", "G", "walk", 120, {"to": [0.9, 0.2], "face": "door", "gait": "stroll"}],
+    ["notice", "G", "look", 100, {"to": "C", "until": "moment.rings"}],
+    ["grab", "G", "hand", "moment.rings+10", {"side": "R", "to": "phone", "grip": "card"}],
+    ["his", "phone", "move", "cue.grab.peak", {"with": "G.R"}],
+    ["show", "G", "hand", "cue.his.peak+20", {"side": "R", "pose": "show"}]
+  ]
+}

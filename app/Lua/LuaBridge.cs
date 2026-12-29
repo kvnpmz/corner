@@ -8,7 +8,7 @@ public sealed partial class FilmLua
 {
     private readonly Dictionary<string, Func<JsonNode?[], JsonNode?>> callbacks = new(StringComparer.Ordinal);
     private readonly LuaFunction host;
-    private bool inHost;
+    private bool inHost, resolving;
 
     /// Give a film a named operation, callable as gia("name", ...), without exposing the host environment.
     public FilmLua Bind(string name, Func<JsonNode?[], JsonNode?> function)
@@ -34,12 +34,14 @@ public sealed partial class FilmLua
     private int Native(nint state)
     {
         var limited = memory.Limited;
+        bool enclosingHost = inHost, enclosingLookup = resolving;
         memory.Limited = false;
         inHost = true;
         try
         {
             if (state != lua.Handle || !lua.CheckStack(256)) throw new InvalidOperationException("Invalid Lua stack");
             string name = Text(1);
+            resolving = name is "spot" or "prop_at";
             switch (name)
             {
                 case "rng":
@@ -82,7 +84,8 @@ public sealed partial class FilmLua
         }
         finally
         {
-            inHost = false;
+            inHost = enclosingHost;
+            resolving = enclosingLookup;
             memory.Limited = limited;
         }
     }

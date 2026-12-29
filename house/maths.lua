@@ -101,6 +101,18 @@ matrix = operator("mat", {
     __unm = function(a) return matrix(-a[1], -a[2], -a[3]) end
 })
 
+--- Locate a mark, prop or part of an actor on a given frame.
+function api.spot(name, frame, side)
+    local result = gia("spot", name, frame, side or "L")
+    return vec(result[1]), mat(result[2]), vec(result[3])
+end
+
+--- Locate another prop while directing a moving object.
+function api.prop_at(name, frame)
+    local result = gia("prop_at", name, frame)
+    return vec(result[1]), mat(result[2])
+end
+
 api.X, api.Y, api.Z, api.O = vec(1, 0, 0), vec(0, 1, 0), vec(0, 0, 1), vec(0)
 api.identity = function() return mat(api.X, api.Y, api.Z) end
 api.rx = function(degrees) return mat(gia("rx", degrees)) end
