@@ -33,3 +33,20 @@ Keep [PLAN.md](PLAN.md) and [TASK.md](TASK.md) with this copy. The command lives
 The converter reads the original brief, script, cue sheet and voice choices. It leaves edited files alone. The translated film has its own folder in `films/56`. Old voice files stay in the original cache. The word times on this remake come from the released performance.
 
 Edit `scene.lua` for the shots and gestures, and `voices.lua` for the reading choices. The film can load more Lua from its own folder, like `blocking.lua` here. Run `check` to try an edit in memory. Run `compile` to keep the edit, sampled cameras, speech and gestures in `out`. A changed source or damaged track invalidates that saved performance. The old review notes describe the original movie. The remake needs its own review.
+
+## Hear the film
+
+For a new film, use the following commands after writing the script and choosing the voices.
+
+```sh
+./gia build 56 voices
+./gia direct 56 takes --timing
+./gia build 56 approve
+./gia build 56 prep
+```
+
+Use your own film number. A remake with saved choices can go straight to `prep`. The first command asks Pocket TTS or Phonon for the alternatives that have no recording yet. It saves new takes in GIA’s library. Pick your readings in `voices.lua`. Approval here locks those recordings. The owner still decides whether to release the film.
+
+Prep makes the performance, subtitles and sound layers. `sound.lua` says when to place each sound and how to mix it. Use `house.audio` for the shared effects. `checks.lua` can call for silence, a sound on a particular frame or conditions on the individual layers.
+
+The local listener hears both the words and their times. The doctor reports which chip it uses. On a machine without working Vulkan you can explicitly change the setting in `gia.toml` to `cpu`. If a word sounds wrong, the check listens again with a little silence on each side. [The listening comparison](guides/Listening.md) names every change in the old films.

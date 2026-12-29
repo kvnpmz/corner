@@ -69,7 +69,7 @@ public sealed partial class FilmLua
             if not code then return end
             local function operator(kind, functions)
                 local meta = {__metatable = kind}
-                for _, operation in ipairs({"__index", "__add", "__sub", "__mul", "__div", "__unm"}) do
+                for _, operation in ipairs({"__index", "__add", "__sub", "__mul", "__div", "__unm", "__pow", "__len"}) do
                     meta[operation] = functions[operation]
                 end
                 return function(...) return setmetatable({...}, meta) end
@@ -83,6 +83,23 @@ public sealed partial class FilmLua
             modules[name] = helpers
             if sources.maths == code then modules.maths = helpers end
             for key, value in pairs(helpers) do env[key] = value end
+            local audio = sources["house.audio"]
+            if audio then
+                local buffers = setmetatable({}, {__mode="k"})
+                local function hold(clip, collect)
+                    buffers[clip] = true
+                    if collect then
+                        collectgarbage("collect")
+                        local ids = array{}
+                        for item in pairs(buffers) do ids[#ids+1] = item[1] end
+                        gia("audio.keep", ids)
+                    end
+                    return clip
+                end
+                local module = assert(load(audio, "@house/audio.lua", "t", env))(operator, hold)
+                modules["house.audio"] = module
+                if sources.audio == audio then modules.audio = module end
+            end
         end
         local function tuple(...)
             local result = array{}
@@ -103,6 +120,7 @@ public sealed partial class FilmLua
         end
         local function run(action, name, hook, ...)
             if action == "maths" then return mathematics() end
+            if action == "present" then return sources[name] ~= nil end
             if action == "has" and not sources[name] then return false end
             local values = requireModule(name)
             if action == "read" then return values end

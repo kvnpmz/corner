@@ -10,6 +10,17 @@ build_gia() (
         mkdir -p library
         cp -R /workspace/corner/library/cast library/cast
     fi
+    if [ -d /workspace/corner/engine/fonts ]; then
+        mkdir -p library/fonts library/music
+        cp -n /workspace/corner/engine/fonts/Inter-Bold.ttf /workspace/corner/engine/fonts/Inter-LICENSE.md library/fonts/
+        cp -n /workspace/corner/audio/music/neon_drive.wav /workspace/corner/audio/music/skyline_car.mp3 library/music/
+    fi
+    source_nano="$(awk -F'"' '/^nano = / {print $2}' gia.toml)"
+    if [ -d "$source_nano/models/nano" ] && [ -d "$source_nano/work/site" ]; then
+        mkdir -p .deps/nano/models .deps/nano/work
+        if [ ! -e .deps/nano/models/nano ]; then cp -R "$source_nano/models/nano" .deps/nano/models/; fi
+        if [ ! -e .deps/nano/work/site ]; then cp -R "$source_nano/work/site" .deps/nano/work/; fi
+    fi
     (cd native && zig build --prefix "$GIA_ROOT/.build/native" -Doptimize=ReleaseFast -j2)
     dotnet restore tests/Gia.Tests.csproj --configfile NuGet.Config --disable-parallel
     dotnet build tests/Gia.Tests.csproj --no-restore -c Release -m:1

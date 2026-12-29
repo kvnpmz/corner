@@ -28,7 +28,7 @@ public static partial class Sound
                 return (float[])item.Value.Data.Clone();
             }
         }
-        var raw = Raw(path);
+        var raw = DecodeTake(path,hash);
         Data.Require(Files.Sha(path) == hash, path, "recording changed during decoding");
         var x = Trim(raw, profile, cut, path);
         lock (recent)

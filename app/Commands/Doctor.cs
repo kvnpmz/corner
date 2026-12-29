@@ -38,6 +38,15 @@ public static class Doctor
         });
         Probe("lua", () => FilmLua.Probe(ctx.Home) + " • sealed house file and repeated seed");
         Probe("numbers", Numbers.Check);
+        foreach (var (key, voice) in Parts.Voices)
+            Probe(key, () => voice is ExternalVoice external ? external.Check(ctx) : voice.Version);
+        Probe("listener", () =>
+        {
+            using var ears = Parts.Listener(ctx);
+            string device = ears is Nano nano ? " • " + nano.DeviceName : "";
+            result.Data["listener"] = new { name = ctx.Settings.Text("listener.name","nano"), backend = ears.Backend, device = ears is Nano n ? n.DeviceName : ears.Backend };
+            return $"{ctx.Settings.Text("listener.name","nano")} • {ears.Backend}{device}";
+        });
         TriangleFrame? image = null;
         Probe("render", () =>
         {

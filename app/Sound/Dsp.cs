@@ -107,19 +107,36 @@ public static partial class Dsp
         }
         for (int i = 0; i < weights.Length; i++) weights[i] /= total;
         var result = new double[x.Length];
-        for (int i = 0; i < n; i++)
-            for (int c = 0; c < channels; c++)
+        int first = Math.Min(radius, n) * channels, stop = x.Length - first;
+        int width = Vector<double>.Count;
+        for (int i = 0; i < x.Length;)
+        {
+            if (i >= first && i <= stop - width && Vector.IsHardwareAccelerated)
             {
-                int at = i * channels + c;
-                double sum = weights[0] * x[at];
+                var sum = new Vector<double>(x.Slice(i, width)) * weights[0];
                 for (int j = radius; j > 0; j--)
                 {
-                    int a = Reflect(i - j, n) * channels + c;
-                    int b = Reflect(i + j, n) * channels + c;
+                    int d = j*channels;
+                    var a = new Vector<double>(x.Slice(i-d, width));
+                    var b = new Vector<double>(x.Slice(i+d, width));
+                    sum += (a + b) * weights[j];
+                }
+                sum.CopyTo(result, i);
+                i += width;
+            }
+            else
+            {
+                int sample = i / channels, c = i % channels;
+                double sum = weights[0] * x[i];
+                for (int j = radius; j > 0; j--)
+                {
+                    int a = Reflect(sample - j, n) * channels + c;
+                    int b = Reflect(sample + j, n) * channels + c;
                     sum += weights[j] * (x[a] + x[b]);
                 }
-                result[at] = sum;
+                result[i++] = sum;
             }
+        }
         return result;
 
         static int Reflect(int index, int count)

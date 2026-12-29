@@ -10,6 +10,7 @@ blender = "/workspace/tools/blender/current/blender"
 nano = "/workspace/test/parakeet_vs_cohere"
 
 [listener]
+name = "nano"
 backend = "vulkan"
 
 [limits]

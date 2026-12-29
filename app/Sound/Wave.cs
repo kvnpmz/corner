@@ -14,7 +14,7 @@ public static partial class Wave
         Data.Require(channels is 1 or 2 && rate > 0, path, "use a mono or stereo track and a positive rate");
         var info = ProcessTool.Info("ffmpeg", [
             "-nostdin", "-v", "error", "-xerror", "-threads", "1", "-filter_threads", "1",
-            "-protocol_whitelist", "file,pipe", "-i", source, "-ac", channels.ToString(CultureInfo.InvariantCulture),
+            "-protocol_whitelist", "file,pipe", "-i", source, "-map", "0:a:0", "-ac", channels.ToString(CultureInfo.InvariantCulture),
             "-ar", rate.ToString(CultureInfo.InvariantCulture), "-f", "f32le", "-"
         ]);
         using var process = Process.Start(info) ?? throw Failure.Missing("Cannot start FFmpeg");

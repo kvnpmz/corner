@@ -15,7 +15,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
   # test_production.test_speaker_routing_and_custom_alternate
   # test_voices.test_engine_routes_caches_and_hears
   # test_voices.test_marv_timing
-  @T02 @tested @porting @ignore
+  @T02 @tested
   Scenario: Preserve the voices of the leads
     Given Marv and Gus speak and a guest has a listed alternate voice
     When their readings are resolved
@@ -47,7 +47,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
 
   # test_direct.test_replacement_take_and_job_result
   # test_production.test_measure_reuse_and_hash_lock
-  @T04 @tested @porting @ignore
+  @T04 @tested
   Scenario: Take approval is specific to the chosen recordings
     Given the filmmaker locked a measured reading with a reason
     When the chosen recording is replaced under the same name
@@ -181,7 +181,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
 
   # test_crew.test_heard_words_are_matched_and_moved_out_of_silence
   # test_crew.test_without_measured_times_the_pauses_place_the_words
-  @T17 @tested @post28 @porting @ignore
+  @T17 @tested @post28
   Scenario: Find useful word anchors with imperfect speech recognition
     Given a known script and a trimmed take with a pause
     When most heard words match but an interior word is misheard
@@ -240,7 +240,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
     But a reversed, empty or out-of-shot move is refused
 
   # test_production.test_shortening_an_audition_keeps_the_original
-  @T23 @tested @porting @ignore
+  @T23 @tested
   Scenario: Shorten a quiet interval inside one reading
     Given an audition with silence between take frames 8 and 17
     When a read requests shorten [8,17]

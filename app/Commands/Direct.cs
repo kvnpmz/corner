@@ -60,10 +60,14 @@ public static partial class Direct
             var shot = shots.FirstOrDefault(s => s.S("id") == key) ?? throw new Failure($"{key}: choose a shot ID");
             beats = beats.Where(p => p.Value.I("start") < shot.I("end") && p.Value.I("end") > shot.I("start")).ToDictionary();
             result.Data["shot"] = shot;
+            var captions = film.Captions.Select(Data.Obj).Where(c => c.I("start") < shot.I("end") && c.I("end") > shot.I("start")).ToArray();
+            result.Data["subtitles"] = captions;
             result.Note($"{key} [{shot.I("start")},{shot.I("end")}) camera={shot.S("camera")} visible={shot["visible"]?.ToJsonString()}")
                   .Note($"lines={shot["lines"]?.ToJsonString()} offscreen={shot["offscreen"]?.ToJsonString()} {shot.S("action")}");
             if (shot["move"] is JsonObject move) result.Note($"camera moves from frame {move.I("first")} to {move.I("last")}");
             if (shot["hold"] is JsonObject hold) result.Note($"hold [{hold.I("start")},{hold.I("end")}) {hold.S("why")}");
+            foreach (var caption in captions)
+                result.Note($"subtitle [{caption.I("start")},{caption.I("end")}) {caption.S("text").Replace("\n", " / ")}");
         }
         else if (mode == "actor")
         {
@@ -81,7 +85,8 @@ public static partial class Direct
             var cuts = shots.ToDictionary(s => s.S("id"), s => s.I("start"));
             result.Data["frames"] = plan.Frames;
             result.Data["cuts"] = cuts;
-            result.Note($"{plan.Frames} frames, {cuts.Count} shots, {beats.Count} actions");
+            result.Data["subtitles"] = film.Captions;
+            result.Note($"{plan.Frames} frames, {cuts.Count} shots, {beats.Count} actions, {film.Captions.Count} subtitles");
             result.Note("cuts " + string.Join(" ", cuts.Select(pair => pair.Key + "@" + pair.Value)));
         }
         result.Data["beats"] = beats;
@@ -95,12 +100,18 @@ public static partial class Direct
     /// Check, measure, compile or preview the scene written in Lua.
     public static Result Run(Context ctx)
     {
-        var args = ctx.Parse("dry-run");
+        var args = ctx.Parse("dry-run timing");
         if (args.Words is ["actions"]) return Actions(ctx);
         args.Require(2, 3);
         ctx.Select(args[0]);
         var mode = args[1];
         string key = args.Count == 3 ? args[2] : "";
+        if (args.Has("timing") && mode != "takes") throw Failure.Usage($"--timing does not go with {mode}");
+        if (mode is "takes" or "take")
+        {
+            if (mode == "take" ? !Directions.Identifier(key) : key.Length != 0) throw Failure.Usage("Supply one ID for take only");
+            return Voicebank.Inspect(ctx,mode == "take" ? key : null,args.Has("timing"));
+        }
         if (mode is not ("check" or "compile" or "shot" or "actor"))
             throw Failure.Usage("Choose actions, check, compile, shot or actor");
         if ((mode is "shot" or "actor") != (key != "") || key != "" && !Directions.Identifier(key))

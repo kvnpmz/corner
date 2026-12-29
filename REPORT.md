@@ -1,0 +1,11 @@
+# How GIA compares
+
+**The sound and movement match the released films within the agreed limits.** Work on the pictures, checks, commands, surrounding jobs and trial is still under way. There is no release decision yet.
+
+Across Parts 18 through 56, GIA reproduced all 65,556 frame numbers, 1,136 shots and 1,968 cue spans. The largest movement difference was less than two trillionths. The original line and word times keep this comparison fair.
+
+All 234 sound layers exceeded 0.999 correlation. The largest level difference was under a millionth of a decibel. All 1,075 subtitle cues match byte for byte. Part 56 runs its translated movement and sound. Other films in these comparisons use the original authored decisions as test inputs, with the shared work done by GIA.
+
+The old speech check flagged 129 of 808 lines. Accepting figures as spoken numbers removed 46 flags. Believing the second hearing removed another 41. Changing listeners cleared 18 lines and flagged 15 others, leaving 39. [Every difference is listed here](guides/Listening.md). For twenty takes the new listener took a median 4.87 seconds, including 3.03 seconds of processor time, once the graphics driver had warmed up. The original study put the old listener at about 320 processor seconds. We kept the old listener out of GIA.
+
+[Build evidence and limits](PROGRESS.md) include the tests, private comparisons and open work.

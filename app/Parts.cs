@@ -4,8 +4,26 @@ public sealed record Command(Func<Context, Result> Run, string Description, para
 
 public static class Parts
 {
+    public static readonly IReadOnlyDictionary<string, IVoice> Voices = new Dictionary<string, IVoice>
+    {
+        ["pocket"] = new ExternalVoice("pocket_tts", "pocket-tts 3.3.0", "marv", "javert", "jean"),
+        ["phonon"] = new ExternalVoice("phonon", "ptts 0.9.0")
+    };
+
+    public static readonly IReadOnlyDictionary<string, Func<Context, IListener>> Listeners = new Dictionary<string, Func<Context, IListener>>
+    {
+        ["nano"] = ctx => new Nano(ctx,ctx.Settings.Number("listener.threads"))
+    };
+
+    public static IListener Listener(Context ctx)
+    {
+        string name = ctx.Settings.Text("listener.name","nano");
+        return Listeners.TryGetValue(name,out var create) ? create(ctx) : throw Failure.Usage($"Unknown listener {name}");
+    }
+
     public static readonly Dictionary<string, Command> Commands = new(StringComparer.Ordinal)
     {
+        ["build"] = new(Build.Run, "Build and wait", "gia build 56 voices", "gia build 56 approve"),
         ["convert"] = new(ConvertFilm.Run, "Translate released cues and readings into editable Lua", "gia convert 56"),
         ["direct"] = new(Direct.Run, "Check, measure and preview a scene", "gia direct actions", "gia direct 56 compile", "gia direct 56 shot shoe"),
         ["doctor"] = new(Doctor.Run, "Check this computer and prove the film tools work together", "gia doctor --json"),
@@ -14,6 +32,8 @@ public static class Parts
 
     public static Dictionary<string, string[]> Strategies() => new()
     {
+        ["voices"] = Voices.Keys.ToArray(),
+        ["listener"] = Listeners.Keys.ToArray(),
         ["drawing"] = ["egl"],
         ["commands"] = Commands.Keys.Order().ToArray()
     };

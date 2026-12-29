@@ -9,6 +9,9 @@ namespace Gia;
 public sealed record Performance(ScenePlan Plan, Animation Animation, Dictionary<string, double[][]> Articulation,
                                  CameraRow[] Cameras, JsonObject Voices)
 {
+    public JsonArray Captions { get; init; } = [];
+    public string Sidecar { get; init; } = "";
+
     /// Use the same final jaw, body and prop placements for the lens, rehearsal and picture.
     public static Crew Playback(ScenePlan plan, Animation animation, IFilmHooks? hooks = null)
     {
@@ -22,7 +25,7 @@ public sealed record Performance(ScenePlan Plan, Animation Animation, Dictionary
 public static partial class Directed
 {
     static readonly string[] Output = ["cues.json", "voices.json", "performance.json", "shots.json", "cameras.json",
-                                        "animation.json", "articulation.json"];
+                                        "animation.json", "articulation.json", "candidate.srt"];
     [LibraryImport("libc", EntryPoint = "link", StringMarshalling = StringMarshalling.Utf8, SetLastError = true)]
     private static partial int Link(string source, string target);
 
@@ -81,6 +84,10 @@ public static partial class Directed
         }
         foreach (string path in Directory.EnumerateFiles(ctx.House, "*.lua").Order())
             hashes["house/" + Path.GetFileName(path)] = Files.Sha(path);
+        foreach (string folder in new[] { Files.Inside(ctx.Film, "media"), Files.Inside(ctx.Home,"library","music") })
+            if (Directory.Exists(folder))
+                foreach (string path in Directory.EnumerateFiles(folder).Order())
+                    hashes[Path.GetRelativePath(ctx.Home,path)] = Files.Sha(Files.Inside(folder,Path.GetFileName(path)));
         hashes["app"] = Files.Sha(typeof(Directed).Assembly.Location);
         return hashes;
     }
@@ -90,7 +97,7 @@ public static partial class Directed
     {
         scene ??= lua.Read("scene").Obj();
         var voices = lua.Read("voices").Obj();
-        events ??= Voicebank.Locked(ctx, scene, voices);
+        events ??= Dialogue(ctx,lua,scene,voices);
         var plan = Directions.Resolve(scene, events, SceneSetup.ReadHouse(ctx.House), checkLength: checkLength);
         var hooks = new FilmHooks(lua, plan);
         var art = Articulation.Speech(plan, e => Voicebank.Samples(ctx, e));
@@ -101,7 +108,9 @@ public static partial class Directed
             var (at, turn, _) = crew.Spot(key, f);
             return (at, turn);
         });
-        return new(plan, anim, art, cameras, voices);
+        var captions = Subtitles.Compose(events, plan.Board.A("shots"), plan.Frames, scene.O("subtitles"), e => Voicebank.Samples(ctx,e));
+        string srt = Subtitles.Write(captions);
+        return new(plan, anim, art, cameras, voices) { Captions = Subtitles.Read(srt), Sidecar = srt };
     }
 
     public static Performance Compile(Context ctx, bool publish = true)
@@ -120,7 +129,8 @@ public static partial class Directed
             ["shots.json"] = Encode(plan.Board),
             ["cameras.json"] = Encode(new { frames = film.Cameras.Select(c => c.Json()) }),
             ["animation.json"] = Encode(film.Animation),
-            ["articulation.json"] = Encode(film.Articulation)
+            ["articulation.json"] = Encode(film.Articulation),
+            ["candidate.srt"] = Encoding.UTF8.GetBytes(film.Sidecar)
         };
         var hashes = bundle.ToDictionary(p => p.Key, p => Digest(p.Value));
         bundle["direction.json"] = Encode(new { version = 2, inputs = before, actors = plan.Setup.Actors.Keys().Order(), outputs = hashes, beats = plan.Beats });
@@ -157,6 +167,7 @@ public static partial class Directed
         Require(JsonNode.DeepEquals(plan.Board, Read("shots")) && JsonNode.DeepEquals(plan.Beats, receipt["beats"]), "direction.json", hint);
         var cameras = Read("cameras").Obj().A("frames").Select(r => CameraRow.Read(r.Arr())).ToArray();
         Require(cameras.Length == plan.Frames, "cameras.json", hint);
-        return new(plan, animation, art, cameras, Read("voices").Obj());
+        var srt = Encoding.UTF8.GetString(bundle["candidate.srt"]);
+        return new(plan, animation, art, cameras, Read("voices").Obj()) { Captions = Subtitles.Read(srt), Sidecar = srt };
     }
 }

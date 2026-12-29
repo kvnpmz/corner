@@ -69,9 +69,14 @@ public static partial class Voicebank
     }
 
     /// Verify a saved take lock, allowing timing revisions but keeping the recorded text and word starts.
-    public static JsonArray Locked(Context ctx, JsonObject scene, JsonObject voices)
+    public static JsonArray Locked(Context ctx, JsonObject scene, JsonObject voices, FilmLua? lua = null)
     {
         string Source(string name) => Files.Inside(ctx.Out, name);
+        if (File.Exists(Source("take-decisions.json")) && Files.Load(Source("take-decisions.json")).Obj().S("format") == "gia")
+        {
+            using var owned = lua == null ? new FilmLua(ctx.Film,ctx.House) : null;
+            return Conform(ctx, lua ?? owned!);
+        }
         var selected = Source("saved-times.json");
         if (!File.Exists(selected)) throw Failure.Refuse("Missing locked takes", $"gia build {ctx.Episode} voices");
         var saved = Directions.Index(Files.Load(selected), "line");
@@ -96,6 +101,11 @@ public static partial class Voicebank
             JsonArray reads = row.ContainsKey("reads") ? row.A("reads") : new JsonArray(text, text);
             Require(pick >= 0 && pick < reads.Count, key, "choose an auditioned reading");
             var spec = reads[pick] as JsonObject;
+            string delivery = spec?.S("delivery",text) ?? reads[pick].Str();
+            string voice = spec?.S("voice",Leads.GetValueOrDefault(actor,voices.O("voices").S(actor))) ??
+                Leads.GetValueOrDefault(actor,voices.O("voices").S(actor));
+            Require(e.S("delivery",text) == delivery && row.S("direction") == e.S("direction") && e.S("voice") == voice,
+                key, "the selected reading changed, audition and approve it again");
             string tag = spec?.S("tag", $"{key}-{pick}") ?? $"{key}-{pick}";
             string? repair = spec?.S("repair");
             if (spec?.ContainsKey("shorten") == true)

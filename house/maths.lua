@@ -238,6 +238,7 @@ end
 function api.rng(seed)
     local id = gia("rng", seed)
     return {
+        id = id,
         random = function(_, size) return gia("random", id, size) end,
         standard_normal = function(_, size) return gia("standard_normal", id, size) end,
         uniform = function(_, low, high, size)
