@@ -20,6 +20,31 @@ public sealed class BusinessFurnitureTests
         Assert.Equal(.7607, heights.Min(), 12);
     }
 
+    [Theory]
+    [InlineData(.18, .75225)]
+    [InlineData(.1959, .7468070539419087)]
+    [InlineData(.1961, .7605)]
+    public void TheSkinBetweenTwoHandPointsCanStillCutTheTableEdge(double approach, double atLip)
+    {
+        Surface table = new(.4, .6, 1, .8, .76);
+        var pose = Furniture.Hooks(new(), table, new(.4, 0, .5, .5, .46));
+        var wood = new Mesh();
+        wood.Box((.4, .72, .6), (1, .08, .8), "ffffff");
+        var top = MeshChecks.Triangles(wood);
+        foreach (var height in new[] { .744, .7605 })
+        {
+            Vec[] hand = [new(.4, height, approach), new(.39, .744, .22), new(.41, .744, .22)];
+            pose.Touch!("L", hand);
+            Assert.All(hand.Where(p => p.Z >= .2), p => Assert.Equal(.7605, p.Y, 12));
+            var cut = Furniture.ClippedY(hand, .2);
+            Assert.Equal(4, cut.Length);
+            double expected = Math.Max(height, atLip);
+            Assert.Equal(expected, cut.Min(), 12);
+            var skin = MeshChecks.Triangles(hand);
+            Assert.Equal(expected < table.Height, MeshChecks.Penetration(skin, top) != null);
+        }
+    }
+
     [Fact]
     public void OnlyTheOverlappingHandAndClothesMoveAndTheShinStaysBelowTheSeat()
     {
