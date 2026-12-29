@@ -29,7 +29,7 @@ local scene={
         fedora={at="H.brow",turn={6,0,5},by="brim",spots={brim={0,-.034,.103},edge={-.105,.01,.109}},set="room"},
         black={at={.055,1.43,.564},turn={20,-15,2},set="room",solid=phone},
         white={at={-.334,.769,2.478},turn={-90,172,0},set="room",solid=phone,spots={low={-.01,-.031,-.008},high={-.01,.024,-.008}}},
-        steel={at={.31,.777,2.488},turn={0,7,0},set="room",solid={at={0,-.021,.01},box={.229,.042,.113}},spots={handle={-.061,.018,.025}}},
+        steel={at={.31,.777,2.488},turn={0,7,0},set="room",solid={at={0,-.021,.01},box={.229,.042,.113}},spots={handle={-.061,.018,.025},heel={-.093,.037,.063}}},
         fork={at="lua",set="room",solid={at={0,-.035,0},box={.016,.18,.018}}}
     },
     cameras=cut.cameras(),shots=cut.shots(),actions=require("action"),

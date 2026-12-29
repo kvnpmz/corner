@@ -87,8 +87,9 @@ function checks.constraints(play,c)
         return a+r*vec(.126,0,-.037),vec(.31,.777,2.488)+ry(7)*vec(.126,0,-.037)
     end,{tolerance=.0001,every=true})
     c.contact("grip",{799,when("line.ceiling.end")},function(f)
-        return palm(play,"B","R",f),(spot("steel.handle",f))
-    end,{tolerance=.045})
+        local p=play.pose("B",f)
+        return d.drawn(p,"R",p.P["finger1-1.R"]),(spot("steel.heel",f))
+    end,{tolerance=.028})
     c.clearance("release",{1104,1107},function(f)
         return palm(play,"B","R",f)[2]-spot("steel.handle",f)[2]
     end,{minimum=.09,every=true})
@@ -98,11 +99,13 @@ function checks.constraints(play,c)
     end,{tolerance=.003,every=true})
     local function heart(who)
         return function(f)
-            return palm(play,who,"R",f),(spot(who..".chest.L",f))
+            local _,normal=d.hand_axes(play.pose(who,f),"R")
+            local surface=palm(play,who,"R",f)+normal*.023
+            return surface,(spot(who..".chest.L",f))
         end
     end
-    c.contact("cleans",{when("word.toast.cleans"),1519},heart("M"),{tolerance=.036})
-    c.contact("blessing",{1531,1546},heart("B"),{tolerance=.036})
+    c.contact("cleans",{when("word.toast.cleans"),1519},heart("M"),{tolerance=.03})
+    c.contact("blessing",{1531,1546},heart("B"),{tolerance=.03})
 end
 
 return checks
