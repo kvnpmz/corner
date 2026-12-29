@@ -65,6 +65,29 @@ public sealed class BusinessTests
     }
 
     [Fact]
+    public void CuttingAwayDuringATemporaryHandCueBringsBackThePreviousGripUntilLetGo()
+    {
+        var scene = BusinessFilm.Cup();
+        scene["shots"] = JsonNode.Parse("""
+            [{"id":"hold","at":0,"camera":"one","visible":["M"]},
+             {"id":"away","at":50,"camera":"one","visible":["C"]},
+             {"id":"back","at":80,"camera":"one","visible":["M"]}]
+            """);
+        var actions = scene.A("actions");
+        actions.Add(new JsonArray("take","M","hand",20,Data.Object(new { side="R",to="cup",grip="rim" })));
+        var steady = BusinessFilm.Play(scene);
+        actions.Add(new JsonArray("pause","M","hand",40,Data.Object(new { side="R",to="lap",rise=6,until=60,fall=6 })));
+        var returning = BusinessFilm.Play(scene);
+        actions.Add(new JsonArray("free","M","hand",100,Data.Object(new { side="R",to="hang",rise=8 })));
+        var released = BusinessFilm.Play(scene);
+        Assert.Equal(new[] { "take","pause","take","free" },released.Crew.Steps[("M","R")].Select(s=>s.Key));
+        Assert.True((steady.Wrist(43)-returning.Wrist(43)).Length>.1);
+        Assert.True((returning.Wrist(130)-released.Wrist(130)).Length>.1);
+        Assert.True((steady.Wrist(81)-released.Wrist(81)).Length<.001);
+        Assert.True((steady.Wrist(130)-returning.Wrist(130)).Length<.001);
+    }
+
+    [Fact]
     public void MissingPaintAndUnknownPropNamesAreReportedSeparately()
     {
         var scene = BusinessFilm.Cup();
