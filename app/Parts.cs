@@ -123,6 +123,7 @@ public static class Parts
         ["prompt"] = new(Prompt.Run, "Start a film chat", "gia prompt write", "gia prompt plan 26", "gia prompt save 26 draft.md --title \"Late Bus\"", "gia prompt check 26", "gia prompt produce 26", "gia prompt iterate 26 --notes @feedback.txt", "gia prompt release 26 --sha SHA", "gia prompt audit"),
         ["metrics"] = new(Metrics.Run, "Measure work", "gia metrics --episodes 42-46", "gia metrics --discover 26", "gia metrics --audit 42-46", "gia metrics --audit 42-46 --against 37-41 --draft"),
         ["lint"] = new(Lint.Run, "Check the project", "gia lint", "gia lint 26 --strict", "gia lint --json"),
+        ["workshop"] = new(Workshop.Run,"Rehearse and map","gia workshop map --check","gia workshop map 56","gia workshop cycle 56"),
         ["index"] = new(IndexCommand.Run,"Search history","gia index refill","gia index find fern","gia index film 56","gia index frames 56 0,55"),
         ["inspect"] = new(Inspect.Run, "Read source or maps", "gia inspect app/Ensemble/Hands.cs --symbol Hands.Touching", "gia inspect house/drawing.lua --outline", "gia inspect --map 56", "gia inspect house/drawing.lua --summary", "gia inspect house/drawing.lua --imports", "gia inspect app/Model/Mesh.cs --callers Mesh.At", "gia inspect house/drawing.lua --changed --base saved/drawing.lua", "gia inspect house/drawing.lua --budget 400 --page 2 --if-sha 0123456789ab"),
         ["help"] = new(Help.Run, "Search and list", "gia help doctor", "gia help helpers", "gia help hands", "gia help hands.Touching", "gia help carry a tray", "gia help holds")

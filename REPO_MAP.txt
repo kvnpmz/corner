@@ -1,0 +1,288 @@
+Shared GIA engine. Add one film with gia inspect --map N.
+265 files and 1782 entries.
+Use gia inspect FILE --outline for parameter lists.
+Folders group file stems. Use gia inspect for qualified names.
+
+app/Checks/
+  Clearance Unexplained Survey Contacts Run
+  Constraints Contact Clearance Foley Ownership Eyeline Continuity Dialogue
+  CutChecks Fingerprint Changed Plan Remember Jumps Run
+  Kept Force Dispose RequireFresh Fresh Digest Program Answers
+  MeshChecks Tri Triangles Raised Of Overlaps Include Crossings Hits
+  MeshCostume MeshChecks JoinLimit SoleLimit VertexBits Boundary Paired JoinReport Examine
+  MeshPenetration MeshChecks Closest Penetration CrossingText Separate
+  MeshReport MeshChecks Spans Cases Findings Headline Summary Require
+  MeshSweep ClearanceStage Floor Ground Crossings IncludeEdges Skip Open PeopleAt MeshChecks Sweep Audit
+  MeshTypes ContactPair MeshHit Costume MeshChecks Blocks Hands
+  MovieCheck Failures Verify
+  MovieCheckEditorial MovieCheck
+  MovieCheckInput
+  MovieCheckPicture MovieCheck Pictured
+  MovieCheckStreams MovieCheck Faststart Clock LevelIssues
+  MovieCheckSync MovieCheck Sync
+  PoseChecks Digest RandomAccess Repeat Smoke
+  PoseChecksBlender Blender Binary Run PoseChecks Imported
+  PoseChecksExport PoseChecks Samples Export
+  PoseChecksModels PoseChecks Models
+  ProbeCases FailedCase Property Value Problem Replay Deep Saved Ran Boundary Count ProbeCases Save FitFrames Complete Frames Sample
+  Production Story Gates Candidate Reviews Sidecar Listen Screen Check
+  ProductionCut Production Before ReviewCut
+  Ratchet Measure Difference
+  RatchetEvidence Ratchet Local Read CandidateRecord ReleaseRecord Validate Baseline Save
+  RatchetHistory Ratchet Comparison
+  Review Native Pages
+  ReviewOrder Review MotionOrder
+  ReviewPages Review
+  ReviewSheets Page
+  SceneChecks Scenes Variations Unfit Readbacks SceneChecks Mouths CheckMouth Gap Generated Summary
+  SceneChecksMix SceneChecks CheckMix
+  SceneChecksPicture SceneChecks Stray Exposure Geometry CompareReadbacks CheckReadback Frames Playback
+  SceneTrials Cases Trial Order Generated
+  Screening Strange Repeated Moving Drawn Matched Workprint
+  ScreeningMouths Screening MouthMin Mouths At Covered Measured CheckLength Check CheckMouths
+  ScreeningPanels Screening
+  ScreeningReports Screening
+  ScreeningReview Screening Start Write Complete Dispose Review
+  ScreeningSights Screening Faces Sights Aims Sightlines Covered Early
+  Stillness Width Visible Luma Motion Exposure Suspect Change Runs Found Add Close CameraChange Moments Lost Held Quiet
+  Timeline Anchors
+  VideoCheck Width ValidateEdit CheckClock ValidateBoard Window Retime ResizeLine
+  VideoInputs VideoOptions VideoCheck Gpu Declared Folder Dependencies Fingerprint Cached Remember
+  VideoRules AllowSolid Picture Frames Register
+  VideoRun VideoCheck Match Contrast Run
+app/Ensemble/
+  Batch BatchPart Pack Add Grid Tube Ball Box
+  Bones Sides Cast Sign Gauss RotBetween AxisAngle Frame Slerp TwistAbout RigWeights Rows Columns
+  Cast Affine Identity Apply LegacyPart Key Geo Images Cast Pose Deform
+  Coat Blend Coat
+  Crown Clear Crown Draw
+  Dye
+  Figure Ensemble Operations Register FigureDesign Seed LocksTint Cloth Print CustomDress Head Rest Face Coat Ring HeadMap HairMap SkinMap BandMap CoatMap LegsMap ShoesMap EyeMap Hand Band Tones Seat Legs SeatTile LegsTile Shoes Hair Fit FitBack Cuffs Tie Crown Shirt Dress Lean CrownCentre CrownTilt Key Adapter Design Bind Eye FaceOverride DressOverride FinishExpression Details Rig Base Create Figure Draw Build
+  FigureClothes Figure Dress Jacket Seated Lower Shoe
+  FigureHair Draw
+  FigureHead Figure Expression Throat Mouth Eyes DrawHands
+  FigureMaps Reused Ensemble Materials
+  FigurePattern
+  FigurePose Pose Channels Items Chew Nose Arch Flare Coat CoatFaces ChestFaces
+  Furniture Pose Cushion SeatKey Surface X Z Width Depth Height Turn From Local Margins ClippedY Constraints Press PressCoat Touch Hooks Around
+  Gus Portrait Chart HeadMap Locks
+  Hands Scale Rig Shapes Points Below Spec Fingers HandTurn ReachOf SkinOf Flesh Touching Blend Repose Drawn Grip HandAxes Body Settled Thigh Hang HandData Wrap
+  Npz Npz Load Keys ContainsKey Npy Dtype Shape Count Read Strings Bytes Doubles Singles Longs Integers Vectors Faces UVs
+  Perform Columns Index Root Rig Rot Row Turned Angles Head Shoulder Shoulders Arm Pose
+  Players Pivot Skin Fabric Actor Role Key OldCast Rig Legs Base Lip Complexion Maps Head
+  PlayersHair Players HairGrid Hair
+  PlayersLocks Players Actor
+  PlayersPaint Players Repaint
+  PlayersSpecimen Players Specimen
+  Pose Foot Arm Wrist Guide Fwd Palm Curl Spread Thumb Oppose Lerp T Frame Row R P S C H Turn Rail Sit Blink Smile Brow Gaze Look Talk Round Wide Origin Seat Swing Touch Press PressCoat
+  Printed Maps Pack
+  Rig Order Names Index Parent Head Tail Offset Bind LimbRoots Mouth Hands Rig Solve Tip Matrices Skin Plant Reach HandFrame Hand
+  SeriesEyes Irises Eyes Shirts Artwork
+  Shirts Since Black Fabric Printed Dress Earpiece Tux Ear Formal Bow
+  Sleeve Draw
+  Studio ContactShadow ShadowUniforms Limit Shadow Under Shades
+  StudioLight Studio Shadows Paint Lit Plain
+  Suit CastOn Cuffs
+  SuitPaint SuitLook Formal Dinner Duty Tuxedo Suit Marv Gus Weave Front
+  SuitPaintExtras Suit Tie Paper
+  Tie Tie Draw
+  Wardrobe Torso Seated
+  WardrobeHands Wardrobe Navy Lapel Gold Ring Hand Arm
+  Women Dress
+app/Lua/
+  FilmLua FilmLua Read Has Call CallTuple Probe Dispose
+  LuaAudio FilmLua Present LuaAudio Transform Reflection Design CheckStems Dispose
+  LuaAudioMath
+  LuaBridge FilmLua Bind CallValues
+  LuaChecksGeometry LuaSet Floor Crossings
+  LuaChecksStory LuaSet Story Test
+  LuaData FilmLua
+  LuaMemory Reserve LuaMemory
+  LuaMesh LuaSet
+  LuaMeshPage LuaSet
+  LuaPortrait LuaSet
+  LuaRandom FilmLua
+  LuaSet FilmLua Resolve HasPose HasCar Single Street Shadows PropsFirst Plain Paint Painters LuaSet Call Pose Fields Fit Details DrawProp DrawProps Moving Build Maps Light Car Extra Values
+  LuaSetChecks LuaSet CallPose
+  LuaSetPose LuaSet
+  LuaSource FilmLua Encode Literal
+  Sandbox FilmLua
+app/Maths/
+  Mat Identity Mat Row Col Columns T Transpose Trace IsFinite TransformRow From ToArray ToJson ToString Read Write
+  Model UV One Face Quad X Rad Deg Length Norm Cross3 Cross Rx Ry Rz Align Sat Ease Mix Col Lit Normals Tri UVQuad RingFaces RingUV Get
+  Motion Ease Pulse Keys Mix Steady Anchored
+  Numbers Check
+  Rng Rng Raw Random RandomFloat Uniform Integers
+  RngArrays Rng Random RandomFloat StandardNormal StandardNormalFloat Uniform Normal Integers Beta
+  RngChoice Rng Choice
+  RngDistributions Rng StandardNormal StandardNormalFloat Normal Beta
+  RngLog Rng
+  RngTables Rng
+  Rotation Euler FromQuaternion Between Skew AxisAngle Turn Frame Slerp Spherical TwistAbout
+  Vec Zero One UnitX UnitY UnitZ Vec LengthSquared Length Unit IsFinite Dot Cross From ToArray ToJson ToString Read Write
+app/Model/
+  Art Read Decode Pixels Size Spread
+  Cabin SeatX Hip Hub Tilt
+  CabinInterior Cabin Hide Black Pad Seat DoorCard Helm Dashboard Build
+  CarClearance Triangles Crossings
+  CarMaterial
+  Controls From Rotation
+  Fittings Pose Strap Prop GlassUp GlassOut Ride InCar Belt Ticket Glass Wipers
+  Glb Read Parse Bytes Accessor Points UVs Faces
+  GlbWriter GlbPrimitive Document Attribute AddTexture Material Mesh Encode Save
+  Lettering FilmFont Bounds Font Sign Hang Page Text Fit
+  Maps Read Study
+  MarvPistol Folder Take Prop Flash Sound Prefix Frames Muzzle Inputs Maps MuzzleAt Draw Show
+  MarvPistolClip MarvPistol
+  Mesh Batches Wired Pos Rot Mesh Measure BatchScope NativeBatches Dispose At Placement Append Pack Add Write Span MeshBuffer
+  MeshShapes Mesh Quad Box Rings Lathe Tube Ball
+  Page Width Height Bytes Image Page Ink Rectangle RoundedRectangle Ellipse Arc Line Polygon Status Noise Grain
+  PagePaste Page Paste
+  Paint Corners Tags Profile
+  PaintMap Data Crop Rgb RawMap
+  Painter Random Wash Mean Mineral
+  PinkCoupe Folder Samplers Paint Joint Parts Part SteeringTilt Draw Make Layers Shader Maps
+  Rigid Draw
+  Shell Pink Materials Material Exterior
+  ShellCut Shell SourceFile Surface Source Cut
+  ShellLamps Shell
+  ShellPanels Shell
+  ShellWheels Shell Axles Wheel
+  StreetCrowd StreetLife Crowd
+  StreetLife Iron Maps Box Pole Place Walker
+  StreetVehicles StreetLife Vehicle
+  Tubes Count Tubes Draw
+app/Picture/
+  Encode Remix Sample
+  Eyes FaceMarks EyeSample Values Project Landmarks Face Sightline Sockets Measure Stats Opened
+  EyesSamples Eyes Samples Recheck
+  Garage Park InSight Dispose
+  HeadlessGL Gl Renderer HeadlessGL Check Dispose
+  Layer
+  LegacySable StageMaps
+  Look Width Height Samples Device Check Graphics Native Tiled Clock Look Finish Raw Load Time Dispose
+  LookDraws Look Part Geometry Parts Compact Dispose Draw Upload Render
+  LookTargets Look Map Plain Maps SaveCabin Queue Receive Read Full
+  Movie Identity GeometryWorkers Apart CheckPipeline Studio Encode
+  MovieStats Renderer MeshWorkers Readbacks NativeMesh NativeBatches SharedFrames PeakVertices EncoderThread ReusedMaps WorkerFallback NativeRGB EncodedFrames SetupSeconds MovieSeconds Device Width Height Samples Json
+  PaintProgram Vertex Id PaintProgram Use PackedLayout Dispose
+  Pipeline PreparedFrame SlotVertices Rgb24 Build Pictures Encode
+  PipelineWorkers Dispose Count PipelineWorkers Read
+  Play PictureFrame Context Show Lua Crew Staging Checks Cast Cut Shots Frames Sets Lights Play Dispose Actor Place Pose Person Build Prepare Geometry
+  Positions Where Levels
+  Presets Preset Check Encode Settings Delivery
+  Previews Dimensions Decode Pictures Sidecars
+  PreviewsCompare Previews Shots SaveReview Earlier Compare Changes
+  PreviewsFlow PreviewMotion
+  PreviewsMotion PreviewMotion Grey Scan Shot Describe
+  Proof Sheet
+  Rehearsal Scene Variant Draft Alternative Lens
+  RehearsalMotion Rehearsal Jump Luma Motion MotionRange MotionSample
+  RenderChecks RenderCut RunChecks ClearanceHeadline
+  RenderCut Preview Render Run
+  RenderInputs RenderCut Writable Hashes Capture
+  RenderRecords Cut FileAt Evidence At RenderCut Current CheckedPreview ReusablePicture Preserve
+  Renderer Scope Width Height Native Samples Device ReusedMaps Setup Times Renderer Render Queue Receive Dispose
+  Selections Most Gap Box Wide Names Choose Region Layout CaptionFrames
+  Sheets Sheet FilmFont Plain Page Crop Resize
+  Stage Width Height Samples Device Direction Ambient KeyColor Warmth Light Breeze Bend Interior Phase Stage Start Camera Feet Shadow Terrace Soften Read Portrait Dispose
+  StageDraw Stage Bake Draw Release
+  StageMaps Shared
+  StageSnapshot Encode Export
+  StageTargets Stage Register
+  Triangle TriangleFrame Draw
+  ViewLens Transposed Project Look View Gaussian
+app/Scene/
+  Acting Columns LookSettings FeelSettings Eyes Tables Place Look Feel Idle Chain
+  Animation Slots Row Rows Silence Directions Animate
+  Business HandFields MoveFields Adjust Rests Places Curves Sides Point Solid Hand Move Tables Staged
+  BusinessPlaced Business OnTable Placed
+  BusinessSolids Business Nearest Reaches KeepOut Palmed
+  BusinessStretch Business Stretch
+  Camera CameraRow Json Values Read Directions CameraFrames
+  Crew Get Clear Plan Stage Beats Props Steps Ground Swings Crew Forget Figure Thing Touches Begins Lands Give Spot Held
+  CrewCrossings Crew Crossings
+  CrewFinish Crew Used Pose Finish Check
+  CrewHands Crew Shoulder Contact Grip Hold Wrist Arm Arms Grasps Steady Business Swing
+  CrewProps Crew Prop Begun Owner Stowed Shown Places CheckPainters Unchecked
+  Directed Performance Captions Sidecar Playback Publish Encode Digest Fingerprint Play Compile Verify Load
+  Directions EditBoundsError Length Fps MinFrames Identifier CheckLength Index ActionRows When Resolve
+  Eyelines Acting Bearing Direction HeadPart Life
+  FilmHooks FilmHooks Attach Base Camera Prop
+  Footwork Stand WalkFields PlaceFields Tables Spot Placed Place Walk Rounded Headings Eased
+  Gestures Speech Channels Timing Samples
+  Ground GroundMove Begin Over Feet Footprint Walk Go Rising Sitting X Z Heading Pace Effort End Count Lead Prints Stop Foot FirstLift When Under FootAt SeatChange Seat Stand Progress Rows GroundSpan Spans Ground Span Reach
+  Inputs Sources Fingerprint Manifest CaptureLarge Verify
+  Life Life Finish Stresses
+  SceneSetup Scene House Actors Marks Own Here Props Known Stage ReadHouse ScenePlan Frames IFilmHooks
+  Tooling Inputs Telling Tool Tooling Built
+app/Sound/
+  Articulation Speech
+  Audition Voicebank Session Projection Audition Projected Conform
+  Dsp Biquad Apply HighPass LowPass BandPass Filter Gaussian Percentile
+  DspTools Dsp Shelf Maximum Resample Rms Std Interp
+  Footsteps Contacts Shoe
+  Listener HeardWord Transcript IListener
+  MixChecks Mixer Stems Layers Verify Timing Isolated
+  MixEdit MixSession Edit Saturate
+  MixLevels Mixer Db Levels Separation LevelIssues LoudnessSummary Decode EncodedLevels Precheck CheckLevels
+  MixRepair Mixer Repair
+  MixReview Mixer InternalQuietMs Measurements Transcribe Review
+  MixSession Plan Events Samples Stems MixSession Raw Frame Add Dialogue Span Fx Radio Engine
+  Mixer MixResult Recording Render Verify Build
+  Nano ModelFile Backend DeviceName Identity Nano Hear Dispose
+  NanoNative
+  NanoResample Nano Resample
+  PrepareSound Directed Binding Prepared Prep Precheck Prepare
+  Readings Voicebank Bank Measure Inspect
+  Recognition Backend Identity LastMisses Quantize Distinct AlignmentKey Batch
+  Sound Rate Fps Spf Raw
+  SoundEffects SoundClip Length From Slice Sound Effects Clock Norm Speech Air Effect
+  SoundMix Sound Add Master
+  SoundMotor Sound Starter Motor Heard
+  SoundShapes Sound Filt Shapes
+  SoundTakes SpeechTrim Sound Wav Finished TrimBounds Trim Shorten
+  SpeechCheck Say Match Accepted
+  Subtitles Place
+  SubtitlesFace FilmFont PixelSize Width Drawable Draw Dispose
+  SubtitlesFaces SubtitleTrack Touches Covered
+  SubtitlesFile Subtitles Stamp Write SampleSidecar Read Check
+  SubtitlesLayout Subtitles TextWidth Lines Fits Pieces Sentences Parts Compose
+  SubtitlesPlate SubtitlePlate Subtitles Extent Plate Cores
+  SubtitlesTiming Subtitles Width Size Low Pause Strength Weight Gap Speech Pauses Starts Finish
+  SubtitlesTrack SubtitleBox Bounds SubtitleCue Subtitles Settled Touches Load SubtitleTrack Cues At Burn BurnInto Covers Hidden Contrast Written Lettering
+  TakeDecode Sound
+  Takes Voicebank Night Options Pcm16 Deviation Take Pitch
+  Voicebank ScriptLines Placed Recording Samples Locked
+  Voices IVoice ExternalVoice Version List Check Record Voicebank MarvRevision Leads Speaker TakeKey TakePath Reading Lines
+  Wave Decode
+  WaveFile Wave WriteFloat WriteMono ReadLayer
+  Words Plain Tokens Names Picture Frame
+  WordsAlignment Words Estimate Align Settle Starts
+house/
+  acting
+  audio __add __sub __mul __div __pow __unm __len air shoe effect random add fx radio engine saturate repair process reflection design check_stems
+  batch-questions
+  batch-settings
+  batch-vocabulary
+  business
+  drawing at part pistol muzzle walker hands earpiece belt page sign portrait body perform ride in_car spec touching blend repose grip drawn reach_of hand_axes shot row shadow crew pose prepare call_pose details dress prop moving build settings light car snapshot shape prop_shape hand_shapes crossings lens tests story
+  footwork
+  gestures
+  holds
+  lights
+  maths columns length norm dot cross col lit __index __unm __add __sub __div joints spot prop_at identity rx ry rz align slerp axis_angle between clip mix ease pulse keys interp arange linspace steady rng
+  probe
+  probes prepare test points frames solid picture
+  street textures building bouquet car
+native/
+  build build
+  packed rgb24
+
+The engine loads scene, voices, set, sound and checks in each film's Lua state.
+Optional film hooks include checks.lua check_eyes check_mouth check_stems crossings floor inputs landmarks repair • set.lua details dress extra maps pose values • sound.lua design levels reflection.
+house/audio.lua requires checks, sound.
+house/drawing.lua requires checks, set.
+house/probes.lua requires checks, house.drawing.
+house/street.lua requires house.drawing.
+For a definition use gia inspect FILE --symbol NAME. For uses add --callers NAME instead.

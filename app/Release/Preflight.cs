@@ -6,7 +6,7 @@ namespace Gia;
 /// Predict the release checks from existing evidence without rebuilding, approving or writing anything.
 public static class Preflight
 {
-    static readonly string[] Probes = ["state","lock","wrapper","candidate","direction","master","config","engine",
+    public static IReadOnlyList<string> Probes { get; } = ["state","lock","wrapper","candidate","direction","master","config","engine",
         "checker","reviews","delivery","sources","production","review"];
     static readonly HashSet<string> Wrappers = ["contract-unknown","managed-changed","wiring-changed","linked-file",
         "starter-missing","source-refused","install-interrupted"];
@@ -44,6 +44,7 @@ public static class Preflight
         var findings = new List<JsonObject>();
         var seen = new List<string>();
         var notes = new List<string>();
+        (string Name,bool Missing,bool Required)[]? reviews=null;
         var facts = new JsonObject();
         var now = Recovery.Situation(ctx,n);
         string stage = "pre-approval";
@@ -67,7 +68,7 @@ public static class Preflight
             return Data.Object(new { episode = n,ok = failures == 0,stage,next_step = next,sha = Current(),failures,
                 warnings = findings.Count-failures,findings,@checked = seen,notes,facts });
         }
-        if (Path.Exists(Master(ctx,n)))
+        if (File.Exists(Master(ctx,n)))
         {
             facts["release_steps_ok"] = new JsonArray();
             try { Durable.Complete(ctx,n); stage = "released"; }
@@ -152,7 +153,8 @@ public static class Preflight
                 !tree.ContainsKey(s) ? " removed" : " changed")));
             Add("engine-stale",$"{changed.Length} engine source files changed after the candidate: {label}");
         }
-        var wanted = (probes ?? Probes).Except(skip ?? []).ToArray();
+        var wanted = (probes ?? Probes).Except(skip ?? []).ToList();
+        if (!wanted.Contains("config") && wanted.Any(s => s is "checker" or "reviews")) wanted.Insert(0,"config");
         if (!wanted.Contains("candidate") && Files.Regular(Sidecar(ctx,n)))
         {
             string? candidate = File.ReadAllText(Sidecar(ctx,n)).Split(' ').FirstOrDefault();
@@ -176,14 +178,30 @@ public static class Preflight
                         if (!Blocked() && (!wanted.Contains("candidate") || movie != null && movie == sidecar) &&
                             (File.Exists(Work(ctx,n,"direction.json")) || movie != null)) Direction(ctx,n,movie);
                         break;
-                    case "master": break;
-                    case "config": facts["contract"] = Contracts.Current; break;
+                    case "master":
+                        string path=Master(ctx,n);
+                        if (Directory.Exists(path)) Add("master-conflict",$"{Relative(ctx,path)} already exists as a folder");
+                        else if (File.Exists(path))
+                        {
+                            string actual=Files.Sha(Ratchet.Local(path));
+                            string? expected=done.Contains("promote") ? approved : Current();
+                            if (expected!=null && actual!=expected)
+                                Add("master-conflict",$"{Relative(ctx,path)} already exists with {actual[..12]}, not the approved {expected[..Math.Min(12,expected.Length)]}");
+                            else notes.Add($"master {Relative(ctx,path)} present ({actual[..12]})");
+                        }
+                        break;
+                    case "config":
+                        facts["contract"] = Contracts.Current;
+                        reviews=Verification.Extra(ctx).ToArray();
+                        break;
                     case "engine": Engine(); break;
                     case "checker":
                         facts["checker"] = typeof(VideoCheck).FullName;
+                        if (!Parts.Checks.ContainsKey("video-normal") || !Parts.Checks.ContainsKey("video-deep"))
+                            Add("checker-missing","The normal and deep scene checks must both be registered");
                         break;
                     case "reviews":
-                        foreach (var extra in Verification.Extra(ctx))
+                        foreach (var extra in reviews ?? [])
                             if (extra.Missing && extra.Required) Add("review-missing",$"Restore checks.review_{extra.Name} in checks.lua");
                         break;
                     case "delivery":
@@ -215,6 +233,7 @@ public static class Preflight
                 string message = error.Message;
                 string key = probe switch
                 {
+                    "config" => "config-toml",
                     "direction" => "direction-stale",
                     "engine" => message.Contains("link",StringComparison.OrdinalIgnoreCase) ? "engine-symlink" : "engine-unrecorded",
                     "sources" when approved != null => "changed-after-approval",

@@ -50,7 +50,7 @@ public sealed class Context
         "--events", "--snapshot", "--archive-iteration", "--ask", "--choices", "--effort", "--against", "--title",
         "--replace", "--lens", "--on", "--at", "--bone", "--line", "--fine", "--by", "--try",
         "--lanes", "--minutes", "--measure", "--as-of", "--into", "--because", "--yes", "--no",
-        "--yes-is", "--no-is", "--if-yes", "--if-no", "--try-yes", "--try-no", "--platform", "--date"
+        "--yes-is", "--no-is", "--if-yes", "--if-no", "--try-yes", "--try-no", "--platform", "--date", "--with"
     };
 
     public Arguments Parse(string flags = "", string values = "") => new(Arguments, flags, values);

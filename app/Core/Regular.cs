@@ -13,6 +13,8 @@ public static partial class Files
         [FieldOffset(24)] public uint Group;
         [FieldOffset(28)] public ushort Mode;
         [FieldOffset(32)] public ulong Inode;
+        [FieldOffset(112)] public long Seconds;
+        [FieldOffset(120)] public uint Nanoseconds;
         [FieldOffset(128)] public uint Major;
         [FieldOffset(132)] public uint Minor;
         [FieldOffset(136)] public ulong Device;
@@ -33,6 +35,15 @@ public static partial class Files
     internal static bool NullDevice(string path) => OperatingSystem.IsLinux() &&
         Statx(-100,path,0x100,1,out var info)==0 && (info.Mask&1)!=0 &&
         (info.Mode&0xf000)==0x2000 && info.Major==1 && info.Minor==3;
+
+    /// Measure changes to a rehearsal output at the resolution of the filesystem.
+    public static long Modified(string path)
+    {
+        if (!OperatingSystem.IsLinux()) return checked((File.GetLastWriteTimeUtc(path).Ticks-DateTime.UnixEpoch.Ticks)*100);
+        if (Statx(-100,path,0x100,0x40,out var info)!=0 || (info.Mask&0x40)==0)
+            throw Failure.Missing("Cannot measure the modification time of "+path);
+        return checked(info.Seconds*1_000_000_000+info.Nanoseconds);
+    }
 
     /// Check that both names are on a common filesystem before creating a hard link.
     public static bool SameDevice(string first,string second) => OperatingSystem.IsLinux() &&

@@ -63,9 +63,16 @@ public static partial class Voicebank
 
     public static float[] Samples(Context ctx, JsonObject line)
     {
-        var trim = ctx.Episode is >= 18 and < 26 && File.Exists(Files.Inside(ctx.Out, "saved-times.json"))
+        var trim = ctx.Episode is >= 18 and < 26 && File.Exists(Files.Inside(ctx.Out, "saved-times.json")) &&
+            !CurrentTrim(ctx)
             ? SpeechTrim.Core : SpeechTrim.Standard;
         return Sound.Wav(Recording(ctx, line), trim);
+    }
+
+    static bool CurrentTrim(Context ctx)
+    {
+        string path=Files.Inside(ctx.Out,"take-decisions.json");
+        return File.Exists(path) && Files.Load(path).Obj().S("speech_trim")=="current";
     }
 
     /// Verify a saved take lock, allowing timing revisions but keeping the recorded text and word starts.

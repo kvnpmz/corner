@@ -45,6 +45,14 @@ public static class CommandGuide
             "Give the path to a local text file. The film must already have a production log.")
     ];
 
+    static readonly Entry[] Workshop =
+    [
+        new("map [N | --check]","Write or check the shared map, or display a copy including one film",
+            "Without a number or flag this writes REPO_MAP.txt. --check never replaces the map."),
+        new("cycle N [--with FOLDER] [--current-sound]","Build both cuts in a temporary project and check reuse",
+            "Use a GIA film with chosen takes. --with tries alternate files. --current-sound uses today's trim on Parts 18 to 25.")
+    ];
+
     static readonly Entry[] Index =
     [
         new("status","Count the films, shots and spoken lines in the index"),
@@ -73,6 +81,7 @@ public static class CommandGuide
     {
         "batch" => Batch,
         "index" => Index,
+        "workshop" => Workshop,
         "numbers" => Numbers,
         _ => null
     };

@@ -26,7 +26,7 @@
   </ItemGroup>
   <Target Name="ProductionInputs" BeforeTargets="PrepareForBuild">
     <ItemGroup>
-      <EngineCode Include="**/*.cs" Exclude="obj/**;bin/**;Review/Viewing*.cs;Audit/**;Index/**;Commands/IndexCommand.cs;Batch/**;Commands/BatchCommand.cs;Numbers/**;Commands/NumbersCommand.cs;Inspection/**;Catalog/**;Commands/Metrics.cs;Commands/Inspect.cs;Commands/Status.cs;Commands/Stop.cs;Commands/Doctor.cs;Commands/Help.cs;Commands/LookCommand.cs;Jobs/Progress.cs;Planning/Catalog.cs" />
+      <EngineCode Include="**/*.cs" Exclude="obj/**;bin/**;Review/Viewing*.cs;Audit/**;Workshop/**;Commands/Workshop.cs;Index/**;Commands/IndexCommand.cs;Batch/**;Commands/BatchCommand.cs;Numbers/**;Commands/NumbersCommand.cs;Inspection/**;Catalog/**;Commands/Metrics.cs;Commands/Inspect.cs;Commands/Status.cs;Commands/Stop.cs;Commands/Doctor.cs;Commands/Help.cs;Commands/LookCommand.cs;Jobs/Progress.cs;Planning/Catalog.cs" />
       <EngineCode Include="Catalog/Repairs.cs;Catalog/RepairAdvice.cs" />
     </ItemGroup>
     <GetFileHash Files="@(EngineCode)" Algorithm="SHA256">

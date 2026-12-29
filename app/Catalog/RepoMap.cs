@@ -126,16 +126,6 @@ public static class RepoMap
 
 public static partial class Catalog
 {
-    /// Lint the live shared map independently from any selected film's authored code.
-    public static string[] Validate(Context ctx)
-    {
-        try
-        {
-            var map=RepoMap.Build(ctx);
-            if(map.Text.Split('\n')[1].StartsWith("0 files ",StringComparison.Ordinal)) return ["No shared engine files to map"];
-            return [];
-        }
-        catch(Exception ex) when(ex is Failure or IOException or UnauthorizedAccessException or InvalidDataException)
-        { return [ex.Message]; }
-    }
+    /// Check the stored shared map without changing it during a film.
+    public static string[] Validate(Context ctx) => SharedMap.Check(ctx);
 }
