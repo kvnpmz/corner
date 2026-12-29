@@ -142,6 +142,9 @@ public static class Release
     {
         using var claim = Locks.TryLock(ctx,Locks.FilmKey(n),Environment.ProcessId.ToString(),out var holder,inherit:true)
             ?? throw Failure.Refuse($"Part {n} is in use (pid {holder})");
+        var steps = ReleaseSteps.Read(ctx,n).O("steps");
+        string next = from ?? ReleaseSteps.Order.FirstOrDefault(s => steps.O(s).S("status") != "ok")
+            ?? throw Failure.Refuse("already released",$"gia status {n}");
         string token = Guid.NewGuid().ToString("N"),id = Record(ctx,n,"logs/"+token+".json");
         string log = Record(ctx,n,"logs/detached-"+DateTime.UtcNow.ToString("yyyyMMddTHHmmssfffffffZ")+"-"+token+".log");
         Write(ctx,log,"");
@@ -152,6 +155,7 @@ public static class Release
         if (until != null) command.AddRange(["--until",until]);
         int pid = Jobs.Detach(ctx,[..command],log);
         var result = new Result { Episode = n,Token = "detached",Log = Relative(ctx,log) };
+        result.Data["step"] = next;
         result.Data["pid"] = pid;
         result.Data["detached_log"] = result.Log;
         return result.Note($"DETACHED part {n} pid {pid}").Note("LOG "+result.Log).Suggest($"gia release {n} --status");

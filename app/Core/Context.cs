@@ -8,6 +8,7 @@ public sealed class Context
     public bool Json { get; }
     public bool Quiet { get; }
     public int? Episode { get; set; }
+    internal string? ReleaseStep { get; set; }
     public Settings Settings { get; }
     public string[] Arguments { get; }
     public string PathTo(params string[] parts) => Files.Inside(Root, parts);

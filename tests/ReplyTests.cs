@@ -81,6 +81,46 @@ public sealed class ReplyTests
     }
 
     [Fact]
+    public void DeliveryRetainsItsReporterNameStepAndSeparateNextLine()
+    {
+        using var project=new JobProject();
+        var status=project.Run(0,"release","33","--status");
+        Assert.Equal("gia-release",status.S("cmd"));
+        Assert.Equal("approve",status.S("step"));
+        Assert.Equal("approve",status.S("next_step"));
+        Assert.Equal("gia release 33 --preflight",Assert.Single(status.A("next")).Str());
+        Assert.DoesNotContain(status.A("summary"),node=>node.Str().StartsWith("NEXT ",StringComparison.Ordinal));
+        using var text=new StringWriter();
+        int code=Program.Dispatch(Program.Home,["--project",project.Folder,"release","33","--status"],text);
+        Assert.Equal(0,code);
+        Assert.Contains("\nNEXT gia release 33 --preflight\nRESULT incomplete cmd=gia-release ep=33 step=approve secs=",text.ToString());
+        var preflight=project.Run(1,"release","33","--preflight");
+        Assert.Equal("release",preflight.S("cmd"));
+        Assert.False(preflight.ContainsKey("step"));
+    }
+
+    [Fact]
+    public void DeliveryTextShowsAllStepsAndJsonKeepsTheLastOne()
+    {
+        using var project=new ReleaseProject();
+        var ctx=project.Ready(16);
+        var begin=System.Diagnostics.Stopwatch.GetTimestamp();
+        var plan=DeliveryTests.Run(ctx).Execute(until:"verify",dry:true);
+        using var text=new StringWriter();
+        using var json=new StringWriter();
+        Assert.Equal(0,plan.Emit("gia-release",false,false,begin,text));
+        Assert.Equal(0,plan.Emit("gia-release",true,false,begin,json));
+        Assert.Contains("APPROVE ",text.ToString());
+        Assert.Contains("PROMOTE ",text.ToString());
+        Assert.Contains("step=verify",text.ToString());
+        var reply=System.Text.Json.Nodes.JsonNode.Parse(json.ToString()).Obj();
+        Assert.Equal("verify",reply.S("step"));
+        Assert.StartsWith("PLAN validate",Assert.Single(reply.A("summary")).Str());
+        Assert.False(File.Exists(Path.Combine(ctx.Out,"checks/release/state.json")));
+        Assert.False(File.Exists(Path.Combine(ctx.Out,"checks/release/approval.json")));
+    }
+
+    [Fact]
     public void StatusAsksForTheNumberWhenTwoFilmsAreLive()
     {
         using var project=new JobProject();

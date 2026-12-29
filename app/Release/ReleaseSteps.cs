@@ -199,7 +199,9 @@ public sealed class ReleaseSteps(Context ctx,int n,string sha,Func<Context,JsonO
         foreach (var step in Order.SkipWhile(s => s != first))
         {
             if (until != null && Array.IndexOf(Order,step) > Array.IndexOf(Order,until)) break;
+            ctx.ReleaseStep = step;
             result.Data["step"] = step;
+            result.LastSection = result.Summary.Count;
             string? log = dry ? null : Record(ctx,n,"logs/"+Stamp().Replace(":","")+"-"+step+".log");
             if (dry && scratch != null) log = Files.Inside(ctx.PathTo(scratch),$"release-{n}-{step}-{Path.GetRandomFileName()}.log");
             int start = result.Summary.Count;
@@ -230,7 +232,11 @@ public sealed class ReleaseSteps(Context ctx,int n,string sha,Func<Context,JsonO
                 result.Log = Relative(ctx,log);
             }
         }
-        if (result.Summary.Count == 0) result.Note("nothing to do");
+        if (result.Summary.Count == 0)
+        {
+            result.Data["step"] = until ?? first;
+            result.Note("nothing to do");
+        }
         return result;
     }
 

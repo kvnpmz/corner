@@ -50,7 +50,13 @@ public static class Program
             }
         }
         result.Episode ??= context?.Episode;
-        return result.Emit(context?.Command ?? "cli", context?.Json ?? args.Contains("--json"),
+        string name=context?.Command ?? "cli";
+        if (context is { Command:"release",Episode:not null } && !context.Arguments.Contains("--preflight"))
+        {
+            name="gia-release";
+            result.Data.TryAdd("step",context.ReleaseStep);
+        }
+        return result.Emit(name, context?.Json ?? args.Contains("--json"),
             context?.Quiet ?? args.Contains("--quiet"), start, output, context?.Settings.Number("limits.output_lines", 15) ?? 15);
     }
 }

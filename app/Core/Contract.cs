@@ -21,6 +21,7 @@ public sealed class Result
     public string? Run { get; set; }
     public int? Episode { get; set; }
     public int? MaxLines { get; set; }
+    internal int LastSection { get; set; }
     public List<string> Summary { get; } = [];
     public List<string> Errors { get; } = [];
     public List<string> Next { get; } = [];
@@ -115,12 +116,14 @@ public sealed class Result
     {
         var secs = Math.Round(Stopwatch.GetElapsedTime(start).TotalSeconds, 2);
         var token = Token ?? Code switch { 0 => "ok", 1 => "fail", 3 => "refused", 5 => "running", _ => "error" };
+        bool delivery=cmd=="gia-release";
         if (json)
         {
+            var summary=delivery ? Summary.Skip(LastSection).Where(line=>!line.StartsWith("NEXT ",StringComparison.Ordinal)) : Summary;
             var payload = new Dictionary<string, object?>
             {
                 ["ok"] = Code == 0, ["result"] = token, ["cmd"] = cmd, ["episode"] = Episode,
-                ["secs"] = secs, ["summary"] = Summary.Take(15).ToArray(), ["artifacts"] = Artifacts,
+                ["secs"] = secs, ["summary"] = summary.Take(15).ToArray(), ["artifacts"] = Artifacts,
                 ["errors"] = Errors, ["next"] = Next, ["log"] = Log
             };
             if (Run != null) payload["run"] = Run;
@@ -135,7 +138,9 @@ public sealed class Result
             for (var i = 0; i < keep; i++) output.WriteLine(Summary[i]);
             if (keep < Summary.Count) output.WriteLine($"... {Summary.Count - keep} more lines (use --json)");
         }
-        output.Write($"RESULT {token} cmd={cmd} ep={Episode?.ToString() ?? "-"} secs={secs:F1}");
+        output.Write($"RESULT {token} cmd={cmd} ep={Episode?.ToString() ?? "-"}");
+        if (delivery) output.Write($" step={Data.GetValueOrDefault("step") ?? "-"} secs={secs:0.0#}");
+        else output.Write($" secs={secs:F1}");
         if (Log != null) output.Write(" log=" + Log);
         foreach (var (key, value) in Extra) output.Write($" {key}={value}");
         if (Run != null) output.Write(" run=" + Run);
