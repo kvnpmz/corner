@@ -177,7 +177,7 @@ function room.build(m)
             m:at({.19+side*.666,1.835,.012},ry(0),blinds)
             m:at({.19+side*1.13,0,0},ry(0),function(m) drape(m,side) end)
         end
-        for _,x in ipairs{-1.8,2.13} do m:at({x,1.575,.014},ry(0),sconce) end
+        for _,x in ipairs{-3.102,3.202} do m:at({x,2.133,.014},ry(0),sconce) end
     end)
     m:at({0,0,4.61},ry(180),function(m)
         panel(m,7.91,14)

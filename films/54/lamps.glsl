@@ -29,7 +29,7 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
         vec2 z=vec2(pos.x,pos.y);
         vec2 lum=vec2(0.);
         if (n.z < -.5) lum=vec2(min(abs(abs(z.x)-.95),abs(z.x+2.93)),z.y-1.72);
-        else if (n.z > .5) lum=vec2(min(abs(z.x+1.8),abs(z.x-2.13)),z.y-1.7);
+        else if (n.z > .5) lum=vec2(min(abs(z.x+3.102),abs(z.x-3.202)),z.y-2.258);
         else lum=vec2((fract((pos.z-.43)/1.93+.5)-.5)*1.93,pos.y-1.73);
         base+=vec3(.63,.315,.14)*exp(-5.1*length(lum*vec2(1.,.64)));
         c=base;
