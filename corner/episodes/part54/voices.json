@@ -3,14 +3,21 @@
     "B": "Old Mortlake"
   },
   "lines": {
-    "hunt": {
+    "title": {
       "direction": "Very still. He knows the man is here.",
       "reads": [
-        "One of my goons is a fed.",
-        "One of my goons is a Fed.",
+        {
+          "delivery": "One of my goons is a fed.",
+          "tag": "hunt-0"
+        },
+        {
+          "delivery": "One of my goons is a Fed.",
+          "tag": "hunt-1"
+        },
         {
           "voice": "Master Aldric",
-          "delivery": "One of my goons is a fed."
+          "delivery": "One of my goons is a fed.",
+          "tag": "hunt-2"
         }
       ],
       "at": 0,

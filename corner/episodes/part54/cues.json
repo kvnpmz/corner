@@ -689,6 +689,17 @@
       "subtitles": 1040
     },
     {
+      "id": "plea",
+      "at": 872,
+      "camera": "relief",
+      "set": "room",
+      "visible": [
+        "G"
+      ],
+      "action": "Gus waits for Marv to come up with something.",
+      "subtitles": 1040
+    },
+    {
       "id": "reader",
       "at": 897,
       "camera": "reader",

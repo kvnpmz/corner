@@ -2,7 +2,7 @@
 
 The Vesuvio, after hours. The old man at the head of the table has a fork in his hand, one white phone left in the bread basket and a revolver flat on the cloth. The door is bolted.
 
-**B / hunt** 1 of my goons is a fed.
+**B / title** 1 of my goons is a fed.
 **B / rule** Only a fed has a clean search history.
 
 At the other end, Gus lowers Marv's black phone and bends to his ear.
