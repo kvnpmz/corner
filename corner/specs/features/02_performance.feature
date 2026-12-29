@@ -170,7 +170,7 @@ Feature: Lock dialogue and turn a scene into a timed performance
     Then the hold follows its anchors
     And an empty reason or a hold outside its shot is rejected
 
-  # engine/voicebank.py audition, conform and engine/words.py listen
+  # engine/voicebank.py audition, conform and engine/words.py measure
   @T16 @observed @post28
   Scenario: Carry word measurements from a new audition into a selected performance
     Given new alternatives for a spoken line and a usable local word alignment
@@ -180,14 +180,16 @@ Feature: Lock dialogue and turn a scene into a timed performance
     And an unchanged reusable audition can still lack word times
 
   # test_crew.test_heard_words_are_matched_and_moved_out_of_silence
+  # test_crew.test_a_figure_lands_where_its_number_is_said
   # test_crew.test_without_measured_times_the_pauses_place_the_words
   @T17 @tested @post28
   Scenario: Find useful word anchors with imperfect speech recognition
     Given a known script and a trimmed take with a pause
-    When most heard words match but an interior word is misheard
+    When most heard words match but an interior word was skipped
     Then its start can be interpolated between matched words
+    But a word heard as one other word, or a figure heard as its number, starts where that word was heard
     And a start heard inside the pause can move to resumed speech
-    When the alignment is unusable or the word model directory is absent
+    When fewer than half of the words match
     Then the scene can estimate starts from the recording and written words
 
   # test_crew.test_a_cue_can_land_on_a_word

@@ -39,6 +39,8 @@ def validate(limits):
             raise UsageError(f'{name} must be an integer from {low} to {high}')
     if not isinstance(limits['sizing'], str) or limits['sizing'] not in capacity.SIZING:
         raise UsageError('sizing must be current or quota')
+    if limits['transcribe_backend'] not in ('vulkan', 'cpu'):
+        raise UsageError('transcribe_backend must be vulkan, the graphics chip, or cpu, the processor')
     if not isinstance(limits['lock_dir'], str) or not Path(limits['lock_dir']).is_absolute():
         raise UsageError('lock_dir must be an absolute path')
 
@@ -48,13 +50,14 @@ def plan(limits):
     c = capacity.detect(limits['cpu_threads'])
     return dict(cpu_budget=c.budget, visible=c.visible, sizing=limits['sizing'],
                 mesh_workers=capacity.workers(c, limits['sizing'], limits['mesh_workers']),
-                transcribe_slots=limits['transcribe_slots'])
+                transcribe_slots=limits['transcribe_slots'], transcribe_backend=limits['transcribe_backend'])
 
 
 def environment(limits, decision=None):
     decision = decision or plan(limits)
     return dict(CORNER_MESH_WORKERS=str(decision['mesh_workers']),
                 CORNER_TRANSCRIBE_SLOTS=str(decision['transcribe_slots']),
+                CORNER_TRANSCRIBE_BACKEND=decision['transcribe_backend'],
                 CORNER_QUEUE_TIMEOUT=str(limits['queue_timeout_seconds']),
                 CORNER_LOCK_DIR=limits['lock_dir'])
 

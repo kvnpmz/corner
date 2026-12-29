@@ -15,6 +15,7 @@ from ..job import _append_event
 from ..production import wiring
 from ..runner import MOVIE_ENTRY, _build_env, _log_location, await_audition, run_job_command
 from ..series import insist_unapproved
+from ..spelling import alike
 from ..util import iso_utc
 
 NAME = 'direct'
@@ -244,8 +245,7 @@ def takes(ctx, layout, n, key):
         items[name] = []
         for i, item in enumerate(options):
             e = item['event']
-            words = lambda t: re.sub(r'[\W_]', '', t.casefold())
-            flag = words(item['heard']) != words(e['text'])
+            flag = not alike(item['heard'], e['text'])
             items[name].append(dict(index=i, frames=e['end'], db=item['db'], pitch=item['pitch'],
                                     heard=item['heard'], inspect=flag, clip=item['clip'], sha256=e['sha256']))
             if key:

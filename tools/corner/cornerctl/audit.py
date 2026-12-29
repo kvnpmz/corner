@@ -158,7 +158,7 @@ def nested(shell, logged_ids=()):
 CORNER = '|'.join(k for k in SPECS if k not in ('help', 'listen'))
 RULES = [(kind, re.compile(rule)) for kind, rule in (
     ('read', r'corner\b.*(?:\bhelp\b|--help|-h\b)|corner direct actions|corner(?: direct)?$'),
-    ('listen', r'corner listen\b|corner review .*--(?:listen|ask|line)|.*(?:parakeet)?/hear\b'),
+    ('listen', r'corner listen\b|corner review .*--(?:listen|ask|line)|.*/hear\b'),
     ('cli', rf'corner (?:{CORNER})\b'),
     ('read', r'corner\b'),
     ('look', r'ps|date|uptime|sleep|jobs|true|echo|printf|top|free|vmstat|cat /proc/loadavg|cat /sys/fs'),

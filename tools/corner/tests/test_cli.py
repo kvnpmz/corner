@@ -219,6 +219,25 @@ class LintDoctorTests(CornerTestCase):
         self.assertIn('listening ok • Logged in using ChatGPT', self.run_cli('doctor').stdout)
         self.assertTrue(lines[-1].startswith('RESULT ok cmd=doctor'))
 
+    def test_doctor_names_the_chip_the_transcriber_really_loads_on(self):
+        self.assertIn('transcripts no • no takes or movies can be checked. [Errno 2]', self.run_cli('doctor').stdout)
+        hear = self.tmp/'missing-nano'
+        hear.write_text('#!/bin/sh\n[ "$2" = "$(cat "$0.works")" ] && echo "Chip $*" && exit\ncat "$0.why" >&2\nexit 1\n')
+        hear.chmod(0o755)
+        works = Path(f'{hear}.works')
+        why = "hear: Nano cannot run on the graphics chip, BackendError: loading model '/workspace/tools/nano/model/nano.gguf': status 8"
+        Path(f'{hear}.why').write_text(why + '\n')
+        works.write_text('vulkan')
+        self.assertIn('transcripts ok • nano on the graphics chip, Chip --backend vulkan --chip\n', self.run_cli('doctor').stdout)
+        works.write_text('cpu')
+        self.assertIn(f'transcripts no • no takes or movies can be checked. {why}\n', self.run_cli('doctor').stdout,
+                      'a processor that would work is not used unasked')
+        self.cfg.write_text(self.cfg.read_text().replace('[limits]', '[limits]\ntranscribe_backend = "cpu"'))
+        self.assertIn('transcripts ok • nano on the processor, Chip --backend cpu --chip, as corner.toml asks\n',
+                      self.run_cli('doctor').stdout)
+        self.cfg.write_text(self.cfg.read_text().replace('transcribe_backend = "cpu"', 'transcribe_backend = "cuda"'))
+        self.assertIn('ERROR: transcribe_backend must be vulkan, the graphics chip, or cpu, the processor', self.run_cli('doctor').stdout)
+
     def test_doctor_fails_only_without_something_every_film_needs(self):
         self.cfg.write_text(self.cfg.read_text().replace(f'venv_python = "{VENV_PY}"', 'venv_python = "/missing/python3"'))
         proc, data = self.run_json('doctor')

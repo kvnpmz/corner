@@ -22,6 +22,7 @@ SPEC = HERE / "voices.json"
 OPTIONS = V / "options.json"
 LOCK = HERE / "approved.json"
 DECISIONS = HERE / "take-decisions.json"
+SILENCE = sound.rate // 10
 
 
 def script_lines():
@@ -169,7 +170,7 @@ def audition():
                     reused += 1
                     continue
             x = sound.wav(e["path"])
-            wavfile.write(path, sound.rate, (np.pad(np.clip(x, -1, 1), 9600) * 32000).astype("<i2"))
+            wavfile.write(path, sound.rate, (np.pad(np.clip(x, -1, 1), SILENCE) * 32000).astype("<i2"))
             pitch = []
             for j in range(0, len(x) - 2400, 480):
                 y = x[j : j + 2400]
@@ -194,9 +195,9 @@ def audition():
     from cornerctl.telemetry import note
     note("audition", pending=len(clips), reused=reused)
     if clips:
-        spoken = words.listen([(sound.wav(item["event"]["path"]), item["event"]["text"]) for item in pending])
-        for item, text, times in zip(pending, sound.hear(*clips), spoken, strict=True):
-            item["heard"] = text
+        for item, (text, heard) in zip(pending, sound.hear(*clips), strict=True):
+            item["heard"], e = text, item["event"]
+            times = words.measure(sound.wav(e["path"]), e["text"], [(word, at - SILENCE / sound.rate) for word, at in heard])
             if times:
                 item["words"] = times
     directed.publish(V, {OPTIONS.name: directed.encode(bank)})

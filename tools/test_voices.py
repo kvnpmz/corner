@@ -63,6 +63,7 @@ class VoiceToolTest(unittest.TestCase):
 
     def test_versions(self):
         expected = {"pocket-tts/say": "pocket-tts 3.3.0", "phonon/say": "ptts 0.9.0",
+                    "nano/hear": "cohere-transcribe-2.0-nano q8_0, transcribe.cpp 0.6.0",
                     "parakeet/hear": "parakeet v0.12.0 tdt-0.6b-v3 int8"}
         for tool, version in expected.items():
             result = run(TOOLS / tool, "--version")
@@ -78,12 +79,32 @@ class VoiceToolTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertGreater(out.stat().st_size, 20000)
                 files.append(out)
-            result = run(TOOLS / "parakeet/hear", *files)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            heard = [json.loads(line) for line in result.stdout.splitlines()]
-            self.assertEqual([h["file"] for h in heard], [str(f) for f in files])
-            for h, (_, _, text) in zip(heard, LINES):
-                self.assertEqual(words(h["text"]), words(text))
+            for tool in ("nano", "parakeet"):
+                result = run(TOOLS / tool / "hear", *files)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                heard = [json.loads(line) for line in result.stdout.splitlines()]
+                self.assertEqual([h["file"] for h in heard], [str(f) for f in files])
+                for h, (_, _, text) in zip(heard, LINES):
+                    self.assertEqual(words(h["text"]), words(text))
+                    if tool == "nano":
+                        self.assertEqual(result.stderr, "")
+                        self.assertEqual(" ".join(word for word, _ in h["words"]), h["text"])
+                        times = [at for _, at in h["words"]]
+                        self.assertEqual(times, sorted(set(times)))
+                        with wave.open(h["file"], "rb") as w:
+                            self.assertTrue(0 <= times[0] < times[-1] < w.getnframes() / w.getframerate())
+
+    def test_nano_never_moves_to_the_processor_by_itself(self):
+        software = [str(p) for p in Path("/usr/share/vulkan/icd.d").glob("lvp_icd*.json")]
+        for drivers, forced in (([], {}), (software, {}), (software, {"GGML_VK_VISIBLE_DEVICES": "0", "TRANSCRIBE_BACKEND": "cpu"})):
+            env = dict(OFFLINE, VK_DRIVER_FILES=":".join(drivers) or "/missing.json", **forced)
+            with self.subTest(drivers=drivers, forced=forced):
+                result = subprocess.run([TOOLS / "nano/hear", "--chip"], env=env, capture_output=True, text=True, timeout=60)
+                self.assertEqual((result.returncode, result.stdout), (1, ""))
+                self.assertTrue(result.stderr.startswith("hear: Nano cannot run on the graphics chip, "), result.stderr)
+        asked = run(TOOLS / "nano/hear", "--backend", "cpu", "--chip")
+        self.assertEqual(asked.returncode, 0, asked.stderr)
+        self.assertNotEqual(asked.stdout, run(TOOLS / "nano/hear", "--chip").stdout)
 
     def test_refusals(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -91,8 +112,9 @@ class VoiceToolTest(unittest.TestCase):
             self.assertNotEqual(run(TOOLS / "pocket-tts/say", "cosette", "Hello.", out).returncode, 0)
             self.assertNotEqual(run(TOOLS / "phonon/say", "Nobody", "Hello.", out).returncode, 0)
             self.assertFalse(out.exists())
-            self.assertEqual(run(TOOLS / "parakeet/hear", out).returncode, 2)
-            self.assertEqual(run(TOOLS / "parakeet/hear").returncode, 2)
+            for tool in ("nano", "parakeet"):
+                self.assertEqual(run(TOOLS / tool / "hear", out).returncode, 2)
+                self.assertEqual(run(TOOLS / tool / "hear").returncode, 2)
 
 
 class EngineVoiceTest(unittest.TestCase):
@@ -109,7 +131,8 @@ class EngineVoiceTest(unittest.TestCase):
             self.assertTrue(first[1]["path"].startswith("library/vo/cache/phonon-harper-"))
             self.assertEqual([e["engine"] for e in first], ["pocket-tts 3.3.0", "ptts 0.9.0"])
             self.assertEqual([e["sha256"] for e in again], [e["sha256"] for e in first])
-            self.assertEqual([words(h) for h in out["heard"]], [words(e["text"]) for e in first])
+            self.assertEqual([words(text) for text, _ in out["heard"]], [words(e["text"]) for e in first])
+            self.assertEqual([len(spoken) for _, spoken in out["heard"]], [len(e["text"].split()) for e in first])
             made = sorted(p.relative_to(tmp).as_posix() for p in Path(tmp).rglob("*") if p.is_file())
             self.assertEqual(made, sorted(e["path"] for e in first))
 

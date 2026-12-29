@@ -281,8 +281,7 @@ class DirectCLI(CornerTestCase):
 
     def lock(self):
         with contextlib.chdir(self.project), contextlib.redirect_stdout(io.StringIO()), \
-                patch.object(sound, "hear", side_effect=lambda *paths:["One."]*len(paths)), \
-                patch.object(voicebank.words, "listen", side_effect=lambda takes:[None]*len(takes)):
+                patch.object(sound, "hear", side_effect=lambda *paths:[("One.", [])]*len(paths)):
             voicebank.audition()
             voicebank.conform(True)
 

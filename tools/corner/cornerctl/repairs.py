@@ -220,6 +220,10 @@ CATALOGUE = [
     Entry('egl', 'the graphics card is not reachable',
           (r'\bEGL\b', r'create_standalone_context', r'moderngl\.Error'),
           'no drawing context could be opened, so nothing can be rendered here', ('corner doctor',), anytime=True),
+    Entry('transcriber', 'the transcriber does not start', (r'Nano cannot run on',),
+          'Nano never moves from the graphics chip to the processor by itself, so nothing new can be transcribed',
+          ('corner doctor',), 'It says what is wrong. If that lasts, tell the owner. Running Nano on the processor is their '
+          'choice, with transcribe_backend = "cpu" in tools/corner/corner.toml.', anytime=True),
     Entry('disk', 'the disk is full', (r'No space left on device',), 'a write failed', ('corner doctor',),
           'It shows the free space. The same command carries on once there is room.', anytime=True),
     Entry('module-missing', 'an import failed', (r"ModuleNotFoundError: No module named",),

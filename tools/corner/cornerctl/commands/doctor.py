@@ -55,6 +55,14 @@ def check_null(path=Path('/dev/null')):
                        'host restore the device. Do not create a stand-in file.')
 
 
+def _transcriber(cfg):
+    """(the chip Nano has just loaded on, why it cannot be used)."""
+    backend = cfg['limits']['transcribe_backend']
+    chip, why = {'vulkan': ('the graphics chip', ''), 'cpu': ('the processor', ', as corner.toml asks')}[backend]
+    code, line = _run([cfg['doctor']['nano'], '--backend', backend, '--chip'], timeout=60)
+    return code == 0 and f'nano on {chip}, {line}{why}', f'no takes or movies can be checked. {line[:200]}'
+
+
 def _jobs(cfg, root):
     """Films with something running, or with a job that was cut off."""
     rows = []
@@ -68,7 +76,7 @@ def _jobs(cfg, root):
 def run(args, ctx):
     check_null()
     cfg, root, tools = ctx.cfg, ctx.project_root, ctx.cfg['doctor']
-    rows = []
+    plan, rows = resources.plan(cfg['limits']), []
 
     def row(name, found, missing, needed=False):
         rows.append(dict(name=name, ok=bool(found), needed=needed, detail=found or missing))
@@ -83,7 +91,7 @@ def run(args, ctx):
     row('commits', code == 0 and f'git at {line}', f'git does not work here: {line[:100]}')
     voices = [name for name in ('pocket_tts', 'phonon') if os.access(tools[name], os.X_OK)]
     row('voices', ', '.join(voices).replace('_', '-'), 'no voice tool is installed, so new lines cannot be recorded')
-    row('transcripts', os.access(tools['parakeet'], os.X_OK) and 'parakeet', 'parakeet is missing, so takes cannot be checked')
+    row('transcripts', *_transcriber(cfg))
     row('poses', _version(tools['blender']) or _version('blender'), 'Blender is missing, so the pose check cannot run')
     login = signed_in(cfg)
     row('listening', login.startswith('Logged in') and login, f'{login}. It is optional')
@@ -100,4 +108,4 @@ def run(args, ctx):
         summary.append('jobs none running')
     return Result(cmd=NAME, summary=summary, code=4 if lost else 0,
                   errors=[f'{item["name"]}: {item["detail"]}' for item in lost],
-                  data=dict(capabilities=rows, jobs=active, resources=resources.plan(cfg['limits'])))
+                  data=dict(capabilities=rows, jobs=active, resources=plan))

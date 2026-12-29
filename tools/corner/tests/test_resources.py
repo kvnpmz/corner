@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 import shlex
-import shutil
 import signal
 import sys
 import time
@@ -12,7 +11,6 @@ import unittest
 from unittest.mock import patch
 
 from hypothesis import given, strategies as st
-import numpy as np
 
 from common import CornerTestCase, TOOLS, stamped
 from cornerctl import capacity, resources, telemetry, verifyrun
@@ -21,7 +19,6 @@ from cornerctl.errors import UsageError
 from cornerctl.util import alive
 sys.path.insert(0, str(TOOLS.parents[1] / "corner/engine"))
 import recognition
-import words
 from cornerctl.resources import allocation
 
 
@@ -201,50 +198,39 @@ sizing = "quota"
 cpu_threads = 2'''))
         folder = self.project / 'listener'
         folder.mkdir(exist_ok=True)
-        shutil.copy2(TOOLS.parent/'parakeet/hear', folder/'hear')
-        (folder/'SHA256SUMS').write_text('model 1')
-        server = folder/'parakeet'
-        server.write_text("""#!/workspace/venv/bin/python -B
-from http.server import BaseHTTPRequestHandler, HTTPServer
-import os, sys, time
+        hear = folder/'hear'
+        hear.write_text("""#!/workspace/venv/bin/python -B
+import json, os, sys, time
 from pathlib import Path
 part = Path(os.environ['CORNER_SLOT'])
-class Answer(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.end_headers()
-    def do_POST(self):
-        self.rfile.read(int(self.headers['Content-Length']))
-        (part/'server').write_text(f'{os.getpid()} {os.getppid()}')
-        deadline = time.monotonic() + 30
-        while not (part/'go').exists() and time.monotonic() < deadline:
-            time.sleep(.025)
-        self.do_GET()
-        self.wfile.write(b'{"text":"answer"}')
-HTTPServer(('127.0.0.1', int(sys.argv[2])), Answer).serve_forever()
+(part/'chip').write_text(' '.join(sys.argv[1:3]))
+(part/'hearing').write_text(str(os.getpid()))
+deadline = time.monotonic() + 30
+while not (part/'go').exists() and time.monotonic() < deadline:
+    time.sleep(.025)
+for path in sys.argv[3:]:
+    print(json.dumps(dict(file=path, text='answer', words=[['answer', .1]])))
 """)
-        server.chmod(0o755)
+        hear.chmod(0o755)
+        (folder/'SHA256SUMS').write_text('model 1')
         script = """
 import os, sys, time
 from pathlib import Path
-import numpy as np
 from cornerctl import resources
-import sound, soundstage, words
+import recognition, sound, soundstage
 part = Path(os.environ['CORNER_SLOT'])
 assert os.environ['CORNER_MESH_WORKERS'] == '1'
 sound.hearer = Path('listener/hear').resolve()
 (part/'began').write_text(str(os.getpid()))
-def align(takes, folder):
-    assert len(takes) == 1
+def audition(first, fds):
     with resources.recognition('inner', 1, 1) as fds:
-        (part/'alignment').write_text(str(len(fds)))
+        (part/'audition').write_text(str(len(fds)))
         until = time.monotonic() + 25
         while not (part/'go').exists() and time.monotonic() < until:
             time.sleep(.025)
-    return [[0]]
+    return ['heard'] * len(first)
 if sys.argv[1] == 'voices':
-    words._listen = align
-    assert words.listen([(np.ones(100), 'Hi')] * 2, Path('.')) == [[0], [0]]
+    assert recognition.batch('transcription', ['same', 'same'], audition) == ['heard', 'heard']
 else:
     path = part/'recording.wav'
     path.write_bytes(b'audio')
@@ -264,19 +250,19 @@ else:
 
     def waiting(self, n):
         self.until(lambda: self.run_json('status', n, '--brief')[1]['job'].get('nested_wait'))
-        self.assertFalse(self.part(n, 'server').exists())
+        self.assertFalse(self.part(n, 'hearing').exists())
 
     def test_shared_transcription_across_jobs(self):
         self.speech()
         self.start(12)
-        self.until(lambda: self.part(12, 'alignment').exists())
-        self.assertEqual(self.part(12, 'alignment').read_text(), '1')
+        self.until(lambda: self.part(12, 'audition').exists())
+        self.assertEqual(self.part(12, 'audition').read_text(), '1')
         self.listening(13)
         self.waiting(13)
         self.assertEqual(self.run_cli('build', 13, 'look', '--wait', 1).returncode, 5)
         self.assertEqual(self.run_cli('build', 13, 'voices').returncode, 3)
         self.part(12, 'go').touch()
-        self.until(lambda: self.part(13, 'server').exists())
+        self.until(lambda: self.part(13, 'hearing').exists())
         self.part(13, 'go').touch()
         done = self.run_cli('build', 13, 'look', '--wait', 10)
         self.assertEqual(done.returncode, 0, done.stdout)
@@ -286,7 +272,7 @@ else:
         self.assertLessEqual(record['admitted'], record['work_started'])
         self.assertLessEqual(record['work_started'], record['completed'])
         self.assertEqual(record['queue_seconds'], 0)
-        self.assertEqual(sum(r.get('starts', 0) for r in record['activity']), 1)
+        self.assertEqual([r['misses'] for r in record['activity'] if r['stage'] == 'recognition' and 'misses' in r], [1])
         self.assertGreater(sum(r.get('queue_seconds', 0) for r in record['activity']), .5)
         self.assertGreater(record['execution_seconds'], .5)
         self.assertEqual(self.part(13, 'asked').read_text(), '1')
@@ -295,18 +281,24 @@ else:
         self.speech()
         self.part(13, 'go').touch()
         self.assertEqual(self.run_cli('build', 13, 'review', '--wait', 10).returncode, 0)
-        self.part(13, 'server').unlink()
+        self.part(13, 'hearing').unlink()
         self.start(12)
-        self.until(lambda: self.part(12, 'alignment').exists())
+        self.until(lambda: self.part(12, 'audition').exists())
         self.assertEqual(self.run_cli('build', 13, 'review', '--wait', 8).returncode, 0)
-        self.assertFalse(self.part(13, 'server').exists())
+        self.assertFalse(self.part(13, 'hearing').exists())
         self.assertEqual(self.part(13, 'asked').read_text(), '0')
         self.assertEqual(self.job(13)['resources']['activity'][0]['reused'], 2)
+        self.assertEqual(self.part(13, 'chip').read_text(), '--backend vulkan')
+        self.part(12, 'go').touch()
+        self.cfg.write_text(self.cfg.read_text().replace('[limits]', '[limits]\ntranscribe_backend = "cpu"'))
+        self.assertEqual(self.run_cli('build', 13, 'review', '--wait', 10).returncode, 0)
+        self.assertEqual(self.part(13, 'chip').read_text(), '--backend cpu')
+        self.assertEqual(self.part(13, 'asked').read_text(), '1', 'the other chip is asked itself')
 
     def test_transcription_stop_and_timeout(self):
         self.speech(timeout=2)
         self.start(12)
-        self.until(lambda: self.part(12, 'alignment').exists())
+        self.until(lambda: self.part(12, 'audition').exists())
         self.listening(13)
         self.waiting(13)
         self.assertEqual(self.run_cli('stop', 13).returncode, 0)
@@ -314,13 +306,13 @@ else:
         expired = self.run_cli('build', 13, 'look', '--wait', 8)
         self.assertEqual(expired.returncode, 1, expired.stdout)
         self.assertIn('queue timeout', Path(self.job(13)['log']).read_text())
-        self.assertFalse(self.part(13, 'server').exists())
+        self.assertFalse(self.part(13, 'hearing').exists())
         self.assertEqual(self.run_cli('stop', 12).returncode, 0)
         self.listening(13)
-        self.until(lambda: self.part(13, 'server').exists())
-        pids = list(map(int, self.part(13, 'server').read_text().split()))
+        self.until(lambda: self.part(13, 'hearing').exists())
+        hearing = int(self.part(13, 'hearing').read_text())
         self.assertEqual(self.run_cli('stop', 13).returncode, 0)
-        self.until(lambda: not any(map(alive, pids)))
+        self.until(lambda: not alive(hearing))
         self.assert_slot_free()
 
     def assert_slot_free(self):
@@ -331,23 +323,21 @@ else:
     def test_transcription_survives_supervisor_loss(self):
         self.speech()
         self.listening(12)
-        self.until(lambda: self.part(12, 'server').exists())
-        server, launcher = map(int, self.part(12, 'server').read_text().split())
-        for pid in (launcher, server):
-            self.assertTrue(any(f.resolve() == self.locks/'transcribe-0.lock' for f in Path(f'/proc/{pid}/fd').iterdir()))
+        self.until(lambda: self.part(12, 'hearing').exists())
+        hearing = int(self.part(12, 'hearing').read_text())
+        self.assertTrue(any(f.resolve() == self.locks/'transcribe-0.lock' for f in Path(f'/proc/{hearing}/fd').iterdir()))
         os.kill(self.job(12)['pid'], signal.SIGKILL)
         os.kill(int(self.part(12, 'began').read_text()), signal.SIGKILL)
         self.listening(13)
         self.waiting(13)
-        self.assertTrue(alive(server))
-        os.kill(launcher, signal.SIGKILL)
-        self.until(lambda: not alive(server))
-        self.until(lambda: self.part(13, 'server').exists())
+        self.assertTrue(alive(hearing))
+        os.kill(hearing, signal.SIGKILL)
+        self.until(lambda: self.part(13, 'hearing').exists())
 
     def test_clean_verification_deadline_bounds_nested_recognition(self):
         self.speech()
         self.start(12)
-        self.until(lambda: self.part(12, 'alignment').exists())
+        self.until(lambda: self.part(12, 'audition').exists())
         with patch.dict(os.environ, CORNER_CONFIG=str(self.cfg), CORNER_PRIVATE='no', CORNER_RUN_ID='bad'):
             env = verifyrun.step_env(load_config())
         self.assertEqual(env['CORNER_LOCK_DIR'], str(self.locks))
@@ -361,13 +351,12 @@ else:
         self.assertNotEqual(code, 0)
         self.assertLess(elapsed, 10)
         self.assertTrue(self.part(13, 'began').exists())
-        self.assertFalse(self.part(13, 'server').exists())
+        self.assertFalse(self.part(13, 'hearing').exists())
         self.assertEqual(self.run_cli('stop', 12).returncode, 0)
         code, elapsed, timeout = verifyrun.run_command(cmd, self.project, env, self.tmp/'log2', 7)
         self.assertTrue(timeout)
         self.assertNotEqual(code, 0)
-        pids = list(map(int, self.part(13, 'server').read_text().split()))
-        self.until(lambda: not any(map(alive, pids)))
+        self.until(lambda: not alive(int(self.part(13, 'hearing').read_text())))
         self.assert_slot_free()
 
     def test_disabled_and_two_slots_allow_concurrent_batches(self):
@@ -375,19 +364,19 @@ else:
             self._write_config()
             self.speech(slots)
             self.start(12)
-            self.until(lambda: self.part(12, 'alignment').exists())
+            self.until(lambda: self.part(12, 'audition').exists())
             self.listening(13)
-            self.until(lambda: self.part(13, 'server').exists())
+            self.until(lambda: self.part(13, 'hearing').exists())
             self.assertEqual(len(list(self.locks.glob('transcribe-*.lock'))), slots)
             for n, mode in ((12, 'voices'), (13, 'look')):
                 self.part(n, 'go').touch()
                 self.assertEqual(self.run_cli('build', n, mode, '--wait', 10).returncode, 0)
-                for name in ('began', 'alignment', 'server', 'go', 'work/tmp/cache/heard.json'):
+                for name in ('began', 'audition', 'hearing', 'go', 'work/tmp/cache/heard.json'):
                     self.part(n, name).unlink(missing_ok=True)
 
     def test_invalid_limits_never_launch(self):
         for bad in ('mesh_workers = 7', 'cpu_threads = false', 'sizing = "automatic"',
-                    'transcribe_slots = 65', 'sizing = 1', 'transcribe_slots = -1'):
+                    'transcribe_slots = 65', 'sizing = 1', 'transcribe_slots = -1', 'transcribe_backend = "auto"'):
             self._write_config()
             self.cfg.write_text(self.cfg.read_text().replace('[limits]', '[limits]\n' + bad))
             proc = self.run_cli('build', 12, 'prep')
@@ -476,17 +465,6 @@ class Decisions(unittest.TestCase):
         answers = [items[i] for i in first]
         self.assertEqual(answers, list(dict.fromkeys(items)))
         self.assertEqual([answers[i] for i in order], items)
-
-    @given(st.binary(min_size=1, max_size=150), st.text(max_size=25))
-    def test_alignment_identity(self, raw, text):
-        x = np.frombuffer(raw, np.uint8).astype('f') / 256
-        original = words.alignment_key(x, text)
-        self.assertEqual(original, words.alignment_key(x.copy(), text))
-        self.assertNotEqual(original, words.alignment_key(x, text + '!'))
-        y = x.copy()
-        y[0] += 1e-6
-        np.testing.assert_array_equal((x * 32000).astype('<i2'), (y * 32000).astype('<i2'))
-        self.assertNotEqual(original, words.alignment_key(y, text))
 
     @given(st.lists(st.integers(0, 10**6), min_size=5, max_size=5))
     def test_resource_timings_separate_queue_and_execution(self, ticks):

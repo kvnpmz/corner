@@ -1,10 +1,10 @@
 """Sample-accurate dialogue, editable sound design and independent stem and AAC tests."""
 
-from cornerctl.dialogue import because, flagged
+from cornerctl.dialogue import because, flagged, understood
 from cornerctl.slot_guard import current
+from cornerctl.spelling import alike
 from cornerctl import telemetry
 from pathlib import Path
-import re
 import subprocess as sp
 import tempfile
 
@@ -355,9 +355,9 @@ def internal_quiet_ms(energy):
 
 def transcripts(*clips):
     """What the transcriber hears in each clip, and how many it had to hear. A sound it knows is not played again."""
-    judge = kept.program(sound.hearer, sound.hearer.with_name("SHA256SUMS"))
+    judge = [kept.program(sound.hearer, sound.hearer.with_name("SHA256SUMS")), sound.listener()]
     return kept.answers("heard", judge, [sound.digest(clip) for clip in clips],
-                        lambda new: sound.hear(*(clips[i] for i in new)))
+                        lambda new: [text for text, _ in sound.hear(*(clips[i] for i in new))])
 
 
 def listen(movie, events, samples, dest):
@@ -403,12 +403,9 @@ def listen(movie, events, samples, dest):
         heard, asked = transcripts(*clips) if rows else ([""], 0)
         require(len(heard) == len(clips), movie, "incomplete transcription")
 
-        def words(text):
-            return re.sub(r"[\W_]", "", text.casefold())
-
         retries = []
         for row, e, text in zip(rows, events, heard[1:], strict=True):
-            row.update(heard=text, wordsMatch=words(text) == words(e["text"]))
+            row.update(heard=text, wordsMatch=alike(text, e["text"]))
             if not row["wordsMatch"]:
                 y = x[e["startSample"] : e["endSample"]].mean(1)
                 retries.append((row, e, clip(f"pad-{e['id']}", np.pad(y, 9600))))
@@ -416,7 +413,7 @@ def listen(movie, events, samples, dest):
             telemetry.note("padded", retries=len(retries))
             padded, _ = transcripts(*(path for _, _, path in retries))
             for (row, e, _), text in zip(retries, padded, strict=True):
-                row.update(padded=text, paddedMatch=words(text) == words(e["text"]))
+                row.update(padded=text, paddedMatch=alike(text, e["text"]))
     spoken, pauses = levels(x, events)
     report = dict(
         sha256=sound.digest(movie),
@@ -426,8 +423,8 @@ def listen(movie, events, samples, dest):
         opening=db(x[:16000]),
         tail=db(x[-16000:]),
         transcript=heard[0],
-        wordsMatch=words(heard[0]) == words(" ".join(e["text"] for e in events)),
-        inspect=[r["id"] for r in rows if not r["wordsMatch"] or r["correlation"] < 0.90],
+        wordsMatch=alike(heard[0], " ".join(e["text"] for e in events)),
+        inspect=[r["id"] for r in rows if not understood(r) or r["correlation"] < 0.90],
     )
     if hasattr(craft, "ISOLATED_UNTIL"):
         report["isolated"] = isolated(events, verify(events, samples), x)

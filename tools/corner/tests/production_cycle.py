@@ -4,6 +4,7 @@ Run with the workspace Python and an archived episode number. Never approve,
 publish, modify the archive, or use live production locks.
 """
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -17,6 +18,17 @@ from common import TOOLS
 from cornerctl.repository import source
 
 WORKSPACE = TOOLS.parents[1]
+
+
+def transcriber(module):
+    """The lines of today's sound module that ask the speech model. An archived one asks an earlier model."""
+    wanted = {"hearer", "listener", "hear"}
+    names = lambda node: {node.name} if isinstance(node, ast.FunctionDef) else {
+        x.id for x in getattr(node, "targets", ()) if isinstance(x, ast.Name)}
+    parts = {name: ast.get_source_segment(module, node) for node in ast.parse(module).body for name in names(node) & wanted}
+    if parts.keys() != wanted:
+        raise ValueError("engine/sound.py no longer has " + ", ".join(sorted(wanted - parts.keys())))
+    return "".join("\n\n" + part + "\n" for part in parts.values())
 
 
 def rehearse(folder, n, rebuilt=None, *, current_sound=False):
@@ -54,7 +66,8 @@ def rehearse(folder, n, rebuilt=None, *, current_sound=False):
     if hashlib.sha256(trim).hexdigest() != json.loads((base/"direction.json").read_bytes())["inputs"]["engine/sound.py"]:
         raise ValueError("archive and source trim module disagree")
     if not current_sound:
-        (root/"engine/sound.py").write_bytes(trim)
+        module = root/"engine/sound.py"
+        module.write_text(trim.decode() + transcriber(module.read_text()))
     for args in (["init","-q"], ["config","user.name","Rehearsal"], ["config","user.email","test@localhost"],
                  ["add","tools","corner/.gitignore","corner/engine","corner/kit","corner/library"],
                  ["commit","-qm","Private rehearsal"]):

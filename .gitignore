@@ -41,6 +41,8 @@ vidkit/projects/*/stills/
 /tools/pocket-tts/model/
 /tools/phonon/vendor/
 /tools/phonon/model/
+/tools/nano/vendor/
+/tools/nano/model/
 /tools/parakeet/parakeet
 /tools/parakeet/onnxruntime-linux-x64-1.25.1/
 /tools/parakeet/models/

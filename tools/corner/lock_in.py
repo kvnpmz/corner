@@ -234,7 +234,7 @@ def private(folder, full=False, changes=None, revision=START):
             dest = root/src.relative_to(ROOT)
             dest.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(src,dest)
-        for d in ('tools/pocket-tts', 'tools/parakeet', 'tools/phonon'):
+        for d in ('tools/pocket-tts', 'tools/nano', 'tools/phonon'):
             source = regular(ROOT,d,True)
             for p in source.rglob('*'):
                 require(p.resolve(strict=True).is_relative_to(source), f'outside dependency {p}')
@@ -286,7 +286,7 @@ def private(folder, full=False, changes=None, revision=START):
     tool = root/'tools/corner'
     config_path=tool/'corner.toml'
     doctor=config_path.read_text()
-    for package in ('blender','phonon','pocket-tts','parakeet'):
+    for package in ('blender','phonon','pocket-tts','nano'):
         doctor=doctor.replace('/workspace/tools/'+package+'/',str(root/'tools'/package)+'/')
     config_path.write_text(doctor)
     for p in (tool/'corner.toml', *tool.rglob('*.py'), *tool.glob('templates/*/release.toml')):

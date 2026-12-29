@@ -131,7 +131,7 @@ The examples from here to [Sound](#sound), with the `craft.py` lines under [Addi
 * **Timing** is one of `gap` (frames after the previous line ends), `at` (an exact frame) or `sample` (an exact sound sample). Lines may only overlap if the later one says `"overlap": true`, and never for the same speaker.
 * **`pick`** counts from zero, and `why` is your reason.
 
-`corner direct N takes` lists length and loudness. An asterisk means the transcriber heard different words. Use `corner direct N take ID` for pitch, transcript, clips, word starts and pauses on one line. Word starts can be measured or estimated from pauses and syllables. Take frames count from the trimmed recording. The clips in `checks/night/` have a fifth of a second of extra silence at each end.
+`corner direct N takes` lists length and loudness. An asterisk means the transcriber heard different words. Another spelling, such as "nine" for "9", doesn't count. Use `corner direct N take ID` for pitch, transcript, clips, word starts and pauses on one line. Word starts can be measured or estimated from pauses and syllables. Take frames count from the trimmed recording. The clips in `checks/night/` have a tenth of a second of extra silence at each end.
 
 `corner direct N takes --timing` places the current picks on the dialogue clock before approval. Here an asterisk marks a stand-in, take zero. The last line can end before the last picture. Neither command changes the picks or records anything.
 
@@ -150,7 +150,7 @@ Compare the takes with `corner direct N takes --timing` and listen before updati
 ```sh
 /workspace/tools/pocket-tts/say marv "It said four minutes." /tmp/line.wav
 /workspace/tools/phonon/say Delia "Everybody off." /tmp/driver.wav
-/workspace/tools/parakeet/hear /tmp/line.wav
+/workspace/tools/nano/hear /tmp/line.wav
 ```
 
 A film without speech sets `"silent": true` with empty `lines`. It still needs `voices` and `approve` once.
@@ -515,7 +515,7 @@ The review packet, `checks/review-packet.md`, puts everything Corner measured on
 
 There are three different tools here, and only one of them hears.
 
-**The transcriber** (Parakeet) runs on this computer. It writes down the words of every take and of every line in the finished movie. It is good at finding a line to worry about: a word it couldn't recognise, a voice buried in the mix, or a pause of a third of a second or more inside a line. A correct transcript doesn't mean the line sounds right, and a wrong one doesn't mean it's bad. It writes "Maybe" for Marv's perfectly clear "Mayday".
+**The transcriber** ([Nano](../tools/nano/README.md)) runs on this computer. It writes down the words of every take and of every line in the finished movie. If a line of the movie comes back wrong, it tries once more with silence around the line, and a right second answer counts. It is good at finding a line to worry about: a word it couldn't recognise, a voice buried in the mix, or a pause of a third of a second or more inside a line. A correct transcript doesn't mean the line sounds right, and a wrong one doesn't mean it's bad. It writes "Okay" for a perfectly clear "K."
 
 **The listener** (GPT-6.3 Astra) hears the recording. Its answers are advice, and it's as useful for a sung note, a prop sound or a whole soundtrack as for speech.
 

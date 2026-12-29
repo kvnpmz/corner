@@ -120,7 +120,7 @@ goose_cutoff = "2026-12-12 22:00"
 blender = "{self.tmp / 'missing-blender'}"
 pocket_tts = "{self.tmp / 'missing-pocket_tts'}"
 phonon = "{self.tmp / 'missing-phonon'}"
-parakeet = "{self.tmp / 'missing-parakeet'}"
+nano = "{self.tmp / 'missing-nano'}"
 
 [listen]
 codex = "{self.tmp / 'codex/codex'}"

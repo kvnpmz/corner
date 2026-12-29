@@ -383,12 +383,15 @@ class Studio(unittest.TestCase):
         self.assertIsNone(reusable())
 
     def test_measure_reuse_and_hash_lock(self):
-        with patch.object(sound, "hear", return_value=["hello", "hello"]) as hear:
+        with patch.object(sound, "hear", return_value=[("yellow", []), ("hello", [["Hello", .14]])]) as hear:
             voicebank.audition()
             voicebank.audition()
             hear.assert_called_once()
+        lost, heard = json.loads(voicebank.OPTIONS.read_text())["hello"]
+        self.assertEqual((lost["heard"], heard["heard"], "words" in lost, heard["words"]), ("yellow", "hello", False, [0.0]))
         self.assertFalse(voicebank.LOCK.exists())
         (e,) = voicebank.conform(True)
+        self.assertEqual(e.pop("words"), [0.0])
         self.assertEqual(e["startSample"], 31)
         self.assertEqual(e["endSample"], 8031)
         self.assertEqual(e["end"], 6)
@@ -402,7 +405,7 @@ class Studio(unittest.TestCase):
         self.tones[0].write_bytes(self.tones[0].read_bytes() + b" ")
         with self.assertRaisesRegex(ValueError, r"run corner build \d+ voices"):
             voicebank.conform(True)
-        with patch.object(sound, "hear", return_value=["hello"]) as hear:
+        with patch.object(sound, "hear", return_value=[("hello", [])]) as hear:
             voicebank.audition()
             self.assertEqual(len(hear.call_args.args), 1)
 
@@ -455,7 +458,7 @@ class Studio(unittest.TestCase):
             self.assertEqual([r["voice"] for r in voicebank.lines()["hello"][1]], ["Harper", "Zoey"])
 
     def test_session_clock_stems_and_guard(self):
-        with patch.object(sound, "hear", return_value=["hello", "hello"]):
+        with patch.object(sound, "hear", return_value=[("hello", [])] * 2):
             voicebank.audition()
         events = voicebank.conform(True)
         s = soundstage.Session(events, 30)
@@ -481,8 +484,7 @@ class Studio(unittest.TestCase):
         original = sound.digest(self.tones[1])
         self.row["reads"][1] = dict(shorten=[8, 17])
         self.spec()
-        with patch.object(sound, "hear", return_value=["hello", "hello"]), \
-                patch.object(voicebank.words, "listen", return_value=[None, None]):
+        with patch.object(sound, "hear", return_value=[("hello", [])] * 2):
             voicebank.audition()
         event, = voicebank.conform(True)
         self.assertEqual(event["samples"], len(sound.wav(self.tones[1]))-9*sound.spf)
@@ -521,7 +523,7 @@ class Studio(unittest.TestCase):
 
     def mixed(self, design):
         """One late line of dialogue in a second of sound, rendered through the real session."""
-        with patch.object(sound, "hear", return_value=["hello", "hello"]):
+        with patch.object(sound, "hear", return_value=[("hello", [])] * 2):
             voicebank.audition()
         self.row["sample"] = 9000
         self.spec()
@@ -625,7 +627,7 @@ class Studio(unittest.TestCase):
         movie = Path("movie.mp4")
         movie.write_bytes(b"movie")
         with (patch.object(soundstage, "decode", return_value=decoded),
-              patch.object(sound, "hear", return_value=["hello", "hello"])):
+              patch.object(sound, "hear", return_value=[("hello", [])] * 2)):
             report, _ = soundstage.listen(movie, events, 48000, Path("checks"))
             self.assertNotIn("isolated", report)
             self.craft.ISOLATED_UNTIL = 30000
@@ -635,6 +637,21 @@ class Studio(unittest.TestCase):
         with patch.object(soundstage, "decode", return_value=decoded):
             report, _ = soundstage.listen(movie, [], 48000, Path("checks"))
         self.assertEqual((report["lines"], report["spoken"], report["inspect"]), ([], None, []))
+
+    def test_another_spelling_or_a_right_second_try_clears_a_line(self):
+        rumble = 0.01 * np.sin(np.arange(48000) / 40).astype("f")
+        events, stems = self.mixed(lambda s: s.add("music", rumble, db=-45))
+        Path("movie.mp4").write_bytes(b"movie")
+        for text, *said, reasons in (("Hello!", "hello", None), ("At 2:00, 1 guy.", "at two o'clock, one guy", None),
+                                     ("Hello!", "yellow", "Hello.", None), ("Hello!", "yellow", "Yellow.", ["transcript differs"])):
+            answers = [[("", []), (said[0], [])], [(again, []) for again in said[1:]]]
+            with (self.subTest(text, said=said), patch.dict("os.environ", CORNER_FRESH="1"),
+                  patch.object(soundstage, "decode", return_value=stems["mix"].astype(float) / 2**31),
+                  patch.object(sound, "hear", side_effect=answers) as hear):
+                report, _ = soundstage.listen(Path("movie.mp4"), [dict(events[0], text=text)], 48000, Path("checks"))
+                self.assertEqual(hear.call_count, len(said))
+                self.assertEqual(report["inspect"], ["hello"] if reasons else [])
+                self.assertEqual([row["reasons"] for row in soundstage.flagged(report, 30)], [reasons] if reasons else [])
 
     def test_an_isolated_opening_is_checked_when_asked(self):
         events, stems = self.mixed(lambda s: s.add("music", np.full(12000, 0.01, "f"), frame=20, db=-30))

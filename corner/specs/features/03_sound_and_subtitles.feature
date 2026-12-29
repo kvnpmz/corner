@@ -112,7 +112,7 @@ Feature: A readable film on one picture and sound clock
   # engine/soundstage.py listen, cornerctl/dialogue.py flagged
   @S11 @observed
   Scenario: Flag uncertain dialogue for a person
-    Given a decoded line has a different transcription but passes the audio checks
+    Given a decoded line comes back with other words on both tries but passes the audio checks
     When the review packet is assembled
     Then the line is identified for listening
     And the mismatch alone neither changes the script nor rejects the movie
@@ -137,7 +137,7 @@ Feature: A readable film on one picture and sound clock
     And the film's current limit applies to reused measurements
 
   # test_resources.test_ordered_deduplication
-  # test_resources.test_alignment_identity
+  # test_production.test_measure_reuse_and_hash_lock
   # test_movie.test_duplicate_misses_are_asked_once
   # test_movie.test_only_new_bytes_and_new_judges_are_asked
   @S14 @tested
@@ -145,5 +145,34 @@ Feature: A readable film on one picture and sound clock
     Given repeated requests including a previously unseen recording
     When local recognition runs
     Then distinct misses are answered in first occurrence order and all results return in request order
-    And alignment identity includes the trimmed samples and caption even when two WAV files would quantize alike
+    And one question about a take answers both what was said and when each word starts
     And a fresh soundtrack check ignores saved answers
+
+  # test_spelling.test_figures_and_short_forms_from_the_films
+  # test_spelling.test_a_word_that_sounds_different_is_never_forgiven
+  # test_spelling.test_every_text_is_like_itself
+  # test_spelling.test_a_number_is_only_like_its_own_name
+  # test_spelling.test_a_whole_film_takes_no_time
+  @S15 @tested
+  Scenario Outline: Tell another spelling from another word
+    Given a line written as "<written>"
+    When the transcriber writes "<heard>"
+    Then the line <verdict>
+
+    Examples:
+      | written                | heard                    | verdict            |
+      | 9 times                | nine times               | passes             |
+      | 12:06.                 | Twelve oh six            | passes             |
+      | the car's never        | the car has never        | passes             |
+      | I've worked with less. | I work with less.        | counts as misheard |
+      | $2 million             | two billion dollars      | counts as misheard |
+
+  # test_production.test_another_spelling_or_a_right_second_try_clears_a_line
+  # test_dialogue.test_a_right_second_try_is_not_questioned_again
+  @S16 @tested
+  Scenario: Believe the second try
+    Given a decoded line comes back with other words
+    When the same samples with a fifth of a second of silence on both sides come back right
+    Then nobody is asked to listen to the line
+    But a low correlation with the locked take still flags it
+    And earlier records keep the flags they were released with

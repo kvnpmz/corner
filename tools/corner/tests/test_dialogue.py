@@ -13,7 +13,7 @@ import numpy as np
 from scipy.io import wavfile
 
 from common import CornerTestCase, TOOLS, engine_context
-from cornerctl import hearing
+from cornerctl import dialogue, hearing
 import episode
 
 ROOT = TOOLS.parents[1]
@@ -238,6 +238,17 @@ class ListeningPage(CornerTestCase):
                 expected = decoded[event['startSample']*4:event['endSample']*4]
                 with wave.open(str(self.project/row['line_clip'])) as audio:
                     self.assertTrue(audio.readframes(audio.getnframes()) == expected)
+
+    def test_a_right_second_try_is_not_questioned_again(self):
+        row = dict(id='a', text='Hello!', heard='Yellow.', startSample=0, endSample=1600, wordsMatch=False, correlation=.5)
+        for again, reasons, asked in ((False, ['transcript differs', 'low take correlation'], True), (True, ['low take correlation'], False)):
+            line, = dialogue.flagged(dict(lines=[dict(row, paddedMatch=again)], inspect=['a']), 30)
+            self.assertEqual(line['reasons'], reasons)
+            clip = SimpleNamespace(path='movie.mp4', out=Path('/nowhere'), root=Path('/nowhere'))
+            with patch.object(dialogue.listening, 'Clip', return_value=SimpleNamespace(seconds=1, sha256='line')):
+                self.assertEqual('wording' in dialogue._questions(clip, line, False), asked)
+        old = dict(row, paddedMatch=True, correlation=1)
+        self.assertEqual(dialogue.flagged(dict(lines=[old], inspect=['a']), 30)[0]['reasons'], ['inspect'], 'an earlier record keeps its flags')
 
     def advice(self, part, row, page):
         """Listening adds findings, and its absence changes neither the page nor the exit code."""

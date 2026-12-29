@@ -33,6 +33,11 @@ def because(row):
     return f"{row['id']} ({', '.join(row['reasons'])})"
 
 
+def understood(row):
+    """The transcriber wrote down the words of the script, at once or on its second try with silence around the line."""
+    return bool(row.get('wordsMatch') or row.get('paddedMatch'))
+
+
 def flagged(report, frames, keys=None):
     """The lines a check would question, or exactly the lines named in keys, in the order they are spoken."""
     rows = report.get('lines')
@@ -52,7 +57,7 @@ def flagged(report, frames, keys=None):
         ids.add(name)
         reasons = []
         if name in flags:
-            if not row.get('wordsMatch'):
+            if not understood(row):
                 reasons.append('transcript differs')
             if row.get('correlation', 1) < .90:
                 reasons.append('low take correlation')
@@ -102,7 +107,7 @@ def _questions(clip, row, asked_for, ask=None):
     if ask:
         return dict(asked=listening.Enquiry(ask, [listening.Clip(where, room=.25)]))
     out = {}
-    differs = not row.get('wordsMatch', True)
+    differs = 'wordsMatch' in row and not understood(row)
     words = differing(row['text'], row.get('heard', '')) if differs else None
     if words:
         line, take = listening.Clip(where), _locked(clip, row)
@@ -212,7 +217,7 @@ def inspect(clip, keys, dry_run, ears=None, ask=None):
             if not dry_run:
                 movie.save_review(wav, _wav(pcm[max(0,a-pad)*4:min(clip.count*1600,b+pad)*4]))
         labels.append(label)
-        html.append(f"<details><summary>Parakeet</summary>Isolated · {escape(row.get('heard', ''))}"
+        html.append(f"<details><summary>Transcriber</summary>Isolated · {escape(row.get('heard', ''))}"
                     f"<br>Padded · {escape(row.get('padded', 'no retry'))}</details></section>")
     if not dry_run:
         clip.unchanged()

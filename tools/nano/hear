@@ -1,0 +1,105 @@
+#!/workspace/venv/bin/python3 -IB
+"""Write down what is said in WAV files and the second at which each word starts.
+
+hear FILE.wav...    one JSON line per file with file, text and words, as in [["Hey,", 0.24], ["Gus.", 0.61]]
+hear --chip         load the model and name the chip it is on
+
+It runs on the graphics chip. If that doesn't work it stops with an error. It never moves to the processor by
+itself, only --backend cpu does that.
+"""
+import argparse
+from contextlib import contextmanager
+import json
+from math import gcd
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+MODEL = HERE / "model/cohere-transcribe-2.0-nano-Q8_0.gguf"
+VERSION = "cohere-transcribe-2.0-nano q8_0, transcribe.cpp 0.6.0"
+CHIPS = {"vulkan": ("the graphics chip", ("igpu", "gpu")), "cpu": ("the processor", ("cpu",))}
+SOFTWARE = ("llvmpipe", "lavapipe", "swiftshader")
+
+
+@contextmanager
+def held_back():
+    """Keep what the runner prints while it starts, and hand it over only if that fails."""
+    with tempfile.TemporaryFile() as said:
+        shown = os.dup(2)
+        os.dup2(said.fileno(), 2)
+        try:
+            yield
+        except Exception as exc:
+            said.seek(0)
+            exc.add_note(said.read()[-2000:].decode(errors="replace").strip())
+            raise
+        finally:
+            os.dup2(shown, 2)
+            os.close(shown)
+
+
+def load(backend):
+    """The model on exactly the chip that was asked for. Outside settings that could swap it are dropped first."""
+    for name in [name for name in os.environ if name.startswith(("GGML_", "TRANSCRIBE_"))]:
+        del os.environ[name]
+    sys.path.insert(0, str(HERE / "vendor"))
+    with held_back():
+        import transcribe_cpp
+        transcribe_cpp.set_log_callback(None)
+        model = transcribe_cpp.Model(MODEL, backend=backend)
+        chip = model.device
+        if (chip.kind != backend or chip.device_type not in CHIPS[backend][1]
+                or any(name in chip.description.lower() for name in SOFTWARE)):
+            raise RuntimeError(f"got {chip.kind}, {chip.device_type}, {chip.description} instead")
+    return model
+
+
+def samples(path):
+    """A recording as the model wants it, one channel at 16 kHz from -1 to 1."""
+    from scipy.io import wavfile
+    from scipy.signal import resample_poly
+
+    rate, x = wavfile.read(path)
+    if x.dtype.kind == "i":
+        x = x / 2.0 ** (8 * x.dtype.itemsize - 1)
+    elif x.dtype.kind == "u":
+        x = x / 128.0 - 1
+    if x.ndim > 1:
+        x = x.mean(1)
+    step = gcd(rate, 16000)
+    return resample_poly(x, 16000 // step, rate // step).astype("f")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="hear", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("files", nargs="*", type=Path, metavar="FILE.wav")
+    parser.add_argument("--backend", choices=CHIPS, default="vulkan", help="vulkan is the graphics chip, cpu the processor")
+    parser.add_argument("--chip", action="store_true", help="load the model and name the chip it is on")
+    parser.add_argument("--version", action="version", version=VERSION)
+    args = parser.parse_args()
+    if bool(args.files) == args.chip:
+        parser.error("name one or more WAV files, or only --chip")
+    missing = [str(path) for path in args.files if not path.is_file()]
+    if missing:
+        parser.error("missing " + " ".join(missing))
+    try:
+        model = load(args.backend)
+    except Exception as exc:
+        print(f"hear: Nano cannot run on {CHIPS[args.backend][0]}, {type(exc).__name__}: {exc}", *exc.__notes__,
+              sep="\n", file=sys.stderr)
+        return 1
+    if args.chip:
+        print(model.device.description)
+        return 0
+    session = model.session()
+    for path in args.files:
+        said = session.run(samples(path), language="en", timestamps="word", transcript_style="verbatim")
+        words = [[word.text, word.t0_ms / 1000] for word in said.words]
+        print(json.dumps(dict(file=str(path), text=said.text.strip(), words=words), ensure_ascii=False), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

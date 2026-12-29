@@ -267,7 +267,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_resources.test_disabled_and_two_slots_allow_concurrent_batches
   @O25 @tested
   Scenario: Validate limits before starting work
-    Given a command with an invalid worker count, admission limit or sizing policy
+    Given a command with an invalid worker count, admission limit, sizing policy or chip for the transcriber
     When the caller submits it
     Then Corner returns usage error 2 without launching it
     And with valid settings zero transcription slots disables admission and two allow concurrent batches
@@ -276,7 +276,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_resources.test_cache_hit_needs_no_admission
   @O26 @tested
   Scenario: Coordinate local recognition across films
-    Given an alignment holds the single local recognition slot
+    Given an audition holds the single local recognition slot
     When another film asks for transcripts
     Then a missing answer waits for the slot and the nested wait is visible
     But a cached answer needs no admission
@@ -286,13 +286,13 @@ Feature: Let an operator or assistant act on reliable local state
   # test_resources.test_clean_verification_deadline_bounds_nested_recognition
   # test_resources.test_transcription_survives_supervisor_loss
   @O27 @tested
-  Scenario: End recognition without leaving a server or admitting extra work
-    Given a film needs a private transcription server
+  Scenario: End recognition without leaving a program or admitting extra work
+    Given a film needs a transcript
     When admission expires or its queued job is stopped
-    Then the server never starts
+    Then the transcriber never starts
     And a verification step deadline bounds both admission and inference
-    And a live server retains its reservation if the job supervisor dies
-    But stopping the running job ends the server and frees the slot
+    And a running transcriber keeps its reservation if the job supervisor dies
+    But stopping the running job ends it and frees the slot
 
   # test_resources.test_rehearsal_beside_writer
   # test_resources.test_two_render_slots_and_one_independent_voice
@@ -315,3 +315,15 @@ Feature: Let an operator or assistant act on reliable local state
     And a nested wait adds no time to the parent or its queue
     And a command already measured under its run ID is counted only once
     And an interrupted request that never started has no execution time
+
+  # test_voices.test_nano_never_moves_to_the_processor_by_itself
+  # test_cli.test_doctor_names_the_chip_the_transcriber_really_loads_on
+  # test_resources.test_cache_hit_needs_no_admission
+  @O30 @tested
+  Scenario: Keep the transcriber on the chip that was chosen
+    Given corner.toml puts the transcriber on the graphics chip
+    When the chip or its driver is missing, or an outside setting points at the processor
+    Then transcription stops with an error and never moves to the processor by itself
+    And corner doctor loads the model and names the chip it is really on
+    But transcribe_backend "cpu" chooses the processor
+    And an answer saved from one chip is never used for the other

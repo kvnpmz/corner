@@ -88,7 +88,7 @@ def cold(root,env):
     base=root/slot
     check(not any(p.exists() for p in [root/'archive/corner',root/'corner/library/vo/cache',
           base/'checks',base/'work',base/'audio',base/'candidate.mp4']),'not a cold checkout')
-    for dep in ('blender','phonon','parakeet','pocket-tts'):
+    for dep in ('blender','phonon','nano','pocket-tts'):
         shutil.copytree(src/'tools'/dep,root/'tools'/dep,dirs_exist_ok=True)
     for p in (root/'tools').rglob('*'):
         check(not p.is_symlink(),'linked dependency')

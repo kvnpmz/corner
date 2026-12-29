@@ -1,7 +1,6 @@
 """Recordings, simple sound building and the final mix. Sound is mono or stereo samples at 48 kHz."""
 
 from functools import lru_cache
-import tempfile
 import json, subprocess as sp, hashlib, os, re
 from pathlib import Path
 import numpy as np
@@ -15,7 +14,7 @@ speakers = {
     "pocket": (Path("/workspace/tools/pocket-tts/say"), "pocket-tts 3.3.0"),
     "phonon": (Path("/workspace/tools/phonon/say"), "ptts 0.9.0"),
 }
-hearer = Path("/workspace/tools/parakeet/hear")
+hearer = Path("/workspace/tools/nano/hear")
 MARV_REVISION = "atlanta-clear-v1"
 MARV_PREFIX = f"pocket-marv-{MARV_REVISION}-"
 MARV_FINISHED = (MARV_PREFIX, "pocket-marv-deadpan-tone-v1-")
@@ -120,25 +119,18 @@ def takepath(voice, text, alt):
     return Path("library/vo/cache") / f"{prefix}{takekey(voice, text, alt)[:24]}.wav"
 
 
+def listener():
+    """The local speech model and the chip it has to run on, which corner.toml chooses."""
+    return [str(hearer), "--backend", os.getenv("CORNER_TRANSCRIBE_BACKEND", "vulkan")]
+
+
 def hear(*paths):
+    """What is said in each recording, as its text and a [word, second] pair for the start of every word."""
     from recognition import batch
 
     def ask(first, fds):
-        env = dict(os.environ)
-        if fds:
-            env["CORNER_TRANSCRIBE_FD"] = str(fds[0])
-        else:
-            env.pop("CORNER_TRANSCRIBE_FD", None)
-        with tempfile.TemporaryFile() as marker:
-            env["CORNER_SERVER_MARKER"] = str(marker.fileno())
-            try:
-                out = sp.check_output([hearer, *(paths[i] for i in first)], text=True, env=env,
-                                      pass_fds=(*fds, marker.fileno()))
-            finally:
-                if marker.tell() and os.getenv("CORNER_RUN_ID"):
-                    from cornerctl.telemetry import note
-                    note("server", starts=1)
-        return [json.loads(line)["text"] for line in out.splitlines()]
+        out = sp.check_output([*listener(), *(paths[i] for i in first)], text=True, pass_fds=fds)
+        return [(row["text"], row["words"]) for row in map(json.loads, out.splitlines())]
 
     return batch("transcription", map(digest, paths), ask)
 

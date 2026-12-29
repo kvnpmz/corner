@@ -92,6 +92,7 @@ class Advice(unittest.TestCase):
                           ('ValueError: stale performance, run corner build N prep', 'direction-stale'),
                           ('run corner prepare 31, which commits episodes/part31/a.py', 'uncommitted-own'),
                           ('changed since the approval: engine/a.py', 'changed-after-approval'),
+                          ('hear: Nano cannot run on the graphics chip, BackendError: status 8', 'transcriber'),
                           ('OSError: [Errno 28] No space left on device', 'disk')):
             self.assertEqual(repairs.match(text)[0].key, key, text)
         self.assertEqual(repairs.match('the quick brown fox'), [])

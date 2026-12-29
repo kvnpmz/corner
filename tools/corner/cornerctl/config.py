@@ -27,6 +27,7 @@ DEFAULTS = {
         'voice_slots': 1,
         'render_slots': 2,
         'transcribe_slots': 0,
+        'transcribe_backend': 'vulkan',
         'cpu_threads': 0,
         'mesh_workers': 0,
         'sizing': 'current',
@@ -49,7 +50,7 @@ DEFAULTS = {
         'blender': '/workspace/tools/blender/current/blender',
         'pocket_tts': '/workspace/tools/pocket-tts/say',
         'phonon': '/workspace/tools/phonon/say',
-        'parakeet': '/workspace/tools/parakeet/hear',
+        'nano': '/workspace/tools/nano/hear',
     },
     'listen': {
         'codex': 'codex',

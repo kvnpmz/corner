@@ -598,15 +598,24 @@ class Words(CrewTests):
         self.assertAlmostEqual(times[1], 0.9, delta=0.05)
 
     def test_heard_words_are_matched_and_moved_out_of_silence(self):
-        heard = [("Well", 0.0), ("that", 0.62), ("is", 1.1), ("oil", 1.3), ("that", 1.5), ("I", 1.7), ("did", 1.9)]
+        heard = [["Well", 0.0], ["that", 0.62], ["is", 1.1], ["oil", 1.42], ["that", 1.5], ["I", 1.7], ["did", 1.9]]
         times = words.align(self.TEXT, heard)
+        self.assertEqual(times, [0, 0.62, 1.1, 1.42, 1.5, 1.7, 1.9], "a word misheard for one other starts where that was heard")
+        times = words.align(self.TEXT, heard[:3] + heard[4:])
         self.assertEqual([times[i] for i in (0, 1, 2, 4, 6)], [0, 0.62, 1.1, 1.5, 1.9])
-        self.assertTrue(1.1 < times[3] < 1.5)
-        self.assertIsNone(words.align(self.TEXT, [("Nothing", 0.0), ("fits", 0.4)]))
+        self.assertTrue(1.1 < times[3] < 1.5, "a word that was skipped sits between its neighbours")
+        self.assertIsNone(words.align(self.TEXT, [["Nothing", 0.0], ["fits", 0.4]]))
+        self.assertIsNone(words.align(self.TEXT, []))
         x = np.concatenate([np.full(24000, 0.2), np.zeros(19200), np.full(96000, 0.2)]).astype("f")
         x *= np.sign(np.sin(np.arange(len(x)) / 20))
         self.assertAlmostEqual(words.settle(x, self.TEXT, times)[1], 0.9, delta=0.03)
-        self.assertEqual(words.listen([(x, self.TEXT)], Path("/nowhere")), [None])
+        self.assertEqual(words.measure(x, self.TEXT, heard[:3] + heard[4:]), words.settle(x, self.TEXT, times))
+        self.assertIsNone(words.measure(x, self.TEXT, [["Nothing", 0.0]]))
+
+    def test_a_figure_lands_where_its_number_is_said(self):
+        heard = [["You", 0.0], ["owe", 0.17], ["me", 0.4], ["forty", 0.72], ["prayers,", 1.15], ["one", 2.83], ["per", 3.0], ["goon.", 3.2]]
+        times = words.align("You owe me 40 prayers. 1 per goon.", heard)
+        self.assertEqual(times, [at for _, at in heard])
 
 
 class Scenes(CrewTests):

@@ -107,7 +107,7 @@ def _build_env(cfg, decision=None):
     if venv_bin not in parts[:1]:
         env['PATH'] = venv_bin + (':' + path if path else '')
     env.update(resources.environment(cfg['limits'], decision))
-    for key in ('CORNER_RUN_ID', 'CORNER_STEP_DEADLINE', 'CORNER_TRANSCRIBE_FD'):
+    for key in ('CORNER_RUN_ID', 'CORNER_STEP_DEADLINE'):
         env.pop(key, None)
     env['OPENBLAS_NUM_THREADS'] = '1'
     env['PYTHONDONTWRITEBYTECODE'] = '1'
