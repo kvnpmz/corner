@@ -1,0 +1,329 @@
+{
+  "approval": {
+    "approved_sha256": "03c5f0abe085feac08502f7d8ad68e4a066a9287af1235a6660aa463e6b8231f",
+    "candidate_sha256": "03c5f0abe085feac08502f7d8ad68e4a066a9287af1235a6660aa463e6b8231f",
+    "candidate_sidecar_sha256": "fcb64e30d0d71c50abb052b700facbae9baaa9856cfec365837608b0948c13a7",
+    "commit": "7e718511197794c3c1db959e4ba46c4dd70f7941",
+    "episode": 54
+  },
+  "checks": {
+    "across_cuts": [
+      "rule",
+      "danger",
+      "sick",
+      "order",
+      "weight",
+      "ceremony",
+      "clear",
+      "last",
+      "invent",
+      "true",
+      "verdict",
+      "family"
+    ],
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 262396,
+    "brightest": 794,
+    "bytes": 19353951,
+    "camera_frames": 1782,
+    "cast": {
+      "B": "Old Mortlake",
+      "G": "javert",
+      "M": "marv"
+    },
+    "darkest": 1664,
+    "decoded_samples_including_padding": 2851840,
+    "duplicate_frames": [
+      1670,
+      1671
+    ],
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "duration_seconds": 59.4,
+    "failures": [],
+    "faststart": true,
+    "file": "films/part54.mp4",
+    "frames": 1782,
+    "full_decode": "pass",
+    "integrated_LUFS": -15.6,
+    "intentional_holds": [
+      {
+        "end": 331,
+        "shot": "locked",
+        "start": 297,
+        "why": "Stay on the closed bolt through Gus saying he's dead. Nobody can leave until the boss clears the last phone."
+      }
+    ],
+    "large_changes": [],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "min_median_max_gap_seconds": [
+      0.14333,
+      0.25333,
+      3.10333
+    ],
+    "min_std_any_frame": 20.82792444524291,
+    "mix_samples_per_channel": 2851200,
+    "near_freeze_ranges": [],
+    "no_dialogue_ranges": [
+      [
+        49,
+        54
+      ],
+      [
+        122,
+        129
+      ],
+      [
+        204,
+        208
+      ],
+      [
+        250,
+        254
+      ],
+      [
+        329,
+        334
+      ],
+      [
+        363,
+        378
+      ],
+      [
+        440,
+        445
+      ],
+      [
+        493,
+        498
+      ],
+      [
+        552,
+        557
+      ],
+      [
+        633,
+        638
+      ],
+      [
+        682,
+        713
+      ],
+      [
+        739,
+        752
+      ],
+      [
+        840,
+        850
+      ],
+      [
+        885,
+        897
+      ],
+      [
+        945,
+        950
+      ],
+      [
+        1003,
+        1008
+      ],
+      [
+        1036,
+        1047
+      ],
+      [
+        1100,
+        1107
+      ],
+      [
+        1157,
+        1165
+      ],
+      [
+        1190,
+        1230
+      ],
+      [
+        1270,
+        1276
+      ],
+      [
+        1310,
+        1403
+      ],
+      [
+        1460,
+        1467
+      ],
+      [
+        1509,
+        1782
+      ]
+    ],
+    "noncut_extrema_frame_value": {
+      "contrast": [
+        [
+          1675,
+          20.82792444524291
+        ],
+        [
+          1614,
+          81.63805782672985
+        ]
+      ],
+      "mean": [
+        [
+          1672,
+          30.39217013888889
+        ],
+        [
+          794,
+          118.8090405240049
+        ]
+      ],
+      "motion": [
+        [
+          309,
+          0.0
+        ],
+        [
+          1725,
+          21.430850694444445
+        ]
+      ],
+      "near_black": [
+        [
+          84,
+          0.0
+        ],
+        [
+          1659,
+          0.02625
+        ]
+      ],
+      "near_white": [
+        [
+          59,
+          0.0
+        ],
+        [
+          1643,
+          0.013993055555555555
+        ]
+      ]
+    },
+    "offscreen_lines": [
+      "danger",
+      "sick",
+      "order",
+      "ceremony",
+      "clear",
+      "last",
+      "true",
+      "verdict",
+      "welcome",
+      "family"
+    ],
+    "onscreen_curves": [
+      "M",
+      "G",
+      "B",
+      "A",
+      "D",
+      "E"
+    ],
+    "overlaps": [],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "03c5f0abe085feac08502f7d8ad68e4a066a9287af1235a6660aa463e6b8231f",
+    "shots": 45,
+    "silent_shots": [
+      "free",
+      "hats",
+      "homage",
+      "second",
+      "bundle",
+      "decide",
+      "open",
+      "row",
+      "pocket",
+      "rim",
+      "knob",
+      "tail"
+    ],
+    "status": "pass",
+    "still_ranges": [
+      [
+        297,
+        331
+      ],
+      [
+        1664,
+        1674
+      ]
+    ],
+    "suspect_exposure": [],
+    "sync_windows": [
+      {
+        "correlation": 0.9999659160879778,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 653824
+      },
+      {
+        "correlation": 0.9999971903894471,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 1195541
+      },
+      {
+        "correlation": 0.9996025651792922,
+        "delay_samples": 0,
+        "length": 48000,
+        "start_sample": 2246058
+      }
+    ],
+    "track_seconds": {
+      "audio": 59.4,
+      "file": 59.4,
+      "video": 59.4
+    },
+    "true_peak_dBTP": -3.5,
+    "undeclared_stills": [],
+    "unexpected_duplicates": [],
+    "verification_seconds": 7.51,
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0.0,
+    "voices": 24,
+    "zero_motion_noncut_frames": 7
+  },
+  "contract": {
+    "contract": "directed-v1",
+    "definition_sha256": "095164f7a05c08fef6e74f2d0fc1f2685e9e0729db4ccd5807515145431a1c86",
+    "episode": 54,
+    "schema": 1,
+    "style": "style-1",
+    "templates_sha256": "1e2026cd05cde61ca94e4d3d575648042e1874d05845a9f633d4edf38e1d6e82"
+  },
+  "episode": 54,
+  "manifest_sha256": "c9d0cfc18057ad7972216534c13babd7ed010d6d2b3f14506ac3f7181c43d3de",
+  "render": {
+    "frames": 1782,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "movie": "03c5f0abe085feac08502f7d8ad68e4a066a9287af1235a6660aa463e6b8231f",
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "verified": {
+    "at": "2026-12-29T01:47:01Z",
+    "checks": 11,
+    "master_sha256": "03c5f0abe085feac08502f7d8ad68e4a066a9287af1235a6660aa463e6b8231f",
+    "status": "ok"
+  }
+}
