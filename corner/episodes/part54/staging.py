@@ -1,6 +1,7 @@
 """After hours at the Vesuvio."""
 import numpy as np
 import play, business
+from directions import when
 from ensemble import men as palette, studio
 from model import Mesh, ry, rx, rz
 from motion import ease, keys
@@ -68,7 +69,7 @@ import depart
 def pose(k,f):
     if play.cut[f]["set"]=="street":return depart.people(k,f)
     p=business.pose(k,f)
-    if k=="E" and f>1070:
+    if k=="E" and f>when("shot.free.start"):
         from ensemble import hands
         pos,R=hatpose(p,f)
         grasp=hands.touching("R",pos+R@[-.117,.008,.079],[-1,-.52,-.6],R@[.43,.11,1],R@[.8,-.42,-.32],"hold","pinch")
@@ -76,7 +77,7 @@ def pose(k,f):
     return p
 
 def hatpose(p,f):
-    h=ease(f,1089,1107)
+    h=ease(f,when("shot.hats.start+3"),when("shot.hats.start+21"))
     return p["H"]+p["R"]["head"]@[-.096*h,.094+.165*h,.173*h],p["R"]["head"]@rz(6+15*h)@rx(21*h)
 
 def details(k,m,p):

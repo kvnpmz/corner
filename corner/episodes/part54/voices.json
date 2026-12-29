@@ -1,20 +1,89 @@
 {
-  "voices": {},
+  "voices": {
+    "B": "Old Mortlake"
+  },
   "lines": {
-    "title": {
-      "at": 0,
-      "direction": "Announce a bequest.",
+    "hunt": {
+      "direction": "Very still. He knows the man is here.",
       "reads": [
-        "Marv's searches.",
-        "Marv's searches:",
-        "Marv's, searches."
+        "One of my goons is a fed.",
+        "One of my goons is a Fed.",
+        {
+          "voice": "Master Aldric",
+          "delivery": "One of my goons is a fed."
+        }
       ],
-      "pick": 2,
-      "why": "Separate consonant before the pause. The listener could hear the possessive in both orders."
+      "at": 0,
+      "pick": 0,
+      "why": "Weathered and low at 92 Hz. The listener recovered goons every time and it starts at 0.46 seconds."
+    },
+    "rule": {
+      "gap": 5,
+      "direction": "Just a matter of elimination.",
+      "reads": [
+        "Only a fed has a clean search history.",
+        "Only a Fed, has a clean search history.",
+        {
+          "voice": "Master Aldric",
+          "delivery": "Only a fed has a clean search history."
+        }
+      ],
+      "pick": 0,
+      "why": "One low, steady sentence without the pause after fed."
+    },
+    "both": {
+      "gap": 7,
+      "direction": "Low. The trouble is twice as bad.",
+      "reads": [
+        "Marv, we're both feds.",
+        "Marv. We're both Feds.",
+        "Marv, we're both Feds."
+      ],
+      "pick": 0,
+      "why": "The listener heard both feds and the aside sounds urgent. The pause after Marv lets him turn."
+    },
+    "filthy": {
+      "gap": 4,
+      "direction": "Assume this takes care of it.",
+      "reads": [
+        "Relax. Mine's filthy.",
+        "Relax, mine's filthy.",
+        "Relax. Mine's filthy."
+      ],
+      "pick": 0,
+      "why": "Dry 98 Hz and a distinct Mine’s after Relax."
+    },
+    "danger": {
+      "gap": 4,
+      "direction": "Quiet certainty.",
+      "reads": [
+        "Mine's clean. I'm dead.",
+        "Mine's clean, I'm dead.",
+        "Mine's clean. I'm dead."
+      ],
+      "pick": 1,
+      "why": "Shorter break between the two thoughts. He sees the bolt and understands."
+    },
+    "sick": {
+      "gap": 5,
+      "direction": "Genuinely offended.",
+      "pick": 0,
+      "why": "Low 97 Hz tail before the glass rings."
+    },
+    "order": {
+      "gap": 15,
+      "direction": "Call him to order.",
+      "reads": [
+        "Gus, read me Marv's.",
+        "Gus. Read me Marv's.",
+        "Gus, read me Marv’s."
+      ],
+      "pick": 0,
+      "why": "The listener heard the possessive in each ordering. Shortest pause after Gus."
     },
     "cardio": {
-      "gap": 3,
-      "direction": "Read it exactly as filed.",
+      "gap": 5,
+      "direction": "Read it exactly as filed, for the whole room.",
       "reads": [
         "Is gooning cardio?",
         "Is gooning cardio.",
@@ -24,7 +93,7 @@
       "why": "Question inflection, the key word nine frames into the read."
     },
     "weight": {
-      "gap": 6,
+      "gap": 5,
       "direction": "Pleased to have kept the weight off.",
       "reads": [
         "It is. I'm down twelve pounds.",
@@ -34,76 +103,8 @@
       "pick": 1,
       "why": "Low 97 Hz and a nearly continuous answer. He has his number ready."
     },
-    "fed": {
-      "gap": 9,
-      "direction": "Under his breath, don't turn around.",
-      "reads": [
-        "He knows one of his goons is a fed.",
-        "He knows one of his goons is a Fed."
-      ],
-      "pick": 0,
-      "why": "Lower level with a steady line through goons, for the confidence."
-    },
-    "which": {
-      "gap": 4,
-      "direction": "They're spoilt for choice.",
-      "reads": [
-        "Which one of us?",
-        "Which one of us."
-      ],
-      "pick": 1,
-      "why": "Lower, deadpan 100 Hz surprise."
-    },
-    "clean": {
-      "gap": 4,
-      "direction": "Explaining the boss's logic.",
-      "reads": [
-        "He says only a fed has a clean search history.",
-        "He says, only a fed has a clean search history."
-      ],
-      "pick": 0,
-      "why": "One breath, without the pause after says."
-    },
-    "who": {
-      "gap": 5,
-      "direction": "Incredulous.",
-      "reads": [
-        "Who keeps a clean one?",
-        "Who keeps a clean one."
-      ],
-      "pick": 0,
-      "why": "Keeps clean distinct in the transcript."
-    },
-    "spotless": {
-      "gap": 13,
-      "direction": "Knows he is a dead man.",
-      "reads": [
-        "Mine is spotless.",
-        "Mine, is spotless."
-      ],
-      "pick": 0,
-      "why": "The beat comes before mine. No need for another one in the middle."
-    },
-    "purpose": {
-      "gap": 5,
-      "direction": "Sincere confusion.",
-      "pick": 0,
-      "why": "Tight, under a second, he means it."
-    },
-    "weather": {
-      "gap": 6,
-      "direction": "A completely adequate answer.",
-      "pick": 0,
-      "why": "A low, flat two word answer."
-    },
-    "sick": {
-      "gap": 8,
-      "direction": "Genuinely offended.",
-      "pick": 0,
-      "why": "The low 97 Hz tail lets the fork cut through."
-    },
     "wedding": {
-      "gap": 18,
+      "gap": 5,
       "direction": "Called to order. Public volume again.",
       "reads": [
         "Can you goon at the boss's daughter's wedding?",
@@ -114,7 +115,7 @@
       "why": "Lower register and clear consonants in both possessives."
     },
     "ceremony": {
-      "gap": 7,
+      "gap": 5,
       "direction": "Heartfelt thanks to the father of the bride.",
       "reads": [
         "Beautiful ceremony, boss.",
@@ -123,15 +124,36 @@
       "pick": 0,
       "why": "Three more frames to land boss."
     },
-    "invent": {
-      "gap": 55,
-      "direction": "Urgent, right in his ear.",
+    "clear": {
+      "gap": 31,
+      "direction": "Harmless.",
       "reads": [
-        "That's mine. Make something up.",
-        "That's mine, make something up."
+        "He's no fed.",
+        "He's no Fed."
+      ],
+      "pick": 0,
+      "why": "The clipped fall on fed follows the nod."
+    },
+    "last": {
+      "gap": 13,
+      "direction": "A beat before the name.",
+      "reads": [
+        "One phone left. Yours, Gus.",
+        "One phone left, yours, Gus.",
+        "One phone left. Yours Gus."
+      ],
+      "pick": 0,
+      "why": "He waits to name Gus until the white case reaches Marv. The listener heard both parts."
+    },
+    "invent": {
+      "gap": 10,
+      "direction": "Under his breath. Fast.",
+      "reads": [
+        "Make something up.",
+        "Make something up!"
       ],
       "pick": 1,
-      "why": "The short pause between mine and make gives the phone time to travel."
+      "why": "His low 79 Hz request stays between the two of them."
     },
     "wheel": {
       "gap": 12,
@@ -144,7 +166,7 @@
       "why": "A statement, like a clerk reading an invoice."
     },
     "good": {
-      "gap": 6,
+      "gap": 5,
       "direction": "There may be a way out.",
       "reads": [
         "Good, keep going.",
@@ -154,57 +176,64 @@
       "why": "Quickest request with the words intact."
     },
     "true": {
-      "gap": 7,
-      "direction": "Let him know his work has been noticed.",
+      "gap": 5,
+      "direction": "Quietly correct him.",
       "pick": 0,
       "why": "Bald correction, 28 frames."
     },
-    "holster": {
-      "gap": 15,
-      "direction": "Further evidence.",
+    "cleanup": {
+      "gap": 11,
+      "direction": "Sudden recognition, under his breath.",
       "reads": [
-        "Out of a holster.",
-        "Out of a holster?"
+        "That's from cleaning up after you.",
+        "That's from cleaning up after you.",
+        "That's from cleaning up after YOU."
       ],
       "pick": 0,
-      "why": "A continuation of the list, with no question lift."
+      "why": "Steady rhythm through cleaning up after you, all words distinct in the transcription."
     },
-    "ceiling": {
-      "gap": 13,
-      "direction": "Bigger job.",
+    "helicopter": {
+      "gap": 7,
+      "direction": "Same tone as the steering wheel.",
       "reads": [
-        "Off a ceiling.",
-        "Off a ceiling?"
+        "How to get lotion out of a helicopter.",
+        "How to get lotion out of a helicopter?",
+        "How to get lotion out of a helicopter."
       ],
       "pick": 0,
-      "why": "Lower pitch, same rhythm as holster."
+      "why": "The full final word came through in the listener comparison with no question lift."
     },
-    "credit": {
-      "gap": 57,
-      "direction": "A theft in progress.",
+    "day": {
+      "gap": 8,
+      "direction": "A fond memory.",
       "reads": [
-        "Gus. He's giving you credit for my ceiling.",
-        "Gus, he's giving you credit for my ceiling.",
-        "Gus. He's giving you credit for my ceiling."
+        "That was a good day.",
+        "That was a good day.",
+        "That, was a good day."
       ],
       "pick": 0,
-      "why": "Space for the name before the complaint."
+      "why": "97 Hz. A whole happy memory in one breath."
     },
-    "years": {
-      "gap": 5,
-      "direction": "He is owed this.",
+    "verdict": {
+      "gap": 40,
+      "direction": "He appreciates the scale of it.",
       "reads": [
-        "I've been cleaning up after you for six years.",
-        "I've been cleaning up after you, for six years."
+        "No fed is that sick.",
+        "No Fed is that sick.",
+        "No fed, is that sick."
       ],
-      "pick": 0,
-      "why": "No break before six years, all one grievance."
+      "pick": 1,
+      "why": "Flat declaration with no break after fed. The shorter reading leaves time to see Gus react."
     },
-    "please": {
+    "welcome": {
       "gap": 6,
-      "direction": "Private request between old friends.",
+      "direction": "A rare honour.",
+      "reads": [
+        "Welcome to the family.",
+        "Welcome to the family."
+      ],
       "pick": 0,
-      "why": "Low 77 Hz plea, no flourish."
+      "why": "Small lift on family before the two kisses."
     },
     "cleaner": {
       "gap": 93,

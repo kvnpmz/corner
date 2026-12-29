@@ -1,49 +1,55 @@
 # Clean History • The Corner 54
 
-Night. A bolt thrown, the blinds closed. The boss has made everyone at the table read a neighbor's search history. The last two guests are both undercover. Gus stands over a delighted Marv with Marv's black phone.
+The Vesuvio, after hours. The old man at the head of the table has a fork in his hand, one white phone left in the bread basket and a revolver flat on the cloth. The door is bolted.
 
-**G / title** Marv's searches.
-**G / cardio** Is gooning cardio?
-**M / weight** It is. I'm down 12 pounds.
+**B / hunt** 1 of my goons is a fed.
+**B / rule** Only a fed has a clean search history.
 
-Gus bends down. A private conference at the foot of the table.
+At the other end, Gus lowers Marv's black phone and bends to his ear.
 
-**G / fed** He knows 1 of his goons is a fed.
-**M / which** Which one of us?
-**G / clean** He says only a fed has a clean search history.
-**M / who** Who keeps a clean one?
-
-Their eyes find the only phone left in the bread basket. White, blue bumper.
-
-**G / spotless** Mine is spotless.
-**M / purpose** Then what's the phone for?
-**G / weather** The weather.
+**G / both** Marv, we're both feds.
+**M / filthy** Relax. Mine's filthy.
+**G / danger** Mine's clean. I'm dead.
 **M / sick** You make me sick.
 
-A fork strikes glass. Gus straightens.
+A fork strikes glass.
 
+**B / order** Gus, read me Marv's.
+**G / cardio** Is gooning cardio?
+**M / weight** It is. I'm down 12 pounds.
 **G / wedding** Can you goon at the boss's daughter's wedding?
 **M / ceremony** Beautiful ceremony, boss.
 
-A nod. Black goes back to Marv. The white phone skates down the cloth. The boss covers the revolver with his hand. The partners trade places.
+The fork stops turning. A long look at Marv. A nod.
 
-**G / invent** That's mine. Make something up.
+**B / clear** He's no fed.
+
+Marv takes the black phone back. The boss slides the white one down the table. His other hand comes to rest on the revolver.
+
+**B / last** 1 phone left. Yours, Gus.
+
+As they trade places, Gus drops his voice.
+
+**G / invent** Make something up.
 **M / wheel** How to get lotion off a steering wheel.
 **G / good** Good. Keep going.
 **M / true** I'm not making it up.
 
-One scroll per search. Gus closes his eyes.
+Gus remembers. His eyes close.
 
-**M / holster** Out of a holster.
-**M / ceiling** Off a ceiling.
+**G / cleanup** That's from cleaning up after you.
 
-The hand leaves the gun. A hat comes off. The boss rises. Marv leaves the phone by Gus.
+Marv scrolls once. Back to public volume.
 
-**M / credit** Gus, he's giving you credit for my ceiling.
-**G / years** I've been cleaning up after you for 6 years.
-**G / please** Let me have the ceiling.
+**M / helicopter** How to get lotion out of a helicopter.
+**M / day** That was a good day.
 
-The boss kisses both cheeks. He wraps the phone in a striped napkin to return it. Marv makes up his mind. First a hand on Gus, then one on his own heart.
+The boss takes his hand off the gun. A man takes off his hat. Gus opens his eyes.
+
+**B / verdict** No fed is that sick.
+**B / welcome** Welcome to the family.
+
+A kiss on each cheek. The boss returns Gus's phone in a striped napkin. Marv toasts the newest member of the family.
 
 **M / cleaner** 1 man goons and 1 man cleans.
 **M / family** That's what being family means.

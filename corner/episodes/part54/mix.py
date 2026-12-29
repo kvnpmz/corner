@@ -2,12 +2,14 @@
 import numpy as np
 from footsteps import shoe
 import sound
+from directions import when
 
 GAIN=.9
 
 def levels(e):
-    private=e["id"] in ("fed","which","clean","who","spotless","purpose","weather","sick","invent","credit","years","please")
-    return dict(db=-19 if private else -18,pan=-.055 if e["speaker"]=="M" else .055)
+    private=e["id"] in ("both","filthy","danger","sick","invent","good","true","cleanup")
+    pan={"M":-.055,"G":.055,"B":0.}
+    return dict(db=-20 if private else -18,pan=pan[e["speaker"]])
 
 def reflection(s,e,x):
     s.add("atmosphere",sound.filt(x,[200,3700]),line=e["id"],offset=1575,db=-41,pan=.15 if e["speaker"]=="M" else -.15)
@@ -22,20 +24,24 @@ def design(s):
         y=np.sin(t*6.283*hz)+.36*np.sin(t*6.283*2.67*hz)+.27*np.sin(t*6.283*1.017*hz)
         y+=.92*sound.air(rng,len(t),650,6400)*np.exp(-t*230)
         s.add("foley",y*np.exp(-t/d),frame=f,db=db,pan=pan,fade=.001)
-    for f in (199,224,431,617):
-        clink(f,1350+rng.uniform(0,320),-47)
-    clink(562,1154,-34,.19,-.16)
-    clink(688,1358,-38,.095)
-    for f in [175,383,565,679,713,806,823,1077,1093,1115,1137,1301,1360,1375,1395,1407,1436,1498,1580]:
+    # Movement on the cloth follows the white case all the way to Marv.
+    ping=when("moment.ping")
+    lift=when("shot.send.start")
+    free=when("shot.free.start")
+    for ref in ("cue.turnone.peak","cue.turntwo.peak","cue.spool.peak","cue.returnfork.peak"):
+        clink(when(ref),1350+rng.uniform(0,320),-47)
+    clink(ping,1154,-34,.19,-.16)
+    clink(lift-3,1358,-38,.095)
+    for f in [when("cue.downlow.peak-19"),when("line.danger.start"),ping+3,lift-24,lift+10,
+              lift+103,lift+120,free+7,free+23,free+45,free+67,1301,1360,1375,1395,1407,1436,1498,1580]:
         s.fx("cloth",f,db=-39,seconds=.41)
-    for f,db in [(715,-39),(738,-35),(782,-36),(840,-37),(1105,-36)]:
+    for f,db in [(lift+12,-39),(lift+35,-35),(lift+79,-36),(lift+137,-37),(free+35,-36)]:
         s.fx("knock",f,db=db)
-    s.fx("cloth",739,db=-34,seconds=1.34)
-    s.fx("paper",741,db=-41,seconds=1.29)
-    for f in [999,1038]:
-        s.fx("cloth",f,db=-37,seconds=.16)
-    for f in range(1154,1301,15):
-        s.add("foley",shoe(rng,"B",frequency=163),frame=f,db=-44+(f-1154)*.053,pan=.23)
+    s.fx("cloth",lift+36,db=-34,seconds=1.34)
+    s.fx("paper",lift+38,db=-41,seconds=1.29)
+    s.fx("cloth",when("cue.scroll1.peak"),db=-37,seconds=.16)
+    for f in range(when("shot.receive.start+2"),1305,14):
+        s.add("foley",shoe(rng,"B",frequency=163),frame=f,db=-36-(1305-f)*.075,pan=.23)
     for f in (1323,1343):
         t=sound.clock(.129)
         kiss=np.sin(6.283*(750-4400*t)*t)*np.exp(-49*t)+.42*sound.air(rng,len(t),940,3300)*np.exp(-32*t)
