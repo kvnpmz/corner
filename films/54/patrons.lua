@@ -106,9 +106,17 @@ function p.wrists(key,m,pose)
         local arm=norm(joint-pose.P["lowerarm01."..side])
         local hand=norm(pose.P["finger3-1."..side]-joint)
         local radius={.028,.026,.024,.02,.012}
+        if key=="M" and side=="L" then radius={.03,.029,.029,.03,.019} end
+        if key=="M" and side=="R" then radius={.029,.028,.027,.023,.014} end
         if key=="B" and side=="L" then radius={.032,.032,.028,.021,.012} end
+        local base=joint+arm*.004+hand*.028
+        if key=="G" and side=="R" and not pose.rideFrame then
+            local thumb=pose.P["finger1-1.R"]
+            m:ball(mix(joint,thumb,.72),{.022,.022,.022},skin[key],"grain",12,.72,5,{.32,.45})
+            radius={.029,.028,.028,.03,.017}
+        end
         if key=="G" and (side=="L" or pose.rideFrame) then radius={.031,.03,.027,.021,.012} end
-        m:tube({joint-arm*.029,joint-arm*.004,joint+arm*.009+hand*.012,joint+arm*.004+hand*.028,joint+hand*.051},radius,skin[key],"grain",12,.72,5,{.32,.45})
+        m:tube({joint-arm*.029,joint-arm*.004,joint+arm*.009+hand*.012,base,joint+hand*.051},radius,skin[key],"grain",12,.72,5,{.32,.45})
     end
 end
 
@@ -120,7 +128,7 @@ function p.hem(m,pose)
     local face=yaw*rx(-3.2)
     local width,depth=.204,.162
     m:at(hip+yaw*vec(0,.031+.096*seated,.058-.034*seated),face,function(m)
-        m:lathe({0,0,0},{{-.006,width*.944,depth*.92},{-.004,width*.986,depth*.986},{0,width,depth},{.013,width*.998,depth*.99},{.017,width*.937,depth*.923},{.023,width*.838,depth*.798}},"959da1","cloth",32,.92,0,{.29,.021},nil,nil,0,.972)
+        m:lathe({0,0,0},{{-.006,width*.944,depth*.92},{-.004,width*.986,depth*.986},{0,width,depth},{.035,width*.998,depth*.99},{.039,width*.937,depth*.923},{.048,width*.838,depth*.798}},"959da1","cloth",32,.92,0,{.29,.021},nil,nil,0,.972)
     end)
 end
 

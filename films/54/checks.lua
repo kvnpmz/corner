@@ -158,6 +158,30 @@ function checks.test_story(play)
     return "PASS opening word at "..when("word.cardio.gooning")..", decision at "..when("line.please.end+8")..", toast hands "..when("word.toast.goons").." and "..when("word.toast.cleans")..", last word clear "..(when("moment.brass")-last["end"]).." frames before bolt"
 end
 
+function checks.test_cases(play)
+    local report={}
+    local largest,count=0,0
+    local function edge(first,last,who,side,phone,x)
+        local widest,offset,peak=0,0,first
+        for f=first,last do
+            local at,r=prop_at(phone,f)
+            local thumb=r.T*(d.grip(play.pose(who,f),side,{1})-at)
+            local edge=vec(x,clip(thumb[2],-.086,.086),clip(thumb[3],-.0065,.0065))
+            local mm=length(thumb-edge)*1000
+            if mm>widest then widest,offset,peak=mm,thumb[1]*1000,f end
+            count=count+1
+        end
+        largest=math.max(largest,widest)
+        report[#report+1]=string.format("%s.%s %.2f mm to %s edge at frame %d, x %.2f mm",who,side,widest,phone,peak,offset)
+    end
+    edge(0,749,"G","R","black",-.042)
+    edge(825,1140,"M","L","white",.042)
+    edge(1425,1545,"G","L","white",.042)
+    local status=string.format("%d thumb positions, ",count)..table.concat(report,", ")
+    assert(largest<=8,status)
+    return "PASS "..status
+end
+
 local function wrists(play,start,finish)
     local largest,owner,peak,count=0,"",0,0
     for f=start,finish-1 do

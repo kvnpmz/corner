@@ -14,7 +14,7 @@ local scene={
     marks={cheek={.213,1.757,.242},salute={.695,1.701,.146},host={.887,1.701,.215},receiving={.305,1.766,.125},plate={0,.803,2.495}},
     manners={reader={eyes=4,lag=2,head=11,share=.57,free=0,body=.06,twist=6,dip=1}},
     grips={
-        read={shape="slab",wrist={.033,-.141,.0477},fwd={-.39,.92,0},palm={0,0,-1},flip={-1,1,1},elbow={.35,-1,.41},sink=.0045},
+        read={shape="slab",wrist={.0063,-.146,.0477},fwd={-.24,.92,0},palm={.06,0,-1},flip={-1,1,1},elbow={.35,-1,.41},sink=.0045},
         readerleft={shape="slab",wrist={.034,-.141,.046},fwd={-.39,.92,0},palm={0,0,-1},flip={-1,1,1},elbow={.35,-1,.41},sink=.0045},
         scroll={shape="point",wrist={.135,-.07,-.078},fwd={-.88,.42,.322},palm={0,-.45,.85},flip={-1,1,1},sink=.004},
         pull={shape="hold",wrist={-.106,-.095,.086},fwd={.716,.623,-.317},palm={.075,-.33,-.884},flip={1,1,1},sink=.004},
