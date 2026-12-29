@@ -701,6 +701,10 @@ Use these from any film. In the examples `d` means `require("house.drawing")` an
 | **People and traffic** | Use `street=true` and `m:walker(i,f,at,angle,still,period)` in `set.moving`. Give each passer-by a different index. Place `m:vehicle("van",2)` inside `m:at`. The other vehicles are a tram, truck and car. In a story test `play.crowd(f,draw)` counts the walkers still visible. The function `draw(m,f)` must include the walls, traffic and other things that hide them. The default minimum is 15 pixels at 360 × 640. |
 | **Keeping objects apart** | Supply the pairs under `crossings` as in [Extra checks](#extra-checks). Use the drawn shapes on the frame that matters. |
 
+**Reaching for the wheel or radio.** In the car’s own coordinates the wheel turns about `vec(.37,.879,.318)`. The middle of the rim runs on a circle of radius `.174` m, tilted by `rx(23)`. The rim itself is `.016` m thick from its centre to the leather. With the steering straight, the top of that circle is `vec(.37,.879,.318)+rx(23)*vec(0,.174,0)`. The two radio knobs are centred on `vec(-.088,.744,.419)` and `vec(.088,.744,.419)`. Each has radii `vec(.015,.015,.012)`. Turn and move these points with the car.
+
+Use `./gia help --no-films Model.Cabin.Radius` for the radius, tilt and floor height. `./gia help --no-films Model.Cabin.Hub` and `./gia help --no-films Model.Cabin.SeatX` give the centre. Check against the actual fittings in a close view.
+
 **Footfalls.** A foot can land between two pictures. This gives the sound the nearest sample. Pick the steps the audience should hear. Adjust the level and position in the stereo field.
 
 ```lua

@@ -124,6 +124,36 @@ public sealed class CatalogTests
     }
 
     [Fact]
+    public void HelpAndInspectionFindEveryConstantInTheDeclaration()
+    {
+        using var project=new CatalogSteps();
+        project.Sources();
+        const string path="app/Model/Panel.cs";
+        project.Put(path,"""
+            public static class Panel
+            {
+                public const double Tilt = 23, Radius = .174,
+                    Floor = .203;
+                public static readonly int First = 1, Next = First + 1, Last = 7;
+                private const int Top = 5, Bottom = 9;
+                public static int X = 3, Y = 10;
+            }
+            """);
+        var card=project.Topic("Model.Panel");
+        foreach (string signature in new[] {"Tilt = 23","Radius = .174","Floor = .203","First = 1","Next","Last = 7"})
+            Assert.Single(card,line=>line==signature);
+        Assert.Equal(9,card.Length);
+        Assert.Contains("Panel.Radius is "+path+":3-4",project.Topic("panel.radius")[0]);
+        Assert.Contains("Floor = .203;",string.Join('\n',project.Topic("Model.Panel.Floor")));
+        string source=project.Content(path,"--symbol","Panel.Floor");
+        Assert.Contains("Tilt = 23",source);
+        Assert.Contains("Radius = .174",source);
+        Assert.Contains("Floor = .203;",source);
+        Assert.DoesNotContain("First",source);
+        Assert.Contains("Panel.Bottom = 9",project.Content(path,"--outline"));
+    }
+
+    [Fact]
     public void QualifiedHelpKeepsParentsInDifferentlyNamedFiles()
     {
         using var project=new CatalogSteps();

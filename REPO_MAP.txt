@@ -1,5 +1,5 @@
 Shared GIA engine. Add one film with gia inspect --map N.
-269 files and 1793 entries.
+269 files and 1829 entries.
 Use gia inspect FILE --outline for parameter lists.
 Folders group file stems. Use gia inspect for qualified names.
 
@@ -44,9 +44,9 @@ app/Checks/
   ScreeningReports Screening
   ScreeningReview Screening Start Write Complete Dispose Review
   ScreeningSights Screening Faces Sights Aims Sightlines Covered Early
-  Stillness Width Visible Luma Motion Exposure Suspect Change Runs Found Add Close CameraChange Moments Lost Held Quiet
+  Stillness Width Height Square Shortest Noticeable Jump Visible Luma Motion Exposure Suspect Change Runs Found Add Close CameraChange Moments Lost Held Quiet
   Timeline Anchors
-  VideoCheck Width ValidateEdit CheckClock ValidateBoard Window Retime ResizeLine
+  VideoCheck Width Height ValidateEdit CheckClock ValidateBoard Window Retime ResizeLine
   VideoInputs VideoOptions VideoCheck Gpu Declared Folder Dependencies Fingerprint Cached Remember
   VideoRules AllowSolid Picture Frames Register
   VideoRun VideoCheck Match Contrast Run
@@ -69,7 +69,7 @@ app/Ensemble/
   Gus Portrait Chart HeadMap Locks
   Hands Scale Rig Shapes Points Below Spec Fingers HandTurn ReachOf SkinOf Flesh Touching Blend Repose Drawn Grip HandAxes Body Settled Thigh Hang HandData Wrap
   Npz Npz Load Keys ContainsKey Npy Dtype Shape Count Read Strings Bytes Doubles Singles Longs Integers Vectors Faces UVs
-  Perform Columns Index Root Rig Rot Row Turned Angles Head Shoulder Shoulders Arm Pose
+  Perform Columns Index Root Ankle Rig Rot Row Turned Angles Head Shoulder Shoulders Arm Pose
   Players Pivot Skin Fabric Actor Role Key OldCast Rig Legs Base Lip Complexion Maps Head
   PlayersHair Players HairGrid Hair
   PlayersLocks Players Actor
@@ -79,7 +79,7 @@ app/Ensemble/
   Printed Maps Pack
   Rig Order Names Index Parent Head Tail Offset Bind LimbRoots Mouth Hands Rig Solve Tip Matrices Skin Plant Reach HandFrame Hand
   SeriesEyes Irises Eyes Shirts Words Artwork
-  Shirts Since Black Fabric Printed Dress Earpiece Tux Ear Formal Bow
+  Shirts Since Black White Fabric Printed Dress Earpiece Tux Ear Formal Bow
   Sleeve Draw
   Studio ContactShadow ShadowUniforms Limit Shadow Under Shades
   StudioLight Studio Shadows Paint Lit Plain
@@ -112,7 +112,7 @@ app/Lua/
   Sandbox FilmLua
 app/Maths/
   Mat Identity Mat Row Col Columns T Transpose Trace IsFinite TransformRow From ToArray ToJson ToString Read Write
-  Model UV One Face Quad X Rad Deg Length Norm Cross3 Cross Rx Ry Rz Align Sat Ease Mix Col Lit Normals Tri UVQuad RingFaces RingUV Get
+  Model UV One Face Quad X Y Z O Rad Deg Length Norm Cross3 Cross Rx Ry Rz Align Sat Ease Mix Col Lit Normals Tri UVQuad RingFaces RingUV Get
   Motion Ease Pulse Keys Mix Steady Anchored
   Numbers Check
   Rng Rng Raw Random RandomFloat Uniform Integers
@@ -125,8 +125,8 @@ app/Maths/
   Vec Zero One UnitX UnitY UnitZ Vec LengthSquared Length Unit IsFinite Dot Cross From ToArray ToJson ToString Read Write
 app/Model/
   Art Read Decode Pixels Size Spread
-  Cabin SeatX Hip Hub Tilt
-  CabinInterior Cabin Hide Black Pad Seat DoorCard Helm Dashboard Build
+  Cabin SeatX Hip Hub Tilt Radius Floor
+  CabinInterior Cabin Hide Saddle Cord Dark Black Wood Pad Seat DoorCard Helm Dashboard Build
   CarClearance Triangles Crossings
   CarMaterial
   Controls From Rotation
@@ -135,7 +135,7 @@ app/Model/
   GlbWriter GlbPrimitive Document Attribute AddTexture Material Mesh Encode Save
   Lettering FilmFont Bounds Font Sign Hang Page Text Fit
   Maps Read Study
-  MarvPistol Folder Take Prop Flash Sound Prefix Frames Muzzle Inputs Maps MuzzleAt Draw Show
+  MarvPistol Folder Take Prop Flash Sound Prefix Frames Peak Muzzle Inputs Maps MuzzleAt Draw Show
   MarvPistolClip MarvPistol
   Mesh Batches Wired Pos Rot Mesh Measure BatchScope NativeBatches Dispose At Placement Append Pack Add Write Span MeshBuffer
   MeshShapes Mesh Quad Box Rings Lathe Tube Ball
@@ -152,7 +152,7 @@ app/Model/
   ShellPanels Shell
   ShellWheels Shell Axles Wheel
   StreetCrowd StreetLife Crowd
-  StreetLife Iron Maps Box Pole Place Walker
+  StreetLife Iron Cream Maps Box Pole Place Walker
   StreetVehicles StreetLife Vehicle
   Tubes Count Tubes Draw
 app/Picture/
@@ -166,7 +166,7 @@ app/Picture/
   Look Width Height Samples Device Check Graphics Native Tiled Clock Look Finish Raw Load Time Dispose
   LookDraws Look Part Geometry Parts Compact Dispose Draw Upload Render
   LookTargets Look Map Plain Maps SaveCabin Queue Receive Read Full
-  Movie Identity GeometryWorkers Apart CheckPipeline Studio Encode
+  Movie Identity GeometryWorkers Buffers Apart CheckPipeline Studio Encode
   MovieStats Renderer MeshWorkers Readbacks NativeMesh NativeBatches SharedFrames PeakVertices EncoderThread ReusedMaps WorkerFallback NativeRGB EncodedFrames SetupSeconds MovieSeconds Device Width Height Samples Json
   PaintProgram Vertex Id PaintProgram Use PackedLayout Dispose
   Pipeline PreparedFrame SlotVertices Rgb24 Build Pictures Encode
@@ -209,10 +209,10 @@ app/Scene/
   CrewHands Crew Shoulder Contact Grip Hold Wrist Arm Arms Grasps Steady Business Swing
   CrewProps Crew Prop Begun Owner Stowed Shown Places CheckPainters Unchecked
   Directed Performance Captions Sidecar Playback Publish Encode Digest Fingerprint Play Compile Verify Load
-  Directions EditBoundsError Length Fps MinFrames Identifier CheckLength Index ActionRows When Resolve
+  Directions EditBoundsError Length Fps Rate Spf MinFrames MaxFrames Identifier CheckLength Index ActionRows When Resolve
   Eyelines Acting Bearing Direction HeadPart Life
   FilmHooks FilmHooks Attach Base Camera Prop
-  Footwork Stand WalkFields PlaceFields Tables Spot Placed Place Walk Rounded Headings Eased
+  Footwork Stand Seat Pad Leg WalkFields PlaceFields Tables Spot Placed Place Walk Rounded Headings Eased
   Gestures Speech Channels Timing Samples
   Ground GroundMove Begin Over Feet Footprint Walk Go Rising Sitting X Z Heading Pace Effort End Count Lead Prints Stop Foot FirstLift When Under FootAt SeatChange Seat Stand Progress Rows GroundSpan Spans Ground Span Reach
   Inputs Sources Fingerprint Manifest CaptureLarge Verify
@@ -252,8 +252,8 @@ app/Sound/
   SubtitlesFile Subtitles Stamp Write SampleSidecar Read Check
   SubtitlesLayout Subtitles TextWidth Lines Fits Pieces Sentences Parts Compose
   SubtitlesPlate SubtitlePlate Subtitles Extent Plate Cores
-  SubtitlesTiming Subtitles Width Size Low Pause Strength Weight Gap Speech Pauses Starts Finish
-  SubtitlesTrack SubtitleBox Bounds SubtitleCue Subtitles Settled Touches Load SubtitleTrack Cues At Burn BurnInto Covers Hidden Contrast Written Lettering
+  SubtitlesTiming Subtitles Width Height Step Size Leading Stroke Margin Measure Low High SafeTop SafeBottom Pause Strength Weight Gap Speech Pauses Starts Finish
+  SubtitlesTrack SubtitleBox Bounds SubtitleCue Subtitles Settled Touches Load SubtitleTrack Cues At Burn BurnInto Covers Hidden Contrast Written Clear Lettering
   TakeDecode Sound
   Takes Voicebank Night Options Pcm16 Deviation Take Pitch
   Voicebank ScriptLines Placed Recording Samples Locked

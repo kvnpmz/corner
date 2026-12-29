@@ -22,6 +22,49 @@ public sealed partial class GuideCommands
         Assert.Equal(Read(file).ReplaceLineEndings("\n").TrimEnd(),"--- "+string.Join('\n',lines.Skip(1)));
     }
 
+    [Fact]
+    public void ThePrintedWheelAndRadioPositionsReachTheInstalledCar()
+    {
+        string paragraph=Read("guides/DIRECTING.md").Split("**Reaching for the wheel or radio.**")[1].Split('\n')[0];
+        string[] terms=Regex.Matches(paragraph,@"\x60([^\x60]+)\x60").Select(m=>m.Groups[1].Value).ToArray();
+        Assert.Equal(8,terms.Length);
+        using var film=new ReviewProject();
+        var ctx=film.Ctx;
+        Files.Write(Files.Inside(ctx.Film,"scene.lua"),"return {"+string.Join(",",terms)+"}");
+        using var lua=new FilmLua(ctx.Film,ctx.House);
+        var points=lua.Read("scene").Arr();
+        var hub=Vec.From(points[0]);
+        Assert.Equal(Cabin.Hub,hub);
+        Assert.Equal(Cabin.Radius,points[1].Num());
+        Assert.Equal(Cabin.Tilt,PinkCoupe.SteeringTilt);
+        var turn=Model.Rx(Cabin.Tilt);
+        var top=hub+turn*new Vec(0,Cabin.Radius,0);
+        Assert.True((top-Vec.From(points[4])).Length<1e-12);
+        static Vec[] Corners(Tri t) => [t.A,t.B,t.C];
+        bool OnRim(Vec v)
+        {
+            var p=turn.T*(v-hub);
+            double dr=Math.Sqrt(p.X*p.X+p.Y*p.Y)-Cabin.Radius;
+            return Math.Abs(Math.Sqrt(dr*dr+p.Z*p.Z)-points[3].Num())<.00015;
+        }
+        var rim=CarClearance.Triangles("steering").Where(t=>Corners(t).All(OnRim)).ToArray();
+        Assert.Equal(512,rim.Length);
+        Assert.InRange(rim.SelectMany(Corners).Min(p=>(p-top).Length),.0158,.0161);
+        var left=Vec.From(points[5]);
+        var right=Vec.From(points[6]);
+        var radii=Vec.From(points[7]);
+        Assert.True(left.X<0 && right.X>0);
+        var dash=CarClearance.Triangles("dash");
+        foreach (Vec centre in new[] {left,right})
+        {
+            bool OnKnob(Vec v) => Math.Abs(((v-centre)/radii).Length-1)<.0001;
+            Assert.Equal(64,dash.Count(t=>Corners(t).All(OnKnob)));
+        }
+        string[] answer=Catalog.LookUp(new Context(Root,["help","--no-films","Model.Cabin.Radius"]),"Model.Cabin.Radius",false);
+        Assert.Contains("Model.Cabin.Radius is app/Model/Cabin.cs:",answer[0]);
+        Assert.Contains(answer,line=>line.Contains("Radius = "+terms[1]));
+    }
+
     static Dictionary<string,string> LateBus()
     {
         string guide=Read("guides/DIRECTING.md").ReplaceLineEndings("\n");

@@ -76,23 +76,27 @@ internal sealed partial class Symbols
                     break;
                 case FieldDeclarationSyntax field when field.Modifiers.Any(SyntaxKind.ConstKeyword) ||
                     field.Modifiers.Any(SyntaxKind.StaticKeyword) && field.Modifiers.Any(SyntaxKind.ReadOnlyKeyword):
-                    key=field.Declaration.Variables.First().Identifier;
-                    modifiers=field.Modifiers;
-                    break;
+                    foreach (var variable in field.Declaration.Variables)
+                        Add(variable.Identifier,field.Modifiers,variable.Initializer?.Value as LiteralExpressionSyntax);
+                    continue;
                 default: continue;
             }
-            string prefix=Parents(node);
-            string name=prefix.Length==0 ? key.ValueText : prefix+"."+key.ValueText;
-            string written=kind+name;
-            if (args!=null) written+="("+string.Join(", ",args.Parameters.Select(a=>a.Identifier.Text+
-                (a.Default==null ? "" : "="+One(a.Default.Value.ToString()))))+")";
-            else if (node is FieldDeclarationSyntax f && f.Declaration.Variables[0].Initializer?.Value is LiteralExpressionSyntax value)
-                written+=" = "+value;
-            int first=Line(node.SpanStart),line=Line(key.SpanStart);
-            var doc=Documentation(first,"///");
-            if (kind!="" && Items.Count==0) About=doc;
-            Items.Add(new(name,written,line,Line(node.Span.End-1),doc,modifiers.Any(SyntaxKind.PublicKeyword),
-                node is LocalFunctionStatementSyntax,kind!="",first));
+            Add(key,modifiers);
+
+            void Add(SyntaxToken identifier,SyntaxTokenList flags,LiteralExpressionSyntax? value=null)
+            {
+                string prefix=Parents(node);
+                string name=prefix.Length==0 ? identifier.ValueText : prefix+"."+identifier.ValueText;
+                string written=kind+name;
+                if (args!=null) written+="("+string.Join(", ",args.Parameters.Select(a=>a.Identifier.Text+
+                    (a.Default==null ? "" : "="+One(a.Default.Value.ToString()))))+")";
+                else if (value!=null) written+=" = "+value;
+                int first=Line(node.SpanStart),line=Line(identifier.SpanStart);
+                var doc=Documentation(first,"///");
+                if (kind!="" && Items.Count==0) About=doc;
+                Items.Add(new(name,written,line,Line(node.Span.End-1),doc,flags.Any(SyntaxKind.PublicKeyword),
+                    node is LocalFunctionStatementSyntax,kind!="",first));
+            }
         }
     }
 }
