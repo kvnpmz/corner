@@ -39,7 +39,7 @@ end
 
 function l.bundle(m,f)
     if f<1384 then return end
-    local reach=ease(f,1393,1400)
+    local reach=ease(f,1394,1400)
     local fall=ease(f,1401,1420)
     local at,r
     if reach<1 then at,r=prop_at("white",f) end
@@ -72,7 +72,28 @@ function l.wipe(m,f,at,r,phone,turn)
     local gather=ease(f,1591,1601)
     if gather>0 then
         m:at(at,r,function(m)
-            m:ball({0,0,.012},{.055*gather,.037*gather,.035*gather},milk,"cloth",11)
+            local scrunch=ease(f,1668,1711)
+            m:ball({0,0,.005},{.041*gather,.023*gather,(.026-.009*scrunch)*gather},milk,"cloth",10)
+            local last
+            for j=0,10 do
+                local line={}
+                for i=0,12 do
+                    local u=.5-i/12
+                    local x,y,z=table.unpack(ends(u,0,0))
+                    local v=j/10
+                    local bend=sin(.5*v*math.pi)
+                    local dip=.047*v*v+.022*bend*u*u
+                    local ridge=sin(v*math.pi)*(.011+.002*sin(27*u))
+                    y=y+ridge-dip
+                    z=z+(.05+.007*cos(17*u+.83)-.009*scrunch)*bend
+                    x=x*(1-.21*v)+.003*sin(17*u+9*v)*v
+                    line[i]=vec(x,y,z)*gather
+                    if i>0 and j>0 then
+                        m:quad({last[i],last[i-1],line[i-1],line[i]},j==6 and "f3e7d0" or milk,"cloth",{.2,.07})
+                    end
+                end
+                last=line
+            end
         end)
     end
     weave(m,function(u,v)

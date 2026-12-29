@@ -9,7 +9,7 @@ local scene={
         "B",{sit={0,3.095,180},idle="calm"},
         "H",{sit={-1.11,1.66,90},idle="still"},
         "S",{sit={1.11,1.18,-90},idle="still"},
-        "D",{stand={-1.18,3.91,157},idle="still"}
+        "D",{stand={-1.078,3.91,157},idle="still"}
     },
     marks={cheek={.213,1.757,.242},salute={.695,1.701,.146},host={.887,1.701,.215},receiving={.305,1.766,.125},plate={0,.803,2.495}},
     manners={reader={eyes=4,lag=2,head=11,share=.57,free=0,body=.06,twist=6,dip=1}},

@@ -57,6 +57,10 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
             c = mix(color*grey,c,smoothstep(.47,.66,grey));
         }
         if (id!=-1) {
+            if (artist==0 && cabin==2) {
+                float bounce = smoothstep(1.06,1.58,pos.y)*(0.68+0.32*max(0.,dot(n,normalize(vec3(.48,.29,.76)))));
+                c *= vec3(1.) + bounce*vec3(.124,.093,.065);
+            }
             float center = min(length(pos.xz-vec2(.0,.42)),length(pos.xz-vec2(.0,2.51)));
             float field = smoothstep(.35,2.3,center);
             c *= mix(vec3(1.065,1.008,.955),vec3(.73,.71,.83),field);

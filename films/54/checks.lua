@@ -10,6 +10,9 @@ local checks={
     sights={{"M","G",{15,66},5},{"G","black",{16,68},7},{"M","white",{901,928},7},{"M","G",{1184},9},{"G","M",{1184},8}},
     match={66,454,600,744,849,1092,1106,1353,1372,1425,1451,1480,1534,1637,1692,1720,1793},
     hidden={
+        lockeddoor="The guard wears opaque dark glasses.",
+        basket="Overhead on the basket. The old man's crown hides his face.",
+        risk="Above the two hands and the phone. His head is bowed over the table.",
         clink="Close on the fork and glass.",
         release="Close on the grip. The barrel stays in frame.",
         bolt="Only the guard's hand and brass are in the shot.",
@@ -34,6 +37,13 @@ function checks.crossings(f,people)
             pairs[#pairs+1]={"Marv's hand",d.hand_shapes("M").L,"Gus",people.G.mesh,.004}
         end
     end
+    if people.B and f>=1384 and f<1433 then
+        local a,r=prop_at("white",f)
+        local bare=d.shape(function(m)
+            m:at(a,r,function(m) require("objects").phone(m,true) end)
+        end)
+        pairs[#pairs+1]={"Boss's bare hand",d.hand_shapes("B").L,"phone under cloth",bare,0}
+    end
     if people.B and people.G then
         pairs[#pairs+1]={"Boss",people.B.mesh,"Gus",people.G.mesh,0}
     end
@@ -54,6 +64,8 @@ function checks.test_story(play)
     assert(when("word.toast.goons")+18<=when("word.toast.cleans"),"Give him time for two separate gestures")
     assert(play.shot(when("line.please.end")+8).id=="decide","Give Marv a silent moment to make up his mind")
     assert(play.N>=1500 and play.N<=1800,"Keep the film between fifty and sixty seconds")
+    return "PASS opening word at "..when("word.cardio.gooning")..", decision at "..when("line.please.end+8")..", toast hands "..when("word.toast.goons").." and "..when("word.toast.cleans")..", last word clear "..(when("moment.brass")-last["end"]).." frames before bolt"
+
 end
 
 function checks.constraints(play,c)

@@ -6,10 +6,10 @@ function cut.cameras()
     return {
         two=push(lens(-.23,1.469,2.16,.016,1.273,.1,44),lens(-.205,1.452,2.062,.022,1.272,.113,44)),
         diet=lens(-.061,1.414,1.161,-.269,1.212,.045,39),
-        entrance=lens(-.859,1.538,2.428,-1.414,1.405,4.088,53),
+        entrance=lens(-.935,1.483,2.279,-1.358,1.371,4.122,54),
         reverse=push(lens(-.012,2.673,-1.154,0,1.108,1.767,73),lens(-.01,2.386,-.97,0,1.115,1.975,71)),
         secret=lens(-.307,1.441,1.846,-.092,1.344,.094,45),
-        proof=lens(.084,1.504,1.627,-.067,1.315,.126,47),
+        proof=lens(.599,1.613,1.287,-.084,1.407,.138,54),
         clean=lens(.045,2.453,1.962,0,.79,2.476,58),
         weather=lens(-.244,1.419,1.651,-.04,1.318,.093,49),
         glass=lens(.398,1.115,1.822,.108,.912,2.413,45),
@@ -25,12 +25,12 @@ function cut.cameras()
         release=lens(.366,1.384,1.936,.289,.82,2.492,44),
         respect=lens(.493,1.438,.155,-.627,1.301,2.296,76),
         honored=lens(-.044,1.453,1.539,.273,1.187,.13,42),
-        credit=lens(.038,1.421,1.798,-.009,1.228,.122,47),
+        credit={from=lens(1.012,1.541,1.899,-.013,1.238,.134,53),to=lens(.886,1.495,1.591,.04,1.32,.157,48),at=1176,curve="ease"},
         service=push(lens(-.041,1.405,1.475,.194,1.188,.092,44),lens(-.013,1.378,1.382,.26,1.224,.061,38)),
         decide=lens(.053,1.621,1.317,-.216,1.584,.161,35),
         arrival=push(lens(.154,1.874,1.425,.554,1.54,.197,37),lens(.979,1.901,1.488,.53,1.554,.218,39)),
         present=push(lens(.212,1.367,1.183,.564,.89,.391,47),lens(.37,1.461,1.313,.471,1.39,.435,44)),
-        toast=push(lens(-.08,1.767,2.316,-.047,1.456,.192,55),lens(-.127,1.729,2.205,-.045,1.484,.183,55)),
+        toast=lens(1.087,1.712,1.97,.021,1.406,.163,47),
         blessing=lens(.394,1.553,1.579,.768,1.442,.144,43),
         bolt=lens(-2.174,1.345,3.664,-1.715,1.109,4.243,72),
         parked=lens(-1.256,2.05,-10.01,.112,1.113,-.556,58),
@@ -50,10 +50,10 @@ function cut.shots()
     end
     shot("reading",0,"MG","two")
     shot("diet",128,"M")
-    shot("lockeddoor",177,"D","entrance","high")
+    shot("lockeddoor",177,"D","entrance",1015)
     shot("supper",216,"MGHSDB","reverse","high")
     shot("secret",274,"MG")
-    shot("proof",371,"MG")
+    shot("proof",394,"MG")
     shot("basket",438,"B","clean")
     shot("weather",483,"MG")
     shot("clink",588,"B","glass","high")
@@ -66,11 +66,11 @@ function cut.shots()
     shot("steering",883,"M")
     shot("rescue",941,"G")
     shot("lists",1012,"M")
-    shot("release",1062,"B")
+    shot("release",1066,"B")
     shot("respect",1107,"HBD")
     shot("honored",1130,"MG")
-    shot("credit",1150,"MG")
-    shot("service",1204,"GB")
+    shot("credit",1150,"MG",nil,877)
+    shot("service",1207,"GB")
     shot("decide",1285,"M")
     shot("arrival",1341,"GB")
     shot("present",1384,"GB")
@@ -80,7 +80,7 @@ function cut.shots()
     shot("parked",1562,"MG")
     shot("putaway",1588,"G")
     shot("wheel",1618,"G")
-    shot("dial",1678,"MG")
+    shot("dial",1683,"MG")
     shot("back",1744,"MG")
     return list
 end
