@@ -96,8 +96,10 @@ print('done')
 '''
 
 CORNER = r'''#!/usr/bin/env python3
-"""Stands in for Corner: the few answers the showrunner asks for, worked out from the made-up workspace."""
-import json, os, sys
+"""Stands in for Corner: the few answers the showrunner asks for, worked out from the made-up workspace.
+
+For the look for broken bodies, the rule `broken` says how many repairs a film needs, and `blind` that nobody can look."""
+import json, os, sys, time
 from pathlib import Path
 root = Path(os.environ['FAKE_ROOT'])
 words = [w for w in sys.argv[1:] if not w.startswith('--')]
@@ -124,27 +126,20 @@ elif words[:2] == ['prompt', 'produce']:
     print('RESULT ok')
 elif words[:2] == ['prompt', 'iterate']:
     print(json.dumps(dict(prompt=f'Continue The Corner Part {n} with the notes below.\n\n' + Path(words[3][1:]).read_text())))
-'''
-
-LOOK = r'''#!/usr/bin/env python3
-"""Stands in for the look for broken bodies. The rule `broken` says how many repairs a film needs, and `blind` that nobody can look."""
-import json, os, sys, time
-from pathlib import Path
-root, n = Path(os.environ['FAKE_ROOT']), int(sys.argv[1])
-rules = json.loads((root / 'fake.json').read_text())
-log = root / 'calls.jsonl'
-repairs = sum(c['kind'] == 'continue' and c['part'] == n and c['ok'] for c in map(json.loads, log.read_text().splitlines()))
-left = rules.get('broken', {}).get(str(n), 0) > repairs
-if '--notes' in sys.argv:
-    print('Gus, right sleeve: it ends in a hollow ring.')
-elif '--tell' in sys.argv:
-    print('Nobody could check this version.' if rules.get('blind') else 'Still broken at 0:03.' if left else 'A fresh viewer found none.')
-else:
-    with (root / 'looks.jsonl').open('a') as f:
-        f.write(json.dumps(dict(part=n, repairs=repairs)) + '\n')
-    time.sleep(rules.get('look_seconds', 0))
-    print('Nobody could look.' if rules.get('blind') else 'One thing is broken.' if left else 'Nothing is broken.')
-    sys.exit(4 if rules.get('blind') else int(left))
+elif words[0] == 'look':
+    rules, log = json.loads((root / 'fake.json').read_text()), (root / 'calls.jsonl').read_text()
+    repairs = sum(c['kind'] == 'continue' and c['part'] == int(n) and c['ok'] for c in map(json.loads, log.splitlines()))
+    left = rules.get('broken', {}).get(n, 0) > repairs
+    if '--repair' in sys.argv:
+        print(*([] if rules.get('wordless') else ['Gus, right sleeve: it ends in a hollow ring.']), 'RESULT ok', sep='\n')
+    elif '--tell' in sys.argv:
+        print(json.dumps(dict(summary=['Nobody could check this version.' if rules.get('blind') else 'Still broken at 0:03.' if left else 'A fresh viewer found none.'])))
+    else:
+        with (root / 'looks.jsonl').open('a') as f:
+            f.write(json.dumps(dict(part=int(n), repairs=repairs)) + '\n')
+        time.sleep(rules.get('look_seconds', 0))
+        print('Nobody could look.' if rules.get('blind') else 'One thing is broken.' if left else 'Nothing is broken.', 'RESULT', sep='\n')
+        sys.exit(4 if rules.get('blind') else int(left))
 '''
 
 
@@ -172,13 +167,13 @@ class World:
     def __init__(self, now=datetime(2027, 3, 10, 9, 0, tzinfo=TZ)):
         self.root = Path(tempfile.mkdtemp(prefix='showrunner-test-')).resolve()
         self.now, self.posts = now, {}
-        for name in ('corner/films', 'corner/scripts', 'corner/episodes', 'archive/corner', 'realkevbase_analytics', 'test/hands_off', 'tools/viewer', 'venv/bin', 'bin'):
+        for name in ('corner/films', 'corner/scripts', 'corner/episodes', 'archive/corner', 'realkevbase_analytics', 'test/hands_off', 'venv/bin', 'bin'):
             (self.root / name).mkdir(parents=True)
         for name in ('WRITING', 'PLAN_NEXT', 'PROMPT_TEMPLATE', 'FILMMAKING', 'CONTRACT', 'DIRECTING'):
             (self.root / f'corner/{name}.md').write_text(f'# {name}\n')
         for name in ('produce.sh', 'WRITE_ALONE.md', 'PLAN_ALONE.md'):
             shutil.copy2(REPO / 'test/hands_off' / name, self.root / 'test/hands_off' / name)
-        for path, text in (('bin/goose', GOOSE), ('venv/bin/corner', CORNER), ('tools/viewer/look', LOOK)):
+        for path, text in (('bin/goose', GOOSE), ('venv/bin/corner', CORNER)):
             (self.root / path).write_text(text)
             (self.root / path).chmod(0o755)
         (self.root / 'settings.toml').write_text(SETTINGS)

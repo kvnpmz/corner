@@ -493,6 +493,7 @@ The finished mix must land between −16.5 and −13.8 LUFS with peaks no higher
 | the fastest and slowest movement | `corner review N --motion --sheet` |
 | trembling and flicker | `corner review N --jitter --sheet` |
 | what changed since the last review movie | `corner review N --changes --compare previous --sheet` |
+| broken arms, hands and clothes, with fresh eyes | `corner look N` |
 
 `review` looks at the review movie. For the early cut, add `--movie episodes/partN/work/early/night/workprint.mp4`. A preview also writes a contact sheet and a motion report beside its movie.
 
@@ -503,6 +504,8 @@ Frames can be numbers, ranges and the IDs of shots, mixed as you like. A sheet h
 `corner direct N where 14,55 --on M` prints metres and pixels, so there's no need to write a program for that. `--at X,Y,Z` adds a point: where it falls in the picture, and by how many degrees each person looks past it. `--bone foot.L` adds a joint.
 
 The review packet, `checks/review-packet.md`, puts everything Corner measured on the review movie on one page. It says whose eyes, lips, feet and props Corner checked and on which frames, what the automatic checks didn't cover, and how each earlier problem ended. Read the part about what wasn't checked before you call a problem solved. `corner evidence N --packet` writes the packet again. `corner evidence N --check-audio` prints the measured loudness, peaks and sync. `corner ratchet N` compares the review movie with a released film and says which one it chose. Neither command says whether the film is good.
+
+**Fresh eyes.** You know what your pictures should show, so a broken arm is easy to overlook. One in Part 53 reached the owner four times. `corner look N` shows the review movie, one small picture a second, to a chat that knows nothing about the film. Look at every place it names at full size. Then repair it, or use `--fine` to say what the picture really shows. It can miss a fault that is gone within a second, and it says nothing about movement.
 
 **Eye warnings.** The early check puts live colour warnings through the delivery codec. Start with the encoded risks. The command above tries up to nine open-eye frames per named shot with the current subtitles and reports the median vivid red pixels in each eye. A trial checks geometry. Small samples can miss problems or exaggerate them, so the candidate still gets its full screen.
 

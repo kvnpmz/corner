@@ -202,7 +202,7 @@ Feature: Inspect a film and make the limits of review visible
   @R20 @tested
   Scenario: Have somebody who did not make the film look for broken bodies
     Given a finished review movie in which a sleeve ends in a hollow ring
-    When the filmmaker runs "look 54"
+    When the filmmaker runs "corner look 54"
     Then a fresh viewer gets one small picture for every started second of every shot
     And the finding names the person, the part, the time, the shot and its frames
     And the filmmaker gets a picture of that place at full size
@@ -243,6 +243,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_look.test_the_viewer_gets_the_page_the_pictures_and_nothing_else
   # test_look.test_the_second_viewer_steps_in_and_a_failure_is_said_aloud
   # test_look.test_an_answer_that_skips_or_invents_pictures_does_not_count
+  # test_look.test_a_viewer_that_takes_too_long_is_ended_and_the_next_one_asked
   # test_batch.test_a_film_nobody_could_look_at_is_reported_as_such
   @R24 @tested
   Scenario Outline: Swap who looks and change nothing else
@@ -256,10 +257,12 @@ Feature: Inspect a film and make the limits of review visible
       | is signed out  | gets the same page and pictures | the second answer counts and the failure is on record   |
       | skips pictures | names pictures it never got     | neither answer counts                                   |
       | is signed out  | has used up its allowance       | the film goes on and the owner hears that nobody looked |
+      | takes too long | gets the same page and pictures | the first one is ended and the second answer counts     |
 
   # test_batch.test_a_broken_film_is_repaired_before_the_owner_hears_of_it
   # test_batch.test_two_repairs_are_enough_and_the_report_says_what_is_left
   # test_batch.test_a_restart_does_not_skip_the_look
+  # test_batch.test_a_repair_needs_to_know_what_is_broken
   @R25 @tested
   Scenario: Repair a broken film before its owner hears of it
     Given a batch finished a film and the viewer calls a sleeve broken
@@ -268,6 +271,7 @@ Feature: Inspect a film and make the limits of review visible
     And the new movie is looked at too
     And whatever is still broken after two repairs goes into the report
     And a batch that was interrupted still has every film looked at
+    But no chat is sent to repair a film without hearing what is broken
 
   # test_look.test_a_broken_arm_is_named_shown_at_full_size_and_kept
   # test_look.test_a_fault_that_passes_in_a_blink_needs_no_repair
@@ -284,6 +288,44 @@ Feature: Inspect a film and make the limits of review visible
       | a single picture              | a closer look finds it in 12 frames in a row | it stays broken         |
       | a single picture              | a closer look finds it in 3 frames in a row  | it is only written down |
       | a single picture              | the viewer cannot take a closer look         | it stays broken         |
+
+  # test_look.test_only_pictures_corner_made_leave_this_computer
+  # test_look.test_each_sending_is_announced_and_a_kept_answer_sends_nothing
+  # test_look.test_another_cut_can_be_looked_at_without_a_record
+  # test_look.test_nothing_but_an_explicit_command_asks
+  @R28 @tested
+  Scenario Outline: Send nothing but Corner's own pictures, and say so first
+    Given <movie>
+    When the filmmaker asks for a look at it
+    Then <outcome>
+    And no other command of Corner ever sends a picture
+    Examples:
+      | movie                                      | outcome                                                    |
+      | a review movie nobody has looked at        | a line says how many pictures go to whom before they leave |
+      | a review movie somebody has looked at      | the kept answer returns without such a line                |
+      | another cut of the film, named by its path | its pictures are looked at and nothing is kept             |
+      | reference footage, or a file from anywhere | it is refused because nothing shows that Corner made it    |
+
+  # test_look.test_the_gate_says_what_the_viewer_said_and_never_refuses_for_it
+  @R29 @tested
+  Scenario Outline: Say at the gate what the viewer said
+    Given a review movie that is ready for the owner
+    And <look>
+    When the filmmaker runs "corner gate 54"
+    Then <line>
+    And the gate passes, because the viewer only gives advice
+    Examples:
+      | look                                   | line                                            |
+      | nobody has looked at this version      | it says so and names the command that does it   |
+      | a fresh viewer found nothing broken    | it says that a viewer looked and found nothing  |
+      | a sleeve is called broken and still is | it says when the sleeve shows and what is wrong |
+
+  # test_look.test_a_change_to_the_viewer_never_makes_a_film_out_of_date
+  @R30 @tested
+  Scenario: Improve the viewer while a film waits for its owner
+    Given a review movie that waits for the owner
+    When the page or the program of the viewer changes
+    Then the review movie stays valid and nothing is rendered again
 
   # test/picture_check/README.md, looks by real viewers on 28 December 2026
   @R26 @observed

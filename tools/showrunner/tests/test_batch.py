@@ -340,6 +340,7 @@ class Looking(Case):
         self.assertEqual((repair['part'], self.world.looks(54), self.world.looks(55)), (54, [0, 1], [0]))
         self.assertTrue(repair['text'].startswith('Continue The Corner Part 54 with the notes below.'))
         self.assertIn('Gus, right sleeve: it ends in a hollow ring.', repair['text'])
+        self.assertNotIn('RESULT', repair['text'])
         movie = self.world.root / 'corner/episodes/part54/candidate.mp4'
         self.assertEqual(batch['episodes']['54']['finished']['sha256'], sha256(movie))
         self.assertLess(repair['ended'], movie.stat().st_mtime + 1)
@@ -348,6 +349,12 @@ class Looking(Case):
     def test_two_repairs_are_enough_and_the_report_says_what_is_left(self):
         batch, text = self.make(broken={'54': 9})
         self.assertEqual((len(self.world.calls('continue')), self.world.looks(54)), (2, [0, 1, 2]))
+        self.assertTrue(batch['episodes']['54']['finished'])
+        self.assertIn('* Still broken at 0:03.', text)
+
+    def test_a_repair_needs_to_know_what_is_broken(self):
+        batch, text = self.make(broken={'54': 1}, wordless=True)
+        self.assertEqual((self.world.calls('continue'), self.world.looks(54)), ([], [0]))
         self.assertTrue(batch['episodes']['54']['finished'])
         self.assertIn('* Still broken at 0:03.', text)
 

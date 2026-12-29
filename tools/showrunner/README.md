@@ -20,7 +20,7 @@ You can add wishes in the same message, such as "one of them at Christmas". If y
 |---|---|---|
 | Measures films, finds their posts, compares films, judges every question, writes both pages | Describes each finished film, chooses the directions of a batch, writes, plans and makes the films | Collect the numbers, post films, approve films, change creative rules |
 | Works out how many episodes repeat, vary or experiment | Sorts out posts it isn't sure about | Settle a match for good |
-| Runs the chats in order, tries again after a failure, goes on after a restart | Looks over every finished movie [for broken bodies and clothes](../viewer/README.md) and repairs what is broken | Decide what to do with findings that go against one of your rules |
+| Runs the chats in order, tries again after a failure, goes on after a restart | Looks over every finished movie [for broken bodies and clothes](../corner/README.md#looking-and-listening) and repairs what is broken | Decide what to do with findings that go against one of your rules |
 
 [PRODUCING.md](../../corner/PRODUCING.md) is the guide for the chat that runs a batch. [WRITE_ALONE.md](../../test/hands_off/WRITE_ALONE.md) and [PLAN_ALONE.md](../../test/hands_off/PLAN_ALONE.md) are for the writer and the planner of an episode. The filmmaker works as in every other film.
 

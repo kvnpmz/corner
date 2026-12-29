@@ -7,7 +7,7 @@ from pathlib import Path
 import json
 
 NAME='save'
-HELP='retry a failed local source milestone'
+HELP='retry a local copy of the sources'
 EXAMPLES=[('corner save 19 prep','retry a save without rebuilding')]
 
 

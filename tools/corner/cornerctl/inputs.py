@@ -7,8 +7,8 @@ from .contracts import TOOL, TEMPLATES, DEFINITION, read, sha, local, insist
 from .repository import git_command
 
 
-TELLING = {*(f'commands/{name}.py' for name in ('metrics', 'inspect', 'status', 'stop', 'doctor', 'help')),
-           'catalog.py', 'progress.py', 'looks.py', 'measure.py', 'audit.py', 'auditreport.py'}
+TELLING = {*(f'commands/{name}.py' for name in ('metrics', 'inspect', 'status', 'stop', 'doctor', 'help', 'look')),
+           'catalog.py', 'progress.py', 'looks.py', 'measure.py', 'audit.py', 'auditreport.py', 'viewing.py'}
 
 
 def tooling():

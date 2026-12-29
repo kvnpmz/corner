@@ -1,6 +1,6 @@
 # The picture check
 
-Can somebody who didn't make a film catch a broken arm before the owner does? Yes. This folder shows how it was tried on 28 December 2026. The tool that came out of it is [the viewer](../../tools/viewer/README.md). [TASK.md](TASK.md) is the job as it was given.
+Can somebody who didn't make a film catch a broken arm before the owner does? Yes. This folder shows how it was tried on 28 December 2026. What came out of it is the command [`corner look`](../../tools/corner/README.md#looking-and-listening). [TASK.md](TASK.md) is the job as it was given.
 
 ## Why nobody had seen the arm
 
@@ -50,6 +50,8 @@ So a fault that shows in only one picture now gets a closer look at the frames a
 | Part 55, 0:48 | 3 frames | 3, 3, 3 | 3 |
 
 The finished version then looked at four whole films again. The old Part 53 and Part 47 were broken, the released Part 53 was not, and Part 55's salute was only written down. That makes 70 chats in all.
+
+**What became of them.** The owner asked for the cuff in Part 56 to be closed, a film chat closed it, and nothing was called broken afterwards. The chats that finished Parts 54 to 56 had their new versions looked at without being told to, four times in all, and nothing was broken. In the released Part 55 a cuff shows a small gap at 0:49. It lasts about six frames, the closer look counted three, and it was only written down.
 
 ## What it showed besides
 

@@ -14,7 +14,7 @@ from ..repository import git_command
 from ..util import human_bytes
 
 NAME = 'doctor'
-HELP = 'what this computer can do now (read-only)'
+HELP = 'what this computer can do now'
 EXAMPLES = [
     ('corner doctor', 'rendering, voices, listening, checks, disk, git and running jobs'),
 ]

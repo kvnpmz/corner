@@ -1,13 +1,13 @@
 """gate command: verify a candidate sidecar, bytes and named SHA read-only."""
 
-from .. import durable, packet, preflight, recovery
+from .. import durable, packet, preflight, recovery, viewing
 from ..config import Layout
 from ..contract import Result
 from ..errors import RefusedError
 from ..util import SHA_RE, human_bytes, sha256_file, sidecar_parts
 
 NAME = 'gate'
-HELP = 'is this movie ready for the owner (read-only)'
+HELP = 'is this movie ready for the owner'
 EXAMPLES = [
     ('corner gate 14 --sha <sha>', 'the bytes, every release probe, the packet, the notes and the card'),
 ]
@@ -62,6 +62,7 @@ def run(args, ctx):
                f"{name} {facts['candidate']['bytes']} bytes match the sidecar and the named SHA",
                f"{len(report['checked'])} release probes and {len(facts['evidence']['passed'])} checks are current, "
                'the card and the notes belong to this movie',
+               *viewing.tell(viewing.Film(ctx.project_root, n)),
                f'Packet {layout.relative}/checks/{packet.PAGE}',
                *(['The archive would keep ' + ' and '.join(f'{name} ({human_bytes(size)})' for name, size in heavy)
                   + f'. Trials nobody needs later can move to {layout.relative}/work/ first'] if heavy else []),

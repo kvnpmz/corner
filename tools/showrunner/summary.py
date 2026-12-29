@@ -1,5 +1,4 @@
 """What the owner sees when a batch ends: the movies, what each one tried, and what went wrong on the way."""
-import subprocess
 from collections import defaultdict
 
 import batch as plans
@@ -21,11 +20,7 @@ def delivered(record, test):
 
 def looked_over(place, n):
     """What the look for broken bodies and clothes has to say about this movie, in lines for the owner."""
-    tool = place.root / 'tools' / 'viewer' / 'look'
-    if not tool.exists():
-        return []
-    done = subprocess.run([str(tool), str(n), '--tell'], cwd=place.root, capture_output=True, text=True, stdin=subprocess.DEVNULL)
-    return [f'* {line}' for line in done.stdout.splitlines()]
+    return [f'* {line}' for line in plans.corner(place, 'look', n, '--tell')['summary']]
 
 
 def film(place, n, mine):

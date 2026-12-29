@@ -113,6 +113,17 @@ Add `--sheet` for one labelled picture of up to sixteen frames, `--crop X,Y,W,H`
 
 It uses the ChatGPT sign-in that Codex already has and never opens or copies the login. Every question goes out in a new chat with no tools and no file names. All agents on this computer share three places at a time and one weekly allowance, which `week=` shows. Before anything is sent, a line says how many seconds of sound will go, and `sent=` repeats it at the end. Saved answers are in `.listening/`, and every question about a film in production is kept in its `checks/listening.jsonl`. Exit code 4 means nobody listened. No build, check or release depends on it. [How it was tested](../../corner/benchmarks/TOOLS-BASELINE.md) is on record.
 
+`corner look N` has a chat that didn't make the film look for broken bodies and clothes in the review movie. It gets one small picture for every second of every shot and [one page of instructions](templates/viewer.md), but no tools and no film number. If a fault shows in only one picture, it looks again at the frames around it. What lasts less than a third of a second is only written down.
+
+| Option | What it does |
+|---|---|
+| `--fine 1 "REASON"` | says why finding 1 needs no repair. The owner gets to read it |
+| `--repair` | prints the message for a chat that repairs what is broken |
+| `--tell` | prints what the owner should know, without looking. `corner gate N --sha SHA` prints it too |
+| `--movie FILE` | looks at another cut of the film and keeps nothing. `--by WHO` chooses who looks |
+
+Claude looks, and GPT does if Claude can't. That usually takes less than a minute and about 30,000 tokens. Before anything is sent, a line says how many pictures go to whom. Only movies Corner made may go, and no review movie goes twice. Answers are in the film's `checks/viewing.jsonl` and the places at full size in `work/viewer/`. Exit code 1 means something is broken, and 4 that nobody could look. No build, check or release depends on it. [How it was tested](../../test/picture_check/README.md) is on record.
+
 `corner evidence N` reports what was measured on a movie. `--packet` writes the review packet again. `--history` lists what every round of checks found, newest last, also for a released film. `--check-audio` tests loudness, peaks and sync. `--snapshot LABEL` saves the reports and `--archive-iteration LABEL` saves the movie, and neither overwrites an old label. `--check-delivery` and `--check-archive` test a released film.
 
 `corner ratchet N` measures a movie beside a released one. It uses the nearest earlier film whose record verifies and says which it chose. `--against M` picks another. It is information and never blocks a release.
@@ -186,3 +197,10 @@ The approved MP4 stays in `corner/films/` and is backed up separately. The relea
 [Maintenance](../../corner/MAINTENANCE.md) covers rare work on Corner, including `corner prompt keep`. Only the owner can accept a new look.
 
 Settings are in `corner.toml`, and `CORNER_CONFIG` or `--project DIR` points at others. Each command is one file in `cornerctl/commands/`. Known failures are in `cornerctl/repairs.py`, and `cornerctl/recovery.py` decides what is safe for a film in its present state. The release checks are in `cornerctl/preflight.py` and `release/`. `cornerctl/audit.py` measures a batch and `cornerctl/auditreport.py` lays out the tables of its report around `templates/audit-report.md`. `PLAN.md`, `DIRECTING_TESTS.md` and `PRODUCTION_TESTS.md` record how the tool was planned and tested. They are history, not instructions.
+
+**Changing the fresh viewer.** `BY` and `VIEWERS` in `cornerctl/viewing.py` say who looks, and `templates/viewer.md` says what for. Neither makes a waiting film out of date. After a change, let it look at a film whose faults are known. It has to call the four old versions of Part 53 broken and the released one not.
+
+```sh
+cd /workspace/corner
+for movie in ../archive/corner/part53/versions/*.mp4 films/part53.mp4; do corner look 53 --movie $movie; done
+```

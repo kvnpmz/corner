@@ -5,7 +5,7 @@ from .. import repository
 from ..runner import run_job_command
 
 NAME = "prepare"
-HELP = "commit episode sources and prepare the cut"
+HELP = "commit sources and prepare the cut"
 EXAMPLES = [
     ("corner prepare 26", "commit sources before final prep and commit the conform"),
     ("corner prepare 26 --candidate", "after workprint review, prepare and build in one job"),

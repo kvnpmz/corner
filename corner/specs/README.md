@@ -18,7 +18,7 @@ The [change and test record](evidence.md) covers the review through `0657520` an
 
 ## Scenario index
 
-The 13 feature files contain 214 scenarios and outlines, expanding to 350 examples. They reference 388 distinct test methods. IDs stay with a behavior when a file moves. These are Gherkin documents, with the existing tests serving as evidence. The feature files do not execute the application.
+The 13 feature files contain 217 scenarios and outlines, expanding to 359 examples. They reference 396 distinct test methods. IDs stay with a behavior when a file moves. These are Gherkin documents, with the existing tests serving as evidence. The feature files do not execute the application.
 
 | IDs | Subject |
 |---|---|
@@ -30,7 +30,7 @@ The 13 feature files contain 214 scenarios and outlines, expanding to 350 exampl
 | [C01–C18](features/04_scene_checks.feature) | Properties, retiming, constraints, replay, geometry, pose, sightlines and reach |
 | [B01–B19, Q04](features/05_build_and_picture.feature) | Preparation, rendering, media profile, stillness, equivalence and reuse |
 | [V01–V14](features/06_verification.feature) | Verification scope, evidence, review packet, notes, card and gate |
-| [R01–R27, Q11](features/07_review.feature) | Inspection, comparisons, listening, privacy, owner review, prop positions, word timing, action discovery and the [fresh viewer](../../tools/viewer/README.md) |
+| [R01–R30, Q11](features/07_review.feature) | Inspection, comparisons, listening, privacy, owner review, prop positions, word timing, action discovery and the [fresh viewer](../../tools/corner/README.md#looking-and-listening) |
 | [L01–L15](features/08_release.feature) | Approval, withdrawal, delivery, interruption, conflicts, archive and source lookup |
 | [O01–O29](features/09_operations.feature) | CLI, jobs, concurrency, context recovery, help, diagnostics and audits |
 | [W01–W07](features/10_workspace.feature) | Selected independent file, session and model utilities |

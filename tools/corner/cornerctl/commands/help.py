@@ -60,10 +60,10 @@ def run(args, ctx):
     if topic:
         return _topic(ctx, topic) if topic in ctx.registry else _answer(ctx, topic)
     entries = ctx.registry
-    summary = [f"corner {VERSION} — {len(entries)} commands; corner help COMMAND for examples, corner help ANY WORDS to search"]
+    summary = [f"corner {VERSION}, {len(entries)} commands; corner help COMMAND for examples, corner help ANY WORDS to search"]
     if not ctx.json_mode:
         pairs = {'build':'check','evidence':'review','help':'lint','metrics':'ratchet','fork':'direct',
-                 'new':'save','reference':'doctor','prompt':'inspect','gate':'release','prepare':'status',
+                 'new':'save','reference':'doctor','look':'listen','prompt':'inspect','gate':'release','prepare':'status',
                  'verify':'stop'}
         for name in sorted(entries):
             if name in pairs.values():

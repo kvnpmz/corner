@@ -24,7 +24,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 * The filmmaking agent works only in `episodes/partN/`, where N is the number the owner gave the episode.
 * `engine/`, `kit/`, `library/`, `films/`, the archive, `discard/` and every other episode's folder are read-only for the filmmaking agent. If a shared fault blocks the film, the filmmaking agent tells the owner. Fixing the fault is [maintenance](MAINTENANCE.md).
 * The filmmaking agent makes one episode per session. Episodes proceed independently. Only heavy jobs share voice and render slots.
-* Agents keep everything on this computer. No uploads, publishing, pushes or attachments. There are two exceptions. At an agent's request, `corner listen` and `corner review N` with `--listen` or `--ask` may send audio that Corner made to OpenAI, up to and including a complete soundtrack. `/workspace/tools/viewer/look N` sends small pictures of the review movie to Claude, or to OpenAI if Claude can't look. Third-party reference media always stays here.
+* Agents keep everything on this computer. No uploads, publishing, pushes or attachments. There are two exceptions. At an agent's request, `corner listen` and `corner review N` with `--listen` or `--ask` may send audio that Corner made to OpenAI, up to and including a complete soundtrack. `corner look N` sends small pictures of the review movie to Claude, or to OpenAI if Claude can't look. Third-party reference media always stays here.
 * The filmmaking agent leaves generated files alone. [Directing](DIRECTING.md#files) lists them.
 
 ## Before the owner sees a movie
@@ -32,7 +32,7 @@ When instructions disagree, the owner's latest message comes first, then the epi
 The review movie is the full-quality film the owner will consider for release. The filmmaking agent completes these steps independently, without stopping for the owner's approval of a plan, a script, the voices or an early cut.
 
 1. Run `corner prepare N --candidate` and wait for `RESULT ok` without `state=running`. Corner builds the movie, runs every automatic check and writes the **review packet**, `checks/review-packet.md`. The packet says what Corner measured, what changed since the last cut, which lines to listen to, what the listener said, what the checks never looked at and how earlier problems ended.
-2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as the available tools allow. Then run `/workspace/tools/viewer/look N`, which has a [fresh viewer](../tools/viewer/README.md) look for broken bodies and clothes, and repair what it calls broken.
+2. Watch the whole film. Look closely at each cut and each moment the story depends on. Listen to the important lines and the full soundtrack as well as the available tools allow. Then run `corner look N`, which has a [fresh viewer](DIRECTING.md#look-at-your-work) look for broken bodies and clothes, and repair what it calls broken.
 3. In `checks/review-notes.txt`, record what the filmmaking agent saw, heard, fixed and couldn't judge. Use the heading Corner added for this movie. Notes about an earlier version don't count.
 4. Finish the film's card, `EPISODE.md`. [Directing](DIRECTING.md#the-films-card) shows the format.
 5. Run `corner gate N --sha SHA` with the full SHA-256 of the movie. Corner changes nothing. It confirms that the movie, packet, notes and card belong together and that a release would work, or it names the repair.

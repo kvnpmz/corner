@@ -11,7 +11,7 @@ sys.path.insert(0, str(TOOLS))
 from cornerctl.cli import make_parser  # noqa: E402
 from cornerctl.commands import SPECS, get as get_command  # noqa: E402
 
-NEW_COMMANDS = ('verify', 'explain', 'fork')
+NEW_COMMANDS = ('verify', 'explain', 'fork', 'look')
 NEW_OPTIONS = {'release': ['--preflight'], 'status': ['--brief']}
 
 

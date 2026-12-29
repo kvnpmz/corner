@@ -8,7 +8,6 @@ GUIDES="$ROOT/test/hands_off"
 OUT="$GUIDES/part$N"
 LOG="$OUT/log.txt"
 CORNER="$ROOT/venv/bin/corner"
-LOOK="$ROOT/tools/viewer/look"
 SCRIPT="$ROOT/corner/scripts/part$N.md"
 BRIEF="$ROOT/corner/episodes/part$N/PROMPT.md"
 DIRECTION="${PAGE:+ Its direction is in $PAGE.}"
@@ -71,9 +70,8 @@ repair_message() {
 
 look_over() {
   local round notes message count name
-  [ -x "$LOOK" ] || { say "nobody looks for broken bodies, $LOOK is missing"; return; }
   for round in 1 2 3; do
-    "$LOOK" "$N" > "$OUT/look.txt" 2>&1
+    "$CORNER" look "$N" > "$OUT/look.txt" 2> "$OUT/look.err"
     case $? in
       0) say "$(head -n 1 "$OUT/look.txt")"; return ;;
       1) say "$(head -n 1 "$OUT/look.txt")" ;;
@@ -82,7 +80,8 @@ look_over() {
     [ "$round" -lt 3 ] || break
     count=$(( $(find "$OUT" -maxdepth 1 -name 'broken_*.txt' | wc -l) + 1 ))
     notes="$OUT/broken_$count.txt"
-    "$LOOK" "$N" --notes > "$notes" 2>/dev/null
+    "$CORNER" look "$N" --repair 2>/dev/null | grep -v '^RESULT' > "$notes"
+    [ -s "$notes" ] || { say "there is no list of what to repair"; return; }
     message="$(repair_message "$notes")"
     case "$message" in "Continue "*) ;; *) say "it cannot go back for a repair now"; return ;; esac
     name="Continue The Corner Part $N"
