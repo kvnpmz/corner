@@ -3,7 +3,7 @@ namespace Gia;
 public sealed partial class FilmLua
 {
     private const string Sandbox = """
-        local sources, seed, null = ...
+        local sources, null, native = ...
         local modules, pending = {}, {}
         local arrayMeta = { __metatable = false }
         local function array(values)
@@ -19,14 +19,28 @@ public sealed partial class FilmLua
             end
             return setmetatable(out, { __order = keys, __metatable = false })
         end
-        math.randomseed(seed)
+        local function gia(...)
+            local value, message = native(...)
+            if message then error(message, 2) end
+            return value
+        end
+        math.random = function(...)
+            if select("#", ...) == 0 then return gia("random", 0) end
+            local low, high = ...
+            if high == nil and low == 0 then return gia("raw", 0) end
+            if high == nil then low, high = 1, low end
+            assert(high < math.maxinteger, "upper limit too large")
+            return gia("integers", 0, low, high + 1)
+        end
         math.randomseed, string.dump = nil, nil
         local env = {
             _VERSION = _VERSION, assert = assert, error = error, ipairs = ipairs, pairs = pairs,
             next = next, rawequal = rawequal, rawget = rawget, rawlen = rawlen,
             select = select, tonumber = tonumber, tostring = tostring, type = type,
             math = math, string = string, table = table, utf8 = utf8,
-            null = null, array = array, ordered = ordered
+            null = null, array = array, ordered = ordered, gia = gia,
+            when = function(anchor) return gia("when", anchor) end,
+            body = function(...) return gia("body", ...) end
         }
         env._G = env
         local exhausted
@@ -49,7 +63,29 @@ public sealed partial class FilmLua
             return value
         end
         env.require = requireModule
+        local function mathematics()
+            local name = "house.maths"
+            local code = sources[name]
+            if not code then return end
+            local function operator(kind, functions)
+                local meta = {__metatable = kind}
+                for _, operation in ipairs({"__index", "__add", "__sub", "__mul", "__div", "__unm"}) do
+                    meta[operation] = functions[operation]
+                end
+                return function(...) return setmetatable({...}, meta) end
+            end
+            local function kind(value)
+                local tag = getmetatable(value)
+                if type(tag) == "string" then return tag end
+                return type(value)
+            end
+            local helpers = assert(load(code, "@house/maths.lua", "t", env))(operator, kind)
+            modules[name] = helpers
+            if sources.maths == code then modules.maths = helpers end
+            for key, value in pairs(helpers) do env[key] = value end
+        end
         local function run(action, name, hook, ...)
+            if action == "maths" then return mathematics() end
             local values = requireModule(name)
             if action == "read" then return values end
             local fn = type(values) == "table" and rawget(values, hook)
@@ -72,6 +108,7 @@ public sealed partial class FilmLua
             if not ok then error(value, 0) end
             return value
         end
+        invoke("maths")
         return invoke, arrayMeta
         """;
 }

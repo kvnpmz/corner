@@ -46,16 +46,18 @@ public sealed partial class FilmLua
                 else if (value.GetValueKind() == JsonValueKind.Number &&
                     double.TryParse(value.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out real)
                     && double.IsFinite(real)) lua.PushNumber(real);
+                else if (value.GetValueKind() is JsonValueKind.Array or JsonValueKind.Object or JsonValueKind.String)
+                    Push(JsonNode.Parse(value.ToJsonString()), depth + 1);
                 else throw new InvalidDataException("Unsupported Lua argument");
                 break;
         }
     }
 
-    private JsonNode? Result(bool skipHooks)
+    private JsonNode? Result(bool skipHooks, int index = -1)
     {
         var bytes = new ArrayBufferWriter<byte>();
         using (var writer = new Utf8JsonWriter(bytes))
-            Write(writer, -1, new HashSet<nint>(), skipHooks);
+            Write(writer, index, new HashSet<nint>(), skipHooks);
         return JsonNode.Parse(bytes.WrittenSpan);
     }
 

@@ -16,6 +16,8 @@ public sealed partial class FilmLua : IDisposable
 
     public FilmLua(string film, string house, int seed = 0)
     {
+        streams.Add(new Rng(seed));
+        host = Native;
         lua = new Lua(memory.Allocator, 0) { Encoding = Utf8 };
         try
         {
@@ -25,9 +27,12 @@ public sealed partial class FilmLua : IDisposable
             lua.NewTable();
             Sources(house, true);
             if (Path.GetFullPath(film) != Path.GetFullPath(house)) Sources(film, false);
-            lua.PushInteger(seed);
             lua.PushLightUserData(0);
-            Check(lua.PCall(3, 2, 0));
+            lua.PushCFunction(host);
+            memory.Limited = true;
+            var status = lua.PCall(3, 2, 0);
+            memory.Limited = false;
+            Check(status);
             arrayMeta = lua.Ref(LuaRegistry.Index);
             dispatch = lua.Ref(LuaRegistry.Index);
         }
@@ -73,6 +78,7 @@ public sealed partial class FilmLua : IDisposable
     private JsonNode? Run(string action, string module, string function, JsonNode?[] args)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
+        if (memory.Limited || inHost) throw new InvalidOperationException("Cannot re-enter a Lua state from one of its hooks");
         if (!lua.CheckStack(256 + args.Length)) throw new InvalidDataException("Too many Lua arguments");
         try
         {
@@ -95,6 +101,7 @@ public sealed partial class FilmLua : IDisposable
         {
             memory.Limited = false;
             lua.SetTop(0);
+            GC.KeepAlive(host);
             GC.KeepAlive(memory);
         }
     }
@@ -125,6 +132,7 @@ public sealed partial class FilmLua : IDisposable
     public void Dispose()
     {
         if (disposed) return;
+        if (inHost) throw new InvalidOperationException("Cannot close a Lua state while a hook is running");
         disposed = true;
         lua.Dispose();
         GC.KeepAlive(memory);

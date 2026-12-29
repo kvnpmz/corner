@@ -37,6 +37,7 @@ public static class Doctor
             return "Zig flipped RGBA and measured luminance";
         });
         Probe("lua", () => FilmLua.Probe(ctx.Home) + " • sealed house file and repeated seed");
+        Probe("numbers", Numbers.Check);
         TriangleFrame? image = null;
         Probe("render", () =>
         {

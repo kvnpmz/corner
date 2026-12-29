@@ -8,6 +8,13 @@ internal sealed class LuaMemory
     public readonly LuaAlloc Allocator;
     public bool Limited;
     private nuint used;
+    private const nuint limit = 128 * 1024 * 1024;
+
+    public void Reserve(long bytes)
+    {
+        if (bytes < 0 || bytes > (long)limit - (long)used)
+            throw new InvalidDataException("Lua memory limit reached");
+    }
 
     public LuaMemory() => Allocator = Allocate;
 
@@ -20,7 +27,6 @@ internal sealed class LuaMemory
             used -= before;
             return 0;
         }
-        const nuint limit = 128 * 1024 * 1024;
         if (Limited && newSize > before && (newSize > limit || used - before > limit - newSize))
             return 0;
         try
