@@ -275,6 +275,8 @@ A phone that fits at the ear can pass through the cuff when the actor lowers it 
 
 **Turning with something in hand.** A look moves the shoulder too. After changing `whole` to `turn` to show more of a face, check where the hand lands. In one test the wrist fell 33 mm short of a phone. Bringing the phone 5 cm closer worked. So did keeping `whole` and moving the camera to see the face.
 
+**Shirt and trousers.** Watch the waist on the side that folds when someone leans over. A strong turn of the shoulders while the hips stay put can bring a triangle of trousers through the shirt. Check the frame of the deepest lean and the edges of the picture during the move. Try a smaller twist or turn the whole person. Recheck feet, face and reach after a change.
+
 **Someone walked behind you.** A look at another person remembers the direction they went around you, even in an earlier shot. If your actor turns the long way or the check reports a very large miss, look back at that walk. Once the other person has stopped, use `./gia direct N where 225` with a frame in the new shot. Try the final position of their eyes as a fixed point, for example `to={.793,1.709,1}`. Check the miss and the picture again. Use a moving target if the eyes must follow someone still walking.
 
 **Props.** An `at` can name a point, a mark, another prop’s spot or a hand, pocket or other part of a body. `G.front` is the front of Gus’s jacket. The plain shape of a `solid` stands on the prop’s own origin. A box takes width, height and depth. A cylinder takes radius and height. Put places on it to touch or look at under `spots`. A hand holds on until its next cue. The prop leads and the hand follows. Move the prop. After `with="G.R"` the hand leads.
@@ -595,6 +597,26 @@ end
 ```
 
 Here the gesture lasts from frame 48 through 79 and the cloth can give 3 mm. Choose the actual interval and how far the surfaces should press together. Try `./gia direct N rehearse 48,64,79 --contacts`. GIA adds the two rows to the automatic checks. If only the second shows a problem, look at the sleeves, shoulders and heads. Zero overlap can still mean a hand is hovering. Check the touch with a close view or a distance test.
+
+**A bent wrist.** Follow the forearm to the wrist, then the hand to the middle knuckle. `./gia direct N where 64 --on M --bone lowerarm01.L,wrist.L,finger3-1.L` gives those three points in the room and the picture. For a closer look at the same gesture, try this in `checks.lua` before `return checks`. It measures the bend in the room. A straight hand gives zero degrees. I chose 70 degrees for this example. Pick the bend you want in the picture, then guard it through the whole move.
+
+```lua
+function checks.test_wrist(play)
+    local largest,frame=0,48
+    for f=48,79 do
+        local p=play.pose("M",f).P
+        local forearm=norm(p["wrist.L"]-p["lowerarm01.L"])
+        local hand=norm(p["finger3-1.L"]-p["wrist.L"])
+        local angle=deg(acos(clip(dot(forearm,hand),-1,1)))
+        if angle>largest then largest,frame=angle,f end
+    end
+    local result=string.format("Marv's left wrist bends %.1f degrees at frame %d",largest,frame)
+    assert(largest<=70,result)
+    return "PASS "..result
+end
+```
+
+If the wrist folds while the phone comes down, look at the turn of the phone as well as the elbow and grip. A change halfway through a motion can be worse than either end. A small angle can still look awkward down the lens. Look from the audience’s seat.
 
 **The scene checker.** `./gia check N` tries the logic. `./gia check N --deep` goes further. Follow [the scene checker](Scenes.md) to test contact, a prop changing hands, gaze, sound sync and continuity across cuts. `./gia verify N` checks the current movie and all the work that made it. Preparing the candidate runs this too.
 

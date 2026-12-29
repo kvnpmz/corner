@@ -120,6 +120,37 @@ public sealed partial class GuideCommands
         Assert.Empty(apart.A("problems"));
     }
 
+    [Theory]
+    [InlineData(30,-20,122.6,61)]
+    [InlineData(30,20,73.0,70)]
+    [InlineData(50,20,68.9,70)]
+    [InlineData(70,90,23.4,51)]
+    public void ThePrintedWristCheckSpotsTheWorstFrame(int turn,int roll,double degrees,int frame)
+    {
+        string snippet=Snippets("DIRECTING","Extra checks").Single(sample=>sample.Contains("function checks.test_wrist"));
+        string checks="local checks={}\n"+snippet+"\nreturn checks";
+        using var film=new ClearanceFilm();
+        var scene=BusinessFilm.Scene("""{"phone":{"at":[0.18,1.37,0.36]}}""");
+        scene.O("props").O("phone")["turn"]=new JsonArray(turn,0,roll);
+        scene["actions"]=JsonNode.Parse("""
+            [["read","M","hand",70,{"side":"L","to":"phone","grip":"handset","lean":false,"rise":24}]]
+            """);
+        using var play=film.Open(scene,checks:checks);
+        var bends=Enumerable.Range(48,32).Select(f=>
+        {
+            var p=play.Pose("M",f).P;
+            var a=p["wrist.L"]-p["lowerarm01.L"];
+            var b=p["finger3-1.L"]-p["wrist.L"];
+            return (frame:f,angle:Model.Deg(Math.Atan2(a.Cross(b).Length,a.Dot(b))));
+        });
+        var worst=bends.MaxBy(row=>row.angle);
+        Assert.Equal(frame,worst.frame);
+        Assert.Equal(degrees,worst.angle,1);
+        string message=FormattableString.Invariant($"Marv's left wrist bends {degrees:F1} degrees at frame {frame}");
+        if (degrees<=70) Assert.Equal("PASS "+message,play.Staging.Test("test_wrist"));
+        else Assert.Contains(message,Assert.Throws<Failure>(()=>play.Staging.Test("test_wrist")).Message);
+    }
+
     [Fact]
     public void SevenPrintedFilesMakeTheBusStopScene()
     {
