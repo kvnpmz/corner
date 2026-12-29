@@ -57,3 +57,5 @@ The listener heard all 19 lines in context. I checked the five transcript flags.
 I stepped through all 1,778 decoded frames, inspected both sides of all 36 cuts and compared matching frames with the previous movie. The countdown, click log, two attempts at the X, lock change and wave read clearly. Only the monitor is in the line of fire. Marv turns toward Svetlana on “fate”. Her hand settles on his arm above the captions. The last caption clears on the cut to Gus at frame 1408. The red coat reads through the pink coupe’s windshield. Gus steers away from the hole in the X and eight dots remain visible above him.
 
 All 12 checks passed at 59.267 seconds, 30 fps, −15.3 LUFS, −2.3 dBTP and zero measured sample offset. No technical warning remains. I used decoded frame sequences, audio measurements and Corner’s mono listener. I couldn’t judge real-time phone playback, stereo, audience reaction or platform moderation. The owner’s judgment of the delivery is open. Review only.
+
+## Candidate 693f26775c2d9147704fa3691a7e17ad284a723561901fd84ce55cc42360c4d9

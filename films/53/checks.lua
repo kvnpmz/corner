@@ -52,17 +52,22 @@ end
 --- Stay on the paper while following the rows of the click log.
 function checks.test_report(play)
     local ops = require("operations")
+    local count, worst = 0, 0
     for _,f in ipairs{451,461,478,490,506} do
         local p = play.pose("G",f)
         local o,r = ops.paper(f)
         local u = r.T*(d.grip(p,"R",{2})-o)
-        assert(length(u-{.068,ops.list_y(f),.008})<.003,"index at "..f)
+        local miss = length(u-{.068,ops.list_y(f),.008})
+        assert(miss<.003,"index at "..f)
+        count, worst = count+1, math.max(worst,miss)
     end
+    return string.format("PASS click log, %d finger positions, largest gap %.3f mm",count,1000*worst)
 end
 
 --- Keep both wrists on the grip and the muzzle in line with the close button.
 function checks.test_button(play)
     local hit = when("moment.bang")
+    local count, worst, error = 0, 0
     assert(when("moment.click")<hit and hit<when("line.twice.start"),"shot after click")
     assert(when("shot.button.start")<hit and hit<when("shot.hole.start"),"shot before hole")
     for f=623,732 do
@@ -73,18 +78,22 @@ function checks.test_button(play)
         local p = play.pose("M",f)
         local o,r = b.prop("pistol",f)
         for side,spot in pairs{R=b.GRIP,L={-.17,-.044,-.083}} do
-            assert(length(o+r*spot-p.P["wrist."..side])<.002,side.." wrist at "..f)
+            local miss = length(o+r*spot-p.P["wrist."..side])
+            assert(miss<.002,side.." wrist at "..f)
+            count, worst = count+1, math.max(worst,miss)
         end
         if f==hit then
             local delta = b.TARGET-(o+r*b.MUZZLE)
             local aim = r:col(1)
-            assert(dot(delta,aim)>.27 and length(cross(delta,aim))<.001,"muzzle")
+            error = length(cross(delta,aim))
+            assert(dot(delta,aim)>.27 and error<.001,"muzzle")
         end
     end
     for _,f in ipairs{175,758,1654} do
         local o = b.prop("pistol",f)
         for i=1,3 do assert(abs(o[i]-b.REST[i])<=1e-8+1e-5*abs(b.REST[i]),"holster at "..f) end
     end
+    return string.format("PASS close button, %d wrist samples, gap %.3f mm at most, aim within %.3f mm on frame %d",count,1000*worst,1000*error,hit)
 end
 
 --- Keep the linked arms together and type each of the eight dots on screen.
@@ -102,7 +111,9 @@ function checks.test_choice(play)
         local key = d.grip(play.pose("G",f),"R",{2})
         assert(.068<key.x and key.x<.41 and abs(key.y-.785)<.005 and .399<key.z and key.z<.539,"key at "..f)
     end
-    assert(play.N-b.KEYS[#b.KEYS]==13,"hold after the last key")
+    local hold = play.N-b.KEYS[#b.KEYS]
+    assert(hold==13,"hold after the last key")
+    return string.format("PASS linked arms, door and Olga, %d keys followed by a %d frame hold",#b.KEYS,hold)
 end
 
 --- Follow the radio outside and verify the two matching computer errors.
