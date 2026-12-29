@@ -188,7 +188,7 @@ These camera changes have helped in earlier films.
 
 ## Subtitles
 
-Many people watch without sound, so GIA draws every spoken line into the picture. The subtitles use white letters with a dark edge, one or two short lines in the middle, about three quarters of the way down. That keeps them clear of the buttons that phone apps lay over a video. Include them with `--captions` on your first rehearsal and check them on the preview.
+Many people watch without sound, so GIA draws every spoken line into the picture. The subtitles use white letters with a dark edge, one or two short lines in the middle, about three quarters of the way down. That keeps them clear of the buttons that phone apps lay over a video. Try a shot name with `--captions` on your first rehearsal and check the words on the preview.
 
 * **Keep that band free.** Faces, hands and the important prop belong somewhere else. If one shot needs the space, move its subtitles to the top.
 * **Don't let the text get ahead of the voice.** When the voice pauses between two sentences, the second one waits too, and long lines break where a reader would. If the text still gives a joke away, choose the breaks yourself.

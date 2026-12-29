@@ -82,7 +82,7 @@ public static partial class Directed
         string before = Files.Sha(path);
         using var lua = new FilmLua(ctx.Film,ctx.House);
         _ = new FilmHooks(lua,film.Plan);
-        var mix = Mixer.Assemble(ctx,film.Plan,lua,preview);
+        var mix = Mixer.Assemble(ctx,film.Plan,lua,preview,film.Animation);
         var binding = Binding(ctx);
         using (var play = new Play(ctx,film)) Production.Gates(play,log);
         var validated = Verify(ctx);

@@ -64,7 +64,7 @@ public static partial class Repository
         string path = ctx.PathTo("history","commits.json");
         string today = File.Exists(path) && Ratchet.Read(path)[commit] is { } renamed ? renamed.Str() : commit;
         Insist(ObjectId(commit) && ObjectId(today) && Run(ctx,["cat-file","-e",today+"^{commit}"]).Code == 0,
-            $"this repository has no commit {commit[..Math.Min(12,commit.Length)]}, see history/README.md");
+            $"this repository has no commit {commit[..Math.Min(12,commit.Length)]}, see guides/history/README.md");
         return today;
     }
 

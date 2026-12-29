@@ -1,4 +1,5 @@
-return {
+--- Choose where a hand meets an object or the pose it strikes in the air. Distances are metres.
+local business = {
     grips = ordered{
         "touch", ordered{"shape", "flat", "point", "fingers", "fwd", {0.25, -0.5, 1}, "palm", {0, -1, -0.45}, "where", "top", "sink", 0.003},
         "tap", ordered{"shape", "two", "point", "index", "fwd", {0.38, -0.72, 1}, "palm", {0, -1, 0}, "where", "top", "sink", 0.003},
@@ -40,3 +41,4 @@ return {
         "pocket", {"hips", {0.21, -0.04, 0.2}, {0.8, 0, -0.6}, {0.45, -0.67, 0.59}},
     },
 }
+return business

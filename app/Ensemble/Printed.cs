@@ -8,7 +8,7 @@ internal static class Printed
         if(actor.Design.Print==null) return;
         if(actor.Design.Cloth=="shirtWeave" && !library.ContainsKey("shirtWeave"))
             library["shirtWeave"]=Suit.Weave(Formal.Duty,new Painter(1501));
-        plain["jersey"+actor.Key]=Shirts.Artwork(actor.Key);
+        plain["jersey"+actor.Key]=Shirts.Artwork(actor.Key,actor.Design.Words);
     }
 
     /// Place a fitted two-line shirt print using the supplied width and vertical offset.

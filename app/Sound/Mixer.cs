@@ -31,11 +31,11 @@ public static partial class Mixer
 
     /// Run the film's per-line treatment, levels, reflections and design over the locked recordings.
     public static (MixSession Session, double Gain) Render(ScenePlan plan, FilmLua lua, Func<JsonObject, float[]> read,
-        Func<string, float[]> media)
+        Func<string, float[]> media, Animation? motion = null)
     {
         lua.Bind("when", values => Directions.When(plan, values[0]));
         var session = new MixSession(plan, media);
-        using var audio = new LuaAudio(lua, session);
+        using var audio = new LuaAudio(lua, session, motion: motion);
         Require(lua.Has("sound", "design"), "sound.lua", "supply a design function");
         var settings = lua.Read("sound").Obj();
         bool levels = lua.Has("sound", "levels"), reflection = lua.Has("sound", "reflection");
@@ -66,9 +66,9 @@ public static partial class Mixer
     }
 
     /// Master and verify every layer before publishing the complete set together.
-    public static MixResult Build(Context ctx, ScenePlan plan, FilmLua lua) => Assemble(ctx,plan,lua,false)!;
+    public static MixResult Build(Context ctx, ScenePlan plan, FilmLua lua, Animation? motion = null) => Assemble(ctx,plan,lua,false,motion)!;
 
-    internal static MixResult? Assemble(Context ctx,ScenePlan plan,FilmLua lua,bool preview)
+    internal static MixResult? Assemble(Context ctx,ScenePlan plan,FilmLua lua,bool preview,Animation? motion)
     {
         string output = Files.Inside(ctx.Out, "audio");
         string work = Directory.CreateDirectory(Path.Combine(output, ".mix-" + Guid.NewGuid().ToString("N"))).FullName;
@@ -82,7 +82,7 @@ public static partial class Mixer
                 sources.Add(Path.GetRelativePath(root,file));
                 return Sound.Raw(file);
             }
-            var (session, gain) = Render(plan, lua, line => Voicebank.Samples(ctx, line), Read);
+            var (session, gain) = Render(plan, lua, line => Voicebank.Samples(ctx, line), Read, motion);
             Sound.Master(work, session.Stems, gain);
             Verify(work, plan, lua);
             var levels = preview ? null : Precheck(Path.Combine(work, "mix.wav"), plan.Events, plan.Frames, Rules(lua), Files.Inside(ctx.Out, "cache"));

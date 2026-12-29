@@ -105,7 +105,7 @@ public static partial class Voicebank
             if (key == null) summary.Add(name + " " + string.Join(" / ",variants.Select(Data.Obj)
                 .Select(r => $"{r.I("index")}={r.I("frames")}f {r.N("db"):F1}dB{(r.B("inspect") ? "*" : "")}")));
         }
-        if (gaps) result.Note("Shorten a pause with \"shorten\":[first,end] inside the quiet take frames • gia help shorten pause");
+        if (gaps) result.Note("Shorten a pause with shorten={first,after} inside the quiet take frames • gia help shorten pause");
         if (key == null)
         {
             result.Note($"* transcript differs • gia direct {ctx.Episode} take ID");

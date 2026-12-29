@@ -64,8 +64,10 @@ public static class SeriesEyes
 
 public static partial class Shirts
 {
+    public const string Words = "NO PLANS\nTODAY";
+
     /// Letter a shirt at a two-to-one aspect ratio with the original 14-pixel row spacing.
-    public static RawMap Artwork(string key, string text = "NO PLANS\nTODAY", int size = 118)
+    public static RawMap Artwork(string key, string text = Words, int size = 118)
     {
         const int w = 768, h = 384;
         (string cloth, string ink) = key switch

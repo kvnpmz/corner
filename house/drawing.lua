@@ -1,3 +1,4 @@
+--- Place people, props, painted surfaces, signs and shadows on the stage.
 local d = {}
 local mesh = {}
 
@@ -357,9 +358,18 @@ function d.tests()
     return names
 end
 
+--- Count walkers through the actual lens after drawing the scenery that may hide them.
+local function crowd(frame, draw, pixels)
+    gia("check.crowd", "start")
+    local ok, reason = pcall(draw,mesh,frame)
+    local count = gia("check.crowd", "end", ok, frame, pixels)
+    if not ok then error(reason,0) end
+    return count
+end
+
 function d.story(name, board, beats, events, ...)
     local play = {N=board.frames, B=board, beats=beats, events=events, shots=board.shots,
-                  pose=d.pose, row=d.row, lens=d.lens, shot=d.shot}
+                  pose=d.pose, row=d.row, lens=d.lens, shot=d.shot, crowd=crowd}
     return require("checks")[name](play, ...)
 end
 

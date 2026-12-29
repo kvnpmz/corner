@@ -1,4 +1,5 @@
-return {
+--- Set each gesture’s peak values and the frames it takes to reach them and come back.
+local gestures = {
     gestures = ordered{
         "glance", ordered{"controls", ordered{"gazeX", 12, "gazeY", 0}, "rise", 3, "fall", 5, "allowed", {"gazeX", "gazeY"}},
         "blink", ordered{"controls", ordered{"blink", 1}, "rise", 8, "fall", 9, "width", 2.1},
@@ -11,3 +12,4 @@ return {
         "almost", ordered{"controls", ordered{"silent", 1.02}, "rise", 9, "fall", 14, "width", 6.1},
     },
 }
+return gestures

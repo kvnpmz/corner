@@ -1,4 +1,5 @@
-return {
+--- Start a scene from a house light. Colours are RGB fractions, sun is a direction and far is two distances in metres.
+local lights = {
     day = {
         cool = {.58, .60, .69}, warm = {.70, .52, .32}, sun = {-.6, .68, .42},
         haze = {.82, .70, .60, .5}, far = {6, 55}, sky = {.55, .71, .87}, car = {1, 1, 1}, street = 0
@@ -20,3 +21,4 @@ return {
         haze = {0, 0, 0, 0}, far = {1, 2}, sky = {.21, .24, .35}, car = {1, 1, 1}, street = 0
     }
 }
+return lights

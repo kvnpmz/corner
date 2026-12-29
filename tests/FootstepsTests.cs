@@ -19,6 +19,34 @@ public sealed class FootstepsTests(ITestOutputHelper log)
     }
 
     [Fact]
+    public void PlaceAShoeAtTheSolvedLandingFromTheSoundDesign()
+    {
+        using var fixture=new MixFixture();
+        var plan=MixFixture.Plan(30,0,0);
+        double[][] walk=Animation.Rows(plan.Frames,1);
+        walk[7][0]=.25;
+        walk[8][0]=-.75;
+        var animation=new Animation(["walk"],new() { ["M"]=walk },[]);
+        Files.Write(fixture.FileName("sound.lua"),"""
+            return {design=function(s)
+                local steps = s.contacts({"M"})
+                assert(#s.contacts()==2 and #steps==2)
+                assert(steps[1].actor=="M" and steps[1].side=="L" and steps[1].frame==7.25)
+                assert(steps[2].side=="R" and steps[2].frame==9)
+                local shoe = s.shoe(rng(123),steps[1].actor)
+                s.add("foley",shoe,{offset=math.floor(steps[1].frame*s.spf+.5),db=-28})
+            end}
+            """);
+        using var lua=new FilmLua(fixture.Folder,Path.Combine(MixFixture.Root,"house"));
+        var mixed=Mixer.Render(plan,lua,_=>[],_=>[],animation);
+        var shoes=mixed.Session.Stems["foley"];
+        Assert.Equal(2*(7*1600+400+1),shoes.AsSpan().IndexOfAnyExcept(0f));
+        Assert.Contains("performed walk",Assert.Throws<InvalidDataException>(()=>Mixer.Render(plan,lua,_=>[],_=>[])).Message);
+        var wrong=new Animation(["walk"],new() { ["G"]=walk },[]);
+        Assert.Contains("choose an actor",Assert.Throws<InvalidDataException>(()=>Mixer.Render(plan,lua,_=>[],_=>[],wrong)).Message);
+    }
+
+    [Fact]
     public void SeedAndBodyFrequencyChooseTheFootfall()
     {
         double[] sole = Footsteps.Shoe(new Rng(123), "M");

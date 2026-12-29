@@ -4,9 +4,15 @@ namespace Gia;
 
 public static partial class Catalog
 {
-    static string[] Card(Symbols file) =>
-        [$"{file.Module} is {file.FileName}",file.About.Length==0 ? "It has no description." : file.About,
-         ..file.Items.Where(t=>t.Visible && !t.Nested).Select(t=>Told(Written(file,t),t.Doc))];
+    static string[] Card(Symbols file)
+    {
+        string title=$"{file.Module} is {file.FileName}";
+        if(file.FileName.StartsWith("house/",StringComparison.Ordinal) && file.Language==".lua" &&
+           file.Items.Count==0 && file.About.Length>0 && file.Lines.Length<=45)
+            return [title,file.About,..file.Lines.Skip(1)];
+        return [title,file.About.Length==0 ? "It has no description." : file.About,
+            ..file.Items.Where(t=>t.Visible && !t.Nested).Select(t=>Told(Written(file,t),t.Doc))];
+    }
 
     static string[] Piece(Context ctx,Symbols file,Definition item)
     {

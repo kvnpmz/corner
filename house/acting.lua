@@ -1,4 +1,5 @@
-return {
+--- Set how the eyes lead the turn, how feelings change the face and how much each body moves at rest.
+local acting = {
     manners = ordered{
         "turn", ordered{"eyes", 4, "lag", 3, "head", 15, "share", 0.78, "free", 4, "body", 0.14, "twist", 14, "dip", 1.5},
         "eyes", ordered{"eyes", 4, "lag", 0, "head", 8, "share", 0, "free", 0, "body", 0, "twist", 0, "dip", 0},
@@ -30,3 +31,4 @@ return {
         "lively", ordered{"breath", 1.0, "period", 3.2, "sway", 0.9, "drift", 2.2, "blink", 3.0, "nod", 1.2},
     },
 }
+return acting

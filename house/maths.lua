@@ -1,3 +1,4 @@
+--- Make vectors, matrices, rotations, timing curves and repeatable random choices.
 local operator, kind = ...
 local api = {}
 local vector, matrix

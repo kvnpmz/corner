@@ -1,5 +1,5 @@
 Shared GIA engine. Add one film with gia inspect --map N.
-269 files and 1790 entries.
+269 files and 1793 entries.
 Use gia inspect FILE --outline for parameter lists.
 Folders group file stems. Use gia inspect for qualified names.
 
@@ -57,7 +57,7 @@ app/Ensemble/
   Coat Blend Coat
   Crown Clear Crown Draw
   Dye
-  Figure Ensemble Operations Register FigureDesign Seed LocksTint Cloth Print CustomDress Head Rest Face Coat Ring HeadMap HairMap SkinMap BandMap CoatMap LegsMap ShoesMap EyeMap Hand Band Tones Seat Legs SeatTile LegsTile Shoes Hair Fit FitBack Cuffs Tie Crown Shirt Dress Lean CrownCentre CrownTilt Key Adapter Design Bind Eye FaceOverride DressOverride FinishExpression Details Rig Base Create Figure Draw Build
+  Figure Ensemble Operations Register FigureDesign Seed LocksTint Cloth Print Words CustomDress Head Rest Face Coat Ring HeadMap HairMap SkinMap BandMap CoatMap LegsMap ShoesMap EyeMap Hand Band Tones Seat Legs SeatTile LegsTile Shoes Hair Fit FitBack Cuffs Tie Crown Shirt Dress Lean CrownCentre CrownTilt Key Adapter Design Bind Eye FaceOverride DressOverride FinishExpression Details Rig Base Create Figure Draw Build
   FigureClothes Figure Dress Jacket Seated Lower Shoe
   FigureHair Draw
   FigureHead Figure Expression Throat Mouth Eyes DrawHands
@@ -78,7 +78,7 @@ app/Ensemble/
   Pose Foot Arm Wrist Guide Fwd Palm Curl Spread Thumb Oppose Lerp T Frame Row R P S C H Turn Rail Sit Blink Smile Brow Gaze Look Talk Round Wide Origin Seat Swing Touch Press PressCoat
   Printed Maps Pack
   Rig Order Names Index Parent Head Tail Offset Bind LimbRoots Mouth Hands Rig Solve Tip Matrices Skin Plant Reach HandFrame Hand
-  SeriesEyes Irises Eyes Shirts Artwork
+  SeriesEyes Irises Eyes Shirts Words Artwork
   Shirts Since Black Fabric Printed Dress Earpiece Tux Ear Formal Bow
   Sleeve Draw
   Studio ContactShadow ShadowUniforms Limit Shadow Under Shades
@@ -264,7 +264,7 @@ app/Sound/
   WordsAlignment Words Estimate Align Settle Starts
 house/
   acting
-  audio __add __sub __mul __div __pow __unm __len air shoe effect random add fx radio engine saturate repair process reflection design check_stems
+  audio __add __sub __mul __div __pow __unm __len air contacts shoe effect random add fx radio engine saturate repair process reflection design check_stems
   batch-questions
   batch-settings
   batch-vocabulary

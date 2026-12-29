@@ -74,7 +74,7 @@ public static class Help
         if (words.Contains("--deep")) return "Run the extended checks";
         if (words.Contains("--replay")) return "Reproduce a failed case";
         if (words.Contains("--tell")) return "Show what the viewer found";
-        if (words.Contains("--repair")) return "Review flagged frames after a fix";
+        if (words.Contains("--repair")) return "Print instructions for repairing the reported problems";
         if (words.Contains("--from")) return "Choose the source explicitly";
         if (words.Contains("--speech")) return "Check dialogue against the script";
         if (words.Contains("--frame")) return "Inspect one frame";

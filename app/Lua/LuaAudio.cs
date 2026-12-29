@@ -20,16 +20,19 @@ internal sealed partial class LuaAudio : IDisposable
     const int MaxLength = 60*Sound.Rate;
     readonly FilmLua lua;
     readonly MixSession? session;
+    readonly Animation? motion;
     readonly IReadOnlyDictionary<string, float[]>? layers;
     readonly Dictionary<int, SoundClip> clips = [];
     long bytes, work;
     int calls;
     bool designing;
 
-    public LuaAudio(FilmLua lua, MixSession? session = null, IReadOnlyDictionary<string, float[]>? layers = null)
+    public LuaAudio(FilmLua lua, MixSession? session = null, IReadOnlyDictionary<string, float[]>? layers = null,
+                    Animation? motion = null)
     {
         this.lua = lua;
         this.session = session;
+        this.motion = motion;
         this.layers = layers;
         lua.Bind("audio", Execute).Bind("mix", Mix).Bind("audio.keep", Keep);
     }
@@ -118,6 +121,21 @@ internal sealed partial class LuaAudio : IDisposable
     {
         Require(designing && session != null, "audio", "place clips only from design or reflection");
         string op = args[0].Str();
+        if (op == "contacts")
+        {
+            Require(motion != null && motion.Slots.ContainsKey("walk"), "contacts", "use the performed walk during the sound design");
+            string[] keys = args.Length<2 || args[1]==null ? [..motion.Actors.Keys] : args[1].Strings();
+            Require(keys.Distinct().Count()==keys.Length, "contacts", "give each actor once");
+            int column=motion.Slots["walk"];
+            var walks=new Dictionary<string,double[]>();
+            foreach(string actor in keys)
+            {
+                Require(motion.Actors.TryGetValue(actor,out var rows) && rows.Length==session.Plan.Frames, actor, "choose an actor in this film");
+                Charge(rows.Length);
+                walks.Add(actor, System.Array.ConvertAll(rows,row=>row[column]));
+            }
+            return Data.Array(Footsteps.Contacts(walks).Select(c=>new {frame=c.Frame, actor=c.Actor, side=c.Side}));
+        }
         string name = op == "engine" ? "engine" : args[1].Str();
         int From(int i) => args.Length > i && args[i] != null ? args[i].Int() : 0;
         int To(int i) => args.Length > i && args[i] != null ? args[i].Int() : session.Samples;

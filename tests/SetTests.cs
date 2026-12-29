@@ -14,7 +14,7 @@ public sealed class SetTests : IDisposable
         return new FilmLua(folder, Path.Combine(Root, "house"));
     }
 
-    private static LuaSet Scene(FilmLua lua, double x = 0, bool prop = false)
+    private static LuaSet Scene(FilmLua lua, double x = 0, bool prop = false, CameraRow[]? cameras = null)
     {
         var setup = new SceneSetup(Data.Object(new { actors = new { G = new { } } }), new());
         var board = Data.Object(new { frames = 3, shots = new[] { new { start = 0, end = 3, set = "shop", visible = new[] { "G" } } } });
@@ -22,12 +22,40 @@ public sealed class SetTests : IDisposable
         var plan = new ScenePlan(setup, [], board, new(), new(), Perform.Columns);
         var tracks = Enumerable.Range(0, 3).Select(f => Perform.Row(("x", x + f), ("y", .96), ("seat", 0), ("yaw", f * 9))).ToArray();
         var art = new Animation(Perform.Columns, new() { ["G"] = tracks }, new() { ["G"] = [0, .2, 0] });
-        var show = new Performance(plan, art, [], [], new());
+        var show = new Performance(plan, art, [], cameras ?? [], new());
         var crew = Performance.Playback(plan, art, new FilmHooks(lua, plan));
         return new LuaSet(lua, show, crew);
     }
 
     public void Dispose() => Directory.Delete(folder, true);
+
+    [Fact]
+    public void AStoryTestCanSeeWhichWalkersAreHidden()
+    {
+        using var lua=Script(checks:"""
+            local function street(m,f)
+                m:walker(1,f,{-.6,0,0},0,true)
+                m:walker(3,f,{.6,0,0},0,true)
+                if f==1 then m:box({-.55,1,1},{.95,2.4,.2},"ffffff") end
+            end
+            local function check(play)
+                assert(play.crowd(0,street)==2,"clear street")
+                assert(play.crowd(1,street)==1,"behind the wall")
+                assert(play.crowd(0,street,200000)==0,"too few pixels")
+            end
+            local function test_past(play) play.crowd(3,street) end
+            local function test_small(play) play.crowd(1,street,0) end
+            return {check=check,test_past=test_past,test_small=test_small}
+            """);
+        var lens=new CameraRow("lane",(0,1.4,5),(0,.9,0),48);
+        var scene=Scene(lua,cameras:[lens,lens,lens]);
+        Assert.Null(scene.Test("check"));
+        Assert.Contains("choose a frame",Assert.Throws<Failure>(()=>scene.Test("test_past")).Message);
+        Assert.Contains("pixel minimum",Assert.Throws<Failure>(()=>scene.Test("test_small")).Message);
+        Assert.Null(scene.Test("check"));
+        using var after=new HeadlessGL();
+        after.Check("drawing after a crowd check");
+    }
 
     [Fact]
     public void AFilmWithOnlyAnEditUsesTheCrewAndDaylight()

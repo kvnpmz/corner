@@ -32,6 +32,7 @@ public sealed record FigureDesign
     public Vec? LocksTint { get; init; }
     public string? Cloth { get; init; }
     public double[]? Print { get; init; }
+    public string Words { get; init; } = Shirts.Words;
     public bool CustomDress { get; init; }
     public string Head { get; init; } = "renzo.npz";
     public string? Rest { get; init; }
@@ -68,7 +69,7 @@ public sealed record FigureDesign
 
     internal FigureDesign FitFor(string key, JsonObject fit)
     {
-        Data.Fields(fit, "adapter seed band cuffs hand tie ring crown locks_tint cloth print dress", key);
+        Data.Fields(fit, "adapter seed band cuffs hand tie ring crown locks_tint cloth print words dress", key);
         string? Choice(string field, string? original)
         {
             if (!fit.TryGetPropertyValue(field, out var node)) return original;
@@ -91,11 +92,16 @@ public sealed record FigureDesign
                 key, "use a nonnegative RGB multiplier for the locks");
         double[]? print = fit["print"]?.Doubles();
         Data.Require(print == null || print is [>0, _], key, "give a print width and offset");
+        if (fit.ContainsKey("words"))
+        {
+            Data.Require(key is "M" or "G" && (Shirt || print != null), key, "put the words on a series shirt or a printed top");
+            Data.Require(fit["words"].IsString() && !string.IsNullOrWhiteSpace(fit.S("words")), key, "give the words for the print");
+        }
         return this with
         {
             Seed = seed, Band = Colour(fit.S("band", Band)), Cuffs = cuffs == null ? null : Colour(cuffs),
             Hand = Colour(fit.S("hand", Hand)), Tie = tie, Ring = fit.B("ring", Ring), Crown = fit.B("crown", Crown),
-            Cloth = cloth, Print = print, LocksTint = tint, CustomDress = fit.B("dress")
+            Cloth = cloth, Print = print, Words = fit.S("words",Words), LocksTint = tint, CustomDress = fit.B("dress")
         };
     }
 

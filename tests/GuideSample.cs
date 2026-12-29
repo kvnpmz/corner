@@ -1,0 +1,158 @@
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+
+namespace Gia.Tests;
+
+public sealed partial class GuideCommands
+{
+    [Theory]
+    [InlineData("lights","evening")]
+    [InlineData("acting","moods")]
+    [InlineData("business","grips")]
+    [InlineData("footwork","gaits")]
+    [InlineData("gestures","almost")]
+    public void ShowTheDirectorTheActualHouseChoices(string name,string example)
+    {
+        var ctx=new Context(Root,["help",name]);
+        string file="house/"+name+".lua";
+        string[] lines=Catalog.LookUp(ctx,file);
+        Assert.Equal(name+" is "+file,lines[0]);
+        Assert.DoesNotContain("It has no description.",lines);
+        Assert.Contains(lines,line=>line.Contains(example,StringComparison.Ordinal));
+        Assert.Equal(Read(file).ReplaceLineEndings("\n").TrimEnd(),"--- "+string.Join('\n',lines.Skip(1)));
+    }
+
+    static Dictionary<string,string> LateBus()
+    {
+        string guide=Read("guides/DIRECTING.md").ReplaceLineEndings("\n");
+        return Regex.Matches(guide,@"(?m)^\*\*Sample file\*\* \x60([a-z]+\.[a-z]+)\x60\n\n\x60{3}(lua|markdown)\n([\s\S]*?)^\x60{3}$")
+            .ToDictionary(m=>m.Groups[1].Value,m=>m.Groups[3].Value);
+    }
+
+    static string[] Snippets(string name,string heading)
+    {
+        string body=Read("guides/"+name+".md").ReplaceLineEndings("\n").Split("\n## "+heading+"\n")[1].Split("\n## ")[0];
+        return Regex.Matches(body,@"(?m)^\x60{3}lua\n([\s\S]*?)^\x60{3}$").Select(m=>m.Groups[1].Value).ToArray();
+    }
+
+    [Fact]
+    public void ThePrintedGuestBringsHerOwnPaintingAndActing()
+    {
+        string[] shown=Snippets("DIRECTING","Adding a character");
+        Assert.Equal(2,shown.Length);
+        using var film=new WorkshopGuestFilm();
+        film.Write("checks",shown[0]);
+        film.Write("usher",shown[1]);
+        using var play=film.Open();
+        Assert.Equal(4204,play.Actor("V").Design.Seed);
+        Assert.Equal(.6,play.Pose("V",12).Smile,10);
+        Assert.Equal(0,play.Pose("V",0).Smile,10);
+        Assert.Contains("guest.V.ribbon",play.Person("V",12).Mesh.Pack().Keys);
+        Assert.Equal([0,12,23],PoseChecks.Samples(play)["V"].ToArray());
+    }
+
+    [Fact]
+    public void ThePrintedCueListMovesTheDishAndTheWalker()
+    {
+        string snippet=Assert.Single(Snippets("DIRECTING","Looks, hands, props and walks"));
+        using var p=new ReviewProject();
+        var ctx=p.Ctx;
+        Files.Write(Files.Inside(ctx.Film,"scene.lua"),"local scene="+snippet+"""
+            scene.version=1
+            scene["end"]=240
+            scene.cameras={both={0,1.6,4,0,1,0,40}}
+            scene.shots={{id="exchange",at=0,camera="both",visible={"G","C"}}}
+            return scene
+            """);
+        Files.Write(Files.Inside(ctx.Film,"voices.lua"),"return {silent=true,lines={}}");
+        using var lua=new FilmLua(ctx.Film,ctx.House);
+        var show=Directed.Play(ctx,lua,[],checkLength:false);
+        var crew=Performance.Playback(show.Plan,show.Animation);
+        Assert.Equal(.1,crew.Prop("dish",0).At.Z,9);
+        Assert.Equal(-.2,crew.Prop("dish",52).At.Z,9);
+        Assert.Equal(.9,show.Animation.Actors["G"][130][show.Animation.Slots["x"]],9);
+        Assert.True((crew.Prop("phone",185).At-crew.Prop("phone",230).At).Length>.01);
+        Assert.NotEmpty(Footsteps.Contacts(show.Animation.Actors.ToDictionary(x=>x.Key,
+            x=>x.Value.Select(r=>r[show.Animation.Slots["walk"]]).ToArray())));
+    }
+
+    [Fact]
+    public void SevenPrintedFilesMakeTheBusStopScene()
+    {
+        using var p=new ReviewProject();
+        var ctx=p.Ctx;
+        var sample=LateBus();
+        Assert.Equal(["card.md","checks.lua","scene.lua","script.md","set.lua","sound.lua","voices.lua"],sample.Keys.Order());
+        foreach (var (name,body) in sample) File.WriteAllText(Files.Inside(ctx.Film,name),body);
+        using var lua=new FilmLua(ctx.Film,ctx.House);
+        var scene=lua.Read("scene").Obj();
+        var config=lua.Read("voices").Obj();
+        var readings=Voicebank.Lines(ctx,scene,config,sample["script.md"],["Delia"]);
+        Assert.Equal(["minutes","adopted","moved"],readings.Keys);
+        Assert.Equal("It said four minutes.",readings["minutes"].Variants[0].S("delivery"));
+        JsonArray events=[];
+        int at=0;
+        foreach (var (key,choice) in readings)
+        {
+            var row=choice.Row;
+            int start=row.I("at",at+row.I("gap"));
+            at=start+45;
+            var pick=choice.Variants[row.I("pick")];
+            events.Add(Data.Object(new {id=key,speaker=pick.S("speaker"),text=pick.S("text"),delivery=pick.S("delivery"),
+                start,end=at,startSample=start*1600,endSample=at*1600,samples=45*1600}));
+        }
+        Assert.Equal("It said... four minutes.",events[0].Obj().S("delivery"));
+        var plan=Directions.Resolve(scene,events,SceneSetup.ReadHouse(ctx.House));
+        Assert.Equal(1565,plan.Frames);
+        Assert.InRange(plan.Frames,1500,1800);
+        var hooks=new FilmHooks(lua,plan);
+        var art=Animation.Silence(plan);
+        var anim=Directions.Animate(plan,art,hooks);
+        var cameras=Directions.CameraFrames(plan,hooks);
+        var show=new Performance(plan,anim,art,cameras,config);
+        using var play=new Play(ctx,show);
+        Assert.Equal(["wait","reply","home"],play.Shots.Select(s=>s.S("id")));
+        Assert.Equal([0,61,1402],play.Shots.Select(s=>s.I("start")));
+        Assert.Equal(["D","G","M"],play.Cast.Keys.Order());
+        Assert.Equal(plan.Frames,anim.Actors["M"].Length);
+        var plain=Directions.Animate(plan,art);
+        int sway=anim.Slots["bz"];
+        Assert.Equal(1.2,anim.Actors["G"][24][sway]-plain.Actors["G"][24][sway],9);
+        Assert.Equal(plan.Frames,cameras.Length);
+        Assert.NotEmpty(play.Build("stop"));
+        foreach (int frame in new[] {0,24,61,1402,1564}) Assert.NotEmpty(play.Prepare(frame).Layers);
+        float[] ReadTone(JsonObject line)=>MixFixture.Tone(line.I("samples"));
+        var captions=Subtitles.Compose(events,plan.Board.A("shots"),plan.Frames,new(),ReadTone);
+        Assert.Equal(["It said 4 minutes.","We live here now.","Stop's moved, gentlemen."],
+            captions.Select(row=>row.Obj().S("text").Replace('\n',' ')));
+        var mixed=Mixer.Render(plan,lua,ReadTone,_=>throw new InvalidOperationException("Unexpected recording"));
+        var stems=mixed.Session.Stems;
+        Assert.True(Dsp.Std(stems["atmosphere"])>.00001);
+        var creak=stems["foley"];
+        int hit=2*(1410-9)*1600;
+        Assert.Equal(-1,creak.AsSpan(0,hit).IndexOfAnyExcept(0f));
+        Assert.InRange(creak.AsSpan(hit).IndexOfAnyExcept(0f),0,2);
+        Assert.True(Dsp.Std(creak.AsSpan(hit,24000))>.0001);
+        Assert.Equal(-1,creak.AsSpan(hit+24000).IndexOfAnyExcept(0f));
+        var (title,facts,wrong)=Card.Read(ctx,sample["card.md"],26);
+        Assert.Equal("Late Bus",title);
+        Assert.Empty(wrong);
+        Assert.Empty(Worth.Missing(ctx,26,facts[Worth.Label]));
+        string final=Card.Final(ctx,sample["card.md"],26,Card.Generated.ToDictionary(k=>k,k=>"a fact"));
+        Assert.Contains(Card.Heading(ctx,26,"Late Bus"),final);
+        Directory.CreateDirectory(p.Local("audio"));
+        Wave.WriteFloat(p.Local("audio/foley.wav"),creak);
+        Files.Write(Files.Inside(ctx.Film,"checks.lua"),Snippets("Scenes","Rules of your own")[0]);
+        using var checkedPlay=new Play(ctx,show);
+        var probes=new ProbeCases(p.Local("failures.json"));
+        var rules=new VideoRules(checkedPlay);
+        Assert.Equal(3,rules.Register(probes,changed=>Directions.Resolve(scene,changed,plan.Setup.House).Board));
+        Assert.Equal(4,probes.Ran.Count);
+        Assert.Equal([20,1410],rules.Frames());
+        byte[] pixels=new byte[12*12*3];
+        pixels[(10*12+10)*3]=91;
+        rules.Picture(20,12,12,pixels);
+        pixels[(10*12+10)*3+2]=180;
+        Assert.Contains("warm colour",Assert.Throws<InvalidDataException>(()=>rules.Picture(20,12,12,pixels)).Message);
+    }
+}

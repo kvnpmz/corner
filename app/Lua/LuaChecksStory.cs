@@ -26,8 +26,29 @@ public sealed partial class LuaSet
 
     public string? Test(string name,params JsonNode?[] extra)
     {
+        HeadlessGL? counter=null;
+        JsonNode? Crowd(JsonNode?[] args)
+        {
+            CheckScope();
+            if (args[0].Str()=="start")
+            {
+                Data.Require(mesh==null,"crowd","finish the previous picture");
+                mesh=new Mesh();
+                return null;
+            }
+            Data.Require(args[0].Str()=="end" && mesh!=null && placements.Count==0 && parts.Count==0,
+                "crowd","finish the drawing and close every placement");
+            var people=mesh;
+            mesh=null;
+            if (!args[1].Bool()) return null;
+            int frame=args[2].Int();
+            Data.Require((uint)frame<show.Cameras.Length,"crowd","choose a frame in this cut");
+            int pixels=args.Length>=4 && args[3]!=null ? args[3].Int() : 15;
+            return StreetLife.Crowd(counter??=new HeadlessGL(),show.Cameras[frame],[people.Pack()],minPixels:pixels);
+        }
         try
         {
+            lua.Bind("check.crowd",Crowd);
             if (!lua.Present("checks") || !lua.Has("checks",name)) throw new Failure("missing test function");
             var result = Call(Drawing,"story",[name,show.Plan.Board,show.Plan.Beats,show.Plan.Events,..extra]);
             if (result.IsString()) return result.Str();
@@ -37,6 +58,11 @@ public sealed partial class LuaSet
         catch (Exception e) when (e is Failure or InvalidDataException)
         {
             throw new Failure($"checks.{name}: {e.Message}");
+        }
+        finally
+        {
+            lua.Unbind("check.crowd");
+            counter?.Dispose();
         }
     }
 }

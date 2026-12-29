@@ -1,3 +1,4 @@
+--- Mix whole sound buffers at 48 kHz, 1,600 samples per picture.
 local operator, hold = ...
 local audio = {rate=48000, spf=1600, fps=30}
 local clip
@@ -28,6 +29,9 @@ for _, name in ipairs({
 end
 
 function audio.air(stream, length, low, high) return buffer("air", stream.id, length, low, high) end
+--- Find each landing on the performed walk, with the actor, foot and fractional frame.
+function audio.contacts(actors) return gia("mix", "contacts", actors) end
+
 function audio.shoe(stream, actor, frequency) return buffer("shoe", stream.id, actor, frequency) end
 function audio.effect(name, seconds, stream) return buffer("effect", name, seconds, stream.id) end
 function audio.random(stream, length) return buffer("noise", stream.id, length) end

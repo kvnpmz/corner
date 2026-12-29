@@ -1,3 +1,4 @@
+--- Dress the street with shop windows, signs and passing traffic.
 local draw = require("house.drawing")
 local street = {}
 local shop = {"LA POSTE","LA PRESSE","CAFÉ LUC","PÂTISSERIE","MERCERIE","VIN & CIE","HÔTEL","LE FOUR","OPTICIEN"}

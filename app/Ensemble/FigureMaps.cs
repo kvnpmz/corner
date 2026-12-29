@@ -57,7 +57,7 @@ public static partial class Ensemble
                 library[key + "locks"] = locks;
             }
             plain["eye" + key] = SeriesEyes.Eyes(women ? "D" : gus ? "G" : "M");
-            if (actor.Design.Shirt) plain[key + "front"] = Shirts.Artwork(key);
+            if (actor.Design.Shirt) plain[key + "front"] = Shirts.Artwork(key,actor.Design.Words);
             Printed.Maps(actor, library, plain);
         }
         return new(library, plain);
@@ -91,7 +91,7 @@ public static partial class Ensemble
             if (!reuse || Kept.Fresh || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GIA_REPAINT"))) return Guest.Include(Paint(actors),actors);
             string cast = Files.Digest(Data.Array(actors.Select(f => new
             {
-                f.Key, f.Adapter, f.Design.Face, f.Design.Dress, f.Design.Shirt, f.Design.Seed, f.Design.Print,
+                f.Key, f.Adapter, f.Design.Face, f.Design.Dress, f.Design.Shirt, f.Design.Seed, f.Design.Print, f.Design.Words,
                 f.Design.Cloth, locks = f.Design.LocksTint?.ToJson()
             })).ToJsonString());
             string stamp = Files.Digest(assets + cast + typeof(Figure).Module.ModuleVersionId.ToString("N"));

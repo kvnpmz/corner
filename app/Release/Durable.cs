@@ -119,7 +119,7 @@ public static class Durable
     /// Verify persisted files against their original paths and their actual blobs in the mapped source commit.
     public static JsonObject Verify(Context ctx,int n,JsonObject record,bool pre=false)
     {
-        Insist(record.I("schema") == 2,"historical delivery has no durable manifest, see history/README.md");
+        Insist(record.I("schema") == 2,"historical delivery has no durable manifest, see guides/history/README.md");
         string path = Ratchet.Local(Manifest(ctx,n));
         Insist(Files.Sha(path) == record.S("manifest_sha256"),"delivery manifest mismatch");
         var data = Ratchet.Read(path);

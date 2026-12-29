@@ -132,6 +132,29 @@ public class FigureTests
     }
 
     [Fact]
+    public void TheOwnersNewLetteringReplacesJustThisShirtAndHasItsOwnCacheKey()
+    {
+        using var fixture=new MixFixture();
+        Files.Write(fixture.FileName("checks.lua"),"""
+            return {cast={M={adapter="shirt",words="OTHER\nWORDS"}}}
+            """);
+        using var lua=new FilmLua(fixture.Folder,Path.Combine(MixFixture.Root,"house"));
+        var cast=Ensemble.Register(["M"],56,lua.Read("checks").Obj().O("cast"));
+        Assert.Equal("OTHER\nWORDS",cast["M"].Design.Words);
+        var plain=Figure.Create("M");
+        var a=Ensemble.Materials([plain]).Plain["Mfront"].Data;
+        var b=Ensemble.Materials([cast["M"]]).Plain["Mfront"].Data;
+        Assert.False(a.AsSpan().SequenceEqual(b));
+        Assert.Equal(Shirts.Artwork("M","OTHER\nWORDS").Data,b);
+        Assert.Equal(a,Ensemble.Materials([plain]).Plain["Mfront"].Data);
+        var moved=Figure.Create("M",adapter:"tux",fit:Data.Object(new { words="OTHER\nWORDS",print=new[] {.23,1.05} }));
+        Assert.Equal(b,Ensemble.Materials([moved]).Plain["jerseyM"].Data);
+        Assert.Throws<Failure>(()=>Figure.Create("M",adapter:"tux",fit:Data.Object(new {words="NO"})));
+        Assert.Throws<Failure>(()=>Figure.Create("V",adapter:"women",fit:Data.Object(new {words="NO"})));
+        Assert.Throws<Failure>(()=>Figure.Create("M",fit:Data.Object(new {words=" "})));
+    }
+
+    [Fact]
     public void PrintedShirtsAndEyesKeepTheOriginalByteColours()
     {
         static string Digest(RawMap map) => Convert.ToHexStringLower(SHA256.HashData(map.Data));
