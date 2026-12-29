@@ -1,6 +1,6 @@
 # How GIA compares
 
-**GIA made the four remakes and passed their checks.** Try [House Rules](masters/56-House-Rules.mp4) first. Corner is on the left. GIA is on the right and its sound plays first. The owner still decides whether anything should be released. The desktop collector, audit comparison, workshop, search and fresh film trial remain open.
+**GIA made the four remakes and passed their checks.** Try [House Rules](masters/56-House-Rules.mp4) first. Corner is on the left. GIA is on the right and its sound plays first. The owner still decides whether anything should be released. The desktop collection still needs its first signed-in run. The fresh film trial is next.
 
 ## How long it took
 
@@ -19,6 +19,10 @@ All 234 sound layers exceeded 0.999 correlation. The largest level difference wa
 ## Batches
 
 GIA read the same 56 films and answered the same 73 questions. With the clock held still, the two programs gave matching advice for all five dates. A separate test showed that advice against a rule you set stays off the writers’ pages. I used simulated chats for interrupted work, repairs and the review handoff. No outside service or browser was used.
+
+GIA and the old exporter rebuilt the same 25 files from the 18 saved downloads. Four old hand exports differed from both programs in the same ways. Every shared field agreed. The self-contained desktop command can read the saved days without a developer installation. It has not used your signed-in browser.
+
+The audit of Parts 42–46 matched all 1,080 fields, including 930 numbers. Search covers all 56 original films, 94,150 frames and 1,100 timed lines. Four frames per film matched independent decoding. A private workshop rehearsal of House Rules left the movie, checksum and verification record untouched on the second pass.
 
 ## Hearing the dialogue
 
