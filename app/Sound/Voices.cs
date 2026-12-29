@@ -63,18 +63,45 @@ public static partial class Voicebank
     }
 
     /// Preserve the original voice, delivery, alternate and revision cache identity.
-    public static string TakeKey(string voice, string text, string alt)
+    public static string TakeKey(string voice, string text, string alt) => TakeKey(voice,text,alt,MarvRevision);
+
+    static string TakeKey(string voice, string text, string alt, string revision)
     {
         List<string> key = [Parts.Voices[Speaker(voice)].Version, voice, text, alt];
-        if (voice == "marv") key.Add(MarvRevision);
+        if (voice == "marv") key.Add(revision);
         return Files.Digest("[" + string.Join(", ", key.Select(QuoteKey)) + "]");
     }
 
-    public static string TakePath(string voice, string text, string alt)
+    public static string TakePath(string voice, string text, string alt) => TakePath(voice,text,alt,MarvRevision);
+
+    static string TakePath(string voice, string text, string alt, string revision)
     {
         string slug = Slug().Replace(voice.ToLowerInvariant(),"-").Trim('-');
-        string prefix = voice == "marv" ? $"pocket-marv-{MarvRevision}-" : $"{Speaker(voice)}-{slug}-";
-        return $"library/vo/cache/{prefix}{TakeKey(voice,text,alt)[..24]}.wav";
+        string prefix = voice == "marv" ? $"pocket-marv-{revision}-" : $"{Speaker(voice)}-{slug}-";
+        return $"library/vo/cache/{prefix}{TakeKey(voice,text,alt,revision)[..24]}.wav";
+    }
+
+    /// A selected repair needs both the original recording and the edited one even after a fresh checkout.
+    internal static IEnumerable<string> RepairSources(Context ctx, JsonObject locked)
+    {
+        if (locked.Count == 0) yield break;
+        using var lua = new FilmLua(ctx.Film,ctx.House);
+        var voices = lua.Read("voices").Obj();
+        var lines = voices.O("lines");
+        foreach (var (key,(actor,caption)) in ScriptLines(File.ReadAllText(Files.Inside(ctx.Film,"script.md"))))
+        {
+            if (locked[key] is not JsonArray selection || lines[key] is not JsonObject row) continue;
+            int pick = row.I("pick",-1);
+            var reads = row.A("reads");
+            if (pick < 0 || pick >= reads.Count || reads[pick] is not JsonObject spec ||
+                !spec.ContainsKey("shorten") && spec.S("repair") == "") continue;
+            string path = selection[1].Str();
+            string lead = actor == "M" && path.StartsWith("library/vo/cache/pocket-jean-",StringComparison.Ordinal)
+                ? "jean" : Leads.GetValueOrDefault(actor,voices.O("voices").S(actor));
+            string revision = path.StartsWith("library/vo/cache/pocket-marv-deadpan-tone-v1-",StringComparison.Ordinal)
+                ? "deadpan-tone-v1" : MarvRevision;
+            yield return TakePath(spec.S("voice",lead),spec.S("delivery",caption),spec.S("tag",$"{key}-{pick}"),revision);
+        }
     }
 
     public sealed record Reading(JsonObject Row, JsonObject[] Variants);

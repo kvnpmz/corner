@@ -35,11 +35,12 @@ public static partial class Voicebank
         return stream.ToArray();
     }
 
-    static string Locate(Context ctx, string relative)
+    internal static string Locate(Context ctx, string relative)
     {
         var local = Files.Inside(ctx.Root, relative);
+        if (File.Exists(local)) return local;
         var old = Files.Inside(ctx.Settings.Text("paths.corner"), relative);
-        return !File.Exists(local) && File.Exists(old) ? old : local;
+        return File.Exists(old) ? old : local;
     }
 
     /// Validate new audio before making its name visible. A concurrent winner keeps its recording.

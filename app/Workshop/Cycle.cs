@@ -79,7 +79,8 @@ public static class Cycle
             saved["speech_trim"]="current";
             Files.Save(choices,saved);
         }
-        foreach (var (key,node) in Files.Load(approved).Obj())
+        var selections=Files.Load(approved).Obj();
+        foreach (var (key,node) in selections)
         {
             var lockRow=node.Arr();
             if (lockRow.Count!=3 || !lockRow[1].IsString() || !lockRow[2].IsString()) throw Failure.Refuse("Invalid take "+key);
@@ -97,11 +98,10 @@ public static class Cycle
             {
                 int pick=choice.Row.I("pick",-1);
                 if (pick<0 || pick>=choice.Variants.Length) throw Failure.Refuse("Choose a take for each line");
-                var voice=choice.Variants[pick];
-                string name=Voicebank.TakePath(voice.S("voice"),voice.S("delivery"),voice.S("tag"));
-                if (!File.Exists(copy.PathTo(name)) && File.Exists(ctx.PathTo(name))) Copy(ctx.PathTo(name),copy.PathTo(name));
             }
         }
+        foreach (string name in Voicebank.RepairSources(copy,selections))
+            if (!File.Exists(copy.PathTo(name))) Copy(Voicebank.Locate(ctx,name),copy.PathTo(name));
         Contracts.Provision(copy,n);
         Git(copy);
         return copy;

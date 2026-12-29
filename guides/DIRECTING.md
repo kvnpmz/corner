@@ -107,6 +107,8 @@ return {
 
 **Repair one take.** Give the read a `repair` name and provide `repair(id,name,raw)` in `checks.lua`. It gets a mono buffer at 48 kHz and returns a new one. Change the name whenever the work changes. Keep `shorten` and a custom repair separate. The older Part 25 turned a spoken line into a sung one this way.
 
+Keep both recordings when you shorten a pause or repair a take. The next preparation repeats the edit on the original and checks it against your choice. GIA includes both files among the [rebuild copies](MAINTENANCE.md#models-voices-and-textures). A new reading of the same words won’t recover the performance.
+
 **Updating Marv.** Hear the uncut read again before reusing old cuts and treatments. GIA records Marv’s approved dry voice directly. The treatment can speed up a slow reading by up to 7 percent. Apply it once. The current cache prefix is `pocket-marv-atlanta-clear-v1-`. Keep the old takes. Unchanged Gus readings can be reused. If “Gus” comes out like “guys”, try a period after it in the delivery. Keep the caption intact. After locking, check the cues, mouths and mix before rendering.
 
 **Try a line before claiming a film.** Work inside GIA. Choose unused scratch names and keep them separate from the take library.

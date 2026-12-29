@@ -71,6 +71,10 @@ The original reference shots were staged in a past production. `./gia reference 
 * Keep every recording. The same words can produce different takes. GIA reads earlier recordings in place and saves new ones under `library/vo/cache` here. Its checks identify the chosen bytes.
 * Keep separate local backups of the library, film media, masters, evidence, original archive and private metrics and numbers. Much of this material is outside Git.
 
+For a GIA film with a prepared cut, `out/direction.json` lists the inputs. For each recording named there, look up its full fingerprint under `inputs`. A file kept in the film’s `input-store` lives at `out/checks/direction-inputs/FINGERPRINT`. This includes the uncut source of a chosen reading with a shortened pause or a repair. Several edits can share one source. The list of final choices in `out/approved.json` alone won’t tell you which originals you need.
+
+To check a restoration, work on a private copy of the matching source commit, with its own settings, locks and cache. Restore missing files to their named paths inside that copy from a verified backup. Keep every different file and investigate it. Check the SHA-256 of each recording against the list. Run `./gia direct N check` before rebuilding. Never replace an old take by asking for the words again.
+
 ## Rebuilding an old film
 
 A remake is for study only. Keep the release unchanged. The old films can all be searched. Only a film translated to GIA can be built here. The four complete translations are 31, 47, 53 and 56. The older history and its record of what is missing are in `/workspace/corner/history/README.md`.

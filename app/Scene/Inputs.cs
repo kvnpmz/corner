@@ -38,16 +38,17 @@ public static partial class Inputs
             paths[Path.GetRelativePath(ctx.Home,path)] = path;
         if (paths.TryGetValue("out/approved.json",out var locked))
         {
-            foreach (var (line,selection) in Files.Load(locked).Obj())
+            var selections = Files.Load(locked).Obj();
+            foreach (var (line,selection) in selections)
             {
                 var row = selection.Arr();
                 Require(row.Count == 3 && row[1].IsString(),line,"restore the [take,path,sha256] lock");
                 string name = row[1].Str();
                 Require(Path.GetDirectoryName(name) == "library/vo/cache" && Path.GetExtension(name) == ".wav",
                     line,"use a recording from the take library");
-                var own = Files.Inside(ctx.Root,name);
-                paths[name] = File.Exists(own) ? own : Files.Inside(ctx.Settings.Text("paths.corner"),name);
+                paths[name] = Voicebank.Locate(ctx,name);
             }
+            foreach (string original in Voicebank.RepairSources(ctx,selections)) paths[original] = Voicebank.Locate(ctx,original);
         }
         foreach (string key in VideoCheck.Dependencies(ctx).Keys())
         {
