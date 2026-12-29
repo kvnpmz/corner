@@ -63,8 +63,7 @@ class VoiceToolTest(unittest.TestCase):
 
     def test_versions(self):
         expected = {"pocket-tts/say": "pocket-tts 3.3.0", "phonon/say": "ptts 0.9.0",
-                    "nano/hear": "cohere-transcribe-2.0-nano q8_0, transcribe.cpp 0.6.0",
-                    "parakeet/hear": "parakeet v0.12.0 tdt-0.6b-v3 int8"}
+                    "nano/hear": "cohere-transcribe-2.0-nano q8_0, transcribe.cpp 0.6.0"}
         for tool, version in expected.items():
             result = run(TOOLS / tool, "--version")
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -79,20 +78,17 @@ class VoiceToolTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertGreater(out.stat().st_size, 20000)
                 files.append(out)
-            for tool in ("nano", "parakeet"):
-                result = run(TOOLS / tool / "hear", *files)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                heard = [json.loads(line) for line in result.stdout.splitlines()]
-                self.assertEqual([h["file"] for h in heard], [str(f) for f in files])
-                for h, (_, _, text) in zip(heard, LINES):
-                    self.assertEqual(words(h["text"]), words(text))
-                    if tool == "nano":
-                        self.assertEqual(result.stderr, "")
-                        self.assertEqual(" ".join(word for word, _ in h["words"]), h["text"])
-                        times = [at for _, at in h["words"]]
-                        self.assertEqual(times, sorted(set(times)))
-                        with wave.open(h["file"], "rb") as w:
-                            self.assertTrue(0 <= times[0] < times[-1] < w.getnframes() / w.getframerate())
+            result = run(TOOLS / "nano/hear", *files)
+            self.assertEqual((result.returncode, result.stderr), (0, ""))
+            heard = [json.loads(line) for line in result.stdout.splitlines()]
+            self.assertEqual([h["file"] for h in heard], [str(f) for f in files])
+            for h, (_, _, text) in zip(heard, LINES):
+                self.assertEqual(words(h["text"]), words(text))
+                self.assertEqual(" ".join(word for word, _ in h["words"]), h["text"])
+                times = [at for _, at in h["words"]]
+                self.assertEqual(times, sorted(set(times)))
+                with wave.open(h["file"], "rb") as w:
+                    self.assertTrue(0 <= times[0] < times[-1] < w.getnframes() / w.getframerate())
 
     def test_nano_never_moves_to_the_processor_by_itself(self):
         software = [str(p) for p in Path("/usr/share/vulkan/icd.d").glob("lvp_icd*.json")]
@@ -112,9 +108,8 @@ class VoiceToolTest(unittest.TestCase):
             self.assertNotEqual(run(TOOLS / "pocket-tts/say", "cosette", "Hello.", out).returncode, 0)
             self.assertNotEqual(run(TOOLS / "phonon/say", "Nobody", "Hello.", out).returncode, 0)
             self.assertFalse(out.exists())
-            for tool in ("nano", "parakeet"):
-                self.assertEqual(run(TOOLS / tool / "hear", out).returncode, 2)
-                self.assertEqual(run(TOOLS / tool / "hear").returncode, 2)
+            self.assertEqual(run(TOOLS / "nano/hear", out).returncode, 2)
+            self.assertEqual(run(TOOLS / "nano/hear").returncode, 2)
 
 
 class EngineVoiceTest(unittest.TestCase):

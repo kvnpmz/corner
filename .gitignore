@@ -43,9 +43,6 @@ vidkit/projects/*/stills/
 /tools/phonon/model/
 /tools/nano/vendor/
 /tools/nano/model/
-/tools/parakeet/parakeet
-/tools/parakeet/onnxruntime-linux-x64-1.25.1/
-/tools/parakeet/models/
 
 # locally installed tools/skills: never commit
 /tools/llmfit/llmfit
