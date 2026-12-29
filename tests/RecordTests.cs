@@ -30,6 +30,34 @@ public sealed class RecordTests
     }
 
     [Fact]
+    public void DifferentTakeNamesCanHaveTheSameAudioAndNeedOnlyOneHearing()
+    {
+        using var film=new AuditionFilm();
+        film.Voices.O("lines").O("greeting").A("reads").Add("Hello, there.");
+        film.Write();
+        string[] reads=["Hello ... there.","Hello there.","Hello, there."];
+        for (int i=0;i<reads.Length;i++)
+        {
+            string path=film.Context.PathTo(Voicebank.TakePath("marv",reads[i],"greeting-"+i));
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            Wave.WriteMono(path,AuditionFilm.Pause(i==1 ? 210 : 180));
+        }
+        var session=film.Audition();
+        Assert.Equal(0,film.Recorded);
+        Assert.Equal(3,session.Measured);
+        Assert.Equal(2,session.Asked);
+        Assert.Equal(2,film.Calls);
+        var takes=Data.Object(Voicebank.Inspect(film.Context,"greeting",false).Data).O("takes").A("greeting").Select(Data.Obj).ToArray();
+        Assert.Equal(3,takes.Length);
+        Assert.Equal(3,takes.Select(row=>row.S("clip")).Distinct().Count());
+        Assert.Equal(64,takes[0].S("sha256").Length);
+        Assert.Equal(takes[0].S("sha256"),takes[2].S("sha256"));
+        Assert.NotEqual(takes[0].S("sha256"),takes[1].S("sha256"));
+        Assert.Equal(3,film.Audition().Reused);
+        Assert.Equal(2,film.Calls);
+    }
+
+    [Fact]
     public void RestoreTheSavedClockWithoutReplacingAnyAuthoredTranslationOrApproval()
     {
         using var p=new PlanningProject(31);

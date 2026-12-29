@@ -101,6 +101,8 @@ return {
 
 `./gia direct N takes` lists length and level. An asterisk means the listener heard different words. `./gia direct N take minutes` gives pitch, transcript, pauses, word starts and listening clips. Starts can come from the listener or an estimate based on pauses and syllables. Frames within a take count from the trimmed recording. The clips in `out/checks/night/` include a fifth of a second of silence at each end.
 
+Two readings with different tags can come back with exactly the same sound. If they seem alike, compare their `sha256` values in `./gia direct N take minutes --json`. Matching values mean the recording is identical. If you still need another reading, add an alternative with different phrasing or punctuation and keep the earlier takes.
+
 `./gia direct N takes --timing` places the current picks before locking. On this list an asterisk means take zero is standing in. Both commands leave your choices and recordings alone. After you pick through a given line, look for its **film frames**. A sound can start partway through a picture. Simply adding a word’s take frame to the first picture of the line can be off by a frame. Tie an important action to the word and listen.
 
 **Shorten a pause.** Find a quiet stretch in the reported pause. Add a new entry such as `{tag="threat-0",delivery="Same words as the original read.",shorten={28,68}}`. Copy the actual tag and delivery of the take you want to shorten. The default tag is `ID-index`. This removes take frames 28 to 67 with short fades. Audible cuts are refused. Run voices again, compare, choose and lock. The older rest edits table uses 10 ms units.
