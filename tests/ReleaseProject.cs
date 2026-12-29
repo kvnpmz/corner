@@ -61,13 +61,14 @@ internal sealed class ReleaseProject : IDisposable
         Files.Write(Path.Combine(ctx.Out,"candidate.srt"),"A lease\n");
     }
 
-    public Context Ready(int n,Action<Context>? setup=null)
+    public Context Ready(int n,Action<Context>? setup=null,byte[]? movie=null)
     {
         var ctx = Start(n);
         setup?.Invoke(ctx);
         Prepare.Record(ctx,n,() => Conform(ctx),_ => {});
         string path = Path.Combine(ctx.Out,"candidate.mp4");
-        Files.Write(path,"candidate"+n);
+        if (movie==null) Files.Write(path,"candidate"+n);
+        else File.WriteAllBytes(path,movie);
         string sha = Files.Sha(path),name = Path.GetRelativePath(Root,path);
         Files.Write(Path.Combine(ctx.Out,"candidate.sha256"),sha+"  "+name+"\n");
         var (checks,render) = RatchetTests.Sample();

@@ -9,7 +9,7 @@ public static class Help
     static string Usage(string name) => "usage: gia "+name+" "+(name switch
     {
         "help"=>"[COMMAND | WORDS ...]",
-        "batch"=>"COMMAND [OPTIONS]",
+        "batch" or "index"=>"COMMAND [OPTIONS]",
         "build"=>"N STEP [--until STEP]"+Wait,
         "convert"=>"N [--records]",
         "check"=>"N [--deep] [--replay]"+Wait,

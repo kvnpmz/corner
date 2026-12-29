@@ -109,13 +109,10 @@ public static class Reference
         throw Failure.Usage("no matching film card, try fewer words or gia help WORDS");
     }
 
-    private static Result Frames(Context ctx,Arguments args)
+    internal static (string Layout,string Sha) Verified(Context ctx,int n,string path)
     {
-        if (args.Count != 3 || !Regex.IsMatch(args[1],@"^[1-9]\d*\z")) throw Failure.Usage("Use gia reference frames PART FRAME,FRAME");
-        int n = ctx.Select(args[1]);
-        string path = Contracts.Master(ctx,n);
         if (!Files.Regular(path)) throw Failure.Refuse("Missing "+Path.GetFileName(path));
-        string layout = Contracts.Released(ctx,n);
+        string layout = Contracts.ReleaseLayout(ctx,n,path);
         string sha = Files.Sha(path);
         if (layout is Contracts.Current or "directed-v1")
         {
@@ -127,6 +124,15 @@ public static class Reference
                 verified.S("status") != "ok" || approved.S("approved_sha256") != sha || verified.S("master_sha256") != sha)
                 throw Failure.Refuse($"Part {n} does not match its approval");
         }
+        return (layout,sha);
+    }
+
+    internal static Result Frames(Context ctx,Arguments args,string? choice=null)
+    {
+        if (args.Count != 3 || !Regex.IsMatch(args[1],@"^[1-9]\d*\z")) throw Failure.Usage("Use gia reference frames PART FRAME,FRAME");
+        int n = ctx.Select(args[1]);
+        string path = choice ?? Contracts.Master(ctx,n);
+        var (_,sha) = Verified(ctx,n,path);
         if (!Regex.IsMatch(args[2],@"^\d+(,\d+)*\z")) throw Failure.Usage("Choose comma-separated frame numbers");
         var frames = args[2].Split(',').Select(s => int.TryParse(s,out int frame) ? frame :
             throw Failure.Usage("Choose valid frame numbers")).Distinct().Order().ToArray();

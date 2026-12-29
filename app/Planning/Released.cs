@@ -19,12 +19,20 @@ public static partial class Contracts
         return local;
     }
 
+    internal static string Original(Context ctx,int n)
+    {
+        var top=ctx.Settings.Text("paths.corner");
+        if (n is <1 or >56 || top.Length==0) throw Failure.Refuse($"No earlier series for Part {n}");
+        return Files.Inside(top,"films",$"part{n}.mp4");
+    }
+
     /// Verify the release contract or the pinned measurements of an older film.
-    public static string Released(Context ctx,int n)
+    public static string Released(Context ctx,int n) => ReleaseLayout(ctx,n,Master(ctx,n));
+
+    internal static string ReleaseLayout(Context ctx,int n,string film)
     {
         try
         {
-            var film = Master(ctx,n);
             bool original = film != ctx.PathTo("masters",$"part{n}.mp4");
             string folder = Path.GetDirectoryName(film)!;
             string checks = Files.Inside(folder,$"part{n}.checks.json");

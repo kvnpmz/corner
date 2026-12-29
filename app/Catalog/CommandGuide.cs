@@ -45,6 +45,18 @@ public static class CommandGuide
             "Give the path to a local text file. The film must already have a production log.")
     ];
 
+    static readonly Entry[] Index =
+    [
+        new("status","Count the films, shots and spoken lines in the index"),
+        new("refill","Rebuild the film search index and the private tables from saved files",
+            "Checks the released masters and the saved video numbers. It works offline."),
+        new("find WORDS ... [--episode N] [--local]","Find words in dialogue, shot descriptions, cards and scripts"),
+        new("film N [--local]","Read the film card and locate the original files",
+            "Use --json for the script, shots and timed lines. Use --local for a GIA release with the same number."),
+        new("frames N FRAMES [--local]","See verified frames from a released film",
+            "Give up to sixteen frame numbers, starting at zero and separated by commas.")
+    ];
+
     static readonly Entry[] Numbers =
     [
         new("daily","Fill missing channels for today on the signed-in desktop",
@@ -60,6 +72,7 @@ public static class CommandGuide
     static Entry[]? Entries(string name) => name switch
     {
         "batch" => Batch,
+        "index" => Index,
         "numbers" => Numbers,
         _ => null
     };
