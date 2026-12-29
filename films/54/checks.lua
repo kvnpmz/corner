@@ -249,12 +249,19 @@ function checks.constraints(play,c)
         local at,r=car.fabric(f)
         local tuck=linen.folds(f,at,r)
         local best,x,y=1
+        local function sample(a)
+            local b=onSurface(a)
+            local delta=dot(a-b,a-b)
+            if delta<best then best,x,y=delta,a,b end
+        end
         for k=0,11 do
             for i=0,16 do
-                local a=tuck(i/16-.5,math.pi*(k-5)/10,1-k/11)
-                local b=onSurface(a)
-                local delta=dot(a-b,a-b)
-                if delta<best then best,x,y=delta,a,b end
+                sample(tuck(i/16-.5,math.pi*(k-5)/10,1-k/11))
+            end
+        end
+        for row=1,11 do
+            for side=0,15 do
+                sample(at+r*linen.padding(row,side))
             end
         end
         return x,y

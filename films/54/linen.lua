@@ -84,9 +84,21 @@ function l.folds(f,at,r)
     return tuck,width
 end
 
+local core={}
+for j=0,10 do
+    local a=math.pi*(j/10-.5)
+    core[#core+1]={.032*sin(a),.058*cos(a),.022*cos(a)}
+end
+
+function l.padding(row,side)
+    local b=side*math.pi/8
+    local height,x,z=table.unpack(core[row])
+    return vec(x*cos(b),height,z*sin(b))
+end
+
 function l.wipe(m,f,at,r,grip)
     m:at(at,r,function(m)
-        m:ball({0,0,0},{.058,.032,.022},milk,"cloth",16,.76)
+        m:lathe({0,0,0},core,milk,"cloth",16,.76)
     end)
     m:at(grip,r,function(m)
         m:ball({.008,.012,-.012},{.028,.017,.022},milk,"cloth",14,.72)
