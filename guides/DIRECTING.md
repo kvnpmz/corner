@@ -180,10 +180,12 @@ The film’s end gives the total frame count. Run `./gia direct N check` after c
 **Sample file** `checks.lua`
 
 ```lua
-return {
+local checks={
     cast={M="shirt",G="shirt",D={adapter="women",seed=1806}},
     hidden={reply="Gus watches Marv finish the question outside the frame."}
 }
+
+return checks
 ```
 
 **Cameras.** Give seven numbers. The first three place the eye in metres, the next three say where it looks and the last gives the vertical angle of view in degrees. A smaller angle is a longer lens. Give `from` and `to` for a move and `curve="linear"` for a steady one. Add `at="word.minutes.4",over=24` to hold until the word and land 24 frames later. You can give the arrival with `["until"]` and either `at` or `over`. Both ends stay in the shot. The first and last pictures are the defaults. For a custom lens, put `close="lua"` under `cameras` and return `eye,aim,angle` from `scene.camera(f,shot)`.
@@ -559,13 +561,16 @@ The automatic checks cover decoding, loudness, sync, subtitles, eyes and mouths 
 
 The eye check covers shots with one visible person and shots named in `principal`. Keep the mouth in the picture while someone visible is speaking. The standard landmarks are the eye centre, sight ray, two eyes, mouth, jaw opening and blink, named `centre`, `ray`, `eyes`, `mouth`, `talk` and `blink`.
 
-**During the story.** `play.N` is the total number of frames. `play.B` is the edit. `play.beats` gives the resolved actions. `play.events` and `play.shots` give lines and shots in order. Ask for `play.shot(f)`, `play.lens(f)`, `play.row(key,f)` or `play.pose(key,f)`. For instance, to protect a pause, put this before `return checks`.
+**During the story.** `play.N` is the total number of frames. `play.B` is the edit. `play.beats` gives the resolved actions. `play.events` and `play.shots` give lines and shots in order. Ask for `play.shot(f)`, `play.lens(f)`, `play.row(key,f)` or `play.pose(key,f)`. To protect the pause in Late Bus, put this before `return checks` in `checks.lua`. A named test should return a line saying what passed. Without it, GIA warns that the test gave no account of its work.
 
 ```lua
 function checks.test_wait(play)
     local a,b = play.events[1],play.events[2]
     assert(b.start-a["end"]>=30,"Leave at least a second before Gus answers")
-    assert(play.shot(b.start).id=="home","Come back to both men for the answer")
+    local shot,seen = play.shot(b.start),{}
+    for _,name in ipairs(shot.visible) do seen[name]=true end
+    assert(shot.id=="home" and seen.M and seen.G,"Come back to both men for the answer")
+    return "PASS Gus answers after "..(b.start-a["end"]).." frames, with both men in the shot"
 end
 ```
 

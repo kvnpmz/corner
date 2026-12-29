@@ -197,6 +197,25 @@ public sealed partial class GuideCommands
         Assert.Empty(Worth.Missing(ctx,26,facts[Worth.Label]));
         string final=Card.Final(ctx,sample["card.md"],26,Card.Generated.ToDictionary(k=>k,k=>"a fact"));
         Assert.Contains(Card.Heading(ctx,26,"Late Bus"),final);
+        string wait=Snippets("DIRECTING","Extra checks").Single(block=>block.Contains("function checks.test_wait"));
+        Files.Write(Files.Inside(ctx.Film,"checks.lua"),sample["checks.lua"].Replace("return checks",wait+"\nreturn checks",StringComparison.Ordinal));
+        using (var paused=new Play(ctx,show))
+        {
+            Assert.Equal("PASS Gus answers after 1345 frames, with both men in the shot",paused.Staging.Test("test_wait"));
+            var earlier=show.Plan.Events[0].Obj();
+            var answer=show.Plan.Events[1].Obj();
+            int atFirst=answer.I("start");
+            answer["start"]=earlier.I("end")+29;
+            Assert.Contains("Leave at least a second",Assert.Throws<Failure>(()=>paused.Staging.Test("test_wait")).Message);
+            answer["start"]=earlier.I("end")+30;
+            Assert.Contains("Come back to both men",Assert.Throws<Failure>(()=>paused.Staging.Test("test_wait")).Message);
+            answer["start"]=atFirst;
+            var visible=show.Plan.Board.A("shots")[2].Obj().A("visible");
+            visible.RemoveAt(0);
+            using var solo=new Play(ctx,show);
+            Assert.Contains("Come back to both men",Assert.Throws<Failure>(()=>solo.Staging.Test("test_wait")).Message);
+            visible.Insert(0,JsonValue.Create("M"));
+        }
         Directory.CreateDirectory(p.Local("audio"));
         Wave.WriteFloat(p.Local("audio/foley.wav"),creak);
         Files.Write(Files.Inside(ctx.Film,"checks.lua"),Snippets("Scenes","Rules of your own")[0]);
