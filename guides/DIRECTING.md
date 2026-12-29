@@ -275,6 +275,8 @@ A phone that fits at the ear can pass through the cuff when the actor lowers it 
 
 **Turning with something in hand.** A look moves the shoulder too. After changing `whole` to `turn` to show more of a face, check where the hand lands. In one test the wrist fell 33 mm short of a phone. Bringing the phone 5 cm closer worked. So did keeping `whole` and moving the camera to see the face.
 
+**Looking up.** When a seated man looks up at a standing one, the pupils can disappear under his lids. The gaze check can still be right. Inspect the first frame and the held look from the film camera. Try giving more of the turn to the head with a larger `share` and a smaller `free`. Check that the pupils are visible and the gaze still lands.
+
 **Shirt and trousers.** Watch the waist on the side that folds when someone leans over. A strong turn of the shoulders while the hips stay put can bring a triangle of trousers through the shirt. Check the frame of the deepest lean and the edges of the picture during the move. Try a smaller twist or turn the whole person. Recheck feet, face and reach after a change.
 
 **Someone walked behind you.** A look at another person remembers the direction they went around you, even in an earlier shot. If your actor turns the long way or the check reports a very large miss, look back at that walk. Once the other person has stopped, use `./gia direct N where 225` with a frame in the new shot. Try the final position of their eyes as a fixed point, for example `to={.793,1.709,1}`. Check the miss and the picture again. Use a moving target if the eyes must follow someone still walking.
@@ -479,6 +481,8 @@ Measure after `./gia build N prep`. The finished mix must land between −16.5 a
 `review` looks at the review movie. For the early cut, add `--movie films/N/out/work/early/night/workprint.mp4`. A preview also writes a contact sheet and a motion report beside its movie.
 
 The early cut is 360 pixels wide, without smoothing. Judge story, timing, staging and sound on it. Judge faces, hands, small props and anything the audience must read at full size.
+
+Watch a pass with the sound off. At each change of speaker, see whose mouth is moving when the new subtitle appears. If a reaction shot gives the answer to the wrong person, try letting us see the speaker start the line before you cut away.
 
 If `large_changes` names a frame inside a shot, look at the frame before it too. The moving thing may be steady in the centre while a patterned tablecloth races underneath it. Try tracking less and letting the thing travel through the shot. A bright sleeve filling a dark close-up can do the same. Give the movement more frames or try a wider view. Check at both sizes.
 
