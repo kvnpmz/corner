@@ -120,6 +120,47 @@ public sealed partial class GuideCommands
         Assert.Empty(apart.A("problems"));
     }
 
+    [Fact]
+    public void APhoneIsAlreadyInThePocketWhenTheMovePeaks()
+    {
+        string condition="if f<when(\"cue.away.peak\") then";
+        Assert.Contains(condition,Read("guides/DIRECTING.md"));
+        using var film=new ClearanceFilm();
+        var scene=BusinessFilm.Scene("""{"phone":{"at":[0.18,1.37,0.36]}}""");
+        scene["actions"]=JsonNode.Parse("""
+            [["away","phone","move",60,{"to":"M.pocket.L","over":7}]]
+            """);
+        string set="""
+            return {props={phone=function(m,f) m:box(O,{.08,.15,.018},"ffffff") end}}
+            """;
+        string checks=$$"""
+            local d=require("house.drawing")
+            local checks={}
+            function checks.crossings(f,people)
+                {{condition}}
+                    local wall=d.shape(function(m) m:box({2,0,0},{.1,1,1},"ffffff") end)
+                    return { {"wall",wall,"phone",d.prop_shape("phone",f),0} }
+                end
+                return {}
+            end
+            return checks
+            """;
+        int[] frames=[52,53,59,60,61];
+        using (var play=film.Open(scene,set,checks))
+        {
+            Assert.Equal([true,true,true,false,false],frames.Select(f=>play.Crew.Shown("phone",f)));
+            var (report,_)=Clearance.Survey(play,frames);
+            Assert.Empty(MeshChecks.Findings(report));
+            var pair=Assert.Single(report.A("declared").Select(Data.Obj),p=>p.S("first")=="wall");
+            Assert.True(JsonNode.DeepEquals(pair["on"],JsonNode.Parse("[[52,53],[59,59]]")));
+        }
+        using var late=film.Open(scene,set,checks.Replace("f<when","f<=when"));
+        var (wrong,_)=Clearance.Survey(late,frames);
+        var failure=Assert.Single(MeshChecks.Findings(wrong));
+        Assert.Contains("frame 60",failure);
+        Assert.Contains("declared mesh phone is empty",failure);
+    }
+
     [Theory]
     [InlineData(30,-20,122.6,61)]
     [InlineData(30,20,73.0,70)]

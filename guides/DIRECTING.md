@@ -592,6 +592,8 @@ Write out the name as above if you want to see `test_wait` on its own in `./gia 
 
 **Contact.** In `crossings`, `order` lists visible actors. `people[key]` has `pose`, `mesh` and `shapes`. Use `d.hand_shapes(key)` for both hands by side, `d.shape(function(m) ... end)` for a piece you draw or `d.prop_shape(name,f)` for a prop if it is shown. Here `d` is `require("house.drawing")`. `m:snapshot("shirt")` in `set.details` saves the body as drawn up to that point in `people[key].shapes.shirt`. If a hand holds an object, measure it with a small grip depth. A missing pair can never warn you.
 
+**Putting a prop away.** If the move called `away` ends in `M.pocket.L`, GIA draws the phone through the frame before `cue.away.peak`. At the peak it's already in the pocket. In `crossings`, put the pair inside `if f<when("cue.away.peak") then` and close it with `end`. This assumes the phone is out from the start and stays in the pocket afterwards. Also check the set and whether the person carrying it is in the shot. Calling `d.prop_shape` for a hidden phone gives you an empty shape. A declared pair with an empty shape fails.
+
 If Marv pats Gus on the shoulder, his fingers can land neatly on the shirt while his sleeve cuts into it. Check the hand on its own and the two bodies together. In `checks.lua`, put this before `return checks`. If you already have a `crossings` function, add these pairs to its list.
 
 ```lua
