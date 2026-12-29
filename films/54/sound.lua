@@ -7,7 +7,7 @@ local quiet={
 
 function mix.levels(e)
     local intimate=quiet[e.id]
-    return {db=intimate and -18.3 or -16.6,pan=e.actor=="G" and .048 or -.048,fade=.002}
+    return {db=intimate and -18.3 or -16.6,pan=e.speaker=="G" and .048 or -.048,fade=.002}
 end
 
 local function china(s,at,frequency,db,pan,decay)

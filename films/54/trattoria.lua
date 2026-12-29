@@ -76,6 +76,11 @@ function t.glass(m)
     end)
 end
 
+function t.twirl(f)
+    local clink=ease(f,579,588)-ease(f,618,630)
+    return 185*sin(math.min(f,665)*.126)*(1-clink)*(1-ease(f,717,740))
+end
+
 function t.fork(m)
     m:part("silverFork",function(m)
         m:tube({{0,0,0},{0,.015,0},{0,.056,0},{0,.126,-.008},{0,.143,-.015}},{.007,.008,.004,.003,.006},"b19c83","grain",8)

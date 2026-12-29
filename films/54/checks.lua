@@ -1,8 +1,14 @@
-return {
+local d=require("house.drawing")
+local checks={
     floor=function(who,f,info)
         if f>=1562 then return info.car end
         return 0
     end,
+    principal={reading="G",secret="G",proof="M",readagain="G",passing="G",honored="G",credit="M",service="G",toast="M",blessing="B"},
+    silence={{"music",0,"moment.click"},{"dialogue","line.family.end"}},
+    audible={{"music","moment.click"}},
+    sights={{"M","G",{15,66},5},{"G","black",{16,68},7},{"M","white",{901,928},7},{"M","G",{1184},9},{"G","M",{1184},8}},
+    match={66,454,600,744,849,1092,1106,1353,1372,1425,1451,1480,1534,1637,1692,1720,1793},
     hidden={
         clink="Close on the fork and glass.",
         release="Close on the grip. The barrel stays in frame.",
@@ -18,3 +24,85 @@ return {
         "H",{adapter="formal",seed=5404,tie=false,locks_tint={.7,.76,.85}},"S",{adapter="formal",seed=5406,tie=false,locks_tint={1.32,1.5,1.47}},"D",{adapter="formal",seed=5408,tie=false,locks_tint={.55,.6,.6}}
     }
 }
+
+function checks.crossings(f,people)
+    local pairs={}
+    if people.M and people.G then
+        local shoulder=f>=1433 and f<1519
+        pairs[#pairs+1]={"Marv",people.M.mesh,"Gus",people.G.mesh,shoulder and .004 or 0}
+        if shoulder then
+            pairs[#pairs+1]={"Marv's hand",d.hand_shapes("M").L,"Gus",people.G.mesh,.004}
+        end
+    end
+    if people.B and people.G then
+        pairs[#pairs+1]={"Boss",people.B.mesh,"Gus",people.G.mesh,0}
+    end
+    return pairs
+end
+
+local function palm(play,who,side,f)
+    local p=play.pose(who,f)
+    return d.drawn(p,side,mix(p.P["wrist."..side],p.P["finger3-1."..side],.6))
+end
+
+function checks.test_story(play)
+    local first,last=play.events[1],play.events[#play.events]
+    assert(first.start==0 and first.id=="owner","Start with Gus naming the owner")
+    assert(when("word.cardio.gooning")<120,"Get to gooning in four seconds")
+    assert(last.id=="family" and last.speaker=="M","Marv must rhyme last")
+    assert(last["end"]<when("moment.brass"),"Wait for means before the door")
+    assert(when("word.toast.goons")+18<=when("word.toast.cleans"),"Give him time for two separate gestures")
+    assert(play.shot(when("line.please.end")+8).id=="decide","Give Marv a silent moment to make up his mind")
+    assert(play.N>=1500 and play.N<=1800,"Keep the film between fifty and sixty seconds")
+end
+
+function checks.constraints(play,c)
+    local function sync(id,frame,layer,level)
+        c.foley(id,frame,function()
+            return play.onset(layer,level,(frame-1)*1600,(frame+1)*1600)
+        end,{tolerance_samples=400})
+    end
+    sync("ping",when("moment.ping"),"foley",.006)
+    sync("latch",when("moment.brass"),"foley",.006)
+    sync("door",when("moment.shut"),"foley",.006)
+    sync("radio",when("moment.click"),"music",.001)
+    local ping=when("moment.ping")
+    c.contact("rim",{ping,ping+1},function(f)
+        local a,r=prop_at("fork",f)
+        local tine=vec(0,-.035,0)+ry(require("trattoria").twirl(f))*vec(-.009,.181,-.008)
+        local tip=a+r*tine
+        local centre=vec(.151,.903,2.341)
+        return tip,centre+norm(vec(tip[1]-centre[1],0,tip[3]-centre[3]))*.0325
+    end,{tolerance=.001})
+    local function reads(actor,side,name)
+        return function(f)
+            return d.grip(play.pose(actor,f),side),(prop_at(name,f))
+        end
+    end
+    c.contact("black",{0,742},reads("G","R","black"),{tolerance=.012})
+    c.contact("white",{872,1106},reads("M","L","white"),{tolerance=.012})
+    c.contact("gift",{1425,1546},reads("G","L","white"),{tolerance=.024})
+    c.contact("still",{0,1562},function(f)
+        local a,r=prop_at("steel",f)
+        return a+r*vec(.126,0,-.037),vec(.31,.777,2.488)+ry(7)*vec(.126,0,-.037)
+    end,{tolerance=.0001,every=true})
+    c.contact("grip",{799,when("line.ceiling.end")},function(f)
+        return palm(play,"B","R",f),(spot("steel.handle",f))
+    end,{tolerance=.045})
+    c.clearance("release",{1104,1107},function(f)
+        return palm(play,"B","R",f)[2]-spot("steel.handle",f)[2]
+    end,{minimum=.09,every=true})
+    local live=when("moment.click")
+    c.contact("station",{live,live+4},function(f)
+        return d.grip(play.pose("M",f),"L",{2}),vec(-.088,.744,.407)
+    end,{tolerance=.003,every=true})
+    local function heart(who)
+        return function(f)
+            return palm(play,who,"R",f),(spot(who..".chest.L",f))
+        end
+    end
+    c.contact("cleans",{when("word.toast.cleans"),1519},heart("M"),{tolerance=.036})
+    c.contact("blessing",{1531,1546},heart("B"),{tolerance=.036})
+end
+
+return checks

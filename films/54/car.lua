@@ -22,7 +22,7 @@ end
 local function cloth(f)
     if f<1622 then
         local x,y,z=keys(f,{
-            {1588,.351,.734,.041},{1598,.274,.709,.049},{1615,.203,.82,.138},{1622,.223,.925,.255}
+            {1588,.351,.734,.041},{1598,.274,.709,.049},{1615,.203,.82,.138},{1622,.221,.995,.255}
         })
         return vec(x,y,z)
     end
@@ -32,7 +32,7 @@ local function cloth(f)
         return hub+tilt*vec(.17*cos(r),.17*sin(r),-.041-lift)
     end
     local x,y,z=keys(f,{
-        {1668,.397,.973,.243},{1677,.183,.767,.175},{1697,.098,.718,.186},{1705,.036,.748,.304},
+        {1668,.397,1.094,.242},{1677,.183,.767,.175},{1697,.098,.718,.186},{1705,.036,.748,.304},
         {1715,-.077,.765,.38},{1721,-.105,.728,.379},{1726,-.079,.746,.38},{1736,.062,.689,.279},{1741,.163,.62,.074}
     })
     return vec(x,y,z)
@@ -40,11 +40,11 @@ end
 
 local function driver(p,f)
     local arms={}
-    if f<1671 then
+    if f<1669 then
         local at,r=white(f)
         local pick=at+r*vec(.034,-.135,.045)
         local u=ease(f,1611,1645)
-        local v=ease(f,1654,1671)
+        local v=ease(f,1652,1669)
         local place=mix(mix(pick,vec(.558,.712,.076),u),p.P["wrist.L"],v)
         local hand=mix(mix(r*vec(-.39,.92,0),vec(0,.66,.55),u),vec(0,.29,1),v)
         local palm=mix(mix(r*vec(0,0,-1),vec(-1,0,-.15),u),vec(-.98,-.21,-.08),v)
@@ -92,16 +92,13 @@ function car.detail(key,m,p,f)
 end
 
 function car.moving(m,f)
+    local phone,turn=white(f)
     if f<1615 then
-        local at,r=white(f)
-        m:at(at,r,function(m)
-            o.phone(m,true)
-            if f<1596 then linen.bundle(m,1432) end
-        end)
+        m:at(phone,turn,function(m) o.phone(m,true) end)
     end
-    if f>=1596 and f<1742 then
-        local at=cloth(f)
-        m:at(at,rz(-8+13*sin(f*.11))*ry(180*(1-ease(f,1615,1618))),function(m) linen.wipe(m,.014*sin(f*.16)) end)
+    if f<1742 then
+        local r=rz(-8+13*sin(f*.11))*ry(180+69*ease(f,1606,1621)+83*ease(f,1616,1630)+28*ease(f,1630,1648))
+        linen.wipe(m,f,cloth(f),r,phone,turn)
     end
     if f>=1692 then
         m:box({0,.746,.417},{.122,.036,.003},"eabe53","grain",1,-1)

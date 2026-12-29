@@ -9,8 +9,13 @@ int episode(int id, inout vec3 c, vec3 n, vec3 v, vec3 loc) {
         vec2 p = vec2(pos.x + pos.y*abs(n.x), pos.z + pos.y*abs(n.z));
         p += .0005*vec2(sin(31.*p.y), cos(33.*p.x));
         vec2 weft = vec2(weaveAt(p.x*8.), weaveAt(p.y*8.));
-        float ink = (weft.x+weft.y)*.19+weft.x*weft.y*.13;
+        float ink = (weft.x+weft.y)*.177+weft.x*weft.y*.117;
         c=mix(c,vec3(.62,.17,.14),ink);
+        float stripe = abs(pos.x);
+        float border = 1.-smoothstep(.17,.176,stripe);
+        vec3 linen=vec3(.84,.701,.556)*(.995+.008*sin(567.*pos.x)+.008*sin(352.*pos.z));
+        if(abs(stripe-.158)<.003 || abs(stripe-.146)<.002) linen*=vec3(.77,.52,.34);
+        if (abs(n.y) > .5) c=mix(c,linen,border);
         float hem=max(abs(pos.x)-.574,abs(pos.z-1.525)-1.04);
         if (hem > 0.) c *= vec3(.89,.54,.5);
         if (abs(hem-.015)<.003 || abs(hem-.035)<.004) c *= vec3(1.09,1.45,1.51);

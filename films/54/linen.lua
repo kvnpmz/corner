@@ -1,6 +1,5 @@
 local l={}
 local red="c11322"
-local gold="cc9961"
 local milk="fff7de"
 local hues={milk,milk,milk,milk,milk,"f6e6cb",milk,"c62329",milk,red,red,red,red,milk,"b31519",milk,"eadabe"}
 local rows={0,.108,.22,.32,.435,.522,.591,.615,.634,.659,.708,.756,.803,.851,.875,.892,.965,1}
@@ -20,29 +19,68 @@ local function weave(m,surface)
     m:tube(line,.0018,milk,"cloth",4)
 end
 
+local function folded(u,v)
+    local wave=.0013*sin(16*u+3*v)
+    return {.695-.063*u,.749+wave+.001*sin(v*6),.522-.159*v}
+end
+
+function l.waiting(m)
+    weave(m,folded)
+end
+
+local function drape(u,v,fall)
+    local turn=ease(v,.293,.731)
+    local width=.09+.013*sin(v*math.pi)
+    local x=width*u-.112*turn
+    local y=.075-.199*v+.0029*sin(u*14+v)+.006*u
+    local z=.010+.0008*sin(u*17+v)+.023*ease(v,.49,.97)+.012*ease(v,.55,.99)*fall
+    return x,y,z
+end
+
 function l.bundle(m,f)
-    if f<1395 then return end
-    local reach=ease(f,1392,1400)
+    if f<1384 then return end
+    local reach=ease(f,1393,1400)
     local fall=ease(f,1401,1420)
+    local at,r
+    if reach<1 then at,r=prop_at("white",f) end
     local function point(u,v)
-        local turn=ease(v,.07,.57)
-        local width=.088-.025*sin(v*math.pi)
-        local x=width*u-.112*turn
-        local y=.075-.199*v+.0029*sin(u*14+v)+.006*u+.067*(1-reach)
-        local z=.010+.0008*sin(u*17+v)+.023*ease(v,.49,.97)+.012*ease(v,.55,.99)*fall+.022*(1-reach)
+        local x,y,z=drape(u,v,fall)
+        if reach<1 then
+            local delta=vec(folded(u,v))-at
+            local ox=dot(delta,r*vec(1,0,0))
+            local oy=dot(delta,r*vec(0,1,0))
+            local oz=dot(delta,r*vec(0,0,1))
+            x=mix(ox,x,reach)
+            y=mix(oy,y,reach)
+            z=mix(oz,z,reach)+(.022+.002*v)*sin(reach*math.pi)
+        end
         return {x,y,z}
     end
     weave(m,point)
 end
 
-function l.wipe(m,angle)
-    m:ball({0,0,.012},{.056,.045,.035},milk,"cloth",11)
+local function ends(u,v,angle)
+    local w=.104+.037*v
+    local x=w*u+angle*v*v
+    local y=.032-.161*v+.008*cos(8*u+v)+.005*math.sin(18*u)
+    local z=-.016-.01*cos(u*17+.83*v)-.045*v
+    return {x,y,z}
+end
+
+function l.wipe(m,f,at,r,phone,turn)
+    local angle=.014*sin(f*.16)-.068*sin(ease(f,1627,1654)*math.pi)
+    local gather=ease(f,1591,1601)
+    if gather>0 then
+        m:at(at,r,function(m)
+            m:ball({0,0,.012},{.055*gather,.037*gather,.035*gather},milk,"cloth",11)
+        end)
+    end
     weave(m,function(u,v)
-        local w=.104+.037*v
-        local x=w*u+angle*v*v
-        local y=.03-.142*v+.008*cos(8*u+v)+.005*math.sin(18*u)
-        local z=-.024-.01*cos(u*17+.83*v)-.045*v
-        return {x,y,z}
+        local now=at+r*vec(ends(-u,v,angle))
+        if gather==1 then return now end
+        local left=phone+turn*vec(drape(u,v,1))
+        local reach=ease(f,1591,1601-2*v)
+        return mix(left,now,reach)+vec(-.007,.011,.021)*sin(reach*math.pi)*v
     end)
 end
 

@@ -11,7 +11,7 @@ local scene={
         "S",{sit={1.11,1.18,-90},idle="still"},
         "D",{stand={-1.18,3.91,157},idle="still"}
     },
-    marks={host={.887,1.642,.215},receiving={.305,1.64,.125},plate={0,.803,2.495}},
+    marks={cheek={.213,1.757,.242},salute={.695,1.701,.146},host={.887,1.701,.215},receiving={.305,1.766,.125},plate={0,.803,2.495}},
     manners={reader={eyes=4,lag=2,head=11,share=.57,free=0,body=.06,twist=6,dip=1}},
     grips={
         read={shape="slab",wrist={.033,-.141,.0477},fwd={-.39,.92,0},palm={0,0,-1},flip={-1,1,1},elbow={.35,-1,.41},sink=.0045},
@@ -33,7 +33,7 @@ local scene={
         fork={at="lua",set="room",solid={at={0,-.035,0},box={.016,.18,.018}}}
     },
     cameras=cut.cameras(),shots=cut.shots(),actions=require("action"),
-    subtitles={locked={"He locked us in.","Says 1 of his goons is a fed."},toast={"1 man goons","and 1 man cleans."}}
+    subtitles={invent={"When you read mine,","make something up."},locked={"He locked us in.","Says 1 of his goons is a fed."},toast={"1 man goons","and 1 man cleans."}}
 }
 
 function scene.prop(name,f)
@@ -41,7 +41,7 @@ function scene.prop(name,f)
         local lift,clink,drop=keys(f,{{0,0,0,0},{579,0,0,0},{591,1,0,0},{600,1,1,0},{605,1,.46,0},{613,1,0,0},{631,0,0,0},{714,0,0,0},{731,.55,0,0},{747,0,0,1}})
         local spin=math.min(f,667)*.14
         local rest=vec(.088+.008*cos(spin),.923+.006*sin(spin),2.551+.006*sin(spin))
-        local raised=mix(rest,vec(.107,1.014,2.47),lift)+vec(.001,-.023,-.006)*clink
+        local raised=mix(rest,vec(.103,1.026,2.481),lift)+vec(-.003,-.0296,-.011)*clink
         local dir=norm(mix(vec(-.47,-.8,-.37),vec(.11,-.69,-.72),lift))
         local spinmat=align(dir,{0,0,1})
         local flat=align({0,0,-1},{0,1,0})
@@ -56,7 +56,8 @@ function scene.base(key,f)
         local greeting=ease(f,1327,1346)-ease(f,1372,1397)
         local first=pulse(f,1352,9)
         local second=pulse(f,1373,9)
-        return {bz=16*whisper+7*lower-5*greeting,bx=-3*whisper-3*lower+4*greeting,roll=-5*whisper+5*first-6*second}
+        local space=ease(f,1380,1396)-ease(f,1410,1421)
+        return {x=-.069*space,bz=10*space+16*whisper+7*lower-5*greeting,bx=-3*whisper-3*lower+4*greeting-4*space,roll=-5*whisper+5*first-6*second}
     elseif key=="M" then
         local complaint=ease(f,1118,1169)-ease(f,1207,1290)
         local ask=ease(f,222,255)-ease(f,578,617)
@@ -67,9 +68,10 @@ function scene.base(key,f)
     elseif key=="B" then
         local kiss=pulse(f,1353,11)+pulse(f,1372,11)
         local near=ease(f,1333,1346)-ease(f,1373,1388)
-        local bundle=pulse(f,1399,19)
+        local bundle=ease(f,1378,1393)-ease(f,1400,1418)
+        local lift=ease(f,1385,1393)-ease(f,1394,1398)
         local side=ease(f,1356,1369)-ease(f,1376,1391)
-        return {x=-.025*kiss+.075*bundle,z=.169*side+.079*bundle,bx=5*near+6*kiss+24*bundle,bz=5*kiss-4*bundle,roll=7*pulse(f,1353,10)-6*pulse(f,1372,10)}
+        return {x=-.025*kiss+.083*near-.087*pulse(f,1353,8)-.086*pulse(f,1372,8)+.108*pulse(f,1362,6)+.179*bundle+.118*lift+.093*ease(f,1428,1462),z=.251*side+.079*bundle-.083*pulse(f,1353,9),bx=5*near+6*kiss+24*bundle+28*lift,bz=5*kiss-4*bundle,roll=7*pulse(f,1353,10)-6*pulse(f,1372,10)}
     end
 end
 

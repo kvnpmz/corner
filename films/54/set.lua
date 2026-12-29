@@ -18,10 +18,10 @@ local set={
         black=function(m) o.phone(m,false) end,
         white=function(m,f) o.phone(m,true) linen.bundle(m,f) end,
         fork=function(m,f)
-            local turn=185*sin(math.min(f,665)*.126)
+            local turn=t.twirl(f)
             m:at({0,-.035,0},ry(turn),function(m)
                 t.fork(m)
-                if f<589 then
+                if f<583 or f>=628 and f<722 then
                     for j=0,3 do
                         local path={}
                         for i=0,17 do
@@ -47,7 +47,7 @@ local set={
         return d.crew(key,f)
     end,
     moving=function(m,f)
-        if f>=1562 then car.moving(m,f) end
+        if f>=1562 then car.moving(m,f) elseif f<1384 then linen.waiting(m) end
     end
 }
 return set
