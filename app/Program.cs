@@ -24,11 +24,10 @@ public static class Program
         {
             context = new(home, args);
             if (context.Command == "cli") throw Failure.Usage("A command is required. Run gia help");
-            if (context.Command is "-h" or "--help") context = new(home, ["help"]);
             if (!Parts.Commands.TryGetValue(context.Command, out var command))
                 throw Failure.Usage($"Unknown command {context.Command}. Run gia help");
             if (context.Arguments.Any(s => s is "--help" or "-h"))
-                result = Help.Describe(context.Command);
+                result = Help.Describe(context.Command,context.Arguments is [var action,..] && !action.StartsWith('-') ? action : null);
             else
             {
                 result = command.Run(context);

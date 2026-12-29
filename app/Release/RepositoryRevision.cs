@@ -10,7 +10,7 @@ public static partial class Repository
 
     static readonly HashSet<string> Records =
         ["out/approved.json","out/take-decisions.json","out/saved-times.json","out/contract.json","out/installation.json",
-         "out/checks/night/options.json","media/manifest.json"];
+         "out/checks/night/options.json","out/briefs/draft.md","media/manifest.json"];
 
     static string[] Names(Context ctx,params string[] args) =>
         Git(ctx,args).Split('\0',StringSplitOptions.RemoveEmptyEntries);

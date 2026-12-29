@@ -9,6 +9,7 @@ public static class Help
     static string Usage(string name) => "usage: gia "+name+" "+(name switch
     {
         "help"=>"[COMMAND | WORDS ...]",
+        "batch"=>"COMMAND [OPTIONS]",
         "build"=>"N STEP [--until STEP]"+Wait,
         "convert"=>"N [--records]",
         "check"=>"N [--deep] [--replay]"+Wait,
@@ -37,7 +38,7 @@ public static class Help
         _=>"N"
     })+" [--project ROOT] [--json] [--quiet]";
 
-    public static Result Describe(string name)
+    public static Result Describe(string name,string? action=null)
     {
         if (!Parts.Commands.TryGetValue(name,out var command)) throw Failure.Usage($"Unknown command {name}");
         string usage=Usage(name);
@@ -49,12 +50,14 @@ public static class Help
         result.Data["help"]=command.Description;
         result.Data["usage"]=usage;
         result.Data["examples"]=examples;
+        CommandGuide.Add(name,result,action);
         return result;
     }
 
     static string Example(string cmd,string fallback)
     {
         string[] words=cmd.Split(' ');
+        if (CommandGuide.Example(words) is string detail) return detail;
         if (words.Contains("--records")) return "Restore saved choices and timing for an existing translation";
         if (words.Contains("--draft") && words.Contains("--audit")) return "Compare the two batches and start an audit report";
         if (words.Contains("--audit")) return "Measure a batch from its records";
@@ -92,6 +95,8 @@ public static class Help
     public static Result Topic(Context ctx,string topic)
     {
         if(Parts.Commands.ContainsKey(topic)) return Describe(topic);
+        if (topic.Split(' ',StringSplitOptions.RemoveEmptyEntries) is [var name,var action] &&
+            Parts.Commands.ContainsKey(name) && CommandGuide.Group(name)) return Describe(name,action);
         var lines=Catalog.LookUp(ctx,topic);
         if(lines.Length==0) throw Failure.Usage($"No command, guide, shared function or earlier film matches '{topic}'. Run gia help");
         var result=new Result { MaxLines=lines.Length+2 };

@@ -4,12 +4,12 @@ using System.Text.Json.Nodes;
 
 namespace Gia;
 
-/// Read the dotted session groups, scalar mappings and arrays of restarts and sleep intervals in sessions.toml.
-internal sealed class SessionRegistry(string source)
+/// Read dotted groups, scalar fields and lists from a session registry or batch plan.
+internal sealed class SessionRegistry(string source,string filename="sessions.toml")
 {
     int index;
     char Current => index<source.Length ? source[index] : '\0';
-    Failure Invalid(string reason) => new($"sessions.toml line {source.AsSpan(0,index).Count('\n')+1}: {reason}");
+    Failure Invalid(string reason) => new($"{filename} line {source.AsSpan(0,index).Count('\n')+1}: {reason}");
 
     void Space(bool lines=false)
     {
@@ -131,7 +131,7 @@ internal sealed class SessionRegistry(string source)
         throw Invalid("quote text or supply a number, array or table");
     }
 
-    public JsonObject Parse()
+    public JsonObject Parse(bool includeEpisodes=true)
     {
         var result=new JsonObject();
         var defined=new HashSet<string>();
@@ -151,7 +151,7 @@ internal sealed class SessionRegistry(string source)
             if (index<source.Length) Need('\n');
             Space(true);
         }
-        result["episodes"]??=new JsonObject();
+        if (includeEpisodes) result["episodes"]??=new JsonObject();
         return result;
     }
 }

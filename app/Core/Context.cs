@@ -36,7 +36,7 @@ public sealed class Context
         }
         Root = project == null ? Home : Files.Inside(Home, Path.GetFullPath(project));
         if (!Directory.Exists(Root)) throw Failure.Usage($"No project at {Root}");
-        Command = local.FirstOrDefault() ?? "cli";
+        Command = local.FirstOrDefault() switch { null => "cli", "-h" or "--help" => "help", var name => name };
         Arguments = local.Skip(1).ToArray();
         var config = PathTo("gia.toml");
         Settings = new(File.Exists(config) ? config : Path.Combine(Home, "gia.toml"));
@@ -48,7 +48,9 @@ public sealed class Context
         "--wait", "--watch", "--only", "--episode", "--symbol", "--callers", "--budget", "--page", "--if-sha", "--base",
         "--movie", "--compare", "--shot", "--frames", "--crop", "--board", "--before", "--frame", "--checks",
         "--events", "--snapshot", "--archive-iteration", "--ask", "--choices", "--effort", "--against", "--title",
-        "--replace", "--lens", "--on", "--at", "--bone", "--line", "--fine", "--by", "--try"
+        "--replace", "--lens", "--on", "--at", "--bone", "--line", "--fine", "--by", "--try",
+        "--lanes", "--minutes", "--measure", "--as-of", "--into", "--because", "--yes", "--no",
+        "--yes-is", "--no-is", "--if-yes", "--if-no", "--try-yes", "--try-no"
     };
 
     public Arguments Parse(string flags = "", string values = "") => new(Arguments, flags, values);

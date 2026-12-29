@@ -41,6 +41,32 @@ public sealed class InstallationTests
     }
 
     [Fact]
+    public void TheFirstDraftSurvivesTheRewriteAndIsCheckedOnResume()
+    {
+        using var project=new PlanningProject(18);
+        string script=project.FileAt("script.md");
+        string archived=project.FileAt("out/briefs/draft.md");
+        const string first="Gus: Where’s Marv?\r\nMarv: On the bus.\r\n";
+        Files.Write(script,first);
+        var plan=Fork.Plan(project.Ctx,18);
+        Assert.Equal(first,plan["out/briefs/draft.md"]);
+        project.Ok("fork","18","--dry-run");
+        Assert.False(File.Exists(archived));
+        Files.Save(Contracts.Pending(project.Ctx,18),Fork.Manifest(plan));
+        Files.Write(script,"Gus: Where's the bus?\n");
+        Assert.Equal(3,project.Run("fork","18").Code);
+        Assert.False(File.Exists(archived));
+        Files.Write(script,first);
+        project.Claim();
+        Assert.Equal(Files.Sha(script),Files.Sha(archived));
+        Files.Write(script,"**M / last** I was late.");
+        Assert.Equal(3,project.Run("fork","18").Code);
+        File.Delete(Contracts.Installation(project.Ctx,18));
+        project.Claim();
+        Assert.Equal(first,File.ReadAllText(archived));
+    }
+
+    [Fact]
     public void SignedPartialInstallationRefusesChangedCard()
     {
         using var project = new PlanningProject(18);

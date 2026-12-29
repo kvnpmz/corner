@@ -74,11 +74,21 @@ public static partial class Mixer
         string work = Directory.CreateDirectory(Path.Combine(output, ".mix-" + Guid.NewGuid().ToString("N"))).FullName;
         try
         {
-            var (session, gain) = Render(plan, lua, line => Voicebank.Samples(ctx, line), name => Sound.Raw(Recording(ctx, name)));
+            var sources=new SortedSet<string>(StringComparer.Ordinal);
+            float[] Read(string name)
+            {
+                string file=Recording(ctx,name);
+                string root=file.StartsWith(ctx.Film+"/",StringComparison.Ordinal) ? ctx.Film : ctx.Home;
+                sources.Add(Path.GetRelativePath(root,file));
+                return Sound.Raw(file);
+            }
+            var (session, gain) = Render(plan, lua, line => Voicebank.Samples(ctx, line), Read);
             Sound.Master(work, session.Stems, gain);
             Verify(work, plan, lua);
             var levels = preview ? null : Precheck(Path.Combine(work, "mix.wav"), plan.Events, plan.Frames, Rules(lua), Files.Inside(ctx.Out, "cache"));
-            Directed.Publish(output, Layers.ToDictionary(k => k + ".wav", k => File.ReadAllBytes(Path.Combine(work, k + ".wav"))));
+            var bundle=Layers.ToDictionary(k => k + ".wav", k => File.ReadAllBytes(Path.Combine(work, k + ".wav")));
+            bundle["sources.json"]=Directed.Encode(sources);
+            Directed.Publish(output,bundle);
             return levels == null ? null : new(output, Path.Combine(output, "mix.wav"), levels.Loudness, levels.Peak, levels.Spoken, levels.Pauses);
         }
         finally { Directory.Delete(work, true); }

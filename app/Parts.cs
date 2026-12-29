@@ -82,8 +82,14 @@ public static class Parts
         ["candidate-sidecar"]=s=>s.Sidecar()
     };
 
+    public static readonly IReadOnlyDictionary<string, IBatchChat> ChatRunners = new Dictionary<string, IBatchChat>
+    {
+        ["goose"] = new GooseChat()
+    };
+
     public static readonly Dictionary<string, Command> Commands = new(StringComparer.Ordinal)
     {
+        ["batch"] = new(BatchCommand.Run,"Make batches and learn","gia batch status","gia batch ask --traits","gia batch film 37","gia batch prepare PARTS","gia batch run BATCH"),
         ["build"] = new(Build.Run, "Build and wait", "gia build 56 voices", "gia build 56 approve", "gia build 56 prep", "gia build 56 workprint", "gia build 56 look"),
         ["check"] = new(Check.Run, "Test the scene", "gia check 56", "gia check 56 --deep", "gia check 56 --replay"),
         ["convert"] = new(ConvertFilm.Run, "Import a film", "gia convert 56", "gia convert 56 --records"),
@@ -115,6 +121,7 @@ public static class Parts
 
     public static Dictionary<string, string[]> Strategies() => new()
     {
+        ["chat_runner"] = ChatRunners.Keys.ToArray(),
         ["voices"] = Voices.Keys.ToArray(),
         ["listener"] = Listeners.Keys.ToArray(),
         ["hearing_judge"] = HearingJudges.Keys.ToArray(),

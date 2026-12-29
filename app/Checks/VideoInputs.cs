@@ -51,7 +51,7 @@ public static partial class VideoCheck
         var files = Directed.Fingerprint(ctx);
         foreach (var name in new[] { "card.md","brief.md","notes.md","out/direction.json","out/prepared.json",
             "out/shots.json","out/animation.json","out/articulation.json","out/cameras.json","out/cues.json",
-            "out/voices.json","out/performance.json" }.Concat(Mixer.Layers.Select(k => $"out/audio/{k}.wav")))
+            "out/voices.json","out/performance.json","out/audio/sources.json" }.Concat(Mixer.Layers.Select(k => $"out/audio/{k}.wav")))
         {
             string path = Files.Inside(ctx.Film,name);
             if (File.Exists(path)) files[name] = Files.Sha(path);

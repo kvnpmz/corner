@@ -4,7 +4,7 @@ GIA is the Goon Intelligence Agency. Marv and Gus make one-minute comedies. This
 
 Start with [House Rules](masters/56-House-Rules.mp4). Corner plays on the left and GIA on the right. Both soundtracks are there. Your player starts on GIA’s. The other pairs are [Scheduling Conflicts](masters/31-Scheduling-Conflicts.mp4), [Wrong Bank](masters/47-Wrong-Bank.mp4) and [In Your Area](masters/53-In-Your-Area.mp4). None is a new release.
 
-The four films and their checks work here. Work is continuing on batches, numbers, reports and a film from a fresh brief. [Progress](PROGRESS.md) says what has been tested.
+The four films and their checks work here. GIA can also learn from the saved results and plan a batch. Work is continuing on the desktop collector, audits, search, workshop and a film from a fresh brief. [Progress](PROGRESS.md) says what has been tested.
 
 ## Try it
 
@@ -20,6 +20,19 @@ From this folder, run
 The first command builds the application, native library and tests. It needs .NET 10, Zig 0.17.0, NuGet and the Linux graphics and movie tools on this computer. The doctor draws a small lit triangle and puts a one-second movie in `.build/doctor/triangle.mp4`. The tests run the 171 original scenarios about the software. Another 46 describe decisions or observations and stay as reading.
 
 Keep [PLAN.md](PLAN.md) and [TASK.md](TASK.md) with this copy. The command lives here. Nothing needs installation in the original studio.
+
+## Read the results so far
+
+```sh
+./gia batch status
+./gia batch learn
+./gia batch ask "goon_first <= 5"
+./gia batch film 37
+```
+
+These use the readings already on this computer. Open `realkevbase_analytics/learning/DAILY_BRIEF.md` for the short version and `LEARNINGS.md` for the evidence. That whole folder stays private. A comparison can suggest a change to you. It cannot change a writing rule without your say.
+
+Use `./gia help batch` for the rest. A batch needs the numbers you choose. Starting one opens writing and production chats. They stop at review. Approval is still yours.
 
 ## Rehearse a scene
 

@@ -7,6 +7,7 @@ public static partial class Inputs
 {
     /// Reports and optional fresh observations never change a performance or certify its checks.
     public static bool Telling(string name) => name.StartsWith("app/Review/Viewing",StringComparison.Ordinal) ||
+        name.StartsWith("app/Batch/",StringComparison.Ordinal) || name=="app/Commands/BatchCommand.cs" ||
         name.StartsWith("app/Audit/",StringComparison.Ordinal) || name.StartsWith("app/Inspection/",StringComparison.Ordinal) ||
         name.StartsWith("app/Catalog/",StringComparison.Ordinal) && !name.EndsWith("RepairAdvice.cs") && !name.EndsWith("Repairs.cs") ||
         name is "app/Commands/Metrics.cs" or "app/Commands/Inspect.cs" or "app/Commands/Status.cs" or "app/Commands/Stop.cs" or

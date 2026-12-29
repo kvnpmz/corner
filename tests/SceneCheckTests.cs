@@ -106,6 +106,7 @@ public sealed class SceneCheckTests
         Files.Write(Files.Inside(film.Context.Out,"direction.json"),"{}");
         foreach (var key in Mixer.Layers.Where(k => k != "mix"))
             Files.Write(Files.Inside(film.Context.Out,"audio",key+".wav"),"stand-in");
+        Files.Save(Files.Inside(film.Context.Out,"audio","sources.json"),new JsonArray());
         var binding = Directed.Binding(film.Context);
         binding["mix"] = "older";
         Files.Save(Files.Inside(film.Context.Out,"prepared.json"),binding);

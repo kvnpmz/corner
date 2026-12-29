@@ -53,3 +53,7 @@ codex_dir = "metrics/codex"
 codex_index = "metrics/session_index.jsonl"
 claude_dir = "metrics/claude"
 goose_cutoff = "2026-12-12 22:00"
+
+[batch]
+runner = "goose"
+goose = "goose"

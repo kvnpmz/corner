@@ -1,6 +1,6 @@
 # How GIA compares
 
-**GIA made the four remakes and passed their checks.** Try [House Rules](masters/56-House-Rules.mp4) first. Corner is on the left. GIA is on the right and its sound plays first. The owner still decides whether anything should be released. The surrounding jobs and the fresh film trial remain open.
+**GIA made the four remakes and passed their checks.** Try [House Rules](masters/56-House-Rules.mp4) first. Corner is on the left. GIA is on the right and its sound plays first. The owner still decides whether anything should be released. The desktop collector, audit comparison, workshop, search and fresh film trial remain open.
 
 ## How long it took
 
@@ -15,6 +15,10 @@ All four pictures keep their timing, down to the last frame. In 496 uncompressed
 Across Parts 18 through 56, GIA reproduced all 65,556 frame numbers, 1,136 shots and 1,968 cue spans. The largest movement difference was less than two trillionths. The original line and word times keep this comparison fair.
 
 All 234 sound layers exceeded 0.999 correlation. The largest level difference was under a millionth of a decibel. All 1,075 subtitle cues match byte for byte. Parts 31, 47, 53 and 56 use complete Lua translations. For the other films the tests fed each original director’s instructions to GIA. Those tests cover the shared work. They cannot make those whole films again.
+
+## Batches
+
+GIA read the same 56 films and answered the same 73 questions. With the clock held still, the two programs gave matching advice for all five dates. A separate test showed that advice against a rule you set stays off the writers’ pages. I used simulated chats for interrupted work, repairs and the review handoff. No outside service or browser was used.
 
 ## Hearing the dialogue
 

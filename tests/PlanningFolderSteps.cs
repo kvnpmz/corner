@@ -44,6 +44,7 @@ public sealed class PlanningFolderSteps : IDisposable
     public void Generated()
     {
         Assert.Equal(project.Out,Assert.Single(Directory.EnumerateDirectories(project.Film)));
+        Assert.Equal(before[project.FileAt("script.md")],Files.Sha(project.FileAt("out/briefs/draft.md")));
         Assert.Equal(new[] { "contract.json","installation.json" },Directory.EnumerateFiles(project.Out).Select(Path.GetFileName).Order());
     }
 

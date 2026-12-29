@@ -5,7 +5,7 @@ namespace Gia;
 
 public static partial class Directed
 {
-    /// Bind a performance to the six files mastered from that same edit.
+    /// Bind the edit, its six mastered files and the list of recordings used for the sound design.
     public static JsonObject Binding(Context ctx)
     {
         string Hash(string name)
@@ -18,6 +18,7 @@ public static partial class Directed
         {
             direction = Hash("direction.json"),
             mix = Hash("audio/mix.wav"),
+            sounds = Hash("audio/sources.json"),
             stems = Mixer.Layers.Where(k => k != "mix").ToDictionary(k => k,k => Hash($"audio/{k}.wav"))
         });
     }

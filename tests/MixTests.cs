@@ -163,6 +163,42 @@ public sealed class MixTests
     }
 
     [Fact]
+    public void TheMixNamesOnlyTheRecordingsTheFilmOpened()
+    {
+        using var work=new MixFixture();
+        var ctx=new Context(MixFixture.Root,["--project",work.Folder]) { Episode=56 };
+        string take="library/vo/cache/fixture.wav",path=ctx.PathTo(take);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        Directory.CreateDirectory(Path.Combine(ctx.Film,"media"));
+        Wave.WriteMono(path,MixFixture.Tone(48000));
+        Wave.WriteMono(Path.Combine(ctx.Film,"media","local.wav"),MixFixture.Tone(48000));
+        var plan=MixFixture.Plan(start:0,samples:48000);
+        plan.Events[0]!["path"]=take;
+        plan.Events[0]!["sha256"]=Files.Sha(path);
+        Files.Write(Path.Combine(ctx.Film,"sound.lua"),"""
+            local a = require("house.audio")
+            local function design(s)
+                local _,unused="name","skyline_car.mp3"
+                local local_hit = a.raw("local.wav")
+                assert(#local_hit == #a.raw("media/local.wav"))
+                assert(#a.raw("marv_pistol/sync.wav") > 0)
+                s.radio("neon_drive.wav", {at=0, ["until"]=15, db=-39})
+            end
+            return {levels=function(e) return {db=-17.25} end, design=design}
+            """);
+        using var lua=new FilmLua(ctx.Film,ctx.House);
+        var mix=Mixer.Build(ctx,plan,lua);
+        string names=Path.Combine(mix.Folder,"sources.json");
+        Assert.Equal(new[]{"library/music/neon_drive.wav","library/props/marv_pistol/sync.wav","media/local.wav"},
+            Files.Load(names).Strings());
+        Files.Write(Path.Combine(ctx.Out,"direction.json"),"{}");
+        var binding=Directed.Binding(ctx);
+        Assert.Equal(Files.Sha(names),binding.S("sounds"));
+        Files.Save(names,new JsonArray());
+        Assert.False(JsonNode.DeepEquals(binding,Directed.Binding(ctx)));
+    }
+
+    [Fact]
     public void TheRealAacPrecheckAndFinalReviewReadTheirOwnInputs()
     {
         using var work = new MixFixture();
@@ -190,6 +226,7 @@ public sealed class MixTests
         using var listener = new Listener("Hello", "Hello");
         var recognition = new Recognition(listener);
         var result = Mixer.Build(ctx, plan, lua);
+        Assert.Empty(Files.Load(Path.Combine(result.Folder,"sources.json")).Strings());
         Assert.InRange(result.Loudness, -16.5, -13.8);
         Assert.Null(result.Pauses);
         Assert.Empty(listener.Clips);

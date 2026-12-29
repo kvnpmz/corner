@@ -10,6 +10,7 @@ public sealed class ReleaseCommandTests
         Prepare.Record(ctx,ctx.Episode!.Value,() =>
         {
             foreach (string track in Mixer.Layers) Files.Write(Out("audio/"+track+".wav"),track);
+            Files.Save(Out("audio/sources.json"),new JsonArray());
             Files.Save(Out("prepared.json"),Directed.Binding(ctx));
             Files.Save(Out("shots.json"),new { frames = 3 });
             Inputs.Verify(ctx,Ratchet.Read(Out("direction.json")),true);

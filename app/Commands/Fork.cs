@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 
 namespace Gia;
 
-/// Claim the owner's number and install only the production records and film card.
+/// Claim the owner's number, preserve the chosen draft and install the production records and film card.
 public static class Fork
 {
     public static Result Run(Context ctx) => Claim(ctx,ctx.Parse("dry-run","from"));
@@ -11,6 +11,8 @@ public static class Fork
     {
         var plan = Contracts.Records(n).ToDictionary(pair => pair.Key,pair => Contracts.Encode(pair.Value));
         plan["card.md"] = Card.Starter(ctx,n,title);
+        string draft=Contracts.PathFor(ctx,n,"script.md");
+        if (File.Exists(draft)) plan["out/briefs/draft.md"]=Contracts.Text(draft);
         return plan;
     }
 

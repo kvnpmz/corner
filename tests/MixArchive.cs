@@ -166,6 +166,7 @@ public sealed class MixArchive
                 using var lua = new FilmLua(Path.Combine(Root, "films", "56"), ctx.House);
                 var result = Mixer.Build(ctx, plan, lua);
                 Assert.Equal(audio, result.Folder);
+                Assert.Equal(new[] { "library/music/neon_drive.wav" },Files.Load(Path.Combine(audio,"sources.json")).Strings());
                 Assert.Equal(-15.1, result.Loudness);
                 Assert.Equal(-1.8, result.Peak);
                 checks = lua.Read("checks").Obj();
