@@ -484,7 +484,9 @@ The early cut is 360 pixels wide, without smoothing. Judge story, timing, stagin
 
 Watch a pass with the sound off. At each change of speaker, see whose mouth is moving when the new subtitle appears. If a reaction shot gives the answer to the wrong person, try letting us see the speaker start the line before you cut away.
 
-If `large_changes` names a frame inside a shot, look at the frame before it too. The moving thing may be steady in the centre while a patterned tablecloth races underneath it. Try tracking less and letting the thing travel through the shot. A bright sleeve filling a dark close-up can do the same. Give the movement more frames or try a wider view. Check at both sizes.
+If `large_changes` names a frame inside a shot, look at the frame before it too. This check can stop a build before it writes a new movie. In that case the workprint on disk can still be the previous one. Run `./gia direct N rehearse wait --motion` with the named shot to see the current movement.
+
+The moving thing may be steady in the centre while a patterned tablecloth races underneath it. Try tracking less and letting the thing travel through the shot. A bright sleeve filling a dark close-up can do the same. Give the movement more frames or try a wider view. Check at both sizes.
 
 Frames can be numbers, ranges and the IDs of shots, mixed as you like. A sheet holds up to sixteen, and `--page 2` shows the next sixteen of a movie. It is never larger than about 720 by 1280 pixels, because every picture you open stays in your conversation and is paid for again at each step. So one frame is shown at full size, four at half size and sixteen small. Choose few frames when you need detail, and `--wide` only when that isn't enough. A sheet can't show movement, so for a gesture that matters look at consecutive frames too.
 
