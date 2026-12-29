@@ -12,6 +12,7 @@ public class Failure(string message, int code = 1, string? next = null) : Except
     public static Failure Missing(string message) => new(message, 4);
 }
 
+[System.Text.Json.Serialization.JsonObjectCreationHandling(System.Text.Json.Serialization.JsonObjectCreationHandling.Populate)]
 public sealed class Result
 {
     public int Code { get; set; }
@@ -47,6 +48,68 @@ public sealed class Result
         return result;
     }
 
+    static string Encode(Dictionary<string,object?> payload)
+    {
+        var bytes = new System.Buffers.ArrayBufferWriter<byte>(2048);
+        using var writer = new Utf8JsonWriter(bytes,new JsonWriterOptions { Encoder=Files.Json.Encoder });
+        void Item(object? obj)
+        {
+            switch (obj)
+            {
+                case null: writer.WriteNullValue(); break;
+                case bool b: writer.WriteBooleanValue(b); break;
+                case string s: writer.WriteStringValue(s); break;
+                case int i: writer.WriteNumberValue(i); break;
+                case double d: writer.WriteNumberValue(d); break;
+                case IEnumerable<string> strings:
+                    writer.WriteStartArray();
+                    foreach (string text in strings) writer.WriteStringValue(text);
+                    writer.WriteEndArray();
+                    break;
+                case Dictionary<string,object?> fields:
+                    writer.WriteStartObject();
+                    foreach (var (key,value) in fields)
+                    {
+                        writer.WritePropertyName(key);
+                        Item(value);
+                    }
+                    writer.WriteEndObject();
+                    break;
+                case Dictionary<int,string> codes:
+                    writer.WriteStartObject();
+                    foreach (var (key,value) in codes) writer.WriteString(key.ToString(),value);
+                    writer.WriteEndObject();
+                    break;
+                case Help.Listing[] list:
+                    writer.WriteStartArray();
+                    foreach (var entry in list)
+                    {
+                        writer.WriteStartObject();
+                        writer.WriteString("name",entry.name);
+                        writer.WriteString("help",entry.help);
+                        writer.WriteEndObject();
+                    }
+                    writer.WriteEndArray();
+                    break;
+                case Help.Sample[] examples:
+                    writer.WriteStartArray();
+                    foreach (var entry in examples)
+                    {
+                        writer.WriteStartObject();
+                        writer.WriteString("cmd",entry.cmd);
+                        writer.WriteString("does",entry.does);
+                        writer.WriteEndObject();
+                    }
+                    writer.WriteEndArray();
+                    break;
+                default: JsonSerializer.Serialize(writer,obj,Files.Json); break;
+            }
+        }
+        Item(payload);
+        writer.Flush();
+        return System.Text.Encoding.UTF8.GetString(bytes.WrittenSpan);
+    }
+
     /// Write the digest and exit status or a single machine-readable result.
     public int Emit(string cmd, bool json, bool quiet, long start, TextWriter output, int limit = 15)
     {
@@ -62,7 +125,7 @@ public sealed class Result
             };
             if (Run != null) payload["run"] = Run;
             foreach (var (key, value) in Data) payload[key] = value;
-            output.WriteLine(JsonSerializer.Serialize(payload, Files.Json));
+            output.WriteLine(Encode(payload));
             return Code;
         }
         var budget = Math.Max(1, (MaxLines ?? limit) - 1);

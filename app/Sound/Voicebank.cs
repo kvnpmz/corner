@@ -102,8 +102,9 @@ public static partial class Voicebank
             Require(pick >= 0 && pick < reads.Count, key, "choose an auditioned reading");
             var spec = reads[pick] as JsonObject;
             string delivery = spec?.S("delivery",text) ?? reads[pick].Str();
-            string voice = spec?.S("voice",Leads.GetValueOrDefault(actor,voices.O("voices").S(actor))) ??
+            string lead = actor == "M" && ctx.Episode is >= 18 and <= 46 ? "jean" :
                 Leads.GetValueOrDefault(actor,voices.O("voices").S(actor));
+            string voice = spec?.S("voice",lead) ?? lead;
             Require(e.S("delivery",text) == delivery && row.S("direction") == e.S("direction") && e.S("voice") == voice,
                 key, "the selected reading changed, audition and approve it again");
             string tag = spec?.S("tag", $"{key}-{pick}") ?? $"{key}-{pick}";

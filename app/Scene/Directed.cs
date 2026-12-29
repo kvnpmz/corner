@@ -119,8 +119,7 @@ public static partial class Directed
         };
         var hashes = bundle.ToDictionary(p => p.Key, p => Digest(p.Value));
         var (saved,recovery) = Inputs.Manifest(ctx,before);
-        var tooling = before.Where(p=>p.Key.StartsWith("app/",StringComparison.Ordinal) ||
-            p.Key.StartsWith("compiled/",StringComparison.Ordinal) || p.Key.StartsWith("scripts/",StringComparison.Ordinal))
+        var tooling = before.Where(p=>Inputs.Tool(p.Key))
             .ToDictionary(x=>x.Key,x=>x.Value.Str());
         bundle["direction.json"] = Encode(new { version = 2, inputs = before, saved, recovery, tooling,
             actors = plan.Setup.Actors.Keys().Order(), operations = Ensemble.Operations, outputs = hashes, beats = plan.Beats });

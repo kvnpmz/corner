@@ -19,7 +19,7 @@ Feature: Plan and claim one independent episode
     And stops without asking for production or release approval
 
   # test_planning.test_a_new_brief_is_built_around_the_film_section
-  @P03 @tested @porting @ignore
+  @P03 @tested
   Scenario: Preview and save a new plan
     Given Part 31 is free and the planner has a title and a film section
     When the planner previews the save and then saves the same text
@@ -28,7 +28,7 @@ Feature: Plan and claim one independent episode
     And the brief includes shared instructions addressed to Part 31
 
   # test_planning.test_unfinished_or_misaddressed_briefs_are_refused
-  @P04 @tested @porting @ignore
+  @P04 @tested
   Scenario Outline: Reject a bad plan without occupying the number
     Given a new brief contains <defect>
     When the planner tries to save it
@@ -42,7 +42,7 @@ Feature: Plan and claim one independent episode
 
   # test_planning.test_shared_text_cannot_drift_unnoticed
   # test_planning.test_missing_references_are_pointed_out_not_blocked
-  @P05 @tested @porting @ignore
+  @P05 @tested
   Scenario Outline: Tell blockers from cautions
     Given a saved brief with <condition>
     When the planner checks it and requests a production prompt
@@ -56,7 +56,7 @@ Feature: Plan and claim one independent episode
 
   # test_planning.test_a_revision_names_the_brief_it_replaces
   # test_planning.test_two_planners_of_one_number
-  @P06 @tested @porting @ignore
+  @P06 @tested
   Scenario: Avoid losing another planner's revision
     Given two planners read the same saved brief and its full fingerprint
     When one saves a changed brief with its current fingerprint
@@ -64,7 +64,7 @@ Feature: Plan and claim one independent episode
     Then the second save is refused and the winning brief is intact
 
   # test_planning.test_a_preview_is_refused_where_the_save_would_be
-  @Q05 @tested @post28 @porting @ignore
+  @Q05 @tested @post28
   Scenario Outline: Preview the same replacement decision as a save
     Given <state> and valid story text
     When the planner previews a save with <replacement>
@@ -78,7 +78,7 @@ Feature: Plan and claim one independent episode
       | a saved brief  | its current fingerprint | eligible to replace       |
 
   # test_planning.test_a_film_in_production_revises_its_own_half
-  @P07 @tested @post28 @porting @ignore
+  @P07 @tested @post28
   Scenario: Revise the story after production begins
     Given an unapproved production with a saved brief and a newer shared template
     When the filmmaker saves a revised film section naming the current brief hash
@@ -88,7 +88,7 @@ Feature: Plan and claim one independent episode
   # test_fork.test_starter_files_need_no_released_film
   # test_fork.test_never_copies_content
   # test_fork.test_dry_run_writes_nothing
-  @P08 @tested @porting @ignore
+  @P08 @tested
   Scenario: Start from the common template
     Given the owner has chosen an unused number with no earlier film required
     When the filmmaker previews a fork and then performs it
@@ -97,7 +97,7 @@ Feature: Plan and claim one independent episode
 
   # test_fork.test_concurrent_explicit_claim
   # test_fork.test_two_claims_and_unavailable_numbers
-  @P09 @tested @porting @ignore
+  @P09 @tested
   Scenario: Concurrent claims agree on a single production
     Given two callers try to claim the same free number
     When both finish
@@ -106,7 +106,7 @@ Feature: Plan and claim one independent episode
 
   # test_fork.test_interrupted_installation_is_named_and_finished
   # test_fork.test_lost_managed_file_is_restored_and_nothing_else_changes
-  @P10 @tested @porting @ignore
+  @P10 @tested
   Scenario Outline: Repair a known installation
     Given <state> and all remaining managed files match
     When the filmmaker repeats the fork for the same episode
@@ -119,7 +119,7 @@ Feature: Plan and claim one independent episode
   # test_fork.test_identity_types_and_downgrade
   # test_fork.test_linked_destinations_and_marker
   # test_production.test_forced_reviews_and_probes
-  @P11 @tested @porting @ignore
+  @P11 @tested
   Scenario Outline: Do not begin work on an unsafe production
     Given <problem>
     When the caller requests an operation that requires valid production wiring

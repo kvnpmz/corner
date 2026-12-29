@@ -33,7 +33,7 @@ public sealed class Renderer : IDisposable
         bool car = set.HasCar;
         string shader = (car ? "#define COUPE\n"+PinkCoupe.Paint : File.ReadAllText(Path.Combine(PinkCoupe.Folder,"actors.glsl"))) +
             Studio.Shadows + File.ReadAllText(Files.Inside(Program.Home,"shaders","studio.glsl")) +
-            (set.Paint == null ? Studio.Paint : File.ReadAllText(Files.Inside(play.Context.Film,"media",set.Paint)));
+            (set.Paint == null ? Studio.Paint : File.ReadAllText(Files.Inside(play.Context.Film,set.Paint)));
         scope = new Look(width,samples,shader,car ? PinkCoupe.Samplers : ["key"],deliver,once:samples == 4,portable:portable);
         try
         {

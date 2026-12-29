@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
-GIA_ROOT=$(CDPATH= cd -- "$(dirname -- "$(readlink -f "$0")")" && pwd)
+GIA_ROOT=$(readlink -f "$0")
+GIA_ROOT=${GIA_ROOT%/*}
 export GIA_ROOT
 . "$GIA_ROOT/.env"
 app="$GIA_ROOT/.build/bin/Gia/Release/net10.0/Gia"
@@ -23,6 +24,10 @@ build_gia() (
         mkdir -p library/fonts library/music
         cp -n /workspace/corner/engine/fonts/Inter-Bold.ttf /workspace/corner/engine/fonts/Inter-LICENSE.md library/fonts/
         cp -n /workspace/corner/audio/music/neon_drive.wav /workspace/corner/audio/music/skyline_car.mp3 library/music/
+    fi
+    if [ -f /workspace/tools/corner/baseline-2026-12-14.json ] && [ ! -e metrics/baseline.json ]; then
+        mkdir -p metrics
+        cp -n /workspace/tools/corner/baseline-2026-12-14.json metrics/baseline.json
     fi
     source_nano="$(awk -F'"' '/^nano = / {print $2}' gia.toml)"
     if [ -d "$source_nano/models/nano" ] && [ -d "$source_nano/work/site" ]; then

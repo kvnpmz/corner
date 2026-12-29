@@ -108,6 +108,25 @@ public sealed class LuaChecksTests
         Assert.Empty(Pairs(4).Single().Right);
     }
 
+    [Fact]
+    public void OnlyTestsScheduledSeparatelyMayDeferToTheirOwnStep()
+    {
+        using var film = new ClearanceFilm();
+        using var play = film.Open(BusinessFilm.Cup(),checks:"""
+            local n = 0
+            local checks = {check=function() n=n+1 end, test_named=function() error("separate check") end}
+            checks["test_" .. "extra"] = function() n=n+1 end
+            function checks.count() return tostring(n) end
+            return checks
+            """);
+        var names=Verification.Own(play.Context).A("tests").Strings().ToHashSet();
+        Assert.Equal("test_named",Assert.Single(names));
+        play.Staging.Story(names);
+        Assert.Equal("2",play.Staging.Test("count"));
+        Assert.Contains("separate check",Assert.Throws<Failure>(play.Staging.Story).Message);
+        Assert.Contains("separate check",Assert.Throws<Failure>(()=>play.Staging.Test("test_named")).Message);
+    }
+
     [ArchiveFact]
     public void Part56KeepsTheHandleTheThumbTheBoreAndBothKnocks()
     {

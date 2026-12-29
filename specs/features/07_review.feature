@@ -36,7 +36,7 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_efficiency.test_archives_and_guards
   # test_efficiency.test_evidence_stale_or_failed
-  @R04 @tested @porting @ignore
+  @R04 @tested
   Scenario: Save an iteration for comparison
     Given current movie evidence
     When the filmmaker archives an iteration or snapshots evidence under a fresh label
@@ -46,7 +46,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_ratchet.test_compares_with_the_nearest_release_and_says_so
   # test_ratchet.test_out_of_order_numbers_never_wait_for_a_missing_film
   # test_ratchet.test_unverifiable_release_is_passed_over_by_name
-  @R05 @tested @porting @ignore
+  @R05 @tested
   Scenario: Compare a candidate out of sequence
     Given the immediately preceding film is missing or unverifiable
     When the filmmaker requests an automatic comparison
@@ -56,7 +56,7 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_listen.test_nothing_but_an_explicit_command_asks
   # test_listen.test_only_sound_corner_made_leaves_this_computer
-  @R06 @tested @porting @ignore
+  @R06 @tested
   Scenario: Keep the optional remote listener separate from local checks
     Given the filmmaker has not explicitly requested remote listening
     When a film is built, checked or reviewed locally
@@ -79,7 +79,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_listen.test_each_sending_is_announced_and_a_saved_answer_sends_nothing
   # test_listen.test_unchanged_questions_reuse_answers_whatever_the_names_or_order
   # test_listen.test_identical_samples_need_no_question
-  @R08 @tested @porting @ignore
+  @R08 @tested
   Scenario: Avoid unnecessary transmission
     Given the caller explicitly asks about eligible recordings
     When only the names or order change for an equivalent cached question
@@ -90,7 +90,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_listen.test_position_or_disagreement_never_becomes_a_verdict
   # test_listen.test_choices_are_asked_both_ways_round
   # test_listen.test_unavailable_backends_explain_themselves_and_save_nothing
-  @R09 @tested @porting @ignore
+  @R09 @tested
   Scenario: Do not turn uncertain advice into approval
     Given a question with fixed choices about one recording
     When reversing the choices changes the preferred answer
@@ -99,7 +99,7 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_dialogue.test_any_line_can_be_asked_about_and_the_answers_are_kept
   # test_packet.test_answers_reach_a_finished_packet_until_a_release_starts
-  @R10 @tested @porting @ignore
+  @R10 @tested
   Scenario: Retain advice with its subject
     Given a packet exists for the current movie
     When the filmmaker explicitly asks about an unflagged line
@@ -124,7 +124,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_crew.test_the_catalogue_names_every_cue_and_its_choices
   # test_crew.test_the_list_of_cues_names_every_choice
   # test_catalog.test_holds_are_searchable_worked_examples
-  @R13 @tested @post28 @porting @ignore
+  @R13 @tested @post28
   Scenario: Discover what a director can request without opening an episode
     When the filmmaker asks for "corner direct actions"
     Then the catalogue lists look, feel, hand, move, walk, place and idle choices
@@ -144,7 +144,7 @@ Feature: Inspect a film and make the limits of review visible
     Then both can be located even while the phone is stowed
 
   # test_crew.test_a_take_reports_the_words_it_was_cut_by
-  @R15 @tested @post28 @porting @ignore
+  @R15 @tested @post28
   Scenario: Examine words in an audition
     Given alternatives for "Well, that is all." with and without measured starts
     When the filmmaker inspects the line
@@ -152,7 +152,7 @@ Feature: Inspect a film and make the limits of review visible
     And the unmeasured alternative can still show estimates with the original word punctuation
 
   # test_crew.test_action_catalogue_json_names_fields_and_choices
-  @R16 @tested @post28 @porting @ignore
+  @R16 @tested @post28
   Scenario: Read the machine catalogue
     When an agent requests the action catalogue as JSON
     Then cues lists the six scene verbs and idle with settings and named choices
@@ -161,7 +161,7 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_crew.test_word_inspection_and_cues_share_the_sample_clock
   # test_direct.test_take_shows_current_picks_before_compile
-  @Q11 @tested @post28 @porting @ignore
+  @Q11 @tested @post28
   Scenario: Compare an audition word with a placed cue
     Given a selected reading starts at sample 33599
     And the second "that" starts 1.001 seconds into the reading
@@ -199,7 +199,7 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_look.test_every_shot_gets_a_picture_and_no_message_gets_too_many
   # test_look.test_a_broken_arm_is_named_shown_at_full_size_and_kept
-  @R20 @tested @porting @ignore
+  @R20 @tested
   Scenario: Have somebody who did not make the film look for broken bodies
     Given a finished review movie in which a sleeve ends in a hollow ring
     When the filmmaker runs "corner look 54"
@@ -209,7 +209,7 @@ Feature: Inspect a film and make the limits of review visible
     But a flaw the viewer calls rough is only counted
 
   # test_look.test_the_viewer_gets_the_page_the_pictures_and_nothing_else
-  @R21 @tested @porting @ignore
+  @R21 @tested
   Scenario: Show the viewer the pictures and nothing else
     When a viewer is asked to look at a movie
     Then it gets one page of instructions and the numbered pictures
@@ -218,7 +218,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_look.test_a_broken_arm_is_named_shown_at_full_size_and_kept
   # test_look.test_a_reason_settles_a_finding_for_this_movie_only
   # test_look.test_an_approved_or_released_film_is_left_alone
-  @R22 @tested @porting @ignore
+  @R22 @tested
   Scenario Outline: Look only once at each exact movie
     Given somebody has looked at the review movie
     When <event> and the filmmaker asks for a look again
@@ -231,7 +231,7 @@ Feature: Inspect a film and make the limits of review visible
 
   # test_look.test_a_reason_settles_a_finding_for_this_movie_only
   # test_look.test_the_message_for_a_repair_stands_on_its_own
-  @R23 @tested @porting @ignore
+  @R23 @tested
   Scenario: Disagree with the viewer in the open
     Given a finding that the picture at full size does not bear out
     When the filmmaker says in a sentence what the picture shows instead
@@ -245,7 +245,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_look.test_an_answer_that_skips_or_invents_pictures_does_not_count
   # test_look.test_a_viewer_that_takes_too_long_is_ended_and_the_next_one_asked
   # test_batch.test_a_film_nobody_could_look_at_is_reported_as_such
-  @R24 @tested @porting @ignore
+  @R24 @tested
   Scenario Outline: Swap who looks and change nothing else
     Given the first viewer <first>
     And the second viewer <second>
@@ -263,7 +263,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_batch.test_two_repairs_are_enough_and_the_report_says_what_is_left
   # test_batch.test_a_restart_does_not_skip_the_look
   # test_batch.test_a_repair_needs_to_know_what_is_broken
-  @R25 @tested @porting @ignore
+  @R25 @tested
   Scenario: Repair a broken film before its owner hears of it
     Given a batch finished a film and the viewer calls a sleeve broken
     When the batch goes on
@@ -276,7 +276,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_look.test_a_broken_arm_is_named_shown_at_full_size_and_kept
   # test_look.test_a_fault_that_passes_in_a_blink_needs_no_repair
   # test_look.test_a_closer_look_that_fails_leaves_the_fault_standing
-  @R27 @tested @porting @ignore
+  @R27 @tested
   Scenario Outline: Let a fault pass that is gone in a blink
     Given the viewer calls something broken in <pictures>
     When <closer look>
@@ -293,7 +293,7 @@ Feature: Inspect a film and make the limits of review visible
   # test_look.test_each_sending_is_announced_and_a_kept_answer_sends_nothing
   # test_look.test_another_cut_can_be_looked_at_without_a_record
   # test_look.test_nothing_but_an_explicit_command_asks
-  @R28 @tested @porting @ignore
+  @R28 @tested
   Scenario Outline: Send nothing but Corner's own pictures, and say so first
     Given <movie>
     When the filmmaker asks for a look at it
@@ -307,7 +307,7 @@ Feature: Inspect a film and make the limits of review visible
       | reference footage, or a file from anywhere | it is refused because nothing shows that Corner made it    |
 
   # test_look.test_the_gate_says_what_the_viewer_said_and_never_refuses_for_it
-  @R29 @tested @porting @ignore
+  @R29 @tested
   Scenario Outline: Say at the gate what the viewer said
     Given a review movie that is ready for the owner
     And <look>
@@ -321,7 +321,7 @@ Feature: Inspect a film and make the limits of review visible
       | a sleeve is called broken and still is | it says when the sleeve shows and what is wrong |
 
   # test_look.test_a_change_to_the_viewer_never_makes_a_film_out_of_date
-  @R30 @tested @porting @ignore
+  @R30 @tested
   Scenario: Improve the viewer while a film waits for its owner
     Given a review movie that waits for the owner
     When the page or the program of the viewer changes

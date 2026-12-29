@@ -5,7 +5,16 @@ namespace Gia;
 
 public static class Kept
 {
-    public static bool Fresh => !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GIA_FRESH"));
+    static readonly AsyncLocal<int> Forcing=new();
+
+    sealed class Force : IDisposable
+    {
+        public Force() => Forcing.Value++;
+        public void Dispose() => Forcing.Value--;
+    }
+
+    public static IDisposable? RequireFresh(bool force) => force ? new Force() : null;
+    public static bool Fresh => Forcing.Value!=0 || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GIA_FRESH"));
     public static string Digest(object value) => Directed.Digest(Directed.Encode(value));
 
     /// Name a measuring program by the actual bytes it runs.

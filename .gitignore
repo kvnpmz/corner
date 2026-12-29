@@ -27,3 +27,6 @@ masters/*.mp4
 *.mp4
 realkevbase_analytics/
 tests/Reqnroll/
+metrics/
+private/
+.exports/

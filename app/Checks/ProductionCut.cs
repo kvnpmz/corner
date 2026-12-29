@@ -6,19 +6,14 @@ namespace Gia;
 public static partial class Production
 {
     /// Confirm the edit, meshes, imported poses and both sets of scene probes before spending time on a cut.
-    public static void Before(Context ctx,Performance show,string[]? shots,Action<string> log,CancellationToken cancel)
+    public static string? Before(Context ctx,Performance show,string[]? shots,Action<string> log,CancellationToken cancel)
     {
+        string? picture=null;
         void Verify(CancellationToken token)
         {
-            var live = Directed.Verify(ctx);
-            using var play = new Play(ctx,live);
-            Clearance.Run(play,log:log,cancel:token);
-            Gates(play,log);
-            var models = PoseChecks.Models(play,cancel:token);
-            foreach (string warning in models.A("warnings").Strings()) log("WARN "+warning);
-            log($"PASS Blender checked {models.I("poses")} poses");
-            foreach (bool deep in new[] {false,true})
-                log("PASS "+VideoCheck.Run(ctx,new(Deep:deep,Force:true,VerifyInputs:true),token));
+            var result=Verification.Run(ctx,Verification.Before,cancel:token,log:log);
+            if (result.Code!=0) throw new Failure(string.Join("\n",result.Summary));
+            picture=result.Data.GetValueOrDefault("picture_key") as string;
         }
 
         void CheckCuts(CancellationToken token)
@@ -31,6 +26,7 @@ public static partial class Production
         RenderCut.RunChecks(Verify,shots == null ? null : CheckCuts,cancel);
         Directed.Prepared(ctx);
         Require(JsonNode.DeepEquals(source,Directed.Binding(ctx)),"edit","changed during pre-render verification");
+        return picture;
     }
 
     /// Finish an interrupted review against its existing movie or check a newly written cut.
@@ -41,13 +37,8 @@ public static partial class Production
         {
             try
             {
-                Candidate(ctx);
-                Presets.Delivery(cut.MoviePath);
-                MovieCheck.Verify(ctx,cut.MoviePath,log:log,cancel:cancel);
-                using var play = new Play(ctx,show);
-                Screen(play,cut.MoviePath,log,cancel);
-                Sidecar(ctx);
-                log("PASS screening and candidate checksum");
+                var result=Verification.Run(ctx,Verification.Groups,cancel:cancel,candidateBuild:true,log:log);
+                if (result.Code!=0) throw new Failure(string.Join("\n",result.Summary));
             }
             finally
             {

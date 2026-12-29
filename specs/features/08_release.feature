@@ -18,7 +18,7 @@ Feature: Deliver approved bytes once and recover safely
   # test_production.test_no_approval_from_sidecar_and_no_release_writes
   # test_release.test_promote_needs_approval
   # test_release.test_approval_needs_notes_about_this_exact_movie
-  @L02 @tested @porting @ignore
+  @L02 @tested
   Scenario: Evidence alone cannot promote a candidate
     Given a candidate with a matching checksum file
     When promotion is attempted without recorded approval
@@ -28,7 +28,7 @@ Feature: Deliver approved bytes once and recover safely
   # test_release.test_dry_run_plans_and_writes_nothing
   # test_release.test_full_release
   # test_release.test_final_card_adds_movie_facts_and_keeps_the_filmmakers_words
-  @L03 @tested @porting @ignore
+  @L03 @tested
   Scenario: Complete a release
     Given a reviewed, committed production with a matching approved hash
     When the operator previews release and then releases that hash
@@ -44,7 +44,7 @@ Feature: Deliver approved bytes once and recover safely
   # test_release.test_sources_changed_after_the_approval_stop_the_release
   # test_release.test_delivery_refuses_new_unverified_media
   # test_release.test_ship_preserves_existing_files_and_episode
-  @L04 @tested @porting @ignore
+  @L04 @tested
   Scenario Outline: Fail closed on conflicting evidence
     Given a production approaching release
     When the release encounters <conflict>
@@ -60,7 +60,7 @@ Feature: Deliver approved bytes once and recover safely
 
   # test_release.test_a_folder_that_cannot_take_the_files_stops_before_anything_is_published
   # test_discard.test_both_folders_have_to_be_real_and_on_one_disk
-  @L05 @tested @porting @ignore
+  @L05 @tested
   Scenario: Check the storage destinations first
     Given the archive or discard destination is linked, on another filesystem or blocked by a file
     When release tries to deliver
@@ -69,7 +69,7 @@ Feature: Deliver approved bytes once and recover safely
   # test_discard.test_an_input_is_archived_wherever_it_lies
   # test_release.test_a_release_archives_the_record_and_sets_the_rest_aside
   # test_recovery.test_a_move_to_discard_stops_halfway_and_goes_on_without_replacing_anything
-  @L06 @tested @porting @ignore
+  @L06 @tested
   Scenario: Preserve inputs even in scratch locations
     Given an input used by the film lies among disposable work and a discard name already exists
     When release files the production away
@@ -80,7 +80,7 @@ Feature: Deliver approved bytes once and recover safely
   # test_recovery.test_only_the_approved_movie_can_be_withdrawn_and_its_record_is_kept
   # test_recovery.test_withdrawal_after_an_undone_delivery_closes_its_journal
   # test_recovery.test_a_published_film_keeps_its_approval
-  @L07 @tested @porting @ignore
+  @L07 @tested
   Scenario: Withdraw before publication
     Given the owner retracts approval before the movie is published
     When the operator withdraws the exact recorded hash
@@ -90,7 +90,7 @@ Feature: Deliver approved bytes once and recover safely
 
   # test_recovery.test_interrupted_before_commit
   # test_release.test_commit_failure_keeps_inputs
-  @L08 @tested @porting @ignore
+  @L08 @tested
   Scenario: Restart after local publication before the release commit
     Given delivery stopped after creating local release files and before committing the records
     When the operator retries with the same hash and unchanged matching files
@@ -102,7 +102,7 @@ Feature: Deliver approved bytes once and recover safely
   # test_recovery.test_rename_recovery
   # test_recovery.test_tag_recovery
   # test_recovery.test_resume_after_unrelated_commit
-  @L09 @tested @porting @ignore
+  @L09 @tested
   Scenario Outline: Resume after the record is committed
     Given delivery stopped at <boundary>
     When the operator repeats release with the matching hash
@@ -119,7 +119,7 @@ Feature: Deliver approved bytes once and recover safely
   # test_recovery.test_missing_durable_file_is_fatal
   # test_recovery.test_foreign_release_tag_is_preserved
   # test_recovery.test_resume_checks_the_local_movie_against_the_committed_record
-  @L10 @tested @porting @ignore
+  @L10 @tested
   Scenario Outline: Stop ambiguous recovery
     Given a release was interrupted after committing
     When recovery encounters <problem>
@@ -132,7 +132,7 @@ Feature: Deliver approved bytes once and recover safely
 
   # test_release.test_two_episodes_release_at_the_same_time
   # test_release.test_second_release_refuses_while_locked
-  @L11 @tested @porting @ignore
+  @L11 @tested
   Scenario: Release concurrently
     Given two ready episodes with unrelated hashes
     When their releases overlap
@@ -141,7 +141,7 @@ Feature: Deliver approved bytes once and recover safely
 
   # test_ratchet.test_delivery_checks_movie_without_archive
   # test_production.test_unstamped_16_is_historical_only
-  @L12 @tested @porting @ignore
+  @L12 @tested
   Scenario: Inspect a delivery without reopening production
     Given a released movie with check records but no accessible archive
     When its delivered bytes are verified
@@ -150,7 +150,7 @@ Feature: Deliver approved bytes once and recover safely
 
   # test_sources.test_the_sources_of_every_released_film_are_in_this_repository
   # test_sources.test_a_record_finds_its_commit_under_the_new_id
-  @L13 @tested @post28 @porting @ignore
+  @L13 @tested @post28
   Scenario: Locate the source of a release after Git history changes
     Given the approval names the original source commit
     When the repository looks up that commit
@@ -159,7 +159,7 @@ Feature: Deliver approved bytes once and recover safely
     And an unresolved ID points the operator to release history
 
   # test_sources.test_an_archive_is_still_compared_with_the_exact_sources
-  @L14 @tested @post28 @porting @ignore
+  @L14 @tested @post28
   Scenario: Preserve source integrity when a commit ID changes
     Given a durable manifest names the same original commit as the release
     And that commit has a new ID in this checkout

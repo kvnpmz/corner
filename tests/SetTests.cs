@@ -206,7 +206,8 @@ public sealed class SetTests : IDisposable
     [InlineData("return {paint='/other/film.glsl'}")]
     [InlineData("return {paint='scene.lua'}")]
     [InlineData("return {paint='.hidden.glsl'}")]
-    public void PaintNamesStayInsideMedia(string source)
+    [InlineData("return {paint='media/light.glsl'}")]
+    public void PaintNamesStayInsideTheFilm(string source)
     {
         using var lua = Script(source);
         Assert.Throws<Failure>(() => Scene(lua));

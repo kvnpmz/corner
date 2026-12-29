@@ -106,8 +106,10 @@ public static class Movie
 
         IEnumerable<(int Frame, byte[] Image)> Pictures(CancellationToken stop)
         {
+            double began=Telemetry.Seconds;
             foreach (var (frame, image) in Studio(ctx, show, frames, width, samples, production, stats, portable: portable, cancel: stop))
             {
+                if (Jobs.Worker && (frame%30==0 || frame==end-1)) Console.WriteLine($"{frame} {Telemetry.Seconds-began:F2}");
                 observe?.Invoke(frame, image);
                 yield return (frame, burn == null ? image : burn.Burn(image, width, frame));
             }

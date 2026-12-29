@@ -14,7 +14,7 @@ public static partial class Voicebank
     static string Clip(Context ctx, string id, int index) => Files.Inside(Night(ctx),$"{index}-{id}.wav");
 
     /// Measure only new takes, with one question to the listener for both transcript and starts.
-    public static Session Audition(Context ctx, FilmLua lua, IListener? listener = null, IVoice? voice = null, Repair? repair = null)
+    public static Session Audition(Context ctx, FilmLua lua, IListener? listener = null, IVoice? voice = null, Repair? repair = null, Action<string>? log = null)
     {
         repair ??= (key,name,raw) => Mixer.Repair(lua,key,name,raw);
         var choices = Choices(ctx,lua);
@@ -31,7 +31,7 @@ public static partial class Voicebank
             foreach (var spec in reading.Variants)
             {
                 int i = options.Count;
-                var e = Take(ctx,spec,true,repair,voice);
+                var e = Take(ctx,spec,true,repair,voice,log);
                 Require(paths.Add(e.S("path")),key,"duplicate audition keys");
                 var path = Clip(ctx,key,i);
                 if (i < previous.Count && previous[i] is JsonObject saved &&

@@ -93,16 +93,20 @@ public sealed class Recognition(IListener listener, string? cacheFolder = null)
             var (first, order) = Distinct(keys);
             var stored = Saved();
             var answers = new Transcript[first.Length];
+            var missing = new List<int>();
             for (int i = 0; i < first.Length; i++)
+                if (!fresh && stored.TryGetValue(keys[first[i]],out var found)) answers[i] = found;
+                else missing.Add(i);
+            Resources.Recognition("transcript",clips.Count,missing.Count,() =>
             {
-                int index = first[i];
-                if (!fresh && stored.TryGetValue(keys[index], out var found)) answers[i] = found;
-                else
+                foreach (int i in missing)
                 {
-                    answers[i] = listener.Hear(clips[index]);
+                    Resources.CheckDeadline();
+                    answers[i] = listener.Hear(clips[first[i]]);
                     LastMisses++;
                 }
-            }
+                return true;
+            });
             if (path != null && LastMisses != 0)
             {
                 foreach (int index in first) stored.Remove(keys[index]);

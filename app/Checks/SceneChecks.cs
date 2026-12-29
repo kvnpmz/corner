@@ -106,7 +106,7 @@ public sealed partial class SceneChecks
     /// Probe both positive and negative length changes and require every take to be tried.
     public void Generated(ProbeCases checks, bool reuseTiming = false)
     {
-        retained = (reuseTiming || Environment.GetEnvironmentVariable("GIA_REUSE_TIMING") == "1")
+        retained = reuseTiming
             && !Kept.Fresh && checks.Saved.Count == 0 && !checks.Replay;
         if (retained) return;
         Scenes = SceneTrials.Generated(checks,original.Setup.House);

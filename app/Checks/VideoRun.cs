@@ -191,7 +191,7 @@ public static partial class VideoCheck
     {
         if (options.Replay && options.Deep) throw Failure.Usage("Choose either --replay or --deep");
         string folder = Folder(ctx);
-        string passed = Files.Inside(folder,"pass.json");
+        string passed = Files.Inside(folder,options.Deep ? "pass-deep.json" : "pass.json");
         try
         {
             cancel.ThrowIfCancellationRequested();

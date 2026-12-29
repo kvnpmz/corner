@@ -26,8 +26,6 @@ public static partial class PoseChecks
         string validation = Files.Inside(dest,"validation.json");
         string direction = Files.Inside(ctx.Out,"direction.json");
         bool portable = Parts.Painter(ctx).Portable;
-        prior ??= Environment.GetEnvironmentVariable("GIA_REUSE_POSES");
-        reusePicture |= Environment.GetEnvironmentVariable("GIA_REUSE_PICTURE") == "1";
         if (!Kept.Fresh && !string.IsNullOrEmpty(prior) && File.Exists(validation) && Files.Sha(validation) == prior)
         {
             var old = Files.Load(validation).Obj();

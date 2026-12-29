@@ -130,17 +130,21 @@ public static partial class RenderCut
         var show = Directed.Prepared(ctx);
         if (mode == "candidate")
         {
+            Repository.Committed(ctx,ctx.Episode!.Value);
             var early = Cut.At(ctx,"workprint");
             if (!CheckedPreview(early) || !File.Exists(early.FileAt("inputs/engine.json")))
                 throw Failure.Refuse("Preserve and review an early cut before rendering the candidate");
         }
         Directed.Precheck(ctx,show);
         var result = new Result();
-        void Log(string line) => result.Note(line);
+        void Log(string line) { result.Note(line); if (Jobs.Worker) Console.WriteLine(line); }
         (JsonObject? picture,string[]? shots) = mode == "look" ? (null,null) : CutChecks.Plan(ctx,show);
-        Production.Before(ctx,show,shots,Log,cancel);
+        Log("Verifying standard,episode");
+        string? pictureKey=Production.Before(ctx,show,shots,Log,cancel);
+        if (Jobs.Worker) Console.WriteLine("PASS clearance and pre-render checks");
         Writable(ctx);
-        var report = Render(cut,show,result,cancel:cancel);
+        var report = Render(cut,show,result,pictureKey,cancel);
+        if (Jobs.Worker) Console.WriteLine($"PASS {mode} {cut.MoviePath}");
         Production.ReviewCut(cut,show,picture,Log,cancel);
         result.Artifacts["movie"] = cut.MoviePath;
         result.Artifacts["render"] = cut.FileAt("render.json");

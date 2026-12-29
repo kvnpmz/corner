@@ -167,7 +167,10 @@ public static partial class DirectViews
         if (!File.Exists(Files.Inside(ctx.Film,"scene.lua")))
             throw Failure.Refuse($"films/{n}/scene.lua is missing, put back its last version from Git");
         if (mode is "eyes" or "rehearse") RenderCut.Writable(ctx);
-        return mode switch
+        if (ctx.Command=="direct" && !args.Has("dry-run"))
+            return Jobs.Beside(ctx,n,mode,Measure);
+        return Measure();
+        Result Measure() => mode switch
         {
             "rehearse" => Stills(ctx,args,key),
             "eyes" => EyeCheck(ctx,args,key),

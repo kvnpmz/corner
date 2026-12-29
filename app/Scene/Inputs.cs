@@ -4,14 +4,13 @@ using static Gia.Data;
 namespace Gia;
 
 /// Bind a performance to its sources and keep independent copies of inputs that Git does not hold.
-public static class Inputs
+public static partial class Inputs
 {
     static HashSet<string> Tracked(Context ctx)
     {
         var git = ctx.PathTo(".git");
         if (!Directory.Exists(git)) return [];
-        var read = ProcessTool.Run("git",["--git-dir="+git,"--work-tree="+ctx.Root,"ls-tree","-r","--name-only","-z","HEAD"],
-            ctx.Root,env:new Dictionary<string,string?> { ["GIT_OPTIONAL_LOCKS"]="0" });
+        var read = Repository.Run(ctx,["ls-tree","-r","--name-only","-z","HEAD"]);
         if (read.Code != 0)
         {
             Require(read.Stderr.Contains("Not a valid object name HEAD",StringComparison.OrdinalIgnoreCase) ||
@@ -25,7 +24,7 @@ public static class Inputs
     {
         var paths = new SortedDictionary<string,string>(StringComparer.Ordinal);
         foreach (var (name,path) in RenderCut.Engine(ctx)) paths.Add(name,path);
-        foreach (string path in Directory.EnumerateFiles(ctx.Film,"*.lua"))
+        foreach (string path in Directory.EnumerateFiles(ctx.Film).Where(p => Path.GetExtension(p) is ".lua" or ".glsl"))
             paths.Add(Path.GetFileName(path),Files.Inside(ctx.Film,path));
         foreach (var name in new[] { "script.md","out/approved.json","out/take-decisions.json","out/saved-times.json",
                                       "out/checks/night/options.json","out/contract.json","out/installation.json" })
@@ -54,8 +53,9 @@ public static class Inputs
         {
             var path = Files.Inside(ctx.Film,ctx.PathTo(key));
             string local = Path.GetRelativePath(ctx.Film,path);
-            Require(!local.Split('/').Any(p => p.StartsWith('.')) && !local.StartsWith("out/",StringComparison.Ordinal),
-                key,"declare an authored input");
+            Require(!local.Split('/').Any(p => p.StartsWith('.')) && (!local.StartsWith("out/",StringComparison.Ordinal) ||
+                local.StartsWith("out/work/",StringComparison.Ordinal)),
+                key,"declare an authored input or a file under out/work");
             paths[local] = path;
         }
         return paths;

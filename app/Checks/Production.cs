@@ -7,15 +7,15 @@ namespace Gia;
 public static partial class Production
 {
     /// Run the film's own story checks and verify that the performed hands and feet reach their marks.
-    public static void Story(Play play)
+    public static void Story(Play play,ISet<string>? scheduled=null)
     {
-        play.Staging.Story();
+        play.Staging.Story(scheduled);
         var missed = play.Crew.Check(actual:play.Pose);
         Require(missed.Count == 0,"hands and feet",string.Join("; ",missed));
     }
 
     /// Check the locked performance, approved words, subtitle clock and all six sound files together.
-    public static JsonObject Gates(Play play, Action<string>? log=null)
+    public static JsonObject Gates(Play play, Action<string>? log=null,ISet<string>? scheduled=null)
     {
         var ctx = play.Context;
         var show = play.Show;
@@ -28,7 +28,7 @@ public static partial class Production
         var report = Subtitles.Check(Files.Inside(ctx.Out,"candidate.srt"),events,play.Frames);
         var layers = Mixer.Verify(Files.Inside(ctx.Out,"audio"),plan,lua);
         Mixer.Isolated(events,layers,play.Checks);
-        Story(play);
+        Story(play,scheduled);
         Directed.Publish(Files.Inside(ctx.Out,"checks"),new Dictionary<string,byte[]>
         {
             ["captions.json"] = Directed.Encode(report)
@@ -117,7 +117,7 @@ public static partial class Production
         switch (mode)
         {
             case "gates":
-                result.Data["clearance"] = Clearance.Run(play,Environment.GetEnvironmentVariable("GIA_REUSE_CLEARANCE"),Kept.Fresh,Note,cancel);
+                result.Data["clearance"] = Clearance.Run(play,null,Kept.Fresh,Note,cancel);
                 result.Data["captions"] = Gates(play,Note);
                 break;
             case "models":

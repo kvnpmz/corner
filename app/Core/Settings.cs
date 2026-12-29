@@ -22,7 +22,10 @@ public sealed class Settings
             if (pair.Length != 2 || string.IsNullOrEmpty(pair[0]) || pair[1].Length == 0)
                 throw Failure.Usage($"Bad setting in {path}: {line}");
             var value = pair[1];
-            if (value[0] == '"') value = JsonSerializer.Deserialize<string>(value)!;
+            if (value[0] == '"')
+                value = value.Length>=2 && value[^1]=='"' && !value.AsSpan(1,value.Length-2).ContainsAny('"','\\') &&
+                    !value.AsSpan(1,value.Length-2).ContainsAnyInRange('\0','\x1f')
+                    ? value[1..^1] : JsonSerializer.Deserialize<string>(value)!;
             if (!entries.TryAdd(section + pair[0], value)) throw Failure.Usage($"Repeated setting {section}{pair[0]}");
         }
     }

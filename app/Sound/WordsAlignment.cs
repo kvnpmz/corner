@@ -37,7 +37,7 @@ public static partial class Words
         return times;
     }
 
-    static IEnumerable<(int Written, int Heard, int Count)> Matches(string[] written, string[] heard)
+    internal static IEnumerable<(int Written, int Heard, int Count)> Matches(string[] written, string[] heard)
     {
         Dictionary<string, List<int>> positions = new(StringComparer.Ordinal);
         for (int i = 0; i < heard.Length; i++)

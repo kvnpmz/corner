@@ -38,11 +38,14 @@ function checks.check(play)
     for _,shot in ipairs(play.shots) do
         for _,key in ipairs(shot.visible) do assert(key ~= "M", "Marv in " .. shot.id) end
     end
+    checks.speaker(play)
+    checks.draw(play)
+    checks.carry(play)
     assert(when("line.twice.end") < b.TAPS[1] and b.TAPS[1] < b.TAPS[2] and b.TAPS[2] < when("line.hang.start"), "knocks")
 end
 
 --- Leave a narrow gap under the can and change to speaker on the thumb press.
-function checks.test_speaker(play)
+function checks.speaker(play)
     local st = require("set")
     local d = require("house.drawing")
     local gap = math.huge
@@ -65,7 +68,7 @@ function checks.test_speaker(play)
 end
 
 --- Keep the bore down, the wrist off the phone and both soles away from the muzzle.
-function checks.test_draw(play)
+function checks.draw(play)
     local st = require("set")
     local b = require("blocking")
     local apt = require("apartment")
@@ -94,7 +97,7 @@ function checks.test_draw(play)
 end
 
 --- Check the can handle, both long steps, the planted heel and the grip on the pot.
-function checks.test_carry(play)
+function checks.carry(play)
     local st = require("set")
     local d = require("house.drawing")
     local apt = require("apartment")

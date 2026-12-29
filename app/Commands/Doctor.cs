@@ -6,13 +6,27 @@ public static class Doctor
 {
     public sealed record Capability(string name, bool ok, bool needed, string detail);
 
+    public static void CheckNull(string path="/dev/null")
+    {
+        if (!Files.NullDevice(path)) throw Failure.Missing($"{path} must be the 1:3 character device. Have the host restore it, without redirecting anything there.");
+    }
+
+    static bool Installed(string name)
+    {
+        if (name.Length==0) return false;
+        string[] dirs=Path.IsPathRooted(name) ? [""] : (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator);
+        return dirs.Select(dir=>Path.Combine(dir,name)).Any(path=>File.Exists(path) && (!OperatingSystem.IsLinux() ||
+            (File.GetUnixFileMode(path)&(UnixFileMode.UserExecute|UnixFileMode.GroupExecute|UnixFileMode.OtherExecute))!=0));
+    }
+
     /// Exercise the native readback, Lua sandbox, headless light shader, encoder and the command contract.
     public static Result Run(Context ctx)
     {
         ctx.Parse().Require(0);
-        var result = new Result { MaxLines = 40 };
+        CheckNull();
+        var result = new Result { MaxLines = 15 };
         var checks = new List<Capability>();
-        var dir = ctx.PathTo(".build", "doctor");
+        var dir = Files.Inside(ctx.Home,".build","doctor");
         Directory.CreateDirectory(dir);
         void Probe(string name, Func<string> check, bool required = true)
         {
@@ -38,8 +52,17 @@ public static class Doctor
         });
         Probe("lua", () => FilmLua.Probe(ctx.Home) + " • sealed house file and repeated seed");
         Probe("numbers", Numbers.Check);
-        foreach (var (key, voice) in Parts.Voices)
-            Probe(key, () => voice is ExternalVoice external ? external.Check(ctx) : voice.Version);
+        var voices=new List<string>();
+        foreach (var (key,voice) in Parts.Voices)
+        {
+            Probe(key,()=>voice is ExternalVoice external ? external.Check(ctx) : voice.Version,false);
+            if (checks[^1].ok) voices.Add(checks[^1].detail);
+        }
+        Probe("voices",()=>voices.Count>0 ? string.Join(", ",voices) : throw Failure.Missing("No voice tool is installed, so new lines cannot be recorded"),false);
+        Probe("poses",()=>Installed(ctx.Settings.Text("paths.blender")) ? "Blender is installed" :
+            throw Failure.Missing("Blender is missing, so the pose check cannot run"),false);
+        Probe("listening",()=>Installed(ctx.Settings.Text("listen.codex","codex")) ? "Codex CLI is installed, sign-in unchecked" :
+            throw Failure.Missing("The optional listening service needs the Codex CLI"),false);
         Probe("listener", () =>
         {
             using var ears = Parts.Listener(ctx);
@@ -62,12 +85,29 @@ public static class Doctor
             return $"FFmpeg wrote 30 frames at 30 fps • {Path.GetRelativePath(ctx.Root, movie)}";
         });
         Probe("scenario", () => Scenario(ctx.Home, dir));
-        Probe("commits", () => "git at " + ProcessTool.Run("git", ["rev-parse", "--short", "HEAD"], ctx.Root).Require("git"), false);
-        Probe("disk", () => $"{new DriveInfo(ctx.Root).AvailableFreeSpace / 1073741824d:F1} GiB free", false);
-        foreach (var check in checks)
+        Probe("commits",()=>Directory.Exists(ctx.PathTo(".git")) ?
+            "git at "+Repository.Git(ctx,"rev-parse","--short","HEAD") : throw Failure.Missing("git does not work here, no project repository"),false);
+        Probe("disk",()=>
+        {
+            long free=new DriveInfo(ctx.Root).AvailableFreeSpace;
+            return free>5L<<30 ? $"{free/1073741824d:F1} GiB free" : throw Failure.Missing($"Only {Jobs.Size(free)} free, a film needs several GiB");
+        },false);
+        var active=Contracts.Live(ctx).Select(n=>(n,job:Jobs.Last(ctx,n))).Where(row=>row.job?.S("state") is "running" or "cut off")
+            .Select(row=>row.job!.Merge(Data.Object(new {episode=row.n}))).ToArray();
+        foreach (var check in checks.Where(c=>!Parts.Voices.ContainsKey(c.name)))
+        {
+            if (check.ok && check.name is "native" or "lua" or "numbers" or "scenario") continue;
             result.Note($"{check.name} {(check.ok ? "ok" : check.needed ? "MISSING" : "no")} • {check.detail}");
+        }
+        var pieces=checks.Where(c=>c.ok && c.name is "native" or "lua" or "numbers" or "scenario").Select(c=>c.detail);
+        result.Note("Proof • "+string.Join(" • ",pieces));
+        if (active.Length==0) result.Note("jobs none running");
+        else result.Note("jobs • "+string.Join(" • ",active.Take(4).Select(job=>$"Part {job.I("episode")} {Jobs.Describe(job)}")));
         var parts = Parts.Strategies();
-        foreach (var (key, choices) in parts) result.Note($"{key} • {string.Join(", ", choices)}");
+        result.Note(string.Join(" • ",parts.Where(p=>p.Key is not ("checks" or "commands")).Select(p=>p.Key+" "+string.Join(", ",p.Value))));
+        result.Note("checks • "+string.Join(", ",parts["checks"]));
+        result.Note("commands • "+string.Join(", ",parts["commands"]));
+        result.Data["jobs"]=active;
         result.Data["capabilities"] = checks;
         result.Data["resources"] = Capacity.Plan(ctx.Settings);
         result.Data["strategies"] = parts;

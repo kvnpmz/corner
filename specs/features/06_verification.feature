@@ -3,7 +3,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
   # test_verify.test_dry_run_json_lists_argv
   # test_verify.test_only_selects_groups_in_order
   # test_verify.test_only_rejects_unknown_group
-  @V01 @tested @porting @ignore
+  @V01 @tested
   Scenario: Inspect the verification plan
     Given a production with episode tests
     When a caller previews selected groups as JSON
@@ -12,7 +12,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
 
   # test_production.test_forced_reviews_and_probes
   # test_production.test_additional_review_is_required_even_if_a_previous_movie_exists
-  @V02 @tested @porting @ignore
+  @V02 @tested
   Scenario: Add a review without weakening the baseline
     Given a production with the required reviews and a required local review
     When the local script is missing or a forced review is weakened
@@ -21,7 +21,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
   # test_verify.test_stops_at_first_failure_with_excerpt_and_location
   # test_verify.test_missing_pass_line_is_a_failure_with_hint
   # test_verify.test_an_earlier_failure_stays_on_record_and_mute_tests_are_named
-  @V03 @tested @porting @ignore
+  @V03 @tested
   Scenario: Make a failed check actionable
     Given an ordered plan and a scene checker that exits zero without the required pass line
     When verification runs
@@ -32,7 +32,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
   # test_efficiency.test_failed_attempt_clears_previous_pass
   # test_efficiency.test_release_guards
   # test_efficiency.test_development_job_cannot_satisfy_fresh_request
-  @V04 @tested @porting @ignore
+  @V04 @tested
   Scenario: Keep development reuse out of release
     Given a development check with declared inputs and outputs
     When verification runs in changed-only mode
@@ -42,7 +42,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
 
   # test_verify.test_reuses_prechecks_and_full_proof_but_never_skips_preflight
   # test_efficiency.test_fresh_results_have_no_reuse
-  @V05 @tested @porting @ignore
+  @V05 @tested
   Scenario: Reuse certified work at the right scope
     Given valid checks before drawing and then valid full movie checks
     When verification runs again with matching evidence
@@ -66,7 +66,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
   # test_packet.test_page_separates_facts_gaps_and_open_points
   # test_packet.test_a_reused_check_keeps_the_warning_it_gave_when_it_ran
   # test_attempts.test_a_problem_that_only_left_the_check_is_not_called_fixed
-  @V07 @tested @porting @ignore
+  @V07 @tested
   Scenario: Write an honest review packet
     Given a checked movie with warnings, incomplete coverage and previous findings
     When a packet is produced
@@ -77,7 +77,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
 
   # test_packet.test_notes_belong_to_the_movie_named_above_them
   # test_preflight.test_packet_command_repairs_the_page_and_keeps_older_notes
-  @V08 @tested @porting @ignore
+  @V08 @tested
   Scenario: Preserve feedback across versions
     Given notes under an older candidate hash
     When a packet for a new movie is generated twice
@@ -87,7 +87,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
   # test_card.test_a_new_production_starts_unfinished
   # test_card.test_every_mistake_is_named
   # test_card.test_continuity_is_welcome_but_never_required
-  @V09 @tested @porting @ignore
+  @V09 @tested
   Scenario: Require a finished story card
     Given a starter card with placeholders
     When the filmmaker checks the draft
@@ -98,7 +98,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
   # test_preflight.test_card_notes_and_packet_must_describe_this_movie
   # test_preflight.test_edited_evidence_makes_the_packet_and_the_gate_stale
   # test_preflight.test_gate_names_study_folders_that_would_fill_the_archive
-  @V10 @tested @porting @ignore
+  @V10 @tested
   Scenario: Predict release problems before requesting approval
     Given several outstanding problems including stale evidence and incomplete review
     When the filmmaker runs release preflight
@@ -109,7 +109,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
   # test_preflight.test_gate_names_the_movie_and_leaves_the_decision_to_the_owner
   # test_preflight.test_named_sha_must_match
   # test_preflight.test_sidecar_format_is_caught
-  @V11 @tested @porting @ignore
+  @V11 @tested
   Scenario: Name the exact review movie
     Given a candidate with complete proof, card, packet and its own notes
     When the named full hash matches the movie bytes and correctly addressed sidecar
@@ -118,7 +118,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
 
   # test_scene_reuse.test_caption_preserves_staging_but_never_burned_text_or_changed_word_times
   # test_scene_reuse.test_missing_or_modified_proof_and_mesh_force_all_checks
-  @V12 @tested @porting @ignore
+  @V12 @tested
   Scenario: Retain certified staging for a spelling change
     Given an unchanged performance with a revised subtitle
     When the build verifies the next cut
@@ -128,7 +128,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
 
   # test_scene_reuse.test_static_lens_preserves_only_timing
   # test_scene_checks.test_retained_trials_still_check_mix_and_replay_saved_cases
-  @V13 @tested @porting @ignore
+  @V13 @tested
   Scenario: A static lens adjustment leaves the timing trials intact
     Given that only a static camera changed
     When the build checks the cut again
@@ -136,7 +136,7 @@ Feature: Demonstrate that checks belong to this episode and this movie
     But saved counterexamples still run and a changed camera move needs new timing trials
 
   # test_production.test_production_checks_precede_long_trials_on_the_standard_build
-  @V14 @tested @porting @ignore
+  @V14 @tested
   Scenario: Check the cast and clearance before the longer video probes
     Given the ordinary six checks before drawing
     When a build verifies the prepared direction

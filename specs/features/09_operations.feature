@@ -29,7 +29,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_build.test_killed_waiting_cli_leaves_job_alive_and_result_collected_once
   # test_build.test_the_longest_wait_is_a_setting_and_the_message_names_no_tool
   # test_resources.test_deadline_is_pending_and_detach_is_explicit
-  @O03 @tested @porting @ignore
+  @O03 @tested
   Scenario: Rejoin instead of duplicating a long job
     Given a job is still running when its client stops waiting
     When the same episode and work are requested again
@@ -41,7 +41,7 @@ Feature: Let an operator or assistant act on reliable local state
 
   # test_progress.test_each_stage_begins_once_and_never_goes_back
   # test_progress.test_a_wait_tells_each_stage_once_and_may_end_when_the_movie_is_written
-  @O04 @tested @post28 @porting @ignore
+  @O04 @tested @post28
   Scenario: Return to work during a build
     Given a candidate job in progress
     When the caller waits only until the movie stage
@@ -49,7 +49,7 @@ Feature: Let an operator or assistant act on reliable local state
     And success with state running still requires collecting the final check result
 
   # test_progress.test_stop_ends_the_job_with_everything_it_started
-  @O05 @tested @post28 @porting @ignore
+  @O05 @tested @post28
   Scenario: Cancel an ordinary build
     Given a running episode build with child processes
     When the filmmaker stops the build
@@ -66,7 +66,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_brief_help.test_next_names_the_running_job
   # test_repairs.test_an_interrupted_delivery_says_the_same_everywhere
   # test_repairs.test_an_approval_of_other_bytes_is_for_the_owner
-  @O07 @tested @porting @ignore
+  @O07 @tested
   Scenario Outline: Resume in the right episode
     Given <state>
     When a new session asks for status and recovery guidance for that episode
@@ -83,7 +83,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_efficiency.test_bounded_pages_and_diffs
   # test_repo_map.test_selected_map_never_walks_sibling_slots
   # test_catalog.test_staging_page_uses_live_signatures_and_choices
-  @O08 @tested @post28 @porting @ignore
+  @O08 @tested @post28
   Scenario: Explore the code with bounded output
     Given an operator needs to find an existing capability
     When the operator searches help and inspects a Python definition
@@ -95,7 +95,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_cli.test_doctor_read_only
   # test_cli.test_doctor_fails_only_without_something_every_film_needs
   # test_cli.test_lint_report_and_doc_budgets
-  @O09 @tested @porting @ignore
+  @O09 @tested
   Scenario: Separate machine readiness from project fitness
     Given a workspace with a missing optional capability
     When the operator runs diagnostics
@@ -105,7 +105,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_metrics.test_discover_matches_actual_kickoff_forms
   # test_metrics.test_backend_duration_survives_sleep_and_multiple_rollouts
   # test_metrics.test_wall_clock_fallback_flags_gap_and_needs_no_goose_mapping
-  @O10 @tested @porting @ignore
+  @O10 @tested
   Scenario: Estimate production cost without treating idle time as work
     Given local session fixtures containing production kickoffs, restarts and long gaps
     When the operator discovers sessions and measures a production
@@ -122,7 +122,7 @@ Feature: Let an operator or assistant act on reliable local state
 
   # test_ratchet.test_dry_run_review_and_new_baseline
   # test_ratchet.test_approval_delivery_and_existing_files
-  @O12 @tested @porting @ignore
+  @O12 @tested
   Scenario: Preserve an existing benchmark
     Given an eligible movie with verified evidence
     When the operator previews a benchmark recording
@@ -141,7 +141,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_resources.test_queued_stop_never_launches_and_other_work_is_free
   # test_resources.test_bounded_queue_and_invalid_config
   # test_resources.test_interrupted_supervisor_does_not_free_a_live_command
-  @O14 @tested @porting @ignore
+  @O14 @tested
   Scenario: Coordinate auditions across episodes
     Given a voice job holds the one shared voice slot
     When another episode submits a voice job
@@ -152,7 +152,7 @@ Feature: Let an operator or assistant act on reliable local state
 
   # test_resources.test_policy_only_limits_heavy_jobs
   # test_resources.test_two_render_slots_and_one_independent_voice
-  @O15 @tested @porting @ignore
+  @O15 @tested
   Scenario: Limit whole cuts independently of voices
     Given two whole cuts occupy the default render slots
     When a third episode submits a whole cut and another submits voices
@@ -161,7 +161,7 @@ Feature: Let an operator or assistant act on reliable local state
     But ordinary prep and previews need no render slot
 
   # test_resources.test_take_reader_waits_without_starting_or_consuming_a_job
-  @O16 @tested @porting @ignore
+  @O16 @tested
   Scenario: Inspect takes during a new audition
     Given a previous audition exists and the next is in progress
     When the director asks for takes
@@ -169,7 +169,7 @@ Feature: Let an operator or assistant act on reliable local state
     And it returns the new takes on success, pending on timeout or failure on a failed audition
 
   # test_cli.test_iteration_is_scoped_to_the_live_cut_and_never_approves
-  @O17 @tested @porting @ignore
+  @O17 @tested
   Scenario: Carry a revision into a fresh conversation
     Given an unapproved candidate, a brief and review notes
     When the owner requests an iteration prompt with a new note
@@ -179,7 +179,7 @@ Feature: Let an operator or assistant act on reliable local state
 
   # test_audit.test_an_audit_writes_its_own_report_once_and_nothing_else
   # test_audit.test_a_batch_without_any_record_is_an_error
-  @O18 @tested @porting @ignore
+  @O18 @tested
   Scenario: Measure released films without touching them
     Given a batch of released films with their archives and chats
     When the auditor runs "corner metrics --audit" for the batch with a draft
@@ -192,7 +192,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_audit.test_a_film_made_in_several_chats_is_one_production
   # test_audit.test_other_chats_and_later_rounds_are_named_but_not_counted
   # test_metrics.test_discover_matches_actual_kickoff_forms
-  @O19 @tested @porting @ignore
+  @O19 @tested
   Scenario Outline: Count the work that made a film and nothing else
     Given <chat>
     When the auditor measures that film
@@ -210,7 +210,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_audit.test_every_call_gets_one_purpose
   # test_audit.test_work_beside_a_running_job_is_not_a_pure_look
   # test_audit.test_a_claude_session_keeps_its_rounds_steps_and_sleep_apart
-  @O20 @tested @porting @ignore
+  @O20 @tested
   Scenario: Say what an agent spent its time on
     Given a film whose voices stood in a queue and whose review movie rendered beside another film
     When the auditor measures its active time
@@ -220,7 +220,7 @@ Feature: Let an operator or assistant act on reliable local state
 
   # test_audit.test_what_a_film_said_in_cues_and_what_it_programmed
   # test_audit.test_a_helper_is_recognised_by_what_it_wraps
-  @O21 @tested @porting @ignore
+  @O21 @tested
   Scenario: Tell directing from programming
     Given a film with cues, untouched starter files, lines from an earlier film and code of its own
     When the auditor measures its production
@@ -230,7 +230,7 @@ Feature: Let an operator or assistant act on reliable local state
 
   # test_audit.test_older_rows_and_advice_travel_into_the_next_report
   # test_audit.test_the_kickoff_takes_whole_released_batches
-  @O22 @tested @porting @ignore
+  @O22 @tested
   Scenario: Take up where the last audit stopped
     Given an earlier report with baseline rows and ranked advice
     When the auditor starts the next batch
@@ -265,7 +265,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_resources.test_configuration_validation
   # test_resources.test_invalid_limits_never_launch
   # test_resources.test_disabled_and_two_slots_allow_concurrent_batches
-  @O25 @tested @porting @ignore
+  @O25 @tested
   Scenario: Validate limits before starting work
     Given a command with an invalid worker count, admission limit or sizing policy
     When the caller submits it
@@ -274,7 +274,7 @@ Feature: Let an operator or assistant act on reliable local state
 
   # test_resources.test_shared_transcription_across_jobs
   # test_resources.test_cache_hit_needs_no_admission
-  @O26 @tested @porting @ignore
+  @O26 @tested
   Scenario: Coordinate local recognition across films
     Given an alignment holds the single local recognition slot
     When another film asks for transcripts
@@ -285,7 +285,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_resources.test_transcription_stop_and_timeout
   # test_resources.test_clean_verification_deadline_bounds_nested_recognition
   # test_resources.test_transcription_survives_supervisor_loss
-  @O27 @tested @porting @ignore
+  @O27 @tested
   Scenario: End recognition without leaving a server or admitting extra work
     Given a film needs a private transcription server
     When admission expires or its queued job is stopped
@@ -296,7 +296,7 @@ Feature: Let an operator or assistant act on reliable local state
 
   # test_resources.test_rehearsal_beside_writer
   # test_resources.test_two_render_slots_and_one_independent_voice
-  @O28 @tested @porting @ignore
+  @O28 @tested
   Scenario: Keep interactive direction independent
     Given an episode writer is active
     When the filmmaker rehearses a frame beside it
@@ -307,7 +307,7 @@ Feature: Let an operator or assistant act on reliable local state
   # test_resources.test_resource_timings_separate_queue_and_execution
   # test_audit.test_nested_resource_waits_are_not_counted_twice
   # test_audit.test_measured_queue_wins_over_log_and_unstarted_job_has_no_work
-  @O29 @tested @porting @ignore
+  @O29 @tested
   Scenario: Account for a job once
     Given a job has explicit admission and work timings and a listener waits inside it
     When the auditor reads the job alongside older records and synchronous command results

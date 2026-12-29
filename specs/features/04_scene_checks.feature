@@ -101,7 +101,7 @@ Feature: Check the real edit, invented variations and authored constraints
   # test_check_replay.test_replay_does_not_attach_to_a_gate_or_vice_versa
   # test_scene_checks.test_isolate_replay_between_episodes
   # test_video_check.test_rules_shrink_and_replay
-  @C08 @tested @porting @ignore
+  @C08 @tested
   Scenario: Replay a saved failing case
     Given one episode has a failing example
     When the filmmaker requests replay

@@ -43,7 +43,7 @@ public static partial class Voicebank
     }
 
     /// Validate new audio before making its name visible. A concurrent winner keeps its recording.
-    static void Store(Context ctx, string relative, Action<string> produce)
+    static bool Store(Context ctx, string relative, Action<string> produce)
     {
         var path = Files.Inside(ctx.Root,relative);
         var folder = Path.GetDirectoryName(path)!;
@@ -54,8 +54,8 @@ public static partial class Voicebank
             produce(temp);
             var samples = Sound.Wav(temp);
             Require(Deviation(samples) > .004, relative, "near-silent take, audition a replacement");
-            try { File.Move(temp, path, false); }
-            catch (IOException) when (File.Exists(Files.Inside(ctx.Root,relative))) { Sound.Wav(path); }
+            try { File.Move(temp, path, false); return true; }
+            catch (IOException) when (File.Exists(Files.Inside(ctx.Root,relative))) { Sound.Wav(path); return false; }
         }
         finally { File.Delete(temp); }
     }
@@ -69,11 +69,12 @@ public static partial class Voicebank
     }
 
     /// Fetch one specified reading. Only an audition may synthesize a missing file.
-    public static JsonObject Take(Context ctx, JsonObject spec, bool generate = false, Repair? repair = null, IVoice? synthesizer = null)
+    public static JsonObject Take(Context ctx, JsonObject spec, bool generate = false, Repair? repair = null, IVoice? synthesizer = null, Action<string>? log = null)
     {
         string id = spec.S("id"), voice = spec.S("voice"), delivery = spec.S("delivery"), tag = spec.S("tag");
         string engine = Speaker(voice);
         var tool = synthesizer ?? Parts.Voices[engine];
+        bool made=false;
         string Fetch(string name, bool allow)
         {
             string relative = TakePath(voice, delivery, name);
@@ -81,13 +82,21 @@ public static partial class Voicebank
             {
                 if (!allow) throw new Failure($"{id}: no recording at {relative}, restore it or run gia build {ctx.Episode} voices");
                 uint seed = uint.Parse(TakeKey(voice,delivery,name)[..8], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
-                Store(ctx,relative,temp => tool.Record(ctx, voice, delivery, temp, seed));
+                made=Store(ctx,relative,temp => tool.Record(ctx, voice, delivery, temp, seed));
             }
             return relative;
         }
         string relative = Fetch(tag,generate);
         string file = Locate(ctx,relative);
         string hash = Files.Sha(file);
+        float[]? audition=null;
+        if (generate && log!=null)
+        {
+            audition=Sound.Wav(file);
+            int n=audition.Length;
+            log($"{id} 0 {(n+Sound.Spf-1)/Sound.Spf} {(double)n/Sound.Rate:F2} {spec.S("text")}");
+            log(made ? "audition: 0 cached, 1 generated" : "audition: 1 cached, 0 generated");
+        }
         bool shorten = spec.ContainsKey("shorten");
         string fix = spec.S("repair");
         if (shorten || fix.Length > 0)
@@ -113,7 +122,7 @@ public static partial class Voicebank
             Require(Sound.Raw(file).AsSpan().SequenceEqual(changed),id,"use a new repair name for new processing");
             hash = Files.Sha(file);
         }
-        var samples = Sound.Wav(file);
+        var samples = audition!=null && !shorten && fix.Length==0 ? audition : Sound.Wav(file);
         Require(Deviation(samples) > .004,id,"near-silent take, audition a replacement");
         Require(Files.Sha(file) == hash,id,"recording changed while reading it");
         var e = new JsonObject { ["id"] = id, ["speaker"] = spec.S("speaker"), ["text"] = spec.S("text") };

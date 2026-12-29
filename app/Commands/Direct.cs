@@ -41,6 +41,10 @@ public static partial class Direct
         }
         result.Note("phrase: custom keys").Note("camera: cut, ease, linear, lua • at + over or until within the shot • with THING fixes it there, follow THING goes along");
         result.Note("Rise from a chair • [\"up\",\"G\",\"place\",\"moment.bell\",{\"stand\":true,\"over\":30}] • use sit to settle");
+        var examples = Gia.Catalog.Holds(ctx).Select(item => item.Line).ToArray();
+        foreach (string line in examples.Take(2)) result.Note(line);
+        if (examples.Length > 0) result.Note("gia help holds • pocket, handoff, lid, carry • rehearse FRAME --try ID=JSON --contacts");
+        result.Data["holds"] = examples;
         result.Data["cues"] = cues;
         result.Data["actions"] = gestures;
         result.Data["custom"] = "phrase";
@@ -101,19 +105,29 @@ public static partial class Direct
     public static Result Run(Context ctx)
     {
         if (ctx.Arguments is [_, "rehearse" or "eyes" or "where" or "levels" or "trial", ..]) return DirectViews.Run(ctx);
-        var args = ctx.Parse("dry-run timing");
+        var args = ctx.Parse("dry-run timing detach","wait");
         if (args.Words is ["actions"]) return Actions(ctx);
         args.Require(2, 3);
-        ctx.Select(args[0]);
+        int n = ctx.Select(args[0]);
+        Contracts.Validate(ctx,n);
         var mode = args[1];
         string key = args.Count == 3 ? args[2] : "";
         if (args.Has("timing") && mode != "takes") throw Failure.Usage($"--timing does not go with {mode}");
         if (mode is "takes" or "take")
         {
             if (mode == "take" ? !Directions.Identifier(key) : key.Length != 0) throw Failure.Usage("Supply one ID for take only");
-            return Voicebank.Inspect(ctx,mode == "take" ? key : null,args.Has("timing"));
+            string reader = $"gia direct {n} {mode}"+(key!="" ? " "+key : args.Has("timing") ? " --timing" : "");
+            var pending=Jobs.AwaitAudition(ctx,n,args,reader);
+            if (pending!=null) return pending;
+            return Jobs.Beside(ctx,n,args.Has("timing") ? "timing" : mode,
+                () => Voicebank.Inspect(ctx,mode == "take" ? key : null,args.Has("timing")));
         }
-        if (mode == "preview") return args.Has("dry-run") ? new Result().Note($"dry-run: would preview {key}") : RenderCut.Preview(ctx,key);
+        if (mode is "preview" or "compile")
+        {
+            if (mode=="preview" ? !Directions.Identifier(key) : key!="") throw Failure.Usage("Give one ID for preview only");
+            if (!Jobs.Worker) return Jobs.Run(ctx,n,Jobs.Join(args.Words.Skip(1)),["direct",n.ToString(),..args.Words.Skip(1)],args);
+        }
+        if (mode=="preview") return RenderCut.Preview(ctx,key,Resources.Cancel);
         if (mode == "geometry") return int.TryParse(key,out var frame) ? Play.Geometry(ctx,frame) : throw Failure.Usage("Supply one frame number");
         if (mode is not ("check" or "compile" or "shot" or "actor"))
             throw Failure.Usage("Choose actions, check, compile, shot, actor, geometry or preview");

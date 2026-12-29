@@ -11,6 +11,7 @@ public static class Program
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+        if (args.Length!=0 && args[0] is "--job-worker" or "--job-execute") return Jobs.Work(args);
         return Dispatch(Home, args, Console.Out);
     }
 

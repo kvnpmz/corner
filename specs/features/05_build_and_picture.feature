@@ -11,7 +11,7 @@ Feature: Produce and inspect a cut without losing previous work
 
   # test_direct.test_prepare_commits_only_the_episode_before_final_prep
   # test_direct.test_parallel_preparations_and_local_cue_correction
-  @B02 @tested @porting @ignore
+  @B02 @tested
   Scenario: Prepare independent episodes in one checkout
     Given changed sources for two episodes and unrelated work
     When the filmmakers prepare their respective edits

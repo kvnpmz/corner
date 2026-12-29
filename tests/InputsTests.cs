@@ -45,6 +45,20 @@ public sealed class InputsTests : IDisposable
     }
 
     [Fact]
+    public void FilmShaderTravelsWithTheWorkprintAndChangingItInvalidatesTheScene()
+    {
+        const string name="window.glsl",original="float glow() { return 1.; }";
+        Files.Write(Local(name),original);
+        Directed.Compile(Ctx);
+        var receipt=Files.Load(Local("out/direction.json")).Obj();
+        Assert.Equal(Files.Sha(Local(name)),receipt.O("inputs").S(name));
+        RenderCut.Capture(Ctx,Local("out/versions/first"),RenderCut.Hashes(Ctx));
+        Files.Write(Local(name),"float glow() { return 0.; }");
+        Assert.Equal(original,File.ReadAllText(Local("out/versions/first/"+name)));
+        Assert.Contains(name,Assert.Throws<Failure>(()=>Directed.Load(Ctx)).Message);
+    }
+
+    [Fact]
     public void AChangedRecoveryClassAndAnExtraInputInvalidateTheEdit()
     {
         Directed.Compile(Ctx);

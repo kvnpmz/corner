@@ -99,6 +99,8 @@ internal static unsafe partial class NanoNative
     internal static partial void FreeSession(nint session);
     [LibraryImport(Binding, EntryPoint = "transcribe_run_params_init")]
     internal static partial void InitRun(out RunParams options);
+    [LibraryImport(Binding, EntryPoint = "transcribe_set_abort_callback")]
+    internal static partial void OnAbort(nint session,delegate* unmanaged<nint,byte> callback,nint context);
     [LibraryImport(Binding, EntryPoint = "transcribe_run")]
     internal static partial int Run(nint session, float* samples, int count, in RunParams options);
     [LibraryImport(Binding, EntryPoint = "transcribe_full_text")]

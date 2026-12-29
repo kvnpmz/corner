@@ -31,3 +31,25 @@ cpu_threads = 0
 mesh_workers = 0
 sizing = "current"
 queue_timeout_seconds = 1800
+
+[listen]
+judge = "codex"
+codex = "codex"
+
+[look]
+claude = "claude"
+codex = "codex"
+
+[verify]
+step_timeout_seconds = 1800
+excerpt_lines = 8
+
+[metrics]
+sessions = "metrics/sessions.toml"
+baseline = "metrics/baseline.json"
+episodes_jsonl = "metrics/episodes.jsonl"
+goose_db = "metrics/goose.sqlite"
+codex_dir = "metrics/codex"
+codex_index = "metrics/session_index.jsonl"
+claude_dir = "metrics/claude"
+goose_cutoff = "2026-12-12 22:00"

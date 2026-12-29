@@ -76,14 +76,13 @@ public static partial class Ratchet
     /// Prefer local delivery evidence as a unit, falling back to the read-only history only when absent.
     public static JsonObject Baseline(Context ctx,int n) => Evidence(() =>
     {
-        string movie = ctx.PathTo("masters",$"part{n}.mp4"), record = ctx.PathTo("masters",$"part{n}.checks.json");
+        string movie = Contracts.Master(ctx,n), record = ctx.PathTo("masters",$"part{n}.checks.json");
         string pin = ctx.PathTo("benchmarks",$"part{n}.json"), root = ctx.Root;
         string corner = ctx.Settings.Text("paths.corner");
-        bool historical = !Path.Exists(movie) && !Path.Exists(record) && n <= 56 && corner.Length > 0;
+        bool historical = movie != ctx.PathTo("masters",$"part{n}.mp4");
         if (historical)
         {
             root = Path.GetFullPath(corner);
-            movie = Files.Inside(root,"films",$"part{n}.mp4");
             record = Files.Inside(root,"films",$"part{n}.checks.json");
             if (!Path.Exists(pin)) pin = Files.Inside(root,"benchmarks",$"part{n}.json");
         }

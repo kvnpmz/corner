@@ -5,12 +5,7 @@ namespace Gia;
 /// Respect host processor visibility, CPU quota and the operator’s configured ceiling.
 public readonly record struct Capacity(int Visible, int Budget)
 {
-    public static readonly IReadOnlyDictionary<string, Func<Capacity, int>> Sizing =
-        new Dictionary<string, Func<Capacity, int>>(StringComparer.Ordinal)
-        {
-            ["current"] = c => c.Visible / 2,
-            ["quota"] = c => c.Budget / 2
-        };
+    public static IReadOnlyDictionary<string, Func<Capacity, int>> Sizing => Parts.Sizing;
 
     public static int? Quota(string text)
     {

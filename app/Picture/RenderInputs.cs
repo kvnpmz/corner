@@ -38,11 +38,14 @@ public static partial class RenderCut
         foreach (var name in new[] { "app","native","house","shaders","scripts" })
             foreach (string path in Tree(Files.Inside(ctx.Home,name)))
                 if (Path.GetExtension(path) is ".cs" or ".csproj" or ".zig" or ".glsl" or ".lua" or ".py")
-                    yield return (Path.GetRelativePath(ctx.Home,path),path);
+                {
+                    string key=Path.GetRelativePath(ctx.Home,path);
+                    if (!Inputs.Telling(key)) yield return (key,path);
+                }
         foreach (string name in new[] { "cast","cast_sh2","props","vehicles","tex","fonts" })
             foreach (string path in Tree(Files.Inside(ctx.Home,"library",name)))
                 yield return (Path.GetRelativePath(ctx.Home,path),path);
-        yield return ("compiled/Gia.dll",typeof(RenderCut).Assembly.Location);
+        yield return Inputs.EngineBuild();
         yield return ("compiled/libgia_native.so",Files.Inside(AppContext.BaseDirectory,"libgia_native.so"));
     }
 
@@ -67,7 +70,7 @@ public static partial class RenderCut
             File.Copy(source,target);
         }
         foreach (var name in Directory.EnumerateFiles(ctx.Film).Select(Path.GetFileName).OfType<string>())
-            if (Path.GetExtension(name) is ".lua" or ".md") Copy(Files.Inside(ctx.Film,name),name);
+            if (Path.GetExtension(name) is ".lua" or ".md" or ".glsl") Copy(Files.Inside(ctx.Film,name),name);
         foreach (var name in Directory.EnumerateFiles(ctx.Out).Select(Path.GetFileName).OfType<string>())
             if (Path.GetExtension(name) is ".json" or ".srt") Copy(Files.Inside(ctx.Out,name),name);
         foreach (string original in new[] { Files.Inside(ctx.Film,"media"),Files.Inside(ctx.Out,"audio") })

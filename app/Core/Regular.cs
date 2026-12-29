@@ -12,6 +12,10 @@ public static partial class Files
         [FieldOffset(20)] public uint User;
         [FieldOffset(24)] public uint Group;
         [FieldOffset(28)] public ushort Mode;
+        [FieldOffset(32)] public ulong Inode;
+        [FieldOffset(128)] public uint Major;
+        [FieldOffset(132)] public uint Minor;
+        [FieldOffset(136)] public ulong Device;
     }
 
     [LibraryImport("libc", EntryPoint = "statx", StringMarshalling = StringMarshalling.Utf8)]
@@ -22,6 +26,26 @@ public static partial class Files
 
     [LibraryImport("libc", EntryPoint="lchown", StringMarshalling=StringMarshalling.Utf8,SetLastError=true)]
     private static partial int Give(string path,uint user,uint group);
+
+    static bool Identity(string path,out StatxInfo info) =>
+        Statx(-100,path,0x100,0x100,out info) == 0 && (info.Mask&0x100) != 0;
+
+    internal static bool NullDevice(string path) => OperatingSystem.IsLinux() &&
+        Statx(-100,path,0x100,1,out var info)==0 && (info.Mask&1)!=0 &&
+        (info.Mode&0xf000)==0x2000 && info.Major==1 && info.Minor==3;
+
+    /// Check that both names are on a common filesystem before creating a hard link.
+    public static bool SameDevice(string first,string second) => OperatingSystem.IsLinux() &&
+        Identity(first,out var a) && Identity(second,out var b) && a.Device == b.Device;
+
+    /// Distinguish a partially moved file from a different file with identical contents.
+    public static bool SameFile(string first,string second) => OperatingSystem.IsLinux() &&
+        Identity(first,out var a) && Identity(second,out var b) && a.Device == b.Device && a.Inode == b.Inode;
+
+    /// Retain an inherited lock only when its open descriptor still identifies the expected local file.
+    public static bool SameDescriptor(int fd,string path) => OperatingSystem.IsLinux() && fd >= 0 &&
+        Statx(fd,"",0x1000,0x100,out var a) == 0 && (a.Mask&0x100) != 0 && Identity(path,out var b) &&
+        a.Device == b.Device && a.Inode == b.Inode;
 
     /// Require a single link for a file that an author can replace.
     public static bool Singular(string path) => Regular(path) && (!OperatingSystem.IsLinux() ||

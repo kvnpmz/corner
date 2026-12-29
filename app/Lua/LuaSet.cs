@@ -63,7 +63,7 @@ public sealed partial class LuaSet
         Paint = settings["paint"]?.Str();
         if (Paint is not null && (!Paint.EndsWith(".glsl", StringComparison.Ordinal) ||
             Paint != Path.GetFileName(Paint) || Paint.Contains('\\') || Paint.StartsWith('.')))
-            throw new Failure("set.paint needs the name of a shader inside the film's media folder");
+            throw new Failure("set.paint needs the name of a shader in the film folder");
         Painters = settings.A("painters").Strings();
         crew.CheckPainters(Painters);
         details = lua.Has("set", "details");

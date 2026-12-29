@@ -24,14 +24,26 @@ public static class ConvertFilm
     /// Import source files and approved take references without claiming a new number or copying an approval.
     public static Result Run(Context ctx)
     {
-        var args = ctx.Parse();
+        var args = ctx.Parse("records");
         args.Require(1);
         int number = ctx.Select(args[0]);
         if (number is < 18 or > 56) throw Failure.Usage("Choose a released source from 18 to 56");
         var source = Path.Combine(ctx.Settings.Text("paths.archive"), "part" + number);
         if (!Directory.Exists(source)) throw Failure.Missing("Missing source folder " + source);
+        using var held = Locks.Film(ctx,number);
+        Contracts.Guard(ctx,number);
         var dest = ctx.Film;
         string Read(string path) => File.ReadAllText(Path.Combine(source, path));
+        bool records=args.Has("records");
+        if (records)
+        {
+            foreach (string name in new[]{"script.md","voices.lua","scene.lua","card.md"})
+                if (!Files.Singular(Files.Inside(dest,name)))
+                    throw Failure.Refuse($"Supply the existing translation first. Missing {name}");
+            Contracts.CheckCard(ctx,number);
+            Contracts.Unlinked(dest);
+            Contracts.Missing(ctx,number);
+        }
         var cues = Files.Load(Path.Combine(source, "cues.json")).Obj();
         var voices = Files.Load(Path.Combine(source, "voices.json")).Obj();
         bool blocking = File.Exists(Files.Inside(dest, "blocking.lua"));
@@ -48,15 +60,19 @@ public static class ConvertFilm
         if (File.Exists(Path.Combine(source, "take-decisions.json"))) inputs["out/take-decisions.json"] = Read("take-decisions.json");
         if (File.Exists(Path.Combine(source, "checks/review-notes.txt")))
             inputs["notes.md"] = "# Notes on the original cut\n\n" + Read("checks/review-notes.txt");
+        if (records)
+            foreach (var name in inputs.Keys.Where(k=>!k.StartsWith("out/",StringComparison.Ordinal)).ToArray()) inputs.Remove(name);
         var paths = inputs.Keys.ToDictionary(name => name, name => Files.Inside(dest, name));
         foreach (var (name, path) in paths)
             if (File.Exists(path) && File.ReadAllText(path) != inputs[name])
                 throw Failure.Refuse($"Existing file differs: {name}. Keep the author's changes.");
         foreach (var (name, path) in paths)
             if (!File.Exists(path)) Files.Write(path, inputs[name], false);
-        var result = new Result().Note($"Converted film {number} in {dest}");
+        Contracts.Provision(ctx,number);
+        var result = new Result().Note(records ? $"Restored the saved voice choices and clock for film {number}" : $"Converted film {number} in {dest}");
         result.Artifacts["film"] = dest;
         result.Artifacts["files"] = inputs.Keys;
+        if (records) return result.Suggest($"gia prepare {number}");
         if (!blocking && File.Exists(Path.Combine(source, "blocking.py")))
             result.Note("Port the film's own motion, lens and prop functions to Lua before compiling.");
         return result.Note("The set, sound and film checks need their own Lua modules.");
