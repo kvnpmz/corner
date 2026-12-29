@@ -22,7 +22,7 @@ public sealed class Rig
 
     public Rig(string? folder = null)
     {
-        folder ??= Cast;
+        folder ??= Bones.Cast;
         var data = new Npz(Path.Combine(folder, "skeleton.npz"));
         Order = data["bones"].Strings();
         Names = data["names"].Strings();
@@ -110,16 +110,26 @@ public sealed class Rig
         var points = new Vec[rest.Length];
         var rotations = new Mat[rest.Length];
         Span<float> blend = stackalloc float[12];
+        Span<float> odd = stackalloc float[8];
+        int block = rest.Length / 12 * 12;
+        int splitEnd = rest.Length - block >= 8 ? block + 8 : block;
+        int paired = weights.Columns / 8 * 8;
         for (int i = 0; i < rest.Length; i++)
         {
             blend.Clear();
+            bool split = i >= block && i < splitEnd;
+            if (split) odd.Clear();
             for (int j = weights.Start[i]; j < weights.Start[i + 1]; j++)
             {
-                int offset = 12 * weights.Bone[j];
+                int bone = weights.Bone[j], offset = 12 * bone;
                 float w = weights.Amount[j];
-                for (int k = 0; k < blend.Length; k++)
-                    blend[k] = MathF.FusedMultiplyAdd(w, matrices[offset + k], blend[k]);
+                int k = 0;
+                if (split && bone < paired && (bone & 1) != 0)
+                    for (; k < 8; k++) odd[k] = MathF.FusedMultiplyAdd(w, matrices[offset + k], odd[k]);
+                for (; k < blend.Length; k++) blend[k] = MathF.FusedMultiplyAdd(w, matrices[offset + k], blend[k]);
             }
+            if (split)
+                for (int k = 0; k < 8; k++) blend[k] += odd[k];
             var spin = new Mat(blend[0], blend[1], blend[2], blend[4], blend[5], blend[6], blend[8], blend[9], blend[10]);
             var v = rest[i];
             points[i] = new(spin.R0.Dot(v) + blend[3], spin.R1.Dot(v) + blend[7], spin.R2.Dot(v) + blend[11]);

@@ -25,8 +25,9 @@ public static class Parts
     {
         ["build"] = new(Build.Run, "Build and wait", "gia build 56 voices", "gia build 56 approve"),
         ["convert"] = new(ConvertFilm.Run, "Translate released cues and readings into editable Lua", "gia convert 56"),
-        ["direct"] = new(Direct.Run, "Check, measure and preview a scene", "gia direct actions", "gia direct 56 compile", "gia direct 56 shot shoe"),
+        ["direct"] = new(Direct.Run, "Check, measure and preview a scene", "gia direct actions", "gia direct 56 compile", "gia direct 56 shot shoe", "gia direct 56 geometry 665"),
         ["doctor"] = new(Doctor.Run, "Check this computer and prove the film tools work together", "gia doctor --json"),
+        ["geometry"] = new(Geometry.Run, "Dress a cast member and count the triangles and material maps", "gia geometry --cast M", "gia geometry --cast D --path legacy"),
         ["help"] = new(Help.Run, "List commands or explain one", "gia help doctor")
     };
 

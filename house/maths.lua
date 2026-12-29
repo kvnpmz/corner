@@ -101,6 +101,19 @@ matrix = operator("mat", {
     __unm = function(a) return matrix(-a[1], -a[2], -a[3]) end
 })
 
+--- Read fitted positions or rotations by bone name from the current pose.
+function api.joints(id, channel)
+    assert(channel == "P" or channel == "R", "choose positions or rotations")
+    local convert = channel == "P" and vec or mat
+    return operator("joints", {
+        __index = function(_, name)
+            local value = gia("joint", id, channel, name)
+            if value then return convert(value) end
+        end,
+        __newindex = function() error("change joints through repose", 2) end
+    })()
+end
+
 --- Locate a mark, prop or part of an actor on a given frame.
 function api.spot(name, frame, side)
     local result = gia("spot", name, frame, side or "L")

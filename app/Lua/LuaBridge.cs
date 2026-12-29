@@ -41,7 +41,7 @@ public sealed partial class FilmLua
         {
             if (state != lua.Handle || !lua.CheckStack(256)) throw new InvalidOperationException("Invalid Lua stack");
             string name = Text(1);
-            resolving = name is "spot" or "prop_at";
+            resolving = name is "spot" or "prop_at" or "pose.crew";
             switch (name)
             {
                 case "rng":

@@ -71,11 +71,14 @@ public sealed unsafe partial class FilmFont : IDisposable
     readonly Lock sync = new();
     nint library, face, stroker;
 
+    public int PixelSize { get; }
+
     public FilmFont(string path, int size)
     {
         Data.Require(OperatingSystem.IsLinux() && IntPtr.Size == 8, "lettering", "use 64-bit Linux with FreeType and Raqm");
         Data.Require(File.Exists(path), "lettering", "restore " + path);
         Data.Require(size > 0, "lettering", "choose a positive font size");
+        PixelSize = size;
         try
         {
             Check(FT_Init_FreeType(out library));
@@ -164,13 +167,13 @@ public sealed unsafe partial class FilmFont : IDisposable
     }
 
     /// Draw a row into an eight-bit opacity mask from its left baseline.
-    public void Draw(Span<byte> pixels, int width, int x, int baseline, string text, int stroke = 0)
+    public void Draw(Span<byte> pixels, int width, int x, int baseline, string text, int stroke = 0, int fractionX = 0, int fractionY = 0)
     {
         Data.Require(width > 0 && pixels.Length % width == 0 && stroke >= 0, "lettering", "supply complete rows and a nonnegative stroke");
         int height = pixels.Length / width;
         lock (sync)
         {
-            int penX = 0, penY = 0;
+            int penX = fractionX, penY = -fractionY;
             foreach (var g in Shape(text).Glyphs)
             {
                 var mask = Raster(g.Index, stroke);

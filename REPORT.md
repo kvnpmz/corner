@@ -1,6 +1,6 @@
 # How GIA compares
 
-**The sound and movement match the released films within the agreed limits.** Work on the pictures, checks, commands, surrounding jobs and trial is still under way. There is no release decision yet.
+**The sound, movement and geometry match the released films within the agreed limits.** Work on the pictures, checks, commands, surrounding jobs and trial is still under way. There is no release decision yet.
 
 Across Parts 18 through 56, GIA reproduced all 65,556 frame numbers, 1,136 shots and 1,968 cue spans. The largest movement difference was less than two trillionths. The original line and word times keep this comparison fair.
 

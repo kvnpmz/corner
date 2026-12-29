@@ -43,7 +43,7 @@ public sealed class Context
 
     static readonly HashSet<string> Values = new(StringComparer.Ordinal)
     {
-        "--notes", "--decision", "--sha", "--episodes", "--discover", "--audit", "--scratch", "--from", "--until",
+        "--cast", "--path", "--notes", "--decision", "--sha", "--episodes", "--discover", "--audit", "--scratch", "--from", "--until",
         "--wait", "--watch", "--only", "--episode", "--symbol", "--callers", "--budget", "--page", "--if-sha", "--base",
         "--movie", "--compare", "--shot", "--frames", "--crop", "--board", "--before", "--frame", "--checks",
         "--events", "--snapshot", "--archive-iteration", "--ask", "--choices", "--effort", "--against", "--title",

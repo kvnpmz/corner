@@ -69,7 +69,7 @@ public sealed partial class FilmLua
             if not code then return end
             local function operator(kind, functions)
                 local meta = {__metatable = kind}
-                for _, operation in ipairs({"__index", "__add", "__sub", "__mul", "__div", "__unm", "__pow", "__len"}) do
+                for _, operation in ipairs({"__index", "__newindex", "__add", "__sub", "__mul", "__div", "__unm", "__pow", "__len"}) do
                     meta[operation] = functions[operation]
                 end
                 return function(...) return setmetatable({...}, meta) end

@@ -224,7 +224,7 @@ public static class Hands
     }
 
     public static Pose Body(IReadOnlyDictionary<string, double> channels, int frame) =>
-        Perform.Pose(Perform.Columns.Select(name => channels[name]).ToArray(), frame);
+        Perform.Pose(Perform.Columns.Select(name => channels[name]).ToArray(), frame) with { Channels = channels };
 
     public static Arm Settled(Pose p, string side) =>
         Perform.Arm(p.Row, Sign(side), side, new Vec(p.Row.AsSpan(0, 3)), p.C);

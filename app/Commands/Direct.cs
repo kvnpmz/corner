@@ -112,8 +112,9 @@ public static partial class Direct
             if (mode == "take" ? !Directions.Identifier(key) : key.Length != 0) throw Failure.Usage("Supply one ID for take only");
             return Voicebank.Inspect(ctx,mode == "take" ? key : null,args.Has("timing"));
         }
+        if (mode == "geometry") return int.TryParse(key,out var frame) ? Play.Geometry(ctx,frame) : throw Failure.Usage("Supply one frame number");
         if (mode is not ("check" or "compile" or "shot" or "actor"))
-            throw Failure.Usage("Choose actions, check, compile, shot or actor");
+            throw Failure.Usage("Choose actions, check, compile, shot, actor or geometry");
         if ((mode is "shot" or "actor") != (key != "") || key != "" && !Directions.Identifier(key))
             throw Failure.Usage("Supply one ID for shot or actor");
         if (!File.Exists(Files.Inside(ctx.Film, "scene.lua")))

@@ -10,6 +10,15 @@ build_gia() (
         mkdir -p library
         cp -R /workspace/corner/library/cast library/cast
     fi
+    if [ -d /workspace/corner/library/vehicles/pink_coupe ]; then
+        mkdir -p library/tex
+        cp -n /workspace/corner/library/tex/corrugated.png library/tex/
+        mkdir -p library/vehicles library/props library/cast_sh2
+        cp -n /workspace/corner/library/cast_sh2/*.glb library/cast_sh2/
+        cp -Rn /workspace/corner/library/vehicles/pink_coupe library/vehicles/
+        cp -n /workspace/corner/car/decimation_tests/no_spoiler/white_mesh_no_spoiler_2500_vertices.glb library/vehicles/pink_coupe/
+        cp -Rn /workspace/corner/library/props/marv_pistol library/props/
+    fi
     if [ -d /workspace/corner/engine/fonts ]; then
         mkdir -p library/fonts library/music
         cp -n /workspace/corner/engine/fonts/Inter-Bold.ttf /workspace/corner/engine/fonts/Inter-LICENSE.md library/fonts/

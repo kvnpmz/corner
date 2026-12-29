@@ -50,3 +50,13 @@ Use your own film number. A remake with saved choices can go straight to `prep`.
 Prep makes the performance, subtitles and sound layers. `sound.lua` says when to place each sound and how to mix it. Use `house.audio` for the shared effects. `checks.lua` can call for silence, a sound on a particular frame or conditions on the individual layers.
 
 The local listener hears both the words and their times. The doctor reports which chip it uses. On a machine without working Vulkan you can explicitly change the setting in `gia.toml` to `cpu`. If a word sounds wrong, the check listens again with a little silence on each side. [The listening comparison](guides/Listening.md) names every change in the old films.
+
+## Inspect a figure
+
+```sh
+./gia geometry --cast M
+./gia geometry --cast D --path legacy
+./gia direct 56 geometry 665 --json
+```
+
+The first two dress one actor in the current or earlier wardrobe. The last command uses the actual film, with its props, body movement, shadows, surfaces and any view through a window. Geometry here is measured before lighting and subtitles. The shared drawings read copies of the cast, car and props in `library`. The lettering uses the supplied Aileron face. Its licence sits beside it.
