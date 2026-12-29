@@ -28,7 +28,7 @@ goons is a fed.
 Which one of us?
 
 8
-00:00:10,200 --> 00:00:13,267
+00:00:10,200 --> 00:00:13,133
 He says only a fed has
 a clean search history.
 
@@ -90,7 +90,7 @@ Good. Keep going.
 I'm not making it up.
 
 22
-00:00:34,467 --> 00:00:35,633
+00:00:34,467 --> 00:00:35,533
 Out of a holster.
 
 23
