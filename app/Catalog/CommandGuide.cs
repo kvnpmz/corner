@@ -45,9 +45,22 @@ public static class CommandGuide
             "Give the path to a local text file. The film must already have a production log.")
     ];
 
+    static readonly Entry[] Numbers =
+    [
+        new("daily","Fill missing channels for today on the signed-in desktop",
+            "Running gia numbers alone does the same. Leave the screen, keyboard, mouse and clipboard free."),
+        new("pull [--platform youtube|instagram|tiktok]","Collect all channels again, or retry one on the desktop",
+            "This uses Firefox and replaces the clipboard. Only the owner should run it."),
+        new("report [--date YYYY-MM-DD]","Read the latest or a dated review offline"),
+        new("history","List attempts and coverage offline"),
+        new("path [--date YYYY-MM-DD]","Print the latest or a dated folder offline"),
+        new("reindex","Rebuild the local database from saved files offline")
+    ];
+
     static Entry[]? Entries(string name) => name switch
     {
         "batch" => Batch,
+        "numbers" => Numbers,
         _ => null
     };
 

@@ -5,6 +5,36 @@ GIA_ROOT=${GIA_ROOT%/*}
 export GIA_ROOT
 . "$GIA_ROOT/.env"
 app="$GIA_ROOT/.build/bin/Gia/Release/net10.0/Gia"
+desktop="$GIA_ROOT/.exports/desktop/Gia"
+if [ -x "$desktop" ]; then
+    numbers_command() {
+        while [ "$#" -gt 0 ]; do
+            case "$1" in
+                --json|--quiet|--project=*) shift ;;
+                --project) [ "$#" -gt 1 ] || return 1; shift 2 ;;
+                numbers) return 0 ;;
+                help|-h|--help) [ "${2:-}" = numbers ]; return ;;
+                *) return 1 ;;
+            esac
+        done
+        return 1
+    }
+    if numbers_command "$@"; then
+        if [ ! -f "$GIA_ROOT/app/Gia.csproj" ] || [ ! -x "$app" ] ||
+            [ "$desktop" -nt "$app" ] || ! command -v dotnet >/dev/null 2>&1; then
+            exec "$desktop" "$@"
+        fi
+    elif [ ! -f "$GIA_ROOT/app/Gia.csproj" ]; then
+        case "${1:-}" in
+            ""|help|-h|--help) exec "$desktop" help numbers ;;
+            *) echo "This desktop package includes only ./gia numbers" >&2; exit 2 ;;
+        esac
+    fi
+fi
+if [ "${1:-}" = publish-numbers ]; then
+    if [ "$#" -ne 1 ]; then echo 'Usage: ./gia publish-numbers' >&2; exit 2; fi
+    exec sh "$GIA_ROOT/scripts/publish-numbers.sh"
+fi
 build_gia() (
     cd "$GIA_ROOT"
     if [ ! -e library/cast ] && [ -d /workspace/corner/library/cast ]; then
@@ -13,21 +43,21 @@ build_gia() (
     fi
     if [ -d /workspace/corner/library/vehicles/pink_coupe ]; then
         mkdir -p library/tex
-        cp -n /workspace/corner/library/tex/corrugated.png library/tex/
+        cp --update=none /workspace/corner/library/tex/corrugated.png library/tex/
         mkdir -p library/vehicles library/props library/cast_sh2
-        cp -n /workspace/corner/library/cast_sh2/*.glb library/cast_sh2/
-        cp -Rn /workspace/corner/library/vehicles/pink_coupe library/vehicles/
-        cp -n /workspace/corner/car/decimation_tests/no_spoiler/white_mesh_no_spoiler_2500_vertices.glb library/vehicles/pink_coupe/
-        cp -Rn /workspace/corner/library/props/marv_pistol library/props/
+        cp --update=none /workspace/corner/library/cast_sh2/*.glb library/cast_sh2/
+        cp -R --update=none /workspace/corner/library/vehicles/pink_coupe library/vehicles/
+        cp --update=none /workspace/corner/car/decimation_tests/no_spoiler/white_mesh_no_spoiler_2500_vertices.glb library/vehicles/pink_coupe/
+        cp -R --update=none /workspace/corner/library/props/marv_pistol library/props/
     fi
     if [ -d /workspace/corner/engine/fonts ]; then
         mkdir -p library/fonts library/music
-        cp -n /workspace/corner/engine/fonts/Inter-Bold.ttf /workspace/corner/engine/fonts/Inter-LICENSE.md library/fonts/
-        cp -n /workspace/corner/audio/music/neon_drive.wav /workspace/corner/audio/music/skyline_car.mp3 library/music/
+        cp --update=none /workspace/corner/engine/fonts/Inter-Bold.ttf /workspace/corner/engine/fonts/Inter-LICENSE.md library/fonts/
+        cp --update=none /workspace/corner/audio/music/neon_drive.wav /workspace/corner/audio/music/skyline_car.mp3 library/music/
     fi
     if [ -f /workspace/tools/corner/baseline-2026-12-14.json ] && [ ! -e metrics/baseline.json ]; then
         mkdir -p metrics
-        cp -n /workspace/tools/corner/baseline-2026-12-14.json metrics/baseline.json
+        cp --update=none /workspace/tools/corner/baseline-2026-12-14.json metrics/baseline.json
     fi
     source_nano="$(awk -F'"' '/^nano = / {print $2}' gia.toml)"
     if [ -d "$source_nano/models/nano" ] && [ -d "$source_nano/work/site" ]; then
@@ -41,7 +71,7 @@ build_gia() (
 )
 if [ "${1:-}" = bootstrap ]; then
     build_gia
-    exit
+    exec sh "$GIA_ROOT/scripts/publish-numbers.sh"
 fi
 if [ ! -x "$app" ]; then
     build_gia >&2

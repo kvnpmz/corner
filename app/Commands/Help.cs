@@ -25,6 +25,7 @@ public static class Help
         "listen"=>"CLIP ... --ask QUESTION [--choices WORDS] [--fresh] [--ours] [--effort EFFORT] [--wait SECONDS]",
         "look"=>"N [--movie FILE | --fine NUMBER \"REASON\" | --tell | --repair] [--by VIEWER]",
         "metrics"=>"[--episodes RANGE] [--discover N] [--write] [--audit A-B] [--against A-B] [--draft]",
+        "numbers"=>"[daily | pull [--platform youtube|instagram|tiktok] | report [--date YYYY-MM-DD] | history | path [--date YYYY-MM-DD] | reindex]",
         "new"=>"N [--dry-run]",
         "prepare"=>"N [--candidate] [--until STEP]"+Wait,
         "prompt"=>"write | plan | save | check | produce | iterate | keep | release | audit [N | A-B] [FILE] [--decision TEXT] [--title TITLE] [--replace SHA] [--dry-run] [--notes WORDS] [--sha SHA]",

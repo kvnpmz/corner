@@ -63,7 +63,7 @@ public static class BatchPosts
             {
                 var info=state.O(site);
                 if (info.S("status")!="ok") continue;
-                string folder=Files.Inside(run,site);
+                string folder=NumbersStore.Site(store.Analytics,run,site);
                 if (Existing(Files.Inside(folder,SavedNumbers.Raw[site]))==null || !seen.Add(folder)) continue;
                 string stamp=info.S("profile_observed");
                 if (stamp=="") stamp=info.S("verified");

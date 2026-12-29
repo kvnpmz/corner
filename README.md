@@ -4,7 +4,7 @@ GIA is the Goon Intelligence Agency. Marv and Gus make one-minute comedies. This
 
 Start with [House Rules](masters/56-House-Rules.mp4). Corner plays on the left and GIA on the right. Both soundtracks are there. Your player starts on GIA’s. The other pairs are [Scheduling Conflicts](masters/31-Scheduling-Conflicts.mp4), [Wrong Bank](masters/47-Wrong-Bank.mp4) and [In Your Area](masters/53-In-Your-Area.mp4). None is a new release.
 
-The four films and their checks work here. GIA can also learn from the saved results and plan a batch. Work is continuing on the desktop collector, audits, search, workshop and a film from a fresh brief. [Progress](PROGRESS.md) says what has been tested.
+The four films and their checks work here. GIA can also learn from the saved results and plan a batch. The desktop reader works on the saved reports. Only you can try the signed-in collection. Work is continuing on audits, search, the workshop and a film from a fresh brief. [Progress](PROGRESS.md) says what has been tested.
 
 ## Try it
 
@@ -17,9 +17,15 @@ From this folder, run
 ./gia test
 ```
 
-The first command builds the application, native library and tests. It needs .NET 10, Zig 0.17.0, NuGet and the Linux graphics and movie tools on this computer. The doctor draws a small lit triangle and puts a one-second movie in `.build/doctor/triangle.mp4`. The tests run the 171 original scenarios about the software. Another 46 describe decisions or observations and stay as reading.
+The first command builds the application, native library, tests and Linux desktop package. It needs .NET 10, Zig 0.17.0, NuGet and the Linux graphics and movie tools on this computer. The doctor draws a small lit triangle and puts a one-second movie in `.build/doctor/triangle.mp4`. The tests run the 171 original scenarios about the software. Another 46 describe decisions or observations and stay as reading.
 
 Keep [PLAN.md](PLAN.md) and [TASK.md](TASK.md) with this copy. The command lives here. Nothing needs installation in the original studio.
+
+## Your video numbers
+
+Run `./gia numbers history` or `./gia numbers report` for the saved readings. On your usual desktop, in this same folder, run `./gia numbers` for the first collection. **Leave the desktop free. It replaces the clipboard.** The reader comes with its own runtime and uses your signed-in Firefox. See [what to expect](guides/Desktop.md).
+
+Use `./gia publish-numbers` to make just the desktop build and its private archive in `.exports/gia-numbers-linux-x64.tar.gz`. The shared folder here is ready to use. Four small files stay in JavaScript because Firefox runs them on the dashboard pages. They are `scripts/calendar.js`, `instagram.js`, `panels.js` and `tiktok.js`.
 
 ## Read the results so far
 

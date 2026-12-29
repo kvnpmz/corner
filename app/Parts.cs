@@ -87,6 +87,13 @@ public static class Parts
         ["goose"] = new GooseChat()
     };
 
+    public static readonly IReadOnlyDictionary<string, IVideoPlatform> VideoPlatforms = new Dictionary<string, IVideoPlatform>
+    {
+        ["youtube"] = new YouTubePlatform(),
+        ["instagram"] = new InstagramPlatform(),
+        ["tiktok"] = new TikTokPlatform()
+    };
+
     public static readonly Dictionary<string, Command> Commands = new(StringComparer.Ordinal)
     {
         ["batch"] = new(BatchCommand.Run,"Make batches and learn","gia batch status","gia batch ask --traits","gia batch film 37","gia batch prepare PARTS","gia batch run BATCH"),
@@ -97,6 +104,7 @@ public static class Parts
         ["doctor"] = new(Doctor.Run, "Test this machine", "gia doctor --json"),
         ["fork"] = new(Fork.Run, "Claim a film", "gia fork 26 --dry-run", "gia fork 26 --from 24"),
         ["prepare"] = new(Prepare.Run, "Commit and prepare", "gia prepare 56", "gia prepare 56 --candidate --until movie"),
+        ["numbers"] = new(NumbersCommand.Run, "Review video numbers", "gia numbers history", "gia numbers report", "gia numbers report --date 2026-12-28", "gia numbers path", "gia numbers reindex"),
         ["new"] = new(New.Run, "Same as fork", "gia new 26"),
         ["status"] = new(Status.Run, "Show progress", "gia status 56", "gia status 56 --resume", "gia status --brief --json", "gia status 56 --brief --watch 120"),
         ["explain"] = new(Explain.Run, "Diagnose a failure", "gia explain", "gia explain engine-stale --episode 56", "gia explain -"),
@@ -121,6 +129,7 @@ public static class Parts
 
     public static Dictionary<string, string[]> Strategies() => new()
     {
+        ["video_platform"] = VideoPlatforms.Keys.ToArray(),
         ["chat_runner"] = ChatRunners.Keys.ToArray(),
         ["voices"] = Voices.Keys.ToArray(),
         ["listener"] = Listeners.Keys.ToArray(),

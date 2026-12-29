@@ -59,7 +59,9 @@ public sealed class BatchPlanningTests
         foreach (var text in new[]{"charity auction","Marv wears a bow tie.","Goon or gooning is said within the first 10 seconds.",
             "The word005 thing happens at the bakery.","Undercover as a librarian","WRITING.md","Studio Sample"})
             Assert.Contains(text,page);
-        Assert.DoesNotMatch(@"%|\bviews\b|stayed|YouTube|TikTok|Instagram|71",page);
+        string guide=w.At("guides","WRITING.md");
+        Assert.Contains(guide,page);
+        Assert.DoesNotMatch(@"%|\bviews\b|stayed|YouTube|TikTok|Instagram|71",page.Replace(guide,"WRITING.md"));
     }
 
     [Fact]
