@@ -96,9 +96,8 @@ public sealed class StudioWorkflowTests
             test "$1" = run
             test "$HOME" = "$PWD"
             test "$9" = -t
-            test "$3" = claude-acp
-            test "$5" = opus
-            test "$CLAUDE_CODE_DISABLE_AUTO_MEMORY" = 1
+            test "$3" = codex-acp
+            test "$5" = gpt-6.3-astra
             printf '%s\n' "$7" >> calls
             case "$7" in
                 'Write Example Part 38')

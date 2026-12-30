@@ -77,13 +77,14 @@ internal sealed partial class BatchWorld : IDisposable
             ffmpeg = "{At("bin/ffmpeg")}"
             ffprobe = "{At("bin/ffprobe")}"
             """);
-        Set("house/batch-settings.lua","""
+        var describe=Place().Knobs.O("describe");
+        Set("house/batch-settings.lua",$$"""
             return {
               compare_from_part=1,
               mix={proven=70,variation=20,experiment=10},
               batch={films_at_once=2,tries=2,film_hours=1,pause_minutes=.002,patience_hours=1,quick_seconds=0,busy_seconds=.15},
               data={fresh_hours=12,wait_minutes=1},
-              describe={provider="claude-acp",model="sonnet",minutes=1,at_once=2}
+              describe={provider="{{describe.S("provider")}}",model="{{describe.S("model")}}",minutes=1,at_once=2}
             }
             """);
         Store=Place();

@@ -24,6 +24,7 @@ public sealed class BatchRepairTests
         Assert.Equal(Files.Sha(w.At("films/54/out/candidate.mp4")),batch.O("episodes").O("54").O("finished").S("sha256"));
         if (repairs!=0)
         {
+            Assert.Contains(w.Rows("starts"),s=>s.StartsWith("Continue ") && s.Contains(" codex-acp gpt-6.3-astra "));
             string prompt=w.Text("Continue-54.prompts");
             Assert.StartsWith("Continue Studio Sample Part 54 with the notes below.",prompt);
             Assert.Contains("Gus, right sleeve: it ends in a hollow ring.",prompt);
@@ -47,7 +48,7 @@ public sealed class BatchRepairTests
             w.Ok("revise","54",w.At("changes.txt"));
             Assert.Contains("Put the lamp back",File.ReadAllText(w.Hands(54,$"revision_{i}_kickoff.txt")));
         }
-        Assert.Contains(w.Rows("starts"),s=>s.EndsWith("Continue Studio Sample Part 54 round 2"));
+        Assert.Contains(w.Rows("starts"),s=>s.Contains(" codex-acp gpt-6.3-astra ") && s.EndsWith("Continue Studio Sample Part 54 round 2"));
         string sha=Files.Sha(w.At("films/54/out/candidate.mp4"));
         Assert.NotEqual(before,sha);
         w.Ok("run",Name);
@@ -64,6 +65,8 @@ public sealed class BatchRepairTests
     public void AskAgainOnceForAnInvalidDescriptionAndLeaveEvidenceWhenBothFail()
     {
         using var w=new BatchWorld();
+        w.Change("codex-acp","claude-acp");
+        w.Change("gpt-6.3-astra","sonnet");
         w.Set("sloppy");
         w.Ready();
         w.Ok("run",Name);

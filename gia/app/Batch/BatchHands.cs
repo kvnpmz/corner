@@ -7,7 +7,7 @@ namespace Gia;
 public sealed class BatchHands(BatchStore store,int part)
 {
     public const int Busy=75;
-    const string ChatProvider="claude-acp",ChatModel="opus";
+    const string ChatProvider="codex-acp",ChatModel="gpt-6.3-astra";
     readonly BatchServices services=new(store);
     readonly BatchPlans plans=new(store);
     readonly string number=part>0 ? part.ToString() : throw Failure.Usage("Give a positive film number.");

@@ -19,8 +19,8 @@ return ordered{
     "wait_minutes", 9,
   },
   "describe", ordered{
-    "provider", "claude-acp",
-    "model", "opus",
+    "provider", "codex-acp",
+    "model", "gpt-6.3-astra",
     "minutes", 20,
     "at_once", 3,
   },

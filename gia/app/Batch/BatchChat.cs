@@ -17,7 +17,7 @@ public sealed class GooseChat : IBatchChat
     {
         var info=ProcessTool.Info(Program(ctx),["run","--provider",provider,"--model",model,"--name",title,"-q","-t",text],ctx.Root);
         BatchServices.ServiceContext(ctx,info);
-        if (provider=="claude-acp" || text.StartsWith("Describe ")) info.Environment["CLAUDE_CODE_DISABLE_AUTO_MEMORY"]="1";
+        if (provider=="claude-acp") info.Environment["CLAUDE_CODE_DISABLE_AUTO_MEMORY"]="1";
         return info;
     }
 }
