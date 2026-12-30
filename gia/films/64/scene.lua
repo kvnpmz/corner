@@ -12,7 +12,7 @@ local scene={
     subtitles={done={"First I'm gonna goon.","I'll chase you when I'm done."}},
     cameras={
         shrine={from={-1.35,1.66,1.74,-.630,1.619,-.226,50},to={-1.29,1.625,1.55,-.650,1.612,-.21,50}},
-        view={0,1.75,4.07,.135,1.30,0,51},
+        view={0,1.75,4.07,-.015,1.30,0,56},
         g={.11,1.61,1.32,.825,1.545,.154,36},
         window={.12,1.55,1.95,.84,1.385,.12,39},
         m={-1.505,1.48,.865,-.377,1.331,.015,35},
@@ -72,6 +72,7 @@ cut("shrine",0,"M",nil,1040)
 cut("proud",99,"G","g")
 cut("report",159,"M","m")
 cut("hours",213,"G","window")
+cut("partners",268,"both","view")
 cut("loyal",311,"M","m")
 cut("pillow",354,"G")
 cut("manners",385,"M","page",1040)
@@ -95,7 +96,7 @@ cut("mistake",1185,"G","window")
 cut("gift",1231,"M",nil,1040)
 cut("about",1269,"G","g")
 cut("who",1305,"M","gift",1040)
-cut("bin",1316,"-")
+cut("bin",1319,"-")
 cut("adjust",1330,"G","page",1040)
 cut("pistol",1363,"M")
 cut("sky",1477,"M")

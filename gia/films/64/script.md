@@ -1,6 +1,6 @@
 # Most Wanted
 
-Night, Marv's bedroom. It is very small and the bed fills most of it. A wanted poster hangs over the pillow on 1 nail. WANTED. HANK. He is about 60 and bald, in an orange prison uniform, with a big white mustache and very small eyes. Marv kneels on the bed under him and straightens him with 1 finger, the way you'd straighten a wedding picture. A searchlight passes over them both.
+Night, Marv's bedroom. It is very small and the bed fills most of it. A wanted poster hangs over the pillow on 1 nail. WANTED. HANK. He is about 60 and bald, in an orange prison uniform, with a big white mustache and very small eyes. Marv sits on the edge of the bed under him and straightens him with 1 finger, the way you'd straighten a wedding picture. A searchlight passes over them both.
 
 **M / prison** Hank broke out of prison to goon, Gus.
 **M / jury** You couldn't get out of jury duty.
@@ -22,7 +22,7 @@ Gus looks at Hank. Then he looks straight down, at the pillow. Marv answers the 
 **M / turn** I turn him around when I goon.
 **M / respect** Out of respect.
 
-He shows him. Hank faces the wall. Then Hank faces the room again. Gus looks at the other 3 walls. They're bare.
+He shows him. Hank faces the wall. Then Hank faces the room again. Gus looks around for another picture.
 
 **G / picture** Where's my picture?
 **M / notwanted** You're not wanted, Gus.
@@ -45,7 +45,7 @@ Gus has his pistol out before he has finished turning around. The barrel stays l
 
 **G / here** Is Hank here?
 
-Marv talks to the radio and never takes his eyes off Gus. Gus's white back, going through the closet. His plaid pants, bent over to look under the bed. His eyes, close, as he comes up in front of the poster.
+Marv talks to the radio and never takes his eyes off Gus. Gus turns away to search by the curtain. His white back, his plaid pants as he leans and his eyes as he turns back.
 
 **M / shirt** White shirt.
 **M / pants** Plaid pants.
@@ -82,4 +82,4 @@ He lets go. Gus goes up on the nail, and the real Gus reaches over and straighte
 
 Late morning, an old street in full sun with posters of Gus all over it. Gus sits on the curb and looks at his watch. Next to him sits a bald man in an orange prison uniform with a big white mustache, very small eyes and a bottle of lotion. Beside that man is a wooden post with 1 more Gus on it, on 1 nail.
 
-A long way off, Skyline. The pink coupe comes along in no hurry at all, with Marv's elbow out of the window. Hank's shoulders drop. He stands up and raises his hands, lotion and all. Gus gets up, pulls his shirt straight and runs, like a man who'd like to be caught. The coupe rolls by under Hank's raised hands and goes after Gus. Hank watches them go. The hands come down. He looks at the Gus beside him, and Gus looks at him. He turns him around to face the post. Cut.
+A long way off, Skyline. The pink coupe comes along in no hurry at all, with Marv behind the wheel. Hank's shoulders drop. He stands up and raises his hands, lotion and all. Gus gets up and runs, like a man who'd like to be caught. The coupe rolls by under Hank's raised hands and goes after Gus. Hank watches them go. The hands come down. He looks at the Gus beside him, and Gus looks at him. He turns him around to face the post. Cut.

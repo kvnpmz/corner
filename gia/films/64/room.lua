@@ -119,7 +119,7 @@ function room.moving(m,f)
     end
     paper.pin(m,paper.nail,b.W)
     if f>=1231 and f<1330 then
-        if f<1316 then paper.sheet(m,"G",.514,b.gift(f)) end
+        if f<1319 then paper.sheet(m,"G",.514,b.gift(f)) end
         paper.sheet(m,"H",.438,b.discard(f))
     end
     if f<1081 then

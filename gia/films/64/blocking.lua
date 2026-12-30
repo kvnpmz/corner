@@ -65,7 +65,7 @@ function b.gift(f)
 end
 function b.discard(f)
     local a=ease(f,1231,1277)
-    local t=math.max(0,f-1309)/30
+    local t=math.max(0,f-1311)/30
     local h=math.min(.792,2.23*t*t)
     return vec(-.813+.108*a,1.48-.35*a-h,.43+.225*a+.037*sin(7*t)),ry(8+2*a+27*t)*rz(4-10*a-23*t)*rx(6*a+54*h)
 end
@@ -115,9 +115,9 @@ local function right(p,f)
         return d.blend(a,{t,pinch,vec(-.025,.03,.205)})
     end
     if f>=1231 and f<1363 then
-        local o,r=b.discard(math.min(1309,f))
+        local o,r=b.discard(math.min(1311,f))
         local pinch=d.touching("R",o+r*vec(.126,.294,0),vec(-.74,-1,-.02),vec(-.46,.17,1),vec(.22,-.96,.19),"pinch","pinch")
-        return d.blend(pinch,{ease(f,1309,1330),d.hang(p,-1),vec(-.06,0,.037)})
+        return d.blend(pinch,{ease(f,1311,1330),d.hang(p,-1),vec(-.06,0,.037)})
     end
     return a
 end
