@@ -52,7 +52,7 @@ end
 local function questions(shot)
     local p = d.page(900,1260,"f8f0da")
     p:rectangle({0,0,900,176},"1c4a55")
-    p:fit("INTERVIEW",{70,40,830,136},"fdf3d8")
+    p:fit(shot and "INTERVIEW" or "MOB INTERVIEW",{38,34,862,142},"fdf3d8")
     p:fit("1. TYPICAL DAY?",{58,216,842,332},"1b1a20")
     for i=0,1 do p:rectangle({58,398+i*70,842,403+i*70},"b9c3c4") end
     if shot then
@@ -87,17 +87,20 @@ local function sitter(i,size)
 end
 
 local function gallery()
-    local p = d.page(1000,800,"d8cfb8")
+    local p = d.page(1000,800,"9c131b")
+    p:fit("MOB TARGETS",{74,89,926,181},"fff5d0")
     for i=0,3 do
-        local x,y = 40+(i%2)*494,6+(i//2)*397
-        p:rectangle({x+8,y+7,x+434,y+392},"a89d84")
-        p:rectangle({x,y,x+426,y+390},"fbf6e8")
-        p:paste(sitter(i+1,372),x+27,y+9)
+        local x,y = 118+(i%2)*413,201+(i//2)*294
+        p:rectangle({x,y,x+348,y+282},"fff3d6")
+        p:paste(sitter(i+1,266),x+41,y+8)
         if i<3 then
             for _,s in ipairs(sides) do
-                p:line({x+213-s*176,y+20,x+213+s*176,y+370},"7d0f14",50)
-                p:line({x+213-s*176,y+20,x+213+s*176,y+370},"e0202a",36)
+                p:line({x+174-s*153,y+10,x+174+s*153,y+271},"740c16",45)
+                p:line({x+174-s*153,y+10,x+174+s*153,y+271},"ee242b",30)
             end
+        else
+            p:rectangle({x+10,y+210,x+338,y+277},"4b1517")
+            p:fit("NEXT",{x+52,y+216,x+296,y+272},"ffdf54")
         end
     end
     return p:image()

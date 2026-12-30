@@ -64,26 +64,28 @@ The shoes stop. Keith looks down at the lunch box. It's latched.
 
 Nothing. Then 2 more steps, and he reaches for the handle. His hand is still a foot away when Marv draws, points the pistol back over his shoulder and fires 1 shot without turning around. The handle drops out of view. We hear it bounce and roll. The pistol is back in its holster before the rolling stops.
 
-**M / never** That man has never gooned in his life.
+**M / lotion** Takes me 10 minutes to open the lotion.
 
-Keith puts his hands up. The lunch box was under one of those arms. It hits the floor and springs open, and the sandwich lands like a brick. Inside the lid, where another man would keep his family, are 4 photographs. 3 agents have a red X through them. The 4th is Marv. In the bottom lies a little red book with a gold star.
+Keith puts his hands up. The lunch box was under one of those arms. It hits the floor and springs open, and the sandwich lands like a brick. The lid holds the mob’s targets. 3 agents crossed out in red. Marv is next.
+
+**G / spy** Keith's the spy. He gave the mob our agents' names.
+
+Gus holds up the little red book from the box. HOW TO BE ORDINARY, just like the whiteboard. Same mild face on Keith, much deeper voice.
 
 **R / blyat** Blyat.
 
-The same mild face and a much deeper voice. Gus holds the book up in front of the whiteboard. HOW TO BE ORDINARY, twice, in the same letters.
+Night at the mob's house. Gus at the wheel of the pink coupe outside, Neon Drive low on the radio. Upstairs the interview is under way.
 
-**G / why** That's why nobody got to question 2.
+**G / wait** I'll keep the car running.
 
-Marv still hasn't turned around.
+Inside, from the interviewer's side of the desk, a grenade, a ledger and that page from Gus's clipboard. Beyond it sits Marv in Keith's tie, with Keith's lunch box in front of him. He lifts the lid an inch, looks in and closes it. A tattooed hand ticks question 1 and the other slides the ledger down. This time the page is intact.
 
-**M / rhyme** When a man really goons, the hours fly by. If he tells you 10 minutes, that man is a spy.
+**I / pass** You passed.
+**I / hobbies** Question 2. Tell me about your hobbies.
 
-Night, a desk in a big dark house, from the interviewer's side. Close to us is the page from Gus's clipboard, intact this time, a hand grenade, and a tattooed hand holding a pen. A ledger covers the second question. Beyond it sits Marv in Keith's brown tie, with Keith's lunch box in front of him. He lifts the lid an inch, looks in and closes it. The pen ticks question 1. Then the other hand slides the ledger down, which nobody has ever seen it do.
+Marv puts the box aside. He knows this one.
 
-2. HOBBIES?
+**M / answer** I goon.
+**M / rhyme** The short version takes till tomorrow at noon.
 
-Marv reads it. He takes the lunch box off the desk and puts it on the floor.
-
-Outside, the pink coupe faces us with its back to the house. Gus is at the wheel with Neon Drive low on the radio. In the 1 lit window above the roof Marv's shadow straightens up, leans back and puts both hands behind its head. Gus's eyes go up to the car's mirror. He starts the engine.
-
-The same picture at sunrise. Birds. Gus hasn't moved. Neither has Marv, but now the whole mob is sitting around him, leaning in. The engine coughs twice and runs out of gas. Cut.
+The same coupe, now in bright sun. Gus droops at the wheel. The engine coughs twice, out of gas. A crowd gathers at the window. Inside at noon, the interviewer is still taking notes. Marv is still explaining, making point after point with one hand.

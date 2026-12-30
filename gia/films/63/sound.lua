@@ -4,17 +4,17 @@ local mix={gain=0}
 --- Keep the attacks of the short answers clear, with a gentler tail on the last T of what.
 function mix.process(e,x)
     local dry=a.speech(x)
-    if e.id=="goon" or e.id=="sounds" or e.id=="blyat" then
+    if e.id=="goon" or e.id=="answer" or e.id=="sounds" or e.id=="blyat" then
         return a.shelf(dry,1850,1.27)+.24*a.filt(dry,1550,3700)
     end
     if e.id=="about" then return dry*a.interp(a.time(dry),{.68,.785,.845},{1,.84,.12}) end
     return dry
 end
 local tau=math.pi*2
-local pan={M=-.060,G=.062,K=.02,R=.04}
+local pan={M=-.060,G=.062,K=.02,R=.04,I=.095}
 
 function mix.levels(e)
-    local level=({tomorrow=-16.8,goon=-16.5,ten=-17,yes=-18.2,blyat=-17.2,sounds=-16.8,rhyme=-17.1})[e.id]
+    local level=({tomorrow=-16.8,goon=-16.5,answer=-16.5,spy=-16.9,hobbies=-17.1,ten=-17,yes=-18.2,blyat=-17.2,sounds=-16.8,rhyme=-17.1})[e.id]
     return {db=level or -17.35,pan=pan[e.speaker],fade=.0018}
 end
 
@@ -76,7 +76,7 @@ function mix.design(s)
     tin("moment.snap",555,-38,.27,1.8)
     for _,step in ipairs(s.contacts({"K"})) do
         if step.frame>=when("shot.mirror.start") then
-            s.add("foley",s.shoe(r,step.actor,127),{offset=math.floor(step.frame*s.spf+.5),db=-32,pan=.25-.23*ease(step.frame,1014,1175)})
+            s.add("foley",s.shoe(r,step.actor,127),{offset=math.floor(step.frame*s.spf+.5),db=-32,pan=.25-.23*ease(step.frame,when("shot.mirror.start"),when("moment.bang"))})
         end
     end
     local bang=when("moment.bang")
@@ -95,14 +95,14 @@ function mix.design(s)
     tin(land+5,459,-30,-.05,.85)
     thud(land+9,90,-24,-.14)
     local desk=when("shot.desk.start")
-    s.radio("music/neon_drive.wav",{at=desk,start=0,db=-32,heard="muffled",["then"]={{"shot.car.start","near",-23.7}},["until"]="shot.dawn.start",fade=.005})
+    s.radio("music/neon_drive.wav",{at="shot.car.start",start=0,db=-27,heard="near",under=.62,["then"]={{desk,"muffled",-34},{"shot.idle.start","near",-27}},["until"]="shot.dawn.start",fade=.005})
     peek(desk+1)
     pen("moment.tick",.29,.10,-28)
     fx("paper","moment.slide",-28,.38,-.10)
     fx("cloth","moment.away",-34,.44,.16)
-    tin("shot.car.start+8",316,-34,.18,1.5)
+    tin("moment.away+23",316,-34,.18,1.5)
     fx("click","moment.engine",-28,.09,.06)
-    s.engine({key="moment.engine",at="moment.engine+7",db=-26.7,["until"]="moment.dead+2",["then"]={{"moment.cough","full",-31,4},{"moment.again","full",-37,5}},fade=.065})
+    s.engine({key="moment.engine",at="moment.engine+7",db=-28,["until"]="moment.dead+2",["then"]={{desk,"muffled",-44},{"shot.idle.start","full",-28},{"shot.dawn.start","full",-24},{"moment.cough","full",-30,4},{"moment.again","full",-37,5}},fade=.065})
     s.fx("traffic",{at="shot.dawn.start",db=-45,seed=921})
     for _,v in ipairs{{1,2570,.15,-.35},{7,2840,.107,-.34},{13,2460,.18,-.34},{32,3200,.123,.38},{40,2770,.17,.38}} do
         local t=s.clock(v[3])
@@ -117,6 +117,17 @@ function mix.design(s)
         put(x*(1+.6*s.cos(t*110)),id,-26-i,.08)
         thud(id,132-i*17,-28,.08)
     end
-    thud("moment.dead",73,-31,0)
+    thud("moment.dead",73,-29,0)
+    fx("click","shot.empty.start+11",-33,.088,.04)
+    tin("shot.empty.start+12",764,-35,.05,1.8)
+    fx("paper","shot.noon.start",-33,.22,-.04)
+    s.fx("room",{at="shot.noon.start",db=-43,seed=912})
+    for i,f in ipairs{0,26} do
+        local t=s.clock(.70)
+        local rub=s.air(r,#t,1170,4380)+.22*s.air(r,#t,6000,7800)
+        local turns=tau*((3.18+i*.51)*t+1.03*t*t)
+        local scrawl=(.34+.66*s.sin(turns)^2)*(.91+.09*s.sin(246*t))
+        put(rub*scrawl,when("shot.noon.start")+f,-32,.09,.025)
+    end
 end
 return mix

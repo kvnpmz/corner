@@ -1,4 +1,5 @@
 uniform float place;
+uniform float noon;
 uniform vec4 lampAt;
 uniform vec4 lampWay;
 uniform float flash;
@@ -79,6 +80,10 @@ vec3 mirror(vec3 n,vec3 v){
 
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     vec3 raw=c;
+    if(id==80){
+        c*=vec3(1.09,1.04,.98)+.06*max(0.,dot(n,stageSun));
+        return -1;
+    }
     if(id==63 || id==60 || id==65){
         float sun=stripes(pos,n);
         if(id==63) c*=contactShade(pos)*.94;
@@ -93,6 +98,8 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         float k=max(0.,dot(n,stageSun));
         vec3 l=stageCool*1.02+stageWarm*(.25+.75*k)+.05*n.y;
         if(place>.5 && place<1.5) l=vec3(.20,.19,.25)+vec3(2.10,1.72,1.18)*wrapped(n,normalize(DESK-pos),.25)/(1.+1.1*dot(pos-DESK,pos-DESK));
+        l+=noon*vec3(.14,.18,.23);
+        if(id==61) l=mix(l,min(l,vec3(.99,.97,.935)),noon);
         c*=l;
         float shine=pow(max(0.,dot(reflect(-v,n),normalize(stageSun+vec3(0.,.35,.25)))),id==66?10.:22.);
         if(id==62) c+=vec3(.24,.22,.18)*shine;
@@ -103,7 +110,10 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     if(id==73 || id==74){
         vec3 q=DESK-pos;
         float near=1./(1.+1.25*dot(q,q));
-        c*=vec3(.24,.22,.30)+vec3(2.10,1.60,1.02)*wrapped(n,normalize(q),.20)*near;
+        float sash=fract(.95*pos.x+.57*pos.y-.42*pos.z);
+        float sun=.43+.42*smoothstep(.13,.19,sash)*(1.-smoothstep(.85,.92,sash));
+        c*=vec3(.24,.22,.30)+vec3(2.10,1.60,1.02)*wrapped(n,normalize(q),.20)*near+noon*vec3(1.24,1.19,.95)*sun;
+        c+=noon*sun*vec3(.13,.122,.105);
         return -1;
     }
     if(id==76){
@@ -164,11 +174,11 @@ void main(){
         }else if(place<1.5){
             vec3 q=DESK-pos;
             l=vec3(.52,.50,.60)+vec3(1.45,1.12,.72)*wrapped(n,normalize(q),.45)/(1.+.8*dot(q,q));
+            l+=noon*vec3(.25,.32,.35);
         }else if(place<2.5){
             l=vec3(1.38,1.25,1.21)+vec3(.66,.49,.28)*wrapped(n,normalize(vec3(-.25,-.55,.80)),.4);
         }else l=vec3(1.46,1.28,1.01);
         if(id==15) l=mix(l,vec3(1.22,1.02,1.08),.85);
-        // The upper lip keeps the direct lamp off the inside of the mouth.
         if(id==-4 && place<.5) l=vec3(.91,.87,.86);
         result*=l;
     }

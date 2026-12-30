@@ -28,6 +28,110 @@ function night.maps(maps)
         w:ellipse({x-6,y-9,x+6,y+9},"6b3036")
     end end
     maps.damask = w:grain(3,.05)
+    local dial=d.page(700,700,"1b2228")
+    dial:ellipse({10,10,690,690},"23262b","b9936b",10)
+    dial:ellipse({29,29,671,671},nil,"4c4b47",4)
+    for i=0,20 do
+        local a=(i-10)*.090
+        local x,y=sin(a),cos(a)
+        local r=i%5==0 and 207 or 238
+        dial:line({350+x*r,382-y*r,350+276*x,382-276*y},i<4 and "ed472d" or "f6e4b4",i%5==0 and 17 or 8)
+    end
+    dial:fit("E",{63,259,168,366},"ff6243")
+    dial:fit("F",{534,259,639,366},"f5e2be")
+    dial:fit("FUEL",{192,467,508,545},"f5e2be")
+    dial:rounded_rectangle({277,562,423,605},15,"78231b","ba7557",5)
+    maps.gas=dial:grain(3,.034)
+    local clock=d.page(720,234,"141f21")
+    clock:fit("12:00",{38,34,526,200},"ffd16d")
+    clock:fit("PM",{542,92,680,197},"ffd16d")
+    maps.clock=clock:grain(3,.027)
+    local page=d.page(640,820,"fbefd8")
+    page:fit("2. HOBBIES",{52,36,586,118},"3c2827")
+    for i=1,13 do
+        local y=96+i*52
+        page:line({30,y+16,610,y+16},"8c9c9b",2)
+        if i<=9 then
+            local x=42
+            while x<548 do
+                local l=math.min(random:integers(38,149),598-x)
+                for j=0,l-5,5 do
+                    page:line({x+j,y+random:integers(-2,9),x+j+9,y-random:integers(4,22)},"283b58",4)
+                end
+                x=x+l+random:integers(14,42)
+            end
+        end
+    end
+    maps.notebook=page:grain(3,.03)
+end
+
+--- A close view over the wheel. Red leather, brass rings and a clock in the instrument panel.
+function night.dashboard(m)
+    m:box({0,1,-.049},{.78,.57,.105},"49201d","twill",3,80)
+    for _,sign in ipairs(sides) do
+        m:box({0,1+sign*.16,.002},{.55,.008,.009},"cf9966","metal",1,66)
+        m:box({0,1+sign*.168,.002},{.55,.005,.009},"271719","grain",1,80)
+    end
+    m:at({0,1.046,0},rx(90),function()
+        m:lathe({0,0,0},{{0,.096,.096},{.010,.096,.096},{.015,.091,.091},{.015,.085,.085},{.007,.081,.081}},"bba27b","metal",46,.6,66)
+    end)
+    local function face(id,y,w,h,z)
+        m:quad({{-w,y-h,z},{w,y-h,z},{w,y+h,z},{-w,y+h,z}},"ffffff",id,{1,1},nil,80)
+    end
+    face("gas",1.046,.084,.084,.0078)
+    m:box({0,.908,.004},{.170,.064,.019},"ab8e65","metal",1,66)
+    m:box({0,.908,.013},{.162,.057,.009},"221b18","grain",1,80)
+    face("clock",.908,.076,.0247,.018)
+    for _,sign in ipairs(sides) do
+        m:ball({sign*.078,1.124,.005},{.005,.005,.003},"978574","metal",10,.7,66)
+        m:box({sign*.078,1.124,.008},{.006,.0008,.001},"342527","grain",1,80)
+    end
+end
+
+function night.fuel(t)
+    return keys(t,{{0,42},{6,45},{12,57},{16,50},{21,54},{25,52},{31,53}})
+end
+
+function night.needle(m,t)
+    local angle=night.fuel(t)
+    m:at({0,1.038,.011},rz(angle),function()
+        m:box({0,.023,0},{.003,.084,.002},"f65d2c","grain",1,80)
+        m:ball({0,0,.002},{.010,.010,.004},"ba9d75","metal",15,.65,66)
+        m:ball({0,0,.005},{.006,.006,.002},"33363b","grain",12,.45,80)
+    end)
+    if t>=8 then m:box({0,.990,.009},{.030,.008,.001},"ff4b22","grain",1,80) end
+end
+
+--- The pen goes back to the margin and starts a second line.
+function night.note(t)
+    local line=t>=26 and 1 or 0
+    local u=clip((t-line*26)/21)
+    local lift=t<26 and ease(t,21,25) or 0
+    local x=-.079+.157*(u-lift)
+    return vec(x,.766+.019*sin(lift*pi),-.396+line*.018+.004*sin(78*u))
+end
+
+function night.notes(m,t)
+    m:at({.012,.765,-.467},rx(-90),function()
+        m:box({0,0,-.0012},{.213,.284,.0024},"eee0c2","grain",1,61)
+        m:quad({{-.106,-.141,.0002},{.106,-.141,.0002},{.106,.141,.0002},{-.106,.141,.0002}},"ffffff","notebook",{1,1},nil,61)
+    end)
+    for _,start in ipairs{0,26} do
+        if t>start then
+            local row={}
+            for i=0,math.min(21,t-start)*4 do
+                local q=night.note(start+i/4)
+                row[#row+1]=vec(q[1],.7656,q[3])
+            end
+            m:tube(row,.00083,"243754","grain",5,.5,-1)
+        end
+    end
+    for i=1,17 do
+        m:at({-.118,.763+.004*i,-.74},ry(7*sin(i*6.63)),function()
+            m:box({0,0,0},{.196,.004,.247},i%2==0 and "ddd2bc" or "f6efda","grain",1,61)
+            if i==17 then m:quad({{-.098,.0022,.123},{.098,.0022,.123},{.098,.0022,-.123},{-.098,.0022,-.123}},"ffffff","notebook",{1,1},nil,61) end
+        end)
+    end
 end
 
 --- A dark study with 1 pool of light on the desk. We sit where the interviewer sits.
@@ -162,6 +266,10 @@ function night.shadow(m,p)
         local palm,tip = P["finger3-1."..side],P["finger3-2."..side]
         m:tube({w,mix(w,palm,.62),palm,tip},{.030,.037,.034,.020},INK,"flat",12,.2,-1)
         m:ball(tip,{.019,.024,.02},INK,"flat",10,.2,-1)
+        if side=="R" then
+            local a,b=P["finger2-1.R"],P["finger2-3.R"]
+            m:tube({palm,a,b,b+norm(b-a)*.025},{.024,.018,.012,.009},INK,"flat",9,.4,-1)
+        end
     end
 end
 

@@ -1,7 +1,7 @@
 local b = require("blocking")
 
 local scene = {
-    version=1, title="Question 2", ["end"]="line.rhyme.end+221",
+    version=1, title="Question 2", ["end"]="line.rhyme.end+132",
     moments=b.moments,
     marks={
         inside={0,.815,-.860}, latch={-1.37,1.02,-.62}, gone={-1.99,1.10,.58}, page={.012,.764,-.395}, lens={.94,1.37,.41}
@@ -15,7 +15,8 @@ local scene = {
         "M", {sit=b.MARV,seat=.46,idle="calm",rest={bx=-9}},
         "G", {stand=b.GUS,idle="still"},
         "K", {sit=b.CHAIR,seat=.46,idle="still"},
-        "R", {stand={-1.52,-.24,0},idle="still"}
+        "R", {stand={-1.52,-.24,0},idle="still"},
+        "I", {sit={.02,.17,180},seat=.52,idle="still"}
     },
     cameras={
         table={-.03,1.66,3.44,-.05,1.20,-.60,54},
@@ -28,10 +29,11 @@ local scene = {
         lamp={.26,1.24,-1.10,-.78,1.13,.10,40},
         answers={-.16,1.54,.16,0,.992,-1.38,42},
         mirror={.94,1.37,.41,-1.15,1.26,.096,51},
-        inside={-1.36,1.04,-.24,-1.36,.03,.035,32},
+        inside={from={-1.36,1.04,-.24,-1.36,.03,.035,32},to={-1.36,.99,-.08,-1.36,.03,.141,27.5},curve="ease",at="moment.land+11",over=30},
         blyat={-.08,1.61,.60,-1.52,1.535,-.32,37},
         book={0,1.806,.16,0,1.53,-2.40,53},
-        rhyme={from={.94,1.37,.41,-1.15,1.26,.096,51},to={.68,1.32,.35,-1.15,1.23,.080,42},curve="linear"},
+        close={.02,1.28,-.30,0,1.153,-1.32,43},
+        gauge={0,1.02,.466,0,1,0,42},
         desk={.02,1.28,.105,.00,.966,-.75,59},
         car={.05,1.20,4.90,.02,1.57,0,40}
     },
@@ -58,33 +60,46 @@ local scene = {
         {id="yes",at="line.sounds.end+2",visible={"K"},camera="answers",set="room"},
         {id="eat",at="line.yes.end+3",visible={"G"},camera="listens",set="room"},
         {id="mirror",at="line.eat.end+4",visible={"M","K"},camera="mirror",set="room"},
-        {id="inside",at="moment.land-1",visible=array{},camera="inside",set="room",hold="Hold the 3 crosses, the next face and the book so all 3 clues can be read."},
-        {id="blyat",at="line.blyat.start-7",visible={"R"},camera="blyat",set="room"},
-        {id="book",at="line.blyat.end+5",visible={"G"},camera="book",set="room"},
-        {id="rhyme",at="line.rhyme.start-5",visible={"M","K"},camera="rhyme",set="room"},
-        {id="desk",at="line.rhyme.end+5",visible={"M"},camera="desk",set="desk"},
-        {id="car",at="line.rhyme.end+95",visible={"G"},camera="car",set="drive"},
-        {id="dawn",at="line.rhyme.end+168",visible={"G"},camera="car",set="dawn"}
+        {id="inside",at="moment.land-1",visible=array{},camera="inside",set="room",subtitles=240},
+        {id="book",at="word.spy.he-3",visible={"G"},camera="book",set="room"},
+        {id="blyat",at="line.blyat.start-4",visible={"R"},camera="blyat",set="room"},
+        {id="car",at="line.wait.start-6",visible={"G"},camera="car",set="drive",subtitles=1040},
+        {id="desk",at="line.pass.start-22",visible={"M"},camera="desk",set="desk",subtitles=620},
+        {id="answer",at="line.answer.start-5",visible={"M"},camera="close",set="desk",subtitles=1010},
+        {id="idle",at="word.rhyme.tomorrow-4",visible={"G"},camera="car",set="drive",subtitles=1040},
+        {id="dawn",at="line.rhyme.end+4",visible={"G"},camera="car",set="dawn"},
+        {id="empty",at="shot.dawn.start+45",visible=array{},camera="gauge",set="dash"},
+        {id="noon",at="shot.empty.start+33",visible={"M"},camera="desk",set="sunlit"}
+    },
+    subtitles={
+        spy={"Keith's the spy.","He gave the mob our agents' names."},
+        hobbies={"Question 2.","Tell me about your hobbies."},
+        rhyme={"The short version","takes till tomorrow at noon."}
     },
     actions={
         {"g_end","G","place","shot.mirror.start",{stand={.20,-1.32,-6}}},
         {"k_up","K","place","shot.mirror.start",{stand={-1.52,-1.27,0}}},
-        {"k_in","K","walk","line.long.start+5",{to=b.STOP,face=0,gait="amble"}},
-        {"k_on","K","walk","line.ten.end+44",{to=b.NEAR,face=0,gait="shuffle"}},
-        {"k_turns","K","place","shot.rhyme.start",{stand={-1.52,-.32,55}}},
+        {"k_in","K","walk","line.long.end",{to=b.STOP,face=0,gait="amble"}},
+        {"k_on","K","walk","line.ten.end+39",{to=b.NEAR,face=0,gait="shuffle"}},
         {"r_turned","R","place","shot.blyat.start",{stand={-1.52,-.32,55}}},
         {"m_desk","M","place","shot.desk.start",{sit={0,-1.42,0},seat=.47}},
 
         {"m_mirror","M","look",0,{to="G",already=true}},
         {"m_good","M","expression","line.tomorrow.end-1",{values={brow=.23,smile=.18}}},
         {"m_kind","M","expression","word.honest.keith",{values={brow=.27,smile=.12}}},
-        {"m_pride","M","expression","line.rhyme.end-8",{values={brow=.20,smile=.16}}},
+        {"m_pride","M","expression","line.answer.end-2",{values={brow=.20,smile=.16}}},
         {"m_keith","M","look","word.copy.keith+4",{to="K",manner="turn"}},
         {"m_us","M","look","shot.mirror.start",{to="lens",already=true}},
         {"m_desk_ready","M","look","shot.desk.start-5",{to={0,1.30,.40},already=true}},
         {"m_box","M","look","shot.desk.start+1",{to="inside",manner="snap"}},
         {"m_man","M","look","shot.desk.start+15",{to={0,1.30,.40},manner="snap"}},
         {"m_reads","M","look","moment.slide+9",{to="page",manner="turn"}},
+
+        {"m_knows","M","look","moment.away+14",{to={0,1.30,.40},manner="turn"}},
+        {"m_first","M","nod","word.rhyme.short",{strength=.35}},
+        {"m_next","M","look","shot.noon.start",{to={-.39,1.31,.18},already=true}},
+        {"m_finish","M","look","shot.noon.start+19",{to={.12,1.29,.20},manner="sidelong"}},
+        {"m_point","M","nod","shot.noon.start+29",{strength=.42}},
 
         {"g_marv","G","look",0,{to="M",already=true}},
         {"g_watch","G","look","shot.lunch.start-7",{to="K",manner="turn"}},
@@ -107,9 +122,8 @@ local scene = {
         {"k_ahead","K","look","shot.mirror.start",{to={0,0},already=true}},
         {"k_latch","K","look","line.long.end+5",{to="latch",manner="turn"}},
         {"k_guess","K","look","line.ten.start-9",{to="M",manner="turn"}},
-        {"k_door","K","look","line.ten.end+28",{to="gone",manner="turn"}},
+        {"k_door","K","look","line.ten.end+23",{to="gone",manner="turn"}},
         {"k_caught","K","look","moment.up-1",{to="M",manner="turn"}},
-        {"k_us","K","look","shot.rhyme.start",{to="M",already=true}},
         {"r_us","R","look","shot.blyat.start",{to="M",already=true}}
     }
 }

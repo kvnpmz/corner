@@ -6,10 +6,10 @@ local night = require("night")
 
 local b = {
     moments={
-        snap="line.eat.end+9", bang="line.ten.end+54", up="line.never.end+3", land="moment.up+16",
-        tick="shot.desk.start+22", slide="shot.desk.start+38", away="shot.desk.start+66",
-        glance="shot.car.start+40", engine="shot.car.start+52",
-        cough="shot.dawn.start+20", again="shot.dawn.start+32", dead="shot.dawn.start+41"
+        snap="line.eat.end+9", bang="line.ten.end+49", up="line.lotion.end+3", land="moment.up+16",
+        tick="shot.desk.start+22", slide="line.hobbies.start+3", away="word.hobbies.tell+7",
+        glance="shot.car.start+11", engine="shot.car.start+28",
+        cough="shot.dawn.start+11", again="shot.dawn.start+22", dead="shot.dawn.start+32"
     },
     BOX=vec(0,room.TOP,-.80), LAMP=vec(-.31,room.TOP,-.20), KEITH=vec(0,1.17,-1.36),
     MARV={-.86,.10,90}, GUS={.76,-.02,-90}, CHAIR={0,-1.42,0},
@@ -46,7 +46,9 @@ local on = b.on
 
 --- The drive is the same place at night and at sunrise.
 function b.set(f)
-    if f>=at("shot.car.start") then return "drive" end
+    if f>=at("shot.noon.start") then return "desk" end
+    if f>=at("shot.empty.start") then return "dash" end
+    if f>=at("shot.idle.start") or on(f,"car") then return "drive" end
     return f>=at("shot.desk.start") and "desk" or "room"
 end
 
@@ -89,7 +91,7 @@ b.TUCK = columns(vec(0,0,-1),vec(1,0,0),vec(0,-1,0))
 --- Where the lunch box is, how it is turned, how far open it is and whether it is latched.
 function b.box(f)
     local set = b.set(f)
-    if set=="drive" then return end
+    if set=="drive" or set=="dash" then return end
     if set=="desk" then
         local lift,over = go(f,"moment.away",0,8),go(f,"moment.away",6,20)
         local o = b.BOX+vec(.39*over,.102*lift-.61*go(f,"moment.away",15,24),-.37*go(f,"moment.away",4,16))
@@ -265,6 +267,7 @@ local arms = {M={},G={},K={}}
 
 --- He is at home here. 1 hand lies on the table until there is a lamp to turn.
 function arms.M.L(p,f)
+    if on(f,"noon") then return b.lecture(p,f,"L") end
     if b.set(f)=="desk" then return b.takes(p,f,"L") end
     local rest = d.touching("L",vec(-.350,room.TOP+.010,-.020),p.C*vec(.75,-1,-.2),vec(.93,-.06,-.24),vec(.02,-1,.04),"loose","fingers")
     if f>=at("shot.mirror.start") then return tucked(p,1) end
@@ -277,6 +280,7 @@ function arms.M.L(p,f)
 end
 
 function arms.M.R(p,f)
+    if on(f,"noon") then return b.lecture(p,f,"R") end
     if b.set(f)=="desk" then return b.takes(p,f,"R") end
     local o,R,held = b.pistol(f)
     if held then
@@ -295,14 +299,31 @@ end
 function b.takes(p,f,side)
     local s = side=="L" and 1 or -1
     local a = steady(p,f,s)
+    if s==1 then
+        local release = go(f,"moment.away",23,33)
+        if release>0 then return d.blend(a,{release,tucked(p,1),vec(.05,0,.04)}) end
+    end
     if side=="R" then
         a = d.blend(a,{go(f,"shot.desk.start",-6,0)-go(f,"shot.desk.start",20,30),lidhand(p,f),vec(0,.05,-.02)})
     end
     if side=="R" then
         local gone = go(f,"moment.away",10,20)
-        if gone>0 then a = d.blend(a,{gone,d.touching("R",vec(-.20,night.DESK.top+.012,-.90),p.C*vec(-1,-1,-.2),vec(.30,-.10,.95),vec(0,-1,-.1),"loose","fingers"),vec(0,.05,0)}) end
+        if gone>0 then a = d.blend(a,{gone,d.touching("R",vec(-.189,night.DESK.top+.015,-.846),p.C*vec(-1,-1,-.2),vec(.30,-.10,.95),vec(0,-1,-.1),"loose","fingers"),vec(0,.05,0)}) end
     end
     return a
+end
+
+--- His index finger keeps his place in the account while his free hand rests on the green leather.
+function b.lecture(p,f,side)
+    if side=="L" then
+        return d.touching(side,vec(.171,night.DESK.top+.015,-.846),p.C*vec(1,-1,-.2),vec(-.37,-.13,.92),vec(0,-1,-.1),"loose","fingers")
+    end
+    local t = f-at("shot.noon.start")
+    local beat,turn = keys(t,{{0,.76,0},{7,1,.1},{12,.64,.3},{18,.7,.38},{23,.55,.5},{29,1,.7},{34,.84,.85},{40,.94,.91},{46,.51,1},{55,.8,.92}})
+    local home = p.S+p.C*vec(-.254+.048*turn,-.164+.194*beat,.32+.036*turn)
+    local raised = d.spec(home,p.C*vec(-1,-.94,-.2),p.C*vec(.06+.19*turn,.58+.37*beat,.46),p.C*vec(.96,-.16,.02),"point")
+    local open = d.spec(home,p.C*vec(-1,-.94,-.2),p.C*vec(.44,.12,.89),p.C*vec(.32,.88,-.28),"loose")
+    return d.blend(raised,{ease(t,32,46),open})
 end
 
 function arms.G.L(p,f)
@@ -372,14 +393,19 @@ function b.raised(p,s)
 end
 arms.R = arms.K
 
---- Gus at the wheel with his eyes on the road, then on the mirror. By morning nothing but the light has changed.
+--- Gus watches the rear mirror. By the second cough his chin is falling onto the steering wheel.
 function b.drive(f)
     local car = b.car(f)
-    local look = go(f,"moment.glance",0,5)
-    if on(f,"dawn") then look = .55 end
-    local heavy = on(f,"dawn") and 1 or 0
-    return d.ride(f,true,car.controls,car.pos,car.rot,{yaw=mix(-3,-9,look),pitch=mix(2,-3,look)+3*heavy,roll=-2*heavy,gazeX=mix(0,-20,look),gazeY=mix(-1,9,look),
-        smile=-.18,brow=mix(.05,.62,look),blink=heavy*.28+.8*pulse(f,at("shot.car.start")+22,2.2)})
+    local look = go(f,"moment.glance",0,6)
+    local day = on(f,"dawn")
+    local nod = day and go(f,"shot.dawn.start",5,34) or 0
+    local slump = day and .56+.44*nod or 0
+    local voice = d.row("G",f)
+    return d.ride(f,true,car.controls,car.pos,car.rot,{
+        yaw=mix(-3,-9,look)+5*slump,pitch=mix(2,-4,look)+32*slump,roll=-16*slump,
+        gazeX=mix(0,-16,look),gazeY=mix(-1,9,look)-17*slump,
+        jaw=voice.jaw,fric=voice.fric,round=voice.round,wide=voice.wide,
+        smile=-.18,brow=mix(.05,.54,look)-.52*slump,blink=slump+.86*pulse(f,at("shot.car.start")+38,2.2)})
 end
 
 --- The coupe with the shiver of its engine.
@@ -394,6 +420,7 @@ end
 --- 1 while the engine turns over. It coughs twice and gives up.
 function b.running(f)
     if on(f,"car") then return go(f,"moment.engine",0,6) end
+    if on(f,"idle","desk","answer") then return 1 end
     if not on(f,"dawn") then return 0 end
     return (1-.65*pulse(f,at("moment.cough")+2,2.4))*(1-.80*pulse(f,at("moment.again")+2,2.8))*(1-go(f,"moment.dead",0,5))
 end
@@ -405,22 +432,24 @@ function b.beams(f)
         if t<0 then return 0 end
         return t<3 and .28 or t<5 and .12 or mix(.45,1,ease(t,5,9))
     end
+    if on(f,"idle") then return 1 end
     return on(f,"dawn") and .75*b.running(f) or 0
 end
 
---- Marv's shadow. It puts the lunch box down, leans back and puts both hands behind its head.
+--- Seen from the drive, his first small point has become another and another by midday.
 function b.shade(f)
-    local settle = on(f,"dawn") and 1 or go(f,"shot.car.start",12,30)
-    local down = on(f,"dawn") and 1 or go(f,"shot.car.start",-8,11)
-    local p = d.perform({x=0,y=0,z=0,seat=1,bx=mix(4,-10,settle),bz=mix(-15*(1-down)-7,3,settle),by=0,pitch=mix(6,-7,settle),yaw=0,roll=mix(-4,2,settle)},f)
-    local function behind(side,s)
-        return d.spec(p.H+p.R.head*vec(s*.080,.005,-.095),p.C*vec(s*1,.35,-.10),p.C*vec(-s*.80,.35,-.40),p.C*vec(0,-.1,1),"loose")
-    end
-    local carry = p.S+p.C*vec(.36+.10*down,-.46-.26*down,.18)
-    local left = d.blend(d.spec(carry,p.C*vec(1,-.6,-.3),p.C*vec(.10,-.6,.6),p.C*vec(-1,0,0),"loose"),{settle,behind("L",1),p.C*vec(.34,.10,.10)})
-    local right = d.blend(d.thigh(p,-1),{ease(settle,.1,1),behind("R",-1),p.C*vec(-.34,.10,.10)})
+    local listening = on(f,"car")
+    local t = f-at("shot.idle.start")
+    local beat = .5+.5*sin(t*.25)
+    local settle = listening and 0 or ease(t,-10,17)
+    local p = d.perform({x=0,y=0,z=0,seat=1,bx=mix(7,-9,settle),bz=mix(-2,3,settle),by=0,pitch=listening and 7 or -4+4*beat,yaw=8*sin(.105*t),roll=2*settle},f)
+    local rest = d.spec(p.S+p.C*vec(.23,-.37,.32),p.C*vec(1,-1,-.1),p.C*vec(-.2,-.40,.9),p.C*vec(0,-1,0),"loose")
+    local behind = d.spec(p.H+p.R.head*vec(.080,.005,-.095),p.C*vec(1,.35,-.1),p.C*vec(-.8,.35,-.40),p.C*vec(0,-.1,1),"loose")
+    local left = d.blend(rest,{settle,behind,p.C*vec(.29,.12,.14)})
+    local point = d.spec(p.S+p.C*vec(-.328-.035*beat,.07+.13*beat,.15),p.C*vec(-1,-1,-.2),p.C*vec(.46*beat-.34,1,.14),p.C*vec(1,0,.10),"point")
+    local right = listening and d.thigh(p,-1) or point
     d.repose(p,{L=left,R=right})
-    return p,carry,down
+    return p
 end
 
 --- The man who asks the questions. We only ever see his hands.
@@ -429,6 +458,7 @@ function b.boss(f)
     local sheet = night.SHEET
     local slide = go(f,"moment.slide",0,13)
     local lap = vec(-.050,night.DESK.top+.036,-.325+.215*slide)
+    if on(f,"noon") then lap = vec(-.147,night.DESK.top+.026,-.364) end
     local left = d.touching("L",lap,vec(-1,.15,.5),vec(.50,-.03,-.86),vec(0,-1,0),"flat","palm")
     for i,v in ipairs{-9,-3,3,9} do left.spread[i] = v end
     local tip,tail = b.ticks(f)
@@ -442,6 +472,9 @@ b.TICK = {vec(.036,.062,0),vec(.058,.036,0),vec(.114,.104,0)}
 
 --- The interviewer's pen draws the tick, then rests beside it.
 function b.ticks(f)
+    if on(f,"noon") then
+        return night.note(f-at("shot.noon.start")),norm(vec(.54,.90,-.52))
+    end
     local s = night.SHEET
     local t = f-at("moment.tick")
     local p = b.TICK
@@ -452,7 +485,7 @@ function b.ticks(f)
 end
 
 local tilts = {
-    M={where={bx=9},about={bx=3},honest={bx=5},mirror={bx=5},rhyme={bx=3}},
+    M={where={bx=9},about={bx=3},honest={bx=5},mirror={bx=5},answer={bx=-3},noon={bx=2}},
     G={copy={bx=2},writes={bx=3,pitch=3},book={bx=17,pitch=-13}}
 }
 
@@ -478,10 +511,19 @@ function b.base(k,f)
     end
 end
 
+--- The last shot is seen over the scratching of a pen, with no more audible words.
+function b.speaking(f)
+    return keys(f-at("shot.noon.start"),{{0,.68},{2,.3},{4,.08},{7,.86},{10,.49},{13,.73},{16,.16},{18,.2},{21,.65},{24,.1},{28,.95},{32,.33},{35,.63},{39,.1},{42,.17},{45,.84},{48,.67},{51,.28},{54,.63},{58,.12}})
+end
+
 function b.pose(k,f)
     if k=="G" and b.set(f)=="drive" then return b.drive(f) end
     local p = d.crew(k,f)
-    if arms[k] then d.repose(p,{L=arms[k].L(p,f),R=arms[k].R(p,f)}) end
+    if arms[k] then
+        local jaw
+        if k=="M" and on(f,"noon") then jaw=b.speaking(f) end
+        d.repose(p,{L=arms[k].L(p,f),R=arms[k].R(p,f)},nil,jaw)
+    end
     return p
 end
 
@@ -549,16 +591,20 @@ end
 
 local function interviewer(m,f)
     local p,tip,tail,slide,s = b.boss(f)
-    m:at(s,rx(-90),function() prop.page(m,"wholepage") end)
-    local t = f-at("moment.tick")
-    if t>0 then
-        local k = b.TICK
-        local q = t<=3 and mix(k[1],k[2],clip(t/3)) or mix(k[2],k[3],clip((t-3)/5))
-        m:at(s+vec(0,.0012,0),rx(-90),function()
-            m:tube(t<=3 and {k[1],q} or {k[1],k[2],q},.0042,"1f7a3a","grain",6,.3,-1)
-        end)
+    if on(f,"noon") then
+        night.notes(m,f-at("shot.noon.start"))
+    else
+        m:at(s,rx(-90),function() prop.page(m,"wholepage") end)
+        local t = f-at("moment.tick")
+        if t>0 then
+            local k = b.TICK
+            local q = t<=3 and mix(k[1],k[2],clip(t/3)) or mix(k[2],k[3],clip((t-3)/5))
+            m:at(s+vec(0,.0012,0),rx(-90),function()
+                m:tube(t<=3 and {k[1],q} or {k[1],k[2],q},.0042,"1f7a3a","grain",6,.3,-1)
+            end)
+        end
+        m:at(vec(s[1],night.DESK.top+.014,s[3]+.076+.215*slide),ry(-2-3*slide),function() prop.ledger(m) end)
     end
-    m:at(vec(s[1],night.DESK.top+.014,s[3]+.076+.215*slide),ry(-2-3*slide),function() prop.ledger(m) end)
     m:at(vec(-.150,night.DESK.top,-.560),ry(35),function() prop.grenade(m) end)
     for side,s in pairs{L=1,R=-1} do
         local el,w = p.P["lowerarm01."..side],p.P["wrist."..side]
@@ -574,16 +620,11 @@ end
 b.MOB = {{-.79,.158,"brim",-9},{-.435,-.065,"cap",-6},{.43,-.07,"fur",6},{.78,.182,"big",10}}
 
 local function shadows(m,f)
-    local p,carry,down = b.shade(f)
-    night.cast(m,0,-.006,nil,function()
-        night.shadow(m,p)
-        if on(f,"car") then
-            m:at(carry+vec(.02,-.10,0),rz(-8),function() m:box({0,-.03,0},{.30,.115,.2},night.INK,"flat",1,-1) end)
-        end
-    end)
+    local p = b.shade(f)
+    night.cast(m,0,-.006,nil,function() night.shadow(m,p) end)
     if on(f,"dawn") then
         for i,v in ipairs(b.MOB) do
-            night.cast(m,v[1],v[2],1.50,function() night.listener(m,v[3],v[4],1.6*sin(f*.21+i*1.9)) end)
+            night.cast(m,v[1],v[2],1.50,function() night.listener(m,v[3],v[4],6*sin(f*.21+i*1.9)) end)
         end
     end
 end
@@ -600,6 +641,7 @@ end
 
 function b.moving(m,f)
     local set = b.set(f)
+    if set=="dash" then return night.needle(m,f-at("shot.empty.start")) end
     if set=="drive" then
         mirror(m,b.car(f))
         return shadows(m,f)
@@ -671,11 +713,11 @@ function b.values(f)
     local set = b.set(f)
     local o,_,way = b.lamp(f)
     local t = f-at("moment.bang")
-    local place = set=="desk" and 1 or set=="drive" and (on(f,"dawn") and 3 or 2) or 0
+    local place = set=="desk" and 1 or set=="drive" and (on(f,"dawn") and 3 or 2) or set=="dash" and 4 or 0
     local turned = go(f,"shot.where.start",2,11)
     local bright = f>=at("shot.mirror.start") and .16 or mix(.30,.50,turned)
     return {
-        place=place, beams=b.beams(f), glow=place==2 and 1 or place==3 and .25 or 0, beamAt={0,.699,.936},
+        place=place, noon=on(f,"noon") and 1 or 0, beams=b.beams(f), glow=place==2 and 1 or place==3 and .25 or 0, beamAt={0,.699,.936},
         lampAt={o[1],o[2],o[3],place==0 and bright or 0}, lampWay={way[1],way[2],way[3],.86},
         flash=t>=0 and t<3 and ({1,.5,.15})[t+1] or 0
     }

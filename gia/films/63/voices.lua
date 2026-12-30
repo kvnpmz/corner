@@ -1,5 +1,5 @@
 return {
-    voices={K="Preston",R="Vyrmathrax the Ancient"},
+    voices={K="Preston",R="Vyrmathrax the Ancient",I="Edwin"},
     lines={
         open={
             at=3, pick=4, why="Take 0 says it as a plain fact. Its long stop after Marv is cut to a third of a second.",
@@ -28,7 +28,7 @@ return {
             reads={"Then it's tomorrow.","Then, it's tomorrow.","Then it is tomorrow.","\"Then it's tomorrow.\"","Then it's, tomorrow."}
         },
         tonight={
-            gap=15, pick=0, why="One breath. The others stop in the middle of the job title.",
+            gap=11, pick=0, why="One breath. The others stop in the middle of the job title.",
             direction="Flat. He has 1 afternoon and this is what he has to work with.",
             reads={
                 "Tonight you're interviewing to be the Russian mob's accountant.",
@@ -43,22 +43,22 @@ return {
             reads={"What's question two?","What is question two?","What's question two.","\"What's question two?\""}
         },
         nobody={
-            gap=18, pick=0, why="Level from start to finish.",
+            gap=15, pick=0, why="Level from start to finish.",
             direction="Dry. The page says the rest.",
             reads={"Nobody knows.","Nobody, knows.","Nobody knows...","\"Nobody knows.\""}
         },
         copy={
-            gap=9, pick=3, why="Keith comes out whole and the rest runs on.",
+            gap=6, pick=3, why="Keith comes out whole and the rest runs on.",
             direction="The plan. It is a good one.",
             reads={"Just copy Keith from payroll.","Just copy Keith, from payroll.","Just, copy Keith from payroll.","\"Just copy Keith from payroll.\""}
         },
         lunch={
-            gap=12, pick=3, why="No stop after lunch, so the 19 years land together.",
+            gap=6, pick=3, why="No stop after lunch, so the 19 years land together.",
             direction="Real admiration, said flat.",
             reads={"Same lunch for nineteen years.","Same lunch, for nineteen years.","Same lunch. For nineteen years.","\"Same lunch for nineteen years.\""}
         },
         where={
-            gap=20, pick=0, why="Even and unhurried. 9 and 5 are both clear.",
+            gap=14, pick=0, why="Even and unhurried. 9 and 5 are both clear.",
             direction="A detective's question, asked kindly.",
             reads={
                 "Where were you between nine and five?",
@@ -108,53 +108,84 @@ return {
             reads={"Yes.","Yes...","\"Yes.\"","Yes?","Yes!"}
         },
         eat={
-            gap=18, pick=1, why="The same tired kindness in the least time.",
+            gap=13, pick=1, why="The same tired kindness in the least time.",
             direction="Kind and beaten. He only had 1 ordinary man.",
             reads={"Go eat your lunch, Keith.","Go eat your lunch Keith.","Go, eat your lunch, Keith.","\"Go eat your lunch, Keith.\""}
         },
         long={
-            gap=43, pick=3, why="After a line about lunch, How long? on its own could mean the lunch. This can't.",
+            gap=17, pick=3, why="After a line about lunch, How long? on its own could mean the lunch. This can't.",
             direction="Shop talk between gooners. He doesn't turn around.",
             reads={"How long?","How long.","\"How long?\"","How long did you goon?","How long, did you goon?"}
         },
         ten={
-            gap=24, pick=0, why="It climbs from 104 to 160 Hz on minutes. The others stay level.",
+            gap=20, pick=0, why="It climbs from 104 to 160 Hz on minutes. The others stay level.",
             direction="Goes up at the end, like a guess.",
             reads={"Ten minutes?","Ten... minutes?","\"Ten minutes?\"","Ten minutes...?","Uh, ten minutes?"}
         },
-        never={
-            gap=80, pick=0, why="Level and certain, and gooned is whole.",
-            direction="A professional opinion. It is only about the 10 minutes.",
+        lotion={
+            gap=67, pick=2, why="The consonants came through even on a blind comparison. Ten gets a small beat of its own.",
+            direction="He is genuinely mystified at the time saving. One breath, dry.",
             reads={
-                "That man has never gooned in his life.",
-                "That man, has never gooned in his life.",
-                "That man has never gooned, in his life.",
-                "\"That man has never gooned in his life.\""
+                "Takes me ten minutes to open the lotion.",
+                "Takes me ten minutes, to open the lotion.",
+                "Takes me, ten minutes to open the lotion.",
+                "Takes me ten minutes to open the lotion...",
+                "It takes me ten minutes to open the lotion."
+            }
+        },
+        spy={
+            gap=30, pick=6, why="Clear on Keith and agents. Keep the second sentence on his heels with nine frames of the original pause.",
+            direction="The portraits make sense to him now. A quiet conclusion, clear on Keith and mob.",
+            reads={
+                "Keith's the spy. He gave the mob our agents' names.",
+                "Keith is the spy. He gave the mob our agents' names.",
+                "Keith's the spy, he gave the mob our agents' names.",
+                "Keith's the spy. He gave the mob our names.",
+                "Keith's the spy, he gave the mob our names.",
+                {tag="spy-2",delivery="Keith's the spy, he gave the mob our agents' names.",shorten={39,62}},
+                {tag="spy-0",delivery="Keith's the spy. He gave the mob our agents' names.",shorten={41,84}}
             }
         },
         blyat={
-            gap=68, pick=3, why="The firmest of the 5. It is still a man talking to himself.",
+            gap=6, pick=3, why="The firmest of the 5. It is still a man talking to himself.",
             direction="The same mild face and a much deeper voice.",
             reads={"Blyaht.","Blyaht...","\"Blyaht.\"","Blyaht!","Blyat."}
         },
-        why={
-            gap=16, pick=0, why="Runs straight to question 2 with no stop after why.",
-            direction="He reads the cover, then he does the sum out loud.",
+        wait={
+            gap=10, pick=1, why="The lower of the two continuous reads, quiet and sure this will be quick.",
+            direction="Offhand. He expects to be there for 5 minutes.",
+            reads={"I'll keep the car running.","I'll keep the car running...","I'll keep the engine running.","I'll wait outside. I'll keep the car running."}
+        },
+        pass={
+            gap=26, pick=0, why="A quiet tick from Edwin in one breath. His short read goes straight into the next question.",
+            direction="The man from the mob checks the first answer. A business decision.",
+            reads={"You passed.","You passed...","You, passed.",{voice="Miles",delivery="You passed."},{voice="Master Aldric",delivery="You passed."}}
+        },
+        hobbies={
+            gap=7, pick=1, why="Edwin holds after two long enough for the page to open, then makes one thought of the request.",
+            direction="A new question. Genuine curiosity about what he does in his spare time.",
             reads={
-                "That's why nobody got to question two.",
-                "That's why, nobody got to question two.",
-                "That is why nobody got to question two.",
-                "\"That's why nobody got to question two.\""
+                "Question two. Tell me about your hobbies.",
+                "Question two, tell me about your hobbies.",
+                "Question two. Any hobbies? Tell me about them.",
+                {voice="Miles",delivery="Question two. Tell me about your hobbies."},
+                {voice="Master Aldric",delivery="Question two. Tell me about your hobbies."}
             }
         },
+        answer={
+            gap=9, pick=0, why="The identical rehearsal answer, down to the long last vowel. The two faster readings sound like I go.",
+            direction="The same answer he gave at rehearsal. He has not had to think about it.",
+            reads={{tag="goon-0",delivery="I, goon."},"I goon.","I, goon.","I goon..."}
+        },
         rhyme={
-            gap=9, pick=3, why="Half a second between the 2 sentences. The other takes leave more than a second.",
-            direction="A rule he has always worked by, as of now. The stress falls on by and spy.",
+            gap=9, pick=1, why="The listener picked this longer landing on noon in three orders. A slight break after version.",
+            direction="A courtesy to his host. Let noon land as plainly as goon.",
             reads={
-                "When a man really goons, the hours fly by. If he tells you ten minutes, that man is a spy.",
-                "When a man really goons the hours fly by. If he tells you ten minutes, that man is a spy.",
-                "When a man really goons, the hours fly by. If he tells you ten minutes that man is a spy.",
-                "When a man really goons, the hours fly by, if he tells you ten minutes, that man is a spy."
+                "The short version takes till tomorrow at noon.",
+                "The short version, takes till tomorrow at noon.",
+                "The short version takes 'til tomorrow at noon.",
+                "The short version takes till tomorrow, at noon.",
+                "The short version takes until tomorrow at noon."
             }
         }
     }
