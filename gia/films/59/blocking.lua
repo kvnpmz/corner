@@ -258,8 +258,8 @@ function b.key(f)
     if on(f,"open","bottle","vault") then return b.shoe(f),ry(-30)*rx(90),"floor" end
     if on(f,"again","last") then
         local g = d.body("G",f)
-        local lift = go(f,"shot.again.start",-5,12)
-        return g.S+g.C*mix(vec(-.18,-.21,.26),vec(-.147,-.012,.339),lift),frame(vec(.04,1,0),g.C*vec(-1,0,.18)),"Gus"
+        local lift = go(f,"shot.again.start",-5,8)
+        return g.S+g.C*mix(vec(-.155,-.136,.26),vec(-.17,.040,.339),lift),frame(vec(.04,1,0),g.C*vec(-1,0,.18)),"Gus"
     end
     if on(f,"returns","leaves","fling") then
         local g = d.body("G",f)

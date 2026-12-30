@@ -279,13 +279,18 @@ end
 --- Gus has it in the question and holds it out at the curb for long enough to read.
 function checks.test_key_in_hand(play)
     local count = 0
-    for _,range in ipairs{{b.at("shot.again.start")+12,b.at("shot.last.start")},{b.at("moment.back")+15,play.N}} do
+    for _,range in ipairs{{b.at("shot.again.start"),b.at("shot.last.start")},{b.at("moment.back")+15,play.N}} do
         for f=range[1],range[2]-1 do
             local o,R,owner = b.key(f)
             local x,y = framed(play,f,o)
             local u,v = framed(play,f,o+R*vec(.15,0,0))
             local size = math.sqrt(((u-x)*.5625)^2+(v-y)^2)
             assert(owner=="Gus" and size>.082 and math.min(x,y,u,v,1-x,1-y,1-u,1-v)>.05,"show the key in Gus's hand at "..f)
+            if play.shot(f).id=="again" then
+                local _,bottom = framed(play,f,o-R*vec(.044,0,0))
+                assert(x>.13 and bottom<.92 and size>.18,"frame the whole key beside Gus at "..f)
+                if f>=b.at("line.again.start") then assert(bottom<.76,"the key must clear the question at "..f) end
+            end
             local miss=length(d.grip(play.pose("G",f),"R",{1,2})-o)
             assert(miss<.046,string.format("Gus is %.0f mm from the key at %d",miss*1000,f))
             count=count+1

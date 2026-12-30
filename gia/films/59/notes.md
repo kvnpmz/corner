@@ -17,3 +17,13 @@ I rebuilt 3 sounds. The key rattles over the tiles and clinks to a stop, the clo
 2 lines differ from the brief. "I'd just gooned" is now "I had just gooned," and both messages say "Evening, Gus" instead of "Hi, Gus."
 
 I worked from still frames, measurements and listening reports. I could not watch it play in real time with sound, hear it in stereo or on a phone speaker, tell whether it is funny, or tell how a platform will treat the word "goon."
+
+## Candidate 2212ca8b93bf720b17a6c9e61e6ce912d73cfe3f0bfefd0ee3a58551fb66c5d4
+
+First full revision of the owner's cut 2cad9af8fd7a. I kept the 27 main lines in the new brief and cut the optional closet exchange. I took out the threat, the case, the second message, the reply in unison and the second code. The person on the screen is Marv, in daylight, with the time of the recording and the same glasses he comes out of the closet wearing. The only code is the one Gus suggests.
+
+I checked both sides of the 40 cuts, sampled all 41 shots in order and stepped through the handoff, the closet door, the fall and slide of the key, the vault closing and the glasses leaving the car. I compared the early cuts with sound. The later takes give “Thanks” and “clarity” room and make “For good” distinct. The playback beeps are softer and the vault rumble waits for “try it” to finish. I moved the caption off the key, corrected the shoe at the closet door and changed the arm and the throw out of the coupe.
+
+All 28 checks passed. The mono listener got the rule and the reason Marv leaves his lotion behind from the sound alone. It heard the words in the full movie, including “Marv” where the local transcript guessed “Marth.” All 6 lines picked out by the packet passed a separate listen for glitches and pauses. I could only review the picture in steps and the sound through reports.
+
+The fresh viewer found nothing broken in 82 images. In frames 1469 and 1492 I see what it called rough. The grip sticks up against Gus's white shirt, with the waistband that holds it out of frame. It draws attention away from the key. I am moving in on his reaction.

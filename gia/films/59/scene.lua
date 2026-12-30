@@ -51,7 +51,7 @@ local scene = {
         open={-.35,1.43,3.43,-.98,1.29,-.2,47},
         bottle={from={-.94,1.34,.72,-.94,1.245,-.96,17},to={-.94,1.31,.58,-.94,1.245,-.96,16},curve="ease"},
         vault={-.90,1.295,-3.20,-.90,1.355,.40,17},
-        again={-.10,1.60,.28,.60,1.50,1.40,42},
+        again={-.10,1.60,.28,.636,1.613,1.40,34},
         last={from={.24,1.63,2.36,-.25,1.566,.79,38},to={.18,1.63,2.18,-.25,1.60,.79,36},curve="ease",at="line.rhyme.start",over=69},
         curb={-.35,1.50,1.75,.15,1.44,-1.60,58},
         window={-.86,1.27,-17.20,.26,1.15,-16.16,37}
@@ -102,7 +102,7 @@ local scene = {
         {id="open",at="line.take.start-8",visible=array{},camera="open",set="hall",subtitles=1040},
         {id="bottle",at="line.take.start+11",visible=array{},camera="bottle",set="hall",subtitles=1040},
         {id="vault",at="word.take.take+8",visible={"M"},camera="vault",set="vault",subtitles=1040},
-        {id="again",at="line.again.start-5",visible={"G"},camera="again",set="hall",subtitles=970},
+        {id="again",at="line.again.start-5",visible={"G"},camera="again",set="hall",subtitles=1040},
         {id="last",at="line.forever.start-3",visible={"M"},camera="last",set="hall",subtitles=1030},
         {id="leaves",at="line.rhyme.end+8",visible={"G","M"},camera="curb",set="street"},
         {id="fling",at="moment.fling-18",visible={"M"},camera="window",set="street"},
