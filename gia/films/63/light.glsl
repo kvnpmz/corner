@@ -166,9 +166,10 @@ void main(){
         }else if(place<2.5){
             l=vec3(1.25,1.12,1.10)+vec3(.55,.40,.20)*wrapped(n,normalize(vec3(-.25,-.55,.80)),.4);
         }else l=vec3(1.32,1.10,.92);
+        if(id==15) l=mix(l,vec3(1.22,1.02,1.08),.85);
         result*=l;
     }
-    if(place<.5){
+    if(place<.5 && id!=15){
         vec3 high=max(result-.74,0.);
         result=min(result,vec3(.74))+.27*(1.-exp(-high/.34));
     }

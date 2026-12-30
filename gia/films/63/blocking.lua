@@ -13,7 +13,7 @@ local b = {
     },
     BOX=vec(0,room.TOP,-.80), LAMP=vec(-.31,room.TOP,-.20), KEITH=vec(0,1.17,-1.36),
     MARV={-.86,.10,90}, GUS={.76,-.02,-90}, CHAIR={0,-1.42,0},
-    STOP={-1.52,-.61}, NEAR={-1.52,-.32}, FELL=vec(-1.36,0,-.10), HAND=vec(-1.735,1.085,.175),
+    STOP={-1.52,-.56}, NEAR={-1.52,-.32}, FELL=vec(-1.36,0,-.10), HAND=vec(-1.735,1.085,.175),
     GRIP=vec(-.163,.055,.03), MUZZLE=vec(.108,.1197,0)
 }
 local cache = {}
@@ -159,7 +159,7 @@ function b.holster(p) return hip(p,{-.198,-.030,.120}),p.R.root*rz(-6) end
 
 --- Straight back over his right shoulder, lying on its side, at a door handle he can't see.
 function b.over(p)
-    local w = p.S+p.C*vec(-.245,.363,.196)
+    local w = p.S+p.C*vec(-.218,.353,.151)
     local target = room.HANDLE+vec(.055,0,0)
     local x,R = norm(target-w)
     local sky = p.C*vec(.82,1,0)
@@ -231,7 +231,7 @@ end
 local function tucked(p,s) return d.thigh(p,s,"rest",.17,.118,.25,.12) end
 
 local function trigger(p,o,R,u)
-    local guide = p.C*mix(vec(-.62,-1,-.1),vec(.54,-.80,1),u)
+    local guide = p.C*mix(vec(-.62,-1,-.1),vec(.80,-.45,1),u)
     return d.spec(o+R*b.GRIP,guide,R*vec(1,0,0),R*vec(0,0,-1),"trigger")
 end
 
