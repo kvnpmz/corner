@@ -47,12 +47,12 @@ local scene = {
         thanks={1.50,1.62,1.92,.105,1.585,.38,49},
         become={-1.35,1.50,2.72,.34,1.36,1.10,42},
         closet={.95,1.45,5.40,.95,1.45,0,42},
-        mom={from={1.18,1.56,2.30,1.58,1.53,0,40},to={1.06,1.56,2.34,1.36,1.53,.30,40},curve="ease"},
-        wife={.50,1.56,2.30,.86,1.50,.20,42},
-        seat={.15,1.42,.10,.80,1.20,.95,38},
+        mom={from={1.18,1.56,2.30,1.58,1.53,0,40},to={1.00,1.56,2.34,1.06,1.53,.30,40},curve="ease"},
+        wife={from={.50,1.56,2.30,.86,1.50,.20,42},to={.46,1.56,2.34,.60,1.50,.20,42},curve="ease",at="moment.tap+3",over=20},
+        seat={.15,1.42,.10,.87,1.21,.90,38},
         type={.30,1.47,.98,.24,1.475,0,40},
         slide={-.45,.17,1.45,.40,.055,.74,40},
-        vault={-.94,1.33,-1.62,-.94,1.36,.40,46},
+        vault={-.94,1.38,-3.20,-.94,1.405,.40,19},
         beat={-.10,1.60,.28,.60,1.50,1.40,42},
         imhim={.42,1.64,2.00,-.06,1.61,.70,36},
         lens=lens,
@@ -133,7 +133,7 @@ local scene = {
         {"m_clear","M","nod","word.clear.clearly+3",{strength=.9}},
         {"m_denies","M","feel","line.hequit.end-14",{mood="affront",strength=.55,over=6}},
         {"m_beaten","M","feel","shot.talk.start",{mood="strain",strength=.55}},
-        {"m_pad2","M","look","word.talk.he.1-3",{to={.24,1.52,.09},manner="turn"}},
+        {"m_pad2","M","look","word.talk.he.1-3",{to={46,-4},manner="turn"}},
         {"m_loyal","M","feel","shot.insult.start",{mood="glare",strength=.55}},
         {"m_face2","M","look","shot.insult.start",{to="G",already=true}},
         {"m_shocked","M","feel","shot.cheat.start",{mood="affront",strength=.60}},
@@ -199,10 +199,13 @@ local scene = {
 --- The walks, each after the mark it starts from.
 local walks = {
     hear={
-        {"m_back","M","walk","moment.shut",{to={1.52,-.60},keep=true,over=15}},
+        {"m_back","M","walk","moment.shut-5",{to={1.46,-.46},keep=true,over=21}},
         {"g_back","G","walk","moment.shut+30",{to={.92,1.02},face=344,over=26}}
     },
-    wait={{"m_out","M","walk","moment.out+7",{to={-.24,.56},via={{1.52,.36},{1.00,.50},{.30,.55}},over=95,leaving=true}}}
+    wait={
+        {"m_out","M","walk","moment.out+7",{to={1.02,.50},via={{1.52,.34}},over=48,leaving=true}},
+        {"m_on","M","walk","moment.tap+5",{to={.12,.55},over=42,leaving=true}}
+    }
 }
 
 walks.leaves = {{"g_walks","G","walk","shot.leaves.start+2",{to={-.61,.58},face=90,over=26,leaving=true}}}

@@ -29,9 +29,10 @@ function set.car(f)
     if d.shot(f).set=="street" then return front.car(f) end
 end
 
---- Marv in his reading glasses. They belong to the man who can think.
-local function reads(f)
-    return f>=b.at("shot.mom.start") or b.on(f,"morning1","morning2","wait")
+--- When Marv has the reading glasses. They belong to the man who can think.
+function set.reads(f)
+    if f>=b.at("shot.leaves.start") then return f<b.at("moment.fling") end
+    return f>=b.at("shot.wait.start") or b.on(f,"morning1","morning2")
 end
 
 function set.details(k,m,p)
@@ -48,7 +49,7 @@ function set.details(k,m,p)
         m:earpiece(p)
         local h,H = b.holster(p)
         m:at(h,H,function() prop.holster(m) end)
-        if reads(f) then m:at(p.H,p.R.head,function() prop.glasses(m) end) end
+        if set.reads(f) then m:at(p.H,p.R.head,function() prop.glasses(m) end) end
         if f<b.at("shot.wait.start") and not b.on(f,"morning1","morning2","listen") then
             local o,R = b.torch(p,f)
             m:at(o,R,function() prop.torch(m,true) end)

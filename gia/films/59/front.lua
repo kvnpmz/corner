@@ -120,7 +120,7 @@ function front.glasses(p,f)
     local t = f-front.at("moment.fling")
     if t<-6 then return p.H,p.R.head,"on" end
     local R = front.car(f).rot
-    local free,turn = front.out(f,{.93,1.245,.12}),R*ry(62)*rx(-12)
+    local free,turn = front.out(f,{.875,1.235,.10}),R*ry(62)*rx(-12)
     if t<0 then
         local u = ease(t,-6,0)
         return mix(p.H,free,u)+R*vec(.02,.03,.13)*sin(pi*u),slerp(p.R.head,turn,u),"hand"

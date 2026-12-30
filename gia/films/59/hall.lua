@@ -331,10 +331,10 @@ function hall.closet(m,open)
     end)
 end
 
---- The middle of a knob on the open door. Side is 1 in the corridor and -1 in the closet.
-function hall.knob(open,side)
+--- Where fingers go round the free edge of the closet door.
+function hall.edge(open)
     local c = hall.CLOSET
-    return vec(c.r,0,-.02)+ry(open)*vec(-(c.r-c.l)+.085,1.02,side*.078)
+    return vec(c.r,0,-.02)+ry(open)*vec(-(c.r-c.l)+.004,1.24,-.010)
 end
 
 return hall

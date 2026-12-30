@@ -47,6 +47,15 @@ local function on(f,...)
 end
 b.on = on
 
+local share = 1
+
+--- Lay 1 or more moves over an arm and remember how much of the last one is in it.
+local function blend(first,...)
+    share = 0
+    for _,row in ipairs{...} do share = math.max(share,row[1]) end
+    return d.blend(first,...)
+end
+
 --- Build a rotation from the direction of its X axis and roughly where its Y axis should be.
 local function frame(x,up)
     local a = norm(vec(x))
@@ -62,7 +71,7 @@ local function hip(p,v) return p.P.root+p.R.root*vec(v) end
 
 --- Everybody's mark for each shot, as X, Z and heading. A seat height makes it a crouch or the bucket.
 b.MARKS = {
-    pair={M={-.17,.72,132},G={.50,1.70,8}},
+    pair={M={-.17,.72,112},G={.50,1.70,8}},
     why={M={-.10,.78,38},G={.50,1.62,215}},
     slot={M={-.06,.80,158}},
     listen={M={.10,.98,176,.30},G={.45,1.04,186,.30}},
@@ -71,7 +80,7 @@ b.MARKS = {
     good={M={-.60,1.10,150},G={.42,1.72,191}},
     thanks={M={.10,.76,42},G={.62,1.66,214}},
     become={M={.06,.86,46},G={.62,1.42,226}},
-    hear={M={1.50,-.10,350},G={.84,1.02,66}},
+    hear={M={1.42,.00,345},G={.84,1.02,66}},
     wait={M={1.60,-.62,352},G={1.00,1.00,344,.40}},
     nine={G={1.00,1.00,236,.40}},
     type={M={-.20,.54,140}},
@@ -131,7 +140,7 @@ end
 --- Lens, turn, middle of the fist and direction of the beam.
 function b.torch(p,f)
     local high = b.high(f)
-    local fist = p.S+p.C*mix(vec(.225,-.30,.19),vec(.215,.035,.235),high)
+    local fist = p.S+p.C*mix(on(f,"hear") and vec(.205,-.43,.06) or vec(.225,-.30,.19),vec(.215,.035,.235),high)
     local low = p.C*vec(-.10,-.62,1)
     local way = norm(mix(norm(low),norm(b.spot(f)-fist),high))
     if on(f,"coin") then way = norm(vec(.35,0,.56)-fist) end
@@ -337,14 +346,14 @@ function hands.M.R.probe(p,f,a)
     local t = f-at("line.hook.start")
     local w = ease(t,26,38)-ease(t,58,72)
     local q = hall.PAD+vec(mix(-.10,.02,ease(t,34,52)),-.06,prop.PAD.d+.055)
-    return d.blend(a,{w,d.touching("R",q,p.C*vec(-.7,-1,-.1),vec(.75,.22,-.62),vec(.1,-.9,-.42),"point","index"),p.C*vec(-.04,0,.06)})
+    return blend(a,{w,d.touching("R",q,p.C*vec(-.7,-1,-.1),vec(.75,.22,-.62),vec(.1,-.9,-.42),"point","index"),p.C*vec(-.04,0,.06)})
 end
 
 function hands.M.R.cheat(p,f,a)
     local o,R = b.key(f)
     local q = o+R*vec(.105,0,0)
     local grab = d.touching("R",q,p.C*vec(-.8,-1,-.1),p.C*vec(.10,.42,1),p.C*vec(.85,-.1,.1),"pinch","pinch")
-    return d.blend(a,{go(f,"moment.take",-11,0),grab,p.C*vec(-.10,.02,.05)})
+    return blend(a,{go(f,"moment.take",-11,0),grab,p.C*vec(-.10,.02,.05)})
 end
 
 function hands.M.R.slot(p,f,a)
@@ -367,7 +376,7 @@ hands.M.R.aim,hands.M.R.lower,hands.M.R.good,hands.M.R.thanks = armed,armed,arme
 function hands.M.R.become(p,f,a)
     local o,R = b.offered(p,f)
     local hold = d.touching("R",o+R*vec(-.02,.106,0)+p.C*vec(-.026,0,-.004),p.C*vec(-.7,-1,-.2),p.C*vec(.12,.05,1),p.C*vec(1,-.05,.1),"hold","palm")
-    return d.blend(a,{1-go(f,"line.become.start",23,38),hold,p.C*vec(-.05,0,-.05)})
+    return blend(a,{1-go(f,"line.become.start",23,38),hold,p.C*vec(-.05,0,-.05)})
 end
 
 function hands.G.R.become(p,f,a)
@@ -375,7 +384,7 @@ function hands.G.R.become(p,f,a)
     local grip = trigger(o,R,p.C)
     if who=="G" then return grip end
     local open = d.spec(grip.wrist+p.C*vec(-.02,.02,-.05),p.C*vec(-.62,-1,-.1),p.C*vec(.10,-.12,1),p.C*vec(.10,1,-.1),"rest")
-    return d.blend(a,{go(f,"line.become.start",-8,8),open,p.C*vec(-.06,0,.06)},{go(f,"line.become.start",14,22),grip})
+    return blend(a,{go(f,"line.become.start",-8,8),open,p.C*vec(-.06,0,.06)},{go(f,"line.become.start",14,22),grip})
 end
 
 function hands.G.R.hear(p,f,a)
@@ -383,10 +392,12 @@ function hands.G.R.hear(p,f,a)
     return trigger(o,R,p.C)
 end
 
---- His free hand finds the inside knob and takes the door with it.
+--- His fingers are round the edge of the door until it hides him.
 function hands.M.R.hear(p,f,a)
-    local knob = hall.knob(b.closet(f),-1)
-    return d.touching("R",knob,p.C*vec(-.8,-1,-.2),p.C*vec(.25,-.05,1),p.C*vec(.30,-.95,.1),"hold","fingers")
+    local open = b.closet(f)
+    local edge = hall.edge(open)
+    local hold = d.touching("R",edge,p.C*vec(-.8,-1,-.2),ry(open)*vec(.80,.42,.35),ry(open)*vec(.10,-.10,1),"hold","fingers")
+    return blend(a,{1-go(f,"moment.shut",-23,-13),hold})
 end
 
 --- The wave is polite, small and over before he has thought about it.
@@ -400,14 +411,14 @@ local function wave(p,f,a)
     local up,tilt = b.wave(p,f)
     local w = p.S+p.C*vec(-.300,.055,.215)
     local turn = p.C*rz(tilt)
-    return d.blend(a,{up,d.spec(w+p.C*vec(-.0011*tilt,0,0),p.C*vec(-.75,-1,-.15),turn*vec(0,1,.08),turn*vec(.05,-.08,1),"flat"),p.C*vec(-.04,0,.08)})
+    return blend(a,{up,d.spec(w+p.C*vec(-.0011*tilt,0,0),p.C*vec(-.75,-1,-.15),turn*vec(0,1,.08),turn*vec(.05,-.08,1),"flat"),p.C*vec(-.04,0,.08)})
 end
 hands.G.R.good = wave
 
 function hands.G.R.key(p,f,a)
     local o,R,_,u = b.key(f)
     local hold = pinch("R",o+R*vec(-.012,0,0),R,p.C*vec(-.62,-1,-.15),p.C*vec(.28,.90,.34),p.C*vec(.90,-.22,-.30))
-    return d.blend(a,{go(f,"line.insult.end",-3,6),hold,p.C*vec(-.05,0,.04)})
+    return blend(a,{go(f,"line.insult.end",-3,6),hold,p.C*vec(-.05,0,.04)})
 end
 
 function hands.G.R.cheat(p,f,a)
@@ -415,7 +426,7 @@ function hands.G.R.cheat(p,f,a)
     local o,R = p.S+p.C*vec(-.02,-.02,.47),frame(vec(.0,1,.02),p.C*vec(-1,0,.1))
     local hold = pinch("R",o+R*vec(-.012,0,0),R,p.C*vec(-.62,-1,-.15),p.C*vec(.24,.62,.75),p.C*vec(.90,-.22,-.30))
     local open = pinch("R",o+R*vec(-.012,0,0)+p.C*vec(-.02,-.035,-.03),R,p.C*vec(-.62,-1,-.15),p.C*vec(.24,.62,.75),p.C*vec(.90,-.22,-.30))
-    return d.blend(hold,{go(f,"moment.take",2,9),open})
+    return blend(hold,{go(f,"moment.take",2,9),open})
 end
 
 local function keyhand(p,f,a)
@@ -437,7 +448,7 @@ function hands.M.R.wife(p,f,a)
     local t = f-at("moment.tap")
     local w = ease(t,-11,-1)-ease(t,5,16)
     local tap = .035*(1-pulse(f,at("moment.tap"),2.2)-pulse(f,at("moment.tap")+4,2.2))
-    return d.blend(a,{w,d.touching("R",q+vec(0,0,math.max(0,tap)),p.C*vec(-.9,-.8,.1),vec(-.62,.46,-.60),vec(-.25,-.30,-.9),"two","two"),p.C*vec(-.04,.04,.04)})
+    return blend(a,{w,d.touching("R",q+vec(0,0,math.max(0,tap)),p.C*vec(-.9,-.8,.1),vec(-.62,.46,-.60),vec(-.25,-.30,-.9),"two","two"),p.C*vec(-.04,.04,.04)})
 end
 
 function hands.M.R.type(p,f) return finger(p,f) end
@@ -447,7 +458,7 @@ hands.M.R.next = hands.M.R.type
 function hands.M.L.vault(p,f,a)
     local push = go(f,"line.imgood.end",-6,8)
     local q = p.S+p.C*vec(mix(.34,.12,push),-.12,mix(.24,.31,push))
-    return d.blend(a,{go(f,"line.imgood.end",-16,-4),d.spec(q,p.C*vec(.9,-1,-.2),p.C*vec(-.2,.75,.5),p.C*vec(-.35,-.1,1),"flat")})
+    return blend(a,{go(f,"line.imgood.end",-16,-4),d.spec(q,p.C*vec(.9,-1,-.2),p.C*vec(-.2,.75,.5),p.C*vec(-.35,-.1,1),"flat")})
 end
 
 --- Gus's coat has been over his left arm since he said he was going home.
@@ -464,7 +475,7 @@ hands.G.R.wait,hands.G.R.mom,hands.G.R.wife,hands.G.R.nine,hands.G.R.ago = lap,l
 
 --- The closet door, in degrees.
 function b.closet(f)
-    if on(f,"hear") then return 62*(1-go(f,"moment.shut",-13,0)) end
+    if on(f,"hear") then return 46*(1-go(f,"moment.shut",-15,0)) end
     if on(f,"wait") then return 74*go(f,"moment.out",0,9) end
     if on(f,"mom","wife","nine","ago") then return 80 end
     return 0
@@ -521,15 +532,18 @@ function b.drive(f)
     local reverse = go(f,"moment.back",-11,-2)-go(f,"moment.back",44,54)
     local p = d.ride(f,true,car.controls,car.pos,car.rot,{yaw=-40*reverse,pitch=0,smile=0,brow=.05})
     local arm = go(f,"moment.fling",-15,-7)-go(f,"moment.fling",7,17)
+    p.miss = {}
     if arm>0 then
         local t = f-at("moment.fling")
         local q,Q = front.glasses(p,math.min(f,at("moment.fling")))
         local temple = q+Q*vec(.088,.002,.055)
-        local after = front.out(f,{1.02,1.16,.16})
+        local after = front.out(f,{.94,1.13,.12})
         local u = ease(t,0,6)
         local R = car.rot
         local hold = d.touching("L",mix(temple,after,u),R*vec(.7,-1,-.35),R*norm(mix(vec(-.25,.75,.60),vec(.85,.10,.45),ease(t,-6,0))),R*norm(mix(vec(-.90,-.10,-.40),vec(.10,-.75,.60),ease(t,-6,0))),t<0 and "pinch" or "loose",t<0 and "pinch" or "palm")
-        d.repose(p,{L=d.blend(d.settled(p,"L"),{arm,hold,R*vec(.06,.02,.08)})})
+        local reach = blend(d.settled(p,"L"),{arm,hold,R*vec(.06,.02,.08)})
+        d.repose(p,{L=reach})
+        if share>.98 then p.miss.L = length(p.P["wrist.L"]-vec(reach.wrist)) end
     end
     return p
 end
@@ -556,15 +570,23 @@ function b.pose(k,f)
     local shot = d.shot(f)
     if k=="M" and shot.set=="street" then return b.drive(f) end
     local p = d.crew(k,f)
-    local arms = {}
+    local arms,sure = {},{}
     for _,side in ipairs{"L","R"} do
         local free = d.settled(p,side)
-        if k=="G" and side=="L" then free = coat_arm(p,f) end
-        if k=="M" and side=="L" and f<at("shot.wait.start") and not on(f,"morning1","morning2") then free = torch_arm(p,f) end
+        share = 0
+        if k=="G" and side=="L" then free,share = coat_arm(p,f),1 end
+        if k=="M" and side=="L" and f<at("shot.wait.start") and not on(f,"morning1","morning2") then free,share = torch_arm(p,f),1 end
         local play = hands[k][side][shot.id]
+        if play then share = 1 end
         arms[side] = play and play(p,f,free) or free
+        sure[side] = share>.98
     end
-    return d.repose(p,arms)
+    d.repose(p,arms)
+    p.miss = {}
+    for side,a in pairs(arms) do
+        if sure[side] then p.miss[side] = length(p.P["wrist."..side]-vec(a.wrist)) end
+    end
+    return p
 end
 
 return b
