@@ -7,7 +7,7 @@ prop.PLATE,prop.STEEL = 80,76
 prop.SCREEN = {w=.405,h=.720}
 
 function prop.maps(maps)
-    -- The plate of the X-ray. Red holds nothing, green holds the lettering.
+
     local w,h = 768,1365
     local p = d.page(w,h,"000000")
     local ink,top = "00ff00",.05*h
@@ -19,7 +19,7 @@ function prop.maps(maps)
         p:line({c[1]+c[3]*52,c[2],c[1],c[2],c[1],c[2]+c[4]*52},ink,4)
     end
     maps.plate = p:image()
-    -- Smooth painted plastic, a little uneven like a brush left it.
+
     p = d.page(256,256,"f4f4f4")
     local random = rng(77)
     for i=1,70 do
@@ -27,14 +27,14 @@ function prop.maps(maps)
         p:line({x,y,x+l,y+random:uniform(-3,3)},random:choice{"ececec","fafafa","efefef"},math.floor(random:uniform(3,9)))
     end
     maps.lacquer = p:grain(26,.015)
-    -- The soft streaks of Gus's shirt, for the sleeves we see up close.
+
     p = d.page(256,256,"e4e0df")
     for i=1,150 do
         local x,y,l = random:uniform(-60,256),random:uniform(0,256),random:uniform(60,190)
         p:line({x,y,x+l,y+random:uniform(-2,2)},random:choice{"d3cecd","f1eeec","dad5d4"},math.floor(random:uniform(2,6)))
     end
     maps.sleeve = p:grain(27,.02)
-    -- The badge in its wallet.
+
     p = d.page(360,240,"f3e6c4")
     p:rectangle({8,8,351,231},nil,"22333b",6)
     p:rectangle({24,26,126,150},"9fb4bd")
@@ -46,7 +46,7 @@ function prop.maps(maps)
     p:rectangle({24,172,336,212},"22333b")
     p:text("GOON INTELLIGENCE AGENCY",180,193,"f3e6c4",20)
     maps.badge = p:grain(21,.03)
-    -- A cream folder with a big red stamp across it.
+
     p = d.page(540,720,"ecd6a4")
     p:rectangle({15,15,525,705},nil,"d3b87e",5)
     p:rectangle({45,52,322,112},"f8efd8")
@@ -59,7 +59,7 @@ function prop.maps(maps)
     p:text("LAUNCH",450,136,"c3202c",190)
     p:text("CODES",450,292,"c3202c",190)
     maps.stamp = p:grain(23,.12)
-    -- Keys, a boarding pass and the counter's little sign.
+
     p = d.page(512,192,"2a343a")
     for r=0,3 do for c=0,13 do
         local x,y = 12+c*35,14+r*42
@@ -83,7 +83,7 @@ function prop.screen(m,turn)
             m:box({0,0,-.022},{w+.044,h+.044,.036},"ded5c0","lacquer",7)
             m:box({0,0,-.0030},{w+.026,h+.026,.006},"20282d","lacquer",7)
             m:quad({{-w/2,-h/2,.0012},{w/2,-h/2,.0012},{w/2,h/2,.0012},{-w/2,h/2,.0012}},"ffffff","plate",{1,1},nil,prop.PLATE)
-            -- The back has a hump, some slots, a cable and a sticker.
+
             m:hoops({{{0,-.300,-.040},rx(90),.150,.004},{{0,-.300,-.040},rx(0),.150,.004}},"cfc5ae","lacquer",8,.6)
             m:box({0,-.040,-.054},{w*.66,h*.56,.030},"cfc5ae","lacquer",7)
             m:box({0,-.040,-.072},{w*.54,h*.46,.012},"c4b9a0","lacquer",7)
@@ -97,7 +97,7 @@ function prop.screen(m,turn)
 end
 
 function prop.badge(m)
-    -- An open wallet lying flat, its top edge toward -Z.
+
     m:box({0,.004,0},{.118,.008,.172},"2a1c17","grain",1)
     m:quad({{-.052,.0086,.080},{.052,.0086,.080},{.052,.0086,.010},{-.052,.0086,.010}},"ffffff","badge")
     m:lathe({0,.008,-.042},{{0,.034,.034},{.004,.034,.034},{.007,.026,.026},{.010,.012,.012},{.010,0,0}},"e8b040","metal",10,.4,prop.STEEL)

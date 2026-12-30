@@ -14,23 +14,23 @@ end
 function clerk.build(m,actor,p)
     g.build(m,actor,p)
     m:at(p.H,p.R.head,function()
-        -- Dark hair to the shoulders, parted on one side and tucked behind the ears.
+
         local DARK,LIGHT = "9a5a38","bd7648"
         m:lathe({0,0,-.030},{{-.205,.070,.040,0,-.010},{-.180,.098,.056,0,-.012},{-.120,.108,.070,0,-.014},{-.050,.110,.082,0,-.012},{.020,.108,.090,0,-.006},{.070,.100,.092,0,0},{.108,.076,.078,0,.004},{.128,.040,.044,0,.004},{.134,0,0,0,.004}},DARK,"locks",26,.9,0)
         for _,s in ipairs{-1,1} do
             m:tube({{s*.020-.022,.124,.040},{s*.066-.008,.104,.062},{s*.094,.060,.052},{s*.106,.000,.024},{s*.108,-.060,.012},{s*.106,-.120,.022},{s*.112,-.172,.040},{s*.092,-.206,.052}},{.016,.024,.026,.026,.027,.029,.026,.008},DARK,"locks",12,.9,0)
             m:tube({{s*.030-.020,.126,.030},{s*.080,.094,.050},{s*.108,.030,.030},{s*.120,-.040,.004},{s*.120,-.110,.008},{s*.126,-.160,.022},{s*.112,-.196,.030}},{.014,.018,.017,.016,.018,.016,.006},LIGHT,"locks",10,.9,0)
-            -- Gold hoops.
+
             local hoop = {}
             for i=0,12 do local a = 2*pi*i/12 hoop[i+1] = {s*.101,-.078+.0165*math.cos(a),.022+.0165*math.sin(a)} end
             m:tube(hoop,.0030,"f2c14a","grain",7,.8,62)
         end
-        -- The fringe is swept across from the parting.
+
         for i=0,3 do
             m:tube({{-.040+.010*i,.118,.066},{-.006+.020*i,.100,.092},{.034+.016*i,.066+.010*i,.092-.005*i},{.072+.008*i,.026+.014*i,.070-.006*i}},{.013,.017,.016,.005},i%2==0 and LIGHT or DARK,"locks",9,.9,0)
             m:tube({{-.046,.118-.004*i,.060},{-.066-.004*i,.092-.006*i,.074-.006*i},{-.086-.004*i,.052-.010*i,.060-.008*i}},{.013,.016,.006},i%2==0 and DARK or LIGHT,"locks",9,.9,0)
         end
-        -- Cat's eye glasses that catch the light of the screen.
+
         for _,s in ipairs{-1,1} do
             local ring,top = {},{}
             for i=0,20 do
@@ -45,7 +45,7 @@ function clerk.build(m,actor,p)
             m:tube({{s*.066,.004,.110},{s*.085,-.002,.050},{s*.090,-.012,-.006}},.0026,"d6402e","grain",7,.6,62)
         end
         m:tube({{-.0070,-.010,.1250},{0,-.007,.1275},{.0070,-.010,.1250}},.0028,"d6402e","grain",7,.6,62)
-        -- A small airline cap, a little to one side.
+
         m:at({.018,.108,.004},rz(-9)*rx(-7),function()
             m:box({0,.016,0},{.158,.042,.098},"263f63","cloth",4,0)
             m:box({0,.039,-.003},{.142,.012,.082},"34557f","cloth",4,0)
@@ -72,7 +72,7 @@ function clerk.dress(m,actor,p)
     m:rings({hoop(hip+R*vec(0,-.70,0),R,.15,.15),hoop(hip+R*vec(0,.02,0),R,.196,.160),hoop(hip+R*vec(0,.06,0),R,.188,.154)},DARK,"cloth",.7,0,{4,3})
     m:rings({hoop(hip+R*vec(0,-.02,.004),R,.208,.170),hoop(waist,C,.160,.134),hoop(S+C*vec(0,-.190,.036),C,.172,.136),hoop(S+C*vec(0,-.120,.052),C,.182,.134),
         hoop(S+C*vec(0,-.040,.048),C,.180,.120),hoop(S+C*vec(0,.012,.040),C,.166,.104),hoop(S+C*vec(0,.040,.038),C,.112,.084),hoop(S+C*vec(0,.050,.040),C,.072,.067)},NAVY,"cloth",.8,0,{5,4})
-    -- Blouse, lapels, buttons and a badge. They follow the front of the jacket.
+
     local rows = {{-.300,.158,.134,.024},{-.190,.172,.136,.036},{-.120,.182,.134,.052},{-.040,.180,.120,.048},{.012,.166,.104,.040},{.040,.112,.084,.038},{.056,.072,.067,.040}}
     local function on(x,y,lift)
         local a,c = rows[1],rows[2]

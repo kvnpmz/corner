@@ -16,7 +16,7 @@ local set = {
     light={plate=above,chute=above,hall=morning,front=morning,desk=counter,across=side,kerb=out}
 }
 
------------------------------------------------------------------- places
+
 
 --- The bodies lie still in this place and the camera rides with the machine, so the picture moves past them.
 local function chute(m)
@@ -48,12 +48,12 @@ function set.car(f)
     local g = b.group(f)
     if g~="car" and g~="kerb" then return end
     local c = b.car(f)
-    -- No windshield while we look through it, so the 2 faces stay clear.
+
     if g=="car" then c.omit = {"glass_fixed"} end
     return c
 end
 
------------------------------------------------------------------- what moves
+
 
 --- Everything that belongs to the machine: its lid, the rubber strips, the rails and the floor under it.
 local function machine(m,E)
@@ -63,14 +63,14 @@ local function machine(m,E)
         m:box({s*.700,E-1.6,-.058},{.050,3.4,.030},t.ORANGE,"metal",1)
         for i=0,11 do m:ball({s*.735,E-.12-i*.27,-.062},{.012,.012,.008},"77838a","metal",8,.8) end
     end
-    -- The lid seen from above, with a striped lip.
+
     m:box({0,E+1.30,.36},{1.62,2.56,.40},t.CREAM,"metal",1)
     m:box({0,E+.055,.575},{1.62,.100,.030},"ffffff","hazard",1)
     m:box({0,E+.70,.585},{1.10,.84,.030},t.TEAL,"metal",1)
     t.panel(m,0,E+.42,.6035,1.02,.250,"xray")
     for _,s in ipairs{-1,1} do for _,y in ipairs{.17,1.05} do m:ball({s*.735,E+y,.565},{.020,.020,.010},"8b979b","metal",10,.8) end end
     m:ball({-.66,E+.42,.585},{.034,.034,.020},"61e08a","grain",16,.8,-1)
-    -- Rubber strips. Where somebody is underneath they ride up over him and lie down on his way out.
+
     local L,top = .56,.40
     for i=0,15 do
         local x = -.600+i*.080
@@ -117,11 +117,11 @@ function set.moving(m,f)
         m:at(a,A,function() prop.cuff(m,.0440,1-ease(time,b.CLICK[1]-4,b.CLICK[1])) end)
         m:at(c,C,function() prop.cuff(m,.0415,1-ease(time,b.CLICK[2]-4,b.CLICK[2])) end)
         prop.chain(m,a+A*vec(.050,-.010,0),c+C*vec(.047,.010,0),.030)
-        -- Only his hands and his white cuffs are in the picture.
+
         for _,side in ipairs{"L","R"} do
             m:hands("G",gus,side)
             local el,w = gus.P["lowerarm01."..side],gus.P["wrist."..side]
-            prop.sleeve(m,el,w,side=="L" and 1.03 or .92)
+            prop.sleeve(m,el,w,side=="L" and 1.03 or .85)
         end
     end
     if shot.id=="bag" then

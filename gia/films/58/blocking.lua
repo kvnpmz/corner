@@ -32,12 +32,12 @@ local function during(f,first,last)
 end
 b.during = during
 
------------------------------------------------------------------- the joined hands
 
-b.BAR = .030            -- how thick her hand is where he holds it
 
---- Two arms for one clasp. J is the middle of her hand, h is where her fingers point, `face` is the way his palm
---- faces and `to` is where his fingers point before they close round her hand.
+b.BAR = .030
+
+
+--- Two arms for one clasp. J is the middle of her hand, h is where her fingers point, `face` is the way his palm faces and `to` is where his fingers point before they close round her hand.
 function b.clasp(J,h,face,to,opt)
     opt = opt or {}
     J,h,face,to = vec(J),norm(vec(h)),norm(vec(face)),norm(vec(to))
@@ -131,7 +131,7 @@ function b.tugged(f)
     return {J=J,h={.05,.10,1},face={.62,-.78,.05},to={-.78,-.62,.10},her={-.2,-1,-.1},him={.9,-.8,.3}}
 end
 
------------------------------------------------------------------- small hooks for the arms
+
 
 --- Her far arm carries the bag. The forearm stays bent like a shop dummy's.
 local function carry(p)
@@ -150,7 +150,7 @@ local function reach(p,side,a,w,goal,arc)
     return d.blend(a,{w,goal,arc})
 end
 
------------------------------------------------------------------- the spy
+
 
 function b.spy(f)
     local g = group(f)
@@ -172,7 +172,7 @@ function b.spy(f)
         p.bag = {pos=vec(-.500,1.085,.03),rot=ry(6),open=0}
     elseif g=="tug" then
         d.repose(p,{L=hers,R=b.second(p,f)},b.brace(p,f))
-        -- The bag swings out from her elbow on our side of the skirt.
+
         local swing = strain(f)
         p.bag = {pos=mix(p.P["lowerarm01.R"],p.P["wrist.R"],.06)+vec(-.050,-.034,0),rot=ry(78)*rz(6*sin(f*.35))*rx(mix(14,46,go(f,"shot.tug.start",5,15))+5*swing),open=0}
     else
@@ -209,7 +209,7 @@ function b.brace(p,f)
     return {L=floor,R=up}
 end
 
------------------------------------------------------------------- Marv
+
 
 function b.marv(f)
     local g = group(f)
@@ -225,7 +225,7 @@ function b.marv(f)
         p.miss = {}
         return d.repose(p,arms)
     elseif shot(f)=="bag" then
-        -- Only his left hand is in the picture. It takes the folder by its edge and keeps going.
+
         local o,R = b.folder(f)
         local t = f-at("shot.bag.start")
         local take = d.touching("L",o+R*vec(.100,.002,-.030),{.9,-.3,-.5},{-.72,-.46,.52},{-.30,-.90,-.25},"pinch","pinch")
@@ -257,7 +257,7 @@ function b.marv(f)
     return p
 end
 
------------------------------------------------------------------- Gus, the clerk and the rest
+
 
 function b.gus(f)
     local g = group(f)
@@ -275,7 +275,7 @@ function b.gus(f)
         R = reach(p,"R",R,1,d.touching("R",o+vec(-.030,.018,-.050),{-.6,-1,-.2},{.25,-.25,.95},{.1,-1,-.1},"flat","fingers"),{0,.05,.05})
     elseif shot=="screen" then
         local o,turn = b.screen(f)
-        -- He pushes the near edge away and lets go. The screen swings the rest of the way by itself.
+
         local flat = o+vec(0,.52,0)+ry(turn)*vec(-.172,0,-.013)
         local push = d.touching("L",flat,{.4,-1,-.4},{.42,.86,.30},ry(turn)*vec(0,0,1),"flat","palm")
         L = d.blend(push,{go(f,"shot.screen.start",5,12),d.spec({-.70,1.02,.36},{.4,-1,-.4},{.2,-.4,1},{.6,-.6,0},"loose"),{-.10,.02,-.04}})
@@ -357,7 +357,7 @@ function b.clerk(f)
     return p
 end
 
------------------------------------------------------------------- the coupe
+
 
 b.CAR = {pos=vec(0,0,0),turn=-90}
 --- He is already rolling when we see it from the side.
@@ -383,7 +383,7 @@ end
 function b.driver(f)
     local c = b.car(f)
     local look = go(f,"word.rhyme.takes",-8,4)
-    -- The words and the blinks come from his performance.
+
     local r = d.row("M",f)
     local p = d.ride(f,true,c.controls,c.pos,c.rot,{yaw=mix(-19,-12,look),pitch=mix(0,1,look),gazeX=mix(-24,-6,look),gazeY=0,smile=.10+.22*look,brow=.18,bx=-6,bz=11,
         jaw=r.jaw,fric=r.fric,round=r.round,wide=r.wide,blink=r.blink})
@@ -417,7 +417,7 @@ function b.gail(f)
     return p
 end
 
------------------------------------------------------------------- the cuffs
+
 
 --- Where a cuff sits on a wrist. Its lock faces `out`.
 function b.cuff_on(p,side,out)
@@ -447,7 +447,7 @@ function b.cuffing(p,f)
     return p
 end
 
------------------------------------------------------------------- what was in the bag
+
 
 --- His fingers close on the folder this many frames into the shot.
 b.TAKE = 12
@@ -467,7 +467,7 @@ function b.folded(f)
     return p.S+p.C*vec(-.060,mix(-.28,-.175,lift),.335),p.C*rx(62)
 end
 
------------------------------------------------------------------- the kerb
+
 
 b.PAIR = {S=-.585,G=.315,z=-1.82}
 b.LINK = vec(-.135,1.172,b.PAIR.z+.06)
@@ -562,7 +562,7 @@ function b.base(k,f)
     end
 end
 
------------------------------------------------------------------- the belt
+
 
 --- How far the machine has moved up the picture. The bodies stay where they are and everything else goes by.
 function b.edge(f)

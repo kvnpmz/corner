@@ -6,7 +6,7 @@ local CREAM,PEACH,TEAL,DEEP,ORANGE,STEEL = "f1e3c8","eec39a","2f7f86","1f4c55","
 t.TEAL,t.DEEP,t.ORANGE,t.CREAM = TEAL,DEEP,ORANGE,CREAM
 
 function t.maps(maps)
-    -- Big pale floor tiles.
+
     local p = d.page(768,768,"d8ccba")
     local random = rng(31)
     for i=0,3 do for j=0,3 do
@@ -19,14 +19,14 @@ function t.maps(maps)
         p:ellipse({x-r,y-r,x+r,y+r},random:choice{"c2b199","e8dfd0","b79f83","cbb8a2"})
     end
     maps.tiles = p:grain(32,.03)
-    -- The dark rubber of the belt.
+
     p = d.page(512,512,"3b3f45")
     for i=0,7 do p:rectangle({0,i*64,512,i*64+5},"2a2d32") p:rectangle({0,i*64+6,512,i*64+9},"50555c") end
     maps.rubber = p:grain(33,.07)
     p = d.page(512,64,"f0b429")
     for i=-1,9 do p:polygon({{i*64,64},{i*64+32,64},{i*64+64,0},{i*64+32,0}},"262a2e") end
     maps.hazard = p:grain(34,.05)
-    -- Signs.
+
     p = d.page(900,220,DEEP)
     p:rectangle({10,10,889,209},nil,"f2dfb8",6)
     p:text("X-RAY",290,114,"fff1cf",150) p:rounded_rectangle({590,40,850,180},22,ORANGE) p:text("LANE 2",720,112,"fff6e2",72)
@@ -38,7 +38,7 @@ function t.maps(maps)
     p = d.page(1500,250,DEEP)
     p:text("DEPARTURES",690,128,"fff1cf",176) p:polygon({{1300,196},{1300,120},{1262,120},{1340,48},{1418,120},{1380,120},{1380,196}},"f2c14a")
     maps.departures = p:grain(37,.04)
-    -- The board over the counter, before and after.
+
     for i,v in ipairs{{"wait","ON TIME","ffd98a"},{"board","BOARDING","8dffae"}} do
         p = d.page(760,700,"10181d")
         p:rectangle({0,0,760,120},ORANGE) p:text("FLIGHT 58",225,63,"fff6e2",74) p:text("GATE 9",605,63,"fff6e2",62)
@@ -47,7 +47,7 @@ function t.maps(maps)
         p:text(v[2],380,528,v[3],i==2 and 122 or 116)
         maps[v[1]] = p:image()
     end
-    -- Morning outside the glass, with the tail of an aircraft.
+
     p = d.page(1120,630,"9fc9e6")
     local top,low = col("7fb7de"),col("ffe3bd")
     for y=0,628,4 do
@@ -101,7 +101,7 @@ local function panel(m,x,y,z,w,h,tex,n)
 end
 t.panel = panel
 
------------------------------------------------------------------- the machine
+
 
 --- One rubber strip of the curtain. It hangs from the top of the opening.
 local function curtain(m,z,top,low)
@@ -123,7 +123,7 @@ function t.machine(m)
         for _,z in ipairs{-.10,-.95} do box(m,s*.47,.19,z,.07,.38,.07,"77838a","metal") box(m,s*.47,.015,z,.14,.03,.14,"4c565c","metal") end
     end
     box(m,0,.30,-.58,.80,.20,1.06,"8b979b","metal")
-    -- The body.
+
     local z0,z1 = -1.15,-3.05
     local zc,len = (z0+z1)/2,z0-z1
     box(m,0,.21,zc,1.30,.42,len,DEEP,"metal")
@@ -139,13 +139,13 @@ function t.machine(m)
         m:ball({s*.555,1.085,z0+.030},.020,s>0 and "61e08a" or "ff6a4d","grain",12,.8,-1)
         m:ball({s*.555,1.020,z0+.030},.016,"c3202c","metal",12,.8)
     end
-    -- The sign on its 2 posts.
+
     for _,s in ipairs(sides) do m:tube({{s*.44,1.50,-1.40},{s*.44,1.74,-1.40}},.020,"5b676d","metal",10,.6) end
     box(m,0,1.880,-1.40,1.16,.300,.060,DEEP,"metal")
     panel(m,0,1.880,-1.366,1.12,.274,"xray")
 end
 
------------------------------------------------------------------- the hall
+
 
 local function window_wall(m,z,from,to)
     local w = to-from
@@ -192,18 +192,18 @@ function t.hall(m,back,high)
     end
     m:at({-2.4,0,-8.6},ry(0),function() m:part("bench",bench) end) m:at({1.5,0,-8.6},ry(0),function() m:part("bench",bench) end)
     m:at({-4.3,0,-6.9},ry(0),function() m:part("plant",plant) end) m:at({2.15,0,-5.7},ry(0),function() m:part("plant",plant) end)
-    -- A queue rope on both sides of the machine.
+
     for _,s in ipairs(sides) do
         for i=0,3 do m:at({s*1.75,0,-1.5-i*1.35},ry(0),function() m:part("post",post) end) end
         box(m,s*1.75,.90,-3.52,.012,.055,4.05,ORANGE,"cloth")
     end
-    -- The hanging sign.
+
     for _,s in ipairs(sides) do m:tube({{s*1.2,4.9,-5.2},{s*1.2,y+.30,-5.2}},.018,"5b676d","metal",8,.6) end
     box(m,0,y,-5.2,3.30,.60,.10,DEEP,"metal") panel(m,0,y,-5.145,3.24,.555,"checkin")
     m:at({0,0,-(back or 0)},ry(0),function() m:part("machine",t.machine) end)
 end
 
------------------------------------------------------------------- the counter
+
 
 --- The counter itself. People stand on its -Z side, the clerk on its +Z side.
 function t.counter(m)
@@ -234,12 +234,12 @@ function t.wall(m)
     for i=-6,6 do box(m,i*1.02,2.95,2.955,.035,3.5,.03,"e2ae82") end
     box(m,0,4.80,1.0,14,.10,5,"f4ead6")
     for i=-2,2 do m:box({i*1.7,4.72,1.6},{1.2,.04,.32},"fff6df","grain",1,-1) end
-    -- A steel door and a hatch for bags.
+
     box(m,-1.75,1.05,2.94,.98,2.10,.05,"8b979b","metal") box(m,-1.75,1.05,2.915,.86,1.98,.03,"aab5b6","metal")
     box(m,-1.42,1.05,2.88,.05,.24,.05,"4b575e","metal")
     box(m,1.65,.86,2.93,1.10,.86,.06,DEEP,"metal")
     for i=0,9 do m:box({1.18+i*.105,.84,2.89+.006*(i%2)},{.098,.76,.008},i%2==0 and "2c3137" or "363c43","grain",1) end
-    -- The frame of the board.
+
     for _,s in ipairs(sides) do m:tube({{-.10+s*.40,2.85,2.12},{-.10+s*.40,4.75,2.12}},.020,"5b676d","metal",8,.6) end
     box(m,-.10,2.423,2.14,1.02,.95,.09,"2a3338","metal")
 end
@@ -267,7 +267,7 @@ function t.across(m)
     m:at({0,0,0},ry(0),function() t.counter(m) end)
 end
 
------------------------------------------------------------------- outside
+
 
 --- The kerb. The road runs along X in front of the building.
 function t.kerb(m)
@@ -275,7 +275,7 @@ function t.kerb(m)
     box(m,0,.060,-3.2,60,.12,4.1,"cdbfab") box(m,0,.066,-1.20,60,.135,.16,"f1e3c8")
     for i=-12,12 do box(m,i*1.3,.137,-1.20,.65,.004,.162,"e8b33a","grain") end
     for i=-8,8 do m:box({i*3.2,.003,3.1},{1.7,.004,.12},"f3e6c4","grain",1) end
-    -- The front of the terminal: glass between columns under a deep canopy.
+
     box(m,0,2.2,-5.45,60,4.4,.10,"6f98a5","metal")
     for i=-9,9 do
         local x = i*1.62
@@ -292,12 +292,12 @@ function t.kerb(m)
     for i=-6,6 do m:box({i*2.2,3.738,-2.9},{1.5,.03,.24},"fff6df","grain",1,-1) end
     box(m,-.135,2.86,-1.62,1.80,.355,.10,DEEP,"metal") panel(m,-.135,2.86,-1.565,1.76,.294,"departures")
     for _,s in ipairs(sides) do m:tube({{-.135+s*.74,3.03,-1.62},{-.135+s*.74,3.78,-1.62}},.020,"5b676d","metal",8,.6) end
-    -- A gantry over the road says the same to the drivers.
+
     for _,z in ipairs{-3.0,3.3} do m:tube({{10.6,0,z},{10.6,4.9,z}},.075,"77838a","metal",10,.6) end
     m:tube({{10.6,4.8,-3.0},{10.6,4.8,3.3}},.060,"77838a","metal",10,.6)
     m:at({10.45,3.85,.60},ry(-90),function() box(m,0,0,-.05,3.10,.63,.10,DEEP,"metal") panel(m,0,0,.004,3.02,.516,"departures") end)
     m:at({-2.05,.12,-3.7},ry(0),function() m:part("plant",plant) end)
-    -- The upper floor and the sky.
+
     box(m,0,5.6,-5.2,60,3.1,1.0,PEACH)
     m:quad({{-34,3,-16},{34,3,-16},{34,20,-16},{-34,20,-16}},"ffffff","heaven",{1,1},nil,-1)
 end

@@ -6,7 +6,7 @@ local sides = {{1,"L"},{-1,"R"}}
 local SKIN,HAIR,KNIT,EDGE,STRAW,RIBBON,SHOE,BAG = "f4b697","c2492c","2f9c93","237a75","f1d08a","2b8a86","cf2436","8f1f34"
 local SEAM,GOLD = "d98468","e8b040"
 local VINYL,GLOSS,CLOTH,WOOL,WEAVE,PATENT,METAL = 70,71,72,73,74,75,76
-local PALM = 5            -- the studio finds a hand by this number, so each vinyl hand has a slightly smaller core of it inside
+local PALM = 5
 local function core(list)
     local inner = {}
     for i,v in ipairs(list) do inner[i] = {v[1],v[2],v[3]*.92,v[4]*.92} end
@@ -14,7 +14,7 @@ local function core(list)
 end
 gail.SKIN,gail.VINYL,gail.PATENT,gail.METAL,gail.CLOTH,gail.WOOL = SKIN,VINYL,PATENT,METAL,CLOTH,WOOL
 
------------------------------------------------------------------- paint
+
 
 local LOW,HIGH = -.150,.134
 local W,H = 1536,768
@@ -92,7 +92,7 @@ local function face(random)
         end
         stroke(p,function(u) return x+s*(u-.42)*.056,y+.0405+.0085*sin(pi*(.15+.75*u)) end,.0052,"8d3a24")
     end
-    -- A small closed smile that ends in 2 dimples.
+
     patch(p,{{-.0215,-.0655},{-.0105,-.0590},{-.0040,-.0572},{0,-.0592},{.0040,-.0572},{.0105,-.0590},{.0215,-.0655},{.0090,-.0668},{0,-.0675},{-.0090,-.0668}},"d9233c")
     patch(p,{{-.0200,-.0658},{-.0090,-.0668},{0,-.0675},{.0090,-.0668},{.0200,-.0658},{.0125,-.0752},{.0050,-.0786},{-.0050,-.0786},{-.0125,-.0752}},"e8384d")
     stroke(p,function(u) local t = 2*u-1 return .0262*t,-.0676+.0062*t*t end,.0021,"7d0f24")
@@ -159,13 +159,13 @@ function gail.cast(id,maps)
     return {id=id, fit={adapter="women",seed=5801}, face=maps.face, print=maps.print, knit=maps.knit, weave=maps.weave}
 end
 
------------------------------------------------------------------- pose
+
 
 function gail.pose(row,f)
     return g.pose(row,f)
 end
 
------------------------------------------------------------------- vinyl
+
 
 --- A flat welded edge along both sides of an inflated piece.
 local function weld(m,line,radii,across,wide,ink)
@@ -210,14 +210,14 @@ function gail.squeezed(m,p,side)
     local s = side=="L" and 1 or -1
     local press = p.press or 0
     local list = {}
-    for i,v in ipairs{{-.014,.024,.022},{.002,.029,.024},{.018,.036,.027},{.034,.034,.026},{.048,.027,.024},{.070,.025,.0235},{.092,.027,.024},{.104,.037,.028},{.116,.044,.030},{.130,.043,.028},{.140,.034,.021},{.147,.019,.012},{.150,.002,.002}} do
-        local swell = 1+press*(i<5 and .05 or i<7 and -.10 or .15)
+    for i,v in ipairs{{-.014,.024,.022},{.002,.029,.024},{.018,.036,.027},{.034,.034,.026},{.048,.027,.024},{.070,.025,.0235},{.096,.0245,.0225},{.108,.0255,.0230},{.114,.0290,.0245},{.119,.0345,.0265},{.125,.0400,.0285},{.132,.0435,.0295},{.139,.0425,.0275},{.146,.0365,.0225},{.152,.0255,.0155},{.156,.0130,.0080},{.158,.002,.002}} do
+        local swell = 1+press*(v[1]<.04 and .05 or v[1]<.112 and -.08 or .11)
         list[i] = {w+h*v[1],turn,v[2]*swell,v[3]*swell}
     end
-    m:hoops(list,SKIN,"flat",18,.9,VINYL)
-    m:hoops(core(list),SKIN,"flesh",18,.9,PALM)
+    m:hoops(list,SKIN,"flat",30,.9,VINYL)
+    m:hoops(core(list),SKIN,"flesh",30,.9,PALM)
     for i,v in ipairs{{-.0305,-.34,.052,.0128},{-.0105,-.12,.060,.0140},{.0105,.10,.058,.0138},{.0300,.32,.048,.0125}} do
-        local a = w+h*(.130+.004*press)+across*v[1]*(1+.12*press)
+        local a = w+h*(.138+.004*press)+across*v[1]*(1+.12*press)
         local dir = norm(h+across*v[2]*(1+.45*press)+palm*(.22-.30*press))
         local r = v[4]*(1+.09*press)
         m:tube({a,a+dir*v[3]*.28,a+dir*v[3]*.50,a+dir*v[3]*.78,a+dir*v[3]},{r*.92,r*1.10,r*.90,r*1.04,r*.45},SKIN,"flat",10,.9,VINYL)
@@ -234,12 +234,12 @@ local function head(m,actor,p,hat)
     for i,r in ipairs(rows) do list[i],v[i] = {r[1],r[2],r[2]*.985,0,.004},(r[1]-LOW)/(HIGH-LOW) end
     m:lathe({0,0,0},list,"ffffff",actor.face,40,.95,VINYL,nil,nil,v,pi)
     m:ball({0,-.0245,.1105},{.0105,.0095,.0085},lit(SKIN,1.03),"flat",10,.95,VINYL)
-    -- The edge where the front half meets the back half.
+
     local edge,bead = {},{}
     for i=9,1,-1 do edge[#edge+1],bead[#bead+1] = {-(rows[i][2]+.002),rows[i][1],.010},.0052 end
     for i=1,9 do edge[#edge+1],bead[#bead+1] = {rows[i][2]+.002,rows[i][1],.010},.0052 end
     m:tube(edge,bead,SEAM,"flat",8,.8,VINYL)
-    -- Hair, moulded in 1 piece. A fringe, 2 full sides that flip out and a round back.
+
     m:lathe({0,.004,-.012},{{-.118,.072,.060,0,-.030},{-.098,.098,.082,0,-.028},{-.060,.108,.094,0,-.022},{0,.117,.104,0,-.016},{.050,.117,.110,0,-.008},{.088,.104,.104,0,0},{.116,.078,.082,0,0},{.134,.044,.048,0,0},{.141,0,0,0,0}},HAIR,"flat",28,.9,GLOSS)
     for _,s in ipairs{-1,1} do
         m:tube({{s*.040,.112,.066},{s*.082,.078,.066},{s*.108,.030,.044},{s*.113,-.030,.030},{s*.108,-.082,.030},{s*.120,-.118,.040},{s*.142,-.128,.048}},{.024,.031,.030,.029,.030,.027,.010},HAIR,"flat",12,.9,GLOSS)
@@ -248,7 +248,7 @@ local function head(m,actor,p,hat)
     for i,x in ipairs{-.050,-.024,.004,.032,.056} do
         m:tube({{x*.55,.124,.052},{x*.86,.106,.090},{x*1.05,.074,.104},{x*1.12,.052,.104}},{.014,.018,.016,.004},i%2==0 and "d85f38" or HAIR,"flat",9,.9,GLOSS)
     end
-    -- The valve sits low on the side of her neck.
+
     m:at({-.047,-.140,.030},rz(62)*rx(18),function()
         m:lathe({0,0,0},{{-.004,.0125,.0125},{.003,.0125,.0125},{.005,.0095,.0095},{.009,.0085,.0085},{.0105,.006,.006},{.0105,0,0}},"fff3e2","flat",14,.7,VINYL)
     end)
@@ -303,7 +303,7 @@ function gail.build(m,actor,p)
     end
 end
 
------------------------------------------------------------------- clothes
+
 
 --- The same loop with its points spread evenly, so the print on it isn't smeared where the cloth is long.
 local function even(at,count)
@@ -397,7 +397,7 @@ function gail.dress(m,actor,p)
     local hip = P.root+R*vec(0,.030,.030)
     local waist = mix(hip,S,.42)+C*vec(0,0,.020)
     local count = 32
-    -- When a leg goes up the hem slides back to its knee and hangs from there, in front of the other knee.
+
     local pull,high = raised(p)
     local function leg(side,t)
         local far = clip(t/1.76,0,1.03)
@@ -423,7 +423,7 @@ function gail.dress(m,actor,p)
         end
         return list
     end
-    -- Where the thighs go forward she needs something to sit on.
+
     local top,low = hoop(hip+R*vec(0,.045,0),R,.176,.142),hoop(hip+R*vec(0,-.066,-.022),R,.188,.166)
     local first,seat = rings[#rings],{}
     local fold = clip(1.25*dot(norm(leg("R",.4)+leg("L",.4)-leg("R",0)-leg("L",0)),R*vec(0,0,1)),0,1)
@@ -432,7 +432,7 @@ function gail.dress(m,actor,p)
     m:rings(rings,"ffffff",actor.print,.75,CLOTH,{3,2.4*10/9})
     local last = steps[#steps]
     m:rings({ring(last[1]+.04,last[2]*1.018,last[3]*1.018),ring(last[1]-.01,last[2]*1.012,last[3]*1.012)},"d92f3f","cloth",.6,CLOTH,{9,1})
-    -- The cardigan, buttoned from the waist to the collar bone.
+
     local knitted = {
         hoop(hip+R*vec(0,.004,.004),R,.218,.184), hoop(hip+R*vec(0,.040,.004),R,.198,.164), hoop(waist,C,.158,.130),
         hoop(S+C*vec(0,-.190,.036),C,.168,.130), hoop(S+C*vec(0,-.120,.052),C,.176,.128), hoop(S+C*vec(0,-.040,.048),C,.174,.116),
@@ -494,12 +494,12 @@ function gail.strap(m,p,side,pos,rot)
     m:box(pts[1],{.052,.07,.065},"5e3937","metal",1,57,nil,r)
 end
 
------------------------------------------------------------------- what was in the bag
+
 
 --- Gail without her air. The face lies on top, then the cardigan, the dress and the little valve.
 function gail.flat(m,actor)
     local V = VINYL
-    -- The dress and the cardigan are folded into a square, one layer on the other.
+
     for i,v in ipairs{{.150,.108,0},{.146,.104,.012},{.142,.102,.022}} do
         m:box({0,v[3]+.005,.030},{v[1]*2,.0095,v[2]*2},"ffffff",actor.print,2,CLOTH)
         m:tube({{-v[1],v[3]+.005,.030+v[2]},{v[1],v[3]+.005,.030+v[2]}},.0062,"f6e6c6","cloth",8,.8,CLOTH)
@@ -507,7 +507,7 @@ function gail.flat(m,actor)
     m:box({0,.034,.052},{.230,.012,.150},"2f9c93",actor.knit,2,WOOL)
     m:tube({{-.115,.034,.127},{.115,.034,.127}},.0072,"2f9c93","cloth",8,.8,WOOL)
     for i=0,3 do m:ball({-.060+.040*i,.0425,.090},{.0072,.0035,.0072},"fff6e4","flat",10,.8,PATENT) end
-    -- 2 flat sleeves lie across the front, with 2 flat hands.
+
     for _,s in ipairs{-1,1} do
         m:at({s*.074,.0445+(s==1 and .004 or 0),.066},ry(s*62),function()
             m:box({0,0,0},{.046,.006,.104},"237a75",actor.knit,2,WOOL)
@@ -516,7 +516,7 @@ function gail.flat(m,actor)
             for i=-1,2 do m:tube({{i*.0095-.005,.0005,-.080},{i*.0112-.005,.0005,-.104+.003*math.abs(i-.5)}},{.0056,.0044},SKIN,"flat",8,.8,V) end
         end)
     end
-    -- The face, as flat as a plate, with the hair round it.
+
     m:lathe({0,.044,-.052},{{0,.104,.112},{.010,.106,.114},{.015,.098,.106},{.017,0,0}},"c2492c","flat",28,.8,71)
     local rings,uvs = {},{}
     local n = 28
@@ -529,7 +529,7 @@ function gail.flat(m,actor)
         end
         rings[j+1] = ring
     end
-    -- The same painted face as on the big head, taken from the front of the sheet.
+
     
     local function at(i,j)
         local v = rings[j+1][(i%n)+1]
@@ -544,7 +544,7 @@ function gail.flat(m,actor)
     for i,x in ipairs{-.050,-.026,0,.026,.050} do
         m:tube({{x*.7,.064,-.150},{x,.0665,-.132},{x*1.08,.0665,-.112}},{.014,.017,.005},i%2==0 and "d85f38" or "c2492c","flat",9,.9,71)
     end
-    -- The valve.
+
     gail.valve(m,vec(.086,.046,.010),ry(0),1.5)
 end
 

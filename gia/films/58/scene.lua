@@ -80,7 +80,7 @@ local scene = {
         {"m_tug","M","place","shot.tug.start",{stand={.30,.10,-90}}},
         {"g_cuff","G","place","shot.cuff.start",{stand={-.04,.86,180}}},
         {"m_cuff","M","place","shot.cuff.start",{stand={.30,0,0}}},
-        -- Marv, who made a promise
+
         {"m_up","M","look",0,{to={-20,9},already=true}},
         {"m_calm","M","feel",0,{mood="neutral"}},
         {"m_quiet","M","look","line.secret.start-6",{to={-26,5},manner="turn"}},
@@ -111,7 +111,7 @@ local scene = {
         {"m_lost","M","look","shot.lost.start-1",{to={.30,1.20,.36},already=true}},
         {"m_drive","M","look","shot.ride.start",{to={-34,0},already=true}},
         {"m_kind","M","feel","line.lost.start-4",{mood="warm",strength=.42,["until"]="shot.ride.start"}},
-        -- Gus, who wants to catch a plane
+
         {"g_flat","G","feel",0,{mood="cold",strength=.22}},
         {"g_marv1","G","look","shot.three.start",{to="M",already=true,cheat=20}},
         {"g_careful","G","glance","word.spy.boarding",{values={gazeX=14,gazeY=2},hold=8}},
@@ -131,7 +131,7 @@ local scene = {
         {"g_sly","G","expression","word.which.which",{values={brow=.45},hold=18}},
         {"g_gone","G","look","shot.kerb.start",{to={-16,-4},already=true}},
         {"g_sour","G","feel","shot.kerb.start-2",{mood="hurt",strength=.45}},
-        -- The clerk, who applies whichever rule fits
+
         {"k_plain","K","feel",0,{mood="neutral"}},
         {"k_keys","K","look",0,{to={5,-17},already=true}},
         {"k_screen1","K","look","line.hold.start+8",{to={20,-13},manner="turn"}},
@@ -140,7 +140,7 @@ local scene = {
         {"k_reads","K","expression","shot.look.start+18",{values={brow=.7},hold=12}},
         {"k_gail","K","look","line.aisle.start-6",{to={9,2},manner="turn"}},
         {"k_sorry","K","feel","line.aisle.start-6",{mood="warm",strength=.4,over=6}},
-        -- She stands still for everything but the truth
+
         {"s_life","S","feel",0,{mood="neutral",strength=0,life=0}},
         {"d_life","D","feel",0,{mood="neutral",strength=0,life=0}}
     }

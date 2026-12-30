@@ -6,7 +6,7 @@ local mix = {gain=.5}
 
 local whisper = {weight=true,goon=true}
 local side = {M=.065,G=-.065,K=0}
-mix.BASS = 19.25          -- where the bass comes in on the record
+mix.BASS = 19.25
 
 --- Every line gets the same house treatment and the same gentle ceiling, whoever is speaking.
 function mix.process(e,x)
@@ -29,7 +29,7 @@ function mix.reflection(s,e,x)
     for _,v in ipairs(list) do s.add("atmosphere",wall,{line=e.id,offset=v[1],pan=v[2],db=v[3],fade=.004}) end
 end
 
------------------------------------------------------------------- the sounds of plastic, rubber and steel
+
 
 --- A small knock that rings in whatever was struck. Each mode is its pitch, how fast it dies and how loud it is.
 local function struck(random,seconds,size,modes,snap)
@@ -54,8 +54,8 @@ local function slip(random,seconds,size)
     return x*a.minimum(1,t*1500)
 end
 
---- Plastic that sticks, slips and sticks again. No 2 slips are the same size or evenly spaced. They come faster and
---- higher as the skin tightens, over a dry rub.
+
+--- Plastic that sticks, slips and sticks again. No 2 slips are the same size or evenly spaced. They come faster and higher as the skin tightens, over a dry rub.
 local function creak(random,seconds,from,to,size)
     local tail = a.clock(seconds)*0
     local made = {}
@@ -103,7 +103,7 @@ local function ring(random,seconds,hz,decay)
     return (a.sin(T*hz*t)+.62*a.sin(T*hz*1.483*t+.5)+.41*a.sin(T*hz*2.117*t+1)+.22*a.sin(T*hz*2.903*t))*a.exp(-decay*t)+.6*a.air(random,#t,2600,9000)*a.exp(-decay*7*t)
 end
 
------------------------------------------------------------------- the film
+
 
 function mix.design(s)
     local random = rng(5858)
@@ -113,7 +113,7 @@ function mix.design(s)
     local out = ON("shot.ride.start")
     local dead,pull = b.STOP(),b.AGAIN()
 
-    -- The hall. A big soft room with people a long way off.
+
     local function hall(first,last,db,fade)
         local n = (last-first)*1600
         local x = a.air(random,n,170,980)
@@ -127,7 +127,7 @@ function mix.design(s)
     hall(pull,out,-46.5,.05)
     s.fx("room",{at=0,["until"]=out,db=-52,seed=5801})
 
-    -- The clerk's keys. Her hands and this loop read the same list, so we hear every key we see and the hall answers it.
+
     local keys,deep = {},{}
     for i=1,14 do keys[i] = key(random,false) end
     for i=1,3 do deep[i] = key(random,true) end
@@ -150,7 +150,7 @@ function mix.design(s)
     type(ON("shot.belt.start"),dead-1,-44)
     type(pull,out-3,-44)
 
-    -- 1. The machine, from the inside and then from outside, until the belt stops.
+
     local belt = ON("shot.belt.start")
     local stop = belt+56
     local function motor(first,last,db,body,fade)
@@ -168,18 +168,18 @@ function mix.design(s)
         local u = a.clock(.16)
         put((a.air(random,#u,90,620)*a.exp(-30*u)+.5*a.air(random,#u,700,2600)*a.exp(-70*u))*a.sin(math.pi*u/.16)^.3,belt+v[1],v[2],v[3],.003)
     end
-    -- His hand arrives over her ear.
+
     local ear = ON("line.doll.end")
     cloth(ear-21,-35,.36,.1)
     put(squeak(random,.17,{520,690,610}),ear-7,-33.5,-.05,.004)
 
-    -- 2. On the belt.
+
     local three = ON("shot.three.start")
     cloth(three-1,-36,.3,.1)
     put(squeak(random,.24,{430,390,520,450}),three+4,-36,-.05,.004)
     put(creak(random,.30,26,44,1.0),ON("word.letgo.go"),-35,.04,.004)
 
-    -- 3. The counter, the chime and the badge.
+
     cloth(ON("shot.trio.start"),-38,.25,.1)
     local flip = ON("shot.board.start")+7
     for i,v in ipairs{{0,659.26},{13,523.25}} do
@@ -192,14 +192,14 @@ function mix.design(s)
     s.fx("knock",{at=ON("shot.badge.start")+10,db=-31,pan=-.12,seconds=.12,seed=5815})
     cloth(ON("shot.badge.start"),-37,.3,-.1)
 
-    -- 4. The screen goes round and stops.
+
     local screen = ON("shot.screen.start")
     cloth(screen-3,-35,.3,-.1)
     put(creak(random,.44,40,74,.72),screen+2,-31,.02,.006)
     s.fx("knock",{at=screen+16,db=-28.5,seconds=.14,seed=5820})
     motor(ON("shot.plate2.start"),ON("shot.weight.start"),-47,.25,.03)
 
-    -- 5. What he noticed, and what he goons with.
+
     local weight = ON("shot.weight.start")
     cloth(weight-2,-35,.34,.1)
     put(squeak(random,.15,{600,720}),weight+5,-35,-.02,.004)
@@ -211,7 +211,7 @@ function mix.design(s)
     cloth(lift-9,-34,.34,.08)
     put(squeak(random,.18,{470,560,520}),lift-6,-34,.02,.004)
 
-    -- 6. Nothing. Then the plastic, one slip at a time.
+
     local head = ON("shot.head.start")
     for _,v in ipairs{{7,.40,9,17,-32.5},{19,.46,12,24,-29.5},{33,.52,15,34,-27}} do
         put(creak(random,v[2],v[3],v[4],1.0),head+v[1],v[5],-.05,.004)
@@ -219,7 +219,7 @@ function mix.design(s)
     put(squeak(random,.20,{395,430,415}),head+21,-37,-.05,.012)
     put(squeak(random,.38,{400,470,540,505}),head+35,-33.5,-.05,.014)
 
-    -- 7. She pulls, he doesn't.
+
     local tug = ON("shot.tug.start")
     put(squeak(random,.34,{430,760,900,640}),tug+2,-29,-.08,.004)
     cloth(tug+2,-32,.45,0)
@@ -248,7 +248,7 @@ function mix.design(s)
     put(squeak(random,.16,{640,760}),lost-1,-34,.03,.004)
     cloth(lost-3,-36,.3,.05)
 
-    -- 8. Outside. The bass lands as the car clears Gus.
+
     local clear = b.CLEAR()
     s.fx("traffic",{at=out,db=-43,seed=5840})
     s.engine({at=out,leave="line.rhyme.end-3",db=-35,heard="muffled",["then"]={{"shot.kerb.start","full",-30.5,3}}})
