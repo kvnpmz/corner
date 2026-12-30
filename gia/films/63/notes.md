@@ -41,3 +41,31 @@ I checked the picture from start to finish in sequence, both sides of the 31 cut
 Moving the landing up 3 frames and softening the sandwich by 3 dB brought the effects from about 7 dB to 30 dB below Gus on the first frame of “Keith”. The listening service now heard that line without masking. A fresh listener heard Keith give the agents’ names to the mob, identified the new voice, quoted the final exchange and connected the endless answer to the man waiting in his running car. The listener could only infer what proved the betrayal without seeing the box. It called Gus a handler. The focused listens found no masking of the last 6 lines and called the 350 ms pause natural. The meters read −14.8 LUFS, −2 dBTP and 0 samples of lag. I could check frames and levels, with a mono listening service for the sound. I couldn't judge phone playback, stereo by ear or a live audience.
 
 GIA's fresh viewer looked at 76 pictures and saw nothing broken. I checked its 2 rough spots at full scale. The cuff still sits open above Gus's pen hand at 99, 129, 198, 255, 281, 308 and 334. In the quick draw at 1112 and 1113 the wrist appears beside the sleeve for a moment. I tried a higher elbow for Gus and a turn through the front for Marv’s hand. Both look cleaner in rehearsal, so I kept the changes for the next cut.
+
+## Candidate 2076f4db5e457696e173498658a0da9b46397a0f2790346419650199b236050f
+
+### What changed
+
+I kept 21 original voice takes, including every answer from the opening through “10 minutes?” and Keith's last “Blyat.” The lamp, meetings, spelling, little hand lift, 19 years of the same lunch, the pause at the door and Marv’s shot at the brass are still there. I trimmed the gaps earlier in the room to leave time for the real interview.
+
+Marv says he needs 10 minutes just to open the lotion. Keith's lunch box springs open. Gus says “Keith's the spy” while we see the 3 crossed faces and Marv marked NEXT. We cut to Gus on “He gave the mob our agents' names.” His book matches the whiteboard above Keith. Outside the mob interview he promises to keep the car running.
+
+Edwin is the new interviewer. On the early cut with sound, the local transcript heard “You paused.” I compared takes in both orders, used the clearer second “You passed” and softened the pen tick. He asks “Question 2. Tell me about your hobbies.” Marv puts the box aside and gives the same “I goon” recording we heard in rehearsal. Nobody interrupts “The short version takes till tomorrow at noon.” The last word is his.
+
+### Picture and checks
+
+I reviewed the early cut with sound and this full 720 × 1280 encode. I went through all 1,794 frames in sequence on small sheets, checked both sides of all 31 cuts and enlarged the key movements. I read the review packet. All 17 checks passed, including 33 captions checked throughout their runs. The episode checks cover the latch and matching lid movements, the aim and clearance of the trick shot, the timing and speaker of each revelation, the uninterrupted rhyme and the silent conversation after the engine stops.
+
+The wide shots establish Keith between Marv and Gus. Each peek comes before an answer. The lid is latched when Keith guesses. The revised draw at 1112 and 1113 and return at 1140 keep Marv’s wrist in his sleeve. I checked the flash at 1123, the clear space around the handle from a second angle and the falling brass. Keith stays well to the right of the flash. The fastest movement is the lid springing up at 1216. The open lid, faces, NEXT and the matching book remain legible at 225 pixels wide. The caption above the portraits leaves them clear.
+
+The second desk has Keith's tie, the same peek and the same questions. The green tick appears before the ledger moves. We cut close on Marv’s “I” at 1555 and out to Gus on the way to “tomorrow”. Four frames after the rhyme ends, the same pose in the same window has an audience of 4 in daylight. I checked the two bursts of motion flagged at 1412 and 1692. The car deliberately shivers when the engine catches and when it coughs out. Gus slumps, the headlights go out and the needle falls to E beside 12:00 PM. The last 50 frames return to the bright desk. Marv's mouth and hand carry on while the interviewer fills another page beside the stack.
+
+The fresh viewer of 76 pictures found nothing broken. Its one minor note concerned Gus’s pen hand. I checked 99, 129, 198, 255, 281, 308 and 334 at native scale. The raised elbow closes most of the gap seen on the previous cut. The hand still bends down at a wide cuff but stays connected and holds the pen above the board. I kept the pose.
+
+### Sound and clarity
+
+I moved the box landing 3 frames earlier and lowered the sandwich thud 3 dB to leave “Keith” clear. I kept Neon Drive on the car radio, quieter under the interview. Daylight cuts it off. The engine dies in two coughs, then there is paper and the scratch of the pen. I checked both audio channels and compared the encoded AAC with the preceding cut. The sound is byte identical. GIA measured −14.8 LUFS, −2 dBTP and 0 samples of sync error.
+
+I asked a fresh GIA listener for the whole story and payoff without giving any answers. It named Keith and the leak, heard the new interviewer pass Marv, quoted the question about hobbies and both lines of the rhyme, and connected “tomorrow at noon” to the first exchange. A separate fresh question about the first speaker got “I’ll keep the car running” and why his quick getaway becomes a long wait. The focused listens, reused for identical audio, heard the meetings, spelling, rising “10 minutes?”, both rhyme words and all the explanation without losing words to the effects. The 350 ms pause after “Question 2” sounded natural.
+
+Without pictures one listener called Gus a handler, inferred who said “Blyat” and couldn't see the proof in the tin. Another couldn't identify the last pops from sound alone. The shots of Keith, the lid, the headlights and the gauge supply that information. I used decoded frames, channel measurements and a mono listening service. I couldn't judge stereo by ear, playback on a physical phone or a first audience's laugh.
