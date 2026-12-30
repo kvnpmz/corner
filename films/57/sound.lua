@@ -51,7 +51,8 @@ local function radio(s)
         local at,gain = {},{}
         for f=first,last do
             local g = 1
-            if f>=when("moment.bang") and f<when("moment.bang")+14 then g = .45 end
+            local since = f-when("moment.bang")
+            if since>=0 then g = .7+.3*ease(since,1,9) end
             for _,e in ipairs(s.events) do
                 local from,to = e.startSample/1600,e.endSample/1600
                 g = math.min(g,1-(1-UNDER)*math.min(ease(f,from-7,from),1-ease(f,to,to+11)))
@@ -115,15 +116,14 @@ function mix.design(s)
         local x = (a.sin(T*hz*t)+.45*a.sin(T*hz*1.83*t)+.2*a.sin(T*hz*3.1*t))*a.exp(-52*t)
         put(x+.5*a.air(random,#t,420,3600)*a.exp(-120*t),f,db,pan)
     end
-    --- An arm that gets there before anybody sees it leave.
-    local function whoosh(f,db,pan)
-        local t = a.clock(.19)
-        local x = a.air(random,#t,520,1500)+.8*a.air(random,#t,1500,4200)*(t/.19)
-        put(x*a.sin(math.pi*(t/.19)^1.5)^2,f,db,pan,.004)
+    --- A sleeve in a hurry. Low and soft, because in all that quiet anything brighter is static.
+    local function sleeve(f,db,pan)
+        local u = a.clock(.13)/.13
+        put(a.air(random,#u,140,620)*a.sin(math.pi*u^1.36)^2,f,db,pan,.004)
     end
     --- The same small sound for every change. Cloth goes tight and 2 heels meet.
     local function stiffen(f,pan)
-        cloth(f+3,-36,.21,pan)
+        sleeve(f+3,-35,pan)
         s.fx("knock",{at=f+7,db=-32,pan=pan,seed=5701})
         s.fx("click",{at=f+7,db=-38,pan=pan,seed=5702})
     end
@@ -157,10 +157,11 @@ function mix.design(s)
     tin(bang+16,-41,3410,.2)
     wings(s,random,bang+5,9,-31)
     local swap = when("shot.disarm.start")
-    cloth(swap+2,-35,.24,.05)
-    s.fx("latch",{at=swap+8,db=-32,seconds=.14})
-    tok(swap+16,-27,540,-.05)
-    cloth(swap+27,-35,.3,.1)
+    cloth(swap-3,-34,.24,.05)
+    s.fx("latch",{at=swap+5,db=-32,seconds=.14})
+    cloth(swap+13,-36,.26,.02)
+    tok(swap+25,-27,540,-.05)
+    cloth(swap+29,-35,.3,.1)
     local figure = when("line.figure.start")
     cloth(figure+8,-39,.3,-.1)
     tok(figure+25,-31,310,-.1)
@@ -197,6 +198,7 @@ function mix.design(s)
     s.fx("latch",{at=window+18,db=-26,seconds=.2})
     s.fx("door",{at=window+31,db=-31,seconds=.2,pan=.02})
     for i,v in ipairs{{32,-33,610},{33,-35,655},{35,-37,585},{37,-41,630}} do tok(window+v[1],v[2],v[3],.12-.06*i) end
+    tok(when("shot.count.start")+35,-31,560,-.08)
     local phone = when("shot.phone.start")
     for i=0,1 do
         local q = a.clock(.27)
@@ -219,14 +221,14 @@ function mix.design(s)
     -- 5. goon
     off = when(b.OFF[4])
     pigeon(s,random,off+3,1,2,-29)
-    stiffen(off+20,.05)
-    whoosh(off+26,-27,.05)
-    tok(off+33,-30,520,.02)
+    stiffen(off+b.TURN-1,.05)
+    sleeve(off+b.TURN+7,-32,.05)
+    tok(off+b.TURN+12,-33,520,.02)
     tok(when(b.ON[4])-4,-28,540,-.05)
     cloth(b.ON[4],-37,.3,-.05)
     off = when(b.OFF[5])
-    stiffen(off,.05)
-    whoosh(off+2,-28,.05)
+    sleeve(off+1,-32,.05)
+    s.fx("knock",{at=off+7,db=-32,pan=.05,seed=5701})
     pigeon(s,random,off+9,4,4,-29)
 end
 

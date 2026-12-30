@@ -68,7 +68,7 @@ function set.moving(m,f)
         if o then m:at(o,R,function() d.pistol("moment.bang",1)(m,f) end) end
         for _,i in ipairs{1,5,6} do
             local v,V,has = b.bottle(i,f)
-            if v then m:at(v,V,function() prop.bottle(m,i) end) end
+            if v then m:at(v,V*b.squeeze(i,f),function() prop.bottle(m,i) end) end
         end
         if b.during(f,"shot.phone.start","shot.clean.start") then
             local q,Q = b.phone(d.body("G",f),f)

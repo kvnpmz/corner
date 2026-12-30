@@ -3,6 +3,7 @@ local d = require("house.drawing")
 local prop = require("things")
 local b = {PACK=vec(-.60,.944,1.04), PACK_TURN=62, HOME={M={-1.19,1.62,168},G={-1.24,.74,14}}}
 local S = prop.SIZE
+local NECK = .099*S
 local times = {}
 
 --- Read a named moment once.
@@ -58,7 +59,7 @@ end
 
 --- Gus has a bottle by the neck, thumb up.
 local function neck(o,R,guide,fwd,palm)
-    return clasp("L",o+R*vec(0,.088*S,0),.021*S,guide or {.9,-1,-.5},fwd or {.12,.06,1},palm or {-1,.05,.12},"hold")
+    return clasp("L",o+R*vec(0,NECK,0),.021*S,guide or {.9,-1,-.5},fwd or {.12,.06,1},palm or {-1,.05,.12},"hold")
 end
 
 --- Marv has a bottle by the base.
@@ -112,16 +113,17 @@ end
 ------------------------------------------------------------------ the bottles
 
 --- Marv's raised hand closes on the base, so the word and the number stand clear of it.
+local HIGH = .032
 local function raised(p)
     local o,R = b.ready(p)
-    return o+R*vec(-.078,.03,0)+vec(0,.062*S,0),ry(84)
+    return o+R*vec(-.078,.03,0)+vec(0,.062*S+HIGH,0),ry(84)
 end
 
 function b.pocket(p) return hip(p,{-.105,.030,-.068}),p.R.root*ry(180)*rx(5) end
 
 --- How far Gus has it out by the time he says the word.
 b.OFFER = vec(-.955,1.655,1.16)
-b.HAND = vec(-.95,1.36,1.14)
+b.HAND = vec(-.84,1.36,1.16)
 b.SHOT = vec(-.90,1.42,1.26)
 
 --- Bottle, turn and holder. Nothing comes back while it is out of the story.
@@ -133,16 +135,16 @@ function b.bottle(i,f)
         local o,R = raised(p)
         local seat = go(f,"shot.disarm.start",19,27)
         if seat<1 then
-            local above = o+vec(.01,.075,-.095)
+            local above = o+vec(.01,.045,-.105)
             local q = mix(mix(b.slot(5),above,lift)+vec(.02,.13,0)*sin(pi*lift),o,seat)
             return q,ry(mix(b.PACK_TURN,84,lift)),"G"
         end
         local h,H = b.holster(p)
         local down = go(f,"line.figure.start",6,26)
-        local home,HR = h+H*vec(0,.028,.002),H*ry(100)
+        local home,HR = h+H*vec(0,.028,.002),H*ry(90)
         if down>=1 then return home,HR,"holster" end
         local q = mix(o,home+vec(0,.17,0)*(1-ease(down,.72,1)),ease(down,0,.72))+p.C*vec(-.11,0,.05)*sin(pi*ease(down,0,.72))
-        return q,mix(1,0,down)>.5 and R or p.R.root*ry(100),"M"
+        return q,mix(1,0,down)>.5 and R or p.R.root*ry(90),"M"
     elseif i==6 then
         local lift = go(f,b.OFF[2],-9,7)
         if lift<=0 then return b.slot(6),ry(b.PACK_TURN),"pack" end
@@ -179,9 +181,15 @@ function b.bottle(i,f)
             return g.S+g.C*vec(.17,-.20,.27),g.C*ry(-8),"G"
         elseif during(f,"shot.clean.start","shot.peel.start") then
             local g = d.body("G",f)
-            return g.S+g.C*vec(.255,-.165,.25),ry(88),"G"
+            return g.S+g.C*vec(.255,-.135,.25),ry(88),"G"
         end
     end
+end
+
+--- The holster is a tight fit. Number 5 narrows a little on its way in and keeps its height.
+function b.squeeze(i,f)
+    local k = i==5 and .13*go(f,"line.figure.start",18,26) or 0
+    return (1-k)*identity()+.5*k*(identity()+ry(180))
 end
 
 ------------------------------------------------------------------ the collar
@@ -249,7 +257,7 @@ local function smooth(side,f)
 end
 
 function arms.M.R(p,f)
-    local a = d.touching("R",{-.875,.935,1.47},p.C*vec(-.9,-.7,-.5),{.62,-.22,-.75},{.1,-1,0},"flat","palm")
+    local a = d.touching("R",{-.82,.935,1.50},p.C*vec(-.9,-.7,-.5),{.62,-.22,-.75},{.1,-1,0},"flat","palm")
     p.aim.R = a.wrist
     local o,R,who = b.pistol(f)
     if o and who~="holster" or during(f,b.OFF[1],"line.five.start") then
@@ -265,7 +273,7 @@ function arms.M.R(p,f)
         local up,U = raised(p)
         if has=="M" or has=="holster" then up,U = v,V end
         local low = go(f,"line.figure.start",11,24)
-        local hold = base(up+vec(0,.03*low,0),U,p.C*mix(vec(.05,1,.1),vec(.25,.2,1),low),p.C*mix(vec(1,0,.18),vec(1,-.15,.1),low),
+        local hold = base(up+vec(0,mix(-HIGH,.03,low),0),U,p.C*mix(vec(.05,1,.1),vec(.25,.2,1),low),p.C*mix(vec(1,0,.18),vec(1,-.15,.1),low),
             p.C*mix(vec(-.62,-1,-.1),vec(-.8,-.8,-.5),low))
         a = reach(p,"R",a,go(f,"shot.disarm.start",12,22)-go(f,"line.figure.start",27,42),hold)
     end
@@ -305,7 +313,7 @@ function arms.G.L(p,f)
     local function carry(i,from,to,back)
         local v,V = b.bottle(i,f)
         if not v then return end
-        local pick = clasp("L",v+V*vec(0,.088*S,0),.021*S,{.9,-.4,-.6},{.55,-.75,.45},{-.6,-.4,.3},"hold")
+        local pick = clasp("L",v+V*vec(0,NECK,0),.021*S,{.9,-.4,-.6},{.55,-.75,.45},{-.6,-.4,.3},"hold")
         local out = i==6 and neck(v,V,{1.5,-.7,-.3},{-.55,.12,.85},{-.85,.05,-.52}) or neck(v,V)
         local w = go(f,from[1],from[2],from[3])
         a = reach(p,"L",a,w-go(f,back[1],back[2],back[3]),d.blend(pick,{go(f,to[1],to[2],to[3]),out}),{0,.04,0})
@@ -325,7 +333,7 @@ function arms.G.L(p,f)
     end
     if during(f,"shot.phone.start","shot.peel.start") then
         local v,V = b.bottle(1,f)
-        a = clasp("L",v+V*vec(0,.088*S,0),.021*S,p.C*vec(.8,-1,-.4),p.C*vec(-.1,-.2,1),p.C*vec(-1,.05,.05),"hold")
+        a = clasp("L",v+V*vec(0,NECK,0),.021*S,p.C*vec(.8,-1,-.4),p.C*vec(-.1,-.2,1),p.C*vec(-1,.05,.05),"hold")
         p.aim.L = a.wrist
     end
     if during(f,"shot.peel.start") then a,p.aim.L = d.hang(p,1),nil end
@@ -337,7 +345,7 @@ function arms.G.L(p,f)
         local empty = go(f,b.ON[4],-3,6)
         a = reach(p,"L",a,go(f,b.OFF[4],b.TURN+3,b.TURN+8),d.blend(out,{empty,open}),{0,0,0})
         if during(f,"shot.again.start") then
-            local bare = d.spec({-.897,1.505,1.17},{.9,-1,-.4},{-.6,.35,.7},{-.1,1,-.6},"rest")
+            local bare = d.spec({-.885,1.545,1.17},{.9,-1,-.4},{-.6,.35,.7},{-.1,1,-.6},"rest")
             p.aim.L = nil
             a = reach(p,"L",d.hang(p,1),go(f,b.OFF[5],0,6),bare,{0,0,0})
         end
@@ -448,7 +456,7 @@ function b.base(k,f)
     local near = go(f,"line.word.start",-14,0)-go(f,"line.promise.start",-4,10)
     local low = (during(f,"shot.rhyme.start","shot.flip.start") or during(f,"shot.again.start")) and 0 or go(f,"shot.clean.start",0,1)*(1-s)
     local dig = during(f,"shot.empty.start","shot.slip.start") and 1 or 0
-    return {x=.13*dig, z=.20*step+.05*near+.05*dig, by=twist+open, bz=8*dig-6*low, bx=3*(1-s)-3*s+6*step+9*near+8*low, pitch=3*low, roll=8*low}
+    return {x=.13*dig, z=.215*step+.05*near+.05*dig, by=twist+open, bz=8*dig-6*low, bx=3*(1-s)-3*s+6*step+9*near+8*low, pitch=3*low, roll=8*low}
 end
 
 return b

@@ -7,7 +7,7 @@ local on_gus = {-.72,1.65,2.24,-1.2,1.62,.74,38}
 local scene = {
     version=1, title="Sleeper Agent", ["end"]="line.rhyme.end+113",
     moments={
-        bang="line.where.end+14", count="line.glovebox.end+66", taken="line.rhyme.end+51", again="line.rhyme.end+89"
+        bang="line.where.end+16", count="line.glovebox.end+66", taken="line.rhyme.end+51", again="line.rhyme.end+89"
     },
     actors=ordered{
         "M", {stand=b.HOME.M,idle="calm"},
@@ -26,7 +26,7 @@ local scene = {
         picture={.20,1.52,1.40,-1.2,1.50,.74,36},
         eye={.06,1.62,1.13,-1.2,1.625,.885,19},
         cabin={.43,1.11,-.24,-.63,.94,.33,55},
-        tray={-.385,1.29,.12,-.385,.70,.345,70},
+        tray={-.385,1.29,.12,-.385,.70,.318,70},
         phone={-1.24,1.42,-.66,-1.36,1.46,.62,40},
         peel={-.92,1.62,.52,-1.16,1.58,1.62,34}
     },
@@ -38,7 +38,7 @@ local scene = {
         {id="dry",at="line.please.start-2",visible={"G"},camera="dry",set="lot"},
         {id="whisper",at="line.word.start-14",visible={"M","G"},camera="whisper",set="lot",subtitles=800},
         {id="second",at="line.promise.start-2",visible={"M","G"},camera="marv",set="lot"},
-        {id="mind",at="line.bless.end+7",visible={"M","G"},camera="mind",set="lot",subtitles=760},
+        {id="mind",at="line.bless.end+7",visible={"M","G"},camera="mind",set="lot",subtitles=826},
         {id="jog",at="line.jogging.start-2",visible={"G"},camera="dry",set="lot"},
         {id="nod",at="line.twice.start-2",visible={"M","G"},camera="two",set="lot",subtitles=760},
         {id="picture",at="line.gooned.start-6",visible={"G"},camera="picture",set="lot"},
@@ -79,25 +79,27 @@ local scene = {
         {"m_tidy","M","look","line.bless.end+6",{to="G.chest",manner="turn"}},
         {"m_thanks","M","look","word.mind.my-4",{to="G",manner="turn"}},
         {"m_so","M","expression","word.call.what",{values={brow=.7},hold=12}},
-        {"m_proud","M","feel","line.twice.start-3",{mood="proud",strength=.75,["until"]="line.car.end+12"}},
+        {"m_proud","M","feel","line.twice.start-3",{mood="proud",strength=.3,["until"]="line.car.end+12"}},
         {"m_coupe","M","glance","word.car.car+2",{values={gazeX=-26,gazeY=-12},hold=7}},
         {"m_blank3","M","feel","line.gooned.end+4",{mood="neutral",life=0,over=5,["until"]="shot.count.start"}},
+        {"m_plain","M","feel","shot.count.start+2",{mood="neutral",over=2}},
         {"m_sky","M","look","shot.count.start+4",{to={24,9},manner="slow"}},
         {"m_gus3","M","look","line.lab.end+2",{to="G",manner="slow"}},
         {"m_mild","M","expression","line.wouldnt.start+3",{values={brow=.75},hold=16}},
         {"m_down","M","look","line.rhyme.start+1",{to="G.belly",manner="slow"}},
         {"m_up","M","look","word.rhyme.bird-6",{to="G",manner="slow"}},
-        {"m_fond","M","feel","line.rhyme.start",{mood="warm",strength=.45,["until"]="line.rhyme.end+40"}},
+        {"m_trick","M","feel","line.rhyme.start-2",{mood="quizzical",strength=.4,over=1,["until"]="line.rhyme.end+40"}},
         {"m_away","M","look","word.rhyme.learn-2",{to={-17,3},manner="turn"}},
         {"m_check","M","look","line.rhyme.end+10",{to="G",manner="eyes"}},
-        {"m_interest","M","feel","shot.again.start",{mood="neutral",over=4}},
+        {"m_interest","M","feel","shot.again.start",{mood="neutral",over=2}},
+        {"m_eager","M","feel","moment.again-9",{mood="warm",strength=.24,over=6}},
         {"m_study","M","look","shot.again.start-4",{to="G",already=true}},
         {"m_again","M","almost","moment.again-6",{rise=8,hold="end",strength=1.25}},
 
         -- Gus, a zookeeper on his fifth bite
         {"g_tired","G","feel",0,{mood="strain",strength=.32}},
         {"g_face","G","look",0,{to="M",already=true,cheat=12}},
-        {"g_eyes","G","look","shot.brain.start",{to="M",already=true,cheat=20}},
+        {"g_eyes","G","look","shot.brain.start",{to="M",already=true,cheat=25}},
         {"g_front","G","look","shot.first.start",{to="M",already=true}},
         {"g_sure","G","nod","word.russians.brainwashed+3",{strength=.8}},
         {"g_gun","G","look","shot.disarm.start-6",{to={-.86,1.74,1.56},manner="turn"}},
@@ -120,7 +122,7 @@ local scene = {
         {"g_brace","G","feel","line.empty.start-16",{mood="strain",strength=.85}},
         {"g_shut","G","blink","line.empty.start-8",{rise=6,fall=5,["until"]="shot.eye.start+5"}},
         {"g_slide","G","look","shot.eye.start+8",{to={40,-14},manner="eyes"}},
-        {"g_read","G","look","shot.phone.start",{to={0,-26},manner="sidelong",already=true}},
+        {"g_read","G","look","shot.phone.start",{to={-12,-26},manner="sidelong",already=true}},
         {"g_sour","G","feel","shot.phone.start-4",{mood="doubt",strength=.55}},
         {"g_turn","G","turn","shot.clean.start-1",{values={yaw=46,pitch=-9},rise=11,fall=1,["until"]="shot.clean.start-1"}},
         {"g_round","G","look","shot.clean.start",{to="M",manner="turn",already=true}},

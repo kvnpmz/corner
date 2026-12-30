@@ -56,12 +56,12 @@ return {
             reads={"Lotion.","Lotion...","\"Lotion.\"","Lotion","Lotion, Marv."}
         },
         where={
-            gap=10, pick=2, why="Plain and clear, and a different man from the one who just said goodbye.",
+            gap=10, pick=1, why="Calm and a little sleepy, with the word whole at the end. Nothing left of the man who said goodbye.",
             direction="Himself again. The way he'd ask the time.",
             reads={"Where?","Where.","Where...?","\"Where?\""}
         },
         five={
-            gap=54, pick=0, why="Flat count, clear enough to stand alone.",
+            gap=56, pick=0, why="Flat count, clear enough to stand alone.",
             direction="Keeping count, nothing more.",
             reads={"Five.","\"Five.\"","Five...","Number five."}
         },

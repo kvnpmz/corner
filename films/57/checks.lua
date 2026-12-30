@@ -182,6 +182,58 @@ end
 function checks.test_reach_first(play) return reaches(play,0,play.N//2) end
 function checks.test_reach_second(play) return reaches(play,play.N//2,play.N) end
 
+--- How near 2 straight pieces come to each other. Each has a start and a way to go.
+local function apart(p,u,q,v)
+    local w = p-q
+    local a,c,e = dot(u,u),dot(v,v),dot(u,v)
+    local g,h = dot(u,w),dot(v,w)
+    local det = a*c-e*e
+    local s = det>1e-9 and clip((e*h-c*g)/det,0,1) or 0
+    local t = clip((e*s+h)/c,0,1)
+    s = clip((e*t-g)/a,0,1)
+    return length(w+s*u-t*v)
+end
+
+--- No sleeve goes through a bottle. The hand that has it may touch it, the rest of that arm may not.
+local function sleeves(play,i,first,stop)
+    local S = require("things").SIZE
+    local limit,near,count = .08,9,0
+    local short,open = {},{}
+    for f=first,stop-1 do
+        local shot = play.shot(f)
+        local o,R,has = b.bottle(i,f)
+        if o and has~="pocket" and has~="pack" and has~="tray" then
+            local at,way = o-R*vec(0,.088*S,0),R*vec(0,.185*S,0)
+            for _,who in ipairs(shot.visible) do
+                local p = play.pose(who,f)
+                for _,side in ipairs{"L","R"} do
+                    local shoulder,elbow,wrist = p.P["upperarm01."..side],p.P["lowerarm01."..side],p.P["wrist."..side]
+                    -- A hand that is on the bottle, or just coming to it or off it, brings its own cuff along.
+                    local holds = apart(wrist,vec(0,.001,0),at,way)<.15
+                    local gap = math.min(apart(shoulder,elbow-shoulder,at,way),apart(elbow,(wrist-elbow)*(holds and .5 or 1),at,way))
+                    near = math.min(near,gap)
+                    if gap<limit then
+                        local key = string.format("%s.%s through number %d %s",who,side,i,has)
+                        local row = open[key]
+                        if not row or f-row[2]>2 then row = {f,f,9} open[key] = row short[#short+1] = {key,row} end
+                        row[2],row[3] = f,math.min(row[3],gap)
+                    end
+                end
+            end
+            count = count+1
+        end
+    end
+    local list = {}
+    for k,v in ipairs(short) do list[k] = string.format("%s %d to %d at %.0f mm",v[1],v[2][1],v[2][2],1000*v[2][3]) end
+    assert(#list==0,table.concat(list,", "))
+    return string.format("PASS number %d over %d frames, every sleeve at least %.0f mm from its middle",i,count,1000*near)
+end
+
+function checks.test_sleeves_5(play) return sleeves(play,5,b.at("shot.disarm.start"),b.at("shot.dry.start")) end
+-- Number 6 goes behind his back at the end, where his own arm closes over it.
+function checks.test_sleeves_6(play) return sleeves(play,6,b.at("shot.second.start"),b.at("line.mind.start")+24) end
+function checks.test_sleeves_1(play) return sleeves(play,1,b.at("shot.phone.start"),play.N) end
+
 --- The song is there on both sides of every gap, at one level, and the shot lands on its flash.
 function checks.check_stems(events,s)
     local music,foley = s.stem("music"),s.stem("foley")
