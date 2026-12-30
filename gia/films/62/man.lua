@@ -12,19 +12,24 @@ function man.path(t)
     return x,z,-90-24*ease(x,6.75,6.0)
 end
 
-local function ground(x)
-    if x>6.72 then return .32 end
-    if x>6.38 then return .22 end
-    return .12
+local function plant(i,s)
+    local x = 7-i*man.STEP-(i==1 and .04 or 0)
+    local y = i<=0 and .325 or i==1 and .22 or .12
+    local _,z,turn = man.path(i*man.STEP/man.SPEED)
+    return vec(x,y+.093,z+s*.088),turn
 end
 
---- One planted foot while the body passes over it, then a quick step forward.
-local function foot(t,k)
-    local u = man.SPEED*t/(2*man.STEP)+k*.5
-    u = u-math.floor(u)
-    if u<.5 then return man.STEP*(.5-2*u),0,0 end
-    local v = (u-.5)*2
-    return man.STEP*(-.5+v*v*(3-2*v)),.085*sin(math.pi*v),24*sin(math.pi*v)*(1-v)-10*v*(1-v)
+--- Each shoe stays fixed through the weight shift and clears the nosing before it drops.
+function man.foot(t,k)
+    local stride = t*man.SPEED/man.STEP
+    local i = 2*math.floor((stride-k)*.5)+k
+    local v = clip(stride-i-1,0,1)
+    local a,first = plant(i,2*k-3)
+    local b,last = plant(i+2,2*k-3)
+    local p = mix(a,b,ease(v,0,1))
+    local lift = .115*sin(math.pi*v)
+    local y = mix(a[2],b[2],ease(v,.76,1))+lift
+    return vec(p[1],y,p[3]),ry(mix(first,last,ease(v,0,1)))*rx(18*sin(math.pi*v)*(1-v)),lift
 end
 
 --- The frames on which a foot comes down, counted from the start of his walk.
@@ -35,9 +40,18 @@ function man.falls(last)
     return list
 end
 
-local function coat(m,sway)
-    m:lathe({0,0,0},{{.40,.205,.180,0,-.010+sway},{.62,.196,.168,0,-.004+.6*sway},{.92,.176,.138},{1.04,.164,.126},{1.18,.176,.130},{1.31,.196,.134},{1.385,.190,.116},{1.432,.140,.094},{1.462,.080,.074}},COAT,"twill",20,.2,0,{3,3})
-    m:tube({{.012,1.36,.132},{.014,1.10,.136},{.014,.80,.156},{.016,.44,.170+sway}},.006,EDGE,"twill",6,.3)
+--- Both skirts spread around the knees on each stride, taking the front seam with them.
+local function coat(m,front,back)
+    local depth,shift = (front-back)*.5,(front+back)*.5
+    local rings = {
+        {.422,.231,.187+depth,0,shift},{.595,.218,.159+depth,0,shift},
+        {.75,.202,.173+.45*depth,0,-.020+.45*shift},{.92,.182,.165,0,-.026},
+        {1.04,.164,.126},{1.18,.176,.130},{1.31,.196,.134},{1.385,.190,.116},{1.432,.140,.094},{1.462,.080,.074}
+    }
+    m:lathe({0,0,0},rings,COAT,"twill",20,.2,0,{3,3})
+    local seam = {{.012,1.36,.132},{.014,1.10,.136}}
+    for i=4,1,-1 do seam[#seam+1] = {.016,rings[i][1],rings[i][3]+rings[i][5]} end
+    m:tube(seam,.006,EDGE,"twill",6,.3)
     m:lathe({0,0,0},{{1.026,.172,.134},{1.036,.176,.138},{1.066,.176,.138},{1.076,.172,.134}},EDGE,"twill",20,.2)
     m:box({.0,1.051,.142},{.052,.052,.012},"c9a15a","metal")
     for _,s in ipairs{-1,1} do for _,y in ipairs{1.27,1.17} do m:ball({s*.062,y,.134},.010,"3a2c20","elm",7) end end
@@ -73,18 +87,21 @@ function man.draw(m,t)
     local x,z,turn = man.path(t)
     local half = man.STEP/man.SPEED
     local bob = .014*math.abs(sin(math.pi*t/half))
-    local base = mix(ground(x+.16),ground(x-.16),.5)
-    m:at({x,base,z},ry(turn),function(m)
-        local sway = .020*sin(math.pi*t/half)
+    local base = .325-.105*ease(t,half-4,half+5)-.10*ease(t,2*half-4,2*half+5)
+    local origin,heading = vec(x,base,z),ry(turn)
+    m:at(origin,heading,function(m)
+        local front,back = .052,-.052
         for k,s in ipairs{-1,1} do
-            local fz,fy,tip = foot(t,k)
-            local hip,ankle = vec(s*.085,.88-bob,0),vec(s*.088,.095+fy,fz)
+            local pos,rot,fy = man.foot(t,k)
+            local hip,ankle = vec(s*.085,.88-bob,0),heading.T*(pos-origin)
             local bend = mix(hip,ankle,.5)+vec(0,.02,.05+.45*fy)
+            local knee = rx(-4)*(bend+vec(0,bob,0))
+            front,back = math.max(front,knee[3]),math.min(back,knee[3])
             m:tube({hip,bend,ankle},{.088,.066,.052},"26262f","cloth",10,.2)
-            m:at(ankle,rx(tip),function(m) m:box({0,-.048,.050},{.092,.090,.265},"17131a","elm") end)
+            m:at(ankle,heading.T*rot,function(m) m:box({0,-.048,.050},{.092,.090,.265},"17131a","elm") end)
         end
         m:at({0,-bob,0},rx(4),function(m)
-            coat(m,sway)
+            coat(m,front,back)
             crowd.arm(m,{coat=COAT,shirt=EDGE,skin=1},1,vec(.236,.985,.085),rx(150)*rz(10))
             crowd.arm(m,{coat=COAT,shirt=EDGE,skin=1},-1,vec(-.010,1.425,.168),rz(-64)*ry(-30)*rx(18))
             m:at({0,1.622,.026},rx(9)*ry(2.5*sin(.21*t)),function(m)

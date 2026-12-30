@@ -154,7 +154,13 @@ local function house(m,i,special)
     else
         m:quad({{-w/2,0,0},{w/2,0,0},{w/2,h,0},{-w/2,h,0}},wall,"plaster",{2,h/2.6})
     end
-    m:box({0,.30,.04},{w,.60,.10},"6d6877","plaster")
+    if special then
+        for _,k in ipairs{-1,1} do
+            m:box({k*(w/4+.265),.30,.04},{w/2-.53,.60,.10},"6d6877","plaster")
+        end
+    else
+        m:box({0,.30,.04},{w,.60,.10},"6d6877","plaster")
+    end
     m:box({0,2.86,.05},{w,.14,.14},"8d8794","plaster")
     m:box({0,h,.10},{w,.26,.36},"77707f","plaster")
     m:box({0,h+.45,-.30},{w,.80,.30},"3b3547","rib")

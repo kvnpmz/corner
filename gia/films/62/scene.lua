@@ -11,7 +11,7 @@ local scene = {
         first="line.rhyme.end+55", beams="line.rhyme.end+118"
     },
     marks={
-        own={-1.60,1.21,.80}, ahead={.10,1.38,5.0}, crowd={.37,1.50,4.5}, palm={.235,.900,.250},
+        own={-1.60,1.21,.80}, ahead={.10,1.38,5.0}, crowd={.37,1.50,4.5}, palm={.219,.944,.162},
         entrance={6.9,1.55,2.6}, screen={0,1.03,.69}, offer={-.15,.96,.15}, sheet={-.35,.73,.06},
         copy={.121,1.004,.702}, id={-.249,.957,.13}
     },
@@ -126,7 +126,7 @@ local scene = {
         {"g_asks","G","look","shot.ask.start",{to="M",manner="turn",cheat=28}},
         {"g_reads","G","look","line.rhyme.end+20",{to="id",manner="turn",already=true}},
         {"g_doubt","G","feel","line.rhyme.end+24",{mood="hurt",strength=.94,over=8}},
-        {"g_open","G","hand","line.rhyme.end+52",{side="R",pose="open",wrist={.055,-.085,.300},fwd={.34,.16,.93},palm={.20,.95,-.24},rise=16}},
+        {"g_open","G","hand","line.rhyme.end+52",{side="R",pose="open",wrist={.055,-.105,.300},fwd={.35,.48,.82},palm={.28,.79,-.59},rise=16}},
         {"g_down","G","look","line.rhyme.end+43",{to="palm",manner="turn"}},
         {"g_up","G","look","moment.first+6",{to="ahead",manner="snap"}},
         {"g_switch","G","hand","moment.beams-1",{side="R",to="switch.knob",grip="pinch",offset={0,-.002,-.0235},rise=20}},

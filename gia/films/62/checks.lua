@@ -135,6 +135,25 @@ function checks.test_same_picture(play)
     return string.format("PASS 1 camera for 3 pictures, his head at least %.0f degrees away from us in the last 2",deg(math.asin(least)))
 end
 
+--- The first shoe stays on the runner until the other sole meets the stone step.
+function checks.test_doorway(play)
+    local man = require("man")
+    local steps = man.falls(b.walk(b.at("shot.opens.end")-1))
+    assert(#steps==2,"See the member take a step before we go to the binoculars")
+    for f=b.at("shot.opens.start"),b.at("shot.opens.end")-1 do
+        local t = b.walk(f)
+        local inside = t<steps[2]
+        local k = inside and 2 or 1
+        local foot,R = man.foot(t,k)
+        local base = man.foot(inside and steps[1] or steps[2],k)
+        assert(length(foot-base)<.001,"The planted foot slides at "..f)
+        local sole = foot+R*vec(0,-.093,0)
+        assert(abs(sole[2]-(inside and .325 or .220))<.001,"The shoe misses the ground at "..f)
+        assert(inside and sole[1]>6.90 or not inside and sole[1]>6.30 and sole[1]<6.49,"The shoe misses the tread at "..f)
+    end
+    return "PASS Given the open door, the member steps down from the runner and plants his shoe on the lower tread"
+end
+
 --- Straight up, right under the lamp, outside the car, with nobody on that side, and gone before a word is said.
 function checks.test_pistol(play)
     local street = require("street")
@@ -300,7 +319,18 @@ function checks.test_offer(play)
         gap = math.min(gap,length(play.pose("G",f).P["wrist.R"]-play.pose("M",f).P["wrist.L"]))
     end
     assert(gap>.3,string.format("Marv's hand is %.0f mm away",1000*gap))
-    return string.format("PASS a hand to shake, and Marv's stays %.0f mm away from it",1000*gap)
+    local worst = 0
+    for _,span in ipairs{{"shot.offered.start","shot.offered.end"},{"moment.first-2","shot.dark.start"}} do
+        for frame=b.at(span[1]),b.at(span[2])-1 do
+            local hand = play.pose("G",frame)
+            local along = norm(hand.P["wrist.R"]-hand.P["lowerarm01.R"])
+            local forward = d.hand_axes(hand,"R")
+            local bend = deg(acos(clip(dot(along,forward),-1,1)))
+            assert(bend<50,string.format("Gus folds his wrist %.1f degrees at %d",bend,frame))
+            worst = math.max(worst,bend)
+        end
+    end
+    return string.format("PASS Given a hand to shake, Marv stays %.0f mm away and Gus bends his wrist at most %.1f degrees in both holds",1000*gap,worst)
 end
 
 --- The quiet between the last word and the first clap, and the song that never comes back.

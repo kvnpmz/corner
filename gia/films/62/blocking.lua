@@ -162,7 +162,7 @@ function hands.G.R(p,f)
     local o,R = b.glasses(p,f)
     if o and f<b.at("shot.night.start") then return barrel("R",o,R,C) end
     if b.during(f,"shot.hugs.start","shot.watch.start") then
-        local out = together(d.spec(b.SHAKE,vec(.15,-1,-.25),vec(-1,.08,-.10),vec(-.10,.06,1),"slab"))
+        local out = together(d.spec(b.SHAKE,vec(1,-.48,.45),vec(-1,.18,.12),vec(.12,.06,1),"slab"))
         return d.blend(tucked(p,-1),{b.go(f,"word.hugs.shake",-9,9),out,{0,.05,.10}})
     end
     if b.during(f,"shot.radio.start","shot.compare.start") then
