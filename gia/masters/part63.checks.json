@@ -1,0 +1,326 @@
+{
+  "episode": 63,
+  "approval": {
+    "episode": 63,
+    "approved_sha256": "2076f4db5e457696e173498658a0da9b46397a0f2790346419650199b236050f",
+    "candidate_sha256": "2076f4db5e457696e173498658a0da9b46397a0f2790346419650199b236050f",
+    "candidate_sidecar_sha256": "8599f7a4df5f6596cb064d03be8e89381ff2715e1f91dc386793dcd8f6f39cc4",
+    "commit": "aabf3026614a92d09f66931bac9fb4d79f183690"
+  },
+  "verified": {
+    "master_sha256": "2076f4db5e457696e173498658a0da9b46397a0f2790346419650199b236050f",
+    "checks": 11,
+    "status": "ok",
+    "at": "2026-12-30T18:19:19.2768567Z"
+  },
+  "checks": {
+    "shots": 32,
+    "voices": 28,
+    "cast": {
+      "G": "javert",
+      "M": "marv",
+      "K": "Preston",
+      "R": "Vyrmathrax the Ancient",
+      "I": "Edwin"
+    },
+    "onscreen_curves": [
+      "M",
+      "G",
+      "K",
+      "R",
+      "I"
+    ],
+    "camera_frames": 1794,
+    "silent_shots": [
+      "writes",
+      "dawn",
+      "empty",
+      "noon"
+    ],
+    "no_dialogue_ranges": [
+      [
+        0,
+        3
+      ],
+      [
+        141,
+        147
+      ],
+      [
+        181,
+        188
+      ],
+      [
+        208,
+        214
+      ],
+      [
+        240,
+        251
+      ],
+      [
+        345,
+        351
+      ],
+      [
+        377,
+        392
+      ],
+      [
+        429,
+        435
+      ],
+      [
+        497,
+        503
+      ],
+      [
+        570,
+        584
+      ],
+      [
+        626,
+        649
+      ],
+      [
+        668,
+        673
+      ],
+      [
+        699,
+        720
+      ],
+      [
+        743,
+        763
+      ],
+      [
+        803,
+        824
+      ],
+      [
+        853,
+        859
+      ],
+      [
+        885,
+        913
+      ],
+      [
+        928,
+        941
+      ],
+      [
+        983,
+        1000
+      ],
+      [
+        1031,
+        1051
+      ],
+      [
+        1074,
+        1141
+      ],
+      [
+        1197,
+        1227
+      ],
+      [
+        1338,
+        1344
+      ],
+      [
+        1367,
+        1377
+      ],
+      [
+        1423,
+        1449
+      ],
+      [
+        1470,
+        1476
+      ],
+      [
+        1546,
+        1555
+      ],
+      [
+        1589,
+        1598
+      ],
+      [
+        1662,
+        1794
+      ]
+    ],
+    "overlaps": [],
+    "offscreen_lines": [
+      "lunch",
+      "spell",
+      "sounds",
+      "spy",
+      "pass",
+      "hobbies",
+      "rhyme"
+    ],
+    "across_cuts": [
+      "open",
+      "spell",
+      "sounds",
+      "spy",
+      "rhyme"
+    ],
+    "min_median_max_gap_seconds": [
+      0.19,
+      0.39333,
+      2.26
+    ],
+    "file": "masters/part63.mp4",
+    "sha256": "2076f4db5e457696e173498658a0da9b46397a0f2790346419650199b236050f",
+    "bytes": 16498096,
+    "faststart": true,
+    "frames": 1794,
+    "duration_seconds": 59.8,
+    "track_seconds": {
+      "video": 59.8,
+      "audio": 59.8,
+      "file": 59.8
+    },
+    "video": "720x1280 30/1 H.264 High yuv420p BT.709",
+    "video_max_timestamp_error_s": 0,
+    "audio": "AAC-LC stereo 48000",
+    "audio_bps": 263681,
+    "full_decode": "pass",
+    "integrated_LUFS": -14.8,
+    "true_peak_dBTP": -2,
+    "mix_samples_per_channel": 2870400,
+    "decoded_samples_including_padding": 2871296,
+    "sync_windows": [
+      {
+        "start_sample": 20224,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9999899512842308
+      },
+      {
+        "start_sample": 1504341,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9999375223563335
+      },
+      {
+        "start_sample": 2038058,
+        "length": 48000,
+        "delay_samples": 0,
+        "correlation": 0.9998555659127768
+      }
+    ],
+    "pcm_to_aac_delay_samples": [
+      0,
+      0,
+      0
+    ],
+    "luma_measurement": "180x320 RGB downsample, Rec.709 coefficients, every frame, subtitles left out",
+    "duplicate_test": "Adjacent Murmur3 hashes of full decoded YUV frames",
+    "noncut_extrema_frame_value": {
+      "mean": [
+        [
+          1575,
+          28.719520426287744
+        ],
+        [
+          1274,
+          163.45593111764262
+        ]
+      ],
+      "contrast": [
+        [
+          1575,
+          32.24657552613048
+        ],
+        [
+          1729,
+          70.44260469577874
+        ]
+      ],
+      "motion": [
+        [
+          1269,
+          7.259001161440186E-05
+        ],
+        [
+          1216,
+          23.31001736111111
+        ]
+      ],
+      "near_black": [
+        [
+          5,
+          0
+        ],
+        [
+          1603,
+          0.0158417287195211
+        ]
+      ],
+      "near_white": [
+        [
+          86,
+          0
+        ],
+        [
+          1633,
+          0.020500753012048192
+        ]
+      ]
+    },
+    "min_std_any_frame": 32.24657552613048,
+    "darkest": 1575,
+    "brightest": 1273,
+    "suspect_exposure": [],
+    "large_changes": [],
+    "intentional_holds": [],
+    "duplicate_frames": [],
+    "unexpected_duplicates": [],
+    "zero_motion_noncut_frames": 0,
+    "still_ranges": [
+      [
+        4,
+        17
+      ],
+      [
+        1254,
+        1273
+      ],
+      [
+        1371,
+        1383
+      ]
+    ],
+    "undeclared_stills": [],
+    "near_freeze_ranges": [],
+    "status": "pass",
+    "failures": [],
+    "verification_seconds": 34.23
+  },
+  "render": {
+    "movie": "2076f4db5e457696e173498658a0da9b46397a0f2790346419650199b236050f",
+    "frames": 1794,
+    "internalWidth": 720,
+    "mapTaps": 4,
+    "msaa": 4,
+    "preset": "fast"
+  },
+  "schema": 2,
+  "contract": {
+    "schema": 1,
+    "episode": 63,
+    "contract": "gia-directed-v1",
+    "style": "style-1",
+    "definition_sha256": "649a661be951bea02eab8194cb57fb11074ba551882074076ad7bd0cb08000e3",
+    "templates_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "manifest_sha256": "3ba4cb04a37e3201657364f25beaa9082c3c58f10dc65ad1f4ce3a6b447970c6"
+}

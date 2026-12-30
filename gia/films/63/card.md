@@ -1,4 +1,10 @@
 # Part 63 • Goon Intelligence Agency • Question 2
+Master • masters/part63.mp4
+SHA-256 • 2076f4db5e457696e173498658a0da9b46397a0f2790346419650199b236050f
+Source commit • aabf3026614a92d09f66931bac9fb4d79f183690
+Script • films/63/script.md
+Frames • 1794 at 30 fps
+Duration • 0:59.800
 Story • Gus wants Marv to copy Keith from payroll for a job interview with the Russian mob. Keith can answer anything with his lunch box open. With the lid shut, his guess of 10 minutes gives him away. Inside are the faces of the 3 agents he sold out to the mob. Marv is next.
 Cast • Marv (M, Pocket marv), Gus (G, Pocket javert), Keith (K, Phonon Preston, then R, Phonon Vyrmathrax the Ancient), the mob interviewer (I, Phonon Edwin) and a silent audience.
 Wardrobe • Marv wears his black NO PLANS TODAY shirt and earpiece. Gus wears the white shirt. Keith has big square glasses, short sleeves and a striped brown tie that Marv borrows for the interview.
