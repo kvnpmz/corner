@@ -94,7 +94,7 @@ function b.pose(k,f)
     elseif k=="G" then
         if f<761 then
             local o,r=b.beer(f)
-            arms.L=jar(p,o,r,"L")
+            arms.L=jar(p,o,r*ry(50*(ease(f,568,613)-ease(f,696,721))),"L")
         end
         if f<250 then
             local o,r=b.card(f)
@@ -114,7 +114,7 @@ end
 function b.details(k,m,p)
     local f=p.frame
     if k=="G" then
-        if f>=889 and f<944 then return end
+        if f>=562 and f<760 or f>=889 and f<944 or f>=1223 and f<1231 then return end
         for _,s in ipairs{"L","R"} do
             local w=p.P["wrist."..s]
             local n=norm(w-p.P["lowerarm01."..s])

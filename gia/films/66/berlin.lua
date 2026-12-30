@@ -98,7 +98,7 @@ function b.pistol(f)
     local kick=pulse(f,1215,1.33)
     if f<=1213 then kick=0 end
     local R=rz(12*kick-67*lower)
-    local o=vec(.858-.287*lower-.048*kick,1.0123-.237*lower,-.031)
+    local o=vec(.858-.299*ease(f,1214,1226)-.048*kick,1.0123-.275*lower,-.031)
     return o,R
 end
 function b.press(f)
@@ -117,9 +117,9 @@ function b.pose(k,f,p)
     end
     local o,r=b.bottle(f)
     local jar=d.touching("R",o+r*vec(-.004,-.058,.037),{-.66,-1,-.17},r*vec(.95,.07,.12),r*vec(.14,.1,-1),"hold","fingers")
-    local up=ease(f,1240,1253)
+    local up=ease(f,1235,1253)
     local take=ease(f,1266,1278)
-    local finger=d.spec(vec(2.973,1.231+.301*up,.046),{1,-1,-.09},{.04,1,0},{.32,0,1},"point")
+    local finger=d.spec(vec(2.973,1.351+.181*up,.076-.03*up),{1,-1,-.09},{.04,1,0},{.32,0,1},"point")
     local handle=vec(3.265,1.435,.122)+ry(b.angle(f))*vec(-.259,0,-.096)
     local pull=d.touching("L",handle,{1,-1,-.1},{.8,.41,.25},{.05,0,1},"cup","fingers")
     return d.repose(p,{R=jar,L=d.blend(finger,{take,pull})})
