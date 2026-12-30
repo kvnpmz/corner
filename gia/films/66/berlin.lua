@@ -98,7 +98,8 @@ function b.pistol(f)
     local kick=pulse(f,1215,1.33)
     if f<=1213 then kick=0 end
     local R=rz(12*kick-67*lower)
-    local o=vec(.858-.299*ease(f,1214,1226)-.048*kick,1.0123-.275*lower,-.031)
+    local back=ease(f,1214,1226)
+    local o=vec(.858-.243*back-.048*kick,1.0123-.275*lower,-.031+.049*back)
     return o,R
 end
 function b.press(f)
