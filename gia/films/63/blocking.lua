@@ -92,7 +92,7 @@ function b.box(f)
     if set=="drive" then return end
     if set=="desk" then
         local lift,over = go(f,"moment.away",0,8),go(f,"moment.away",6,20)
-        local o = b.BOX+vec(.46*over,.085*lift*(1-over)-.52*over,-.10*over)
+        local o = b.BOX+vec(.39*over,.102*lift-.61*go(f,"moment.away",15,24),-.37*go(f,"moment.away",4,16))
         return o,rz(-10*over),b.lid(f),{}
     end
     if f<at("shot.mirror.start") then return b.BOX,identity(),b.lid(f),{} end
@@ -146,7 +146,7 @@ function b.pen(f)
         return o+R*vec(-.100+.185*u,.0665+.0035*sin(t*2.1),.002+.003*math.max(0,sin(t*1.05))),R*tail,R
     end
     if f>=at("shot.honest.start") then tail = norm(vec(.45,-.62,.62)) end
-    return o+R*vec(-.010,.120,.085),R*tail,R
+    return o+R*vec(-.004,.085,.066),R*tail,R
 end
 
 --- How much of a line Gus has written. It is the first time his pen has moved.
@@ -159,7 +159,7 @@ function b.holster(p) return hip(p,{-.198,-.030,.120}),p.R.root*rz(-6) end
 
 --- Straight back over his right shoulder, lying on its side, at a door handle he can't see.
 function b.over(p)
-    local w = p.S+p.C*vec(-.218,.353,.151)
+    local w = p.S+p.C*vec(-.219,.366,.163)
     local target = room.HANDLE+vec(.055,0,0)
     local x,R = norm(target-w)
     local sky = p.C*vec(.82,1,0)
@@ -231,7 +231,7 @@ end
 local function tucked(p,s) return d.thigh(p,s,"rest",.17,.118,.25,.12) end
 
 local function trigger(p,o,R,u)
-    local guide = p.C*mix(vec(-.62,-1,-.1),vec(.80,-.45,1),u)
+    local guide = p.C*mix(vec(-.62,-1,-.1),vec(.38,-.62,1),u)
     return d.spec(o+R*b.GRIP,guide,R*vec(1,0,0),R*vec(0,0,-1),"trigger")
 end
 
@@ -241,12 +241,12 @@ local function lidhand(p,f)
     local box = prop.BOX
     local edge = o+R*(vec(0,box.h+.0015,box.d/2)+rx(open)*vec(-.082,.024,-box.d-.006))
     local tilt = rx(open*.7)
-    return d.touching("R",edge,p.C*vec(-1,-1,-.25),tilt*vec(.30,-.50,.81),tilt*vec(.16,-.83,-.53),"pinch","pinch")
+    return d.touching("R",edge,p.C*vec(-1,-1,-.25),tilt*vec(.58,-.36,.75),tilt*vec(.18,-.89,-.46),"pinch","pinch")
 end
 
 local function steady(p,f,s)
     local o,R = b.box(f)
-    return d.touching(s>0 and "L" or "R",o+R*vec(s*(prop.BOX.w/2+.004),.050,-.035),p.C*vec(s*1.0,-1,-.3),p.C*vec(-.34*s,-.20,.92),p.C*vec(-.92*s,-.20,-.34),"loose","fingers")
+    return d.touching(s>0 and "L" or "R",o+R*vec(s*(prop.BOX.w/2+.005),.050,-.022),p.C*vec(s*.86,-1,-.1),p.C*vec(-.25*s,-.20,.94),p.C*vec(-.95*s,-.10,-.24),"flat","fingers")
 end
 
 local arms = {M={},G={},K={}}
@@ -295,7 +295,7 @@ end
 function arms.G.L(p,f)
     local o,R,turned = b.clip(f)
     if o then
-        local under = d.touching("L",o+R*vec(-.045,-.075,-.012),p.C*vec(.9,-1,-.15),R*vec(.80,.55,-.10),R*vec(.05,.05,1),"cup","palm")
+        local under = d.touching("L",o+R*vec(-.060,-.064,-.028),p.C*vec(.9,-1,-.15),R*vec(.64,.77,-.06),R*vec(.05,.04,1),"flat","palm")
         if turned>0 then return d.blend(under,{turned,holding(p,o,R,"L",.118,-.095)}) end
         return under
     end
@@ -307,7 +307,7 @@ end
 function b.redbook(f)
     if not on(f,"book") then return end
     local up = go(f,"shot.book.start",-8,5)
-    local o = vec(-.083,1.619-.30*(1-up),-.650)
+    local o = vec(-.083,1.682-.22*(1-up),-.650)
     return o,facing(o,(d.lens(f)),3)
 end
 
@@ -342,7 +342,7 @@ function arms.K.R(p,f)
         return a
     end
     local a = d.hang(p,-1)
-    local reach = go(f,"moment.bang",-24,-7)
+    local reach = go(f,"moment.bang",-24,-7)*(1-go(f,"moment.bang",4,16))
     if reach>0 then
         local flinch = pulse(f,at("moment.bang")+4,4)
         local wrist = b.HAND+vec(.03,-.005,-.085)+vec(.06,.05,-.10)*flinch
@@ -375,7 +375,7 @@ function b.car(f)
     local run = b.running(f)
     local shake = on(f,"car") and pulse(f,at("moment.engine")+5,5) or pulse(f,at("moment.cough")+1,3)+pulse(f,at("moment.again")+1,3)
     local y = (.0022*run+.013*shake)*sin(f*2.6)
-    return {pos=vec(0,y,0),rot=ry((.05*run+.41*shake)*sin(f*2.1+.6)),controls={},glass=.62}
+    return {pos=vec(0,y,-1.00),rot=ry((.05*run+.41*shake)*sin(f*2.1+.6)),controls={},glass=.62}
 end
 
 --- 1 while the engine turns over. It coughs twice and gives up.
@@ -449,6 +449,10 @@ function b.base(k,f)
         if f<at("shot.mirror.start") then
             local open = b.lid(f)
             return {bx=4+.30*open}
+        end
+        if on(f,"mirror") then
+            local pivot = go(f,"moment.up",-4,11)
+            return {by=37*pivot,yaw=53*pivot,pitch=-15*pivot}
         end
         return
     end
@@ -554,11 +558,11 @@ local function interviewer(m,f)
 end
 
 --- The men who came to hear about it. Each has a place on the blind, a hat, a lean and a nod.
-b.MOB = {{-.79,.24,"brim",-10},{-.44,.03,"cap",-13},{.43,.05,"fur",12},{.78,.25,"big",10}}
+b.MOB = {{-.79,.158,"brim",-9},{-.435,-.065,"cap",-6},{.43,-.07,"fur",6},{.78,.182,"big",10}}
 
 local function shadows(m,f)
     local p,carry,down = b.shade(f)
-    night.cast(m,0,-.150,nil,function()
+    night.cast(m,0,-.006,nil,function()
         night.shadow(m,p)
         if on(f,"car") then
             m:at(carry+vec(.02,-.10,0),rz(-8),function() m:box({0,-.03,0},{.30,.115,.2},night.INK,"flat",1,-1) end)
@@ -581,15 +585,10 @@ local function mirror(m,car)
     end)
 end
 
-local function exhaust(m,f)
-    if not b.on(f,"dawn","car") then return end
-end
-
 function b.moving(m,f)
     local set = b.set(f)
     if set=="drive" then
         mirror(m,b.car(f))
-        exhaust(m,f)
         return shadows(m,f)
     end
     local o,R,open,options = b.box(f)
@@ -604,7 +603,18 @@ function b.moving(m,f)
     m:at(head,H,function() prop.lamphead(m) end)
     local h,Q = b.handle(f)
     m:at(h,Q,function() prop.handle(m) end)
-    if f>=at("moment.bang") then room.shot(m) end
+    if f>=at("moment.bang") then
+        room.shot(m)
+        local t = (f-at("moment.bang"))/30
+        if t<.18 then
+            local o=room.HANDLE+vec(.04,0,0)
+            for i=1,7 do
+                local v=vec(.55+.22*(i%3),sin(2.65*i),cos(2.65*i)*.72)
+                local r=o+v*(t+.065)-vec(0,4.9*t*t,0)
+                m:tube({r,r+v*(.06-.27*t)},{.0042-.02*t,.0007},"ffda73","flat",5,.3,-1)
+            end
+        end
+    end
     local q,P = b.clip(f)
     if q then
         m:at(q,P,function()
@@ -650,7 +660,7 @@ function b.values(f)
     local turned = go(f,"shot.where.start",2,11)
     local bright = f>=at("shot.mirror.start") and .16 or mix(.30,.50,turned)
     return {
-        place=place, beams=b.beams(f), glow=place==2 and 1 or place==3 and .25 or 0, beamAt={0,.699,1.936},
+        place=place, beams=b.beams(f), glow=place==2 and 1 or place==3 and .25 or 0, beamAt={0,.699,.936},
         lampAt={o[1],o[2],o[3],place==0 and bright or 0}, lampWay={way[1],way[2],way[3],.86},
         flash=t>=0 and t<3 and ({1,.5,.15})[t+1] or 0
     }

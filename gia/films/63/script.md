@@ -12,7 +12,7 @@ Gus's pen hasn't moved. Marv thinks that went well.
 **G / tonight** Tonight you're interviewing to be the Russian mob's accountant.
 **M / two** What's question 2?
 
-Gus turns the clipboard around. 1. TYPICAL DAY? Where question 2 was there is a bullet hole.
+Gus turns the clipboard around. 1. TYPICAL DAY? Where question 2 was there are 3 bullet holes.
 
 **G / nobody** Nobody knows.
 **G / copy** Just copy Keith from payroll.
@@ -54,7 +54,7 @@ Gus shuts his eyes. He only had 1 ordinary man.
 
 **G / eat** Go eat your lunch, Keith.
 
-One locked shot from where the mirror hangs. Marv is large and low and looks straight at us. Behind him is the only door, with a big brass handle. Keith snaps the latch shut, tucks the box under his arm and walks behind Marv. His shoes are the only sound.
+One locked shot from where the mirror hangs. Marv is large and low and looks straight at us. Behind him is the only door, with a big brass handle. We hear the latch snap shut. Keith walks into view behind Marv with the box tucked under his arm. His shoes are the only sound.
 
 **M / long** How long did you goon?
 
@@ -62,7 +62,7 @@ The shoes stop. Keith looks down at the lunch box. It's latched.
 
 **K / ten** 10 minutes?
 
-Nothing. Then 2 more steps, and he reaches for the handle. His hand is still a foot away when Marv draws, points the pistol back over his shoulder and fires 1 shot without turning around. The handle drops off and rolls under the table. The pistol is back in its holster before the rolling stops.
+Nothing. Then 2 more steps, and he reaches for the handle. His hand is still a foot away when Marv draws, points the pistol back over his shoulder and fires 1 shot without turning around. The handle drops out of view. We hear it bounce and roll. The pistol is back in its holster before the rolling stops.
 
 **M / never** That man has never gooned in his life.
 
@@ -78,12 +78,12 @@ Marv still hasn't turned around.
 
 **M / rhyme** When a man really goons, the hours fly by. If he tells you 10 minutes, that man is a spy.
 
-Night, a desk in a big dark house, from the interviewer's side. Close to us is the page from Gus's clipboard, without the hole, with a hand grenade for a paperweight and a tattooed hand holding a pen. Beyond it sits Marv in Keith's brown tie, with Keith's lunch box in front of him. He lifts the lid an inch, looks in and closes it. The pen ticks question 1. Then the hand slides down, which nobody has ever seen it do.
+Night, a desk in a big dark house, from the interviewer's side. Close to us is the page from Gus's clipboard, intact this time, a hand grenade, and a tattooed hand holding a pen. A ledger covers the second question. Beyond it sits Marv in Keith's brown tie, with Keith's lunch box in front of him. He lifts the lid an inch, looks in and closes it. The pen ticks question 1. Then the other hand slides the ledger down, which nobody has ever seen it do.
 
 2. HOBBIES?
 
 Marv reads it. He takes the lunch box off the desk and puts it on the floor.
 
-Outside, the pink coupe faces us with its back to the house. Gus is at the wheel with Neon Drive low on the radio. In the 1 lit window above the roof Marv's shadow sets the box down, leans back and puts both hands behind its head. Gus's eyes go up to the car's mirror. He starts the engine.
+Outside, the pink coupe faces us with its back to the house. Gus is at the wheel with Neon Drive low on the radio. In the 1 lit window above the roof Marv's shadow straightens up, leans back and puts both hands behind its head. Gus's eyes go up to the car's mirror. He starts the engine.
 
 The same picture at sunrise. Birds. Gus hasn't moved. Neither has Marv, but now the whole mob is sitting around him, leaning in. The engine coughs twice and runs out of gas. Cut.

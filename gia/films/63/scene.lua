@@ -4,7 +4,7 @@ local scene = {
     version=1, title="Question 2", ["end"]="line.rhyme.end+221",
     moments=b.moments,
     marks={
-        inside={0,.815,-.860}, latch={-1.37,1.02,-.62}, gone={-1.99,1.10,.58}, page={.012,.764,-.395}, lens={.75,1.34,.49}
+        inside={0,.815,-.860}, latch={-1.37,1.02,-.62}, gone={-1.99,1.10,.58}, page={.012,.764,-.395}, lens={.94,1.37,.41}
     },
     base=b.base,
     gaits={
@@ -24,16 +24,16 @@ local scene = {
         marv={.40,1.34,.60,-.84,1.13,.08,38},
         page={-.44,1.52,.03,.76,1.296,-.005,50},
         writes={.838,1.600,.045,.470,1.142,.022,44},
-        keith={.05,1.46,.92,0,1.13,-1.20,37},
+        keith={.05,1.46,.88,0,1.09,-1.20,36},
         lamp={.26,1.24,-1.10,-.78,1.13,.10,40},
-        answers={-.16,1.43,.14,0,1.015,-1.38,38},
-        mirror={.75,1.34,.49,-1.15,1.27,.055,51},
+        answers={-.16,1.54,.16,0,.992,-1.38,42},
+        mirror={.94,1.37,.41,-1.15,1.26,.096,51},
         inside={-1.36,1.04,-.24,-1.36,.03,.035,32},
-        blyat={-.02,1.60,.86,-1.50,1.42,-.17,37},
-        book={0,1.74,.16,0,1.39,-2.40,49},
-        rhyme={from={.75,1.34,.49,-1.15,1.27,.055,51},to={.64,1.31,.46,-1.15,1.26,.064,43},curve="linear"},
+        blyat={-.08,1.61,.60,-1.52,1.535,-.32,37},
+        book={0,1.806,.16,0,1.53,-2.40,53},
+        rhyme={from={.94,1.37,.41,-1.15,1.26,.096,51},to={.68,1.32,.35,-1.15,1.23,.080,42},curve="linear"},
         desk={.02,1.28,.105,.00,.966,-.75,59},
-        car={.30,1.24,4.90,.24,1.60,0,40}
+        car={.05,1.20,4.90,.02,1.57,0,40}
     },
     shots={
         {id="open",at=0,visible={"M","G","K"},camera="table",set="room"},
@@ -76,6 +76,9 @@ local scene = {
         {"m_desk","M","place","shot.desk.start",{sit={0,-1.42,0},seat=.47}},
 
         {"m_mirror","M","look",0,{to="G",already=true}},
+        {"m_good","M","expression","line.tomorrow.end-1",{values={brow=.23,smile=.18}}},
+        {"m_kind","M","expression","word.honest.keith",{values={brow=.27,smile=.12}}},
+        {"m_pride","M","expression","line.rhyme.end-8",{values={brow=.20,smile=.16}}},
         {"m_keith","M","look","word.copy.keith+4",{to="K",manner="turn"}},
         {"m_us","M","look","shot.mirror.start",{to="lens",already=true}},
         {"m_desk_ready","M","look","shot.desk.start-5",{to={0,1.30,.40},already=true}},
@@ -88,7 +91,7 @@ local scene = {
         {"g_write","G","look","line.next.end-1",{to={.45,1.16,.02}}},
         {"g_hope","G","look","line.spell.end-13",{to="K",manner="turn"}},
         {"g_sign","G","feel","line.spell.end-1",{mood="warm",strength=.38}},
-        {"g_sigh","G","blink","line.yes.end+11"},
+        {"g_sigh","G","blink","line.yes.end+11",{width=6}},
         {"g_tired","G","feel","line.yes.end+19",{mood="worry",strength=.24}},
         {"g_lens","G","look","shot.book.start",{to="M",already=true}},
 

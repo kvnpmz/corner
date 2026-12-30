@@ -1,9 +1,20 @@
+local a=require("house.audio")
 local mix={gain=0}
+
+--- Keep the attacks of the short answers clear, with a gentler tail on the last T of what.
+function mix.process(e,x)
+    local dry=a.speech(x)
+    if e.id=="goon" or e.id=="sounds" or e.id=="blyat" then
+        return a.shelf(dry,1850,1.27)+.24*a.filt(dry,1550,3700)
+    end
+    if e.id=="about" then return dry*a.interp(a.time(dry),{.68,.785,.845},{1,.84,.12}) end
+    return dry
+end
 local tau=math.pi*2
 local pan={M=-.060,G=.062,K=.02,R=.04}
 
 function mix.levels(e)
-    local level=({tomorrow=-16.8,goon=-17,ten=-17,yes=-18.2,blyat=-18,rhyme=-17.1})[e.id]
+    local level=({tomorrow=-16.8,goon=-16.5,ten=-17,yes=-18.2,blyat=-17.2,sounds=-16.8,rhyme=-17.1})[e.id]
     return {db=level or -17.35,pan=pan[e.speaker],fade=.0018}
 end
 

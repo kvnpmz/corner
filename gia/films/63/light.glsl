@@ -125,8 +125,9 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
             vec2 at=vec2(fract(luck*17.),fract(luck*29.))*.6+.2;
             c+=vec3(.75,.80,.95)*step(.80,luck)*(1.-smoothstep(.03,.10,length(fract(g)-at)));
         }else{
-            c=mix(vec3(1.02,.82,.48),vec3(.62,.73,.86),smoothstep(.20,.50,h));
-            c=mix(c,vec3(1.0,.70,.52),.35*smoothstep(.30,.24,h));
+            c=mix(vec3(1.04,.77,.42),vec3(.62,.73,.86),smoothstep(.33,.56,h));
+            c+=vec3(.22,.23,.11)*exp(-36.*dot(way.xy-vec2(.07,.325),way.xy-vec2(.07,.325)));
+            c+=vec3(.15,.17,.16)*(1.-smoothstep(.026,.028,length(way.xy-vec2(.07,.343))));
         }
         return -1;
     }
@@ -164,8 +165,8 @@ void main(){
             vec3 q=DESK-pos;
             l=vec3(.52,.50,.60)+vec3(1.45,1.12,.72)*wrapped(n,normalize(q),.45)/(1.+.8*dot(q,q));
         }else if(place<2.5){
-            l=vec3(1.25,1.12,1.10)+vec3(.55,.40,.20)*wrapped(n,normalize(vec3(-.25,-.55,.80)),.4);
-        }else l=vec3(1.32,1.10,.92);
+            l=vec3(1.38,1.25,1.21)+vec3(.66,.49,.28)*wrapped(n,normalize(vec3(-.25,-.55,.80)),.4);
+        }else l=vec3(1.46,1.28,1.01);
         if(id==15) l=mix(l,vec3(1.22,1.02,1.08),.85);
         result*=l;
     }

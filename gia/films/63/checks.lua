@@ -4,7 +4,6 @@ local room=require("room")
 local checks={
     cast=ordered{"M","shirt","G","shirt","K",{module="keith"},"R",{module="keith"}},
     hidden={
-        page="The insert is framed on the holes just below the first question. Only Gus's mouth is above it.",
         writes="Only Gus's pen hand and his page are in the picture.",
         inside="The open lunch box fills the frame.",
         open="Profiles at opposite edges of the table, with Keith small at the far end.",

@@ -3,7 +3,7 @@ local d = require("house.drawing")
 local prop = require("things")
 local room = {
     TOP=.760, TABLE={w=.84,near=.92,far=-.98}, BACK=-2.45, DOOR=-2.02, MIRROR=2.16, FRONT=3.60, HIGH=2.86,
-    HANDLE=vec(-1.975,1.10,.58), LEAF={from=.44,to=1.38,high=2.12}, BOARD={x=0,y=1.93,w=1.36,h=.82}
+    HANDLE=vec(-1.975,1.10,.58), LEAF={from=.44,to=1.38,high=2.12}, BOARD={x=0,y=2.165,w=1.36,h=.724}
 }
 local sides = {-1,1}
 local WALL,FLOOR,GLASS,WHITE,BLIND = 60,63,64,65,67
