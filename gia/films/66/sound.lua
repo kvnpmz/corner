@@ -1,0 +1,90 @@
+local a=require("house.audio")
+local tau=2*math.pi
+local mix={gain=.4}
+function mix.levels(e)
+    return {db=e.id=="dot" and -16.5 or -17.1,pan=e.speaker=="G" and -.056 or .056,fade=.0016}
+end
+function mix.reflection(s,e,x)
+    local y=a.filt(x,181,2911)
+    s.add("atmosphere",y,{line=e.id,offset=551,pan=.33,db=-35.5,fade=.003})
+    s.add("atmosphere",y,{line=e.id,offset=1378,pan=-.46,db=-41,fade=.003})
+end
+function mix.design(s)
+    local r=rng(6603)
+    local function lay(x,f,level,pan,fade)
+        s.add("foley",x,{frame=f,db=level,pan=pan or 0,fade=fade or .001})
+    end
+    local function effect(name,f,db,seconds,pan,seed)
+        s.fx(name,{at=f,db=db,seconds=seconds,pan=pan or 0,seed=seed or 6610+f})
+    end
+    local function strike(f,hz,fall,db)
+        local t=a.clock(.29)
+        local x=a.air(r,#t,600,4700)*a.exp(-210*t)
+        x=x+(.68*a.sin(tau*hz*t)+.27*a.sin(tau*hz*2.647*t))*a.exp(-fall*t)
+        lay(x,f,db,.07)
+    end
+    local function slam(f)
+        effect("latch",f,-29,.18,.12,6617)
+        effect("door",f+1,-27,.29,.11,6627)
+    end
+    local function horn(f,n)
+        local t=a.clock(n/30)
+        local y=a.air(r,#t,470,3200)*.053
+        for _,hz in ipairs{385,479} do
+            local p=t*tau*hz+.31*a.sin(t*79)+.21*a.exp(-100*t)
+            y=y+a.sin(p)+.47*a.sin(p*2)+.34*a.sin(p*3)+.11*a.sin(6*p)
+        end
+        lay(a.tanh(y*1.09),f,-21.9,-.09,.009)
+    end
+    effect("room",0,-49,42.9)
+    effect("traffic",15,-47,8,-.43)
+    effect("paper",64,-40,.28,-.19)
+    effect("paper",171,-41,.35,-.13)
+    effect("paper",246,-36,.32,-.21)
+    effect("cloth",304,-39,.44,.16)
+    lay(s.shoe(r,"M",114),369,-33,.12)
+    effect("cloth",373,-40,.37,.25)
+    slam(387)
+    for _,f in ipairs{421,430} do
+        effect("knock",f,-30,.121,.07,6619)
+        strike(f,932,32,-34)
+    end
+    effect("latch",466,-30,.18,.14)
+    effect("cloth",469,-38,.24,.16)
+    effect("knock",478,-36,.16,.15)
+    effect("cloth",612,-41,.43,-.09)
+    effect("cloth",719,-39,.33,.06)
+    local t=a.clock(16/30)
+    lay(a.sin(1032*tau*t)+.22*a.sin(2064*tau*t),731,-22,.075,.007)
+    lay(s.shoe(r,"M",114),753,-33,.14)
+    strike(770,552,27,-31)
+    effect("cloth",777,-36,.69,-.15)
+    effect("click",806,-38,.1)
+    effect("cloth",979,-39,.43,-.1)
+    effect("latch",994,-37,.21)
+    strike(1008,688,47,-37)
+    effect("cloth",1069,-39,.46,-.11)
+    lay(s.shoe(r,"G",131),1086,-37,-.1)
+    s.radio("music/skyline_car.mp3",{at=1287,start=19.26,["until"]=1434,db=-26,heard="near",pan=-.04,fade=.006})
+    local blast=a.slice(a.raw("marv_pistol/sync.wav"),30*1600,46*1600)
+    lay(blast,1309,-22,.06,.001)
+    strike(1310,1842,16,-28)
+    effect("latch",1326,-30,.2,.1)
+    strike(1327,301,28,-32)
+    effect("cloth",1338,-37,.28,.11)
+    slam(1390)
+    horn(1399,5)
+    horn(1408,26)
+    effect("room",1434,-51,11)
+    effect("cloth",1434,-34,.64,-.12)
+    effect("cloth",1492,-36,.62,.07)
+    effect("paper",1551,-36,.47,.1)
+    effect("paper",1581,-33,.38,-.12)
+    effect("cloth",1624,-39,.29,.12)
+    effect("click",1657,-26,.12,.04,6623)
+    strike(1657,1977,107,-32)
+    effect("paper",1695,-38,.23)
+    local q=a.clock(.236)
+    lay(a.air(r,#q,1900,5300)*(.36+.33*a.sin(61*q)),1696,-37,0,.025)
+end
+return mix
