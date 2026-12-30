@@ -25,7 +25,7 @@ One small step of the model always runs on the processor. The two chips write di
 
 ## What to expect
 
-The comparison with Parakeet in `test/parakeet_vs_cohere/README.md` has the numbers. Nano writes most numbers as words, and the Corner knows that "nine times" is "9 times". It turns a bare "K." into "Okay". A word that begins with a soft "th" or "f" can be placed about three frames late. Recognition alone cannot judge pronunciation, emphasis or delivery.
+Nano writes most numbers as words, and the Corner knows that "nine times" is "9 times". It turns a bare "K." into "Okay". A word that begins with a soft "th" or "f" can be placed about three frames late. Recognition alone cannot judge pronunciation, emphasis or delivery.
 
 | Piece | Source | In git |
 |---|---|---|
@@ -35,4 +35,4 @@ The comparison with Parakeet in `test/parakeet_vs_cohere/README.md` has the numb
 
 A missing model can be downloaded again from `https://huggingface.co/<repo>/resolve/<revision>/<file>` (528 MB). `uv pip install --no-deps --target vendor transcribe-cpp==0.6.0 transcribe-cpp-native==0.6.0` reinstalls `vendor/`, and `sha256sum -c SHA256SUMS` checks everything.
 
-Parakeet did this job until 29 December 2026 and is uninstalled. To go back, restore `tools/parakeet` from commit `2a03b35`, install its programs as its guide says and undo that commit.
+Parakeet did this job until 29 December 2026.

@@ -90,4 +90,4 @@ Built later the same day as `corner listen`, see [the measurements](../../corner
 
 ## Files
 
-`listen.py` is the client. `make_clips.py` builds `clips/src` and `trials.json`, with the answer key. Word positions are confirmed by transcribing the audio before each cut and keeping only cuts whose transcript exactly matches the start of the line. `words.py` is an unused Parakeet probe (it returns line timings only). `run_trials.py` stages clips, runs and scores. `results/` holds every answer, timing and usage record, the two fingerprints, the smoke test and the full-soundtrack run.
+`listen.py` is the client. `make_clips.py` builds `clips/src` and `trials.json`, with the answer key. Word positions are confirmed by transcribing the audio before each cut and keeping only cuts whose transcript exactly matches the start of the line. `words.py` is an unused Nano probe (it returns line timings only). `run_trials.py` stages clips, runs and scores. `results/` holds every answer, timing and usage record, the two fingerprints, the smoke test and the full-soundtrack run.

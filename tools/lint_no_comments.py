@@ -41,7 +41,6 @@ PRUNE_PREFIXES = (
     "test/gpt_amberlift",
     "test/inkwell",
     "test/opus55_style",
-    "test/parakeet_vs_cohere/work",
     "test/sunbreak",
     "test/v5_direct_720p",
     "test/afterrain/v2",

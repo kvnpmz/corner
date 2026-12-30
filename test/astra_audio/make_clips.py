@@ -14,7 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 SRC = HERE / 'clips' / 'src'
 ARCHIVE = Path('/workspace/archive/corner')
-HEAR = '/workspace/tools/parakeet/hear'
+HEAR = '/workspace/tools/nano/hear'
 SR = 24000
 RNG = np.random.default_rng(20261223)
 
