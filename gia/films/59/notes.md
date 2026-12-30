@@ -27,3 +27,19 @@ I checked both sides of the 40 cuts, sampled all 41 shots in order and stepped t
 All 28 checks passed. The mono listener got the rule and the reason Marv leaves his lotion behind from the sound alone. It heard the words in the full movie, including “Marv” where the local transcript guessed “Marth.” All 6 lines picked out by the packet passed a separate listen for glitches and pauses. I could only review the picture in steps and the sound through reports.
 
 The fresh viewer found nothing broken in 82 images. In frames 1469 and 1492 I see what it called rough. The grip sticks up against Gus's white shirt, with the waistband that holds it out of frame. It draws attention away from the key. I am moving in on his reaction.
+
+## Candidate 9a4a155dec315fadd80983d5c0aeda76d4649bf8e5046e1277aa434290f06fab
+
+This cut runs 1,799 frames, 59.967 seconds. I used all 27 main lines from the revised brief. I dropped the optional exchange at the closet to give the bottle and the return trip time. The threat about Mom, her warning on the screen, the case board, the reply in unison, the second greeting and the second code are gone. The usual two voices and sets stay, with one shot at the keypad and Neon Drive on the coupe radio.
+
+I watched the early cuts in steps and used gia listen on the takes, dialogue and mixes. I changed the reads of “Thanks,” the minute of clarity, the digits, “For good” and the rhyme. I quieted the beeps, kept the door noise off “try it,” moved Marv's shoe back into the closet, corrected the arm at the car window and kept the sliding key in frame.
+
+I checked the start, middle and end of all 41 shots in this MP4, both sides of each cut and every one of the 66 frames that changed since 2212ca8b93bf. Daylight, the glasses and PLAYBACK 8:05 AM distinguish the message from the hall. The screen goes black before Marv says “Thank you.” He holds up one finger for “only.” The camera stays put for the jump from 11:00 to 1:00. He comes out in the glasses and the four taps turn 1234 green.
+
+The same brass key goes from Marv's hand in the recording to the pin by the bottle. It drops from that pin and slides to Gus's shoe. He picks it up off screen while we watch Marv. There are 65 frames from the bottle close-up to “What for?” His hand waves it away. The cap and label stay visible through “I just gooned” and the door closing.
+
+I tightened the shot of Gus and brought the key up earlier. At 1469 and 1492 I see his eyes, the key clear of the caption and no distracting pistol at the frame edge. The new check protects that space above the question. After “anymore” the brake lights cut the radio, the glasses go out the window and the coupe backs up. Gus holds the key out for the last 56 frames. The car is still for the last 20.
+
+The mono listener could explain the catch with the picture covered. It transcribed the full movie including both halves of the recording and the refusal. It heard “Marv” where local recognition gave “Marth.” It found no glitches in the two filtered lines and called the four pauses in the packet natural. One short workprint clip sounded cut off to the listener. It also wondered about an “I” at the music cue in the full mix. I checked the complete exchange through the end, the dialogue alone and the sound after 54.55 separately. The listener got the complete rhyme and no later words. The dialogue track reaches silence at 54.511 seconds and the radio starts at 54.800. The mix measures −14.8 LUFS with a −1.9 dBTP peak and zero measured sync error.
+
+All 28 movie checks passed with no warnings. The fresh viewer used GIA's fallback after Claude reached its limit and found no faults in 82 images. Separate source lint warns about 2,427 authored lines under F3 and lists F6 as pending. I could inspect frames, levels and listening reports. I couldn't watch at speed with sound, check a phone speaker or stereo, judge a first viewer's laugh or predict platform moderation.
