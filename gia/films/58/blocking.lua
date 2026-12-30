@@ -152,7 +152,7 @@ function b.spy(f)
     p.aim.L = hers.wrist
     if g=="chute" then
         local C = p.S
-        local R = d.spec({-.434,1.015,.155},{-.7,-.6,-.4},{.55,-.78,.05},{.2,.1,-1},"rest")
+        local R = d.spec({-.440,1.020,.226},{-.7,-.6,-.4},{.55,-.78,.05},{.12,.02,-1},"flat")
         local feet = {}
         for _,s in ipairs{1,-1} do feet[s==1 and "L" or "R"] = {vec(-.285+s*.085,.115,.02),ry(s*52)*rx(34),ry(s*8)} end
         d.repose(p,{L=hers,R=R},feet)

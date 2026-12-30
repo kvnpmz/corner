@@ -209,7 +209,7 @@ function gail.squeezed(m,p,side)
     local turn = columns(across,h,palm).T
     local s = side=="L" and 1 or -1
     local list = {}
-    for i,v in ipairs{{-.014,.024,.022},{.002,.029,.024},{.018,.036,.027},{.034,.034,.026},{.048,.027,.024},{.070,.025,.0235},{.092,.027,.024},{.104,.037,.027},{.116,.044,.028},{.130,.043,.025},{.139,.033,.018}} do
+    for i,v in ipairs{{-.014,.024,.022},{.002,.029,.024},{.018,.036,.027},{.034,.034,.026},{.048,.027,.024},{.070,.025,.0235},{.092,.027,.024},{.104,.037,.028},{.116,.044,.030},{.130,.043,.028},{.140,.034,.021},{.147,.019,.012},{.150,.002,.002}} do
         list[i] = {w+h*v[1],turn,v[2],v[3]}
     end
     m:hoops(list,SKIN,"flat",18,.9,VINYL)
@@ -220,9 +220,9 @@ function gail.squeezed(m,p,side)
         local r = v[4]
         m:tube({a,a+dir*v[3]*.28,a+dir*v[3]*.50,a+dir*v[3]*.78,a+dir*v[3]},{r*.92,r*1.10,r*.90,r*1.04,r*.45},SKIN,"flat",10,.9,VINYL)
     end
-    local root = w+h*.018+across*(-s*.026)
-    local out = norm(across*-s+h*.35+palm*.35)
-    m:tube({root,root+out*.022,root+out*.040,root+out*.058},{.015,.0168,.0150,.007},SKIN,"flat",10,.9,VINYL)
+    local root = w+h*.096+across*(-s*.030)
+    local out = norm(across*(-s*.90)+h*.70+palm*.20)
+    m:tube({root,root+out*.022,root+out*.040,root+out*.053,root+out*.061},{.015,.0168,.0156,.0122,.0050},SKIN,"flat",10,.9,VINYL)
 end
 
 --- The head is one balloon with the face printed on it, welded to a moulded head of hair.
@@ -268,6 +268,13 @@ function gail.hat(m,actor)
     end)
 end
 
+--- How far one foot has left the other, from 0 to 1, and which leg went up.
+local function raised(p)
+    local a,b = p.P["foot.R"],p.P["foot.L"]
+    local u = clip((length(a-b)-.34)/.36,0,1)
+    return u*u*(3-2*u),a[2]>b[2] and "R" or "L"
+end
+
 function gail.build(m,actor,p)
     if p.flat then m:at(p.flat.pos,p.flat.rot,function() gail.flat(m,actor) end) return end
     m:at(p.H,p.R.head,function() head(m,actor,p) end)
@@ -275,6 +282,7 @@ function gail.build(m,actor,p)
     local up = p.R.head*vec(0,-.140,.004)+p.H
     m:tube({p.S+p.C*vec(0,.010,.030),mix(p.S+p.C*vec(0,.04,.036),up,.5),up,mix(up,p.H,.12)},{.056,.043,.047,.046},SKIN,"flat",18,.9,VINYL)
     weld(m,{p.S+p.C*vec(0,.045,.034),mix(p.S+p.C*vec(0,.045,.036),up,.55),up},{.045,.043,.046},p.C:col(1),.007)
+    local pull = raised(p)
     for _,v in ipairs(sides) do
         local s,side = v[1],v[2]
         local el,w = p.P["lowerarm01."..side],p.P["wrist."..side]
@@ -286,7 +294,7 @@ function gail.build(m,actor,p)
         weld(m,line,fat,norm(cross(w-el,palm)),.0075)
         if p.squeeze==side then gail.squeezed(m,p,side) else gail.hand(m,p,side,s) end
         local ankle,knee = p.P["foot."..side],p.P["lowerleg01."..side]
-        local shin = {mix(knee,ankle,.30),mix(knee,ankle,.55),mix(knee,ankle,.80),mix(knee,ankle,.95),ankle+vec(0,-.018,0)}
+        local shin = {mix(knee,ankle,.30*(1-pull)),mix(knee,ankle,.55),mix(knee,ankle,.80),mix(knee,ankle,.95),ankle+vec(0,-.018,0)}
         local calf = {.062,.060,.046,.036,.036}
         m:tube(shin,calf,SKIN,"flat",16,.9,VINYL)
         weld(m,shin,calf,norm(cross(ankle-knee,p.R["foot."..side]*vec(0,0,1))),.0075)
@@ -295,20 +303,39 @@ end
 
 ------------------------------------------------------------------ clothes
 
---- The outline round 2 legs at the same height, as one loop of cloth.
-local function loop(a,b,up,r,deep,count,wave,phase)
+--- The same loop with its points spread evenly, so the print on it isn't smeared where the cloth is long.
+local function even(at,count)
+    local many = 4*count
+    local far,points = {0},{at(0)}
+    for i=1,many do
+        points[i+1] = at(2*pi*i/many)
+        far[i+1] = far[i]+length(points[i+1]-points[i])
+    end
+    local list,j = {},1
+    for i=0,count-1 do
+        local want = far[many+1]*i/count
+        while far[j+1]<want do j = j+1 end
+        list[i+1] = mix(points[j],points[j+1],(want-far[j])/math.max(1e-9,far[j+1]-far[j]))
+    end
+    return list
+end
+
+--- The outline round 2 legs at the same height, as one loop of cloth. `ra` and `rb` are its size at each leg.
+local function loop(a,b,up,ra,rb,deep,count,wave,phase,pull)
     local across = b-a
     across = across-up*dot(across,up)
     if length(across)<.02 then across = vec(1,0,0)-up*up[1] end
     across = norm(across)
     local out = cross(up,across)
-    local ring = {}
-    for i=0,count-1 do
-        local t = 2*pi*i/count
+    local function at(t)
         local c,s = math.cos(t),math.sin(t)
-        local base = c>0 and b or a
         local k = 1+wave*math.cos(9*t+phase)
-        ring[i+1] = mix(a,b,.5+.5*clip(3.2*c,-1,1))+across*(c*r*k)+out*(s*deep*k)
+        return mix(a,b,.5+.5*clip(3.2*c,-1,1))+across*(c*(c>0 and rb or ra)*k)+out*(s*deep*k)
+    end
+    local ring = {}
+    for i=0,count-1 do ring[i+1] = at(2*pi*i/count) end
+    if pull>0 then
+        for i,v in ipairs(even(at,count)) do ring[i] = mix(ring[i],v,pull) end
     end
     return ring
 end
@@ -368,14 +395,21 @@ function gail.dress(m,actor,p)
     local hip = P.root+R*vec(0,.030,.030)
     local waist = mix(hip,S,.42)+C*vec(0,0,.020)
     local count = 32
+    -- When a leg goes up the hem slides back to its knee and hangs from there, in front of the other knee.
+    local pull,high = raised(p)
     local function leg(side,t)
-        return hung(P["upperleg01."..side],P["lowerleg01."..side],P["foot."..side],t)
+        local far = clip(t/1.76,0,1.03)
+        local at = hung(P["upperleg01."..side],P["lowerleg01."..side],P["foot."..side],t-pull*(side==high and .60 or .76)*far^1.5)
+        return side==high and at or at+R*vec(0,0,.105*pull*far*far)
     end
     local steps = {{.05,.112,.150},{.30,.118,.160},{.60,.120,.156},{.92,.126,.154},{1.12,.134,.158},{1.36,.146,.168},{1.60,.158,.180},{1.76,.164,.186}}
     local function ring(t,r,deep)
         local a,b = leg("R",t),leg("L",t)
         local up = norm((leg("R",math.max(0,t-.12))+leg("L",math.max(0,t-.12)))-(leg("R",t+.10)+leg("L",t+.10)))
-        return loop(a,b,up,r,deep,count,.030*math.min(1,t),.8)
+        if pull==0 then return loop(a,b,up,r,r,deep,count,.030*math.min(1,t),.8,0) end
+        up = norm(mix(up,R*vec(0,0,-1),pull))
+        local tight,loose = mix(r,.092,pull),mix(r,.115,pull)
+        return loop(a,b,up,high=="R" and tight or loose,high=="R" and loose or tight,mix(deep,.125,pull),count,.030*math.min(1,t),.8,pull)
     end
     local rings = {}
     for i=#steps,1,-1 do rings[#rings+1] = ring(steps[i][1],steps[i][2],steps[i][3]) end
@@ -394,13 +428,13 @@ function gail.dress(m,actor,p)
     m:rings({ring(last[1]+.04,last[2]*1.018,last[3]*1.018),ring(last[1]-.01,last[2]*1.012,last[3]*1.012)},"d92f3f","cloth",.6,CLOTH,{9,1})
     -- The cardigan, buttoned from the waist to the collar bone.
     local knitted = {
-        hoop(hip+R*vec(0,.012,.004),R,.196,.160), hoop(hip+R*vec(0,.036,.004),R,.190,.156), hoop(waist,C,.158,.130),
+        hoop(hip+R*vec(0,.004,.004),R,.218,.184), hoop(hip+R*vec(0,.040,.004),R,.198,.164), hoop(waist,C,.158,.130),
         hoop(S+C*vec(0,-.190,.036),C,.168,.130), hoop(S+C*vec(0,-.120,.052),C,.176,.128), hoop(S+C*vec(0,-.040,.048),C,.174,.116),
         hoop(S+C*vec(0,.012,.040),C,.164,.100), hoop(S+C*vec(0,.040,.038),C,.110,.080), hoop(S+C*vec(0,.050,.040),C,.070,.064)}
     m:rings(knitted,KNIT,actor.knit,.8,WOOL,{5,3})
-    m:rings({hoop(hip+R*vec(0,-.008,.004),R,.198,.162),hoop(hip+R*vec(0,.016,.004),R,.2005,.1645)},EDGE,actor.knit,.7,WOOL,{8,.4})
+    m:rings({hoop(hip+R*vec(0,-.018,.004),R,.2215,.1875),hoop(hip+R*vec(0,.010,.004),R,.2185,.1845)},EDGE,actor.knit,.7,WOOL,{8,.4})
     m:rings({hoop(S+C*vec(0,.044,.040),C,.078,.071),hoop(S+C*vec(0,.060,.040),C,.066,.060)},"fff1da","cloth",.6,CLOTH,{6,1})
-    local front = {{hip+R*vec(0,.004,.004),R,.1665},{waist,C,.1335},{S+C*vec(0,-.190,.036),C,.1335},{S+C*vec(0,-.120,.052),C,.1315},{S+C*vec(0,-.040,.048),C,.1195},{S+C*vec(0,.026,.040),C,.0935}}
+    local front = {{hip+R*vec(0,-.006,.004),R,.1895},{waist,C,.1335},{S+C*vec(0,-.190,.036),C,.1335},{S+C*vec(0,-.120,.052),C,.1315},{S+C*vec(0,-.040,.048),C,.1195},{S+C*vec(0,.026,.040),C,.0935}}
     local centre = {}
     for i,v in ipairs(front) do centre[i] = v[1]+v[2]*vec(0,0,v[3]) end
     for i=1,#centre-1 do
