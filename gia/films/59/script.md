@@ -1,83 +1,54 @@
 # Inside Job
 
-Night, the dead end of a corridor deep in the agency. A riveted steel door marked EVIDENCE VAULT under a big lit clock that says 11:00. Beside it a keypad with a small screen and a little camera, and under that a slot marked DROP EVIDENCE HERE. Next along the wall is the supply closet, then a cork board, GUS'S CASE, 9 YEARS. At the other end of the corridor is a tall window with the night in it. Marv goes over the keypad with a flashlight like a detective at a crime scene. Gus stands with his back to him and his coat over his arm, keeping a lookout. The film opens on the first word.
+11:00 at the agency. Marv has a flashlight on the keypad of the evidence vault. Gus has his coat over his arm.
 
-**M / hook** Whoever locked up my lotion is right handed, lives alone and had just gooned.
-**G / tell** How can you tell?
-**M / me** It was me. This morning.
+**M / hook** Gus, I quit gooning this morning.
+**G / congrats** Congratulations.
+**M / help** Thanks. Help me break into the evidence vault.
+**G / inside** What's in there?
+**M / lotion** My lotion.
+**G / who** Who locked it up?
+**M / message** I did. I left myself a message.
 
-Gus turns around.
+The little screen fills the picture. This morning, in daylight, Marv wears round reading glasses. We see the brass key and the bottle together inside the vault.
 
-**G / why** Why?
-**M / clear** I had just gooned. I was thinking clearly.
-**G / quit** So you quit.
-**M / hequit** He quit. I didn't.
-**G / code** What's the code?
-**M / talk** No idea. He won't talk. 1 wrong code and he calls Mom.
-**G / try** Try 1 2 3 4.
-**M / insult** Don't insult him.
+**M / spare** I locked the spare key in there too.
 
-Gus takes a big brass key out of his pocket.
-
-**G / key** I've got a key.
-**M / cheat** That's cheating.
-
-Marv takes it out of his fingers and drops it through the slot. Neither of them moves until they hear it land inside the vault. Then, as if this were the professional option, Marv draws his pistol and shoots the keypad once. The bullet falls to the floor, flat as a coin. The screen lights up. It's Marv, this morning, with the sun in the window behind him and his reading glasses on.
+In the corridor Marv shoots the keypad once. Gus is behind him. A flattened bullet falls. The recording continues.
 
 **M / put** Put it away, Marv.
 
-Marv puts it away.
+The picture goes dark. Marv lowers the pistol. Gus takes a moment to appreciate his partner.
 
-**M / hi** Evening, Gus.
-
-Gus is waving back before he knows it.
-
-**G / good** He's good.
-
-The Marv at the keypad and the Marv on the screen answer together.
-
+**G / good** You're good.
 **M / thanks** Thank you.
+**G / code** What's the code?
+**M / clarity** Right after I goon, I get about a minute of perfect clarity.
+**G / andthen** And?
+**M / only** That's the only time I remember the code.
+**G / try** Try 1 2 3 4.
+**M / genius** Gus, I was a genius.
 
-The screen goes dark. Marv lays the pistol in Gus's open hand, muzzle at the floor, like a man who may not be coming back.
+Marv gives Gus the pistol, muzzle down. A glance at the supply closet. Gus works it out.
 
-**M / become** To beat him, I have to become him.
-**G / goon** You'd have to goon.
+**G / goon** So to get your lotion back, you have to goon.
 **M / without** Without lotion.
 
-They both look at the supply closet.
+The closet door shuts. Same framing, 1:00. Gus is asleep on the mop bucket. A mop falls. Marv comes out wearing his round glasses and goes straight to the keypad.
 
-**M / hear** Whatever you hear, don't open this door.
-**G / wasnt** I wasn't going to.
-
-The door shuts. Gus turns his back to it. The same shot, and the clock says 1:00. Gus is sitting on the mop bucket with the pistol in his belt. Behind the door a mop falls over. The door opens and Marv comes out in the reading glasses.
-
-**M / mom** I should call Mom.
-
-He passes the cork board without slowing down and taps 1 photo.
-
-**M / wife** It was the wife.
-
-Gus looks at the photo, then at 9 YEARS. Marv is already typing without looking. 1, 2, 3 and 4 light up, big, and the screen turns green. We stay on Gus.
-
+**M / digits** 1 2 3 4.
 **G / ago** I said that 2 hours ago.
+**M / knew** I knew I'd never try it.
 
-The vault swings open. The key slides out across the floor and stops against Gus's shoe. On a bare steel shelf 1 bottle of lotion stands in its own light. Marv looks at it the way he'd look at somebody else's umbrella.
+Green. The bolts release. The heavy door opens. The brass key skates out to Gus's shoe. The bottle stands alone on its shelf.
 
-**M / imgood** I'm good.
+**G / take** Well? Take your lotion.
+**M / refuse** What for? I just gooned.
 
-He pushes the vault shut and types a new code without looking.
+Marv waves it away and swings the vault shut on the untouched bottle. Click. Gus has the key.
 
-**G / beat** You had him beat.
-**M / imhim** I'm him.
+**G / again** You're quitting again?
+**M / forever** For good.
+**M / rhyme** I only know the code to that door when I don't need my lotion anymore.
 
-He leans down to the keypad and a little red light comes on. We see him exactly as we saw this morning's Marv. Now the window behind him is dark, and Gus is standing there with the key in his hand.
-
-**M / higus** Evening, Gus.
-
-This time Gus doesn't wave.
-
-**M / rhyme** I locked up my lotion and threw away the key. The only man alive who beats me is me.
-
-The red light goes out.
-
-Outside, the pink coupe pulls away from the agency with Neon Drive on the radio. Gus comes out with his coat over his arm, on his way home at last. The brake lights come on and the music stops. The reading glasses sail out of the window. The coupe backs up to the door, no faster than it left. Gus doesn't look up. He just holds out the key.
+Outside, the pink coupe pulls away to Neon Drive. The brake lights come on. The radio cuts out. The reading glasses sail out of the window. The coupe backs up to the agency. Gus holds out the spare key without looking up.

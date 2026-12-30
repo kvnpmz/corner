@@ -4,7 +4,7 @@ local b = require("blocking")
 local T = 2*math.pi
 local mix = {gain=.5}
 
-local screen = {put=true,hi=true}
+local screen = {spare=true,put=true}
 
 --- The voice of the keypad. Narrow, a little boxy and still easy to follow.
 local function speaker(x)
@@ -26,15 +26,11 @@ function mix.levels(e)
     return {db=screen[e.id] and -17.0 or -17.4,pan=pan,fade=.0018}
 end
 
---- Hard walls and a long floor. This morning's Marv says thank you as well, from the wall.
+--- Hard walls and a long floor.
 function mix.reflection(s,e,x)
     local wall = a.filt(x,170,2500)
     for _,v in ipairs{{1390,.34,-37},{2710,-.38,-41},{4630,.22,-46}} do
         s.add("atmosphere",wall,{line=e.id,offset=v[1],pan=v[2],db=v[3]-(screen[e.id] and 4 or 0),fade=.004})
-    end
-    if e.id=="thanks" then
-        local other = speaker(a.resample(x,104,100))
-        s.add("foley",other,{line="thanks",offset=1500,pan=.52,db=-21.5,fade=.004})
     end
 end
 
@@ -73,7 +69,6 @@ function mix.design(s)
         end
     end
 
-
     local out = at("shot.leaves.start")
     s.fx("room",{at=0,["until"]=out,db=-49,seed=5901})
     do
@@ -86,34 +81,12 @@ function mix.design(s)
         s.add("atmosphere",x,{frame=out,db=-50,pan=.1,fade=.06})
     end
 
-
     cloth(1,-40,.35,-.1)
     cloth(27,-38,.3,.05)
     put(metal({{1650,1,60},{2700,.5,80}},.09,.6),47,-39,.15)
-    cloth(at("line.hook.start",60),-40,.3,-.05)
-    cloth(at("line.me.end",-8),-35,.45,.1)
-    beep(at("shot.rule.start"),311,-36,.10)
-    beep(at("shot.rule.start",4),233,-36,.16)
-
-
-    local key = at("line.insult.end")
-    cloth(key+1,-35,.35,-.1)
-    jingle(key+6,-33,-.12)
-    jingle(key+15,-30,-.12,1.06)
-    cloth(at("moment.take",-9),-37,.3,.05)
-    jingle(at("moment.take"),-31,.1,.97)
-    cloth(at("moment.take",3),-36,.28,-.1)
-    local drop = at("moment.drop")
-    do
-        local t = a.clock(.17)
-        put(a.air(random,#t,1500,6400)*(.6+.4*a.sin(T*61*t))*a.exp(-9*t),drop,-31,.05,.006)
-        jingle(drop+1,-35,.05,1.1)
-        local clang = metal({{171,1,4.6},{268,.8,5.4},{417,.75,7},{655,.5,10},{1015,.35,15},{1510,.2,22}},1.25,.5)
-        local far = a.filt(clang,90,2300)
-        for i,v in ipairs{{0,0},{6,-8},{10,-14},{13,-20}} do put(far,at("moment.clunk",v[1]),-23.5+v[2],.05,.002) end
-        hall(far,at("moment.clunk"),-26)
-    end
-
+    cloth(at("line.congrats.start",20),-39,.34,.06)
+    cloth(at("line.message.start"),-41,.30,-.07)
+    jingle(at("shot.contents.start"),-38,.12)
 
     local bang = at("moment.bang")
     s.fx("latch",{at=bang-12,db=-33,pan=-.1,seconds=.12})
@@ -133,8 +106,7 @@ function mix.design(s)
         put(a.sin(T*4120*t)*a.maximum(0,fast)^3*a.exp(-7*t),land+12,-41,.04,.004)
     end
 
-
-    local lit,dark = at("moment.lit"),at("line.thanks.end",3)
+    local lit,dark = at("moment.lit"),at("moment.dark")
     beep(lit,660,-31,.07)
     beep(lit+3,988,-31,.10)
     do
@@ -150,15 +122,12 @@ function mix.design(s)
     end
     cloth(at("line.put.end",2),-34,.32,-.08)
     s.fx("latch",{at=at("line.put.end",9),db=-37,pan=-.08,seconds=.12})
-    cloth(at("shot.good.start"),-36,.3,.1)
-    cloth(at("line.good.start",12),-38,.3,.1)
     beep(dark,494,-34,.05)
     beep(dark+2,330,-35,.08)
 
-
-    local give = at("line.become.start")
+    local give = at("moment.give")
     cloth(give-4,-37,.35,-.1)
-    s.fx("latch",{at=give+20,db=-32,seconds=.12,pan=.05})
+    s.fx("latch",{at=give+20,db=-37,seconds=.12,pan=.05})
     cloth(give+30,-36,.35,.1)
     local shut = at("moment.shut")
     s.fx("latch",{at=shut-25,db=-37,pan=.25,seconds=.12})
@@ -169,8 +138,6 @@ function mix.design(s)
     end
     s.fx("door",{at=shut,db=-25,pan=.22})
     s.fx("latch",{at=shut+2,db=-30,pan=.22,seconds=.14})
-
-
 
     do
         local flap = wood({{172,1,22},{388,.8,34},{790,.45,52},{1560,.2,80}},.26,240,2300)
@@ -194,24 +161,13 @@ function mix.design(s)
         local p = T*a.cumsum(a.interp(t,{0,.4},{182,262}))/a.rate
         put((a.sin(p)+.4*a.sin(2*p+.4)+.15*a.sin(3*p))*(.86+.14*a.sin(T*9*t))*a.sin(math.pi*t/.40)^1.2,at("moment.out"),-41,.24,.01)
     end
-    local tap = at("moment.tap")
-    cloth(tap-9,-37,.25,.05)
-    s.fx("knock",{at=tap,db=-27,pan=.12,seconds=.1,seed=5921})
-    s.fx("knock",{at=tap+4,db=-29,pan=.12,seconds=.1,seed=5922})
-    s.fx("paper",{at=tap+1,db=-39,pan=.12,seconds=.18})
-
-
     local notes = {523.25,587.33,659.26,698.46}
-    local one,four = at("moment.one"),at("moment.four")
-    for i=1,4 do
-        beep(one+(i-1)*b.STEP,notes[i],-25.5)
-        beep(four+(i-1)*b.STEP,notes[5-i],-30)
-        s.fx("click",{at=one+(i-1)*b.STEP,db=-36,pan=.1})
-        s.fx("click",{at=four+(i-1)*b.STEP,db=-39,pan=.1})
+    local one = at("moment.one")
+    for i,t in ipairs(b.TAPS) do
+        beep(one+t,notes[i],-33,.09)
+        s.fx("click",{at=one+t,db=-39,pan=.1})
     end
-    for i,hz in ipairs{784,1046.5,1318.5} do beep(one+4*b.STEP-3+(i-1)*2,hz,-27.5,i==3 and .26 or .10) end
-    beep(four+4*b.STEP+3,261.6,-33,.22)
-
+    for i,hz in ipairs{784,1046.5,1318.5} do beep(one+b.TAPS[4]+5+(i-1)*2,hz,-32,i==3 and .22 or .10) end
 
     local bolt = at("moment.bolt")
     for i=0,4 do put(metal({{740,1,60},{1220,.6,75}},.09,.6),bolt-6+3*i,-36+.6*i,-.2) end
@@ -220,17 +176,17 @@ function mix.design(s)
         local p = T*a.cumsum(a.interp(t,{0,.34},{92,44}))/a.rate
         local thud = a.sin(p)*a.exp(-13*t)+.35*a.air(random,#t,90,900)*a.exp(-30*t)
         local lock = metal({{147,1,13},{236,.8,16},{381,.6,22},{602,.4,30}},.5,.4)
-        put(thud,bolt+6,-28,-.2)
-        put(lock,bolt+6,-31,-.2)
+        put(thud,bolt+6,-32,-.2)
+        put(lock,bolt+6,-34,-.2)
         local swing = a.clock(1.05)
         put(a.air(random,#swing,55,190)*a.sin(math.pi*swing/1.05)^1.2,bolt+8,-33,-.22,.02)
         local close = a.clock(.45)
-        local shutting = at("line.imgood.end",-3)
+        local shutting = at("moment.lock",-15)
         put(a.air(random,#close,55,210)*(close/.45),shutting,-31,-.2,.02)
         put(thud,shutting+15,-24,-.18)
         put(lock,shutting+15,-27.5,-.18)
         hall(thud+.6*a.slice(lock,0,#thud),shutting+15,-30,-.1)
-        for i=0,2 do put(metal({{700,1,60},{1160,.6,75}},.09,.6),shutting+20+3*i,-38,-.2) end
+        for i=0,2 do put(metal({{700,1,60},{1160,.6,75}},.09,.6),shutting+17+2*i,-35,-.2) end
     end
 
     local slide = at("moment.slide")
@@ -243,16 +199,10 @@ function mix.design(s)
             s.add("foley",metal({{2130*k,1,58},{3480*k,.8,70},{5210*k,.45,90}},.09,.12),{offset=math.floor((slide+g)*1600+.5),db=-34-.7*i,pan=-.15+.03*i,fade=.001})
         end
         jingle(slide,-34,-.1,1.05)
-        jingle(slide+16,-31,.05,1.12)
+        jingle(slide+21,-31,.05,1.12)
         put(wood({{190,1,48},{330,.5,62}},.1,200,1500),slide+16,-29,.06)
     end
-    jingle(at("shot.beat.start",1),-37,.1,1.02)
-
-
-    beep(at("shot.last.start",1),880,-34,.07)
-    jingle(at("word.rhyme.threw",11),-34,.2,1.04)
-    beep(at("line.rhyme.end",2),440,-36,.06)
-
+    jingle(at("shot.again.start",6),-38,.1,1.02)
 
     local brake,fling,back = at("moment.brake"),at("moment.fling"),at("moment.back")
     s.radio("music/neon_drive.wav",{at=out,["until"]=brake,db=-21,heard="full",under=1,pan=0,fade=.004,
@@ -300,11 +250,10 @@ function mix.design(s)
     jingle(back+9,-31,-.05,1.04)
     jingle(back+16,-35,.02,1.08)
 
-
     local stream = rng(5933)
     for _,step in ipairs(s.contacts({"M","G"})) do
         if not (step.actor=="M" and step.frame>=out) then
-            local far = step.frame>=at("shot.hear.start") and step.frame<at("shot.mom.start") and -3 or 0
+            local far = step.frame>=at("shot.shut.start") and step.frame<at("shot.out.start") and -3 or 0
             s.add("foley",s.shoe(stream,step.actor),{offset=math.floor(step.frame*s.spf+.5),db=(step.actor=="M" and -34 or -35)+far,pan=step.actor=="M" and .1 or -.1})
         end
     end

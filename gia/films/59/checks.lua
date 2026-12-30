@@ -5,21 +5,20 @@ local prop = require("things")
 
 local checks = {
     cast = {M="shirt",G="shirt"},
-    principal = {last="M",cheat="M"},
     hidden = {
-        probe="He studies the keypad in profile and only turns to us at the end.",
-        rule="Only the little screen is in the shot.",
-        slot="Only his hand and the key are in the shot.",
-        listen="We look out through the slot. The mask leaves a narrow strip for both faces.",
+        probe="The first flashlight shot is a profile.",
+        play="Only the keypad and its screen.",
+        contents="The pin and sealed bottle fill the frame.",
         aim="He aims in profile, with the keypad on the right.",
         lower="He lowers the pistol in profile, with the keypad on the right.",
         coin="Only the bullet is in the shot.",
-        become="They face each other in profile over the pistol.",
-        hear="Both men are small in the locked shot of the closet.",
+        give="They face each other in profile over the pistol.",
+        shut="Both men are small in the locked shot of the closet.",
         wait="Gus has his eyes shut and Marv is small in the doorway.",
         type="His hand is on the buttons and his face is out of the shot.",
+        unlock="The key drops off the pin.",
         slide="Only the key and his shoes are in the shot.",
-        next="His hand is on the buttons and his face is out of the shot.",
+        bottle="An insert of the untouched bottle on its shelf.",
         leaves="He walks out in profile with his eyes on the ground.",
         fling="Marv looks up the street in profile.",
         returns="He is in profile and doesn't look up."
@@ -55,33 +54,74 @@ function checks.check(play)
         lines[e.id] = e
     end
     assert(play.events[#play.events].id=="rhyme","the rhyme is the last thing spoken")
-    assert(lines.put.speaker=="M" and lines.higus.text==lines.hi.text,"both messages greet Gus with the same words")
+    assert(lines.spare.speaker=="M" and lines.put.speaker=="M" and lines.message.text:find("myself"),"Marv makes his own message")
+    assert(lines.rhyme.speaker=="M" and lines.rhyme.text:match("door when I don't need my lotion anymore%.$"),"Marv rhymes door with anymore")
+    assert(lines.refuse.text=="What for? I just gooned.","Keep the refusal intact")
     assert(play.N>=1500 and play.N<=1800,"50 to 60 seconds, not "..play.N/30)
 end
 
---- The 2 messages are the same picture of the same man. Only the light and Gus are new.
-function checks.test_messages_match(play)
-    local first,last = b.at("line.hi.start")+8,b.at("line.higus.start")+8
-    local e1,a1,v1 = play.lens(first)
+--- One playback, in the same light and frame on both sides of the failed shot.
+function checks.test_recording(play)
+    local start,stop = b.at("line.spare.start"),b.at("line.put.end")
+    local e1,a1,v1 = play.lens(start)
     local worst = 0
-    for _,f in ipairs{b.at("shot.morning1.start"),b.at("line.put.start")+10,last,b.at("line.rhyme.end")} do
+    for _,f in ipairs{start,start+12,stop-14,stop-1} do
         local e,a,v = play.lens(f)
-        assert(length(e-e1)<1e-6 and length(a-a1)<1e-6 and abs(v-v1)<1e-6,"the same lens at "..f)
-        local p,q = play.pose("M",first),play.pose("M",f)
+        assert(play.shot(f).set=="morning" and length(e-e1)<1e-6 and length(a-a1)<1e-6 and v==v1,"match the playback framing at "..f)
         for _,joint in ipairs{"head","neck01"} do
-            local x1,y1 = framed(play,first,p.P[joint])
-            local x2,y2 = framed(play,f,q.P[joint])
-            worst = math.max(worst,abs(x1-x2),abs(y1-y2))
+            local x,y = framed(play,start,play.pose("M",start).P[joint])
+            local u,w = framed(play,f,play.pose("M",f).P[joint])
+            worst = math.max(worst,abs(u-x),abs(w-y))
         end
     end
-    assert(worst<.045,string.format("his face is %.1f%% of the picture away from this morning",100*worst))
-    return string.format("PASS 1 lens for both messages, his face within %.1f%% of the picture",100*worst)
+    assert(worst<.045,"his face moves between messages")
+    assert(start<b.at("moment.bang") and b.at("moment.land")<b.at("line.put.start"),"the warning must anticipate the shot")
+    for f=0,play.N-1 do
+        local s = b.screen(f).screen
+        if f>=b.at("moment.lit") and f<b.at("moment.dark") then
+            assert(s:sub(1,4)=="tiny","keep playback active at "..f)
+        else
+            assert(s:sub(1,4)~="tiny","no second message at "..f)
+        end
+    end
+    assert(b.screen(b.at("line.thanks.start")).screen=="blank","leave the screen dark for the reply")
+    return string.format("PASS 1 recording, his face within %.1f%% of its start, off before the compliment",100*worst)
+end
+
+--- Keep the cause, the catch and the resolution in spoken order.
+function checks.test_story(play)
+    local cues = {
+        {"M","hook","I quit gooning this morning"},{"M","help","break into the evidence vault"},
+        {"M","lotion","My lotion"},{"G","who","Who locked it up"},{"M","message","I did. I left myself a message"},
+        {"M","spare","I locked the spare key in there too"},{"M","put","Put it away, Marv"},
+        {"G","good","You're good"},{"M","thanks","Thank you"},{"G","code","the code"},
+        {"M","clarity","Right after I goon, I get about a minute of perfect clarity"},
+        {"M","only","the only time I remember the code"},{"G","try","Try 1 2 3 4"},
+        {"M","genius","I was a genius"},{"G","goon","to get your lotion back, you have to goon"},
+        {"M","without","Without lotion"},{"M","digits","1 2 3 4"},{"G","ago","I said that 2 hours ago"},
+        {"M","knew","I knew I'd never try it"},{"G","take","Take your lotion"},
+        {"M","refuse","What for? I just gooned."},{"G","again","You're quitting again?"},
+        {"M","forever","For good."},{"M","rhyme","door when I don't need my lotion anymore."}
+    }
+    local i = 1
+    for _,line in ipairs(play.events) do
+        local cue = cues[i]
+        if cue and line.id==cue[2] then
+            assert(line.speaker==cue[1] and line.text:find(cue[3],1,true),"the premise needs "..cue[3])
+            i=i+1
+        end
+    end
+    assert(i==#cues+1,"missing spoken beat "..i)
+    assert(b.at("line.rhyme.start")-b.at("line.forever.end")>=10,"leave a beat after for good")
+    assert(b.at("word.rhyme.when")-b.at("word.rhyme.door")>=15,"let door land")
+    assert(play.N-b.at("line.rhyme.end")>=150,"leave 5 seconds for the reversal")
+    return "PASS "..#cues.." story cues in order, the last word belongs to Marv"
 end
 
 --- The reading glasses belong to the man who can think.
 function checks.test_glasses(play)
     local set = require("set")
-    local clear = {morning1=true,morning2=true,wait=true,mom=true,wife=true,nine=true,type=true,ago=true,slide=true,vault=true,beat=true,next=true,imhim=true,last=true}
+    local clear = {morning=true,put=true,wait=true,out=true,type=true,ago=true,knew=true,unlock=true,slide=true,bottle=true,vault=true,again=true,last=true}
     local on = 0
     for f=0,play.N-1 do
         local id = play.shot(f).id
@@ -120,74 +160,135 @@ function checks.test_line_of_fire(play)
     return string.format("PASS barrel over %d frames, nobody within %.0f mm of its line, the shot %.0f mm from the middle of the keypad",count,1000*near,1000*miss)
 end
 
---- The key stands beside Marv's head when he says he threw it away.
-function checks.test_key_behind_marv(play)
-    local first,last = b.at("word.rhyme.threw")+13,b.at("line.rhyme.end")
-    local tall,edge = 9,1
-    for f=first,last,3 do
-        local o,R = b.key(f)
-        local _,top = framed(play,f,o+R*vec(.142,0,0))
-        local x,low = framed(play,f,o-R*vec(.035,0,0))
-        local head = framed(play,f,play.pose("M",f).P.head)
-        tall = math.min(tall,low-top)
-        edge = math.min(edge,x,1-x,top)
-        assert(x-head>.25,string.format("the key is only %.0f%% of the picture from the middle of his head at %d",100*(x-head),f))
+--- The same bottle in the morning, at the invitation, through the refusal and locked inside again.
+function checks.test_bottle(play)
+    local start,offer,answer,close = b.at("shot.bottle.start"),b.at("word.take.take"),b.at("line.refuse.start"),b.at("moment.lock")
+    assert(offer-start>=30 and answer-start>=65,"let us expect him to take the bottle")
+    assert(b.at("shot.again.start")-close>=6 and close-b.at("line.refuse.end")>=14,"give the latch a beat")
+    local small = 1
+    for f=start,b.at("shot.again.start")-1 do
+        local angle = b.vault(f)
+        if f<=b.at("line.refuse.end") then assert(angle>=79,"the door starts shutting during the answer at "..f) end
+        if f>=close then assert(angle==0,"the vault must be shut at "..f) end
+        local x,y = framed(play,f,b.BOTTLE)
+        local _,top = framed(play,f,b.BOTTLE+vec(0,.097,0))
+        local _,base = framed(play,f,b.BOTTLE-vec(0,.088,0))
+        assert(x>.2 and x<.8 and y>.3 and y<.73,"keep the label clear at "..f)
+        small = math.min(small,base-top)
+        if f>=answer and f<close then
+            local p = play.pose("M",f)
+            for _,side in ipairs{"R","L"} do assert(length(d.grip(p,side)-b.BOTTLE)>.20,"he must leave the lotion behind") end
+        end
     end
-    assert(tall>.10,string.format("the key is only %.0f%% of the picture tall",100*tall))
-    assert(edge>.06,"the key comes too near the edge")
-    assert(last-first>=45,"leave the key up for a second and a half, not "..(last-first).." frames")
-    return string.format("PASS the key is up beside his head for %d frames, %.0f%% of the picture tall",last-first,100*tall)
+    assert(small>.235,"the bottle is too small")
+    local e,a,v = play.lens(answer)
+    local e2,a2,v2 = play.lens(close)
+    assert(length(e2-e)<1e-6 and length(a2-a)<1e-6 and v==v2,"hold the lens through the click")
+    return string.format("PASS %d frames of the bottle before the answer, at least %.0f%% tall, sealed behind the door",answer-start,small*100)
 end
 
 --- 11 and 1 are the same still picture, and nobody can mix them up.
 function checks.test_clock(play)
-    local e1,a1,v1 = play.lens(b.at("shot.hear.start"))
+    local e1,a1,v1 = play.lens(b.at("shot.shut.start"))
     local e2,a2,v2 = play.lens(b.at("shot.wait.start"))
     assert(length(e1-e2)<1e-6 and length(a1-a2)<1e-6 and v1==v2,"1 locked shot on both sides of the cut")
     for f=0,play.N-1 do
-        local want = f<b.at("shot.wait.start") and "eleven" or f<b.at("shot.next.start") and "one" or "onefour"
+        local want = f<b.at("shot.wait.start") and "eleven" or "one"
         assert(b.clock(f)==want,"the clock is wrong at "..f)
     end
-    local before,after = b.at("shot.wait.start")-b.at("shot.hear.start"),b.at("shot.mom.start")-b.at("shot.wait.start")
+    local before,after = b.at("shot.wait.start")-b.at("shot.shut.start"),b.at("shot.out.start")-b.at("shot.wait.start")
     assert(after>=30,"let 1:00 stand for a second")
     return string.format("PASS 11:00 for %d frames, 1:00 for %d, 1 lens",before,after)
 end
 
---- His finger is on the right button each time, 1 2 3 4 and then 4 3 2 1.
+--- The digits he dismissed are the only digits entered. His finger and the screen agree with his voice.
 function checks.test_code(play)
-    local far = 0
-    for name,word in pairs{["moment.one"]="1234",["moment.four"]="4321"} do
-        for i=1,4 do
-            local f = b.at(name)+(i-1)*b.STEP+1
-            local _,_,count,down = b.typing(f)
-            assert(count==i and down==word:sub(i,i),"button "..word:sub(i,i).." at "..f)
-            local tip = d.grip(play.pose("M",f),"R",{2})
-            local q = hall.PAD+prop.button(down)+vec(0,0,.012)
-            local miss = length(vec(tip[1]-q[1],tip[2]-q[2],0))
-            assert(miss<.022,string.format("his finger is %.0f mm from %s at %d",1000*miss,down,f))
-            far = math.max(far,miss)
-        end
+    local far,count = 0,0
+    local spoken = {0,15,25,35}
+    for i=1,4 do
+        local f = b.at("moment.one")+b.TAPS[i]+1
+        local _,_,n,down = b.typing(f)
+        assert(n==i and down==tostring(i) and b.screen(f).screen=="good"..i,"button "..i.." at "..f)
+        assert(abs(f-1-b.at("line.digits.start")-spoken[i])<=4,"the sound and the finger part company at "..f)
+        local tip = d.grip(play.pose("M",f),"R",{2})
+        local q = hall.PAD+prop.button(down)+vec(0,0,.012)
+        local miss = length(vec(tip[1]-q[1],tip[2]-q[2],0))
+        assert(miss<.022,string.format("his finger is %.0f mm from %s at %d",1000*miss,down,f))
+        far = math.max(far,miss)
     end
-    return string.format("PASS 8 buttons, his finger within %.0f mm of the middle of each",1000*far)
+    local last
+    for f=0,play.N-1 do
+        local s = b.screen(f)
+        if s.lit and not last then count=count+1 end
+        last=s.lit
+        if f>=b.at("line.digits.end") and f<b.at("moment.lock") then assert(s.green,"lost the green light at "..f) end
+        if f>=b.at("moment.lock") then assert(s.screen=="shut","leave it locked at "..f) end
+    end
+    assert(count==4,"one code only")
+    return string.format("PASS 4 buttons once, his finger within %.0f mm of the middle of each",1000*far)
 end
 
---- The key goes from Gus to Marv to the slot, comes back along the floor and never jumps inside a shot.
+--- The pin is visible beside the bottle in both views and the key drops free of the same hole.
+function checks.test_pin(play)
+    local first,last = b.at("shot.contents.start"),b.at("moment.drop")-5
+    local a = b.key(first)
+    assert(length(a-b.key(last))<.001 and b.pin(last)==1 and b.pin(last+7)==0,"release the same key")
+    for _,f in ipairs{first,last} do
+        local k,R = b.key(f)
+        local x,y = framed(play,f,k)
+        local _,z = framed(play,f,k+R*vec(.15,0,0))
+        local bottle,label = framed(play,f,b.BOTTLE)
+        assert(x>.1 and bottle<.85 and bottle-x>.34 and y>.20 and z-y>.17 and label<.64,"give both objects room")
+    end
+    assert(b.at("shot.aim.start")-first>=26,"hold the evidence together")
+    return "PASS same pin beside the bottle, release on unlock"
+end
+
+--- The key falls and slides to the shoe, then stays with Gus.
 function checks.test_key(play)
     local seen,last,shot,fastest = {},nil,nil,0
+    local shoe = b.at("moment.slide")+21
     for f=0,play.N-1 do
-        local o,_,who = b.key(f)
+        local o,R,who = b.key(f)
         local now = play.shot(f).id
         if o and who~=seen[#seen] then seen[#seen+1] = who end
-        if o and last and shot==now and who~="gone" then
+        if o and last and shot==now then
             local step = length(o-last)
             assert(step<.17,string.format("the key jumps %.0f mm at %d",1000*step,f))
             fastest = math.max(fastest,step)
         end
+        if now=="slide" and f>=b.at("moment.slide")-2 then
+            for _,x in ipairs{-.03,.145} do
+                local u,v = framed(play,f,o+R*vec(x,0,0))
+                assert(u>.02 and u<.98 and v>.02 and v<.98,string.format("key leaves the frame at %d (%.2f, %.2f)",f,u,v))
+            end
+        end
+        if f>=shoe and now=="slide" then assert(length(o-b.shoe(f))<.0001,"keep the key against the toe") end
         last,shot = o,now
     end
     local way = table.concat(seen," ")
-    assert(way=="G both M fall gone floor G","the key went "..way)
+    assert(way=="Marv pin fall floor Gus","the key went "..way)
+    assert(b.at("shot.bottle.start")-shoe>=6,"let it settle against the shoe")
     return string.format("PASS the key went %s, fastest move %.0f mm a frame",way,1000*fastest)
+end
+
+--- Gus has it in the question and holds it out at the curb for long enough to read.
+function checks.test_key_in_hand(play)
+    local count = 0
+    for _,range in ipairs{{b.at("shot.again.start")+12,b.at("shot.last.start")},{b.at("moment.back")+15,play.N}} do
+        for f=range[1],range[2]-1 do
+            local o,R,owner = b.key(f)
+            local x,y = framed(play,f,o)
+            local u,v = framed(play,f,o+R*vec(.15,0,0))
+            local size = math.sqrt(((u-x)*.5625)^2+(v-y)^2)
+            assert(owner=="Gus" and size>.082 and math.min(x,y,u,v,1-x,1-y,1-u,1-v)>.05,"show the key in Gus's hand at "..f)
+            local miss=length(d.grip(play.pose("G",f),"R",{1,2})-o)
+            assert(miss<.046,string.format("Gus is %.0f mm from the key at %d",miss*1000,f))
+            count=count+1
+        end
+    end
+    assert(play.N-b.at("moment.back")-15>=45,"leave the key up for a second and a half")
+    return "PASS Gus shows the key for "..count.." frames across both shots"
 end
 
 --- The coupe comes back no faster than it left and stops where it started.

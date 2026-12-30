@@ -1,4 +1,4 @@
---- Everything the 2 men handle, plus the keypad, the clock and Gus's board.
+--- Everything the 2 men handle, plus the keypad and the clock.
 local d = require("house.drawing")
 local prop = {}
 local sides = {-1,1}
@@ -28,14 +28,10 @@ end
 function prop.maps(maps)
     local p = d.sign("EVIDENCE VAULT",1100,196,"16202f","ffe9b8","c08f45")
     maps.vault = p:grain(3)
-    p = d.page(620,170,"d8a63e")
-    p:rectangle({8,8,611,161},nil,"3a2a16",6)
-    p:fit("DROP EVIDENCE HERE",{26,26,594,144},"21170f")
-    maps.drop = p:grain(4)
     p = d.sign("SUPPLIES",560,150,"efe3c4","2a2220","7b5a35")
     maps.supplies = p:grain(5)
 
-    for _,v in ipairs{{"eleven","11:00"},{"one","1:00"},{"onefour","1:04"}} do
+    for _,v in ipairs{{"eleven","11:00"},{"one","1:00"}} do
         p = d.page(640,250,"120d12")
         for i=0,3 do p:text("8",112+(i>1 and 62 or 0)+118*i,126,"2a1a16",196) end
         p:text(v[2],320,126,"ffb347",206)
@@ -52,7 +48,6 @@ function prop.maps(maps)
     end
     for i=1,4 do
         maps["good"..i] = digits(("1234"):sub(1,i),"10202b","ffcf5a"):grain(8,.015)
-        maps["next"..i] = digits(("4321"):sub(1,i),"10202b","ffcf5a"):grain(8,.015)
     end
     p = digits("1234","0f7a45","e9ffe0")
     maps.right = p:grain(8,.015)
@@ -60,10 +55,7 @@ function prop.maps(maps)
     padlock(p,206,214,1.30,"e9ffe0","0f7a45",true)
     maps.open = p:grain(9,.02)
     p = d.page(480,352,"10202b")
-    padlock(p,112,196,.92,"6fa6bf","10202b",false)
-    p:fit("1 WRONG CODE",{212,54,464,122},"ffcf5a")
-    p:fit("I CALL",{212,134,464,206},"f2f0e4")
-    p:fit("MOM",{212,212,464,312},"ff6a4d")
+    padlock(p,240,204,1.25,"8fc3d4","10202b",false)
     maps.shut = p:grain(9,.02)
     p = d.page(480,352,"0c1118")
     maps.blank = p:grain(9,.02)
@@ -73,41 +65,6 @@ function prop.maps(maps)
     p:fit("VAULT",{38,156,582,272},"ffe9b8")
     maps.vaultplate = p:grain(3)
 
-    p = d.page(560,190,"fff2cf")
-    p:rectangle({7,7,553,183},nil,"b0392c",7)
-    p:fit("GUS'S CASE",{30,18,530,104},"23252e")
-    p:fit("9 YEARS",{76,104,484,176},"b3271e")
-    maps.case = p:grain(10)
-
-    local faces = {
-        wife={"d98f7a","5b2230","f1c6a2","8a2f3a"}, butler={"7fa2b8","20232c","e7b98f","2b2f3d"},
-        gardener={"9db37c","8a5a2c","c98f62","4f6a35"}, ship={"8fb3c4","20232c","e7b98f","2b2f3d"}
-    }
-    for name,c in pairs(faces) do
-        p = d.page(200,250,"fbf6e8")
-        p:rectangle({14,14,186,196},c[1])
-        if name=="ship" then
-            p:rectangle({14,128,186,196},"3e6d86")
-            p:polygon({{36,124},{168,124},{150,160},{54,160}},"f4efe2")
-            p:rectangle({74,92,132,124},"f4efe2")
-            p:rectangle({92,58,110,92},"b3271e")
-        else
-            p:ellipse({52,150,148,260},c[4])
-            p:rectangle({14,197,186,250},"fbf6e8")
-            p:ellipse({58,38,142,150},c[2])
-            p:ellipse({68,56,132,142},c[3])
-            for _,s in ipairs(sides) do p:ellipse({100+s*17-5,92,100+s*17+5,101},"1c1517") end
-            p:line({86,122,114,122},"7a2a2a",5)
-            if name=="wife" then
-                p:rectangle({54,86,70,160},c[2])
-                p:rectangle({130,86,146,160},c[2])
-                for i=-3,3 do p:ellipse({100+i*11-5,158-math.abs(i)*3,100+i*11+5,168-math.abs(i)*3},"fffdf4") end
-            elseif name=="butler" then p:polygon({{84,168},{116,186},{116,168},{84,186}},"b3271e")
-            else p:rectangle({46,36,154,62},"c9a24f") end
-        end
-        p:line({40,222,160,222},"9a9488",6)
-        maps["suspect_"..name] = p:grain(11,.02)
-    end
     p = d.page(420,138,"fff5d9")
     p:text("LOTION",210,71,"114854",99)
     maps.lotion = p:grain(3,.02)
@@ -341,44 +298,6 @@ function prop.keypad(m,s)
     end
     m:ball({-.066,prop.LENS[2],dd+.004},.0105,s.red and "ff3022" or "4a1a1c","grain",10,.5,s.red and -1 or 62)
     m:ball({.066,prop.LENS[2],dd+.004},.0105,s.green and "3dff8a" or "17402c","grain",10,.5,s.green and -1 or 62)
-end
-
---- The brass slot under the keypad.
-prop.MOUTH = vec(0,-.052,.030)
-function prop.slot(m)
-    m:part("slot",function()
-        m:box({0,.030,.010},{.440,.130,.020},"6b4a1c","metal",2,62)
-        m:hang("drop",.420,.114,{0,.030,.0206},false,62)
-        m:box({0,-.075,.012},{.440,.085,.024},brass,"metal",2,62)
-        m:box({0,-.075,.0246},{.330,.040,.002},"0b0a0d","grain",2,62)
-        m:box({0,-.050,.032},{.350,.012,.018},honey,"metal",2,62)
-        for _,s in ipairs(sides) do m:ball({s*.198,-.075,.026},.0085,honey,"metal",7,.5,62) end
-    end)
-end
-
---- Gus's board, one unsolved case and a lot of string.
-prop.BOARD = {w=.60,h=.92}
-prop.WIFE = vec(-.105,-.045,.036)
-function prop.board(m)
-    m:part("board",function()
-        local w,h = prop.BOARD.w,prop.BOARD.h
-        m:box({0,0,.014},{w+.05,h+.05,.028},"5a3a22","elm",2,62)
-        m:box({0,0,.024},{w,h,.018},"c08d56","plaster",3,62)
-        m:hang("case",.520,.176,{0,.330,.0345},false,62)
-        local pins = {}
-        for _,v in ipairs{{"wife",-.105,-.045,-4},{"butler",.150,.075,5},{"gardener",.155,-.265,-6},{"ship",-.130,-.320,7}} do
-            m:at({v[2],v[3],.0350},rz(v[4]),function()
-                m:box({0,0,-.001},{.186,.232,.002},"d8cfb8","grain",2,62)
-                m:hang("suspect_"..v[1],.182,.228,{0,0,.0004},false,62)
-            end)
-            pins[#pins+1] = {v[2],v[3]+.100,.047}
-        end
-        for _,q in ipairs(pins) do m:ball(q,.0095,"d23a2b","grain",8,.5,62) end
-        for _,v in ipairs{{1,2},{2,3},{3,4},{4,1},{2,4}} do
-            local a,b = vec(pins[v[1]]),vec(pins[v[2]])
-            m:tube({a,(a+b)/2+vec(0,-.012,.002),b},.0022,"c22f26","grain",5,.5,62)
-        end
-    end)
 end
 
 return prop

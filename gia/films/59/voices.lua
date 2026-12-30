@@ -1,177 +1,174 @@
 return {
     lines={
         hook={
-            at=1, direction="A detective giving a profile at a crime scene. Flat, sure of every item.",
-            reads={
-                "Whoever locked up my lotion is right handed, lives alone and had just gooned.",
-                "Whoever locked up my lotion is right handed, lives alone, and had just gooned.",
-                "Whoever locked up my lotion, is right handed, lives alone and had just gooned.",
-                {tag="hook-b",delivery="Whoever locked up my lotion is right handed, lives alone, and had just gooned."},
-                {tag="hook-c",delivery="Whoever locked up my lotion is right handed, lives alone and had just gooned."}
-            },
-            pick=1, why="Heard word for word. The commas land like items on a list."
+            at=1, direction="Reports a personal milestone as a fact.",
+            reads={"Gus. I quit gooning this morning.",
+                "Gus, I quit gooning this morning."},
+            pick=1, why="The comma keeps Gus distinct and gooning comes through."
         },
-        tell={
-            gap=3, direction="Not turning around. Polite interest at most.",
-            reads={"How can you tell?","How can you tell.","\"How can you tell?\""},
-            pick=0, why="Flat and polite. He doesn't need to know."
+        congrats={
+            gap=4, direction="Courteous. About to go home.",
+            reads={"Congratulations.",
+                "Congratulations."},
+            pick=0, why="Both have the same unhurried length. Give Gus the full beat."
         },
-        me={
-            gap=5, direction="The simplest fact in the world.",
-            reads={"It was me. This morning.","It was me... this morning.","It was me, this morning.",
-                {tag="me-b",delivery="It was me. This morning."}},
-            pick=0, why="The stop after me lets the fact sit there."
+        help={
+            gap=4, direction="The second sentence is the real reason he called him over.",
+            reads={"Thanks. Help me break into the evidence vault.",
+                "Thanks, help me break into the evidence vault."},
+            pick=0, why="Thanks lands separately and the longer ending leaves time for vault."
         },
-        why={
-            gap=10, direction="Flat. Wants the shortest answer there is.",
-            reads={"Why?","Why.","\"Why?\""},
-            pick=0, why="One flat word."
+        inside={
+            gap=3, direction="Wants to know what he is staying for.",
+            reads={"What's in there?",
+                "What's in there."},
+            pick=0, why="A clean short question before the reveal."
         },
-        clear={
-            gap=4, direction="Respect for the state he was in.",
-            reads={"I had just gooned. I was thinking clearly.","I had just gooned... I was thinking clearly.",
-                {tag="clear-b",delivery="I had just gooned. I was thinking clearly."},
-                "I had just gooned, I was thinking clearly."},
-            pick=0, why="The d in had just is clear and he sounds sure."
+        lotion={
+            gap=7, direction="An entirely legitimate item of evidence.",
+            reads={"My lotion.",
+                "My lotion."},
+            pick=0, why="Both give the word the same short, plain reading."
         },
-        quit={
-            gap=5, direction="Working it out for him.",
-            reads={"So you quit.","So, you quit.",{tag="quit-b",delivery="So you quit."}},
-            pick=0, why="No drama at the end."
+        who={
+            gap=10, direction="One practical question.",
+            reads={"Who locked it up?",
+                "Who locked it up."},
+            pick=0, why="The brighter question separates this from his first one."
         },
-        hequit={
-            gap=4, direction="A correction. 2 different men.",
-            reads={"He quit. I didn't.","He quit... I didn't.",{tag="hequit-b",delivery="He quit. I didn't."},"He quit, I didn't."},
-            pick=3, why="He quit is heard right and the 2 men stay apart."
+        message={
+            gap=4, direction="Proud of his foresight.",
+            reads={"I did. I left myself a message.",
+                "I did, I left myself a message."},
+            pick=0, why="I did comes to a stop before the explanation."
+        },
+        spare={
+            gap=13, direction="Morning Marv, pleased he thought of everything.",
+            reads={"I locked the spare key in there too.",
+                "I locked the spare key in there, too."},
+            pick=0, why="The slight space before too lets us look at the key."
+        },
+        put={
+            gap=56, direction="This morning's Marv, through a small speaker. Knows exactly what he'd do.",
+            reads={"Put it away, Marv.","Put it away. Marv.","Put it away Marv.",{tag="put-b",delivery="Put it away, Marv."}},
+            pick=0, why="Calm. He knew exactly where this would go."
+        },
+        good={
+            gap=17, direction="Genuine professional respect.",
+            reads={"You're good.",
+                "You're good.",
+                "You're good...", "You're good!"},
+            pick=2, why="Lower peak than the first and a little more time for the nod."
+        },
+        thanks={
+            gap=5, direction="Accepts the compliment. It was for him.",
+            reads={"Thank you.","Thank you...",{tag="thanks-b",delivery="Thank you."},"\"Thank you.\""},
+            pick=0, why="He takes the compliment in two low notes and moves on."
         },
         code={
             gap=7, direction="On his way home.",
             reads={"What's the code?","What's the code.",{tag="code-b",delivery="What's the code?"}},
             pick=0, why="Practical. He wants to go home."
         },
-        talk={
-            gap=4, direction="He has questioned the man for hours and respects him for it.",
-            reads={
-                "No idea. He won't talk. One wrong code and he calls Mom.",
-                "No idea, he won't talk. One wrong code and he calls Mom.",
-                "No idea. He won't talk. One wrong code, and he calls Mom.",
-                {tag="talk-b",delivery="No idea. He won't talk. One wrong code and he calls Mom."}
-            },
-            pick=1, why="Keeps moving and still lands on Mom."
+        clarity={
+            gap=7, direction="A precise observation. Let the time and clarity register.",
+            reads={"Right after I goon, I get about a minute of perfect clarity.",
+                "Right after I goon. I get about a minute of perfect clarity.",
+                "Right after I goon I get about a minute of perfect clarity."},
+            pick=1, why="The extra space after goon lets the condition register."
+        },
+        andthen={
+            gap=5, direction="Wants the relevant part.",
+            reads={"And?",
+                "And.",
+                "And...", "And?"},
+            pick=1, why="Shortest interruption with the least pitch movement."
+        },
+        only={
+            gap=6, direction="Stress only, as if that settles it.",
+            reads={"That's the only time I remember the code.",
+                "That's the only time, I remember the code.",
+                "That's the only time I remember the code."},
+            pick=0, why="Keeps the article before code and puts only up front."
         },
         try={
-            gap=5, direction="The first thing anybody would try.",
+            gap=6, direction="The first thing anybody would try.",
             reads={"Try one two three four.","Try, one two three four.",{tag="try-b",delivery="Try one two three four."}},
             pick=0, why="2 seconds, with 4 clear numbers."
         },
-        insult={
-            gap=5, direction="Quietly offended on the man's behalf.",
-            reads={"Don't insult him.","Don't... insult him.",{tag="insult-b",delivery="Don't insult him."}},
-            pick=0, why="Quiet and short."
-        },
-        key={
-            gap=12, direction="He could have said so earlier. Nobody asked.",
-            reads={"I've got a key.","I've got... a key.",{tag="key-b",delivery="I've got a key."}},
-            pick=0, why="No pride in it."
-        },
-        cheat={
-            gap=3, direction="A man with standards.",
-            reads={"That's cheating.","That's... cheating.",{tag="cheat-b",delivery="That's cheating."}},
-            pick=0, why="Quick, like a rule everybody knows."
-        },
-        put={
-            gap=84, direction="This morning's Marv, through a small speaker. Knows exactly what he'd do.",
-            reads={"Put it away, Marv.","Put it away. Marv.","Put it away Marv.",{tag="put-b",delivery="Put it away, Marv."}},
-            pick=0, why="Calm. He knew exactly where this would go."
-        },
-        hi={
-            gap=14, direction="The same man, friendlier.",
-            reads={{tag="eve-0",delivery="Evening, Gus."},{tag="eve-1",delivery="Evening Gus."},{tag="eve-2",delivery="Evening, Gus..."},{tag="eve-3",delivery="Evening, Gus!"}},
-            pick=0, why="Friendly and heard right."
-        },
-        good={
-            gap=14, direction="Professional admiration.",
-            reads={"He's good.","He's... good.",{tag="good-b",delivery="He's good."}},
-            pick=0, why="Dry admiration."
-        },
-        thanks={
-            gap=4, direction="Accepts the compliment. It was for him.",
-            reads={"Thank you.","Thank you...",{tag="thanks-b",delivery="Thank you."},"\"Thank you.\""},
-            pick=1, why="Long enough to hear 2 of him."
-        },
-        become={
-            gap=12, direction="Grave. A man going under cover.",
-            reads={"To beat him, I have to become him.","To beat him... I have to become him.",
-                {tag="become-b",delivery="To beat him, I have to become him."},"To beat him I have to become him."},
-            pick=0, why="Grave, and every word is clear in the mix. The flatter last reading can be heard as be coming."
+        genius={
+            gap=5, direction="A quiet correction, proud of his earlier self.",
+            reads={"Gus, I was a genius.",
+                "Gus. I was a genius."},
+            pick=1, why="A brief stop after Gus, then a low level correction."
         },
         goon={
-            gap=5, direction="States the procedure.",
-            reads={"You'd have to goon.","You'd have to... goon.",{tag="goon-b",delivery="You'd have to goon."}},
-            pick=0, why="States it like a form to fill in."
+            gap=21, direction="Connect the two halves of the problem, then let him finish.",
+            reads={"So to get your lotion back, you have to goon.",
+                "So, to get your lotion back, you have to goon.",
+                {tag="goon-0",delivery="So to get your lotion back, you have to goon.",shorten={44,60}}},
+            pick=2, why="One thinking pause after back. Half a second is enough to see him work it out."
         },
         without={
-            gap=5, direction="The full weight of it.",
+            gap=9, direction="The full weight of it.",
             reads={"Without lotion.","Without... lotion.",{tag="without-b",delivery="Without lotion."}},
             pick=0, why="Falls on lotion."
         },
-        hear={
-            gap=12, direction="Last orders before a dangerous job.",
-            reads={"Whatever you hear, don't open this door.","Whatever you hear... don't open this door.",
-                {tag="hear-b",delivery="Whatever you hear, don't open this door."}},
-            pick=0, why="An order in 1 breath."
-        },
-        wasnt={
-            gap=4, direction="Means it more than anything he has said tonight.",
-            reads={"I wasn't going to.","I wasn't... going to.",{tag="wasnt-b",delivery="I wasn't going to."}},
-            pick=0, why="Tired and sincere."
-        },
-        mom={
-            gap=50, direction="A clear head and a son's conscience.",
-            reads={"I should call Mom.","I should call mom.",{tag="mom-b",delivery="I should call Mom."}},
-            pick=0, why="Said in passing. Nothing left to prove."
-        },
-        wife={
-            gap=6, direction="In passing. It's obvious.",
-            reads={"It was the wife.","It was, the wife.",{tag="wife-b",delivery="It was the wife."}},
-            pick=0, why="Obvious to him."
+        digits={
+            gap=121, direction="Of course. The four digits in order, with no hesitation.",
+            reads={"One two three four.",
+                "One, two, three, four.",
+                "One two, three four."},
+            pick=1, why="Four distinct, evenly paced numbers. Both comparisons picked it."
         },
         ago={
-            gap=60, direction="No anger left. Just the time.",
+            gap=13, direction="No anger left. Just the time.",
             reads={"I said that two hours ago.","I said that... two hours ago.",{tag="ago-b",delivery="I said that two hours ago."}},
             pick=0, why="No anger, just the time."
         },
-        imgood={
-            gap=34, direction="Declines, the way he'd turn down a biscuit.",
-            reads={"I'm good.","I'm... good.",{tag="imgood-b",delivery="I'm good."}},
-            pick=0, why="Turns it down the way he'd turn down a biscuit."
+        knew={
+            gap=5, direction="The security worked exactly as designed.",
+            reads={"I knew I'd never try it.",
+                "I knew I'd never try it."},
+            pick=0, why="One second without an extra beat to explain himself."
         },
-        beat={
-            gap=12, direction="Mild protest. He was so close.",
-            reads={"You had him beat.","You had him... beat.",{tag="beat-b",delivery="You had him beat."}},
-            pick=0, why="Mild protest."
+        take={
+            gap=51, direction="He would like to go home now.",
+            reads={"Well? Take your lotion.",
+                "Well, take your lotion.",
+                {tag="take-0",delivery="Well? Take your lotion.",shorten={22,36}}},
+            pick=2, why="A beat after Well to take in the bottle and expect a hand."
         },
-        imhim={
-            gap=5, direction="No pride in it. Just how things are now.",
-            reads={"I'm him.","I'm... him.",{tag="imhim-b",delivery="I'm him."}},
-            pick=0, why="No pride in it."
+        refuse={
+            gap=12, direction="Genuinely cannot think of a use for it. A full stop after the question.",
+            reads={"What for? I just gooned.",
+                "What for. I just gooned.",
+                "What for? I just gooned."},
+            pick=0, why="The question has a little more lift before the flat explanation."
         },
-        higus={
-            gap=13, direction="The same recording as this morning's message, without the speaker.",
-            reads={{tag="eve-0",delivery="Evening, Gus."},{tag="eve-1",delivery="Evening Gus."},{tag="eve-2",delivery="Evening, Gus..."},{tag="eve-3",delivery="Evening, Gus!"}},
-            pick=0, why="The same recording as this morning's message."
+        again={
+            gap=29, direction="Checks that he heard right.",
+            reads={"You're quitting again?",
+                "You're quitting again."},
+            pick=0, why="Low except for the question. His partner has made up his mind again."
+        },
+        forever={
+            gap=7, direction="As easy as the first time.",
+            reads={"For good.",
+                "For good."},
+            pick=0, why="Two equally short choices. Keep it brief and final."
         },
         rhyme={
-            gap=10, direction="For the record, straight into the camera. A beat after key. Proud of the last word and hides it.",
-            reads={
-                "I locked up my lotion and threw away the key. The only man alive who beats me is me.",
-                "I locked up my lotion, and threw away the key. The only man alive who beats me, is me.",
-                "I locked up my lotion and threw away the key... The only man alive who beats me is me.",
-                {tag="rhyme-b",delivery="I locked up my lotion and threw away the key. The only man alive who beats me is me."},
-                "I locked up my lotion and threw away the key. The only man alive, who beats me, is me.",
-                {tag="rhyme-2",delivery="I locked up my lotion and threw away the key... The only man alive who beats me is me.",shorten={62,88}}
-            },
-            pick=5, why="The beat after key leaves time to find it in Gus's hand."
+            gap=12, direction="A matter of policy. Breathe on door and fall onto anymore.",
+            reads={"I only know the code to that door, when I don't need my lotion anymore.",
+                "I only know the code to that door. When I don't need my lotion anymore.",
+                "I only know the code to that door... when I don't need my lotion anymore.",
+                "I only know the code to that door when I don't need my lotion anymore.",
+                {tag="rhyme-1",delivery="I only know the code to that door. When I don't need my lotion anymore.",shorten={48,68}},
+                "I only know the code to that door. When I don't need my lotion anymore...",
+                "I only know the code to that door, when I don't need my lotion anymore...",
+                {tag="rhyme-5",delivery="I only know the code to that door. When I don't need my lotion anymore...",shorten={49,69}}},
+            pick=7, why="A beat on door and four more frames for the last word to trail off."
         }
     }
 }

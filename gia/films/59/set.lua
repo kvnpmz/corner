@@ -32,7 +32,7 @@ end
 --- When Marv has the reading glasses. They belong to the man who can think.
 function set.reads(f)
     if f>=b.at("shot.leaves.start") then return f<b.at("moment.fling") end
-    return f>=b.at("shot.wait.start") or b.on(f,"morning1","morning2")
+    return f>=b.at("shot.wait.start") or b.on(f,"morning","put")
 end
 
 function set.details(k,m,p)
@@ -50,12 +50,12 @@ function set.details(k,m,p)
         local h,H = b.holster(p)
         m:at(h,H,function() prop.holster(m) end)
         if set.reads(f) then m:at(p.H,p.R.head,function() prop.glasses(m) end) end
-        if f<b.at("shot.wait.start") and not b.on(f,"morning1","morning2","listen") then
+        if b.torchOn(f) then
             local o,R = b.torch(p,f)
             m:at(o,R,function() prop.torch(m,true) end)
         end
     else
-        if not b.on(f,"listen") then prop.coat(m,p.P["lowerarm01.L"],p.P["wrist.L"],b.sway(f)) end
+        prop.coat(m,p.P["lowerarm01.L"],p.P["wrist.L"],b.sway(f))
         if f>=b.at("shot.wait.start") and d.shot(f).set~="street" then
             local o,R = b.belted(p)
             m:at(o,R,function() d.pistol()(m,f) end)
@@ -65,24 +65,21 @@ end
 
 function set.moving(m,f)
     local shot = d.shot(f)
-    if shot.set=="morning" or shot.id=="last" then
-        message.bezel(m,b.LENS,shot.id~="last" and "bar_play" or f<b.at("line.rhyme.end")+2 and "bar_rec" or "bar_off")
+    local k,K = b.key(f)
+    if k then m:at(k,K,function() prop.key(m) end) end
+    if shot.set=="morning" or shot.id=="contents" then
+        message.bezel(m,shot.id=="contents" and b.PROOF or b.LENS,"bar_play")
     end
     if shot.set=="morning" then return end
     if shot.set=="street" then
         front.moving(m,f)
-        local k,K = b.key(f)
-        if k then m:at(k,K,function() prop.key(m) end) end
         return
     end
-    if shot.id=="listen" then hall.peek(m,b.PEEK) end
     m:at(hall.PAD,function() prop.keypad(m,b.screen(f)) end)
     m:at(hall.CLOCK,function() prop.clock(m,b.clock(f)) end)
     hall.vault(m,b.vault(f))
     hall.closet(m,b.closet(f))
-    m:at(hall.SHELF+vec(0,.088,.02),function() prop.bottle(m) end)
-    local k,K,who = b.key(f)
-    if k and who~="gone" then m:at(k,K,function() prop.key(m) end) end
+    m:at(b.BOTTLE,function() prop.bottle(m) end)
     local o,R = b.pistol(f)
     if o then m:at(o,R,function() d.pistol("moment.bang",1)(m,f) end) end
     local c,C = b.coin(f)
@@ -106,7 +103,7 @@ function set.values(f)
     local shot = d.shot(f)
     local day = shot.set=="morning"
     local torch,way = {0,0,0,0},{0,0,-1,.97}
-    if not day and f<b.at("shot.wait.start") and not b.on(f,"listen") then
+    if b.torchOn(f) then
         local lens,_,_,ray = b.torch(d.body("M",f),f)
         torch,way = {lens[1],lens[2],lens[3],1.05},{ray[1],ray[2],ray[3],.968}
     end
@@ -128,7 +125,7 @@ function set.values(f)
     end
     glow = glow/power
     local ajar = b.closet(f)/80
-    local open = clip(select(1,b.vault(f))/70,0,1)
+    local open = shot.id=="contents" and .75 or shot.id=="unlock" and .50 or clip(select(1,b.vault(f))/70,0,1)
     return {
         torchAt=torch,torchWay=way,dawn=day and 1 or 0,
         lampAt={{.52,2.60,.40,1.5},{.24,1.56,.34,.85},{1.60,1.95,.10,1.7},{-.28,1.9,8.2,3.4},{-.94,1.72,-.62,1.5}},

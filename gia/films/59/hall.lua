@@ -1,10 +1,10 @@
 
---- The dead end of a corridor. The vault, the keypad, Gus's board and the closet share one wall. A tall window closes the other end, with this morning or tonight in it.
+--- The dead end of a corridor. The vault, the keypad and the closet share one wall. A tall window closes the other end, with this morning or tonight in it.
 local d = require("house.drawing")
 local prop = require("things")
 local hall = {
-    PAD=vec(.24,1.42,0), SLOT=vec(.24,.955,0), BOARD=vec(.80,1.60,0), CLOCK=vec(.52,2.70,0),
-    HINGE=vec(-1.62,0,.02), DOOR={w=1.36,h=2.16}, CLOSET={l=1.22,r=2.02,h=2.10},
+    PAD=vec(.24,1.42,0), CLOCK=vec(.52,2.70,0),
+    HINGE=vec(-1.62,0,.02), CATCH=vec(.875,1.343,-.195), DOOR={w=1.36,h=2.16}, CLOSET={l=1.22,r=2.02,h=2.10},
     SHELF=vec(-.94,1.16,-.98), LENGTH=8.6, WIDE=2.16, TOP=3.42, WINDOW={x=-.28,w=1.90,low=.42,high=3.12}
 }
 local sides = {-1,1}
@@ -238,8 +238,6 @@ local function build(m,day,inside)
     floor(m)
     window(m,day)
     if day then sunshine(m) end
-    m:at(hall.SLOT,function() prop.slot(m) end)
-    m:at(hall.BOARD,function() prop.board(m) end)
     local q = hall.PAD+vec(0,.60,0)
     box(m,q[1],q[2],.012,.56,.272,.024,"111a27","metal")
     m:hang("vaultplate",.530,.256,{q[1],q[2],.0246},false,62)
@@ -249,27 +247,8 @@ function hall.night(m) build(m,false) end
 function hall.day(m) build(m,true) end
 function hall.inside(m) build(m,false,true) end
 
---- Everything around the slot, for looking out through it.
-function hall.peek(m,lens)
-    local eye,aim,fov = lens[1],lens[2],lens[3]
-    local look = norm(aim-eye)
-    local right = norm(cross(look,vec(0,1,0)))
-    local up = cross(right,look)
-    local turn = mat{{right[1],up[1],-look[1]},{right[2],up[2],-look[2]},{right[3],up[3],-look[3]}}
-    local h = .10*math.tan(fov*pi/360)
-    m:at(eye+look*.10,turn,function()
-        local function sheet(y0,y1,c,z) m:quad({{-h,y0,z or 0},{h,y0,z or 0},{h,y1,z or 0},{-h,y1,z or 0}},c,"metal",{1,1},nil,-1) end
-        sheet(.30*h,1.2*h,"07080c")
-        sheet(-1.2*h,-.30*h,"07080c")
-        sheet(.30*h,.325*h,"6b4a1c",.0003)
-        sheet(-.33*h,-.30*h,"b98434",.0003)
-    end)
-end
-
-
-
 --- The vault door on its hinge. Open is in degrees, wheel is how far the wheel has turned.
-function hall.vault(m,open,wheel)
+function hall.vault(m,open,wheel,pin)
     local w,h = hall.DOOR.w,hall.DOOR.h
     m:at(hall.HINGE,ry(-open),function()
         m:part("vaultdoor",function()
@@ -292,6 +271,9 @@ function hall.vault(m,open,wheel)
                 m:tube({{w-.10,.50+i*.58,-.10},{w+.012,.50+i*.58,-.10}},.030,"b8c3c9","metal",10,.6,0)
             end
         end)
+        local catch = hall.CATCH
+        m:tube({catch+vec(0,0,.065),catch+vec(0,0,.030)},.027,"273441","metal",12,.5,62)
+        if pin>0 then m:tube({catch+vec(0,0,.030),catch+vec(0,0,.030-.05*pin)},.009,"cbd2d7","metal",10,.6,62) end
         m:at({w/2,1.10,.115},rz(wheel or 0),function()
             m:part("vaultwheel",function()
                 local ring = {}
