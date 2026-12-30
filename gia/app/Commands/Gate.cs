@@ -42,6 +42,7 @@ public static class Gate
             if (stop!=null) lines.Add("Stop, "+stop);
             throw Failure.Refuse(string.Join(". ",lines),stop!=null || fix==null ? $"gia release {n} --preflight" : fix);
         }
+        if (BatchStory.Active(ctx,n)) new BatchStory(new BatchStore(ctx),n).Check("review");
         var facts=packet(ctx,n,sha);
         var heavy=Durable.Bulky(ctx,n,sha);
         if (facts.O("candidate").S("sha256")!=sha || Files.Sha(movie)!=sha || File.ReadAllText(sidecar)!=line)

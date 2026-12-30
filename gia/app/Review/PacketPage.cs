@@ -169,6 +169,8 @@ public static partial class Packet
             "## Found earlier and settled since",$"On record: {Attempts.Count(history.I("rounds"))}.",
             ..Bullets(Earlier(history),"None of them found anything that is gone now.")
         ]);
+        if (data["batch_reference"] is JsonObject pins)
+            lines.AddRange(["","## Production reference",BatchReference.Describe(pins)]);
         return string.Join('\n',lines)+"\n";
     }
 

@@ -29,6 +29,7 @@ public static class Build
         if (mode is "models" or "gates" or "sidecar" or "listen" or "dialogue" or "screen")
             return Production.Check(ctx,mode,args.Count == 3 ? args[2] : null,Resources.Cancel);
         RenderCut.Writable(ctx);
+        BatchStory.Before(ctx,number,mode=="candidate");
         if (mode == "beat") return RenderCut.Preview(ctx,args[2],Resources.Cancel);
         if (mode is "workprint" or "look" or "candidate") return RenderCut.Run(ctx,mode,Resources.Cancel);
         using var lua = new FilmLua(ctx.Film,ctx.House);

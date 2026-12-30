@@ -19,6 +19,7 @@ public static class Prepare
         if (args.Get("until") is string until && (!candidate || until is not ("drawing" or "movie")))
             throw Failure.Usage("use gia prepare N --candidate --until drawing or movie");
         Active(ctx,n);
+        BatchStory.Before(ctx,n,candidate);
         if (Jobs.Worker) return Execute(ctx,n,candidate,Console.WriteLine,Resources.Cancel);
         string[] command = ["prepare",n.ToString(),..candidate ? new[] { "--candidate" } : Array.Empty<string>()];
         return Jobs.Run(ctx,n,candidate ? "--candidate" : "",command,args);

@@ -35,6 +35,8 @@ public static class Resources
     {
         _=Locks.Folder(ctx);
         string? pool=Pool(kind,mode);
+        if (ctx.Episode is int n && BatchStory.Active(ctx,n) &&
+            mode.Split(' ')[0] is "preview" or "beat" or "turn" or "fit" or "clip" or "rehearse" or "trial") pool="render";
         return Telemetry.Request(ctx,pool,pool==null ? 0 : ctx.Settings.Number($"limits.{pool}_slots"));
     }
 

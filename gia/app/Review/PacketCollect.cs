@@ -93,6 +93,8 @@ public static partial class Packet
         using var claim = Locks.Take(ctx,"packet-"+n,wait:-1);
         Writable(ctx,n);
         var data = Collect(ctx,n,index ?? Verification.Proof(ctx));
+        string reference=Files.Inside(ctx.Out,"batch-reference.json");
+        if (Files.Regular(reference)) data["batch_reference"]=Files.Load(reference);
         Store(ctx,data);
         OpenNotes(ctx,data.O("candidate").S("sha256"));
         return data;

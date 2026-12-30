@@ -127,6 +127,7 @@ public static partial class Direct
             if (mode=="preview" ? !Directions.Identifier(key) : key!="") throw Failure.Usage("Give one ID for preview only");
             if (!Jobs.Worker) return Jobs.Run(ctx,n,Jobs.Join(args.Words.Skip(1)),["direct",n.ToString(),..args.Words.Skip(1)],args);
         }
+        if (mode is "preview" or "compile") BatchStory.Before(ctx,n,false);
         if (mode=="preview") return RenderCut.Preview(ctx,key,Resources.Cancel);
         if (mode == "geometry") return int.TryParse(key,out var frame) ? Play.Geometry(ctx,frame) : throw Failure.Usage("Supply one frame number");
         if (mode is not ("check" or "compile" or "shot" or "actor"))

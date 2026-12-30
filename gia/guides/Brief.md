@@ -4,7 +4,7 @@
 
 ### Story
 
-{{Tell the story in two sentences. What happens and what is different by the end? Give the beats in order, each causing the next. Say what the audience knows and when, if it matters.}}
+{{Copy two short sentences from the script, one per line. What problem and stakes should a stranger understand by 10 seconds? What changes, why, and how does Marv’s rhyme pay off the setup?}}
 
 ### Fixed
 
