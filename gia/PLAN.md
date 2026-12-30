@@ -1,5 +1,7 @@
 # GIA
 
+This is the original rebuild plan. Its sandbox and Git instructions applied before promotion. For the current studio in `/workspace/gia`, start with [README.md](README.md).
+
 GIA, the Goon Intelligence Agency, is the new name of the series and of its software. This plan rebuilds the software that makes The Corner in C#, Lua and Zig, as an experiment in this folder. A fresh session does the work from [TASK.md](TASK.md).
 
 ## The promise
@@ -35,7 +37,7 @@ All five jobs, in this order, so that film making works first if the session get
 * **One command, `gia`,** for films, batches, numbers and audits.
 * **A search index in SQLite.** The files stay the truth, and one command refills the index from them.
 * **The speech check knows that "40,000" and "forty thousand" are the same words,** so your figure rule no longer raises alarms. It also believes its own second try: a line it hears right when it listens again with silence around it no longer stays flagged.
-* **Nano listens instead of Parakeet.** The test in `test/parakeet_vs_cohere` found that Cohere's small model, Nano, knows better when a word starts, hears a little better and answers much sooner. GIA has no Parakeet in it. To prove that it matches the old films, it takes the word times Corner saved for them. Nano runs on the graphics chip, which leaves the processor free: twenty takes cost about 10 seconds of processor time, where Parakeet burns about 320 today. The chip also draws the films, so the session measures whether the two get in each other's way.
+* **Nano listens instead of Parakeet.** The earlier comparison test found that Cohere's small model, Nano, knows better when a word starts, hears a little better and answers much sooner. GIA has no Parakeet in it. To prove that it matches the old films, it takes the word times Corner saved for them. Nano runs on the graphics chip, which leaves the processor free: twenty takes cost about 10 seconds of processor time, where Parakeet burns about 320 today. The chip also draws the films, so the session measures whether the two get in each other's way.
 * **Quick looks get quicker.** Showing a few frames takes about 20 seconds today. The aim is a few seconds.
 
 Everything else is carried over as it is: the commands and their answers, the checks, the release steps, the rules, the strategy pattern and the Gherkin scenarios. Code still has no comments, only the one line above a function that says what it does, which is what help prints.

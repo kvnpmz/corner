@@ -83,7 +83,7 @@ Start with [your own short list](guides/MASTER.md). It wins over every other gui
 
 ## Set up another working copy on this computer
 
-This folder is built. In a clean local checkout, run `./gia bootstrap`, `./gia doctor` and `./gia test`. The build uses .NET 10, Zig 0.17.0, NuGet, the graphics and movie tools and local copies of the original assets. The doctor makes a one-second test movie. The tests include the 171 original scenarios about software. The other 46 stay as reading. Restore the private answer key from `/workspace/discard/gia-verification/.golden` for the [extended comparison](guides/MAINTENANCE.md#before-you-change-anything-shared).
+This folder is built. In a clean local checkout, run `./gia bootstrap`, `./gia doctor` and `./gia test`. The build uses .NET 10, Zig 0.17.0, NuGet, the graphics and movie tools and local copies of the original assets. The doctor makes a one-second test movie. The tests include the 171 original scenarios about software. The other 46 stay as reading. The [extended comparison](guides/MAINTENANCE.md#before-you-change-anything-shared) requires a separate private backup of the answer key.
 
 Type `./gia help` to get started. [gia.toml](gia.toml) holds the series name, paths and the choice of listener. Nano uses the graphics chip. On a machine without Vulkan, choose `cpu` explicitly. `./gia publish-numbers` makes just the desktop package in `.exports/gia-numbers-linux-x64.tar.gz`. Keep the archive here. [The plan](PLAN.md) and [the assignment](TASK.md) describe the experiment.
 

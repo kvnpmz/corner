@@ -20,7 +20,7 @@ Run the tests that cover your change. Then exercise a real film in a private cop
 
 Check the number that actually ran, especially with a filter. Run one suite at a time on this laptop. Keep to at most four heavy processes across all sessions, two while films are being made. A nine-way test run once brought the machine down. Give a busy machine time. Repeat a timing failure on its own.
 
-An ordinary `./gia test` in a new checkout skips the 46 document scenarios and the tests that need the earlier studio’s files, the private answer key or a listening and video run. For an extended check, restore `.golden` from `/workspace/discard/gia-verification/` first and run
+An ordinary `./gia test` in a new checkout skips the 46 document scenarios and the tests that need the earlier studio’s files, the private answer key or a listening and video run. The discarded verification files are gone. For an extended check, first restore `.golden` from a verified private backup if available, then run
 
 ```sh
 GIA_ARCHIVES=1 GIA_EXTENDED_VECTORS=1 GIA_NANO_CHECK=1 GIA_QUALITY_CHECK=1 ./gia test
