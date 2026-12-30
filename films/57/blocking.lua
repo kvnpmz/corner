@@ -3,7 +3,7 @@ local d = require("house.drawing")
 local prop = require("things")
 local b = {PACK=vec(-.60,.944,1.04), PACK_TURN=62, HOME={M={-1.19,1.62,168},G={-1.24,.74,14}}}
 local S = prop.SIZE
-local NECK = .099*S
+local NECK = .088*S
 local times = {}
 
 --- Read a named moment once.
@@ -59,7 +59,7 @@ end
 
 --- Gus has a bottle by the neck, thumb up.
 local function neck(o,R,guide,fwd,palm)
-    return clasp("L",o+R*vec(0,NECK,0),.021*S,guide or {.9,-1,-.5},fwd or {.12,.06,1},palm or {-1,.05,.12},"hold")
+    return clasp("L",o+R*vec(0,NECK,0),.021*S,guide or {.9,-1,-.5},fwd or {.12,.06,1},palm or {-1,.05,.12},"fist")
 end
 
 --- Marv has a bottle by the base.
@@ -333,7 +333,7 @@ function arms.G.L(p,f)
     end
     if during(f,"shot.phone.start","shot.peel.start") then
         local v,V = b.bottle(1,f)
-        a = clasp("L",v+V*vec(0,NECK,0),.021*S,p.C*vec(.8,-1,-.4),p.C*vec(-.1,-.2,1),p.C*vec(-1,.05,.05),"hold")
+        a = clasp("L",v+V*vec(0,NECK,0),.021*S,p.C*vec(.8,-1,-.4),p.C*vec(-.1,-.2,1),p.C*vec(-1,.05,.05),"fist")
         p.aim.L = a.wrist
     end
     if during(f,"shot.peel.start") then a,p.aim.L = d.hang(p,1),nil end
@@ -365,7 +365,7 @@ function arms.G.R(p,f)
     end
     if during(f,"shot.phone.start","shot.clean.start") then
         local o,R = b.phone(p,f)
-        a = d.spec(o+R*vec(.035,-.076,-.042),p.C*vec(-.7,-1,.1),R*vec(-.64,.74,0),R*vec(0,0,1),"slab")
+        a = d.spec(o+R*vec(.035,-.076,-.042),p.C*vec(-.5,-1,.1),R*vec(-.76,.62,0),R*vec(0,0,1),"slab")
     end
     return a
 end
