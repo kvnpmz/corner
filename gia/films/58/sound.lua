@@ -132,9 +132,9 @@ function mix.design(s)
             end
         end
     end
-    type(0,ON("shot.belt.start")-1,-46.5)
-    type(ON("shot.belt.start"),dead-1,-41.5)
-    type(pull,out-3,-41.5)
+    type(0,ON("shot.belt.start")-1,-49)
+    type(ON("shot.belt.start"),dead-1,-44)
+    type(pull,out-3,-44)
 
     -- 1. The machine, from the inside and then from outside, until the belt stops.
     local belt = ON("shot.belt.start")
