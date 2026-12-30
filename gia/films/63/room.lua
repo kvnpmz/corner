@@ -69,7 +69,7 @@ local function doorwall(m)
         box(m,x+.0245,v[1],(L.from+L.to)/2+.03,.006,v[2],.62,"17494c","plaster",WALL,1.3)
         box(m,x+.0275,v[1],(L.from+L.to)/2+.03,.006,v[2]-.05,.57,"267a7a","plaster",WALL,1.3)
     end
-    box(m,x+.029,1.10,room.HANDLE[3],.010,.300,.096,"e0a637","metal",prop.BRASS)
+    box(m,x+.029,1.10,room.HANDLE[3],.010,.248,.112,"845333","metal",prop.TIN)
 end
 
 --- Where the handle was. A black hole in the plate and a few bright splinters.

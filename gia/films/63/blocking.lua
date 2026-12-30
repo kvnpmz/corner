@@ -159,10 +159,10 @@ function b.holster(p) return hip(p,{-.198,-.030,.120}),p.R.root*rz(-6) end
 
 --- Straight back over his right shoulder, lying on its side, at a door handle he can't see.
 function b.over(p)
-    local w = p.S+p.C*vec(-.222,.341,.135)
+    local w = p.S+p.C*vec(-.245,.363,.196)
     local target = room.HANDLE+vec(.055,0,0)
     local x,R = norm(target-w)
-    local sky = p.C*vec(.31,1,0)
+    local sky = p.C*vec(.82,1,0)
     for i=1,5 do
         local z = norm(sky-x*dot(x,sky))
         R = columns(x,cross(z,x),z)
@@ -231,7 +231,7 @@ end
 local function tucked(p,s) return d.thigh(p,s,"rest",.17,.118,.25,.12) end
 
 local function trigger(p,o,R,u)
-    local guide = p.C*mix(vec(-.62,-1,-.1),vec(.19,-.36,1),u)
+    local guide = p.C*mix(vec(-.62,-1,-.1),vec(.54,-.80,1),u)
     return d.spec(o+R*b.GRIP,guide,R*vec(1,0,0),R*vec(0,0,-1),"trigger")
 end
 
@@ -307,7 +307,7 @@ end
 function b.redbook(f)
     if not on(f,"book") then return end
     local up = go(f,"shot.book.start",-8,5)
-    local o = vec(-.085,1.615-.30*(1-up),-.650)
+    local o = vec(-.083,1.619-.30*(1-up),-.650)
     return o,facing(o,(d.lens(f)),3)
 end
 
@@ -375,7 +375,7 @@ function b.car(f)
     local run = b.running(f)
     local shake = on(f,"car") and pulse(f,at("moment.engine")+5,5) or pulse(f,at("moment.cough")+1,3)+pulse(f,at("moment.again")+1,3)
     local y = (.0022*run+.013*shake)*sin(f*2.6)
-    return {pos=vec(0,y,0),rot=rz((.10*run+.75*shake)*sin(f*2.1+.6))*rx(.35*shake*sin(f*1.7)),controls={},glass=.62}
+    return {pos=vec(0,y,0),rot=ry((.05*run+.41*shake)*sin(f*2.1+.6)),controls={},glass=.62}
 end
 
 --- 1 while the engine turns over. It coughs twice and gives up.

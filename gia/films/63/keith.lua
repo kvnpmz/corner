@@ -197,12 +197,14 @@ local function trousers(m,p)
         local thigh,knee,ankle = P["upperleg01."..side],P["lowerleg01."..side],P["foot."..side]
         m:tube({mix(thigh,knee,-.06),mix(thigh,knee,.25),mix(thigh,knee,.70),knee,mix(knee,ankle,.35),mix(knee,ankle,.80),mix(knee,ankle,1.02)},{.096,.096,.080,.074,.070,.066,.068},WOOL,"twill",16,.7,CLOTH,{3,5})
         m:at(ankle,p.R["foot."..side],function()
-            m:lathe({0,-.092,.048},{{0,0,0},{0,.050,.132},{.022,.052,.134},{.024,.047,.126},{.058,.043,.104,0,-.012},{.092,.042,.064,0,-.036},{.104,0,0,0,-.036}},"4a2c1c","grain",20,.6,CLOTH,nil,nil,nil,nil,.80)
+            m:lathe({0,-.092,.052},{{0,.050,.132},{.022,.052,.134},{.024,.047,.126}},"281c16","elm",20,.6,CLOTH,nil,nil,nil,nil,.80)
+            m:lathe({0,-.092,.052},{{.024,.047,.126},{.058,.043,.104,0,-.012},{.092,.042,.064,0,-.036},{.104,.034,.049,0,-.036}},"4a2c1c","elm",20,.6,CLOTH,nil,nil,nil,nil,.80)
         end)
     end
 end
 
 function keith.dress(m,actor,p)
+    m:at(p.S,p.C,function() m:band(actor.id) end)
     shirt(m,p)
     arms(m,p)
     if not p.guise then trousers(m,p) end

@@ -20,7 +20,7 @@ local checks={
 }
 
 function checks.floor(k,f,info)
-    if k=="G" and f>=when("shot.car.start") then return info.car end
+    if k=="G" and f>=when("shot.car.start") then return info.car+b.car(f).pos[2] end
     return 0
 end
 
