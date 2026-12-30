@@ -109,8 +109,8 @@ function x.gus(p,f)
     end
     if f>=829 and f<1074 then
         local lift=ease(f,840,863)-ease(f,1040,1061)
-        local w=p.S+p.C*vec(.226,-.416+.447*lift,.307-.119*lift)
-        return d.repose(p,{L=d.spec(w,p.C*{.62,-1,-.24},p.C*{-.38,.22,1},p.C*{-1,0,-.39},"hold")})
+        local w=p.S+p.C*vec(.226+.044*lift,-.416+.407*lift,.307)
+        return d.repose(p,{L=d.spec(w,p.C*{.48,-1,-.24},p.C*{-.38,.22+.36*lift,1},p.C*{-1,0,-.39},"hold")})
     end
     return p
 end
@@ -130,10 +130,10 @@ function x.drop(m,f)
     local kick=1-(1-ease(f,1610,1635))^2
     local pos=vec(.225+.163*(1-u)+.84*kick,.044+.37*(1-u)+.016*pulse(f,211,2),.489+.092*kick)
     m:at(pos,ry(-48*kick+18*(1-u))*rx(-9*(1-u)),o.vest)
-    if f<218 then
+    if f<230 then
         for _,s in ipairs{-1,1} do
-            local t=ease(f,205,218)
-            local at=pos+vec(s*.156+.23*t,.044+.42*t,.097+.17*t)
+            local t=ease(f,208,227)
+            local at=pos+vec(s*(.156+.401*t),.044+.454*t,.097+.123*t)
             local wrist=mem.hand(m,"G",s==1 and "L" or "R",at,{-.24*s,-.74,-.5},{0,-.56,.88},"cup","palm")
             m:tube({wrist,wrist+vec(.38*s,.67,.39)},{.036,.076},"f4f0e8","cloth",10,.7,8)
         end

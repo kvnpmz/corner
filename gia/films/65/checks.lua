@@ -22,7 +22,7 @@ local checks={
         W={adapter="women",seed=655,band="911b35",locks_tint={7,7,8},dress=true}}
 }
 checks.silence={{"music","moment.bang",null},{"dialogue","line.rest.end",null},{"foley",0,"line.terms.end"},{"foley","line.name.end","line.order.start"}}
-checks.match={115,399,505,514,585,597,635,799,1036,1115,1214,1238,1315,1478,1494,1516,1531,1545,1559,1659,1715,1749,1783}
+checks.match={115,164,186,213,217,218,399,505,514,585,597,630,635,799,870,1036,1115,1214,1238,1292,1305,1315,1478,1494,1516,1531,1545,1559,1659,1715,1749,1783}
 function checks.test_pistol(play)
     local bang=when("moment.bang")
     assert(play.shot(bang).id=="shock" and bang>when("line.car.end") and bang<when("line.sold.start"),"The gavel interrupts the music between bid and sale")

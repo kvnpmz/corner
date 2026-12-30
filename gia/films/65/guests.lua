@@ -101,7 +101,7 @@ function g.pose(k,p,f)
             arms.L=d.blend(arms.L,{a,pat,{.018,.092,.051}})
         end
     elseif k=="P" then
-        local cover=ease(f,580,593)-ease(f,628,631)+ease(f,1531,1540)-ease(f,1547,1556)
+        local cover=ease(f,580,593)-ease(f,630,631)+ease(f,1531,1540)-ease(f,1547,1556)
         local swap=ease(f,1539,1549)
         local palm=d.touching("L",p.H+p.R.head*{.043-.089*swap,-.015,.171},{1,-1,.4},{-.55,.94,0},{0,0,-1},"flat","palm")
         arms.L=d.blend(bidder(p,"L",.213,-.29,.34),{cover,palm,{.016,.055,.142}})
@@ -118,7 +118,7 @@ function g.patch(m,p,f)
     m:at(p.H,p.R.head,function()
         for _,s in ipairs{-1,1} do
             m:ball({s*.083,.015,-.026},{.025,.068,.08},"a4a2a2","rib",10,.6,8)
-            m:tube({{0,-.056,.12},{s*.029,-.058,.111},{s*.06,-.075,.097}}, {.008,.016,.007},"d3c2a7","rib",9,.6,8)
+            m:tube({{0,-.056,.115},{s*.025,-.058,.107},{s*.048,-.07,.089}}, {.008,.014,.006},"d3c2a7","rib",9,.6,8)
         end
         for j=0,5 do
             m:tube({{-.096,.065+j*.009,.047},{-.069,.073+j*.009,.092},{.019,.063+j*.01,.12},{.088,.055+j*.009,.076}},
