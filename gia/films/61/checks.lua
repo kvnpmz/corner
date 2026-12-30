@@ -6,13 +6,13 @@ local prop = require("things")
 
 local checks = {
     cast={M="shirt",G="shirt"},
-    principal={open="M",backed="M",door="M"},
+    principal={map="M",door="M"},
     hidden={
-        road="He has his back to us and points his pen down at the road.",
+        road="We see the headlights over his shoulder.",
+        chat="We read the message in Gus’s hand.",
         paper="His mouth is behind the front page he holds up.",
         again="We read the page over his shoulder.",
         radio="Only Marv's hand comes in through the window.",
-        reset="The clicker fills the picture. Only Marv's hands are in it.",
         knob="Only Gus's hand comes in through the window."
     },
 
@@ -21,12 +21,6 @@ local checks = {
     lands={{"foley","moment.bang-1"},{"foley","moment.knock"},{"foley","moment.answer"}}
 }
 
---- Close up the two long stops in Gus's opening. Frames count from the trimmed reading.
-function checks.repair(id,name,raw)
-    assert(id=="onejob" and name=="brisk",id)
-    return a.shorten(a.shorten(raw,130,167),56,97)
-end
-
 --- What touches what in every shot where a hand has something.
 function checks.crossings(f,people)
     local list = {}
@@ -34,13 +28,12 @@ function checks.crossings(f,people)
     local shot = d.shot(f).id
     if M and G then list[#list+1] = {"Marv",M.mesh,"Gus",G.mesh,.002} end
     local function drawn(at,R,draw) return d.shape(function(m) m:at(at,R,function() draw(m) end) end) end
-    if M and shot~="radio" then
-        local o,R,roll,twist = b.clicker(f)
-        if o and not b.during(f,"shot.pistol.start","shot.reset.start") then
-            local shape = drawn(o,R,function(m) prop.clicker(m,roll,twist) end)
-            local hands = d.hand_shapes("M")
-            list[#list+1] = {"Marv's left hand",hands.L,"clicker",shape,.009}
-            if shot=="reset" or shot=="mega" then list[#list+1] = {"Marv's right hand",hands.R,"clicker",shape,.009} end
+    if G then
+        local o,R = b.phone(f)
+        if o then
+            local phone = drawn(o,R,prop.phone)
+            list[#list+1] = {"Gus's right hand",d.hand_shapes("G").R,"phone",phone,.0045}
+            if M then list[#list+1] = {"Marv",M.mesh,"phone",phone,.002} end
         end
     end
     if shot=="paper" or shot=="again" then
@@ -68,46 +61,89 @@ function checks.check(play)
     end
     assert(play.events[#play.events].id=="rhyme","the rhyme is the last thing spoken")
     assert(string.find(lines.using.text,"goon"),"Marv says it in his first answer")
-    assert(string.match(lines.zero.text,"gooning%.$"),"gooning has to be the last word through the megaphone")
+    assert(string.match(lines.alarm.text,"gooning%.$"),"gooning has to be the last word through the megaphone")
     assert(play.N>=1500 and play.N<=1800,"50 to 60 seconds, not "..play.N/30)
 end
 
---- The clicker never leaves Marv's left hand and shows the 1 until he turns the knob.
-function checks.test_count(play)
-    local far,seen = 0,0
-    local zero = b.at("moment.zero")
-    for f=0,b.at("shot.question.start")-1,3 do
-        local shot = play.shot(f)
-        local here = false
-        for _,k in ipairs(shot.visible) do here = here or k=="M" end
-        if here and shot.id~="radio" and not b.during(f,"shot.pistol.start","shot.reset.start") then
-            local o,_,roll = b.clicker(f)
-            local gap = length(d.drawn(play.pose("M",f),"L",o)-o)
-            assert(gap<.030,string.format("clicker %.0f mm from the left hand at %d",1000*gap,f))
-            far,seen = math.max(far,gap),seen+1
-            assert(f>zero-13 or roll==0,"the 1 has to stay until he turns the knob, frame "..f)
-            assert(f<zero+1 or roll==1,"the 0 has to stay, frame "..f)
-        end
+--- Given a private warning, when Gus shows the destination, then the headlights must answer Marv.
+function checks.test_warning(play)
+    local lines = {}
+    for _,e in ipairs(play.events) do
+        lines[e.id]=e
+        assert(not e.text:lower():find("count") and not e.text:lower():find("click"),"old premise in "..e.id)
     end
-    return string.format("PASS clicker within %.0f mm of the left hand in %d poses, 1 before the knob and 0 after",1000*far,seen)
+    assert(lines.map.speaker=="G" and lines.map.text:find("send me a map"),"Gus got the map")
+    assert(lines.warn.speaker=="M" and lines.warn.text:find("you wouldn't walk in on him"),"the map was to protect his privacy")
+    assert(lines.town.speaker=="G" and lines.town.text:find("Wrong chat") and lines.town.text:find("the whole town"),"Gus spots the mistake")
+    assert(lines.away.text=="Good. They'll stay away." and lines.away.speaker=="M","Marv welcomes the news")
+    assert(prop.CHAT[1]=="TOWN GROUP CHAT" and prop.CHAT[2]=="MARV" and prop.CHAT[3]=="BIGFOOT HERE." and prop.CHAT[4]=="KEEP OUT.","show the sender, the destination and the warning")
+    assert(b.at("line.real.start")-b.at("line.math.end")>=22,"let Gus do the math")
+    local reveal,road=b.at("shot.chat.start"),b.at("shot.road.start")
+    assert(reveal>b.at("line.warn.end") and reveal<b.at("word.town.you"),"we see the chat as Gus names the audience")
+    assert(play.shot(b.at("word.town.town")).id=="chat" and b.at("shot.chat.end")-reveal>=66,"give the screen time")
+    assert(b.at("line.town.end")<b.at("line.away.start") and road>=b.at("line.away.end")+5,"let the headlights answer him")
+    assert(b.at("shot.road.end")-road>=45 and b.at("line.sixty.start")>b.at("shot.road.end"),"let the road play without dialogue")
+    assert(lines.door.text:find("man with no door") and lines.alarm.text:find("Bigfoot was just me"),"the reason and the cover story")
+    assert(b.at("moment.first")>b.at("line.alarm.end")+60,"the confession reaches them first")
+    return string.format("PASS chat for %d frames, road %d frames after town and %d after away",b.at("shot.chat.end")-reveal,road-b.at("word.town.town"),road-b.at("line.away.end"))
 end
 
-
---- Wherever the hand with the clicker is held up or resting in view, its wrist follows the forearm into the cuff. Beside the megaphone that goes for the hand on the knob as well.
-function checks.test_wrist(play)
-    local seen = {open=true,backed=true,door=true,reset=true,mega=true,question=true}
-    local worst,where = 0,0
-    for f=0,play.N-1,2 do
-        local shot = play.shot(f).id
-        if seen[shot] or shot=="kind" and f>=b.at("word.math.only")+4 then
-            local p = play.pose("M",f).P
-            for _,side in ipairs(shot=="mega" and {".L",".R"} or {".L"}) do
-                local bend = deg(acos(clip(dot(norm(p["wrist"..side]-p["lowerarm01"..side]),norm(p["finger3-1"..side]-p["wrist"..side])),-1,1)))
-                if bend>worst then worst,where = bend,f end
+--- When we see the phone it stays in Gus's grip and the pin stays above the subtitle.
+function checks.test_phone(play)
+    local worst,first,width,low,high=0,0,720,0,1280
+    for f=0,b.at("shot.paper.start")-1 do
+        local here=false
+        for _,id in ipairs(play.shot(f).visible) do here=here or id=="G" end
+        if here then
+            local o,R=b.phone(f)
+            local p=play.pose("G",f)
+            local grip=R.T*(d.grip(p,"R",{1})-o)
+            local edge=vec(clip(grip[1],-.044,.044),clip(grip[2],-.088,.088),clip(grip[3],-.007,.007))
+            local gap=length(grip-edge)
+            if gap>worst then worst,first=gap,f end
+            if play.shot(f).id=="chat" then
+                local eye,aim,F=play.lens(f)
+                local z=norm(aim-eye)
+                local x=norm(cross(z,vec(0,1,0)))
+                local y=cross(x,z)
+                local function project(u,v)
+                    local q=o+R*vec((u-.5)*prop.SCREEN[1],(.5-v)*prop.SCREEN[2],.0076)-eye
+                    local k=640/(math.tan(F*pi/360)*dot(q,z))
+                    return 360+k*dot(q,x),640-k*dot(q,y)
+                end
+                local x1,y1=project(0,0)
+                local x2,y2=project(1,0)
+                local _,pin=project(.525,.55)
+                width,low,high=math.min(width,x2-x1),math.max(low,pin),math.min(high,y1,y2)
+                assert(x1>18 and x2<702,"keep both edges of the group name in frame "..f)
             end
         end
     end
-    local said = string.format("Marv's wrists bend %.0f degrees at most, in frame %d",worst,where)
+    local result=string.format("thumb within %.1f mm at %d, screen %.0f px, top %.0f, pin %.0f",worst*1000,first,width,high,low)
+    assert(worst<.014 and width>440 and high>28 and low<870,result)
+    for f=b.at("shot.paper.start"),play.N-1 do assert(not b.phone(f),"phone returned at "..f) end
+    return "PASS "..result
+end
+
+--- The wrists on the replaced gestures follow the forearms into the cuffs.
+function checks.test_wrist(play)
+    local seen = {map=true,door=true,mega=true,question=true,kind=true}
+    local worst,where,which = 0,0,""
+    local function bend(k,f,sides)
+        local p = play.pose(k,f).P
+        for _,side in ipairs(sides) do
+            local angle = deg(acos(clip(dot(norm(p["wrist"..side]-p["lowerarm01"..side]),norm(p["finger3-1"..side]-p["wrist"..side])),-1,1)))
+            if angle>worst then worst,where,which = angle,f,k..side end
+        end
+    end
+    for f=0,play.N-1 do
+        local shot=play.shot(f)
+        if seen[shot.id] then bend("M",f,shot.id=="mega" and {".L",".R"} or {".L"}) end
+        if f<b.at("shot.paper.start") then
+            for _,id in ipairs(shot.visible) do if id=="G" then bend("G",f,{".R"}) end end
+        end
+    end
+    local said = string.format("wrists bend %.0f degrees at most, %s in frame %d",worst,which,where)
     assert(worst<=60,said)
     return "PASS "..said
 end
@@ -123,7 +159,7 @@ function checks.test_pistol(play)
     end
     assert(tilt<6,string.format("%.1f degrees from straight up",tilt))
     local near = 9
-    for f=b.at("shot.pistol.start"),b.at("shot.reset.start")-1 do
+    for f=b.at("shot.pistol.start"),b.at("shot.mega.start")-1 do
         local o,R,held = b.pistol(f)
         if held then
             local way,muzzle = R*vec(1,0,0),o+R*d.muzzle()
@@ -133,9 +169,9 @@ function checks.test_pistol(play)
         end
     end
     assert(near>.16,string.format("the barrel passes %.0f mm from his head",1000*near))
-    local _,_,held = b.pistol(b.at("shot.reset.start"))
-    assert(not held,"holster it before the hand goes to the knob")
-    return string.format("PASS %.1f degrees from straight up, %.0f mm clear of his head, holstered before the clicker",tilt,1000*near)
+    local _,_,held = b.pistol(b.at("shot.mega.start"))
+    assert(not held,"holster it before taking the floor")
+    return string.format("PASS %.1f degrees from straight up, %.0f mm clear of his head, holstered before the announcement",tilt,1000*near)
 end
 
 --- The shot stops every car, nothing moves until 1 pair turns, and then the red gets to the horizon.
@@ -153,15 +189,18 @@ end
 --- The mouthpiece stays at his lips for every word, eases back afterwards and both of them wait until the valley has finished.
 function checks.test_megaphone(play)
     local far = 0
-    for f=b.at("shot.mega.start"),b.at("line.zero.end"),2 do
+    local function distance(f)
         local p = play.pose("M",f)
         local o,R = b.megaphone(f)
-        local gap = length(o+R*prop.MOUTH-(p.H+p.R.head*vec(0,-.076,.104)))
-        far = math.max(far,gap)
+        return length(o+R*prop.MOUTH-(p.H+p.R.head*vec(0,-.076,.104)))
+    end
+    assert(distance(b.at("shot.mega.start"))>.08,"give Gus room to bring it in")
+    for f=b.at("line.alarm.start")-1,b.at("line.alarm.end") do
+        far = math.max(far,distance(f))
     end
     assert(far<.05,string.format("mouthpiece %.0f mm from his mouth",1000*far))
     local spoken = require("sound").AGAIN
-    local quiet = b.at("shot.turn.start")-b.at("line.zero.end")-spoken[3][1]
+    local quiet = b.at("shot.turn.start")-b.at("line.alarm.end")-spoken[3][1]
     assert(quiet>=12,"let the third echo finish before the road")
     return string.format("PASS mouthpiece within %.0f mm of his mouth, the cut waits %d frames after the third echo starts",1000*far,quiet)
 end

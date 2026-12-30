@@ -1,7 +1,6 @@
---- The clicker, the megaphone, the front page, the pen, the holster and the light in the radio.
+--- The phone, the megaphone, the front page, the pen, the holster and the light in the radio.
 local d = require("house.drawing")
-local prop = {PAGE={.42,.545}, KNOB=vec(-.0475,.004,.002)}
-local tau = 2*pi
+local prop = {PAGE={.42,.545}, SCREEN={.078,.152},CASE={.088,.176,.014}}
 local sides = {-1,1}
 
 --- Cover an outline in short strokes of fur that hang down and away from the middle.
@@ -101,7 +100,7 @@ local function front()
     p:rectangle({30,26,970,32},"2a2522")
     p:fit("THE MOUNTAIN POST",{200,38,800,82},"2a2522",true)
     p:rectangle({30,88,970,92},"2a2522")
-    p:fit("1 BIGFOOT",{36,104,964,322},"171313")
+    p:fit("BIGFOOT",{36,104,964,322},"171313")
     p:rectangle({30,336,970,342},"2a2522")
     p:rectangle({40,352,960,1190},"2a2522")
     picture(p,48,360,904,822)
@@ -134,21 +133,58 @@ local function back()
     return p:grain(7,.06)
 end
 
---- Two numbers on one drum, a white 1 above and a white 0 below, each in half the picture.
-local function drum()
-    local p = d.page(320,640,"f7f1dd")
-    for i,n in ipairs{"1","0"} do
-        local y = 160+(i-1)*320
-        for _,s in ipairs{{-5,0},{5,0},{0,-4},{0,4},{0,0}} do p:text(n,160+s[1],y+s[2],"17151a",300,nil,"mm") end
+--- The same winding road in Marv's warning and over the rail.
+prop.CHAT = {"TOWN GROUP CHAT","MARV","BIGFOOT HERE.","KEEP OUT."}
+local function message()
+    local p = d.page(720,1400,"b7ccc7")
+    local ink,paper = "142d36","fff8df"
+    p:rectangle({0,0,720,172},"164354")
+    for _,v in ipairs{{56,71,16,"95c3b5"},{112,71,16,"95c3b5"},{84,62,20,paper}} do
+        local x,y,r,c = table.unpack(v)
+        p:ellipse({x-r,y-r,x+r,y+r},c)
+        p:rounded_rectangle({x-1.4*r,y+r+5,x+1.4*r,y+r+35},13,c)
     end
-    for _,y in ipairs{0,318,638} do p:rectangle({0,y,319,y+3},"b9b09a") end
-    return p:grain(3,.03)
+    p:fit(prop.CHAT[1],{158,30,699,143},paper)
+    p:rounded_rectangle({37,213,681,1056},35,"739b91")
+    p:polygon({{8,210},{96,210},{50,260}},paper)
+    p:rounded_rectangle({37,210,681,1046},35,paper)
+    p:fit(prop.CHAT[2],{73,233,292,305},"a03c27")
+    p:fit(prop.CHAT[3],{66,317,651,399},ink)
+    p:fit(prop.CHAT[4],{70,406,468,482},ink)
+    p:rectangle({63,502,654,1015},"b6d5d5")
+    p:polygon({{64,761},{64,634},{155,580},{225,644},{370,522},{504,674},{602,608},{654,645},{654,761}},"778d9a")
+    p:polygon({{292,588},{370,521},{442,603},{381,571},{360,594},{350,569}},"ffefd5")
+    p:polygon({{64,682},{234,646},{359,715},{501,648},{654,694},{654,1015},{64,1015}},"699481")
+    p:polygon({{64,838},{202,706},{384,801},{654,713},{654,1015},{64,1015}},"397465")
+    local random = rng(6118)
+    for _,v in ipairs{{116,818},{180,786},{140,852},{550,762},{606,785},{503,798},{505,963},{581,976},{192,927},{122,951}} do
+        local x,y=v[1],v[2]
+        for i=0,2 do
+            local w=36-6*i
+            p:polygon({{x-w,y-i*24},{x+random:uniform(-6,6),y-i*24-68},{x+w,y-i*24}},i==2 and "235852" or "184c45")
+        end
+    end
+    local road={295,1000,399,953,433,920,410,899,266,864,246,845,281,823,396,783,419,761,377,736}
+    p:line(road,"254e44",45)
+    p:line(road,"ffda85",29)
+    p:ellipse({327,716,428,759},"263b42")
+    for _,v in ipairs{{122,758,paper},{109,740,"d23221"}} do
+        local r,y,c=table.unpack(v)
+        p:polygon({{377,y},{377-r*.84,610+r*.46},{377+r*.84,610+r*.46}},c)
+        p:ellipse({377-r,610-r,377+r,610+r},c)
+    end
+    p:ellipse({331,564,423,656},paper)
+    p:rounded_rectangle({35,1220,688,1355},59,"edf2de")
+    p:line({81,1287,143,1287},ink,10)
+    p:line({112,1256,112,1318},ink,10)
+    p:polygon({{573,1248},{653,1287},{573,1326},{590,1287}},"387877")
+    return p:grain(5,.045)
 end
 
 function prop.maps(maps)
     maps.front = front()
     maps.back = back()
-    maps.drum = drum()
+    maps.chat = message()
     local p = d.page(240,75,"f2bc5e")
     for i=0,20 do
         p:rectangle({14+i*10.6,i%5==0 and 12 or 22,16.4+i*10.6,38},"5b3420")
@@ -157,34 +193,21 @@ function prop.maps(maps)
     maps.dial = p:grain(3,.03)
 end
 
---- The counter faces +Z. A roll of 0 shows the 1 and a roll of 1 shows the 0.
-function prop.clicker(m,roll,twist)
-    m:part("clicker",function(m)
-        m:at({0,0,0},rx(90),function(m)
-            m:lathe({0,0,0},{{-.0135,0},{-.0135,.035},{-.010,.040},{.006,.0405},{.0115,.0385},{.0135,.0350},{.0135,.0310},{.0120,.0300},{.0120,0}},
-                "c3cad4","metal",28,.45,67)
-        end)
-        m:box({0,.0012,.0118},{.0500,.0440,.0030},"2a2c36","metal",4,67)
-        m:tube({{0,.036,-.002},{0,.0485,-.002}},{.0072,.0066},"aab2bf","metal",10,.4,67)
-        m:lathe({0,.0475,-.002},{{0,0},{0,.0105},{.0055,.0112},{.0075,.009},{.0075,0}},"d5dbe3","metal",14,.4,67)
-        local loop = {}
-        for i=0,16 do
-            local a = i*tau/16
-            loop[#loop+1] = {.0145*cos(a),-.0530+.0145*sin(a),-.004}
+--- The screen faces the reader along local positive Z.
+function prop.phone(m)
+    m:part("handset",function(m)
+        local w,h=prop.SCREEN[1]/2,prop.SCREEN[2]/2
+        m:box({0,0,0},prop.CASE,"273440","metal",3,67)
+        m:box({0,0,.0066},{.085,.173,.0016},"101522","grain",1,63)
+        m:quad({{-w,-h,.0076},{w,-h,.0076},{w,h,.0076},{-w,h,.0076}},"ffffff","chat",{1,1},nil,-1)
+        m:box({0,.081,.0075},{.022,.002,.0004},"5b6a6c","metal",2,67)
+        m:box({0,-.081,.0075},{.031,.0014,.0004},"c6ccb8","grain",1,63)
+        m:box({0,0,-.007},{.083,.17,.001},"427677","grain",1,63)
+        m:box({.023,.065,-.008},{.034,.033,.003},"192731","metal",2,67)
+        for _,x in ipairs{.015,.031} do
+            m:ball({x,.067,-.010},{.0065,.0065,.002},"090f19","metal",9,.6,67)
+            m:ball({x-.001,.069,-.012},{.002,.002,.0005},"6889a9","metal",6,.6,67)
         end
-        m:tube(loop,.0022,"b8bfca","metal",6,.5,67,nil,nil,false)
-        m:tube({{-.037,.004,.002},{-.043,.004,.002}},.0045,"8f97a4","metal",8,.4,67)
-    end)
-    m:quad({{-.0215,-.0175,.01345},{.0215,-.0175,.01345},{.0215,.0199,.01345},{-.0215,.0199,.01345}},"ffffff","drum",{1,1},nil,63,
-        {{0,.5-.5*roll},{1,.5-.5*roll},{1,1-.5*roll},{0,1-.5*roll}})
-    m:at(prop.KNOB,rx(twist or 0)*rz(90),function(m)
-        m:part("winder",function(m)
-            m:lathe({0,-.0055,0},{{0,0},{0,.0125},{.0100,.0135},{.0125,.0115},{.0125,0}},"d9b36a","metal",10,.1,67)
-            for i=0,9 do
-                local a = i*tau/10
-                m:box({.0130*sin(a),-.0002,.0130*cos(a)},{.003,.0085,.003},"b58d48","metal",4,67,nil,ry(deg(a)))
-            end
-        end)
     end)
 end
 
@@ -217,17 +240,6 @@ function prop.paper(m)
             m:quad({{a,-h/2,z(a)},{b,-h/2,z(b)},{b,h/2,z(b)},{a,h/2,z(a)}},"ffffff","front",{1,1},nil,68,{{u,0},{v,0},{v,1},{u,1}})
             m:quad({{b,-h/2,z(b)-.0015},{a,-h/2,z(a)-.0015},{a,h/2,z(a)-.0015},{b,h/2,z(b)-.0015}},"ffffff","back",{1,1},nil,68,{{1-v,0},{1-u,0},{1-u,1},{1-v,1}})
         end
-    end)
-end
-
---- The pen writes along +Z.
-function prop.pen(m)
-    m:part("pen",function(m)
-        m:tube({{0,0,-.075},{0,0,.050}},.0056,"efe9da","grain",9,.4,67)
-        m:tube({{0,0,-.077},{0,0,-.040}},.0060,"2b56a8","grain",9,.4,67)
-        m:tube({{0,0,.050},{0,0,.068},{0,0,.074}},{.0050,.0022,.0010},"d9dde3","metal",9,.4,67)
-        m:tube({{0,0,-.078},{0,0,-.070}},.0056,"d9dde3","metal",9,.4,67)
-        m:box({0,.0068,-.052},{.003,.0016,.040},"d9dde3","metal",4,67)
     end)
 end
 

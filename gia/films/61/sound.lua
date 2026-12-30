@@ -5,13 +5,13 @@ local T = 2*math.pi
 local mix = {gain=.2}
 
 --- Where the g of gooning starts in the locked reading, in seconds, and the 3 times the valley says it.
-mix.WORD = 2.052
+mix.WORD = 1.91
 mix.AGAIN = {{9,-25.4,-.34,360,2300},{29,-28.5,.38,330,1700},{50,-33,-.12,300,1250}}
 
 --- One treatment for every line. The last thing he tells the road goes through the megaphone.
 function mix.process(e,x)
     local y = a.speech(x)
-    if e.id=="zero" then
+    if e.id=="alarm" then
         local horn = a.filt(y,430,3300)
         horn = horn/(a.std(horn)+1e-6)
         horn = a.tanh(horn*.62)
@@ -26,12 +26,12 @@ end
 function mix.levels(e)
     local pan = e.speaker=="M" and .045 or -.055
     if e.startSample>=when("shot.mega.start")*1600 then pan = -pan end
-    return {db=e.id=="zero" and -16.5 or -16.9, pan=pan, fade=.0018}
+    return {db=e.id=="alarm" and -16.5 or -16.9, pan=pan, fade=.0018}
 end
 
 --- Outdoors only the trunk answers. The megaphone gets the whole valley, and the valley keeps one word.
 function mix.reflection(s,e,x)
-    if e.id~="zero" then
+    if e.id~="alarm" then
         s.add("atmosphere",a.filt(x,220,2400),{line=e.id,offset=1130,pan=e.speaker=="M" and .2 or -.2,db=-43,fade=.004})
         return
     end
@@ -40,7 +40,7 @@ function mix.reflection(s,e,x)
         local at,db,pan,low,high = table.unpack(v)
         local far = a.filt(word,low,high)
         for i,w in ipairs{{0,0},{1310,-6},{2890,-9.5},{5170,-14}} do
-            s.add("atmosphere",far,{frame="line.zero.end+"..at,offset=w[1],db=db+w[2],pan=pan*(1-.25*i),fade=.012})
+            s.add("atmosphere",far,{frame="line.alarm.end+"..at,offset=w[1],db=db+w[2],pan=pan*(1-.25*i),fade=.012})
         end
     end
 end
@@ -101,9 +101,9 @@ function mix.design(s)
 
     cloth("word.using.that-9",-38,.32,-.08)
     cloth("word.using.goon+3",-41,.3,-.06)
-    cloth("word.math.only-7",-42,.25,.06)
-    cloth("word.backed.backed-7",-39,.3,-.05)
-    cloth("word.backed.slowly",-42,.5,.02)
+    cloth("word.saw.you",-43,.32,-.10)
+    cloth("word.warn.walk-7",-39,.3,-.05)
+    cloth("word.town.chat",-42,.5,.02)
 
 
     local road = when("shot.road.start")
@@ -140,12 +140,9 @@ function mix.design(s)
     s.fx("latch",{at="shot.holster.start+14",db=-30,seconds=.16,pan=-.15})
 
 
-    local zero = when("moment.zero")
-    for i,f in ipairs{-12,-9,-6,-3} do s.fx("click",{at=zero+f,db=-36+i*.6,pan=-.05,seed=6110+i}) end
-    s.fx("latch",{at=zero,db=-27,seconds=.12,pan=.04})
-    s.fx("click",{at="line.zero.start-3",db=-33,pan=-.05,seed=6120})
+    cloth("shot.mega.start",-37,.32,.04)
     local t = a.clock(.16)
-    put(a.sin(T*(1930*t+260*t^2))*a.sin(math.pi*t/.16)^2,when("line.zero.start")-3,-41,.08,.01)
+    put(a.sin(T*(1930*t+260*t^2))*a.sin(math.pi*t/.16)^2,when("line.alarm.start")-3,-41,.08,.01)
 
 
     local first = when("moment.first")

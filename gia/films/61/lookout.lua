@@ -37,9 +37,10 @@ function L.maps(maps)
 
     p = d.page(1180,520,"2f4a3c")
     p:rectangle({14,14,1165,505},nil,"e9dcb4",7)
-    p:fit("WILDLIFE SURVEY",{60,52,1120,268},"f4e7bf")
-    p:rectangle({60,282,1120,288},"e9dcb4")
-    p:fit("SPECIAL AGENTS ONLY",{60,306,1120,474},"f4e7bf")
+    p:fit("SPECIAL AGENTS",{64,47,1116,263},"f4e7bf")
+    p:rectangle({67,366,314,376},"e9dcb4")
+    p:rectangle({866,366,1113,376},"e9dcb4")
+    p:fit("ONLY",{348,277,832,461},"f4e7bf")
     maps.board = p:grain(5,.05)
 
     p = d.page(512,512,"77757f")

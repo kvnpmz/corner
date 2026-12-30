@@ -1,15 +1,9 @@
 return {
     lines={
-        onejob={
-            at=2, pick=4, why="Take 0 has the plainest one of the 4. Its 2 long stops are cut to a quarter of a second.",
-            direction="Tired and exact. Three short facts, each a little flatter than the last.",
-            reads={
-                "You had one job, Marv. Count Bigfoot. How did you get one?",
-                "You had one job Marv. Count Bigfoot. How did you get one?",
-                "You had one job, Marv, count Bigfoot. How did you get one?",
-                "You had one job, Marv. Count Bigfoot. How'd you get one?",
-                {tag="onejob-0",delivery="You had one job, Marv. Count Bigfoot. How did you get one?",repair="brisk"}
-            }
+        saw={
+            pick=2, why="He gets the question out in one breath. No long wait for the name.",
+            at=2, direction="He has just read the text. Is that really what it says?",
+            reads={"Marv, you saw Bigfoot?","Marv. You saw Bigfoot?","Marv you saw Bigfoot?","Marv, you saw Bigfoot."}
         },
         using={
             gap=5, pick=0, why="Runs straight on. He sees nothing in it worth a pause.",
@@ -36,15 +30,10 @@ return {
                 "He's the only one of his kind Gus. Do the math."
             }
         },
-        notreal={
-            gap=22, pick=0, why="Flat and unbroken.",
-            direction="Flat. He picked the one animal that couldn't go wrong.",
-            reads={
-                "I gave you Bigfoot because he isn't real.",
-                "I gave you Bigfoot, because he isn't real.",
-                "I gave you Bigfoot because, he isn't real.",
-                "I gave you Bigfoot because he is not real."
-            }
+        real={
+            pick=2, why="Low and flat. A denial he can say to himself.",
+            gap=27, direction="His only defense against what he just pictured.",
+            reads={"Bigfoot isn't real.","Bigfoot, isn't real.","Bigfoot isn't real..."}
         },
         wants={
             gap=5, pick=0, why="The lightest of the 4, no weight on wants.",
@@ -56,33 +45,30 @@ return {
                 "That is what he wants you to think."
             }
         },
-        whatdid={
-            gap=7, pick=0, why="Dry, with every word there.",
-            direction="Dry. Against his better judgment.",
-            reads={"So what did you do?","So, what did you do?","So what did you do.","So what'd you do?"}
+        map={
+            pick=0, why="One unbroken question with room to hear me.",
+            gap=7, direction="He looks down at the evidence. Why the map?",
+            reads={"Why'd you send me a map?","Why'd you send me, a map?","Why'd you send me a map."}
         },
-        backed={
-            gap=4, pick=0, why="3 separate steps with small, careful stops.",
-            direction="The three steps they tell you for a bear, as good manners.",
-            reads={
-                "No eye contact. One click. Backed away slowly.",
-                "No eye contact, one click, backed away slowly.",
-                "No eye contact. One click. Backed away, slowly.",
-                "No eye contact... one click... backed away slowly."
+        warn={
+            pick=2, why="The listener caught him twice, even in isolation. No break after you.",
+            gap=5, direction="Just looking out for his partner.",
+            reads={"So you wouldn't walk in on him.","So you, wouldn't walk in on him.","So you wouldn't walk in, on him."}
+        },
+        town={
+            pick=4, why="The low reading keeps Wrong chat together. Only 8 quiet frames before he names the audience.",
+            gap=8, direction="Gently breaking the news. Let whole town land.",
+            reads={"Wrong chat, Marv. You sent it to the whole town.","Wrong chat Marv, you sent it to the whole town.","Wrong chat, Marv, you sent it to the whole town.","Wrong chat Marv. You sent it to the whole town.",
+                {tag="town-1",delivery="Wrong chat Marv, you sent it to the whole town.",shorten={45,71}}
             }
         },
-        crowd={
-            gap=9, pick=0, why="A hundred thousand runs straight into people.",
-            direction="Presenting the bill. The number does the work.",
-            reads={
-                "That one click put a hundred thousand people on this road.",
-                "That one click, put a hundred thousand people on this road.",
-                "That one click put one hundred thousand people on this road.",
-                "That one click put a hundred thousand people, on this road."
-            }
+        away={
+            pick=0, why="He has a little think after Good before he says the wrong thing.",
+            gap=7, direction="He considers this an improvement.",
+            reads={"Good. They'll stay away.","Good, they'll stay away.","Good... they'll stay away."}
         },
         sixty={
-            gap=10, pick=0, why="No stop after years, so the picture keeps the attention.",
+            gap=60, pick=0, why="No stop after years, so the picture keeps the attention.",
             direction="The most famous picture in the world, as evidence.",
             reads={
                 "For sixty years this was the best look they got.",
@@ -131,16 +117,16 @@ return {
                 "They are all about to walk in on a man with no door."
             }
         },
-        zero={
-            gap=129, pick=5, why="Take 0 keeps gooning whole. The long stop after zero is cut to a third of a second.",
-            direction="An official correction. No comma in the voice, so gooning stays whole.",
+        alarm={
+            pick=4, why="A short stop makes the second sentence official. The g comes through clearly.",
+            gap=111, direction="An official correction for everyone down in the valley. Completely unashamed.",
             reads={
-                "The count is zero. Bigfoot was just me gooning.",
-                "The count is zero. Bigfoot was just me goo ning.",
-                "The count is zero, Bigfoot was just me gooning.",
-                "The count is zero. Bigfoot was just me. Gooning.",
-                "The count is zero. Bigfoot was just me, gooning.",
-                {tag="zero-0",delivery="The count is zero. Bigfoot was just me gooning.",shorten={32,51}}
+                "False alarm. Bigfoot was just me gooning.",
+                "False alarm, Bigfoot was just me gooning.",
+                "False alarm. Bigfoot was just me, gooning.",
+                "False alarm... Bigfoot was just me gooning.",
+                {tag="alarm-0",delivery="False alarm. Bigfoot was just me gooning.",shorten={30,40}},
+                {tag="alarm-2",delivery="False alarm. Bigfoot was just me, gooning.",shorten={30,41}}
             }
         },
         question={

@@ -4,7 +4,7 @@ local L = require("lookout")
 local prop = require("things")
 local b = {
     moments={
-        off="line.door.end+16", bang="moment.off+31", zero="moment.bang+64",
+        off="line.door.end+16", bang="moment.off+31",
         first="shot.turn.start+10",
         knock="line.rhyme.end+24", answer="line.rhyme.end+70", on="moment.answer+36"
     },
@@ -136,62 +136,26 @@ local function facing(from,to,roll)
 end
 b.facing = facing
 
---- Lying in an open palm on his thigh with the window up and the button away from him.
-b.UP = mat({-1,0,0},{0,0,1},{0,1,0})
---- Half way from there to facing us. It is half a turn, and the other way round folds his wrist.
-b.HALF = mat({0,-.7071,.7071},{.7071,.5,.5},{-.7071,.5,.5})
-
-
-b.SHOWN,b.CHEST = vec(2.084,1.368,3.886),vec(1.69,1.30,3.50)
-
---- How far the clicker is up out of his lap, for "the only 1" and for "1 click".
-local function shown(f)
-    return math.max(go(f,"word.math.only",-7,4)-go(f,"line.math.end",2,16),go(f,"word.backed.1",-8,2)-go(f,"word.backed.click",9,24))
-end
-
---- Where the clicker is, how it is turned, how far the 1 has rolled and how far the knob has been wound.
-function b.clicker(f)
-    if f>=at("shot.night.start") then return end
-    local p = d.body("M",f)
-    local S,C = p.S,p.C
-
-    local lap,Lap = hip(p,{.120,.165,.270}),p.R.root*b.UP*rx(13)*ry(40)
+--- Gus reads it to himself, then holds it up when he spots the destination.
+function b.phone(f)
     local shot = d.shot(f).id
-    if f<at("shot.using.start") then
-        local o = b.SHOWN+(S-b.CHEST)*.6
-        return o,facing(o,(d.lens(f)),-6)*rx(24),0,0
+    if shot=="road" then
+        local point = go(f,"shot.road.start",-4,14)
+        return vec(.55,1.325+.095*point,4.28),ry(178)*rx(-48)*rz(-6)
     end
-    if during(f,"shot.pistol.start","shot.reset.start") then
-        return p.P.root+vec(.30,-.10,.05),identity(),0,0
-    end
-    if f>=at("shot.reset.start") then
-        local wound = go(f,"moment.zero",-13,1)
-        local o,R = S+C*vec(.075,-.140,.300),C*ry(18)
-
-        if shot=="mega" then o,R = S+C*vec(.165,-.215,.360),C*ry(-78) end
-        if shot=="question" then o,R = S+C*vec(.115,-.085,.320),C*ry(10)*rx(10) end
-        return o,R,wound,-150*wound
-    end
-    local show = shown(f)
-    local o = S+C*mix(vec(.150,.085,.330),vec(.165,.005,.335),f<at("shot.backed.start") and 0 or 1)
-    local Half = C*b.HALF
-    return mix(lap,o,show)+C*vec(.05,0,.05)*sin(pi*show),slerp(slerp(Lap,Half,show),slerp(Half,C*rx(-6),show),show),0,0
+    if f>=at("shot.road.start") then return end
+    local lower = go(f,"word.saw.you",0,24)-go(f,"shot.map.start",-13,5)
+    local lift = go(f,"word.warn.in",2,24)
+    local settle = go(f,"word.town.chat",-6,17)
+    local held = vec(1.10,1.433,3.402)
+    local weight = .0016*sin(.081*f)
+    local o = held+vec(-.034,-.077,.007)*lower+vec(.008,-.038,.014)*(1-lift)+vec(weight,weight*.7,0)
+    return o,ry(-106+6*(1-settle))*rx(-19-12*lower)*rz(3+1.3*sin(f*.05))
 end
 
---- How far the hand is rolled behind the clicker and where the elbow points, so that the wrist follows the forearm into the cuff.
-local rolled = {reset=46,mega=-88,question=12,backed=8}
-local tucked = {open=vec(0,-1,.1),mega=vec(.5,-1,-.4),question=vec(.15,-1,-.35)}
-
---- The hand behind the clicker, with the window left clear.
-local function counting(p,o,R)
-    local shot = d.shot(p.frame).id
-    local roll = rolled[shot] or 0
-    if during(p.frame,"shot.using.start","shot.pistol.start") then roll = mix(-50,roll,shown(p.frame)) end
-    local H = R*rz(roll)
-    local grip = d.spec(o+H*vec(.050,-.090,-.045),p.C*(tucked[shot] or vec(.9,-1,-.25)),H*vec(-.40,.91,.02),H*vec(-.16,-.05,.98),"flat")
-    grip.curl[3],grip.curl[4] = vec(9,13,8),vec(20,26,15)
-    grip.thumb = vec(-2,26,20)
-    return grip
+local function reading(o,R)
+    local forward = R*vec(-.64,.74,0)
+    return d.spec(o+R*vec(.058,-.103,-.049),vec(0,-.16,0)-forward,forward,R*vec(0,0,1),"slab")
 end
 
 --- Marv's holster sits on his right hip.
@@ -210,7 +174,7 @@ function b.pistol(f)
     local p = d.body("M",f)
     local h,H = b.holster(p)
     local o0,R0 = h+H*vec(0,.022,-.114),H*rx(90)*ry(-90)
-    if not during(f,"shot.pistol.start","shot.reset.start") then return o0,R0,false end
+    if not during(f,"shot.pistol.start","shot.mega.start") then return o0,R0,false end
     local o1,R1 = b.ready(p)
     if d.shot(f).id=="pistol" then
         local up = go(f,"shot.pistol.start",-5,9)
@@ -241,14 +205,14 @@ end
 
 --- The megaphone waits on its hook, goes to Marv's mouth in Gus's hand and is back on the hook at night.
 function b.megaphone(f)
-    if during(f,"shot.reset.start","shot.night.start") then
+    if during(f,"shot.mega.start","shot.night.start") then
         local g = d.body("G",f)
-        if during(f,"shot.mega.start","shot.question.start") or d.shot(f).id=="reset" then
+        if during(f,"shot.mega.start","shot.question.start") then
 
-            local p = d.body("M",math.min(f,at("line.zero.end")))
+            local p = d.body("M",math.min(f,at("line.alarm.end")))
             local mouth = p.H+p.R.head*vec(0,-.076,.104)
             local R = ry(-90-3)*rz(-11)
-            local clear = go(f,"line.zero.end",2,13)
+            local clear = go(f,"line.alarm.end",2,13)+1-go(f,"line.alarm.start",-15,-2)
             return mouth+R*vec(.026+.070*clear,.004,0)-R*prop.MOUTH-vec(0,.030*clear,0),R,true
         end
         local R = g.C*ry(-90)*rz(-74)
@@ -281,12 +245,10 @@ end
 
 local arms = {M={},G={}}
 
---- Marv's left hand has the clicker until it says 0.
 function arms.M.L(p,f)
     if f>=at("shot.night.start") then return b.folded(p,"L",1) end
-    if during(f,"shot.pistol.start","shot.reset.start") then return d.hang(p,1) end
-    local o,R = b.clicker(f)
-    return counting(p,o,R)
+    if f>=at("shot.radio.start") then return d.hang(p,1) end
+    return d.thigh(p,1,"lap")
 end
 
 local function on_hood(p)
@@ -297,23 +259,12 @@ function arms.M.R(p,f)
     local shot = d.shot(f).id
     if f>=at("shot.night.start") then return b.folded(p,"R",1) end
     if shot=="radio" then return b.dialling(p,f,"R") end
-    if during(f,"shot.pistol.start","shot.reset.start") then
+    if during(f,"shot.pistol.start","shot.mega.start") then
         local o,R,held = b.pistol(f)
         if held then return trigger(o,R,p.C) end
         return d.hang(p,-1)
     end
-    if shot=="reset" then
-        local o,R,_,twist = b.clicker(f)
-        local K = o+R*prop.KNOB
-        local X = R*rx(twist*.35+26)
-        return d.touching("R",K+R*vec(-.012,0,0),p.C*vec(-1,-1,-.2),X*vec(.86,.42,-.30),X*vec(.30,-.55,-.78),"pinch","pinch")
-    end
-    if shot=="mega" then
-
-        local o,R = b.clicker(f)
-        return d.touching("R",o+R*(prop.KNOB+vec(-.006,0,0)),p.C*vec(-1,-1,-.2),p.C*vec(.80,-.10,.59),p.C*vec(-.1,-1,-.3),"pinch","pinch")
-    end
-    if shot=="question" then return d.hang(p,-1) end
+    if shot=="mega" or shot=="question" then return d.hang(p,-1) end
     local a = on_hood(p)
     local thumb = go(f,"word.using.that",-9,0)-go(f,"word.using.goon",2,16)
     if thumb>0 then
@@ -322,9 +273,9 @@ function arms.M.R(p,f)
         back.oppose = 0
         a = d.blend(a,{thumb,back,p.C*vec(-.10,.02,.10)})
     end
-    local palm = go(f,"word.backed.backed",-7,3)-go(f,"line.backed.end",4,20)
+    local palm = go(f,"word.warn.walk",-9,3)-go(f,"line.warn.end",-7,10)
     if palm>0 then
-        local slow = go(f,"word.backed.backed",0,34)
+        local slow = go(f,"word.warn.walk",0,29)
         a = d.blend(a,{palm,d.spec(p.S+p.C*vec(-.200,-.045,.360-.12*slow),p.C*vec(-1,-1,-.1),p.C*vec(.05,1,.14),p.C*vec(.08,-.12,1),"flat"),p.C*vec(-.06,0,.06)})
     end
     return a
@@ -382,26 +333,19 @@ function arms.G.R(p,f)
     local o,R,who = b.paper(f)
 
     if who then return b.holding(p,o,R,"R",shot=="again" and 1-go(f,"shot.again.start",1,9) or 0) end
-    if shot=="road" then
-        local out = go(f,"word.crowd.put",-12,0)
-        local tap = .012*pulse(f,at("word.crowd.100000")+3,4)
-        return d.spec(vec(.352,1.405+.02*out-tap,4.300),{-.4,-1,-.2},{-.70,-.06,.71},{.55,-.66,.51},"pinch")
-    end
+    local phone,Q = b.phone(f)
+    if phone then return reading(phone,Q) end
     if shot=="question" then
         local q,Q = b.megaphone(f)
         local a = trigger(q,Q,p.C)
         return a
     end
-    if during(f,"shot.reset.start","shot.night.start") then
+    if during(f,"shot.mega.start","shot.night.start") then
         local q,Q = b.megaphone(f)
         local grip = q+Q*vec(-.074,.045,0)
         return d.touching("R",grip-Q*vec(.024,0,0),p.C*vec(.15,-.30,1),Q*vec(.12,.02,1),Q*vec(1,.05,-.12),"hold","palm")
     end
-    local a = d.hang(p,-1)
-    if f<at("shot.road.start") then
-        a = d.spec(p.S+p.C*vec(-.130,-.235,.285),p.C*vec(-.8,-1,-.2),p.C*vec(.42,.30,.86),p.C*vec(.75,-.55,-.1),"pinch")
-    end
-    return a
+    return d.hang(p,-1)
 end
 
 --- Knuckles over the shoulder, back of the hand to the bark. The hand passes his chest on the way up and on the way down.
@@ -514,7 +458,7 @@ function b.base(k,f)
     if k=="M" then
         if f>=at("shot.night.start") then return {bx=1.1*jolt(f)} end
         if during(f,"shot.open.start","shot.radio.start") then
-            local slow = go(f,"word.backed.backed",0,34)-go(f,"line.backed.end",6,24)
+            local slow = go(f,"word.warn.walk",0,29)-go(f,"line.warn.end",4,22)
             return {bx=-7-7*slow}
         end
         return nil
@@ -553,11 +497,9 @@ function b.details(k,m,p)
         end
     end
     if f>=at("moment.answer") then resting(k,m,p,f) end
-    if k=="G" and f<at("shot.paper.start") then
-        local q = d.grip(p,"R")
-        local fwd,palm = d.hand_axes(p,"R")
-        local z = d.shot(f).id=="road" and norm(vec(-.80,.02,.60)) or norm(fwd*.9-vec(0,.18,0))
-        m:at(q+z*.030,facing(q,q+z),function() prop.pen(m) end)
+    if k=="G" then
+        local o,R = b.phone(f)
+        if o then m:at(o,R,function() prop.phone(m) end) end
     end
 end
 
@@ -566,9 +508,7 @@ function b.moving(m,f)
     if d.shot(f).set=="dusk" then road(m,f) end
     if d.shot(f).set=="night" then L.board(m,2.3*b.shaken(f)) end
     if f>=at("moment.answer") and shot~="knob" then falling(m,f) end
-    local o,R,roll,twist = b.clicker(f)
-    if o and shot~="radio" then m:at(o,R,function() prop.clicker(m,roll,twist) end) end
-    o,R = b.pistol(f)
+    local o,R = b.pistol(f)
     if o then m:at(o,R,function() d.pistol("moment.bang",1)(m,f) end) end
     o,R = b.megaphone(f)
     if o then m:at(o,R,function() prop.megaphone(m) end) end
