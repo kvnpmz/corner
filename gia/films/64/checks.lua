@@ -114,7 +114,7 @@ end
 function checks.test_straighten(play)
     local d=require("house.drawing")
     local worst=0
-    for _,v in ipairs{{"M",36,56},{"G",1340,1355}} do
+    for _,v in ipairs{{"M",36,56},{"G",1342,1357}} do
         local actor,a,z=table.unpack(v)
         local _,r=b.wall(a)
         assert(math.abs((r*vec(1,0,0)).y)>.09,"Start crooked")

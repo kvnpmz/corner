@@ -8,7 +8,7 @@ local scene={
         "H",{stand={.04,0,0},idle="calm"}
     },
     gaits={dash={speed=3.15,step=.84,lift=.185,bob=.040,sway=.013,swing=.275,lean=12,crouch=.056}},
-    moments={sweep="line.duty.end",bang="line.done.end+5",street=1578,first=296,back=328,second=1547,print=1063,discard=1317,pass=1686},
+    moments={sweep="line.duty.end",bang="line.done.end+5",street=1578,first=296,back=328,second=1547,print=1063,discard=1319,pass=1686},
     subtitles={done={"First I'm gonna goon.","I'll chase you when I'm done."}},
     cameras={
         shrine={from={-1.35,1.66,1.74,-.630,1.619,-.226,50},to={-1.29,1.625,1.55,-.650,1.612,-.21,50}},
@@ -45,7 +45,7 @@ local scene={
         {"riseM","M","place",1161,{stand={-.414,.08,10}}},
         {"startM","M","place",1370,{stand={.923,-.114,-6}}},
         {"returnM","M","place",1492,{sit={-.419,.02,0},seat=.61}},
-        {"straightG","G","place",1336,{stand={-.246,-.015,-40}}},
+        {"straightG","G","place",1338,{stand={-.246,-.015,-40}}},
         {"startG","G","place",1492,{stand={1.018,-1.37,180}}},
         {"running","G","walk",1493,{to={1.02,-8.62},face=180,gait="dash",leaving=true}},
         {"lit","G","blink",958,{width=2.1}},
@@ -104,8 +104,8 @@ cut("gift",1161,"M",nil,240)
 cut("realize",1198,"G","g")
 cut("about",1281,"G","window")
 cut("who",1311,"M","gift",1040)
-cut("bin",1325,"-")
-cut("adjust",1336,"G","page",1040)
+cut("bin",1327,"-")
+cut("adjust",1338,"G","page",1040)
 cut("pistol",1370,"M")
 cut("sky",1477,"M")
 cut("quiet",1492,"both")

@@ -36,8 +36,8 @@ function mix.design(s)
     s.fx("traffic",{at=0,["until"]=592,db=-47,seed=6417})
     s.fx("traffic",{at=754,["until"]=1490,db=-49,seed=6418})
     s.fx("traffic",{at=1578,db=-45,seed=6419})
-    for _,f in ipairs{35,56,697,1036,1049,1063,1158,1320,1339,1356,1501,1512} do
-        s.fx("paper",{at=f,db=f==1063 and -30 or -40,seconds=f==1063 and .41 or .25,pan=f>658 and f<1161 and .25 or -.18,seed=640+f})
+    for _,f in ipairs{35,56,697,1036,1049,1063,1158,1322,1341,1358,1501,1512} do
+        s.fx("paper",{at=f,db=f==1063 and -34 or -40,seconds=f==1063 and .41 or .25,pan=f>658 and f<1161 and .25 or -.18,seed=640+f})
     end
     local paper=a.effect("paper",.53,rng(288))
     local snap=a.effect("paper",.13,rng(1535))
@@ -52,10 +52,10 @@ function mix.design(s)
     for _,f in ipairs{685,735,738,1135,1383} do s.fx("click",{at=f,db=-34,seed=f}) end
     for _,f in ipairs{693,1076} do
         local t=s.clock(.16)
-        put(a.air(random,#t,650,4950)*a.exp(-20*t),f,-37,-.12)
+        put(a.air(random,#t,650,4950)*a.exp(-20*t),f,f==1076 and -42 or -37,-.12)
     end
     local t=s.clock(.31)
-    put((a.sin(T*375*t)+.52*a.sin(T*718*t))*a.exp(-22*t),1333,-36,-.12)
+    put((a.sin(T*375*t)+.52*a.sin(T*718*t))*a.exp(-22*t),1335,-36,-.12)
     siren(s)
     local shot=a.slice(a.raw("marv_pistol/sync.wav"),30*1600,48*1600)
     put(shot,when("moment.bang"),-23.4,.12)

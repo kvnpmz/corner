@@ -39,7 +39,7 @@ function b.base(k,f)
         elseif f<830 then
             local down=ease(f,778,807)
             return {x=.15-.20*down,by=179-21*down,hips=179-21*down,yaw=168-38*down,bx=3+4*down,pitch=10+22*down,gazeX=-7,gazeY=-8}
-        elseif f<1336 then
+        elseif f<1338 then
             local y,a,r,e,u=keys(f,{
                 {830,14,13,2,-9,-8},{839,8,3,3,-2,2},{856,8,1,3,-3,2},{862,5,0,2,-19,6},{875,-22,-5,-8,-15,8},
                 {911,-22,-3,-7,-13,4},{933,-10,13,-3,3,-11},{954,-9,12,2,9,-10},{960,7,0,6,18,1},{973,24,-8,12,10,6},
@@ -51,7 +51,7 @@ function b.base(k,f)
             face.smile=.34*ease(f,1223,1250)
             return face
         elseif f<1492 then
-            local face=chin(-53+21*ease(f,1359,1369),-6,-23,-14,9)
+            local face=chin(-53+21*ease(f,1361,1369),-6,-23,-14,9)
             face.smile=.55
             return face
         end
@@ -61,7 +61,7 @@ function b.wall(f)
     local w=b.W
     local o=paper.nail
     local a=6*(1-ease(f,36,56))-1.1*pulse(f,57,2.35)
-    if f>=1336 then a=-7*(1-ease(f,1340,1355))+.8*pulse(f,1356,2.25) end
+    if f>=1338 then a=-7*(1-ease(f,1342,1357))+.8*pulse(f,1358,2.25) end
     if f>=296 and f<=346 then return paper.flip(o,w,math.min(f-296,346-f)) end
     if f>=1547 then return paper.flip(o,w,f-1547) end
     local r=rz(a)
@@ -74,7 +74,7 @@ function b.gift(f)
 end
 function b.discard(f)
     local a=ease(f,1161,1207)
-    local t=math.min(.60,math.max(0,f-1317)/30)
+    local t=math.min(.60,math.max(0,f-1319)/30)
     local h=math.min(.792,2.23*t*t)
     return vec(-.813+.123*a,1.48-.35*a-h,.43+.26*a+.025*sin(5*t)),ry(8+2*a+27*t)*rz(4-10*a-15*t+20*h)*rx(6*a+11*sin(t*5)-5*h)
 end
@@ -121,9 +121,9 @@ local function right(p,f)
         return d.blend(a,{t,pinch,vec(-.025,.03,.205)})
     end
     if f>=1161 and f<1370 then
-        local o,r=b.discard(math.min(1317,f))
+        local o,r=b.discard(math.min(1319,f))
         local pinch=d.touching("R",o+r*vec(.126,.263,0),vec(-.74,-1,-.02),vec(-.46,.17,1),vec(.22,-.96,.19),"pinch","pinch")
-        return d.blend(pinch,{ease(f,1317,1336),d.hang(p,-1),vec(-.06,0,.037)})
+        return d.blend(pinch,{ease(f,1319,1338),d.hang(p,-1),vec(-.06,0,.037)})
     end
     return a
 end
@@ -146,7 +146,7 @@ function b.pose(k,f)
     elseif k=="G" then
         if f>=1492 then return curb.running(p,f) end
         local r=b.trigger(k,p,f)
-        if f>=1336 and f<1370 then r=finger(p,f,ease(f,1331,1340)-ease(f,1359,1373),d.hang(p,-1)) end
+        if f>=1338 and f<1370 then r=finger(p,f,ease(f,1333,1342)-ease(f,1361,1373),d.hang(p,-1)) end
         if r then d.repose(p,{R=r}) end
     end
     return p

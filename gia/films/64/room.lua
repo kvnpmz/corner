@@ -113,13 +113,13 @@ local function shower(m,f,gus)
     end
 end
 function room.moving(m,f)
-    if f<1161 or f>=1336 then
+    if f<1161 or f>=1338 then
         local o,r=b.wall(f)
-        paper.sheet(m,f>=1336 and "G" or "H",b.W,o,r)
+        paper.sheet(m,f>=1338 and "G" or "H",b.W,o,r)
     end
     paper.pin(m,paper.nail,b.W)
     if f>=1161 then
-        if f<1325 then paper.sheet(m,"G",.514,b.gift(f)) end
+        if f<1327 then paper.sheet(m,"G",.514,b.gift(f)) end
         paper.sheet(m,"H",.386,b.discard(f))
     end
     if f<1097 then
