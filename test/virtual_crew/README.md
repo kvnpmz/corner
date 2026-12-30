@@ -1,6 +1,6 @@
 # Four released films, acted by the crew
 
-On 24 December 2026 the scene file learned to ask for [looks, moods, hands, props and walks](../../corner/DIRECTING.md#looks-hands-props-and-walks). Four released films were staged again that way to see whether it holds up. Copy from them, and rehearse them again after a change to the engine. The releases are untouched, and nothing here may be released.
+On 24 December 2026 the scene file learned to ask for [looks, moods, hands, props and walks](../../archive/python-corner/corner/DIRECTING.md#looks-hands-props-and-walks). Four released films were staged again that way to see whether it holds up. Copy from them, and rehearse them again after a change to the engine. The releases are untouched, and nothing here may be released.
 
 | Film | Staged again | Cues | Lines of movement code | Before and after |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ Part 25 also looks better than the release. There the jacket went 22 mm into the
 ## Rehearse one again
 
 ```sh
-cd /workspace && venv/bin/python3 -B tools/corner/tests/production_cycle.py 28 --with test/virtual_crew/part28
+cd /workspace && venv/bin/python3 -B archive/python-corner/tools/corner/tests/production_cycle.py 28 --with test/virtual_crew/part28
 ```
 
 It works in a private folder that it deletes afterwards, and takes about four minutes.

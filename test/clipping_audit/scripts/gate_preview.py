@@ -11,9 +11,9 @@ def load(name, path):
     return module
 
 
-load("mesh_checks", "/workspace/corner/engine/mesh_checks.py")
-production = load("production_new", "/workspace/corner/engine/production.py")
-render_cut = load("render_cut_new", "/workspace/corner/engine/render_cut.py")
+load("mesh_checks", "/workspace/archive/python-corner/corner/engine/mesh_checks.py")
+production = load("production_new", "/workspace/archive/python-corner/corner/engine/production.py")
+render_cut = load("render_cut_new", "/workspace/archive/python-corner/corner/engine/render_cut.py")
 
 import directed
 import play

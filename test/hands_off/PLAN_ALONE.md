@@ -6,10 +6,10 @@ Use the episode number in the kickoff.
 
 ## What to read
 
-1. `/workspace/corner/MASTER.md`. It is the owner's own page and wins over every other guide.
+1. `/workspace/archive/python-corner/corner/MASTER.md`. It is the owner's own page and wins over every other guide.
 2. The script the kickoff names. It is a draft to develop, not a finished screenplay.
-3. `/workspace/corner/WRITING.md` from "The characters" through "Episode structure". Treat it as settled.
-4. `/workspace/corner/PLAN_NEXT.md` from "A draft script" to the end. Skip "The interview". This page replaces it.
+3. `/workspace/archive/python-corner/corner/WRITING.md` from "The characters" through "Episode structure". Treat it as settled.
+4. `/workspace/archive/python-corner/corner/PLAN_NEXT.md` from "A draft script" to the end. Skip "The interview". This page replaces it.
 
 If the kickoff names a direction page, read that too. It says why this episode was chosen:
 

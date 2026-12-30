@@ -12,7 +12,7 @@ tools/nano/hear line.wav other.wav
 
 **Nano runs on the graphics chip and never moves to the processor by itself.** If the chip or its driver is missing, `hear` stops with an error. The program that runs the model can be talked into a software driver, which is the processor under another name, and then still reports "vulkan, gpu". So `hear` drops the outside settings that do this (`GGML_*` and `TRANSCRIBE_*`) and checks the chip after loading.
 
-Only `hear --backend cpu` chooses the processor. The Corner passes on `transcribe_backend` from [corner.toml](../corner/corner.toml), which is `"vulkan"` for the graphics chip or `"cpu"`. `corner doctor` loads the model and names the chip it is really on.
+Only `hear --backend cpu` chooses the processor. The Corner passes on `transcribe_backend` from [corner.toml](../../archive/python-corner/tools/corner/corner.toml), which is `"vulkan"` for the graphics chip or `"cpu"`. `corner doctor` loads the model and names the chip it is really on.
 
 Measured on a cool laptop on 29 December 2026, start-up included:
 

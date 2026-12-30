@@ -1,0 +1,120 @@
+#!/bin/bash
+set -euo pipefail
+
+usage="usage: beside N [--check] [--any-script] [--into FOLDER]
+Makes one split-screen movie for Part N. The Corner's released film plays on
+the left and GIA's review movie on the right. GIA's sound is the first track,
+The Corner's the second. Nothing that exists is ever replaced.
+It refuses when GIA's spoken lines differ from the released script.
+--check only compares the spoken lines. --any-script builds anyway and marks
+the file name. --into writes somewhere other than masters."
+
+root=/workspace/gia
+n=""
+any_script=no
+check_only=no
+into="$root/masters"
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --any-script) any_script=yes ;;
+        --check) check_only=yes ;;
+        --into) shift; into="${1:?--into needs a folder}" ;;
+        -h|--help) echo "$usage"; exit 0 ;;
+        *[!0-9]*|"") echo "$usage" >&2; exit 2 ;;
+        *) n="$1" ;;
+    esac
+    shift
+done
+[ -n "$n" ] || { echo "$usage" >&2; exit 2; }
+
+left="/workspace/archive/python-corner/corner/films/part$n.mp4"
+right="$root/films/$n/out/candidate.mp4"
+released="/workspace/archive/corner/part$n/SCRIPT.md"
+ours="$root/films/$n/script.md"
+font="$root/library/fonts/Inter-Bold.ttf"
+
+stop() { echo "STOP. $1"; exit "${2:-1}"; }
+
+[ -f "$left" ] || stop "The Corner has no released Part $n. Missing: $left"
+[ -f "$released" ] || stop "The released script of Part $n is missing: $released"
+[ -f "$ours" ] || stop "GIA has no script for Part $n. Missing: $ours"
+
+spoken() {
+    sed -n 's/^\*\*\([A-Za-z]*\) \/ [^*]*\*\* *\(.*\)$/\1: \2/p' "$1" |
+        sed -e "s/’/'/g" -e "s/‘/'/g" -e 's/“/"/g' -e 's/”/"/g' -e 's/  */ /g' -e 's/ *$//'
+}
+
+work=$(mktemp -d /tmp/beside.XXXXXX)
+part=""
+trap 'rm -rf "$work"; [ -z "$part" ] || rm -f "$part"' EXIT
+spoken "$released" > "$work/released.txt"
+spoken "$ours" > "$work/ours.txt"
+[ -s "$work/released.txt" ] || stop "No spoken lines found in $released"
+
+suffix=""
+if ! cmp -s "$work/released.txt" "$work/ours.txt"; then
+    echo "The spoken lines differ. Released on the left, GIA on the right:"
+    diff --suppress-common-lines --side-by-side --width=150 "$work/released.txt" "$work/ours.txt" | head -40 || true
+    echo "Released: $(wc -l < "$work/released.txt") lines. GIA: $(wc -l < "$work/ours.txt") lines."
+    [ "$any_script" = yes ] || stop "GIA's film does not tell the released script, so no movie was made." 3
+    suffix="-other-script"
+else
+    echo "Script check passed: all $(wc -l < "$work/released.txt") spoken lines match the released script."
+fi
+[ "$check_only" = no ] || exit 0
+
+[ -f "$right" ] || stop "GIA has no review movie for Part $n. Missing: $right"
+[ -f "$font" ] || stop "The lettering font is missing: $font"
+[ -d "$into" ] || stop "The folder for the result is missing: $into"
+
+title=""
+brief="/workspace/archive/corner/part$n/PROMPT.md"
+card="$root/films/$n/card.md"
+[ ! -f "$brief" ] || title=$(head -n 1 "$brief" | awk -F' • ' 'NF >= 3 { print $NF }')
+[ -n "$title" ] || [ ! -f "$card" ] || title=$(head -n 1 "$card" | awk -F' • ' 'NF >= 3 { print $NF }')
+[ -n "$title" ] || title="Part $n"
+slug=$(printf '%s' "$title" | tr -cs 'A-Za-z0-9' '-' | sed 's/^-*//; s/-*$//')
+out="$into/$n-$slug$suffix.mp4"
+count=2
+while [ -e "$out" ]; do
+    out="$into/$n-$slug$suffix-$count.mp4"
+    count=$((count + 1))
+done
+
+seconds() { ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$1"; }
+dl=$(seconds "$left")
+dr=$(seconds "$right")
+read -r total padl padr <<EOF
+$(awk -v l="$dl" -v r="$dr" 'BEGIN { t = (l > r) ? l : r; printf "%.3f %.3f %.3f", t, t - l, t - r }')
+EOF
+
+printf 'Part %s   /   %s' "$n" "$title" > "$work/title.txt"
+part="$into/.beside-$$.mp4"
+graph="[0:v]fps=30,scale=720:1280,setsar=1,tpad=stop_mode=clone:stop_duration=$padl[l];\
+[1:v]fps=30,scale=720:1280,setsar=1,tpad=stop_mode=clone:stop_duration=$padr[r];\
+[l][r]hstack=inputs=2,pad=1440:1352:0:72:color=0x0F1723,\
+drawbox=x=0:y=68:w=720:h=4:color=0xBECAD5:t=fill,\
+drawbox=x=720:y=68:w=720:h=4:color=0xFFBB63:t=fill,\
+drawtext=fontfile=$font:text='THE CORNER':x=40:y=(68-text_h)/2:fontsize=26:fontcolor=0xBECAD5,\
+drawtext=fontfile=$font:textfile=$work/title.txt:x=(w-text_w)/2:y=(68-text_h)/2:fontsize=27:fontcolor=white,\
+drawtext=fontfile=$font:text='GIA':x=w-40-text_w:y=(68-text_h)/2:fontsize=26:fontcolor=0xFFBB63[v]"
+
+ffmpeg -v error -nostdin -y -i "$left" -i "$right" -filter_complex "$graph" \
+    -map "[v]" -map 1:a:0 -map 0:a:0 -t "$total" \
+    -c:v libx264 -preset fast -crf 15 -pix_fmt yuv420p -c:a copy \
+    -disposition:a:0 default -disposition:a:1 0 \
+    -metadata:s:a:0 title="GIA" -metadata:s:a:1 title="The Corner" \
+    -metadata:s:a:0 language=eng -metadata:s:a:1 language=eng \
+    -movflags +faststart -f mp4 "$part"
+
+ln "$part" "$out"
+rm -f "$part"
+part=""
+chmod 644 "$out"
+chown 1000:1000 "$out" 2>/dev/null || true
+
+frames=$(ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$out")
+echo "Made $out"
+echo "Left   The Corner, $left, $dl s"
+echo "Right  GIA, $right, $dr s, SHA-256 $(sha256sum "$right" | cut -d' ' -f1)"
+echo "Sound  track 1 is GIA, track 2 is The Corner. $frames pictures, $total s."

@@ -10,7 +10,7 @@ import os
 import sys
 import time
 
-spec = importlib.util.spec_from_file_location("mesh_checks", "/workspace/corner/engine/mesh_checks.py")
+spec = importlib.util.spec_from_file_location("mesh_checks", "/workspace/archive/python-corner/corner/engine/mesh_checks.py")
 mc = importlib.util.module_from_spec(spec)
 sys.modules["mesh_checks"] = mc
 spec.loader.exec_module(mc)

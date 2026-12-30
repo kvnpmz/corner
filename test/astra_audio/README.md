@@ -56,7 +56,7 @@ From `/workspace/test/astra_audio`:
     python3 run_trials.py --only M H C --parallel 4 --label speech
     python3 run_trials.py --only F1 F2 --parallel 3 --label followA & python3 run_trials.py --only F3 F4 --parallel 3 --label followB; wait
     python3 run_trials.py --only F5 --parallel 2 --effort high --label followC
-    cd ../../corner && /workspace/venv/bin/python -B ../tools/corner/tests/probe_acp_audio.py
+    cd ../../archive/python-corner/corner && /workspace/venv/bin/python -B ../tools/corner/tests/probe_acp_audio.py
 
 The app-server conversation in `listen.py`, one JSON object per line on stdio:
 
@@ -80,7 +80,7 @@ Things that had to be found by trial: isolation refuses `cwd`, sandbox and appro
 
 ## Recommended integration
 
-Built later the same day as `corner listen`, see [the measurements](../../corner/benchmarks/TOOLS-BASELINE.md#can-the-agent-hear-the-clip). It signs in through Codex's own login file. The `chatgptAuthTokens` login used by `listen.py` here is marked for OpenAI's internal use, so keep it out of production.
+Built later the same day as `corner listen`, see [the measurements](../../archive/python-corner/corner/benchmarks/TOOLS-BASELINE.md#can-the-agent-hear-the-clip). It signs in through Codex's own login file. The `chatgptAuthTokens` login used by `listen.py` here is marked for OpenAI's internal use, so keep it out of production.
 
 1. **A small `listen` command beside `hear`.** It would take one or two clips, a question and an optional answer shape, and print JSON. Claude, Codex and Goose agents could all call it from a shell with no adapter support. `listen.py` is the working core: borrowed token, throwaway home, one ephemeral thread per question.
 2. **Compare, don't ask for a review.** Use a reference and a candidate, run both orders, and accept a verdict only when they agree. The question should be pointed: "which take's first word sounds more like X than Y", "is there a pause longer than normal after WORD", "sung or spoken", "which take ends more like ee", "any dropout or stutter, at which word". Rename every clip randomly. Allow an identical-pair control.

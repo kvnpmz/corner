@@ -1,0 +1,129 @@
+#!/usr/bin/python3
+"""Open Codex for the GIA build with the rest of the workspace locked against writing.
+
+    start-codex          open the chat, or return to it while it is running
+    start-codex again    continue the last chat of this folder after it was closed
+
+Linux itself refuses every write in /workspace outside this folder, for Codex and for
+everything Codex starts. Reading stays free everywhere. The chat lives in a tmux screen
+of its own, so it keeps running when the terminal is closed.
+
+Codex starts in Persistent mode and does its work inside this window. Its shared
+background server is left out, because that one runs outside the lock.
+"""
+import ctypes
+import os
+import struct
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+WORKSPACE = "/workspace"
+MODEL = "gpt-6.3-astra"
+EFFORT = "persistent"
+SCREEN = "gia"
+TOOL_FOLDERS = ["/opt/dotnet", "/opt/zig", "/root/.local/bin", "/root/.cargo/bin", "/usr/lib/dotnet"]
+USUAL_FOLDERS = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+WRITING = sum(1 << bit for bit in (1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+NO_NEW_PRIVILEGES = 38
+CREATE_RULES, ADD_RULE, APPLY_RULES = 444, 445, 446
+FOLDER_AND_BELOW = 1
+
+
+def kernel(libc, number, *arguments):
+    """Make one kernel call and stop with the kernel's own reason when it fails."""
+    result = libc.syscall(ctypes.c_long(number), *arguments)
+    if result < 0:
+        code = ctypes.get_errno()
+        raise OSError(code, f"the folder lock failed: {os.strerror(code)}")
+    return result
+
+
+def lock():
+    """Have Linux refuse writes in the workspace outside this folder, for this process and all it starts."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.prctl(NO_NEW_PRIVILEGES, 1, 0, 0, 0)
+    wanted = ctypes.c_uint64(WRITING)
+    rules = kernel(libc, CREATE_RULES, ctypes.byref(wanted), ctypes.c_size_t(8), ctypes.c_uint(0))
+    elsewhere = [os.path.join("/", name) for name in sorted(os.listdir("/"))]
+    for folder in [folder for folder in elsewhere if folder != WORKSPACE] + [HERE]:
+        if not os.path.isdir(folder):
+            continue
+        handle = os.open(folder, os.O_PATH | os.O_CLOEXEC)
+        rule = ctypes.create_string_buffer(struct.pack("=Qi", WRITING, handle))
+        kernel(libc, ADD_RULE, ctypes.c_int(rules), ctypes.c_int(FOLDER_AND_BELOW), rule, ctypes.c_uint(0))
+        os.close(handle)
+    kernel(libc, APPLY_RULES, ctypes.c_int(rules), ctypes.c_uint(0))
+    os.close(rules)
+
+
+def refused(folder):
+    """Say whether Linux refuses to create a file in a folder, by trying it."""
+    probe = os.path.join(folder, f".lock-probe-{os.getpid()}")
+    try:
+        os.close(os.open(probe, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
+    except PermissionError:
+        return True
+    os.unlink(probe)
+    return False
+
+
+def surroundings():
+    """Give Codex the tools and settings the Goose chats have, whatever terminal this was started from."""
+    known = os.environ.get("PATH", USUAL_FOLDERS).split(":")
+    os.environ["PATH"] = ":".join(TOOL_FOLDERS + [folder for folder in known if folder not in TOOL_FOLDERS])
+    os.environ.setdefault("HOME", "/root")
+    os.environ.update(SHELL="/bin/bash", DOTNET_ROOT="/opt/dotnet", DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1")
+
+
+def chat(again):
+    """Run Codex behind the lock and keep its last lines on screen until Enter is pressed."""
+    if not refused(WORKSPACE) or not refused(os.path.dirname(HERE)) or refused(HERE):
+        sys.exit("The folder lock is not working, so Codex was not started.")
+    print(f"Lock is on. This chat can write in {HERE} and nowhere else in {WORKSPACE}.", flush=True)
+    codex = ["codex"] + (["resume", "--last"] if again else [])
+    codex += ["--no-daemon", "--model", MODEL, "--config", f'model_reasoning_effort="{EFFORT}"']
+    codex += ["--dangerously-bypass-approvals-and-sandbox", "--cd", HERE]
+    try:
+        subprocess.call(codex)
+    except KeyboardInterrupt:
+        pass
+    print(f"\nCodex has closed. To continue the chat: {os.path.realpath(__file__)} again", flush=True)
+    try:
+        input("Press Enter to close this screen. ")
+    except (EOFError, KeyboardInterrupt):
+        pass
+    sys.exit(0)
+
+
+def screen(again):
+    """Open the tmux screen that holds the chat, or return to it when it is already there.
+
+    tmux gets a quarter of a second to collect a terminal's answer to its questions. With its
+    usual hundredth of a second, half of such an answer was typed into the chat's box.
+    """
+    tmux = ["tmux", "-u", "-L", SCREEN]
+    patient = tmux + ["set-option", "-s", "escape-time", "250", ";"]
+    inside = [os.path.realpath(__file__), "--inside"] + (["again"] if again else [])
+    if sys.stdin.isatty():
+        os.execvp("tmux", patient + ["new-session", "-A", "-s", SCREEN, "-c", HERE] + inside)
+    if subprocess.call(tmux + ["has-session", "-t", SCREEN], stderr=subprocess.DEVNULL) == 0:
+        sys.exit(f"The chat is already running. See it with: tmux -L {SCREEN} attach")
+    subprocess.check_call(patient + ["new-session", "-d", "-s", SCREEN, "-x", "200", "-y", "50", "-c", HERE] + inside)
+    print(f"Started without a terminal. See it with: tmux -L {SCREEN} attach")
+
+
+def main():
+    """Read the one optional word, switch the lock on, and open the chat."""
+    words = [word for word in sys.argv[1:] if word != "--inside"]
+    if words not in ([], ["again"]):
+        sys.exit(__doc__)
+    surroundings()
+    lock()
+    if "--inside" in sys.argv[1:] or "TMUX" in os.environ:
+        chat(words == ["again"])
+    screen(words == ["again"])
+
+
+if __name__ == "__main__":
+    main()

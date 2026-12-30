@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+umask 077
+here=$(dirname "$(readlink -f "$0")")
+if [ "${1:-}" = --catch-up ]; then
+    shift
+    [ "$(TZ=America/Chicago date +%H)" -ge 8 ] || exit 0
+fi
+exec "$here/../gia" numbers "$@"

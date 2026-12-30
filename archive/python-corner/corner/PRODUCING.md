@@ -1,0 +1,63 @@
+# Producing a batch
+
+You take one batch of new Corner episodes from the newest numbers to finished review movies. The owner starts you with a message such as "Produce The Corner Parts 54 to 58, following /workspace/archive/python-corner/corner/PRODUCING.md." You need nothing from earlier chats. What was learned before is in the files the steps below show you.
+
+You choose a direction for every episode. Separate chats write, plan and make the films, each with a clean start, and a program sees them through. The owner watches the finished movies and decides.
+
+## What you may change
+
+You write one file, the plan of your batch. If an episode uses an idea from [IDEAS.md](IDEAS.md), also put its number after that idea there. The program and the chats it starts write everything else.
+
+* Leave the guides, the tools, scripts, briefs and episodes alone. If a part of the process is broken or could be better, say so in your last message. Repairing it is a job of its own in a chat of its own.
+* Don't write scripts or make scenes yourself, and don't start extra chats for it.
+* Release, upload and delete nothing.
+* Never print the environment settings. They hold a key.
+
+## The steps
+
+`showrunner` is short for `/workspace/archive/python-corner/tools/showrunner/showrunner`. Type the whole path. What the program prints is already spelled out, so you can copy it. A line with TO DO asks for something, NEXT names the next step, and the rest is for your information. Some commands wait for a while, so give them a tool wait of ten minutes.
+
+1. **Prepare.** `showrunner prepare 54-58` measures new films, finds their posts, works out what the numbers say and prints a brief of one page. If the batch exists already, it says where that one stopped. Go on from there.
+2. **Get what it asks for.** If the numbers are old, send the owner the sentence it prints and run `showrunner refresh --wait 9`, up to three times. Only the owner's desktop can collect new numbers. If films lack a description, run `showrunner describe --missing`. Then prepare again. If something can't be had, go on without it. The brief says how old its numbers are.
+3. **Read.** Start with [MASTER.md](MASTER.md), which wins over every other guide. Then take in the brief and [WRITING.md](WRITING.md) from "The characters" through "Episode structure". Look in [IDEAS.md](IDEAS.md) too, the owner's own ideas first, and use an idea for one episode only. `showrunner stories` lists every story told so far, one line each, and `showrunner film 37` tells you about a single film. That is all you need. Leave old scripts, past chats and the raw numbers alone.
+4. **Plan.** Fill in the plan file that prepare names, as described below. Then run `showrunner check 54-58`. It says what is missing, or accepts the plan and writes one page for the chats of each episode. If the owner asked to see the plan first, show them the directions and stop here.
+5. **Run.** `showrunner run 54-58` starts the work in the background. From now on the plan and the brief stay as they are.
+6. **Stay with it.** Repeat `showrunner watch 54-58` until the batch is no longer running. It comes back as soon as an episode moves on, or after nine minutes. If your tool can't wait that long, add `--minutes 2`. A film takes one to two hours, and up to five are made side by side. Tell the owner briefly when a movie is ready.
+7. **Report and stop.** Show the owner what `showrunner report 54-58` prints: every movie with its path, length and full SHA-256, what it tries out, and what went wrong. Add anything the owner should know. Then stop. Only the owner approves a film, as [the rules](CONTRACT.md) say.
+
+## The plan
+
+The plan has one block for each episode.
+
+| Field | What goes in |
+|---|---|
+| `lane` | proven, variation or experiment. The program has worked out how many of each this batch gets. You may swap them between episodes |
+| `builds_on` | The numbers of one or two films from the brief whose strength this one should have. An experiment can leave it empty |
+| `family`, `place` | The kind of story and where it mostly plays, in the words prepare lists |
+| `direction` | Where to look for the idea, in 12 to 90 words. For a variation, it also says what is different this time |
+| `wish` | What the owner asked for in this episode, in their words. A wish for the whole batch goes into every episode. Otherwise leave it empty |
+| `test`, `side` | At most one question from "Worth testing next" and the side to try. Most episodes can do without |
+| `why` | Your reason, for the records. The writer never sees it. This is the only place for numbers |
+
+**A good direction opens a door.** Name a situation and what makes it tense or strange, and stop there. The writer thinks of five ideas inside it. "Marv is a witness in court and swears to tell the whole truth" gives a writer more than a finished plot does, and more than "something funny at court".
+
+**Repeat the quality, never the premise.** Ask what made a film work. Was it the proof in Gus's hand, the public setting, the thing nobody says out loud? Take that into a world the series hasn't been to. Nobody wants fifty versions of the same joke.
+
+**Spread the batch out.** The episodes should differ in world, trouble and opening. At most two of five may share a story type, a place or a film they build on. Read all your directions in a row. If two could end up as the same film, change one.
+
+**Try one thing at a time.** A test only teaches something if the rest of the episode is ordinary, so it fits best in a proven one. Films are compared with others posted on the same day, so it helps to have both sides of a question in one batch. The report then asks the owner to post them together.
+
+**The series comes first.** The brief shows tendencies from few films. [WRITING.md](WRITING.md) says what The Corner is, and no number changes that. Evidence against one of the owner's rules is left out of the brief on purpose. The report shows it to the owner, and nobody else acts on it.
+
+An episode marked `owner` already has a script or brief. It needs no direction and is made as it is.
+
+## If something gets in the way
+
+* **The chat ended or the computer restarted.** The same message in a new chat is enough. Prepare finds the batch, and `showrunner run 54-58` goes on where it stopped. Finished steps are never repeated.
+* **An episode stopped.** The others go on. When they are done, `showrunner run 54-58` tries the stopped ones again. If that doesn't help, put it in the report.
+* **The owner wants a pause.** `showrunner stop 54-58` lets the chats at work finish and starts no new ones.
+* **An accepted plan has been waiting.** It keeps its brief. To plan anew with newer numbers, run `showrunner drop 54-58` and prepare again.
+* **The owner wants other episodes.** `showrunner drop 54-58` gives up everything that isn't finished and says which numbers are free again. Then prepare the new ones.
+* **The owner sends notes or approves a film.** That is a new job for the filmmaking agent of that film. `corner prompt iterate N --notes "TEXT"` and `corner prompt release N --sha SHA` print the message for it.
+
+How the program works inside, and everything else it can do, is in [its own guide](../tools/showrunner/README.md).

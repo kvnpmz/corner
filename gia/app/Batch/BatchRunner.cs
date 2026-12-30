@@ -1,0 +1,222 @@
+using System.Diagnostics;
+using System.Globalization;
+using System.Text.Json.Nodes;
+using static Gia.BatchMath;
+using static Gia.BatchPlans;
+using static Gia.BatchStore;
+
+namespace Gia;
+
+/// Run one independent job per film in the order dictated by the files already on disk.
+public sealed partial class BatchRunner(BatchStore store)
+{
+    public static readonly Dictionary<string,string> Stages=new()
+    {
+        ["write"]="writing the script",["plan"]="writing the brief",["build"]="making the film",["describe"]="noting what the film contains"
+    };
+    static readonly string[] Priority=["describe","build","plan","write"];
+    readonly BatchPlans plans=new(store);
+    readonly BatchServices services=new(store);
+    readonly BatchRecords records=new(store);
+    readonly JsonObject limits=store.Knobs.O("batch");
+    static double Now => (DateTime.UtcNow-DateTime.UnixEpoch).TotalSeconds;
+    static double Tick => double.TryParse(Environment.GetEnvironmentVariable("SHOWRUNNER_TICK"),NumberStyles.Float,CultureInfo.InvariantCulture,
+        out double t) && t>=0 && double.IsFinite(t) ? t : 5;
+    public bool Running(string name) => Locks.LearningHeld(plans.Home(name,".running"));
+    string StopFile(string name) => plans.Home(name,"stop");
+
+    void Note(string name,string text)
+    {
+        string path=plans.Home(name,"log.txt");
+        var old=Existing(path)==null ? "" : File.ReadAllText(path);
+        store.Write(path,old+$"{store.Now:yyyy-MM-dd HH:mm:ss} {text}\n");
+    }
+
+    public JsonObject? Ready(int n)
+    {
+        string master=store.Context.PathTo("masters",$"part{n}.mp4");
+        string candidate=store.Context.PathTo("films",n.ToString(),"out","candidate.mp4");
+        if (Existing(master)==null && Existing(candidate)==null) return null;
+        var says=services.Reply("status",n.ToString());
+        if (says.S("stage") is not ("candidate-ready" or "releasing" or "released")) return null;
+        var movie=says["candidate"] as JsonObject ?? says["master"] as JsonObject ?? [];
+        var media=says["media"] as JsonObject ?? [];
+        string path=movie.S("path");
+        if (path=="") path=media.S("path");
+        if (path=="") return null;
+        string real=store.Context.PathTo(Path.GetFullPath(path,store.Root));
+        if (real!=master && real!=candidate || Existing(real)==null) return null;
+        string sha=movie.S("sha256");
+        if (sha=="") sha=Files.Sha(real);
+        return Data.Object(new { movie=path,sha256=sha,seconds=Rounded(media["duration"]?.Num() ?? 0,2) });
+    }
+
+    JsonObject? Over(int n)
+    {
+        string mark=new BatchHands(store,n).Marker;
+        bool done=Existing(store.Context.PathTo("masters",$"part{n}.mp4"))!=null ||
+            Existing(mark)!=null && File.ReadAllText(mark).Trim()=="finished";
+        return done ? Ready(n) : null;
+    }
+
+    public static int Tries(JsonObject mine,string step) => mine.A("tries").Select(Data.Obj)
+        .Count(t=>t.S("step")==step && !t.B("ok") && !t.B("quick"));
+
+    public string? Stage(int n,JsonObject mine)
+    {
+        if (mine.S("stopped")!="") return null;
+        if (mine["finished"]!=null) return mine.B("described") || Tries(mine,"describe")>=limits.I("tries") ? null : "describe";
+        if (Written(plans.Brief(n))) return "build";
+        return Written(plans.Script(n)) ? "plan" : "write";
+    }
+
+    sealed record Job(string Step,double Since,Process Work);
+
+    Job Begin(string name,int n,string step,JsonObject mine)
+    {
+        string[] args=step=="describe" ? ["describe",n.ToString()] : ["produce",n.ToString(),step];
+        if (step is "write" or "plan" && mine.S("page") is {Length:>0} page)
+        {
+            if (PageChanged(name,n,mine)) throw new Failure($"The direction of Part {n} changed after the plan was checked.");
+            args=[..args,page];
+        }
+        return new(step,Now,services.Detached(args,seconds:(int)(limits.N("film_hours")*3600)));
+    }
+
+    bool PageChanged(string name,int n,JsonObject mine)
+    {
+        if (mine.S("page") is not { Length:>0 } page) return false;
+        return page!=plans.Home(name,$"part{n}.md") || Existing(page)==null || Files.Sha(page)!=mine.S("page_sha");
+    }
+
+    void Finish(JsonObject mine,JsonObject movie)
+    {
+        movie["at"]=Iso(store.Now);
+        mine["finished"]=movie;
+    }
+
+    void Busy(string name,int n,JsonObject mine)
+    {
+        mine["wait_until"]=Now+limits.N("busy_seconds");
+        Note(name,$"Part {n}: another chat is already busy with it, looking again soon");
+    }
+
+    void Settle(JsonObject batch,int n,Job job)
+    {
+        string name=batch.S("name"),step=job.Step,label=Stages[step];
+        int code=job.Work.ExitCode;
+        double took=Now-job.Since;
+        var mine=batch.O("episodes").O(n.ToString());
+        if (code==BatchHands.Busy)
+        {
+            Busy(name,n,mine);
+            return;
+        }
+        var movie=step=="build" ? Ready(n) : null;
+        bool ok=step switch
+        {
+            "write"=>Written(plans.Script(n)),
+            "plan"=>services.Reply("prompt","check",n.ToString()).S("state") is "planned" or "production" or "interrupted",
+            "build"=>movie!=null,
+            _=>records.State(records.Load(n))=="current"
+        };
+        var entry=Data.Object(new {step,at=Iso(store.Now),minutes=Rounded(took/60,1),ok,code});
+        if (ok)
+        {
+            mine.Remove("wait_until");
+            if (movie!=null) Finish(mine,movie);
+            if (step=="describe") mine["described"]=true;
+            Note(name,$"Part {n}: {label} took {took/60:F0} min");
+        }
+        else if (took<limits.N("quick_seconds") && step!="describe")
+        {
+            entry["quick"]=true;
+            mine["quick_since"]??=Now;
+            double waited=(Now-mine.N("quick_since"))/3600;
+            if (waited>limits.N("patience_hours"))
+                mine["stopped"]=$"{label} kept ending at once for {waited:F0} hours. Is the service signed in and within its limits?";
+            else mine["wait_until"]=Now+limits.N("pause_minutes")*60;
+            Note(name,$"Part {n}: {label} ended after {took:F0} s without a result, "+
+                (mine.ContainsKey("stopped") ? "giving up" : $"trying again in {limits.N("pause_minutes")} min"));
+        }
+        else
+        {
+            int failed=Tries(mine,step)+1;
+            if (failed>=limits.I("tries") && step!="describe") mine["stopped"]=$"{label} failed {failed} times";
+            Note(name,$"Part {n}: {label} failed after {took/60:F0} min"+(mine.ContainsKey("stopped") ? ", giving up on this episode" : ""));
+        }
+        if (ok || !entry.B("quick")) mine.Remove("quick_since");
+        (mine["tries"] ??= new JsonArray()).Arr().Add(entry);
+    }
+
+    /// Hold the running lock until every active chat has stopped or written its result.
+    public bool Work(string name)
+    {
+        using var guard=store.TryLock(plans.Home(name,".running"));
+        if (guard==null) return false;
+        var batch=plans.Load(name) ?? throw new Failure($"There is no batch {name}.");
+        if (batch.S("state")!="started") throw new Failure($"Run gia batch run {name} first.");
+        if (limits.I("films_at_once")<1 || limits.I("tries")<1) throw Failure.Usage("Give positive batch limits.");
+        string pid=store.Write(plans.Home(name,"runner.pid"),Environment.ProcessId+"\n");
+        var episodes=batch.O("episodes").ToDictionary(k=>int.Parse(k.Key),k=>k.Value.Obj());
+        Dictionary<int,Job> jobs=[];
+        var stopPath=StopFile(name);
+        try
+        {
+            foreach (var (n,mine) in episodes)
+                if (mine["finished"]==null && Over(n) is JsonObject movie) Finish(mine,movie);
+            Note(name,"working on "+BatchFresh.Parts(episodes.Keys));
+            string? shown=null;
+            while (true)
+            {
+                string stop=Existing(stopPath)==null ? "" : File.ReadAllText(stopPath).Trim();
+                if (stop=="now")
+                {
+                    foreach (var (n,job) in jobs)
+                    {
+                        End(job.Work);
+                        job.Work.Dispose();
+                        Note(name,$"Part {n}: {Stages[job.Step]} was stopped by hand");
+                    }
+                    jobs.Clear();
+                }
+                foreach (var (n,job) in jobs.ToArray())
+                    if (job.Work.HasExited)
+                    {
+                        jobs.Remove(n);
+                        using (job.Work) Settle(batch,n,job);
+                    }
+                var waiting=episodes.Where(k=>!jobs.ContainsKey(k.Key)).Select(k=>(Part:k.Key,Step:Stage(k.Key,k.Value)))
+                    .Where(k=>k.Step!=null).OrderBy(k=>Array.IndexOf(Priority,k.Step)).ThenBy(k=>k.Part).ToArray();
+                if (stop=="")
+                    foreach (var (n,step) in waiting)
+                    {
+                        var mine=episodes[n];
+                        if (jobs.Count>=limits.I("films_at_once") || mine.N("wait_until")>Now) continue;
+                        if (step!="describe" && store.Held($"produce{n}")) { Busy(name,n,mine); continue; }
+                        if (step=="build" && Over(n) is JsonObject movie) { Finish(mine,movie); continue; }
+                        jobs[n]=Begin(name,n,step!,mine);
+                        Note(name,$"Part {n}: {Stages[step!]} starts");
+                    }
+                batch["now"]=Data.Object(jobs.ToDictionary(k=>k.Key,k=>new {step=k.Value.Step,since=k.Value.Since}));
+                bool finished=waiting.Length==0 && jobs.Count==0;
+                batch["state"]=finished ? "finished" : "started";
+                if (finished) batch["guides_after"]=plans.Guides();
+                string latest=batch.ToJsonString();
+                if (latest!=shown) { plans.Save(batch); shown=latest; }
+                if (jobs.Count==0 && (stop!="" || finished))
+                {
+                    Note(name,finished ? "finished" : "stopped by hand");
+                    new BatchSummary(store).Build(name,ending:true);
+                    return true;
+                }
+                Thread.Sleep(TimeSpan.FromSeconds(Tick));
+            }
+        }
+        finally
+        {
+            foreach (var job in jobs.Values) job.Work.Dispose();
+            File.Delete(pid);
+        }
+    }
+}

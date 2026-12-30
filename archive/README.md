@@ -1,25 +1,29 @@
 # The archive
 
-Finished and retired work, kept to learn from or to rebuild something. Nothing here is an instruction. For anything new, start with [The Corner](../corner/README.md).
+Finished and retired work, kept to learn from or to rebuild something. Nothing here is an instruction. For anything new, start with [GIA](../gia/README.md).
 
-Git tracks this page, a few reports and some move lists. Keep a separate backup of the archive.
+## Python Corner
+
+[The former Python studio](python-corner/corner/README.md) and [its tools](python-corner/tools/) moved together on 30 December 2026. The `corner` command opens this archived copy. GIA still reads its films and library. The original film records remain in [corner/](corner/).
+
+Git tracks the source, guides and selected records. Keep a separate backup of the archive.
 
 There are four kinds of old material, and they are kept apart:
 
-* [Delivered films](#delivered-films) are in `corner/films/`.
+* [Delivered films](#delivered-films) are in `python-corner/corner/films/`.
 * [How each film was made](#how-each-film-was-made) is here, mostly in `corner/`.
 * [Studies and older projects](#studies-and-older-projects) are here too.
 * [What waits to be deleted](#what-waits-to-be-deleted) is in `discard/`, outside the archive.
 
 ## Delivered films
 
-The finished MP4s in [corner/films](../corner/films/) are backed up separately and stay out of Git. Git tracks the cards and, from Part 16, the check records.
+The finished MP4s in [corner/films](python-corner/corner/films/) are backed up separately and stay out of Git. Git tracks the cards and, from Part 16, the check records.
 
 `corner-releases/` in this folder holds a short log of each release since Part 19. Corner reads it if a release was interrupted, so leave it alone.
 
 ## How each film was made
 
-[Release history](../corner/history/README.md) says what survives of each film and how to find a script, a voice or the exact code.
+[Release history](python-corner/corner/history/README.md) says what survives of each film and how to find a script, a voice or the exact code.
 
 | Folder | What it holds |
 |---|---|

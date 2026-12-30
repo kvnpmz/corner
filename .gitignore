@@ -68,7 +68,7 @@ vidkit/projects/*/stills/
 
 # frozen legacy trees (archive/shorts, archive/films-early, archive/legacy, archive/scratch)
 /archive/
-# waits to be deleted by the owner, see discard/README.md
+# Held for owner review, see discard/README.md
 /discard/
 
 # vendored clones, tool builds, media, generated outputs (not source)
@@ -79,10 +79,10 @@ vidkit/projects/*/stills/
 /tools/watch-skill/
 /tools/rea-video/
 /tools/polyfork/
-/corner/frames/
-/corner/workprint/
-/corner/stills/
-/corner/audio/
+/archive/python-corner/corner/frames/
+/archive/python-corner/corner/workprint/
+/archive/python-corner/corner/stills/
+/archive/python-corner/corner/audio/
 colab_faq.txt
 compare.txt
 kphone.txt
@@ -148,15 +148,16 @@ kphone.txt
 
 # Machine-local stores, credentials and run state
 /realkevbase_analytics/
+/gia/realkevbase_analytics/
 /.pnpm-store/
 .env
 .env.*
-/tools/corner/metrics/episodes.jsonl
-/tools/corner/.listening/
+/archive/python-corner/tools/corner/metrics/episodes.jsonl
+/archive/python-corner/tools/corner/.listening/
 /tools/session-monitor/spike/control.json
 
 # Local car references, scratch renders and exported boards
-/corner/car/2026-12-16_22-15-28.png
+/archive/python-corner/corner/car/2026-12-16_22-15-28.png
 
 # Style studies retain scripts, shaders, notes and viewer templates.
 /test/**/.cache/

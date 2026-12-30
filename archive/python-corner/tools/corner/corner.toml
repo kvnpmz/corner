@@ -1,0 +1,61 @@
+[project]
+root = "/workspace/archive/python-corner/corner"
+venv_python = "/workspace/venv/bin/python3"
+checker = "/workspace/archive/python-corner/tools/video_check.py"
+release_tool = "/workspace/archive/python-corner/tools/corner/release/corner-release"
+repo_map = "repo_map.py"
+
+[limits]
+output_lines = 15
+status_lines = 20
+metrics_lines = 25
+error_excerpt_lines = 20
+error_excerpt_bytes = 2048
+build_wait_seconds = 240
+max_wait_seconds = 280
+voice_slots = 1
+render_slots = 2
+transcribe_slots = 0
+transcribe_backend = "vulkan"
+cpu_threads = 0
+mesh_workers = 0
+sizing = "current"
+queue_timeout_seconds = 1800
+lock_dir = "/dev/shm/corner-locks"
+log_dir = "/dev/shm/corner-logs"
+cache_dir = "/dev/shm/corner-cache"
+
+[metrics]
+baseline = "/workspace/archive/python-corner/tools/corner/baseline-2026-12-14.json"
+sessions = "/workspace/archive/python-corner/tools/corner/metrics/sessions.toml"
+episodes_jsonl = "/workspace/archive/python-corner/tools/corner/metrics/episodes.jsonl"
+goose_db = "/root/.local/share/goose/sessions/sessions.db"
+codex_dir = "/root/.codex/sessions"
+claude_dir = "/root/.claude/projects/-workspace"
+codex_index = "/root/.codex/session_index.jsonl"
+goose_cutoff = "2026-12-12 22:00"
+
+[doctor]
+blender = "/workspace/tools/blender/current/blender"
+pocket_tts = "/workspace/tools/pocket-tts/say"
+phonon = "/workspace/tools/phonon/say"
+nano = "/workspace/tools/nano/hear"
+
+[listen]
+codex = "codex"
+login = "/root/.codex/auth.json"
+store = "/workspace/archive/python-corner/tools/corner/.listening"
+
+[targets]
+poll_share = 0.10
+production_calls = 350
+production_input_M = 45.0
+human_msgs = 40
+prod_active_min = 50
+
+[verify]
+standard_tests = ["test_preflight", "smoke", "gates", "exhaustive"]
+script_command = ["sh", "next/run", "{script}"]
+step_timeout_seconds = 1800
+excerpt_lines = 8
+

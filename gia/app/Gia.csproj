@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Gia</AssemblyName>
+    <RootNamespace>Gia</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.dll" Private="true" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" Private="true" />
+    <PackageReference Include="Silk.NET.OpenGL" Version="2.23.0" />
+    <PackageReference Include="KeraLua" Version="1.4.9" />
+    <PackageReference Include="CsCheck" Version="5.0.2" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <None Include="$(RootDir).build/native/lib/libgia_native.so" CopyToOutputDirectory="PreserveNewest" Link="libgia_native.so" Condition="Exists('$(RootDir).build/native/lib/libgia_native.so')" />
+  </ItemGroup>
+  <PropertyGroup>
+    <InputStamp>$(BaseIntermediateOutputPath)$(Configuration)/engine.inputs</InputStamp>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(InputStamp)" LogicalName="Gia.Engine.inputs" />
+    <Content Include="$(InputStamp)" Link="engine.inputs" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="ProductionInputs" BeforeTargets="PrepareForBuild">
+    <ItemGroup>
+      <EngineCode Include="**/*.cs" Exclude="obj/**;bin/**;Review/Viewing*.cs;Audit/**;Workshop/**;Commands/Workshop.cs;Index/**;Commands/IndexCommand.cs;Batch/**;Commands/BatchCommand.cs;Numbers/**;Commands/NumbersCommand.cs;Inspection/**;Catalog/**;Commands/Metrics.cs;Commands/Inspect.cs;Commands/Status.cs;Commands/Stop.cs;Commands/Doctor.cs;Commands/Help.cs;Commands/LookCommand.cs;Jobs/Progress.cs;Planning/Catalog.cs" />
+      <EngineCode Include="Catalog/Repairs.cs;Catalog/RepairAdvice.cs" />
+    </ItemGroup>
+    <GetFileHash Files="@(EngineCode)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="EngineDigest" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(InputStamp)" Lines="@(EngineDigest->'%(Identity) %(FileHash)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+</Project>

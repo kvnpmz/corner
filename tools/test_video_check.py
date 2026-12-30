@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 
-TOOL = Path(__file__).with_name("video_check.py").resolve()
+TOOL = Path(__file__).resolve().parents[1] / "archive/python-corner/tools/video_check.py"
 
 PLAY = """
 from pathlib import Path

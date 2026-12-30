@@ -7,7 +7,7 @@ Part 53 reached the owner four times with Gus's forearm broken in a close shot. 
 ## The evidence
 
 * Broken: `/workspace/archive/corner/part53/versions/6c325eeaad90824731544b918b911d1f08e458a2a3f345296e0eba7cdfe1c194.mp4` from 3.4 to 5.2 seconds. That is the shot `charge`, frames 102 to 156. The two older movies in that folder show the same arm.
-* Fixed: `/workspace/corner/films/part53.mp4` at the same time.
+* Fixed: `/workspace/archive/python-corner/corner/films/part53.mp4` at the same time.
 
 ## The goal
 
@@ -33,6 +33,6 @@ These are suggestions. Measure before you choose.
 
 * This job starts a few short test chats. The owner was told so with the prompt.
 * Work in this folder until the check is proven.
-* Films are now made in batches by Showrunner, see `/workspace/corner/PRODUCING.md` and `/workspace/tools/showrunner/README.md`. Change the engine, the tools or a guide only when no film is being made, and change a guide by the smallest sentence that does the job.
+* Films are now made in batches by Showrunner, see `/workspace/archive/python-corner/corner/PRODUCING.md` and `/workspace/archive/python-corner/tools/showrunner/README.md`. Change the engine, the tools or a guide only when no film is being made, and change a guide by the smallest sentence that does the job.
 * Release, upload and delete nothing. Commit only if the owner asks.
 * Report to the owner in plain English, the result first.

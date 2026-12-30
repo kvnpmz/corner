@@ -10,7 +10,7 @@ from array import array
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-ENGINE = TOOLS.parent / "corner" / "engine"
+ENGINE = TOOLS.parent / "archive" / "python-corner" / "corner" / "engine"
 PYTHON = "/workspace/venv/bin/python3"
 SCENE = """
 import json, sys

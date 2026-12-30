@@ -1,0 +1,59 @@
+[series]
+name = "Goon Intelligence Agency"
+
+[paths]
+corner = "/workspace/archive/python-corner/corner"
+archive = "/workspace/archive/corner"
+pocket_tts = "/workspace/tools/pocket-tts/say"
+phonon = "/workspace/tools/phonon/say"
+blender = "/workspace/tools/blender/current/blender.real"
+nano = "/workspace/tools/nano"
+
+[listener]
+name = "nano"
+backend = "vulkan"
+
+[drawing]
+path = "native"
+
+[limits]
+output_lines = 15
+status_lines = 20
+metrics_lines = 25
+error_excerpt_lines = 20
+error_excerpt_bytes = 2048
+build_wait_seconds = 240
+max_wait_seconds = 280
+voice_slots = 1
+render_slots = 2
+transcribe_slots = 0
+cpu_threads = 0
+mesh_workers = 0
+sizing = "current"
+queue_timeout_seconds = 1800
+
+[listen]
+judge = "codex"
+codex = "codex"
+
+[look]
+claude = "claude"
+codex = "codex"
+
+[verify]
+step_timeout_seconds = 1800
+excerpt_lines = 8
+
+[metrics]
+sessions = "metrics/sessions.toml"
+baseline = "metrics/baseline.json"
+episodes_jsonl = "metrics/episodes.jsonl"
+goose_db = "metrics/goose.sqlite"
+codex_dir = "metrics/codex"
+codex_index = "metrics/session_index.jsonl"
+claude_dir = "metrics/claude"
+goose_cutoff = "2026-12-12 22:00"
+
+[batch]
+runner = "goose"
+goose = "goose"

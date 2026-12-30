@@ -1,6 +1,7 @@
 """Contract, mutation and real-worker tests for the opt-in episode constraints."""
 
 import copy
+import importlib.util
 import json
 import tempfile
 import unittest
@@ -8,7 +9,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from tools import test_video_check as fixtures
-from tools import video_check as vc
+
+spec = importlib.util.spec_from_file_location("video_check", fixtures.TOOL)
+vc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(vc)
 
 
 def compose(events, fps=30, rate=48000):

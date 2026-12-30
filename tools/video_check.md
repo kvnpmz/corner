@@ -3,7 +3,7 @@
 `corner check N` opens an episode's scene and tries to break it before you spend time on a render. It draws a few small test frames, moves lines earlier and later, and looks for people, props and sound that stop fitting together. It never makes a movie.
 
 ```sh
-cd /workspace/corner
+cd /workspace/archive/python-corner/corner
 corner check N            # the normal check
 corner check N --deep     # more cases, and a comparison of pictures
 corner check N --replay   # repeat the saved failures while you repair them
@@ -100,7 +100,7 @@ The normal directed scene check repeats frame zero after seeking to the middle. 
 You rarely need this. `corner check N` runs the same thing from the workspace folder:
 
 ```sh
-python3 tools/video_check.py episodes/partN --force
+/workspace/venv/bin/python3 -B archive/python-corner/tools/video_check.py episodes/partN --force
 ```
 
 `--force` ignores a saved pass, `--deep` and `--replay` work as above, and `--frames 14 93` adds frames. `--root` names another project folder, and `--legacy` is for films older than the current scene format.
@@ -121,4 +121,4 @@ uv pip install --python venv/bin/python -r tools/video_check.requirements.txt
 python3 -B -m unittest tools.test_video_check tools.test_video_constraints
 ```
 
-The shared scene tests are `corner/engine/scene_checks.py` and `scene_trials.py`. To run them without an episode, use `/workspace/venv/bin/python3 -B -m unittest discover -s tests -p test_scene_checks.py` from `tools/corner`.
+The shared scene tests are `archive/python-corner/corner/engine/scene_checks.py` and `scene_trials.py`. To run them without an episode, use `/workspace/venv/bin/python3 -B -m unittest discover -s tests -p test_scene_checks.py` from `archive/python-corner/tools/corner`.

@@ -16,4 +16,4 @@ The scripts ran inside a scratch copy whose engine matches the archived directio
 
     sh episodes/part24/run /workspace/test/clipping_audit/scripts/demo.py
 
-`DEMO_ONLY="automatic declared known sunk"` picks the runs. The scripts load the new mesh_checks, production and render_cut from /workspace/corner/engine by path, so the frozen receipts still match.
+`DEMO_ONLY="automatic declared known sunk"` picks the runs. The scripts load the new mesh_checks, production and render_cut from /workspace/archive/python-corner/corner/engine by path, so the frozen receipts still match.

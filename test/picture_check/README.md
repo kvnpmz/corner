@@ -1,6 +1,6 @@
 # The picture check
 
-Can somebody who didn't make a film catch a broken arm before the owner does? Yes. This folder shows how it was tried on 28 December 2026. What came out of it is the command [`corner look`](../../tools/corner/README.md#looking-and-listening). [TASK.md](TASK.md) is the job as it was given.
+Can somebody who didn't make a film catch a broken arm before the owner does? Yes. This folder shows how it was tried on 28 December 2026. What came out of it is the command [`corner look`](../../archive/python-corner/tools/corner/README.md#looking-and-listening). [TASK.md](TASK.md) is the job as it was given.
 
 ## Why nobody had seen the arm
 

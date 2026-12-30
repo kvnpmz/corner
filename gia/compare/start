@@ -1,0 +1,126 @@
+#!/bin/bash
+set -euo pipefail
+
+usage="usage: start N
+Prints the task for one film chat: make GIA's Part N tell the same script as
+The Corner's released Part N, then make the split-screen movie. Give the chat
+this output as its whole task. It writes a small note into .tmp and, for a
+part GIA has no film for yet, that part's brief."
+
+root=/workspace/gia
+project="$root"
+n=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --project) shift; project="${1:?--project needs a folder}" ;;
+        -h|--help) echo "$usage"; exit 0 ;;
+        *[!0-9]*|"") echo "$usage" >&2; exit 2 ;;
+        *) n="$1" ;;
+    esac
+    shift
+done
+[ -n "$n" ] || { echo "$usage" >&2; exit 2; }
+
+old="/workspace/archive/corner/part$n"
+released="$old/SCRIPT.md"
+brief="$old/PROMPT.md"
+left="/workspace/archive/python-corner/corner/films/part$n.mp4"
+film="$project/films/$n"
+
+gia() {
+    if [ "$project" = "$root" ]; then
+        "$root/gia" "$@"
+    else
+        "$root/gia" "$@" --project "$project"
+    fi
+}
+
+if [ ! -f "$left" ] || [ ! -f "$released" ]; then
+    cat <<EOF
+STOP. The Corner has not released Part $n yet.
+A comparison needs that film first: its movie at $left
+and its script at $released.
+Tell the owner exactly this and do nothing else.
+EOF
+    exit 1
+fi
+
+work=$(mktemp -d /tmp/start.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+mkdir -p "$project/.tmp"
+note="$project/.tmp/compare-note-$n.md"
+
+cat > "$note" <<EOF
+The owner compares this film with The Corner's released Part $n, so both must tell the same script.
+The released script is $released. From the old film read that one file and nothing else.
+Every spoken line in it is exact here: same words, same speaker, same order, none added and none dropped.
+What happens between the lines follows that script too. Where the brief or the current cut tells it differently, the script wins.
+Sets, cameras, timing, voices and performances are yours.
+Stop at the first review movie that passes its checks. Write what you would still improve into films/$n/notes.md and do not start another round.
+EOF
+
+chown 1000:1000 "$project/.tmp" "$note" 2>/dev/null || true
+
+echo "TASK FOR ONE FILM CHAT. Work in $root."
+echo
+
+if [ -f "$film/script.md" ]; then
+    if [ "$project" = "$root" ] && [ -f "$film/out/candidate.mp4" ] && "$root/compare/beside" "$n" --check > /dev/null 2>&1; then
+        cat <<EOF
+GIA's Part $n already tells the released script.
+Run $root/compare/beside $n
+Tell the owner the path it prints. Then stop.
+EOF
+        exit 0
+    fi
+    if ! gia prompt iterate "$n" --notes "@$note" > "$work/message.txt" 2>&1; then
+        {
+            echo "Continue Goon Intelligence Agency Part $n with the notes below. Start from ./gia status $n --resume --brief."
+            echo
+            cat "$note"
+        } > "$work/message.txt"
+    fi
+else
+    [ -f "$brief" ] || { echo "STOP. The old brief of Part $n is missing: $brief. Tell the owner and do nothing else."; exit 1; }
+    if [ ! -f "$film/brief.md" ]; then
+        title=$(head -n 1 "$brief" | awk -F' • ' 'NF >= 3 { print $NF }')
+        [ -n "$title" ] || { echo "STOP. No title found in the first line of $brief. Tell the owner and do nothing else."; exit 1; }
+        rule="- The whole script is fixed. Every spoken line of \`$released\` is exact here: same words, same speaker, same order, none added and none dropped. Where a draft line or a beat elsewhere in this brief differs from that script, the script wins."
+        awk -v rule="$rule" '
+            /^## This film/ { on = 1 }
+            /^## How to work/ { on = 0 }
+            on && /^### Flexible/ { print rule; print "" }
+            on { print }
+        ' "$brief" > "$work/film.md"
+        grep -q '^### Flexible' "$work/film.md" || { echo "STOP. The old brief of Part $n has no Flexible section, so the script rule could not be added. Tell the owner and do nothing else."; exit 1; }
+        cp "$work/film.md" "$project/.tmp/compare-brief-$n.md"
+        if ! gia prompt save "$n" "$project/.tmp/compare-brief-$n.md" --title "$title" > "$work/save.txt" 2>&1; then
+            echo "STOP. GIA refused the brief for Part $n:"
+            cat "$work/save.txt"
+            echo "Tell the owner exactly this and do nothing else."
+            exit 1
+        fi
+        chown -R 1000:1000 "$film" "$project/.tmp/compare-brief-$n.md" 2>/dev/null || true
+    fi
+    gia prompt produce "$n" > "$work/message.txt" 2>&1 || { echo "STOP. GIA could not print the kickoff for Part $n:"; cat "$work/message.txt"; exit 1; }
+    {
+        echo
+        echo "The owner's note. It comes first wherever the brief says something else."
+        echo
+        cat "$note"
+    } >> "$work/message.txt"
+fi
+
+grep -v '^RESULT ' "$work/message.txt"
+
+cat <<EOF
+
+RULES FOR THIS JOB
+
+1. Change nothing outside $root.
+2. If the same step fails three times, stop and say what failed.
+3. When the checked review movie is ready, run $root/compare/beside $n
+   It compares every spoken line with the released script and then makes the split-screen movie.
+   If it prints STOP, fix what it names and run it again.
+4. End with the path that beside printed, the running time and what you could not judge. Then stop. Release nothing.
+EOF

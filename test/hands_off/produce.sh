@@ -8,8 +8,8 @@ GUIDES="$ROOT/test/hands_off"
 OUT="$GUIDES/part$N"
 LOG="$OUT/log.txt"
 CORNER="$ROOT/venv/bin/corner"
-SCRIPT="$ROOT/corner/scripts/part$N.md"
-BRIEF="$ROOT/corner/episodes/part$N/PROMPT.md"
+SCRIPT="$ROOT/archive/python-corner/corner/scripts/part$N.md"
+BRIEF="$ROOT/archive/python-corner/corner/episodes/part$N/PROMPT.md"
 DIRECTION="${PAGE:+ Its direction is in $PAGE.}"
 
 case "$STEP" in all|write|plan|build) ;; *) echo "unknown step $STEP" >&2; exit 2 ;; esac
@@ -39,14 +39,14 @@ write_script() {
   [ -s "$SCRIPT" ] && { say "keeping the script that is there"; return; }
   CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 chat writing 1_writing "${HANDS_OFF_WRITE_SECONDS:-1500}" claude-acp fable "Write The Corner Part $N" \
     "Write The Corner Part $N on your own, following $GUIDES/WRITE_ALONE.md.$DIRECTION"
-  [ -s "$SCRIPT" ] || stop "no script at corner/scripts/part$N.md"
+  [ -s "$SCRIPT" ] || stop "no script at archive/python-corner/corner/scripts/part$N.md"
 }
 
 write_brief() {
   [ -s "$BRIEF" ] && { say "keeping the brief that is there"; return; }
   chat planning 2_planning "${HANDS_OFF_PLAN_SECONDS:-1800}" codex-acp gpt-6.3-astra "Plan The Corner Part $N" \
     "Plan The Corner Part $N using $SCRIPT, following $GUIDES/PLAN_ALONE.md.$DIRECTION"
-  [ -s "$BRIEF" ] || stop "no brief at corner/episodes/part$N/PROMPT.md"
+  [ -s "$BRIEF" ] || stop "no brief at archive/python-corner/corner/episodes/part$N/PROMPT.md"
 }
 
 has_movie() {
