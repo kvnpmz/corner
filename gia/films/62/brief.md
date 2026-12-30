@@ -3,114 +3,76 @@
 ## This film
 ### Story
 
-For a month Gus and Marv have sat outside Gooners Anonymous to see which agent goes in there, and tonight Marv's phone joins the WiFi all by itself. By the end the whole agency is in the street, applauding the man they have suspected all along. It's Gus, because Gus is the name Marv uses in there.
+The Director got an award in the mail congratulating Agent Gus on 6 years at Gooners Anonymous. Gus has never been. He has parked across from the club with his partner to catch whoever signed up under his name. His partner's phone connects to the WiFi.
 
-1. Two men in a parked car at night, and nothing odd to see. Gus reads the phone on the dash out loud. Marv's only complaint is that it's supposed to be anonymous.
-2. Across the street is a black door with a brass bell and no sign. Whoever goes in there gets 90 days in the desert with no lotion. Gus looks at the phone and then at Marv, and still says "whoever". Marv is sorry for the man.
-3. The door opens and a man comes out with his collar up. Gus gets the binoculars on him. Before the man reaches the light, Marv puts his pistol out of his own window and shoots out the streetlight above the car. It was the last one in the street. A gentleman looks the other way.
-4. Now the phone is the only light, and it says HAPPY 6 YEARS! Marv has never quit. He goes because he says he's a gooner and everybody claps.
-5. That gets Gus talking. Everybody at work keeps hugging him, and nobody will shake his hand. He holds it out to show Marv. Marv doesn't shake it either.
-6. It has been a long month. Gus switches the song off. Marv politely passes him the handset, and Gus tells the Director he's ready to give him a name. He takes no pleasure in it. Then he asks Marv what name he uses in there.
-7. Marv peels the back off a sticker and answers with his rhyme. On the last word the sticker goes on his chest. HELLO MY NAME IS GUS.
-8. Nothing moves. Gus reads it. Then he looks down at his own right hand. In the dark in front of the car one person starts to clap. Then another. Then a lot of people. Gus turns the headlights on, and there is the whole agency. They couldn't be prouder of him. The Director has his arms wide open. Nobody offers a hand.
-9. Marv moves the sticker from his own shirt to Gus's and pats it flat. Gus turns to him for help. Marv is looking the other way.
-
-What the audience knows: until the last word of the rhyme, only Marv knows that he calls himself Gus in there. That word changes everything before it. "Poor guy" was about Gus. The hugs were sympathy. The month in the car was the Director giving Gus time to own up. So nothing earlier shows it or hints at it, and nobody explains it afterward.
+1. Establish what the Director got and show us what he knows. Only the written name from the signup form appears on the award. He knows exactly who Gus is. He and his staff are outside the club for a congratulatory surprise. Nobody from the club identifies a face to them.
+2. The real Gus resents the hugs at work. A member slips out, Marv respectfully puts out the streetlight. Then Marv's own phone gives him away.
+3. Marv loves the applause. He registered as his partner. Let the words do the revealing. His own membership record explains where the name on the award came from.
+4. In the headlights Gus meets his very own standing ovation. The Director proudly holds up the exact same award. Marv, a gentleman, looks the other way.
 
 ### Fixed
 
-- The owner likes each film to have the pink coupe, one of their two songs and a gun moment that is safe for YouTube and TikTok, where they fit. This film has all three.
-- The first frame is plain. The first line does the hooking. (tried out on purpose, not a wish of the owner)
-- Marv’s rhyme is the last thing spoken.
+- The owner's question about the old cut is why the agency wouldn't know Marv's face. They DO know both faces. Workplace and club are entirely separate groups. The agency learned about Gus by mail and sent no observer. The certificate bears the name Marv gave at signup, no photo. Make the connection explicit in the dialogue, visually match the name and 6 years to Marv's registration. Never switch a sticker to trick them. They know the real Gus and applaud him.
+- Keep the Gooners Anonymous stakeout in the pink coupe, WiFi, lamp, applause, handshake, quitting and “gentleman” jokes. Keep the closing Marv rhyme as the last words. Keep Neon Drive and the safe upright pistol beat. Drop the desert punishment and mixed messages. This is a surprise celebration, the exact thing Marv likes.
+- No requirement to know a previous episode. Leave room to see the joke in the faces after the last word.
 
 ### Flexible
 
-Everything here is a suggestion. The draft's lines have been tightened, because it read at about 61 seconds.
+Suggested lean cut. Begin on the two agents in the parked car as before. A close view of a copy or phone photo of the certificate shows where the name is. No photograph of a member. Aim to keep the strong original reads.
 
-Gus: Gooners Anonymous. Marv, your phone just joined their WiFi.
-Marv: It's supposed to be anonymous, Gus.
+Gus: Gooners Anonymous sent my boss an award for me.
+Marv: Congratulations, Gus.
+Gus: I've never been in there.
 
-The black door across the street.
+Let us see the award. GOONERS ANONYMOUS, AGENT GUS, 6 YEARS. A big distinctive gold seal. In dialogue use “the Director” instead of “my boss” if it plays better.
 
-Gus: We've sat here a month to see which agent goes in there.
-Marv: Any luck?
-Gus: Whoever it is gets 90 days in the desert. No lotion.
-Marv: Poor guy.
+Gus: Somebody signed up under my name.
+Marv: Well, it's supposed to be anonymous, Gus.
+Gus: All the Director got was a name. No picture.
+Gus: Everybody at work keeps hugging me. Nobody will shake my hand.
+Marv: That's just good manners.
 
-The door opens. Binoculars. 1 shot. The street goes dark and quick footsteps hurry away. Gus still has the binoculars up.
+Keep the offered hand. Gus's eyes go to the black door across the street.
+
+Gus: Tonight I'm getting a picture.
+
+The club door opens. Gus raises his camera or camera binoculars. Marv shoots out the last streetlight straight up, as in the existing safe shot. The member escapes unseen.
 
 Gus: That was the last streetlight, Marv.
 Marv: A gentleman looks the other way.
 
-The phone lights up.
+In the dark Marv's phone lights up. Give us the notification and then his face.
 
-Gus: 6 years, and you haven't quit.
+Gus: Marv, your phone just joined their WiFi.
+
+A beat. On the same phone the familiar gold seal and HAPPY 6 YEARS. The instant Gus notices, he knows. He's sitting beside the member.
+
+Gus: 6 years, and you haven't quit?
 Marv: I quit every night, Gus. Right after.
 Gus: Then why go?
 Marv: I say I'm a gooner, and everybody claps.
-Gus: Everybody at work keeps hugging me. Nobody will shake my hand.
 
-Marv looks at the hand Gus is holding out, and leaves it there.
+Gus shuts off the radio. His eyes move from the 6 on the award to the 6 on Marv's phone. Let the penny drop.
 
-Marv: That's just good manners.
-
-Song off. The handset.
-
-Gus: Tell the Director I'm ready to give him a name.
-
-He hangs it up.
-
-Gus: What name do you use in there?
+Gus: What name did you put on the form?
 Marv: A gentleman goons without any fuss. Out here I'm Marv. In there I'm Gus.
 
-Words to protect
+On “Gus” Marv proudly shows his own club ID with GUS, the matching seal and 6 YEARS. If the old name sticker works better use it as proof on MARV alone. It stays on him below the dash or out of the crowd's view. The audience sees the lie. The club has never met the real Gus. Don't move a sticker.
 
-- "Gooners Anonymous" stays at the very front. In the draft it came 3 to 5 seconds into the line, and a listening check heard "Gunner's" there. In front it was clear every time.
-- "Everybody claps", "Nobody will shake my hand" and "ready to give him a name" have to be easy to hear. The ending is built on them.
-- Marv says "Gus" twice before the rhyme. A new viewer has to know which man is Gus by then.
-- It's "a month" and not the draft's 3 weeks, because Marv already spent 3 weeks on a stakeout in Part 47.
-- "Any luck?" and "Poor guy" are sincere. Marv thinks he is the only man in the car with any manners. He never lies and never gives Gus a knowing look.
+Silence. A single clap outside. More hands. Headlights. The agency party under HI GUS! The Director has the same award and a hug ready for the real Gus in the driver's seat. Stage him on Gus's side, make his target unmistakable. No suitcase. Gus looks to Marv for help. Marv turns to his own window in exactly the shot from “A gentleman looks the other way.” Don't let the applause drown the last line. Hold the reaction.
 
-Picture
-
-- Use the same camera position for 3 pictures. The first frame, "A gentleman looks the other way" and the last frame all show both men through the windshield, with Gus at the wheel. In the second and the third, Marv's head is turned to his own window.
-- In the first frame the phone lies on the dash with its screen turned to them, so we can't read it. No black door, no sticker and nobody in the street. Gus starts to speak almost at once.
-- The coupe is parked right under the lamp, on Marv's side. The door is across the street on Gus's side. The pistol only ever points straight up, over an empty sidewalk, and it is back in the holster before anybody speaks.
-- The phone says GOONERS ANONYMOUS and HAPPY 6 YEARS! It must not show a name.
-- The sticker comes out of his jeans pocket with its back to us. GUS is in thick marker and bigger than everything else on it. It sits above the print on both shirts.
-- To move the sticker, let a cut hide the peeling. His hand is on his own chest, and then the same hand is patting Gus's.
-- Show the crowd from behind the 2 men, over their shoulders. A dozen plain figures or more, clapping out of step, proud and not grinning. Behind them hangs a banner, HI GUS! It is what everybody says back at a meeting, so it answers the sticker, and it tells anybody watching without sound who they came for.
-- Beside the Director a woman holds a packed suitcase with a sun hat on top. Keep it in the same shot.
-- The Director has been mentioned in Parts 37 and 51. I found no film that shows him, so design somebody the series can use again.
-- Holds in `house/holds.lua`, from `gia help holds`: "Phone at the ear" for the handset, "Hand over a dish" for passing it and "Two hands on a pistol" for the grip. There is no example for binoculars or a sticker.
-
-Sound
-
-- Neon Drive, low on the car radio and already playing on the first frame. It stays at one level, so switching it off is easy to hear. Skyline would work too.
-- The song goes off before the call and stays off. After the rhyme comes about a second with no voice and no music. Then 1 pair of hands. The applause is the music at the end, and it runs to the last frame.
-- Only Gus and Marv speak, so there are no new voices. We never hear the Director answer.
-
-If it runs long, swap the 4 lines from "6 years" to "everybody claps" for these 2, and let Marv say "That's just good manners, Gus." so his name still comes twice. It saves about 4 seconds. Never cut the claps in the dark, the sticker or Marv's turned head.
-
-Gus: 6 years, and you haven't quit.
-Marv: Quit? I say I'm a gooner, and everybody claps.
+If long, trim repeated words on the award or lose the escaping figure before sacrificing the hand, applause or proof. If short, let the offered hand, the look at the phone, the certificate and Gus's reaction breathe.
 
 ### References
 
-- `/workspace/archive/python-corner/corner/films/part18.mp4` at 52.00 seconds. Both men through the windshield, in the approved look. Go closer. Their faces are small here, and the hood fills the bottom third.
-- `/workspace/archive/python-corner/corner/films/part54.mp4` at 51.67 and 53.33 seconds. The coupe on a street at night, then Gus at the wheel with his face easy to read.
-- `/workspace/archive/python-corner/corner/films/part25.mp4` at 40.00 seconds. From behind the coupe, over both heads, to a lit window. This is the view for the headlights and the crowd.
-- `/workspace/archive/python-corner/corner/films/part42.mp4` at 40.00 seconds. How plain a guest in the background can be.
-- `library/music/neon_drive.wav` from 0.00 seconds. It keeps one level until about 55.
+- This film's existing windshield shots, street and coupe, crowd, Director, name card and clapping. The same man at the wheel from the first shot to the last.
+- `library/music/neon_drive.wav` already on the radio. Keep the applause as the last sound.
 
 ### Unresolved
 
-- Does a stranger get the ending? The last 8 seconds carry the whole joke. Make only those seconds first, rough and at phone size, and show them without sound to somebody who hasn't seen the film. They should be able to say who the crowd came for and why Gus wants help. If they can't, make the sticker and the banner bigger before adding anything.
-- Length. A rough reading of these lines in both voices came to 58.8 seconds with every silence as short as it should go. The last word ended at 51.3. The 2 line version came to 55.0. Choose in the first cut with sound, and don't speed up a line to make room.
-- Faces in the dark. From the shot to the headlights, about 35 seconds, only the phone and the radio light them. Try 1 still of each man at phone size. If a face sinks, let some light in from the houses.
-- The shot. Door, man, binoculars, pistol and darkness have about 2 seconds between them. Try a rough clip. If it's too much, the door can open on "Poor guy", or we see the man only through the binoculars.
-- The sticker. Look at it at phone size, on the black shirt and then on the white one. Check his fingers on both chests.
-- Voices. A listening check heard every line. It keeps missing the "It's" in Marv's first line, and it mostly hears "The gentleman" in the rhyme. Neither changes the meaning, but try another reading of each. The raw readings leave holes to close, 1.5 seconds after "Gooners Anonymous." and about 1 second before "Right after." and before "In there I'm Gus." Leave half a second in the last two.
+1. Can a listener who has never seen a frame say who really attends, who got the credit and exactly why the boss has the wrong name? Test that without giving the answer away.
+2. Does the award read at phone size? Can we tell the same award is in the Director's hands? Give the three important details their own time.
+3. Make the final congratulations clearly about Gus. Don't make the viewer track a moving tag or guess who is observing whom.
 
 ## How to work
 

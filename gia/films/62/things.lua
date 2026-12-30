@@ -1,5 +1,5 @@
 local d = require("house.drawing")
-local prop = {STICKER={.142,.098}}
+local prop = {ID={.154,.101}, AWARD={.408,.459}, COPY={.136,.153}, NAME="GUS", TERM="6 YEARS"}
 local tau = 2*math.pi
 
 --- Letters as a marker or a wide brush would draw them, in a box from 0 to 1.
@@ -70,18 +70,96 @@ function prop.letter(p,word,box,ink,width,space)
     end
 end
 
---- The name sticker, the phone's message and the banner over the street.
+local wine,ink,ivory,gold = "a81535","231932","fff1cc","bd7620"
+
+--- The same foil star and two swallowtails on the certificate, the membership card and the phone.
+local function seal(p,x,y,r)
+    local function disc(k,c)
+        local a = r*k
+        p:ellipse({x-a,y-a,x+a,y+a},c)
+    end
+    local function star(n,a,b,c)
+        local v = {}
+        for i=0,n*2-1 do
+            local t = i*math.pi/n
+            local k = i%2==0 and a or b
+            v[#v+1] = {x+k*r*sin(t),y-k*r*cos(t)}
+        end
+        p:polygon(v,c)
+    end
+    for _,k in ipairs{-1,1} do
+        local function at(u,v) return {x+r*u*k,y+r*v} end
+        p:polygon({at(.08,.5),at(.69,.39),at(.86,1.34),at(.56,1.14),at(.28,1.47)},wine)
+        p:line({x+.48*r*k,y+.81*r,x+.56*r*k,y+1.14*r},"e64839",math.floor(r*.065))
+    end
+    star(18,1.04,.92,"8c451b")
+    star(18,.975,.83,"ffc12d")
+    disc(.804,"fff49d")
+    disc(.75,"bd6715")
+    disc(.699,"ffc23a")
+    star(5,.60,.27,"9e4d09")
+    star(5,.48,.226,"fff1a3")
+end
+
+--- A copy for the dashboard and the original in the Director's hands have a single printing plate.
+local function certificate()
+    local p = d.page(800,900,ivory)
+    p:rectangle({8,8,791,891},nil,ink,12)
+    p:rectangle({25,25,774,874},nil,gold,6)
+    p:rectangle({38,38,761,282},wine)
+    p:fit("GOONERS",{118,48,682,168},"fff9e8")
+    p:fit("ANONYMOUS",{82,170,718,267},"fff9e8")
+    for _,x in ipairs{55,564} do
+        p:line({x,353,x+181,353},gold,6)
+        p:line({x,364,x+181,364},gold,2)
+    end
+    p:fit("AGENT",{260,301,540,402},ink)
+    prop.letter(p,prop.NAME,{129,431,671,603},ink,54,.32)
+    p:line({298,663,732,663},gold,5)
+    p:line({298,816,732,816},gold,5)
+    p:fit(prop.TERM,{298,675,732,804},wine)
+    seal(p,173,711,101)
+    return p:noise(rng(6218),.038)
+end
+
+local function membership()
+    local p = d.page(920,600,"8c1229")
+    p:rounded_rectangle({12,12,907,587},43,wine,gold,6)
+    p:fit("GOONERS ANONYMOUS",{58,34,862,113},"fff8e7")
+    p:rectangle({29,136,890,554},ivory)
+    p:fit("MEMBER",{56,170,303,232},ink)
+    seal(p,179,351,105)
+    prop.letter(p,prop.NAME,{340,201,816,367},ink,49,.30)
+    p:fit(prop.TERM,{353,428,803,532},wine)
+    return p:noise(rng(6220),.04)
+end
+
+local function network()
+    local p = d.page(680,1400,"241447")
+    p:status("fff4dc","11:52")
+    p:rounded_rectangle({28,211,652,962},56,ivory)
+    p:fit("WiFi",{210,254,470,357},ink)
+    for j=1,3 do
+        for k=-35,35 do
+            local a = k*.022
+            dab(p,340+79*j*sin(a),632-79*j*cos(a),20,"127b6b")
+        end
+    end
+    dab(p,340,632,24,"127b6b")
+    p:fit("CONNECTED",{85,681,595,756},"127b6b")
+    p:fit("GOONERS",{119,768,561,854},ink)
+    p:fit("ANONYMOUS",{82,864,598,936},ink)
+    return p:image()
+end
+
 function prop.maps(maps)
-    local s = d.page(640,440,"c3202a")
-    s:rounded_rectangle({5,5,634,434},34,nil,"8f141d",8)
-    s:text("HELLO",320,53,"fff8ec",82)
-    s:text("MY NAME IS",320,111,"fff8ec",37)
-    s:rectangle({22,142,617,398},"fdf9ee")
-    prop.letter(s,"GUS",{104,176,536,366},"15131c",50,.24)
-    maps.sticker = s:image()
-    local b = d.page(320,220,"efe9d8")
-    b:rectangle({6,6,313,213},nil,"d3c9b0",3)
-    for i=0,5 do b:line({20+i*56,10,-30+i*56,210},"e2dac4",3) end
+    maps.award = certificate()
+    maps.member = membership()
+    maps.wifi = network()
+    maps.sleep = d.page(32,64,"100f21"):image()
+    local b = d.page(320,220,"7d1930")
+    b:rounded_rectangle({6,6,313,213},12,nil,"dfa85a",4)
+    seal(b,160,98,59)
     maps.backing = b:grain(4)
     local p = d.page(680,1400,"241447")
     for i=0,13 do p:rectangle({0,i*100,679,i*100+100},i<7 and "2a1650" or "221243") end
@@ -95,12 +173,13 @@ function prop.maps(maps)
         end
     end
     p:status("fff4dc","11:52")
-    p:rounded_rectangle({28,366,652,1040},56,"fff3d8")
+    p:rounded_rectangle({28,154,652,994},56,ivory)
+    seal(p,340,244,110)
     p:fit("GOONERS",{70,398,610,500},"241447")
     p:fit("ANONYMOUS",{70,506,610,596},"241447")
     p:line({110,626,570,626},"d9345f",8)
-    p:fit("HAPPY",{92,652,588,790},"d9345f")
-    p:fit("6 YEARS!",{58,806,622,1006},"d9345f")
+    p:fit("HAPPY",{92,652,588,790},wine)
+    p:fit(prop.TERM.."!",{58,802,622,951},wine)
     maps.happy = p:image()
     local t = d.page(484,144,"0f3b3a")
     for i=0,7 do t:rectangle({0,i*18,483,i*18+9},"134645") end
@@ -111,7 +190,8 @@ function prop.maps(maps)
     local n = d.page(1600,500,"f6ecd2")
     for i=0,24 do n:line({0,i*21+4,1599,i*21+9},"efe3c4",3) end
     n:rectangle({10,10,1589,489},nil,"d8c69b",7)
-    prop.letter(n,"HI GUS!",{110,92,1490,408},"c2212b",92,.20)
+    prop.letter(n,"HI GUS!",{116,75,1484,322},"be172b",74,.35)
+    n:fit("FROM ALL OF US AT THE AGENCY",{197,374,1403,461},ink)
     maps.banner = n:noise(rng(6210),.045)
 end
 
@@ -134,12 +214,12 @@ function prop.cradle(m)
     end)
 end
 
-function prop.phone(m,lit)
+function prop.phone(m,screen)
     m:box({0,0,0},{.078,.162,.010},"171725","metal",4)
     m:box({0,0,-.004},{.080,.164,.006},"4b3d6b","metal",3)
     m:box({-.020,.054,-.009},{.028,.030,.005},"20202e","metal")
     for i=-1,1,2 do m:ball({-.020,.054+.007*i,-.012},{.0055,.0055,.002},"0a1020","grain",8) end
-    m:hang("happy",.071,.148,{0,0,.00565},false,63)
+    m:hang(screen,.071,.148,{0,0,.00565},false,63)
 end
 
 --- A heavy car telephone. The ear is at the top and the mouth at the bottom, both facing +Z.
@@ -179,46 +259,21 @@ function prop.binoculars(m)
     end)
 end
 
---- Draw the sticker flat, or over a surface whose Z the depth function gives.
-function prop.sticker(m,depth)
-    local w,h = prop.STICKER[1],prop.STICKER[2]
-    local nx,ny = 10,6
-    local function at(i,j,back)
-        local x,y = (i/nx-.5)*w,(j/ny-.5)*h
-        return vec(x,y,(depth and depth(x,y) or 0)-back)
-    end
-    for j=0,ny-1 do
-        for i=0,nx-1 do
-            local u,v,s,t = i/nx,(i+1)/nx,j/ny,(j+1)/ny
-            m:quad({at(i,j,0),at(i+1,j,0),at(i+1,j+1,0),at(i,j+1,0)},"ffffff","sticker",nil,nil,65,{{u,s},{v,s},{v,t},{u,t}})
-            m:quad({at(i+1,j,.0009),at(i,j,.0009),at(i,j+1,.0009),at(i+1,j+1,.0009)},"ffffff","backing",nil,nil,66,{{1-v,s},{1-u,s},{1-u,t},{1-v,t}})
-        end
-    end
+function prop.card(m)
+    local w,h = table.unpack(prop.ID)
+    m:box({0,0,0},{w,h,.0026},"b48143","grain")
+    m:hang("member",w,h,{0,0,.00155},false,65)
+    m:at({0,0,-.00155},ry(180),function(m) m:hang("backing",w,h,{0,0,0},false,66) end)
 end
 
-
---- The paper on the back of the sticker. The free part has come away from the left as we see it and runs from the last stuck point to the fingers that pull it.
-function prop.liner(m,free,hand)
-    local w,h = prop.STICKER[1],prop.STICKER[2]
-    local n = 12
-    local edge = -w/2+free*w
-    local points = {}
-    if free<1 then points[1],points[2] = {vec(w/2,0,-.0012),0},{vec(edge,0,-.0012),0} end
-    if free>0 and hand then
-        local from = free<1 and vec(edge,0,-.0012) or hand+vec(.55*w,.10*h,.02)
-        local lift = free<1 and vec(edge,0,-.055*free-.006) or hand+vec(.30*w,.02*h,-.030)
-        for i=1,n do
-            local t = i/n
-            points[#points+1] = {from*((1-t)^2)+lift*(2*t*(1-t))+hand*(t*t),t}
-        end
-        if free>=1 then table.insert(points,1,{from,0}) end
-    end
-    local half = vec(0,h/2,0)
-    for i=1,#points-1 do
-        local a,b = points[i][1],points[i+1][1]
-        local out = norm(cross(b-a,Y))*.0006
-        m:quad({b-half,a-half,a+half,b+half},"f4efe2","cloth",nil,nil,66)
-        m:quad({a-half+out,b-half+out,b+half+out,a+half+out},"ffffff","backing",nil,nil,66,{{0,0},{.1,0},{.1,1},{0,1}})
+function prop.certificate(m,copy)
+    local w,h = table.unpack(copy and prop.COPY or prop.AWARD)
+    local d = copy and .001 or .006
+    m:box({0,0,0},{w,h,d},copy and "ab8b74" or "bc823c","grain")
+    m:hang("award",w,h,{0,0,d*.5+.0002},false,71)
+    if copy then
+        m:box({0,-h*.43,-.013},{.095,.015,.026},"292034","grain")
+        m:box({0,-h*.495,0},{.044,.005,.006},"4a3645","metal")
     end
 end
 
@@ -245,28 +300,6 @@ function prop.switch(m)
         m:tube({{0,0,.014},{0,0,-.012}},.0055,"c9c2bb","metal",8,.7)
         m:at({0,0,.012},rx(-90),function(m) m:lathe({0,0,0},{{0,.018,.018},{.003,.018,.018},{.004,.012,.012}},"6d6470","metal",14,.6) end)
         m:ball({0,0,-.018},{.0098,.0098,.0095},"e7dccb","metal",14,.8)
-    end)
-end
-
-function prop.suitcase(m)
-    m:part("suitcase",function(m)
-        m:box({0,0,0},{.50,.35,.17},"9a5430","twill",3)
-        for _,k in ipairs{-1,1} do
-            m:box({k*.145,0,0},{.035,.358,.178},"5a2c1c","grain",3)
-            m:box({k*.145,.02,.091},{.045,.032,.006},"dca94c","metal")
-            for _,y in ipairs{-1,1} do m:box({k*.236,y*.161,0},{.034,.034,.178},"dca94c","metal") end
-        end
-        m:box({0,-.004,.0865},{.13,.075,.004},"f3e3b7","grain")
-        m:tube({{-.07,.176,0},{-.055,.208,0},{.055,.208,0},{.07,.176,0}},.011,"5a2c1c","grain",8)
-    end)
-end
-
-function prop.sunhat(m)
-    m:part("sunhat",function(m)
-        m:lathe({0,0,0},{{0,.235,.225},{.006,.228,.218},{.012,.14,.135},{.030,.106,.102},{.085,.096,.092},{.108,.075,.07},{.114,0,0}},"f0cf7e","rib",26,.4)
-        m:lathe({0,0,0},{{-.002,.0,.0},{-.002,.23,.22}},"d8b062","rib",26,.4)
-        m:lathe({0,0,0},{{.020,.120,.116},{.028,.110,.106},{.050,.1045,.1005},{.052,.101,.097}},"d2383c","cloth",26,.4)
-        m:ball({.105,.036,.03},{.012,.022,.026},"d2383c","cloth",8)
     end)
 end
 

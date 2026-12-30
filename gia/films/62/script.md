@@ -1,61 +1,52 @@
 # Gooners Anonymous
 
-Night, a narrow street of old houses. The pink coupe is parked by the sidewalk under the only streetlight. Gus is at the wheel, Marv beside him, and Neon Drive plays low on the car radio. Marv's phone lies on the dash with its screen to them. That is the whole picture and there is nothing odd in it. Gus has just looked at the phone.
+Night. A single streetlight over the parked pink coupe. Gus is at the wheel in white. Marv is beside him in black. Neon Drive on the radio. A copy of an award in front of Gus.
 
-**G / joined** Gooners Anonymous. Marv, your phone just joined their WiFi.
+**G / mail** Gooners Anonymous mailed the Director my 6 year award.
+
+The certificate. GOONERS ANONYMOUS. AGENT GUS. A gold seal. 6 YEARS.
+
+**M / congrats** Congratulations, Gus.
+**G / never** I've never been in there.
+**G / signed** Somebody signed up under my name.
 **M / anonymous** Well, it's supposed to be anonymous, Gus.
+**G / form** All he got was the name off the form. No picture.
+**G / hugs** Everybody at work keeps hugging me. Nobody will shake my hand.
 
-Gus looks across the street, past his own window. A black door, a brass bell, no sign.
+He offers his. Marv gives it careful consideration.
 
-**G / month** We've sat here a month to see which agent goes in there.
-**M / luck** Any luck?
+**M / manners** That's just good manners.
 
-Gus looks at the phone. He looks at Marv. Marv is waiting for an answer.
+Gus turns to the black door across the street.
 
-**G / desert** Whoever it is gets 90 days in the desert. No lotion.
-**M / poor** Poor guy.
+**G / tonight** Tonight I'm getting a picture.
 
-The black door opens and a man steps out with his collar up. Gus has the binoculars on him before he reaches the light. Marv puts his pistol out of his own window, straight up, and fires once. The streetlight goes out and takes the street with it. Quick footsteps hurry away. When anybody speaks again the pistol is back in its holster and Gus still has the binoculars up.
+A man slips out with his collar up. Gus gets him in the sights of the camera binoculars. Marv sticks his pistol out of his own window straight up under the lamp. One shot. Darkness. Footsteps hurry away. The pistol is gone. Gus is still looking.
 
 **G / lamp** That was the last streetlight, Marv.
-
-Marv's head is turned to his own window. He is doing it as he says it.
-
 **M / gentleman** A gentleman looks the other way.
 
-The phone lights up on the dash. GOONERS ANONYMOUS. HAPPY 6 YEARS!
+He has. A buzz from the dash. Marv's phone lights up.
 
-**G / years** 6 years, and you haven't quit.
+**G / joined** Marv, your phone just joined their WiFi.
+
+Marv doesn't move. His screen has another message. The same gold seal. HAPPY 6 YEARS!
+
+**G / years** 6 years, and you haven't quit?
 **M / quit** I quit every night, Gus. Right after.
 **G / why** Then why go?
 **M / claps** I say I'm a gooner, and everybody claps.
 
-Gus thinks about that. It has been a long month.
+Gus turns off the radio. The same 6 years.
 
-**G / hugs** Everybody at work keeps hugging me. Nobody will shake my hand.
+**G / name** What name did you put on the form?
 
-He holds it out to show him. Marv looks at the hand and leaves it there.
-
-**M / manners** That's just good manners.
-
-Gus switches the song off. Marv politely passes him the handset.
-
-**G / director** Tell the Director I'm ready to give him a name.
-
-He hangs up. He takes no pleasure in it.
-
-**G / name** What name do you use in there?
-
-Marv has a sticker out of his jeans, its back to us, and peels it like a man with a meeting to get to.
+Marv turns his membership card round for Gus. We see the name only on the last word.
 
 **M / rhyme** A gentleman goons without any fuss. Out here I'm Marv. In there I'm Gus.
 
-On the last word the sticker goes on his chest. HELLO MY NAME IS GUS.
+GUS. Same gold seal. 6 YEARS. Gus looks at his hand. A single clap outside. Another. More. He hits the headlights.
 
-Nothing moves. Gus reads it. Then he looks down at his own right hand.
+The whole agency under HI GUS! The Director is on the driver's side, ready to hug him, holding up the original award.
 
-In the dark in front of the car one person starts to clap. Then another. Then a lot of people. Gus turns the headlights on. The whole agency is standing in the street under a banner that says HI GUS! They couldn't be prouder of him. The Director has his arms wide open. The woman beside him holds a packed suitcase with a sun hat on top. Nobody offers a hand.
-
-Marv's hand is on the sticker on his own chest. Then the same hand is patting it flat on Gus's.
-
-Gus turns to him for help. Marv is looking the other way.
+Back through the windshield. Gus looks to his partner for help. Marv looks the other way. The applause continues.

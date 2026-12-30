@@ -1,19 +1,33 @@
 return {
     lines={
-        joined={
-            at=3, pick=5, why="The name comes first and is heard clearly, and the empty second after it is cut to half.",
-            direction="Reading it off the phone, flat, then a plain fact for his partner. No accusation yet.",
+        mail={
+            pick=4, why="The clearer second reading, with a short beat after Anonymous before he mentions the mail.",
+            at=2, direction="A complaint made in the strictest confidence. Let six land.",
             reads={
-                "Gooners Anonymous. Marv, your phone just joined their WiFi.",
-                "Gooners Anonymous, Marv. Your phone just joined their WiFi.",
-                "Gooners Anonymous. Marv your phone just joined their WiFi.",
-                "Gooners Anonymous? Marv, your phone just joined their WiFi.",
-                "Gooners Anonymous... Marv, your phone just joined their Wi-Fi.",
-                {tag="joined-2",delivery="Gooners Anonymous. Marv your phone just joined their WiFi.",shorten={47,81}}
+                "Gooners Anonymous mailed the Director my six year award.",
+                "Gooners Anonymous, mailed the director my six-year award.",
+                "Gooners Anonymous mailed the director my six-year award.",
+                "Gooners Anonymous mailed the Director... my six year award.",
+                {tag="mail-1",delivery="Gooners Anonymous, mailed the director my six-year award.",shorten={44,55}}
             }
         },
+        congrats={
+            pick=0, why="Gus gets a clear beat with no awkward stop before the name.",
+            gap=8, direction="Ordinary courtesy. As if the achievement were his.",
+            reads={"Congratulations, Gus.","Congratulations Gus.","Congratulations. Gus."}
+        },
+        never={
+            pick=0, why="Straight through in a low voice. He is correcting a fact.",
+            gap=9, direction="Flat contradicting fact. He knows who he is.",
+            reads={"I've never been in there.","I've never been in there!","I've never, been in there."}
+        },
+        signed={
+            pick=2, why="The low final name is more resigned than the pitch jump in the first take.",
+            gap=8, direction="Someone has used him. Lean on my.",
+            reads={"Somebody signed up under my name.","Somebody signed up, under my name.","Somebody signed up under my name..."}
+        },
         anonymous={
-            gap=9, pick=5, why="Well gives him a breath to lean on. It is the only reading in which the next word is never lost.",
+            gap=6, pick=5, why="Well gives him a breath to lean on. It is the only reading in which the next word is never lost.",
             direction="A mild complaint about somebody else's manners. He is not caught.",
             reads={
                 "It's supposed to be anonymous, Gus.",
@@ -26,36 +40,41 @@ return {
                 "It's supposed to be, anonymous, Gus."
             }
         },
-        month={
-            gap=11, pick=0, why="A short rest after the month makes it sound counted.",
-            direction="Tired and exact. He has said this to himself every night.",
+        form={
+            pick=3, why="The first take keeps form distinct. About 12 frames leave No picture on its own without losing him.",
+            gap=8, direction="All the evidence the Director had. Stop before the missing piece.",
             reads={
-                "We've sat here a month to see which agent goes in there.",
-                "We've sat here a month, to see which agent goes in there.",
-                "We have sat here a month to see which agent goes in there.",
-                "We've sat here a month to see which agent, goes in there."
+                "All he got was the name off the form. No picture.",
+                "All he got was the name off the form... No picture.",
+                "All he got was the name off the form, no picture.",
+                {tag="form-0",delivery="All he got was the name off the form. No picture.",shorten={74,102}}
             }
         },
-        luck={
-            gap=7, pick=0, why="Light and interested, with nothing behind it.",
-            direction="Sincere interest. He would like it to go well.",
-            reads={"Any luck?","Any luck.","Any luck...?","\"Any luck?\""}
-        },
-        desert={
-            gap=24, pick=4, why="The sentence is passed, then the lotion on its own. The beat between them is trimmed to half a second.",
-            direction="He looks at the phone, looks at Marv, and still says whoever. Flat, official.",
+        hugs={
+            gap=9, pick=4, why="Both facts are clear and equally flat. The rest between them is cut to half a second.",
+            direction="A small complaint he has been carrying around. He doesn't see why it matters.",
             reads={
-                "Whoever it is gets ninety days in the desert. No lotion.",
-                "Whoever it is, gets ninety days in the desert. No lotion.",
-                "Whoever it is gets ninety days in the desert... No lotion.",
-                "Whoever it is gets ninety days in the desert, no lotion.",
-                {tag="desert-0",delivery="Whoever it is gets ninety days in the desert. No lotion.",shorten={87,97}}
+                "Everybody at work keeps hugging me. Nobody will shake my hand.",
+                "Everybody at work keeps hugging me... Nobody will shake my hand.",
+                "Everybody at work, keeps hugging me. Nobody will shake my hand.",
+                "Everybody at work keeps hugging me. And nobody will shake my hand.",
+                {tag="hugs-0",delivery="Everybody at work keeps hugging me. Nobody will shake my hand.",shorten={69,83}}
             }
         },
-        poor={
-            gap=9, pick=0, why="Quiet and meant. The others put a stop in the middle of 2 words.",
-            direction="He means it. Quiet sympathy for a stranger.",
-            reads={"Poor guy.","Poor guy...","Poor, guy.","\"Poor guy.\""}
+        manners={
+            gap=15, pick=0, why="Kind and quick. A longer pause would make it a joke he is telling.",
+            direction="Kindly explained, with a look at the hand.",
+            reads={
+                "That's just good manners.",
+                "That's just, good manners.",
+                "That is just good manners.",
+                "That's just good manners..."
+            }
+        },
+        tonight={
+            pick=0, why="Runs through in one breath to picture. No second pause at the door.",
+            gap=10, direction="A quiet decision, looking at the door.",
+            reads={"Tonight I'm getting a picture.","Tonight, I'm getting a picture.","Tonight... I'm getting a picture."}
         },
         lamp={
             gap=80, pick=0, why="Runs straight through to his name with the weight on last.",
@@ -77,8 +96,18 @@ return {
                 "\"A gentleman looks the other way.\""
             }
         },
+        joined={
+            pick=2, why="Marv is clear and the rest comes straight after it. No false break.",
+            gap=23, direction="A dry identification of the owner. Make Marv unmistakable.",
+            reads={
+                "Marv, your phone just joined their WiFi.",
+                "Marv. Your phone just joined their Wi-Fi.",
+                "Marv your phone just joined their WiFi.",
+                "Marv, your phone just joined their Wi-Fi."
+            }
+        },
         years={
-            gap=24, pick=1, why="One dry sentence. The readings with a comma drag out the word years.",
+            gap=25, pick=1, why="One dry sentence. The readings with a comma drag out the word years.",
             direction="Reading the phone again. Dry arithmetic.",
             reads={
                 "Six years, and you haven't quit.",
@@ -108,7 +137,7 @@ return {
             }
         },
         why={
-            gap=9, pick=0, why="Falls at the end, so it sounds like he really wants to know.",
+            gap=12, pick=0, why="Falls at the end, so it sounds like he really wants to know.",
             direction="A real question.",
             reads={"Then why go?","Then, why go?","Then why go.","So... then why go?"}
         },
@@ -122,49 +151,17 @@ return {
                 "I say, I'm a gooner, and everybody claps."
             }
         },
-        hugs={
-            gap=22, pick=4, why="Both facts are clear and equally flat. The rest between them is cut to half a second.",
-            direction="A small complaint he has been carrying around. He doesn't see why it matters.",
-            reads={
-                "Everybody at work keeps hugging me. Nobody will shake my hand.",
-                "Everybody at work keeps hugging me... Nobody will shake my hand.",
-                "Everybody at work, keeps hugging me. Nobody will shake my hand.",
-                "Everybody at work keeps hugging me. And nobody will shake my hand.",
-                {tag="hugs-0",delivery="Everybody at work keeps hugging me. Nobody will shake my hand.",shorten={69,83}}
-            }
-        },
-        manners={
-            gap=20, pick=0, why="Kind and quick. A longer pause would make it a joke he is telling.",
-            direction="Kindly explained, with a look at the hand.",
-            reads={
-                "That's just good manners.",
-                "That's just, good manners.",
-                "That is just good manners.",
-                "That's just good manners..."
-            }
-        },
-        director={
-            gap=46, pick=0, why="No stop anywhere, so ready to give him a name stays in 1 piece.",
-            direction="Into the handset. Low and heavy. He takes no pleasure in it.",
-            reads={
-                "Tell the Director I'm ready to give him a name.",
-                "Tell the Director, I'm ready to give him a name.",
-                "Tell the director I'm ready to give him a name.",
-                "Tell the Director I'm ready. To give him a name."
-            }
-        },
         name={
-            gap=24, pick=0, why="A plain question for a form. The weight stays on name.",
-            direction="The last question on the form.",
+            pick=0, why="The whole question in one breath, with a lift at the end. The middle read stalls before did.",
+            gap=42, direction="Asking a question he knows the answer to.",
             reads={
-                "What name do you use in there?",
-                "What name do you use, in there?",
-                "What name do you use in there.",
-                "What name... do you use in there?"
+                "What name did you put on the form?",
+                "What name, did you put on the form?",
+                "What name did you put on the form."
             }
         },
         rhyme={
-            gap=20, pick=5, why="Heard word for word, and Gus lands flat. The wait before the last sentence is half a second.",
+            gap=14, pick=5, why="Heard word for word, and Gus lands flat. The wait before the last sentence is half a second.",
             direction="A code of conduct, recited while his hands are busy. Gus lands flat and final.",
             reads={
                 "A gentleman goons without any fuss. Out here I'm Marv. In there I'm Gus.",
@@ -175,6 +172,6 @@ return {
                 {tag="rhyme-4",delivery="A gentleman goons without any fuss. Out here I'm Marv... In there I'm Gus.",shorten={76,90}},
                 {tag="rhyme-1",delivery="A gentleman goons without any fuss. Out here, I'm Marv. In there, I'm Gus.",shorten={72,89}}
             }
-        }
+        },
     }
 }

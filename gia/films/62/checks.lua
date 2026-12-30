@@ -5,29 +5,30 @@ local prop = require("things")
 
 local checks = {
     cast=ordered{ "M","shirt","G","shirt","D",{module="director"} },
-    principal={open="G",offered="M",call="G",pat="G",last="M"},
+    principal={open="G",offered="M",last="M"},
+    sights={{"D","G",{1640,1666,1686},3}},
     hidden={
         bang="Both men are small behind the car window and Gus looks away from us.",
         night="Marv's head is turned to his own window, Gus has the binoculars up and both are small in the picture that comes 3 times.",
         radio="Only Gus's hand is in the shot.",
         dark="We sit behind both men.",
         reveal="We sit behind both men.",
-        crowd="The Director is a small figure among the whole agency and has ordinary brown eyes."
+        member="Only the card and the fingers around it are in focus.",
+        crowd="The Director is the only featured face here and has brown eyes."
     },
 
     silence={{"music","moment.off+1"},{"dialogue","line.rhyme.end+2"}},
     audible={{"music",0,"moment.off-1"},{"foley","moment.beams"}},
-    lands={{"foley","moment.bang-1"},{"foley","moment.off"},{"foley","moment.first"}}
+    lands={{"foley","moment.bang-1"},{"foley","moment.off"},{"foley","moment.first"},{"foley","moment.buzz"}}
 }
 
 
---- Everything a hand holds, and every hand that goes near the other man. Their sleeves touch on the seat, and their hands brush past each other while the handset goes from one to the other.
+--- The holders' fingers against the actual edges, the glasses at Gus's eyes and both bodies in every two shot.
 function checks.crossings(f,people)
     local list = {}
     local M,G = people.M,people.G
     local shot = d.shot(f).id
-    local pass = b.during(f,"shot.call.start","shot.call.start+16") and .014 or .010
-    if M and G then list[#list+1] = {"Marv",M.mesh,"Gus",G.shapes.bare,pass} end
+    if M and G then list[#list+1] = {"Marv",M.mesh,"Gus",G.shapes.bare,.010} end
     local function drawn(at,R,draw) return d.shape(function(m) m:at(at,R,function() draw(m) end) end) end
     if G then
         local o,R = b.glasses(d.pose("G",f),f)
@@ -36,12 +37,20 @@ function checks.crossings(f,people)
             list[#list+1] = {"Gus's left hand",hands.L,"binoculars",shape,.009}
             if shot=="bang" then list[#list+1] = {"Gus's right hand",hands.R,"binoculars",shape,.009} end
         end
-        if shot=="call" then
-            local q,Q,who = b.handset(f)
-            local shape = drawn(q,Q,prop.handset)
-            list[#list+1] = {"Gus",G.shapes.bare,"handset",shape,pass}
-            if M and who=="M" then list[#list+1] = {"Marv",M.mesh,"handset",shape,pass} end
+    end
+    if M then
+        local o,R = b.card(f)
+        if o then
+            local shape = drawn(o,R,prop.card)
+            list[#list+1] = {"Marv's fingers",d.hand_shapes("M").L,"membership card",shape,.004}
+            list[#list+1] = {"Marv",M.mesh,"membership card",shape,.006}
         end
+    end
+    if people.D then
+        local o,R = b.prize(f)
+        local shape = drawn(o,R,prop.certificate)
+        list[#list+1] = {"Director's fingers",d.hand_shapes("D").R,"award",shape,.004}
+        list[#list+1] = {"Director",people.D.mesh,"award",shape,.006}
     end
     return list
 end
@@ -74,7 +83,31 @@ function checks.check(play)
     assert(play.events[1].start<=6,"Gus starts almost at once")
     assert(string.find(lines.claps.text,"everybody claps"),"everybody claps")
     assert(string.find(lines.hugs.text,"Nobody will shake my hand"),"nobody will shake his hand")
-    assert(string.find(lines.director.text,"ready to give him a name"),"he is ready to give him a name")
+    local required = {
+        {"G","mail","mailed the Director my 6 year award"},
+        {"M","congrats","Congratulations, Gus"},
+        {"G","never","never been in there"},
+        {"G","signed","signed up under my name"},
+        {"M","anonymous","supposed to be anonymous, Gus"},
+        {"G","form","name off the form. No picture"},
+        {"G","hugs","at work keeps hugging me"},
+        {"M","manners","good manners"},
+        {"G","tonight","getting a picture"},
+        {"G","lamp","last streetlight, Marv"},
+        {"M","gentleman","A gentleman looks the other way"},
+        {"G","joined","Marv, your phone just joined their WiFi"},
+        {"G","years","6 years, and you haven't quit"},
+        {"M","quit","I quit every night, Gus. Right after"},
+        {"G","why","Then why go"},
+        {"M","claps","I say I'm a gooner, and everybody claps"},
+        {"G","name","What name did you put on the form"},
+        {"M","rhyme","A gentleman goons without any fuss. Out here I'm Marv. In there I'm Gus."}
+    }
+    assert(#play.events==#required,"Only the stakeout and its payoff")
+    for i,item in ipairs(required) do
+        local e = play.events[i]
+        assert(e.speaker==item[1] and e.id==item[2] and string.find(e.text,item[3],1,true),"Missing story beat "..item[2])
+    end
     assert(named>=2,"Marv has to say Gus twice before the rhyme, not "..named)
     assert(play.events[#play.events].id=="rhyme" and string.find(lines.rhyme.text,"I'm Gus%.$"),"the rhyme is the last thing spoken and Gus is its last word")
     assert(play.N>=1500 and play.N<=1800,"50 to 60 seconds, not "..play.N/30)
@@ -87,7 +120,10 @@ function checks.test_same_picture(play)
     local least = 1
     local function turned(f) return (play.pose("M",f).R.head*vec(0,0,1))[1] end
     assert(abs(turned(0))<.35,"he looks at nothing in particular in the first frame")
-    for _,f in ipairs{lines.gentleman.start,lines.gentleman["end"]-1,b.at("shot.last.start"),play.N-1} do
+    local last = b.at("shot.last.start")
+    assert(abs(turned(last))<.35 and abs(turned(last+18))<.35,"Marv watches the party until Gus starts looking for help")
+    assert((play.pose("G",last+21).R.head*vec(0,0,1))[1]<-.1,"Gus turns first")
+    for _,f in ipairs{lines.gentleman.start,lines.gentleman["end"]-1,last+40,play.N-1} do
         local e,a,v = play.lens(f)
         assert(length(e-e1)+length(a-a1)+abs(v-v1)<1e-9,"the same camera at "..f)
         local shot,seen = play.shot(f),{}
@@ -128,27 +164,79 @@ function checks.test_pistol(play)
     return string.format("PASS straight up within %.1f degrees over %d frames, %.0f mm clear of both heads, holstered %d frames before a word",tilt,count,1000*near,b.at("line.lamp.start")-b.at("shot.night.start"))
 end
 
---- We see the back of the sticker until the last word. Then his name is over the print on one shirt and later on the other.
-function checks.test_sticker(play)
-    local lines = spoken(play)
-    local stick = b.at("moment.stick")
-    for f=b.at("shot.peel.start"),stick-12 do
-        local p = play.pose("M",f)
-        local at,T = b.tag(p,f)
-        local eye = play.lens(f)
-        assert(dot(T*vec(0,0,1),norm(eye-at))<0,"we can read the sticker at "..f)
+--- Every corner of the printed face stays inside the frame and the name is large enough to read.
+local function paper(play,f,at,T,size,minimum,base)
+    local low,high = 1,0
+    for _,sx in ipairs{-1,1} do
+        for _,sy in ipairs{-1,1} do
+            local x,y,z = framed(play,f,at+T*vec(size[1]*sx*.5,size[2]*sy*.5,0))
+            assert(z>0 and x>.012 and x<.988 and y>.035 and y<base,string.format("Paper at %d (%.3f, %.3f)",f,x,y))
+            low,high = math.min(low,x),math.max(high,x)
+        end
     end
-    assert(stick>=lines.rhyme["end"]-20 and stick<lines.rhyme["end"],"it goes on with the last word")
-    local clear = b.at("shot.reads.start")-lines.rhyme["end"]-8
-    assert(clear>=18,"we need time to read it, not "..clear.." frames")
-    local least = 9
-    for _,v in ipairs{{"M",b.at("shot.reads.start")-2},{"M",b.at("shot.chest.start")+2},{"G",play.N-1}} do
-        local p = play.pose(v[1],v[2])
-        local x,y = framed(play,v[2],p.S+p.C*(b.BADGE+vec(0,0,b.front(b.BADGE[1],0))))
-        assert(x>.08 and x<.92 and y>.1 and y<.72,string.format("the sticker is out of the way at %d (%.2f, %.2f)",v[2],x,y))
-        least = math.min(least,.72-y)
+    assert(high-low>=minimum,string.format("Paper only %.2f wide at %d",high-low,f))
+    local eye = play.lens(f)
+    assert(dot(T*vec(0,0,1),norm(eye-at))>.85,"Back to camera at "..f)
+end
+
+--- A grip must reach the paper as well as stay clear of its face.
+local function held(play,f,key,side,at,T,size,edge,height)
+    local contact = at+T*vec(edge*(size[1]*.5-.006),height,0)
+    local gap = length(d.grip(play.pose(key,f),side)-contact)
+    assert(gap<.005,string.format("%s misses the paper by %.1f mm at %d",key,gap*1000,f))
+end
+
+function checks.test_registration(play)
+    assert(prop.NAME=="GUS" and prop.TERM=="6 YEARS","The same name and term")
+    for _,id in ipairs{"award","print","member","compare","crowd"} do
+        local start,finish = b.at("shot."..id..".start"),b.at("shot."..id..".end")
+        assert(finish-start>=({award=65,print=50,member=26,compare=27,crowd=39})[id],"Too brief to read "..id)
+        for f=start,finish-1 do
+            if id=="crowd" then
+                local at,T = b.prize(f)
+                paper(play,f,at,T,prop.AWARD,.35,.92)
+            elseif id=="member" then
+                local at,T = b.card(f)
+                paper(play,f,at,T,prop.ID,.60,.80)
+            else
+                paper(play,f,b.COPY,b.SLOPE,prop.COPY,id=="compare" and .32 or .60,.69)
+            end
+        end
     end
-    return string.format("PASS its back to us until the last word, then %d frames to read it",clear)
+    assert(b.at("word.rhyme.gus")>b.at("word.rhyme.marv"),"Last word gives away the name")
+    for f=b.at("moment.beams"),b.at("shot.last.start")-1 do
+        local at,T = b.prize(f)
+        held(play,f,"D","R",at,T,prop.AWARD,-1,-.053)
+    end
+    for f=0,play.N-1 do
+        local at,T = b.card(f)
+        if at then
+            held(play,f,"M","L",at,T,prop.ID,1,-.022)
+            local id = play.shot(f).id
+            assert(id=="answer" or id=="member","Marv alone shows the ID")
+            if f<=b.at("word.rhyme.gus")-4 then
+                local _,y = framed(play,f,at+T*vec(0,.05,0))
+                assert(y>.86,"The name is visible early at "..f.." y="..y)
+            end
+            if f<b.at("word.rhyme.gus") then
+                local _,y = framed(play,f,at+T*vec(.020,0,.00155))
+                assert(y>1,"The name is in the picture before Marv says it at "..f)
+            end
+        end
+    end
+    return "PASS Given a named award, when Marv answers then only he shows the matching ID and the Director holds up the original"
+end
+
+function checks.test_connection(play)
+    local buzz = b.at("moment.buzz")
+    local anniversary = b.at("moment.anniversary")
+    assert(b.display(buzz-1)=="sleep" and buzz>b.at("line.gentleman.end"),"The phone waits for the dark")
+    assert(b.at("shot.caught.start")-buzz>=44 and b.display(buzz)=="wifi","Read WiFi before his face")
+    assert(anniversary-b.at("shot.caught.start")>=35 and anniversary>b.at("line.joined.end"),"See Marv after the connection")
+    assert(b.at("shot.years.start")-anniversary>=39 and b.display(anniversary)=="happy","See the anniversary before the accusation")
+    assert(b.at("moment.off")>b.at("line.claps.end") and b.at("moment.off")<b.at("line.name.start"),"Switch off for the question")
+    assert(b.display(b.at("shot.compare.start"))=="happy","His anniversary is beside the award")
+    return "PASS Given the blackout, when the phone joins WiFi then we see Marv before his anniversary, both dates before the answer"
 end
 
 --- About a second of nothing, 1 pair of hands, then more, and the headlights only when nearly everybody is clapping.
@@ -175,29 +263,29 @@ function checks.test_applause(play)
     return string.format("PASS %d frames of nothing, 1 pair alone for %d frames, %d people clapping out of step at the headlights",first-rhyme,starts[2]-first,hands)
 end
 
---- The Director, his open arms, the suitcase, the hat and the banner in 1 picture, with a dozen people or more.
+--- The open arm and the award line up on the driver's side of the coupe.
 function checks.test_agency(play)
-    local rows = {}
-    for _,id in ipairs{"reveal","crowd"} do
-        local f = b.at("shot."..id..".start")+20
-        local D = play.pose("D",f).P
-        local c = crowd.traveller.at
-        local x1,y1 = framed(play,f,D["wrist.L"])
-        local x2,y2 = framed(play,f,D["wrist.R"])
-        local x3,y3 = framed(play,f,vec(c[1],1.0,c[2]-.26))
-        local x4 = framed(play,f,vec(1.525,2.95,8.35))
-        local x5 = framed(play,f,vec(-1.525,2.95,8.35))
-        for _,v in ipairs{x1,x2,x3,x4,x5} do assert(v>.01 and v<.99,string.format("%s: something is cut off, %.2f %.2f %.2f %.2f %.2f",id,x1,x2,x3,x4,x5)) end
-        assert(length(D["wrist.L"]-D["wrist.R"])>1.0,"his arms are wide open")
-        local seen = 0
-        for _,p in ipairs(crowd.staff) do
-            local x,y,z = framed(play,f,vec(p.at[1],1.6+(p.lift or 0),p.at[2]))
-            if x>0 and x<1 and y>0 and y<1 and z>0 then seen = seen+1 end
-        end
-        assert(seen>=12,"only "..seen.." faces in "..id)
-        rows[#rows+1] = seen
+    local f = b.at("moment.beams")+26
+    local D = play.pose("D",f).P
+    local x1 = framed(play,f,D["wrist.L"])
+    local x2 = framed(play,f,D["wrist.R"])
+    local x3 = framed(play,f,D.head)
+    local x4 = framed(play,f,vec(1.525,2.95,8.35))
+    local x5 = framed(play,f,vec(-1.525,2.95,8.35))
+    for _,x in ipairs{x1,x2,x3,x4,x5} do assert(x>.01 and x<.99,"Banner or hug cropped at "..x) end
+    local gus = framed(play,f,play.pose("G",f).P.head)
+    local marv = framed(play,f,play.pose("M",f).P.head)
+    assert(gus<x3 and x3<.5 and marv>.5 and abs(D.head[1]-.345)<.14,"The Director faces the driver")
+    assert(length(D["wrist.L"]-D["wrist.R"])>1,"Room for a hug")
+    local seen = 0
+    for _,p in ipairs(crowd.staff) do
+        local x,y,z = framed(play,f,vec(p.at[1],1.6+(p.lift or 0),p.at[2]))
+        if x>0 and x<1 and y>0 and y<1 and z>0 then seen = seen+1 end
     end
-    return string.format("PASS the Director, the suitcase and the banner in the same picture, with %d and %d others",rows[1],rows[2])
+    assert(seen>=12,"Only "..seen.." staff at the surprise")
+    assert(b.at("shot.reads.start")<b.at("moment.first")-18 and b.at("shot.last.start")<=play.N-52,"Room for both reactions")
+    assert((play.pose("G",play.N-1).R.head*vec(0,0,1))[1]<-.40,"Gus turns to Marv for help")
+    return string.format("PASS Given %d staff under HI GUS, when the lights come up then the Director faces Gus and Gus looks to Marv",seen)
 end
 
 --- His hand is out to Marv with the thumb up. Marv looks at it and keeps his own hands to himself.
@@ -226,6 +314,7 @@ function checks.check_stems(events,s)
     for _,e in ipairs(events) do at[e.id] = e.startSample end
     local function word(id) return a.slice(voice,at[id],at[id]+4300) end
     assert(a.db(word("rhyme")-word("gentleman"))<-70 and a.db(word("rhyme"))>-32,"the rhyme starts with the clear A")
+    assert(part("foley",#voice//1600-6,#voice//1600)>-40,"Applause through the last frame")
     local clap = part("foley",first,first+3)
     assert(clap-quiet>14,string.format("the first clap is only %.1f dB over the quiet",clap-quiet))
 end

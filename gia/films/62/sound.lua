@@ -5,7 +5,6 @@ local man = require("man")
 local T = 2*math.pi
 local mix = {gain=.5}
 
-
 --- The same gentle ceiling for both of them. In the first gentleman line he says "A" so softly that the song covers it, so the word comes up by 11 dB.
 function mix.process(e,x)
     local y = a.speech(x)
@@ -14,7 +13,6 @@ function mix.process(e,x)
     local peak = a.peak(a.abs(y),509)
     return y*a.gaussian(a.minimum(1,limit/a.maximum(peak,.00001)),67)
 end
-
 
 --- In the rhyme his "A" sounds like "The" at any level, so the rhyme borrows the clear one from the first gentleman line. It is the same voice, the same word comes next and there is almost no sound between the two.
 mix.WORD = 5184
@@ -40,7 +38,6 @@ function mix.reflection(s,e,x)
         s.add("atmosphere",near,{line=e.id,offset=v[1],pan=side*v[2],db=v[3],fade=.004})
     end
 end
-
 
 --- Two hollow palms with a pitch of their own and the flat of the fingers a few thousandths of a second later. Everybody has a size of hand, and no 2 claps come out the same. Far away there is less of the fingers.
 local function clap(random,hz,snap,flat)
@@ -88,7 +85,6 @@ function mix.design(s)
     local rhyme,first,beams = at("line.rhyme.end"),at("moment.first"),at("moment.beams")
     local off,bang = at("moment.off"),at("moment.bang")
 
-
     do
         local x = a.air(random,rhyme*1600,170,820)
         s.add("atmosphere",x,{frame=0,db=-52,pan=.08,fade=.05})
@@ -97,14 +93,13 @@ function mix.design(s)
     end
     s.fx("traffic",{at=30,seconds=7,db=-50,pan=-.3,seed=6210})
     s.fx("traffic",{at="line.years.start",seconds=8,db=-52,pan=.3,seed=6211})
-    s.radio("music/neon_drive.wav",{at=0,start=.2,["until"]="moment.off",db=-32.5,under=1,heard="near",pan=.02,fade=.004})
+    s.radio("music/neon_drive.wav",{at=0,start=.2,["until"]="moment.off",db=-33.5,under=1,heard="near",pan=.02,fade=.004})
 
     cloth("word.joined.marv-6",-47,.3,.08)
     cloth("shot.gripe.start-1",-43,.35,-.08)
     cloth("shot.watch.start-2",-45,.35,.10)
-    cloth("line.desert.start-12",-44,.32,.08)
-    cloth("shot.poor.start-3",-43,.3,-.08)
-
+    cloth("shot.print.start-5",-44,.32,.08)
+    cloth("shot.congrats.start-3",-43,.3,-.08)
 
     local door = at("moment.door")
     s.fx("latch",{at=door-3,db=-31,seconds=.2,pan=.12,seed=6203})
@@ -125,7 +120,6 @@ function mix.design(s)
     end
     cloth("shot.scope.start-3",-37,.3,.1)
     s.fx("click",{at="shot.scope.start+3",db=-39,pan=.05,seed=6204})
-
 
     cloth("shot.bang.start-2",-35,.3,-.12)
     s.fx("latch",{at=bang-5,db=-34,seconds=.13,pan=-.12,seed=6205})
@@ -161,7 +155,6 @@ function mix.design(s)
     s.fx("latch",{at=bang+20,db=-33,seconds=.14,pan=-.12,seed=6206})
     cloth("line.lamp.end-2",-41,.5,.1)
 
-
     do
         local t = a.clock(.40)
         local gate = a.interp(t,{0,.012,.13,.16,.20,.215,.36,.40},{0,1,1,.05,.05,1,1,0})
@@ -172,37 +165,13 @@ function mix.design(s)
     cloth("word.hugs.shake-9",-41,.4,.08)
     cloth("line.hugs.end+7",-45,.3,-.08)
 
-
     cloth(off-13,-42,.3,.06)
     s.fx("click",{at=off,db=-25.5,pan=.03,seed=6207})
-    local call = at("shot.call.start")
-    s.fx("latch",{at=call-1,db=-32,seconds=.16,pan=-.04,seed=6208})
-    cloth(call+1,-41,.35,-.04)
-    s.fx("click",{at=call+12,db=-40,pan=.03,seed=6209})
-    cloth(call+14,-41,.35,.06)
-    cloth("line.director.end+5",-42,.3,.06)
-    s.fx("latch",{at="line.director.end+17",db=-29.5,seconds=.18,pan=.02,seed=6212})
+    cloth("shot.ask.start",-41,.35,.06)
+    cloth("word.rhyme.out-8",-42,.28,-.1)
+    s.fx("paper",{at="word.rhyme.gus-4",db=-38,seconds=.26,pan=-.06,seed=6213})
 
-
-    local peel = at("line.rhyme.start")
-    cloth("shot.peel.start",-40,.25,-.08)
-    s.fx("paper",{at="shot.peel.start+1",db=-39,seconds=.24,pan=-.06,seed=6213})
-    do
-        local t = a.clock(1.38)
-        local grain = a.air(random,#t,1500,6800)*(.22+a.maximum(0,a.sin(T*(43*t+9*t^2)))^4)
-        put(grain*a.interp(t,{0,.04,.13,.19,.62,.74,1.22,1.38},{0,1,.85,0,0,.30,.22,0}),peel-14,-42,-.06,.01)
-    end
-    s.fx("paper",{at=peel+33,db=-46,seconds=.25,pan=-.12,seed=6214})
-    do
-
-        local t = a.clock(.14)
-        local x = a.sin(T*(104*t+2.2*(1-a.exp(-40*t))))*a.exp(-34*t)+.7*a.air(random,#t,110,460)*a.exp(-48*t)
-        put(x,at("moment.stick"),-33,-.06,.002)
-    end
-
-
-
-    local bright,seat,last = at("shot.crowd.start"),at("shot.chest.start"),at("shot.last.start")
+    local bright,last = at("shot.crowd.start"),at("shot.last.start")
     local houses = {}
     for k=1,7 do houses[k] = street(random) end
     local function fit(x,start) return start+#x>s.samples and a.slice(x,0,s.samples-start) or x end
@@ -219,8 +188,8 @@ function mix.design(s)
             local late = f>first+40 and own:uniform(-750,750) or 0
             local start = math.floor(f*1600+late+.5)
             local alone = solo*(1-ease(f,first+50,beams))
-            local view = f>=last and 1.5 or f>=seat and -1.0 or f>=bright and 2.2 or f>=beams and .6 or 0
-            local level = far+alone+view+own:uniform(-3,2)
+            local view = f>=last and 1.5 or f>=bright and 2.2 or f>=beams and .6 or 0
+            local level = far+alone+view-1.9+own:uniform(-3,2)
             s.add("foley",fit(kinds[own:integers(1,7)],start),{offset=start,db=-34.2+(f<=first+40 and 1.6 or 0)+level,pan=pan,fade=.0006})
             local back = start+420+60*(i%7)
             if back<s.samples-2400 then
@@ -229,17 +198,16 @@ function mix.design(s)
         end
     end
 
-
     for j=1,36 do
         local own = rng(6400+j)
         local kinds = {}
         local hz = own:uniform(680,1320)
         for k=1,4 do kinds[k] = clap(own,hz,.2,.26) end
         local f = first+46+j*1.1+own:uniform(0,9)
-        local period,level,pan = own:uniform(8.4,12.8),own:uniform(-9,-4),own:uniform(-.75,.75)
+        local period,level,pan = own:uniform(8.4,12.8),own:uniform(-11,-6),own:uniform(-.75,.75)
         while f<N-.5 do
             local start = math.floor(f*1600)
-            local view = f>=last and 1.5 or f>=seat and -1.0 or f>=bright and 1.2 or 0
+            local view = f>=last and 1.5 or f>=bright and 1.2 or 0
             s.add("foley",fit(kinds[own:integers(1,5)],start),{offset=start,db=-34.2+level+view+own:uniform(-2.5,2),pan=pan,fade=.0006})
             local back = start+700
             if j%2==0 and back<s.samples-2400 then
@@ -249,15 +217,8 @@ function mix.design(s)
         end
     end
 
-
     cloth(beams-12,-44,.3,.05)
     s.fx("latch",{at=beams-1,db=-31.5,seconds=.14,pan=.04,seed=6215})
-    cloth("shot.chest.start",-40,.3,-.05)
-    for i,f in ipairs{0,9,18} do
-        local t = a.clock(.16)
-        local x = .45*a.sin(T*(142*t+2.0*(1-a.exp(-44*t))))*a.exp(-42*t)+a.air(random,#t,180,1100)*a.exp(-58*t)
-        put(x,at("moment.swap",f),-27-(i==3 and .8 or 0),.04,.001)
-    end
 end
 
 return mix

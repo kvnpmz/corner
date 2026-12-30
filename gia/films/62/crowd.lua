@@ -1,4 +1,3 @@
-local prop = require("things")
 local crowd = {}
 
 --- Bend an arm or a leg at the joint that points along the pole.
@@ -174,26 +173,13 @@ function crowd.person(m,c,i,f)
     end)
 end
 
---- She has packed for somebody. The hat leans against her, where it can be seen.
-crowd.traveller = {
+crowd.staff[#crowd.staff+1] = {
     at={-.60,4.46},turn=176,coat="2f9a8d",shirt="fff3df",skin=3,hair="b0562a",cut="bun",size=.98,woman=true,
     lips="c1272f",brow="7a3a20",pearls=true
 }
 
-function crowd.packed(m,f)
-    local c = crowd.traveller
-    person(m,c,#crowd.staff+1,f*.6,function(m)
-        for _,s in ipairs{-1,1} do crowd.arm(m,c,s,vec(s*.262,1.000,.165),rx(84)*rz(s*4)) end
-        m:at({0,.985,.262},nil,function(m)
-            prop.suitcase(m)
-            m:at({.035,.262,-.012},rx(40)*rz(-7)*.80,prop.sunhat)
-        end)
-    end)
-end
-
 function crowd.all(m,f)
     for i,c in ipairs(crowd.staff) do crowd.person(m,c,i,f) end
-    crowd.packed(m,f)
 end
 
 return crowd

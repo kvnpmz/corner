@@ -87,7 +87,7 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
         c=c*1.25+.34*shine*vec3(1.,.86,.60);
         return -1;
     }
-    if(id==65 || id==66 || id==67) return -1;
+    if(id==65 || id==66 || id==67 || id==71) return -1;
     return stagePaint(id,c,n,v,loc);
 }
 
@@ -101,7 +101,11 @@ void main(){
     bool glows=id==60 || id==61 || id==63 || id==64 || id==68 || id==70 || id==-1;
     bool folk=cabin!=2 && pos.z>3.8 && pos.z<9.6 && pos.x>-3.1 && pos.x<4.6 && pos.y>.14;
     float way=length(pos-eye);
-    if(cabin==2){
+    if(id==71 || id==65 || id==66){
+        vec3 daylight=vec3(1.03,.97,.87);
+        vec3 shade=vec3(.85,.87,.99);
+        result*=mix(shade,daylight,max(lamp,beams))*(.93+.07*abs(n.z));
+    }else if(cabin==2){
         result*=onPeople(pos,n,id==11 || id==1 || id==5,id==15);
     }else if(id==41){
         vec3 through=vec3(0.);
