@@ -31,8 +31,8 @@ end
 function g.dress(k,m,p)
     local silk,hem=table.unpack(dresses[k])
     local S,C,P,R=p.S,p.C,p.P,p.R
-    m:at(p.H,R.head,function() coiffure(m,k) end)
     m:at(S,C,function() m:band(k) end)
+    m:at(p.H,R.head,function() coiffure(m,k) end)
     local hip=P.root+R.root*{0,0,.04}
     local mid=mix(hip,S,.52)+C*{0,0,.024}
     m:hoops({{hip-R.root*{0,.13,0},R.root,.23,.18},{hip,R.root,.204,.166},{mid,C,.163,.134},
@@ -88,15 +88,15 @@ function g.pose(k,p,f)
         arms.L=bidder(p,"L",.137,-.184-knit,.336)
         if f>1699 then
             local at=d.crew("G",f)
-            local hit=at.H+at.R.head*{-.088,-.051,.059}
+            local hit=at.H+at.R.head*{-.105,-.069,.086}+vec(-.0167,-.011,.004)
             local a=ease(f,1701,1718)-ease(f,1720,1726)*.19+ease(f,1726,1732)*.19-ease(f,1738,1754)
-            local pat=d.touching("L",hit,{.32,-1,.16},{.3,1,.08},{.91,-.2,-.24},"flat","palm")
+            local pat=d.touching("L",hit,{.32,-1,.16},{.04,.86,.54},{1,.01,-.15},"flat","palm")
             arms.L=d.blend(arms.L,{a,pat,{.018,.092,.051}})
         end
     elseif k=="P" then
-        local cover=ease(f,573,585)-ease(f,592,595)+ease(f,1490,1502)
+        local cover=ease(f,573,585)-ease(f,592,595)+ease(f,1490,1502)-ease(f,1512,1520)
         local swap=ease(f,1503,1514)
-        local palm=d.touching("L",p.H+p.R.head*{.043-.089*swap,-.015,.13},{1,-1,.4},{-.55,.94,0},{0,0,-1},"flat","palm")
+        local palm=d.touching("L",p.H+p.R.head*{.043-.089*swap,-.015,.171},{1,-1,.4},{-.55,.94,0},{0,0,-1},"flat","palm")
         arms.L=d.blend(bidder(p,"L",.213,-.29,.34),{cover,palm,{.016,.055,.142}})
     elseif k=="H" then
         arms.R=bidder(p,"R",-.141,-.18,.35)

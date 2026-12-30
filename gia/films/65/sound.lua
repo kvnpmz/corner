@@ -53,7 +53,7 @@ function mix.design(s)
     fx("latch",703,-32)
     fx("click",711,-32)
     fx("knock",782,-33)
-    for _,f in ipairs{837,953,1278} do fx("click",f,-35,-.15) end
+    for _,f in ipairs{841,946,1278} do fx("click",f,-35,-.15) end
     for i,f in ipairs{1038,1046,1054,1065,1075} do fx("click",f,-33,.37*sin(i*4)) end
     keys(1195,-29)
     bang(1211)

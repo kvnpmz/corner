@@ -66,7 +66,7 @@ end
 
 function b.board(m,f)
     if f<774 then return end
-    local n=f<837 and "85" or f<953 and "212" or f<1278 and "213" or "sold"
+    local n=f<841 and "85" or f<946 and "212" or f<1278 and "213" or "sold"
     m:at({-.48,.896,.53},rx(-6),function()
         m:box({0,0,0},{.557,.389,.029},oak,"elm",1,60)
         m:hang("bid"..n,.54,.374,{0,0,.016},false,-1)

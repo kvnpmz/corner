@@ -15,7 +15,7 @@ local function handOver(p,f)
     local rise=ease(f,1290,1306)
     local w=mix(vec(-.323,1.189,.258),p.S+p.C*{.196,.046,.216},rise)
     if f>1500 then
-        return d.touching("L",p.H+p.R.head*{.019,-.008,.141},{1,-.82,.37},{-1,.16,.01},{0,0,-1},"flat","palm")
+        return d.touching("L",p.H+p.R.head*{.019,-.008,.155},{1,-.82,.37},{-1,.16,.01},{0,0,-1},"flat","palm")
     end
     return d.spec(w,p.C*{.59,-1,-.26},mix(vec(-.135,-.71,.89),vec(-.38,.46,.8),rise),{-.92,0,-.27},"hold")
 end
