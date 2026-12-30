@@ -64,7 +64,7 @@ local scene = {
         {id="villa",at="line.month.start-22",visible={"M","G"},camera="villa",set="villa"},
         {id="dot",at="word.month.hasnt-2",visible=array{},camera="dot",set="villa"},
         {id="neither",at="line.month.end+1",visible={"M","G"},camera="neither",set="cabin"},
-        {id="free",at="line.neither.end+8",visible={"M","G"},camera="free",set="villa"},
+        {id="free",at="line.neither.end+8",visible={"M","G"},camera="free",set="villa",hold="Leave time to read FREE on the missile before Marv speaks."},
         {id="give",at="line.give.start-5",visible={"M","G"},camera="give",set="villa"},
         {id="teach",at="line.teach.start-5",visible={"M","G"},camera="teach",set="villa"},
         {id="roof",at="line.teach.end+3",visible={"G"},camera="roof",set="villa"},
