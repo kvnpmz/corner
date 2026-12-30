@@ -7,18 +7,11 @@ local mix = {gain=.5}
 -- Begin 25 frames into the song. Every cut and every return then lands on a note.
 local START = 25
 local GAIN,UNDER = 4.6,.66
-local low = {word=true,belgium=true}
-local killer = {goodbye=true,glovebox=true}
+local low = {word=true,nottelling=true}
 
+--- Every line gets the same house treatment and the same gentle ceiling, whoever is speaking.
 function mix.process(e,x)
     local y = a.speech(x)
-    if killer[e.id] then y = .92*y+.62*a.filt(y,1900,6800)-.28*a.filt(y,130,330) end
-    if e.id=="when" or e.id=="promise" or e.id=="rhyme" then
-        -- The word that does it. Lift it a little, since it always comes at the end of a breath.
-        local at = (when("word."..e.id..".goon")-when("line."..e.id..".start"))/30
-        local lift = a.interp(a.time(y),{0,at-.05,at+.03,at+2},{0,0,1,1})
-        y = y+lift*(.24*y+.30*a.filt(y,1500,5200))
-    end
     local limit = 4.7*a.std(y)
     local peak = a.peak(a.abs(y),509)
     return y*a.gaussian(a.minimum(1,limit/a.maximum(peak,.00001)),67)
@@ -36,13 +29,20 @@ function mix.reflection(s,e,x)
     end
 end
 
+--- What the walls still have of the song when the speaker stops.
+local function echo(s,x,last)
+    local tail = a.filt(a.slice(x,#x-7200,#x),220,2600)
+    tail = tail*a.exp(-26*a.time(tail))
+    s.add("atmosphere",tail,{frame=last,offset=300,db=-41,pan=-.2,fade=.002})
+end
+
 --- Keep the song's level and its place across every gap, and hold it under the voices.
 local function radio(s)
     local song = a.raw("music/neon_drive.wav")
     local place = START*1600
-    for i=1,#b.OFF do
+    for i=1,#b.ON+1 do
         local first = i==1 and 0 or when(b.ON[i-1])
-        local last = when(b.OFF[i])
+        local last = b.OFF[i] and when(b.OFF[i]) or s.samples//1600
         local lead = 4800
         local x = a.filt(a.slice(song,place-lead,place+(last-first)*1600),150,5800)
         x = x-.35*a.filt(x,600,3300)
@@ -61,10 +61,7 @@ local function radio(s)
         end
         x = x*a.interp(a.time(x),at,gain)
         s.add("music",x,{frame=first,db=a.db(x)+GAIN,pan=.10,fade=.003})
-        -- What the walls still have of it when the speaker stops.
-        local tail = a.filt(a.slice(x,#x-7200,#x),220,2600)
-        tail = tail*a.exp(-26*a.time(tail))
-        s.add("atmosphere",tail,{frame=last,offset=300,db=-41,pan=-.2,fade=.002})
+        if b.OFF[i] then echo(s,x,last) end
     end
 end
 
@@ -138,7 +135,6 @@ function mix.design(s)
     s.fx("traffic",{at=b.OFF[3],seconds=5.2,db=-38,seed=5705})
     radio(s)
 
-    -- 1. when, goodbye, lotion
     local off = when(b.OFF[1])
     stiffen(off,-.05)
     pigeon(s,random,off+4,1,2,-31)
@@ -193,7 +189,7 @@ function mix.design(s)
         s.fx("knock",{at=off+v,db=-33-(i%2)*4,pan=.1,seconds=.09,seed=5710+i})
     end
     cloth(off+45,-28,.26)
-    local window = when("shot.window.start")
+    local window = when("shot.window.start")-b.INTO
     cloth(window-1,-33,.4,.1)
     s.fx("latch",{at=window+18,db=-26,seconds=.2})
     s.fx("door",{at=window+31,db=-31,seconds=.2,pan=.02})
@@ -207,7 +203,6 @@ function mix.design(s)
     end
     cloth(phone-2,-36,.3,.1)
 
-    -- 4. nobody
     cloth("shot.clean.start",-38,.3,.1)
     local peel = when("shot.peel.start")
     for i,v in ipairs{{6,-29,-.1},{15,-28,.1}} do
@@ -220,16 +215,13 @@ function mix.design(s)
 
     -- 5. goon
     off = when(b.OFF[4])
-    pigeon(s,random,off+3,1,2,-29)
-    stiffen(off+b.TURN-1,.05)
-    sleeve(off+b.TURN+7,-32,.05)
-    tok(off+b.TURN+12,-33,520,.02)
+    pigeon(s,random,off+5,1,4,-29)
+    stiffen(off+b.TURN-3,.05)
+    sleeve(off+b.SHOOT,-30,.05)
+    tok(off+b.SHOOT+6,-30,520,.02)
+    cloth(when(b.ON[4])-14,-39,.3,-.05)
     tok(when(b.ON[4])-4,-28,540,-.05)
     cloth(b.ON[4],-37,.3,-.05)
-    off = when(b.OFF[5])
-    sleeve(off+1,-32,.05)
-    s.fx("knock",{at=off+7,db=-32,pan=.05,seed=5701})
-    pigeon(s,random,off+9,4,4,-29)
 end
 
 return mix

@@ -75,7 +75,7 @@ function set.moving(m,f)
             m:at(q,Q,function() prop.phone(m) end)
         end
     else
-        local t = f-b.at("shot.window.start")
+        local t = f-b.at("shot.window.start")+b.INTO
         local v,V,has = b.bottle(1,f)
         prop.glovebox(m,ease(t,20,32),has=="G" and 1 or nil)
         if has=="G" then m:at(v,V,function() prop.bottle(m,1) end) end

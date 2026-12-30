@@ -1,7 +1,7 @@
 return {
     lines={
         tries={
-            at=3, pick=0, why="Runs straight on, so the first sentence is over quickly. The others stop before his name.",
+            at=2, pick=0, why="Runs straight on, so the first sentence is over quickly. The others stop before his name.",
             direction="A tired inventory. The fourth time has stopped being news.",
             reads={
                 "You've tried to kill me four times today, Marv.",
@@ -32,32 +32,25 @@ return {
                 {tag="when-1",delivery="When? ... All I did today was goon.",shorten={20,43}}
             }
         },
-        goodbye={
-            gap=30, pick=11, why="Lower, slower and flatter than Marv, and it ends on a hard d. The others sound like comrades.",
-            direction="Somebody else. Cold, slow and level.",
+        lastwords={
+            gap=26, pick=0, why="A light, friendly question, exactly as he asks about the lotion 5 seconds later. The flat one sounds serious.",
+            direction="Himself. Polite small talk, the way he'd ask how Gus takes his coffee.",
             reads={
-                "Goodbye, comrade.",
-                "Goodbye. Comrade.",
-                "Goodbye... comrade.",
-                {tag="goodbye-0",delivery="Goodbye, comrade.",repair="cold"},
-                {tag="goodbye-0",delivery="Goodbye, comrade.",repair="colder"},
-                {tag="goodbye-1",delivery="Goodbye. Comrade.",repair="cold"},
-                {tag="goodbye-2",delivery="Goodbye... comrade.",repair="cold"},
-                {tag="goodbye-2",delivery="Goodbye... comrade.",repair="colder"},
-                "Goodbye comrade.",
-                "Goodbye, comraid.",
-                {tag="goodbye-8",delivery="Goodbye comrade.",repair="colder"},
-                {tag="goodbye-9",delivery="Goodbye, comraid.",repair="colder"}
+                "Any last words?",
+                "Any last words.",
+                "\"Any last words?\"",
+                "Any last words...?",
+                "Any, last words?"
             }
         },
         cure={
-            gap=5, pick=0, why="Low and routine.",
+            gap=14, pick=0, why="Low and routine.",
             direction="Routine. The fifth dose of the day.",
             reads={"Lotion.","Lotion...","\"Lotion.\"","Lotion","Lotion, Marv."}
         },
         where={
-            gap=10, pick=1, why="Calm and a little sleepy, with the word whole at the end. Nothing left of the man who said goodbye.",
-            direction="Himself again. The way he'd ask the time.",
+            gap=11, pick=1, why="Calm and a little sleepy, with the word whole at the end.",
+            direction="Himself. The way he'd ask the time.",
             reads={"Where?","Where.","Where...?","\"Where?\""}
         },
         five={
@@ -66,7 +59,7 @@ return {
             reads={"Five.","\"Five.\"","Five...","Number five."}
         },
         figure={
-            gap=12, pick=0, why="Light and curious, with every word in place.",
+            gap=10, pick=0, why="Light and curious, with every word in place.",
             direction="Idle curiosity.",
             reads={
                 "How'd you figure out lotion?",
@@ -85,19 +78,26 @@ return {
             direction="Close and low, in case anybody hears.",
             reads={"There's a word that sets you off.","There's a word... that sets you off.","There's a word, that sets you off."}
         },
-        belgium={
-            gap=5, pick=0, why="Belgium comes through whole at the end.",
-            direction="Same low voice. An old grievance.",
-            reads={"It's why we're banned from Belgium.","It's why we're banned. From Belgium.","It's why we're banned from Belgium!"}
+        nottelling={
+            gap=5, pick=0, why="Straight through and final. The split reading stops dead after you.",
+            direction="Same low voice. That part is final.",
+            reads={
+                "I'm not telling you what it is.",
+                "I'm not telling you, what it is.",
+                "I'm not telling you what it is...",
+                "\"I'm not telling you what it is.\""
+            }
         },
         promise={
-            gap=8, pick=0, why="Solemn, with goon whole at the end.",
-            direction="A solemn promise, already broken by the end of it.",
+            gap=14, pick=5, why="A solemn stop after his name, then the clearest goon of the 6. The long pause is cut to half a second.",
+            direction="A plain, solemn promise, already broken by the end of it.",
             reads={
-                "Oh. You have my word, Gus. I'll never say goon.",
-                "Oh. You have my word. Gus. I'll never say goon.",
-                "Oh. You have my word, gus. I'll never say goon.",
-                "Oh... you have my word, Gus. I'll never say goon."
+                "You have my word, Gus. I'll never say goon.",
+                "You have my word. Gus. I'll never say goon.",
+                "You have my word, gus. I'll never say goon.",
+                "You have my word Gus. I'll never say goon.",
+                "You have my word, Gus... I'll never say goon.",
+                {tag="promise-4",delivery="You have my word, Gus... I'll never say goon.",shorten={41,70}}
             }
         },
         bless={
@@ -142,48 +142,54 @@ return {
             reads={"Lotion.","Lotion...","Lotion?","\"Lotion.\""}
         },
         glovebox={
-            gap=12, pick=10, why="The same treatment as goodbye, with both words clear.",
-            direction="The same cold, level voice as goodbye.",
+            gap=12, pick=2, why="The one with a whole glove. The first 2 come back as love box.",
+            direction="Helpful. Himself, and that is the slip.",
             reads={
-                "Glove box, comrade.",
-                "Glove box. Comrade.",
-                "Glove box... comrade.",
-                {tag="glovebox-0",delivery="Glove box, comrade.",repair="cold"},
-                {tag="glovebox-0",delivery="Glove box, comrade.",repair="colder"},
-                {tag="glovebox-1",delivery="Glove box. Comrade.",repair="cold"},
-                {tag="glovebox-2",delivery="Glove box... comrade.",repair="cold"},
-                {tag="glovebox-2",delivery="Glove box... comrade.",repair="colder"},
-                "Glove box comrade.",
-                "Glove box, comraid.",
-                {tag="glovebox-8",delivery="Glove box comrade.",repair="colder"},
-                {tag="glovebox-9",delivery="Glove box, comraid.",repair="colder"}
+                "Glove box.",
+                "Glovebox.",
+                "Glove box...",
+                "\"Glove box.\"",
+                "Glove, box."
             }
         },
         lab={
-            gap=128, pick=0, why="Dry, with clean in one piece.",
+            gap=116, pick=0, why="Dry, with clean in one piece.",
             direction="Reading it off the phone. He doesn't like it.",
             reads={"Lab says you're clean.","Lab says, you're clean.","The lab says you're clean."}
         },
-        nobody={
-            gap=5, pick=0, why="Steady. The split reading loses the thread.",
-            direction="Slower. Four bottles are on his mind.",
-            reads={"Nobody got brainwashed.","Nobody, got brainwashed.","Nobody got brainwashed..."}
+        faked={
+            gap=8, pick=0, why="One flat breath with every word there. The others break after faked.",
+            direction="Flat. He has the answer in his hand and still has to ask.",
+            reads={
+                "You faked it for lotion?",
+                "You faked it, for lotion?",
+                "You faked it for lotion.",
+                "You... faked it for lotion?",
+                "You faked it. For lotion?"
+            }
         },
-        wouldnt={
-            gap=15, pick=0, why="Mild, with nobody clear.",
-            direction="Mild. A small correction.",
-            reads={"I wouldn't say nobody.","I wouldn't say, nobody.","I wouldn't say \"nobody\"."}
+        asked={
+            gap=20, pick=4, why="2 plain statements, with nicely and no both clear. The quicker ones rush them.",
+            direction="Reasonable. He did try it the other way first.",
+            reads={
+                "I asked nicely. You said no.",
+                "I asked nicely, you said no.",
+                "I asked nicely... you said no.",
+                "I asked nicely. You said, no.",
+                "I asked, nicely. You said no."
+            }
         },
         rhyme={
-            gap=12, pick=5, why="Easy and regular, with goon low and whole. The stop between the 2 sentences is cut to half a second.",
+            gap=14, pick=6, why="A beat after afternoon lets the 2 lines rhyme, and goon is held. The pause is cut to a third of a second.",
             direction="Easy and unhurried, a man admiring his own work. Goon lands low and whole.",
             reads={
-                "A dog learns a bell and a bird learns a tune. It took you four bottles to learn the word goon.",
-                "A dog learns a bell, and a bird learns a tune. It took you four bottles to learn the word goon.",
-                "A dog learns a bell and a bird learns a tune. It took you four bottles, to learn the word goon.",
-                "A dog learns a bell and a bird learns a tune... It took you four bottles to learn the word, goon.",
-                "A dog learns a bell. And a bird learns a tune. It took you four bottles to learn the word goon.",
-                {tag="rhyme-0",delivery="A dog learns a bell and a bird learns a tune. It took you four bottles to learn the word goon.",shorten={74,92}}
+                "I taught you a trick in one afternoon. You fetch me lotion when I say goon.",
+                "I taught you a trick, in one afternoon. You fetch me lotion, when I say goon.",
+                "I taught you a trick in one afternoon, you fetch me lotion when I say goon.",
+                "I taught you a trick in one afternoon. You fetch me lotion, when I say goon.",
+                "I taught you a trick in one afternoon... You fetch me lotion when I say goon.",
+                "I taught you a trick in one afternoon. You fetch me lotion when I say, goon.",
+                {tag="rhyme-4",delivery="I taught you a trick in one afternoon... You fetch me lotion when I say goon.",shorten={57,70}}
             }
         }
     }

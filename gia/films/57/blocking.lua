@@ -25,20 +25,30 @@ local function during(f,first,last)
 end
 b.during = during
 
---- The 5 cuts in the music and the 4 returns. Each cut is the first frame after the word.
-b.OFF = {"line.when.end","line.promise.end","line.gooned.end+4","line.rhyme.end","moment.again"}
+--- The 4 cuts in the music and the 4 returns. Each cut is the first frame after the word.
+b.OFF = {"line.when.end","line.promise.end","line.gooned.end+4","line.rhyme.end"}
 b.ON = {"line.cure.end","line.bless.end","moment.count","moment.taken"}
 
---- Gus goes this many frames after the word, and his arm right behind it.
-b.TURN = 23
+--- Frames after the last word. Marv has the picture to himself, then we see Gus, his spine goes and his arm follows.
+b.HOLD,b.TURN,b.SHOOT = 42,53,59
 
---- How stiff each man is. 1 is a board, 0 is himself.
+--- When we cut inside the car he has been leaning in for this many frames.
+b.INTO = 6
+
+--- Go from 0 to 1 in a few frames, run a little past it and settle.
+local function snap(t,rise,past)
+    if t<=0 then return 0 end
+    if t<rise then return (1+past)*ease(t/rise) end
+    return 1+past*exp(-.42*(t-rise))*cos(.8*(t-rise))
+end
+
+--- How straight each man stands. 0 is himself. Marv only stands up properly, Gus goes past 1 and rings.
 function b.stiff(k,f)
     if k=="M" then
         return math.max(go(f,b.OFF[1],0,7)-go(f,b.ON[1],0,9), go(f,b.OFF[2],0,6)-go(f,b.ON[2],0,8),
             go(f,b.OFF[3],0,6)-go(f,"shot.count.start",0,4))
     end
-    return math.max(go(f,b.OFF[4],b.TURN,b.TURN+6)-go(f,b.ON[4],2,9), go(f,b.OFF[5],2,5))
+    return snap(f-at(b.OFF[4])-b.TURN,4,.2)-.6*go(f,b.ON[4],6,24)
 end
 
 --- How much of Marv the fender is carrying. He stays off it while he is busy.
@@ -123,8 +133,13 @@ function b.pocket(p) return hip(p,{-.105,.030,-.068}),p.R.root*ry(180)*rx(5) end
 
 --- How far Gus has it out by the time he says the word.
 b.OFFER = vec(-.955,1.655,1.16)
-b.HAND = vec(-.84,1.36,1.16)
-b.SHOT = vec(-.90,1.42,1.26)
+b.HAND = vec(-.825,1.36,1.16)
+
+--- Number 1 hangs by his side, and this is where his arm presents it.
+b.LOW,b.SHOT = vec(-.925,.95,.89),vec(-.955,1.47,1.24)
+
+--- Where he finds his own open hand once the bottle has gone.
+b.EMPTY = {-.90,1.48,1.21}
 
 --- Bottle, turn and holder. Nothing comes back while it is out of the story.
 function b.bottle(i,f)
@@ -168,12 +183,12 @@ function b.bottle(i,f)
             return v+vec(-.075,.21,-.075)*lift,V*rx(-52*lift),lift>0 and "G" or "tray"
         end
         if during(f,"shot.flip.start") then
-            local shoot = go(f,b.OFF[4],b.TURN+6,b.TURN+13)
-            local g = d.body("G",f)
-            local low = g.origin+vec(.26,.0,.16)
+            local shoot = go(f,b.OFF[4],b.SHOOT,b.SHOOT+6)
+            local since = f-at(b.OFF[4])-b.SHOOT-6
+            local past = since>0 and .030*exp(-.40*since)*sin(.9*since) or 0
             local take = go(f,b.ON[4],-9,-3)
             local away = go(f,b.ON[4],-2,12)
-            local q = mix(vec(low[1],.82,low[3]),b.SHOT,shoot)
+            local q = mix(b.LOW,b.SHOT,shoot)+vec(-.3,.25,.9)*past
             if away<=0 then return q,ry(14),take>0 and "both" or "G" end
             local p = d.body("M",f)
             return mix(q,p.S+p.C*vec(-.045,-.035,.225),away),ry(14+168*ease(away,.1,1)),"M"
@@ -250,14 +265,16 @@ local function fist(side,f)
     return d.touching(side,g.S+g.C*b.fist(side),{s*.5,-1,.1},{-s*.35,.22,-1},{-s*.25,-1,-.25},"hold","fingers")
 end
 
---- Flat hands run out along the band to both sides and put it back in shape. They never leave it for the shirt.
+--- Flat hands run out along the band to both sides and put it back in shape. They never leave it for the shirt,
+--- and his left one lifts straight off before it drops.
 local function smooth(side,f)
     local g = d.body("G",f)
     local s = side=="R" and 1 or -1
     local t = f-at(b.ON[2])
     local pat = .012*math.abs(sin(pi*clip((t-9)/7,0,2)))
+    local lift = side=="L" and .05*ease(t,21,31) or 0
     local spot,out = prop.band(s*mix(.35,1.0,ease(t,8,23)),b.slack(f),.4,b.grab(g,f))
-    return d.touching(side,g.S+g.C*(spot+out*(.010+pat)),{s*.7,-1,.1},g.C*vec(-s*.35,.35,-1),g.C*vec(-s*.4,-.9,-.5),"flat","fingers")
+    return d.touching(side,g.S+g.C*(spot+out*(.017+pat+lift)),{s*.7,-1,.1},g.C*vec(-s*.35,.35,-1),g.C*vec(-s*.25,-.9,-.5),"flat","fingers")
 end
 
 --- Both grabs. After the first one the fists open on the collar, put it straight and then let go.
@@ -292,7 +309,7 @@ function arms.M.R(p,f)
     end
     if during(f,"shot.second.start",b.ON[2]) then
         local oath = d.spec(p.S+p.C*vec(-.172,.035,.16),p.C*vec(-.62,-1,-.1),p.C*vec(.05,1,.04),p.C*vec(.18,0,1),"flat")
-        a = reach(p,"R",a,go(f,"line.promise.start",13,25),oath,p.C*vec(-.06,0,.04))
+        a = reach(p,"R",a,go(f,"line.promise.start",-7,5),oath,p.C*vec(-.06,0,.04))
     end
     a = collar(p,"R",f,a,{0,-.20,-.05},go(f,"line.mind.start",0,8))
     if during(f,b.ON[2],"line.jogging.start") then
@@ -348,14 +365,9 @@ function arms.G.L(p,f)
         local v,V,has = b.bottle(1,f)
         local out = neck(b.SHOT,ry(14))
         if has=="G" or has=="both" then out = neck(v,V) end
-        local open = d.spec(out.wrist+vec(0,-.02,-.01),{.9,-1,-.5},{-.15,.12,1},{-.25,1,-.1},"rest")
-        local empty = go(f,b.ON[4],-3,6)
-        a = reach(p,"L",a,go(f,b.OFF[4],b.TURN+3,b.TURN+8),d.blend(out,{empty,open}),{0,0,0})
-        if during(f,"shot.again.start") then
-            local bare = d.spec({-.885,1.545,1.17},{.9,-1,-.4},{-.6,.35,.7},{-.1,1,-.6},"rest")
-            p.aim.L = nil
-            a = reach(p,"L",d.hang(p,1),go(f,b.OFF[5],0,6),bare,{0,0,0})
-        end
+        local empty,sink = go(f,b.ON[4],-3,6),go(f,b.ON[4],6,24)
+        local open = d.spec(out.wrist+vec(0,-.02,-.01)+vec(.035,-.105,-.02)*sink,{.9,-1,-.5},{-.15,.12,1},{-.25,1,-.1},"rest")
+        a = reach(p,"L",a,1,d.blend(out,{empty,open}),{0,0,0})
     end
     return a
 end
@@ -401,7 +413,7 @@ end
 
 --- Gus inside the window. The car is in the way of everything below his ribs.
 function b.window(f)
-    local t = f-at("shot.window.start")
+    local t = f-at("shot.window.start")+b.INTO
     local lean = ease(t,-16,12)
     local reach = ease(t,5,17)
     local fall = ease(t,20,32)
@@ -443,13 +455,15 @@ local function wide(f)
         or during(f,"shot.nod.start","shot.picture.start") or during(f,"shot.clean.start","shot.peel.start")
 end
 
+--- How much lower than usual he hangs while he takes in the rhyme, so his spine has somewhere to go.
+b.SLOUCH = 1.9
+
 --- Posture added to the standing figure.
 function b.base(k,f)
     local s = b.stiff(k,f)
     local open = wide(f) and 16 or 0
     if k=="M" then
-        if during(f,"shot.flip.start","shot.again.start") then return {x=-.03,z=.04,bx=3} end
-        if during(f,"shot.again.start") then return {x=.055,bz=4,roll=-7,bx=3} end
+        if during(f,"shot.flip.start") then return {x=-.03,z=.04,bx=3} end
         local lean = b.lean(f)
         return {x=.03+.025*lean, z=-.13*(1-lean), by=-open, bz=b.EASE[1]*lean, roll=b.EASE[2]*lean, bx=-4.5*s+3*lean}
     end
@@ -460,8 +474,8 @@ function b.base(k,f)
     local step = go(f,"shot.disarm.start",-6,4)-go(f,"line.five.end",-4,12)
     local swap = go(f,"shot.disarm.start",13,21)
     local twist = 30*step*(1-swap)-24*step*swap
-    local near = go(f,"line.word.start",-14,0)-go(f,"line.promise.start",-4,10)
-    local low = (during(f,"shot.rhyme.start","shot.flip.start") or during(f,"shot.again.start")) and 0 or go(f,"shot.clean.start",0,1)*(1-s)
+    local near = go(f,"line.word.start",-14,0)-go(f,"shot.second.start",-2,12)
+    local low = during(f,"shot.rhyme.start","shot.flip.start") and 0 or go(f,"shot.clean.start",0,1)*(1-s)*(during(f,"shot.flip.start") and b.SLOUCH or 1)
     local dig = during(f,"shot.empty.start","shot.slip.start") and 1 or 0
     return {x=.13*dig, z=.215*step+.05*near+.05*dig, by=twist+open, bz=8*dig-6*low, bx=3*(1-s)-3*s+6*step+9*near+8*low, pitch=3*low, roll=8*low}
 end

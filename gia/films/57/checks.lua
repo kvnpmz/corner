@@ -3,7 +3,7 @@ local b = require("blocking")
 
 local checks = {
     cast = {M="shirt",G="shirt"},
-    principal = {first="M",second="M",third="M",slip="M",phone="G",rhyme="M",flip="G",again="M"},
+    principal = {first="M",where="M",second="M",third="M",slip="M",phone="G",rhyme="M",flip="G"},
     hidden = {
         count="Only his arm is in the shot, coming in over the 4 bottles.",
         empty="He waits for it with his eyes shut.",
@@ -14,22 +14,9 @@ local checks = {
         {"music","line.when.end","line.cure.end"},
         {"music","line.promise.end","line.bless.end"},
         {"music","line.gooned.end+4","moment.count"},
-        {"music","line.rhyme.end","moment.taken"},
-        {"music","moment.again"}
+        {"music","line.rhyme.end","moment.taken"}
     }
 }
-
---- Turn a dry reading into the killer. Slower and lower, with the liveliness pressed out of it.
-function checks.repair(id,name,raw)
-    local a = require("house.audio")
-    local up,down = 9,8
-    if name == "colder" then up,down = 6,5 end
-    local x = a.resample(raw,up,down)
-    local loud = a.gaussian(a.peak(a.abs(x),1441),480)
-    local ceiling = .55*a.max(loud)
-    local even = x*a.minimum(1,ceiling/a.maximum(loud,.0001))
-    return even+.35*a.filt(even,85,230)
-end
 
 --- How near a line comes to a point. The line starts at o and only runs forward.
 local function past(o,way,q)
@@ -58,7 +45,7 @@ function checks.check(play)
     end
     assert(play.events[#play.events].id=="rhyme","the rhyme is the last thing spoken")
     local song = b.at(b.OFF[1])
-    for i=1,#b.ON do song = song+b.at(b.OFF[i+1])-b.at(b.ON[i]) end
+    for i=1,#b.ON do song = song+(b.OFF[i+1] and b.at(b.OFF[i+1]) or play.N)-b.at(b.ON[i]) end
     assert(song+25<56*30,"the track runs out")
     assert(play.N>=1500 and play.N<=1800,"50 to 60 seconds, not "..play.N/30)
 end
@@ -66,12 +53,60 @@ end
 --- One shot for every change. Same height and same lens, also from the other side.
 function checks.test_same_shot(play)
     local eye,_,angle = play.lens(b.at("shot.first.start"))
-    for _,id in ipairs{"second","third","slip","rhyme","again","flip"} do
+    for _,id in ipairs{"where","second","third","slip","rhyme","flip"} do
         local e,_,a = play.lens(b.at("shot."..id..".start"))
         assert(abs(e[2]-eye[2])<1e-6 and abs(a-angle)<1e-6,"same height and lens in "..id)
         if id~="flip" then assert(length(e-eye)<1e-6,"same place in "..id) end
     end
     return "PASS 7 shots of the change from one height with one lens"
+end
+
+--- The word lands and Marv stays as he is for more than a second. Neither hand and not his head goes anywhere.
+function checks.test_nothing_happens_to_marv(play)
+    local word,cut = b.at(b.OFF[4]),b.at("shot.flip.start")
+    assert(cut-word>=40,"hold on Marv after the word, not "..(cut-word).." frames")
+    assert(play.shot(word).id=="rhyme" and play.shot(cut-1).id=="rhyme","stay in Marv's shot for the whole hold")
+    local start,far = play.pose("M",word),0
+    for f=word+1,cut-1 do
+        local p = play.pose("M",f)
+        for _,joint in ipairs{"wrist.L","wrist.R","head","neck01"} do far = math.max(far,length(p.P[joint]-start.P[joint])) end
+    end
+    assert(far<.02,string.format("Marv moves %.0f mm after the word",1000*far))
+    return string.format("PASS nothing moves on Marv by more than %.0f mm for %d frames after the word",1000*far,cut-word)
+end
+
+--- Where a point falls in the picture. Both run from 0 to 1, across from the left and down from the top.
+local function framed(play,f,q)
+    local eye,aim,angle = play.lens(f)
+    local ahead = norm(aim-eye)
+    local right = norm(cross(ahead,vec(0,1,0)))
+    local up = cross(right,ahead)
+    local v = q-eye
+    local half = math.tan(angle*pi/360)*dot(v,ahead)
+    return .5+.5*dot(v,right)/(half*9/16),.5-.5*dot(v,up)/half
+end
+
+--- We meet Gus as he always is, then he snaps straight, then his whole offer stands in the picture and waits.
+function checks.test_whole_offer(play)
+    local cut,turn = b.at("shot.flip.start"),b.at(b.OFF[4])+b.TURN
+    local out,taken = b.at(b.OFF[4])+b.SHOOT+6,b.at(b.ON[4])
+    assert(turn-cut>=6,"show Gus as he was before his spine goes")
+    local slack,straight = play.pose("G",turn-1),play.pose("G",turn+8)
+    local rise = 1000*(straight.P.head[2]-slack.P.head[2])
+    assert(rise>25,string.format("his head comes up only %.0f mm",rise))
+    local wait = taken-14-out
+    assert(wait>=14,"let the offer stand before Marv reaches, not "..wait.." frames")
+    local size,edge = require("things").SIZE,1
+    for f=out,taken-4 do
+        local o,R = b.bottle(1,f)
+        local hand = play.pose("G",f).P["wrist.L"]
+        for _,q in ipairs{o+R*vec(-.044*size,-.088*size,0),o+R*vec(.044*size,-.088*size,0),o+R*vec(0,.097*size,0),hand} do
+            local x,y = framed(play,f,q)
+            edge = math.min(edge,x,1-x,y,1-y)
+        end
+    end
+    assert(edge>.04,string.format("the offer comes within %.0f%% of the edge of the picture",100*edge))
+    return string.format("PASS Gus rises %.0f mm, then hand and bottle stand clear of the edge by %.0f%% for %d frames",rise,100*edge,taken-4-out)
 end
 
 --- Follow the barrel from the holster to Gus's waistband. It may never point at either of them.
@@ -102,7 +137,7 @@ function checks.test_line_of_fire(play)
     end
     assert(tilt<8,string.format("straight up, not %.1f degrees off",tilt))
     local bang = b.at("moment.bang")
-    assert(play.shot(bang).id=="first","the shot goes off in the shot of the change")
+    assert(play.shot(bang).id=="where","the shot goes off in the shot of the change")
     return string.format("PASS barrel over %d frames, %.1f degrees from straight up at most, no body within %.0f mm of its line",count,tilt,1000*near)
 end
 
@@ -138,10 +173,13 @@ local function only_collar(play,first,last)
     local shirt = {R={},L={}}
     for side,s in pairs{R=1,L=-1} do
         for i=0,5 do
+            --- Past the end of the modelled cloth a spot has no way out of its own and takes the one above it.
+            local out
             for k=0,5 do
                 local a,down = s*(.1+.22*i),.006+.026*k
                 local o,u,v = prop.shirt(a,.03,down),prop.shirt(a+.04,.03,down),prop.shirt(a,.03,down+.008)
-                local out = norm(cross(v-o,u-o))
+                local across = cross(v-o,u-o)
+                if length(across)>1e-9 then out = norm(across) end
                 shirt[side][#shirt[side]+1] = {o,out[3]<0 and -out or out}
             end
         end
