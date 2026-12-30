@@ -78,7 +78,7 @@ function b.pose(k,f)
         local s=k=="G" and 1 or -1
         local o,r=b.lap(f)
         local side=k=="G" and "L" or "R"
-        arms[side]=d.touching(side,o+r*vec(-s*.175,.171,.005),{s*.17,-1,-.5},{-s*.31,-.4,1},{0,-1,-.1},"pinch","pinch")
+        arms[side]=d.touching(side,o+r*vec(-s*.175,.171,.005),{s*.07,-1,-.56},{-s*.25,-.24,1},{0,-1,-.1},"pinch","pinch")
         arms[s==1 and "R" or "L"]=d.thigh(p,-s,"rest",.17,.118,.25,.12)
     elseif k=="G" then
         if f<756 then
@@ -101,14 +101,24 @@ function b.pose(k,f)
     return d.repose(p,arms)
 end
 function b.details(k,m,p)
-    if k~="M" then return end
     local f=p.frame
+    if k=="G" then
+        for _,s in ipairs{"L","R"} do
+            local w=p.P["wrist."..s]
+            local n=norm(w-p.P["lowerarm01."..s])
+            local lift=norm(p.P["finger3-1."..s]-w)
+            m:ball(w,.036,"875034","grain",12,.61,8)
+            m:tube({w-.056*n,w-.022*n,w-.009*n,w+.009*lift,w+.022*lift},{.034,.038,.035,.03,.025},"865138","grain",14,.55,8)
+            m:tube({w-.044*n,w-.017*n,w-.003*n},{.041,.043,.037},"e1d7d0","rib",16,.67,8)
+        end
+        return
+    end
     if f>=1287 and f<1434 then return end
     local w=p.P["wrist.R"]
     local arm=norm(w-p.P["lowerarm01.R"])
     local screen=norm(Z-arm*dot(Z,arm))
     local r=columns(arm,cross(screen,arm),screen)
-    m:at(w-.049*arm,r,function() v.watch(m,f) end)
+    if f<1566 then m:at(w-.048*arm,r,function() v.watch(m,f) end) end
 end
 function b.props(m,f)
     if f>=1566 then

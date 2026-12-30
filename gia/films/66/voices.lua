@@ -20,7 +20,7 @@ return {lines={
  you={at=903,pick=0,why="Make time for the look up and only one word.",direction="From the floor"},
  ankle={at=935,pick=0,why="A level reading, with the name of the body part at the end.",direction="Where his best qualities are"},
  out={at=1049,pick=0,why="Give the face time to register before the emphasis on me.",direction="Realizing it might be deliberate"},
- where={at=1106,pick=0,why="A short prompt followed by the whole look down.",direction="Direct his attention down"},
+ where={at=1106,pick=5,why="The longer last syllable gave the listener standing instead of staying in both orders.",direction="Direct his attention down",reads={"Where are you standing?","Where are you standing?","Where are you standing.","Where are you, standing?","Where, are you standing?","Where are you standing...?"}},
  lock={at=1185,pick=0,why="Gus does not need to pause to make his excuse.",direction="A very minor offense"},
  behind={at=1262,pick=0,why="Get the answer in before we see the van.",direction="He remembers"},
  right={at=1470,pick=0,why="Five frames after out let the first half of the rhyme register.",direction="All the thanks he's going to give",reads={"You got me out. It's only right.","You got me out, it's only right."}},

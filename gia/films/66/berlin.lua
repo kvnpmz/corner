@@ -98,7 +98,7 @@ function b.pistol(f)
     local kick=pulse(f,1311,1.33)
     if f<=1309 then kick=0 end
     local R=rz(12*kick-67*lower)
-    local o=vec(.875-.304*lower-.048*kick,1.0123-.237*lower,-.031)
+    local o=vec(.858-.287*lower-.048*kick,1.0123-.237*lower,-.031)
     return o,R
 end
 function b.press(f)
@@ -111,7 +111,7 @@ function b.pose(k,f,p)
         p=d.ride(f,true,{},O,ry(0),{by=20-14*u,bx=-3+5*push,yaw=43+13*u,pitch=-3+3*push,roll=-3+3*push,gazeX=19,gazeY=2,brow=.15+.43*push,blink=pulse(f,1312,2)})
         local o,r=b.pistol(f)
         local ready=d.spec(o+r*vec(-.163,.055,-.03),{.43,-1,-.72},r*X,r*Z,"trigger")
-        local brace=d.spec(o+r*vec(-.168,-.042,.078),{-.5,-1,.72},r*vec(.86,-.04,-.51),r*vec(-.41,.53,-.74),"cup")
+        local brace=d.touching("R",o+r*vec(-.046,.041,.023),{-.5,-1,.72},r*vec(.94,.35,-.31),r*vec(-.33,.22,-1),"hold","fingers")
         local horn=d.touching("R",vec(.37,.983-.072*push,.152+.106*push),{-.5,-1,0},{.24,.7,.6},{.08,-.48,.93},"fist","fingers")
         return d.repose(p,{L=ready,R=d.blend(brace,{u,horn})})
     end
