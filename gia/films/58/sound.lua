@@ -41,19 +41,20 @@ local function struck(random,seconds,size,modes,snap)
     return x*a.minimum(1,t*5200)
 end
 
---- Plastic that sticks, slips and sticks again. No 2 slips are the same size or evenly spaced, and they come faster
---- as it gives way.
+--- Plastic that sticks, slips and sticks again. No 2 slips are the same size or evenly spaced. They come faster and
+--- higher as the skin tightens.
 local SKIN = {{395,88,.8},{720,112,1},{1170,150,.85},{1880,215,.55},{2840,320,.32}}
 local function creak(random,seconds,from,to,size)
     local tail = a.clock(seconds)*0
     local made = {}
-    for i=1,6 do made[i] = a.concat(struck(random,.055,size*(.94+.024*i),SKIN,.35),tail) end
+    for i=1,6 do made[i] = a.concat(struck(random,.055,size*(.84+.046*i),SKIN,.35),tail) end
     local x = made[1]*0
     local at = .002
     while at<seconds do
         local u = at/seconds
         local loud = math.sin(math.pi*math.min(1,.06+.94*u))^.6*random:uniform(.28,1)
-        x = x+a.shift(made[1+math.floor(random:uniform(0,5.99))],math.floor(at*a.rate))*loud
+        local tight = math.max(0,math.min(1,u+random:uniform(-.22,.22)))
+        x = x+a.shift(made[1+math.floor(5.99*tight)],math.floor(at*a.rate))*loud
         at = at+random:uniform(.45,1.6)/mix.lerp(from,to,u)
     end
     return x
@@ -199,7 +200,7 @@ function mix.design(s)
 
     -- 6. Nothing. Then the plastic, one slip at a time.
     local head = ON("shot.head.start")
-    for _,v in ipairs{{7,.40,15,27,-32.5},{19,.46,21,40,-29.5},{33,.50,30,66,-27}} do
+    for _,v in ipairs{{7,.40,9,17,-32.5},{19,.46,12,24,-29.5},{33,.52,15,34,-27}} do
         put(creak(random,v[2],v[3],v[4],1.0),head+v[1],v[5],-.05,.004)
     end
 
