@@ -157,12 +157,12 @@ return {
             reads={"I'll keep the car running.","I'll keep the car running...","I'll keep the engine running.","I'll wait outside. I'll keep the car running."}
         },
         pass={
-            gap=26, pick=0, why="A quiet tick from Edwin in one breath. His short read goes straight into the next question.",
+            gap=26, pick=1, why="Take 0 was ambiguous in the early mix. Both comparisons found a clearer vowel and final st in the second read.",
             direction="The man from the mob checks the first answer. A business decision.",
             reads={"You passed.","You passed...","You, passed.",{voice="Miles",delivery="You passed."},{voice="Master Aldric",delivery="You passed."}}
         },
         hobbies={
-            gap=7, pick=1, why="Edwin holds after two long enough for the page to open, then makes one thought of the request.",
+            gap=6, pick=1, why="Edwin holds after two long enough for the page to open, then makes one thought of the request.",
             direction="A new question. Genuine curiosity about what he does in his spare time.",
             reads={
                 "Question two. Tell me about your hobbies.",

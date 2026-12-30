@@ -72,6 +72,8 @@ function night.dashboard(m)
         m:box({0,1+sign*.16,.002},{.55,.008,.009},"cf9966","metal",1,66)
         m:box({0,1+sign*.168,.002},{.55,.005,.009},"271719","grain",1,80)
     end
+    m:box({0,1.046,.003},{.178,.178,.006},"9e7847","metal",1,66)
+    m:box({0,1.046,.006},{.175,.175,.002},"211f22","grain",1,80)
     m:at({0,1.046,0},rx(90),function()
         m:lathe({0,0,0},{{0,.096,.096},{.010,.096,.096},{.015,.091,.091},{.015,.085,.085},{.007,.081,.081}},"bba27b","metal",46,.6,66)
     end)
@@ -83,8 +85,10 @@ function night.dashboard(m)
     m:box({0,.908,.013},{.162,.057,.009},"221b18","grain",1,80)
     face("clock",.908,.076,.0247,.018)
     for _,sign in ipairs(sides) do
-        m:ball({sign*.078,1.124,.005},{.005,.005,.003},"978574","metal",10,.7,66)
-        m:box({sign*.078,1.124,.008},{.006,.0008,.001},"342527","grain",1,80)
+        for _,y in ipairs{.968,1.124} do
+            m:ball({sign*.078,y,.008},{.004,.004,.002},"978574","metal",10,.7,66)
+            m:box({sign*.078,y,.010},{.005,.0008,.001},"342527","grain",1,80)
+        end
     end
 end
 
@@ -107,8 +111,8 @@ function night.note(t)
     local line=t>=26 and 1 or 0
     local u=clip((t-line*26)/21)
     local lift=t<26 and ease(t,21,25) or 0
-    local x=-.079+.157*(u-lift)
-    return vec(x,.766+.019*sin(lift*pi),-.396+line*.018+.004*sin(78*u))
+    local x=-.079+.157*(u-lift)+.0013*sin(63*u)
+    return vec(x,.766+.019*sin(lift*pi),-.396+line*.018+.0034*sin(78*u+line)*(.86+.34*cos(32*u))+.0011*sin(106*u+line*4))
 end
 
 function night.notes(m,t)
