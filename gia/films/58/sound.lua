@@ -95,17 +95,22 @@ function mix.design(s)
     hall(pull,out,-46.5,.05)
     s.fx("room",{at=0,["until"]=out,db=-52,seed=5801})
 
-    -- The clerk's keys. Each hand lands every 6 frames, as in the picture.
+    -- The clerk's keys. She types in words with a space bar and a short breath between them.
+    -- Where we see her hands each lands every 6 frames, and we hear every one.
     local keys,deep = {},{}
     for i=1,14 do keys[i] = key(random,false) end
     for i=1,3 do deep[i] = key(random,true) end
     local close = {clerk=5.0,clerk2=5.0,look=4.6,goon=2.2,which=1.2}
+    local left,rest = 6,0
     local function type(first,last,level)
         for f=first,last do
             local shot = b.shot(f)
-            if f%3==0 and random:uniform(0,1)>.16 then
-                local big = f%72==0
-                local db = level+(close[shot] or 0)+random:uniform(-2.4,1.6)+(big and 3 or 0)
+            if f%3==0 and rest>0 and shot~="clerk" and shot~="clerk2" and f<last-40 then rest = rest-1
+            elseif f%3==0 then
+                left = left-1
+                local big = left<=0
+                if big then left,rest = math.floor(random:uniform(3,9.99)),math.floor(random:uniform(1,4.5)) end
+                local db = level+(close[shot] or 0)+random:uniform(-3.4,1.6)+(big and 2 or 0)
                 if b.speaking(s.events,f) then db = db-2.2 end
                 put(big and deep[1+f%2] or keys[1+math.floor(random:uniform(0,13.99))],f,db,b.group(f)=="desk" and .03 or .16,.0006,math.floor(random:uniform(0,420)))
             end

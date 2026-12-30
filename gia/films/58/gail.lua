@@ -218,7 +218,7 @@ function gail.squeezed(m,p,side)
     m:hoops(core(list),SKIN,"flesh",18,.9,PALM)
     for i,v in ipairs{{-.0305,-.34,.052,.0128},{-.0105,-.12,.060,.0140},{.0105,.10,.058,.0138},{.0300,.32,.048,.0125}} do
         local a = w+h*(.130+.004*press)+across*v[1]*(1+.12*press)
-        local dir = norm(h+across*v[2]*(1+.9*press)+palm*(.22-.30*press))
+        local dir = norm(h+across*v[2]*(1+.45*press)+palm*(.22-.30*press))
         local r = v[4]*(1+.09*press)
         m:tube({a,a+dir*v[3]*.28,a+dir*v[3]*.50,a+dir*v[3]*.78,a+dir*v[3]},{r*.92,r*1.10,r*.90,r*1.04,r*.45},SKIN,"flat",10,.9,VINYL)
     end

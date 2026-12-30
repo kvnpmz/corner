@@ -399,7 +399,7 @@ function b.cuff_on(p,side,out)
     local along = norm(w-el)
     local x = vec(out or vec(-1,.7,0))
     x = norm(x-along*dot(x,along))
-    return mix(el,w,side=="L" and .90 or .945),columns(x,along,cross(x,along))
+    return mix(el,w,side=="L" and .90 or .985),columns(x,along,cross(x,along))
 end
 
 --- Gus closes the first one on her wrist and the second on his own. We see it over his hands.
