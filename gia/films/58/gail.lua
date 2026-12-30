@@ -208,20 +208,22 @@ function gail.squeezed(m,p,side)
     local across = norm(cross(h,palm))
     local turn = columns(across,h,palm).T
     local s = side=="L" and 1 or -1
+    local press = p.press or 0
     local list = {}
     for i,v in ipairs{{-.014,.024,.022},{.002,.029,.024},{.018,.036,.027},{.034,.034,.026},{.048,.027,.024},{.070,.025,.0235},{.092,.027,.024},{.104,.037,.028},{.116,.044,.030},{.130,.043,.028},{.140,.034,.021},{.147,.019,.012},{.150,.002,.002}} do
-        list[i] = {w+h*v[1],turn,v[2],v[3]}
+        local swell = 1+press*(i<5 and .05 or i<7 and -.10 or .15)
+        list[i] = {w+h*v[1],turn,v[2]*swell,v[3]*swell}
     end
     m:hoops(list,SKIN,"flat",18,.9,VINYL)
     m:hoops(core(list),SKIN,"flesh",18,.9,PALM)
     for i,v in ipairs{{-.0305,-.34,.052,.0128},{-.0105,-.12,.060,.0140},{.0105,.10,.058,.0138},{.0300,.32,.048,.0125}} do
-        local a = w+h*.130+across*v[1]
-        local dir = norm(h+across*v[2]+palm*.22)
-        local r = v[4]
+        local a = w+h*(.130+.004*press)+across*v[1]*(1+.12*press)
+        local dir = norm(h+across*v[2]*(1+.9*press)+palm*(.22-.30*press))
+        local r = v[4]*(1+.09*press)
         m:tube({a,a+dir*v[3]*.28,a+dir*v[3]*.50,a+dir*v[3]*.78,a+dir*v[3]},{r*.92,r*1.10,r*.90,r*1.04,r*.45},SKIN,"flat",10,.9,VINYL)
     end
     local root = w+h*.096+across*(-s*.030)
-    local out = norm(across*(-s*.90)+h*.70+palm*.20)
+    local out = norm(across*(-s*.90)+h*(.70-.35*press)+palm*.20)
     m:tube({root,root+out*.022,root+out*.040,root+out*.053,root+out*.061},{.015,.0168,.0156,.0122,.0050},SKIN,"flat",10,.9,VINYL)
 end
 
@@ -421,9 +423,13 @@ function gail.dress(m,actor,p)
         end
         return list
     end
-    rings[#rings+1] = hoop(hip+R*vec(0,.045,0),R,.176,.142)
-    rings[#rings+1] = hoop(waist,C,.140,.112)
-    m:rings(rings,"ffffff",actor.print,.75,CLOTH,{3,2.4})
+    -- Where the thighs go forward she needs something to sit on.
+    local top,low = hoop(hip+R*vec(0,.045,0),R,.176,.142),hoop(hip+R*vec(0,-.066,-.022),R,.188,.166)
+    local first,seat = rings[#rings],{}
+    local fold = clip(1.25*dot(norm(leg("R",.4)+leg("L",.4)-leg("R",0)-leg("L",0)),R*vec(0,0,1)),0,1)
+    for i=1,count do seat[i] = mix(mix(first[i],top[i],.5),low[i],fold) end
+    rings[#rings+1],rings[#rings+2],rings[#rings+3] = seat,top,hoop(waist,C,.140,.112)
+    m:rings(rings,"ffffff",actor.print,.75,CLOTH,{3,2.4*10/9})
     local last = steps[#steps]
     m:rings({ring(last[1]+.04,last[2]*1.018,last[3]*1.018),ring(last[1]-.01,last[2]*1.012,last[3]*1.012)},"d92f3f","cloth",.6,CLOTH,{9,1})
     -- The cardigan, buttoned from the waist to the collar bone.

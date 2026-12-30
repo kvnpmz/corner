@@ -69,7 +69,7 @@ b.group = group
 
 --- J, h, face, to and the 2 elbow guides for each place. Both wrists share the bend, so neither has to fold.
 local LOW = {J={.012,.885,.085},h={.52,-.84,.14},face={-.08,.10,-1},to={-.84,-.52,0},her={-.4,-1,-.4},him={.5,-1,-.4}}
-local HIGH = {J={-.005,1.270,.320},h={.16,1,.10},face={-.56,.0,-.83},to={-.83,.10,.56},her={-.35,-1,.05},him={.75,-1,-.05}}
+local HIGH = {J={-.005,1.300,.326},h={.20,1,.46},face={-.56,.0,-.83},to={-.83,.10,.56},her={-.35,-1,.05},him={.75,-1,-.05}}
 local BELT = {J={.012,.895,.050},h={.52,-.85,.06},face={-.05,.05,-1},to={-.85,-.52,0},her={-.3,-1,-.5},him={.3,-1,-.5}}
 b.holds = {
     plate=BELT,
@@ -95,9 +95,22 @@ local function struggle(f)
     return h
 end
 
+--- He hears "let go" and holds on tighter.
+function b.press(f)
+    if shot(f)~="hands" then return 0 end
+    return go(f,"word.letgo.go",0,6)-.35*go(f,"word.letgo.go",11,22)
+end
+local function tighter(h,u)
+    local r = {}
+    for k,v in pairs(h) do r[k] = v end
+    r.J,r.slant = vec(h.J)+vec(.004,.009,.003)*u,.12+.16*u
+    return r
+end
+
 --- Where the 2 hands are on this frame.
 function b.hold(f)
     local g = group(f)
+    if g=="seat" then return tighter(b.holds.seat,b.press(f)) end
     if shot(f)=="cuff" then return struggle(f) end
     if g=="desk" then return between(LOW,HIGH,go(f,"line.thisone.start",-9,3)) end
     if g=="desk2" then return LOW end
@@ -146,7 +159,7 @@ function b.spy(f)
     if g=="tug" then p = b.puller(f)
     else p = d.body("S",f) end
     p.aim = {}
-    p.squeeze = "L"
+    p.squeeze,p.press = "L",b.press(f)
     local h = b.hold(f)
     local hers = b.clasp(h.J,h.h,h.face,h.to,h)
     p.aim.L = hers.wrist

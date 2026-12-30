@@ -116,7 +116,7 @@ function set.moving(m,f)
         local c,C = b.cuff_on(gus,"R",b.OUT.G)
         m:at(a,A,function() prop.cuff(m,.0440,1-ease(time,b.CLICK[1]-4,b.CLICK[1])) end)
         m:at(c,C,function() prop.cuff(m,.0415,1-ease(time,b.CLICK[2]-4,b.CLICK[2])) end)
-        prop.chain(m,a+A*vec(.0,-.004,.050),c+C*vec(.0,.006,.048),.030)
+        prop.chain(m,a+A*vec(.050,-.010,0),c+C*vec(.047,.010,0),.030)
         -- Only his hands and his white cuffs are in the picture.
         for _,side in ipairs{"L","R"} do
             m:hands("G",gus,side)

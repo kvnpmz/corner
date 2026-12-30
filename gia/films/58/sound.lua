@@ -142,7 +142,7 @@ function mix.design(s)
     local three = ON("shot.three.start")
     cloth(three-1,-36,.3,.1)
     put(squeak(random,.24,{430,390,520,450}),three+4,-36,-.05,.004)
-    put(creak(random,.30,34,52,520,2600),ON("shot.hands.start")+5,-36,.04,.004)
+    put(creak(random,.30,34,52,520,2600),ON("word.letgo.go"),-35,.04,.004)
 
     -- 3. The counter, the chime and the badge.
     cloth(ON("shot.trio.start"),-38,.25,.1)
