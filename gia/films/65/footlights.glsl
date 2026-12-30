@@ -1,6 +1,5 @@
 uniform float spark;
 uniform float house;
-uniform float runaway;
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     int mat=stagePaint(id,c,n,v,loc);
     if(cabin==2){
@@ -22,13 +21,6 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
                 float silhouette=zone(a,vec2(0.,0.),vec2(.145,.197))+
                     zone(a,vec2(.03,-.56),vec2(.267,.542));
                 c*=1.-.53*min(1.,silhouette);
-                if(runaway>0.){
-                    for(int i=0;i<12;i++){
-                        float t=float(i);
-                        vec2 p=vec2(.14+sin(5.*t)*(.2+.87*runaway),1.29+runaway*(.54+.47*cos(7.*t)));
-                        c+=vec3(1.,.022,.01)*zone(pos.xy,p,vec2(.018));
-                    }
-                }
             }
             if(id==30)c*=.58+.69*(1.-smoothstep(.275,1.22,length(pos.xz-vec2(.155,.057))));
         }else{

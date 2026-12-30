@@ -1,5 +1,6 @@
 local o=require("objects")
 local d=require("house.drawing")
+local aim=require("aim")
 local g={}
 local dresses={A={"234649","041f32","c8cfdb"},B={"c088e4","763f95","ffe3ce"},W={"d13e54","691134","b8bcdc"}}
 
@@ -65,7 +66,7 @@ function g.raise(k,f)
         local t=({P=117,B=115,H=119,W=116})[k]
         return ease(f,t,t+9)-ease(f,t+29,t+46)
     elseif k=="B" then
-        return ease(f,381,395)-ease(f,413,428)+ease(f,912,932)-ease(f,1112,1124)+ease(f,1629,1641)
+        return ease(f,381,395)-ease(f,413,428)+ease(f,967,987)-ease(f,1167,1179)+ease(f,1701,1714)
     end
     return 0
 end
@@ -86,23 +87,29 @@ function g.pose(k,p,f)
     arms[side]=bidder(p,side,s*mix(.19,.245,u)+rock*.025,mix(lift,.065,u),.324-.095*u)
     if k=="B" then
         arms.L=bidder(p,"L",.137,-.184-knit,.336)
-        if f>1699 then
+        if f>=1699 and f<1761 then
+            local present=ease(f,1732,1747)
+            local tip=p.H+p.R.head*vec(.106,-.011-.19*(1-present),.14+.046*(1-present))
+            local adjust=d.touching("L",tip,{1,-.97,.15},{-.62,.71,.25},{-.5,-.2,-.9},"pinch","pinch")
+            arms.L=d.blend(arms.L,{ease(f,1710,1729)-ease(f,1750,1760),adjust,{.06,.01,.086}})
+        end
+        if f>=1761 then
             local at=d.crew("G",f)
             local hit=at.H+at.R.head*{-.105,-.069,.086}+vec(-.0167,-.011,.004)
-            local a=ease(f,1701,1718)-ease(f,1720,1726)*.19+ease(f,1726,1732)*.19-ease(f,1738,1754)
+            local a=ease(f,1760,1770)-ease(f,1771,1777)*.19+ease(f,1777,1783)*.19-ease(f,1784,1794)
             local pat=d.touching("L",hit,{.32,-1,.16},{.04,.86,.54},{1,.01,-.15},"flat","palm")
             arms.L=d.blend(arms.L,{a,pat,{.018,.092,.051}})
         end
     elseif k=="P" then
-        local cover=ease(f,573,585)-ease(f,592,595)+ease(f,1490,1502)-ease(f,1512,1520)
-        local swap=ease(f,1503,1514)
+        local cover=ease(f,580,593)-ease(f,628,631)+ease(f,1531,1540)-ease(f,1547,1556)
+        local swap=ease(f,1539,1549)
         local palm=d.touching("L",p.H+p.R.head*{.043-.089*swap,-.015,.171},{1,-1,.4},{-.55,.94,0},{0,0,-1},"flat","palm")
         arms.L=d.blend(bidder(p,"L",.213,-.29,.34),{cover,palm,{.016,.055,.142}})
     elseif k=="H" then
         arms.R=bidder(p,"R",-.141,-.18,.35)
     elseif k=="W" then
         local mute=d.touching("R",p.H+p.R.head*{-.108,-.022,.018},{-.86,-1,.4},{.22,.98,0},{1,-.3,0},"two","index")
-        arms.R=d.blend(bidder(p,"R",-.151,-.217,.32),{ease(f,1469,1482),mute,{-.128,.07,.087}})
+        arms.R=d.blend(bidder(p,"R",-.151,-.217,.32),{ease(f,1506,1517),mute,{-.128,.07,.087}})
     end
     return d.repose(p,arms)
 end
@@ -118,17 +125,24 @@ function g.patch(m,p,f)
             {.013,.016,.016,.019},j%2==0 and "8e8987" or "afaba5","rib",7,.68,8)
         end
         m:ball({0,.092,-.009},{.12,.087,.134},"a5a3a2","cloth",12,.66,8)
-        if f>=563 and f<595 then return end
-        local s=1-2*ease(f,1503,1514)
+        if f>=554 and f<631 then return end
+        local s=1-2*ease(f,1539,1549)
         m:tube({{-.093,.019,-.05},{-.085,.011,.072},{s*.043,-.012,.123},{.085,.015,.078},{.094,.017,-.05}},.006,"221828","rib",8,.55,8)
         m:ball({s*.043,-.012,.117},{.043,.034,.012},"161520","elm",12,.6,8)
     end)
 end
 
 local function mother(m,p,f)
-    local late=f>=1600
+    local late=f>=1699
     m:at(p.H,p.R.head,function()
-        m:at({0,late and -.009 or -.029,late and .139 or .127},function() o.glasses(m,late) end)
+        if late then
+            if f>=1732 then
+                local u=ease(f,1732,1747)
+                m:at({.019*(1-u),-.009-.19*(1-u),.139+.046*(1-u)},rz(-13*(1-u)),function() o.glasses(m,true) end)
+            end
+        else
+            m:at({0,-.029,.127},function() o.glasses(m,false) end)
+        end
     end)
     m:at(p.S,p.C,function()
         if late then m:at({0,-.114,.19},rz(-7),function() o.glasses(m,false) end) end
@@ -158,23 +172,28 @@ function g.details(k,m,p)
     local u=g.raise(k,f)
     local s=(k=="H" or k=="W") and 1 or -1
     local side=s==1 and "L" or "R"
+    local v=aim.pair(f)
+    if v and v.draw then require("memory").scope(m,p,f) end
     if k=="P" then g.patch(m,p,f) end
     if k=="B" then mother(m,p,f) end
     if k=="H" then
+        if not (v and v.draw) then
         local pt=d.grip(p,"R")
-        local turn=ease(f,683,705)
+        local turn=ease(f,730,748)
+        if v then turn=turn+.32*aim.recoil(v,f) end
         m:at(pt,rx(-98*turn)*rz(74*(1-turn)),function()
             m:tube({{-.055,0,0},{.076,0,0}},.025,"d8913d","elm",9,.6,8)
             m:tube({{0,0,0},{0,-.845,0}},.023,"362237","elm",9,.6,8)
             m:tube({{0,-.785,0},{0,-.869,0}},.031,"b8824c","metal",12,.7,8)
             m:tube({{0,-.87,0},{0,-.872,0}},.022,"110f1b","flat",12,.2,8)
-            local a=ease(f,706,720)
+            local a=ease(f,750,764)
             if a<1 then
                 m:at({.205*a,-.87-.135*a,.3*a},rz(62*a),function()
                     m:tube({{0,.034,0},{0,-.041,0}},.04,"221f2a","rib",10,.7,8)
                 end)
             end
         end)
+        end
         m:at(p.H,p.R.head,function()
             for j=0,5 do
                 m:tube({{-.101,.047+j*.008,.044},{-.069,.067+j*.008,.091},{.029,.052+j*.01,.116},{.09,.073+j*.009,.05}},

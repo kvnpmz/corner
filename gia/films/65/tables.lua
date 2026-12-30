@@ -23,7 +23,7 @@ function crowd.rows(m,f)
         local s=x>0 and 1 or -1
         local a=114+j%6
         local u=ease(f,a,a+10)-ease(f,143+j,157+j)
-        local hide=ease(f,1462+j*2,1482+j*2)
+        local hide=ease(f,1488+j*2,1517+j*2)
         local skin=({"a46146","d78c61","804635"})[i%3+1]
         local suit=({"231e32","376671","63244a","121c33"})[i%4+1]
         m:at({x,0,z},ry(-s*8+s*hide*47),function()

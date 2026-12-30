@@ -1,3 +1,4 @@
+local aim=require("aim")
 local mix={gain=0}
 local pan={M=-.034,G=.067,A=-.091}
 function mix.levels(e)
@@ -31,9 +32,8 @@ function mix.design(s)
     end
     s.fx("room",{db=-52})
     s.radio("music/neon_drive.wav",{start=.75,at=0,["until"]="moment.bang",db=-33.4,under=.67,heard="near",fade=.004,pan=-.1})
-    s.radio("music/neon_drive.wav",{start=.75+1211/30,at="moment.final",db=-23.5,under=1,heard="full",fade=.016})
     local knock=s.effect("knock",.24,rng(6502))
-    for _,f in ipairs{115,1634} do
+    for _,f in ipairs{115,when("moment.knock")} do
         put(knock,f,-29,-.14)
         strike(463,f,-34,-.12,33)
     end
@@ -45,32 +45,32 @@ function mix.design(s)
     fx("cloth",201,-34)
     strike(108,209,-31,0,18)
     fx("knock",209,-31)
-    for _,f in ipairs{385,397,421,950,963,975,987} do strike(826,f,-43,-.21,82) end
-    shuffle(466,.37,144,755,-33,-.21)
-    shuffle(485,1.27,311,2600,-36,.34)
-    for i=0,10 do strike(82,525+i*3,-38,-.2,30) end
-    fx("cloth",578,-35)
-    fx("latch",703,-32)
-    fx("click",711,-32)
-    fx("knock",782,-33)
-    for _,f in ipairs{841,946,1278} do fx("click",f,-35,-.15) end
-    for i,f in ipairs{1038,1046,1054,1065,1075} do fx("click",f,-33,.37*sin(i*4)) end
-    keys(1195,-29)
-    bang(1211)
-    keys(1292,-36)
-    shuffle(1456,.25,341,3818,-30,-.21)
-    for i,f in ipairs{1466,1471,1478} do
-        local t=s.clock(.38)
-        local rasp=s.sin(2*pi*(132*t+156*t*t)+1.4*s.sin(291*t))
-        put(rasp*s.sin(t*pi/.38)^2,f,-36,i==1 and -.32 or .23)
-        shuffle(f,.36,220,1260,-35,.12)
+    for _,f in ipairs{385,397,421,984,997,1009,1022,1034} do strike(826,f,-43,-.21,82) end
+    shuffle(463,.37,144,755,-36,-.21)
+    shuffle(554,1.92,311,1800,-39,.34)
+    for i=0,9 do strike(82,554+i*7,-41,-.2,30) end
+    for _,v in ipairs(aim.views) do
+        if v.draw then shuffle(v.draw,.25,341,3818,-36,-.21) end
+        shuffle(v.start,.36,220,1260,v.draw and -34 or -31,.29*v.direction)
+        if v.person=="P" then fx("cloth",v.start,-35) end
     end
-    fx("paper",1485,-33)
-    fx("click",1483,-36)
-    fx("cloth",1505,-38)
-    fx("knock",1534,-35)
-    shuffle(1535,.38,133,873,-35,.4)
-    bang(1698)
-    for _,f in ipairs{1718,1732} do fx("cloth",f,-32,.16) strike(234,f,-36,.16,39) end
+    fx("latch",750,-32)
+    fx("click",760,-32)
+    fx("knock",767,-33)
+    for _,f in ipairs{895,1004,1298} do fx("click",f,-35,-.15) end
+    for i,f in ipairs{776,780,785,791,797} do fx("click",f,-36,.37*sin(i*4)) end
+    keys(1214,-29)
+    bang(when("moment.bang"))
+    keys(1306,-36)
+    shuffle(1466,.25,341,3818,-30,-.21)
+    fx("click",1517,-30)
+    fx("paper",1522,-32)
+    fx("latch",1529,-34)
+    fx("knock",1610,-35)
+    shuffle(1611,.38,133,873,-35,.4)
+    fx("cloth",1733,-36)
+    strike(1533,1747,-33,-.12,30)
+    strike(2209,1748,-37,-.12,44)
+    for _,f in ipairs{1770,1783} do fx("cloth",f,-32,.16) strike(234,f,-36,.16,39) end
 end
 return mix

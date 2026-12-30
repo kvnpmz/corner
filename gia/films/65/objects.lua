@@ -19,7 +19,7 @@ function o.maps()
         stitch=placard(450,220,"262032","5d4658",{{"NO PLANS",28,16,422,101,cream},{"TODAY",27,115,423,199,cream}})
     }
     for _,n in ipairs{"85","212","213","sold"} do
-        t["bid"..n]=placard(512,352,"122935",gold,{{"HIGH BID",20,15,492,88,"e9ae5f"},
+        t["bid"..n]=placard(512,352,"122935",gold,{{n=="sold" and "SOLD TO GUS" or "HIGH BID",20,15,492,88,"e9ae5f"},
         {n=="sold" and "$212" or "$"..n,22,104,490,n=="sold" and 228 or 320,cream},
         {n=="sold" and "AND A CAR" or "•",24,250,488,331,n=="sold" and "ffb6d4" or "122935"}})
     end
@@ -92,16 +92,15 @@ function o.lot(m,p)
     end)
 end
 
-function o.dots(m,p,count,off)
+local aim=require("aim")
+
+function o.dots(m,p)
     m:at(p.S,p.C,function()
-        for i,x in ipairs{-.119,-.082,-.029,.003,.038,.078,.116,-.078,-.04,0,.04,.077} do
-            local v=ease(count,i-1,i)
+        for i=1,12 do
+            local x,y,z,v=aim.dot(i,p.frame)
             if v>0 then
-                local u=x+(1-v)*-.041+off*(x*2.8)
-                local y=(i<=7 and -.13 or -.183)+off*.54+.001*sin(p.frame*.23+i)
-                local z=.19-x*x*1.6
-                m:ball({u,y,z},{.0085*v,.0085*v,.005},"ff0714","flat",10,.75,-1)
-                m:ball({u,y,z+.0045},.0035*v,"ff9b7b","flat",8,.75,-1)
+                m:ball({x,y,z},{.0108*v,.0108*v,.006},"ff0714","flat",10,.75,-1)
+                m:ball({x,y,z+.005},.0048*v,"ffb191","flat",8,.75,-1)
             end
         end
     end)
