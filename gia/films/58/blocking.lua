@@ -514,7 +514,10 @@ function b.base(k,f)
         return {by=-34*lean,bz=8*lean,x=-.02*lean}
     end
     if shot(f)=="screen" and k=="G" then return {z=.42,bx=12} end
-    if shot(f)=="bag" and k=="M" then return {x=-.10,z=.13,bx=17,by=-16} end
+    if shot(f)=="bag" and k=="M" then
+        local pass = go(f,"shot.bag.start",b.TAKE,b.TAKE+15)
+        return {x=-.10-.06*pass,z=.13,bx=17,by=-16-12*pass}
+    end
 end
 
 ------------------------------------------------------------------ the belt
