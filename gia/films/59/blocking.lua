@@ -27,7 +27,7 @@ b.during = during
 
 --- Every shot in order. The cut is in scene.lua.
 b.ORDER = {"probe","pair","why","clear","quit","hequit","ask","talk","rule","try","insult","key","cheat","slot","listen","aim","coin",
-    "morning1","lower","morning2","good","thanks","become","hear","wait","mom","wife","nine","type","ago","slide","vault","beat","next",
+    "morning1","lower","morning2","good","thanks","become","goon","without","hear","wait","mom","wife","nine","type","ago","slide","vault","beat","next",
     "imhim","last","leaves","fling","returns"}
 
 --- The name of the shot on this frame.
@@ -85,7 +85,7 @@ b.MARKS = {
     nine={G={1.00,1.00,236,.40}},
     type={M={-.20,.54,140}},
     slide={G={1.00,1.00,236,.40}},
-    vault={M={-.92,.46,180}},
+    vault={M={-.86,1.36,184}},
     beat={M={-.20,.54,140},G={.60,1.40,222}},
     imhim={M={-.06,.70,60},G={.60,1.50,216}},
     morning={M={.293,1.00,186}},
@@ -224,7 +224,7 @@ function b.pistol(f)
         end
         return b.lowered(d.body("M",f)),select(2,b.lowered(d.body("M",f))),"M"
     end
-    if on(f,"hear") then
+    if on(f,"goon","without","hear") then
         local g = d.body("G",f)
         local o,R = b.lowered(g)
         return o,R,"G"
@@ -284,7 +284,7 @@ function b.key(f)
     if on(f,"returns") then
         local g = d.body("G",f)
         local u = b.out(f)
-        return g.S+g.C*mix(vec(-.21,-.44,.16),vec(-.07,.000,.415),u),frame(g.C*vec(-.04,.07,1),vec(0,1,0)),"G",1
+        return g.S+g.C*mix(vec(-.21,-.44,.16),vec(-.07,.066,.415),u),frame(g.C*vec(-.04,.07,1),vec(0,1,0)),"G",1
     end
     if on(f,"last") then
         local g = d.body("G",f)
@@ -391,6 +391,7 @@ function hands.G.R.hear(p,f,a)
     local o,R = b.pistol(f)
     return trigger(o,R,p.C)
 end
+hands.G.R.goon,hands.G.R.without = hands.G.R.hear,hands.G.R.hear
 
 --- His fingers are round the edge of the door until it hides him.
 function hands.M.R.hear(p,f,a)
@@ -454,11 +455,46 @@ end
 function hands.M.R.type(p,f) return finger(p,f) end
 hands.M.R.next = hands.M.R.type
 
---- He shuts the vault with 1 flat hand.
+--- No thank you. A flat hand to the bottle, as he would to a waiter.
+function hands.M.R.vault(p,f,a)
+    local up = go(f,"line.imgood.start",-7,5)-go(f,"line.imgood.end",-4,8)
+    return blend(a,{up,d.spec(p.S+p.C*vec(-.165,-.115,.30),p.C*vec(-.75,-1,-.1),p.C*vec(.10,1,.12),p.C*vec(.06,-.10,1),"flat"),p.C*vec(-.05,0,.05)})
+end
+
+--- His other hand pushes the door by its edge as far as his arm goes.
 function hands.M.L.vault(p,f,a)
-    local push = go(f,"line.imgood.end",-6,8)
-    local q = p.S+p.C*vec(mix(.34,.12,push),-.12,mix(.24,.31,push))
-    return blend(a,{go(f,"line.imgood.end",-16,-4),d.spec(q,p.C*vec(.9,-1,-.2),p.C*vec(-.2,.75,.5),p.C*vec(-.35,-.1,1),"flat")})
+    local q = hall.leaf(b.vault(f),{1.22,1.30,.112})
+    local out = hall.leaf(b.vault(f),{0,0,1})-hall.leaf(b.vault(f),{0,0,0})
+    local w = go(f,"line.imgood.end",-13,-3)-go(f,"line.imgood.end",4,9)
+    return blend(a,{w,d.touching("L",q,p.C*vec(.9,-1,-.2),norm(vec(0,.85,0)-.5*out+p.C*vec(0,0,.35)),-out,"flat","palm"),p.C*vec(.05,0,.02)})
+end
+
+--- 2 taps on the temple. That is where he was thinking.
+function hands.M.R.clear(p,f,a)
+    local w = go(f,"word.clear.thinking",-9,1)
+    local tap = pulse(f,at("word.clear.thinking")+7,2.4)+pulse(f,at("word.clear.thinking")+14,2.4)
+    local q = p.H+p.R.head*vec(-.083-.020*tap,.052,.040)
+    return blend(a,{w,d.touching("R",q,p.C*vec(-1,-.75,.05),p.C*vec(.74,.64,-.18),p.C*vec(.50,-.62,.46),"point","index"),p.C*vec(-.09,0,.08)})
+end
+
+--- His hand on his heart. He never quit anything.
+function hands.M.R.hequit(p,f,a)
+    local w = go(f,"line.hequit.end",-19,-9)
+    return blend(a,{w,d.touching("R",p.S+p.C*vec(.035,-.150,.150),p.C*vec(-.85,-1,0),p.C*vec(.86,.46,-.16),p.C*vec(-.10,-.12,-1),"flat","palm"),p.C*vec(-.03,0,.07)})
+end
+
+--- An open hand. The man is a closed book.
+function hands.M.R.talk(p,f,a)
+    local w = go(f,"line.talk.start",-3,8)-go(f,"line.talk.start",18,30)
+    return blend(a,{w,d.spec(p.S+p.C*vec(-.265,-.225,.27),p.C*vec(-.55,-1,-.2),p.C*vec(-.42,.24,1),p.C*vec(.12,1,-.12),"rest"),p.C*vec(-.05,0,.04)})
+end
+
+--- 1 finger, held up once.
+function hands.M.R.insult(p,f,a)
+    local w = go(f,"line.insult.start",-4,6)
+    local wag = 9*sin((f-at("line.insult.start")-6)*.55)*ease(f-at("line.insult.start"),6,10)*(1-go(f,"line.insult.end",-10,-3))
+    local turn = p.C*rz(wag)
+    return blend(a,{w,d.spec(p.S+p.C*vec(-.205,-.075,.27),p.C*vec(-.70,-1,-.1),turn*vec(.02,1,.10),turn*vec(.20,-.10,1),"point"),p.C*vec(-.04,0,.07)})
 end
 
 --- Gus's coat has been over his left arm since he said he was going home.
@@ -485,10 +521,10 @@ end
 function b.vault(f)
     if on(f,"ago") then
         local u = go(f,"moment.bolt",6,34)
-        return 104*u,-150*go(f,"moment.bolt",-6,8)
+        return 80*u,-150*go(f,"moment.bolt",-6,8)
     end
-    if on(f,"slide") then return 104,-150 end
-    if on(f,"vault") then return 104*(1-go(f,"line.imgood.end",-3,13)),-150 end
+    if on(f,"slide") then return 80,-150 end
+    if on(f,"vault") then return 80*(1-go(f,"line.imgood.end",-2,14)),-150 end
     return 0,0
 end
 
@@ -504,7 +540,7 @@ function b.screen(f)
     end
     local word,t,count,down = b.typing(f)
     if word=="1234" then
-        if t>=4*b.STEP+1 then return {screen=t>=4*b.STEP+5 and "open" or "right",green=true} end
+        if t>=4*b.STEP-3 then return {screen=t>=4*b.STEP+2 and "open" or "right",green=true} end
         return {screen=count>0 and "good"..count or "shut",lit=down}
     elseif word=="4321" then
         if t>=4*b.STEP+3 then return {screen="shut",red=true} end
@@ -529,7 +565,7 @@ end
 --- Marv at the wheel. His left hand takes the glasses off and lets go of them outside.
 function b.drive(f)
     local car = front.car(f)
-    local reverse = go(f,"moment.back",-11,-2)-go(f,"moment.back",44,54)
+    local reverse = go(f,"moment.back",-11,-2)-go(f,"moment.back",front.BACK-2,front.BACK+8)
     local p = d.ride(f,true,car.controls,car.pos,car.rot,{yaw=-40*reverse,pitch=0,smile=0,brow=.05})
     local arm = go(f,"moment.fling",-15,-7)-go(f,"moment.fling",7,17)
     p.miss = {}

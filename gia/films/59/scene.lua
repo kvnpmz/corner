@@ -20,14 +20,14 @@ local function toward(eye,heading,to)
 end
 
 local scene = {
-    version=1, title="Inside Job", ["end"]="line.rhyme.end+136",
+    version=1, title="Inside Job", ["end"]="line.rhyme.end+159",
     moments={
-        take="line.cheat.start+8", drop="line.cheat.end+9", clunk="line.cheat.end+31", bang="line.cheat.end+50",
-        land="line.cheat.end+61", lit="line.cheat.end+70",
-        shut="line.hear.end+5", mop="line.wasnt.end+23", out="line.wasnt.end+31",
-        tap="line.wife.start-2", one="line.wife.end+29", bolt="line.ago.start+4", slide="line.ago.end+2",
+        take="line.cheat.start+8", drop="line.cheat.end+9", clunk="line.cheat.end+29", bang="line.cheat.end+47",
+        land="line.cheat.end+58", lit="line.cheat.end+66",
+        shut="line.hear.end+5", mop="line.wasnt.end+27", out="line.wasnt.end+33",
+        tap="line.wife.start-2", one="line.wife.end+26", bolt="line.ago.start+4", slide="line.ago.end+2",
         four="line.beat.start+14",
-        leave="line.rhyme.end+2", brake="line.rhyme.end+34", fling="line.rhyme.end+54", back="line.rhyme.end+76"
+        leave="line.rhyme.end+2", brake="line.rhyme.end+42", fling="line.rhyme.end+70", back="line.rhyme.end+87"
     },
     actors=ordered{
         "M", {stand={-.20,.66,126},idle="calm"},
@@ -46,18 +46,20 @@ local scene = {
         good={.10,1.63,.22,.535,1.575,1.72,46},
         thanks={1.50,1.62,1.92,.105,1.585,.38,49},
         become={-1.35,1.50,2.72,.34,1.36,1.10,42},
+        goon={-.34,1.655,.98,.635,1.585,1.375,38},
+        without={.50,1.655,1.86,.135,1.60,.83,36},
         closet={.95,1.45,5.40,.95,1.45,0,42},
         mom={from={1.18,1.56,2.30,1.58,1.53,0,40},to={1.00,1.56,2.34,1.06,1.53,.30,40},curve="ease"},
         wife={from={.50,1.56,2.30,.86,1.50,.20,42},to={.46,1.56,2.34,.60,1.50,.20,42},curve="ease",at="moment.tap+3",over=20},
         seat={.15,1.42,.10,.87,1.21,.90,38},
         type={.30,1.47,.98,.24,1.475,0,40},
         slide={-.45,.17,1.45,.40,.055,.74,40},
-        vault={-.94,1.38,-3.20,-.94,1.405,.40,19},
+        vault={-.90,1.295,-3.20,-.90,1.355,.40,17},
         beat={-.10,1.60,.28,.60,1.50,1.40,42},
         imhim={.42,1.64,2.00,-.06,1.61,.70,36},
         lens=lens,
         curb={-.35,1.50,1.75,.15,1.44,-1.60,58},
-        window={-.86,1.27,-16.20,.26,1.15,-15.16,37}
+        window={-.86,1.27,-17.20,.26,1.15,-16.16,37}
     },
     shots={
         {id="probe",at=0,visible={"M"},camera="probe",set="hall"},
@@ -83,12 +85,14 @@ local scene = {
         {id="good",at="line.hi.end-3",visible={"G"},camera="good",set="hall",subtitles=815},
         {id="thanks",at="line.thanks.start-2",visible={"M"},camera="thanks",set="hall"},
         {id="become",at="line.thanks.end+4",visible={"M","G"},camera="become",set="hall"},
+        {id="goon",at="line.goon.start-3",visible={"G"},camera="goon",set="hall",subtitles=850},
+        {id="without",at="line.without.start-2",visible={"M"},camera="without",set="hall",subtitles=850},
         {id="hear",at="line.hear.start-4",visible={"M","G"},camera="closet",set="hall"},
-        {id="wait",at="line.wasnt.end+9",visible={"G","M"},camera="closet",set="hall"},
-        {id="mom",at="line.mom.start-9",visible={"M"},camera="mom",set="hall"},
+        {id="wait",at="line.wasnt.end+6",visible={"G","M"},camera="closet",set="hall"},
+        {id="mom",at="line.mom.start-7",visible={"M"},camera="mom",set="hall"},
         {id="wife",at="line.wife.start-7",visible={"M","G"},camera="wife",set="hall"},
         {id="nine",at="line.wife.end-2",visible={"G"},camera="seat",set="hall"},
-        {id="type",at="moment.one-8",visible={"M"},camera="type",set="hall"},
+        {id="type",at="moment.one-7",visible={"M"},camera="type",set="hall"},
         {id="ago",at="moment.one+41",visible={"G"},camera="seat",set="hall"},
         {id="slide",at="line.ago.end-2",visible={"G"},camera="slide",set="hall"},
         {id="vault",at="line.imgood.start-15",visible={"M"},camera="vault",set="vault",subtitles=1040},
@@ -97,8 +101,8 @@ local scene = {
         {id="imhim",at="line.imhim.start-2",visible={"M"},camera="imhim",set="hall",subtitles=850},
         {id="last",at="line.higus.start-8",visible={"M","G"},camera="lens",set="hall"},
         {id="leaves",at="line.rhyme.end+6",visible={"G","M"},camera="curb",set="street"},
-        {id="fling",at="line.rhyme.end+44",visible={"M"},camera="window",set="street"},
-        {id="returns",at="line.rhyme.end+70",visible={"G","M"},camera="curb",set="street"}
+        {id="fling",at="line.rhyme.end+59",visible={"M"},camera="window",set="street"},
+        {id="returns",at="line.rhyme.end+85",visible={"G","M"},camera="curb",set="street"}
     },
     base=b.base,
     actions={
@@ -119,10 +123,10 @@ local scene = {
         {"m_lens2","M","look","shot.morning2.start",{to=toward({.30,1.67,.72},186,LENS),already=true}},
         {"m_thanks","M","look","shot.thanks.start",{to={.62,1.66,1.66},already=true}},
         {"m_grave","M","look","shot.become.start",{to="G",already=true}},
-        {"m_closet","M","look","line.without.end+3",{to={1.62,1.45,0},manner="turn"}},
+        {"m_closet","M","look","line.without.end-1",{to={38,-3},manner="sidelong"}},
         {"m_warns","M","look","shot.hear.start",{to="G",already=true}},
         {"m_ahead","M","look","shot.wait.start",{to={0,0},already=true}},
-        {"m_bottle","M","look","shot.vault.start",{to=toward({-.92,1.69,.34},180,{-.94,1.27,-.96}),already=true}},
+        {"m_bottle","M","look","shot.vault.start",{to=toward({-.86,1.69,1.24},184,{-.94,1.27,-.96}),already=true}},
         {"m_him","M","look","shot.imhim.start",{to=toward({.02,1.70,.76},60,{.49,1.70,1.37}),already=true}},
         {"m_lens3","M","look","shot.last.start",{to=toward({.30,1.67,.72},186,LENS),already=true}},
 
@@ -148,7 +152,8 @@ local scene = {
         {"m_steels","M","feel","shot.hear.start",{mood="strain",strength=.50}},
         {"m_level","M","feel","shot.wait.start",{mood="neutral",over=1,life=0}},
         {"m_sure","M","nod","word.mom.mom+2",{strength=.6}},
-        {"m_polite","M","turn","word.imgood.good-2",{strength=.55}},
+        {"m_polite","M","turn","word.imgood.good-2",{strength=.45}},
+        {"m_shuts","M","look","line.imgood.end-2",{to={24,-10},manner="turn"}},
 
         -- Gus, on his way home since 11
         {"g_tired","G","feel",0,{mood="strain",strength=.32}},
@@ -175,13 +180,13 @@ local scene = {
         {"g_dead","G","feel","shot.last.start",{mood="neutral",over=1}},
         {"g_home","G","feel","shot.leaves.start",{mood="strain",strength=.40}},
         {"g_down","G","look","shot.leaves.start",{to={0,-24},already=true}},
+        {"g_sighs","G","blink","moment.brake+5",{rise=6,fall=8,["until"]="moment.brake+15"}},
         {"g_out","G","look",0,{to={.62,1.60,6},already=true}},
         {"g_round","G","look","line.me.end-8",{to={-58,0},manner="turn"}},
         {"g_marv","G","look","shot.why.start",{to="M",already=true}},
         {"g_hears","G","look","shot.listen.start",{to=PEEK,already=true}},
         {"g_screen","G","look","shot.good.start",{to={.24,1.555,.10},already=true}},
         {"g_grave","G","look","shot.become.start",{to="M",already=true}},
-        {"g_closet","G","look","line.without.end+6",{to={1.62,1.45,0},manner="turn"}},
         {"g_door","G","look","shot.hear.start",{to="M",already=true}},
         {"g_front","G","look","moment.shut+3",{to={0,0},manner="turn"}},
         {"g_doze","G","look","shot.wait.start",{to={0,-20},already=true}},

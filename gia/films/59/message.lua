@@ -36,10 +36,10 @@ function message.maps(maps)
         p:text("8:05 AM",44,19,"fff3d0",27,nil,"lm")
         maps["tiny"..i] = p:grain(4,.02)
     end
-    for name,v in pairs{play={"8:05 AM","ffd46a"},rec={"1:04 AM","ff4030"}} do
+    for name,v in pairs{play={"8:05 AM","ffd46a","TODAY"},rec={"1:04 AM","ff4030","REC"},off={"1:04 AM","2a2230","SAVED"}} do
         local p = d.page(720,96,"0b0d13")
         if name=="play" then p:polygon({{46,24},{46,74},{90,49}},v[2]) else p:ellipse({44,25,92,73},v[2]) end
-        p:text(name=="play" and "TODAY" or "REC",112,49,"fff3d0",50,nil,"lm")
+        p:text(v[3],112,49,"fff3d0",50,nil,"lm")
         p:text(v[1],676,49,"fff3d0",50,nil,"rm")
         maps["bar_"..name] = p:grain(4,.015)
     end

@@ -66,7 +66,7 @@ end
 function set.moving(m,f)
     local shot = d.shot(f)
     if shot.set=="morning" or shot.id=="last" then
-        message.bezel(m,b.LENS,shot.id=="last" and "bar_rec" or "bar_play")
+        message.bezel(m,b.LENS,shot.id~="last" and "bar_play" or f<b.at("line.rhyme.end")+2 and "bar_rec" or "bar_off")
     end
     if shot.set=="morning" then return end
     if shot.set=="street" then
@@ -115,8 +115,8 @@ function set.values(f)
         local tail,ground = front.out(f,{0,.80,-2.45}),front.out(f,{0,.35,-2.75})
         return {
             torchAt=torch,torchWay=way,dawn=0,
-            lampAt={{front.FACE+.2,1.3,.35,1.7},{tail[1],tail[2],tail[3],1.9},{ground[1],ground[2],ground[3],2.2},{front.CURB-.17,3.2,-9.6,3.6},{-.5,2.6,-2.1,1.3}},
-            lampInk={{1,.72,.36,.9},{1,.12,.08,.95*stop+.22},{1,.96,.86,.75*reverse},{1,.72,.36,.75},{1,.80,.45,.55}}
+            lampAt={{front.FACE+.2,1.3,.35,1.7},{tail[1],tail[2],tail[3],1.9+.7*stop},{ground[1],ground[2],ground[3],2.2},{front.CURB-.17,3.2,-10.9,3.6},{-.5,2.6,-2.1,1.3}},
+            lampInk={{1,.72,.36,.9},{1,.12,.08,1.35*stop+.22},{1,.96,.86,.75*reverse},{1,.72,.36,.75},{1,.80,.45,.55}}
         }
     end
     local first = b.at("shot."..shot.id..".start")

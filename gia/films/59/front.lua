@@ -2,7 +2,7 @@
 local d = require("house.drawing")
 local street = require("house.street")
 local prop = require("things")
-local front = {FACE=-1.25, CURB=-.30, LANE=.80, PARK=-4.15, FAR=11.2}
+local front = {FACE=-1.25, CURB=-.30, LANE=.80, PARK=-4.15, FAR=12.2, AWAY=48, BACK=50}
 local sides = {-1,1}
 local iron = "1d2231"
 
@@ -60,7 +60,7 @@ function front.build(m)
     m:lathe({3.2,16,-49},{{0,2.7},{2.4,1.0},{3.5,0}},"5a4848","grain",8,.5,0)
     for i=-1,1 do m:box({3.2+i*.9,14.4,-47.36},{.42,1.5,.10},"ffae5c","plaster",1,-1) end
     for i=0,4 do
-        m:at({front.CURB-.17,.06,-9.6-7.4*i},identity(),function() lamp(m) end)
+        m:at({front.CURB-.17,.06,-10.9-7.4*i},identity(),function() lamp(m) end)
         m:at({6.2,.06,-6.0-7.4*i},identity(),function() lamp(m) end)
     end
     for i=0,3 do
@@ -90,8 +90,8 @@ end
 
 --- How far down the street it is. It comes back no faster than it left.
 function front.travel(f)
-    local go = clip((f-front.at("moment.leave"))/38,0,1)
-    local back = clip((f-front.at("moment.back"))/46,0,1)
+    local go = clip((f-front.at("moment.leave"))/front.AWAY,0,1)
+    local back = clip((f-front.at("moment.back"))/front.BACK,0,1)
     local function move(u) return u*u*(3-2*u) end
     return front.FAR*(move(go)-move(back))
 end
@@ -99,8 +99,8 @@ end
 --- Brake lights, then reversing lights, then brake lights again at the door.
 function front.lights(f)
     local back = front.at("moment.back")
-    local stop = f>=front.at("moment.brake") and f<back and 1 or f>=back+42 and 1 or 0
-    local reverse = f>=back-3 and f<back+47 and 1 or 0
+    local stop = f>=front.at("moment.brake") and f<back and 1 or f>=back+front.BACK-5 and 1 or 0
+    local reverse = f>=back-3 and f<back+front.BACK+1 and 1 or 0
     return stop,reverse
 end
 
@@ -125,8 +125,8 @@ function front.glasses(p,f)
         local u = ease(t,-6,0)
         return mix(p.H,free,u)+R*vec(.02,.03,.13)*sin(pi*u),slerp(p.R.head,turn,u),"hand"
     end
-    local u = t/12
-    return free+R*vec(.62*u,.40*u-.17*u*u,.60*u),turn*rz(24*t)*rx(10*t),"air"
+    local u = t/14
+    return free+R*vec(.70*u,.22*u-.06*u*u,.66*u),turn*rz(24*t)*rx(10*t),"air"
 end
 
 function front.moving(m,f)
@@ -134,8 +134,8 @@ function front.moving(m,f)
     local car = front.car(f)
     m:at(car.pos,car.rot,function()
         for _,s in ipairs(sides) do
-            m:box({s*.722,.871,-2.085},{.318,.074,.060},stop==1 and "ff3a28" or "a11620","grain",1,-1)
-            if stop==1 then m:box({s*.722,.871,-2.118},{.270,.030,.010},"ffd0b0","grain",1,-1) end
+            m:box({s*.722,.871,-2.085},{.318,.074+.030*stop,.060},stop==1 and "ff3626" or "a11620","grain",1,-1)
+            if stop==1 then m:box({s*.722,.871,-2.118},{.286,.048,.010},"ffd8bc","grain",1,-1) end
             if reverse==1 then m:box({s*.482,.846,-2.120},{.126,.050,.030},"fffbe8","grain",1,-1) end
         end
     end)

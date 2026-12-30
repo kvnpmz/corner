@@ -23,7 +23,7 @@ return {
             pick=0, why="The stop after me lets the fact sit there."
         },
         why={
-            gap=12, direction="Flat. Wants the shortest answer there is.",
+            gap=10, direction="Flat. Wants the shortest answer there is.",
             reads={"Why?","Why.","\"Why?\""},
             pick=0, why="One flat word."
         },
@@ -80,7 +80,7 @@ return {
             pick=0, why="Quick, like a rule everybody knows."
         },
         put={
-            gap=80, direction="This morning's Marv, through a small speaker. Knows exactly what he'd do.",
+            gap=76, direction="This morning's Marv, through a small speaker. Knows exactly what he'd do.",
             reads={"Put it away, Marv.","Put it away. Marv.","Put it away Marv.",{tag="put-b",delivery="Put it away, Marv."}},
             pick=0, why="Calm. He knew exactly where this would go."
         },
@@ -116,7 +116,7 @@ return {
             pick=0, why="Falls on lotion."
         },
         hear={
-            gap=14, direction="Last orders before a dangerous job.",
+            gap=12, direction="Last orders before a dangerous job.",
             reads={"Whatever you hear, don't open this door.","Whatever you hear... don't open this door.",
                 {tag="hear-b",delivery="Whatever you hear, don't open this door."}},
             pick=0, why="An order in 1 breath."
@@ -127,7 +127,7 @@ return {
             pick=0, why="Tired and sincere."
         },
         mom={
-            gap=52, direction="A clear head and a son's conscience.",
+            gap=50, direction="A clear head and a son's conscience.",
             reads={"I should call Mom.","I should call mom.",{tag="mom-b",delivery="I should call Mom."}},
             pick=0, why="Said in passing. Nothing left to prove."
         },
@@ -137,17 +137,17 @@ return {
             pick=0, why="Obvious to him."
         },
         ago={
-            gap=64, direction="No anger left. Just the time.",
+            gap=60, direction="No anger left. Just the time.",
             reads={"I said that two hours ago.","I said that... two hours ago.",{tag="ago-b",delivery="I said that two hours ago."}},
             pick=0, why="No anger, just the time."
         },
         imgood={
-            gap=42, direction="Declines, the way he'd turn down a biscuit.",
+            gap=38, direction="Declines, the way he'd turn down a biscuit.",
             reads={"I'm good.","I'm... good.",{tag="imgood-b",delivery="I'm good."}},
             pick=0, why="Turns it down the way he'd turn down a biscuit."
         },
         beat={
-            gap=14, direction="Mild protest. He was so close.",
+            gap=12, direction="Mild protest. He was so close.",
             reads={"You had him beat.","You had him... beat.",{tag="beat-b",delivery="You had him beat."}},
             pick=0, why="Mild protest."
         },
@@ -157,7 +157,7 @@ return {
             pick=0, why="No pride in it."
         },
         higus={
-            gap=16, direction="The same recording as this morning's message, without the speaker.",
+            gap=13, direction="The same recording as this morning's message, without the speaker.",
             reads={{tag="eve-0",delivery="Evening, Gus."},{tag="eve-1",delivery="Evening Gus."},{tag="eve-2",delivery="Evening, Gus..."},{tag="eve-3",delivery="Evening, Gus!"}},
             pick=0, why="The same recording as this morning's message."
         },

@@ -201,7 +201,7 @@ function mix.design(s)
         s.fx("click",{at=one+(i-1)*b.STEP,db=-36,pan=.1})
         s.fx("click",{at=four+(i-1)*b.STEP,db=-39,pan=.1})
     end
-    for i,hz in ipairs{784,1046.5,1318.5} do beep(one+4*b.STEP+1+(i-1)*2,hz,-27.5,i==3 and .26 or .10) end
+    for i,hz in ipairs{784,1046.5,1318.5} do beep(one+4*b.STEP-3+(i-1)*2,hz,-27.5,i==3 and .26 or .10) end
     beep(four+4*b.STEP+3,261.6,-33,.22)
 
     -- the vault
@@ -260,18 +260,18 @@ function mix.design(s)
     end
     local last = s.samples//1600
     motor(out,back-4,{{out,74,1},{out+10,118,.95},{out+20,104,.62},{brake-3,120,.40},{brake+3,66,.22},{brake+14,52,.15},{back-4,52,.15}},-30.5)
-    motor(back-4,last,{{back-4,52,.16},{back+4,78,.24},{back+22,92,.52},{back+38,74,.86},{back+47,54,.92},{last,51,.70}},-32.5)
+    motor(back-4,last,{{back-4,52,.16},{back+4,78,.24},{back+22,92,.52},{back+42,74,.86},{back+51,54,.92},{last,51,.70}},-32.5)
     do
         local t = a.clock(.24)
         local p = T*a.cumsum(a.interp(t,{0,.24},{1240,1010}))/a.rate
         put((a.sin(p)+.4*a.sin(2.01*p)+.35*a.air(random,#t,900,3200))*a.sin(math.pi*t/.24)^.8,brake-3,-34,-.03,.01)
         s.fx("latch",{at=back-4,db=-35,seconds=.14})
-        local whine = a.clock(1.6)
-        local h = a.interp(whine,{0,.35,.9,1.35,1.6},{260,520,760,420,210})
+        local whine = a.clock(1.72)
+        local h = a.interp(whine,{0,.35,.9,1.45,1.72},{260,520,760,420,210})
         local q = T*a.cumsum(h)/a.rate
-        put((a.sin(q)+.45*a.sin(2*q+.3)+.2*a.sin(3*q))*a.interp(whine,{0,.2,1.0,1.5,1.6},{0,.4,1,.5,0}),back,-35,-.04,.02)
+        put((a.sin(q)+.45*a.sin(2*q+.3)+.2*a.sin(3*q))*a.interp(whine,{0,.2,1.0,1.6,1.72},{0,.4,1,.5,0}),back,-35,-.04,.02)
         local squeak = a.clock(.13)
-        put(a.sin(T*(1860*squeak-900*squeak^2))*a.sin(math.pi*squeak/.13),back+44,-39,-.05,.01)
+        put(a.sin(T*(1860*squeak-900*squeak^2))*a.sin(math.pi*squeak/.13),back+48,-39,-.05,.01)
     end
     cloth(fling-13,-34,.28,-.05)
     cloth(fling-4,-30,.24,.08)
