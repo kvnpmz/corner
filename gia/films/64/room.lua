@@ -129,9 +129,9 @@ function room.moving(m,f)
         m:at(b.radio,ry(-5),function(m) radio(m,f) end)
     end
     if f>=98 and f<310 or f>=1081 and f<1360 or f>=1492 and f<1538 then shower(m,f,f>500) end
-    if f>=1093 and f<1231 then
-        local a=ease(f,1093,1118)
-        paper.sheet(m,"G",.624,vec(1.006-.11*(1-a),1.51+1.34*(1-a),-.529-.71*(1-a)),rz(4+34*(1-a))*ry(-38*(1-a)))
+    if f>=1086 and f<1231 then
+        local a=ease(f,1086,1123)
+        paper.sheet(m,"G",.624,vec(1.006-.11*(1-a),1.51+1.20*(1-a),-.529-.57*(1-a)),rz(4+34*(1-a))*ry(-38*(1-a)))
     end
 end
 return room

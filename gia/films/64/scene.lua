@@ -8,7 +8,7 @@ local scene={
         "H",{stand={.04,0,0},idle="calm"}
     },
     gaits={dash={speed=3.15,step=.84,lift=.185,bob=.040,sway=.013,swing=.275,lean=12,crouch=.056}},
-    moments={sweep="line.duty.end",bang="line.done.end+5",street=1578,first=424,second=1547,third=1770},
+    moments={sweep="line.duty.end",bang="line.done.end+5",street=1578,first=433,second=1547,third=1770},
     subtitles={done={"First I'm gonna goon.","I'll chase you when I'm done."}},
     cameras={
         shrine={from={-1.35,1.66,1.74,-.630,1.619,-.226,50},to={-1.29,1.625,1.55,-.650,1.612,-.21,50}},

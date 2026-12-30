@@ -24,8 +24,8 @@ local function siren(s)
     local hz=a.interp(t,{0,.45,1.35,2.9,5.8,9.5,12.4,13.8,14.6,15.6},{145,293,467,497,315,462,336,478,411,271})
     local p=a.cumsum(hz*T/48000)
     local tone=a.sin(p)+.44*a.sin(2*p)+.075*a.sin(3*p)+.07*a.sin(p*.51)
-    local env=a.interp(t,{0,.22,.75,1.24,1.51,7,8,8.5,13.7,14,15.5},{0,.33,1,.83,.18,.20,.40,.24,.25,.62,0})
-    s.add("atmosphere",tone*env,{frame=start,db=-38,fade=.04,pan=.16})
+    local env=a.interp(t,{0,.22,.70,.90,1.31,7,8,8.5,13.7,14,15.5},{0,.33,1,.83,.18,.20,.40,.24,.25,.62,0})
+    s.add("atmosphere",tone*env,{frame=start,db=-40.5,fade=.04,pan=.16})
 end
 function mix.design(s)
     local random=rng(6401)
@@ -36,8 +36,8 @@ function mix.design(s)
     s.fx("traffic",{at=0,["until"]=654,db=-47,seed=6417})
     s.fx("traffic",{at=754,["until"]=1490,db=-49,seed=6418})
     s.fx("traffic",{at=1578,db=-45,seed=6419})
-    for _,f in ipairs{11,32,480,759,1087,1098,1118,1226,1314,1333,1350,1501,1512} do
-        s.fx("paper",{at=f,db=f==1118 and -30 or -40,seconds=f==1118 and .41 or .25,pan=f>720 and f<1230 and .25 or -.18,seed=640+f})
+    for _,f in ipairs{11,32,480,759,1087,1098,1123,1226,1314,1333,1350,1501,1512} do
+        s.fx("paper",{at=f,db=f==1123 and -30 or -40,seconds=f==1123 and .41 or .25,pan=f>720 and f<1230 and .25 or -.18,seed=640+f})
     end
     local paper=a.effect("paper",.53,rng(288))
     local snap=a.effect("paper",.13,rng(1535))

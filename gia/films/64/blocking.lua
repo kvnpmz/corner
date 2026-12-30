@@ -53,7 +53,7 @@ function b.wall(f)
     local o=paper.nail
     local a=6*(1-ease(f,12,32))-1.1*pulse(f,33,4)
     if f>=1330 then a=-7*(1-ease(f,1334,1349))+.8*pulse(f,1350,3) end
-    if f>=424 and f<=483 then return paper.flip(o,w,math.min(f-424,483-f)) end
+    if f>=433 and f<=483 then return paper.flip(o,w,math.min(f-433,483-f)) end
     if f>=1547 then return paper.flip(o,w,f-1547) end
     local r=rz(a)
     local at=o+vec(0,.712*w,0)-r*vec(0,.712*w,0)
