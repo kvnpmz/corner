@@ -143,9 +143,8 @@ kphone.txt
 # Part 6 implementation prompt (local only)
 /prompt.txt
 
-# source snapshot tarballs and the stale parakeet pidfile, both local only
+# source snapshot tarballs, local only
 /backups/
-/server.pid
 
 # Machine-local stores, credentials and run state
 /realkevbase_analytics/
@@ -208,3 +207,11 @@ kphone.txt
 /test/v5_direct_720p/v[456]/
 /test/v5_direct_720p/results/
 /test/v5_direct_720p/review/
+
+# Instagram saved posts: keep media, exports and run output local
+/instagram_ideas/images/
+/instagram_ideas/profiles/
+/instagram_ideas/processed/
+/instagram_ideas/new_posts.txt
+/instagram_ideas/new_reels.txt
+/instagram_ideas/failed_links.txt
