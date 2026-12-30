@@ -37,15 +37,18 @@ local function wanted(key)
     return p:grain(6)
 end
 function paper.maps()
-    return {gusprint=wanted("G"),hankprint=wanted("H")}
+    local blank=d.page(400,600,"f1d798")
+    blank:rectangle({6,5,393,594},"f5dda7")
+    blank:rectangle({198,3,201,596},"debf83")
+    blank:rectangle({199,4,200,595},"ffedbf")
+    return {gusprint=wanted("G"),hankprint=wanted("H"),reverse=blank:grain(7)}
 end
 function paper.sheet(m,key,w,o,r)
     m:at(o,r,function(m)
         m:box({0,0,0},{w,1.5*w,.003},"e5bf7f","grain",2,61)
         m:hang(key=="H" and "hankprint" or "gusprint",w,1.5*w,{0,0,.0023},false,60)
         m:at({0,0,-.002},ry(180),function(m)
-            m:box({0,0,0},{w*.96,1.5*w*.976,.0006},"f1d798","grain",1,61)
-            m:box({0,0,.0005},{.0018,1.5*w*.973,.0006},"ccb37f","grain",1,61)
+            m:hang("reverse",w,1.5*w,{0,0,.0003},false,61)
         end)
     end)
 end

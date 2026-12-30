@@ -39,7 +39,7 @@ function b.base(k,f)
             return {yaw=yaw-149*turnbody,pitch=pt,by=turn-133*turnbody,hips=-133*turnbody,gazeX=eye,gazeY=up,bx=2+5*pulse(f,864,8)}
         elseif f<941 then
             local down=ease(f,882,914)
-            return {x=.15-.20*down,by=179-21*down,hips=179-21*down,yaw=160-43*down,bx=7+12*down,pitch=10+22*down,gazeX=-7,gazeY=-8}
+            return {x=.15-.20*down,by=179-21*down,hips=179-21*down,yaw=168-38*down,bx=3+4*down,pitch=10+22*down,gazeX=-7,gazeY=-8}
         elseif f<1330 then
             local y,a,r,e,u=keys(f,{{941,14,13,2,-9,-8},{950,8,3,3,-2,2},{969,8,1,3,-3,2},{978,5,0,2,-19,6},{992,-22,-5,-8,-15,8},{1030,-22,-3,-7,-13,4},{1053,-10,13,-3,3,-11},{1074,-9,12,2,9,-10},{1080,7,0,6,18,1},{1093,24,-8,12,10,6},{1110,41,0,20,10,-5},{1163,29,3,16,7,-2},{1191,-19,0,-3,-9,0},{1260,-20,2,-5,-7,1},{1288,-34,-6,-8,-10,8}})
             return chin(y,a,r,e,u)
@@ -61,13 +61,13 @@ function b.wall(f)
 end
 function b.gift(f)
     local a=ease(f,1248,1271)
-    return vec(.021-.024*a,1.094+.022*a,.266),ry(10)*rz(4-9*a)
+    return vec(-.319+.016*a,1.097-.03*a,.499),ry(11)*rz(-3+6*a)
 end
 function b.discard(f)
     local a=ease(f,1231,1277)
-    local t=math.max(0,f-1311)/30
+    local t=math.min(.60,math.max(0,f-1311)/30)
     local h=math.min(.792,2.23*t*t)
-    return vec(-.813+.108*a,1.48-.35*a-h,.43+.225*a+.037*sin(7*t)),ry(8+2*a+27*t)*rz(4-10*a-23*t)*rx(6*a+54*h)
+    return vec(-.813+.123*a,1.48-.35*a-h,.43+.26*a+.025*sin(5*t)),ry(8+2*a+27*t)*rz(4-10*a-15*t+20*h)*rx(6*a+11*sin(t*5)-5*h)
 end
 function b.tx(f)
     local a=ease(f,748,769)-ease(f,1060,1081)
@@ -95,10 +95,6 @@ function b.muzzle(k,p,f)
     local _,r=b.gun(k,f,p)
     if r then return p.P["wrist.R"]+r*(vec(.108,.1197,0)-grip),r*vec(1,0,0) end
 end
-local function wrist(p,side)
-    local x,y=d.hand_axes(p,side)
-    return d.spec(p.P["wrist."..side],p.C*vec(side=="L" and 1 or -1,-1,0),x,y,"loose")
-end
 local function finger(p,f,t,a)
     local o,r=b.wall(f)
     local point=o+r*vec(.231,-.371,.004)
@@ -116,7 +112,7 @@ local function right(p,f)
     end
     if f>=1231 and f<1363 then
         local o,r=b.discard(math.min(1311,f))
-        local pinch=d.touching("R",o+r*vec(.126,.294,0),vec(-.74,-1,-.02),vec(-.46,.17,1),vec(.22,-.96,.19),"pinch","pinch")
+        local pinch=d.touching("R",o+r*vec(.126,.263,0),vec(-.74,-1,-.02),vec(-.46,.17,1),vec(.22,-.96,.19),"pinch","pinch")
         return d.blend(pinch,{ease(f,1311,1330),d.hang(p,-1),vec(-.06,0,.037)})
     end
     return a
@@ -126,11 +122,11 @@ local function left(p,f)
     if f>=1363 then return d.hang(p,1) end
     if f>=1231 then
         local o,r=b.gift(f)
-        return d.touching("L",o+r*vec(-.243,-.096,0),vec(.87,-1,-.25),vec(.27,.97,.18),vec(-.2,.16,-1),"pinch","pinch")
+        return d.touching("L",o+r*vec(.242,.126,.003),vec(.87,-1,-.25),vec(-.72,.15,.61),vec(-.63,-.06,-.85),"pinch","pinch")
     end
     local o,r=b.tx(f)
-    local hold=d.touching("L",o+r*vec(.034,-.026,0),vec(.82,-.96,-.36),r*vec(-.55,.30,.8),r*vec(-1,0,-.31),"hold","palm")
-    return d.blend(d.thigh(p,1),{ease(f,727,747),hold,vec(.052,.25,0)})
+    local hold=d.touching("L",o+r*vec(.058,-.031,.025),vec(1,-.38,-.42),r*vec(-.73,.12,.66),r*vec(-.74,.05,-.71),"hold","palm")
+    return d.blend(d.thigh(p,1),{ease(f,727,747),hold,vec(.104,.069,.07)})
 end
 function b.pose(k,f)
     if f>=1578 then return curb.pose(k,f) end
@@ -138,6 +134,7 @@ function b.pose(k,f)
     if k=="M" then
         return d.repose(p,{L=left(p,f),R=b.trigger(k,p,f) or right(p,f)})
     elseif k=="G" then
+        if f>=1492 then return curb.running(p,f) end
         local r=b.trigger(k,p,f)
         if f>=1330 and f<1363 then r=finger(p,f,ease(f,1325,1334)-ease(f,1350,1364),d.hang(p,-1)) end
         if r then d.repose(p,{R=r}) end

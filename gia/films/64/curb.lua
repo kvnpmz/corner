@@ -56,6 +56,19 @@ local function raises(p,s,f)
     end
     return a
 end
+--- The arm opposite the leading foot comes up as Gus pushes off.
+function curb.running(p,f)
+    local stride=p.C.T*(p.P["foot.L"]-p.P["foot.R"])
+    local t=f<1578 and 1 or ease(f,1644,1655)
+    local function arm(s)
+        local lift=s*math.max(-1,math.min(1,-stride.z/.76))
+        local wrist=p.S+p.C*vec(s*(.262-.043*lift),-.194+.165*lift,.232+.219*lift)
+        local reach=d.spec(wrist,p.C*vec(s*.71,-.96,-.9),p.C*vec(-s*.36,.55+.2*lift,1),p.C*vec(-s,.04,-.33),"fist")
+        if t==1 then return reach end
+        return d.blend(d.hang(p,s),{t,reach,vec(s*.023,.012,.038)})
+    end
+    return d.repose(p,{L=arm(1),R=arm(-1)})
+end
 function curb.pose(k,f)
     if k=="M" then
         local car=curb.car(f)
@@ -64,6 +77,8 @@ function curb.pose(k,f)
     local p=d.crew(k,f)
     if k=="H" then
         return d.repose(p,{L=raises(p,1,f),R=raises(p,-1,f)})
+    elseif f>=1644 then
+        return curb.running(p,f)
     elseif f<1619 then
         local a=d.spec(p.S+vec(.028,-.20,.35),vec(.8,-1,.01),vec(-1,.14,.15),vec(0,-1,-.2),"loose")
         local b=d.spec(p.S+vec(-.095,-.19,.33),vec(-.84,-1,0),vec(.95,-.21,.11),vec(.01,-1,0),"point")
@@ -79,7 +94,8 @@ function curb.base(k,f)
     elseif k=="G" then
         local l=ease(f,1599,1613)
         local r=ease(f,1634,1653)
-        return {pitch=34*(1-l)-3*l,bx=11*(1-l),yaw=40*l-54*r,by=11*l-11*r,gazeX=8*l-13*r,smile=.64*ease(f,1624,1640)}
+        local ready=ease(f,1639,1654)-ease(f,1655,1665)
+        return {pitch=34*(1-l)-3*l,bx=11*(1-l)+9*ready,yaw=40*l-54*r-34*ready,by=11*l-11*r-26*ready,gazeX=8*l-13*r,smile=.64*ease(f,1624,1640)}
     end
 end
 function curb.endings(actions)

@@ -41,11 +41,11 @@ local function bed(m)
         m:lathe({.074,v[1],-.038},{{0,v[2]},{.01,v[2]}},"8e3721","grain",18)
     end
     local o=vec(-.690,0,.691)
-    m:lathe(o,{{0,.145},{.013,.15},{.37,.211},{.384,.213},{.386,.192},{.030,.132},{.028,0}},"457072","metal",16,.5)
-    m:lathe(o,{{.353,.213},{.384,.216},{.388,.194}},gold,"metal",16)
+    m:lathe(o,{{0,.205},{.013,.21},{.37,.243},{.384,.245},{.386,.224},{.030,.197},{.028,0}},"457072","metal",16,.5)
+    m:lathe(o,{{.353,.245},{.384,.248},{.388,.226}},gold,"metal",16)
     for i=0,11 do
         m:at(o,ry(30*i),function(m)
-            m:tube({{0,.02,.151},{0,.347,.21}},.006,"325053","metal",6)
+            m:tube({{0,.02,.211},{0,.347,.242}},.006,"325053","metal",6)
         end)
     end
 end
@@ -118,9 +118,9 @@ function room.moving(m,f)
         paper.sheet(m,f>=1330 and "G" or "H",b.W,o,r)
     end
     paper.pin(m,paper.nail,b.W)
-    if f>=1231 and f<1330 then
+    if f>=1231 then
         if f<1319 then paper.sheet(m,"G",.514,b.gift(f)) end
-        paper.sheet(m,"H",.438,b.discard(f))
+        paper.sheet(m,"H",.386,b.discard(f))
     end
     if f<1081 then
         local o,r=b.tx(f)
