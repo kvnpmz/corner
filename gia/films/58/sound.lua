@@ -216,6 +216,8 @@ function mix.design(s)
     for _,v in ipairs{{7,.40,9,17,-32.5},{19,.46,12,24,-29.5},{33,.52,15,34,-27}} do
         put(creak(random,v[2],v[3],v[4],1.0),head+v[1],v[5],-.05,.004)
     end
+    put(squeak(random,.20,{395,430,415}),head+21,-37,-.05,.012)
+    put(squeak(random,.38,{400,470,540,505}),head+35,-33.5,-.05,.014)
 
     -- 7. She pulls, he doesn't.
     local tug = ON("shot.tug.start")
