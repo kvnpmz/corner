@@ -196,41 +196,51 @@ local function along(line,reach)
     return line[#line]
 end
 
+--- How the collar hangs at one angle. The line down the cloth, the way out from the neck, how much the
+--- cloth gives there, how far it has come down, how wide the band is and both of its edges. A grab gives
+--- the 2 fists in chest space, his left first, and how hard they pull.
+local GIVES = 1.95
+local function hang(a,slack,grab)
+    local way = trail(a)
+    local out = norm(vec(sin(a),.12,cos(a)))
+    local far = math.abs(a)
+    local give = 1-ease(far,.25,1.62)
+    local wide = (length(way[2]-way[1])+length(way[3]-way[2])+length(way[4]-way[3]))*.93+.0015
+    local fall = slack*give
+    local wave = slack*(.10*sin(3*a+.9)+.06*sin(7*a+2.1))*(.2+.8*give)
+    local lifted = .0032+slack*(.05+.03*sin(4*a+1.3))*give
+    local top = along(way,fall+wave+.001)+out*lifted
+    local low = along(way,fall+wave*.5+wide)+out*(lifted+.0012)
+    if grab and grab.pull>0 and far<GIVES then
+        local target
+        if far<grab.angle then target = mix(grab.R,grab.L,(a/grab.angle+1)*.5)+vec(0,-.012*(1-(a/grab.angle)^2),-.006)
+        else target = mix(grab[a<0 and "R" or "L"],along(trail(a<0 and -GIVES or GIVES),.001),(far-grab.angle)/(GIVES-grab.angle)) end
+        top = mix(top,target,grab.pull)
+        low = mix(low,target+vec(0,-.031,.010),grab.pull)
+    end
+    return way,out,give,fall,wide,top,low
+end
+
+--- A spot on the band in chest space, and the way out from it. Across is 0 at the top edge and 1 at the bottom.
+function prop.band(a,slack,across,grab)
+    local _,out,_,_,_,top,low = hang(a,slack,grab)
+    return mix(top,low,across),out
+end
+
+--- A spot on the shirt, this many metres down the cloth from the bottom edge of the band.
+function prop.shirt(a,slack,down)
+    local way,_,_,fall,wide = hang(a,slack)
+    return along(way,fall+wide+down)
+end
+
 local STEPS = 44
---- Hang a loose copy of the collar over the shirt. Slack is how far today has pulled it down, in
---- metres. A grab gives the 2 fists in chest space, his left first, and how hard they pull.
+--- Hang a loose copy of the collar over the shirt. Slack is how far today has pulled it down, in metres.
 function prop.collar(m,skin,slack,grab)
     local band = {{},{},{},{}}
     local bare,tent = {{},{},{},{},{}},{{},{},{}}
-    local hold = grab and grab.pull or 0
-    local far = 1.95
-    local function line(a) return trail(a) end
     for i=1,STEPS do
         local a = -pi+2*pi*(i-1)/STEPS
-        local way = line(a)
-        local out = norm(vec(sin(a),.12,cos(a)))
-        local give = 1-ease(math.abs(a),.25,1.62)
-        local wide = (length(way[2]-way[1])+length(way[3]-way[2])+length(way[4]-way[3]))*.93+.0015
-        local fall = slack*give
-        local wave = slack*(.10*sin(3*a+.9)+.06*sin(7*a+2.1))*(.2+.8*give)
-        local lifted = .0032+slack*(.05+.03*sin(4*a+1.3))*give
-        local top = along(way,fall+wave+.001)+out*lifted
-        local low = along(way,fall+wave*.5+wide)+out*(lifted+.0012)
-        if hold>0 then
-            local s = a<0 and "R" or "L"
-            local reach = math.abs(a)
-            local target
-            if reach<grab.angle then target = mix(grab.R,grab.L,(a/grab.angle+1)*.5)+vec(0,-.012*(1-(a/grab.angle)^2),-.006)
-            elseif reach<far then
-                local anchor = along(line(a<0 and -far or far),.001)
-                target = mix(grab[s],anchor,(reach-grab.angle)/(far-grab.angle))
-            end
-            if target then
-                local slope = vec(0,-.031,.010)
-                top = mix(top,target,hold)
-                low = mix(low,target+slope,hold)
-            end
-        end
+        local way,out,give,fall,wide,top,low = hang(a,slack,grab)
         local belly = (top+low)*.5+out*.0045
         band[1][i],band[2][i],band[3][i] = low,belly,top
         band[4][i] = mix(top,low,.45)-out*.0042
@@ -248,7 +258,7 @@ function prop.collar(m,skin,slack,grab)
     local deep = {}
     for i,v in ipairs{.92,1,.97,.9,.8} do deep[i] = lit(skin,v) end
     m:rings(bare,deep,"flesh",.85,8)
-    if hold>0 then m:rings(tent,{lit("e9e4d6",.93),lit("e9e4d6",.9),lit("e9e4d6",.84)},"cloth",.8,8) end
+    if grab and grab.pull>0 then m:rings(tent,{lit("e9e4d6",.93),lit("e9e4d6",.9),lit("e9e4d6",.84)},"cloth",.8,8) end
     m:rings(band,{lit("f3ecde",.80),lit("f3ecde",1.02),lit("f3ecde",.97),lit("f3ecde",.55)},"rib",.7,8,{2.82,.57})
 end
 

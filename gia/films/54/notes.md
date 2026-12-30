@@ -29,3 +29,22 @@ A fresh reader of 245 small silent pictures read every caption, caught the fork 
 The body viewer found one rough edge in 74 pictures. I saw the belt taper to a point high on Gus’s shoulder in the car. That short section runs straight away from the lens. I lowered the aim and moved in slightly to frame the white phone going down and the striped napkin coming up. The belt now crosses the top of the picture at its full width.
 
 ## Candidate a29aa4834ea0e8841b3141f7628811b877b3b0781a80a716c111bebecd46f011
+
+## Candidate 5f3d994fcb7f6804d14477c322ebaf2b7be816fb9302e486dc8939fcc4e8bed4
+
+This print tells The Corner’s released Part 54, for the owner’s side by side. The 24 spoken lines are the same, in the same order. The takes stayed as they were. Between the lines it now shows the white phone as the last one, the hand on the revolver, the lifted hat, the two kisses, the napkin, the toast and both wipes in the car. It runs 1,800 frames.
+
+I repaired what the checks found. Marv turns towards Gus as he takes the white phone, which straightens his left wrist. The phone swings higher on its way up. Marv leans in to put it down, so his hand stays on it. The boss looks up from his plate for “Only a fed has a clean search history.” The kiss shot starts two frames later, so the end of “Welcome to the family” no longer shows on his lips for a single frame after the cut. I moved the opening camera about 15 millimetres, because one pixel at the boss’s neck changed from one drawing to the next. The check on the grip of the gun measures the heel of the grip again, as it did before the new cut. Two checks got new names because their moments had moved. Their limits are the same.
+
+I looked at about 130 pictures from this movie, with every shot among them, and followed the whisper, the hat, the handover and Gus’s eyes in short sequences. I saw nothing broken. A fresh viewer found nothing broken in 78 pictures either. The local transcriber heard all 24 lines correctly. An outside listener found the start of “Make something up” barely audible and the other lines clear. I could not hear playback, so I cannot judge the acting, the jokes, the pace or how the voices sit together.
+
+The owner asked to stop at the first print that passes, so these stay open:
+
+- “Make something up” (887) needs a clearer first word, from another take or a little more level at the start.
+- Gus’s eyes open between 1248 and 1252, just before the cut to him. The script wants us to see it. Holding “shut” about eight frames longer puts it on camera.
+- The boss’s sleeve covers his face for about a third of a second while he hands over the napkin (1424 to 1434).
+- “No fed is that sick” and “Welcome to the family” are spoken while the boss is out of the picture.
+- Marv lifts the white phone to his face before he is fully on his feet (876 to 880).
+- The fresh viewer’s three small remarks are Gus’s wide cuff in the whisper (153 to 203) and at the handover (1429), Marv’s bent wrist as he takes back the black phone (775), and the fork hanging from the boss’s outer fingers above the gun (1233).
+- Out of the picture, the white phone slides under the rim of Gus’s plate (1292 to 1298).
+- For GIA itself, a triangle at the neck of the shared head has no texture coordinates. That caused the changing pixel, and another film could run into it.

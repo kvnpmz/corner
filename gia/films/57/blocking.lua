@@ -152,7 +152,9 @@ function b.bottle(i,f)
         local away = go(f,"line.mind.start",12,30)
         -- The number faces whoever is watching, on both sides of the cut.
         local turn = mix(b.PACK_TURN,during(f,"shot.mind.start") and 96 or 172,lift)
-        local q = mix(b.slot(6),mix(b.OFFER,b.HAND,go(f,"shot.mind.start",-3,9)),lift)+vec(0,.12,-.02)*sin(pi*lift)
+        -- It comes down on our side of his arm, which is still up at the collar.
+        local down = go(f,"shot.mind.start",-3,9)
+        local q = mix(b.slot(6),mix(b.OFFER,b.HAND,down)+vec(.09,0,0)*sin(pi*down),lift)+vec(0,.12,-.02)*sin(pi*lift)
         if away<=0 then return q,ry(turn),take>0 and "both" or "G" end
         local p = d.body("M",f)
         local o,R = b.pocket(p)
@@ -194,9 +196,10 @@ end
 
 ------------------------------------------------------------------ the collar
 
---- The collar starts out of shape and gives a little more with every grab.
+--- The collar starts out of shape and gives a little more with every grab. What the first grab leaves
+--- hanging he puts back up himself.
 function b.slack(f)
-    return .022+.007*go(f,b.OFF[2],4,12)+.008*go(f,b.OFF[3],46,54)
+    return .022+.007*go(f,b.OFF[2],4,12)+.010*(go(f,b.ON[2],2,9)-go(f,b.ON[2],11,20))+.008*go(f,b.OFF[3],46,54)
 end
 
 function b.pull(f)
@@ -247,13 +250,23 @@ local function fist(side,f)
     return d.touching(side,g.S+g.C*b.fist(side),{s*.5,-1,.1},{-s*.35,.22,-1},{-s*.25,-1,-.25},"hold","fingers")
 end
 
---- Flat hands smooth the collar down and out again.
+--- Flat hands run out along the band to both sides and put it back in shape. They never leave it for the shirt.
 local function smooth(side,f)
     local g = d.body("G",f)
     local s = side=="R" and 1 or -1
-    local u = go(f,b.ON[2],9,24)
-    local pat = .012*math.abs(sin(pi*clip((f-at(b.ON[2])-9)/7,0,2)))
-    return d.touching(side,g.S+g.C*vec(s*(.060+.05*u)-.005,.030-.055*u,.163+pat),{s*.7,-1,.1},{-s*.45,.55,-1},{-s*.1,-.1,-1},"flat","fingers")
+    local t = f-at(b.ON[2])
+    local pat = .012*math.abs(sin(pi*clip((t-9)/7,0,2)))
+    local spot,out = prop.band(s*mix(.35,1.0,ease(t,8,23)),b.slack(f),.4,b.grab(g,f))
+    return d.touching(side,g.S+g.C*(spot+out*(.010+pat)),{s*.7,-1,.1},g.C*vec(-s*.35,.35,-1),g.C*vec(-s*.4,-.9,-.5),"flat","fingers")
+end
+
+--- Both grabs. After the first one the fists open on the collar, put it straight and then let go.
+local function collar(p,side,f,a,arc,off)
+    if during(f,b.ON[2],"line.jogging.start") then
+        return reach(p,side,a,1-off,d.blend(fist(side,f),{go(f,b.ON[2],2,9),smooth(side,f)}),vec(0,0,.10))
+    end
+    local pull = b.pull(f)
+    return pull>0 and reach(p,side,a,pull,fist(side,f),arc) or a
 end
 
 function arms.M.R(p,f)
@@ -281,12 +294,10 @@ function arms.M.R(p,f)
         local oath = d.spec(p.S+p.C*vec(-.172,.035,.16),p.C*vec(-.62,-1,-.1),p.C*vec(.05,1,.04),p.C*vec(.18,0,1),"flat")
         a = reach(p,"R",a,go(f,"line.promise.start",13,25),oath,p.C*vec(-.06,0,.04))
     end
-    local pull = b.pull(f)
-    if pull>0 then a = reach(p,"R",a,pull,fist("R",f),{0,-.20,-.05}) end
+    a = collar(p,"R",f,a,{0,-.20,-.05},go(f,"line.mind.start",0,8))
     if during(f,b.ON[2],"line.jogging.start") then
-        a = reach(p,"R",a,go(f,b.ON[2],5,11)-go(f,"line.mind.start",0,8),smooth("R",f))
         local v,V = b.bottle(6,f)
-        a = reach(p,"R",a,go(f,"line.mind.start",0,9)-go(f,"line.mind.start",33,48),base(v,V,p.C*vec(.15,.2,1),p.C*vec(1,.1,-.1),p.C*vec(-1,-.8,-.3)),{.05,.02,0})
+        a = reach(p,"R",a,go(f,"line.mind.start",0,9)-go(f,"line.mind.start",33,48),base(v,V,p.C*vec(.15,.2,1),p.C*vec(1,.1,-.1),p.C*vec(-1,-.8,-.3)),{0,-.05,.05})
     end
     if during(f,"shot.peel.start","shot.rhyme.start") then a = b.peel(p,f,"R",a) end
     if during(f,"shot.flip.start") then
@@ -298,11 +309,7 @@ end
 
 function arms.M.L(p,f)
     local a = d.hang(p,1)
-    local pull = b.pull(f)
-    if pull>0 then a = reach(p,"L",a,pull,fist("L",f),{0,.05,0}) end
-    if during(f,b.ON[2],"line.jogging.start") then
-        a = reach(p,"L",a,go(f,b.ON[2],5,11)-go(f,b.ON[2],24,38),smooth("L",f))
-    end
+    a = collar(p,"L",f,a,{0,.05,0},go(f,b.ON[2],24,38))
     if during(f,"shot.peel.start","shot.rhyme.start") then a = b.peel(p,f,"L",a) end
     return a
 end

@@ -131,6 +131,59 @@ function checks.test_collar(play)
     return string.format("PASS both hands on the collar over %d frames, fingers at least %.0f mm from the middle of the neck, %.0f mm from the edge they hold",count,1000*near,1000*far)
 end
 
+--- Marv never touches more than the collar. A finger may be on the band. Anywhere else it stays off the shirt.
+local function only_collar(play,first,last)
+    local prop = require("things")
+    -- The front of the shirt as a net of spots, each with its way out from the chest.
+    local shirt = {R={},L={}}
+    for side,s in pairs{R=1,L=-1} do
+        for i=0,5 do
+            for k=0,5 do
+                local a,down = s*(.1+.22*i),.006+.026*k
+                local o,u,v = prop.shirt(a,.03,down),prop.shirt(a+.04,.03,down),prop.shirt(a,.03,down+.008)
+                local out = norm(cross(v-o,u-o))
+                shirt[side][#shirt[side]+1] = {o,out[3]<0 and -out or out}
+            end
+        end
+    end
+    local close,where,count = 9,"no hand",0
+    for f=first,last do
+        local M,G = play.pose("M",f),play.pose("G",f)
+        local X,Y,Z = G.C*vec(1,0,0),G.C*vec(0,1,0),G.C*vec(0,0,1)
+        for side,s in pairs{L=-1,R=1} do
+            local band = {}
+            for i=0,5 do for k=0,2 do band[#band+1] = prop.band(s*(.1+.22*i),b.slack(f),k/2,b.grab(G,f)) end end
+            for n=1,5 do
+                for j=3,4 do
+                    local q = (j==4 and d.grip(M,side,{n}) or d.drawn(M,side,M.P["finger"..n.."-"..j.."."..side]))-G.S
+                    q = vec(dot(q,X),dot(q,Y),dot(q,Z))
+                    local near,spot,collar = .10,nil,9
+                    for _,c in ipairs(shirt[side]) do
+                        local e = length(q-c[1])
+                        if e<near then near,spot = e,c end
+                    end
+                    if spot then
+                        for _,v in ipairs(band) do collar = math.min(collar,length(q-v)) end
+                        if near<collar then
+                            local off = dot(q-spot[1],spot[2])
+                            count = count+1
+                            if off<close then close,where = off,string.format("%s finger %d at %d",side,n,f) end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return close,where,count
+end
+
+function checks.test_only_the_collar(play)
+    local on = b.at(b.ON[2])
+    local close,where,count = only_collar(play,on+2,on+38)
+    assert(close>.012,string.format("his %s is %.0f mm off the shirt",where,1000*close))
+    return string.format("PASS nothing but the collar, the nearest finger is %.0f mm off the shirt over %d spots",1000*close,count)
+end
+
 --- 5 to the holster, 6 to the back pocket, 1 from the glove box by way of Gus. None of them jumps.
 local function travels(play,i,expect)
     local fastest,seen,last,shot = 0,{},nil,nil
