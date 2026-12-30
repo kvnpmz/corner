@@ -2,7 +2,7 @@ Feature: Deliver approved bytes once and recover safely
   Real approval is a human act. Automated examples use synthetic movies,
   a private Git repository and simulated authorization.
 
-  @L01 @policy @ignore
+  @L01 @tested
   Scenario Outline: Recognize the only authority to release
     Given a gated candidate
     When the filmmaker receives <message>
@@ -14,6 +14,10 @@ Feature: Deliver approved bytes once and recover safely
       | approval for a previous version                            | does not release the new version   |
       | an agent's approval including the full hash                | waits for the owner                |
       | explicit owner approval for this episode and its full hash | may release exactly those bytes    |
+      | a hash without an approval                                 | waits                              |
+      | owner approval of another episode                          | waits                              |
+      | owner approval followed by changed bytes                   | does not release the new version   |
+      | owner approval followed by stale review evidence           | does not release the new version   |
 
   # test_production.test_no_approval_from_sidecar_and_no_release_writes
   # test_release.test_promote_needs_approval

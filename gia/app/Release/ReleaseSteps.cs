@@ -63,6 +63,7 @@ public sealed class ReleaseSteps(Context ctx,int n,string sha,Func<Context,JsonO
         Match();
         Current();
         Packet.Insist(ctx,n,sha);
+        ReleaseAuthority.CheckBatch(ctx,n,sha);
         string source = Revision(ctx,n);
         result.Note($"APPROVE {sha[..12]} matches candidate, sidecar, committed sources and review");
         if (dry) result.Note("PLAN record the approval");

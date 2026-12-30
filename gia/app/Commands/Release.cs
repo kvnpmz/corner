@@ -189,6 +189,8 @@ public static class Release
         if (situation.Word == "free" && !(args.Has("status") && File.Exists(Contracts.Master(ctx,n))))
             throw Failure.Refuse($"Part {n} is free, so there is nothing to release",situation.Hint);
         if (args.Has("status")) return Status(ctx,n);
+        if (Environment.GetEnvironmentVariable(ReleaseAuthority.Worker)=="1")
+            throw Failure.Refuse("Batch workers stop at review. Release requires the owner's separate approval.");
         if (sha == null) throw Failure.Usage("--sha is required");
         Insist(Recovery.Sha(sha),"--sha must be exactly 64 hex characters");
         var run = new ReleaseSteps(ctx,n,sha,c => Verification.Proof(c));
