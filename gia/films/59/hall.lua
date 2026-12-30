@@ -1,5 +1,5 @@
---- The dead end of a corridor. The vault, the keypad, Gus's board and the closet share one wall.
---- A tall window closes the other end, with this morning or tonight in it.
+
+--- The dead end of a corridor. The vault, the keypad, Gus's board and the closet share one wall. A tall window closes the other end, with this morning or tonight in it.
 local d = require("house.drawing")
 local prop = require("things")
 local hall = {
@@ -17,7 +17,7 @@ local function sheet(m,x,y,z,w,h,c,tex,tile,n)
     m:quad({{x-w/2,y-h/2,z},{x+w/2,y-h/2,z},{x+w/2,y+h/2,z},{x-w/2,y+h/2,z}},c,tex or "plaster",tile or {1,1},nil,n or 0)
 end
 
------------------------------------------------------------------- what is outside the window
+
 
 local function blend(a,b,u)
     local c = mix(col(a),col(b),u)
@@ -62,7 +62,7 @@ function hall.maps(maps)
     maps.midnight = p:noise(rng(6),.022)
 end
 
------------------------------------------------------------------- the end wall
+
 
 local wall,dado,trim = "64748a","2c4159","c79a4b"
 
@@ -143,7 +143,7 @@ local function closet_room(m)
     m:ball({x,2.19,-.62},{.042,.052,.042},"fff0b8","grain",10,.6,-1)
 end
 
------------------------------------------------------------------- the rest of the corridor
+
 
 local function office(m,s,z,name)
     m:at({s*(hall.WIDE-.02),0,z},ry(-90*s),function()
@@ -206,7 +206,7 @@ local function window(m,day)
         for i=-1,1 do box(m,v.x+i*v.w/4,(v.low+v.high)/2,L+.02,i==0 and .075 or .045,v.high-v.low,.06,frame,"elm") end
         for i=1,3 do box(m,v.x,v.low+(v.high-v.low)*i/4,L+.02,v.w,.045,.06,frame,"elm") end
     end)
-    -- The sky faces us, so its left edge is at the larger x.
+
     local z = L+.20
     m:quad({{r,v.low,z},{l,v.low,z},{l,v.high,z},{r,v.high,z}},"ffffff",day and "sunrise" or "midnight",{1,1},nil,-1)
 end
@@ -266,7 +266,7 @@ function hall.peek(m,lens)
     end)
 end
 
------------------------------------------------------------------- the parts that move
+
 
 --- The vault door on its hinge. Open is in degrees, wheel is how far the wheel has turned.
 function hall.vault(m,open,wheel)
@@ -285,7 +285,7 @@ function hall.vault(m,open,wheel)
                 for i=0,8 do m:ball({w/2+s*(w/2-.075),.14+.235*i,.050},.021,"a5b4bc","metal",6,.6) end
                 for i=-2,2 do m:ball({w/2+i*.235,h/2+s*(h/2-.085),.050},.021,"a5b4bc","metal",6,.6) end
             end
-            -- The back of the door, for the view from inside.
+
             box(m,w/2,h/2,-.118,w-.16,h-.18,.020,"4b5a66","metal")
             for _,y in ipairs{.55,1.62} do box(m,w/2,y,-.135,w-.20,.09,.030,"394753","metal") end
             for i=0,2 do

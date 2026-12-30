@@ -5,7 +5,7 @@ local sides = {-1,1}
 local brass,honey,dark = "e2a640","ffdc86","8a5a22"
 local casing,rim,ink = "2a3140","56627a","10131c"
 
------------------------------------------------------------------- lettering
+
 
 local function digits(words,paper,color,size)
     local p = d.page(480,352,paper)
@@ -78,7 +78,7 @@ function prop.maps(maps)
     p:fit("GUS'S CASE",{30,18,530,104},"23252e")
     p:fit("9 YEARS",{76,104,484,176},"b3271e")
     maps.case = p:grain(10)
-    -- 4 suspects, drawn as simple as a police sketch. The wife has the pearls.
+
     local faces = {
         wife={"d98f7a","5b2230","f1c6a2","8a2f3a"}, butler={"7fa2b8","20232c","e7b98f","2b2f3d"},
         gardener={"9db37c","8a5a2c","c98f62","4f6a35"}, ship={"8fb3c4","20232c","e7b98f","2b2f3d"}
@@ -115,7 +115,7 @@ function prop.maps(maps)
     maps.plain = p:grain(2,.02)
 end
 
------------------------------------------------------------------- small things
+
 
 --- A big old key. The middle of the bow is the origin, the shaft runs along +X and the teeth hang down.
 function prop.key(m)
@@ -242,7 +242,7 @@ function prop.mop(m)
     end)
 end
 
------------------------------------------------------------------- the coat
+
 
 --- Gus's trench coat, folded once and hung over his left forearm. It always hangs straight down.
 function prop.coat(m,elbow,wrist,sway)
@@ -287,7 +287,7 @@ function prop.coat(m,elbow,wrist,sway)
     for i=0,2 do m:ball(spot(.146,-.130-.120*i,-.110),.0115,"3f2817","grain",8,.5,62) end
 end
 
------------------------------------------------------------------- fixtures
+
 
 --- A lit clock in a steel case.
 function prop.clock(m,face)

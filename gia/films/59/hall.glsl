@@ -1,10 +1,10 @@
-// The flashlight, the glow of a few lamps and the picture on the little screen.
-uniform vec4 torchAt;       // where the flashlight is and how strong
-uniform vec4 torchWay;      // where it points and the cosine of its half angle
-uniform vec4 lampAt[5];     // place and reach in metres
-uniform vec4 lampInk[5];    // colour and strength
-uniform float message;      // 1 while the picture is what the keypad's camera sees
-uniform float dawn;         // 1 in this morning's picture
+
+uniform vec4 torchAt;
+uniform vec4 torchWay;
+uniform vec4 lampAt[5];
+uniform vec4 lampInk[5];
+uniform float message;
+uniform float dawn;
 
 vec3 lamps(vec3 n){
     vec3 sum=vec3(0.);
@@ -33,7 +33,7 @@ vec3 lamps(vec3 n){
 int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     vec3 raw=c;
     if(id==62){
-        // Metal, plastic and glass that people handle. A soft light and 1 small highlight.
+
         float k=max(0.,dot(n,stageSun));
         c*=mix(vec3(.80,.78,.84),vec3(1.),dawn)*(.78+.34*k+.10*n.y);
         c+=raw*lamps(n)*.75;

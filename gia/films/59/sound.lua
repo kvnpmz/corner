@@ -73,7 +73,7 @@ function mix.design(s)
         end
     end
 
-    -- the corridor at night, then the street
+
     local out = at("shot.leaves.start")
     s.fx("room",{at=0,["until"]=out,db=-49,seed=5901})
     do
@@ -86,7 +86,7 @@ function mix.design(s)
         s.add("atmosphere",x,{frame=out,db=-50,pan=.1,fade=.06})
     end
 
-    -- 1. The detective
+
     cloth(1,-40,.35,-.1)
     cloth(27,-38,.3,.05)
     put(metal({{1650,1,60},{2700,.5,80}},.09,.6),47,-39,.15)
@@ -95,7 +95,7 @@ function mix.design(s)
     beep(at("shot.rule.start"),311,-36,.10)
     beep(at("shot.rule.start",4),233,-36,.16)
 
-    -- the key
+
     local key = at("line.insult.end")
     cloth(key+1,-35,.35,-.1)
     jingle(key+6,-33,-.12)
@@ -114,7 +114,7 @@ function mix.design(s)
         hall(far,at("moment.clunk"),-26)
     end
 
-    -- the pistol
+
     local bang = at("moment.bang")
     s.fx("latch",{at=bang-12,db=-33,pan=-.1,seconds=.12})
     cloth(bang-10,-34,.3,-.05)
@@ -133,7 +133,7 @@ function mix.design(s)
         put(a.sin(T*4120*t)*a.maximum(0,fast)^3*a.exp(-7*t),land+12,-41,.04,.004)
     end
 
-    -- this morning, through a cheap speaker
+
     local lit,dark = at("moment.lit"),at("line.thanks.end",3)
     beep(lit,660,-31,.07)
     beep(lit+3,988,-31,.10)
@@ -155,7 +155,7 @@ function mix.design(s)
     beep(dark,494,-34,.05)
     beep(dark+2,330,-35,.08)
 
-    -- 2. The handover
+
     local give = at("line.become.start")
     cloth(give-4,-37,.35,-.1)
     s.fx("latch",{at=give+20,db=-32,seconds=.12,pan=.05})
@@ -170,8 +170,8 @@ function mix.design(s)
     s.fx("door",{at=shut,db=-25,pan=.22})
     s.fx("latch",{at=shut+2,db=-30,pan=.22,seconds=.14})
 
-    -- 3. 2 hours later
-    -- The big clock turns over.
+
+
     do
         local flap = wood({{172,1,22},{388,.8,34},{790,.45,52},{1560,.2,80}},.26,240,2300)
         put(flap,at("shot.wait.start"),-27,-.2)
@@ -180,7 +180,7 @@ function mix.design(s)
     end
     local mop = at("moment.mop")
     do
-        -- A wooden handle knocks the shelf, goes over and rattles itself still on the floor.
+
         for i,v in ipairs{{0,-23,1.18},{5,-23.5,.84},{8.3,-28,.90},{10.4,-32,.95},{11.8,-35.5,.99},{12.8,-39,1.03}} do
             local k = v[3]
             local clack = wood({{305*k,1,46},{735*k,.75,62},{1390*k,.45,85},{2240*k,.25,120}},.16,320,3400)
@@ -200,7 +200,7 @@ function mix.design(s)
     s.fx("knock",{at=tap+4,db=-29,pan=.12,seconds=.1,seed=5922})
     s.fx("paper",{at=tap+1,db=-39,pan=.12,seconds=.18})
 
-    -- the code goes up, and the new one comes down
+
     local notes = {523.25,587.33,659.26,698.46}
     local one,four = at("moment.one"),at("moment.four")
     for i=1,4 do
@@ -212,7 +212,7 @@ function mix.design(s)
     for i,hz in ipairs{784,1046.5,1318.5} do beep(one+4*b.STEP-3+(i-1)*2,hz,-27.5,i==3 and .26 or .10) end
     beep(four+4*b.STEP+3,261.6,-33,.22)
 
-    -- the vault
+
     local bolt = at("moment.bolt")
     for i=0,4 do put(metal({{740,1,60},{1220,.6,75}},.09,.6),bolt-6+3*i,-36+.6*i,-.2) end
     do
@@ -232,7 +232,7 @@ function mix.design(s)
         hall(thud+.6*a.slice(lock,0,#thud),shutting+15,-30,-.1)
         for i=0,2 do put(metal({{700,1,60},{1160,.6,75}},.09,.6),shutting+20+3*i,-38,-.2) end
     end
-    -- The key skates out over the tiles, ticking slower and slower, and stops against his shoe.
+
     local slide = at("moment.slide")
     do
         local t = a.clock(.53)
@@ -248,12 +248,12 @@ function mix.design(s)
     end
     jingle(at("shot.beat.start",1),-37,.1,1.02)
 
-    -- 4. The message
+
     beep(at("shot.last.start",1),880,-34,.07)
     jingle(at("word.rhyme.threw",11),-34,.2,1.04)
     beep(at("line.rhyme.end",2),440,-36,.06)
 
-    -- 5. Outside
+
     local brake,fling,back = at("moment.brake"),at("moment.fling"),at("moment.back")
     s.radio("music/neon_drive.wav",{at=out,["until"]=brake,db=-21,heard="full",under=1,pan=0,fade=.004,
         ["then"]={{out+16,"near",-22,10}}})
@@ -300,7 +300,7 @@ function mix.design(s)
     jingle(back+9,-31,-.05,1.04)
     jingle(back+16,-35,.02,1.08)
 
-    -- Every step they take, on hard floor inside and on stone outside.
+
     local stream = rng(5933)
     for _,step in ipairs(s.contacts({"M","G"})) do
         if not (step.actor=="M" and step.frame>=out) then

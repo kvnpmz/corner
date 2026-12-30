@@ -67,7 +67,7 @@ b.frame = frame
 
 local function hip(p,v) return p.P.root+p.R.root*vec(v) end
 
------------------------------------------------------------------- where they are
+
 
 --- Everybody's mark for each shot, as X, Z and heading. A seat height makes it a crouch or the bucket.
 b.MARKS = {
@@ -117,7 +117,7 @@ function b.coin(f)
     return vec(x,.001+hop+.018*abs(sin(lean*pi/180)),.52+.05*ease(t,0,12)),ry(46*t*exp(-.05*t))*rx(lean)
 end
 
------------------------------------------------------------------- the flashlight
+
 
 --- How high Marv has the flashlight. 1 is beside his ear.
 function b.high(f)
@@ -156,7 +156,7 @@ local function torch_arm(p,f)
     return d.touching("L",fist-palm*.027,p.C*vec(.75,-1,-.25),fwd,palm,"hold","palm")
 end
 
------------------------------------------------------------------- the pistol
+
 
 function b.holster(p) return hip(p,{-.196,-.03,.135}),p.R.root*rz(-6) end
 
@@ -233,7 +233,7 @@ local function trigger(o,R,C)
     return d.spec(o+R*vec(-.163,.055,.03),C*vec(-.62,-1,-.1),R*vec(1,0,0),R*vec(0,0,-1),"trigger")
 end
 
------------------------------------------------------------------- the key
+
 
 --- The key's place, turn and holder. Nothing comes back while it is out of the story.
 function b.key(f)
@@ -304,7 +304,7 @@ local function pinch(side,o,R,guide,fwd,palm)
     return d.touching(side,o,guide,fwd,palm,"pinch","pinch")
 end
 
------------------------------------------------------------------- what each hand does
+
 
 local hands = {M={L={},R={}},G={L={},R={}}}
 
@@ -508,7 +508,7 @@ local function lap(p)
 end
 hands.G.R.wait,hands.G.R.mom,hands.G.R.wife,hands.G.R.nine,hands.G.R.ago = lap,lap,lap,lap,lap
 
------------------------------------------------------------------- doors, clocks and screens
+
 
 --- The closet door, in degrees.
 function b.closet(f)
@@ -561,7 +561,7 @@ function b.mouth(f)
     return open>.42 and 3 or open>.14 and 2 or 1
 end
 
------------------------------------------------------------------- bodies
+
 
 --- Marv at the wheel. His left hand takes the glasses off and lets go of them outside.
 function b.drive(f)

@@ -24,7 +24,7 @@ local checks = {
         fling="Marv looks up the street in profile.",
         returns="He is in profile and doesn't look up."
     },
-    -- No song until the coupe, and none after the brake lights.
+
     silence = {{"music",0,"shot.leaves.start"},{"music","moment.brake"},{"dialogue","line.rhyme.end"}},
     audible = {{"music","shot.leaves.start","moment.brake"}},
     lands = {{"foley","moment.bang"}}

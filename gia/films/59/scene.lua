@@ -106,7 +106,7 @@ local scene = {
     },
     base=b.base,
     actions={
-        -- Marv tonight
+
         {"m_keys","M","look",0,{to={.24,1.42,.09},already=true}},
         {"m_low","M","look","word.hook.lives",{to={.24,1.02,.05},manner="turn"}},
         {"m_far","M","look","word.hook.had-2",{to={1.9,1.60,1.05},manner="turn"}},
@@ -155,7 +155,7 @@ local scene = {
         {"m_polite","M","turn","word.imgood.good-2",{strength=.45}},
         {"m_shuts","M","look","line.imgood.end-2",{to={24,-10},manner="turn"}},
 
-        -- Gus, on his way home since 11
+
         {"g_tired","G","feel",0,{mood="strain",strength=.32}},
         {"g_asks","G","feel","shot.why.start",{mood="doubt",strength=.60}},
         {"g_follows","G","feel","shot.quit.start",{mood="quizzical",strength=.45}},

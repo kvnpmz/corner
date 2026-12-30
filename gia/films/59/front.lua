@@ -15,7 +15,7 @@ function front.maps(maps)
     maps.blade = p:grain(3)
 end
 
------------------------------------------------------------------- the street
+
 
 local function lamp(m)
     m:part("streetlamp",function()
@@ -78,7 +78,7 @@ function front.build(m)
     street.car(m,{5.0,0,-15.5},"3b2a45")
     street.car(m,{5.0,0,-21.5},"24344a",true)
     street.car(m,{5.0,0,-28.5},"4a2d2d")
-    -- The agency's sign hangs over the pavement. Its door is open behind Gus.
+
     m:tube({{front.FACE,3.58,-2.62},{front.CURB+.36,3.58,-2.62}},.022,"20242f","metal",7,.5,0)
     m:box({-.41,3.20,-2.62},{1.04,.476,.055},"0f2329","metal",1,0)
     m:at({-.41,3.20,-2.62},identity(),function() m:hang("blade",1.01,.462,{0,0,.0285},false,-1) end)
@@ -86,7 +86,7 @@ function front.build(m)
     m:quad({{front.FACE+.02,.065,1.0},{front.CURB-.02,.065,1.25},{front.CURB-.02,.065,-.55},{front.FACE+.02,.065,-.30}},"f0b468","grain",{1,1},nil,-1)
 end
 
------------------------------------------------------------------- the coupe
+
 
 --- How far down the street it is. It comes back no faster than it left.
 function front.travel(f)
