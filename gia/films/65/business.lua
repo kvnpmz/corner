@@ -62,7 +62,10 @@ function x.marv(p,f)
     w=mix(w,p.S+p.C*{-.255,.016,.259},finish)
     local a=d.spec(w,p.C*{-.54,-1,-.31},p.C*{.86,.23,.32},p.C*{.27,.09,-1},"cup")
     local feet
-    if f>=1595 and f<1628 then
+    if past then
+        local lift=vec(0,aim.floor("M",f),0)
+        feet={L={p.P["foot.L"]+lift,ry(7),null},R={p.P["foot.R"]+lift,ry(-7),null}}
+    elseif f>=1595 and f<1628 then
         local u=ease(f,1605,1615)-ease(f,1617,1628)
         feet={L={vec(.27+.122*u,.092+.067*u,.158*u),ry(7+44*u)*rx(8*u),null}}
     end

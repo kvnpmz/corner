@@ -95,7 +95,7 @@ function g.pose(k,p,f)
         end
         if f>=1761 then
             local at=d.crew("G",f)
-            local hit=at.H+at.R.head*{-.105,-.069,.086}+vec(-.0167,-.011,.004)
+            local hit=at.H+at.R.head*{-.105,-.069,.086}+vec(-.021,-.021,.004)
             local a=ease(f,1760,1770)-ease(f,1771,1777)*.19+ease(f,1777,1783)*.19-ease(f,1784,1794)
             local pat=d.touching("L",hit,{.32,-1,.16},{.04,.86,.54},{1,.01,-.15},"flat","palm")
             arms.L=d.blend(arms.L,{a,pat,{.018,.092,.051}})
