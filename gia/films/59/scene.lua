@@ -18,7 +18,7 @@ end
 local scene = {
     version=1, title="Inside Job", ["end"]="line.rhyme.end+163",
     moments={
-        lit="line.spare.start-11", bang="line.put.start-30",land="line.put.start-19",dark="line.put.end+2",
+        lit="line.message.end-9", bang="line.put.start-30",land="line.put.start-19",dark="line.put.end+2",
         give="line.goon.start-10", shut="line.without.end+41", mop="line.without.end+74", out="line.without.end+82",
         one="line.digits.start+2", bolt="line.knew.end-9", drop="line.knew.end", slide="moment.drop+16", lock="line.refuse.end+17",
         leave="line.rhyme.end+2", brake="line.rhyme.end+42", fling="line.rhyme.end+74", back="line.rhyme.end+92"
@@ -32,7 +32,7 @@ local scene = {
         pair={.30,1.56,4.35,.25,1.52,.80,42},
         gus={-.66,1.64,.72,.50,1.585,1.62,38},
         marv={.33,1.64,2.20,-.10,1.60,.78,38},
-        play={.24,1.555,1.10,.24,1.545,0,34},
+        play={from={.24,1.555,1.18,.24,1.545,0,36},to={.24,1.555,1.04,.24,1.545,0,34},curve="ease"},
         lens=camera(b.LENS), proof=camera(b.PROOF),
         aim={1.60,1.50,.62,.10,1.47,.52,60},
         coin={.70,.115,.50,.345,.022,.565,40},
@@ -72,7 +72,7 @@ local scene = {
         {id="lotion",at="line.lotion.start-3",visible={"M"},camera="marv",set="hall",subtitles=850},
         {id="who",at="line.who.start-3",visible={"G"},camera="gus",set="hall",subtitles=850},
         {id="message",at="line.message.start-2",visible={"M"},camera="marv",set="hall",subtitles=895},
-        {id="play",at="word.message.message-2",visible=array{},camera="play",set="hall",subtitles=959},
+        {id="play",at="moment.lit",visible=array{},camera="play",set="hall",subtitles=959},
         {id="morning",at="line.spare.start-6",visible={"M"},camera="lens",set="morning",subtitles="high"},
         {id="contents",at="word.spare.key",visible=array{},camera="proof",set="vault",subtitles=1040,hold="See the spare on its pin and the sealed bottle together."},
         {id="aim",at="line.spare.end+6",visible={"M"},camera="aim",set="hall"},

@@ -450,7 +450,7 @@ end
 --- The little screen goes dark before the real Marv speaks.
 function b.screen(f)
     if during(f,"moment.lit","moment.dark") then
-        local jaw = d.row("M",f).jaw or 0
+        local jaw = f>=at("line.spare.start") and d.row("M",f).jaw or 0
         return {screen="tiny"..(jaw>.42 and 3 or jaw>.14 and 2 or 1)}
     end
     if during(f,"moment.dark","shot.ask.start") then return {screen="blank"} end
