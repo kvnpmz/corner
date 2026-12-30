@@ -12,7 +12,7 @@ public sealed partial class BatchRunner(BatchStore store)
 {
     public static readonly Dictionary<string,string> Stages=new()
     {
-        ["write"]="writing the script",["plan"]="writing the brief",["build"]="making the film",["describe"]="noting what the film contains"
+        ["primary"]="writing through review",["write"]="writing the script",["plan"]="writing the brief",["build"]="making the film",["describe"]="noting what the film contains"
     };
     static readonly string[] Priority=["describe","build","plan","write"];
     readonly BatchPlans plans=new(store);
@@ -65,6 +65,7 @@ public sealed partial class BatchRunner(BatchStore store)
     public string? Stage(int n,JsonObject mine)
     {
         if (mine.S("stopped")!="") return null;
+        if (mine.B("primary")) return mine["finished"]==null ? "primary" : null;
         if (mine["finished"]!=null) return mine.B("described") || Tries(mine,"describe")>=limits.I("tries") ? null : "describe";
         if (Written(plans.Brief(n))) return "build";
         return Written(plans.Script(n)) ? "plan" : "write";
@@ -105,6 +106,7 @@ public sealed partial class BatchRunner(BatchStore store)
     {
         string name=batch.S("name"),step=job.Step,label=Stages[step];
         int code=job.Work.ExitCode;
+        if (step=="primary") { SettlePrimary(batch,n,code); return; }
         double took=Now-job.Since;
         var mine=batch.O("episodes").O(n.ToString());
         if (code==BatchHands.Busy)
@@ -163,8 +165,15 @@ public sealed partial class BatchRunner(BatchStore store)
         var stopPath=StopFile(name);
         try
         {
-            foreach (var (n,mine) in episodes)
+            bool ten=batch.S("contract")==BatchTen.Contract;
+            if (ten)
+            {
+                BatchReference.Current(batch,plans,store.Context.Home);
+                if (Files.Sha(plans.Home(name,Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
+            }
+            else foreach (var (n,mine) in episodes)
                 if (mine["finished"]==null && Over(n) is JsonObject movie) Finish(mine,movie);
+            int slots=ten ? Math.Min(batch.O("budget").I("parallel"),new BatchTen(store).Budget().I("parallel")) : limits.I("films_at_once");
             Note(name,"working on "+BatchFresh.Parts(episodes.Keys));
             string? shown=null;
             while (true)
@@ -192,7 +201,12 @@ public sealed partial class BatchRunner(BatchStore store)
                     foreach (var (n,step) in waiting)
                     {
                         var mine=episodes[n];
-                        if (jobs.Count>=limits.I("films_at_once") || mine.N("wait_until")>Now) continue;
+                        if (jobs.Count>=slots || mine.N("wait_until")>Now) continue;
+                        if (ten)
+                        {
+                            if (Launch(batch,n,mine) is Job next) jobs[n]=next;
+                            continue;
+                        }
                         if (step!="describe" && store.Held($"produce{n}")) { Busy(name,n,mine); continue; }
                         if (step=="build" && Over(n) is JsonObject movie) { Finish(mine,movie); continue; }
                         jobs[n]=Begin(name,n,step!,mine);
@@ -203,14 +217,20 @@ public sealed partial class BatchRunner(BatchStore store)
                 batch["state"]=finished ? "finished" : "started";
                 if (finished) batch["guides_after"]=plans.Guides();
                 string latest=batch.ToJsonString();
-                if (latest!=shown) { plans.Save(batch); shown=latest; }
+                if (latest!=shown)
+                {
+                    plans.Save(batch);
+                    if (ten) new BatchShelf(store).Refresh(batch);
+                    shown=latest;
+                }
                 if (jobs.Count==0 && (stop!="" || finished))
                 {
                     Note(name,finished ? "finished" : "stopped by hand");
                     new BatchSummary(store).Build(name,ending:true);
                     return true;
                 }
-                Thread.Sleep(TimeSpan.FromSeconds(Tick));
+                if (ten && jobs.Count>0) jobs.Values.First().Work.WaitForExit((int)Math.Clamp(Tick*1000,25,2000));
+                else Thread.Sleep(TimeSpan.FromSeconds(Tick));
             }
         }
         finally

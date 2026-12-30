@@ -86,6 +86,7 @@ public static class Inspect
     /// Inspect source, a named declaration, matching calls, changed lines or a map of one film.
     public static Result Run(Context ctx)
     {
+        if (ctx.Arguments is ["batch"]) return new Result().Note(BatchShelf.Route);
         var args=ctx.Parse("outline summary imports changed map","symbol callers base if-sha budget page");
         int budget=args.Integer("budget",600),page=args.Integer("page",1);
         if(budget is <64 or >4000 || page<1) throw Failure.Usage("expected --budget 64..4000 and --page >= 1");

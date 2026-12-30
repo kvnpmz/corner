@@ -26,7 +26,8 @@ public class BatchRunnerTests
             Assert.Contains(starts,s=>s.EndsWith($"{step} Studio Sample Part 54"));
         const string fixedLine="Goon or gooning is said within the first 10 seconds.";
         Assert.Contains(fixedLine,world.Text("films/54/script.md"));
-        Assert.Contains("Fixed: "+fixedLine,world.Text("films/54/brief.md"));
+        Assert.Contains("Experiment: "+fixedLine,world.Text("films/54/brief.md"));
+        Assert.DoesNotContain("Fixed: "+fixedLine,world.Text("films/54/brief.md"));
         Assert.Contains("Marv wears a bow tie.",world.Text("films/54/brief.md"));
         var report=world.Report();
         foreach (var required in new[]{"2 of 2 review movies are ready","films/54/out/candidate.mp4",
@@ -81,6 +82,9 @@ public class BatchRunnerTests
         var file=w.InBatch(BatchLearn.Findings);
         var found=Files.Load(file).Obj();
         var q=found.O("questions").O("gunshot");
+        Assert.Equal("",q.S("guide"));
+        q["guide"]="yes";
+        q["guide_says"]="The owner specifically requested this test in this fixture.";
         q["strength"]="hint";
         q["side"]="no";
         q["platforms"]=Data.Array(new[]{new {platform="tiktok",label="watched the full video",unit="%",grade="likely",

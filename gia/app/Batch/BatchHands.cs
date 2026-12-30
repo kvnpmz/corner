@@ -4,7 +4,7 @@ using static Gia.BatchPlans;
 namespace Gia;
 
 /// Start separate writing, planning and making chats. Keep their logs and restart markers private.
-public sealed class BatchHands(BatchStore store,int part)
+public sealed partial class BatchHands(BatchStore store,int part)
 {
     public const int Busy=75;
     const string ChatProvider="codex-acp",ChatModel="gpt-6.3-astra";
@@ -133,6 +133,7 @@ public sealed class BatchHands(BatchStore store,int part)
 
     public int Produce(string step="all",string? page=null)
     {
+        if (step=="primary" && page!=null) return Primary(page);
         if (step is not ("all" or "write" or "plan" or "build")) throw Failure.Usage("unknown step "+step);
         string direction="";
         if (!string.IsNullOrEmpty(page))

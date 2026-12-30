@@ -48,17 +48,27 @@ public sealed partial class BatchRunner
         var batch=plans.Load(name) ?? throw new Failure($"There is no batch {name}. Run gia batch prepare {name} first.");
         string stop=StopFile(name);
         if (Running(name)) { if (Existing(stop)!=null) File.Delete(stop); return true; }
+        BatchReference.Current(batch,plans,store.Context.Home);
         if (!BatchServices.Available(services.Chat.Program(store.Context)))
             throw new Failure("Films can only be made where goose is available.");
         string state=batch.S("state");
         if (state=="planning") throw new Failure($"The plan of batch {name} has not been checked. Run gia batch check {name} first.");
         var episodes=batch.O("episodes").ToDictionary(k=>int.Parse(k.Key),k=>k.Value.Obj());
-        if (state=="finished" && !episodes.Values.Any(m=>m.S("stopped")!="")) return false;
+        bool ten=batch.S("contract")==BatchTen.Contract;
+        if (ten)
+        {
+            if (Files.Sha(plans.Home(name,BatchPlans.Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
+            if (plans.Everything().Any(b=>b.S("name")!=name && Running(b.S("name")))) throw new Failure("Another supervisor has the film slots.");
+            Reconcile(batch);
+            if (state=="finished" && episodes.Values.All(m=>m["finished"]!=null)) return false;
+            batch["supervisors"]=batch.I("supervisors")+1;
+        }
+        if (!ten && state=="finished" && !episodes.Values.Any(m=>m.S("stopped")!="")) return false;
         if (state=="planned")
         {
             plans.Claim(episodes.Keys.ToArray(),name);
             foreach (var (n,mine) in episodes)
-                if (PageChanged(name,n,mine)) throw new Failure($"The page of Part {n} was changed after the check. Run gia batch check {name} again.");
+                if (!ten && PageChanged(name,n,mine)) throw new Failure($"The page of Part {n} was changed after the check. Run gia batch check {name} again.");
             var doctor=services.Reply("doctor");
             var wrong=doctor.A("capabilities").Select(Data.Obj).Where(c=>!c.B("ok")).Select(c=>c.S("name")+": "+c.S("detail")).ToArray();
             if (wrong.Length!=0) throw new Failure("GIA is not ready to make films. Ask for a repair first:\n- "+string.Join("\n- ",wrong));
@@ -70,6 +80,11 @@ public sealed partial class BatchRunner
         else if (state is not ("started" or "finished")) throw new Failure("Only a checked plan can start.");
         foreach (var mine in episodes.Values)
         {
+            if (ten)
+            {
+                mine.Remove("stopped");
+                continue;
+            }
             mine["earlier"]=Data.Array(mine.A("earlier").Concat(mine.A("tries")));
             foreach (string key in new[]{"tries","stopped","wait_until","quick_since"}) mine.Remove(key);
         }
@@ -128,7 +143,7 @@ public sealed partial class BatchRunner
             else if (mine.N("wait_until")>Now) text=$"waits {(mine.N("wait_until")-Now)/60:F0} min before the next try";
             else text=Stage(int.Parse(n),mine) switch
             {
-                "write"=>"not started","plan"=>"script ready, the brief comes next","build"=>"brief ready, waits for its turn",
+                "primary"=>"waiting for a film slot","write"=>"not started","plan"=>"script ready, the brief comes next","build"=>"brief ready, waits for its turn",
                 _=>"waiting for the description"
             };
             yield return $"Part {n}: {text}";

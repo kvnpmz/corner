@@ -1,0 +1,179 @@
+using Reqnroll;
+using System.Text.Json.Nodes;
+
+namespace Gia.Tests;
+
+internal sealed partial class BatchWorld
+{
+    public const string Ten="9101-9110";
+    public string TenClient(params string[] args)
+    {
+        var info=Client(args);
+        info.Environment["GIA_ROOT"]=Program.Home;
+        info.Environment.Remove("SHOWRUNNER_NOW");
+        var output=Call(info);
+        Assert.True(output.Code==0,string.Join('\n',output.Stdout.Split('\n').TakeLast(7))+"\n"+output.Stderr);
+        return output.Stdout;
+    }
+
+    public void StandIns()
+    {
+        foreach (int n in Enumerable.Range(17,3)) Film(n,"Earlier "+n,"An earlier situation "+n);
+        var families=Store.Words.O("family").O("values").Keys().ToArray();
+        var places=Store.Words.O("place").O("values").Keys().ToArray();
+        string[] ideas=[
+            "Gus wants a refund when Marv buys insurance against being seen at the opera",
+            "Marv needs to goon quietly while smuggling an alarm clock through customs",
+            "Gus tries to sell a haunted fridge but the ghost knows his PIN",
+            "Marv takes over a yoga class to hide the hostage among sleeping students",
+            "A bakery hires Gus to fingerprint donuts after Marv swallows a missing ring",
+            "Marv joins a monastery because the vow of silence covers his parking tickets",
+            "Gus needs a blood sample from a vampire during the annual charity drive",
+            "Marv claims the zoo owes him a pension for raising a double agent penguin",
+            "Gus wants to defuse a wedding cake without offending the groom who baked it",
+            "Marv books a submarine to dodge rent but his landlord learns scuba diving"];
+        var lines=new List<string>();
+        for (int i=0;i<10;i++)
+        {
+            int n=9101+i;
+            string lane=i<7 ? "proven" : i==9 ? "experiment" : "variation";
+            lines.AddRange([$"[part{n}]",$"lane = \"{lane}\"",$"builds_on = [{17+i%3}]",
+                $"family = \"{families[i%families.Length]}\"",$"place = \"{places[i%places.Length]}\"",
+                $"direction = \"{ideas[i]}\"",$"opening = \"{string.Join(' ',ideas[i].Split(' ').Take(7))}\"",
+                $"payoff = \"{string.Join(' ',ideas[i].Split(' ').TakeLast(6))}\"",
+                "why = \"Use a new obstacle for this example.\"",""]);
+            BatchStoryTests.Sample(this,n,false);
+            BatchStoryTests.Sample(this,n,true);
+        }
+        Set("fixture.toml",string.Join('\n',lines));
+        Tool("gateway",Gateway.Replace("case \"$1\" in","""
+            case "$1" in
+              listen) echo '{"local":true,"seconds":55}'; exit 0 ;;
+              gate) printf '{"packet":{"candidate":{"sha256":"%s"}}}\n' "$4"; exit 0 ;;
+              look) if [ "$3" = --json ]; then printf '{"look":{"by":"fixture","sha256":"%s"}}\n' "$(sha256sum "films/$2/out/candidate.mp4" | cut -d' ' -f1)"; exit 0; fi ;;
+            esac
+            case "$1" in
+            """));
+        Tool("goose",$$"""
+            case "$7" in
+              Plan*) echo plan >> sessions; cat fixture.toml; exit 0 ;;
+            esac
+            n=$(printf '%s' "$7" | cut -d- -f2)
+            echo "$n" >> sessions
+            if [ -e "quota$n" ]; then
+              mv "quota$n" "handled$n"
+              echo "usage limit reset at $(date -u -d '+3 seconds' +%FT%TZ)" >&2
+              exit 1
+            fi
+            if [ -e "delay$n" ]; then sleep 2; fi
+            draft=source
+            case "${10}" in *"Revise this film"*) draft=second ;; esac
+            mkdir -p "films/$n"
+            cp -R "$draft/$n/." "films/$n/"
+            for step in script workprint review; do
+              "{{Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT") ?? "/opt/dotnet","dotnet")}}" "{{typeof(Program).Assembly.Location}}" --project "$PWD" batch story "$n" "$step"
+            done
+            """);
+    }
+}
+
+public sealed partial class BatchStoryTests
+{
+    internal static void Sample(BatchWorld w,int n,bool revision)
+    {
+        string folder=(revision ? "second/" : "source/")+n+"/";
+        string movie="candidate "+n+(revision ? " revised" : "");
+        string first="Goon before noon? "+n;
+        w.Set(folder+"script.md",Script.Replace("Goon before noon?",first));
+        w.Set(folder+"brief.md",Brief);
+        var proof=Proof();
+        proof["problem"]=first;
+        w.Set(folder+"out/story.json",proof.ToJsonString());
+        w.Set(folder+"out/prepared.json","{}");
+        w.Set(folder+"out/work/early/night/workprint.mp4","early "+n);
+        w.Set(folder+"out/candidate.mp4",movie);
+        w.Set(folder+"out/candidate.srt",Subtitles.Write(Data.Array(new[]{first,proof.S("rule"),proof.S("turn"),proof.S("rhyme")}
+            .Select((text,i)=>new {start=30*i,end=30*(i+1),text}))).Trim());
+        w.Set(folder+"out/clarity.json",Data.Object(new {sha256=Files.Digest($"early {n}\n"),
+            opening="Gus shows the parking ticket to Marv.",ending="The last line shifts the work to Gus.",
+            picture="A close up shows the lotion receipt.",humor="The bail costs less than the transport."}).ToJsonString());
+        var sheet=Data.Object(new {sha256=Files.Digest(movie+"\n"),watched="From the first frame through the last gesture.",
+            heard="The van door clicks under the last line.",limits="This is only a synthetic film example."});
+        foreach (string d in BatchStory.Dimensions) sheet[d]=Data.Object(new {part=66,at="0:05",result="parity",why="Test evidence for the opening shot of "+d});
+        w.Set(folder+"out/parity.json",sheet.ToJsonString());
+        w.Set(folder+"notes.md","Review "+movie);
+        w.Set(folder+"card.md","# Fixture "+n);
+        w.Set(folder+"out/checks/review-packet.json","{}");
+    }
+}
+
+[Binding]
+public sealed class BatchTenTests
+{
+    [Fact]
+    public void Recover()
+    {
+        if (!Files.Regular(Path.Combine(Program.Home,"masters/part66.mp4"))) return;
+        using var w=new BatchWorld(false);
+        w.StandIns();
+        w.Set("delay9101");
+        w.Set("quota9102");
+        const string name=BatchWorld.Ten;
+        w.TenClient("ten",name);
+        string direction=w.InBatch("part9110.md",name);
+        var original=File.ReadAllText(direction);
+        Files.Write(direction,"corrupt");
+        w.Until(()=>w.Plans.Load(name)!.N("pause")>0,20,name);
+        w.Interrupt(name);
+        w.TenClient("run",name);
+        var partial=w.Finish(name,80);
+        Assert.Equal(9,partial.O("episodes").Count(k=>k.Value!["finished"]!=null));
+        Assert.Contains("direction",partial.O("episodes").O("9110").S("stopped"));
+        var limited=partial.O("episodes").O("9102");
+        Assert.Equal(0,limited.I("failures"));
+        Assert.Equal("quota",limited.A("sessions")[0].Obj().S("failure"));
+        Assert.True(BatchStore.When(limited.A("sessions")[1].Obj().S("started")).ToUnixTimeSeconds()>=partial.N("pause"));
+        Files.Write(direction,original);
+        w.TenClient("run",name);
+        var all=w.Finish(name,80);
+        Assert.All(all.O("episodes"),row=>Assert.NotNull(row.Value!["finished"]));
+        Assert.Equal(1,w.Rows("sessions").Count(s=>s=="9101"));
+        Assert.Equal(1,w.Rows("sessions").Count(s=>s=="9110"));
+        var path=w.InBatch(BatchPlans.State,name);
+        all["deadline"]=1;
+        all.O("episodes").O("9110").Remove("finished");
+        all.O("episodes").O("9110")["stopped"]="held";
+        w.Store.Save(path,all);
+        w.TenClient("run",name);
+        Assert.Contains("Budget reached",w.Finish(name).O("episodes").O("9110").S("stopped"));
+        Assert.Equal(1,w.Rows("sessions").Count(s=>s=="9110"));
+    }
+
+    [Fact]
+    public void Normal()
+    {
+        if (!Files.Regular(Path.Combine(Program.Home,"masters/part66.mp4"))) return;
+        using var w=new BatchWorld(false);
+        w.StandIns();
+        w.TenClient("ten",BatchWorld.Ten);
+        var batch=w.Finish(BatchWorld.Ten,80);
+        Assert.Equal(11,w.Rows("sessions").Length);
+        Assert.Equal(10,batch.O("episodes").Select(k=>k.Value.Obj().O("finished").S("sha256")).Distinct().Count());
+        w.TenClient("ten",BatchWorld.Ten);
+        Assert.Equal(11,w.Rows("sessions").Length);
+        Assert.False(Directory.Exists(w.At("masters")));
+        string folder=w.Store.PathAt("shelf","latest");
+        var playlist=File.ReadAllLines(Path.Combine(folder,"review.m3u"));
+        Assert.Equal(Enumerable.Range(9101,10).Select(n=>w.At($"films/{n}/out/candidate.mp4")),
+            playlist.Where(l=>!l.StartsWith('#')).Select(l=>Path.GetFullPath(l,folder)));
+        Assert.Single(File.ReadAllLines(Path.Combine(folder,"released.m3u")));
+        Assert.Contains("9102",w.TenClient("open","9102"));
+        Assert.Contains("Review 10",w.TenClient("open",BatchWorld.Ten));
+        w.Set("note","Change the sound of the door.");
+        w.TenClient("revise","9102",w.At("note"));
+        var revised=w.Finish(BatchWorld.Ten,60);
+        Assert.Equal(1,batch.O("episodes").Count(k=>k.Value.Obj().O("finished").S("sha256")!=revised.O("episodes").O(k.Key).O("finished").S("sha256")));
+        w.TenClient("revise","9102",w.At("note"));
+        Assert.Equal(12,w.Rows("sessions").Length);
+    }
+}

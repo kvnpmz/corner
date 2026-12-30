@@ -20,6 +20,14 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
             case "refresh": return Refresh(args);
             case "describe": return Describe(args);
             case "prepare": return Prepare(args);
+            case "ten":
+                new BatchTen(store).Begin(Name(args[1]),args.Get("request"),lines,flush);
+                return 0;
+            case "revise" when plans.Everything().Any(b=>b.S("contract")==BatchTen.Contract &&
+                    Parse(args[1]).Any(part=>b.O("episodes").ContainsKey(part.ToString()))):
+                new BatchTen(store).Revise(Parse(args[1]),args[2]);
+                lines.Add("Revision request recorded once.");
+                return 0;
             case "produce": case "revise":
                 if (!int.TryParse(args[1],out int n) || n<=0) throw Failure.Usage("Give a positive film number.");
                 var hands=new BatchHands(store,n);

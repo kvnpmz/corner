@@ -118,14 +118,14 @@ internal sealed partial class BatchWorld
             mkdir -p "$dir"
             {
               printf '# Film %s\n' "$n"
-              if [ -n "$page" ]; then awk '/^## (What the owner asked for|Keep this through every rewrite)$/{getline; getline; print}' "$page"; fi
+              if [ -n "$page" ]; then awk '/^## (What the owner asked for|Experiment)$/{getline; getline; print}' "$page"; fi
               printf '\nGus: Why are you late?\nMarv: I was gooning.\n'
             } > "$dir/script.md"
             ;;
           Plan)
             stat -c '%u:%g' "$dir" "$dir/script.md" > "$key.owners"
             cat "$dir/script.md" > "$dir/brief.md"
-            if [ -n "$page" ]; then awk '/^## Keep this through every rewrite$/{getline; getline; print "Fixed: "$0}' "$page" >> "$dir/brief.md"; fi
+            if [ -n "$page" ]; then awk '/^## Experiment$/{getline; getline; print "Experiment: "$0}' "$page" >> "$dir/brief.md"; fi
             ;;
           Make|Continue)
             if [ "$kind" = Make ] && [ -f "$dir/brief.md" ]; then stat -c '%u:%g' "$dir" "$dir/brief.md" > "$key.owners"; fi

@@ -21,9 +21,9 @@ return ordered{
     "measure", "stay",
     "expect", "yes",
     "if_yes", "Let the word goon fall in the first 10 seconds.",
-    "if_no", "There is no hurry to say goon. Let the situation come first.",
+    "if_no", "Let the situation come first and say goon in the same exchange.",
     "try_yes", "Goon or gooning is said within the first 10 seconds.",
-    "try_no", "Goon or gooning is not said before the 20th second.",
+    "try_no", "Historical comparison only. Keep goon in the first exchange.",
     "caution", "Most people decide in the first 2 or 3 seconds, so a word at 7 seconds can hardly be the reason they stayed.",
   },
   "goon-first-line", ordered{
@@ -37,7 +37,9 @@ return ordered{
     "if_yes", "Put goon into the first line or the answer to it.",
     "if_no", "Open with the situation, not with the word.",
     "try_yes", "Goon or gooning is said within the first 4 seconds.",
-    "try_no", "The first exchange is about the situation and does not mention gooning.",
+    "try_no", "Historical comparison only. Keep goon in the first exchange.",
+    "guide", "yes",
+    "guide_says", "MASTER requires goon in the first exchange.",
   },
   "picture-hook", ordered{
     "ask", "Do films whose first picture raises a question keep more people than films that open on a line?",
@@ -47,9 +49,9 @@ return ordered{
     "no_is", "films that open on a line",
     "measure", "stay",
     "expect", "yes",
-    "if_yes", "Open on a picture that raises a question before anybody explains it.",
+    "if_yes", "Pair a surprising picture with a strong spoken setup.",
     "if_no", "A strong first line does more than a strange first picture.",
-    "try_yes", "The first frame shows something odd that makes sense only later.",
+    "try_yes", "Show something odd while making the problem clear immediately.",
     "try_no", "The first frame is plain. The first line does the hooking.",
   },
   "proof-hook", ordered{
@@ -176,8 +178,7 @@ return ordered{
     "if_no", "A shot adds nothing by itself. Use one only where the story asks for it.",
     "try_yes", "One harmless shot is fired where nobody expects it.",
     "try_no", "No shot is fired.",
-    "guide", "yes",
-    "guide_says", "WRITE_ALONE.md asks for a gun moment in each film, where it fits.",
+
   },
   "owner-song", ordered{
     "ask", "Do films with one of the owner's songs hold people better?",
@@ -191,8 +192,7 @@ return ordered{
     "if_no", "The songs neither help nor hurt. Use one where it fits.",
     "try_yes", "One of the owner's songs plays in the scene.",
     "try_no", "There is no music.",
-    "guide", "yes",
-    "guide_says", "WRITE_ALONE.md asks for one of the owner's songs in each film, where it fits.",
+
   },
   "shorter", ordered{
     "ask", "Do films under 55 seconds get watched to the end more often?",

@@ -57,6 +57,7 @@ public sealed class BatchSummary(BatchStore store)
     {
         using var guard=store.Lock("prepare");
         var (batch,word)=runner.Standing(name,ending);
+        new BatchLedger(store).Update(batch);
         var parts=batch.O("episodes").ToDictionary(k=>int.Parse(k.Key),k=>k.Value.Obj());
         var done=parts.Where(k=>k.Value["finished"]!=null).ToDictionary();
         string read=string.Join(", ",batch.O("numbers").O("platforms").Select(k=>

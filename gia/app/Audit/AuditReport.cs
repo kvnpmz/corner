@@ -6,7 +6,7 @@ namespace Gia;
 
 public static partial class AuditReport
 {
-    static string Draft(Context ctx,AuditCode code,AuditBatch? old,AuditBatch next,string? before)
+    internal static string Draft(Context ctx,AuditCode code,AuditBatch? old,AuditBatch next,string? before)
     {
         var fs=next.Films;
         var known=Reports(ctx,true).Where(r=>r.First<next.Parts[0]).Select(r=>r.Path).ToList();

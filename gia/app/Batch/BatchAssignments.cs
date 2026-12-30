@@ -34,9 +34,11 @@ public sealed partial class BatchPlans
                 wrong.Add($"Part {n}: its block [part{n}] is missing.");
                 continue;
             }
-            var unknown=entry.Keys().Except(Fields).Order(StringComparer.Ordinal).ToArray();
+            bool ten=batch.S("contract")==BatchTen.Contract;
+            string[] fields=ten ? [..Fields,"opening","payoff","idea"] : Fields;
+            var unknown=entry.Keys().Except(fields).Order(StringComparer.Ordinal).ToArray();
             if (unknown.Length>0) wrong.Add($"Part {n}: unknown field {string.Join(", ",unknown)}.");
-            var bad=entry.Where(k=>Fields.Contains(k.Key) && (k.Key=="builds_on" ?
+            var bad=entry.Where(k=>fields.Contains(k.Key) && (k.Key=="builds_on" ?
                 k.Value is not JsonArray array || array.Any(v=>!v.IsInt()) : !k.Value.IsString())).Select(k=>k.Key).ToArray();
             if (bad.Length!=0)
             {
@@ -52,6 +54,22 @@ public sealed partial class BatchPlans
                 continue;
             }
             if (lane==Owner) continue;
+            if (ten)
+            {
+                if (entry.S("wish")!="" && !batch.S("request").Contains(entry.S("wish"))) wrong.Add($"Part {n}: wish must quote the owner's request.");
+                if (entry.S("why").Trim()=="") wrong.Add($"Part {n}: give the private reason.");
+                if (entry.S("idea") is {Length:>0} id && (!batch.O("ideas").ContainsKey(id) || taken.Values.Any(x=>x.S("idea")==id) ||
+                    Everything().Any(b=>b.S("name")!=batch.S("name") && b.O("episodes").Any(x=>x.Value.Obj().S("idea")==id))))
+                    wrong.Add($"Part {n}: unknown or reserved idea.");
+                if (entry.S("test")=="early-goon" && entry.S("side")=="no") wrong.Add($"Part {n}: early-goon conflicts with MASTER.");
+                foreach (var field in new[]{"opening","payoff"})
+                {
+                    string beat=entry.S(field);
+                    if (Words(beat).Length<4 || PrivateNumbers.IsMatch(beat)) wrong.Add($"Part {n}: missing or private {field}.");
+                    if (taken.Values.Any(other=>other.S(field).Equals(beat,StringComparison.OrdinalIgnoreCase) || Close(other.S(field),beat)>.6))
+                        wrong.Add($"Part {n}: repeated {field}.");
+                }
+            }
             taken[n]=entry;
             string text=entry.S("direction");
             int size=Words(text).Length;
@@ -89,6 +107,8 @@ public sealed partial class BatchPlans
         var lanes=batch.A("lanes").Strings();
         if (taken.Count>0 && !taken.Values.Select(k=>k.S("lane")).Order().SequenceEqual(lanes.Order()))
             wrong.Add("The lanes of this batch are "+string.Join(", ",lanes)+". You may swap them between episodes.");
+        if (batch.S("contract")==BatchTen.Contract && taken.Values.Select(x=>x.S("test")).Where(x=>x!="").Distinct().Count()>1)
+            wrong.Add("Use one testable question at a time.");
         wrong.AddRange(Diversity(taken,saved,parts));
         return wrong.ToArray();
     }
@@ -125,7 +145,7 @@ public sealed partial class BatchPlans
         var entry=plan.O($"part{n}");
         var parts=batch.O("episodes").Keys().Select(int.Parse).ToArray();
         string based=BatchPages.Listed(Based(entry).Select(m=>
-            $"{saved[m].S("title")} ({Path.ChangeExtension(Contracts.Master(store.Context,m),"md")})"));
+            $"{saved[m].S("title")} ({store.Shown(Path.ChangeExtension(Contracts.Master(store.Context,m),"md"))})"));
         string about=entry.S("lane") switch
         {
             "proven"=>"This kind of story has worked before"+(based!="" ? ", for example in "+based : "")+
@@ -136,16 +156,18 @@ public sealed partial class BatchPlans
         string writing=Files.Inside(store.Context.Home,"guides","WRITING.md");
         string family=entry.S("family"),place=entry.S("place");
         List<string> lines=[$"# The direction for Part {n}","",
-            $"For the agents who write and plan this episode. {writing} decides what {store.Name} is, and it wins if anything here disagrees with it.","",
+            BatchReference.Rules,$"{store.Name} writing advice: {writing}","",
             "## Where to look for the idea","",entry.S("direction").Trim(),"",
             $"* Kind of story: {family}. {store.Words.O("family").O("values").S(family)}",
             $"* Mostly set: {place}. {store.Words.O("place").O("values").S(place)}","",about,""];
+        if (entry.S("opening")!="") lines.AddRange(["Possible opening: "+entry.S("opening"),"Possible payoff: "+entry.S("payoff"),""]);
         if (entry.S("wish")!="") lines.AddRange(["## What the owner asked for","",entry.S("wish").Trim(),""]);
         if (entry.S("test")!="")
-            lines.AddRange(["## Keep this through every rewrite","",questions.O(entry.S("test")).S("try_"+entry.S("side")),"",
-                "This is being tried out on purpose, so the finished film has to do it. Everything else is open.",""]);
+            lines.AddRange(["## Experiment","",questions.O(entry.S("test")).S("try_"+entry.S("side")),"",
+                "Try this only where consistent with the story and higher rules.",""]);
         var liked=BatchPages.Guidance(found).Select(k=>k.Entry).Where(e=>e.S("strength") is "strong" or "fair")
             .Take(3).Select(e=>"* "+e.S("if_"+e.S("side"))).ToArray();
+        if (batch.S("contract")==BatchTen.Contract) liked=batch.A("lessons").Select(l=>"* "+l.Obj().S("change")).ToArray();
         if (liked.Length>0)
             lines.AddRange(["## What has gone down well","",..liked,"","These are tendencies. A funnier idea beats them.",""]);
         lines.AddRange(["## Already told","","Tell a different story from these:",""]);
@@ -164,6 +186,7 @@ public sealed partial class BatchPlans
     {
         var batch=Load(name) ?? throw new Failure($"There is no batch {name}. Run gia batch prepare {name} first.");
         if (batch.S("state") is not ("planning" or "planned")) throw new Failure($"Batch {name} has started, so its plan is fixed.");
+        BatchReference.Current(batch,this,store.Context.Home);
         var plan=ReadPlan(name);
         var found=store.Load(Home(name,BatchLearn.Findings)).Obj();
         using var guard=store.Lock("learn");
@@ -181,6 +204,7 @@ public sealed partial class BatchPlans
             var mine=batch.O("episodes").O(n.ToString());
             string lane=entry.S("lane");
             mine["lane"]=lane;
+            if (entry.S("idea")!="") mine["idea"]=entry.S("idea");
             var intended=Data.Object(new {batch=name,lane,planned=BatchStore.Iso(store.Now),brief=batch.S("brief"),why=entry.S("why")});
             if (lane!=Owner)
             {
@@ -198,6 +222,7 @@ public sealed partial class BatchPlans
             }
             records.Plan(n,intended);
         }
+        if (batch.S("contract")==BatchTen.Contract) batch["plan_sha"]=Files.Sha(Home(name,Plan));
         batch["state"]="planned";
         batch["planned"]=BatchStore.Iso(store.Now);
         Save(batch);

@@ -12,7 +12,7 @@ public sealed partial class BatchPlans(BatchStore store)
     public const string Plan="plan.toml",State="batch.json",Owner="owner";
     public static readonly string[] LaneNames=["proven","variation","experiment"];
     public static readonly string[] Fields=["lane","builds_on","family","place","direction","wish","test","side","why"];
-    static readonly string[] Shared=["MASTER","WRITING","PLAN_NEXT","Brief","Prompts","FILMMAKING","CONTRACT","DIRECTING","WRITE_ALONE","PLAN_ALONE"];
+    static readonly string[] Shared=["MASTER","Story","WRITING","PLAN_NEXT","Brief","Prompts","FILMMAKING","CONTRACT","DIRECTING","WRITE_ALONE","PLAN_ALONE"];
     readonly BatchServices services=new(store);
     readonly BatchRecords records=new(store);
     readonly BatchLinks links=new(store);
@@ -159,7 +159,7 @@ public sealed partial class BatchPlans(BatchStore store)
     {
         string name=NameOf(parts);
         var old=Load(name);
-        if (old!=null && old.S("state")!="planning") return (old,null);
+        if (old!=null && (old.S("state")!="planning" || old.S("contract")==BatchTen.Contract)) return (old,null);
         var start=Claim(parts,name);
         var fresh=new BatchFresh(store);
         using var guard=store.Lock("learn");

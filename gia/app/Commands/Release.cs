@@ -210,7 +210,12 @@ public static class Release
             Insist(index.S("sha256") == sha,"verification belongs to another movie");
         }
         if (detach) return Detach(ctx,n,sha,from,until);
-        try { return run.Execute(from,until,dry,scratch); }
+        try
+        {
+            var result=run.Execute(from,until,dry,scratch);
+            if (!dry && scratch==null && result.Code==0 && File.Exists(Master(ctx,n))) BatchLedger.AfterRelease(ctx,n,result);
+            return result;
+        }
         catch (Failure error) when (error.Code == 1 && !error.Message.StartsWith("missing candidate check",StringComparison.Ordinal))
         {
             throw Failure.Refuse(error.Message,$"gia release {n} --preflight");

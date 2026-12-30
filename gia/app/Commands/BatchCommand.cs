@@ -18,6 +18,8 @@ public static class BatchCommand
             "replay"=>ctx.Parse("","as-of into"),
             "confirm" or "link"=>ctx.Parse("other-edit","because"),
             "posts"=>ctx.Parse("all"),
+            "reference" or "story" or "open" or "history"=>ctx.Parse(),
+            "ten"=>ctx.Parse("","request"),
             "prepare"=>ctx.Parse("","lanes"),
             "refresh"=>ctx.Parse("collect","wait"),
             "describe"=>ctx.Parse("missing"),
@@ -31,6 +33,7 @@ public static class BatchCommand
         {
             case "learn": case "stories": case "posts": case "refresh": case "replay": args.Require(1); break;
             case "confirm": case "link": case "reject": args.Require(4); break;
+            case "reference": args.Require(1); break;
             case "status": args.Require(1,2); break;
             case "describe":
                 if (args.Count==1 && !args.Has("missing")) throw Failure.Usage("describe needs an episode number or --missing");
@@ -38,7 +41,7 @@ public static class BatchCommand
             case "prepare": args.Require(2,int.MaxValue); break;
             case "ask": args.Require(1,3); break;
             case "produce": args.Require(2,4); break;
-            case "revise": args.Require(3); break;
+            case "story": case "revise": args.Require(3); break;
             default: args.Require(2); break;
         }
         string Required(string name) => args.Get(name) ?? throw Failure.Usage($"--{name} is required");
@@ -62,6 +65,10 @@ public static class BatchCommand
             var learning=new BatchAnswers(store);
             switch (command)
             {
+                case "history": lines.AddRange(new BatchShelf(store).History(args[1])); break;
+                case "open": lines.Add(new BatchShelf(store).Open(args[1])); break;
+                case "reference": lines.Add(BatchReference.Describe(BatchReference.Pin(ctx.Home))); break;
+                case "story": lines.Add(new BatchStory(store,Number()).Record(args[2])); break;
                 case "learn": lines.AddRange(learning.Learn()); break;
                 case "film": lines.AddRange(learning.Film(Number())); break;
                 case "stories": lines.AddRange(learning.Stories()); break;
