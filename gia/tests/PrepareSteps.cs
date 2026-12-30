@@ -25,6 +25,50 @@ public sealed class PrepareSteps : IDisposable
         Prepare.Record(ctx,n,() => ReleaseProject.Conform(ctx),_ => {});
     }
 
+    [Given("the studio stores its edits privately")]
+    public void Private()
+    {
+        File.AppendAllText(project.At("gia.toml"),"[repository]\nedits = \"private\"\n");
+        Files.Write(project.At("films/16/out/saved-times.json"),"[]");
+        Files.Write(project.At("films/16/media/manifest.json"),"{}");
+    }
+
+    [Then("Git contains only source files for both films")]
+    public void SourcesOnly()
+    {
+        Assert.Equal(4,commits.Count);
+        foreach (int n in new[]{16,19})
+        {
+            var ctx=project.Film(n);
+            string commit=Saves.Save(ctx,n,"prep");
+            Assert.Equal(commit,Saves.Save(ctx,n,"prep"));
+            foreach (var at in new[]{"HEAD",commit})
+            {
+                string names=project.Git("ls-tree","-r","--name-only",at,"--","films");
+                Assert.Contains($"films/{n}/script.md",names);
+                foreach (var privateName in new[]{"/out/","/media/",".recovery.json"}) Assert.DoesNotContain(privateName,names);
+            }
+            var recovery=Ratchet.Read(project.At($"films/{n}/out/direction.json")).O("recovery");
+            Assert.Equal("input-store",recovery.O("out/contract.json").S("storage"));
+        }
+    }
+
+    [Then("changing a private subtitle or its recovery copy invalidates the edit")]
+    public void PrivateChanges()
+    {
+        var ctx=project.Film(16);
+        string at=project.Git("rev-parse","HEAD");
+        string text=project.At("films/16/out/candidate.srt");
+        string copy=project.At("films/16/out/checks/direction-inputs",Files.Sha(text));
+        Files.Write(text,"Changed");
+        Assert.Throws<Failure>(()=>Repository.Revision(ctx,16,at));
+        Prepare.Record(ctx,16,()=>{ ReleaseProject.Conform(ctx); Files.Write(text,"Changed"); },_=>{});
+        Assert.Throws<Failure>(()=>Repository.Revision(ctx,16,at));
+        File.Copy(text,copy,true);
+        Files.Write(text,"A lease\n");
+        Assert.Throws<Failure>(()=>Repository.Revision(ctx,16,at));
+    }
+
     [When("the filmmakers prepare their respective edits")]
     public async Task Concurrent()
     {

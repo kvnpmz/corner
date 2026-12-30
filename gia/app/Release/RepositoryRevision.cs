@@ -26,6 +26,7 @@ public static partial class Repository
         name.StartsWith(film+"/",StringComparison.Ordinal) && Authored(name[(film.Length+1)..]);
 
     static string[] NewSources(Context ctx,string film) =>
+        PrivateEdits(ctx) ? Names(ctx,"ls-files","-zo","--exclude-standard","--",film) :
         [..Names(ctx,"ls-files","-zo","--exclude-standard","--",film)
             .Concat(Generated.Concat(Records).Select(s => film+"/"+s).Where(s => File.Exists(ctx.PathTo(s)))
                 .Except(Names(ctx,"ls-files","-z","--",film))).Distinct(StringComparer.Ordinal)];
@@ -36,8 +37,15 @@ public static partial class Repository
         string film = $"films/{n}";
         Insist(Names(ctx,"diff","--cached","--name-only","-z","HEAD","--",film).Length == 0,
             $"resolve staged changes in {film} before preparing");
+        if (PrivateEdits(ctx))
+        {
+            Insist(Names(ctx,"ls-files","-z","--",film+"/out",film+"/media").Length==0,
+                $"Keep {film}/out and {film}/media outside Git before preparing");
+            if (outputs) return RecordPrivateEdit(ctx,n);
+        }
         var unseen = NewSources(ctx,film);
         var paths = unseen.Union(Names(ctx,"ls-files","-zm","--",film))
+            .Where(s=>!PrivateEdits(ctx) || SourceFile(s[(film.Length+1)..]))
             .Where(s => FromFilm(s,film) && Generated.Contains(s[(film.Length+1)..]) == outputs)
             .Order(StringComparer.Ordinal).ToArray();
         foreach (string name in paths)
@@ -49,7 +57,7 @@ public static partial class Repository
         if (paths.Length != 0)
         {
             var added = unseen.Intersect(paths).ToArray();
-            if (added.Length > 0) Git(ctx,["add","-f","-N","--",..added]);
+            if (added.Length > 0) Git(ctx,["add",..PrivateEdits(ctx) ? Array.Empty<string>() : new[]{"-f"},"-N","--",..added]);
             Git(ctx,["commit","--only","-qm",$"Record Part {n} {label}","--",..paths]);
         }
         return $"PASS {label} {paths.Length} changes at {Git(ctx,"rev-parse","HEAD")}";
@@ -87,6 +95,11 @@ public static partial class Repository
         var tracked = Names(ctx,["ls-tree","-rz","--name-only",source,"--",..scope]).ToHashSet();
         string[] required = ["script.md","out/contract.json","out/installation.json","out/candidate.srt",
             "out/direction.json","out/prepared.json"];
+        if (PrivateEdits(ctx))
+        {
+            CheckPrivateEdit(ctx,n,source,approved);
+            required=["script.md"];
+        }
         Settled(Names(ctx,["diff","--name-only","--no-renames","-z",source,"--",..scope]).Where(Count)
             .Concat(Names(ctx,["ls-files","-zo","--exclude-standard","--",..scope]).Where(Count))
             .Concat(Names(ctx,"diff","--cached","--name-only","-z","--",film))

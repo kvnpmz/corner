@@ -53,12 +53,22 @@ public static class Saves
             string parent = prior.Length > 0 ? prior : Git("rev-parse","HEAD");
             Git("rm","-qr","--cached","--ignore-unmatch","--",rel);
             var saved = new JsonObject();
+            bool local=Repository.PrivateEdits(ctx);
+            var visible=local ? Git("ls-files","-z","-co","--exclude-standard","--",rel)
+                .Split('\0',StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.Ordinal) : null;
             var retained = new[] { "approved.json","take-decisions.json","saved-times.json" }
                 .Select(name => Contracts.PathFor(ctx,n,"out",name)).Where(Path.Exists);
             foreach (var path in Sources(folder).Concat(retained))
             {
                 var name = Path.GetRelativePath(folder,path);
                 if (!Files.Singular(path)) throw Failure.Refuse($"Expected a plain film source at {name}");
+                if (local && (!Repository.SourceFile(name) || !visible!.Contains(rel+"/"+name)))
+                {
+                    string digest=Files.Sha(path);
+                    Inputs.Store(Files.Inside(ctx.Out,"checks","direction-inputs"),name,path,digest);
+                    saved[name]=Data.Node(new { sha256=digest,source="out/checks/direction-inputs/"+digest });
+                    continue;
+                }
                 if (new FileInfo(path).Length > Limit || name.StartsWith("media/",StringComparison.Ordinal) &&
                     Path.GetFileName(name) != "manifest.json")
                 {
@@ -77,10 +87,13 @@ public static class Saves
                 }
             }
             var meta = Data.Object(new { stamp=Contracts.Identity(n),step,files=saved });
-            Add(".recovery.json",Encoding.UTF8.GetBytes(Contracts.Encode(meta)));
+            string title=$"Local Part {n} {step} milestone";
+            if (local) title+=" "+Repository.KeepManifest(ctx,meta,true);
+            else Add(".recovery.json",Encoding.UTF8.GetBytes(Contracts.Encode(meta)));
             string tree = Git("write-tree");
-            if (prior.Length != 0 && Git("rev-parse",prior+"^{tree}") == tree) return prior;
-            string commit = Git("commit-tree",tree,"-p",parent,"-m",$"Local Part {n} {step} milestone");
+            if (prior.Length != 0 && Git("rev-parse",prior+"^{tree}") == tree &&
+                (!local || Git("log","-1","--format=%s",prior)==title)) return prior;
+            string commit = Git("commit-tree",tree,"-p",parent,"-m",title);
             Git("update-ref",reference,commit,prior.Length != 0 ? prior : new string('0',parent.Length));
             return commit;
         }

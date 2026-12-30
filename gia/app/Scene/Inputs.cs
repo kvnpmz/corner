@@ -93,7 +93,7 @@ public static partial class Inputs
     static bool Omitted(string name,string path) => new FileInfo(path).Length > 25*1024*1024 ||
         name.StartsWith("media/",StringComparison.Ordinal) && Path.GetFileName(name)!="manifest.json";
 
-    static void Store(string folder,string name,string source,string hash)
+    internal static void Store(string folder,string name,string source,string hash)
     {
         string target=Files.Inside(folder,hash);
         if (!File.Exists(target))

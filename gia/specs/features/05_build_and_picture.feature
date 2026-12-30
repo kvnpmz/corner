@@ -20,6 +20,16 @@ Feature: Produce and inspect a cut without losing previous work
     And unrelated staging and unstaged changes survive
     And repeating unchanged preparation creates no extra source or conform commit
 
+  @PrivateEdits @tested
+  Scenario: Keep the promoted studio's edits out of Git
+    Given changed sources for two episodes and unrelated work
+    And the studio stores its edits privately
+    When the filmmakers prepare their respective edits
+    Then Git contains only source files for both films
+    And unrelated staging and unstaged changes survive
+    And repeating unchanged preparation creates no extra source or conform commit
+    And changing a private subtitle or its recovery copy invalidates the edit
+
   # engine/directed.py saved_inputs, fingerprint, cornerctl/production.py sources
   @B03 @observed @ignore
   Scenario Outline: Refuse stale preparation
