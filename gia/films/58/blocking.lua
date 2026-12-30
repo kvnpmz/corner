@@ -60,8 +60,10 @@ b.group = group
 --- J, h, face, to and the 2 elbow guides for each place. Both wrists share the bend, so neither has to fold.
 local LOW = {J={.012,.885,.085},h={.52,-.84,.14},face={-.08,.10,-1},to={-.84,-.52,0},her={-.4,-1,-.4},him={.5,-1,-.4}}
 local HIGH = {J={-.005,1.270,.320},h={.16,1,.10},face={-.56,.0,-.83},to={-.83,.10,.56},her={-.35,-1,.05},him={.75,-1,-.05}}
+local BELT = {J={.012,.895,.050},h={.52,-.85,.06},face={-.05,.05,-1},to={-.85,-.52,0},her={-.3,-1,-.5},him={.3,-1,-.5}}
 b.holds = {
-    chute={J={.012,.895,.050},h={.52,-.85,.06},face={-.05,.05,-1},to={-.85,-.52,0},her={-.3,-1,-.5},him={.3,-1,-.5}},
+    plate=BELT,
+    chute=BELT,
     seat={J={0,.655,.270},h={.62,-.40,.67},face={.05,-.86,-.50},to={-.78,-.32,.53},her={-.3,-1,-.5},him={.3,-1,-.5}},
     desk=LOW
 }
