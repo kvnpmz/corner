@@ -81,7 +81,7 @@ Logs are in `films/N/out/checks/cli/`. Read the digest first. It usually has all
 | `./gia direct N trial 120:240` | checks eyelines, faces, overlaps, `checks.check` and `test_` functions. For `checks.constraints` run `./gia check N` after prep. Leave off the range for all shots. A range filters existing eyeline samples and the mesh sweep. [Reach and steady grips are sampled](DIRECTING.md#looks-hands-props-and-walks) |
 | `./gia direct N levels hook,120:150` | says how loud voice, music and effects are under each line of the last mix, and by how much the voice leads |
 | `./gia direct actions` | lists every look, mood, grip, pose, gait and gesture the scene file can ask for |
-| `./gia prepare N` | commits the episode's own sources, assembles everything and commits the result. It keeps generated work and large binary files out of the source commit |
+| `./gia prepare N` | commits the episode's own sources, assembles the film and records the edit. In the workspace checkout the edit stays on disk and Git holds its SHA-256. See [recovery](MAINTENANCE.md#models-voices-and-textures) |
 | `./gia direct N geometry 120` | shows geometry at one frame |
 | `./gia build N workprint` | the early cut |
 | `./gia prepare N --candidate` | prepares, renders the review movie, runs every check and writes the review packet |

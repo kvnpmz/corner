@@ -75,6 +75,8 @@ For a GIA film with a prepared cut, `out/direction.json` lists the inputs. For e
 
 To check a restoration, work on a private copy of the matching source commit, with its own settings, locks and cache. Restore missing files to their named paths inside that copy from a verified backup. Keep every different file and investigate it. Check the SHA-256 of each recording against the list. Run `./gia direct N check` before rebuilding. Never replace an old take by asking for the words again.
 
+In the promoted workspace, the commit subject `Record Part N conform SHA` names a private manifest in `films/N/out/checks/direction-inputs/SHA`. Its `files` map pairs each edit path with the SHA-256 of a copy in the same folder. For a local milestone, use the SHA-256 at the end of the milestone subject. Its manifest gives the source of each file. Verify the manifest and each copy by its digest. Keep that folder with the film backup. Git alone cannot recover the private files. Earlier commits without this suffix retain the original layout. An independent project can select the same private storage with `edits = "private"` under `[repository]` in its settings.
+
 ## Rebuilding an old film
 
 A remake is for study only. Keep the release unchanged. The old films can all be searched. Only a film translated to GIA can be built here. The four complete translations are 31, 47, 53 and 56. The older history and its record of what is missing are in `/workspace/archive/python-corner/corner/history/README.md`.
