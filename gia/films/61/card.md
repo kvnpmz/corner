@@ -1,4 +1,10 @@
 # Part 61 • Goon Intelligence Agency • Occupied
+Master • masters/part61.mp4
+SHA-256 • f58d9db543e9bab1ca3ff2219d8731ec067fe10acfe654dcadcedbe76314bec5
+Source commit • 5c1535f3eb3949162fd6cf68b446e87906bf4281
+Script • films/61/script.md
+Frames • 1773 at 30 fps
+Duration • 0:59.100
 Story • Marv walks in on Bigfoot behind a tree. The map he meant to send Gus as a warning goes to the town group chat. When the whole town drives up the mountain, Marv gives up his own privacy to save Bigfoot’s. He tells them it was just him, gooning.
 Cast • Marv (M, Pocket marv) and Gus (G, Pocket javert).
 Wardrobe • NO PLANS TODAY shirts, black for Marv with his earpiece and holster and white for Gus.
