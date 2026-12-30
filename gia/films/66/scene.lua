@@ -90,7 +90,7 @@ take("trade",1600,nil,"hands","lap")
 take("tomorrow",1696,nil,"writing","lap",nil,"One last stroke, then let the exact time register.")
 local scene={
     version=1,title="Pencil Me In",["end"]=1764,shots=shots,cameras=c,
-    moments={shut=387,opens=477,beep=734,bang=1309,honk=1399,click=1657},
+    moments={shut=387,opens=477,beep=731,bang=1309,honk=1399,click=1657},
     actors=ordered{"M",{stand={.407,0,-28},idle="calm"},"G",{stand={-.407,0,28},idle="still"}},
     base=b.base,
     actions={
