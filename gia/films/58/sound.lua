@@ -171,7 +171,7 @@ function mix.design(s)
     for i,v in ipairs{{0,659.26},{13,523.25}} do
         local t = a.clock(1.25)
         local x = (a.sin(T*v[2]*t)+.26*a.sin(T*v[2]*2*t)+.12*a.sin(T*v[2]*3.01*t))*a.exp(-4.1*t)*a.minimum(1,t*180)
-        s.add("atmosphere",x,{frame=flip+v[1],db=-29,pan=.05,fade=.004})
+        s.add("atmosphere",x,{frame=flip+v[1],db=-30,pan=.05,fade=.004})
         s.add("atmosphere",a.filt(x,300,1900),{frame=flip+v[1],offset=4100,db=-39,pan=-.3,fade=.01})
     end
     for i=0,3 do s.fx("click",{at=flip-3+i,db=-37,pan=.03,seed=5810+i}) end
@@ -236,7 +236,7 @@ function mix.design(s)
     local clear = b.CLEAR()
     s.fx("traffic",{at=out,db=-43,seed=5840})
     s.engine({at=out,leave="line.rhyme.end-3",db=-35,heard="muffled",["then"]={{"shot.kerb.start","full",-30.5,3}}})
-    s.radio("music/skyline_car.mp3",{at=out,start=mix.BASS-(clear-out)/30,db=-29,under=.62,heard="near",pan=.04,fade=.05,["then"]={{clear-1,"full",-19,1}}})
+    s.radio("music/skyline_car.mp3",{at=out,start=mix.BASS-(clear-out)/30,db=-29,under=.62,heard="near",pan=.04,fade=.05,["then"]={{clear-1,"full",-19.6,1}}})
     s.fx("latch",{at=out+3,db=-31,seconds=.14,pan=-.1})
     local up = ON("word.rhyme.this")
     put(squeak(random,.18,{500,640,600}),up-5,-35,-.02,.004)
