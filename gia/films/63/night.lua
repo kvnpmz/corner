@@ -159,7 +159,9 @@ function night.shadow(m,p)
     for side,s in pairs{L=1,R=-1} do
         local sh,el,w = P["upperarm01."..side],P["lowerarm01."..side],P["wrist."..side]
         m:tube({sh-C*vec(.050*s,-.010,0),sh,mix(sh,el,.5),el,mix(el,w,.5),w},{.062,.064,.055,.049,.043,.030},INK,"flat",12,.2,-1)
-        m:hands("M",p,side)
+        local palm,tip = P["finger3-1."..side],P["finger3-2."..side]
+        m:tube({w,mix(w,palm,.62),palm,tip},{.030,.037,.034,.020},INK,"flat",12,.2,-1)
+        m:ball(tip,{.019,.024,.02},INK,"flat",10,.2,-1)
     end
 end
 

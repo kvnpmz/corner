@@ -168,6 +168,8 @@ void main(){
             l=vec3(1.38,1.25,1.21)+vec3(.66,.49,.28)*wrapped(n,normalize(vec3(-.25,-.55,.80)),.4);
         }else l=vec3(1.46,1.28,1.01);
         if(id==15) l=mix(l,vec3(1.22,1.02,1.08),.85);
+        // The upper lip keeps the direct lamp off the inside of the mouth.
+        if(id==-4 && place<.5) l=vec3(.91,.87,.86);
         result*=l;
     }
     if(place<.5 && id!=15){

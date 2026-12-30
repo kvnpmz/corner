@@ -113,7 +113,7 @@ end
 function b.lamp(f)
     local o = b.LAMP+prop.NECK
     local down,up = norm(vec(-.30,-.90,.22)),norm(b.KEITH-o)
-    local swing = go(f,"shot.where.start",-1,11)
+    local swing = go(f,"shot.where.start",-7,10)
     local over = sin(pi*swing)*.12
     local way = norm(mix(down,up,swing)+vec(0,over,0))
     return o,facing(o,o+way),way
@@ -256,9 +256,10 @@ function arms.M.L(p,f)
     if b.set(f)=="desk" then return b.takes(p,f,"L") end
     local rest = d.touching("L",vec(-.350,room.TOP+.010,-.020),p.C*vec(.75,-1,-.2),vec(.93,-.06,-.24),vec(.02,-1,.04),"loose","fingers")
     if f>=at("shot.mirror.start") then return tucked(p,1) end
-    if during(f,"shot.where.start","shot.about.start") then
+    if on(f,"where") then
         local o,R = b.lamp(f)
-        return d.touching("L",o+R*vec(.042,.049,.012),p.C*vec(.8,-1,-.1),R*vec(.30,.35,.885),R*vec(-.57,-.65,.50),"flat","palm")
+        local grip = d.touching("L",o+R*vec(.033,.058,.018),p.C*vec(.8,-1,-.1),R*vec(.31,.52,.85),R*vec(-.46,-.72,.52),"flat","palm")
+        return d.blend(grip,{go(f,"shot.where.start",12,26),rest,vec(-.115,.065,.025)})
     end
     return rest
 end
@@ -295,7 +296,7 @@ end
 function arms.G.L(p,f)
     local o,R,turned = b.clip(f)
     if o then
-        local under = d.touching("L",o+R*vec(-.060,-.064,-.028),p.C*vec(.9,-1,-.15),R*vec(.64,.77,-.06),R*vec(.05,.04,1),"flat","palm")
+        local under = d.touching("L",o+R*vec(-.060,-.064,-.034),p.C*vec(.9,-1,-.15),R*vec(.64,.77,-.15),R*vec(.05,.04,1),"flat","palm")
         if turned>0 then return d.blend(under,{turned,holding(p,o,R,"L",.118,-.095)}) end
         return under
     end
