@@ -20,12 +20,12 @@ local function toward(eye,heading,to)
 end
 
 local scene = {
-    version=1, title="Inside Job", ["end"]="line.rhyme.end+159",
+    version=1, title="Inside Job", ["end"]="line.rhyme.end+155",
     moments={
         take="line.cheat.start+8", drop="line.cheat.end+9", clunk="line.cheat.end+29", bang="line.cheat.end+47",
-        land="line.cheat.end+58", lit="line.cheat.end+66",
+        land="line.cheat.end+58", lit="line.cheat.end+74",
         shut="line.hear.end+5", mop="line.wasnt.end+27", out="line.wasnt.end+33",
-        tap="line.wife.start-2", one="line.wife.end+26", bolt="line.ago.start+4", slide="line.ago.end+2",
+        tap="line.wife.start-2", one="line.wife.end+26", bolt="line.ago.start+4", slide="line.ago.end-1",
         four="line.beat.start+14",
         leave="line.rhyme.end+2", brake="line.rhyme.end+42", fling="line.rhyme.end+70", back="line.rhyme.end+87"
     },
@@ -70,7 +70,7 @@ local scene = {
         {id="hequit",at="line.hequit.start-2",visible={"M"},camera="marv",set="hall",subtitles=850},
         {id="ask",at="line.code.start-2",visible={"G"},camera="gus",set="hall",subtitles=850},
         {id="talk",at="line.talk.start-2",visible={"M"},camera="marv",set="hall",subtitles=850},
-        {id="rule",at="word.talk.1-2",visible=array{},camera="rule",set="hall"},
+        {id="rule",at="word.talk.1-2",visible=array{},camera="rule",set="hall",hold="The keypad states its rule and stays put so we can read it."},
         {id="try",at="line.try.start-3",visible={"G"},camera="gus",set="hall",subtitles=850},
         {id="insult",at="line.insult.start-2",visible={"M"},camera="marv",set="hall",subtitles=850},
         {id="key",at="line.insult.end+1",visible={"G"},camera="gus",set="hall",subtitles=850},

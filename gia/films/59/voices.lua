@@ -80,7 +80,7 @@ return {
             pick=0, why="Quick, like a rule everybody knows."
         },
         put={
-            gap=76, direction="This morning's Marv, through a small speaker. Knows exactly what he'd do.",
+            gap=84, direction="This morning's Marv, through a small speaker. Knows exactly what he'd do.",
             reads={"Put it away, Marv.","Put it away. Marv.","Put it away Marv.",{tag="put-b",delivery="Put it away, Marv."}},
             pick=0, why="Calm. He knew exactly where this would go."
         },
@@ -142,7 +142,7 @@ return {
             pick=0, why="No anger, just the time."
         },
         imgood={
-            gap=38, direction="Declines, the way he'd turn down a biscuit.",
+            gap=34, direction="Declines, the way he'd turn down a biscuit.",
             reads={"I'm good.","I'm... good.",{tag="imgood-b",delivery="I'm good."}},
             pick=0, why="Turns it down the way he'd turn down a biscuit."
         },
