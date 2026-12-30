@@ -25,3 +25,11 @@ I decoded the stereo track and measured both channels. The encoded audio stream 
 One full listen called “Like it sounds” abrupt. The dialogue ends about 93 ms before the paper swish and the focused listen found the whole phrase clear. Some isolated readings were less certain about the end of “goon”, the quick “Then”, the vowel in “Blyat” and “goons” in the rhyme. The listener heard the last effects as a thump or a honk. The headlights help tell that part of the joke with the sound off.
 
 This was a frame review with audio analysis and a mono listening service. I couldn't judge physical phone playback, stereo by ear, a first-time audience's guess about the box or whether the silent ending gets a laugh.
+
+## Candidate 53059b46232ab72154c064bc09bc14345365db432a7cf3439409313deee03d02
+
+I compared the original cut with the first overnight workprint and stepped through the 1,794 decoded frames of this version, including all cuts. All 17 checks passed. The main change since the workprint was the second reading of “You passed” and a softer pen tick. The local transcript had heard “You paused” on the early cut. Here both kinds of listener heard it correctly. I also moved the cut to Gus onto “He”, cut to Marv on “I” and lifted the interviewer's captions clear of the tin.
+
+A new listener got Keith's betrayal, the mob interviewer, the question about hobbies, Marv's exact answer and the wait overnight without being told what to listen for. In a separate test both rhyme words were distinct. The solo clips left a little doubt about the opening consonant of “Keith” and the end of “goon”. I couldn't judge phone playback, stereo by ear or a live audience.
+
+The fresh viewer of 75 pictures found nothing broken. I inspected each indicated place at full size. The dark shape below Keith's sleeve at 1115, 1143 and 1172 is the top of the lunch box handle. A second view from the front shows his 3 pens still in their pocket. Gus's waiting wrist stays in the cuff in the early close shots but bends rather sharply. I can see little notches at Marv's shoulders on the blind. I tried the next pass to smooth these details and give Gus's first word after the box more space.

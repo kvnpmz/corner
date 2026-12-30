@@ -266,7 +266,9 @@ function night.shadow(m,p)
     m:hoops({{P.root+vec(0,-.10,0),p.R.root,.180,.13},{P.root+vec(0,.06,0),p.R.root,.176,.13},{mix(P.root,S,.55),C,.172,.13},{S+C*vec(0,-.140,0),C,.186,.13},{S+C*vec(0,-.030,0),C,.186,.12},{S+C*vec(0,.035,0),C,.120,.10},{S+C*vec(0,.060,0),C,.070,.07}},INK,"flat",22,.2,-1)
     for side,s in pairs{L=1,R=-1} do
         local sh,el,w = P["upperarm01."..side],P["lowerarm01."..side],P["wrist."..side]
-        m:tube({sh-C*vec(.050*s,-.010,0),sh,mix(sh,el,.5),el,mix(el,w,.5),w},{.062,.064,.055,.049,.043,.030},INK,"flat",12,.2,-1)
+        m:ball(sh-C*vec(.022*s,.012,0),{.080,.067,.064},INK,"flat",16,.3,-1)
+        m:tube({sh-C*vec(.076*s,.024,0),sh,mix(sh,el,.5),el,mix(el,w,.5),w},{.065,.060,.055,.046,.043,.030},INK,"flat",12,.2,-1)
+        m:ball(el,.046,INK,"flat",12,.3,-1)
         local palm,tip = P["finger3-1."..side],P["finger3-2."..side]
         m:tube({w,mix(w,palm,.62),palm,tip},{.030,.037,.034,.020},INK,"flat",12,.2,-1)
         m:ball(tip,{.019,.024,.02},INK,"flat",10,.2,-1)

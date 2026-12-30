@@ -6,7 +6,7 @@ local night = require("night")
 
 local b = {
     moments={
-        snap="line.eat.end+9", bang="line.ten.end+49", up="line.lotion.end+3", land="moment.up+16",
+        snap="line.eat.end+9", bang="line.ten.end+49", up="line.lotion.end", land="moment.up+16",
         tick="shot.desk.start+22", slide="line.hobbies.start+3", away="word.hobbies.tell+7",
         glance="shot.car.start+11", engine="shot.car.start+28",
         cough="shot.dawn.start+11", again="shot.dawn.start+22", dead="shot.dawn.start+32"
@@ -238,7 +238,7 @@ end
 --- Fingers on a pen. The tail is the way the pen leans away from the paper.
 local function writing(p,side,point,tail,R)
     local s = side=="L" and 1 or -1
-    if on(p.frame,"writes") then return nib(point,tail,R,p.C*vec(-1,-1,-.15)) end
+    if on(p.frame,"writes","walk","after","tonight") then return nib(point,tail,R,p.C*vec(-1,-1,-.15)) end
     return d.touching(side,point+tail*.040,p.C*vec(s*1.0,-1,-.15),R*vec(.50*s,.55,-.67),R*vec(.62*s,-.62,-.05),"pinch","pinch")
 end
 
