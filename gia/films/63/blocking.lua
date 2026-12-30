@@ -134,6 +134,11 @@ function b.clip(f)
     return o-vec(0,.055*tired,0),R*rx(-14*tired),0
 end
 
+--- The blue line on the answer sheet ends under the tip of the pen.
+local function mark(u)
+    return vec(-.100+.185*u,.0668+.0036*sin(44*u*1.9),.0012)
+end
+
 --- The point of Gus's pen and the way the pen leans, in the page's own axes.
 function b.pen(f)
     local o,R,turned = b.clip(f)
@@ -142,8 +147,7 @@ function b.pen(f)
     if on(f,"page") then return end
     if on(f,"writes") then
         local u = b.written(f)
-        local t = f-at("shot.writes.start")
-        return o+R*vec(-.100+.185*u,.0665+.0035*sin(t*2.1),.002+.003*math.max(0,sin(t*1.05))),R*tail,R
+        return o+R*mark(u),R*norm(vec(.54,.45,.90)),R
     end
     if f>=at("shot.honest.start") then tail = norm(vec(.45,-.62,.62)) end
     return o+R*vec(-.004,.085,.066),R*tail,R
@@ -151,7 +155,7 @@ end
 
 --- How much of a line Gus has written. It is the first time his pen has moved.
 function b.written(f)
-    return clip((f-at("shot.writes.start")+3)/17)
+    return clip((f-at("shot.writes.start"))/15)
 end
 
 --- The desk lamp's old friend, the pistol. At rest it sits in the holster with its grip up.
@@ -222,9 +226,17 @@ local function holding(p,o,R,side,x,y)
     return grip
 end
 
+--- Pin the pen between the thumb and two fingers, with the nib free of the fingers.
+local function nib(point,tail,R,guide)
+    local grip=d.touching("R",point+tail*.037+R*vec(.002,-.003,.003),guide,R*vec(-.64,.42,-.55),R*vec(-.52,-.72,-.81),"pinch","pinch")
+    grip.thumb,grip.oppose=vec(11,28,19),41
+    return grip
+end
+
 --- Fingers on a pen. The tail is the way the pen leans away from the paper.
 local function writing(p,side,point,tail,R)
     local s = side=="L" and 1 or -1
+    if on(p.frame,"writes") then return nib(point,tail,R,p.C*vec(-1,-1,-.15)) end
     return d.touching(side,point+tail*.040,p.C*vec(s*1.0,-1,-.15),R*vec(.50*s,.55,-.67),R*vec(.62*s,-.62,-.05),"pinch","pinch")
 end
 
@@ -420,7 +432,7 @@ function b.boss(f)
     local left = d.touching("L",lap,vec(-1,.15,.5),vec(.50,-.03,-.86),vec(0,-1,0),"flat","palm")
     for i,v in ipairs{-9,-3,3,9} do left.spread[i] = v end
     local tip,tail = b.ticks(f)
-    local right = d.touching("R",tip+tail*.040,vec(1,.10,.55),vec(-.58,-.50,-.64),vec(-.62,-.60,.10),"pinch","pinch")
+    local right = nib(tip,tail,rx(-90),vec(1,.10,.55))
     d.repose(p,{L=left,R=right})
     return p,tip,tail,slide,sheet
 end
@@ -436,7 +448,7 @@ function b.ticks(f)
     local q = t<=3 and mix(p[1],p[2],clip(t/3)) or mix(p[2],p[3],clip((t-3)/5))
     local lift = .022*(1-ease(t,-5,0))+.030*ease(t,9,15)
     local away = vec(.030,0,.035)*ease(t,9,17)
-    return vec(s[1]+q[1],s[2]+.002+lift,s[3]-q[2])+away+vec(.02,0,.02)*(1-ease(t,-9,0)),norm(vec(.46,.76,.46))
+    return vec(s[1]+q[1],s[2]+.002+lift,s[3]-q[2])+away+vec(.02,0,.02)*(1-ease(t,-9,0)),norm(vec(.54,.90,-.52))
 end
 
 local tilts = {
@@ -622,7 +634,9 @@ function b.moving(m,f)
             prop.clipboard(m)
             if f>at("shot.writes.start") and b.written(f)>.02 then
                 local line = {}
-                for i=0,math.floor(44*b.written(f)) do line[i+1] = {-.100+.185*i/44,.0668+.0036*sin(i*1.9)*(i%7==6 and 0 or 1),.0012} end
+                local u = b.written(f)
+                for i=0,math.ceil(44*u)-1 do line[i+1] = mark(i/44) end
+                line[#line+1] = mark(u)
                 if #line>1 then m:tube(line,.0013,"23407e","flat",5,.3,-1) end
             end
         end)
