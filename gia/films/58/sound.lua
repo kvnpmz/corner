@@ -189,7 +189,7 @@ function mix.design(s)
     s.fx("knock",{at=tug+17,db=-27.5,seconds=.14,pan=.04,seed=5830})
     put(squeak(random,.12,{820,700}),tug+17,-31,.04,.003)
     for i=0,6 do
-        local f = tug+18+15*i
+        local f = tug+13+15*i
         if f<ON("shot.cuff.start")-3 then
             local soft = b.speaking(s.events,f+3) and -36.5 or -32
             put(creak(random,.36,42+3*i,84+5*i,520,2900),f,soft,-.08,.005)

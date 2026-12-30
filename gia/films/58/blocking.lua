@@ -109,12 +109,12 @@ end
 function b.pulling(f) return go(f,"shot.tug.start",2,10) end
 local function strain(f)
     local t = f-at("shot.tug.start")
-    return .5+.5*sin(t*.42)*(.6+.4*sin(t*.17+1))
+    return .5+.5*sin(t*.42+.5*sin(t*.42))*(.7+.3*sin(t*.17+1))
 end
 
 function b.tugged(f)
     local u,w = b.pulling(f),strain(f)
-    local J = mix(vec(.06,1.02,-.16),vec(.05,1.115-.015*w,-.375-.026*w),u)
+    local J = mix(vec(.06,1.02,-.16),vec(.05,1.118-.022*w,-.366-.046*w),u)
     return {J=J,h={.05,.10,1},face={.62,-.78,.05},to={-.78,-.62,.10},her={-.2,-1,-.1},him={.9,-.8,.3}}
 end
 
@@ -176,7 +176,7 @@ end
 --- Leaning away with her whole weight. She faces him along +Z and falls back along -Z.
 function b.puller(f)
     local u,w = b.pulling(f),strain(f)
-    return d.perform({x=-.06,y=mix(.93,.735-.012*w,u),z=mix(-.42,-.815-.026*w,u),seat=0,hips=8,by=6,bx=mix(4,-27-3*w,u),bz=0,
+    return d.perform({x=-.06,y=mix(.93,.742-.026*w,u),z=mix(-.42,-.800-.056*w,u),seat=0,hips=8,by=6,bx=mix(4,-25-8*w,u),bz=0,
         yaw=mix(20,-30,u),pitch=mix(12,2,u),roll=mix(0,-6,u),gazeX=0,gazeY=0,blink=0,brow=0,smile=0,jaw=0},f)
 end
 
