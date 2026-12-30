@@ -6,12 +6,12 @@ local checks = {
     hidden = {
         belt="He finishes his answer inside the machine while only their shoes are out.",
         hands="An insert of the 2 joined hands.",
-        screen="Only Gus's sleeve and hand cross the picture while he turns the screen.",
+        screen="Only Gus's arm and the clerk's shoulder are in the picture while he turns the screen.",
         sweat="Gail's eyes are printed on the vinyl. She can't blink or look.",
         cuff="We look over Gus's hands at theirs. No face is in the picture.",
         bag="Only the bag, the folder and Marv's hand are in the picture."
     },
-    principal = {marv1="M",weight="M",goon="M",thisone="M",tug2="M",badge="G",kerb="G"},
+    principal = {marv1="M",weight="M",goon="M",thisone="M",tug2="M",badge="G",ride="M"},
     unaudited = {S="test_doll",D="test_passenger",K="She stands behind the counter in a jacket drawn for this film. Her legs and feet never show."},
     silence = {{"music",0,"shot.ride.start"}},
     audible = {{"music","shot.ride.start"}}

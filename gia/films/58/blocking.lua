@@ -338,13 +338,13 @@ function b.ridden(f)
     local c = b.car(f)
     local function there(v) return c.rot*vec(v) end
     return {J=c.pos+there(mix(vec(.0,.80,.24),vec(.0,1.10,.225),up)),h=there(mix(vec(.05,.35,.95),vec(.06,1,.10),up)),
-        face=there(mix(vec(0,-.9,.4),vec(.05,.05,-1),up)),to=there{-1,.06,0},her=there{-.4,-1,-.1},him=there{.4,-1,-.1}}
+        face=there(mix(vec(0,-.9,.4),vec(.05,.05,-1),up)),to=there{-1,.06,0},slant=mix(.12,.85,up),her=there{-.4,-1,-.1},him=there{.7,-1,-.1}}
 end
 
 function b.driver(f)
     local c = b.car(f)
     local look = go(f,"word.rhyme.takes",-8,4)
-    local p = d.ride(f,true,c.controls,c.pos,c.rot,{yaw=mix(-34,-20,look),pitch=mix(0,2,look),gazeX=mix(-18,-4,look),gazeY=0,smile=.10+.22*look,brow=.10,bx=-6})
+    local p = d.ride(f,true,c.controls,c.pos,c.rot,{yaw=mix(-19,-12,look),pitch=mix(0,1,look),gazeX=mix(-24,-6,look),gazeY=0,smile=.10+.22*look,brow=.18,bx=-6,bz=11})
     p.aim,p.miss = {},{}
     local h = b.ridden(f)
     local _,his = b.clasp(h.J,h.h,h.face,h.to,h)
@@ -364,7 +364,7 @@ function b.gail(f)
         return p
     end
     local c = b.car(f)
-    local p = d.ride(f,false,c.controls,c.pos+vec(0,.030+.004*sin(f*.21),0),c.rot,{yaw=0,pitch=-2,roll=5+1.2*sin(f*.09),gazeX=0,gazeY=0,blink=0,smile=0,brow=0,bx=-9,bz=3})
+    local p = d.ride(f,false,c.controls,c.pos+vec(0,.030+.004*sin(f*.21),0),c.rot,{yaw=0,pitch=-2,roll=5+1.2*sin(f*.09),gazeX=0,gazeY=0,blink=0,smile=0,brow=0,bx=-9,bz=-4})
     p.aim,p.miss = {},{}
     p.squeeze = "L"
     local h = b.ridden(f)
@@ -483,7 +483,7 @@ function b.crowd(m,f)
 end
 
 --- One slow blink in the last second.
-function b.lid(f) return pulse(f,at("line.rhyme.end")+44,3) end
+function b.lid(f) return pulse(f,at("line.rhyme.end")+49,3) end
 
 function b.pose(k,f)
     if k=="S" then return b.spy(f) end

@@ -73,7 +73,7 @@ return {
         },
         hold={
             pick=0, why="Bored and natural, all in 1 breath.",
-            gap=12, direction="Reading a rule off the inside of her head. She doesn't look up.",
+            gap=10, direction="Reading a rule off the inside of her head. She doesn't look up.",
             reads={
                 "Inflatables go in the hold, sir.",
                 "Inflatables go in the hold sir.",
@@ -119,7 +119,7 @@ return {
         },
         bones={
             pick=4, why="The name stands alone and the question stays dry. Shorter pause.",
-            gap=43, direction="He has seen a lot today. This is a new one.",
+            gap=46, direction="He has seen a lot today. This is a new one.",
             reads={
                 "Marv why does Gail have bones?",
                 "Marv, why does Gail have bones?",
@@ -175,12 +175,12 @@ return {
         },
         lost={
             pick=3, why="Warm. He means it.",
-            gap=60, direction="Warm. He means it as a compliment.",
+            gap=56, direction="Warm. He means it as a compliment.",
             reads={"You've lost weight.","You've lost, weight.","You've lost weight...","\"You've lost weight.\""}
         },
         rhyme={
             pick=5, why="Land and hand get the same weight, and it is the calmest. Shorter pause.",
-            gap=22, direction="Low and unhurried, one hand on the wheel. Land and hand get the same weight.",
+            gap=19, direction="Low and unhurried, one hand on the wheel. Land and hand get the same weight.",
             reads={
                 "Spies hold secrets, kings hold land. It takes a real woman to hold this hand.",
                 "Spies hold secrets. Kings hold land. It takes a real woman to hold this hand.",

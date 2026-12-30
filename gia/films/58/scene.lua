@@ -1,7 +1,7 @@
 local b = require("blocking")
 
 local scene = {
-    version=1, title="Hand Luggage", ["end"]="line.rhyme.end+56",
+    version=1, title="Hand Luggage", ["end"]="line.rhyme.end+62",
     actors=ordered{
         "M", {stand={.285,0,0},idle="calm"},
         "G", {stand={-.82,.02,6},idle="still"},
@@ -34,7 +34,7 @@ local scene = {
         cuff={.0,1.50,1.17,-.008,1.172,.34,33},
         bag={.0,2.1,1.30,.0,1.04,.690,31},
         lost={.12,1.38,1.62,.245,1.452,0,31},
-        ride={from={-3.05,1.24,.01,0,1.165,.01,34},to={-2.88,1.22,.01,0,1.165,.01,34},curve="linear"},
+        ride={from={-2.68,1.24,-.040,0,1.165,-.040,34},to={-2.58,1.22,-.040,0,1.165,-.040,34},curve="linear"},
         kerb={.05,1.42,5.3,-.135,1.54,-1.82,27.6}
     },
     shots={
@@ -53,7 +53,7 @@ local scene = {
         {id="badge",at="line.real.start-8",visible={"G","S"},camera="badge",set="front"},
         {id="look",at="line.real.end+2",visible={"K"},camera="look",set="desk"},
         {id="choose",at="line.aisle.end+2",visible={"M","G","S"},camera="choose",set="front"},
-        {id="screen",at="line.aisle.end+17",visible={"G","K"},camera="screen",set="desk"},
+        {id="screen",at="line.aisle.end+20",visible={"G","K"},camera="screen",set="desk"},
         {id="plate2",at="line.bones.start-1",visible=array{},camera="plate",set="plate"},
         {id="weight",at="line.weight.start-6",visible={"M","G","S"},camera="weight",set="front"},
         {id="sweat",at="line.weight.end+3",visible={"S"},camera="sweat",set="front"},
@@ -64,7 +64,7 @@ local scene = {
         {id="tug",at="line.dont.start-18",visible={"M","S"},camera="tug",set="across"},
         {id="tug2",at="line.wouldnt.start-2",visible={"M","S"},camera="tug2",set="across"},
         {id="cuff",at="line.wouldnt.end+1",visible={"M","S"},camera="cuff",set="front"},
-        {id="bag",at="line.lost.start-34",visible={"M","D"},camera="bag",set="front"},
+        {id="bag",at="line.lost.start-30",visible={"M","D"},camera="bag",set="front"},
         {id="lost",at="line.lost.start-3",visible={"M","D"},camera="lost",set="front"},
         {id="ride",at="line.rhyme.start-14",visible={"M","D"},camera="ride",set="kerb"},
         {id="kerb",at="line.rhyme.end+8",visible={"G","S"},camera="kerb",set="kerb"}
@@ -121,7 +121,7 @@ local scene = {
         {"g_really","G","look","word.seats.seats",{to="M",manner="turn",cheat=10}},
         {"g_sigh","G","blink","word.stand.stand+1",{rise=6,fall=10}},
         {"g_board","G","look","shot.badge.start-10",{to={-.10,2.5,2.1},already=true}},
-        {"g_lie","G","look","shot.badge.start+5",{to="K",manner="turn",cheat=20}},
+        {"g_lie","G","look","shot.badge.start+5",{to="K",manner="sidelong"}},
         {"g_plain","G","feel","shot.badge.start",{mood="neutral",over=2}},
         {"g_check","G","look","line.real.end-5",{to="S.temple",manner="sidelong"}},
         {"g_stops","G","look","shot.choose.start",{to="K",already=true}},

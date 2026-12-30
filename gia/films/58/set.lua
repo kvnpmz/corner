@@ -45,7 +45,12 @@ function set.values(f)
 end
 
 function set.car(f)
-    if b.group(f)=="car" or b.group(f)=="kerb" then return b.car(f) end
+    local g = b.group(f)
+    if g~="car" and g~="kerb" then return end
+    local c = b.car(f)
+    -- No windshield while we look through it, so the 2 faces stay clear.
+    if g=="car" then c.omit = {"glass_fixed"} end
+    return c
 end
 
 ------------------------------------------------------------------ what moves
