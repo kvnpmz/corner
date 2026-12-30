@@ -138,7 +138,7 @@ function checks.test_wrist(play)
     end
     for f=0,play.N-1 do
         local shot=play.shot(f)
-        if seen[shot.id] then bend("M",f,shot.id=="mega" and {".L",".R"} or {".L"}) end
+        if seen[shot.id] then bend("M",f,(shot.id=="mega" or shot.id=="map") and {".L",".R"} or {".L"}) end
         if f<b.at("shot.paper.start") then
             for _,id in ipairs(shot.visible) do if id=="G" then bend("G",f,{".R"}) end end
         end

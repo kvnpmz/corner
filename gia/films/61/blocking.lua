@@ -273,10 +273,11 @@ function arms.M.R(p,f)
         back.oppose = 0
         a = d.blend(a,{thumb,back,p.C*vec(-.10,.02,.10)})
     end
-    local palm = go(f,"word.warn.walk",-9,3)-go(f,"line.warn.end",-7,10)
-    if palm>0 then
+    if shot=="map" then
+        local palm = go(f,"word.warn.walk",-11,3)-go(f,"line.warn.end",-7,10)
         local slow = go(f,"word.warn.walk",0,29)
-        a = d.blend(a,{palm,d.spec(p.S+p.C*vec(-.200,-.045,.360-.12*slow),p.C*vec(-1,-1,-.1),p.C*vec(.05,1,.14),p.C*vec(.08,-.12,1),"flat"),p.C*vec(-.06,0,.06)})
+        local clear = d.spec(p.S+p.C*vec(-.200,-.045,.360-.12*slow),p.C*vec(-.7,-1,-.1),p.C*vec(.05,1,.14),p.C*vec(.08,-.12,1),"flat")
+        a = d.blend(d.thigh(p,-1,"lap"),{palm,clear,p.C*vec(-.045,0,.065)})
     end
     return a
 end
