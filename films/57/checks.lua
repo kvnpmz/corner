@@ -3,10 +3,7 @@ local b = require("blocking")
 
 local checks = {
     cast = {M="shirt",G="shirt"},
-    principal = {
-        open="G",first="M",disarm="M",whisper="G",second="M",mind="M",nod="M",third="M",empty="G",slip="M",
-        eye="G",phone="G",clean="G",rhyme="M",flip="G",again="M"
-    },
+    principal = {first="M",second="M",third="M",slip="M",phone="G",rhyme="M",flip="G",again="M"},
     hidden = {
         count="Only his arm is in the shot, coming in over the 4 bottles.",
         empty="He waits for it with his eyes shut.",

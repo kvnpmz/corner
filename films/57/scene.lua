@@ -16,6 +16,7 @@ local scene = {
     cameras={
         across={2.0,1.72,1.30,-1.1,1.31,1.17,39},
         near={.34,1.42,2.02,-.92,1.30,.83,41},
+        pack={.36,1.47,1.93,-1.13,1.285,.70,36.5},
         marv=on_marv, gus=on_gus,
         disarm={1.28,1.62,1.34,-1.08,1.42,1.25,44},
         mind={1.28,1.60,1.22,-1.08,1.42,1.155,42},
@@ -31,7 +32,7 @@ local scene = {
     },
     shots={
         {id="open",at=0,visible={"M","G"},camera="across",set="lot",subtitles=1040},
-        {id="brain",at="line.russians.start-2",visible={"G"},camera="near",set="lot",subtitles=800},
+        {id="brain",at="line.russians.start-2",visible={"G"},camera="pack",set="lot",subtitles=800},
         {id="first",at="line.when.start-2",visible={"M","G"},camera="marv",set="lot"},
         {id="disarm",at="moment.bang+12",visible={"M","G"},camera="disarm",set="lot",subtitles=760},
         {id="dry",at="line.please.start-2",visible={"G"},camera="dry",set="lot"},
@@ -64,6 +65,7 @@ local scene = {
         {"m_recall","M","glance","word.when.all+3",{values={gazeX=9,gazeY=13},hold=10}},
         {"m_blank1","M","feel","line.when.end",{mood="neutral",life=0,over=5,["until"]="line.cure.end+1"}},
         {"m_wake1","M","blink","line.cure.end+3",{rise=3,fall=4}},
+        {"m_calm","M","feel","line.where.end-3",{mood="neutral",life=0,over=5,["until"]="shot.disarm.start+20"}},
         {"m_left","M","look","line.where.start+7",{to={42,-7},manner="turn"}},
         {"m_right","M","look","moment.bang-3",{to={-20,-9},manner="turn"}},
         {"m_gus1","M","look","shot.disarm.start",{to={0,0},manner="turn"}},
@@ -95,7 +97,8 @@ local scene = {
         -- Gus, a zookeeper on his fifth bite
         {"g_tired","G","feel",0,{mood="strain",strength=.32}},
         {"g_face","G","look",0,{to="M",already=true,cheat=12}},
-        {"g_eyes","G","look","shot.brain.start",{to="M",already=true}},
+        {"g_eyes","G","look","shot.brain.start",{to="M",already=true,cheat=20}},
+        {"g_front","G","look","shot.first.start",{to="M",already=true}},
         {"g_sure","G","nod","word.russians.brainwashed+3",{strength=.8}},
         {"g_gun","G","look","shot.disarm.start-6",{to={-.86,1.74,1.56},manner="turn"}},
         {"g_five","G","look","line.five.start+2",{to="M",manner="turn"}},

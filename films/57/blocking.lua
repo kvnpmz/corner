@@ -92,6 +92,8 @@ function b.pistol(f)
         return mix(o0,o1,lift)+p.C*vec(-.10,0,-.02)*sin(pi*lift),p.C*ry(-90)*rz(-90-180*turn),"M"
     end
     local out = go(f,"shot.disarm.start",4,12)
+    local since = f-at("moment.bang")
+    if since>=0 and since<9 then o1 = o1-R1*vec(.026*exp(-.45*since),0,0) end
     if out<=0 then return o1,R1,"M" end
     local g = d.body("G",f)
     local away = go(f,"shot.disarm.start",10,27)
@@ -272,7 +274,7 @@ function arms.M.R(p,f)
         a = reach(p,"R",a,go(f,"line.promise.start",13,25),oath,p.C*vec(-.06,0,.04))
     end
     local pull = b.pull(f)
-    if pull>0 then a = reach(p,"R",a,pull,fist("R",f),{0,.05,0}) end
+    if pull>0 then a = reach(p,"R",a,pull,fist("R",f),{0,-.20,-.05}) end
     if during(f,b.ON[2],"line.jogging.start") then
         a = reach(p,"R",a,go(f,b.ON[2],5,11)-go(f,"line.mind.start",0,8),smooth("R",f))
         local v,V = b.bottle(6,f)
@@ -422,7 +424,7 @@ b.EASE = {7,-5}
 
 --- In the wide shots both of them open up a little toward us.
 local function wide(f)
-    return during(f,"shot.open.start","shot.brain.start") or during(f,"shot.mind.start","shot.jog.start")
+    return during(f,"shot.open.start","shot.first.start") or during(f,"shot.mind.start","shot.jog.start")
         or during(f,"shot.nod.start","shot.picture.start") or during(f,"shot.clean.start","shot.peel.start")
 end
 
@@ -444,7 +446,7 @@ function b.base(k,f)
     local swap = go(f,"shot.disarm.start",13,21)
     local twist = 30*step*(1-swap)-24*step*swap
     local near = go(f,"line.word.start",-14,0)-go(f,"line.promise.start",-4,10)
-    local low = during(f,"shot.again.start") and .2 or go(f,"shot.clean.start",0,1)*(1-s)
+    local low = (during(f,"shot.rhyme.start","shot.flip.start") or during(f,"shot.again.start")) and 0 or go(f,"shot.clean.start",0,1)*(1-s)
     local dig = during(f,"shot.empty.start","shot.slip.start") and 1 or 0
     return {x=.13*dig, z=.20*step+.05*near+.05*dig, by=twist+open, bz=8*dig-6*low, bx=3*(1-s)-3*s+6*step+9*near+8*low, pitch=3*low, roll=8*low}
 end

@@ -43,6 +43,7 @@ local function radio(s)
         local at,gain = {},{}
         for f=first,last do
             local g = 1
+            if f>=when("moment.bang") and f<when("moment.bang")+14 then g = .45 end
             for _,e in ipairs(s.events) do
                 local from,to = e.startSample/1600,e.endSample/1600
                 g = math.min(g,1-(1-UNDER)*math.min(ease(f,from-7,from),1-ease(f,to,to+11)))
@@ -71,18 +72,19 @@ local function wind(s,random,db)
     end
 end
 
---- 1 to 3 notes from a pigeon that lives on the roof.
-local function pigeon(s,random,f,notes,db,pan)
-    local all = {{0,.25,398,436,.62},{.31,.50,462,414,1},{.88,.34,410,376,.72}}
-    for i=1,notes do
-        local at,long,from,to,loud = table.unpack(all[i])
+--- A pigeon on the roof, 4 low notes with a roll in the throat. A short gap gets fewer of them.
+local function pigeon(s,random,f,first,last,db,pan)
+    local notes = {
+        {0,.30,{270,292,310},.35,.8}, {.33,.50,{300,350,300},.30,1},
+        {.90,.18,{330,340,350},0,.7}, {1.13,.45,{350,336,270},0,1}
+    }
+    for i=first,last do
+        local at,long,hz,roll,loud = table.unpack(notes[i])
         local t = a.clock(long)
-        local u = t/long
-        local hz = from+(to-from)*u+13*a.sin(math.pi*u)
-        local p = T*a.cumsum(hz)/a.rate
-        local x = a.sin(p)+.34*a.sin(2*p+.4)+.13*a.sin(3*p)+.10*a.air(random,#t,330,1150)
-        x = x*(.74+.26*a.sin(T*23*t))*a.sin(math.pi*u)^.7
-        s.add("atmosphere",x,{frame=f,offset=math.floor(at*48000),db=db+20*math.log(loud,10),pan=pan or .28,fade=.008})
+        local p = T*a.cumsum(a.interp(t,{0,.4*long,long},hz))/a.rate
+        local x = a.sin(p)+.55*a.sin(2*p+.3)+.25*a.sin(3*p)+.12*a.air(random,#t,240,420)
+        x = x*(1-roll*(.5-.5*a.cos(T*17*t)))*a.sin(math.pi*t/long)^.6
+        s.add("atmosphere",x,{frame=f,offset=math.floor((at-notes[first][1])*48000),db=db+20*math.log(loud,10),pan=pan or .28,fade=.01})
     end
 end
 
@@ -132,14 +134,18 @@ function mix.design(s)
     local off = when(b.OFF[1])
     s.fx("click",{at=off,db=-34,pan=.1})
     stiffen(off,-.05)
-    pigeon(s,random,off+4,2,-31)
+    pigeon(s,random,off+3,1,2,-30)
     cloth(off+5,-34,.2,-.1)
     s.fx("latch",{at=off+17,db=-29,pan=-.08,seconds=.15})
     local bang = when("moment.bang")
     local shot = a.slice(a.raw("marv_pistol/sync.wav"),30*1600,48*1600)
-    s.add("foley",shot,{frame=bang-1,db=-24.6,pan=-.05,fade=.003})
-    s.add("atmosphere",a.filt(shot,150,2500),{frame=bang+3,db=-34,pan=.25})
-    s.add("atmosphere",a.filt(shot,180,1500),{frame=bang+9,db=-40,pan=-.3})
+    s.add("foley",shot,{frame=bang-1,db=-22.8,pan=-.05,fade=.003})
+    -- A crack on top of the recording, then the shot comes back off the walls around the lot.
+    local q = a.clock(.05)
+    put(a.air(random,#q,1900,8200)*a.exp(-95*q),bang,-25,-.05,.0005)
+    for _,v in ipairs{{4,2600,-33,.3},{9,1900,-36,-.35},{15,1400,-39.5,.4},{23,1000,-43,-.2}} do
+        s.add("atmosphere",a.filt(shot,150,v[2]),{frame=bang+v[1],db=v[3],pan=v[4],fade=.012})
+    end
     tin(bang+11,-36,3270,.15)
     tin(bang+16,-41,3410,.2)
     wings(s,random,bang+5,9,-31)
@@ -174,7 +180,7 @@ function mix.design(s)
     off = when(b.OFF[3])
     s.fx("click",{at=off,db=-34,pan=.1})
     stiffen(off,-.05)
-    pigeon(s,random,off+11,3,-30)
+    pigeon(s,random,off+5,1,4,-29)
     for i,v in ipairs{52,61,70,79,87} do
         s.fx("knock",{at=off+v,db=-33-(i%2)*4,pan=.1,seconds=.09,seed=5710+i})
     end
@@ -208,7 +214,7 @@ function mix.design(s)
     -- 5. goon
     off = when(b.OFF[4])
     s.fx("click",{at=off,db=-34,pan=.1})
-    pigeon(s,random,off+4,2,-30)
+    pigeon(s,random,off+3,1,2,-29)
     stiffen(off+20,.05)
     whoosh(off+26,-27,.05)
     tok(off+33,-30,520,.02)
@@ -219,7 +225,7 @@ function mix.design(s)
     s.fx("click",{at=off,db=-34,pan=.1})
     stiffen(off,.05)
     whoosh(off,-28,.05)
-    pigeon(s,random,off+10,1,-31)
+    pigeon(s,random,off+9,4,4,-29)
 end
 
 return mix
