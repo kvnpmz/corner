@@ -97,7 +97,7 @@ function b.screen(f)
     return b.aboard(f,{-.330,.930,.290},ry(170)*rx(-44)*rz(4))
 end
 
---- The missile lies across the sidewalk with its nose on a trash can. Later it is tied to the roof.
+
 b.TAIL,b.NOSE = vec(.35,.345,-8.75),vec(-1.86,1.02,-11.72)
 function b.missile(f)
     if b.shot(f)=="away" then
@@ -198,8 +198,8 @@ function b.brows(f)
     return calm+.95*go(f,"moment.first",0,8)+.65*go(f,"moment.second",0,9)+.35*go(f,"moment.bang",-24,-4)-1.3*go(f,"moment.bang",10,44)
 end
 
---- How far the gold barrel has come round from the asphalt to the front tire. It gets there as he leans down and hangs still.
---- It looks at the asphalt again before the pistol goes back in the coat.
+
+--- How far the gold barrel has come round from the asphalt to the front tire. It gets there as he leans down and hangs still. It looks at the asphalt again before the pistol goes back in the coat.
 function b.aim(f) return go(f,"shot.whisper.start",10,38)-go(f,"line.happens.start",12,28) end
 
 --- The pistol jumps in his hand when it goes off. 1 is the top of it.
@@ -419,8 +419,8 @@ hands.lotion = {GL=function(p,f)
     return reach(p,"L",d.hang(p,1),out,stop,{.03,.05,0})
 end}
 
---- The pistol hangs from his right hand and never looks at anything but the asphalt and his own front tire.
---- It comes out of the coat pointing at the ground and goes back the same way.
+
+--- The pistol hangs from his right hand and never looks at anything but the asphalt and his own front tire. It comes out of the coat pointing at the ground and goes back the same way.
 local function armed(p,f)
     local out = go(f,"shot.gold.start",0,20)-go(f,"line.happens.end",2,20)
     local hang = mix(vec(1.55,1.245,-1.20),vec(1.545,.93,-1.25),b.lean(f))
@@ -455,8 +455,8 @@ end
 hands.gold = {BR=armed}
 for _,shot in ipairs{"whisper","ear","rise"} do hands[shot] = {BR=armed,ML=beckon} end
 
---- He looks at his own right hand as if it had been somewhere else all these years.
---- The hand turns over at his belt on the way up and on the way down.
+
+--- He looks at his own right hand as if it had been somewhere else all these years. The hand turns over at his belt on the way up and on the way down.
 hands.deliver = {BR=function(p,f)
     local up,open = go(f,"shot.deliver.start",7,13)-go(f,"shot.deliver.start",28,36),go(f,"shot.deliver.start",11,18)-go(f,"shot.deliver.start",23,31)
     local elbow = p.C*vec(-1,-.55,-.75)
@@ -535,6 +535,8 @@ local function seated(k,f)
         local up = go(f,"line.neither.start",4,12)
         if k=="M" then look = {yaw=-9,pitch=3,gazeX=-2,gazeY=0,brow=.05} else look = {yaw=-6+8*up,pitch=17-15*up,gazeX=0,gazeY=-5*(1-up),brow=0} end
     end
+    local said = d.row(k,f)
+    for _,v in ipairs{"jaw","fric","round","wide"} do look[v] = said[v] end
     local near = shot=="dot" and vec(0,.02,.26) or vec(0,0,0)
     local p = d.ride(f,k=="M",c.controls,c.pos+near,c.rot,look)
     p.aim = {}

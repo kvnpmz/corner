@@ -1,5 +1,5 @@
---- Where the chair went. A quiet street that ends at Barbara's villa, late in the day, with every blind shut.
---- We look along +Z. The sidewalk is at -X, which is on our right, and the road is at +X.
+
+--- Where the chair went. A quiet street that ends at Barbara's villa, late in the day, with every blind shut. We look along +Z. The sidewalk is at -X, which is on our right, and the road is at +X.
 local draw = require("house.drawing")
 local shops = require("house.street")
 local street = require("street")

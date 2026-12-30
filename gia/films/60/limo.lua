@@ -1,5 +1,5 @@
---- Barbara's car. Longer than anything on the street, low and black, with a white ring on every tire.
---- It faces +Z. The curb is on its +X side in this film.
+
+--- Barbara's car. Longer than anything on the street, low and black, with a white ring on every tire. It faces +Z. The curb is on its +X side in this film.
 local limo = {FRONT=1.95, REAR=-1.90, SIDE=.955, RADIUS=.350, HALF=2.98}
 local sides = {-1,1}
 local BLACK,GLASS,CHROME,RUBBER = 66,67,68,69
@@ -79,8 +79,8 @@ local function body(m)
     m:box({0,.235,0},{1.50,.12,5.2},"060608","grain",1,RUBBER)
 end
 
---- A wheel around its axle. Sink is how far the axle has come down. Rubber that would go into the ground
---- flattens against it and swells out to the side, and so does the white ring.
+
+--- A wheel around its axle. Sink is how far the axle has come down. Rubber that would go into the ground flattens against it and swells out to the side, and so does the white ring.
 local function wheel(m,s,z,sink,spin)
     local R = limo.RADIUS
     local cy = R-sink

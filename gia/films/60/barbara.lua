@@ -1,5 +1,5 @@
---- The most wanted arms dealer in the world. An ordinary guest, drawn a third larger than life about the
---- spot he stands on, with an overcoat, a fur collar, a scar and eyebrows that can be read across a street.
+
+--- The most wanted arms dealer in the world. An ordinary guest, drawn a third larger than life about the spot he stands on, with an overcoat, a fur collar, a scar and eyebrows that can be read across a street.
 local d = require("house.drawing")
 local g = require("house.guest")
 local prop = require("things")
@@ -97,8 +97,8 @@ local function silver(m)
     end
 end
 
---- Heavy black brows that move further than most, a moustache and a scar down the left side. The brows sit
---- low and close when he is himself and stop just under his hair. His forehead folds over them.
+
+--- Heavy black brows that move further than most, a moustache and a scar down the left side. The brows sit low and close when he is himself and stop just under his hair. His forehead folds over them.
 local function face(m,p)
     local rise = clip(p.rise or p.brow or 0,-1,1.15)
     local up,inner = .012*rise,.014*rise
