@@ -26,7 +26,7 @@ end
 function mix.levels(e)
     local pan = e.speaker=="M" and .045 or -.055
     if e.startSample>=when("shot.mega.start")*1600 then pan = -pan end
-    return {db=e.id=="alarm" and -16.5 or -16.9, pan=pan, fade=.0018}
+    return {db=e.id=="alarm" and -16.5 or -16.55, pan=pan, fade=.0018}
 end
 
 --- Outdoors only the trunk answers. The megaphone gets the whole valley, and the valley keeps one word.
@@ -96,7 +96,7 @@ function mix.design(s)
 
 
     s.radio("music/skyline_car.mp3",{at=0,start=.79,["until"]="moment.off",db=-33.5,under=.64,heard="near",pan=.12,fade=.004,
-        ["then"]={{"shot.road.start","near",-30,2}}})
+        ["then"]={{"shot.road.start","distant",-43,3},{"shot.paper.start","near",-30,5}}})
     wind(s,random,0,night,-47)
 
     cloth("word.using.that-9",-38,.32,-.08)
@@ -108,9 +108,10 @@ function mix.design(s)
 
     local road = when("shot.road.start")
     s.fx("traffic",{at=road,seconds=(bang+14-road)/30,db=-38.5,fade=.25,seed=6102})
-    horn(s,road+3,{349,440},.42,-37,.25)
-    horn(s,road+37,{311,392},.20,-41,-.2)
-    horn(s,road+45,{311,392},.34,-40,-.2)
+    horn(s,road+2,{404,505},.50,-26,.24)
+    horn(s,road+21,{334,416},.19,-29,-.26)
+    horn(s,road+30,{334,416},.36,-28,-.26)
+    horn(s,road+33,{397,502},.42,-33,.12)
     horn(s,road+101,{415,523},.5,-39,.3)
     s.fx("paper",{at="shot.paper.start-3",db=-31,seconds=.45,pan=-.05})
     s.fx("paper",{at="shot.again.start-3",db=-29,seconds=.5,pan=.05})

@@ -227,6 +227,14 @@ end
 
 --- Gus knocks high and light, the tree answers low and heavy, and there is nothing in between to take for a knock.
 function checks.check_stems(events,s)
+    local road = b.at("shot.road.start")
+    local function level(stem,from,to)
+        return a.db(a.slice(s.stem(stem),(road+from)*1600,(road+to)*1600))
+    end
+    for _,span in ipairs{{3,16},{22,26},{31,40}} do
+        local lead = level("atmosphere",span[1],span[2])-level("music",span[1],span[2])
+        assert(lead>8,string.format("horn only %.1f dB above the radio at %d",lead,road+span[1]))
+    end
     local foley = s.stem("foley")
     local function part(first,last) return a.slice(foley,math.floor(first*1600),math.floor(last*1600)) end
     local knock,answer = b.at("moment.knock"),b.at("moment.answer")

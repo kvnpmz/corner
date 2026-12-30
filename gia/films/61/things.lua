@@ -1,4 +1,4 @@
---- The phone, the megaphone, the front page, the pen, the holster and the light in the radio.
+--- The phone, the megaphone, the front page, the holster and the light in the radio.
 local d = require("house.drawing")
 local prop = {PAGE={.42,.545}, SCREEN={.078,.152},CASE={.088,.176,.014}}
 local sides = {-1,1}
