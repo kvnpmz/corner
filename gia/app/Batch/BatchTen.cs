@@ -23,12 +23,28 @@ public sealed class BatchTen(BatchStore store)
             credits="unknown",usage="session cap, token and spend meters unavailable",provider=Provider,model=Model});
     }
 
-    public void Begin(string name,string? request,List<string> lines,Action flush)
+    public void Begin(string name,string? request,List<string> lines,Action flush,bool dry=false)
     {
         int[] parts=Parse(name);
         if (parts.Length!=10) throw Failure.Usage("Give exactly ten distinct episode numbers.");
+        var settings=Budget();
+        if (dry)
+        {
+            lines.Add(settings.ToJsonString());
+            BatchReference.Pin(store.Context.Home);
+            Repository.RequireSharedBaseline(store.Context);
+            plans.Claim(parts,name);
+            lines.Add("Read-only preflight passed. Nothing reserved.");
+            return;
+        }
         using var guard=store.Lock("prepare");
         var batch=plans.Load(name);
+        if (batch==null || batch.S("state")=="planning")
+        {
+            Repository.RequireSharedBaseline(store.Context);
+            if (plans.Everything().Any(b=>new BatchRunner(store).Running(b.S("name"))))
+                throw new Failure("Another supervisor has the film slots.");
+        }
         if (batch==null)
         {
             var pins=BatchReference.Pin(store.Context.Home);

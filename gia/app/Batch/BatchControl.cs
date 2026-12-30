@@ -57,6 +57,7 @@ public sealed partial class BatchRunner
         bool ten=batch.S("contract")==BatchTen.Contract;
         if (ten)
         {
+            Repository.RequireSharedBaseline(store.Context);
             if (Files.Sha(plans.Home(name,BatchPlans.Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
             if (plans.Everything().Any(b=>b.S("name")!=name && Running(b.S("name")))) throw new Failure("Another supervisor has the film slots.");
             Reconcile(batch);

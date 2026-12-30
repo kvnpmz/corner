@@ -19,7 +19,7 @@ public static class BatchCommand
             "confirm" or "link"=>ctx.Parse("other-edit","because"),
             "posts"=>ctx.Parse("all"),
             "reference" or "story" or "open" or "history"=>ctx.Parse(),
-            "ten"=>ctx.Parse("","request"),
+            "ten"=>ctx.Parse("dry-run","request"),
             "prepare"=>ctx.Parse("","lanes"),
             "refresh"=>ctx.Parse("collect","wait"),
             "describe"=>ctx.Parse("missing"),

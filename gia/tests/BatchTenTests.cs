@@ -18,6 +18,8 @@ internal sealed partial class BatchWorld
 
     public void StandIns()
     {
+        ProcessTool.Run("git",["init","--template=","-q"],Root).Require("private test repository");
+        Repository.Git(Store.Context,"-c","user.name=Fixture","-c","user.email=fixture@localhost","commit","--allow-empty","-qm","Fixture");
         foreach (int n in Enumerable.Range(17,3)) Film(n,"Earlier "+n,"An earlier situation "+n);
         var families=Store.Words.O("family").O("values").Keys().ToArray();
         var places=Store.Words.O("place").O("values").Keys().ToArray();
@@ -110,6 +112,19 @@ public sealed partial class BatchStoryTests
 [Binding]
 public sealed class BatchTenTests
 {
+    [Fact]
+    public void DirtySharedInputsBlockBeforeReservation()
+    {
+        using var w=new BatchWorld(false);
+        w.StandIns();
+        Repository.RequireSharedBaseline(w.Store.Context);
+        w.Set("app/Ensemble/Cast.cs","work in progress");
+        var issue=Assert.Throws<Failure>(()=>new BatchTen(w.Store).Begin(BatchWorld.Ten,null,[],()=>{}));
+        Assert.Contains("app/Ensemble/Cast.cs",issue.Message);
+        Assert.Empty(w.Plans.Everything());
+        Assert.Empty(w.Rows("sessions"));
+    }
+
     [Fact]
     public void Recover()
     {

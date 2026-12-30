@@ -80,6 +80,16 @@ public static partial class Repository
         throw Failure.Refuse(string.Join(". ",steps));
     }
 
+    static readonly string[] SharedScope=["app","native","shaders","scripts","house","library"];
+
+    public static void RequireSharedBaseline(Context ctx)
+    {
+        var changes=Names(ctx,["diff","--name-only","--no-renames","-z","HEAD","--",..SharedScope])
+            .Concat(Names(ctx,["ls-files","-zo","--exclude-standard","--",..SharedScope]))
+            .Where(name=>!Inputs.Telling(name)).Distinct().Order().ToArray();
+        if (changes.Length>0) throw Failure.Refuse("Release preflight would reject uncommitted shared inputs. Resolve with the maintainer before spending: "+string.Join(", ",changes));
+    }
+
     /// Bind a release to the exact tracked inputs and the same shared software that prepared the film.
     public static string Revision(Context ctx,int n,string? approved=null)
     {
@@ -89,7 +99,7 @@ public static partial class Repository
             Insist(ObjectId(approved) && Run(ctx,["merge-base","--is-ancestor",approved,head]).Code == 0,
                 "the approved commit is not an ancestor of this checkout");
         string film = $"films/{n}";
-        string[] scope = ["app","native","shaders","scripts","house","library",film];
+        string[] scope = [..SharedScope,film];
         bool Count(string name) => !Inputs.Telling(name) && name != film+"/card.md" && name != film+"/notes.md" &&
             (!name.StartsWith(film+"/",StringComparison.Ordinal) || FromFilm(name,film));
         var tracked = Names(ctx,["ls-tree","-rz","--name-only",source,"--",..scope]).ToHashSet();

@@ -21,7 +21,7 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
             case "describe": return Describe(args);
             case "prepare": return Prepare(args);
             case "ten":
-                new BatchTen(store).Begin(Name(args[1]),args.Get("request"),lines,flush);
+                new BatchTen(store).Begin(Name(args[1]),args.Get("request"),lines,flush,args.Has("dry-run"));
                 return 0;
             case "revise" when plans.Everything().Any(b=>b.S("contract")==BatchTen.Contract &&
                     Parse(args[1]).Any(part=>b.O("episodes").ContainsKey(part.ToString()))):
