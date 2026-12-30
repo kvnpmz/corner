@@ -103,7 +103,7 @@ return {
             gap=12, direction="Grave. A man going under cover.",
             reads={"To beat him, I have to become him.","To beat him... I have to become him.",
                 {tag="become-b",delivery="To beat him, I have to become him."},"To beat him I have to become him."},
-            pick=3, why="Grave all the way through. The first reading lifts a little on beat him."
+            pick=0, why="Grave, and every word is clear in the mix. The flatter last reading can be heard as be coming."
         },
         goon={
             gap=5, direction="States the procedure.",
