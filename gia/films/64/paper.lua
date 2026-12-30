@@ -13,7 +13,7 @@ local function wanted(key)
     local aim=s.H+vec(0,-.054,0)
     local n=gus and 396 or 454
     local photo=d.portrait(key,s,aim+vec(0,.002,1.15),aim,gus and 25 or 23,{.28,.42,.45},n)
-    local x=(600-n)//2
+    local x=math.floor((600-n)/2)
     p:rectangle({x-6,157,606-x,169+n},ink)
     p:paste(photo,x,163)
     for _,side in ipairs{-1,1} do

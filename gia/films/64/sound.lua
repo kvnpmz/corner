@@ -36,14 +36,14 @@ function mix.design(s)
     s.fx("traffic",{at=0,["until"]=654,db=-47,seed=6417})
     s.fx("traffic",{at=754,["until"]=1490,db=-49,seed=6418})
     s.fx("traffic",{at=1578,db=-45,seed=6419})
-    for _,f in ipairs{11,32,429,480,759,1087,1098,1118,1226,1314,1333,1350,1501,1512} do
+    for _,f in ipairs{11,32,480,759,1087,1098,1118,1226,1314,1333,1350,1501,1512} do
         s.fx("paper",{at=f,db=f==1118 and -30 or -40,seconds=f==1118 and .41 or .25,pan=f>720 and f<1230 and .25 or -.18,seed=640+f})
     end
     local paper=a.effect("paper",.53,rng(288))
     local snap=a.effect("paper",.13,rng(1535))
     for _,mark in ipairs{"first","second","third"} do
         local f=when("moment."..mark)
-        put(paper,f,-31,.01)
+        put(paper,f,-33,.01)
         put(snap,f+15,-33,.01)
     end
     for _,f in ipairs{670,734,812,877,925,1203,1371,1622,1641,1726} do

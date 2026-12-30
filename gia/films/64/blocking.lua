@@ -66,8 +66,8 @@ end
 function b.discard(f)
     local a=ease(f,1231,1277)
     local t=math.max(0,f-1309)/30
-    local h=math.min(.840,4.7*t*t)
-    return vec(-.813+.108*a,1.48-.37*a-h,.43+.165*a+.037*sin(7*t)),ry(8+14*a+20*t)*rz(4-12*a-26*t)*rx(7*a+79*h)
+    local h=math.min(.792,2.23*t*t)
+    return vec(-.813+.108*a,1.48-.35*a-h,.43+.225*a+.037*sin(7*t)),ry(8+2*a+27*t)*rz(4-10*a-23*t)*rx(6*a+54*h)
 end
 function b.tx(f)
     local a=ease(f,748,769)-ease(f,1060,1081)

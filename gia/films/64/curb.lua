@@ -20,17 +20,7 @@ function curb.maps(maps)
     p:fit("LOTION",{5,118,185,165},"fffce6")
     maps.cream=p:grain(2)
 end
-function curb.build(m)
-    m:box({0,-.10,0},{22,.20,25},"897f7b","plaster",2,30)
-    m:box({0,1.9,-1.06},{22,5,.2},"dfad79","plaster")
-    m:box({0,.26,-.42},{7,.38,1.03},"a77654","plaster",2)
-    for i=-5,5 do m:box({.69*i,.411,-.38},{.68,.09,1.06},"e1bc95","plaster",2) end
-    m:box({.69,1.19,.439},{.15,2.38,.14},"69412a","elm")
-    for i=1,3 do
-        paper.sheet(m,"G",.38,vec(-1.28+.63*(i-1),2.42,-.95),rz(6*i-10))
-    end
-    paper.sheet(m,"G",.42,vec(-1.34,1.55,-.951),rz(5))
-end
+curb.build=require("facade").build
 function curb.turn(f)
     return paper.flip(paper.post,.51,f-1770)
 end
@@ -61,7 +51,7 @@ local function raises(p,s,f)
     local a=d.blend(start,{lift,up,vec(s*.107,0,.16)})
     if s==1 and f>=1750 then
         local _,_,v=curb.turn(f)
-        local pinch=d.touching("L",v,vec(.12,-.94,.36),vec(.44,.89,-.12),vec(-.84,.27,-.37),"pinch","pinch")
+        local pinch=d.touching("L",v,vec(.23,-.84,.14),vec(.44,.89,-.12),vec(-.84,.27,-.37),"pinch","pinch")
         a=d.blend(a,{ease(f,1751,1769),pinch,vec(.015,.015,.081)})
     end
     return a
@@ -84,8 +74,8 @@ function curb.pose(k,f)
 end
 function curb.base(k,f)
     if k=="H" then
-        local a=keys(f,{{1598,0},{1615,53},{1660,47},{1689,-3},{1722,-52},{1741,-53},{1756,65}})
-        return {yaw=a*.64,by=a*.36,gazeX=a*.17,pitch=6+13*pulse(f,1742,8),bz=-5*ease(f,1752,1768)}
+        local a=keys(f,{{1598,0},{1615,53},{1660,47},{1689,-3},{1722,-52},{1741,-60},{1756,74}})
+        return {yaw=a*.91,by=a*.36,gazeX=a*.17,pitch=6+13*pulse(f,1742,8),bz=-5*ease(f,1752,1768)}
     elseif k=="G" then
         local l=ease(f,1599,1613)
         local r=ease(f,1634,1653)
