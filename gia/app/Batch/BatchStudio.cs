@@ -30,6 +30,8 @@ internal sealed class BatchStudio(BatchStore store,List<string> lines,Action flu
                 return 0;
             case "produce": case "revise":
                 if (!int.TryParse(args[1],out int n) || n<=0) throw Failure.Usage("Give a positive film number.");
+                if (args.Words.ElementAtOrDefault(2)!="primary" && plans.Everything().Any(b=>b.S("contract")==BatchTen.Contract &&
+                    b.O("episodes").ContainsKey(n.ToString()))) throw new Failure("Resume this film through its supervisor.");
                 var hands=new BatchHands(store,n);
                 int code=args[0]=="produce" ? hands.Produce(args.Words.ElementAtOrDefault(2) ?? "all",args.Words.ElementAtOrDefault(3)) :
                     hands.Revise(args[2]);

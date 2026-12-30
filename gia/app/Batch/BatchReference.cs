@@ -48,7 +48,11 @@ public static class BatchReference
 
     public static void Current(JsonObject batch,BatchPlans plans,string home)
     {
-        if (batch["reference"] is not JsonObject pins) return;
+        if (batch["reference"] is not JsonObject pins)
+        {
+            if (batch.S("contract")==BatchTen.Contract) throw new Failure("Missing frozen cast reference.");
+            return;
+        }
         if (!JsonNode.DeepEquals(pins,Pin(home))) throw new Failure("The Part 66 reference changed since preflight.");
         var guides=plans.Guides();
         var frozen=batch.O("rules");

@@ -182,11 +182,13 @@ public sealed partial class BatchPlans
         return string.Join('\n',lines)+"\n";
     }
 
-    public JsonObject Check(string name)
+    public JsonObject Check(string name,string? submitted=null)
     {
         var batch=Load(name) ?? throw new Failure($"There is no batch {name}. Run gia batch prepare {name} first.");
         if (batch.S("state") is not ("planning" or "planned")) throw new Failure($"Batch {name} has started, so its plan is fixed.");
         BatchReference.Current(batch,this,store.Context.Home);
+        if (batch.S("contract")==BatchTen.Contract && (submitted==null || submitted!=Files.Sha(Home(name,Plan))))
+            throw new Failure("Only a current producer submission can enter the checked plan.");
         var plan=ReadPlan(name);
         var found=store.Load(Home(name,BatchLearn.Findings)).Obj();
         using var guard=store.Lock("learn");
@@ -222,7 +224,11 @@ public sealed partial class BatchPlans
             }
             records.Plan(n,intended);
         }
-        if (batch.S("contract")==BatchTen.Contract) batch["plan_sha"]=Files.Sha(Home(name,Plan));
+        if (batch.S("contract")==BatchTen.Contract)
+        {
+            if (submitted!=Files.Sha(Home(name,Plan))) throw new Failure("The producer submission changed during checks.");
+            batch["plan_sha"]=submitted;
+        }
         batch["state"]="planned";
         batch["planned"]=BatchStore.Iso(store.Now);
         Save(batch);

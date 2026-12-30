@@ -140,7 +140,7 @@ public sealed partial class BatchPlans(BatchStore store)
         return start;
     }
 
-    public static string Template(int[] parts,Dictionary<int,string> starts,string[] lanes)
+    public static string Template(int[] parts,Dictionary<int,string> starts,string[] lanes,bool ten=false)
     {
         int next=0;
         List<string> lines=[];
@@ -150,12 +150,13 @@ public sealed partial class BatchPlans(BatchStore store)
             lines.AddRange([$"[part{n}]",$"lane = \"{mine}\""]);
             if (mine!=Owner)
                 lines.AddRange(["builds_on = []","family = \"\"","place = \"\"","direction = \"\"","wish = \"\"","test = \"\"","side = \"\""]);
+            if (ten && mine!=Owner) lines.AddRange(["opening = \"\"","payoff = \"\""]);
             lines.AddRange(["why = \"\"",""]);
         }
         return string.Join('\n',lines);
     }
 
-    public (JsonObject Batch,BatchPreparation? New) Prepare(int[] parts,string? wanted=null)
+    public (JsonObject Batch,BatchPreparation? New) Prepare(int[] parts,string? wanted=null,Action<JsonObject>? freeze=null)
     {
         string name=NameOf(parts);
         var old=Load(name);
@@ -170,8 +171,8 @@ public sealed partial class BatchPlans(BatchStore store)
         var others=saved.Where(k=>!parts.Contains(k.Key)).ToDictionary();
         string text=new BatchPages(store).Publish(found,others,now.S("text"));
         int count=start.Values.Count(kind=>kind=="free");
-        var chosen=!string.IsNullOrEmpty(wanted) ? GivenLanes(wanted,count) : Lanes(others,count,store.Knobs.O("mix"));
-        string empty=Template(parts,start,chosen);
+        var chosen=!string.IsNullOrEmpty(wanted) ? GivenLanes(wanted,count) : Lanes(freeze!=null && count==10 ? [] : others,count,store.Knobs.O("mix"));
+        string empty=Template(parts,start,chosen,freeze!=null);
         string path=Home(name,Plan);
         if (BatchStore.Existing(path)==null || (old!=null && Files.Digest(File.ReadAllText(path).ReplaceLineEndings("\n"))==old.S("empty_plan")))
             store.Write(path,empty);
@@ -182,6 +183,7 @@ public sealed partial class BatchPlans(BatchStore store)
             name,state="planning",prepared=BatchStore.Iso(store.Now),brief=Files.Digest(text),numbers=now,lanes=chosen,
             empty_plan=Files.Digest(empty),episodes=parts.ToDictionary(n=>n,n=>new {start=start[n]})
         });
+        freeze?.Invoke(batch);
         Save(batch);
         return (batch,new(text,now,fresh.Coverage(data.Table,saved).Concat(BatchFresh.Moved(found)).ToArray(),fresh.Undescribed(saved)));
     }

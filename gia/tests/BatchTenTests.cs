@@ -58,7 +58,10 @@ internal sealed partial class BatchWorld
             """));
         Tool("goose",$$"""
             case "$7" in
-              Plan*) echo plan >> sessions; cat fixture.toml; exit 0 ;;
+              Plan*)
+                echo plan >> sessions
+                if [ -f invalid-plan ]; then mv invalid-plan detected; echo '[part9101]'; exit 0; fi
+                cat fixture.toml; exit 0 ;;
             esac
             n=$(printf '%s' "$7" | cut -d- -f2)
             echo "$n" >> sessions
@@ -132,11 +135,13 @@ public sealed class BatchTenTests
         if (!Files.Regular(Path.Combine(Program.Home,"masters/part66.mp4"))) return;
         using var w=new BatchWorld(false);
         w.StandIns();
+        w.Set("invalid-plan");
         w.Set("delay9101");
         w.Set("quota9102");
         const string name=BatchWorld.Ten;
         w.TenClient("ten",name);
         string direction=w.InBatch("part9110.md",name);
+        w.Until(()=>File.Exists(direction),20,name);
         var original=File.ReadAllText(direction);
         Files.Write(direction,"corrupt");
         w.Until(()=>w.Plans.Load(name)!.N("pause")>0,20,name);
@@ -150,12 +155,29 @@ public sealed class BatchTenTests
         Assert.Equal("quota",limited.A("sessions")[0].Obj().S("failure"));
         Assert.True(BatchStore.When(limited.A("sessions")[1].Obj().S("started")).ToUnixTimeSeconds()>=partial.N("pause"));
         Files.Write(direction,original);
+        var unclaimed=partial.O("episodes").O("9110");
+        unclaimed["until"]=partial.N("deadline");
+        unclaimed["sessions"]=Data.Array(new[]{new {id="primary-9110-undelivered",role="primary",started=BatchStore.Iso(w.Store.Now),
+            until=partial.N("deadline"),direction=unclaimed.S("page_sha"),plan=partial.S("plan_sha")}});
+        partial["calls"]=partial.I("calls")+1;
+        w.Store.Save(w.InBatch(BatchPlans.State,name),partial);
         w.TenClient("run",name);
         var all=w.Finish(name,80);
         Assert.All(all.O("episodes"),row=>Assert.NotNull(row.Value!["finished"]));
+        Assert.Equal(2,w.Rows("sessions").Count(s=>s=="plan"));
+        Assert.Equal(1,all.I("plan_errors"));
+        Assert.Equal("primary-9110-undelivered",Assert.Single(all.O("episodes").O("9110").A("sessions")).Obj().S("id"));
+        Assert.Equal(w.Rows("sessions").Length,all.I("calls"));
         Assert.Equal(1,w.Rows("sessions").Count(s=>s=="9101"));
         Assert.Equal(1,w.Rows("sessions").Count(s=>s=="9110"));
         var path=w.InBatch(BatchPlans.State,name);
+        var first=all.O("episodes").O("9101");
+        first.A("sessions")[0].Obj().Remove("ended");
+        w.Store.Save(path,all);
+        w.TenClient("run",name);
+        all=w.Plans.Load(name)!;
+        Assert.NotNull(all.O("episodes").O("9101").A("sessions")[0]!["ended"]);
+        Assert.Equal(1,w.Rows("sessions").Count(s=>s=="9101"));
         all["deadline"]=1;
         all.O("episodes").O("9110").Remove("finished");
         all.O("episodes").O("9110")["stopped"]="held";

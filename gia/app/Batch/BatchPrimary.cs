@@ -9,8 +9,11 @@ public sealed partial class BatchHands
 {
     public string Outcome(string id) => At(id+".json");
 
-    int Primary(string name)
+    int Primary(string ticket)
     {
+        string[] fields=ticket.Split('/');
+        if (fields.Length!=2) throw new Failure("Missing scheduled attempt ID.");
+        string name=fields[0];
         using var guard=store.TryLock($"produce{part}",inherit:true);
         if (guard==null) return Busy;
         CheckRelease();
@@ -21,6 +24,8 @@ public sealed partial class BatchHands
         BatchReference.Current(batch,plans,store.Context.Home);
         var session=mine.A("sessions").Last().Obj();
         string id=session.S("id");
+        if (id!=fields[1] || session["ended"]!=null || mine["finished"]!=null || !new BatchRunner(store).Running(name))
+            throw new Failure("Stale primary attempt.");
         var story=new BatchStory(store,part);
         var marker=store.Load(story.Marker) ?? Data.Object(new {batch=name,reference=batch["reference"]});
         if (marker.S("batch")!=name || marker.S("attempt")==id) throw new Failure("Duplicate or conflicting attempt.");
@@ -52,12 +57,17 @@ public sealed partial class BatchHands
             code=services.Logged(info,remaining,output,errors);
         }
         finally { HandBack(); }
+        store.Save(Outcome(id),Result(id,code,output,errors,store.Now));
+        return code;
+    }
+
+    internal static JsonObject Result(string id,int code,string output,string errors,DateTimeOffset now)
+    {
         string tail=string.Join("\n",new[]{output,errors}.SelectMany(path=>File.ReadLines(path).TakeLast(12)));
         bool quota=Regex.IsMatch(tail,@"(?i)\b(429|usage limit|rate.limit|quota exceeded|limit reached|out of credits)\b");
         var reset=Regex.Match(tail,@"(?i)(?:reset(?:s)?(?: at)?|retry after)[: ]+(\d{4}-\d\d-\d\dT[\d:.]+(?:Z|[+-]\d\d:\d\d))");
         var sessionId=Regex.Match(tail,@"(?i)session(?: id)?[: ]+(\d{8}_\d+)\b");
-        store.Save(Outcome(id),Data.Object(new {id,code,quota,reset=reset.Groups[1].Value,session=sessionId.Groups[1].Value,ended=Iso(store.Now)}));
-        return code;
+        return Data.Object(new {id,code,quota,reset=reset.Groups[1].Value,session=sessionId.Groups[1].Value,ended=Iso(now)});
     }
 }
 
@@ -90,6 +100,10 @@ public sealed partial class BatchRunner
         return movie;
     }
 
+    bool Claimed(int n,JsonObject session) =>
+        store.Load(new BatchStory(store,n).Marker)?.S("attempt")==session.S("id") ||
+        Existing(new BatchHands(store,n).Outcome(session.S("id")))!=null;
+
     void Reconcile(JsonObject batch)
     {
         foreach (var (part,value) in batch.O("episodes"))
@@ -97,7 +111,7 @@ public sealed partial class BatchRunner
             int n=int.Parse(part);
             var mine=value.Obj();
             if (store.Held("produce"+part)) continue;
-            if (mine.A("sessions").LastOrDefault() is JsonObject session && session["ended"]==null)
+            if (mine.A("sessions").LastOrDefault() is JsonObject session && session["ended"]==null && Claimed(n,session))
                 SettlePrimary(batch,n,-1);
             if (mine["finished"]==null || BatchFilm.Master(store.Context,n)!=null) continue;
             try
@@ -116,7 +130,14 @@ public sealed partial class BatchRunner
         var sessions=(mine["sessions"]??=new JsonArray()).Arr();
         double end=Math.Min(batch.N("deadline"),mine.N("until",batch.N("deadline")));
         void Hold(string reason) => mine["stopped"]=reason;
-        if (Clock>=end || sessions.Count>=budget.I("film_calls") || batch.I("calls",1)>=budget.I("batch_calls") ||
+        var pending=sessions.LastOrDefault() as JsonObject;
+        if (pending?["ended"]!=null) pending=null;
+        if (pending!=null && Claimed(n,pending))
+        {
+            if (!store.Held($"produce{n}")) SettlePrimary(batch,n,-1);
+            return null;
+        }
+        if (Clock>=end || pending==null && (sessions.Count>=budget.I("film_calls") || batch.I("calls",1)>=budget.I("batch_calls")) ||
             mine.I("failures")>=Math.Min(budget.I("tries"),limits.I("tries")))
         {
             Hold("Budget reached. "+mine.S("issue"));
@@ -132,43 +153,46 @@ public sealed partial class BatchRunner
         {
             if (PageChanged(name,n,mine)) throw new Failure($"Restore the checked direction page for Part {n}.");
             Locked(n,mine);
-            if (sessions.LastOrDefault() is JsonObject prior && prior["ended"]==null)
-            {
-                SettlePrimary(batch,n,-1);
-                return null;
-            }
             BatchReference.Current(batch,plans,store.Context.Home);
         }
         catch (Failure e) { Hold(e.Message); return null; }
         mine["until"]??=Math.Min(end,Clock+3600*Math.Min(limits.N("film_hours"),budget.N("hours")));
-        string id=$"primary-{n}-{Guid.NewGuid():N}";
-        sessions.Add(Data.Object(new {id,role=mine.S("revision")=="" ? "primary" : "revision",started=Iso(store.Now),
-            until=mine.N("until"),direction=mine.S("page_sha"),plan=batch.S("plan_sha")}));
-        batch["calls"]=batch.I("calls",1)+1;
+        string id=pending?.S("id") ?? $"primary-{n}-{Guid.NewGuid():N}";
+        if (pending==null)
+        {
+            sessions.Add(Data.Object(new {id,role=mine.S("revision")=="" ? "primary" : "revision",started=Iso(store.Now),
+                until=mine.N("until"),direction=mine.S("page_sha"),plan=batch.S("plan_sha")}));
+            batch["calls"]=batch.I("calls",1)+1;
+        }
+        else
+        {
+            if (pending.I("redeliveries")>=2) { Hold("Worker could not take its scheduled attempt."); return null; }
+            pending["redeliveries"]=pending.I("redeliveries")+1;
+        }
         plans.Save(batch);
         Note(name,$"Part {n}: primary session {id}");
-        return new("primary",Now,services.Detached(["produce",n.ToString(),"primary",name],plans.Home(name,id+".log")));
+        return new("primary",Now,services.Detached(["produce",n.ToString(),"primary",name+"/"+id],plans.Home(name,id+".log")));
     }
 
     void SettlePrimary(JsonObject batch,int n,int code)
     {
         var mine=batch.O("episodes").O(n.ToString());
         var session=mine.A("sessions").Last().Obj();
-        if (session["ended"]!=null) return;
+        if (session["ended"]!=null || store.Held("produce"+n)) return;
+        if (!Claimed(n,session))
+        {
+            mine["wait_until"]=Now+1;
+            return;
+        }
         var result=store.Load(new BatchHands(store,n).Outcome(session.S("id"))) ?? [];
         session["ended"]=result.S("ended",Iso(store.Now));
         session["session"]=result.S("session");
-        session["code"]=result.I("code",code);
+        code=result.I("code",code);
+        session["code"]=code;
         if (result.B("quota"))
         {
             session["failure"]="quota";
-            double resume=Clock+Math.Max(60,limits.N("pause_minutes")*60);
-            if (result.S("reset")!="")
-            {
-                try { resume=Math.Max(Clock+1,When(result.S("reset")).ToUnixTimeSeconds()); }
-                catch (Failure) { session["reset_unknown"]=true; }
-            }
-            batch["pause"]=Math.Max(batch.N("pause"),resume);
+            new BatchTen(store).Pause(batch,result);
             return;
         }
         try

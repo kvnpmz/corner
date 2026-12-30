@@ -47,7 +47,9 @@ public sealed partial class BatchRunner(BatchStore store)
         string real=store.Context.PathTo(Path.GetFullPath(path,store.Root));
         if (real!=master && real!=candidate || Existing(real)==null) return null;
         string sha=movie.S("sha256");
-        if (sha=="") sha=Files.Sha(real);
+        string actual=Files.Sha(real);
+        if (sha!="" && sha!=actual) return null;
+        sha=actual;
         return Data.Object(new { movie=path,sha256=sha,seconds=Rounded(media["duration"]?.Num() ?? 0,2) });
     }
 
@@ -157,14 +159,23 @@ public sealed partial class BatchRunner(BatchStore store)
         using var guard=store.TryLock(plans.Home(name,".running"));
         if (guard==null) return false;
         var batch=plans.Load(name) ?? throw new Failure($"There is no batch {name}.");
-        if (batch.S("state")!="started") throw new Failure($"Run gia batch run {name} first.");
+        bool planning=batch.S("state")=="planning" && batch.S("contract")==BatchTen.Contract && batch.I("supervisors")>0;
+        if (!planning && batch.S("state")!="started") throw new Failure($"Run gia batch run {name} first.");
         if (limits.I("films_at_once")<1 || limits.I("tries")<1) throw Failure.Usage("Give positive batch limits.");
         string pid=store.Write(plans.Home(name,"runner.pid"),Environment.ProcessId+"\n");
-        var episodes=batch.O("episodes").ToDictionary(k=>int.Parse(k.Key),k=>k.Value.Obj());
         Dictionary<int,Job> jobs=[];
         var stopPath=StopFile(name);
         try
         {
+            if (planning)
+            {
+                var ready=new BatchTen(store).Commission(batch,()=>Existing(stopPath)!=null);
+                if (ready==null) return true;
+                batch=ready;
+                batch["state"]="started";
+                plans.Save(batch);
+            }
+            var episodes=batch.O("episodes").ToDictionary(k=>int.Parse(k.Key),k=>k.Value.Obj());
             bool ten=batch.S("contract")==BatchTen.Contract;
             if (ten)
             {
@@ -197,11 +208,12 @@ public sealed partial class BatchRunner(BatchStore store)
                     }
                 var waiting=episodes.Where(k=>!jobs.ContainsKey(k.Key)).Select(k=>(Part:k.Key,Step:Stage(k.Key,k.Value)))
                     .Where(k=>k.Step!=null).OrderBy(k=>Array.IndexOf(Priority,k.Step)).ThenBy(k=>k.Part).ToArray();
+                var survivors=ten ? waiting.Where(k=>store.Held("produce"+k.Part)).Select(k=>k.Part).ToHashSet() : [];
                 if (stop=="")
                     foreach (var (n,step) in waiting)
                     {
                         var mine=episodes[n];
-                        if (jobs.Count>=slots || mine.N("wait_until")>Now) continue;
+                        if (jobs.Count+survivors.Count>=slots || survivors.Contains(n) || mine.N("wait_until")>Now) continue;
                         if (ten)
                         {
                             if (Launch(batch,n,mine) is Job next) jobs[n]=next;

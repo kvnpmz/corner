@@ -111,7 +111,7 @@ public sealed class BatchLedger(BatchStore store)
         var previous=plans.Everything().LastOrDefault(x=>x.S("contract")==BatchTen.Contract && x.S("state")=="finished" &&
             string.CompareOrdinal(x.S("prepared"),batch.S("prepared"))<0 && x.O("episodes").All(e=>e.Value!["finished"]!=null));
         var record=Data.Object(new {name,parts,released,state=batch.S("state"),previous=previous?.S("name"),reference="57-66",
-            started=batch.S("prepared"),supervisors=batch.I("supervisors"),producer=batch["producer"],sessions,
+            started=batch.S("prepared"),supervisors=batch.I("supervisors"),producer=batch["producer"],previous_plans=batch.A("previous_plans"),sessions,
             retries=sessions.Length-rows.Count(m=>m.A("sessions").Count!=0)-rows.Sum(m=>m.O("revisions").Count),
             owner_notes=rows.Sum(m=>m.O("revisions").Count),issues=rows.Select(m=>m.S("stopped")).Where(s=>s!=""),
             seconds_in_sessions=sessions.Where(s=>s["ended"]!=null).Sum(s=>(BatchStore.When(s.S("ended"))-BatchStore.When(s.S("started"))).TotalSeconds),

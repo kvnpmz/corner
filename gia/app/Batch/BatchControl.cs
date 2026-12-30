@@ -52,20 +52,23 @@ public sealed partial class BatchRunner
         if (!BatchServices.Available(services.Chat.Program(store.Context)))
             throw new Failure("Films can only be made where goose is available.");
         string state=batch.S("state");
-        if (state=="planning") throw new Failure($"The plan of batch {name} has not been checked. Run gia batch check {name} first.");
+        bool preparing=state=="planning" && batch.S("contract")==BatchTen.Contract;
+        if (!preparing && state=="planning") throw new Failure($"The plan of batch {name} has not been checked. Run gia batch check {name} first.");
         var episodes=batch.O("episodes").ToDictionary(k=>int.Parse(k.Key),k=>k.Value.Obj());
         bool ten=batch.S("contract")==BatchTen.Contract;
+        if (plans.Everything().Any(b=>b.S("name")!=name && (ten || b.S("contract")==BatchTen.Contract) &&
+            (Running(b.S("name")) || b.O("episodes").Any(k=>store.Held("produce"+k.Key)))))
+            throw new Failure("Another supervisor has the film slots.");
         if (ten)
         {
             Repository.RequireSharedBaseline(store.Context);
-            if (Files.Sha(plans.Home(name,BatchPlans.Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
-            if (plans.Everything().Any(b=>b.S("name")!=name && Running(b.S("name")))) throw new Failure("Another supervisor has the film slots.");
-            Reconcile(batch);
-            if (state=="finished" && episodes.Values.All(m=>m["finished"]!=null)) return false;
+            if (!preparing && Files.Sha(plans.Home(name,BatchPlans.Plan))!=batch.S("plan_sha")) throw new Failure("The checked plan changed.");
+            if (!preparing) Reconcile(batch);
+            if (state=="finished" && episodes.Values.All(m=>m["finished"]!=null)) { plans.Save(batch); return false; }
             batch["supervisors"]=batch.I("supervisors")+1;
         }
         if (!ten && state=="finished" && !episodes.Values.Any(m=>m.S("stopped")!="")) return false;
-        if (state=="planned")
+        if (preparing || state=="planned")
         {
             plans.Claim(episodes.Keys.ToArray(),name);
             foreach (var (n,mine) in episodes)
@@ -76,7 +79,7 @@ public sealed partial class BatchRunner
             if (!doctor.B("ok",doctor.I("exit")==0) || doctor.I("exit")!=0)
                 throw new Failure("GIA is not ready to make films. Run gia doctor and ask for a repair first.");
             batch["guides"]=plans.Guides();
-            batch["began"]=Iso(store.Now);
+            batch["began"]??=Iso(store.Now);
         }
         else if (state is not ("started" or "finished")) throw new Failure("Only a checked plan can start.");
         foreach (var mine in episodes.Values)
@@ -89,7 +92,7 @@ public sealed partial class BatchRunner
             mine["earlier"]=Data.Array(mine.A("earlier").Concat(mine.A("tries")));
             foreach (string key in new[]{"tries","stopped","wait_until","quick_since"}) mine.Remove(key);
         }
-        batch["state"]="started";
+        if (!preparing) batch["state"]="started";
         batch.Remove("guides_after");
         if (Existing(stop)!=null) File.Delete(stop);
         plans.Save(batch);
