@@ -170,16 +170,16 @@ function mix.design(s)
     for i,hz in ipairs{784,1046.5,1318.5} do beep(one+b.TAPS[4]+14+(i-1)*2,hz,-33,i==3 and .22 or .10) end
 
     local bolt = at("moment.bolt")
-    for i=0,4 do put(metal({{740,1,60},{1220,.6,75}},.09,.6),bolt-2+3*i,-41+.6*i,-.2) end
+    for i=0,2 do put(metal({{740,1,60},{1220,.6,75}},.09,.6),bolt+9+2*i,-39+.6*i,-.2) end
     do
         local t = a.clock(.34)
         local p = T*a.cumsum(a.interp(t,{0,.34},{92,44}))/a.rate
         local thud = a.sin(p)*a.exp(-13*t)+.35*a.air(random,#t,90,900)*a.exp(-30*t)
         local lock = metal({{147,1,13},{236,.8,16},{381,.6,22},{602,.4,30}},.5,.4)
-        put(thud,bolt+10,-30,-.2)
-        put(lock,bolt+10,-32,-.2)
+        put(thud,bolt+13,-30,-.2)
+        put(lock,bolt+13,-32,-.2)
         local swing = a.clock(1.05)
-        put(a.air(random,#swing,55,190)*a.sin(math.pi*swing/1.05)^1.2,bolt+11,-37,-.22,.02)
+        put(a.air(random,#swing,55,190)*a.sin(math.pi*swing/1.05)^1.2,bolt+14,-37,-.22,.02)
         local close = a.clock(.45)
         local shutting = at("moment.lock",-15)
         put(a.air(random,#close,55,210)*(close/.45),shutting,-31,-.2,.02)

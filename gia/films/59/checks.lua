@@ -321,6 +321,16 @@ function checks.test_coupe(play)
     end
     assert(back<=out,"it comes back faster than it left")
     assert(abs(front.travel(play.N-1))<.02,"it stops at the door before the end")
+    local brake,fling,reverse = b.at("moment.brake"),b.at("moment.fling"),b.at("moment.back")
+    assert(front.travel(brake)>.85*front.FAR and brake<fling and fling<reverse,"brake, glasses, then reverse")
+    local stop = front.lights(brake)
+    local _,white = front.lights(reverse)
+    assert(stop==1 and white==1,"the tail lights tell the story")
+    for _,v in ipairs{{-8,"on"},{-4,"hand"},{2,"air"}} do
+        local f = fling+v[1]
+        local _,_,state = front.glasses(play.pose("M",f),f)
+        assert(play.shot(f).id=="fling" and state==v[2],"show the glasses "..v[2])
+    end
     local still = 0
     for f=play.N-1,1,-1 do
         if abs(front.travel(f)-front.travel(f-1))>.004 then break end
@@ -391,6 +401,8 @@ function checks.check_stems(events,s)
     local bang = b.at("moment.bang")
     assert(s.max(s.abs(s.slice(foley,bang*1600,(bang+2)*1600)))>4*s.max(s.abs(s.slice(foley,(bang-3)*1600,(bang-1)*1600))),
         "the shot belongs on its flash")
+    local punchline = b.at("line.knew.end")
+    assert(s.max(s.abs(s.slice(foley,(punchline-8)*1600,punchline*1600)))<.001,"keep the bolt off the end of try it")
     local mop = b.at("moment.mop")
     assert(s.db(s.slice(foley,mop*1600,(mop+8)*1600))>-34,"the mop is too quiet")
     local brake = b.at("moment.brake")

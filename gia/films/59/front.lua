@@ -126,7 +126,7 @@ function front.glasses(p,f)
         return mix(p.H,free,u)+R*vec(.02,.03,.13)*sin(pi*u),slerp(p.R.head,turn,u),"hand"
     end
     local u = t/14
-    return free+R*vec(.70*u,.22*u-.06*u*u,.66*u),turn*rz(24*t)*rx(10*t),"air"
+    return free+R*vec(.70*u,.47*u-.18*u*u,.66*u),turn*rz(24*t)*rx(10*t),"air"
 end
 
 function front.moving(m,f)
