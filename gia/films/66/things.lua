@@ -25,7 +25,13 @@ end
 function v.pen(m,pen,click)
     local r=pen and .011 or .007
     local n=pen and 14 or 6
-    m:lathe(O,{{.001,0},{.002,.002},{.021,r},{.024,r},{.024,0}},pen and "edb75e" or "eebf80","grain",n,.25)
+    if pen then
+        m:lathe(O,{{.003,.0021},{.007,.0043},{.014,.006},{.016,.0097},{.022,r}},"e2b961","metal",14,.47)
+        m:tube({{0,.010,0},{0,.012,0}},.0058,"fff0b9","metal",14)
+        m:tube({{0,.015,0},{0,.019,0}},.0098,"842020","grain",14)
+    else
+        m:lathe(O,{{.001,0},{.002,.002},{.021,r},{.024,r},{.024,0}},"eebf80","grain",n,.25)
+    end
     m:lathe(O,{{.021,r},{.158,r},{.16,0}},pen and "d91f20" or "fcae15","grain",n,.5)
     m:tube({O,{0,.008,0}},{.0014,.0034},pen and "2f1a17" or "393235","grain")
     if pen then

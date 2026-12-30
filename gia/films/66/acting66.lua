@@ -23,7 +23,7 @@ function b.base(k,f)
         {890,22,6,22,19,.19,-3,7},{909,24,-17,20,11,.63,4,1},{938,26,-18,21,8,.43,3,1},
         {959,22,8,10,-18,.13,0,7},{999,16,15,7,-14,-.23,0,8},{1046,19,12,10,-11,-.3,-2,7},
         {1062,22,-5,22,14,-.32,-2,5},{1091,26,-1,24,1,-.28,1,1},{1134,26,-1,24,0,-.2,1,1},
-        {1139,25,2,3,-23,-.16,1,1},{1156,9,21,0,-18,-.09,0,8},{1194,9,21,0,-18,-.11,-1,7},
+        {1137,24,2,3,-23,-.16,1,1},{1146,9,21,0,-18,-.09,0,8},{1194,9,21,0,-18,-.11,-1,7},
         {1205,18,11,20,7,-.13,-1,5},{1223,23,-1,22,1,.23,-4,1},{1268,26,0,24,0,.02,-3,1},
         {1300,20,0,14,0,.1,1,0},{1530,16,16,8,-12,.09,1,8},{1566,12,3,21,1,-.09,0,3},
         {1584,10,7,8,-18,.19,-3,9},{1600,5,20,6,-18,.07,-2,10}})
@@ -32,7 +32,7 @@ function b.base(k,f)
     end
     return look(f,{
         {0,-22,1,-21,-2,0,0,1},{72,-24,2,-21,-1,0,-2,1},{125,-21,-3,-20,3,.16,-1,0},
-        {171,-23,0,-22,0,-.07,1,1},{210,-23,1,-24,0,.04,-1,1},{279,-24,0,-24,1,.09,-1,2},
+        {171,-23,0,-22,0,-.07,1,1},{210,-23,1,-24,0,.04,-1,1},{269,-24,0,-24,1,.09,-1,2},
         {301,-23,2,-7,-20,.03,-1,2},{324,-10,15,-4,-14,.02,4,4},{348,-8,14,-5,-14,0,4,4},
         {357,-22,0,-20,0,.08,0,1},{395,-23,0,-22,0,.01,0,1},{502,-23,0,-22,0,.01,0,1},
         {535,-24,-2,-23,0,0,-2,1},{570,-24,-1,-23,1,0,0,2},{603,-23,1,-20,1,.09,2,0},
@@ -78,7 +78,8 @@ function b.pose(k,f)
         local s=k=="G" and 1 or -1
         local o,r=b.lap(f)
         local side=k=="G" and "L" or "R"
-        arms[side]=d.touching(side,o+r*vec(-s*.109,.168,.005),{s*.5,-1,-.3},{-s*.3,-.4,1},{0,-1,-.1},"hold","pinch")
+        arms[side]=d.touching(side,o+r*vec(-s*.175,.171,.005),{s*.17,-1,-.5},{-s*.31,-.4,1},{0,-1,-.1},"pinch","pinch")
+        arms[s==1 and "R" or "L"]=d.thigh(p,-s,"rest",.17,.118,.25,.12)
     elseif k=="G" then
         if f<756 then
             local o,r=b.beer(f)
@@ -86,12 +87,12 @@ function b.pose(k,f)
         end
         if f<272 then
             local o,r=b.card(f)
-            local arm=d.touching("R",o+r*vec(-.086,-.05,-.006),{-.7,-1,0},r*vec(.33,1,.08),r*vec(.4,-.07,1),"pinch","pinch")
+            local arm=d.touching("R",o+r*vec(-.091,-.055,.008),{-.7,-1,0},r*vec(.33,1,.08),r*vec(.4,-.07,1),"pinch","pinch")
             arms.R=d.blend(arm,{ease(f,256,272),d.hang(p,-1)})
         end
     else
         if f<515 then
-            local read=ease(f,285,326)-ease(f,355,376)
+            local read=ease(f,283,318)-ease(f,355,376)
             local pos=mix({.18,1.13,.36},{.356,1.376,.356},read)
             local reach=d.spec(pos,{-1,-1,0},{1,.21,0},{0,-.5,-1},"loose")
             arms.R=d.blend(d.hang(p,-1),{read,reach})
@@ -99,9 +100,24 @@ function b.pose(k,f)
     end
     return d.repose(p,arms)
 end
+function b.details(k,m,p)
+    if k~="M" then return end
+    local f=p.frame
+    if f>=1287 and f<1434 then return end
+    local w=p.P["wrist.R"]
+    local arm=norm(w-p.P["lowerarm01.R"])
+    local screen=norm(Z-arm*dot(Z,arm))
+    local r=columns(arm,cross(screen,arm),screen)
+    m:at(w-.049*arm,r,function() v.watch(m,f) end)
+end
 function b.props(m,f)
     if f>=1566 then
-        for _,x in ipairs{-.527,.527} do m:at({x,.001,.187},v.bottle) end
+        for _,s in ipairs{-1,1} do
+            m:box({s*.351,.14,-.535},{.7,.281,.733},s==1 and "8c563d" or "676e86",s==1 and "elm" or "plaster")
+            m:box({s*.351,.298,-.535},{.703,.035,.756},s==1 and "b97849" or "8a95a8",s==1 and "elm" or "plaster")
+        end
+        m:box({0,.15,-.152},{.054,.31,.011},"ca9a5b","metal")
+        for _,x in ipairs{-.548,.548} do m:at({x,.001,.187},v.bottle) end
         local o,r=b.lap(f)
         m:at(o,r,function() v.page(m,false,false) end)
         return

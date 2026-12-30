@@ -42,7 +42,7 @@ function mix.design(s)
     effect("paper",171,-41,.35,-.13)
     effect("paper",246,-36,.32,-.21)
     effect("cloth",304,-39,.44,.16)
-    lay(s.shoe(r,"M",114),369,-33,.12)
+    lay(s.shoe(r,"M",114),361,-33,.12)
     effect("cloth",373,-40,.37,.25)
     slam(387)
     for _,f in ipairs{421,430} do

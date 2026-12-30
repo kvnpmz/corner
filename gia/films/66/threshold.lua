@@ -1,6 +1,9 @@
 local d=require("house.drawing")
 local t={}
 function t.floor(m)
+    m:box({-1,1,-1},{2.02,2,.18},"3c5368","elm")
+    m:box({-1,.09,-.87},{2.02,.18,.127},"263e51","elm")
+    m:box({-1,.17,-.81},{2.02,.019,.039},"ae7940","metal")
     for i=1,7 do
         for j=-7,6 do
             local z=(j+.5)*.206
@@ -84,7 +87,7 @@ local function leg(m,g,lift)
 end
 --- At 6 the sole must retreat. The alarm starts on the next crossing only.
 function t.foot(f)
-    local step=1-ease(f,357,369)+ease(f,724,739)-ease(f,742,753)
+    local step=1-ease(f,348,361)+ease(f,724,739)-ease(f,742,753)
     local lift=sin(pi*step)
     return vec(.275-.242*step,.042*lift+.006*step,.12+.027*step),ry(-87+5*step)*rx(7*lift)
 end
@@ -101,17 +104,17 @@ function t.draw(m,f)
     local turn=ease(f,987,1010)
     local offer=ease(f,1436,1465)
     local a,r=t.foot(f)
-    local b=vec(-.364+.333*offer,.094*sin(offer*pi*.73),-.018+.069*offer)
+    local b=vec(-.364+.333*offer,.109*sin(offer*pi*.67),-.018+.069*offer)
     local pov=f>=1120 and f<1287
     local give=f>=1434 and f<1566
-    if pov then b=vec(-.321,0,-.093) end
+    if pov then b=vec(-.277,0,-.118) end
     m:at(a,r,function() leg(m,false,rise) end)
     m:at({.476,0,-.17},ry(-78),function() leg(m,false,0) end)
     m:at(b,ry(81)*rx(-12*offer),function() leg(m,true,bare) end)
-    m:at(pov and {-.365,0,.206} or {-.498,0,.279},ry(64),function() leg(m,true,0) end)
+    m:at(pov and {-.357,0,.207} or {-.498,0,.279},ry(64),function() leg(m,true,0) end)
     if rise>.32 then
         local o=a+vec(0,.224,0)
-        m:at(o,ry(-180+180*turn-(pov and 39 or give and 21 or 0))*rx(pov and -31 or -3),monitor)
+        m:at(o,ry(-180+180*turn-(pov and 26 or give and 21 or 0))*rx(pov and -31 or -3),monitor)
     end
     if f>763 and f<827 then grip(m,"G",a,rise,1-ease(f,763,779)+ease(f,807,827)) end
     if f>970 and f<1028 then

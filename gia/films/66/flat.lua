@@ -61,7 +61,7 @@ function flat.build(m)
     m:box({-.83,1.014,.036},{.367,.043,.635},"495464","plaster")
 end
 function flat.door(m,f)
-    local close=ease(f,370,387)-ease(f,466,477)
+    local close=ease(f,375,387)-ease(f,466,477)
     m:at({0,0,-.65},ry(-90*close),function()
         m:at({.63,0,0},function()
             m:part("apartment",flat.panels)

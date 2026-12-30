@@ -5,9 +5,9 @@ local promise={}
 function promise.positions(f)
     local put=ease(f,1600,1621)
     local take=ease(f,1629,1645)
-    local give=ease(f,1651,1667)
+    local give=ease(f,1653,1668)
     local write=ease(f,1679,1696)
-    local angle=-41-20*give+39*write
+    local angle=-41-15*give+34*write
     local R=rz(angle)*rx(31+11*write)
     local tip=vec(-.083+.052*put,.137-.040*put,.09-.082*put)
     local hold=tip+R*vec(0,.048,0)
@@ -36,8 +36,11 @@ end
 function promise.final(m,f)
     v.page(m,true,false)
     local k=ease(f,1696,1703)
-    local lift=ease(f,1703,1712)
-    local at=vec(.028+.002*k+.058*lift,.093-.0035*k+.029*lift,.0006+.083*lift)
+    local lift=ease(f,1703,1710)
+    local at=vec(.0247+.0026*k+.079*lift,.0859-.004*k+.032*lift,.00055+.063*lift)
+    if k<.93 then
+        m:box({.02685,.0819+.0019*(1-k),.00042},{.00296,.0041*(1-k),.00012},"fff4d5","grain",2,-1)
+    end
     m:at(at,rz(-23-32*lift)*rx(47),function() v.pen(m,true) end)
 end
 return promise
