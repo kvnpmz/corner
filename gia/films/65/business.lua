@@ -58,12 +58,12 @@ end
 
 function x.marv(p,f)
     if f<1450 then return p end
-    local draw=ease(f,1455,1465)
+    local draw=ease(f,1456,1466)
     local sweep=ease(f,1466,1490)
     local finish=ease(f,1508,1548)
-    local w=p.S+p.C*mix(vec(-.233,-.453,.074),vec(-.276+.283*sweep,.014,.51),draw)
-    w=mix(w,p.S+p.C*{-.22,.016,.259},finish)
-    local a=d.spec(w,p.C*{-.54,-1,-.31},p.C*{.42,.146,1},p.C*{1,.04,-.48},"cup")
+    local w=p.S+p.C*mix(vec(-.336,-.499,.153),vec(-.303+.255*sweep,.014,.51),draw)
+    w=mix(w,p.S+p.C*{-.255,.016,.259},finish)
+    local a=d.spec(w,p.C*{-.54,-1,-.31},p.C*{.86,.23,.32},p.C*{.27,.09,-1},"cup")
     local feet
     if f>=1521 and f<1551 then
         local u=ease(f,1528,1538)-ease(f,1540,1551)
@@ -75,9 +75,9 @@ end
 function x.show(m,p,f)
     o.lot(m,p)
     if f>=1035 and f<1475 then o.dots(m,p,(f-1038)*.29,ease(f,1464,1475)) end
-    if f>=1455 then
+    if f>=1458 then
         local palm=d.grip(p,"R")
-        m:at(palm+p.C*vec(-.012,.012,-.011),rz(-9*(1-ease(f,1456,1465))+4*sin(.09*f)*(1-ease(f,1510,1548))),o.bottle)
+        m:at(palm+p.C*vec(-.008,-.008,-.045),rz(-9*(1-ease(f,1456,1465))+4*sin(.09*f)*(1-ease(f,1510,1548))),o.bottle)
     end
 end
 
