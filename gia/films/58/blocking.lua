@@ -215,10 +215,11 @@ function b.marv(f)
         -- Only his left hand is in the picture. It takes the folder by its edge and keeps going.
         local o,R = b.folder(f)
         local t = f-at("shot.bag.start")
-        local take = d.touching("L",o+R*vec(.104,.004,-.040),{.9,-.2,-.6},{-.75,-.42,.50},{-.20,-.92,-.30},"pinch","pinch")
-        local wait = d.spec({.34,1.24,.34},{.9,-.6,-.5},{-.6,-.5,.6},{-.2,-1,-.2},"loose")
-        p.miss = {}
-        return d.repose(p,{L=d.blend(wait,{ease(t,3,12),take,{0,.05,0}}),R=d.hang(p,-1)})
+        local take = d.touching("L",o+R*vec(.100,.002,-.030),{.9,-.3,-.5},{-.72,-.46,.52},{-.30,-.90,-.25},"pinch","pinch")
+        local wait = d.spec({.40,1.27,.40},{.9,-.6,-.5},{-.6,-.5,.6},{-.2,-1,-.2},"loose")
+        d.repose(p,{L=d.blend(wait,{ease(t,1,b.TAKE),take,{0,.05,0}}),R=d.hang(p,-1)})
+        p.miss = {L=length(p.P["wrist.L"]-take.wrist)}
+        return p
     end
     local h = b.hold(f)
     local _,his = b.clasp(h.J,h.h,h.face,h.to,h)
@@ -406,10 +407,13 @@ end
 
 ------------------------------------------------------------------ what was in the bag
 
+--- His fingers close on the folder this many frames into the shot.
+b.TAKE = 12
+
 --- The folder waits on top of Gail, then goes over to Gus.
 function b.folder(f)
     local t = f-at("shot.bag.start")
-    local go1 = ease(t,13,27)
+    local go1 = ease(t,b.TAKE+1,b.TAKE+15)
     local at0 = vec(.004,1.140,.655)
     return at0+vec(-.44,.075,-.13)*go1+vec(0,.050,0)*sin(pi*go1),ry(-5-22*go1)*rz(9*sin(pi*go1))
 end
@@ -510,6 +514,7 @@ function b.base(k,f)
         return {by=-34*lean,bz=8*lean,x=-.02*lean}
     end
     if shot(f)=="screen" and k=="G" then return {z=.42,bx=12} end
+    if shot(f)=="bag" and k=="M" then return {x=-.10,z=.13,bx=17,by=-16} end
 end
 
 ------------------------------------------------------------------ the belt

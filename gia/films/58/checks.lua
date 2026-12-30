@@ -111,6 +111,15 @@ function checks.test_promise(play)
     return "PASS the promise comes twice, word for word, and the rhyme is last"
 end
 
+--- His fingers are on the folder from the moment it moves until it has left the picture.
+function checks.test_folder(play)
+    local first,last = at("shot.bag.start")+b.TAKE,at("shot.bag.start")+b.TAKE+10
+    local worst = 0
+    for f=first,last do worst = math.max(worst,play.pose("M",f).miss.L) end
+    assert(worst<.012,string.format("his hand is %.0f mm from the folder",worst*1000))
+    return string.format("PASS he carries the folder for %d frames, worst reach %.1f mm",last-first,worst*1000)
+end
+
 --- Both lean away and the chain between them is all that is left.
 function checks.test_apart(play)
     local f = at("shot.kerb.start")+30

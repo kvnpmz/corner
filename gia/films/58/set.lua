@@ -116,7 +116,7 @@ function set.moving(m,f)
         for _,side in ipairs{"L","R"} do
             m:hands("G",gus,side)
             local el,w = gus.P["lowerarm01."..side],gus.P["wrist."..side]
-            m:tube({mix(el,w,-.35),el,mix(el,w,.45),mix(el,w,.74),mix(el,w,.80)},{.056,.054,.047,.042,.039},"e9e6e0","cloth",18,.9,0,{2,4})
+            prop.sleeve(m,el,w,side=="L" and 1.03 or .92)
         end
     end
     if shot.id=="bag" then

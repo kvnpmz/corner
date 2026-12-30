@@ -27,6 +27,13 @@ function prop.maps(maps)
         p:line({x,y,x+l,y+random:uniform(-3,3)},random:choice{"ececec","fafafa","efefef"},math.floor(random:uniform(3,9)))
     end
     maps.lacquer = p:grain(26,.015)
+    -- The soft streaks of Gus's shirt, for the sleeves we see up close.
+    p = d.page(256,256,"e4e0df")
+    for i=1,150 do
+        local x,y,l = random:uniform(-60,256),random:uniform(0,256),random:uniform(60,190)
+        p:line({x,y,x+l,y+random:uniform(-2,2)},random:choice{"d3cecd","f1eeec","dad5d4"},math.floor(random:uniform(2,6)))
+    end
+    maps.sleeve = p:grain(27,.02)
     -- The badge in its wallet.
     p = d.page(360,240,"f3e6c4")
     p:rectangle({8,8,351,231},nil,"22333b",6)
@@ -98,6 +105,14 @@ function prop.badge(m)
         local a = 2*pi*i/10
         m:ball({.034*sin(a),.010,-.042+.034*cos(a)},.0055,"e8b040","metal",6,.6,prop.STEEL)
     end
+end
+
+--- Gus's sleeve from his elbow to `stop` along the forearm, with its hem and the white cuff under it.
+function prop.sleeve(m,el,w,stop)
+    local function on(u) return mix(el,w,u) end
+    m:tube({on(-.35),el,on(.45),on(stop-.14),on(stop-.05)},{.055,.053,.047,.0435,.0420},"bdb7b8","sleeve",20,.9,0,{2,3})
+    m:tube({on(stop-.135),on(stop-.120),on(stop-.045),on(stop-.030)},{.0432,.0455,.0445,.0410},"a9a3a6","sleeve",20,.8,0,{2,.6})
+    m:tube({on(stop-.07),on(stop)},{.0390,.0375},"f3efe9","cloth",20,.8,0,{5,1})
 end
 
 --- One cuff round a wrist. The wrist runs along Y through the origin. `open` lifts the jaw.
