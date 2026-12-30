@@ -38,13 +38,13 @@ local function drape(u,v,fall)
 end
 
 function l.bundle(m,f)
-    if f<1384 then return end
-    local reach=ease(f,1394,1400)
-    local fall=ease(f,1401,1420)
+    if f<1395 then return end
+    local reach=ease(f,1402,1408)
+    local fall=ease(f,1409,1428)
     local at,r
     if reach<1 then at,r=prop_at("white",f) end
-    local lift=keys(f,{{1394,0},{1395,.005},{1396,.046},{1397,.024},{1398,.019},{1399,.003},{1400,0}})
-    local tuck=.014*(ease(f,1396,1397)-ease(f,1397,1398))
+    local lift=keys(f,{{1402,0},{1403,.005},{1404,.046},{1405,.024},{1406,.019},{1407,.003},{1408,0}})
+    local tuck=.014*(ease(f,1404,1405)-ease(f,1405,1406))
     local function point(u,v)
         local x,y,z=drape(u,v,fall)
         if reach<1 then
@@ -62,7 +62,7 @@ function l.bundle(m,f)
 end
 
 local function settle(point,f)
-    local near=ease(f,1615,1621)-ease(f,1668,1677)
+    local near=ease(f,1620,1626)-ease(f,1673,1682)
     if near==0 then return point end
     local normal=rx(23)*vec(0,0,1)
     local ahead=dot(point-vec(.37,.879,.318),normal)
@@ -104,7 +104,7 @@ function l.wipe(m,f,at,r,grip)
         m:ball({.008,.012,-.012},{.028,.017,.022},milk,"cloth",14,.72)
         m:ball({.017,.01,.01},{.015,.013,.028},milk,"cloth",14,.72)
     end)
-    local press=ease(f,1682,1709)
+    local press=ease(f,1687,1714)
     local tuck,width=l.folds(f,at,r)
     local previous
     for k=0,11 do
@@ -118,7 +118,7 @@ function l.wipe(m,f,at,r,grip)
         end
         previous=point
     end
-    local angle=.014*sin(f*.16)-.068*sin(ease(f,1627,1654)*math.pi)
+    local angle=.014*sin(f*.16)-.068*sin(ease(f,1632,1659)*math.pi)
     weave(m,function(u,v)
         local start=tuck(u,math.pi*.6,0)
         local x=(width+.027*v)*u+angle*v*v

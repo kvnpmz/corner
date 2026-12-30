@@ -22,7 +22,7 @@ local set={
             local turn=t.twirl(f)
             m:at({0,-.035,0},ry(turn),function(m)
                 t.fork(m)
-                if f<583 or f>=628 and f<722 then
+                if f<383 or f>=428 and f<722 then
                     for j=0,3 do
                         local path={}
                         for i=0,17 do
@@ -37,10 +37,10 @@ local set={
         steel=o.revolver,fedora=p.hat,bolt=require("panelling").bolt
     },
     car=function(f)
-        if f>=1562 then return car.plan(f) end
+        if f>=1580 then return car.plan(f) end
     end,
     pose=function(key,f)
-        if f>=1562 and (key=="M" or key=="G") then
+        if f>=1580 and (key=="M" or key=="G") then
             local pose=car.pose(key,f)
             pose.rideFrame=f
             return pose
@@ -48,7 +48,7 @@ local set={
         return d.crew(key,f)
     end,
     moving=function(m,f)
-        if f>=1562 then car.moving(m,f) elseif f<1384 then linen.waiting(m) end
+        if f>=1580 then car.moving(m,f) elseif f<1395 then linen.waiting(m) end
     end
 }
 return set

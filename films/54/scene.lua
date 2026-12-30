@@ -1,18 +1,18 @@
 local cut=require("cut")
 local phone={at={0,-.086,0},box={.084,.172,.014}}
 local scene={
-    version=1,title="Clean History",["end"]="line.family.end+252",
-    moments={ping=600,click=1692,leave=1747,shut=1588,brass=1548},
+    version=1,title="Clean History",["end"]="line.family.end+254",
+    moments={ping=400,stop=733,brass=1566,shut=1593,click=1697,leave=1752},
     actors=ordered{
-        "M",{sit={-.326,-.075,6},idle="calm"},
+        "M",{sit={-.375,-.075,6},idle="calm"},
         "G",{stand={.305,.125,-6},idle="still"},
-        "B",{sit={0,3.095,180},idle="calm"},
+        "B",{sit={0,3.095,180},idle="calm",hands={L="table",R="lap"}},
         "H",{sit={-1.11,1.66,90},idle="still"},
         "S",{sit={1.11,1.18,-90},idle="still"},
         "D",{stand={-1.078,3.91,157},idle="still"}
     },
     marks={cheek={.213,1.757,.242},salute={.695,1.701,.146},host={.887,1.701,.215},receiving={.305,1.766,.125},plate={0,.803,2.495}},
-    manners={reader={eyes=4,lag=2,head=11,share=.57,free=0,body=.06,twist=6,dip=1}},
+    manners={reader={eyes=4,lag=2,head=11,share=.85,free=0,body=.06,twist=6,dip=1}},
     grips={
         read={shape="slab",wrist={.0063,-.146,.0477},fwd={-.24,.92,0},palm={.06,0,-1},flip={-1,1,1},elbow={.35,-1,.41},sink=.0045},
         readerleft={shape="slab",wrist={.034,-.141,.046},fwd={-.39,.92,0},palm={0,0,-1},flip={-1,1,1},elbow={.35,-1,.41},sink=.0045},
@@ -33,13 +33,13 @@ local scene={
         fork={at="lua",set="room",solid={at={0,-.035,0},box={.016,.18,.018}}}
     },
     cameras=cut.cameras(),shots=cut.shots(),actions=require("action"),
-    subtitles={invent={"When you read mine,","make something up."},locked={"He locked us in.","Says 1 of his goons is a fed."},toast={"1 man goons","and 1 man cleans."}}
+    subtitles={toast={"1 man goons","and 1 man cleans."}}
 }
 
 function scene.prop(name,f)
     if name=="fork" then
-        local lift,clink,drop=keys(f,{{0,0,0,0},{579,0,0,0},{591,1,0,0},{600,1,1,0},{605,1,.46,0},{613,1,0,0},{631,0,0,0},{714,0,0,0},{731,.55,0,0},{746,0,0,1}})
-        local spin=math.min(f,667)*.14
+        local lift,clink,drop=keys(f,{{0,0,0,0},{379,0,0,0},{391,1,0,0},{400,1,1,0},{405,1,.46,0},{413,1,0,0},{431,0,0,0},{714,0,0,0},{731,.55,0,0},{746,0,0,1}})
+        local spin=math.min(f,716)*.14
         local rest=vec(.088+.008*cos(spin),.923+.006*sin(spin),2.551+.006*sin(spin))
         local raised=mix(rest,vec(.103,1.026,2.481),lift)+vec(-.003,-.0296,-.011)*clink
         local dir=norm(mix(vec(-.47,-.8,-.37),vec(.11,-.69,-.72),lift))
@@ -51,29 +51,29 @@ end
 
 function scene.base(key,f)
     if key=="G" then
-        local whisper=ease(f,153,218)-ease(f,597,619)
-        local lower=ease(f,799,826)-ease(f,834,867)
-        local greeting=ease(f,1327,1346)-ease(f,1372,1397)
-        local first=pulse(f,1352,9)
-        local second=pulse(f,1373,9)
-        local space=ease(f,1380,1396)-ease(f,1404,1425)
-        local waist=ease(f,1375,1384)-ease(f,1402,1421)
-        local turn=-2*(1-ease(f,153,211))-ease(f,588,614)-4*ease(f,658,711)+5*ease(f,779,816)+11*ease(f,1403,1425)
-        return {hips=turn+16*waist-3*(ease(f,153,218)-ease(f,648,696))-4.5*lower,x=-.106*space,bz=5*space+16*whisper+7*lower-5*greeting,bx=-3*(ease(f,589,613)-ease(f,648,696))-3*whisper-2*lower+4*greeting-4*space,roll=-5*whisper+5*first-6*second}
+        local whisper=ease(f,116,136)-ease(f,390,408)
+        local lower=ease(f,872,888)-ease(f,920,936)
+        local greeting=ease(f,1346,1358)-ease(f,1380,1398)
+        local first=pulse(f,1360,9)
+        local second=pulse(f,1381,9)
+        local space=ease(f,1388,1404)-ease(f,1412,1433)
+        local waist=ease(f,1383,1392)-ease(f,1410,1429)
+        local turn=-2*(1-ease(f,116,138))+11*ease(f,1411,1433)
+        return {hips=turn+16*waist-3*whisper-4.5*lower,x=-.106*space,bz=5*space+16*whisper+7*lower-5*greeting,bx=-3*whisper-2*lower+4*greeting-4*space,roll=-5*whisper+5*first-6*second}
     elseif key=="M" then
-        local complaint=ease(f,1118,1169)-ease(f,1207,1290)
-        local ask=ease(f,222,255)-ease(f,578,617)
-        local change=ease(f,815,836)-ease(f,841,874)
-        return {bz=-12*complaint-5*ask-9*change,bx=-1*complaint-2*change}
+        local complaint=ease(f,357,368)-ease(f,386,404)
+        local change=ease(f,826,847)-ease(f,852,885)
+        local places=ease(f,1262,1284)-ease(f,1291,1314)
+        return {bz=-8*complaint-9*change-14*places,bx=-1*complaint-2*change}
     elseif key=="D" then
-        return {bx=10*ease(f,1537,1545)}
+        return {bx=10*ease(f,1550,1562)}
     elseif key=="B" then
-        local kiss=pulse(f,1353,11)+pulse(f,1372,11)
-        local near=ease(f,1333,1346)-ease(f,1373,1388)
-        local bundle=ease(f,1378,1393)-ease(f,1400,1418)
-        local lift=ease(f,1385,1393)-ease(f,1394,1398)
-        local side=ease(f,1356,1369)-ease(f,1376,1391)
-        return {x=-.025*kiss+.083*near-.087*pulse(f,1353,8)-.086*pulse(f,1372,8)+.108*pulse(f,1362,6)+.179*bundle+.118*lift+.093*ease(f,1428,1462),z=.251*side+.079*bundle-.083*pulse(f,1353,9),bx=5*near+6*kiss+24*bundle+28*lift,bz=5*kiss-4*bundle,roll=7*pulse(f,1353,10)-6*pulse(f,1372,10)}
+        local kiss=pulse(f,1361,11)+pulse(f,1380,11)
+        local near=ease(f,1346,1355)-ease(f,1380,1396)
+        local bundle=ease(f,1386,1401)-ease(f,1408,1426)
+        local lift=ease(f,1393,1401)-ease(f,1402,1406)
+        local side=ease(f,1364,1377)-ease(f,1384,1399)
+        return {x=-.025*kiss+.083*near-.087*pulse(f,1361,8)-.086*pulse(f,1380,8)+.108*pulse(f,1370,6)+.179*bundle+.118*lift+.093*ease(f,1436,1470),z=.251*side+.079*bundle-.083*pulse(f,1361,9),bx=5*near+6*kiss+24*bundle+28*lift,bz=5*kiss-4*bundle,roll=7*pulse(f,1361,10)-6*pulse(f,1380,10)}
     end
 end
 

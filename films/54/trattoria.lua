@@ -77,8 +77,8 @@ function t.glass(m)
 end
 
 function t.twirl(f)
-    local clink=ease(f,579,588)-ease(f,618,630)
-    return 185*sin(math.min(f,665)*.126)*(1-clink)*(1-ease(f,717,740))
+    local clink=ease(f,379,388)-ease(f,418,430)
+    return 185*sin(math.min(f,716)*.126)*(1-clink)*(1-ease(f,716,733))
 end
 
 function t.fork(m)

@@ -7,8 +7,8 @@ function cut.cameras()
         two=push(lens(-.23,1.469,2.16,.016,1.273,.1,44),lens(-.205,1.452,2.062,.022,1.272,.113,44)),
         diet=lens(-.061,1.414,1.161,-.269,1.212,.045,39),
         entrance=lens(-.935,1.483,2.279,-1.358,1.371,4.122,54),
-        reverse=push(lens(-.012,2.673,-1.154,0,1.108,1.767,73),lens(-.01,2.386,-.97,0,1.115,1.975,71)),
-        secret=lens(-.307,1.441,1.846,-.092,1.344,.094,45),
+        reverse=push(lens(-.012,2.669,-1.168,0,1.108,1.767,73),lens(-.01,2.386,-.97,0,1.115,1.975,71)),
+        secret=lens(-.307,1.441,1.846,-.03,1.344,.094,45),
         proof=lens(.599,1.613,1.287,-.084,1.407,.138,54),
         clean=lens(.045,2.453,1.962,0,.79,2.476,58),
         weather=lens(-.244,1.419,1.651,-.04,1.318,.093,49),
@@ -20,7 +20,7 @@ function cut.cameras()
         slide="lua",
         passing=lens(-.065,1.531,1.871,.017,1.258,.144,49),
         steering=lens(.205,1.579,1.59,-.214,1.429,.142,41),
-        rescue=lens(-.016,1.417,1.335,.204,1.211,.072,37),
+        rescue=lens(-.016,1.417,1.335,.204,1.45,.072,37),
         lists=lens(.183,1.519,1.684,-.178,1.392,.127,44),
         release=lens(.366,1.384,1.936,.289,.82,2.492,44),
         respect=lens(.493,1.438,.155,-.627,1.301,2.296,76),
@@ -46,42 +46,45 @@ function cut.shots()
     local function shot(name,start,on,lens,sub)
         local people=array{}
         for id in on:gmatch(".") do people[#people+1]=id end
-        list[#list+1]={id=name,at=start,visible=people,camera=lens or name,set=start>=1562 and "street" or "room",subtitles=sub}
+        list[#list+1]={id=name,at=start,visible=people,camera=lens or name,set=start>=1580 and "street" or "room",subtitles=sub}
     end
-    shot("reading",0,"MG","two")
-    shot("diet",128,"M")
-    shot("lockeddoor",177,"D","entrance",1015)
-    shot("supper",216,"MGHSDB","reverse",240)
-    shot("secret",274,"MG")
-    shot("proof",394,"MG")
-    shot("basket",460,"B","clean")
-    shot("weather",488,"MG")
-    shot("clink",588,"B","glass","high")
-    shot("readagain",614,"MG")
-    shot("boss",649,"B",nil,"high")
-    shot("returnphone",746,"MG")
-    shot("risk",777,"B")
-    shot("slide",804,"")
-    shot("passing",821,"MG",nil,1040)
-    shot("steering",883,"M")
-    shot("rescue",941,"G")
-    shot("lists",1012,"M")
-    shot("release",1066,"B")
-    shot("respect",1107,"HBD")
-    shot("honored",1130,"MG")
-    shot("credit",1150,"MG",nil,877)
-    shot("service",1207,"GB")
-    shot("decide",1285,"M")
-    shot("arrival",1341,"GB")
-    shot("present",1384,"GB")
-    shot("toast",1433,"MG")
-    shot("blessing",1519,"GB")
-    shot("bolt",1546,"D")
-    shot("parked",1562,"MG")
-    shot("putaway",1588,"G")
-    shot("wheel",1618,"G")
-    shot("dial",1683,"MG")
-    shot("back",1744,"MG")
+    shot("supper",0,"MGHSDB","reverse",240)
+    shot("basket",43,"B","clean","high")
+    shot("lockeddoor",72,"D","entrance",1015)
+    shot("bossrule",96,"B","boss","high")
+    shot("secret",116,"MG")
+    shot("filthy",216,"M","diet")
+    shot("danger",264,"G","rescue")
+    shot("sick",357,"M","diet")
+    shot("clink",390,"B","glass","high")
+    shot("order",410,"B","boss","high")
+    shot("public",474,"MG","weather")
+    shot("readagain",583,"MG","readagain")
+    shot("clear",714,"B","boss","high")
+    shot("returnphone",764,"MG","returnphone")
+    shot("risk",786,"B","risk")
+    shot("slide",803,"","slide")
+    shot("passing",827,"MG","passing",1040)
+    shot("lotion",930,"M","steering",1040)
+    shot("more",985,"G","rescue")
+    shot("real",1025,"M","lists","high")
+    shot("remember",1063,"G","rescue","high")
+    shot("scroll",1132,"M","lists")
+    shot("day",1198,"M","steering")
+    shot("release",1226,"B","release")
+    shot("respect",1240,"HBD","respect")
+    shot("honored",1252,"MG","honored")
+    shot("verdict",1270,"MG","weather")
+    shot("arrival",1348,"GB","arrival")
+    shot("present",1395,"GB","present")
+    shot("toast",1441,"MG","toast")
+    shot("blessing",1546,"GB","blessing")
+    shot("bolt",1564,"D","bolt")
+    shot("parked",1580,"MG","parked")
+    shot("putaway",1593,"G","putaway")
+    shot("wheel",1623,"G","wheel")
+    shot("dial",1688,"MG","dial")
+    shot("back",1749,"MG","back")
     return list
 end
 
