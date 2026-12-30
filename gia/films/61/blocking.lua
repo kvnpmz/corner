@@ -136,41 +136,53 @@ local function facing(from,to,roll)
 end
 b.facing = facing
 
---- Lying in an open palm with the window up and the button away from him.
+--- Lying in an open palm on his thigh with the window up and the button away from him.
 b.UP = mat({-1,0,0},{0,0,1},{0,1,0})
 
 --- The clicker held out to us in the first shot, and where his chest is while he does it.
-b.SHOWN,b.CHEST = vec(2.122,1.372,3.938),vec(1.69,1.30,3.50)
+b.SHOWN,b.CHEST = vec(2.084,1.368,3.886),vec(1.69,1.30,3.50)
+
+--- How far the clicker is up out of his lap, for "the only 1" and for "1 click".
+local function shown(f)
+    return math.max(go(f,"word.math.only",-7,4)-go(f,"line.math.end",2,16),go(f,"word.backed.1",-8,2)-go(f,"word.backed.click",9,24))
+end
 
 --- Where the clicker is, how it is turned, how far the 1 has rolled and how far the knob has been wound.
 function b.clicker(f)
     if f>=at("shot.night.start") then return end
     local p = d.body("M",f)
     local S,C = p.S,p.C
-    local lap,Lap = hip(p,{.215,.150,.300}),p.R.root*b.UP*rx(34)*ry(-10)
+    local lap,Lap = hip(p,{.180,.140,.320}),p.R.root*b.UP*rx(-8)
     local shot = d.shot(f).id
     if f<at("shot.using.start") then
         local o = b.SHOWN+(S-b.CHEST)*.6
-        return o,facing(o,(d.lens(f)),-6),0,0
+        return o,facing(o,(d.lens(f)),-6)*rx(24),0,0
     end
     if during(f,"shot.pistol.start","shot.reset.start") then
         return p.P.root+vec(.30,-.10,.05),identity(),0,0
     end
     if f>=at("shot.reset.start") then
-        local o = S+C*vec(.045,-.215,.300)
         local wound = go(f,"moment.zero",-13,1)
-        return o,C*rx(-9),wound,-150*wound
+        if shot=="question" then return S+C*vec(.115,-.085,.320),C*ry(10)*rx(10),wound,-150*wound end
+        -- lower once he speaks, clear of Gus's hand on the megaphone
+        return S+C*(shot=="mega" and vec(.070,-.215,.285) or vec(.075,-.140,.300)),C*ry(18),wound,-150*wound
     end
-    local show = math.max(go(f,"word.math.only",-7,4)-go(f,"line.math.end",2,16),go(f,"word.backed.1",-8,2)-go(f,"word.backed.click",9,24))
-    local o = S+C*mix(vec(.150,.085,.330),vec(.150,-.060,.345),f<at("shot.backed.start") and 0 or 1)
+    local show = shown(f)
+    local o = S+C*mix(vec(.150,.085,.330),vec(.165,.005,.335),f<at("shot.backed.start") and 0 or 1)
     return mix(lap,o,show)+C*vec(.05,0,.05)*sin(pi*show),slerp(Lap,C*rx(-6),show),0,0
 end
+
+--- How far the hand is rolled behind the clicker and where the elbow points, so that the wrist follows the forearm into the cuff.
+local rolled = {reset=46,mega=46,question=12,backed=8}
+local tucked = {open=vec(0,-1,.1),question=vec(.15,-1,-.35)}
 
 --- The hand behind the clicker, with the window left clear.
 local function counting(p,o,R)
     local shot = d.shot(p.frame).id
-    local tuck = (shot=="mega" or shot=="question") and vec(.15,-1,-.35) or vec(.9,-1,-.25)
-    local grip = d.spec(o+R*vec(.050,-.090,-.045),p.C*tuck,R*vec(-.40,.91,.02),R*vec(-.16,-.05,.98),"flat")
+    local roll = rolled[shot] or 0
+    if during(p.frame,"shot.using.start","shot.pistol.start") then roll = mix(-40,roll,shown(p.frame)) end
+    local H = R*rz(roll)
+    local grip = d.spec(o+H*vec(.050,-.090,-.045),p.C*(tucked[shot] or vec(.9,-1,-.25)),H*vec(-.40,.91,.02),H*vec(-.16,-.05,.98),"flat")
     grip.curl[3],grip.curl[4] = vec(9,13,8),vec(20,26,15)
     grip.thumb = vec(-2,26,20)
     return grip
@@ -334,16 +346,22 @@ function arms.G.L(p,f)
         return fold>0 and b.folded(p,"L",1) or d.hang(p,1)
     end
     local o,R,who = b.paper(f)
-    if who then return b.holding(p,o,R,"L",shot) end
+    if who then return b.holding(p,o,R,"L") end
     return d.hang(p,1)
 end
 
---- Fingers behind the edge of the page and the thumb in front.
-function b.holding(p,o,R,side,shot)
+--- The way anyone holds up a newspaper, with the fingers round the edge onto the far side and the thumb on his own.
+--- apart is 1 while this hand is still on its way to the edge.
+function b.holding(p,o,R,side,apart)
     local s = side=="L" and 1 or -1
-    local toward = dot(R*vec(1,0,0),p.C*vec(1,0,0))>0 and 1 or -1
-    local edge = o+R*vec(s*toward*(prop.PAGE[1]/2-.012),-.115,.026)
-    return d.touching(side,edge,p.C*vec(s*.9,-1,-.3),p.C*vec(-s*.55,.55,.62),p.C*vec(-s*.75,-.10,-.62)*(-toward),"pinch","pinch")
+    -- 1 while the front page faces away from him, -1 while he reads it
+    local away = dot(R*vec(1,0,0),p.C*vec(1,0,0))>0 and 1 or -1
+    local x = prop.PAGE[1]/2-.030
+    local tips = o+R*vec(s*away*x,-.115,prop.bend(x)+away*.012)+p.C*vec(s*.09,-.02,-.05)*(apart or 0)
+    local grip = d.touching(side,tips,p.C*vec(s*.5,-1,-.3),p.C*vec(-s*(.10+.15*away),.24+.18*away,.95),p.C*vec(-s,0,-.2),"cup","fingers")
+    -- the short finger would dip through the page with the curl of the others
+    grip.curl[3],grip.curl[4] = vec(27,32,19),vec(23,28,17)
+    return grip
 end
 
 function arms.G.R(p,f)
@@ -351,7 +369,8 @@ function arms.G.R(p,f)
     if f>=at("shot.guard.start") then return b.folded(p,"R",1) end
     if f>=at("shot.night.start") then return b.knocking(p,f) end
     local o,R,who = b.paper(f)
-    if who then return b.holding(p,o,R,"R",shot) end
+    -- the left hand swings the page round and the right one takes the other edge when it gets there
+    if who then return b.holding(p,o,R,"R",shot=="again" and 1-go(f,"shot.again.start",1,9) or 0) end
     if shot=="road" then
         local out = go(f,"word.crowd.put",-12,0)
         local tap = .012*pulse(f,at("word.crowd.100000")+3,4)

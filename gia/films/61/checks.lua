@@ -43,6 +43,13 @@ function checks.crossings(f,people)
             if shot=="reset" or shot=="mega" then list[#list+1] = {"Marv's right hand",hands.R,"clicker",shape,.009} end
         end
     end
+    if shot=="paper" or shot=="again" then
+        local o,R = b.paper(f)
+        local page = drawn(o,R,prop.paper)
+        local hands = d.hand_shapes("G")
+        list[#list+1] = {"Gus's left hand",hands.L,"front page",page,.004}
+        list[#list+1] = {"Gus's right hand",hands.R,"front page",page,.004}
+    end
     if shot=="mega" then
         local o,R = b.megaphone(f)
         local shape = drawn(o,R,prop.megaphone)
@@ -83,6 +90,23 @@ function checks.test_count(play)
         end
     end
     return string.format("PASS clicker within %.0f mm of the left hand in %d poses, 1 before the knob and 0 after",1000*far,seen)
+end
+
+--- Wherever the hand with the clicker is held up or resting in view, its wrist follows the forearm into the cuff.
+function checks.test_wrist(play)
+    local seen = {open=true,backed=true,door=true,reset=true,mega=true,question=true}
+    local worst,where = 0,0
+    for f=0,play.N-1,2 do
+        local shot = play.shot(f).id
+        if seen[shot] or shot=="kind" and f>=b.at("word.math.only")+4 then
+            local p = play.pose("M",f).P
+            local bend = deg(acos(clip(dot(norm(p["wrist.L"]-p["lowerarm01.L"]),norm(p["finger3-1.L"]-p["wrist.L"])),-1,1)))
+            if bend>worst then worst,where = bend,f end
+        end
+    end
+    local said = string.format("Marv's left wrist bends %.0f degrees at most, in frame %d",worst,where)
+    assert(worst<=60,said)
+    return "PASS "..said
 end
 
 --- Straight up when it goes off, never across a man, and away before that hand does anything else.

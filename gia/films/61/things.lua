@@ -204,11 +204,13 @@ function prop.megaphone(m)
     end)
 end
 
+--- How far the page curves towards its reader at this distance from the middle.
+function prop.bend(x) return .030*(x/prop.PAGE[1]*2)^2 end
+
 --- A stiff front page, a little curved so that it holds itself up. The picture faces +Z.
 function prop.paper(m)
     m:part("frontpage",function(m)
-        local w,h = prop.PAGE[1],prop.PAGE[2]
-        local function z(x) return .030*(x/w*2)^2 end
+        local w,h,z = prop.PAGE[1],prop.PAGE[2],prop.bend
         for i=0,7 do
             local u,v = i/8,(i+1)/8
             local a,b = (u-.5)*w,(v-.5)*w
