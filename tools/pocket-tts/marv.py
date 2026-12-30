@@ -10,7 +10,7 @@ from scipy.io import wavfile
 from scipy.signal import resample_poly
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parents[1] / "corner" / "engine")]
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "archive" / "python-corner" / "corner" / "engine")]
 import marv_tone
 import sound
 
