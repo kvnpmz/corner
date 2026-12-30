@@ -196,9 +196,9 @@ local function along(line,reach)
     return line[#line]
 end
 
---- How the collar hangs at one angle. The line down the cloth, the way out from the neck, how much the
---- cloth gives there, how far it has come down, how wide the band is and both of its edges. A grab gives
---- the 2 fists in chest space, his left first, and how hard they pull.
+
+
+--- How the collar hangs at one angle. The line down the cloth, the way out from the neck, how much the cloth gives there, how far it has come down, how wide the band is and both of its edges. A grab gives the 2 fists in chest space, his left first, and how hard they pull.
 local GIVES = 1.95
 local function hang(a,slack,grab)
     local way = trail(a)

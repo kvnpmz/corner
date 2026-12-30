@@ -29,7 +29,7 @@ b.during = during
 b.OFF = {"line.when.end","line.promise.end","line.gooned.end+4","line.rhyme.end"}
 b.ON = {"line.cure.end","line.bless.end","moment.count","moment.taken"}
 
---- Frames after the last word. Marv has the picture to himself, then we see Gus, his spine goes and his arm follows.
+
 b.HOLD,b.TURN,b.SHOOT = 42,53,59
 
 --- When we cut inside the car he has been leaning in for this many frames.
@@ -77,7 +77,7 @@ local function base(o,R,fwd,palm,guide)
     return clasp("R",o+R*vec(0,-.066*S,0),.037*S,guide or {1,-1,.2},fwd,palm,"hold")
 end
 
------------------------------------------------------------------- the pistol
+
 
 function b.holster(p) return hip(p,{-.196,-.03,.135}),p.R.root*rz(-6) end
 
@@ -88,8 +88,8 @@ function b.ready(p)
     return w-R*vec(-.163,.055,.03),R
 end
 
---- Where the pistol is and who has it. The barrel turns away from Gus on its way up and stays
---- away from Marv on its way down.
+
+--- Where the pistol is and who has it. The barrel turns away from Gus on its way up and stays away from Marv on its way down.
 function b.pistol(f)
     local lift = go(f,b.OFF[1],6,19)
     if f>=at("line.five.start") then return end
@@ -109,7 +109,7 @@ function b.pistol(f)
     local g = d.body("G",f)
     local away = go(f,"shot.disarm.start",10,27)
     local back = g.P.root+g.C*vec(-.30,.10,-.14)
-    -- Up out of the hand, over both heads and down behind his back.
+
     local top = o1+vec(.02,.165,-.05)*out
     local over = vec(-1.43,1.93,1.17)
     local o = mix(mix(top,over,ease(away,0,.55))+vec(0,.05,0)*sin(pi*ease(away,0,.55)),mix(over,back,ease(away,.45,1)),ease(away,.42,.62))
@@ -120,7 +120,7 @@ local function trigger(o,R,C)
     return d.spec(o+R*vec(-.163,.055,.03),C*vec(-.62,-1,-.1),R*vec(1,0,0),R*vec(0,0,-1),"trigger")
 end
 
------------------------------------------------------------------- the bottles
+
 
 --- Marv's raised hand closes on the base, so the word and the number stand clear of it.
 local HIGH = .032
@@ -135,7 +135,7 @@ function b.pocket(p) return hip(p,{-.105,.030,-.068}),p.R.root*ry(180)*rx(5) end
 b.OFFER = vec(-.955,1.655,1.16)
 b.HAND = vec(-.825,1.36,1.16)
 
---- Number 1 hangs by his side, and this is where his arm presents it.
+
 b.LOW,b.SHOT = vec(-.925,.95,.89),vec(-.955,1.47,1.24)
 
 --- Where he finds his own open hand once the bottle has gone.
@@ -165,9 +165,9 @@ function b.bottle(i,f)
         if lift<=0 then return b.slot(6),ry(b.PACK_TURN),"pack" end
         local take = go(f,"line.mind.start",6,12)
         local away = go(f,"line.mind.start",12,30)
-        -- The number faces whoever is watching, on both sides of the cut.
+
         local turn = mix(b.PACK_TURN,during(f,"shot.mind.start") and 96 or 172,lift)
-        -- It comes down on our side of his arm, which is still up at the collar.
+
         local down = go(f,"shot.mind.start",-3,9)
         local q = mix(b.slot(6),mix(b.OFFER,b.HAND,down)+vec(.09,0,0)*sin(pi*down),lift)+vec(0,.12,-.02)*sin(pi*lift)
         if away<=0 then return q,ry(turn),take>0 and "both" or "G" end
@@ -209,10 +209,10 @@ function b.squeeze(i,f)
     return (1-k)*identity()+.5*k*(identity()+ry(180))
 end
 
------------------------------------------------------------------- the collar
 
---- The collar starts out of shape and gives a little more with every grab. What the first grab leaves
---- hanging he puts back up himself.
+
+
+--- The collar starts out of shape and gives a little more with every grab. What the first grab leaves hanging he puts back up himself.
 function b.slack(f)
     return .022+.007*go(f,b.OFF[2],4,12)+.010*(go(f,b.ON[2],2,9)-go(f,b.ON[2],11,20))+.008*go(f,b.OFF[3],46,54)
 end
@@ -232,7 +232,7 @@ function b.grab(p,f)
     return {pull=pull,angle=.62,L=b.fist("R"),R=b.fist("L")}
 end
 
------------------------------------------------------------------- arms
+
 
 local arms = {M={},G={}}
 
@@ -265,8 +265,8 @@ local function fist(side,f)
     return d.touching(side,g.S+g.C*b.fist(side),{s*.5,-1,.1},{-s*.35,.22,-1},{-s*.25,-1,-.25},"hold","fingers")
 end
 
---- Flat hands run out along the band to both sides and put it back in shape. They never leave it for the shirt,
---- and his left one lifts straight off before it drops.
+
+--- Flat hands run out along the band to both sides and put it back in shape. They never leave it for the shirt, and his left one lifts straight off before it drops.
 local function smooth(side,f)
     local g = d.body("G",f)
     local s = side=="R" and 1 or -1
@@ -389,7 +389,7 @@ function arms.G.R(p,f)
     return a
 end
 
------------------------------------------------------------------- small things
+
 
 function b.phone(p,f)
     local up = go(f,"shot.phone.start",-6,8)
@@ -409,7 +409,7 @@ function b.pads(p,f)
     return list
 end
 
------------------------------------------------------------------- bodies
+
 
 --- Gus inside the window. The car is in the way of everything below his ribs.
 function b.window(f)
@@ -420,12 +420,12 @@ function b.window(f)
     local inside = f>=at("shot.count.start") and 1 or 0
     local p = d.perform({x=-1.62+.215*lean+.325*inside,y=.90-.17*lean+.18*inside,z=.06+.09*inside,seat=0,hips=78,by=76,bx=22+50*lean+14*inside,bz=0,
         yaw=62-2*reach-98*inside,pitch=20-6*lean-60*inside,roll=0,gazeX=-15*reach+8*inside,gazeY=-13*reach,blink=0,brow=.12,smile=-.12},f)
-    -- He starts it and lets go. The lid drops the rest of the way by itself.
+
     local goal = mix(vec(-.68,1.0,.16),prop.lid(math.min(fall,.2)),reach)
     local R = d.touching("R",goal,{-.4,.6,.9},{.9,-.32,.36},{.1,-.85,-.5},"cup","fingers")
     local L = d.touching("L",{-.80,1.0,-.22},{-1,.2,-1},{.8,-.1,.2},{0,-1,0},"flat","palm")
     if f>=at("shot.count.start") then
-        -- The hand comes in over the caps, so nothing covers the numbers.
+
         local v,V = b.bottle(1,f)
         local far = 1-go(f,"shot.count.start",19,31)
         R = clasp("R",v+V*vec(0,.080*S,0)+vec(-.40,.10,.01)*far,.021*S,{-.4,1,-.45},{1,-.22,.10},{.08,-1,.05},"hold")
@@ -470,7 +470,7 @@ function b.base(k,f)
     if during(f,"shot.phone.start","shot.clean.start") then
         return {x=-.17,z=-.12,hips=176,by=172,yaw=176,bx=4,pitch=7}
     end
-    -- His right shoulder goes in for the pistol, then his left one brings the bottle.
+
     local step = go(f,"shot.disarm.start",-6,4)-go(f,"line.five.end",-4,12)
     local swap = go(f,"shot.disarm.start",13,21)
     local twist = 30*step*(1-swap)-24*step*swap

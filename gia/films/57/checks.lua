@@ -9,7 +9,7 @@ local checks = {
         empty="He waits for it with his eyes shut.",
         eye="His face in profile, close enough to see one eye open."
     },
-    -- The song is gone from the first frame after the word until somebody has the lotion.
+
     silence = {
         {"music","line.when.end","line.cure.end"},
         {"music","line.promise.end","line.bless.end"},
@@ -169,7 +169,7 @@ end
 --- Marv never touches more than the collar. A finger may be on the band. Anywhere else it stays off the shirt.
 local function only_collar(play,first,last)
     local prop = require("things")
-    -- The front of the shirt as a net of spots, each with its way out from the chest.
+
     local shirt = {R={},L={}}
     for side,s in pairs{R=1,L=-1} do
         for i=0,5 do
@@ -299,7 +299,7 @@ local function sleeves(play,i,first,stop)
                 local p = play.pose(who,f)
                 for _,side in ipairs{"L","R"} do
                     local shoulder,elbow,wrist = p.P["upperarm01."..side],p.P["lowerarm01."..side],p.P["wrist."..side]
-                    -- A hand that is on the bottle, or just coming to it or off it, brings its own cuff along.
+
                     local holds = apart(wrist,vec(0,.001,0),at,way)<.15
                     local gap = math.min(apart(shoulder,elbow-shoulder,at,way),apart(elbow,(wrist-elbow)*(holds and .5 or 1),at,way))
                     near = math.min(near,gap)
@@ -321,7 +321,7 @@ local function sleeves(play,i,first,stop)
 end
 
 function checks.test_sleeves_5(play) return sleeves(play,5,b.at("shot.disarm.start"),b.at("shot.dry.start")) end
--- Number 6 goes behind his back at the end, where his own arm closes over it.
+
 function checks.test_sleeves_6(play) return sleeves(play,6,b.at("shot.second.start"),b.at("line.mind.start")+24) end
 function checks.test_sleeves_1(play) return sleeves(play,1,b.at("shot.phone.start"),play.N) end
 

@@ -59,7 +59,7 @@ local scene = {
     subtitles={asked={"I asked nicely.","You said no."}},
     base=b.base,
     actions={
-        -- Marv, at ease until the word
+
         {"m_ease","M","feel",0,{mood="warm",strength=.35}},
         {"m_face","M","look",0,{to="G",already=true,cheat=12}},
         {"m_eyes","M","look","shot.first.start",{to="G",already=true}},
@@ -96,7 +96,7 @@ local scene = {
         {"m_usual","M","blink","line.rhyme.end+9",{rise=4,fall=5}},
         {"m_check","M","look","line.rhyme.end+17",{to="G",manner="eyes"}},
 
-        -- Gus, a zookeeper on his fifth bite
+
         {"g_tired","G","feel",0,{mood="strain",strength=.32}},
         {"g_face","G","look",0,{to="M",already=true,cheat=12}},
         {"g_eyes","G","look","shot.brain.start",{to="M",already=true,cheat=25}},

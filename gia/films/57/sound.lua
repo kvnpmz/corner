@@ -4,7 +4,7 @@ local b = require("blocking")
 local T = 2*math.pi
 local mix = {gain=.5}
 
--- Begin 25 frames into the song. Every cut and every return then lands on a note.
+
 local START = 25
 local GAIN,UNDER = 4.6,.66
 local low = {word=true,nottelling=true}
@@ -129,7 +129,7 @@ function mix.design(s)
         put((a.sin(T*hz*t)+.6*a.sin(T*hz*1.52*t)+.3*a.sin(T*hz*2.41*t))*a.exp(-31*t),f,db,pan,.0008)
     end
 
-    -- the lot
+
     wind(s,random,-46)
     s.fx("traffic",{at=b.OFF[1],seconds=3.5,db=-41,seed=5704})
     s.fx("traffic",{at=b.OFF[3],seconds=5.2,db=-38,seed=5705})
@@ -143,7 +143,7 @@ function mix.design(s)
     local bang = when("moment.bang")
     local shot = a.slice(a.raw("marv_pistol/sync.wav"),30*1600,48*1600)
     s.add("foley",shot,{frame=bang-1,db=-22.8,pan=-.05,fade=.003})
-    -- A crack on top of the recording, then the shot comes back off the walls around the lot.
+
     local q = a.clock(.05)
     put(a.air(random,#q,1900,8200)*a.exp(-95*q),bang,-25,-.05,.0005)
     for _,v in ipairs{{4,2600,-33,.3},{9,1900,-36,-.35},{15,1400,-39.5,.4},{23,1000,-43,-.2}} do
@@ -163,7 +163,7 @@ function mix.design(s)
     tok(figure+25,-31,310,-.1)
     s.fx("cloth",{at=figure+25,db=-36,seconds=.2})
 
-    -- 2. promise, lotion
+
     local check = when("shot.whisper.start")
     put(a.shoe(random,"G"),check+2,-35,.05)
     put(a.shoe(random,"G"),check+9,-37,.03)
@@ -181,7 +181,7 @@ function mix.design(s)
     tok(mind+8,-31,520,-.05)
     cloth(mind+24,-34,.32,-.1)
 
-    -- 3. gooned, lotion, glove box
+
     off = when(b.OFF[3])
     stiffen(off,-.05)
     pigeon(s,random,off+5,1,4,-29)
@@ -213,7 +213,7 @@ function mix.design(s)
         put(a.sin(T*(760*q+5200*q^2))*a.exp(-70*q),peel+v[1]+1,v[2],v[3])
     end
 
-    -- 5. goon
+
     off = when(b.OFF[4])
     pigeon(s,random,off+5,1,4,-29)
     stiffen(off+b.TURN-3,.05)
