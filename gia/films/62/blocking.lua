@@ -48,7 +48,7 @@ function b.light(f)
     local lamp = 1-ease(f,bang,bang+4)
     local screen = .62
     if f>=bang then screen = .62-.22*ease(f,bang,bang+6) end
-    if f>=buzz then screen = .40+.72*ease(f,buzz,buzz+3)-.12*ease(f,buzz+12,buzz+40) end
+    if f>=buzz then screen = .12+.92*ease(f,buzz,buzz+8)-.04*ease(f,buzz+12,buzz+40) end
     if f>=off+40 then screen = 1.0-.08*ease(f,off+40,off+70) end
     return {
         lamp=lamp, flash=f>=bang and f<bang+5 and .78*(1-(f-bang)/5) or 0,
