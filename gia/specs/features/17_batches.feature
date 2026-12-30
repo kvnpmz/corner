@@ -50,3 +50,9 @@ Feature: Learn from finished films and make a batch for the owner to review
     Given the batch has no fresh readings for two platforms
     When the producer asks for the latest numbers from the studio
     Then the producer requests the missing platforms from the owner without starting a browser
+
+  @BATCH08 @tested
+  Scenario: Hand back drafts between chats in a single production run
+    Given an empty film in a project belonging to the workspace owner
+    When one production command writes, plans and makes the film
+    Then the planner and filmmaker each receive a folder and draft owned by the workspace owner

@@ -12,6 +12,28 @@ public sealed class BatchSteps : IDisposable
     string answer="";
     public void Dispose() => w?.Dispose();
 
+    [Given("an empty film in a project belonging to the workspace owner")]
+    public void WorkspaceOwner()
+    {
+        w=new();
+        if (OperatingSystem.IsLinux() && ProcessTool.Run("id",["-u"],w.Root).Require("id")=="0")
+        {
+            Assert.StartsWith(Files.Inside(Gia.Program.Home,".build","batch-tests")+"/",w.Root);
+            ProcessTool.Run("chown",["1000:1000",w.Root],w.Root).Require("chown");
+        }
+    }
+
+    [When("one production command writes, plans and makes the film")]
+    public void CombinedRun() => w.Ok("produce","54","all");
+
+    [Then("the planner and filmmaker each receive a folder and draft owned by the workspace owner")]
+    public void DraftOwners()
+    {
+        string owner=ProcessTool.Run("stat",["-c","%u:%g",w.Root],w.Root).Require("stat");
+        foreach (string step in new[]{"Plan","Make"})
+            Assert.Equal(new[]{owner,owner},w.Rows(step+"-54.owners"));
+    }
+
     [Given("a batch plan with two different stories and a private reason for choosing them")]
     public void PlanTwo()
     {

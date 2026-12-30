@@ -123,10 +123,12 @@ internal sealed partial class BatchWorld
             } > "$dir/script.md"
             ;;
           Plan)
+            stat -c '%u:%g' "$dir" "$dir/script.md" > "$key.owners"
             cat "$dir/script.md" > "$dir/brief.md"
             if [ -n "$page" ]; then awk '/^## Keep this through every rewrite$/{getline; getline; print "Fixed: "$0}' "$page" >> "$dir/brief.md"; fi
             ;;
           Make|Continue)
+            if [ "$kind" = Make ] && [ -f "$dir/brief.md" ]; then stat -c '%u:%g' "$dir" "$dir/brief.md" > "$key.owners"; fi
             mkdir -p "$dir/out"
             at=90
             if [ -e "late$n" ]; then at=400; fi

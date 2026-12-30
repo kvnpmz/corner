@@ -151,8 +151,17 @@ public sealed class BatchHands(BatchStore store,int part)
         try
         {
             if (step=="write" || step=="all" && !Written(plans.Brief(part))) WriteScript(direction);
-            if (step is "plan" or "all") WriteBrief(direction);
-            if (step is "build" or "all") { Make(); LookOver(); }
+            if (step is "plan" or "all")
+            {
+                if (step=="all") HandBack();
+                WriteBrief(direction);
+            }
+            if (step is "build" or "all")
+            {
+                if (step=="all") HandBack();
+                Make();
+                LookOver();
+            }
             Note("finished "+step);
             if (step is "build" or "all") store.Write(Marker,"finished\n");
             return 0;
