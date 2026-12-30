@@ -94,7 +94,7 @@ function mix.design(s)
     local night = when("shot.night.start")
     local off,bang = when("moment.off"),when("moment.bang")
 
-    -- the song, low until the beat, and off
+
     s.radio("music/skyline_car.mp3",{at=0,start=.79,["until"]="moment.off",db=-33.5,under=.64,heard="near",pan=.12,fade=.004,
         ["then"]={{"shot.road.start","near",-30,2}}})
     wind(s,random,0,night,-47)
@@ -105,7 +105,7 @@ function mix.design(s)
     cloth("word.backed.backed-7",-39,.3,-.05)
     cloth("word.backed.slowly",-42,.5,.02)
 
-    -- the road
+
     local road = when("shot.road.start")
     s.fx("traffic",{at=road,seconds=(bang+14-road)/30,db=-38.5,fade=.25,seed=6102})
     horn(s,road+3,{349,440},.42,-37,.25)
@@ -119,14 +119,14 @@ function mix.design(s)
     for _,v in ipairs{{8,{311,392},.55,-38,-.3},{30,{415,523},.26,-40,.3},{41,{415,523},.6,-39,.3},{61,{262,330},.8,-37.5,-.1},{76,{349,440},.5,-36,.2},{94,{311,392},.42,-34,-.3},{101,{415,523},.7,-34,.3},{105,{277,349},.9,-33,0}} do
         horn(s,when("shot.door.start")+v[1],v[2],v[3],v[4],v[5])
     end
-    -- 2 of them are still leaning on it when the shot goes off
+
     horn(s,bang-15,{349,440},.66,-31.5,.25)
     horn(s,bang-9,{311,392},.50,-32,-.25)
 
     cloth(when("shot.radio.start")-2,-36,.3,.15)
     s.fx("click",{at=off,db=-25,pan=.05,seed=6104})
 
-    -- 1 shot, and the valley hears it out
+
     cloth("shot.pistol.start-2",-34,.3,-.1)
     s.fx("latch",{at="shot.pistol.start+6",db=-31,seconds=.14,pan=-.1})
     local shot = a.slice(a.raw("marv_pistol/sync.wav"),30*1600,48*1600)
@@ -139,7 +139,7 @@ function mix.design(s)
     cloth("shot.holster.start-2",-35,.4,-.12)
     s.fx("latch",{at="shot.holster.start+14",db=-30,seconds=.16,pan=-.15})
 
-    -- back to nothing
+
     local zero = when("moment.zero")
     for i,f in ipairs{-12,-9,-6,-3} do s.fx("click",{at=zero+f,db=-36+i*.6,pan=-.05,seed=6110+i}) end
     s.fx("latch",{at=zero,db=-27,seconds=.12,pan=.04})
@@ -147,7 +147,7 @@ function mix.design(s)
     local t = a.clock(.16)
     put(a.sin(T*(1930*t+260*t^2))*a.sin(math.pi*t/.16)^2,when("line.zero.start")-3,-41,.08,.01)
 
-    -- a car thinks better of it, then all of them
+
     local first = when("moment.first")
     local function tyres(f,seconds,low,high,db,pan)
         local u = a.clock(seconds)
@@ -158,14 +158,14 @@ function mix.design(s)
     for i=0,6 do tyres(first+15+i*4,.75-.04*i,130+8*i,980-90*i,-35-1.2*i,(i%2==0 and -.3 or .3)) end
     s.fx("traffic",{at=first+16,seconds=(night-first-16)/30,db=-40,fade=.9,seed=6104})
 
-    -- night
+
     wind(s,random,night,s.samples//1600,-51)
     local hush = when("line.rhyme.end")
     cricket(s,night,hush+4,4180,.93,-.45,-40,.12)
     cricket(s,night,hush+7,3890,1.27,.40,-42,.55)
     cricket(s,night,hush+12,4460,.71,.10,-45,.31)
 
-    -- his knuckles, light and near
+
     local knock = when("moment.knock")
     cloth(knock-12,-44,.3,.05)
     for i,f in ipairs{knock,knock+7} do
@@ -176,7 +176,7 @@ function mix.design(s)
     end
     cloth(knock+17,-47,.35,.05)
 
-    -- and from the other side of a very big tree. A beat apart, so they count the song in
+
     for i,f in ipairs{when("moment.answer"),when("moment.answer")+18} do
         local t = a.clock(.42)
         local x = .80*a.sin(T*(86*t+2.6*(1-a.exp(-38*t))))*a.exp(-17*t)+.80*a.sin(T*(151*t+1.4*(1-a.exp(-60*t)))+.3)*a.exp(-27*t)+.42*a.sin(T*233*t+.9)*a.exp(-44*t)
@@ -185,14 +185,14 @@ function mix.design(s)
         for _,v in ipairs{{2310,-31.5,-.35},{4270,-34,.35},{7990,-38,0}} do
             s.add("atmosphere",a.filt(x,80,520),{frame=f,offset=v[1],db=v[2],pan=v[3],fade=.006})
         end
-        -- needles, and the megaphone on its hook
+
         local u = a.clock(1.15)
         s.add("atmosphere",a.air(random,#u,2300,8800)*a.interp(u,{0,.10,.34,.70,1.15},{0,.35,1,.5,0}),{frame=f+3,db=-41.5,pan=.1,fade=.02})
         local v = a.clock(.2)
         put(a.air(random,#v,1300,3400)*a.exp(-60*v),f+3,-50,-.3,.0008)
     end
 
-    -- Gus lets him have the song back
+
     s.fx("click",{at="moment.on",db=-25,pan=.05,seed=6104})
     s.radio("music/skyline_car.mp3",{at="moment.on",start=19.26,db=-21.0,under=1,heard="near",pan=.10,fade=.003})
 end

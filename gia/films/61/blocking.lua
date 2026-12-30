@@ -32,9 +32,9 @@ local function during(f,first,last)
 end
 b.during = during
 
------------------------------------------------------------------- the lights on the road
 
---- Cars stand this far apart in two lanes, creep this far in a frame and stop with the first one here.
+
+
 b.PITCH,b.CREEP,b.FRONT = 1.42,.011,10
 
 --- How far a car still has to go before it stops. The shot stops the first one and the rest close up behind it.
@@ -122,7 +122,7 @@ local function road(m,f)
     end
 end
 
------------------------------------------------------------------- things in hands
+
 
 local function hip(p,v) return p.P.root+p.R.root*vec(v) end
 
@@ -138,8 +138,10 @@ b.facing = facing
 
 --- Lying in an open palm on his thigh with the window up and the button away from him.
 b.UP = mat({-1,0,0},{0,0,1},{0,1,0})
+--- Half way from there to facing us. It is half a turn, and the other way round folds his wrist.
+b.HALF = mat({0,-.7071,.7071},{.7071,.5,.5},{-.7071,.5,.5})
 
---- The clicker held out to us in the first shot, and where his chest is while he does it.
+
 b.SHOWN,b.CHEST = vec(2.084,1.368,3.886),vec(1.69,1.30,3.50)
 
 --- How far the clicker is up out of his lap, for "the only 1" and for "1 click".
@@ -152,7 +154,8 @@ function b.clicker(f)
     if f>=at("shot.night.start") then return end
     local p = d.body("M",f)
     local S,C = p.S,p.C
-    local lap,Lap = hip(p,{.180,.140,.320}),p.R.root*b.UP*rx(-8)
+
+    local lap,Lap = hip(p,{.120,.165,.270}),p.R.root*b.UP*rx(13)*ry(40)
     local shot = d.shot(f).id
     if f<at("shot.using.start") then
         local o = b.SHOWN+(S-b.CHEST)*.6
@@ -163,24 +166,27 @@ function b.clicker(f)
     end
     if f>=at("shot.reset.start") then
         local wound = go(f,"moment.zero",-13,1)
-        if shot=="question" then return S+C*vec(.115,-.085,.320),C*ry(10)*rx(10),wound,-150*wound end
-        -- lower once he speaks, clear of Gus's hand on the megaphone
-        return S+C*(shot=="mega" and vec(.070,-.215,.285) or vec(.075,-.140,.300)),C*ry(18),wound,-150*wound
+        local o,R = S+C*vec(.075,-.140,.300),C*ry(18)
+
+        if shot=="mega" then o,R = S+C*vec(.165,-.215,.360),C*ry(-78) end
+        if shot=="question" then o,R = S+C*vec(.115,-.085,.320),C*ry(10)*rx(10) end
+        return o,R,wound,-150*wound
     end
     local show = shown(f)
     local o = S+C*mix(vec(.150,.085,.330),vec(.165,.005,.335),f<at("shot.backed.start") and 0 or 1)
-    return mix(lap,o,show)+C*vec(.05,0,.05)*sin(pi*show),slerp(Lap,C*rx(-6),show),0,0
+    local Half = C*b.HALF
+    return mix(lap,o,show)+C*vec(.05,0,.05)*sin(pi*show),slerp(slerp(Lap,Half,show),slerp(Half,C*rx(-6),show),show),0,0
 end
 
 --- How far the hand is rolled behind the clicker and where the elbow points, so that the wrist follows the forearm into the cuff.
-local rolled = {reset=46,mega=46,question=12,backed=8}
-local tucked = {open=vec(0,-1,.1),question=vec(.15,-1,-.35)}
+local rolled = {reset=46,mega=-88,question=12,backed=8}
+local tucked = {open=vec(0,-1,.1),mega=vec(.5,-1,-.4),question=vec(.15,-1,-.35)}
 
 --- The hand behind the clicker, with the window left clear.
 local function counting(p,o,R)
     local shot = d.shot(p.frame).id
     local roll = rolled[shot] or 0
-    if during(p.frame,"shot.using.start","shot.pistol.start") then roll = mix(-40,roll,shown(p.frame)) end
+    if during(p.frame,"shot.using.start","shot.pistol.start") then roll = mix(-50,roll,shown(p.frame)) end
     local H = R*rz(roll)
     local grip = d.spec(o+H*vec(.050,-.090,-.045),p.C*(tucked[shot] or vec(.9,-1,-.25)),H*vec(-.40,.91,.02),H*vec(-.16,-.05,.98),"flat")
     grip.curl[3],grip.curl[4] = vec(9,13,8),vec(20,26,15)
@@ -238,7 +244,7 @@ function b.megaphone(f)
     if during(f,"shot.reset.start","shot.night.start") then
         local g = d.body("G",f)
         if during(f,"shot.mega.start","shot.question.start") or d.shot(f).id=="reset" then
-            -- once he has said it the megaphone eases back and stays there while the word goes round the valley
+
             local p = d.body("M",math.min(f,at("line.zero.end")))
             local mouth = p.H+p.R.head*vec(0,-.076,.104)
             local R = ry(-90-3)*rz(-11)
@@ -248,7 +254,7 @@ function b.megaphone(f)
         local R = g.C*ry(-90)*rz(-74)
         return g.S+g.C*vec(-.290,-.510,.090)-R*vec(-.163,.055,.03),R,true
     end
-    -- by its trigger guard, bell down, with the rim against the bark
+
     local R = rx(-15)*ry(-22)*rz(-98+15*b.shaken(f))
     return L.HOOK-R*vec(-.056,.094,0),R,false
 end
@@ -271,7 +277,7 @@ function b.paper(f)
     end
 end
 
------------------------------------------------------------------- arms
+
 
 local arms = {M={},G={}}
 
@@ -296,11 +302,16 @@ function arms.M.R(p,f)
         if held then return trigger(o,R,p.C) end
         return d.hang(p,-1)
     end
-    if during(f,"shot.reset.start","shot.question.start") then
+    if shot=="reset" then
         local o,R,_,twist = b.clicker(f)
         local K = o+R*prop.KNOB
         local X = R*rx(twist*.35+26)
         return d.touching("R",K+R*vec(-.012,0,0),p.C*vec(-1,-1,-.2),X*vec(.86,.42,-.30),X*vec(.30,-.55,-.78),"pinch","pinch")
+    end
+    if shot=="mega" then
+
+        local o,R = b.clicker(f)
+        return d.touching("R",o+R*(prop.KNOB+vec(-.006,0,0)),p.C*vec(-1,-1,-.2),p.C*vec(.80,-.10,.59),p.C*vec(-.1,-1,-.3),"pinch","pinch")
     end
     if shot=="question" then return d.hang(p,-1) end
     local a = on_hood(p)
@@ -350,16 +361,16 @@ function arms.G.L(p,f)
     return d.hang(p,1)
 end
 
---- The way anyone holds up a newspaper, with the fingers round the edge onto the far side and the thumb on his own.
---- apart is 1 while this hand is still on its way to the edge.
+
+--- The way anyone holds up a newspaper, with the fingers round the edge onto the far side and the thumb on his own. apart is 1 while this hand is still on its way to the edge.
 function b.holding(p,o,R,side,apart)
     local s = side=="L" and 1 or -1
-    -- 1 while the front page faces away from him, -1 while he reads it
+
     local away = dot(R*vec(1,0,0),p.C*vec(1,0,0))>0 and 1 or -1
     local x = prop.PAGE[1]/2-.030
     local tips = o+R*vec(s*away*x,-.115,prop.bend(x)+away*.012)+p.C*vec(s*.09,-.02,-.05)*(apart or 0)
     local grip = d.touching(side,tips,p.C*vec(s*.5,-1,-.3),p.C*vec(-s*(.10+.15*away),.24+.18*away,.95),p.C*vec(-s,0,-.2),"cup","fingers")
-    -- the short finger would dip through the page with the curl of the others
+
     grip.curl[3],grip.curl[4] = vec(27,32,19),vec(23,28,17)
     return grip
 end
@@ -369,7 +380,7 @@ function arms.G.R(p,f)
     if f>=at("shot.guard.start") then return b.folded(p,"R",1) end
     if f>=at("shot.night.start") then return b.knocking(p,f) end
     local o,R,who = b.paper(f)
-    -- the left hand swings the page round and the right one takes the other edge when it gets there
+
     if who then return b.holding(p,o,R,"R",shot=="again" and 1-go(f,"shot.again.start",1,9) or 0) end
     if shot=="road" then
         local out = go(f,"word.crowd.put",-12,0)
@@ -407,7 +418,7 @@ function b.knocking(p,f)
     return d.blend(a,{up,d.spec(w,p.C*vec(-.88,-.22,1),{-.10,.55,-.62+-.2*beat},{.10,.66,.70},"fist"),p.C*vec(0,.02,.10)})
 end
 
------------------------------------------------------------------- the needles
+
 
 local tau = 2*pi
 local sprigs
@@ -425,7 +436,7 @@ local function shower()
             drift=vec(random:uniform(-.0022,.0022),0,random:uniform(-.0005,.0022)), size=random:uniform(.75,1.25), kind=i%3
         }
     end
-    -- the first to go were lying along the top of the board
+
     for i=1,30 do
         local late = i>19 and 18 or 0
         sprigs[#sprigs+1] = {
@@ -491,7 +502,7 @@ local function resting(k,m,p,f)
     end
 end
 
------------------------------------------------------------------- bodies
+
 
 --- Each knock from the far side goes through the wood and into their backs.
 local function jolt(f)
@@ -508,7 +519,7 @@ function b.base(k,f)
         end
         return nil
     end
-    -- Nothing answers and his shoulders come down. Then something does.
+
     if f>=at("shot.night.start") then
         local up = go(f,"moment.knock",-18,-4)-go(f,"moment.knock",15,31)
         local low = go(f,"moment.knock",17,33)-go(f,"moment.answer",2,8)

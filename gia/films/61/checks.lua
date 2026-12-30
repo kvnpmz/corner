@@ -15,7 +15,7 @@ local checks = {
         reset="The clicker fills the picture. Only Marv's hands are in it.",
         knob="Only Gus's hand comes in through the window."
     },
-    -- The song goes when Marv turns the knob and comes back when Gus does.
+
     silence={{"music","moment.off+1","moment.on-1"}},
     audible={{"music",0,"moment.off-2"},{"music","moment.on+4"}},
     lands={{"foley","moment.bang-1"},{"foley","moment.knock"},{"foley","moment.answer"}}
@@ -92,7 +92,8 @@ function checks.test_count(play)
     return string.format("PASS clicker within %.0f mm of the left hand in %d poses, 1 before the knob and 0 after",1000*far,seen)
 end
 
---- Wherever the hand with the clicker is held up or resting in view, its wrist follows the forearm into the cuff.
+
+--- Wherever the hand with the clicker is held up or resting in view, its wrist follows the forearm into the cuff. Beside the megaphone that goes for the hand on the knob as well.
 function checks.test_wrist(play)
     local seen = {open=true,backed=true,door=true,reset=true,mega=true,question=true}
     local worst,where = 0,0
@@ -100,11 +101,13 @@ function checks.test_wrist(play)
         local shot = play.shot(f).id
         if seen[shot] or shot=="kind" and f>=b.at("word.math.only")+4 then
             local p = play.pose("M",f).P
-            local bend = deg(acos(clip(dot(norm(p["wrist.L"]-p["lowerarm01.L"]),norm(p["finger3-1.L"]-p["wrist.L"])),-1,1)))
-            if bend>worst then worst,where = bend,f end
+            for _,side in ipairs(shot=="mega" and {".L",".R"} or {".L"}) do
+                local bend = deg(acos(clip(dot(norm(p["wrist"..side]-p["lowerarm01"..side]),norm(p["finger3-1"..side]-p["wrist"..side])),-1,1)))
+                if bend>worst then worst,where = bend,f end
+            end
         end
     end
-    local said = string.format("Marv's left wrist bends %.0f degrees at most, in frame %d",worst,where)
+    local said = string.format("Marv's wrists bend %.0f degrees at most, in frame %d",worst,where)
     assert(worst<=60,said)
     return "PASS "..said
 end
