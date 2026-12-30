@@ -344,7 +344,10 @@ end
 function b.driver(f)
     local c = b.car(f)
     local look = go(f,"word.rhyme.takes",-8,4)
-    local p = d.ride(f,true,c.controls,c.pos,c.rot,{yaw=mix(-19,-12,look),pitch=mix(0,1,look),gazeX=mix(-24,-6,look),gazeY=0,smile=.10+.22*look,brow=.18,bx=-6,bz=11})
+    -- The words and the blinks come from his performance.
+    local r = d.row("M",f)
+    local p = d.ride(f,true,c.controls,c.pos,c.rot,{yaw=mix(-19,-12,look),pitch=mix(0,1,look),gazeX=mix(-24,-6,look),gazeY=0,smile=.10+.22*look,brow=.18,bx=-6,bz=11,
+        jaw=r.jaw,fric=r.fric,round=r.round,wide=r.wide,blink=r.blink})
     p.aim,p.miss = {},{}
     local h = b.ridden(f)
     local _,his = b.clasp(h.J,h.h,h.face,h.to,h)
