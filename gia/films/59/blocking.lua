@@ -217,10 +217,7 @@ function b.pistol(f)
             local o,R = b.offered(nil,f)
             local taken = go(f,"line.become.start",16,24)
             local home = go(f,"line.become.start",28,44)
-            if home<=0 then return o,R,taken>0 and "both" or "M" end
-            local g = d.body("G",f)
-            local o2,R2 = b.lowered(g)
-            return mix(o,o2,home)+g.C*vec(-.05,0,.07)*sin(pi*home),slerp(R,R2,home),"G"
+            return o+d.body("G",f).C*vec(-.02,-.055,-.10)*home,R,home>0 and "G" or taken>0 and "both" or "M"
         end
         return b.lowered(d.body("M",f)),select(2,b.lowered(d.body("M",f))),"M"
     end
@@ -379,12 +376,15 @@ function hands.M.R.become(p,f,a)
     return blend(a,{1-go(f,"line.become.start",23,38),hold,p.C*vec(-.05,0,-.05)})
 end
 
+--- An open hand, palm up. The grip lies along it and the muzzle hangs off the end towards the floor.
+local function laid(p,o,R,low,shape)
+    local q = o+R*vec(-.019+low,.012,0)
+    return d.touching("R",q,p.C*vec(-.62,-1,-.10),p.C*vec(.42,.10,1),vec(0,1,0)+p.C*vec(.10,0,-.10),shape,"palm")
+end
+
 function hands.G.R.become(p,f,a)
-    local o,R,who = b.pistol(f)
-    local grip = trigger(o,R,p.C)
-    if who=="G" then return grip end
-    local open = d.spec(grip.wrist+p.C*vec(-.01,-.075,-.055),p.C*vec(-.62,-1,-.1),p.C*vec(.10,-.02,1),p.C*vec(.10,1,-.05),"rest")
-    return blend(a,{go(f,"line.become.start",-8,8),open,p.C*vec(-.06,0,.06)},{go(f,"line.become.start",14,22),grip})
+    local o,R = b.pistol(f)
+    return blend(a,{go(f,"line.become.start",-8,8),laid(p,o,R,.055,"rest"),p.C*vec(-.06,0,.06)},{go(f,"line.become.start",14,22),laid(p,o,R,0,"hold")})
 end
 
 function hands.G.R.hear(p,f,a)
@@ -393,12 +393,12 @@ function hands.G.R.hear(p,f,a)
 end
 hands.G.R.goon,hands.G.R.without = hands.G.R.hear,hands.G.R.hear
 
---- His fingers are round the edge of the door until it hides him.
+--- He has the inside knob and pulls the door shut in front of him.
 function hands.M.R.hear(p,f,a)
     local open = b.closet(f)
-    local edge = hall.edge(open)
-    local hold = d.touching("R",edge,p.C*vec(-.8,-1,-.2),ry(open)*vec(.80,.42,.35),ry(open)*vec(.10,-.10,1),"hold","fingers")
-    return blend(a,{1-go(f,"moment.shut",-23,-13),hold})
+    local q = hall.knob(open)
+    local way = norm(q-(p.S+p.C*vec(-.17,-.05,0)))
+    return d.touching("R",q,p.C*vec(-.8,-1,-.3),way+vec(0,.25,0),p.C*vec(.55,-.80,.10),"hold","fingers")
 end
 
 --- The wave is polite, small and over before he has thought about it.
@@ -511,7 +511,7 @@ hands.G.R.wait,hands.G.R.mom,hands.G.R.wife,hands.G.R.nine,hands.G.R.ago = lap,l
 
 --- The closet door, in degrees.
 function b.closet(f)
-    if on(f,"hear") then return 46*(1-go(f,"moment.shut",-15,0)) end
+    if on(f,"hear") then return 46*(1-go(f,"moment.shut",-24,0)) end
     if on(f,"wait") then return 74*go(f,"moment.out",0,9) end
     if on(f,"mom","wife","nine","ago") then return 80 end
     return 0
@@ -596,17 +596,46 @@ function b.base(k,f)
         elseif on(f,"aim","lower") then return {bx=2}
         elseif on(f,"morning1","morning2","last") then return {bx=9,z=-.03} end
     else
-        if on(f,"wait","mom","wife","nine","ago") then return {bx=9,pitch=2} end
+        if on(f,"nine") then return {bx=6,pitch=-11} end
+        if on(f,"ago") then return {bx=8,pitch=-5} end
+        if on(f,"wait","mom","wife") then return {bx=9,pitch=2} end
         if on(f,"last") then return {bx=1} end
         if on(f,"leaves","returns") then return {bx=3} end
     end
+end
+
+--- How far a wrist folds, in degrees, with the lines of the forearm and the hand.
+function b.fold(p,side)
+    local fore = norm(p.P["wrist."..side]-p.P["lowerarm01."..side])
+    local hand = norm(p.P["finger3-1."..side]-p.P["wrist."..side])
+    return deg(acos(clip(dot(fore,hand),-1,1))),fore,hand
+end
+
+local function spin(v,axis,angle)
+    local c,s = cos(angle*pi/180),sin(angle*pi/180)
+    return v*c+cross(axis,v)*s+axis*(dot(axis,v)*(1-c))
+end
+
+--- A hand on its way somewhere follows its forearm. A hand that has hold of something keeps its place.
+local function follow(p,arms,held)
+    local late = {}
+    for side,a in pairs(arms) do
+        local fold,fore,hand = b.fold(p,side)
+        local most = 58+70*ease(held[side],.80,.98)
+        if fold>most then
+            local axis = norm(cross(hand,fore))
+            a.fwd,a.palm = spin(a.fwd,axis,fold-most),spin(a.palm,axis,fold-most)
+            late[side] = a
+        end
+    end
+    if next(late) then d.repose(p,late) end
 end
 
 function b.pose(k,f)
     local shot = d.shot(f)
     if k=="M" and shot.set=="street" then return b.drive(f) end
     local p = d.crew(k,f)
-    local arms,sure = {},{}
+    local arms,held = {},{}
     for _,side in ipairs{"L","R"} do
         local free = d.settled(p,side)
         share = 0
@@ -615,12 +644,13 @@ function b.pose(k,f)
         local play = hands[k][side][shot.id]
         if play then share = 1 end
         arms[side] = play and play(p,f,free) or free
-        sure[side] = share>.98
+        held[side] = share
     end
     d.repose(p,arms)
+    follow(p,arms,held)
     p.miss = {}
     for side,a in pairs(arms) do
-        if sure[side] then p.miss[side] = length(p.P["wrist."..side]-vec(a.wrist)) end
+        if held[side]>.98 then p.miss[side] = length(p.P["wrist."..side]-vec(a.wrist)) end
     end
     return p
 end

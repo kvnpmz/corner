@@ -9,7 +9,7 @@ local peek = {b.PEEK[1][1],b.PEEK[1][2],b.PEEK[1][3],b.PEEK[2][1],b.PEEK[2][2],b
 local LENS = {b.LENS[1][1],b.LENS[1][2],b.LENS[1][3]}
 local PEEK = {b.PEEK[1][1],b.PEEK[1][2],b.PEEK[1][3]}
 local WIFE = {.695,1.555,.04}
-local NINE = {.80,1.90,.04}
+local NINE = {.80,1.75,.04}
 local SEAT = {.80,1.25,.90}
 
 --- Degrees left and up from straight ahead to a point, for eyes at a known place.
@@ -194,7 +194,7 @@ local scene = {
         {"g_wakes","G","look","moment.mop+3",{to={0,2},manner="snap"}},
         {"g_passes","G","look","shot.wife.start+2",{to="M",manner="slow"}},
         {"g_wife","G","look","shot.nine.start",{to=toward(SEAT,236,WIFE),already=true}},
-        {"g_nine","G","look","shot.nine.start+11",{to=toward(SEAT,236,NINE),manner="snap"}},
+        {"g_nine","G","look","shot.nine.start+11",{to=toward(SEAT,236,NINE),manner="snap",eyes=8,lag=0,head=9,share=1,free=0}},
         {"g_typed","G","look","shot.ago.start",{to=toward(SEAT,236,{-.15,1.66,.50}),already=true}},
         {"g_beat","G","look","shot.beat.start",{to=toward({.50,1.71,1.29},222,{-.15,1.68,.50}),already=true}},
         {"g_lens","G","look","shot.last.start",{to=toward({-.09,1.70,1.93},176,LENS),already=true}}

@@ -36,7 +36,7 @@ local function past(o,way,q)
     return length(v-math.max(0,dot(v,way))*way)
 end
 
---- Where a point falls in the picture. Both run from 0 to 1, across from the left and down from the top.
+--- Where a point falls in the picture. Both run from 0 to 1, across from the left and down from the top. The last is how far ahead it is.
 local function framed(play,f,q)
     local eye,aim,angle = play.lens(f)
     local ahead = norm(aim-eye)
@@ -44,7 +44,7 @@ local function framed(play,f,q)
     local up = cross(right,ahead)
     local v = q-eye
     local half = math.tan(angle*pi/360)*dot(v,ahead)
-    return .5+.5*dot(v,right)/(half*9/16),.5-.5*dot(v,up)/half
+    return .5+.5*dot(v,right)/(half*9/16),.5-.5*dot(v,up)/half,dot(v,ahead)
 end
 
 --- Only the partners speak, the rhyme comes last and the film is as long as it should be.
@@ -233,6 +233,33 @@ local function reaches(play,first,stop)
     assert(#list==0,"a hand falls short, "..table.concat(list,", "))
     return string.format("PASS %d poses, hands within %.0f mm of what they reach for",count,1000*worst)
 end
+
+--- No wrist folds further than a wrist can while we can see it.
+local function wrists(play,first,stop)
+    local most,where,count = 0,"",0
+    for f=first,stop-1,2 do
+        local shot = play.shot(f)
+        for _,who in ipairs(shot.visible) do
+            if who=="G" or shot.set~="street" then
+                local p = play.pose(who,f)
+                for _,side in ipairs{"L","R"} do
+                    local x,y,ahead = framed(play,f,p.P["wrist."..side])
+                    if ahead>0 and x>0 and x<1 and y>0 and y<1 then
+                        local fold = b.fold(p,side)
+                        count = count+1
+                        if fold>most then most,where = fold,who.."."..side.." at "..f end
+                    end
+                end
+            end
+        end
+    end
+    local found = string.format("the most a wrist folds is %.0f degrees, %s, over %d hands in the picture",most,where,count)
+    assert(most<=80,found)
+    return "PASS "..found
+end
+
+function checks.test_wrists_first(play) return wrists(play,0,play.N//2) end
+function checks.test_wrists_second(play) return wrists(play,play.N//2,play.N) end
 
 function checks.test_reach_first(play) return reaches(play,0,play.N//2) end
 function checks.test_reach_second(play) return reaches(play,play.N//2,play.N) end

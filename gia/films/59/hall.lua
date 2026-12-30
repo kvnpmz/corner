@@ -334,10 +334,10 @@ end
 --- A point on the vault door while it swings, from its hinge, the floor and its middle.
 function hall.leaf(open,v) return hall.HINGE+ry(-open)*vec(v) end
 
---- Where fingers go round the free edge of the closet door.
-function hall.edge(open)
+--- The inside knob of the closet door while it swings.
+function hall.knob(open)
     local c = hall.CLOSET
-    return vec(c.r,0,-.02)+ry(open)*vec(-(c.r-c.l)+.004,1.24,-.010)
+    return vec(c.r,0,-.02)+ry(open)*vec(-(c.r-c.l)+.085,1.02,-.080)
 end
 
 return hall

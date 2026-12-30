@@ -161,11 +161,11 @@ function mix.design(s)
     s.fx("latch",{at=give+20,db=-32,seconds=.12,pan=.05})
     cloth(give+30,-36,.35,.1)
     local shut = at("moment.shut")
-    s.fx("latch",{at=shut-13,db=-37,pan=.25,seconds=.12})
+    s.fx("latch",{at=shut-25,db=-37,pan=.25,seconds=.12})
     do
-        local t = a.clock(.42)
-        local p = T*a.cumsum(a.interp(t,{0,.2,.42},{205,248,190}))/a.rate
-        put((a.sin(p)+.5*a.sin(2*p+.4)+.3*a.sin(3*p))*(.6+.4*a.sin(T*23*t))*a.sin(math.pi*t/.42)^1.3,shut-12,-42,.25,.01)
+        local t = a.clock(.68)
+        local p = T*a.cumsum(a.interp(t,{0,.32,.68},{205,248,190}))/a.rate
+        put((a.sin(p)+.5*a.sin(2*p+.4)+.3*a.sin(3*p))*(.6+.4*a.sin(T*23*t))*a.sin(math.pi*t/.68)^1.3,shut-21,-43,.25,.01)
     end
     s.fx("door",{at=shut,db=-25,pan=.22})
     s.fx("latch",{at=shut+2,db=-30,pan=.22,seconds=.14})
