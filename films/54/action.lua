@@ -24,6 +24,8 @@ end
 cue("invite","M","look",0,{to="G",manner="turn",share=1.23,free=0,cheat=2,already=true})
 look("duty","G",0,"black","reader")
 look("eats","B",0,"plate","sidelong")
+look("rules","B",94,"G","turn")
+look("eatson","B",150,"plate","sidelong")
 look("watches","D",0,"G")
 look("listen","H",0,"G")
 look("judge","S",0,"M")
