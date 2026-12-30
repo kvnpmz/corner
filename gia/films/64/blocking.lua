@@ -98,12 +98,13 @@ end
 local function finger(p,f,t,a)
     local o,r=b.wall(f)
     local point=o+r*vec(.231,-.371,.004)
-    local tip=d.touching("R",point,vec(.26,-1,.42),vec(-.58,.56,-.7),vec(-.25,-.85,-.42),"point","index")
+    local guide=f<58 and vec(.26,-1,.42) or vec(.72,-.73,.22)
+    local tip=d.touching("R",point,guide,vec(-.54,.78,-.68),vec(-.25,-.85,-.42),"point","index")
     return d.blend(a,{t,tip,vec(-.054,0,.16)})
 end
 local function right(p,f)
     local a=d.thigh(p,-1)
-    if f<=57 then return finger(p,f,ease(f,-9,10)-ease(f,34,56),a) end
+    if f<=57 then return finger(p,f,ease(f,-15,6)-ease(f,34,56),a) end
     if f>=391 and f<510 or f>=1514 and f<1578 then
         local t=f<510 and ease(f,399,423)-ease(f,483,505) or ease(f,1524,1546)-ease(f,1565,1577)
         local _,_,pt=b.wall(f)
@@ -136,7 +137,7 @@ function b.pose(k,f)
     elseif k=="G" then
         if f>=1492 then return curb.running(p,f) end
         local r=b.trigger(k,p,f)
-        if f>=1330 and f<1363 then r=finger(p,f,ease(f,1325,1334)-ease(f,1350,1364),d.hang(p,-1)) end
+        if f>=1330 and f<1363 then r=finger(p,f,ease(f,1325,1334)-ease(f,1353,1367),d.hang(p,-1)) end
         if r then d.repose(p,{R=r}) end
     end
     return p
@@ -144,6 +145,12 @@ end
 function b.details(k,m,p)
     local f=p.frame
     if f>=1578 then return curb.details(k,m,p) end
+    if k=="G" and f<1492 then
+        m:at(p.P.root,p.R.root,function(m)
+            local bend=ease(f,793,804)-ease(f,825,835)
+            m:lathe({0,0,.06-.014*bend},{{-.019,.209,.148},{-.013,.228,.162},{-.006,.228,.161},{.034,.226,.161},{.059,.221,.157},{.092,.201,.147},{.119,.158,.124}},"efece8","cloth",24,.67,68,nil,nil,nil,0,.84-.27*bend)
+        end)
+    end
     local _,r=b.gun(k,f,p)
     if r then m:at(p.P["wrist.R"]-r*grip,r,function(m) d.pistol("moment.bang",.82)(m,f) end) end
 end

@@ -1,0 +1,5 @@
+## Candidate 2e2cf8e162be9779c7f5dcc04787bace314e1540099b15c077eaaeaaafb9f9f5
+
+First full render, superseded before owner review. I checked the packet, decoded the movie all the way through, looked at every frame in reduced strips, checked the cuts in pairs and opened details at delivery size. The viewer found no broken bodies and noted the same patch of plaid and sleeve through paper I saw, plus Gus's wrist as he came off the print. I changed the hem, wrist and Hank's reach. A further distance check found that his fingers could fall behind the sheet when it came edge on. I moved the post and turned his hand with it. I also moved Marv's initial reach earlier.
+
+The mono listener found no masking or unwanted clicks in the full film. The isolated words shirt, great and gonna goon prompted a second listen in context. The second listener got all three in both orders, including the quiet exchange before Marv picks up the radio. I could not audition stereo directly or test a human viewer's reaction.

@@ -1,5 +1,5 @@
 local d=require("house.drawing")
-local paper={post=vec(.69,1.55,.524),nail=vec(-.814,1.91,-.453)}
+local paper={post=vec(.69,1.63,.409),nail=vec(-.814,1.91,-.453)}
 local ink,red,butter="2b1921","9c2521","ffe198"
 
 --- The same two sitters as the street. Gus has kept the badge on for the picture.

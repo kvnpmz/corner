@@ -69,4 +69,24 @@ function checks.test_hank(play)
     end
     return string.format("PASS Hank's collar, waist, sleeves and shoes over %d frames, sole range %.2f to %.2f mm. Both hands up for Marv.",play.N-1578,1000*low,1000*high)
 end
+--- Follow the gripping fingers through the narrowest view of each page.
+function checks.test_turns(play)
+    local d=require("house.drawing")
+    local curb=require("curb")
+    local log={}
+    local maxgap=0
+    for _,v in ipairs{{"first","M","R",b.wall},{"second","M","R",b.wall},{"third","H","L",curb.turn}} do
+        local worst,at=0,0
+        local start=when("moment."..v[1])
+        for f=start,start+18 do
+            local _,_,grip=v[4](f)
+            local gap=length(d.grip(play.pose(v[2],f),v[3])-grip)
+            if gap>worst then worst,at=gap,f end
+        end
+        maxgap=math.max(maxgap,worst)
+        log[#log+1]=string.format("%s %.1f mm on %d",v[1],worst*1000,at)
+    end
+    assert(maxgap<=.012,table.concat(log,", "))
+    return "PASS poster pinches, "..table.concat(log,", ")
+end
 return checks

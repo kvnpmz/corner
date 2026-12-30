@@ -38,6 +38,11 @@ int episode(int id,inout vec3 c,vec3 n,vec3 v,vec3 loc){
     if(id==65) { c=mix(c*vec3(.31,.39,.59),c*vec3(.93,.77,.67),step(.55,c.r));return -1; }
     if(id==66) { c*=vec3(1.,.80,.68)*(.42+.89*lamp);return -1; }
     if(id==64) { c*=vec3(.64,.64,.69)+.36*max(0.,n.y)+.37*max(0.,n.z);return -1; }
+    if(id==68) {
+        float fold=.95+.031*cos(pos.y*234.+2.*cos(pos.x*10.));
+        c=vec3(.948,.947,.916)*(.64+.36*mapAt(cloth,pos.xy*2.3).r)*fold;
+        return 2;
+    }
     if(id==67) { c*=vec3(.78,.84,1.);return -1; }
     return stagePaint(id,c,n,v,loc);
 }

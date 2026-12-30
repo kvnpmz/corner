@@ -51,7 +51,8 @@ local function raises(p,s,f)
     local a=d.blend(start,{lift,up,vec(s*.107,0,.16)})
     if s==1 and f>=1750 then
         local _,_,v=curb.turn(f)
-        local pinch=d.touching("L",v,vec(.23,-.84,.14),vec(.44,.89,-.12),vec(-.84,.27,-.37),"pinch","pinch")
+        local lift=math.max(0,(v.z-paper.post.z)/.373)
+        local pinch=d.touching("L",v,vec(-.22,-1,.56),vec(.56,.86-.41*lift,-.27+1.44*lift),vec(-.81,.44,-.36+.63*lift),"pinch","pinch")
         a=d.blend(a,{ease(f,1751,1769),pinch,vec(.015,.015,.081)})
     end
     return a
@@ -90,7 +91,7 @@ end
 function curb.base(k,f)
     if k=="H" then
         local a=keys(f,{{1598,0},{1615,53},{1660,47},{1689,-3},{1722,-52},{1741,-60},{1756,74}})
-        return {yaw=a*.91,by=a*.36,gazeX=a*.17,pitch=6+13*pulse(f,1742,8),bz=-5*ease(f,1752,1768)}
+        return {yaw=a*.91,by=a*(.36-.24*ease(f,1743,1758)),gazeX=a*.17,pitch=6+13*pulse(f,1742,8),bz=-5*ease(f,1752,1768)}
     elseif k=="G" then
         local l=ease(f,1599,1613)
         local r=ease(f,1634,1653)
